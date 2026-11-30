@@ -346,6 +346,8 @@ ZUSATZSEITEN = [
     ('werkzeuge/termtrainer.html', 'WZ', 'Termtrainer', 'thema'),
     ('werkzeuge/gesetzetrainer.html', 'WZ', 'Gesetzetrainer', 'thema'),
     ('werkzeuge/systemtrainer.html', 'WZ', 'Systemtrainer', 'thema'),
+    ('werkzeuge/winkeltrainer.html', 'WZ', 'Winkeltrainer', 'thema'),
+    ('werkzeuge/kongruenztrainer.html', 'WZ', 'Kongruenztrainer', 'thema'),
     ('werkzeuge/parabeltrainer.html', 'WZ', 'Geraden- und Parabeltrainer', 'thema'),
     ('werkzeuge/schraegbild-werkstatt.html', 'WZ', 'Schrägbild-Werkstatt', 'thema'),
     ('simulationen/boxplot.html', 'SIM', 'Boxplot', 'thema'),

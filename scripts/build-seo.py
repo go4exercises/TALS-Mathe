@@ -192,6 +192,18 @@ SEITEN = {
    titel='Systemtrainer — das Vorgehen bei linearen Gleichungssystemen üben',
    beschreibung='Lineare Gleichungssysteme mit zwei und drei Variablen Schritt für Schritt: Verfahren wählen, Gleichungen vorbereiten, anwenden, Lösungsfall deuten — das Werkzeug rechnet.',
    themen=['Mathematik', 'Lineare Gleichungssysteme', 'Einsetzverfahren', 'Additionsverfahren', 'Lösungsmenge', 'Übung']),
+ 'werkzeuge/winkeltrainer.html': dict(
+   ort='Werkzeuge · Winkeltrainer',
+   typ='article', lrt=['Werkzeug', 'Übung'],
+   titel='Winkeltrainer — fehlende Winkel bestimmen und begründen',
+   beschreibung='Fehlende Winkel bestimmen und begründen: Scheitel-, Neben-, Stufen- und Wechselwinkel, Winkelsumme, Peripheriewinkel, Thales und regelmässige Vielecke.',
+   themen=['Mathematik', 'Winkel', 'Winkelpaare', 'Winkelsumme', 'Peripheriewinkel', 'Vielecke', 'Übung']),
+ 'werkzeuge/kongruenztrainer.html': dict(
+   ort='Werkzeuge · Kongruenztrainer',
+   typ='article', lrt=['Werkzeug', 'Übung'],
+   titel='Kongruenztrainer — Kongruenzsätze erkennen und den passenden Satz wählen',
+   beschreibung='Drei Stücke eines Dreiecks: Kongruenzsatz erkennen, entscheiden, ob kein, ein, zwei oder unendlich viele Dreiecke passen, und den Satz für die Rechnung wählen.',
+   themen=['Mathematik', 'Kongruenzsätze', 'Dreieck', 'Sinussatz', 'Cosinussatz', 'Übung']),
  'werkzeuge/parabeltrainer.html': dict(
    ort='Werkzeuge · Geraden- und Parabeltrainer',
    typ='article', lrt=['Werkzeug', 'Übung'],

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kongruenztrainer — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Drei Stücke eines Dreiecks: Kongruenzsatz erkennen, entscheiden, ob kein, ein, zwei oder unendlich viele Dreiecke passen, und den Satz für die Rechnung wählen.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/kongruenztrainer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Kongruenztrainer — Kongruenzsätze erkennen und den passenden Satz wählen">
+<meta property="og:description" content="Drei Stücke eines Dreiecks: Kongruenzsatz erkennen, entscheiden, ob kein, ein, zwei oder unendlich viele Dreiecke passen, und den Satz für die Rechnung wählen.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/kongruenztrainer.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/werkzeuge/kongruenztrainer.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/werkzeuge/kongruenztrainer.html",
+   "name": "Kongruenztrainer — Kongruenzsätze erkennen und den passenden Satz wählen",
+   "description": "Drei Stücke eines Dreiecks: Kongruenzsatz erkennen, entscheiden, ob kein, ein, zwei oder unendlich viele Dreiecke passen, und den Satz für die Rechnung wählen.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kongruenzsätze"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Dreieck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Sinussatz"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Cosinussatz"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Übung"
+    }
+   ],
+   "keywords": "Mathematik, Kongruenzsätze, Dreieck, Sinussatz, Cosinussatz, Übung",
+   "learningResourceType": [
+    "Werkzeug",
+    "Übung"
+   ],
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer.css">
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+/* Kongruenztrainer — Rahmen aus trainer.css, hier nur Seiteneigenes (Präfix ko-).
+   Gegebene Stücke grün wie in der Animation «Kongruenzsätze» auf g5.2a. */
+.ko-skizze svg { display:block; width:100%; max-width:370px; height:auto; margin:2px auto 6px; }
+.tr-bild svg { max-width:300px; }
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap tr-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">WZ · Werkzeuge</div>
+      <h1 class="pt-h1">Kongruenztrainer</h1>
+      <p class="pt-untertitel">Drei Stücke eines Dreiecks: Welcher Fall ist es, wie viele Dreiecke passen, womit beginnt die Rechnung? Der Stoff dazu steht in <a href="../grundlagen/g5-2a-dreiecke.html#kongruenz">5.2a Kongruenzsätze</a> und <a href="../grundlagen/g5-3-trigonometrische-berechnungen.html#strategie">5.3 Welcher Satz?</a>.</p>
+    </div>
+
+<div class="tr-karte" id="ko-karte">
+  <div class="tr-aufgabe" id="ko-aufgabe">
+    <div class="tr-kopf">
+      <div class="tr-tags"><span class="tr-tag" id="ko-nr"></span><span class="tr-tag tr-thema" id="ko-thema"></span></div>
+      <button type="button" class="tr-naechster" id="ko-naechster" title="Das Werkzeug zeigt die Antwort des laufenden Schritts (Taste N)">Nächster Schritt<span class="tr-zaehler tr-nur-taste">N</span></button>
+    </div>
+    <div class="tr-flaeche" id="ko-flaeche">
+      <p class="tr-auftrag" id="ko-auftrag"></p>
+      <div class="tr-ausdruck ko-skizze" id="ko-skizze"></div>
+      <div class="tr-weg" id="ko-weg" aria-live="polite"></div>
+    </div>
+    <div class="tr-leiste">
+      <div id="ko-schritt">
+        <p class="tr-frage" id="ko-frage"></p>
+        <div id="ko-optionen" role="group" aria-label="Antwort wählen"></div>
+      </div>
+      <div class="tr-rueck" id="ko-rueck" aria-live="polite"></div>
+      <div class="tr-weiter-box" id="ko-weiter-box" hidden>
+        <button type="button" class="tr-btn tr-weiter" id="ko-weiter">Nächste Aufgabe →<span class="tr-taste">Enter</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tr-bilanz" id="ko-bilanz" hidden></div>
+</div>
+
+<div class="block block-def">
+  <div class="block-titel">📘 So funktioniert der Trainer</div>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Die Skizze zeigt die gegebenen Stücke grün; sie ist nicht massstäblich.</p>
+  <ul>
+    <li><strong>Fall:</strong> Welcher Kongruenzsatz passt zur Lage der Stücke? SSS, SWS, WSW, WWS, SsW (Winkel gegenüber der längeren Seite), sSW (gegenüber der kürzeren) oder WWW.</li>
+    <li><strong>Anzahl:</strong> Wie viele Dreiecke passen? Kein Dreieck, wenn die Dreiecksungleichung oder die Winkelsumme verletzt ist; zwei bei sSW, wenn der Kreis den Schenkel zweimal schneidet; unendlich viele bei drei Winkeln. Danach zeigt das Werkzeug die Dreiecke massstäblich.</li>
+    <li><strong>Womit rechnen?</strong> (nur im Thema «Womit rechnen?»): Cosinussatz, Sinussatz oder Winkelsumme. Bei WSW gelten Winkelsumme und Sinussatz: Zuerst kommt der dritte Winkel, dann der Sinussatz. Das Werkzeug rechnet den Anfang vor.</li>
+    <li><strong>Rückmeldung:</strong> ✓ richtig. ✗ falsch, mit Begründung; bei Fall und Anzahl nennt sie die Lösung, beim Satz darfst du noch zweimal wählen.</li>
+    <li><strong>Nächster Schritt:</strong> Das Werkzeug zeigt die Antwort des laufenden Schritts. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehlgriff.</li>
+  </ul>
+  <p>Die Antworten wählst du auch mit den Zifferntasten, «Nächster Schritt» mit N. Am Ende der Runde siehst du, wo es geklemmt hat, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
+</div>
+
+<details class="block block-merksatz" style="margin-top:10px">
+  <summary class="block-titel" style="cursor:pointer">⭐ Fälle und Sätze auf einen Blick</summary>
+  <table class="ftb-tabelle" style="margin-top:8px">
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">Eindeutig</td><td style="text-align:left;font-family:var(--sans)">SSS (wenn die zwei kürzeren Seiten zusammen länger sind als die längste), SWS, WSW und WWS (wenn die zwei Winkel zusammen weniger als \(180^\circ\) ergeben), SsW.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">sSW</td><td style="text-align:left;font-family:var(--sans)">Winkel \(\alpha\) gegenüber der kürzeren Seite \(a\), dazu \(b\). Mit \(h = b \cdot \sin\alpha\): \(a \lt h\) kein Dreieck, \(a = h\) eines (rechtwinklig), \(h \lt a \lt b\) zwei.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">WWW</td><td style="text-align:left;font-family:var(--sans)">Drei Winkel mit Summe \(180^\circ\) legen nur die Form fest: unendlich viele ähnliche Dreiecke.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Womit rechnen?</td><td style="text-align:left;font-family:var(--sans)">SSS und SWS: Cosinussatz. WSW: zuerst die Winkelsumme, dann der Sinussatz. WWS, SsW und sSW: Sinussatz.</td></tr>
+    </tbody>
+  </table>
+</details>
+
+  </main>
+  <aside class="tr-seite">
+    <details id="ko-seite-det">
+      <summary>Runde und Themen · <span id="ko-kurz"></span></summary>
+      <div class="tr-gruppen">
+        <div class="tr-gruppe">
+          <div class="tr-g-titel">Runde</div>
+          <div class="tr-zahl"><span>Aufgabe</span><b id="ko-z-nr"></b></div>
+          <div class="tr-zahl"><span>Auf Anhieb</span><b id="ko-z-ok">0</b></div>
+          <div class="tr-zahl"><span>Fehler</span><b id="ko-z-fehl">0</b></div>
+          <div class="tr-zahl"><span>Zeit</span><b id="ko-z-zeit">0:00</b></div>
+          <div class="tr-neu" style="margin-top:6px"><button type="button" id="ko-neu">Neue Runde</button></div>
+        </div>
+        <div class="tr-gruppe" id="ko-themen">
+          <div class="tr-g-titel">Themen</div>
+        </div>
+      </div>
+    </details>
+  </aside>
+</div>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Kongruenztrainer</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script src="../nav.js"></script>
+<script src="trainer.js"></script>
+<script>buildNav({ id: 'werkzeuge' });</script>
+<script>
+// ── KERN:ANFANG ─────────────────────────────────────────────────
+// Alles zwischen KERN:ANFANG und KERN:ENDE läuft ohne DOM; scripts/verify_kongruenztrainer.js lädt genau diesen Block.
+// Ein Dreieck: Seiten s[0..2] = a, b, c und Winkel w[0..2] = α, β, γ (w[i] liegt s[i] gegenüber).
+// Gegeben sind drei Stücke { art: 's' | 'w', i, wert }; Seiten in cm auf 0.1, Winkel in ganzen Grad.
+const zuf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const wahl = l => l[Math.floor(Math.random() * l.length)];
+const rad = g => g * Math.PI / 180, deg = x => x * 180 / Math.PI;
+const z1 = x => Math.round(x * 10) / 10;
+const zahl = (x, n = 1) => { const r = Math.round(x * 10 ** n) / 10 ** n; return Number.isInteger(r) ? String(r) : r.toFixed(n).replace(/0+$/, ''); };
+const SN = ['a', 'b', 'c'], WN = ['\\alpha', '\\beta', '\\gamma'];
+const T = s => '\\(' + s + '\\)';
+const cm = x => zahl(x) + '\\text{ cm}', gr = x => zahl(x) + '^\\circ';
+const stueckTex = g => (g.art === 's' ? SN[g.i] + ' = ' + cm(g.wert) : WN[g.i] + ' = ' + gr(g.wert));
+const nameTex = g => (g.art === 's' ? SN[g.i] : WN[g.i]);
+
+const FAELLE = ['SSS', 'SWS', 'WSW', 'WWS', 'SsW', 'sSW', 'WWW'];
+const DEF = {
+  SSS: 'SSS heisst: drei Seiten.',
+  SWS: 'SWS heisst: zwei Seiten und der Winkel, den sie einschliessen.',
+  WSW: 'WSW heisst: eine Seite und die beiden Winkel, die an ihr liegen.',
+  WWS: 'WWS heisst: zwei Winkel und eine Seite, die nicht zwischen ihnen liegt.',
+  SsW: 'SsW heisst: zwei Seiten und der Winkel gegenüber der längeren.',
+  sSW: 'sSW heisst: zwei Seiten und der Winkel gegenüber der kürzeren.',
+  WWW: 'WWW heisst: drei Winkel, keine Seite.',
+};
+// Fall aus der Lage der gegebenen Stücke
+function fallVon(geg) {
+  const s = geg.filter(g => g.art === 's'), w = geg.filter(g => g.art === 'w');
+  if (s.length === 3) return 'SSS';
+  if (w.length === 3) return 'WWW';
+  if (s.length === 2) {
+    const k = w[0].i, ij = s.map(g => g.i);
+    if (!ij.includes(k)) return 'SWS';
+    const gegen = s.find(g => g.i === k), andere = s.find(g => g.i !== k);
+    return gegen.wert > andere.wert ? 'SsW' : 'sSW';
+  }
+  const i = s[0].i, jk = w.map(g => g.i);
+  return jk.includes(i) ? 'WWS' : 'WSW';
+}
+function beschreibung(geg) {
+  const s = geg.filter(g => g.art === 's'), w = geg.filter(g => g.art === 'w'), f = fallVon(geg), n = g => T(nameTex(g));
+  if (f === 'SSS') return 'drei Seiten';
+  if (f === 'WWW') return 'drei Winkel';
+  if (f === 'SWS') return 'die Seiten ' + n(s[0]) + ' und ' + n(s[1]) + ' und der Winkel ' + n(w[0]) + ' zwischen ihnen';
+  if (f === 'WSW') return 'die Seite ' + n(s[0]) + ' und die Winkel ' + n(w[0]) + ' und ' + n(w[1]) + ', die an ihr liegen';
+  if (f === 'WWS') { const g = w.find(x => x.i === s[0].i); return 'die Winkel ' + n(w[0]) + ' und ' + n(w[1]) + ' und die Seite ' + n(s[0]) + ', die ' + n(g) + ' gegenüberliegt'; }
+  const gegen = s.find(g => g.i === w[0].i), andere = s.find(g => g.i !== w[0].i);
+  return 'die Seiten ' + n(s[0]) + ' und ' + n(s[1]) + ' und der Winkel ' + n(w[0]) + ' gegenüber der ' + (f === 'SsW' ? 'längeren' : 'kürzeren') + ' Seite ' + n(gegen) + (andere ? '' : '');
+}
+
+// Lösungen: Liste von Dreiecken { s, w } oder 'unendlich'. Gerechnet mit Cosinus- und Sinussatz.
+function dreieckAusSeiten(s) {
+  const [a, b, c] = s;
+  if (a + b <= c + 1e-9 || a + c <= b + 1e-9 || b + c <= a + 1e-9) return null;
+  const al = deg(Math.acos((b * b + c * c - a * a) / (2 * b * c))), be = deg(Math.acos((a * a + c * c - b * b) / (2 * a * c)));
+  return { s: [a, b, c], w: [al, be, 180 - al - be] };
+}
+function loese(geg) {
+  const f = fallVon(geg), s = [null, null, null], w = [null, null, null];
+  for (const g of geg) (g.art === 's' ? s : w)[g.i] = g.wert;
+  if (f === 'WWW') return Math.abs(w[0] + w[1] + w[2] - 180) < 1e-9 ? 'unendlich' : [];
+  if (f === 'SSS') { const d = dreieckAusSeiten(s); return d ? [d] : []; }
+  if (f === 'SWS') {
+    const k = w.findIndex(x => x !== null), [i, j] = [0, 1, 2].filter(x => x !== k);
+    s[k] = Math.sqrt(s[i] ** 2 + s[j] ** 2 - 2 * s[i] * s[j] * Math.cos(rad(w[k])));
+    return [dreieckAusSeiten(s)];
+  }
+  if (f === 'WSW' || f === 'WWS') {
+    const fehlt = w.findIndex(x => x === null), rest = 180 - w.reduce((u, x) => u + (x || 0), 0);
+    if (rest <= 1e-9) return [];
+    w[fehlt] = rest;
+    const i = s.findIndex(x => x !== null), q = s[i] / Math.sin(rad(w[i]));
+    return [{ s: w.map(x => q * Math.sin(rad(x))), w }];
+  }
+  // SsW, sSW: Winkel w[k] gegenüber s[k], zweite Seite s[j]
+  const k = w.findIndex(x => x !== null), j = [0, 1, 2].find(x => x !== k && s[x] !== null), m = 3 - k - j;
+  const sinJ = s[j] * Math.sin(rad(w[k])) / s[k];
+  if (sinJ > 1 + 1e-9) return [];
+  const kand = Math.abs(sinJ - 1) < 1e-9 ? [90] : [deg(Math.asin(sinJ)), 180 - deg(Math.asin(sinJ))];
+  const aus = [];
+  for (const wj of kand) {
+    if (wj + w[k] >= 180 - 1e-9) continue;
+    const W = [0, 0, 0]; W[k] = w[k]; W[j] = wj; W[m] = 180 - w[k] - wj;
+    const q = s[k] / Math.sin(rad(w[k]));
+    aus.push({ s: W.map(x => q * Math.sin(rad(x))), w: W });
+  }
+  return aus;
+}
+const anzahl = geg => { const l = loese(geg); return l === 'unendlich' ? 'unendlich' : l.length; };
+
+// Begründung der Anzahl, mit den Zahlen der Aufgabe
+function erklaerung(geg) {
+  const f = fallVon(geg), n = anzahl(geg), s = [null, null, null], w = [null, null, null];
+  for (const g of geg) (g.art === 's' ? s : w)[g.i] = g.wert;
+  if (f === 'SSS') {
+    const o = [0, 1, 2].sort((x, y) => s[x] - s[y]);
+    return n ? 'Die zwei kürzeren Seiten sind zusammen länger als die längste: ' + T(SN[o[0]] + ' + ' + SN[o[1]] + ' = ' + cm(s[o[0]] + s[o[1]]) + ' \\gt ' + SN[o[2]] + ' = ' + cm(s[o[2]])) + '. Drei Seiten legen das Dreieck dann eindeutig fest (SSS).'
+      : 'Die zwei kürzeren Seiten reichen nicht bis zur längsten: ' + T(SN[o[0]] + ' + ' + SN[o[1]] + ' = ' + cm(s[o[0]] + s[o[1]]) + ' \\lt ' + SN[o[2]] + ' = ' + cm(s[o[2]])) + ' (Dreiecksungleichung). Es gibt kein Dreieck.';
+  }
+  if (f === 'WWW') {
+    const su = w[0] + w[1] + w[2];
+    return n === 'unendlich' ? 'Drei Winkel legen nur die Form fest, nicht die Grösse: Jedes vergrösserte oder verkleinerte Dreieck passt. Diese Dreiecke sind ähnlich, aber nicht kongruent.'
+      : 'Die drei Winkel ergeben zusammen ' + T(gr(su)) + ', nicht ' + T('180^\\circ') + '. Es gibt kein Dreieck.';
+  }
+  if (f === 'SWS') return 'Zwei Seiten und der Winkel dazwischen legen das Dreieck eindeutig fest (SWS).';
+  if (f === 'WSW' || f === 'WWS') {
+    const gw = geg.filter(g => g.art === 'w'), su = gw[0].wert + gw[1].wert;
+    return n ? 'Die zwei Winkel ergeben zusammen ' + T(gr(su) + ' \\lt 180^\\circ') + '; der dritte ist ' + T(gr(180 - su)) + '. Damit ist das Dreieck eindeutig (' + f + ').'
+      : 'Die zwei Winkel ergeben zusammen ' + T(gr(su) + ' \\ge 180^\\circ') + '. Für den dritten Winkel bleibt nichts: Es gibt kein Dreieck.';
+  }
+  const k = w.findIndex(x => x !== null), j = [0, 1, 2].find(x => x !== k && s[x] !== null), h = s[j] * Math.sin(rad(w[k]));
+  if (f === 'SsW') return 'Der Winkel ' + T(WN[k]) + ' liegt der längeren Seite ' + T(SN[k]) + ' gegenüber. Der Kreis mit Radius ' + T(SN[k]) + ' trifft den freien Schenkel nur einmal: genau ein Dreieck (SsW).';
+  const hT = T('h = ' + SN[j] + ' \\cdot \\sin ' + WN[k] + ' \\approx ' + cm(h));
+  if (n === 2) return 'Der Winkel ' + T(WN[k]) + ' liegt der kürzeren Seite ' + T(SN[k]) + ' gegenüber. Der Abstand vom Ende von ' + T(SN[j]) + ' zum freien Schenkel ist ' + hT + '. Weil ' + T('h \\lt ' + SN[k] + ' \\lt ' + SN[j]) + ', schneidet der Kreis mit Radius ' + T(SN[k]) + ' den Schenkel zweimal: zwei Dreiecke.';
+  if (n === 1) return 'Der Winkel ' + T(WN[k]) + ' liegt der kürzeren Seite ' + T(SN[k]) + ' gegenüber, und ' + T(SN[k]) + ' ist genau so lang wie der Abstand ' + hT + '. Der Kreis berührt den Schenkel nur: genau ein Dreieck, und zwar ein rechtwinkliges.';
+  return 'Der Winkel ' + T(WN[k]) + ' liegt der kürzeren Seite ' + T(SN[k]) + ' gegenüber. Der Abstand vom Ende von ' + T(SN[j]) + ' zum freien Schenkel ist ' + hT + ', also länger als ' + T(SN[k] + ' = ' + cm(s[k])) + '. Der Kreis erreicht den Schenkel nicht: Es gibt kein Dreieck.';
+}
+
+// Womit beginnt die Rechnung? ok-Liste und Rechnung zum gewählten Satz
+const SAETZE = { cos: 'Cosinussatz', sin: 'Sinussatz', summe: 'Winkelsumme', pyth: 'Satz des Pythagoras' };
+// WSW: g5.3 ordnet den Fall dem Sinussatz zu, mit der Winkelsumme als Vorstufe; beides gilt.
+function satzOk(f) { return { SSS: ['cos'], SWS: ['cos'], WSW: ['summe', 'sin'], WWS: ['sin', 'summe'], SsW: ['sin'], sSW: ['sin'] }[f] || []; }
+function satzGrund(geg, satz) {
+  const nw = geg.filter(g => g.art === 'w').length, paar = geg.some(g => g.art === 's' && geg.some(h => h.art === 'w' && h.i === g.i));
+  if (satz === 'cos') return 'Der Cosinussatz braucht drei Seiten oder zwei Seiten mit dem Winkel dazwischen. Gegeben sind hier ' + beschreibung(geg) + '.';
+  if (satz === 'sin') return paar ? 'Der Sinussatz geht hier, ist aber nicht der erste Schritt.' : 'Der Sinussatz braucht eine Seite und ihren Gegenwinkel als Paar. Hier ist zu keiner gegebenen Seite der Gegenwinkel bekannt.';
+  if (satz === 'summe') return 'Die Winkelsumme hilft erst, wenn zwei Winkel bekannt sind. Gegeben ist hier ' + (nw === 0 ? 'kein Winkel' : 'nur ein Winkel') + '.';
+  return 'Der Satz des Pythagoras gilt nur im rechtwinkligen Dreieck. Hier ist kein rechter Winkel gegeben.';
+}
+// Erste Rechnung als TeX-Zeilen und der berechnete Wert (für den Selbsttest)
+function rechnung(geg, satz) {
+  const s = [null, null, null], w = [null, null, null];
+  for (const g of geg) (g.art === 's' ? s : w)[g.i] = g.wert;
+  const L = loese(geg);
+  if (satz === 'cos' && s.every(x => x !== null)) {
+    const k = [0, 1, 2].sort((x, y) => s[y] - s[x])[0], [i, j] = [0, 1, 2].filter(x => x !== k), wert = L[0].w[k];
+    return { zeilen: ['\\cos ' + WN[k] + ' = \\dfrac{' + SN[i] + '^2 + ' + SN[j] + '^2 - ' + SN[k] + '^2}{2 \\cdot ' + SN[i] + ' \\cdot ' + SN[j] + '} = \\dfrac{' + zahl(s[i]) + '^2 + ' + zahl(s[j]) + '^2 - ' + zahl(s[k]) + '^2}{2 \\cdot ' + zahl(s[i]) + ' \\cdot ' + zahl(s[j]) + '}',
+      WN[k] + ' \\approx ' + gr(Math.round(wert * 10) / 10)], name: 'w' + k, wert };
+  }
+  if (satz === 'cos') {
+    const k = w.findIndex(x => x !== null), [i, j] = [0, 1, 2].filter(x => x !== k), wert = L[0].s[k];
+    return { zeilen: [SN[k] + '^2 = ' + SN[i] + '^2 + ' + SN[j] + '^2 - 2 \\cdot ' + SN[i] + ' \\cdot ' + SN[j] + ' \\cdot \\cos ' + WN[k] + ' = ' + zahl(s[i]) + '^2 + ' + zahl(s[j]) + '^2 - 2 \\cdot ' + zahl(s[i]) + ' \\cdot ' + zahl(s[j]) + ' \\cdot \\cos ' + gr(w[k]),
+      SN[k] + ' \\approx ' + cm(Math.round(wert * 100) / 100)], name: 's' + k, wert };
+  }
+  if (satz === 'summe') {
+    const k = w.findIndex(x => x === null), [i, j] = [0, 1, 2].filter(x => x !== k), wert = 180 - w[i] - w[j];
+    return { zeilen: [WN[k] + ' = 180^\\circ - ' + WN[i] + ' - ' + WN[j] + ' = 180^\\circ - ' + gr(w[i]) + ' - ' + gr(w[j]) + ' = ' + gr(wert)], name: 'w' + k, wert };
+  }
+  // Sinussatz: Paar (s[k], w[k]); gesucht ist bei SsW/sSW der Winkel gegenüber der zweiten Seite, bei WWS die Seite gegenüber dem zweiten Winkel.
+  // WSW hat kein Paar: zuerst der dritte Winkel über die Winkelsumme, dann eine Seite.
+  let vor = [], k = [0, 1, 2].find(x => s[x] !== null && w[x] !== null);
+  if (k === undefined) {
+    const v = rechnung(geg, 'summe'); vor = v.zeilen; k = +v.name[1]; w[k] = v.wert;
+  }
+  const j = [0, 1, 2].find(x => x !== k && s[x] !== null);
+  if (j !== undefined) {
+    const sinJ = s[j] * Math.sin(rad(w[k])) / s[k], w1 = L[0].w[j];
+    const zeilen = ['\\sin ' + WN[j] + ' = \\dfrac{' + SN[j] + ' \\cdot \\sin ' + WN[k] + '}{' + SN[k] + '} = \\dfrac{' + zahl(s[j]) + ' \\cdot \\sin ' + gr(w[k]) + '}{' + zahl(s[k]) + '} \\approx ' + zahl(sinJ, 3)];
+    zeilen.push(L.length === 2 ? WN[j] + '_1 \\approx ' + gr(Math.round(w1 * 10) / 10) + ', \\quad ' + WN[j] + '_2 = 180^\\circ - ' + WN[j] + '_1 \\approx ' + gr(Math.round(L[1].w[j] * 10) / 10) : WN[j] + ' \\approx ' + gr(Math.round(w1 * 10) / 10));
+    return { zeilen, name: 'w' + j, wert: w1, wert2: L.length === 2 ? L[1].w[j] : null };
+  }
+  const i = [0, 1, 2].find(x => x !== k && w[x] !== null), wert = L[0].s[i];
+  return { zeilen: vor.concat([SN[i] + ' = \\dfrac{' + SN[k] + ' \\cdot \\sin ' + WN[i] + '}{\\sin ' + WN[k] + '} = \\dfrac{' + zahl(s[k]) + ' \\cdot \\sin ' + gr(w[i]) + '}{\\sin ' + gr(w[k]) + '} \\approx ' + cm(Math.round(wert * 100) / 100)]), name: 's' + i, wert };
+}
+
+// ── Erzeuger ── Grunddreieck: α, β ganzzahlig, c auf 0.1; Seiten gerundet. Dann werden die Ecken umbenannt.
+function grund() {
+  let al, be; do { al = zuf(30, 105); be = zuf(30, 105); } while (al + be > 150);
+  const c = z1(4 + Math.random() * 5), q = c / Math.sin(rad(180 - al - be));
+  return { s: [z1(q * Math.sin(rad(al))), z1(q * Math.sin(rad(be))), c], w: [al, be, 180 - al - be] };
+}
+const S_ = (i, wert) => ({ art: 's', i, wert }), W_ = (i, wert) => ({ art: 'w', i, wert });
+function umbenennen(geg) {
+  const p = wahl([[0, 1, 2], [1, 2, 0], [2, 0, 1], [1, 0, 2], [0, 2, 1], [2, 1, 0]]);
+  return geg.map(g => ({ art: g.art, i: p[g.i], wert: g.wert })).sort((x, y) => (x.art === y.art ? x.i - y.i : x.art === 's' ? -1 : 1));
+}
+const ERZ = {
+  SSS: () => { const d = grund(); return [S_(0, d.s[0]), S_(1, d.s[1]), S_(2, d.s[2])]; },
+  SWS: () => { const d = grund(); return [S_(1, d.s[1]), S_(2, d.s[2]), W_(0, d.w[0])]; },
+  WSW: () => { const d = grund(); return [S_(2, d.s[2]), W_(0, d.w[0]), W_(1, d.w[1])]; },
+  WWS: () => { const d = grund(); return [S_(0, d.s[0]), W_(0, d.w[0]), W_(1, d.w[1])]; },
+  SsW: () => { let d; do d = grund(); while (Math.abs(d.s[0] - d.s[1]) < 0.5); const k = d.s[0] > d.s[1] ? 0 : 1; return [S_(0, d.s[0]), S_(1, d.s[1]), W_(k, d.w[k])]; },
+  sSW2: () => { const al = zuf(25, 60), b = z1(5 + Math.random() * 4), h = b * Math.sin(rad(al)); let a; do a = z1(h + 0.3 + Math.random() * (b - h - 0.6)); while (a <= h + 0.25 || a >= b - 0.25); return [S_(0, a), S_(1, b), W_(0, al)]; },
+  sSW1: () => { const a = wahl([2, 2.5, 3, 3.5, 4, 4.5]); return [S_(0, a), S_(1, 2 * a), W_(0, 30)]; },
+  sSW0: () => { const al = zuf(30, 60), b = z1(5 + Math.random() * 4), h = b * Math.sin(rad(al)); const a = z1(Math.max(1, h - 0.4 - Math.random() * 1.5)); return [S_(0, a), S_(1, b), W_(0, al)]; },
+  SSS0: () => { const a = z1(2 + Math.random() * 3), b = z1(2 + Math.random() * 3); return [S_(0, a), S_(1, b), S_(2, z1(a + b + 0.4 + Math.random() * 2))]; },
+  WSW0: () => { const al = zuf(80, 120), be = zuf(185 - al, 210 - al); return [S_(2, z1(4 + Math.random() * 4)), W_(0, al), W_(1, be)]; },
+  WWS0: () => { const al = zuf(80, 120), be = zuf(185 - al, 210 - al); return [S_(0, z1(4 + Math.random() * 4)), W_(0, al), W_(1, be)]; },
+  WWW: () => { const d = grund(); return [W_(0, d.w[0]), W_(1, d.w[1]), W_(2, d.w[2])]; },
+  WWW0: () => { const d = grund(), x = wahl([-1, 1]) * zuf(8, 25); return [W_(0, d.w[0]), W_(1, d.w[1]), W_(2, d.w[2] + x)]; },
+};
+const THEMEN = {
+  eindeutig: { name: 'Eindeutige Fälle', erz: ['SSS', 'SWS', 'WSW', 'WWS', 'SsW'] },
+  ssw: { name: 'Zwei Seiten und ein Winkel', erz: ['SsW', 'sSW2', 'sSW2', 'sSW1', 'sSW0', 'SWS'] },
+  grenz: { name: 'Kein Dreieck oder viele', erz: ['SSS0', 'WSW0', 'WWS0', 'WWW', 'WWW0', 'SSS', 'WSW'] },
+  satz: { name: 'Womit rechnen?', erz: ['SSS', 'SWS', 'WSW', 'WWS', 'SsW', 'sSW2'] },
+};
+const ANZAHL = { 0: 'kein Dreieck', 1: 'genau ein Dreieck', 2: 'zwei Dreiecke', unendlich: 'unendlich viele, nur die Form ist fest' };
+function aufgabe(themen) {
+  const th = wahl(themen), art = wahl(THEMEN[th].erz), geg = umbenennen(ERZ[art]());
+  const a = { thema: th, art, geg, fall: fallVon(geg), anzahl: anzahl(geg), loes: loese(geg) };
+  a.schritte = ['fall', 'anzahl'];
+  if (th === 'satz' && a.anzahl !== 0 && a.anzahl !== 'unendlich') a.schritte.push('satz');
+  return a;
+}
+// Bewertung einer Wahl im Schritt: ok | x mit Grund
+function bewerte(a, schritt, v) {
+  if (schritt === 'fall') return v === a.fall ? { st: 'ok' } : { st: 'x', grund: DEF[v] + ' Gegeben sind hier ' + beschreibung(a.geg) + ': das ist ' + a.fall + '.' };
+  if (schritt === 'anzahl') return String(v) === String(a.anzahl) ? { st: 'ok' } : { st: 'x', grund: erklaerung(a.geg) };
+  return satzOk(a.fall).includes(v) ? { st: 'ok' } : { st: 'x', grund: satzGrund(a.geg, v) };
+}
+const L_KONG = ['../grundlagen/g5-2a-dreiecke.html#kongruenz', '5.2a Kongruenzsätze'];
+const L_STRAT = ['../grundlagen/g5-3-trigonometrische-berechnungen.html#strategie', '5.3 Welcher Satz?'];
+const FEHLER = {
+  fall: ['Kongruenzsatz erkennen', L_KONG], anzahl: ['Wie viele Dreiecke?', L_KONG], ssw: ['Zwei Seiten und ein Winkel (SsW, sSW)', L_KONG],
+  grenz: ['Dreiecksungleichung und Winkelsumme', L_KONG], satz: ['Den passenden Satz wählen', L_STRAT],
+};
+// ── KERN:ENDE ───────────────────────────────────────────────────
+
+// ── Skizze der gegebenen Stücke (nicht massstäblich) und Bild der Lösungen (massstäblich) ──
+const GR = { '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ' };
+const GRUEN = '#1f6b3a', GRUEN2 = '#d8f0e2', TINTE = '#1d1d1b', GRAU = '#8a8578', BLAU = '#1a4f8a';
+const F1 = v => v.toFixed(1);
+function bogen(S, A, B, r, farbe, fuell) {
+  const ua = Math.atan2(A[1] - S[1], A[0] - S[0]), ub = Math.atan2(B[1] - S[1], B[0] - S[0]);
+  let d = ub - ua; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+  const P1 = [S[0] + r * Math.cos(ua), S[1] + r * Math.sin(ua)], P2 = [S[0] + r * Math.cos(ua + d), S[1] + r * Math.sin(ua + d)];
+  return { pfad: '<path d="M' + F1(S[0]) + ' ' + F1(S[1]) + ' L' + F1(P1[0]) + ' ' + F1(P1[1]) + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + F1(P2[0]) + ' ' + F1(P2[1]) + ' Z" fill="' + fuell + '" stroke="' + farbe + '" stroke-width="1.5"/>', mitte: ua + d / 2 };
+}
+const txt = (x, y, t, farbe, gr = 13, an = 'middle', fett = true, kursiv = false) => '<text x="' + F1(x) + '" y="' + F1(y) + '" font-size="' + gr + '"' + (fett ? ' font-weight="700"' : '') + (kursiv ? ' font-style="italic"' : '') + ' text-anchor="' + an + '" fill="' + farbe + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + t + '</text>';
+function skizze(a) {
+  const P = [[40, 175], [330, 175], [140, 30]], g = { s: {}, w: {} };   // Ecken A, B, C im Bild (y nach unten)
+  for (const x of a.geg) g[x.art][x.i] = x.wert;
+  let o = '<svg viewBox="0 0 370 205" role="img" aria-label="Skizze des Dreiecks mit den gegebenen Stücken">';
+  o += '<polygon points="' + P.map(p => p.join(',')).join(' ') + '" fill="#fbfaf6" stroke="' + TINTE + '" stroke-width="2"/>';
+  let lab = '';
+  for (let i = 0; i < 3; i++) {   // Winkel bei Ecke i
+    const S = P[i], A = P[(i + 1) % 3], B = P[(i + 2) % 3];
+    if (g.w[i] !== undefined) { const b = bogen(S, A, B, 26, GRUEN, GRUEN2); o += b.pfad; lab += txt(S[0] + 46 * Math.cos(b.mitte), S[1] + 46 * Math.sin(b.mitte) + 4, GR[WN[i]] + ' = ' + zahl(g.w[i]) + '°', GRUEN); }
+    else { const m = bogen(S, A, B, 1, GRAU, 'none').mitte; lab += txt(S[0] + 22 * Math.cos(m), S[1] + 22 * Math.sin(m) + 4, GR[WN[i]], GRAU, 12, 'middle', false); }
+    const Q = P[(i + 1) % 3], R = P[(i + 2) % 3], M = [(Q[0] + R[0]) / 2, (Q[1] + R[1]) / 2], Z = [170, 127], v = [M[0] - Z[0], M[1] - Z[1]], L = Math.hypot(...v);
+    const an = v[0] / L > 0.4 ? 'start' : v[0] / L < -0.4 ? 'end' : 'middle';
+    if (g.s[i] !== undefined) { o += '<line x1="' + Q[0] + '" y1="' + Q[1] + '" x2="' + R[0] + '" y2="' + R[1] + '" stroke="' + GRUEN + '" stroke-width="4"/>'; lab += txt(M[0] + v[0] / L * 10, M[1] + v[1] / L * 14 + 4, SN[i] + ' = ' + zahl(g.s[i]) + ' cm', GRUEN, 13, an); }
+    else lab += txt(M[0] + v[0] / L * 10, M[1] + v[1] / L * 14 + 4, SN[i], GRAU, 13, an, false, true);
+  }
+  ['A', 'B', 'C'].forEach((n, i) => { const v = [P[i][0] - 170, P[i][1] - 127], L = Math.hypot(...v); lab += txt(P[i][0] + v[0] / L * 14, P[i][1] + v[1] / L * 14 + 5, n, TINTE, 14, 'middle', false, true); });
+  return o + lab + txt(365, 200, 'Skizze, nicht massstäblich', GRAU, 11, 'end', false) + '</svg>';
+}
+// Lösungen massstäblich: Ecke k mit dem gegebenen Winkel im Ursprung, Seite j (zu Ecke m) waagrecht, freier Schenkel unter w[k]
+function loesungsBild(a) {
+  const L = a.loes;
+  if (L !== 'unendlich' && !L.length) return '';
+  const liste = L === 'unendlich' ? [{ s: [3, 3 * Math.sin(rad(a.geg[1].wert)) / Math.sin(rad(a.geg[0].wert)), 0], w: a.geg.map(g => g.wert) }] : L;
+  if (L === 'unendlich') { const d = liste[0]; d.s[2] = 3 * Math.sin(rad(d.w[2])) / Math.sin(rad(d.w[0])); liste.push({ s: d.s.map(x => x * 0.6), w: d.w }); }
+  const gw = a.geg.find(g => g.art === 'w'), k = gw ? gw.i : 0;
+  const gs = a.geg.find(g => g.art === 's' && g.i !== k), j = gs ? gs.i : (k + 1) % 3, m = 3 - k - j;
+  const D = liste.map(d => { const E = []; E[k] = [0, 0]; E[m] = [d.s[j], 0]; E[j] = [d.s[m] * Math.cos(rad(d.w[k])), d.s[m] * Math.sin(rad(d.w[k]))]; return E; });
+  const pk = D.flat(), x0 = Math.min(...pk.map(p => p[0])), x1 = Math.max(...pk.map(p => p[0])), y1 = Math.max(...pk.map(p => p[1]));
+  const sk = Math.min(220 / (x1 - x0 || 1), 130 / (y1 || 1)), X = p => [20 + (p[0] - x0) * sk, 20 + (y1 - p[1]) * sk];
+  const B = Math.round((x1 - x0) * sk + 40), H = Math.round(y1 * sk + 40);
+  let o = '<svg viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="Die möglichen Dreiecke, massstäblich">';
+  if (a.fall === 'sSW' || a.fall === 'SsW') {   // Zirkelkreis um die Ecke m mit Radius s[k]
+    const M = X(D[0][m]); o += '<circle cx="' + F1(M[0]) + '" cy="' + F1(M[1]) + '" r="' + F1(a.geg.find(g => g.art === 's' && g.i === k).wert * sk) + '" fill="none" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4 4"/>';
+  }
+  D.forEach((E, n) => { o += '<polygon points="' + E.map(p => X(p).map(F1).join(',')).join(' ') + '" fill="' + (n ? 'none' : GRUEN2) + '" stroke="' + (n ? BLAU : GRUEN) + '" stroke-width="2"' + (n ? ' stroke-dasharray="6 4"' : '') + '/>'; });
+  const zwei = a.anzahl === 2;   // bei WWW ist das zweite Dreieck nur ein Beispiel: ohne Namen
+  D.forEach((E, n) => E.forEach((p, i) => { if (n && (!zwei || i === k || i === m)) return; const P = X(p); o += txt(P[0] + (i === k ? -10 : i === m ? 10 : 0), P[1] + (i === j ? -6 : 16), 'ABC'[i] + (zwei && i === j ? '₁₂'[n] : ''), n ? BLAU : TINTE, 13, 'middle', false, true); }));
+  return o + '</svg>';
+}
+
+// ── Oberfläche ──
+const $ = id => document.getElementById(id);
+let mjKette = Promise.resolve();
+function setzen(el, html) {
+  mjKette = mjKette.then(() => {
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([el]);
+    el.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([el]);
+  }).catch(() => {});
+}
+const RUNDE = 10;
+let themen = new Set(['eindeutig', 'ssw', 'grenz']);
+try {
+  const m = /thema=([a-z,]+)/.exec(location.hash);
+  if (m) { const t = m[1].split(',').filter(x => THEMEN[x]); if (t.length) themen = new Set(t); }
+} catch (e) {}
+const themenBox = $('ko-themen');
+for (const [k, t] of Object.entries(THEMEN)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tr-opt' + (themen.has(k) ? ' aktiv' : ''); b.dataset.t = k; b.textContent = t.name;
+  b.setAttribute('aria-pressed', String(themen.has(k)));
+  themenBox.appendChild(b);
+}
+const FRAGE = { fall: 'Welcher Fall liegt vor?', anzahl: 'Wie viele Dreiecke passen zu diesen Stücken?', satz: 'Womit beginnt die Rechnung?' };
+const OPTIONEN = {
+  fall: () => FAELLE.map(f => [f, f]),
+  anzahl: () => Object.entries(ANZAHL),
+  satz: () => Object.entries(SAETZE),
+};
+let A = null, k = 0, weg = [], nr = 0, fertig = false, hilfe = false, start = 0, tick = null, fehlerInAufgabe = 0, fehlSchritt = 0, letztes = '';
+let stand = { ok: 0, fehl: 0, codes: {} };
+function zeit() { const s = Math.floor((Date.now() - start) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function zeigeZahlen() {
+  $('ko-z-nr').textContent = Math.min(nr, RUNDE) + ' / ' + RUNDE;
+  $('ko-z-ok').textContent = stand.ok;
+  $('ko-z-fehl').textContent = stand.fehl;
+  $('ko-z-zeit').textContent = zeit();
+  $('ko-kurz').textContent = Math.min(nr, RUNDE) + '/' + RUNDE + ' · ' + stand.ok + ' auf Anhieb';
+}
+const AUF = '<' + 'div class="tr-schritt">', ZU = '</' + 'div>';   // getrennt notiert, sonst zählt die div-Bilanz des Pre-Flights falsch
+const wegHtml = () => weg.map(w => AUF + '<div class="tr-schritt-kopf">' + w.kopf + '</div>' + w.inhalt + ZU).join('');
+function zeigeSchritt() {
+  setzen($('ko-weg'), wegHtml());
+  if (weg.length) mjKette.then(() => trNachUnten($('ko-flaeche'))); else $('ko-flaeche').scrollTop = 0;
+  if (fertig) { $('ko-schritt').hidden = true; return; }
+  $('ko-schritt').hidden = false;
+  const sch = A.schritte[k];
+  setzen($('ko-frage'), (A.schritte.length > 1 ? 'Schritt ' + (k + 1) + ' von ' + A.schritte.length + ': ' : '') + FRAGE[sch]);
+  setzen($('ko-optionen'), '<div class="tr-wahlen' + (sch === 'fall' ? ' tr-kurz' : '') + '">' + OPTIONEN[sch]().map(([v, t], i) => '<button type="button" class="tr-wahl" data-v="' + v + '"><span class="tr-nr">' + (i + 1) + '</span><span>' + t + '</span></button>').join('') + '</div>');
+  mjKette.then(() => { const b = $('ko-optionen').querySelector('.tr-wahl'); if (b) b.focus({ preventScroll: true }); });
+}
+function meldung(cls, html) { $('ko-rueck').className = 'tr-rueck' + (cls ? ' ' + cls : ''); setzen($('ko-rueck'), html); }
+function neueAufgabe() {
+  if (nr >= RUNDE) return bilanz();
+  nr++;
+  let a; do a = aufgabe([...themen]); while (JSON.stringify(a.geg) === letztes);
+  A = a; letztes = JSON.stringify(a.geg); k = 0; weg = []; fertig = false; hilfe = false; fehlerInAufgabe = 0; fehlSchritt = 0;
+  $('ko-nr').textContent = 'Aufgabe ' + nr + ' / ' + RUNDE;
+  $('ko-thema').textContent = THEMEN[a.thema].name;
+  setzen($('ko-auftrag'), 'Gegeben: ' + a.geg.map(g => T(stueckTex(g))).join(', ') + '.');
+  $('ko-skizze').innerHTML = skizze(a);
+  meldung('', '');
+  $('ko-weiter-box').hidden = true; $('ko-naechster').disabled = false;
+  zeigeSchritt(); zeigeZahlen();
+}
+function fehler(code) { fehlerInAufgabe++; stand.fehl++; stand.codes[code] = (stand.codes[code] || 0) + 1; }
+const code = sch => (sch !== 'anzahl' ? sch : A.thema === 'ssw' || A.thema === 'grenz' ? A.thema : 'anzahl');
+// Schritt abschliessen und in «Dein Weg» schreiben
+function schrittFertig(v, vorher) {
+  const sch = A.schritte[k];
+  if (sch === 'fall') weg.push({ kopf: 'Schritt ' + (k + 1) + ' · Fall: ' + A.fall, inhalt: '<div class="tr-text">' + DEF[A.fall] + ' Gegeben sind ' + beschreibung(A.geg) + '.</div>' });
+  if (sch === 'anzahl') {
+    const bild = loesungsBild(A);
+    weg.push({ kopf: 'Schritt ' + (k + 1) + ' · Anzahl: ' + ANZAHL[A.anzahl], inhalt: (bild ? '<div class="tr-bild">' + bild + '<p>' + (A.anzahl === 2 ? 'Beide Dreiecke, massstäblich (das zweite gestrichelt).' : A.anzahl === 'unendlich' ? 'Zwei von unendlich vielen ähnlichen Dreiecken.' : 'Das Dreieck, massstäblich.') + '</p></div>' : '') + '<div class="tr-text">' + erklaerung(A.geg) + '</div>' });
+  }
+  if (sch === 'satz') {
+    const r = rechnung(A.geg, v);
+    weg.push({ kopf: 'Schritt ' + (k + 1) + ' · ' + SAETZE[v], inhalt: r.zeilen.map(z => '<div class="tr-zeile">\\(\\displaystyle ' + z + '\\)</div>').join('') });
+  }
+  k++; fehlSchritt = 0;
+  if (k >= A.schritte.length) {
+    fertig = true;
+    const wie = fehlerInAufgabe ? 'Fertig, mit ' + fehlerInAufgabe + ' Fehlgriff' + (fehlerInAufgabe > 1 ? 'en' : '') + (hilfe ? ' und gezeigten Schritten.' : '.') : hilfe ? 'Fertig, mit gezeigten Schritten.' : '✓ Fertig — alles auf Anhieb.';
+    meldung(fehlerInAufgabe || hilfe ? 'fast' : 'richtig', (vorher || '') + '<p>' + wie + '</p>');
+    if (!fehlerInAufgabe && !hilfe) stand.ok++;
+    zeigeSchritt();
+    $('ko-weiter-box').hidden = false; $('ko-naechster').disabled = true;
+    zeigeZahlen();
+    mjKette.then(() => $('ko-weiter').focus());
+    return;
+  }
+  meldung(vorher ? (vorher.startsWith('<p>✓') ? 'richtig' : 'falsch') : '', vorher || '');
+  zeigeSchritt();
+}
+function waehle(v) {
+  if (fertig) return;
+  const b = $('ko-optionen').querySelector('[data-v="' + v + '"]');
+  if (!b || b.disabled) return;
+  const sch = A.schritte[k], e = bewerte(A, sch, v);
+  if (e.st === 'ok') return schrittFertig(v, '<p>✓ ' + (sch === 'fall' ? A.fall : sch === 'anzahl' ? ANZAHL[A.anzahl] : SAETZE[v]) + '</p>');
+  b.disabled = true; b.classList.add('tr-falsch'); fehler(code(sch)); fehlSchritt++;
+  const html = '<p>✗ ' + e.grund + '</p>';
+  // Fall und Anzahl: Die Begründung nennt die Lösung, also gleich weiter. Satz: zweiter Versuch, beim dritten gezeigt.
+  if (sch !== 'satz' || fehlSchritt >= 3) return schrittFertig(sch === 'satz' ? satzOk(A.fall)[0] : v, html + (sch === 'satz' ? '<p>Passend ist hier: ' + SAETZE[satzOk(A.fall)[0]] + '.</p>' : ''));
+  meldung('falsch', html + (fehlSchritt === 2 ? '<p>Tipp: Cosinussatz bei SSS und SWS, Sinussatz bei einem Paar aus Seite und Gegenwinkel, die Winkelsumme bei zwei bekannten Winkeln.</p>' : ''));
+}
+function naechsterSchritt() {
+  if (fertig || !A) return;
+  const sch = A.schritte[k];
+  hilfe = true;
+  schrittFertig(sch === 'satz' ? satzOk(A.fall)[0] : null, '<p>Gezeigt: ' + FRAGE[sch] + '</p>');
+  if (!fertig) $('ko-rueck').className = 'tr-rueck fast';
+}
+function bilanz() {
+  clearInterval(tick);
+  const top = Object.entries(stand.codes).sort((u, v) => v[1] - u[1]).slice(0, 3);
+  let html = '<h2>Runde fertig</h2><p>' + stand.ok + ' von ' + RUNDE + ' ohne Fehlgriff · ' + stand.fehl + ' Fehlgriffe · Zeit ' + zeit() + '</p>';
+  if (top.length) html += '<p>Wo es geklemmt hat:</p><ul>' + top.map(([c, n]) => '<li><strong>' + FEHLER[c][0] + '</strong>' + (n > 1 ? ' (' + n + '×)' : '') + ' — nachlesen in <a href="' + FEHLER[c][1][0] + '">' + FEHLER[c][1][1] + '</a></li>').join('') + '</ul>';
+  else if (stand.ok === RUNDE) html += '<p>Alles selbst und ohne Fehlgriff — stark.</p>';
+  html += '<div class="tr-weiter-box"><button type="button" class="tr-btn tr-weiter" id="ko-nochmal">Neue Runde</button></div>';
+  $('ko-aufgabe').hidden = true; $('ko-bilanz').hidden = false;
+  setzen($('ko-bilanz'), html);
+  mjKette.then(() => $('ko-nochmal').focus());
+}
+function neueRunde() {
+  nr = 0; stand = { ok: 0, fehl: 0, codes: {} }; letztes = '';
+  start = Date.now(); clearInterval(tick); tick = setInterval(zeigeZahlen, 1000);
+  $('ko-aufgabe').hidden = false; $('ko-bilanz').hidden = true;
+  neueAufgabe();
+}
+$('ko-optionen').addEventListener('click', e => { const b = e.target.closest('.tr-wahl'); if (b) waehle(b.dataset.v); });
+$('ko-weiter').addEventListener('click', neueAufgabe);
+$('ko-naechster').addEventListener('click', naechsterSchritt);
+$('ko-neu').addEventListener('click', neueRunde);
+$('ko-bilanz').addEventListener('click', e => { if (e.target.closest('#ko-nochmal')) neueRunde(); });
+themenBox.addEventListener('click', e => {
+  const b = e.target.closest('.tr-opt'); if (!b) return;
+  const t = b.dataset.t;
+  if (themen.has(t) && themen.size === 1) return;
+  if (themen.has(t)) themen.delete(t); else themen.add(t);
+  b.classList.toggle('aktiv', themen.has(t));
+  b.setAttribute('aria-pressed', String(themen.has(t)));
+  neueRunde();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' && fertig && !$('ko-weiter-box').hidden && !e.target.closest('button, a, summary')) { e.preventDefault(); neueAufgabe(); return; }
+  if (!fertig && /^[1-9]$/.test(e.key) && !$('ko-aufgabe').hidden) { const o = OPTIONEN[A.schritte[k]]()[+e.key - 1]; if (o) { e.preventDefault(); waehle(o[0]); } }
+  if (!fertig && (e.key === 'n' || e.key === 'N') && !$('ko-aufgabe').hidden) { e.preventDefault(); naechsterSchritt(); }
+});
+const breit = matchMedia('(min-width: 901px)');
+function seiteOffen() { $('ko-seite-det').open = breit.matches; }
+if (breit.addEventListener) breit.addEventListener('change', seiteOffen);
+seiteOffen();
+if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(neueRunde);
+else window.addEventListener('load', neueRunde);
+</script>
+</body>
+</html>

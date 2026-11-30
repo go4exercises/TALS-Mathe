@@ -343,7 +343,7 @@ def run_deep(file_args, rep):
     # Selbsttests der Werkzeuge (werkzeuge/*.html), je ein scripts/verify_<name>.js;
     # verify_praesentationen.js prueft alle Praesentationen (Laufzeit, Formelsatz der Skript-Texte)
     for name in ("strategietrainer", "rechentrainer", "einheitskreistrainer", "termtrainer", "gesetzetrainer", "systemtrainer", "parabeltrainer", "standardabweichung", "boxplot",
-                 "praesentationen", "sinussatz-cosinussatz", "einheitskreis", "schraegbild", "planimetrie"):
+                 "praesentationen", "sinussatz-cosinussatz", "einheitskreis", "schraegbild", "planimetrie", "winkeltrainer", "kongruenztrainer"):
         et = scripts / f"verify_{name}.js"
         if not et.is_file():
             continue

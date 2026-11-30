@@ -3,14 +3,14 @@
 Lädt nur, wenn Claude an Dateien in `werkzeuge/` arbeitet. Die Regeln für alle Simulationen und Werkzeuge stehen
 in der Haupt-`CLAUDE.md` (Projektstruktur), Aufbau und Eintragen in `HOWTO-werkzeuge.md`. Hier: die einzelnen Seiten.
 
-**Alle sieben Trainer laufen im gemeinsamen Rahmen** `trainer.css` + `trainer.js` (Klassen `tr-`, HOWTO-werkzeuge §3
+**Alle neun Trainer laufen im gemeinsamen Rahmen** `trainer.css` + `trainer.js` (Klassen `tr-`, HOWTO-werkzeuge §3
 «Trainer-Rahmen», Vorbild `systemtrainer.html`): Karte bis zum unteren Bildschirmrand, «Nächster Schritt» oben rechts
 im Kopf, Lösung wächst in der Arbeitsfläche unter der Aufgabe, Bedienleiste unten. Geprüft bei 1280×800 und 360×740:
 Karte ganz im Fenster, Seite scrollt nicht. Seiteneigenes `<style>` nur noch für Besonderheiten (Palette, Kreis,
 Phasen, Verlauf). Was mehrere Trainer brauchen, gehört in `trainer.css`, nicht in die Seiten. In Zeichenketten im
 Skript `'</div>'` nicht unausgeglichen notieren — die div-Bilanz des Pre-Flights zählt sie mit.
 
-**Alle sieben Trainer haben die Taste «Nächster Schritt»** (seit 11.10.2026): Sie deckt die Lösung Schritt für Schritt
+**Alle neun Trainer haben die Taste «Nächster Schritt»** (seit 11.10.2026): Sie deckt die Lösung Schritt für Schritt
 auf, jeder Schritt mit Kopf «Schritt n · Bezeichnung» (Regel bzw. Operation, nie nur «Schritt 2»). Zählt nicht als
 Fehler, aber nicht mehr als «auf Anhieb»; nach dem letzten Schritt ist die Aufgabe abgeschlossen (Notationstrainer:
 Karte dreht sich um und geht zurück in Fach 1). Eingabe-Trainer bilden die Schritte im Kern mit `schrittListe(a)`
@@ -73,6 +73,24 @@ meldet, wenn sie auseinanderlaufen.
   je Aufgabe vier Zufallswege über passende Schritte, nie eine Sackgasse, Ende beim Gauss-Ergebnis, jede Art von
   Schritt und Fehlgriff kommt vor; python3 prüft jede Zeile jedes Wegs gegen den Zeilenraum.
   `STATISTIK.widerspruch` muss 0 bleiben, sonst verwirft der Erzeuger kaputte Wege still.
+- `werkzeuge/winkeltrainer.html` (seit 30.11.2026, Idee aus der Präsentation Planimetrie): fehlende Winkel bestimmen und
+  begründen, in vier Themen (`#thema=geraden,dreieck,kreis,vieleck`): Winkel an Geraden (Scheitel-, Neben-, Stufen-,
+  Wechselwinkel), im Dreieck (Winkelsumme, Aussenwinkelsatz, Basiswinkel, Beweisfigur mit Parallele), am Kreis (Zentri- und
+  Peripheriewinkel, Thales) und «Vielecke, Viereck und Kreis» (Zentri-, Innenwinkel und Winkelsumme im regelmässigen
+  \(n\)-Eck, \(n\) aus dem Innenwinkel, Sehnenviereck, Tangentenviereck). Je Schritt zuerst die Begründung aus der Liste des
+  Themas (`REGELN`, Bewertung ok/um/x wie im Systemtrainer), dann der Wert (Denkfehler-Werte `falle`). Mehrschrittige Aufgaben
+  mit Hilfswinkel \(\varepsilon\). Jede Figur ist massstäblich aus denselben Zufallswerten gebaut wie die Aufgabe (`fig.winkel`
+  mit Scheitel, Schenkelpunkten und Wert). Peripheriewinkel und Thales stehen auf keiner Themenseite; die Bilanz verweist dafür
+  auf die Präsentation Planimetrie (`#thema=3`). Verlinkt aus g5.1 (`#typen`), g5.2a (`#darstellungen`), g5.2b (`#typen`).
+  Selbsttest `scripts/verify_winkeltrainer.js`: python3 misst jeden Winkel jeder Figur nach, dazu Winkelsumme, \(n\) und das
+  Tangentenviereck aus der Zeichnung; Denkfehler ≠ Lösung; die Seite wird in jsdom zwei Runden lang gespielt.
+- `werkzeuge/kongruenztrainer.html` (seit 30.11.2026): Zu drei gegebenen Stücken (Skizze, nicht massstäblich) den Fall wählen
+  (SSS, SWS, WSW, WWS, SsW, sSW, WWW — Schreibweise von g5.2a, WWS aus g5.3), dann die Anzahl Dreiecke (0, 1, 2, unendlich viele),
+  im Thema «Womit rechnen?» dazu den ersten Satz (Cosinus-, Sinussatz, Winkelsumme; bei WSW gelten Winkelsumme und
+  Sinussatz wie in g5.3). Danach die Dreiecke massstäblich, bei sSW mit Zirkelkreis. Themen `#thema=eindeutig,ssw,grenz,satz`.
+  Verlinkt aus g5.2a (`#kongruenz`) und g5.3 (`#strategie`). Selbsttest `scripts/verify_kongruenztrainer.js`: python3
+  konstruiert jedes Dreieck aus Koordinaten (Kreise, Strahlen, Kreis und Strahl), vergleicht Anzahl, Lösungen und die erste
+  Rechnung; die Seite wird je Thema zwei Runden lang gespielt.
 - `werkzeuge/parabeltrainer.html` (seit 29.10.2026): Geraden- und Parabeltrainer (GF 3.2, 3.3), **bewusste Ausnahme vom
   Trainer-Rahmen**: extern gebaut und auf Wunsch des Auftraggebers fast unverändert übernommen, mit eigenem `<style>`,
   ohne `nav.js`, `style.css` und Taste «Nächster Schritt». Er **öffnet in einem neuen Fenster**: Baustein auf g3.2

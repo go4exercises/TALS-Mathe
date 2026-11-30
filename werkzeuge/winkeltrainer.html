@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winkeltrainer — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Fehlende Winkel bestimmen und begründen: Scheitel-, Neben-, Stufen- und Wechselwinkel, Winkelsumme, Peripheriewinkel, Thales und regelmässige Vielecke.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/winkeltrainer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Winkeltrainer — fehlende Winkel bestimmen und begründen">
+<meta property="og:description" content="Fehlende Winkel bestimmen und begründen: Scheitel-, Neben-, Stufen- und Wechselwinkel, Winkelsumme, Peripheriewinkel, Thales und regelmässige Vielecke.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/winkeltrainer.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/werkzeuge/winkeltrainer.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/werkzeuge/winkeltrainer.html",
+   "name": "Winkeltrainer — fehlende Winkel bestimmen und begründen",
+   "description": "Fehlende Winkel bestimmen und begründen: Scheitel-, Neben-, Stufen- und Wechselwinkel, Winkelsumme, Peripheriewinkel, Thales und regelmässige Vielecke.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Winkel"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Winkelpaare"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Winkelsumme"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Peripheriewinkel"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Vielecke"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Übung"
+    }
+   ],
+   "keywords": "Mathematik, Winkel, Winkelpaare, Winkelsumme, Peripheriewinkel, Vielecke, Übung",
+   "learningResourceType": [
+    "Werkzeug",
+    "Übung"
+   ],
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer.css">
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+/* Winkeltrainer — Rahmen aus trainer.css, hier nur Seiteneigenes (Präfix wi-).
+   Figur: gegebene Winkel blau mit Wert, gesuchte orange mit Namen, gelöste grün. */
+.wi-figur svg { display:block; width:100%; max-width:400px; height:auto; margin:2px auto 6px; }
+.wi-reihe-name { font-size:1.05rem; }
+.wi-einheit { font-family:var(--sans); color:var(--tinte-2); }
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap tr-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">WZ · Werkzeuge</div>
+      <h1 class="pt-h1">Winkeltrainer</h1>
+      <p class="pt-untertitel">Fehlende Winkel bestimmen und begründen: an Geraden, im Dreieck, am Kreis und in Vielecken. Der Stoff dazu steht in <a href="../grundlagen/g5-1-grundlagen.html#winkelpaare">5.1 Winkelpaare</a>, <a href="../grundlagen/g5-2a-dreiecke.html#darstellungen">5.2a Dreiecke</a> und <a href="../grundlagen/g5-2b-vierecke.html#regelmaessige-vielecke">5.2b Vierecke</a>.</p>
+    </div>
+
+<div class="tr-karte" id="wi-karte">
+  <div class="tr-aufgabe" id="wi-aufgabe">
+    <div class="tr-kopf">
+      <div class="tr-tags"><span class="tr-tag" id="wi-nr"></span><span class="tr-tag tr-thema" id="wi-thema"></span></div>
+      <button type="button" class="tr-naechster" id="wi-naechster" title="Das Werkzeug zeigt Begründung und Rechnung des laufenden Schritts (Taste N)">Nächster Schritt<span class="tr-zaehler tr-nur-taste">N</span></button>
+    </div>
+    <div class="tr-flaeche" id="wi-flaeche">
+      <p class="tr-auftrag" id="wi-auftrag"></p>
+      <div class="tr-ausdruck wi-figur" id="wi-figur"></div>
+      <div class="tr-weg" id="wi-weg" aria-live="polite"></div>
+    </div>
+    <div class="tr-leiste">
+      <div id="wi-schritt">
+        <p class="tr-frage" id="wi-frage"></p>
+        <div id="wi-optionen" role="group" aria-label="Begründung wählen"></div>
+        <div id="wi-eingabe" hidden>
+          <div class="tr-reihe">
+            <label for="wi-wert" class="wi-reihe-name" id="wi-name"></label>
+            <input type="text" id="wi-wert" inputmode="decimal" autocomplete="off" spellcheck="false">
+            <span class="wi-einheit" id="wi-einheit">°</span>
+            <button type="button" class="tr-btn" id="wi-pruefen">Prüfen<span class="tr-taste">Enter</span></button>
+          </div>
+          <div class="tr-hinweis" id="wi-hinweis"></div>
+        </div>
+      </div>
+      <div class="tr-rueck" id="wi-rueck" aria-live="polite"></div>
+      <div class="tr-weiter-box" id="wi-weiter-box" hidden>
+        <button type="button" class="tr-btn tr-weiter" id="wi-weiter">Nächste Aufgabe →<span class="tr-taste">Enter</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tr-bilanz" id="wi-bilanz" hidden></div>
+</div>
+
+<div class="block block-def">
+  <div class="block-titel">📘 So funktioniert der Trainer</div>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Jede Figur ist massstäblich gezeichnet. Gegebene Winkel stehen blau mit ihrem Wert, gesuchte orange mit ihrem Namen.</p>
+  <ul>
+    <li><strong>Zuerst begründen:</strong> Wähle die Regel, die zum gesuchten Winkel führt. ✓ Sie passt, und du rechnest weiter. ≈ Erlaubt, aber ein Umweg: Das Werkzeug sagt, was kürzer ist. Das zählt nicht als Fehler. ✗ Die Regel passt hier nicht, mit Begründung. Beim zweiten Fehlgriff kommt ein Tipp, beim dritten die passende Regel.</li>
+    <li><strong>Dann rechnen:</strong> Gib den Wert ein. Typische Verwechslungen erkennt das Werkzeug, etwa Nebenwinkel statt Scheitelwinkel oder doppelt statt halb. Nach dem zweiten falschen Wert zeigt es die Rechnung.</li>
+    <li><strong>Mehrere Schritte:</strong> Manche Aufgaben brauchen einen Hilfswinkel, zum Beispiel \(\varepsilon\). Bestimme ihn zuerst; er wird dann in der Figur grün.</li>
+    <li><strong>Nächster Schritt:</strong> Das Werkzeug zeigt Begründung und Rechnung des laufenden Schritts. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehlgriff.</li>
+  </ul>
+  <p>Die Begründung wählst du auch mit den Zifferntasten, «Nächster Schritt» mit N. Am Ende der Runde siehst du, bei welchen Regeln es geklemmt hat, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
+</div>
+
+<details class="block block-merksatz" style="margin-top:10px">
+  <summary class="block-titel" style="cursor:pointer">⭐ Die Regeln auf einen Blick</summary>
+  <table class="ftb-tabelle" style="margin-top:8px">
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">An Geraden</td><td style="text-align:left;font-family:var(--sans)">Scheitelwinkel sind gleich gross, Nebenwinkel ergänzen sich zu \(180^\circ\). An Parallelen sind Stufenwinkel (F-Figur) und Wechselwinkel (Z-Figur) gleich gross.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Im Dreieck</td><td style="text-align:left;font-family:var(--sans)">\(\alpha + \beta + \gamma = 180^\circ\). Aussenwinkelsatz: \(\beta' = \alpha + \gamma\). Im gleichschenkligen Dreieck sind die Basiswinkel gleich gross.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Am Kreis</td><td style="text-align:left;font-family:var(--sans)">Der Zentriwinkel ist doppelt so gross wie der Peripheriewinkel über derselben Sehne. Peripheriewinkel über derselben Sehne und auf demselben Bogen sind gleich gross. Satz des Thales: Der Winkel im Halbkreis ist \(90^\circ\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Regelmässiges \(n\)-Eck</td><td style="text-align:left;font-family:var(--sans)">Zentriwinkel \(360^\circ : n\), Innenwinkel \(180^\circ - 360^\circ : n\), Winkelsumme \((n - 2) \cdot 180^\circ\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Viereck und Kreis</td><td style="text-align:left;font-family:var(--sans)">Sehnenviereck: Gegenwinkel ergänzen sich zu \(180^\circ\). Tangentenviereck: \(a + c = b + d\).</td></tr>
+    </tbody>
+  </table>
+</details>
+
+  </main>
+  <aside class="tr-seite">
+    <details id="wi-seite-det">
+      <summary>Runde und Themen · <span id="wi-kurz"></span></summary>
+      <div class="tr-gruppen">
+        <div class="tr-gruppe">
+          <div class="tr-g-titel">Runde</div>
+          <div class="tr-zahl"><span>Aufgabe</span><b id="wi-z-nr"></b></div>
+          <div class="tr-zahl"><span>Auf Anhieb</span><b id="wi-z-ok">0</b></div>
+          <div class="tr-zahl"><span>Fehler</span><b id="wi-z-fehl">0</b></div>
+          <div class="tr-zahl"><span>Zeit</span><b id="wi-z-zeit">0:00</b></div>
+          <div class="tr-neu" style="margin-top:6px"><button type="button" id="wi-neu">Neue Runde</button></div>
+        </div>
+        <div class="tr-gruppe" id="wi-themen">
+          <div class="tr-g-titel">Themen</div>
+        </div>
+      </div>
+    </details>
+  </aside>
+</div>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Winkeltrainer</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script src="../nav.js"></script>
+<script src="trainer.js"></script>
+<script>buildNav({ id: 'werkzeuge' });</script>
+<script>
+// ── KERN:ANFANG ─────────────────────────────────────────────────
+// Alles zwischen KERN:ANFANG und KERN:ENDE läuft ohne DOM; scripts/verify_winkeltrainer.js lädt genau diesen Block.
+// Eine Aufgabe trägt ihre Figur (massstäblich, Koordinaten in Einheiten) und ihre Schritte. Jeder Winkel der Figur
+// hat Scheitel s, je einen Punkt auf beiden Schenkeln (a, b) und seinen Wert; der Selbsttest misst ihn nach.
+const zuf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const wahl = l => l[Math.floor(Math.random() * l.length)];
+const rad = g => g * Math.PI / 180;
+const pol = (r, g, m = [0, 0]) => [m[0] + r * Math.cos(rad(g)), m[1] + r * Math.sin(rad(g))];
+const plus = (p, q) => [p[0] + q[0], p[1] + q[1]];
+const mal = (p, k) => [p[0] * k, p[1] * k];
+const zahl = x => { const r = Math.round(x * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+const gr = x => zahl(x) + '^\\circ';
+const ganz = x => Math.abs(x - Math.round(x)) < 1e-9;
+const gleich = (x, y) => Math.abs(x - y) < 1e-9;
+const T = s => '\\(' + s + '\\)';
+
+// Begründungen. «lage» erklärt, wann die Regel gilt; der Fehlgriff nennt sie mit dem Ziel.
+const REGELN = {
+  scheitel: { label: 'Scheitelwinkel sind gleich gross', lage: 'Scheitelwinkel liegen sich an derselben Kreuzung gegenüber.' },
+  neben: { label: 'Nebenwinkel ergänzen sich zu \\(180^\\circ\\)', lage: 'Nebenwinkel liegen an derselben Geraden nebeneinander und bilden zusammen einen gestreckten Winkel.' },
+  stufen: { label: 'Stufenwinkel an Parallelen sind gleich gross', lage: 'Stufenwinkel liegen an zwei Kreuzungen mit Parallelen an der gleichen Stelle (F-Figur).' },
+  wechsel: { label: 'Wechselwinkel an Parallelen sind gleich gross', lage: 'Wechselwinkel liegen zwischen zwei Parallelen auf verschiedenen Seiten der schneidenden Geraden (Z-Figur).' },
+  summe: { label: 'Winkelsumme im Dreieck: \\(180^\\circ\\)', lage: 'Die Winkelsumme verbindet die drei Innenwinkel eines Dreiecks.' },
+  aussen: { label: 'Aussenwinkelsatz: Aussenwinkel = Summe der zwei nicht anliegenden Innenwinkel', lage: 'Der Aussenwinkelsatz braucht die beiden Innenwinkel, die nicht am Aussenwinkel liegen.' },
+  basis: { label: 'Basiswinkel im gleichschenkligen Dreieck sind gleich gross', lage: 'Im gleichschenkligen Dreieck sind die Winkel an der Basis gleich gross; dazu kommt die Winkelsumme.' },
+  zentri: { label: 'Zentriwinkel = \\(2 \\cdot\\) Peripheriewinkel über derselben Sehne', lage: 'Zentriwinkel (Scheitel im Mittelpunkt) und Peripheriewinkel (Scheitel auf dem Kreis) über derselben Sehne.' },
+  peri: { label: 'Peripheriewinkel über derselben Sehne sind gleich gross', lage: 'Zwei Peripheriewinkel mit dem Scheitel auf demselben Bogen über derselben Sehne.' },
+  thales: { label: 'Satz des Thales: Winkel im Halbkreis ist \\(90^\\circ\\)', lage: 'Der Satz des Thales gilt, wenn die Sehne ein Durchmesser ist und der Scheitel auf dem Kreis liegt.' },
+  nzentri: { label: 'Regelmässiges \\(n\\)-Eck: Zentriwinkel \\(= 360^\\circ : n\\)', lage: 'Der Zentriwinkel hat seinen Scheitel im Mittelpunkt des \\(n\\)-Ecks.' },
+  ninnen: { label: 'Regelmässiges \\(n\\)-Eck: Innenwinkel \\(= 180^\\circ - 360^\\circ : n\\)', lage: 'Der Innenwinkel liegt an einer Ecke zwischen zwei Seiten des \\(n\\)-Ecks.' },
+  nsumme: { label: 'Winkelsumme im \\(n\\)-Eck: \\((n - 2) \\cdot 180^\\circ\\)', lage: 'Die Winkelsumme gibt die Summe aller Innenwinkel, nicht einen einzelnen.' },
+  sehnen: { label: 'Sehnenviereck: Gegenwinkel ergänzen sich zu \\(180^\\circ\\)', lage: 'Im Sehnenviereck gilt das für gegenüberliegende Winkel.' },
+  tangenten: { label: 'Tangentenviereck: \\(a + c = b + d\\)', lage: 'Im Tangentenviereck gilt das für die Summen gegenüberliegender Seiten.' },
+};
+const THEMEN = {
+  geraden: { name: 'Winkel an Geraden', regeln: ['scheitel', 'neben', 'stufen', 'wechsel'] },
+  dreieck: { name: 'Winkel im Dreieck', regeln: ['neben', 'wechsel', 'summe', 'aussen', 'basis', 'scheitel'] },
+  kreis: { name: 'Winkel am Kreis', regeln: ['zentri', 'peri', 'thales', 'summe', 'basis'] },
+  vieleck: { name: 'Vielecke, Viereck und Kreis', regeln: ['nzentri', 'ninnen', 'nsumme', 'sehnen', 'tangenten', 'summe'] },
+};
+
+// Figur: { seg: [[p, q, art]], kreise: [[m, r]], punkte: [[p, name]], winkel: [{ id, name, s, a, b, wert, geg }], texte: [[p, text]] }
+const W = (id, name, s, a, b, wert, geg) => ({ id, name, s, a, b, wert, geg });
+
+// ── Winkel an Geraden ──
+// Kreuzung mit Strahlen in den Richtungen b, b + t, b + 180, b + 180 + t: Lage k liegt zwischen Strahl k und k + 1.
+const kreuzWert = (t, k) => (k % 2 === 0 ? t : 180 - t);
+const kreuzStrahl = (S, b, t, k, r = 1) => pol(r, b + [0, t, 180, 180 + t][k % 4], S);
+const kreuzWinkel = (S, b, t, k, id, name, geg) => W(id, name, S, kreuzStrahl(S, b, t, k), kreuzStrahl(S, b, t, k + 1), kreuzWert(t, k), geg);
+function schrittLage(von, vonName, wert, k, l, ziel, zielName) {   // ein Winkel an derselben Kreuzung
+  const scheitel = (l - k + 4) % 4 === 2;
+  return scheitel
+    ? { id: ziel, name: zielName, wert, ok: ['scheitel'], tex: zielName + ' = ' + vonName + ' = ' + gr(wert),
+        falle: [[180 - wert, 'Das ist der Nebenwinkel von ' + T(vonName) + '. ' + T(zielName) + ' liegt ' + T(vonName) + ' aber gegenüber: Scheitelwinkel sind gleich gross.']] }
+    : { id: ziel, name: zielName, wert, ok: ['neben'], tex: zielName + ' = 180^\\circ - ' + vonName + ' = 180^\\circ - ' + gr(von) + ' = ' + gr(wert),
+        falle: [[von, 'Das ist ' + T(vonName) + ' selbst. ' + T(zielName) + ' liegt neben ' + T(vonName) + ', nicht gegenüber: Nebenwinkel ergänzen sich zu ' + T('180^\\circ') + '.']] };
+}
+function aufgKreuzung() {
+  let t; do t = zuf(35, 145); while (Math.abs(t - 90) < 15);
+  const b = zuf(-20, 20), S = [0, 0], k = zuf(0, 3); let l; do l = zuf(0, 3); while (l === k);
+  const fig = { seg: [[kreuzStrahl(S, b, t, 0, 1.6), kreuzStrahl(S, b, t, 2, 1.6), 'g'], [kreuzStrahl(S, b, t, 1, 1.6), kreuzStrahl(S, b, t, 3, 1.6), 'g']],
+    winkel: [kreuzWinkel(S, b, t, k, 'a', '\\alpha', true), kreuzWinkel(S, b, t, l, 'x', 'x', false)] };
+  return { thema: 'geraden', art: 'kreuzung', fig, auftrag: 'Zwei Geraden schneiden sich. Bestimme ' + T('x') + ' und begründe.',
+    schritte: [schrittLage(kreuzWert(t, k), '\\alpha', kreuzWert(t, l), k, l, 'x', 'x')] };
+}
+// Zwei Parallelen y = ±1, Schneidende durch den Ursprung unter dem Winkel t: oben O = (cot t | 1), unten U = (−cot t | −1).
+// Wechselwinkel (innen): oben Lage 2 ↔ unten Lage 0, oben Lage 3 ↔ unten Lage 1.
+function aufgParallelen() {
+  let t; do t = zuf(40, 140); while (Math.abs(t - 90) < 15);
+  const c = 1 / Math.tan(rad(t)), O = [c, 1], U = [-c, -1], X = [O, U];
+  const i = zuf(0, 1), j = 1 - i, k = zuf(0, 3), l = zuf(0, 3);
+  const L = 2.6, fig = { seg: [[[-L, 1], [L, 1], 'g'], [[-L, -1], [L, -1], 'g'], [mal([c, 1], 1.75), mal([c, 1], -1.75), 'g']],
+    texte: [[[L, 1], 'g', 'end'], [[L, -1], 'h', 'end'], [[-L, 0], 'g ∥ h']], winkel: [] };
+  fig.winkel.push(kreuzWinkel(X[i], 0, t, k, 'a', '\\alpha', true));
+  const oben = i === 0 ? k : l, unten = i === 0 ? l : k;
+  const wechsel = (oben === 2 && unten === 0) || (oben === 3 && unten === 1);
+  const va = kreuzWert(t, k), vx = kreuzWert(t, l);
+  let schritte;
+  if (k === l) schritte = [{ id: 'x', name: 'x', wert: vx, ok: ['stufen'], tex: 'x = \\alpha = ' + gr(vx),
+    falle: [[180 - va, 'Das wäre der Nebenwinkel. ' + T('x') + ' liegt an der anderen Kreuzung an derselben Stelle wie ' + T('\\alpha') + ': Stufenwinkel sind gleich gross.']] }];
+  else if (wechsel) schritte = [{ id: 'x', name: 'x', wert: vx, ok: ['wechsel'], tex: 'x = \\alpha = ' + gr(vx),
+    falle: [[180 - va, 'Das wäre der Nebenwinkel. ' + T('x') + ' und ' + T('\\alpha') + ' bilden eine Z-Figur: Wechselwinkel sind gleich gross.']] }];
+  else {   // über einen Hilfswinkel ε an der Kreuzung von x, an derselben Stelle wie α
+    fig.winkel.push(kreuzWinkel(X[j], 0, t, k, 'e', '\\varepsilon', false));
+    schritte = [{ id: 'e', name: '\\varepsilon', wert: va, ok: ['stufen'], tex: '\\varepsilon = \\alpha = ' + gr(va),
+      falle: [[180 - va, 'Das wäre der Nebenwinkel. ' + T('\\varepsilon') + ' liegt an der anderen Kreuzung an derselben Stelle wie ' + T('\\alpha') + ': Stufenwinkel sind gleich gross.']] },
+      schrittLage(va, '\\varepsilon', vx, k, l, 'x', 'x')];
+  }
+  fig.winkel.push(kreuzWinkel(X[j], 0, t, l, 'x', 'x', false));
+  return { thema: 'geraden', art: 'parallelen', fig, auftrag: 'Die Geraden ' + T('g') + ' und ' + T('h') + ' sind parallel. Bestimme ' + T('x') + ' und begründe' + (schritte.length > 1 ? ', zuerst den Hilfswinkel ' + T('\\varepsilon') : '') + '.', schritte };
+}
+
+// ── Winkel im Dreieck ── A = (0 | 0), B = (c | 0), C aus α und β
+function dreieck(al, be, c = 4) {
+  const d = c * Math.sin(rad(be)) / Math.sin(rad(al + be));
+  return { A: [0, 0], B: [c, 0], C: pol(d, al) };
+}
+const DR_SEG = D => [[D.A, D.B, 'd'], [D.B, D.C, 'd'], [D.C, D.A, 'd']];
+const DR_PKT = D => [[D.A, 'A'], [D.B, 'B'], [D.C, 'C']];
+const NAMEN = ['\\alpha', '\\beta', '\\gamma'];
+function innenWinkel(D, i, id, geg, name) {
+  const E = [D.A, D.B, D.C];
+  return W(id, name || NAMEN[i], E[i], E[(i + 1) % 3], E[(i + 2) % 3], null, geg);
+}
+function aufgSumme() {
+  let al, be; do { al = zuf(25, 110); be = zuf(25, 110); } while (al + be > 155);
+  const w = [al, be, 180 - al - be], D = dreieck(al, be), fehlt = zuf(0, 2);
+  const g = [0, 1, 2].filter(i => i !== fehlt), fig = { seg: DR_SEG(D), punkte: DR_PKT(D), winkel: [] };
+  for (const i of [0, 1, 2]) { const v = innenWinkel(D, i, i === fehlt ? 'x' : 'g' + i, i !== fehlt); v.wert = w[i]; fig.winkel.push(v); }
+  const n = NAMEN[fehlt], tex = n + ' = 180^\\circ - ' + NAMEN[g[0]] + ' - ' + NAMEN[g[1]] + ' = 180^\\circ - ' + gr(w[g[0]]) + ' - ' + gr(w[g[1]]) + ' = ' + gr(w[fehlt]);
+  return { thema: 'dreieck', art: 'summe', fig, auftrag: 'Bestimme ' + T(n) + ' und begründe.',
+    schritte: [{ id: 'x', name: n, wert: w[fehlt], ok: ['summe'], tex,
+      falle: [[180 - w[g[0]], 'Du hast nur ' + T(NAMEN[g[0]]) + ' abgezogen. Alle drei Innenwinkel zusammen ergeben ' + T('180^\\circ') + '.'],
+        [180 - w[g[1]], 'Du hast nur ' + T(NAMEN[g[1]]) + ' abgezogen. Alle drei Innenwinkel zusammen ergeben ' + T('180^\\circ') + '.'],
+        [w[g[0]] + w[g[1]], 'Das ist die Summe der beiden gegebenen Winkel. Sie fehlt noch auf ' + T('180^\\circ') + '.']] }] };
+}
+// Aussenwinkel bei A (Verlängerung von BA über A hinaus) oder bei B (Verlängerung von AB über B hinaus)
+function aufgAussen() {
+  let al, be; do { al = zuf(30, 100); be = zuf(30, 100); } while (al + be > 150);
+  const w = [al, be, 180 - al - be], D = dreieck(al, be), i = zuf(0, 1), V = i === 0 ? D.A : D.B;
+  const verl = i === 0 ? [-1.6, 0] : [D.B[0] + 1.6, 0], name = NAMEN[i] + "'", wa = 180 - w[i];
+  const fig = { seg: DR_SEG(D).concat([[V, verl, 'v']]), punkte: DR_PKT(D), winkel: [] };
+  const variante = zuf(0, 1), anderer = 1 - i;     // 0: die zwei nicht anliegenden gegeben · 1: der anliegende gegeben
+  const geg = variante === 0 ? [anderer, 2] : [i, anderer];
+  for (const g of geg) { const v = innenWinkel(D, g, 'g' + g, true); v.wert = w[g]; fig.winkel.push(v); }
+  fig.winkel.push(W('x', name, V, verl, D.C, wa, false));
+  const schritt = variante === 0
+    ? { id: 'x', name, wert: wa, ok: ['aussen'], um: { summe: 'Geht auch: zuerst ' + T(NAMEN[i]) + ' über die Winkelsumme, dann den Nebenwinkel. Kürzer ist der Aussenwinkelsatz.' },
+        tex: name + ' = ' + NAMEN[anderer] + ' + \\gamma = ' + gr(w[anderer]) + ' + ' + gr(w[2]) + ' = ' + gr(wa),
+        falle: [[w[i], 'Das ist der Innenwinkel ' + T(NAMEN[i]) + ', nicht der Aussenwinkel daneben.']] }
+    : { id: 'x', name, wert: wa, ok: ['neben'], tex: name + ' = 180^\\circ - ' + NAMEN[i] + ' = 180^\\circ - ' + gr(w[i]) + ' = ' + gr(wa),
+        falle: [[w[i], 'Das ist der Innenwinkel ' + T(NAMEN[i]) + ' selbst. Der Aussenwinkel ist sein Nebenwinkel.']] };
+  return { thema: 'dreieck', art: 'aussen', fig, auftrag: 'Bestimme den Aussenwinkel ' + T(name) + ' und begründe.', schritte: [schritt] };
+}
+// Gleichschenklig mit Spitze C: A = (−2 | 0), B = (2 | 0)
+function aufgBasis() {
+  const variante = zuf(0, 1);
+  const ga = variante === 0 ? 2 * zuf(12, 65) : 180 - 2 * zuf(25, 78), al = (180 - ga) / 2;   // Spitze γ und Basiswinkel α ganzzahlig
+  const h = 2 * Math.tan(rad(al)), A = [-2, 0], B = [2, 0], C = [0, h];
+  const fig = { seg: [[A, B, 'd'], [B, C, 'd'], [C, A, 'd']], punkte: [[A, 'A'], [B, 'B'], [C, 'C']], strich: [[A, C], [B, C]], winkel: [] };
+  if (variante === 0) {
+    fig.winkel.push(W('g', '\\gamma', C, A, B, ga, true), W('x', '\\alpha', A, B, C, al, false));
+    return { thema: 'dreieck', art: 'basis', fig, auftrag: 'Das Dreieck ist gleichschenklig mit ' + T('AC = BC') + '. Bestimme ' + T('\\alpha') + ' und begründe.',
+      schritte: [{ id: 'x', name: '\\alpha', wert: al, ok: ['basis'], tex: '\\alpha = \\beta = (180^\\circ - \\gamma) : 2 = (180^\\circ - ' + gr(ga) + ') : 2 = ' + gr(al),
+        falle: [[180 - ga, 'Du hast vergessen zu halbieren: ' + T('180^\\circ - \\gamma') + ' teilen sich die beiden gleichen Basiswinkel.']],
+        grund: { summe: 'Die Winkelsumme allein reicht nicht: Es fehlen zwei Winkel. Du brauchst auch, dass die Basiswinkel gleich gross sind.' } }] };
+  }
+  fig.winkel.push(W('g', '\\alpha', A, B, C, al, true), W('x', '\\gamma', C, A, B, ga, false));
+  return { thema: 'dreieck', art: 'basis', fig, auftrag: 'Das Dreieck ist gleichschenklig mit ' + T('AC = BC') + '. Bestimme ' + T('\\gamma') + ' und begründe.',
+    schritte: [{ id: 'x', name: '\\gamma', wert: ga, ok: ['basis'], tex: '\\gamma = 180^\\circ - 2 \\cdot \\alpha = 180^\\circ - 2 \\cdot ' + gr(al) + ' = ' + gr(ga),
+      falle: [[180 - al, 'Du hast nur ' + T('\\alpha') + ' abgezogen. Der Basiswinkel ' + T('\\beta') + ' ist gleich gross wie ' + T('\\alpha') + ' und muss auch weg.']],
+      grund: { summe: 'Die Winkelsumme allein reicht nicht: ' + T('\\beta') + ' ist nicht gegeben. Du brauchst, dass die Basiswinkel gleich gross sind.' } }] };
+}
+// Beweisfigur: Parallele zu AB durch C, ε links und δ rechts von C
+function aufgParallele() {
+  let al, be; do { al = zuf(35, 85); be = zuf(35, 85); } while (al + be > 150);
+  const D = dreieck(al, be), C = D.C, ga = 180 - al - be, l = [C[0] - 1.8, C[1]], r = [C[0] + 1.8, C[1]];
+  const fig = { seg: DR_SEG(D).concat([[l, r, 'p']]), punkte: DR_PKT(D), texte: [[r, 'p ∥ AB', 'end']], winkel: [] };
+  const a = innenWinkel(D, 0, 'ga', true); a.wert = al;
+  const b = innenWinkel(D, 1, 'gb', true); b.wert = be;
+  fig.winkel.push(a, b, W('e', '\\varepsilon', C, l, D.A, al, false), W('d', '\\delta', C, D.B, r, be, false), W('x', '\\gamma', C, D.A, D.B, ga, false));
+  return { thema: 'dreieck', art: 'parallele', fig, auftrag: 'Die Gerade ' + T('p') + ' durch ' + T('C') + ' ist parallel zu ' + T('AB') + '. Bestimme ' + T('\\varepsilon') + ', ' + T('\\delta') + ' und ' + T('\\gamma') + '.',
+    schritte: [
+      { id: 'e', name: '\\varepsilon', wert: al, ok: ['wechsel'], tex: '\\varepsilon = \\alpha = ' + gr(al), falle: [[180 - al, 'Das wäre der Nebenwinkel. ' + T('\\varepsilon') + ' und ' + T('\\alpha') + ' bilden eine Z-Figur: Wechselwinkel sind gleich gross.']] },
+      { id: 'd', name: '\\delta', wert: be, ok: ['wechsel'], tex: '\\delta = \\beta = ' + gr(be), falle: [[180 - be, 'Das wäre der Nebenwinkel. ' + T('\\delta') + ' und ' + T('\\beta') + ' bilden eine Z-Figur: Wechselwinkel sind gleich gross.']] },
+      { id: 'x', name: '\\gamma', wert: ga, ok: ['neben', 'summe'], tex: '\\gamma = 180^\\circ - \\varepsilon - \\delta = 180^\\circ - ' + gr(al) + ' - ' + gr(be) + ' = ' + gr(ga),
+        falle: [[al + be, 'Das ist ' + T('\\varepsilon + \\delta') + '. Zusammen mit ' + T('\\gamma') + ' ergibt das den gestreckten Winkel ' + T('180^\\circ') + '.']] }] };
+}
+
+// ── Winkel am Kreis ── Mittelpunkt M = (0 | 0), Radius 2; Sehne AB unten, Zentriwinkel φ
+const RK = 2;
+const sehne = phi => [pol(RK, -90 - phi / 2), pol(RK, -90 + phi / 2)];
+function aufgZentri() {
+  const variante = zuf(0, 1), phi = 2 * zuf(30, 80), [A, B] = sehne(phi), M = [0, 0];
+  const p = zuf(Math.ceil(-90 + phi / 2 + 30), Math.floor(270 - phi / 2 - 30)), P = pol(RK, p), ga = phi / 2;
+  const fig = { kreise: [[M, RK]], seg: [[M, A, 'r'], [M, B, 'r'], [P, A, 'd'], [P, B, 'd']], punkte: [[M, 'M'], [A, 'A'], [B, 'B'], [P, 'P']], winkel: [] };
+  if (variante === 0) {
+    fig.winkel.push(W('f', '\\varphi', M, A, B, phi, true), W('x', '\\gamma', P, A, B, ga, false));
+    return { thema: 'kreis', art: 'zentri', fig, auftrag: T('M') + ' ist der Mittelpunkt. Bestimme den Peripheriewinkel ' + T('\\gamma') + ' und begründe.',
+      schritte: [{ id: 'x', name: '\\gamma', wert: ga, ok: ['zentri'], tex: '\\gamma = \\varphi : 2 = ' + gr(phi) + ' : 2 = ' + gr(ga),
+        falle: [[2 * phi, 'Verdoppelt statt halbiert: Der Peripheriewinkel ist halb so gross wie der Zentriwinkel.'], [180 - phi, 'Das ist ' + T('180^\\circ - \\varphi') + '. Der Peripheriewinkel ist halb so gross wie der Zentriwinkel.']] }] };
+  }
+  fig.winkel.push(W('g', '\\gamma', P, A, B, ga, true), W('x', '\\varphi', M, A, B, phi, false));
+  return { thema: 'kreis', art: 'zentri', fig, auftrag: T('M') + ' ist der Mittelpunkt. Bestimme den Zentriwinkel ' + T('\\varphi') + ' und begründe.',
+    schritte: [{ id: 'x', name: '\\varphi', wert: phi, ok: ['zentri'], tex: '\\varphi = 2 \\cdot \\gamma = 2 \\cdot ' + gr(ga) + ' = ' + gr(phi),
+      falle: [[ga / 2, 'Halbiert statt verdoppelt: Der Zentriwinkel ist doppelt so gross wie der Peripheriewinkel.'], [180 - ga, 'Das ist ' + T('180^\\circ - \\gamma') + '. Der Zentriwinkel ist doppelt so gross wie der Peripheriewinkel.']] }] };
+}
+function aufgPeri() {
+  const phi = 2 * zuf(30, 80), [A, B] = sehne(phi), M = [0, 0], lo = Math.ceil(-90 + phi / 2 + 25), hi = Math.floor(270 - phi / 2 - 25);
+  let p, q; do { p = zuf(lo, hi); q = zuf(lo, hi); } while (Math.abs(p - q) < 45);
+  const P = pol(RK, p), Q = pol(RK, q), ga = phi / 2;
+  const fig = { kreise: [[M, RK]], seg: [[A, B, 'r'], [P, A, 'd'], [P, B, 'd'], [Q, A, 'd'], [Q, B, 'd']], punkte: [[M, 'M'], [A, 'A'], [B, 'B'], [P, 'P'], [Q, 'Q']],
+    winkel: [W('g', '\\gamma', P, A, B, ga, true), W('x', 'x', Q, A, B, ga, false)] };
+  return { thema: 'kreis', art: 'peri', fig, auftrag: T('P') + ' und ' + T('Q') + ' liegen auf demselben Bogen über der Sehne ' + T('AB') + '. Bestimme ' + T('x') + ' und begründe.',
+    schritte: [{ id: 'x', name: 'x', wert: ga, ok: ['peri'], tex: 'x = \\gamma = ' + gr(ga),
+      falle: [[2 * ga, 'Das wäre der Zentriwinkel. ' + T('x') + ' hat den Scheitel auf dem Kreis wie ' + T('\\gamma') + ': Peripheriewinkel über derselben Sehne sind gleich gross.'],
+        [180 - ga, 'Das wäre ' + T('180^\\circ - \\gamma') + '. ' + T('P') + ' und ' + T('Q') + ' liegen auf demselben Bogen: Die Winkel sind gleich gross.']],
+      grund: { zentri: 'Der Zentriwinkel hätte seinen Scheitel in ' + T('M') + '. ' + T('x') + ' hat den Scheitel auf dem Kreis, wie ' + T('\\gamma') + '.' } }] };
+}
+// Thales: AB Durchmesser, C auf dem oberen Halbkreis unter dem Winkel c (von M aus); α = c/2
+function aufgThales() {
+  let c; do c = 2 * zuf(15, 75); while (Math.abs(c - 90) < 16);
+  const A = [-RK, 0], B = [RK, 0], C = pol(RK, c), M = [0, 0], al = c / 2, be = 90 - al;
+  const fig = { kreise: [[M, RK]], seg: [[A, B, 'd'], [B, C, 'd'], [C, A, 'd']], punkte: [[M, 'M'], [A, 'A'], [B, 'B'], [C, 'C']],
+    winkel: [W('a', '\\alpha', A, B, C, al, true), W('g', '\\gamma', C, A, B, 90, false), W('x', '\\beta', B, C, A, be, false)] };
+  return { thema: 'kreis', art: 'thales', fig, auftrag: T('AB') + ' ist ein Durchmesser, ' + T('C') + ' liegt auf dem Kreis. Bestimme zuerst ' + T('\\gamma') + ', dann ' + T('\\beta') + '.',
+    schritte: [
+      { id: 'g', name: '\\gamma', wert: 90, ok: ['thales'], tex: '\\gamma = 90^\\circ', falle: [[180 - al, 'Das ist ' + T('180^\\circ - \\alpha') + '. ' + T('C') + ' liegt auf dem Halbkreis über dem Durchmesser: ' + T('\\gamma') + ' ist ein rechter Winkel.']],
+        grund: { zentri: 'Einen Zentriwinkel mit Scheitel in ' + T('M') + ' gibt es hier nicht zu bestimmen. ' + T('\\gamma') + ' liegt auf dem Kreis über dem Durchmesser.' } },
+      { id: 'x', name: '\\beta', wert: be, ok: ['summe'], tex: '\\beta = 180^\\circ - \\alpha - \\gamma = 180^\\circ - ' + gr(al) + ' - 90^\\circ = ' + gr(be),
+        falle: [[180 - al, 'Du hast nur ' + T('\\alpha') + ' abgezogen. ' + T('\\gamma = 90^\\circ') + ' muss auch weg.']] }] };
+}
+
+// ── Vielecke, Viereck und Kreis ──
+const nEck = (n, R = 2) => Array.from({ length: n }, (_, i) => pol(R, -90 - 180 / n + i * 360 / n));
+function aufgNEck() {
+  const n = zuf(3, 12), E = nEck(n), M = [0, 0], frage = wahl(['zentri', 'innen', 'summe']);
+  const phi = 360 / n, innen = 180 - phi, summe = (n - 2) * 180;
+  const fig = { seg: E.map((p, i) => [p, E[(i + 1) % n], 'd']).concat([[M, E[0], 'r'], [M, E[1], 'r']]), punkte: [[M, 'M']], winkel: [], n };
+  const name = n + '\\text{-Eck}', ca = ganz(phi) ? ' = ' : ' \\approx ';
+  if (frage === 'zentri') {
+    fig.winkel.push(W('x', '\\varphi', M, E[0], E[1], phi, false));
+    return { thema: 'vieleck', art: 'nzentri', fig, auftrag: 'Ein regelmässiges ' + T(name) + '. Bestimme den Zentriwinkel ' + T('\\varphi') + ' und begründe.',
+      schritte: [{ id: 'x', name: '\\varphi', wert: phi, ok: ['nzentri'], tex: '\\varphi = 360^\\circ : ' + n + ca + gr(phi),
+        falle: [[innen, 'Das ist der Innenwinkel an einer Ecke. Der Zentriwinkel hat den Scheitel im Mittelpunkt.']] }] };
+  }
+  if (frage === 'innen') {
+    fig.winkel.push(W('x', '\\beta', E[1], E[0], E[2], innen, false));
+    return { thema: 'vieleck', art: 'ninnen', fig, auftrag: 'Ein regelmässiges ' + T(name) + '. Bestimme den Innenwinkel ' + T('\\beta') + ' und begründe.',
+      schritte: [{ id: 'x', name: '\\beta', wert: innen, ok: ['ninnen'], um: { nzentri: 'Richtig gedacht, aber noch nicht am Ziel: Der Zentriwinkel ' + T('360^\\circ : n') + ' ist ein Zwischenwert. Der Innenwinkel ist ' + T('180^\\circ') + ' minus Zentriwinkel.' },
+        tex: '\\beta = 180^\\circ - 360^\\circ : ' + n + ca + gr(innen),
+        falle: [[phi, 'Das ist der Zentriwinkel. Der Innenwinkel ist ' + T('180^\\circ') + ' minus Zentriwinkel.']] }] };
+  }
+  return { thema: 'vieleck', art: 'nsumme', fig, auftrag: 'Ein regelmässiges ' + T(name) + '. Wie gross ist die Summe aller Innenwinkel? Begründe.',
+    schritte: [{ id: 's', name: 'S', wert: summe, ok: ['nsumme'], tex: 'S = (' + n + ' - 2) \\cdot 180^\\circ = ' + gr(summe),
+      falle: [[n * 180, 'Das ist ' + T('n \\cdot 180^\\circ') + '. Ein ' + T('n') + '-Eck zerfällt von einer Ecke aus in ' + T('n - 2') + ' Dreiecke.'], [innen, 'Das ist ein einzelner Innenwinkel, nicht die Summe.']] }] };
+}
+const N_GANZ = [3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20];
+function aufgNRueck() {
+  const n = wahl(N_GANZ), innen = 180 - 360 / n, E = nEck(n), fig = { kreise: [[[0, 0], 2, 'hilfe']], seg: [[E[0], E[1], 'd'], [E[1], E[2], 'd']], winkel: [W('g', '\\beta', E[1], E[0], E[2], innen, true)], punkte: [[[0, 0], 'M']] };
+  return { thema: 'vieleck', art: 'nrueck', fig, auftrag: 'Ein regelmässiges Vieleck hat den Innenwinkel ' + T(gr(innen)) + '. Wie viele Ecken ' + T('n') + ' hat es? Begründe.',
+    schritte: [{ id: 'n', name: 'n', wert: n, einheit: '', ok: ['nzentri', 'ninnen'], tex: '\\varphi = 180^\\circ - ' + gr(innen) + ' = ' + gr(360 / n) + ', \\quad n = 360^\\circ : ' + gr(360 / n) + ' = ' + n,
+      falle: [[360 / innen, 'Du hast ' + T('360^\\circ') + ' durch den Innenwinkel geteilt. Teile durch den Zentriwinkel ' + T('180^\\circ - ' + gr(innen)) + '.']] }] };
+}
+// Sehnenviereck: Bögen zwischen den Ecken gerade Zahlen; Winkel an der Ecke = halbe Summe der zwei gegenüberliegenden Bögen
+function aufgSehnen() {
+  let b; do { b = [0, 0, 0].map(() => 2 * zuf(25, 70)); } while (360 - b[0] - b[1] - b[2] < 50 || 360 - b[0] - b[1] - b[2] > 140);
+  b.push(360 - b[0] - b[1] - b[2]);
+  const s = zuf(180, 230), E = [0, 1, 2, 3].map(i => pol(RK, s + b.slice(0, i).reduce((u, v) => u + v, 0)));
+  const w = [0, 1, 2, 3].map(i => (b[(i + 1) % 4] + b[(i + 2) % 4]) / 2), i = zuf(0, 3), j = (i + 2) % 4, nm = ['\\alpha', '\\beta', '\\gamma', '\\delta'];
+  const fig = { kreise: [[[0, 0], RK]], seg: E.map((p, k) => [p, E[(k + 1) % 4], 'd']), punkte: E.map((p, k) => [p, 'ABCD'[k]]).concat([[[0, 0], 'M']]),
+    winkel: [W('g', nm[i], E[i], E[(i + 3) % 4], E[(i + 1) % 4], w[i], true), W('x', nm[j], E[j], E[(j + 3) % 4], E[(j + 1) % 4], w[j], false)] };
+  return { thema: 'vieleck', art: 'sehnen', fig, auftrag: 'Die Ecken des Vierecks liegen auf einem Kreis. Bestimme ' + T(nm[j]) + ' und begründe.',
+    schritte: [{ id: 'x', name: nm[j], wert: w[j], ok: ['sehnen'], tex: nm[j] + ' = 180^\\circ - ' + nm[i] + ' = 180^\\circ - ' + gr(w[i]) + ' = ' + gr(w[j]),
+      falle: [[w[i], 'Gegenwinkel im Sehnenviereck sind nicht gleich gross, sie ergänzen sich zu ' + T('180^\\circ') + '.'], [360 - w[i], 'Gegenwinkel ergänzen sich zu ' + T('180^\\circ') + ', nicht zu ' + T('360^\\circ') + '.']] }] };
+}
+// Tangentenviereck aus vier Berührpunkten (Winkel) am Inkreis; Seiten mit Massstab k in cm, auf 0.1 gerundet
+const tangEcken = (Wk, R) => Wk.map((w, i) => { const w2 = Wk[(i + 1) % 4]; let d = w2 - w; if (d < 0) d += 360; return pol(R / Math.cos(rad(d / 2)), w + d / 2); });
+function aufgTangenten() {
+  const Wk = [zuf(200, 230), zuf(290, 320), zuf(25, 55), zuf(115, 145)], R = 1.4, E = tangEcken(Wk, R), k = wahl([2, 2.5, 3]);
+  const lang = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  const s = [0, 1, 2, 3].map(i => Math.round(lang(E[i], E[(i + 1) % 4]) * k * 10) / 10);
+  const fehlt = zuf(0, 3), nm = ['a', 'b', 'c', 'd'], ge = (fehlt + 2) % 4, n1 = (fehlt + 1) % 4, n3 = (fehlt + 3) % 4;
+  const wert = Math.round((s[n1] + s[n3] - s[ge]) * 10) / 10;
+  const fig = { kreise: [[[0, 0], R]], seg: E.map((p, i) => [p, E[(i + 1) % 4], 'd']), punkte: Wk.map(w => [pol(R, w), '']), seiten: E.map((p, i) => [p, E[(i + 1) % 4], i === fehlt ? nm[i] + ' = ?' : nm[i] + ' = ' + zahl(s[i]) + ' cm']),
+    winkel: [], massstab: k, laengen: s.map((v, i) => (i === fehlt ? wert : v)) };
+  return { thema: 'vieleck', art: 'tangenten', fig, auftrag: 'Alle vier Seiten berühren den Kreis. Bestimme ' + T(nm[fehlt]) + ' und begründe.',
+    schritte: [{ id: 's', name: nm[fehlt], wert, einheit: 'cm', ok: ['tangenten'],
+      tex: nm[fehlt] + ' = ' + nm[n1] + ' + ' + nm[n3] + ' - ' + nm[ge] + ' = ' + zahl(s[n1]) + ' + ' + zahl(s[n3]) + ' - ' + zahl(s[ge]) + ' = ' + zahl(wert) + '\\text{ cm}',
+      falle: [[Math.round((s[ge] + s[n1] - s[n3]) * 10) / 10, 'Gegenüber liegen ' + T(nm[fehlt]) + ' und ' + T(nm[ge]) + ', ' + T(nm[n1]) + ' und ' + T(nm[n3]) + '. Ihre Summen sind gleich.'],
+        [Math.round((s[ge] + s[n3] - s[n1]) * 10) / 10, 'Gegenüber liegen ' + T(nm[fehlt]) + ' und ' + T(nm[ge]) + ', ' + T(nm[n1]) + ' und ' + T(nm[n3]) + '. Ihre Summen sind gleich.']] }] };
+}
+
+const ERZEUGER = {
+  geraden: [aufgKreuzung, aufgParallelen, aufgParallelen],
+  dreieck: [aufgSumme, aufgAussen, aufgBasis, aufgParallele],
+  kreis: [aufgZentri, aufgPeri, aufgThales],
+  vieleck: [aufgNEck, aufgNRueck, aufgSehnen, aufgTangenten],
+};
+// Zieht eine Aufgabe. Ein Denkfehler-Wert, der mit der Lösung zusammenfällt (n = 4: 360° : 90° = 4), ist keiner und fällt weg.
+function aufgabe(themen) {
+  const th = wahl(themen), a = wahl(ERZEUGER[th])();
+  for (const s of a.schritte) s.falle = (s.falle || []).filter(f => f[0] > 0 && Math.abs(f[0] - s.wert) > 0.06);
+  a.regeln = THEMEN[a.thema].regeln;
+  return a;
+}
+// Antwort prüfen: Zahl (Punkt oder Komma), Grad-Zeichen und «cm» erlaubt. Ergebnis: 'ok' | Denkfehler-Text | 'falsch' | 'leer'
+function lies(t) {
+  const s = String(t).replace(/\s|°|cm/g, '').replace(',', '.');
+  return s === '' || !/^-?\d+(\.\d+)?$/.test(s) ? null : parseFloat(s);
+}
+function pruefe(schritt, eingabe) {
+  const v = lies(eingabe);
+  if (v === null) return { art: 'leer' };
+  const tol = ganz(schritt.wert) ? 1e-9 : 0.051;
+  if (Math.abs(v - schritt.wert) <= tol) return { art: 'ok' };
+  const f = schritt.falle.find(x => Math.abs(x[0] - v) <= (ganz(x[0]) ? 1e-9 : 0.051));
+  return f ? { art: 'falle', text: f[1] } : { art: 'falsch' };
+}
+// Bewertung einer gewählten Begründung: ok | um (Umweg, kein Fehler) | x (mit Grund)
+function bewerte(schritt, regel) {
+  if (schritt.ok.includes(regel)) return { st: 'ok' };
+  if (schritt.um && schritt.um[regel]) return { st: 'um', grund: schritt.um[regel] };
+  const g = schritt.grund && schritt.grund[regel];
+  return { st: 'x', grund: g || REGELN[regel].lage + ' Das passt nicht zu ' + T(schritt.name) + ' in dieser Figur.' };
+}
+const L_PAARE = ['../grundlagen/g5-1-grundlagen.html#winkelpaare', '5.1 Winkelpaare'];
+const L_DREIECK = ['../grundlagen/g5-2a-dreiecke.html#darstellungen', '5.2a Innenwinkelsumme'];
+const L_TYPEN = ['../grundlagen/g5-2a-dreiecke.html#typen', '5.2a Spezielle Dreiecke'];
+const L_KREIS = ['../praesentationen/planimetrie.html#thema=3', 'Präsentation Planimetrie, Winkel am Kreis'];
+const L_VIELECK = ['../grundlagen/g5-2b-vierecke.html#regelmaessige-vielecke', '5.2b Regelmässige Vielecke'];
+const L_VIERECK = ['../grundlagen/g5-2b-vierecke.html#sehnen-tangenten', '5.2b Sehnen- und Tangentenviereck'];
+const FEHLER = {
+  scheitel: ['Scheitelwinkel', L_PAARE], neben: ['Nebenwinkel', L_PAARE], stufen: ['Stufenwinkel', L_PAARE], wechsel: ['Wechselwinkel', L_PAARE],
+  summe: ['Winkelsumme im Dreieck', L_DREIECK], aussen: ['Aussenwinkelsatz', L_DREIECK], basis: ['Basiswinkel', L_TYPEN],
+  zentri: ['Zentri- und Peripheriewinkel', L_KREIS], peri: ['Peripheriewinkel', L_KREIS], thales: ['Satz des Thales', L_KREIS],
+  nzentri: ['Zentriwinkel im n-Eck', L_VIELECK], ninnen: ['Innenwinkel im n-Eck', L_VIELECK], nsumme: ['Winkelsumme im n-Eck', L_VIELECK],
+  sehnen: ['Sehnenviereck', L_VIERECK], tangenten: ['Tangentenviereck', L_VIERECK],
+};
+// ── KERN:ENDE ───────────────────────────────────────────────────
+
+// ── Figur als SVG ──
+// Mathematische Koordinaten (y nach oben) werden in ein 400 px breites Bild gelegt. Gegebene Winkel blau mit Wert,
+// gesuchte orange mit Namen, gelöste grün mit Wert.
+const GRIECH = { '\\alpha': 'α', '\\beta': 'β', '\\gamma': 'γ', '\\delta': 'δ', '\\varepsilon': 'ε', '\\varphi': 'φ' };
+const klar = n => n.replace(/\\[a-z]+/g, m => GRIECH[m] || m);
+const FARBE = { geg: '#1a4f8a', geg2: '#dce8f5', ziel: '#b85c00', ziel2: '#fbe6cf', ok: '#1f6b3a', ok2: '#d8f0e2', tinte: '#1d1d1b', grau: '#8a8578' };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function figurSvg(a, geloest) {
+  const f = a.fig, pk = [];
+  (f.seg || []).forEach(([p, q]) => pk.push(p, q));
+  (f.kreise || []).forEach(([m, r]) => pk.push([m[0] - r, m[1] - r], [m[0] + r, m[1] + r]));
+  (f.winkel || []).forEach(w => pk.push(w.s));
+  (f.texte || []).forEach(([p]) => pk.push(p));
+  const x0 = Math.min(...pk.map(p => p[0])), x1 = Math.max(...pk.map(p => p[0])), y0 = Math.min(...pk.map(p => p[1])), y1 = Math.max(...pk.map(p => p[1]));
+  const B = 400, rand = 26, s = Math.min((B - 2 * rand) / (x1 - x0 || 1), 170 / (y1 - y0 || 1)), H = Math.round((y1 - y0) * s + 2 * rand);   // höchstens 222 px hoch
+  const ox = (B - (x1 - x0) * s) / 2;
+  const X = p => [ox + (p[0] - x0) * s, rand + (y1 - p[1]) * s], F = v => v.toFixed(1);
+  let o = '<svg viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="Figur zur Aufgabe">';
+  for (const [m, r, art] of f.kreise || []) { const M = X(m); o += '<circle cx="' + F(M[0]) + '" cy="' + F(M[1]) + '" r="' + F(r * s) + '" fill="none" stroke="' + (art ? '#d6d1c4' : FARBE.grau) + '" stroke-width="1.6"' + (art ? ' stroke-dasharray="5 5"' : '') + '/>'; }
+  // Winkelfelder zuerst, Linien darüber
+  const zentrum = (() => { const q = (f.punkte || []).map(p => p[0]); return q.length ? [q.reduce((u, p) => u + p[0], 0) / q.length, q.reduce((u, p) => u + p[1], 0) / q.length] : [0, 0]; })();
+  let marken = '';
+  for (const w of f.winkel || []) {
+    const S = X(w.s), A = X(w.a), Bq = X(w.b);
+    const ua = Math.atan2(A[1] - S[1], A[0] - S[0]), ub = Math.atan2(Bq[1] - S[1], Bq[0] - S[0]);
+    let d = ub - ua; while (d <= -Math.PI) d += 2 * Math.PI; while (d > Math.PI) d -= 2 * Math.PI;
+    const r = w.wert < 40 ? 34 : w.wert > 110 ? 20 : 25, recht = Math.abs(w.wert - 90) < 1e-9;
+    const zustand = w.geg ? 'geg' : geloest.has(w.id) ? 'ok' : 'ziel';
+    const P1 = [S[0] + r * Math.cos(ua), S[1] + r * Math.sin(ua)], P2 = [S[0] + r * Math.cos(ua + d), S[1] + r * Math.sin(ua + d)];
+    if (recht && zustand !== 'ziel') {
+      const k = 14, e1 = [Math.cos(ua), Math.sin(ua)], e2 = [Math.cos(ua + d), Math.sin(ua + d)];
+      o += '<path d="M' + F(S[0] + k * e1[0]) + ' ' + F(S[1] + k * e1[1]) + ' L' + F(S[0] + k * (e1[0] + e2[0])) + ' ' + F(S[1] + k * (e1[1] + e2[1])) + ' L' + F(S[0] + k * e2[0]) + ' ' + F(S[1] + k * e2[1]) + '" fill="' + FARBE[zustand + '2'] + '" stroke="' + FARBE[zustand] + '" stroke-width="1.5"/>';
+    } else o += '<path d="M' + F(S[0]) + ' ' + F(S[1]) + ' L' + F(P1[0]) + ' ' + F(P1[1]) + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 1 : 0) + ' ' + F(P2[0]) + ' ' + F(P2[1]) + ' Z" fill="' + FARBE[zustand + '2'] + '" stroke="' + FARBE[zustand] + '" stroke-width="1.5"/>';
+    const m = ua + d / 2, rl = r + (w.wert < 40 ? 22 : 18);
+    const txt = zustand === 'ziel' ? klar(w.name) : (w.geg ? klar(w.name) + ' = ' : '') + zahl(w.wert) + '°';
+    marken += '<text x="' + F(S[0] + rl * Math.cos(m)) + '" y="' + F(S[1] + rl * Math.sin(m) + 4) + '" font-size="13" font-weight="700" text-anchor="middle" fill="' + FARBE[zustand] + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + esc(txt) + '</text>';
+  }
+  for (const [p, q, art] of f.seg || []) {
+    const P = X(p), Q = X(q), st = { g: '2', d: '2.2', r: '1.4', v: '1.6', p: '1.8' }[art] || '2';
+    o += '<line x1="' + F(P[0]) + '" y1="' + F(P[1]) + '" x2="' + F(Q[0]) + '" y2="' + F(Q[1]) + '" stroke="' + (art === 'p' ? FARBE.geg : art === 'r' || art === 'v' ? FARBE.grau : FARBE.tinte) + '" stroke-width="' + st + '"' + (art === 'r' || art === 'v' ? ' stroke-dasharray="6 5"' : '') + ' stroke-linecap="round"/>';
+  }
+  for (const [p, q] of f.strich || []) {   // gleich lange Seiten
+    const P = X(p), Q = X(q), M = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], L = Math.hypot(Q[0] - P[0], Q[1] - P[1]), n = [-(Q[1] - P[1]) / L * 7, (Q[0] - P[0]) / L * 7];
+    o += '<line x1="' + F(M[0] - n[0]) + '" y1="' + F(M[1] - n[1]) + '" x2="' + F(M[0] + n[0]) + '" y2="' + F(M[1] + n[1]) + '" stroke="' + FARBE.tinte + '" stroke-width="2"/>';
+  }
+  for (const [p, q, txt] of f.seiten || []) {
+    const P = X(p), Q = X(q), M = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], Z = X([0, 0]), v = [M[0] - Z[0], M[1] - Z[1]], L = Math.hypot(...v) || 1;
+    const frage = txt.endsWith('?');
+    const an = v[0] / L > 0.35 ? 'start' : v[0] / L < -0.35 ? 'end' : 'middle';
+    o += '<text x="' + F(M[0] + v[0] / L * 10) + '" y="' + F(M[1] + v[1] / L * 14 + 4) + '" font-size="13" font-weight="700" text-anchor="' + an + '" fill="' + (frage ? (geloest.size ? FARBE.ok : FARBE.ziel) : FARBE.geg) + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + esc(frage && geloest.size ? txt.replace('?', zahl(a.schritte[0].wert) + ' cm') : txt) + '</text>';
+  }
+  for (const [p, name] of f.punkte || []) {
+    const P = X(p), Z = X(zentrum), v = [P[0] - Z[0], P[1] - Z[1]], L = Math.hypot(...v);
+    o += '<circle cx="' + F(P[0]) + '" cy="' + F(P[1]) + '" r="3" fill="' + FARBE.tinte + '"/>';
+    if (name) { const e = L > 1 ? [v[0] / L, v[1] / L] : [-0.7, -0.7]; o += '<text x="' + F(P[0] + e[0] * 15) + '" y="' + F(P[1] + e[1] * 15 + 5) + '" font-size="14" font-style="italic" text-anchor="middle" fill="' + FARBE.tinte + '">' + esc(name) + '</text>'; }
+  }
+  for (const [p, txt, an] of f.texte || []) { const P = X(p); o += '<text x="' + F(P[0]) + '" y="' + F(P[1] - 6) + '" font-size="13" font-style="italic" text-anchor="' + (an || 'start') + '" fill="' + FARBE.grau + '">' + esc(txt) + '</text>'; }
+  return o + marken + '</svg>';
+}
+
+// ── Oberfläche ──
+const $ = id => document.getElementById(id);
+let mjKette = Promise.resolve();
+function setzen(el, html) {
+  mjKette = mjKette.then(() => {
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([el]);
+    el.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([el]);
+  }).catch(() => {});
+}
+const RUNDE = 10;
+let themen = new Set(Object.keys(THEMEN));
+try {
+  const m = /thema=([a-z,]+)/.exec(location.hash);
+  if (m) { const t = m[1].split(',').filter(x => THEMEN[x]); if (t.length) themen = new Set(t); }
+} catch (e) {}
+const themenBox = $('wi-themen');
+for (const [k, t] of Object.entries(THEMEN)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tr-opt' + (themen.has(k) ? ' aktiv' : ''); b.dataset.t = k; b.textContent = t.name;
+  b.setAttribute('aria-pressed', String(themen.has(k)));
+  themenBox.appendChild(b);
+}
+
+let A = null, k = 0, phase = 'regel', geloest = new Set(), weg = [], nr = 0, fertig = false, hilfe = false, start = 0, tick = null;
+let fehlerInAufgabe = 0, fehlRegel = 0, fehlWert = 0, letztes = '';
+let stand = { ok: 0, fehl: 0, codes: {} };
+function zeit() { const s = Math.floor((Date.now() - start) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function zeigeZahlen() {
+  $('wi-z-nr').textContent = Math.min(nr, RUNDE) + ' / ' + RUNDE;
+  $('wi-z-ok').textContent = stand.ok;
+  $('wi-z-fehl').textContent = stand.fehl;
+  $('wi-z-zeit').textContent = zeit();
+  $('wi-kurz').textContent = Math.min(nr, RUNDE) + '/' + RUNDE + ' · ' + stand.ok + ' auf Anhieb';
+}
+const AUF = '<' + 'div class="tr-schritt">', ZU = '</' + 'div>';   // getrennt notiert, sonst zählt die div-Bilanz des Pre-Flights falsch
+function wegHtml() {
+  return weg.map(w => AUF + '<div class="tr-schritt-kopf">' + w.kopf + '</div><div class="tr-zeile">\\(' + w.tex + '\\)</div>' + ZU).join('');
+}
+function zeigeFigur() { $('wi-figur').innerHTML = figurSvg(A, geloest); }
+function zeigeSchritt() {
+  setzen($('wi-weg'), wegHtml());
+  if (weg.length) mjKette.then(() => trNachUnten($('wi-flaeche')));
+  else $('wi-flaeche').scrollTop = 0;
+  zeigeFigur();
+  if (fertig) { $('wi-schritt').hidden = true; return; }
+  $('wi-schritt').hidden = false;
+  const s = A.schritte[k], vor = A.schritte.length > 1 ? 'Schritt ' + (k + 1) + ' von ' + A.schritte.length + ': ' : '';
+  if (phase === 'regel') {
+    setzen($('wi-frage'), vor + 'Welche Begründung führt zu \\(' + s.name + '\\)?');
+    $('wi-eingabe').hidden = true; $('wi-optionen').hidden = false;
+    setzen($('wi-optionen'), '<div class="tr-wahlen">' + A.regeln.map((r, i) => '<button type="button" class="tr-wahl" data-r="' + r + '"><span class="tr-nr">' + (i + 1) + '</span><span>' + REGELN[r].label + '</span></button>').join('') + '</div>');
+    mjKette.then(() => { const b = $('wi-optionen').querySelector('.tr-wahl'); if (b) b.focus({ preventScroll: true }); });
+  } else {
+    setzen($('wi-frage'), vor + 'Wie gross ist \\(' + s.name + '\\)?');
+    $('wi-optionen').hidden = true; $('wi-eingabe').hidden = false;
+    setzen($('wi-name'), '\\(' + s.name + ' =\\)');
+    $('wi-einheit').textContent = s.einheit === undefined ? '°' : s.einheit;
+    $('wi-wert').value = '';
+    $('wi-hinweis').textContent = 'Dezimalpunkt, zum Beispiel 51.4' + (s.einheit === undefined ? '; das Gradzeichen darfst du weglassen.' : '.');
+    mjKette.then(() => $('wi-wert').focus({ preventScroll: true }));
+  }
+}
+function meldung(cls, html) { $('wi-rueck').className = 'tr-rueck' + (cls ? ' ' + cls : ''); setzen($('wi-rueck'), html); }
+function neueAufgabe() {
+  if (nr >= RUNDE) return bilanz();
+  nr++;
+  let a; do a = aufgabe([...themen]); while (a.auftrag + a.schritte.map(s => s.wert).join() === letztes);
+  A = a; letztes = a.auftrag + a.schritte.map(s => s.wert).join();
+  k = 0; phase = 'regel'; geloest = new Set(); weg = []; fertig = false; hilfe = false; fehlerInAufgabe = 0; fehlRegel = 0; fehlWert = 0;
+  $('wi-nr').textContent = 'Aufgabe ' + nr + ' / ' + RUNDE;
+  $('wi-thema').textContent = THEMEN[a.thema].name;
+  setzen($('wi-auftrag'), a.auftrag);
+  meldung('', '');
+  $('wi-weiter-box').hidden = true; $('wi-naechster').disabled = false;
+  zeigeSchritt(); zeigeZahlen();
+}
+function fehler(code) { fehlerInAufgabe++; stand.fehl++; stand.codes[code] = (stand.codes[code] || 0) + 1; }
+// Schritt abschliessen: Begründung und Rechnung in «Dein Weg», Wert in die Figur
+function schrittFertig(regel, vorher) {
+  const s = A.schritte[k];
+  weg.push({ kopf: 'Schritt ' + (k + 1) + ' · ' + REGELN[regel].label, tex: s.tex });
+  geloest.add(s.id);
+  k++; phase = 'regel'; fehlRegel = 0; fehlWert = 0; A.regelJetzt = null;
+  if (k >= A.schritte.length) {
+    fertig = true;
+    const wie = fehlerInAufgabe ? 'Fertig, mit ' + fehlerInAufgabe + ' Fehlgriff' + (fehlerInAufgabe > 1 ? 'en' : '') + (hilfe ? ' und gezeigten Schritten.' : '.') : hilfe ? 'Fertig, mit gezeigten Schritten.' : '✓ Fertig — Begründung und Wert auf Anhieb.';
+    meldung(fehlerInAufgabe || hilfe ? 'fast' : 'richtig', (vorher || '') + '<p>' + wie + '</p>');
+    if (!fehlerInAufgabe && !hilfe) stand.ok++;
+    zeigeSchritt();
+    $('wi-weiter-box').hidden = false; $('wi-naechster').disabled = true;
+    zeigeZahlen();
+    mjKette.then(() => $('wi-weiter').focus());
+    return;
+  }
+  meldung(vorher ? 'fast' : '', vorher || '');
+  zeigeSchritt();
+}
+function waehle(r) {
+  if (fertig || phase !== 'regel') return;
+  const b = $('wi-optionen').querySelector('[data-r="' + r + '"]');
+  if (!b || b.disabled) return;
+  const s = A.schritte[k], e = bewerte(s, r);
+  if (e.st === 'ok') { A.regelJetzt = r; phase = 'wert'; meldung('richtig', '<p>✓ ' + REGELN[r].label + '. Jetzt rechnen.</p>'); return zeigeSchritt(); }
+  b.disabled = true;
+  if (e.st === 'um') { b.classList.add('tr-um'); return meldung('fast', '<p>≈ ' + e.grund + '</p>'); }
+  b.classList.add('tr-falsch'); fehlRegel++; fehler(s.ok[0]);
+  let html = '<p>✗ ' + e.grund + '</p>';
+  if (fehlRegel >= 3) { A.regelJetzt = s.ok[0]; phase = 'wert'; meldung('falsch', html + '<p>Die passende Begründung: ' + REGELN[s.ok[0]].label + '.</p>'); return zeigeSchritt(); }
+  if (fehlRegel === 2) html += '<p>Tipp: ' + REGELN[s.ok[0]].lage + '</p>';
+  meldung('falsch', html);
+}
+function pruefeWert() {
+  if (fertig || phase !== 'wert') return;
+  const s = A.schritte[k], e = pruefe(s, $('wi-wert').value);
+  if (e.art === 'leer') return meldung('fast', '<p>Gib eine Zahl ein, zum Beispiel 65 oder 51.4.</p>');
+  if (e.art === 'ok') return schrittFertig(A.regelJetzt || s.ok[0], '<p>✓ \\(' + s.name + ' = ' + zahl(s.wert) + (s.einheit === undefined ? '^\\circ' : s.einheit ? '\\text{ ' + s.einheit + '}' : '') + '\\)</p>');
+  fehlWert++; fehler(s.ok[0]);
+  let html = '<p>✗ ' + (e.art === 'falle' ? e.text : 'Noch nicht. Rechne mit der Begründung nach: ' + REGELN[A.regelJetzt || s.ok[0]].label + '.') + '</p>';
+  if (fehlWert >= 2) return schrittFertig(A.regelJetzt || s.ok[0], html + '<p>So geht es: \\(' + s.tex + '\\)</p>');
+  meldung('falsch', html);
+}
+// «Nächster Schritt»: zeigt Begründung und Rechnung des laufenden Schritts
+function naechsterSchritt() {
+  if (fertig || !A) return;
+  const s = A.schritte[k], r = A.regelJetzt || s.ok[0];
+  hilfe = true;
+  schrittFertig(r, '<p>Gezeigt: Schritt ' + (k + 1) + ' · ' + REGELN[r].label + '</p>');
+  if (!fertig) $('wi-rueck').className = 'tr-rueck fast';
+}
+function bilanz() {
+  clearInterval(tick);
+  const top = Object.entries(stand.codes).sort((u, v) => v[1] - u[1]).slice(0, 3);
+  let html = '<h2>Runde fertig</h2><p>' + stand.ok + ' von ' + RUNDE + ' ohne Fehlgriff · ' + stand.fehl + ' Fehlgriffe · Zeit ' + zeit() + '</p>';
+  if (top.length) html += '<p>Wo es geklemmt hat:</p><ul>' + top.map(([c, n]) => '<li><strong>' + FEHLER[c][0] + '</strong>' + (n > 1 ? ' (' + n + '×)' : '') + ' — nachlesen in <a href="' + FEHLER[c][1][0] + '">' + FEHLER[c][1][1] + '</a></li>').join('') + '</ul>';
+  else if (stand.ok === RUNDE) html += '<p>Alles selbst und ohne Fehlgriff — stark.</p>';
+  html += '<div class="tr-weiter-box"><button type="button" class="tr-btn tr-weiter" id="wi-nochmal">Neue Runde</button></div>';
+  $('wi-aufgabe').hidden = true; $('wi-bilanz').hidden = false;
+  setzen($('wi-bilanz'), html);
+  mjKette.then(() => $('wi-nochmal').focus());
+}
+function neueRunde() {
+  nr = 0; stand = { ok: 0, fehl: 0, codes: {} }; letztes = '';
+  start = Date.now(); clearInterval(tick); tick = setInterval(zeigeZahlen, 1000);
+  $('wi-aufgabe').hidden = false; $('wi-bilanz').hidden = true;
+  neueAufgabe();
+}
+$('wi-optionen').addEventListener('click', e => { const b = e.target.closest('.tr-wahl'); if (b) waehle(b.dataset.r); });
+$('wi-pruefen').addEventListener('click', pruefeWert);
+$('wi-wert').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pruefeWert(); } });
+$('wi-weiter').addEventListener('click', neueAufgabe);
+$('wi-naechster').addEventListener('click', naechsterSchritt);
+$('wi-neu').addEventListener('click', neueRunde);
+$('wi-bilanz').addEventListener('click', e => { if (e.target.closest('#wi-nochmal')) neueRunde(); });
+themenBox.addEventListener('click', e => {
+  const b = e.target.closest('.tr-opt'); if (!b) return;
+  const t = b.dataset.t;
+  if (themen.has(t) && themen.size === 1) return;
+  if (themen.has(t)) themen.delete(t); else themen.add(t);
+  b.classList.toggle('aktiv', themen.has(t));
+  b.setAttribute('aria-pressed', String(themen.has(t)));
+  neueRunde();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' && fertig && !$('wi-weiter-box').hidden && !e.target.closest('button, a, summary')) { e.preventDefault(); neueAufgabe(); return; }
+  if (!fertig && phase === 'regel' && /^[1-9]$/.test(e.key) && !$('wi-aufgabe').hidden) { const r = A.regeln[+e.key - 1]; if (r) { e.preventDefault(); waehle(r); } }
+  if (!fertig && (e.key === 'n' || e.key === 'N') && !$('wi-aufgabe').hidden) { e.preventDefault(); naechsterSchritt(); }
+});
+const breit = matchMedia('(min-width: 901px)');
+function seiteOffen() { $('wi-seite-det').open = breit.matches; }
+if (breit.addEventListener) breit.addEventListener('change', seiteOffen);
+seiteOffen();
+if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(neueRunde);
+else window.addEventListener('load', neueRunde);
+</script>
+</body>
+</html>

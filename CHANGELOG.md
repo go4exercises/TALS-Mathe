@@ -92,6 +92,18 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 30. November 2026 · Winkeltrainer und Kongruenztrainer
+
+### Hinzugefügt
+
+- **`werkzeuge/winkeltrainer.html`**: fehlende Winkel in massstäblichen Zufallsfiguren bestimmen und begründen — an
+  Geraden, im Dreieck, am Kreis, in regelmässigen Vielecken, Sehnen- und Tangentenviereck. Bausteine auf g5.1, g5.2a, g5.2b.
+- **`werkzeuge/kongruenztrainer.html`**: Kongruenzsatz erkennen, Anzahl der Dreiecke bestimmen, ersten Satz für die
+  Rechnung wählen; Lösungen massstäblich. Bausteine auf g5.2a und g5.3.
+- Selbsttests `scripts/verify_winkeltrainer.js` und `scripts/verify_kongruenztrainer.js` im Pre-Flight.
+
+---
+
 ## [2.0] — 30. November 2026 · Präsentation Planimetrie kompakt
 
 ### Hinzugefügt
