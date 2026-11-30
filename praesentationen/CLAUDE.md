@@ -42,6 +42,9 @@ heruntergeladenen Datei funktioniert).
   \(\sqrt{n}\) mit dem Höhensatz konstruieren, drei ähnliche Dreiecke, Seitenverhältnisse und
   Sinus/Cosinus/Tangens, dazu sieben Aufgabenfolien mit 20 Aufgaben (alle Lösungen am 23.11.2026 in
   `python3` nachgerechnet). Verlinkt aus g5.2a (`#pythagoras`) und g5.3 (`#recht-dreieck`).
+  **Folienindex** rechts neben der Folie (seit 30.11.2026, wie in `sinussatz-cosinussatz.html`): `#buehne` mit `#deck` und
+  `nav#index`, je Folie ein Knopf, Kapitel (`sec`) als Zwischentitel; Taste «Index» (`#idx`) blendet ihn aus, unter 900 px
+  zu Beginn ausgeblendet.
   Farbmakros `\ca`, `\cb`, `\cc`, `\ch`, `\cr` in der MathJax-Einstellung (Farben wie `--a`, `--b`, `--c`,
   `--h`, `--rot`). Ergebnisse über `E(tex)` (fett, grün durch `.loes b`). Kein Rechenkern; geprüft von
   `verify_praesentationen.js`.
@@ -54,4 +57,5 @@ heruntergeladenen Datei funktioniert).
   Konstruktion aus Koordinaten in `python3`.
   **Notation vom Original, auf Wunsch nicht an g5.3 angeglichen:** Fälle SsW, sSw (zwei Lösungen) und SWW,
   wo g5.3 SSW und WWS schreibt.
+  **Folienindex** rechts neben der Folie (seit 30.11.2026, Aufbau wie in `rechtwinkliges-dreieck.html`).
   Angepasst: Im Überblick stand «Cosinussatz» rot (Rot = Fehler/Achtung); jetzt blau.

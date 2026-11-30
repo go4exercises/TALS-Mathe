@@ -96,6 +96,8 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Hinzugefügt
 
+- **Folienindex** in den Präsentationen «Das rechtwinklige Dreieck» und «Sinussatz und Cosinussatz»: rechts neben der
+  Folie, Klick springt zur Folie, Taste «Index» blendet ihn aus.
 - **`werkzeuge/winkeltrainer.html`**: fehlende Winkel in massstäblichen Zufallsfiguren bestimmen und begründen — an
   Geraden, im Dreieck, am Kreis, in regelmässigen Vielecken, Sehnen- und Tangentenviereck. Bausteine auf g5.1, g5.2a, g5.2b.
 - **`werkzeuge/kongruenztrainer.html`**: Kongruenzsatz erkennen, Anzahl der Dreiecke bestimmen, ersten Satz für die
