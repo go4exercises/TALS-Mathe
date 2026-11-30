@@ -27,6 +27,25 @@ grep -n -o "localStorage\|sessionStorage\|indexedDB\|fetch(\|XMLHttpRequest\|sen
 grep -n -i "mathjax\|katex\|\\\\(" ../<Datei>.html | head
 ```
 
+Hinweise auf Buch oder Lehrmittel suchen (ugrep verträgt die lange Alternative nicht, darum python3):
+
+```bash
+python3 - ../<Datei>.html <<'EOF'
+import re, sys
+t = open(sys.argv[1], encoding='utf8').read()
+W = (r"buch|lehrmittel|verlag|auflage|isbn|kapitel|quelle|seite\s*\d|s\.\s*\d|nr\.\s*\d|band\s*\d|theorieteil|"
+     r"übungsteil|arbeitsblatt|dossier|skript\b|heft\b|frommenwiler|marthaler|fundamentum|klett|orell|compendio|"
+     r"lambacher|mathbu|©|copyright|lizenz|cc[- ]by|autor")
+for m in re.finditer(W, t, re.I):
+    print(t.count('\n', 0, m.start()) + 1, repr(t[max(0, m.start() - 60):m.end() + 60]))
+EOF
+```
+
+Jeden Treffer einordnen: Verweis auf ein Buch, eine Seite, eine Aufgabennummer oder einen fremden Urheber
+gehört in Schritt 2 als offener Entscheid (streichen, umformulieren oder mit Quelle belassen). Unbedenklich sind
+«im Heft» als Auftrag an die Klasse, eigene Aufgabennummern und die eigene Lizenzzeile. Nach dem Einbau dieselbe
+Suche auf der eingebauten Datei: Neu dazu kommt nur die Fusszeile der Site.
+
 Die ganze Datei lesen (bei mehr als ~600 Zeilen in Teilen: Gerüst, Abschnittsköpfe mit
 `grep -n "^// ----\|^function \|^const [A-Z]"`, dann die Teile, die rechnen oder Text erzeugen).
 Wurde eine Datei schon einmal eingebaut, zuerst `cmp` gegen die eingebaute Fassung bzw. ihr Original.
@@ -44,6 +63,7 @@ Dem Auftraggeber in einer Antwort vorlegen und **erst nach seiner Antwort bauen*
   aber keine Zylinder) den Baustein-Text auf das beschränken, was das Werkzeug kann.
 - **Formeln**: Hat die Datei Mathematik als HTML-Text (`a²`, `sin α`, Bruch-Spans), fragen: auf MathJax
   umstellen (Präsentationen: ja, so entschieden) oder als vermerkte Ausnahme lassen (Schrägbild-Werkstatt).
+- **Hinweise auf Buch oder Lehrmittel** aus Schritt 1, je mit Zeile und Vorschlag.
 - **Notation**, die von der Themenseite abweicht: angleichen oder vermerken (bisher immer: vermerken).
 - **Aufwandstabelle**: was klein ist, was gross ist, was nicht behebbar ist (z. B. am Handy unlesbar).
 
