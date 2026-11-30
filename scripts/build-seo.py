@@ -285,7 +285,7 @@ SEITEN = {
  'leitprogramme/planimetrie.html': dict(
    ort='Leitprogramm · Planimetrie',
    typ='article', lrt='Leitprogramm',
-   # abgelöst am 08.10.2026 durch je ein Leitprogramm zu 5.2a–d (unter «Alte Leitprogramme»)
+   # abgelöst am 08.10.2026 durch je ein Leitprogramm zu 5.2a–d (seit 30.11.2026 nicht mehr verlinkt)
    noindex=True,
    titel='Leitprogramm Planimetrie — Dreiecke, Vierecke, Kreis und Ähnlichkeit',
    beschreibung='Leitprogramm zur Planimetrie nach RLP GF 5.2: Dreiecke beschreiben und ihre Elemente, Dreiecksfläche und zugehörige Höhe, Vierecke mit Mittellinie und Pythagoras, Kreis und Kreisteile, zentrische Streckung, Ähnlichkeit und Strahlensätze — mit Clips, einem Geometrie-Arbeitsbereich zum Tüfteln, Übungen mit Rückmeldung und Gesamttest.',
@@ -299,7 +299,7 @@ SEITEN = {
  'leitprogramme/lineare-quadratische-gleichungen.html': dict(
    ort='Leitprogramm · Lineare und quadratische Gleichungen',
    typ='article', lrt='Leitprogramm',
-   # abgelöst am 12.10.2026 durch je ein Leitprogramm zu 2.2a und 2.2b (unter «Alte Leitprogramme»)
+   # abgelöst am 12.10.2026 durch je ein Leitprogramm zu 2.2a und 2.2b (seit 30.11.2026 nicht mehr verlinkt)
    noindex=True,
    titel='Leitprogramm Lineare und quadratische Gleichungen — umformen, Nullprodukt, Mitternachtsformel, Parameter',
    beschreibung='Leitprogramm zu den linearen und quadratischen Gleichungen nach RLP GF 2.2: Äquivalenzumformungen und die drei Lösungsfälle, Ausklammern und Satz vom Nullprodukt, Wurzelziehen, quadratische Ergänzung und Mitternachtsformel, das passende Verfahren wählen und die Parameterdiskussion — mit Clips, einem Umformer zum Tüfteln, Übungen mit Rückmeldung und Gesamttest.',

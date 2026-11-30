@@ -92,6 +92,16 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 30. November 2026 · Alte Leitprogramme ausgeblendet
+
+### Entfernt
+
+- **«Alte Leitprogramme» aus `leitprogramme.html`:** Die fünf Kärtchen (`potenzen`, `lineare-quadratische-gleichungen`,
+  `uebungspruefung-1`, `planimetrie`, `trigo2`) sind weg. Die Dateien bleiben (`noindex`, nicht im Suchindex) und sind
+  nur noch über ihre Adresse erreichbar.
+
+---
+
 ## [2.0] — 23. November 2026 · Präsentationen
 
 ### Hinzugefügt

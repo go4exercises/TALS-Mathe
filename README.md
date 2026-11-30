@@ -25,8 +25,8 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
   Textaufgaben modellieren; Dreiecke, Vierecke, Kreis und Kreisteile, Ähnlichkeit;
   trigonometrische Berechnungen, Einheitskreis, trigonometrische Gleichungen. Je Kapitel
   ein Einführungs- und ein Kontrollclip mit Fragen, eine Simulation mit Aufgabenleiste,
-  Übungen mit Rückmeldung; Gesamttest und Bewertungspaket als PDF. Die sechs älteren
-  Leitprogramme stehen vorübergehend unter «Alte Leitprogramme».
+  Übungen mit Rückmeldung; Gesamttest und Bewertungspaket als PDF. Die älteren
+  Leitprogramme sind seit 30.11.2026 nicht mehr verlinkt.
 - **Vertonte Clips:** 391 in der Bibliothek, dazu 195 Clips der Leitprogramme und
   Übungsprüfungen — alle mit Tonspur; die Aussprache der Stimme nach Hörproben abgestimmt.
 - **Simulationen und Werkzeuge** als eigene Rubriken mit Übersicht; der

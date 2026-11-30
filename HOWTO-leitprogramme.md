@@ -480,7 +480,7 @@ Der Reihe nach; in Klammern, woran man merkt, dass der Punkt fehlt.
 
 | Datei | was |
 |---|---|
-| `leitprogramme.html` | eine Kachel je Leitprogramm unter «Nach Thema» (führt zum Leitprogramm); darauf je Themenseite ihr Titel und die Pille mit ihrer Nummer (`g3.3`, `s3.4a`, führt zur Themenseite); unter Fach und Themenbereich, nach Nummer sortiert (sichtbar sind seit 06.10.2026 nur die Leitprogramme mit Kontrollfragen; die älteren vorübergehend unter «Alte Leitprogramme») |
+| `leitprogramme.html` | eine Kachel je Leitprogramm unter «Nach Thema» (führt zum Leitprogramm); darauf je Themenseite ihr Titel und die Pille mit ihrer Nummer (`g3.3`, `s3.4a`, führt zur Themenseite); unter Fach und Themenbereich, nach Nummer sortiert (sichtbar sind seit 06.10.2026 nur die Leitprogramme mit Kontrollfragen; die älteren seit 30.11.2026 nicht mehr verlinkt) |
 | `scripts/build-seo.py` | Eintrag in `SEITEN` (Beschreibung, Sitemap, Footer-Ortszeile `ort='Leitprogramm · …'`) |
 | `scripts/build-suchindex.py` | Eintrag in der Liste `ZUSATZSEITEN` (Nachschlagewerke und Leitprogramme) |
 | Themenseite | Kasten nach den Lernzielen: «🧭 Lieber geführt? Leitprogramm *…* (≈ n Lektionen)» |

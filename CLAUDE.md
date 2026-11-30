@@ -70,9 +70,8 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   `leitprogramme.html` wird von Hand gepflegt. **Seit dem 06.10.2026 sind dort nur die
   neuen Leitprogramme mit Clips, Animationen und Kontrollfragen sichtbar** (Liste in `leitprogramme.html`). Die fünf älteren (`potenzen`, `uebungspruefung-1`, `trigo2`, seit 08.10.2026 `planimetrie`, abgelöst durch je ein
   Leitprogramm zu 5.2a–d, und seit 12.10.2026 `lineare-quadratische-gleichungen`, abgelöst durch je eines zu 2.2a und
-  2.2b; `quadratische-gleichungen` und `gleichungssysteme` sind seither neu gebaut und sichtbar) bleiben als Dateien bestehen, ihre
-  Kärtchen stehen vorübergehend unter «Alte Leitprogramme (werden demnächst ersetzt)»
-  am Ende von `leitprogramme.html`; sie tragen `noindex` und fehlen
+  2.2b; `quadratische-gleichungen` und `gleichungssysteme` sind seither neu gebaut und sichtbar) bleiben als Dateien bestehen, seit
+  30.11.2026 aber nicht mehr in `leitprogramme.html` verlinkt (nur noch über ihre Adresse erreichbar); sie tragen `noindex` und fehlen
   im Suchindex. Die Indexseite zeigt neben jeder Themenseite mit Leitprogramm eine
   kleine Pille «LP» (`.karte-lp`/`.lp-link` in `index.html`). Die zwei Arten:
   - *nach Thema* (21, davon 18 sichtbar, Liste in `leitprogramme.html`)
