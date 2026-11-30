@@ -92,6 +92,18 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 30. November 2026 · Präsentation Planimetrie kompakt
+
+### Hinzugefügt
+
+- **`praesentationen/planimetrie.html`**: 14 Themen zu GF 5.2 (Winkel, Dreiecke, Vierecke, Kreis, Streckung,
+  Strahlensätze, Teilung, Goldener Schnitt), alle Formeln in MathJax, Rücklink wechselt mit dem Thema, Vorwahl über
+  `#thema=N`. Bausteine «📽 Präsentation» auf g5.2a–d, Kachel in `praesentationen.html`. Selbsttest
+  `scripts/verify_planimetrie.js` im Pre-Flight. Kongruenz-Notation vom Original (sss … sSw) bleibt; sSw korrigiert
+  (nicht immer zwei Lösungen).
+
+---
+
 ## [2.0] — 30. November 2026 · Alte Leitprogramme ausgeblendet
 
 ### Entfernt

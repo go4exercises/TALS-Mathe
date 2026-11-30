@@ -11,6 +11,20 @@ Die Fusszeile jeder Folie («Raphael Arnold Kohler · 23.11.2026») ist vom Orig
 24.11.2026 steht darin links ein Rücklink auf https://mathe.begreifbar.ch/ (absolut, damit er auch in einer
 heruntergeladenen Datei funktioniert).
 
+- `praesentationen/planimetrie.html` (seit 30.11.2026, Vorlage `Planimetrie-kompakt.html`), gebaut wie `einheitskreis.html`:
+  14 Themen über die Auswahlliste, je mit Schritten und Auftrag mit Lösung. Winkel an Geraden, Winkel im Dreieck, Winkel am
+  Kreis und Thales, besondere Linien, Kongruenzsätze (g5.2a); Flächen der Vierecke, regelmässige Vielecke, Sehnen- und
+  Tangentenviereck (g5.2b); Kreis, Kreisteile (g5.2c); zentrische Streckung, Strahlensätze, Strecken teilen, Goldener
+  Schnitt (g5.2d). Strecken teilen und Goldener Schnitt stehen auf keiner Themenseite; ihr Rücklink zeigt auf g5.2d.
+  **Rücklink wechselt mit dem Thema** (`STOFF`, `TS`, gesetzt in `ui()`), **Vorwahl** über `planimetrie.html#thema=N`
+  (N ab 1); die Bausteine auf g5.2a–d öffnen beim ersten Thema der Seite (1, 6, 9, 11). Beides auf Wunsch vom 30.11.2026.
+  Die eingebetteten Schriften des Originals (Source Sans 3, Source Serif 4, rund 290 KB) sind durch `../schriften.css`
+  ersetzt. Rechenkern (`bes`, `sehne`, `zweitC`, `vieleck`, `tangE`, `kreisteil`, `streck`, `zweitB`, `teilung`, `teilText`, `G`)
+  zwischen den KERN-Marken; Selbsttest `scripts/verify_planimetrie.js` gegen Konstruktionen aus Koordinaten in python3.
+  Beschriftungen und Messwerte in den Figuren (`info`) sind Text.
+  **Notation vom Original, auf Wunsch nicht an g5.2a angeglichen:** Kongruenzsätze sss, sws, wsw, Ssw, sSw, wo g5.2a SSS,
+  SWS, WSW, SsW, sSW schreibt.
+  Angepasst: sSw hiess «zwei Lösungen»; jetzt «nicht eindeutig: zwei, eine oder keine Lösung, hier zwei».
 - `praesentationen/einheitskreis.html` (seit 23.11.2026), **anders gebaut als die beiden anderen**: keine Folienfolge,
   sondern acht Themen über eine Auswahlliste oben (`#thema`), je mit Schritten («Schritt weiter», «Alle Schritte»,
   «Von vorn») und einem Auftrag mit umschaltbarer Lösung unten in der Figur (`AUF`, `LOE`). Themen: Grad und

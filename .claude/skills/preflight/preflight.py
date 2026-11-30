@@ -11,7 +11,7 @@ Zwei Stufen:
    - verify_strategietrainer.js, verify_rechentrainer.js, verify_einheitskreistrainer.js,
      verify_termtrainer.js, verify_gesetzetrainer.js, verify_systemtrainer.js, verify_standardabweichung.js,
      verify_boxplot.js (Selbsttests der Werkzeuge und Simulationen), verify_praesentationen.js,
-     verify_sinussatz-cosinussatz.js (Praesentationen)
+     verify_sinussatz-cosinussatz.js, verify_planimetrie.js (Praesentationen)
    - build-suchindex.py --check (Suchindex aktuell? veraltet = WARN, kein Blocker)
    - build-seo.py --check      (Metadaten/Footer/sitemap aktuell? veraltet = WARN, Footer ausserhalb der Marken = FEHLER)
    - check_identifier_collisions.py (Symbol-Kollisionen mit mathlib/nav; ohne npm)
@@ -341,7 +341,7 @@ def run_deep(file_args, rep):
     # Selbsttests der Werkzeuge (werkzeuge/*.html), je ein scripts/verify_<name>.js;
     # verify_praesentationen.js prueft alle Praesentationen (Laufzeit, Formelsatz der Skript-Texte)
     for name in ("strategietrainer", "rechentrainer", "einheitskreistrainer", "termtrainer", "gesetzetrainer", "systemtrainer", "parabeltrainer", "standardabweichung", "boxplot",
-                 "praesentationen", "sinussatz-cosinussatz", "einheitskreis", "schraegbild"):
+                 "praesentationen", "sinussatz-cosinussatz", "einheitskreis", "schraegbild", "planimetrie"):
         et = scripts / f"verify_{name}.js"
         if not et.is_file():
             continue

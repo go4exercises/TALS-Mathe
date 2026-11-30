@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planimetrie kompakt</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Foliensatz zur Planimetrie in 14 Themen: Winkel, besondere Linien und Kongruenz im Dreieck, Flächen der Vierecke, Kreis und Kreisteile, Streckung und Strahlensätze.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/planimetrie.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Planimetrie kompakt — Präsentation: Winkel, Dreiecke, Vierecke, Kreis und Strahlensätze">
+<meta property="og:description" content="Foliensatz zur Planimetrie in 14 Themen: Winkel, besondere Linien und Kongruenz im Dreieck, Flächen der Vierecke, Kreis und Kreisteile, Streckung und Strahlensätze.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/praesentationen/planimetrie.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/praesentationen/planimetrie.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/praesentationen/planimetrie.html",
+   "name": "Planimetrie kompakt — Präsentation: Winkel, Dreiecke, Vierecke, Kreis und Strahlensätze",
+   "description": "Foliensatz zur Planimetrie in 14 Themen: Winkel, besondere Linien und Kongruenz im Dreieck, Flächen der Vierecke, Kreis und Kreisteile, Streckung und Strahlensätze.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Planimetrie"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Dreieck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Viereck"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kreis"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Strahlensätze"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Mathematik, Planimetrie, Dreieck, Viereck, Kreis, Strahlensätze, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{
+  /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
+  --papier:#fbfaf4; --karo:#d6dde9; --tinte:#1b2845; --grau:#6a7488;
+  --a:#1c6fb8; --b:#d0741a; --h:#2b8a57; --rot:#c23a2b; --c:#6a44a8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --s:1; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#2a3247;color:var(--tinte);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;width:calc(1600px*var(--s));height:calc(900px*var(--s));flex:none}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--s));
+  background-color:var(--papier);
+  display:grid;grid-template-rows:56px 84px 1fr 44px;padding:0 60px;overflow:hidden}
+.stage>header,.stage>footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--grau);letter-spacing:.02em}
+.stage>header .brand{font-weight:700;color:var(--tinte)}
+h1{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.1;margin:0;align-self:center;text-wrap:balance}
+.body{min-height:0;position:relative}
+.cols{display:grid;grid-template-columns:860px 1fr;gap:40px;height:100%}
+.fig{position:relative}
+.fig>svg{display:block;width:860px;height:640px;touch-action:none}
+.txt{display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3;padding-top:6px}
+.st{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;margin:0}
+.st.on{opacity:1;transform:none}
+.st b{font-weight:700}
+.num{display:inline-block;min-width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--papier);font-size:20px;font-weight:700;text-align:center;line-height:34px;margin-right:10px;vertical-align:3px}
+.formel{font-family:var(--serif);font-weight:700;font-size:54px;background:#fff;border:3px solid var(--tinte);border-radius:6px;padding:10px 24px;align-self:flex-start;box-shadow:5px 5px 0 var(--karo)}
+.formel.kl{font-size:38px}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--grau);padding-bottom:10px;flex-wrap:wrap}
+.ctl input[type=range]{width:230px;accent-color:var(--tinte)}
+.ctl button,.tog{font:600 22px var(--sans);color:var(--tinte);background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:6px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--h)}.cc{color:var(--c)}.cr{color:var(--rot)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+/* Titelfolie */
+.titel{display:grid;grid-template-columns:1fr 620px;gap:30px;height:100%;align-items:center}
+.titel h2{font-family:var(--serif);font-size:84px;line-height:1.02;margin:0 0 24px;text-wrap:balance}
+.titel p{font-size:30px;margin:0 0 26px;max-width:22em;color:#33415f}
+.titel ol{font-size:27px;margin:0;padding-left:1.2em;line-height:1.5}
+.hint{font-size:21px;color:var(--grau);margin-top:30px}
+kbd{font:600 19px var(--sans);border:1.5px solid var(--grau);border-radius:5px;padding:1px 8px;background:#fff}
+/* Aufgaben */
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:36px;height:100%;padding-bottom:14px}
+.karte{background:#fff;border:2.5px solid var(--tinte);border-radius:8px;padding:18px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--karo)}
+.karte h3{font-family:var(--serif);font-size:30px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.karte h3 small{font:600 19px var(--sans);color:var(--grau)}
+.karte>svg{width:100%;height:280px;display:block}
+.karte p{font-size:27px;line-height:1.3;margin:0}
+.loes{margin-top:auto;border-top:2px dashed var(--grau);padding-top:10px;font-size:27px;line-height:1.55}
+.loes b{color:var(--h)}
+.karten.k3{grid-template-columns:repeat(3,1fr);gap:24px}
+.k3 .karte{padding:14px 20px;gap:6px}.k3 .karte h3{font-size:27px}
+.k3 .karte>svg{height:auto;aspect-ratio:480/280}
+.k3 .karte p{font-size:23px}.k3 .loes{font-size:23px}
+/* Tabelle Aehnlichkeit */
+table.v{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;width:100%}
+table.v th,table.v td{border:1.5px solid var(--grau);padding:5px 10px;text-align:right}
+table.v th:first-child,table.v td:first-child{text-align:left;font-weight:600}
+table.v thead th{background:#eef1f6}
+table.v tr.q td{font-weight:700;background:#f3fbf6}
+table.v tr{transition:opacity .5s}
+table.v tr.st,table.v.st{transform:none}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{font-size:31px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:8px 18px}
+.def .w{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+/* Ueberblick */
+.ueb{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start;padding-top:8px}
+.ueb div{background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:12px 22px;font-size:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ueb div span:last-child{font-family:var(--serif);font-weight:700;font-size:34px;white-space:nowrap}
+.ueb .breit{grid-column:1/-1;background:none;border:0;padding:6px 0 0;font:700 30px var(--serif)}
+.formel.k2{font-size:28px;line-height:1.25;padding:6px 18px;display:flex;align-items:center;gap:10px}
+/* SVG */
+svg text{font-family:var(--sans)}
+.tri{fill:#ffffffb0;stroke:var(--tinte);stroke-width:3.5;stroke-linejoin:round}
+.ln{stroke:var(--tinte);stroke-width:3;stroke-linecap:round;fill:none}
+.ln.d{stroke-dasharray:8 7;stroke-width:2}
+.ln.a{stroke:var(--a);stroke-width:6}.ln.b{stroke:var(--b);stroke-width:6}.ln.c{stroke:var(--c);stroke-width:6}.ln.h{stroke:var(--h);stroke-width:4}
+.sq-a{fill:var(--a);fill-opacity:.34;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+.sq-b{fill:var(--b);fill-opacity:.36;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}
+.sq-h{fill:var(--h);fill-opacity:.36;stroke:var(--h);stroke-width:2.5;stroke-linejoin:round}
+.sq-c{fill:#fff;fill-opacity:.55;stroke:var(--tinte);stroke-width:2.5}
+.t0{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.t1{fill:var(--b);fill-opacity:.3;stroke:var(--b);stroke-width:3;stroke-linejoin:round}
+.t2{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3;stroke-linejoin:round}
+.ghost{fill:none;stroke:#8f99ab;stroke-width:1.6;stroke-dasharray:6 6}
+.rail{stroke:var(--rot);stroke-width:2.2;stroke-dasharray:11 7;fill:none}
+.ra{fill:none;stroke:var(--rot);stroke-width:2.6}
+.arc{fill:none;stroke:var(--tinte);stroke-width:2.4}
+.arc.ca{stroke:var(--a)}.arc.cb{stroke:var(--b)}
+.pt{fill:var(--tinte)}.pt.drag{fill:var(--rot);stroke:#fff;stroke-width:3;cursor:grab}
+.circ{fill:none;stroke:var(--grau);stroke-width:2.4}
+.lb{font-weight:600;font-size:27px;fill:var(--tinte);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
+.lb.gr{font-size:36px;font-weight:700}.lb.kl{font-size:22px}
+.lb.fa{fill:var(--a)}.lb.fb{fill:var(--b)}.lb.fh{fill:var(--h)}.lb.fc{fill:var(--c)}.lb.fr{fill:var(--rot)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+/* Navigation */
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font-size:15px;padding:0 16px}
+#bar button{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;cursor:pointer}
+#bar button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#dots{display:flex;gap:6px}
+#dots button{width:12px;height:12px;padding:0;border-radius:50%;background:#55607c}
+#dots button[aria-current=true]{background:#ffd24d}
+#pos{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
+.txt.eng{gap:12px;font-size:25px}
+.live{font-variant-numeric:tabular-nums;font-weight:600;background:#fff;border:2px dashed var(--grau);border-radius:6px;padding:6px 14px;font-size:22px;line-height:1.35}
+.wahl{display:flex;gap:8px}
+.wahl button{flex:1;font:700 24px var(--sans);padding:6px 0;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.wahl button:focus-visible,.chip:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.geg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:24px}
+.chip{position:relative;display:inline-block;border:2.5px solid var(--h);color:var(--h);background:#fff;border-radius:6px;padding:2px 12px;font-weight:700;cursor:pointer}
+.chip .pop{display:none;position:absolute;left:-2.5px;top:100%;z-index:5;background:#fff;border:2.5px solid var(--h);border-radius:0 6px 6px 6px;padding:10px 12px 6px;width:260px}
+.chip:hover .pop,.chip:focus-within .pop{display:block}
+.chip input{width:100%;accent-color:var(--h)}
+.rz{font-size:22px;line-height:1.3;background:#fff;border-left:5px solid var(--tinte);padding:5px 12px}
+.rz.st{transform:none}
+.formel .st{display:inline;transform:none}
+.ln.g{stroke:var(--h);stroke-width:6}.ln.kons{stroke:var(--grau);stroke-width:1.8}
+.zirkel{fill:none;stroke:var(--rot);stroke-width:2.4}
+.lb.g0{fill:#8f99ab}
+.f1{fill:var(--b);fill-opacity:.2;stroke:none}.f2{fill:var(--a);fill-opacity:.16;stroke:none}
+.wahl button{font-size:22px}
+.ueb.k div span:last-child{font-size:27px}
+.wg{stroke:none;fill-opacity:.38}.wa{fill:var(--a)}.wb{fill:var(--b)}.wc{fill:var(--c)}.wgn{fill:var(--h);fill-opacity:.45}.wgr{fill:#8f99ab;fill-opacity:.35}
+.ueb div span:last-child .fr{font-size:26px}
+.ax{stroke:#7a8498;stroke-width:1.6}
+.circ.ek{stroke:var(--tinte);stroke-width:3}
+.bogenL{fill:none;stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+.ln.tg{stroke:var(--c);stroke-width:2.6}
+.ln.d2{stroke-dasharray:7 6;opacity:.75}
+.pt.gn{fill:var(--h)}.pt.g{fill:#9aa3b5}
+.lb.li{text-anchor:start;font-size:27px}.lb.li.kl{font-size:22px}
+.q1,.q2,.q3,.q4{fill:#fff;fill-opacity:0}.qa{fill:#ffd24d;fill-opacity:.2}
+table.v td.akt,table.v th.akt{background:#fff3c4}
+table.v.vz td,table.v.vz th,table.v.sp td,table.v.sp th{text-align:center;font-size:25px}
+table.v.vz td:first-child,table.v.sp td:first-child{text-align:left}
+table.v.sp td{padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 20px var(--sans);padding:6px 9px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.geg select{font:600 22px var(--sans);padding:5px 8px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte);max-width:440px}
+.wahl button{font-size:21px}
+.ctl input[type=range]{max-width:200px}
+.formel.k3{font-size:24px;line-height:1.3;padding:5px 16px}
+.formel.nw{white-space:nowrap}
+.fig .unter{position:absolute;left:0;right:0;bottom:0}
+.auftrag{position:absolute;left:0;right:0;bottom:0;font-size:22px;line-height:1.3;background:#fff;border-left:6px solid var(--h);border-radius:0 6px 6px 0;padding:6px 14px;color:var(--tinte)}
+.auftrag b{color:var(--h)}
+.auftrag,.def .auf{display:flex;align-items:center;gap:10px}.auftrag>span,.def .auf>span{flex:1}
+.auftrag button,.def .auf button{font:600 17px var(--sans);flex:none;padding:6px 10px;border:2px solid var(--h);color:var(--h);background:#fff;border-radius:6px;cursor:pointer;vertical-align:middle}
+.auftrag button:focus-visible,.def .auf button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.def .auf{font-size:20px;line-height:1.25;font-weight:400;max-width:345px}.def .auf b{color:var(--h)}
+table.v.sp td,table.v.sp th{font-size:22px}
+.wahl.kl{display:inline-flex;gap:4px}.wahl.kl button{flex:none;font-size:19px;padding:8px 13px}
+table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
+.def{font-size:26px}.def .w{font-size:26px}
+.slide[hidden]{display:none}
+#top{flex:none;height:54px;display:flex;align-items:center;gap:14px;padding:0 18px;color:#cfd6e4;font:600 17px var(--sans)}
+#top select{font:700 19px var(--sans);padding:6px 10px;border-radius:6px;border:0;background:#fff;color:#1b2845;min-width:420px}
+#top select:focus-visible,#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:disabled{opacity:.4;cursor:default}
+.fig>svg{user-select:none;-webkit-user-select:none}
+.wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
+/* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
+body:not(.mj) #deck{visibility:hidden}
+.stage a{color:inherit}
+#top a{margin-left:auto;color:#cfd6e4;font-weight:400;font-size:15px}
+.site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
+.site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+html:fullscreen .site-footer{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}#top{height:auto;flex-wrap:wrap;padding:6px 10px}#top select{min-width:0;flex:1}}   /* schmal: alles erreichbar */
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
+  tex:{packages:{'[+]':['boldsymbol','color']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+       macros:{B:['\\boldsymbol{#1}',1]}},                      // fett
+  svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="top"><label for="thema">Thema</label><select id="thema"></select><a id="stoff" href="../grundlagen/g5-2a-dreiecke.html#darstellungen">Der Stoff dazu: 5.2a Dreiecke</a></div>
+<main id="deck" aria-label="Thema"></main>
+<nav id="bar" aria-label="Schritte">
+  <button id="neu" type="button">Von vorn</button>
+  <button id="prev" type="button">‹ Schritt zurück</button>
+  <span id="pos"></span>
+  <button id="next" type="button">Schritt weiter ›</button>
+  <button id="alle" type="button">Alle Schritte</button>
+  <button id="full" type="button">Vollbild</button>
+</nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Planimetrie kompakt</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script>
+"use strict";
+/* ---------- Geometrie-Helfer ---------- */
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── KERN:ANFANG — Geometrie der Figuren, ohne DOM; geprüft von scripts/verify_planimetrie.js
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], mul=(a,k)=>[a[0]*k,a[1]*k];
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const len=a=>Math.hypot(a[0],a[1]), unit=a=>mul(a,1/len(a));
+const rot=(p,c,w)=>{const d=sub(p,c),co=Math.cos(w),si=Math.sin(w);return [c[0]+d[0]*co-d[1]*si,c[1]+d[0]*si+d[1]*co]};
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+const cen=P=>mul(P.reduce(add,[0,0]),1/P.length);
+const deg=w=>w*180/Math.PI, rad=g=>g*Math.PI/180;
+const f=(x,n=2)=>{const t=x.toFixed(n);return +t===0?t.replace('-',''):t.replace('-','−')};
+const ang=(V,P)=>Math.atan2(P[1]-V[1],P[0]-V[0]);
+const wkl=(V,P,Q)=>{let d=Math.abs(ang(V,P)-ang(V,Q));if(d>Math.PI)d=2*Math.PI-d;return d};
+const kl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const G=(Math.sqrt(5)-1)/2;   // Goldener Schnitt: Major : Strecke
+// 3 Winkel am Kreis: Sehne AB zum Zentriwinkel fi (Radius R), erlaubter Bereich für P auf dem grossen Bogen
+const sehne=(fi,R)=>{const h=fi/2;return [mul([Math.cos(-Math.PI/2-h),Math.sin(-Math.PI/2-h)],R),mul([Math.cos(-Math.PI/2+h),Math.sin(-Math.PI/2+h)],R)]};
+const pBereich=fi=>[-Math.PI/2+fi/2+.25,1.5*Math.PI-fi/2-.25];
+// 4 Besondere Punkte U, I, H, S; H und der Inkreisradius setzen AB waagrecht voraus (wie in der Figur)
+function bes(v,A,B,C){
+  if(v===0){const D=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1])),q=p=>p[0]*p[0]+p[1]*p[1];
+    return [(q(A)*(B[1]-C[1])+q(B)*(C[1]-A[1])+q(C)*(A[1]-B[1]))/D,(q(A)*(C[0]-B[0])+q(B)*(A[0]-C[0])+q(C)*(B[0]-A[0]))/D]}
+  const a=len(sub(B,C)),b=len(sub(A,C)),c=len(sub(B,A));
+  if(v===1)return mul(add(add(mul(A,a),mul(B,b)),mul(C,c)),1/(a+b+c));
+  if(v===2){const hx=C[0],m1=-(C[0]-B[0])/(C[1]-B[1]);return [hx,A[1]+m1*(hx-A[0])]}
+  return mul(add(add(A,B),C),1/3)}
+const inr=(A,B,C)=>Math.abs((B[0]-A[0])*(C[1]-A[1]))/(len(sub(B,C))+len(sub(A,C))+len(sub(B,A)));
+const fuss=(P,Q,R2)=>{const d=unit(sub(R2,Q));return add(Q,mul(d,(P[0]-Q[0])*d[0]+(P[1]-Q[1])*d[1]))};
+// 5 sSw: zweiter Schnittpunkt C2 des Zirkels um B (Radius BC) mit dem Strahl AC
+const zweitC=(A,B,C)=>{const u=unit(sub(C,A)),tF=(B[0]-A[0])*u[0]+(B[1]-A[1])*u[1];return {u,C2:add(A,mul(u,2*tF-len(sub(C,A))))}};
+// 7 Regelmässiges n-Eck (Winkel in Grad, rho als Vielfaches von r)
+const vieleck=n=>({phi:360/n,innen:180-360/n,summe:(n-2)*180,rho:Math.cos(Math.PI/n)});
+// 8 Viereck und Kreis: Zugbereiche (Grad) und Ecken des Tangentenvierecks aus den Berührpunkten (Winkel W)
+const W8={lo:[[150,245,5,95],[200,290,25,115]],hi:[[235,355,85,140],[230,320,55,145]]};
+const tangE=(W,R)=>W.map((w,i)=>{const w2=W[(i+1)%4];let d=w2-w;if(d<0)d+=2*Math.PI;const m=w+d/2;return mul([Math.cos(m),Math.sin(m)],R/Math.cos(d/2))});
+// 10 Kreisteile zum Zentriwinkel ph (rad) und Radius r
+const kreisteil=(ph,r)=>{const b=ph*r,As=ph/2*r*r,Ad=.5*r*r*Math.abs(Math.sin(ph));return {b,As,Ad,Sg:ph>Math.PI?As+Ad:As-Ad}};
+const ring=(R,r)=>Math.PI*(R*R-r*r);
+// 11 Zentrische Streckung und Dreiecksfläche
+const streck=(Z,T,k)=>T.map(p=>add(Z,mul(sub(p,Z),k)));
+const fl=P=>Math.abs((P[1][0]-P[0][0])*(P[2][1]-P[0][1])-(P[2][0]-P[0][0])*(P[1][1]-P[0][1]))/2;
+// 12 Umkehrung 2. Strahlensatz: zweiter Schnitt des Zirkels um A2 (durch B2 = s1 · ub) mit der Geraden durch S in Richtung ub
+const zweitB=(ub,A2,s1)=>2*(ub[0]*A2[0]+ub[1]*A2[1])-s1;
+// 13 Strecken teilen im Verhältnis m : n (v = 0 innen, 1 aussen), mit den Texten der Folie
+function teilung(v,m,n){n=v?Math.min(n,m-1):n;const N=v?m:m+n,nen=v?m-n:m+n;return {n,N,nen,ratio:m/nen}}
+function teilText(v,m,n){const T=v?'T_a':'T_i',s=v?'m - n':'m + n';return [
+  `Gesucht ist der Punkt \\(${T}\\) ${v?'auf der <b>Verlängerung</b> von \\(AB\\)':'<b>zwischen</b> \\(A\\) und \\(B\\)'} mit \\(A${T} : B${T} = \\B{${m} : ${n}}\\).`,
+  v?`Trage auf einem Strahl ab \\(A\\) \\(\\B{${m}}\\) gleiche Einheiten ab: Punkt \\(C\\). Markiere \\(D\\), \\(\\B{${n}}\\) Einheiten vor \\(C\\).`
+   :`Trage auf einem Strahl ab \\(A\\) \\(\\B{${m} + ${n} = ${m+n}}\\) gleiche Einheiten ab: Punkt \\(C\\). Markiere \\(D\\) nach \\(\\B{${m}}\\) Einheiten.`,
+  v?`Verbinde \\(D\\) mit \\(B\\). Die <b class="ca">Parallele</b> dazu durch \\(C\\) trifft die Verlängerung von \\(AB\\) in \\(${T}\\).`
+   :`Verbinde \\(C\\) mit \\(B\\). Die <b class="ca">Parallele</b> dazu durch \\(D\\) trifft \\(AB\\) in \\(${T}\\).`,
+  `Nach dem Strahlensatz gilt \\(A${T} : AB = ${m} : ${v?m-n:m+n}\\). Allgemein: \\(A${T} = \\dfrac{m}{${s}} \\cdot AB\\) und \\(B${T} = \\dfrac{n}{${s}} \\cdot AB\\).`
+   +(v?' Für \\(m = n\\) gibt es keinen äusseren Teilpunkt; für \\(m \\lt n\\) liegt er jenseits von \\(A\\).':'')]}
+// ── KERN:ENDE
+function sv(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+class Fig{
+  constructor(svg,ox,oy,u){this.svg=svg;this.ox=ox;this.oy=oy;this.u=u}
+  clear(){this.svg.replaceChildren()}
+  X(p){return [this.ox+p[0]*this.u,this.oy-p[1]*this.u]}
+  inv(x,y){return [(x-this.ox)/this.u,(this.oy-y)/this.u]}
+  poly(P,cls){const e=sv('polygon',{points:P.map(p=>this.X(p).map(v=>v.toFixed(1)).join(',')).join(' '),class:cls});this.svg.append(e);return e}
+  line(a,b,cls='ln'){const A=this.X(a),B=this.X(b);const e=sv('line',{x1:A[0],y1:A[1],x2:B[0],y2:B[1],class:cls});this.svg.append(e);return e}
+  dot(p,cls='pt',r=6){const P=this.X(p);const e=sv('circle',{cx:P[0],cy:P[1],r,class:cls});this.svg.append(e);return e}
+  circle(m,r,cls='circ'){const P=this.X(m);this.svg.append(sv('circle',{cx:P[0],cy:P[1],r:r*this.u,class:cls}))}
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p);const e=sv('text',{x:P[0]+dx,y:P[1]+dy,class:cls},s);this.svg.append(e);return e}
+  ra(V,P1,P2,s=.28){const d1=mul(unit(sub(P1,V)),s),d2=mul(unit(sub(P2,V)),s);
+    const a=this.X(add(V,d1)),b=this.X(add(add(V,d1),d2)),c=this.X(add(V,d2));
+    this.svg.append(sv('path',{d:`M${a} L${b} L${c}`,class:'ra'}))}
+  arc(V,P1,P2,r,cls='arc'){const a1=Math.atan2(P1[1]-V[1],P1[0]-V[0]),a2=Math.atan2(P2[1]-V[1],P2[0]-V[0]);
+    let d=a2-a1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+    const s=this.X(add(V,[r*Math.cos(a1),r*Math.sin(a1)])),e=this.X(add(V,[r*Math.cos(a2),r*Math.sin(a2)]));
+    this.svg.append(sv('path',{d:`M${s} A${r*this.u} ${r*this.u} 0 0 ${d>0?0:1} ${e}`,class:cls}));
+    return add(V,mul([Math.cos(a1+d/2),Math.sin(a1+d/2)],r))}
+  arcLabel(V,P1,P2,r,s,cls='lb',k=1.55){const a1=Math.atan2(P1[1]-V[1],P1[0]-V[0]),a2=Math.atan2(P2[1]-V[1],P2[0]-V[0]);
+    let d=a2-a1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+    this.text(add(V,mul([Math.cos(a1+d/2),Math.sin(a1+d/2)],r*k)),s,cls)}
+}
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+/* Formelsatz: \(…\) in Texten, die das Skript erst setzt (Wahltexte, Strecken teilen, Aufträge).
+   Vor dem Start von MathJax steht der Text roh da; beim Start wird alles nachgesetzt. */
+let MJ=false;const MJ_EL=new Set();
+function mjHTML(el,html){if(el._mj===html&&el._mjFertig===MJ)return;el._mj=html;el._mjFertig=MJ;MJ_EL.add(el);
+  if(!MJ){el.innerHTML=html;return}
+  el.innerHTML=html.replace(/\\\(([\s\S]+?)\\\)/g,(m,tex)=>{try{return MathJax.tex2svg(tex,{display:false}).outerHTML}catch(e){return tex}})}
+
+/* ---------- Folien ---------- */
+const SL=[];
+const folie=(sec,title,html,n,init)=>SL.push({sec,title,html,n,init});
+const figtxt=(id,txt,ctl='')=>`<div class="cols"><div class="fig"><svg id="${id}" viewBox="0 0 860 640" role="img" aria-label="Figur"></svg></div><div class="txt">${txt}${ctl}</div></div>`;
+const st=(k,html,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}${html}</p>`;
+const formel=(k,html,kl='')=>`<div class="formel st ${kl}" data-step="${k}">${html}</div>`;
+const regler=(id,lab,min,max,val,step=.01)=>`<label for="${id}">${lab}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}">`;
+function tween(o,key,to,ms,draw){
+  o._r=o._r||{}; cancelAnimationFrame(o._r[key]);
+  const from=o[key]; if(RM||ms<=0||from===to){o[key]=to;draw();return}
+  const t0=performance.now();
+  const fn=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));o[key]=from+(to-from)*u;
+    try{draw()}finally{if(u<1)o._r[key]=requestAnimationFrame(fn)}};
+  o._r[key]=requestAnimationFrame(fn);
+}
+
+/* ---------- Zusatz-Zeichenhelfer ---------- */
+Fig.prototype.wedge=function(V,a0,a1,r,cls){let d=a1-a0;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;if(d<0){a0=a0+d;d=-d}
+  const P=this.X(V),s=[P[0]+r*Math.cos(a0),P[1]-r*Math.sin(a0)],e=[P[0]+r*Math.cos(a0+d),P[1]-r*Math.sin(a0+d)];
+  this.svg.append(sv('path',{d:`M${P} L${s} A${r} ${r} 0 0 0 ${e} Z`,class:cls}));return a0+d/2};
+Fig.prototype.bogen=function(V,a0,a1,rU,cls){
+  const s=this.X([V[0]+rU*Math.cos(a0),V[1]+rU*Math.sin(a0)]),e=this.X([V[0]+rU*Math.cos(a1),V[1]+rU*Math.sin(a1)]);
+  this.svg.append(sv('path',{d:`M${s} A${rU*this.u} ${rU*this.u} 0 ${Math.abs(a1-a0)>Math.PI?1:0} ${a1>a0?0:1} ${e}`,class:cls}))};
+Fig.prototype.px=function(V,w,r,s,cls){const P=this.X(V);const e=sv('text',{x:P[0]+r*Math.cos(w),y:P[1]-r*Math.sin(w),class:cls},s);this.svg.append(e);return e};
+const cl01=x=>Math.max(0,Math.min(1,x));
+function ziehbar(svg,fig,S,draw,lim,snap){let on=false;
+  const mv=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse()),P=fig.inv(q.x,q.y);
+    S.C=[Math.max(lim[0],Math.min(lim[1],P[0])),Math.max(lim[2],Math.min(lim[3],P[1]))];if(snap)snap(S.C);draw()};
+  svg.addEventListener('pointerdown',ev=>{on=true;try{svg.setPointerCapture(ev.pointerId)}catch(e){};mv(ev)});
+  svg.addEventListener('pointermove',ev=>{if(on)mv(ev)});
+  svg.addEventListener('pointerup',()=>on=false);svg.addEventListener('pointercancel',()=>on=false)}
+function dreieck(C,c=7){const A=[0,0],B=[c,0],a=len(sub(B,C)),b=len(sub(C,A)),al=Math.atan2(C[1],C[0]),be=Math.atan2(C[1],c-C[0]);
+  return {A,B,C,H:[C[0],0],a,b,c,h:C[1],al,be,ga:Math.PI-al-be}}
+function ecken(fig,T){fig.text(T.A,'A','lb',-22,10);fig.text(T.B,'B','lb',22,10);fig.dot(T.C,'pt drag',12);fig.text(T.C,'C','lb',0,-28)}
+const eng=h=>h.replace('class="txt"','class="txt eng"');
+
+const TAU=2*Math.PI, norm=w=>((w%TAU)+TAU)%TAU;
+/* ---------- Planimetrie: gemeinsame Helfer ---------- */
+function wk(fig,V,P,Q,r,cls,lab,lc='lb kl'){const m=fig.wedge(V,ang(V,P),ang(V,Q),r,'wg '+cls);if(lab)fig.px(V,m,r+17,lab,lc);return m}
+function zieh(svg,fig,pts,draw){let akt=null;
+  const pos=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const q=pt.matrixTransform(svg.getScreenCTM().inverse());return fig.inv(q.x,q.y)};
+  svg.addEventListener('pointerdown',ev=>{const P=pos(ev);let best=null,bd=1e9;pts.forEach(o=>{const d=len(sub(o.get(),P));if(d<bd){bd=d;best=o}});
+    if(best&&bd*fig.u<60){akt=best;try{svg.setPointerCapture(ev.pointerId)}catch(e){};akt.set(P);draw()}});
+  svg.addEventListener('pointermove',ev=>{if(akt){akt.set(pos(ev));draw()}});
+  const aus=()=>akt=null;svg.addEventListener('pointerup',aus);svg.addEventListener('pointercancel',aus)}
+const wahl=(id,opts)=>`<div class="wahl" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+function wahlAn(r,id,fn){r.querySelector('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  r.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(+b.dataset.v)})}
+const ctl=(inh)=>`<div class="ctl">${inh}</div>`;
+const sl=(r,id,fn)=>{const e=r.querySelector('#'+id);e.addEventListener('input',()=>fn(+e.value));return e};
+const g0=w=>f(deg(w),0)+'°', g1=w=>f(deg(w),1)+'°';
+function info(fig,zeilen,x=600,y=44){zeilen.filter(Boolean).forEach((z,i)=>fig.svg.append(sv('text',{x,y:y+i*36,class:'lb li '+(z[1]||'')},z[0])))}
+const TH='Planimetrie';
+
+/* 1 Winkel an Geraden */
+folie(TH,'Winkel an Geraden',eng(figtxt('p1',
+ st(1,'<b class="ca">Scheitelwinkel</b> liegen sich an einer Kreuzung gegenüber. Sie sind <b>gleich gross</b>.')+
+ st(2,'<b class="cb">Nebenwinkel</b> liegen nebeneinander an einer Geraden. Zusammen ergeben sie \\(\\B{180^\\circ}\\).')+
+ st(3,'Schneidet eine Gerade zwei <b>Parallelen</b>, sind <b class="ca">Stufenwinkel</b> gleich gross: gleiche Lage an beiden Kreuzungen.')+
+ st(4,'<b class="ca">Wechselwinkel</b> liegen zwischen den Parallelen auf verschiedenen Seiten der schneidenden Geraden. Auch sie sind gleich gross.')+
+ formel(4,'Stufenwinkel und Wechselwinkel sind nur bei Parallelen gleich.','k2 k3'),
+ ctl(regler('r1','Winkel \\(\\alpha\\)',25,155,60,1)))),4,r=>{
+  const svg=r.querySelector('#p1'),fig=new Fig(svg,430,300,105),S={w:rad(60),k:0};
+  const draw=()=>{const k=S.k,w=S.w,d=[Math.cos(w),Math.sin(w)],c=1/Math.tan(w),A=[c*1.1,1.1],B=[-c*1.1,-1.1],R=[1,0],Lf=[-1,0];fig.clear();
+    const an=(V,p,q,cls,lab)=>wk(fig,V,add(V,p),add(V,q),46,cls,lab);
+    if(k>=0)an(A,R,d,'wa','α');
+    if(k===1||k>=4)an(A,Lf,mul(d,-1),'wa','α');
+    if(k===2)an(A,d,Lf,'wb','180° − α');
+    if(k>=3)an(B,R,d,'wa','α');
+    fig.line([-3.6,1.1],[3.6,1.1],'ln');if(k>=3)fig.line([-3.6,-1.1],[3.6,-1.1],'ln');
+    fig.line(add(A,mul(d,-(k>=3?4.2:1.9)/Math.max(.45,Math.sin(w))*.62)),add(A,mul(d,1.5/Math.max(.45,Math.sin(w))*.62)),'ln h');
+    fig.text([3.75,1.1],'g','lb kl g0');if(k>=3){fig.text([3.75,-1.1],'h','lb kl g0');fig.text([-3.2,0],'g ∥ h','lb kl g0')}
+    fig.dot(A,'pt',5);if(k>=3)fig.dot(B,'pt',5);
+    info(fig,[['α = '+g0(w),'fa'],k>=2?['Nebenwinkel = '+g0(Math.PI-w),'fb']:null],40,40)};
+  sl(r,'r1',v=>{S.w=rad(v);draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 2 Winkel im Dreieck */
+folie(TH,'Winkel im Dreieck',eng(figtxt('p2',
+ st(1,'Ein Dreieck mit den Innenwinkeln <b class="ca">\\(\\alpha\\)</b>, <b class="cb">\\(\\beta\\)</b> und <b class="cc">\\(\\gamma\\)</b>. Ziehe an \\(C\\).')+
+ st(2,'Zeichne die <b>Parallele</b> zu \\(AB\\) durch \\(C\\).')+
+ st(3,'\\(\\alpha\\) und \\(\\beta\\) erscheinen bei \\(C\\) als <b>Wechselwinkel</b>. Die drei Winkel füllen einen gestreckten Winkel.')+
+ formel(3,'\\(\\alpha + \\beta + \\gamma = 180^\\circ\\)','kl')+
+ st(4,'Der <b class="ch">Aussenwinkel</b> bei \\(B\\) ist der Nebenwinkel von \\(\\beta\\). Also ist er so gross wie die beiden anderen Innenwinkel zusammen: \\(\\B{\\alpha + \\gamma}\\).'),
+ ctl('<span>Punkt \\(C\\) ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#p2'),fig=new Fig(svg,400,380,105),A=[-2.4,-1],B=[2.0,-1],S={C:[.5,1.5],k:0};
+  const draw=()=>{const k=S.k,C=S.C,al=wkl(A,B,C),be=wkl(B,A,C),ga=wkl(C,A,B);fig.clear();
+    fig.poly([A,B,C],'tri');const ra_=Math.round(deg(al)),rb_=Math.round(deg(be)),rc_=180-ra_-rb_;
+    wk(fig,A,B,C,44,'wa','α');wk(fig,B,A,C,44,'wb','β');wk(fig,C,A,B,40,'wc','γ');
+    if(k>=3){wk(fig,C,A,add(C,[-1,0]),40,'wa','α');wk(fig,C,B,add(C,[1,0]),40,'wb','β')}
+    if(k>=2)fig.line([C[0]-3,C[1]],[C[0]+3,C[1]],'ln h');
+    if(k>=4){fig.line(B,[3.7,-1],'ln d');wk(fig,B,[4,-1],C,60,'wgn','α + γ','lb kl fh')}
+    fig.text(A,'A','lb',-20,14);fig.text(B,'B','lb',6,26);fig.dot(C,'pt drag',11);fig.text(C,'C','lb',0,-30);
+    info(fig,[['α = '+ra_+'°','fa'],['β = '+rb_+'°','fb'],['γ = '+rc_+'°','fc'],['Summe = 180°'],k>=4?['Aussenwinkel = '+(180-rb_)+'°','fh']:null],620,40)};
+  zieh(svg,fig,[{get:()=>S.C,set:P=>S.C=[kl(P[0],-2.6,2.6),kl(P[1],.3,2.1)]}],draw);draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 3 Winkel am Kreis */
+folie(TH,'Winkel am Kreis und Satz des Thales',eng(figtxt('p3',
+ st(1,'Die Sehne \\(AB\\) wird vom Mittelpunkt \\(M\\) aus unter dem <b class="cb">Zentriwinkel \\(\\varphi\\)</b> gesehen.')+
+ st(2,'Von einem Punkt \\(P\\) auf dem Kreis aus sieht man sie unter dem <b class="ca">Peripheriewinkel \\(\\gamma\\)</b>. Er ist <b>halb so gross</b>.')+
+ formel(2,'\\(\\gamma = \\dfrac{\\varphi}{2}\\)','kl')+
+ st(3,'\\(P\\) wandert auf dem Bogen: \\(\\gamma\\) <b>bleibt gleich</b>. Alle Peripheriewinkel über derselben Sehne und auf derselben Seite der Sehne sind gleich gross.')+
+ st(4,'Ist \\(AB\\) ein Durchmesser, gilt \\(\\varphi = 180^\\circ\\) und damit \\(\\B{\\gamma = 90^\\circ}\\): der <b>Satz des Thales</b>.'),
+ ctl(regler('r3','Zentriwinkel \\(\\varphi\\)',40,180,110,1)+'<span>\\(P\\) ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#p3'),fig=new Fig(svg,330,320,150),S={f:rad(110),p:rad(110),k:0},R=1.6,e=r.querySelector('#r3');
+  const draw=()=>{const k=S.k,h=S.f/2,[A,B]=sehne(S.f,R);
+    const [lo,hi]=pBereich(S.f);S.p=kl(S.p,lo,hi);const P=mul([Math.cos(S.p),Math.sin(S.p)],R),M=[0,0];fig.clear();
+    fig.circle(M,R,'circ ek');
+    if(S.f<Math.PI-.01)wk(fig,M,A,B,48,'wb','φ');else{fig.svg.append(sv('path',{d:`M${fig.X([-.32,0])} A48 48 0 0 0 ${fig.X([.32,0])} Z`,class:'wg wb'}));fig.text([0,-.5],'φ','lb kl')}
+    if(k>=2){wk(fig,P,A,B,54,'wa','γ');fig.line(P,A,'ln');fig.line(P,B,'ln')}
+    fig.line(M,A,'ln d');fig.line(M,B,'ln d');fig.line(A,B,'ln h');
+    fig.dot(M,'pt',5);fig.text(M,'M','lb kl g0',16,-12);fig.dot(A,'pt',6);fig.dot(B,'pt',6);fig.text(mul(A,1.14),'A','lb');fig.text(mul(B,1.14),'B','lb');
+    if(k>=2){fig.dot(P,'pt drag',11);fig.text(mul(P,1.15),'P','lb')}
+    if(k>=4&&S.f>Math.PI-.02)fig.ra(P,A,B,.16);
+    info(fig,[['φ = '+g0(S.f),'fb'],k>=2?['γ = '+g1(S.f/2),'fa']:null],630,60);e.value=Math.round(deg(S.f))};
+  sl(r,'r3',v=>{cancelAnimationFrame((S._r||{}).f);S.f=rad(v);draw()});
+  zieh(svg,fig,[{get:()=>mul([Math.cos(S.p),Math.sin(S.p)],R),set:P=>{let a=Math.atan2(P[1],P[0]);if(a<-Math.PI/2)a+=2*Math.PI;S.p=a}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===3&&p<3){S.p=rad(40);tween(S,'p',rad(150),2200,draw)}else if(k===4&&p<4)tween(S,'f',Math.PI,1500,draw);else draw()}}});
+
+/* 4 Besondere Linien im Dreieck */
+folie(TH,'Besondere Linien im Dreieck',eng(figtxt('p4',
+ wahl('w4',['Mittelsenkrechte','Winkelhalbierende','Höhen','Seitenhalbierende']).replace('class="wahl"','class="wahl kl w4"')+
+ `<p class="st on" id="t4" style="opacity:1;transform:none"></p>`+
+ st(1,'Alle drei Linien einer Sorte schneiden sich <b>in einem Punkt</b>. Ziehe an \\(C\\) und prüfe es.',false)+
+ st(2,'Bei <b>stumpfwinkligen</b> Dreiecken liegen Umkreismittelpunkt und Höhenschnittpunkt ausserhalb. Inkreismittelpunkt und Schwerpunkt bleiben immer innen.',false),
+ ctl('<span>Punkt \\(C\\) ziehen</span>'))),2,r=>{
+  const svg=r.querySelector('#p4'),fig=new Fig(svg,430,350,88),A=[-2.5,-1.4],B=[2.5,-1.4],S={C:[.7,1.7],v:0,k:0};
+  const TXT=['<b class="ca">Mittelsenkrechte</b>: senkrecht durch die Seitenmitte. Schnittpunkt \\(\\B{U}\\) ist gleich weit von allen Ecken entfernt: Mittelpunkt des <b>Umkreises</b>.',
+   '<b class="ca">Winkelhalbierende</b>: halbiert den Winkel. Schnittpunkt \\(\\B{I}\\) ist gleich weit von allen Seiten entfernt: Mittelpunkt des <b>Inkreises</b>.',
+   '<b class="ca">Höhe</b>: Lot von der Ecke auf die Gegenseite. Schnittpunkt \\(\\B{H}\\). Mit der Höhe rechnet man die Fläche: \\(A = \\dfrac{1}{2} \\cdot g \\cdot h\\).',
+   '<b class="ca">Seitenhalbierende</b>: auch Schwerelinie, von der Ecke zur Mitte der Gegenseite. Schnittpunkt \\(\\B{S}\\) ist der <b>Schwerpunkt</b>; er teilt jede Seitenhalbierende von der Ecke aus im Verhältnis \\(2 : 1\\).'];
+  const draw=()=>{const C=S.C,v=S.v;fig.clear();mjHTML(r.querySelector('#t4'),TXT[v]);
+    const E=[[B,C],[C,A],[A,B]],V=[A,B,C];let Z,nm;fig.poly([A,B,C],'tri');
+    if(v===0){Z=bes(0,A,B,C);nm='U';
+      fig.circle(Z,len(sub(A,Z)),'circ');E.forEach(([P,Q])=>{const m=lerp(P,Q,.5),d=unit(sub(Z,m)),L=len(sub(Z,m));if(L>.02){fig.line(add(m,mul(d,-.5)),add(Z,mul(d,.5)),'ln a');fig.ra(m,P,Z,.13)}})}
+    if(v===1){Z=bes(1,A,B,C);nm='I';const rr=inr(A,B,C);fig.circle(Z,rr,'circ');
+      V.forEach(P=>fig.line(P,add(P,mul(unit(sub(Z,P)),len(sub(Z,P))+rr+.5)),'ln a'))}
+    if(v===2){const F=[fuss(A,B,C),fuss(B,C,A),fuss(C,A,B)];Z=bes(2,A,B,C);nm='H';
+      V.forEach((P,i)=>{fig.line(P,F[i],'ln a');const [Q1,Q2]=E[i];fig.line(Q1,F[i],'ln d');fig.line(F[i],Z,'ln d');fig.line(P,Z,'ln d');fig.ra(F[i],P,len(sub(Q1,F[i]))>len(sub(Q2,F[i]))?Q1:Q2,.13)})}
+    if(v===3){Z=bes(3,A,B,C);nm='S';V.forEach((P,i)=>{const m=lerp(E[i][0],E[i][1],.5);fig.line(P,m,'ln a');fig.dot(m,'pt',4)})}
+    fig.text(A,'A','lb',-20,12);fig.text(B,'B','lb',20,12);fig.dot(C,'pt drag',11);fig.text(C,'C','lb',0,-30);
+    if(Z[1]>-3.1&&Z[1]<3.8&&Math.abs(Z[0])<4.6){fig.dot(Z,'pt gn',8);fig.text(Z,nm,'lb fh',20,-16)}};
+  wahlAn(r,'w4',v=>{S.v=v;draw()});
+  zieh(svg,fig,[{get:()=>S.C,set:P=>{const G=[0,-1.4+2.5*Math.sqrt(3)];S.C=len(sub(P,G))<.16?G:[kl(P[0],-2.9,2.9),kl(P[1],.4,3.1)]}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2){S._x=S.C[0];tween(S,'_x',2.85,1400,()=>{S.C=[S._x,S.C[1]];draw()})}else draw()}}});
+
+/* 5 Kongruenzsätze */
+folie(TH,'Kongruenzsätze: Wann ist ein Dreieck eindeutig?',eng(figtxt('p5',
+ wahl('w5',['sss','sws','wsw','Ssw','sSw'])+
+ st(1,'<b class="ch">Grün</b> ist, was gegeben ist. Drei passende Stücke legen das Dreieck fest.')+
+ `<p class="st" data-step="2"><span class="num">2</span><span id="t5"></span></p>`+
+ st(3,'Drei Winkel allein genügen nie: Sie legen nur die <b>Form</b> fest, nicht die Grösse.',false),
+ ctl('<span>Fall oben wählen</span>'))),3,r=>{
+  const svg=r.querySelector('#p5'),fig=new Fig(svg,430,360,110),A=[-2.6,-1.2],B=[1.1,-1.2],C=[1.9,1.3],S={v:0,k:0};
+  const {u,C2}=zweitC(A,B,C);
+  const F=[{s:[0,1,2],w:[],t:'<b>sss</b>, drei Seiten: <b>eindeutig</b>, solange die zwei kürzeren zusammen länger sind als die längste.'},
+   {s:[1,2],w:[0],t:'<b>sws</b>, zwei Seiten und der eingeschlossene Winkel: <b>eindeutig</b>.'},
+   {s:[2],w:[0,1],t:'<b>wsw</b>, eine Seite und die beiden anliegenden Winkel: <b>eindeutig</b>. Der dritte Winkel folgt aus der Winkelsumme.'},
+   {s:[0,1],w:[1],t:'<b>Ssw</b>, zwei Seiten und der Winkel gegenüber der <b>längeren</b>: <b>eindeutig</b>.'},
+   {s:[0,2],w:[0],t:'<b>sSw</b>, zwei Seiten und der Winkel gegenüber der <b>kürzeren</b>: <b>nicht eindeutig</b>. Je nach Länge trifft der Zirkel um \\(B\\) den Strahl zweimal, einmal oder gar nicht: zwei, eine oder keine Lösung. Hier sind es zwei.'}];
+  const draw=()=>{const k=S.k,c=F[S.v],E=[[B,C],[A,C],[A,B]],V=[[A,B,C],[B,A,C],[C,A,B]];fig.clear();
+    if(S.v===4&&k>=2){fig.line(A,add(A,mul(u,6)),'ln d');fig.circle(B,len(sub(C,B)),'zirkel');fig.poly([A,B,C2],'ghost');fig.line(B,C2,'ln g');fig.dot(C2,'pt',6);fig.text(C2,'C₂','lb kl',-6,-24)}
+    fig.poly([A,B,C],'tri');c.w.forEach(i=>wk(fig,V[i][0],V[i][1],V[i][2],46,'wgn',['α','β','γ'][i],'lb kl fh'));
+    c.s.forEach(i=>fig.line(E[i][0],E[i][1],'ln g'));
+    [['a',E[0],28,0],['b',E[1],-18,-22],['c',E[2],0,26]].forEach(([n,[P,Q],dx,dy],i)=>fig.text(lerp(P,Q,.5),n,'lb kl '+(c.s.includes(i)?'fh':'g0'),dx,dy));
+    fig.text(A,'A','lb',-22,10);fig.text(B,'B','lb',8,28);fig.text(C,S.v===4&&k>=2?'C₁':'C','lb',14,-22);
+    mjHTML(r.querySelector('#t5'),c.t)};
+  wahlAn(r,'w5',v=>{S.v=v;draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 6 Flächen der Vierecke */
+folie(TH,'Flächen der Vierecke: verwandeln statt auswendig lernen',eng(figtxt('p6',
+ wahl('w6',['Parallelogramm','Trapez','Drachenviereck'])+
+ `<p class="st" data-step="1"><span class="num">1</span><span id="t6a"></span></p>
+  <p class="st" data-step="2"><span class="num">2</span><span id="t6b"></span></p>
+  <div class="formel kl st" data-step="3" id="t6c"></div>`+
+ st(3,'Rechteck und Quadrat sind Sonderfälle. Der Rhombus ist ein Parallelogramm und zugleich ein Drachenviereck.',false),
+ ctl('<span>Form oben wählen, dann Schritt weiter</span>'))),3,r=>{
+  const svg=r.querySelector('#p6'),fig=new Fig(svg,150,430,105),S={v:0,k:0,t:0},q=id=>r.querySelector(id);
+  const T=[['Das Parallelogramm hat die Grundseite \\(\\B{a}\\) und die Höhe \\(\\B{h}\\).','Das Dreieck links wird abgeschnitten und rechts angesetzt: ein <b>Rechteck</b> mit den Seiten \\(a\\) und \\(h\\).','\\(A = a \\cdot h\\)'],
+   ['Das Trapez hat die parallelen Seiten \\(\\B{a}\\) und \\(\\B{c}\\) und die Höhe \\(\\B{h}\\).','Eine zweite, gedrehte Kopie ergänzt es zu einem <b>Parallelogramm</b> mit der Grundseite \\(a + c\\). Das Trapez ist die Hälfte. \\((a + c) : 2\\) ist die Länge der <b>Mittelparallele</b> \\(m\\).','\\(A = \\dfrac{a + c}{2} \\cdot h\\)'],
+   ['Das Drachenviereck hat die Diagonalen \\(\\B{e}\\) und \\(\\B{f}\\); sie stehen senkrecht aufeinander.','Das umschriebene <b>Rechteck</b> hat die Seiten \\(e\\) und \\(f\\). Jedes Teildreieck des Drachens kommt darin doppelt vor.','\\(A = \\dfrac{e \\cdot f}{2}\\)']];
+  const draw=()=>{const k=S.k,t=ease(S.t),v=S.v;fig.clear();mjHTML(q('#t6a'),T[v][0]);mjHTML(q('#t6b'),T[v][1]);mjHTML(q('#t6c'),T[v][2]);
+    if(v===0){const a=4,h=2.3,s=1.3,A=[0,0],B=[a,0],C=[a+s,h],D=[s,h],F=[s,0],d=[a*t,0];
+      fig.poly([F,B,C,D],'sq-a');fig.poly([A,F,D].map(P=>add(P,d)),'sq-b');if(t>0)fig.poly([A,F,D],'ghost');
+      fig.line(F,D,'ln d');fig.text([a/2+s*t,0],'a','lb',0,26);fig.text([s,h/2],'h','lb',-18,0);fig.ra(F,B,D,.16)}
+    if(v===1){const a=3.5,c=1.8,h=2.3,o=.8,P=[[0,0],[a,0],[o+c,h],[o,h]],M=lerp(P[1],P[2],.5);
+      fig.poly(P,'sq-a');if(k>=2)fig.poly(P.map(p=>rot(p,M,Math.PI*t)),'sq-b');
+      fig.text([a/2,0],'a','lb',0,26);fig.text([o+c/2,h],'c','lb',0,-22);fig.line([o,0],[o,h],'ln d');fig.text([o,h/2],'h','lb',-18,0);
+      if(k>=2&&t>.98){fig.text([a+c/2,0],'c','lb kl fb',0,26);fig.text([o+c+a/2,h],'a','lb kl fb',0,-22)}}
+    if(v===2){const e=4.6,ff=2.8,x=1.5,y=.3,P=[[0,ff/2+y],[x,ff+y],[e,ff/2+y],[x,y]];
+      if(k>=2){const o=t;[[[0,y],[0,ff+y],[e,ff+y],[e,y]]].forEach(Q=>{const el=fig.poly(Q,'sq-b');el.style.opacity=o});}
+      fig.poly(P,'sq-a');fig.line(P[0],P[2],'ln d');fig.line(P[1],P[3],'ln d');fig.ra([x,ff/2+y],P[2],P[1],.14);
+      fig.text([e*.62,ff/2+y],'e','lb',0,-16);fig.text([x,ff*.78+y],'f','lb',16,0)}};
+  wahlAn(r,'w6',v=>{S.v=v;if(SL[cur].el===r)setStep(0);draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k>=2&&p<2){S.t=0;tween(S,'t',1,1600,draw)}else if(k<2){cancelAnimationFrame((S._r||{}).t);S.t=0;draw()}else draw()}}});
+
+/* 7 Regelmässiges Vieleck */
+folie(TH,'Regelmässige Vielecke',eng(figtxt('p7',
+ st(1,'Ein regelmässiges <b>\\(\\B{n}\\)-Eck</b> hat \\(n\\) gleiche Seiten und \\(n\\) gleiche Winkel. Vom Mittelpunkt aus zerfällt es in \\(n\\) gleichschenklige Dreiecke.')+
+ st(2,'Der <b class="cb">Zentriwinkel</b> jedes Dreiecks ist der \\(n\\)-te Teil des Vollwinkels.')+
+ formel(2,'\\(\\varphi = 360^\\circ : n\\)','kl')+
+ st(3,'Der <b class="ca">Innenwinkel</b> besteht aus zwei Basiswinkeln: \\(180^\\circ - \\varphi\\).')+
+ st(4,'Die <b>Winkelsumme</b> im \\(n\\)-Eck ist \\((n - 2) \\cdot 180^\\circ\\). Der Umkreisradius \\(r\\) ist der Schenkel, der Inkreisradius \\(\\rho\\) die Höhe des Dreiecks.'),
+ ctl(regler('r7','Eckenzahl \\(n\\)',3,12,6,1)))),4,r=>{
+  const svg=r.querySelector('#p7'),fig=new Fig(svg,320,310,170),S={n:6,k:0},R=1.45;
+  const draw=()=>{const k=S.k,n=S.n,V7=vieleck(n),ph=2*Math.PI/n,P=i=>mul([Math.cos(-Math.PI/2-ph/2+i*ph),Math.sin(-Math.PI/2-ph/2+i*ph)],R),M=[0,0];fig.clear();
+    fig.circle(M,R,'circ');fig.poly([...Array(n)].map((_,i)=>P(i)),'tri');
+    if(k>=1){for(let i=0;i<n;i++)fig.line(M,P(i),'ln kons');fig.poly([M,P(0),P(1)],'t1')}
+    if(k>=2)wk(fig,M,P(0),P(1),n>8?64:46,'wb','φ');
+    if(k>=3)wk(fig,P(1),P(0),P(2),40,'wa','');
+    if(k>=4){const m=lerp(P(1),P(2),.5),o=mul(unit(m),20/fig.u);fig.line(M,m,'ln h');fig.text(add(lerp(M,m,.62),[o[1],-o[0]]),'ρ','lb kl fh',0,6);fig.line(M,P(2),'ln');fig.text(add(lerp(M,P(2),.62),[o[1]*.9,-o[0]*.9]),'r','lb kl',0,6)}
+    fig.dot(M,'pt',5);
+    info(fig,[['n = '+n],k>=2?['φ = '+f(V7.phi,1)+'°','fb']:null,k>=3?['Innenwinkel = '+f(V7.innen,1)+'°','fa']:null,k>=4?['Winkelsumme = '+V7.summe+'°']:null,k>=4?['ρ = '+f(V7.rho,3)+' · r','fh']:null],590,60)};
+  sl(r,'r7',v=>{S.n=v;draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 8 Sehnenviereck und Tangentenviereck */
+folie(TH,'Viereck und Kreis',eng(figtxt('p8',
+ wahl('w8',['Sehnenviereck','Tangentenviereck'])+
+ `<p class="st" data-step="1"><span class="num">1</span><span id="t8a"></span></p>
+  <p class="st" data-step="2"><span class="num">2</span><span id="t8b"></span></p>
+  <div class="formel kl st" data-step="2" id="t8c"></div>
+  <p class="st" data-step="3"><span id="t8d"></span></p>`,
+ ctl('<span>Ecken bzw. Berührpunkte ziehen</span>'))),3,r=>{
+  const svg=r.querySelector('#p8'),fig=new Fig(svg,330,310,150),S={v:0,k:0,w:[rad(200),rad(320),rad(55),rad(130)]},R=1.55,q=id=>r.querySelector(id);
+  const T=[['Im <b>Sehnenviereck</b> liegen alle vier Ecken auf einem Kreis, dem Umkreis.','Gegenüberliegende Winkel ergänzen sich auf \\(180^\\circ\\). Grund: Ihre Zentriwinkel ergeben zusammen \\(360^\\circ\\).','\\(\\alpha + \\gamma = \\beta + \\delta = 180^\\circ\\)','Rechteck und gleichschenkliges Trapez sind Sehnenvierecke.'],
+   ['Im <b>Tangentenviereck</b> berühren alle vier Seiten einen Kreis, den Inkreis.','Die Tangentenabschnitte von einer Ecke aus sind gleich lang. Darum sind die Summen gegenüberliegender Seiten gleich.','\\(a + c = b + d\\)','Rhombus und Drachenviereck sind Tangentenvierecke.']];
+  const W0=[[200,320,55,130],[215,305,40,130]].map(a=>a.map(rad)),pk=w=>mul([Math.cos(w),Math.sin(w)],S.v?.8:R);
+  const draw=()=>{const k=S.k,v=S.v,W=S.w,M=[0,0],R=v?.8:1.55;fig.u=v?187:150;fig.ox=v?300:330;fig.clear();T[v].forEach((t,i)=>mjHTML(q('#t8'+'abcd'[i]),t));fig.circle(M,R,'circ ek');
+    if(v===0){const P=W.map(pk),n=['A','B','C','D'],wi=P.map((p,i)=>wkl(p,P[(i+3)%4],P[(i+1)%4]));
+      fig.poly(P,'tri');const r0=Math.round(deg(wi[0])),r1=Math.round(deg(wi[1]));
+      if(k>=2){wk(fig,P[0],P[3],P[1],40,'wa','α');wk(fig,P[2],P[1],P[3],40,'wa','γ');wk(fig,P[1],P[0],P[2],40,'wb','β');wk(fig,P[3],P[2],P[0],40,'wb','δ')}
+      P.forEach((p,i)=>{fig.dot(p,'pt drag',10);fig.text(mul(p,1.15),n[i],'lb')});
+      info(fig,k>=2?[['α + γ = '+r0+'° + '+(180-r0)+'°','fa'],['= 180°','fa'],['β + δ = '+r1+'° + '+(180-r1)+'°','fb'],['= 180°','fb']]:[],590,60)}
+    else{const E=tangE(W,R),B=W.map(pk);
+      fig.poly(E,'tri');const sd=E.map((e,i)=>len(sub(E[(i+1)%4],e)));
+      if(k>=2)E.forEach((e,i)=>{const c=['a','b','h','c'][i];fig.line(e,B[(i+1)%4],'ln '+c);fig.line(e,B[i],'ln '+c)});
+      B.forEach(b=>fig.dot(b,'pt drag',9));['a','b','c','d'].forEach((n,i)=>fig.text(mul(B[(i+1)%4],1.17),n,'lb kl'));
+      info(fig,k>=2?[['a + c = '+f(sd[0]+sd[2],2)],['b + d = '+f(sd[1]+sd[3],2)]]:[],610,60)}};
+  const mk=i=>({get:()=>S.v===0?pk(S.w[i]):pk(S.w[i]),set:P=>{let a=Math.atan2(P[1],P[0]);if(a<0)a+=2*Math.PI;const lo=rad(W8.lo[S.v][i]),hi=rad(W8.hi[S.v][i]);S.w[i]=kl(a<rad(2)&&i===1?2*Math.PI:a,lo,hi)}});
+  zieh(svg,fig,[0,1,2,3].map(mk),draw);wahlAn(r,'w8',v=>{S.v=v;S.w=[...W0[v]];draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 9 Kreis: Umfang und Fläche */
+folie(TH,'Kreis: Umfang und Fläche',eng(figtxt('p9',
+ st(1,'Der Umfang ist immer das <b>\\(\\B{\\pi}\\)-Fache</b> des Durchmessers: \\(\\pi \\approx 3.14159\\).')+
+ formel(1,'\\(u = 2 \\cdot \\pi \\cdot r\\)','kl')+
+ st(2,'Zerschneide den Kreis in \\(n\\) gleiche Sektoren.')+
+ st(3,'Lege sie abwechselnd nebeneinander. Je grösser \\(n\\), desto genauer entsteht ein <b>Rechteck</b>: Breite = halber Umfang = \\(\\pi \\cdot r\\), Höhe = \\(r\\).')+
+ formel(3,'\\(A = \\pi \\cdot r \\cdot r = \\pi \\cdot r^2\\)','kl'),
+ ctl(regler('r9','Anzahl Sektoren \\(n\\)',4,48,8,2)))),3,r=>{
+  const svg=r.querySelector('#p9'),fig=new Fig(svg,0,0,1),S={n:8,k:0,t:0},R=135,cx=165,cy=190;
+  const draw=()=>{const k=S.k,n=S.n,t=ease(S.t),ph=2*Math.PI/n;fig.clear();const add2=(d,c)=>fig.svg.append(sv('path',{d,class:c}));
+    fig.svg.append(sv('circle',{cx,cy,r:R,class:'circ ek'}));
+    if(k>=1&&k<2){fig.svg.append(sv('line',{x1:cx-R,y1:cy,x2:cx+R,y2:cy,class:'ln h'}));fig.svg.append(sv('text',{x:cx,y:cy-14,class:'lb kl fh'},'d = 2r'))}
+    const s=2*R*Math.sin(ph/2),hh=R*Math.cos(ph/2),x0=340,y0=500,W=n*s/2;
+    if(k>=2)for(let i=0;i<n;i++){const a0=i*ph,a1=a0+ph,c=i%2?'sq-b':'sq-a';
+      // Start: Sektor im Kreis; Ziel: abwechselnd nach oben und unten
+      const A0=[cx,cy],B0=[cx+R*Math.cos(a0),cy-R*Math.sin(a0)],C0=[cx+R*Math.cos(a1),cy-R*Math.sin(a1)];
+      const xi=x0+i*s/2-(W/2-160)*0,up=i%2===0,A1=[xi+s/2,up?y0:y0-hh],B1=[up?xi+s:xi,up?y0-hh:y0],C1=[up?xi:xi+s,up?y0-hh:y0];
+      const L=(p,q)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],A=L(A0,A1),B=L(B0,B1),C=L(C0,C1);
+      add2(`M${A} L${B} A${R} ${R} 0 0 0 ${C} Z`,c)}
+    if(k>=2)fig.svg.append(sv('text',{x:cx,y:cy+R+34,class:'lb kl'},'n = '+n));
+    if(k>=3&&t>.98){const y1=y0+30;fig.svg.append(sv('line',{x1:x0+s/4,y1,x2:x0+W+s/4,y2:y1,class:'ln h'}));fig.svg.append(sv('text',{x:x0+W/2+s/4,y:y1+26,class:'lb kl fh'},'π · r'));
+      fig.svg.append(sv('line',{x1:x0-14,y1:y0,x2:x0-14,y2:y0-hh,class:'ln'}));fig.svg.append(sv('text',{x:x0-34,y:y0-hh/2,class:'lb kl'},'r'))}
+    if(k===1)fig.svg.append(sv('text',{x:560,y:190,class:'lb'},'u : d = π für jeden Kreis'))};
+  sl(r,'r9',v=>{S.n=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===3&&p<3){S.t=0;tween(S,'t',1,2200,draw)}else{cancelAnimationFrame((S._r||{}).t);S.t=k>=3?1:0;draw()}}}});
+
+/* 10 Kreisteile */
+folie(TH,'Kreisteile: Bogen, Sektor, Segment, Kreisring',eng(figtxt('p10',
+ st(1,'Der <b class="cr">Kreisbogen</b> ist der Anteil \\(\\varphi : 360^\\circ\\) des Umfangs.')+
+ formel(1,'\\(b = \\dfrac{\\varphi}{360^\\circ} \\cdot 2\\pi r\\)','k2')+
+ st(2,'Der <b class="cb">Kreissektor</b> ist derselbe Anteil der Kreisfläche.')+
+ formel(2,'\\(A = \\dfrac{\\varphi}{360^\\circ} \\cdot \\pi r^2\\)','k2')+
+ st(3,'Das <b class="ca">Kreissegment</b> ist Sektor minus Dreieck (für \\(\\varphi\\) unter \\(180^\\circ\\)).')+
+ st(4,'Der <b class="ch">Kreisring</b> ist grosser Kreis minus kleiner Kreis: \\(A = \\pi \\cdot (R^2 - r^2)\\).')+
+ st(5,'Ist \\(\\varphi\\) <b>grösser als \\(\\B{180^\\circ}\\)</b>, kommt das Dreieck zum Sektor hinzu: Segment = Sektor <b>plus</b> Dreieck.'),
+ ctl(regler('r10','Zentriwinkel \\(\\varphi\\)',10,350,100,1)+'<span>Zahlen für \\(r = 5\\text{ cm}\\)</span>'))),5,r=>{
+  const svg=r.querySelector('#p10'),fig=new Fig(svg,300,310,150),S={f:rad(100),k:0},R=1.5,rr=5;
+  const draw=()=>{const k=S.k,ph=S.f,M=[0,0],A=[R,0],B=mul([Math.cos(ph),Math.sin(ph)],R),g=ph>Math.PI?1:0,X=p=>fig.X(p);fig.clear();
+    if(k>=4){fig.circle(M,R*1.28,'sq-h');fig.svg.append(sv('circle',{cx:X(M)[0],cy:X(M)[1],r:R*fig.u,fill:'var(--papier)',stroke:'none'}))}
+    fig.circle(M,R,'circ ek');
+    if(k>=2)fig.svg.append(sv('path',{d:`M${X(M)} L${X(A)} A${R*fig.u} ${R*fig.u} 0 ${g} 0 ${X(B)} Z`,class:'sq-b'}));
+    const seg=k>=3&&(ph<Math.PI||k>=5);if(seg)fig.svg.append(sv('path',{d:`M${X(A)} A${R*fig.u} ${R*fig.u} 0 ${g} 0 ${X(B)} Z`,class:'sq-a'}));
+    if(k>=1)fig.svg.append(sv('path',{d:`M${X(A)} A${R*fig.u} ${R*fig.u} 0 ${g} 0 ${X(B)}`,class:'bogenL'}));
+    fig.line(M,A,'ln');fig.line(M,B,'ln');if(seg)fig.line(A,B,'ln d');
+    fig.svg.append(sv('path',{d:`M${X([.3,0])} A${.3*fig.u} ${.3*fig.u} 0 ${g} 0 ${X(mul([Math.cos(ph),Math.sin(ph)],.3))}`,class:'arc'}));
+    fig.text(mul([Math.cos(ph/2),Math.sin(ph/2)],.46),'φ','lb kl');fig.dot(M,'pt',5);fig.text([R/2,0],'r','lb kl',0,22);
+    const {b,As,Ad,Sg}=kreisteil(ph,rr);
+    info(fig,[['φ = '+g0(ph)],k>=1?['b = '+f(b,2)+' cm','fr']:null,k>=2?['Sektor = '+f(As,2)+' cm²','fb']:null,seg?['Dreieck = '+f(Ad,2)+' cm²']:null,seg?['Segment = '+f(Sg,2)+' cm²','fa']:null,k>=4?['Ring (R = 6.4 cm) = '+f(ring(6.4,rr),1)+' cm²','fh kl']:null],560,50)};
+  const e10=sl(r,'r10',v=>{cancelAnimationFrame((S._r||{}).f);S.f=rad(v);draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===5&&p<5&&S.f<Math.PI)tween(S,'f',rad(250),1500,()=>{e10.value=Math.round(deg(S.f));draw()});else draw()}}});
+
+/* 11 Zentrische Streckung */
+folie(TH,'Zentrische Streckung und Ähnlichkeit',eng(figtxt('p11',
+ st(1,'Jeder Punkt wandert auf dem Strahl durch das Zentrum \\(\\B{Z}\\). Sein Abstand von \\(Z\\) wird mit dem <b>Streckfaktor \\(\\B{k}\\)</b> multipliziert.')+
+ st(2,'Alle <b>Längen</b> werden \\(k\\)-mal so gross, alle <b>Winkel</b> bleiben gleich, Bild und Original sind parallel. Die Figuren sind <b>ähnlich</b>.')+
+ st(3,'Die <b>Fläche</b> wird \\(k^2\\)-mal so gross (Volumen: \\(k^3\\)-mal).')+
+ formel(3,'\\(\\text{Längen} \\cdot k\\) &nbsp; \\(\\text{Flächen} \\cdot k^2\\)','k2')+
+ st(4,'Ist \\(k\\) <b>negativ</b>, liegt das Bild auf der anderen Seite von \\(Z\\) und ist um \\(180^\\circ\\) gedreht.'),
+ ctl(regler('r11','Streckfaktor \\(k\\)',-1.5,2.2,1.6,.1)))),4,r=>{
+  const svg=r.querySelector('#p11'),fig=new Fig(svg,400,330,82),S={k0:1.6,k:0},Z=[-.6,-.3],T=[[.7,-.8],[2.0,-.4],[1.1,.8]],e=r.querySelector('#r11');
+  const draw=()=>{const k=S.k,kk=S.k0,Bd=streck(Z,T,kk);fig.clear();
+    T.forEach((p,i)=>{const d=unit(sub(p,Z));fig.line(add(Z,mul(d,-4.6)),add(Z,mul(d,5.6)),'ln kons')});
+    fig.poly(T,'sq-a');fig.poly(Bd,'sq-b');
+    ['P','Q','R'].forEach((n,i)=>{fig.dot(T[i],'pt',5);fig.text(T[i],n,'lb kl fa',i===2?0:10,i===2?-18:20);fig.dot(Bd[i],'pt',5);fig.text(Bd[i],n+'′','lb kl fb',kk<0?-14:14,kk<0?(i===2?22:-16):(i===2?-18:20))});
+    fig.dot(Z,'pt gn',8);fig.text(Z,'Z','lb fh',-18,-16);
+    info(fig,[['k = '+f(kk,1)],k>=2?['P′Q′ = '+f(Math.abs(kk),1)+' · PQ','fb']:null,k>=3?['Fläche′ = '+f(kk*kk,2)+' · Fläche','fb']:null,k>=3?['('+f(fl(Bd),2)+' statt '+f(fl(T),2)+')','kl g0']:null,Math.abs(kk)<.05?['k = 0 ist keine Streckung','kl fr']:null],40,40);e.value=kk};
+  sl(r,'r11',v=>{cancelAnimationFrame((S._r||{}).k0);S.k0=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===4&&p<4)tween(S,'k0',-1,1800,draw);else if(k===1&&p<1){S.k0=1;tween(S,'k0',1.6,1300,draw)}else draw()}}});
+
+/* 12 Strahlensätze */
+folie(TH,'Strahlensätze',eng(figtxt('p12',
+ wahl('w12',['V-Figur','X-Figur'])+
+ st(1,'Zwei Geraden durch \\(S\\) werden von zwei <b>Parallelen</b> geschnitten. Das eine Dreieck ist eine Streckung des anderen mit dem Zentrum \\(S\\).')+
+ st(2,'<b>1. Strahlensatz:</b> Die Abschnitte auf den beiden Geraden verhalten sich gleich.')+
+ st(3,'<b>2. Strahlensatz:</b> Die Parallelenabschnitte verhalten sich wie die Abschnitte <b>ab \\(\\B{S}\\)</b>. Typischer Fehler: \\(AA\'\\) statt \\(SA\'\\) einsetzen.')+
+ '<div style="display:flex;gap:16px;align-items:flex-start">'+formel(2,'\\(\\dfrac{SA\'}{SA} = \\dfrac{SB\'}{SB}\\)','k2')+formel(3,'\\(\\dfrac{A\'B\'}{AB} = \\dfrac{SA\'}{SA}\\)','k2')+'</div>'+
+ st(4,'<b>Umkehrung:</b> Gilt \\(SA\' : SA = SB\' : SB\\), dann sind \\(AB\\) und \\(A\'B\'\\) parallel. Beim 2. Strahlensatz gilt das nicht: Der Zirkel um \\(A\'\\) findet ein \\(B\'\'\\) mit \\(A\'B\'\' = A\'B\'\\), aber \\(A\'B\'\'\\) ist nicht parallel zu \\(AB\\).'),
+ ctl(regler('r12','Lage der zweiten Parallele',1.15,2.3,1.7,.01)+'<span>\\(A\\) und \\(B\\) ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#p12'),fig=new Fig(svg,90,480,95),S={A:[3.1,.2],B:[1.5,1.2],tv:1.7,x:0,k:0},O=[0,0];
+  const draw=()=>{const k=S.k,x=S.x,A=S.A,B=S.B,t=x?-(.4+(S.tv-1.15)/1.15*.8):S.tv,A2=mul(A,t),B2=mul(B,t),ua=unit(A),ub=unit(B),at=Math.abs(t);
+    fig.ox=x?400:90;fig.oy=x?330:480;fig.clear();
+    fig.poly([O,A2,B2],'t1');fig.poly([O,A,B],'sq-a');
+    fig.line(x?mul(ua,-3.9):O,mul(ua,x?4.4:7.9),'ln');fig.line(x?mul(ub,-3.9):O,mul(ub,x?3.2:5.6),'ln');
+    const pl=(P,Q,c)=>{const d=unit(sub(Q,P));fig.line(add(P,mul(d,-.5)),add(Q,mul(d,.5)),c)};pl(A,B,'ln a');pl(A2,B2,'ln b');
+    if(k>=4){const s1=t*len(B),s2=zweitB(ub,A2,s1),B3=mul(ub,s2),rr=len(sub(B2,A2));
+      if(Math.abs(s2-s1)>.35){const w2=ang(A2,B2),w3=ang(A2,B3),dw=((w3-w2+3*Math.PI)%(2*Math.PI))-Math.PI,sg=Math.sign(dw),pts=[];
+        for(let i=0;i<=30;i++){const w=w2-sg*.18+(dw+sg*.36)*i/30;pts.push(fig.X(add(A2,[rr*Math.cos(w),rr*Math.sin(w)])).map(v=>v.toFixed(1)).join(','))}
+        fig.svg.append(sv('polyline',{points:pts.join(' '),class:'zirkel'}));fig.line(A2,B3,'ln d');fig.dot(B3,'pt',6);fig.text(B3,'B″','lb',x?-22:-18,x?10:-20)}}
+    fig.dot(O,'pt gn',8);fig.text(O,'S','lb fh',x?0:-14,x?-22:22);
+    [[A,'A',1],[B,'B',1],[A2,'A′',0],[B2,'B′',0]].forEach(([P,n,dr])=>{fig.dot(P,dr?'pt drag':'pt',dr?10:6);const un=x&&!dr;fig.text(P,n,'lb',n[0]==='A'?10:(un?16:-16),n[0]==='A'?(un?-18:26):(un?22:-22))});
+    const SA=len(A),SB=len(B),AB=len(sub(B,A));
+    info(fig,[k>=2?['SA′ : SA = '+f(SA*at,2)+' : '+f(SA,2)+' = '+f(at,2),'kl fb']:['SA = '+f(SA,2)+', SA′ = '+f(SA*at,2),'kl'],k>=2?['SB′ : SB = '+f(SB*at,2)+' : '+f(SB,2)+' = '+f(at,2),'kl fb']:['SB = '+f(SB,2)+', SB′ = '+f(SB*at,2),'kl'],k>=3?['A′B′ : AB = '+f(AB*at,2)+' : '+f(AB,2)+' = '+f(at,2),'kl fb']:null,k>=3?['AA′ : SA = '+f(Math.abs(t-1),2)+' (falsch)','fr kl']:null],30,30)};
+  sl(r,'r12',v=>{S.tv=v;draw()});wahlAn(r,'w12',v=>{S.x=v;draw()});
+  zieh(svg,fig,[{get:()=>S.A,set:P=>S.A=[kl(P[0],1.8,3.2),kl(P[1],-.2,.6)]},{get:()=>S.B,set:P=>S.B=[kl(P[0],1.4,2.3),kl(P[1],1.0,1.5)]}],draw);draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 13 Strecken teilen */
+folie(TH,'Strecken teilen',eng(figtxt('p13',
+ wahl('w13',['Innere Teilung','Äussere Teilung'])+
+ `<p class="st" data-step="1"><span class="num">1</span><span id="t13a"></span></p>
+  <p class="st" data-step="2"><span class="num">2</span><span id="t13b"></span></p>
+  <p class="st" data-step="3"><span class="num">3</span><span id="t13c"></span></p>
+  <p class="st" data-step="4"><span class="num">4</span><span id="t13d"></span></p>`,
+ ctl(regler('r13m','\\(m\\)',2,7,5,1)+regler('r13n','\\(n\\)',1,6,2,1)))),4,r=>{
+  const svg=r.querySelector('#p13'),fig=new Fig(svg,70,440,1),S={v:0,m:5,n:2,k:0},q=id=>r.querySelector(id),d=[Math.cos(rad(38)),Math.sin(rad(38))],A=[0,0];
+  const draw=()=>{const k=S.k,v=S.v,m=S.m,{n,N,nen,ratio}=teilung(v,m,S.n);q('#r13n').value=n;fig.clear();
+    const L=v?Math.min(420,720/ratio):560,e=Math.min(62,430/N),B=[L,0],T=[L*ratio,0],C=mul(d,N*e),D=mul(d,(v?m-n:m)*e),nm=v?'Tₐ':'Tᵢ';
+    const TT=teilText(v,m,n);['a','b','c','d'].forEach((x,i)=>mjHTML(q('#t13'+x),TT[i]));
+    if(v)fig.line(B,[T[0]+40,0],'ln d');fig.line(A,B,'ln');
+    if(k>=2){fig.line(A,mul(d,N*e+34),'ln kons');for(let i=1;i<=N;i++){fig.dot(mul(d,i*e),'pt',4);fig.text(mul(d,i*e),String(i),'lb kl g0',-14,-12)}
+      fig.text(C,'C','lb',18,6);fig.dot(D,'pt',6);if(len(sub(C,D))>1)fig.text(D,'D','lb',18,8)}
+    if(k>=3){fig.line(v?D:C,B,'ln b');fig.line(v?C:D,T,'ln a')}
+    if(k>=4){fig.line(A,T,'ln g')}
+    fig.dot(A,'pt',6);fig.dot(B,'pt',6);fig.text(A,'A','lb',-8,30);fig.text(B,'B','lb',0,30);
+    if(k>=3){fig.dot(T,'pt gn',8);fig.text(T,nm,'lb fh',6,30)}
+    info(fig,[['m : n = '+m+' : '+n],k>=4?['A'+nm+' = '+(nen===1?m:m+'/'+nen)+' · AB','fh']:null,k>=4?['B'+nm+' = '+(nen===1?n:n+'/'+nen)+' · AB','fh']:null],560,40)};
+  sl(r,'r13m',v=>{S.m=v;draw()});sl(r,'r13n',v=>{S.n=v;draw()});wahlAn(r,'w13',v=>{S.v=v;draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 14 Goldener Schnitt */
+folie(TH,'Goldener Schnitt',eng(figtxt('p14',
+ st(1,'\\(T\\) teilt die Strecke \\(a\\) in den längeren Teil <b class=\"ca\">\\(x\\) (Major)</b> und den kürzeren Teil <b class=\"cb\">\\(a - x\\) (Minor)</b>. Verschiebe \\(T\\), bis beide Verhältnisse gleich sind.')+
+ formel(1,'\\((a - x) : x = x : a\\)','kl')+
+ st(2,'<b>Konstruktion:</b> rechtwinkliges Dreieck mit den Katheten \\(a\\) und \\(\\dfrac{a}{2}\\). Der Kreis um \\(P\\) durch \\(B\\) und der Kreis um \\(A\\) durch \\(Q\\) liefern \\(T\\).')+
+ st(3,'<b>Rechnung:</b> Nach Pythagoras ist \\(AP = \\sqrt{5} \\cdot \\dfrac{a}{2}\\). Davon geht \\(PQ = \\dfrac{a}{2}\\) weg. Der Minor ist \\(a - x \\approx 0.382 \\cdot a\\).')+
+ formel(3,'\\(x = \\dfrac{a}{2} \\cdot (\\sqrt{5} - 1) \\approx 0.618 \\cdot a\\)','k2')+
+ st(4,'Trägt man den Minor auf dem Major ab, ist dieser wieder im Goldenen Schnitt geteilt: <b>stetige Teilung</b>.'),
+ ctl(regler('r14','Lage von \\(T\\)',.5,.8,.5,.002)))),4,r=>{
+  const svg=r.querySelector('#p14'),fig=new Fig(svg,90,470,1),S={x:.5,k:0,t:0},a=620,e=r.querySelector('#r14'),X=p=>fig.X(p);
+  const bog=(M,rr,w0,w1,c)=>{const p0=X(add(M,[rr*Math.cos(w0),rr*Math.sin(w0)])),p1=X(add(M,[rr*Math.cos(w1),rr*Math.sin(w1)]));fig.svg.append(sv('path',{d:`M${p0} A${rr} ${rr} 0 0 ${w1>w0?0:1} ${p1}`,class:c}))};
+  const draw=()=>{const k=S.k,x=Math.abs(S.x-G)<.003?G:S.x,A=[0,0],B=[a,0],T=[a*x,0],P=[a,a/2],gold=x===G;fig.clear();
+    if(k>=2){const u=unit(sub(A,P)),Q=add(P,mul(u,a/2)),w=ang(A,P);fig.poly([A,B,P],'tri');fig.ra(B,A,P,18);
+      bog(P,a/2,-Math.PI/2,ang(P,A)-.12,'zirkel');bog(A,a*G,w+.12,-.1,'zirkel');
+      fig.dot(P,'pt',6);fig.text(P,'P','lb',18,-8);fig.dot(Q,'pt',6);fig.text(Q,'Q','lb',-12,-20);fig.text(lerp(B,P,.5),'a/2','lb kl',30,0);
+      if(k>=3)fig.text(lerp(A,Q,.5),'x','lb kl fa',-10,-18)}
+    fig.line(A,T,'ln a');fig.line(T,B,'ln b');
+    if(k>=4){const T2=[a*(1-G),0];fig.line(A,T2,'ln b');fig.dot(T2,'pt',6);fig.text(T2,'T′','lb kl',0,-20);fig.text([a*(1-G)/2,0],'a − x','lb kl fb',0,56);fig.text([a*(1-G)+a*(2*G-1)/2,0],'2x − a','lb kl fa',0,56)}
+    fig.dot(A,'pt',6);fig.dot(B,'pt',6);fig.dot(T,gold?'pt gn':'pt',gold?9:7);fig.text(A,'A','lb',-22,8);fig.text(B,'B','lb',22,8);fig.text(T,'T','lb'+(gold?' fh':''),0,-20);
+    fig.text([a*x/2,0],'x','lb fa',0,30);fig.text([a*(1+x)/2,0],'a − x','lb fb',0,30);
+    info(fig,[['(a − x) : x = '+f((1-x)/x,3),'fb'],['x : a = '+f(x,3),'fa'],gold?['Goldener Schnitt','fh']:['noch nicht gleich','kl g0']],30,-20+60);e.value=S.x};
+  sl(r,'r14',v=>{cancelAnimationFrame((S._r||{}).x);S.x=S.k>=2?G:v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;e.disabled=k>=2;if(k>=2&&Math.abs(S.x-G)>.003)tween(S,'x',G,1200,draw);else draw()}}});
+
+/* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
+const LOE=["\\(145^\\circ\\), \\(35^\\circ\\) und \\(145^\\circ\\) (Scheitelwinkel gleich, Nebenwinkel ergänzen auf \\(180^\\circ\\)).", "\\(\\beta = 180^\\circ - 48^\\circ - 77^\\circ = 55^\\circ\\). Aussenwinkel bei \\(B\\) = \\(\\alpha + \\gamma = 125^\\circ\\).", "\\(\\gamma = 70^\\circ\\). \\(PA = PB\\) gilt, wenn \\(P\\) auf der Mittelsenkrechten von \\(AB\\) liegt: oben in der Mitte des Bogens.", "Für gleichseitige Dreiecke. Probiere es: Ziehe \\(C\\) über der Mitte von \\(AB\\) nach oben, bis der Punkt einrastet, und wechsle dann die Linien. Im gleichschenkligen Dreieck liegen die vier Punkte auf der Symmetrieachse.", "sSw: Der Winkel \\(\\alpha\\) liegt der kürzeren Seite \\(a\\) gegenüber. Es gibt zwei Dreiecke.", "Mittelparallele \\(m = (27 + 13) : 2 = 20\\text{ cm}\\), also \\(A = 20 \\cdot 8.5 = 170\\text{ cm}^2\\).", "Zentriwinkel \\(180^\\circ - 150^\\circ = 30^\\circ\\), also \\(n = 360^\\circ : 30^\\circ = 12\\): das Zwölfeck.", "Nein und nein. Ein Rechteck hat nur als Quadrat einen Inkreis, ein Rhombus nur als Quadrat einen Umkreis. Jedes Rechteck ist aber ein Sehnenviereck, jeder Rhombus ein Tangentenviereck.", "\\(r = 20 : (2\\pi) \\approx 3.18\\text{ cm}\\), \\(A = \\pi \\cdot r^2 \\approx 31.8\\text{ cm}^2\\). Kürzer: \\(A = u^2 : (4\\pi)\\).", "Bei \\(\\varphi = 360^\\circ : (2\\pi) \\approx 57.3^\\circ\\). Das ist der Winkel \\(1\\) im Bogenmass.", "\\(k = 1.41\\), also Fläche \\(\\cdot\\, k^2 \\approx 2\\). Die Fläche verdoppelt sich (A4 auf A3).", "\\(h : 14 = 1.80 : 2.40\\), also \\(h = 10.5\\text{ m}\\).", "Innen: \\(\\dfrac{5}{7}\\) und \\(\\dfrac{2}{7}\\) von \\(21\\text{ cm}\\), also \\(15\\text{ cm}\\) und \\(6\\text{ cm}\\). Aussen: \\(AT = \\dfrac{5}{3} \\cdot 21\\text{ cm} = 35\\text{ cm}\\) und \\(BT = \\dfrac{2}{3} \\cdot 21\\text{ cm} = 14\\text{ cm}\\).", "Major \\(0.618 \\cdot 2.40\\text{ m} \\approx 1.48\\text{ m}\\), Minor \\(\\approx 0.92\\text{ m}\\). Die Teilung liegt auf \\(1.48\\text{ m}\\) oder auf \\(0.92\\text{ m}\\) Höhe."];
+const AUF=["Zeichne zwei Geraden, die sich unter \\(35^\\circ\\) schneiden. Wie gross sind die anderen drei Winkel?", "Ein Dreieck hat \\(\\alpha = 48^\\circ\\) und \\(\\gamma = 77^\\circ\\). Wie gross sind \\(\\beta\\) und der Aussenwinkel bei \\(B\\)?", "Stelle \\(\\varphi = 140^\\circ\\) ein. Wie gross ist \\(\\gamma\\)? Wo liegt \\(P\\), wenn \\(PA = PB\\) gilt?", "Für welche Dreiecke fallen alle vier besonderen Punkte zusammen?", "Gegeben: \\(a = 5\\text{ cm}\\), \\(b = 7\\text{ cm}\\), \\(\\alpha = 40^\\circ\\). Welcher Fall ist das, und wie viele Dreiecke gibt es?", "Ein Trapez hat \\(a = 27\\text{ cm}\\), \\(c = 13\\text{ cm}\\), \\(h = 8.5\\text{ cm}\\). Berechne die Fläche zuerst im Kopf über die Mittelparallele.", "Welches regelmässige Vieleck hat den Innenwinkel \\(150^\\circ\\)?", "Ist jedes Rechteck ein Tangentenviereck? Ist jeder Rhombus ein Sehnenviereck?", "Ein Kreis hat den Umfang \\(20\\text{ cm}\\). Wie gross ist seine Fläche?", "Bei welchem Zentriwinkel ist der Bogen so lang wie der Radius?", "Ein Foto wird mit \\(141\\,\\%\\) kopiert. Wie verändert sich seine Fläche?", "Ein \\(1.80\\text{ m}\\) grosser Mensch wirft einen \\(2.40\\text{ m}\\) langen Schatten, ein Baum einen von \\(14\\text{ m}\\). Wie hoch ist der Baum?", "Eine Strecke von \\(21\\text{ cm}\\) wird im Verhältnis \\(5 : 2\\) geteilt. Wie lang sind \\(AT\\) und \\(BT\\) bei innerer, wie lang bei äusserer Teilung?", "Eine \\(2.40\\text{ m}\\) hohe Wand soll im Goldenen Schnitt geteilt werden. In welcher Höhe liegt die Teilung?"];
+// Rücklink oben rechts: Abschnitt der Themenseite zum gewählten Thema (Wunsch vom 30.11.2026)
+const TS={a:['g5-2a-dreiecke','5.2a Dreiecke'],b:['g5-2b-vierecke','5.2b Vierecke'],c:['g5-2c-kreis-und-kreisteile','5.2c Kreis und Kreisteile'],d:['g5-2d-zentrische-streckung-aehnlichkeit','5.2d Zentrische Streckung und Ähnlichkeit']};
+const STOFF=[['a','darstellungen'],['a','darstellungen'],['a','typen'],['a','typen'],['a','kongruenz'],['b','theorie'],['b','regelmaessige-vielecke'],['b','sehnen-tangenten'],
+  ['c','theorie'],['c','kreissektor-h3'],['d','darstellungen'],['d','strahlensaetze'],['d','strahlensaetze'],['d','aehnlichkeit']];
+const deck=document.getElementById('deck'),thema=document.getElementById('thema'),pos=document.getElementById('pos');
+SL.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><span class="brand">Mathe begreifbar</span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
+  <h1>${s.title}</h1><div class="body">${s.html}</div>
+  <footer><span>Raphael Arnold Kohler · <a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span>30.11.2026</span></footer></div></div>`;
+  deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
+  {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
+   let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
+   x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
+  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'  '+s.title;thema.append(o);
+});
+let cur=0;
+function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
+function ui(){const s=SL[cur];pos.textContent=`Schritt ${s.step} von ${s.n}`;thema.value=cur;
+  {const [b,a]=STOFF[cur],l=document.getElementById('stoff');l.href=`../grundlagen/${TS[b][0]}.html#${a}`;l.textContent='Der Stoff dazu: '+TS[b][1]}
+  document.getElementById('prev').disabled=s.step<=0;document.getElementById('next').disabled=s.step>=s.n}
+function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
+  s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
+  if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1)}
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1)}
+thema.addEventListener('change',()=>{go(+thema.value);thema.blur()});
+document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
+document.getElementById('neu').addEventListener('click',()=>{setStep(0);SL[cur].auf(false)});
+document.getElementById('alle').addEventListener('click',()=>{const s=SL[cur];for(let k=s.step+1;k<=s.n;k++)setStep(k)});
+document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}});
+document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m)go(+m[1]-1)}   // Vorwahl aus der Themenseite: planimetrie.html#thema=12
+ui();
+/* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
+{const zeigen=()=>document.body.classList.add('mj');
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){
+    MathJax.startup.promise.then(()=>{MJ=true;MJ_EL.forEach(el=>mjHTML(el,el._mj));return MathJax.typesetPromise([deck])})
+      .catch(e=>console.error(e)).finally(zeigen)}
+  else zeigen();
+  setTimeout(zeigen,4000)}
+</script>
+</body>
+</html>

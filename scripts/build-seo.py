@@ -132,6 +132,12 @@ SEITEN = {
    titel='Einheitskreis — Präsentation: von Bogenmass und Sinus bis zu elementaren Gleichungen',
    beschreibung='Foliensatz zum Einheitskreis in acht Themen: Bogenmass, Sinus, Cosinus, Tangens, Vorzeichen, Symmetrien, Umkehrung, spezielle Winkel und elementare Gleichungen.',
    themen=['Mathematik', 'Einheitskreis', 'Bogenmass', 'Sinus', 'Cosinus', 'Tangens', 'Trigonometrische Gleichungen', 'Präsentation']),
+ 'praesentationen/planimetrie.html': dict(
+   ort='Präsentationen · Planimetrie kompakt',
+   typ='article', lrt='Präsentation',
+   titel='Planimetrie kompakt — Präsentation: Winkel, Dreiecke, Vierecke, Kreis und Strahlensätze',
+   beschreibung='Foliensatz zur Planimetrie in 14 Themen: Winkel, besondere Linien und Kongruenz im Dreieck, Flächen der Vierecke, Kreis und Kreisteile, Streckung und Strahlensätze.',
+   themen=['Mathematik', 'Planimetrie', 'Dreieck', 'Viereck', 'Kreis', 'Strahlensätze', 'Präsentation']),
  'praesentationen/rechtwinkliges-dreieck.html': dict(
    ort='Präsentationen · Das rechtwinklige Dreieck',
    typ='article', lrt='Präsentation',

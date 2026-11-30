@@ -353,6 +353,7 @@ ZUSATZSEITEN = [
     # Präsentationen (HOWTO-praesentationen.md)
     ('praesentationen/einheitskreis.html', 'PRÄ', 'Einheitskreis', 'thema'),
     ('praesentationen/rechtwinkliges-dreieck.html', 'PRÄ', 'Das rechtwinklige Dreieck', 'thema'),
+    ('praesentationen/planimetrie.html', 'PRÄ', 'Planimetrie kompakt', 'thema'),
     ('praesentationen/sinussatz-cosinussatz.html', 'PRÄ', 'Sinussatz und Cosinussatz', 'thema'),
     ('leitprogramme/quadratische-funktionen.html', '▤',
      'Leitprogramm Quadratische Funktionen', 'thema'),
