@@ -15,7 +15,8 @@ heruntergeladenen Datei funktioniert).
   14 Themen über die Auswahlliste, je mit Schritten und Auftrag mit Lösung. Winkel an Geraden, Winkel im Dreieck, Winkel am
   Kreis und Thales, besondere Linien, Kongruenzsätze (g5.2a); Flächen der Vierecke, regelmässige Vielecke, Sehnen- und
   Tangentenviereck (g5.2b); Kreis, Kreisteile (g5.2c); zentrische Streckung, Strahlensätze, Strecken teilen, Goldener
-  Schnitt (g5.2d). Strecken teilen und Goldener Schnitt stehen auf keiner Themenseite; ihr Rücklink zeigt auf g5.2d.
+  Schnitt (g5.2d). Der Rücklink von Thema 1 (Winkel an Geraden) zeigt seit 30.11.2026 auf g5.1 `#winkelpaare`, wo Scheitel-,
+  Stufen- und Wechselwinkel stehen. Strecken teilen und Goldener Schnitt stehen auf keiner Themenseite; ihr Rücklink zeigt auf g5.2d.
   **Rücklink wechselt mit dem Thema** (`STOFF`, `TS`, gesetzt in `ui()`), **Vorwahl** über `planimetrie.html#thema=N`
   (N ab 1); die Bausteine auf g5.2a–d öffnen beim ersten Thema der Seite (1, 6, 9, 11). Beides auf Wunsch vom 30.11.2026.
   Die eingebetteten Schriften des Originals (Source Sans 3, Source Serif 4, rund 290 KB) sind durch `../schriften.css`
