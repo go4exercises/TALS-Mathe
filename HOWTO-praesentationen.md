@@ -55,8 +55,11 @@ Angepasst werden nur die Punkte hier.
 - **Skript sucht Elemente ohne Einschränkung** (`querySelectorAll('svg')`): Dann zählt jedes zusätzliche SVG der
   Folie mit, auch eine Formel oder ein Symbol, und die Zuordnung verrutscht. Auf das Gemeinte einschränken
   (`.karte>svg`); der Selbsttest meldet so etwas als Laufzeitfehler.
-- **Fusszeile jeder Folie:** links nach dem Namen `· <a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a>`,
-  absolut, damit der Link auch in einer heruntergeladenen Datei zur Site führt.
+- **Folie ohne Name und Datum** (seit 30.11.2026): Kopf der Folie ohne «Mathe begreifbar», nur das Kapitel rechts; die
+  Fusszeile trägt links nur `<a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a>`, absolut, damit der Link
+  auch in einer heruntergeladenen Datei zur Site führt, rechts die Foliennummer.
+- **Taste «Präsentationen»** neben «Vollbild» in der Leiste: `<a id="praes" href="../praesentationen.html">`, gestaltet
+  wie die Knöpfe der Leiste (Regel `#bar #praes`).
 - **Rücklink** auf der Titelfolie, als Satz unter dem Tastenhinweis, mit Anker auf den Abschnitt:
   `Der Stoff dazu steht in <a href="../grundlagen/…html#abschnitt">5.3 …</a>.` Dazu
   `.stage a{color:inherit}`. In der Tastensteuerung `e.target.matches('button,a')`, damit Enter

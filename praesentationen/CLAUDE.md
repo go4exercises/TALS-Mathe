@@ -7,9 +7,10 @@ Alle sind extern gebaut und mit wenig Eingriff übernommen. Sie haben ihr eigene
 Bühne 1600 × 900, eigene Navigationsleiste) und öffnen sich in einem neuen Fenster. Alle Formeln stehen
 in MathJax; Texte aus dem Skript laufen über `mjHTML`. Beschriftungen in den SVG-Figuren sind Text.
 Das Karoraster des Originals ist entfernt (Wunsch vom 23.11.2026, gilt für jede neue Präsentation).
-Die Fusszeile jeder Folie («Raphael Arnold Kohler · 23.11.2026») ist vom Original übernommen und fest; seit
-24.11.2026 steht darin links ein Rücklink auf https://mathe.begreifbar.ch/ (absolut, damit er auch in einer
-heruntergeladenen Datei funktioniert).
+Auf den Folien steht seit 30.11.2026 (Wunsch des Auftraggebers) weder Name noch Datum, und im Kopf der Folie kein
+«Mathe begreifbar» mehr, nur das Kapitel rechts. Die Fusszeile jeder Folie trägt links nur noch den Link
+https://mathe.begreifbar.ch/ (absolut, damit er auch in einer heruntergeladenen Datei funktioniert), rechts die Foliennummer,
+wo das Original eine hatte. Neben «Vollbild» führt die Taste «Präsentationen» (`#praes`) zur Übersicht.
 
 - `praesentationen/planimetrie.html` (seit 30.11.2026, Vorlage `Planimetrie-kompakt.html`), gebaut wie `einheitskreis.html`:
   14 Themen über die Auswahlliste, je mit Schritten und Auftrag mit Lösung. Winkel an Geraden, Winkel im Dreieck, Winkel am
