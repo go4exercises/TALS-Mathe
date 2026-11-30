@@ -802,12 +802,13 @@ const AUF=["Zeichne zwei Geraden, die sich unter \\(35^\\circ\\) schneiden. Wie 
 const TS={g:['g5-1-grundlagen','5.1 Grundlagen'],a:['g5-2a-dreiecke','5.2a Dreiecke'],b:['g5-2b-vierecke','5.2b Vierecke'],c:['g5-2c-kreis-und-kreisteile','5.2c Kreis und Kreisteile'],d:['g5-2d-zentrische-streckung-aehnlichkeit','5.2d Zentrische Streckung und Ähnlichkeit']};
 const STOFF=[['g','winkelpaare'],['a','darstellungen'],['a','typen'],['a','typen'],['a','kongruenz'],['b','theorie'],['b','regelmaessige-vielecke'],['b','sehnen-tangenten'],
   ['c','theorie'],['c','kreissektor-h3'],['d','darstellungen'],['d','strahlensaetze'],['d','strahlensaetze'],['d','aehnlichkeit']];
+const stoffHref=i=>'../grundlagen/'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
 const deck=document.getElementById('deck'),pos=document.getElementById('pos');
 SL.forEach((s,i)=>{
   const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
   sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
   <h1>${s.title}</h1><div class="body">${s.html}</div>
-  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="../grundlagen/${TS[STOFF[i][0]][0]}.html#${STOFF[i][1]}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
   deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
   {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
    let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
