@@ -221,6 +221,7 @@ svg text{font-family:var(--sans)}
 @media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
 /* Formelsatz (MathJax) und Footer der Site — HOWTO-praesentationen.md §3 */
 body:not(.mj) #deck{visibility:hidden}
+#bar button:disabled{opacity:.4;cursor:default}
 /* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
 #bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:30px;padding:0 14px;display:inline-flex;align-items:center;text-decoration:none}
 #bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
@@ -752,7 +753,9 @@ idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contain
 if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
 function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s);deck.scrollTo({left:cur*deck.clientWidth,behavior:'instant'})}
 function ui(){const s=SL[cur];pos.textContent=`Folie ${cur+1} / ${SL.length}`+(s.n?` · Schritt ${s.step} / ${s.n}`:'');
-  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})})}
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});
+  // wie in Einheitskreis und Planimetrie: ganz am Anfang «Zurück», ganz am Ende «Weiter» grau (30.11.2026)
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=(s.n||0)}
 function setStep(k){const s=SL[cur],prev=s.step;s.step=k;
   s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
   if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
