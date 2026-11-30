@@ -76,8 +76,10 @@ def check_tag_balance(text, fname, rep):
 
 
 def check_duplicate_ids(text, fname, rep):
-    # Platzhalter in JS-Vorlagen (id="${id}") sind keine IDs im Dokument
-    ids = [i for i in re.findall(r'\bid="([^"]+)"', text) if "${" not in i]
+    # IDs in Skripten (HTML-Vorlagen in JS, je Zweig eine) sind kein Markup
+    ohne_skripte = re.sub(r"<script\b.*?</script>", "", text, flags=re.S)
+    # Platzhalter in JS-Vorlagen (id="${id}") sind keine IDs im Dokument (aus Mathe)
+    ids = [i for i in re.findall(r'\bid="([^"]+)"', ohne_skripte) if "${" not in i]
     seen = {}
     for i in ids:
         seen[i] = seen.get(i, 0) + 1
