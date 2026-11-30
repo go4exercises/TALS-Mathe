@@ -46,7 +46,8 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   `.block-tipp`) — **nicht** am Seitenanfang und **nicht** auf den Kacheln von
   `index.html`. Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`; der Pre-Flight
   prüft mit `check_sim_wz`. **Extern gebaute Datei übernehmen** (eigenes Aussehen, sonst Site-Regeln, neues Tab):
-  `HOWTO-werkzeuge.md` §9, gilt auch für Simulationen. Alte Adressen leitet `404.html` weiter (Tabelle `WEITERLEITUNGEN`).
+  `HOWTO-werkzeuge.md` §9, gilt auch für Simulationen; der ganze Ablauf mit Prüfung als Skill `/einbau ../<Datei>.html`
+  (auch für Präsentationen). Alte Adressen leitet `404.html` weiter (Tabelle `WEITERLEITUNGEN`).
 - `praesentationen/` — seit 23.11.2026 dritte Rubrik neben Simulationen und Werkzeugen: **Foliensätze für den
   Unterricht am Beamer** (16:9, am Handy nicht lesbar), extern gebaut, mit eigenem Aussehen, ohne `style.css` und
   `nav.js`; jeder Link darauf öffnet ein neues Fenster. Übersicht `praesentationen.html`, Baustein `📽 Präsentation:`.

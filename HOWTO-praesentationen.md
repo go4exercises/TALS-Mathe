@@ -4,6 +4,8 @@
 eingebaut und mit den Themenseiten verbunden wird. Die Gegenstücke sind `HOWTO-simulationen.md` und
 `HOWTO-werkzeuge.md`; alle drei sind gleich gegliedert. Bei Widerspruch gilt `STYLEGUIDE.md` (§6.6).
 
+Ablauf als Skill: **`/einbau ../<Datei>.html`** (`.claude/skills/einbau/SKILL.md`).
+
 Präsentationen werden **extern gebaut** und hier mit wenig Eingriff übernommen, nach dem Grundsatz von
 `HOWTO-werkzeuge.md` §9: eigenes Aussehen, sonst die Regeln der Site.
 
