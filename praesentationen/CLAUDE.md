@@ -13,12 +13,12 @@ https://mathe.begreifbar.ch/ (absolut, damit er auch in einer heruntergeladenen 
 wo das Original eine hatte. Neben «Vollbild» führt die Taste «Präsentationen» (`#praes`) zur Übersicht.
 
 - `praesentationen/planimetrie.html` (seit 30.11.2026, Vorlage `Planimetrie-kompakt.html`), gebaut wie `einheitskreis.html`:
-  14 Themen über die Auswahlliste, je mit Schritten und Auftrag mit Lösung. Winkel an Geraden, Winkel im Dreieck, Winkel am
+  14 Themen über den Index rechts (seit 30.11.2026 statt der Auswahlliste oben), je mit Schritten und Auftrag mit Lösung. Winkel an Geraden, Winkel im Dreieck, Winkel am
   Kreis und Thales, besondere Linien, Kongruenzsätze (g5.2a); Flächen der Vierecke, regelmässige Vielecke, Sehnen- und
   Tangentenviereck (g5.2b); Kreis, Kreisteile (g5.2c); zentrische Streckung, Strahlensätze, Strecken teilen, Goldener
   Schnitt (g5.2d). Der Rücklink von Thema 1 (Winkel an Geraden) zeigt seit 30.11.2026 auf g5.1 `#winkelpaare`, wo Scheitel-,
   Stufen- und Wechselwinkel stehen. Strecken teilen und Goldener Schnitt stehen auf keiner Themenseite; ihr Rücklink zeigt auf g5.2d.
-  **Rücklink wechselt mit dem Thema** (`STOFF`, `TS`, gesetzt in `ui()`), **Vorwahl** über `planimetrie.html#thema=N`
+  **Rücklink wechselt mit dem Thema** (`STOFF`, `TS`; seit 30.11.2026 rechts in der Fusszeile jeder Folie), **Vorwahl** über `planimetrie.html#thema=N`
   (N ab 1); die Bausteine auf g5.2a–d öffnen beim ersten Thema der Seite (1, 6, 9, 11). Beides auf Wunsch vom 30.11.2026.
   Die eingebetteten Schriften des Originals (Source Sans 3, Source Serif 4, rund 290 KB) sind durch `../schriften.css`
   ersetzt. Rechenkern (`bes`, `sehne`, `zweitC`, `vieleck`, `tangE`, `kreisteil`, `streck`, `zweitB`, `teilung`, `teilText`, `G`)
@@ -28,14 +28,14 @@ wo das Original eine hatte. Neben «Vollbild» führt die Taste «Präsentatione
   SWS, WSW, SsW, sSW schreibt.
   Angepasst: sSw hiess «zwei Lösungen»; jetzt «nicht eindeutig: zwei, eine oder keine Lösung, hier zwei».
 - `praesentationen/einheitskreis.html` (seit 23.11.2026), **anders gebaut als die beiden anderen**: keine Folienfolge,
-  sondern acht Themen über eine Auswahlliste oben (`#thema`), je mit Schritten («Schritt weiter», «Alle Schritte»,
+  sondern acht Themen über den Index rechts (seit 30.11.2026 statt der Auswahlliste oben), je mit Schritten («Schritt weiter», «Alle Schritte»,
   «Von vorn») und einem Auftrag mit umschaltbarer Lösung unten in der Figur (`AUF`, `LOE`). Themen: Grad und
   Bogenmass, Sinus und Cosinus, Tangens, Vorzeichen/Wertebereich/Periode, Symmetrien, vom Wert zum Winkel, spezielle
-  Winkel, elementare Gleichungen (sieben Beispiele in `BSP`, Auswahlliste). Keine Titelfolie: Der Rücklink steht in
-  der oberen Leiste (`#top a`). Verlinkt aus g5.4 (`#definition`) und g5.5 (`#grundgleichung`).
+  Winkel, elementare Gleichungen (sieben Beispiele in `BSP`, Auswahlliste). Keine Titelfolie: Der Rücklink steht rechts in
+  der Fusszeile jeder Folie. Verlinkt aus g5.4 (`#definition`) und g5.5 (`#grundgleichung`).
   Rechenkern (`piTeX`, `loesungen`, `exakt`, `UMK`, `BSP`) zwischen den KERN-Marken; Selbsttest
   `scripts/verify_einheitskreis.js`: Lösungen in python3 durch Abtasten und Halbieren, exakte Werte aus dem TeX-Text
-  zurückgerechnet. In den Auswahllisten (`<option>`) steht Klartext, weil dort kein MathJax möglich ist; die
+  zurückgerechnet. In der Auswahlliste der Beispiele (`<option>`) steht Klartext, weil dort kein MathJax möglich ist; die
   Beispiele tragen darum `t` (Liste) und `tt` (TeX für die Folie). Beschriftungen der Figuren mit `g1` (Klartext),
   Folientexte mit `gT` (TeX).
 - `praesentationen/rechtwinkliges-dreieck.html` (seit 23.11.2026), 18 Folien: rechtwinkliges Dreieck,

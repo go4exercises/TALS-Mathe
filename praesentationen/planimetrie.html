@@ -261,23 +261,34 @@ table.v.sp td,table.v.sp th{font-size:22px}
 table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
 .def{font-size:26px}.def .w{font-size:26px}
 .slide[hidden]{display:none}
-#top{flex:none;height:54px;display:flex;align-items:center;gap:14px;padding:0 18px;color:#cfd6e4;font:600 17px var(--sans)}
-#top select{font:700 19px var(--sans);padding:6px 10px;border-radius:6px;border:0;background:#fff;color:#1b2845;min-width:420px}
-#top select:focus-visible,#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
 #bar button:disabled{opacity:.4;cursor:default}
 .fig>svg{user-select:none;-webkit-user-select:none}
 .wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
 /* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
 body:not(.mj) #deck{visibility:hidden}
+/* Folienindex rechts neben der Folie, je Thema ein Eintrag (Wunsch vom 30.11.2026, wie in sinussatz-cosinussatz.html);
+   er ersetzt die Auswahlliste oben. Taste «Index» blendet ihn aus. */
+#buehne{flex:1;min-height:0;display:flex}
+#buehne #deck{min-width:0}
+#index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+#index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:4px 8px 4px}
+#index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+#index button:hover{background:#353f58}
+#index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+#index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+#index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+body.ohne-index #index{display:none}
+body:not(.mj) #index{visibility:hidden}
+#idx[aria-pressed=true]{background:#56627f}
 /* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
 #bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}
 #bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
 .stage a{color:inherit}
-#top a{margin-left:auto;color:#cfd6e4;font-weight:400;font-size:15px}
 .site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
 .site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
 html:fullscreen .site-footer{display:none}
-@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}#top{height:auto;flex-wrap:wrap;padding:6px 10px}#top select{min-width:0;flex:1}}   /* schmal: alles erreichbar */
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}}   /* schmal: alles erreichbar */
 </style>
 <script>
 window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
@@ -288,14 +299,14 @@ window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
 <script src="../vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
-<div id="top"><label for="thema">Thema</label><select id="thema"></select><a id="stoff" href="../grundlagen/g5-1-grundlagen.html#winkelpaare">Der Stoff dazu: 5.1 Grundlagen</a></div>
-<main id="deck" aria-label="Thema"></main>
+<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
 <nav id="bar" aria-label="Schritte">
   <button id="neu" type="button">Von vorn</button>
   <button id="prev" type="button">‹ Schritt zurück</button>
   <span id="pos"></span>
   <button id="next" type="button">Schritt weiter ›</button>
   <button id="alle" type="button">Alle Schritte</button>
+  <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
   <button id="full" type="button">Vollbild</button>
   <a id="praes" href="../praesentationen.html">Präsentationen</a>
 </nav>
@@ -787,26 +798,33 @@ folie(TH,'Goldener Schnitt',eng(figtxt('p14',
 /* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
 const LOE=["\\(145^\\circ\\), \\(35^\\circ\\) und \\(145^\\circ\\) (Scheitelwinkel gleich, Nebenwinkel ergänzen auf \\(180^\\circ\\)).", "\\(\\beta = 180^\\circ - 48^\\circ - 77^\\circ = 55^\\circ\\). Aussenwinkel bei \\(B\\) = \\(\\alpha + \\gamma = 125^\\circ\\).", "\\(\\gamma = 70^\\circ\\). \\(PA = PB\\) gilt, wenn \\(P\\) auf der Mittelsenkrechten von \\(AB\\) liegt: oben in der Mitte des Bogens.", "Für gleichseitige Dreiecke. Probiere es: Ziehe \\(C\\) über der Mitte von \\(AB\\) nach oben, bis der Punkt einrastet, und wechsle dann die Linien. Im gleichschenkligen Dreieck liegen die vier Punkte auf der Symmetrieachse.", "sSw: Der Winkel \\(\\alpha\\) liegt der kürzeren Seite \\(a\\) gegenüber. Es gibt zwei Dreiecke.", "Mittelparallele \\(m = (27 + 13) : 2 = 20\\text{ cm}\\), also \\(A = 20 \\cdot 8.5 = 170\\text{ cm}^2\\).", "Zentriwinkel \\(180^\\circ - 150^\\circ = 30^\\circ\\), also \\(n = 360^\\circ : 30^\\circ = 12\\): das Zwölfeck.", "Nein und nein. Ein Rechteck hat nur als Quadrat einen Inkreis, ein Rhombus nur als Quadrat einen Umkreis. Jedes Rechteck ist aber ein Sehnenviereck, jeder Rhombus ein Tangentenviereck.", "\\(r = 20 : (2\\pi) \\approx 3.18\\text{ cm}\\), \\(A = \\pi \\cdot r^2 \\approx 31.8\\text{ cm}^2\\). Kürzer: \\(A = u^2 : (4\\pi)\\).", "Bei \\(\\varphi = 360^\\circ : (2\\pi) \\approx 57.3^\\circ\\). Das ist der Winkel \\(1\\) im Bogenmass.", "\\(k = 1.41\\), also Fläche \\(\\cdot\\, k^2 \\approx 2\\). Die Fläche verdoppelt sich (A4 auf A3).", "\\(h : 14 = 1.80 : 2.40\\), also \\(h = 10.5\\text{ m}\\).", "Innen: \\(\\dfrac{5}{7}\\) und \\(\\dfrac{2}{7}\\) von \\(21\\text{ cm}\\), also \\(15\\text{ cm}\\) und \\(6\\text{ cm}\\). Aussen: \\(AT = \\dfrac{5}{3} \\cdot 21\\text{ cm} = 35\\text{ cm}\\) und \\(BT = \\dfrac{2}{3} \\cdot 21\\text{ cm} = 14\\text{ cm}\\).", "Major \\(0.618 \\cdot 2.40\\text{ m} \\approx 1.48\\text{ m}\\), Minor \\(\\approx 0.92\\text{ m}\\). Die Teilung liegt auf \\(1.48\\text{ m}\\) oder auf \\(0.92\\text{ m}\\) Höhe."];
 const AUF=["Zeichne zwei Geraden, die sich unter \\(35^\\circ\\) schneiden. Wie gross sind die anderen drei Winkel?", "Ein Dreieck hat \\(\\alpha = 48^\\circ\\) und \\(\\gamma = 77^\\circ\\). Wie gross sind \\(\\beta\\) und der Aussenwinkel bei \\(B\\)?", "Stelle \\(\\varphi = 140^\\circ\\) ein. Wie gross ist \\(\\gamma\\)? Wo liegt \\(P\\), wenn \\(PA = PB\\) gilt?", "Für welche Dreiecke fallen alle vier besonderen Punkte zusammen?", "Gegeben: \\(a = 5\\text{ cm}\\), \\(b = 7\\text{ cm}\\), \\(\\alpha = 40^\\circ\\). Welcher Fall ist das, und wie viele Dreiecke gibt es?", "Ein Trapez hat \\(a = 27\\text{ cm}\\), \\(c = 13\\text{ cm}\\), \\(h = 8.5\\text{ cm}\\). Berechne die Fläche zuerst im Kopf über die Mittelparallele.", "Welches regelmässige Vieleck hat den Innenwinkel \\(150^\\circ\\)?", "Ist jedes Rechteck ein Tangentenviereck? Ist jeder Rhombus ein Sehnenviereck?", "Ein Kreis hat den Umfang \\(20\\text{ cm}\\). Wie gross ist seine Fläche?", "Bei welchem Zentriwinkel ist der Bogen so lang wie der Radius?", "Ein Foto wird mit \\(141\\,\\%\\) kopiert. Wie verändert sich seine Fläche?", "Ein \\(1.80\\text{ m}\\) grosser Mensch wirft einen \\(2.40\\text{ m}\\) langen Schatten, ein Baum einen von \\(14\\text{ m}\\). Wie hoch ist der Baum?", "Eine Strecke von \\(21\\text{ cm}\\) wird im Verhältnis \\(5 : 2\\) geteilt. Wie lang sind \\(AT\\) und \\(BT\\) bei innerer, wie lang bei äusserer Teilung?", "Eine \\(2.40\\text{ m}\\) hohe Wand soll im Goldenen Schnitt geteilt werden. In welcher Höhe liegt die Teilung?"];
-// Rücklink oben rechts: Abschnitt der Themenseite zum gewählten Thema (Wunsch vom 30.11.2026)
+// Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema (Wunsch vom 30.11.2026)
 const TS={g:['g5-1-grundlagen','5.1 Grundlagen'],a:['g5-2a-dreiecke','5.2a Dreiecke'],b:['g5-2b-vierecke','5.2b Vierecke'],c:['g5-2c-kreis-und-kreisteile','5.2c Kreis und Kreisteile'],d:['g5-2d-zentrische-streckung-aehnlichkeit','5.2d Zentrische Streckung und Ähnlichkeit']};
 const STOFF=[['g','winkelpaare'],['a','darstellungen'],['a','typen'],['a','typen'],['a','kongruenz'],['b','theorie'],['b','regelmaessige-vielecke'],['b','sehnen-tangenten'],
   ['c','theorie'],['c','kreissektor-h3'],['d','darstellungen'],['d','strahlensaetze'],['d','strahlensaetze'],['d','aehnlichkeit']];
-const deck=document.getElementById('deck'),thema=document.getElementById('thema'),pos=document.getElementById('pos');
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
 SL.forEach((s,i)=>{
   const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
   sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
   <h1>${s.title}</h1><div class="body">${s.html}</div>
-  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span></span></footer></div></div>`;
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="../grundlagen/${TS[STOFF[i][0]][0]}.html#${STOFF[i][1]}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
   deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
   {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
    let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
    x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
-  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'  '+s.title;thema.append(o);
 });
 let cur=0;
+/* Folienindex: je Thema ein Eintrag */
+const idx=document.getElementById('index'),idxKnopf=document.getElementById('idx');
+{const h=document.createElement('div');h.className='sek';h.textContent=SL[0].sec;idx.append(h);
+ SL.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="nr">'+(i+1)+'</span><span class="t"></span>';
+  mjHTML(b.querySelector('.t'),s.title);b.addEventListener('click',()=>{go(i);b.blur()});idx.append(b)})}
+function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
 function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
-function ui(){const s=SL[cur];pos.textContent=`Schritt ${s.step} von ${s.n}`;thema.value=cur;
-  {const [b,a]=STOFF[cur],l=document.getElementById('stoff');l.href=`../grundlagen/${TS[b][0]}.html#${a}`;l.textContent='Der Stoff dazu: '+TS[b][1]}
+function ui(){const s=SL[cur];pos.textContent=`Schritt ${s.step} von ${s.n}`;
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});
   document.getElementById('prev').disabled=s.step<=0;document.getElementById('next').disabled=s.step>=s.n}
 function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
   s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
@@ -814,7 +832,6 @@ function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.
 function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
 function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1)}
 function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1)}
-thema.addEventListener('change',()=>{go(+thema.value);thema.blur()});
 document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
 document.getElementById('neu').addEventListener('click',()=>{setStep(0);SL[cur].auf(false)});
 document.getElementById('alle').addEventListener('click',()=>{const s=SL[cur];for(let k=s.step+1;k<=s.n;k++)setStep(k)});
