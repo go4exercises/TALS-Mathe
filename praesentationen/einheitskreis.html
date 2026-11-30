@@ -305,9 +305,9 @@ window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
 <div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
 <nav id="bar" aria-label="Schritte">
   <button id="neu" type="button">Von vorn</button>
-  <button id="prev" type="button">‹ Schritt zurück</button>
+  <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
   <span id="pos"></span>
-  <button id="next" type="button">Schritt weiter ›</button>
+  <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
   <button id="alle" type="button">Alle Schritte</button>
   <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
   <button id="full" type="button">Vollbild</button>
@@ -678,7 +678,7 @@ folie('Einheitskreis','Elementare Gleichungen und Umformungen',eng(figtxt('e8',
  `<div class="geg"><label for="bsp"><b>Beispiel</b></label><select id="bsp">${BSP.map((b,i)=>`<option value="${i}">${b.t}</option>`).join('')}</select></div>`+
  `<div class="formel k2" id="b0"></div>`+
  [1,2,3,4].map(i=>`<p class="st" data-step="${i}"><span class="num">${i}</span><span id="b${i}"></span></p>`).join(''),
- `<div class="ctl">«Schritt weiter» zeigt den nächsten Lösungsschritt</div>`)),4,r=>{
+ `<div class="ctl">«Weiter» zeigt den nächsten Lösungsschritt</div>`)),4,r=>{
   const fig=neuFig(r.querySelector('#e8')),S={i:0,k:0},q=id=>r.querySelector(id),sel=q('#bsp');
   const draw=()=>{const B=BSP[S.i],k=S.k;let L=null;
     if(B.fn)L=zeichneUmkehr(fig,B.fn,B.v,k===0?0:k+1>4?4:k+1,B.W||g1);
@@ -718,22 +718,23 @@ function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnop
 idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
 if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
 function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
-function ui(){const s=SL[cur];pos.textContent=`Schritt ${s.step} von ${s.n}`;
+function ui(){const s=SL[cur];pos.textContent=`Thema ${cur+1} / ${SL.length} · Schritt ${s.step} / ${s.n}`;
   [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});
-  document.getElementById('prev').disabled=s.step<=0;document.getElementById('next').disabled=s.step>=s.n}
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=s.n}
 function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
   s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
   if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
 function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
-function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1)}
-function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1)}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
 document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
 document.getElementById('neu').addEventListener('click',()=>{setStep(0);SL[cur].auf(false)});
 document.getElementById('alle').addEventListener('click',()=>{const s=SL[cur];for(let k=s.step+1;k<=s.n;k++)setStep(k)});
 document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
 addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
   if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
-  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}});
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
 document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
 addEventListener('resize',fit);fit();ui();
 /* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
