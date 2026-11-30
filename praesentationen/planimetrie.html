@@ -301,11 +301,9 @@ window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
 <body>
 <div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
 <nav id="bar" aria-label="Schritte">
-  <button id="neu" type="button">Von vorn</button>
   <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
   <span id="pos"></span>
   <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
-  <button id="alle" type="button">Alle Schritte</button>
   <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
   <button id="full" type="button">Vollbild</button>
   <a id="praes" href="../praesentationen.html">Präsentationen</a>
@@ -834,8 +832,6 @@ function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=
 function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
 function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
 document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
-document.getElementById('neu').addEventListener('click',()=>{setStep(0);SL[cur].auf(false)});
-document.getElementById('alle').addEventListener('click',()=>{const s=SL[cur];for(let k=s.step+1;k<=s.n;k++)setStep(k)});
 document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
 addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
   if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}

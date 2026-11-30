@@ -28,8 +28,8 @@ wo das Original eine hatte. Neben «Vollbild» führt die Taste «Präsentatione
   SWS, WSW, SsW, sSW schreibt.
   Angepasst: sSw hiess «zwei Lösungen»; jetzt «nicht eindeutig: zwei, eine oder keine Lösung, hier zwei».
 - `praesentationen/einheitskreis.html` (seit 23.11.2026), **anders gebaut als die beiden anderen**: keine Folienfolge,
-  sondern acht Themen über den Index rechts (seit 30.11.2026 statt der Auswahlliste oben), je mit Schritten («Weiter», seit 30.11.2026 am Ende des Themas ins nächste wie in den Folien-Präsentationen, «Alle Schritte»,
-  «Von vorn») und einem Auftrag mit umschaltbarer Lösung unten in der Figur (`AUF`, `LOE`). Themen: Grad und
+  sondern acht Themen über den Index rechts (seit 30.11.2026 statt der Auswahlliste oben), je mit Schritten («Weiter» und «Zurück», seit 30.11.2026 über das Thema hinaus wie in den
+  Folien-Präsentationen; «Von vorn» und «Alle Schritte» seither entfernt) und einem Auftrag mit umschaltbarer Lösung unten in der Figur (`AUF`, `LOE`). Themen: Grad und
   Bogenmass, Sinus und Cosinus, Tangens, Vorzeichen/Wertebereich/Periode, Symmetrien, vom Wert zum Winkel, spezielle
   Winkel, elementare Gleichungen (sieben Beispiele in `BSP`, Auswahlliste). Keine Titelfolie: Der Rücklink steht rechts in
   der Fusszeile jeder Folie. Verlinkt aus g5.4 (`#definition`) und g5.5 (`#grundgleichung`).
