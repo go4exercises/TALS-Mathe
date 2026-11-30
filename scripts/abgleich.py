@@ -132,8 +132,6 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Mathe', was='Praesentationen ohne Name und Datum auf den Folien (30.11.2026, Wunsch des Auftraggebers): Folienkopf ohne Marke «Mathe begreifbar», nur das Kapitel; Fusszeile der Folie nur mit dem absoluten Link auf die Adresse, rechts die Foliennummer; neben «Vollbild» die Taste «Praesentationen» (<a id="praes" href="../praesentationen.html">, Regel #bar #praes wie die Knoepfe der Leiste). Skill /einbau, Schritt 3, entsprechend angepasst (GLEICH).',
-         wie='In Physik: .claude/skills/einbau/SKILL.md aus Mathe uebernehmen. Ob praesentationen/kinematik.html nachzieht (Name, Datum, Marke weg, Taste «Praesentationen»), entscheidet der Auftraggeber; Vorbild Mathe praesentationen/sinussatz-cosinussatz.html, HOWTO-praesentationen.md in Mathe. Danach diesen Eintrag streichen und diese Datei uebernehmen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

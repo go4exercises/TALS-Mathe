@@ -11,6 +11,9 @@ Auf den Folien steht seit 30.11.2026 (Wunsch des Auftraggebers) weder Name noch 
 «Mathe begreifbar» mehr, nur das Kapitel rechts. Die Fusszeile jeder Folie trägt links nur noch den Link
 https://mathe.begreifbar.ch/ (absolut, damit er auch in einer heruntergeladenen Datei funktioniert), rechts die Foliennummer,
 wo das Original eine hatte. Neben «Vollbild» führt die Taste «Präsentationen» (`#praes`) zur Übersicht.
+Ist der Index ausgeblendet (Taste «Index», unter 900 px von Anfang an), erscheint rechts daneben eine Auswahlliste der Folien
+(`select#folienwahl`, nach Kapiteln, Einträge «n · Titel» in Klartext; aus Physik übernommen, dort `id="wahl"` — in Mathe
+anders, weil `sinussatz-cosinussatz.html` schon ein `#wahl` auf einer Folie hat). Im Skript heisst sie `wahlListe`.
 
 - `praesentationen/planimetrie.html` (seit 30.11.2026, Vorlage `Planimetrie-kompakt.html`), gebaut wie `einheitskreis.html`:
   14 Themen über den Index rechts (seit 30.11.2026 statt der Auswahlliste oben), je mit Schritten und Auftrag mit Lösung. Winkel an Geraden, Winkel im Dreieck, Winkel am

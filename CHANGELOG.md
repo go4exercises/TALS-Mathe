@@ -100,6 +100,7 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
   Folie, Klick springt zur Folie, Taste «Index» blendet ihn aus.
   Seit demselben Tag auch in «Einheitskreis» und «Planimetrie kompakt», dort mit den Themen; er ersetzt die
   Auswahlliste oben, der Rücklink steht rechts in der Fusszeile jeder Folie.
+- **Auswahlliste der Folien** in der Leiste aller vier Präsentationen, nur sichtbar, wenn der Index aus ist (aus Physik).
 - **`werkzeuge/winkeltrainer.html`**: fehlende Winkel in massstäblichen Zufallsfiguren bestimmen und begründen — an
   Geraden, im Dreieck, am Kreis, in regelmässigen Vielecken, Sehnen- und Tangentenviereck. Bausteine auf g5.1, g5.2a, g5.2b.
 - **`werkzeuge/kongruenztrainer.html`**: Kongruenzsatz erkennen, Anzahl der Dreiecke bestimmen, ersten Satz für die
