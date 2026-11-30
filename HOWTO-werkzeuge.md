@@ -206,7 +206,7 @@ verschoben oder umbenannt:
 ## 9 · Extern gebaute Datei übernehmen
 
 Den ganzen Ablauf (einordnen, Entscheide fragen, umbauen, prüfen, einhängen) führt der Skill **`/einbau`**
-(`.claude/skills/einbau/SKILL.md`) Schritt für Schritt durch.
+(`.claude/skills/einbau/SKILL.md`) Schritt für Schritt durch; in Physik und Mathe dieselbe Datei, sie erkennt das Fach selbst.
 
 **Gilt seit 23.11.2026, auch für Simulationen** (`HOWTO-simulationen.md` §9 verweist hierher).
 Eine Seite, die ausserhalb des Repos gebaut wurde (Chat, eigene Vorlage), wird so **wenig wie
