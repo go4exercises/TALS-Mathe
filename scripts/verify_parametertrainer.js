@@ -6,7 +6,9 @@
 //    python3 rechnet auf einem anderen Weg nach (Fraction): Gleichsetzen aus Parabel und Gerade, D(k) als Polynom,
 //    die Grenzwerte als Nullstellen von D(k), und die Anzahl Lösungen über den Scheitel (Vorzeichen von a und f(xS))
 //    statt über D — an drei Stellen jedes offenen Bereichs und an jedem Grenzwert. Die richtige Antwort muss genau die
-//    Werte treffen, für die die gefragte Anzahl gilt; jede falsche Auswahl muss davon abweichen.
+//    Werte treffen, für die die gefragte Anzahl gilt; jede falsche Auswahl muss davon abweichen. Wird D(k) nie null,
+//    zählt python3 die Lösungen über den Scheitel an 38 Stellen: überall 0 (D immer negativ) oder überall 2 (immer
+//    positiv); beide Fälle müssen je mindestens fünfmal vorkommen.
 // 2. In JS: Grenzwerte in gleichwertigen Schreibweisen angenommen (Reihenfolge, ±, «k =», Dezimalbruch), Denkfehler
 //    erkannt und nie gleich der Lösung; alle Formeln setzt mathjax-full; kein Text mit undefined, NaN oder Dezimalkomma.
 // 3. Seite in jsdom: zwei Runden durchspielen (fehlerfrei, dann mit Fehlgriffen und «Nächster Schritt»).
@@ -91,6 +93,7 @@ import json, sys
 from fractions import Fraction as Fr
 d = json.load(sys.stdin)
 F = []
+NIE = {'positiv': 0, 'negativ': 0}
 q = lambda x: Fr(x[0], x[1])
 poly = lambda p: [q(x) for x in p]
 def wert(p, k): return sum(c * k ** i for i, c in enumerate(p))
@@ -128,6 +131,12 @@ for f in d:
     # Anzahl Nullstellen von D: Grad 1 genau eine, Grad 2 über die Scheitelmethode
     soll = 0 if len(D) == 1 else 1 if len(D) == 2 else anzahl(D[2], D[1], D[0])
     if soll != len(G): F.append(['Anzahl Grenzwerte falsch', '%s: %s statt %d' % (f['th'], [str(g) for g in G], soll)])
+    if not G and len(D) > 1:   # D wird nie null: Anzahl über den Scheitel an vielen k, für alle gleich (0 bei D immer negativ, 2 bei immer positiv)
+        an = {str(anzahl(wert(A, k), wert(B, k), wert(C, k))) for k in [Fr(j, 4) for j in range(-120, 121, 7)] + [Fr(0), Fr(1000), Fr(-999, 7)]}
+        if an == {'0'}: NIE['negativ'] += 1
+        elif an == {'2'}: NIE['positiv'] += 1
+        else: F.append(['D nie null, aber Anzahl wechselt', f['th'] + ' ' + str(sorted(an))])
+        if an == {'0'} and f['ziel'] != 0 and any(o['ok'] and any(o['an']) for o in f['opt']): F.append(['D immer negativ, aber Lösung nicht «für kein k»', f['th']])
     # Stellen: je Zelle drei Proben bzw. der Punkt
     proben = []
     for z in f['Z']:
@@ -146,11 +155,14 @@ for f in d:
     if len(richtig) != 1 or richtig[0]['an'] != ist: F.append(['richtige Antwort trifft die Werte nicht', '%s Ziel %d: %s statt %s' % (f['th'], f['ziel'], richtig and richtig[0]['an'], ist)])
     for o in f['opt']:
         if not o['ok'] and o['an'] == ist: F.append(['falsche Auswahl ist in Wahrheit richtig', f['th']])
-json.dump(F, sys.stdout)
+for art, n in NIE.items():
+    if n < 5: F.append(['zu wenige Aufgaben mit D immer ' + art, '%d nachgerechnet' % n])
+json.dump({'F': F, 'NIE': NIE}, sys.stdout)
 `;
 const r = spawnSync('python3', ['-c', py], { input: JSON.stringify(faelle), encoding: 'utf8', maxBuffer: 1 << 28 });
 if (r.status !== 0) { console.log('python3 fehlgeschlagen:\n' + r.stderr); process.exit(1); }
-for (const [art, info] of JSON.parse(r.stdout)) melde(art, info);
+const pyAus = JSON.parse(r.stdout);
+for (const [art, info] of pyAus.F) melde(art, info);
 
 let ui = 'übersprungen (jsdom fehlt)';
 try {
@@ -198,7 +210,7 @@ try {
 } catch (e) { fertigMelden(); }
 
 function fertigMelden() {
-  console.log(`Parametertrainer: ${faelle.length} Aufgaben in python3 nachgerechnet (Themen und Ziele: ${Object.keys(stat).length} Kombinationen) · ${ui}`);
+  console.log(`Parametertrainer: ${faelle.length} Aufgaben in python3 nachgerechnet (Themen und Ziele: ${Object.keys(stat).length} Kombinationen; D nie null: ${pyAus.NIE.positiv}× immer positiv, ${pyAus.NIE.negativ}× immer negativ) · ${ui}`);
   if (!befunde.size) { console.log('alles in Ordnung'); process.exit(0); }
   for (const [art, { n, info }] of befunde) console.log(`[${n}×] ${art}: ${info}`);
   process.exit(1);

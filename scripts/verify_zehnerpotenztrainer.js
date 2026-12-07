@@ -4,7 +4,8 @@
 // 1. Kern (Block zwischen KERN:ANFANG und KERN:ENDE) in node:vm, 4000 Aufgaben mit festem Startwert.
 //    python3 liest jede Aufgabe aus dem angezeigten Text (Zahlen, Vorsilben, Zahlwörter, Einheiten) und rechnet sie mit
 //    Fraction und eigenen Tabellen nach — nicht mit dem Rechenweg des Kerns. Dazu: Mantisse der Lösung zwischen 1 und 10,
-//    jeder Denkfehler-Wert verschieden von der Lösung.
+//    jeder Denkfehler-Wert verschieden von der Lösung. Flächen und Volumen: höchstens drei Stufen der Längenleiter
+//    zwischen den Einheiten, jede Einheit kommt als Ausgangs- und als Zieleinheit vor, beide Richtungen.
 // 2. In JS: Die Lösung wird angenommen (auch mit Nullen am Ende und Leerzeichen), dieselbe Zahl mit nicht normierter
 //    Mantisse gilt als «Form», ein Komma als Formatfehler, jeder Denkfehler-Wert wird mit seinem Code erkannt, ein anderer
 //    Wert ist falsch. Alle Formeln setzt mathjax-full; kein Text mit undefined, NaN oder Dezimalkomma.
@@ -89,6 +90,7 @@ from fractions import Fraction as Fr
 from decimal import Decimal
 d = json.load(sys.stdin)
 F = []
+VON, NACH, RICHTUNG = set(), set(), set()
 def zahl(s): return Fr(Decimal(s.replace('\\,', '').strip()))
 def wn(s):
     m = re.fullmatch(r'\s*([\d.]+) \\cdot 10\^\{(-?\d+)\}\s*', s)
@@ -99,11 +101,11 @@ WORT = {'Tausend': 3, 'Million': 6, 'Millionen': 6, 'Milliarde': 9, 'Milliarden'
 LAENGE = {'mm': Fr(1, 1000), 'cm': Fr(1, 100), 'dm': Fr(1, 10), 'm': Fr(1), 'km': Fr(1000)}
 def einheit(tex):
     tex = tex.strip()
-    if tex == '\\mu\\text{l}': return LAENGE['mm'] ** 3
+    if tex == '\\mu\\text{L}': return LAENGE['mm'] ** 3
     m = re.fullmatch(r'\\text\{(\w+)\}(?:\^(\d))?', tex)
     u, p = m.group(1), int(m.group(2) or 1)
-    if u == 'l': return LAENGE['dm'] ** 3
-    if u == 'ml': return LAENGE['cm'] ** 3
+    if u == 'L': return LAENGE['dm'] ** 3
+    if u == 'mL': return LAENGE['cm'] ** 3
     return LAENGE[u] ** p
 def vorsilbe(tex):   # Faktor gegenüber der Grundeinheit
     tex = tex.strip()
@@ -131,11 +133,17 @@ for c in d:
             i = X.rindex('\\,'); x, u = X[:i], X[i + 2:]
             ziel = re.search(r'in \\\((.*?)\\\)', A).group(1)
             ist = zahl(x) * einheit(u) / einheit(ziel)
+            dim = 2 if '^2' in u else 3
+            k = 0; q = einheit(u) / einheit(ziel)
+            while q >= 10: q /= 10; k += 1
+            while q < 1: q *= 10; k -= 1
+            if q != 1 or abs(k) > 3 * dim: F.append(['Einheiten mehr als drei Stufen auseinander', u + ' → ' + ziel])
+            VON.add(u.strip()); NACH.add(ziel.strip()); RICHTUNG.add(k > 0)
         elif th == 'sach':
             T = re.findall(r'\\\((.*?)\\\)', A)
             if 'Tropfen' in A:
                 t = zahl(T[0].split('\\,\\text')[0]); g, u = T[1].rsplit('\\,', 1)
-                ist = zahl(g) * einheit(u) / (t * einheit('\\text{ml}'))
+                ist = zahl(g) * einheit(u) / (t * einheit('\\text{mL}'))
             elif 'Licht' in A:
                 t, u = T[1].split('\\,'); ist = 3 * Fr(10) ** 8 * zahl(t) * (60 if 'min' in u else 1)
             elif 'Speicher' in A:
@@ -152,6 +160,12 @@ for c in d:
         if not (1 <= m < 10) or m * 10 ** 0 == 0: F.append(['Mantisse nicht normiert', c['m']])
     for f in c['falle']:
         if zahl(f) == soll: F.append(['Denkfehler = Lösung', th])
+if any(c['thema'] == 'einheiten' for c in d):
+    ALLE = ['\\text{%s}^%d' % (u, p) for p in (2, 3) for u in ('mm', 'cm', 'dm', 'm')] + ['\\text{km}^2', '\\text{L}', '\\text{mL}', '\\mu\\text{L}']
+    for u in ALLE:
+        if u not in VON: F.append(['Einheit nie Ausgangseinheit', u])
+        if u not in NACH: F.append(['Einheit nie Zieleinheit', u])
+    if len(RICHTUNG) < 2: F.append(['Einheiten nur in eine Richtung', str(RICHTUNG)])
 json.dump(F, sys.stdout)
 `;
 const r = spawnSync('python3', ['-c', py], { input: JSON.stringify(faelle), encoding: 'utf8', maxBuffer: 1 << 28 });

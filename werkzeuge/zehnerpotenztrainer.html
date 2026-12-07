@@ -166,12 +166,12 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 So funktioniert der Trainer</div>
-  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Die meisten Antworten gibst du in wissenschaftlicher Notation ein: links die Mantisse, hochgestellt der Exponent.</p>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst (am Handy oben unter «Runde und Themen»). Die meisten Antworten gibst du in wissenschaftlicher Notation ein: links die Mantisse, hochgestellt der Exponent.</p>
   <ul>
     <li><strong>Wissenschaftliche Notation:</strong> Dezimalzahlen umschreiben, zurück in Dezimalzahlen und Mantissen ausserhalb von 1 bis 10 normieren.</li>
     <li><strong>Summen und Differenzen:</strong> Zahlen mit verschiedenen Exponenten zuerst auf denselben Exponenten bringen.</li>
     <li><strong>Vorsilben und Zahlwörter:</strong> Piko bis Tera, dazu Million, Milliarde und Billion.</li>
-    <li><strong>Flächen und Volumen:</strong> Bei Flächen ist jede Stufe \(100\), bei Volumen \(1000\); Liter, Milliliter und Mikroliter sind Hohlmasse: \(1\,\text{l} = 1\,\text{dm}^3\).</li>
+    <li><strong>Flächen und Volumen:</strong> Bei Flächen ist jede Stufe \(100\), bei Volumen \(1000\); Liter, Milliliter und Mikroliter sind Hohlmasse: \(1\,\text{L} = 1\,\text{dm}^3\).</li>
     <li><strong>Kurze Sachaufgaben:</strong> Einheiten angleichen, rechnen, normieren.</li>
     <li><strong>Rückmeldung:</strong> Stimmt der Wert, aber die Mantisse liegt nicht zwischen 1 und 10, sagt es das Werkzeug, ohne Fehler zu zählen. Typische Verwechslungen erkennt es, etwa ein vertauschtes Vorzeichen im Exponenten oder den Faktor 10 statt 100 bei Flächen. Nach dem zweiten falschen Versuch zeigt es die Lösung.</li>
     <li><strong>Nächster Schritt:</strong> deckt den Lösungsweg Schritt für Schritt auf. Die Aufgabe zählt dann nicht mehr als «auf Anhieb».</li>
@@ -186,7 +186,7 @@ MathJax = {
       <tr><td style="text-align:left;font-family:var(--sans)">Wissenschaftliche Notation</td><td style="text-align:left;font-family:var(--sans)">\(a \cdot 10^{n}\) mit \(1 \le a \lt 10\): \(0.000\,047 = 4.7 \cdot 10^{-5}\), \(3\,200\,000 = 3.2 \cdot 10^{6}\).</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">Vorsilben</td><td style="text-align:left;font-family:var(--sans)">Piko \(10^{-12}\), Nano \(10^{-9}\), Mikro \(10^{-6}\), Milli \(10^{-3}\), Kilo \(10^{3}\), Mega \(10^{6}\), Giga \(10^{9}\), Tera \(10^{12}\).</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">Zahlwörter</td><td style="text-align:left;font-family:var(--sans)">Million \(10^{6}\), Milliarde \(10^{9}\), Billion \(10^{12}\). Das englische «billion» ist eine Milliarde.</td></tr>
-      <tr><td style="text-align:left;font-family:var(--sans)">Flächen und Volumen</td><td style="text-align:left;font-family:var(--sans)">\(1\,\text{m}^2 = 100\,\text{dm}^2\), \(1\,\text{m}^3 = 1000\,\text{dm}^3\); \(1\,\text{l} = 1\,\text{dm}^3\), \(1\,\text{ml} = 1\,\text{cm}^3\), \(1\,\mu\text{l} = 1\,\text{mm}^3\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Flächen und Volumen</td><td style="text-align:left;font-family:var(--sans)">\(1\,\text{m}^2 = 100\,\text{dm}^2\), \(1\,\text{m}^3 = 1000\,\text{dm}^3\); \(1\,\text{L} = 1\,\text{dm}^3\), \(1\,\text{mL} = 1\,\text{cm}^3\), \(1\,\mu\text{L} = 1\,\text{mm}^3\).</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">Summe</td><td style="text-align:left;font-family:var(--sans)">\(3.2 \cdot 10^{5} + 4.5 \cdot 10^{3} = 3.2 \cdot 10^{5} + 0.045 \cdot 10^{5} = 3.245 \cdot 10^{5}\).</td></tr>
     </tbody>
   </table>
@@ -303,8 +303,8 @@ const vTex = (v, g) => (v === '\\mu' ? '\\mu' : '') + '\\text{' + (v === '\\mu' 
 // Einheiten als Zehnerpotenz der Grundeinheit (m, m², m³); Dimension 1, 2, 3
 const LAENGE = [['mm', -3], ['cm', -2], ['dm', -1], ['m', 0], ['km', 3]];
 const FLAECHE = [['mm^2', -6], ['cm^2', -4], ['dm^2', -2], ['m^2', 0], ['km^2', 6]];
-const VOLUMEN = [['mm^3', -9], ['cm^3', -6], ['dm^3', -3], ['m^3', 0], ['l', -3], ['ml', -6], ['\\mu l', -9]];
-const eTex = u => (u === '\\mu l' ? '\\mu\\text{l}' : '\\text{' + u.replace(/\^\d/, '') + '}' + (/\^/.test(u) ? u.slice(u.indexOf('^')) : ''));
+const VOLUMEN = [['mm^3', -9], ['cm^3', -6], ['dm^3', -3], ['m^3', 0], ['L', -3], ['mL', -6], ['\\mu L', -9]];
+const eTex = u => (u === '\\mu L' ? '\\mu\\text{L}' : '\\text{' + u.replace(/\^\d/, '') + '}' + (/\^/.test(u) ? u.slice(u.indexOf('^')) : ''));
 const mitE = (z, u) => dezTex(z) + '\\,' + eTex(u);
 
 // ── Erzeuger ── Eine Aufgabe: { thema, art: 'wn' | 'dez', auftrag, ausdruck (TeX), loesung, einheit (TeX), weg, falle }
@@ -390,7 +390,8 @@ function aufgZahlwort() {
 }
 function aufgEinheit() {
   const dim = wahl([2, 2, 3, 3, 3]), L = dim === 2 ? FLAECHE : VOLUMEN;
-  let a, b; do { a = wahl(L); b = wahl(L); } while (a[1] === b[1]);
+  // höchstens drei Stufen der Längenleiter zwischen den Einheiten (Hohlmasse über ihre Volumenstufe), also |d| ≤ 3 · dim
+  let a, b; do { a = wahl(L); b = wahl(L); } while (a[1] === b[1] || Math.abs(a[1] - b[1]) > 3 * dim);
   const c = zahlMitStellen(1, 999), x = Z(c, -zuf(0, String(c).length - 1)), d = a[1] - b[1], z = zehn(x, d);
   const fal = [[zehn(x, -d), 'richtung', 'In die falsche Richtung umgerechnet. ' + (d > 0 ? 'Die neue Einheit ist kleiner, also wird die Masszahl grösser.' : 'Die neue Einheit ist grösser, also wird die Masszahl kleiner.')]];
   if (d % dim === 0) {   // nur zwischen Einheiten derselben Leiter: Faktor der Länge statt der Fläche bzw. des Volumens
@@ -398,9 +399,9 @@ function aufgEinheit() {
     if (dim === 3) fal.push([zehn(x, d * 2 / 3), 'volumen', 'Mit dem Faktor für Flächen gerechnet. Bei Volumen ist jede Stufe ' + T('1000') + ': drei Richtungen.']);
     if (dim === 2) fal.push([zehn(x, d * 3 / 2), 'flaeche', 'Mit dem Faktor für Volumen gerechnet. Bei Flächen ist jede Stufe ' + T('100') + ': zwei Richtungen.']);
   }
-  const hohl = ['l', 'ml', '\\mu l'].includes(a[0]) || ['l', 'ml', '\\mu l'].includes(b[0]);
+  const hohl = ['L', 'mL', '\\mu L'].includes(a[0]) || ['L', 'mL', '\\mu L'].includes(b[0]);
   const weg = [];
-  if (hohl) weg.push({ titel: 'Hohlmasse als Raummasse', zeilen: [{ text: T('1\\,\\text{l} = 1\\,\\text{dm}^3') + ', ' + T('1\\,\\text{ml} = 1\\,\\text{cm}^3') + ', ' + T('1\\,\\mu\\text{l} = 1\\,\\text{mm}^3') + '.' }] });
+  if (hohl) weg.push({ titel: 'Hohlmasse als Raummasse', zeilen: [{ text: T('1\\,\\text{L} = 1\\,\\text{dm}^3') + ', ' + T('1\\,\\text{mL} = 1\\,\\text{cm}^3') + ', ' + T('1\\,\\mu\\text{L} = 1\\,\\text{mm}^3') + '.' }] });
   const stufen = Math.abs(d) / dim;
   weg.push({ titel: 'Umrechnungsfaktor', zeilen: [{ text: 'Bei ' + (dim === 2 ? 'Flächen' : 'Volumen') + ' ist jede Stufe der Längenleiter ein Faktor ' + T(dim === 2 ? '10^2 = 100' : '10^3 = 1000') + '. Von ' + T(eTex(a[0])) + ' nach ' + T(eTex(b[0])) + (stufen > 1 ? ' sind es ' + stufen + ' Stufen' : ' ist es eine Stufe') + ' zu einer ' + (d > 0 ? 'kleineren' : 'grösseren') + ' Einheit, die Masszahl wird ' + (d > 0 ? 'grösser' : 'kleiner') + '.' }, '1\\,' + eTex(a[0]) + ' = ' + potTex(d) + '\\,' + eTex(b[0])] },
     { titel: normiert(x) ? 'Umrechnen' : 'Umrechnen und normieren', zeilen: [mitE(x, a[0]) + ' = ' + normTex(x, d, '\\,' + eTex(b[0]))] });
@@ -414,13 +415,13 @@ function quotTex(a, b, u = '') {
 }
 const SACH = [
   () => {   // Tropfen
-    const t = wahl([Z(5, -2), Z(4, -2), Z(25, -3)]), g = Z(zahlMitStellen(11, 99), -1), u = wahl([['m^3', 6], ['l', 3]]);
+    const t = wahl([Z(5, -2), Z(4, -2), Z(25, -3)]), g = Z(zahlMitStellen(11, 99), -1), u = wahl([['m^3', 6], ['L', 3]]);
     const gml = zehn(g, u[1]), z = durch(gml, t);
     if (!z) return null;
-    return { ausdruck: '', auftrag: 'Ein Tropfen hat ein Volumen von ' + T(dezTex(t) + '\\,\\text{ml}') + '. Wie viele Tropfen braucht es für ' + T(mitE(g, u[0])) + '?', loesung: z, einheit: '\\text{Tropfen}',
-      weg: [{ titel: 'Einheiten angleichen', zeilen: [mitE(g, u[0]) + ' = ' + wissTex(gml) + '\\,\\text{ml}'] },
-        { titel: 'Teilen', zeilen: [quotTex(gml, t, '\\,\\text{ml}')] }],
-      falle: [[durch(g, t), 'einheit', 'Die Einheiten sind nicht angeglichen: ' + T(mitE(g, u[0])) + ' zuerst in ' + T('\\text{ml}') + ' umrechnen.']] };
+    return { ausdruck: '', auftrag: 'Ein Tropfen hat ein Volumen von ' + T(dezTex(t) + '\\,\\text{mL}') + '. Wie viele Tropfen braucht es für ' + T(mitE(g, u[0])) + '?', loesung: z, einheit: '\\text{Tropfen}',
+      weg: [{ titel: 'Einheiten angleichen', zeilen: [mitE(g, u[0]) + ' = ' + wissTex(gml) + '\\,\\text{mL}'] },
+        { titel: 'Teilen', zeilen: [quotTex(gml, t, '\\,\\text{mL}')] }],
+      falle: [[durch(g, t), 'einheit', 'Die Einheiten sind nicht angeglichen: ' + T(mitE(g, u[0])) + ' zuerst in ' + T('\\text{mL}') + ' umrechnen.']] };
   },
   () => {   // Licht
     const v = Z(3, 8), t = zahlMitStellen(2, 59), u = wahl([['s', 1], ['min', 60]]), ts = mal(Z(t), Z(u[1])), z = mal(v, ts);

@@ -159,7 +159,7 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 So funktioniert der Trainer</div>
-  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Gefragt ist immer, für welche Werte des Parameters eine quadratische Gleichung keine, genau eine oder zwei Lösungen hat. Geometrisch heisst das: Die Parabel hat mit der \(x\)-Achse oder einer Geraden keinen, einen oder zwei Punkte gemeinsam.</p>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst (am Handy oben unter «Runde und Themen»). Gefragt ist immer, für welche Werte des Parameters eine quadratische Gleichung keine, genau eine oder zwei Lösungen hat. Geometrisch heisst das: Die Parabel hat mit der \(x\)-Achse oder einer Geraden keinen, einen oder zwei Punkte gemeinsam.</p>
   <ul>
     <li><strong>Gleichsetzen</strong> (nur bei Parabel und Gerade): Parabel minus Gerade gleich null.</li>
     <li><strong>Sonderfall</strong> (nur wenn der Parameter vor \(x^2\) steht): Für den Wert, bei dem \(x^2\) wegfällt, ist die Gleichung linear. Diesen Fall untersuchst du zuerst.</li>
@@ -309,13 +309,14 @@ function mengeTex(Z, an, P) {
 // ── Darstellung der Gleichung ──
 // Koeffizient linear in k als Text; Term «Koeffizient · x^n» mit Vorzeichen
 function linTex(c, P) {   // c = [c0, c1]
+  if (c.length === 3) return polyTex(c, P);   // quadratisch in k (nur c im Fall «D immer negativ»)
   const c0 = c[0], c1 = c[1] || Q(0), kT = f => (qGleich(f, Q(1)) ? P : qGleich(f, Q(-1)) ? '-' + P : qTex(f) + P);
   if (qNull(c1)) return qTex(c0);
   if (qNull(c0)) return kT(c1);
   if (c1.n < 0 && c0.n > 0) return qTex(c0) + ' - ' + kT(qNeg(c1));   // positives Glied zuerst: «2 − k» statt «−k + 2»
   return kT(c1) + (c0.n < 0 ? ' - ' + qTex(qNeg(c0)) : ' + ' + qTex(c0));
 }
-function glied(c, xs, P, erstes) {   // c Polynom vom Grad ≤ 1, xs = 'x^2' | 'x' | ''
+function glied(c, xs, P, erstes) {   // c Polynom vom Grad ≤ 1 (beim Absolutglied auch 2), xs = 'x^2' | 'x' | ''
   if (c.length === 1 && qNull(c[0])) return '';
   let s, neg = false;
   if (c.length === 1 || qNull(c[0])) {   // Monom: Vorzeichen nach vorn
@@ -350,7 +351,8 @@ function aufgAnzahl() {
   const P = wahl(PNAMEN), art = wahl(['c', 'c', 'b', 'b']);
   let g;
   if (art === 'c') { const a = wahl([1, 1, -1, 2]), b = nz(-8, 8), s = wahl([1, 1, 2, -1]), e = zuf(-4, 4); g = { A: lin(a), B: lin(b), C: lin(e, s) }; }
-  else { const s = wahl([1, 1, 2]); if (Math.random() < 0.8) { const t = zuf(1, 5); g = { A: lin(1), B: lin(0, s), C: lin(t * t) }; } else g = { A: lin(1), B: lin(0, s), C: lin(-(zuf(1, 4) ** 2)) }; }   // D nie null; c = −t², damit der Denkfehler «+4ac» ganzzahlige Grenzen hat
+  else { const s = wahl([1, 1, 2]), r = Math.random(); if (r < 0.8) { const t = zuf(1, 5); g = { A: lin(1), B: lin(0, s), C: lin(t * t) }; } else if (r < 0.9) g = { A: lin(1), B: lin(0, s), C: lin(-(zuf(1, 4) ** 2)) };   // D nie null, immer positiv; c = −t², damit der Denkfehler «+4ac» ganzzahlige Grenzen hat
+    else { const [sb, c2] = wahl([[2, 2], [-2, 2], [2, 5], [4, 5]]), t = zuf(1, 5); g = { A: lin(1), B: lin(0, sb), C: [Q(t * t), Q(0), Q(c2)] }; } }   // D nie null, immer negativ: c = c2·k² + t², D = (b1² − 4·c2)·k² − 4·t² mit b1² < 4·c2; 4·c2 − b² ist eine Quadratzahl, damit der Denkfehler «Klammer um c vergessen» rationale Grenzen hat
   return { thema: 'anzahl', P, g, schritte: ['D', 'grenze', 'bed'] };
 }
 function aufgSonderfall() {
@@ -409,11 +411,15 @@ function aufgabeTex(a) {
     return 'y = ' + gleichungTex(par, a.P).replace(' = 0', '') + ' \\quad \\text{und} \\quad y = ' + gleichungTex(ger, a.P).replace(' = 0', ''); }
   return gleichungTex(a.g, a.P);
 }
+// Denkfehler bei c = c2·k² + t² (D immer negativ): Klammer um c vergessen, b² − 4·a·c2·k² + t²
+const ohneKlammer = g => pAdd(pAdd(pMul(g.B, g.B), pSkal(pMul(g.A, [Q(0), Q(0), g.C[2]]), -4)), [g.C[0]]);
+const klammerGrund = (g, P) => 'Die Klammer um \\(c\\) fehlt: \\(-4 \\cdot ' + faktor(g.A, P) + ' \\cdot (' + polyTex(g.C, P) + ') = ' + polyTex(pSkal(pMul(g.A, g.C), -4), P) + '\\). Beide Glieder von \\(c\\) werden mit \\(-4 \\cdot a\\) multipliziert.';
 // Schritt «Diskriminante»: richtige und typische falsche Formen von D(k)
 function optD(a) {
   const g = a.g, P = a.P, o = [{ tex: 'D(' + P + ') = ' + polyTex(a.D, P), ok: true }];
   const plus = pAdd(pMul(g.B, g.B), pSkal(pMul(g.A, g.C), 4));
   o.push({ tex: 'D(' + P + ') = ' + polyTex(plus, P), code: 'diskriminante', grund: 'Das Vorzeichen von \\(4 \\cdot a \\cdot c\\) stimmt nicht: \\(D = b^2 - 4 \\cdot a \\cdot c\\), und das Produkt \\(a \\cdot c\\) bringt sein eigenes Vorzeichen mit.' });
+  if (g.C.length === 3) o.push({ tex: 'D(' + P + ') = ' + polyTex(ohneKlammer(g), P), code: 'diskriminante', grund: klammerGrund(g, P) });
   if (!hatK(g.B) && g.B[0].n < 0) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pSkal(pMul(g.B, g.B), -1), pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: '\\(b^2\\) ist nie negativ: \\((' + qTex(g.B[0]) + ')^2 = ' + qTex(qMul(g.B[0], g.B[0])) + '\\). Die Klammer gehört zum Quadrat.' });
   if (!hatK(g.B) && !qGleich(g.B[0], qMul(g.B[0], g.B[0]))) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(g.B, pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: 'Hier steht \\(b = ' + qTex(g.B[0]) + '\\) statt \\(b^2 = ' + qTex(qMul(g.B[0], g.B[0])) + '\\).' });
   if (hatK(g.B)) { const nurP = qNull(g.B[0]) && qGleich(g.B[1], Q(1)), basis = nurP ? P : '(' + linTex(g.B, P) + ')';
@@ -468,7 +474,11 @@ function optBed(a) {
   add(a.anz.map((x, i) => x === a.ziel || (a.ziel !== 1 && Z[i].art === 'P' && a.grenzen.some(g => qGleich(g, Z[i].k)))), 'bedingung', 'Die Grenze gehört nicht dazu: Dort ist \\(D = 0\\), und das heisst genau eine Lösung.');
   if (a.ziel !== 1) add(a.anz.map(x => x === 1), 'bedingung', 'Das sind die Werte mit \\(D = 0\\), also genau eine Lösung. Gefragt ist: ' + BED[a.ziel] + '.');
   else add(a.anz.map(x => x === 2), 'bedingung', 'Das sind die Werte mit \\(D \\gt 0\\), also zwei Lösungen. Gefragt ist: ' + BED[1] + '.');
-  if (Z.length === 1) {   // D wird nie null: Bereiche, die mit falschem Vorzeichen von 4ac entstehen, als eigene Zellen
+  if (Z.length === 1 && a.g.C.length === 3) {   // D immer negativ: Bereiche, die mit vergessener Klammer um c entstehen, als eigene Zellen
+    const f0 = ohneKlammer(a.g), Z2 = zellen(nullstellen(f0)), gr = klammerGrund(a.g, P) + ' Richtig ist \\(D(' + P + ') = ' + polyTex(a.D, P) + ' \\le ' + qTex(a.D[0]) + ' \\lt 0\\), also wird \\(D(' + P + ')\\) nie null.';
+    for (const f of [d => d.n > 0, d => d.n < 0, d => d.n === 0]) aus.push({ Z: Z2, an: Z2.map(c => f(pWert(f0, probe(c)))), code: 'diskriminante', grund: gr });
+    if (a.ziel === 1) add(Z.map(() => true), 'bedingung', '\\(D(' + P + ') = ' + polyTex(a.D, P) + '\\) ist für jedes \\(' + P + '\\) negativ, also nie null: Es gibt kein \\(' + P + '\\) mit genau einer Lösung.');
+  } else if (Z.length === 1) {   // D wird nie null: Bereiche, die mit falschem Vorzeichen von 4ac entstehen, als eigene Zellen
     const plus = pAdd(pMul(a.g.B, a.g.B), pSkal(pMul(a.g.A, a.g.C), 4)), Z2 = zellen(nullstellen(plus)), gr = 'Das Vorzeichen von \\(4 \\cdot a \\cdot c\\) stimmt nicht: Hier ist \\(a \\cdot c \\lt 0\\), also wird \\(D(' + P + ')\\) nie null.';
     for (const f of [d => d.n > 0, d => d.n < 0, d => d.n === 0]) aus.push({ Z: Z2, an: Z2.map(c => f(pWert(plus, probe(c)))), code: 'diskriminante', grund: gr });
   }
@@ -516,6 +526,7 @@ function grenzWeg(a) {
   const lf = r => (qNull(r) ? P : '(' + P + (r.n > 0 ? ' - ' + qTex(r) : ' + ' + qTex(qNeg(r))) + ')');   // Linearfaktor (k − r)
   if (!G.length) {
     if (D.length === 3 && qNull(D[1]) && D[2].n > 0 && D[0].n > 0) return [polyTex(D, P) + ' = 0', '\\text{Wegen } ' + P + '^2 \\ge 0 \\text{ ist } ' + polyTex(D, P) + ' \\ge ' + qTex(D[0]) + ' \\gt 0', '\\text{also ist } D(' + P + ') \\text{ nie null (immer positiv)}'];
+    if (D.length === 3 && qNull(D[1]) && D[2].n < 0 && D[0].n < 0) return [polyTex(D, P) + ' = 0', '\\text{Wegen } ' + P + '^2 \\ge 0 \\text{ ist } ' + polyTex(D, P) + ' \\le ' + qTex(D[0]) + ' \\lt 0', '\\text{also ist } D(' + P + ') \\text{ nie null (immer negativ)}'];
     return [polyTex(D, P) + ' = 0', '\\text{hat keine Lösung: } D(' + P + ') \\text{ ist nie null}'];
   }
   const z = [polyTex(D, P) + ' = 0'];

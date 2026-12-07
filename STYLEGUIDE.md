@@ -71,6 +71,7 @@ f : \mathbb{R} \longrightarrow \mathbb{R}, \quad x \longmapsto m \cdot x + b
 | Vektoren | mit Pfeil | $\vec{a}$ |
 | Mengen | Doppelstrich | $\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$ |
 | Zahlen | aufrecht (kein Kursiv) | 2, 5, 0.5 |
+| Einheiten | aufrecht, mit kleinem Abstand nach der Zahl; Liter gross (seit 07.12.2026), weil das kleine l neben Ziffern wie eine 1 aussieht | `5\,\text{cm}`, `140\,\text{L}`, `\text{mL}`, `\mu\text{L}`, `\text{hL}` |
 
 ### 2.4 Punkt-Komma-Notation
 

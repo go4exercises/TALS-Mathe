@@ -158,6 +158,11 @@ for (const mass of ['grad', 'rad', 'mix']) for (let i = 0; i < NN; i++) {
           if (K.pruefe(a, e).status !== 'ok') melde('Gleichung: Lösung nicht angenommen', wo + ' «' + e + '» → ' + JSON.stringify(K.pruefe(a, e)));
         if (m === 'grad') { const e = ein.map(x => x + '°').join('; '); if (K.pruefe(a, e).status !== 'ok') melde('Gleichung: mit ° nicht angenommen', wo + ' ' + e); }
         if (K.pruefe(a, 'keine').code !== 'nichtKeine') melde('Gleichung: «keine» bei lösbarer Gleichung nicht erkannt', wo);
+        if (L.length === 1 && a.f !== 'tan') {   // Berührpunkt: zwei Werte, einer richtig → «nur eine Lösung pro Umlauf»
+          const e2 = ein[0] + '; ' + gr1((L[0] + 180) % 360, m), rr = K.pruefe(a, e2);
+          if (rr.code !== 'randEine' || !rr.zusatz) melde('Gleichung ±1: zwei Werte nicht erkannt', wo + ' «' + e2 + '» → ' + JSON.stringify(rr));
+          else latexOk(rr.zusatz, wo + ' Zusatz');
+        }
         if (L.length === 2) {
           const r1 = K.pruefe(a, ein[0]);
           if (r1.code !== (a.f === 'tan' ? 'umkehrEineTan' : 'umkehrEine')) melde('Gleichung: nur eine Lösung nicht erkannt', wo + ' → ' + JSON.stringify(r1));
@@ -255,6 +260,22 @@ const istCode = (r, code) => r && r.code === code;
   fall('Gleichung: 0° und 360° doppelt nicht als «fast»', K.pruefe(gla('cos', 1, '1', null, 'grad', [0]), '0; 360').status === 'fast', '0; 360');
   fall('Gleichung: Vorzeichen beim Teilen durch k < 0', istCode(K.pruefe(gla('sin', -0.5, '-1/2', { k: -2, b: 1, d: 2 }, 'grad', [210, 330]), '30; 150'), 'umformenVz'), '-2sin+1=2');
   fall('Gleichung: Vorschau Bogenmass', K.vorschau({ art: 'liste', mass: 'rad' }, 'pi/7') === '\\(\\{\\frac{\\pi}{7}\\}\\)', K.vorschau({ art: 'liste', mass: 'rad' }, 'pi/7'));
+  // Wert ±1 (Berührpunkt): zwei Werte angegeben → eigene Rückmeldung mit der richtigen Lösung; richtige Antwort weiter ok
+  for (const [f, c, mass, L, falsch, richtig, nenn, form] of [
+    ['sin', 1, 'grad', [90], '90; 270', '90', '90°', null],
+    ['sin', -1, 'grad', [270], '90; 270', '270°', '270°', null],
+    ['cos', 1, 'grad', [0], '0; 180', '0', '0', null],
+    ['cos', -1, 'rad', [180], 'pi; 0', 'pi', '\\pi', null],
+    ['sin', 1, 'rad', [90], 'pi/2; 3pi/2', 'pi/2', '\\frac{\\pi}{2}', null],
+    ['sin', -1, 'grad', [270], '270; 90', '270', '270°', { k: 2, b: 1, d: -1 }],
+    ['cos', 1, 'rad', [0], '0; pi', '0', '\\varphi = 0', { k: -2, b: 3, d: 1 }],
+  ]) {
+    const a = gla(f, c, String(c), form, mass, L), r = K.pruefe(a, falsch);
+    fall('Gleichung ±1: zwei Werte nicht als «nur eine Lösung pro Umlauf» erkannt', istCode(r, 'randEine') && K.FEHLER.randEine && r.zusatz && r.zusatz.includes(nenn), f + ' = ' + c + ' «' + falsch + '» → ' + JSON.stringify(r));
+    fall('Gleichung ±1: richtige Antwort nicht angenommen', K.pruefe(a, richtig).status === 'ok', f + ' = ' + c + ' «' + richtig + '» → ' + JSON.stringify(K.pruefe(a, richtig)));
+    if (r.zusatz) latexOk(r.zusatz, 'Zusatz ±1');
+  }
+  fall('Gleichung ±1: Tangens fälschlich als Berührpunkt', !istCode(K.pruefe(gla('tan', 1, '1', null, 'grad', [45, 225]), '45; 135'), 'randEine'), 'tan');
   fall('EK-C4: Vorzeichen beim Rückweg (sin)', istCode(K.pruefe(um('sin', '1/2'), [210, 330]), 'umkehrVz'), JSON.stringify(K.pruefe(um('sin', '1/2'), [210, 330])));
 }
 

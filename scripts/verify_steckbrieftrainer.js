@@ -3,7 +3,8 @@
 //   node scripts/verify_steckbrieftrainer.js      # Pre-Flight
 // 1. Kern (Block zwischen KERN:ANFANG und KERN:ENDE) in node:vm, je Aufgabenart 600 Aufgaben mit festem Startwert.
 //    python3 prüft mit Fraction auf einem anderen Weg: Die Lösung wird als Funktion aufgebaut und jede Angabe eingesetzt
-//    (Punkte, Nullstellen, Scheitel über -b/(2a), Steigung der gegebenen Geraden aus zwei Funktionswerten); Schnittpunkte
+//    (Punkte, Nullstellen, Scheitel über -b/(2a), Steigung der gegebenen Geraden aus zwei Funktionswerten; bei «senkrecht»
+//    zusätzlich der angezeigte Zwischenschritt: Kehrwert, Vorzeichenwechsel und Kontrolle m · m_h = -1); Schnittpunkte
 //    löst python3 selbst mit der Lösungsformel, den grössten Abstand über den Scheitel der Differenz und durch Abtasten.
 // 2. In JS: Lösung wird angenommen (Bruch, Dezimalzahl, Komma, vertauschte Schnittpunkte), jeder Denkfehler erkannt und
 //    keiner gleich der Lösung, ein anderer Wert ist «falsch», leere Felder sind «leer». mathjax-full setzt jede Formel.
@@ -99,6 +100,21 @@ for c in d:
             hm, hb = H['h'][2] - H['h'][1], H['h'][1]
             if art == 'parallel' and (m != hm or b == hb): fehl('nicht parallel', str(c['loes']))
             if art == 'senkrecht' and m * hm != -1: fehl('nicht senkrecht', str(c['loes']))
+            if art == 'senkrecht':
+                # angezeigter Zwischenschritt: m_h, Kehrwert, Ergebnis und Kontrolle gegen m * m_h = -1
+                import re
+                Z = r'(-?(?:\\frac\{\d+\}\{\d+\}|\d+))'
+                zahl = lambda t: (lambda g: -g if t.startswith('-') else g)(Fr(*map(int, re.findall(r'\d+', t))) if 'frac' in t else Fr(int(t.lstrip('-'))))
+                mz = re.search(r'm_h = ' + Z + r' \\quad\\Rightarrow\\quad \\text\{Kehrwert: \} \{' + Z + r'\} \\text\{Vorzeichen wechseln:\} \\quad m = ' + Z
+                               + r' \\text\{Kontrolle: \} m \\cdot m_h = (?:\\left\()?' + Z + r'(?:\\right\))? \\cdot (?:\\left\()?' + Z + r'(?:\\right\))? = -1', c['weg'])
+                if not mz: fehl('Zwischenschritt senkrecht fehlt', c['weg'][:160])
+                else:
+                    zmh, zkw, zm, zk1, zk2 = map(zahl, mz.groups())
+                    if zmh != hm: fehl('m_h im Weg falsch', str(zmh))
+                    if zkw * zmh != 1: fehl('Kehrwert im Weg falsch', '%s zu %s' % (zkw, zmh))
+                    if zm != -zkw or zm != m: fehl('Vorzeichenwechsel im Weg falsch', '%s zu %s' % (zm, zkw))
+                    if zm * zmh != -1: fehl('angezeigtes m mal m_h nicht -1', '%s * %s' % (zm, zmh))
+                    if (zk1, zk2) != (zm, zmh) or zk1 * zk2 != -1: fehl('Kontrolle im Weg falsch', '%s * %s' % (zk1, zk2))
         if art == 'punkt':
             import re
             mt = re.search(r'm = (-?)(?:\\frac\{(\d+)\}\{(\d+)\}|(\d+))', c['auftrag'])

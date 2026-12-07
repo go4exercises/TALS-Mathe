@@ -156,7 +156,7 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 So funktioniert der Trainer</div>
-  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Die gegebenen Punkte und Graphen stehen blau im Koordinatensystem.</p>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst (am Handy oben unter «Runde und Themen»). Die gegebenen Punkte und Graphen stehen blau im Koordinatensystem.</p>
   <ul>
     <li><strong>Geraden:</strong> aus zwei Punkten, aus Punkt und Steigung, parallel oder senkrecht zu einer gegebenen Geraden. Antwort in der Form \(f(x) = m \cdot x + b\).</li>
     <li><strong>Parabeln:</strong> aus Scheitel und Punkt (Scheitelform \(a \cdot (x - u)^2 + v\)), aus Nullstellen und Punkt (allgemeine Form \(a \cdot x^2 + b \cdot x + c\)), aus zwei Punkten bei bekanntem \(a\) oder bekannter Symmetrieachse.</li>
@@ -304,7 +304,11 @@ function aufgabeGerade(art) {
     falle.push([[m, h[1]], 'Das ist ' + T('h') + ' selbst. Die gesuchte Gerade hat dieselbe Steigung, muss aber durch ' + T('P') + ' gehen.']);
   } else {
     const m0 = h[0];
-    schritte.push({ titel: 'Senkrechte: Steigungen multipliziert ergeben −1', zeilen: ['m \\cdot m_h = -1 \\quad\\Rightarrow\\quad m = -\\dfrac{1}{m_h} = -\\dfrac{1}{' + qTex(m0) + '} = ' + qTex(m)] });
+    const kw = qd(qi(1), m0), klG = q => (q.n < 0 ? '\\left(' + qTex(q) + '\\right)' : qTex(q));
+    schritte.push({ titel: 'Senkrechte: Kehrwert, dann Vorzeichen wechseln', zeilen: [
+      'm_h = ' + qTex(m0) + ' \\quad\\Rightarrow\\quad \\text{Kehrwert: } {' + qTex(kw) + '}',
+      '\\text{Vorzeichen wechseln:} \\quad m = ' + qTex(m),
+      '\\text{Kontrolle: } m \\cdot m_h = ' + klG(m) + ' \\cdot ' + klG(m0) + ' = -1'] });
     falle.push([[qd(qi(1), m0), bAus(qd(qi(1), m0))], 'Kehrwert genommen, aber das Vorzeichen nicht gewechselt: ' + T('m = -\\dfrac{1}{m_h}') + '.']);
     falle.push([[qneg(m0), bAus(qneg(m0))], 'Nur das Vorzeichen gewechselt. Senkrecht heisst: Kehrwert und Vorzeichenwechsel, ' + T('m = -\\dfrac{1}{m_h}') + '.']);
     falle.push([[m0, bAus(m0)], 'Steigung von ' + T('h') + ' übernommen: Das wäre eine Parallele.']);

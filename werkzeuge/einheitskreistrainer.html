@@ -212,7 +212,7 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 So funktioniert der Trainer</div>
-  <p>Eine Runde hat zehn Zufallsaufgaben aus den Teilen, die du rechts wählst. Dort stellst du auch ein, ob die Winkel in Grad, im Bogenmass oder gemischt erscheinen. Geübt werden die exakten Werte von Sinus, Cosinus und Tangens ohne Taschenrechner, mit Quadrant, Referenzwinkel und Vorzeichen statt Auswendiglernen, dazu Gleichungen mit Taschenrechnerwerten, Symmetrien und das Vereinfachen von Termen.</p>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Teilen, die du rechts wählst (am Handy oben unter «Runde und Auswahl»). Dort stellst du auch ein, ob die Winkel in Grad, im Bogenmass oder gemischt erscheinen. Geübt werden die exakten Werte von Sinus, Cosinus und Tangens ohne Taschenrechner, mit Quadrant, Referenzwinkel und Vorzeichen statt Auswendiglernen, dazu Gleichungen mit Taschenrechnerwerten, Symmetrien und das Vereinfachen von Termen.</p>
   <ul>
     <li><strong>Grad und Bogenmass:</strong> Bogenmass als Vielfaches von \(\pi\), eingegeben als <code>5pi/6</code>, <code>-pi/4</code> oder <code>2pi</code>; Grad als <code>150</code> oder <code>150°</code>.</li>
     <li><strong>Exakte Werte:</strong> Wähle den Wert aus der Palette. Liegt der Fehler nur im Vorzeichen, bei vertauschten Werten von 30° und 60° oder beim Kehrwert des Tangens, sagt dir das Werkzeug genau das.</li>
@@ -469,6 +469,7 @@ const FEHLER = {
   umkehrVz: ['Vorzeichen beim Rückweg', 'Die Referenzwinkel stimmen, aber nicht die Quadranten: Das Vorzeichen des Werts entscheidet, in welchen Quadranten die Lösungen liegen.', S54Q],
   cos180: ['Zweite Lösung beim Cosinus', 'Beim Cosinus liegt die zweite Lösung bei \\(360° - \\varphi_1\\) (Spiegelung an der x-Achse), nicht bei \\(180° - \\varphi_1\\). Im Bogenmass: \\(2\\pi - \\varphi_1\\).', S55S],
   sin360: ['Zweite Lösung beim Sinus', 'Beim Sinus liegt die zweite Lösung bei \\(180° - \\varphi_1\\) (Spiegelung an der y-Achse), nicht bei \\(360° - \\varphi_1\\). Im Bogenmass: \\(\\pi - \\varphi_1\\).', S55S],
+  randEine: ['Nur eine Lösung pro Umlauf', 'Der Wert \\(1\\) bzw. \\(-1\\) trifft den Einheitskreis nur in einem Punkt: Die Waagrechte \\(y = \\pm 1\\) (Sinus) bzw. die Senkrechte \\(x = \\pm 1\\) (Cosinus) berührt den Kreis nur. Darum gibt es pro Umlauf nur eine Lösung.', S55G],
   nichtKeine: ['Lösungen übersehen', 'Die Gleichung hat Lösungen: Sinus und Cosinus brauchen einen Wert zwischen \\(-1\\) und \\(1\\), beim Tangens gibt es immer Lösungen.', S55G],
   keineLoesung: ['Keine Lösung übersehen', 'Sinus und Cosinus liegen immer zwischen \\(-1\\) und \\(1\\). Liegt der Wert ausserhalb, gibt es keine Lösung: \\(\\mathbb{L} = \\{\\,\\}\\). Eingabe: <code>keine</code>.', S55G],
   gradStattRadGl: ['Grad statt Bogenmass', 'Gefragt sind die Lösungen im Bogenmass, in \\([0;\\,2\\pi[\\). Den Taschenrechner auf RAD stellen oder umrechnen: Winkel mal \\(\\frac{\\pi}{180°}\\).', S51],
@@ -700,6 +701,12 @@ function pruefeListe(a, e) {
   if (g.length > L.length && g.every(x => L.some(s => passt(a, x, s))) && L.every(s => g.some(x => passt(a, x, s))))
     return { status: 'fast', text: 'Die Winkel stimmen, aber einige bezeichnen denselben Punkt auf dem Kreis (sie unterscheiden sich um ' + (a.mass === 'rad' ? '\\(2\\pi\\)' : '\\(360°\\)') + '). Gib im Bereich \\(' + IV(a.mass) + '\\) jede Lösung nur einmal an.' };
   if (g.length === 1 && L.some(s => passt(a, g[0], s))) return { status: 'falsch', code: a.f === 'tan' ? 'umkehrEineTan' : 'umkehrEine' };
+  // Wert ±1 (auch nach dem Auflösen von k·f(φ) + b = d): Berührpunkt, nur eine Lösung — zwei Werte angegeben, einer davon richtig
+  if (L.length === 1 && a.f !== 'tan' && g.length === 2 && g.some(x => passt(a, x, L[0]))) {
+    const plus = a.c > 0, wo = a.f === 'sin' ? (plus ? 'die Waagrechte \\(y = 1\\) den Kreis nur oben' : 'die Waagrechte \\(y = -1\\) den Kreis nur unten')
+      : (plus ? 'die Senkrechte \\(x = 1\\) den Kreis nur rechts' : 'die Senkrechte \\(x = -1\\) den Kreis nur links');
+    return { status: 'falsch', code: 'randEine', zusatz: 'Hier berührt ' + wo + ': \\(\\' + a.f + '\\varphi = ' + (plus ? '1' : '-1') + '\\) gilt einzig für \\(\\varphi = ' + wTex(L[0], a.mass) + '\\).' };
+  }
   for (const [code, menge] of gleichungFallen(a)) if (deckt(a, g, menge)) return { status: 'falsch', code };
   return { status: 'falsch', code: 'sonstGl' };
 }
@@ -1183,6 +1190,7 @@ function antwort(e) {
     const q = quadrant(mod360(A.grad));
     html += '<p>\\(' + winkelTex(A.grad, A.mass) + '\\) liegt im Quadranten ' + R[q] + ': ' + ['', 'alle positiv', 'nur der Sinus positiv', 'nur der Tangens positiv', 'nur der Cosinus positiv'][q] + '.</p>';
   }
+  if (r.zusatz) html += '<p>' + r.zusatz + '</p>';
   if (A.art === 'palette') { const b = $('ek-antwort-palette').querySelector('[data-w="' + e + '"]'); if (b) b.classList.add('ek-falsch'); }
   if (A.art === 'wf' || A.art === 'wahl') { const b = $('ek-antwort-wahl').querySelector('[data-v="' + e + '"]'); if (b) { b.classList.add('tr-falsch'); b.disabled = true; } }
   if (A.art === 'wf') { html += '<p>Die Aussage ist ' + (A.wahr ? 'wahr' : 'falsch') + '.</p>'; meldung('falsch', html); return abschliessen(false); }
