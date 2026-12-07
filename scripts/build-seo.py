@@ -171,9 +171,9 @@ SEITEN = {
  'werkzeuge/einheitskreistrainer.html': dict(
    ort='Werkzeuge · Einheitskreistrainer',
    typ='article', lrt=['Werkzeug', 'Übung'],
-   titel='Einheitskreistrainer — exakte Werte, Bogenmass und Umkehrung',
-   beschreibung='Einheitskreis ohne Taschenrechner: Grad und Bogenmass, exakte Werte von sin, cos und tan, vom Wert zum Winkel — mit Quadrant, Referenzwinkel und Skizze.',
-   themen=['Mathematik', 'Einheitskreis', 'Bogenmass', 'Sinus', 'Cosinus', 'Tangens', 'Übung']),
+   titel='Einheitskreistrainer — exakte Werte, Bogenmass, Gleichungen und Symmetrien',
+   beschreibung='Einheitskreis üben: Grad und Bogenmass, exakte Werte von sin, cos und tan, Gleichungen mit allen Lösungen, Symmetrien und Terme vereinfachen, mit Rückmeldung.',
+   themen=['Mathematik', 'Einheitskreis', 'Bogenmass', 'Sinus', 'Cosinus', 'Tangens', 'Trigonometrische Gleichungen', 'Übung']),
  'werkzeuge/termtrainer.html': dict(
    ort='Werkzeuge · Termtrainer',
    typ='article', lrt=['Werkzeug', 'Übung'],
@@ -204,6 +204,30 @@ SEITEN = {
    titel='Kongruenztrainer — Kongruenzsätze erkennen und den passenden Satz wählen',
    beschreibung='Drei Stücke eines Dreiecks: Kongruenzsatz erkennen, entscheiden, ob kein, ein, zwei oder unendlich viele Dreiecke passen, und den Satz für die Rechnung wählen.',
    themen=['Mathematik', 'Kongruenzsätze', 'Dreieck', 'Sinussatz', 'Cosinussatz', 'Übung']),
+ 'werkzeuge/zehnerpotenztrainer.html': dict(
+   ort='Werkzeuge · Zehnerpotenztrainer',
+   typ='article', lrt=['Werkzeug', 'Übung'],
+   titel='Zehnerpotenztrainer — wissenschaftliche Notation, Vorsilben und Einheiten üben',
+   beschreibung='Zahlen in wissenschaftlicher Notation schreiben, Summen mit verschiedenen Exponenten, Vorsilben, Zahlwörter und Flächen- und Volumeneinheiten umrechnen.',
+   themen=['Mathematik', 'Zehnerpotenzen', 'Wissenschaftliche Notation', 'Vorsilben', 'Einheiten', 'Übung']),
+ 'werkzeuge/parametertrainer.html': dict(
+   ort='Werkzeuge · Parametertrainer',
+   typ='article', lrt=['Werkzeug', 'Übung'],
+   titel='Parametertrainer — für welche Werte keine, eine oder zwei Lösungen?',
+   beschreibung='Quadratische Gleichungen mit Parameter: für welche Werte keine, eine oder zwei Lösungen? Diskriminante aufstellen, Grenzfall lösen, Bereich wählen, Sonderfall a = 0.',
+   themen=['Mathematik', 'Quadratische Gleichungen', 'Diskriminante', 'Parameter', 'Parabel', 'Übung']),
+ 'werkzeuge/steckbrieftrainer.html': dict(
+   ort='Werkzeuge · Steckbrieftrainer',
+   typ='article', lrt=['Werkzeug', 'Übung'],
+   titel='Steckbrieftrainer — Funktionsgleichungen von Geraden und Parabeln aufstellen',
+   beschreibung='Funktionsgleichungen aufstellen: Geraden aus Punkten, Steigung, parallel und senkrecht; Parabeln aus Scheitel, Nullstellen oder Punkten; Schnittpunkte und Abstand.',
+   themen=['Mathematik', 'Lineare Funktionen', 'Quadratische Funktionen', 'Funktionsgleichung', 'Schnittpunkte', 'Übung']),
+ 'werkzeuge/kennzahlentrainer.html': dict(
+   ort='Werkzeuge · Kennzahlentrainer',
+   typ='article', lrt=['Werkzeug', 'Übung'],
+   titel='Kennzahlentrainer — Mittelwert, Median, Quartile und Boxplot üben',
+   beschreibung='Mittelwert, Median, Quartile und Boxplot an Zufallsdaten üben, relative Häufigkeiten und Ausreisser bestimmen oder eigene Daten mit Rechenweg auswerten.',
+   themen=['Mathematik', 'Mittelwert', 'Median', 'Quartile', 'Boxplot', 'Ausreisser', 'Übung']),
  'werkzeuge/parabeltrainer.html': dict(
    ort='Werkzeuge · Geraden- und Parabeltrainer',
    typ='article', lrt=['Werkzeug', 'Übung'],

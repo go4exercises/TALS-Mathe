@@ -3,14 +3,14 @@
 Lädt nur, wenn Claude an Dateien in `werkzeuge/` arbeitet. Die Regeln für alle Simulationen und Werkzeuge stehen
 in der Haupt-`CLAUDE.md` (Projektstruktur), Aufbau und Eintragen in `HOWTO-werkzeuge.md`. Hier: die einzelnen Seiten.
 
-**Alle neun Trainer laufen im gemeinsamen Rahmen** `trainer.css` + `trainer.js` (Klassen `tr-`, HOWTO-werkzeuge §3
+**Alle dreizehn Trainer laufen im gemeinsamen Rahmen** `trainer.css` + `trainer.js` (Klassen `tr-`, HOWTO-werkzeuge §3
 «Trainer-Rahmen», Vorbild `systemtrainer.html`): Karte bis zum unteren Bildschirmrand, «Nächster Schritt» oben rechts
 im Kopf, Lösung wächst in der Arbeitsfläche unter der Aufgabe, Bedienleiste unten. Geprüft bei 1280×800 und 360×740:
 Karte ganz im Fenster, Seite scrollt nicht. Seiteneigenes `<style>` nur noch für Besonderheiten (Palette, Kreis,
 Phasen, Verlauf). Was mehrere Trainer brauchen, gehört in `trainer.css`, nicht in die Seiten. In Zeichenketten im
 Skript `'</div>'` nicht unausgeglichen notieren — die div-Bilanz des Pre-Flights zählt sie mit.
 
-**Alle neun Trainer haben die Taste «Nächster Schritt»** (seit 11.10.2026): Sie deckt die Lösung Schritt für Schritt
+**Alle dreizehn Trainer haben die Taste «Nächster Schritt»** (seit 11.10.2026): Sie deckt die Lösung Schritt für Schritt
 auf, jeder Schritt mit Kopf «Schritt n · Bezeichnung» (Regel bzw. Operation, nie nur «Schritt 2»). Zählt nicht als
 Fehler, aber nicht mehr als «auf Anhieb»; nach dem letzten Schritt ist die Aufgabe abgeschlossen (Notationstrainer:
 Karte dreht sich um und geht zurück in Fach 1). Eingabe-Trainer bilden die Schritte im Kern mit `schrittListe(a)`
@@ -44,11 +44,15 @@ meldet, wenn sie auseinanderlaufen.
   davon, nennt die Rückmeldung den Fehler mit Link (`FEHLER`). Lösungsweg Stufe für Stufe nach g1.1.
   Vorwahl `#thema=reihenfolge,vorzeichen`. Selbsttest `scripts/verify_rechentrainer.js` rechnet jede
   Aufgabe in `python3` mit `Fraction` nach.
-- `werkzeuge/einheitskreistrainer.html` (seit 11.10.2026): Grad ↔ Bogenmass, exakte Werte von sin/cos/tan
-  (Palette, Diagnose: Vorzeichen, sin/cos bzw. 30°/60° vertauscht, Kehrwert, «nicht definiert»), vom Wert
-  zum Winkel (Punkte am Kreis anklicken). Werte aus Quadrant und Referenzwinkel, Herleitung mit Skizze.
-  Anzeige Grad/Bogenmass/gemischt; Vorwahl `#teil=werte&mass=rad`. Selbsttest
-  `scripts/verify_einheitskreistrainer.js` mit Gegenrechnung in `python3`.
+- `werkzeuge/einheitskreistrainer.html` (seit 11.10.2026, erweitert 07.12.2026): Grad ↔ Bogenmass, exakte Werte von sin/cos/tan
+  (Palette, Diagnose: Vorzeichen, sin/cos bzw. 30°/60° vertauscht, Kehrwert, «nicht definiert»), vom Wert zum Winkel (Punkte am
+  Kreis anklicken). Seit 07.12.2026 dazu «Gleichungen lösen» (`gleichung`: alle Lösungen in [0°; 360°[ bzw. [0; 2π[, auch
+  Taschenrechnerwerte und k·f(φ) + b = d, Eingabe als Liste mit «;» oder «keine», Toleranz halbe Rundungsstelle, Denkfehler
+  `cos180`, `sin360`, `umkehrSymTan`, `umkehrVz`, Winkelmass, `umformen`), «Symmetrien» (`symmetrie`: wahr/falsch nach der
+  Tabelle in g5-4 `#symmetrie`) und «Terme vereinfachen» (`terme`: Kandidaten mit Vorzeichen- und sin/cos-Ablenkern). Vorwahl
+  `#teil=gleichung,symmetrie,terme&mass=rad`. Verlinkt aus g5.1, g5.4 (auch `#symmetrie`) und g5.5 (`#schemata`). Selbsttest
+  `scripts/verify_einheitskreistrainer.js`: python3 löst jede Gleichung durch Abtasten und Halbieren, rechnet Symmetrieregeln an
+  vielen Stellen und Terme an 37 Stellen nach.
 - `werkzeuge/termtrainer.html` (seit 11.10.2026): Terme umformen (GF 1.3, SF 1.1) in sieben Themen — Zusammenfassen,
   Klammern, Klammer mal Klammer, binomische Formeln, Ausklammern, Faktorisieren, Bruchterme kürzen. Die Eingabe
   (`3x^2-2x+1`, `2x(x+3)(x-3)`, `(x-3)/(x+3)`) wird exakt als Quotient zweier Polynome verglichen; die Form
@@ -73,6 +77,34 @@ meldet, wenn sie auseinanderlaufen.
   je Aufgabe vier Zufallswege über passende Schritte, nie eine Sackgasse, Ende beim Gauss-Ergebnis, jede Art von
   Schritt und Fehlgriff kommt vor; python3 prüft jede Zeile jedes Wegs gegen den Zeilenraum.
   `STATISTIK.widerspruch` muss 0 bleiben, sonst verwirft der Erzeuger kaputte Wege still.
+- `werkzeuge/zehnerpotenztrainer.html` (seit 07.12.2026): wissenschaftliche Notation (umschreiben, zurück, normieren), Summen
+  und Differenzen mit verschiedenen Exponenten, Vorsilben Piko bis Tera und Zahlwörter (Billion = \(10^{12}\)), Flächen- und
+  Volumeneinheiten (Liter, Milliliter, Mikroliter), kurze Sachaufgaben. Vorwahl `#thema=notation,summe,vorsilben,einheiten,sach`.
+  Exakt mit BigInt-Zahlen `{ c, e }`; Antwort als Mantisse und Exponent, nicht normierte Mantisse = Hinweis, kein Fehler.
+  Produkte und Quotienten übt der Gesetzetrainer (`wissenschaftlich`), hier nicht. Verlinkt aus g1.4 (`#wissenschaftlich`).
+  Selbsttest `scripts/verify_zehnerpotenztrainer.js`: python3 liest jede Aufgabe aus dem angezeigten Text und rechnet mit
+  `Fraction` und eigenen Tabellen nach; jsdom spielt zwei Runden.
+- `werkzeuge/parametertrainer.html` (seit 07.12.2026): quadratische Gleichungen mit Parameter — für welche Werte keine, genau eine
+  oder zwei Lösungen. Themen `#thema=anzahl,sonderfall,achse,gerade` (Parameter in \(b\) oder \(c\); vor \(x^2\) mit
+  Sonderfall zuerst wie g2.2b; Parabel und \(x\)-Achse; Parabel und Gerade). Schritte: Gleichsetzen bzw. Sonderfall, \(D(k)\)
+  (Auswahl mit Denkfehlern), Grenzfall \(D = 0\) (Eingabe, exakt, auch `±4`, Taste «\(D\) wird nie null»), Bereich (Auswahl,
+  Bedingung in Worten, Intervallschreibweise der Site). Gleichungssysteme mit Parameter bewusst nicht. Verlinkt aus g2.2b
+  (`#parameter`) und g3.3 (`#diskriminante`). Selbsttest `scripts/verify_parametertrainer.js`: python3 zählt die Lösungen über den
+  Scheitel statt über \(D\) an je drei Stellen jedes Bereichs und an jedem Grenzwert.
+- `werkzeuge/steckbrieftrainer.html` (seit 07.12.2026): Funktionsgleichungen aus Angaben aufstellen (`#thema=gerade,parabel,schnitt`):
+  Geraden aus zwei Punkten, Punkt und Steigung, parallel bzw. senkrecht; Parabeln aus Scheitel und Punkt, Nullstellen und Punkt,
+  zwei Punkten bei bekanntem \(a\) oder bekannter Symmetrieachse; Schnittpunkte Parabel/Gerade und grösster vertikaler Abstand.
+  Schreibweise der Themenseiten (\(m, b\); \(S(u \mid v)\); \(a, b, c\)), nicht die des Parabeltrainers, der Gleichungen aus dem
+  Graphen abliest. Exakt mit Brüchen, Eingabe auch als Bruch; Kontrolle im Graphen. Verlinkt aus g3.2 (`#gleichung-aufstellen`)
+  und g3.3 (`#aufstellen`). Selbsttest `scripts/verify_steckbrieftrainer.js`: python3 mit `Fraction` setzt die Angaben ein, löst
+  die Schnittpunkte selbst und tastet den Abstand ab.
+- `werkzeuge/kennzahlentrainer.html` (seit 07.12.2026): Datenanalyse (GF 4.2, 4.3), Themen `#thema=mitte,quartile,boxplot,haeufigkeit,ausreisser`
+  und «Eigene Daten auswerten» (`#thema=eigene`). Konventionen wie g4.3: Quartile als Median der unteren bzw. oberen Hälfte, bei
+  ungeradem \(n\) ohne Median; Ausreisser über \(1.5 \cdot \text{QD}\). Boxplot-Aussagen zählt der Erzeuger in den Daten nach
+  (`passt`). Verlinkt aus g4.2 und g4.3 (`#darstellungen`). Selbsttest `scripts/verify_kennzahlentrainer.js`: python3 mit
+  `statistics`, Quartile über Indizes, Aussagen nachgezählt; jsdom spielt zwei Runden und Eigene Daten.
+- Die Kachel «Ansatz-Trainer» in `werkzeuge.html` (seit 07.12.2026) führt zur Animation in g2.M (`#trainer`); eine eigene Datei
+  gibt es dafür nicht.
 - `werkzeuge/winkeltrainer.html` (seit 30.11.2026, Idee aus der Präsentation Planimetrie): fehlende Winkel bestimmen und
   begründen, in vier Themen (`#thema=geraden,dreieck,kreis,vieleck`): Winkel an Geraden (Scheitel-, Neben-, Stufen-,
   Wechselwinkel), im Dreieck (Winkelsumme, Aussenwinkelsatz, Basiswinkel, Beweisfigur mit Parallele), am Kreis (Zentri- und

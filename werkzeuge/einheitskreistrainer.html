@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Einheitskreistrainer — Mathe begreifbar</title>
 <!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
-<meta name="description" content="Einheitskreis ohne Taschenrechner: Grad und Bogenmass, exakte Werte von sin, cos und tan, vom Wert zum Winkel — mit Quadrant, Referenzwinkel und Skizze.">
+<meta name="description" content="Einheitskreis üben: Grad und Bogenmass, exakte Werte von sin, cos und tan, Gleichungen mit allen Lösungen, Symmetrien und Terme vereinfachen, mit Rückmeldung.">
 <meta name="author" content="Raphael Arnold Kohler">
 <link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/einheitskreistrainer.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mathe begreifbar">
 <meta property="og:locale" content="de_CH">
-<meta property="og:title" content="Einheitskreistrainer — exakte Werte, Bogenmass und Umkehrung">
-<meta property="og:description" content="Einheitskreis ohne Taschenrechner: Grad und Bogenmass, exakte Werte von sin, cos und tan, vom Wert zum Winkel — mit Quadrant, Referenzwinkel und Skizze.">
+<meta property="og:title" content="Einheitskreistrainer — exakte Werte, Bogenmass, Gleichungen und Symmetrien">
+<meta property="og:description" content="Einheitskreis üben: Grad und Bogenmass, exakte Werte von sin, cos und tan, Gleichungen mit allen Lösungen, Symmetrien und Terme vereinfachen, mit Rückmeldung.">
 <meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/einheitskreistrainer.html">
 <meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,8 +27,8 @@
    "@type": "WebPage",
    "@id": "https://mathe.begreifbar.ch/werkzeuge/einheitskreistrainer.html#inhalt",
    "url": "https://mathe.begreifbar.ch/werkzeuge/einheitskreistrainer.html",
-   "name": "Einheitskreistrainer — exakte Werte, Bogenmass und Umkehrung",
-   "description": "Einheitskreis ohne Taschenrechner: Grad und Bogenmass, exakte Werte von sin, cos und tan, vom Wert zum Winkel — mit Quadrant, Referenzwinkel und Skizze.",
+   "name": "Einheitskreistrainer — exakte Werte, Bogenmass, Gleichungen und Symmetrien",
+   "description": "Einheitskreis üben: Grad und Bogenmass, exakte Werte von sin, cos und tan, Gleichungen mit allen Lösungen, Symmetrien und Terme vereinfachen, mit Rückmeldung.",
    "inLanguage": "de-CH",
    "isAccessibleForFree": true,
    "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
@@ -71,10 +71,14 @@
     },
     {
      "@type": "DefinedTerm",
+     "name": "Trigonometrische Gleichungen"
+    },
+    {
+     "@type": "DefinedTerm",
      "name": "Übung"
     }
    ],
-   "keywords": "Mathematik, Einheitskreis, Bogenmass, Sinus, Cosinus, Tangens, Übung",
+   "keywords": "Mathematik, Einheitskreis, Bogenmass, Sinus, Cosinus, Tangens, Trigonometrische Gleichungen, Übung",
    "learningResourceType": [
     "Werkzeug",
     "Übung"
@@ -167,7 +171,7 @@ MathJax = {
     <div class="page-titel">
       <div class="pt-bereich">WZ · Werkzeuge</div>
       <h1 class="pt-h1">Einheitskreistrainer</h1>
-      <p class="pt-untertitel">Grad und Bogenmass, exakte Werte und der Weg vom Wert zum Winkel, ohne Taschenrechner. Der Stoff dazu steht in <a href="../grundlagen/g5-1-grundlagen.html#definition">5.1 Grundlagen</a> und <a href="../grundlagen/g5-4-einheitskreis.html#definition">5.4 Einheitskreis</a>.</p>
+      <p class="pt-untertitel">Grad und Bogenmass, exakte Werte, vom Wert zum Winkel, Gleichungen, Symmetrien und Terme am Einheitskreis. Der Stoff dazu steht in <a href="../grundlagen/g5-1-grundlagen.html#definition">5.1 Grundlagen</a>, <a href="../grundlagen/g5-4-einheitskreis.html#definition">5.4 Einheitskreis</a> und <a href="../grundlagen/g5-5-trigonometrische-gleichungen.html#grundgleichung">5.5 Trigonometrische Gleichungen</a>.</p>
     </div>
 
 <div class="tr-karte" id="ek-karte">
@@ -191,6 +195,7 @@ MathJax = {
         <span class="ek-vorschau" id="ek-vorschau" aria-live="polite"></span>
       </div>
       <div id="ek-antwort-palette" class="ek-palette" role="group" aria-label="Wert wählen" hidden></div>
+      <div id="ek-antwort-wahl" class="tr-wahlen" role="group" aria-label="Antwort wählen" hidden></div>
       <div id="ek-antwort-kreis" class="tr-reihe" hidden>
         <button type="button" class="tr-btn" id="ek-kreis-pruefen">Prüfen<span class="tr-taste">Enter</span></button>
         <span class="tr-hinweis ek-kreis-hinweis">Antippen wählt einen Punkt an oder ab.<span class="ek-breit"> Mit der Tastatur: Tab springt zum nächsten Punkt, Leertaste wählt, Enter prüft.</span></span>
@@ -207,11 +212,14 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 So funktioniert der Trainer</div>
-  <p>Eine Runde hat zehn Zufallsaufgaben aus den Teilen, die du rechts wählst. Dort stellst du auch ein, ob die Winkel in Grad, im Bogenmass oder gemischt erscheinen. Geübt werden die exakten Werte von Sinus, Cosinus und Tangens ohne Taschenrechner, mit Quadrant, Referenzwinkel und Vorzeichen statt Auswendiglernen.</p>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Teilen, die du rechts wählst. Dort stellst du auch ein, ob die Winkel in Grad, im Bogenmass oder gemischt erscheinen. Geübt werden die exakten Werte von Sinus, Cosinus und Tangens ohne Taschenrechner, mit Quadrant, Referenzwinkel und Vorzeichen statt Auswendiglernen, dazu Gleichungen mit Taschenrechnerwerten, Symmetrien und das Vereinfachen von Termen.</p>
   <ul>
     <li><strong>Grad und Bogenmass:</strong> Bogenmass als Vielfaches von \(\pi\), eingegeben als <code>5pi/6</code>, <code>-pi/4</code> oder <code>2pi</code>; Grad als <code>150</code> oder <code>150°</code>.</li>
     <li><strong>Exakte Werte:</strong> Wähle den Wert aus der Palette. Liegt der Fehler nur im Vorzeichen, bei vertauschten Werten von 30° und 60° oder beim Kehrwert des Tangens, sagt dir das Werkzeug genau das.</li>
     <li><strong>Vom Wert zum Winkel:</strong> Klicke auf dem Einheitskreis alle Winkel an, welche die Gleichung erfüllen, und prüfe dann. Mit der Tastatur: Tab springt zum nächsten Punkt, Leertaste wählt, Enter prüft.</li>
+    <li><strong>Gleichungen lösen:</strong> Gib alle Lösungen im verlangten Bereich ein, getrennt durch <code>;</code>, zum Beispiel <code>23.6; 156.4</code>, im Bogenmass <code>0.412; 2.730</code> oder exakt <code>pi/6; 5pi/6</code>. Gibt es keine Lösung, schreibe <code>keine</code>. Taschenrechnerwerte auf eine Nachkommastelle (Grad) bzw. drei (Bogenmass) runden.</li>
+    <li><strong>Symmetrien:</strong> Entscheide, ob eine Aussage wie \(\sin(200°) = -\sin(20°)\) wahr oder falsch ist.</li>
+    <li><strong>Terme vereinfachen:</strong> Wähle den Term, der gleich ist, zum Beispiel für \(\cos(270° - x) + \sin(180° + x)\).</li>
     <li><strong>Nächster Schritt</strong> (oben rechts, Taste N): zeigt die Lösung Schritt für Schritt unter der Aufgabe, jeden Schritt mit seiner Bezeichnung. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehler.</li>
   </ul>
   <p>Nach jeder Aufgabe steht unter der Aufgabe die ganze Herleitung — Quadrant, Referenzwinkel, Vorzeichen — mit einer Skizze am Einheitskreis. Gespeichert wird nichts.</p>
@@ -436,6 +444,8 @@ const S54D = ['../grundlagen/g5-4-einheitskreis.html#definition', '5.4 Definitio
 const S54T = ['../grundlagen/g5-4-einheitskreis.html#tangens', '5.4 Tangens am Einheitskreis'];
 const S54S = ['../grundlagen/g5-4-einheitskreis.html#symmetrie', '5.4 Symmetrieeigenschaften'];
 const S54U = ['../grundlagen/g5-4-einheitskreis.html#umkehr', '5.4 Umkehroperationen'];
+const S55G = ['../grundlagen/g5-5-trigonometrische-gleichungen.html#grundgleichung', '5.5 Die drei Grundgleichungen'];
+const S55S = ['../grundlagen/g5-5-trigonometrische-gleichungen.html#schemata', '5.5 Lösungsschemata'];
 const VERTAUSCHT = '\\(\\cos\\varphi\\) ist die x-Koordinate, \\(\\sin\\varphi\\) die y-Koordinate von \\(P\\). Und: \\(\\sin 30° = \\cos 60° = \\frac{1}{2}\\), \\(\\sin 60° = \\cos 30° = \\frac{\\sqrt{3}}{2}\\).';
 const TANKEHR = '\\(\\tan\\varphi = \\frac{\\sin\\varphi}{\\cos\\varphi}\\), nicht umgekehrt: \\(\\tan 30° = \\frac{1/2}{\\sqrt{3}/2} = \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}\\), \\(\\tan 60° = \\sqrt{3}\\).';
 const FEHLER = {
@@ -457,6 +467,19 @@ const FEHLER = {
   umkehrVertauscht: ['sin und cos vertauscht', 'Das sind die Lösungen der anderen Funktion. \\(\\cos\\varphi\\) ist die x-Koordinate, \\(\\sin\\varphi\\) die y-Koordinate von \\(P\\).', S54D],
   umkehrSymTan: ['Falsche Symmetrie beim Tangens', 'Beim Tangens liegt die zweite Lösung gegenüber, um \\(180°\\) weiter: \\(\\tan(\\varphi + 180°) = \\tan\\varphi\\). Gespiegelt an einer Achse wechselt der Tangens das Vorzeichen.', S54S],
   umkehrVz: ['Vorzeichen beim Rückweg', 'Die Referenzwinkel stimmen, aber nicht die Quadranten: Das Vorzeichen des Werts entscheidet, in welchen Quadranten die Lösungen liegen.', S54Q],
+  cos180: ['Zweite Lösung beim Cosinus', 'Beim Cosinus liegt die zweite Lösung bei \\(360° - \\varphi_1\\) (Spiegelung an der x-Achse), nicht bei \\(180° - \\varphi_1\\).', S55S],
+  sin360: ['Zweite Lösung beim Sinus', 'Beim Sinus liegt die zweite Lösung bei \\(180° - \\varphi_1\\) (Spiegelung an der y-Achse), nicht bei \\(360° - \\varphi_1\\).', S55S],
+  nichtKeine: ['Lösungen übersehen', 'Die Gleichung hat Lösungen: Sinus und Cosinus brauchen einen Wert zwischen \\(-1\\) und \\(1\\), beim Tangens gibt es immer Lösungen.', S55G],
+  keineLoesung: ['Keine Lösung übersehen', 'Sinus und Cosinus liegen immer zwischen \\(-1\\) und \\(1\\). Liegt der Wert ausserhalb, gibt es keine Lösung: \\(\\mathbb{L} = \\{\\,\\}\\). Eingabe: <code>keine</code>.', S55G],
+  gradStattRadGl: ['Grad statt Bogenmass', 'Gefragt sind die Lösungen im Bogenmass, in \\([0;\\,2\\pi[\\). Den Taschenrechner auf RAD stellen oder umrechnen: Winkel mal \\(\\frac{\\pi}{180°}\\).', S51],
+  radStattGradGl: ['Taschenrechner im Bogenmass', 'Das sind Werte im Bogenmass. Gefragt sind Grad: den Taschenrechner auf DEG stellen.', S51],
+  umformen: ['Beim Auflösen nach der Winkelfunktion', 'Zuerst die Zahl auf die andere Seite bringen, dabei wechselt ihr Vorzeichen; dann durch den Faktor teilen.', S55G],
+  umformenK: ['Beim Auflösen nach der Winkelfunktion', 'Nach dem Verschieben der Zahl noch durch den Faktor vor der Winkelfunktion teilen.', S55G],
+  wfFalsch: ['Symmetrie falsch beurteilt', 'Zerlege den Winkel in \\(180° \\pm \\alpha\\), \\(360° - \\alpha\\) oder \\(90° - \\alpha\\) und überlege, welche Koordinate bei der Spiegelung das Vorzeichen wechselt.', S54S],
+  termVz: ['Vorzeichen in einem Summanden', 'In einem Summanden stimmt das Vorzeichen nicht: Welche Koordinate wechselt bei dieser Spiegelung das Vorzeichen?', S54S],
+  termVz2: ['Vorzeichen in beiden Summanden', 'Beide Vorzeichen stimmen nicht: Welche Koordinate wechselt bei der Spiegelung das Vorzeichen?', S54S],
+  termTausch: ['sin und cos vertauscht', 'Nur bei \\(90° \\pm x\\) und \\(270° \\pm x\\) tauschen Sinus und Cosinus die Rollen; bei \\(180° \\pm x\\), \\(360° - x\\) und \\(-x\\) bleibt die Funktion.', S54S],
+  sonstGl: ['ohne erkannten Denkfehler', 'Geh den Weg: erste Lösung mit der Umkehrfunktion, die zweite über die Symmetrie, dann in den Bereich bringen.', null],
   sonst: ['ohne erkannten Denkfehler', 'Geh den Weg über Quadrant, Referenzwinkel und Vorzeichen.', null],
   sonstUm: ['ohne erkannten Denkfehler', 'Umrechnen mit dem Faktor \\(\\frac{\\pi}{180°}\\) (Grad → Bogenmass) bzw. \\(\\frac{180°}{\\pi}\\) (Bogenmass → Grad).', null],
 };
@@ -506,10 +529,273 @@ function umkehrAufgabe(mass) {
            auftrag: 'Für welche Winkel \\(\\varphi \\in ' + (m === 'rad' ? '[0;\\,2\\pi[' : '[0°;\\,360°[') + '\\) gilt die Gleichung? Klicke alle an.',
            ausdruck: '\\' + f + '\\varphi = ' + wertTex(w), weg: z, schritte: umkehrSchritte(f, w, loes, m) };
 }
+// ── Teil «Gleichungen lösen»: alle Lösungen in [0°; 360°[ bzw. [0; 2π[, auch mit Taschenrechnerwerten ──
+// Gerechnet wird in Grad. Taschenrechnerwerte werden auf 0.1° (Bogenmass: 0.001) gerundet angezeigt; geprüft wird mit
+// halber Rundungsstelle als Toleranz. Exakte Werte (Vielfache von 15°) werden ganzzahlig bzw. als Vielfaches von π geschrieben.
+const DEG = x => x * 180 / Math.PI, RADx = g => g * Math.PI / 180;
+const r1 = x => Math.round(x * 10) / 10, r3 = x => Math.round(x * 1000) / 1000;
+const dez = (x, n) => { const t = (Math.round(x * 10 ** n) / 10 ** n).toFixed(n).replace(/\.?0+$/, ''); return t === '-0' ? '0' : t; };
+const exaktG = g => Math.abs(g - Math.round(g)) < 1e-9 && Math.round(g) % 15 === 0;
+// Winkel in Grad schreiben: exakt ganzzahlig, sonst auf 0.1° gerundet; Bogenmass: exakt als Vielfaches von π, sonst 3 Stellen
+function wTex(g, m) {
+  if (m === 'rad') return exaktG(g) ? radTex(Math.round(g)) : dez(RADx(g), 3);
+  return (exaktG(g) ? String(Math.round(g)) : dez(g, 1)) + '°';
+}
+// Zahl c der rechten Seite in TeX: exakte Werte als Bruch/Wurzel, sonst Dezimalzahl
+const cTex = c => c.k ? wertTex(c.k) : dez(c.z, 2);
+const gl0 = (f, cT) => '\\' + f + '\\varphi = ' + cT;
+const IV = m => (m === 'rad' ? '[0;\\,2\\pi[' : '[0°;\\,360°[');
+function grundLoesungen(f, c) {          // c als Zahl → Lösungen in Grad, unrund, aufsteigend, in [0; 360[
+  const n = x => ((x % 360) + 360) % 360, eps = 1e-9;
+  if (f !== 'tan' && Math.abs(c) > 1 + eps) return [];
+  let L;
+  if (f === 'sin') { const t = DEG(Math.asin(Math.max(-1, Math.min(1, c)))); L = [n(t), n(180 - t)]; }
+  else if (f === 'cos') { const t = DEG(Math.acos(Math.max(-1, Math.min(1, c)))); L = [n(t), n(360 - t)]; }
+  else { const t = DEG(Math.atan(c)); L = [n(t), n(t + 180)]; }
+  L = L.map(x => (Math.abs(x - 360) < 1e-7 ? 0 : x));
+  return [...new Set(L.map(x => Math.round(x * 1e9) / 1e9))].sort((u, v) => u - v);
+}
+const C_EXAKT = { sin: ['0', '1/2', 'w2/2', 'w3/2', '1'], cos: ['0', '1/2', 'w2/2', 'w3/2', '1'], tan: ['0', 'w3/3', '1', 'w3'] };
+function gleichungAufgabe(mass) {
+  const f = pick(['sin', 'sin', 'cos', 'cos', 'tan']), m = wahlMass(mass), typ = pick(['rechner', 'rechner', 'rechner', 'exakt', 'linear', 'linear', 'rand']);
+  let c, form = null;                       // c: { z: Zahl, k: Schlüssel bei exakten Werten }
+  if (typ === 'exakt') { let k = pick(C_EXAKT[f]); if (k !== '0' && Math.random() < 0.5) k = '-' + k; c = { z: wertZahl(k), k }; }
+  else if (typ === 'rand') {                // genau eine Lösung oder keine
+    if (f === 'tan') return null;
+    if (Math.random() < 0.5) { const k = pick(['1', '-1']); c = { z: +k, k }; }
+    else c = { z: (Math.random() < 0.5 ? -1 : 1) * rnd(105, 180) / 100 };
+  } else {
+    let hz; do hz = rnd(f === 'tan' ? -350 : -95, f === 'tan' ? 350 : 95); while (hz % 5 === 0 || Math.abs(hz) < 8);
+    c = { z: hz / 100 };
+  }
+  if (typ === 'linear') {                   // k · f(φ) + b = d, alles in Hundertsteln exakt
+    const k = pick([2, 3, 4, 5]), b = pick([-3, -2, -1, 1, 2, 3]);
+    let hz; do hz = f === 'tan' ? rnd(-300, 300) : rnd(-95, 95); while (hz % 5 === 0 || Math.abs(hz) < 8);
+    c = { z: hz / 100 };
+    const d100 = k * hz + 100 * b;          // d in Hundertsteln
+    form = { k, b, d: d100 / 100 };
+  }
+  const L = grundLoesungen(f, c.z);
+  const exakt = !!c.k && L.every(exaktG);
+  const lhs = form ? form.k + '\\' + f + '\\varphi ' + (form.b < 0 ? '- ' + (-form.b) : '+ ' + form.b) + ' = ' + dez(form.d, 2) : gl0(f, cTex(c));
+  const a = { thema: 'gleichung', art: 'liste', f, c: c.z, ck: c.k || null, form, mass: m, loesung: L, exakt,
+    auftrag: 'Bestimme alle Lösungen in \\(' + IV(m) + '\\)' + (exakt ? ', exakt.' : (m === 'rad' ? ', auf drei Nachkommastellen.' : ', auf eine Nachkommastelle.')),
+    ausdruck: lhs };
+  a.schritte = gleichungSchritte(a);
+  a.weg = a.schritte.flatMap(s => s.zeilen);
+  return a;
+}
+function gleichungSchritte(a) {
+  const { f, mass: m } = a, s = [], W = g => wTex(g, m), cT = a.ck ? wertTex(a.ck) : dez(a.c, 2);
+  const arc = '\\arc' + f;
+  if (a.form) s.push({ titel: 'Nach \\(\\' + f + '\\varphi\\) auflösen', zeilen: ['\\(' + a.form.k + '\\' + f + '\\varphi = ' + dez(a.form.d, 2) + (a.form.b < 0 ? ' + ' + (-a.form.b) : ' - ' + a.form.b) + ' = ' + dez(a.form.d - a.form.b, 2) + '\\), also \\(\\' + f + '\\varphi = ' + dez(a.form.d - a.form.b, 2) + ' : ' + a.form.k + ' = ' + dez(a.c, 2) + '\\).'] });
+  if (f !== 'tan' && Math.abs(a.c) > 1 + 1e-9) {
+    s.push({ titel: 'Lösbarkeit prüfen: Wertebereich von \\(\\' + f + '\\)', zeilen: ['\\(' + (f === 'sin' ? '\\sin' : '\\cos') + '\\varphi\\) liegt immer zwischen \\(-1\\) und \\(1\\), aber \\(' + cT + (a.c > 0 ? ' \\gt 1' : ' \\lt -1') + '\\).', 'Keine Lösung: \\(\\mathbb{L} = \\{\\,\\}\\).'] });
+    return s;
+  }
+  const L = a.loesung, t = DEG(f === 'sin' ? Math.asin(a.c) : f === 'cos' ? Math.acos(a.c) : Math.atan(a.c));
+  if (L.length === 1) {
+    s.push({ titel: 'Berührpunkt: nur ein Punkt auf dem Kreis', zeilen: ['\\(' + gl0(f, cT) + '\\) gilt nur an einer Stelle des Kreises: \\(\\varphi = ' + W(L[0]) + '\\).'] });
+  } else {
+    const tT = a.ck ? W(Math.round(t)) : (m === 'rad' ? dez(r3(RADx(t)), 3) : dez(r1(t), 1) + '°');
+    s.push({ titel: 'Erste Lösung mit \\(' + arc + '\\)' + (a.ck ? ' (exakter Wert)' : ' (Taschenrechner, Modus ' + (m === 'rad' ? 'RAD' : 'DEG') + ')'), zeilen: ['\\(' + arc + '(' + cT + ') ' + (a.ck ? '= ' : '\\approx ') + tT + '\\).'] });
+    const H = m === 'rad' ? '\\pi' : '180°', V = m === 'rad' ? '2\\pi' : '360°';
+    if (f === 'sin') {
+      if (t < -1e-9) {
+        s.push({ titel: 'Negativen Winkel in den Bereich bringen: \\(+\\,' + V + '\\)', zeilen: ['\\(\\varphi_1 = ' + tT + ' + ' + V + (a.ck ? ' = ' : ' \\approx ') + W(L[1]) + '\\).'] });
+        s.push({ titel: 'Zweite Lösung: Spiegelung an der y-Achse, \\(' + H + ' - ' + arc + '(\\ldots)\\)', zeilen: ['\\(\\varphi_2 = ' + H + ' - (' + tT + ')' + (a.ck ? ' = ' : ' \\approx ') + W(L[0]) + '\\).'] });
+      } else s.push({ titel: 'Zweite Lösung: Spiegelung an der y-Achse, \\(' + H + ' - \\varphi_1\\)', zeilen: ['\\(\\varphi_2 = ' + H + ' - ' + tT + (a.ck ? ' = ' : ' \\approx ') + W(L.find(g => Math.abs(g - ((t % 360) + 360) % 360) > 1e-6)) + '\\).'] });
+    } else if (f === 'cos') {
+      s.push({ titel: 'Zweite Lösung: Spiegelung an der x-Achse, \\(' + V + ' - \\varphi_1\\)', zeilen: ['\\(\\varphi_2 = ' + V + ' - ' + tT + (a.ck ? ' = ' : ' \\approx ') + W(L.find(g => Math.abs(g - t) > 1e-6)) + '\\).'] });
+    } else {
+      if (t < -1e-9) s.push({ titel: 'Periode \\(' + H + '\\): zweimal \\(' + H + '\\) addieren', zeilen: ['\\(\\varphi_1 = ' + tT + ' + ' + H + (a.ck ? ' = ' : ' \\approx ') + W(L[0]) + '\\), \\(\\varphi_2 = \\varphi_1 + ' + H + (a.ck ? ' = ' : ' \\approx ') + W(L[1]) + '\\).'] });
+      else s.push({ titel: 'Zweite Lösung: gegenüber, \\(\\varphi_1 + ' + H + '\\)', zeilen: ['\\(\\varphi_2 = ' + tT + ' + ' + H + (a.ck ? ' = ' : ' \\approx ') + W(L[1]) + '\\).'] });
+    }
+  }
+  s.push({ titel: 'Lösungsmenge in \\(' + IV(m) + '\\)', zeilen: ['\\(\\mathbb{L} = \\{' + L.map(W).join(';\\, ') + '\\}\\)' + (m === 'rad' && !a.exakt ? ', in Grad: \\(\\{' + L.map(g => wTex(g, 'grad')).join(';\\, ') + '\\}\\).' : '.')] });
+  return s;
+}
+// Eingabe: Winkel durch «;» getrennt (auch Leerzeichen), oder «keine» bzw. «{}» → Liste in Grad oder { keine } / { fehler }
+function liesListe(s, m) {
+  s = String(s).trim();
+  if (!s) return { leer: true };
+  if (/^(\{\s*\}|keine.*|leer|leere menge)$/i.test(s)) return { keine: true };
+  s = s.replace(/[{}]/g, ' ').trim();
+  if (/\d,\d/.test(s)) return { fehler: 'Schreibe den Dezimalpunkt, nicht das Komma. Trenne die Lösungen mit <code>;</code>.' };
+  const teile = s.split(/[;\s]+/).filter(Boolean), aus = [];
+  for (const t of teile) {
+    if (m === 'rad') {
+      const l = liesRad(t);
+      if (l.grad !== undefined) { aus.push({ g: l.grad, istGrad: true }); continue; }
+      if (l.fehler || l.leer || l.durchPi !== undefined || l.ohnePi) return { fehler: 'Diese Eingabe verstehe ich nicht: <code>' + t + '</code>. Beispiele: <code>0.524; 2.618</code> oder <code>pi/6; 5pi/6</code>.' };
+      if (l.dezimal !== undefined) aus.push({ g: DEG(l.dezimal), roh: l.dezimal, exakt: l.dezimal === 0 });   // «0» ist exakt
+      else aus.push({ g: l.z / l.n * 180, exakt: true });
+    } else {
+      const l = liesGrad(t);
+      if (l.fehler) return { fehler: 'Diese Eingabe verstehe ich nicht: <code>' + t + '</code>. Beispiele: <code>30; 150</code> oder <code>23.6°; 156.4°</code>.' };
+      aus.push({ g: l.g, roh: l.g });
+    }
+  }
+  return { liste: aus };
+}
+// Toleranz in Grad: halbe Rundungsstelle (0.05° bzw. 0.0005 rad), exakte Lösungen exakt (0.01° Spielraum für Dezimaleingaben)
+const tolG = (a) => (a.mass === 'rad' ? DEG(0.00051) : 0.051);
+function passt(a, ist, soll) {
+  const d = Math.abs(((ist - soll) % 360 + 540) % 360 - 180);
+  return d <= tolG(a);
+}
+function deckt(a, liste, soll) {          // liste und soll gleich lang und paarweise passend
+  if (liste.length !== soll.length) return false;
+  const frei = soll.slice();
+  for (const g of liste) { const i = frei.findIndex(s => passt(a, g, s)); if (i < 0) return false; frei.splice(i, 1); }
+  return true;
+}
+function imBereich(g) { return g >= -1e-9 && g < 360 - 1e-9; }
+// Denkfehler-Mengen zu einer Aufgabe: [code, Liste in Grad]; nur die, die sich von der Lösung unterscheiden
+function gleichungFallen(a) {
+  const { f, c } = a, L = a.loesung, aus = [], t = f === 'sin' ? DEG(Math.asin(Math.max(-1, Math.min(1, c)))) : f === 'cos' ? DEG(Math.acos(Math.max(-1, Math.min(1, c)))) : DEG(Math.atan(c));
+  const n = x => ((x % 360) + 360) % 360;
+  if (L.length === 2) {
+    if (f === 'cos') aus.push(['cos180', [n(t), n(180 - t)]]);
+    if (f === 'sin') aus.push(['sin360', [n(t), n(360 - t)]]);
+    if (f === 'tan') aus.push(['umkehrSymTan', [n(t), n(180 - t)]], ['umkehrSymTan', [n(t), n(360 - t)]]);
+    aus.push(['umkehrVz', grundLoesungen(f, -c)]);
+    if (a.form) { aus.push(['umformen', grundLoesungen(f, (a.form.d + a.form.b) / a.form.k)]); aus.push(['umformenK', grundLoesungen(f, a.form.d - a.form.b)]); }
+  }
+  return aus.filter(([, l]) => l.length && !deckt(a, l, L));
+}
+function pruefeListe(a, e) {
+  const l = liesListe(e, a.mass), L = a.loesung;
+  if (l.leer) return { status: 'format', text: 'Gib zuerst eine Antwort ein, z.B. <code>' + (a.mass === 'rad' ? '0.524; 2.618' : '30; 150') + '</code>, oder <code>keine</code>.' };
+  if (l.fehler) return { status: 'format', text: l.fehler };
+  if (l.keine) return L.length ? { status: 'falsch', code: 'nichtKeine' } : { status: 'ok' };
+  if (!L.length) return { status: 'falsch', code: 'keineLoesung' };
+  const g = l.liste.map(x => x.g);
+  if (a.mass === 'rad' && l.liste.some(x => x.istGrad)) return { status: 'falsch', code: 'gradStattRadGl' };
+  if (deckt(a, g, L)) {
+    if (g.some(x => !imBereich(x))) return { status: 'fast', text: 'Die Winkel stimmen, aber gefragt ist der Bereich \\(' + IV(a.mass) + '\\).' };
+    if (a.exakt && a.mass === 'rad' && l.liste.some(x => !x.exakt)) return { status: 'fast', text: 'Die Werte stimmen ungefähr. Gefragt sind die exakten Winkel als Vielfache von \\(\\pi\\), z.B. <code>5pi/6</code>.' };
+    return { status: 'ok' };
+  }
+  // falsches Winkelmass: Gradzahlen im Bogenmass-Teil bzw. Bogenmass-Zahlen (Taschenrechner auf RAD) im Grad-Teil
+  if (a.mass === 'rad' && l.liste.every(x => x.roh !== undefined) && deckt({ mass: 'grad' }, l.liste.map(x => x.roh), L)) return { status: 'falsch', code: 'gradStattRadGl' };
+  if (a.mass === 'grad' && deckt({ mass: 'rad' }, l.liste.map(x => DEG(x.roh)), L)) return { status: 'falsch', code: 'radStattGradGl' };
+  if (g.length === 1 && L.some(s => passt(a, g[0], s))) return { status: 'falsch', code: a.f === 'tan' ? 'umkehrEineTan' : 'umkehrEine' };
+  for (const [code, menge] of gleichungFallen(a)) if (deckt(a, g, menge)) return { status: 'falsch', code };
+  return { status: 'falsch', code: 'sonstGl' };
+}
+
+// ── Teil «Symmetrien»: Aussagen wahr oder falsch ──
+// Eine Aussage f(β) = s · g(α) mit β = T(α); wahr ist sie genau dann, wenn die Regel aus 5.4 dazu passt.
+// T: Verschiebung k und Richtung r (β = k + r · α); SPIEGEL nennt die Spiegelung und die Wirkung auf sin, cos, tan.
+const SPIEGEL = {
+  '180-': { k: 180, r: -1, wo: 'an der y-Achse', sin: [1, 'sin'], cos: [-1, 'cos'], tan: [-1, 'tan'] },
+  '180+': { k: 180, r: 1, wo: 'am Ursprung', sin: [-1, 'sin'], cos: [-1, 'cos'], tan: [1, 'tan'] },
+  '360-': { k: 360, r: -1, wo: 'an der x-Achse', sin: [-1, 'sin'], cos: [1, 'cos'], tan: [-1, 'tan'] },
+  '0-': { k: 0, r: -1, wo: 'an der x-Achse', sin: [-1, 'sin'], cos: [1, 'cos'], tan: [-1, 'tan'] },
+  '90-': { k: 90, r: -1, wo: 'an der Geraden \\(y = x\\)', sin: [1, 'cos'], cos: [1, 'sin'], tan: null },
+  '360+': { k: 360, r: 1, wo: 'gar nicht: eine volle Drehung', sin: [1, 'sin'], cos: [1, 'cos'], tan: [1, 'tan'] },
+};
+const tWert = (f, g) => (f === 'sin' ? Math.sin(RADx(g)) : f === 'cos' ? Math.cos(RADx(g)) : Math.tan(RADx(g)));
+const argTex = (k, r, al) => (k === 0 ? (r < 0 ? '-' + al : al) : k + '° ' + (r < 0 ? '-' : '+') + ' ' + al);
+function symmetrieAufgabe() {
+  const tk = pick(['180-', '180-', '180+', '180+', '360-', '0-', '90-', '360+']), T = SPIEGEL[tk];
+  let f = pick(['sin', 'cos', 'tan']); if (!T[f]) f = pick(['sin', 'cos']);
+  const al = pick([10, 15, 20, 25, 35, 40, 50, 55, 65, 70, 75, 80]), be = T.k + T.r * al;
+  const [s0, g0] = T[f];
+  // Wahr: die Regel; falsch: Vorzeichen gekippt oder Funktion vertauscht (nur wenn das wirklich falsch ist)
+  let s = s0, g = g0, art = 'regel';
+  const v = Math.random();
+  if (v < 0.3) { s = -s0; art = 'vz'; }
+  else if (v < 0.48 && f !== 'tan') { g = g0 === 'sin' ? 'cos' : 'sin'; art = 'tausch'; }
+  const wahr = Math.abs(tWert(f, be) - s * tWert(g, al)) < 1e-9;
+  const aussage = '\\' + f + '(' + be + '°) = ' + (s < 0 ? '-' : '') + '\\' + g + '(' + al + '°)';
+  const a = { thema: 'symmetrie', art: 'wf', f, be, al, s, g, tk, wahr, typ: art, regel: [s0, g0], ausdruck: aussage,
+    auftrag: 'Ist die Aussage wahr oder falsch? Begründe mit der Spiegelung am Einheitskreis.' };
+  const regel = '\\' + f + '(' + argTex(T.k, T.r, '\\alpha') + ') = ' + (s0 < 0 ? '-' : '') + '\\' + g0 + '\\alpha';
+  a.schritte = [
+    { titel: 'Winkel zerlegen', zeilen: ['\\(' + be + '° = ' + argTex(T.k, T.r, al + '°') + '\\), also \\(\\alpha = ' + al + '°\\).'] },
+    { titel: 'Spiegelung erkennen', zeilen: [tk === '360+' ? 'Der Punkt liegt nach einer vollen Drehung wieder am selben Ort.' : 'Der Punkt zu \\(' + be + '°\\) ist der Punkt zu \\(' + al + '°\\), gespiegelt ' + T.wo + '.'] },
+    { titel: 'Regel aus 5.4 anwenden', zeilen: ['\\(' + regel + '\\), also \\(\\' + f + '(' + be + '°) = ' + (s0 < 0 ? '-' : '') + '\\' + g0 + '(' + al + '°)\\).'] },
+    { titel: 'Mit der Aussage vergleichen', zeilen: [wahr ? 'Die Aussage ist <strong>wahr</strong>.' : 'Die Aussage ist <strong>falsch</strong>' + (art === 'vz' ? ': Das Vorzeichen stimmt nicht.' : art === 'tausch' ? ': Bei dieser Spiegelung bleibt die Funktion, sie wird nicht vertauscht.' : '.')] },
+  ];
+  if (tk === '90-') a.schritte[3].zeilen = [wahr ? 'Die Aussage ist <strong>wahr</strong>.' : 'Die Aussage ist <strong>falsch</strong>' + (art === 'vz' ? ': Bei der Spiegelung an \\(y = x\\) ändert kein Vorzeichen.' : ': Bei der Spiegelung an \\(y = x\\) tauschen Sinus und Cosinus die Rollen.')];
+  a.weg = a.schritte.flatMap(x => x.zeilen);
+  return a;
+}
+
+// ── Teil «Terme vereinfachen»: Summe aus zwei Summanden auf die Form a·sin x + b·cos x bringen ──
+// UMF[T]: Winkel T(x) = k + r·x; Wirkung auf sin und cos; zerlegt in eine Spiegelung aus 5.4
+const UMF = {
+  '-x': { k: 0, r: -1, sin: [-1, 'sin'], cos: [1, 'cos'], warum: 'Spiegelung an der x-Achse' },
+  '180-x': { k: 180, r: -1, sin: [1, 'sin'], cos: [-1, 'cos'], warum: 'Spiegelung an der y-Achse' },
+  '180+x': { k: 180, r: 1, sin: [-1, 'sin'], cos: [-1, 'cos'], warum: 'Spiegelung am Ursprung' },
+  '360-x': { k: 360, r: -1, sin: [-1, 'sin'], cos: [1, 'cos'], warum: 'Spiegelung an der x-Achse' },
+  '90-x': { k: 90, r: -1, sin: [1, 'cos'], cos: [1, 'sin'], warum: 'Spiegelung an \\(y = x\\): Sinus und Cosinus tauschen' },
+  '90+x': { k: 90, r: 1, sin: [1, 'cos'], cos: [-1, 'sin'], warum: '\\(90° + x = 180° - (90° - x)\\): erst \\(y = x\\), dann y-Achse' },
+  '270-x': { k: 270, r: -1, sin: [-1, 'cos'], cos: [-1, 'sin'], warum: '\\(270° - x = 180° + (90° - x)\\): erst \\(y = x\\), dann Ursprung' },
+  '270+x': { k: 270, r: 1, sin: [-1, 'cos'], cos: [1, 'sin'], warum: '\\(270° + x = 360° - (90° - x)\\): erst \\(y = x\\), dann x-Achse' },
+};
+const fTex = (k, r) => (k === 0 ? (r < 0 ? '-x' : 'x') : k + '° ' + (r < 0 ? '-' : '+') + ' x');
+// Ergebnis {sin: a, cos: b} als TeX
+function summeTex(glieder) {               // [[Koeffizient, Rest], …] → «-2\sin x + \cos x»
+  let s = '';
+  glieder.filter(([c]) => c).forEach(([c, rest], i) => {
+    const b = (Math.abs(c) === 1 ? '' : Math.abs(c)) + rest;
+    s += i === 0 ? (c < 0 ? '-' : '') + b : (c < 0 ? ' - ' : ' + ') + b;
+  });
+  return s || '0';
+}
+const sTex = e => summeTex([[e.sin, '\\sin x'], [e.cos, '\\cos x']]);
+const eKey = e => (e.sin || 0) + '|' + (e.cos || 0);
+function termeAufgabe() {
+  for (;;) {
+    const sum = [0, 1].map(() => ({ c: pick([1, 1, 1, 2, -1]), f: pick(['sin', 'cos']), t: pick(Object.keys(UMF)) }));
+    if (sum[0].t === sum[1].t && sum[0].f === sum[1].f) continue;
+    const bild = s => { const [v, g] = UMF[s.t][s.f]; return { s: v * s.c, g }; };
+    const erg = { sin: 0, cos: 0 };
+    sum.forEach(s => { const b = bild(s); erg[b.g] += b.s; });
+    // Ablenker: in einem Summanden das Vorzeichen falsch oder sin/cos falsch
+    const abl = new Map();
+    sum.forEach((s, i) => {
+      const b = bild(s), andere = bild(sum[1 - i]);
+      const mit = (sg, g) => { const e = { sin: 0, cos: 0 }; e[g] += sg; e[andere.g] += andere.s; return e; };
+      const vz = mit(-b.s, b.g), tausch = mit(b.s, b.g === 'sin' ? 'cos' : 'sin');
+      for (const [code, e] of [['termVz', vz], ['termTausch', tausch]]) if (eKey(e) !== eKey(erg) && !abl.has(eKey(e))) abl.set(eKey(e), { e, code, i });
+    });
+    const beide = { sin: 0, cos: 0 }; sum.forEach(s => { const [v, g] = UMF[s.t][s.f]; beide[g] -= v * s.c; });
+    if (eKey(beide) !== eKey(erg) && !abl.has(eKey(beide))) abl.set(eKey(beide), { e: beide, code: 'termVz2', i: -1 });
+    if (abl.size < 3) continue;
+    const kand = [{ e: erg, code: null }].concat([...abl.values()].slice(0, 4));
+    for (let i = kand.length - 1; i > 0; i--) { const j = rnd(0, i); [kand[i], kand[j]] = [kand[j], kand[i]]; }
+    const ausdruck = summeTex(sum.map(s => [s.c, '\\' + s.f + '(' + fTex(UMF[s.t].k, UMF[s.t].r) + ')']));
+    const a = { thema: 'terme', art: 'wahl', summanden: sum, ergebnis: erg, kandidaten: kand.map(k => ({ tex: sTex(k.e), e: k.e, code: k.code })),
+      auftrag: 'Vereinfache mit den Symmetrien am Einheitskreis. Welcher Term ist gleich?', ausdruck };
+    a.schritte = sum.map((s, i) => {
+      const U = UMF[s.t], [v, g] = U[s.f];
+      return { titel: (i ? 'Zweiter' : 'Erster') + ' Summand: ' + U.warum, zeilen: ['\\(\\' + s.f + '(' + fTex(U.k, U.r) + ') = ' + (v < 0 ? '-' : '') + '\\' + g + ' x\\).'] };
+    });
+    const teil = sum.map(s => { const [v, g] = UMF[s.t][s.f], w = v * s.c; return { w, g }; });
+    const roh = summeTex(teil.map(t => [t.w, '\\' + t.g + ' x']));
+    a.schritte.push({ titel: 'Einsetzen und zusammenfassen', zeilen: ['\\(' + a.ausdruck + ' = ' + roh + (roh === sTex(erg) ? '' : ' = ' + sTex(erg)) + '\\).'] });
+    a.weg = a.schritte.flatMap(x => x.zeilen);
+    return a;
+  }
+}
+function pruefeWahl(a, e) {
+  const k = a.kandidaten[+e];
+  if (!k) return { status: 'format', text: 'Wähle einen Term.' };
+  if (!k.code) return { status: 'ok' };
+  return { status: 'falsch', code: k.code };
+}
+
 const THEMEN = {
   umrechnen: { name: 'Grad und Bogenmass', neu: umrechnenAufgabe },
   werte:     { name: 'Exakte Werte', neu: werteAufgabe },
   umkehr:    { name: 'Vom Wert zum Winkel', neu: umkehrAufgabe },
+  gleichung: { name: 'Gleichungen lösen', neu: gleichungAufgabe },
+  symmetrie: { name: 'Symmetrien', neu: symmetrieAufgabe },
+  terme:     { name: 'Terme vereinfachen', neu: termeAufgabe },
 };
 function aufgabe(themen, mass) { for (;;) { const a = THEMEN[pick(themen)].neu(mass); if (a) return a; } }
 
@@ -569,10 +855,14 @@ function vorschau(a, s) {
   if (a.art === 'rad') { const l = liesRad(s); if (l.leer || l.fehler || l.dezimal !== undefined) return ''; if (l.ohnePi) return '\\(\\frac{' + l.z + '}{' + l.n + '}\\)';
     const zz = Math.abs(l.z) === 1 ? '\\pi' : Math.abs(l.z) + '\\pi'; return '\\(' + (l.z === 0 ? '0' : (l.z < 0 ? '-' : '') + (l.n === 1 ? zz : '\\frac{' + zz + '}{' + l.n + '}')) + '\\)'; }
   if (a.art === 'grad') { const l = liesGrad(s); return l.g === undefined ? '' : '\\(' + l.g + '°\\)'; }
+  if (a.art === 'liste') { const l = liesListe(s, a.mass); return l.keine ? '\\(\\mathbb{L} = \\{\\,\\}\\)' : l.liste ? '\\(\\{' + l.liste.map(x => a.mass === 'rad' ? (x.exakt ? radTex(Math.round(x.g)) : x.roh) : x.g + '°').join(';\\, ') + '\\}\\)' : ''; }
   return '';
 }
 // → { status: 'ok' | 'fast' | 'falsch' | 'format', code?, text?, fehlt?, zuviel? }
 function pruefe(a, e) {
+  if (a.art === 'liste') return pruefeListe(a, e);
+  if (a.art === 'wf') return e === (a.wahr ? 'wahr' : 'falsch') ? { status: 'ok' } : { status: 'falsch', code: 'wfFalsch' };
+  if (a.art === 'wahl') return pruefeWahl(a, e);
   if (a.art === 'rad') {
     const l = liesRad(e);
     if (l.leer) return { status: 'format', text: 'Gib zuerst eine Antwort ein.' };
@@ -699,7 +989,8 @@ function kreisSvg({ punkte = false, phi = null, phis = null, f = null, mass: ms 
       const x1 = c + rr * Math.cos(a1 * Math.PI / 180), y1 = c - rr * Math.sin(a1 * Math.PI / 180), x2 = c + rr * Math.cos(a2 * Math.PI / 180), y2 = c - rr * Math.sin(a2 * Math.PI / 180);
       z += '<path d="M' + x1.toFixed(1) + ',' + y1.toFixed(1) + ' A' + rr + ',' + rr + ' 0 0 0 ' + x2.toFixed(1) + ',' + y2.toFixed(1) + '" fill="none" stroke="var(--lila)" stroke-width="2"/>';
       const am = (a1 + a2) / 2, lx = c + 50 * Math.cos(am * Math.PI / 180), ly = c - 50 * Math.sin(am * Math.PI / 180);
-      if (frei(lx, ly + 4, 'middle', ref + '°', pruefen)) z += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--lila)">' + ref + '°</text>';
+      const refT = (Math.round(ref * 10) / 10) + '°';
+      if (frei(lx, ly + 4, 'middle', refT, pruefen)) z += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-family="var(--mono)" font-size="11" fill="var(--lila)">' + refT + '</text>';
     }
     const mitSin = Math.abs(Y - 150) > 0.5, mitCos = Math.abs(X - 150) > 0.5;
     if (mitSin) z += '<line x1="' + X.toFixed(1) + '" y1="' + Y.toFixed(1) + '" x2="' + X.toFixed(1) + '" y2="150" stroke="var(--orange)" stroke-width="2.5"/>';
@@ -754,13 +1045,16 @@ function ergebnisTex(a) {
   if (a.art === 'rad') return a.ausdruck.replace('\\;?', radTex(a.grad));
   if (a.art === 'grad') return a.ausdruck.replace('\\;?', gradTex(a.grad));
   if (a.art === 'palette') return a.ausdruck.replace('\\;?', wertTex(a.loesung));
+  if (a.art === 'liste') return '\\mathbb{L} = \\{' + a.loesung.map(g => wTex(g, a.mass)).join(';\\, ') + (a.loesung.length ? '' : '\\,') + '\\}';
+  if (a.art === 'wf') return a.ausdruck + ' \\quad \\text{ist ' + (a.wahr ? 'wahr' : 'falsch') + '}';
+  if (a.art === 'wahl') return a.ausdruck + ' = ' + sTex(a.ergebnis);
   return '\\varphi \\in \\{' + a.loesung.map(g => winkelTex(g, a.mass)).join(';\\, ') + '\\}';
 }
 // Lösungsweg unter der Aufgabe: die ersten k Schritte; ohne k (Aufgabe abgeschlossen) alle, das Ergebnis und die
 // Skizze. Die Skizze kommt erst am Schluss, weil sie Punkt P bzw. die Lösungen zeigt und damit die Antwort vorwegnähme.
 function wegHtml(a, k) {
   const st = schrittListe(a), alle = k === undefined || k >= st.length;
-  const skizze = !alle ? '' : a.thema === 'werte' ? kreisSvg({ phi: a.grad, f: a.f }) : a.thema === 'umkehr' ? kreisSvg({ phis: a.loesung, f: a.f }) : '';
+  const skizze = !alle ? '' : a.thema === 'werte' ? kreisSvg({ phi: a.grad, f: a.f }) : a.thema === 'umkehr' || (a.thema === 'gleichung' && a.loesung.length) ? kreisSvg({ phis: a.loesung, f: a.f }) : a.thema === 'symmetrie' ? kreisSvg({ phis: [a.al, a.be], f: a.f }) : '';
   return (skizze ? '<div class="tr-bild">' + skizze + '</div>' : '')
     + st.slice(0, alle ? st.length : k).map((s, i) => '<div class="tr-schritt"><div class="tr-schritt-kopf">Schritt ' + (i + 1) + ' · ' + s.titel + '</div>'
       + s.zeilen.map(z => '<div class="tr-text">' + z + '</div>').join('') + '</div>').join('')
@@ -793,12 +1087,17 @@ function neueAufgabe() {
   $('ek-thema').textContent = THEMEN[a.thema].name;
   setzen($('ek-auftrag'), a.auftrag);
   setzen($('ek-ausdruck'), '\\[' + a.ausdruck + '\\]');
-  $('ek-antwort-eingabe').hidden = !(a.art === 'rad' || a.art === 'grad');
+  $('ek-antwort-eingabe').hidden = !(a.art === 'rad' || a.art === 'grad' || a.art === 'liste');
+  $('ek-antwort-wahl').hidden = !(a.art === 'wf' || a.art === 'wahl');
+  $('ek-antwort-wahl').classList.toggle('tr-kurz', a.art === 'wf');
+  if (a.art === 'wf') setzen($('ek-antwort-wahl'), '<button type="button" class="tr-wahl" data-v="wahr">wahr</button><button type="button" class="tr-wahl" data-v="falsch">falsch</button>');
+  if (a.art === 'wahl') setzen($('ek-antwort-wahl'), a.kandidaten.map((k, i) => '<button type="button" class="tr-wahl" data-v="' + i + '"><span class="tr-nr">' + (i + 1) + '</span><span>\\(' + k.tex + '\\)</span></button>').join(''));
   $('ek-antwort-palette').hidden = a.art !== 'palette';
   $('ek-antwort-kreis').hidden = a.art !== 'kreis';
   $('ek-kreis').hidden = a.art !== 'kreis';
   $('ek-arbeit').classList.toggle('ek-mitkreis', a.art === 'kreis'); $('ek-flaeche').classList.toggle('ek-kreismodus', a.art === 'kreis');
-  $('ek-hinweis').textContent = { rad: 'Zum Beispiel 5pi/6, -pi/4 oder 2pi (π geht auch).', grad: 'Zum Beispiel 150 oder 150°.', palette: '', kreis: '' }[a.art];
+  $('ek-hinweis').textContent = { rad: 'Zum Beispiel 5pi/6, -pi/4 oder 2pi (π geht auch).', grad: 'Zum Beispiel 150 oder 150°.', palette: '', kreis: '', wf: '', wahl: '',
+    liste: a.mass === 'rad' ? 'Lösungen mit ; trennen, zum Beispiel 0.412; 2.730 oder pi/6; 5pi/6. Keine Lösung: keine.' : 'Lösungen mit ; trennen, zum Beispiel 23.6; 156.4. Keine Lösung: keine.' }[a.art];
   if (a.art === 'palette') setzen($('ek-antwort-palette'), PALETTE.map(k => '<button type="button" class="tr-btn' + (k === 'nd' ? ' ek-nd' : '') + '" data-w="' + k + '">' + (k === 'nd' ? 'nicht definiert' : '\\(' + wertTex(k) + '\\)') + '</button>').join(''));
   if (a.art === 'kreis') { $('ek-kreis').innerHTML = kreisSvg({ punkte: true, mass: a.mass }); $('ek-kreis-pruefen').disabled = false; }
   const inp = $('ek-eingabe'); inp.value = ''; inp.disabled = false; $('ek-pruefen').disabled = false;
@@ -808,7 +1107,7 @@ function neueAufgabe() {
   $('ek-flaeche').scrollTop = 0;
   mjKette.then(kreisGroesse);
   zeigeZahlen();
-  if (a.art === 'rad' || a.art === 'grad') inp.focus({ preventScroll: true });
+  if (a.art === 'rad' || a.art === 'grad' || a.art === 'liste') inp.focus({ preventScroll: true });
 }
 function meldung(cls, html) {
   $('ek-rueck').className = 'tr-rueck ' + cls; setzen($('ek-rueck'), html);
@@ -826,7 +1125,7 @@ function abschliessen(gut) {
     const g = +p.dataset.g, soll = A.loesung.includes(g), an = gewaehlt.has(g);
     p.classList.remove('an'); p.classList.toggle('ok', soll && an); p.classList.toggle('fehlt', soll && !an); p.classList.toggle('zuviel', !soll && an);
   });
-  $('ek-antwort-palette').hidden = true; $('ek-antwort-kreis').hidden = true; $('ek-hinweis').textContent = '';
+  $('ek-antwort-palette').hidden = true; $('ek-antwort-kreis').hidden = true; $('ek-antwort-wahl').hidden = true; $('ek-hinweis').textContent = '';
   zeigeWeg();
   $('ek-weiter-box').hidden = false;
   zeigeSchrittKnopf();
@@ -838,6 +1137,9 @@ function loesungTex(a) {
   if (a.art === 'rad') return '\\(' + radTex(a.grad) + '\\)';
   if (a.art === 'grad') return '\\(' + gradTex(a.grad) + '\\)';
   if (a.art === 'palette') return '\\(' + wertTex(a.loesung) + '\\)';
+  if (a.art === 'liste') return '\\(\\mathbb{L} = \\{' + a.loesung.map(g => wTex(g, a.mass)).join(';\\, ') + (a.loesung.length ? '' : '\\,') + '\\}\\)';
+  if (a.art === 'wf') return '«' + (a.wahr ? 'wahr' : 'falsch') + '»';
+  if (a.art === 'wahl') return '\\(' + sTex(a.ergebnis) + '\\)';
   return '\\(' + a.loesung.map(g => winkelTex(g, a.mass)).join(';\\; ') + '\\)';
 }
 function antwort(e) {
@@ -854,11 +1156,13 @@ function antwort(e) {
     html += '<p>\\(' + winkelTex(A.grad, A.mass) + '\\) liegt im Quadranten ' + R[q] + ': ' + ['', 'alle positiv', 'nur der Sinus positiv', 'nur der Tangens positiv', 'nur der Cosinus positiv'][q] + '.</p>';
   }
   if (A.art === 'palette') { const b = $('ek-antwort-palette').querySelector('[data-w="' + e + '"]'); if (b) b.classList.add('ek-falsch'); }
+  if (A.art === 'wf' || A.art === 'wahl') { const b = $('ek-antwort-wahl').querySelector('[data-v="' + e + '"]'); if (b) { b.classList.add('tr-falsch'); b.disabled = true; } }
+  if (A.art === 'wf') { html += '<p>Die Aussage ist ' + (A.wahr ? 'wahr' : 'falsch') + '.</p>'; meldung('falsch', html); return abschliessen(false); }
   if (A.art === 'kreis' && r.zuviel && r.zuviel.length)
     html += '<p>' + r.zuviel.map(g => 'Bei \\(' + winkelTex(g, A.mass) + '\\) ist \\(\\' + A.f + '\\varphi = ' + wertTex(wert(A.f, g)) + '\\).').join(' ') + '</p>';
   if (versuch >= 2) { html += '<p>Richtig ist ' + loesungTex(A) + '.</p>'; meldung('falsch', html); return abschliessen(false); }
   meldung('falsch', html + '<p>Versuch es nochmals.</p>');
-  if (A.art === 'rad' || A.art === 'grad') $('ek-eingabe').select();
+  if (A.art === 'rad' || A.art === 'grad' || A.art === 'liste') $('ek-eingabe').select();
 }
 function bilanz() {
   clearInterval(tick);
@@ -897,6 +1201,7 @@ $('ek-kreis').addEventListener('keydown', e => {
   if (p && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (e.key === ' ') punktUmschalten(p); else antwort([...gewaehlt]); }
 });
 $('ek-kreis-pruefen').addEventListener('click', () => antwort([...gewaehlt]));
+$('ek-antwort-wahl').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b && !b.disabled) antwort(b.dataset.v); });
 $('ek-schritt').addEventListener('click', naechsterSchritt);
 $('ek-weiter').addEventListener('click', neueAufgabe);
 $('ek-neu').addEventListener('click', neueRunde);

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kennzahlentrainer — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Mittelwert, Median, Quartile und Boxplot an Zufallsdaten üben, relative Häufigkeiten und Ausreisser bestimmen oder eigene Daten mit Rechenweg auswerten.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/kennzahlentrainer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Kennzahlentrainer — Mittelwert, Median, Quartile und Boxplot üben">
+<meta property="og:description" content="Mittelwert, Median, Quartile und Boxplot an Zufallsdaten üben, relative Häufigkeiten und Ausreisser bestimmen oder eigene Daten mit Rechenweg auswerten.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/kennzahlentrainer.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/werkzeuge/kennzahlentrainer.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/werkzeuge/kennzahlentrainer.html",
+   "name": "Kennzahlentrainer — Mittelwert, Median, Quartile und Boxplot üben",
+   "description": "Mittelwert, Median, Quartile und Boxplot an Zufallsdaten üben, relative Häufigkeiten und Ausreisser bestimmen oder eigene Daten mit Rechenweg auswerten.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Mittelwert"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Median"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Quartile"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Boxplot"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Ausreisser"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Übung"
+    }
+   ],
+   "keywords": "Mathematik, Mittelwert, Median, Quartile, Boxplot, Ausreisser, Übung",
+   "learningResourceType": [
+    "Werkzeug",
+    "Übung"
+   ],
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer.css">
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+/* Kennzahlentrainer — Rahmen aus trainer.css, hier nur Seiteneigenes (Präfix kz-).
+   Boxplot wie in der Simulation Boxplot: Whisker orange, Box blau, Median dunkel, Ausreisser rot. */
+.kz-bild svg, #kz-bild svg, #kz-e-bild svg { display:block; width:100%; max-width:420px; height:auto; margin:4px auto 6px; }
+.kz-reihe-name { font-size:1.05rem; }
+.kz-einheit { font-family:var(--sans); color:var(--tinte-2); }
+#kz-eigen-knopf { margin-top:6px; }
+#kz-daten { flex:1 1 14em; width:auto; max-width:none; min-width:0; }
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap tr-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">WZ · Werkzeuge</div>
+      <h1 class="pt-h1">Kennzahlentrainer</h1>
+      <p class="pt-untertitel">Mittelwert, Median, Quartile, Boxplot, relative Häufigkeit und Ausreisser an Zufallsdaten üben, oder eigene Daten auswerten. Der Stoff dazu steht in <a href="../grundlagen/g4-3-masszahlen.html#definition">4.3 Masszahlen</a> und <a href="../grundlagen/g4-2-diagramme.html#darstellungen">4.2 Diagramme</a>.</p>
+    </div>
+
+<div class="tr-karte" id="kz-karte">
+  <div class="tr-aufgabe" id="kz-aufgabe">
+    <div class="tr-kopf">
+      <div class="tr-tags"><span class="tr-tag" id="kz-nr"></span><span class="tr-tag tr-thema" id="kz-thema"></span></div>
+      <button type="button" class="tr-naechster" id="kz-naechster" title="Das Werkzeug zeigt den laufenden Schritt (Taste N)">Nächster Schritt<span class="tr-zaehler tr-nur-taste">N</span></button>
+    </div>
+    <div class="tr-flaeche" id="kz-flaeche">
+      <p class="tr-auftrag" id="kz-auftrag"></p>
+      <div class="tr-ausdruck" id="kz-bild"></div>
+      <div class="tr-weg" id="kz-weg" aria-live="polite"></div>
+    </div>
+    <div class="tr-leiste">
+      <div id="kz-schritt">
+        <p class="tr-frage" id="kz-frage"></p>
+        <div id="kz-optionen" role="group" aria-label="Antwort wählen"></div>
+        <div id="kz-eingabe" hidden>
+          <div class="tr-reihe">
+            <label for="kz-wert" class="kz-reihe-name" id="kz-name"></label>
+            <input type="text" id="kz-wert" inputmode="decimal" autocomplete="off" spellcheck="false">
+            <span class="kz-einheit" id="kz-einheit"></span>
+            <button type="button" class="tr-btn" id="kz-pruefen">Prüfen<span class="tr-taste">Enter</span></button>
+          </div>
+          <div class="tr-hinweis" id="kz-hinweis"></div>
+        </div>
+      </div>
+      <div class="tr-rueck" id="kz-rueck" aria-live="polite"></div>
+      <div class="tr-weiter-box" id="kz-weiter-box" hidden>
+        <button type="button" class="tr-btn tr-weiter" id="kz-weiter">Nächste Aufgabe →<span class="tr-taste">Enter</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tr-aufgabe" id="kz-eigen" hidden>
+    <div class="tr-kopf">
+      <div class="tr-tags"><span class="tr-tag">Eigene Daten</span></div>
+      <button type="button" class="tr-naechster" id="kz-zurueck">Zu den Aufgaben</button>
+    </div>
+    <div class="tr-flaeche">
+      <p class="tr-auftrag">Gib deine Werte ein und drücke «Auswerten». Das Werkzeug zeigt den Rechenweg und den Boxplot.</p>
+      <div class="tr-ausdruck" id="kz-e-bild"></div>
+      <div class="tr-weg" id="kz-e-weg" aria-live="polite"></div>
+    </div>
+    <div class="tr-leiste">
+      <div class="tr-reihe">
+        <label for="kz-daten" class="tr-frage" style="margin:0">Werte</label>
+        <input type="text" id="kz-daten" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="z. B. 12, 7, 9.5, 14, 8, 11">
+        <button type="button" class="tr-btn" id="kz-auswerten">Auswerten<span class="tr-taste">Enter</span></button>
+      </div>
+      <div class="tr-hinweis">Werte mit Komma, Strichpunkt oder Leerzeichen trennen; Dezimalpunkt wie in 9.5. Mindestens 4 Werte.</div>
+      <div class="tr-rueck" id="kz-e-rueck" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="tr-bilanz" id="kz-bilanz" hidden></div>
+</div>
+
+<div class="block block-def">
+  <div class="block-titel">📘 So funktioniert der Trainer</div>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Die Daten sind jedes Mal neu.</p>
+  <ul>
+    <li><strong>Rechnen:</strong> Gib den Wert mit Dezimalpunkt ein. Typische Verwechslungen erkennt das Werkzeug, etwa den Median aus der unsortierten Liste, die Position statt des Werts oder die Spannweite statt der Quartilsdifferenz. Nach dem zweiten falschen Wert zeigt es die Rechnung.</li>
+    <li><strong>Entscheiden:</strong> Bei Aussagen zum Boxplot, bei Ausreissern und beim passenden Lagemass wählst du eine Antwort. Die Begründung erscheint gleich danach im Weg.</li>
+    <li><strong>Nächster Schritt:</strong> Das Werkzeug zeigt den laufenden Schritt. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehlgriff.</li>
+    <li><strong>Eigene Daten:</strong> Rechts unter den Themen. Das Werkzeug berechnet Mittelwert, Median, die fünf Kennzahlen, Spannweite, Quartilsdifferenz und Standardabweichung, prüft auf Ausreisser und zeichnet den Boxplot.</li>
+  </ul>
+  <p>Die Antworten wählst du auch mit den Zifferntasten, «Nächster Schritt» mit N. Am Ende der Runde siehst du, wo es geklemmt hat, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
+</div>
+
+<details class="block block-merksatz" style="margin-top:10px">
+  <summary class="block-titel" style="cursor:pointer">⭐ Die Kennzahlen auf einen Blick</summary>
+  <table class="ftb-tabelle" style="margin-top:8px">
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">Mittelwert</td><td style="text-align:left;font-family:var(--sans)">\(\bar{x} = \dfrac{x_1 + x_2 + \dots + x_n}{n}\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Median</td><td style="text-align:left;font-family:var(--sans)">mittlerer Wert der sortierten Liste; bei geradem \(n\) der Mittelwert der beiden mittleren Werte.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Quartile</td><td style="text-align:left;font-family:var(--sans)">\(Q_1\) ist der Median der unteren Hälfte, \(Q_3\) der Median der oberen Hälfte; bei ungeradem \(n\) gehört der Median zu keiner Hälfte. \(Q_0 = x_{\min}\), \(Q_2 = \tilde{x}\), \(Q_4 = x_{\max}\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Streumasse</td><td style="text-align:left;font-family:var(--sans)">Spannweite \(R = Q_4 - Q_0\), Quartilsdifferenz \(\text{QD} = Q_3 - Q_1\) (die Breite der Box).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Relative Häufigkeit</td><td style="text-align:left;font-family:var(--sans)">\(\dfrac{h}{n}\), in Prozent mal 100.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Ausreisser</td><td style="text-align:left;font-family:var(--sans)">mehr als \(1.5 \cdot \text{QD}\) über \(Q_3\) oder unter \(Q_1\). Bei Ausreissern beschreibt der Median die Mitte besser als der Mittelwert.</td></tr>
+    </tbody>
+  </table>
+</details>
+
+  </main>
+  <aside class="tr-seite">
+    <details id="kz-seite-det">
+      <summary>Runde und Themen · <span id="kz-kurz"></span></summary>
+      <div class="tr-gruppen">
+        <div class="tr-gruppe">
+          <div class="tr-g-titel">Runde</div>
+          <div class="tr-zahl"><span>Aufgabe</span><b id="kz-z-nr"></b></div>
+          <div class="tr-zahl"><span>Auf Anhieb</span><b id="kz-z-ok">0</b></div>
+          <div class="tr-zahl"><span>Fehler</span><b id="kz-z-fehl">0</b></div>
+          <div class="tr-zahl"><span>Zeit</span><b id="kz-z-zeit">0:00</b></div>
+          <div class="tr-neu" style="margin-top:6px"><button type="button" id="kz-neu">Neue Runde</button></div>
+        </div>
+        <div class="tr-gruppe" id="kz-themen">
+          <div class="tr-g-titel">Themen</div>
+        </div>
+        <div class="tr-gruppe">
+          <div class="tr-g-titel">Werkzeug</div>
+          <button type="button" class="tr-opt" id="kz-eigen-knopf" aria-pressed="false">Eigene Daten auswerten</button>
+        </div>
+      </div>
+    </details>
+  </aside>
+</div>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Kennzahlentrainer</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script src="../nav.js"></script>
+<script src="trainer.js"></script>
+<script>buildNav({ id: 'werkzeuge' });</script>
+<script>
+// ── KERN:ANFANG ─────────────────────────────────────────────────
+// Alles zwischen KERN:ANFANG und KERN:ENDE läuft ohne DOM; scripts/verify_kennzahlentrainer.js lädt genau diesen Block.
+// Konventionen wie in g4.3: Median der sortierten Liste; Quartile als Median der unteren bzw. oberen Hälfte, bei
+// ungeradem n ohne den Median selbst (Median-der-Hälften-Methode); Q0 = Minimum, Q4 = Maximum; QD = Q3 − Q1.
+// Ausreisser (g4.2, g4.3): mehr als 1.5 · QD über Q3 oder unter Q1.
+const zuf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const wahl = l => l[Math.floor(Math.random() * l.length)];
+const misch = l => { const a = l.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rund = (x, n = 4) => Math.round(x * 10 ** n) / 10 ** n;
+const zahl = (x, n = 2) => String(rund(x, n));
+const T = s => '\\(' + s + '\\)';
+const liste = a => a.map(v => zahl(v)).join(', ');
+
+// ── Statistik ──
+const sortiert = a => a.slice().sort((u, v) => u - v);
+const summe = a => a.reduce((u, v) => u + v, 0);
+const mittel = a => summe(a) / a.length;
+function median(s) { const n = s.length, m = Math.floor(n / 2); return n % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+const untereHaelfte = s => s.slice(0, Math.floor(s.length / 2));
+const obereHaelfte = s => s.slice(Math.ceil(s.length / 2));
+function kennzahlen(a) {
+  const s = sortiert(a), q1 = median(untereHaelfte(s)), q3 = median(obereHaelfte(s));
+  return { s, n: s.length, q0: s[0], q1, q2: median(s), q3, q4: s[s.length - 1], qd: q3 - q1, r: s[s.length - 1] - s[0], m: mittel(s) };
+}
+
+// ── Datensätze ── Ganzzahlen, Schlafdauer in halben Stunden; Werte etwa normal verteilt um die Mitte
+const KONTEXTE = [
+  { name: 'Lernzeiten in Minuten', lo: 10, hi: 90, s: 1, einheit: 'min' },
+  { name: 'Körpergrössen in cm', lo: 152, hi: 194, s: 1, einheit: 'cm' },
+  { name: 'Anzahl Nachrichten an einem Tag', lo: 0, hi: 60, s: 1, einheit: '' },
+  { name: 'Wartezeiten an einer Kasse in Minuten', lo: 1, hi: 16, s: 1, einheit: 'min' },
+  { name: 'Schlafdauer in Stunden', lo: 5, hi: 10, s: 0.5, einheit: 'h' },
+  { name: 'Punkte in einem Quiz', lo: 0, hi: 40, s: 1, einheit: '' },
+  { name: 'Velofahrten in einem Monat', lo: 0, hi: 30, s: 1, einheit: '' },
+];
+function wert(k, breite = 1) {
+  const mitte = (k.lo + k.hi) / 2, halb = (k.hi - k.lo) / 2 * breite;
+  const x = mitte + halb * (Math.random() + Math.random() - 1);
+  return Math.min(k.hi, Math.max(k.lo, Math.round(x / k.s) * k.s));
+}
+function datensatz(k, n, breite) { return Array.from({ length: n }, () => wert(k, breite)); }
+// Mittelwert mit höchstens zwei Dezimalen: notfalls einen Wert um einen Schritt verschieben
+function glattMittel(a, k) {
+  for (let t = 0; t < 60; t++) {
+    if (Number.isInteger(rund(summe(a) * 100 / a.length, 6))) return a;
+    const i = zuf(0, a.length - 1), neu = a[i] + (Math.random() < 0.5 ? -k.s : k.s);
+    if (neu >= k.lo && neu <= k.hi) a[i] = rund(neu);
+  }
+  return null;
+}
+
+// ── Aufgaben ── schritte: { id, typ: 'zahl' | 'wahl', name, frage, wert | ok, optionen, falle, tex | text, kopf }
+// Denkfehler-Werte, die mit der Lösung zusammenfallen, sind keine und fallen weg (filter in aufgabe()).
+const Z = (o) => Object.assign({ typ: 'zahl', einheit: '', falle: [] }, o);
+const WA = (o) => Object.assign({ typ: 'wahl' }, o);
+const JN = [['wahr', 'wahr'], ['falsch', 'falsch']];
+
+function aufgMitte() {
+  const k = wahl(KONTEXTE);
+  let a; do { a = glattMittel(datensatz(k, zuf(5, 13), 1), k); } while (!a || new Set(a).size < 4);
+  a = misch(a);
+  const K = kennzahlen(a), s = K.s, n = K.n, m = Math.floor(n / 2), ger = n % 2 === 0;
+  const urMitte = ger ? (a[m - 1] + a[m]) / 2 : a[m];
+  const fM = [[summe(a), 'Das ist die Summe. Für den Mittelwert teilst du sie noch durch \\(n = ' + n + '\\).'],
+    [summe(a) / (n - 1), 'Du hast durch \\(n - 1 = ' + (n - 1) + '\\) geteilt. Beim Mittelwert teilt man durch die Anzahl \\(n = ' + n + '\\).'],
+    [K.q2, 'Das ist der Median, nicht der Mittelwert.']];
+  const fMed = [[urMitte, 'Das ist die Mitte der Urliste. Der Median wird aus der sortierten Liste bestimmt: erst sortieren.'],
+    [(n + 1) / 2, 'Das ist die Position des Medians in der sortierten Liste, nicht sein Wert.'],
+    [K.m, 'Das ist der Mittelwert, nicht der Median.']];
+  if (ger) fMed.push([s[m - 1], 'Bei gerader Anzahl gibt es zwei mittlere Werte. Der Median ist ihr Mittelwert.'], [s[m], 'Bei gerader Anzahl gibt es zwei mittlere Werte. Der Median ist ihr Mittelwert.']);
+  const medTex = ger ? '\\tilde{x} = \\dfrac{' + zahl(s[m - 1]) + ' + ' + zahl(s[m]) + '}{2} = ' + zahl(K.q2) : '\\tilde{x} = ' + zahl(K.q2);
+  return { thema: 'mitte', art: ger ? 'mitte-gerade' : 'mitte-ungerade', daten: a, kontext: k,
+    auftrag: k.name + ' (\\(n = ' + n + '\\)): ' + liste(a) + '. Bestimme den Mittelwert und den Median.',
+    schritte: [
+      Z({ id: 'm', name: '\\bar{x}', kopf: 'Mittelwert', wert: K.m, falle: fM,
+        weg: ['\\bar{x} = \\dfrac{' + zahl(summe(a)) + '}{' + n + '} = ' + zahl(K.m)] }),
+      Z({ id: 'med', name: '\\tilde{x}', kopf: 'Median', wert: K.q2, falle: fMed,
+        weg: ['\\text{sortiert: } ' + liste(s).replace(/, /g, ',\\ '), (ger ? '\\text{Positionen } ' + m + ' \\text{ und } ' + (m + 1) + ':\\quad ' : '\\text{Position } \\tfrac{' + n + ' + 1}{2} = ' + (m + 1) + ':\\quad ') + medTex] })] };
+}
+
+function aufgQuartile() {
+  const k = wahl(KONTEXTE);
+  let a; do a = datensatz(k, zuf(7, 13), 1); while (new Set(a).size < 5);
+  a = misch(a);
+  const K = kennzahlen(a), s = K.s, n = K.n, u = untereHaelfte(s), o = obereHaelfte(s), ger = n % 2 === 0;
+  const mitMedianU = s.slice(0, Math.ceil(n / 2)), mitMedianO = s.slice(Math.floor(n / 2));
+  const hTex = (h, q, name) => '\\text{' + name + ': } ' + liste(h).replace(/, /g, ',\\ ') + '\\quad\\Rightarrow\\quad ' + q;
+  const q1Tex = 'Q_1 = ' + (u.length % 2 ? '' : '\\dfrac{' + zahl(u[u.length / 2 - 1]) + ' + ' + zahl(u[u.length / 2]) + '}{2} = ') + zahl(K.q1);
+  const q3Tex = 'Q_3 = ' + (o.length % 2 ? '' : '\\dfrac{' + zahl(o[o.length / 2 - 1]) + ' + ' + zahl(o[o.length / 2]) + '}{2} = ') + zahl(K.q3);
+  const fQ1 = [[K.q2, 'Das ist der Median der ganzen Liste. \\(Q_1\\) ist der Median der unteren Hälfte.'],
+    [(K.q0 + K.q2) / 2, 'Das ist die Mitte zwischen Minimum und Median. \\(Q_1\\) ist der Median der Werte der unteren Hälfte.'],
+    [median(untereHaelfte(a)), 'Du hast die Urliste halbiert. Zuerst sortieren, dann die untere Hälfte nehmen.']];
+  const fQ3 = [[(K.q2 + K.q4) / 2, 'Das ist die Mitte zwischen Median und Maximum. \\(Q_3\\) ist der Median der Werte der oberen Hälfte.'],
+    [median(obereHaelfte(a)), 'Du hast die Urliste halbiert. Zuerst sortieren, dann die obere Hälfte nehmen.']];
+  if (!ger) { fQ1.push([median(mitMedianU), 'Bei ungeradem \\(n\\) gehört der Median nicht zur unteren Hälfte.']); fQ3.push([median(mitMedianO), 'Bei ungeradem \\(n\\) gehört der Median nicht zur oberen Hälfte.']); }
+  return { thema: 'quartile', art: ger ? 'quartile-gerade' : 'quartile-ungerade', daten: a, kontext: k, bildNachher: true,
+    auftrag: k.name + ' (\\(n = ' + n + '\\)): ' + liste(a) + '. Bestimme die fünf Kennzahlen und die Quartilsdifferenz.',
+    schritte: [
+      Z({ id: 'q2', name: 'Q_2 = \\tilde{x}', kopf: 'Sortieren und Median', wert: K.q2,
+        falle: [[ger ? (a[n / 2 - 1] + a[n / 2]) / 2 : a[(n - 1) / 2], 'Das ist die Mitte der Urliste. Zuerst sortieren.'], [(n + 1) / 2, 'Das ist die Position, nicht der Wert.']].concat(ger ? [[s[n / 2 - 1], 'Bei gerader Anzahl ist der Median der Mittelwert der beiden mittleren Werte.']] : []),
+        weg: ['\\text{sortiert: } ' + liste(s).replace(/, /g, ',\\ '), 'Q_0 = x_{\\min} = ' + zahl(K.q0) + ',\\quad Q_2 = \\tilde{x} = ' + zahl(K.q2) + ',\\quad Q_4 = x_{\\max} = ' + zahl(K.q4)] }),
+      Z({ id: 'q1', name: 'Q_1', kopf: 'Unteres Quartil', wert: K.q1, falle: fQ1, weg: [hTex(u, q1Tex, 'untere Hälfte')] }),
+      Z({ id: 'q3', name: 'Q_3', kopf: 'Oberes Quartil', wert: K.q3, falle: fQ3, weg: [hTex(o, q3Tex, 'obere Hälfte')] }),
+      Z({ id: 'qd', name: '\\text{QD}', kopf: 'Quartilsdifferenz', wert: K.qd,
+        falle: [[K.r, 'Das ist die Spannweite \\(R = Q_4 - Q_0\\). Die Quartilsdifferenz ist \\(Q_3 - Q_1\\).'], [K.q3 + K.q1, 'Addiert statt subtrahiert: \\(\\text{QD} = Q_3 - Q_1\\).'], [K.q3 - K.q2, 'Das ist \\(Q_3 - Q_2\\). Die Quartilsdifferenz ist \\(Q_3 - Q_1\\).']],
+        weg: ['\\text{QD} = Q_3 - Q_1 = ' + zahl(K.q3) + ' - ' + zahl(K.q1) + ' = ' + zahl(K.qd)] })] };
+}
+
+// Boxplot lesen: Aussagen aus der Bedeutung der fünf Kennzahlen; der Selbsttest zählt in den Daten nach.
+function aufgBoxplot() {
+  const k = wahl(KONTEXTE.filter(x => x.s === 1 && x.hi - x.lo >= 40)), n = zuf(20, 40);   // breite Skala: wenige gleiche Werte
+  let a, K; do { a = datensatz(k, n, wahl([0.6, 0.8, 1])); K = kennzahlen(a); } while (K.qd < 4 * k.s || K.q2 - K.q1 < k.s || K.q3 - K.q2 < k.s || K.q1 - K.q0 < k.s || K.q4 - K.q3 < k.s);
+  const q = [K.q0, K.q1, K.q2, K.q3, K.q4], z = zahl, aus = [];
+  const S = (text, wahr, grund, pruef) => ({ text, wahr, grund, pruef });
+  const kandidaten = [
+    () => { const i = zuf(1, 3); return S('Etwa ' + 25 * i + ' % der Werte sind kleiner oder gleich ' + z(q[i]) + '.', true, z(q[i]) + ' ist \\(Q_' + i + '\\): Bis dorthin reichen etwa ' + 25 * i + ' % der Werte.', ['bis', q[i], 25 * i]); },
+    () => { const i = zuf(1, 3), p = 25 * i + wahl([-25, 25].filter(d => 25 * i + d > 0 && 25 * i + d < 100)); return S('Etwa ' + p + ' % der Werte sind kleiner oder gleich ' + z(q[i]) + '.', false, z(q[i]) + ' ist \\(Q_' + i + '\\): Bis dorthin reichen etwa ' + 25 * i + ' %, nicht ' + p + ' %.', ['bis', q[i], p]); },
+    () => { const [i, j] = wahl([[1, 3], [0, 2], [2, 4]]); return S('Etwa die Hälfte der Werte liegt zwischen ' + z(q[i]) + ' und ' + z(q[j]) + '.', true, 'Von \\(Q_' + i + '\\) bis \\(Q_' + j + '\\) sind es zwei Viertel, also etwa die Hälfte der Werte.', ['zwischen', q[i], q[j], 50]); },
+    () => { const [i, j] = wahl([[0, 1], [1, 2], [2, 3], [3, 4]]); return S('Etwa die Hälfte der Werte liegt zwischen ' + z(q[i]) + ' und ' + z(q[j]) + '.', false, 'Von \\(Q_' + i + '\\) bis \\(Q_' + j + '\\) ist es nur ein Viertel, also etwa 25 % der Werte.', ['zwischen', q[i], q[j], 50]); },
+    () => wahl([true, false]) ? S('Die Spannweite beträgt ' + z(K.r) + '.', true, '\\(R = Q_4 - Q_0 = ' + z(K.q4) + ' - ' + z(K.q0) + ' = ' + z(K.r) + '\\).', ['wert', 'R', K.r])
+      : S('Die Spannweite beträgt ' + z(K.qd) + '.', false, z(K.qd) + ' ist die Breite der Box, also die Quartilsdifferenz. Die Spannweite ist \\(R = Q_4 - Q_0 = ' + z(K.r) + '\\).', ['wert', 'R', K.qd]),
+    () => wahl([true, false]) ? S('Die Quartilsdifferenz beträgt ' + z(K.qd) + '.', true, '\\(\\text{QD} = Q_3 - Q_1 = ' + z(K.q3) + ' - ' + z(K.q1) + ' = ' + z(K.qd) + '\\): die Breite der Box.', ['wert', 'QD', K.qd])
+      : S('Die Quartilsdifferenz beträgt ' + z(K.r) + '.', false, z(K.r) + ' ist die Spannweite. Die Quartilsdifferenz ist die Breite der Box: \\(Q_3 - Q_1 = ' + z(K.qd) + '\\).', ['wert', 'QD', K.r]),
+    () => { const mb = (K.q1 + K.q3) / 2; return Math.abs(mb - K.q2) >= 1 && wahl([true, false]) ? S('Der Median beträgt ' + z(mb) + '.', false, z(mb) + ' ist die Mitte der Box. Der Median ist der Strich in der Box: ' + z(K.q2) + '.', ['wert', 'med', mb])
+      : S('Der Median beträgt ' + z(K.q2) + '.', true, 'Der Strich in der Box ist der Median: ' + z(K.q2) + '.', ['wert', 'med', K.q2]); },
+    () => { const l = K.q3 - K.q2 > K.q2 - K.q1; if (Math.abs((K.q3 - K.q2) - (K.q2 - K.q1)) < 2 * k.s) return null;
+      return S('Zwischen ' + z(l ? K.q2 : K.q1) + ' und ' + z(l ? K.q3 : K.q2) + ' liegen mehr Werte als zwischen ' + z(l ? K.q1 : K.q2) + ' und ' + z(l ? K.q2 : K.q3) + ', weil dieser Teil der Box länger ist.', false,
+        'Beide Teile der Box enthalten je etwa ein Viertel der Werte. Ein längerer Teil heisst: Die Werte liegen dort weiter auseinander, nicht: Es sind mehr.', ['vergleich', l ? K.q2 : K.q1, l ? K.q3 : K.q2, l ? K.q1 : K.q2, l ? K.q2 : K.q3]); },
+  ];
+  // Jede Aussage wird in den Daten nachgezählt; wo gleiche Werte das Bild verfälschen, wird sie nicht gestellt.
+  const anteil = f => 100 * a.filter(f).length / n;
+  const passt = st => {
+    const p = st.pruef; if (!p || p[0] === 'wert') return true;
+    if (p[0] === 'bis') { const x = anteil(v => v <= p[1]); return st.wahr ? Math.abs(x - p[2]) <= 12 : Math.abs(x - p[2]) >= 13; }
+    if (p[0] === 'zwischen') { const x = anteil(v => v >= p[1] && v <= p[2]); return st.wahr ? Math.abs(x - 50) <= 12 : x <= 38; }
+    return anteil(v => v >= p[1] && v <= p[2]) - anteil(v => v >= p[3] && v <= p[4]) <= 10;
+  };
+  const typen = misch(kandidaten.map((f, i) => i));
+  const gesehen = new Set();
+  for (const i of typen) {
+    if (aus.length === 3) break;
+    const art = [0, 0, 1, 1, 2, 3, 4, 5][i];
+    if (gesehen.has(art)) continue;
+    const st = kandidaten[i](); if (!st || !passt(st)) continue;
+    gesehen.add(art); aus.push(st);
+  }
+  return { thema: 'boxplot', art: 'boxplot', daten: a, kontext: k, bild: true,
+    auftrag: 'Der Boxplot fasst die Daten «' + k.name + '» von \\(n = ' + n + '\\) Personen zusammen. Sind die Aussagen wahr oder falsch?',
+    schritte: aus.map((st, i) => WA({ id: 'a' + i, kopf: 'Aussage ' + (i + 1), frage: '«' + st.text + '»', optionen: JN, ok: st.wahr ? 'wahr' : 'falsch', grund: st.grund, pruef: st.pruef,
+      weg: ['«' + st.text + '» ' + (st.wahr ? 'Wahr. ' : 'Falsch. ') + st.grund] })) };
+}
+
+// Relative Häufigkeit in Prozent, aus einer Urliste mit wenigen verschiedenen Werten
+const KATEGORIEN = [
+  { name: 'Anzahl Geschwister', werte: [0, 1, 2, 3, 4], gew: [3, 5, 4, 2, 1] },
+  { name: 'Anzahl Velofahrten an einem Wochenende', werte: [0, 1, 2, 3, 4, 5], gew: [2, 3, 4, 3, 2, 1] },
+  { name: 'Augenzahlen beim Würfeln', werte: [1, 2, 3, 4, 5, 6], gew: [1, 1, 1, 1, 1, 1] },
+  { name: 'Anzahl gelesener Bücher im letzten Monat', werte: [0, 1, 2, 3, 4], gew: [3, 4, 3, 2, 1] },
+];
+function aufgHaeufigkeit() {
+  const kat = wahl(KATEGORIEN), n = wahl([16, 20, 24, 25, 30, 32, 40]), summeGew = summe(kat.gew);
+  const a = Array.from({ length: n }, () => { let r = Math.random() * summeGew; for (let i = 0; i < kat.werte.length; i++) { r -= kat.gew[i]; if (r < 0) return kat.werte[i]; } return kat.werte[kat.werte.length - 1]; });
+  const art = wahl(['gleich', 'mindestens', 'hoechstens']), v = wahl(kat.werte.slice(1, -1));
+  const zaehl = f => a.filter(f).length;
+  const h = art === 'gleich' ? zaehl(x => x === v) : art === 'mindestens' ? zaehl(x => x >= v) : zaehl(x => x <= v);
+  if (h === 0 || h === n) return null;
+  const p = h / n * 100, frage = art === 'gleich' ? 'den Wert ' + v : art === 'mindestens' ? 'einen Wert von mindestens ' + v : 'einen Wert von höchstens ' + v;
+  const bed = art === 'gleich' ? 'x = ' + v : art === 'mindestens' ? 'x \\ge ' + v : 'x \\le ' + v;
+  const fH = art === 'gleich' ? [[zaehl(x => x !== v), 'Du hast die anderen Werte gezählt.']]
+    : art === 'mindestens' ? [[zaehl(x => x > v), '«Mindestens ' + v + '» schliesst ' + v + ' mit ein: \\(x \\ge ' + v + '\\).'], [zaehl(x => x < v), 'Das sind die Werte unter ' + v + '.']]
+    : [[zaehl(x => x < v), '«Höchstens ' + v + '» schliesst ' + v + ' mit ein: \\(x \\le ' + v + '\\).'], [zaehl(x => x > v), 'Das sind die Werte über ' + v + '.']];
+  return { thema: 'haeufigkeit', art: 'haeufigkeit-' + art, daten: a, kontext: kat, vergleich: art, v,
+    auftrag: kat.name + ' (\\(n = ' + n + '\\)): ' + liste(a) + '. Wie viele Prozent der Werte haben ' + frage + '?',
+    schritte: [
+      Z({ id: 'h', name: 'h', kopf: 'Absolute Häufigkeit', wert: h, falle: fH, weg: ['h = \\text{Anzahl Werte mit } ' + bed + ' = ' + h] }),
+      Z({ id: 'p', name: '\\dfrac{h}{n}', einheit: '%', kopf: 'Relative Häufigkeit in Prozent', wert: rund(p, 1), tol: 0.051,
+        falle: [[h / n, 'Das ist der Anteil als Dezimalzahl. In Prozent: mal 100.'], [h, 'Das ist die absolute Häufigkeit. Teile durch \\(n = ' + n + '\\) und rechne in Prozent um.'], [rund(100 - p, 1), 'Das ist der Anteil der übrigen Werte.']],
+        weg: ['\\dfrac{h}{n} = \\dfrac{' + h + '}{' + n + '} ' + (Number.isInteger(rund(p, 6)) ? '= ' : '\\approx ') + zahl(rund(h / n, 4), 4) + ' ' + (Number.isInteger(rund(p, 6)) ? '= ' : '\\approx ') + zahl(rund(p, 1), 1) + '\\,\\%'] })] };
+}
+
+// Ausreisser und Lagemass: eine Seite mit (oder ohne) einen weit entfernten Wert
+function aufgAusreisser() {
+  const k = wahl(KONTEXTE.filter(x => x.s === 1)), oben = Math.random() < 0.7, mit = Math.random() < 0.6;
+  for (let t = 0; t < 400; t++) {
+    const n = zuf(9, 13), a = datensatz(k, n - 1, 0.5);
+    const K0 = kennzahlen(a), sp = Math.max(1, K0.qd);
+    const x = mit ? (oben ? K0.q3 + sp * (2 + Math.random() * 2.5) : K0.q1 - sp * (2 + Math.random() * 2.5)) : (oben ? K0.q4 + k.s * zuf(0, 2) : K0.q0 - k.s * zuf(0, 2));
+    const xw = Math.round(x);
+    if (xw < 0) continue;
+    a.push(xw);
+    const K = kennzahlen(a), og = K.q3 + 1.5 * K.qd, ug = K.q1 - 1.5 * K.qd, rand = oben ? K.q4 : K.q0, grenze = oben ? og : ug;
+    const ist = oben ? rand > og : rand < ug, anderer = oben ? K.q0 < ug : K.q4 > og;
+    if (ist !== mit || anderer || K.qd < 2 || Math.abs(rand - grenze) < 1) continue;
+    if (!mit && Math.abs(K.m - K.q2) > 0.08 * K.r) continue;
+    if (mit && Math.abs(K.m - K.q2) < 0.5) continue;
+    const data = misch(a), z = zahl;
+    const lageOk = mit ? 'median' : 'beide';
+    return { thema: 'ausreisser', art: mit ? 'ausreisser-ja' : 'ausreisser-nein', daten: data, kontext: k, bild: true, mitAusreisser: mit, oben,
+      auftrag: k.name + ' (\\(n = ' + K.n + '\\)), sortiert: ' + liste(K.s) + '. Es ist \\(Q_1 = ' + z(K.q1) + '\\) und \\(Q_3 = ' + z(K.q3) + '\\). Ist der ' + (oben ? 'grösste' : 'kleinste') + ' Wert ein Ausreisser?',
+      schritte: [
+        Z({ id: 'qd', name: '\\text{QD}', kopf: 'Quartilsdifferenz', wert: K.qd, falle: [[K.r, 'Das ist die Spannweite. \\(\\text{QD} = Q_3 - Q_1\\).']], weg: ['\\text{QD} = Q_3 - Q_1 = ' + z(K.q3) + ' - ' + z(K.q1) + ' = ' + z(K.qd)] }),
+        Z({ id: 'g', name: oben ? 'Q_3 + 1.5 \\cdot \\text{QD}' : 'Q_1 - 1.5 \\cdot \\text{QD}', kopf: (oben ? 'Obere' : 'Untere') + ' Grenze', wert: grenze,
+          falle: oben ? [[K.q3 + K.qd, 'Du hast den Faktor 1.5 vergessen: Grenze \\(Q_3 + 1.5 \\cdot \\text{QD}\\).'], [K.q1 + 1.5 * K.qd, 'Die obere Grenze rechnet ab \\(Q_3\\), nicht ab \\(Q_1\\).'], [1.5 * K.q3, 'Mal 1.5 gehört an die Quartilsdifferenz, nicht an \\(Q_3\\).']]
+            : [[K.q1 - K.qd, 'Du hast den Faktor 1.5 vergessen: Grenze \\(Q_1 - 1.5 \\cdot \\text{QD}\\).'], [K.q1 + 1.5 * K.qd, 'Die untere Grenze liegt unter \\(Q_1\\): minus, nicht plus.'], [K.q3 - 1.5 * K.qd, 'Die untere Grenze rechnet ab \\(Q_1\\), nicht ab \\(Q_3\\).']],
+          weg: [(oben ? 'Q_3 + 1.5 \\cdot \\text{QD} = ' + z(K.q3) + ' + 1.5 \\cdot ' + z(K.qd) : 'Q_1 - 1.5 \\cdot \\text{QD} = ' + z(K.q1) + ' - 1.5 \\cdot ' + z(K.qd)) + ' = ' + z(grenze)] }),
+        WA({ id: 'aus', kopf: 'Ausreisser?', frage: 'Ist ' + T(z(rand)) + ' ein Ausreisser?', optionen: [['ja', 'ja'], ['nein', 'nein']], ok: mit ? 'ja' : 'nein',
+          grund: z(rand) + (mit ? (oben ? ' liegt über der Grenze ' : ' liegt unter der Grenze ') : (oben ? ' liegt nicht über der Grenze ' : ' liegt nicht unter der Grenze ')) + z(grenze) + (mit ? ': ein Ausreisser.' : ': kein Ausreisser.'),
+          weg: [T(z(rand) + (mit ? (oben ? ' \\gt ' : ' \\lt ') : (oben ? ' \\le ' : ' \\ge ')) + z(grenze)) + ': ' + (mit ? 'ein Ausreisser.' : 'kein Ausreisser.')] }),
+        WA({ id: 'lage', kopf: 'Lagemass', frage: 'Es ist ' + T('\\bar{x} = ' + z(rund(K.m, 2)) + (Number.isInteger(rund(K.m * 100, 6)) ? '' : '\\ldots')) + ' und ' + T('\\tilde{x} = ' + z(K.q2)) + '. Welches Lagemass beschreibt die Mitte dieser Daten gut?',
+          optionen: [['median', 'der Median'], ['mittel', 'der Mittelwert'], ['beide', 'beide etwa gleich gut']], ok: lageOk,
+          grund: mit ? 'Der Ausreisser zieht den Mittelwert mit, der Median bleibt robust: Er beschreibt die Mitte besser.' : 'Ohne Ausreisser und mit fast gleichem Mittelwert und Median sind beide geeignet.',
+          weg: [mit ? 'Ausreisser vorhanden: Median verwenden.' : 'Kein Ausreisser, \\(\\bar{x} \\approx \\tilde{x}\\): beide geeignet.'] })] };
+  }
+  return null;
+}
+
+const THEMEN = {
+  mitte: { name: 'Mittelwert und Median', neu: aufgMitte },
+  quartile: { name: 'Fünf Kennzahlen', neu: aufgQuartile },
+  boxplot: { name: 'Boxplot lesen', neu: aufgBoxplot },
+  haeufigkeit: { name: 'Relative Häufigkeit', neu: aufgHaeufigkeit },
+  ausreisser: { name: 'Ausreisser und Lagemass', neu: aufgAusreisser },
+};
+function aufgabe(themen) {
+  for (let t = 0; t < 100; t++) {
+    const a = THEMEN[wahl(themen)].neu();
+    if (!a) continue;
+    for (const s of a.schritte) if (s.typ === 'zahl') s.falle = s.falle.filter(f => isFinite(f[0]) && Math.abs(f[0] - s.wert) > (s.tol || 1e-9) + 1e-9)
+      .filter((f, i, l) => l.findIndex(g => Math.abs(g[0] - f[0]) < 1e-9) === i);
+    return a;
+  }
+  throw new Error('keine Aufgabe');
+}
+// Eingabe lesen: Punkt oder Komma, Einheit und Prozentzeichen erlaubt
+function lies(t) { const s = String(t).replace(/\s|%|min|cm|h/g, '').replace(',', '.'); return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : null; }
+function pruefe(s, eingabe) {
+  const v = lies(eingabe);
+  if (v === null) return { art: 'leer' };
+  const tol = (s.tol || 0) + 1e-9;
+  if (Math.abs(v - s.wert) <= tol) return { art: 'ok' };
+  const f = s.falle.find(x => Math.abs(x[0] - v) <= tol || Math.abs(rund(x[0], 2) - v) <= 1e-9);
+  return f ? { art: 'falle', text: f[1] } : { art: 'falsch' };
+}
+// Eigene Daten: Zahlen getrennt durch Komma, Strichpunkt oder Leerzeichen; Dezimalpunkt (ein Komma trennt immer)
+function liesDaten(t) {
+  const zahlen = String(t).trim().split(/[\s,;]+/).filter(x => x !== '').map(Number);
+  if (zahlen.some(x => !isFinite(x))) return { fehler: 'Nur Zahlen eingeben, getrennt durch Komma oder Leerzeichen; Dezimalpunkt wie in 4.5.' };
+  if (zahlen.length < 4) return { fehler: 'Bitte mindestens 4 Werte eingeben.' };
+  if (zahlen.length > 200) return { fehler: 'Höchstens 200 Werte.' };
+  return { zahlen };
+}
+const L_LAGE = ['../grundlagen/g4-3-masszahlen.html#definition', '4.3 Lagemasse'];
+const L_QUART = ['../grundlagen/g4-3-masszahlen.html#darstellungen', '4.3 Quartile und Quartilsdifferenz'];
+const L_BOX = ['../grundlagen/g4-2-diagramme.html#darstellungen', '4.2 Boxplot'];
+const L_HAEUF = ['../grundlagen/g4-2-diagramme.html#definition', '4.2 Häufigkeiten'];
+const L_ROBUST = ['../grundlagen/g4-3-masszahlen.html#theorie', '4.3 Robustheit'];
+const FEHLER = {
+  m: ['Mittelwert', L_LAGE], med: ['Median', L_LAGE], q2: ['Median', L_LAGE], q1: ['Unteres Quartil', L_QUART], q3: ['Oberes Quartil', L_QUART],
+  qd: ['Quartilsdifferenz', L_QUART], boxplot: ['Boxplot lesen', L_BOX], h: ['Absolute Häufigkeit', L_HAEUF], p: ['Relative Häufigkeit', L_HAEUF],
+  g: ['Grenze für Ausreisser', L_BOX], aus: ['Ausreisser erkennen', L_BOX], lage: ['Mittelwert oder Median?', L_ROBUST],
+};
+// ── KERN:ENDE ───────────────────────────────────────────────────
+
+// ── Boxplot als SVG ── Farben wie in der Simulation Boxplot: Whisker orange, Box blau, Median dunkel, Ausreisser rot
+const BF = { box: '#1a4f8a', box2: '#dce8f5', wh: '#b85c00', tinte: '#1d1d1b', grau: '#8a8578', rot: '#b3261e' };
+function schritte(lo, hi) {
+  const roh = (hi - lo) / 6, p = 10 ** Math.floor(Math.log10(roh || 1)), st = [1, 2, 2.5, 5, 10].map(f => f * p).find(f => f >= roh) || p * 10;
+  const a = Math.floor(lo / st) * st, b = Math.ceil(hi / st) * st, t = [];
+  for (let x = a; x <= b + 1e-9; x += st) t.push(rund(x, 6));
+  return t;
+}
+function boxplotSvg(K, mitAusreissern) {
+  const W = 400, H = 112, L = 24, R = 24, ticks = schritte(K.q0, K.q4), x0 = ticks[0], x1 = ticks[ticks.length - 1];
+  const X = v => L + (v - x0) / (x1 - x0 || 1) * (W - L - R), F = v => v.toFixed(1), y = 44, h = 34;
+  let lw = K.q0, hw = K.q4, aus = [];
+  if (mitAusreissern) {
+    const og = K.q3 + 1.5 * K.qd, ug = K.q1 - 1.5 * K.qd;
+    aus = K.s.filter(v => v > og || v < ug);
+    lw = K.s.find(v => v >= ug); hw = K.s.slice().reverse().find(v => v <= og);
+  }
+  let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Boxplot">';
+  o += '<line x1="' + L + '" y1="' + (H - 26) + '" x2="' + (W - R) + '" y2="' + (H - 26) + '" stroke="' + BF.grau + '" stroke-width="1.2"/>';
+  for (const t of ticks) o += '<line x1="' + F(X(t)) + '" y1="' + (H - 29) + '" x2="' + F(X(t)) + '" y2="' + (H - 23) + '" stroke="' + BF.grau + '"/><text x="' + F(X(t)) + '" y="' + (H - 8) + '" font-size="12" text-anchor="middle" fill="' + BF.grau + '">' + zahl(t) + '</text>';
+  o += '<line x1="' + F(X(lw)) + '" y1="' + y + '" x2="' + F(X(K.q1)) + '" y2="' + y + '" stroke="' + BF.wh + '" stroke-width="2"/>';
+  o += '<line x1="' + F(X(K.q3)) + '" y1="' + y + '" x2="' + F(X(hw)) + '" y2="' + y + '" stroke="' + BF.wh + '" stroke-width="2"/>';
+  for (const v of [lw, hw]) o += '<line x1="' + F(X(v)) + '" y1="' + (y - 10) + '" x2="' + F(X(v)) + '" y2="' + (y + 10) + '" stroke="' + BF.wh + '" stroke-width="2"/>';
+  o += '<rect x="' + F(X(K.q1)) + '" y="' + (y - h / 2) + '" width="' + F(X(K.q3) - X(K.q1)) + '" height="' + h + '" fill="' + BF.box2 + '" stroke="' + BF.box + '" stroke-width="2"/>';
+  o += '<line x1="' + F(X(K.q2)) + '" y1="' + (y - h / 2) + '" x2="' + F(X(K.q2)) + '" y2="' + (y + h / 2) + '" stroke="' + BF.tinte + '" stroke-width="3"/>';
+  for (const v of aus) o += '<circle cx="' + F(X(v)) + '" cy="' + y + '" r="4" fill="none" stroke="' + BF.rot + '" stroke-width="2"/>';
+  return o + '</svg>';
+}
+
+// ── Oberfläche ──
+const $ = id => document.getElementById(id);
+let mjKette = Promise.resolve();
+function setzen(el, html) {
+  mjKette = mjKette.then(() => {
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([el]);
+    el.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([el]);
+  }).catch(() => {});
+}
+const RUNDE = 10;
+let themen = new Set(Object.keys(THEMEN)), eigenStart = false;
+try {
+  const m = /thema=([a-z,]+)/.exec(location.hash);
+  if (m) { const t = m[1].split(',').filter(x => THEMEN[x]); if (t.length) themen = new Set(t); if (m[1].split(',').includes('eigene')) eigenStart = true; }
+} catch (e) {}
+const themenBox = $('kz-themen');
+for (const [k, t] of Object.entries(THEMEN)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tr-opt' + (themen.has(k) ? ' aktiv' : ''); b.dataset.t = k; b.textContent = t.name;
+  b.setAttribute('aria-pressed', String(themen.has(k)));
+  themenBox.appendChild(b);
+}
+
+let A = null, k = 0, weg = [], nr = 0, fertig = false, hilfe = false, start = 0, tick = null, fehlerInAufgabe = 0, fehlWert = 0, letztes = '';
+let stand = { ok: 0, fehl: 0, codes: {} };
+function zeit() { const s = Math.floor((Date.now() - start) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function zeigeZahlen() {
+  $('kz-z-nr').textContent = Math.min(nr, RUNDE) + ' / ' + RUNDE;
+  $('kz-z-ok').textContent = stand.ok;
+  $('kz-z-fehl').textContent = stand.fehl;
+  $('kz-z-zeit').textContent = zeit();
+  $('kz-kurz').textContent = Math.min(nr, RUNDE) + '/' + RUNDE + ' · ' + stand.ok + ' auf Anhieb';
+}
+const AUF = '<' + 'div class="tr-schritt">', ZU = '</' + 'div>';   // getrennt notiert, sonst zählt die div-Bilanz des Pre-Flights falsch
+const istTex = z => !/\\\(/.test(z) && !/\.$/.test(z);   // Textzeilen enthalten \( … \) oder enden mit einem Punkt
+const wegZeile = z => (istTex(z) ? '<div class="tr-zeile">\\(\\displaystyle ' + z + '\\)</div>' : '<div class="tr-text">' + z + '</div>');
+function wegHtml() {
+  let h = weg.map(w => AUF + '<div class="tr-schritt-kopf">' + w.kopf + '</div>' + w.zeilen.map(wegZeile).join('') + ZU).join('');
+  if (fertig && A.bildNachher) h += '<div class="tr-ergebnis">Die fünf Kennzahlen \\(' + ['Q_0', 'Q_1', 'Q_2', 'Q_3', 'Q_4'].map((q, i) => q + ' = ' + zahl([A.K.q0, A.K.q1, A.K.q2, A.K.q3, A.K.q4][i])).join(',\\ ') + '\\) ergeben den Boxplot:</div><div class="kz-bild">' + boxplotSvg(A.K, false) + '</div>';
+  return h;
+}
+const code = s => (A.thema === 'boxplot' ? 'boxplot' : s.id);
+function zeigeSchritt() {
+  setzen($('kz-weg'), wegHtml());
+  if (weg.length) mjKette.then(() => trNachUnten($('kz-flaeche'))); else $('kz-flaeche').scrollTop = 0;
+  if (fertig) { $('kz-schritt').hidden = true; return; }
+  $('kz-schritt').hidden = false;
+  const s = A.schritte[k], vor = A.schritte.length > 1 ? 'Schritt ' + (k + 1) + ' von ' + A.schritte.length + ': ' : '';
+  if (s.typ === 'wahl') {
+    setzen($('kz-frage'), vor + s.frage);
+    $('kz-eingabe').hidden = true; $('kz-optionen').hidden = false;
+    setzen($('kz-optionen'), '<div class="tr-wahlen tr-kurz">' + s.optionen.map(([v, t], i) => '<button type="button" class="tr-wahl" data-v="' + v + '"><span class="tr-nr">' + (i + 1) + '</span><span>' + t + '</span></button>').join('') + '</div>');
+    mjKette.then(() => { const b = $('kz-optionen').querySelector('.tr-wahl'); if (b) b.focus({ preventScroll: true }); });
+  } else {
+    setzen($('kz-frage'), vor + s.kopf);
+    $('kz-optionen').hidden = true; $('kz-eingabe').hidden = false;
+    setzen($('kz-name'), '\\(' + s.name + ' =\\)');
+    $('kz-einheit').textContent = s.einheit;
+    $('kz-wert').value = '';
+    $('kz-hinweis').textContent = s.tol ? 'Auf eine Dezimale gerundet, mit Dezimalpunkt, zum Beispiel 37.5.' : 'Genauer Wert mit Dezimalpunkt, zum Beispiel 4.25.';
+    mjKette.then(() => $('kz-wert').focus({ preventScroll: true }));
+  }
+}
+function meldung(cls, html) { $('kz-rueck').className = 'tr-rueck' + (cls ? ' ' + cls : ''); setzen($('kz-rueck'), html); }
+function neueAufgabe() {
+  if (nr >= RUNDE) return bilanz();
+  nr++;
+  let a; do a = aufgabe([...themen]); while (a.auftrag === letztes);
+  A = a; A.K = kennzahlen(a.daten); letztes = a.auftrag; k = 0; weg = []; fertig = false; hilfe = false; fehlerInAufgabe = 0; fehlWert = 0;
+  $('kz-nr').textContent = 'Aufgabe ' + nr + ' / ' + RUNDE;
+  $('kz-thema').textContent = THEMEN[a.thema].name;
+  setzen($('kz-auftrag'), a.auftrag);
+  $('kz-bild').innerHTML = a.thema === 'boxplot' ? boxplotSvg(A.K, false) : '';
+  meldung('', '');
+  $('kz-weiter-box').hidden = true; $('kz-naechster').disabled = false;
+  zeigeSchritt(); zeigeZahlen();
+}
+function fehler(c) { fehlerInAufgabe++; stand.fehl++; stand.codes[c] = (stand.codes[c] || 0) + 1; }
+function schrittFertig(vorher) {
+  const s = A.schritte[k];
+  weg.push({ kopf: 'Schritt ' + (k + 1) + ' · ' + s.kopf, zeilen: s.weg });
+  k++; fehlWert = 0;
+  if (k >= A.schritte.length) {
+    fertig = true;
+    if (A.thema === 'ausreisser') $('kz-bild').innerHTML = boxplotSvg(A.K, true);
+    const wie = fehlerInAufgabe ? 'Fertig, mit ' + fehlerInAufgabe + ' Fehlgriff' + (fehlerInAufgabe > 1 ? 'en' : '') + (hilfe ? ' und gezeigten Schritten.' : '.') : hilfe ? 'Fertig, mit gezeigten Schritten.' : '✓ Fertig — alles auf Anhieb.';
+    meldung(fehlerInAufgabe || hilfe ? 'fast' : 'richtig', (vorher || '') + '<p>' + wie + '</p>');
+    if (!fehlerInAufgabe && !hilfe) stand.ok++;
+    zeigeSchritt();
+    $('kz-weiter-box').hidden = false; $('kz-naechster').disabled = true;
+    zeigeZahlen();
+    mjKette.then(() => $('kz-weiter').focus());
+    return;
+  }
+  meldung(vorher ? (/^<p>✓/.test(vorher) ? 'richtig' : vorher.startsWith('<p>Gezeigt') ? 'fast' : 'falsch') : '', vorher || '');
+  zeigeSchritt();
+}
+const wertTex = s => zahl(s.wert, s.tol ? 1 : 2) + (s.einheit === '%' ? '\\,\\%' : s.einheit ? '\\text{ ' + s.einheit + '}' : '');
+function waehle(v) {
+  if (fertig) return;
+  const s = A.schritte[k];
+  if (s.typ !== 'wahl') return;
+  const b = $('kz-optionen').querySelector('[data-v="' + v + '"]');
+  if (!b || b.disabled) return;
+  if (v === s.ok) return schrittFertig('<p>✓ ' + s.grund + '</p>');
+  b.disabled = true; b.classList.add('tr-falsch'); fehler(code(s));
+  schrittFertig('<p>✗ ' + s.grund + '</p>');   // die Begründung nennt die Lösung, also gleich weiter
+}
+function pruefeWert() {
+  if (fertig) return;
+  const s = A.schritte[k];
+  if (s.typ !== 'zahl') return;
+  const e = pruefe(s, $('kz-wert').value);
+  if (e.art === 'leer') return meldung('fast', '<p>Gib eine Zahl ein, mit Dezimalpunkt.</p>');
+  if (e.art === 'ok') return schrittFertig('<p>✓ \\(' + s.name + ' = ' + wertTex(s) + '\\)</p>');
+  fehlWert++; fehler(code(s));
+  const html = '<p>✗ ' + (e.art === 'falle' ? e.text : 'Noch nicht. Rechne nach.') + '</p>';
+  if (fehlWert >= 2) return schrittFertig(html + '<p>So geht es: \\(' + s.name + ' = ' + wertTex(s) + '\\)</p>');
+  meldung('falsch', html);
+}
+function naechsterSchritt() {
+  if (fertig || !A) return;
+  hilfe = true;
+  schrittFertig('<p>Gezeigt: Schritt ' + (k + 1) + ' · ' + A.schritte[k].kopf + '</p>');
+  if (!fertig) $('kz-rueck').className = 'tr-rueck fast';
+}
+function bilanz() {
+  clearInterval(tick);
+  const top = Object.entries(stand.codes).sort((u, v) => v[1] - u[1]).slice(0, 3);
+  let html = '<h2>Runde fertig</h2><p>' + stand.ok + ' von ' + RUNDE + ' ohne Fehlgriff · ' + stand.fehl + ' Fehlgriffe · Zeit ' + zeit() + '</p>';
+  if (top.length) html += '<p>Wo es geklemmt hat:</p><ul>' + top.map(([c, n]) => '<li><strong>' + FEHLER[c][0] + '</strong>' + (n > 1 ? ' (' + n + '×)' : '') + ' — nachlesen in <a href="' + FEHLER[c][1][0] + '">' + FEHLER[c][1][1] + '</a></li>').join('') + '</ul>';
+  else if (stand.ok === RUNDE) html += '<p>Alles selbst und ohne Fehlgriff — stark.</p>';
+  html += '<div class="tr-weiter-box"><button type="button" class="tr-btn tr-weiter" id="kz-nochmal">Neue Runde</button></div>';
+  $('kz-aufgabe').hidden = true; $('kz-bilanz').hidden = false;
+  setzen($('kz-bilanz'), html);
+  mjKette.then(() => $('kz-nochmal').focus());
+}
+function neueRunde() {
+  nr = 0; stand = { ok: 0, fehl: 0, codes: {} }; letztes = '';
+  start = Date.now(); clearInterval(tick); tick = setInterval(zeigeZahlen, 1000);
+  zeigeEigen(false);
+  $('kz-aufgabe').hidden = false; $('kz-bilanz').hidden = true;
+  neueAufgabe();
+}
+
+// ── Eigene Daten: Kennzahlen mit Rechenweg und Boxplot ──
+function auswertung(zahlen) {
+  const K = kennzahlen(zahlen), s = K.s, n = K.n, m = Math.floor(n / 2), u = untereHaelfte(s), o = obereHaelfte(s);
+  const sd = n > 1 ? Math.sqrt(s.reduce((t, x) => t + (x - K.m) ** 2, 0) / (n - 1)) : 0;
+  const og = K.q3 + 1.5 * K.qd, ug = K.q1 - 1.5 * K.qd, aus = s.filter(v => v > og || v < ug);
+  const L = v => liste(v).replace(/, /g, ',\\ ');
+  const kurz = v => (v.length > 16 ? L(v.slice(0, 7)) + ',\\ \\ldots,\\ ' + L(v.slice(-7)) : L(v));
+  const blk = (kopf, zeilen) => AUF + '<div class="tr-schritt-kopf">' + kopf + '</div>' + zeilen.map(wegZeile).join('') + ZU;
+  const mz = (h, q) => (h.length % 2 ? '' : '\\dfrac{' + zahl(h[h.length / 2 - 1]) + ' + ' + zahl(h[h.length / 2]) + '}{2} = ') + zahl(q);
+  let h = blk('Sortieren', ['n = ' + n, '\\text{sortiert: } ' + kurz(s)]);
+  h += blk('Mittelwert', ['\\bar{x} = \\dfrac{' + zahl(summe(s), 4) + '}{' + n + '} ' + (Number.isInteger(rund(K.m * 100, 6)) ? '= ' : '\\approx ') + zahl(K.m)]);
+  h += blk('Median', [(n % 2 ? '\\text{Position } \\tfrac{' + n + ' + 1}{2} = ' + (m + 1) + ':\\quad \\tilde{x} = ' : '\\text{Positionen } ' + m + ' \\text{ und } ' + (m + 1) + ':\\quad \\tilde{x} = ') + mz(n % 2 ? [s[m]] : [s[m - 1], s[m]], K.q2)]);
+  h += blk('Quartile', ['\\text{untere Hälfte: } ' + kurz(u) + '\\quad\\Rightarrow\\quad Q_1 = ' + mz(u, K.q1), '\\text{obere Hälfte: } ' + kurz(o) + '\\quad\\Rightarrow\\quad Q_3 = ' + mz(o, K.q3)]);
+  h += blk('Fünf Kennzahlen und Streumasse', ['Q_0 = ' + zahl(K.q0) + ',\\ Q_1 = ' + zahl(K.q1) + ',\\ Q_2 = ' + zahl(K.q2) + ',\\ Q_3 = ' + zahl(K.q3) + ',\\ Q_4 = ' + zahl(K.q4),
+    'R = Q_4 - Q_0 = ' + zahl(K.r) + ',\\quad \\text{QD} = Q_3 - Q_1 = ' + zahl(K.qd) + (n > 1 ? ',\\quad s \\approx ' + zahl(sd) : '')]);
+  h += blk('Ausreisser', ['\\text{Grenzen: } Q_1 - 1.5 \\cdot \\text{QD} = ' + zahl(ug) + ',\\quad Q_3 + 1.5 \\cdot \\text{QD} = ' + zahl(og),
+    aus.length ? 'Ausreisser: ' + T(L(aus)) + '. Der Median beschreibt die Mitte hier besser als der Mittelwert.' : 'Keine Ausreisser.']);
+  return { html: h, K, aus };
+}
+function zeigeEigen(an) {
+  $('kz-eigen').hidden = !an; $('kz-aufgabe').hidden = an; $('kz-bilanz').hidden = true;
+  $('kz-eigen-knopf').setAttribute('aria-pressed', String(an)); $('kz-eigen-knopf').classList.toggle('aktiv', an);
+  if (an) { clearInterval(tick); mjKette.then(() => $('kz-daten').focus({ preventScroll: true })); }
+}
+function auswerten() {
+  const r = liesDaten($('kz-daten').value);
+  if (r.fehler) { $('kz-e-rueck').className = 'tr-rueck falsch'; $('kz-e-rueck').textContent = r.fehler; return; }
+  $('kz-e-rueck').className = 'tr-rueck'; $('kz-e-rueck').textContent = '';
+  const a = auswertung(r.zahlen);
+  $('kz-e-bild').innerHTML = boxplotSvg(a.K, a.aus.length > 0);
+  setzen($('kz-e-weg'), a.html);
+}
+
+$('kz-optionen').addEventListener('click', e => { const b = e.target.closest('.tr-wahl'); if (b) waehle(b.dataset.v); });
+$('kz-pruefen').addEventListener('click', pruefeWert);
+$('kz-wert').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pruefeWert(); } });
+$('kz-weiter').addEventListener('click', neueAufgabe);
+$('kz-naechster').addEventListener('click', naechsterSchritt);
+$('kz-neu').addEventListener('click', neueRunde);
+$('kz-bilanz').addEventListener('click', e => { if (e.target.closest('#kz-nochmal')) neueRunde(); });
+$('kz-eigen-knopf').addEventListener('click', () => { if ($('kz-eigen').hidden) { zeigeEigen(true); } else neueRunde(); });
+$('kz-zurueck').addEventListener('click', neueRunde);
+$('kz-auswerten').addEventListener('click', auswerten);
+$('kz-daten').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); auswerten(); } });
+themenBox.addEventListener('click', e => {
+  const b = e.target.closest('.tr-opt'); if (!b) return;
+  const t = b.dataset.t;
+  if (themen.has(t) && themen.size === 1) return;
+  if (themen.has(t)) themen.delete(t); else themen.add(t);
+  b.classList.toggle('aktiv', themen.has(t));
+  b.setAttribute('aria-pressed', String(themen.has(t)));
+  neueRunde();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey || !$('kz-eigen').hidden) return;
+  if (e.key === 'Enter' && fertig && !$('kz-weiter-box').hidden && !e.target.closest('button, a, summary')) { e.preventDefault(); neueAufgabe(); return; }
+  if (!fertig && A && A.schritte[k].typ === 'wahl' && /^[1-9]$/.test(e.key) && !$('kz-aufgabe').hidden) { const o = A.schritte[k].optionen[+e.key - 1]; if (o) { e.preventDefault(); waehle(o[0]); } }
+  if (!fertig && (e.key === 'n' || e.key === 'N') && !$('kz-aufgabe').hidden) { e.preventDefault(); naechsterSchritt(); }
+});
+const breit = matchMedia('(min-width: 901px)');
+function seiteOffen() { $('kz-seite-det').open = breit.matches; }
+if (breit.addEventListener) breit.addEventListener('change', seiteOffen);
+seiteOffen();
+function los() { neueRunde(); if (eigenStart) zeigeEigen(true); }
+if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(los);
+else window.addEventListener('load', los);
+</script>
+</body>
+</html>

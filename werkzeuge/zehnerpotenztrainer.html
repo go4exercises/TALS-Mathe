@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zehnerpotenztrainer — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Zahlen in wissenschaftlicher Notation schreiben, Summen mit verschiedenen Exponenten, Vorsilben, Zahlwörter und Flächen- und Volumeneinheiten umrechnen.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/zehnerpotenztrainer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Zehnerpotenztrainer — wissenschaftliche Notation, Vorsilben und Einheiten üben">
+<meta property="og:description" content="Zahlen in wissenschaftlicher Notation schreiben, Summen mit verschiedenen Exponenten, Vorsilben, Zahlwörter und Flächen- und Volumeneinheiten umrechnen.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/zehnerpotenztrainer.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/werkzeuge/zehnerpotenztrainer.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/werkzeuge/zehnerpotenztrainer.html",
+   "name": "Zehnerpotenztrainer — wissenschaftliche Notation, Vorsilben und Einheiten üben",
+   "description": "Zahlen in wissenschaftlicher Notation schreiben, Summen mit verschiedenen Exponenten, Vorsilben, Zahlwörter und Flächen- und Volumeneinheiten umrechnen.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Zehnerpotenzen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Wissenschaftliche Notation"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Vorsilben"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Einheiten"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Übung"
+    }
+   ],
+   "keywords": "Mathematik, Zehnerpotenzen, Wissenschaftliche Notation, Vorsilben, Einheiten, Übung",
+   "learningResourceType": [
+    "Werkzeug",
+    "Übung"
+   ],
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer.css">
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+/* Zehnerpotenztrainer — Rahmen aus trainer.css, hier nur Seiteneigenes (Präfix zp-).
+   Eingabe in wissenschaftlicher Notation: Mantisse, «· 10», Exponent hochgestellt. */
+.zp-feld { display:inline-flex; align-items:center; gap:6px; flex-wrap:nowrap; }
+.tr-reihe input.zp-m { width:6.5em; }
+.tr-reihe input.zp-n { width:3.6em; font-size:.85rem; padding:3px 6px; position:relative; top:-12px; }
+.zp-mal { font-size:1.05rem; }
+.zp-einheit { font-family:var(--sans); color:var(--tinte-2); }
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap tr-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">WZ · Werkzeuge</div>
+      <h1 class="pt-h1">Zehnerpotenztrainer</h1>
+      <p class="pt-untertitel">Zahlen in wissenschaftlicher Notation schreiben, Vorsilben und Zahlwörter lesen, Flächen und Volumen umrechnen. Der Stoff dazu steht in <a href="../grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#zehnerpotenzen">1.4 Zehnerpotenzen</a> und <a href="../grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#wissenschaftlich">1.4 Wissenschaftliche Notation</a>.</p>
+    </div>
+
+<div class="tr-karte" id="zp-karte">
+  <div class="tr-aufgabe" id="zp-aufgabe">
+    <div class="tr-kopf">
+      <div class="tr-tags"><span class="tr-tag" id="zp-nr"></span><span class="tr-tag tr-thema" id="zp-thema"></span></div>
+      <button type="button" class="tr-naechster" id="zp-schritt" title="Zeigt den Lösungsweg Schritt für Schritt">Nächster Schritt<span class="tr-zaehler" id="zp-schritt-zahl"></span></button>
+    </div>
+    <div class="tr-flaeche" id="zp-flaeche">
+      <p class="tr-auftrag" id="zp-auftrag"></p>
+      <div class="tr-ausdruck" id="zp-ausdruck"></div>
+      <div class="tr-weg" id="zp-weg" aria-live="polite"></div>
+    </div>
+    <div class="tr-leiste">
+      <div id="zp-antwort">
+        <div class="tr-reihe">
+          <span class="zp-feld" id="zp-wn">
+            <input type="text" class="zp-m" id="zp-m" autocomplete="off" inputmode="decimal" spellcheck="false" aria-label="Mantisse">
+            <span class="zp-mal">\(\cdot\,10\)</span>
+            <input type="text" class="zp-n" id="zp-n" autocomplete="off" inputmode="text" spellcheck="false" aria-label="Exponent">
+            <span class="zp-einheit" id="zp-einheit"></span>
+          </span>
+          <span class="zp-feld" id="zp-dez" hidden>
+            <input type="text" class="tr-lang" id="zp-d" autocomplete="off" inputmode="decimal" spellcheck="false" aria-label="Dezimalzahl">
+            <span class="zp-einheit" id="zp-einheit-d"></span>
+          </span>
+          <button type="button" class="tr-btn" id="zp-pruefen">Prüfen<span class="tr-taste">Enter</span></button>
+        </div>
+        <div class="tr-hinweis" id="zp-hinweis"></div>
+      </div>
+      <div class="tr-rueck" id="zp-rueck" aria-live="polite"></div>
+      <div class="tr-weiter-box" id="zp-weiter-box" hidden>
+        <button type="button" class="tr-btn tr-weiter" id="zp-weiter">Nächste Aufgabe →<span class="tr-taste">Enter</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tr-bilanz" id="zp-bilanz" hidden></div>
+</div>
+
+<div class="block block-def">
+  <div class="block-titel">📘 So funktioniert der Trainer</div>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Die meisten Antworten gibst du in wissenschaftlicher Notation ein: links die Mantisse, hochgestellt der Exponent.</p>
+  <ul>
+    <li><strong>Wissenschaftliche Notation:</strong> Dezimalzahlen umschreiben, zurück in Dezimalzahlen und Mantissen ausserhalb von 1 bis 10 normieren.</li>
+    <li><strong>Summen und Differenzen:</strong> Zahlen mit verschiedenen Exponenten zuerst auf denselben Exponenten bringen.</li>
+    <li><strong>Vorsilben und Zahlwörter:</strong> Piko bis Tera, dazu Million, Milliarde und Billion.</li>
+    <li><strong>Flächen und Volumen:</strong> Bei Flächen ist jede Stufe \(100\), bei Volumen \(1000\); Liter, Milliliter und Mikroliter sind Raummasse.</li>
+    <li><strong>Kurze Sachaufgaben:</strong> Einheiten angleichen, rechnen, normieren.</li>
+    <li><strong>Rückmeldung:</strong> Stimmt der Wert, aber die Mantisse liegt nicht zwischen 1 und 10, sagt es das Werkzeug, ohne Fehler zu zählen. Typische Verwechslungen erkennt es, etwa einen vertauschten Exponenten oder den Faktor 10 statt 100. Nach dem zweiten falschen Versuch zeigt es die Lösung.</li>
+    <li><strong>Nächster Schritt:</strong> deckt den Lösungsweg Schritt für Schritt auf. Die Aufgabe zählt dann nicht mehr als «auf Anhieb».</li>
+  </ul>
+  <p>Am Ende der Runde siehst du die erkannten Denkfehler, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
+</div>
+
+<details class="block block-merksatz" style="margin-top:10px">
+  <summary class="block-titel" style="cursor:pointer">⭐ Auf einen Blick</summary>
+  <table class="ftb-tabelle" style="margin-top:8px">
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">Wissenschaftliche Notation</td><td style="text-align:left;font-family:var(--sans)">\(a \cdot 10^{n}\) mit \(1 \le a \lt 10\): \(0.000\,047 = 4.7 \cdot 10^{-5}\), \(3\,200\,000 = 3.2 \cdot 10^{6}\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Vorsilben</td><td style="text-align:left;font-family:var(--sans)">Piko \(10^{-12}\), Nano \(10^{-9}\), Mikro \(10^{-6}\), Milli \(10^{-3}\), Kilo \(10^{3}\), Mega \(10^{6}\), Giga \(10^{9}\), Tera \(10^{12}\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Zahlwörter</td><td style="text-align:left;font-family:var(--sans)">Million \(10^{6}\), Milliarde \(10^{9}\), Billion \(10^{12}\). Das englische «billion» ist eine Milliarde.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Flächen und Volumen</td><td style="text-align:left;font-family:var(--sans)">\(1\,\text{m}^2 = 100\,\text{dm}^2\), \(1\,\text{m}^3 = 1000\,\text{dm}^3\); \(1\,\text{l} = 1\,\text{dm}^3\), \(1\,\text{ml} = 1\,\text{cm}^3\), \(1\,\mu\text{l} = 1\,\text{mm}^3\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Summe</td><td style="text-align:left;font-family:var(--sans)">\(3.2 \cdot 10^{5} + 4.5 \cdot 10^{3} = 3.2 \cdot 10^{5} + 0.045 \cdot 10^{5} = 3.245 \cdot 10^{5}\).</td></tr>
+    </tbody>
+  </table>
+</details>
+
+  </main>
+  <aside class="tr-seite">
+    <details id="zp-seite-det">
+      <summary>Runde und Themen · <span id="zp-kurz"></span></summary>
+      <div class="tr-gruppen">
+        <div class="tr-gruppe">
+          <div class="tr-g-titel">Runde</div>
+          <div class="tr-zahl"><span>Aufgabe</span><b id="zp-z-nr"></b></div>
+          <div class="tr-zahl"><span>Auf Anhieb</span><b id="zp-z-ok">0</b></div>
+          <div class="tr-zahl"><span>Fehler</span><b id="zp-z-fehl">0</b></div>
+          <div class="tr-zahl"><span>Zeit</span><b id="zp-z-zeit">0:00</b></div>
+          <div class="tr-neu" style="margin-top:6px"><button type="button" id="zp-neu">Neue Runde</button></div>
+        </div>
+        <div class="tr-gruppe" id="zp-themen">
+          <div class="tr-g-titel">Themen</div>
+        </div>
+      </div>
+    </details>
+  </aside>
+</div>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Zehnerpotenztrainer</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script src="../nav.js"></script>
+<script src="trainer.js"></script>
+<script>buildNav({ id: 'werkzeuge' });</script>
+<script>
+// ── KERN:ANFANG ─────────────────────────────────────────────────
+// Alles zwischen KERN:ANFANG und KERN:ENDE läuft ohne DOM; scripts/verify_zehnerpotenztrainer.js lädt genau diesen Block.
+// Gerechnet wird exakt: Eine Zahl ist { c, e } mit ganzzahligem BigInt c und dem Wert c · 10^e. Keine Gleitkommazahlen.
+const zuf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const wahl = l => l[Math.floor(Math.random() * l.length)];
+const p10 = k => 10n ** BigInt(k);
+function norm(z) {
+  let c = BigInt(z.c), e = z.e;
+  if (c === 0n) return { c: 0n, e: 0 };
+  while (c % 10n === 0n) { c /= 10n; e++; }
+  return { c, e };
+}
+const Z = (c, e = 0) => norm({ c: BigInt(c), e });
+const gleich = (a, b) => { a = norm(a); b = norm(b); return a.c === b.c && a.e === b.e; };
+const mal = (a, b) => norm({ c: a.c * b.c, e: a.e + b.e });
+const zehn = (a, k) => norm({ c: a.c, e: a.e + k });                  // a · 10^k
+function plus(a, b) { const e = Math.min(a.e, b.e); return norm({ c: a.c * p10(a.e - e) + b.c * p10(b.e - e), e }); }
+const minus = (a, b) => plus(a, { c: -b.c, e: b.e });
+function durch(a, b) {                                                 // exakt, sonst null
+  if (b.c === 0n) return null;
+  for (let k = 0; k <= 40; k++) { const z = a.c * p10(k); if (z % b.c === 0n) return norm({ c: z / b.c, e: a.e - k - b.e }); }
+  return null;
+}
+const stellen = c => (c < 0n ? -c : c).toString().length;
+function wiss(z) { z = norm(z); const d = stellen(z.c); return { m: norm({ c: z.c, e: -(d - 1) }), n: z.e + d - 1 }; }
+const kleiner = (a, b) => minus(a, b).c < 0n;
+const normiert = m => !kleiner(m, Z(1)) && kleiner(m, Z(10));
+// Dezimaldarstellung ohne Gruppen (für Vergleiche und Eingaben) und mit schmalen Abständen (für die Anzeige)
+function dez(z) {
+  z = norm(z);
+  const neg = z.c < 0n, s = (neg ? -z.c : z.c).toString();
+  let t;
+  if (z.e >= 0) t = s + '0'.repeat(z.e);
+  else if (s.length <= -z.e) t = '0.' + '0'.repeat(-z.e - s.length) + s;
+  else t = s.slice(0, s.length + z.e) + '.' + s.slice(s.length + z.e);
+  return (neg ? '-' : '') + t;
+}
+function gruppen(t, sep) {
+  const neg = t.startsWith('-'); if (neg) t = t.slice(1);
+  let [g, f] = t.split('.');
+  if (g.length > 4) g = g.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  if (f && f.length > 4) f = f.match(/.{1,3}/g).join(sep);
+  return (neg ? '-' : '') + g + (f ? '.' + f : '');
+}
+const dezTex = z => gruppen(dez(z), '\\,');
+const potTex = n => '10^{' + n + '}';
+const wnTex = (m, n) => dez(m) + ' \\cdot ' + potTex(n);
+const wissTex = z => { const w = wiss(z); return wnTex(w.m, w.n); };
+const T = s => '\\(' + s + '\\)';
+// Eingaben lesen: Leerzeichen und schmale Abstände dürfen stehen, Komma nicht (Dezimalpunkt)
+function liesZahl(s) {
+  s = String(s).replace(/[\s  ']/g, '').replace('−', '-');
+  if (s === '') return { fehler: 'leer' };
+  if (s.includes(',')) return { fehler: 'komma' };
+  const m = /^(-?)(\d*)(?:\.(\d+))?$/.exec(s);
+  if (!m || (m[2] === '' && !m[3])) return { fehler: 'format' };
+  const f = m[3] || '';
+  return { z: Z((m[1] ? '-' : '') + ((m[2] || '0') + f).replace(/^0+(?=\d)/, ''), -f.length) };
+}
+function liesExponent(s) {
+  s = String(s).replace(/\s/g, '').replace('−', '-').replace(/^\+/, '');
+  if (s === '') return { fehler: 'leer' };
+  return /^-?\d{1,3}$/.test(s) ? { n: parseInt(s, 10) } : { fehler: 'format' };
+}
+
+// ── Vorsilben, Zahlwörter, Einheiten ──
+const VORSILBEN = [['p', 'Piko', -12], ['n', 'Nano', -9], ['\\mu', 'Mikro', -6], ['m', 'Milli', -3], ['k', 'Kilo', 3], ['M', 'Mega', 6], ['G', 'Giga', 9], ['T', 'Tera', 12]];
+const GROESSEN = [['m', 'Meter'], ['g', 'Gramm'], ['W', 'Watt'], ['Hz', 'Hertz'], ['F', 'Farad'], ['V', 'Volt'], ['B', 'Byte']];
+const ZAHLWOERTER = [['Tausend', 3], ['Million', 6, 'Millionen'], ['Milliarde', 9, 'Milliarden'], ['Billion', 12, 'Billionen']];
+const vTex = (v, g) => (v === '\\mu' ? '\\mu' : '') + '\\text{' + (v === '\\mu' ? '' : v) + g + '}';
+// Einheiten als Zehnerpotenz der Grundeinheit (m, m², m³); Dimension 1, 2, 3
+const LAENGE = [['mm', -3], ['cm', -2], ['dm', -1], ['m', 0], ['km', 3]];
+const FLAECHE = [['mm^2', -6], ['cm^2', -4], ['dm^2', -2], ['m^2', 0], ['km^2', 6]];
+const VOLUMEN = [['mm^3', -9], ['cm^3', -6], ['dm^3', -3], ['m^3', 0], ['l', -3], ['ml', -6], ['\\mu l', -9]];
+const eTex = u => (u === '\\mu l' ? '\\mu\\text{l}' : '\\text{' + u.replace(/\^\d/, '') + '}' + (/\^/.test(u) ? u.slice(u.indexOf('^')) : ''));
+const mitE = (z, u) => dezTex(z) + '\\,' + eTex(u);
+
+// ── Erzeuger ── Eine Aufgabe: { thema, art: 'wn' | 'dez', auftrag, ausdruck (TeX), loesung, einheit (TeX), weg, falle }
+// falle: [Wert, Code, Text] — typische falsche Ergebnisse; der Selbsttest prüft, dass keiner gleich der Lösung ist.
+function zahlMitStellen(min, max) {                                    // 1 bis 3 geltende Ziffern, letzte nicht 0
+  let c; do c = zuf(min, max); while (c % 10 === 0); return c;
+}
+function aufgZuWiss() {
+  const c = wahl([zahlMitStellen(1, 9), zahlMitStellen(11, 99), zahlMitStellen(101, 999)]), d = String(c).length;
+  let n; do n = zuf(-8, 9); while (n === 0 || n === 1);
+  const m = Z(c, -(d - 1)), z = zehn(m, n), k = Math.abs(n);
+  return { thema: 'notation', art: 'wn', auftrag: 'Schreibe die Zahl in wissenschaftlicher Notation.', ausdruck: dezTex(z), loesung: z, einheit: '',
+    weg: [{ titel: 'Mantisse zwischen 1 und 10', zeilen: [{ text: 'Der Dezimalpunkt wandert ' + k + ' Stelle' + (k > 1 ? 'n' : '') + ' nach ' + (n > 0 ? 'links' : 'rechts') + ', bis genau eine Ziffer ungleich 0 vor ihm steht: Mantisse ' + T(dez(m)) + '.' }] },
+      { titel: 'Exponent', zeilen: [{ text: (n > 0 ? 'Die Zahl ist grösser als 10: Der Exponent ist positiv, ' : 'Die Zahl ist kleiner als 1: Der Exponent ist negativ, ') + T('n = ' + n) + '.' }, dezTex(z) + ' = ' + wnTex(m, n)] }],
+    falle: [[zehn(m, -n), 'vorzeichen', 'Das Vorzeichen des Exponenten ist vertauscht. ' + (n > 0 ? 'Grosse Zahlen haben einen positiven Exponenten.' : 'Zahlen zwischen 0 und 1 haben einen negativen Exponenten.')]] };
+}
+function aufgZuDez() {
+  const c = wahl([zahlMitStellen(1, 9), zahlMitStellen(11, 99), zahlMitStellen(101, 999)]), d = String(c).length;
+  let n; do n = zuf(-7, 8); while (n === 0);
+  const m = Z(c, -(d - 1)), z = zehn(m, n), k = Math.abs(n);
+  return { thema: 'notation', art: 'dez', auftrag: 'Schreibe die Zahl als Dezimalzahl.', ausdruck: wnTex(m, n), loesung: z, einheit: '',
+    weg: [{ titel: 'Dezimalpunkt verschieben', zeilen: [{ text: T(potTex(n)) + ': Der Dezimalpunkt wandert ' + k + ' Stelle' + (k > 1 ? 'n' : '') + ' nach ' + (n > 0 ? 'rechts' : 'links') + '; fehlende Stellen werden mit 0 aufgefüllt.' }, wnTex(m, n) + ' = ' + dezTex(z)] }],
+    falle: [[zehn(m, -n), 'vorzeichen', 'Der Dezimalpunkt ist in die falsche Richtung gewandert. ' + (n > 0 ? 'Ein positiver Exponent macht die Zahl grösser.' : 'Ein negativer Exponent macht die Zahl kleiner.')]] };
+}
+function aufgNormieren() {
+  const c = zahlMitStellen(11, 999), d = String(c).length;
+  const k = wahl([-2, -1, 1, 2]);                             // so weit ist die Mantisse verschoben
+  let n0; do n0 = zuf(-9, 9); while (n0 === 0);
+  const mN = Z(c, -(d - 1)), m0 = zehn(mN, k), z = zehn(m0, n0), n = n0 + k;
+  if (dez(m0).replace('-', '').length > 7) return aufgNormieren();
+  return { thema: 'notation', art: 'wn', auftrag: 'Die Mantisse liegt nicht zwischen 1 und 10. Schreibe die Zahl normiert.', ausdruck: wnTex(m0, n0), loesung: z, einheit: '',
+    weg: [{ titel: 'Mantisse normieren', zeilen: [dez(m0) + ' = ' + wnTex(mN, k)] },
+      { titel: 'Exponenten zusammenfassen', zeilen: [wnTex(m0, n0) + ' = ' + dez(mN) + ' \\cdot 10^{' + k + '} \\cdot 10^{' + n0 + '} = ' + wnTex(mN, n)] }],
+    falle: [[zehn(mN, n0), 'mitziehen', 'Die Mantisse ist verschoben, der Exponent aber nicht angepasst. Die Mantisse ist ' + (k > 0 ? 'kleiner' : 'grösser') + ' geworden, also muss der Exponent um ' + Math.abs(k) + ' ' + (k > 0 ? 'grösser' : 'kleiner') + ' werden.'],
+      [zehn(mN, n0 - k), 'mitziehen', 'Der Exponent ist in die falsche Richtung angepasst. Mantisse und Zehnerpotenz müssen zusammen denselben Wert behalten.']] };
+}
+function aufgSumme() {
+  const minusR = Math.random() < 0.4, dn = wahl([1, 2, 3, 4]);
+  let n1; do n1 = zuf(-6, 9); while (n1 === 0 || n1 === dn);   // kein Exponent 0
+  const n2 = n1 - dn;
+  const m1 = Z(zahlMitStellen(11, 99), -1), m2 = Z(zahlMitStellen(11, 99), -1);
+  const a = zehn(m1, n1), b = zehn(m2, n2), z = minusR ? minus(a, b) : plus(a, b);
+  const m2a = zehn(m2, -dn), s = minusR ? minus(m1, m2a) : plus(m1, m2a), op = minusR ? ' - ' : ' + ';
+  const w = wiss(z), weg = [
+    { titel: 'Auf denselben Exponenten bringen', zeilen: [wnTex(m2, n2) + ' = ' + wnTex(m2a, n1)] },
+    { titel: 'Mantissen ' + (minusR ? 'subtrahieren' : 'addieren'), zeilen: [wnTex(m1, n1) + op + wnTex(m2a, n1) + ' = (' + dez(m1) + op + dez(m2a) + ') \\cdot ' + potTex(n1) + ' = ' + wnTex(s, n1)] }];
+  if (!gleich(s, w.m)) weg.push({ titel: 'Mantisse normieren', zeilen: [wnTex(s, n1) + ' = ' + wnTex(w.m, w.n)] });
+  const falsch = minusR ? minus(m1, m2) : plus(m1, m2);
+  return { thema: 'summe', art: 'wn', auftrag: 'Berechne und gib das Ergebnis in wissenschaftlicher Notation an.', ausdruck: wnTex(m1, n1) + op + wnTex(m2, n2), loesung: z, einheit: '',
+    weg, falle: [[zehn(falsch, n1), 'summe', 'Die Mantissen sind ' + (minusR ? 'subtrahiert' : 'addiert') + ', obwohl die Exponenten verschieden sind. Zuerst beide Zahlen auf denselben Exponenten bringen.'],
+      [zehn(falsch, n2), 'summe', 'Die Mantissen sind ' + (minusR ? 'subtrahiert' : 'addiert') + ', obwohl die Exponenten verschieden sind. Zuerst beide Zahlen auf denselben Exponenten bringen.'],
+      [zehn(falsch, n1 + n2), 'summe', 'Bei einer ' + (minusR ? 'Differenz' : 'Summe') + ' werden die Exponenten nicht addiert — das gilt nur beim Multiplizieren.']] };
+}
+function aufgVorsilbe() {
+  const [v, name, k] = wahl(VORSILBEN), [g, gName] = wahl(GROESSEN.filter(x => x[0] !== 'B' || k > 0));
+  const c = wahl([zahlMitStellen(1, 9), zahlMitStellen(11, 99), zahlMitStellen(101, 999)]), x = Z(c, -zuf(0, String(c).length - 1));
+  const z = zehn(x, k), fal = [[zehn(x, -k), 'vorsilbe', name + ' steht für ' + T(potTex(k)) + ', das Vorzeichen des Exponenten ist vertauscht.']];
+  const nachbar = VORSILBEN.find(t => t[2] === (k > 0 ? k - 3 : k + 3) && t[2] !== 0);
+  if (nachbar) fal.push([zehn(x, nachbar[2]), 'vorsilbe', 'Das wäre ' + nachbar[1] + ' (' + T(potTex(nachbar[2])) + '). ' + name + ' steht für ' + T(potTex(k)) + '.']);
+  return { thema: 'vorsilben', art: 'wn', auftrag: 'Gib den Wert in ' + gName + ' (' + T('\\text{' + g + '}') + ') an, in wissenschaftlicher Notation.', ausdruck: dezTex(x) + '\\,' + vTex(v, g), loesung: z, einheit: '\\text{' + g + '}',
+    weg: [{ titel: 'Vorsilbe ersetzen', zeilen: [{ text: name + ' (' + T(v === '\\mu' ? '\\mu' : '\\text{' + v + '}') + ') steht für ' + T(potTex(k)) + '.' }, dezTex(x) + '\\,' + vTex(v, g) + ' = ' + dezTex(x) + ' \\cdot ' + potTex(k) + '\\,\\text{' + g + '}'] },
+      { titel: 'Normieren', zeilen: [dezTex(x) + ' \\cdot ' + potTex(k) + ' = ' + wissTex(z)] }], falle: fal };
+}
+function aufgVorsilbeZuVorsilbe() {
+  const [g, gName] = wahl([['m', 'Meter'], ['g', 'Gramm'], ['W', 'Watt']]);
+  const liste = VORSILBEN.filter(t => t[2] >= -9 && t[2] <= 9);
+  let a, b; do { a = wahl(liste); b = wahl(liste); } while (a === b);
+  const c = zahlMitStellen(1, 999), x = Z(c, -zuf(0, String(c).length - 1)), d = a[2] - b[2], z = zehn(x, d);
+  return { thema: 'vorsilben', art: 'wn', auftrag: 'Rechne um in ' + T(vTex(b[0], g)) + ', in wissenschaftlicher Notation.', ausdruck: dezTex(x) + '\\,' + vTex(a[0], g), loesung: z, einheit: vTex(b[0], g),
+    weg: [{ titel: 'Beide Vorsilben als Zehnerpotenz', zeilen: [{ text: a[1] + ' = ' + T(potTex(a[2])) + ', ' + b[1] + ' = ' + T(potTex(b[2])) + '.' }, '1\\,' + vTex(a[0], g) + ' = 10^{' + a[2] + ' - ' + (b[2] < 0 ? '(' + b[2] + ')' : b[2]) + '}\\,' + vTex(b[0], g) + ' = ' + potTex(d) + '\\,' + vTex(b[0], g)] },
+      { titel: 'Umrechnen und normieren', zeilen: [dezTex(x) + ' \\cdot ' + potTex(d) + ' = ' + wissTex(z)] }],
+    falle: [[zehn(x, -d), 'richtung', 'In die falsche Richtung umgerechnet. ' + (d > 0 ? 'Die neue Einheit ist kleiner, also wird die Masszahl grösser.' : 'Die neue Einheit ist grösser, also wird die Masszahl kleiner.')]] };
+}
+function aufgZahlwort() {
+  const [wort, k, mehr] = wahl(ZAHLWOERTER.slice(1)), c = zahlMitStellen(11, 999), x = Z(c, -zuf(0, String(c).length - 1));
+  const z = zehn(x, k), einz = gleich(x, Z(1));
+  const fal = [];
+  if (wort === 'Billion') fal.push([zehn(x, 9), 'billion', 'Eine Billion ist ' + T('10^{12}') + ' (tausend Milliarden). ' + T('10^{9}') + ' ist eine Milliarde — das englische «billion» bedeutet Milliarde.']);
+  if (wort === 'Milliarde') fal.push([zehn(x, 6), 'billion', 'Eine Milliarde ist ' + T('10^{9}') + ' (tausend Millionen), eine Million ' + T('10^{6}') + '.'], [zehn(x, 12), 'billion', 'Das wäre eine Billion. Eine Milliarde ist ' + T('10^{9}') + '.']);
+  if (wort === 'Million') fal.push([zehn(x, 9), 'billion', 'Das wäre eine Milliarde. Eine Million ist ' + T('10^{6}') + '.']);
+  return { thema: 'vorsilben', art: 'wn', auftrag: 'Schreibe die Zahl in wissenschaftlicher Notation.', ausdruck: dezTex(x) + '\\ \\text{' + (einz ? wort : mehr) + '}', loesung: z, einheit: '',
+    weg: [{ titel: 'Zahlwort als Zehnerpotenz', zeilen: [{ text: 'Eine ' + wort + ' ist ' + T(potTex(k)) + '.' }, dezTex(x) + '\\ \\text{' + (einz ? wort : mehr) + '} = ' + dezTex(x) + ' \\cdot ' + potTex(k) + ' = ' + wissTex(z)] }], falle: fal };
+}
+function aufgEinheit() {
+  const dim = wahl([2, 2, 3, 3, 3]), L = dim === 2 ? FLAECHE : VOLUMEN;
+  let a, b; do { a = wahl(L); b = wahl(L); } while (a[1] === b[1]);
+  const c = zahlMitStellen(1, 999), x = Z(c, -zuf(0, String(c).length - 1)), d = a[1] - b[1], z = zehn(x, d);
+  const fal = [[zehn(x, -d), 'richtung', 'In die falsche Richtung umgerechnet. ' + (d > 0 ? 'Die neue Einheit ist kleiner, also wird die Masszahl grösser.' : 'Die neue Einheit ist grösser, also wird die Masszahl kleiner.')]];
+  if (d % dim === 0) {   // nur zwischen Einheiten derselben Leiter: Faktor der Länge statt der Fläche bzw. des Volumens
+    fal.push([zehn(x, d / dim), dim === 2 ? 'flaeche' : 'volumen', 'Mit dem Faktor für Längen gerechnet. Bei ' + (dim === 2 ? 'Flächen ist jede Stufe ' + T('100') : 'Volumen ist jede Stufe ' + T('1000')) + ', weil jede Richtung einzeln umgerechnet wird.']);
+    if (dim === 3) fal.push([zehn(x, d * 2 / 3), 'volumen', 'Mit dem Faktor für Flächen gerechnet. Bei Volumen ist jede Stufe ' + T('1000') + ': drei Richtungen.']);
+    if (dim === 2) fal.push([zehn(x, d * 3 / 2), 'flaeche', 'Mit dem Faktor für Volumen gerechnet. Bei Flächen ist jede Stufe ' + T('100') + ': zwei Richtungen.']);
+  }
+  const hohl = ['l', 'ml', '\\mu l'].includes(a[0]) || ['l', 'ml', '\\mu l'].includes(b[0]);
+  const weg = [];
+  if (hohl) weg.push({ titel: 'Hohlmasse als Raummasse', zeilen: [{ text: T('1\\,\\text{l} = 1\\,\\text{dm}^3') + ', ' + T('1\\,\\text{ml} = 1\\,\\text{cm}^3') + ', ' + T('1\\,\\mu\\text{l} = 1\\,\\text{mm}^3') + '.' }] });
+  weg.push({ titel: 'Umrechnungsfaktor', zeilen: [{ text: 'Bei ' + (dim === 2 ? 'Flächen' : 'Volumen') + ' zählt jede Längenstufe ' + (dim === 2 ? 'zweimal' : 'dreimal') + ' (Faktor ' + T(dim === 2 ? '10^2 = 100' : '10^3 = 1000') + ').' }, '1\\,' + eTex(a[0]) + ' = ' + potTex(d) + '\\,' + eTex(b[0])] },
+    { titel: 'Umrechnen und normieren', zeilen: [mitE(x, a[0]) + ' = ' + dezTex(x) + ' \\cdot ' + potTex(d) + '\\,' + eTex(b[0]) + ' = ' + wissTex(z) + '\\,' + eTex(b[0])] });
+  return { thema: 'einheiten', art: 'wn', auftrag: 'Rechne um in ' + T(eTex(b[0])) + ', in wissenschaftlicher Notation.', ausdruck: mitE(x, a[0]), loesung: z, einheit: eTex(b[0]), weg, falle: fal };
+}
+// Kurze Sachaufgaben: Einheiten angleichen, rechnen, normieren. Alle Zahlen so gewählt, dass das Ergebnis exakt ist.
+const SACH = [
+  () => {   // Tropfen
+    const t = wahl([Z(5, -2), Z(4, -2), Z(25, -3)]), g = Z(zahlMitStellen(11, 99), -1), u = wahl([['m^3', 6], ['l', 3]]);
+    const gml = zehn(g, u[1]), z = durch(gml, t);
+    if (!z) return null;
+    return { ausdruck: '', auftrag: 'Ein Tropfen hat ein Volumen von ' + T(dezTex(t) + '\\,\\text{ml}') + '. Wie viele Tropfen braucht es für ' + T(mitE(g, u[0])) + '?', loesung: z, einheit: '\\text{Tropfen}',
+      weg: [{ titel: 'Einheiten angleichen', zeilen: [mitE(g, u[0]) + ' = ' + wissTex(gml) + '\\,\\text{ml}'] },
+        { titel: 'Teilen', zeilen: [ '\\dfrac{' + wissTex(gml) + '\\,\\text{ml}}{' + dezTex(t) + '\\,\\text{ml}} = ' + wissTex(z)] }],
+      falle: [[durch(g, t), 'einheit', 'Die Einheiten sind nicht angeglichen: ' + T(mitE(g, u[0])) + ' zuerst in ' + T('\\text{ml}') + ' umrechnen.']] };
+  },
+  () => {   // Licht
+    const v = Z(3, 8), t = zahlMitStellen(2, 59), u = wahl([['s', 1], ['min', 60]]), ts = mal(Z(t), Z(u[1])), z = mal(v, ts);
+    return { auftrag: 'Licht legt in einer Sekunde ' + T('3 \\cdot 10^{8}\\,\\text{m}') + ' zurück. Wie weit kommt es in ' + T(t + '\\,\\text{' + u[0] + '}') + '? Antwort in Metern.', loesung: z, einheit: '\\text{m}',
+      weg: (u[1] > 1 ? [{ titel: 'Zeit in Sekunden', zeilen: [t + '\\,\\text{min} = ' + dezTex(ts) + '\\,\\text{s}'] }] : []).concat([{ titel: 'Weg = Geschwindigkeit mal Zeit', zeilen: ['3 \\cdot 10^{8} \\cdot ' + dezTex(ts) + ' = ' + wissTex(z)] }]),
+      falle: u[1] > 1 ? [[mal(v, Z(t)), 'einheit', 'Die Minuten sind nicht in Sekunden umgerechnet.']] : [] };
+  },
+  () => {   // Speicher
+    const p = wahl([1, 2, 4, 8, 16]), dMB = wahl([Z(25, -1), Z(4), Z(5), Z(8), Z(125, -1)]);
+    const gesamt = Z(p, 12), datei = zehn(dMB, 6), z = durch(gesamt, datei);
+    if (!z) return null;
+    return { auftrag: 'Ein Speicher fasst ' + T(p + '\\,\\text{TB}') + ', eine Datei braucht ' + T(dezTex(dMB) + '\\,\\text{MB}') + '. Wie viele solche Dateien haben Platz? (' + T('1\\,\\text{TB} = 10^{12}') + ' Byte, ' + T('1\\,\\text{MB} = 10^{6}') + ' Byte)', loesung: z, einheit: '\\text{Dateien}',
+      weg: [{ titel: 'In Byte umrechnen', zeilen: [p + '\\,\\text{TB} = ' + wissTex(gesamt) + '\\,\\text{B}', dezTex(dMB) + '\\,\\text{MB} = ' + wissTex(datei) + '\\,\\text{B}'] },
+        { titel: 'Teilen', zeilen: ['\\dfrac{' + wissTex(gesamt) + '}{' + wissTex(datei) + '} = ' + wissTex(z)] }],
+      falle: [[durch(Z(p), dMB), 'einheit', 'Terabyte und Megabyte sind nicht in dieselbe Einheit umgerechnet.'], [durch(Z(p, 9), datei), 'vorsilbe', 'Tera steht für ' + T('10^{12}') + ', nicht ' + T('10^{9}') + '.']] };
+  },
+  () => {   // Zellen in einer Reihe
+    const l = wahl([2, 4, 5, 8, 25]), s = zahlMitStellen(1, 99), u = wahl([['cm', -2], ['mm', -3], ['m', 0]]);
+    const z = durch(Z(s, u[1]), Z(l, -6));
+    if (!z) return null;
+    return { auftrag: 'Eine Zelle ist ' + T(l + '\\,\\mu\\text{m}') + ' lang. Wie viele Zellen liegen hintereinander auf ' + T(s + '\\,\\text{' + u[0] + '}') + '?', loesung: z, einheit: '\\text{Zellen}',
+      weg: [{ titel: 'Beide Längen in Metern', zeilen: [l + '\\,\\mu\\text{m} = ' + wissTex(Z(l, -6)) + '\\,\\text{m}', s + '\\,\\text{' + u[0] + '} = ' + wissTex(Z(s, u[1])) + '\\,\\text{m}'] },
+        { titel: 'Teilen', zeilen: ['\\dfrac{' + wissTex(Z(s, u[1])) + '}{' + wissTex(Z(l, -6)) + '} = ' + wissTex(z)] }],
+      falle: [[durch(Z(s, u[1]), Z(l, -3)), 'vorsilbe', 'Mikro steht für ' + T('10^{-6}') + ', nicht ' + T('10^{-3}') + ' (das wäre Milli).'], [durch(Z(s), Z(l)), 'einheit', 'Die Einheiten sind nicht angeglichen: beide Längen zuerst in Meter umrechnen.']] };
+  },
+];
+function aufgSach() {
+  for (;;) { const a = wahl(SACH)(); if (a) return Object.assign({ thema: 'sach', art: 'wn', ausdruck: '' }, a); }
+}
+const THEMEN = {
+  notation: { name: 'Wissenschaftliche Notation', erz: [aufgZuWiss, aufgZuWiss, aufgZuDez, aufgNormieren] },
+  summe: { name: 'Summen und Differenzen', erz: [aufgSumme] },
+  vorsilben: { name: 'Vorsilben und Zahlwörter', erz: [aufgVorsilbe, aufgVorsilbeZuVorsilbe, aufgZahlwort] },
+  einheiten: { name: 'Flächen und Volumen', erz: [aufgEinheit] },
+  sach: { name: 'Kurze Sachaufgaben', erz: [aufgSach] },
+};
+function aufgabe(themen) {
+  const a = wahl(THEMEN[wahl(themen)].erz)();
+  // Denkfehler, deren Wert die Lösung ist, fallen weg; ergeben zwei denselben Wert, zählt der erste
+  a.falle = (a.falle || []).filter((f, i, l) => f[0] && !gleich(f[0], a.loesung) && l.findIndex(g => g[0] && gleich(g[0], f[0])) === i);
+  return a;
+}
+// Antwort prüfen. eingabe: { m, n } (wissenschaftliche Notation) bzw. { d } (Dezimalzahl).
+// Status: format | form (Wert stimmt, Mantisse nicht normiert) | ok | falsch (mit code, text)
+function pruefe(a, eingabe) {
+  let v, m;
+  if (a.art === 'dez') {
+    const r = liesZahl(eingabe.d);
+    if (r.fehler) return { status: 'format', text: r.fehler === 'komma' ? 'Bitte mit Dezimalpunkt schreiben, zum Beispiel 0.004.' : r.fehler === 'leer' ? 'Gib eine Zahl ein.' : 'Das ist keine Zahl. Nur Ziffern und ein Dezimalpunkt.' };
+    v = r.z;
+  } else {
+    const rm = liesZahl(eingabe.m), rn = liesExponent(eingabe.n);
+    if (rm.fehler) return { status: 'format', text: rm.fehler === 'komma' ? 'Mantisse bitte mit Dezimalpunkt, zum Beispiel 3.2.' : 'Gib die Mantisse ein, zum Beispiel 3.2.' };
+    if (rn.fehler) return { status: 'format', text: 'Gib den Exponenten als ganze Zahl ein, zum Beispiel -5.' };
+    m = rm.z; v = zehn(m, rn.n);
+  }
+  if (gleich(v, a.loesung)) {
+    if (a.art === 'wn' && !normiert(m)) return { status: 'form', text: 'Der Wert stimmt, aber die Mantisse muss zwischen 1 und 10 liegen: ' + T(wissTex(a.loesung)) + '.' };
+    return { status: 'ok' };
+  }
+  const f = a.falle.find(x => gleich(x[0], v));
+  if (f) return { status: 'falsch', code: f[1], text: f[2] };
+  for (let k = 1; k <= 3; k++) for (const s of [1, -1]) if (gleich(v, zehn(a.loesung, s * k)))
+    return { status: 'falsch', code: 'exponent', text: 'Die Ziffern stimmen, aber die Zahl ist ' + T('10^{' + k + '}') + '-mal zu ' + (s > 0 ? 'gross' : 'klein') + ': Der Exponent ist um ' + k + ' daneben.' };
+  return { status: 'falsch', code: 'sonst', text: 'Noch nicht.' };
+}
+const L_WISS = ['../grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#wissenschaftlich', '1.4 Wissenschaftliche Notation'];
+const L_ZEHN = ['../grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#zehnerpotenzen', '1.4 Zehnerpotenzen'];
+const L_EINH = ['../grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#clip-g1-4-einheiten', '1.4 Clip «Länge, Fläche, Volumen»'];
+const FEHLER = {
+  exponent: ['Exponent um eine oder mehr Stellen daneben', L_WISS], vorzeichen: ['Vorzeichen des Exponenten', L_WISS],
+  mitziehen: ['Mantisse verschoben, Exponent nicht passend angepasst', L_WISS], summe: ['Summe mit verschiedenen Exponenten', L_WISS],
+  vorsilbe: ['Vorsilbe falsch gelesen', L_ZEHN], billion: ['Million, Milliarde, Billion', L_ZEHN], richtung: ['In die falsche Richtung umgerechnet', L_EINH],
+  flaeche: ['Faktor bei Flächen', L_EINH], volumen: ['Faktor bei Volumen', L_EINH], einheit: ['Einheiten nicht angeglichen', L_EINH],
+};
+// ── KERN:ENDE ───────────────────────────────────────────────────
+
+// ── Oberfläche ──
+const $ = id => document.getElementById(id);
+let mjKette = Promise.resolve();
+function setzen(el, html) {
+  mjKette = mjKette.then(() => {
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([el]);
+    el.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([el]);
+  }).catch(() => {});
+}
+const RUNDE = 10;
+let themen = new Set(Object.keys(THEMEN));
+try {
+  const m = /thema=([a-z,]+)/.exec(location.hash);
+  if (m) { const t = m[1].split(',').filter(x => THEMEN[x]); if (t.length) themen = new Set(t); }
+} catch (e) {}
+const themenBox = $('zp-themen');
+for (const [k, t] of Object.entries(THEMEN)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tr-opt' + (themen.has(k) ? ' aktiv' : ''); b.dataset.t = k; b.textContent = t.name;
+  b.setAttribute('aria-pressed', String(themen.has(k)));
+  themenBox.appendChild(b);
+}
+
+let A = null, nr = 0, versuch = 0, fertig = false, start = 0, tick = null, fehlerInAufgabe = 0, letztes = '', gezeigt = 0;
+let stand = { ok: 0, fehl: 0, codes: {} };
+function zeit() { const s = Math.floor((Date.now() - start) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function zeigeZahlen() {
+  $('zp-z-nr').textContent = Math.min(nr, RUNDE) + ' / ' + RUNDE;
+  $('zp-z-ok').textContent = stand.ok;
+  $('zp-z-fehl').textContent = stand.fehl;
+  $('zp-z-zeit').textContent = zeit();
+  $('zp-kurz').textContent = Math.min(nr, RUNDE) + '/' + RUNDE + ' · ' + stand.ok + ' auf Anhieb';
+}
+const ergebnisTex = a => (a.art === 'dez' ? dezTex(a.loesung) : wissTex(a.loesung)) + (a.einheit ? '\\,' + a.einheit : '');
+const zeileHtml = w => typeof w === 'string' ? '<div class="tr-zeile">\\(\\displaystyle ' + w + '\\)</div>' : '<div class="tr-text">' + w.text + '</div>';
+const AUF = '<' + 'div class="tr-schritt">', ZU = '</' + 'div>';   // getrennt notiert, sonst zählt die div-Bilanz des Pre-Flights falsch
+// Lösungsweg unter der Aufgabe: die ersten k Schritte; ohne k alle und das Ergebnis
+function wegHtml(a, k) {
+  return a.weg.slice(0, k === undefined ? a.weg.length : k).map((s, i) =>
+      AUF + '<div class="tr-schritt-kopf">Schritt ' + (i + 1) + ' · ' + s.titel + '</div>' + s.zeilen.map(zeileHtml).join('') + ZU).join('')
+    + (k === undefined ? '<div class="tr-ergebnis">\\(\\displaystyle ' + ergebnisTex(a) + '\\)</div>' : '');
+}
+function zeigeWeg(k) { setzen($('zp-weg'), wegHtml(A, k)); mjKette.then(() => trNachUnten($('zp-flaeche'))); }
+function schrittKnopf() {
+  const n = A.weg.length;
+  $('zp-schritt-zahl').textContent = Math.min(gezeigt + 1, n) + '/' + n;
+  $('zp-schritt').disabled = fertig;
+}
+function meldung(cls, html) { $('zp-rueck').className = 'tr-rueck' + (cls ? ' ' + cls : ''); setzen($('zp-rueck'), html); }
+function neueAufgabe() {
+  if (nr >= RUNDE) return bilanz();
+  nr++;
+  let a; do a = aufgabe([...themen]); while (a.auftrag + a.ausdruck === letztes);
+  A = a; letztes = a.auftrag + a.ausdruck; versuch = 0; fertig = false; fehlerInAufgabe = 0; gezeigt = 0;
+  $('zp-nr').textContent = 'Aufgabe ' + nr + ' / ' + RUNDE;
+  $('zp-thema').textContent = THEMEN[a.thema].name;
+  setzen($('zp-auftrag'), a.auftrag);
+  setzen($('zp-ausdruck'), a.ausdruck ? '\\[' + a.ausdruck + '\\]' : '');
+  setzen($('zp-weg'), '');
+  meldung('', '');
+  const dez = a.art === 'dez';
+  $('zp-wn').hidden = dez; $('zp-dez').hidden = !dez;
+  ['zp-m', 'zp-n', 'zp-d'].forEach(id => { $(id).value = ''; $(id).disabled = false; });
+  $('zp-pruefen').disabled = false; $('zp-antwort').hidden = false;
+  setzen($('zp-einheit'), a.einheit ? '\\(' + a.einheit + '\\)' : '');
+  setzen($('zp-einheit-d'), a.einheit ? '\\(' + a.einheit + '\\)' : '');
+  $('zp-hinweis').textContent = dez ? 'Dezimalzahl mit Punkt, zum Beispiel 0.00047 oder 3200000.' : 'Mantisse mit Punkt, zum Beispiel 3.2; Exponent als ganze Zahl, zum Beispiel -5.';
+  $('zp-weiter-box').hidden = true;
+  schrittKnopf(); zeigeZahlen();
+  mjKette.then(() => (dez ? $('zp-d') : $('zp-m')).focus({ preventScroll: true }));
+}
+function abschliessen(gut) {
+  fertig = true;
+  ['zp-m', 'zp-n', 'zp-d'].forEach(id => { $(id).disabled = true; });
+  $('zp-pruefen').disabled = true; $('zp-antwort').hidden = true;
+  zeigeWeg();
+  $('zp-weiter-box').hidden = false;
+  schrittKnopf();
+  if (gut && !fehlerInAufgabe && !gezeigt) stand.ok++;
+  zeigeZahlen();
+  mjKette.then(() => $('zp-weiter').focus());
+}
+function antwort() {
+  if (fertig || !A) return;
+  const r = pruefe(A, A.art === 'dez' ? { d: $('zp-d').value } : { m: $('zp-m').value, n: $('zp-n').value });
+  if (r.status === 'format' || r.status === 'form') return meldung('fast', '<p>' + (r.status === 'form' ? '≈ ' : '') + r.text + '</p>');
+  if (r.status === 'ok') { meldung('richtig', '<p>✓ Richtig' + (fehlerInAufgabe || gezeigt ? '.' : ' — auf Anhieb.') + '</p>'); return abschliessen(true); }
+  versuch++; fehlerInAufgabe++; stand.fehl++;
+  stand.codes[r.code] = (stand.codes[r.code] || 0) + 1;
+  let html = '<p>✗ ' + (r.code !== 'sonst' ? '<strong>' + FEHLER[r.code][0] + '.</strong> ' : '') + r.text + '</p>';
+  if (versuch >= 2) { meldung('falsch', html + '<p>Richtig ist \\(' + ergebnisTex(A) + '\\).</p>'); return abschliessen(false); }
+  meldung('falsch', html + '<p>Versuch es nochmals' + (A.weg.length ? ' — oder lass dir mit «Nächster Schritt» den Weg zeigen' : '') + '.</p>');
+}
+// «Nächster Schritt»: deckt den Weg Schritt für Schritt auf; nach dem letzten ist die Aufgabe abgeschlossen
+function naechsterSchritt() {
+  if (fertig || !A) return;
+  gezeigt = Math.min(gezeigt + 1, A.weg.length);
+  if (gezeigt >= A.weg.length) { meldung('fast', '<p>Lösung Schritt für Schritt angesehen. Richtig ist \\(' + ergebnisTex(A) + '\\).</p>'); return abschliessen(false); }
+  zeigeWeg(gezeigt);
+  schrittKnopf();
+}
+function bilanz() {
+  clearInterval(tick);
+  const top = Object.entries(stand.codes).filter(([c]) => c !== 'sonst').sort((u, v) => v[1] - u[1]).slice(0, 3);
+  let html = '<h2>Runde fertig</h2><p>' + stand.ok + ' von ' + RUNDE + ' auf Anhieb richtig · ' + stand.fehl + ' Fehler · Zeit ' + zeit() + '</p>';
+  if (top.length) html += '<p>Erkannte Denkfehler:</p><ul>' + top.map(([c, n]) => '<li><strong>' + FEHLER[c][0] + '</strong>' + (n > 1 ? ' (' + n + '×)' : '') + ' — nachlesen in <a href="' + FEHLER[c][1][0] + '">' + FEHLER[c][1][1] + '</a></li>').join('') + '</ul>';
+  else if (stand.ok === RUNDE) html += '<p>Alles auf Anhieb — stark.</p>';
+  html += '<div class="tr-weiter-box"><button type="button" class="tr-btn tr-weiter" id="zp-nochmal">Neue Runde</button></div>';
+  $('zp-aufgabe').hidden = true; $('zp-bilanz').hidden = false;
+  setzen($('zp-bilanz'), html);
+  mjKette.then(() => $('zp-nochmal').focus());
+}
+function neueRunde() {
+  nr = 0; stand = { ok: 0, fehl: 0, codes: {} }; letztes = '';
+  start = Date.now(); clearInterval(tick); tick = setInterval(zeigeZahlen, 1000);
+  $('zp-aufgabe').hidden = false; $('zp-bilanz').hidden = true;
+  neueAufgabe();
+}
+$('zp-pruefen').addEventListener('click', antwort);
+['zp-m', 'zp-n', 'zp-d'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); antwort(); } }));
+$('zp-weiter').addEventListener('click', neueAufgabe);
+$('zp-schritt').addEventListener('click', naechsterSchritt);
+$('zp-neu').addEventListener('click', neueRunde);
+$('zp-bilanz').addEventListener('click', e => { if (e.target.closest('#zp-nochmal')) neueRunde(); });
+themenBox.addEventListener('click', e => {
+  const b = e.target.closest('.tr-opt'); if (!b) return;
+  const t = b.dataset.t;
+  if (themen.has(t) && themen.size === 1) return;
+  if (themen.has(t)) themen.delete(t); else themen.add(t);
+  b.classList.toggle('aktiv', themen.has(t));
+  b.setAttribute('aria-pressed', String(themen.has(t)));
+  neueRunde();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && fertig && !$('zp-weiter-box').hidden && !e.target.closest('input, button, a, summary')) { e.preventDefault(); neueAufgabe(); }
+});
+const breit = matchMedia('(min-width: 901px)');
+function seiteOffen() { $('zp-seite-det').open = breit.matches; }
+if (breit.addEventListener) breit.addEventListener('change', seiteOffen);
+seiteOffen();
+if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(neueRunde);
+else window.addEventListener('load', neueRunde);
+</script>
+</body>
+</html>

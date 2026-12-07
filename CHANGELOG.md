@@ -92,6 +92,24 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 7. Dezember 2026 · Vier neue Trainer, Einheitskreistrainer erweitert
+
+### Hinzugefügt
+
+- **`werkzeuge/zehnerpotenztrainer.html`**: wissenschaftliche Notation, Summen, Vorsilben, Zahlwörter, Flächen- und
+  Volumeneinheiten, Sachaufgaben. Baustein auf g1.4.
+- **`werkzeuge/parametertrainer.html`**: quadratische Gleichungen und Parabeln mit Parameter (Diskriminante, Grenzfall,
+  Bereich, Sonderfall vor \(x^2\)). Bausteine auf g2.2b und g3.3.
+- **`werkzeuge/steckbrieftrainer.html`**: Geraden und Parabeln aus Angaben aufstellen, Schnittpunkte und grösster Abstand.
+  Bausteine auf g3.2 und g3.3.
+- **`werkzeuge/kennzahlentrainer.html`**: Mittelwert, Median, Quartile, Boxplot, relative Häufigkeit, Ausreisser, eigene
+  Daten. Bausteine auf g4.2 und g4.3; neuer Bereich «4 Datenanalyse» in `werkzeuge.html`.
+- **Einheitskreistrainer** um «Gleichungen lösen», «Symmetrien» und «Terme vereinfachen» erweitert; Bausteine auf g5.4
+  (`#symmetrie`) und g5.5.
+- Kachel «Ansatz-Trainer» in `werkzeuge.html`, führt zur Animation in g2.M.
+
+---
+
 ## [2.0] — 30. November 2026 · Winkeltrainer und Kongruenztrainer
 
 ### Hinzugefügt

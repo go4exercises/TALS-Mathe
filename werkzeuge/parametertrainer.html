@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parametertrainer — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Quadratische Gleichungen mit Parameter: für welche Werte keine, eine oder zwei Lösungen? Diskriminante aufstellen, Grenzfall lösen, Bereich wählen, Sonderfall a = 0.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/parametertrainer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Parametertrainer — für welche Werte keine, eine oder zwei Lösungen?">
+<meta property="og:description" content="Quadratische Gleichungen mit Parameter: für welche Werte keine, eine oder zwei Lösungen? Diskriminante aufstellen, Grenzfall lösen, Bereich wählen, Sonderfall a = 0.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/parametertrainer.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/werkzeuge/parametertrainer.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/werkzeuge/parametertrainer.html",
+   "name": "Parametertrainer — für welche Werte keine, eine oder zwei Lösungen?",
+   "description": "Quadratische Gleichungen mit Parameter: für welche Werte keine, eine oder zwei Lösungen? Diskriminante aufstellen, Grenzfall lösen, Bereich wählen, Sonderfall a = 0.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Quadratische Gleichungen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Diskriminante"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Parameter"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Parabel"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Übung"
+    }
+   ],
+   "keywords": "Mathematik, Quadratische Gleichungen, Diskriminante, Parameter, Parabel, Übung",
+   "learningResourceType": [
+    "Werkzeug",
+    "Übung"
+   ],
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer.css">
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+/* Parametertrainer — Rahmen aus trainer.css, hier nur Seiteneigenes (Präfix pa-). */
+.pa-reihe-name { font-size:1.05rem; }
+.tr-bild svg { max-width:260px; }
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap tr-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">WZ · Werkzeuge</div>
+      <h1 class="pt-h1">Parametertrainer</h1>
+      <p class="pt-untertitel">Für welche Werte des Parameters hat eine quadratische Gleichung keine, eine oder zwei Lösungen? Der Stoff dazu steht in <a href="../grundlagen/g2-2b-quadratische-gleichungen.html#parameter">2.2b Parameterdiskussion</a> und <a href="../grundlagen/g3-3-quadratische-funktionen.html#diskriminante">3.3 Diskriminante</a>.</p>
+    </div>
+
+<div class="tr-karte" id="pa-karte">
+  <div class="tr-aufgabe" id="pa-aufgabe">
+    <div class="tr-kopf">
+      <div class="tr-tags"><span class="tr-tag" id="pa-nr"></span><span class="tr-tag tr-thema" id="pa-thema"></span></div>
+      <button type="button" class="tr-naechster" id="pa-naechster" title="Das Werkzeug zeigt den laufenden Schritt (Taste N)">Nächster Schritt<span class="tr-zaehler tr-nur-taste">N</span></button>
+    </div>
+    <div class="tr-flaeche" id="pa-flaeche">
+      <p class="tr-auftrag" id="pa-auftrag"></p>
+      <div class="tr-ausdruck" id="pa-ausdruck"></div>
+      <div class="tr-weg" id="pa-weg" aria-live="polite"></div>
+    </div>
+    <div class="tr-leiste">
+      <div id="pa-schritt">
+        <p class="tr-frage" id="pa-frage"></p>
+        <div id="pa-optionen" role="group" aria-label="Antwort wählen"></div>
+        <div id="pa-eingabe" hidden>
+          <div class="tr-reihe">
+            <label for="pa-wert" class="pa-reihe-name" id="pa-name"></label>
+            <input type="text" id="pa-wert" inputmode="decimal" autocomplete="off" spellcheck="false">
+            <button type="button" class="tr-btn" id="pa-pruefen">Prüfen<span class="tr-taste">Enter</span></button>
+            <button type="button" class="tr-btn" id="pa-nie">\(D\) wird nie null</button>
+          </div>
+          <div class="tr-hinweis" id="pa-hinweis">Exakt eingeben: ganze Zahl oder Bruch wie -4/3; zwei Werte mit Semikolon, etwa -4; 4 oder ±4.</div>
+        </div>
+      </div>
+      <div class="tr-rueck" id="pa-rueck" aria-live="polite"></div>
+      <div class="tr-weiter-box" id="pa-weiter-box" hidden>
+        <button type="button" class="tr-btn tr-weiter" id="pa-weiter">Nächste Aufgabe →<span class="tr-taste">Enter</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tr-bilanz" id="pa-bilanz" hidden></div>
+</div>
+
+<div class="block block-def">
+  <div class="block-titel">📘 So funktioniert der Trainer</div>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Gefragt ist immer, für welche Werte des Parameters eine quadratische Gleichung keine, genau eine oder zwei Lösungen hat. Geometrisch heisst das: Die Parabel hat mit der \(x\)-Achse oder einer Geraden keinen, einen oder zwei Punkte gemeinsam.</p>
+  <ul>
+    <li><strong>Gleichsetzen</strong> (nur bei Parabel und Gerade): Parabel minus Gerade gleich null.</li>
+    <li><strong>Sonderfall</strong> (nur wenn der Parameter vor \(x^2\) steht): Für den Wert, bei dem \(x^2\) wegfällt, ist die Gleichung linear. Diesen Fall untersuchst du zuerst.</li>
+    <li><strong>Diskriminante:</strong> \(D = b^2 - 4 \cdot a \cdot c\) mit dem Parameter darin.</li>
+    <li><strong>Grenzfall:</strong> Wo ist \(D = 0\)? Gib den Wert oder die Werte exakt ein. Wird \(D\) nie null, drückst du die Taste dafür.</li>
+    <li><strong>Bedingung:</strong> Zwei Lösungen heisst \(D \gt 0\), genau eine heisst \(D = 0\) (berühren), keine heisst \(D \lt 0\). Wähle den passenden Bereich. Am Ende siehst du ihn auch als Menge und, bei Parabeln, eine Skizze für einen Wert daraus.</li>
+    <li><strong>Rückmeldung:</strong> ✓ richtig. ✗ mit dem erkannten Denkfehler, beim zweiten Fehlgriff ein Tipp, beim dritten die Lösung. Beim Grenzfall zeigt das Werkzeug die Rechnung nach dem zweiten falschen Wert.</li>
+    <li><strong>Nächster Schritt:</strong> Das Werkzeug zeigt den laufenden Schritt. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehlgriff.</li>
+  </ul>
+  <p>Die Antworten wählst du auch mit den Zifferntasten, «Nächster Schritt» mit N. Am Ende der Runde siehst du, wo es geklemmt hat, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
+</div>
+
+<details class="block block-merksatz" style="margin-top:10px">
+  <summary class="block-titel" style="cursor:pointer">⭐ Die Fälle auf einen Blick</summary>
+  <table class="ftb-tabelle" style="margin-top:8px">
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">\(D \gt 0\)</td><td style="text-align:left;font-family:var(--sans)">zwei verschiedene Lösungen; die Parabel schneidet die \(x\)-Achse bzw. die Gerade zweimal.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">\(D = 0\)</td><td style="text-align:left;font-family:var(--sans)">eine doppelte Lösung; die Parabel berührt.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">\(D \lt 0\)</td><td style="text-align:left;font-family:var(--sans)">keine reelle Lösung, \(\mathbb{L} = \{\,\}\); kein gemeinsamer Punkt.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Parameter vor \(x^2\)</td><td style="text-align:left;font-family:var(--sans)">Den Wert, für den \(a = 0\) wird, zuerst separat: Dann ist die Gleichung linear und hat genau eine Lösung, sofern der Koeffizient von \(x\) nicht auch null ist.</td></tr>
+    </tbody>
+  </table>
+</details>
+
+  </main>
+  <aside class="tr-seite">
+    <details id="pa-seite-det">
+      <summary>Runde und Themen · <span id="pa-kurz"></span></summary>
+      <div class="tr-gruppen">
+        <div class="tr-gruppe">
+          <div class="tr-g-titel">Runde</div>
+          <div class="tr-zahl"><span>Aufgabe</span><b id="pa-z-nr"></b></div>
+          <div class="tr-zahl"><span>Auf Anhieb</span><b id="pa-z-ok">0</b></div>
+          <div class="tr-zahl"><span>Fehler</span><b id="pa-z-fehl">0</b></div>
+          <div class="tr-zahl"><span>Zeit</span><b id="pa-z-zeit">0:00</b></div>
+          <div class="tr-neu" style="margin-top:6px"><button type="button" id="pa-neu">Neue Runde</button></div>
+        </div>
+        <div class="tr-gruppe" id="pa-themen">
+          <div class="tr-g-titel">Themen</div>
+        </div>
+      </div>
+    </details>
+  </aside>
+</div>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Parametertrainer</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script src="../nav.js"></script>
+<script src="trainer.js"></script>
+<script>buildNav({ id: 'werkzeuge' });</script>
+<script>
+// ── KERN:ANFANG ─────────────────────────────────────────────────
+// Alles zwischen KERN:ANFANG und KERN:ENDE läuft ohne DOM; scripts/verify_parametertrainer.js lädt genau diesen Block.
+// Eine Gleichung A(k)·x² + B(k)·x + C(k) = 0, jeder Koeffizient linear im Parameter: [c0, c1] heisst c0 + c1·k.
+// Gerechnet wird exakt mit Brüchen. Die Antwort auf «für welche k …» ist eine Vereinigung von «Zellen» der Zahlengeraden:
+// offene Intervalle zwischen den kritischen Werten und die kritischen Werte selbst.
+const zuf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const wahl = l => l[Math.floor(Math.random() * l.length)];
+const nz = (a, b) => { let z; do z = zuf(a, b); while (z === 0); return z; };
+function ggT(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }
+function Q(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = ggT(n, d) || 1; return { n: n / g, d: d / g }; }
+const qAdd = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d), qSub = (a, b) => Q(a.n * b.d - b.n * a.d, a.d * b.d);
+const qMul = (a, b) => Q(a.n * b.n, a.d * b.d), qDiv = (a, b) => Q(a.n * b.d, a.d * b.n), qNeg = a => Q(-a.n, a.d);
+const qVgl = (a, b) => Math.sign(a.n * b.d - b.n * a.d), qNull = a => a.n === 0, qGleich = (a, b) => qVgl(a, b) === 0;
+const qWert = a => a.n / a.d;
+const qTex = q => (q.d === 1 ? String(q.n) : (q.n < 0 ? '-' : '') + '\\tfrac{' + Math.abs(q.n) + '}{' + q.d + '}');
+const qText = q => (q.d === 1 ? String(q.n) : q.n + '/' + q.d);
+function qWurzel(q) {   // exakte Wurzel eines Bruchs oder null
+  if (q.n < 0) return null;
+  const a = Math.round(Math.sqrt(q.n)), b = Math.round(Math.sqrt(q.d));
+  return a * a === q.n && b * b === q.d ? Q(a, b) : null;
+}
+// Polynome im Parameter: [c0, c1, c2] (Brüche)
+const pNorm = p => { const r = p.slice(); while (r.length > 1 && qNull(r[r.length - 1])) r.pop(); return r; };
+const pAdd = (p, q) => pNorm(Array.from({ length: Math.max(p.length, q.length) }, (_, i) => qAdd(p[i] || Q(0), q[i] || Q(0))));
+const pMul = (p, q) => { const r = Array.from({ length: p.length + q.length - 1 }, () => Q(0)); p.forEach((a, i) => q.forEach((b, j) => { r[i + j] = qAdd(r[i + j], qMul(a, b)); })); return pNorm(r); };
+const pSkal = (p, s) => pNorm(p.map(a => qMul(a, Q(s))));
+const pWert = (p, k) => p.reduce((s, a, i) => qAdd(s, qMul(a, qPot(k, i))), Q(0));
+const qPot = (k, i) => (i === 0 ? Q(1) : qMul(k, qPot(k, i - 1)));
+const lin = (c0, c1 = 0) => pNorm([Q(c0), Q(c1)]);
+const hatK = p => p.length > 1;
+// D(k) = B² − 4·A·C und seine Nullstellen
+const diskr = g => pAdd(pMul(g.B, g.B), pSkal(pMul(g.A, g.C), -4));
+function nullstellen(p) {
+  if (p.length === 1) return [];
+  if (p.length === 2) return [qNeg(qDiv(p[0], p[1]))];
+  const [c, b, a] = p, w = qSub(qMul(b, b), qMul(Q(4), qMul(a, c)));
+  if (w.n < 0) return [];
+  const s = qWurzel(w);
+  if (!s) throw new Error('Grenzwerte nicht rational');
+  const r = [qDiv(qSub(qNeg(b), s), qMul(Q(2), a)), qDiv(qAdd(qNeg(b), s), qMul(Q(2), a))];
+  return qGleich(r[0], r[1]) ? [r[0]] : r.sort(qVgl);
+}
+// Anzahl Lösungen für einen festen Parameterwert (Sonderfall A = 0: linear)
+function anzahlBei(g, k) {
+  const a = pWert(g.A, k), b = pWert(g.B, k), c = pWert(g.C, k);
+  if (qNull(a)) return qNull(b) ? (qNull(c) ? 'unendlich' : 0) : 1;
+  const d = qSub(qMul(b, b), qMul(Q(4), qMul(a, c)));
+  return d.n > 0 ? 2 : d.n === 0 ? 1 : 0;
+}
+// Kritische Werte und Zellen
+function kritisch(g) {
+  const p = nullstellen(diskr(g)).slice();
+  if (hatK(g.A)) nullstellen(g.A).forEach(z => { if (!p.some(x => qGleich(x, z))) p.push(z); });
+  return p.sort(qVgl);
+}
+function zellen(krit) {   // [{art:'I', lo, hi} | {art:'P', k}] von links nach rechts; lo/hi null = unendlich
+  const z = [];
+  if (!krit.length) return [{ art: 'I', lo: null, hi: null }];
+  z.push({ art: 'I', lo: null, hi: krit[0] });
+  krit.forEach((k, i) => { z.push({ art: 'P', k }); z.push({ art: 'I', lo: k, hi: i + 1 < krit.length ? krit[i + 1] : null }); });
+  return z;
+}
+const probe = c => (c.art === 'P' ? c.k : c.lo === null && c.hi === null ? Q(0) : c.lo === null ? qSub(c.hi, Q(1)) : c.hi === null ? qAdd(c.lo, Q(1)) : qDiv(qAdd(c.lo, c.hi), Q(2)));
+// Menge als Text: Ungleichungen («k < 9 oder k > 9») und Intervalle (]−∞; 9[ ∪ ]9; +∞[)
+function stuecke(Z, an) {
+  const st = []; let i = 0;
+  while (i < Z.length) {
+    if (!an[i]) { i++; continue; }
+    let j = i; while (j + 1 < Z.length && an[j + 1]) j++;
+    st.push([Z[i], Z[j]]); i = j + 1;
+  }
+  return st;
+}
+function mengeTex(Z, an, P) {
+  const st = stuecke(Z, an);
+  if (!st.length) return { ungl: '\\text{für kein } ' + P, int: '\\{\\,\\}' };
+  if (st.length === 1 && st[0][0].art === 'I' && st[0][0].lo === null && st[0][1].art === 'I' && st[0][1].hi === null) return { ungl: '\\text{für alle } ' + P, int: '\\mathbb{R}' };
+  if (st.every(([s, e]) => s === e && s.art === 'P')) return { ungl: st.map(([s]) => P + ' = ' + qTex(s.k)).join(' \\text{ oder } '), int: '\\{' + st.map(([s]) => qTex(s.k)).join(';\\, ') + '\\}' };
+  const U = [], I = [];
+  for (const [s, e] of st) {
+    if (s === e && s.art === 'P') { U.push(P + ' = ' + qTex(s.k)); I.push('\\{' + qTex(s.k) + '\\}'); continue; }
+    const lo = s.art === 'P' ? s.k : s.lo, loIn = s.art === 'P', hi = e.art === 'P' ? e.k : e.hi, hiIn = e.art === 'P';
+    if (lo === null) { U.push(P + (hiIn ? ' \\le ' : ' \\lt ') + qTex(hi)); I.push(']{-\\infty};\\, ' + qTex(hi) + (hiIn ? ']' : '[')); }
+    else if (hi === null) { U.push(P + (loIn ? ' \\ge ' : ' \\gt ') + qTex(lo)); I.push((loIn ? '[' : ']') + qTex(lo) + ';\\, +\\infty['); }
+    else { U.push(qTex(lo) + (loIn ? ' \\le ' : ' \\lt ') + P + (hiIn ? ' \\le ' : ' \\lt ') + qTex(hi)); I.push((loIn ? '[' : ']') + qTex(lo) + ';\\, ' + qTex(hi) + (hiIn ? ']' : '[')); }
+  }
+  return { ungl: U.join(' \\text{ oder } '), int: I.join('\\; \\cup \\;') };
+}
+
+// ── Darstellung der Gleichung ──
+// Koeffizient linear in k als Text; Term «Koeffizient · x^n» mit Vorzeichen
+function linTex(c, P) {   // c = [c0, c1]
+  const c0 = c[0], c1 = c[1] || Q(0), kT = f => (qGleich(f, Q(1)) ? P : qGleich(f, Q(-1)) ? '-' + P : qTex(f) + P);
+  if (qNull(c1)) return qTex(c0);
+  if (qNull(c0)) return kT(c1);
+  return kT(c1) + (c0.n < 0 ? ' - ' + qTex(qNeg(c0)) : ' + ' + qTex(c0));
+}
+function glied(c, xs, P, erstes) {   // c Polynom vom Grad ≤ 1, xs = 'x^2' | 'x' | ''
+  if (c.length === 1 && qNull(c[0])) return '';
+  let s, neg = false;
+  if (c.length === 1 || qNull(c[0])) {   // Monom: Vorzeichen nach vorn
+    const f = c.length === 1 ? c[0] : c[1]; neg = f.n < 0;
+    const b = c.length === 1 ? qTex(neg ? qNeg(f) : f) : (qGleich(f, Q(1)) || qGleich(f, Q(-1)) ? P : qTex(neg ? qNeg(f) : f) + P);
+    s = xs ? ((c.length === 1 && Math.abs(f.n) === 1 && f.d === 1) ? xs : b + ' \\cdot ' + xs) : b;
+  } else s = '(' + linTex(c, P) + ')' + (xs ? ' \\cdot ' + xs : '');
+  return erstes ? (neg ? '-' : '') + s : (neg ? ' - ' : ' + ') + s;
+}
+function gleichungTex(g, P) {
+  let s = '';
+  for (const [c, xs] of [[g.A, 'x^2'], [g.B, 'x'], [g.C, '']]) s += glied(c, xs, P, s === '');
+  return (s || '0') + ' = 0';
+}
+function polyTex(p, P) {   // Polynom in k: linear wie auf g2.2b «36 − 4k», quadratisch absteigend «k² − 64»
+  const t = [], ord = p.length === 3 ? [2, 1, 0] : [0, 1]; for (const i of ord) if (p[i] && !qNull(p[i])) t.push([p[i], i]);
+  if (!t.length) return '0';
+  return t.map(([a, i], j) => {
+    const neg = a.n < 0, b = neg ? qNeg(a) : a, eins = qGleich(b, Q(1)) && i > 0;
+    const k = i === 0 ? '' : i === 1 ? P : P + '^2';
+    return (j === 0 ? (neg ? '-' : '') : neg ? ' - ' : ' + ') + (eins ? '' : qTex(b)) + k;
+  }).join('');
+}
+const faktor = (c, P) => { const t = c.length === 1 ? qTex(c[0]) : linTex(c, P); const ohne = c.length === 1 ? c[0].n >= 0 : qNull(c[0]) && c[1].n > 0; return ohne ? t : '(' + t + ')'; };   // Klammer bei negativer Zahl und bei Summe
+
+// ── Aufgaben ──
+const PNAMEN = ['k', 'k', 'k', 'm', 't'];
+const ZIEL = { 0: 'keine Lösung', 1: 'genau eine Lösung', 2: 'zwei Lösungen' };
+const BED = { 0: 'keine Lösung heisst \\(D \\lt 0\\)', 1: 'genau eine Lösung heisst \\(D = 0\\)', 2: 'zwei Lösungen heisst \\(D \\gt 0\\)' };
+const BED_ACHSE = { 0: 'keinen gemeinsamen Punkt haben heisst \\(D \\lt 0\\)', 1: 'berühren heisst \\(D = 0\\)', 2: 'zweimal schneiden heisst \\(D \\gt 0\\)' };
+function aufgAnzahl() {
+  const P = wahl(PNAMEN), art = wahl(['c', 'c', 'b', 'b']);
+  let g;
+  if (art === 'c') { const a = wahl([1, 1, -1, 2]), b = nz(-8, 8), s = wahl([1, 1, 2, -1]), e = zuf(-4, 4); g = { A: lin(a), B: lin(b), C: lin(e, s) }; }
+  else { const s = wahl([1, 1, 2]); if (Math.random() < 0.8) { const t = zuf(1, 5); g = { A: lin(1), B: lin(0, s), C: lin(t * t) }; } else g = { A: lin(1), B: lin(0, s), C: lin(-(zuf(1, 4) ** 2)) }; }   // D nie null; c = −t², damit der Denkfehler «+4ac» ganzzahlige Grenzen hat
+  return { thema: 'anzahl', P, g, schritte: ['D', 'grenze', 'bed'] };
+}
+function aufgSonderfall() {
+  const P = wahl(PNAMEN), b = nz(-6, 6), c = nz(-5, 5);
+  const g = Math.random() < 0.75 ? { A: lin(0, 1), B: lin(b), C: lin(c) } : { A: lin(0, wahl([2, -1])), B: lin(b), C: lin(c) };
+  return { thema: 'sonderfall', P, g, schritte: ['null', 'D', 'grenze', 'bed'] };
+}
+function aufgAchse() {   // Parabel y = A·x² + B·x + C und die x-Achse
+  const P = wahl(PNAMEN);
+  let g;
+  if (Math.random() < 0.55) { const a = wahl([1, 1, -1, 2]), b = 2 * nz(-4, 4); g = { A: lin(a), B: lin(b), C: lin(0, 1) }; }
+  else { const t = zuf(1, 4); g = { A: lin(1), B: lin(0, 1), C: lin(t * t) }; }
+  return { thema: 'achse', P, g, schritte: ['D', 'grenze', 'bed'], parabel: true };
+}
+function aufgGerade() {   // y = x² + p·x + q und die Gerade y = s·x + d, Parameter in s oder d
+  const P = wahl(PNAMEN), p = nz(-5, 5);
+  let par, ger, g;
+  if (Math.random() < 0.5) {   // Parameter in der Steigung: Gerade y = k·x + d
+    const t = zuf(0, 4), d = nz(-4, 4), q = d + t * t;   // d ≠ 0, sonst fällt ein Denkfehler beim Gleichsetzen weg
+    par = { p, q }; ger = { s: lin(0, 1), d: lin(d) };
+  } else { const s = nz(-4, 4), q = zuf(-5, 5); par = { p, q }; ger = { s: lin(s), d: lin(0, 1) }; }
+  g = { A: lin(1), B: pAdd(lin(p), pSkal(ger.s, -1)), C: pAdd(lin(par.q), pSkal(ger.d, -1)) };
+  return { thema: 'gerade', P, g, par, ger, schritte: ['gleich', 'D', 'grenze', 'bed'], parabel: true };
+}
+const ERZEUGER = { anzahl: aufgAnzahl, sonderfall: aufgSonderfall, achse: aufgAchse, gerade: aufgGerade };
+const THEMEN = {
+  anzahl: { name: 'Anzahl Lösungen' }, sonderfall: { name: 'Parameter vor x²' },
+  achse: { name: 'Parabel und x-Achse' }, gerade: { name: 'Parabel und Gerade' },
+};
+// Vollständige Aufgabe: Ziel, Zellen, Lösungsmenge, Auswahlen mit Denkfehlern
+function aufgabe(themen) {
+  for (let n = 0; n < 60; n++) {
+    const a = ERZEUGER[wahl(themen)]();
+    a.D = diskr(a.g); a.grenzen = nullstellen(a.D); a.krit = kritisch(a.g); a.Z = zellen(a.krit);
+    a.anz = a.Z.map(c => anzahlBei(a.g, probe(c)));
+    if (a.anz.includes('unendlich')) continue;
+    a.ziel = wahl([0, 1, 2, 2, 1]);
+    a.an = a.anz.map(x => x === a.ziel);
+    if (a.thema !== 'anzahl' && !a.an.some(Boolean)) continue;   // nur im Thema «Anzahl» auch «für kein k»
+    a.loes = mengeTex(a.Z, a.an, a.P);
+    a.frage = frageText(a);
+    a.opt = { D: optD(a), bed: optBed(a), null: optNull(a), gleich: a.thema === 'gerade' ? optGleich(a) : null };
+    return a;
+  }
+  throw new Error('keine Aufgabe gefunden');
+}
+function frageText(a) {
+  const P = '\\(' + a.P + '\\)';
+  if (a.thema === 'achse') return 'Für welche Werte von ' + P + (a.ziel === 1 ? ' berührt die Parabel die \\(x\\)-Achse?' : a.ziel === 2 ? ' schneidet die Parabel die \\(x\\)-Achse in zwei Punkten?' : ' hat die Parabel keinen Punkt mit der \\(x\\)-Achse gemeinsam?');
+  if (a.thema === 'gerade') return 'Für welche Werte von ' + P + (a.ziel === 1 ? ' berührt die Gerade die Parabel?' : a.ziel === 2 ? ' schneidet die Gerade die Parabel in zwei Punkten?' : ' haben Gerade und Parabel keinen Punkt gemeinsam?');
+  return 'Für welche Werte von ' + P + ' hat die Gleichung ' + (a.ziel === 1 ? 'genau eine Lösung?' : a.ziel === 2 ? 'zwei Lösungen?' : 'keine Lösung?');
+}
+function aufgabeTex(a) {
+  if (a.thema === 'achse') return 'y = ' + gleichungTex(a.g, a.P).replace(' = 0', '');
+  if (a.thema === 'gerade') { const par = { A: lin(1), B: lin(a.par.p), C: lin(a.par.q) }, ger = { A: lin(0), B: a.ger.s, C: a.ger.d };
+    return 'y = ' + gleichungTex(par, a.P).replace(' = 0', '') + ' \\quad \\text{und} \\quad y = ' + gleichungTex(ger, a.P).replace(' = 0', ''); }
+  return gleichungTex(a.g, a.P);
+}
+// Schritt «Diskriminante»: richtige und typische falsche Formen von D(k)
+function optD(a) {
+  const g = a.g, P = a.P, o = [{ tex: 'D(' + P + ') = ' + polyTex(a.D, P), ok: true }];
+  const plus = pAdd(pMul(g.B, g.B), pSkal(pMul(g.A, g.C), 4));
+  o.push({ tex: 'D(' + P + ') = ' + polyTex(plus, P), code: 'diskriminante', grund: 'Das Vorzeichen von \\(4 \\cdot a \\cdot c\\) stimmt nicht: \\(D = b^2 - 4 \\cdot a \\cdot c\\), und das Produkt \\(a \\cdot c\\) bringt sein eigenes Vorzeichen mit.' });
+  if (!hatK(g.B) && g.B[0].n < 0) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pSkal(pMul(g.B, g.B), -1), pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: '\\(b^2\\) ist nie negativ: \\((' + qTex(g.B[0]) + ')^2 = ' + qTex(qMul(g.B[0], g.B[0])) + '\\). Die Klammer gehört zum Quadrat.' });
+  if (!hatK(g.B) && !qGleich(g.B[0], qMul(g.B[0], g.B[0]))) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(g.B, pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: 'Hier steht \\(b\\) statt \\(b^2\\).' });
+  if (hatK(g.B)) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pSkal(g.B, 2), pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: '\\(b^2\\) heisst \\(b \\cdot b\\), nicht \\(2 \\cdot b\\): \\((' + linTex(g.B, P) + ')^2 = ' + polyTex(pMul(g.B, g.B), P) + '\\).' });
+  o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pMul(g.B, g.B), pSkal(g.C, -4)), P), code: 'diskriminante', grund: 'Der Faktor \\(a\\) fehlt: \\(D = b^2 - 4 \\cdot a \\cdot c\\) mit \\(a = ' + linTex(g.A, P) + '\\).' });
+  o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pMul(g.B, g.B), pSkal(pMul(g.A, g.C), -2)), P), code: 'diskriminante', grund: 'Der Faktor heisst \\(4\\), nicht \\(2\\): \\(D = b^2 - 4 \\cdot a \\cdot c\\).' });
+  o.push({ tex: 'D(' + P + ') = ' + polyTex(pSkal(pMul(g.A, g.C), -4), P), code: 'diskriminante', grund: 'Das Glied \\(b^2\\) fehlt.' });
+  const seen = new Set(), aus = [];
+  for (const x of o) if (!seen.has(x.tex)) { seen.add(x.tex); aus.push(x); }
+  return aus.slice(0, 4);
+}
+// Schritt «gleichsetzen»: Parabel minus Gerade, auf null gebracht
+function optGleich(a) {
+  const P = a.P, { p, q } = a.par, mk = (B, C) => ({ A: lin(1), B, C });
+  const r = [{ g: a.g, ok: true },
+    { g: mk(pAdd(lin(p), a.ger.s), a.g.C), code: 'gleichsetzen', grund: 'Beim Hinüberbringen von \\(' + faktor(a.ger.s, P) + ' \\cdot x\\) ändert das Vorzeichen: \\(' + p + 'x - ' + faktor(a.ger.s, P) + 'x\\).' },
+    { g: mk(a.g.B, pAdd(lin(q), a.ger.d)), code: 'gleichsetzen', grund: 'Beim Hinüberbringen von \\(' + linTex(a.ger.d, P) + '\\) ändert das Vorzeichen.' },
+    { g: mk(pAdd(lin(p), a.ger.s), pAdd(lin(q), a.ger.d)), code: 'gleichsetzen', grund: 'Beide Glieder der Geraden wurden addiert statt subtrahiert: Parabel minus Gerade gleich null.' }];
+  const seen = new Set(), aus = [];
+  for (const x of r) { x.tex = gleichungTex(x.g, P); if (!seen.has(x.tex)) { seen.add(x.tex); aus.push(x); } }
+  return aus;
+}
+// Schritt «Sonderfall»: Parameter vor x²
+function optNull(a) {
+  if (!hatK(a.g.A)) return null;
+  const k0 = nullstellen(a.g.A)[0], b = pWert(a.g.B, k0), c = pWert(a.g.C, k0), P = a.P;
+  const lx = qNeg(qDiv(c, b));
+  return [{ tex: 'linear, genau eine Lösung: \\(x = ' + qTex(lx) + '\\)', ok: true, weg: 'Für \\(' + P + ' = ' + qTex(k0) + '\\) fällt \\(x^2\\) weg: \\(' + gleichungTex({ A: lin(0), B: [b], C: [c] }, P) + '\\), also \\(x = ' + qTex(lx) + '\\).' },
+    { tex: 'linear, keine Lösung', code: 'sonderfall', grund: 'Die lineare Gleichung \\(' + gleichungTex({ A: lin(0), B: [b], C: [c] }, P) + '\\) hat eine Lösung, weil der Koeffizient von \\(x\\) nicht null ist.' },
+    { tex: 'kein Sonderfall, die Diskriminante gilt auch hier', code: 'sonderfall', grund: 'Für \\(' + P + ' = ' + qTex(k0) + '\\) ist die Gleichung nicht quadratisch. Die Diskriminante gehört zur quadratischen Gleichung und verlangt \\(a \\neq 0\\).' }];
+}
+// Schritt «Bedingung»: Lösungsmenge wählen; Denkfehler als andere Mengen auf denselben Zellen
+function optBed(a) {
+  const P = a.P, Z = a.Z, aus = [{ an: a.an, ok: true }];
+  const nurD = a.Z.map((c, i) => { const d = pWert(a.D, probe(c)); return a.ziel === 2 ? d.n > 0 : a.ziel === 1 ? d.n === 0 : d.n < 0; });
+  const add = (an, code, grund) => aus.push({ an, code, grund });
+  if (nurD.some((v, i) => v !== a.an[i])) add(nurD, 'sonderfall', 'Der Fall \\(' + P + ' = ' + qTex(nullstellen(a.g.A)[0] || Q(0)) + '\\) ist vergessen: Dort ist die Gleichung linear und hat genau eine Lösung.');
+  const kehr = { 0: 2, 2: 0, 1: 1 }[a.ziel];
+  if (kehr !== a.ziel) add(a.anz.map(x => x === kehr), 'bedingung', 'Die Ungleichung ist falsch herum: ' + BED[a.ziel] + '.');
+  add(a.anz.map((x, i) => x === a.ziel || (a.ziel !== 1 && Z[i].art === 'P' && a.grenzen.some(g => qGleich(g, Z[i].k)))), 'bedingung', 'Die Grenze gehört nicht dazu: Dort ist \\(D = 0\\), und das heisst genau eine Lösung.');
+  if (a.ziel !== 1) add(a.anz.map(x => x === 1), 'bedingung', 'Das sind die Werte mit \\(D = 0\\), also genau eine Lösung. Gefragt ist: ' + BED[a.ziel] + '.');
+  else add(a.anz.map(x => x === 2), 'bedingung', 'Das sind die Werte mit \\(D \\gt 0\\), also zwei Lösungen. Gefragt ist: ' + BED[1] + '.');
+  if (Z.length === 1) {   // D wird nie null: Bereiche, die mit falschem Vorzeichen von 4ac entstehen, als eigene Zellen
+    const plus = pAdd(pMul(a.g.B, a.g.B), pSkal(pMul(a.g.A, a.g.C), 4)), Z2 = zellen(nullstellen(plus)), gr = 'Das Vorzeichen von \\(4 \\cdot a \\cdot c\\) stimmt nicht: Hier ist \\(a \\cdot c \\lt 0\\), also wird \\(D(' + P + ')\\) nie null.';
+    for (const f of [d => d.n > 0, d => d.n < 0, d => d.n === 0]) aus.push({ Z: Z2, an: Z2.map(c => f(pWert(plus, probe(c)))), code: 'diskriminante', grund: gr });
+  }
+  add(Z.map(() => true), 'bedingung', 'Nicht für alle Werte: Die Anzahl der Lösungen hängt vom Parameter ab.');
+  add(Z.map(() => false), 'bedingung', 'Es gibt Werte, für die das zutrifft.');
+  const seen = new Set(), liste = [];
+  for (const x of aus) { const m = mengeTex(x.Z || Z, x.an, P); x.tex = m.ungl; x.int = m.int; if (!seen.has(x.tex)) { seen.add(x.tex); liste.push(x); } }
+  return liste.slice(0, 5);
+}
+// Schritt «Grenzfall D = 0»: Eingabe eines oder mehrerer Werte
+function liesWerte(t) {
+  let s = String(t).trim().replace(/\s+/g, ' ');
+  if (/^(keine|nie|kein)/i.test(s)) return 'nie';
+  s = s.replace(/[a-z]\s*[_]?\s*\d?\s*=\s*/gi, '').replace(/[{}]/g, '').replace(/\boder\b|\bund\b/gi, ';');
+  const teile = s.split(/[;,]/).map(x => x.trim()).filter(Boolean), out = [];
+  for (let x of teile) {
+    let pm = false;
+    if (/^(±|\+-|\+\/-)/.test(x)) { pm = true; x = x.replace(/^(±|\+-|\+\/-)\s*/, ''); }
+    x = x.replace(/−/g, '-').replace(/\s/g, '');
+    const m = /^(-?)(\d+(?:\.\d+)?)(?:\/(\d+))?$/.exec(x);
+    if (!m) return null;
+    const [ganz, nach = ''] = m[2].split('.'), z = parseInt(ganz + nach, 10), n = 10 ** nach.length * (m[3] ? parseInt(m[3], 10) : 1);
+    if (!n) return null;
+    const q = Q(m[1] ? -z : z, n);
+    out.push(q); if (pm) out.push(qNeg(q));
+  }
+  return out.length ? out : null;
+}
+function pruefeGrenze(a, eingabe) {
+  const w = liesWerte(eingabe), G = a.grenzen, P = a.P;
+  if (w === null) return { art: 'leer' };
+  if (w === 'nie') return G.length ? { art: 'falsch', text: '\\(D(' + P + ') = 0\\) hat hier eine Lösung.' } : { art: 'ok' };
+  if (!G.length) return { art: 'falsch', text: '\\(D(' + P + ') = ' + polyTex(a.D, P) + '\\) wird nie null. Dafür gibt es die Taste «\\(D\\) wird nie null».' };
+  const enth = (L, x) => L.some(y => qGleich(x, y));
+  if (w.length === G.length && w.every(x => enth(G, x)) && G.every(x => enth(w, x))) return { art: 'ok' };
+  if (G.length === 2 && w.length === 1 && enth(G, w[0])) return { art: 'falle', text: 'Das ist nur ein Wert. Die Gleichung \\(D(' + P + ') = 0\\) ist quadratisch in \\(' + P + '\\) und hat zwei Lösungen.' };
+  const plus = nullstellen(pAdd(pMul(a.g.B, a.g.B), pSkal(pMul(a.g.A, a.g.C), 4)));
+  if (plus.length && w.length === plus.length && w.every(x => enth(plus, x)) && !w.every(x => enth(G, x))) return { art: 'falle', text: 'Das ist der Grenzwert für \\(b^2 + 4 \\cdot a \\cdot c\\). Das Vorzeichen von \\(4 \\cdot a \\cdot c\\) stimmt nicht.' };
+  if (G.length === 1 && w.length === 1 && qGleich(w[0], qNeg(G[0])) && !qNull(G[0])) return { art: 'falle', text: 'Das Vorzeichen stimmt nicht: Beim Auflösen nach \\(' + P + '\\) ist ein Minus verloren gegangen.' };
+  return { art: 'falsch', text: 'Noch nicht. Setze \\(D(' + P + ') = ' + polyTex(a.D, P) + ' = 0\\) und löse nach \\(' + P + '\\) auf.' };
+}
+// Rechenweg des Grenzfalls (für «Dein Weg» und «Nächster Schritt»)
+function grenzWeg(a) {
+  const P = a.P, D = a.D, G = a.grenzen;
+  if (!G.length) return [polyTex(D, P) + (D.length === 1 ? '' : ' = 0') , '\\text{' + (D.length === 3 ? 'hat keine Lösung: } D(' + P + ') \\text{ ist für jedes } ' + P + ' \\text{ positiv' : 'ist nie null') + '}'];
+  if (D.length === 2) return [polyTex(D, P) + ' = 0', P + ' = ' + qTex(G[0])];
+  return [polyTex(D, P) + ' = 0', G.length === 1 ? P + ' = ' + qTex(G[0]) : P + '_1 = ' + qTex(G[0]) + ', \\quad ' + P + '_2 = ' + qTex(G[1])];
+}
+const L_PAR = ['../grundlagen/g2-2b-quadratische-gleichungen.html#parameter', '2.2b Parameterdiskussion'];
+const L_DIS = ['../grundlagen/g2-2b-quadratische-gleichungen.html#diskriminante', '2.2b Diskriminante'];
+const L_PARABEL = ['../grundlagen/g3-3-quadratische-funktionen.html#diskriminante', '3.3 Diskriminante und Nullstellen'];
+const FEHLER = {
+  gleichsetzen: ['Gleichsetzen und auf null bringen', L_PARABEL], diskriminante: ['Diskriminante aufstellen', L_DIS],
+  grenzfall: ['Grenzfall \\(D = 0\\) lösen', L_PAR], bedingung: ['Bedingung und Bereich', L_PAR], sonderfall: ['Sonderfall Parameter vor \\(x^2\\)', L_PAR],
+};
+// ── KERN:ENDE ───────────────────────────────────────────────────
+
+// ── Skizze am Schluss (Parabel und x-Achse bzw. Gerade) für einen Parameterwert aus der Lösungsmenge ──
+function skizze(a) {
+  if (!a.parabel) return '';
+  const i = a.an.findIndex(Boolean); if (i < 0) return '';
+  const k = probe(a.Z[i]);
+  const A = qWert(pWert(a.g.A, k)), B = qWert(pWert(a.g.B, k)), C = qWert(pWert(a.g.C, k));
+  let f, h;
+  if (a.thema === 'gerade') { f = x => x * x + a.par.p * x + a.par.q; h = x => qWert(pWert(a.ger.s, k)) * x + qWert(pWert(a.ger.d, k)); }
+  else { f = x => A * x * x + B * x + C; h = null; }
+  const xs = A ? -B / (2 * A) : 0, x0 = xs - 4.5, x1 = xs + 4.5, W = 260, H = 200;
+  const ys = []; for (let n = 0; n <= 60; n++) { const x = x0 + (x1 - x0) * n / 60; ys.push(f(x)); if (h) ys.push(h(x)); }
+  let y0 = Math.min(0, ...ys.filter(y => Math.abs(y - f(xs)) < 12)), y1 = Math.max(0, ...ys.filter(y => Math.abs(y - f(xs)) < 12));
+  if (y1 - y0 < 4) { y0 -= 2; y1 += 2; }
+  const px = x => ((x - x0) / (x1 - x0)) * W, py = y => H - 10 - ((y - y0) / (y1 - y0)) * (H - 20);
+  const kurve = (g, farbe, d) => { let s = ''; for (let n = 0; n <= 120; n++) { const x = x0 + (x1 - x0) * n / 120, y = g(x); if (y < y0 - 3 || y > y1 + 3) continue; s += (s ? ' L' : 'M') + px(x).toFixed(1) + ' ' + py(y).toFixed(1); } return '<path d="' + s + '" fill="none" stroke="' + farbe + '" stroke-width="2.4"' + (d ? ' stroke-dasharray="6 5"' : '') + '/>'; };
+  let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Skizze für einen Parameterwert aus der Lösungsmenge">';
+  o += '<line x1="0" y1="' + py(0).toFixed(1) + '" x2="' + W + '" y2="' + py(0).toFixed(1) + '" stroke="#5a5a5a" stroke-width="1.2"/>';
+  if (x0 < 0 && x1 > 0) o += '<line x1="' + px(0).toFixed(1) + '" y1="0" x2="' + px(0).toFixed(1) + '" y2="' + H + '" stroke="#5a5a5a" stroke-width="1.2"/>';
+  o += kurve(f, '#1a4f8a'); if (h) o += kurve(h, '#b85c00');
+  return o + '</svg>';
+}
+// Bildunterschrift als eigene Zeile: in .tr-bild träfe die Regel «.tr-bild svg» aus trainer.css auch die Formel
+function skizzenText(a) {
+  const i = a.an.findIndex(Boolean), k = probe(a.Z[i]);
+  const s = a.thema === 'gerade' ? ['Gerade und Parabel haben keinen Punkt gemeinsam.', 'Gerade und Parabel berühren sich.', 'Die Gerade schneidet die Parabel zweimal.']
+    : ['Die Parabel hat keinen Punkt mit der \\(x\\)-Achse gemeinsam.', 'Die Parabel berührt die \\(x\\)-Achse.', 'Die Parabel schneidet die \\(x\\)-Achse zweimal.'];
+  return 'Skizze für \\(' + a.P + ' = ' + qTex(k) + '\\): ' + s[a.ziel];
+}
+
+// ── Oberfläche ──
+const $ = id => document.getElementById(id);
+let mjKette = Promise.resolve();
+function setzen(el, html) {
+  mjKette = mjKette.then(() => {
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([el]);
+    el.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([el]);
+  }).catch(() => {});
+}
+const RUNDE = 10;
+let themen = new Set(Object.keys(THEMEN));
+try {
+  const m = /thema=([a-z,]+)/.exec(location.hash);
+  if (m) { const t = m[1].split(',').filter(x => THEMEN[x]); if (t.length) themen = new Set(t); }
+} catch (e) {}
+const themenBox = $('pa-themen');
+for (const [k, t] of Object.entries(THEMEN)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tr-opt' + (themen.has(k) ? ' aktiv' : ''); b.dataset.t = k; b.textContent = t.name;
+  b.setAttribute('aria-pressed', String(themen.has(k)));
+  themenBox.appendChild(b);
+}
+const TITEL = { gleich: 'Gleichsetzen und auf null bringen', null: 'Sonderfall', D: 'Diskriminante', grenze: 'Grenzfall \\(D = 0\\)', bed: 'Bedingung' };
+const FRAGE = {
+  gleich: a => 'Gleichsetzen: Welche quadratische Gleichung entsteht?',
+  null: a => 'Der Parameter steht vor \\(x^2\\). Was gilt für \\(' + a.P + ' = ' + qTex(nullstellen(a.g.A)[0]) + '\\)?',
+  D: a => 'Wie lautet die Diskriminante \\(D(' + a.P + ') = b^2 - 4 \\cdot a \\cdot c\\)?',
+  grenze: a => 'Für welche Werte von \\(' + a.P + '\\) ist \\(D(' + a.P + ') = ' + polyTex(a.D, a.P) + ' = 0\\)?',
+  bed: a => a.frage,
+};
+let A = null, k = 0, weg = [], nr = 0, fertig = false, hilfe = false, start = 0, tick = null, fehlerInAufgabe = 0, fehlSchritt = 0, letztes = '';
+let stand = { ok: 0, fehl: 0, codes: {} };
+function zeit() { const s = Math.floor((Date.now() - start) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function zeigeZahlen() {
+  $('pa-z-nr').textContent = Math.min(nr, RUNDE) + ' / ' + RUNDE;
+  $('pa-z-ok').textContent = stand.ok;
+  $('pa-z-fehl').textContent = stand.fehl;
+  $('pa-z-zeit').textContent = zeit();
+  $('pa-kurz').textContent = Math.min(nr, RUNDE) + '/' + RUNDE + ' · ' + stand.ok + ' auf Anhieb';
+}
+const AUF = '<' + 'div class="tr-schritt">', ZU = '</' + 'div>';   // getrennt notiert, sonst zählt die div-Bilanz des Pre-Flights falsch
+const wegHtml = () => weg.map(w => AUF + '<div class="tr-schritt-kopf">' + w.kopf + '</div>' + w.inhalt + ZU).join('');
+const zeile = t => '<div class="tr-zeile">\\(\\displaystyle ' + t + '\\)</div>', text = t => '<div class="tr-text">' + t + '</div>';
+const optionen = sch => (sch === 'bed' ? A.opt.bed : sch === 'D' ? A.opt.D : sch === 'null' ? A.opt.null : A.opt.gleich);
+function zeigeSchritt() {
+  setzen($('pa-weg'), wegHtml());
+  if (weg.length) mjKette.then(() => trNachUnten($('pa-flaeche'))); else $('pa-flaeche').scrollTop = 0;
+  if (fertig) { $('pa-schritt').hidden = true; return; }
+  $('pa-schritt').hidden = false;
+  const sch = A.schritte[k];
+  setzen($('pa-frage'), (A.schritte.length > 1 ? 'Schritt ' + (k + 1) + ' von ' + A.schritte.length + ': ' : '') + FRAGE[sch](A));
+  if (sch === 'grenze') {
+    $('pa-optionen').hidden = true; $('pa-eingabe').hidden = false;
+    setzen($('pa-name'), '\\(' + A.P + ' =\\)');
+    $('pa-wert').value = '';
+    mjKette.then(() => $('pa-wert').focus({ preventScroll: true }));
+  } else {
+    $('pa-eingabe').hidden = true; $('pa-optionen').hidden = false;
+    const o = optionen(sch), reihe = mischen(o.map((_, i) => i));
+    A.reihe = reihe;
+    setzen($('pa-optionen'), '<div class="tr-wahlen">' + reihe.map((i, n) => '<button type="button" class="tr-wahl" data-i="' + i + '"><span class="tr-nr">' + (n + 1) + '</span><span>' + (sch === 'null' ? o[i].tex : '\\(' + o[i].tex + '\\)') + '</span></button>').join('') + '</div>');
+    mjKette.then(() => { const b = $('pa-optionen').querySelector('.tr-wahl'); if (b) b.focus({ preventScroll: true }); });
+  }
+}
+function mischen(l) { const r = l.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; }
+function meldung(cls, html) { $('pa-rueck').className = 'tr-rueck' + (cls ? ' ' + cls : ''); setzen($('pa-rueck'), html); }
+function neueAufgabe() {
+  if (nr >= RUNDE) return bilanz();
+  nr++;
+  let a; do a = aufgabe([...themen]); while (aufgabeTex(a) + a.ziel === letztes);
+  A = a; letztes = aufgabeTex(a) + a.ziel; k = 0; weg = []; fertig = false; hilfe = false; fehlerInAufgabe = 0; fehlSchritt = 0;
+  $('pa-nr').textContent = 'Aufgabe ' + nr + ' / ' + RUNDE;
+  $('pa-thema').textContent = THEMEN[a.thema].name;
+  setzen($('pa-auftrag'), a.frage);
+  setzen($('pa-ausdruck'), '\\[' + aufgabeTex(a) + '\\]');
+  meldung('', '');
+  $('pa-weiter-box').hidden = true; $('pa-naechster').disabled = false;
+  zeigeSchritt(); zeigeZahlen();
+}
+function fehler(code) { fehlerInAufgabe++; stand.fehl++; stand.codes[code] = (stand.codes[code] || 0) + 1; }
+// Schritt abschliessen und in «Dein Weg» schreiben
+function schrittFertig(vorher) {
+  const sch = A.schritte[k], P = A.P, g = A.g;
+  let kopf = 'Schritt ' + (k + 1) + ' · ' + TITEL[sch], inhalt = '';
+  if (sch === 'gleich') inhalt = zeile(aufgabeTex(A).replace(' \\quad \\text{und} \\quad y = ', ' = ').replace(/^y = /, '')) + zeile(gleichungTex(g, P));
+  if (sch === 'null') { const o = A.opt.null[0]; kopf += ' \\(' + P + ' = ' + qTex(nullstellen(g.A)[0]) + '\\)'; inhalt = text(o.weg) + text('Für alle anderen Werte ist die Gleichung quadratisch.'); }
+  if (sch === 'D') inhalt = zeile('D(' + P + ') = ' + faktor(g.B, P) + '^2 - 4 \\cdot ' + faktor(g.A, P) + ' \\cdot ' + faktor(g.C, P) + ' = ' + polyTex(A.D, P));
+  if (sch === 'grenze') inhalt = grenzWeg(A).map(z => z.startsWith('\\text') ? zeile(z) : zeile(z)).join('');
+  if (sch === 'bed') {
+    kopf += ': ' + (A.parabel ? BED_ACHSE : BED)[A.ziel];
+    const bild = skizze(A);
+    inhalt = (bild ? '<div class="tr-bild">' + bild + '</div>' : '') + zeile(A.loes.ungl) + text('Als Menge: \\(' + A.loes.int + '\\)') + (bild ? text(skizzenText(A)) : '');
+  }
+  weg.push({ kopf, inhalt });
+  k++; fehlSchritt = 0;
+  if (k >= A.schritte.length) {
+    fertig = true;
+    const wie = fehlerInAufgabe ? 'Fertig, mit ' + fehlerInAufgabe + ' Fehlgriff' + (fehlerInAufgabe > 1 ? 'en' : '') + (hilfe ? ' und gezeigten Schritten.' : '.') : hilfe ? 'Fertig, mit gezeigten Schritten.' : '✓ Fertig — alles auf Anhieb.';
+    meldung(fehlerInAufgabe || hilfe ? 'fast' : 'richtig', (vorher || '') + '<p>' + wie + '</p>');
+    if (!fehlerInAufgabe && !hilfe) stand.ok++;
+    zeigeSchritt();
+    $('pa-weiter-box').hidden = false; $('pa-naechster').disabled = true;
+    zeigeZahlen();
+    mjKette.then(() => $('pa-weiter').focus());
+    return;
+  }
+  meldung(vorher ? (vorher.startsWith('<p>✓') ? 'richtig' : 'falsch') : '', vorher || '');
+  zeigeSchritt();
+}
+const TIPP = {
+  gleich: () => 'Parabel minus Gerade gleich null: jedes Glied der Geraden mit umgekehrtem Vorzeichen.',
+  null: () => 'Setze den Wert ein: Was bleibt von der Gleichung übrig?',
+  D: () => 'Lies \\(a\\), \\(b\\) und \\(c\\) ab: \\(a = ' + linTex(A.g.A, A.P) + '\\), \\(b = ' + linTex(A.g.B, A.P) + '\\), \\(c = ' + linTex(A.g.C, A.P) + '\\).',
+  bed: () => (A.parabel ? BED_ACHSE : BED)[A.ziel] + '. Prüfe mit einem Wert aus jedem Bereich.' + (hatK(A.g.A) ? ' Denk an den Sonderfall.' : ''),
+};
+function waehle(i) {
+  if (fertig) return;
+  const b = $('pa-optionen').querySelector('[data-i="' + i + '"]');
+  if (!b || b.disabled) return;
+  const sch = A.schritte[k], o = optionen(sch)[i];
+  if (o.ok) return schrittFertig('<p>✓ ' + (sch === 'bed' ? (A.parabel ? BED_ACHSE : BED)[A.ziel] : sch === 'null' ? o.tex : '\\(' + o.tex + '\\)') + '</p>');
+  b.disabled = true; b.classList.add('tr-falsch'); fehler(o.code); fehlSchritt++;
+  let html = '<p>✗ ' + o.grund + '</p>';
+  if (fehlSchritt >= 3) return schrittFertig(html + '<p>Richtig ist: ' + (sch === 'null' ? optionen(sch)[0].tex : '\\(' + optionen(sch)[0].tex + '\\)') + '</p>');
+  if (fehlSchritt === 2) html += '<p>Tipp: ' + TIPP[sch]() + '</p>';
+  meldung('falsch', html);
+}
+function pruefeEingabe(nie) {
+  if (fertig || A.schritte[k] !== 'grenze') return;
+  const e = pruefeGrenze(A, nie ? 'nie' : $('pa-wert').value);
+  if (e.art === 'leer') return meldung('fast', '<p>Gib den Wert ein, zum Beispiel 9, -4/3 oder -4; 4.</p>');
+  if (e.art === 'ok') return schrittFertig('<p>✓ ' + (A.grenzen.length ? '\\(' + A.grenzen.map(g => A.P + ' = ' + qTex(g)).join(', \\quad ') + '\\)' : '\\(D(' + A.P + ')\\) wird nie null.') + '</p>');
+  fehler('grenzfall'); fehlSchritt++;
+  const html = '<p>✗ ' + e.text + '</p>';
+  if (fehlSchritt >= 2) return schrittFertig(html + '<p>So geht es: \\(' + grenzWeg(A).join(' \\;\\Rightarrow\\; ') + '\\)</p>');
+  meldung('falsch', html);
+}
+function naechsterSchritt() {
+  if (fertig || !A) return;
+  hilfe = true;
+  schrittFertig('<p>Gezeigt: Schritt ' + (k + 1) + ' · ' + TITEL[A.schritte[k]] + '</p>');
+  if (!fertig) $('pa-rueck').className = 'tr-rueck fast';
+}
+function bilanz() {
+  clearInterval(tick);
+  const top = Object.entries(stand.codes).sort((u, v) => v[1] - u[1]).slice(0, 3);
+  let html = '<h2>Runde fertig</h2><p>' + stand.ok + ' von ' + RUNDE + ' ohne Fehlgriff · ' + stand.fehl + ' Fehlgriffe · Zeit ' + zeit() + '</p>';
+  if (top.length) html += '<p>Wo es geklemmt hat:</p><ul>' + top.map(([c, n]) => '<li><strong>' + FEHLER[c][0] + '</strong>' + (n > 1 ? ' (' + n + '×)' : '') + ' — nachlesen in <a href="' + FEHLER[c][1][0] + '">' + FEHLER[c][1][1] + '</a></li>').join('') + '</ul>';
+  else if (stand.ok === RUNDE) html += '<p>Alles selbst und ohne Fehlgriff — stark.</p>';
+  html += '<div class="tr-weiter-box"><button type="button" class="tr-btn tr-weiter" id="pa-nochmal">Neue Runde</button></div>';
+  $('pa-aufgabe').hidden = true; $('pa-bilanz').hidden = false;
+  setzen($('pa-bilanz'), html);
+  mjKette.then(() => $('pa-nochmal').focus());
+}
+function neueRunde() {
+  nr = 0; stand = { ok: 0, fehl: 0, codes: {} }; letztes = '';
+  start = Date.now(); clearInterval(tick); tick = setInterval(zeigeZahlen, 1000);
+  $('pa-aufgabe').hidden = false; $('pa-bilanz').hidden = true;
+  neueAufgabe();
+}
+$('pa-optionen').addEventListener('click', e => { const b = e.target.closest('.tr-wahl'); if (b) waehle(+b.dataset.i); });
+$('pa-pruefen').addEventListener('click', () => pruefeEingabe(false));
+$('pa-nie').addEventListener('click', () => pruefeEingabe(true));
+$('pa-wert').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pruefeEingabe(false); } });
+$('pa-weiter').addEventListener('click', neueAufgabe);
+$('pa-naechster').addEventListener('click', naechsterSchritt);
+$('pa-neu').addEventListener('click', neueRunde);
+$('pa-bilanz').addEventListener('click', e => { if (e.target.closest('#pa-nochmal')) neueRunde(); });
+themenBox.addEventListener('click', e => {
+  const b = e.target.closest('.tr-opt'); if (!b) return;
+  const t = b.dataset.t;
+  if (themen.has(t) && themen.size === 1) return;
+  if (themen.has(t)) themen.delete(t); else themen.add(t);
+  b.classList.toggle('aktiv', themen.has(t));
+  b.setAttribute('aria-pressed', String(themen.has(t)));
+  neueRunde();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' && fertig && !$('pa-weiter-box').hidden && !e.target.closest('button, a, summary')) { e.preventDefault(); neueAufgabe(); return; }
+  if (!fertig && /^[1-9]$/.test(e.key) && !$('pa-aufgabe').hidden && A.schritte[k] !== 'grenze') { const i = (A.reihe || [])[+e.key - 1]; if (i !== undefined) { e.preventDefault(); waehle(i); } }
+  if (!fertig && (e.key === 'n' || e.key === 'N') && !$('pa-aufgabe').hidden) { e.preventDefault(); naechsterSchritt(); }
+});
+const breit = matchMedia('(min-width: 901px)');
+function seiteOffen() { $('pa-seite-det').open = breit.matches; }
+if (breit.addEventListener) breit.addEventListener('change', seiteOffen);
+seiteOffen();
+if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(neueRunde);
+else window.addEventListener('load', neueRunde);
+</script>
+</body>
+</html>

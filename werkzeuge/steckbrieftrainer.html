@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Steckbrieftrainer — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Funktionsgleichungen aufstellen: Geraden aus Punkten, Steigung, parallel und senkrecht; Parabeln aus Scheitel, Nullstellen oder Punkten; Schnittpunkte und Abstand.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/steckbrieftrainer.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Steckbrieftrainer — Funktionsgleichungen von Geraden und Parabeln aufstellen">
+<meta property="og:description" content="Funktionsgleichungen aufstellen: Geraden aus Punkten, Steigung, parallel und senkrecht; Parabeln aus Scheitel, Nullstellen oder Punkten; Schnittpunkte und Abstand.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/steckbrieftrainer.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/werkzeuge/steckbrieftrainer.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/werkzeuge/steckbrieftrainer.html",
+   "name": "Steckbrieftrainer — Funktionsgleichungen von Geraden und Parabeln aufstellen",
+   "description": "Funktionsgleichungen aufstellen: Geraden aus Punkten, Steigung, parallel und senkrecht; Parabeln aus Scheitel, Nullstellen oder Punkten; Schnittpunkte und Abstand.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Lineare Funktionen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Quadratische Funktionen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Funktionsgleichung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Schnittpunkte"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Übung"
+    }
+   ],
+   "keywords": "Mathematik, Lineare Funktionen, Quadratische Funktionen, Funktionsgleichung, Schnittpunkte, Übung",
+   "learningResourceType": [
+    "Werkzeug",
+    "Übung"
+   ],
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="trainer.css">
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']] },
+  svg: { fontCache:'global', scale:1.05 },
+  options: { skipHtmlTags:['script','noscript','style','textarea'] }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+/* Steckbrieftrainer — Rahmen aus trainer.css, hier nur Seiteneigenes (Präfix sb-).
+   Graph: gegebene Punkte und Graphen blau, eigene Eingabe orange gestrichelt, Lösung grün. */
+.sb-graph svg { display:block; width:100%; max-width:380px; height:auto; margin:2px auto 6px; background:var(--weiss); border:1px solid var(--linie); border-radius:6px; }
+.sb-eingabe .tr-reihe { gap:6px 6px; }
+.sb-text { font-size:1.02rem; white-space:nowrap; }
+.sb-feld { width:4.6em !important; text-align:center; }
+.sb-feld.sb-falsch { border-color:var(--rot-rand) !important; background:var(--rot-hell) !important; }
+.sb-fest { color:var(--tinte-2); }
+@media (max-width:560px) { .sb-feld { width:3.6em !important; } .sb-text { font-size:.95rem; } }
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap tr-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">WZ · Werkzeuge</div>
+      <h1 class="pt-h1">Steckbrieftrainer</h1>
+      <p class="pt-untertitel">Aus Punkten, Steigung, Scheitel oder Nullstellen die Funktionsgleichung aufstellen, Schnittpunkte und Abstände berechnen. Der Stoff dazu steht in <a href="../grundlagen/g3-2-lineare-funktionen.html#gleichung-aufstellen">3.2 Lineare Funktionen</a> und <a href="../grundlagen/g3-3-quadratische-funktionen.html#aufstellen">3.3 Quadratische Funktionen</a>.</p>
+    </div>
+
+<div class="tr-karte" id="sb-karte">
+  <div class="tr-aufgabe" id="sb-aufgabe">
+    <div class="tr-kopf">
+      <div class="tr-tags"><span class="tr-tag" id="sb-nr"></span><span class="tr-tag tr-thema" id="sb-thema"></span></div>
+      <button type="button" class="tr-naechster" id="sb-naechster" title="Das Werkzeug zeigt den nächsten Schritt des Lösungswegs (Taste N)">Nächster Schritt<span class="tr-zaehler tr-nur-taste">N</span></button>
+    </div>
+    <div class="tr-flaeche" id="sb-flaeche">
+      <p class="tr-auftrag" id="sb-auftrag"></p>
+      <div class="tr-ausdruck sb-graph" id="sb-graph"></div>
+      <div class="tr-weg" id="sb-weg" aria-live="polite"></div>
+    </div>
+    <div class="tr-leiste">
+      <div id="sb-eingabe" class="sb-eingabe">
+        <div class="tr-reihe"><span class="tr-reihe" id="sb-reihe"></span><button type="button" class="tr-btn" id="sb-pruefen">Prüfen<span class="tr-taste">Enter</span></button></div>
+        <div class="tr-hinweis">Ganze Zahlen, Dezimalzahlen mit Punkt (1.5) oder Brüche (-3/2).</div>
+      </div>
+      <div class="tr-rueck" id="sb-rueck" aria-live="polite"></div>
+      <div class="tr-weiter-box" id="sb-weiter-box" hidden>
+        <button type="button" class="tr-btn tr-weiter" id="sb-weiter">Nächste Aufgabe →<span class="tr-taste">Enter</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="tr-bilanz" id="sb-bilanz" hidden></div>
+</div>
+
+<div class="block block-def">
+  <div class="block-titel">📘 So funktioniert der Trainer</div>
+  <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst. Die gegebenen Punkte und Graphen stehen blau im Koordinatensystem.</p>
+  <ul>
+    <li><strong>Geraden:</strong> aus zwei Punkten, aus Punkt und Steigung, parallel oder senkrecht zu einer gegebenen Geraden. Antwort in der Form \(f(x) = m \cdot x + b\).</li>
+    <li><strong>Parabeln:</strong> aus Scheitel und Punkt (Scheitelform \(a \cdot (x - u)^2 + v\)), aus Nullstellen und Punkt (allgemeine Form \(a \cdot x^2 + b \cdot x + c\)), aus zwei Punkten bei bekanntem \(a\) oder bekannter Symmetrieachse.</li>
+    <li><strong>Parabel und Gerade:</strong> Schnittpunkte berechnen, und zwischen den Schnittstellen die Stelle mit dem grössten vertikalen Abstand.</li>
+    <li><strong>Rückmeldung:</strong> Falsche Werte werden rot markiert, deine Eingabe erscheint orange gestrichelt im Graphen. Typische Verwechslungen nennt das Werkzeug, etwa Δx durch Δy oder das Vorzeichen in der Klammer. Nach dem dritten Fehlversuch zeigt es den Weg.</li>
+    <li><strong>Nächster Schritt:</strong> zeigt den Lösungsweg Schritt für Schritt. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehlversuch.</li>
+  </ul>
+  <p>Mit Enter prüfst du, mit N holst du den nächsten Schritt. Am Ende der Runde siehst du, wo es geklemmt hat, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
+</div>
+
+<details class="block block-merksatz" style="margin-top:10px">
+  <summary class="block-titel" style="cursor:pointer">⭐ Die Ansätze auf einen Blick</summary>
+  <table class="ftb-tabelle" style="margin-top:8px">
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">Zwei Punkte</td><td style="text-align:left;font-family:var(--sans)">\(m = \dfrac{y_2 - y_1}{x_2 - x_1}\), dann \(b = y_1 - m \cdot x_1\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Parallel, senkrecht</td><td style="text-align:left;font-family:var(--sans)">parallel: \(m_1 = m_2\); senkrecht: \(m_1 \cdot m_2 = -1\), also \(m = -\dfrac{1}{m_h}\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Scheitel \(S(u \mid v)\)</td><td style="text-align:left;font-family:var(--sans)">\(f(x) = a \cdot (x - u)^2 + v\), dann einen Punkt einsetzen und nach \(a\) auflösen.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Nullstellen \(x_1, x_2\)</td><td style="text-align:left;font-family:var(--sans)">\(f(x) = a \cdot (x - x_1) \cdot (x - x_2)\), einen Punkt einsetzen, ausmultiplizieren.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Schnittpunkte</td><td style="text-align:left;font-family:var(--sans)">\(f(x) = g(x)\) setzen, auf null bringen, lösen; die \(y\)-Werte mit \(g\) berechnen.</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Grösster Abstand</td><td style="text-align:left;font-family:var(--sans)">Die Differenz oben minus unten ist eine Parabel mit Scheitel in der Mitte der Schnittstellen.</td></tr>
+    </tbody>
+  </table>
+</details>
+
+  </main>
+  <aside class="tr-seite">
+    <details id="sb-seite-det">
+      <summary>Runde und Themen · <span id="sb-kurz"></span></summary>
+      <div class="tr-gruppen">
+        <div class="tr-gruppe">
+          <div class="tr-g-titel">Runde</div>
+          <div class="tr-zahl"><span>Aufgabe</span><b id="sb-z-nr"></b></div>
+          <div class="tr-zahl"><span>Auf Anhieb</span><b id="sb-z-ok">0</b></div>
+          <div class="tr-zahl"><span>Fehler</span><b id="sb-z-fehl">0</b></div>
+          <div class="tr-zahl"><span>Zeit</span><b id="sb-z-zeit">0:00</b></div>
+          <div class="tr-neu" style="margin-top:6px"><button type="button" id="sb-neu">Neue Runde</button></div>
+        </div>
+        <div class="tr-gruppe" id="sb-themen">
+          <div class="tr-g-titel">Themen</div>
+        </div>
+      </div>
+    </details>
+  </aside>
+</div>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Werkzeuge · Steckbrieftrainer</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script src="../nav.js"></script>
+<script src="trainer.js"></script>
+<script>buildNav({ id: 'werkzeuge' });</script>
+<script>
+// ── KERN:ANFANG ─────────────────────────────────────────────────
+// Alles zwischen KERN:ANFANG und KERN:ENDE läuft ohne DOM; scripts/verify_steckbrieftrainer.js lädt genau diesen Block.
+// Gerechnet wird exakt mit Brüchen { n, d }. Jede Aufgabe wird von hinten gebaut: zuerst die Lösung, dann die Angaben.
+const zuf = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const wahl = l => l[Math.floor(Math.random() * l.length)];
+function ggT(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; }
+function Q(n, d = 1) { if (d < 0) { n = -n; d = -d; } const g = ggT(n, d); return { n: n / g, d: d / g }; }
+const qp = (a, b) => Q(a.n * b.d + b.n * a.d, a.d * b.d), qm = (a, b) => Q(a.n * b.d - b.n * a.d, a.d * b.d);
+const qx = (a, b) => Q(a.n * b.n, a.d * b.d), qd = (a, b) => Q(a.n * b.d, a.d * b.n);
+const qeq = (a, b) => a.n === b.n && a.d === b.d, qv = a => a.n / a.d, qneg = a => Q(-a.n, a.d), qi = n => Q(n, 1), qabs = a => Q(Math.abs(a.n), a.d);
+const qTex = q => (q.d === 1 ? String(q.n) : (q.n < 0 ? '-' : '') + '\\frac{' + Math.abs(q.n) + '}{' + q.d + '}');
+const qKl = q => (q.n < 0 ? '(' + qTex(q) + ')' : qTex(q));                        // eingesetzte Zahl
+const qText = q => (q.d === 1 ? String(q.n) : q.n + '/' + q.d);                     // für das Eingabefeld
+// Eingabe lesen: ganze Zahl, Dezimalzahl (Punkt, auch Komma) oder Bruch wie -3/2; sonst null
+function lies(s) {
+  s = String(s).replace(/\s/g, '').replace(/−/g, '-').replace(',', '.');
+  if (!s) return null;
+  let m = /^(-?\d+)\/(-?\d+)$/.exec(s);
+  if (m) return +m[2] === 0 ? null : Q(+m[1], +m[2]);
+  m = /^(-?)(\d*)(?:\.(\d*))?$/.exec(s);
+  if (!m || (!m[2] && !m[3])) return null;
+  const k = (m[3] || '').length;
+  return Q((m[1] ? -1 : 1) * parseInt((m[2] || '0') + (m[3] || ''), 10), 10 ** k);
+}
+// Terme in TeX
+function summe(gl) {
+  let s = '';
+  for (const [c, v] of gl) {
+    if (c.n === 0) continue;
+    const neg = c.n < 0, a = neg ? qneg(c) : c, t = v ? (qeq(a, qi(1)) ? v : qTex(a) + ' \\cdot ' + v) : qTex(a);
+    s += s ? (neg ? ' - ' : ' + ') + t : (neg ? '-' : '') + t;
+  }
+  return s || '0';
+}
+const linTex = (m, b) => summe([[m, 'x'], [b, '']]);
+const allgTex = (a, b, c) => summe([[a, 'x^2'], [b, 'x'], [c, '']]);
+const klammer = u => (u.n === 0 ? 'x' : '(x ' + (u.n > 0 ? '- ' + qTex(u) : '+ ' + qTex(qneg(u))) + ')');
+const vorFaktor = a => (qeq(a, qi(1)) ? '' : qeq(a, qi(-1)) ? '-' : qTex(a) + ' \\cdot ');
+const scheitelTex = (a, u, v) => vorFaktor(a) + (u.n === 0 ? 'x^2' : klammer(u) + '^2') + (v.n === 0 ? '' : v.n > 0 ? ' + ' + qTex(v) : ' - ' + qTex(qneg(v)));
+const faktorTex = (a, x1, x2) => vorFaktor(a) + klammer(x1) + ' \\cdot ' + klammer(x2);
+const pTex = (n, x, y) => n + '(' + qTex(x) + ' \\mid ' + qTex(y) + ')';
+const T = s => '\\(' + s + '\\)';
+// Werte von Funktionen
+const lin = (m, b) => x => qp(qx(m, x), b);
+const allg = (a, b, c) => x => qp(qp(qx(a, qx(x, x)), qx(b, x)), c);
+const scheitel = (a, u, v) => x => { const d = qm(x, u); return qp(qx(a, qx(d, d)), v); };
+
+const M_POOL = [1, 2, 3, -1, -2, -3, [1, 2], [-1, 2], [3, 2], [-3, 2], [2, 3], [-2, 3], [1, 3], [-1, 3]].map(z => (Array.isArray(z) ? Q(z[0], z[1]) : qi(z)));
+const A_POOL = [1, -1, 2, -2, 3, -3, [1, 2], [-1, 2]].map(z => (Array.isArray(z) ? Q(z[0], z[1]) : qi(z)));
+// Ein Punkt mit ganzzahliger y-Koordinate: x als Vielfaches des Nenners von m
+const xMitNenner = (q, lo, hi) => qi(q.d * zuf(lo, hi));
+
+// Felder der Antwort und ihre Vorlage: Text (TeX) und Felder abwechselnd
+const VORLAGE = {
+  gerade: [['f(x) ='], 'm', ['\\cdot x +'], 'b'],
+  scheitel: [['f(x) ='], 'a', ['\\cdot (x -'], 'u', [')^2 +'], 'v'],
+  allgemein: [['f(x) ='], 'a', ['\\cdot x^2 +'], 'b', ['\\cdot x +'], 'c'],
+};
+function aufgabeGerade(art) {
+  let m, b, P1, P2, h = null, geg, auftrag;
+  if (art === 'zwei') {
+    m = wahl(M_POOL); b = qi(zuf(-5, 5));
+    const x1 = xMitNenner(m, -3, 1), x2 = qp(x1, qi(m.d * zuf(1, 3))), f = lin(m, b);
+    [P1, P2] = Math.random() < 0.3 ? [[x2, f(x2)], [x1, f(x1)]] : [[x1, f(x1)], [x2, f(x2)]];
+    auftrag = 'Die Gerade geht durch ' + T(pTex('P_1', ...P1)) + ' und ' + T(pTex('P_2', ...P2)) + '. Bestimme ihre Gleichung.';
+    geg = [['P_1', P1], ['P_2', P2]];
+  } else {
+    if (art === 'punkt') { m = wahl(M_POOL); b = qi(zuf(-5, 5)); }
+    else if (art === 'parallel') { m = wahl(M_POOL); b = qi(zuf(-5, 5)); let b0; do b0 = qi(zuf(-5, 5)); while (qeq(b0, b)); h = [m, b0]; }
+    else { const m0 = wahl(M_POOL); m = qd(qi(-1), m0); b = qi(zuf(-5, 5)); h = [m0, qi(zuf(-5, 5))]; }
+    const xP = xMitNenner(m, -2, 2);
+    P1 = [xP, lin(m, b)(xP)];
+    geg = [['P', P1]];
+    if (art === 'punkt') auftrag = 'Die Gerade hat die Steigung ' + T('m = ' + qTex(m)) + ' und geht durch ' + T(pTex('P', ...P1)) + '. Bestimme ihre Gleichung.';
+    else auftrag = 'Die Gerade ist ' + (art === 'parallel' ? 'parallel' : 'senkrecht') + ' zu ' + T('h(x) = ' + linTex(...h)) + ' und geht durch ' + T(pTex('P', ...P1)) + '. Bestimme ihre Gleichung.';
+  }
+  const loes = [m, b], schritte = [], falle = [];
+  const [x1, y1] = P1, bAus = mm => qm(y1, qx(mm, x1));
+  if (art === 'zwei') {
+    const [x2, y2] = P2, dx = qm(x2, x1), dy = qm(y2, y1);
+    schritte.push({ titel: 'Steigung aus zwei Punkten', zeilen: ['m = \\dfrac{y_2 - y_1}{x_2 - x_1} = \\dfrac{' + qTex(y2) + ' - ' + qKl(y1) + '}{' + qTex(x2) + ' - ' + qKl(x1) + '} = \\dfrac{' + qTex(dy) + '}{' + qTex(dx) + '} = ' + qTex(m)] });
+    if (m.n !== 0) falle.push([[qd(dx, dy), bAus(qd(dx, dy))], 'Δx durch Δy geteilt: Die Steigung ist ' + T('m = \\dfrac{\\Delta y}{\\Delta x}') + ', Höhe durch Breite.']);
+    falle.push([[qneg(m), bAus(qneg(m))], 'Die Differenzen oben und unten in verschiedener Reihenfolge gebildet: Beide Male ' + T('P_2') + ' minus ' + T('P_1') + '.']);
+  } else if (art === 'punkt') schritte.push({ titel: 'Steigung ist gegeben', zeilen: ['m = ' + qTex(m)] });
+  else if (art === 'parallel') {
+    schritte.push({ titel: 'Parallele haben dieselbe Steigung', zeilen: ['m = m_h = ' + qTex(m)] });
+    falle.push([[qd(qi(-1), m), bAus(qd(qi(-1), m))], 'Das wäre die Steigung einer Senkrechten. Parallele Geraden haben dieselbe Steigung.']);
+    falle.push([[m, h[1]], 'Das ist ' + T('h') + ' selbst. Die gesuchte Gerade hat dieselbe Steigung, muss aber durch ' + T('P') + ' gehen.']);
+  } else {
+    const m0 = h[0];
+    schritte.push({ titel: 'Senkrechte: Steigungen multipliziert ergeben −1', zeilen: ['m \\cdot m_h = -1 \\quad\\Rightarrow\\quad m = -\\dfrac{1}{m_h} = -\\dfrac{1}{' + qTex(m0) + '} = ' + qTex(m)] });
+    falle.push([[qd(qi(1), m0), bAus(qd(qi(1), m0))], 'Kehrwert genommen, aber das Vorzeichen nicht gewechselt: ' + T('m = -\\dfrac{1}{m_h}') + '.']);
+    falle.push([[qneg(m0), bAus(qneg(m0))], 'Nur das Vorzeichen gewechselt. Senkrecht heisst: Kehrwert und Vorzeichenwechsel, ' + T('m = -\\dfrac{1}{m_h}') + '.']);
+    falle.push([[m0, bAus(m0)], 'Steigung von ' + T('h') + ' übernommen: Das wäre eine Parallele.']);
+  }
+  schritte.push({ titel: 'Achsenabschnitt: Punkt einsetzen', zeilen: [qTex(y1) + ' = ' + qTex(m) + ' \\cdot ' + qKl(x1) + ' + b \\quad\\Rightarrow\\quad b = ' + qTex(y1) + ' - ' + qKl(qx(m, x1)) + ' = ' + qTex(b)] });
+  schritte.push({ titel: 'Gleichung', zeilen: ['f(x) = ' + linTex(m, b)] });
+  falle.push([[m, qp(y1, qx(m, x1))], 'Beim Auflösen nach ' + T('b') + ' das Vorzeichen verloren: ' + T('b = y - m \\cdot x') + '.']);
+  if (b.n !== 0 && m.n !== 0) falle.push([[m, qneg(qd(b, m))], 'Das ist die Nullstelle. ' + T('b') + ' ist der ' + T('y') + '-Achsenabschnitt, der Wert bei ' + T('x = 0') + '.']);
+  return { thema: 'gerade', art, auftrag, vorlage: 'gerade', loes, falle, schritte, punkte: geg, hilfe: h ? [['h', x => lin(...h)(x)]] : [], fn: w => lin(w[0], w[1]), ergebnis: 'f(x) = ' + linTex(m, b) };
+}
+function aufgabeParabel(art) {
+  let a, P1, P2 = null, auftrag, geg, schritte = [], falle = [], vorlage, loes, fest = {}, fn, ergebnis;
+  if (art === 'scheitel') {
+    a = wahl(A_POOL); const u = qi(zuf(-4, 4)), v = qi(zuf(-5, 5));
+    let dx; do dx = zuf(-3, 3) * (a.d === 2 ? 2 : 1); while (dx === 0 || Math.abs(dx) > 4);
+    const xP = qp(u, qi(dx)); P1 = [xP, scheitel(a, u, v)(xP)];
+    auftrag = 'Die Parabel hat den Scheitelpunkt ' + T(pTex('S', u, v)) + ' und geht durch ' + T(pTex('P', ...P1)) + '. Bestimme ihre Gleichung in der Scheitelform.';
+    geg = [['S', [u, v]], ['P', P1]]; vorlage = 'scheitel'; loes = [a, u, v]; fn = w => scheitel(w[0], w[1], w[2]);
+    const q = qm(xP, u);
+    schritte.push({ titel: 'Scheitel in die Scheitelform', zeilen: ['f(x) = a \\cdot ' + (u.n === 0 ? 'x^2' : klammer(u) + '^2') + (v.n === 0 ? '' : v.n > 0 ? ' + ' + qTex(v) : ' - ' + qTex(qneg(v)))] });
+    schritte.push({ titel: 'Punkt einsetzen, nach a auflösen', zeilen: [qTex(P1[1]) + ' = a \\cdot ' + qKl(q) + '^2 + ' + qKl(v) + ' \\quad\\Rightarrow\\quad a = \\dfrac{' + qTex(P1[1]) + ' - ' + qKl(v) + '}{' + qTex(qx(q, q)) + '} = ' + qTex(a)] });
+    const qf = qp(xP, u);
+    if (qf.n !== 0 && u.n !== 0) falle.push([[qd(qm(P1[1], v), qx(qf, qf)), qneg(u), v], 'Vorzeichen des Scheitels: In der Scheitelform steht ' + T('(x - u)') + '. Bei ' + T('u = ' + qTex(u)) + ' heisst die Klammer ' + T(klammer(u)) + '.']);
+    falle.push([[qd(qp(P1[1], v), qx(q, q)), u, v], 'Beim Auflösen nach ' + T('a') + ' den Summanden ' + T('v') + ' auf die falsche Seite gebracht: ' + T('a = \\dfrac{y - v}{(x - u)^2}') + '.']);
+    if (Math.abs(qv(q)) !== 1) falle.push([[qd(qm(P1[1], v), q), u, v], 'Das Quadrat vergessen: Eingesetzt wird ' + T('(x - u)^2') + '.']);
+    ergebnis = 'f(x) = ' + scheitelTex(a, u, v);
+  } else if (art === 'null') {
+    a = wahl(A_POOL.filter(z => z.d === 1)); let x1, x2; do { x1 = zuf(-5, 4); x2 = zuf(x1 + 1, 5); } while (x1 === 0 && x2 === 0);
+    const X1 = qi(x1), X2 = qi(x2); let xP; do xP = zuf(-4, 5); while (xP === x1 || xP === x2);
+    const XP = qi(xP), yP = qx(a, qx(qm(XP, X1), qm(XP, X2))); P1 = [XP, yP];
+    const b = qneg(qx(a, qp(X1, X2))), c = qx(a, qx(X1, X2));
+    auftrag = 'Die Parabel hat die Nullstellen ' + T('x_1 = ' + x1) + ' und ' + T('x_2 = ' + x2) + ' und geht durch ' + T(pTex('P', ...P1)) + '. Bestimme ihre Gleichung in der allgemeinen Form.';
+    geg = [['N_1', [X1, qi(0)]], ['N_2', [X2, qi(0)]], ['P', P1]]; vorlage = 'allgemein'; loes = [a, b, c]; fn = w => allg(w[0], w[1], w[2]);
+    schritte.push({ titel: 'Nullstellen in die Linearfaktorform', zeilen: ['f(x) = a \\cdot ' + klammer(X1) + ' \\cdot ' + klammer(X2)] });
+    schritte.push({ titel: 'Punkt einsetzen, nach a auflösen', zeilen: [qTex(yP) + ' = a \\cdot ' + qKl(qm(XP, X1)) + ' \\cdot ' + qKl(qm(XP, X2)) + ' \\quad\\Rightarrow\\quad a = ' + qTex(a)] });
+    schritte.push({ titel: 'Ausmultiplizieren', zeilen: ['f(x) = ' + faktorTex(a, X1, X2) + ' = ' + allgTex(a, b, c)] });
+    const nf = qx(qp(XP, X1), qp(XP, X2));
+    if (nf.n !== 0) { const a2 = qd(yP, nf); falle.push([[a2, qx(a2, qp(X1, X2)), qx(a2, qx(X1, X2))], 'Vorzeichen der Nullstellen: Zur Nullstelle ' + T('x_1') + ' gehört der Faktor ' + T('(x - x_1)') + ', also ' + T(klammer(X1)) + '.']); }
+    if (x1 + x2 !== 0) falle.push([[a, qneg(b), c], 'Beim Ausmultiplizieren das Vorzeichen von ' + T('b') + ' verloren: ' + T('b = -a \\cdot (x_1 + x_2)') + '.']);
+    ergebnis = 'f(x) = ' + allgTex(a, b, c);
+  } else if (art === 'zweiA') {
+    a = wahl(A_POOL.filter(z => z.d === 1)); const b = qi(zuf(-6, 6)), c = qi(zuf(-6, 6)), f = allg(a, b, c);
+    const x1 = zuf(-4, 3), x2 = zuf(x1 + 1, 4);
+    P1 = [qi(x1), f(qi(x1))]; P2 = [qi(x2), f(qi(x2))];
+    auftrag = 'Die Parabel ' + T('f(x) = ' + qTex(a) + ' \\cdot x^2 + b \\cdot x + c') + ' geht durch ' + T(pTex('P_1', ...P1)) + ' und ' + T(pTex('P_2', ...P2)) + '. Bestimme ' + T('b') + ' und ' + T('c') + '.';
+    geg = [['P_1', P1], ['P_2', P2]]; vorlage = 'allgemein'; fest = { 0: a }; loes = [a, b, c]; fn = w => allg(w[0], w[1], w[2]);
+    const r1 = qm(P1[1], qx(a, qx(P1[0], P1[0]))), r2 = qm(P2[1], qx(a, qx(P2[0], P2[0])));
+    schritte.push({ titel: 'Beide Punkte einsetzen', zeilen: ['\\mathrm{I}:\\; ' + qTex(P1[1]) + ' = ' + qTex(a) + ' \\cdot ' + qKl(P1[0]) + '^2 + ' + qKl(P1[0]) + ' \\cdot b + c \\quad\\Rightarrow\\quad ' + summe([[P1[0], 'b'], [qi(1), 'c']]) + ' = ' + qTex(r1),
+      '\\mathrm{II}:\\; ' + qTex(P2[1]) + ' = ' + qTex(a) + ' \\cdot ' + qKl(P2[0]) + '^2 + ' + qKl(P2[0]) + ' \\cdot b + c \\quad\\Rightarrow\\quad ' + summe([[P2[0], 'b'], [qi(1), 'c']]) + ' = ' + qTex(r2)] });
+    schritte.push({ titel: 'II − I: c fällt weg', zeilen: [qTex(qm(P2[0], P1[0])) + ' \\cdot b = ' + qTex(qm(r2, r1)) + ' \\quad\\Rightarrow\\quad b = ' + qTex(b), 'c = ' + qTex(r1) + ' - ' + qKl(qx(P1[0], b)) + ' = ' + qTex(c)] });
+    const mL = qd(qm(P2[1], P1[1]), qm(P2[0], P1[0])), bL = qm(P1[1], qx(mL, P1[0]));
+    falle.push([[a, mL, bL], 'Das ist die Gerade durch die beiden Punkte: Beim Einsetzen fehlt ' + T(qTex(a) + ' \\cdot x^2') + '.']);
+    ergebnis = 'f(x) = ' + allgTex(a, b, c);
+  } else {   // zweiU: Symmetrieachse x = u bekannt
+    a = wahl(A_POOL.filter(z => z.d === 1)); const u = qi(zuf(-3, 3)), v = qi(zuf(-5, 5)), f = scheitel(a, u, v);
+    let d1, d2; do { d1 = zuf(-3, 3); d2 = zuf(-3, 3); } while (d1 === d2 || Math.abs(d1) === Math.abs(d2));
+    P1 = [qp(u, qi(d1)), f(qp(u, qi(d1)))]; P2 = [qp(u, qi(d2)), f(qp(u, qi(d2)))];
+    auftrag = 'Die Parabel hat die Symmetrieachse ' + T('x = ' + qTex(u)) + ' und geht durch ' + T(pTex('P_1', ...P1)) + ' und ' + T(pTex('P_2', ...P2)) + '. Bestimme ihre Gleichung in der Scheitelform.';
+    geg = [['P_1', P1], ['P_2', P2]]; vorlage = 'scheitel'; fest = { 1: u }; loes = [a, u, v]; fn = w => scheitel(w[0], w[1], w[2]);
+    const q1 = qm(P1[0], u), q2 = qm(P2[0], u);
+    schritte.push({ titel: 'Scheitel liegt auf der Symmetrieachse', zeilen: ['f(x) = a \\cdot ' + (u.n === 0 ? 'x^2' : klammer(u) + '^2') + ' + v'] });
+    schritte.push({ titel: 'Beide Punkte einsetzen', zeilen: ['\\mathrm{I}:\\; ' + qTex(P1[1]) + ' = a \\cdot ' + qKl(q1) + '^2 + v = ' + qTex(qx(q1, q1)) + ' \\cdot a + v', '\\mathrm{II}:\\; ' + qTex(P2[1]) + ' = a \\cdot ' + qKl(q2) + '^2 + v = ' + qTex(qx(q2, q2)) + ' \\cdot a + v'] });
+    schritte.push({ titel: 'I − II: v fällt weg', zeilen: ['a = \\dfrac{' + qTex(P1[1]) + ' - ' + qKl(P2[1]) + '}{' + qTex(qx(q1, q1)) + ' - ' + qTex(qx(q2, q2)) + '} = ' + qTex(a), 'v = ' + qTex(P1[1]) + ' - ' + qKl(a) + ' \\cdot ' + qTex(qx(q1, q1)) + ' = ' + qTex(v)] });
+    const s1 = qp(P1[0], u), s2 = qp(P2[0], u), nn = qm(qx(s1, s1), qx(s2, s2));
+    if (u.n !== 0 && nn.n !== 0) { const a2 = qd(qm(P1[1], P2[1]), nn); falle.push([[a2, u, qm(P1[1], qx(a2, qx(s1, s1)))], 'Vorzeichen: In der Klammer steht ' + T('(x - u)') + ', bei ' + T('u = ' + qTex(u)) + ' also ' + T(klammer(u)) + '.']); }
+    ergebnis = 'f(x) = ' + scheitelTex(a, u, v);
+  }
+  schritte.push({ titel: 'Gleichung', zeilen: [ergebnis] });
+  return { thema: 'parabel', art, auftrag, vorlage, fest, loes, falle, schritte, punkte: geg, hilfe: [], fn, ergebnis };
+}
+// Parabel f und Gerade g mit zwei ganzzahligen Schnittstellen: f = g + a · (x − x1)(x − x2)
+function aufgabeSchnitt(art) {
+  const a = wahl([1, -1, 2, -2].map(qi)); let x1, x2; do { x1 = zuf(-4, 3); x2 = zuf(x1 + 1, 4); } while (art === 'abstand' && (x2 - x1) % 2 === 1 && Math.random() < 0.6);
+  const m = qi(zuf(-3, 3)), bg = qi(zuf(-4, 4)), X1 = qi(x1), X2 = qi(x2);
+  const A = a, B = qm(m, qx(a, qp(X1, X2))), C = qp(bg, qx(a, qx(X1, X2)));
+  const f = allg(A, B, C), g = lin(m, bg), Y1 = g(X1), Y2 = g(X2);
+  const fT = 'f(x) = ' + allgTex(A, B, C), gT = 'g(x) = ' + linTex(m, bg);
+  const schritte = [{ titel: 'Gleichsetzen und ordnen', zeilen: [allgTex(A, B, C) + ' = ' + linTex(m, bg) + ' \\quad\\Rightarrow\\quad ' + allgTex(A, qm(B, m), qm(C, bg)) + ' = 0'] },
+    { titel: 'Quadratische Gleichung lösen', zeilen: [allgTex(A, qm(B, m), qm(C, bg)) + ' = ' + faktorTex(A, X1, X2) + ' = 0 \\quad\\Rightarrow\\quad x_1 = ' + x1 + ',\\; x_2 = ' + x2] }];
+  if (art === 'schnitt') {
+    schritte.push({ titel: 'y-Werte mit g berechnen', zeilen: ['g(' + x1 + ') = ' + qTex(Y1) + ', \\quad g(' + x2 + ') = ' + qTex(Y2), 'S_1(' + x1 + ' \\mid ' + qTex(Y1) + '), \\quad S_2(' + x2 + ' \\mid ' + qTex(Y2) + ')'] });
+    const falle = [];
+    return { thema: 'schnitt', art, auftrag: 'Berechne die Schnittpunkte der Parabel ' + T(fT) + ' mit der Geraden ' + T(gT) + '.', vorlage: 'schnitt', loes: [X1, Y1, X2, Y2], falle, schritte,
+      punkte: [], hilfe: [['f', f], ['g', g]], ergebnis: 'S_1(' + x1 + ' \\mid ' + qTex(Y1) + '),\\; S_2(' + x2 + ' \\mid ' + qTex(Y2) + ')', schnitt: [[X1, Y1], [X2, Y2]] };
+  }
+  const xs = Q(x1 + x2, 2), dq = qm(X2, X1), d = qd(qx(qabs(a), qx(dq, dq)), qi(4)), oben = a.n < 0 ? 'f' : 'g', unten = a.n < 0 ? 'g' : 'f';
+  schritte.push({ titel: 'Differenz zwischen den Schnittstellen', zeilen: ['d(x) = ' + oben + '(x) - ' + unten + '(x) = ' + faktorTex(qneg(qabs(a)), X1, X2)] });
+  schritte.push({ titel: 'Grösster Wert in der Mitte der Schnittstellen', zeilen: ['x = \\dfrac{' + x1 + ' + ' + qKl(X2) + '}{2} = ' + qTex(xs) + ', \\quad d(' + qTex(xs) + ') = ' + qTex(d)] });
+  const falle = [[[xs, qneg(d)], 'Der Abstand ist positiv: Rechne die obere minus die untere Kurve, hier ' + T(oben + ' - ' + unten) + '.']];
+  const fx = f(xs); if (!qeq(fx, d)) falle.push([[xs, fx], 'Das ist ' + T('f(' + qTex(xs) + ')') + ', der Funktionswert der Parabel. Gesucht ist der Abstand ' + T(oben + '(x) - ' + unten + '(x)') + '.']);
+  return { thema: 'schnitt', art, auftrag: 'Gegeben sind ' + T(fT) + ' und ' + T(gT) + '. Bestimme zwischen den Schnittstellen die Stelle ' + T('x') + ', an der der vertikale Abstand der Graphen am grössten ist, und diesen Abstand ' + T('d') + '.', vorlage: 'abstand',
+    loes: [xs, d], falle, schritte, punkte: [], hilfe: [['f', f], ['g', g]], ergebnis: 'x = ' + qTex(xs) + ',\\; d = ' + qTex(d), schnitt: [[X1, Y1], [X2, Y2]], abstand: [xs, f(xs), g(xs)] };
+}
+VORLAGE.schnitt = [['S_1('], 'x_1', ['\\mid'], 'y_1', [')\\quad S_2('], 'x_2', ['\\mid'], 'y_2', [')']];
+VORLAGE.abstand = [['x ='], 'x', ['\\quad d ='], 'd'];
+const THEMEN = {
+  gerade: { name: 'Geraden', arten: ['zwei', 'zwei', 'punkt', 'parallel', 'senkrecht'], neu: aufgabeGerade },
+  parabel: { name: 'Parabeln', arten: ['scheitel', 'null', 'zweiA', 'zweiU'], neu: aufgabeParabel },
+  schnitt: { name: 'Parabel und Gerade', arten: ['schnitt', 'abstand'], neu: aufgabeSchnitt },
+};
+const FELDER = v => VORLAGE[v].filter(x => typeof x === 'string');
+function aufgabe(themen) {
+  const th = wahl(themen), art = wahl(THEMEN[th].arten), a = THEMEN[th].neu(art);
+  a.fest = a.fest || {};
+  // Ein Denkfehler, der mit der Lösung zusammenfällt, ist keiner; doppelte fallen weg
+  const gleichV = (u, w) => u.length === w.length && u.every((q, i) => qeq(q, w[i]));
+  const aus = [];
+  for (const f of a.falle) if (!gleichV(f[0], a.loes) && !aus.some(g => gleichV(g[0], f[0]))) aus.push(f);
+  a.falle = aus;
+  return a;
+}
+// Prüfen: Eingaben (Texte) je Feld; gegebene Felder zählen als richtig. Schnittpunkte dürfen vertauscht sein.
+function pruefe(a, eingaben) {
+  const w = eingaben.map((s, i) => (a.fest[i] ? a.fest[i] : lies(s)));
+  if (w.some(x => x === null)) return { art: 'leer', w };
+  let soll = a.loes;
+  if (a.vorlage === 'schnitt' && !qeq(w[0], soll[0]) && qeq(w[0], soll[2])) soll = [soll[2], soll[3], soll[0], soll[1]];
+  const falsch = soll.map((q, i) => !qeq(q, w[i]));
+  if (!falsch.some(Boolean)) return { art: 'ok', w };
+  for (const [fw, text] of a.falle) if (fw.every((q, i) => qeq(q, w[i]))) return { art: 'falle', text, falsch, w };
+  return { art: 'falsch', falsch, w };
+}
+const L_GERADE = ['../grundlagen/g3-2-lineare-funktionen.html#gleichung-aufstellen', '3.2 Funktionsgleichung aufstellen'];
+const L_TYPEN = ['../grundlagen/g3-2-lineare-funktionen.html#typen', '3.2 Parallele und senkrechte Geraden'];
+const L_PARABEL = ['../grundlagen/g3-3-quadratische-funktionen.html#aufstellen', '3.3 Funktionsgleichung aufstellen'];
+const L_ANW = ['../grundlagen/g3-3-quadratische-funktionen.html#anwendungen', '3.3 Anwendungen der drei Formen'];
+const FEHLER = {
+  zwei: ['Gerade durch zwei Punkte', L_GERADE], punkt: ['Gerade aus Punkt und Steigung', L_GERADE], parallel: ['Parallele Gerade', L_TYPEN], senkrecht: ['Senkrechte Gerade', L_TYPEN],
+  scheitel: ['Parabel aus Scheitel und Punkt', L_PARABEL], null: ['Parabel aus Nullstellen und Punkt', L_PARABEL], zweiA: ['Parabel aus zwei Punkten', L_PARABEL], zweiU: ['Parabel mit Symmetrieachse', L_PARABEL],
+  schnitt: ['Schnittpunkte von Parabel und Gerade', L_ANW], abstand: ['Grösster Abstand zwischen den Graphen', L_ANW],
+};
+// ── KERN:ENDE ───────────────────────────────────────────────────
+
+// ── Graph zur Kontrolle ──
+// Gegebene Punkte und Graphen blau, die eigene Eingabe orange gestrichelt, die Lösung grün (erst am Ende).
+const FB = { geg: '#1a4f8a', ein: '#b85c00', ok: '#1f6b3a', tinte: '#1d1d1b', gitter: '#e6e1d6', achse: '#5a5a5a' };
+function graphSvg(a, w, loesung) {
+  const W = 380, H = 250, pk = [];
+  a.punkte.forEach(([, p]) => pk.push(p.map(qv)));
+  (a.schnitt || []).forEach(p => pk.push(p.map(qv)));
+  if (a.vorlage === 'scheitel') pk.push([qv(a.loes[1]), qv(a.loes[2])]);
+  if (a.vorlage === 'allgemein' || a.thema === 'schnitt') {
+    const [A, B] = a.vorlage === 'allgemein' ? a.loes : [null, null];
+    if (A && A.n !== 0) { const xs = -qv(B) / (2 * qv(A)); pk.push([xs, qv(a.fn(a.loes)(Q(Math.round(xs * 1000), 1000)))]); }
+  }
+  if (a.thema === 'gerade') for (const [, f] of a.hilfe) for (const p of a.punkte) pk.push([qv(p[1][0]), qv(f(p[1][0]))], [0, qv(f(qi(0)))]);   // gegebene Gerade sichtbar
+  if (a.abstand) pk.push(...[[qv(a.abstand[0]), qv(a.abstand[1])], [qv(a.abstand[0]), qv(a.abstand[2])]]);
+  if (!pk.length) pk.push([0, 0]);
+  let x0 = Math.min(0, ...pk.map(p => p[0])) - 2, x1 = Math.max(0, ...pk.map(p => p[0])) + 2, y0 = Math.min(0, ...pk.map(p => p[1])) - 2, y1 = Math.max(0, ...pk.map(p => p[1])) + 2;
+  if (x1 - x0 < 10) { const m = (x0 + x1) / 2; x0 = m - 5; x1 = m + 5; }
+  if (y1 - y0 < 8) { const m = (y0 + y1) / 2; y0 = m - 4; y1 = m + 4; }
+  const X = x => ((x - x0) / (x1 - x0)) * W, Y = y => H - ((y - y0) / (y1 - y0)) * H, F = v => v.toFixed(1);
+  const schritt = n => (n <= 16 ? 1 : n <= 40 ? 2 : 5);
+  let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graph zur Kontrolle"><defs><clipPath id="sb-clip"><rect width="' + W + '" height="' + H + '"/></clipPath></defs>';
+  const sx = schritt(x1 - x0), sy = schritt(y1 - y0);
+  for (let x = Math.ceil(x0 / sx) * sx; x <= x1; x += sx) o += '<line x1="' + F(X(x)) + '" y1="0" x2="' + F(X(x)) + '" y2="' + H + '" stroke="' + FB.gitter + '"/>';
+  for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) o += '<line x1="0" y1="' + F(Y(y)) + '" x2="' + W + '" y2="' + F(Y(y)) + '" stroke="' + FB.gitter + '"/>';
+  o += '<line x1="' + F(X(0)) + '" y1="0" x2="' + F(X(0)) + '" y2="' + H + '" stroke="' + FB.achse + '" stroke-width="1.2"/><line x1="0" y1="' + F(Y(0)) + '" x2="' + W + '" y2="' + F(Y(0)) + '" stroke="' + FB.achse + '" stroke-width="1.2"/>';
+  o += '<text x="' + F(W - 10) + '" y="' + F(Y(0) - 5) + '" font-size="12" font-style="italic" fill="' + FB.achse + '">x</text><text x="' + F(X(0) + 5) + '" y="12" font-size="12" font-style="italic" fill="' + FB.achse + '">y</text>';
+  const kurve = (f, farbe, strich, name) => {
+    let d = ''; const n = 160;
+    for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (!isFinite(y)) continue; d += (d ? ' L' : 'M') + F(X(x)) + ' ' + F(Math.max(-50, Math.min(H + 50, Y(y)))); }
+    o += '<path d="' + d + '" fill="none" stroke="' + farbe + '" stroke-width="2.2"' + (strich ? ' stroke-dasharray="7 5"' : '') + ' clip-path="url(#sb-clip)"/>';
+    if (name) { const xl = x0 + (x1 - x0) * 0.86, yl = f(xl); if (isFinite(yl) && Y(yl) > 12 && Y(yl) < H - 6) o += '<text x="' + F(X(xl) + 4) + '" y="' + F(Y(yl) - 6) + '" font-size="13" font-weight="700" font-style="italic" fill="' + farbe + '">' + name + '</text>'; }
+  };
+  const num = fq => x => { const v = qv(fq(Q(Math.round(x * 1e4), 1e4))); return v; };
+  for (const [n, f] of a.hilfe) kurve(num(f), FB.geg, false, n);
+  if (w && a.fn) kurve(num(a.fn(w)), FB.ein, true, '');
+  if (loesung && a.fn) kurve(num(a.fn(a.loes)), FB.ok, false, 'f');
+  if (loesung && a.abstand) { const [xs, yf, yg] = a.abstand.map(qv); o += '<line x1="' + F(X(xs)) + '" y1="' + F(Y(yf)) + '" x2="' + F(X(xs)) + '" y2="' + F(Y(yg)) + '" stroke="' + FB.ok + '" stroke-width="3"/>'; }
+  const punkt = (p, name, farbe) => { o += '<circle cx="' + F(X(p[0])) + '" cy="' + F(Y(p[1])) + '" r="4.5" fill="' + farbe + '" stroke="#fff" stroke-width="1.5"/>'; if (name) o += '<text x="' + F(X(p[0]) + 7) + '" y="' + F(Y(p[1]) - 7) + '" font-size="13" font-style="italic" fill="' + farbe + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + name.replace(/_(\d)/, (m, d) => '₀₁₂'[+d]) + '</text>'; };
+  for (const [n, p] of a.punkte) punkt(p.map(qv), n, FB.geg);
+  if (loesung && a.schnitt) a.schnitt.forEach((p, i) => punkt(p.map(qv), 'S' + '₁₂'[i], FB.ok));
+  return o + '</svg>';
+}
+
+// ── Oberfläche ──
+const $ = id => document.getElementById(id);
+let mjKette = Promise.resolve();
+function setzen(el, html) {
+  mjKette = mjKette.then(() => {
+    if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([el]);
+    el.innerHTML = html;
+    if (window.MathJax && MathJax.typesetPromise) return MathJax.typesetPromise([el]);
+  }).catch(() => {});
+}
+const RUNDE = 10;
+let themen = new Set(Object.keys(THEMEN));
+try {
+  const m = /thema=([a-z,]+)/.exec(location.hash);
+  if (m) { const t = m[1].split(',').filter(x => THEMEN[x]); if (t.length) themen = new Set(t); }
+} catch (e) {}
+const themenBox = $('sb-themen');
+for (const [k, t] of Object.entries(THEMEN)) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tr-opt' + (themen.has(k) ? ' aktiv' : ''); b.dataset.t = k; b.textContent = t.name;
+  b.setAttribute('aria-pressed', String(themen.has(k)));
+  themenBox.appendChild(b);
+}
+let A = null, gezeigt = 0, nr = 0, fertig = false, hilfe = false, start = 0, tick = null, fehlerInAufgabe = 0, letztes = '', zuletzt = null;
+let stand = { ok: 0, fehl: 0, codes: {} };
+function zeit() { const s = Math.floor((Date.now() - start) / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function zeigeZahlen() {
+  $('sb-z-nr').textContent = Math.min(nr, RUNDE) + ' / ' + RUNDE;
+  $('sb-z-ok').textContent = stand.ok;
+  $('sb-z-fehl').textContent = stand.fehl;
+  $('sb-z-zeit').textContent = zeit();
+  $('sb-kurz').textContent = Math.min(nr, RUNDE) + '/' + RUNDE + ' · ' + stand.ok + ' auf Anhieb';
+}
+const AUF = '<' + 'div class="tr-schritt">', ZU = '</' + 'div>';   // getrennt notiert, sonst zählt die div-Bilanz des Pre-Flights falsch
+function wegHtml() {
+  return A.schritte.slice(0, gezeigt).map((s, i) => AUF + '<div class="tr-schritt-kopf">Schritt ' + (i + 1) + ' · ' + s.titel + '</div>' + s.zeilen.map(z => '<div class="tr-zeile">\\(\\displaystyle ' + z + '\\)</div>').join('') + ZU).join('')
+    + (fertig ? '<div class="tr-ergebnis">\\(' + A.ergebnis + '\\)</div>' : '');
+}
+function zeigeGraph() { $('sb-graph').innerHTML = graphSvg(A, zuletzt, fertig); }
+function zeigeWeg() { setzen($('sb-weg'), wegHtml()); if (gezeigt || fertig) mjKette.then(() => trNachUnten($('sb-flaeche'))); else $('sb-flaeche').scrollTop = 0; }
+// Eingabezeile aus der Vorlage: TeX-Stücke und Felder abwechselnd; gegebene Werte stehen fest im Text
+function baueEingabe() {
+  let html = '', i = 0;
+  for (const st of VORLAGE[A.vorlage]) {
+    if (Array.isArray(st)) { html += '<span class="sb-text">\\(' + st[0] + '\\)</span>'; continue; }
+    if (A.fest[i]) html += '<span class="sb-text sb-fest">\\(' + qTex(A.fest[i]) + '\\)</span><input type="hidden" class="sb-feld" data-i="' + i + '">';
+    else html += '<input type="text" class="sb-feld" data-i="' + i + '" inputmode="text" autocomplete="off" spellcheck="false" aria-label="' + st.replace('_', ' ') + '">';
+    i++;
+  }
+  setzen($('sb-reihe'), html);
+  mjKette.then(() => { const f = $('sb-reihe').querySelector('input[type=text]'); if (f) f.focus({ preventScroll: true }); });
+}
+const felder = () => [...$('sb-reihe').querySelectorAll('.sb-feld')];
+function meldung(cls, html) { $('sb-rueck').className = 'tr-rueck' + (cls ? ' ' + cls : ''); setzen($('sb-rueck'), html); }
+function neueAufgabe() {
+  if (nr >= RUNDE) return bilanz();
+  nr++;
+  let a; do a = aufgabe([...themen]); while (a.auftrag === letztes);
+  A = a; letztes = a.auftrag; gezeigt = 0; $('sb-naechster').querySelector('.tr-zaehler').textContent = 'N'; fertig = false; hilfe = false; fehlerInAufgabe = 0; zuletzt = null;
+  $('sb-nr').textContent = 'Aufgabe ' + nr + ' / ' + RUNDE;
+  $('sb-thema').textContent = THEMEN[a.thema].name;
+  setzen($('sb-auftrag'), a.auftrag);
+  baueEingabe(); zeigeGraph(); zeigeWeg();
+  $('sb-eingabe').hidden = false; meldung('', '');
+  $('sb-weiter-box').hidden = true; $('sb-naechster').disabled = false;
+  zeigeZahlen();
+}
+function abschliessen(vorher) {
+  fertig = true; gezeigt = A.schritte.length;
+  felder().forEach((f, i) => { if (f.type === 'text') { f.value = qText(A.loes[i]); f.disabled = true; f.classList.remove('sb-falsch'); } });
+  const wie = fehlerInAufgabe ? 'Fertig, mit ' + fehlerInAufgabe + ' Fehlversuch' + (fehlerInAufgabe > 1 ? 'en' : '') + (hilfe ? ' und gezeigten Schritten.' : '.') : hilfe ? 'Fertig, mit gezeigten Schritten.' : '✓ Richtig — auf Anhieb.';
+  meldung(fehlerInAufgabe || hilfe ? 'fast' : 'richtig', (vorher || '') + '<p>' + wie + '</p>');
+  if (!fehlerInAufgabe && !hilfe) stand.ok++;
+  zeigeGraph(); zeigeWeg();
+  $('sb-eingabe').hidden = true; $('sb-weiter-box').hidden = false; $('sb-naechster').disabled = true;
+  zeigeZahlen();
+  mjKette.then(() => $('sb-weiter').focus());
+}
+function pruefen() {
+  if (fertig || !A) return;
+  const fs = felder(), e = pruefe(A, fs.map(f => f.value));
+  fs.forEach(f => f.classList.remove('sb-falsch'));
+  if (e.art === 'leer') return meldung('fast', '<p>Fülle jedes Feld aus: eine ganze Zahl, eine Dezimalzahl wie 1.5 oder einen Bruch wie -3/2.</p>');
+  if (e.art === 'ok') { zuletzt = e.w; return abschliessen(''); }
+  fehlerInAufgabe++; stand.fehl++; stand.codes[A.art] = (stand.codes[A.art] || 0) + 1;
+  zuletzt = e.w; zeigeGraph();
+  e.falsch.forEach((x, i) => { if (x && fs[i] && fs[i].type === 'text') fs[i].classList.add('sb-falsch'); });
+  const text = e.art === 'falle' ? e.text : (A.fn ? 'Noch nicht. Im Graphen siehst du deine Eingabe orange gestrichelt: Geht sie durch die gegebenen Punkte?' : 'Noch nicht. Die rot markierten Werte stimmen nicht.');
+  if (fehlerInAufgabe >= 3) { hilfe = true; return abschliessen('<p>✗ ' + text + '</p><p>So geht es:</p>'); }
+  meldung('falsch', '<p>✗ ' + text + '</p>' + (fehlerInAufgabe === 2 ? '<p>Tipp: «Nächster Schritt» zeigt den Weg Schritt für Schritt.</p>' : ''));
+}
+// «Nächster Schritt»: zeigt den nächsten Schritt des Lösungswegs; nach dem letzten ist die Aufgabe gelöst
+function naechsterSchritt() {
+  if (fertig || !A) return;
+  hilfe = true; gezeigt++;
+  if (gezeigt >= A.schritte.length) return abschliessen('<p>Gezeigt: der ganze Weg.</p>');
+  meldung('fast', '<p>Gezeigt: Schritt ' + gezeigt + ' · ' + A.schritte[gezeigt - 1].titel + '</p>');
+  zeigeWeg();
+  $('sb-naechster').querySelector('.tr-zaehler').textContent = gezeigt + '/' + A.schritte.length;
+}
+function bilanz() {
+  clearInterval(tick);
+  const top = Object.entries(stand.codes).sort((u, v) => v[1] - u[1]).slice(0, 3);
+  let html = '<h2>Runde fertig</h2><p>' + stand.ok + ' von ' + RUNDE + ' auf Anhieb · ' + stand.fehl + ' Fehlversuche · Zeit ' + zeit() + '</p>';
+  if (top.length) html += '<p>Wo es geklemmt hat:</p><ul>' + top.map(([c, n]) => '<li><strong>' + FEHLER[c][0] + '</strong>' + (n > 1 ? ' (' + n + '×)' : '') + ' — nachlesen in <a href="' + FEHLER[c][1][0] + '">' + FEHLER[c][1][1] + '</a></li>').join('') + '</ul>';
+  else if (stand.ok === RUNDE) html += '<p>Alles selbst und ohne Fehlversuch — stark.</p>';
+  html += '<div class="tr-weiter-box"><button type="button" class="tr-btn tr-weiter" id="sb-nochmal">Neue Runde</button></div>';
+  $('sb-aufgabe').hidden = true; $('sb-bilanz').hidden = false;
+  setzen($('sb-bilanz'), html);
+  mjKette.then(() => $('sb-nochmal').focus());
+}
+function neueRunde() {
+  nr = 0; stand = { ok: 0, fehl: 0, codes: {} }; letztes = '';
+  start = Date.now(); clearInterval(tick); tick = setInterval(zeigeZahlen, 1000);
+  $('sb-aufgabe').hidden = false; $('sb-bilanz').hidden = true;
+  neueAufgabe();
+}
+$('sb-pruefen').addEventListener('click', pruefen);
+$('sb-reihe').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); pruefen(); } });
+$('sb-weiter').addEventListener('click', () => { $('sb-naechster').querySelector('.tr-zaehler').textContent = 'N'; neueAufgabe(); });
+$('sb-naechster').addEventListener('click', naechsterSchritt);
+$('sb-neu').addEventListener('click', neueRunde);
+$('sb-bilanz').addEventListener('click', e => { if (e.target.closest('#sb-nochmal')) neueRunde(); });
+themenBox.addEventListener('click', e => {
+  const b = e.target.closest('.tr-opt'); if (!b) return;
+  const t = b.dataset.t;
+  if (themen.has(t) && themen.size === 1) return;
+  if (themen.has(t)) themen.delete(t); else themen.add(t);
+  b.classList.toggle('aktiv', themen.has(t));
+  b.setAttribute('aria-pressed', String(themen.has(t)));
+  neueRunde();
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'Enter' && fertig && !$('sb-weiter-box').hidden && !e.target.closest('button, a, summary')) { e.preventDefault(); $('sb-weiter').click(); return; }
+  if (!fertig && (e.key === 'n' || e.key === 'N') && !$('sb-aufgabe').hidden) { e.preventDefault(); naechsterSchritt(); }
+});
+const breit = matchMedia('(min-width: 901px)');
+function seiteOffen() { $('sb-seite-det').open = breit.matches; }
+if (breit.addEventListener) breit.addEventListener('change', seiteOffen);
+seiteOffen();
+if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(neueRunde);
+else window.addEventListener('load', neueRunde);
+</script>
+</body>
+</html>

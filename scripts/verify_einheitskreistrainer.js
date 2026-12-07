@@ -13,6 +13,12 @@
 //   – LaTeX ohne unausgeglichene Klammern, ohne «undefined»
 //   – Taste «Nächster Schritt»: Schrittliste nicht leer, jeder Titel nicht leer und nicht generisch («Schritt 2»),
 //     LaTeX ausgeglichen, und die Schritte zusammengefügt ergeben genau den bisherigen Weg (a.weg bzw. herleitung)
+//   – Gleichungen lösen (seit 07.12.2026): python3 sucht alle Lösungen von k·f(φ) + b = d in [0°; 360°[ durch Abtasten
+//     und Halbieren und vergleicht sie mit der Lösungsmenge; die gerundete Lösung wird angenommen (Grad, Bogenmass,
+//     umgekehrte Reihenfolge, «keine»), jeder Denkfehler erkannt und keiner gleich der Lösung
+//   – Symmetrien: wahr/falsch in python3 durch Ausrechnen beider Seiten
+//   – Terme vereinfachen: python3 wertet den Term und jeden Kandidaten an 37 Stellen aus; genau ein Kandidat passt
+//   – Formeln der neuen Teile mit mathjax-full gesetzt (falls installiert)
 //   – gezielte Fälle aus der Prüfung vom 11.10.2026 (EK-B1 … EK-C11): «*» als Produkt, Diagnosen für
 //     Grad statt Bogenmass, π vergessen, Faktor bzw. Bruch umgedreht, zwei Fehler auf einmal, sin/cos
 //     vertauscht und falsche Symmetrie beim Rückweg, Tangens-Herleitung über sin/cos, Intervall [0°; 360°[
@@ -26,7 +32,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'werkzeuge', 'einheitskr
 const kern = html.slice(html.indexOf('// ── KERN:ANFANG'), html.indexOf('// ── KERN:ENDE'));
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(kern + '\n;globalThis.K = { THEMEN, FEHLER, KREIS, AUSSEN, PALETTE, wert, wertZahl, wertTex, herleitung, herleitungSchritte, schrittListe, pruefe, radTex, mod360 };', ctx);
+vm.runInContext(kern + '\n;globalThis.K = { THEMEN, FEHLER, KREIS, AUSSEN, PALETTE, wert, wertZahl, wertTex, herleitung, herleitungSchritte, schrittListe, pruefe, radTex, mod360, wTex, gleichungFallen, sTex };', ctx);
 const K = ctx.K;
 const N = +process.argv[2] || 300;
 const befunde = new Map();
@@ -77,7 +83,8 @@ const radEingaben = g => {
   return n ? [vz + z + 'pi/' + n, vz + z + 'π/' + n, vz + (z || '1') + '/' + n + 'pi'] : [vz + z + 'pi'];
 };
 let zahl = 0;
-for (const thema of Object.keys(K.THEMEN)) for (const mass of ['grad', 'rad', 'mix']) for (let i = 0; i < N / 3; i++) {
+const NEU = ['gleichung', 'symmetrie', 'terme'];
+for (const thema of Object.keys(K.THEMEN).filter(t => !NEU.includes(t))) for (const mass of ['grad', 'rad', 'mix']) for (let i = 0; i < N / 3; i++) {
   const a = K.THEMEN[thema].neu(mass);
   if (!a) continue;
   zahl++;
@@ -111,6 +118,73 @@ for (const thema of Object.keys(K.THEMEN)) for (const mass of ['grad', 'rad', 'm
   }
 }
 function ggt(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; }
+
+// 2b. Neue Teile: Gleichungen lösen, Symmetrien, Terme vereinfachen
+const NN = Math.max(300, N);   // je Winkelmass und Teil: 3 × 300 × 3 = 2700 Aufgaben der neuen Teile
+let texOk = null;
+try {
+  const nm = q => require(require.resolve(q, { paths: [path.join(__dirname, '..')] }));
+  const { mathjax } = nm('mathjax-full/js/mathjax.js'), { TeX } = nm('mathjax-full/js/input/tex.js'), { SVG } = nm('mathjax-full/js/output/svg.js');
+  const { liteAdaptor } = nm('mathjax-full/js/adaptors/liteAdaptor.js'), { RegisterHTMLHandler } = nm('mathjax-full/js/handlers/html.js');
+  const { AllPackages } = nm('mathjax-full/js/input/tex/AllPackages.js');
+  const ad = liteAdaptor(); RegisterHTMLHandler(ad);
+  const doc = mathjax.document('', { InputJax: new TeX({ packages: AllPackages }), OutputJax: new SVG({ fontCache: 'none' }) });
+  const gesehen = new Set();
+  texOk = (s, wo) => { for (const m of String(s).matchAll(/\\\(([\s\S]*?)\\\)/g)) { if (gesehen.has(m[1]) || gesehen.size > 30000) continue; gesehen.add(m[1]);
+    const out = ad.outerHTML(doc.convert(m[1], { display: false }));
+    if (out.includes('data-mjx-error') || out.includes('merror')) melde('MathJax-Fehler (neue Teile)', wo + ': ' + m[1]); } };
+} catch (e) { console.log('[Hinweis] mathjax-full fehlt, Formeln der neuen Teile ungeprüft'); }
+const tex = (s, wo) => { latexOk(s, wo); if (texOk) texOk(s, wo); if (/\d,\d/.test(String(s).replace(/\\\(.*?\\\)/g, ''))) melde('Dezimalkomma', wo + ': ' + s); };
+for (const [c, f] of Object.entries(K.FEHLER)) tex(f[1], 'FEHLER ' + c);
+let zahlNeu = 0;
+const gr1 = (g, m) => m === 'rad' ? (Math.round(g * Math.PI / 180 * 1000) / 1000).toFixed(3) : (Math.round(g * 10) / 10).toFixed(1);
+for (const mass of ['grad', 'rad', 'mix']) for (let i = 0; i < NN; i++) {
+  for (const thema of NEU) {
+    const a = K.THEMEN[thema].neu(mass); if (!a) continue;
+    zahlNeu++;
+    const wo = thema + ' «' + a.ausdruck + '»';
+    tex(a.auftrag, wo); tex('\\(' + a.ausdruck + '\\)', wo); a.weg.forEach(z => tex(z, wo + ' Weg'));
+    schritteOk(K.schrittListe(a), a.weg, wo + ' Schritte');
+    a.schritte.forEach(s => tex(s.titel, wo + ' Titel'));
+    if (thema === 'gleichung') {
+      const L = a.loesung, m = a.mass;
+      if (!L.length) {
+        if (K.pruefe(a, 'keine').status !== 'ok' || K.pruefe(a, '{}').status !== 'ok') melde('Gleichung: «keine» nicht angenommen', wo);
+        if (K.pruefe(a, '30; 150').code !== 'keineLoesung') melde('Gleichung: Zahlen bei «keine Lösung» nicht erkannt', wo);
+      } else {
+        const ein = L.map(g => a.exakt && m === 'rad' ? K.wTex(g, 'rad').replace(/\\frac\{(\d*)\\pi\}\{(\d+)\}/, '$1pi/$2').replace(/\\pi/, 'pi') : a.exakt ? String(Math.round(g)) : gr1(g, m));
+        for (const e of [ein.join('; '), ein.slice().reverse().join(';'), ein.join(' ; ')])
+          if (K.pruefe(a, e).status !== 'ok') melde('Gleichung: Lösung nicht angenommen', wo + ' «' + e + '» → ' + JSON.stringify(K.pruefe(a, e)));
+        if (m === 'grad') { const e = ein.map(x => x + '°').join('; '); if (K.pruefe(a, e).status !== 'ok') melde('Gleichung: mit ° nicht angenommen', wo + ' ' + e); }
+        if (K.pruefe(a, 'keine').code !== 'nichtKeine') melde('Gleichung: «keine» bei lösbarer Gleichung nicht erkannt', wo);
+        if (L.length === 2) {
+          const r1 = K.pruefe(a, ein[0]);
+          if (r1.code !== (a.f === 'tan' ? 'umkehrEineTan' : 'umkehrEine')) melde('Gleichung: nur eine Lösung nicht erkannt', wo + ' → ' + JSON.stringify(r1));
+          for (const [code, menge] of K.gleichungFallen(a)) {
+            const e = menge.map(g => gr1(((g % 360) + 360) % 360, m)).join('; ');
+            const rr = K.pruefe(a, e);
+            if (rr.status === 'ok') melde('Gleichung: Denkfehler-Menge gleich der Lösung', wo + ' ' + code + ' ' + e);
+            else if (!K.FEHLER[rr.code]) melde('Gleichung: Code ohne Text', rr.code);
+            else if (rr.code !== code && !(code.startsWith('umformen') && rr.code.startsWith('umformen'))) melde('Gleichung: Denkfehler anders erkannt', wo + ' ' + code + ' → ' + rr.code + ' «' + e + '»');
+          }
+          if (m === 'grad' && !a.exakt) { const e = L.map(g => (Math.round(g * Math.PI / 180 * 1000) / 1000).toFixed(3)).join('; '); const rr = K.pruefe(a, e); if (rr.code !== 'radStattGradGl') melde('Gleichung: Bogenmass statt Grad nicht erkannt', wo + ' ' + e + ' → ' + JSON.stringify(rr)); }
+          if (m === 'rad' && !a.exakt) { const e = L.map(g => (Math.round(g * 10) / 10).toFixed(1)).join('; '); const rr = K.pruefe(a, e); if (rr.code !== 'gradStattRadGl') melde('Gleichung: Grad statt Bogenmass nicht erkannt', wo + ' ' + e + ' → ' + JSON.stringify(rr)); }
+          if (K.pruefe(a, L.map(g => gr1(g + 3, m)).join('; ')).status === 'ok') melde('Gleichung: um 3° falsche Werte angenommen', wo);
+        }
+      }
+      py.push({ art: 'gleichung', f: a.f, k: a.form ? a.form.k : 1, b: a.form ? a.form.b : 0, d: a.form ? a.form.d : a.c, loes: L, wo });
+    } else if (thema === 'symmetrie') {
+      if (K.pruefe(a, a.wahr ? 'wahr' : 'falsch').status !== 'ok' || K.pruefe(a, a.wahr ? 'falsch' : 'wahr').code !== 'wfFalsch') melde('Symmetrie: Bewertung falsch', wo);
+      if (a.typ === 'regel' && !a.wahr) melde('Symmetrie: Aussage nach der Regel ist falsch', wo);
+      py.push({ art: 'sym', f: a.f, be: a.be, s: a.s, g: a.g, al: a.al, wahr: a.wahr, rs: a.regel[0], rg: a.regel[1], wo });
+    } else {
+      let ok = 0; a.kandidaten.forEach((k, j) => { tex('\\(' + k.tex + '\\)', wo + ' Kandidat'); const r = K.pruefe(a, String(j)); if (r.status === 'ok') ok++; else if (!K.FEHLER[r.code]) melde('Terme: Code ohne Text', r.code); });
+      if (ok !== 1) melde('Terme: nicht genau ein richtiger Kandidat', wo + ' ' + ok);
+      if (new Set(a.kandidaten.map(k => k.tex)).size !== a.kandidaten.length) melde('Terme: Kandidaten doppelt', wo);
+      py.push({ art: 'terme', summanden: a.summanden.map(s => ({ c: s.c, f: s.f, t: s.t })), kand: a.kandidaten.map(k => ({ sin: k.e.sin || 0, cos: k.e.cos || 0, richtig: !k.code })), wo });
+    }
+  }
+}
 
 // 3. Gezielte Fälle (Prüfung vom 11.10.2026, TODO-trainer-korrekturen.md)
 const fall = (art, bed, info) => { if (!bed) melde(art, info); };
@@ -196,13 +270,55 @@ for z in json.load(sys.stdin):
         else: a = math.degrees(math.atan(v)); kand = [a, a + 180]
         loes = sorted(set(round(x % 360, 6) % 360 for x in kand))
         if loes != sorted(float(g) for g in z['loes']): fehler.append(['python: Lösungsmenge weicht ab', z['wo'] + ' py=' + str(loes)])
+    elif z['art'] == 'gleichung':
+        F = {'sin': math.sin, 'cos': math.cos, 'tan': math.tan}[z['f']]
+        g = lambda x: z['k'] * F(math.radians(x)) + z['b'] - z['d']
+        gef = []
+        for i in range(7200):
+            a0, b0 = i * 0.05, (i + 1) * 0.05
+            if z['f'] == 'tan' and (abs(a0 % 180 - 90) < 0.06 or abs(b0 % 180 - 90) < 0.06): continue
+            ga, gb = g(a0), g(b0)
+            if ga == 0: gef.append(a0)
+            elif ga * gb < 0:
+                for _ in range(60):
+                    mm = (a0 + b0) / 2
+                    if g(a0) * g(mm) <= 0: b0 = mm
+                    else: a0 = mm
+                gef.append((a0 + b0) / 2)
+        # Berührpunkte (Wert genau ±1): Minimum von |g| suchen
+        if z['f'] != 'tan' and abs(abs((z['d'] - z['b']) / z['k']) - 1) < 1e-12:
+            gef = [min((abs(g(i * 0.01)), i * 0.01) for i in range(36000))[1]]   # Raster 0.01°, Berührpunkte liegen auf ganzen Grad
+        loes = []
+        for x in sorted(gef):
+            if not loes or abs(x - loes[-1]) > 1e-3: loes.append(x)
+        if len(loes) > 1 and abs(loes[0] + 360 - loes[-1]) < 1e-3: loes.pop()
+        ist = sorted(z['loes'])
+        if len(loes) != len(ist) or any(abs(u - v) > 1e-4 for u, v in zip(loes, ist)):
+            fehler.append(['python: Gleichung, Lösungen weichen ab', z['wo'] + ' py=' + str([round(x, 4) for x in loes]) + ' js=' + str([round(x, 4) for x in ist])])
+    elif z['art'] == 'sym':
+        F = {'sin': math.sin, 'cos': math.cos, 'tan': math.tan}
+        w = abs(F[z['f']](math.radians(z['be'])) - z['s'] * F[z['g']](math.radians(z['al']))) < 1e-9
+        if w != z['wahr']: fehler.append(['python: Symmetrie wahr/falsch weicht ab', z['wo']])
+        # die Regel im Lösungsweg muss an vielen Stellen gelten, nicht nur beim Winkel der Aufgabe
+        for al in range(1, 90, 7):
+            be = z['be'] - z['al'] + al if (z['be'] - z['al']) in (180, 360) else z['be'] + z['al'] - al
+            if abs(F[z['f']](math.radians(be)) - z['rs'] * F[z['rg']](math.radians(al))) > 1e-9:
+                fehler.append(['python: Regel im Lösungsweg falsch', z['wo']]); break
+    elif z['art'] == 'terme':
+        T = {'-x': (0, -1), '180-x': (180, -1), '180+x': (180, 1), '360-x': (360, -1), '90-x': (90, -1), '90+x': (90, 1), '270-x': (270, -1), '270+x': (270, 1)}
+        F = {'sin': math.sin, 'cos': math.cos}
+        def term(x):
+            return sum(s['c'] * F[s['f']](math.radians(T[s['t']][0] + T[s['t']][1] * x)) for s in z['summanden'])
+        xs = [7 + 10 * i for i in range(37)]
+        passen = [all(abs(term(x) - (k['sin'] * math.sin(math.radians(x)) + k['cos'] * math.cos(math.radians(x)))) < 1e-9 for x in xs) for k in z['kand']]
+        if passen != [k['richtig'] for k in z['kand']]: fehler.append(['python: Terme, Kandidaten falsch markiert', z['wo'] + ' ' + str(passen)])
 print(json.dumps(fehler))
 `;
 const p = spawnSync('python3', ['-c', skript], { input: JSON.stringify(py), encoding: 'utf8', maxBuffer: 1 << 26 });
 if (p.status !== 0) melde('python3 nicht gelaufen', (p.stderr || '').slice(0, 400));
 else for (const [art, info] of JSON.parse(p.stdout)) melde(art, info);
 
-console.log(`${Object.keys(K.THEMEN).length} Teile · ${zahl} Aufgaben · ${py.length} Gegenrechnungen in python3`);
+console.log(`${Object.keys(K.THEMEN).length} Teile · ${zahl} Aufgaben der alten Teile · ${zahlNeu} der neuen Teile · ${py.length} Gegenrechnungen in python3`);
 if (!befunde.size) { console.log('✓ keine Befunde'); process.exit(0); }
 for (const [art, { n, info }] of befunde) console.log(`✗ ${art} (${n}×) — z.B. ${info}`);
 process.exit(1);
