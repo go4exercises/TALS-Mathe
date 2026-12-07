@@ -18,6 +18,7 @@
 //     umgekehrte Reihenfolge, «keine»), jeder Denkfehler erkannt und keiner gleich der Lösung
 //   – Symmetrien: wahr/falsch in python3 durch Ausrechnen beider Seiten
 //   – Terme vereinfachen: python3 wertet den Term und jeden Kandidaten an 37 Stellen aus; genau ein Kandidat passt
+//   – Gleichungen: Schülerweg im Bogenmass (zweimal gerundet) angenommen, k negativ, 0°/360° doppelt, Vorschau
 //   – Formeln der neuen Teile mit mathjax-full gesetzt (falls installiert)
 //   – gezielte Fälle aus der Prüfung vom 11.10.2026 (EK-B1 … EK-C11): «*» als Produkt, Diagnosen für
 //     Grad statt Bogenmass, π vergessen, Faktor bzw. Bruch umgedreht, zwei Fehler auf einmal, sin/cos
@@ -32,7 +33,7 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'werkzeuge', 'einheitskr
 const kern = html.slice(html.indexOf('// ── KERN:ANFANG'), html.indexOf('// ── KERN:ENDE'));
 const ctx = {};
 vm.createContext(ctx);
-vm.runInContext(kern + '\n;globalThis.K = { THEMEN, FEHLER, KREIS, AUSSEN, PALETTE, wert, wertZahl, wertTex, herleitung, herleitungSchritte, schrittListe, pruefe, radTex, mod360, wTex, gleichungFallen, sTex };', ctx);
+vm.runInContext(kern + '\n;globalThis.K = { THEMEN, FEHLER, KREIS, AUSSEN, PALETTE, wert, wertZahl, wertTex, herleitung, herleitungSchritte, schrittListe, pruefe, radTex, mod360, wTex, gleichungFallen, sTex, vorschau };', ctx);
 const K = ctx.K;
 const N = +process.argv[2] || 300;
 const befunde = new Map();
@@ -238,6 +239,22 @@ const istCode = (r, code) => r && r.code === code;
   fall('EK-C2: «nur eine Lösung» bei sin', istCode(K.pruefe(um('sin', '1/2'), [30]), 'umkehrEine'), JSON.stringify(K.pruefe(um('sin', '1/2'), [30])));
   // EK-C4: Tangens wie Sinus oder Cosinus gespiegelt
   for (const e of [[45, 135], [45, 315]]) fall('EK-C4: falsche Symmetrie beim Tangens', istCode(K.pruefe(um('tan', '1'), e), 'umkehrSymTan'), e + ' → ' + JSON.stringify(K.pruefe(um('tan', '1'), e)));
+  // Gleichungen (Prüfung 07.12.2026): Schülerweg im Bogenmass — erste Lösung gerundet, zweite aus der gerundeten ersten
+  // und nochmals gerundet — muss angenommen werden (zweimal gerundet: bis 0.001 daneben)
+  let gl = 0, glNein = 0, kNeg = 0, glExakt = 0, glKeine = 0;
+  for (let i = 0; i < 3000; i++) {
+    const a = K.THEMEN.gleichung.neu(i % 2 ? 'rad' : 'grad'); if (!a) continue;
+    if (a.form) { if (a.form.k < 0) kNeg++; if (a.exakt) glExakt++; if (!a.loesung.length) glKeine++; }
+    if (a.mass !== 'rad' || a.exakt || a.loesung.length !== 2) continue;
+    const r = x => Math.round(x * 1000) / 1000, P = Math.PI, t1 = r(a.f === 'sin' ? Math.asin(a.c) : a.f === 'cos' ? Math.acos(a.c) : Math.atan(a.c));
+    const s = a.f === 'sin' ? (t1 < 0 ? [r(t1 + 2 * P), r(P - t1)] : [t1, r(P - t1)]) : a.f === 'cos' ? [t1, r(2 * P - t1)] : (t1 < 0 ? [r(t1 + P), r(t1 + 2 * P)] : [t1, r(t1 + P)]);
+    gl++; if (K.pruefe(a, s.map(x => x.toFixed(3)).join('; ')).status !== 'ok') { glNein++; melde('Gleichung: Schülerweg im Bogenmass abgelehnt', a.ausdruck + ' ' + s.join('; ')); }
+  }
+  fall('Gleichung: k negativ, exakte oder unlösbare lineare Gleichungen kommen nicht vor', kNeg > 50 && glExakt > 50 && glKeine > 20, kNeg + ' ' + glExakt + ' ' + glKeine);
+  const gla = (f, c, ck, form, mass, L) => ({ thema: 'gleichung', art: 'liste', f, c, ck, form, mass, loesung: L, exakt: !!ck });
+  fall('Gleichung: 0° und 360° doppelt nicht als «fast»', K.pruefe(gla('cos', 1, '1', null, 'grad', [0]), '0; 360').status === 'fast', '0; 360');
+  fall('Gleichung: Vorzeichen beim Teilen durch k < 0', istCode(K.pruefe(gla('sin', -0.5, '-1/2', { k: -2, b: 1, d: 2 }, 'grad', [210, 330]), '30; 150'), 'umformenVz'), '-2sin+1=2');
+  fall('Gleichung: Vorschau Bogenmass', K.vorschau({ art: 'liste', mass: 'rad' }, 'pi/7') === '\\(\\{\\frac{\\pi}{7}\\}\\)', K.vorschau({ art: 'liste', mass: 'rad' }, 'pi/7'));
   fall('EK-C4: Vorzeichen beim Rückweg (sin)', istCode(K.pruefe(um('sin', '1/2'), [210, 330]), 'umkehrVz'), JSON.stringify(K.pruefe(um('sin', '1/2'), [210, 330])));
 }
 

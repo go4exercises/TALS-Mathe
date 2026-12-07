@@ -2,6 +2,7 @@
 // Selbsttest des Parametertrainers (werkzeuge/parametertrainer.html).
 //   node scripts/verify_parametertrainer.js      # Pre-Flight
 // 1. Kern (Block zwischen KERN:ANFANG und KERN:ENDE) in node:vm, je Thema 1500 Aufgaben mit festem Startwert.
+//    Beim Sonderfall löst python3 die lineare Gleichung für A(k) = 0 selbst und vergleicht mit der richtigen Auswahl.
 //    python3 rechnet auf einem anderen Weg nach (Fraction): Gleichsetzen aus Parabel und Gerade, D(k) als Polynom,
 //    die Grenzwerte als Nullstellen von D(k), und die Anzahl Lösungen über den Scheitel (Vorzeichen von a und f(xS))
 //    statt über D — an drei Stellen jedes offenen Bereichs und an jedem Grenzwert. Die richtige Antwort muss genau die
@@ -29,7 +30,7 @@ const zufall = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return s
 const ctx = { Math: Object.create(Math) };
 ctx.Math.random = zufall;
 vm.createContext(ctx);
-vm.runInContext(kern + '\n;globalThis.K = { THEMEN, aufgabe, aufgabeTex, pruefeGrenze, grenzWeg, mengeTex, BED, BED_ACHSE, FEHLER, qTex, qText, Q, qNeg, polyTex };', ctx);
+vm.runInContext(kern + '\n;globalThis.K = { THEMEN, aufgabe, bedText, aufgabeTex, pruefeGrenze, grenzWeg, mengeTex, BED, BED_ACHSE, FEHLER, qTex, qText, Q, qNeg, polyTex };', ctx);
 const K = ctx.K;
 
 let texOk = null;
@@ -57,7 +58,8 @@ for (const th of Object.keys(K.THEMEN)) for (let n = 0; n < 1500; n++) {
   const a = K.aufgabe([th]), wo = th;
   stat[th + ' ' + a.ziel] = (stat[th + ' ' + a.ziel] || 0) + 1;
   tex(K.aufgabeTex(a), wo); texIn(a.frage, wo); K.grenzWeg(a).forEach(z => tex(z, wo + ' Grenzweg'));
-  tex(a.loes.ungl, wo); tex(a.loes.int, wo);
+  tex(a.loes.ungl, wo); tex(a.loes.int, wo); texIn(K.bedText(a), wo + ' Bedingung');
+  for (const t of ['nie', '12345']) { const e = K.pruefeGrenze(a, t); if (e.text) texIn(e.text, wo + ' Grenzfall-Rückmeldung'); }
   for (const [schritt, liste] of Object.entries(a.opt)) {
     if (!liste) continue;
     if (liste.filter(o => o.ok).length !== 1 || !liste[0].ok) melde('nicht genau eine richtige Auswahl', wo + ' ' + schritt);
@@ -81,7 +83,7 @@ for (const th of Object.keys(K.THEMEN)) for (let n = 0; n < 1500; n++) {
   if (n < 600) faelle.push({ th, P, ziel: a.ziel, A: pJ(a.g.A), B: pJ(a.g.B), C: pJ(a.g.C), D: pJ(a.D), G: G.map(qJ),
     par: a.par || null, ger: a.ger ? { s: pJ(a.ger.s), d: pJ(a.ger.d) } : null,
     Z: a.Z.map(c => (c.art === 'P' ? { art: 'P', k: qJ(c.k) } : { art: 'I', lo: c.lo && qJ(c.lo), hi: c.hi && qJ(c.hi) })),
-    opt: a.opt.bed.map(o => ({ ok: !!o.ok, an: o.an })) });
+    opt: a.opt.bed.map(o => ({ ok: !!o.ok, an: o.an })), nullX: a.opt.null ? a.opt.null.map(o => o.x ? qJ(o.x) : null) : null });
 }
 
 const py = String.raw`
@@ -113,6 +115,11 @@ for f in d:
         p, qq = f['par']['p'], f['par']['q']; s, dd = poly(f['ger']['s']), poly(f['ger']['d'])
         if norm(A) != [1] or norm(B) != norm(add([Fr(p)], [-x for x in s])) or norm(C) != norm(add([Fr(qq)], [-x for x in dd])):
             F.append(['Gleichsetzen falsch', f['th']])
+    if f['nullX']:   # Sonderfall: k0 aus A(k0) = 0, dann B(k0)·x + C(k0) = 0 selbst lösen
+        A_ = norm(A); k0 = -A_[0] / A_[1]
+        b0, c0 = wert(B, k0), wert(C, k0)
+        if b0 == 0: F.append(['Sonderfall nicht linear', f['th']])
+        elif f['nullX'][0] is None or q(f['nullX'][0]) != -c0 / b0: F.append(['Sonderfall: x falsch', f['th'] + ' ' + str(f['nullX'])])
     D = norm(add(mul(B, B), [-4 * x for x in mul(A, C)]))
     if D != norm(poly(f['D'])): F.append(['D(k) falsch', f['th'] + ' ' + str(D)])
     G = [q(x) for x in f['G']]

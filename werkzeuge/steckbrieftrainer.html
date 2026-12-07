@@ -161,7 +161,7 @@ MathJax = {
     <li><strong>Geraden:</strong> aus zwei Punkten, aus Punkt und Steigung, parallel oder senkrecht zu einer gegebenen Geraden. Antwort in der Form \(f(x) = m \cdot x + b\).</li>
     <li><strong>Parabeln:</strong> aus Scheitel und Punkt (Scheitelform \(a \cdot (x - u)^2 + v\)), aus Nullstellen und Punkt (allgemeine Form \(a \cdot x^2 + b \cdot x + c\)), aus zwei Punkten bei bekanntem \(a\) oder bekannter Symmetrieachse.</li>
     <li><strong>Parabel und Gerade:</strong> Schnittpunkte berechnen, und zwischen den Schnittstellen die Stelle mit dem grössten vertikalen Abstand.</li>
-    <li><strong>Rückmeldung:</strong> Falsche Werte werden rot markiert, deine Eingabe erscheint orange gestrichelt im Graphen. Typische Verwechslungen nennt das Werkzeug, etwa Δx durch Δy oder das Vorzeichen in der Klammer. Nach dem dritten Fehlversuch zeigt es den Weg.</li>
+    <li><strong>Rückmeldung:</strong> Falsche Werte werden rot markiert, deine Eingabe erscheint orange gestrichelt im Graphen. Typische Verwechslungen nennt das Werkzeug, etwa \(\Delta x\) durch \(\Delta y\) oder das Vorzeichen in der Klammer. Nach dem dritten Fehlversuch zeigt es den Weg.</li>
     <li><strong>Nächster Schritt:</strong> zeigt den Lösungsweg Schritt für Schritt. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehlversuch.</li>
   </ul>
   <p>Mit Enter prüfst du, mit N holst du den nächsten Schritt. Am Ende der Runde siehst du, wo es geklemmt hat, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
@@ -295,7 +295,7 @@ function aufgabeGerade(art) {
   if (art === 'zwei') {
     const [x2, y2] = P2, dx = qm(x2, x1), dy = qm(y2, y1);
     schritte.push({ titel: 'Steigung aus zwei Punkten', zeilen: ['m = \\dfrac{y_2 - y_1}{x_2 - x_1} = \\dfrac{' + qTex(y2) + ' - ' + qKl(y1) + '}{' + qTex(x2) + ' - ' + qKl(x1) + '} = \\dfrac{' + qTex(dy) + '}{' + qTex(dx) + '} = ' + qTex(m)] });
-    if (m.n !== 0) falle.push([[qd(dx, dy), bAus(qd(dx, dy))], 'Δx durch Δy geteilt: Die Steigung ist ' + T('m = \\dfrac{\\Delta y}{\\Delta x}') + ', Höhe durch Breite.']);
+    if (m.n !== 0) falle.push([[qd(dx, dy), bAus(qd(dx, dy))], T('\\Delta x') + ' durch ' + T('\\Delta y') + ' geteilt: Die Steigung ist ' + T('m = \\dfrac{\\Delta y}{\\Delta x}') + ', Höhe durch Breite.']);
     falle.push([[qneg(m), bAus(qneg(m))], 'Die Differenzen oben und unten in verschiedener Reihenfolge gebildet: Beide Male ' + T('P_2') + ' minus ' + T('P_1') + '.']);
   } else if (art === 'punkt') schritte.push({ titel: 'Steigung ist gegeben', zeilen: ['m = ' + qTex(m)] });
   else if (art === 'parallel') {
@@ -325,9 +325,10 @@ function aufgabeParabel(art) {
     geg = [['S', [u, v]], ['P', P1]]; vorlage = 'scheitel'; loes = [a, u, v]; fn = w => scheitel(w[0], w[1], w[2]);
     const q = qm(xP, u);
     schritte.push({ titel: 'Scheitel in die Scheitelform', zeilen: ['f(x) = a \\cdot ' + (u.n === 0 ? 'x^2' : klammer(u) + '^2') + (v.n === 0 ? '' : v.n > 0 ? ' + ' + qTex(v) : ' - ' + qTex(qneg(v)))] });
-    schritte.push({ titel: 'Punkt einsetzen, nach a auflösen', zeilen: [qTex(P1[1]) + ' = a \\cdot ' + qKl(q) + '^2 + ' + qKl(v) + ' \\quad\\Rightarrow\\quad a = \\dfrac{' + qTex(P1[1]) + ' - ' + qKl(v) + '}{' + qTex(qx(q, q)) + '} = ' + qTex(a)] });
+    schritte.push({ titel: 'Punkt einsetzen, nach a auflösen', zeilen: [qTex(P1[1]) + ' = a \\cdot (' + qTex(xP) + ' - ' + qKl(u) + ')^2 + ' + qKl(v) + ' = ' + qTex(qx(q, q)) + ' \\cdot a + ' + qKl(v), 'a = \\dfrac{' + qTex(P1[1]) + ' - ' + qKl(v) + '}{' + qTex(qx(q, q)) + '} = ' + qTex(a)] });
     const qf = qp(xP, u);
     if (qf.n !== 0 && u.n !== 0) falle.push([[qd(qm(P1[1], v), qx(qf, qf)), qneg(u), v], 'Vorzeichen des Scheitels: In der Scheitelform steht ' + T('(x - u)') + '. Bei ' + T('u = ' + qTex(u)) + ' heisst die Klammer ' + T(klammer(u)) + '.']);
+    if (u.n !== 0) falle.push([[a, qneg(u), v], 'Vorzeichen von ' + T('u') + ': Die Vorlage heisst ' + T('(x - u)') + ', beim Scheitel ' + T(pTex('S', u, v)) + ' ist ' + T('u = ' + qTex(u)) + ' und die Klammer ' + T(klammer(u)) + '.']);
     falle.push([[qd(qp(P1[1], v), qx(q, q)), u, v], 'Beim Auflösen nach ' + T('a') + ' den Summanden ' + T('v') + ' auf die falsche Seite gebracht: ' + T('a = \\dfrac{y - v}{(x - u)^2}') + '.']);
     if (Math.abs(qv(q)) !== 1) falle.push([[qd(qm(P1[1], v), q), u, v], 'Das Quadrat vergessen: Eingesetzt wird ' + T('(x - u)^2') + '.']);
     ergebnis = 'f(x) = ' + scheitelTex(a, u, v);
@@ -339,8 +340,9 @@ function aufgabeParabel(art) {
     auftrag = 'Die Parabel hat die Nullstellen ' + T('x_1 = ' + x1) + ' und ' + T('x_2 = ' + x2) + ' und geht durch ' + T(pTex('P', ...P1)) + '. Bestimme ihre Gleichung in der allgemeinen Form.';
     geg = [['N_1', [X1, qi(0)]], ['N_2', [X2, qi(0)]], ['P', P1]]; vorlage = 'allgemein'; loes = [a, b, c]; fn = w => allg(w[0], w[1], w[2]);
     schritte.push({ titel: 'Nullstellen in die Linearfaktorform', zeilen: ['f(x) = a \\cdot ' + klammer(X1) + ' \\cdot ' + klammer(X2)] });
-    schritte.push({ titel: 'Punkt einsetzen, nach a auflösen', zeilen: [qTex(yP) + ' = a \\cdot ' + qKl(qm(XP, X1)) + ' \\cdot ' + qKl(qm(XP, X2)) + ' \\quad\\Rightarrow\\quad a = ' + qTex(a)] });
-    schritte.push({ titel: 'Ausmultiplizieren', zeilen: ['f(x) = ' + faktorTex(a, X1, X2) + ' = ' + allgTex(a, b, c)] });
+    const kP = qx(qm(XP, X1), qm(XP, X2));
+    schritte.push({ titel: 'Punkt einsetzen, nach a auflösen', zeilen: [qTex(yP) + ' = a \\cdot (' + qTex(XP) + ' - ' + qKl(X1) + ') \\cdot (' + qTex(XP) + ' - ' + qKl(X2) + ') = ' + qTex(kP) + ' \\cdot a \\quad\\Rightarrow\\quad a = \\dfrac{' + qTex(yP) + '}{' + qTex(kP) + '} = ' + qTex(a)] });
+    schritte.push({ titel: 'Ausmultiplizieren', zeilen: ['f(x) = ' + faktorTex(a, X1, X2) + ' = ' + vorFaktor(a) + (a.n === 1 && a.d === 1 ? '' : '(') + allgTex(qi(1), qneg(qp(X1, X2)), qx(X1, X2)) + (a.n === 1 && a.d === 1 ? '' : ')') + ' = ' + allgTex(a, b, c)] });
     const nf = qx(qp(XP, X1), qp(XP, X2));
     if (nf.n !== 0) { const a2 = qd(yP, nf); falle.push([[a2, qx(a2, qp(X1, X2)), qx(a2, qx(X1, X2))], 'Vorzeichen der Nullstellen: Zur Nullstelle ' + T('x_1') + ' gehört der Faktor ' + T('(x - x_1)') + ', also ' + T(klammer(X1)) + '.']); }
     if (x1 + x2 !== 0) falle.push([[a, qneg(b), c], 'Beim Ausmultiplizieren das Vorzeichen von ' + T('b') + ' verloren: ' + T('b = -a \\cdot (x_1 + x_2)') + '.']);
@@ -349,14 +351,14 @@ function aufgabeParabel(art) {
     a = wahl(A_POOL.filter(z => z.d === 1)); const b = qi(zuf(-6, 6)), c = qi(zuf(-6, 6)), f = allg(a, b, c);
     const x1 = zuf(-4, 3), x2 = zuf(x1 + 1, 4);
     P1 = [qi(x1), f(qi(x1))]; P2 = [qi(x2), f(qi(x2))];
-    auftrag = 'Die Parabel ' + T('f(x) = ' + qTex(a) + ' \\cdot x^2 + b \\cdot x + c') + ' geht durch ' + T(pTex('P_1', ...P1)) + ' und ' + T(pTex('P_2', ...P2)) + '. Bestimme ' + T('b') + ' und ' + T('c') + '.';
+    auftrag = 'Die Parabel ' + T('f(x) = ' + vorFaktor(a) + 'x^2 + b \\cdot x + c') + ' geht durch ' + T(pTex('P_1', ...P1)) + ' und ' + T(pTex('P_2', ...P2)) + '. Bestimme ' + T('b') + ' und ' + T('c') + '.';
     geg = [['P_1', P1], ['P_2', P2]]; vorlage = 'allgemein'; fest = { 0: a }; loes = [a, b, c]; fn = w => allg(w[0], w[1], w[2]);
     const r1 = qm(P1[1], qx(a, qx(P1[0], P1[0]))), r2 = qm(P2[1], qx(a, qx(P2[0], P2[0])));
     schritte.push({ titel: 'Beide Punkte einsetzen', zeilen: ['\\mathrm{I}:\\; ' + qTex(P1[1]) + ' = ' + qTex(a) + ' \\cdot ' + qKl(P1[0]) + '^2 + ' + qKl(P1[0]) + ' \\cdot b + c \\quad\\Rightarrow\\quad ' + summe([[P1[0], 'b'], [qi(1), 'c']]) + ' = ' + qTex(r1),
       '\\mathrm{II}:\\; ' + qTex(P2[1]) + ' = ' + qTex(a) + ' \\cdot ' + qKl(P2[0]) + '^2 + ' + qKl(P2[0]) + ' \\cdot b + c \\quad\\Rightarrow\\quad ' + summe([[P2[0], 'b'], [qi(1), 'c']]) + ' = ' + qTex(r2)] });
     schritte.push({ titel: 'II − I: c fällt weg', zeilen: [qTex(qm(P2[0], P1[0])) + ' \\cdot b = ' + qTex(qm(r2, r1)) + ' \\quad\\Rightarrow\\quad b = ' + qTex(b), 'c = ' + qTex(r1) + ' - ' + qKl(qx(P1[0], b)) + ' = ' + qTex(c)] });
     const mL = qd(qm(P2[1], P1[1]), qm(P2[0], P1[0])), bL = qm(P1[1], qx(mL, P1[0]));
-    falle.push([[a, mL, bL], 'Das ist die Gerade durch die beiden Punkte: Beim Einsetzen fehlt ' + T(qTex(a) + ' \\cdot x^2') + '.']);
+    falle.push([[a, mL, bL], 'Das ist die Gerade durch die beiden Punkte: Beim Einsetzen fehlt ' + T(vorFaktor(a) + 'x^2') + '.']);
     ergebnis = 'f(x) = ' + allgTex(a, b, c);
   } else {   // zweiU: Symmetrieachse x = u bekannt
     a = wahl(A_POOL.filter(z => z.d === 1)); const u = qi(zuf(-3, 3)), v = qi(zuf(-5, 5)), f = scheitel(a, u, v);
@@ -382,17 +384,21 @@ function aufgabeSchnitt(art) {
   const A = a, B = qm(m, qx(a, qp(X1, X2))), C = qp(bg, qx(a, qx(X1, X2)));
   const f = allg(A, B, C), g = lin(m, bg), Y1 = g(X1), Y2 = g(X2);
   const fT = 'f(x) = ' + allgTex(A, B, C), gT = 'g(x) = ' + linTex(m, bg);
-  const schritte = [{ titel: 'Gleichsetzen und ordnen', zeilen: [allgTex(A, B, C) + ' = ' + linTex(m, bg) + ' \\quad\\Rightarrow\\quad ' + allgTex(A, qm(B, m), qm(C, bg)) + ' = 0'] },
-    { titel: 'Quadratische Gleichung lösen', zeilen: [allgTex(A, qm(B, m), qm(C, bg)) + ' = ' + faktorTex(A, X1, X2) + ' = 0 \\quad\\Rightarrow\\quad x_1 = ' + x1 + ',\\; x_2 = ' + x2] }];
+  const B2 = qm(B, m), C2 = qm(C, bg), D = qm(qx(B2, B2), qx(qi(4), qx(A, C2))), wD = qi(Math.abs(x2 - x1) * Math.abs(a.n));   // √D = |a| · (x2 − x1)
+  const schritte = [{ titel: 'Gleichsetzen und ordnen', zeilen: [allgTex(A, B, C) + ' = ' + linTex(m, bg) + ' \\quad\\Rightarrow\\quad ' + allgTex(A, B2, C2) + ' = 0'] },
+    { titel: 'Quadratische Gleichung lösen', zeilen: ['D = ' + qKl(B2) + '^2 - 4 \\cdot ' + qKl(A) + ' \\cdot ' + qKl(C2) + ' = ' + qTex(D),
+      'x_{1,2} = \\dfrac{' + qTex(qneg(B2)) + ' \\pm \\sqrt{' + qTex(D) + '}}{' + qTex(qx(qi(2), A)) + '} = \\dfrac{' + qTex(qneg(B2)) + ' \\pm ' + qTex(wD) + '}{' + qTex(qx(qi(2), A)) + '} \\quad\\Rightarrow\\quad x_1 = ' + x1 + ',\\; x_2 = ' + x2] }];
   if (art === 'schnitt') {
     schritte.push({ titel: 'y-Werte mit g berechnen', zeilen: ['g(' + x1 + ') = ' + qTex(Y1) + ', \\quad g(' + x2 + ') = ' + qTex(Y2), 'S_1(' + x1 + ' \\mid ' + qTex(Y1) + '), \\quad S_2(' + x2 + ' \\mid ' + qTex(Y2) + ')'] });
-    const falle = [];
+    const falle = (Y1.n !== 0 || Y2.n !== 0) ? [[[X1, qi(0), X2, qi(0)], 'Die Schnittstellen ' + T('x_1, x_2') + ' stimmen. Die ' + T('y') + '-Werte sind aber nicht 0: Setze ' + T('x_1') + ' und ' + T('x_2') + ' in ' + T('g') + ' (oder ' + T('f') + ') ein.']] : [];
     return { thema: 'schnitt', art, auftrag: 'Berechne die Schnittpunkte der Parabel ' + T(fT) + ' mit der Geraden ' + T(gT) + '.', vorlage: 'schnitt', loes: [X1, Y1, X2, Y2], falle, schritte,
       punkte: [], hilfe: [['f', f], ['g', g]], ergebnis: 'S_1(' + x1 + ' \\mid ' + qTex(Y1) + '),\\; S_2(' + x2 + ' \\mid ' + qTex(Y2) + ')', schnitt: [[X1, Y1], [X2, Y2]] };
   }
   const xs = Q(x1 + x2, 2), dq = qm(X2, X1), d = qd(qx(qabs(a), qx(dq, dq)), qi(4)), oben = a.n < 0 ? 'f' : 'g', unten = a.n < 0 ? 'g' : 'f';
-  schritte.push({ titel: 'Differenz zwischen den Schnittstellen', zeilen: ['d(x) = ' + oben + '(x) - ' + unten + '(x) = ' + faktorTex(qneg(qabs(a)), X1, X2)] });
-  schritte.push({ titel: 'Grösster Wert in der Mitte der Schnittstellen', zeilen: ['x = \\dfrac{' + x1 + ' + ' + qKl(X2) + '}{2} = ' + qTex(xs) + ', \\quad d(' + qTex(xs) + ') = ' + qTex(d)] });
+  const dA = qneg(qabs(a)), dB = qx(qabs(a), qp(X1, X2)), dC = qneg(qx(qabs(a), qx(X1, X2)));   // d(x) = oben − unten
+  schritte.push({ titel: 'Welche Kurve liegt oben?', zeilen: ['\\text{Die Parabel ist nach ' + (a.n > 0 ? 'oben' : 'unten') + ' geöffnet: Zwischen den Schnittstellen liegt } ' + oben + ' \\text{ über } ' + unten + '.'] });
+  schritte.push({ titel: 'Differenz oben minus unten', zeilen: ['d(x) = ' + oben + '(x) - ' + unten + '(x) = ' + allgTex(dA, dB, dC) + ' = ' + faktorTex(dA, X1, X2)] });
+  schritte.push({ titel: 'Grösster Wert in der Mitte der Schnittstellen', zeilen: ['x = \\dfrac{' + x1 + ' + ' + qKl(X2) + '}{2} = ' + qTex(xs), 'd(' + qTex(xs) + ') = ' + vorFaktor(dA) + '(' + qTex(xs) + ' - ' + qKl(X1) + ') \\cdot (' + qTex(xs) + ' - ' + qKl(X2) + ') = ' + qTex(d)] });
   const falle = [[[xs, qneg(d)], 'Der Abstand ist positiv: Rechne die obere minus die untere Kurve, hier ' + T(oben + ' - ' + unten) + '.']];
   const fx = f(xs); if (!qeq(fx, d)) falle.push([[xs, fx], 'Das ist ' + T('f(' + qTex(xs) + ')') + ', der Funktionswert der Parabel. Gesucht ist der Abstand ' + T(oben + '(x) - ' + unten + '(x)') + '.']);
   return { thema: 'schnitt', art, auftrag: 'Gegeben sind ' + T(fT) + ' und ' + T(gT) + '. Bestimme zwischen den Schnittstellen die Stelle ' + T('x') + ', an der der vertikale Abstand der Graphen am grössten ist, und diesen Abstand ' + T('d') + '.', vorlage: 'abstand',
@@ -424,7 +430,8 @@ function pruefe(a, eingaben) {
   if (a.vorlage === 'schnitt' && !qeq(w[0], soll[0]) && qeq(w[0], soll[2])) soll = [soll[2], soll[3], soll[0], soll[1]];
   const falsch = soll.map((q, i) => !qeq(q, w[i]));
   if (!falsch.some(Boolean)) return { art: 'ok', w };
-  for (const [fw, text] of a.falle) if (fw.every((q, i) => qeq(q, w[i]))) return { art: 'falle', text, falsch, w };
+  const tausch = v => (a.vorlage === 'schnitt' ? [v[2], v[3], v[0], v[1]] : v);
+  for (const [fw, text] of a.falle) if (fw.every((q, i) => qeq(q, w[i])) || tausch(fw).every((q, i) => qeq(q, w[i]))) return { art: 'falle', text, falsch, w };
   return { art: 'falsch', falsch, w };
 }
 const L_GERADE = ['../grundlagen/g3-2-lineare-funktionen.html#gleichung-aufstellen', '3.2 Funktionsgleichung aufstellen'];
@@ -453,9 +460,15 @@ function graphSvg(a, w, loesung) {
   if (a.thema === 'gerade') for (const [, f] of a.hilfe) for (const p of a.punkte) pk.push([qv(p[1][0]), qv(f(p[1][0]))], [0, qv(f(qi(0)))]);   // gegebene Gerade sichtbar
   if (a.abstand) pk.push(...[[qv(a.abstand[0]), qv(a.abstand[1])], [qv(a.abstand[0]), qv(a.abstand[2])]]);
   if (!pk.length) pk.push([0, 0]);
-  let x0 = Math.min(0, ...pk.map(p => p[0])) - 2, x1 = Math.max(0, ...pk.map(p => p[0])) + 2, y0 = Math.min(0, ...pk.map(p => p[1])) - 2, y1 = Math.max(0, ...pk.map(p => p[1])) + 2;
+  let x0 = Math.min(0, ...pk.map(p => p[0])), x1 = Math.max(0, ...pk.map(p => p[0])), y0 = Math.min(0, ...pk.map(p => p[1])), y1 = Math.max(0, ...pk.map(p => p[1]));
+  const rx = Math.max(2, (x1 - x0) * 0.08), ry = Math.max(2, (y1 - y0) * 0.1);   // Rand, damit Punkte samt Namen im Bild bleiben
+  x0 -= rx; x1 += rx; y0 -= ry; y1 += ry;
   if (x1 - x0 < 10) { const m = (x0 + x1) / 2; x0 = m - 5; x1 = m + 5; }
   if (y1 - y0 < 8) { const m = (y0 + y1) / 2; y0 = m - 4; y1 = m + 4; }
+  if (a.art === 'senkrecht') {   // gleiche Einheit auf beiden Achsen, sonst sieht der rechte Winkel schief aus
+    if ((x1 - x0) / W < (y1 - y0) / H) { const m = (x0 + x1) / 2, r = (y1 - y0) / H * W / 2; x0 = m - r; x1 = m + r; }
+    else { const m = (y0 + y1) / 2, r = (x1 - x0) / W * H / 2; y0 = m - r; y1 = m + r; }
+  }
   const X = x => ((x - x0) / (x1 - x0)) * W, Y = y => H - ((y - y0) / (y1 - y0)) * H, F = v => v.toFixed(1);
   const schritt = n => (n <= 16 ? 1 : n <= 40 ? 2 : 5);
   let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graph zur Kontrolle"><defs><clipPath id="sb-clip"><rect width="' + W + '" height="' + H + '"/></clipPath></defs>';
@@ -464,18 +477,29 @@ function graphSvg(a, w, loesung) {
   for (let y = Math.ceil(y0 / sy) * sy; y <= y1; y += sy) o += '<line x1="0" y1="' + F(Y(y)) + '" x2="' + W + '" y2="' + F(Y(y)) + '" stroke="' + FB.gitter + '"/>';
   o += '<line x1="' + F(X(0)) + '" y1="0" x2="' + F(X(0)) + '" y2="' + H + '" stroke="' + FB.achse + '" stroke-width="1.2"/><line x1="0" y1="' + F(Y(0)) + '" x2="' + W + '" y2="' + F(Y(0)) + '" stroke="' + FB.achse + '" stroke-width="1.2"/>';
   o += '<text x="' + F(W - 10) + '" y="' + F(Y(0) - 5) + '" font-size="12" font-style="italic" fill="' + FB.achse + '">x</text><text x="' + F(X(0) + 5) + '" y="12" font-size="12" font-style="italic" fill="' + FB.achse + '">y</text>';
+  const namen = [...a.punkte.map(([, p]) => p), ...(loesung && a.schnitt ? a.schnitt : [])].map(p => [X(qv(p[0])) + 7, Y(qv(p[1])) - 7]);   // Punktnamen belegen ihren Platz schon
   const kurve = (f, farbe, strich, name) => {
     let d = ''; const n = 160;
     for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = f(x); if (!isFinite(y)) continue; d += (d ? ' L' : 'M') + F(X(x)) + ' ' + F(Math.max(-50, Math.min(H + 50, Y(y)))); }
     o += '<path d="' + d + '" fill="none" stroke="' + farbe + '" stroke-width="2.2"' + (strich ? ' stroke-dasharray="7 5"' : '') + ' clip-path="url(#sb-clip)"/>';
-    if (name) { const xl = x0 + (x1 - x0) * 0.86, yl = f(xl); if (isFinite(yl) && Y(yl) > 12 && Y(yl) < H - 6) o += '<text x="' + F(X(xl) + 4) + '" y="' + F(Y(yl) - 6) + '" font-size="13" font-weight="700" font-style="italic" fill="' + farbe + '">' + name + '</text>'; }
+    if (name) {   // Name an die erste freie Stelle der Kurve, von rechts her
+      let platz = null, notfalls = null;
+      for (const t of [0.86, 0.74, 0.92, 0.62, 0.5, 0.38, 0.26, 0.14, 0.05]) {
+        const xl = x0 + (x1 - x0) * t, yl = f(xl), px = X(xl) + 4, py = Y(yl) - 6;
+        if (!isFinite(yl) || py < 14 || py > H - 6 || px > W - 12) continue;
+        notfalls = notfalls || [px, py];
+        if (!namen.some(([u, v]) => Math.abs(u - px) < 22 && Math.abs(v - py) < 18)) { platz = [px, py]; break; }
+      }
+      platz = platz || notfalls;
+      if (platz) { namen.push(platz); o += '<text x="' + F(platz[0]) + '" y="' + F(platz[1]) + '" font-size="13" font-weight="700" font-style="italic" fill="' + farbe + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + name + '</text>'; }
+    }
   };
   const num = fq => x => { const v = qv(fq(Q(Math.round(x * 1e4), 1e4))); return v; };
   for (const [n, f] of a.hilfe) kurve(num(f), FB.geg, false, n);
   if (w && a.fn) kurve(num(a.fn(w)), FB.ein, true, '');
   if (loesung && a.fn) kurve(num(a.fn(a.loes)), FB.ok, false, 'f');
   if (loesung && a.abstand) { const [xs, yf, yg] = a.abstand.map(qv); o += '<line x1="' + F(X(xs)) + '" y1="' + F(Y(yf)) + '" x2="' + F(X(xs)) + '" y2="' + F(Y(yg)) + '" stroke="' + FB.ok + '" stroke-width="3"/>'; }
-  const punkt = (p, name, farbe) => { o += '<circle cx="' + F(X(p[0])) + '" cy="' + F(Y(p[1])) + '" r="4.5" fill="' + farbe + '" stroke="#fff" stroke-width="1.5"/>'; if (name) o += '<text x="' + F(X(p[0]) + 7) + '" y="' + F(Y(p[1]) - 7) + '" font-size="13" font-style="italic" fill="' + farbe + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + name.replace(/_(\d)/, (m, d) => '₀₁₂'[+d]) + '</text>'; };
+  const punkt = (p, name, farbe) => { o += '<circle cx="' + F(X(p[0])) + '" cy="' + F(Y(p[1])) + '" r="4.5" fill="' + farbe + '" stroke="#fff" stroke-width="1.5"/>'; if (name) o += '<text x="' + F(Math.min(X(p[0]) + 7, W - 22)) + '" y="' + F(Y(p[1]) < 20 ? Y(p[1]) + 17 : Y(p[1]) - 7) + '" font-size="13" font-style="italic" fill="' + farbe + '" paint-order="stroke" stroke="#fff" stroke-width="3">' + name.replace(/_(\d)/, (m, d) => '₀₁₂'[+d]) + '</text>'; };
   for (const [n, p] of a.punkte) punkt(p.map(qv), n, FB.geg);
   if (loesung && a.schnitt) a.schnitt.forEach((p, i) => punkt(p.map(qv), 'S' + '₁₂'[i], FB.ok));
   return o + '</svg>';
@@ -568,7 +592,11 @@ function pruefen() {
   fehlerInAufgabe++; stand.fehl++; stand.codes[A.art] = (stand.codes[A.art] || 0) + 1;
   zuletzt = e.w; zeigeGraph();
   e.falsch.forEach((x, i) => { if (x && fs[i] && fs[i].type === 'text') fs[i].classList.add('sb-falsch'); });
-  const text = e.art === 'falle' ? e.text : (A.fn ? 'Noch nicht. Im Graphen siehst du deine Eingabe orange gestrichelt: Geht sie durch die gegebenen Punkte?' : 'Noch nicht. Die rot markierten Werte stimmen nicht.');
+  const text = e.art === 'falle' ? e.text
+    : A.fn ? 'Noch nicht. Im Graphen siehst du deine Eingabe orange gestrichelt: Geht sie durch die gegebenen Punkte?'
+    : A.vorlage === 'schnitt' && !e.falsch[0] && !e.falsch[2] ? 'Noch nicht. Die Schnittstellen stimmen; prüfe die ' + T('y') + '-Werte: ' + T('x') + ' in ' + T('g') + ' oder ' + T('f') + ' einsetzen.'
+    : A.vorlage === 'abstand' && !e.falsch[0] ? 'Noch nicht. Die Stelle stimmt; ' + T('d') + ' ist dort die obere minus die untere Kurve.'
+    : 'Noch nicht. Die rot markierten Werte stimmen nicht.';
   if (fehlerInAufgabe >= 3) { hilfe = true; return abschliessen('<p>✗ ' + text + '</p><p>So geht es:</p>'); }
   meldung('falsch', '<p>✗ ' + text + '</p>' + (fehlerInAufgabe === 2 ? '<p>Tipp: «Nächster Schritt» zeigt den Weg Schritt für Schritt.</p>' : ''));
 }

@@ -21,7 +21,7 @@ const befunde = new Map();
 const melde = (art, info) => { if (!befunde.has(art)) befunde.set(art, { n: 0, info }); befunde.get(art).n++; };
 const kaputt = (t, wo) => {
   if (/undefined|NaN|Infinity|\[object/.test(t)) melde('Text kaputt', wo + ': ' + t.slice(0, 90));
-  if (/\d,\d/.test(t.replace(/\\[,;]|,\\;|,\s*\\quad/g, ' '))) melde('Dezimalkomma', wo + ': ' + t.slice(0, 90));
+  if (/\d,\d/.test(t.replace(/_\{1,2\}|\\[,;]|,\\;|,\s*\\quad/g, ' '))) melde('Dezimalkomma', wo + ': ' + t.slice(0, 90));
 };
 let seed = 20261207;
 const zufall = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
@@ -76,7 +76,7 @@ for (const [th, T] of Object.entries(K.THEMEN)) for (const art of new Set(T.arte
   // Daten für python: Lösung, gegebene Punkte, gegebene Funktionen als Werte an drei Stellen
   const hw = a.hilfe.map(([nmF, f]) => [nmF, [-1, 0, 1].map(x => fr(f(K.Q(x))))]);
   faelle.push({ art, vorlage: a.vorlage, loes: a.loes.map(fr), fest: Object.fromEntries(Object.entries(a.fest).map(([k, q]) => [k, fr(q)])),
-    punkte: a.punkte.map(([p, [x, y]]) => [p, fr(x), fr(y)]), hilfe: hw, auftrag: a.auftrag });
+    punkte: a.punkte.map(([p, [x, y]]) => [p, fr(x), fr(y)]), hilfe: hw, auftrag: a.auftrag, weg: a.schritte.map(t => t.zeilen.join(' ')).join(' ') });
 }
 
 const py = String.raw`
@@ -133,6 +133,13 @@ for c in d:
         r = Fr(math.isqrt(D.numerator), math.isqrt(D.denominator))
         if r * r != D: fehl('Diskriminante kein Quadrat', art); continue
         x1, x2 = sorted([(-b2 - r) / (2 * a2), (-b2 + r) / (2 * a2)])
+        import re
+        md = re.search(r'D = .* = (-?\d+) x_\{1,2\}', c['weg'])
+        if not md or Fr(int(md.group(1))) != D: fehl('Diskriminante im Weg falsch', c['weg'][:120])
+        if c['vorlage'] == 'abstand':
+            mo = re.search(r'd\(x\) = ([fg])\(x\) - ([fg])\(x\)', c['weg'])
+            xm = (x1 + x2) / 2
+            if not mo or (A * xm * xm + B * xm + C - (mg * xm + bg)) * (1 if mo.group(1) == 'f' else -1) <= 0: fehl('obere Kurve im Weg falsch', c['weg'][:120])
         if c['vorlage'] == 'schnitt':
             soll = [x1, mg * x1 + bg, x2, mg * x2 + bg]
             if L != soll: fehl('Schnittpunkte falsch', '%s statt %s' % ([str(x) for x in L], [str(x) for x in soll]))

@@ -54,6 +54,11 @@ for (let n = 0; n < 4000; n++) {
   zaehler[a.thema] = (zaehler[a.thema] || 0) + 1;
   texIn(a.auftrag, wo); if (texOk && a.ausdruck) texOk(a.ausdruck, wo); if (texOk && a.einheit) texOk(a.einheit, wo);
   for (const s of a.weg) { kaputt(s.titel, wo); for (const z of s.zeilen) typeof z === 'string' ? (texOk && texOk(z, wo + ' Weg'), kaputt(z, wo)) : texIn(z.text, wo + ' Weg'); }
+  for (const s of a.weg) for (const z of s.zeilen) if (typeof z === 'string') {   // keine leere Umformung «x = x»
+    const teile = z.split(' = ');
+    for (let i = 1; i < teile.length; i++) if (teile[i].trim() === teile[i - 1].trim()) melde('Wegzeile ohne Umformung', wo + ': ' + z.slice(0, 90));
+  }
+  if (a.thema === 'sach' && a.loesung.e < 0) melde('Sachaufgabe mit nicht ganzzahliger Anzahl', wo);
   const w = K.wiss(a.loesung), md = K.dez(w.m), loes = K.dez(a.loesung);
   const ein = a.art === 'dez' ? { d: loes } : { m: md, n: String(w.n) };
   if (K.pruefe(a, ein).status !== 'ok') melde('Lösung abgelehnt', wo);

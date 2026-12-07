@@ -171,9 +171,9 @@ MathJax = {
     <li><strong>Wissenschaftliche Notation:</strong> Dezimalzahlen umschreiben, zurück in Dezimalzahlen und Mantissen ausserhalb von 1 bis 10 normieren.</li>
     <li><strong>Summen und Differenzen:</strong> Zahlen mit verschiedenen Exponenten zuerst auf denselben Exponenten bringen.</li>
     <li><strong>Vorsilben und Zahlwörter:</strong> Piko bis Tera, dazu Million, Milliarde und Billion.</li>
-    <li><strong>Flächen und Volumen:</strong> Bei Flächen ist jede Stufe \(100\), bei Volumen \(1000\); Liter, Milliliter und Mikroliter sind Raummasse.</li>
+    <li><strong>Flächen und Volumen:</strong> Bei Flächen ist jede Stufe \(100\), bei Volumen \(1000\); Liter, Milliliter und Mikroliter sind Hohlmasse: \(1\,\text{l} = 1\,\text{dm}^3\).</li>
     <li><strong>Kurze Sachaufgaben:</strong> Einheiten angleichen, rechnen, normieren.</li>
-    <li><strong>Rückmeldung:</strong> Stimmt der Wert, aber die Mantisse liegt nicht zwischen 1 und 10, sagt es das Werkzeug, ohne Fehler zu zählen. Typische Verwechslungen erkennt es, etwa einen vertauschten Exponenten oder den Faktor 10 statt 100. Nach dem zweiten falschen Versuch zeigt es die Lösung.</li>
+    <li><strong>Rückmeldung:</strong> Stimmt der Wert, aber die Mantisse liegt nicht zwischen 1 und 10, sagt es das Werkzeug, ohne Fehler zu zählen. Typische Verwechslungen erkennt es, etwa ein vertauschtes Vorzeichen im Exponenten oder den Faktor 10 statt 100 bei Flächen. Nach dem zweiten falschen Versuch zeigt es die Lösung.</li>
     <li><strong>Nächster Schritt:</strong> deckt den Lösungsweg Schritt für Schritt auf. Die Aufgabe zählt dann nicht mehr als «auf Anhieb».</li>
   </ul>
   <p>Am Ende der Runde siehst du die erkannten Denkfehler, mit Link zur passenden Stelle im Lehrmittel. Gespeichert wird nichts.</p>
@@ -274,6 +274,9 @@ const potTex = n => '10^{' + n + '}';
 const wnTex = (m, n) => dez(m) + ' \\cdot ' + potTex(n);
 const wissTex = z => { const w = wiss(z); return wnTex(w.m, w.n); };
 const T = s => '\\(' + s + '\\)';
+// x · 10^k und, falls x nicht schon zwischen 1 und 10 liegt, die normierte Form dahinter
+const normTex = (x, k, u = '') => dezTex(x) + ' \\cdot ' + potTex(k) + u + (normiert(x) ? '' : ' = ' + wissTex(zehn(x, k)) + u);
+const klam = n => n < 0 ? '(' + n + ')' : String(n);
 // Eingaben lesen: Leerzeichen und schmale Abstände dürfen stehen, Komma nicht (Dezimalpunkt)
 function liesZahl(s) {
   s = String(s).replace(/[\s  ']/g, '').replace('−', '-');
@@ -292,7 +295,9 @@ function liesExponent(s) {
 
 // ── Vorsilben, Zahlwörter, Einheiten ──
 const VORSILBEN = [['p', 'Piko', -12], ['n', 'Nano', -9], ['\\mu', 'Mikro', -6], ['m', 'Milli', -3], ['k', 'Kilo', 3], ['M', 'Mega', 6], ['G', 'Giga', 9], ['T', 'Tera', 12]];
-const GROESSEN = [['m', 'Meter'], ['g', 'Gramm'], ['W', 'Watt'], ['Hz', 'Hertz'], ['F', 'Farad'], ['V', 'Volt'], ['B', 'Byte']];
+// je Einheit nur Vorsilben, die man im Alltag und in der Technik antrifft (kein kF, Gg, µHz)
+const GROESSEN = [['m', 'Meter', [-12, -9, -6, -3, 3]], ['g', 'Gramm', [-12, -9, -6, -3, 3]], ['W', 'Watt', [-6, -3, 3, 6, 9, 12]], ['Hz', 'Hertz', [3, 6, 9, 12]],
+  ['F', 'Farad', [-12, -9, -6, -3]], ['V', 'Volt', [-6, -3, 3, 6]], ['B', 'Byte', [3, 6, 9, 12]]];
 const ZAHLWOERTER = [['Tausend', 3], ['Million', 6, 'Millionen'], ['Milliarde', 9, 'Milliarden'], ['Billion', 12, 'Billionen']];
 const vTex = (v, g) => (v === '\\mu' ? '\\mu' : '') + '\\text{' + (v === '\\mu' ? '' : v) + g + '}';
 // Einheiten als Zehnerpotenz der Grundeinheit (m, m², m³); Dimension 1, 2, 3
@@ -354,23 +359,23 @@ function aufgSumme() {
       [zehn(falsch, n1 + n2), 'summe', 'Bei einer ' + (minusR ? 'Differenz' : 'Summe') + ' werden die Exponenten nicht addiert — das gilt nur beim Multiplizieren.']] };
 }
 function aufgVorsilbe() {
-  const [v, name, k] = wahl(VORSILBEN), [g, gName] = wahl(GROESSEN.filter(x => x[0] !== 'B' || k > 0));
+  const [g, gName, erlaubt] = wahl(GROESSEN), [v, name, k] = wahl(VORSILBEN.filter(t => erlaubt.includes(t[2])));
   const c = wahl([zahlMitStellen(1, 9), zahlMitStellen(11, 99), zahlMitStellen(101, 999)]), x = Z(c, -zuf(0, String(c).length - 1));
   const z = zehn(x, k), fal = [[zehn(x, -k), 'vorsilbe', name + ' steht für ' + T(potTex(k)) + ', das Vorzeichen des Exponenten ist vertauscht.']];
   const nachbar = VORSILBEN.find(t => t[2] === (k > 0 ? k - 3 : k + 3) && t[2] !== 0);
   if (nachbar) fal.push([zehn(x, nachbar[2]), 'vorsilbe', 'Das wäre ' + nachbar[1] + ' (' + T(potTex(nachbar[2])) + '). ' + name + ' steht für ' + T(potTex(k)) + '.']);
   return { thema: 'vorsilben', art: 'wn', auftrag: 'Gib den Wert in ' + gName + ' (' + T('\\text{' + g + '}') + ') an, in wissenschaftlicher Notation.', ausdruck: dezTex(x) + '\\,' + vTex(v, g), loesung: z, einheit: '\\text{' + g + '}',
     weg: [{ titel: 'Vorsilbe ersetzen', zeilen: [{ text: name + ' (' + T(v === '\\mu' ? '\\mu' : '\\text{' + v + '}') + ') steht für ' + T(potTex(k)) + '.' }, dezTex(x) + '\\,' + vTex(v, g) + ' = ' + dezTex(x) + ' \\cdot ' + potTex(k) + '\\,\\text{' + g + '}'] },
-      { titel: 'Normieren', zeilen: [dezTex(x) + ' \\cdot ' + potTex(k) + ' = ' + wissTex(z)] }], falle: fal };
+    ].concat(normiert(x) ? [] : [{ titel: 'Normieren', zeilen: [normTex(x, k)] }]), falle: fal };
 }
 function aufgVorsilbeZuVorsilbe() {
-  const [g, gName] = wahl([['m', 'Meter'], ['g', 'Gramm'], ['W', 'Watt']]);
-  const liste = VORSILBEN.filter(t => t[2] >= -9 && t[2] <= 9);
+  const [g, , erlaubt] = wahl(GROESSEN.filter(x => ['m', 'g', 'W'].includes(x[0])));
+  const liste = VORSILBEN.filter(t => erlaubt.includes(t[2]) && t[2] >= -9 && t[2] <= 9);
   let a, b; do { a = wahl(liste); b = wahl(liste); } while (a === b);
   const c = zahlMitStellen(1, 999), x = Z(c, -zuf(0, String(c).length - 1)), d = a[2] - b[2], z = zehn(x, d);
   return { thema: 'vorsilben', art: 'wn', auftrag: 'Rechne um in ' + T(vTex(b[0], g)) + ', in wissenschaftlicher Notation.', ausdruck: dezTex(x) + '\\,' + vTex(a[0], g), loesung: z, einheit: vTex(b[0], g),
-    weg: [{ titel: 'Beide Vorsilben als Zehnerpotenz', zeilen: [{ text: a[1] + ' = ' + T(potTex(a[2])) + ', ' + b[1] + ' = ' + T(potTex(b[2])) + '.' }, '1\\,' + vTex(a[0], g) + ' = 10^{' + a[2] + ' - ' + (b[2] < 0 ? '(' + b[2] + ')' : b[2]) + '}\\,' + vTex(b[0], g) + ' = ' + potTex(d) + '\\,' + vTex(b[0], g)] },
-      { titel: 'Umrechnen und normieren', zeilen: [dezTex(x) + ' \\cdot ' + potTex(d) + ' = ' + wissTex(z)] }],
+    weg: [{ titel: 'Beide Vorsilben als Zehnerpotenz', zeilen: [{ text: a[1] + ' = ' + T(potTex(a[2])) + ', ' + b[1] + ' = ' + T(potTex(b[2])) + '.' }, '1\\,' + vTex(a[0], g) + ' = 10^{' + a[2] + ' - ' + klam(b[2]) + '}\\,' + vTex(b[0], g) + ' = ' + potTex(d) + '\\,' + vTex(b[0], g)] },
+      { titel: normiert(x) ? 'Umrechnen' : 'Umrechnen und normieren', zeilen: [dezTex(x) + '\\,' + vTex(a[0], g) + ' = ' + normTex(x, d, '\\,' + vTex(b[0], g))] }],
     falle: [[zehn(x, -d), 'richtung', 'In die falsche Richtung umgerechnet. ' + (d > 0 ? 'Die neue Einheit ist kleiner, also wird die Masszahl grösser.' : 'Die neue Einheit ist grösser, also wird die Masszahl kleiner.')]] };
 }
 function aufgZahlwort() {
@@ -381,7 +386,7 @@ function aufgZahlwort() {
   if (wort === 'Milliarde') fal.push([zehn(x, 6), 'billion', 'Eine Milliarde ist ' + T('10^{9}') + ' (tausend Millionen), eine Million ' + T('10^{6}') + '.'], [zehn(x, 12), 'billion', 'Das wäre eine Billion. Eine Milliarde ist ' + T('10^{9}') + '.']);
   if (wort === 'Million') fal.push([zehn(x, 9), 'billion', 'Das wäre eine Milliarde. Eine Million ist ' + T('10^{6}') + '.']);
   return { thema: 'vorsilben', art: 'wn', auftrag: 'Schreibe die Zahl in wissenschaftlicher Notation.', ausdruck: dezTex(x) + '\\ \\text{' + (einz ? wort : mehr) + '}', loesung: z, einheit: '',
-    weg: [{ titel: 'Zahlwort als Zehnerpotenz', zeilen: [{ text: 'Eine ' + wort + ' ist ' + T(potTex(k)) + '.' }, dezTex(x) + '\\ \\text{' + (einz ? wort : mehr) + '} = ' + dezTex(x) + ' \\cdot ' + potTex(k) + ' = ' + wissTex(z)] }], falle: fal };
+    weg: [{ titel: 'Zahlwort als Zehnerpotenz', zeilen: [{ text: 'Eine ' + wort + ' ist ' + T(potTex(k)) + '.' }, dezTex(x) + '\\ \\text{' + (einz ? wort : mehr) + '} = ' + normTex(x, k)] }], falle: fal };
 }
 function aufgEinheit() {
   const dim = wahl([2, 2, 3, 3, 3]), L = dim === 2 ? FLAECHE : VOLUMEN;
@@ -396,11 +401,17 @@ function aufgEinheit() {
   const hohl = ['l', 'ml', '\\mu l'].includes(a[0]) || ['l', 'ml', '\\mu l'].includes(b[0]);
   const weg = [];
   if (hohl) weg.push({ titel: 'Hohlmasse als Raummasse', zeilen: [{ text: T('1\\,\\text{l} = 1\\,\\text{dm}^3') + ', ' + T('1\\,\\text{ml} = 1\\,\\text{cm}^3') + ', ' + T('1\\,\\mu\\text{l} = 1\\,\\text{mm}^3') + '.' }] });
-  weg.push({ titel: 'Umrechnungsfaktor', zeilen: [{ text: 'Bei ' + (dim === 2 ? 'Flächen' : 'Volumen') + ' zählt jede Längenstufe ' + (dim === 2 ? 'zweimal' : 'dreimal') + ' (Faktor ' + T(dim === 2 ? '10^2 = 100' : '10^3 = 1000') + ').' }, '1\\,' + eTex(a[0]) + ' = ' + potTex(d) + '\\,' + eTex(b[0])] },
-    { titel: 'Umrechnen und normieren', zeilen: [mitE(x, a[0]) + ' = ' + dezTex(x) + ' \\cdot ' + potTex(d) + '\\,' + eTex(b[0]) + ' = ' + wissTex(z) + '\\,' + eTex(b[0])] });
+  const stufen = Math.abs(d) / dim;
+  weg.push({ titel: 'Umrechnungsfaktor', zeilen: [{ text: 'Bei ' + (dim === 2 ? 'Flächen' : 'Volumen') + ' ist jede Stufe der Längenleiter ein Faktor ' + T(dim === 2 ? '10^2 = 100' : '10^3 = 1000') + '. Von ' + T(eTex(a[0])) + ' nach ' + T(eTex(b[0])) + (stufen > 1 ? ' sind es ' + stufen + ' Stufen' : ' ist es eine Stufe') + ' zu einer ' + (d > 0 ? 'kleineren' : 'grösseren') + ' Einheit, die Masszahl wird ' + (d > 0 ? 'grösser' : 'kleiner') + '.' }, '1\\,' + eTex(a[0]) + ' = ' + potTex(d) + '\\,' + eTex(b[0])] },
+    { titel: normiert(x) ? 'Umrechnen' : 'Umrechnen und normieren', zeilen: [mitE(x, a[0]) + ' = ' + normTex(x, d, '\\,' + eTex(b[0]))] });
   return { thema: 'einheiten', art: 'wn', auftrag: 'Rechne um in ' + T(eTex(b[0])) + ', in wissenschaftlicher Notation.', ausdruck: mitE(x, a[0]), loesung: z, einheit: eTex(b[0]), weg, falle: fal };
 }
-// Kurze Sachaufgaben: Einheiten angleichen, rechnen, normieren. Alle Zahlen so gewählt, dass das Ergebnis exakt ist.
+// Kurze Sachaufgaben: Einheiten angleichen, rechnen, normieren. Alle Zahlen so gewählt, dass das Ergebnis exakt und ganzzahlig ist.
+// Teilen in wissenschaftlicher Notation: Mantissen teilen, Exponenten subtrahieren, normieren
+function quotTex(a, b, u = '') {
+  const wa = wiss(a), wb = wiss(b), q = durch(wa.m, wb.m), n = wa.n - wb.n;
+  return '\\dfrac{' + wissTex(a) + u + '}{' + wissTex(b) + u + '} = \\dfrac{' + dez(wa.m) + '}{' + dez(wb.m) + '} \\cdot 10^{' + wa.n + ' - ' + klam(wb.n) + '} = ' + normTex(q, n);
+}
 const SACH = [
   () => {   // Tropfen
     const t = wahl([Z(5, -2), Z(4, -2), Z(25, -3)]), g = Z(zahlMitStellen(11, 99), -1), u = wahl([['m^3', 6], ['l', 3]]);
@@ -408,13 +419,13 @@ const SACH = [
     if (!z) return null;
     return { ausdruck: '', auftrag: 'Ein Tropfen hat ein Volumen von ' + T(dezTex(t) + '\\,\\text{ml}') + '. Wie viele Tropfen braucht es für ' + T(mitE(g, u[0])) + '?', loesung: z, einheit: '\\text{Tropfen}',
       weg: [{ titel: 'Einheiten angleichen', zeilen: [mitE(g, u[0]) + ' = ' + wissTex(gml) + '\\,\\text{ml}'] },
-        { titel: 'Teilen', zeilen: [ '\\dfrac{' + wissTex(gml) + '\\,\\text{ml}}{' + dezTex(t) + '\\,\\text{ml}} = ' + wissTex(z)] }],
+        { titel: 'Teilen', zeilen: [quotTex(gml, t, '\\,\\text{ml}')] }],
       falle: [[durch(g, t), 'einheit', 'Die Einheiten sind nicht angeglichen: ' + T(mitE(g, u[0])) + ' zuerst in ' + T('\\text{ml}') + ' umrechnen.']] };
   },
   () => {   // Licht
     const v = Z(3, 8), t = zahlMitStellen(2, 59), u = wahl([['s', 1], ['min', 60]]), ts = mal(Z(t), Z(u[1])), z = mal(v, ts);
-    return { auftrag: 'Licht legt in einer Sekunde ' + T('3 \\cdot 10^{8}\\,\\text{m}') + ' zurück. Wie weit kommt es in ' + T(t + '\\,\\text{' + u[0] + '}') + '? Antwort in Metern.', loesung: z, einheit: '\\text{m}',
-      weg: (u[1] > 1 ? [{ titel: 'Zeit in Sekunden', zeilen: [t + '\\,\\text{min} = ' + dezTex(ts) + '\\,\\text{s}'] }] : []).concat([{ titel: 'Weg = Geschwindigkeit mal Zeit', zeilen: ['3 \\cdot 10^{8} \\cdot ' + dezTex(ts) + ' = ' + wissTex(z)] }]),
+    return { auftrag: 'Licht legt in einer Sekunde rund ' + T('3 \\cdot 10^{8}\\,\\text{m}') + ' zurück. Wie weit kommt es in ' + T(t + '\\,\\text{' + u[0] + '}') + '? Antwort in Metern.', loesung: z, einheit: '\\text{m}',
+      weg: (u[1] > 1 ? [{ titel: 'Zeit in Sekunden', zeilen: [t + '\\,\\text{min} = ' + dezTex(ts) + '\\,\\text{s}'] }] : []).concat([{ titel: 'Weg = Geschwindigkeit mal Zeit', zeilen: ['3 \\cdot 10^{8}\\,\\tfrac{\\text{m}}{\\text{s}} \\cdot ' + dezTex(ts) + '\\,\\text{s} = (3 \\cdot ' + dezTex(ts) + ') \\cdot 10^{8}\\,\\text{m} = ' + normTex(mal(Z(3), ts), 8, '\\,\\text{m}')] }]),
       falle: u[1] > 1 ? [[mal(v, Z(t)), 'einheit', 'Die Minuten sind nicht in Sekunden umgerechnet.']] : [] };
   },
   () => {   // Speicher
@@ -423,7 +434,7 @@ const SACH = [
     if (!z) return null;
     return { auftrag: 'Ein Speicher fasst ' + T(p + '\\,\\text{TB}') + ', eine Datei braucht ' + T(dezTex(dMB) + '\\,\\text{MB}') + '. Wie viele solche Dateien haben Platz? (' + T('1\\,\\text{TB} = 10^{12}') + ' Byte, ' + T('1\\,\\text{MB} = 10^{6}') + ' Byte)', loesung: z, einheit: '\\text{Dateien}',
       weg: [{ titel: 'In Byte umrechnen', zeilen: [p + '\\,\\text{TB} = ' + wissTex(gesamt) + '\\,\\text{B}', dezTex(dMB) + '\\,\\text{MB} = ' + wissTex(datei) + '\\,\\text{B}'] },
-        { titel: 'Teilen', zeilen: ['\\dfrac{' + wissTex(gesamt) + '}{' + wissTex(datei) + '} = ' + wissTex(z)] }],
+        { titel: 'Teilen', zeilen: [quotTex(gesamt, datei, '\\,\\text{B}')] }],
       falle: [[durch(Z(p), dMB), 'einheit', 'Terabyte und Megabyte sind nicht in dieselbe Einheit umgerechnet.'], [durch(Z(p, 9), datei), 'vorsilbe', 'Tera steht für ' + T('10^{12}') + ', nicht ' + T('10^{9}') + '.']] };
   },
   () => {   // Zellen in einer Reihe
@@ -432,7 +443,7 @@ const SACH = [
     if (!z) return null;
     return { auftrag: 'Eine Zelle ist ' + T(l + '\\,\\mu\\text{m}') + ' lang. Wie viele Zellen liegen hintereinander auf ' + T(s + '\\,\\text{' + u[0] + '}') + '?', loesung: z, einheit: '\\text{Zellen}',
       weg: [{ titel: 'Beide Längen in Metern', zeilen: [l + '\\,\\mu\\text{m} = ' + wissTex(Z(l, -6)) + '\\,\\text{m}', s + '\\,\\text{' + u[0] + '} = ' + wissTex(Z(s, u[1])) + '\\,\\text{m}'] },
-        { titel: 'Teilen', zeilen: ['\\dfrac{' + wissTex(Z(s, u[1])) + '}{' + wissTex(Z(l, -6)) + '} = ' + wissTex(z)] }],
+        { titel: 'Teilen', zeilen: [quotTex(Z(s, u[1]), Z(l, -6), '\\,\\text{m}')] }],
       falle: [[durch(Z(s, u[1]), Z(l, -3)), 'vorsilbe', 'Mikro steht für ' + T('10^{-6}') + ', nicht ' + T('10^{-3}') + ' (das wäre Milli).'], [durch(Z(s), Z(l)), 'einheit', 'Die Einheiten sind nicht angeglichen: beide Längen zuerst in Meter umrechnen.']] };
   },
 ];
@@ -473,7 +484,7 @@ function pruefe(a, eingabe) {
   const f = a.falle.find(x => gleich(x[0], v));
   if (f) return { status: 'falsch', code: f[1], text: f[2] };
   for (let k = 1; k <= 3; k++) for (const s of [1, -1]) if (gleich(v, zehn(a.loesung, s * k)))
-    return { status: 'falsch', code: 'exponent', text: 'Die Ziffern stimmen, aber die Zahl ist ' + T('10^{' + k + '}') + '-mal zu ' + (s > 0 ? 'gross' : 'klein') + ': Der Exponent ist um ' + k + ' daneben.' };
+    return { status: 'falsch', code: 'exponent', text: 'Die Ziffern stimmen, aber die Zahl ist ' + T('10^{' + k + '}') + '-mal zu ' + (s > 0 ? 'gross' : 'klein') + (a.art === 'dez' ? ': Der Dezimalpunkt steht ' + k + ' Stelle' + (k > 1 ? 'n' : '') + ' zu weit ' + (s > 0 ? 'rechts' : 'links') + '.' : ': Der Exponent ist um ' + k + ' zu ' + (s > 0 ? 'gross' : 'klein') + '.') };
   return { status: 'falsch', code: 'sonst', text: 'Noch nicht.' };
 }
 const L_WISS = ['../grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#wissenschaftlich', '1.4 Wissenschaftliche Notation'];

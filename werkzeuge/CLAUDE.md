@@ -47,8 +47,9 @@ meldet, wenn sie auseinanderlaufen.
 - `werkzeuge/einheitskreistrainer.html` (seit 11.10.2026, erweitert 07.12.2026): Grad ↔ Bogenmass, exakte Werte von sin/cos/tan
   (Palette, Diagnose: Vorzeichen, sin/cos bzw. 30°/60° vertauscht, Kehrwert, «nicht definiert»), vom Wert zum Winkel (Punkte am
   Kreis anklicken). Seit 07.12.2026 dazu «Gleichungen lösen» (`gleichung`: alle Lösungen in [0°; 360°[ bzw. [0; 2π[, auch
-  Taschenrechnerwerte und k·f(φ) + b = d, Eingabe als Liste mit «;» oder «keine», Toleranz halbe Rundungsstelle, Denkfehler
-  `cos180`, `sin360`, `umkehrSymTan`, `umkehrVz`, Winkelmass, `umformen`), «Symmetrien» (`symmetrie`: wahr/falsch nach der
+  Taschenrechnerwerte und k·f(φ) + b = d (auch k negativ, exakt oder ohne Lösung), Eingabe als Liste mit «;» oder «keine»,
+  Toleranz halbe Rundungsstelle in Grad, 0.001 im Bogenmass (wer φ₁ rundet und dann π − φ₁ rechnet, rundet zweimal), Denkfehler
+  `cos180`, `sin360`, `umkehrSymTan`, `umkehrVz`, Winkelmass, `umformen`, `umformenVz`), «Symmetrien» (`symmetrie`: wahr/falsch nach der
   Tabelle in g5-4 `#symmetrie`) und «Terme vereinfachen» (`terme`: Kandidaten mit Vorzeichen- und sin/cos-Ablenkern). Vorwahl
   `#teil=gleichung,symmetrie,terme&mass=rad`. Verlinkt aus g5.1, g5.4 (auch `#symmetrie`) und g5.5 (`#schemata`). Selbsttest
   `scripts/verify_einheitskreistrainer.js`: python3 löst jede Gleichung durch Abtasten und Halbieren, rechnet Symmetrieregeln an

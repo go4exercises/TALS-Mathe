@@ -312,6 +312,7 @@ function linTex(c, P) {   // c = [c0, c1]
   const c0 = c[0], c1 = c[1] || Q(0), kT = f => (qGleich(f, Q(1)) ? P : qGleich(f, Q(-1)) ? '-' + P : qTex(f) + P);
   if (qNull(c1)) return qTex(c0);
   if (qNull(c0)) return kT(c1);
+  if (c1.n < 0 && c0.n > 0) return qTex(c0) + ' - ' + kT(qNeg(c1));   // positives Glied zuerst: «2 − k» statt «−k + 2»
   return kT(c1) + (c0.n < 0 ? ' - ' + qTex(qNeg(c0)) : ' + ' + qTex(c0));
 }
 function glied(c, xs, P, erstes) {   // c Polynom vom Grad ≤ 1, xs = 'x^2' | 'x' | ''
@@ -329,8 +330,8 @@ function gleichungTex(g, P) {
   for (const [c, xs] of [[g.A, 'x^2'], [g.B, 'x'], [g.C, '']]) s += glied(c, xs, P, s === '');
   return (s || '0') + ' = 0';
 }
-function polyTex(p, P) {   // Polynom in k: linear wie auf g2.2b «36 − 4k», quadratisch absteigend «k² − 64»
-  const t = [], ord = p.length === 3 ? [2, 1, 0] : [0, 1]; for (const i of ord) if (p[i] && !qNull(p[i])) t.push([p[i], i]);
+function polyTex(p, P) {   // Polynom in k: linear wie auf g2.2b «36 − 4k» (positives Glied zuerst: «4k − 4»), quadratisch absteigend «k² − 64»
+  const t = [], ord = p.length === 3 ? [2, 1, 0] : p.length === 2 && p[0].n < 0 && p[1].n > 0 ? [1, 0] : [0, 1]; for (const i of ord) if (p[i] && !qNull(p[i])) t.push([p[i], i]);
   if (!t.length) return '0';
   return t.map(([a, i], j) => {
     const neg = a.n < 0, b = neg ? qNeg(a) : a, eins = qGleich(b, Q(1)) && i > 0;
@@ -414,8 +415,9 @@ function optD(a) {
   const plus = pAdd(pMul(g.B, g.B), pSkal(pMul(g.A, g.C), 4));
   o.push({ tex: 'D(' + P + ') = ' + polyTex(plus, P), code: 'diskriminante', grund: 'Das Vorzeichen von \\(4 \\cdot a \\cdot c\\) stimmt nicht: \\(D = b^2 - 4 \\cdot a \\cdot c\\), und das Produkt \\(a \\cdot c\\) bringt sein eigenes Vorzeichen mit.' });
   if (!hatK(g.B) && g.B[0].n < 0) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pSkal(pMul(g.B, g.B), -1), pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: '\\(b^2\\) ist nie negativ: \\((' + qTex(g.B[0]) + ')^2 = ' + qTex(qMul(g.B[0], g.B[0])) + '\\). Die Klammer gehört zum Quadrat.' });
-  if (!hatK(g.B) && !qGleich(g.B[0], qMul(g.B[0], g.B[0]))) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(g.B, pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: 'Hier steht \\(b\\) statt \\(b^2\\).' });
-  if (hatK(g.B)) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pSkal(g.B, 2), pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: '\\(b^2\\) heisst \\(b \\cdot b\\), nicht \\(2 \\cdot b\\): \\((' + linTex(g.B, P) + ')^2 = ' + polyTex(pMul(g.B, g.B), P) + '\\).' });
+  if (!hatK(g.B) && !qGleich(g.B[0], qMul(g.B[0], g.B[0]))) o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(g.B, pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: 'Hier steht \\(b = ' + qTex(g.B[0]) + '\\) statt \\(b^2 = ' + qTex(qMul(g.B[0], g.B[0])) + '\\).' });
+  if (hatK(g.B)) { const nurP = qNull(g.B[0]) && qGleich(g.B[1], Q(1)), basis = nurP ? P : '(' + linTex(g.B, P) + ')';
+    o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pSkal(g.B, 2), pSkal(pMul(g.A, g.C), -4)), P), code: 'diskriminante', grund: '\\(b^2\\) heisst \\(b \\cdot b\\), nicht \\(2 \\cdot b\\): \\(' + basis + '^2 = ' + (nurP ? P + ' \\cdot ' + P : polyTex(pMul(g.B, g.B), P)) + '\\), nicht \\(' + polyTex(pSkal(g.B, 2), P) + '\\).' }); }
   o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pMul(g.B, g.B), pSkal(g.C, -4)), P), code: 'diskriminante', grund: 'Der Faktor \\(a\\) fehlt: \\(D = b^2 - 4 \\cdot a \\cdot c\\) mit \\(a = ' + linTex(g.A, P) + '\\).' });
   o.push({ tex: 'D(' + P + ') = ' + polyTex(pAdd(pMul(g.B, g.B), pSkal(pMul(g.A, g.C), -2)), P), code: 'diskriminante', grund: 'Der Faktor heisst \\(4\\), nicht \\(2\\): \\(D = b^2 - 4 \\cdot a \\cdot c\\).' });
   o.push({ tex: 'D(' + P + ') = ' + polyTex(pSkal(pMul(g.A, g.C), -4), P), code: 'diskriminante', grund: 'Das Glied \\(b^2\\) fehlt.' });
@@ -426,9 +428,10 @@ function optD(a) {
 // Schritt «gleichsetzen»: Parabel minus Gerade, auf null gebracht
 function optGleich(a) {
   const P = a.P, { p, q } = a.par, mk = (B, C) => ({ A: lin(1), B, C });
+  const sx = gleichungTex({ A: lin(0), B: a.ger.s, C: lin(0) }, P).replace(' = 0', '');   // Glied der Geraden mit x, z. B. «-3 \cdot x»
   const r = [{ g: a.g, ok: true },
-    { g: mk(pAdd(lin(p), a.ger.s), a.g.C), code: 'gleichsetzen', grund: 'Beim Hinüberbringen von \\(' + faktor(a.ger.s, P) + ' \\cdot x\\) ändert das Vorzeichen: \\(' + p + 'x - ' + faktor(a.ger.s, P) + 'x\\).' },
-    { g: mk(a.g.B, pAdd(lin(q), a.ger.d)), code: 'gleichsetzen', grund: 'Beim Hinüberbringen von \\(' + linTex(a.ger.d, P) + '\\) ändert das Vorzeichen.' },
+    { g: mk(pAdd(lin(p), a.ger.s), a.g.C), code: 'gleichsetzen', grund: 'Beim Hinüberbringen von \\(' + sx + '\\) ändert das Vorzeichen: Parabel minus Gerade gibt \\(' + (p === 1 ? '' : p === -1 ? '-' : p) + 'x - ' + faktor(a.ger.s, P) + 'x\\).' },
+    { g: mk(a.g.B, pAdd(lin(q), a.ger.d)), code: 'gleichsetzen', grund: 'Beim Hinüberbringen von \\(' + linTex(a.ger.d, P) + '\\) ändert das Vorzeichen: Parabel minus Gerade gibt \\(' + q + ' - ' + faktor(a.ger.d, P) + '\\).' },
     { g: mk(pAdd(lin(p), a.ger.s), pAdd(lin(q), a.ger.d)), code: 'gleichsetzen', grund: 'Beide Glieder der Geraden wurden addiert statt subtrahiert: Parabel minus Gerade gleich null.' }];
   const seen = new Set(), aus = [];
   for (const x of r) { x.tex = gleichungTex(x.g, P); if (!seen.has(x.tex)) { seen.add(x.tex); aus.push(x); } }
@@ -439,9 +442,20 @@ function optNull(a) {
   if (!hatK(a.g.A)) return null;
   const k0 = nullstellen(a.g.A)[0], b = pWert(a.g.B, k0), c = pWert(a.g.C, k0), P = a.P;
   const lx = qNeg(qDiv(c, b));
-  return [{ tex: 'linear, genau eine Lösung: \\(x = ' + qTex(lx) + '\\)', ok: true, weg: 'Für \\(' + P + ' = ' + qTex(k0) + '\\) fällt \\(x^2\\) weg: \\(' + gleichungTex({ A: lin(0), B: [b], C: [c] }, P) + '\\), also \\(x = ' + qTex(lx) + '\\).' },
+  return [{ tex: 'linear, genau eine Lösung: \\(x = ' + qTex(lx) + '\\)', ok: true, x: lx, weg: 'Für \\(' + P + ' = ' + qTex(k0) + '\\) fällt \\(x^2\\) weg: \\(' + gleichungTex({ A: lin(0), B: [b], C: [c] }, P) + '\\), also \\(x = ' + qTex(lx) + '\\).' },
+    { tex: 'linear, genau eine Lösung: \\(x = ' + qTex(qNeg(lx)) + '\\)', code: 'sonderfall', grund: 'Beim Auflösen ist ein Vorzeichen verloren gegangen: Aus \\(' + gleichungTex({ A: lin(0), B: [b], C: [c] }, P) + '\\) folgt \\(x = ' + qTex(lx) + '\\).' },
     { tex: 'linear, keine Lösung', code: 'sonderfall', grund: 'Die lineare Gleichung \\(' + gleichungTex({ A: lin(0), B: [b], C: [c] }, P) + '\\) hat eine Lösung, weil der Koeffizient von \\(x\\) nicht null ist.' },
     { tex: 'kein Sonderfall, die Diskriminante gilt auch hier', code: 'sonderfall', grund: 'Für \\(' + P + ' = ' + qTex(k0) + '\\) ist die Gleichung nicht quadratisch. Die Diskriminante gehört zur quadratischen Gleichung und verlangt \\(a \\neq 0\\).' }];
+}
+// Bedingung in Worten; steht der Parameter vor x², kommt der lineare Fall dazu bzw. fällt weg
+function bedText(a) {
+  const t = (a.parabel ? BED_ACHSE : BED)[a.ziel];
+  if (!hatK(a.g.A)) return t;
+  const k0 = nullstellen(a.g.A)[0], i = a.Z.findIndex(c => c.art === 'P' && qGleich(c.k, k0)), d = pWert(a.D, k0);
+  const nurD = a.ziel === 2 ? d.n > 0 : a.ziel === 1 ? d.n === 0 : d.n < 0, s = '\\(' + a.P + ' = ' + qTex(k0) + '\\)';
+  if (a.an[i] && !nurD) return t + ', dazu der Sonderfall ' + s + ' (linear, eine Lösung)';
+  if (!a.an[i] && nurD) return t + ', ohne den Sonderfall ' + s + ' (linear, eine Lösung)';
+  return t;
 }
 // Schritt «Bedingung»: Lösungsmenge wählen; Denkfehler als andere Mengen auf denselben Zellen
 function optBed(a) {
@@ -486,7 +500,7 @@ function liesWerte(t) {
 function pruefeGrenze(a, eingabe) {
   const w = liesWerte(eingabe), G = a.grenzen, P = a.P;
   if (w === null) return { art: 'leer' };
-  if (w === 'nie') return G.length ? { art: 'falsch', text: '\\(D(' + P + ') = 0\\) hat hier eine Lösung.' } : { art: 'ok' };
+  if (w === 'nie') return G.length ? { art: 'falsch', text: '\\(D(' + P + ') = ' + polyTex(a.D, P) + ' = 0\\) hat hier ' + (G.length === 2 ? 'zwei Lösungen.' : 'eine Lösung.') } : { art: 'ok' };
   if (!G.length) return { art: 'falsch', text: '\\(D(' + P + ') = ' + polyTex(a.D, P) + '\\) wird nie null. Dafür gibt es die Taste «\\(D\\) wird nie null».' };
   const enth = (L, x) => L.some(y => qGleich(x, y));
   if (w.length === G.length && w.every(x => enth(G, x)) && G.every(x => enth(w, x))) return { art: 'ok' };
@@ -498,10 +512,20 @@ function pruefeGrenze(a, eingabe) {
 }
 // Rechenweg des Grenzfalls (für «Dein Weg» und «Nächster Schritt»)
 function grenzWeg(a) {
-  const P = a.P, D = a.D, G = a.grenzen;
-  if (!G.length) return [polyTex(D, P) + (D.length === 1 ? '' : ' = 0') , '\\text{' + (D.length === 3 ? 'hat keine Lösung: } D(' + P + ') \\text{ ist für jedes } ' + P + ' \\text{ positiv' : 'ist nie null') + '}'];
-  if (D.length === 2) return [polyTex(D, P) + ' = 0', P + ' = ' + qTex(G[0])];
-  return [polyTex(D, P) + ' = 0', G.length === 1 ? P + ' = ' + qTex(G[0]) : P + '_1 = ' + qTex(G[0]) + ', \\quad ' + P + '_2 = ' + qTex(G[1])];
+  const P = a.P, D = a.D, G = a.grenzen, kf = (f, x) => (qGleich(f, Q(1)) ? '' : qGleich(f, Q(-1)) ? '-' : qTex(f)) + x;
+  const lf = r => (qNull(r) ? P : '(' + P + (r.n > 0 ? ' - ' + qTex(r) : ' + ' + qTex(qNeg(r))) + ')');   // Linearfaktor (k − r)
+  if (!G.length) {
+    if (D.length === 3 && qNull(D[1]) && D[2].n > 0 && D[0].n > 0) return [polyTex(D, P) + ' = 0', '\\text{Wegen } ' + P + '^2 \\ge 0 \\text{ ist } ' + polyTex(D, P) + ' \\ge ' + qTex(D[0]) + ' \\gt 0', '\\text{also ist } D(' + P + ') \\text{ nie null (immer positiv)}'];
+    return [polyTex(D, P) + ' = 0', '\\text{hat keine Lösung: } D(' + P + ') \\text{ ist nie null}'];
+  }
+  const z = [polyTex(D, P) + ' = 0'];
+  if (D.length === 2) { if (!qGleich(D[1], Q(1)) && !qNull(D[0])) z.push(kf(D[1], P) + ' = ' + qTex(qNeg(D[0]))); z.push(P + ' = ' + qTex(G[0])); return z; }
+  const vor = qGleich(D[2], Q(1)) ? '' : qGleich(D[2], Q(-1)) ? '-' : qTex(D[2]) + ' \\cdot ';
+  if (G.length === 1) z.push(vor + lf(G[0]) + '^2 = 0');
+  else if (qNull(D[1])) z.push(P + '^2 = ' + qTex(qNeg(qDiv(D[0], D[2]))));
+  else z.push(vor + lf(G[0]) + ' \\cdot ' + lf(G[1]) + ' = 0');
+  z.push(G.length === 1 ? P + ' = ' + qTex(G[0]) : P + '_1 = ' + qTex(G[0]) + ', \\quad ' + P + '_2 = ' + qTex(G[1]));
+  return z;
 }
 const L_PAR = ['../grundlagen/g2-2b-quadratische-gleichungen.html#parameter', '2.2b Parameterdiskussion'];
 const L_DIS = ['../grundlagen/g2-2b-quadratische-gleichungen.html#diskriminante', '2.2b Diskriminante'];
@@ -566,7 +590,7 @@ for (const [k, t] of Object.entries(THEMEN)) {
 }
 const TITEL = { gleich: 'Gleichsetzen und auf null bringen', null: 'Sonderfall', D: 'Diskriminante', grenze: 'Grenzfall \\(D = 0\\)', bed: 'Bedingung' };
 const FRAGE = {
-  gleich: a => 'Gleichsetzen: Welche quadratische Gleichung entsteht?',
+  gleich: a => 'Gleichsetzen und auf null bringen (Parabel minus Gerade): Welche Gleichung entsteht?',
   null: a => 'Der Parameter steht vor \\(x^2\\). Was gilt für \\(' + a.P + ' = ' + qTex(nullstellen(a.g.A)[0]) + '\\)?',
   D: a => 'Wie lautet die Diskriminante \\(D(' + a.P + ') = b^2 - 4 \\cdot a \\cdot c\\)?',
   grenze: a => 'Für welche Werte von \\(' + a.P + '\\) ist \\(D(' + a.P + ') = ' + polyTex(a.D, a.P) + ' = 0\\)?',
@@ -631,7 +655,7 @@ function schrittFertig(vorher) {
   if (sch === 'D') inhalt = zeile('D(' + P + ') = ' + faktor(g.B, P) + '^2 - 4 \\cdot ' + faktor(g.A, P) + ' \\cdot ' + faktor(g.C, P) + ' = ' + polyTex(A.D, P));
   if (sch === 'grenze') inhalt = grenzWeg(A).map(z => z.startsWith('\\text') ? zeile(z) : zeile(z)).join('');
   if (sch === 'bed') {
-    kopf += ': ' + (A.parabel ? BED_ACHSE : BED)[A.ziel];
+    kopf += ': ' + bedText(A);
     const bild = skizze(A);
     inhalt = (bild ? '<div class="tr-bild">' + bild + '</div>' : '') + zeile(A.loes.ungl) + text('Als Menge: \\(' + A.loes.int + '\\)') + (bild ? text(skizzenText(A)) : '');
   }
@@ -662,7 +686,7 @@ function waehle(i) {
   const b = $('pa-optionen').querySelector('[data-i="' + i + '"]');
   if (!b || b.disabled) return;
   const sch = A.schritte[k], o = optionen(sch)[i];
-  if (o.ok) return schrittFertig('<p>✓ ' + (sch === 'bed' ? (A.parabel ? BED_ACHSE : BED)[A.ziel] : sch === 'null' ? o.tex : '\\(' + o.tex + '\\)') + '</p>');
+  if (o.ok) return schrittFertig('<p>✓ ' + (sch === 'bed' ? bedText(A) : sch === 'null' ? o.tex : '\\(' + o.tex + '\\)') + '</p>');
   b.disabled = true; b.classList.add('tr-falsch'); fehler(o.code); fehlSchritt++;
   let html = '<p>✗ ' + o.grund + '</p>';
   if (fehlSchritt >= 3) return schrittFertig(html + '<p>Richtig ist: ' + (sch === 'null' ? optionen(sch)[0].tex : '\\(' + optionen(sch)[0].tex + '\\)') + '</p>');

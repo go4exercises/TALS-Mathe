@@ -217,7 +217,7 @@ MathJax = {
     <li><strong>Grad und Bogenmass:</strong> Bogenmass als Vielfaches von \(\pi\), eingegeben als <code>5pi/6</code>, <code>-pi/4</code> oder <code>2pi</code>; Grad als <code>150</code> oder <code>150°</code>.</li>
     <li><strong>Exakte Werte:</strong> Wähle den Wert aus der Palette. Liegt der Fehler nur im Vorzeichen, bei vertauschten Werten von 30° und 60° oder beim Kehrwert des Tangens, sagt dir das Werkzeug genau das.</li>
     <li><strong>Vom Wert zum Winkel:</strong> Klicke auf dem Einheitskreis alle Winkel an, welche die Gleichung erfüllen, und prüfe dann. Mit der Tastatur: Tab springt zum nächsten Punkt, Leertaste wählt, Enter prüft.</li>
-    <li><strong>Gleichungen lösen:</strong> Gib alle Lösungen im verlangten Bereich ein, getrennt durch <code>;</code>, zum Beispiel <code>23.6; 156.4</code>, im Bogenmass <code>0.412; 2.730</code> oder exakt <code>pi/6; 5pi/6</code>. Gibt es keine Lösung, schreibe <code>keine</code>. Taschenrechnerwerte auf eine Nachkommastelle (Grad) bzw. drei (Bogenmass) runden.</li>
+    <li><strong>Gleichungen lösen:</strong> Gib alle Lösungen im verlangten Bereich ein, getrennt durch <code>;</code>, zum Beispiel <code>23.6; 156.4</code>, im Bogenmass <code>0.412; 2.730</code> oder exakt <code>pi/6; 5pi/6</code>. Gibt es keine Lösung, schreibe <code>keine</code>. Taschenrechnerwerte auf eine Nachkommastelle (Grad) bzw. drei (Bogenmass) runden; heisst es «exakt», dann ganze Grad bzw. Vielfache von \(\pi\). Jede Lösung nur einmal: \(0°\) und \(360°\) sind derselbe Punkt.</li>
     <li><strong>Symmetrien:</strong> Entscheide, ob eine Aussage wie \(\sin(200°) = -\sin(20°)\) wahr oder falsch ist.</li>
     <li><strong>Terme vereinfachen:</strong> Wähle den Term, der gleich ist, zum Beispiel für \(\cos(270° - x) + \sin(180° + x)\).</li>
     <li><strong>Nächster Schritt</strong> (oben rechts, Taste N): zeigt die Lösung Schritt für Schritt unter der Aufgabe, jeden Schritt mit seiner Bezeichnung. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehler.</li>
@@ -467,15 +467,16 @@ const FEHLER = {
   umkehrVertauscht: ['sin und cos vertauscht', 'Das sind die Lösungen der anderen Funktion. \\(\\cos\\varphi\\) ist die x-Koordinate, \\(\\sin\\varphi\\) die y-Koordinate von \\(P\\).', S54D],
   umkehrSymTan: ['Falsche Symmetrie beim Tangens', 'Beim Tangens liegt die zweite Lösung gegenüber, um \\(180°\\) weiter: \\(\\tan(\\varphi + 180°) = \\tan\\varphi\\). Gespiegelt an einer Achse wechselt der Tangens das Vorzeichen.', S54S],
   umkehrVz: ['Vorzeichen beim Rückweg', 'Die Referenzwinkel stimmen, aber nicht die Quadranten: Das Vorzeichen des Werts entscheidet, in welchen Quadranten die Lösungen liegen.', S54Q],
-  cos180: ['Zweite Lösung beim Cosinus', 'Beim Cosinus liegt die zweite Lösung bei \\(360° - \\varphi_1\\) (Spiegelung an der x-Achse), nicht bei \\(180° - \\varphi_1\\).', S55S],
-  sin360: ['Zweite Lösung beim Sinus', 'Beim Sinus liegt die zweite Lösung bei \\(180° - \\varphi_1\\) (Spiegelung an der y-Achse), nicht bei \\(360° - \\varphi_1\\).', S55S],
+  cos180: ['Zweite Lösung beim Cosinus', 'Beim Cosinus liegt die zweite Lösung bei \\(360° - \\varphi_1\\) (Spiegelung an der x-Achse), nicht bei \\(180° - \\varphi_1\\). Im Bogenmass: \\(2\\pi - \\varphi_1\\).', S55S],
+  sin360: ['Zweite Lösung beim Sinus', 'Beim Sinus liegt die zweite Lösung bei \\(180° - \\varphi_1\\) (Spiegelung an der y-Achse), nicht bei \\(360° - \\varphi_1\\). Im Bogenmass: \\(\\pi - \\varphi_1\\).', S55S],
   nichtKeine: ['Lösungen übersehen', 'Die Gleichung hat Lösungen: Sinus und Cosinus brauchen einen Wert zwischen \\(-1\\) und \\(1\\), beim Tangens gibt es immer Lösungen.', S55G],
   keineLoesung: ['Keine Lösung übersehen', 'Sinus und Cosinus liegen immer zwischen \\(-1\\) und \\(1\\). Liegt der Wert ausserhalb, gibt es keine Lösung: \\(\\mathbb{L} = \\{\\,\\}\\). Eingabe: <code>keine</code>.', S55G],
   gradStattRadGl: ['Grad statt Bogenmass', 'Gefragt sind die Lösungen im Bogenmass, in \\([0;\\,2\\pi[\\). Den Taschenrechner auf RAD stellen oder umrechnen: Winkel mal \\(\\frac{\\pi}{180°}\\).', S51],
   radStattGradGl: ['Taschenrechner im Bogenmass', 'Das sind Werte im Bogenmass. Gefragt sind Grad: den Taschenrechner auf DEG stellen.', S51],
   umformen: ['Beim Auflösen nach der Winkelfunktion', 'Zuerst die Zahl auf die andere Seite bringen, dabei wechselt ihr Vorzeichen; dann durch den Faktor teilen.', S55G],
+  umformenVz: ['Vorzeichen beim Teilen', 'Der Betrag stimmt, das Vorzeichen nicht: Beim Teilen durch die negative Zahl vor der Winkelfunktion wechselt das Vorzeichen, z.B. \\(-2\\sin\\varphi = 1\\) ergibt \\(\\sin\\varphi = -\\frac{1}{2}\\).', S55G],
   umformenK: ['Beim Auflösen nach der Winkelfunktion', 'Nach dem Verschieben der Zahl noch durch den Faktor vor der Winkelfunktion teilen.', S55G],
-  wfFalsch: ['Symmetrie falsch beurteilt', 'Zerlege den Winkel in \\(180° \\pm \\alpha\\), \\(360° - \\alpha\\) oder \\(90° - \\alpha\\) und überlege, welche Koordinate bei der Spiegelung das Vorzeichen wechselt.', S54S],
+  wfFalsch: ['Symmetrie falsch beurteilt', 'Zerlege den Winkel in \\(180° \\pm \\alpha\\), \\(360° \\pm \\alpha\\), \\(-\\alpha\\) oder \\(90° - \\alpha\\) und überlege, welche Koordinate bei der Spiegelung das Vorzeichen wechselt.', S54S],
   termVz: ['Vorzeichen in einem Summanden', 'In einem Summanden stimmt das Vorzeichen nicht: Welche Koordinate wechselt bei dieser Spiegelung das Vorzeichen?', S54S],
   termVz2: ['Vorzeichen in beiden Summanden', 'Beide Vorzeichen stimmen nicht: Welche Koordinate wechselt bei der Spiegelung das Vorzeichen?', S54S],
   termTausch: ['sin und cos vertauscht', 'Nur bei \\(90° \\pm x\\) und \\(270° \\pm x\\) tauschen Sinus und Cosinus die Rollen; bei \\(180° \\pm x\\), \\(360° - x\\) und \\(-x\\) bleibt die Funktion.', S54S],
@@ -533,13 +534,14 @@ function umkehrAufgabe(mass) {
 // Gerechnet wird in Grad. Taschenrechnerwerte werden auf 0.1° (Bogenmass: 0.001) gerundet angezeigt; geprüft wird mit
 // halber Rundungsstelle als Toleranz. Exakte Werte (Vielfache von 15°) werden ganzzahlig bzw. als Vielfaches von π geschrieben.
 const DEG = x => x * 180 / Math.PI, RADx = g => g * Math.PI / 180;
-const r1 = x => Math.round(x * 10) / 10, r3 = x => Math.round(x * 1000) / 1000;
 const dez = (x, n) => { const t = (Math.round(x * 10 ** n) / 10 ** n).toFixed(n).replace(/\.?0+$/, ''); return t === '-0' ? '0' : t; };
+// gerundete Taschenrechnerwerte mit allen verlangten Stellen («2.180», nicht «2.18»)
+const dezF = (x, n) => { const t = (Math.round(x * 10 ** n) / 10 ** n).toFixed(n); return /^-0\.?0*$/.test(t) ? t.slice(1) : t; };
 const exaktG = g => Math.abs(g - Math.round(g)) < 1e-9 && Math.round(g) % 15 === 0;
 // Winkel in Grad schreiben: exakt ganzzahlig, sonst auf 0.1° gerundet; Bogenmass: exakt als Vielfaches von π, sonst 3 Stellen
 function wTex(g, m) {
-  if (m === 'rad') return exaktG(g) ? radTex(Math.round(g)) : dez(RADx(g), 3);
-  return (exaktG(g) ? String(Math.round(g)) : dez(g, 1)) + '°';
+  if (m === 'rad') return exaktG(g) ? radTex(Math.round(g)) : dezF(RADx(g), 3);
+  return (exaktG(g) ? String(Math.round(g)) : dezF(g, 1)) + '°';
 }
 // Zahl c der rechten Seite in TeX: exakte Werte als Bruch/Wurzel, sonst Dezimalzahl
 const cTex = c => c.k ? wertTex(c.k) : dez(c.z, 2);
@@ -568,10 +570,19 @@ function gleichungAufgabe(mass) {
     let hz; do hz = rnd(f === 'tan' ? -350 : -95, f === 'tan' ? 350 : 95); while (hz % 5 === 0 || Math.abs(hz) < 8);
     c = { z: hz / 100 };
   }
-  if (typ === 'linear') {                   // k · f(φ) + b = d, alles in Hundertsteln exakt
-    const k = pick([2, 3, 4, 5]), b = pick([-3, -2, -1, 1, 2, 3]);
-    let hz; do hz = f === 'tan' ? rnd(-300, 300) : rnd(-95, 95); while (hz % 5 === 0 || Math.abs(hz) < 8);
-    c = { z: hz / 100 };
+  if (typ === 'linear') {                   // k · f(φ) + b = d, alles in Hundertsteln exakt; k auch negativ
+    let k = pick([2, 3, 4, 5, -2, -3]), hz;
+    const b = pick([-3, -2, -1, 1, 2, 3]), v = Math.random();
+    if (v < 0.35) {                         // exakter Wert wie 2cos φ + 1 = 0: c = ±1/2 (k gerade) oder ±1, tan ±1
+      if (f !== 'tan' && Math.random() < 0.7) k = pick([2, 4, -2]);
+      const ks = f === 'tan' ? ['1', '-1'] : k % 2 === 0 ? ['1/2', '-1/2', '1/2', '-1/2', '1', '-1'] : ['1', '-1'];
+      const key = pick(ks); c = { z: wertZahl(key), k: key }; hz = Math.round(c.z * 100);
+    } else if (v < 0.5 && f !== 'tan') {    // Wert ausserhalb von [−1; 1]: keine Lösung
+      k = pick([2, 4, -2]); hz = pick([150, -150, 200, -200]); c = { z: hz / 100 };
+    } else {
+      do hz = f === 'tan' ? rnd(-300, 300) : rnd(-95, 95); while (hz % 5 === 0 || Math.abs(hz) < 8);
+      c = { z: hz / 100 };
+    }
     const d100 = k * hz + 100 * b;          // d in Hundertsteln
     form = { k, b, d: d100 / 100 };
   }
@@ -588,7 +599,10 @@ function gleichungAufgabe(mass) {
 function gleichungSchritte(a) {
   const { f, mass: m } = a, s = [], W = g => wTex(g, m), cT = a.ck ? wertTex(a.ck) : dez(a.c, 2);
   const arc = '\\arc' + f;
-  if (a.form) s.push({ titel: 'Nach \\(\\' + f + '\\varphi\\) auflösen', zeilen: ['\\(' + a.form.k + '\\' + f + '\\varphi = ' + dez(a.form.d, 2) + (a.form.b < 0 ? ' + ' + (-a.form.b) : ' - ' + a.form.b) + ' = ' + dez(a.form.d - a.form.b, 2) + '\\), also \\(\\' + f + '\\varphi = ' + dez(a.form.d - a.form.b, 2) + ' : ' + a.form.k + ' = ' + dez(a.c, 2) + '\\).'] });
+  if (a.form) {
+    const { k, b, d } = a.form, kT = k < 0 ? '(' + k + ')' : String(k);
+    s.push({ titel: 'Nach \\(\\' + f + '\\varphi\\) auflösen: \\(' + (b < 0 ? '+\\,' + (-b) : '-\\,' + b) + '\\), dann \\(:\\,' + kT + '\\)', zeilen: ['\\(' + k + '\\' + f + '\\varphi = ' + dez(d, 2) + (b < 0 ? ' + ' + (-b) : ' - ' + b) + ' = ' + dez(d - b, 2) + '\\), also \\(\\' + f + '\\varphi = ' + dez(d - b, 2) + ' : ' + kT + ' = ' + cT + '\\).'] });
+  }
   if (f !== 'tan' && Math.abs(a.c) > 1 + 1e-9) {
     s.push({ titel: 'Lösbarkeit prüfen: Wertebereich von \\(\\' + f + '\\)', zeilen: ['\\(' + (f === 'sin' ? '\\sin' : '\\cos') + '\\varphi\\) liegt immer zwischen \\(-1\\) und \\(1\\), aber \\(' + cT + (a.c > 0 ? ' \\gt 1' : ' \\lt -1') + '\\).', 'Keine Lösung: \\(\\mathbb{L} = \\{\\,\\}\\).'] });
     return s;
@@ -597,8 +611,8 @@ function gleichungSchritte(a) {
   if (L.length === 1) {
     s.push({ titel: 'Berührpunkt: nur ein Punkt auf dem Kreis', zeilen: ['\\(' + gl0(f, cT) + '\\) gilt nur an einer Stelle des Kreises: \\(\\varphi = ' + W(L[0]) + '\\).'] });
   } else {
-    const tT = a.ck ? W(Math.round(t)) : (m === 'rad' ? dez(r3(RADx(t)), 3) : dez(r1(t), 1) + '°');
-    s.push({ titel: 'Erste Lösung mit \\(' + arc + '\\)' + (a.ck ? ' (exakter Wert)' : ' (Taschenrechner, Modus ' + (m === 'rad' ? 'RAD' : 'DEG') + ')'), zeilen: ['\\(' + arc + '(' + cT + ') ' + (a.ck ? '= ' : '\\approx ') + tT + '\\).'] });
+    const tT = a.ck ? W(Math.round(t)) : (m === 'rad' ? dezF(RADx(t), 3) : dezF(t, 1) + '°');
+    s.push({ titel: 'Erste Lösung mit \\(' + arc + '\\)' + (a.ck ? ' (exakter Wert)' : ' (Taschenrechner, Modus ' + (m === 'rad' ? 'RAD' : 'DEG') + ')'), zeilen: ['\\(' + (t < -1e-9 ? '' : '\\varphi_1 = ') + arc + '(' + cT + ') ' + (a.ck ? '= ' : '\\approx ') + tT + '\\).'] });
     const H = m === 'rad' ? '\\pi' : '180°', V = m === 'rad' ? '2\\pi' : '360°';
     if (f === 'sin') {
       if (t < -1e-9) {
@@ -629,7 +643,7 @@ function liesListe(s, m) {
       if (l.grad !== undefined) { aus.push({ g: l.grad, istGrad: true }); continue; }
       if (l.fehler || l.leer || l.durchPi !== undefined || l.ohnePi) return { fehler: 'Diese Eingabe verstehe ich nicht: <code>' + t + '</code>. Beispiele: <code>0.524; 2.618</code> oder <code>pi/6; 5pi/6</code>.' };
       if (l.dezimal !== undefined) aus.push({ g: DEG(l.dezimal), roh: l.dezimal, exakt: l.dezimal === 0 });   // «0» ist exakt
-      else aus.push({ g: l.z / l.n * 180, exakt: true });
+      else aus.push({ g: l.z / l.n * 180, exakt: true, z: l.z, n: l.n });
     } else {
       const l = liesGrad(t);
       if (l.fehler) return { fehler: 'Diese Eingabe verstehe ich nicht: <code>' + t + '</code>. Beispiele: <code>30; 150</code> oder <code>23.6°; 156.4°</code>.' };
@@ -638,8 +652,9 @@ function liesListe(s, m) {
   }
   return { liste: aus };
 }
-// Toleranz in Grad: halbe Rundungsstelle (0.05° bzw. 0.0005 rad), exakte Lösungen exakt (0.01° Spielraum für Dezimaleingaben)
-const tolG = (a) => (a.mass === 'rad' ? DEG(0.00051) : 0.051);
+// Toleranz in Grad: Grad halbe Rundungsstelle (0.05°): 180° − 23.6° hat wieder eine Nachkommastelle. Bogenmass eine ganze
+// Stelle (0.001): π − 0.412 = 2.7296 wird nochmals gerundet, zweimal gerundet weicht bis 0.001 vom genauen Wert ab.
+const tolG = (a) => (a.mass === 'rad' ? DEG(0.00101) : 0.051);
 function passt(a, ist, soll) {
   const d = Math.abs(((ist - soll) % 360 + 540) % 360 - 180);
   return d <= tolG(a);
@@ -659,10 +674,12 @@ function gleichungFallen(a) {
     if (f === 'cos') aus.push(['cos180', [n(t), n(180 - t)]]);
     if (f === 'sin') aus.push(['sin360', [n(t), n(360 - t)]]);
     if (f === 'tan') aus.push(['umkehrSymTan', [n(t), n(180 - t)]], ['umkehrSymTan', [n(t), n(360 - t)]]);
-    aus.push(['umkehrVz', grundLoesungen(f, -c)]);
+    // beim Auflösen zuerst: Bei 2cos φ + 1 = 0 ist «cos φ = 1/2» eher ein Umformfehler als ein Fehler beim Quadranten
     if (a.form) { aus.push(['umformen', grundLoesungen(f, (a.form.d + a.form.b) / a.form.k)]); aus.push(['umformenK', grundLoesungen(f, a.form.d - a.form.b)]); }
+    aus.push([a.form && a.form.k < 0 ? 'umformenVz' : 'umkehrVz', grundLoesungen(f, -c)]);
   }
-  return aus.filter(([, l]) => l.length && !deckt(a, l, L));
+  // gleiche Mengen nur einmal, die erste zählt
+  return aus.filter(([, l], i) => l.length && !deckt(a, l, L) && !aus.slice(0, i).some(([, l0]) => deckt(a, l, l0)));
 }
 function pruefeListe(a, e) {
   const l = liesListe(e, a.mass), L = a.loesung;
@@ -680,6 +697,8 @@ function pruefeListe(a, e) {
   // falsches Winkelmass: Gradzahlen im Bogenmass-Teil bzw. Bogenmass-Zahlen (Taschenrechner auf RAD) im Grad-Teil
   if (a.mass === 'rad' && l.liste.every(x => x.roh !== undefined) && deckt({ mass: 'grad' }, l.liste.map(x => x.roh), L)) return { status: 'falsch', code: 'gradStattRadGl' };
   if (a.mass === 'grad' && deckt({ mass: 'rad' }, l.liste.map(x => DEG(x.roh)), L)) return { status: 'falsch', code: 'radStattGradGl' };
+  if (g.length > L.length && g.every(x => L.some(s => passt(a, x, s))) && L.every(s => g.some(x => passt(a, x, s))))
+    return { status: 'fast', text: 'Die Winkel stimmen, aber einige bezeichnen denselben Punkt auf dem Kreis (sie unterscheiden sich um ' + (a.mass === 'rad' ? '\\(2\\pi\\)' : '\\(360°\\)') + '). Gib im Bereich \\(' + IV(a.mass) + '\\) jede Lösung nur einmal an.' };
   if (g.length === 1 && L.some(s => passt(a, g[0], s))) return { status: 'falsch', code: a.f === 'tan' ? 'umkehrEineTan' : 'umkehrEine' };
   for (const [code, menge] of gleichungFallen(a)) if (deckt(a, g, menge)) return { status: 'falsch', code };
   return { status: 'falsch', code: 'sonstGl' };
@@ -697,11 +716,17 @@ const SPIEGEL = {
   '360+': { k: 360, r: 1, wo: 'gar nicht: eine volle Drehung', sin: [1, 'sin'], cos: [1, 'cos'], tan: [1, 'tan'] },
 };
 const tWert = (f, g) => (f === 'sin' ? Math.sin(RADx(g)) : f === 'cos' ? Math.cos(RADx(g)) : Math.tan(RADx(g)));
-const argTex = (k, r, al) => (k === 0 ? (r < 0 ? '-' + al : al) : k + '° ' + (r < 0 ? '-' : '+') + ' ' + al);
-function symmetrieAufgabe() {
+// Winkel in Grad oder (bei mass 'rad') als Vielfaches von π; Klammern um Brüche mit \left( \right)
+const kTex = (g, m) => (m === 'rad' ? radTex(g) : g + '°');
+const klTex = (inner, m) => (m === 'rad' ? '\\left(' + inner + '\\right)' : '(' + inner + ')');
+const argTex = (k, r, al, m) => (k === 0 ? (r < 0 ? '-' + al : al) : kTex(k, m) + ' ' + (r < 0 ? '-' : '+') + ' ' + al);
+function symmetrieAufgabe(mass) {
+  const m = wahlMass(mass);
   const tk = pick(['180-', '180-', '180+', '180+', '360-', '0-', '90-', '360+']), T = SPIEGEL[tk];
   let f = pick(['sin', 'cos', 'tan']); if (!T[f]) f = pick(['sin', 'cos']);
-  const al = pick([10, 15, 20, 25, 35, 40, 50, 55, 65, 70, 75, 80]), be = T.k + T.r * al;
+  // Bogenmass: Vielfache von π/12 (nicht 45°: dort wäre «sin und cos vertauscht» wahr)
+  const al = pick(m === 'rad' ? [15, 30, 60, 75] : [10, 15, 20, 25, 35, 40, 50, 55, 65, 70, 75, 80]), be = T.k + T.r * al;
+  const W = g => kTex(g, m);
   const [s0, g0] = T[f];
   // Wahr: die Regel; falsch: Vorzeichen gekippt oder Funktion vertauscht (nur wenn das wirklich falsch ist)
   let s = s0, g = g0, art = 'regel';
@@ -709,14 +734,15 @@ function symmetrieAufgabe() {
   if (v < 0.3) { s = -s0; art = 'vz'; }
   else if (v < 0.48 && f !== 'tan') { g = g0 === 'sin' ? 'cos' : 'sin'; art = 'tausch'; }
   const wahr = Math.abs(tWert(f, be) - s * tWert(g, al)) < 1e-9;
-  const aussage = '\\' + f + '(' + be + '°) = ' + (s < 0 ? '-' : '') + '\\' + g + '(' + al + '°)';
-  const a = { thema: 'symmetrie', art: 'wf', f, be, al, s, g, tk, wahr, typ: art, regel: [s0, g0], ausdruck: aussage,
+  const aussage = '\\' + f + klTex(W(be), m) + ' = ' + (s < 0 ? '-' : '') + '\\' + g + klTex(W(al), m);
+  const a = { thema: 'symmetrie', art: 'wf', f, be, al, s, g, tk, wahr, typ: art, regel: [s0, g0], ausdruck: aussage, mass: m,
     auftrag: 'Ist die Aussage wahr oder falsch? Begründe mit der Spiegelung am Einheitskreis.' };
-  const regel = '\\' + f + '(' + argTex(T.k, T.r, '\\alpha') + ') = ' + (s0 < 0 ? '-' : '') + '\\' + g0 + '\\alpha';
+  const regel = '\\' + f + '(' + argTex(T.k, T.r, '\\alpha', m) + ') = ' + (s0 < 0 ? '-' : '') + '\\' + g0 + '\\alpha';
   a.schritte = [
-    { titel: 'Winkel zerlegen', zeilen: ['\\(' + be + '° = ' + argTex(T.k, T.r, al + '°') + '\\), also \\(\\alpha = ' + al + '°\\).'] },
-    { titel: 'Spiegelung erkennen', zeilen: [tk === '360+' ? 'Der Punkt liegt nach einer vollen Drehung wieder am selben Ort.' : 'Der Punkt zu \\(' + be + '°\\) ist der Punkt zu \\(' + al + '°\\), gespiegelt ' + T.wo + '.'] },
-    { titel: 'Regel aus 5.4 anwenden', zeilen: ['\\(' + regel + '\\), also \\(\\' + f + '(' + be + '°) = ' + (s0 < 0 ? '-' : '') + '\\' + g0 + '(' + al + '°)\\).'] },
+    { titel: 'Winkel zerlegen', zeilen: [tk === '0-' ? 'Der Winkel hat die Form \\(-\\alpha\\) mit \\(\\alpha = ' + W(al) + '\\).'
+      : '\\(' + W(be) + ' = ' + argTex(T.k, T.r, W(al), m) + '\\), also \\(\\alpha = ' + W(al) + '\\).'] },
+    { titel: 'Spiegelung erkennen', zeilen: [tk === '360+' ? 'Der Punkt liegt nach einer vollen Drehung wieder am selben Ort.' : 'Der Punkt zu \\(' + W(be) + '\\) ist der Punkt zu \\(' + W(al) + '\\), gespiegelt ' + T.wo + '.'] },
+    { titel: 'Regel aus 5.4 anwenden', zeilen: ['\\(' + regel + '\\), also \\(\\' + f + klTex(W(be), m) + ' = ' + (s0 < 0 ? '-' : '') + '\\' + g0 + klTex(W(al), m) + '\\).'] },
     { titel: 'Mit der Aussage vergleichen', zeilen: [wahr ? 'Die Aussage ist <strong>wahr</strong>.' : 'Die Aussage ist <strong>falsch</strong>' + (art === 'vz' ? ': Das Vorzeichen stimmt nicht.' : art === 'tausch' ? ': Bei dieser Spiegelung bleibt die Funktion, sie wird nicht vertauscht.' : '.')] },
   ];
   if (tk === '90-') a.schritte[3].zeilen = [wahr ? 'Die Aussage ist <strong>wahr</strong>.' : 'Die Aussage ist <strong>falsch</strong>' + (art === 'vz' ? ': Bei der Spiegelung an \\(y = x\\) ändert kein Vorzeichen.' : ': Bei der Spiegelung an \\(y = x\\) tauschen Sinus und Cosinus die Rollen.')];
@@ -732,11 +758,11 @@ const UMF = {
   '180+x': { k: 180, r: 1, sin: [-1, 'sin'], cos: [-1, 'cos'], warum: 'Spiegelung am Ursprung' },
   '360-x': { k: 360, r: -1, sin: [-1, 'sin'], cos: [1, 'cos'], warum: 'Spiegelung an der x-Achse' },
   '90-x': { k: 90, r: -1, sin: [1, 'cos'], cos: [1, 'sin'], warum: 'Spiegelung an \\(y = x\\): Sinus und Cosinus tauschen' },
-  '90+x': { k: 90, r: 1, sin: [1, 'cos'], cos: [-1, 'sin'], warum: '\\(90° + x = 180° - (90° - x)\\): erst \\(y = x\\), dann y-Achse' },
-  '270-x': { k: 270, r: -1, sin: [-1, 'cos'], cos: [-1, 'sin'], warum: '\\(270° - x = 180° + (90° - x)\\): erst \\(y = x\\), dann Ursprung' },
-  '270+x': { k: 270, r: 1, sin: [-1, 'cos'], cos: [1, 'sin'], warum: '\\(270° + x = 360° - (90° - x)\\): erst \\(y = x\\), dann x-Achse' },
+  '90+x': { k: 90, r: 1, sin: [1, 'cos'], cos: [-1, 'sin'], warum: m => '\\(' + kTex(90, m) + ' + x = ' + kTex(180, m) + ' - (' + kTex(90, m) + ' - x)\\): erst \\(y = x\\), dann y-Achse' },
+  '270-x': { k: 270, r: -1, sin: [-1, 'cos'], cos: [-1, 'sin'], warum: m => '\\(' + kTex(270, m) + ' - x = ' + kTex(180, m) + ' + (' + kTex(90, m) + ' - x)\\): erst \\(y = x\\), dann Ursprung' },
+  '270+x': { k: 270, r: 1, sin: [-1, 'cos'], cos: [1, 'sin'], warum: m => '\\(' + kTex(270, m) + ' + x = ' + kTex(360, m) + ' - (' + kTex(90, m) + ' - x)\\): erst \\(y = x\\), dann x-Achse' },
 };
-const fTex = (k, r) => (k === 0 ? (r < 0 ? '-x' : 'x') : k + '° ' + (r < 0 ? '-' : '+') + ' x');
+const fTex = (k, r, m) => (k === 0 ? (r < 0 ? '-x' : 'x') : kTex(k, m) + ' ' + (r < 0 ? '-' : '+') + ' x');
 // Ergebnis {sin: a, cos: b} als TeX
 function summeTex(glieder) {               // [[Koeffizient, Rest], …] → «-2\sin x + \cos x»
   let s = '';
@@ -748,7 +774,8 @@ function summeTex(glieder) {               // [[Koeffizient, Rest], …] → «-
 }
 const sTex = e => summeTex([[e.sin, '\\sin x'], [e.cos, '\\cos x']]);
 const eKey = e => (e.sin || 0) + '|' + (e.cos || 0);
-function termeAufgabe() {
+function termeAufgabe(mass) {
+  const m = wahlMass(mass);
   for (;;) {
     const sum = [0, 1].map(() => ({ c: pick([1, 1, 1, 2, -1]), f: pick(['sin', 'cos']), t: pick(Object.keys(UMF)) }));
     if (sum[0].t === sum[1].t && sum[0].f === sum[1].f) continue;
@@ -768,12 +795,12 @@ function termeAufgabe() {
     if (abl.size < 3) continue;
     const kand = [{ e: erg, code: null }].concat([...abl.values()].slice(0, 4));
     for (let i = kand.length - 1; i > 0; i--) { const j = rnd(0, i); [kand[i], kand[j]] = [kand[j], kand[i]]; }
-    const ausdruck = summeTex(sum.map(s => [s.c, '\\' + s.f + '(' + fTex(UMF[s.t].k, UMF[s.t].r) + ')']));
+    const ausdruck = summeTex(sum.map(s => [s.c, '\\' + s.f + klTex(fTex(UMF[s.t].k, UMF[s.t].r, m), m)]));
     const a = { thema: 'terme', art: 'wahl', summanden: sum, ergebnis: erg, kandidaten: kand.map(k => ({ tex: sTex(k.e), e: k.e, code: k.code })),
-      auftrag: 'Vereinfache mit den Symmetrien am Einheitskreis. Welcher Term ist gleich?', ausdruck };
+      auftrag: 'Vereinfache mit den Symmetrien am Einheitskreis. Welcher Term ist gleich?', ausdruck, mass: m };
     a.schritte = sum.map((s, i) => {
       const U = UMF[s.t], [v, g] = U[s.f];
-      return { titel: (i ? 'Zweiter' : 'Erster') + ' Summand: ' + U.warum, zeilen: ['\\(\\' + s.f + '(' + fTex(U.k, U.r) + ') = ' + (v < 0 ? '-' : '') + '\\' + g + ' x\\).'] };
+      return { titel: (i ? 'Zweiter' : 'Erster') + ' Summand: ' + (typeof U.warum === 'function' ? U.warum(m) : U.warum), zeilen: ['\\(\\' + s.f + klTex(fTex(U.k, U.r, m), m) + ' = ' + (v < 0 ? '-' : '') + '\\' + g + ' x\\).'] };
     });
     const teil = sum.map(s => { const [v, g] = UMF[s.t][s.f], w = v * s.c; return { w, g }; });
     const roh = summeTex(teil.map(t => [t.w, '\\' + t.g + ' x']));
@@ -851,11 +878,12 @@ function liesGrad(s) {
   if (!/^[+-]?\d*\.?\d+$/.test(s)) return { fehler: 'Gib eine Zahl ein, z.B. <code>150</code> oder <code>150°</code>.' };
   return { g: +s };
 }
+const piTex = (z, n) => { const zz = Math.abs(z) === 1 ? '\\pi' : Math.abs(z) + '\\pi'; return z === 0 ? '0' : (z < 0 ? '-' : '') + (n === 1 ? zz : '\\frac{' + zz + '}{' + n + '}'); };
 function vorschau(a, s) {
   if (a.art === 'rad') { const l = liesRad(s); if (l.leer || l.fehler || l.dezimal !== undefined) return ''; if (l.ohnePi) return '\\(\\frac{' + l.z + '}{' + l.n + '}\\)';
-    const zz = Math.abs(l.z) === 1 ? '\\pi' : Math.abs(l.z) + '\\pi'; return '\\(' + (l.z === 0 ? '0' : (l.z < 0 ? '-' : '') + (l.n === 1 ? zz : '\\frac{' + zz + '}{' + l.n + '}')) + '\\)'; }
+    return '\\(' + piTex(l.z, l.n) + '\\)'; }
   if (a.art === 'grad') { const l = liesGrad(s); return l.g === undefined ? '' : '\\(' + l.g + '°\\)'; }
-  if (a.art === 'liste') { const l = liesListe(s, a.mass); return l.keine ? '\\(\\mathbb{L} = \\{\\,\\}\\)' : l.liste ? '\\(\\{' + l.liste.map(x => a.mass === 'rad' ? (x.exakt ? radTex(Math.round(x.g)) : x.roh) : x.g + '°').join(';\\, ') + '\\}\\)' : ''; }
+  if (a.art === 'liste') { const l = liesListe(s, a.mass); return l.keine ? '\\(\\mathbb{L} = \\{\\,\\}\\)' : l.liste ? '\\(\\{' + l.liste.map(x => a.mass === 'rad' ? (x.z !== undefined ? piTex(x.z, x.n) : x.roh) : x.g + '°').join(';\\, ') + '\\}\\)' : ''; }
   return '';
 }
 // → { status: 'ok' | 'fast' | 'falsch' | 'format', code?, text?, fehlt?, zuviel? }

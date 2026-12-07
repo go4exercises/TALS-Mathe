@@ -203,7 +203,7 @@ MathJax = {
     <tbody>
       <tr><td style="text-align:left;font-family:var(--sans)">Mittelwert</td><td style="text-align:left;font-family:var(--sans)">\(\bar{x} = \dfrac{x_1 + x_2 + \dots + x_n}{n}\)</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">Median</td><td style="text-align:left;font-family:var(--sans)">mittlerer Wert der sortierten Liste; bei geradem \(n\) der Mittelwert der beiden mittleren Werte.</td></tr>
-      <tr><td style="text-align:left;font-family:var(--sans)">Quartile</td><td style="text-align:left;font-family:var(--sans)">\(Q_1\) ist der Median der unteren Hälfte, \(Q_3\) der Median der oberen Hälfte; bei ungeradem \(n\) gehört der Median zu keiner Hälfte. \(Q_0 = x_{\min}\), \(Q_2 = \tilde{x}\), \(Q_4 = x_{\max}\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Quartile</td><td style="text-align:left;font-family:var(--sans)">\(Q_1\) ist der Median der unteren Hälfte, \(Q_3\) der Median der oberen Hälfte; bei ungeradem \(n\) gehört der Median zu keiner Hälfte. \(Q_0 = x_{\min}\), \(Q_2 = \tilde{x}\), \(Q_4 = x_{\max}\). Etwa ein Viertel der Werte ist kleiner oder gleich \(Q_1\), etwa drei Viertel kleiner oder gleich \(Q_3\): Jeder der vier Teile des Boxplots enthält etwa ein Viertel der Werte.</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">Streumasse</td><td style="text-align:left;font-family:var(--sans)">Spannweite \(R = Q_4 - Q_0\), Quartilsdifferenz \(\text{QD} = Q_3 - Q_1\) (die Breite der Box).</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">Relative Häufigkeit</td><td style="text-align:left;font-family:var(--sans)">\(\dfrac{h}{n}\), in Prozent mal 100.</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">Ausreisser</td><td style="text-align:left;font-family:var(--sans)">mehr als \(1.5 \cdot \text{QD}\) über \(Q_3\) oder unter \(Q_1\). Bei Ausreissern beschreibt der Median die Mitte besser als der Mittelwert.</td></tr>
@@ -383,7 +383,8 @@ function aufgBoxplot() {
     const p = st.pruef; if (!p || p[0] === 'wert') return true;
     if (p[0] === 'bis') { const x = anteil(v => v <= p[1]); return st.wahr ? Math.abs(x - p[2]) <= 12 : Math.abs(x - p[2]) >= 13; }
     if (p[0] === 'zwischen') { const x = anteil(v => v >= p[1] && v <= p[2]); return st.wahr ? Math.abs(x - 50) <= 12 : x <= 38; }
-    return anteil(v => v >= p[1] && v <= p[2]) - anteil(v => v >= p[3] && v <= p[4]) <= 10;
+    // «mehr Werte» muss in den Daten falsch sein, mit und ohne die Grenzwerte gezählt
+    return anteil(v => v >= p[1] && v <= p[2]) <= anteil(v => v >= p[3] && v <= p[4]) && anteil(v => v > p[1] && v < p[2]) <= anteil(v => v > p[3] && v < p[4]);
   };
   const typen = misch(kandidaten.map((f, i) => i));
   const gesehen = new Set();
@@ -414,18 +415,18 @@ function aufgHaeufigkeit() {
   const zaehl = f => a.filter(f).length;
   const h = art === 'gleich' ? zaehl(x => x === v) : art === 'mindestens' ? zaehl(x => x >= v) : zaehl(x => x <= v);
   if (h === 0 || h === n) return null;
-  const p = h / n * 100, frage = art === 'gleich' ? 'den Wert ' + v : art === 'mindestens' ? 'einen Wert von mindestens ' + v : 'einen Wert von höchstens ' + v;
+  const p = h / n * 100, frage = art === 'gleich' ? 'gleich ' + v : art === 'mindestens' ? 'mindestens ' + v : 'höchstens ' + v;
   const bed = art === 'gleich' ? 'x = ' + v : art === 'mindestens' ? 'x \\ge ' + v : 'x \\le ' + v;
   const fH = art === 'gleich' ? [[zaehl(x => x !== v), 'Du hast die anderen Werte gezählt.']]
     : art === 'mindestens' ? [[zaehl(x => x > v), '«Mindestens ' + v + '» schliesst ' + v + ' mit ein: \\(x \\ge ' + v + '\\).'], [zaehl(x => x < v), 'Das sind die Werte unter ' + v + '.']]
     : [[zaehl(x => x < v), '«Höchstens ' + v + '» schliesst ' + v + ' mit ein: \\(x \\le ' + v + '\\).'], [zaehl(x => x > v), 'Das sind die Werte über ' + v + '.']];
   return { thema: 'haeufigkeit', art: 'haeufigkeit-' + art, daten: a, kontext: kat, vergleich: art, v,
-    auftrag: kat.name + ' (\\(n = ' + n + '\\)): ' + liste(a) + '. Wie viele Prozent der Werte haben ' + frage + '?',
+    auftrag: kat.name + ' (\\(n = ' + n + '\\)): ' + liste(a) + '. Wie viel Prozent der Werte sind ' + frage + '?',
     schritte: [
       Z({ id: 'h', name: 'h', kopf: 'Absolute Häufigkeit', wert: h, falle: fH, weg: ['h = \\text{Anzahl Werte mit } ' + bed + ' = ' + h] }),
       Z({ id: 'p', name: '\\dfrac{h}{n}', einheit: '%', kopf: 'Relative Häufigkeit in Prozent', wert: rund(p, 1), tol: 0.051,
         falle: [[h / n, 'Das ist der Anteil als Dezimalzahl. In Prozent: mal 100.'], [h, 'Das ist die absolute Häufigkeit. Teile durch \\(n = ' + n + '\\) und rechne in Prozent um.'], [rund(100 - p, 1), 'Das ist der Anteil der übrigen Werte.']],
-        weg: ['\\dfrac{h}{n} = \\dfrac{' + h + '}{' + n + '} ' + (Number.isInteger(rund(p, 6)) ? '= ' : '\\approx ') + zahl(rund(h / n, 4), 4) + ' ' + (Number.isInteger(rund(p, 6)) ? '= ' : '\\approx ') + zahl(rund(p, 1), 1) + '\\,\\%'] })] };
+        weg: ['\\dfrac{h}{n} = \\dfrac{' + h + '}{' + n + '} ' + (Number.isInteger(rund(p * 100, 6)) ? '= ' : '\\approx ') + zahl(rund(h / n, 4), 4) + ' ' + (Number.isInteger(rund(p * 10, 6)) ? '= ' : '\\approx ') + zahl(rund(p, 1), 1) + '\\,\\%'] })] };
 }
 
 // Ausreisser und Lagemass: eine Seite mit (oder ohne) einen weit entfernten Wert
@@ -442,7 +443,7 @@ function aufgAusreisser() {
     const ist = oben ? rand > og : rand < ug, anderer = oben ? K.q0 < ug : K.q4 > og;
     if (ist !== mit || anderer || K.qd < 2 || Math.abs(rand - grenze) < 1) continue;
     if (!mit && Math.abs(K.m - K.q2) > 0.08 * K.r) continue;
-    if (mit && Math.abs(K.m - K.q2) < 0.5) continue;
+    if (mit && (oben ? K.m - K.q2 : K.q2 - K.m) < 0.5) continue;   // der Ausreisser zieht den Mittelwert sichtbar zu seiner Seite
     const data = misch(a), z = zahl;
     const lageOk = mit ? 'median' : 'beide';
     return { thema: 'ausreisser', art: mit ? 'ausreisser-ja' : 'ausreisser-nein', daten: data, kontext: k, bild: true, mitAusreisser: mit, oben,
@@ -456,10 +457,10 @@ function aufgAusreisser() {
         WA({ id: 'aus', kopf: 'Ausreisser?', frage: 'Ist ' + T(z(rand)) + ' ein Ausreisser?', optionen: [['ja', 'ja'], ['nein', 'nein']], ok: mit ? 'ja' : 'nein',
           grund: z(rand) + (mit ? (oben ? ' liegt über der Grenze ' : ' liegt unter der Grenze ') : (oben ? ' liegt nicht über der Grenze ' : ' liegt nicht unter der Grenze ')) + z(grenze) + (mit ? ': ein Ausreisser.' : ': kein Ausreisser.'),
           weg: [T(z(rand) + (mit ? (oben ? ' \\gt ' : ' \\lt ') : (oben ? ' \\le ' : ' \\ge ')) + z(grenze)) + ': ' + (mit ? 'ein Ausreisser.' : 'kein Ausreisser.')] }),
-        WA({ id: 'lage', kopf: 'Lagemass', frage: 'Es ist ' + T('\\bar{x} = ' + z(rund(K.m, 2)) + (Number.isInteger(rund(K.m * 100, 6)) ? '' : '\\ldots')) + ' und ' + T('\\tilde{x} = ' + z(K.q2)) + '. Welches Lagemass beschreibt die Mitte dieser Daten gut?',
+        WA({ id: 'lage', kopf: 'Lagemass', frage: 'Es ist ' + T('\\bar{x} ' + (Number.isInteger(rund(K.m * 100, 6)) ? '= ' : '\\approx ') + z(rund(K.m, 2))) + ' und ' + T('\\tilde{x} = ' + z(K.q2)) + '. Welches Lagemass beschreibt die Mitte dieser Daten besser?',
           optionen: [['median', 'der Median'], ['mittel', 'der Mittelwert'], ['beide', 'beide etwa gleich gut']], ok: lageOk,
-          grund: mit ? 'Der Ausreisser zieht den Mittelwert mit, der Median bleibt robust: Er beschreibt die Mitte besser.' : 'Ohne Ausreisser und mit fast gleichem Mittelwert und Median sind beide geeignet.',
-          weg: [mit ? 'Ausreisser vorhanden: Median verwenden.' : 'Kein Ausreisser, \\(\\bar{x} \\approx \\tilde{x}\\): beide geeignet.'] })] };
+          grund: mit ? 'Der Ausreisser ' + z(rand) + ' zieht den Mittelwert ' + (oben ? 'nach oben' : 'nach unten') + ', vom Median weg. Der Median hängt nur von der Reihenfolge ab und bleibt robust: Er beschreibt die Mitte besser.' : 'Ohne Ausreisser und mit fast gleichem Mittelwert und Median sind beide geeignet.',
+          weg: [mit ? 'Ausreisser vorhanden, der Mittelwert liegt ' + (oben ? 'über' : 'unter') + ' dem Median: Median verwenden.' : 'Kein Ausreisser, \\(\\bar{x} \\approx \\tilde{x}\\): beide geeignet.'] })] };
   }
   return null;
 }
@@ -493,6 +494,8 @@ function pruefe(s, eingabe) {
 }
 // Eigene Daten: Zahlen getrennt durch Komma, Strichpunkt oder Leerzeichen; Dezimalpunkt (ein Komma trennt immer)
 function liesDaten(t) {
+  // «9,5» neben Werten, die mit Leerzeichen oder Strichpunkt getrennt sind, ist wohl ein Dezimalkomma: nachfragen statt still zwei Werte lesen
+  if (/\d,\d/.test(t) && /[\s;]/.test(String(t).trim())) return { fehler: 'Ist «' + /\d+,\d+/.exec(t)[0] + '» eine Dezimalzahl? Bitte mit Dezimalpunkt schreiben, wie in 9.5.' };
   const zahlen = String(t).trim().split(/[\s,;]+/).filter(x => x !== '').map(Number);
   if (zahlen.some(x => !isFinite(x))) return { fehler: 'Nur Zahlen eingeben, getrennt durch Komma oder Leerzeichen; Dezimalpunkt wie in 4.5.' };
   if (zahlen.length < 4) return { fehler: 'Bitte mindestens 4 Werte eingeben.' };
@@ -520,7 +523,7 @@ function schritte(lo, hi) {
   return t;
 }
 function boxplotSvg(K, mitAusreissern) {
-  const W = 400, H = 112, L = 24, R = 24, ticks = schritte(K.q0, K.q4), x0 = ticks[0], x1 = ticks[ticks.length - 1];
+  const W = 400, H = 112, L = 24, R = 24, ticks = K.q4 > K.q0 ? schritte(K.q0, K.q4) : schritte(K.q0 - 1, K.q0 + 1), x0 = ticks[0], x1 = ticks[ticks.length - 1];
   const X = v => L + (v - x0) / (x1 - x0 || 1) * (W - L - R), F = v => v.toFixed(1), y = 44, h = 34;
   let lw = K.q0, hw = K.q4, aus = [];
   if (mitAusreissern) {
@@ -537,6 +540,17 @@ function boxplotSvg(K, mitAusreissern) {
   o += '<rect x="' + F(X(K.q1)) + '" y="' + (y - h / 2) + '" width="' + F(X(K.q3) - X(K.q1)) + '" height="' + h + '" fill="' + BF.box2 + '" stroke="' + BF.box + '" stroke-width="2"/>';
   o += '<line x1="' + F(X(K.q2)) + '" y1="' + (y - h / 2) + '" x2="' + F(X(K.q2)) + '" y2="' + (y + h / 2) + '" stroke="' + BF.tinte + '" stroke-width="3"/>';
   for (const v of aus) o += '<circle cx="' + F(X(v)) + '" cy="' + y + '" r="4" fill="none" stroke="' + BF.rot + '" stroke-width="2"/>';
+  // Werte der fünf Marken (Whiskerenden, Box, Median) über dem Bild: Die Aussagen nennen genaue Werte, die Skala allein reicht dafür nicht.
+  // Zwei Zeilen; liegen zwei Marken zu nah, rückt die zweite in die andere Zeile.
+  const zeile = [-1e9, -1e9];
+  let vorher = null;
+  for (const v of [lw, K.q1, K.q2, K.q3, hw]) {
+    if (v === vorher) continue;   // gleicher Wert wie die Marke davor: steht schon da
+    vorher = v;
+    const xv = X(v), r = xv - zeile[0] >= 34 ? 0 : xv - zeile[1] >= 34 ? 1 : (xv - zeile[0] >= xv - zeile[1] ? 0 : 1);
+    zeile[r] = xv;
+    o += '<text x="' + F(xv) + '" y="' + (r ? 10 : 23) + '" font-size="11" text-anchor="middle" fill="' + BF.tinte + '">' + zahl(v) + '</text>';
+  }
   return o + '</svg>';
 }
 

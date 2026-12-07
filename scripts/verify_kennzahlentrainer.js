@@ -80,7 +80,10 @@ for (let n = 0; n < 300; n++) {
   const k = K.kennzahlen(r.zahlen);
   eigene.push({ daten: werte, k: [k.q0, k.q1, k.q2, k.q3, k.q4, k.m] });
 }
-if (!K.liesDaten('1, 2, x, 4').fehler || !K.liesDaten('1 2 3').fehler) melde('Eigene Daten: Fehleingabe nicht erkannt', '');
+if (!K.liesDaten('1, 2, x, 4').fehler || !K.liesDaten('1 2 3').fehler || !K.liesDaten('').fehler) melde('Eigene Daten: Fehleingabe nicht erkannt', '');
+// Dezimalkomma neben anderen Trennern wird nachgefragt, nicht still als zwei Werte gelesen
+for (const e of ['12 7 9,5 14', '12; 7; 9,5; 14', '12, 7, 9,5, 14']) if (!K.liesDaten(e).fehler) melde('Eigene Daten: Dezimalkomma nicht erkannt', e);
+if (K.liesDaten('1,2,3,4').fehler || K.liesDaten('5 5 5 5').fehler) melde('Eigene Daten: gültige Eingabe abgelehnt', '');
 
 const py = String.raw`
 import json, math, statistics as st, sys
@@ -117,6 +120,7 @@ for f in d['faelle']:
         if S['aus']['ok'] != ('ja' if ist else 'nein'): F.append(['Antwort Ausreisser falsch', art])
         if S['lage']['ok'] != ('median' if ist else 'beide'): F.append(['Antwort Lagemass falsch', art])
         if not ist and abs(st.mean(a) - q2) > 0.08 * (q4 - q0) + 1e-9: F.append(['ohne Ausreisser, aber schief', art])
+        if ist and (st.mean(a) - q2 if f['oben'] else q2 - st.mean(a)) < 0.5: F.append(['Ausreisser zieht den Mittelwert nicht zu seiner Seite', art])
     elif f['thema'] == 'boxplot':
         for s in f['schritte']:
             p, wahr = s['pruef'], s['ok'] == 'wahr'
@@ -130,8 +134,11 @@ for f in d['faelle']:
                 if wahr and abs(anteil - 50) > 15: F.append(['wahre Aussage passt nicht zu den Daten', 'zwischen: %.1f %%' % anteil])
                 if not wahr and anteil > 42: F.append(['falsche Aussage stimmt in den Daten', 'zwischen: %.1f %%' % anteil])
             elif p[0] == 'vergleich':
+                # «Im längeren Teil liegen mehr Werte» muss in den Daten falsch sein, mit und ohne Grenzwerte gezählt
                 c1 = sum(1 for x in a if p[1] <= x <= p[2]); c2 = sum(1 for x in a if p[3] <= x <= p[4])
-                if wahr or c1 - c2 > 0.15 * n: F.append(['Vergleich der Boxteile passt nicht zu den Daten', '%d gegen %d bei n = %d' % (c1, c2, n)])
+                i1 = sum(1 for x in a if p[1] < x < p[2]); i2 = sum(1 for x in a if p[3] < x < p[4])
+                if wahr or c1 > c2 or i1 > i2: F.append(['Vergleich der Boxteile passt nicht zu den Daten', '%d gegen %d (ohne Grenzen %d gegen %d) bei n = %d' % (c1, c2, i1, i2, n)])
+                if not (p[2] - p[1] > p[4] - p[3]): F.append(['Vergleich: genannter Teil ist nicht der längere', str(p)])
             elif p[0] == 'wert':
                 soll = {'R': q4 - q0, 'QD': qd, 'med': q2}[p[1]]
                 if nah(p[2], soll) != wahr: F.append(['Aussage zum Wert falsch beurteilt', '%s %s (soll %s)' % (p[1], p[2], soll)])
