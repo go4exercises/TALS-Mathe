@@ -439,7 +439,7 @@ k0 = '''
             <tr><td>lineares Gleichungssystem</td><td>\(a_1 \cdot x + b_1 \cdot y = c_1\)<br>\(a_2 \cdot x + b_2 \cdot y = c_2\)</td><td>sys-solv 2×2 — oder von Hand (Einsetzen, Addition)</td></tr>
             <tr><td>quadratisches Gleichungssystem</td><td>eine Gleichung nach einer Unbekannten auflösen, einsetzen: quadratische Gleichung</td><td>poly-solv, dann die zweite Unbekannte</td></tr>
           </table></div>
-          <p>«Grundform» heisst hier die geordnete Form, die der Rechner verlangt. Die Themenseite 2.2b nennt \(a \cdot x^2 + b \cdot x + c = 0\) die allgemeine Form, das Leitprogramm <a href="lineare-quadratische-gleichungen.html">Lineare und quadratische Gleichungen</a> \(a \cdot x = c\) die Zwischenform. Jede Art geht auch ganz von Hand.</p>
+          <p>«Grundform» heisst hier die geordnete Form, die der Rechner verlangt. Auch die Themenseite 2.2b nennt \(a \cdot x^2 + b \cdot x + c = 0\) die Grundform (dort auch «allgemeine Form»), das Leitprogramm <a href="lineare-quadratische-gleichungen.html">Lineare und quadratische Gleichungen</a> \(a \cdot x = c\) die Zwischenform. Jede Art geht auch ganz von Hand.</p>
         </div>
         <div class="warn">
           <div class="titel">Rechner richtig lesen</div>
@@ -550,7 +550,7 @@ oben = '''<div id="nav-root"></div>
      Bewusst anders als die Themenseite:
        – Schritt ③ Lösen ist geteilt in «Grundform» und «Lösen» mit dem TI-30X Pro (poly-solv, sys-solv), wie im Auftrag; die Themenseite
          löst von Hand. Das Verfahren von Hand bleibt in den a-Aufgaben und im Gesamttest (RLP 2.3, auch ohne Hilfsmittel).
-       – «Grundform» für die geordnete Form, die der Rechner verlangt; die Themenseite 2.2b sagt «allgemeine Form» (einmal vermerkt).
+       – «Grundform» für die geordnete Form, die der Rechner verlangt; seit 07.12.2026 sagt auch die Themenseite 2.2b «Grundform».
        – Zinseszins im Kern (siehe oben).
 
      Widersprüche und Lücken in der Themenseite (gemeldet, nicht übernommen):

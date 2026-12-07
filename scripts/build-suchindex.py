@@ -354,6 +354,8 @@ ZUSATZSEITEN = [
     ('werkzeuge/kongruenztrainer.html', 'WZ', 'Kongruenztrainer', 'thema'),
     ('werkzeuge/parabeltrainer.html', 'WZ', 'Geraden- und Parabeltrainer', 'thema'),
     ('werkzeuge/schraegbild-werkstatt.html', 'WZ', 'Schrägbild-Werkstatt', 'thema'),
+    ('kurzserien/grundlagenfach.html', 'WZ', 'Kurzserien Grundlagenfach', 'thema'),
+    ('kurzserien/schwerpunktfach.html', 'WZ', 'Kurzserien Schwerpunktfach', 'thema'),
     ('simulationen/boxplot.html', 'SIM', 'Boxplot', 'thema'),
     ('simulationen/standardabweichung.html', 'SIM', 'Standardabweichung', 'thema'),
     # Präsentationen (HOWTO-praesentationen.md)

@@ -232,7 +232,7 @@ SEITEN = {
    ort='Werkzeuge · Geraden- und Parabeltrainer',
    typ='article', lrt=['Werkzeug', 'Übung'],
    titel='Geraden- und Parabeltrainer — vom Graphen zur Gleichung und zurück',
-   beschreibung='Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder allgemeiner Form und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.',
+   beschreibung='Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder Grundform und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.',
    themen=['Mathematik', 'Lineare Funktionen', 'Quadratische Funktionen', 'Parabel', 'Scheitelform', 'Steigung', 'Übung']),
  'werkzeuge/schraegbild-werkstatt.html': dict(
    ort='Werkzeuge · Schrägbild-Werkstatt',
@@ -669,6 +669,29 @@ SEITEN = {
    themen=['Ebene', 'Parametergleichung', 'Durchstosspunkt', 'Punktprobe', 'Lagebeziehung'],
    tg='4.3 Vektorgeometrie (Ergänzung TALS)'),
 }
+
+# Kurzserien (kurzserien/, werkzeuge/CLAUDE.md): zwei Übersichten und je 20 gleich gebaute Serien.
+# Eine einzige Zuweisung an SEITEN, damit scripts/abgleich.py sie als Projektdaten (DATEN) weglässt.
+SEITEN = {**SEITEN, **{
+    f'kurzserien/{datei}.html': dict(
+        ort=f'Werkzeuge · Kurzserien {fach}',
+        typ='article', lrt=['Werkzeug', 'Übung'],
+        titel=f'Kurzserien {fach} — gemischte Serien mit Zeitlimit',
+        beschreibung=f'Zwanzig gemischte Serien mit Zeitlimit im {fach}, ohne und mit Hilfsmitteln: '
+                     'Aufgaben aus allen Themenbereichen mit Auswertung und Lösungsweg.',
+        themen=['Mathematik', 'Gemischte Aufgaben', 'Zeitlimit', 'Übung', fach])
+    for fach, datei in (('Grundlagenfach', 'grundlagenfach'), ('Schwerpunktfach', 'schwerpunktfach'))}, **{
+    f'kurzserien/kurzserie-{k}-{hm}-{n:02d}.html': dict(
+        ort=f'Werkzeuge · Kurzserie {fach} {n} {hm_text} Hilfsmittel',
+        typ='article', lrt=['Werkzeug', 'Übung'],
+        titel=f'Kurzserie {fach} {n} {hm_text} Hilfsmittel — gemischte Serie mit Zeitlimit',
+        beschreibung=f'Serie {n} {hm_text} Hilfsmittel im {fach}: gemischte Aufgaben in 30 Minuten, '
+                     'danach Punkte, Lösungsweg, typische Fehler und Links zum gezielten Üben.',
+        themen=['Mathematik', 'Gemischte Aufgaben', 'Zeitlimit', 'Übung', fach])
+    for k, fach in (('glf', 'Grundlagenfach'), ('spf', 'Schwerpunktfach'))
+    for hm, hm_text in (('oh', 'ohne'), ('mh', 'mit'))
+    for n in range(1, 11)}}
+
 
 MARKE_AUF = '<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->'
 MARKE_ZU = '<!-- SEO:ENDE -->'

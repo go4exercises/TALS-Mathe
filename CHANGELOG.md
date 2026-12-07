@@ -92,6 +92,27 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 7. Dezember 2026 · Kurzserien, Begriff «Grundform»
+
+### Hinzugefügt
+
+- **`kurzserien/`**: 40 gemischte Serien mit Zeitlimit (30 Minuten), je zehn ohne und mit Hilfsmitteln für Grundlagen-
+  und Schwerpunktfach, mit Auswertung, Lösungsweg, typischen Fehlern und Links auf Themenseite, Trainer und
+  Paralleltaufgabe; Übersichten `kurzserien/grundlagenfach.html` und `schwerpunktfach.html`, Abschnitt «Gemischte
+  Serien» in `werkzeuge.html`. Extern gebaut, eigenes Aussehen; angepasst: kein Wort «Prüfung», keine Herkunftssätze,
+  Verweise relativ, MathJax und Schriften lokal, Liter gross, Definitionsmenge/Wertemenge, Fusszeile der Site,
+  neue Trainer verlinkt, am Handy breite Formeln scrollbar. Korrigiert: eine Falle (GF 10 oH, Aufgabe 4), eine zu enge
+  Toleranz (GF 2 mH, Aufgabe 3), Toleranz 0.005 bei Brüchen auf zwei Dezimalen (SF). Selbsttest
+  `scripts/verify_kurzserien.js` im Pre-Flight.
+
+### Geändert
+
+- **Begriff «Grundform»** für \(a \cdot x^2 + b \cdot x + c\) (bzw. \(= 0\)) überall: g3.3 und g2.2b (die Definition
+  nennt auch «allgemeine Form»), Parabel- und Steckbrieftrainer, LP Modellieren (Vermerk), Druckseiten und Anki-Decks
+  zu 2.2b/3.3, fünf Clips zu 3.3 (Bild- und Sprechertext, sechs Szenen neu vertont). Regel in STYLEGUIDE 2.5.
+
+---
+
 ## [2.0] — 7. Dezember 2026 · Vier neue Trainer, Einheitskreistrainer erweitert
 
 ### Hinzugefügt

@@ -132,7 +132,7 @@ meldet, wenn sie auseinanderlaufen.
   HTML-Gerüst, `../schriften.css` statt Google Fonts (Titelschrift Source Sans 3 statt Bricolage Grotesque),
   `../vendor/mathjax/tex-svg.js` statt CDN, SEO- und FUSS-Marken samt `.site-footer`-Regel im `<style>`, KERN-Marken.
   Zwei Modi (Zeichnen: Gleichung → Graph, Ablesen: Graph → Gleichung), vier Formen (Gerade `mx + q`, Scheitelform,
-  Produktform, allgemeine Form), Zufallsaufgaben oder eigene Parameter, Punkte setzen oder vorführen, Skizze mit
+  Produktform, Grundform; seit 07.12.2026 so benannt, vorher «allgemeine Form»), Zufallsaufgaben oder eigene Parameter, Punkte setzen oder vorführen, Skizze mit
   Abweichungsprüfung. Kein `localStorage`. Gerechnet wird exakt mit der Bruchklasse `Q`. **Notation weicht von den
   Themenseiten ab** (`q` statt `b`, «Produktform» statt «Linearfaktorform», \(x_S, y_S\) statt \(u, v\)) — vom
   Auftraggeber so übernommen. Selbsttest `scripts/verify_parabeltrainer.js`: je Form und Modus 2000 Zufallsaufgaben,
@@ -155,3 +155,18 @@ meldet, wenn sie auseinanderlaufen.
   als Handzeichnung (mit Zittern) muss in Schrägbild und Dreitafel «Richtig» ergeben, mit fehlender Kante nicht;
   Oberfläche und Volumen aller Körper in python3 aus den Flächen und mit der Formel des Körpers, Euler.
   Braucht das Skript einen weiteren Zustand von ausserhalb der Blöcke, gehört er in die Platzhalter des Tests.
+- `kurzserien/` (seit 07.12.2026, eigener Ordner neben `werkzeuge/`): **40 gemischte Serien mit Zeitlimit**, je zehn ohne
+  (`oh`) und mit Hilfsmitteln (`mh`) für Grundlagenfach (`glf`) und Schwerpunktfach (`spf`), Namen
+  `kurzserie-<fach>-<oh|mh>-<nn>.html`; Übersichten `grundlagenfach.html` und `schwerpunktfach.html`, verlinkt aus
+  `werkzeuge.html` (Abschnitt «Gemischte Serien», Anker `#kurzserien-gf`/`#kurzserien-sf`, zuoberst je Fach), nicht von
+  den Themenseiten (jede Serie mischt alle Themenbereiche; der Weg führt umgekehrt aus der Auswertung zur Themenseite).
+  Extern gebaut, eigenes Aussehen, ohne `nav.js`/`style.css` (Ordner im Pre-Flight vom Skelett-Check ausgenommen),
+  öffnet im selben Fenster. Feste Aufgaben im Objekt `SERIE` (JSON) je Datei, Auswertung bei Abgabe oder Ablauf der Uhr;
+  kein Speicher. Beim Einbau angepasst (Auftrag 07.12.2026): **nie «Prüfung»/«Abschlussprüfung»**, keine
+  Herkunftssätze, Verweise relativ, lokales MathJax und `../schriften.css`, Liter gross, Definitionsmenge/Wertemenge,
+  Fusszeile der Site, Trainer-Verweise ergänzt (Zehnerpotenz-, Steckbrief-, Parameter-, Kennzahlen-, Ansatz-Trainer),
+  breite Formeln am Handy scrollbar. Alle 200 Aufgaben wurden beim Einbau unabhängig mit python3 nachgerechnet; drei
+  Befunde korrigiert. **Notation vermerkt:** «GLF»/«SPF» in den Titeln, \(\mathbb{D}\) für die Definitionsmenge.
+  Selbsttest `scripts/verify_kurzserien.js` (python3 liest die Musterzahlen mit `fractions` gegen Sollwert und Fallen;
+  jsdom wertet jede Serie mit Musterantworten, leer und mit Fallenwerten aus; Verweise samt Anker und Paralleltaufgabe).
+  Neue Aufgabe: Sollwert vorher mit python3 nachrechnen.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Geraden- und Parabeltrainer</title>
 <!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
-<meta name="description" content="Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder allgemeiner Form und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.">
+<meta name="description" content="Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder Grundform und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.">
 <meta name="author" content="Raphael Arnold Kohler">
 <link rel="canonical" href="https://mathe.begreifbar.ch/werkzeuge/parabeltrainer.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Mathe begreifbar">
 <meta property="og:locale" content="de_CH">
 <meta property="og:title" content="Geraden- und Parabeltrainer — vom Graphen zur Gleichung und zurück">
-<meta property="og:description" content="Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder allgemeiner Form und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.">
+<meta property="og:description" content="Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder Grundform und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.">
 <meta property="og:url" content="https://mathe.begreifbar.ch/werkzeuge/parabeltrainer.html">
 <meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
    "@id": "https://mathe.begreifbar.ch/werkzeuge/parabeltrainer.html#inhalt",
    "url": "https://mathe.begreifbar.ch/werkzeuge/parabeltrainer.html",
    "name": "Geraden- und Parabeltrainer — vom Graphen zur Gleichung und zurück",
-   "description": "Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder allgemeiner Form und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.",
+   "description": "Geraden und Parabeln zeichnen aus Scheitel-, Produkt- oder Grundform und umgekehrt die Gleichung aus dem Graphen ablesen, Schritt für Schritt mit Rückmeldung.",
    "inLanguage": "de-CH",
    "isAccessibleForFree": true,
    "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
@@ -260,7 +260,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg
           <button type="button" class="chip" data-f="lin">Gerade<small>mx + q</small></button>
           <button type="button" class="chip" data-f="sf">Scheitelform<small>a(x−u)²+v</small></button>
           <button type="button" class="chip" data-f="pf">Produktform<small>a(x−x₁)(x−x₂)</small></button>
-          <button type="button" class="chip" data-f="af">Allgemein<small>ax²+bx+c</small></button>
+          <button type="button" class="chip" data-f="af">Grundform<small>ax²+bx+c</small></button>
         </div>
       </section>
 
@@ -519,7 +519,7 @@ function readSteps(){
     els:()=>[el('tri',{x:u.v,y:v.v,dx:1,dy:a.v,c:'--tri',lx:'1',ly:'a = '+a.str()}),el('pt',{x:u.v+1,y:v.v+a.v,lab:'',c:'--tri'})]});
   if(form==='sf'){S.push(stepS());S.push(stepA());return S;}
   if(form==='pf'){
-    if(R.kind==='none'){S.push({lab:'!',sub:'Hinweis',t:'Keine Nullstellen',kind:'info',c:'--bad',how:'Die Parabel schneidet die x-Achse nicht. Ohne Nullstellen gibt es keine Produktform mit reellen Zahlen. Wähle Scheitelform oder allgemeine Form.'});return S;}
+    if(R.kind==='none'){S.push({lab:'!',sub:'Hinweis',t:'Keine Nullstellen',kind:'info',c:'--bad',how:'Die Parabel schneidet die x-Achse nicht. Ohne Nullstellen gibt es keine Produktform mit reellen Zahlen. Wähle Scheitelform oder Grundform.'});return S;}
     const irr=R.kind==='irr';
     S.push({lab:'x₁, x₂',sub:'Nullstellen',t:R.kind==='double'?'Doppelte Nullstelle':'Nullstellen ablesen',kind:'input',keys:R.kind==='double'?['x1']:['x1','x2'],unordered:true,tol:irr?0.12:null,c:'--pt',
       how:R.kind==='double'?'Die Parabel berührt die x-Achse nur im Scheitel. Diese Stelle ist eine doppelte Nullstelle.':`Lies ab, wo die Parabel die x-Achse schneidet.${irr?' Hier liegen die Nullstellen nicht auf Gitterpunkten, ablesen geht nur ungefähr.':''}`,
@@ -535,7 +535,7 @@ function readSteps(){
     return S;
   }
   // allgemeine Form
-  S.push({lab:'c',sub:'y-Achse',t:'y-Achsenabschnitt c',kind:'input',keys:['c'],c:'--pt',how:'In der allgemeinen Form ist c der y-Achsenabschnitt. Lies ab, wo die Parabel die y-Achse schneidet.',
+  S.push({lab:'c',sub:'y-Achse',t:'y-Achsenabschnitt c',kind:'input',keys:['c'],c:'--pt',how:'In der Grundform ist c der y-Achsenabschnitt. Lies ab, wo die Parabel die y-Achse schneidet.',
     sol:()=>D(`c = f(0) = ${F.c.tex()}`),pre:C=>glowAxis('y',C.sym),els:()=>[el('pt',{x:0,y:F.c.v,lab:PS(Q0,F.c),c:'--pt'})]});
   S.push(stepS());S.push(stepA());
   S.push({lab:'b',sub:'rechnen',t:'Koeffizient b berechnen',kind:'input',keys:['b'],c:'--sym',
@@ -698,7 +698,7 @@ function renderForms(){
     `Allgemein → Scheitel: ${T('x_S = -\\frac{b}{2a} = '+u.tex())}, ${T('y_S = f(x_S) = '+v.tex())}`,
     `Nullstellen → Scheitel: ${T('x_S = \\frac{x_1 + x_2}{2}')}`,
     `Scheitel → Nullstellen: ${T('a\\,(x - x_S)^2 + y_S = 0 \\;\\Rightarrow\\; x_{1,2} = x_S \\pm \\sqrt{-\\tfrac{y_S}{a}}')}`];
-  body.innerHTML=`<div class="cols"><div><div class="ftab"><span class="k">Scheitelform</span><span class="v${giv('sf')}">${T(sfTeX(a,u,v))}</span><span class="k">Produktform</span><span class="v${giv('pf')}">${pf}</span><span class="k">Allgemeine Form</span><span class="v${giv('af')}">${T(afTeX(a,F.b,F.c))}</span></div><h3 class="lbl" style="margin-top:12px">Umrechnen</h3><ul>${conv.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h3 class="lbl">Eigenschaften</h3><ul>${props.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`;
+  body.innerHTML=`<div class="cols"><div><div class="ftab"><span class="k">Scheitelform</span><span class="v${giv('sf')}">${T(sfTeX(a,u,v))}</span><span class="k">Produktform</span><span class="v${giv('pf')}">${pf}</span><span class="k">Grundform</span><span class="v${giv('af')}">${T(afTeX(a,F.b,F.c))}</span></div><h3 class="lbl" style="margin-top:12px">Umrechnen</h3><ul>${conv.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><h3 class="lbl">Eigenschaften</h3><ul>${props.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`;
   typeset(['formsbody']);
 }
 

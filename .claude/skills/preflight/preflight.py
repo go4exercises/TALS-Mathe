@@ -207,7 +207,8 @@ def run_light(path, rep):
     # clips/ und leitprogramme/ sind eigene Dokumente mit eigenem <style>:
     # kein page-wrap, keine nav.js, und ihre Klassen stehen nicht in style.css.
     # praesentationen/ ebenso: Foliensaetze mit eigenem Aussehen, ohne style.css und nav.js.
-    if {"clips", "leitprogramme", "praesentationen"} & set(path.parts) or path.name in EIGENES_SKELETT:
+    # kurzserien/: gemischte Serien mit Zeitlimit, eigenes Aussehen (werkzeuge/CLAUDE.md).
+    if {"clips", "leitprogramme", "praesentationen", "kurzserien"} & set(path.parts) or path.name in EIGENES_SKELETT:
         return
 
     check_skeleton(text, fname, rep)
@@ -344,7 +345,7 @@ def run_deep(file_args, rep):
     # verify_praesentationen.js prueft alle Praesentationen (Laufzeit, Formelsatz der Skript-Texte)
     for name in ("strategietrainer", "rechentrainer", "einheitskreistrainer", "termtrainer", "gesetzetrainer", "systemtrainer", "parabeltrainer", "standardabweichung", "boxplot",
                  "praesentationen", "sinussatz-cosinussatz", "einheitskreis", "schraegbild", "planimetrie", "winkeltrainer", "kongruenztrainer",
-                 "zehnerpotenztrainer", "parametertrainer", "steckbrieftrainer", "kennzahlentrainer"):
+                 "zehnerpotenztrainer", "parametertrainer", "steckbrieftrainer", "kennzahlentrainer", "kurzserien"):
         et = scripts / f"verify_{name}.js"
         if not et.is_file():
             continue

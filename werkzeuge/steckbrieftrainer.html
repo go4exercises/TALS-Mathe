@@ -159,7 +159,7 @@ MathJax = {
   <p>Eine Runde hat zehn Zufallsaufgaben aus den Themen, die du rechts wählst (am Handy oben unter «Runde und Themen»). Die gegebenen Punkte und Graphen stehen blau im Koordinatensystem.</p>
   <ul>
     <li><strong>Geraden:</strong> aus zwei Punkten, aus Punkt und Steigung, parallel oder senkrecht zu einer gegebenen Geraden. Antwort in der Form \(f(x) = m \cdot x + b\).</li>
-    <li><strong>Parabeln:</strong> aus Scheitel und Punkt (Scheitelform \(a \cdot (x - u)^2 + v\)), aus Nullstellen und Punkt (allgemeine Form \(a \cdot x^2 + b \cdot x + c\)), aus zwei Punkten bei bekanntem \(a\) oder bekannter Symmetrieachse.</li>
+    <li><strong>Parabeln:</strong> aus Scheitel und Punkt (Scheitelform \(a \cdot (x - u)^2 + v\)), aus Nullstellen und Punkt (Grundform \(a \cdot x^2 + b \cdot x + c\)), aus zwei Punkten bei bekanntem \(a\) oder bekannter Symmetrieachse.</li>
     <li><strong>Parabel und Gerade:</strong> Schnittpunkte berechnen, und zwischen den Schnittstellen die Stelle mit dem grössten vertikalen Abstand.</li>
     <li><strong>Rückmeldung:</strong> Falsche Werte werden rot markiert, deine Eingabe erscheint orange gestrichelt im Graphen. Typische Verwechslungen nennt das Werkzeug, etwa \(\Delta x\) durch \(\Delta y\) oder das Vorzeichen in der Klammer. Nach dem dritten Fehlversuch zeigt es den Weg.</li>
     <li><strong>Nächster Schritt:</strong> zeigt den Lösungsweg Schritt für Schritt. Die Aufgabe zählt dann nicht mehr als «auf Anhieb», aber auch nicht als Fehlversuch.</li>
@@ -341,7 +341,7 @@ function aufgabeParabel(art) {
     const X1 = qi(x1), X2 = qi(x2); let xP; do xP = zuf(-4, 5); while (xP === x1 || xP === x2);
     const XP = qi(xP), yP = qx(a, qx(qm(XP, X1), qm(XP, X2))); P1 = [XP, yP];
     const b = qneg(qx(a, qp(X1, X2))), c = qx(a, qx(X1, X2));
-    auftrag = 'Die Parabel hat die Nullstellen ' + T('x_1 = ' + x1) + ' und ' + T('x_2 = ' + x2) + ' und geht durch ' + T(pTex('P', ...P1)) + '. Bestimme ihre Gleichung in der allgemeinen Form.';
+    auftrag = 'Die Parabel hat die Nullstellen ' + T('x_1 = ' + x1) + ' und ' + T('x_2 = ' + x2) + ' und geht durch ' + T(pTex('P', ...P1)) + '. Bestimme ihre Gleichung in der Grundform.';
     geg = [['N_1', [X1, qi(0)]], ['N_2', [X2, qi(0)]], ['P', P1]]; vorlage = 'allgemein'; loes = [a, b, c]; fn = w => allg(w[0], w[1], w[2]);
     schritte.push({ titel: 'Nullstellen in die Linearfaktorform', zeilen: ['f(x) = a \\cdot ' + klammer(X1) + ' \\cdot ' + klammer(X2)] });
     const kP = qx(qm(XP, X1), qm(XP, X2));
