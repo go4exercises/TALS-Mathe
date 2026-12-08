@@ -118,7 +118,7 @@ SEITEN = {
    ort='Nachschlagen · Werkzeuge',
    typ='article', lrt='Werkzeug',
    titel='Werkzeuge — Mathematik üben und rechnen',
-   beschreibung='Werkzeuge zur Mathematik der Berufsmaturität: Trainer und Rechner für eigene Aufgaben oder Daten, mit Rückmeldung und verlinkt von den Themenseiten.',
+   beschreibung='Werkzeuge zur Mathematik der Berufsmaturität: Trainer mit Rückmeldung, Rechner für eigene Daten und gemischte Kurzserien mit Zeitlimit für beide Fächer.',
    themen=['Mathematik', 'Werkzeug', 'Übungen', 'Berufsmaturität']),
  'praesentationen.html': dict(
    ort='Nachschlagen · Präsentationen',
