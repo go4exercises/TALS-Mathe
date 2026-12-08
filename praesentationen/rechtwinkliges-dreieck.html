@@ -463,8 +463,8 @@ folie('Rechtwinkliges Dreieck','Was ist ein rechtwinkliges Dreieck?',figtxt('f1'
 /* 3 Thales */
 folie('Rechtwinkliges Dreieck','Der Thaleskreis',figtxt('f2',
  st(1,'\\(C\\) wandert auf dem Halbkreis über \\(AB\\). Der Winkel <b class="cr">\\(\\gamma\\)</b> bei \\(C\\) bleibt <b>\\(90^\\circ\\)</b>.')+
- st(2,'Warum? \\(MA = MB = MC = r\\). Es entstehen zwei <b>gleichschenklige</b> Dreiecke.')+
- st(3,'Winkelsumme im Dreieck \\(ABC\\): \\(2\\alpha + 2\\beta = 180^\\circ\\). Also \\(\\B{\\gamma = \\alpha + \\beta = 90^\\circ}\\).')+
+ st(2,'Warum? \\(MA = MB = MC = r\\). Es entstehen zwei <b>gleichschenklige</b> Dreiecke. Ihre Basiswinkel sind gleich: \\(\\alpha\\) bei \\(A\\) und \\(C\\), \\(\\beta\\) bei \\(B\\) und \\(C\\).')+
+ st(3,'Bei \\(C\\) gilt \\(\\gamma = \\alpha + \\beta\\). Winkelsumme im Dreieck \\(ABC\\): \\(\\alpha + \\beta + (\\alpha + \\beta) = 180^\\circ\\). Also \\(\\B{\\gamma = \\alpha + \\beta = 90^\\circ}\\).')+
  st(4,'Probe: \\(C\\) frei ziehen. Innerhalb des Kreises ist \\(\\gamma\\) grösser, ausserhalb kleiner als \\(90^\\circ\\).')+
  formel(3,'\\(\\gamma = 90^\\circ\\)','kl'),
  `<div class="ctl"><span>Punkt \\(C\\) mit der Maus oder dem Finger ziehen</span></div>`),4,r=>{
@@ -502,7 +502,7 @@ aufgaben('Rechtwinkliges Dreieck','Thaleskreis anwenden',[
   sol:'Thaleskreis: \\(\\gamma = 90^\\circ\\)<br>\\(\\beta = 90^\\circ - 35^\\circ =\\) '+E('55^\\circ')},
  {tag:'Anwendung',text:'Ein halbkreisförmiger Bogen überspannt eine \\(10\\text{ m}\\) breite Halle. Von einem Punkt \\(C\\) am Bogen führen zwei Streben zu den Fusspunkten \\(A\\) und \\(B\\). Die Strebe \\(AC\\) ist \\(6\\text{ m}\\) lang. Wie lang ist die Strebe \\(BC\\)?',
   fig:s=>skizzeHyp(s,6.4,3.6,{bogen:1,b:'6 m',a:'BC = ?',c:'10 m'}),
-  sol:'Thaleskreis: rechter Winkel bei \\(C\\)<br>\\(BC^2 = 10^2 - 6^2 = 64\\text{ m}^2\\), also '+E('BC = 8\\text{ m}')}]);
+  sol:'Thaleskreis: rechter Winkel bei \\(C\\), also gilt der Satz des Pythagoras<br>\\(BC^2 = 10^2 - 6^2 = 64\\text{ m}^2\\), also '+E('BC = 8\\text{ m}')}]);
 
 /* 4 Pythagoras */
 folie('Satzgruppe des Pythagoras','Satz des Pythagoras',figtxt('f3',
@@ -510,7 +510,7 @@ folie('Satzgruppe des Pythagoras','Satz des Pythagoras',figtxt('f3',
  st(2,'<b>Drehung</b> um \\(90^\\circ\\) um \\(A\\) und um \\(B\\). Die Fläche bleibt gleich.')+
  st(3,'<b>Scherung</b> nach unten: Zwei Rechtecke füllen das Quadrat über der Hypotenuse.')+
  formel(4,'\\(\\ca{a^2} + \\cb{b^2} = c^2\\)')+
- st(4,'Gilt nur im rechtwinkligen Dreieck. \\(c\\) ist immer die Hypotenuse.',false),
+ st(4,'Gilt nur im rechtwinkligen Dreieck. \\(c\\) steht für die Hypotenuse: Liegt der rechte Winkel anderswo, heisst die Formel anders.',false),
  `<div class="ctl">${regler('r3','Dreieck verändern',1.3,3.7,3.2)}</div>`),4,r=>{
   const fig=new Fig(r.querySelector('#f3'),295,340,55),S={t:0,q:3.2},sl=r.querySelector('#r3');
   const draw=()=>zeichneEuklid(fig,S.q,S.t,S.t,'pyth');
@@ -531,9 +531,9 @@ aufgaben('Satzgruppe des Pythagoras','Pythagoras anwenden',[
  {text:'Die Hypotenuse misst \\(c = 13\\text{ cm}\\), eine Kathete \\(a = 5\\text{ cm}\\). Wie lang ist die andere Kathete \\(b\\)?',
   fig:s=>skizzeHyp(s,25/13,144/13,{a:'5 cm',b:'b = ?',c:'13 cm'}),
   sol:'\\(b^2 = c^2 - a^2 = 13^2 - 5^2 = 144\\text{ cm}^2\\)<br>'+E('b = 12\\text{ cm}')},
- {name:'Aufgabe 3',tag:'Anwendung',text:'Eine \\(6.5\\text{ m}\\) lange Leiter steht am Boden \\(2.5\\text{ m}\\) von der Hauswand entfernt. In welcher Höhe berührt sie die Wand?',
-  fig:s=>skizzeTrig(s,6,2.5,{gk:'h = ?',ak:'2.5 m',h:'6.5 m',noal:1}),
-  sol:'\\(h^2 = 6.5^2 - 2.5^2 = 36\\text{ m}^2\\)<br>'+E('h = 6\\text{ m}')}]);
+ {name:'Aufgabe 3',tag:'Anwendung',text:'Eine \\(6.5\\text{ m}\\) lange Leiter steht am Boden \\(2.5\\text{ m}\\) von der Hauswand entfernt. In welcher Höhe \\(x\\) berührt sie die Wand?',
+  fig:s=>skizzeTrig(s,6,2.5,{gk:'x = ?',ak:'2.5 m',h:'6.5 m',noal:1}),
+  sol:'\\(x^2 = 6.5^2 - 2.5^2 = 36\\text{ m}^2\\)<br>'+E('x = 6\\text{ m}')}]);
 
 /* 6 Kathetensatz */
 folie('Satzgruppe des Pythagoras','Kathetensatz',figtxt('f5',
@@ -578,7 +578,7 @@ aufgaben('Satzgruppe des Pythagoras','Höhensatz anwenden',[
   fig:s=>skizzeHyp(s,4,9,{h:'h = ?',p:'p = 4 cm',q:'q = 9 cm'}),
   sol:'\\(h^2 = p \\cdot q = 4 \\cdot 9 = 36\\text{ cm}^2\\)<br>'+E('h = 6\\text{ cm}')},
  {text:'Gegeben sind \\(h = 12\\text{ cm}\\) und \\(p = 9\\text{ cm}\\). Wie lang sind \\(q\\) und die Hypotenuse \\(c\\)?',
-  fig:s=>skizzeHyp(s,9,16,{h:'12 cm',p:'p = 9 cm',q:'q = ?'}),
+  fig:s=>skizzeHyp(s,9,16,{h:'12 cm',p:'p = 9 cm',q:'q = ?',c:'c = ?'}),
   sol:'\\(q = \\dfrac{h^2}{p} = \\dfrac{144}{9} =\\) '+E('16\\text{ cm}')+'<br>\\(c = p + q =\\) '+E('25\\text{ cm}')},
  {name:'Aufgabe 3',tag:'Anwendung',text:'Ein Tunnel hat einen halbkreisförmigen Querschnitt mit \\(10\\text{ m}\\) Durchmesser. Wie hoch ist der Tunnel \\(2\\text{ m}\\) vom rechten Rand entfernt?',
   fig:s=>skizzeHyp(s,2,8,{bogen:1,h:'h = ?',p:'2 m',q:'8 m'}),
@@ -599,7 +599,7 @@ folie('Satzgruppe des Pythagoras','Beispiel: <span id="wt"></span> konstruieren'
     mjHTML(r.querySelector('#w1'),`Idee: \\(h^2 = p \\cdot q\\). Mit \\(p = 1\\) und \\(q = ${n}\\) wird \\(h^2 = ${n}\\).`);
     mjHTML(r.querySelector('#w2'),`Strecke \\(AB = ${n} + 1 = ${c}\\) Einheiten zeichnen. \\(H\\) teilt sie in \\(q = ${n}\\) und \\(p = 1\\).`);
     mjHTML(r.querySelector('#w3'),`Thaleskreis über \\(AB\\): Mittelpunkt \\(M\\), Radius \\(${c/2}\\).`);
-    mjHTML(r.querySelector('#w5'),`\\(\\ch{h = \\sqrt{${n}} \\approx ${f(h)}}\\)`);
+    mjHTML(r.querySelector('#w5'),Number.isInteger(h)?`\\(\\ch{h = \\sqrt{${n}} = ${h}}\\)`:`\\(\\ch{h = \\sqrt{${n}} \\approx ${f(h)}}\\)`);
     if(t1>0){const E=[c*t1,0];for(let i=0;i<=c*t1+1e-9;i++)fig.line([i,-.09],[i,.09],'ln');
       fig.line(A,[Math.min(n,E[0]),0],'ln b');if(E[0]>n)fig.line(H,E,'ln a');
       fig.dot(A);fig.text(A,'A','lb',-22,4);
@@ -674,7 +674,7 @@ folie('Trigonometrie','Gleicher Winkel, gleiche Seitenverhältnisse',figtxt('f9'
 
 /* 11 Definition */
 folie('Trigonometrie','Sinus, Cosinus, Tangens',figtxt('f10',
- st(1,'Vom Winkel <b id="wn"></b> aus gesehen: <b class="ca">Gegenkathete</b> (gegenüber), <b class="cb">Ankathete</b> (am Winkel), <b class="cc">Hypotenuse</b>.')+
+ st(1,'Vom Winkel <b id="wn"></b> aus gesehen: <b class="ca">Gegenkathete</b> (gegenüber), <b class="cb">Ankathete</b> (die Kathete am Winkel), <b class="cc">Hypotenuse</b>.')+
  `<div class="defs">
  <div class="def st" data-step="2"><span id="d1"></span><span class="w" id="vs"></span></div>
  <div class="def st" data-step="3"><span id="d2"></span><span class="w" id="vc"></span></div>
@@ -707,8 +707,8 @@ aufgaben('Trigonometrie','Sinus',[
   fig:s=>skizzeTrig(s,3,4,{gk:'3 cm',h:'5 cm'}),sol:'\\(\\sin\\alpha = \\dfrac{\\text{GK}}{\\text{H}} = \\dfrac{3\\text{ cm}}{5\\text{ cm}} =\\) '+E('0.6')},
  {tag:'Winkel',text:'Die Gegenkathete von \\(\\alpha\\) misst \\(4.5\\text{ cm}\\), die Hypotenuse \\(9\\text{ cm}\\). Wie gross ist der Winkel \\(\\alpha\\)?',
   fig:s=>skizzeTrig(s,4.5,Math.sqrt(81-20.25),{gk:'4.5 cm',h:'9 cm',al:'α = ?'}),sol:'\\(\\sin\\alpha = \\dfrac{4.5}{9} = 0.5\\)<br>\\(\\alpha = \\arcsin(0.5) =\\) '+E('30^\\circ')},
- {name:'Aufgabe 3',tag:'Anwendung',text:'Eine \\(5\\text{ m}\\) lange Leiter lehnt unter einem Winkel von \\(70^\\circ\\) zum Boden an einer Wand. In welcher Höhe berührt sie die Wand?',
-  fig:s=>skizzeTrig(s,5*Math.sin(rad(70)),5*Math.cos(rad(70)),{gk:'h = ?',h:'5 m',al:'70°'}),sol:'\\(\\sin 70^\\circ = \\dfrac{h}{5\\text{ m}}\\)<br>\\(h = 5\\text{ m} \\cdot \\sin 70^\\circ \\approx\\) '+E('4.70\\text{ m}')}]);
+ {name:'Aufgabe 3',tag:'Anwendung',text:'Eine \\(5\\text{ m}\\) lange Leiter lehnt unter einem Winkel von \\(70^\\circ\\) zum Boden an einer Wand. In welcher Höhe \\(x\\) berührt sie die Wand?',
+  fig:s=>skizzeTrig(s,5*Math.sin(rad(70)),5*Math.cos(rad(70)),{gk:'x = ?',h:'5 m',al:'70°'}),sol:'\\(\\sin 70^\\circ = \\dfrac{x}{5\\text{ m}}\\)<br>\\(x = 5\\text{ m} \\cdot \\sin 70^\\circ \\approx\\) '+E('4.70\\text{ m}')}]);
 aufgaben('Trigonometrie','Cosinus',[
  {tag:'Funktionswert',text:'Die Ankathete von \\(\\alpha\\) misst \\(12\\text{ cm}\\), die Hypotenuse \\(13\\text{ cm}\\). Wie gross ist \\(\\cos\\alpha\\)?',
   fig:s=>skizzeTrig(s,5,12,{ak:'12 cm',h:'13 cm'}),sol:'\\(\\cos\\alpha = \\dfrac{\\text{AK}}{\\text{H}} = \\dfrac{12\\text{ cm}}{13\\text{ cm}} \\approx\\) '+E('0.923')},
@@ -726,7 +726,7 @@ aufgaben('Trigonometrie','Tangens',[
 
 /* 15 Ueberblick */
 folie('Rechtwinkliges Dreieck','Überblick',`<div class="ueb">
-<div class="breit">Satzgruppe des Pythagoras</div>
+<div class="breit">Thaleskreis und Satzgruppe des Pythagoras</div>
 <div><span>Thaleskreis: \\(C\\) auf dem Halbkreis über \\(AB\\)</span><span class="cr">\\(\\gamma = 90^\\circ\\)</span></div>
 <div><span>Satz des Pythagoras</span><span>\\(a^2 + b^2 = c^2\\)</span></div>
 <div><span>Kathetensatz</span><span>\\(a^2 = p \\cdot c, \\quad b^2 = q \\cdot c\\)</span></div>

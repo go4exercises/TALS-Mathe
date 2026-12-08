@@ -403,7 +403,7 @@ folie('Sinussatz','Herleitung des Sinussatzes',eng(figtxt('g2',
  st(5,'Eine andere Höhe liefert dasselbe für \\(c\\) und \\(\\gamma\\).')+
  `<div class="formel kl st" data-step="4">\\(\\dfrac{a}{\\sin\\alpha} = \\dfrac{b}{\\sin\\beta}\\)<span class="st" data-step="5">\\(\\;= \\dfrac{c}{\\sin\\gamma}\\)</span></div>`+
  `<div class="live st" data-step="5" id="lv2"></div>`+
- st(6,'Gemeinsamer Wert: <b>Umkreisdurchmesser \\(2r\\)</b>. Gilt auch für stumpfe Winkel.'),
+ st(6,'Gemeinsamer Wert: <b>Umkreisdurchmesser \\(2r\\)</b>. Gilt auch für stumpfe Winkel, weil \\(\\sin(180^\\circ - \\gamma) = \\sin\\gamma\\).'),
  `<div class="ctl"><span>Punkt \\(C\\) ziehen: Die drei Quotienten bleiben gleich.</span></div>`)),6,r=>{
   const svg=r.querySelector('#g2'),fig=new Fig(svg,150,405,70),S={C:[2.6,3.6],k:0},lv=r.querySelector('#lv2');
   const draw=()=>{const T=dreieck(S.C),{A,B,C,H}=T,k=S.k;fig.clear();
@@ -428,7 +428,7 @@ folie('Cosinussatz','Herleitung des Cosinussatzes',eng(figtxt('g3',
  formel(5,'\\(a^2 = b^2 + c^2 - 2bc \\cdot \\cos\\alpha\\)','kl')+
  st(5,'Ebenso: \\(b^2 = a^2 + c^2 - 2ac \\cdot \\cos\\beta\\) und \\(c^2 = a^2 + b^2 - 2ab \\cdot \\cos\\gamma\\)',false)+
  `<div class="live st" data-step="5" id="lv3"></div>`+
- st(6,'\\(C\\) über \\(A\\) ziehen: Bei \\(\\alpha = 90^\\circ\\) ist \\(\\cos\\alpha = 0\\), und es bleibt der <b>Satz des Pythagoras</b>.'),
+ st(6,'\\(C\\) über \\(A\\) ziehen: Bei \\(\\alpha = 90^\\circ\\) ist \\(\\cos\\alpha = 0\\), und es bleibt der <b>Satz des Pythagoras</b>. Bei stumpfem \\(\\alpha\\) ist \\(\\cos\\alpha \\lt 0\\); die Formel gilt unverändert.'),
  `<div class="ctl"><span>Punkt \\(C\\) ziehen</span></div>`)),6,r=>{
   const svg=r.querySelector('#g3'),fig=new Fig(svg,95,540,95),S={C:[2.4,3.6],k:0},lv=r.querySelector('#lv3');
   const draw=()=>{const T=dreieck(S.C),{A,B,C,H}=T,k=S.k;fig.clear();
@@ -465,7 +465,7 @@ const FALL={
   ent:'<b class="ch">Ja:</b> \\(a\\) und \\(\\alpha\\) liegen einander gegenüber. Also <b>Sinussatz</b>.',
   kon:'\\(b\\) zeichnen · Winkel \\(\\alpha\\) bei \\(A\\) antragen · Kreis um \\(C\\) mit Radius \\(a\\) schneidet den Schenkel in \\(B\\)'},
  sSw:{geg:[['a',5,3,12],['b',7,3,12],['al',40,20,80]],gibt:['be','ga','c'],
-  ent:'<b class="ch">Ja:</b> \\(a\\) und \\(\\alpha\\) liegen einander gegenüber, also <b>Sinussatz</b>. Aber \\(\\alpha\\) liegt der <b>kleineren</b> Seite gegenüber: Es gibt <b>zwei Lösungen</b>.',
+  ent:'<b class="ch">Ja:</b> \\(a\\) und \\(\\alpha\\) liegen einander gegenüber, also <b>Sinussatz</b>. Aber \\(\\alpha\\) liegt der <b>kleineren</b> Seite gegenüber: <b>nicht eindeutig</b>, zwei, eine oder keine Lösung.',
   kon:'\\(b\\) zeichnen · Winkel \\(\\alpha\\) bei \\(A\\) antragen · Kreis um \\(C\\) mit Radius \\(a\\) schneidet den Schenkel zweimal: \\(B_1\\) und \\(B_2\\)'}};
 const NAME={a:'a',b:'b',c:'c',al:'α',be:'β',ga:'γ'};
 const NAMET={a:'a',b:'b',c:'c',al:'\\alpha',be:'\\beta',ga:'\\gamma'};
@@ -476,12 +476,12 @@ function loese(fl,v){const D=Math.PI/180;
   if(fl==='SSS'){const {a,b,c}=v;if(a+b<=c||a+c<=b||b+c<=a)return {ok:false,msg:'Kein Dreieck: Zwei Seiten zusammen müssen länger sein als die dritte.'};
     const al=Math.acos((b*b+c*c-a*a)/(2*b*c)),be=Math.acos((a*a+c*c-b*b)/(2*a*c));return {ok:true,a,b,c,al,be,ga:Math.PI-al-be}}
   if(fl==='SWS'){const {b,c}=v,al=v.al*D,a=Math.sqrt(b*b+c*c-2*b*c*Math.cos(al)),be=Math.acos((a*a+c*c-b*b)/(2*a*c));return {ok:true,a,b,c,al,be,ga:Math.PI-al-be}}
-  if(fl==='WSW'){const c=v.c,al=v.al*D,be=v.be*D,ga=Math.PI-al-be;if(v.al+v.be>=170)return {ok:false,msg:'Kein Dreieck: \\(\\alpha + \\beta\\) muss deutlich kleiner als \\(180^\\circ\\) sein.'};
+  if(fl==='WSW'){const c=v.c,al=v.al*D,be=v.be*D,ga=Math.PI-al-be;if(v.al+v.be>=180)return {ok:false,msg:'Kein Dreieck: \\(\\alpha + \\beta\\) muss kleiner als \\(180^\\circ\\) sein.'};if(v.al+v.be>=170)return {ok:false,msg:'Zu flach für die Figur: \\(\\gamma\\) ist kleiner als \\(10^\\circ\\).'};
     return {ok:true,c,al,be,ga,a:c*Math.sin(al)/Math.sin(ga),b:c*Math.sin(be)/Math.sin(ga)}}
-  if(fl==='SWW'){const a=v.a,al=v.al*D,be=v.be*D,ga=Math.PI-al-be;if(v.al+v.be>=170)return {ok:false,msg:'Kein Dreieck: \\(\\alpha + \\beta\\) muss deutlich kleiner als \\(180^\\circ\\) sein.'};
+  if(fl==='SWW'){const a=v.a,al=v.al*D,be=v.be*D,ga=Math.PI-al-be;if(v.al+v.be>=180)return {ok:false,msg:'Kein Dreieck: \\(\\alpha + \\beta\\) muss kleiner als \\(180^\\circ\\) sein.'};if(v.al+v.be>=170)return {ok:false,msg:'Zu flach für die Figur: \\(\\gamma\\) ist kleiner als \\(10^\\circ\\).'};
     return {ok:true,a,al,be,ga,b:a*Math.sin(be)/Math.sin(al),c:a*Math.sin(ga)/Math.sin(al)}}
   if(fl==='sSw'){const {a,b}=v,al=v.al*D,d=b*Math.sin(al);
-    if(a>=b)return {ok:false,msg:'Hier ist \\(a \\ge b\\): Das ist der Fall SsW mit einer Lösung.'};
+    if(a>=b)return {ok:false,msg:'Hier ist \\(a \\ge b\\): Es gibt genau eine Lösung (bei \\(a = b\\) gleichschenklig).'};
     if(a<d-1e-9)return {ok:false,msg:'Kein Dreieck: Der Kreis um \\(C\\) erreicht den Schenkel nicht.'};
     if(Math.abs(a-d)<1e-9)return {ok:false,msg:'Genau eine Lösung: Der Kreis berührt den Schenkel, \\(\\beta = 90^\\circ\\).'};
     const be=Math.asin(Math.min(1,d/a)),ga=Math.PI-al-be,be2=Math.PI-be,ga2=Math.PI-al-be2;
@@ -503,10 +503,10 @@ function rechnung(fl,v,R){const g=x=>f(x,2),w=x=>f(deg(x),1)+'^\\circ',pf='\\;\\
   const rest=(x,y,z)=>T(`${SNT[x]} = 180^\\circ - ${SNT[y]} - ${SNT[z]} = 180^\\circ - ${wn(y)} - ${wn(z)} = \\B{${w(R[WK[x]])}}`);
   if(fl==='SSS'){const o=['a','b','c'].sort((p,q)=>v[q]-v[p]),x=o[0],[y,z]=['a','b','c'].filter(t=>t!==x);
     return {gibt:[WK[x],WK[y],WK[z]],Z:[T(`\\cos ${SNT[x]} = \\dfrac{${y}^2 + ${z}^2 - ${x}^2}{2${y}${z}} = \\dfrac{${v[y]*v[y]} + ${v[z]*v[z]} - ${v[x]*v[x]}}{2 \\cdot ${v[y]} \\cdot ${v[z]}}${pf}\\B{${SNT[x]} = ${w(R[WK[x]])}}`),
-      sinW(y,x)+' (spitz, weil '+T(SNT[x])+' der grösste Winkel ist)',rest(z,x,y)]}}
+      sinW(y,x)+' (spitz, weil '+T(SNT[x])+' der grösste Winkel ist; mit ungerundetem '+T(SNT[x])+' gerechnet)',rest(z,x,y)]}}
   if(fl==='SWS'){const t=v.b<=v.c?'b':'c',u=t==='b'?'c':'b';
     return {gibt:['a',WK[t],WK[u]],Z:[T(`a^2 = b^2 + c^2 - 2bc \\cdot \\cos\\alpha = ${v.b*v.b} + ${v.c*v.c} - 2 \\cdot ${v.b} \\cdot ${v.c} \\cdot \\cos ${v.al}^\\circ${pf}\\B{a = ${g(R.a)}\\text{ cm}}`),
-      sinW(t,'a')+' (spitz, weil '+T(t)+' nicht die längste Seite ist)',rest(u,'a',t)]}}
+      sinW(t,'a')+' (spitz, weil '+T(`${t} \\le ${u}`)+'; mit ungerundetem \\(a\\) gerechnet)',rest(u,'a',t)]}}
   if(fl==='WSW')return {gibt:['ga','a','b'],Z:[rest('c','a','b')+'. Jetzt bilden '+T('c')+' und '+T('\\gamma')+' ein Paar.',sinS('a','c'),sinS('b','c')]};
   if(fl==='SWW')return {gibt:['b','ga','c'],Z:[sinS('b','a'),rest('c','a','b'),sinS('c','a')]};
   if(fl==='SsW')return {gibt:['be','ga','c'],Z:[sinW('b','a')+' (spitz, weil '+T('b \\lt a')+')',rest('c','a','b'),sinS('c','a')]};
@@ -533,7 +533,7 @@ folie('Sinussatz oder Cosinussatz','Welcher Satz führt zum Ziel?',eng(figtxt('g
     r.querySelectorAll('[data-o]').forEach(e=>{const k=e.dataset.o;mjHTML(e,'\\('+NAMET[k]+' = '+S.v[k]+(istW(k)?'^\\circ':'\\text{ cm}')+'\\)')});
     [0,1,2].forEach(i=>{mjHTML(q('#z'+i),Z[i]);q('#z'+i).style.visibility=Z[i]?'':'hidden'})};
   const draw=()=>{const fl=S.fl,R=S.R,F=FALL[fl],geg=F.geg.map(g=>g[0]),k=S.k;fig.clear();
-    if(!R.ok){fig.ox=430;fig.oy=320;fig.u=1;svg.append(sv('text',{x:430,y:300,class:'lb fr'},klartext(R.msg).split(': ')[0]));svg.append(sv('text',{x:430,y:340,class:'lb'},klartext(R.msg).split(': ')[1]||''));return}
+    if(!R.ok){fig.ox=430;fig.oy=320;fig.u=1;svg.append(sv('text',{x:430,y:300,class:R.msg.startsWith('Kein')?'lb fr':'lb'},klartext(R.msg).split(': ')[0]));svg.append(sv('text',{x:430,y:340,class:'lb'},klartext(R.msg).split(': ')[1]||''));return}
     const P=punkte(fl,R),V=[P.A,P.B,P.C],xs=V.map(p=>p[0]),ys=V.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
     fig.u=Math.min(600/(x1-x0),400/(y1-y0),62);fig.ox=430-(x0+x1)/2*fig.u;fig.oy=320+(y0+y1)/2*fig.u;
     const {A,B,C}=P,Z=cen(V),u=fig.u,fertig=k<2||S.kt>=3,p=[0,1,2].map(i=>ease(cl01(S.kt-i)));
@@ -557,7 +557,7 @@ folie('Sinussatz oder Cosinussatz','Welcher Satz führt zum Ziel?',eng(figtxt('g
       const t1=gez('be')?`β₁ = ${f(deg(R.be),1)}°`:'β₁',t2=gez('be')?`β₂ = ${f(deg(R.be2),1)}°`:'β₂',cb=gez('be')?'':'g0';
       tx(B,n[0]*30+Math.cos(al)*40,-n[1]*30-Math.sin(al)*40+0,'B₁','');tx(B2,n[0]*30,-n[1]*30,'B₂','');
       tx(B,Math.cos(al)*14+70,-Math.sin(al)*14+34,t1,'kl '+cb);tx(B2,n[0]*30+n[0]*38-50,-n[1]*30-n[1]*26,t2,'kl '+cb);
-      const cc=gez('c')?'':'g0';tx(lerp(A,B2,.45),n[0]*52-26,-n[1]*40,gez('c')?`c₂ = ${f(R.c2)}`:'c₂',cc);tx(lerp(B2,B,.5),n[0]*52-26,-n[1]*40,gez('c')?`c₁ = ${f(R.c)}`:'c₁',cc);
+      const cc=gez('c')?'':'g0';tx(lerp(A,B2,.45),n[0]*52-26,-n[1]*40,gez('c')?`c₂ = ${f(R.c2)}`:'c₂',cc);tx(lerp(B2,B,.5),n[0]*64-44,-n[1]*50,gez('c')?`c₁ = AB₁ = ${f(R.c)}`:'c₁ = AB₁',cc);
       fig.dot(A);fig.dot(C);fig.dot(B);fig.dot(B2);tx(A,-24,10,'A','');tx(C,22,14,'C','');return}
     if(k>=2){ // Konstruktion in drei Phasen
       if(fl==='SSS'){fig.line(A,lerp(A,B,p[0]),'ln g');if(p[1]>0)zirkel(A,R.b,ang(A,C),p[1]);if(p[2]>0)zirkel(B,R.a,ang(B,C),p[2])}
@@ -604,7 +604,7 @@ folie('Sinussatz oder Cosinussatz','Überblick',`<div class="ueb k">
 <div><span><b>WSW</b> eine Seite, zwei Winkel daran</span><span>\\(\\gamma = 180^\\circ - \\alpha - \\beta\\), dann <span class="ch">Sinussatz</span></span></div>
 <div><span><b>SWW</b> eine Seite, Gegenwinkel und ein weiterer</span><span class="ch">Sinussatz</span></div>
 <div><span><b>SsW</b> Gegenwinkel der grösseren Seite</span><span class="ch">Sinussatz</span></div>
-<div><span><b>sSw</b> Gegenwinkel der kleineren Seite</span><span><span class="ch">Sinussatz</span>, zwei Lösungen</span></div>
+<div><span><b>sSw</b> Gegenwinkel der kleineren Seite</span><span><span class="ch">Sinussatz</span>, 0, 1 oder 2 Lösungen</span></div>
 </div>`,0,()=>({}));
 
 /* ---------- Aufbau und Steuerung ---------- */

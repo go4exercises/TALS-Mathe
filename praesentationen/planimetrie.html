@@ -499,20 +499,20 @@ folie(TH,'Winkel im Dreieck',eng(figtxt('p2',
  ctl('<span>Punkt \\(C\\) ziehen</span>'))),4,r=>{
   const svg=r.querySelector('#p2'),fig=new Fig(svg,400,380,105),A=[-2.4,-1],B=[2.0,-1],S={C:[.5,1.5],k:0};
   const draw=()=>{const k=S.k,C=S.C,al=wkl(A,B,C),be=wkl(B,A,C),ga=wkl(C,A,B);fig.clear();
-    fig.poly([A,B,C],'tri');const ra_=Math.round(deg(al)),rb_=Math.round(deg(be)),rc_=180-ra_-rb_;
+    fig.poly([A,B,C],'tri');const ra_=Math.round(deg(al)),rb_=Math.round(deg(be)),rc_=Math.round(180-deg(al)-deg(be)),sm_=ra_+rb_+rc_;
     wk(fig,A,B,C,44,'wa','α');wk(fig,B,A,C,44,'wb','β');wk(fig,C,A,B,40,'wc','γ');
     if(k>=3){wk(fig,C,A,add(C,[-1,0]),40,'wa','α');wk(fig,C,B,add(C,[1,0]),40,'wb','β')}
     if(k>=2)fig.line([C[0]-3,C[1]],[C[0]+3,C[1]],'ln h');
     if(k>=4){fig.line(B,[3.7,-1],'ln d');wk(fig,B,[4,-1],C,60,'wgn','α + γ','lb kl fh')}
     fig.text(A,'A','lb',-20,14);fig.text(B,'B','lb',6,26);fig.dot(C,'pt drag',11);fig.text(C,'C','lb',0,-30);
-    info(fig,[['α = '+ra_+'°','fa'],['β = '+rb_+'°','fb'],['γ = '+rc_+'°','fc'],['Summe = 180°'],k>=4?['Aussenwinkel = '+(180-rb_)+'°','fh']:null],620,40)};
+    info(fig,[['α = '+ra_+'°','fa'],['β = '+rb_+'°','fb'],['γ = '+rc_+'°','fc'],['Summe = '+sm_+'°'+(sm_===180?'':' (gerundet, genau 180°)')],k>=4?['Aussenwinkel = '+(180-rb_)+'°','fh']:null],620,40)};
   zieh(svg,fig,[{get:()=>S.C,set:P=>S.C=[kl(P[0],-2.6,2.6),kl(P[1],.3,2.1)]}],draw);draw();
   return {onStep:k=>{S.k=k;draw()}}});
 
 /* 3 Winkel am Kreis */
 folie(TH,'Winkel am Kreis und Satz des Thales',eng(figtxt('p3',
  st(1,'Die Sehne \\(AB\\) wird vom Mittelpunkt \\(M\\) aus unter dem <b class="cb">Zentriwinkel \\(\\varphi\\)</b> gesehen.')+
- st(2,'Von einem Punkt \\(P\\) auf dem Kreis aus sieht man sie unter dem <b class="ca">Peripheriewinkel \\(\\gamma\\)</b>. Er ist <b>halb so gross</b>.')+
+ st(2,'Von einem Punkt \\(P\\) auf dem <b>gegenüberliegenden Bogen</b> aus sieht man sie unter dem <b class="ca">Peripheriewinkel \\(\\gamma\\)</b>. Er ist <b>halb so gross</b>.')+
  formel(2,'\\(\\gamma = \\dfrac{\\varphi}{2}\\)','kl')+
  st(3,'\\(P\\) wandert auf dem Bogen: \\(\\gamma\\) <b>bleibt gleich</b>. Alle Peripheriewinkel über derselben Sehne und auf derselben Seite der Sehne sind gleich gross.')+
  st(4,'Ist \\(AB\\) ein Durchmesser, gilt \\(\\varphi = 180^\\circ\\) und damit \\(\\B{\\gamma = 90^\\circ}\\): der <b>Satz des Thales</b>.'),
@@ -542,7 +542,7 @@ folie(TH,'Besondere Linien im Dreieck',eng(figtxt('p4',
   const svg=r.querySelector('#p4'),fig=new Fig(svg,430,350,88),A=[-2.5,-1.4],B=[2.5,-1.4],S={C:[.7,1.7],v:0,k:0};
   const TXT=['<b class="ca">Mittelsenkrechte</b>: senkrecht durch die Seitenmitte. Schnittpunkt \\(\\B{U}\\) ist gleich weit von allen Ecken entfernt: Mittelpunkt des <b>Umkreises</b>.',
    '<b class="ca">Winkelhalbierende</b>: halbiert den Winkel. Schnittpunkt \\(\\B{I}\\) ist gleich weit von allen Seiten entfernt: Mittelpunkt des <b>Inkreises</b>.',
-   '<b class="ca">Höhe</b>: Lot von der Ecke auf die Gegenseite. Schnittpunkt \\(\\B{H}\\). Mit der Höhe rechnet man die Fläche: \\(A = \\dfrac{1}{2} \\cdot g \\cdot h\\).',
+   '<b class="ca">Höhe</b>: Lot von der Ecke auf die Gegenseite oder ihre Verlängerung. Schnittpunkt \\(\\B{H}\\). Mit der Höhe rechnet man die Fläche: \\(A = \\dfrac{1}{2} \\cdot g \\cdot h\\).',
    '<b class="ca">Seitenhalbierende</b>: auch Schwerelinie, von der Ecke zur Mitte der Gegenseite. Schnittpunkt \\(\\B{S}\\) ist der <b>Schwerpunkt</b>; er teilt jede Seitenhalbierende von der Ecke aus im Verhältnis \\(2 : 1\\).'];
   const draw=()=>{const C=S.C,v=S.v;fig.clear();mjHTML(r.querySelector('#t4'),TXT[v]);
     const E=[[B,C],[C,A],[A,B]],V=[A,B,C];let Z,nm;fig.poly([A,B,C],'tri');
@@ -644,10 +644,10 @@ folie(TH,'Viereck und Kreis',eng(figtxt('p8',
   const W0=[[200,320,55,130],[215,305,40,130]].map(a=>a.map(rad)),pk=w=>mul([Math.cos(w),Math.sin(w)],S.v?.8:R);
   const draw=()=>{const k=S.k,v=S.v,W=S.w,M=[0,0],R=v?.8:1.55;fig.u=v?187:150;fig.ox=v?300:330;fig.clear();T[v].forEach((t,i)=>mjHTML(q('#t8'+'abcd'[i]),t));fig.circle(M,R,'circ ek');
     if(v===0){const P=W.map(pk),n=['A','B','C','D'],wi=P.map((p,i)=>wkl(p,P[(i+3)%4],P[(i+1)%4]));
-      fig.poly(P,'tri');const r0=Math.round(deg(wi[0])),r1=Math.round(deg(wi[1]));
+      fig.poly(P,'tri');const r0=Math.round(deg(wi[0])),r1=Math.round(deg(wi[1])),r2=Math.round(deg(wi[2])),r3=Math.round(deg(wi[3]));
       if(k>=2){wk(fig,P[0],P[3],P[1],40,'wa','α');wk(fig,P[2],P[1],P[3],40,'wa','γ');wk(fig,P[1],P[0],P[2],40,'wb','β');wk(fig,P[3],P[2],P[0],40,'wb','δ')}
       P.forEach((p,i)=>{fig.dot(p,'pt drag',10);fig.text(mul(p,1.15),n[i],'lb')});
-      info(fig,k>=2?[['α + γ = '+r0+'° + '+(180-r0)+'°','fa'],['= 180°','fa'],['β + δ = '+r1+'° + '+(180-r1)+'°','fb'],['= 180°','fb']]:[],590,60)}
+      info(fig,k>=2?[['α + γ = '+r0+'° + '+r2+'°','fa'],['= '+(r0+r2)+'°'+(r0+r2===180?'':' (gerundet)'),'fa'],['β + δ = '+r1+'° + '+r3+'°','fb'],['= '+(r1+r3)+'°'+(r1+r3===180?'':' (gerundet)'),'fb']]:[],590,60)}
     else{const E=tangE(W,R),B=W.map(pk);
       fig.poly(E,'tri');const sd=E.map((e,i)=>len(sub(E[(i+1)%4],e)));
       if(k>=2)E.forEach((e,i)=>{const c=['a','b','h','c'][i];fig.line(e,B[(i+1)%4],'ln '+c);fig.line(e,B[i],'ln '+c)});
@@ -711,7 +711,7 @@ folie(TH,'Kreisteile: Bogen, Sektor, Segment, Kreisring',eng(figtxt('p10',
 /* 11 Zentrische Streckung */
 folie(TH,'Zentrische Streckung und Ähnlichkeit',eng(figtxt('p11',
  st(1,'Jeder Punkt wandert auf dem Strahl durch das Zentrum \\(\\B{Z}\\). Sein Abstand von \\(Z\\) wird mit dem <b>Streckfaktor \\(\\B{k}\\)</b> multipliziert.')+
- st(2,'Alle <b>Längen</b> werden \\(k\\)-mal so gross, alle <b>Winkel</b> bleiben gleich, Bild und Original sind parallel. Die Figuren sind <b>ähnlich</b>.')+
+ st(2,'Alle <b>Längen</b> werden \\(|k|\\)-mal so gross, alle <b>Winkel</b> bleiben gleich, Bildstrecke und Originalstrecke sind parallel. Die Figuren sind <b>ähnlich</b>.')+
  st(3,'Die <b>Fläche</b> wird \\(k^2\\)-mal so gross (Volumen: \\(k^3\\)-mal).')+
  formel(3,'\\(\\text{Längen} \\cdot k\\) &nbsp; \\(\\text{Flächen} \\cdot k^2\\)','k2')+
  st(4,'Ist \\(k\\) <b>negativ</b>, liegt das Bild auf der anderen Seite von \\(Z\\) und ist um \\(180^\\circ\\) gedreht.'),
@@ -748,7 +748,7 @@ folie(TH,'Strahlensätze',eng(figtxt('p12',
     fig.dot(O,'pt gn',8);fig.text(O,'S','lb fh',x?0:-14,x?-22:22);
     [[A,'A',1],[B,'B',1],[A2,'A′',0],[B2,'B′',0]].forEach(([P,n,dr])=>{fig.dot(P,dr?'pt drag':'pt',dr?10:6);const un=x&&!dr;fig.text(P,n,'lb',n[0]==='A'?10:(un?16:-16),n[0]==='A'?(un?-18:26):(un?22:-22))});
     const SA=len(A),SB=len(B),AB=len(sub(B,A));
-    info(fig,[k>=2?['SA′ : SA = '+f(SA*at,2)+' : '+f(SA,2)+' = '+f(at,2),'kl fb']:['SA = '+f(SA,2)+', SA′ = '+f(SA*at,2),'kl'],k>=2?['SB′ : SB = '+f(SB*at,2)+' : '+f(SB,2)+' = '+f(at,2),'kl fb']:['SB = '+f(SB,2)+', SB′ = '+f(SB*at,2),'kl'],k>=3?['A′B′ : AB = '+f(AB*at,2)+' : '+f(AB,2)+' = '+f(at,2),'kl fb']:null,k>=3?['AA′ : SA = '+f(Math.abs(t-1),2)+' (falsch)','fr kl']:null],30,30)};
+    info(fig,[k>=2?['SA′ : SA = '+f(SA*at,2)+' : '+f(SA,2)+' = '+f(at,2),'kl fb']:['SA = '+f(SA,2)+', SA′ = '+f(SA*at,2),'kl'],k>=2?['SB′ : SB = '+f(SB*at,2)+' : '+f(SB,2)+' = '+f(at,2),'kl fb']:['SB = '+f(SB,2)+', SB′ = '+f(SB*at,2),'kl'],k>=3?['A′B′ : AB = '+f(AB*at,2)+' : '+f(AB,2)+' = '+f(at,2),'kl fb']:null,k>=3?['A′B′ : AB ≠ AA′ : SA = '+f(Math.abs(t-1),2),'fr kl']:null],30,30)};
   sl(r,'r12',v=>{S.tv=v;draw()});wahlAn(r,'w12',v=>{S.x=v;draw()});
   zieh(svg,fig,[{get:()=>S.A,set:P=>S.A=[kl(P[0],1.8,3.2),kl(P[1],-.2,.6)]},{get:()=>S.B,set:P=>S.B=[kl(P[0],1.4,2.3),kl(P[1],1.0,1.5)]}],draw);draw();
   return {onStep:k=>{S.k=k;draw()}}});
@@ -780,8 +780,8 @@ folie(TH,'Strecken teilen',eng(figtxt('p13',
 folie(TH,'Goldener Schnitt',eng(figtxt('p14',
  st(1,'\\(T\\) teilt die Strecke \\(a\\) in den längeren Teil <b class=\"ca\">\\(x\\) (Major)</b> und den kürzeren Teil <b class=\"cb\">\\(a - x\\) (Minor)</b>. Verschiebe \\(T\\), bis beide Verhältnisse gleich sind.')+
  formel(1,'\\((a - x) : x = x : a\\)','kl')+
- st(2,'<b>Konstruktion:</b> rechtwinkliges Dreieck mit den Katheten \\(a\\) und \\(\\dfrac{a}{2}\\). Der Kreis um \\(P\\) durch \\(B\\) und der Kreis um \\(A\\) durch \\(Q\\) liefern \\(T\\).')+
- st(3,'<b>Rechnung:</b> Nach Pythagoras ist \\(AP = \\sqrt{5} \\cdot \\dfrac{a}{2}\\). Davon geht \\(PQ = \\dfrac{a}{2}\\) weg. Der Minor ist \\(a - x \\approx 0.382 \\cdot a\\).')+
+ st(2,'<b>Konstruktion:</b> rechtwinkliges Dreieck \\(ABP\\) mit den Katheten \\(AB = a\\) und \\(BP = \\dfrac{a}{2}\\). Der Kreis um \\(P\\) durch \\(B\\) schneidet \\(AP\\) in \\(Q\\), der Kreis um \\(A\\) durch \\(Q\\) schneidet \\(AB\\) in \\(T\\).')+
+ st(3,'<b>Rechnung:</b> Nach Pythagoras ist \\(AP = \\sqrt{5} \\cdot \\dfrac{a}{2}\\). Davon geht \\(PQ = \\dfrac{a}{2}\\) weg; übrig bleibt \\(AQ = x\\). Der Minor ist \\(a - x \\approx 0.382 \\cdot a\\).')+
  formel(3,'\\(x = \\dfrac{a}{2} \\cdot (\\sqrt{5} - 1) \\approx 0.618 \\cdot a\\)','k2')+
  st(4,'Trägt man den Minor auf dem Major ab, ist dieser wieder im Goldenen Schnitt geteilt: <b>stetige Teilung</b>.'),
  ctl(regler('r14','Lage von \\(T\\)',.5,.8,.5,.002)))),4,r=>{
@@ -801,7 +801,7 @@ folie(TH,'Goldener Schnitt',eng(figtxt('p14',
   return {onStep:(k,p)=>{S.k=k;e.disabled=k>=2;if(k>=2&&Math.abs(S.x-G)>.003)tween(S,'x',G,1200,draw);else draw()}}});
 
 /* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
-const LOE=["\\(145^\\circ\\), \\(35^\\circ\\) und \\(145^\\circ\\) (Scheitelwinkel gleich, Nebenwinkel ergänzen auf \\(180^\\circ\\)).", "\\(\\beta = 180^\\circ - 48^\\circ - 77^\\circ = 55^\\circ\\). Aussenwinkel bei \\(B\\) = \\(\\alpha + \\gamma = 125^\\circ\\).", "\\(\\gamma = 70^\\circ\\). \\(PA = PB\\) gilt, wenn \\(P\\) auf der Mittelsenkrechten von \\(AB\\) liegt: oben in der Mitte des Bogens.", "Für gleichseitige Dreiecke. Probiere es: Ziehe \\(C\\) über der Mitte von \\(AB\\) nach oben, bis der Punkt einrastet, und wechsle dann die Linien. Im gleichschenkligen Dreieck liegen die vier Punkte auf der Symmetrieachse.", "sSw: Der Winkel \\(\\alpha\\) liegt der kürzeren Seite \\(a\\) gegenüber. Es gibt zwei Dreiecke.", "Mittelparallele \\(m = (27 + 13) : 2 = 20\\text{ cm}\\), also \\(A = 20 \\cdot 8.5 = 170\\text{ cm}^2\\).", "Zentriwinkel \\(180^\\circ - 150^\\circ = 30^\\circ\\), also \\(n = 360^\\circ : 30^\\circ = 12\\): das Zwölfeck.", "Nein und nein. Ein Rechteck hat nur als Quadrat einen Inkreis, ein Rhombus nur als Quadrat einen Umkreis. Jedes Rechteck ist aber ein Sehnenviereck, jeder Rhombus ein Tangentenviereck.", "\\(r = 20 : (2\\pi) \\approx 3.18\\text{ cm}\\), \\(A = \\pi \\cdot r^2 \\approx 31.8\\text{ cm}^2\\). Kürzer: \\(A = u^2 : (4\\pi)\\).", "Bei \\(\\varphi = 360^\\circ : (2\\pi) \\approx 57.3^\\circ\\). Das ist der Winkel \\(1\\) im Bogenmass.", "\\(k = 1.41\\), also Fläche \\(\\cdot\\, k^2 \\approx 2\\). Die Fläche verdoppelt sich (A4 auf A3).", "\\(h : 14 = 1.80 : 2.40\\), also \\(h = 10.5\\text{ m}\\).", "Innen: \\(\\dfrac{5}{7}\\) und \\(\\dfrac{2}{7}\\) von \\(21\\text{ cm}\\), also \\(15\\text{ cm}\\) und \\(6\\text{ cm}\\). Aussen: \\(AT = \\dfrac{5}{3} \\cdot 21\\text{ cm} = 35\\text{ cm}\\) und \\(BT = \\dfrac{2}{3} \\cdot 21\\text{ cm} = 14\\text{ cm}\\).", "Major \\(0.618 \\cdot 2.40\\text{ m} \\approx 1.48\\text{ m}\\), Minor \\(\\approx 0.92\\text{ m}\\). Die Teilung liegt auf \\(1.48\\text{ m}\\) oder auf \\(0.92\\text{ m}\\) Höhe."];
+const LOE=["\\(145^\\circ\\), \\(35^\\circ\\) und \\(145^\\circ\\) (Scheitelwinkel gleich, Nebenwinkel ergänzen auf \\(180^\\circ\\)).", "\\(\\beta = 180^\\circ - 48^\\circ - 77^\\circ = 55^\\circ\\). Aussenwinkel bei \\(B\\) = \\(\\alpha + \\gamma = 125^\\circ\\).", "\\(\\gamma = 70^\\circ\\). \\(PA = PB\\) gilt, wenn \\(P\\) auf der Mittelsenkrechten von \\(AB\\) liegt: oben in der Mitte des Bogens.", "Für gleichseitige Dreiecke. Probiere es: Ziehe \\(C\\) über der Mitte von \\(AB\\) nach oben, bis der Punkt einrastet, und wechsle dann die Linien. Im gleichschenkligen Dreieck liegen die vier Punkte auf der Symmetrieachse.", "sSw: Der Winkel \\(\\alpha\\) liegt der kürzeren Seite \\(a\\) gegenüber. Der Kreis um \\(C\\) mit Radius \\(5\\text{ cm}\\) schneidet den freien Schenkel von \\(\\alpha\\) zweimal (Abstand von \\(C\\) zum Schenkel \\(\\approx 4.50\\text{ cm}\\), kürzer als \\(a\\)): Es gibt zwei Dreiecke.", "Mittelparallele \\(m = (27 + 13) : 2 = 20\\text{ cm}\\), also \\(A = 20 \\cdot 8.5 = 170\\text{ cm}^2\\).", "Zentriwinkel \\(180^\\circ - 150^\\circ = 30^\\circ\\), also \\(n = 360^\\circ : 30^\\circ = 12\\): das Zwölfeck.", "Nein und nein. Ein Rechteck hat nur als Quadrat einen Inkreis, ein Rhombus nur als Quadrat einen Umkreis. Jedes Rechteck ist aber ein Sehnenviereck, jeder Rhombus ein Tangentenviereck.", "\\(r = 20 : (2\\pi) \\approx 3.18\\text{ cm}\\), \\(A = \\pi \\cdot r^2 \\approx 31.8\\text{ cm}^2\\). Kürzer: \\(A = u^2 : (4\\pi)\\).", "Aus \\(\\dfrac{\\varphi}{360^\\circ} \\cdot 2\\pi r = r\\) folgt \\(\\varphi = 360^\\circ : (2\\pi) \\approx 57.3^\\circ\\). Das ist der Winkel \\(1\\) im Bogenmass.", "\\(k = 1.41\\), also Fläche \\(\\cdot\\, k^2 \\approx 2\\). Die Fläche verdoppelt sich (A4 auf A3).", "\\(h : 14 = 1.80 : 2.40\\), also \\(h = 10.5\\text{ m}\\).", "Innen: \\(\\dfrac{5}{7}\\) und \\(\\dfrac{2}{7}\\) von \\(21\\text{ cm}\\), also \\(15\\text{ cm}\\) und \\(6\\text{ cm}\\). Aussen: \\(AT = \\dfrac{5}{3} \\cdot 21\\text{ cm} = 35\\text{ cm}\\) und \\(BT = \\dfrac{2}{3} \\cdot 21\\text{ cm} = 14\\text{ cm}\\).", "Major \\(0.618 \\cdot 2.40\\text{ m} \\approx 1.48\\text{ m}\\), Minor \\(\\approx 0.92\\text{ m}\\). Die Teilung liegt auf \\(1.48\\text{ m}\\) oder auf \\(0.92\\text{ m}\\) Höhe."];
 const AUF=["Zeichne zwei Geraden, die sich unter \\(35^\\circ\\) schneiden. Wie gross sind die anderen drei Winkel?", "Ein Dreieck hat \\(\\alpha = 48^\\circ\\) und \\(\\gamma = 77^\\circ\\). Wie gross sind \\(\\beta\\) und der Aussenwinkel bei \\(B\\)?", "Stelle \\(\\varphi = 140^\\circ\\) ein. Wie gross ist \\(\\gamma\\)? Wo liegt \\(P\\), wenn \\(PA = PB\\) gilt?", "Für welche Dreiecke fallen alle vier besonderen Punkte zusammen?", "Gegeben: \\(a = 5\\text{ cm}\\), \\(b = 7\\text{ cm}\\), \\(\\alpha = 40^\\circ\\). Welcher Fall ist das, und wie viele Dreiecke gibt es?", "Ein Trapez hat \\(a = 27\\text{ cm}\\), \\(c = 13\\text{ cm}\\), \\(h = 8.5\\text{ cm}\\). Berechne die Fläche zuerst im Kopf über die Mittelparallele.", "Welches regelmässige Vieleck hat den Innenwinkel \\(150^\\circ\\)?", "Ist jedes Rechteck ein Tangentenviereck? Ist jeder Rhombus ein Sehnenviereck?", "Ein Kreis hat den Umfang \\(20\\text{ cm}\\). Wie gross ist seine Fläche?", "Bei welchem Zentriwinkel ist der Bogen so lang wie der Radius?", "Ein Foto wird mit \\(141\\,\\%\\) kopiert. Wie verändert sich seine Fläche?", "Ein \\(1.80\\text{ m}\\) grosser Mensch wirft einen \\(2.40\\text{ m}\\) langen Schatten, ein Baum einen von \\(14\\text{ m}\\). Wie hoch ist der Baum?", "Eine Strecke von \\(21\\text{ cm}\\) wird im Verhältnis \\(5 : 2\\) geteilt. Wie lang sind \\(AT\\) und \\(BT\\) bei innerer, wie lang bei äusserer Teilung?", "Eine \\(2.40\\text{ m}\\) hohe Wand soll im Goldenen Schnitt geteilt werden. In welcher Höhe liegt die Teilung?"];
 // Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema (Wunsch vom 30.11.2026)
 const TS={g:['g5-1-grundlagen','5.1 Grundlagen'],a:['g5-2a-dreiecke','5.2a Dreiecke'],b:['g5-2b-vierecke','5.2b Vierecke'],c:['g5-2c-kreis-und-kreisteile','5.2c Kreis und Kreisteile'],d:['g5-2d-zentrische-streckung-aehnlichkeit','5.2d Zentrische Streckung und Ähnlichkeit']};
