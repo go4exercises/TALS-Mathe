@@ -39,7 +39,7 @@ for (const [fl, F] of Object.entries(K.FALL)) {
   }
   for (const v of kombis) {
     const R = K.loese(fl, v);
-    const fall = { fl, v, ok: R.ok };
+    const fall = { fl, v, ok: R.ok, tang: !!R.tang };
     if (R.ok) {
       for (const k of ['a', 'b', 'c', 'al', 'be', 'ga', 'c2', 'be2', 'ga2']) if (k in R) fall[k] = R[k];
       for (const k of Object.keys(v)) {
@@ -59,7 +59,7 @@ for (const [fl, F] of Object.entries(K.FALL)) {
         const wert = k.length > 1 ? K.f(K.deg(R[k]), 1) : K.f(R[k], 2);
         if (!text.includes(wert)) melde('Rechenweg nennt einen berechneten Wert nicht', fl + ' ' + JSON.stringify(v) + ' ' + k + ' = ' + wert);
       }
-      if (fl === 'sSw') for (const [k, n] of [['be2', 1], ['ga2', 1], ['c2', 2]]) {
+      if (fl === 'sSw' && !R.tang) for (const [k, n] of [['be2', 1], ['ga2', 1], ['c2', 2]]) {
         const wert = n === 1 ? K.f(K.deg(R[k]), 1) : K.f(R[k], 2);
         if (!text.includes(wert)) melde('Rechenweg nennt die zweite Lösung nicht', fl + ' ' + JSON.stringify(v) + ' ' + k);
       }
@@ -116,7 +116,7 @@ for F in faelle:
         a, b, al = v['a'], v['b'], v['al'] * D
         ts = strahl_kreis(al, (b, 0), a)
         if fl == 'SsW' and a > b: erg = [stuecke((0, 0), (t * math.cos(al), t * math.sin(al)), (b, 0)) for t in ts]
-        if fl == 'sSw' and a < b and len(ts) == 2: erg = [stuecke((0, 0), (t * math.cos(al), t * math.sin(al)), (b, 0)) for t in ts]
+        if fl == 'sSw' and a < b and ts: erg = [stuecke((0, 0), (t * math.cos(al), t * math.sin(al)), (b, 0)) for t in ts]
     if bool(erg) != F['ok']:
         fehler.append(['python: Dreieck ja/nein weicht ab', fl + ' ' + json.dumps(v) + ' JS ' + str(F['ok']) + ', python ' + str(len(erg))])
         continue
@@ -125,7 +125,8 @@ for F in faelle:
     for k in ('a', 'b', 'c', 'al', 'be', 'ga'):
         if abs(F[k] - erg[0][k]) > 1e-7: fehler.append(['python: ' + k + ' weicht ab', fl + ' ' + json.dumps(v) + ' JS %.6f python %.6f' % (F[k], erg[0][k])])
     if abs(F['al'] + F['be'] + F['ga'] - math.pi) > 1e-9: fehler.append(['Winkelsumme nicht 180°', fl + ' ' + json.dumps(v)])
-    if fl == 'sSw':
+    if fl == 'sSw' and (len(erg) == 1) != F['tang']: fehler.append(['python: Anzahl Lösungen sSw weicht ab', fl + ' ' + json.dumps(v)])
+    if fl == 'sSw' and len(erg) == 2:
         for k, kp in (('c2', 'c'), ('be2', 'be'), ('ga2', 'ga')):
             if abs(F[k] - erg[1][kp]) > 1e-7: fehler.append(['python: zweite Lösung ' + k + ' weicht ab', fl + ' ' + json.dumps(v)])
 json.dump(fehler, sys.stdout)
