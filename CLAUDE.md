@@ -62,64 +62,18 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   einen Zähler, der 0 bleiben muss (Muster `STATISTIK.widerspruch` im Systemtrainer), sonst sieht der Selbsttest den
   Fehler nie. Notationstrainer: Karten nennen das Ergebnis, jede Lösung vor dem Eintrag mit `python3` nachrechnen;
   sein `localStorage`-Schlüssel ist in `rechtliches.html` genannt.
-- `leitprogramme/` — 23 Seiten zum selbstständigen Durcharbeiten, je eine
-  eigenständige Seite mit eigenem `<style>` (wie `clips/`, darum vom Skelett-Check
-  ausgenommen). Schriften über `../schriften.css`, MathJax über
-  `../vendor/mathjax/tex-svg.js` — **kein fremder Host**. Farben, Kopf, Fuss und
-  Clip-Bühne werden von der Site *geerbt*, nicht kopiert. Die Übersicht
-  `leitprogramme.html` wird von Hand gepflegt. **Seit dem 06.10.2026 sind dort nur die
-  neuen Leitprogramme mit Clips, Animationen und Kontrollfragen sichtbar** (Liste in `leitprogramme.html`). Die fünf älteren (`potenzen`, `uebungspruefung-1`, `trigo2`, seit 08.10.2026 `planimetrie`, abgelöst durch je ein
-  Leitprogramm zu 5.2a–d, und seit 12.10.2026 `lineare-quadratische-gleichungen`, abgelöst durch je eines zu 2.2a und
-  2.2b; `quadratische-gleichungen` und `gleichungssysteme` sind seither neu gebaut und sichtbar) bleiben als Dateien bestehen, seit
-  30.11.2026 aber nicht mehr in `leitprogramme.html` verlinkt (nur noch über ihre Adresse erreichbar); sie tragen `noindex` und fehlen
-  im Suchindex. Die Indexseite zeigt neben jeder Themenseite mit Leitprogramm eine
-  kleine Pille «LP» (`.karte-lp`/`.lp-link` in `index.html`). Die zwei Arten:
-  - *nach Thema* (21, davon 18 sichtbar, Liste in `leitprogramme.html`)
-    — Vorwissenstest, 4–5 Kapitel,
-    Gesamttest. `quadratische-funktionen.html` ist das Vorbild für neue (Kapitelmuster mit
-    Einführungs- und Kontrollclip, Animation mit Aufgabenleiste, Übungen mit Rückmeldung,
-    Gesamttest und Bewertungspaket als PDF aus LaTeX unter `downloads/leitprogramme/`).
-    Aufbau, Didaktik und Technik: **`HOWTO-leitprogramme.md`** (seit 02.10.2026 Gesamtfassung;
-    Vorbild `quadratische-funktionen.html`, Bauskript unter `scripts/lp/quadratische-funktionen/`;
-    `lineare-funktionen.html` ist nach demselben Muster gebaut, mit **bewegten Geraden** in
-    den Clips und Fragen beider Typen — Bauskripte unter `scripts/lp/lineare-funktionen/`).
-    Extern gebaute Datei hereinholen: dort §12, Punkt für Punkt.
-    **Vor der Freischaltung** unabhängig prüfen: Skill `/lp-pruefung leitprogramme/<name>.html`
-    (§15, drei Agenten gegen die Prüfliste, Befunde nach `TODO.md`); Prüfwerkzeuge
-    `.claude/tools/pruef-uebungen.mjs`, `pruef-formelsatz.mjs`, `pruef-leiste.mjs`, `pruef-fragen.mjs`, `sprechzeiten.py`.
-  - *nach Prüfungsbogen* (2: `uebungspruefung-1.html`, `trigo2.html`) — jede
-    Teilaufgabe mit eigenem
-    Clip, Musterlösung und Punktezeile. Der ganze Weg vom PDF zur Seite steht in
-    **`HOWTO-uebungspruefung.md`**; er hat eigene Fallstricke (verlorene Hoch- und
-    Überstriche in der PDF-Extraktion, `"probe": true` an den Clips).
-  **Ein Leitprogramm hängt an fünf Stellen**: Pille «LP» auf der Indexseite, eine Kachel je Leitprogramm in `leitprogramme.html` (führt zum Leitprogramm; darauf je Themenseite ihr Titel und eine Pille mit der Nummer wie `g5.2a`, die zur Themenseite führt; nach Fach und Themenbereich gegliedert, nach Nummer sortiert), Eintrag
-  in `scripts/build-seo.py` (Sitemap), in `scripts/build-suchindex.py` (Volltext­suche)
-  und ein Kasten «🧭 Lieber geführt?» auf der Themenseite nach den Lernzielen.
-  Fehlt eine, ist die Seite entweder unsichtbar oder unauffindbar. Die `"probe": true`
-  an den Prüfungsclips bleibt davon unberührt — sie hält die Clips aus der Bibliothek,
-  nicht die Seite aus der Site.
-
-  Das Verbindliche für beide: STYLEGUIDE §6.5.
-- `clips/` — Drehbücher, alle vertont: die einen in `clips.json`, die anderen mit `"probe": true`
-  (Prüfungsclips und Clips der Leitprogramme nach Thema), die im zugehörigen Leitprogramm stehen und
-  weder in `clips.json` noch auf einer Lektionsseite auftauchen. Die Clips der *sichtbaren* Leitprogramme zeigt
-  `clips.html` seit 06.10.2026 trotzdem: je Themenseite eine Tabelle Animationen · Leitprogramm · Weitere Clips
-  (`scripts/clips_bibliothek.py`, HOWTO-clips «Bibliotheksseite»). **46 der 47 Themenseiten tragen Clips** (ohne: `g4-0`). Von Hand geschrieben wird nur das Drehbuch `clips/<name>.json`;
-  `.html`, `sprechertext-*.txt`, `clips.json` und die Blöcke auf den Lektionsseiten
-  sind **generiert**. Der Bauer `scripts/build-clips.py` ist seit 07.10.2026 **derselbe Code wie in
-  Physik**, verschieden sind nur Einstellungen am Dateianfang (HOWTO-clips «Ein Bauer für beide Fächer»);
-  eine Korrektur daran gehört darum auch nach `TODO-schwesterprojekt.md`. Formeln stehen in LaTeX — Kleiner/Grösser als `\lt` und `\gt`,
-  nicht als HTML-Entität. Vollständig in `HOWTO-clips.md`, das Verbindliche in
-  STYLEGUIDE §6.4.
-  **Animationsclips** (`animation`, Reihe «Animationen erklärt»): je Animation einer, «▶ Clip» in ihrer Titelzeile. Wie in
-  `HOWTO-clips.md`, «Bild einer Animation».
-  **Rechner-Clips** (`werkzeug: true`) sind ein eigener Strang:
-  keine eigene Reihe, sondern letzter Clip der Reihe, deren Stoff sie bedienen. **Jede
-  Angabe zum TI-30X Pro MathPrint gehört nachgeschlagen**: zuerst in der TI-Online-Hilfe
-  (Bildschirmfotos, Kapitel zu Lösern, Matrizen, Vektoren), dann im PDF-Handbuch — Links
-  und Rezept in `HOWTO-clips.md` («Rechneranzeige»). Was in beiden nicht steht, kommt
-  nicht in einen Clip, sondern nach `TODO-ti30x-am-geraet.md` (seit 30.09.2026 gelöscht,
-  alle Fragen geklärt; bei der nächsten offenen Frage neu anlegen).
+- `leitprogramme/` — Seiten zum selbstständigen Durcharbeiten, je eigenständig mit eigenem `<style>` (vom
+  Skelett-Check ausgenommen). **Einzelheiten in `leitprogramme/CLAUDE.md`** — vor jeder Arbeit an einem
+  Leitprogramm lesen, auch wenn nur `index.html`, `leitprogramme.html` oder `scripts/lp/` berührt wird.
+  **Ein Leitprogramm hängt an fünf Stellen** (Pille «LP» auf der Indexseite, Kachel in `leitprogramme.html`,
+  `scripts/build-seo.py`, `scripts/build-suchindex.py`, Kasten «🧭 Lieber geführt?» auf der Themenseite);
+  fehlt eine, ist die Seite unsichtbar oder unauffindbar. Anleitung: `HOWTO-leitprogramme.md`,
+  `HOWTO-uebungspruefung.md`; vor der Freischaltung Skill `/lp-pruefung`. Verbindlich: STYLEGUIDE §6.5.
+- `clips/` — Drehbücher, alle vertont. **Einzelheiten in `clips/CLAUDE.md`** — vor jeder Arbeit an Clips lesen.
+  Von Hand geschrieben wird nur das Drehbuch `clips/<name>.json`; `.html`, `sprechertext-*.txt`, `clips.json`
+  und die Clip-Blöcke auf den Lektionsseiten sind **generiert** (`scripts/build-clips.py`, derselbe Code wie in
+  Physik — Korrekturen daran auch nach `TODO-schwesterprojekt.md`). **Jede Angabe zum TI-30X Pro MathPrint
+  gehört nachgeschlagen**, nie aus dem Gedächtnis. Anleitung: `HOWTO-clips.md`, verbindlich: STYLEGUIDE §6.4.
 - `schriften.css` + `schriften/` — lokal ausgelieferte Schriften (Fontsource 5.3.0,
   OFL). `vendor/mathjax/` — MathJax 3.2.2 (Apache 2.0). **Keine Seite lädt etwas von
   einem fremden Host**; Details und Fallstricke in STYLEGUIDE §5.3.1. Umgestellt wird
