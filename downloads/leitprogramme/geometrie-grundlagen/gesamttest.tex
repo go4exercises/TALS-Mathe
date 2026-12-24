@@ -1,0 +1,108 @@
+% Gesamttest «Geometrie-Grundlagen» — Quelle des PDFs (python3 scripts/build-lp-pdf.py leitprogramme/geometrie-grundlagen/).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet
+% (scripts/lp/geometrie-grundlagen/zahlen.py, 24.12.2026).
+% Ein Teil: RLP 5.1 trägt keinen Vermerk «auch ohne Hilfsmittel», der Taschenrechner ist überall erlaubt.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Geometrie-Grundlagen}
+\renewcommand{\lpteilgebiet}{5.1}
+\renewcommand{\lpbereich}{Grundlagenfach}
+\renewcommand{\lpfuss}{Gesamttest · 25 Punkte}
+\hyphenation{Scheitel-winkel Neben-winkel Stufen-winkel Wechsel-winkel Höhen-unter-schied Supplement-winkel}
+\usetikzlibrary{calc}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 25
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 30 Minuten. \textbf{Hilfsmittel:} Taschenrechner erlaubt (RLP 5.1 trägt keinen Vermerk «auch ohne Hilfsmittel»).
+Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg. Wo eine Skizze verlangt ist, gehört sie zur Lösung.
+Winkel in Radiant: Wo «gekürztes Vielfaches von $\pi$» verlangt ist, zählt nur der gekürzte Bruch; sonst zählt jede richtige
+Schreibweise (Vielfaches von $\pi$ oder Dezimalzahl). Gerundete Werte auf zwei Dezimalen.
+Figuren sind Skizzen, nicht massstäblich.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Kapitel 1 bis 4}{Taschenrechner erlaubt · 25 Punkte}
+
+\begin{lpaufgabe}{G1}{Winkel an Parallelen}{4 P}
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+Die Geraden $g$ und $h$ sind parallel. Eine dritte Gerade schneidet beide; der markierte Winkel unter $g$ misst $122^\circ$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Bestimme $\beta$ und $\gamma$. Nenne jedes Winkelpaar, das du benutzt (zum Beispiel «Nebenwinkel von \ldots»).
+  Ein Wert ohne Winkelpaar zählt nicht.
+\item Wie gross ist der Komplementwinkel von $\gamma$?
+\item Mia sagt: «Stufenwinkel sind immer gleich gross.» Stimmt das? Begründe in einem Satz.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.92]
+  \coordinate (P) at (0,0); \coordinate (Q) at (1.063,2);
+  \fill[lporange!30] (P) -- ++(242:0.55) arc (242:360:0.55) -- cycle; \draw[lporange,thick] (P) ++(242:0.55) arc (242:360:0.55);
+  \foreach \a/\b in {62/180,180/242} {\draw[lpgrau] (Q) ++(\a:0.5) arc (\a:\b:0.5);}
+  \draw[lpblau,thick] (-2.4,0) -- (3.4,0) node[right] {$g$}; \draw[lpblau,thick] (-2.4,2) -- (3.4,2) node[right] {$h$};
+  \draw[thick] ($(P)+(62:-1.3)$) -- ($(Q)+(62:1.3)$);
+  \node at ($(P)+(301:0.98)$) {\small $122^\circ$};
+  \node at ($(Q)+(121:0.8)$) {\small $\beta$}; \node at ($(Q)+(211:0.85)$) {\small $\gamma$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Grad und Radiant}{5 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Schreib $84^\circ$ in Radiant, als gekürztes Vielfaches von $\pi$.
+\item Wie viel Grad sind $\tfrac{11\pi}{12}$?
+\item Wie viel Grad sind $4\,\text{rad}$? Runde auf zwei Dezimalen.
+\item Ein Kreis hat den Radius $1$. Wie lang ist der Bogen, der zum Winkel $4\,\text{rad}$ gehört? Ist er länger oder kürzer als der halbe Kreis? Begründe.
+\item Zwei Winkel, $\tfrac{\pi}{4}$ und $50^\circ$, werden aneinandergelegt. Gib den ganzen Winkel in Grad \emph{und} in Radiant an.
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Zwei Geraden, ein Winkel in Radiant}{3 P}
+Zwei Geraden schneiden sich. Einer der vier Winkel misst $\tfrac{13\pi}{20}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Gib die anderen drei Winkel in Radiant an und nenne je das Winkelpaar.
+\item Wie viel Grad misst der kleinste der vier Winkel?
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Luftlinie einer Wanderung}{6 P}
+Lea wandert $3\,\text{km}$ geradeaus nach Osten. Dann dreht sie um $35^\circ$ nach rechts und wandert $1.6\,\text{km}$ weiter.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Zeichne eine Skizze: beide Wegstücke, den Drehwinkel, alle gegebenen Grössen und die Luftlinie $d$ vom Start zum Ziel.
+\item Wie gross ist der Winkel im Dreieck Start–Wendepunkt–Ziel am Wendepunkt?
+\item Zwischen welchen zwei Schranken liegt die Luftlinie bei diesen Wegstücken für \emph{jeden} Drehwinkel?
+\item Tim erhält $d \approx 4.41\,\text{km}$, Mia $d \approx 5.1\,\text{km}$. Was sagen deine Schranken zu den beiden Resultaten?
+  Ist damit eines der beiden als richtig bewiesen? Begründe.
+\end{enumerate}
+\lpplatz{11}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Seilbahn}{4 P}
+Die Talstation einer Seilbahn liegt auf $1150\,\text{m}$ über Meer, die Bergstation auf $1870\,\text{m}$. Auf der Karte
+(waagrecht gemessen) liegen die Stationen $960\,\text{m}$ auseinander. Das Seil wird als gerade Strecke angenommen.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Zeichne eine Skizze mit einer Hilfslinie, die ein rechtwinkliges Dreieck erzeugt, und beschrifte sie.
+\item Berechne die Länge des Seils.
+\item Jemand erhält für das Seil $2102\,\text{m}$. Zeig mit einer Abschätzung an deiner Skizze, dass das nicht stimmen kann.
+\end{enumerate}
+\lpplatz{10}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Bildschirm}{3 P}
+Ein rechteckiger Bildschirm ist $62\,\text{cm}$ breit und $35\,\text{cm}$ hoch.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Jemand gibt die Fläche mit $21\,700\,\text{cm}^2$ an. Zeig mit einem Überschlag, dass das nicht stimmen kann, und schreib den Überschlag auf.
+\item Jemand rechnet für die Diagonale $\sqrt{62^2 - 35^2} \approx 51.18\,\text{cm}$. Begründe, \emph{ohne die Diagonale auszurechnen},
+  warum dieses Resultat nicht stimmen kann.
+\item Der Winkel zwischen der Diagonalen und der langen Seite wird mit $0.51\,\text{rad}$ angegeben. Rechne in Grad um und
+  beurteile — an einer Skizze oder in Worten —, ob der Wert plausibel ist.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+\end{document}

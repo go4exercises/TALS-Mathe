@@ -446,6 +446,12 @@ SEITEN = {
    titel='Leitprogramm Datenanalyse: Grundlagen — Stichprobe, Rangliste, Tabellenkalkulation, Datenqualität',
    beschreibung='Leitprogramm zu den Grundlagen der Datenanalyse nach RLP GF 4.1: Grundgesamtheit und Stichprobe, Urliste und Rangliste, Formeln der Tabellenkalkulation und Datenqualität beurteilen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Datenanalyse', 'Stichprobe', 'Rangliste', 'Tabellenkalkulation', 'Datenqualität', 'Leitprogramm']),
+ 'leitprogramme/geometrie-grundlagen.html': dict(
+   ort='Leitprogramm · Geometrie: Grundlagen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Geometrie: Grundlagen — Winkelpaare, Grad und Radiant, Skizze, Plausibilität',
+   beschreibung='Leitprogramm zu den Grundlagen der Geometrie nach RLP GF 5.1: Winkelpaare an Geraden und Parallelen, Grad und Radiant umrechnen, vom Text zur Skizze und Resultate auf Plausibilität prüfen — mit Clips, Arbeitsbereichen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Geometrie', 'Winkelpaare', 'Radiant', 'Skizze', 'Plausibilität', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

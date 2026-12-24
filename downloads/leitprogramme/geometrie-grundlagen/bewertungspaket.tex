@@ -1,0 +1,195 @@
+% Bewertungspaket zum Gesamttest «Geometrie-Grundlagen» — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py leitprogramme/geometrie-grundlagen/).
+% Ganze Punkte je Teilschritt; Werte mit python3 nachgerechnet (scripts/lp/geometrie-grundlagen/zahlen.py, 24.12.2026,
+% Fehlerfälle eingeschlossen). Aufbau wie dreiecke/bewertungspaket.tex: eine Regel für (E) und Folgepunkte
+% (auch: kein Folgepunkt aus Unmöglichem).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Geometrie-Grundlagen}
+\renewcommand{\lpbereich}{Grundlagenfach}
+\renewcommand{\lpteilgebiet}{5.1}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\newcommand{\A}{\,{\footnotesize\bfseries\color{lpblau}(A)}}
+\hyphenation{Scheitel-winkel Neben-winkel Stufen-winkel Wechsel-winkel Höhen-unter-schied Supplement-winkel}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Skizze und Rechenweg, ohne dieses Paket; der Taschenrechner ist erlaubt.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\newpage
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[breakable,colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Geometrie-Grundlagen» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\smallskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G6 zuerst ab, was du in meiner Lösung liest — Rechenweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Ausnahme: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt. Auch die Folgepunkte entfallen, wenn mein eigenes Zwischenergebnis unmöglich ist (etwa eine Kathete, die länger ist als die Hypotenuse) — Abschnitt~3, «Allgemein». Zeilen, die ein Resultat \emph{beurteilen} (G4\,d, G5\,c, G6), sind davon ausgenommen: Dort gibt es den Punkt gerade dafür, das Unmögliche als unmöglich zu erkennen. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll, ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, exakte Werte wie $\sqrt{11.56}$ statt Dezimalzahlen, Winkel in Radiant in jeder richtigen Schreibweise (gekürztes oder ungekürztes Vielfaches von $\pi$, Dezimalzahl auf zwei Dezimalen) — mit einer einzigen Ausnahme: In G2\,(a) ist das \emph{gekürzte} Vielfache von $\pi$ verlangt, dort zählt nur dieses —, anders, aber vernünftig gerundete Ergebnisse ($\pm 0.01$ oder durch gerundete Zwischenwerte erklärbar). \textbf{Einheiten:} Fehlt bei einem Endergebnis die Einheit oder ist sie falsch ($\text{m}$ statt $\text{km}$; ein Winkel ohne Gradzeichen gilt als Radiant), gibt die Zeile dieses Ergebnisses 0 Punkte — aber nur beim ersten Mal im ganzen Gesamttest; weitere Einheitenfehler kosten nichts mehr. Zeilen mit \textbf{(A)} verlangen nur Erkennen oder Ablesen, diese Punkte gibt es auch ohne Rechenweg. Zeilen mit \textbf{(E)} sind Ergebnispunkte: Das Ergebnis muss stimmen \emph{und} aus einem erkennbaren Weg hervorgehen. Alle übrigen Zeilen bewerten den Weg selbst.\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Stufenwinkel mit Nebenwinkel verwechselt» oder «mit $\tfrac{180^\circ}{\pi}$ statt $\tfrac{\pi}{180^\circ}$ umgerechnet»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 25) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. In der Spalte P:
+\textbf{(E)}~= Ergebnis, das direkt aus den gegebenen Grössen folgt: Den Punkt gibt es nur für das richtige Ergebnis mit
+erkennbarem Weg, nie als Folgepunkt. \textbf{(A)}~= erkennen oder ablesen, zählt auch ohne Rechenweg. Ohne Zeichen = die Zeile
+bewertet den Weg oder die Begründung. Steht in einer Zeile «Folgepunkt», baut sie auf einem eigenen früheren Ergebnis auf:
+Wer mit einem eigenen falschen Zwischenergebnis richtig weiterrechnet, bekommt den Punkt — \textbf{ausser das eigene
+Zwischenergebnis ist unmöglich} (eine Kathete, die länger ist als die Hypotenuse; ein negativer Winkel;
+Nebenwinkel, die zusammen nicht $180^\circ = \pi$ ergeben) \textbf{oder derselbe Begriffsfehler wird wiederholt}. Diese eine Regel
+gilt in allen Aufgaben. Ausgenommen sind Zeilen, die ein Resultat beurteilen (G4\,d, G5\,c, G6): Dort gibt es den Punkt gerade
+dafür, das Unmögliche als unmöglich zu erkennen.
+\textbf{Radiant:} Jede richtige Schreibweise zählt — gekürztes oder ungekürztes Vielfaches von $\pi$ oder Dezimalzahl auf zwei
+Dezimalen. Einzige Ausnahme ist G2\,(a): Dort ist das gekürzte Vielfache von $\pi$ verlangt. Taschenrechner erlaubt; gerundete Längen und Winkel auf zwei Dezimalen, Toleranz $\pm 0.01$; Folgewerte aus
+ungerundeten Zwischenwerten (wer gerundet weiterrechnet und darum in der zweiten Dezimale abweicht, verliert nichts).
+\textbf{Einheiten:} Der erste Einheitenfehler im ganzen Test kostet die Zeile dieses Ergebnisses, weitere nichts.
+«Typische Fehler» nennt, welche Zeilen 0 Punkte geben, und die Punkte, die bleiben.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte.
+
+\begin{lpaufgabe}{G1}{Winkel an Parallelen}{4 P}
+\begin{raster}
+(a) $\beta$ & 1\E & $\beta = 122^\circ$, über zwei Winkelpaare: Der Scheitelwinkel des gegebenen Winkels liegt zwischen den Parallelen und misst $122^\circ$; $\beta$ ist dessen Stufenwinkel ($g \parallel h$). Gleichwertig: zuerst der Stufenwinkel des gegebenen Winkels (unter $h$, rechts), $\beta$ ist dessen Scheitelwinkel.\\
+(a) $\gamma$ & 1 & $\gamma = 180^\circ - 122^\circ = 58^\circ$: Nebenwinkel von $\beta$. Folgepunkt: $180^\circ$ minus das eigene $\beta$, als Nebenwinkel von $\beta$ begründet.\\
+(b) Komplement & 1 & $90^\circ - 58^\circ = 32^\circ$. Folgepunkt: $90^\circ$ minus das eigene $\gamma$, sofern das eigene $\gamma$ kleiner als $90^\circ$ ist.\\
+(c) Urteil & 1 & Nein. Der Name sagt nur, wo die Winkel liegen (gleiche Stelle an zwei Schnittpunkten). Gleich gross sind Stufenwinkel nur, wenn die beiden geschnittenen Geraden parallel sind.\\
+\end{raster}
+Die Zeilen in (a) verlangen den Wert \emph{und} die benutzten Winkelpaare. Andere richtige Ketten zählen voll (etwa $\gamma$ zuerst: Nebenwinkel des gegebenen Winkels, $58^\circ$, dann dessen Stufenwinkel oder Wechselwinkel; danach $\beta$ als Nebenwinkel von $\gamma$). \textbf{(E)} gilt für den ersten Winkel der eigenen Kette, die zweite Zeile ist dann die Folgezeile.
+\fehler{Gleich gross und ergänzend verwechselt ($\beta = 58^\circ$): $\beta$-Zeile 0; $\gamma = 122^\circ$ als Nebenwinkel des eigenen $\beta$ gibt den Folgepunkt; in (b) hat $122^\circ$ keinen Komplementwinkel ($90^\circ - 122^\circ$ ist negativ), kein Folgepunkt $\to$ höchstens 2 von 4\,P.
+Beide Winkel $122^\circ$ («an Parallelen sind alle gleich»): $\gamma$-Zeile 0.
+(b) Supplement statt Komplement ($180^\circ - 58^\circ = 122^\circ$): 0.
+(c) «Nein» ohne Begründung oder «Ja»: 0.
+Wert ohne Winkelpaar: die betroffene Zeile 0 — in der Rückmeldung als «Winkelpaar fehlt» benennen, nicht als Rechenfehler.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Grad und Radiant}{5 P}
+\begin{raster}
+(a) Radiant & 1\E & $84^\circ \cdot \tfrac{\pi}{180^\circ} = \tfrac{84\pi}{180} = \tfrac{7\pi}{15}$ (gekürzt mit 12). Es zählen auch $\tfrac{7}{15}\pi$, $\tfrac{7\pi}{15}\,\text{rad}$ und «$\tfrac{7\pi}{15} \approx 1.47$»: Der gekürzte Bruch steht da.\\
+(b) Grad & 1\E & $\tfrac{11\pi}{12} \cdot \tfrac{180^\circ}{\pi} = 11 \cdot 15^\circ = 165^\circ$\\
+(c) Grad & 1\E & $4 \cdot \tfrac{180^\circ}{\pi} \approx 229.18^\circ$\\
+(d) Bogen & 1 & Im Kreis mit dem Radius $1$ ist der Bogen so lang wie der Winkel in Radiant: Länge $4$. Der halbe Kreis ist $\pi \approx 3.14$ lang; $4 > \pi$, der Bogen ist länger. Gleichwertige Begründung: $229.18^\circ > 180^\circ$. Bogenlänge und begründeter Vergleich nötig. Folgepunkt für den Vergleich in Grad mit dem eigenen Wert aus (c), sofern er zwischen $0^\circ$ und $360^\circ$ liegt.\\
+(e) Summe & 1 & $\tfrac{\pi}{4} = 45^\circ$; $45^\circ + 50^\circ = 95^\circ = \tfrac{19\pi}{36}$. In Radiant zählen auch $\tfrac{95\pi}{180}$ und $\approx 1.66\,\text{rad}$. Beide Angaben (Grad und Radiant) nötig.\\
+\end{raster}
+\fehler{Verkehrter Faktor: (a) $84 \cdot \tfrac{180}{\pi} \approx 4812.85$, (b) $\tfrac{11\pi}{12} \cdot \tfrac{\pi}{180} \approx 0.05$, (c) $4 \cdot \tfrac{\pi}{180} \approx 0.07$: die betroffene Zeile 0.
+(a) nicht oder nur teilweise gekürzt ($\tfrac{84\pi}{180}$, $\tfrac{14\pi}{30}$) oder nur als Dezimalzahl ($1.47$): 0, verlangt ist das gekürzte Vielfache von $\pi$ — in der Rückmeldung als «Umrechnung stimmt, Kürzen fehlt» benennen, nicht als falsch umgerechnet.
+(d) Bogenlänge als $4 \cdot 2\pi$ oder $229.18$ angegeben, oder Vergleich ohne Begründung: 0.
+(e) Masse gemischt ($\tfrac{\pi}{4} + 50 \approx 50.79$): 0. Nur $95^\circ$, ohne Radiant: 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Zwei Geraden, ein Winkel in Radiant}{3 P}
+\begin{raster}
+(a) Scheitelwinkel & 1\A & Der gegenüberliegende Winkel misst ebenfalls $\tfrac{13\pi}{20}$ (Scheitelwinkel).\\
+(a) Nebenwinkel & 1\E & Die beiden anderen: $\pi - \tfrac{13\pi}{20} = \tfrac{7\pi}{20}$ (Nebenwinkel; die zwei sind unter sich Scheitelwinkel). Beide nötig.\\
+(b) Grad & 1 & Der kleinste ist $\tfrac{7\pi}{20} = 7 \cdot 9^\circ = 63^\circ$. Folgepunkt: der kleinste der eigenen Winkel aus (a), richtig umgerechnet.\\
+\end{raster}
+Die Zeilen in (a) verlangen den Wert \emph{und} das Winkelpaar. In Radiant zählt jede richtige Schreibweise: $\tfrac{7\pi}{20}$, $\tfrac{14\pi}{40}$, $0.35\pi$, $\approx 1.10$; für den Scheitelwinkel auch $\approx 2.04$.
+\fehler{Nebenwinkel als Ergänzung auf $2\pi$ ($\tfrac{27\pi}{20}$) oder auf $\tfrac{\pi}{2}$ (negativ): Nebenwinkel-Zeile 0, und in (b) kein Folgepunkt — das eigene Zwischenergebnis ist unmöglich (Nebenwinkel ergeben zusammen $\pi$; ein Winkel ist nicht negativ) $\to$ 1 von 3\,P.
+In (b) den gegebenen Winkel umgerechnet ($117^\circ$), obwohl in (a) $\tfrac{7\pi}{20}$ steht: (b) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Luftlinie einer Wanderung}{6 P}
+\begin{minipage}[t]{0.50\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.4]
+  \coordinate (S) at (0,0); \coordinate (K) at (3,0); \coordinate (Z) at (4.311,-0.918);
+  \draw[lpgrau,dashed] (K) -- (4.5,0);
+  \fill[lporange!30] (K) -- ++(325:0.6) arc (325:360:0.6) -- cycle; \draw[lporange,thick] (K) ++(325:0.6) arc (325:360:0.6);
+  \draw[lpgrau] (K) ++(180:0.22) arc (180:325:0.22);
+  \draw[lpblau,thick] (S) -- (K) -- (Z); \draw[lpgruen,thick,dashed] (S) -- (Z);
+  \fill (S) circle (1.1pt) (K) circle (1.1pt) (Z) circle (1.1pt);
+  \node[above] at (S) {\small Start}; \node[above] at (1.5,0) {\small $3\,\text{km}$};
+  \node[right] at (4.02,-0.63) {\small $1.6\,\text{km}$};
+  \node[below] at (Z) {\small Ziel}; \node[below] at (1.4,-0.3) {\small $d$}; \node at (3.93,-0.26) {\small $35^\circ$};
+  \node at (2.42,-0.2) {\small $145^\circ$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}
+\small Die Skizze muss nicht massstäblich und nicht gleich ausgerichtet sein. Der Drehwinkel liegt zwischen der Verlängerung des
+ersten Wegstücks und dem zweiten Wegstück und ist deutlich spitz gezeichnet; im Dreieck liegt am Wendepunkt sein Nebenwinkel.
+\end{minipage}
+\begin{raster}
+(a) Lage & 1 & Zwei Wegstücke mit einem Knick nach rechts; der Drehwinkel $35^\circ$ steht zwischen der Verlängerung des ersten Wegstücks und dem zweiten Wegstück und ist spitz gezeichnet.\\
+(a) Beschriftung & 1 & $3\,\text{km}$ und $1.6\,\text{km}$ an den richtigen Strecken, Luftlinie $d$ vom Start zum Ziel eingezeichnet.\\
+(b) Winkel & 1\E & Nebenwinkel des Drehwinkels: $180^\circ - 35^\circ = 145^\circ$\\
+(c) Schranken & 1\E & Mindestens der Unterschied, höchstens die Summe: $3 - 1.6 = 1.4\,\text{km}$ und $3 + 1.6 = 4.6\,\text{km}$. Beide nötig.\\
+(d) Mia & 1 & $5.1\,\text{km} > 4.6\,\text{km}$: länger als der ganze Weg, sicher falsch. Folgepunkt: richtig verglichen mit den eigenen Schranken aus (c).\\
+(d) Tim & 1 & $1.4 < 4.41 < 4.6$: plausibel, aber damit nicht bewiesen — die Schranken schliessen nur Unmögliches aus. Beide Teile nötig (liegt dazwischen; nicht bewiesen).\\
+\end{raster}
+Zur Kontrolle (nicht verlangt, mit den Mitteln von Teilgebiet 5.3): $d \approx 4.41\,\text{km}$.
+\fehler{Drehwinkel als Winkel im Dreieck eingezeichnet ($35^\circ$ zwischen den beiden Wegstücken): Lage-Zeile 0; in (b) dann $35^\circ$: 0.
+(b) Ergänzung auf $90^\circ$ ($55^\circ$) oder auf $360^\circ$ ($325^\circ$): 0.
+Knick nach links gezeichnet: Lage-Zeile 0, alles Weitere unverändert.
+Schranken als «$1.6$ und $3$» (die Wegstücke selbst): Schranken-Zeile 0; die (d)-Zeilen als Folgepunkte möglich, wenn richtig verglichen.
+(d) «$4.41$ ist richtig, weil es dazwischen liegt»: Tim-Zeile 0.
+Eine Länge an die falsche Strecke geschrieben (etwa $3\,\text{km}$ an die Luftlinie): Beschriftungs-Zeile 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Seilbahn}{4 P}
+\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.38]
+  \coordinate (T) at (0,0); \coordinate (H) at (9.6,0); \coordinate (B) at (9.6,7.2);
+  \draw[lporange,thick] (T) -- (H) -- (B); \draw[lpgruen,thick,dashed] (T) -- (B);
+  \draw[lporange] (9.6,0.8) -- (8.8,0.8) -- (8.8,0);
+  \fill (T) circle (4pt) (B) circle (4pt);
+  \node[left] at (T) {\small Tal}; \node[above] at (B) {\small Berg}; \node[below] at (4.8,0) {\small $960\,\text{m}$};
+  \node[right] at (9.6,3.6) {\small $720\,\text{m}$}; \node[above left] at (4.8,3.7) {\small Seil};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\small Hilfslinie: die Waagrechte durch die Talstation bis unter die Bergstation. Die senkrechte Kathete ist der
+Höhenunterschied, nicht die Höhe über Meer.
+\end{minipage}
+\begin{raster}
+(a) Skizze & 1 & Waagrechte Hilfslinie mit $960\,\text{m}$, senkrechte Kathete (Höhenunterschied), rechter Winkel, Seil als schräge Seite.\\
+(b) Höhenunterschied & 1\E & $1870 - 1150 = 720\,\text{m}$\\
+(b) Seil & 1 & $\sqrt{960^2 + 720^2} = \sqrt{1\,440\,000} = 1200\,\text{m}$. Folgepunkt: Hypotenuse aus $960\,\text{m}$ und dem eigenen Höhenunterschied.\\
+(c) Abschätzung & 1 & Das Seil ist kürzer als der Umweg über beide Katheten: $960 + 720 = 1680\,\text{m}$. $2102\,\text{m}$ ist länger, also unmöglich. Gleichwertig: Der Fehler wird benannt und an der Skizze begründet (mit $1870\,\text{m}$ statt mit dem Höhenunterschied gerechnet; die senkrechte Kathete wäre länger als der ganze Berg über der Talstation).\\
+\end{raster}
+\fehler{Höhe über Meer als Kathete ($\sqrt{960^2 + 1870^2} \approx 2102.02$ oder $\sqrt{960^2 + 1150^2} \approx 1498.03$): Skizzen-Zeile 0 (an der Senkrechten steht die Höhe über Meer statt des Höhenunterschieds), Höhenunterschied-Zeile 0, Seil-Zeile 0 (kein Höhenunterschied gebildet); (c) ist mit dieser Skizze nicht zu zeigen $\to$ 0 von 4\,P, ausser (c) wird mit dem Höhenunterschied begründet (dann 1 von 4\,P).
+Seil als Kathete ($\sqrt{960^2 - 720^2} \approx 634.98$, kürzer als die waagrechte Strecke): Seil-Zeile 0.
+Katheten addiert ($1680\,\text{m}$): Seil-Zeile 0.
+(c) nur «zu gross» ohne Vergleichswert: 0. (c) Vergleich nur mit dem eigenen Resultat aus (b) («ich habe $1200\,\text{m}$, also ist $2102\,\text{m}$ falsch»): 0 — verlangt ist eine Abschätzung an der Skizze. Wer zusätzlich zum eigenen Resultat eine Schranke aus der Skizze nennt, bekommt den Punkt.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Bildschirm}{3 P}
+\begin{raster}
+(a) Überschlag & 1 & Mit runden Zahlen: $60 \cdot 35 = 2100$ (gleichwertig $60 \cdot 40 = 2400$ oder $60 \cdot 30 = 1800$), also rund $2000\,\text{cm}^2$. $21\,700\,\text{cm}^2$ ist etwa zehnmal zu gross: ein Stellenfehler. Überschlag und Vergleich nötig.\\
+(b) Diagonale & 1 & Die Diagonale ist die Hypotenuse des rechtwinkligen Dreiecks aus Breite und Höhe, also länger als jede Seite: länger als $62\,\text{cm}$. $51.18\,\text{cm}$ ist kürzer. (Gleichwertig: Unter der Wurzel müsste addiert werden; mit Minus kommt eine Kathete heraus — sofern der Vergleich mit $62\,\text{cm}$ gezogen wird.)\\
+(c) Winkel & 1 & $0.51 \cdot \tfrac{180^\circ}{\pi} \approx 29.22^\circ$. Plausibel: Im rechtwinkligen Dreieck aus Breite, Höhe und Diagonale ist dieser Winkel spitz; und weil die Höhe ($35$) kürzer ist als die Breite ($62$), liegt er unter $45^\circ$. Umrechnung und eine der beiden Begründungen nötig; eine Skizze ist nicht verlangt.\\
+\end{raster}
+Zur Kontrolle (nicht verlangt): $62 \cdot 35 = 2170\,\text{cm}^2$; $\sqrt{62^2 + 35^2} = \sqrt{5069} \approx 71.20\,\text{cm}$.
+\fehler{(a) Nur genau nachgerechnet ($62 \cdot 35 = 2170$), ohne Überschlag: 0 — verlangt ist der Überschlag. Wer überschlägt \emph{und} nachrechnet, bekommt den Punkt.
+(b) Nur nachgerechnet ($\sqrt{5069} \approx 71.2$, «also ist $51.18$ falsch»), ohne Vergleich mit einer Seite: 0 — verlangt ist die Begründung ohne Ausrechnen. Wer nachrechnet \emph{und} mit der Seite $62\,\text{cm}$ vergleicht, bekommt den Punkt.
+(c) Verkehrter Faktor ($0.51 \cdot \tfrac{\pi}{180} \approx 0.01$): 0. Nur umgerechnet, ohne Urteil: 0.}
+\end{lpaufgabe}
+
+\needspace{14\baselineskip}
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+22 – 25 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+17 – 21 P & Das schwächste Kapitel nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+11 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 10 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Winkelpaare); G2 $\to$ Kapitel 2 (Grad und Radiant); G3 $\to$ Kapitel 1 und 2; G4 $\to$ Kapitel 3 (Skizze, Drehwinkel), die Teile (c) und (d) mit Kapitel 4; G5 $\to$ Kapitel 3 (Hilfslinie), der Vergleich in (c) mit Kapitel 4; G6 $\to$ Kapitel 4 (Plausibilität), die Umrechnung in (c) mit Kapitel 2}\\\bottomrule
+\end{tabularx}
+\end{document}

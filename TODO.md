@@ -1466,3 +1466,34 @@ Szenenende in unveränderten Szenen; `sprechzeiten.py` nach dem Beheben nicht er
 
 ### Themenseite g4-1 (gemeldet, nicht geändert)
 - [ ] **Rang bei gleichen Werten**: aufeinanderfolgende Ränge (keine geteilten) — fachlicher Entscheid, zu bestätigen. Karte «Kategorial» sagt «zählen und ordnen» (stimmt für Augenfarbe nicht); «n ist die Anzahl der Werte» statt der Merkmalsträger; «Vollerhebung» und \(N\) fehlen; «wir» und „…".
+
+## Prüfung Geometrie: Grundlagen, GF 5.1 (24.12.2026)
+
+`leitprogramme/geometrie-grundlagen.html` (neu, Quelle `scripts/lp/geometrie-grundlagen/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 2 HOCH · 22 MITTEL · 29 NIEDRIG.
+
+**Rechenfehler: keine**; alle gezeichneten Winkel und Längen stimmen mit den genannten Massen. Werkzeuge grün (`pruef-uebungen` 9 × 1000,
+`pruef-leiste` 4, `pruef-geo`, `pruef-fragen` 4 × 9/9, `zahlen.py` 270 Angaben, `pruef-sperre.mjs` 9 × 20 000).
+
+**Behoben 24.12.2026** (Bau-Agent): alle HOCH und MITTEL, fast alle NIEDRIG. Offen: «Jetzt du» Ton gegen Bild in vier Szenen
+(bräuchte neuen Ton); Bühne am Handy hochkant nur 154 px breit (Abspieler); «4π/9» in Figur 2e als Schrägstrich-Bruch.
+
+### HOCH
+- [x] **H1 · Arbeitsbereich 1, Aufgabe 6 (Wechselwinkel antippen): Rückmeldungen zu `q2` und `q4` vertauscht** (`pruef-geo` prüft nur, dass eine Rückmeldung kommt). → getauscht, mit echten Klicks nachgeprüft.
+- [x] **H2 · `kontrolle-winkelpaare` F1/F3: richtige Tipps nahe am Scheitel galten als falsch** (75 % bzw. 97 % des grün gezeigten Sektors; `pruef-fragen` tippt nur die Mitte). → Zielstrecke ab Scheitel, Tippfelder als Bögen. **Rest:** Ausserhalb des Bogens zählt nur ein Streifen um die Winkelhalbierende; direkt am Scheitel zählen rund 0.2 Einheiten des Nachbarwinkels mit.
+- [ ] Ein echtes Winkelfeld (Sektor als Trefferfläche) für Klickfragen bräuchte eine Erweiterung von `scripts/build-clips.py` (geteilter Code mit Physik) — nicht gebaut.
+
+### MITTEL (Auswahl)
+- [x] **«Spitz in der Skizze: sicher unter 90°» gegen «nicht massstäblich»**: Kapitel 3 sagt jetzt, was eine Skizze treu wiedergeben muss; Kapitel 4 schliesst nur aus Aufgabe und Figur; «sicher falsch» nur bei verletzter Schranke oder Grössenordnung.
+- [x] **«Der Rechner zeigt 52.39»** ging über das Belegte zum TI-30X hinaus. → «Gerechnet sind es rund 52.4 Meter».
+- [x] Aussen-Wechselwinkel in der Übung gegen die Definition im Festhalten; Drehwinkel abgefragt, im Clip nicht gezeigt (neue Szene); fünf Schritte im Clip, vier im Festhalten.
+- [x] 13 Formelzeilen zeigten das Ergebnis 2–4 s vor dem Ton.
+- [x] Raster: Radiant-Schreibweise in Anleitung, KI-Auftrag und Raster verschieden; G6(a) missverständlich; G1, G4, G6 wiederholten 1b, das Clip-Beispiel und 4a. → G1, G4, G6 neu.
+- [x] `kontrolle-skizze` F1: Wand und Boden zählten als «Leiter». **Rest:** Nach einem falschen Tipp liegt die grüne Marke neben der Leiter.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: Clip Skizze «Drehwinkel» (neu, Stille in die alte Spur eingefügt) und «Merke»; Clip Plausibel «Grössenordnung» und «Winkel»; Fragetöne kontrolle-winkelpaare F1/F3, kontrolle-skizze F1 und F3 Falle 2, kontrolle-radiant alle. Aussprache «DEG», «RAD», «Alpha Strich», «h», «gleichschenkligen», «Pi Fünftel».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+Zur Kenntnis: Kapitel 1 (Winkelpaare) steht unter keiner eigenen RLP-Kompetenz von 5.1; es ist Stoff der Themenseite und so ausgewiesen.
+Themenseite g5-1: keine Widersprüche gemeldet.
