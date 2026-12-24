@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigonometrische Funktionen</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="13 animierte Folien zu Sinus, Cosinus und Tangens: vom Einheitskreis zur Kurve, Amplitude, Periode, Verschiebung, harmonische Schwingung, Gleichung aus dem Graphen.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/trigonometrische-funktionen.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Trigonometrische Funktionen — Präsentation: Sinus, Cosinus, Tangens, allgemeine Sinusfunktion">
+<meta property="og:description" content="13 animierte Folien zu Sinus, Cosinus und Tangens: vom Einheitskreis zur Kurve, Amplitude, Periode, Verschiebung, harmonische Schwingung, Gleichung aus dem Graphen.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/praesentationen/trigonometrische-funktionen.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/praesentationen/trigonometrische-funktionen.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/praesentationen/trigonometrische-funktionen.html",
+   "name": "Trigonometrische Funktionen — Präsentation: Sinus, Cosinus, Tangens, allgemeine Sinusfunktion",
+   "description": "13 animierte Folien zu Sinus, Cosinus und Tangens: vom Einheitskreis zur Kurve, Amplitude, Periode, Verschiebung, harmonische Schwingung, Gleichung aus dem Graphen.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Sinusfunktion"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Cosinusfunktion"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Tangensfunktion"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Bogenmass"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Amplitude"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Periode"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Phasenverschiebung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Harmonische Schwingung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Mathematik, Sinusfunktion, Cosinusfunktion, Tangensfunktion, Bogenmass, Amplitude, Periode, Phasenverschiebung, Harmonische Schwingung, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{
+  /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
+  --papier:#fbfaf4; --karo:#d6dde9; --tinte:#1b2845; --grau:#6a7488;
+  --a:#1c6fb8; --b:#d0741a; --h:#2b8a57; --rot:#c23a2b; --c:#6a44a8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --s:1; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#2a3247;color:var(--tinte);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;width:calc(1600px*var(--s));height:calc(900px*var(--s));flex:none}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--s));
+  background-color:var(--papier);
+  display:grid;grid-template-rows:56px 84px 1fr 44px;padding:0 60px;overflow:hidden}
+.stage>header,.stage>footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--grau);letter-spacing:.02em}
+.stage>header .brand{font-weight:700;color:var(--tinte)}
+h1{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.1;margin:0;align-self:center;text-wrap:balance}
+.body{min-height:0;position:relative}
+.cols{display:grid;grid-template-columns:860px 1fr;gap:40px;height:100%}
+.fig{position:relative}
+.fig>svg{display:block;width:860px;height:640px;touch-action:none}
+.txt{display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3;padding-top:6px}
+.st{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;margin:0}
+.st.on{opacity:1;transform:none}
+.st b{font-weight:700}
+.num{display:inline-block;min-width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--papier);font-size:20px;font-weight:700;text-align:center;line-height:34px;margin-right:10px;vertical-align:3px}
+.formel{font-family:var(--serif);font-weight:700;font-size:54px;background:#fff;border:3px solid var(--tinte);border-radius:6px;padding:10px 24px;align-self:flex-start;box-shadow:5px 5px 0 var(--karo)}
+.formel.kl{font-size:38px}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--grau);padding-bottom:10px;flex-wrap:wrap}
+.ctl input[type=range]{width:230px;accent-color:var(--tinte)}
+.ctl button,.tog{font:600 22px var(--sans);color:var(--tinte);background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:6px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--h)}.cc{color:var(--c)}.cr{color:var(--rot)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+/* Titelfolie */
+.titel{display:grid;grid-template-columns:1fr 620px;gap:30px;height:100%;align-items:center}
+.titel h2{font-family:var(--serif);font-size:84px;line-height:1.02;margin:0 0 24px;text-wrap:balance}
+.titel p{font-size:30px;margin:0 0 26px;max-width:22em;color:#33415f}
+.titel ol{font-size:27px;margin:0;padding-left:1.2em;line-height:1.5}
+.hint{font-size:21px;color:var(--grau);margin-top:30px}
+kbd{font:600 19px var(--sans);border:1.5px solid var(--grau);border-radius:5px;padding:1px 8px;background:#fff}
+/* Aufgaben */
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:36px;height:100%;padding-bottom:14px}
+.karte{background:#fff;border:2.5px solid var(--tinte);border-radius:8px;padding:18px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--karo)}
+.karte h3{font-family:var(--serif);font-size:30px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.karte h3 small{font:600 19px var(--sans);color:var(--grau)}
+.karte>svg{width:100%;height:280px;display:block}
+.karte p{font-size:27px;line-height:1.3;margin:0}
+.loes{margin-top:auto;border-top:2px dashed var(--grau);padding-top:10px;font-size:27px;line-height:1.55}
+.loes b{color:var(--h)}
+.karten.k3{grid-template-columns:repeat(3,1fr);gap:24px}
+.k3 .karte{padding:14px 20px;gap:6px}.k3 .karte h3{font-size:27px}
+.k3 .karte>svg{height:auto;aspect-ratio:480/280}
+.k3 .karte p{font-size:23px}.k3 .loes{font-size:23px}
+/* Tabelle Aehnlichkeit */
+table.v{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;width:100%}
+table.v th,table.v td{border:1.5px solid var(--grau);padding:5px 10px;text-align:right}
+table.v th:first-child,table.v td:first-child{text-align:left;font-weight:600}
+table.v thead th{background:#eef1f6}
+table.v tr.q td{font-weight:700;background:#f3fbf6}
+table.v tr{transition:opacity .5s}
+table.v tr.st,table.v.st{transform:none}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{font-size:31px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:8px 18px}
+.def .w{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+/* Ueberblick */
+.ueb{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start;padding-top:8px}
+.ueb div{background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:12px 22px;font-size:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ueb div span:last-child{font-family:var(--serif);font-weight:700;font-size:34px;white-space:nowrap}
+.ueb .breit{grid-column:1/-1;background:none;border:0;padding:6px 0 0;font:700 30px var(--serif)}
+.formel.k2{font-size:28px;line-height:1.25;padding:6px 18px;display:flex;align-items:center;gap:10px}
+/* SVG */
+svg text{font-family:var(--sans)}
+.tri{fill:#ffffffb0;stroke:var(--tinte);stroke-width:3.5;stroke-linejoin:round}
+.ln{stroke:var(--tinte);stroke-width:3;stroke-linecap:round;fill:none}
+.ln.d{stroke-dasharray:8 7;stroke-width:2}
+.ln.a{stroke:var(--a);stroke-width:6}.ln.b{stroke:var(--b);stroke-width:6}.ln.c{stroke:var(--c);stroke-width:6}.ln.h{stroke:var(--h);stroke-width:4}
+.sq-a{fill:var(--a);fill-opacity:.34;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+.sq-b{fill:var(--b);fill-opacity:.36;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}
+.sq-h{fill:var(--h);fill-opacity:.36;stroke:var(--h);stroke-width:2.5;stroke-linejoin:round}
+.sq-c{fill:#fff;fill-opacity:.55;stroke:var(--tinte);stroke-width:2.5}
+.t0{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.t1{fill:var(--b);fill-opacity:.3;stroke:var(--b);stroke-width:3;stroke-linejoin:round}
+.t2{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3;stroke-linejoin:round}
+.ghost{fill:none;stroke:#8f99ab;stroke-width:1.6;stroke-dasharray:6 6}
+.rail{stroke:var(--rot);stroke-width:2.2;stroke-dasharray:11 7;fill:none}
+.ra{fill:none;stroke:var(--rot);stroke-width:2.6}
+.arc{fill:none;stroke:var(--tinte);stroke-width:2.4}
+.arc.ca{stroke:var(--a)}.arc.cb{stroke:var(--b)}
+.pt{fill:var(--tinte)}.pt.drag{fill:var(--rot);stroke:#fff;stroke-width:3;cursor:grab}
+.circ{fill:none;stroke:var(--grau);stroke-width:2.4}
+.lb{font-weight:600;font-size:27px;fill:var(--tinte);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
+.lb.gr{font-size:36px;font-weight:700}.lb.kl{font-size:22px}
+.lb.fa{fill:var(--a)}.lb.fb{fill:var(--b)}.lb.fh{fill:var(--h)}.lb.fc{fill:var(--c)}.lb.fr{fill:var(--rot)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+/* Navigation */
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font-size:15px;padding:0 16px}
+#bar button{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;cursor:pointer}
+#bar button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#pos{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
+.txt.eng{gap:12px;font-size:25px}
+.live{font-variant-numeric:tabular-nums;font-weight:600;background:#fff;border:2px dashed var(--grau);border-radius:6px;padding:6px 14px;font-size:22px;line-height:1.35}
+.wahl{display:flex;gap:8px}
+.wahl button{flex:1;font:700 24px var(--sans);padding:6px 0;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.wahl button:focus-visible,.chip:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.geg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:24px}
+.chip{position:relative;display:inline-block;border:2.5px solid var(--h);color:var(--h);background:#fff;border-radius:6px;padding:2px 12px;font-weight:700;cursor:pointer}
+.chip .pop{display:none;position:absolute;left:-2.5px;top:100%;z-index:5;background:#fff;border:2.5px solid var(--h);border-radius:0 6px 6px 6px;padding:10px 12px 6px;width:260px}
+.chip:hover .pop,.chip:focus-within .pop{display:block}
+.chip input{width:100%;accent-color:var(--h)}
+.rz{font-size:22px;line-height:1.3;background:#fff;border-left:5px solid var(--tinte);padding:5px 12px}
+.rz.st{transform:none}
+.formel .st{display:inline;transform:none}
+.ln.g{stroke:var(--h);stroke-width:6}.ln.kons{stroke:var(--grau);stroke-width:1.8}
+.zirkel{fill:none;stroke:var(--rot);stroke-width:2.4}
+.lb.g0{fill:#8f99ab}
+.f1{fill:var(--b);fill-opacity:.2;stroke:none}.f2{fill:var(--a);fill-opacity:.16;stroke:none}
+.wahl button{font-size:22px}
+.ueb.k div span:last-child{font-size:27px}
+.wg{stroke:none;fill-opacity:.38}.wa{fill:var(--a)}.wb{fill:var(--b)}.wc{fill:var(--c)}.wgn{fill:var(--h);fill-opacity:.45}.wgr{fill:#8f99ab;fill-opacity:.35}
+.ueb div span:last-child .fr{font-size:26px}
+.ax{stroke:#7a8498;stroke-width:1.6}
+.circ.ek{stroke:var(--tinte);stroke-width:3}
+.bogenL{fill:none;stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+.ln.tg{stroke:var(--c);stroke-width:2.6}
+.ln.d2{stroke-dasharray:7 6;opacity:.75}
+.pt.gn{fill:var(--h)}.pt.g{fill:#9aa3b5}
+.lb.li{text-anchor:start;font-size:27px}.lb.li.kl{font-size:22px}
+.q1,.q2,.q3,.q4{fill:#fff;fill-opacity:0}.qa{fill:#ffd24d;fill-opacity:.2}
+table.v td.akt,table.v th.akt{background:#fff3c4}
+table.v.vz td,table.v.vz th,table.v.sp td,table.v.sp th{text-align:center;font-size:25px}
+table.v.vz td:first-child,table.v.sp td:first-child{text-align:left}
+table.v.sp td{padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 20px var(--sans);padding:6px 9px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.geg select{font:600 22px var(--sans);padding:5px 8px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte);max-width:440px}
+.wahl button{font-size:21px}
+.ctl input[type=range]{max-width:200px}
+.formel.k3{font-size:24px;line-height:1.3;padding:5px 16px}
+.formel.nw{white-space:nowrap}
+.fig .unter{position:absolute;left:0;right:0;bottom:0}
+.auftrag{position:absolute;left:0;right:0;bottom:0;font-size:22px;line-height:1.3;background:#fff;border-left:6px solid var(--h);border-radius:0 6px 6px 0;padding:6px 14px;color:var(--tinte)}
+.auftrag b{color:var(--h)}
+.auftrag,.def .auf{display:flex;align-items:center;gap:10px}.auftrag>span,.def .auf>span{flex:1}
+.auftrag button,.def .auf button{font:600 17px var(--sans);flex:none;padding:6px 10px;border:2px solid var(--h);color:var(--h);background:#fff;border-radius:6px;cursor:pointer;vertical-align:middle}
+.auftrag button:focus-visible,.def .auf button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.def .auf{font-size:20px;line-height:1.25;font-weight:400;max-width:345px}.def .auf b{color:var(--h)}
+table.v.sp td,table.v.sp th{font-size:22px}
+.wahl.kl{display:inline-flex;gap:4px}.wahl.kl button{flex:none;font-size:19px;padding:8px 13px}
+table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
+.def{font-size:26px}.def .w{font-size:26px}
+.slide[hidden]{display:none}
+#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:disabled{opacity:.4;cursor:default}
+.fig>svg{user-select:none;-webkit-user-select:none}
+.wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
+/* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
+body:not(.mj) #deck{visibility:hidden}
+/* Folienindex rechts neben der Folie, je Thema ein Eintrag (Wunsch vom 30.11.2026, wie in sinussatz-cosinussatz.html);
+   er ersetzt die Auswahlliste oben. Taste «Index» blendet ihn aus. */
+#buehne{flex:1;min-height:0;display:flex}
+#buehne #deck{min-width:0}
+#index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+#index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:4px 8px 4px}
+#index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+#index button:hover{background:#353f58}
+#index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+#index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+#index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+body.ohne-index #index{display:none}
+body:not(.mj) #index{visibility:hidden}
+#idx[aria-pressed=true]{background:#56627f}
+/* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026, wie in Physik): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+#folienwahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 8px;max-width:340px;cursor:pointer}
+#folienwahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#folienwahl option,#folienwahl optgroup{color:#1f2a44;background:#fff}
+body.ohne-index #folienwahl{display:inline-block}
+@media (max-width:700px){#folienwahl{max-width:100%}}
+/* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
+#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}
+#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.stage a{color:inherit}
+.site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
+.site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+html:fullscreen .site-footer{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}}   /* schmal: alles erreichbar */
+/* Funktionsgraphen (Graph-Baukasten): Kurven, Achsen, Achsenzahlen; Farben wie die Farbmakros \ca, \cb, \ch, \cc, \cr */
+.kv{fill:none;stroke:var(--tinte);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.kv.a{stroke:var(--a)}.kv.b{stroke:var(--b)}.kv.h{stroke:var(--h)}.kv.c{stroke:var(--c)}.kv.r{stroke:var(--rot)}
+.kv.g{stroke:#9aa3b5;stroke-width:2.4}.kv.d{stroke-width:3;stroke-dasharray:10 8}
+.achse{stroke:var(--tinte);stroke-width:2.2;fill:none}.achse-p{fill:var(--tinte);stroke:none}.tick{stroke:var(--tinte);stroke-width:1.8;fill:none}
+.az{font-size:19px;font-weight:600;fill:var(--grau);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:4px;stroke-linejoin:round}
+.az.re{text-anchor:end}.az.li{text-anchor:start}.az.ach{font-size:23px;fill:var(--tinte)}
+.pt.pa{fill:var(--a)}.pt.pb{fill:var(--b)}
+/* Regler in der Farbe ihres Koeffizienten (Klasse aus regler(…, far)) */
+.ctl input.sa{accent-color:var(--a)}.ctl input.sb{accent-color:var(--b)}.ctl input.sh{accent-color:var(--h)}.ctl input.sc{accent-color:var(--c)}
+.ctl input:disabled{opacity:.35}
+/* Rechneranzeige (Wertetabelle): schlichte Anzeige in Festbreitenschrift, kein Nachbau des Geräts */
+.anz{fill:#e4eadf;stroke:var(--tinte);stroke-width:2.5}
+.anz-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:500;fill:var(--tinte);white-space:pre;text-anchor:start;dominant-baseline:central}
+.anz-t.k{fill:var(--grau)}.anz-t.m{font-weight:800}
+.anz-m{fill:var(--a);fill-opacity:.28}.anz-m.b{fill:var(--b);fill-opacity:.3}
+.ctl .rg{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}   /* Beschriftung und Regler brechen nicht auseinander */
+/* Trigonometrische Funktionen: Masspfeile (mass) und gestrichelte Hilfslinien in den Farben der Regler, violetter Punkt */
+.mp{stroke:var(--grau);fill:var(--grau);stroke-width:2.6;stroke-linejoin:round}
+.mp.a{stroke:var(--a);fill:var(--a)}.mp.b{stroke:var(--b);fill:var(--b)}.mp.h{stroke:var(--h);fill:var(--h)}.mp.c{stroke:var(--c);fill:var(--c)}
+.hl{stroke:var(--grau);stroke-width:2.2;stroke-dasharray:9 7;fill:none}.hl.a{stroke:var(--a)}.hl.c{stroke:var(--c)}
+.pt.pc{fill:var(--c)}
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
+  tex:{packages:{'[+]':['boldsymbol','color']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+       macros:{B:['\\boldsymbol{#1}',1],                         // fett; Farben wie --a, --b, --h, --c, --rot
+               ca:['{\\color{##1c6fb8}{#1}}',1],cb:['{\\color{##d0741a}{#1}}',1],ch:['{\\color{##2b8a57}{#1}}',1],
+               cc:['{\\color{##6a44a8}{#1}}',1],cr:['{\\color{##c23a2b}{#1}}',1]}},
+  svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
+<nav id="bar" aria-label="Schritte">
+  <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
+  <span id="pos"></span>
+  <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
+  <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
+  <button id="full" type="button">Vollbild</button>
+  <a id="praes" href="../praesentationen.html">Präsentationen</a>
+  <select id="folienwahl" aria-label="Thema wählen"></select>
+</nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Trigonometrische Funktionen</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── KERN:ANFANG — Rechnung der Folien, ohne DOM; geprüft von scripts/verify_trigonometrische-funktionen.js
+const PI=Math.PI,P12=PI/12;                                                          // Regler für Winkel laufen in Schritten von π/12
+const kl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// Zahlen mit höchstens n Nachkommastellen, ohne Endnullen: z für TeX (ASCII-Minus), zk für Beschriftungen in der Figur (Minuszeichen −)
+const z=(x,n=2)=>{const v=+(+x).toFixed(n);return String(v===0?0:v)};
+const zk=(x,n=2)=>z(x,n).replace('-','−');
+const ggT=(a,b)=>b?ggT(b,a%b):Math.abs(a);
+// x als Vielfaches von π: {k,n} mit x = k·π/n, gekürzt, Nenner höchstens N; null, wenn x kein solches Vielfaches ist
+function piBruch(x,N=24){for(let n=1;n<=N;n++){const k=Math.round(x/PI*n);if(Math.abs(k*PI/n-x)<1e-9)return {k:k+0,n:k===0?1:n}}return null}
+// Winkel im Bogenmass als TeX (\tfrac{3\pi}{2}) und als Klartext für die Figur (3π/2); kein Vielfaches von π: Dezimalzahl
+function piTeX(x){const q=piBruch(x);if(!q)return z(x);if(q.k===0)return '0';const b=Math.abs(q.k),zl=(b===1?'':b)+'\\pi';
+  return (q.k<0?'-':'')+(q.n===1?zl:`\\tfrac{${zl}}{${q.n}}`)}
+function piTxt(x){const q=piBruch(x);if(!q)return zk(x);if(q.k===0)return '0';const b=Math.abs(q.k);
+  return (q.k<0?'−':'')+(b===1?'':b)+'π'+(q.n===1?'':'/'+q.n)}
+// Die drei Funktionen und ihre Schlüsselstellen: n Nullstellen, h Hochpunkte, t Tiefpunkte, pol Polstellen (k ganze Zahl)
+const TRIG={sin:Math.sin,cos:Math.cos,tan:Math.tan};
+const KEY={sin:{n:k=>k*PI,h:k=>PI/2+2*k*PI,t:k=>3*PI/2+2*k*PI},
+           cos:{n:k=>PI/2+k*PI,h:k=>2*k*PI,t:k=>PI+2*k*PI},
+           tan:{n:k=>k*PI,pol:k=>PI/2+k*PI}};
+// alle Schlüsselstellen einer Art im Intervall [x0,x1], aufsteigend: [{x,k}]
+function stellen(fn,art,x0,x1){const L=[];for(let k=-60;k<=60;k++){const x=KEY[fn][art](k)+0;if(x>=x0-1e-9&&x<=x1+1e-9)L.push({x,k})}return L.sort((p,q)=>p.x-q.x)}
+// Passt der um s verschobene Graph auf sich selbst? 'start' (s = 0), 'deckt', 'gespiegelt' (an der x-Achse) oder 'nein'
+function deckung(fn,s){if(Math.abs(s)<1e-9)return 'start';const p=fn==='tan'?PI:2*PI,q=s/p;
+  if(Math.abs(q-Math.round(q))<1e-9)return 'deckt';
+  if(fn!=='tan'){const h=s/PI;if(Math.abs(h-Math.round(h))<1e-9)return 'gespiegelt'}
+  return 'nein'}
+// Allgemeine Sinusfunktion y = a·sin(b(x − u)) + v und ihre Kenngrössen (b > 0): Amplitude, Periode, Mittellinie, grösster und
+// kleinster Wert, Startpunkt x0 = u, c = −b·u aus der Form a·sin(bx + c), hoch = erster Hochpunkt ab dem Startpunkt
+const welle=(a,b,u,v,x)=>a*Math.sin(b*(x-u))+v;
+function kenn(a,b,u,v){const p=2*PI/Math.abs(b),A=Math.abs(a);return {amp:A,p,mitte:v,max:v+A,min:v-A,x0:u,c:-b*u+0,hoch:u+(a<0?3*p/4:p/4)}}
+// Gleichung als TeX in der Form a·sin(b(x − u)) + v; Faktor 1, Verschiebung 0 werden weggelassen. u steht als Vielfaches von π,
+// wo es eines ist. far = {a:'ca',b:'cb',u:'ch',v:'cc'} färbt die Parameter; fn = 'sin' oder 'cos'
+function sinTeX(a,b,u,v,far={},fn='sin'){const F=(k,t)=>far[k]&&t?`\\${far[k]}{${/^[+-] /.test(t)?'{}':''}${t}}`:t;   // {} vor + oder −: sonst setzt TeX es als Vorzeichen
+  const ar=+a.toFixed(2),br=+b.toFixed(2),vr=+v.toFixed(2)+0,ur=Math.abs(u)<5e-3?0:u;
+  const as=ar===1?'':ar===-1?'-':z(ar),bs=br===1?'':z(br),us=ur===0?'':(ur<0?'+ ':'- ')+piTeX(Math.abs(ur));
+  const arg=!us?F('b',bs)+'x':!bs?'x '+F('u',us):F('b',bs)+'(x '+F('u',us)+')';
+  return F('a',as)+`\\${fn}`+(us&&bs?`\\bigl(${arg}\\bigr)`:`(${arg})`)+(vr===0?'':' '+F('v',(vr<0?'- ':'+ ')+z(Math.abs(vr))))}
+// dieselbe Funktion in der Form a·sin(bx + c) + v mit c = −b·u
+function sinTeX2(a,b,u,v,fn='sin'){const ar=+a.toFixed(2),br=+b.toFixed(2),vr=+v.toFixed(2)+0,c=-b*u+0,cr=Math.abs(c)<5e-3?0:c;
+  return (ar===1?'':ar===-1?'-':z(ar))+`\\${fn}(`+(br===1?'':z(br))+'x'+(cr===0?'':(cr<0?' - ':' + ')+piTeX(Math.abs(cr)))+')'+(vr===0?'':(vr<0?' - ':' + ')+z(Math.abs(vr)))}
+// Vom Graphen zur Gleichung: aus dem grössten und kleinsten Wert, der Periode p und einem Hochpunkt bei xh
+// Mittellinie v, Amplitude a, Faktor b, Startpunkt als Sinus (Durchgang nach oben, eine Viertelperiode vor dem Hochpunkt) und als Cosinus (Hochpunkt)
+function ausGraph({max,min,p,xh}){return {v:(max+min)/2,a:(max-min)/2,b:2*PI/p,uSin:xh-p/4,uCos:xh}}
+// Gleichung sin x = c: Grundlösungen x1 = arcsin c und x2 = π − x1, dazu alle Lösungen im Intervall [x0,x1] (typ 1 oder 2, k = Anzahl Perioden)
+function loesSin(c,x0,x1){if(Math.abs(c)>1)return {x1:null,x2:null,alle:[]};const a=Math.asin(c)+0,b=PI-a,alle=[];
+  for(let k=Math.ceil((x0-b)/(2*PI))-1;k<=Math.floor((x1-a)/(2*PI))+1;k++)[[a,1],[b,2]].forEach(([g,typ])=>{const x=g+2*k*PI;
+    if(x>=x0-1e-9&&x<=x1+1e-9&&!alle.some(q=>Math.abs(q.x-x)<1e-9))alle.push({x,typ,k})});
+  return {x1:a,x2:b,alle:alle.sort((p,q)=>p.x-q.x)}}
+// Harmonische Schwingung y = A·sin(ωt + φ): Kreisfrequenz, Frequenz, Phasenverschiebung t0 = −φ/ω und der erste Hochpunkt ab t = 0
+function schwing(A,T,phi){const om=2*PI/T;let th=(PI/2-phi)/om;th-=T*Math.floor(th/T+1e-12);
+  return {om,f:1/T,t0:-phi/om+0,th:th+0,y:t=>A*Math.sin(om*t+phi)}}
+// Beispiele der Folien (der Selbsttest rechnet sie nach)
+const G11=[{max:1,min:-3,p:PI,xh:PI/2},{max:3,min:0,p:4*PI,xh:3*PI/2}];              // 11 Vom Graphen zur Gleichung: abgelesene Werte
+const Z10={a:2,b:2,u:PI/4,v:1};                                                      // 10 Ziel der Fahrt in Schritt 1
+// ── KERN:ENDE
+
+// ── GRAPH-BAUKASTEN:ANFANG — Koordinatensystem und Funktionsgraphen als SVG. Braucht nur NS; für Folgepräsentationen
+// wörtlich übernehmbar (dazu die CSS-Klassen unter «Funktionsgraphen» im <style>).
+// Gebrauch je Zeichnung:   fig.clear(); fig.koord({x:[-4,4],y:[-6,6]}); fig.achsen(); fig.kurve(x=>x*x-2);
+// Punkte stehen immer in den Koordinaten des Achsenkreuzes ([x,y], y nach oben). Die Massstäbe ux und uy (px je Einheit)
+// sind getrennt: Die Achsen müssen nicht 1:1 sein. Kurven, Flächen und Bänder werden auf den Zeichenbereich geklippt.
+const gr=(x,a,b)=>Math.max(a,Math.min(b,x));                                       // x auf [a,b] begrenzen
+function sv(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+class Fig{
+  // Ohne koord(): Ursprung (ox|oy) in px und Massstab ux, uy (für freie Zeichnungen, z. B. ein Netz in cm)
+  constructor(svg,ox=0,oy=0,ux=1,uy=ux){this.svg=svg;this.ox=ox;this.oy=oy;this.ux=ux;this.uy=uy;
+    this.box=[0,0,860,640];this.x0=this.y0=-1e9;this.x1=this.y1=1e9;this.cid='clip-'+svg.id+'-'+(Fig.nr=(Fig.nr||0)+1)}
+  clear(){this.svg.replaceChildren()}
+  X(p){return [this.ox+p[0]*this.ux,this.oy-p[1]*this.uy]}                          // Koordinaten → px
+  inv(x,y){return [(x-this.ox)/this.ux,(this.oy-y)/this.uy]}                        // px → Koordinaten
+  // Zeichenbereich festlegen: sichtbare Intervalle x und y, Lage in px als box = [links, oben, rechts, unten].
+  // Je Zeichnung neu aufrufen (nach clear); so lässt sich der Ausschnitt animieren (Zoom).
+  koord({x,y,box=[56,16,836,580]}){const [l,t,r,b]=box;this.box=box;[this.x0,this.x1]=x;[this.y0,this.y1]=y;
+    this.ux=(r-l)/(x[1]-x[0]);this.uy=(b-t)/(y[1]-y[0]);this.ox=l-x[0]*this.ux;this.oy=b+y[0]*this.uy;
+    const alt=this.svg.querySelector('#'+this.cid);if(alt)alt.remove();
+    const cp=sv('clipPath',{id:this.cid});cp.append(sv('rect',{x:l,y:t,width:r-l,height:b-t}));this.svg.append(cp);return this}
+  // Schöne Schrittweite (1, 2 oder 5 mal Zehnerpotenz), so dass zwei Striche mindestens minPx auseinander liegen
+  static schritt(spanne,px,minPx=70){const roh=spanne*minPx/px,p=10**Math.floor(Math.log10(roh));
+    return [1,2,5,10].map(k=>k*p).find(s=>s>=roh*(1-1e-9))}
+  // Achsenzahl: Nachkommastellen nach der Schrittweite, Dezimalpunkt, Minuszeichen −, ab 10 000 mit Abstand zwischen den Dreiergruppen
+  static zahl(v,schritt){const n=Math.max(0,-Math.floor(Math.log10(schritt)+1e-9));let t=Math.abs(v).toFixed(n);
+    if(Math.abs(v)>=1e4)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+t!==0?'−':'')+t}
+  // Achsenzahl im Bogenmass als Klartext: k·π/n gekürzt, z. B. −π/2, π, 3π/2
+  static piZahl(k,n){const g=(a,b)=>b?g(b,a%b):Math.abs(a),t=g(k,n)||1,z=Math.abs(k)/t,m=n/t;return (k<0?'−':'')+(z===0?'0':(z===1?'':z)+'π'+(m===1?'':'/'+m))}
+  // Achsen mit Pfeil, Strichen und Zahlen. dx, dy: Schrittweite (sonst automatisch); xl, yl: Achsenbeschriftung ('' = keine);
+  // zahlen:false lässt die Zahlen weg (qualitative Skizze). Liegt die 0 nicht im Bereich, steht die Achse am Rand.
+  // pi:n teilt die x-Achse im Bogenmass: Striche bei den Vielfachen von π/n, beschriftet als π/2, π, 3π/2 … (piJe:m beschriftet nur jeden m-ten Strich).
+  achsen({xl='x',yl='y',dx,dy,zahlen=true,pi=0,piJe=1}={}){const [l,t,r,b]=this.box,{x0,x1,y0,y1}=this;
+    const [px,py]=this.X([gr(0,x0,x1),gr(0,y0,y1)]),A=(d,c)=>this.svg.append(sv('path',{d,class:c}));
+    dx=pi?Math.PI/pi:dx||Fig.schritt(x1-x0,r-l,70);dy=dy||Fig.schritt(y1-y0,b-t,50);
+    A(`M${l} ${py.toFixed(1)} H${r}`,'achse');A(`M${r+8} ${py.toFixed(1)} l-14 -6 v12 Z`,'achse-p');
+    A(`M${px.toFixed(1)} ${b} V${t}`,'achse');A(`M${px.toFixed(1)} ${t-8} l-6 14 h12 Z`,'achse-p');
+    const kreuz=x0<=0&&x1>=0&&y0<=0&&y1>=0;                                         // Achsen schneiden sich im Ursprung: 0 nicht anschreiben
+    for(let k=Math.ceil(x0/dx-1e-9);k<=Math.floor(x1/dx+1e-9);k++){const X=this.ox+k*dx*this.ux;if(X>r-26||(kreuz&&k===0))continue;
+      A(`M${X.toFixed(1)} ${(py-6).toFixed(1)} v12`,'tick');
+      if(zahlen&&(!pi||k%piJe===0))this.svg.append(sv('text',{x:X.toFixed(1),y:(py+22).toFixed(1),class:'az'},pi?Fig.piZahl(k,pi):Fig.zahl(k*dx,dx)))}
+    for(let k=Math.ceil(y0/dy-1e-9);k<=Math.floor(y1/dy+1e-9);k++){const Y=this.oy-k*dy*this.uy;if(Y<t+26||(kreuz&&k===0))continue;
+      A(`M${(px-6).toFixed(1)} ${Y.toFixed(1)} h12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:(px-12).toFixed(1),y:Y.toFixed(1),class:'az re'},Fig.zahl(k*dy,dy)))}
+    // kurze Beschriftung (x) unter dem Pfeil, lange (x in cm) über der Achse; y rechts neben dem Pfeil
+    if(xl)this.svg.append(sv('text',{x:r+4,y:(xl.length>2?py-18:py+22).toFixed(1),class:'az ach re'},xl));
+    if(yl)this.svg.append(sv('text',{x:(px+14).toFixed(1),y:t+2,class:'az ach li'},yl));return this}
+  // Graph von f über [x0,x1] als Linienzug mit n Teilstücken, auf den Zeichenbereich geklippt. Wo f keinen endlichen Wert hat
+  // oder zwischen zwei Stützstellen von weit oberhalb nach weit unterhalb springt (Polstelle), wird die Kurve unterbrochen.
+  kurve(f,x0=this.x0,x1=this.x1,cls='kv',n=300){const [,t,,b]=this.box,H=b-t;let d='',offen=false,vy=null;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);
+      if(!Number.isFinite(y)){offen=false;vy=null;continue}
+      const P=this.X([x,y]);
+      if(vy!==null&&((vy<t-H&&P[1]>b+H)||(vy>b+H&&P[1]<t-H)))offen=false;
+      vy=P[1];d+=(offen?'L':'M')+P[0].toFixed(1)+' '+gr(P[1],-1e5,1e5).toFixed(1);offen=true}
+    const e=sv('path',{d:d||'M0 0',class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Fläche zwischen dem Graphen von f und der x-Achse über [x0,x1]
+  flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
+    P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
+    this.svg.append(e);return e}
+  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
+    const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
+  lot(p,{x=true,y=true,cls='ln d'}={}){if(x)this.line(p,[p[0],0],cls);if(y)this.line(p,[0,p[1]],cls)}
+  line(a,b,cls='ln'){const A=this.X(a),B=this.X(b);const e=sv('line',{x1:A[0].toFixed(1),y1:A[1].toFixed(1),x2:B[0].toFixed(1),y2:B[1].toFixed(1),class:cls});this.svg.append(e);return e}
+  dot(p,cls='pt',r=6){const P=this.X(p);const e=sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r,class:cls});this.svg.append(e);return e}
+  // Beschriftung (Klartext) am Punkt p, um dx, dy px versetzt
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p);const e=sv('text',{x:(P[0]+dx).toFixed(1),y:(P[1]+dy).toFixed(1),class:cls},s);this.svg.append(e);return e}
+  poly(P,cls){const e=sv('polygon',{points:P.map(p=>this.X(p).map(v=>v.toFixed(1)).join(',')).join(' '),class:cls});this.svg.append(e);return e}
+  // Liegt der Punkt im Zeichenbereich? (Punkte und Beschriftungen ausserhalb weglassen)
+  drin(p){return p[0]>=this.x0&&p[0]<=this.x1&&p[1]>=this.y0&&p[1]<=this.y1}
+}
+// Punkte mit der Maus oder dem Finger ziehen: pts = [{get:()=>[x,y], set:P=>…}], gefasst wird der nächste innerhalb von 60 px
+function zieh(svg,fig,pts,draw){let akt=null;
+  const pos=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+  svg.addEventListener('pointerdown',ev=>{const q=pos(ev);let best=null,bd=1e9;
+    pts.forEach(o=>{const P=fig.X(o.get()),d=Math.hypot(P[0]-q.x,P[1]-q.y);if(d<bd){bd=d;best=o}});
+    if(best&&bd<60){akt=best;try{svg.setPointerCapture(ev.pointerId)}catch(e){};akt.set(fig.inv(q.x,q.y));draw()}});
+  svg.addEventListener('pointermove',ev=>{if(akt){const q=pos(ev);akt.set(fig.inv(q.x,q.y));draw()}});
+  const aus=()=>akt=null;svg.addEventListener('pointerup',aus);svg.addEventListener('pointercancel',aus)}
+// Textzeilen in der Figur (Messwerte), linksbündig ab (x|y) in px: zeilen = [[text, klasse], …]
+function info(fig,zeilen,x=600,y=44){zeilen.filter(Boolean).forEach((q,i)=>fig.svg.append(sv('text',{x,y:y+i*36,class:'lb li '+(q[1]||'')},q[0])))}
+// ── GRAPH-BAUKASTEN:ENDE
+
+/* Formelsatz: \(…\) in Texten, die das Skript erst setzt (Live-Anzeigen, Wahltexte, Aufträge).
+   Vor dem Start von MathJax steht der Text roh da; beim Start wird alles nachgesetzt. */
+let MJ=false;const MJ_EL=new Set();
+function mjHTML(el,html){if(el._mj===html&&el._mjFertig===MJ)return;el._mj=html;el._mjFertig=MJ;MJ_EL.add(el);
+  if(!MJ){el.innerHTML=html;return}
+  el.innerHTML=html.replace(/\\\(([\s\S]+?)\\\)/g,(m,tex)=>{try{return MathJax.tex2svg(tex,{display:false}).outerHTML}catch(e){return tex}})}
+
+/* ---------- Folien ---------- */
+const SL=[];
+const folie=(sec,title,html,n,init)=>SL.push({sec,title,html,n,init});
+const figtxt=(id,txt,ctl='')=>`<div class="cols"><div class="fig"><svg id="${id}" viewBox="0 0 860 640" role="img" aria-label="Figur"></svg></div><div class="txt">${txt}${ctl}</div></div>`;
+const st=(k,html,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}${html}</p>`;
+const formel=(k,html,kl='')=>`<div class="formel st ${kl}" data-step="${k}">${html}</div>`;
+// Regler; far = 'a', 'b', 'h' oder 'c' färbt Beschriftung und Regler wie das Farbmakro \ca, \cb, \ch, \cc in der Formel
+const regler=(id,lab,min,max,val,step=.01,far='')=>`<span class="rg"><label for="${id}"${far?` class="c${far}"`:''}>${lab}</label><input type="range" id="${id}"${far?` class="s${far}"`:''} min="${min}" max="${max}" step="${step}" value="${val}"></span>`;
+function tween(o,key,to,ms,draw){
+  o._r=o._r||{}; cancelAnimationFrame(o._r[key]);
+  const from=o[key]; if(RM||ms<=0||from===to){o[key]=to;draw();return}
+  const t0=performance.now();
+  const fn=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));o[key]=u<1?from+(to-from)*ease(u):to;
+    try{draw()}finally{if(u<1)o._r[key]=requestAnimationFrame(fn)}};
+  o._r[key]=requestAnimationFrame(fn);
+}
+const halt=(o,...keys)=>keys.forEach(k=>cancelAnimationFrame((o._r||{})[k]));       // laufenden Übergang abbrechen (Regler von Hand)
+const eng=h=>h.replace('class="txt"','class="txt eng"');
+const wahl=(id,opts,kl='')=>`<div class="wahl ${kl}" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+const setWahl=(r,id,v)=>r.querySelectorAll('#'+id+' button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
+function wahlAn(r,id,fn){r.querySelector('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  setWahl(r,id,+b.dataset.v);fn(+b.dataset.v)})}
+const ctl=(inh)=>`<div class="ctl">${inh}</div>`;
+const sl=(r,id,fn)=>{const e=r.querySelector('#'+id);e.addEventListener('input',()=>fn(+e.value));return e};
+const live=id=>`<div class="live" id="${id}"></div>`;
+const klam=s=>s[0]==='-'?`(${s})`:s;                                                 // negative Zahl in Klammern
+// Rechneranzeige als Kasten in der Figur (px): zeilen = Texte in Festbreite, mark = Index der hervorgehobenen Zeile,
+// grau = Indizes der Kopfzeilen, far = 'b' für Orange (sonst Blau). Gibt die Höhe zurück.
+function anzeige(svg,x,y,zeilen,{mark=-1,grau=[],far='',zh=36,breite=262}={}){const h=zeilen.length*zh+20;
+  svg.append(sv('rect',{x,y,width:breite,height:h,rx:8,class:'anz'}));
+  zeilen.forEach((t,i)=>{if(i===mark)svg.append(sv('rect',{x:x+6,y:y+10+i*zh,width:breite-12,height:zh,rx:4,class:'anz-m '+far}));
+    svg.append(sv('text',{x:x+16,y:y+10+i*zh+zh/2,class:'anz-t'+(i===mark?' m':'')+(grau.includes(i)?' k':'')},t))});
+  return h}
+const TH='Trigonometrische Funktionen';
+
+/* ---------- Zusatz-Zeichenhelfer (Einheitskreis neben dem Graphen, Masspfeile) ---------- */
+const PX=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+// Kreis um den Ursprung einer freien Fig (Massstab = px je Einheit) mit Achsenkreuz; R = 1: Einheitskreis
+function ekreis(fig,R=1,cls='circ ek',m=1.2*R){fig.line([-m,0],[m,0],'ax');fig.line([0,-m],[0,m],'ax');
+  fig.svg.append(sv('circle',{cx:fig.ox,cy:fig.oy,r:(R*fig.ux).toFixed(1),class:cls}))}
+// Bogen um den Ursprung vom Winkel w0 bis w1 (Bogenmass, auch über mehrere Umläufe), Radius rU in Einheiten der Fig
+function bogen(fig,w0,w1,rU,cls){const n=Math.max(2,Math.ceil(Math.abs(w1-w0)*10));let d='';
+  for(let i=0;i<=n;i++){const w=w0+(w1-w0)*i/n;d+=(i?'L':'M')+PX(fig.X([rU*Math.cos(w),rU*Math.sin(w)]))}
+  const e=sv('path',{d,class:cls});fig.svg.append(e);return e}
+// Masspfeil (Doppelpfeil) von A nach B in den Koordinaten der Fig; far = 'a', 'b', 'h', 'c' wie die Reglerfarbe, '' = grau
+function mass(fig,A,B,far=''){const P=fig.X(A),Q=fig.X(B),L=Math.hypot(Q[0]-P[0],Q[1]-P[1]);if(L<6)return;
+  const ux=(Q[0]-P[0])/L,uy=(Q[1]-P[1])/L,s=Math.min(13,L/2.2),w=s*.42;
+  const kopf=(S,r)=>`M${PX(S)}L${PX([S[0]+r*s*ux-w*uy,S[1]+r*s*uy+w*ux])}L${PX([S[0]+r*s*ux+w*uy,S[1]+r*s*uy-w*ux])}Z`;
+  fig.svg.append(sv('path',{d:`M${PX(P)}L${PX(Q)}`+kopf(P,1)+kopf(Q,-1),class:'mp '+far}))}
+// Hilfslinie zwischen zwei Figuren derselben Zeichnung, von px-Punkt A nach px-Punkt B (aus fig.X)
+function quer(svg,A,B,cls='ln d'){svg.append(sv('line',{x1:A[0].toFixed(1),y1:A[1].toFixed(1),x2:B[0].toFixed(1),y2:B[1].toFixed(1),class:cls}))}
+// Tangenskurve tan(x − s), Ast für Ast zwischen den Polen gezeichnet (nie über einen Pol hinweg verbunden)
+function tanKurve(fig,x0,x1,cls,s=0){for(let k=Math.floor((x0-s)/PI-.5)-1;;k++){const lo=s+PI/2+k*PI,hi=lo+PI;if(lo>=x1)break;if(hi<=x0)continue;
+  fig.kurve(x=>Math.tan(x-s),Math.max(x0,lo+1e-3),Math.min(x1,hi-1e-3),cls,160)}}
+const BG=[56,16,836,540];                 // Zeichenbereich eines Graphen über die ganze Figur
+const BK=[250,136,815.5,424];             // Graph rechts vom Einheitskreis (Radius 90 px): 2π ist 565.5 px lang, 1:1 zum Kreis
+const BK2=[318,88,826,472],MK2=[140,280,120]; // grösserer Kreis (Radius 120 px, Mittelpunkt 140|280), Graph daneben mit freiem x-Massstab
+const gleich=(v,n=2)=>Math.abs(v*10**n-Math.round(v*10**n))<1e-7?'=':'\\approx';     // = oder ≈ vor einer auf n Stellen gerundeten Zahl
+const FN=['sin','cos','tan'],FF=['a','b','c'];                                       // Farben wie in der Präsentation Einheitskreis
+
+/* 1 Vom Einheitskreis zur Sinuskurve */
+folie(TH,'Vom Einheitskreis zur Sinuskurve',eng(figtxt('q1',
+ live('l1')+
+ st(1,'Der Punkt \\(P\\) läuft auf dem Einheitskreis. Der Winkel \\(x\\) im <b>Bogenmass</b> ist die Länge des <b class="cr">roten Bogens</b>; ein ganzer Umlauf misst \\(2\\pi \\approx 6.28\\).')+
+ st(2,'Die <b class="ca">Höhe von \\(P\\)</b> ist \\(\\sin x\\). Sie wird über der Stelle \\(x\\) abgetragen: Der Bogen liegt abgerollt auf der \\(x\\)-Achse.')+
+ st(3,'Ein ganzer Umlauf zeichnet eine Welle: den Graphen der <b>Sinusfunktion</b>.')+
+ formel(3,'<span>\\(f(x) = \\ca{\\sin x}\\) mit \\(x \\in \\mathbb{R}\\)</span>','k2 k3')+
+ st(4,'\\(P\\) dreht weiter, auch rückwärts: Zu jedem \\(x\\) gibt es einen Wert, und die Welle wiederholt sich. <b class="cr">Achtung:</b> Auf der \\(x\\)-Achse stehen Zahlen, keine Grad (Rechner im Modus RAD).'),
+ ctl(regler('r1','Winkel \\(x\\)',0,24,2,1)+'<span>oder \\(P\\) ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#q1'),kr=new Fig(svg,115,280,90),g=new Fig(svg),S={x:2*P12,k:0,x0:0,x1:2*PI},e=r.querySelector('#r1');
+  const draw=()=>{const k=S.k,x=S.x,P=[Math.cos(x),Math.sin(x)],weit=S.x1-S.x0>2*PI+.01;
+    kr.clear();ekreis(kr);
+    g.koord({x:[S.x0,S.x1],y:[-1.6,1.6],box:BK});
+    if(weit)g.kurve(Math.sin,S.x0,S.x1,'kv g');
+    if(k>=3&&Math.abs(x)>1e-6)g.kurve(Math.sin,Math.min(0,x),Math.max(0,x),'kv a');
+    g.achsen({pi:2,piJe:weit?2:1,dy:1});                       // Achsen nach den Kurven: Die Beschriftung bei π, 2π … bleibt lesbar
+    if(k>=1)bogen(kr,0,x,1,'bogenL');
+    kr.line([0,0],P,'ln');
+    if(k>=2){const Q=[x,P[1]];
+      if(g.drin(Q)){if(!weit)g.line([0,0],[x,0],'bogenL');quer(svg,kr.X(P),g.X(Q));g.line([x,0],Q,'ln a');g.dot(Q,'pt pa',8)}
+      kr.line([P[0],0],P,'ln a');if(Math.abs(P[1])>.3)kr.text([P[0],P[1]/2],'sin x','lb kl fa',P[0]>=0?-38:38,0)}
+    kr.dot(P,'pt drag',10);kr.text([1.2*P[0],1.2*P[1]],'P','lb kl');
+    const q=piBruch(x,12),sx=P[1];
+    mjHTML(r.querySelector('#l1'),`\\(x = ${piTeX(x)}${q&&q.k?` \\approx ${z(x)}`:''}\\) (das sind \\(${z(x*180/PI,0)}^\\circ\\))`+(k>=2?` &nbsp;·&nbsp; \\(\\ca{\\sin x ${gleich(sx)} ${z(sx)}}\\)`:''));
+    e.min=k>=4?-24:0;e.max=k>=4?48:24;e.value=Math.round(x/P12)};
+  sl(r,'r1',v=>{halt(S,'x');S.x=v*P12;draw()});
+  zieh(svg,kr,[{get:()=>[Math.cos(S.x),Math.sin(S.x)],set:Q=>{halt(S,'x');let w=Math.round(Math.atan2(Q[1],Q[0])/P12)*P12;
+    if(S.k>=4)w=kl(w+2*PI*Math.round((S.x-w)/(2*PI)),-2*PI,4*PI);else if(w<0)w+=2*PI;S.x=w}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k>=4){if(p<4){tween(S,'x0',-2*PI,1200,draw);tween(S,'x1',4*PI,1200,draw);tween(S,'x',4*PI,3600,draw)}else draw()}
+    else{halt(S,'x0','x1','x');S.x0=0;S.x1=2*PI;S.x=kl(S.x,0,2*PI);
+      if(k===3&&p<3){S.x=0;tween(S,'x',2*PI,3600,draw)}else draw()}}}});
+
+/* 2 Cosinusfunktion */
+folie(TH,'Die Cosinusfunktion: dieselbe Welle, verschoben',eng(figtxt('q2',
+ live('l2')+
+ st(1,'Die <b class="cb">\\(x\\)-Koordinate von \\(P\\)</b> ist \\(\\cos x\\). Über \\(x\\) abgetragen entsteht die <b>Cosinusfunktion</b>. Sie beginnt oben: \\(\\cos 0 = 1\\).')+
+ st(2,'Der Punkt \\(Q\\) läuft einen Viertelkreis voraus. Seine <b class="ca">Höhe</b> ist so lang wie die waagrechte Strecke von \\(P\\).')+
+ st(3,'Schiebe die <b class="ca">Sinuskurve</b> um \\(s = \\tfrac{\\pi}{2}\\) nach links: Sie deckt sich mit der Cosinuskurve. Die beiden Kurven sind <b>kongruent</b>.')+
+ formel(3,'<span>\\(\\cb{\\cos x} = \\ca{\\sin\\!\\left(x + \\tfrac{\\pi}{2}\\right)}\\)</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> \\(x + \\tfrac{\\pi}{2}\\) schiebt nach <b>links</b>, nicht nach rechts. Die verschobene Kurve erreicht jeden Wert um \\(\\tfrac{\\pi}{2}\\) früher.'),
+ ctl(regler('r2','Winkel \\(x\\)',0,24,2,1)+regler('r2s','Verschiebung \\(s\\)',0,12,0,1,'a')))),4,r=>{
+  const svg=r.querySelector('#q2'),kr=new Fig(svg,...MK2),g=new Fig(svg),S={x:2*P12,s:0,k:0},e=r.querySelector('#r2'),es=r.querySelector('#r2s');
+  const draw=()=>{const k=S.k,x=S.x,s=S.s,P=[Math.cos(x),Math.sin(x)],Q=[-P[1],P[0]],G=[x,P[0]],X0=-PI/2,X1=5*PI/2;
+    kr.clear();ekreis(kr);
+    g.koord({x:[X0,X1],y:[-1.6,1.6],box:BK2});
+    if(k>=3)g.kurve(Math.sin,X0,X1,'kv g');
+    g.kurve(Math.cos,X0,X1,'kv b');
+    if(k>=3)g.kurve(t=>Math.sin(t+s),X0,X1,'kv a d');
+    g.achsen({pi:2,dy:1});
+    if(k>=3){mass(g,[PI/2,1.3],[PI/2-s,1.3],'a');if(s>.3)g.text([PI/2-s/2,1.3],'s','lb kl fa',0,-18)}
+    kr.line([0,0],P,'ln');kr.line([P[0],0],P,'ln d');kr.line([0,0],[P[0],0],'ln b');
+    if(Math.abs(P[0])>.3)kr.text([P[0]/2,0],'cos x','lb kl fb',0,P[1]>=0?22:-22);
+    if(k>=2){kr.line([0,0],Q,'ln kons');kr.line([Q[0],0],Q,'ln a');quer(svg,kr.X(Q),g.X(G));kr.dot(Q,'pt',7);kr.text([1.2*Q[0],1.2*Q[1]],'Q','lb kl')}
+    g.line([x,0],G,k>=2?'ln a':'ln b');g.dot(G,'pt pb',8);
+    kr.dot(P,'pt drag',10);kr.text([1.2*P[0],1.2*P[1]],'P','lb kl');
+    const q=piBruch(x,12),d=deckung('sin',s-PI/2);
+    mjHTML(r.querySelector('#l2'),`\\(x = ${piTeX(x)}\\): \\(\\cb{\\cos x ${gleich(P[0])} ${z(P[0])}}\\)`+(k>=2?` &nbsp;·&nbsp; \\(\\ca{\\sin\\!\\left(x + \\tfrac{\\pi}{2}\\right) ${gleich(P[0])} ${z(P[0])}}\\)`:'')+
+      (k>=3?`<br>Sinuskurve um \\(s = ${piTeX(s)}\\) nach links: `+(d==='start'?'Sie deckt sich mit der Cosinuskurve.':'Sie deckt sich nicht.'):''));
+    e.value=Math.round(x/P12);es.value=Math.round(s/P12);es.disabled=k<3};
+  sl(r,'r2',v=>{halt(S,'x');S.x=v*P12;draw()});sl(r,'r2s',v=>{halt(S,'s');S.s=v*P12;draw()});
+  zieh(svg,kr,[{get:()=>[Math.cos(S.x),Math.sin(S.x)],set:Q=>{halt(S,'x');let w=Math.round(Math.atan2(Q[1],Q[0])/P12)*P12;if(w<0)w+=2*PI;S.x=w}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===1&&p<1){S.x=0;tween(S,'x',2*PI,3600,draw)}
+    else if(k===3&&p<3){S.s=0;tween(S,'s',PI/2,2600,draw)}
+    else{halt(S,'s');if(k<3)S.s=0;draw()}}}});
+
+/* 3 Tangensfunktion */
+folie(TH,'Die Tangensfunktion: Pole und halbe Periode',eng(figtxt('q3',
+ live('l3')+
+ st(1,'Verlängere den Radius durch \\(P\\) bis zur Tangente im Punkt \\(E(1 \\mid 0)\\). Die <b class="cc">Höhe des Schnittpunkts \\(T\\)</b> ist \\(\\tan x\\).')+
+ st(2,'Über \\(x\\) abgetragen entsteht die <b>Tangensfunktion</b>. Nähert sich \\(x\\) dem Wert \\(\\tfrac{\\pi}{2}\\), steigt \\(T\\) über alle Grenzen.')+
+ st(3,'Bei \\(x = \\tfrac{\\pi}{2}\\) ist der Radius parallel zur Tangente: Es gibt keinen Schnittpunkt. Dort hat der Tangens einen <b class="cr">Pol</b>; danach kommt \\(T\\) von unten zurück.')+
+ formel(3,'<span>\\(\\cc{\\tan x} = \\dfrac{\\sin x}{\\cos x}\\), Pole bei \\(x = \\tfrac{\\pi}{2} + k\\pi\\)</span>','k2 k3')+
+ st(4,'Schon nach einer <b>halben</b> Umdrehung liegt \\(T\\) wieder gleich: Die Periode ist \\(\\pi\\). <b class="cr">Achtung:</b> Über einen Pol hinweg wird die Kurve nie verbunden.'),
+ ctl(regler('r3','Winkel \\(x\\)',-12,24,2,1)+'<span>oder \\(P\\) ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#q3'),kr=new Fig(svg,95,280,70),g=new Fig(svg),S={x:2*P12,k:0},e=r.querySelector('#r3'),M=3.6,X0=-PI,X1=2*PI;
+  const draw=()=>{const k=S.k,x=S.x,P=[Math.cos(x),Math.sin(x)],pol=Math.abs(P[0])<1e-9,t=pol?null:P[1]/P[0],sicht=!pol&&Math.abs(t)<=M;
+    kr.clear();ekreis(kr);kr.line([1,-M],[1,M],'ln tg');
+    g.koord({x:[X0,X1],y:[-M,M],box:[250,28,826,532]});
+    if(k>=3)stellen('tan','pol',X0,X1).forEach(q=>g.line([q.x,-M],[q.x,M],'rail'));
+    if(k>=2)tanKurve(g,k>=4?X0:-PI/2,k>=4?X1:k>=3?3*PI/2:PI/2,'kv c');
+    g.achsen({pi:2,dy:1});
+    // Gerade durch den Mittelpunkt und P bis zur Tangente (oder bis zum Bildrand)
+    kr.line(P[0]<0?P:[0,0],pol?[0,M*Math.sign(P[1])]:sicht?[1,t]:[M/Math.abs(t),M*Math.sign(t)],'ln kons');
+    if(pol)kr.line([0,0],[0,-M*Math.sign(P[1])],'ln kons');
+    kr.line([0,0],P,'ln');kr.text([1,0],'E','lb kl g0',16,18);
+    if(sicht){kr.line([1,0],[1,t],'ln c');
+      if(k>=2){const G=[x,t];quer(svg,kr.X([1,t]),g.X(G));g.line([x,0],G,'ln c');g.dot(G,'pt pc',8);
+        if(k>=4){const x2=x+PI<=X1?x+PI:x-PI;mass(g,[Math.min(x,x2),t],[Math.max(x,x2),t],'c');g.dot([x2,t],'pt pc',6);g.text([(x+x2)/2,t],'π','lb kl fc',0,t>3?22:-18)}}
+      kr.dot([1,t],'pt pc',7);kr.text([1,t],'T','lb kl fc',20,t>3.2?14:-12);if(Math.abs(t)>.7)kr.text([1,t/2],'tan x','lb kl fc',44,0)}
+    kr.dot(P,'pt drag',9);kr.text([1.28*P[0],1.28*P[1]],'P','lb kl');
+    mjHTML(r.querySelector('#l3'),`\\(x = ${piTeX(x)}\\): `+(pol?'\\(\\tan x\\) ist nicht definiert (Pol).':`\\(\\cc{\\tan x ${gleich(t)} ${z(t)}}\\)`+(sicht?'':' (ausserhalb des Bildes)')+
+      (k>=4?` &nbsp;·&nbsp; \\(\\tan(x + \\pi) = \\tan x\\)`:'')));
+    e.value=Math.round(x/P12)};
+  sl(r,'r3',v=>{halt(S,'x');S.x=v*P12;draw()});
+  zieh(svg,kr,[{get:()=>[Math.cos(S.x),Math.sin(S.x)],set:Q=>{halt(S,'x');const w=Math.round(Math.atan2(Q[1],Q[0])/P12)*P12;S.x=kl(w+2*PI*Math.round((S.x-w)/(2*PI)),X0,X1)}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===2&&p<2){S.x=0;tween(S,'x',5*P12,2600,draw)}
+    else if(k===3&&p<3)tween(S,'x',PI/2,1400,draw)
+    else if(k===4&&p<4)tween(S,'x',5*PI/4,3200,draw)
+    else draw()}}});
+
+/* 4 Eigenschaften von Sinus und Cosinus */
+folie(TH,'Sinus und Cosinus: die Schlüsselstellen',eng(figtxt('q4',
+ wahl('w4',['Sinus','Cosinus'])+
+ `<table class="v sp" id="t4"><thead><tr><th></th><th class="ca">\\(\\sin x\\)</th><th class="cb">\\(\\cos x\\)</th></tr></thead><tbody>
+ <tr class="st" data-step="1"><td>Definitionsmenge</td><td>\\(\\mathbb{R}\\)</td><td>\\(\\mathbb{R}\\)</td></tr>
+ <tr class="st" data-step="1"><td>Wertemenge</td><td>\\([-1;\\,1]\\)</td><td>\\([-1;\\,1]\\)</td></tr>
+ <tr class="st" data-step="2"><td>Nullstellen</td><td>\\(x = k\\pi\\)</td><td>\\(x = \\tfrac{\\pi}{2} + k\\pi\\)</td></tr>
+ <tr class="st" data-step="3"><td>Hochpunkte</td><td>\\(\\left(\\tfrac{\\pi}{2} + 2k\\pi \\mid 1\\right)\\)</td><td>\\((2k\\pi \\mid 1)\\)</td></tr>
+ <tr class="st" data-step="3"><td>Tiefpunkte</td><td>\\(\\left(\\tfrac{3\\pi}{2} + 2k\\pi \\mid -1\\right)\\)</td><td>\\((\\pi + 2k\\pi \\mid -1)\\)</td></tr></tbody></table>`+
+ st(1,'Eine Welle ohne Lücke, zwischen \\(-1\\) und \\(1\\).')+
+ st(2,'<b class="ch">Nullstellen</b>: im Abstand \\(\\pi\\).')+
+ st(3,'Hoch- und Tiefpunkte: je im Abstand \\(2\\pi\\).')+
+ formel(3,'<span>Alle \\(\\tfrac{\\pi}{2}\\) eine Schlüsselstelle</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Es sind unendlich viele Stellen. Die ganze Zahl \\(k\\) zählt sie durch: Stelle \\(k\\) am Regler ein.'),
+ ctl(regler('r4','Ganze Zahl \\(k\\)',-1,1,0,1)))),4,r=>{
+  const svg=r.querySelector('#q4'),g=new Fig(svg),S={v:0,kk:0,k:0},X0=-9*PI/4,X1=15*PI/4;   // so liegen genau die Stellen zu k = −1, 0, 1 der Hoch- und Tiefpunkte im Bild
+  const draw=()=>{const k=S.k,fn=FN[S.v],f=TRIG[fn],kk=S.kk,far=FF[S.v];
+    g.clear();g.koord({x:[X0,X1],y:[-1.9,1.9],box:BG});
+    if(k>=1){g.flaeche(()=>1,X0,X1,'f2');g.flaeche(()=>-1,X0,X1,'f2')}
+    g.kurve(f,X0,X1,'kv '+far);g.achsen({pi:2,piJe:2,dy:1});
+    if(k>=2)stellen(fn,'n',X0,X1).forEach(q=>{const akt=q.k===kk;g.dot([q.x,0],'pt gn',akt?10:6);if(akt&&k>=4)g.text([q.x,0],piTxt(q.x),'lb kl fh',q.x===0?30:0,-26)});
+    if(k>=3)[['h',1,'H'],['t',-1,'T']].forEach(([art,y,nm])=>stellen(fn,art,X0,X1).forEach(q=>{const akt=q.k===kk;g.dot([q.x,y],'pt',akt?10:6);
+      g.text([q.x,y],akt&&k>=4?`${nm}(${piTxt(q.x)} | ${zk(y)})`:nm,'lb kl',0,y>0?-26:28)}));
+    if(k>=4)info(g,[['k = '+zk(kk),'']],74,40);
+    r.querySelectorAll('#t4 tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.classList.toggle('akt',i===S.v+1)))};
+  sl(r,'r4',v=>{S.kk=v;draw()});wahlAn(r,'w4',v=>{S.v=v;draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 5 Periodizität */
+folie(TH,'Periodizität: nach einem Umlauf wieder dasselbe',eng(figtxt('q5',
+ wahl('w5',['Sinus','Cosinus','Tangens'])+
+ live('l5')+
+ st(1,'Kopiere ein Stück des Graphen (dunkel) und schiebe es nach rechts. Meist passt es nirgends auf den Graphen.')+
+ st(2,'Bei \\(s = 2\\pi\\) deckt es sich: Nach einem vollen Umlauf steht der Punkt auf dem Einheitskreis wieder am selben Ort.')+
+ formel(2,'<span>\\(f(x + 2\\pi) = f(x)\\) für Sinus und Cosinus</span>','k2 k3')+
+ st(3,'Die <b>kleinste</b> solche Verschiebung heisst <b>Periode</b> \\(p\\). Auch \\(4\\pi, 6\\pi, \\dots\\) passen: \\(\\sin(x + 2k\\pi) = \\sin x\\).')+
+ st(4,'<b class="cr">Achtung:</b> Bei \\(s = \\pi\\) stimmen die Nullstellen, aber die Welle steht kopf: \\(\\sin(x + \\pi) = -\\sin x\\). Nur der Tangens hat die Periode \\(\\pi\\).'),
+ ctl(regler('r5','Verschiebung \\(s\\)',0,48,0,1)))),4,r=>{
+  const svg=r.querySelector('#q5'),g=new Fig(svg),S={v:0,s:0,k:0},e=r.querySelector('#r5'),X0=-PI,X1=6*PI;
+  const TXT={start:'Das dunkle Stück ist eine Kopie des Graphen.',deckt:'Die Kopie <b class="ch">deckt sich</b> mit dem Graphen.',gespiegelt:'Die Kopie liegt <b class="cr">gespiegelt</b> zum Graphen.',nein:'Die Kopie passt nicht auf den Graphen.'};
+  const draw=()=>{const fn=FN[S.v],f=TRIG[fn],s=S.s,tan=S.v===2,M=tan?4:1.9,lo=tan?-PI/2:0,hi=tan?PI/2:2*PI,ym=tan?3.4:1.45;
+    g.clear();g.koord({x:[X0,X1],y:[-M,M],box:BG});
+    if(tan){tanKurve(g,X0,X1,'kv c');g.kurve(x=>Math.tan(x-s),lo+s+1e-3,hi+s-1e-3,'kv',160)}
+    else{g.kurve(f,X0,X1,'kv '+FF[S.v]);g.kurve(x=>f(x-s),lo+s,hi+s,'kv')}
+    g.achsen({pi:2,piJe:2,dy:1});
+    mass(g,[lo,ym],[lo+s,ym]);if(s>.5)g.text([lo+s/2,ym],'s = '+piTxt(s),'lb kl',0,-18);
+    const d=deckung(fn,s);
+    mjHTML(r.querySelector('#l5'),`Verschiebung \\(s = ${piTeX(s)}\\): ${TXT[d]}`+
+      (d==='deckt'?`<br>\\(\\${fn}(x + ${piTeX(s)}) = \\${fn}\\, x\\) für alle \\(x\\)`:d==='gespiegelt'?`<br>\\(\\${fn}(x + ${piTeX(s)}) = -\\${fn}\\, x\\)`:''));
+    e.value=Math.round(s/P12)};
+  sl(r,'r5',v=>{halt(S,'s');S.s=v*P12;draw()});wahlAn(r,'w5',v=>{S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;const Z=[0,10*P12,2*PI,4*PI,PI][k];if(k>p)tween(S,'s',Z,k===3?3000:2200,draw);else draw()}}});
+
+/* 6 Symmetrien */
+folie(TH,'Symmetrien: Sinus ungerade, Cosinus gerade',eng(figtxt('q6',
+ wahl('w6',['Sinus','Cosinus','Tangens'])+
+ live('l6')+
+ st(1,'<b>Sinus:</b> Zum Winkel \\(-x\\) liegt \\(P^{\\prime}\\) gespiegelt unter \\(P\\), die Höhe wechselt das Vorzeichen. Der Graph ist <b>punktsymmetrisch</b> zum Ursprung, \\(\\sin\\) ist <b>ungerade</b>.')+
+ st(2,'<b>Cosinus:</b> Die \\(x\\)-Koordinate bleibt beim Spiegeln gleich. Der Graph ist <b>achsensymmetrisch</b> zur \\(y\\)-Achse, \\(\\cos\\) ist <b>gerade</b>.')+
+ st(3,'<b>Tangens:</b> Der Zähler \\(\\sin x\\) wechselt das Vorzeichen, der Nenner \\(\\cos x\\) nicht. Also ist \\(\\tan\\) ungerade.')+
+ formel(3,'<span>\\(\\sin(-x) = -\\sin x \\qquad \\cos(-x) = \\cos x\\)</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Ein Minus im Argument fällt nur beim Cosinus weg. \\(\\sin(-x)\\) ist nicht \\(\\sin x\\), sondern \\(-\\sin x\\).'),
+ ctl(regler('r6','Stelle \\(x\\)',1,23,4,1)+'<span>oder den roten Punkt ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#q6'),kr=new Fig(svg,...MK2),g=new Fig(svg),S={v:0,x:4*P12,k:0},e=r.querySelector('#r6'),X1=2*PI;
+  const draw=()=>{const v=S.v,fn=FN[v],f=TRIG[fn],x=S.x,P=[Math.cos(x),Math.sin(x)],Ps=[P[0],-P[1]],pol=v===2&&Math.abs(P[0])<1e-9,A=[x,f(x)],B=[-x,f(-x)];
+    kr.clear();ekreis(kr);
+    g.koord({x:[-X1,X1],y:[-1.6,1.6],box:BK2});
+    if(v===2)tanKurve(g,-X1,X1,'kv c');else g.kurve(f,-X1,X1,'kv '+FF[v]);
+    g.achsen({pi:2,piJe:2,dy:1});
+    kr.line(P,Ps,'ln d');kr.line([0,0],Ps,'ln kons');kr.line([0,0],P,'ln');
+    if(v!==1){kr.line([P[0],0],P,'ln a');kr.line([P[0],0],Ps,'ln a d2')}
+    if(v!==0)kr.line([0,0],[P[0],0],'ln b');
+    kr.dot(Ps,'pt',7);kr.dot(P,'pt drag',9);kr.text([1.2*P[0],1.2*P[1]],'P','lb kl');kr.text([1.22*Ps[0],1.22*Ps[1]],'P′','lb kl');
+    if(!pol&&g.drin(A)&&g.drin(B)){g.line([x,0],A,'ln d');g.line([-x,0],B,'ln d');g.line(A,B,'rail');g.dot(B,'pt',8);g.dot(A,'pt drag',10)}
+    const xt=piTeX(x);
+    mjHTML(r.querySelector('#l6'),pol?`\\(x = ${xt}\\): Hier hat der Tangens einen Pol.`:
+      `\\(\\${fn}\\!\\left(${xt}\\right) ${gleich(A[1])} ${z(A[1])}\\) und \\(\\${fn}\\!\\left(-${xt}\\right) ${gleich(B[1])} ${z(B[1])}\\): `+(Math.abs(A[1])<5e-3?'beide null':v===1?'gleich':'entgegengesetzt'));
+    e.value=Math.round(x/P12)};
+  sl(r,'r6',v=>{halt(S,'x');S.x=v*P12;draw()});
+  const zu=(v,lauf)=>{S.v=v;setWahl(r,'w6',v);halt(S,'x');if(lauf){S.x=P12;tween(S,'x',10*P12,2400,draw)}else draw()};
+  wahlAn(r,'w6',v=>zu(v,false));
+  zieh(svg,g,[{get:()=>[S.x,TRIG[FN[S.v]](S.x)],set:Q=>{halt(S,'x');S.x=kl(Math.round(Q[0]/P12),1,23)*P12}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k>=1&&k<=3&&k!==p)zu(k-1,k>p);else draw()}}});
+
+/* 7 Amplitude */
+folie(TH,'Amplitude: der Faktor vor dem Sinus',eng(figtxt('q7',
+ live('l7')+
+ st(1,'Der Faktor \\(\\ca{a}\\) multipliziert jeden Funktionswert. Für \\(a \\gt 1\\) wird die Welle in \\(y\\)-Richtung gestreckt, für \\(0 \\lt a \\lt 1\\) gestaucht.')+
+ st(2,'Die <b class="ch">Nullstellen</b> bleiben, die Periode auch. Die Hoch- und Tiefpunkte liegen jetzt auf der Höhe \\(\\pm a\\).')+
+ formel(2,'<span>Amplitude \\(|a|\\), Wertemenge \\([-|a|;\\,|a|]\\)</span>','k2 k3')+
+ st(3,'Für \\(a \\lt 0\\) wird zusätzlich an der \\(x\\)-Achse <b>gespiegelt</b>: Die Welle beginnt fallend.')+
+ st(4,'<b class="cr">Achtung:</b> Die Amplitude reicht von der Mittellinie bis zum Hochpunkt, nicht vom Tiefpunkt bis zum Hochpunkt. Sie ist nie negativ.'),
+ ctl(regler('r7','Faktor \\(a\\)',-3,3,1,.25,'a')))),4,r=>{
+  const svg=r.querySelector('#q7'),g=new Fig(svg),S={a:1,k:0},e=r.querySelector('#r7'),X0=-PI,X1=3*PI;
+  const draw=()=>{const k=S.k,a=S.a,A=Math.abs(a),ar=+a.toFixed(2);
+    g.clear();g.koord({x:[X0,X1],y:[-3.5,3.5],box:BG});
+    if(A>.01)[A,-A].forEach(q=>g.line([X0,q],[X1,q],'hl a'));
+    g.kurve(Math.sin,X0,X1,'kv g d');g.kurve(x=>a*Math.sin(x),X0,X1,'kv');g.achsen({pi:2,dy:1});
+    if(k>=2)stellen('sin','n',X0,X1).forEach(q=>g.dot([q.x,0],'pt gn',7));
+    if(A>=.45){mass(g,[PI/2,0],[PI/2,a],'a');g.text([PI/2,a/2],'|a| = '+zk(A),'lb kl fa',58,0);
+      g.dot([PI/2,a],'pt',7);g.text([PI/2,a],a>0?'H':'T','lb kl',0,a>0?-24:26);g.dot([3*PI/2,-a],'pt',7);g.text([3*PI/2,-a],a>0?'T':'H','lb kl',0,a>0?26:-24)}
+    mjHTML(r.querySelector('#l7'),(ar===0?'\\(y = 0\\): Die Welle ist verschwunden.':`\\(y = ${sinTeX(a,1,0,0,{a:'ca'})}\\)`+(ar<0&&k>=3?' &nbsp;·&nbsp; gespiegelt':''))+
+      `<br>Amplitude \\(${z(A)}\\) · Wertemenge \\([${z(-A)};\\,${z(A)}]\\)`+(k>=2?' · Periode \\(2\\pi\\)':''));
+    e.value=a};
+  sl(r,'r7',v=>{halt(S,'a');S.a=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1)tween(S,'a',2.5,2000,draw);else if(k===3&&p<3)tween(S,'a',-2,2600,draw);else draw()}}});
+
+/* 8 Periode */
+folie(TH,'Periode: der Faktor im Argument',eng(figtxt('q8',
+ live('l8')+
+ st(1,'Der Faktor \\(\\cb{b}\\) steht <b>im Argument</b>. Mit \\(b = 2\\) erreicht \\(b \\cdot x\\) den Wert \\(2\\pi\\) schon bei \\(x = \\pi\\): Die Welle ist doppelt so schnell fertig.')+
+ st(2,'Eine Welle ist fertig, sobald \\(b \\cdot x = 2\\pi\\) ist. Das gibt die <b class="cb">Periode</b>:')+
+ formel(2,'\\(p = \\dfrac{2\\pi}{b}\\)','kl')+
+ st(3,'Für \\(0 \\lt b \\lt 1\\) wird die Welle gedehnt: \\(b = 0.5\\) verdoppelt die Periode auf \\(4\\pi\\). Die Amplitude bleibt.')+
+ st(4,'<b class="cr">Achtung:</b> Ein grösseres \\(b\\) macht die Welle nicht breiter, sondern <b>schmaler</b>. Kontrolle: Im Intervall \\([0;\\,2\\pi]\\) liegen genau \\(b\\) Wellen.'),
+ ctl(regler('r8','Faktor \\(b\\)',.5,4,1,.25,'b')))),4,r=>{
+  const svg=r.querySelector('#q8'),g=new Fig(svg),S={b:1,k:0},e=r.querySelector('#r8'),X0=-PI/2,X1=4*PI;
+  const draw=()=>{const k=S.k,b=S.b,p=2*PI/b,q=piBruch(p);
+    g.clear();g.koord({x:[X0,X1],y:[-1.9,1.9],box:BG});
+    if(k>=4)g.band(0,2*PI,'f2');
+    g.kurve(Math.sin,X0,X1,'kv g d');g.kurve(x=>Math.sin(b*x),X0,X1,'kv');g.achsen({pi:2,dy:1});
+    g.line([p,-1.45],[p,0],'ln d');mass(g,[0,-1.45],[p,-1.45],'b');g.text([p/2,-1.45],'p = '+piTxt(p),'lb kl fb',0,22);g.dot([0,0],'pt pb',7);g.dot([p,0],'pt pb',7);
+    mjHTML(r.querySelector('#l8'),`\\(y = \\sin(${+b.toFixed(2)===1?'':`\\cb{${z(b)}}`}x)\\)<br>\\(p = \\dfrac{2\\pi}{${z(b)}} ${q&&!(q.k===2&&q.n===b)?`= ${piTeX(p)} `:''}\\approx ${z(p)}\\)`+
+      (k>=4?` &nbsp;·&nbsp; in \\([0;\\,2\\pi]\\): \\(${z(b)}\\) ${+b.toFixed(2)===1?'Welle':'Wellen'}`:''));
+    e.value=b};
+  sl(r,'r8',v=>{halt(S,'b');S.b=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;const Z=[1,2,2,.5,3][k];if(k>p&&S.b!==Z)tween(S,'b',Z,2400,draw);else draw()}}});
+
+/* 9 Verschiebungen */
+folie(TH,'Verschieben: nach rechts, nach oben',eng(figtxt('q9',
+ live('l9')+
+ st(1,'Der Summand \\(\\ch{u}\\) im Argument schiebt die Welle in \\(x\\)-Richtung: Der <b class="ch">Startpunkt</b> (Durchgang nach oben) wandert von \\(0\\) nach \\(u\\).')+
+ st(2,'Der Summand \\(\\cc{v}\\) hinter dem Sinus schiebt in \\(y\\)-Richtung: Die Welle schwingt um die <b class="cc">Mittellinie</b> \\(y = v\\).')+
+ formel(2,'\\(y = \\sin(x - \\ch{u}) + \\cc{v}\\)','k2 k3')+
+ st(3,'Form und Grösse bleiben: Amplitude \\(1\\), Periode \\(2\\pi\\). Nur die Wertemenge wandert mit: \\([v - 1;\\,v + 1]\\).')+
+ st(4,'<b class="cr">Achtung Vorzeichen:</b> \\(\\sin(x - u)\\) mit \\(u \\gt 0\\) schiebt nach <b>rechts</b>. \\(\\sin\\!\\left(x + \\tfrac{\\pi}{2}\\right)\\) ist nach links verschoben: \\(u = -\\tfrac{\\pi}{2}\\).'),
+ ctl(regler('r9u','\\(u\\)',-12,12,0,1,'h')+regler('r9v','\\(v\\)',-2,2,0,.25,'c')))),4,r=>{
+  const svg=r.querySelector('#q9'),g=new Fig(svg),S={u:0,v:0,k:0},eu=r.querySelector('#r9u'),ev=r.querySelector('#r9v'),X0=-2*PI,X1=3*PI;
+  const draw=()=>{const k=S.k,u=S.u,v=S.v;
+    g.clear();g.koord({x:[X0,X1],y:[-3.5,3.5],box:BG});
+    g.kurve(Math.sin,X0,X1,'kv g d');g.line([X0,v],[X1,v],'hl c');g.kurve(x=>welle(1,1,u,v,x),X0,X1,'kv');g.achsen({pi:2,dy:1});
+    mass(g,[0,0],[u,0],'h');if(Math.abs(u)>.4)g.text([u/2,0],'u','lb kl fh',0,-18);
+    mass(g,[u,0],[u,v],'c');if(Math.abs(v)>.4)g.text([u,v/2],'v','lb kl fc',u<0?-18:18,0);
+    g.dot([0,0],'pt g',6);g.dot([u,v],'pt gn',9);
+    mjHTML(r.querySelector('#l9'),`\\(y = ${sinTeX(1,1,u,v,{u:'ch',v:'cc'})}\\)<br>Startpunkt \\(\\left(${piTeX(Math.abs(u)<5e-3?0:u)} \\mid ${z(v)}\\right)\\) · Mittellinie \\(y = ${z(v)}\\)`+
+      (k>=3?` · Wertemenge \\([${z(v-1)};\\,${z(v+1)}]\\)`:''));
+    eu.value=Math.round(u/P12);ev.value=v};
+  sl(r,'r9u',v=>{halt(S,'u');S.u=v*P12;draw()});sl(r,'r9v',v=>{halt(S,'v');S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1)tween(S,'u',PI/3,2200,draw);else if(k===2&&p<2)tween(S,'v',1,2000,draw);else if(k===4&&p<4)tween(S,'u',-PI/2,2600,draw);else draw()}}});
+
+/* 10 Allgemeine Sinusfunktion */
+folie(TH,'Die allgemeine Sinusfunktion',eng(figtxt('q10',
+ live('l10')+
+ st(1,'Alle vier Parameter zusammen: Jeder steuert genau <b>eine</b> Eigenschaft der Welle.')+
+ st(2,'\\(\\ca{a}\\): Amplitude · \\(\\cb{b}\\): Periode \\(p = \\tfrac{2\\pi}{b}\\) · \\(\\ch{u}\\): Startpunkt · \\(\\cc{v}\\): Mittellinie')+
+ formel(2,'\\(y = \\ca{a}\\sin\\bigl(\\cb{b}(x - \\ch{u})\\bigr) + \\cc{v}\\)','k2 k3')+
+ st(3,'Ausmultipliziert steht im Argument \\(bx + c\\) mit \\(c = -b \\cdot u\\). Umgekehrt ist der Startpunkt \\(x_0 = -\\tfrac{c}{b}\\).')+
+ st(4,'<b class="cr">Achtung:</b> Erst \\(b\\) ausklammern! In \\(\\sin\\!\\left(2x - \\tfrac{\\pi}{2}\\right)\\) ist die Welle um \\(\\tfrac{\\pi}{4}\\) verschoben, nicht um \\(\\tfrac{\\pi}{2}\\).'),
+ ctl(regler('r10a','\\(a\\)',.5,3,1,.25,'a')+regler('r10b','\\(b\\)',1,3,1,.5,'b')+regler('r10u','\\(u\\)',-12,12,0,1,'h')+regler('r10v','\\(v\\)',-1.5,1.5,0,.5,'c')))),4,r=>{
+  const svg=r.querySelector('#q10'),g=new Fig(svg),S={a:1,b:1,u:0,v:0,k:0},E=['a','b','u','v'].map(n=>r.querySelector('#r10'+n)),X0=-PI,X1=3*PI;
+  const draw=()=>{const k=S.k,{a,b,u,v}=S,K=kenn(a,b,u,v),yp=K.min-.55,xv=X0+.4;
+    g.clear();g.koord({x:[X0,X1],y:[-5.5,5.5],box:BG});
+    g.kurve(Math.sin,X0,X1,'kv g d');g.line([X0,v],[X1,v],'hl c');g.kurve(x=>welle(a,b,u,v,x),X0,X1,'kv');g.achsen({pi:2,dy:1});
+    mass(g,[K.hoch,v],[K.hoch,K.max],'a');g.text([K.hoch,v+a/2],'a','lb kl fa',16,0);
+    g.line([u,v],[u,yp],'ln d');g.line([u+K.p,v],[u+K.p,yp],'ln d');mass(g,[u,yp],[u+K.p,yp],'b');g.text([u+K.p/2,yp],'p = '+piTxt(K.p),'lb kl fb',0,-18);
+    mass(g,[0,v],[u,v],'h');if(Math.abs(u)>.4)g.text([u/2,v],'u','lb kl fh',0,-18);
+    mass(g,[xv,0],[xv,v],'c');if(Math.abs(v)>.4)g.text([xv,v/2],'v','lb kl fc',16,0);
+    g.dot([u,v],'pt gn',9);
+    mjHTML(r.querySelector('#l10'),`\\(y = ${sinTeX(a,b,u,v,{a:'ca',b:'cb',u:'ch',v:'cc'})}\\)`+(k>=3?` \\(= ${sinTeX2(a,b,u,v)}\\)`:'')+
+      `<br>Amplitude \\(${z(K.amp)}\\) · Periode \\(${piTeX(K.p)}\\) · Startpunkt \\(x_0 = ${piTeX(Math.abs(u)<5e-3?0:u)}\\) · Mittellinie \\(y = ${z(v)}\\)`);
+    E[0].value=a;E[1].value=b;E[2].value=Math.round(u/P12);E[3].value=v};
+  ['a','b','u','v'].forEach(n=>sl(r,'r10'+n,w=>{halt(S,n);S[n]=n==='u'?w*P12:w;draw()}));draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1)['a','b','u','v'].forEach(n=>tween(S,n,Z10[n],2600,draw));else draw()}}});
+
+/* 11 Vom Graphen zur Gleichung */
+folie(TH,'Vom Graphen zur Gleichung',eng(figtxt('q11',
+ wahl('w11',['Beispiel 1','Beispiel 2'])+
+ live('l11')+
+ st(1,'<b class="cc">Mittellinie</b> \\(v\\): in der Mitte zwischen dem grössten und dem kleinsten Wert.')+
+ st(2,'<b class="ca">Amplitude</b> \\(a\\): von der Mittellinie bis zum Hochpunkt.')+
+ st(3,'<b class="cb">Periode</b> \\(p\\): von Hochpunkt zu Hochpunkt. Daraus \\(b = \\tfrac{2\\pi}{p}\\).')+
+ st(4,'<b class="ch">Startpunkt</b> \\(u\\): beim Sinus ein Durchgang nach oben durch die Mittellinie, beim Cosinus ein Hochpunkt. <b class="cr">Achtung:</b> Die Gleichung ist nicht eindeutig. Beide Formen beschreiben denselben Graphen.')+
+ formel(4,'<span>Reihenfolge: \\(\\cc{v}\\), \\(\\ca{a}\\), \\(\\cb{b}\\), zuletzt \\(\\ch{u}\\)</span>','k2 k3'),
+ ctl('<span>Ansatz</span>'+wahl('w11f',['als Sinus','als Cosinus'],'kl')))),4,r=>{
+  const svg=r.querySelector('#q11'),g=new Fig(svg),S={v:0,f:0,t:1,k:0},XR=[[-PI,2*PI],[-PI,6*PI]],FAR={a:'ca',b:'cb',u:'ch',v:'cc'};
+  const draw=()=>{const k=S.k,G=G11[S.v],R=ausGraph(G),fn=x=>welle(R.a,R.b,R.uSin,R.v,x),u=S.f?R.uCos:R.uSin,ys=S.f?G.max:R.v,[X0,X1]=XR[S.v];
+    g.clear();g.koord({x:[X0,X1],y:[-4,4.5],box:BG});
+    if(k>=1){[G.max,G.min].forEach(q=>g.line([X0,q],[X1,q],'hl'));g.line([X0,R.v],[X1,R.v],'hl c')}
+    g.kurve(fn,X0,X1,'kv');
+    if(k>=4&&S.t>0)g.kurve(fn,X0,X0+(X1-X0)*S.t,'kv h d');
+    g.achsen({pi:2,piJe:S.v+1,dy:1});
+    if(k>=2){mass(g,[G.xh,R.v],[G.xh,G.max],'a');g.text([G.xh,G.max-.3*R.a],'a = '+zk(R.a),'lb kl fa',52,0)}
+    if(k>=3){const y=G.max+.5;mass(g,[G.xh,y],[G.xh+G.p,y],'b');g.text([G.xh+G.p/2,y],'p = '+piTxt(G.p),'lb kl fb',0,-18)}
+    [G.xh,G.xh+G.p].forEach(x=>{{g.dot([x,G.max],'pt',7);if(k<3)g.text([x,G.max],`H(${piTxt(x)} | ${zk(G.max)})`,'lb kl',0,-24)}});
+    [G.xh+G.p/2].forEach(x=>{{g.dot([x,G.min],'pt',7);g.text([x,G.min],`T(${piTxt(x)} | ${zk(G.min)})`,'lb kl',0,Math.abs(G.min)<.3?42:26)}});
+    if(k>=4){mass(g,[0,R.v],[u,R.v],'h');g.text([u/2,R.v],'u = '+piTxt(u),'lb kl fh',0,-18);g.line([u,R.v],[u,ys],'ln d');g.dot([u,ys],'pt gn',10)}
+    let t=k<1?'Lies die Hoch- und Tiefpunkte ab.':`\\(\\cc{v} = \\tfrac{${z(G.max)} + ${klam(z(G.min))}}{2} = ${z(R.v)}\\)`;
+    if(k>=2)t+=` &nbsp;·&nbsp; \\(\\ca{a} = ${z(G.max)} - ${klam(z(R.v))} = ${z(R.a)}\\)`;
+    if(k>=3)t+=`<br>\\(p = ${piTeX(G.p)}\\), also \\(\\cb{b} = \\tfrac{2\\pi}{p} = ${z(R.b)}\\)`;
+    if(k>=4)t+=` &nbsp;·&nbsp; \\(\\ch{u} = ${piTeX(u)}\\)<br>\\(y = ${sinTeX(R.a,R.b,u,R.v,FAR,S.f?'cos':'sin')}\\)`;
+    mjHTML(r.querySelector('#l11'),t)};
+  wahlAn(r,'w11',v=>{halt(S,'t');S.t=1;S.v=v;draw()});wahlAn(r,'w11f',v=>{S.f=v;if(S.k>=4){S.t=0;tween(S,'t',1,1800,draw)}else draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===4&&p<4){S.t=0;tween(S,'t',1,2200,draw)}else{halt(S,'t');S.t=1;draw()}}}});
+
+/* 12 Harmonische Schwingung */
+folie(TH,'Harmonische Schwingung: Zeiger und Welle',eng(figtxt('q12',
+ live('l12')+
+ st(1,'Ein Gewicht schwingt an einer Feder. Seine Auslenkung ist die Höhe eines <b class="ca">Zeigers</b> der Länge \\(A\\), der gleichmässig dreht: eine <b>harmonische Schwingung</b>.')+
+ st(2,'Die <b class="cb">Periodendauer</b> \\(T\\) ist die Zeit für eine Umdrehung. Die <b>Frequenz</b> \\(f = \\tfrac{1}{T}\\) zählt die Schwingungen pro Sekunde (Hertz).')+
+ st(3,'In der Gleichung steht die <b>Kreisfrequenz</b> \\(\\omega = \\tfrac{2\\pi}{T}\\): der Drehwinkel pro Sekunde.')+
+ formel(3,'\\(y = \\ca{A}\\sin(\\cb{\\omega} t + \\ch{\\varphi})\\)','k2 k3')+
+ st(4,'Der <b class="ch">Phasenwinkel</b> \\(\\varphi\\) ist die Stellung des Zeigers bei \\(t = 0\\). <b class="cr">Achtung:</b> \\(\\omega\\) und \\(f\\) sind nicht dasselbe: \\(\\omega = 2\\pi f\\).'),
+ ctl(regler('r12a','\\(A\\)',1,4,3,.5,'a')+regler('r12T','\\(T\\)',2,6,4,.5,'b')+regler('r12p','\\(\\varphi\\)',-12,12,0,1,'h')+regler('r12t','Zeit \\(t\\)',0,12,0,.1)))),4,r=>{
+  const svg=r.querySelector('#q12'),kr=new Fig(svg,170,280,36),g=new Fig(svg),S={A:3,T:4,phi:0,t:0,k:0},q=id=>r.querySelector('#r12'+id),X1=12;
+  const draw=()=>{const k=S.k,{A,T,phi,t}=S,W=schwing(A,T,phi),w=W.om*t+phi,Z=[A*Math.cos(w),A*Math.sin(w)],G=[t,W.y(t)];
+    kr.clear();ekreis(kr,A,'circ',4.4);
+    g.koord({x:[0,X1],y:[-4.6,4.6],box:[356,114.4,826,445.6]}).achsen({dx:2,dy:2,xl:'t in s',yl:'y in cm'});
+    g.kurve(W.y,0,X1,'kv g');if(t>1e-6)g.kurve(W.y,0,t,'kv');
+    if(k>=2){const y=-A-.5,tt=W.th+T/2-(W.th>=T/2?T:0);mass(g,[tt,y],[tt+T,y],'b');g.text([tt+T/2,y],'T = '+zk(T)+' s','lb kl fb',0,20);g.line([tt,-A],[tt,y],'ln d');g.line([tt+T,-A],[tt+T,y],'ln d')}   // von Tiefpunkt zu Tiefpunkt
+    if(k>=4){const Z0=[A*Math.cos(phi),A*Math.sin(phi)];kr.line([0,0],Z0,'ln kons');if(Math.abs(phi)>.05){bogen(kr,0,phi,1.3,'arc');kr.text([1.9*Math.cos(phi/2),1.9*Math.sin(phi/2)],'φ','lb kl fh')}
+      g.dot([0,Z0[1]],'pt gn',8)}
+    quer(svg,kr.X(Z),g.X(G));kr.line([0,0],Z,'ln a');kr.dot(Z,'pt pa',8);g.dot(G,'pt pa',8);
+    mjHTML(r.querySelector('#l12'),`\\(y = \\ca{${z(A)}}\\sin(\\cb{${z(W.om)}}\\,t${Math.abs(phi)<5e-3?'':` \\ch{{}${phi<0?'-':'+'} ${piTeX(Math.abs(phi))}}`})\\)`+
+      ` &nbsp;·&nbsp; \\(t = ${(+t).toFixed(1)}\\text{ s}\\): \\(y ${gleich(G[1])} ${z(G[1])}\\text{ cm}\\)`+
+      (k>=2?`<br>\\(\\cb{T = ${z(T)}\\text{ s}}\\) · \\(f = \\tfrac{1}{T} ${gleich(W.f)} ${z(W.f)}\\text{ Hz}\\)`+(k>=3?` · \\(\\cb{\\omega} = \\tfrac{2\\pi}{T} \\approx ${z(W.om)}\\text{ s}^{-1}\\)`:''):''));
+    q('a').value=A;q('T').value=T;q('p').value=Math.round(phi/P12);q('t').value=t};
+  [['a','A'],['T','T'],['p','phi'],['t','t']].forEach(([id,n])=>sl(r,'r12'+id,v=>{halt(S,n);S[n]=n==='phi'?v*P12:v;draw()}));draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){S.t=0;tween(S,'t',2*S.T,6000,draw)}else if(k===4&&p<4){halt(S,'t');tween(S,'phi',PI/3,2400,draw)}else draw()}}});
+
+/* 13 Gleichung sin x = c */
+folie(TH,'Gleichungen am Graphen lösen',eng(figtxt('q13',
+ live('l13')+
+ st(1,'Gesucht sind alle \\(x\\) mit \\(\\sin x = c\\): die Stellen, an denen der Graph die Waagrechte \\(y = c\\) schneidet.')+
+ st(2,'Der Rechner (Modus RAD) liefert mit \\(\\arcsin\\) <b>eine</b> Lösung \\(x_1\\). Am Kreis liegt auf gleicher Höhe ein zweiter Punkt: \\(x_2 = \\pi - x_1\\).')+
+ st(3,'Wegen der Periode \\(2\\pi\\) gehört zu jeder der beiden <b>Grundlösungen</b> eine unendliche Kette von Lösungen.')+
+ formel(3,'<span>\\(x = x_1 + 2k\\pi\\) oder \\(x = \\pi - x_1 + 2k\\pi\\)</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Der Rechner zeigt nur eine von unendlich vielen Lösungen. Für \\(|c| \\gt 1\\) gibt es keine, für \\(c = \\pm 1\\) nur eine pro Periode.'),
+ ctl(regler('r13','Wert \\(c\\)',-1.2,1.2,.5,.05)))),4,r=>{
+  const svg=r.querySelector('#q13'),kr=new Fig(svg,...MK2),g=new Fig(svg),S={c:.5,k:0},e=r.querySelector('#r13'),X0=-2*PI,X1=4*PI;
+  const draw=()=>{const k=S.k,c=+S.c.toFixed(4)+0,L=loesSin(c,X0,X1),gibt=L.x1!==null,eins=gibt&&Math.abs(Math.abs(c)-1)<1e-9;
+    kr.clear();ekreis(kr);
+    g.koord({x:[X0,X1],y:[-1.6,1.6],box:BK2});
+    g.kurve(Math.sin,X0,X1,'kv a');g.achsen({pi:2,piJe:2,dy:1});
+    quer(svg,[14,280-120*c],[826,280-120*c],'rail');g.text([X1,c],'y = c','lb kl fr',-40,c>1.25?18:-16);
+    if(gibt){const P1=[Math.cos(L.x1),c],P2=[-P1[0],c];
+      if(k>=2){kr.line([0,0],P1,'ln');bogen(kr,0,L.x1,.32,'arc');if(k>=2&&!eins){kr.line([0,0],P2,'ln kons');bogen(kr,0,L.x2,.5,'arc')}}
+      kr.dot(P1,'pt gn',8);if(!eins)kr.dot(P2,'pt gn',8);
+      if(k>=2){kr.text(P1,'x₁','lb kl fh',eins?0:22,c>=0?-18:20);if(!eins)kr.text(P2,'x₂','lb kl fh',-22,c>=0?-18:20)}
+      L.alle.forEach(q=>{const grund=q.k===0,zeig=k>=3||k===1||(grund&&k>=2);if(!zeig)return;
+        g.line([q.x,0],[q.x,c],'ln d');g.dot([q.x,c],'pt gn',grund&&k>=2?9:6);
+        if(grund&&k>=2&&!(eins&&q.typ===2))g.text([q.x,0],q.typ===1?'x₁':'x₂','lb kl fh',q.typ===1?-14:14,c>=0?-18:20)});
+      if(k>=3){const y=c>=0?-1.3:1.3;mass(g,[L.x1,y],[L.x1+2*PI,y]);g.text([L.x1+PI,y],'2π','lb kl',0,c>=0?20:-18);g.line([L.x1,0],[L.x1,y],'ln d');g.line([L.x1+2*PI,0],[L.x1+2*PI,y],'ln d')}}
+    let t=`\\(\\sin x = ${z(c)}\\)`;
+    if(!gibt)t+=`: keine Lösung, denn \\(|\\sin x| \\le 1\\). \\(L = \\{\\,\\}\\)`;
+    else if(k>=2){const q=piBruch(L.x1,12);t+=`<br>\\(x_1 = \\arcsin(${z(c)}) ${q?`= ${piTeX(L.x1)}`+(q.k?` \\approx ${z(L.x1)}`:''):`\\approx ${z(L.x1)}`}\\)`+
+        (eins?' &nbsp;·&nbsp; Die beiden Grundlösungen fallen zusammen.':` &nbsp;·&nbsp; \\(x_2 = \\pi - x_1 \\approx ${z(L.x2)}\\)`);
+      if(k>=3)t+=`<br>Im Bild: ${L.alle.length} Lösungen. Alle: `+(eins?'\\(x_1 + 2k\\pi\\)':'\\(x_1 + 2k\\pi\\) und \\(x_2 + 2k\\pi\\)')}
+    else if(k>=1)t+=`: im Bild ${L.alle.length} Schnittpunkte`;
+    mjHTML(r.querySelector('#l13'),t);e.value=S.c};
+  sl(r,'r13',v=>{halt(S,'c');S.c=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===4&&p<4)tween(S,'c',1,2600,draw);else draw()}}});
+
+/* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
+const AUF=["Stelle \\(x = \\tfrac{7\\pi}{6}\\) ein und lies \\(\\sin x\\) ab. Für welchen anderen Winkel zwischen \\(0\\) und \\(2\\pi\\) liegt \\(P\\) gleich hoch?",
+  "Für welche \\(x\\) zwischen \\(0\\) und \\(2\\pi\\) ist \\(\\cos x = 0\\)? Wo steht dann der Punkt \\(Q\\)?",
+  "Für welche \\(x\\) zwischen \\(-\\pi\\) und \\(2\\pi\\) ist \\(\\tan x = 1\\)? Wo liegen in diesem Bereich die Pole?",
+  "Wo liegen im Bild die Tiefpunkte der Sinusfunktion? Welches \\(k\\) gehört zu jedem?",
+  "Es ist \\(\\sin 0.4 \\approx 0.389\\). Gib ohne Rechner an: \\(\\sin(0.4 + 2\\pi)\\), \\(\\sin(0.4 - 4\\pi)\\) und \\(\\sin(0.4 + \\pi)\\).",
+  "Es ist \\(\\cos 1 \\approx 0.540\\) und \\(\\sin 1 \\approx 0.841\\). Gib an: \\(\\cos(-1)\\), \\(\\sin(-1)\\) und \\(\\tan(-1)\\).",
+  "Eine Kurve \\(y = a \\cdot \\sin x\\) hat die Wertemenge \\([-2.5;\\,2.5]\\) und beginnt bei \\(x = 0\\) fallend. Wie gross ist \\(a\\), und welchen Wert hat \\(y\\) bei \\(x = \\tfrac{\\pi}{6}\\)?",
+  "Welche Periode haben \\(y = \\sin(3x)\\) und \\(y = \\sin(0.4x)\\)? Welches \\(b\\) gehört zur Periode \\(8\\pi\\)?",
+  "Die Welle soll ihren Startpunkt bei \\(\\left(-\\tfrac{\\pi}{4} \\mid 2\\right)\\) haben. Wie lautet die Gleichung, und welche Wertemenge hat die Funktion?",
+  "Bestimme für \\(y = 2.5\\sin\\!\\left(2x + \\tfrac{\\pi}{2}\\right) - 1\\) Amplitude, Periode, Startpunkt und Wertemenge. Kontrolliere mit den Reglern.",
+  "Ein Graph hat die Hochpunkte \\((0 \\mid 5)\\) und \\((6 \\mid 5)\\), dazwischen den Tiefpunkt \\((3 \\mid 1)\\). Gib eine Gleichung als Cosinus und eine als Sinus an.",
+  "Ein Gewicht schwingt mit der Amplitude \\(2.5\\text{ cm}\\) und macht \\(3\\) Schwingungen in \\(12\\text{ s}\\). Bei \\(t = 0\\) geht es durch die Ruhelage nach oben. Bestimme \\(T\\), \\(f\\), \\(\\omega\\) und \\(y(0.5)\\).",
+  "Löse \\(\\sin x = -0.5\\) im Intervall \\([0;\\,2\\pi]\\)."];
+const LOE=["\\(\\sin\\tfrac{7\\pi}{6} = -0.5\\). Gleich hoch liegt \\(P\\) bei \\(x = \\tfrac{11\\pi}{6}\\): Die beiden Punkte liegen spiegelbildlich zur \\(y\\)-Achse.",
+  "Bei \\(x = \\tfrac{\\pi}{2}\\) und \\(x = \\tfrac{3\\pi}{2}\\): \\(P\\) steht ganz oben oder ganz unten. \\(Q\\) liegt dann auf der \\(x\\)-Achse, seine Höhe ist \\(0\\).",
+  "\\(\\tan x = 1\\) bei \\(x = -\\tfrac{3\\pi}{4}\\), \\(\\tfrac{\\pi}{4}\\) und \\(\\tfrac{5\\pi}{4}\\), je im Abstand \\(\\pi\\). Pole bei \\(-\\tfrac{\\pi}{2}\\), \\(\\tfrac{\\pi}{2}\\) und \\(\\tfrac{3\\pi}{2}\\).",
+  "\\(\\left(-\\tfrac{\\pi}{2} \\mid -1\\right)\\) mit \\(k = -1\\), \\(\\left(\\tfrac{3\\pi}{2} \\mid -1\\right)\\) mit \\(k = 0\\) und \\(\\left(\\tfrac{7\\pi}{2} \\mid -1\\right)\\) mit \\(k = 1\\).",
+  "\\(\\sin(0.4 + 2\\pi) \\approx 0.389\\) und \\(\\sin(0.4 - 4\\pi) \\approx 0.389\\): Vielfache von \\(2\\pi\\) ändern nichts. \\(\\sin(0.4 + \\pi) \\approx -0.389\\): Nach einer halben Periode steht die Welle kopf.",
+  "\\(\\cos(-1) \\approx 0.540\\) (gerade), \\(\\sin(-1) \\approx -0.841\\) (ungerade), \\(\\tan(-1) = \\dfrac{\\sin(-1)}{\\cos(-1)} \\approx -1.557\\).",
+  "Amplitude \\(2.5\\), fallender Beginn: \\(a = -2.5\\). Bei \\(x = \\tfrac{\\pi}{6}\\) ist \\(y = -2.5 \\cdot 0.5 = -1.25\\).",
+  "\\(p = \\tfrac{2\\pi}{3} \\approx 2.09\\) und \\(p = \\tfrac{2\\pi}{0.4} = 5\\pi \\approx 15.71\\). Zur Periode \\(8\\pi\\) gehört \\(b = \\tfrac{2\\pi}{8\\pi} = 0.25\\).",
+  "\\(u = -\\tfrac{\\pi}{4}\\), \\(v = 2\\): \\(y = \\sin\\!\\left(x + \\tfrac{\\pi}{4}\\right) + 2\\). Die Wertemenge ist \\([1;\\,3]\\).",
+  "Amplitude \\(2.5\\), Periode \\(p = \\tfrac{2\\pi}{2} = \\pi\\), Startpunkt \\(x_0 = -\\tfrac{c}{b} = -\\tfrac{\\pi}{4}\\), Wertemenge \\([-3.5;\\,1.5]\\). Regler: \\(a = 2.5\\), \\(b = 2\\), \\(u = -\\tfrac{\\pi}{4}\\), \\(v = -1\\).",
+  "\\(v = 3\\), \\(a = 2\\), \\(p = 6\\), also \\(b = \\tfrac{2\\pi}{6} = \\tfrac{\\pi}{3}\\). Cosinus mit Start im Hochpunkt: \\(y = 2\\cos\\!\\left(\\tfrac{\\pi}{3}x\\right) + 3\\). Sinus mit Start eine Viertelperiode früher: \\(y = 2\\sin\\!\\left(\\tfrac{\\pi}{3}(x + 1.5)\\right) + 3\\).",
+  "\\(T = 4\\text{ s}\\), \\(f = 0.25\\text{ Hz}\\), \\(\\omega = \\tfrac{2\\pi}{4} \\approx 1.57\\text{ s}^{-1}\\). Mit \\(\\varphi = 0\\): \\(y = 2.5\\sin(1.57\\,t)\\) und \\(y(0.5) \\approx 1.77\\text{ cm}\\).",
+  "\\(x_1 = \\arcsin(-0.5) = -\\tfrac{\\pi}{6}\\) liegt nicht im Intervall, wohl aber \\(x_1 + 2\\pi = \\tfrac{11\\pi}{6}\\). Dazu \\(x_2 = \\pi - x_1 = \\tfrac{7\\pi}{6}\\). \\(L = \\left\\{\\tfrac{7\\pi}{6};\\, \\tfrac{11\\pi}{6}\\right\\}\\)"];
+// Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema. TS: Kürzel → [Pfad ab Repo-Wurzel ohne .html, Linktext]
+const TS={t:['schwerpunkt/s3-5-trigonometrische-funktionen','3.5 Trigonometrische Funktionen']};
+const STOFF=[['t','darstellungen'],['t','darstellungen'],['t','darstellungen'],['t','typen'],['t','typen'],['t','typen'],['t','theorie'],['t','theorie'],['t','theorie'],['t','theorie'],['t','theorie'],['t','theorie'],['t','typen']];
+const stoffHref=i=>'../'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
+SL.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
+  <h1>${s.title}</h1><div class="body">${s.html}</div>
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
+  deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
+  {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
+   let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
+   x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
+});
+let cur=0;
+/* Folienindex: je Thema ein Eintrag */
+const idx=document.getElementById('index'),idxKnopf=document.getElementById('idx');
+const wahlListe=document.getElementById('folienwahl');
+{const h=document.createElement('div');h.className='sek';h.textContent=SL[0].sec;idx.append(h);
+ const g=document.createElement('optgroup');g.label=SL[0].sec;wahlListe.append(g);
+ SL.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="nr">'+(i+1)+'</span><span class="t"></span>';
+  mjHTML(b.querySelector('.t'),s.title);b.addEventListener('click',()=>{go(i);b.blur()});idx.append(b);
+  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' · '+s.title.replace(/<[^>]*>/g,'');g.append(o)})}
+wahlListe.addEventListener('change',()=>{go(+wahlListe.value);wahlListe.blur()});
+
+function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
+function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
+function ui(){const s=SL[cur];pos.textContent=`Thema ${cur+1} / ${SL.length} · Schritt ${s.step} / ${s.n}`;
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});wahlListe.value=String(cur);
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=s.n}
+function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
+  s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
+  if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
+document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
+document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
+document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m)go(+m[1]-1)}   // Vorwahl aus der Themenseite: trigonometrische-funktionen.html#thema=4
+ui();
+/* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
+{const zeigen=()=>document.body.classList.add('mj');
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){
+    MathJax.startup.promise.then(()=>{MJ=true;MJ_EL.forEach(el=>mjHTML(el,el._mj));return MathJax.typesetPromise([deck])})
+      .catch(e=>console.error(e)).finally(zeigen)}
+  else zeigen();
+  setTimeout(zeigen,4000)}
+</script>
+</body>
+</html>

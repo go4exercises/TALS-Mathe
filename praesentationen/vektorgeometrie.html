@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vektorgeometrie</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Animierter Foliensatz zur Vektorgeometrie: Komponenten, Betrag, Skalarprodukt, Winkel, Geraden und Ebenen in Parameterform, Schnittpunkt, Abstand, Durchstosspunkt.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/vektorgeometrie.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Vektorgeometrie — Präsentation: Vektoren, Skalarprodukt, Geraden und Ebenen">
+<meta property="og:description" content="Animierter Foliensatz zur Vektorgeometrie: Komponenten, Betrag, Skalarprodukt, Winkel, Geraden und Ebenen in Parameterform, Schnittpunkt, Abstand, Durchstosspunkt.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/praesentationen/vektorgeometrie.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/praesentationen/vektorgeometrie.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/praesentationen/vektorgeometrie.html",
+   "name": "Vektorgeometrie — Präsentation: Vektoren, Skalarprodukt, Geraden und Ebenen",
+   "description": "Animierter Foliensatz zur Vektorgeometrie: Komponenten, Betrag, Skalarprodukt, Winkel, Geraden und Ebenen in Parameterform, Schnittpunkt, Abstand, Durchstosspunkt.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Vektor"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Skalarprodukt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Normalprojektion"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Parametergleichung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gerade"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Ebene"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Windschief"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Durchstosspunkt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Mathematik, Vektor, Skalarprodukt, Normalprojektion, Parametergleichung, Gerade, Ebene, Windschief, Durchstosspunkt, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{
+  /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
+  --papier:#fbfaf4; --karo:#d6dde9; --tinte:#1b2845; --grau:#6a7488;
+  --a:#1c6fb8; --b:#d0741a; --h:#2b8a57; --rot:#c23a2b; --c:#6a44a8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --s:1; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#2a3247;color:var(--tinte);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;width:calc(1600px*var(--s));height:calc(900px*var(--s));flex:none}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--s));
+  background-color:var(--papier);
+  display:grid;grid-template-rows:56px 84px 1fr 44px;padding:0 60px;overflow:hidden}
+.stage>header,.stage>footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--grau);letter-spacing:.02em}
+.stage>header .brand{font-weight:700;color:var(--tinte)}
+h1{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.1;margin:0;align-self:center;text-wrap:balance}
+.body{min-height:0;position:relative}
+.cols{display:grid;grid-template-columns:860px 1fr;gap:40px;height:100%}
+.fig{position:relative}
+.fig>svg{display:block;width:860px;height:640px;touch-action:none}
+.txt{display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3;padding-top:6px}
+.st{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;margin:0}
+.st.on{opacity:1;transform:none}
+.st b{font-weight:700}
+.num{display:inline-block;min-width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--papier);font-size:20px;font-weight:700;text-align:center;line-height:34px;margin-right:10px;vertical-align:3px}
+.formel{font-family:var(--serif);font-weight:700;font-size:54px;background:#fff;border:3px solid var(--tinte);border-radius:6px;padding:10px 24px;align-self:flex-start;box-shadow:5px 5px 0 var(--karo)}
+.formel.kl{font-size:38px}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--grau);padding-bottom:10px;flex-wrap:wrap}
+.ctl input[type=range]{width:230px;accent-color:var(--tinte)}
+.ctl button,.tog{font:600 22px var(--sans);color:var(--tinte);background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:6px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--h)}.cc{color:var(--c)}.cr{color:var(--rot)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+/* Titelfolie */
+.titel{display:grid;grid-template-columns:1fr 620px;gap:30px;height:100%;align-items:center}
+.titel h2{font-family:var(--serif);font-size:84px;line-height:1.02;margin:0 0 24px;text-wrap:balance}
+.titel p{font-size:30px;margin:0 0 26px;max-width:22em;color:#33415f}
+.titel ol{font-size:27px;margin:0;padding-left:1.2em;line-height:1.5}
+.hint{font-size:21px;color:var(--grau);margin-top:30px}
+kbd{font:600 19px var(--sans);border:1.5px solid var(--grau);border-radius:5px;padding:1px 8px;background:#fff}
+/* Aufgaben */
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:36px;height:100%;padding-bottom:14px}
+.karte{background:#fff;border:2.5px solid var(--tinte);border-radius:8px;padding:18px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--karo)}
+.karte h3{font-family:var(--serif);font-size:30px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.karte h3 small{font:600 19px var(--sans);color:var(--grau)}
+.karte>svg{width:100%;height:280px;display:block}
+.karte p{font-size:27px;line-height:1.3;margin:0}
+.loes{margin-top:auto;border-top:2px dashed var(--grau);padding-top:10px;font-size:27px;line-height:1.55}
+.loes b{color:var(--h)}
+.karten.k3{grid-template-columns:repeat(3,1fr);gap:24px}
+.k3 .karte{padding:14px 20px;gap:6px}.k3 .karte h3{font-size:27px}
+.k3 .karte>svg{height:auto;aspect-ratio:480/280}
+.k3 .karte p{font-size:23px}.k3 .loes{font-size:23px}
+/* Tabelle Aehnlichkeit */
+table.v{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;width:100%}
+table.v th,table.v td{border:1.5px solid var(--grau);padding:5px 10px;text-align:right}
+table.v th:first-child,table.v td:first-child{text-align:left;font-weight:600}
+table.v thead th{background:#eef1f6}
+table.v tr.q td{font-weight:700;background:#f3fbf6}
+table.v tr{transition:opacity .5s}
+table.v tr.st,table.v.st{transform:none}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{font-size:31px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:8px 18px}
+.def .w{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+/* Ueberblick */
+.ueb{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start;padding-top:8px}
+.ueb div{background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:12px 22px;font-size:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ueb div span:last-child{font-family:var(--serif);font-weight:700;font-size:34px;white-space:nowrap}
+.ueb .breit{grid-column:1/-1;background:none;border:0;padding:6px 0 0;font:700 30px var(--serif)}
+.formel.k2{font-size:28px;line-height:1.25;padding:6px 18px;display:flex;align-items:center;gap:10px}
+/* SVG */
+svg text{font-family:var(--sans)}
+.tri{fill:#ffffffb0;stroke:var(--tinte);stroke-width:3.5;stroke-linejoin:round}
+.ln{stroke:var(--tinte);stroke-width:3;stroke-linecap:round;fill:none}
+.ln.d{stroke-dasharray:8 7;stroke-width:2}
+.ln.a{stroke:var(--a);stroke-width:6}.ln.b{stroke:var(--b);stroke-width:6}.ln.c{stroke:var(--c);stroke-width:6}.ln.h{stroke:var(--h);stroke-width:4}
+.sq-a{fill:var(--a);fill-opacity:.34;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+.sq-b{fill:var(--b);fill-opacity:.36;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}
+.sq-h{fill:var(--h);fill-opacity:.36;stroke:var(--h);stroke-width:2.5;stroke-linejoin:round}
+.sq-c{fill:#fff;fill-opacity:.55;stroke:var(--tinte);stroke-width:2.5}
+.t0{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.t1{fill:var(--b);fill-opacity:.3;stroke:var(--b);stroke-width:3;stroke-linejoin:round}
+.t2{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3;stroke-linejoin:round}
+.ghost{fill:none;stroke:#8f99ab;stroke-width:1.6;stroke-dasharray:6 6}
+.rail{stroke:var(--rot);stroke-width:2.2;stroke-dasharray:11 7;fill:none}
+.ra{fill:none;stroke:var(--rot);stroke-width:2.6}
+.arc{fill:none;stroke:var(--tinte);stroke-width:2.4}
+.arc.ca{stroke:var(--a)}.arc.cb{stroke:var(--b)}
+.pt{fill:var(--tinte)}.pt.drag{fill:var(--rot);stroke:#fff;stroke-width:3;cursor:grab}
+.circ{fill:none;stroke:var(--grau);stroke-width:2.4}
+.lb{font-weight:600;font-size:27px;fill:var(--tinte);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
+.lb.gr{font-size:36px;font-weight:700}.lb.kl{font-size:22px}
+.lb.fa{fill:var(--a)}.lb.fb{fill:var(--b)}.lb.fh{fill:var(--h)}.lb.fc{fill:var(--c)}.lb.fr{fill:var(--rot)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+/* Navigation */
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font-size:15px;padding:0 16px}
+#bar button{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;cursor:pointer}
+#bar button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#pos{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
+.txt.eng{gap:12px;font-size:25px}
+.live{font-variant-numeric:tabular-nums;font-weight:600;background:#fff;border:2px dashed var(--grau);border-radius:6px;padding:6px 14px;font-size:22px;line-height:1.35}
+.wahl{display:flex;gap:8px}
+.wahl button{flex:1;font:700 24px var(--sans);padding:6px 0;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.wahl button:focus-visible,.chip:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.geg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:24px}
+.chip{position:relative;display:inline-block;border:2.5px solid var(--h);color:var(--h);background:#fff;border-radius:6px;padding:2px 12px;font-weight:700;cursor:pointer}
+.chip .pop{display:none;position:absolute;left:-2.5px;top:100%;z-index:5;background:#fff;border:2.5px solid var(--h);border-radius:0 6px 6px 6px;padding:10px 12px 6px;width:260px}
+.chip:hover .pop,.chip:focus-within .pop{display:block}
+.chip input{width:100%;accent-color:var(--h)}
+.rz{font-size:22px;line-height:1.3;background:#fff;border-left:5px solid var(--tinte);padding:5px 12px}
+.rz.st{transform:none}
+.formel .st{display:inline;transform:none}
+.ln.g{stroke:var(--h);stroke-width:6}.ln.kons{stroke:var(--grau);stroke-width:1.8}
+.zirkel{fill:none;stroke:var(--rot);stroke-width:2.4}
+.lb.g0{fill:#8f99ab}
+.f1{fill:var(--b);fill-opacity:.2;stroke:none}.f2{fill:var(--a);fill-opacity:.16;stroke:none}
+.wahl button{font-size:22px}
+.ueb.k div span:last-child{font-size:27px}
+.wg{stroke:none;fill-opacity:.38}.wa{fill:var(--a)}.wb{fill:var(--b)}.wc{fill:var(--c)}.wgn{fill:var(--h);fill-opacity:.45}.wgr{fill:#8f99ab;fill-opacity:.35}
+.ueb div span:last-child .fr{font-size:26px}
+.ax{stroke:#7a8498;stroke-width:1.6}
+.circ.ek{stroke:var(--tinte);stroke-width:3}
+.bogenL{fill:none;stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+.ln.tg{stroke:var(--c);stroke-width:2.6}
+.ln.d2{stroke-dasharray:7 6;opacity:.75}
+.pt.gn{fill:var(--h)}.pt.g{fill:#9aa3b5}
+.lb.li{text-anchor:start;font-size:27px}.lb.li.kl{font-size:22px}
+.q1,.q2,.q3,.q4{fill:#fff;fill-opacity:0}.qa{fill:#ffd24d;fill-opacity:.2}
+table.v td.akt,table.v th.akt{background:#fff3c4}
+table.v.vz td,table.v.vz th,table.v.sp td,table.v.sp th{text-align:center;font-size:25px}
+table.v.vz td:first-child,table.v.sp td:first-child{text-align:left}
+table.v.sp td{padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 20px var(--sans);padding:6px 9px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.geg select{font:600 22px var(--sans);padding:5px 8px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte);max-width:440px}
+.wahl button{font-size:21px}
+.ctl input[type=range]{max-width:200px}
+.formel.k3{font-size:24px;line-height:1.3;padding:5px 16px}
+.formel.nw{white-space:nowrap}
+.fig .unter{position:absolute;left:0;right:0;bottom:0}
+.auftrag{position:absolute;left:0;right:0;bottom:0;font-size:22px;line-height:1.3;background:#fff;border-left:6px solid var(--h);border-radius:0 6px 6px 0;padding:6px 14px;color:var(--tinte)}
+.auftrag b{color:var(--h)}
+.auftrag,.def .auf{display:flex;align-items:center;gap:10px}.auftrag>span,.def .auf>span{flex:1}
+.auftrag button,.def .auf button{font:600 17px var(--sans);flex:none;padding:6px 10px;border:2px solid var(--h);color:var(--h);background:#fff;border-radius:6px;cursor:pointer;vertical-align:middle}
+.auftrag button:focus-visible,.def .auf button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.def .auf{font-size:20px;line-height:1.25;font-weight:400;max-width:345px}.def .auf b{color:var(--h)}
+table.v.sp td,table.v.sp th{font-size:22px}
+.wahl.kl{display:inline-flex;gap:4px}.wahl.kl button{flex:none;font-size:19px;padding:8px 13px}
+table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
+.def{font-size:26px}.def .w{font-size:26px}
+.slide[hidden]{display:none}
+#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:disabled{opacity:.4;cursor:default}
+.fig>svg{user-select:none;-webkit-user-select:none}
+.wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
+/* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
+body:not(.mj) #deck{visibility:hidden}
+/* Folienindex rechts neben der Folie, je Thema ein Eintrag (Wunsch vom 30.11.2026, wie in sinussatz-cosinussatz.html);
+   er ersetzt die Auswahlliste oben. Taste «Index» blendet ihn aus. */
+#buehne{flex:1;min-height:0;display:flex}
+#buehne #deck{min-width:0}
+#index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+#index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:4px 8px 4px}
+#index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+#index button:hover{background:#353f58}
+#index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+#index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+#index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+body.ohne-index #index{display:none}
+body:not(.mj) #index{visibility:hidden}
+#idx[aria-pressed=true]{background:#56627f}
+/* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026, wie in Physik): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+#folienwahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 8px;max-width:340px;cursor:pointer}
+#folienwahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#folienwahl option,#folienwahl optgroup{color:#1f2a44;background:#fff}
+body.ohne-index #folienwahl{display:inline-block}
+@media (max-width:700px){#folienwahl{max-width:100%}}
+/* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
+#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}
+#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.stage a{color:inherit}
+.site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
+.site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+html:fullscreen .site-footer{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}}   /* schmal: alles erreichbar */
+/* Funktionsgraphen (Graph-Baukasten): Kurven, Achsen, Achsenzahlen; Farben wie die Farbmakros \ca, \cb, \ch, \cc, \cr */
+.kv{fill:none;stroke:var(--tinte);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.kv.a{stroke:var(--a)}.kv.b{stroke:var(--b)}.kv.h{stroke:var(--h)}.kv.c{stroke:var(--c)}.kv.r{stroke:var(--rot)}
+.kv.g{stroke:#9aa3b5;stroke-width:2.4}.kv.d{stroke-width:3;stroke-dasharray:10 8}
+.achse{stroke:var(--tinte);stroke-width:2.2;fill:none}.achse-p{fill:var(--tinte);stroke:none}.tick{stroke:var(--tinte);stroke-width:1.8;fill:none}
+.az{font-size:19px;font-weight:600;fill:var(--grau);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:4px;stroke-linejoin:round}
+.az.re{text-anchor:end}.az.li{text-anchor:start}.az.ach{font-size:23px;fill:var(--tinte)}
+.pt.pa{fill:var(--a)}.pt.pb{fill:var(--b)}
+/* Regler in der Farbe ihres Koeffizienten (Klasse aus regler(…, far)) */
+.ctl input.sa{accent-color:var(--a)}.ctl input.sb{accent-color:var(--b)}.ctl input.sh{accent-color:var(--h)}.ctl input.sc{accent-color:var(--c)}
+.ctl input:disabled{opacity:.35}
+/* Rechneranzeige (Wertetabelle): schlichte Anzeige in Festbreitenschrift, kein Nachbau des Geräts */
+.anz{fill:#e4eadf;stroke:var(--tinte);stroke-width:2.5}
+.anz-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:500;fill:var(--tinte);white-space:pre;text-anchor:start;dominant-baseline:central}
+.anz-t.k{fill:var(--grau)}.anz-t.m{font-weight:800}
+.anz-m{fill:var(--a);fill-opacity:.28}.anz-m.b{fill:var(--b);fill-opacity:.3}
+.ctl .rg{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}   /* Beschriftung und Regler brechen nicht auseinander */
+/* Vektorpfeile (Vektor-Helfer): Schaft und Spitze in den Farben der Farbmakros; Pfeil über einem Buchstaben in der Figur (.va) */
+.vp{stroke:var(--tinte);stroke-width:5;stroke-linecap:round;fill:none}.vps{fill:var(--tinte);stroke:none}
+.vp.a{stroke:var(--a)}.vps.a{fill:var(--a)}.vp.b{stroke:var(--b)}.vps.b{fill:var(--b)}.vp.h{stroke:var(--h)}.vps.h{fill:var(--h)}
+.vp.c{stroke:var(--c)}.vps.c{fill:var(--c)}.vp.r{stroke:var(--rot)}.vps.r{fill:var(--rot)}.vp.g{stroke:#9aa3b5}.vps.g{fill:#9aa3b5}
+.vp.d{stroke-width:3;stroke-dasharray:9 7}.vp.dn{stroke-width:2.6}
+.va{fill:none;stroke:var(--tinte);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.va.fa{stroke:var(--a)}.va.fb{stroke:var(--b)}.va.fh{stroke:var(--h)}.va.fc{stroke:var(--c)}.va.fr{stroke:var(--rot)}.va.g0{stroke:#8f99ab}
+.arc.cc{stroke:var(--c)}.arc.cr{stroke:var(--rot)}
+.ln.r{stroke:var(--rot);stroke-width:4}.ln.dn{stroke-width:3.5}.pt.pc{fill:var(--c)}
+/* Ebenenstück im Raum: Kernstück, weiteres Stück (blass), Netzlinien */
+.eb{fill:var(--a);fill-opacity:.16;stroke:var(--a);stroke-width:2;stroke-linejoin:round}.eb.w{fill-opacity:.06;stroke-dasharray:6 6;stroke-width:1.4}
+.netz{stroke:var(--a);stroke-width:1.2;opacity:.55}
+/* Zwischentitel im Index je Themenseite (wie in rechtwinkliges-dreieck.html) */
+#index .sek{margin-top:14px}#index .sek:first-child{margin-top:4px}
+/* Kasten mit Gleichungen oben in der Figur (figkopf) */
+.live.kopf{position:absolute;left:0;top:0;z-index:1}
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
+  tex:{packages:{'[+]':['boldsymbol','color']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+       macros:{B:['\\boldsymbol{#1}',1],                         // fett; Farben wie --a, --b, --h, --c, --rot
+               ca:['{\\color{##1c6fb8}{#1}}',1],cb:['{\\color{##d0741a}{#1}}',1],ch:['{\\color{##2b8a57}{#1}}',1],
+               cc:['{\\color{##6a44a8}{#1}}',1],cr:['{\\color{##c23a2b}{#1}}',1]}},
+  svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
+<nav id="bar" aria-label="Schritte">
+  <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
+  <span id="pos"></span>
+  <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
+  <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
+  <button id="full" type="button">Vollbild</button>
+  <a id="praes" href="../praesentationen.html">Präsentationen</a>
+  <select id="folienwahl" aria-label="Thema wählen"></select>
+</nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Vektorgeometrie</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── KERN:ANFANG — Rechnung der Folien, ohne DOM; geprüft von scripts/verify_vektorgeometrie.js
+const kl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// Zahlen mit höchstens n Nachkommastellen, ohne Endnullen: z für TeX (ASCII-Minus), zk für Beschriftungen in der Figur (Minuszeichen −)
+const z=(x,n=2)=>{const v=+(+x).toFixed(n);return String(v===0?0:v)};
+const zk=(x,n=2)=>z(x,n).replace('-','−');
+const kla=s=>s[0]==='-'?`(${s})`:s;                                                  // negative Zahl in Klammern
+const NULL=1e-9;
+// Vektoren sind Listen [x, y] oder [x, y, z]
+const vadd=(a,b)=>a.map((x,i)=>x+b[i]),vsub=(a,b)=>a.map((x,i)=>x-b[i]),vmul=(s,a)=>a.map(x=>s*x+0);
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),betrag=a=>Math.sqrt(dot(a,a));
+const kreuz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const det3=(a,b,c)=>dot(a,kreuz(b,c));
+const kollinear=(u,v)=>u.length===2?Math.abs(u[0]*v[1]-u[1]*v[0])<NULL:kreuz(u,v).every(x=>Math.abs(x)<NULL);
+// Schreibweisen: Spaltenvektor (TeX), Punkt (TeX und Klartext für die Figur)
+const spalte=(a,n=2)=>`\\begin{pmatrix} ${a.map(x=>z(x,n)).join(' \\\\ ')} \\end{pmatrix}`;
+const punktT=(a,n=2)=>`(${a.map(x=>z(x,n)).join(' \\mid ')})`;
+const punktK=(a,n=2)=>`(${a.map(x=>zk(x,n)).join(' | ')})`;
+// Wurzel aus q: ganze oder abbrechende Zahl als Zahl, sonst «√q ≈ Wert»; wz nur die Wurzel selbst (für Nenner)
+const glatt=(w,n=2)=>Math.abs(w-+w.toFixed(n))<1e-9;
+const wurzel=(q,n=2)=>{const w=Math.sqrt(q);return glatt(w,n)?z(w,n):`\\sqrt{${z(q,4)}} \\approx ${z(w,n)}`};
+const ug=(x,n=2)=>(glatt(x,n)?'= ':'\\approx ')+z(x,n);                                 // «= 5» oder «≈ 3.61»
+const wz=q=>{const w=Math.sqrt(q);return glatt(w,4)?z(w,4):`\\sqrt{${z(q,4)}}`};
+// Rechenwege: Betrag √(a₁² + a₂² …) = …, Skalarprodukt a₁·b₁ + a₂·b₂ … = …
+const betragTeX=(a,n=2)=>`\\sqrt{${a.map(x=>kla(z(x))+'^2').join(' + ')}} = ${wurzel(dot(a,a),n)}`;
+const skalarTeX=(a,b)=>`${a.map((x,i)=>z(x)+' \\cdot '+kla(z(b[i]))).join(' + ')} = ${z(dot(a,b))}`;
+// Linearer Ausdruck als TeX: lin([[−1,''],[2,'t']]) = «-1 + 2t»; Nullen fallen weg, die Eins vor einem Buchstaben auch
+function lin(T){let s='';T.forEach(([c,n])=>{const v=+(+c).toFixed(4);if(v===0)return;const b=Math.abs(v);s+=(s?(v<0?' - ':' + '):(v<0?'-':''))+(b===1&&n?'':z(b,4))+n});return s||'0'}
+// Winkel zwischen zwei Vektoren in Grad (0 bis 180); null, wenn einer der Nullvektor ist
+function winkel(a,b){const n=betrag(a)*betrag(b);return n<NULL?null:Math.acos(kl(dot(a,b)/n,-1,1))*180/Math.PI}
+// Schnittwinkel zweier Geraden: der spitze Winkel der Richtungsvektoren (0 bis 90)
+function schnittwinkel(u,v){const n=betrag(u)*betrag(v);return n<NULL?null:Math.acos(kl(Math.abs(dot(u,v))/n,0,1))*180/Math.PI}
+// Polarform: r, phi in [0°, 360°), dazu roh = arctan(a₂/a₁) in Grad (null bei a₁ = 0) und korr = phi − roh (0, 180 oder 360)
+function polar(a){const r=betrag(a);if(r<NULL)return {r:0,phi:null,roh:null,korr:null};
+  let phi=Math.atan2(a[1],a[0])*180/Math.PI;if(phi<-1e-9)phi+=360;phi=Math.abs(phi)<1e-9?0:phi;
+  const roh=Math.abs(a[0])<NULL?null:Math.atan(a[1]/a[0])*180/Math.PI+0;
+  return {r,phi,roh,korr:roh===null?null:Math.round(phi-roh)}}
+const kart=(r,phi)=>[r*Math.cos(phi*Math.PI/180)+0,r*Math.sin(phi*Math.PI/180)+0];
+// Zerlegung c = s·a + t·b (Ebene). Kollineare Richtungen: s = t = null, loesbar sagt, ob c auf derselben Geraden liegt
+function zerlege(a,b,c){const D=a[0]*b[1]-a[1]*b[0];
+  if(Math.abs(D)<NULL)return {s:null,t:null,loesbar:Math.abs(a[0]*c[1]-a[1]*c[0])<NULL&&Math.abs(b[0]*c[1]-b[1]*c[0])<NULL};
+  return {s:(c[0]*b[1]-c[1]*b[0])/D+0,t:(a[0]*c[1]-a[1]*c[0])/D+0,loesbar:true}}
+// Normalprojektion von a auf b: a_b = k·b mit k = (a·b)/|b|², rest = a − a_b steht senkrecht auf b, schatten = (a·b)/|b| mit Vorzeichen
+function projektion(a,b){const k=dot(a,b)/dot(b,b),p=vmul(k,b);return {k:k+0,p,rest:vsub(a,p),schatten:dot(a,b)/betrag(b)+0}}
+// Gerade: Punkt zum Parameter t
+const gpunkt=(A,u,t)=>vadd(A,vmul(t,u));
+// Punktprobe: t aus jeder Komponente (null, wo u_i = 0; dort muss die Koordinate von selbst stimmen: fest)
+function punktprobe(A,u,P){const t=u.map((q,i)=>Math.abs(q)<NULL?null:(P[i]-A[i])/q+0),fest=u.map((q,i)=>Math.abs(q)>=NULL||Math.abs(P[i]-A[i])<NULL);
+  const W=t.filter(x=>x!==null),auf=fest.every(Boolean)&&W.every(x=>Math.abs(x-W[0])<NULL);return {t,fest,auf,tw:auf&&W.length?W[0]:null}}
+// Lotfusspunkt von P auf g: Lotbedingung (A + t·u − P)·u = 0, also uu·t + c = 0 mit c = (A − P)·u
+function lotfuss(A,u,P){const uu=dot(u,u),c=dot(vsub(A,P),u),t=-c/uu+0,F=gpunkt(A,u,t);return {uu,c,t,F,PF:vsub(F,P),d:betrag(vsub(F,P))}}
+// Gegenseitige Lage von g: A + t·u und h: B + s·v (Ebene oder Raum). Nicht kollinear: zwei Komponenten i, j bestimmen t und s,
+// die übrige (k) prüft: links = Wert auf g, rechts = Wert auf h
+function lage(A,u,B,v){if(kollinear(u,v))return {art:punktprobe(A,u,B).auf?'identisch':'parallel'};
+  const n=u.length,c=vsub(B,A);
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const D=-u[i]*v[j]+u[j]*v[i];if(Math.abs(D)<NULL)continue;
+    const t=(-c[i]*v[j]+c[j]*v[i])/D+0,s=(u[i]*c[j]-u[j]*c[i])/D+0,P=gpunkt(A,u,t),Q=gpunkt(B,v,s),k=n===3?3-i-j:-1;
+    const trifft=P.every((x,m)=>Math.abs(x-Q[m])<NULL);
+    return {art:trifft?'schneidend':'windschief',t,s,S:trifft?P:null,P,Q,ij:[i,j],k,links:k<0?null:P[k],rechts:k<0?null:Q[k]}}
+  return null}
+// Zwei Bewegungen r1 + t·v1 und r2 + t·v2: Abstand zur Zeit t; kleinster Abstand über den Scheitel von d² = a·t² + b·t + c
+const abstandT=(r1,v1,r2,v2,t)=>betrag(vsub(gpunkt(r2,v2,t),gpunkt(r1,v1,t)));
+function naechste(r1,v1,r2,v2){const dr=vsub(r2,r1),dv=vsub(v2,v1),a=dot(dv,dv),b=2*dot(dr,dv),c=dot(dr,dr);
+  if(a<NULL)return {a,b,c,t:null,d:Math.sqrt(c)};const t=-b/(2*a)+0;return {a,b,c,t,d:Math.sqrt(Math.max(0,c-b*b/(4*a)))}}
+// Gerade B + r·w und Ebene A + s·u + t·v: r·w − s·u − t·v = A − B, gelöst mit Determinanten
+function durchstoss(A,u,v,B,w){const mu=vmul(-1,u),mv=vmul(-1,v),c=vsub(A,B),D=det3(w,mu,mv);
+  if(Math.abs(D)<NULL)return {art:Math.abs(dot(vsub(B,A),kreuz(u,v)))<NULL?'enthalten':'parallel'};
+  const r=det3(c,mu,mv)/D+0,s=det3(w,c,mv)/D+0,t=det3(w,mu,c)/D+0;return {art:'schneidet',r,s,t,D:gpunkt(B,w,r)}}
+const epunkt=(A,u,v,s,t)=>vadd(vadd(A,vmul(s,u)),vmul(t,v));
+// Parallelprojektion des Raums auf die Zeichenebene: az dreht um die z-Achse, el kippt (0 = von der Seite, π/2 = von oben).
+// Ergebnis [nach rechts, nach oben] in Einheiten; z zeigt im Bild immer nach oben
+const proj3=(p,az,el)=>[p[0]*Math.cos(az)+p[1]*Math.sin(az),(-p[0]*Math.sin(az)+p[1]*Math.cos(az))*Math.sin(el)+p[2]*Math.cos(el)];
+// Beispiele der Folien (der Selbsttest rechnet sie nach)
+const V1={D:[[1,1],[3,1],[2,3]],v:[6,3],F:[1,5]};                                   // 1 Dreieck, Verschiebung, Fusspunkt des freien Pfeils
+const A2=[3,2];                                                                     // 2 Komponenten
+const AD={a:[4,2],b:[2,3]};                                                         // 3 Addition
+const SU={A:[2,4],B:[7,2]};                                                         // 4 Verbindungsvektor
+const A5=[4,3];                                                                     // 5 Vielfache
+const LK={a:[2,1],b:[1,2],bk:[4,2],c:[4,5]};                                        // 6 Linearkombination (bk: kollinear zu a)
+const P7=[-2,2];                                                                    // 7 Polarform
+const R8=[[2,3,6],[4,4,2],[1,2,2]];                                                 // 8 Raumvektoren mit ganzem Betrag
+const SP={a:[4,3],b:[-1,3]};                                                        // 9 Skalarprodukt
+const W10={A:[1,1],B:[5,3],C:[2,4]};                                                // 10 Winkel
+const PR={a:[1,3],b:[4,2]};                                                         // 11 Projektion
+const G12={A:[1,3],u:[2,1]};                                                       // 12, 13 Gerade
+const P13=[3,6];
+const L14={A:[0,1,1],u:[2,1,0],H:[{B:[4,3,1],v:[-4,-2,0]},{B:[0,3,3],v:[2,1,0]},{B:[4,0,0],v:[0,3,1]},{B:[4,0,2],v:[0,3,1]}]};   // 14 vier Lagen
+const S15={A:[-1,2],u:[2,1],B:[0,7],v:[1,-1]};                                      // 15 Schnittpunkt
+const L16={A:[-3,-1],u:[4,3],P:[-2,6]};                                             // 16 Lot
+const B17={r1:[0,1],v1:[2,1],r2:[8,0],v2:[-1,2]};                                   // 17 zwei Drohnen
+const E18={A:[1,1,1],u:[4,0,0],v:[0,4,2]};                                          // 18, 19 Ebene
+const G19=[{B:[3,1,4],w:[0,1,-1]},{B:[3,0,2],w:[0,2,1]},{B:[3,1,1],w:[0,2,1]}];     // 19 schneidet, parallel, liegt in E
+// ── KERN:ENDE
+
+// ── GRAPH-BAUKASTEN:ANFANG — Koordinatensystem und Funktionsgraphen als SVG. Braucht nur NS; für Folgepräsentationen
+// wörtlich übernehmbar (dazu die CSS-Klassen unter «Funktionsgraphen» im <style>).
+// Gebrauch je Zeichnung:   fig.clear(); fig.koord({x:[-4,4],y:[-6,6]}); fig.achsen(); fig.kurve(x=>x*x-2);
+// Punkte stehen immer in den Koordinaten des Achsenkreuzes ([x,y], y nach oben). Die Massstäbe ux und uy (px je Einheit)
+// sind getrennt: Die Achsen müssen nicht 1:1 sein. Kurven, Flächen und Bänder werden auf den Zeichenbereich geklippt.
+const gr=(x,a,b)=>Math.max(a,Math.min(b,x));                                       // x auf [a,b] begrenzen
+function sv(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+class Fig{
+  // Ohne koord(): Ursprung (ox|oy) in px und Massstab ux, uy (für freie Zeichnungen, z. B. ein Netz in cm)
+  constructor(svg,ox=0,oy=0,ux=1,uy=ux){this.svg=svg;this.ox=ox;this.oy=oy;this.ux=ux;this.uy=uy;
+    this.box=[0,0,860,640];this.x0=this.y0=-1e9;this.x1=this.y1=1e9;this.cid='clip-'+svg.id+'-'+(Fig.nr=(Fig.nr||0)+1)}
+  clear(){this.svg.replaceChildren()}
+  X(p){return [this.ox+p[0]*this.ux,this.oy-p[1]*this.uy]}                          // Koordinaten → px
+  inv(x,y){return [(x-this.ox)/this.ux,(this.oy-y)/this.uy]}                        // px → Koordinaten
+  // Zeichenbereich festlegen: sichtbare Intervalle x und y, Lage in px als box = [links, oben, rechts, unten].
+  // Je Zeichnung neu aufrufen (nach clear); so lässt sich der Ausschnitt animieren (Zoom).
+  koord({x,y,box=[56,16,836,580]}){const [l,t,r,b]=box;this.box=box;[this.x0,this.x1]=x;[this.y0,this.y1]=y;
+    this.ux=(r-l)/(x[1]-x[0]);this.uy=(b-t)/(y[1]-y[0]);this.ox=l-x[0]*this.ux;this.oy=b+y[0]*this.uy;
+    const alt=this.svg.querySelector('#'+this.cid);if(alt)alt.remove();
+    const cp=sv('clipPath',{id:this.cid});cp.append(sv('rect',{x:l,y:t,width:r-l,height:b-t}));this.svg.append(cp);return this}
+  // Schöne Schrittweite (1, 2 oder 5 mal Zehnerpotenz), so dass zwei Striche mindestens minPx auseinander liegen
+  static schritt(spanne,px,minPx=70){const roh=spanne*minPx/px,p=10**Math.floor(Math.log10(roh));
+    return [1,2,5,10].map(k=>k*p).find(s=>s>=roh*(1-1e-9))}
+  // Achsenzahl: Nachkommastellen nach der Schrittweite, Dezimalpunkt, Minuszeichen −, ab 10 000 mit Abstand zwischen den Dreiergruppen
+  static zahl(v,schritt){const n=Math.max(0,-Math.floor(Math.log10(schritt)+1e-9));let t=Math.abs(v).toFixed(n);
+    if(Math.abs(v)>=1e4)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+t!==0?'−':'')+t}
+  // Achsen mit Pfeil, Strichen und Zahlen. dx, dy: Schrittweite (sonst automatisch); xl, yl: Achsenbeschriftung ('' = keine);
+  // zahlen:false lässt die Zahlen weg (qualitative Skizze). Liegt die 0 nicht im Bereich, steht die Achse am Rand.
+  achsen({xl='x',yl='y',dx,dy,zahlen=true}={}){const [l,t,r,b]=this.box,{x0,x1,y0,y1}=this;
+    const [px,py]=this.X([gr(0,x0,x1),gr(0,y0,y1)]),A=(d,c)=>this.svg.append(sv('path',{d,class:c}));
+    dx=dx||Fig.schritt(x1-x0,r-l,70);dy=dy||Fig.schritt(y1-y0,b-t,50);
+    A(`M${l} ${py.toFixed(1)} H${r}`,'achse');A(`M${r+8} ${py.toFixed(1)} l-14 -6 v12 Z`,'achse-p');
+    A(`M${px.toFixed(1)} ${b} V${t}`,'achse');A(`M${px.toFixed(1)} ${t-8} l-6 14 h12 Z`,'achse-p');
+    const kreuz=x0<=0&&x1>=0&&y0<=0&&y1>=0;                                         // Achsen schneiden sich im Ursprung: 0 nicht anschreiben
+    for(let k=Math.ceil(x0/dx-1e-9);k<=Math.floor(x1/dx+1e-9);k++){const X=this.ox+k*dx*this.ux;if(X>r-26||(kreuz&&k===0))continue;
+      A(`M${X.toFixed(1)} ${(py-6).toFixed(1)} v12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:X.toFixed(1),y:(py+22).toFixed(1),class:'az'},Fig.zahl(k*dx,dx)))}
+    for(let k=Math.ceil(y0/dy-1e-9);k<=Math.floor(y1/dy+1e-9);k++){const Y=this.oy-k*dy*this.uy;if(Y<t+26||(kreuz&&k===0))continue;
+      A(`M${(px-6).toFixed(1)} ${Y.toFixed(1)} h12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:(px-12).toFixed(1),y:Y.toFixed(1),class:'az re'},Fig.zahl(k*dy,dy)))}
+    // kurze Beschriftung (x) unter dem Pfeil, lange (x in cm) über der Achse; y rechts neben dem Pfeil
+    if(xl)this.svg.append(sv('text',{x:r+4,y:(xl.length>2?py-18:py+22).toFixed(1),class:'az ach re'},xl));
+    if(yl)this.svg.append(sv('text',{x:(px+14).toFixed(1),y:t+2,class:'az ach li'},yl));return this}
+  // Graph von f über [x0,x1] als Linienzug mit n Teilstücken, auf den Zeichenbereich geklippt. Wo f keinen endlichen Wert hat
+  // oder zwischen zwei Stützstellen von weit oberhalb nach weit unterhalb springt (Polstelle), wird die Kurve unterbrochen.
+  kurve(f,x0=this.x0,x1=this.x1,cls='kv',n=300){const [,t,,b]=this.box,H=b-t;let d='',offen=false,vy=null;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);
+      if(!Number.isFinite(y)){offen=false;vy=null;continue}
+      const P=this.X([x,y]);
+      if(vy!==null&&((vy<t-H&&P[1]>b+H)||(vy>b+H&&P[1]<t-H)))offen=false;
+      vy=P[1];d+=(offen?'L':'M')+P[0].toFixed(1)+' '+gr(P[1],-1e5,1e5).toFixed(1);offen=true}
+    const e=sv('path',{d:d||'M0 0',class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Fläche zwischen dem Graphen von f und der x-Achse über [x0,x1]
+  flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
+    P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
+    this.svg.append(e);return e}
+  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
+    const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
+  lot(p,{x=true,y=true,cls='ln d'}={}){if(x)this.line(p,[p[0],0],cls);if(y)this.line(p,[0,p[1]],cls)}
+  line(a,b,cls='ln'){const A=this.X(a),B=this.X(b);const e=sv('line',{x1:A[0].toFixed(1),y1:A[1].toFixed(1),x2:B[0].toFixed(1),y2:B[1].toFixed(1),class:cls});this.svg.append(e);return e}
+  dot(p,cls='pt',r=6){const P=this.X(p);const e=sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r,class:cls});this.svg.append(e);return e}
+  // Beschriftung (Klartext) am Punkt p, um dx, dy px versetzt
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p);const e=sv('text',{x:(P[0]+dx).toFixed(1),y:(P[1]+dy).toFixed(1),class:cls},s);this.svg.append(e);return e}
+  poly(P,cls){const e=sv('polygon',{points:P.map(p=>this.X(p).map(v=>v.toFixed(1)).join(',')).join(' '),class:cls});this.svg.append(e);return e}
+  // Liegt der Punkt im Zeichenbereich? (Punkte und Beschriftungen ausserhalb weglassen)
+  drin(p){return p[0]>=this.x0&&p[0]<=this.x1&&p[1]>=this.y0&&p[1]<=this.y1}
+}
+// Punkte mit der Maus oder dem Finger ziehen: pts = [{get:()=>[x,y], set:P=>…}], gefasst wird der nächste innerhalb von 60 px
+function zieh(svg,fig,pts,draw){let akt=null;
+  const pos=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+  svg.addEventListener('pointerdown',ev=>{const q=pos(ev);let best=null,bd=1e9;
+    pts.forEach(o=>{const P=fig.X(o.get()),d=Math.hypot(P[0]-q.x,P[1]-q.y);if(d<bd){bd=d;best=o}});
+    if(best&&bd<60){akt=best;try{svg.setPointerCapture(ev.pointerId)}catch(e){};akt.set(fig.inv(q.x,q.y));draw()}});
+  svg.addEventListener('pointermove',ev=>{if(akt){const q=pos(ev);akt.set(fig.inv(q.x,q.y));draw()}});
+  const aus=()=>akt=null;svg.addEventListener('pointerup',aus);svg.addEventListener('pointercancel',aus)}
+// Textzeilen in der Figur (Messwerte), linksbündig ab (x|y) in px: zeilen = [[text, klasse], …]
+function info(fig,zeilen,x=600,y=44){zeilen.filter(Boolean).forEach((q,i)=>fig.svg.append(sv('text',{x,y:y+i*36,class:'lb li '+(q[1]||'')},q[0])))}
+// ── GRAPH-BAUKASTEN:ENDE
+
+// ── VEKTOR-HELFER:ANFANG — Ergänzungen zum Graph-Baukasten für die Vektorgeometrie (dazu die CSS-Klassen unter «Vektorpfeile»)
+const BOX=[40,16,820,536];
+// Achsenkreuz im Massstab 1:1 (Längen und Winkel stimmen): sichtbar x von x0 bis x1, y ab y0
+function eben(fig,x0,x1,y0,box=BOX){const u=(box[2]-box[0])/(x1-x0);return fig.koord({x:[x0,x1],y:[y0,y0+(box[3]-box[1])/u],box})}
+// Vektorpfeil von a nach b mit Spitze; cls = Farbe 'a', 'b', 'h', 'c', 'r', 'g' (grau), dazu 'd' gestrichelt oder 'dn' dünn.
+// opt.clip schneidet am Zeichenbereich ab, opt.ver verschiebt den Pfeil quer um so viele px (zwei Pfeile auf derselben Geraden)
+function pfeil(fig,a,b,cls='',opt={}){let A=fig.X(a),B=fig.X(b);const dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy);if(L<2)return null;
+  const ex=dx/L,ey=dy/L,q=opt.ver||0;A=[A[0]-ey*q,A[1]+ex*q];B=[B[0]-ey*q,B[1]+ex*q];
+  const h=Math.min(/\bdn?\b/.test(cls)?16:21,L*.6),w=h*.4,M=[B[0]-ex*h,B[1]-ey*h],f=v=>v.toFixed(1);
+  const g=sv('g',opt.clip?{'clip-path':`url(#${fig.cid})`}:{});
+  g.append(sv('line',{x1:f(A[0]),y1:f(A[1]),x2:f(B[0]-ex*h*.7),y2:f(B[1]-ey*h*.7),class:'vp '+cls}));
+  g.append(sv('polygon',{points:`${f(B[0])},${f(B[1])} ${f(M[0]-ey*w)},${f(M[1]+ex*w)} ${f(M[0]+ey*w)},${f(M[1]-ex*w)}`,class:'vps '+cls}));
+  fig.svg.append(g);return g}
+// Beschriftung mit Vektorpfeil (Klartext): '~a' setzt einen Pfeil über a, '~AB' über beide Buchstaben, '~r_A' dazu einen Index.
+// Alles andere bleibt Text: '2~a', '~a + ~b', '−~a'. Die Breiten sind geschätzt, jedes Stück steht für sich (Pfeil genau über dem Buchstaben).
+function vtxtPx(svg,px,py,s,cls='',fs=25){const br=c=>fs*(c===' '?.24:/[A-Z]/.test(c)?.62:/[().|,;′]/.test(c)?.3:.54);
+  const T=s.split(/(~[A-Za-z]{1,2}(?:_[A-Za-z0-9])?)/).filter(Boolean).map(t=>{const v=t[0]==='~',k=v?t.slice(1).split('_'):[t];
+    return {v,t:k[0],i:k[1]||'',w:[...k[0]].reduce((q,c)=>q+br(c),0),wi:k[1]?fs*.42:0}});
+  let x=px-T.reduce((q,o)=>q+o.w+o.wi,0)/2;const y=py,g=sv('g',{}),f=v=>v.toFixed(1);
+  T.forEach(o=>{const m=x+o.w/2;g.append(sv('text',{x:f(m),y:f(y),class:'lb '+cls,style:`font-size:${fs}px`},o.t));
+    if(o.v){const yo=y-fs*.62,h=Math.max(o.w/2,7);g.append(sv('path',{d:`M${f(m-h)} ${f(yo)}H${f(m+h)}M${f(m+h-5)} ${f(yo-4)}L${f(m+h)} ${f(yo)}L${f(m+h-5)} ${f(yo+4)}`,class:'va '+cls}));
+      if(o.i)g.append(sv('text',{x:f(x+o.w+o.wi/2),y:f(y+fs*.3),class:'lb '+cls,style:`font-size:${(fs*.68).toFixed(1)}px`},o.i))}
+    x+=o.w+o.wi});
+  svg.append(g);return g}
+const vtxt=(fig,p,s,cls='',dx=0,dy=0,fs=25)=>{const P=fig.X(p);return vtxtPx(fig.svg,P[0]+dx,P[1]+dy,s,cls,fs)};
+const FARBE={a:'fa',b:'fb',h:'fh',c:'fc',r:'fr',g:'g0'};
+// Pfeil mit Beschriftung neben der Mitte; seite = +1 (links der Pfeilrichtung) oder −1, ab = Abstand in px
+function pfeilT(fig,a,b,cls,name,seite=1,opt={}){const g=pfeil(fig,a,b,cls,opt);if(!g||!name)return g;
+  const A=fig.X(a),B=fig.X(b),L=Math.hypot(B[0]-A[0],B[1]-A[1]),ab=(opt.ab||24)-(opt.ver||0)*seite,m=opt.bei===undefined?.5:opt.bei;
+  vtxtPx(fig.svg,A[0]+(B[0]-A[0])*m+(B[1]-A[1])/L*seite*ab,A[1]+(B[1]-A[1])*m-(B[0]-A[0])/L*seite*ab,name,FARBE[cls[0]]||'');return g}
+// Gerade durch A mit Richtung u über den ganzen Zeichenbereich (abgeschnitten am Rand)
+function gerade(fig,A,u,cls='ln'){const e=fig.line(vadd(A,vmul(-60,u)),vadd(A,vmul(60,u)),cls);e.setAttribute('clip-path',`url(#${fig.cid})`);return e}
+// Winkelbogen um o von der Richtung w0 bis w1 (Grad, im Gegenuhrzeigersinn), Radius r in px; gibt die Mitte des Bogens zurück (für die Beschriftung, in px ab o)
+function bogen(fig,o,w0,w1,r=42,cls='arc'){const O=fig.X(o),d=((w1-w0)%360+360)%360,q=w=>[O[0]+r*Math.cos(w*Math.PI/180),O[1]-r*Math.sin(w*Math.PI/180)],A=q(w0),B=q(w0+d);
+  if(d>.5)fig.svg.append(sv('path',{d:`M${A[0].toFixed(1)} ${A[1].toFixed(1)}A${r} ${r} 0 ${d>180?1:0} 0 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`,class:cls}));
+  const m=(w0+d/2)*Math.PI/180;return [Math.cos(m),-Math.sin(m)]}
+const richtung=v=>Math.atan2(v[1],v[0])*180/Math.PI;                                // Richtungswinkel eines ebenen Vektors in Grad
+// Zeichen für den rechten Winkel bei o zwischen den Richtungen p und q (Vektoren), Seite s in px
+function rechterW(fig,o,p,q,s=17,cls='ra'){const O=fig.X(o),e=v=>{const P=fig.X(vadd(o,v)),L=Math.hypot(P[0]-O[0],P[1]-O[1])||1;return [(P[0]-O[0])/L*s,(P[1]-O[1])/L*s]},a=e(p),b=e(q);
+  fig.svg.append(sv('path',{d:`M${(O[0]+a[0]).toFixed(1)} ${(O[1]+a[1]).toFixed(1)}l${b[0].toFixed(1)} ${b[1].toFixed(1)}l${(-a[0]).toFixed(1)} ${(-a[1]).toFixed(1)}`,class:cls}))}
+// Auf ganze Koordinaten einrasten und im Feld halten
+const raste=(P,x0,x1,y0,y1)=>[kl(Math.round(P[0]),x0,x1)+0,kl(Math.round(P[1]),y0,y1)+0];
+// Raum: drehbare Parallelprojektion (proj3 aus dem Kern) um den Punkt mitte, der in der Bildmitte (cx|cy) liegt; u = px je Einheit.
+// Punkte sind [x, y, z]; line, dot, text, poly, pfeil und vtxt gehen wie in der Ebene. Achsen wie in den Schrägbildern der
+// Themenseiten: x nach rechts vorn, y nach hinten, z nach oben.
+class Raum extends Fig{
+  constructor(svg,mitte,u,cx=430,cy=280){super(svg,cx,cy,u);this.m=mitte;this.az=25*Math.PI/180;this.el=20*Math.PI/180}
+  X(p){const q=proj3(vsub(p,this.m),this.az,this.el);return [this.ox+q[0]*this.ux,this.oy-q[1]*this.uy]}
+  // Achsen ab dem Ursprung mit Pfeil, Strichen bei den ganzen Zahlen und Zahlen bei jeder zweiten; L = Längen [x, y, z]
+  achsen3(L=[6,6,4]){const O=this.X([0,0,0]);['x','y','z'].forEach((n,i)=>{const e=[0,1,2].map(j=>j===i?1:0),E=vmul(L[i],e);pfeil(this,[0,0,0],E,'dn');
+      for(let k=1;k<L[i]-.3;k++){const P=this.X(vmul(k,e));this.svg.append(sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r:3,class:'achse-p'}));
+        if(k%2===0)this.svg.append(sv('text',{x:(P[0]+(i===2?-15:0)).toFixed(1),y:(P[1]+(i===2?0:18)).toFixed(1),class:'az'},String(k)))}
+      const A=this.X(E),d=[A[0]-O[0],A[1]-O[1]],l=Math.hypot(d[0],d[1]);
+      this.svg.append(sv('text',{x:(A[0]+(l<8?14:d[0]/l*16)).toFixed(1),y:(A[1]+(l<8?-14:d[1]/l*16)).toFixed(1),class:'az ach'},n))});return this}
+  // Hilfsquader vom Ursprung bis p (zwölf Kanten) und Lot von p auf den Boden mit den Massen zu den Achsen
+  quader(p,cls='ghost'){const [a,b,c]=p,E=[[0,0,0],[a,0,0],[a,b,0],[0,b,0],[0,0,c],[a,0,c],[a,b,c],[0,b,c]];
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([i,j])=>this.line(E[i],E[j],cls))}
+  lot3(p,cls='ln d'){const [a,b]=p;if(Math.abs(p[2])>1e-9)this.line(p,[a,b,0],cls);this.line([a,b,0],[a,0,0],cls);this.line([a,b,0],[0,b,0],cls)}
+}
+// Regler «drehen» und «kippen» einer Raumfigur (Grad); S.az und S.el sind die Winkel der Ansicht
+const blick=(id,az=25,el=20)=>regler(id+'z','drehen',-180,180,az,5)+regler(id+'e','kippen',0,90,el,5);
+function blickAn(r,id,S,draw){const ez=sl(r,id+'z',v=>{halt(S,'az');S.az=v;draw()}),ee=sl(r,id+'e',v=>{halt(S,'el');S.el=v;draw()});
+  return rm=>{rm.az=S.az*Math.PI/180;rm.el=S.el*Math.PI/180;ez.value=S.az;ee.value=S.el}}
+// Kasten oben in der Figur (wie .live, über der Zeichnung): für Gleichungen mit hohen Spalten, die in der Textspalte zu viel Platz brauchen
+const figkopf=r=>{r.querySelector('.fig').insertAdjacentHTML('afterbegin','<div class="live kopf"></div>');return r.querySelector('.kopf')};
+// ── VEKTOR-HELFER:ENDE
+
+/* Formelsatz: \(…\) in Texten, die das Skript erst setzt (Live-Anzeigen, Wahltexte, Aufträge).
+   Vor dem Start von MathJax steht der Text roh da; beim Start wird alles nachgesetzt. */
+let MJ=false;const MJ_EL=new Set();
+function mjHTML(el,html){if(el._mj===html&&el._mjFertig===MJ)return;el._mj=html;el._mjFertig=MJ;MJ_EL.add(el);
+  if(!MJ){el.innerHTML=html;return}
+  el.innerHTML=html.replace(/\\\(([\s\S]+?)\\\)/g,(m,tex)=>{try{return MathJax.tex2svg(tex,{display:false}).outerHTML}catch(e){return tex}})}
+
+/* ---------- Folien ---------- */
+const SL=[];
+const folie=(sec,title,html,n,init)=>SL.push({sec,title,html,n,init});
+const figtxt=(id,txt,ctl='')=>`<div class="cols"><div class="fig"><svg id="${id}" viewBox="0 0 860 640" role="img" aria-label="Figur"></svg></div><div class="txt">${txt}${ctl}</div></div>`;
+const st=(k,html,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}${html}</p>`;
+const formel=(k,html,kl='')=>`<div class="formel st ${kl}" data-step="${k}">${html}</div>`;
+// Regler; far = 'a', 'b', 'h' oder 'c' färbt Beschriftung und Regler wie das Farbmakro \ca, \cb, \ch, \cc in der Formel
+const regler=(id,lab,min,max,val,step=.01,far='')=>`<span class="rg"><label for="${id}"${far?` class="c${far}"`:''}>${lab}</label><input type="range" id="${id}"${far?` class="s${far}"`:''} min="${min}" max="${max}" step="${step}" value="${val}"></span>`;
+function tween(o,key,to,ms,draw){
+  o._r=o._r||{}; cancelAnimationFrame(o._r[key]);
+  const from=o[key]; if(RM||ms<=0||from===to){o[key]=to;draw();return}
+  const t0=performance.now();
+  const fn=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));o[key]=u<1?from+(to-from)*ease(u):to;
+    try{draw()}finally{if(u<1)o._r[key]=requestAnimationFrame(fn)}};
+  o._r[key]=requestAnimationFrame(fn);
+}
+const halt=(o,...keys)=>keys.forEach(k=>cancelAnimationFrame((o._r||{})[k]));       // laufenden Übergang abbrechen (Regler von Hand)
+const eng=h=>h.replace('class="txt"','class="txt eng"');
+const wahl=(id,opts,kl='')=>`<div class="wahl ${kl}" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+const setWahl=(r,id,v)=>r.querySelectorAll('#'+id+' button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
+function wahlAn(r,id,fn){r.querySelector('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  setWahl(r,id,+b.dataset.v);fn(+b.dataset.v)})}
+const ctl=(inh)=>`<div class="ctl">${inh}</div>`;
+const sl=(r,id,fn)=>{const e=r.querySelector('#'+id);e.addEventListener('input',()=>fn(+e.value));return e};
+const live=id=>`<div class="live" id="${id}"></div>`;
+const klam=s=>s[0]==='-'?`(${s})`:s;                                                 // negative Zahl in Klammern
+// Rechneranzeige als Kasten in der Figur (px): zeilen = Texte in Festbreite, mark = Index der hervorgehobenen Zeile,
+// grau = Indizes der Kopfzeilen, far = 'b' für Orange (sonst Blau). Gibt die Höhe zurück.
+function anzeige(svg,x,y,zeilen,{mark=-1,grau=[],far='',zh=36,breite=262}={}){const h=zeilen.length*zh+20;
+  svg.append(sv('rect',{x,y,width:breite,height:h,rx:8,class:'anz'}));
+  zeilen.forEach((t,i)=>{if(i===mark)svg.append(sv('rect',{x:x+6,y:y+10+i*zh,width:breite-12,height:zh,rx:4,class:'anz-m '+far}));
+    svg.append(sv('text',{x:x+16,y:y+10+i*zh+zh/2,class:'anz-t'+(i===mark?' m':'')+(grau.includes(i)?' k':'')},t))});
+  return h}
+
+const SA='4.3a Vektoren',SB='4.3b Skalarprodukt',SC='4.3c Geraden',SD='4.3d Ebenen';
+const O2=[0,0],O3=[0,0,0],kz=(a,b)=>a[0]*b[1]-a[1]*b[0];                             // Ursprung; Drehsinn von a nach b (> 0: b liegt links von a)
+
+/* 1 Vektor als Verschiebung */
+folie(SA,'Ein Vektor ist eine Verschiebung',eng(figtxt('v1',
+ st(1,'Das Dreieck wird <b>verschoben</b>: Jeder Punkt wandert gleich weit in dieselbe Richtung.')+
+ st(2,'Die Pfeile von \\(P\\), \\(Q\\) und \\(R\\) zu ihren Bildpunkten sind <b>gleich lang, parallel und gleich gerichtet</b>.')+
+ live('l1')+
+ st(3,'Alle solchen Pfeile zusammen sind <b>ein Vektor</b> \\(\\vec{v}\\). Jeder einzelne Pfeil ist ein <b>Repräsentant</b>: Ziehe den roten Fusspunkt, der Vektor bleibt derselbe.')+
+ formel(3,'<span>Vektor: Länge und Richtung, ohne festen Ort</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Ein Vektor ist kein Punkt. Masse und Temperatur sind <b>Skalare</b> (eine Zahl genügt), Kraft und Geschwindigkeit sind <b>Vektoren</b>.'),
+ ctl("<span>Ziehe die Pfeilspitze bei \\(P'\\) und den roten Fusspunkt.</span>"))),4,r=>{
+  const svg=r.querySelector('#v1'),fig=new Fig(svg),S={v:[...V1.v],F:[...V1.F],q:1,k:0},D=V1.D,N=['P','Q','R'],LB=[[-16,18],[16,18],[0,-22]];
+  const halte=()=>{S.F=[kl(S.F[0],Math.max(0,-S.v[0]),Math.min(13,13-S.v[0])),kl(S.F[1],Math.max(0,-S.v[1]),Math.min(8,8-S.v[1]))]};
+  const wort=(x,pos,neg)=>`\\(${z(Math.abs(x))}\\) nach ${x<0?neg:pos}`;
+  const draw=()=>{const v=S.v,k=S.k,B=D.map(p=>vadd(p,vmul(S.q,v)));
+    fig.clear();eben(fig,-1,14,-1).achsen({dx:1,dy:1});
+    fig.poly(D,'t2');fig.poly(B,'t1');
+    if(k>=3)fig.dot(S.F,'pt drag',10);
+    fig.dot(B[0],'pt drag',10);
+    D.forEach((p,i)=>{if(i===0||k>=2)pfeilT(fig,p,B[i],'c',k>=3&&S.q===1&&i===2?'~v':'',1)});
+    D.forEach((p,i)=>{fig.text(p,N[i],'lb kl',LB[i][0],LB[i][1]);fig.text(B[i],N[i]+'′','lb kl',LB[i][0]+(i===2?0:8),LB[i][1]+(i===2?0:8))});
+    if(k>=3)pfeilT(fig,S.F,vadd(S.F,v),'c','~v',1);
+    mjHTML(r.querySelector('#l1'),`Verschiebung: ${wort(v[0],'rechts','links')}, ${wort(v[1],'oben','unten')}`+(k>=2?`<br>Länge jedes Pfeils: \\(${wurzel(dot(v,v))}\\)`:''))};
+  zieh(svg,fig,[{get:()=>vadd(D[0],S.v),set:P=>{halt(S,'q');S.q=1;S.v=vsub(raste(P,0,11,0,6),D[0]);halte()}},
+    {get:()=>S.k>=3?S.F:[1e6,1e6],set:P=>{S.F=raste(P,0,13,0,8);halte()}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){S.q=0;tween(S,'q',1,2400,draw)}else{halt(S,'q');S.q=1;draw()}}}});
+
+/* 2 Komponenten, Ortsvektor, Betrag */
+folie(SA,'Komponenten, Ortsvektor und Betrag',eng(figtxt('v2',
+ st(1,'Im Koordinatensystem beschreiben zwei Zahlen den Vektor: die <b>Komponenten</b> \\(\\ca{a_1}\\) (längs \\(x\\)) und \\(\\cb{a_2}\\) (längs \\(y\\)), geschrieben als Spalte.')+
+ live('l2')+
+ st(2,'Der Pfeil vom Ursprung zum Punkt \\(A\\) heisst <b>Ortsvektor</b> \\(\\vec{r}_A\\). Seine Komponenten sind die Koordinaten von \\(A\\).')+
+ st(3,'Der <b>Betrag</b> \\(|\\vec{a}|\\) ist die Länge des Pfeils. Die Komponenten sind die Katheten: Satz des Pythagoras.')+
+ formel(3,'\\(|\\vec{a}| = \\sqrt{a_1^2 + a_2^2}\\)','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> \\(A(3 \\mid 2)\\) ist ein Ort, die Spalte eine Verschiebung. Derselbe Vektor kann überall starten (grau).'),
+ ctl('<span>Ziehe den Punkt \\(A\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v2'),fig=new Fig(svg),S={a:[...A2],k:0};
+  const draw=()=>{const a=S.a,k=S.k,[x,y]=a,se=x*y>=0?1:-1;
+    fig.clear();eben(fig,-6,6,-4).achsen({dx:1,dy:1});
+    if(k>=4){const G=[x>=0?-5.5:5.5,y>=0?-3.5:3.5];pfeilT(fig,G,vadd(G,a),'g','~a',se)}
+    fig.line(O2,[x,0],'ln a dn');fig.line([x,0],a,'ln b dn');
+    if(x!==0)fig.text([x/2,0],'a₁ = '+zk(x),'lb kl fa',0,y>=0?46:-24);
+    if(y!==0)fig.text([x,y/2],'a₂ = '+zk(y),'lb kl fb',x>=0?56:-56,0);
+    if(k>=3&&x!==0&&y!==0)rechterW(fig,[x,0],[-x,0],[0,y]);
+    fig.dot(a,'pt drag',10);
+    pfeilT(fig,O2,a,'',k>=2?'~r_A':'~a',se);
+    if(k>=2)fig.text(a,'A'+punktK(a),'lb kl fr',x>=0?52:-52,y>=0?-24:24);
+    mjHTML(r.querySelector('#l2'),`\\(\\vec{a} = \\begin{pmatrix} \\ca{${z(x)}} \\\\ \\cb{${z(y)}} \\end{pmatrix}\\)`+(k>=3?` &nbsp; \\(|\\vec{a}| = ${betragTeX(a)}\\)`:''))};
+  zieh(svg,fig,[{get:()=>S.a,set:P=>{S.a=raste(P,-5,5,-3,3)}}],draw);draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 3 Addition */
+folie(SA,'Addition: Pfeile aneinanderhängen',eng(figtxt('v3',
+ st(1,'Zwei Verschiebungen nacheinander: \\(\\cb{\\vec{b}}\\) hängt an der Spitze von \\(\\ca{\\vec{a}}\\). Die <b>Summe</b> \\(\\cc{\\vec{a} + \\vec{b}}\\) führt vom Start direkt zum Ziel.')+
+ st(2,'Die Reihenfolge ist egal: Zuerst \\(\\vec{b}\\), dann \\(\\vec{a}\\) endet am selben Punkt. Die Summe ist die Diagonale im <b>Parallelogramm</b>.')+
+ st(3,'Gerechnet wird <b>komponentenweise</b>: erste plus erste, zweite plus zweite.')+
+ formel(3,'\\(\\vec{a} + \\vec{b} = \\begin{pmatrix} a_1 + b_1 \\\\ a_2 + b_2 \\end{pmatrix}\\)','k2 k3')+
+ live('l3')+
+ st(4,'<b class="cr">Achtung:</b> Die Beträge addieren sich nicht. Der direkte Weg ist nie länger als der Umweg.'),
+ ctl('<span>Ziehe die Spitzen von \\(\\vec{a}\\) und \\(\\vec{b}\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v3'),fig=new Fig(svg),S={a:[...AD.a],b:[...AD.b],p:0,k:0};
+  const fix=()=>{S.b=vsub(raste(vadd(S.a,S.b),-1,9,-1,5),S.a);S.b=[kl(S.b[0],-1,9),kl(S.b[1],-1,5)]};
+  const draw=()=>{const {a,b,k,p}=S,s=vadd(a,b),se=kz(a,b)>=0?1:-1;
+    fig.clear();eben(fig,-2,10,-2).achsen({dx:1,dy:1});
+    fig.dot(a,'pt drag',10);fig.dot(s,'pt drag',10);
+    if(k>=2){const o1=vmul(1-p,a),o2=vmul(p,b);pfeil(fig,o1,vadd(o1,b),'b d');pfeil(fig,o2,vadd(o2,a),'a d')}
+    pfeilT(fig,O2,a,'a','~a',-se);pfeilT(fig,a,s,'b','~b',-se);pfeilT(fig,O2,s,'c','~a + ~b',se);
+    mjHTML(r.querySelector('#l3'),`\\(\\ca{${spalte(a)}} + \\cb{${spalte(b)}} = \\cc{${spalte(s)}}\\)`+
+      (k>=4?`<br>\\(|\\vec{a}| + |\\vec{b}| ${ug(betrag(a)+betrag(b))}\\), aber \\(|\\vec{a} + \\vec{b}| ${ug(betrag(s))}\\)`:''))};
+  zieh(svg,fig,[{get:()=>S.a,set:P=>{S.a=raste(P,-1,6,-1,4);fix()}},{get:()=>vadd(S.a,S.b),set:P=>{S.b=vsub(raste(P,-1,9,-1,5),S.a);fix()}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2){S.p=0;tween(S,'p',1,2600,draw)}else{halt(S,'p');S.p=k>=2?1:0;draw()}}}});
+
+/* 4 Subtraktion und Verbindungsvektor */
+folie(SA,'Von A nach B: Spitze minus Fuss',eng(figtxt('v4',
+ st(1,'Von \\(A\\) nach \\(B\\) über den Ursprung: zuerst \\(\\ca{\\vec{r}_A}\\) rückwärts, dann \\(\\cb{\\vec{r}_B}\\) vorwärts.')+
+ st(2,'Also \\(\\vec{AB} = -\\vec{r}_A + \\vec{r}_B\\). Merkhilfe: <b>«Spitze minus Fuss»</b>, komponentenweise.')+
+ formel(2,'\\(\\vec{AB} = \\vec{r}_B - \\vec{r}_A\\)','k2 k3')+
+ live('l4')+
+ st(3,'Die <b>Differenz</b> zweier Ortsvektoren verbindet ihre Spitzen. Am Ursprung angesetzt (gestrichelt) ist \\(\\ch{\\vec{AB}}\\) derselbe Vektor.')+
+ st(4,'<b class="cr">Achtung Reihenfolge:</b> \\(\\vec{BA} = \\vec{r}_A - \\vec{r}_B = -\\vec{AB}\\). Der Betrag \\(|\\vec{AB}|\\) ist der <b>Abstand</b> von \\(A\\) und \\(B\\).'),
+ ctl('<span>Ziehe die Punkte \\(A\\) und \\(B\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v4'),fig=new Fig(svg),S={A:[...SU.A],B:[...SU.B],w:2,k:0};
+  const draw=()=>{const {A,B,k,w}=S,d=vsub(B,A),se=kz(A,B)>=0?1:-1,sd=kz(d,vmul(-1,A))>0?-1:1;
+    fig.clear();eben(fig,-3,9,-3).achsen({dx:1,dy:1});
+    fig.dot(A,'pt drag',10);fig.dot(B,'pt drag',10);
+    pfeilT(fig,O2,A,'a','~r_A',-se);pfeilT(fig,O2,B,'b','~r_B',se);
+    if(k>=3)pfeilT(fig,O2,d,'h d','~AB',d[0]*d[1]<0?-1:1,{clip:true});
+    if(k>=4)pfeilT(fig,B,A,'r d','~BA',sd,{ver:-11*sd});
+    if(k>=2)pfeilT(fig,A,B,'h','~AB',sd);
+    fig.text(A,'A'+punktK(A),'lb kl fa',A[0]>=B[0]?48:-48,A[1]>=0?-24:24);fig.text(B,'B'+punktK(B),'lb kl fb',A[0]>=B[0]?-48:48,B[1]>=0?-24:24);
+    if(k===1)fig.dot(w<=1?vmul(1-w,A):vmul(w-1,B),'pt gn',10);
+    mjHTML(r.querySelector('#l4'),k<2?`\\(\\ca{\\vec{r}_A = ${spalte(A)}}\\), \\(\\cb{\\vec{r}_B = ${spalte(B)}}\\)`:
+      `\\(\\ch{\\vec{AB}} = \\cb{${spalte(B)}} - \\ca{${spalte(A)}} = \\ch{${spalte(d)}}\\)`+(k>=4?` &nbsp; \\(|\\vec{AB}| = ${wurzel(dot(d,d))}\\)`:''))};
+  zieh(svg,fig,[{get:()=>S.A,set:P=>{S.A=raste(P,-2,8,-2,4)}},{get:()=>S.B,set:P=>{S.B=raste(P,-2,8,-2,4)}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){S.w=0;tween(S,'w',2,2800,draw)}else{halt(S,'w');S.w=2;draw()}}}});
+
+/* 5 Vielfache, Gegenvektor, kollinear, normieren */
+folie(SA,'Vielfache: strecken, umkehren, normieren',eng(figtxt('v5',
+ st(1,'Die Zahl \\(\\cb{s}\\) <b>streckt</b> den Vektor: Jede Komponente wird mit \\(s\\) multipliziert, der Pfeil wird \\(|s|\\)-mal so lang.')+
+ formel(1,'\\(s \\cdot \\vec{a} = \\begin{pmatrix} s\\,a_1 \\\\ s\\,a_2 \\end{pmatrix}\\)','k2 k3')+
+ live('l5')+
+ st(2,'Für \\(s \\lt 0\\) kehrt sich die Richtung um. \\(s = -1\\) gibt den <b>Gegenvektor</b> \\(-\\vec{a}\\), und \\(\\vec{a} + (-\\vec{a}) = \\vec{0}\\).')+
+ st(3,'Alle Vielfachen liegen auf einer Geraden. Vektoren mit \\(\\vec{b} = s \\cdot \\vec{a}\\) heissen <b>kollinear</b>.')+
+ st(4,'<b>Normieren:</b> Mit \\(s = \\dfrac{1}{|\\vec{a}|}\\) entsteht der <b>Einheitsvektor</b> \\(\\vec{e}_a\\). Er hat den Betrag 1, seine Spitze liegt auf dem Einheitskreis.'),
+ ctl(regler('r5','\\(s\\)',-2,2,1.5,.05,'b')+'<span>Ziehe die Spitze von \\(\\vec{a}\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v5'),fig=new Fig(svg),S={a:[...A5],s:1.5,k:0},e=r.querySelector('#r5');
+  const draw=()=>{const {a,s,k}=S,sa=vmul(s,a),L=betrag(sa),ein=Math.abs(L-1)<.005&&s>0;
+    fig.clear();eben(fig,-9,9,-6).achsen({dx:1,dy:1});
+    if(k>=3)gerade(fig,O2,a,'ln d');
+    if(k>=4){const M=fig.X(O2);svg.append(sv('circle',{cx:M[0].toFixed(1),cy:M[1].toFixed(1),r:fig.ux.toFixed(1),class:'circ'}))}
+    fig.dot(a,'pt drag',10);
+    pfeilT(fig,O2,a,'a','~a',1,{ver:-7,bei:.8});
+    pfeilT(fig,O2,sa,'b',ein&&k>=4?'~e_a':s===-1?'−~a':zk(s)+' · ~a',s>=0?-1:1,{ver:s>=0?7:-7});
+    mjHTML(r.querySelector('#l5'),`\\(\\cb{${z(s)}} \\cdot \\ca{${spalte(a)}} = \\cb{${spalte(sa)}}\\) &nbsp; \\(|s \\cdot \\vec{a}| = ${z(Math.abs(s))} \\cdot ${z(betrag(a))} ${ug(L)}\\)`+
+      (s===-1?'<br>Gegenvektor':s===0?'<br>Nullvektor: Länge 0, keine Richtung':ein&&k>=4?'<br>Einheitsvektor':''));
+    e.value=s};
+  sl(r,'r5',v=>{halt(S,'s');S.s=v;draw()});
+  zieh(svg,fig,[{get:()=>S.a,set:P=>{const Q=raste(P,-4,4,-3,3);if(Q[0]||Q[1])S.a=Q}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)tween(S,'s',-1,2000,draw);else if(k===4&&p<4)tween(S,'s',1/betrag(S.a),2000,draw);else draw()}}});
+
+/* 6 Linearkombination und Zerlegung */
+folie(SA,'Linearkombination: einen Vektor zerlegen',eng(figtxt('v6',
+ wahl('w6',['Richtungen nicht kollinear','kollinear'])+
+ st(1,'Aus zwei Richtungen entsteht mit zwei Zahlen die <b>Linearkombination</b> \\(\\ca{s}\\,\\vec{a} + \\cb{t}\\,\\vec{b}\\). Stelle \\(s\\) und \\(t\\) so ein, dass du \\(\\cr{\\vec{c}}\\) triffst.')+
+ formel(1,'\\(\\vec{c} = s \\cdot \\vec{a} + t \\cdot \\vec{b}\\)','k2 k3')+
+ live('l6')+
+ st(2,'<b>Grafisch:</b> Die Parallelen zu \\(\\vec{a}\\) und \\(\\vec{b}\\) durch die Spitze von \\(\\vec{c}\\) schneiden die beiden Anteile ab.')+
+ st(3,'<b>Rechnerisch:</b> Jede Komponente gibt eine Gleichung, zusammen ein Gleichungssystem für \\(s\\) und \\(t.\\)')+
+ st(4,'<b class="cr">Achtung:</b> Sind \\(\\vec{a}\\) und \\(\\vec{b}\\) kollinear, bleibt jede Linearkombination auf einer Geraden. Die Zerlegung gelingt dann fast nie.'),
+ ctl(regler('r6s','\\(s\\)',-1,3,1,.25,'a')+regler('r6t','\\(t\\)',-1,3,1,.25,'b')+'<span>Ziehe \\(\\vec{c}\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v6'),fig=new Fig(svg),S={v:0,s:1,t:1,c:[...LK.c],k:0},es=r.querySelector('#r6s'),et=r.querySelector('#r6t'),a=LK.a;
+  const draw=()=>{const {s,t,c,k}=S,b=S.v?LK.bk:LK.b,sa=vmul(s,a),X=vadd(sa,vmul(t,b)),Z=zerlege(a,b,c),tr=Math.abs(X[0]-c[0])<1e-9&&Math.abs(X[1]-c[1])<1e-9;
+    fig.clear();eben(fig,-4,11,-3).achsen({dx:1,dy:1});
+    if(k>=2){gerade(fig,O2,a,'ln d');gerade(fig,O2,b,'ln d');gerade(fig,c,a,'ln d');gerade(fig,c,b,'ln d')}
+    fig.dot(c,'pt drag',10);
+    pfeilT(fig,O2,c,'r','~c',1,{clip:true,bei:.75});
+    pfeil(fig,O2,sa,'a',{clip:true});pfeil(fig,sa,X,'b',{clip:true});
+    pfeilT(fig,O2,a,'dn','~a',-1,{bei:.8});pfeilT(fig,O2,b,'dn','~b',S.v?-1:1,{bei:S.v?.85:.6});
+    if(fig.drin(X))fig.dot(X,tr?'pt gn':'pt pc',tr?11:8);
+    mjHTML(r.querySelector('#l6'),`\\(\\ca{${z(s)} \\cdot ${spalte(a)}} + \\cb{${kla(z(t))} \\cdot ${spalte(b)}} = ${spalte(X)}\\)`+(tr?' <b class="ch">\\(= \\vec{c}\\): getroffen</b>':` &nbsp; Ziel \\(\\cr{\\vec{c} = ${spalte(c)}}\\)`)+
+      (k>=3?`<br>\\(${lin([[a[0],'s'],[b[0],'t']])} = ${z(c[0])}\\) und \\(${lin([[a[1],'s'],[b[1],'t']])} = ${z(c[1])}\\): `+
+        (Z.s!==null?`\\(s ${ug(Z.s)}\\), \\(t ${ug(Z.t)}\\)`:Z.loesbar?'unendlich viele Lösungen':'<b class="cr">keine Lösung</b>'):''));
+    es.value=s;et.value=t};
+  sl(r,'r6s',v=>{halt(S,'s');S.s=v;draw()});sl(r,'r6t',v=>{halt(S,'t');S.t=v;draw()});wahlAn(r,'w6',v=>{S.v=v;draw()});
+  zieh(svg,fig,[{get:()=>S.c,set:P=>{S.c=raste(P,-3,10,-2,6)}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;const Z=zerlege(a,S.v?LK.bk:LK.b,S.c);
+    if(k===3&&p<3&&Z.s!==null&&Math.abs(Z.s-1)<=2&&Math.abs(Z.t-1)<=2){tween(S,'s',Z.s,1800,draw);tween(S,'t',Z.t,1800,draw)}
+    else if(k===4&&p<4){S.v=1;setWahl(r,'w6',1);draw()}else draw()}}});
+
+/* 7 Polarform */
+folie(SA,'Polarform: Betrag und Winkel',eng(figtxt('v7',
+ st(1,'Auch <b>Betrag</b> \\(\\ca{r}\\) und <b>Winkel</b> \\(\\cb{\\varphi}\\) gegen die positive \\(x\\)-Achse legen den Vektor fest: die <b>Polarform</b> \\((r;\\,\\varphi)\\).')+
+ st(2,'<b>Polar → kartesisch:</b> Im rechtwinkligen Dreieck ist \\(a_1 = r\\cos\\varphi\\) und \\(a_2 = r\\sin\\varphi\\).')+
+ formel(2,'\\(\\begin{pmatrix} a_1 \\\\ a_2 \\end{pmatrix} = \\begin{pmatrix} r\\cos\\varphi \\\\ r\\sin\\varphi \\end{pmatrix}\\)','k2 k3')+
+ live('l7')+
+ st(3,'<b>Kartesisch → polar:</b> \\(r = \\sqrt{a_1^2 + a_2^2}\\) und \\(\\tan\\varphi = \\tfrac{a_2}{a_1}\\).')+
+ st(4,'<b class="cr">Achtung Quadrant:</b> \\(\\arctan\\) liefert nur \\(-90^\\circ\\) bis \\(90^\\circ\\) (rot). Bei \\(a_1 \\lt 0\\) kommen \\(180^\\circ\\) dazu.'),
+ ctl(regler('r7r','\\(r\\)',0,4,3,.5,'a')+regler('r7p','\\(\\varphi\\)',0,355,40,5,'b')+'<span>oder Spitze ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#v7'),fig=new Fig(svg),S={r:3,ph:40,k:0},er=r.querySelector('#r7r'),ep=r.querySelector('#r7p');
+  const draw=()=>{const k=S.k,rr=S.r,ph=S.ph,a=kart(rr,ph),PO=polar(a),[x,y]=a,W=z(ph,1)+'^\\circ';
+    fig.clear();eben(fig,-6,6,-4).achsen({dx:1,dy:1});
+    if(rr>0){const M=fig.X(O2);svg.append(sv('circle',{cx:M[0].toFixed(1),cy:M[1].toFixed(1),r:(rr*fig.ux).toFixed(1),class:'ghost','clip-path':`url(#${fig.cid})`}));
+      if(k>=2){fig.line(O2,[x,0],'ln d');fig.line([x,0],a,'ln d');
+        if(Math.abs(x)>.3)fig.text([x/2,0],'a₁ = '+zk(x),'lb kl',0,y>=0?46:-24);if(Math.abs(y)>.3)fig.text([x,y/2],'a₂ = '+zk(y),'lb kl',x>=0?62:-62,0)}
+      const m=bogen(fig,O2,0,ph,48,'arc cb');if(ph>0)fig.text(O2,'φ = '+zk(ph,1)+'°','lb kl fb',m[0]*96,m[1]*72);
+      if(k>=4&&PO.korr===180){const f=kart(rr,PO.roh);pfeilT(fig,O2,f,'r d','arctan: '+zk(PO.roh,1)+'°',1,{clip:true,ab:26})}
+      fig.dot(a,'pt drag',10);pfeilT(fig,O2,a,'a','r',x*y>=0?1:-1,{clip:true})}
+    let t=`Polarform \\((\\ca{${z(rr)}};\\,\\cb{${W}})\\) &nbsp; \\(\\vec{a} ${a.every(q=>glatt(q))?'=':'\\approx'} ${spalte(a)}\\)`;
+    if(rr===0)t+='<br>Nullvektor: Der Winkel ist nicht bestimmt.';
+    else if(k===2)t+=`<br>\\(a_1 = ${z(rr)} \\cdot \\cos ${W} ${ug(x)}\\), \\(a_2 = ${z(rr)} \\cdot \\sin ${W} ${ug(y)}\\)`;
+    else if(k>=3){t+=`<br>\\(r = ${wurzel(dot(a,a))}\\), `+(PO.roh===null?`\\(a_1 = 0\\): kein Tangens, \\(\\varphi = ${z(PO.phi,1)}^\\circ\\)`:`\\(\\tan\\varphi = \\tfrac{${z(y)}}{${z(x)}} ${ug(y/x)}\\)`);
+      if(k>=4&&PO.roh!==null)t+=`<br>\\(\\arctan(${z(y/x)}) ${ug(PO.roh,1)}^\\circ\\)`+(PO.korr===0?': Das passt, denn \\(a_1 \\gt 0\\).':
+        PO.korr===180?` <b class="cr">falscher Quadrant!</b> \\(${z(PO.roh,1)}^\\circ + 180^\\circ = ${z(PO.phi,1)}^\\circ\\)`:`, das ist dieselbe Richtung wie \\(${z(PO.phi,1)}^\\circ\\).`)}
+    mjHTML(r.querySelector('#l7'),t);er.value=rr;ep.value=ph};
+  sl(r,'r7r',v=>{halt(S,'r','ph');S.r=v;draw()});sl(r,'r7p',v=>{halt(S,'r','ph');S.ph=v;draw()});
+  zieh(svg,fig,[{get:()=>kart(S.r,S.ph),set:P=>{halt(S,'r','ph');const po=polar(raste(P,-5,5,-3,3));S.r=po.r;if(po.phi!==null)S.ph=po.phi}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===4&&p<4){const po=polar(P7);tween(S,'r',po.r,2200,draw);tween(S,'ph',po.phi,2200,draw)}else draw()}}});
+
+/* 8 Vektoren im Raum */
+folie(SA,'Vektoren im Raum',eng(figtxt('v8',
+ wahl('w8',R8.map(a=>punktK(a).replace(/ \| /g,'; ')))+
+ st(1,'Im Raum kommt die \\(z\\)-Achse dazu: drei Komponenten. Der Vektor ist die <b>Raumdiagonale</b> eines Quaders mit den Kanten \\(\\ca{a_1}\\), \\(\\cb{a_2}\\), \\(\\ch{a_3}\\).')+
+ live('l8')+
+ st(2,'Pythagoras im Boden: Die <b>Bodendiagonale</b> hat die Länge \\(d = \\sqrt{a_1^2 + a_2^2}\\).')+
+ st(3,'Pythagoras im stehenden Dreieck: \\(|\\vec{a}|^2 = d^2 + a_3^2\\).')+
+ formel(3,'\\(|\\vec{a}| = \\sqrt{a_1^2 + a_2^2 + a_3^2}\\)','k2 k3')+
+ st(4,'Gerechnet wird komponentenweise wie in der Ebene. <b class="cr">Achtung:</b> Das Schrägbild verzerrt Längen und Winkel. Nicht messen, rechnen.'),
+ ctl(blick('r8')))),4,r=>{
+  const svg=r.querySelector('#v8'),rm=new Raum(svg,[2,2,3],52),S={v:0,az:25,el:20,k:0};
+  const draw=()=>{const a=R8[S.v],k=S.k,[x,y,h]=a,B=[x,y,0];rm.clear();setze(rm);rm.achsen3([5.6,5.6,7]);
+    rm.quader(a);
+    if(k>=3)rm.poly([O3,B,a],'t0');
+    rm.line(O3,[x,0,0],'ln a dn');rm.line([x,0,0],B,'ln b dn');rm.line(B,a,'ln h dn');
+    if(k>=2){rm.line(O3,B,'ln d');rm.text(vmul(.5,B),'d','lb kl',-4,-16)}
+    rm.text([x/2,0,0],'a₁ = '+zk(x),'lb kl fa',-10,22);rm.text([x,y/2,0],'a₂ = '+zk(y),'lb kl fb',50,10);rm.text([x,y,h/2],'a₃ = '+zk(h),'lb kl fh',52,0);
+    pfeilT(rm,O3,a,'','~a',1);
+    mjHTML(r.querySelector('#l8'),`\\(\\vec{a} = \\begin{pmatrix} \\ca{${z(x)}} \\\\ \\cb{${z(y)}} \\\\ \\ch{${z(h)}} \\end{pmatrix}\\)`+(k>=2?` &nbsp; \\(d = ${betragTeX([x,y])}\\)`:'')+(k>=3?`<br><span style="display:inline-block;margin-top:14px">\\(|\\vec{a}| = ${betragTeX(a)}\\)</span>`:''))};
+  const setze=blickAn(r,'r8',S,draw);wahlAn(r,'w8',v=>{S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1)tween(S,'az',65,2600,draw);else draw()}}});
+
+/* 9 Skalarprodukt */
+folie(SB,'Skalarprodukt: Schatten mal Länge',eng(figtxt('v9',
+ st(1,'Das <b>Skalarprodukt</b> multipliziert gleiche Komponenten und addiert die Produkte. Das Ergebnis ist eine <b>Zahl</b>.')+
+ formel(1,'\\(\\vec{a} \\cdot \\vec{b} = a_1 b_1 + a_2 b_2\\)','k2 k3')+
+ live('l9')+
+ st(2,'<b>Bedeutung:</b> Das Lot von der Spitze von \\(\\cb{\\vec{b}}\\) schneidet auf \\(\\ca{\\vec{a}}\\) den <b class="ch">Schatten</b> ab. Schatten mal Länge von \\(\\vec{a}\\) gibt das Skalarprodukt: \\(|\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos\\varphi\\).')+
+ st(3,'Drehe \\(\\vec{b}\\): Bei spitzem Winkel ist das Produkt positiv, bei \\(90^\\circ\\) <b>null</b>, bei stumpfem negativ. Der Schatten zeigt dann gegen \\(\\vec{a}\\).')+
+ st(4,'<b class="cr">Achtung:</b> Nicht \\(\\begin{pmatrix} a_1 b_1 \\\\ a_2 b_2 \\end{pmatrix}\\)! Vektor mal Vektor gibt hier einen Skalar.'),
+ ctl('<span>Ziehe die Spitze von \\(\\vec{b}\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v9'),fig=new Fig(svg),S={b:[...SP.b],w:0,L:0,k:0},a=SP.a;
+  const draw=()=>{const {b,k}=S,PJ=projektion(b,a),F=PJ.p,sk=dot(a,b),w=winkel(a,b),se=kz(a,b)>=0?1:-1;
+    fig.clear();eben(fig,-7.5,7.5,-5).achsen({dx:1,dy:1});
+    if(k>=2){gerade(fig,O2,a,'ln d');fig.line(b,F,'ln d');
+      if(betrag(PJ.rest)>.25)rechterW(fig,F,PJ.rest,betrag(F)>.25?vmul(-1,F):a);
+      if(w!==null){const w0=richtung(se>0?a:b),w1=richtung(se>0?b:a),m=bogen(fig,O2,w0,w1,40,'arc');fig.text(O2,'φ','lb kl',m[0]*58,m[1]*58)}}
+    fig.dot(b,'pt drag',10);
+    pfeilT(fig,O2,a,'a','~a',-se,{bei:1.08,ver:k>=2?-5*se:0});
+    if(k>=2){const vz=PJ.schatten>=0?1:-1;pfeil(fig,O2,F,'h',{ver:5*se*vz});fig.text(vmul(.5,F),'Schatten','lb kl fh',se*a[1]/betrag(a)*44,se*a[0]/betrag(a)*44+8)}
+    pfeilT(fig,O2,b,'b','~b',se);
+    let t=`\\(\\ca{\\vec{a}} \\cdot \\cb{\\vec{b}} = ${skalarTeX(a,b)}\\)`;
+    if(k>=2)t+=`<br>Schatten mal Länge: \\(\\ch{${z(PJ.schatten)}} \\cdot ${z(betrag(a))} ${ug(sk)}\\)`+(w===null?'':` &nbsp;·&nbsp; \\(\\varphi ${ug(w,1)}^\\circ\\)`);
+    if(k>=3)t+='<br>'+(Math.abs(sk)<1e-9?'<b>Skalarprodukt null: rechter Winkel</b>':sk>0?'positiv: spitzer Winkel':'negativ: stumpfer Winkel');
+    mjHTML(r.querySelector('#l9'),t)};
+  zieh(svg,fig,[{get:()=>S.b,set:P=>{halt(S,'w');S.b=raste(P,-6,6,-4,4)}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===3&&p<3&&betrag(S.b)>0){S.L=betrag(S.b);S.w=richtung(a)+30;tween(S,'w',richtung(a)+150,4200,()=>{S.b=kart(S.L,S.w);draw()})}else{halt(S,'w');draw()}}}});
+
+/* 10 Winkel zwischen zwei Vektoren */
+folie(SB,'Winkel zwischen zwei Vektoren',eng(figtxt('v10',
+ st(1,'Die geometrische Form \\(\\vec{a} \\cdot \\vec{b} = |\\vec{a}| \\cdot |\\vec{b}| \\cdot \\cos\\varphi\\) wird nach \\(\\cos\\varphi\\) aufgelöst.')+
+ formel(1,'\\(\\cos\\varphi = \\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}| \\cdot |\\vec{b}|}\\)','k2 k3')+
+ st(2,'<b>Winkel bei \\(A\\):</b> \\(\\ca{\\vec{AB}}\\) und \\(\\cb{\\vec{AC}}\\) aufstellen (Spitze minus Fuss), Skalarprodukt und Beträge einsetzen.')+
+ live('l10')+
+ st(3,'<b>Orthogonal:</b> \\(\\vec{a} \\cdot \\vec{b} = 0\\) heisst \\(\\varphi = 90^\\circ\\). Dieser Test braucht weder Wurzel noch Winkel.')+
+ st(4,'<b class="cr">Achtung:</b> Beide Pfeile zeigen von der Ecke <b>weg</b>. Mit \\(\\vec{BA}\\) statt \\(\\vec{AB}\\) entsteht der Nebenwinkel \\(180^\\circ - \\varphi\\) (rot).'),
+ ctl('<span>Ziehe die Ecken \\(A\\), \\(B\\) und \\(C\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v10'),fig=new Fig(svg),S={A:[...W10.A],B:[...W10.B],cx:W10.C[0],cy:W10.C[1],k:0};
+  const draw=()=>{const {A,B,k}=S,C=[S.cx,S.cy],u=vsub(B,A),v=vsub(C,A),sk=dot(u,v),w=winkel(u,v),se=kz(u,v)>=0?1:-1,M=vmul(1/3,vadd(vadd(A,B),C));
+    fig.clear();eben(fig,-2,10,-2).achsen({dx:1,dy:1});
+    fig.poly([A,B,C],'ghost');
+    if(w!==null){
+      if(k>=4){pfeil(fig,A,vsub(A,u),'r d',{clip:true});const g=richtung(vmul(-1,u)),m=bogen(fig,A,se>0?richtung(v):g,se>0?g:richtung(v),66,'arc cr');fig.text(A,'180° − φ','lb kl fr',m[0]*112,m[1]*88)}
+      if(k>=3&&Math.abs(sk)<1e-9)rechterW(fig,A,u,v,22);
+      else{const m=bogen(fig,A,richtung(se>0?u:v),richtung(se>0?v:u),44,'arc cc');fig.text(A,'φ','lb kl fc',m[0]*62,m[1]*62)}}
+    [A,B,C].forEach(P=>fig.dot(P,'pt drag',10));
+    pfeilT(fig,A,B,'a','~AB',-se);pfeilT(fig,A,C,'b','~AC',se);
+    [[A,'A'],[B,'B'],[C,'C']].forEach(([P,n])=>{const d=vsub(P,M),l=betrag(d)||1;fig.text(P,n,'lb',d[0]/l*30,-d[1]/l*30)});
+    let t=`\\(A${punktT(A)}\\), \\(B${punktT(B)}\\), \\(C${punktT(C)}\\)`;
+    if(k>=2)t=w===null?'Zwei Ecken fallen zusammen: Es gibt keinen Winkel.':
+      `\\(\\ca{\\vec{AB}} = ${spalte(u)}\\), \\(\\cb{\\vec{AC}} = ${spalte(v)}\\), \\(\\vec{AB} \\cdot \\vec{AC} = ${z(sk)}\\)<br>\\(\\cos\\varphi = \\dfrac{${z(sk)}}{${wz(dot(u,u))} \\cdot ${wz(dot(v,v))}} ${ug(sk/(betrag(u)*betrag(v)),4)}\\), \\(\\cc{\\varphi ${ug(w)}^\\circ}\\)`+
+      (k>=3&&Math.abs(sk)<1e-9?' &nbsp; <b>orthogonal</b>':'')+(k>=4?` &nbsp; Nebenwinkel \\(\\cr{${z(180-w)}^\\circ}\\)`:'');
+    mjHTML(r.querySelector('#l10'),t)};
+  zieh(svg,fig,[{get:()=>S.A,set:P=>{S.A=raste(P,-1,9,-1,5)}},{get:()=>S.B,set:P=>{S.B=raste(P,-1,9,-1,5)}},
+    {get:()=>[S.cx,S.cy],set:P=>{halt(S,'cx','cy');[S.cx,S.cy]=raste(P,-1,9,-1,5)}}],draw);draw();
+  // Schritt 3: C wandert auf die Senkrechte zu AB durch A (wenn ein ganzzahliger Platz im Feld frei ist)
+  return {onStep:(k,p)=>{S.k=k;const u=vsub(S.B,S.A),T=[S.A[0]-u[1]/2,S.A[1]+u[0]/2];
+    if(k===3&&p<3&&T.every(Number.isInteger)&&T[0]>=-1&&T[0]<=9&&T[1]>=-1&&T[1]<=5){tween(S,'cx',T[0],2200,draw);tween(S,'cy',T[1],2200,draw)}else draw()}}});
+
+/* 11 Normalprojektion */
+folie(SB,'Normalprojektion: der wirksame Anteil',eng(figtxt('v11',
+ st(1,'Senkrechtes Licht auf die Gerade von \\(\\cb{\\vec{b}}\\): Der Schatten von \\(\\ca{\\vec{a}}\\) ist die <b>Normalprojektion</b> \\(\\ch{\\vec{a}_b}\\), kollinear zu \\(\\vec{b}\\).')+
+ st(2,'Also \\(\\vec{a}_b = k \\cdot \\vec{b}\\). Der Rest \\(\\cc{\\vec{a} - k\\,\\vec{b}}\\) steht senkrecht auf \\(\\vec{b}\\): Das legt \\(k\\) fest.')+
+ formel(2,'\\(\\vec{a}_b = \\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|^2} \\cdot \\vec{b}\\)','k2 k3')+
+ live('l11')+
+ st(3,'<b>Anwendung Arbeit:</b> Zieht eine Kraft \\(\\vec{F}\\) schräg zum Weg \\(\\vec{s}\\), zählt nur ihr Anteil in Wegrichtung: \\(W = \\vec{F} \\cdot \\vec{s}\\).')+
+ st(4,'<b class="cr">Achtung:</b> Bei stumpfem Winkel zeigt \\(\\vec{a}_b\\) gegen \\(\\vec{b}\\). Bei \\(90^\\circ\\) ist \\(\\vec{a}_b = \\vec{0}\\): quer zum Weg keine Arbeit.'),
+ ctl('<span>Ziehe die Spitze von \\(\\vec{a}\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v11'),fig=new Fig(svg),S={a:[...PR.a],k:0},b=PR.b;
+  const draw=()=>{const {a,k}=S,PJ=projektion(a,b),F=PJ.p,ab=dot(a,b),bb=dot(b,b),se=kz(b,a)>=0?1:-1,vor=PJ.k>=0?1:-1;
+    fig.clear();eben(fig,-6,6,-4).achsen({dx:1,dy:1});
+    gerade(fig,O2,b,'ln d');fig.line(a,F,'ln d');
+    if(betrag(PJ.rest)>.25)rechterW(fig,F,PJ.rest,betrag(F)>.25?vmul(-1,F):b);
+    fig.dot(a,'pt drag',10);
+    pfeilT(fig,O2,b,'b','~b',-se,{bei:.85,ver:5*se});
+    pfeilT(fig,O2,F,'h','~a_b',-se*vor,{ver:-5*se*vor,ab:36});
+    if(k>=2)pfeil(fig,F,a,'c dn');
+    pfeilT(fig,O2,a,'a','~a',se);
+    let t=`\\(k = \\dfrac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|^2} = \\dfrac{${z(ab)}}{${z(bb)}} ${ug(PJ.k)}\\) &nbsp; \\(\\ch{\\vec{a}_b ${F.every(q=>glatt(q))?'=':'\\approx'} ${spalte(F)}}\\)`;
+    if(k>=2)t+=` &nbsp; Rest \\(\\cc{${spalte(PJ.rest)}}\\)`;
+    if(k>=3)t+=`<br>Länge des Schattens: \\(|\\vec{a}_b| = \\dfrac{|${z(ab)}|}{${wz(bb)}} ${ug(Math.abs(PJ.schatten))}\\)`+(Math.abs(ab)<1e-9?' &nbsp; <b>kein wirksamer Anteil</b>':'');
+    mjHTML(r.querySelector('#l11'),t)};
+  zieh(svg,fig,[{get:()=>S.a,set:P=>{S.a=raste(P,-5,5,-3,3)}}],draw);draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 12 Parametergleichung der Geraden */
+folie(SC,'Parametergleichung der Geraden',eng(figtxt('v12',
+ st(1,'Start beim <b>Stützpunkt</b> \\(A\\): Sein Ortsvektor \\(\\ca{\\vec{r}_A}\\) führt vom Ursprung auf die Gerade.')+
+ st(2,'Von dort \\(\\cb{t}\\)-mal den <b>Richtungsvektor</b> \\(\\cb{\\vec{u}}\\): Für \\(t = 1, 2, 3\\) entstehen Punkte in gleichen Schritten.')+
+ live('l12')+
+ st(3,'Auch \\(t = 0.5\\) und <b>negative</b> \\(t\\) sind erlaubt. Alle reellen \\(t\\) zusammen ergeben die ganze Gerade \\(g\\).')+
+ formel(3,'\\(g:\\ \\vec{r} = \\vec{r}_A + t \\cdot \\vec{u}\\)','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Die Gleichung ist nicht eindeutig. Jeder Punkt von \\(g\\) taugt als Stützpunkt, jedes Vielfache von \\(\\vec{u}\\) als Richtung (grau).'),
+ ctl(regler('r12','\\(t\\)',-2.5,4,1,.25,'b')))),4,r=>{
+  const svg=r.querySelector('#v12'),fig=new Fig(svg),S={t:1,k:0},e=r.querySelector('#r12'),{A,u}=G12,B=gpunkt(A,u,2);
+  const draw=()=>{const {t,k}=S,X=gpunkt(A,u,t);
+    fig.clear();eben(fig,-5,10,-2.5).achsen({dx:1,dy:1});
+    if(k>=3){gerade(fig,A,u,'ln');fig.text(gpunkt(A,u,3.6),'g','lb',10,-24)}
+    if(k>=2)for(let n=k>=3?-2:1;n<=4;n++)if(n){const Q=gpunkt(A,u,n),zw=k>=4&&n===2;fig.dot(Q,'pt g',5);fig.text(Q,zw?'B (t = 2)':'t = '+zk(n),'lb kl g0',zw?34:16,zw?30:26)}
+    pfeilT(fig,O2,X,'c dn','~r',-1,{clip:true,bei:.6});
+    pfeilT(fig,O2,A,'a','~r_A',-1);
+    if(k>=1)pfeilT(fig,A,X,'b',zk(t)+' · ~u',t>=0?1:-1,{ab:28});
+    if(k>=4){pfeil(fig,B,A,'g',{ver:-12});fig.dot(B,'pt g',7)}
+    fig.dot(A,'pt pa',7);fig.text(A,k>=2?'A (t = 0)':'A','lb kl fa',k>=2?-50:-20,-18);fig.dot(X,'pt pc',9);
+    mjHTML(r.querySelector('#l12'),`\\(\\cc{\\vec{r}} = \\ca{${spalte(A)}} + \\cb{${kla(z(t))} \\cdot ${spalte(u)}} = \\cc{${spalte(X)}}\\)`+
+      (k>=4?` &nbsp; auch: \\(\\vec{r} = ${spalte(B)} + s \\cdot ${spalte(vmul(-2,u))}\\)`:''));
+    e.value=t};
+  sl(r,'r12',v=>{halt(S,'t');S.t=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2){S.t=0;tween(S,'t',3,3200,draw)}else if(k===3&&p<3)tween(S,'t',-2,3000,draw);else draw()}}});
+
+/* 13 Punktprobe */
+folie(SC,'Punktprobe: Liegt der Punkt auf der Geraden?',eng(figtxt('v13',
+ st(1,'Ansatz: \\(\\vec{r}_P = \\vec{r}_A + t \\cdot \\vec{u}\\). Gibt es <b>ein</b> \\(t\\), das passt?')+
+ st(2,'Jede Komponente liefert eine eigene Gleichung für \\(t\\): die <b class="ca">erste</b> und die <b class="cb">zweite</b>.')+
+ live('l13')+
+ st(3,'Liefern beide <b>dasselbe</b> \\(t\\), liegt \\(P\\) auf \\(g\\). Sonst ist es ein Widerspruch: \\(P\\) liegt daneben.')+
+ formel(3,'<span>\\(P\\) liegt auf \\(g\\): Jede Komponente gibt dasselbe \\(t\\).</span>','k2 k3')+
+ st(4,'Im Raum sind es drei Gleichungen. <b class="cr">Achtung:</b> Es genügt nicht, dass zwei übereinstimmen. Alle müssen dasselbe \\(t\\) liefern.'),
+ ctl('<span>Ziehe den Punkt \\(P\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v13'),fig=new Fig(svg),S={px:P13[0],py:P13[1],k:0},{A,u}=G12;
+  const draw=()=>{const k=S.k,P=[S.px,S.py],PP=punktprobe(A,u,P),G1=gpunkt(A,u,PP.t[0]),G2=gpunkt(A,u,PP.t[1]),ob=P[1]>G1[1];
+    fig.clear();eben(fig,-5,10,-2.5).achsen({dx:1,dy:1});
+    gerade(fig,A,u,'ln');fig.text(gpunkt(A,u,3.6),'g','lb',10,-24);
+    pfeilT(fig,A,vadd(A,u),'','~u',1);fig.dot(A,'pt',7);fig.text(A,'A','lb kl',-18,-20);
+    if(k>=2&&!PP.auf){fig.line(P,G1,'ln d');fig.line(P,G2,'ln d');
+      if(fig.drin(G1)){fig.dot(G1,'pt pa',8);fig.text(G1,'t = '+zk(PP.t[0]),'lb kl fa',ob?40:-40,ob?26:-22)}
+      if(fig.drin(G2)){fig.dot(G2,'pt pb',8);fig.text(G2,'t = '+zk(PP.t[1]),'lb kl fb',ob?40:-40,ob?26:-22)}}
+    if(k>=2&&PP.auf){fig.dot(P,'pt gn',15);fig.text(P,'t = '+zk(PP.tw),'lb kl fh',-52,-22)}
+    fig.dot(P,'pt drag',10);fig.text(P,'P'+punktK(P),'lb kl fr',ob?-56:56,ob?-20:22);
+    let t=`\\(g:\\ \\vec{r} = ${spalte(A)} + t \\cdot ${spalte(u)}\\), \\(P${punktT(P)}\\)`;
+    if(k>=2)t+=`<br>\\(\\ca{${lin([[A[0],''],[u[0],'t']])} = ${z(P[0])}}\\) gibt \\(\\ca{t ${ug(PP.t[0])}}\\) &nbsp; \\(\\cb{${lin([[A[1],''],[u[1],'t']])} = ${z(P[1])}}\\) gibt \\(\\cb{t ${ug(PP.t[1])}}\\)`;
+    if(k>=3)t+='<br>'+(PP.auf?'<b class="ch">Dasselbe \\(t\\): \\(P\\) liegt auf \\(g\\).</b>':'<b class="cr">Widerspruch: \\(P\\) liegt nicht auf \\(g\\).</b>');
+    mjHTML(r.querySelector('#l13'),t)};
+  zieh(svg,fig,[{get:()=>[S.px,S.py],set:P=>{halt(S,'px','py');[S.px,S.py]=raste(P,-4,9,-2,7)}}],draw);draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 14 Gegenseitige Lage zweier Geraden (Raum) */
+folie(SC,'Gegenseitige Lage zweier Geraden',eng(figtxt('v14',
+ wahl('w14',['identisch','parallel','schneidend','windschief'])+
+ live('l14')+
+ st(1,'<b>Erste Frage:</b> Sind \\(\\ca{\\vec{u}}\\) und \\(\\cb{\\vec{v}}\\) kollinear?')+
+ st(2,'<b>Ja:</b> Punktprobe mit dem Stützpunkt von \\(h\\). Liegt er auf \\(g\\): <b>identisch</b>, sonst <b>echt parallel</b>.')+
+ st(3,'<b>Nein:</b> Gleichsetzen, mit <b>verschiedenen</b> Parametern \\(t\\) und \\(s\\). Zwei Gleichungen bestimmen sie, die dritte prüft: <b>schneidend</b> oder <b>windschief</b>.')+
+ formel(3,'\\(\\vec{r}_A + t \\cdot \\vec{u} = \\vec{r}_B + s \\cdot \\vec{v}\\)','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Windschief gibt es nur im Raum. Von oben scheinen sie sich zu schneiden. Kippe zurück: Die Lücke ist rot.'),
+ ctl(blick('r14')))),4,r=>{
+  const svg=r.querySelector('#v14'),rm=new Raum(svg,[3,3,2],50),S={v:2,az:25,el:20,k:0},{A,u}=L14,bd=P=>[P[0],P[1],0];
+  // Stück der Geraden im Kasten [0,6] × [0,6] × [0,4.5]
+  const stueck=(A,u)=>{let lo=-1e9,hi=1e9;[[0,6],[0,6],[0,4.5]].forEach(([a,b],i)=>{if(u[i]!==0){const p=(a-A[i])/u[i],q=(b-A[i])/u[i];lo=Math.max(lo,Math.min(p,q));hi=Math.min(hi,Math.max(p,q))}});return [gpunkt(A,u,lo),gpunkt(A,u,hi)]};
+  const draw=()=>{const k=S.k,{B,v}=L14.H[S.v],La=lage(A,u,B,v);rm.clear();setze(rm);rm.achsen3([6.8,6.8,4.6]);
+    rm.poly([O3,[6,0,0],[6,6,0],[0,6,0]],'ghost');
+    [[A,u,'a'],[B,v,'b']].forEach(([Q,w,f],i)=>{const [P0,P1]=stueck(Q,w);
+      rm.line(bd(P0),bd(P1),'ghost');[P0,P1].forEach(P=>{if(P[2]>0)rm.line(P,bd(P),'ghost')});
+      rm.line(P0,P1,'ln '+f+(i&&S.v===0?' d':' dn'));
+      rm.text(i&&La.art==='identisch'?P0:P1,i?'h':'g','lb f'+f,i&&La.art==='identisch'?-18:16,-18)});
+    if(La.art==='windschief'){rm.line(La.P,La.Q,'ln r');rm.dot(La.P,'pt pa',6);rm.dot(La.Q,'pt pb',6)}
+    pfeilT(rm,A,vadd(A,u),'a','~u',-1);rm.dot(A,'pt pa',7);rm.text(A,'A','lb kl fa',-16,-16);
+    pfeilT(rm,B,vadd(B,vmul(S.v===0?.5:1,v)),'b','~v',1,S.v===0?{ver:-9}:{});rm.dot(B,'pt pb',7);rm.text(B,'B','lb kl fb',16,S.v===0?-18:18);
+    if(La.art==='schneidend'){rm.dot(La.S,'pt gn',9);rm.text(La.S,'S'+punktK(La.S),'lb kl fh',70,26)}
+    const ko=kollinear(u,v),f=ko?v[u.findIndex(q=>q!==0)]/u.find(q=>q!==0):0;
+    let t=`\\(\\ca{g}:\\ \\vec{r} = ${spalte(A)} + t \\cdot \\ca{${spalte(u)}}\\) &nbsp; \\(\\cb{h}:\\ \\vec{r} = ${spalte(B)} + s \\cdot \\cb{${spalte(v)}}\\)`;
+    if(k>=1)t+='<br>Kollinear? '+(ko?`<b>Ja</b>, denn \\(\\cb{\\vec{v}} = ${f===1?'':z(f)+' \\cdot '}\\ca{\\vec{u}}\\).`:'<b>Nein</b>.');
+    if(k>=2&&ko)t+=` Punktprobe mit \\(B\\): `+(La.art==='identisch'?`\\(t = ${z(punktprobe(A,u,B).tw)}\\) passt überall, <b>identisch</b>.`:'Widerspruch, <b>echt parallel</b>.');
+    if(k>=3&&!ko)t+=` \\(t = ${z(La.t)}\\), \\(s = ${z(La.s)}\\). Dritte Gleichung: `+(La.art==='schneidend'?`\\(${z(La.links)} = ${z(La.rechts)}\\) stimmt, <b>schneidend</b> in \\(S${punktT(La.S)}\\).`:`\\(${z(La.links)} \\neq ${z(La.rechts)}\\), <b>windschief</b>.`);
+    mjHTML(r.querySelector('#l14'),t)};
+  const setze=blickAn(r,'r14',S,draw);wahlAn(r,'w14',v=>{S.v=v;draw()});setWahl(r,'w14',S.v);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===4&&p<4){S.v=3;setWahl(r,'w14',3);tween(S,'el',90,2600,draw)}else draw()}}});
+
+/* 15 Schnittpunkt und Schnittwinkel */
+folie(SC,'Schnittpunkt und Schnittwinkel',eng(figtxt('v15',
+ st(1,'Zwei Geraden, zwei <b>verschiedene</b> Parameter: \\(\\ca{t}\\) für \\(g\\), \\(\\cb{s}\\) für \\(h\\). Schiebe beide Punkte, bis sie sich treffen.')+
+ live('l15')+
+ st(2,'<b>Gleichsetzen</b> gibt je Komponente eine Gleichung. <b class="cr">Nie</b> zweimal denselben Buchstaben: Die Geraden erreichen \\(S\\) bei verschiedenen Parameterwerten.')+
+ formel(2,'\\(\\vec{r}_A + t \\cdot \\vec{u} = \\vec{r}_B + s \\cdot \\vec{v}\\)','k2 k3')+
+ st(3,'\\(t\\) in \\(g\\) einsetzen gibt den <b>Schnittpunkt</b> \\(S\\). Kontrolle: \\(s\\) in \\(h\\) gibt denselben Punkt.')+
+ st(4,'Der <b>Schnittwinkel</b> ist der spitze Winkel der Richtungsvektoren: \\(\\cos\\varphi = \\dfrac{|\\vec{u} \\cdot \\vec{v}|}{|\\vec{u}| \\cdot |\\vec{v}|}\\).'),
+ ctl(regler('r15t','\\(t\\)',-2,4,0,.25,'a')+regler('r15s','\\(s\\)',-.5,6,1,.25,'b')))),4,r=>{
+  const svg=r.querySelector('#v15'),fig=new Fig(svg),S={t:0,s:1,k:0},et=r.querySelector('#r15t'),es=r.querySelector('#r15s'),{A,u,B,v}=S15,La=lage(A,u,B,v),w=schnittwinkel(u,v);
+  const draw=()=>{const {t,s,k}=S,G=gpunkt(A,u,t),H=gpunkt(B,v,s),tr=betrag(vsub(G,H))<1e-9;
+    fig.clear();eben(fig,-7,8,-2.5).achsen({dx:1,dy:1});
+    gerade(fig,A,u,'ln a dn');gerade(fig,B,v,'ln b dn');fig.text(gpunkt(A,u,4.2),'g','lb fa',10,-24);fig.text(gpunkt(B,v,6.3),'h','lb fb',24,4);
+    if(k>=4){const v2=dot(u,v)<0?vmul(-1,v):v,se=kz(u,v2)>=0,m=bogen(fig,La.S,richtung(se?u:v2),richtung(se?v2:u),46,'arc cc');fig.text(La.S,'φ ≈ '+zk(w)+'°','lb kl fc',m[0]*104,m[1]*70)}
+    pfeilT(fig,A,vadd(A,u),'a','~u',1);fig.dot(A,'pt pa',6);fig.text(A,'A','lb kl fa',-18,-18);
+    pfeilT(fig,B,vadd(B,v),'b','~v',1);fig.dot(B,'pt pb',6);fig.text(B,'B','lb kl fb',-20,-14);
+    if(k>=3){fig.dot(La.S,'pt gn',13);fig.text(La.S,'S'+punktK(La.S),'lb kl fh',-66,4)}
+    fig.dot(G,'pt pa',9);fig.dot(H,'pt pb',9);
+    if(!tr||k<3){fig.text(G,'t = '+zk(t),'lb kl fa',14,30);fig.text(H,'s = '+zk(s),'lb kl fb',52,-8)}
+    let x=`Auf \\(\\ca{g}\\) bei \\(\\ca{t = ${z(t)}}\\): \\(${punktT(G)}\\) &nbsp; auf \\(\\cb{h}\\) bei \\(\\cb{s = ${z(s)}}\\): \\(${punktT(H)}\\)`+(tr?' &nbsp; <b class="ch">Treffpunkt</b>':'');
+    if(k>=2)x+=`<br>\\(\\ca{${lin([[A[0],''],[u[0],'t']])}} = \\cb{${lin([[B[0],''],[v[0],'s']])}}\\) und \\(\\ca{${lin([[A[1],''],[u[1],'t']])}} = \\cb{${lin([[B[1],''],[v[1],'s']])}}\\)`+(k>=3?`: \\(t = ${z(La.t)}\\), \\(s = ${z(La.s)}\\), \\(S${punktT(La.S)}\\)`:'');
+    if(k>=4)x+=`<br>\\(\\cos\\varphi = \\dfrac{|${z(dot(u,v))}|}{${wz(dot(u,u))} \\cdot ${wz(dot(v,v))}}\\), \\(\\cc{\\varphi ${ug(w)}^\\circ}\\)`;
+    mjHTML(r.querySelector('#l15'),x);et.value=t;es.value=s};
+  sl(r,'r15t',q=>{halt(S,'t');S.t=q;draw()});sl(r,'r15s',q=>{halt(S,'s');S.s=q;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===3&&p<3){tween(S,'t',La.t,2000,draw);tween(S,'s',La.s,2000,draw)}else draw()}}});
+
+/* 16 Abstand Punkt–Gerade */
+folie(SC,'Abstand Punkt–Gerade: das Lot',eng(figtxt('v16',
+ st(1,'Der Punkt \\(F\\) mit \\(\\vec{r}_F = \\vec{r}_A + \\cb{t} \\cdot \\vec{u}\\) läuft auf \\(g\\). Die Länge von \\(\\cc{\\vec{PF}}\\) ändert sich: Wo ist sie am kleinsten?')+
+ live('l16')+
+ st(2,'Am kürzesten ist die Verbindung, wenn sie <b>senkrecht</b> auf \\(g\\) steht. \\(F\\) heisst dann <b>Lotfusspunkt</b>.')+
+ formel(2,'\\(\\vec{PF} \\cdot \\vec{u} = 0\\)','k2 k3')+
+ st(3,'Die Lotbedingung ist <b>eine</b> Gleichung für \\(t\\). Einsetzen gibt \\(F\\), der Abstand ist \\(d = |\\vec{PF}|\\).')+
+ st(4,'Warum ist das der kürzeste Weg? Jeder andere Geradenpunkt bildet mit \\(P\\) und dem Lotfusspunkt ein rechtwinkliges Dreieck, und die Hypotenuse ist länger als die Kathete.'),
+ ctl(regler('r16','\\(t\\)',-.5,2.5,0,.05,'b')+'<span>Ziehe \\(P\\).</span>'))),4,r=>{
+  const svg=r.querySelector('#v16'),fig=new Fig(svg),S={P:[...L16.P],t:0,k:0},e=r.querySelector('#r16'),{A,u}=L16;
+  const draw=()=>{const {P,t,k}=S,LF=lotfuss(A,u,P),F=gpunkt(A,u,t),PF=vsub(F,P),sk=dot(PF,u),da=Math.abs(t-LF.t)<1e-9;
+    fig.clear();eben(fig,-7.5,7.5,-3).achsen({dx:1,dy:1});
+    if(k>=4&&!da)fig.poly([P,LF.F,F],'t0');
+    gerade(fig,A,u,'ln a dn');fig.text(gpunkt(A,u,2.35),'g','lb fa',22,6);
+    pfeilT(fig,A,vadd(A,u),'a','~u',-1);fig.dot(A,'pt pa',6);fig.text(A,'A','lb kl fa',14,22);
+    if(k>=2&&fig.drin(LF.F)){fig.line(P,LF.F,'ln d');if(LF.d>.3)rechterW(fig,LF.F,LF.PF.map(q=>-q),u);fig.dot(LF.F,'pt gn',7)}
+    fig.dot(P,'pt drag',10);fig.text(P,'P'+punktK(P),'lb kl fr',0,-26);
+    pfeilT(fig,P,F,'c','~PF',t<LF.t?1:-1);fig.dot(F,'pt pb',9);fig.text(F,'F','lb kl fb',18,22);
+    let x=`\\(F${punktT(F)}\\), \\(\\cc{\\vec{PF}} = ${spalte(PF)}\\), \\(|\\vec{PF}| ${ug(betrag(PF))}\\)`;
+    if(k>=2)x+=`<br>\\(\\vec{PF} \\cdot \\vec{u} = ${skalarTeX(PF,u)}\\)`+(Math.abs(sk)<1e-9?' &nbsp; <b class="ch">senkrecht</b>':'');
+    if(k>=3)x+=`<br>Lotbedingung \\(${lin([[LF.uu,'t'],[LF.c,'']])} = 0\\): \\(t ${ug(LF.t)}\\), \\(F${punktT(LF.F)}\\), \\(d = ${wurzel(dot(LF.PF,LF.PF))}\\)`;
+    mjHTML(r.querySelector('#l16'),x);e.value=t};
+  sl(r,'r16',v=>{halt(S,'t');S.t=v;draw()});
+  zieh(svg,fig,[{get:()=>S.P,set:P=>{S.P=raste(P,-7,7,-2,6)}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){S.t=-.5;tween(S,'t',2.5,3400,draw)}else if(k===3&&p<3)tween(S,'t',kl(lotfuss(A,u,S.P).t,-.5,2.5),2000,draw);else draw()}}});
+
+/* 17 Bewegung */
+{const {r1,v1,r2,v2}=B17,K=lage(r1,v1,r2,v2),N=naechste(r1,v1,r2,v2);
+folie(SC,'Bewegung: der Ort zur Zeit t',eng(figtxt('v17',
+ st(1,'Bei einer gleichförmigen Bewegung ist der Parameter die <b>Zeit</b>: Startort plus \\(t\\) mal Geschwindigkeitsvektor. Der Betrag \\(|\\vec{v}|\\) ist das Tempo.')+
+ formel(1,'\\(\\vec{r}(t) = \\vec{r}_0 + t \\cdot \\vec{v}\\)','k2 k3')+
+ live('l17')+
+ st(2,`Die <b>Bahnen</b> der beiden Drohnen kreuzen sich im Punkt \\(K${punktT(K.S)}\\).`)+
+ st(3,`<b class="cr">Achtung:</b> Das ist kein Zusammenstoss. Drohne 1 ist bei \\(t = ${z(K.t)}\\) in \\(K\\), Drohne 2 schon bei \\(t = ${z(K.s)}\\). Ein Treffen braucht denselben Ort zur <b>selben</b> Zeit.`)+
+ st(4,`Der <b>Abstand</b> zur Zeit \\(t\\) ist \\(|\\vec{r}_2(t) - \\vec{r}_1(t)|\\). Am kleinsten ist er bei \\(t = ${z(N.t)}\\): rund \\(${z(N.d)}\\).`),
+ ctl(regler('r17','Zeit \\(t\\)',0,4,0,.05)))),4,r=>{
+  const svg=r.querySelector('#v17'),fig=new Fig(svg),S={t:0,k:0},e=r.querySelector('#r17');
+  const draw=()=>{const {t,k}=S,p1=gpunkt(r1,v1,t),p2=gpunkt(r2,v2,t),d=abstandT(r1,v1,r2,v2,t);
+    fig.clear();eben(fig,-2,13,-1).achsen({dx:1,dy:1});
+    gerade(fig,r1,v1,'ln d');gerade(fig,r2,v2,'ln d');
+    fig.line(r1,p1,'ln a dn');fig.line(r2,p2,'ln b dn');fig.dot(r1,'pt pa',5);fig.dot(r2,'pt pb',5);
+    fig.text(r1,'Start 1','lb kl fa',10,26);fig.text(r2,'Start 2','lb kl fb',56,-14);
+    if(k>=2){fig.dot(K.S,'pt',7);fig.text(K.S,'K','lb',24,10)}
+    if(k>=4&&d>.05){fig.line(p1,p2,'ln r d');fig.text(vmul(.5,vadd(p1,p2)),'Abstand '+zk(d),'lb kl fr',kz(v1,vsub(p2,p1))>=0?-74:74,-14)}
+    pfeilT(fig,p1,vadd(p1,v1),'a','~v_1',-1,{clip:true});pfeilT(fig,p2,vadd(p2,v2),'b','~v_2',-1,{clip:true});
+    fig.dot(p1,'pt pa',10);fig.dot(p2,'pt pb',10);
+    mjHTML(r.querySelector('#l17'),`\\(\\ca{\\vec{r}_1(t) = ${spalte(r1)} + t \\cdot ${spalte(v1)}}\\) &nbsp; \\(\\cb{\\vec{r}_2(t) = ${spalte(r2)} + t \\cdot ${spalte(v2)}}\\)<br>`+
+      `\\(t = ${z(t)}\\): Drohne 1 in \\(\\ca{${punktT(p1)}}\\), Drohne 2 in \\(\\cb{${punktT(p2)}}\\)`+(k>=4?`, Abstand \\(${z(d)}\\)`:''));
+    e.value=t};
+  sl(r,'r17',v=>{halt(S,'t');S.t=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2){S.t=0;tween(S,'t',4,3400,draw)}else if(k===3&&p<3)tween(S,'t',K.s,2000,draw);else if(k===4&&p<4)tween(S,'t',N.t,2000,draw);else draw()}}})}
+
+// Ebenenstück von E18 zeichnen: weit (s, t von −0.25 bis 1.25, blass), Kernstück (0 bis 1) und Netz in Viertelschritten
+function ebene18(rm){const {A,u,v}=E18,E=(s,t)=>epunkt(A,u,v,s,t);
+  rm.poly([E(-.25,-.25),E(1.25,-.25),E(1.25,1.25),E(-.25,1.25)],'eb w');rm.poly([E(0,0),E(1,0),E(1,1),E(0,1)],'eb');
+  for(let q=0;q<=1;q+=.25){rm.line(E(q,0),E(q,1),'netz');rm.line(E(0,q),E(1,q),'netz')}}
+
+/* 18 Parametergleichung der Ebene */
+folie(SD,'Parametergleichung der Ebene',eng(figtxt('v18',
+ st(1,'Mit <b>einem</b> Richtungsvektor \\(\\ca{\\vec{u}}\\) entsteht eine Gerade durch \\(A\\): ein Parameter, eine Linie.')+
+ st(2,'Ein <b>zweiter</b> Richtungsvektor \\(\\cb{\\vec{v}}\\) mit eigenem Parameter führt aus der Geraden hinaus. Die Punkte füllen eine <b>Ebene</b>.')+
+ formel(2,'\\(E:\\ \\vec{r} = \\vec{r}_A + s \\cdot \\vec{u} + t \\cdot \\vec{v}\\)','k2 k3')+
+ live('l18')+
+ st(3,'Jedes Paar \\((s;\\,t)\\) gibt genau einen Punkt von \\(E\\). Ebene durch drei Punkte \\(A\\), \\(B\\), \\(C\\): \\(\\vec{u} = \\vec{AB}\\), \\(\\vec{v} = \\vec{AC}\\).')+
+ st(4,'<b class="cr">Achtung:</b> \\(\\vec{u}\\) und \\(\\vec{v}\\) dürfen nicht kollinear sein. <b>Punktprobe:</b> Zwei Gleichungen bestimmen \\(s\\) und \\(t\\), die dritte prüft.'),
+ ctl(regler('r18s','\\(s\\)',-.25,1.25,.5,.05,'a')+regler('r18t','\\(t\\)',-.25,1.25,0,.05,'b')+blick('r18')))),4,r=>{
+  const svg=r.querySelector('#v18'),rm=new Raum(svg,[3,3,2],50),S={s:.5,t:0,az:25,el:20,k:0},es=r.querySelector('#r18s'),et=r.querySelector('#r18t'),{A,u,v}=E18;
+  const draw=()=>{const k=S.k,s=S.s,t=k>=2?S.t:0,M=epunkt(A,u,v,s,0),X=epunkt(A,u,v,s,t);rm.clear();setze(rm);rm.achsen3([6.8,6.8,4.6]);
+    if(k>=2)ebene18(rm);else rm.line(epunkt(A,u,v,-.25,0),epunkt(A,u,v,1.25,0),'ln a dn');
+    rm.lot3(X);
+    pfeilT(rm,O3,A,'dn','~r_A',1);rm.dot(A,'pt',6);rm.text(A,'A','lb kl',-16,-14);
+    pfeilT(rm,A,M,'a','s · ~u',-1,{ab:26});if(k>=2)pfeilT(rm,M,X,'b','t · ~v',-1,{ab:30});
+    rm.dot(X,'pt pc',9);
+    mjHTML(r.querySelector('#l18'),`\\(\\vec{r} = ${spalte(A)} + \\ca{${kla(z(s))} \\cdot ${spalte(u)}}`+(k>=2?` + \\cb{${kla(z(t))} \\cdot ${spalte(v)}}`:'')+` = \\cc{${spalte(X)}}\\)`);
+    es.value=s;et.value=t;et.disabled=k<2};
+  const setze=blickAn(r,'r18',S,draw);
+  sl(r,'r18s',q=>{halt(S,'s');S.s=q;draw()});sl(r,'r18t',q=>{halt(S,'t');S.t=q;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){S.s=0;tween(S,'s',1,2600,draw)}else if(k===2&&p<2){S.t=0;tween(S,'t',1,2600,draw)}else draw()}}});
+
+/* 19 Durchstosspunkt */
+folie(SD,'Durchstosspunkt: Gerade trifft Ebene',eng(figtxt('v19',
+ wahl('w19',['schneidet','parallel','liegt in E'])+
+ live('l19')+
+ st(1,'<b>Gleichsetzen:</b> Geradenpunkt = Ebenenpunkt. Drei Komponenten, drei Unbekannte \\(\\cb{r}\\), \\(s\\), \\(t\\).')+
+ formel(1,'\\(\\vec{r}_B + r \\cdot \\vec{w} = \\vec{r}_A + s \\cdot \\vec{u} + t \\cdot \\vec{v}\\)','k2 k3')+
+ st(2,'<b>Genau eine Lösung:</b> \\(r\\) in die Geradengleichung einsetzen gibt den <b>Durchstosspunkt</b> \\(D\\).')+
+ st(3,'<b>Kontrolle:</b> \\(s\\) und \\(t\\) in die Ebenengleichung einsetzen gibt denselben Punkt.')+
+ st(4,'<b>Keine Lösung:</b> Die Gerade ist echt parallel zu \\(E\\). <b>Unendlich viele:</b> Sie liegt in \\(E\\). <b class="cr">Achtung:</b> drei verschiedene Parameternamen!'),
+ ctl(regler('r19','\\(r\\)',0,2.5,0,.05,'b')+blick('r19')))),4,r=>{
+  const svg=r.querySelector('#v19'),rm=new Raum(svg,[3,3,2.4],42,430,335),S={v:0,r:0,az:25,el:20,k:0},e=r.querySelector('#r19'),{A,u,v}=E18,kopf=figkopf(r);
+  const draw=()=>{const k=S.k,{B,w}=G19[S.v],DS=durchstoss(A,u,v,B,w),X=gpunkt(B,w,S.r),V=durchstoss(A,u,v,X,[0,0,1]);rm.clear();setze(rm);rm.achsen3([6.8,6.8,5.2]);
+    ebene18(rm);
+    rm.line(gpunkt(B,w,-.2),gpunkt(B,w,2.7),'ln b dn');rm.text(gpunkt(B,w,-.2),'g','lb fb',-16,-14);
+    pfeilT(rm,B,vadd(B,w),'b','~w',1);rm.dot(B,'pt pb',6);rm.text(B,'B','lb kl fb',18,-14);
+    rm.lot3(X);if(Math.abs(V.r)>.02)rm.line(X,V.D,'ln r d');
+    if(k>=2&&DS.art==='schneidet'){rm.dot(DS.D,'pt gn',11);rm.text(DS.D,'D'+punktK(DS.D),'lb kl fh',-78,8)}
+    rm.dot(X,'pt pb',9);
+    mjHTML(kopf,`\\(E:\\ \\vec{r} = ${spalte(A)} + s \\cdot ${spalte(u)} + t \\cdot ${spalte(v)}\\) &nbsp; \\(\\cb{g:\\ \\vec{r} = ${spalte(B)} + r \\cdot ${spalte(w)}}\\)`);
+    let x=`Punkt bei \\(\\cb{r = ${z(S.r)}}\\): \\(${punktT(X)}\\), `+(Math.abs(V.r)<.005?'in \\(E\\)':`\\(\\cr{${z(Math.abs(V.r))}}\\) ${V.r<0?'über':'unter'} \\(E\\)`);
+    if(k>=1)x+='<br>'+[0,1,2].map(i=>`\\(${lin([[B[i],''],[w[i],'r']])} = ${lin([[A[i],''],[u[i],'s'],[v[i],'t']])}\\)`).join(', ');
+    if(k>=2)x+='<br>'+(DS.art==='schneidet'?`\\(r = ${z(DS.r)}\\), \\(s = ${z(DS.s)}\\), \\(t = ${z(DS.t)}\\): <b>Durchstosspunkt</b> \\(D${punktT(DS.D)}\\)`:
+      DS.art==='parallel'?'Widerspruch, keine Lösung: <b>echt parallel</b>':'Unendlich viele Lösungen: <b>\\(g\\) liegt in \\(E\\)</b>');
+    mjHTML(r.querySelector('#l19'),x);e.value=S.r};
+  const setze=blickAn(r,'r19',S,draw);
+  sl(r,'r19',q=>{halt(S,'r');S.r=q;draw()});wahlAn(r,'w19',q=>{halt(S,'r');S.v=q;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;const DS=durchstoss(A,u,v,G19[S.v].B,G19[S.v].w);
+    if(k===2&&p<2&&DS.art==='schneidet')tween(S,'r',DS.r,2400,draw);else if(k===4&&p<4){S.v=1;setWahl(r,'w19',1);draw()}else draw()}}});
+
+/* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
+const sp=(...a)=>`\\begin{pmatrix} ${a.map(x=>typeof x==='string'?x:z(x)).join(' \\\\ ')} \\end{pmatrix}`;                                                          // Spaltenvektor in Aufträgen und Lösungen
+const AUF=[`Verschiebe so, dass \\(P(1 \\mid 1)\\) auf \\(P'(5 \\mid 4)\\) fällt. Wo landen \\(Q(3 \\mid 1)\\) und \\(R(2 \\mid 3)\\)? Wie lang ist jeder Pfeil?`,
+  `Welche Vektoren mit ganzzahligen Komponenten haben den Betrag \\(5\\)? Finde alle.`,
+  `Stelle \\(\\vec{a} = ${sp(3,0)}\\) und \\(\\vec{b} = ${sp(0,4)}\\) ein. Wie lang ist \\(\\vec{a} + \\vec{b}\\)? Wann gilt \\(|\\vec{a} + \\vec{b}| = |\\vec{a}| + |\\vec{b}|\\)?`,
+  `Gegeben sind \\(A(-1 \\mid 4)\\) und \\(B(3 \\mid 1)\\). Berechne \\(\\vec{AB}\\), \\(\\vec{BA}\\) und den Abstand der beiden Punkte.`,
+  `Sind \\(${sp(6,-4)}\\) und \\(${sp(-9,6)}\\) kollinear? Normiere \\(\\vec{a} = ${sp(4,-3)}\\).`,
+  `Zerlege \\(\\vec{c} = ${sp(5,1)}\\) in die Richtungen \\(\\vec{a} = ${sp(2,1)}\\) und \\(\\vec{b} = ${sp(1,2)}\\): erst mit den Reglern, dann rechnerisch.`,
+  `Welche Polarform hat \\(\\vec{a} = ${sp(-2,2)}\\)? Welche Komponenten hat der Vektor mit \\(r = 4\\) und \\(\\varphi = 150^\\circ\\)?`,
+  `Berechne den Betrag von \\(\\vec{a} = ${sp(6,-2,3)}\\) und normiere den Vektor. Wie lang ist die Raumdiagonale eines Würfels mit der Kante \\(1\\)?`,
+  `Ziehe \\(\\vec{b}\\) so, dass \\(\\vec{a} \\cdot \\vec{b} = 0\\) wird. Finde zwei solche \\(\\vec{b}\\). Was haben sie gemeinsam?`,
+  `Hat das Dreieck \\(A(0 \\mid 0)\\), \\(B(6 \\mid 2)\\), \\(C(5 \\mid 5)\\) einen rechten Winkel? Wie gross ist der Winkel bei \\(A\\)?`,
+  `Die Kraft \\(\\vec{F} = ${sp(30,40)}\\) (in N) zieht einen Wagen entlang \\(\\vec{s} = ${sp(5,0)}\\) (in m). Wie gross ist die Arbeit? Welcher Anteil der Kraft wirkt in Wegrichtung?`,
+  `Stelle die Gerade durch \\(P(0 \\mid 4)\\) und \\(Q(4 \\mid 2)\\) auf (Stützpunkt \\(P\\), Richtung \\(\\vec{PQ}\\)). Welche Punkte gehören zu \\(t = 0.5\\) und zu \\(t = -1\\)?`,
+  `Liegen \\(P(5 \\mid 0 \\mid 7)\\) und \\(Q(5 \\mid 0 \\mid 6)\\) auf \\(g:\\ \\vec{r} = ${sp(1,2,3)} + t \\cdot ${sp(2,-1,2)}\\)?`,
+  `Welche Lage haben \\(g:\\ \\vec{r} = ${sp(1,0,2)} + t \\cdot ${sp(1,1,0)}\\) und \\(h:\\ \\vec{r} = ${sp(0,3,-2)} + s \\cdot ${sp(1,0,1)}\\)?`,
+  `Wo und unter welchem Winkel schneiden sich \\(g:\\ \\vec{r} = ${sp(0,1)} + t \\cdot ${sp(1,1)}\\) und \\(h:\\ \\vec{r} = ${sp(6,-2)} + s \\cdot ${sp(0,3)}\\)?`,
+  `Wie weit ist \\(P(5 \\mid 5)\\) von der Geraden \\(g:\\ \\vec{r} = t \\cdot ${sp(2,1)}\\) entfernt?`,
+  `Wie schnell sind die beiden Drohnen? Wo sind sie bei \\(t = 4\\), und wie weit sind sie dann auseinander?`,
+  `Liegen \\(P(3 \\mid 5 \\mid 3)\\) und \\(Q(5 \\mid 3 \\mid 3)\\) in der Ebene \\(E\\)?`,
+  `Wo durchstösst \\(g:\\ \\vec{r} = ${sp(0,5,7)} + r \\cdot ${sp(1,0,-2)}\\) die Ebene \\(E\\)?`];
+const LOE=[`\\(4\\) nach rechts, \\(3\\) nach oben: \\(Q'(7 \\mid 4)\\) und \\(R'(6 \\mid 6)\\). Jeder Pfeil hat die Länge \\(\\sqrt{4^2 + 3^2} = 5\\).`,
+  `Zwölf: \\(${sp('\\pm 3','\\pm 4')}\\) und \\(${sp('\\pm 4','\\pm 3')}\\) (je vier), dazu \\(${sp('\\pm 5',0)}\\) und \\(${sp(0,'\\pm 5')}\\). Die Spitzen liegen auf dem Kreis mit Radius \\(5\\) um den Ursprung.`,
+  `\\(|\\vec{a} + \\vec{b}| = \\sqrt{3^2 + 4^2} = 5\\), nicht \\(3 + 4 = 7\\). Gleich sind die beiden Seiten nur, wenn \\(\\vec{a}\\) und \\(\\vec{b}\\) in dieselbe Richtung zeigen.`,
+  `\\(\\vec{AB} = ${sp(3,1)} - ${sp(-1,4)} = ${sp(4,-3)}\\) und \\(\\vec{BA} = ${sp(-4,3)}\\). Abstand: \\(|\\vec{AB}| = \\sqrt{4^2 + (-3)^2} = 5\\).`,
+  `Ja: \\(-1.5 \\cdot ${sp(6,-4)} = ${sp(-9,6)}\\). Normieren: \\(|\\vec{a}| = 5\\), also \\(\\vec{e}_a = \\dfrac{1}{5} \\cdot ${sp(4,-3)} = ${sp(0.8,-0.6)}\\).`,
+  `\\(2s + t = 5\\) und \\(s + 2t = 1\\). Zweimal die erste minus die zweite: \\(3s = 9\\), also \\(s = 3\\) und \\(t = -1\\). \\(\\vec{c} = 3\\,\\vec{a} - \\vec{b}\\).`,
+  `\\(r = \\sqrt{8} \\approx 2.83\\). \\(\\arctan(-1) = -45^\\circ\\), wegen \\(a_1 \\lt 0\\) ist \\(\\varphi = 135^\\circ\\). Umgekehrt: \\(a_1 = 4\\cos 150^\\circ \\approx -3.46\\) und \\(a_2 = 4\\sin 150^\\circ = 2\\).`,
+  `\\(|\\vec{a}| = \\sqrt{36 + 4 + 9} = 7\\) und \\(\\vec{e}_a = \\dfrac{1}{7} \\cdot ${sp(6,-2,3)}\\). Würfel: \\(\\sqrt{1 + 1 + 1} = \\sqrt{3} \\approx 1.73\\).`,
+  `Zum Beispiel \\(${sp(-3,4)}\\) und \\(${sp(3,-4)}\\): \\(4 \\cdot (-3) + 3 \\cdot 4 = 0\\). Alle stehen senkrecht auf \\(\\vec{a}\\). Rezept: Komponenten tauschen, ein Vorzeichen wechseln.`,
+  `\\(\\vec{BA} \\cdot \\vec{BC} = (-6) \\cdot (-1) + (-2) \\cdot 3 = 0\\): rechter Winkel bei \\(B\\). Bei \\(A\\): \\(\\cos\\alpha = \\dfrac{40}{\\sqrt{40} \\cdot \\sqrt{50}}\\), also \\(\\alpha \\approx 26.57^\\circ\\).`,
+  `\\(W = \\vec{F} \\cdot \\vec{s} = 30 \\cdot 5 + 40 \\cdot 0 = 150\\) J. Die Kraft hat den Betrag \\(50\\) N, in Wegrichtung wirken davon nur \\(30\\) N.`,
+  `\\(g:\\ \\vec{r} = ${sp(0,4)} + t \\cdot ${sp(4,-2)}\\). Zu \\(t = 0.5\\) gehört \\((2 \\mid 3)\\), der Mittelpunkt von \\(PQ\\). Zu \\(t = -1\\) gehört \\((-4 \\mid 6)\\).`,
+  `\\(P\\): \\(1 + 2t = 5\\), \\(2 - t = 0\\) und \\(3 + 2t = 7\\) geben alle \\(t = 2\\): \\(P\\) liegt auf \\(g\\). \\(Q\\): Die dritte Gleichung \\(3 + 2t = 6\\) gibt \\(t = 1.5\\). Widerspruch, \\(Q\\) liegt nicht auf \\(g\\).`,
+  `Die Richtungen sind nicht kollinear. \\(1 + t = s\\) und \\(t = 3\\) geben \\(t = 3\\), \\(s = 4\\). Dritte Gleichung: \\(2 = -2 + 4\\) stimmt. Schneidend in \\(S(4 \\mid 3 \\mid 2)\\).`,
+  `\\(t = 6\\) und \\(1 + t = -2 + 3s\\), also \\(s = 3\\): \\(S(6 \\mid 7)\\). \\(\\cos\\varphi = \\dfrac{|3|}{\\sqrt{2} \\cdot 3}\\), also \\(\\varphi = 45^\\circ\\).`,
+  `\\(F(2t \\mid t)\\), \\(\\vec{PF} = ${sp('2t - 5','t - 5')}\\). Lotbedingung: \\(2\\,(2t - 5) + (t - 5) = 5t - 15 = 0\\), also \\(t = 3\\), \\(F(6 \\mid 3)\\) und \\(d = \\sqrt{1^2 + (-2)^2} = \\sqrt{5} \\approx 2.24\\).`,
+  `Beide haben das Tempo \\(\\sqrt{5} \\approx 2.24\\). Bei \\(t = 4\\) sind sie in \\((8 \\mid 5)\\) und \\((4 \\mid 8)\\), der Abstand ist \\(\\sqrt{4^2 + 3^2} = 5\\).`,
+  `\\(P\\): \\(1 + 4s = 3\\) und \\(1 + 4t = 5\\) geben \\(s = 0.5\\), \\(t = 1\\). Dritte Gleichung: \\(1 + 2 \\cdot 1 = 3\\) stimmt, \\(P\\) liegt in \\(E\\). \\(Q\\): \\(s = 1\\), \\(t = 0.5\\), aber \\(1 + 2 \\cdot 0.5 = 2 \\neq 3\\).`,
+  `\\(r = 1 + 4s\\), \\(5 = 1 + 4t\\), \\(7 - 2r = 1 + 2t\\). Aus der zweiten \\(t = 1\\), dann \\(7 - 2r = 3\\), also \\(r = 2\\) und \\(s = 0.25\\). Durchstosspunkt \\(D(2 \\mid 5 \\mid 3)\\).`];
+// Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema. TS: Kürzel → [Pfad ab Repo-Wurzel ohne .html, Linktext]
+const TS={a:['schwerpunkt/s4-3a-vektorbegriff-komponenten','4.3a Vektorbegriff und Komponenten'],b:['schwerpunkt/s4-3b-skalarprodukt','4.3b Skalarprodukt'],c:['schwerpunkt/s4-3c-geraden','4.3c Geraden'],d:['schwerpunkt/s4-3d-ebenen','4.3d Ebenen']};
+const STOFF=[['a','definition'],['a','darstellungen'],['a','darstellungen'],['a','darstellungen'],['a','definition'],['a','theorie'],['a','typen'],['a','darstellungen'],['b','definition'],['b','theorie'],['b','typen'],['c','definition'],['c','definition'],['c','darstellungen'],['c','typen'],['c','theorie'],['c','theorie'],['d','definition'],['d','darstellungen']];
+const stoffHref=i=>'../'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
+SL.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
+  <h1>${s.title}</h1><div class="body">${s.html}</div>
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
+  deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
+  {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
+   let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
+   x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
+});
+let cur=0;
+/* Folienindex: je Thema ein Eintrag */
+const idx=document.getElementById('index'),idxKnopf=document.getElementById('idx');
+const wahlListe=document.getElementById('folienwahl');
+{let sek='',g=null;SL.forEach((s,i)=>{      // Zwischentitel, sobald das Kapitel (Themenseite) wechselt
+  if(s.sec!==sek){sek=s.sec;const h=document.createElement('div');h.className='sek';h.textContent=sek;idx.append(h);g=document.createElement('optgroup');g.label=sek;wahlListe.append(g)}
+  const b=document.createElement('button');b.type='button';b.innerHTML='<span class="nr">'+(i+1)+'</span><span class="t"></span>';
+  mjHTML(b.querySelector('.t'),s.title);b.addEventListener('click',()=>{go(i);b.blur()});idx.append(b);
+  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' · '+s.title.replace(/<[^>]*>/g,'');g.append(o)})}
+wahlListe.addEventListener('change',()=>{go(+wahlListe.value);wahlListe.blur()});
+
+function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
+function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
+function ui(){const s=SL[cur];pos.textContent=`Thema ${cur+1} / ${SL.length} · Schritt ${s.step} / ${s.n}`;
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});wahlListe.value=String(cur);
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=s.n}
+function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
+  s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
+  if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
+document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
+document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
+document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m)go(+m[1]-1)}   // Vorwahl aus der Themenseite: vektorgeometrie.html#thema=9
+ui();
+/* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
+{const zeigen=()=>document.body.classList.add('mj');
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){
+    MathJax.startup.promise.then(()=>{MJ=true;MJ_EL.forEach(el=>mjHTML(el,el._mj));return MathJax.typesetPromise([deck])})
+      .catch(e=>console.error(e)).finally(zeigen)}
+  else zeigen();
+  setTimeout(zeigen,4000)}
+</script>
+</body>
+</html>

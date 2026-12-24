@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gleichungen: Typ erkennen, Weg wählen</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Neun animierte Folien für den Beamer: Gleichung als Schnitt zweier Graphen, Äquivalenzumformungen, Scheinlösungen, Typ erkennen, Strategie wählen, Probe.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/gleichungen-strategie.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Gleichungen: Typ erkennen, Weg wählen — Präsentation: Äquivalenzumformungen, Scheinlösungen, Strategien">
+<meta property="og:description" content="Neun animierte Folien für den Beamer: Gleichung als Schnitt zweier Graphen, Äquivalenzumformungen, Scheinlösungen, Typ erkennen, Strategie wählen, Probe.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/praesentationen/gleichungen-strategie.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/praesentationen/gleichungen-strategie.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/praesentationen/gleichungen-strategie.html",
+   "name": "Gleichungen: Typ erkennen, Weg wählen — Präsentation: Äquivalenzumformungen, Scheinlösungen, Strategien",
+   "description": "Neun animierte Folien für den Beamer: Gleichung als Schnitt zweier Graphen, Äquivalenzumformungen, Scheinlösungen, Typ erkennen, Strategie wählen, Probe.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gleichung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Äquivalenzumformung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Scheinlösung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Definitionsmenge"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Lösungsmenge"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Gleichungstyp"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Substitution"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Parameter"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Mathematik, Gleichung, Äquivalenzumformung, Scheinlösung, Definitionsmenge, Lösungsmenge, Gleichungstyp, Substitution, Parameter, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{
+  /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
+  --papier:#fbfaf4; --karo:#d6dde9; --tinte:#1b2845; --grau:#6a7488;
+  --a:#1c6fb8; --b:#d0741a; --h:#2b8a57; --rot:#c23a2b; --c:#6a44a8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --s:1; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#2a3247;color:var(--tinte);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;width:calc(1600px*var(--s));height:calc(900px*var(--s));flex:none}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--s));
+  background-color:var(--papier);
+  display:grid;grid-template-rows:56px 84px 1fr 44px;padding:0 60px;overflow:hidden}
+.stage>header,.stage>footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--grau);letter-spacing:.02em}
+.stage>header .brand{font-weight:700;color:var(--tinte)}
+h1{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.1;margin:0;align-self:center;text-wrap:balance}
+.body{min-height:0;position:relative}
+.cols{display:grid;grid-template-columns:860px 1fr;gap:40px;height:100%}
+.fig{position:relative}
+.fig>svg{display:block;width:860px;height:640px;touch-action:none}
+.txt{display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3;padding-top:6px}
+.st{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;margin:0}
+.st.on{opacity:1;transform:none}
+.st b{font-weight:700}
+.num{display:inline-block;min-width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--papier);font-size:20px;font-weight:700;text-align:center;line-height:34px;margin-right:10px;vertical-align:3px}
+.formel{font-family:var(--serif);font-weight:700;font-size:54px;background:#fff;border:3px solid var(--tinte);border-radius:6px;padding:10px 24px;align-self:flex-start;box-shadow:5px 5px 0 var(--karo)}
+.formel.kl{font-size:38px}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--grau);padding-bottom:10px;flex-wrap:wrap}
+.ctl input[type=range]{width:230px;accent-color:var(--tinte)}
+.ctl button,.tog{font:600 22px var(--sans);color:var(--tinte);background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:6px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--h)}.cc{color:var(--c)}.cr{color:var(--rot)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+/* Titelfolie */
+.titel{display:grid;grid-template-columns:1fr 620px;gap:30px;height:100%;align-items:center}
+.titel h2{font-family:var(--serif);font-size:84px;line-height:1.02;margin:0 0 24px;text-wrap:balance}
+.titel p{font-size:30px;margin:0 0 26px;max-width:22em;color:#33415f}
+.titel ol{font-size:27px;margin:0;padding-left:1.2em;line-height:1.5}
+.hint{font-size:21px;color:var(--grau);margin-top:30px}
+kbd{font:600 19px var(--sans);border:1.5px solid var(--grau);border-radius:5px;padding:1px 8px;background:#fff}
+/* Aufgaben */
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:36px;height:100%;padding-bottom:14px}
+.karte{background:#fff;border:2.5px solid var(--tinte);border-radius:8px;padding:18px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--karo)}
+.karte h3{font-family:var(--serif);font-size:30px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.karte h3 small{font:600 19px var(--sans);color:var(--grau)}
+.karte>svg{width:100%;height:280px;display:block}
+.karte p{font-size:27px;line-height:1.3;margin:0}
+.loes{margin-top:auto;border-top:2px dashed var(--grau);padding-top:10px;font-size:27px;line-height:1.55}
+.loes b{color:var(--h)}
+.karten.k3{grid-template-columns:repeat(3,1fr);gap:24px}
+.k3 .karte{padding:14px 20px;gap:6px}.k3 .karte h3{font-size:27px}
+.k3 .karte>svg{height:auto;aspect-ratio:480/280}
+.k3 .karte p{font-size:23px}.k3 .loes{font-size:23px}
+/* Tabelle Aehnlichkeit */
+table.v{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;width:100%}
+table.v th,table.v td{border:1.5px solid var(--grau);padding:5px 10px;text-align:right}
+table.v th:first-child,table.v td:first-child{text-align:left;font-weight:600}
+table.v thead th{background:#eef1f6}
+table.v tr.q td{font-weight:700;background:#f3fbf6}
+table.v tr{transition:opacity .5s}
+table.v tr.st,table.v.st{transform:none}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{font-size:31px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:8px 18px}
+.def .w{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+/* Ueberblick */
+.ueb{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start;padding-top:8px}
+.ueb div{background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:12px 22px;font-size:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ueb div span:last-child{font-family:var(--serif);font-weight:700;font-size:34px;white-space:nowrap}
+.ueb .breit{grid-column:1/-1;background:none;border:0;padding:6px 0 0;font:700 30px var(--serif)}
+.formel.k2{font-size:28px;line-height:1.25;padding:6px 18px;display:flex;align-items:center;gap:10px}
+/* SVG */
+svg text{font-family:var(--sans)}
+.tri{fill:#ffffffb0;stroke:var(--tinte);stroke-width:3.5;stroke-linejoin:round}
+.ln{stroke:var(--tinte);stroke-width:3;stroke-linecap:round;fill:none}
+.ln.d{stroke-dasharray:8 7;stroke-width:2}
+.ln.a{stroke:var(--a);stroke-width:6}.ln.b{stroke:var(--b);stroke-width:6}.ln.c{stroke:var(--c);stroke-width:6}.ln.h{stroke:var(--h);stroke-width:4}
+.sq-a{fill:var(--a);fill-opacity:.34;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+.sq-b{fill:var(--b);fill-opacity:.36;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}
+.sq-h{fill:var(--h);fill-opacity:.36;stroke:var(--h);stroke-width:2.5;stroke-linejoin:round}
+.sq-c{fill:#fff;fill-opacity:.55;stroke:var(--tinte);stroke-width:2.5}
+.t0{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.t1{fill:var(--b);fill-opacity:.3;stroke:var(--b);stroke-width:3;stroke-linejoin:round}
+.t2{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3;stroke-linejoin:round}
+.ghost{fill:none;stroke:#8f99ab;stroke-width:1.6;stroke-dasharray:6 6}
+.rail{stroke:var(--rot);stroke-width:2.2;stroke-dasharray:11 7;fill:none}
+.ra{fill:none;stroke:var(--rot);stroke-width:2.6}
+.arc{fill:none;stroke:var(--tinte);stroke-width:2.4}
+.arc.ca{stroke:var(--a)}.arc.cb{stroke:var(--b)}
+.pt{fill:var(--tinte)}.pt.drag{fill:var(--rot);stroke:#fff;stroke-width:3;cursor:grab}
+.circ{fill:none;stroke:var(--grau);stroke-width:2.4}
+.lb{font-weight:600;font-size:27px;fill:var(--tinte);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
+.lb.gr{font-size:36px;font-weight:700}.lb.kl{font-size:22px}
+.lb.fa{fill:var(--a)}.lb.fb{fill:var(--b)}.lb.fh{fill:var(--h)}.lb.fc{fill:var(--c)}.lb.fr{fill:var(--rot)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+/* Navigation */
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font-size:15px;padding:0 16px}
+#bar button{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;cursor:pointer}
+#bar button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#pos{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
+.txt.eng{gap:12px;font-size:25px}
+.live{font-variant-numeric:tabular-nums;font-weight:600;background:#fff;border:2px dashed var(--grau);border-radius:6px;padding:6px 14px;font-size:22px;line-height:1.35}
+.wahl{display:flex;gap:8px}
+.wahl button{flex:1;font:700 24px var(--sans);padding:6px 0;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.wahl button:focus-visible,.chip:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.geg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:24px}
+.chip{position:relative;display:inline-block;border:2.5px solid var(--h);color:var(--h);background:#fff;border-radius:6px;padding:2px 12px;font-weight:700;cursor:pointer}
+.chip .pop{display:none;position:absolute;left:-2.5px;top:100%;z-index:5;background:#fff;border:2.5px solid var(--h);border-radius:0 6px 6px 6px;padding:10px 12px 6px;width:260px}
+.chip:hover .pop,.chip:focus-within .pop{display:block}
+.chip input{width:100%;accent-color:var(--h)}
+.rz{font-size:22px;line-height:1.3;background:#fff;border-left:5px solid var(--tinte);padding:5px 12px}
+.rz.st{transform:none}
+.formel .st{display:inline;transform:none}
+.ln.g{stroke:var(--h);stroke-width:6}.ln.kons{stroke:var(--grau);stroke-width:1.8}
+.zirkel{fill:none;stroke:var(--rot);stroke-width:2.4}
+.lb.g0{fill:#8f99ab}
+.f1{fill:var(--b);fill-opacity:.2;stroke:none}.f2{fill:var(--a);fill-opacity:.16;stroke:none}
+.wahl button{font-size:22px}
+.ueb.k div span:last-child{font-size:27px}
+.wg{stroke:none;fill-opacity:.38}.wa{fill:var(--a)}.wb{fill:var(--b)}.wc{fill:var(--c)}.wgn{fill:var(--h);fill-opacity:.45}.wgr{fill:#8f99ab;fill-opacity:.35}
+.ueb div span:last-child .fr{font-size:26px}
+.ax{stroke:#7a8498;stroke-width:1.6}
+.circ.ek{stroke:var(--tinte);stroke-width:3}
+.bogenL{fill:none;stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+.ln.tg{stroke:var(--c);stroke-width:2.6}
+.ln.d2{stroke-dasharray:7 6;opacity:.75}
+.pt.gn{fill:var(--h)}.pt.g{fill:#9aa3b5}
+.lb.li{text-anchor:start;font-size:27px}.lb.li.kl{font-size:22px}
+.q1,.q2,.q3,.q4{fill:#fff;fill-opacity:0}.qa{fill:#ffd24d;fill-opacity:.2}
+table.v td.akt,table.v th.akt{background:#fff3c4}
+table.v.vz td,table.v.vz th,table.v.sp td,table.v.sp th{text-align:center;font-size:25px}
+table.v.vz td:first-child,table.v.sp td:first-child{text-align:left}
+table.v.sp td{padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 20px var(--sans);padding:6px 9px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.geg select{font:600 22px var(--sans);padding:5px 8px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte);max-width:440px}
+.wahl button{font-size:21px}
+.ctl input[type=range]{max-width:200px}
+.formel.k3{font-size:24px;line-height:1.3;padding:5px 16px}
+.formel.nw{white-space:nowrap}
+.fig .unter{position:absolute;left:0;right:0;bottom:0}
+.auftrag{position:absolute;left:0;right:0;bottom:0;font-size:22px;line-height:1.3;background:#fff;border-left:6px solid var(--h);border-radius:0 6px 6px 0;padding:6px 14px;color:var(--tinte)}
+.auftrag b{color:var(--h)}
+.auftrag,.def .auf{display:flex;align-items:center;gap:10px}.auftrag>span,.def .auf>span{flex:1}
+.auftrag button,.def .auf button{font:600 17px var(--sans);flex:none;padding:6px 10px;border:2px solid var(--h);color:var(--h);background:#fff;border-radius:6px;cursor:pointer;vertical-align:middle}
+.auftrag button:focus-visible,.def .auf button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.def .auf{font-size:20px;line-height:1.25;font-weight:400;max-width:345px}.def .auf b{color:var(--h)}
+table.v.sp td,table.v.sp th{font-size:22px}
+.wahl.kl{display:inline-flex;gap:4px}.wahl.kl button{flex:none;font-size:19px;padding:8px 13px}
+table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
+.def{font-size:26px}.def .w{font-size:26px}
+.slide[hidden]{display:none}
+#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:disabled{opacity:.4;cursor:default}
+.fig>svg{user-select:none;-webkit-user-select:none}
+.wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
+/* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
+body:not(.mj) #deck{visibility:hidden}
+/* Folienindex rechts neben der Folie, je Thema ein Eintrag (Wunsch vom 30.11.2026, wie in sinussatz-cosinussatz.html);
+   er ersetzt die Auswahlliste oben. Taste «Index» blendet ihn aus. */
+#buehne{flex:1;min-height:0;display:flex}
+#buehne #deck{min-width:0}
+#index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+#index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:4px 8px 4px}
+#index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+#index button:hover{background:#353f58}
+#index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+#index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+#index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+body.ohne-index #index{display:none}
+body:not(.mj) #index{visibility:hidden}
+#idx[aria-pressed=true]{background:#56627f}
+/* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026, wie in Physik): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+#folienwahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 8px;max-width:340px;cursor:pointer}
+#folienwahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#folienwahl option,#folienwahl optgroup{color:#1f2a44;background:#fff}
+body.ohne-index #folienwahl{display:inline-block}
+@media (max-width:700px){#folienwahl{max-width:100%}}
+/* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
+#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}
+#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.stage a{color:inherit}
+.site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
+.site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+html:fullscreen .site-footer{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}}   /* schmal: alles erreichbar */
+/* Funktionsgraphen (Graph-Baukasten): Kurven, Achsen, Achsenzahlen; Farben wie die Farbmakros \ca, \cb, \ch, \cc, \cr */
+.kv{fill:none;stroke:var(--tinte);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.kv.a{stroke:var(--a)}.kv.b{stroke:var(--b)}.kv.h{stroke:var(--h)}.kv.c{stroke:var(--c)}.kv.r{stroke:var(--rot)}
+.kv.g{stroke:#9aa3b5;stroke-width:2.4}.kv.d{stroke-width:3;stroke-dasharray:10 8}
+.achse{stroke:var(--tinte);stroke-width:2.2;fill:none}.achse-p{fill:var(--tinte);stroke:none}.tick{stroke:var(--tinte);stroke-width:1.8;fill:none}
+.az{font-size:19px;font-weight:600;fill:var(--grau);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:4px;stroke-linejoin:round}
+.az.re{text-anchor:end}.az.li{text-anchor:start}.az.ach{font-size:23px;fill:var(--tinte)}
+.pt.pa{fill:var(--a)}.pt.pb{fill:var(--b)}
+/* Regler in der Farbe ihres Koeffizienten (Klasse aus regler(…, far)) */
+.ctl input.sa{accent-color:var(--a)}.ctl input.sb{accent-color:var(--b)}.ctl input.sh{accent-color:var(--h)}.ctl input.sc{accent-color:var(--c)}
+.ctl input:disabled{opacity:.35}
+/* Rechneranzeige (Wertetabelle): schlichte Anzeige in Festbreitenschrift, kein Nachbau des Geräts */
+.anz{fill:#e4eadf;stroke:var(--tinte);stroke-width:2.5}
+.anz-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:500;fill:var(--tinte);white-space:pre;text-anchor:start;dominant-baseline:central}
+.anz-t.k{fill:var(--grau)}.anz-t.m{font-weight:800}
+.anz-m{fill:var(--a);fill-opacity:.28}.anz-m.b{fill:var(--b);fill-opacity:.3}
+.ctl .rg{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}   /* Beschriftung und Regler brechen nicht auseinander */
+/* Zusätze dieser Präsentation: roter Punkt (Scheinlösung, Fehler), kleinere Schrift in den Kästen der Kette, Differenzstriche zur Tabelle */
+.pt.rt{fill:var(--rot)}.lb.kt{font-size:20px}.az.dk{fill:var(--tinte);stroke:none}
+.dif{stroke-width:3;fill:none}.dif.p{stroke:var(--a)}.dif.n{stroke:var(--b)}
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
+  tex:{packages:{'[+]':['boldsymbol','color']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+       macros:{B:['\\boldsymbol{#1}',1],                         // fett; Farben wie --a, --b, --h, --c, --rot
+               ca:['{\\color{##1c6fb8}{#1}}',1],cb:['{\\color{##d0741a}{#1}}',1],ch:['{\\color{##2b8a57}{#1}}',1],
+               cc:['{\\color{##6a44a8}{#1}}',1],cr:['{\\color{##c23a2b}{#1}}',1]}},
+  svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
+<nav id="bar" aria-label="Schritte">
+  <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
+  <span id="pos"></span>
+  <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
+  <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
+  <button id="full" type="button">Vollbild</button>
+  <a id="praes" href="../praesentationen.html">Präsentationen</a>
+  <select id="folienwahl" aria-label="Thema wählen"></select>
+</nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Gleichungen: Typ erkennen, Weg wählen</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── KERN:ANFANG — Rechnung der Folien, ohne DOM; geprüft von scripts/verify_gleichungen-strategie.js
+const kl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// Zahlen mit höchstens n Nachkommastellen, ohne Endnullen: z für TeX (ASCII-Minus), zk für Beschriftungen in der Figur (Minuszeichen −)
+const z=(x,n=2)=>{const v=+(+x).toFixed(n);return String(v===0?0:v)};
+const zk=(x,n=2)=>z(x,n).replace('-','−');
+const kx=s=>s[0]==='-'?`(${s})`:s;                                                   // negative Zahl in Klammern
+const glatt=(x,n=2)=>Math.abs(x-(+x.toFixed(n)))<1e-9;                               // hat x höchstens n Nachkommastellen?
+const gz=(x,n=2)=>glatt(x,n)?'=':'\\approx';                                         // Gleichheitszeichen oder «ungefähr»
+const menge=L=>L.length?`\\{${L.join(';\\ ')}\\}`:'\\{\\,\\}';
+// a·x + b als TeX (a = 0: nur die Zahl) und x − c bzw. x + c
+function linTeX(a,b,n=2){const av=+a.toFixed(n)+0,bv=+b.toFixed(n)+0;if(av===0)return z(bv,n);
+  return (av===1?'':av===-1?'-':z(av,n))+'x'+(bv===0?'':(bv<0?' - ':' + ')+z(Math.abs(bv),n))}
+const xm=c=>c===0?'x':`x ${c<0?'+':'-'} ${z(Math.abs(c))}`;
+const pxTeX=p=>p===0?'0':p===1?'x':p===-1?'-x':z(p)+'x';
+// Minimum von g auf [a,b] durch Teilung im Goldenen Schnitt
+function gold(g,a,b){const q=(Math.sqrt(5)-1)/2;let c=b-q*(b-a),d=a+q*(b-a),gc=g(c),gd=g(d);
+  for(let i=0;i<100;i++){if(gc<gd){b=d;d=c;gd=gc;c=b-q*(b-a);gc=g(c)}else{a=c;c=d;gc=gd;d=a+q*(b-a);gd=g(d)}}
+  return (a+b)/2}
+// Nullstellen von fn auf [x0,x1]: Vorzeichenwechsel durch Halbieren, Berührstellen als Minimum von |fn| nahe null
+function nullstellen(fn,x0,x1,n=600){const R=[],X=i=>x0+(x1-x0)*i/n,dazu=x=>{if(!R.some(r=>Math.abs(r-x)<1e-5))R.push(x)};
+  let m=0;for(let i=0;i<=n;i++){const v=Math.abs(fn(X(i)));if(Number.isFinite(v))m=Math.max(m,v)}const tol=1e-9*(m||1);
+  for(let i=0;i<n;i++){let a=X(i),b=X(i+1),fa=fn(a),fb=fn(b);
+    if(!Number.isFinite(fa)||!Number.isFinite(fb))continue;
+    if(Math.abs(fa)<=tol){dazu(a);continue}
+    if(Math.abs(fb)<=tol){if(i===n-1)dazu(b);continue}
+    if(fa*fb<0){for(let k=0;k<70;k++){const mi=(a+b)/2,fm=fn(mi);if(fa*fm<=0)b=mi;else{a=mi;fa=fm}}dazu((a+b)/2)}
+    else if(i>0){const l=X(i-1),g=x=>Math.abs(fn(x));
+      if(Number.isFinite(fn(l))&&fn(l)*fa>0&&g(a)<=g(l)&&g(a)<=g(b)){const xm_=gold(g,l,b);if(g(xm_)<=tol)dazu(xm_)}}}
+  return R.sort((p,q)=>p-q)}
+// Schnittstellen der Graphen beider Seiten: Nullstellen von «links minus rechts»
+const schnittstellen=(l,r,x0,x1,n=600)=>nullstellen(x=>l(x)-r(x),x0,x1,n);
+
+// 1 Aussageform: Beispiele mit linker und rechter Seite, Lösungen L und Definitionslücken
+const G1=[{tex:'2x + 3 = 9',lt:'2x + 3',rt:'9',l:x=>2*x+3,r:x=>9,L:[3],luecke:[]},
+  {tex:'x^2 = x + 6',lt:'x²',rt:'x + 6',l:x=>x*x,r:x=>x+6,L:[-2,3],luecke:[]},
+  {tex:'\\frac{12}{x - 2} = 4',lt:'12 : (x − 2)',rt:'4',l:x=>12/(x-2),r:x=>4,L:[5],luecke:[2]}];
+// x einsetzen: beide Seiten und der Wahrheitswert; def = false, wenn x eine Definitionslücke ist
+function einsetzen(g,x){if(g.luecke&&g.luecke.includes(x))return {def:false};const l=g.l(x),r=g.r(x);return {def:true,l,r,wahr:Math.abs(l-r)<1e-9}}
+
+// 2 Umformen von 2x + 3 = 9: beidseitig + c, dann beidseitig mal m; e = Fehler «nur links − e».
+// Links la·x + lb, rechts rb, Schnittstelle xs (null, wenn die linke Seite kein x mehr enthält)
+function umformen(c,m,e=0){const la=2*m,lb=m*(3+c)-e,rb=m*(9+c);return {la,lb,rb,xs:Math.abs(la)<1e-12?null:(rb-lb)/la}}
+
+// 3 Wurzelgleichung √x = x − c: Kandidaten aus der quadrierten Gleichung x = (x − c)², je mit Probe (l = √x, r = x − c)
+function wurzelgl(c){const D=4*c+1;if(D<0)return [];const w=Math.sqrt(D);
+  return (D===0?[(2*c+1)/2]:[(2*c+1-w)/2,(2*c+1+w)/2]).map(x=>{x=Math.max(x,0)+0;const l=Math.sqrt(x),r=x-c;return {x,l,r,echt:r>=-1e-9}})}
+
+// 4 Dividieren: x² = p·x durch x geteilt. Multiplizieren: x²/(x − p) = 1/(x − p) mit (x − p) multipliziert.
+function divGl(p){return {L:p===0?[0]:[0,p].sort((a,b)=>a-b),nach:[p],verloren:p===0?[]:[0]}}
+function mulGl(p){const K=[-1,1];return {kand:K,L:K.filter(x=>x!==p),schein:K.filter(x=>x===p)}}
+// Texte der drei Schritte (v = 0 dividieren, v = 1 multiplizieren)
+function text4(v,p){if(v===0){const G=divGl(p);
+    return [p===0?'\\(x^2 = 0\\): Die Graphen berühren sich bei \\(x = 0\\).':`Die Graphen von \\(x^2\\) und \\(${pxTeX(p)}\\) schneiden sich bei \\(x = 0\\) und \\(x = ${z(p)}\\).`,
+      p===0?'Durch \\(x\\) dividiert bleibt \\(x = 0\\). Hier geht zufällig nichts verloren. Erlaubt war die Division trotzdem nicht.':
+        `Durch \\(x\\) dividiert bleibt \\(x = ${z(p)}\\). Die Lösung \\(x = 0\\) ist <b class="cr">verloren</b>: Für sie wurde durch null geteilt.`,
+      `<b>Richtig:</b> alles auf eine Seite und ausklammern: \\(${p===0?'x \\cdot x':`x\\,(${xm(p)})`} = 0\\), also \\(L = ${menge(G.L.map(q=>z(q)))}\\).`]}
+  const G=mulGl(p),s=G.schein.length>0;
+  return [`Der Nenner darf nicht null sein: \\(D = \\mathbb{R} \\setminus \\{${z(p)}\\}\\). An der Lücke haben beide Graphen einen Pol.`,
+    `Mit \\((${xm(p)})\\) multipliziert: \\(x^2 = 1\\), Kandidaten \\(-1\\) und \\(1\\). Die neue Gleichung weiss nichts mehr von \\(D\\).`,
+    `<b>Mit \\(D\\) vergleichen:</b> `+(s?`\\(${z(p)} \\notin D\\) ist eine <b class="cr">Scheinlösung</b>, dort wurde mit null multipliziert. `:'Beide Kandidaten liegen in \\(D\\). ')+`\\(L = ${menge(G.L.map(q=>z(q)))}\\)`]}
+
+// 5 Typ erkennen: Fragen des Baums der Reihe nach, je mit Typ und Methode; Beispiele mit Typ (Index in TYP) und Lösungen
+const TYP=[['x im Nenner?','rational','D notieren, Hauptnenner'],['x unter der Wurzel?','Wurzelgleichung','separieren, quadrieren, Probe'],
+  ['x im Exponenten?','exponentiell','vergleichen oder logarithmieren'],['x im Logarithmus?','logarithmisch','D, entlogarithmieren, Probe'],
+  ['x im Betrag?','Betragsgleichung','zwei Fälle'],['Produkt = 0?','Produktform','Satz vom Nullprodukt'],
+  ['nur xⁿ = c?','Potenzgleichung','n-te Wurzel, n gerade/ungerade?'],['x² als höchste Potenz?','quadratisch','faktorisieren, Lösungsformel'],
+  ['sonst: x nur in 1. Potenz','linear','Äquivalenzumformungen']];
+const B5=[{txt:'4(x − 1) = x + 8',tex:'4\\,(x - 1) = x + 8',typ:8,L:[4],l:x=>4*(x-1),r:x=>x+8},
+  {txt:'x² − 2x − 8 = 0',tex:'x^2 - 2x - 8 = 0',typ:7,L:[-2,4],l:x=>x*x-2*x-8,r:x=>0},
+  {txt:'x⁴ = 16',tex:'x^4 = 16',typ:6,L:[-2,2],l:x=>x**4,r:x=>16},
+  {txt:'√(3x + 4) = 5',tex:'\\sqrt{3x + 4} = 5',typ:1,L:[7],l:x=>Math.sqrt(3*x+4),r:x=>5},
+  {txt:'10 : (x − 1) = 2',tex:'\\frac{10}{x - 1} = 2',typ:0,L:[6],l:x=>10/(x-1),r:x=>2},
+  {txt:'3 · 2ˣ = 48',tex:'3 \\cdot 2^x = 48',typ:2,L:[4],l:x=>3*2**x,r:x=>48},
+  {txt:'lg(x + 20) = 2',tex:'\\lg(x + 20) = 2',typ:3,L:[80],l:x=>Math.log10(x+20),r:x=>2},
+  {txt:'|x − 3| = 5',tex:'|x - 3| = 5',typ:4,L:[-2,8],l:x=>Math.abs(x-3),r:x=>5},
+  {txt:'x(x − 4)(x + 1) = 0',tex:'x\\,(x - 4)(x + 1) = 0',typ:5,L:[-1,0,4],l:x=>x*(x-4)*(x+1),r:x=>0},
+  {txt:'4ˣ − 6 · 2ˣ + 8 = 0',tex:'4^x - 6 \\cdot 2^x + 8 = 0',typ:2,L:[1,2],l:x=>4**x-6*2**x+8,r:x=>0,misch:true}];
+
+// 6 Drei Strategien, je mit einer Zahl c: Gleichung (TeX, c gefärbt), Texte der drei Schritte, Lösungen, beide Seiten als
+// Funktionen l und r und die Kette der Kästen: box = [{t:[Zeile 1, Zeile 2], ab:[Schritt, ab dem die Zeile steht]}], vor/rueck = Pfeiltexte
+const R6=[{min:0,max:128,step:2,val:54},{min:-4,max:9,step:1,val:4},{min:-16,max:10,step:1,val:8}];
+const vzT=c=>c<0?'-':'+',vzK=c=>c<0?'−':'+';
+function strategie(v,c){
+  if(v===0){const h=c/2;let w=Math.cbrt(h);if(Math.abs(w-Math.round(w))<1e-9)w=Math.round(w);const x=1+w,g=glatt(w);      // 2(x − 1)³ = c
+    return {gl:`2\\,(x - 1)^3 = \\cc{${z(c)}}`,L:[x],l:t=>2*(t-1)**3,r:t=>c,
+      text:['Die Unbekannte steht nur <b>einmal</b> da. Lies von innen nach aussen, was mit \\(x\\) geschieht: \\(-1\\), hoch \\(3\\), mal \\(2\\).',
+        `<b>Rückwärts</b> mit den Umkehroperationen: durch \\(2\\) teilen gibt \\((x - 1)^3 = ${z(h)}\\), die dritte Wurzel gibt \\(x - 1 ${gz(w)} ${z(w)}\\).`,
+        `\\(+1\\) gibt \\(x ${gz(w)} ${z(x)}\\). \\(L = \\{${g?z(x):`1 + \\sqrt[3]{${z(h)}}`}\\}\\)`],
+      kette:{box:[{t:['x',(g?'= ':'≈ ')+zk(x)],ab:[0,3]},{t:['x − 1',(g?'= ':'≈ ')+zk(w)],ab:[0,2]},{t:['(x − 1)³','= '+zk(h)],ab:[0,2]},{t:['2 · (x − 1)³','= '+zk(c)],ab:[0,0]}],
+        vor:['− 1 →','hoch 3 →','· 2 →'],rueck:['← + 1','← ³√','← : 2']}}}
+  if(v===1){const b=Math.abs(c),w=Math.sqrt(b),g=Number.isInteger(w),bt=b===1?'':z(b),bk=b===1?'':zk(b);                 // x³ = c·x
+    const L=c>0?[-w,0,w]:[0],null_=c===0?'x^3 = 0':`x^3 ${c<0?'+':'-'} ${bt}x = 0`,nullK=c===0?'x³ = 0':`x³ ${c<0?'+':'−'} ${bk}x = 0`;
+    const prod=c===0?'x \\cdot x \\cdot x = 0':c<0?`x\\,(x^2 + ${z(b)}) = 0`:g?`x\\,(x - ${z(w)})(x + ${z(w)}) = 0`:`x\\,(x^2 - ${z(b)}) = 0`;
+    const prodK=c===0?'x · x · x':c<0?`x · (x² + ${zk(b)})`:g?`x · (x − ${zk(w)}) · (x + ${zk(w)})`:`x · (x² − ${zk(b)})`;
+    const LT=c<=0?'\\{0\\}':g?menge(L.map(q=>z(q))):`\\{-\\sqrt{${z(b)}};\\ 0;\\ \\sqrt{${z(b)}}\\}`,LK=c<=0?'L = {0}':g?`L = {−${zk(w)}; 0; ${zk(w)}}`:`L = {−√${zk(b)}; 0; √${zk(b)}}`;
+    return {gl:`x^3 = \\cc{${z(c)}}\\,x`,L,l:t=>t**3,r:t=>c*t,d:t=>t**3-c*t,
+      text:[`Auf beiden Seiten steht \\(x\\). <b class="cr">Nicht durch \\(x\\) teilen!</b> `+(c===0?'Rechts steht schon null: \\(x^3 = 0\\).':`Alles auf eine Seite: \\(${null_}\\).`),
+        `<b>Faktorisieren:</b> \\(x\\) ausklammern`+(c>0&&g?', dann die dritte binomische Formel':'')+`: \\(${prod}\\).`,
+        '<b>Nullprodukt:</b> Ein Faktor muss null sein. '+(c<0?`\\(x^2 + ${z(b)} = 0\\) hat keine Lösung. `:'')+`\\(L = ${LT}\\)`+(c>0&&!g?`, also \\(x \\approx \\pm ${z(w)}\\) oder \\(x = 0\\).`:'')],
+      kette:{box:[{t:[`x³ = ${zk(c)}x`],ab:[0]},{t:[nullK],ab:[1]},{t:[prodK,'= 0'],ab:[2,2]},{t:[LK],ab:[3]}],vor:['auf null →','faktorisieren →','Nullprodukt →'],rueck:[]}}}
+  const D=9-c,w=Math.sqrt(Math.abs(D)),g=Number.isInteger(w),U=D<0?[]:D===0?[3]:[3-w,3+w],b=Math.abs(c);                 // 4ˣ − 6·2ˣ + c = 0
+  const rest=c===0?'':` ${vzT(c)} ${z(b)}`,restK=c===0?'':` ${vzK(c)} ${zk(b)}`,L=[],T=[],XK=[];let ungef=false;
+  U.forEach(u=>{const ut=(g?'':'\\approx ')+z(u);
+    if(u<=1e-12){T.push(`\\(2^x ${g?'= ':''}${ut}\\) hat keine Lösung, denn \\(2^x \\gt 0\\)`);return}
+    let x=Math.log2(u);if(Math.abs(x-Math.round(x))<1e-9)x=Math.round(x)+0;const gx=g&&Number.isInteger(x);if(!gx)ungef=true;
+    L.push(x);XK.push((gx?'x = ':'x ≈ ')+zk(x));
+    T.push(`\\(2^x ${g?'= ':''}${ut}\\) gibt \\(x ${gx?'=':g?`= \\log_2 ${z(u)} \\approx`:'\\approx'} ${z(x)}\\)`)});
+  return {gl:`4^x - 6 \\cdot 2^x ${vzT(c)} \\cc{${z(b)}} = 0`,L,U,l:t=>4**t-6*2**t+c,r:t=>0,d:t=>4**t-6*2**t+c,
+    text:[`\\(4^x = (2^x)^2\\): Die Unbekannte steckt nur im Baustein \\(2^x\\). <b>Substitution</b> \\(u = 2^x\\) gibt \\(u^2 - 6u${rest} = 0\\).`,
+      'Die quadratische Gleichung lösen: '+(D<0?'Sie hat keine Lösung.':D===0?'\\(u = 3\\) (doppelte Lösung).':g?`\\(u = ${z(U[0])}\\) oder \\(u = ${z(U[1])}\\).`:`\\(u = 3 \\pm \\sqrt{${z(D)}}\\), also \\(u \\approx ${z(U[0])}\\) oder \\(u \\approx ${z(U[1])}\\).`),
+      '<b>Zurück zu \\(x\\):</b> '+(T.length?T.join('; ')+'. ':'Ohne \\(u\\) gibt es auch kein \\(x\\). ')+`\\(L ${ungef?'\\approx':'='} ${menge(L.map(q=>z(q)))}\\)`],
+    kette:{box:[{t:[`4ˣ − 6 · 2ˣ${restK} = 0`],ab:[0]},{t:[`u² − 6u${restK} = 0`],ab:[1]},{t:[D<0?'kein u':U.map(u=>(g?'u = ':'u ≈ ')+zk(u)).join(', ')],ab:[2]},{t:[XK.length?XK.join(', '):'kein x'],ab:[3]}],
+      vor:['u = 2ˣ →','lösen →','2ˣ = u →'],rueck:[]}}}
+
+// 7 Probe und Lösungsmenge: le/re = die Seite mit eingesetztem x als TeX; L = Liste oder 'alle'; rest = Aussage, die ohne x übrig bleibt
+const G7=[{tex:'\\frac{x}{2} + 1 = 7 - x',l:x=>x/2+1,r:x=>7-x,le:x=>`\\frac{${z(x)}}{2} + 1`,re:x=>`7 - ${kx(z(x))}`,L:[4],bx:[-2,8],by:[-2,8]},
+  {tex:'x^2 = x + 2',l:x=>x*x,r:x=>x+2,le:x=>`${kx(z(x))}^2`,re:x=>`${z(x)} + 2`,L:[-1,2],bx:[-3,4],by:[-2,8]},
+  {tex:'2\\,(x + 1) = 2x - 1',l:x=>2*(x+1),r:x=>2*x-1,le:x=>`2 \\cdot (${z(x)} + 1)`,re:x=>`2 \\cdot ${kx(z(x))} - 1`,L:[],rest:'2 = -1',bx:[-3,5],by:[-6,10]},
+  {tex:'3\\,(x - 1) = 3x - 3',l:x=>3*(x-1),r:x=>3*x-3,le:x=>`3 \\cdot (${z(x)} - 1)`,re:x=>`3 \\cdot ${kx(z(x))} - 3`,L:'alle',rest:'-3 = -3',bx:[-3,5],by:[-6,10]}];
+const mengeL=L=>L==='alle'?'\\mathbb{R}':menge(L.map(q=>z(q)));
+
+// 8 Wertetabelle wie am Rechner (table: Start, Step): n Zeilen x = Start + i·Step. Die x-Werte werden auf 6 Stellen gerundet,
+// damit aus 0.1 + 0.2 nie 0.30000000000000004 wird; gerechnet wird mit dem vollen Funktionswert.
+const tabelle=(fn,start,step,n=21)=>Array.from({length:n},(_,i)=>{const x=+(start+i*step).toFixed(6)+0;return {x,y:fn(x)}});
+// Vorzeichenwechsel: erste Zeile i, nach der das Vorzeichen wechselt (oder deren Wert genau null ist); −1, wenn die Tabelle keinen trifft
+function wechsel(T){for(let i=0;i<T.length-1;i++){if(T[i].y===0||T[i].y*T[i+1].y<0)return i}return -1}
+// Eine Zeile der Anzeige: x und f(x) rechtsbündig, f(x) auf ny Stellen nach dem Punkt gerundet (Minus wie am Rechner als -)
+const tabZeile=(x,y,ny=5)=>z(x,6).padStart(6)+' '+z(y,ny).padStart(10);
+const TAB_KOPF='     x       f(x)';
+// Einkreisen: je Stufe Start auf die Zeile vor dem Wechsel, Step zehnmal kleiner. Ergebnis je Stufe: Start, Step, Zeile i vor dem
+// Wechsel, die Nachbarn lo und hi (dazwischen liegt die Lösung) mit ihren Werten. Bricht ab, wenn eine Tabelle keinen Wechsel trifft.
+function einkreisenVZ(fn,start,stufen=[1,.1,.01],n=21){const E=[];
+  for(const step of stufen){const T=tabelle(fn,start,step,n),i=wechsel(T);if(i<0)break;
+    E.push({start,step,i,lo:T[i].x,hi:T[i+1].x,ylo:T[i].y,yhi:T[i+1].y});start=T[i].x}
+  return E}
+const naeher=e=>Math.abs(e.ylo)<=Math.abs(e.yhi)?e.lo:e.hi;                          // das Ende mit dem kleineren Betrag von f
+const F8=x=>2**x,G8=x=>x+3,D8=x=>F8(x)-G8(x),START8=[-4,0];                          // 2ˣ = x + 3, links minus rechts, Start je Lösung
+
+// 9 Parameter k. v = 0: k·x − 2 = x + k; v = 1: k·x + 3 = x + 3k; beide sortiert a·x = b. v = 2: x² − 2x = k, also (x − 1)² = k + 1.
+// fall: 'eine', 'keine', 'alle', 'zwei'; L = Liste oder 'alle'; li, re = [Steigung, Achsenabschnitt] der Geraden beider Seiten
+function param(v,k){
+  if(v<2){const a=k-1,b=v===0?k+2:3*(k-1),fall=a!==0?'eine':b!==0?'keine':'alle';
+    return {a,b,fall,L:fall==='eine'?[b/a+0]:fall==='keine'?[]:'alle',li:v===0?[k,-2]:[k,3],re:v===0?[1,k]:[1,3*k]}}
+  const u=k+1,w=Math.sqrt(Math.max(u,0));return {u,fall:u>0?'zwei':u===0?'eine':'keine',L:u>0?[1-w,1+w]:u===0?[1]:[]}}
+function paramText(v,k){const P=param(v,k),kt=`\\cc{${z(k)}}`,ka=`\\cc{${z(Math.abs(k))}}`;
+  if(v<2){const gl=v===0?`${kt}\\,x - 2 = x ${vzT(k)} ${ka}`:`${kt}\\,x + 3 = x + 3 \\cdot \\cc{${kx(z(k))}}`;
+    return {gl,form:`${kx(z(P.a))} \\cdot x = ${z(P.b)}`,
+      schluss:P.fall==='eine'?`\\(x ${gz(P.L[0])} ${z(P.L[0])}\\), \\(L ${gz(P.L[0])} \\{${z(P.L[0])}\\}\\)`:
+        P.fall==='keine'?'für jedes \\(x\\) <b class="cr">falsch</b>, \\(L = \\{\\,\\}\\)':'für jedes \\(x\\) <b class="ch">wahr</b>, \\(L = \\mathbb{R}\\)'}}
+  const g=P.L.every(q=>glatt(q));
+  return {gl:`x^2 - 2x = ${kt}`,form:`(x - 1)^2 = ${z(P.u)}`,
+    schluss:P.fall==='zwei'?`\\(x = 1 \\pm \\sqrt{${z(P.u)}}\\), \\(L ${g?'=':'\\approx'} ${menge(P.L.map(q=>z(q)))}\\)`:
+      P.fall==='eine'?'\\(x - 1 = 0\\), \\(L = \\{1\\}\\)':'ein Quadrat ist nie negativ, \\(L = \\{\\,\\}\\)'}}
+// Feste Texte der Schritte 2 und 3 je Beispiel
+const T9=[['<b>Sortieren</b> und ausklammern: \\(kx - x = k + 2\\), also \\((k - 1)\\,x = k + 2\\). Jetzt möchte man durch \\((k - 1)\\) teilen.',
+   '<b>Fallunterscheidung:</b> Für den <b>Sonderwert</b> \\(k = 1\\) steht da \\(0 \\cdot x = 3\\), also \\(L = \\{\\,\\}\\). Für \\(k \\neq 1\\) ist \\(x = \\frac{k + 2}{k - 1}\\).'],
+  ['<b>Sortieren</b> und ausklammern: \\(kx - x = 3k - 3\\), also \\((k - 1)\\,x = 3\\,(k - 1)\\). Jetzt möchte man durch \\((k - 1)\\) teilen.',
+   '<b>Fallunterscheidung:</b> Für den <b>Sonderwert</b> \\(k = 1\\) steht da \\(0 \\cdot x = 0\\), also \\(L = \\mathbb{R}\\). Für \\(k \\neq 1\\) ist \\(x = 3\\).'],
+  ['<b>Quadratisch ergänzen:</b> \\(x^2 - 2x + 1 = k + 1\\), also \\((x - 1)^2 = k + 1\\). Jetzt möchte man die Wurzel ziehen.',
+   '<b>Fallunterscheidung:</b> \\(k \\gt -1\\): zwei Lösungen \\(x = 1 \\pm \\sqrt{k + 1}\\). \\(k = -1\\): \\(L = \\{1\\}\\). \\(k \\lt -1\\): \\(L = \\{\\,\\}\\).']];
+// ── KERN:ENDE
+
+// ── GRAPH-BAUKASTEN:ANFANG — Koordinatensystem und Funktionsgraphen als SVG. Braucht nur NS; für Folgepräsentationen
+// wörtlich übernehmbar (dazu die CSS-Klassen unter «Funktionsgraphen» im <style>).
+// Gebrauch je Zeichnung:   fig.clear(); fig.koord({x:[-4,4],y:[-6,6]}); fig.achsen(); fig.kurve(x=>x*x-2);
+// Punkte stehen immer in den Koordinaten des Achsenkreuzes ([x,y], y nach oben). Die Massstäbe ux und uy (px je Einheit)
+// sind getrennt: Die Achsen müssen nicht 1:1 sein. Kurven, Flächen und Bänder werden auf den Zeichenbereich geklippt.
+const gr=(x,a,b)=>Math.max(a,Math.min(b,x));                                       // x auf [a,b] begrenzen
+function sv(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+class Fig{
+  // Ohne koord(): Ursprung (ox|oy) in px und Massstab ux, uy (für freie Zeichnungen, z. B. ein Netz in cm)
+  constructor(svg,ox=0,oy=0,ux=1,uy=ux){this.svg=svg;this.ox=ox;this.oy=oy;this.ux=ux;this.uy=uy;
+    this.box=[0,0,860,640];this.x0=this.y0=-1e9;this.x1=this.y1=1e9;this.cid='clip-'+svg.id+'-'+(Fig.nr=(Fig.nr||0)+1)}
+  clear(){this.svg.replaceChildren()}
+  X(p){return [this.ox+p[0]*this.ux,this.oy-p[1]*this.uy]}                          // Koordinaten → px
+  inv(x,y){return [(x-this.ox)/this.ux,(this.oy-y)/this.uy]}                        // px → Koordinaten
+  // Zeichenbereich festlegen: sichtbare Intervalle x und y, Lage in px als box = [links, oben, rechts, unten].
+  // Je Zeichnung neu aufrufen (nach clear); so lässt sich der Ausschnitt animieren (Zoom).
+  koord({x,y,box=[56,16,836,580]}){const [l,t,r,b]=box;this.box=box;[this.x0,this.x1]=x;[this.y0,this.y1]=y;
+    this.ux=(r-l)/(x[1]-x[0]);this.uy=(b-t)/(y[1]-y[0]);this.ox=l-x[0]*this.ux;this.oy=b+y[0]*this.uy;
+    const alt=this.svg.querySelector('#'+this.cid);if(alt)alt.remove();
+    const cp=sv('clipPath',{id:this.cid});cp.append(sv('rect',{x:l,y:t,width:r-l,height:b-t}));this.svg.append(cp);return this}
+  // Schöne Schrittweite (1, 2 oder 5 mal Zehnerpotenz), so dass zwei Striche mindestens minPx auseinander liegen
+  static schritt(spanne,px,minPx=70){const roh=spanne*minPx/px,p=10**Math.floor(Math.log10(roh));
+    return [1,2,5,10].map(k=>k*p).find(s=>s>=roh*(1-1e-9))}
+  // Achsenzahl: Nachkommastellen nach der Schrittweite, Dezimalpunkt, Minuszeichen −, ab 10 000 mit Abstand zwischen den Dreiergruppen
+  static zahl(v,schritt){const n=Math.max(0,-Math.floor(Math.log10(schritt)+1e-9));let t=Math.abs(v).toFixed(n);
+    if(Math.abs(v)>=1e4)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+t!==0?'−':'')+t}
+  // Achsen mit Pfeil, Strichen und Zahlen. dx, dy: Schrittweite (sonst automatisch); xl, yl: Achsenbeschriftung ('' = keine);
+  // zahlen:false lässt die Zahlen weg (qualitative Skizze). Liegt die 0 nicht im Bereich, steht die Achse am Rand.
+  achsen({xl='x',yl='y',dx,dy,zahlen=true}={}){const [l,t,r,b]=this.box,{x0,x1,y0,y1}=this;
+    const [px,py]=this.X([gr(0,x0,x1),gr(0,y0,y1)]),A=(d,c)=>this.svg.append(sv('path',{d,class:c}));
+    dx=dx||Fig.schritt(x1-x0,r-l,70);dy=dy||Fig.schritt(y1-y0,b-t,50);
+    A(`M${l} ${py.toFixed(1)} H${r}`,'achse');A(`M${r+8} ${py.toFixed(1)} l-14 -6 v12 Z`,'achse-p');
+    A(`M${px.toFixed(1)} ${b} V${t}`,'achse');A(`M${px.toFixed(1)} ${t-8} l-6 14 h12 Z`,'achse-p');
+    const kreuz=x0<=0&&x1>=0&&y0<=0&&y1>=0;                                         // Achsen schneiden sich im Ursprung: 0 nicht anschreiben
+    for(let k=Math.ceil(x0/dx-1e-9);k<=Math.floor(x1/dx+1e-9);k++){const X=this.ox+k*dx*this.ux;if(X>r-26||(kreuz&&k===0))continue;
+      A(`M${X.toFixed(1)} ${(py-6).toFixed(1)} v12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:X.toFixed(1),y:(py+22).toFixed(1),class:'az'},Fig.zahl(k*dx,dx)))}
+    for(let k=Math.ceil(y0/dy-1e-9);k<=Math.floor(y1/dy+1e-9);k++){const Y=this.oy-k*dy*this.uy;if(Y<t+26||(kreuz&&k===0))continue;
+      A(`M${(px-6).toFixed(1)} ${Y.toFixed(1)} h12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:(px-12).toFixed(1),y:Y.toFixed(1),class:'az re'},Fig.zahl(k*dy,dy)))}
+    // kurze Beschriftung (x) unter dem Pfeil, lange (x in cm) über der Achse; y rechts neben dem Pfeil
+    if(xl)this.svg.append(sv('text',{x:r+4,y:(xl.length>2?py-18:py+22).toFixed(1),class:'az ach re'},xl));
+    if(yl)this.svg.append(sv('text',{x:(px+14).toFixed(1),y:t+2,class:'az ach li'},yl));return this}
+  // Graph von f über [x0,x1] als Linienzug mit n Teilstücken, auf den Zeichenbereich geklippt. Wo f keinen endlichen Wert hat
+  // oder zwischen zwei Stützstellen von weit oberhalb nach weit unterhalb springt (Polstelle), wird die Kurve unterbrochen.
+  kurve(f,x0=this.x0,x1=this.x1,cls='kv',n=300){const [,t,,b]=this.box,H=b-t;let d='',offen=false,vy=null;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);
+      if(!Number.isFinite(y)){offen=false;vy=null;continue}
+      const P=this.X([x,y]);
+      if(vy!==null&&((vy<t-H&&P[1]>b+H)||(vy>b+H&&P[1]<t-H)))offen=false;
+      vy=P[1];d+=(offen?'L':'M')+P[0].toFixed(1)+' '+gr(P[1],-1e5,1e5).toFixed(1);offen=true}
+    const e=sv('path',{d:d||'M0 0',class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Fläche zwischen dem Graphen von f und der x-Achse über [x0,x1]
+  flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
+    P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
+    this.svg.append(e);return e}
+  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
+    const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
+  lot(p,{x=true,y=true,cls='ln d'}={}){if(x)this.line(p,[p[0],0],cls);if(y)this.line(p,[0,p[1]],cls)}
+  line(a,b,cls='ln'){const A=this.X(a),B=this.X(b);const e=sv('line',{x1:A[0].toFixed(1),y1:A[1].toFixed(1),x2:B[0].toFixed(1),y2:B[1].toFixed(1),class:cls});this.svg.append(e);return e}
+  dot(p,cls='pt',r=6){const P=this.X(p);const e=sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r,class:cls});this.svg.append(e);return e}
+  // Beschriftung (Klartext) am Punkt p, um dx, dy px versetzt
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p);const e=sv('text',{x:(P[0]+dx).toFixed(1),y:(P[1]+dy).toFixed(1),class:cls},s);this.svg.append(e);return e}
+  poly(P,cls){const e=sv('polygon',{points:P.map(p=>this.X(p).map(v=>v.toFixed(1)).join(',')).join(' '),class:cls});this.svg.append(e);return e}
+  // Liegt der Punkt im Zeichenbereich? (Punkte und Beschriftungen ausserhalb weglassen)
+  drin(p){return p[0]>=this.x0&&p[0]<=this.x1&&p[1]>=this.y0&&p[1]<=this.y1}
+}
+// Punkte mit der Maus oder dem Finger ziehen: pts = [{get:()=>[x,y], set:P=>…}], gefasst wird der nächste innerhalb von 60 px
+function zieh(svg,fig,pts,draw){let akt=null;
+  const pos=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+  svg.addEventListener('pointerdown',ev=>{const q=pos(ev);let best=null,bd=1e9;
+    pts.forEach(o=>{const P=fig.X(o.get()),d=Math.hypot(P[0]-q.x,P[1]-q.y);if(d<bd){bd=d;best=o}});
+    if(best&&bd<60){akt=best;try{svg.setPointerCapture(ev.pointerId)}catch(e){};akt.set(fig.inv(q.x,q.y));draw()}});
+  svg.addEventListener('pointermove',ev=>{if(akt){const q=pos(ev);akt.set(fig.inv(q.x,q.y));draw()}});
+  const aus=()=>akt=null;svg.addEventListener('pointerup',aus);svg.addEventListener('pointercancel',aus)}
+// Textzeilen in der Figur (Messwerte), linksbündig ab (x|y) in px: zeilen = [[text, klasse], …]
+function info(fig,zeilen,x=600,y=44){zeilen.filter(Boolean).forEach((q,i)=>fig.svg.append(sv('text',{x,y:y+i*36,class:'lb li '+(q[1]||'')},q[0])))}
+// ── GRAPH-BAUKASTEN:ENDE
+
+/* Formelsatz: \(…\) in Texten, die das Skript erst setzt (Live-Anzeigen, Wahltexte, Aufträge).
+   Vor dem Start von MathJax steht der Text roh da; beim Start wird alles nachgesetzt. */
+let MJ=false;const MJ_EL=new Set();
+function mjHTML(el,html){if(el._mj===html&&el._mjFertig===MJ)return;el._mj=html;el._mjFertig=MJ;MJ_EL.add(el);
+  if(!MJ){el.innerHTML=html;return}
+  el.innerHTML=html.replace(/\\\(([\s\S]+?)\\\)/g,(m,tex)=>{try{return MathJax.tex2svg(tex,{display:false}).outerHTML}catch(e){return tex}})}
+
+/* ---------- Folien ---------- */
+const SL=[];
+const folie=(sec,title,html,n,init)=>SL.push({sec,title,html,n,init});
+const figtxt=(id,txt,ctl='')=>`<div class="cols"><div class="fig"><svg id="${id}" viewBox="0 0 860 640" role="img" aria-label="Figur"></svg></div><div class="txt">${txt}${ctl}</div></div>`;
+const st=(k,html,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}${html}</p>`;
+const formel=(k,html,kl='')=>`<div class="formel st ${kl}" data-step="${k}">${html}</div>`;
+// Regler; far = 'a', 'b', 'h' oder 'c' färbt Beschriftung und Regler wie das Farbmakro \ca, \cb, \ch, \cc in der Formel
+const regler=(id,lab,min,max,val,step=.01,far='')=>`<span class="rg"><label for="${id}"${far?` class="c${far}"`:''}>${lab}</label><input type="range" id="${id}"${far?` class="s${far}"`:''} min="${min}" max="${max}" step="${step}" value="${val}"></span>`;
+function tween(o,key,to,ms,draw){
+  o._r=o._r||{}; cancelAnimationFrame(o._r[key]);
+  const from=o[key]; if(RM||ms<=0||from===to){o[key]=to;draw();return}
+  const t0=performance.now();
+  const fn=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));o[key]=u<1?from+(to-from)*ease(u):to;
+    try{draw()}finally{if(u<1)o._r[key]=requestAnimationFrame(fn)}};
+  o._r[key]=requestAnimationFrame(fn);
+}
+const halt=(o,...keys)=>keys.forEach(k=>cancelAnimationFrame((o._r||{})[k]));       // laufenden Übergang abbrechen (Regler von Hand)
+const eng=h=>h.replace('class="txt"','class="txt eng"');
+const wahl=(id,opts,kl='')=>`<div class="wahl ${kl}" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+const setWahl=(r,id,v)=>r.querySelectorAll('#'+id+' button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
+function wahlAn(r,id,fn){r.querySelector('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  setWahl(r,id,+b.dataset.v);fn(+b.dataset.v)})}
+const ctl=(inh)=>`<div class="ctl">${inh}</div>`;
+const sl=(r,id,fn)=>{const e=r.querySelector('#'+id);e.addEventListener('input',()=>fn(+e.value));return e};
+const live=id=>`<div class="live" id="${id}"></div>`;
+const klam=s=>s[0]==='-'?`(${s})`:s;                                                 // negative Zahl in Klammern
+// Rechneranzeige als Kasten in der Figur (px): zeilen = Texte in Festbreite, mark = Index der hervorgehobenen Zeile (oder mehrere als Liste),
+// grau = Indizes der Kopfzeilen, far = 'b' für Orange (sonst Blau). Gibt die Höhe zurück.
+function anzeige(svg,x,y,zeilen,{mark=-1,grau=[],far='',zh=36,breite=262}={}){const h=zeilen.length*zh+20;
+  svg.append(sv('rect',{x,y,width:breite,height:h,rx:8,class:'anz'}));
+  const M=[].concat(mark);zeilen.forEach((t,i)=>{if(M.includes(i))svg.append(sv('rect',{x:x+6,y:y+10+i*zh,width:breite-12,height:zh,rx:4,class:'anz-m '+far}));
+    svg.append(sv('text',{x:x+16,y:y+10+i*zh+zh/2,class:'anz-t'+(M.includes(i)?' m':'')+(grau.includes(i)?' k':'')},t))});
+  return h}
+const TH='Gleichungen';
+// Zusätze zum Baukasten für diese Präsentation (Farben: linke Seite blau, rechte Seite orange, Lösung grün, Fehler rot)
+const chips=(id,opts)=>`<div class="chips" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+const dyn=(k,id,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}<span id="${id}"></span></p>`;   // Schritt, dessen Text das Skript setzt
+// Balkenwaage in px: neig in Grad (positiv: links schwerer), li und re = [Term, Wert] als Klartext, kopf = [Text, Klasse] über dem Drehpunkt
+function waage(svg,neig,li,re,kopf,cx=430,cy=96,arm=250){const w=neig*Math.PI/180,dx=arm*Math.cos(w),dy=arm*Math.sin(w),A=[cx-dx,cy+dy],B=[cx+dx,cy-dy];
+  const L=(a,b,c)=>svg.append(sv('line',{x1:a[0].toFixed(1),y1:a[1].toFixed(1),x2:b[0].toFixed(1),y2:b[1].toFixed(1),class:c}));
+  svg.append(sv('path',{d:`M${cx} ${cy} L${cx-44} ${cy+270} H${cx+44} Z`,class:'tri'}));L(A,B,'ln');svg.append(sv('circle',{cx,cy,r:9,class:'pt'}));
+  [[A,li,'sq-a','fa'],[B,re,'sq-b','fb']].forEach(([P,t,c,f])=>{const y=P[1]+66;
+    L(P,[P[0]-90,y],'ln kons');L(P,[P[0]+90,y],'ln kons');
+    svg.append(sv('rect',{x:(P[0]-110).toFixed(1),y:y.toFixed(1),width:220,height:98,rx:6,class:c}));
+    svg.append(sv('text',{x:P[0].toFixed(1),y:(y+28).toFixed(1),class:'lb kl '+f},t[0]));
+    svg.append(sv('text',{x:P[0].toFixed(1),y:(y+66).toFixed(1),class:'lb gr'},t[1]))});
+  svg.append(sv('text',{x:cx,y:cy-48,class:'lb '+kopf[1]},kopf[0]))}
+// Kette von Kästen über die Breite der Figur: K = {box:[{t:[Zeile 1, Zeile 2], ab:[Schritt je Zeile]}], vor:[…], rueck:[…]} (Klartext), k = Schritt.
+// Pfeiltexte «vor» stehen über den Lücken, «rueck» (grün, ab Schritt 2) darunter.
+function kette(svg,K,k,y=34,h=70){const n=K.box.length,w=196,g=(852-n*w)/(n-1),X=i=>4+i*(w+g);
+  K.box.forEach((b,i)=>{svg.append(sv('rect',{x:X(i).toFixed(1),y,width:w,height:h,rx:6,class:'sq-c'}));
+    const Z=b.t.map((s,j)=>k>=b.ab[j]?[s,j]:null).filter(Boolean);
+    Z.forEach(([s,j],m)=>svg.append(sv('text',{x:(X(i)+w/2).toFixed(1),y:y+h/2+(Z.length>1?(m?16:-16):0),class:'lb kt'+(j&&K.rueck.length?' fh':'')},s)));
+    if(i<n-1){const m=(X(i)+w+g/2).toFixed(1);
+      svg.append(sv('text',{x:m,y:y-15,class:'lb kt'},K.vor[i]));
+      if(K.rueck[i]&&k>=2)svg.append(sv('text',{x:m,y:y+h+17,class:'lb kt fh'},K.rueck[i]))}})}
+// Lösung am Graphen: Punkt p, Lot zur x-Achse, Stelle auf der Achse; cls 'gn' (Lösung) oder 'rt' (Fehler), txt = Beschriftung (Klartext)
+function stelle(fig,p,cls='gn',txt='',dx=0,dy=-28){if(!Number.isFinite(p[1])||p[0]<fig.x0||p[0]>fig.x1)return;
+  if(fig.drin(p)){fig.line(p,[p[0],0],'ln d');fig.dot(p,'pt '+cls,9)}
+  fig.dot([p[0],0],'pt '+cls,7);if(txt&&fig.drin(p))fig.text(p,txt,'lb kl '+(cls==='gn'?'fh':'fr'),dx,dy)}
+
+/* 1 Gleichung als Aussageform */
+folie(TH,'Eine Gleichung ist wahr oder falsch',eng(figtxt('f1',
+ wahl('w1',['\\(2x + 3 = 9\\)','\\(x^2 = x + 6\\)','\\(\\frac{12}{x - 2} = 4\\)'])+
+ live('l1')+
+ st(1,'Eine <b>Gleichung</b> setzt zwei Terme gleich. Sie ist eine <b>Aussageform</b>: Erst mit einer Zahl für \\(x\\) wird sie wahr oder falsch.')+
+ st(2,'Nur wenn beide Seiten gleich viel wiegen, steht die Waage waagrecht. Diese \\(x\\) sind die <b>Lösungen</b>, zusammen die <b>Lösungsmenge</b> \\(L\\).')+
+ st(3,'<b>Grundmenge</b> \\(G\\): alle Zahlen, die in Frage kommen. <b>Definitionsmenge</b> \\(D\\): alle \\(x\\) aus \\(G\\), für die beide Seiten definiert sind.')+
+ formel(3,'\\(L \\subseteq D \\subseteq G\\)','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Das Gleichheitszeichen heisst nicht «ergibt»: Links und rechts steht <b>derselbe Wert</b>.'),
+ ctl(regler('r1','Einsetzen: \\(x\\)',-3,6,0,.5)))),4,r=>{
+  const svg=r.querySelector('#f1'),zg=new Fig(svg,322,468,72,1),S={v:0,x:0,k:0},e=r.querySelector('#r1');
+  const draw=()=>{const g=G1[S.v],x=+S.x.toFixed(3)+0,E=einsetzen(g,x),k=S.k;svg.replaceChildren();
+    waage(svg,E.def?kl((E.l-E.r)*2,-13,13):0,[g.lt,E.def?zk(E.l):'?'],[g.rt===zk(g.r(x))?'':g.rt,zk(g.r(x))],
+      E.def?[E.wahr?'wahre Aussage':'falsche Aussage',E.wahr?'fh':'fr']:['für x = '+zk(x)+' nicht definiert','fr']);
+    // Zahlengerade mit dem eingesetzten x, den Lösungen (ab Schritt 2) und den Definitionslücken (ab Schritt 3)
+    zg.line([-3.4,0],[6.5,0],'achse');svg.append(sv('path',{d:`M${zg.X([6.62,0])[0].toFixed(1)} 468 l-14 -6 v12 Z`,class:'achse-p'}));
+    for(let i=-3;i<=6;i++){const X=zg.X([i,0])[0];svg.append(sv('path',{d:`M${X} 462 v12`,class:'tick'}));svg.append(sv('text',{x:X,y:492,class:'az'},Fig.zahl(i,1)))}
+    svg.append(sv('text',{x:zg.X([6.62,0])[0]+4,y:492,class:'az ach re'},'x'));
+    if(k>=3)g.luecke.forEach(q=>{zg.dot([q,0],'zirkel',12);zg.text([q,0],'nicht in D','lb kl fr',0,-34)});
+    if(k>=2)g.L.forEach(q=>{zg.dot([q,0],'pt gn',10);zg.text([q,0],'Lösung','lb kl fh',0,-34)});
+    zg.dot([x,0],'pt drag',8);
+    mjHTML(r.querySelector('#l1'),(E.def?`\\(x = ${z(x)}\\): links \\(\\ca{${z(E.l)}}\\), rechts \\(\\cb{${z(E.r)}}\\). Die Aussage \\(${z(E.l)} = ${z(E.r)}\\) ist <b class="${E.wahr?'ch':'cr'}">${E.wahr?'wahr':'falsch'}</b>.`:
+      `\\(x = ${z(x)}\\): Links stünde eine Division durch null. <b class="cr">Nicht definiert.</b>`)+
+      (k>=2?`<br>\\(L = ${menge(g.L.map(q=>z(q)))}\\)`+(k>=3?`, \\(D = \\mathbb{R}${g.luecke.length?` \\setminus \\{${g.luecke.map(q=>z(q)).join(';\\ ')}\\}`:''}\\)`:''):''));
+    e.value=S.x};
+  sl(r,'r1',v=>{halt(S,'x');S.x=v;draw()});wahlAn(r,'w1',v=>{halt(S,'x');S.v=v;S.x=Math.round(S.x*2)/2;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===2&&p<2)tween(S,'x',G1[S.v].L[G1[S.v].L.length-1],1600,draw);
+    else if(k===3&&p<3){S.v=2;setWahl(r,'w1',2);tween(S,'x',2,1600,draw)}
+    else{halt(S,'x');S.x=Math.round(S.x*2)/2;draw()}}}});
+
+/* 2 Äquivalenzumformungen */
+folie(TH,'Äquivalenzumformungen: Die Schnittstelle bleibt',eng(figtxt('f2',
+ live('l2')+
+ st(1,'Jede Seite ist ein Graph: <b class="ca">links</b> \\(y = 2x + 3\\), <b class="cb">rechts</b> \\(y = 9\\). Die Lösung ist die <b>Stelle</b> \\(x\\), an der sie sich schneiden.')+
+ st(2,'<b>Beidseitig \\(-3\\):</b> Beide Graphen rutschen um \\(3\\) nach unten. Der Schnittpunkt rutscht mit, seine Stelle bleibt.')+
+ st(3,'<b>Beidseitig \\(:2\\):</b> Beide Graphen werden zur \\(x\\)-Achse hin gestaucht. Die Stelle bleibt wieder. Jetzt steht die Lösung da.')+
+ formel(3,'<span>Äquivalenzumformung: \\(L\\) bleibt gleich.</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Wer nur links \\(3\\) abzieht, verschiebt nur <b>einen</b> Graphen. Die Schnittstelle wandert: Das ist eine andere Gleichung.'),
+ ctl(regler('r2c','beidseitig plus \\(c\\)',-6,6,0,1,'c')+regler('r2m','beidseitig mal \\(m\\)',-1,1.5,1,.25)))),4,r=>{
+  const svg=r.querySelector('#f2'),fig=new Fig(svg),S={c:0,m:1,e:0,k:0},ec=r.querySelector('#r2c'),em=r.querySelector('#r2m');
+  const draw=()=>{const U=umformen(S.c,S.m,S.e),fehl=S.e>1e-9,nullmal=Math.abs(S.m)<1e-9;
+    fig.clear();fig.koord({x:[-2,7],y:[-10,16]}).achsen({dx:1,dy:2});
+    if(!fehl){fig.line([3,0],[3,15],'ln d');fig.line([3,-1.7],[3,-10],'ln d')}else fig.dot([3,0],'pt gn',7);
+    fig.kurve(x=>U.rb,-2,7,'kv b',2);fig.kurve(x=>U.la*x+U.lb,-2,7,nullmal?'kv d a':'kv a',2);
+    if(U.xs!==null){const P=[U.xs,U.rb];if(fehl&&fig.drin(P))fig.line(P,[U.xs,0],'ln d');if(fig.drin(P))fig.dot(P,fehl?'pt rt':'pt gn',9);
+      fig.dot([U.xs,0],fehl?'pt rt':'pt gn',8);fig.text([U.xs,0],'x = '+zk(U.xs),'lb kl '+(fehl?'fr':'fh'),46,U.rb<0?26:-24)}
+    mjHTML(r.querySelector('#l2'),nullmal?'\\(\\ca{0} = \\cb{0}\\)<br><b class="cr">Mal null:</b> Beide Graphen liegen auf der \\(x\\)-Achse. Jedes \\(x\\) wäre Lösung: keine Äquivalenzumformung.':
+      `\\(\\ca{${linTeX(U.la,U.lb)}} = \\cb{${z(U.rb)}}\\)<br>`+(fehl?`Schnittstelle \\(x = ${z(U.xs)}\\): <b class="cr">nicht mehr dieselbe Gleichung</b>`:
+        `\\(\\cc{c = ${z(S.c)}}\\), \\(m = ${z(S.m)}\\): Schnittpunkt \\((3 \\mid ${z(U.rb)})\\), die Stelle \\(x = 3\\) bleibt.`));
+    ec.value=S.c;em.value=S.m};
+  const ruhe=()=>halt(S,'c','m','e');
+  sl(r,'r2c',v=>{ruhe();S.e=0;S.c=v;draw()});sl(r,'r2m',v=>{ruhe();S.e=0;S.m=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;ruhe();const vor=k>p;
+    if(k<=1){S.c=0;S.m=1;S.e=0;draw()}
+    else if(k===2){S.m=1;S.e=0;if(vor)tween(S,'c',-3,1800,draw);else{S.c=-3;draw()}}
+    else if(k===3){S.c=-3;S.e=0;if(vor)tween(S,'m',.5,1800,draw);else{S.m=.5;draw()}}
+    else{S.c=0;S.m=1;if(vor){S.e=0;tween(S,'e',3,1800,draw)}else{S.e=3;draw()}}}}});
+
+/* 3 Quadrieren */
+folie(TH,'Quadrieren schafft Scheinlösungen',eng(figtxt('f3',
+ wahl('w3',['Ausgangsgleichung','quadriert'])+
+ live('l3')+
+ st(1,'<b class="ca">Links</b> die Wurzel, <b class="cb">rechts</b> eine Gerade: Für \\(c = 2\\) schneiden sich die Graphen <b>einmal</b>.')+
+ st(2,'<b>Quadrieren</b> beseitigt die Wurzel. Die neuen Graphen schneiden sich aber <b>zweimal</b>: Eine Stelle ist dazugekommen.')+
+ st(3,'Woher? Aus \\(a^2 = b^2\\) folgt \\(a = b\\) <b>oder</b> \\(a = -b\\). Die neue Stelle gehört zum gespiegelten Ast \\(-\\sqrt{x}\\) (grau).')+
+ formel(4,'<span>Nach dem Quadrieren: Probe in der Ausgangsgleichung.</span>','k2 k3')+
+ st(4,'<b class="cr">Scheinlösung:</b> Sie erfüllt die quadrierte Gleichung, aber nicht die Ausgangsgleichung.',false),
+ ctl(regler('r3','Zahl \\(c\\)',-1,6,2,.25,'c')))),4,r=>{
+  const svg=r.querySelector('#f3'),fig=new Fig(svg),S={v:0,c:2,k:0},e=r.querySelector('#r3');
+  const draw=()=>{const c=S.c,K=wurzelgl(c),k=S.k,q=S.v===1,sq=c===0?'x^2':`(${xm(c)})^2`;
+    fig.clear();fig.koord({x:[-1,11],y:[-4,10]}).achsen({dx:1,dy:2});
+    if(q){fig.kurve(x=>(x-c)**2,-1,11,'kv b');fig.kurve(x=>x,-1,11,'kv a',2);
+      K.forEach(o=>{if(fig.drin([o.x,o.x])){fig.line([o.x,o.x],[o.x,0],'ln d');fig.dot([o.x,o.x],'pt',8)}fig.dot([o.x,0],'pt',7)})}
+    else{if(k>=3)fig.kurve(x=>-Math.sqrt(x),0,11,'kv g d');
+      fig.kurve(x=>x-c,-1,11,'kv b',2);fig.kurve(x=>Math.sqrt(x),0,11,'kv a');
+      K.forEach(o=>{if(o.echt)stelle(fig,[o.x,o.l],'gn',k>=2&&K.filter(m=>m.echt).length===1?'Lösung':'',0,-28);
+        else if(k>=2){fig.line([o.x,o.l],[o.x,o.r],'rail');fig.dot([o.x,o.l],'pt pa',7);fig.dot([o.x,o.r],k>=3?'pt g':'pt pb',7);fig.dot([o.x,0],'pt rt',8);
+          fig.text([o.x,o.r],'Scheinlösung','lb kl li fr',14,28)}})}
+    let t=`\\(\\ca{\\sqrt{x}} = \\cb{${xm(c)}}\\)`+(k>=2||q?` &nbsp;·&nbsp; quadriert: \\(\\ca{x} = \\cb{${sq}}\\)`:'');
+    if(k>=2)t+='<br>'+(K.length?K.map(o=>`\\(x ${gz(o.x)} ${z(o.x)}\\): \\(${z(o.l)} ${o.echt?'=':'\\neq'} ${z(o.r)}\\), <b class="${o.echt?'ch':'cr'}">${o.echt?'Lösung':'Scheinlösung'}</b>`).join('<br>'):'Auch die quadrierte Gleichung hat keine Lösung.')+
+      ` &nbsp;·&nbsp; \\(L ${K.every(o=>glatt(o.x))?'=':'\\approx'} ${menge(K.filter(o=>o.echt).map(o=>z(o.x)))}\\)`;
+    mjHTML(r.querySelector('#l3'),t);e.value=S.c};
+  sl(r,'r3',v=>{halt(S,'c');S.c=v;draw()});wahlAn(r,'w3',v=>{S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;const v=k===2?1:0;if(k!==p&&k<=3){S.v=v;setWahl(r,'w3',v)}draw()}}});
+
+/* 4 Dividieren und Multiplizieren mit einem Term */
+folie(TH,'Vorsicht mit Termen: dividieren, multiplizieren',eng(figtxt('f4',
+ wahl('w4',['durch \\(x\\) dividieren','mit \\((x - p)\\) multiplizieren'])+
+ live('l4')+dyn(1,'t4a')+dyn(2,'t4b')+dyn(3,'t4c')+
+ formel(4,'<span>Dividieren kann Lösungen verlieren, Multiplizieren kann welche erfinden.</span>','k2 k3')+
+ st(4,'Beides geschieht dort, wo der Term <b class="cr">null</b> wird.',false),
+ ctl(regler('r4','Zahl \\(p\\)',-3,3,2,.5,'c')+wahl('w4n',['vorher','nachher','richtig'],'kl')))),4,r=>{
+  const svg=r.querySelector('#f4'),fig=new Fig(svg),S={v:0,p:2,n:0,k:0},e=r.querySelector('#r4'),q=id=>r.querySelector(id);
+  const draw=()=>{const p=S.p,n=S.n,T=text4(S.v,p);let t;fig.clear();
+    if(S.v===0){const G=divGl(p);fig.koord({x:[-4,4],y:[-6,10]}).achsen({dx:1,dy:2});
+      if(n===0){fig.kurve(x=>p*x,-4,4,'kv b',2);fig.kurve(x=>x*x,-4,4,'kv a');G.L.forEach(x=>stelle(fig,[x,x*x]));
+        t=`\\(\\ca{x^2} = \\cb{${pxTeX(p)}}\\) &nbsp;·&nbsp; \\(L = ${menge(G.L.map(x=>z(x)))}\\)`}
+      else if(n===1){fig.kurve(x=>p,-4,4,'kv b',2);fig.kurve(x=>x,-4,4,'kv a',2);stelle(fig,[p,p]);
+        G.verloren.forEach(x=>{fig.dot([x,0],'zirkel',13);fig.text([x,0],'verloren','lb kl fr',p>0?-62:62,p>0?-26:26)});
+        t=`\\(\\ca{x} = \\cb{${z(p)}}\\) &nbsp;·&nbsp; nur noch \\(x = ${z(p)}\\)`}
+      else{fig.kurve(x=>x*x-p*x,-4,4,'kv');G.L.forEach(x=>fig.dot([x,0],'pt gn',9));
+        t=`\\(${p===0?'x \\cdot x':`x\\,(${xm(p)})`} = 0\\) &nbsp;·&nbsp; \\(L = ${menge(G.L.map(x=>z(x)))}\\)`}}
+    else{const G=mulGl(p);fig.koord({x:[-4,4],y:[-6,6]}).achsen({dx:1,dy:2});
+      if(n!==1){const li=p>1.9;fig.line([p,-6],[p,6],'rail');fig.text([p,n===0&&li?5.3:-5.3],'x = '+zk(p)+' nicht in D','lb kl fr',li?-100:100,0)}
+      if(n===0){fig.kurve(x=>1/(x-p),-4,4,'kv b',320);fig.kurve(x=>x*x/(x-p),-4,4,'kv a',320);G.L.forEach(x=>stelle(fig,[x,1/(x-p)]));
+        t=`\\(\\ca{\\frac{x^2}{${xm(p)}}} = \\cb{\\frac{1}{${xm(p)}}}\\) &nbsp;·&nbsp; \\(D = \\mathbb{R} \\setminus \\{${z(p)}\\}\\)`}
+      else{fig.kurve(x=>1,-4,4,'kv b',2);fig.kurve(x=>x*x,-4,4,'kv a');
+        G.kand.forEach(x=>{const s=G.schein.includes(x);if(n===1){fig.line([x,1],[x,0],'ln d');fig.dot([x,1],'pt',8);fig.dot([x,0],'pt',7)}
+          else stelle(fig,[x,1],s?'rt':'gn',s?'Scheinlösung':'',x<0?-84:84,25)});
+        t='\\(\\ca{x^2} = \\cb{1}\\) &nbsp;·&nbsp; '+(n===1?'Kandidaten \\(-1\\) und \\(1\\)':`\\(L = ${menge(G.L.map(x=>z(x)))}\\)`)}}
+    mjHTML(q('#l4'),t);['a','b','c'].forEach((m,i)=>mjHTML(q('#t4'+m),T[i]));e.value=S.p};
+  sl(r,'r4',v=>{S.p=v;draw()});wahlAn(r,'w4',v=>{S.v=v;S.p=v?1:2;draw()});wahlAn(r,'w4n',v=>{S.n=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k!==p&&k<=3){S.n=Math.max(0,k-1);setWahl(r,'w4n',S.n)}draw()}}});
+
+/* 5 Typ erkennen */
+folie(TH,'Den Typ erkennen: Wo steht die Unbekannte?',eng(figtxt('f5',
+ chips('w5',B5.map(b=>`\\(${b.tex}\\)`))+
+ live('l5')+
+ st(1,'Vor dem Rechnen steht <b>eine</b> Frage: <b>Wo steht \\(x\\)?</b>')+
+ st(2,'Der Baum fragt zuerst nach den auffälligen Stellen: Nenner, Wurzel, Exponent, Logarithmus, Betrag.')+
+ st(3,'Steht \\(x\\) nur in Potenzen, entscheidet die Form. Zu jedem Typ gehört eine <b>Methode</b>.')+
+ formel(3,'Der Typ bestimmt die Methode.','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> \\(x^4 = 16\\) und \\(4^x = 16\\) sehen ähnlich aus. Basis oder Exponent? <b>Mischformen</b> brauchen zwei Werkzeuge nacheinander.'),'')),4,r=>{
+  const svg=r.querySelector('#f5'),S={v:0,t:0,k:0},Y=i=>62+i*52;
+  const draw=()=>{const b=B5[S.v],ziel=b.typ,k=S.k,da=S.t>=ziel-1e-9;svg.replaceChildren();
+    svg.append(sv('text',{x:430,y:26,class:'lb gr'},b.txt));
+    TYP.forEach((T,i)=>{const y=Y(i),vorbei=i<Math.min(Math.floor(S.t+1e-9),ziel),treffer=da&&i===ziel,fragt=!da&&i===Math.floor(S.t+1e-9);
+      svg.append(sv('rect',{x:14,y,width:284,height:40,rx:6,class:treffer||fragt?'sq-a':vorbei?'ghost':'sq-c'}));
+      svg.append(sv('text',{x:156,y:y+20,class:'lb kl'+(vorbei?' g0':'')},T[0]));
+      if(i<TYP.length-1&&i<8)svg.append(sv('path',{d:`M156 ${y+40} v12`,class:vorbei?'ln':'ln kons'}));
+      if(treffer)svg.append(sv('rect',{x:352,y,width:500,height:40,rx:6,class:'sq-h'}));
+      svg.append(sv('path',{d:`M298 ${y+20} H352`,class:treffer?'ln':'ln kons'}));
+      svg.append(sv('text',{x:325,y:y+8,class:'az'},treffer?'ja':vorbei?'nein':''));
+      svg.append(sv('text',{x:364,y:y+20,class:'lb kl li'+(treffer?'':' g0')},T[1]));
+      if(k>=3||treffer)svg.append(sv('text',{x:548,y:y+21,class:'az li'+(treffer?' dk':'')},T[2]))});
+    mjHTML(r.querySelector('#l5'),`\\(${b.tex}\\)`+(da?`<br><b>${TYP[ziel][1]}</b>`+(b.misch?', nach der Substitution \\(u = 2^x\\) quadratisch':'')+(k>=3?` &nbsp;·&nbsp; \\(L = ${menge(b.L.map(x=>z(x)))}\\)`:''):'<br>Wo steht \\(x\\)?'))};
+  const lauf=v=>{S.v=v;setWahl(r,'w5',v);halt(S,'t');S.t=0;tween(S,'t',B5[v].typ,350+260*B5[v].typ,draw)};
+  wahlAn(r,'w5',lauf);S.t=B5[0].typ;draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)lauf(S.v);else if(k===4&&p<4)lauf(9);else draw()}}});
+
+/* 6 Drei Strategien */
+folie(TH,'Drei Strategien: isolieren, faktorisieren, substituieren',eng(figtxt('f6',
+ wahl('w6',['isolieren','faktorisieren','Substitution'])+
+ live('l6')+dyn(1,'t6a')+dyn(2,'t6b')+dyn(3,'t6c')+
+ formel(4,'<span>\\(x\\) einmal: isolieren. Mehrmals: Produkt \\(= 0\\) oder Substitution.</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Nach einer Substitution ist \\(u\\) nicht die Lösung. Am Schluss zurück zu \\(x\\).',false),
+ ctl(regler('r6','Zahl \\(c\\)',0,128,54,2,'c')))),4,r=>{
+  const svg=r.querySelector('#f6'),fig=new Fig(svg),S={v:0,c:54,k:0},e=r.querySelector('#r6'),q=id=>r.querySelector(id),BOX=[56,150,836,548];
+  const B=[{x:[-2,6],y:[-40,140],dy:20},{x:[-4,4],y:[-12,12],dy:4},{x:[-3,4],y:[-12,12],dy:4}];
+  const draw=()=>{const v=S.v,k=S.k,G=strategie(v,S.c),b=v===2&&S.c<-3?{x:[-3,4],y:[-28,12],dy:4}:B[v];fig.clear();kette(svg,G.kette,k);
+    fig.koord({x:b.x,y:b.y,box:BOX}).achsen({dx:1,dy:b.dy});
+    if(v===0||(v===1&&k<1)){fig.kurve(G.r,b.x[0],b.x[1],'kv b',v?2:2);fig.kurve(G.l,b.x[0],b.x[1],'kv a');
+      G.L.forEach(x=>{if(v===0)stelle(fig,[x,G.r(x)],'gn',k>=3?'x '+(glatt(x)?'= ':'≈ ')+zk(x):'',-52,-22);else if(fig.drin([x,G.r(x)]))fig.dot([x,G.r(x)],'pt',7)})}
+    else{fig.kurve(G.d,b.x[0],b.x[1],'kv',400);if(k>=3)G.L.forEach(x=>{if(x>=b.x[0]&&x<=b.x[1])fig.dot([x,0],'pt gn',9)})}
+    mjHTML(q('#l6'),`\\(${G.gl}\\)`+(v===0||(v===1&&k<1)?' &nbsp;·&nbsp; <span class="ca">linke</span> und <span class="cb">rechte</span> Seite':' &nbsp;·&nbsp; Graph von «links minus rechts»'));
+    ['a','b','c'].forEach((m,i)=>mjHTML(q('#t6'+m),G.text[i]));e.value=S.c};
+  sl(r,'r6',v=>{S.c=v;draw()});
+  wahlAn(r,'w6',v=>{S.v=v;const R=R6[v];e.min=R.min;e.max=R.max;e.step=R.step;S.c=R.val;draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 7 Probe und Lösungsmenge */
+folie(TH,'Probe und Lösungsmenge: keine, eine, alle',eng(figtxt('f7',
+ wahl('w7',['eine','zwei','keine','alle'])+
+ live('l7')+
+ st(1,'<b>Probe:</b> Den Kandidaten in die <b>Ausgangsgleichung</b> einsetzen und beide Seiten <b>getrennt</b> ausrechnen. Erst am Schluss vergleichen.')+
+ st(2,'Die <b>Lösungsmenge</b> zählt alle Lösungen auf: \\(L = \\{4\\}\\) oder \\(L = \\{-1;\\ 2\\}\\).')+
+ st(3,'<b>Parallele</b> Graphen schneiden sich nie. Beim Umformen fällt \\(x\\) weg, es bleibt eine falsche Aussage: \\(L = \\{\\,\\}\\).')+
+ st(4,'<b>Deckungsgleiche</b> Graphen: Es bleibt eine wahre Aussage. Jedes \\(x\\) ist Lösung: \\(L = \\mathbb{R}\\).')+
+ formel(4,'<span><b class="cr">Achtung:</b> \\(0 = 0\\) heisst nicht \\(x = 0\\).</span>','k2 k3'),
+ ctl(regler('r7','Kandidat \\(x\\)',-2,6,1,.5)))),4,r=>{
+  const svg=r.querySelector('#f7'),fig=new Fig(svg),S={v:0,x:1,k:0},e=r.querySelector('#r7');
+  const draw=()=>{const g=G7[S.v],k=S.k,x=+S.x.toFixed(3)+0,E=einsetzen(g,x),A=[x,E.l],Bp=[x,E.r];
+    fig.clear();fig.koord({x:g.bx,y:g.by}).achsen({dx:1,dy:2});
+    fig.kurve(g.r,g.bx[0],g.bx[1],'kv b',S.v===1?2:2);fig.kurve(g.l,g.bx[0],g.bx[1],g.L==='alle'?'kv d a':'kv a',200);
+    if(k>=2&&g.L!=='alle')g.L.forEach(q=>stelle(fig,[q,g.l(q)]));
+    if(k>=1&&x>=g.bx[0]&&x<=g.bx[1]){if(E.wahr){if(fig.drin(A)){fig.line(A,[x,0],'ln d');fig.dot(A,'pt gn',9)}}
+      else{if(fig.drin(A)&&fig.drin(Bp))fig.line(A,Bp,'rail');if(fig.drin(A))fig.dot(A,'pt pa',8);if(fig.drin(Bp))fig.dot(Bp,'pt pb',8)}
+      fig.dot([x,0],'pt drag',8)}
+    mjHTML(r.querySelector('#l7'),`\\(\\ca{${g.tex.split(' = ')[0]}} = \\cb{${g.tex.split(' = ')[1]}}\\)`+
+      (k>=1?`<br>Probe \\(x = ${z(x)}\\): links \\(\\ca{${g.le(x)} = ${z(E.l)}}\\), rechts \\(\\cb{${g.re(x)} = ${z(E.r)}}\\): <b class="${E.wahr?'ch':'cr'}">${E.wahr?'wahr':'falsch'}</b>`:'')+
+      (k>=2?`<br>\\(L = ${mengeL(g.L)}\\)`+(g.rest&&k>=3?`, denn ohne \\(x\\) bleibt \\(${g.rest}\\)`:''):''));
+    e.value=S.x};
+  const zu=v=>{S.v=v;setWahl(r,'w7',v);draw()};
+  sl(r,'r7',v=>{halt(S,'x');S.x=v;draw()});wahlAn(r,'w7',zu);draw();
+  return {onStep:(k,p)=>{S.k=k;halt(S,'x');S.x=Math.round(S.x*2)/2;
+    if(k===1&&p<1){S.v=0;setWahl(r,'w7',0);S.x=1;tween(S,'x',4,2000,draw)}
+    else if(k===3&&k!==p)zu(2);else if(k===4&&p<4)zu(3);else draw()}}});
+
+/* 8 Grafisch und numerisch: Vorzeichenwechsel in der Tabelle des Rechners */
+folie(TH,'Kein Rechenweg? Graph und Tabelle',eng(figtxt('f8',
+ wahl('w8',['linke Lösung','rechte Lösung'])+
+ live('l8')+
+ st(1,'In \\(2^x = x + 3\\) steht \\(x\\) im Exponenten <b>und</b> ausserhalb: Kein Rechenweg isoliert \\(x\\). Der Graph zeigt <b>zwei</b> Schnittstellen.')+
+ st(2,'<b>Am Rechner:</b> Taste <b>table</b>, bei <b>f(x)=</b> «links minus rechts» eintippen. Wo das <b>Vorzeichen wechselt</b>, kreuzen sich die Graphen.')+
+ st(3,'<b>Verfeinern:</b> Start auf die Zeile vor dem Wechsel, Step \\(0.1\\).')+
+ st(4,'Nochmals mit Step \\(0.01\\). <b class="cr">Achtung:</b> Die Tabelle findet nur, was sie trifft. Darum zuerst der Graph.')+
+ formel(4,'<span>Vorzeichenwechsel: Lösung dazwischen</span>','k2 k3'),
+ ctl(regler('r8','Start',-5,3,-4,.01)+wahl('w8s',['Step 1','Step 0.1','Step 0.01'],'kl')))),4,r=>{
+  const svg=r.querySelector('#f8'),fig=new Fig(svg),e=r.querySelector('#r8'),STEP=[1,.1,.01],BOX=[62,16,560,580],WEIT=[-5,4,-3,10];
+  const S={nr:0,st:0,start:START8[0],k:0,x0:WEIT[0],x1:WEIT[1],y0:WEIT[2],y1:WEIT[3]};
+  // Ausschnitt zur Tabelle: bei Step 1 die ganze Gegend, sonst die 21 Zeilen mit etwas Rand
+  const sicht=()=>{if(S.st===0||S.k<2)return WEIT;const w=20*STEP[S.st],a=S.start,Y=[a,a+w].flatMap(x=>[F8(x),G8(x)]),lo=Math.min(...Y),hi=Math.max(...Y),m=Math.max(hi-lo,1e-6)*.2;
+    return [a-w*.1,a+w*1.1,lo-m,hi+m]};
+  const fahr=lauf=>{const Z=sicht();['x0','x1','y0','y1'].forEach((n,i)=>{if(lauf)tween(S,n,Z[i],1600,draw);else{halt(S,n);S[n]=Z[i]}});if(!lauf)draw()};
+  const draw=()=>{const step=STEP[S.st],T=tabelle(D8,S.start,step),i=wechsel(T),k=S.k,null_=i>=0&&T[i].y===0;
+    fig.clear();fig.koord({x:[S.x0,S.x1],y:[S.y0,S.y1],box:BOX});
+    if(k>=2&&i>=0&&!null_)fig.band(T[i].x,T[i+1].x,'wgn');
+    fig.achsen({yl:S.y1<0?'':'y'});
+    if(k>=2)T.forEach(q=>{if(q.x>=S.x0&&q.x<=S.x1&&q.y!==0)fig.line([q.x,F8(q.x)],[q.x,G8(q.x)],'dif '+(q.y>0?'p':'n'))});
+    fig.kurve(G8,S.x0,S.x1,'kv b',2);fig.kurve(F8,S.x0,S.x1,'kv a');
+    if(k>=2){const a=i<0?0:kl(i-3,0,T.length-7);
+      anzeige(svg,584,30,['Start='+z(S.start,6),'Step='+z(step,6),TAB_KOPF,...T.slice(a,a+7).map(q=>tabZeile(q.x,q.y))],{mark:i<0?-1:null_?3+i-a:[3+i-a,4+i-a],grau:[0,1,2]})}
+    mjHTML(r.querySelector('#l8'),k<2?'\\(\\ca{2^x} = \\cb{x + 3}\\)<br>Wo liegt <span class="ca">Blau</span> über <span class="cb">Orange</span>, wo darunter?':
+      '\\(f(x) = \\ca{2^x} - \\cb{(x + 3)}\\) &nbsp;·&nbsp; <span class="ca">positiv</span>, <span class="cb">negativ</span><br>'+
+      (i<0?'<span class="cr">Diese Tabelle trifft keinen Vorzeichenwechsel: Start oder Step ändern.</span>':null_?`\\(f(${z(T[i].x,6)}) = 0\\): genau getroffen, \\(x = ${z(T[i].x,6)}\\)`:
+        `Wechsel zwischen \\(${z(T[i].x,6)}\\) und \\(${z(T[i+1].x,6)}\\)`+(S.st===2?`: \\(x \\approx ${z(naeher({lo:T[i].x,hi:T[i+1].x,ylo:T[i].y,yhi:T[i+1].y}),6)}\\)`:': Lösung dazwischen')));
+    e.value=S.start};
+  // Stufe wählen: feiner → Start auf die Zeile vor dem Wechsel der jetzigen Tabelle; gröber → Start auf das gröbere Raster
+  const stufe=(st,lauf)=>{if(st>S.st){for(let j=S.st;j<st;j++){const T=tabelle(D8,S.start,STEP[j]),i=wechsel(T);if(i>=0)S.start=T[i].x}}
+    else if(st<S.st)S.start=st===0?START8[S.nr]:+(Math.floor(S.start/STEP[st]+1e-9)*STEP[st]).toFixed(6);
+    S.st=st;setWahl(r,'w8s',st);fahr(lauf)};
+  // von vorn bis zur Stufe st (Schritte der Folie, Wechsel der Lösung)
+  const neu=(st,lauf)=>{const E=einkreisenVZ(D8,START8[S.nr],STEP.slice(0,st+1));S.start=E.length>st?E[st].start:START8[S.nr];S.st=st;setWahl(r,'w8s',st);fahr(lauf)};
+  sl(r,'r8',v=>{const step=STEP[S.st];S.start=+(Math.round(v/step)*step).toFixed(6)+0;fahr(false)});
+  wahlAn(r,'w8s',st=>stufe(st,true));wahlAn(r,'w8',v=>{S.nr=v;neu(S.st,false)});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k>=2&&k!==p)neu(k-2,k>p);else if(k<2)neu(0,false);else draw()}}});
+
+/* 9 Parameter */
+folie(TH,'Gleichungen mit Parameter: Fälle unterscheiden',eng(figtxt('f9',
+ wahl('w9',['linear A','linear B','quadratisch'])+
+ live('l9')+
+ st(1,'Ein <b>Parameter</b> \\(\\cc{k}\\) steht für eine feste, noch offene Zahl. Gelöst wird nach \\(x\\). Schiebe \\(k\\): Die Lösung wandert.')+
+ dyn(2,'t9a')+dyn(3,'t9b')+
+ formel(4,'<span>Nie durch einen Term teilen, der null sein kann: Fälle trennen.</span>','k2 k3')+
+ st(4,'Bei «quadratisch» entscheidet \\(k\\) sogar über die <b>Anzahl</b> der Lösungen.',false),
+ ctl(regler('r9','Parameter \\(k\\)',-3,5,3,.25,'c')))),4,r=>{
+  const svg=r.querySelector('#f9'),fig=new Fig(svg),S={v:0,kp:3,k:0},e=r.querySelector('#r9'),q=id=>r.querySelector(id);
+  const draw=()=>{const v=S.v,kp=+S.kp.toFixed(3)+0,P=param(v,kp),T=paramText(v,kp);fig.clear();
+    if(v<2){const l=x=>P.li[0]*x+P.li[1],re=x=>P.re[0]*x+P.re[1];fig.koord({x:[-6,8],y:[-8,10]}).achsen({dx:2,dy:2});
+      fig.kurve(re,-6,8,'kv b',2);fig.kurve(l,-6,8,P.fall==='alle'?'kv d a':'kv a',2);
+      if(P.fall==='eine')stelle(fig,[P.L[0],l(P.L[0])],'gn','x '+(glatt(P.L[0])?'= ':'≈ ')+zk(P.L[0]),-58,-20);
+      else fig.text([1,8.6],P.fall==='alle'?'deckungsgleich':'parallel','lb kl '+(P.fall==='alle'?'fh':'fr'))}
+    else{fig.koord({x:[-3,5],y:[-4,6]}).achsen({dx:1,dy:1});fig.kurve(x=>kp,-3,5,'kv b',2);fig.kurve(x=>x*x-2*x,-3,5,'kv a');
+      P.L.forEach(x=>stelle(fig,[x,kp]));if(!P.L.length)fig.text([1,kp],'kein Schnittpunkt','lb kl fr',0,-24)}
+    mjHTML(q('#l9'),`\\(${T.gl}\\)`+(S.k>=2?`<br>\\(${T.form}\\): ${T.schluss}`:`<br>${P.fall==='alle'?'jedes \\(x\\) ist Lösung':P.fall==='keine'?'keine Lösung':P.fall==='zwei'?'zwei Lösungen':'eine Lösung'}`));
+    mjHTML(q('#t9a'),T9[v][0]);mjHTML(q('#t9b'),T9[v][1]);e.value=S.kp};
+  sl(r,'r9',v=>{halt(S,'kp');S.kp=v;draw()});wahlAn(r,'w9',v=>{halt(S,'kp');S.v=v;S.kp=Math.round(S.kp*4)/4;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;halt(S,'kp');S.kp=Math.round(S.kp*4)/4;
+    if(k===1&&p<1){S.kp=3;tween(S,'kp',-1,2600,draw)}
+    else if(k===3&&p<3)tween(S,'kp',S.v<2?1:-1,2000,draw);
+    else if(k===4&&p<4){S.v=2;setWahl(r,'w9',2);S.kp=3;tween(S,'kp',-2,3200,draw)}
+    else draw()}}});
+
+/* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
+const AUF=["Wähle \\(x^2 = x + 6\\) und suche alle \\(x\\), für die die Waage waagrecht steht. Was zeigt sie bei \\(x = -3\\)?",
+  "Löse \\(4x - 5 = 7\\) mit zwei Äquivalenzumformungen. Was geschieht dabei mit den Graphen beider Seiten?",
+  "Löse \\(\\sqrt{x} = x - 6\\). Welcher Kandidat ist eine Scheinlösung? Kontrolliere mit \\(c = 6\\).",
+  "Jemand teilt \\(x^2 = 3x\\) durch \\(x\\) und erhält \\(x = 3\\). Was fehlt? Löse auch \\(\\dfrac{x^2}{x - 2} = \\dfrac{4}{x - 2}\\).",
+  "Bestimme den Typ, ohne zu rechnen: \\(\\dfrac{4}{x} = x - 3\\), \\(\\ 7 \\cdot 3^x = 63\\), \\(\\ x^5 = 32\\), \\(\\ |2x + 1| = 7\\).",
+  "Welche Strategie passt? Löse \\(3\\,(x + 2)^2 = 75\\), \\(\\ x^3 = 16x\\) und \\(\\ x^4 - 10x^2 + 9 = 0\\).",
+  "Bestimme die Lösungsmenge von \\(4\\,(x - 1) = 4x + 2\\) und von \\(2\\,(3x - 1) = 6x - 2\\). Wie liegen die Graphen?",
+  "Kreise die rechte Lösung von \\(2^x = x + 3\\) mit der Tabelle auf \\(0.01\\) genau ein. Beginne mit Start \\(0\\), Step \\(1\\).",
+  "Für welches \\(k\\) hat \\(kx + 4 = 2x + k\\) keine Lösung? Gib die Lösung für alle anderen \\(k\\) an."];
+const LOE=["\\(x = -2\\): \\(4 = 4\\). \\(x = 3\\): \\(9 = 9\\). Also \\(L = \\{-2;\\ 3\\}\\). Bei \\(x = -3\\) steht links \\(9\\), rechts \\(3\\): eine falsche Aussage.",
+  "Beidseitig \\(+5\\): \\(4x = 12\\), beide Graphen rücken um \\(5\\) nach oben. Beidseitig \\(:4\\): \\(x = 3\\), beide werden gestaucht. Die Schnittstelle \\(x = 3\\) bleibt.",
+  "Quadriert: \\(x = x^2 - 12x + 36\\), also \\(x^2 - 13x + 36 = 0\\) mit \\(x = 4\\) oder \\(x = 9\\). Probe: \\(\\sqrt{4} = 2\\), aber \\(4 - 6 = -2\\): Scheinlösung. \\(\\sqrt{9} = 3 = 9 - 6\\). \\(L = \\{9\\}\\)",
+  "\\(x = 0\\) ging verloren: \\(x\\,(x - 3) = 0\\), \\(L = \\{0;\\ 3\\}\\). Zweite Gleichung: \\(D = \\mathbb{R} \\setminus \\{2\\}\\), \\(x^2 = 4\\) gibt \\(x = \\pm 2\\), aber \\(2 \\notin D\\). \\(L = \\{-2\\}\\)",
+  "Rational (\\(x\\) im Nenner), exponentiell (\\(x\\) im Exponenten), Potenzgleichung (\\(x\\) in der Basis), Betragsgleichung (\\(x\\) im Betrag).",
+  "Isolieren: \\((x + 2)^2 = 25\\), \\(x + 2 = \\pm 5\\), \\(L = \\{-7;\\ 3\\}\\). Faktorisieren: \\(x\\,(x - 4)(x + 4) = 0\\), \\(L = \\{-4;\\ 0;\\ 4\\}\\). Substitution \\(u = x^2\\): \\(u = 1\\) oder \\(u = 9\\), \\(L = \\{-3;\\ -1;\\ 1;\\ 3\\}\\)",
+  "\\(4x - 4 = 4x + 2\\) führt auf \\(-4 = 2\\): falsch, \\(L = \\{\\,\\}\\), die Graphen sind parallel. \\(6x - 2 = 6x - 2\\) ist für jedes \\(x\\) wahr: \\(L = \\mathbb{R}\\), die Graphen sind deckungsgleich.",
+  "Step \\(1\\): Wechsel zwischen \\(2\\) und \\(3\\). Start \\(2\\), Step \\(0.1\\): zwischen \\(2.4\\) und \\(2.5\\). Start \\(2.4\\), Step \\(0.01\\): zwischen \\(2.44\\) und \\(2.45\\). Also \\(x \\approx 2.44\\).",
+  "Sortiert: \\((k - 2)\\,x = k - 4\\). Für \\(k = 2\\) steht da \\(0 \\cdot x = -2\\): \\(L = \\{\\,\\}\\). Für \\(k \\neq 2\\) ist \\(x = \\dfrac{k - 4}{k - 2}\\)."];
+// Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema. TS: Kürzel → [Pfad ab Repo-Wurzel ohne .html, Linktext]
+const TS={g:['schwerpunkt/s2-1-grundlagen','2.1 Grundlagen'],l:['grundlagen/g2-2a-lineare-gleichungen','Grundlagenfach 2.2a Lineare Gleichungen']};
+const STOFF=[['g','definition'],['g','einstieg'],['g','anim-scheinloesung'],['g','definition'],['g','darstellungen'],['g','theorie'],['g','theorie'],['g','theorie'],['l','parameter']];
+const stoffHref=i=>'../'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
+SL.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
+  <h1>${s.title}</h1><div class="body">${s.html}</div>
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
+  deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
+  {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
+   let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
+   x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
+});
+let cur=0;
+/* Folienindex: je Thema ein Eintrag */
+const idx=document.getElementById('index'),idxKnopf=document.getElementById('idx');
+const wahlListe=document.getElementById('folienwahl');
+{const h=document.createElement('div');h.className='sek';h.textContent=SL[0].sec;idx.append(h);
+ const g=document.createElement('optgroup');g.label=SL[0].sec;wahlListe.append(g);
+ SL.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="nr">'+(i+1)+'</span><span class="t"></span>';
+  mjHTML(b.querySelector('.t'),s.title);b.addEventListener('click',()=>{go(i);b.blur()});idx.append(b);
+  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' · '+s.title.replace(/<[^>]*>/g,'');g.append(o)})}
+wahlListe.addEventListener('change',()=>{go(+wahlListe.value);wahlListe.blur()});
+
+function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
+function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
+function ui(){const s=SL[cur];pos.textContent=`Thema ${cur+1} / ${SL.length} · Schritt ${s.step} / ${s.n}`;
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});wahlListe.value=String(cur);
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=s.n}
+function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
+  s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
+  if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
+document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
+document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
+document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m)go(+m[1]-1)}   // Vorwahl aus der Themenseite: gleichungen-strategie.html#thema=5
+ui();
+/* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
+{const zeigen=()=>document.body.classList.add('mj');
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){
+    MathJax.startup.promise.then(()=>{MJ=true;MJ_EL.forEach(el=>mjHTML(el,el._mj));return MathJax.typesetPromise([deck])})
+      .catch(e=>console.error(e)).finally(zeigen)}
+  else zeigen();
+  setTimeout(zeigen,4000)}
+</script>
+</body>
+</html>

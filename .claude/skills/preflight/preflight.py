@@ -12,6 +12,7 @@ Zwei Stufen:
      verify_termtrainer.js, verify_gesetzetrainer.js, verify_systemtrainer.js, verify_standardabweichung.js,
      verify_boxplot.js (Selbsttests der Werkzeuge und Simulationen), verify_praesentationen.js,
      verify_sinussatz-cosinussatz.js, verify_planimetrie.js (Praesentationen)
+     sowie je ein Selbsttest der 14 Praesentationen zum Schwerpunktfach (verify_polynomfunktionen.js usw.)
    - build-suchindex.py --check (Suchindex aktuell? veraltet = WARN, kein Blocker)
    - build-seo.py --check      (Metadaten/Footer/sitemap aktuell? veraltet = WARN, Footer ausserhalb der Marken = FEHLER)
    - check_identifier_collisions.py (Symbol-Kollisionen mit mathlib/nav; ohne npm)
@@ -345,7 +346,9 @@ def run_deep(file_args, rep):
     # verify_praesentationen.js prueft alle Praesentationen (Laufzeit, Formelsatz der Skript-Texte)
     for name in ("strategietrainer", "rechentrainer", "einheitskreistrainer", "termtrainer", "gesetzetrainer", "systemtrainer", "parabeltrainer", "standardabweichung", "boxplot",
                  "praesentationen", "sinussatz-cosinussatz", "einheitskreis", "schraegbild", "planimetrie", "winkeltrainer", "kongruenztrainer",
-                 "zehnerpotenztrainer", "parametertrainer", "steckbrieftrainer", "kennzahlentrainer", "kurzserien"):
+                 "zehnerpotenztrainer", "parametertrainer", "steckbrieftrainer", "kennzahlentrainer", "kurzserien",
+                 "terme-strukturen", "potenzen", "logarithmen", "gleichungen-strategie", "gleichungstypen", "funktionen-transformationen", "potenz-wurzelfunktionen",
+                 "polynomfunktionen", "exponential-logarithmusfunktionen", "trigonometrische-funktionen", "betragsfunktionen", "raumgeometrie-grundlagen", "stereometrie", "vektorgeometrie"):
         et = scripts / f"verify_{name}.js"
         if not et.is_file():
             continue

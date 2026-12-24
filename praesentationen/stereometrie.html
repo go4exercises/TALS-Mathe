@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stereometrie</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Dreizehn Themen zu Prisma, Zylinder, Pyramide, Kegel, Stumpf und Kugel: drehbare Körper, Abwicklungen, Cavalieri und Ähnlichkeit, je mit Auftrag und Lösung.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/stereometrie.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Stereometrie — Präsentation: Prisma, Zylinder, Pyramide, Kegel, Stumpf, Kugel">
+<meta property="og:description" content="Dreizehn Themen zu Prisma, Zylinder, Pyramide, Kegel, Stumpf und Kugel: drehbare Körper, Abwicklungen, Cavalieri und Ähnlichkeit, je mit Auftrag und Lösung.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/praesentationen/stereometrie.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/praesentationen/stereometrie.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/praesentationen/stereometrie.html",
+   "name": "Stereometrie — Präsentation: Prisma, Zylinder, Pyramide, Kegel, Stumpf, Kugel",
+   "description": "Dreizehn Themen zu Prisma, Zylinder, Pyramide, Kegel, Stumpf und Kugel: drehbare Körper, Abwicklungen, Cavalieri und Ähnlichkeit, je mit Auftrag und Lösung.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Stereometrie"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Prisma"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Zylinder"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Pyramide"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kegel"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Pyramidenstumpf"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kugel"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Cavalieri"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Mathematik, Stereometrie, Prisma, Zylinder, Pyramide, Kegel, Pyramidenstumpf, Kugel, Cavalieri, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{
+  /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
+  --papier:#fbfaf4; --karo:#d6dde9; --tinte:#1b2845; --grau:#6a7488;
+  --a:#1c6fb8; --b:#d0741a; --h:#2b8a57; --rot:#c23a2b; --c:#6a44a8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --s:1; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#2a3247;color:var(--tinte);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;width:calc(1600px*var(--s));height:calc(900px*var(--s));flex:none}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--s));
+  background-color:var(--papier);
+  display:grid;grid-template-rows:56px 84px 1fr 44px;padding:0 60px;overflow:hidden}
+.stage>header,.stage>footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--grau);letter-spacing:.02em}
+.stage>header .brand{font-weight:700;color:var(--tinte)}
+h1{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.1;margin:0;align-self:center;text-wrap:balance}
+.body{min-height:0;position:relative}
+.cols{display:grid;grid-template-columns:860px 1fr;gap:40px;height:100%}
+.fig{position:relative}
+.fig>svg{display:block;width:860px;height:640px;touch-action:none}
+.txt{display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3;padding-top:6px}
+.st{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;margin:0}
+.st.on{opacity:1;transform:none}
+.st b{font-weight:700}
+.num{display:inline-block;min-width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--papier);font-size:20px;font-weight:700;text-align:center;line-height:34px;margin-right:10px;vertical-align:3px}
+.formel{font-family:var(--serif);font-weight:700;font-size:54px;background:#fff;border:3px solid var(--tinte);border-radius:6px;padding:10px 24px;align-self:flex-start;box-shadow:5px 5px 0 var(--karo)}
+.formel.kl{font-size:38px}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--grau);padding-bottom:10px;flex-wrap:wrap}
+.ctl input[type=range]{width:230px;accent-color:var(--tinte)}
+.ctl button,.tog{font:600 22px var(--sans);color:var(--tinte);background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:6px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--h)}.cc{color:var(--c)}.cr{color:var(--rot)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+/* Titelfolie */
+.titel{display:grid;grid-template-columns:1fr 620px;gap:30px;height:100%;align-items:center}
+.titel h2{font-family:var(--serif);font-size:84px;line-height:1.02;margin:0 0 24px;text-wrap:balance}
+.titel p{font-size:30px;margin:0 0 26px;max-width:22em;color:#33415f}
+.titel ol{font-size:27px;margin:0;padding-left:1.2em;line-height:1.5}
+.hint{font-size:21px;color:var(--grau);margin-top:30px}
+kbd{font:600 19px var(--sans);border:1.5px solid var(--grau);border-radius:5px;padding:1px 8px;background:#fff}
+/* Aufgaben */
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:36px;height:100%;padding-bottom:14px}
+.karte{background:#fff;border:2.5px solid var(--tinte);border-radius:8px;padding:18px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--karo)}
+.karte h3{font-family:var(--serif);font-size:30px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.karte h3 small{font:600 19px var(--sans);color:var(--grau)}
+.karte>svg{width:100%;height:280px;display:block}
+.karte p{font-size:27px;line-height:1.3;margin:0}
+.loes{margin-top:auto;border-top:2px dashed var(--grau);padding-top:10px;font-size:27px;line-height:1.55}
+.loes b{color:var(--h)}
+.karten.k3{grid-template-columns:repeat(3,1fr);gap:24px}
+.k3 .karte{padding:14px 20px;gap:6px}.k3 .karte h3{font-size:27px}
+.k3 .karte>svg{height:auto;aspect-ratio:480/280}
+.k3 .karte p{font-size:23px}.k3 .loes{font-size:23px}
+/* Tabelle Aehnlichkeit */
+table.v{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;width:100%}
+table.v th,table.v td{border:1.5px solid var(--grau);padding:5px 10px;text-align:right}
+table.v th:first-child,table.v td:first-child{text-align:left;font-weight:600}
+table.v thead th{background:#eef1f6}
+table.v tr.q td{font-weight:700;background:#f3fbf6}
+table.v tr{transition:opacity .5s}
+table.v tr.st,table.v.st{transform:none}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{font-size:31px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:8px 18px}
+.def .w{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+/* Ueberblick */
+.ueb{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start;padding-top:8px}
+.ueb div{background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:12px 22px;font-size:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ueb div span:last-child{font-family:var(--serif);font-weight:700;font-size:34px;white-space:nowrap}
+.ueb .breit{grid-column:1/-1;background:none;border:0;padding:6px 0 0;font:700 30px var(--serif)}
+.formel.k2{font-size:28px;line-height:1.25;padding:6px 18px;display:flex;align-items:center;gap:10px}
+/* SVG */
+svg text{font-family:var(--sans)}
+.tri{fill:#ffffffb0;stroke:var(--tinte);stroke-width:3.5;stroke-linejoin:round}
+.ln{stroke:var(--tinte);stroke-width:3;stroke-linecap:round;fill:none}
+.ln.d{stroke-dasharray:8 7;stroke-width:2}
+.ln.a{stroke:var(--a);stroke-width:6}.ln.b{stroke:var(--b);stroke-width:6}.ln.c{stroke:var(--c);stroke-width:6}.ln.h{stroke:var(--h);stroke-width:4}
+.sq-a{fill:var(--a);fill-opacity:.34;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+.sq-b{fill:var(--b);fill-opacity:.36;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}
+.sq-h{fill:var(--h);fill-opacity:.36;stroke:var(--h);stroke-width:2.5;stroke-linejoin:round}
+.sq-c{fill:#fff;fill-opacity:.55;stroke:var(--tinte);stroke-width:2.5}
+.t0{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.t1{fill:var(--b);fill-opacity:.3;stroke:var(--b);stroke-width:3;stroke-linejoin:round}
+.t2{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3;stroke-linejoin:round}
+.ghost{fill:none;stroke:#8f99ab;stroke-width:1.6;stroke-dasharray:6 6}
+.rail{stroke:var(--rot);stroke-width:2.2;stroke-dasharray:11 7;fill:none}
+.ra{fill:none;stroke:var(--rot);stroke-width:2.6}
+.arc{fill:none;stroke:var(--tinte);stroke-width:2.4}
+.arc.ca{stroke:var(--a)}.arc.cb{stroke:var(--b)}
+.pt{fill:var(--tinte)}.pt.drag{fill:var(--rot);stroke:#fff;stroke-width:3;cursor:grab}
+.circ{fill:none;stroke:var(--grau);stroke-width:2.4}
+.lb{font-weight:600;font-size:27px;fill:var(--tinte);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
+.lb.gr{font-size:36px;font-weight:700}.lb.kl{font-size:22px}
+.lb.fa{fill:var(--a)}.lb.fb{fill:var(--b)}.lb.fh{fill:var(--h)}.lb.fc{fill:var(--c)}.lb.fr{fill:var(--rot)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+/* Navigation */
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font-size:15px;padding:0 16px}
+#bar button{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;cursor:pointer}
+#bar button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#pos{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
+.txt.eng{gap:12px;font-size:25px}
+.live{font-variant-numeric:tabular-nums;font-weight:600;background:#fff;border:2px dashed var(--grau);border-radius:6px;padding:6px 14px;font-size:22px;line-height:1.35}
+.wahl{display:flex;gap:8px}
+.wahl button{flex:1;font:700 24px var(--sans);padding:6px 0;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.wahl button:focus-visible,.chip:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.geg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:24px}
+.chip{position:relative;display:inline-block;border:2.5px solid var(--h);color:var(--h);background:#fff;border-radius:6px;padding:2px 12px;font-weight:700;cursor:pointer}
+.chip .pop{display:none;position:absolute;left:-2.5px;top:100%;z-index:5;background:#fff;border:2.5px solid var(--h);border-radius:0 6px 6px 6px;padding:10px 12px 6px;width:260px}
+.chip:hover .pop,.chip:focus-within .pop{display:block}
+.chip input{width:100%;accent-color:var(--h)}
+.rz{font-size:22px;line-height:1.3;background:#fff;border-left:5px solid var(--tinte);padding:5px 12px}
+.rz.st{transform:none}
+.formel .st{display:inline;transform:none}
+.ln.g{stroke:var(--h);stroke-width:6}.ln.kons{stroke:var(--grau);stroke-width:1.8}
+.zirkel{fill:none;stroke:var(--rot);stroke-width:2.4}
+.lb.g0{fill:#8f99ab}
+.f1{fill:var(--b);fill-opacity:.2;stroke:none}.f2{fill:var(--a);fill-opacity:.16;stroke:none}
+.wahl button{font-size:22px}
+.ueb.k div span:last-child{font-size:27px}
+.wg{stroke:none;fill-opacity:.38}.wa{fill:var(--a)}.wb{fill:var(--b)}.wc{fill:var(--c)}.wgn{fill:var(--h);fill-opacity:.45}.wgr{fill:#8f99ab;fill-opacity:.35}
+.ueb div span:last-child .fr{font-size:26px}
+.ax{stroke:#7a8498;stroke-width:1.6}
+.circ.ek{stroke:var(--tinte);stroke-width:3}
+.bogenL{fill:none;stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+.ln.tg{stroke:var(--c);stroke-width:2.6}
+.ln.d2{stroke-dasharray:7 6;opacity:.75}
+.pt.gn{fill:var(--h)}.pt.g{fill:#9aa3b5}
+.lb.li{text-anchor:start;font-size:27px}.lb.li.kl{font-size:22px}
+.q1,.q2,.q3,.q4{fill:#fff;fill-opacity:0}.qa{fill:#ffd24d;fill-opacity:.2}
+table.v td.akt,table.v th.akt{background:#fff3c4}
+table.v.vz td,table.v.vz th,table.v.sp td,table.v.sp th{text-align:center;font-size:25px}
+table.v.vz td:first-child,table.v.sp td:first-child{text-align:left}
+table.v.sp td{padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 20px var(--sans);padding:6px 9px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.geg select{font:600 22px var(--sans);padding:5px 8px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte);max-width:440px}
+.wahl button{font-size:21px}
+.ctl input[type=range]{max-width:200px}
+.formel.k3{font-size:24px;line-height:1.3;padding:5px 16px}
+.formel.nw{white-space:nowrap}
+.fig .unter{position:absolute;left:0;right:0;bottom:0}
+.auftrag{position:absolute;left:0;right:0;bottom:0;font-size:22px;line-height:1.3;background:#fff;border-left:6px solid var(--h);border-radius:0 6px 6px 0;padding:6px 14px;color:var(--tinte)}
+.auftrag b{color:var(--h)}
+.auftrag,.def .auf{display:flex;align-items:center;gap:10px}.auftrag>span,.def .auf>span{flex:1}
+.auftrag button,.def .auf button{font:600 17px var(--sans);flex:none;padding:6px 10px;border:2px solid var(--h);color:var(--h);background:#fff;border-radius:6px;cursor:pointer;vertical-align:middle}
+.auftrag button:focus-visible,.def .auf button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.def .auf{font-size:20px;line-height:1.25;font-weight:400;max-width:345px}.def .auf b{color:var(--h)}
+table.v.sp td,table.v.sp th{font-size:22px}
+.wahl.kl{display:inline-flex;gap:4px}.wahl.kl button{flex:none;font-size:19px;padding:8px 13px}
+table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
+.def{font-size:26px}.def .w{font-size:26px}
+.slide[hidden]{display:none}
+#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:disabled{opacity:.4;cursor:default}
+.fig>svg{user-select:none;-webkit-user-select:none}
+.wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
+/* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
+body:not(.mj) #deck{visibility:hidden}
+/* Folienindex rechts neben der Folie, je Thema ein Eintrag (Wunsch vom 30.11.2026, wie in sinussatz-cosinussatz.html);
+   er ersetzt die Auswahlliste oben. Taste «Index» blendet ihn aus. */
+#buehne{flex:1;min-height:0;display:flex}
+#buehne #deck{min-width:0}
+#index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+#index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:4px 8px 4px}
+#index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+#index button:hover{background:#353f58}
+#index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+#index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+#index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+body.ohne-index #index{display:none}
+body:not(.mj) #index{visibility:hidden}
+#idx[aria-pressed=true]{background:#56627f}
+/* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026, wie in Physik): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+#folienwahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 8px;max-width:340px;cursor:pointer}
+#folienwahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#folienwahl option,#folienwahl optgroup{color:#1f2a44;background:#fff}
+body.ohne-index #folienwahl{display:inline-block}
+@media (max-width:700px){#folienwahl{max-width:100%}}
+/* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
+#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}
+#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.stage a{color:inherit}
+.site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
+.site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+html:fullscreen .site-footer{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}}   /* schmal: alles erreichbar */
+/* Funktionsgraphen (Graph-Baukasten): Kurven, Achsen, Achsenzahlen; Farben wie die Farbmakros \ca, \cb, \ch, \cc, \cr */
+.kv{fill:none;stroke:var(--tinte);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.kv.a{stroke:var(--a)}.kv.b{stroke:var(--b)}.kv.h{stroke:var(--h)}.kv.c{stroke:var(--c)}.kv.r{stroke:var(--rot)}
+.kv.g{stroke:#9aa3b5;stroke-width:2.4}.kv.d{stroke-width:3;stroke-dasharray:10 8}
+.achse{stroke:var(--tinte);stroke-width:2.2;fill:none}.achse-p{fill:var(--tinte);stroke:none}.tick{stroke:var(--tinte);stroke-width:1.8;fill:none}
+.az{font-size:19px;font-weight:600;fill:var(--grau);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:4px;stroke-linejoin:round}
+.az.re{text-anchor:end}.az.li{text-anchor:start}.az.ach{font-size:23px;fill:var(--tinte)}
+.pt.pa{fill:var(--a)}.pt.pb{fill:var(--b)}
+/* Regler in der Farbe ihres Koeffizienten (Klasse aus regler(…, far)) */
+.ctl input.sa{accent-color:var(--a)}.ctl input.sb{accent-color:var(--b)}.ctl input.sh{accent-color:var(--h)}.ctl input.sc{accent-color:var(--c)}
+.ctl input:disabled{opacity:.35}
+/* Rechneranzeige (Wertetabelle): schlichte Anzeige in Festbreitenschrift, kein Nachbau des Geräts */
+.anz{fill:#e4eadf;stroke:var(--tinte);stroke-width:2.5}
+.anz-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:500;fill:var(--tinte);white-space:pre;text-anchor:start;dominant-baseline:central}
+.anz-t.k{fill:var(--grau)}.anz-t.m{font-weight:800}
+.anz-m{fill:var(--a);fill-opacity:.28}.anz-m.b{fill:var(--b);fill-opacity:.3}
+.ctl .rg{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}   /* Beschriftung und Regler brechen nicht auseinander */
+/* Körper im Raum (Raum-Baukasten): Flächen halbtransparent, Schichten deckend, Kugelnetz, Naht in Rot; Farben wie oben */
+.kf{fill:var(--a);fill-opacity:.09;stroke:none}
+.sch{fill:#dfe8f3;stroke:none}
+.netz{fill:#fff;fill-opacity:.6;stroke:var(--grau);stroke-width:1.4;stroke-linejoin:round}
+.wr{fill:var(--rot)}
+/* Zwischentitel im Index, sobald der Abschnitt wechselt (wie in rechtwinkliges-dreieck.html) */
+#index .sek{margin-top:14px}#index .sek:first-child{margin-top:4px}
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
+  tex:{packages:{'[+]':['boldsymbol','color']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+       macros:{B:['\\boldsymbol{#1}',1],                         // fett; Farben wie --a, --b, --h, --c, --rot
+               ca:['{\\color{##1c6fb8}{#1}}',1],cb:['{\\color{##d0741a}{#1}}',1],ch:['{\\color{##2b8a57}{#1}}',1],
+               cc:['{\\color{##6a44a8}{#1}}',1],cr:['{\\color{##c23a2b}{#1}}',1]}},
+  svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
+<nav id="bar" aria-label="Schritte">
+  <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
+  <span id="pos"></span>
+  <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
+  <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
+  <button id="full" type="button">Vollbild</button>
+  <a id="praes" href="../praesentationen.html">Präsentationen</a>
+  <select id="folienwahl" aria-label="Thema wählen"></select>
+</nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Stereometrie</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── KERN:ANFANG — Rechnung der Folien, ohne DOM; geprüft von scripts/verify_stereometrie.js
+const kl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// Zahlen mit höchstens n Nachkommastellen, ohne Endnullen: z für TeX (ASCII-Minus), zk für Beschriftungen in der Figur (Minuszeichen −)
+const z=(x,n=2)=>{const v=+(+x).toFixed(n);return String(v===0?0:v)};
+const zk=(x,n=2)=>z(x,n).replace('-','−');
+const gl=(x,n=2)=>Math.abs(x-+(+x).toFixed(n))<1e-9?'=':'\\approx';                  // «=» nur, wenn die gerundete Zahl genau stimmt
+const PI=Math.PI,grd=w=>w*180/PI,bog=g=>g*PI/180;
+// Vektoren im Raum
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],vmul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],kreuz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],laenge=a=>Math.hypot(a[0],a[1],a[2]);
+// Parallelprojektion mit zwei Winkeln (Grad): phi dreht den Körper um die z-Achse, theta ist die Höhe des Blicks über der Grundebene.
+// p(P) = [rechts, oben, Tiefe zum Betrachter hin]; d = Richtung zum Betrachter; w(x, y, z) = Punkt des gedrehten Systems im Raum
+// (x nach rechts, y vom Betrachter weg). Längen quer zur Blickrichtung bleiben erhalten.
+function blick(phi,theta){const cf=Math.cos(bog(phi)),sf=Math.sin(bog(phi)),ct=Math.cos(bog(theta)),st=Math.sin(bog(theta));
+  return {ct,st,d:[-ct*sf,-ct*cf,st],
+    p:P=>{const x=P[0]*cf-P[1]*sf,y=P[0]*sf+P[1]*cf;return [x,P[2]*ct+y*st,P[2]*st-y*ct]},
+    w:(x,y,h)=>[x*cf+y*sf,-x*sf+y*cf,h]}}
+// Konvexer Körper aus Ecken V und Flächen F (Listen von Eckennummern): Eine Fläche ist sichtbar, wenn ihre äussere Normale zum
+// Betrachter zeigt; eine Kante ist sichtbar, wenn eine ihrer beiden Flächen sichtbar ist (sonst verdeckt: gestrichelt).
+function konvex(V,F,d){const m=vmul(V.reduce(vadd,[0,0,0]),1/V.length);
+  const vis=F.map(f=>{let n=kreuz(vsub(V[f[1]],V[f[0]]),vsub(V[f[2]],V[f[0]]));if(dot(n,vsub(V[f[0]],m))<0)n=vmul(n,-1);return dot(n,d)>1e-9});
+  const K=new Map();
+  F.forEach((f,i)=>f.forEach((a,j)=>{const b=f[(j+1)%f.length],k=Math.min(a,b)+'-'+Math.max(a,b),e=K.get(k)||{a:Math.min(a,b),b:Math.max(a,b),vis:false};e.vis=e.vis||vis[i];K.set(k,e)}));
+  return {vis,kanten:[...K.values()]}}
+// Körper als {V, F}. Prisma über dem Vieleck G (Punkte [x, y]) zwischen den Höhen z0 und z1; Grund- und Deckfläche um dx0, dx1 verschoben
+function prismaK(G,z0,z1,dx0=0,dx1=dx0){const n=G.length,V=[...G.map(p=>[p[0]+dx0,p[1],z0]),...G.map(p=>[p[0]+dx1,p[1],z1])];
+  return {V,F:[G.map((_,i)=>i),G.map((_,i)=>n+i),...G.map((_,i)=>[i,(i+1)%n,n+(i+1)%n,n+i])]}}
+const quadrat=a=>[[-a/2,-a/2],[a/2,-a/2],[a/2,a/2],[-a/2,a/2]];
+const quaderK=(a,b,c)=>prismaK([[-a/2,-b/2],[a/2,-b/2],[a/2,b/2],[-a/2,b/2]],-c/2,c/2);   // Ecken 0–3 unten (A, B, C, D), 4–7 oben
+// Quadratischer Pyramidenstumpf zwischen z0 (Kante a0) und z1 (Kante a1); a1 = 0 gibt die Pyramide (Ecke 4 ist die Spitze)
+function stumpfK(a0,a1,z0,z1){const U=quadrat(a0).map(p=>[p[0],p[1],z0]);
+  if(a1<=1e-9)return {V:[...U,[0,0,z1]],F:[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]]};
+  return {V:[...U,...quadrat(a1).map(p=>[p[0],p[1],z1])],F:[[0,1,2,3],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]]}}
+// Würfel der Kante a (Mitte im Ursprung) als drei gleiche Pyramiden mit gemeinsamer Spitze in der Ecke links hinten oben;
+// Grundflächen: Boden, Vorderseite, rechte Seite. n = Richtung, in die die Pyramide weggezogen wird.
+function wuerfelDrei(a){const h=a/2,T=[-h,h,h],F=[[1,2,3,4],[0,1,2],[0,2,3],[0,3,4],[0,4,1]];
+  return [{n:[0,0,-1],G:[[-h,-h,-h],[h,-h,-h],[h,h,-h],[-h,h,-h]]},{n:[0,-1,0],G:[[-h,-h,-h],[h,-h,-h],[h,-h,h],[-h,-h,h]]},{n:[1,0,0],G:[[h,-h,-h],[h,h,-h],[h,h,h],[h,-h,h]]}]
+    .map(q=>({n:q.n,V:[T,...q.G],F}))}
+// 1 Quader: Flächendiagonale der Grundfläche, Raumdiagonale, Volumen, Oberfläche
+const quader=(a,b,c)=>({dab:Math.hypot(a,b),d:Math.hypot(a,b,c),V:a*b*c,O:2*(a*b+a*c+b*c)});
+// 2 Schiefes Prisma: Fläche der Grundfläche (Vieleck) und Länge der Seitenkante bei Höhe h und Verschiebung v
+const vieleckFl=G=>Math.abs(G.reduce((s,p,i)=>{const q=G[(i+1)%G.length];return s+p[0]*q[1]-q[0]*p[1]},0))/2;
+const seitenkante=(h,v)=>Math.hypot(h,v);
+const G2=[[-2,-1],[2,-1],[0,2]],H2=5;                                                // Grundfläche und Höhe des Prismas von Thema 2
+// 3 Zylinder; abroll: Punkt des Mantels beim Aufbiegen (t = 0 Kreis, t = 1 gestreckt), s = Bogenlänge ab der vorderen Mantellinie
+const zylinder=(r,h)=>({G:PI*r*r,U:2*PI*r,M:2*PI*r*h,O:2*PI*r*(r+h),V:PI*r*r*h});
+function abroll(r,t,s){if(t>=1-1e-9)return [s,-r];const q=r/(1-t),w=s/q;return [q*Math.sin(w),-r+q*(1-Math.cos(w))]}
+// 4 Treppenkörper aus n Schichten um die Pyramide (aussen) und in ihr (innen), als Anteil von G·h
+const treppe=n=>({aussen:(n+1)*(2*n+1)/(6*n*n),innen:(n-1)*(2*n-1)/(6*n*n)});
+// 5 Quadratische Pyramide: Seitenhöhe, Seitenkante, Mantel, Oberfläche, Volumen, Neigung der Seitenfläche (nf) und der Seitenkante (nk) in Grad
+function pyramide(a,h){const hs=Math.hypot(h,a/2),s=Math.hypot(h,a/Math.SQRT2);
+  return {hs,s,M:2*a*hs,O:a*a+2*a*hs,V:a*a*h/3,nf:grd(Math.atan2(h,a/2)),nk:grd(Math.atan2(h,a/Math.SQRT2))}}
+// 6 Kegel: Mantellinie m, Mantel, Oberfläche, Volumen, Öffnungswinkel w und Sektorwinkel alpha in Grad
+function kegel(r,h){const m=Math.hypot(r,h);return {m,M:PI*r*m,O:PI*r*(r+m),V:PI*r*r*h/3,w:2*grd(Math.asin(r/m)),alpha:360*r/m}}
+// Abwickeln des Mantels: Zwischenform ist ein Kegelstück mit derselben Mantellinie m und wachsendem Radius rho (t = 0: rho = r,
+// geschlossener Kegel; t = 1: rho = m, flacher Sektor). q von −1 bis 1 läuft den Rand ab; Spitze im Ursprung, [x, y, z] im gedrehten System.
+function abwickel(r,m,t,q){const rho=r+(m-r)*t,w=q*PI*r/rho;return [rho*Math.sin(w),-rho*Math.cos(w),-Math.sqrt(Math.max(0,m*m-rho*rho))]}
+// 7 Stumpf aus dem ganzen Körper (Höhe H) durch einen Schnitt in der Höhe h. art 0: Kegel mit Radius R; art 1: quadratische Pyramide
+// mit halber Grundkante R. x = Ergänzungshöhe, k = Streckfaktor des Ergänzungskörpers, r = oberer Radius bzw. halbe obere Kante
+const ergaenzung=(R,r,h)=>h*r/(R-r);
+function schnitt(R,H,h,art){const x=H-h,k=x/H,r=R*k,G=art?4*R*R:PI*R*R,Vg=G*H/3,Vk=Vg*k**3;return {x,k,r,Vg,Vk,V:Vg-Vk}}
+// 8 Stumpfformeln; mitte = Schnittfläche in halber Höhe (damit zu rechnen ist falsch)
+const stumpfV=(G1,G2,h)=>h/3*(G1+Math.sqrt(G1*G2)+G2);
+function kegelstumpf(R,r,h){const m=Math.hypot(h,R-r),G1=PI*R*R,G2=PI*r*r;
+  return {m,G1,G2,Gm:Math.sqrt(G1*G2),V:PI*h/3*(R*R+R*r+r*r),M:PI*(R+r)*m,mitte:PI*((R+r)/2)**2}}
+// 10 Schnitt in der Höhe x: Kreis der Halbkugel, Ring des Vergleichskörpers (Zylinder ohne Kegel)
+const cavalieri=(r,x)=>({rs:Math.sqrt(Math.max(0,r*r-x*x)),kreis:PI*(r*r-x*x),ring:PI*r*r-PI*x*x});
+const kugel=r=>({V:4/3*PI*r**3,O:4*PI*r*r});
+// 11 Kugelnetz: n Breitenstreifen, 2n Längenstreifen. Ecke (i, j): i = 0 … n vom Nordpol zum Südpol, j = 0 … 2n rundherum.
+// Die Flächen sind eben (Dreiecke an den Polen, sonst Trapeze). Jede ist Grundfläche einer Pyramide mit Spitze im Mittelpunkt.
+const netzEcke=(n,r,i,j)=>{const b=PI*i/n,l=PI*j/n;return [r*Math.sin(b)*Math.cos(l),r*Math.sin(b)*Math.sin(l),r*Math.cos(b)]};
+const netzFlaeche=(n,r,i,j)=>(i===0?[[0,j],[1,j],[1,j+1]]:i===n-1?[[i,j],[n,j],[i,j+1]]:[[i,j],[i+1,j],[i+1,j+1],[i,j+1]]).map(q=>netzEcke(n,r,q[0],q[1]));
+// Ebenes Vieleck im Raum: Fläche A, Abstand d seiner Ebene vom Ursprung, Fusspunkt f des Lots
+function vieleck3(P){let n=[0,0,0];for(let k=1;k<P.length-1;k++)n=vadd(n,kreuz(vsub(P[k],P[0]),vsub(P[k+1],P[0])));
+  const A=laenge(n)/2,e=vmul(n,1/(2*A)),d=dot(e,P[0]);return {A,d:Math.abs(d),f:vmul(e,d)}}
+function kugelnetz(n,r){let O=0,V=0;for(let i=0;i<n;i++)for(let j=0;j<2*n;j++){const q=vieleck3(netzFlaeche(n,r,i,j));O+=q.A;V+=q.A*q.d/3}
+  return {O,V,hm:3*V/O,anzahl:2*n*n}}
+// 12 Kugelteile zur Höhe h (vom Pol gemessen): Radius des Schnittkreises, Kappe (Fläche), Segment, Sektor, Kegel bis zum Mittelpunkt
+// (für h > r negativ gezählt: Segment = Sektor − Kegel gilt dann ohne Fallunterscheidung)
+function kugelteil(r,h){const rs=Math.sqrt(Math.max(0,h*(2*r-h)));return {rs,A:2*PI*r*h,Vseg:PI*h*h/3*(3*r-h),Vsek:2*PI*r*r*h/3,Vkeg:PI*rs*rs*(r-h)/3}}
+// 13 Zusammengesetzte Körper aus einem Zylinder (r, h). v = 0: Halbkugel darauf; 1: Kegel der Höhe hk darauf; 2: Kegel der Höhe hk herausgenommen.
+// V = [Zylinder, zweiter Körper], vz = +1 addieren, −1 subtrahieren; O = [Boden, Zylindermantel, dritte Fläche]; m = Mantellinie des Kegels
+function zusammen(v,r,h,hk){const m=Math.hypot(r,hk),Z=PI*r*r*h,B=PI*r*r,Mz=2*PI*r*h,o=v===0?{V2:2/3*PI*r**3,O3:2*PI*r*r}:{V2:PI*r*r*hk/3,O3:PI*r*m};
+  const vz=v===2?-1:1;return {V:[Z,o.V2],vz,Vsum:Z+vz*o.V2,O:[B,Mz,o.O3],Osum:B+Mz+o.O3,m}}
+const HK13=4;                                                                         // Kegelhöhe in Thema 13
+// ── KERN:ENDE
+
+// ── GRAPH-BAUKASTEN:ANFANG — Koordinatensystem und Funktionsgraphen als SVG. Braucht nur NS; für Folgepräsentationen
+// wörtlich übernehmbar (dazu die CSS-Klassen unter «Funktionsgraphen» im <style>).
+// Gebrauch je Zeichnung:   fig.clear(); fig.koord({x:[-4,4],y:[-6,6]}); fig.achsen(); fig.kurve(x=>x*x-2);
+// Punkte stehen immer in den Koordinaten des Achsenkreuzes ([x,y], y nach oben). Die Massstäbe ux und uy (px je Einheit)
+// sind getrennt: Die Achsen müssen nicht 1:1 sein. Kurven, Flächen und Bänder werden auf den Zeichenbereich geklippt.
+const gr=(x,a,b)=>Math.max(a,Math.min(b,x));                                       // x auf [a,b] begrenzen
+function sv(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+class Fig{
+  // Ohne koord(): Ursprung (ox|oy) in px und Massstab ux, uy (für freie Zeichnungen, z. B. ein Netz in cm)
+  constructor(svg,ox=0,oy=0,ux=1,uy=ux){this.svg=svg;this.ox=ox;this.oy=oy;this.ux=ux;this.uy=uy;
+    this.box=[0,0,860,640];this.x0=this.y0=-1e9;this.x1=this.y1=1e9;this.cid='clip-'+svg.id+'-'+(Fig.nr=(Fig.nr||0)+1)}
+  clear(){this.svg.replaceChildren()}
+  X(p){return [this.ox+p[0]*this.ux,this.oy-p[1]*this.uy]}                          // Koordinaten → px
+  inv(x,y){return [(x-this.ox)/this.ux,(this.oy-y)/this.uy]}                        // px → Koordinaten
+  // Zeichenbereich festlegen: sichtbare Intervalle x und y, Lage in px als box = [links, oben, rechts, unten].
+  // Je Zeichnung neu aufrufen (nach clear); so lässt sich der Ausschnitt animieren (Zoom).
+  koord({x,y,box=[56,16,836,580]}){const [l,t,r,b]=box;this.box=box;[this.x0,this.x1]=x;[this.y0,this.y1]=y;
+    this.ux=(r-l)/(x[1]-x[0]);this.uy=(b-t)/(y[1]-y[0]);this.ox=l-x[0]*this.ux;this.oy=b+y[0]*this.uy;
+    const alt=this.svg.querySelector('#'+this.cid);if(alt)alt.remove();
+    const cp=sv('clipPath',{id:this.cid});cp.append(sv('rect',{x:l,y:t,width:r-l,height:b-t}));this.svg.append(cp);return this}
+  // Schöne Schrittweite (1, 2 oder 5 mal Zehnerpotenz), so dass zwei Striche mindestens minPx auseinander liegen
+  static schritt(spanne,px,minPx=70){const roh=spanne*minPx/px,p=10**Math.floor(Math.log10(roh));
+    return [1,2,5,10].map(k=>k*p).find(s=>s>=roh*(1-1e-9))}
+  // Achsenzahl: Nachkommastellen nach der Schrittweite, Dezimalpunkt, Minuszeichen −, ab 10 000 mit Abstand zwischen den Dreiergruppen
+  static zahl(v,schritt){const n=Math.max(0,-Math.floor(Math.log10(schritt)+1e-9));let t=Math.abs(v).toFixed(n);
+    if(Math.abs(v)>=1e4)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+t!==0?'−':'')+t}
+  // Achsen mit Pfeil, Strichen und Zahlen. dx, dy: Schrittweite (sonst automatisch); xl, yl: Achsenbeschriftung ('' = keine);
+  // zahlen:false lässt die Zahlen weg (qualitative Skizze). Liegt die 0 nicht im Bereich, steht die Achse am Rand.
+  achsen({xl='x',yl='y',dx,dy,zahlen=true}={}){const [l,t,r,b]=this.box,{x0,x1,y0,y1}=this;
+    const [px,py]=this.X([gr(0,x0,x1),gr(0,y0,y1)]),A=(d,c)=>this.svg.append(sv('path',{d,class:c}));
+    dx=dx||Fig.schritt(x1-x0,r-l,70);dy=dy||Fig.schritt(y1-y0,b-t,50);
+    A(`M${l} ${py.toFixed(1)} H${r}`,'achse');A(`M${r+8} ${py.toFixed(1)} l-14 -6 v12 Z`,'achse-p');
+    A(`M${px.toFixed(1)} ${b} V${t}`,'achse');A(`M${px.toFixed(1)} ${t-8} l-6 14 h12 Z`,'achse-p');
+    const kreuz=x0<=0&&x1>=0&&y0<=0&&y1>=0;                                         // Achsen schneiden sich im Ursprung: 0 nicht anschreiben
+    for(let k=Math.ceil(x0/dx-1e-9);k<=Math.floor(x1/dx+1e-9);k++){const X=this.ox+k*dx*this.ux;if(X>r-26||(kreuz&&k===0))continue;
+      A(`M${X.toFixed(1)} ${(py-6).toFixed(1)} v12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:X.toFixed(1),y:(py+22).toFixed(1),class:'az'},Fig.zahl(k*dx,dx)))}
+    for(let k=Math.ceil(y0/dy-1e-9);k<=Math.floor(y1/dy+1e-9);k++){const Y=this.oy-k*dy*this.uy;if(Y<t+26||(kreuz&&k===0))continue;
+      A(`M${(px-6).toFixed(1)} ${Y.toFixed(1)} h12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:(px-12).toFixed(1),y:Y.toFixed(1),class:'az re'},Fig.zahl(k*dy,dy)))}
+    // kurze Beschriftung (x) unter dem Pfeil, lange (x in cm) über der Achse; y rechts neben dem Pfeil
+    if(xl)this.svg.append(sv('text',{x:r+4,y:(xl.length>2?py-18:py+22).toFixed(1),class:'az ach re'},xl));
+    if(yl)this.svg.append(sv('text',{x:(px+14).toFixed(1),y:t+2,class:'az ach li'},yl));return this}
+  // Graph von f über [x0,x1] als Linienzug mit n Teilstücken, auf den Zeichenbereich geklippt. Wo f keinen endlichen Wert hat
+  // oder zwischen zwei Stützstellen von weit oberhalb nach weit unterhalb springt (Polstelle), wird die Kurve unterbrochen.
+  kurve(f,x0=this.x0,x1=this.x1,cls='kv',n=300){const [,t,,b]=this.box,H=b-t;let d='',offen=false,vy=null;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);
+      if(!Number.isFinite(y)){offen=false;vy=null;continue}
+      const P=this.X([x,y]);
+      if(vy!==null&&((vy<t-H&&P[1]>b+H)||(vy>b+H&&P[1]<t-H)))offen=false;
+      vy=P[1];d+=(offen?'L':'M')+P[0].toFixed(1)+' '+gr(P[1],-1e5,1e5).toFixed(1);offen=true}
+    const e=sv('path',{d:d||'M0 0',class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Fläche zwischen dem Graphen von f und der x-Achse über [x0,x1]
+  flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
+    P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
+    this.svg.append(e);return e}
+  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
+    const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
+  lot(p,{x=true,y=true,cls='ln d'}={}){if(x)this.line(p,[p[0],0],cls);if(y)this.line(p,[0,p[1]],cls)}
+  line(a,b,cls='ln'){const A=this.X(a),B=this.X(b);const e=sv('line',{x1:A[0].toFixed(1),y1:A[1].toFixed(1),x2:B[0].toFixed(1),y2:B[1].toFixed(1),class:cls});this.svg.append(e);return e}
+  dot(p,cls='pt',r=6){const P=this.X(p);const e=sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r,class:cls});this.svg.append(e);return e}
+  // Beschriftung (Klartext) am Punkt p, um dx, dy px versetzt
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p);const e=sv('text',{x:(P[0]+dx).toFixed(1),y:(P[1]+dy).toFixed(1),class:cls},s);this.svg.append(e);return e}
+  poly(P,cls){const e=sv('polygon',{points:P.map(p=>this.X(p).map(v=>v.toFixed(1)).join(',')).join(' '),class:cls});this.svg.append(e);return e}
+  // Liegt der Punkt im Zeichenbereich? (Punkte und Beschriftungen ausserhalb weglassen)
+  drin(p){return p[0]>=this.x0&&p[0]<=this.x1&&p[1]>=this.y0&&p[1]<=this.y1}
+}
+// Punkte mit der Maus oder dem Finger ziehen: pts = [{get:()=>[x,y], set:P=>…}], gefasst wird der nächste innerhalb von 60 px
+function zieh(svg,fig,pts,draw){let akt=null;
+  const pos=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+  svg.addEventListener('pointerdown',ev=>{const q=pos(ev);let best=null,bd=1e9;
+    pts.forEach(o=>{const P=fig.X(o.get()),d=Math.hypot(P[0]-q.x,P[1]-q.y);if(d<bd){bd=d;best=o}});
+    if(best&&bd<60){akt=best;try{svg.setPointerCapture(ev.pointerId)}catch(e){};akt.set(fig.inv(q.x,q.y));draw()}});
+  svg.addEventListener('pointermove',ev=>{if(akt){const q=pos(ev);akt.set(fig.inv(q.x,q.y));draw()}});
+  const aus=()=>akt=null;svg.addEventListener('pointerup',aus);svg.addEventListener('pointercancel',aus)}
+// Textzeilen in der Figur (Messwerte), linksbündig ab (x|y) in px: zeilen = [[text, klasse], …]
+function info(fig,zeilen,x=600,y=44){zeilen.filter(Boolean).forEach((q,i)=>fig.svg.append(sv('text',{x,y:y+i*36,class:'lb li '+(q[1]||'')},q[0])))}
+// ── GRAPH-BAUKASTEN:ENDE
+
+/* Formelsatz: \(…\) in Texten, die das Skript erst setzt (Live-Anzeigen, Wahltexte, Aufträge).
+   Vor dem Start von MathJax steht der Text roh da; beim Start wird alles nachgesetzt. */
+let MJ=false;const MJ_EL=new Set();
+function mjHTML(el,html){if(el._mj===html&&el._mjFertig===MJ)return;el._mj=html;el._mjFertig=MJ;MJ_EL.add(el);
+  if(!MJ){el.innerHTML=html;return}
+  el.innerHTML=html.replace(/\\\(([\s\S]+?)\\\)/g,(m,tex)=>{try{return MathJax.tex2svg(tex,{display:false}).outerHTML}catch(e){return tex}})}
+
+/* ---------- Folien ---------- */
+const SL=[];
+const folie=(sec,title,html,n,init)=>SL.push({sec,title,html,n,init});
+const figtxt=(id,txt,ctl='')=>`<div class="cols"><div class="fig"><svg id="${id}" viewBox="0 0 860 640" role="img" aria-label="Figur"></svg></div><div class="txt">${txt}${ctl}</div></div>`;
+const st=(k,html,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}${html}</p>`;
+const formel=(k,html,kl='')=>`<div class="formel st ${kl}" data-step="${k}">${html}</div>`;
+// Regler; far = 'a', 'b', 'h' oder 'c' färbt Beschriftung und Regler wie das Farbmakro \ca, \cb, \ch, \cc in der Formel
+const regler=(id,lab,min,max,val,step=.01,far='')=>`<span class="rg"><label for="${id}"${far?` class="c${far}"`:''}>${lab}</label><input type="range" id="${id}"${far?` class="s${far}"`:''} min="${min}" max="${max}" step="${step}" value="${val}"></span>`;
+function tween(o,key,to,ms,draw){
+  o._r=o._r||{}; cancelAnimationFrame(o._r[key]);
+  const from=o[key]; if(RM||ms<=0||from===to){o[key]=to;draw();return}
+  const t0=performance.now();
+  const fn=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));o[key]=u<1?from+(to-from)*ease(u):to;
+    try{draw()}finally{if(u<1)o._r[key]=requestAnimationFrame(fn)}};
+  o._r[key]=requestAnimationFrame(fn);
+}
+const halt=(o,...keys)=>keys.forEach(k=>cancelAnimationFrame((o._r||{})[k]));       // laufenden Übergang abbrechen (Regler von Hand)
+const eng=h=>h.replace('class="txt"','class="txt eng"');
+const wahl=(id,opts,kl='')=>`<div class="wahl ${kl}" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+const setWahl=(r,id,v)=>r.querySelectorAll('#'+id+' button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
+function wahlAn(r,id,fn){r.querySelector('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  setWahl(r,id,+b.dataset.v);fn(+b.dataset.v)})}
+const ctl=(inh)=>`<div class="ctl">${inh}</div>`;
+const sl=(r,id,fn)=>{const e=r.querySelector('#'+id);e.addEventListener('input',()=>fn(+e.value));return e};
+const live=id=>`<div class="live" id="${id}"></div>`;
+const klam=s=>s[0]==='-'?`(${s})`:s;                                                 // negative Zahl in Klammern
+// Rechneranzeige als Kasten in der Figur (px): zeilen = Texte in Festbreite, mark = Index der hervorgehobenen Zeile,
+// grau = Indizes der Kopfzeilen, far = 'b' für Orange (sonst Blau). Gibt die Höhe zurück.
+function anzeige(svg,x,y,zeilen,{mark=-1,grau=[],far='',zh=36,breite=262}={}){const h=zeilen.length*zh+20;
+  svg.append(sv('rect',{x,y,width:breite,height:h,rx:8,class:'anz'}));
+  zeilen.forEach((t,i)=>{if(i===mark)svg.append(sv('rect',{x:x+6,y:y+10+i*zh,width:breite-12,height:zh,rx:4,class:'anz-m '+far}));
+    svg.append(sv('text',{x:x+16,y:y+10+i*zh+zh/2,class:'anz-t'+(i===mark?' m':'')+(grau.includes(i)?' k':'')},t))});
+  return h}
+const TH=['Prismen und Zylinder','Pyramiden, Kegel, Stümpfe','Kugel'];             // Abschnitte: Zwischentitel im Index, Kapitel im Folienkopf
+
+// ── RAUM-BAUKASTEN:ANFANG — Körper im Schrägbild als SVG: drehbare Parallelprojektion (Kern: blick, konvex). Braucht sv aus dem
+// Graph-Baukasten. Konvention wie in den Animationen der Themenseiten und der Schrägbild-Werkstatt: sichtbare Kanten voll,
+// verdeckte gestrichelt, Flächen halbtransparent. Punkte stehen in Raumkoordinaten [x, y, z], z nach oben.
+// Gebrauch je Zeichnung:   svg.replaceChildren(); R3.sicht(phi, 20); R3.koerper(K.V, K.F); R3.mantel(0, r, h, 0);
+// Beschriftung mit tiefgestelltem Zeichen: 'h_s' wird h mit tiefem s (Klartext, kein MathJax)
+function tief(e,s){const m=/^(.*?)_(\w+)(.*)$/.exec(s);if(!m){e.textContent=s;return e}
+  e.append(m[1],sv('tspan',{dy:7,'font-size':'72%'},m[2]));if(m[3])e.append(sv('tspan',{dy:-7},m[3]));return e}
+class Raum{
+  // (ox|oy) = Bildpunkt des Ursprungs in px, u = px je Einheit
+  constructor(svg,ox,oy,u,phi=-25,theta=20){this.svg=svg;this.ox=ox;this.oy=oy;this.u=u;this.sicht(phi,theta)}
+  sicht(phi,theta=20){this.B=blick(phi,theta);return this}
+  X(P){const q=this.B.p(P);return [this.ox+q[0]*this.u,this.oy-q[1]*this.u]}        // Raumpunkt → px
+  S(x,y,h){return this.B.w(x,y,h)}                                                  // Punkt im gedrehten System (x nach rechts in der Bildebene) → Raumpunkt
+  px(P,cls,zu=false){const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+(zu?'Z':''),class:cls});this.svg.append(e);return e}
+  seg(a,b,cls='ln'){return this.px([this.X(a),this.X(b)],cls)}
+  fl(P,cls){return this.px(P.map(p=>this.X(p)),cls,true)}
+  dot(p,cls='pt',r=6){const P=this.X(p),e=sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r,class:cls});this.svg.append(e);return e}
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p),e=tief(sv('text',{x:(P[0]+dx).toFixed(1),y:(P[1]+dy).toFixed(1),class:cls}),s);this.svg.append(e);return e}
+  mitte(a,b,s,cls='lb kl',dx=0,dy=0){return this.text(vmul(vadd(a,b),.5),s,cls,dx,dy)}   // Beschriftung in der Mitte der Strecke ab
+  // Zeichen für den rechten Winkel bei p zwischen den Richtungen nach a und b (g = Schenkellänge in Einheiten)
+  rw(p,a,b,g=.4){const e=v=>{const w=vsub(v,p),l=laenge(w);return l<1e-9?[0,0,0]:vmul(w,g/l)},A=e(a),C=e(b);
+    return this.px([vadd(p,A),vadd(vadd(p,A),C),vadd(p,C)].map(q=>this.X(q)),'ra')}
+  // Konvexer Körper: verdeckte Kanten gestrichelt, sichtbare Flächen gefüllt (fl = null: keine Füllung), sichtbare Kanten voll
+  koerper(V,F,{fl='kf',kante='ln',verdeckt=true}={}){const K=konvex(V,F,this.B.d);
+    if(verdeckt)K.kanten.forEach(e=>{if(!e.vis)this.seg(V[e.a],V[e.b],kante+' d')});
+    if(fl)F.forEach((f,i)=>{if(K.vis[i])this.fl(f.map(k=>V[k]),fl)});
+    K.kanten.forEach(e=>{if(e.vis)this.seg(V[e.a],V[e.b],kante)});return K}
+  // Punkt eines waagrechten Kreises (Mitte auf der z-Achse, Höhe h, Radius rho) zum Winkel t im gedrehten System, in px
+  kp(h,rho,t){return this.X(this.B.w(rho*Math.cos(t),rho*Math.sin(t),h))}
+  bogen(h,rho,t0,t1,n=48){return Array.from({length:n+1},(_,i)=>this.kp(h,rho,t0+(t1-t0)*i/n))}
+  // Waagrechter Kreis als Ellipse. Verdeckt (gestrichelt) ist der Teil mit sin t > c: c = 0 hintere Hälfte, c ≥ 1 nichts, c ≤ −1 alles.
+  kreis(h,rho,{c=0,cls='ln',fl=null}={}){if(rho<1e-6)return;if(fl)this.px(this.bogen(h,rho,0,2*PI,96),fl,true);
+    if(c>=1)return this.px(this.bogen(h,rho,0,2*PI,96),cls,true);
+    if(c<=-1)return this.px(this.bogen(h,rho,0,2*PI,96),cls+' d',true);
+    const t1=Math.asin(c);this.px(this.bogen(h,rho,t1,PI-t1),cls+' d');this.px(this.bogen(h,rho,PI-t1,2*PI+t1),cls)}
+  // Mantel eines Drehkörpers zwischen der Höhe z0 (Radius r0) und z1 > z0 (Radius r1): Zylinder, Kegel (r1 = 0), Kegelstumpf,
+  // Kegel mit der Spitze unten (r0 = 0). Zeichnet Füllung, die beiden Umrisslinien, den unteren Kreis (hinten gestrichelt) und den oberen.
+  mantel(z0,r0,z1,r1,{fl='kf',cls='ln'}={}){const c=kl((r0-r1)*this.B.st/this.B.ct/(z1-z0),-.999,.999),t1=Math.asin(c);
+    if(fl)this.px([...this.bogen(z0,r0,PI-t1,2*PI+t1),...this.bogen(z1,r1,t1,PI-t1)],fl,true);
+    this.kreis(z0,r0,{c,cls});this.kreis(z1,r1,{c:1,cls});
+    this.px([this.kp(z0,r0,t1),this.kp(z1,r1,t1)],cls);this.px([this.kp(z0,r0,PI-t1),this.kp(z1,r1,PI-t1)],cls)}
+  // Punkt auf dem Umriss einer Kugel (Mitte auf der z-Achse in der Höhe z0, Radius r) zum Winkel a in der Bildebene, in px
+  up(z0,r,a){const M=this.X([0,0,z0]);return [M[0]+r*this.u*Math.cos(a),M[1]-r*this.u*Math.sin(a)]}
+  umriss(z0,r,a0,a1,n=64){return Array.from({length:n+1},(_,i)=>this.up(z0,r,a0+(a1-a0)*i/n))}
+  // Kugel: Umrisskreis
+  kugel(z0,r,cls='circ ek'){const M=this.X([0,0,z0]),e=sv('circle',{cx:M[0].toFixed(1),cy:M[1].toFixed(1),r:(r*this.u).toFixed(1),class:cls});this.svg.append(e);return e}
+  // Kugelteil oberhalb der Höhe zc (Kugelmitte im Ursprung, Radius r): Füllung zwischen Umrissbogen und Schnittkreis.
+  // zc = 0 ist die Halbkugel; z0 hebt das Ganze an.
+  kappe(zc,r,fl,z0=0){const rho=Math.sqrt(Math.max(0,r*r-zc*zc)),c=rho<1e-6?2:zc*this.B.st/this.B.ct/rho;
+    if(c>=1)return this.px(this.bogen(z0+zc,rho,0,2*PI,96),fl,true);
+    if(c<=-1)return this.px(this.umriss(z0,r,0,2*PI,96),fl,true);
+    const t1=Math.asin(c),u1=Math.asin(kl(zc/(r*this.B.ct),-1,1));
+    return this.px([...this.umriss(z0,r,u1,PI-u1),...this.bogen(z0+zc,rho,PI-t1,2*PI+t1)],fl,true)}
+  // Halbkugel über der Höhe z0: Füllung, Umrissbogen, Grundkreis (hinten gestrichelt)
+  kuppel(z0,r,{fl='kf',cls='ln'}={}){if(fl)this.kappe(0,r,fl,z0);this.px(this.umriss(z0,r,0,PI),cls);this.kreis(z0,r,{c:0,cls})}
+}
+// Balken (Vergleich von Grössen) in px: unten bei y0, Höhe h, mit Wert darüber und Name darunter
+function balken(svg,x,y0,b,h,cls,wert,name){svg.append(sv('rect',{x,y:(y0-h).toFixed(1),width:b,height:Math.max(0,h).toFixed(1),class:cls}));
+  if(wert)svg.append(sv('text',{x:x+b/2,y:(y0-h-18).toFixed(1),class:'lb kl'},wert));
+  if(name)svg.append(tief(sv('text',{x:x+b/2,y:y0+22,class:'lb kl'}),name))}
+const schrift=(svg,x,y,s,cls='lb kl')=>svg.append(tief(sv('text',{x,y,class:cls}),s));   // Klartext an einer festen Stelle der Figur (px)
+// ── RAUM-BAUKASTEN:ENDE
+const drehen=(id,val=-25)=>regler(id,'drehen',-80,80,val,1);
+const TH0=20;                                                                        // Höhe des Blicks in Grad (alle Schrägbilder)
+
+/* 1 Quader: Raumdiagonale */
+folie(TH[0],'Quader: die Raumdiagonale',eng(figtxt('s1',
+ st(1,'Wie lang ist der Weg quer durch den Quader? Zuerst am Boden: \\(\\ca{a}\\) und \\(\\cb{b}\\) stehen senkrecht aufeinander. Pythagoras gibt \\(\\cc{d_{ab}}\\), die <b class="cc">Flächendiagonale</b>.')+
+ st(2,'Die Kante \\(\\ch{c}\\) steht senkrecht auf dem Boden, also auch auf \\(\\cc{d_{ab}}\\): ein <b>zweites</b> rechtwinkliges Dreieck, aufrecht im Körper. Seine Hypotenuse ist die <b>Raumdiagonale</b> \\(d\\).')+
+ live('l1')+
+ formel(3,'\\(d = \\sqrt{\\ca{a}^2 + \\cb{b}^2 + \\ch{c}^2}\\)','k2 k3')+
+ st(3,'Zweimal Pythagoras, in einer Formel. Im Würfel: \\(d = a\\sqrt{3}\\).')+
+ st(4,'<b class="cr">Achtung:</b> Im Schrägbild sehen rechte Winkel schief aus. Suche das <b>Stützdreieck</b> im Körper.'),
+ ctl(regler('r1a','\\(a\\)',1,6,4,.5,'a')+regler('r1b','\\(b\\)',1,6,3,.5,'b')+regler('r1c','\\(c\\)',1,6,2,.5,'h')+drehen('r1p')))),4,r=>{
+  const svg=r.querySelector('#s1'),R3=new Raum(svg,430,285,58),S={a:4,b:3,c:2,p:-25,k:0},e=r.querySelector('#r1p');
+  const draw=()=>{const {a,b,c,k}=S,Q=quaderK(a,b,c),V=Q.V,q=quader(a,b,c);svg.replaceChildren();R3.sicht(S.p,TH0);
+    if(k>=1)R3.fl([V[0],V[1],V[2]],'f2');
+    if(k>=2)R3.fl([V[0],V[2],V[6]],'wg wc');
+    R3.koerper(V,Q.F);
+    R3.seg(V[0],V[1],'ln a');R3.seg(V[1],V[2],'ln b');R3.seg(V[2],V[6],'ln g');
+    if(k>=1){R3.seg(V[0],V[2],'ln c');R3.rw(V[1],V[0],V[2])}
+    if(k>=2){R3.seg(V[0],V[6],'ln');R3.rw(V[2],V[0],V[6])}
+    R3.mitte(V[0],V[1],'a','lb fa',0,24);R3.mitte(V[1],V[2],'b','lb fb',22,10);R3.mitte(V[2],V[6],'c','lb fh',22,0);
+    if(k>=1)R3.mitte(V[0],V[2],'d_ab','lb kl fc',-6,-16);
+    if(k>=2){R3.mitte(V[0],V[6],'d','lb',-16,-22);R3.dot(V[0]);R3.dot(V[6])}
+    let t=`\\(\\ca{a = ${z(a,1)}}\\), \\(\\cb{b = ${z(b,1)}}\\), \\(\\ch{c = ${z(c,1)}}\\)`;
+    if(k>=1)t+=`<br>\\(\\cc{d_{ab}} = \\sqrt{\\ca{${z(a,1)}}^2 + \\cb{${z(b,1)}}^2} = \\sqrt{${z(a*a+b*b)}} ${gl(q.dab)} ${z(q.dab)}\\)`;
+    if(k>=2)t+=`<br>\\(d = \\sqrt{\\cc{${z(a*a+b*b)}} + \\ch{${z(c,1)}}^2} = \\sqrt{${z(a*a+b*b+c*c)}} ${gl(q.d)} ${z(q.d)}\\)`;
+    mjHTML(r.querySelector('#l1'),t);e.value=S.p};
+  ['a','b','c'].forEach(n=>sl(r,'r1'+n,v=>{S[n]=v;draw()}));sl(r,'r1p',v=>{halt(S,'p');S.p=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)tween(S,'p',-50,1600,draw);else draw()}}});
+
+/* 2 Prisma: V = G·h, gerade und schief (Cavalieri) */
+folie(TH[0],'Prisma: Grundfläche mal Höhe, auch schief',eng(figtxt('s2',
+ st(1,'<b>Gerades Prisma:</b> Die Grundfläche \\(\\ca{G}\\) wird senkrecht um die Höhe \\(\\ch{h}\\) verschoben. Jeder Querschnitt ist so gross wie \\(\\ca{G}\\).')+
+ st(2,'Schneide es in dünne <b>Schichten</b>: ein Plattenstapel.')+
+ st(3,'Verschiebe den Stapel: Keine Platte ändert ihr Volumen. Das <b>schiefe Prisma</b> ist gleich gross. <b>Satz von Cavalieri:</b> gleiche Querschnitte in jeder Höhe, gleiches Volumen.')+
+ live('l2')+
+ formel(3,'\\(V = \\ca{G} \\cdot \\ch{h}\\)','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> \\(\\ch{h}\\) ist die <b>senkrechte</b> Höhe, nicht die längere Seitenkante.'),
+ ctl(regler('r2n','Schichten',1,40,1,1)+regler('r2v','schieben',0,4,0,.1,'b')+drehen('r2p')))),4,r=>{
+  const svg=r.querySelector('#s2'),R3=new Raum(svg,430,455,52),S={n:1,v:0,p:-25,k:0},E={n:r.querySelector('#r2n'),v:r.querySelector('#r2v')},G=vieleckFl(G2);
+  const draw=()=>{const n=Math.max(1,Math.round(S.n)),v=S.v,k=S.k;svg.replaceChildren();R3.sicht(S.p,TH0);
+    if(n===1&&v<.005){const K=prismaK(G2,0,H2);R3.koerper(K.V,K.F);R3.fl(K.V.slice(3),'sq-a')}
+    else{for(let i=0;i<n;i++){const sh=v*((i+.5)/n-.5),K=prismaK(G2,i*H2/n,(i+1)*H2/n,sh);R3.koerper(K.V,K.F,{fl:'sch',kante:'ln kons',verdeckt:false});
+        if(i===n-1)R3.fl(K.V.slice(3),'sq-a')}
+      const K=prismaK(G2,0,H2,-v/2,v/2);R3.koerper(K.V,K.F,{fl:null,kante:'ghost',verdeckt:false})}
+    const o=n===1?0:v*(.5-.5/n);R3.text([o,0,H2],'G','lb fa');
+    // senkrechte Höhe und Seitenkante an der vorderen rechten Ecke
+    const A=[2-v/2,-1,0],B=[2-v/2,-1,H2],C=[2+v/2,-1,H2];
+    if(v<.05)R3.mitte(A,B,'h','lb fh',22,0);
+    else if(k>=3){R3.seg(A,B,'ln h');R3.seg(B,C,'ln d');R3.rw(B,A,C,.3);R3.seg(A,C,k>=4?'kv r':'ln');R3.mitte(A,B,'h','lb fh',-18,0);if(k>=4)R3.mitte(A,C,'Seitenkante','lb kl fr',70,10)}
+    const l=seitenkante(H2,v);
+    mjHTML(r.querySelector('#l2'),`\\(\\ca{G = ${z(G)}\\text{ cm}^2}\\), \\(\\ch{h = ${H2}\\text{ cm}}\\): \\(V = ${z(G)} \\cdot ${H2} = ${z(G*H2)}\\text{ cm}^3\\)`+
+      (n>1?`<br>${n} Schichten zu je \\(${z(G)} \\cdot ${z(H2/n,3)} ${gl(G*H2/n,3)} ${z(G*H2/n,3)}\\text{ cm}^3\\)`:'')+
+      (v>=.05&&k>=3?`<br>Seitenkante \\(\\sqrt{${H2}^2 + \\cb{${z(v,1)}}^2} ${gl(l)} ${z(l)}\\text{ cm}\\), Volumen unverändert`:''));
+    E.n.value=n;E.v.value=v};
+  sl(r,'r2n',v=>{halt(S,'n');S.n=v;draw()});sl(r,'r2v',v=>{halt(S,'v');S.v=v;draw()});sl(r,'r2p',v=>{S.p=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)tween(S,'n',20,1800,draw);else if(k===3&&p<3){if(S.n<2)S.n=20;tween(S,'v',3,2200,draw)}
+    else if(k===0){halt(S,'n','v');S.n=1;S.v=0;draw()}else draw()}}});
+
+/* 3 Zylinder: Mantel abrollen */
+folie(TH[0],'Zylinder: der Mantel wird ein Rechteck',eng(figtxt('s3',
+ st(1,'Der gerade Kreiszylinder ist ein «Prisma mit Kreis»: Grundfläche \\(\\ca{G = \\pi r^2}\\) mal Höhe \\(\\ch{h}\\).')+
+ st(2,'Schneide den <b class="cb">Mantel</b> längs einer Mantellinie auf und biege ihn flach: Es entsteht ein <b>Rechteck</b>. Seine Breite ist der Umfang \\(U = 2\\pi r\\), seine Höhe ist \\(\\ch{h}\\).')+
+ live('l3')+
+ formel(3,'\\(\\cb{M = 2\\pi r h} \\qquad O = 2\\ca{G} + \\cb{M}\\)','k2 k3')+
+ st(3,'Die Oberfläche besteht aus zwei Kreisen und dem Mantel: \\(O = 2\\pi r^2 + 2\\pi r h = 2\\pi r\\,(r + h)\\).')+
+ st(4,'<b class="cr">Achtung:</b> Oft ist der <b>Durchmesser</b> gegeben. Wer ihn statt des Radius einsetzt, erhält das vierfache Volumen.'),
+ ctl(regler('r3r','\\(r\\)',1,3,2,.25,'a')+regler('r3h','\\(h\\)',2,6,5,.25,'h')+regler('r3t','abrollen',0,1,0,.01,'b')))),4,r=>{
+  const svg=r.querySelector('#s3'),R3=new Raum(svg,430,410,28,0),S={r:2,h:5,t:0,k:0},e=r.querySelector('#r3t');
+  // Deckel: Kreis, der um die vordere Tangente (oben bzw. unten) um den Winkel be aus der Waagrechten in die Ebene des Mantels klappt
+  const deckel=(ra,h,be,oben)=>{const c=Math.cos(be),si=Math.sin(be)*(oben?1:-1),M=[0,-ra+ra*c,h+ra*si];
+    return {M,P:Array.from({length:97},(_,i)=>{const w=2*PI*i/96;return R3.X(R3.S(ra*Math.cos(w),M[1]+ra*Math.sin(w)*c,M[2]+ra*Math.sin(w)*si))})}};
+  const draw=()=>{const {h,t,k}=S,ra=S.r,Z=zylinder(ra,h),be=t*PI/2;svg.replaceChildren();R3.sicht(0,TH0);R3.oy=295+h/2*R3.u*R3.B.ct;
+    const Du=deckel(ra,0,be,false),Do=deckel(ra,h,be,true);
+    if(t<.002){R3.mantel(0,ra,h,ra,{fl:'f1'});R3.kreis(h,ra,{c:1,fl:'sq-a'})}
+    else{R3.px(Du.P,'sq-a',true);
+      const N=72,P=i=>abroll(ra,t,-PI*ra+2*PI*ra*i/N),U=[],O=[];
+      for(let i=0;i<=N;i++){const q=P(i);U.push(R3.X(R3.S(q[0],q[1],0)));O.push(R3.X(R3.S(q[0],q[1],h)))}
+      R3.px([...U,...O.reverse()],'sq-b',true);R3.px(Do.P,'sq-a',true)}
+    const Mo=R3.S(...Do.M),Ro=R3.S(ra,Do.M[1],Do.M[2]);R3.seg(Mo,Ro,'ln a');R3.mitte(Mo,Ro,'r','lb kl fa',0,-16);
+    if(t>.98){R3.text(R3.S(0,-ra,0),'U = 2πr = '+zk(Z.U),'lb kl fb',0,-15);R3.text(R3.S(PI*ra,-ra,h/2),'h','lb fh',20,0);R3.text(R3.S(-PI*ra*.7,-ra,h),'M','lb fb',0,20);
+      R3.text(R3.S(...Do.M),'G','lb fa',-ra*R3.u/2,10);R3.text(R3.S(...Du.M),'G','lb fa')}
+    else if(t<.002)R3.text(R3.S(ra,0,h/2),'h','lb fh',20,0);
+    mjHTML(r.querySelector('#l3'),`\\(\\ca{r = ${z(ra)}}\\), \\(\\ch{h = ${z(h)}}\\): \\(V = \\pi \\cdot ${z(ra)}^2 \\cdot ${z(h)} \\approx ${z(Z.V)}\\)`+
+      (k>=2?`<br>\\(U = 2\\pi \\cdot ${z(ra)} \\approx ${z(Z.U)}\\), \\(\\cb{M} = U \\cdot h \\approx ${z(Z.M)}\\)`:'')+
+      (k>=3?`<br>\\(O = 2 \\cdot ${z(Z.G)} + ${z(Z.M)} \\approx ${z(Z.O)}\\)`:''));
+    e.value=t};
+  sl(r,'r3r',v=>{S.r=v;draw()});sl(r,'r3h',v=>{S.h=v;draw()});sl(r,'r3t',v=>{halt(S,'t');S.t=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)tween(S,'t',1,2800,draw);else if(k<2){halt(S,'t');S.t=0;draw()}else draw()}}});
+
+/* 4 Pyramide: V = G·h/3 */
+folie(TH[1],'Pyramide: warum ein Drittel?',eng(figtxt('s4',
+ wahl('w4',['Würfel zerlegen','Schichten zählen'])+
+ live('l4')+
+ st(1,'Ein Würfel zerfällt in <b>drei gleiche Pyramiden</b>: Grundfläche ist eine Würfelfläche, Höhe die Würfelkante. Jede hat \\(V = \\tfrac{1}{3}\\,a^3\\).')+
+ st(2,'Gilt das für jede Pyramide? Baue sie aus \\(n\\) <b>Schichten</b> nach: Der Treppenkörper aussen ist zu gross, der innere zu klein.')+
+ st(3,'Mit feineren Schichten rücken beide zusammen: Der Anteil am Prisma \\(G \\cdot h\\) läuft gegen \\(\\tfrac{1}{3}\\).')+
+ formel(3,'\\(V = \\dfrac{1}{3}\\, G \\cdot h\\)','k2 k3')+
+ st(4,'Nach Cavalieri gilt das für <b>jede</b> Grundfläche, auch für den Kreis (Kegel). <b class="cr">Achtung:</b> \\(h\\) steht senkrecht auf \\(G\\).',false),
+ ctl(regler('r4e','auseinander',0,1,0,.01)+regler('r4n','\\(n\\)',1,50,4,1,'b')+drehen('r4p')))),4,r=>{
+  const svg=r.querySelector('#s4'),R3=new Raum(svg,430,300,50),S={v:0,e:0,n:4,p:-25,k:0},A=4,E={e:r.querySelector('#r4e'),n:r.querySelector('#r4n')},FAR=['wg wa','wg wb','wg wgn'];
+  const draw=()=>{const v=S.v,n=Math.max(1,Math.round(S.n));svg.replaceChildren();R3.sicht(S.p,TH0);
+    if(v===0){const T=wuerfelDrei(A).map((q,i)=>{const V=q.V.map(P=>vadd(P,vmul(q.n,S.e*2.7)));return {V,F:q.F,i,t:R3.B.p(vmul(V.reduce(vadd,[0,0,0]),.2))[2]}}).sort((p,q)=>p.t-q.t);
+      T.forEach(q=>R3.koerper(q.V,q.F,{fl:FAR[q.i],verdeckt:S.e>.3}));
+      mjHTML(r.querySelector('#l4'),`Würfel: \\(a^3 = ${A**3}\\). Je Pyramide: \\(G = ${A*A}\\), \\(h = ${A}\\), \\(V = \\tfrac{${A**3}}{3} = \\tfrac{1}{3} \\cdot ${A*A} \\cdot ${A}\\)`)}
+    else{const T=treppe(n),z0=-A/2;
+      for(let i=0;i<n;i++){const K=stumpfK(A*(n-i)/n,A*(n-i)/n,z0+i*A/n,z0+(i+1)*A/n);R3.koerper(K.V,K.F,{fl:'sch',kante:'ln kons',verdeckt:false})}
+      const P=stumpfK(A,0,z0,z0+A);[0,1,2,3].forEach(i=>R3.seg(P.V[i],P.V[4],'ln d'));
+      mjHTML(r.querySelector('#l4'),`\\(\\cb{n = ${n}}\\) Schichten, Anteil am Prisma \\(G \\cdot h\\):<br>innen \\(${z(T.innen,4)} \\lt \\tfrac{1}{3} \\lt ${z(T.aussen,4)}\\) aussen`)}
+    E.e.value=S.e;E.n.value=n;E.e.disabled=v!==0;E.n.disabled=v!==1};
+  const zu=v=>{S.v=v;setWahl(r,'w4',v)};
+  sl(r,'r4e',v=>{halt(S,'e');S.e=v;draw()});sl(r,'r4n',v=>{halt(S,'n');S.n=v;draw()});sl(r,'r4p',v=>{S.p=v;draw()});
+  wahlAn(r,'w4',v=>{halt(S,'e','n');zu(v);draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;halt(S,'e','n');
+    if(k===1&&k!==p){zu(0);if(p<1){S.e=0;tween(S,'e',1,2200,draw)}else{S.e=1;draw()}}
+    else if(k===2&&k!==p){zu(1);S.n=4;draw()}
+    else if(k===3&&p<3){zu(1);tween(S,'n',40,2600,draw)}
+    else if(k===0){zu(0);S.e=0;draw()}else draw()}}});
+
+/* 5 Pyramide: Höhe, Seitenhöhe, Seitenkante */
+folie(TH[1],'Pyramide: drei Strecken, drei Stützdreiecke',eng(figtxt('s5',
+ st(1,'Die <b class="cb">Seitenhöhe</b> \\(\\cb{h_s}\\) ist die Höhe eines Manteldreiecks. Sie endet in der <b>Kantenmitte</b>: Stützdreieck aus \\(\\ch{h}\\) und der halben Kante.')+
+ st(2,'Die <b class="cc">Seitenkante</b> \\(\\cc{s}\\) endet in der <b>Ecke</b>: Stützdreieck aus \\(\\ch{h}\\) und der halben Diagonale \\(\\tfrac{a\\sqrt{2}}{2}\\).')+
+ st(3,'Das dritte Stützdreieck liegt in der Seitenfläche: \\(s^2 = h_s^2 + \\left(\\tfrac{a}{2}\\right)^2\\). Der Mantel: vier Dreiecke mit der Höhe \\(\\cb{h_s}\\).')+
+ live('l5')+
+ formel(3,'\\(\\cb{h_s} = \\sqrt{\\ch{h}^2 + \\left(\\tfrac{\\ca{a}}{2}\\right)^2} \\qquad M = 2\\,\\ca{a}\\,\\cb{h_s}\\)','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Immer \\(h \\lt h_s \\lt s\\). In den Mantel gehört \\(h_s\\), ins Volumen \\(h\\). Die Neigungswinkel sitzen in den Stützdreiecken.',false),
+ ctl(regler('r5a','\\(a\\)',2,8,6,.5,'a')+regler('r5h','\\(h\\)',2,8,4,.5,'h')+drehen('r5p')))),4,r=>{
+  const svg=r.querySelector('#s5'),R3=new Raum(svg,430,430,44),S={a:6,h:4,p:-25,k:0};
+  const draw=()=>{const {a,h,k}=S,K=stumpfK(a,0,0,h),P=pyramide(a,h),M=[0,0,0],F=[0,-a/2,0],Ec=[a/2,-a/2,0],Sp=[0,0,h];svg.replaceChildren();R3.sicht(S.p,TH0);
+    if(k>=1)R3.fl([M,F,Sp],'f1');
+    if(k>=2)R3.fl([M,Ec,Sp],'wg wc');
+    R3.koerper(K.V,K.F);
+    if(k>=3)R3.fl([F,Ec,Sp],'f2');
+    R3.seg(M,Sp,'ln g');R3.mitte(M,Sp,'h','lb fh',16,24);R3.mitte(K.V[0],K.V[1],'a','lb fa',-40,20);
+    if(k>=1){R3.seg(M,F,'ln d');R3.seg(F,Sp,'ln b');R3.rw(M,F,Sp);R3.mitte(F,Sp,'h_s','lb fb',-24,4)}
+    if(k>=2){R3.seg(M,Ec,'ln d');R3.seg(Ec,Sp,'ln c');R3.rw(M,Ec,Sp,.55);R3.mitte(Ec,Sp,'s','lb fc',22,0)}
+    if(k>=3){R3.rw(F,Ec,Sp);R3.mitte(F,Ec,'a/2','lb kl',0,22)}
+    let t=`\\(\\ca{a = ${z(a,1)}}\\), \\(\\ch{h = ${z(h,1)}}\\)`+(k>=1?`: \\(\\cb{h_s} = \\sqrt{${z(h*h)} + ${z(a*a/4)}} ${gl(P.hs)} ${z(P.hs)}\\)`:'');
+    if(k>=2)t+=`<br>\\(\\cc{s} = \\sqrt{${z(h*h)} + ${z(a*a/2)}} ${gl(P.s)} ${z(P.s)}\\)`;
+    if(k>=3)t+=` &nbsp;·&nbsp; \\(M = 2 \\cdot ${z(a,1)} \\cdot ${z(P.hs)} ${gl(P.M)} ${z(P.M)}\\)`;
+    if(k>=4)t+=`<br>Neigung der Seitenfläche \\(${z(P.nf,1)}^\\circ\\), der Seitenkante \\(${z(P.nk,1)}^\\circ\\)`;
+    mjHTML(r.querySelector('#l5'),t)};
+  sl(r,'r5a',v=>{S.a=v;draw()});sl(r,'r5h',v=>{S.h=v;draw()});sl(r,'r5p',v=>{S.p=v;draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 6 Kegel: Mantel abwickeln */
+folie(TH[1],'Kegel: der Mantel wird ein Kreissektor',eng(figtxt('s6',
+ st(1,'Im Achsenschnitt steckt das Stützdreieck: Die <b class="cc">Mantellinie</b> \\(\\cc{m}\\) ist die Hypotenuse über \\(\\ca{r}\\) und \\(\\ch{h}\\). An der Spitze sitzt der <b>Öffnungswinkel</b> \\(w\\).')+
+ st(2,'Schneide den Mantel längs einer Mantellinie auf und wickle ihn ab: Es entsteht ein <b>Kreissektor</b> mit dem Radius \\(\\cc{m}\\).')+
+ st(3,'Der <b class="cb">Bogen</b> des Sektors ist der Umfang des Grundkreises, \\(2\\pi r\\). Der Sektor ist darum der Anteil \\(\\dfrac{r}{m}\\) des ganzen Kreises \\(\\pi m^2\\).')+
+ live('l6')+
+ formel(3,'\\(M = \\pi\\, \\ca{r}\\, \\cc{m} \\qquad \\alpha = \\dfrac{\\ca{r}}{\\cc{m}} \\cdot 360^\\circ\\)','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Der Radius des Sektors ist die Mantellinie \\(m\\), nicht die Höhe \\(h\\) und nicht \\(r\\).',false),
+ ctl(regler('r6r','\\(r\\)',1,5,3,.5,'a')+regler('r6h','\\(h\\)',2,8,4,.5,'h')+regler('r6t','abwickeln',0,1,0,.01,'b')))),4,r=>{
+  const svg=r.querySelector('#s6'),RA=new Raum(svg,170,440,26,0),RB=new Raum(svg,590,250,26,0),S={r:3,h:4,t:0,k:0},e=r.querySelector('#r6t');
+  const draw=()=>{const {h,t,k}=S,ra=S.r,K=kegel(ra,h),m=K.m,O=[0,0,0],Sp=[0,0,h],Pr=[ra,0,0];svg.replaceChildren();
+    if(k>=1)RA.fl([O,Pr,Sp],'wg wc');
+    RA.mantel(0,ra,h,0);
+    if(k>=3)RA.kreis(0,ra,{c:ra*RA.B.st/RA.B.ct/h,cls:'ln b'});
+    RA.seg(O,Sp,'ln g');RA.seg(O,Pr,'ln a');RA.mitte(O,Sp,'h','lb fh',-16,0);RA.mitte(O,Pr,'r','lb fa',0,20);
+    if(k>=1){RA.seg(Pr,Sp,'ln c');RA.rw(O,Pr,Sp,.35);RA.mitte(Pr,Sp,'m','lb fc',20,-4);RA.text(Sp,'w','lb kl',0,-20)}
+    if(k>=2||t>0){RB.sicht(0,TH0+(90-TH0)*t);const N=60,P=[];for(let i=0;i<=N;i++)P.push(RB.X(abwickel(ra,m,t,-1+2*i/N)));
+      const Z=RB.X(O);RB.px([Z,...P],'f1',true);
+      for(let i=6;i<N;i+=6)RB.px([Z,P[i]],'ln kons');
+      RB.px(P,'ln b');RB.px([Z,P[0]],'ln c');RB.px([Z,P[N]],'ln c');
+      if(t>.98){const w=bog(K.alpha)/2,B=Array.from({length:41},(_,i)=>{const a=-w+2*w*i/40;return [Z[0]+38*Math.sin(a),Z[1]+38*Math.cos(a)]});RB.px(B,'arc');
+        schrift(svg,Z[0],Z[1]+58,'α');schrift(svg,(Z[0]+P[N][0])/2+(K.alpha>180?0:18),(Z[1]+P[N][1])/2-(K.alpha>180?20:6),'m','lb fc');
+        schrift(svg,P[N/2][0],P[N/2][1]+24,'Bogen = 2πr = '+zk(2*PI*ra),'lb kl fb')}}
+    mjHTML(r.querySelector('#l6'),`\\(\\cc{m} = \\sqrt{\\ca{${z(ra,1)}}^2 + \\ch{${z(h,1)}}^2} ${gl(m)} ${z(m)}\\)`+(k>=1?`, \\(\\sin\\tfrac{w}{2} = \\tfrac{r}{m}\\): \\(w \\approx ${z(K.w,1)}^\\circ\\)`:'')+
+      (k>=3?`<br>\\(\\alpha = \\tfrac{${z(ra,1)}}{${z(m)}} \\cdot 360^\\circ ${gl(K.alpha,1)} ${z(K.alpha,1)}^\\circ\\), \\(M = \\pi \\cdot ${z(ra,1)} \\cdot ${z(m)} \\approx ${z(K.M)}\\)`:''));
+    e.value=t};
+  sl(r,'r6r',v=>{S.r=v;draw()});sl(r,'r6h',v=>{S.h=v;draw()});sl(r,'r6t',v=>{halt(S,'t');S.t=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2){S.t=0;tween(S,'t',1,3000,draw)}else if(k<2){halt(S,'t');S.t=0;draw()}else draw()}}});
+
+/* 7 Stumpf: grosser Körper minus Ergänzungskörper */
+folie(TH[1],'Stumpf: der ganze Körper ohne seine Spitze',eng(figtxt('s7',
+ wahl('w7',['Kegel','Pyramide'])+
+ live('l7')+
+ st(1,'Ein Schnitt <b>parallel zur Grundfläche</b> trennt die Spitze ab, den <b>Ergänzungskörper</b>. Übrig bleibt der <b class="ca">Stumpf</b>.')+
+ st(2,'Der Ergänzungskörper ist dem ganzen Körper <b>ähnlich</b>. Im Achsenschnitt stehen zwei ähnliche Dreiecke: \\(\\dfrac{\\cc{x}}{\\cc{x} + \\ch{h}} = \\dfrac{\\cb{r}}{R}\\).')+
+ formel(3,'\\(V_{\\text{Stumpf}} = V_{\\text{gross}} - V_{\\text{klein}}\\)','k2 k3')+
+ st(3,'Mit der <b class="cc">Ergänzungshöhe</b> \\(\\cc{x}\\) sind beide spitzen Körper bekannt.')+
+ st(4,'<b class="cr">Achtung:</b> Halbe Höhe heisst nicht halbes Volumen: Die Spitze hat dann \\(\\left(\\tfrac{1}{2}\\right)^3 = \\tfrac{1}{8}\\) des Ganzen.',false),
+ ctl(regler('r7h','Schnitthöhe \\(h\\)',2,10,8,.5,'h')+drehen('r7p')))),4,r=>{
+  const svg=r.querySelector('#s7'),R3=new Raum(svg,300,490,30),S={v:0,h:8,p:-25,k:0},R=6,H=12,e=r.querySelector('#r7h');
+  const draw=()=>{const {v,h,k}=S,Q=schnitt(R,H,h,v),O=[0,0,0],Zp=[0,0,h],Sp=[0,0,H];svg.replaceChildren();R3.sicht(v?S.p:0,TH0);
+    const ri=v?[1,0,0]:R3.S(1,0,0),Pu=vmul(ri,R),Po=vadd(Zp,vmul(ri,Q.r));
+    if(v===0){R3.mantel(0,R,h,Q.r,{fl:'wg wa'});R3.mantel(h,Q.r,H,0,{fl:'wgr wg',cls:'ghost'})}
+    else{const K=stumpfK(2*R,2*Q.r,0,h),T=stumpfK(2*Q.r,0,h,H);R3.koerper(K.V,K.F,{fl:'wg wa'});R3.koerper(T.V,T.F,{fl:'wgr wg',kante:'ghost'})}
+    if(k>=2){R3.fl([O,Pu,Sp],'f1');R3.fl([Zp,Po,Sp],'wg wc');R3.seg(Pu,Sp,'ln kons');R3.rw(O,Pu,Sp,.5);R3.rw(Zp,Po,Sp,.5)}
+    R3.seg(O,Zp,'ln g');R3.seg(Zp,Sp,k>=2?'ln c':'ln d');R3.seg(O,Pu,'ln a');R3.seg(Zp,Po,'ln b');
+    R3.mitte(O,Zp,'h','lb fh',-18,0);R3.mitte(O,Pu,v?'a_1/2':'R','lb kl fa',0,22);R3.mitte(Zp,Po,v?'a_2/2':'r','lb kl fb',0,-16);
+    if(k>=2)R3.mitte(Zp,Sp,'x','lb fc',-18,0);
+    info({svg},[[(v?'a₂ = ':'r = ')+zk(v?2*Q.r:Q.r),'fb'],k>=2&&['x = '+zk(Q.x),'fc'],k>=2&&['k = x : (x + h) = '+zk(Q.k,3),''],k>=3&&['Stumpf: '+zk(100*Q.V/Q.Vg,1)+' %','fa']],560,150);
+    let t=v?`\\(a_1 = ${2*R}\\), \\(\\ch{h = ${z(h,1)}}\\): \\(\\cb{a_2} = ${z(2*Q.r)}\\)`:`\\(R = ${R}\\), \\(\\ch{h = ${z(h,1)}}\\): \\(\\cb{r} = ${z(Q.r)}\\)`;
+    if(k>=2)t+=`, \\(\\cc{x} = \\dfrac{h \\cdot ${v?'a_2':'r'}}{${v?'a_1 - a_2':'R - r'}} = ${z(Q.x,1)}\\)`;
+    if(k>=3)t+=`<br>\\(V \\approx ${z(Q.Vg)} - ${z(Q.Vk)} \\approx ${z(Q.V)}\\)`;
+    mjHTML(r.querySelector('#l7'),t);e.value=h};
+  sl(r,'r7h',v=>{halt(S,'h');S.h=v;draw()});sl(r,'r7p',v=>{S.p=v;draw()});wahlAn(r,'w7',v=>{S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===4&&p<4)tween(S,'h',6,1600,draw);else draw()}}});
+
+/* 8 Stumpf: Volumenformel und Mantel */
+folie(TH[1],'Stumpf: Formel für Volumen und Mantel',eng(figtxt('s8',
+ st(1,'«Gross minus klein» lässt sich zu einer Formel zusammenfassen: Höhe mal <b>Mittel aus drei Flächen</b>, nämlich \\(G_1\\), \\(G_2\\) und \\(\\sqrt{G_1 G_2}\\).')+
+ formel(1,'\\(V = \\dfrac{h}{3}\\left(G_1 + \\sqrt{G_1 G_2} + G_2\\right)\\)','k2 k3')+
+ live('l8')+
+ st(2,'<b>Probe an den Grenzfällen:</b> Mit \\(\\cb{r} = 0\\) entsteht der Kegel, mit \\(\\cb{r} = R\\) der Zylinder. Die Formel liefert beide.')+
+ st(3,'Für den Mantel des Kegelstumpfs braucht es die <b class="cc">Mantellinie</b> \\(\\cc{m}\\): Stützdreieck aus \\(\\ch{h}\\) und \\(R - \\cb{r}\\). Dann ist \\(M = \\pi\\,(R + r)\\,m\\).')+
+ st(4,'<b class="cr">Achtung:</b> Nicht mit der Schnittfläche in halber Höhe rechnen. Sie ist kleiner als das Mittel der Formel.',false),
+ ctl(regler('r8r','\\(r\\)',0,5,2,.5,'b')+regler('r8h','\\(h\\)',2,8,4,.5,'h')))),4,r=>{
+  const svg=r.querySelector('#s8'),R3=new Raum(svg,200,440,30,0),S={r:2,h:4,k:0},R=5,E=r.querySelector('#r8r');
+  const draw=()=>{const {h,k}=S,ro=Math.max(0,S.r),K=kegelstumpf(R,ro,h),O=[0,0,0],Zp=[0,0,h],Pu=[R,0,0],Po=[ro,0,h],Fu=[ro,0,0];svg.replaceChildren();
+    if(k>=3&&R-ro>.05)R3.fl([Fu,Pu,Po],'wg wc');
+    R3.mantel(0,R,h,ro,{fl:'wg wa'});
+    R3.seg(O,Pu,'ln a');R3.mitte(O,[ro||R,0,0],'R = '+R,'lb kl fa',ro?-10:0,20);
+    if(ro>.05){R3.seg(Zp,Po,'ln b');R3.mitte(Zp,Po,'r','lb kl fb',0,-16)}
+    if(k>=3&&R-ro>.05){R3.seg(Fu,Po,'ln g');R3.seg(Pu,Po,'ln c');R3.rw(Fu,Pu,Po,.35);R3.mitte(Pu,Po,'m','lb fc',22,0);R3.mitte(Fu,Po,'h','lb fh',-16,0)}
+    else{R3.seg(O,Zp,'ln g');R3.mitte(O,Zp,'h','lb fh',-16,0)}
+    // drei Flächen als Balken, ihr Mittel als Linie
+    const y0=470,q=3,mit=K.V/h;
+    balken(svg,410,y0,64,K.G1*q,'wg wa',zk(K.G1,1),'G₁');balken(svg,500,y0,64,K.Gm*q,'wg wc',zk(K.Gm,1),'√(G₁G₂)');balken(svg,590,y0,64,K.G2*q,'wg wb',zk(K.G2,1),'G₂');
+    svg.append(sv('line',{x1:395,y1:y0,x2:670,y2:y0,class:'achse'}));
+    svg.append(sv('line',{x1:395,y1:(y0-mit*q).toFixed(1),x2:670,y2:(y0-mit*q).toFixed(1),class:'ln d'}));schrift(svg,678,(y0-mit*q-(k>=4?13:0)).toFixed(1),'Mittel '+zk(mit,1),'lb kl li');
+    if(k>=4){svg.append(sv('line',{x1:395,y1:(y0-K.mitte*q).toFixed(1),x2:670,y2:(y0-K.mitte*q).toFixed(1),class:'rail'}));schrift(svg,678,(y0-K.mitte*q+13).toFixed(1),'halbe Höhe '+zk(K.mitte,1),'lb kl li fr')}
+    mjHTML(r.querySelector('#l8'),`\\(V = \\dfrac{\\pi \\cdot \\ch{${z(h,1)}}}{3}\\,(${R}^2 + ${R} \\cdot \\cb{${z(ro,1)}} + \\cb{${z(ro,1)}}^2) \\approx ${z(K.V)}\\)`+
+      (ro<.005?' &nbsp;·&nbsp; Kegel':R-ro<.005?' &nbsp;·&nbsp; Zylinder':'')+
+      (k>=3?`<br>\\(\\cc{m} = \\sqrt{${z(h*h)} + ${z((R-ro)**2)}} ${gl(K.m)} ${z(K.m)}\\), \\(M \\approx ${z(K.M)}\\)`:'')+
+      (k>=4?`<br><span class="cr">Falsch:</span> Fläche in halber Höhe mal \\(h\\) gäbe \\(${z(K.mitte*h)}\\)`:''));
+    E.value=S.r};
+  sl(r,'r8r',v=>{halt(S,'r');S.r=v;draw()});sl(r,'r8h',v=>{S.h=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)tween(S,'r',0,1800,draw);else if(k===3&&p<3)tween(S,'r',2,1400,draw);else draw()}}});
+
+/* 9 Ähnlichkeit im Raum */
+folie(TH[1],'Ähnlichkeit im Raum: k, k², k³',eng(figtxt('s9',
+ st(1,'Strecke einen Körper mit dem Faktor \\(k\\): <b class="ca">Jede Länge</b> wird \\(k\\)-mal so gross, also Radius, Höhe und Mantellinie.')+
+ st(2,'<b class="cb">Jede Fläche</b> wächst mit \\(k^2\\): Eine Fläche ist Länge mal Länge, und beide Längen wachsen mit \\(k\\).')+
+ st(3,'<b class="cc">Das Volumen</b> wächst mit \\(k^3\\): Länge mal Länge mal Länge.')+
+ live('l9')+
+ formel(3,'<span>Längen \\(\\cdot\\, \\ca{k}\\) &nbsp; Flächen \\(\\cdot\\, \\cb{k^2}\\) &nbsp; Volumen \\(\\cdot\\, \\cc{k^3}\\)</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> «Doppelt so gross» heisst vierfache Oberfläche und <b>achtfaches</b> Volumen, nicht doppeltes.',false),
+ ctl(regler('r9k','Streckfaktor \\(k\\)',.5,2,1,.05)))),4,r=>{
+  const svg=r.querySelector('#s9'),R3=new Raum(svg,215,500,42,0),S={q:1,k:0},e=r.querySelector('#r9k'),R0=2,H0=3,K0=kegel(R0,H0);
+  const draw=()=>{const k=S.k,f=S.q,K=kegel(R0*f,H0*f);svg.replaceChildren();
+    if(f>=1){R3.mantel(0,R0*f,H0*f,0,{fl:'wg wa'});R3.mantel(0,R0,H0,0,{fl:null,cls:'ghost'})}
+    else{R3.mantel(0,R0,H0,0,{fl:null,cls:'ghost'});R3.mantel(0,R0*f,H0*f,0,{fl:'wg wa'})}
+    R3.seg([0,0,0],[0,0,H0*f],'ln d');R3.mitte([0,0,0],[0,0,H0*f],'h','lb kl',-14,0);R3.seg([0,0,0],[R0*f,0,0],'ln a');R3.mitte([0,0,0],[R0*f,0,0],'r','lb kl fa',0,18);
+    const y0=500,q=54,B=[['wg wa','Längen',f],['wg wb','Flächen',f*f],['wg wc','Volumen',f**3]];
+    B.forEach((b,i)=>{if(k>i||k===0&&i===0)balken(svg,470+i*120,y0,84,b[2]*q,b[0],'· '+zk(b[2]),b[1])});
+    svg.append(sv('line',{x1:450,y1:y0,x2:840,y2:y0,class:'achse'}));svg.append(sv('line',{x1:450,y1:y0-q,x2:840,y2:y0-q,class:'ln d'}));schrift(svg,436,y0-q,'1','az re');
+    mjHTML(r.querySelector('#l9'),`\\(k = ${z(f)}\\): Höhe \\(${H0} \\to \\ca{${z(H0*f)}}\\)`+
+      (k>=2?` &nbsp;·&nbsp; Mantel \\(${z(K0.M)} \\to \\cb{${z(K.M)}}\\)`:'')+(k>=3?`<br>Volumen \\(${z(K0.V)} \\to \\cc{${z(K.V)}}\\)`:''));
+    e.value=f};
+  sl(r,'r9k',v=>{halt(S,'q');S.q=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1)tween(S,'q',2,2000,draw);else draw()}}});
+
+/* 10 Kugelvolumen nach Cavalieri */
+folie(TH[2],'Kugel: das Volumen nach Cavalieri',eng(figtxt('s10',
+ st(1,'Neben die <b>Halbkugel</b> stellen wir einen Vergleichskörper: einen Zylinder mit Radius \\(r\\) und Höhe \\(r\\), aus dem ein Kegel mit der Spitze unten herausgenommen ist.')+
+ st(2,'Schnitt in der Höhe \\(\\ch{x}\\). Die Halbkugel zeigt einen <b class="ca">Kreis</b>. Sein Radius folgt aus dem Stützdreieck: \\(r_s^2 = r^2 - x^2\\).')+
+ st(3,'Der Vergleichskörper zeigt einen <b class="cb">Kreisring</b>: aussen \\(r\\), innen \\(\\ch{x}\\). Beide Flächen sind gleich gross, in <b>jeder</b> Höhe.')+
+ live('l10')+
+ st(4,'Nach Cavalieri sind die Volumen gleich: Halbkugel \\(= \\pi r^3 - \\dfrac{1}{3}\\pi r^3 = \\dfrac{2}{3}\\pi r^3\\). <b class="cr">Achtung:</b> \\(r^3\\), nicht \\(r^2\\).',false)+
+ formel(4,'\\(V_{\\text{Kugel}} = \\dfrac{4}{3}\\,\\pi r^3\\)','k2 k3'),
+ ctl(regler('r10x','Schnitthöhe \\(x\\)',0,5,3,.1,'h')))),4,r=>{
+  const svg=r.querySelector('#s10'),RA=new Raum(svg,215,450,38,0),RB=new Raum(svg,645,450,38,0),S={x:3,k:0},Rk=5,e=r.querySelector('#r10x');
+  const draw=()=>{const {x,k}=S,C=cavalieri(Rk,x),M=[0,0,0],Z=[0,0,x],tt=RA.B.st/RA.B.ct;svg.replaceChildren();
+    schrift(svg,215,150,'Halbkugel','lb');
+    RA.kuppel(0,Rk);
+    if(k>=2){if(C.rs>.03){RA.kreis(x,C.rs,{c:x*tt/C.rs,cls:'ln a',fl:'wg wa'})}
+      const P=[C.rs,0,x];RA.fl([M,Z,P],'f1');RA.seg(M,Z,'ln g');RA.seg(M,P,'ln');RA.seg(Z,P,'ln a');if(x>.4&&C.rs>.4)RA.rw(Z,M,P,.35);
+      RA.mitte(M,Z,'x','lb kl fh',-14,0);RA.mitte(M,P,'r','lb kl',16,10);if(C.rs>.6)RA.mitte(Z,P,'r_s','lb kl fa',0,-16);
+      schrift(svg,215,540,'Kreis: '+zk(C.kreis),'lb kl fa')}
+    if(k>=1){schrift(svg,645,150,'Zylinder ohne Kegel','lb');
+      RB.mantel(0,Rk,Rk,Rk);RB.px([RB.X([-Rk,0,Rk]),RB.X(M),RB.X([Rk,0,Rk])],'ln d');
+      if(k>=3){const A=RB.bogen(x,Rk,0,2*PI,96),I=RB.bogen(x,x,0,2*PI,96),d=P=>'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+        svg.append(sv('path',{d:d(A)+(x>.03?d(I):''),class:'wg wb','fill-rule':'evenodd'}));
+        RB.kreis(x,Rk,{c:0,cls:'ln b'});RB.kreis(x,x,{c:-1,cls:'ln b'});
+        RB.seg(M,Z,'ln g');RB.seg(Z,[x,0,x],'ln g');RB.mitte(M,Z,'x','lb kl fh',-14,0);if(x>.8)RB.mitte(Z,[x,0,x],'x','lb kl fh',0,-16);
+        schrift(svg,645,540,'Ring: '+zk(C.ring),'lb kl fb')}}
+    mjHTML(r.querySelector('#l10'),`\\(r = ${Rk}\\), \\(\\ch{x = ${z(x,1)}}\\)`+
+      (k>=2?`<br>\\(\\ca{\\text{Kreis}}\\): \\(\\pi\\,(r^2 - x^2) = \\pi\\,(${Rk*Rk} - ${z(x*x)}) ${gl(C.kreis)} ${z(C.kreis)}\\)`:'')+
+      (k>=3?`<br>\\(\\cb{\\text{Ring}}\\): \\(\\pi r^2 - \\pi x^2 \\approx ${z(PI*Rk*Rk)} - ${z(PI*x*x)} ${gl(C.ring)} ${z(C.ring)}\\)`:''));
+    e.value=x};
+  sl(r,'r10x',v=>{halt(S,'x');S.x=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===3&&p<3){S.x=0;tween(S,'x',4,2800,draw)}else draw()}}});
+
+/* 11 Kugeloberfläche */
+folie(TH[2],'Kugel: die Oberfläche aus dem Volumen',eng(figtxt('s11',
+ st(1,'Zerlege die Kugel in viele schmale <b>Pyramiden</b>. Ihre Spitzen liegen im Mittelpunkt \\(M\\), ihre <b class="cb">Grundflächen</b> \\(\\cb{G_i}\\) bedecken die Oberfläche.')+
+ st(2,'Jede hat das Volumen \\(\\tfrac{1}{3}\\,\\cb{G_i}\\,\\ch{h_i}\\). Je feiner das Netz, desto besser gilt \\(\\ch{h_i} \\approx r\\), und die Grundflächen ergeben zusammen \\(O\\).')+
+ live('l11')+
+ st(3,'Im Grenzfall: \\(V = \\tfrac{1}{3}\\,O\\,r\\). Das Volumen kennen wir schon, also ist \\(O = \\tfrac{3V}{r}\\).')+
+ formel(3,'\\(O = 4\\pi r^2\\)','k2 k3')+
+ st(4,'Merkhilfe: viermal der Grosskreis. <b class="cr">Achtung:</b> Fläche mit \\(r^2\\), Volumen mit \\(r^3\\).',false),
+ ctl(regler('r11n','Feinheit \\(n\\)',2,16,4,1)+drehen('r11p')))),4,r=>{
+  const svg=r.querySelector('#s11'),R3=new Raum(svg,430,290,44),S={n:4,p:-25,k:0},Rk=5,e=r.querySelector('#r11n');
+  const draw=()=>{const n=Math.max(2,Math.round(S.n)),k=S.k,N=kugelnetz(n,Rk),M=[0,0,0];svg.replaceChildren();R3.sicht(S.p,TH0);
+    R3.kugel(0,Rk,'circ');
+    const i0=n<4?0:Math.floor(n/2)-1,j0=Math.floor(295/(180/n)),G=netzFlaeche(n,Rk,i0,j0),g=vieleck3(G),vorn=dot(g.f,R3.B.d)>0;
+    if(k>=1&&!vorn){G.forEach(P=>R3.seg(M,P,'ln tg d2'));R3.fl(G,'sq-b')}
+    for(let i=0;i<n;i++)for(let j=0;j<2*n;j++){const F=netzFlaeche(n,Rk,i,j);if(dot(F.reduce(vadd,[0,0,0]),R3.B.d)>0)R3.fl(F,'netz')}
+    if(k>=1){if(vorn)R3.fl(G,'sq-b');G.forEach(P=>R3.seg(M,P,'ln tg'));R3.seg(M,g.f,'ln h');R3.dot(M);R3.text(M,'M','lb kl',-18,12);
+      R3.mitte(M,g.f,'h_i','lb kl fh',16,10);if(vorn)R3.text(vmul(G.reduce(vadd,[0,0,0]),1/G.length),'G_i','lb kl fb',0,-2)}
+    const Ku=kugel(Rk);
+    mjHTML(r.querySelector('#l11'),`\\(n = ${n}\\): ${N.anzahl} Pyramiden, \\(r = ${Rk}\\)`+
+      (k>=2?`<br>Flächen \\(\\approx ${z(N.O)}\\), Volumen \\(\\approx ${z(N.V)}\\), mittlere Höhe \\(\\approx ${z(N.hm)}\\)`:'')+
+      (k>=3?`<br>Kugel: \\(O \\approx ${z(Ku.O)}\\), \\(V = \\tfrac{1}{3} \\cdot ${z(Ku.O)} \\cdot ${Rk} \\approx ${z(Ku.V)}\\)`:''));
+    e.value=n};
+  sl(r,'r11n',v=>{halt(S,'n');S.n=v;draw()});sl(r,'r11p',v=>{S.p=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)tween(S,'n',14,2600,draw);else draw()}}});
+
+/* 12 Kugelteile */
+folie(TH[2],'Kugelteile: Kappe, Sektor, Segment',eng(figtxt('s12',
+ st(1,'Ein ebener Schnitt in der Höhe \\(\\ch{h}\\), <b>vom Pol aus gemessen</b>, trennt ein <b>Kugelsegment</b> ab. Stützdreieck für den Schnittkreis: \\(\\ca{r_s}^2 = r^2 - (r - \\ch{h})^2\\).')+
+ st(2,'Die gewölbte Fläche heisst <b class="ca">Kugelkappe</b>. Ihr Inhalt \\(A = 2\\pi r h\\) hängt nur von \\(r\\) und \\(\\ch{h}\\) ab.')+
+ st(3,'Segment und <b class="cb">Kegel</b> bis zum Mittelpunkt bilden den <b>Kugelsektor</b>. Wie in Thema 11 gilt «Fläche mal \\(r\\) durch 3»: \\(V = \\tfrac{1}{3} A\\,r = \\tfrac{2\\pi r^2 h}{3}\\).')+
+ live('l12')+
+ formel(4,'\\(V_{\\text{Segment}} = \\dfrac{\\pi h^2}{3}\\,(3r - h)\\)','k2 k3')+
+ st(4,'Segment = Sektor − Kegel. <b>Probe:</b> \\(h = r\\) gibt die Halbkugel. <b class="cr">Achtung:</b> \\(h\\) ist nicht der Abstand der Schnittebene vom Mittelpunkt.',false),
+ ctl(regler('r12h','Höhe \\(h\\)',.5,9.5,3,.5,'h')))),4,r=>{
+  const svg=r.querySelector('#s12'),R3=new Raum(svg,290,310,44,0),S={h:3,k:0},Rk=5,e=r.querySelector('#r12h');
+  const draw=()=>{const {h,k}=S,T=kugelteil(Rk,h),zc=Rk-h,M=[0,0,0],Z=[0,0,zc],P=[T.rs,0,zc],Pol=[0,0,Rk],tt=R3.B.st/R3.B.ct;svg.replaceChildren();
+    R3.kugel(0,Rk);R3.kreis(0,Rk,{c:0,cls:'ln kons'});
+    R3.kappe(zc,Rk,'wg wa');
+    if(k>=3){R3.fl([M,[-T.rs,0,zc],P],'wg wb');R3.seg(M,[-T.rs,0,zc],'ln b')}
+    R3.kreis(zc,T.rs,{c:zc*tt/T.rs,cls:'ln a'});
+    R3.fl([M,Z,P],'f1');R3.seg(M,Z,'ln d');R3.seg(Z,Pol,'ln g');R3.seg(M,P,'ln');R3.seg(Z,P,'ln a');if(Math.abs(zc)>.6)R3.rw(Z,M,P,.35);
+    R3.dot(M);R3.text(M,'M','lb kl',-18,zc<0?-12:12);R3.mitte(Z,Pol,'h','lb fh',-16,0);R3.mitte(M,P,'r','lb kl',18,zc<0?-10:10);R3.mitte(Z,P,'r_s','lb kl fa',0,zc<0?18:-16);
+    if(Math.abs(zc)>1)R3.mitte(M,Z,'r − h','lb kl',-34,0);
+    info({svg},[['Schnittkreis: r_s = '+zk(T.rs),'fa'],k>=2&&['Kappe: '+zk(T.A),'fa'],k>=3&&['Sektor: '+zk(T.Vsek),'fb'],k>=3&&['Kegel: '+zk(Math.abs(T.Vkeg)),'fb'],k>=4&&['Segment: '+zk(T.Vseg),'']].map(q=>q&&[q[0].replace('r_s','rₛ'),q[1]]),540,90);
+    mjHTML(r.querySelector('#l12'),`\\(r = ${Rk}\\), \\(\\ch{h = ${z(h,1)}}\\): \\(\\ca{r_s} = \\sqrt{${Rk*Rk} - ${z(zc*zc)}} ${gl(T.rs)} ${z(T.rs)}\\)`+
+      (k>=2?`<br>Kappe: \\(A = 2\\pi \\cdot ${Rk} \\cdot ${z(h,1)} \\approx ${z(T.A)}\\)`:'')+
+      (k>=3?` &nbsp;·&nbsp; Sektor: \\(V \\approx ${z(T.Vsek)}\\)`:'')+
+      (k>=4?`<br>Segment: \\(V \\approx ${z(T.Vsek)} ${T.Vkeg<0?'+':'-'} ${z(Math.abs(T.Vkeg))} \\approx ${z(T.Vseg)}\\)`:''));
+    e.value=h};
+  sl(r,'r12h',v=>{halt(S,'h');S.h=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===4&&p<4)tween(S,'h',5,1800,draw);else draw()}}});
+
+/* 13 Zusammengesetzte Körper */
+folie(TH[2],'Zusammengesetzte Körper: zerlegen, ergänzen',eng(figtxt('s13',
+ wahl('w13',['Zylinder + Halbkugel','Zylinder + Kegel','Zylinder − Kegel'],'kl w4')+
+ live('l13')+
+ st(1,'<b>Zerlegen:</b> Aus welchen Grundkörpern besteht der Körper? Oder <b>ergänzen:</b> Was fehlt einem einfachen Körper?')+
+ st(2,'<b>Volumen:</b> Teilvolumen addieren, Aussparungen subtrahieren.')+
+ st(3,'<b>Oberfläche:</b> Nur zählen, was aussen liegt. <b class="cr">Achtung:</b> Die Naht (rot) gehört nicht dazu.')+
+ formel(3,'<span>zerlegen · ergänzen · Stützdreieck suchen</span>','k2 k3')+
+ st(4,'Fehlt eine Strecke, etwa die Mantellinie \\(\\cc{m}\\): zuerst das <b>Stützdreieck</b> suchen.',false),
+ ctl(regler('r13r','\\(r\\)',1,4,3,.5,'a')+regler('r13h','\\(h\\)',4,8,6,.5,'h')+regler('r13e','auseinander',0,1,0,.01)))),4,r=>{
+  const svg=r.querySelector('#s13'),R3=new Raum(svg,430,495,32,0),S={v:0,r:3,h:6,e:0,k:0},e=r.querySelector('#r13e'),hk=HK13;
+  const draw=()=>{const {v,h,k}=S,ra=S.r,Q=zusammen(v,ra,h,hk),E=S.e*(v===2?hk+.8:2.2),tt=R3.B.st/R3.B.ct;svg.replaceChildren();
+    R3.mantel(0,ra,h,ra,{fl:'wg wa'});
+    if(v===2){if(k>=3)R3.kreis(h,ra,{c:1,fl:'wg wr',cls:'rail'});R3.px([R3.X([-ra,0,h]),R3.X([0,0,h-hk]),R3.X([ra,0,h])],'ln d');
+      if(k>=4){const A=[0,0,h-hk],B=[0,0,h],C=[ra,0,h];R3.fl([A,B,C],'wg wc');R3.seg(A,C,'ln c');R3.rw(B,A,C,.3);R3.mitte(A,C,'m','lb kl fc',16,8)}
+      if(E>.05)R3.mantel(h-hk+E,0,h+E,ra,{fl:'wgr wg',cls:'ghost'})}
+    else{if(k>=3){R3.kreis(h,ra,{c:1,fl:'wg wr',cls:'rail'});if(E>.05)R3.kreis(h+E,ra,{c:1,fl:'wg wr',cls:'rail'})}
+      if(v===0)R3.kuppel(h+E,ra,{fl:'wg wb'});else{R3.mantel(h+E,ra,h+E+hk,0,{fl:'wg wb'});
+        if(k>=4){const A=[0,0,h+E],B=[ra,0,h+E],C=[0,0,h+E+hk];R3.fl([A,B,C],'wg wc');R3.seg(A,C,'ln d');R3.seg(A,B,'ln d');R3.seg(B,C,'ln c');R3.rw(A,B,C,.3);R3.mitte(B,C,'m','lb kl fc',18,-4)}}}
+    R3.seg([0,0,0],[ra,0,0],'ln a');R3.mitte([0,0,0],[ra,0,0],'r','lb kl fa',0,-14);R3.mitte([ra,0,0],[ra,0,h],'h','lb fh',20,0);
+    if(v>0)R3.text([ra,0,v===2?h-hk/2:h+E+hk/2],'h_K = '+hk,'lb kl li',v===2?50:26,0);
+    const n3=['Halbkugel','Kegel','Kegel innen'][v];
+    mjHTML(r.querySelector('#l13'),`\\(\\ca{r = ${z(ra,1)}}\\), \\(\\ch{h = ${z(h,1)}}\\)`+(v?`, \\(h_K = ${hk}\\)`:'')+(k>=4&&v?`, \\(\\cc{m} = \\sqrt{${z(ra*ra)} + ${hk*hk}} ${gl(Q.m)} ${z(Q.m)}\\)`:'')+
+      (k>=2?`<br>\\(V \\approx ${z(Q.V[0])} ${Q.vz<0?'-':'+'} ${z(Q.V[1])} \\approx ${z(Q.Vsum)}\\)`:'')+
+      (k>=3?`<br>\\(O \\approx ${z(Q.O[0])} + ${z(Q.O[1])} + ${z(Q.O[2])} \\approx ${z(Q.Osum)}\\) (Boden, Mantel, ${n3})`:''));
+    e.value=S.e};
+  sl(r,'r13r',v=>{S.r=v;draw()});sl(r,'r13h',v=>{S.h=v;draw()});sl(r,'r13e',v=>{halt(S,'e');S.e=v;draw()});wahlAn(r,'w13',v=>{S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1)tween(S,'e',1,1800,draw);else if(k===0){halt(S,'e');S.e=0;draw()}else draw()}}});
+
+/* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
+const AUF=["Stelle \\(a = 6\\), \\(b = 3\\) und \\(c = 2\\) ein. Wie lang sind die Flächendiagonale \\(d_{ab}\\) und die Raumdiagonale \\(d\\)? Passt ein Stab von \\(7\\text{ cm}\\) Länge in diese Schachtel?",
+  "Ein schiefes Prisma hat die Grundfläche \\(G = 15\\text{ cm}^2\\). Seine Seitenkanten sind \\(10\\text{ cm}\\) lang, die Deckfläche ist gegenüber der Grundfläche um \\(6\\text{ cm}\\) verschoben. Berechne das Volumen.",
+  "Eine Dose hat den Durchmesser \\(8\\text{ cm}\\) und die Höhe \\(10\\text{ cm}\\). Wie gross sind das Etikett rund um die Dose, die ganze Oberfläche und das Volumen?",
+  "Ein Zeltdach ist eine Pyramide über einem Rechteck von \\(9\\text{ m} \\times 4\\text{ m}\\), seine Höhe ist \\(5\\text{ m}\\). Wie viel Luft fasst es? Wie viel fasst ein Prisma mit gleicher Grundfläche und Höhe?",
+  "Stelle \\(a = 8\\) und \\(h = 3\\) ein. Berechne \\(h_s\\), \\(s\\), den Mantel und die Oberfläche. Prüfe \\(s\\) im dritten Stützdreieck.",
+  "Ein Kegel hat \\(r = 4\\text{ cm}\\) und \\(h = 3\\text{ cm}\\). Welchen Radius und welchen Winkel hat der abgewickelte Mantel? Wie gross ist der Mantel?",
+  "Ein Kegelstumpf hat \\(R = 6\\), \\(r = 2\\) und \\(h = 8\\). Bestimme die Ergänzungshöhe \\(x\\) und das Volumen als «grosser Kegel minus kleiner Kegel».",
+  "Ein Kegelstumpf hat \\(R = 9\\text{ cm}\\), \\(r = 4\\text{ cm}\\) und \\(h = 12\\text{ cm}\\). Berechne die Mantellinie, den Mantel und das Volumen.",
+  "Ein Tank wird im Massstab \\(1 : 50\\) als Modell gebaut. Das Modell hat die Oberfläche \\(240\\text{ cm}^2\\) und das Volumen \\(400\\text{ cm}^3\\). Wie gross sind Oberfläche und Volumen des Tanks?",
+  "Stelle die Schnitthöhe \\(x = 4\\) ein. Welchen Radius hat der Schnittkreis der Halbkugel, wie gross sind die beiden Schnittflächen? Wie gross ist das Volumen der ganzen Kugel mit \\(r = 5\\)?",
+  "Eine Kugel hat das Volumen \\(288\\pi\\text{ cm}^3\\). Bestimme den Radius und die Oberfläche. Prüfe mit \\(V = \\tfrac{1}{3}\\,O\\,r\\).",
+  "Stelle \\(h = 1\\) ein. Berechne den Radius des Schnittkreises, die Fläche der Kappe und die Volumen von Sektor und Segment.",
+  "Ein Turm besteht aus einem Zylinder mit \\(r = 3\\text{ m}\\) und \\(h = 6\\text{ m}\\) und einem Kegeldach der Höhe \\(4\\text{ m}\\). Berechne das Volumen und die Aussenfläche ohne Boden."];
+const LOE=["\\(d_{ab} = \\sqrt{36 + 9} = \\sqrt{45} \\approx 6.71\\) und \\(d = \\sqrt{45 + 4} = \\sqrt{49} = 7\\). Der Stab passt genau, aber nur quer durch den Raum, von einer Ecke zur gegenüberliegenden.",
+  "Senkrechte Höhe: \\(h = \\sqrt{10^2 - 6^2} = 8\\text{ cm}\\). Also \\(V = G \\cdot h = 15 \\cdot 8 = 120\\text{ cm}^3\\). Mit der Seitenkante gerechnet wären es fälschlich \\(150\\text{ cm}^3\\).",
+  "\\(r = 4\\text{ cm}\\). Etikett: \\(M = 2\\pi \\cdot 4 \\cdot 10 = 80\\pi \\approx 251.33\\text{ cm}^2\\). \\(O = 2\\pi \\cdot 4 \\cdot (4 + 10) = 112\\pi \\approx 351.86\\text{ cm}^2\\), \\(V = \\pi \\cdot 16 \\cdot 10 = 160\\pi \\approx 502.65\\text{ cm}^3\\).",
+  "\\(V = \\dfrac{1}{3} \\cdot 9 \\cdot 4 \\cdot 5 = 60\\text{ m}^3\\). Das Prisma fasst das Dreifache: \\(180\\text{ m}^3\\).",
+  "\\(h_s = \\sqrt{3^2 + 4^2} = 5\\) und \\(s = \\sqrt{3^2 + 32} = \\sqrt{41} \\approx 6.40\\). \\(M = 2 \\cdot 8 \\cdot 5 = 80\\), \\(O = 64 + 80 = 144\\). Probe: \\(s = \\sqrt{5^2 + 4^2} = \\sqrt{41}\\).",
+  "Radius des Sektors: \\(m = \\sqrt{4^2 + 3^2} = 5\\text{ cm}\\). Winkel: \\(\\alpha = \\dfrac{4}{5} \\cdot 360^\\circ = 288^\\circ\\). Mantel: \\(M = \\pi \\cdot 4 \\cdot 5 = 20\\pi \\approx 62.83\\text{ cm}^2\\).",
+  "\\(\\dfrac{x}{x + 8} = \\dfrac{2}{6}\\) gibt \\(x = 4\\): Der ganze Kegel ist \\(12\\) hoch. \\(V = \\dfrac{\\pi}{3} \\cdot 36 \\cdot 12 - \\dfrac{\\pi}{3} \\cdot 4 \\cdot 4 = \\dfrac{416\\pi}{3} \\approx 435.63\\).",
+  "\\(m = \\sqrt{12^2 + 5^2} = 13\\text{ cm}\\), \\(M = \\pi \\cdot 13 \\cdot 13 = 169\\pi \\approx 530.93\\text{ cm}^2\\), \\(V = \\dfrac{12\\pi}{3}\\,(81 + 36 + 16) = 532\\pi \\approx 1671.33\\text{ cm}^3\\).",
+  "\\(k = 50\\). Oberfläche: \\(240 \\cdot 50^2 = 600\\,000\\text{ cm}^2 = 60\\text{ m}^2\\). Volumen: \\(400 \\cdot 50^3 = 50\\,000\\,000\\text{ cm}^3 = 50\\text{ m}^3\\).",
+  "\\(r_s = \\sqrt{25 - 16} = 3\\). Kreis: \\(9\\pi \\approx 28.27\\). Ring: \\(25\\pi - 16\\pi = 9\\pi\\), gleich gross. Kugel: \\(V = \\dfrac{4}{3}\\pi \\cdot 5^3 = \\dfrac{500\\pi}{3} \\approx 523.60\\).",
+  "\\(r^3 = \\dfrac{3 \\cdot 288}{4} = 216\\), also \\(r = 6\\text{ cm}\\). \\(O = 4\\pi \\cdot 36 = 144\\pi \\approx 452.39\\text{ cm}^2\\). Probe: \\(\\dfrac{1}{3} \\cdot 144\\pi \\cdot 6 = 288\\pi\\).",
+  "\\(r_s = \\sqrt{5^2 - 4^2} = 3\\). Kappe: \\(A = 2\\pi \\cdot 5 \\cdot 1 = 10\\pi \\approx 31.42\\). Sektor: \\(V = \\dfrac{50\\pi}{3} \\approx 52.36\\). Segment: \\(V = \\dfrac{\\pi}{3} \\cdot (15 - 1) = \\dfrac{14\\pi}{3} \\approx 14.66\\).",
+  "\\(V = \\pi \\cdot 9 \\cdot 6 + \\dfrac{1}{3}\\pi \\cdot 9 \\cdot 4 = 66\\pi \\approx 207.35\\text{ m}^3\\). Mantellinie: \\(m = \\sqrt{3^2 + 4^2} = 5\\text{ m}\\). Aussenfläche: \\(2\\pi \\cdot 3 \\cdot 6 + \\pi \\cdot 3 \\cdot 5 = 51\\pi \\approx 160.22\\text{ m}^2\\). Die Kreisfläche an der Naht zählt nicht."];
+// Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema. TS: Kürzel → [Pfad ab Repo-Wurzel ohne .html, Linktext]
+const TS={a:['schwerpunkt/s4-2a-prismen-zylinder','4.2a Prismen und Zylinder'],b:['schwerpunkt/s4-2b-pyramiden-kegel-stuempfe','4.2b Pyramiden, Kegel und Stümpfe'],c:['schwerpunkt/s4-2c-kugel','4.2c Kugel und zusammengesetzte Körper']};
+const STOFF=[['a','definition'],['a','einstieg'],['a','darstellungen'],['b','einstieg'],['b','definition'],['b','darstellungen'],['b','typen'],['b','typen'],['b','typen'],['c','definition'],['c','definition'],['c','darstellungen'],['c','typen']];
+const stoffHref=i=>'../'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
+SL.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>Stereometrie · ${s.sec} · ${i+1} von ${SL.length}</span></header>
+  <h1>${s.title}</h1><div class="body">${s.html}</div>
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
+  deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
+  {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
+   let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
+   x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
+});
+let cur=0;
+/* Folienindex: je Thema ein Eintrag */
+const idx=document.getElementById('index'),idxKnopf=document.getElementById('idx');
+const wahlListe=document.getElementById('folienwahl');
+{let sek='',g=null;SL.forEach((s,i)=>{                                              // Zwischentitel, sobald der Abschnitt wechselt
+  if(s.sec!==sek){sek=s.sec;const h=document.createElement('div');h.className='sek';h.textContent=sek;idx.append(h);g=document.createElement('optgroup');g.label=sek;wahlListe.append(g)}
+  const b=document.createElement('button');b.type='button';b.innerHTML='<span class="nr">'+(i+1)+'</span><span class="t"></span>';
+  mjHTML(b.querySelector('.t'),s.title);b.addEventListener('click',()=>{go(i);b.blur()});idx.append(b);
+  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' · '+s.title.replace(/<[^>]*>/g,'');g.append(o)})}
+wahlListe.addEventListener('change',()=>{go(+wahlListe.value);wahlListe.blur()});
+
+function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
+function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
+function ui(){const s=SL[cur];pos.textContent=`Thema ${cur+1} / ${SL.length} · Schritt ${s.step} / ${s.n}`;
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});wahlListe.value=String(cur);
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=s.n}
+function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
+  s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
+  if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
+document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
+document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
+document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m)go(+m[1]-1)}   // Vorwahl aus der Themenseite: stereometrie.html#thema=4
+ui();
+/* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
+{const zeigen=()=>document.body.classList.add('mj');
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){
+    MathJax.startup.promise.then(()=>{MJ=true;MJ_EL.forEach(el=>mjHTML(el,el._mj));return MathJax.typesetPromise([deck])})
+      .catch(e=>console.error(e)).finally(zeigen)}
+  else zeigen();
+  setTimeout(zeigen,4000)}
+</script>
+</body>
+</html>

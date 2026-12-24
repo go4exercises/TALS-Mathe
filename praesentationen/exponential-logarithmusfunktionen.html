@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exponential- und Logarithmusfunktionen</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Animierte Folien zu Exponential- und Logarithmusfunktionen: Wachstum und Zerfall, Halbwertszeit, Zahl e, Sättigung, Umkehrfunktion und halblogarithmisches Bild.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/exponential-logarithmusfunktionen.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Exponential- und Logarithmusfunktionen — Präsentation: Wachstum, Zerfall, Zahl e, Umkehrfunktion">
+<meta property="og:description" content="Animierte Folien zu Exponential- und Logarithmusfunktionen: Wachstum und Zerfall, Halbwertszeit, Zahl e, Sättigung, Umkehrfunktion und halblogarithmisches Bild.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/praesentationen/exponential-logarithmusfunktionen.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/praesentationen/exponential-logarithmusfunktionen.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/praesentationen/exponential-logarithmusfunktionen.html",
+   "name": "Exponential- und Logarithmusfunktionen — Präsentation: Wachstum, Zerfall, Zahl e, Umkehrfunktion",
+   "description": "Animierte Folien zu Exponential- und Logarithmusfunktionen: Wachstum und Zerfall, Halbwertszeit, Zahl e, Sättigung, Umkehrfunktion und halblogarithmisches Bild.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Exponentialfunktion"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Logarithmusfunktion"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Wachstum und Zerfall"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Halbwertszeit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Verdopplungszeit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Eulersche Zahl"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Beschränktes Wachstum"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Halblogarithmisch"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Mathematik, Exponentialfunktion, Logarithmusfunktion, Wachstum und Zerfall, Halbwertszeit, Verdopplungszeit, Eulersche Zahl, Beschränktes Wachstum, Halblogarithmisch, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{
+  /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
+  --papier:#fbfaf4; --karo:#d6dde9; --tinte:#1b2845; --grau:#6a7488;
+  --a:#1c6fb8; --b:#d0741a; --h:#2b8a57; --rot:#c23a2b; --c:#6a44a8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --s:1; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#2a3247;color:var(--tinte);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;width:calc(1600px*var(--s));height:calc(900px*var(--s));flex:none}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--s));
+  background-color:var(--papier);
+  display:grid;grid-template-rows:56px 84px 1fr 44px;padding:0 60px;overflow:hidden}
+.stage>header,.stage>footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--grau);letter-spacing:.02em}
+.stage>header .brand{font-weight:700;color:var(--tinte)}
+h1{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.1;margin:0;align-self:center;text-wrap:balance}
+.body{min-height:0;position:relative}
+.cols{display:grid;grid-template-columns:860px 1fr;gap:40px;height:100%}
+.fig{position:relative}
+.fig>svg{display:block;width:860px;height:640px;touch-action:none}
+.txt{display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3;padding-top:6px}
+.st{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;margin:0}
+.st.on{opacity:1;transform:none}
+.st b{font-weight:700}
+.num{display:inline-block;min-width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--papier);font-size:20px;font-weight:700;text-align:center;line-height:34px;margin-right:10px;vertical-align:3px}
+.formel{font-family:var(--serif);font-weight:700;font-size:54px;background:#fff;border:3px solid var(--tinte);border-radius:6px;padding:10px 24px;align-self:flex-start;box-shadow:5px 5px 0 var(--karo)}
+.formel.kl{font-size:38px}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--grau);padding-bottom:10px;flex-wrap:wrap}
+.ctl input[type=range]{width:230px;accent-color:var(--tinte)}
+.ctl button,.tog{font:600 22px var(--sans);color:var(--tinte);background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:6px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--h)}.cc{color:var(--c)}.cr{color:var(--rot)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+/* Titelfolie */
+.titel{display:grid;grid-template-columns:1fr 620px;gap:30px;height:100%;align-items:center}
+.titel h2{font-family:var(--serif);font-size:84px;line-height:1.02;margin:0 0 24px;text-wrap:balance}
+.titel p{font-size:30px;margin:0 0 26px;max-width:22em;color:#33415f}
+.titel ol{font-size:27px;margin:0;padding-left:1.2em;line-height:1.5}
+.hint{font-size:21px;color:var(--grau);margin-top:30px}
+kbd{font:600 19px var(--sans);border:1.5px solid var(--grau);border-radius:5px;padding:1px 8px;background:#fff}
+/* Aufgaben */
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:36px;height:100%;padding-bottom:14px}
+.karte{background:#fff;border:2.5px solid var(--tinte);border-radius:8px;padding:18px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--karo)}
+.karte h3{font-family:var(--serif);font-size:30px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.karte h3 small{font:600 19px var(--sans);color:var(--grau)}
+.karte>svg{width:100%;height:280px;display:block}
+.karte p{font-size:27px;line-height:1.3;margin:0}
+.loes{margin-top:auto;border-top:2px dashed var(--grau);padding-top:10px;font-size:27px;line-height:1.55}
+.loes b{color:var(--h)}
+.karten.k3{grid-template-columns:repeat(3,1fr);gap:24px}
+.k3 .karte{padding:14px 20px;gap:6px}.k3 .karte h3{font-size:27px}
+.k3 .karte>svg{height:auto;aspect-ratio:480/280}
+.k3 .karte p{font-size:23px}.k3 .loes{font-size:23px}
+/* Tabelle Aehnlichkeit */
+table.v{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;width:100%}
+table.v th,table.v td{border:1.5px solid var(--grau);padding:5px 10px;text-align:right}
+table.v th:first-child,table.v td:first-child{text-align:left;font-weight:600}
+table.v thead th{background:#eef1f6}
+table.v tr.q td{font-weight:700;background:#f3fbf6}
+table.v tr{transition:opacity .5s}
+table.v tr.st,table.v.st{transform:none}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{font-size:31px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:8px 18px}
+.def .w{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+/* Ueberblick */
+.ueb{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start;padding-top:8px}
+.ueb div{background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:12px 22px;font-size:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ueb div span:last-child{font-family:var(--serif);font-weight:700;font-size:34px;white-space:nowrap}
+.ueb .breit{grid-column:1/-1;background:none;border:0;padding:6px 0 0;font:700 30px var(--serif)}
+.formel.k2{font-size:28px;line-height:1.25;padding:6px 18px;display:flex;align-items:center;gap:10px}
+/* SVG */
+svg text{font-family:var(--sans)}
+.tri{fill:#ffffffb0;stroke:var(--tinte);stroke-width:3.5;stroke-linejoin:round}
+.ln{stroke:var(--tinte);stroke-width:3;stroke-linecap:round;fill:none}
+.ln.d{stroke-dasharray:8 7;stroke-width:2}
+.ln.a{stroke:var(--a);stroke-width:6}.ln.b{stroke:var(--b);stroke-width:6}.ln.c{stroke:var(--c);stroke-width:6}.ln.h{stroke:var(--h);stroke-width:4}
+.sq-a{fill:var(--a);fill-opacity:.34;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+.sq-b{fill:var(--b);fill-opacity:.36;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}
+.sq-h{fill:var(--h);fill-opacity:.36;stroke:var(--h);stroke-width:2.5;stroke-linejoin:round}
+.sq-c{fill:#fff;fill-opacity:.55;stroke:var(--tinte);stroke-width:2.5}
+.t0{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.t1{fill:var(--b);fill-opacity:.3;stroke:var(--b);stroke-width:3;stroke-linejoin:round}
+.t2{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3;stroke-linejoin:round}
+.ghost{fill:none;stroke:#8f99ab;stroke-width:1.6;stroke-dasharray:6 6}
+.rail{stroke:var(--rot);stroke-width:2.2;stroke-dasharray:11 7;fill:none}
+.ra{fill:none;stroke:var(--rot);stroke-width:2.6}
+.arc{fill:none;stroke:var(--tinte);stroke-width:2.4}
+.arc.ca{stroke:var(--a)}.arc.cb{stroke:var(--b)}
+.pt{fill:var(--tinte)}.pt.drag{fill:var(--rot);stroke:#fff;stroke-width:3;cursor:grab}
+.circ{fill:none;stroke:var(--grau);stroke-width:2.4}
+.lb{font-weight:600;font-size:27px;fill:var(--tinte);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
+.lb.gr{font-size:36px;font-weight:700}.lb.kl{font-size:22px}
+.lb.fa{fill:var(--a)}.lb.fb{fill:var(--b)}.lb.fh{fill:var(--h)}.lb.fc{fill:var(--c)}.lb.fr{fill:var(--rot)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+/* Navigation */
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font-size:15px;padding:0 16px}
+#bar button{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;cursor:pointer}
+#bar button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#pos{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
+.txt.eng{gap:12px;font-size:25px}
+.live{font-variant-numeric:tabular-nums;font-weight:600;background:#fff;border:2px dashed var(--grau);border-radius:6px;padding:6px 14px;font-size:22px;line-height:1.35}
+.wahl{display:flex;gap:8px}
+.wahl button{flex:1;font:700 24px var(--sans);padding:6px 0;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.wahl button:focus-visible,.chip:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.geg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:24px}
+.chip{position:relative;display:inline-block;border:2.5px solid var(--h);color:var(--h);background:#fff;border-radius:6px;padding:2px 12px;font-weight:700;cursor:pointer}
+.chip .pop{display:none;position:absolute;left:-2.5px;top:100%;z-index:5;background:#fff;border:2.5px solid var(--h);border-radius:0 6px 6px 6px;padding:10px 12px 6px;width:260px}
+.chip:hover .pop,.chip:focus-within .pop{display:block}
+.chip input{width:100%;accent-color:var(--h)}
+.rz{font-size:22px;line-height:1.3;background:#fff;border-left:5px solid var(--tinte);padding:5px 12px}
+.rz.st{transform:none}
+.formel .st{display:inline;transform:none}
+.ln.g{stroke:var(--h);stroke-width:6}.ln.kons{stroke:var(--grau);stroke-width:1.8}
+.zirkel{fill:none;stroke:var(--rot);stroke-width:2.4}
+.lb.g0{fill:#8f99ab}
+.f1{fill:var(--b);fill-opacity:.2;stroke:none}.f2{fill:var(--a);fill-opacity:.16;stroke:none}
+.wahl button{font-size:22px}
+.ueb.k div span:last-child{font-size:27px}
+.wg{stroke:none;fill-opacity:.38}.wa{fill:var(--a)}.wb{fill:var(--b)}.wc{fill:var(--c)}.wgn{fill:var(--h);fill-opacity:.45}.wgr{fill:#8f99ab;fill-opacity:.35}
+.ueb div span:last-child .fr{font-size:26px}
+.ax{stroke:#7a8498;stroke-width:1.6}
+.circ.ek{stroke:var(--tinte);stroke-width:3}
+.bogenL{fill:none;stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+.ln.tg{stroke:var(--c);stroke-width:2.6}
+.ln.d2{stroke-dasharray:7 6;opacity:.75}
+.pt.gn{fill:var(--h)}.pt.g{fill:#9aa3b5}
+.lb.li{text-anchor:start;font-size:27px}.lb.li.kl{font-size:22px}
+.q1,.q2,.q3,.q4{fill:#fff;fill-opacity:0}.qa{fill:#ffd24d;fill-opacity:.2}
+table.v td.akt,table.v th.akt{background:#fff3c4}
+table.v.vz td,table.v.vz th,table.v.sp td,table.v.sp th{text-align:center;font-size:25px}
+table.v.vz td:first-child,table.v.sp td:first-child{text-align:left}
+table.v.sp td{padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 20px var(--sans);padding:6px 9px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.geg select{font:600 22px var(--sans);padding:5px 8px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte);max-width:440px}
+.wahl button{font-size:21px}
+.ctl input[type=range]{max-width:200px}
+.formel.k3{font-size:24px;line-height:1.3;padding:5px 16px}
+.formel.nw{white-space:nowrap}
+.fig .unter{position:absolute;left:0;right:0;bottom:0}
+.auftrag{position:absolute;left:0;right:0;bottom:0;font-size:22px;line-height:1.3;background:#fff;border-left:6px solid var(--h);border-radius:0 6px 6px 0;padding:6px 14px;color:var(--tinte)}
+.auftrag b{color:var(--h)}
+.auftrag,.def .auf{display:flex;align-items:center;gap:10px}.auftrag>span,.def .auf>span{flex:1}
+.auftrag button,.def .auf button{font:600 17px var(--sans);flex:none;padding:6px 10px;border:2px solid var(--h);color:var(--h);background:#fff;border-radius:6px;cursor:pointer;vertical-align:middle}
+.auftrag button:focus-visible,.def .auf button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.def .auf{font-size:20px;line-height:1.25;font-weight:400;max-width:345px}.def .auf b{color:var(--h)}
+table.v.sp td,table.v.sp th{font-size:22px}
+.wahl.kl{display:inline-flex;gap:4px}.wahl.kl button{flex:none;font-size:19px;padding:8px 13px}
+table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
+.def{font-size:26px}.def .w{font-size:26px}
+.slide[hidden]{display:none}
+#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:disabled{opacity:.4;cursor:default}
+.fig>svg{user-select:none;-webkit-user-select:none}
+.wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
+/* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
+body:not(.mj) #deck{visibility:hidden}
+/* Folienindex rechts neben der Folie, je Thema ein Eintrag (Wunsch vom 30.11.2026, wie in sinussatz-cosinussatz.html);
+   er ersetzt die Auswahlliste oben. Taste «Index» blendet ihn aus. */
+#buehne{flex:1;min-height:0;display:flex}
+#buehne #deck{min-width:0}
+#index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+#index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:14px 8px 4px}
+#index .sek:first-child{margin-top:4px}   /* Zwischentitel je Themenseite (wie in rechtwinkliges-dreieck.html) */
+#index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+#index button:hover{background:#353f58}
+#index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+#index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+#index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+body.ohne-index #index{display:none}
+body:not(.mj) #index{visibility:hidden}
+#idx[aria-pressed=true]{background:#56627f}
+/* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026, wie in Physik): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+#folienwahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 8px;max-width:340px;cursor:pointer}
+#folienwahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#folienwahl option,#folienwahl optgroup{color:#1f2a44;background:#fff}
+body.ohne-index #folienwahl{display:inline-block}
+@media (max-width:700px){#folienwahl{max-width:100%}}
+/* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
+#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}
+#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.stage a{color:inherit}
+.site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
+.site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+html:fullscreen .site-footer{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}}   /* schmal: alles erreichbar */
+/* Funktionsgraphen (Graph-Baukasten): Kurven, Achsen, Achsenzahlen; Farben wie die Farbmakros \ca, \cb, \ch, \cc, \cr */
+.kv{fill:none;stroke:var(--tinte);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.kv.a{stroke:var(--a)}.kv.b{stroke:var(--b)}.kv.h{stroke:var(--h)}.kv.c{stroke:var(--c)}.kv.r{stroke:var(--rot)}
+.kv.g{stroke:#9aa3b5;stroke-width:2.4}.kv.d{stroke-width:3;stroke-dasharray:10 8}
+.achse{stroke:var(--tinte);stroke-width:2.2;fill:none}.achse-p{fill:var(--tinte);stroke:none}.tick{stroke:var(--tinte);stroke-width:1.8;fill:none}
+.az{font-size:19px;font-weight:600;fill:var(--grau);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:4px;stroke-linejoin:round}
+.az.re{text-anchor:end}.az.li{text-anchor:start}.az.ach{font-size:23px;fill:var(--tinte)}
+.pt.pa{fill:var(--a)}.pt.pb{fill:var(--b)}
+/* Regler in der Farbe ihres Koeffizienten (Klasse aus regler(…, far)) */
+.ctl input.sa{accent-color:var(--a)}.ctl input.sb{accent-color:var(--b)}.ctl input.sh{accent-color:var(--h)}.ctl input.sc{accent-color:var(--c)}
+.ctl input:disabled{opacity:.35}
+/* Rechneranzeige (Wertetabelle): schlichte Anzeige in Festbreitenschrift, kein Nachbau des Geräts */
+.anz{fill:#e4eadf;stroke:var(--tinte);stroke-width:2.5}
+.anz-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:500;fill:var(--tinte);white-space:pre;text-anchor:start;dominant-baseline:central}
+.anz-t.k{fill:var(--grau)}.anz-t.m{font-weight:800}
+.anz-m{fill:var(--a);fill-opacity:.28}.anz-m.b{fill:var(--b);fill-opacity:.3}
+.ctl .rg{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}   /* Beschriftung und Regler brechen nicht auseinander */
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
+  tex:{packages:{'[+]':['boldsymbol','color']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+       macros:{B:['\\boldsymbol{#1}',1],                         // fett; Farben wie --a, --b, --h, --c, --rot
+               ca:['{\\color{##1c6fb8}{#1}}',1],cb:['{\\color{##d0741a}{#1}}',1],ch:['{\\color{##2b8a57}{#1}}',1],
+               cc:['{\\color{##6a44a8}{#1}}',1],cr:['{\\color{##c23a2b}{#1}}',1]}},
+  svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
+<nav id="bar" aria-label="Schritte">
+  <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
+  <span id="pos"></span>
+  <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
+  <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
+  <button id="full" type="button">Vollbild</button>
+  <a id="praes" href="../praesentationen.html">Präsentationen</a>
+  <select id="folienwahl" aria-label="Thema wählen"></select>
+</nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Exponential- und Logarithmusfunktionen</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── KERN:ANFANG — Rechnung der Folien, ohne DOM; geprüft von scripts/verify_exponential-logarithmusfunktionen.js
+const kl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// Zahlen mit höchstens n Nachkommastellen, ohne Endnullen: z für TeX (ASCII-Minus), zk für Beschriftungen in der Figur (Minuszeichen −)
+const z=(x,n=2)=>{const v=+(+x).toFixed(n);return String(v===0?0:v)};
+const zk=(x,n=2)=>z(x,n).replace('-','−');
+// Gleich oder ungefähr gleich: '=' nur, wenn x mit n Nachkommastellen genau dasteht
+const gl=(x,n=2)=>Math.abs(x-+(+x).toFixed(n))<1e-9?'=':'\\approx';
+// Ganze Zahl für TeX, ab 10 000 mit schmalem Abstand zwischen den Dreiergruppen
+const tsd=n=>n<1e4?String(n):String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\\,');
+// Lineares und exponentielles Wachstum: gleicher Summand d je Schritt, gleicher Faktor a je Schritt
+const linear=(A,d,n)=>A+d*n;
+const expo=(A,a,t)=>A*a**t;
+// Erster Schritt n ≥ 1, in dem die exponentielle Folge grösser ist als die lineare (−1: bis nmax nie). Gleichstand zählt nicht:
+// 100·1.1 ist als Gleitkommazahl 110.00000000000001, darum der Vergleich mit einer Toleranz.
+function ueberholt(A,d,a,nmax=200){for(let n=1;n<=nmax;n++){const l=linear(A,d,n);if(expo(A,a,n)>l+1e-9*Math.abs(l))return n}return -1}
+// Änderung um p Prozent je Zeiteinheit → Faktor
+const faktor=p=>1+p/100;
+// Zeit T mit a^T = q: Verdopplungszeit (q = 2), Halbwertszeit (q = 1/2)
+const zeitFaktor=(a,q)=>Math.log(q)/Math.log(a);
+// (1 + 1/n)^n, auch für sehr grosse n ohne Rundungsverlust (log1p)
+const eFolge=n=>Math.exp(n*Math.log1p(1/n));
+// y = k·a^(x − u) + v: Wert, Asymptote, Ordinatenabschnitt, Nullstelle (null, wenn es keine gibt)
+const trafoExp=(k,a,u,v,x)=>k*a**(x-u)+v;
+function infoExp(k,a,u,v){const q=k===0?NaN:-v/k;return {asym:v,y0:k*a**(-u)+v,x0:q>0?u+Math.log(q)/Math.log(a):null}}
+// Term k·bas^(x − u) + v als TeX; far = {k:'cc',u:'ca',v:'cb'} färbt die Parameter. Faktor 1, u = 0 und v = 0 werden nicht geschrieben.
+function expTeX(k,bas,u,v,n=2,far={}){const f=(m,t)=>far[m]?`\\${far[m]}{${t}}`:t,kv=+k.toFixed(n),uv=+u.toFixed(n),vv=+v.toFixed(n);
+  if(kv===0)return f('v',z(vv,n));
+  const ex=uv===0?'x':`x ${uv<0?'+':'-'} ${f('u',z(Math.abs(uv),n))}`;
+  let s=(kv===1?'':kv===-1?'-':f('k',z(kv,n))+' \\cdot ')+`${bas}^{${ex}}`;
+  if(vv!==0)s+=` ${vv<0?'-':'+'} ${f('v',z(Math.abs(vv),n))}`;return s}
+// Beschränktes Wachstum f(t) = S − (S − A)·e^(−kt): Wert; Zeit, in der sich der Abstand zur Schranke halbiert
+const saett=(S,A,k,t)=>S-(S-A)*Math.exp(-k*t);
+const halbAbstand=k=>Math.log(2)/k;
+// Exponentialfunktion A·a^t durch P und Q: Quotient q der Werte, Zeitabstand dt, Faktor a, Anfangswert A (null, wenn es keine gibt)
+function zweiPunkte(P,Q){const dt=Q[0]-P[0];if(dt===0||P[1]<=0||Q[1]<=0)return null;const q=Q[1]/P[1],a=q**(1/dt);return {dt,q,a,A:P[1]/a**P[0]}}
+// Logarithmus zur Basis a
+const logB=(a,x)=>Math.log(x)/Math.log(a);
+// Punkt um die Gerade y = x geklappt, von oben gesehen: s = 0 der Punkt selbst, s = 1 sein Spiegelbild (y | x), s = 0.5 auf der Geraden
+const klapp=(P,s)=>{const m=(P[0]+P[1])/2,c=Math.cos(Math.PI*s);return [m+c*(P[0]-m),m+c*(P[1]-m)]};
+// y = k·ln(x − u) + v: Wert (nur für x > u), Asymptote, Nullstelle
+const trafoLn=(k,u,v,x)=>x>u?k*Math.log(x-u)+v:NaN;
+function infoLn(k,u,v){return {asym:u,x0:k===0?null:u+Math.exp(-v/k)}}
+function lnTeX(k,u,v,n=2,far={}){const f=(m,t)=>far[m]?`\\${far[m]}{${t}}`:t,kv=+k.toFixed(n),uv=+u.toFixed(n),vv=+v.toFixed(n);
+  if(kv===0)return f('v',z(vv,n));
+  let s=(kv===1?'':kv===-1?'-':f('k',z(kv,n))+' \\cdot ')+(uv===0?'\\ln x':`\\ln(x ${uv<0?'+':'-'} ${f('u',z(Math.abs(uv),n))})`);
+  if(vv!==0)s+=` ${vv<0?'-':'+'} ${f('v',z(Math.abs(vv),n))}`;return s}
+// Höhe eines Werts y auf der y-Achse als Anteil 0 … 1: s = 0 lineare Achse (0 … ymax), s = 1 logarithmische (ymin … ymax), dazwischen der Übergang
+function achseY(y,s,ymin,ymax){if(s<=0)return y/ymax;if(!(y>0))return NaN;return (1-s)*y/ymax+s*Math.log10(y/ymin)/Math.log10(ymax/ymin)}
+// Feste Werte der Folien (der Selbsttest rechnet mit ihnen)
+const A1=100,Q1=1.25,N1=12;                                                          // 1 Startwert, Faktor, Anzahl Schritte
+const N5=[1,2,4,12,52,365,8760,525600];                                              // 5 Gutschriften im Jahr
+const N5T=['jährlich','halbjährlich','vierteljährlich','monatlich','wöchentlich','täglich','stündlich','jede Minute'];
+const B6=[[2,'2'],[10,'10'],[.5,'0.5']];                                             // 6 Zielbasen für den Basiswechsel
+const S8=20;                                                                         // 8 Schranke (Raumtemperatur in °C)
+const A13=2,Y13=[1,1000],G13=t=>1+90*t;                                              // 13 Anfangswert, Bereich der y-Achse, lineares Vergleichswachstum
+// ── KERN:ENDE
+
+// ── GRAPH-BAUKASTEN:ANFANG — Koordinatensystem und Funktionsgraphen als SVG. Braucht nur NS; für Folgepräsentationen
+// wörtlich übernehmbar (dazu die CSS-Klassen unter «Funktionsgraphen» im <style>).
+// Gebrauch je Zeichnung:   fig.clear(); fig.koord({x:[-4,4],y:[-6,6]}); fig.achsen(); fig.kurve(x=>x*x-2);
+// Punkte stehen immer in den Koordinaten des Achsenkreuzes ([x,y], y nach oben). Die Massstäbe ux und uy (px je Einheit)
+// sind getrennt: Die Achsen müssen nicht 1:1 sein. Kurven, Flächen und Bänder werden auf den Zeichenbereich geklippt.
+const gr=(x,a,b)=>Math.max(a,Math.min(b,x));                                       // x auf [a,b] begrenzen
+function sv(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+class Fig{
+  // Ohne koord(): Ursprung (ox|oy) in px und Massstab ux, uy (für freie Zeichnungen, z. B. ein Netz in cm)
+  constructor(svg,ox=0,oy=0,ux=1,uy=ux){this.svg=svg;this.ox=ox;this.oy=oy;this.ux=ux;this.uy=uy;
+    this.box=[0,0,860,640];this.x0=this.y0=-1e9;this.x1=this.y1=1e9;this.cid='clip-'+svg.id+'-'+(Fig.nr=(Fig.nr||0)+1)}
+  clear(){this.svg.replaceChildren()}
+  X(p){return [this.ox+p[0]*this.ux,this.oy-p[1]*this.uy]}                          // Koordinaten → px
+  inv(x,y){return [(x-this.ox)/this.ux,(this.oy-y)/this.uy]}                        // px → Koordinaten
+  // Zeichenbereich festlegen: sichtbare Intervalle x und y, Lage in px als box = [links, oben, rechts, unten].
+  // Je Zeichnung neu aufrufen (nach clear); so lässt sich der Ausschnitt animieren (Zoom).
+  koord({x,y,box=[56,16,836,580]}){const [l,t,r,b]=box;this.box=box;[this.x0,this.x1]=x;[this.y0,this.y1]=y;
+    this.ux=(r-l)/(x[1]-x[0]);this.uy=(b-t)/(y[1]-y[0]);this.ox=l-x[0]*this.ux;this.oy=b+y[0]*this.uy;
+    const alt=this.svg.querySelector('#'+this.cid);if(alt)alt.remove();
+    const cp=sv('clipPath',{id:this.cid});cp.append(sv('rect',{x:l,y:t,width:r-l,height:b-t}));this.svg.append(cp);return this}
+  // Schöne Schrittweite (1, 2 oder 5 mal Zehnerpotenz), so dass zwei Striche mindestens minPx auseinander liegen
+  static schritt(spanne,px,minPx=70){const roh=spanne*minPx/px,p=10**Math.floor(Math.log10(roh));
+    return [1,2,5,10].map(k=>k*p).find(s=>s>=roh*(1-1e-9))}
+  // Achsenzahl: Nachkommastellen nach der Schrittweite, Dezimalpunkt, Minuszeichen −, ab 10 000 mit Abstand zwischen den Dreiergruppen
+  static zahl(v,schritt){const n=Math.max(0,-Math.floor(Math.log10(schritt)+1e-9));let t=Math.abs(v).toFixed(n);
+    if(Math.abs(v)>=1e4)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+t!==0?'−':'')+t}
+  // Achsen mit Pfeil, Strichen und Zahlen. dx, dy: Schrittweite (sonst automatisch); xl, yl: Achsenbeschriftung ('' = keine);
+  // zahlen:false lässt die Zahlen weg (qualitative Skizze). Liegt die 0 nicht im Bereich, steht die Achse am Rand.
+  achsen({xl='x',yl='y',dx,dy,zahlen=true}={}){const [l,t,r,b]=this.box,{x0,x1,y0,y1}=this;
+    const [px,py]=this.X([gr(0,x0,x1),gr(0,y0,y1)]),A=(d,c)=>this.svg.append(sv('path',{d,class:c}));
+    dx=dx||Fig.schritt(x1-x0,r-l,70);dy=dy||Fig.schritt(y1-y0,b-t,50);
+    A(`M${l} ${py.toFixed(1)} H${r}`,'achse');A(`M${r+8} ${py.toFixed(1)} l-14 -6 v12 Z`,'achse-p');
+    A(`M${px.toFixed(1)} ${b} V${t}`,'achse');A(`M${px.toFixed(1)} ${t-8} l-6 14 h12 Z`,'achse-p');
+    const kreuz=x0<=0&&x1>=0&&y0<=0&&y1>=0;                                         // Achsen schneiden sich im Ursprung: 0 nicht anschreiben
+    for(let k=Math.ceil(x0/dx-1e-9);k<=Math.floor(x1/dx+1e-9);k++){const X=this.ox+k*dx*this.ux;if(X>r-26||(kreuz&&k===0))continue;
+      A(`M${X.toFixed(1)} ${(py-6).toFixed(1)} v12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:X.toFixed(1),y:(py+22).toFixed(1),class:'az'},Fig.zahl(k*dx,dx)))}
+    for(let k=Math.ceil(y0/dy-1e-9);k<=Math.floor(y1/dy+1e-9);k++){const Y=this.oy-k*dy*this.uy;if(Y<t+26||(kreuz&&k===0))continue;
+      A(`M${(px-6).toFixed(1)} ${Y.toFixed(1)} h12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:(px-12).toFixed(1),y:Y.toFixed(1),class:'az re'},Fig.zahl(k*dy,dy)))}
+    // kurze Beschriftung (x) unter dem Pfeil, lange (x in cm) über der Achse; y rechts neben dem Pfeil
+    if(xl)this.svg.append(sv('text',{x:r+4,y:(xl.length>2?py-18:py+22).toFixed(1),class:'az ach re'},xl));
+    if(yl)this.svg.append(sv('text',{x:(px+14).toFixed(1),y:t+2,class:'az ach li'},yl));return this}
+  // Graph von f über [x0,x1] als Linienzug mit n Teilstücken, auf den Zeichenbereich geklippt. Wo f keinen endlichen Wert hat
+  // oder zwischen zwei Stützstellen von weit oberhalb nach weit unterhalb springt (Polstelle), wird die Kurve unterbrochen.
+  kurve(f,x0=this.x0,x1=this.x1,cls='kv',n=300){const [,t,,b]=this.box,H=b-t;let d='',offen=false,vy=null;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);
+      if(!Number.isFinite(y)){offen=false;vy=null;continue}
+      const P=this.X([x,y]);
+      if(vy!==null&&((vy<t-H&&P[1]>b+H)||(vy>b+H&&P[1]<t-H)))offen=false;
+      vy=P[1];d+=(offen?'L':'M')+P[0].toFixed(1)+' '+gr(P[1],-1e5,1e5).toFixed(1);offen=true}
+    const e=sv('path',{d:d||'M0 0',class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Fläche zwischen dem Graphen von f und der x-Achse über [x0,x1]
+  flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
+    P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
+    this.svg.append(e);return e}
+  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
+    const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
+  lot(p,{x=true,y=true,cls='ln d'}={}){if(x)this.line(p,[p[0],0],cls);if(y)this.line(p,[0,p[1]],cls)}
+  line(a,b,cls='ln'){const A=this.X(a),B=this.X(b);const e=sv('line',{x1:A[0].toFixed(1),y1:A[1].toFixed(1),x2:B[0].toFixed(1),y2:B[1].toFixed(1),class:cls});this.svg.append(e);return e}
+  dot(p,cls='pt',r=6){const P=this.X(p);const e=sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r,class:cls});this.svg.append(e);return e}
+  // Beschriftung (Klartext) am Punkt p, um dx, dy px versetzt
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p);const e=sv('text',{x:(P[0]+dx).toFixed(1),y:(P[1]+dy).toFixed(1),class:cls},s);this.svg.append(e);return e}
+  poly(P,cls){const e=sv('polygon',{points:P.map(p=>this.X(p).map(v=>v.toFixed(1)).join(',')).join(' '),class:cls});this.svg.append(e);return e}
+  // Liegt der Punkt im Zeichenbereich? (Punkte und Beschriftungen ausserhalb weglassen)
+  drin(p){return p[0]>=this.x0&&p[0]<=this.x1&&p[1]>=this.y0&&p[1]<=this.y1}
+}
+// Punkte mit der Maus oder dem Finger ziehen: pts = [{get:()=>[x,y], set:P=>…}], gefasst wird der nächste innerhalb von 60 px
+function zieh(svg,fig,pts,draw){let akt=null;
+  const pos=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+  svg.addEventListener('pointerdown',ev=>{const q=pos(ev);let best=null,bd=1e9;
+    pts.forEach(o=>{const P=fig.X(o.get()),d=Math.hypot(P[0]-q.x,P[1]-q.y);if(d<bd){bd=d;best=o}});
+    if(best&&bd<60){akt=best;try{svg.setPointerCapture(ev.pointerId)}catch(e){};akt.set(fig.inv(q.x,q.y));draw()}});
+  svg.addEventListener('pointermove',ev=>{if(akt){const q=pos(ev);akt.set(fig.inv(q.x,q.y));draw()}});
+  const aus=()=>akt=null;svg.addEventListener('pointerup',aus);svg.addEventListener('pointercancel',aus)}
+// Textzeilen in der Figur (Messwerte), linksbündig ab (x|y) in px: zeilen = [[text, klasse], …]
+function info(fig,zeilen,x=600,y=44){zeilen.filter(Boolean).forEach((q,i)=>fig.svg.append(sv('text',{x,y:y+i*36,class:'lb li '+(q[1]||'')},q[0])))}
+// ── GRAPH-BAUKASTEN:ENDE
+
+/* Formelsatz: \(…\) in Texten, die das Skript erst setzt (Live-Anzeigen, Wahltexte, Aufträge).
+   Vor dem Start von MathJax steht der Text roh da; beim Start wird alles nachgesetzt. */
+let MJ=false;const MJ_EL=new Set();
+function mjHTML(el,html){if(el._mj===html&&el._mjFertig===MJ)return;el._mj=html;el._mjFertig=MJ;MJ_EL.add(el);
+  if(!MJ){el.innerHTML=html;return}
+  el.innerHTML=html.replace(/\\\(([\s\S]+?)\\\)/g,(m,tex)=>{try{return MathJax.tex2svg(tex,{display:false}).outerHTML}catch(e){return tex}})}
+
+/* ---------- Folien ---------- */
+const SL=[];
+const folie=(sec,title,html,n,init)=>SL.push({sec,title,html,n,init});
+const figtxt=(id,txt,ctl='')=>`<div class="cols"><div class="fig"><svg id="${id}" viewBox="0 0 860 640" role="img" aria-label="Figur"></svg></div><div class="txt">${txt}${ctl}</div></div>`;
+const st=(k,html,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}${html}</p>`;
+const formel=(k,html,kl='')=>`<div class="formel st ${kl}" data-step="${k}">${html}</div>`;
+// Regler; far = 'a', 'b', 'h' oder 'c' färbt Beschriftung und Regler wie das Farbmakro \ca, \cb, \ch, \cc in der Formel
+const regler=(id,lab,min,max,val,step=.01,far='')=>`<span class="rg"><label for="${id}"${far?` class="c${far}"`:''}>${lab}</label><input type="range" id="${id}"${far?` class="s${far}"`:''} min="${min}" max="${max}" step="${step}" value="${val}"></span>`;
+function tween(o,key,to,ms,draw){
+  o._r=o._r||{}; cancelAnimationFrame(o._r[key]);
+  const from=o[key]; if(RM||ms<=0||from===to){o[key]=to;draw();return}
+  const t0=performance.now();
+  const fn=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));o[key]=u<1?from+(to-from)*ease(u):to;
+    try{draw()}finally{if(u<1)o._r[key]=requestAnimationFrame(fn)}};
+  o._r[key]=requestAnimationFrame(fn);
+}
+const halt=(o,...keys)=>keys.forEach(k=>cancelAnimationFrame((o._r||{})[k]));       // laufenden Übergang abbrechen (Regler von Hand)
+const eng=h=>h.replace('class="txt"','class="txt eng"');
+const wahl=(id,opts,kl='')=>`<div class="wahl ${kl}" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+const setWahl=(r,id,v)=>r.querySelectorAll('#'+id+' button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
+function wahlAn(r,id,fn){r.querySelector('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  setWahl(r,id,+b.dataset.v);fn(+b.dataset.v)})}
+const ctl=(inh)=>`<div class="ctl">${inh}</div>`;
+const sl=(r,id,fn)=>{const e=r.querySelector('#'+id);e.addEventListener('input',()=>fn(+e.value));return e};
+const live=id=>`<div class="live" id="${id}"></div>`;
+const klam=s=>s[0]==='-'?`(${s})`:s;                                                 // negative Zahl in Klammern
+// Rechneranzeige als Kasten in der Figur (px): zeilen = Texte in Festbreite, mark = Index der hervorgehobenen Zeile,
+// grau = Indizes der Kopfzeilen, far = 'b' für Orange (sonst Blau). Gibt die Höhe zurück.
+function anzeige(svg,x,y,zeilen,{mark=-1,grau=[],far='',zh=36,breite=262}={}){const h=zeilen.length*zh+20;
+  svg.append(sv('rect',{x,y,width:breite,height:h,rx:8,class:'anz'}));
+  zeilen.forEach((t,i)=>{if(i===mark)svg.append(sv('rect',{x:x+6,y:y+10+i*zh,width:breite-12,height:zh,rx:4,class:'anz-m '+far}));
+    svg.append(sv('text',{x:x+16,y:y+10+i*zh+zh/2,class:'anz-t'+(i===mark?' m':'')+(grau.includes(i)?' k':'')},t))});
+  return h}
+// Linienzug durch die Punkte P (Koordinaten des Achsenkreuzes), auf den Zeichenbereich geklippt: für Treppen und Kurven in Parameterform
+function zug(fig,P,cls='kv'){const d=P.filter(p=>Number.isFinite(p[0])&&Number.isFinite(p[1])).map((p,i)=>{const q=fig.X(p);return (i?'L':'M')+q[0].toFixed(1)+' '+gr(q[1],-1e5,1e5).toFixed(1)}).join('');
+  const e=sv('path',{d:d||'M0 0',class:cls,'clip-path':`url(#${fig.cid})`});fig.svg.append(e);return e}
+// Graph von x ↦ k·ln(x − u) + v bis zum rechten Rand: nahe der Asymptote x = u dicht (Abstand e^τ), danach gleichmässig.
+// Mit k = 1/ln a, u = v = 0 ist es der Graph von log_a x.
+function lnKurve(fig,k,u,v,cls){const P=[],w=fig.x1-u,g=Math.min(w/20,.5);if(w<=0)return null;
+  for(let i=0;i<=80;i++){const ta=-40+(Math.log(g)+40)*i/80;P.push([u+Math.exp(ta),k*ta+v])}
+  for(let i=1;i<=240;i++){const d=g+(w-g)*i/240;P.push([u+d,k*Math.log(d)+v])}
+  return zug(fig,P,cls)}
+const TH1='Exponentialfunktionen',TH2='Logarithmusfunktionen';
+
+/* 1 Linear oder exponentiell? */
+folie(TH1,'Linear oder exponentiell?',eng(figtxt('q1',
+ st(1,'<b class="ca">Linear:</b> In jedem Schritt kommt derselbe <b>Summand</b> \\(\\ca{d}\\) dazu.')+
+ st(2,'<b class="cb">Exponentiell:</b> In jedem Schritt wird mit demselben <b>Faktor</b> multipliziert, hier mit \\(\\cb{1.25}\\), also \\(+25\\,\\%\\). Der Zuwachs wächst mit.')+
+ live('l1')+
+ st(3,'Zuerst liegt die lineare Folge vorn, dann <b>überholt</b> die exponentielle. Das geschieht bei jedem \\(d\\): Probiere es aus.')+
+ formel(3,'Linear: gleicher Summand. Exponentiell: gleicher Faktor.','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> «Plus 25 %» ist nicht «plus 25»: Die Prozente beziehen sich auf den <b>aktuellen</b> Wert.'),
+ ctl(regler('r1n','Schritt \\(n\\)',0,N1,0,1)+regler('r1d','Summand \\(d\\)',25,100,50,25,'a')))),4,r=>{
+  const svg=r.querySelector('#q1'),fig=new Fig(svg),S={nl:0,ne:0,d:50,k:0},en=r.querySelector('#r1n');
+  // Säulen bis zum Schritt n; während des Übergangs wächst die nächste Säule aus dem Boden
+  const saeulen=(n,x0,fn,cls)=>{for(let i=0;i<=Math.ceil(n-1e-9);i++){const h=fn(i)*Math.min(1,n-i+1);fig.poly([[i+x0,0],[i+x0+.36,0],[i+x0+.36,h],[i+x0,h]],cls)}};
+  const draw=()=>{const k=S.k,d=S.d,n=Math.round(Math.max(S.nl,S.ne)),u=ueberholt(A1,d,Q1,N1),l=linear(A1,d,n),e=expo(A1,Q1,n);
+    fig.clear();fig.koord({x:[-.7,12.7],y:[0,1600]});
+    if(k>=3&&u>0&&S.ne>=u){fig.band(u-.5,12.7,'f1');fig.text([Math.min((u+12.2)/2,11.1),1500],'exponentiell vorn','lb kl fb')}
+    fig.achsen({dx:1,dy:200,xl:'n',yl:'Wert'});
+    saeulen(S.nl,-.38,i=>linear(A1,d,i),'sq-a');saeulen(S.ne,.02,i=>expo(A1,Q1,i),'sq-b');
+    mjHTML(r.querySelector('#l1'),`Schritt \\(n = ${n}\\)<br>\\(\\ca{${A1} + ${n} \\cdot ${d} = ${l}}\\)`+(k>=2||S.ne>0?` &emsp; \\(\\cb{${A1} \\cdot ${Q1}^{${n}} ${gl(e,1)} ${z(e,1)}}\\)`:'')+
+      (k>=3&&u>0?`<br>Ab Schritt \\(${u}\\) liegt die exponentielle Folge vorn.`:''));
+    en.value=n};
+  sl(r,'r1n',v=>{halt(S,'nl','ne');S.nl=S.ne=v;draw()});sl(r,'r1d',v=>{S.d=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;halt(S,'nl','ne');
+    if(k===0){S.nl=S.ne=0;draw()}
+    else if(k===1&&p<1){S.nl=S.ne=0;tween(S,'nl',N1,2600,draw)}
+    else if(k===2&&p<2){S.nl=N1;S.ne=0;tween(S,'ne',N1,2600,draw)}
+    else draw()}}});
+
+/* 2 Die Exponentialfunktion */
+folie(TH1,'Die Exponentialfunktion: Basis und Verlauf',eng(figtxt('q2',
+ st(1,'Die Variable steht im <b>Exponenten</b>. Ein Schritt nach rechts multipliziert den Wert mit der Basis \\(\\ca{a}\\). Für \\(a \\gt 1\\) <b>steigt</b> der Graph, immer steiler.')+
+ st(2,'Für \\(0 \\lt a \\lt 1\\) macht jeder Schritt den Wert kleiner: Der Graph <b>fällt</b>.')+
+ live('l2')+
+ formel(3,'\\(f(x) = a^x \\quad (a \\gt 0,\\ a \\neq 1)\\)','k2 k3')+
+ st(3,'Alle Graphen gehen durch \\((0 \\mid 1)\\), denn \\(a^0 = 1\\). Die Werte sind positiv: \\(W = \\mathbb{R}^+\\). Die \\(x\\)-Achse ist <b>Asymptote</b>. <b class="cr">Achtung:</b> Der Graph erreicht sie nie.')+
+ st(4,'\\(\\left(\\tfrac{1}{a}\\right)^x = a^{-x}\\): Die Basen \\(a\\) und \\(\\tfrac{1}{a}\\) geben <b>spiegelbildliche</b> Graphen (gestrichelt).'),
+ ctl(regler('r2','Basis \\(a\\)',.2,4,2,.05,'a')))),4,r=>{
+  const svg=r.querySelector('#q2'),fig=new Fig(svg),S={a:2,k:0},e=r.querySelector('#r2');
+  const draw=()=>{const a=+S.a.toFixed(3),k=S.k,eins=Math.abs(a-1)<.001;
+    fig.clear();fig.koord({x:[-4,4],y:[-1,8]}).achsen({dx:1,dy:1});
+    if(k>=4&&!eins)fig.kurve(x=>a**-x,-4,4,'kv g d');
+    fig.kurve(x=>a**x,-4,4,'kv a');
+    if(k>=1&&!eins){fig.line([0,1],[1,1],'ln d');fig.line([1,1],[1,a],'ln d');fig.text([1,(1+a)/2],'· '+zk(a),'lb kl fa',40,0);
+      if(a*a<=8){fig.line([1,a],[2,a],'ln d');fig.line([2,a],[2,a*a],'ln d');fig.text([2,(a+a*a)/2],'· '+zk(a),'lb kl fa',40,0)}}
+    if(k>=3){fig.dot([0,1],'pt gn',8);fig.text([0,1],'(0 | 1)','lb kl fh',a<1?54:-54,-22)}
+    if(!eins)fig.dot([1,a],'pt pa',7);
+    mjHTML(r.querySelector('#l2'),eins?'\\(a = 1\\): \\(1^x = 1\\) für jedes \\(x\\). Konstant, keine Exponentialfunktion.':
+      `\\(f(x) = \\ca{${z(a)}}^x\\) ${a>1?'steigt':'fällt'}<br>\\(f(-1) ${gl(1/a,3)} ${z(1/a,3)}\\), \\(f(0) = 1\\), \\(f(1) = ${z(a)}\\), \\(f(2) ${gl(a*a,3)} ${z(a*a,3)}\\)`+
+      (k>=4?`<br>gestrichelt: \\(\\left(\\tfrac{1}{${z(a)}}\\right)^x\\)`:''));
+    e.value=S.a};
+  sl(r,'r2',v=>{halt(S,'a');S.a=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===1&&p<1){S.a=1.2;tween(S,'a',3,2600,draw)}
+    else if(k===2&&p<2)tween(S,'a',.5,2600,draw)
+    else if(k===4&&p<4)tween(S,'a',2,2200,draw)
+    else draw()}}});
+
+/* 3 Anfangswert und Wachstumsfaktor */
+folie(TH1,'Anfangswert und Wachstumsfaktor',eng(figtxt('q3',
+ st(1,'Der <b>Anfangswert</b> \\(\\cb{A} = f(0)\\) sagt, wo der Graph auf der \\(y\\)-Achse beginnt.')+
+ st(2,'Der <b>Wachstumsfaktor</b> \\(\\ca{a}\\) sagt, womit der Wert in jeder Zeiteinheit multipliziert wird.')+
+ live('l3')+
+ formel(3,'<span>\\(f(t) = \\cb{A} \\cdot \\ca{a}^{t}\\) mit \\(\\ca{a} = 1 \\pm \\dfrac{p}{100}\\)</span>','k2 k3')+
+ st(3,'Zunahme um \\(p\\,\\%\\) je Zeiteinheit: \\(a = 1 + \\tfrac{p}{100} \\gt 1\\). Abnahme um \\(p\\,\\%\\): \\(a = 1 - \\tfrac{p}{100} \\lt 1\\).')+
+ st(4,'<b class="cr">Achtung:</b> Erst \\(10\\,\\%\\) mehr, dann \\(10\\,\\%\\) weniger gibt nicht den alten Wert: \\(1.1 \\cdot 0.9 = 0.99\\). Prozente werden multipliziert, nicht addiert.'),
+ ctl(regler('r3A','Anfangswert \\(A\\)',20,100,50,10,'b')+regler('r3p','Änderung in %',-40,20,10,5,'a')))),4,r=>{
+  const svg=r.querySelector('#q3'),fig=new Fig(svg),S={A:50,p:10,k:0},eA=r.querySelector('#r3A'),ep=r.querySelector('#r3p');
+  const draw=()=>{const A=+S.A.toFixed(1),p=+S.p.toFixed(1),a=faktor(p),k=S.k,fn=t=>expo(A,a,t),q=Math.abs(p);
+    fig.clear();fig.koord({x:[-.6,8.6],y:[0,450],box:[56,16,836,556]}).achsen({dx:1,dy:50,xl:'t',yl:'f(t)'});
+    fig.kurve(fn,0,8.6,'kv');
+    for(let t=0;t<=8;t++){const P=[t,fn(t)];if(t>0&&fig.drin(P))fig.dot(P,'pt',6);
+      if(k>=2&&t<8)fig.text([t+.5,0],'· '+zk(a,3),'lb kl fa',0,48)}
+    fig.dot([0,A],'pt pb',9);
+    if(k>=1)fig.text([0,A],'A = '+zk(A,1),'lb kl fb',62,a>=1?24:-24);
+    mjHTML(r.querySelector('#l3'),`\\(f(t) = \\cb{${z(A,1)}} \\cdot \\ca{${z(a,3)}}^t\\)<br>`+
+      (p===0?'\\(p = 0\\): Faktor \\(1\\), der Wert bleibt gleich.':`${p>0?'Zunahme':'Abnahme'} um \\(${z(q,1)}\\,\\%\\): \\(\\ca{a = 1 ${p>0?'+':'-'} ${z(q/100,3)} = ${z(a,3)}}\\)`)+
+      (k>=4&&p!==0?`<br>Erst \\(+${z(q,1)}\\,\\%\\), dann \\(-${z(q,1)}\\,\\%\\): \\(${z(1+q/100,3)} \\cdot ${z(1-q/100,3)} ${gl((1+q/100)*(1-q/100),4)} ${z((1+q/100)*(1-q/100),4)}\\)`:''));
+    eA.value=S.A;ep.value=S.p};
+  sl(r,'r3A',v=>{halt(S,'A');S.A=v;draw()});sl(r,'r3p',v=>{halt(S,'p');S.p=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===1&&p<1)tween(S,'A',80,1800,draw);
+    else if(k===3&&p<3)tween(S,'p',-20,2600,draw);
+    else draw()}}});
+
+/* 4 Verdopplungszeit und Halbwertszeit */
+folie(TH1,'Verdopplungszeit und Halbwertszeit',eng(figtxt('q4',
+ wahl('w4',['Wachstum','Zerfall'])+
+ live('l4')+
+ st(1,'Zuerst <b>Wachstum</b>: Ein Bestand wächst um \\(25\\,\\%\\) je Zeiteinheit. Die Treppe zeigt, wie lange eine <b>Verdopplung</b> dauert.')+
+ st(2,'Verschiebe den Startpunkt: Die Verdopplung dauert <b>überall gleich lang</b>, egal wie gross der Wert schon ist.')+
+ formel(3,'<span>\\(a^{T} = 2\\), also \\(T_2 = \\log_a 2 = \\dfrac{\\ln 2}{\\ln a}\\)</span>','k2 k3')+
+ st(3,'Die <b>Verdopplungszeit</b> \\(T_2\\) hängt nur vom Faktor \\(\\ca{a}\\) ab. Der Anfangswert fällt weg.')+
+ st(4,'Beim Zerfall dasselbe mit \\(a^{T} = \\tfrac12\\): <b>Halbwertszeit</b> \\(T_{1/2}\\). <b class="cr">Achtung:</b> Nach zwei Halbwertszeiten ist nicht alles weg, sondern noch ein Viertel da.'),
+ ctl(regler('r4p','Änderung in %',10,50,25,5,'a')+regler('r4t','Start \\(t_0\\)',0,8,0,.1)))),4,r=>{
+  const svg=r.querySelector('#q4'),fig=new Fig(svg),S={v:0,p:25,t0:0,k:0},ep=r.querySelector('#r4p'),et=r.querySelector('#r4t');
+  const lage=()=>{const zf=S.v===1,a=faktor(zf?-S.p:S.p);return {zf,a,q:zf?.5:2,fn:t=>expo(100,a,t)}};
+  const draw=()=>{const {zf,a,q,fn}=lage(),T=zeitFaktor(a,q),k=S.k,t0=S.t0,ym=zf?110:1700;let stufen=0;
+    fig.clear();fig.koord({x:[-.6,12.6],y:[0,ym]}).achsen({dx:1,dy:zf?20:200,xl:'t',yl:'f(t)'});
+    fig.kurve(fn,0,12.6,'kv');
+    if(k>=1){let t=t0,y=fn(t0);
+      while(stufen<6&&t+T<=11.9&&Math.max(y,y*q)<=ym){fig.line([t,y],[t+T,y],'ln d');fig.line([t+T,y],[t+T,y*q],'ln d');
+        if(T>=2.2||stufen===0)fig.text([t+T/2,y],zf?'T½':'T₂','lb kl fa',0,zf?-18:18);if(Math.abs(y*q-y)/ym>=.05)fig.text([t+T,y*(1+q)/2],zf?'· ½':'· 2','lb kl fb',30,0);
+        fig.dot([t+T,y*q],'pt',6);t+=T;y*=q;stufen++}
+      if(fig.drin([t0,fn(t0)]))fig.dot([t0,fn(t0)],'pt drag',10)}
+    mjHTML(r.querySelector('#l4'),`\\(f(t) = 100 \\cdot \\ca{${z(a)}}^t\\)<br>${zf?'Halbwertszeit':'Verdopplungszeit'} \\(${zf?'T_{1/2}':'T_2'} = \\dfrac{\\ln ${zf?'0.5':'2'}}{\\ln ${z(a)}} ${gl(T)} ${z(T)}\\)`+
+      (k>=2?(stufen?`<br>von \\(t = ${z(t0,1)}\\) bis \\(t = ${z(t0+T)}\\): \\(${z(fn(t0),1)} \\to ${z(fn(t0+T),1)}\\)`:'<br>Die nächste Stufe liegt ausserhalb des Bildes.'):''));
+    ep.value=S.p;et.value=S.t0};
+  sl(r,'r4p',v=>{S.p=v;draw()});sl(r,'r4t',v=>{halt(S,'t0');S.t0=v;draw()});
+  wahlAn(r,'w4',v=>{halt(S,'t0');S.v=v;S.t0=0;draw()});
+  zieh(svg,fig,[{get:()=>[S.t0,lage().fn(S.t0)],set:P=>{if(S.k>=1){halt(S,'t0');S.t0=kl(Math.round(P[0]*10)/10,0,8)}}}],draw);draw();
+  return {onStep:(k,p)=>{S.k=k;halt(S,'t0');
+    if(k===4&&p<4){S.v=1;setWahl(r,'w4',1);S.t0=0;draw()}
+    else if(k<4&&p>=4){S.v=0;setWahl(r,'w4',0);S.t0=0;draw()}
+    else if(k===2&&p<2){S.t0=0;tween(S,'t0',4,2800,draw)}
+    else{if(k<2)S.t0=0;draw()}}}});
+
+/* 5 Die Zahl e */
+folie(TH1,'Die Zahl e: Zins auf den Zins',eng(figtxt('q5',
+ st(1,'1 Franken zu \\(100\\,\\%\\) Jahreszins. Wird der Zins <b>einmal</b> am Jahresende gutgeschrieben, sind es danach \\(2\\) Franken.')+
+ st(2,'<b>Halbjährlich</b> je \\(50\\,\\%\\): \\(1.5^2 = 2.25\\). <b>Monatlich</b> je ein Zwölftel: schon über \\(2.61\\). Früh gutgeschriebener Zins trägt selbst Zins.')+
+ live('l5')+
+ st(3,'Täglich, stündlich, jede Minute: Der Endwert wächst weiter, aber immer weniger. Er nähert sich einer <b>Grenze</b>, der Eulerschen Zahl \\(e\\).')+
+ formel(3,'<span>\\(\\left(1 + \\dfrac{1}{n}\\right)^{n} \\to e \\approx 2.71828\\) für \\(n \\to \\infty\\)</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Öfter verzinsen macht nicht beliebig reich. Mehr als \\(e\\) Franken werden es nie. \\(e\\) ist irrational, wie \\(\\pi\\).'),
+ ctl(regler('r5','Gutschriften \\(n\\) im Jahr',0,N5.length-1,0,1,'b')))),4,r=>{
+  const svg=r.querySelector('#q5'),fig=new Fig(svg),S={q:0,k:0},e=r.querySelector('#r5');
+  const draw=()=>{const i=kl(Math.round(S.q),0,N5.length-1),n=N5[i],end=eFolge(n),k=S.k;
+    fig.clear();fig.koord({x:[0,1.3],y:[1,3]}).achsen({dx:.2,dy:.5,xl:'Zeit in Jahren',yl:'Kapital in Franken'});
+    if(k>=3){fig.line([0,Math.E],[1.3,Math.E],'ln d');fig.text([.16,Math.E],'e ≈ 2.718','lb kl fh',0,-18)}
+    if(n<=52){const P=[[0,1]];for(let j=1;j<=n;j++)P.push([j/n,(1+1/n)**(j-1)],[j/n,(1+1/n)**j]);P.push([1.06,end]);zug(fig,P,'kv b')}
+    else fig.kurve(t=>(1+1/n)**Math.floor(Math.min(t,1)*n+1e-9),0,1.06,'kv b',600);
+    fig.dot([1,end],'pt pb',8);fig.text([1,end],zk(end,4),'lb kl fb',-52,-22);
+    mjHTML(r.querySelector('#l5'),`\\(\\cb{n = ${tsd(n)}}\\) (${N5T[i]}): \\(\\left(1 + \\tfrac{1}{${tsd(n)}}\\right)^{${tsd(n)}} ${gl(end,6)} ${z(end,6)}\\)`+
+      (k>=3?`<br>Abstand zu \\(e\\): \\(${z(Math.E-end,6)}\\)`:''));
+    e.value=i};
+  sl(r,'r5',v=>{halt(S,'q');S.q=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===2&&p<2){S.q=0;tween(S,'q',3,3000,draw)}
+    else if(k===3&&p<3)tween(S,'q',N5.length-1,3400,draw);
+    else{halt(S,'q');if(k<=1)S.q=0;draw()}}}});
+
+/* 6 e-Funktion und Basiswechsel */
+folie(TH1,'Die e-Funktion und der Basiswechsel',eng(figtxt('q6',
+ wahl('w6',['Ziel: Basis 2','Ziel: Basis 10','Ziel: Basis 0.5'])+
+ live('l6')+
+ st(1,'Die Exponentialfunktion mit der Basis \\(e\\) heisst <b>natürliche Exponentialfunktion</b>, kurz e-Funktion: \\(f(x) = e^x\\).')+
+ st(2,'Ein Faktor \\(\\cc{b}\\) im Exponenten streckt den Graphen in \\(x\\)-Richtung. Für \\(b \\lt 0\\) fällt er.')+
+ st(3,'Mit dem passenden \\(b\\) trifft \\(e^{bx}\\) <b>jede</b> Exponentialkurve (grau): \\(e^{bx} = (e^b)^x = a^x\\), wenn \\(e^b = a\\), also \\(b = \\ln a\\).')+
+ formel(3,'<span>Basiswechsel: \\(a^x = e^{x \\cdot \\ln a}\\)</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> \\(b\\) ist nicht der Prozentsatz. \\(e^{0.1} \\approx 1.105\\): Mit \\(b = 0.1\\) wächst der Wert um \\(10.5\\,\\%\\) je Einheit, nicht um \\(10\\,\\%\\).'),
+ ctl(regler('r6','Faktor \\(b\\) im Exponenten',-2.5,2.5,1,.01,'c')))),4,r=>{
+  const svg=r.querySelector('#q6'),fig=new Fig(svg),S={v:0,b:1,k:0},e=r.querySelector('#r6');
+  const draw=()=>{const b=+S.b.toFixed(3),[a,at]=B6[S.v],ba=Math.log(a),k=S.k,passt=Math.abs(b-ba)<.006,P=[1,Math.exp(b)];
+    fig.clear();fig.koord({x:[-3,3],y:[-1,8]}).achsen({dx:1,dy:1});
+    if(k>=3)fig.kurve(x=>a**x,-3,3,'kv g');
+    fig.kurve(x=>Math.exp(b*x),-3,3,'kv c');
+    fig.dot([0,1],'pt gn',7);
+    if(fig.drin(P)){fig.dot(P,'pt',7);fig.text(P,`(1 | ${zk(P[1],3)})`,'lb kl fc',b>=0?74:70,b>=0?14:-22)}
+    mjHTML(r.querySelector('#l6'),(b===0?'\\(g(x) = e^{\\cc{0} \\cdot x} = 1\\): konstant':`\\(g(x) = e^{\\cc{${z(b)}}x} = \\left(e^{${z(b)}}\\right)^x \\approx ${passt&&k>=3?at:z(Math.exp(b),3)}^x\\)`)+
+      (k>=3?`<br>Ziel \\(${at}^x\\): \\(b = \\ln ${at} \\approx ${z(ba,3)}\\)`+(passt?' &emsp; <b class="ch">deckungsgleich</b>':''):''));
+    e.value=S.b};
+  sl(r,'r6',v=>{halt(S,'b');S.b=v;draw()});
+  wahlAn(r,'w6',v=>{S.v=v;if(S.k>=3)tween(S,'b',Math.log(B6[v][0]),1800,draw);else draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===2&&p<2){S.b=1;tween(S,'b',-1,3000,draw)}
+    else if(k===3&&p<3)tween(S,'b',Math.log(B6[S.v][0]),2600,draw);
+    else{if(k<=1){halt(S,'b');S.b=1}draw()}}}});
+
+/* 7 Verschieben und Strecken */
+folie(TH1,'Exponentialfunktionen verschieben und strecken',eng(figtxt('q7',
+ live('l7')+
+ st(1,'\\(\\ca{u}\\) verschiebt den Graphen von \\(2^x\\) (grau) in \\(x\\)-Richtung: für \\(u \\gt 0\\) nach rechts.')+
+ st(2,'\\(\\cb{v}\\) verschiebt in \\(y\\)-Richtung. Die <b>Asymptote</b> wandert mit: \\(y = v\\).')+
+ st(3,'\\(\\cc{k}\\) streckt in \\(y\\)-Richtung, von der Asymptote aus gemessen. \\(k \\lt 0\\) spiegelt an ihr.')+
+ formel(3,'\\(y = \\cc{k} \\cdot a^{x - \\ca{u}} + \\cb{v}\\)','k2 k3')+
+ st(4,'<b>Besonderheit:</b> \\(2^{x-1} = \\tfrac12 \\cdot 2^x\\). Verschieben in \\(x\\)-Richtung wirkt wie Strecken in \\(y\\)-Richtung. <b class="cr">Achtung:</b> Eine Nullstelle gibt es nur, wenn \\(k\\) und \\(v\\) verschiedene Vorzeichen haben.'),
+ ctl(regler('r7u','\\(u\\)',-3,3,0,.5,'a')+regler('r7v','\\(v\\)',-4,4,0,.5,'b')+regler('r7k','\\(k\\)',-3,3,1,.25,'c')))),4,r=>{
+  const svg=r.querySelector('#q7'),fig=new Fig(svg),S={u:0,v:0,kf:1,k:0},E=['u','v','k'].map(n=>r.querySelector('#r7'+n));
+  const draw=()=>{const u=S.u,v=S.v,kf=S.kf,k=S.k,I=infoExp(+kf.toFixed(3),2,u,v),P=[u,kf+v];
+    fig.clear();fig.koord({x:[-5,5],y:[-6,6]}).achsen({dx:1,dy:1});
+    fig.kurve(x=>2**x,-5,5,'kv g');
+    if(k>=2||+v.toFixed(2)!==0){fig.kurve(()=>v,-5,5,'kv d b');fig.text([5,v],'y = '+zk(v),'lb kl fb',-56,v>4.8?20:-18)}
+    fig.kurve(x=>trafoExp(kf,2,u,v,x),-5,5,'kv');
+    if(fig.drin(P))fig.dot(P,'pt pa',8);
+    if(I.x0!==null&&fig.drin([I.x0,0]))fig.dot([I.x0,0],'pt gn',8);
+    mjHTML(r.querySelector('#l7'),`\\(y = ${expTeX(kf,'2',u,v,2,{k:'cc',u:'ca',v:'cb'})}\\)<br>Asymptote \\(y = ${z(v)}\\) &emsp; \\(y_0 ${gl(I.y0,3)} ${z(I.y0,3)}\\)<br>`+
+      (+kf.toFixed(3)===0?'Mit \\(k = 0\\) bleibt nur die Gerade.':I.x0===null?'keine Nullstelle':`Nullstelle \\(x_0 ${gl(I.x0,3)} ${z(I.x0,3)}\\)`));
+    E[0].value=u;E[1].value=v;E[2].value=kf};
+  sl(r,'r7u',v=>{halt(S,'u');S.u=v;draw()});sl(r,'r7v',v=>{halt(S,'v');S.v=v;draw()});sl(r,'r7k',v=>{halt(S,'kf');S.kf=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===0){halt(S,'u','v','kf');S.u=0;S.v=0;S.kf=1;draw()}
+    else if(k===1&&p<1)tween(S,'u',2,2200,draw);
+    else if(k===2&&p<2)tween(S,'v',-3,2200,draw);
+    else if(k===3&&p<3)tween(S,'kf',2,2200,draw);
+    else draw()}}});
+
+/* 8 Beschränktes Wachstum */
+folie(TH1,'Beschränktes Wachstum: die Schranke',eng(figtxt('q8',
+ st(1,'Tee mit \\(\\cb{90}\\,^{\\circ}\\text{C}\\) steht in einem Raum mit \\(\\ch{20}\\,^{\\circ}\\text{C}\\). Er kühlt ab: zuerst schnell, dann immer langsamer.')+
+ st(2,'Die Temperatur nähert sich der Raumtemperatur, der <b>Schranke</b> \\(\\ch{S}\\) (Sättigungswert). Die Gerade \\(y = S\\) ist Asymptote.')+
+ live('l8')+
+ st(3,'Der <b class="cc">Abstand</b> zur Schranke zerfällt exponentiell: Er halbiert sich immer in derselben Zeit.')+
+ formel(3,'\\(f(t) = \\ch{S} - (\\ch{S} - \\cb{A}) \\cdot e^{-\\ca{k}t}\\)','k2 k3')+
+ st(4,'Start <b>unter</b> der Schranke: Dasselbe Modell beschreibt Erwärmen, Aufladen, Sättigung. <b class="cr">Achtung:</b> Nicht der Wert halbiert sich, sondern sein Abstand zur Schranke.'),
+ ctl(regler('r8A','Startwert \\(A\\)',0,100,90,5,'b')+regler('r8k','\\(k\\)',.03,.2,.07,.01,'a')))),4,r=>{
+  const svg=r.querySelector('#q8'),fig=new Fig(svg),S={A:90,kk:.07,k:0},eA=r.querySelector('#r8A'),ek=r.querySelector('#r8k');
+  const draw=()=>{const A=+S.A.toFixed(1),kk=+S.kk.toFixed(3),k=S.k,fn=t=>saett(S8,A,kk,t),T=halbAbstand(kk),d=A-S8;
+    fig.clear();fig.koord({x:[0,60],y:[0,100]}).achsen({dx:10,dy:20,xl:'t in min',yl:'Temperatur in °C'});
+    if(k>=2){fig.kurve(()=>S8,0,60,'kv d h');fig.text([53,S8],'S = '+S8,'lb kl fh',0,d>=0?20:-20)}
+    if(k>=3&&d!==0)for(let j=0;j*T<=58;j++){const t=j*T,y=fn(t);fig.line([t,S8],[t,y],'ln c');
+      if(j<4&&T>=5.5&&Math.abs(y-S8)>=6)fig.text([t,(y+S8)/2],zk(Math.abs(y-S8),1),'lb kl fc',32,0)}
+    fig.kurve(fn,0,60,'kv');fig.dot([0,A],'pt pb',9);
+    mjHTML(r.querySelector('#l8'),(d===0?'\\(A = S\\): Start auf der Schranke, nichts ändert sich.':
+      `\\(f(t) = \\ch{${S8}} ${d>0?'+':'-'} ${z(Math.abs(d),1)} \\cdot e^{-\\ca{${z(kk,3)}}t}\\), Start bei \\(\\cb{${z(A,1)}}\\,^{\\circ}\\text{C}\\)<br>nach \\(10\\) min: \\(${z(fn(10),1)}\\,^{\\circ}\\text{C}\\), nach \\(30\\) min: \\(${z(fn(30),1)}\\,^{\\circ}\\text{C}\\)`)+
+      (k>=3&&d!==0?`<br>Der Abstand halbiert sich alle \\(\\tfrac{\\ln 2}{k} \\approx ${z(T,1)}\\) min.`:''));
+    eA.value=S.A;ek.value=S.kk};
+  sl(r,'r8A',v=>{halt(S,'A');S.A=v;draw()});sl(r,'r8k',v=>{S.kk=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===4&&p<4)tween(S,'A',5,2600,draw);
+    else if(k<4&&p>=4){halt(S,'A');S.A=90;draw()}
+    else draw()}}});
+
+/* 9 Modell aus zwei Messpunkten */
+folie(TH1,'Das Modell aus zwei Messpunkten',eng(figtxt('q9',
+ st(1,'Zwei Messungen \\(\\ca{P}\\) und \\(\\cb{Q}\\). Gesucht ist die Exponentialfunktion \\(f(t) = A \\cdot a^t\\) durch beide Punkte.')+
+ st(2,'Beide Punkte einsetzen, dann die Gleichungen <b>dividieren</b>: \\(A\\) fällt weg, es bleibt \\(a^{t_Q - t_P} = \\dfrac{y_Q}{y_P}\\).')+
+ live('l9')+
+ st(3,'Die Wurzel gibt \\(a\\), Einsetzen gibt \\(A\\). Ziehe die Punkte: Das Modell läuft mit.')+
+ formel(3,'<span>Quotient der Werte \\(=\\) Faktor hoch Zeitabstand</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> Durch zwei Punkte geht auch eine Gerade (grau). Ob gleicher Zuwachs oder gleicher Faktor passt, entscheidet der Vorgang oder ein dritter Messpunkt.'),
+ ctl('<span>Punkte \\(P\\) und \\(Q\\) ziehen</span>'))),4,r=>{
+  const svg=r.querySelector('#q9'),fig=new Fig(svg),S={P:[2,40],Q:[5,135],k:0};
+  const draw=()=>{const P=S.P,Q=S.Q,M=zweiPunkte(P,Q),k=S.k,auf=Q[1]>=P[1];
+    fig.clear();fig.koord({x:[-.5,8.5],y:[0,200]}).achsen({dx:1,dy:20,xl:'t',yl:'y'});
+    if(k>=4){const m=(Q[1]-P[1])/(Q[0]-P[0]);fig.kurve(t=>P[1]+m*(t-P[0]),-.5,8.5,'kv g d')}
+    if(k>=3&&M){fig.kurve(t=>expo(M.A,M.a,t),-.5,8.5,'kv');
+      if(fig.drin([0,M.A])){fig.dot([0,M.A],'pt gn',7);fig.text([0,M.A],'A','lb kl fh',22,auf?14:-18)}}
+    fig.dot(P,'pt drag',11);fig.dot(Q,'pt drag',11);
+    fig.text(P,`P(${zk(P[0],1)} | ${zk(P[1],0)})`,'lb kl fa',auf?-22:72,-30);fig.text(Q,`Q(${zk(Q[0],1)} | ${zk(Q[1],0)})`,'lb kl fb',auf?-78:62,-26);
+    let t=`\\(\\ca{P(${z(P[0],1)} \\mid ${z(P[1],0)})}\\), \\(\\cb{Q(${z(Q[0],1)} \\mid ${z(Q[1],0)})}\\)`;
+    if(k>=2&&M)t+=`<br>\\(a^{${z(M.dt,1)}} = \\cb{${z(Q[1],0)}} : \\ca{${z(P[1],0)}} ${gl(M.q,3)} ${z(M.q,3)}\\)`+(k>=3?`, also \\(a ${gl(M.a,3)} ${z(M.a,3)}\\)`:'');
+    if(k>=3&&M)t+=Math.abs(M.a-1)<1e-12?'<br>\\(a = 1\\): gleiche Werte, kein exponentieller Vorgang.':
+      `<br>\\(A = ${z(P[1],0)} : ${z(M.a,3)}^{${z(P[0],1)}} ${gl(M.A)} ${z(M.A)}\\), also \\(f(t) ${gl(M.A)==='='&&gl(M.a,3)==='='?'=':'\\approx'} ${z(M.A)} \\cdot ${z(M.a,3)}^t\\)`;
+    mjHTML(r.querySelector('#l9'),t)};
+  zieh(svg,fig,[{get:()=>S.P,set:P=>{S.P=[kl(Math.round(P[0]*2)/2,0,3.5),kl(Math.round(P[1]/5)*5,5,195)]}},
+    {get:()=>S.Q,set:P=>{S.Q=[kl(Math.round(P[0]*2)/2,4,7),kl(Math.round(P[1]/5)*5,5,195)]}}],draw);draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 10 Logarithmusfunktion als Umkehrfunktion */
+folie(TH2,'Die Logarithmusfunktion als Umkehrfunktion',eng(figtxt('q10',
+ st(1,'\\(f(x) = 2^x\\) ordnet dem Exponenten den Potenzwert zu. Der Punkt \\(\\ca{P}\\) zeigt ein Wertepaar.')+
+ st(2,'Die <b>Umkehrfrage</b>: Welcher Exponent gehört zu einem Wert? Die Antwort heisst Logarithmus: \\(2^3 = 8 \\iff \\log_2 8 = 3\\).')+
+ live('l10')+
+ st(3,'Umkehren heisst \\(x\\) und \\(y\\) tauschen: Aus \\(\\ca{P(x \\mid y)}\\) wird \\(\\cb{P\'(y \\mid x)}\\). Der Graph wird an der Geraden \\(y = x\\) <b>gespiegelt</b>.')+
+ formel(3,'\\(y = \\log_a x \\iff a^y = x\\)','k2 k3')+
+ st(4,'\\(D\\) und \\(W\\) tauschen die Rollen: \\(D = \\mathbb{R}^+\\), \\(W = \\mathbb{R}\\). <b class="cr">Achtung:</b> Umkehrfunktion ist nicht Kehrwert: \\(\\log_2 x \\neq \\dfrac{1}{2^x}\\).'),
+ ctl(regler('r10x','Stelle \\(x\\) von \\(P\\)',-3,3,3,.25,'a')+regler('r10s','Spiegelung',0,1,0,.01)))),4,r=>{
+  const svg=r.querySelector('#q10'),fig=new Fig(svg),S={x:3,s:0,k:0},ex=r.querySelector('#r10x'),es=r.querySelector('#r10s');
+  const draw=()=>{const k=S.k,s=S.s,x=S.x,P=[x,2**x],Ps=klapp(P,s),y3=z(P[1],3),rel=gl(P[1],3);
+    fig.clear();fig.koord({x:[-3.5,8.5],y:[-3.5,8.5],box:[56,16,620,580]}).achsen({dx:1,dy:1});
+    if(k>=3||s>0){fig.line([-3.5,-3.5],[8.5,8.5],'ln d');fig.text([7.2,7.2],'y = x','lb kl',38,20)}
+    fig.kurve(t=>2**t,-3.5,8.5,'kv a');
+    if(s>0){const B=[];for(let i=0;i<=240;i++){const t=-3.5+7*i/240;B.push(klapp([t,2**t],s))}zug(fig,B,'kv b')}
+    if(s>0&&fig.drin(P)&&fig.drin(Ps))fig.line(P,Ps,'ln d');
+    if(fig.drin(P))fig.dot(P,'pt pa',9);
+    if(s>0&&fig.drin(Ps))fig.dot(Ps,'pt pb',9);
+    info(fig,[['y = 2ˣ','fa'],[`P(${zk(x)} | ${zk(P[1],3)})`,'kl fa'],s>=1&&['y = log₂ x','fb'],s>=1&&[`P′(${zk(P[1],3)} | ${zk(x)})`,'kl fb']],640,60);
+    mjHTML(r.querySelector('#l10'),`\\(\\ca{P(${z(x)} \\mid ${y3})}\\): \\(2^{${z(x)}} ${rel} ${y3}\\)`+
+      (k>=2?`<br>\\(\\cb{P'(${y3} \\mid ${z(x)})}\\): \\(\\log_2 ${y3} ${rel} ${z(x)}\\)`:''));
+    ex.value=S.x;es.value=S.s};
+  sl(r,'r10x',v=>{halt(S,'x');S.x=v;draw()});sl(r,'r10s',v=>{halt(S,'s');S.s=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===1&&p<1){S.x=-3;tween(S,'x',3,2800,draw)}
+    else if(k===3&&p<3){S.s=0;tween(S,'s',1,3000,draw)}
+    else{if(k<3){halt(S,'s');S.s=0}draw()}}}});
+
+/* 11 Eigenschaften der Logarithmusfunktion */
+folie(TH2,'Eigenschaften der Logarithmusfunktion',eng(figtxt('q11',
+ live('l11')+
+ st(1,'Nur positive Zahlen haben einen Logarithmus: \\(D = \\mathbb{R}^+\\). Die \\(y\\)-Achse ist <b>Asymptote</b>.')+
+ st(2,'Alle Graphen gehen durch \\((1 \\mid 0)\\), denn \\(a^0 = 1\\). Für \\(\\ca{a} \\gt 1\\) steigt der Graph, für \\(0 \\lt a \\lt 1\\) fällt er.')+
+ formel(2,'\\(f(x) = \\log_a x \\quad (a \\gt 0,\\ a \\neq 1)\\)','k2 k3')+
+ st(3,'Bei \\((a \\mid 1)\\) liest man die Basis ab. Jede weitere Einheit nach oben braucht das \\(a\\)-Fache an \\(x\\): Der Graph wird immer flacher.')+
+ st(4,'<b class="cr">Achtung:</b> Flach heisst nicht beschränkt. Zoome hinaus: \\(\\log_a x\\) übersteigt jeden Wert, nur sehr spät.'),
+ ctl(regler('r11a','Basis \\(a\\)',.2,4,2,.05,'a')+regler('r11z','Ausschnitt',0,1,0,.01)+'<span>nah … weit</span>'))),4,r=>{
+  const svg=r.querySelector('#q11'),fig=new Fig(svg),S={a:2,zo:0,k:0},ea=r.querySelector('#r11a'),ez=r.querySelector('#r11z');
+  const draw=()=>{const a=+S.a.toFixed(3),k=S.k,zo=S.zo,X=9*111**zo,Y1=4+7*zo,eins=Math.abs(a-1)<.001;
+    fig.clear();fig.koord({x:[-X/9,X],y:[-4,Y1]});
+    fig.band(-X/9,0,'wg wgr');fig.achsen();
+    if(!eins){lnKurve(fig,1/Math.log(a),0,0,'kv a');
+      if(k>=2)fig.dot([1,0],'pt gn',7);
+      if(k>=3)for(let j=1;j<=12;j++){const P=[a**j,j];if(!fig.drin(P))break;fig.dot(P,'pt pa',7);
+        if(zo<.12&&j<=3)fig.text(P,`(${zk(P[0],3)} | ${j})`,'lb li kl fa',14,a>1?22:-8)}}
+    mjHTML(r.querySelector('#l11'),eins?'\\(a = 1\\): \\(1^y = 1\\) für jedes \\(y\\). Keine Logarithmusfunktion.':
+      `\\(f(x) = \\log_{\\ca{${z(a)}}} x\\) ${a>1?'steigt':'fällt'}<br>\\(f(1) = 0\\), \\(f(${z(a)}) = 1\\), \\(f(${z(a*a,4)}) = 2\\)`+
+      (k>=4?`<br>am rechten Rand: \\(f(${z(X,0)}) \\approx ${z(logB(a,+X.toFixed(0)),2)}\\)`:''));
+    ea.value=S.a;ez.value=S.zo};
+  sl(r,'r11a',v=>{halt(S,'a');S.a=v;draw()});sl(r,'r11z',v=>{halt(S,'zo');S.zo=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===2&&p<2)tween(S,'a',.5,2600,draw);
+    else if(k===3&&p<3)tween(S,'a',2,2200,draw);
+    else if(k===4&&p<4)tween(S,'zo',1,3600,draw);
+    else{if(k<4){halt(S,'zo');S.zo=0}draw()}}}});
+
+/* 12 ln-Funktion und Transformationen */
+folie(TH2,'Die ln-Funktion verschieben und strecken',eng(figtxt('q12',
+ live('l12')+
+ st(1,'Der Logarithmus zur Basis \\(e\\) heisst <b>natürlicher Logarithmus</b>: \\(\\ln x = \\log_e x\\). Sein Graph (grau) ist der gespiegelte Graph von \\(e^x\\).')+
+ st(2,'\\(\\ca{u}\\) verschiebt in \\(x\\)-Richtung. Asymptote und Definitionsmenge wandern mit. <b class="cr">Achtung:</b> \\(\\ln(x + 2)\\) ist schon für \\(x \\gt -2\\) definiert.')+
+ st(3,'\\(\\cb{v}\\) verschiebt in \\(y\\)-Richtung, \\(\\cc{k}\\) streckt. Die Nullstelle folgt aus \\(\\ln(x - u) = -\\tfrac{v}{k}\\).')+
+ formel(3,'\\(y = \\cc{k} \\cdot \\ln(x - \\ca{u}) + \\cb{v}\\)','k2 k3')+
+ st(4,'<b>Basiswechsel:</b> \\(\\log_a x = \\dfrac{\\ln x}{\\ln a}\\). Jede Logarithmusfunktion ist eine gestreckte ln-Funktion, zum Beispiel \\(\\log_2 x \\approx 1.44 \\cdot \\ln x\\) (grün).'),
+ ctl(regler('r12u','\\(u\\)',-4,4,0,.5,'a')+regler('r12v','\\(v\\)',-3,3,0,.5,'b')+regler('r12k','\\(k\\)',-3,3,1,.25,'c')))),4,r=>{
+  const svg=r.querySelector('#q12'),fig=new Fig(svg),S={u:0,v:0,kf:1,k:0},E=['u','v','k'].map(n=>r.querySelector('#r12'+n));
+  const draw=()=>{const u=S.u,v=S.v,kf=S.kf,k=S.k,null0=+kf.toFixed(3)===0,I=infoLn(kf,u,v);
+    fig.clear();fig.koord({x:[-5,9],y:[-5,5]});
+    fig.band(-5,u,'wg wgr');fig.achsen({dx:1,dy:1});
+    lnKurve(fig,1,0,0,'kv g');
+    if(k>=4)lnKurve(fig,1/Math.log(2),0,0,'kv d h');
+    fig.line([u,-5],[u,5],'kv d a');fig.text([u,4.4],'x = '+zk(u),'lb kl fa',50,0);
+    if(null0)fig.kurve(()=>v,u,9,'kv');else lnKurve(fig,kf,u,v,'kv');
+    if(I.x0!==null&&fig.drin([I.x0,0]))fig.dot([I.x0,0],'pt gn',8);
+    mjHTML(r.querySelector('#l12'),`\\(y = ${lnTeX(kf,u,v,2,{k:'cc',u:'ca',v:'cb'})}\\)<br>\\(D = \\{x \\mid x \\gt ${z(u)}\\}\\) &emsp; Asymptote \\(x = ${z(u)}\\)<br>`+
+      (null0?'Mit \\(k = 0\\) bleibt nur die Gerade.':I.x0>1e4?'Nullstelle weit rechts ausserhalb des Bildes':`Nullstelle \\(x_0 ${gl(I.x0,3)} ${z(I.x0,3)}\\)`));
+    E[0].value=u;E[1].value=v;E[2].value=kf};
+  sl(r,'r12u',v=>{halt(S,'u');S.u=v;draw()});sl(r,'r12v',v=>{halt(S,'v');S.v=v;draw()});sl(r,'r12k',v=>{halt(S,'kf');S.kf=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k<=1){halt(S,'u','v','kf');S.u=0;S.v=0;S.kf=1;draw()}
+    else if(k===2&&p<2)tween(S,'u',-2,2400,draw);
+    else if(k===3&&p<3){tween(S,'v',1,2200,draw);tween(S,'kf',2,2200,draw)}
+    else if(k===4&&p<4){tween(S,'u',0,2000,draw);tween(S,'v',0,2000,draw);tween(S,'kf',1/Math.log(2),2000,draw)}
+    else draw()}}});
+
+/* 13 Halblogarithmische Darstellung */
+folie(TH2,'Halblogarithmisch: Aus der Kurve wird eine Gerade',eng(figtxt('q13',
+ wahl('w13',['lineare Achse','logarithmische Achse'])+
+ live('l13')+
+ st(1,'Auf der gewöhnlichen Achse klebt exponentielles Wachstum lange am Boden: Kleine Werte sind nicht ablesbar.')+
+ st(2,'<b>Logarithmische Achse:</b> Gleiche Abstände bedeuten gleiche <b>Faktoren</b>: 1, 10, 100, 1000.')+
+ st(3,'Die Exponentialkurve wird zur <b>Geraden</b>, denn \\(\\lg f(t) = \\lg A + t \\cdot \\lg a\\). Je grösser \\(\\ca{a}\\), desto steiler.')+
+ formel(3,'<span>exponentiell \\(\\iff\\) Gerade im halblogarithmischen Bild</span>','k2 k3')+
+ st(4,'So prüft man Messwerte. Lineares Wachstum (grau) wird dort krumm. <b class="cr">Achtung:</b> Eine logarithmische Achse hat keine Null.'),
+ ctl(regler('r13','Faktor \\(a\\)',1.2,1.85,1.6,.05,'a')))),4,r=>{
+  const svg=r.querySelector('#q13'),fig=new Fig(svg),S={a:1.6,s:0,k:0},e=r.querySelector('#r13'),[YA,YB]=Y13;
+  const draw=()=>{const a=+S.a.toFixed(3),s=S.s,k=S.k,log=s>=.5,f=t=>expo(A13,a,t),H=y=>achseY(y,s,YA,YB);
+    fig.clear();fig.koord({x:[-.5,10.5],y:[0,1.04],box:[84,16,836,580]}).achsen({dx:1,dy:10,xl:'t',yl:'f(t)'});
+    // Striche und Zahlen der y-Achse: Sie wandern mit dem Übergang von der linearen zur logarithmischen Teilung
+    const px=fig.X([0,0])[0],strich=(y,l,txt)=>{const Y=fig.X([0,H(y)])[1];svg.append(sv('path',{d:`M${(px-l).toFixed(1)} ${Y.toFixed(1)} h${2*l}`,class:'tick'}));
+      if(txt)svg.append(sv('text',{x:(px-12).toFixed(1),y:(H(y)<.01?Y-13:Y).toFixed(1),class:'az re'},txt))};
+    (log?[1,10,100,1000]:[200,400,600,800,1000]).forEach(y=>strich(y,6,String(y)));
+    if(log)for(let d=1;d<YB;d*=10)for(let m=2;m<=9;m++)strich(d*m,3);
+    if(k>=4)fig.kurve(t=>H(G13(t)),0,10.5,'kv g');
+    fig.kurve(t=>H(f(t)),0,10.5,'kv a');
+    for(let t=0;t<=10;t++){const P=[t,H(f(t))];
+      if(k>=3&&t<10&&H(f(t+1))<=1.04){fig.line(P,[t+1,P[1]],'ln d');fig.line([t+1,P[1]],[t+1,H(f(t+1))],'ln d')}
+      if(fig.drin(P))fig.dot(P,'pt',5)}
+    mjHTML(r.querySelector('#l13'),`\\(f(t) = ${A13} \\cdot \\ca{${z(a)}}^t\\) &emsp; ${log?'logarithmische':'lineare'} Achse<br>\\(f(0) = ${A13}\\), \\(f(5) ${gl(f(5),1)} ${z(f(5),1)}\\), \\(f(10) ${gl(f(10),0)} ${z(f(10),0)}\\)`+
+      (k>=3&&s>=1?`<br>Steigung: \\(\\lg ${z(a)} \\approx ${z(Math.log10(a),3)}\\) Zehnerschritte je Zeiteinheit`:''));
+    e.value=S.a};
+  sl(r,'r13',v=>{S.a=v;draw()});wahlAn(r,'w13',v=>tween(S,'s',v,1600,draw));draw();
+  return {onStep:(k,p)=>{S.k=k;
+    if(k===2&&p<2){setWahl(r,'w13',1);tween(S,'s',1,2400,draw)}
+    else if(k<2&&p>=2){setWahl(r,'w13',0);halt(S,'s');S.s=0;draw()}
+    else draw()}}});
+
+/* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
+const AUF=["Stelle den Summanden auf \\(d = 100\\). In welchem Schritt überholt die exponentielle Folge? Wie gross ist dort ihr eigener Zuwachs?",
+  "Der Graph von \\(f(x) = a^x\\) geht durch \\((2 \\mid 9)\\). Wie gross ist \\(a\\)? Und wenn er durch \\((-1 \\mid 4)\\) geht?",
+  "Eine Maschine für \\(800\\) CHF verliert jedes Jahr \\(15\\,\\%\\) an Wert. Gib die Funktionsgleichung an. Was ist sie nach \\(3\\) Jahren wert?",
+  "Von einem Medikament werden stündlich \\(20\\,\\%\\) abgebaut. Wie gross ist die Halbwertszeit? Wie viel ist nach drei Halbwertszeiten noch da?",
+  "\\(1000\\) CHF liegen ein Jahr lang zu \\(100\\,\\%\\). Wie viel bringt die tägliche Gutschrift mehr als die jährliche? Wie viel wäre höchstens möglich?",
+  "Schreibe \\(f(x) = 3^x\\) und \\(g(x) = 0.8^x\\) mit der Basis \\(e\\). Woran erkennst du Wachstum oder Zerfall?",
+  "Stelle \\(y = 2^{x+1} - 4\\) ein. Bestimme Asymptote, Ordinatenabschnitt und Nullstelle und prüfe am Graphen.",
+  "Ein Getränk mit \\(5\\,^{\\circ}\\text{C}\\) steht in einem Raum mit \\(20\\,^{\\circ}\\text{C}\\). Nach \\(10\\) min hat es \\(12.5\\,^{\\circ}\\text{C}\\). Wie warm ist es nach \\(20\\) und nach \\(30\\) min?",
+  "Ziehe \\(P\\) auf \\((1 \\mid 20)\\) und \\(Q\\) auf \\((4 \\mid 160)\\). Rechne zuerst selbst: Wie lauten \\(a\\), \\(A\\) und \\(f(6)\\)?",
+  "Bestimme ohne Rechner: \\(\\log_2 32\\), \\(\\log_2 \\tfrac14\\) und \\(\\log_3 81\\). Welcher Punkt auf dem Graphen von \\(\\log_2\\) gehört zu \\((-2 \\mid \\tfrac14)\\)?",
+  "Der Graph von \\(f(x) = \\log_a x\\) geht durch \\((9 \\mid 2)\\). Wie gross ist \\(a\\)? Für welches \\(x\\) ist \\(f(x) = 4\\), für welches \\(f(x) = -1\\)?",
+  "Stelle \\(y = \\ln(x + 3) - 1\\) ein. Bestimme Definitionsmenge, Asymptote und Nullstelle.",
+  "Im halblogarithmischen Bild liegt eine Gerade durch \\((0 \\mid 5)\\) und \\((2 \\mid 500)\\). Welche Funktion gehört dazu?"];
+const LOE=["In Schritt \\(12\\): \\(100 \\cdot 1.25^{12} \\approx 1455\\) gegen \\(100 + 12 \\cdot 100 = 1300\\). Ihr letzter Zuwachs: \\(25\\,\\%\\) von \\(1164\\), rund \\(291\\).",
+  "\\(a^2 = 9\\) gibt \\(a = 3\\), denn die Basis ist positiv. \\(a^{-1} = 4\\) gibt \\(a = \\tfrac14\\): Dieser Graph fällt.",
+  "\\(a = 1 - 0.15 = 0.85\\), also \\(f(t) = 800 \\cdot 0.85^t\\). Nach \\(3\\) Jahren: \\(800 \\cdot 0.85^3 = 491.30\\) CHF, nicht \\(800 - 3 \\cdot 120 = 440\\) CHF.",
+  "\\(a = 0.8\\), also \\(T_{1/2} = \\tfrac{\\ln 0.5}{\\ln 0.8} \\approx 3.11\\) Stunden. Nach drei Halbwertszeiten: \\(\\left(\\tfrac12\\right)^3 = \\tfrac18 = 12.5\\,\\%\\).",
+  "Jährlich: \\(2000\\) CHF. Täglich: \\(1000 \\cdot \\left(1 + \\tfrac{1}{365}\\right)^{365} \\approx 2714.57\\) CHF, also \\(714.57\\) CHF mehr. Die Grenze ist \\(1000 \\cdot e \\approx 2718.28\\) CHF.",
+  "\\(3^x = e^{x \\cdot \\ln 3} \\approx e^{1.099x}\\) und \\(0.8^x = e^{x \\cdot \\ln 0.8} \\approx e^{-0.223x}\\). Positiver Faktor im Exponenten: Wachstum. Negativer: Zerfall.",
+  "\\(u = -1\\), \\(v = -4\\), \\(k = 1\\). Asymptote \\(y = -4\\). \\(y_0 = 2^1 - 4 = -2\\). Nullstelle: \\(2^{x+1} = 4 = 2^2\\), also \\(x_0 = 1\\).",
+  "Der Abstand zur Schranke hat sich in \\(10\\) min von \\(15\\) auf \\(7.5\\) halbiert. Er halbiert sich weiter: \\(3.75\\) und \\(1.875\\). Also \\(16.25\\,^{\\circ}\\text{C}\\) und rund \\(18.1\\,^{\\circ}\\text{C}\\).",
+  "\\(a^3 = \\tfrac{160}{20} = 8\\), also \\(a = 2\\). \\(A = \\tfrac{20}{2^1} = 10\\), also \\(f(t) = 10 \\cdot 2^t\\) und \\(f(6) = 640\\).",
+  "\\(\\log_2 32 = 5\\), denn \\(2^5 = 32\\). \\(\\log_2 \\tfrac14 = -2\\), denn \\(2^{-2} = \\tfrac14\\). \\(\\log_3 81 = 4\\). Der Spiegelpunkt ist \\((\\tfrac14 \\mid -2)\\).",
+  "\\(a^2 = 9\\), also \\(a = 3\\). \\(f(x) = 4\\) für \\(x = 3^4 = 81\\), \\(f(x) = -1\\) für \\(x = 3^{-1} = \\tfrac13\\).",
+  "\\(u = -3\\), \\(v = -1\\), \\(k = 1\\). \\(D = \\{x \\mid x \\gt -3\\}\\), Asymptote \\(x = -3\\). Nullstelle: \\(\\ln(x + 3) = 1\\), also \\(x_0 = e - 3 \\approx -0.282\\).",
+  "Gleicher Faktor je Schritt: \\(a^2 = \\tfrac{500}{5} = 100\\), also \\(a = 10\\). Mit \\(A = f(0) = 5\\): \\(f(t) = 5 \\cdot 10^t\\)."];
+// Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema. TS: Kürzel → [Pfad ab Repo-Wurzel ohne .html, Linktext]
+const TS={a:['schwerpunkt/s3-4a-exponentialfunktionen','3.4a Exponentialfunktionen'],b:['schwerpunkt/s3-4b-logarithmusfunktionen','3.4b Logarithmusfunktionen']};
+const STOFF=[['a','einstieg'],['a','typen'],['a','einstieg'],['a','aufgaben'],['a','anim-e-grenzwert'],['a','theorie'],['a','anim-verschiebung'],['a','saettigung'],['a','theorie'],['b','definition'],['b','eigenschaften'],['b','theorie'],['b','log-leiter']];
+const stoffHref=i=>'../'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
+SL.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
+  <h1>${s.title}</h1><div class="body">${s.html}</div>
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
+  deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
+  {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
+   let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
+   x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
+});
+let cur=0;
+/* Folienindex: je Thema ein Eintrag, Zwischentitel, sobald die Themenseite (sec) wechselt */
+const idx=document.getElementById('index'),idxKnopf=document.getElementById('idx');
+const wahlListe=document.getElementById('folienwahl');
+{let sek='',g=null;
+ SL.forEach((s,i)=>{if(s.sec!==sek){sek=s.sec;const h=document.createElement('div');h.className='sek';h.textContent=sek;idx.append(h);g=document.createElement('optgroup');g.label=sek;wahlListe.append(g)}
+  const b=document.createElement('button');b.type='button';b.innerHTML='<span class="nr">'+(i+1)+'</span><span class="t"></span>';
+  mjHTML(b.querySelector('.t'),s.title);b.addEventListener('click',()=>{go(i);b.blur()});idx.append(b);
+  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' · '+s.title.replace(/<[^>]*>/g,'');g.append(o)})}
+wahlListe.addEventListener('change',()=>{go(+wahlListe.value);wahlListe.blur()});
+
+function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
+function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
+function ui(){const s=SL[cur];pos.textContent=`Thema ${cur+1} / ${SL.length} · Schritt ${s.step} / ${s.n}`;
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});wahlListe.value=String(cur);
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=s.n}
+function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
+  s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
+  if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
+document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
+document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
+document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m)go(+m[1]-1)}   // Vorwahl aus der Themenseite: exponential-logarithmusfunktionen.html#thema=10
+ui();
+/* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
+{const zeigen=()=>document.body.classList.add('mj');
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){
+    MathJax.startup.promise.then(()=>{MJ=true;MJ_EL.forEach(el=>mjHTML(el,el._mj));return MathJax.typesetPromise([deck])})
+      .catch(e=>console.error(e)).finally(zeigen)}
+  else zeigen();
+  setTimeout(zeigen,4000)}
+</script>
+</body>
+</html>

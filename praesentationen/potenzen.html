@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potenzen und Wurzeln</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Präsentation zu Potenzen und Wurzeln: Potenzgesetze, negative und rationale Exponenten, Hierarchie der Operationen, Zehnerpotenzen und teilweises Radizieren.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/potenzen.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Potenzen und Wurzeln — Präsentation: Potenzgesetze, negative und rationale Exponenten">
+<meta property="og:description" content="Präsentation zu Potenzen und Wurzeln: Potenzgesetze, negative und rationale Exponenten, Hierarchie der Operationen, Zehnerpotenzen und teilweises Radizieren.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/praesentationen/potenzen.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/praesentationen/potenzen.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/praesentationen/potenzen.html",
+   "name": "Potenzen und Wurzeln — Präsentation: Potenzgesetze, negative und rationale Exponenten",
+   "description": "Präsentation zu Potenzen und Wurzeln: Potenzgesetze, negative und rationale Exponenten, Hierarchie der Operationen, Zehnerpotenzen und teilweises Radizieren.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Potenzgesetze"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Negative Exponenten"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Rationale Exponenten"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Wurzeln"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Hierarchie der Operationen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Wissenschaftliche Schreibweise"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Teilweise radizieren"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Präsentation"
+    }
+   ],
+   "keywords": "Mathematik, Potenzgesetze, Negative Exponenten, Rationale Exponenten, Wurzeln, Hierarchie der Operationen, Wissenschaftliche Schreibweise, Teilweise radizieren, Präsentation",
+   "learningResourceType": "Präsentation",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<style>
+:root{
+  /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
+  --papier:#fbfaf4; --karo:#d6dde9; --tinte:#1b2845; --grau:#6a7488;
+  --a:#1c6fb8; --b:#d0741a; --h:#2b8a57; --rot:#c23a2b; --c:#6a44a8;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --s:1; color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#2a3247;color:var(--tinte);font-family:var(--sans);display:flex;flex-direction:column;overflow:hidden}
+#deck{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fit{position:relative;width:calc(1600px*var(--s));height:calc(900px*var(--s));flex:none}
+.stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;transform:scale(var(--s));
+  background-color:var(--papier);
+  display:grid;grid-template-rows:56px 84px 1fr 44px;padding:0 60px;overflow:hidden}
+.stage>header,.stage>footer{display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--grau);letter-spacing:.02em}
+.stage>header .brand{font-weight:700;color:var(--tinte)}
+h1{font-family:var(--serif);font-weight:700;font-size:50px;line-height:1.1;margin:0;align-self:center;text-wrap:balance}
+.body{min-height:0;position:relative}
+.cols{display:grid;grid-template-columns:860px 1fr;gap:40px;height:100%}
+.fig{position:relative}
+.fig>svg{display:block;width:860px;height:640px;touch-action:none}
+.txt{display:flex;flex-direction:column;gap:18px;font-size:27px;line-height:1.3;padding-top:6px}
+.st{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;margin:0}
+.st.on{opacity:1;transform:none}
+.st b{font-weight:700}
+.num{display:inline-block;min-width:34px;height:34px;border-radius:50%;background:var(--tinte);color:var(--papier);font-size:20px;font-weight:700;text-align:center;line-height:34px;margin-right:10px;vertical-align:3px}
+.formel{font-family:var(--serif);font-weight:700;font-size:54px;background:#fff;border:3px solid var(--tinte);border-radius:6px;padding:10px 24px;align-self:flex-start;box-shadow:5px 5px 0 var(--karo)}
+.formel.kl{font-size:38px}
+.ctl{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:22px;color:var(--grau);padding-bottom:10px;flex-wrap:wrap}
+.ctl input[type=range]{width:230px;accent-color:var(--tinte)}
+.ctl button,.tog{font:600 22px var(--sans);color:var(--tinte);background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:6px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.ca{color:var(--a)}.cb{color:var(--b)}.ch{color:var(--h)}.cc{color:var(--c)}.cr{color:var(--rot)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 4px}
+.fr>span:first-child{border-bottom:2.5px solid currentColor;padding:0 6px 2px}
+.fr>span:last-child{padding:2px 6px 0}
+/* Titelfolie */
+.titel{display:grid;grid-template-columns:1fr 620px;gap:30px;height:100%;align-items:center}
+.titel h2{font-family:var(--serif);font-size:84px;line-height:1.02;margin:0 0 24px;text-wrap:balance}
+.titel p{font-size:30px;margin:0 0 26px;max-width:22em;color:#33415f}
+.titel ol{font-size:27px;margin:0;padding-left:1.2em;line-height:1.5}
+.hint{font-size:21px;color:var(--grau);margin-top:30px}
+kbd{font:600 19px var(--sans);border:1.5px solid var(--grau);border-radius:5px;padding:1px 8px;background:#fff}
+/* Aufgaben */
+.karten{display:grid;grid-template-columns:1fr 1fr;gap:36px;height:100%;padding-bottom:14px}
+.karte{background:#fff;border:2.5px solid var(--tinte);border-radius:8px;padding:18px 26px;display:flex;flex-direction:column;gap:10px;box-shadow:6px 6px 0 var(--karo)}
+.karte h3{font-family:var(--serif);font-size:30px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.karte h3 small{font:600 19px var(--sans);color:var(--grau)}
+.karte>svg{width:100%;height:280px;display:block}
+.karte p{font-size:27px;line-height:1.3;margin:0}
+.loes{margin-top:auto;border-top:2px dashed var(--grau);padding-top:10px;font-size:27px;line-height:1.55}
+.loes b{color:var(--h)}
+.karten.k3{grid-template-columns:repeat(3,1fr);gap:24px}
+.k3 .karte{padding:14px 20px;gap:6px}.k3 .karte h3{font-size:27px}
+.k3 .karte>svg{height:auto;aspect-ratio:480/280}
+.k3 .karte p{font-size:23px}.k3 .loes{font-size:23px}
+/* Tabelle Aehnlichkeit */
+table.v{border-collapse:collapse;font-size:24px;font-variant-numeric:tabular-nums;background:#fff;width:100%}
+table.v th,table.v td{border:1.5px solid var(--grau);padding:5px 10px;text-align:right}
+table.v th:first-child,table.v td:first-child{text-align:left;font-weight:600}
+table.v thead th{background:#eef1f6}
+table.v tr.q td{font-weight:700;background:#f3fbf6}
+table.v tr{transition:opacity .5s}
+table.v tr.st,table.v.st{transform:none}
+.defs{display:flex;flex-direction:column;gap:14px}
+.def{font-size:31px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:8px 18px}
+.def .w{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+/* Ueberblick */
+.ueb{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-content:start;padding-top:8px}
+.ueb div{background:#fff;border:2px solid var(--tinte);border-radius:6px;padding:12px 22px;font-size:27px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ueb div span:last-child{font-family:var(--serif);font-weight:700;font-size:34px;white-space:nowrap}
+.ueb .breit{grid-column:1/-1;background:none;border:0;padding:6px 0 0;font:700 30px var(--serif)}
+.formel.k2{font-size:28px;line-height:1.25;padding:6px 18px;display:flex;align-items:center;gap:10px}
+/* SVG */
+svg text{font-family:var(--sans)}
+.tri{fill:#ffffffb0;stroke:var(--tinte);stroke-width:3.5;stroke-linejoin:round}
+.ln{stroke:var(--tinte);stroke-width:3;stroke-linecap:round;fill:none}
+.ln.d{stroke-dasharray:8 7;stroke-width:2}
+.ln.a{stroke:var(--a);stroke-width:6}.ln.b{stroke:var(--b);stroke-width:6}.ln.c{stroke:var(--c);stroke-width:6}.ln.h{stroke:var(--h);stroke-width:4}
+.sq-a{fill:var(--a);fill-opacity:.34;stroke:var(--a);stroke-width:2.5;stroke-linejoin:round}
+.sq-b{fill:var(--b);fill-opacity:.36;stroke:var(--b);stroke-width:2.5;stroke-linejoin:round}
+.sq-h{fill:var(--h);fill-opacity:.36;stroke:var(--h);stroke-width:2.5;stroke-linejoin:round}
+.sq-c{fill:#fff;fill-opacity:.55;stroke:var(--tinte);stroke-width:2.5}
+.t0{fill:var(--c);fill-opacity:.14;stroke:var(--c);stroke-width:3;stroke-linejoin:round}
+.t1{fill:var(--b);fill-opacity:.3;stroke:var(--b);stroke-width:3;stroke-linejoin:round}
+.t2{fill:var(--a);fill-opacity:.3;stroke:var(--a);stroke-width:3;stroke-linejoin:round}
+.ghost{fill:none;stroke:#8f99ab;stroke-width:1.6;stroke-dasharray:6 6}
+.rail{stroke:var(--rot);stroke-width:2.2;stroke-dasharray:11 7;fill:none}
+.ra{fill:none;stroke:var(--rot);stroke-width:2.6}
+.arc{fill:none;stroke:var(--tinte);stroke-width:2.4}
+.arc.ca{stroke:var(--a)}.arc.cb{stroke:var(--b)}
+.pt{fill:var(--tinte)}.pt.drag{fill:var(--rot);stroke:#fff;stroke-width:3;cursor:grab}
+.circ{fill:none;stroke:var(--grau);stroke-width:2.4}
+.lb{font-weight:600;font-size:27px;fill:var(--tinte);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:5px;stroke-linejoin:round}
+.lb.gr{font-size:36px;font-weight:700}.lb.kl{font-size:22px}
+.lb.fa{fill:var(--a)}.lb.fb{fill:var(--b)}.lb.fh{fill:var(--h)}.lb.fc{fill:var(--c)}.lb.fr{fill:var(--rot)}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+/* Navigation */
+#bar{flex:none;height:56px;display:flex;align-items:center;justify-content:center;gap:14px;color:#cfd6e4;font-size:15px;padding:0 16px}
+#bar button{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;cursor:pointer}
+#bar button:focus-visible,.ctl button:focus-visible,.ctl input:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#pos{min-width:150px;text-align:center;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.st,.pop{transition:none;animation:none}}
+.txt.eng{gap:12px;font-size:25px}
+.live{font-variant-numeric:tabular-nums;font-weight:600;background:#fff;border:2px dashed var(--grau);border-radius:6px;padding:6px 14px;font-size:22px;line-height:1.35}
+.wahl{display:flex;gap:8px}
+.wahl button{flex:1;font:700 24px var(--sans);padding:6px 0;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.wahl button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.wahl button:focus-visible,.chip:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.geg{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:24px}
+.chip{position:relative;display:inline-block;border:2.5px solid var(--h);color:var(--h);background:#fff;border-radius:6px;padding:2px 12px;font-weight:700;cursor:pointer}
+.chip .pop{display:none;position:absolute;left:-2.5px;top:100%;z-index:5;background:#fff;border:2.5px solid var(--h);border-radius:0 6px 6px 6px;padding:10px 12px 6px;width:260px}
+.chip:hover .pop,.chip:focus-within .pop{display:block}
+.chip input{width:100%;accent-color:var(--h)}
+.rz{font-size:22px;line-height:1.3;background:#fff;border-left:5px solid var(--tinte);padding:5px 12px}
+.rz.st{transform:none}
+.formel .st{display:inline;transform:none}
+.ln.g{stroke:var(--h);stroke-width:6}.ln.kons{stroke:var(--grau);stroke-width:1.8}
+.zirkel{fill:none;stroke:var(--rot);stroke-width:2.4}
+.lb.g0{fill:#8f99ab}
+.f1{fill:var(--b);fill-opacity:.2;stroke:none}.f2{fill:var(--a);fill-opacity:.16;stroke:none}
+.wahl button{font-size:22px}
+.ueb.k div span:last-child{font-size:27px}
+.wg{stroke:none;fill-opacity:.38}.wa{fill:var(--a)}.wb{fill:var(--b)}.wc{fill:var(--c)}.wgn{fill:var(--h);fill-opacity:.45}.wgr{fill:#8f99ab;fill-opacity:.35}
+.ueb div span:last-child .fr{font-size:26px}
+.ax{stroke:#7a8498;stroke-width:1.6}
+.circ.ek{stroke:var(--tinte);stroke-width:3}
+.bogenL{fill:none;stroke:var(--rot);stroke-width:7;stroke-linecap:round}
+.ln.tg{stroke:var(--c);stroke-width:2.6}
+.ln.d2{stroke-dasharray:7 6;opacity:.75}
+.pt.gn{fill:var(--h)}.pt.g{fill:#9aa3b5}
+.lb.li{text-anchor:start;font-size:27px}.lb.li.kl{font-size:22px}
+.q1,.q2,.q3,.q4{fill:#fff;fill-opacity:0}.qa{fill:#ffd24d;fill-opacity:.2}
+table.v td.akt,table.v th.akt{background:#fff3c4}
+table.v.vz td,table.v.vz th,table.v.sp td,table.v.sp th{text-align:center;font-size:25px}
+table.v.vz td:first-child,table.v.sp td:first-child{text-align:left}
+table.v.sp td{padding:1px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:600 20px var(--sans);padding:6px 9px;border:2px solid var(--tinte);background:#fff;color:var(--tinte);border-radius:6px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tinte);color:#fff}
+.geg select{font:600 22px var(--sans);padding:5px 8px;border:2px solid var(--tinte);border-radius:6px;background:#fff;color:var(--tinte);max-width:440px}
+.wahl button{font-size:21px}
+.ctl input[type=range]{max-width:200px}
+.formel.k3{font-size:24px;line-height:1.3;padding:5px 16px}
+.formel.nw{white-space:nowrap}
+.fig .unter{position:absolute;left:0;right:0;bottom:0}
+.auftrag{position:absolute;left:0;right:0;bottom:0;font-size:22px;line-height:1.3;background:#fff;border-left:6px solid var(--h);border-radius:0 6px 6px 0;padding:6px 14px;color:var(--tinte)}
+.auftrag b{color:var(--h)}
+.auftrag,.def .auf{display:flex;align-items:center;gap:10px}.auftrag>span,.def .auf>span{flex:1}
+.auftrag button,.def .auf button{font:600 17px var(--sans);flex:none;padding:6px 10px;border:2px solid var(--h);color:var(--h);background:#fff;border-radius:6px;cursor:pointer;vertical-align:middle}
+.auftrag button:focus-visible,.def .auf button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.def .auf{font-size:20px;line-height:1.25;font-weight:400;max-width:345px}.def .auf b{color:var(--h)}
+table.v.sp td,table.v.sp th{font-size:22px}
+.wahl.kl{display:inline-flex;gap:4px}.wahl.kl button{flex:none;font-size:19px;padding:8px 13px}
+table.v tr.gew td:first-child{box-shadow:inset 5px 0 0 var(--tinte)}
+.def{font-size:26px}.def .w{font-size:26px}
+.slide[hidden]{display:none}
+#bar button:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#bar button:disabled{opacity:.4;cursor:default}
+.fig>svg{user-select:none;-webkit-user-select:none}
+.wahl.w4{display:flex}.wahl.w4 button{flex:auto;font-size:18.5px;padding:8px 2px}
+/* Formelsatz (MathJax), Footer der Site, Rücklink, schmale Fenster — HOWTO-praesentationen.md §3 */
+body:not(.mj) #deck{visibility:hidden}
+/* Folienindex rechts neben der Folie, je Thema ein Eintrag (Wunsch vom 30.11.2026, wie in sinussatz-cosinussatz.html);
+   er ersetzt die Auswahlliste oben. Taste «Index» blendet ihn aus. */
+#buehne{flex:1;min-height:0;display:flex}
+#buehne #deck{min-width:0}
+#index{flex:none;width:250px;overflow-y:auto;padding:10px 10px 12px 2px;font:15px/1.3 var(--sans);color:#cfd6e4;scrollbar-width:thin}
+#index .sek{font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#8d97ad;margin:4px 8px 4px}
+#index button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;color:inherit;font:inherit;padding:5px 8px;border-radius:0 5px 5px 0;cursor:pointer}
+#index button:hover{background:#353f58}
+#index button[aria-current=true]{background:#3d4864;border-left-color:#ffd24d;color:#fff}
+#index button:focus-visible{outline:3px solid #ffd24d;outline-offset:-3px}
+#index .nr{min-width:1.6em;color:#8d97ad;font-variant-numeric:tabular-nums}
+body.ohne-index #index{display:none}
+body:not(.mj) #index{visibility:hidden}
+#idx[aria-pressed=true]{background:#56627f}
+/* Auswahlliste der Folien rechts neben «Präsentationen» (30.11.2026, wie in Physik): nur ohne Index sichtbar, zeigt die aktuelle Folie */
+#folienwahl{display:none;font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 8px;max-width:340px;cursor:pointer}
+#folienwahl:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+#folienwahl option,#folienwahl optgroup{color:#1f2a44;background:#fff}
+body.ohne-index #folienwahl{display:inline-block}
+@media (max-width:700px){#folienwahl{max-width:100%}}
+/* Taste «Präsentationen» neben «Vollbild»: zur Übersicht, aussieht wie die Knöpfe der Leiste (30.11.2026) */
+#bar #praes{font:600 15px var(--sans);color:#fff;background:#3d4864;border:0;border-radius:5px;height:42px;padding:0 16px;display:inline-flex;align-items:center;text-decoration:none}
+#bar #praes:focus-visible{outline:3px solid #ffd24d;outline-offset:2px}
+.stage a{color:inherit}
+.site-footer{flex:none;color:#9aa3b8;font-size:11px;line-height:1.5;text-align:center;padding:0 16px 6px}
+.site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
+html:fullscreen .site-footer{display:none}
+@media (max-width:700px){#bar{flex-wrap:wrap;height:auto;padding:6px 8px;gap:8px}}   /* schmal: alles erreichbar */
+/* Funktionsgraphen (Graph-Baukasten): Kurven, Achsen, Achsenzahlen; Farben wie die Farbmakros \ca, \cb, \ch, \cc, \cr */
+.kv{fill:none;stroke:var(--tinte);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.kv.a{stroke:var(--a)}.kv.b{stroke:var(--b)}.kv.h{stroke:var(--h)}.kv.c{stroke:var(--c)}.kv.r{stroke:var(--rot)}
+.kv.g{stroke:#9aa3b5;stroke-width:2.4}.kv.d{stroke-width:3;stroke-dasharray:10 8}
+.achse{stroke:var(--tinte);stroke-width:2.2;fill:none}.achse-p{fill:var(--tinte);stroke:none}.tick{stroke:var(--tinte);stroke-width:1.8;fill:none}
+.az{font-size:19px;font-weight:600;fill:var(--grau);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--papier);stroke-width:4px;stroke-linejoin:round}
+.az.re{text-anchor:end}.az.li{text-anchor:start}.az.ach{font-size:23px;fill:var(--tinte)}
+.pt.pa{fill:var(--a)}.pt.pb{fill:var(--b)}
+/* Regler in der Farbe ihres Koeffizienten (Klasse aus regler(…, far)) */
+.ctl input.sa{accent-color:var(--a)}.ctl input.sb{accent-color:var(--b)}.ctl input.sh{accent-color:var(--h)}.ctl input.sc{accent-color:var(--c)}
+.ctl input:disabled{opacity:.35}
+/* Rechneranzeige (Wertetabelle): schlichte Anzeige in Festbreitenschrift, kein Nachbau des Geräts */
+.anz{fill:#e4eadf;stroke:var(--tinte);stroke-width:2.5}
+.anz-t{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:22px;font-weight:500;fill:var(--tinte);white-space:pre;text-anchor:start;dominant-baseline:central}
+.anz-t.k{fill:var(--grau)}.anz-t.m{font-weight:800}
+.anz-m{fill:var(--a);fill-opacity:.28}.anz-m.b{fill:var(--b);fill-opacity:.3}
+.ctl .rg{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}   /* Beschriftung und Regler brechen nicht auseinander */
+/* Zusätze für Potenzen: rote Punkte und rote Fläche (Fehler, Lücke), gesperrter Bereich; Farben wie oben */
+.pt.pr{fill:var(--rot)}
+.sq-r{fill:var(--rot);fill-opacity:.2;stroke:var(--rot);stroke-width:2.5;stroke-linejoin:round}
+.fz{fill:var(--rot);fill-opacity:.1;stroke:none}
+</style>
+<script>
+window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
+  tex:{packages:{'[+]':['boldsymbol','color']},inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],
+       macros:{B:['\\boldsymbol{#1}',1],                         // fett; Farben wie --a, --b, --h, --c, --rot
+               ca:['{\\color{##1c6fb8}{#1}}',1],cb:['{\\color{##d0741a}{#1}}',1],ch:['{\\color{##2b8a57}{#1}}',1],
+               cc:['{\\color{##6a44a8}{#1}}',1],cr:['{\\color{##c23a2b}{#1}}',1]}},
+  svg:{fontCache:'local'},options:{enableMenu:false},startup:{typeset:false}};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
+<nav id="bar" aria-label="Schritte">
+  <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
+  <span id="pos"></span>
+  <button id="next" type="button" aria-label="Weiter">Weiter ›</button>
+  <button id="idx" type="button" aria-pressed="true" aria-controls="index">Index</button>
+  <button id="full" type="button">Vollbild</button>
+  <a id="praes" href="../praesentationen.html">Präsentationen</a>
+  <select id="folienwahl" aria-label="Thema wählen"></select>
+</nav>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Präsentationen · Potenzen und Wurzeln</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script>
+"use strict";
+const NS='http://www.w3.org/2000/svg';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ── KERN:ANFANG — Rechnung der Folien, ohne DOM; geprüft von scripts/verify_potenzen.js
+const kl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+// Zahlen mit höchstens n Nachkommastellen, ohne Endnullen: z für TeX (ASCII-Minus), zk für Beschriftungen in der Figur (Minuszeichen −)
+const z=(x,n=2)=>{const v=+(+x).toFixed(n);return String(v===0?0:v)};
+const zk=(x,n=2)=>z(x,n).replace('-','−');
+// Hochgestellte Zahl als Klartext für Beschriftungen in der Figur: 2⁻³
+const HOCH='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const hochTxt=n=>(n<0?'⁻':'')+String(Math.abs(n)).split('').map(c=>HOCH[+c]).join('');
+const ggT=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a};
+const kuerz=(p,q)=>{const g=ggT(p,q)||1,s=q<0?-1:1;return [s*p/g,s*q/g]};      // gekürzter Bruch [Zähler, Nenner], Nenner > 0
+// Ganze Zahl ab 10 000 mit Abstand zwischen den Dreiergruppen: gross für die Figur, grossT für TeX
+const gross=(n,tr=' ')=>{const s=String(n);return s.replace(/^-/,'').length>4?s.replace(/\B(?=(\d{3})+(?!\d))/g,tr):s};
+const grossT=n=>gross(n,'\\,');
+const bruchT=([p,q])=>q===1?String(p):`\\dfrac{${p}}{${q}}`;                     // Bruch als TeX
+const bruchK=([p,q])=>q===1?String(p):p+'/'+q;                                   // Bruch als Klartext für die Figur
+// 1 Punktmuster zu a^n: Jede Stufe legt a Kopien der Stufe davor nebeneinander (ungerade Stufe) oder untereinander (gerade Stufe).
+// P = linke obere Ecken der Zellen (Zelle 1 × 1), w und h = Breite und Höhe des ganzen Musters
+function muster(a,n){const LU=[0,0,0,1,1,2.5];let P=[[0,0]],w=1,h=1;
+  for(let k=1;k<=n;k++){const g=LU[k]===undefined?3:LU[k],Q=[];
+    for(let i=0;i<a;i++)P.forEach(p=>Q.push(k%2?[p[0]+i*(w+g),p[1]]:[p[0],p[1]+i*(h+g)]));
+    if(k%2)w=a*w+(a-1)*g;else h=a*h+(a-1)*g;P=Q}
+  return {P,w,h}}
+// 3 Potenz mit ganzem Exponenten als Bruch [Zähler, Nenner]
+const potWert=(a,k)=>k>=0?[a**k,1]:[1,a**-k];
+// 3 Rechteck der Fläche a^e (e reell): Bei jedem ganzen Schritt nach unten wird abwechselnd die Breite und die Höhe durch a geteilt
+function flaeche3(a,e){const m=Math.floor(e),f=e-m;
+  return m%2===0?[a**(m/2+f),a**(m/2)]:[a**((m+1)/2),a**((m-1)/2+f)]}
+// 7 Potenz a^(j/N) mit gekürztem Exponenten m/n: Wert, exakter Wert [Zähler, Nenner] (wenn a eine n-te Potenz ist, sonst null),
+// eT = Exponent als TeX, rest = « = Wurzelform = Wert» als TeX
+function ratPot(a,j,N=12){const [m,n]=kuerz(j,N),wert=a**(j/N),c=Math.round(a**(1/n)),b=Math.abs(m);
+  const exakt=c**n===a?(m>=0?[c**b,1]:[1,c**b]):null;
+  const eT=n===1?String(m):(m<0?'-':'')+`\\frac{${b}}{${n}}`;
+  const w=n===1?'':`\\sqrt${n===2?'':`[${n}]`}{${a}${b===1?'':`^{${b}}`}}`;
+  const rest=(w?' = '+(m<0?`\\dfrac{1}{${w}}`:w):'')+(exakt?' = '+bruchT(exakt):' \\approx '+z(wert,3));
+  return {m,n,wert,exakt,eT,rest}}
+// 8 Zwei Wege zu a^(m/n): c = n-te Wurzel aus a (ganz, sonst null); oben a → c → c^m, unten a → a^m → c^m
+function wege(a,m,n){const c=Math.round(a**(1/n));return c**n===a?{a,m,n,c,am:a**m,erg:c**m}:null}
+const E8=[[16,3,4],[32,2,5],[81,3,4],[64,2,3]];                                  // Beispiele [a, m, n]
+// 9 Teilweise radizieren: N = k²·r mit der grössten Quadratzahl k²
+function teilrad(N){for(let i=Math.floor(Math.sqrt(N)+1e-9);i>1;i--)if(N%(i*i)===0)return [i,N/(i*i)];return [1,N]}
+const wurzelT=(k,r)=>r===1?String(k):(k===1?'':k)+`\\sqrt{${r}}`;
+const wurzelK=(k,r)=>r===1?String(k):(k===1?'':k)+'√'+r;
+function radTeX(N){const [k,r]=teilrad(N);
+  return k===1?`\\sqrt{${N}}`:r===1?`\\sqrt{${N}} = ${k}`:`\\sqrt{${N}} = \\sqrt{${k*k} \\cdot ${r}} = \\sqrt{${k*k}} \\cdot \\sqrt{${r}} = ${wurzelT(k,r)}`}
+// Nenner rational machen: 1/√N = √N/N = √r/(k·r)
+function nennerTeX(N){const [k,r]=teilrad(N),a=`\\dfrac{1}{\\sqrt{${N}}}`;
+  if(r===1)return `${a} = \\dfrac{1}{${k}}`;
+  return `${a} = \\dfrac{\\sqrt{${N}}}{${N}}`+(k>1?` = \\dfrac{${k}\\sqrt{${r}}}{${N}} = \\dfrac{\\sqrt{${r}}}{${k*r}}`:'')}
+// 10 Quadrat einer Summe und Summe der Quadrate; Hypotenuse und Summe der Katheten
+const binom=(a,b)=>({q:(a+b)**2,s:a*a+b*b,l:2*a*b,h:Math.hypot(a,b),u:a+b});
+// 5 Termbaum: Zahl oder [op, links, rechts] mit op '+', '-', '*', '^' oder ['neg', Term] (Vorzeichen).
+// D = Map «Knoten → Wert» der schon gerechneten Knoten.
+const PRI={'+':1,'-':1,'*':2,neg:2.5,'^':3};
+const istZ=t=>typeof t==='number';
+const wB=(t,D)=>istZ(t)?t:D.has(t)?D.get(t):null;
+// Braucht der Knoten in dieser Rolle (Basis, linker oder rechter Operand, unter einem Vorzeichen) eine Klammer?
+function klammerB(t,rolle,eltern){const op=t[0];
+  if(rolle==='basis')return true;
+  if(rolle==='links')return PRI[op]<PRI[eltern];
+  if(rolle==='rechts')return PRI[op]<PRI[eltern]||(PRI[op]===PRI[eltern]&&eltern==='-')||op==='neg';
+  if(rolle==='neg')return PRI[op]<=2.5;
+  return false}
+// Term als TeX; gerechnete Knoten erscheinen als Zahl, der Knoten mark orange. Negative Zahlen stehen in Klammern,
+// ausser ganz am Anfang (erst) und im Exponenten.
+function texB(t,D=new Map(),mark=null,rolle='',eltern='',erst=true){const v=wB(t,D);
+  if(v!==null){const s=z(v,6);return v<0&&(rolle==='basis'||!erst)?`(${s})`:s}
+  const [op,l,r]=t,K=klammerB(t,rolle,eltern)||(op==='neg'&&!erst),e=erst||K;let s;   // ein Vorzeichen mitten im Term braucht eine Klammer
+  if(op==='neg')s='-'+texB(l,D,mark,'neg',op,false);
+  else if(op==='^')s=texB(l,D,mark,'basis',op,e)+'^{'+texB(r,D,mark,'exp',op,true)+'}';
+  else s=texB(l,D,mark,'links',op,e)+({'*':' \\cdot ','+':' + ','-':' - '})[op]+texB(r,D,mark,'rechts',op,false);
+  if(K)s=`(${s})`;
+  return t===mark?`\\cb{${s}}`:s}
+// Nächster Rechenschritt: unter den Knoten, deren Operanden feststehen, zuerst eine Klammer (4), dann Potenz (3),
+// Vorzeichen (2.5), Punkt (2), Strich (1); bei Gleichstand der am weitesten links
+function naechsterB(B,D){let best=null,bp=-1;
+  const geh=(t,rolle,eltern)=>{if(wB(t,D)!==null)return;const [op,l,r]=t;
+    if(t.slice(1).every(c=>wB(c,D)!==null)){const p=klammerB(t,rolle,eltern)?4:PRI[op];if(p>bp){bp=p;best=t}return}
+    if(op==='neg')geh(l,'neg',op);else if(op==='^'){geh(l,'basis',op);geh(r,'exp',op)}else{geh(l,'links',op);geh(r,'rechts',op)}};
+  geh(B,'','');return best?{k:best,p:bp}:null}
+function rechneB(t,D){const [op,l,r]=t,a=wB(l,D),b=op==='neg'?0:wB(r,D);
+  return op==='neg'?-a:op==='^'?a**b:op==='*'?a*b:op==='+'?a+b:a-b}
+// Alle Rechenschritte der Reihe nach: Knoten k, Rang p, Ergebnis v, Rechnung als TeX
+function schritteB(B){const D=new Map(),S=[];
+  for(;;){const n=naechsterB(B,D);if(!n)break;const v=rechneB(n.k,D),tex=(n.k[0]==='neg'?`-(${z(wB(n.k[1],D),6)})`:texB(n.k,D))+' = '+z(v,6);S.push({k:n.k,p:n.p,v,tex});D.set(n.k,v)}
+  return S}
+const fertigB=(S,j)=>new Map(S.slice(0,j).map(s=>[s.k,s.v]));
+const RANG={4:'Klammer zuerst',3:'Potenz',2.5:'Vorzeichen',2:'Punktrechnung',1:'Strichrechnung'};
+const BAEUME=[['+',4,['*',3,['^',2,3]]],                                        // 4 + 3·2³
+  ['-',['*',['^',['-',7,9],2],5],['*',2,['^',3,2]]],                             // (7 − 9)²·5 − 2·3²
+  ['+',['neg',['^',4,2]],['^',-4,2]],                                            // −4² + (−4)²
+  ['-',['^',2,['^',2,3]],['^',['^',2,2],3]]];                                    // 2^(2³) − (2²)³
+// 6 Zehnerpotenzen: Mantisse m = md/100 (md = 100 … 999). Die Zahl m·10^k ausgeschrieben, exakt aus den Ziffern;
+// tr = Trennzeichen der Dreiergruppen (ganzer Teil ab 10 000, Nachkommateil ab fünf Stellen)
+function ausgeschrieben(md,k,tr=' '){const d=String(md),e=k-2;
+  if(e>=0)return gross(d+'0'.repeat(e),tr);
+  const s=d.padStart(1-e,'0'),g=s.slice(0,s.length+e),n=s.slice(s.length+e).replace(/0+$/,'');
+  return gross(g,tr)+(n?'.'+(n.length>4?n.replace(/(\d{3})(?=\d)/g,'$1'+tr):n):'')}
+const ziffern=md=>String(md).replace(/0+$/,'').split('');                         // Ziffern der Mantisse ohne Endnullen
+const AS7=[4,8,9];                                                               // 7 Basen
+// ── KERN:ENDE
+
+// ── GRAPH-BAUKASTEN:ANFANG — Koordinatensystem und Funktionsgraphen als SVG. Braucht nur NS; für Folgepräsentationen
+// wörtlich übernehmbar (dazu die CSS-Klassen unter «Funktionsgraphen» im <style>).
+// Gebrauch je Zeichnung:   fig.clear(); fig.koord({x:[-4,4],y:[-6,6]}); fig.achsen(); fig.kurve(x=>x*x-2);
+// Punkte stehen immer in den Koordinaten des Achsenkreuzes ([x,y], y nach oben). Die Massstäbe ux und uy (px je Einheit)
+// sind getrennt: Die Achsen müssen nicht 1:1 sein. Kurven, Flächen und Bänder werden auf den Zeichenbereich geklippt.
+const gr=(x,a,b)=>Math.max(a,Math.min(b,x));                                       // x auf [a,b] begrenzen
+function sv(tag,at,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e}
+class Fig{
+  // Ohne koord(): Ursprung (ox|oy) in px und Massstab ux, uy (für freie Zeichnungen, z. B. ein Netz in cm)
+  constructor(svg,ox=0,oy=0,ux=1,uy=ux){this.svg=svg;this.ox=ox;this.oy=oy;this.ux=ux;this.uy=uy;
+    this.box=[0,0,860,640];this.x0=this.y0=-1e9;this.x1=this.y1=1e9;this.cid='clip-'+svg.id+'-'+(Fig.nr=(Fig.nr||0)+1)}
+  clear(){this.svg.replaceChildren()}
+  X(p){return [this.ox+p[0]*this.ux,this.oy-p[1]*this.uy]}                          // Koordinaten → px
+  inv(x,y){return [(x-this.ox)/this.ux,(this.oy-y)/this.uy]}                        // px → Koordinaten
+  // Zeichenbereich festlegen: sichtbare Intervalle x und y, Lage in px als box = [links, oben, rechts, unten].
+  // Je Zeichnung neu aufrufen (nach clear); so lässt sich der Ausschnitt animieren (Zoom).
+  koord({x,y,box=[56,16,836,580]}){const [l,t,r,b]=box;this.box=box;[this.x0,this.x1]=x;[this.y0,this.y1]=y;
+    this.ux=(r-l)/(x[1]-x[0]);this.uy=(b-t)/(y[1]-y[0]);this.ox=l-x[0]*this.ux;this.oy=b+y[0]*this.uy;
+    const alt=this.svg.querySelector('#'+this.cid);if(alt)alt.remove();
+    const cp=sv('clipPath',{id:this.cid});cp.append(sv('rect',{x:l,y:t,width:r-l,height:b-t}));this.svg.append(cp);return this}
+  // Schöne Schrittweite (1, 2 oder 5 mal Zehnerpotenz), so dass zwei Striche mindestens minPx auseinander liegen
+  static schritt(spanne,px,minPx=70){const roh=spanne*minPx/px,p=10**Math.floor(Math.log10(roh));
+    return [1,2,5,10].map(k=>k*p).find(s=>s>=roh*(1-1e-9))}
+  // Achsenzahl: Nachkommastellen nach der Schrittweite, Dezimalpunkt, Minuszeichen −, ab 10 000 mit Abstand zwischen den Dreiergruppen
+  static zahl(v,schritt){const n=Math.max(0,-Math.floor(Math.log10(schritt)+1e-9));let t=Math.abs(v).toFixed(n);
+    if(Math.abs(v)>=1e4)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,' ');return (v<0&&+t!==0?'−':'')+t}
+  // Achsen mit Pfeil, Strichen und Zahlen. dx, dy: Schrittweite (sonst automatisch); xl, yl: Achsenbeschriftung ('' = keine);
+  // zahlen:false lässt die Zahlen weg (qualitative Skizze). Liegt die 0 nicht im Bereich, steht die Achse am Rand.
+  achsen({xl='x',yl='y',dx,dy,zahlen=true}={}){const [l,t,r,b]=this.box,{x0,x1,y0,y1}=this;
+    const [px,py]=this.X([gr(0,x0,x1),gr(0,y0,y1)]),A=(d,c)=>this.svg.append(sv('path',{d,class:c}));
+    dx=dx||Fig.schritt(x1-x0,r-l,70);dy=dy||Fig.schritt(y1-y0,b-t,50);
+    A(`M${l} ${py.toFixed(1)} H${r}`,'achse');A(`M${r+8} ${py.toFixed(1)} l-14 -6 v12 Z`,'achse-p');
+    A(`M${px.toFixed(1)} ${b} V${t}`,'achse');A(`M${px.toFixed(1)} ${t-8} l-6 14 h12 Z`,'achse-p');
+    const kreuz=x0<=0&&x1>=0&&y0<=0&&y1>=0;                                         // Achsen schneiden sich im Ursprung: 0 nicht anschreiben
+    for(let k=Math.ceil(x0/dx-1e-9);k<=Math.floor(x1/dx+1e-9);k++){const X=this.ox+k*dx*this.ux;if(X>r-26||(kreuz&&k===0))continue;
+      A(`M${X.toFixed(1)} ${(py-6).toFixed(1)} v12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:X.toFixed(1),y:(py+22).toFixed(1),class:'az'},Fig.zahl(k*dx,dx)))}
+    for(let k=Math.ceil(y0/dy-1e-9);k<=Math.floor(y1/dy+1e-9);k++){const Y=this.oy-k*dy*this.uy;if(Y<t+26||(kreuz&&k===0))continue;
+      A(`M${(px-6).toFixed(1)} ${Y.toFixed(1)} h12`,'tick');
+      if(zahlen)this.svg.append(sv('text',{x:(px-12).toFixed(1),y:Y.toFixed(1),class:'az re'},Fig.zahl(k*dy,dy)))}
+    // kurze Beschriftung (x) unter dem Pfeil, lange (x in cm) über der Achse; y rechts neben dem Pfeil
+    if(xl)this.svg.append(sv('text',{x:r+4,y:(xl.length>2?py-18:py+22).toFixed(1),class:'az ach re'},xl));
+    if(yl)this.svg.append(sv('text',{x:(px+14).toFixed(1),y:t+2,class:'az ach li'},yl));return this}
+  // Graph von f über [x0,x1] als Linienzug mit n Teilstücken, auf den Zeichenbereich geklippt. Wo f keinen endlichen Wert hat
+  // oder zwischen zwei Stützstellen von weit oberhalb nach weit unterhalb springt (Polstelle), wird die Kurve unterbrochen.
+  kurve(f,x0=this.x0,x1=this.x1,cls='kv',n=300){const [,t,,b]=this.box,H=b-t;let d='',offen=false,vy=null;
+    for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);
+      if(!Number.isFinite(y)){offen=false;vy=null;continue}
+      const P=this.X([x,y]);
+      if(vy!==null&&((vy<t-H&&P[1]>b+H)||(vy>b+H&&P[1]<t-H)))offen=false;
+      vy=P[1];d+=(offen?'L':'M')+P[0].toFixed(1)+' '+gr(P[1],-1e5,1e5).toFixed(1);offen=true}
+    const e=sv('path',{d:d||'M0 0',class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Fläche zwischen dem Graphen von f und der x-Achse über [x0,x1]
+  flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
+    P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
+    this.svg.append(e);return e}
+  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
+    const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
+  // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
+  lot(p,{x=true,y=true,cls='ln d'}={}){if(x)this.line(p,[p[0],0],cls);if(y)this.line(p,[0,p[1]],cls)}
+  line(a,b,cls='ln'){const A=this.X(a),B=this.X(b);const e=sv('line',{x1:A[0].toFixed(1),y1:A[1].toFixed(1),x2:B[0].toFixed(1),y2:B[1].toFixed(1),class:cls});this.svg.append(e);return e}
+  dot(p,cls='pt',r=6){const P=this.X(p);const e=sv('circle',{cx:P[0].toFixed(1),cy:P[1].toFixed(1),r,class:cls});this.svg.append(e);return e}
+  // Beschriftung (Klartext) am Punkt p, um dx, dy px versetzt
+  text(p,s,cls='lb',dx=0,dy=0){const P=this.X(p);const e=sv('text',{x:(P[0]+dx).toFixed(1),y:(P[1]+dy).toFixed(1),class:cls},s);this.svg.append(e);return e}
+  poly(P,cls){const e=sv('polygon',{points:P.map(p=>this.X(p).map(v=>v.toFixed(1)).join(',')).join(' '),class:cls});this.svg.append(e);return e}
+  // Liegt der Punkt im Zeichenbereich? (Punkte und Beschriftungen ausserhalb weglassen)
+  drin(p){return p[0]>=this.x0&&p[0]<=this.x1&&p[1]>=this.y0&&p[1]<=this.y1}
+}
+// Punkte mit der Maus oder dem Finger ziehen: pts = [{get:()=>[x,y], set:P=>…}], gefasst wird der nächste innerhalb von 60 px
+function zieh(svg,fig,pts,draw){let akt=null;
+  const pos=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
+  svg.addEventListener('pointerdown',ev=>{const q=pos(ev);let best=null,bd=1e9;
+    pts.forEach(o=>{const P=fig.X(o.get()),d=Math.hypot(P[0]-q.x,P[1]-q.y);if(d<bd){bd=d;best=o}});
+    if(best&&bd<60){akt=best;try{svg.setPointerCapture(ev.pointerId)}catch(e){};akt.set(fig.inv(q.x,q.y));draw()}});
+  svg.addEventListener('pointermove',ev=>{if(akt){const q=pos(ev);akt.set(fig.inv(q.x,q.y));draw()}});
+  const aus=()=>akt=null;svg.addEventListener('pointerup',aus);svg.addEventListener('pointercancel',aus)}
+// Textzeilen in der Figur (Messwerte), linksbündig ab (x|y) in px: zeilen = [[text, klasse], …]
+function info(fig,zeilen,x=600,y=44){zeilen.filter(Boolean).forEach((q,i)=>fig.svg.append(sv('text',{x,y:y+i*36,class:'lb li '+(q[1]||'')},q[0])))}
+// ── GRAPH-BAUKASTEN:ENDE
+
+/* Formelsatz: \(…\) in Texten, die das Skript erst setzt (Live-Anzeigen, Wahltexte, Aufträge).
+   Vor dem Start von MathJax steht der Text roh da; beim Start wird alles nachgesetzt. */
+let MJ=false;const MJ_EL=new Set();
+function mjHTML(el,html){if(el._mj===html&&el._mjFertig===MJ)return;el._mj=html;el._mjFertig=MJ;MJ_EL.add(el);
+  if(!MJ){el.innerHTML=html;return}
+  el.innerHTML=html.replace(/\\\(([\s\S]+?)\\\)/g,(m,tex)=>{try{return MathJax.tex2svg(tex,{display:false}).outerHTML}catch(e){return tex}})}
+
+/* ---------- Folien ---------- */
+const SL=[];
+const folie=(sec,title,html,n,init)=>SL.push({sec,title,html,n,init});
+const figtxt=(id,txt,ctl='')=>`<div class="cols"><div class="fig"><svg id="${id}" viewBox="0 0 860 640" role="img" aria-label="Figur"></svg></div><div class="txt">${txt}${ctl}</div></div>`;
+const st=(k,html,nr=true)=>`<p class="st" data-step="${k}">${nr?`<span class="num">${k}</span>`:''}${html}</p>`;
+const formel=(k,html,kl='')=>`<div class="formel st ${kl}" data-step="${k}">${html}</div>`;
+// Regler; far = 'a', 'b', 'h' oder 'c' färbt Beschriftung und Regler wie das Farbmakro \ca, \cb, \ch, \cc in der Formel
+const regler=(id,lab,min,max,val,step=.01,far='')=>`<span class="rg"><label for="${id}"${far?` class="c${far}"`:''}>${lab}</label><input type="range" id="${id}"${far?` class="s${far}"`:''} min="${min}" max="${max}" step="${step}" value="${val}"></span>`;
+function tween(o,key,to,ms,draw){
+  o._r=o._r||{}; cancelAnimationFrame(o._r[key]);
+  const from=o[key]; if(RM||ms<=0||from===to){o[key]=to;draw();return}
+  const t0=performance.now();
+  const fn=now=>{const u=Math.max(0,Math.min(1,(now-t0)/ms));o[key]=u<1?from+(to-from)*ease(u):to;
+    try{draw()}finally{if(u<1)o._r[key]=requestAnimationFrame(fn)}};
+  o._r[key]=requestAnimationFrame(fn);
+}
+const halt=(o,...keys)=>keys.forEach(k=>cancelAnimationFrame((o._r||{})[k]));       // laufenden Übergang abbrechen (Regler von Hand)
+const eng=h=>h.replace('class="txt"','class="txt eng"');
+const wahl=(id,opts,kl='')=>`<div class="wahl ${kl}" id="${id}">${opts.map((o,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===0}">${o}</button>`).join('')}</div>`;
+const setWahl=(r,id,v)=>r.querySelectorAll('#'+id+' button').forEach((x,i)=>x.setAttribute('aria-pressed',i===v));
+function wahlAn(r,id,fn){r.querySelector('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.blur();
+  setWahl(r,id,+b.dataset.v);fn(+b.dataset.v)})}
+const ctl=(inh)=>`<div class="ctl">${inh}</div>`;
+const sl=(r,id,fn)=>{const e=r.querySelector('#'+id);e.addEventListener('input',()=>fn(+e.value));return e};
+const live=id=>`<div class="live" id="${id}"></div>`;
+const klam=s=>s[0]==='-'?`(${s})`:s;                                                 // negative Zahl in Klammern
+// Rechneranzeige als Kasten in der Figur (px): zeilen = Texte in Festbreite, mark = Index der hervorgehobenen Zeile,
+// grau = Indizes der Kopfzeilen, far = 'b' für Orange (sonst Blau). Gibt die Höhe zurück.
+function anzeige(svg,x,y,zeilen,{mark=-1,grau=[],far='',zh=36,breite=262}={}){const h=zeilen.length*zh+20;
+  svg.append(sv('rect',{x,y,width:breite,height:h,rx:8,class:'anz'}));
+  zeilen.forEach((t,i)=>{if(i===mark)svg.append(sv('rect',{x:x+6,y:y+10+i*zh,width:breite-12,height:zh,rx:4,class:'anz-m '+far}));
+    svg.append(sv('text',{x:x+16,y:y+10+i*zh+zh/2,class:'anz-t'+(i===mark?' m':'')+(grau.includes(i)?' k':'')},t))});
+  return h}
+// ── Zusätze für Potenzen, im Stil des Baukastens (Angaben in px der Figur 860 × 640)
+const rechteck=(svg,x,y,w,h,cls,rx=0)=>{const e=sv('rect',{x:x.toFixed(1),y:y.toFixed(1),width:Math.max(0,w).toFixed(1),height:Math.max(0,h).toFixed(1),rx,class:cls});svg.append(e);return e};
+const strich=(svg,x1,y1,x2,y2,cls='ln')=>{const e=sv('line',{x1:x1.toFixed(1),y1:y1.toFixed(1),x2:x2.toFixed(1),y2:y2.toFixed(1),class:cls});svg.append(e);return e};
+const schrift=(svg,x,y,t,cls='lb')=>{const e=sv('text',{x:x.toFixed(1),y:y.toFixed(1),class:cls},t);svg.append(e);return e};
+const punkt=(svg,x,y,r,cls='pt')=>{const e=sv('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),class:cls});svg.append(e);return e};
+// Faktor-Plättchen: Kreis mit Buchstabe; far = 'a' (blau), 'b' (orange), 'h' (grün), 'c' (weiss); op = Deckkraft
+function plaettchen(svg,x,y,t,far,r=24,op=1){const g=sv('g',{opacity:op.toFixed(2)});
+  g.append(sv('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r,class:'sq-'+far}),sv('text',{x:x.toFixed(1),y:y.toFixed(1),class:'lb'+(r<22?' kl':'')},t));svg.append(g);return g}
+// Pfeil von (x1|y1) nach (x2|y2)
+function pfeil(svg,x1,y1,x2,y2,cls='ln'){const w=Math.atan2(y2-y1,x2-x1),ax=x2-14*Math.cos(w),ay=y2-14*Math.sin(w);
+  strich(svg,x1,y1,ax,ay,cls);
+  const P=[[x2,y2],[ax-7*Math.sin(w),ay+7*Math.cos(w)],[ax+7*Math.sin(w),ay-7*Math.cos(w)]];
+  svg.append(sv('polygon',{points:P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' '),class:'achse-p'}))}
+const TH='Potenzen';
+
+/* 1 Die Potenz */
+folie(TH,'Die Potenz: derselbe Faktor, immer wieder',eng(figtxt('p1',
+ live('l1')+
+ st(1,'Drei Punkte in einer Reihe, drei Reihen untereinander: \\(3 \\cdot 3 = 3^2\\) Punkte. Das ganze Muster nochmals dreifach: \\(3 \\cdot 3 \\cdot 3 = 3^3\\).')+
+ st(2,'Jede Stufe <b>vervielfacht</b> das ganze Muster davor. Die <b>Potenz</b> zählt, wie oft derselbe Faktor steht.')+
+ formel(2,'\\(\\ca{a}^{\\cb{n}} = \\underbrace{a \\cdot a \\cdots a}_{\\cb{n}\\text{ Faktoren}}\\)','k2')+
+ st(3,'\\(\\ca{a}\\) heisst <b>Basis</b>, \\(\\cb{n}\\) <b>Exponent</b>. Der Exponent wirkt gewaltig: Stelle \\(n = 5\\) ein.')+
+ st(4,'<b class="cr">Achtung:</b> \\(a^n\\) ist nicht \\(a \\cdot n\\). Rot markiert: So wenige Punkte wären \\(a \\cdot n\\).'),
+ ctl(regler('r1a','Basis \\(a\\)',2,4,3,1,'a')+regler('r1n','Exponent \\(n\\)',1,5,2,1,'b')))),4,r=>{
+  const svg=r.querySelector('#p1'),S={a:3,n:2,k:0},ea=r.querySelector('#r1a'),en=r.querySelector('#r1n');
+  const draw=()=>{const a=S.a,n=Math.round(S.n),k=S.k,M=muster(a,n),u=Math.min(780/M.w,400/M.h,56),x0=430-M.w*u/2,y0=310-M.h*u/2,rot=k>=4?a*n:0;
+    svg.replaceChildren();
+    M.P.forEach((p,i)=>punkt(svg,x0+(p[0]+.5)*u,y0+(p[1]+.5)*u,Math.max(1.6,.36*u),i<rot?'pt pr':'pt pa'));
+    schrift(svg,430,44,`${a}${hochTxt(n)} = ${gross(a**n)} Punkte`,'lb gr');
+    mjHTML(r.querySelector('#l1'),`\\(\\ca{${a}}^{\\cb{${n}}} = ${Array(n).fill(a).join(' \\cdot ')} = ${grossT(a**n)}\\)`+
+      (k>=4?`<br>zum Vergleich: \\(${a} \\cdot ${n} = ${a*n}\\)`+(a*n===a**n?' (hier zufällig gleich)':''):''));
+    ea.value=a;en.value=n};
+  sl(r,'r1a',v=>{S.a=kl(Math.round(v),2,4);draw()});sl(r,'r1n',v=>{halt(S,'n');S.n=kl(Math.round(v),1,5);draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1)tween(S,'n',3,1400,draw);else if(k===2&&p<2){S.n=1;tween(S,'n',4,3000,draw)}else draw()}}});
+
+/* 2 Gleiche Basis */
+folie(TH,'Gleiche Basis: Faktoren zählen',eng(figtxt('p2',
+ wahl('w2',['multiplizieren','dividieren'])+
+ live('l2')+
+ st(1,'Schreibe die Potenzen aus und <b>zähle die Faktoren</b>: Beim Multiplizieren kommen sie in eine Reihe. Die Exponenten werden <b>addiert</b>.')+
+ st(2,'Beim <b>Dividieren</b> kürzt sich je ein Faktor oben gegen einen unten weg. Die Exponenten werden <b>subtrahiert</b>.')+
+ formel(2,'<span>\\(a^m \\cdot a^n = a^{m+n}\\)&emsp;&emsp;\\(\\dfrac{a^m}{a^n} = a^{m-n}\\)</span>','k2 k3')+
+ st(3,'Stehen unten mehr Faktoren, bleibt der Rest im <b>Nenner</b>. Die Regel liefert dann einen negativen Exponenten: Was er bedeutet, zeigt das nächste Thema.')+
+ st(4,'<b class="cr">Achtung:</b> Das gilt nur bei <b>gleicher Basis</b> und nur für Produkte. Für Summen gibt es kein Gesetz: \\(2^3 + 2^4 = 24\\), aber \\(2^7 = 128\\).'),
+ ctl(regler('r2m','\\(m\\)',1,6,3,1,'a')+regler('r2n','\\(n\\)',1,6,4,1,'b')))),4,r=>{
+  const svg=r.querySelector('#p2'),S={v:0,m:3,n:4,t:0,k:0},em=r.querySelector('#r2m'),en=r.querySelector('#r2n'),s=58;
+  const draw=()=>{const {v,m,n,t}=S,e=v?m-n:m+n;svg.replaceChildren();
+    if(v===0){const N=m+n,G=(1-t)*70,x0=430-((N-1)*s+G)/2,y=250;
+      for(let i=0;i<N;i++)plaettchen(svg,x0+i*s+(i>=m?G:0),y,'a',i<m?'a':'b');
+      if(t<.5)schrift(svg,x0+(m-1)*s+(s+G)/2,y,'·','lb gr');
+      schrift(svg,x0+(m-1)*s/2,y-62,'a'+hochTxt(m),'lb gr fa');schrift(svg,x0+m*s+G+(n-1)*s/2,y-62,'a'+hochTxt(n),'lb gr fb');
+      if(t>=1){strich(svg,x0-24,y+48,x0+(N-1)*s+24,y+48,'ln');schrift(svg,430,y+86,`${m} + ${n} = ${N} Faktoren: a${hochTxt(N)}`,'lb')}}
+    else{const mx=Math.max(m,n),p=Math.min(m,n),x0=390-(mx-1)*s/2,xe=x0+(mx-1)*s;
+      [[m,200,'a'],[n,320,'b']].forEach(([anz,y,far])=>{
+        for(let i=0;i<anz;i++){const x=x0+i*s;plaettchen(svg,x,y,'a',far,24,i<p?1-.8*t:1);
+          if(i<p&&t>0)strich(svg,x-20,y+20,x-20+40*t,y+20-40*t,'ra')}
+        schrift(svg,x0-78,y,'a'+hochTxt(anz),'lb gr f'+far)});
+      strich(svg,x0-34,260,xe+34,260,'ln');
+      if(t>=1){schrift(svg,xe+84,260,'=','lb gr');schrift(svg,xe+160,260,e>0?'a'+hochTxt(e):e===0?'1':'1/a'+hochTxt(-e),'lb gr fh');
+        schrift(svg,430,410,`${p} ${p===1?'Paar':'Paare'} gekürzt, `+(e===0?'nichts bleibt übrig: Der Wert ist 1':`es ${Math.abs(e)===1?'bleibt':'bleiben'} ${Math.abs(e)} ${e>0?'oben':'unten'}`),'lb')}}
+    const z2=bruchT(kuerz(2**m,2**n));
+    mjHTML(r.querySelector('#l2'),v===0?`\\(a^{\\ca{${m}}} \\cdot a^{\\cb{${n}}} = a^{\\ca{${m}} + \\cb{${n}}} = a^{${e}}\\)<br>mit \\(a = 2\\): \\(${2**m} \\cdot ${2**n} = ${2**e} = 2^{${e}}\\)`:
+      `\\(\\dfrac{a^{\\ca{${m}}}}{a^{\\cb{${n}}}} = a^{\\ca{${m}} - \\cb{${n}}} = a^{${e}}${e<0?` = \\dfrac{1}{a^{${-e}}}`:e===0?' = 1':''}\\) &nbsp; mit \\(a = 2\\): \\(\\dfrac{${2**m}}{${2**n}} = ${z2}\\)`);
+    em.value=m;en.value=n};
+  const lauf=()=>{halt(S,'t');S.t=0;tween(S,'t',1,1700,draw)};
+  sl(r,'r2m',v=>{halt(S,'t');S.m=kl(Math.round(v),1,6);S.t=1;draw()});sl(r,'r2n',v=>{halt(S,'t');S.n=kl(Math.round(v),1,6);S.t=1;draw()});
+  wahlAn(r,'w2',v=>{S.v=v;lauf()});draw();
+  const zu=v=>{S.v=v;setWahl(r,'w2',v)};
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){zu(0);lauf()}else if(k===2&&p<2){zu(1);S.m=5;S.n=2;lauf()}else if(k===3&&p<3){zu(1);S.m=2;S.n=5;lauf()}else draw()}}});
+
+/* 3 Exponent null und negative Exponenten */
+folie(TH,'Exponent null und negative Exponenten',eng(figtxt('p3',
+ wahl('w3',['Basis 2','Basis 3'],'kl')+
+ live('l3')+
+ st(1,'Von \\(2^3\\) zu \\(2^2\\) zu \\(2^1\\): Jede Stufe nach unten <b>teilt durch die Basis</b>. Die Fläche halbiert sich.')+
+ st(2,'Das Muster geht weiter: \\(2^1 : 2 = 1\\). Also muss \\(2^0 = 1\\) sein. Das gilt für jede Basis \\(a \\neq 0\\).')+
+ st(3,'Und weiter: \\(1 : 2 = \\dfrac12\\), dann \\(\\dfrac14\\), \\(\\dfrac18\\). Ein negativer Exponent bedeutet den <b>Kehrwert</b>.')+
+ formel(3,'<span>\\(a^0 = 1\\)&emsp;&emsp;\\(a^{-n} = \\dfrac{1}{a^n}\\)</span>','k2 k3')+
+ st(4,'<b class="cr">Achtung:</b> \\(2^{-3}\\) ist <b>nicht negativ</b> und nicht \\(-8\\). Es ist die kleine positive Zahl \\(\\dfrac18\\). Das Minus im Exponenten kehrt um, es macht nicht negativ.'),
+ ctl(regler('r3','Exponent',-3,3,3,1,'b')))),4,r=>{
+  const svg=r.querySelector('#p3'),S={v:0,e:3,k:0},el=r.querySelector('#r3');
+  const draw=()=>{const a=S.v?3:2,e=S.e,er=Math.round(e),k=S.k,min=Math.min(k>=3?-3:k>=2?0:1,er),u=a===2?170:80,[w,h]=flaeche3(a,e),yb=530,x0=60;
+    svg.replaceChildren();
+    for(let i=0;i<7;i++){const ex=3-i,x=44+i*112,da=ex>=min;
+      rechteck(svg,x,16,100,84,ex===er?'sq-a':'sq-c',6);
+      schrift(svg,x+50,42,a+hochTxt(ex),'lb');schrift(svg,x+50,78,da?bruchK(potWert(a,ex)):'?','lb '+(da?'fh':'g0'));
+      if(i<6)schrift(svg,x+106,122,': '+a+' →','lb kl g0')}
+    rechteck(svg,x0,yb-h*u,w*u,h*u,'sq-a');
+    for(let i=1;i<w-1e-9;i++)strich(svg,x0+i*u,yb,x0+i*u,yb-h*u,'ln kons');
+    for(let i=1;i<h-1e-9;i++)strich(svg,x0,yb-i*u,x0+w*u,yb-i*u,'ln kons');
+    rechteck(svg,x0,yb-u,u,u,'ghost');schrift(svg,x0-22,yb-u/2,'1','lb kl g0');schrift(svg,x0+u/2,yb+18,'1','lb kl g0');
+    schrift(svg,580,162,`Fläche ${a}${hochTxt(er)} = ${bruchK(potWert(a,er))}`,'lb fa');
+    const W=potWert(a,er),d=W[0]/W[1];
+    mjHTML(r.querySelector('#l3'),`\\(\\ca{${a}}^{\\cb{${er}}} = `+(er<0?`\\dfrac{1}{${a}^{${-er}}} = ${bruchT(W)} ${a===2?'=':'\\approx'} ${z(d,3)}`:String(W[0]))+'\\)'+
+      (er<0?' &nbsp; positiv, aber kleiner als 1':er===0?' &nbsp; das Einheitsquadrat':''));
+    el.value=er};
+  sl(r,'r3',v=>{halt(S,'e');S.e=kl(Math.round(v),-3,3);draw()});wahlAn(r,'w3',v=>{halt(S,'e');S.v=v;S.e=Math.round(S.e);draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){S.e=3;tween(S,'e',1,2600,draw)}else if(k===2&&p<2)tween(S,'e',0,1600,draw)
+    else if(k===3&&p<3)tween(S,'e',-3,3600,draw);else if(k===0){halt(S,'e');S.e=3;draw()}else draw()}}});
+
+/* 4 Potenz einer Potenz, gleicher Exponent */
+folie(TH,'Potenz einer Potenz, gleicher Exponent',eng(figtxt('p4',
+ wahl('w4',['Potenz einer Potenz','gleicher Exponent'])+
+ live('l4')+
+ st(1,'\\((a^3)^2\\) heisst: \\(a^3\\) zweimal als Faktor. Das sind \\(2\\) Reihen mit je \\(3\\) Faktoren, also \\(3 \\cdot 2 = 6\\) Faktoren.')+
+ st(2,'<b class="cr">Nicht verwechseln:</b> \\(a^3 \\cdot a^2 = a^5\\) (aneinanderreihen, Exponenten addieren), aber \\((a^3)^2 = a^6\\) (Reihen stapeln, Exponenten multiplizieren).')+
+ formel(2,'<span>\\((a^m)^n = a^{m \\cdot n}\\)&emsp;&emsp;\\(a^n \\cdot b^n = (ab)^n\\)</span>','k2 k3')+
+ st(3,'<b>Gleicher Exponent:</b> In \\(a^3 \\cdot b^3\\) stehen gleich viele \\(a\\) und \\(b\\). Umordnen zu Paaren gibt \\((ab)^3\\).')+
+ st(4,'Dasselbe gilt für Quotienten: \\(\\dfrac{a^n}{b^n} = \\left(\\dfrac{a}{b}\\right)^n\\). Geschickt genutzt: \\(\\dfrac{18^3}{6^3} = 3^3 = 27\\).'),
+ ctl(regler('r4m','\\(m\\)',1,5,3,1,'a')+regler('r4n','\\(n\\)',1,4,2,1,'b')))),4,r=>{
+  const svg=r.querySelector('#p4'),S={v:0,m:3,n:2,t:1,k:0},em=r.querySelector('#r4m'),en=r.querySelector('#r4n');
+  const draw=()=>{const {v,m,n,t,k}=S;svg.replaceChildren();
+    if(v===0){const s=64,dy=78,x0=430-(m-1)*s/2,y0=270-(n-1)*dy/2;
+      for(let j=0;j<n;j++){const y=y0+j*dy;rechteck(svg,x0-34,y-32,(m-1)*s+68,64,'ghost',10);
+        for(let i=0;i<m;i++)plaettchen(svg,x0+i*s,y,'a','a');
+        schrift(svg,x0-74,y,'a'+hochTxt(m),'lb fa')}
+      schrift(svg,430,y0+(n-1)*dy+70,`${n} ${n===1?'Reihe':'Reihen'} mit je ${m} ${m===1?'Faktor':'Faktoren'}: ${m} · ${n} = ${m*n} ${m*n===1?'Faktor':'Faktoren'}`,'lb');
+      if(k>=2)schrift(svg,430,y0+(n-1)*dy+112,`zum Vergleich: a${hochTxt(m)} · a${hochTxt(n)} hat ${m} + ${n} = ${m+n} Faktoren`,'lb kl fr')}
+    else{const s=58,y=250,x0=430-((2*n-1)*s+30)/2;
+      for(let i=0;i<n;i++){const px=430+(i-(n-1)/2)*150;
+        if(t>=1)rechteck(svg,px-62,y-34,124,68,'ghost',10);
+        plaettchen(svg,(x0+i*s)*(1-t)+(px-30)*t,y,'a','a');plaettchen(svg,(x0+(n+i)*s+30)*(1-t)+(px+30)*t,y,'b','b')}
+      if(t<.15){schrift(svg,x0+(n-1)*s/2,y-62,'a'+hochTxt(n),'lb gr fa');schrift(svg,x0+n*s+30+(n-1)*s/2,y-62,'b'+hochTxt(n),'lb gr fb')}
+      if(t>=1)schrift(svg,430,y+84,`${n} ${n===1?'Paar':'Paare'} a · b: (ab)${hochTxt(n)}`,'lb')}
+    mjHTML(r.querySelector('#l4'),v===0?`\\((a^{\\ca{${m}}})^{\\cb{${n}}} = a^{\\ca{${m}} \\cdot \\cb{${n}}} = a^{${m*n}}\\)<br>mit \\(a = 2\\): \\(${2**m}^{${n}} = ${grossT(2**(m*n))} = 2^{${m*n}}\\)`:
+      `\\(a^{\\cb{${n}}} \\cdot b^{\\cb{${n}}} = (ab)^{\\cb{${n}}}\\)<br>mit \\(a = 2\\), \\(b = 5\\): \\(${2**n} \\cdot ${5**n} = ${grossT(10**n)} = 10^{${n}}\\)`);
+    em.value=m;en.value=n;em.disabled=v===1};
+  const lauf=()=>{halt(S,'t');S.t=0;tween(S,'t',1,1900,draw)};
+  sl(r,'r4m',v=>{S.m=kl(Math.round(v),1,5);draw()});sl(r,'r4n',v=>{halt(S,'t');S.t=1;S.n=kl(Math.round(v),1,4);draw()});
+  const zu=v=>{S.v=v;setWahl(r,'w4',v)};
+  wahlAn(r,'w4',v=>{S.v=v;if(v)lauf();else draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){zu(0);S.m=3;S.n=2;draw()}else if(k===3&&p<3){zu(1);S.n=3;lauf()}else if(k<3&&p>=3){zu(0);draw()}else draw()}}});
+
+/* 5 Hierarchie der Operationen */
+folie(TH,'Hierarchie: Klammer, Potenz, Punkt, Strich',eng(figtxt('p5',
+ wahl('w5',['Potenz, Punkt, Strich','mit Klammer','Vorzeichen','Potenzturm'],'kl w4')+
+ live('l5')+
+ st(1,'Ein Term ist ein <b>Baum</b>: Unten stehen die Zahlen, zuoberst die Operation, die zuletzt gerechnet wird.')+
+ st(2,'Gerechnet wird von unten nach oben: zuerst <b>Klammern</b>, dann <b>Potenzen</b>, dann <b>Punkt</b>, dann <b>Strich</b>.')+
+ formel(2,'Klammer → Potenz → Punkt → Strich','k2 k3')+
+ st(3,'<b class="cr">Achtung Vorzeichen:</b> \\(-4^2 = -16\\), aber \\((-4)^2 = 16\\). Ohne Klammer gehört das Minus nicht zur Basis.')+
+ st(4,'<b>Potenzturm:</b> \\(2^{2^3}\\) wird von oben gerechnet, also \\(2^8\\). Erst die Klammer in \\((2^2)^3\\) macht daraus \\(2^6\\).'),
+ ctl(regler('r5','Rechenschritt',0,3,0,1)))),4,r=>{
+  const svg=r.querySelector('#p5'),S={v:0,j:0,k:0},el=r.querySelector('#r5'),SYM={'+':'+','-':'−','*':'·','^':'xʸ',neg:'(−)'};
+  // Baum auslegen: Blätter der Reihe nach, innere Knoten über der Mitte ihrer Kinder
+  const bau=B=>{let n=0;const N=[];const geh=(t,d,el_)=>{const o={t,d,el:el_,ki:[]};N.push(o);
+      if(istZ(t))o.x=n++;else{o.ki=t.slice(1).map(c=>geh(c,d+1,o));o.x=o.ki.reduce((q,c)=>q+c.x,0)/o.ki.length}return o};geh(B,0,null);return {N,breite:n}};
+  const BB=BAEUME.map(B=>({B,S:schritteB(B),L:bau(B)}));
+  const draw=()=>{const {B,S:SS,L}=BB[S.v],j=kl(Math.round(S.j),0,SS.length),D=fertigB(SS,j),nx=SS[j],dx=Math.min(110,700/Math.max(1,L.breite-1)),x0=430-(L.breite-1)*dx/2;
+    const X=o=>x0+o.x*dx,Y=o=>70+o.d*92,zu=o=>{for(let q=o.el;q;q=q.el)if(D.has(q.t))return true;return false};
+    svg.replaceChildren();
+    L.N.forEach(o=>o.ki.forEach(c=>strich(svg,X(o),Y(o),X(c),Y(c),'ln kons').setAttribute('opacity',D.has(o.t)||zu(o)?.25:1)));
+    L.N.forEach(o=>{const weg=zu(o),g=sv('g',{opacity:weg?.25:1});svg.append(g);
+      if(istZ(o.t)){g.append(sv('rect',{x:X(o)-30,y:Y(o)-24,width:60,height:48,rx:8,class:'sq-c'}),sv('text',{x:X(o),y:Y(o),class:'lb'},zk(o.t)))}
+      else{const f=D.has(o.t);g.append(sv('circle',{cx:X(o),cy:Y(o),r:28,class:f?'sq-h':nx&&nx.k===o.t?'sq-b':'sq-c'}),sv('text',{x:X(o),y:Y(o),class:'lb'+(f?'':o.t[0]==='^'||o.t[0]==='neg'?' kl':' gr')},f?zk(D.get(o.t)):SYM[o.t[0]]))}});
+    mjHTML(r.querySelector('#l5'),`\\(${j>0?texB(B):texB(B,D,nx&&nx.k)}\\)`+(j>0?`<br>\\(= ${texB(B,D,nx&&nx.k)}\\)`:'')+(nx?`<br>${RANG[nx.p]}: \\(${nx.tex}\\)`:''));
+    el.max=SS.length;el.value=j};
+  sl(r,'r5',v=>{halt(S,'j');S.j=Math.round(v);draw()});
+  const zu=(v,lauf)=>{halt(S,'j');S.v=v;setWahl(r,'w5',v);S.j=0;if(lauf)tween(S,'j',BB[v].S.length,900*BB[v].S.length,draw);else draw()};
+  wahlAn(r,'w5',v=>zu(v,false));draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2)zu(S.v,true);else if(k===3&&p<3)zu(2,true);else if(k===4&&p<4)zu(3,true);else if(k<2&&p>=2)zu(0,false);else draw()}}});
+
+/* 6 Zehnerpotenzen */
+folie(TH,'Zehnerpotenzen: Die Ziffern wandern',eng(figtxt('p6',
+ live('l6')+
+ st(1,'In der Stellenwerttafel ist jede Spalte eine <b>Zehnerpotenz</b>. Rechts vom Punkt gehen die Exponenten ins Negative: \\(10^{-1} = 0.1\\), \\(10^{-2} = 0.01\\).')+
+ st(2,'Mal \\(10\\) schiebt jede Ziffer eine Spalte nach links, durch \\(10\\) eine nach rechts. Der Exponent \\(\\cb{k}\\) nennt die Spalte der <b>ersten Ziffer</b>.')+
+ st(3,'<b>Wissenschaftliche Schreibweise:</b> genau eine Ziffer (nicht null) vor dem Punkt, der Rest steckt im Exponenten. Kleine Zahlen haben negative Exponenten.')+
+ formel(3,'<span>\\(\\ca{m} \\cdot 10^{\\cb{k}}\\) mit \\(1 \\le m \\lt 10\\)</span>','k2 k3')+
+ st(4,'Beim Rechnen bleiben Mantissen und Zehnerpotenzen getrennt: \\((2 \\cdot 10^5) \\cdot (4 \\cdot 10^{-2}) = 8 \\cdot 10^3\\). <b class="cr">Achtung:</b> \\(30 \\cdot 10^4\\) ist nicht normiert, richtig ist \\(3 \\cdot 10^5\\).'),
+ ctl(regler('r6m','Mantisse \\(m\\)',1,9.99,5.42,.01,'a')+regler('r6k','Exponent \\(k\\)',-6,8,0,1,'b')))),4,r=>{
+  const svg=r.querySelector('#p6'),S={md:542,kx:0,k:0},em=r.querySelector('#r6m'),ek=r.querySelector('#r6k'),cw=46,X=e=>430-e*cw;
+  const NAME={6:'Million',3:'Tausend',0:'Einer','-3':'Tausendstel','-6':'Millionstel'};
+  const draw=()=>{const md=S.md,kr=Math.round(S.kx),Z=ziffern(md),letzte=kr-Z.length+1;svg.replaceChildren();
+    schrift(svg,430,70,`${z(md/100)} · 10${hochTxt(kr)}`,'lb gr');
+    schrift(svg,430,122,kr>0?`Die Ziffern rücken ${kr} ${kr===1?'Spalte':'Spalten'} nach links`:kr<0?`Die Ziffern rücken ${-kr} ${kr===-1?'Spalte':'Spalten'} nach rechts`:'Die Ziffern stehen an ihrem Platz','lb kl');
+    rechteck(svg,X(8)-cw/2,186,17*cw,112,'sq-c');rechteck(svg,X(0)-cw/2,186,cw,112,'qa');
+    for(let e=8;e>=-8;e--){if(e<8)strich(svg,X(e)+cw/2,186,X(e)+cw/2,298,'ln kons');
+      schrift(svg,X(e),208,'10'+hochTxt(e),'az');if(NAME[e])schrift(svg,X(e),322,NAME[e],'az')}
+    strich(svg,X(8)-cw/2,228,X(-8)+cw/2,228,'ln kons');
+    schrift(svg,X(kr),166,'▼','lb kl fb');
+    for(let e=letzte-1;e>=0;e--)schrift(svg,X(e),264,'0','lb gr g0');
+    for(let e=0;e>kr;e--)schrift(svg,X(e),264,'0','lb gr g0');
+    Z.forEach((c,i)=>schrift(svg,X(S.kx-i),264,c,'lb gr fa'));
+    punkt(svg,X(0)+cw/2,284,5.5,'pt');
+    schrift(svg,430,400,'= '+ausgeschrieben(md,kr),'lb gr');
+    mjHTML(r.querySelector('#l6'),`\\(\\ca{${z(md/100)}} \\cdot 10^{\\cb{${kr}}} = ${ausgeschrieben(md,kr,'\\,')}\\)`);
+    em.value=md/100;ek.value=kr};
+  sl(r,'r6m',v=>{S.md=kl(Math.round(v*100),100,999);draw()});sl(r,'r6k',v=>{halt(S,'kx');S.kx=kl(Math.round(v),-6,8);draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===2&&p<2){S.kx=0;tween(S,'kx',6,3600,draw)}else if(k===3&&p<3)tween(S,'kx',-4,4200,draw);else if(k===0){halt(S,'kx');S.kx=0;draw()}else draw()}}});
+
+/* 7 Rationale Exponenten */
+folie(TH,'Rationale Exponenten: Wurzeln als Potenzen',eng(figtxt('p7',
+ wahl('w7',['Basis 4','Basis 8','Basis 9'],'kl')+
+ live('l7')+
+ st(1,'Für ganze Exponenten kennen wir die Punkte: \\(4^{-1} = \\dfrac14\\), \\(4^0 = 1\\), \\(4^1 = 4\\). Was soll \\(4^{\\frac12}\\) sein?')+
+ st(2,'Das Potenzgesetz soll weiter gelten: \\(4^{\\frac12} \\cdot 4^{\\frac12} = 4^{\\frac12 + \\frac12} = 4^1\\). Die positive Zahl, die mit sich selbst multipliziert \\(4\\) ergibt, ist \\(\\sqrt4 = 2\\).')+
+ st(3,'Ebenso gibt \\(a^{\\frac13}\\) dreimal als Faktor \\(a\\): Es ist die <b>dritte Wurzel</b>. Die Wurzeln füllen die Lücken zwischen den ganzen Exponenten.')+
+ formel(3,'\\(a^{\\frac{1}{n}} = \\sqrt[n]{a}\\)','k2')+
+ st(4,'<b class="cr">Achtung:</b> \\(a^{\\frac12}\\) ist nicht \\(\\dfrac{a}{2}\\). Der Bruch steht im Exponenten: Er halbiert nicht die Zahl, er zieht die Wurzel.'),
+ ctl(regler('r7','Exponent \\(x\\)',-12,18,0,1,'b')+'<span>in Zwölfteln</span>'))),4,r=>{
+  const svg=r.querySelector('#p7'),fig=new Fig(svg),S={v:0,j:0,k:0},el=r.querySelector('#r7');
+  const draw=()=>{const a=AS7[S.v],j=kl(Math.round(S.j),-12,18),x=j/12,R=ratPot(a,j),k=S.k,top=a**1.5*1.08,zeigt=k>=2||R.n===1;
+    fig.clear();fig.koord({x:[-1.25,1.75],y:[0,top],box:[56,16,836,505]}).achsen({dx:.5});
+    if(k>=2)fig.kurve(t=>a**t,-1.25,1.75,'kv a');
+    if(zeigt)fig.lot([x,R.wert]);else{fig.line([x,0],[x,top*.92],'rail');fig.text([x,top*.5],'?','lb gr fr',22,0)}
+    [-1,0,1].forEach(i=>fig.dot([i,a**i],'pt',7));
+    if(zeigt){fig.dot([x,R.wert],'pt drag',10);fig.text([-.62,top*.8],`Punkt (${bruchK([R.m,R.n]).replace('-','−')} | ${zk(R.wert,3)})`,'lb fr')}
+    mjHTML(r.querySelector('#l7'),zeigt?`\\(\\ca{${a}}^{\\cb{${R.eT}}}${R.rest}\\)`:`\\(\\ca{${a}}^{\\cb{${R.eT}}} = {?}\\)`);
+    el.value=j};
+  sl(r,'r7',v=>{halt(S,'j');S.j=Math.round(v);draw()});
+  const zu=v=>{S.v=v;setWahl(r,'w7',v)};
+  wahlAn(r,'w7',v=>{S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){zu(0);S.j=0;tween(S,'j',6,1500,draw)}else if(k===2&&p<2){zu(0);S.j=-12;tween(S,'j',6,3200,draw)}
+    else if(k===3&&p<3){zu(1);S.j=0;tween(S,'j',4,1800,draw)}else draw()}}});
+
+/* 8 a^(m/n) */
+folie(TH,'Der Nenner zieht die Wurzel, der Zähler potenziert',eng(figtxt('p8',
+ wahl('w8',['16 hoch 3/4','32 hoch 2/5','81 hoch 3/4','64 hoch 2/3'],'kl w4')+
+ live('l8')+
+ st(1,'<b class="ca">Oberer Weg:</b> zuerst die Wurzel, dann die Potenz. Die Zahlen bleiben klein, das geht im Kopf.')+
+ st(2,'<b class="cb">Unterer Weg:</b> zuerst die Potenz, dann die Wurzel. Dasselbe Ergebnis, aber mit grossen Zahlen.')+
+ formel(2,'\\(a^{\\frac{m}{n}} = \\left(\\sqrt[n]{a}\\right)^m = \\sqrt[n]{a^m}\\)','k2')+
+ st(3,'Darum sind die <b>Wurzelgesetze</b> nichts Neues: \\(\\sqrt{a} \\cdot \\sqrt{b} = a^{\\frac12} \\cdot b^{\\frac12} = (ab)^{\\frac12} = \\sqrt{ab}\\).')+
+ st(4,'Rezept: Wurzeln als Potenzen schreiben, dann die Potenzgesetze anwenden. \\(\\dfrac{\\sqrt{x}}{\\sqrt[4]{x}} = x^{\\frac12 - \\frac14} = x^{\\frac14} = \\sqrt[4]{x}\\) (für \\(x \\gt 0\\)).'),
+ '')),4,r=>{
+  const svg=r.querySelector('#p8'),S={v:0,k:0};
+  const kasten=(x,y,t,cls)=>{rechteck(svg,x,y,180,80,cls,8);schrift(svg,x+90,y+40,t,'lb gr')};
+  const draw=()=>{const [a,m,n]=E8[S.v],W=wege(a,m,n),k=S.k,wz=n===2?'Wurzel':n+'. Wurzel',wT=(x)=>`\\sqrt${n===2?'':`[${n}]`}{${x}}`;
+    svg.replaceChildren();
+    schrift(svg,430,56,'erst die Wurzel, dann die Potenz: kleine Zahlen','lb kl fa');
+    schrift(svg,430,516,'erst die Potenz, dann die Wurzel: grosse Zahlen','lb kl fb');
+    pfeil(svg,236,268,340,172,'ln a');pfeil(svg,520,172,624,268,'ln a');pfeil(svg,236,312,340,408,'ln b');pfeil(svg,520,408,624,312,'ln b');
+    schrift(svg,226,196,wz,'lb kl fa');schrift(svg,640,196,'hoch '+m,'lb kl fa');schrift(svg,226,386,'hoch '+m,'lb kl fb');schrift(svg,640,386,wz,'lb kl fb');
+    kasten(56,250,gross(a),'sq-c');kasten(340,110,k>=1?gross(W.c):'?','sq-a');kasten(340,390,k>=2?gross(W.am):'?','sq-b');kasten(624,250,k>=1?gross(W.erg):'?','sq-h');
+    mjHTML(r.querySelector('#l8'),`\\(${a}^{\\frac{${m}}{${n}}}`+(k>=1?` = \\ca{\\left(${wT(a)}\\right)^{${m}}} = ${W.c}^{${m}} = ${W.erg}`:'')+'\\)'+
+      (k>=2?`<br>\\(${a}^{\\frac{${m}}{${n}}} = \\cb{${wT(a+'^{'+m+'}')}} = ${wT(grossT(W.am))} = ${W.erg}\\)`:''))};
+  wahlAn(r,'w8',v=>{S.v=v;draw()});draw();
+  return {onStep:k=>{S.k=k;draw()}}});
+
+/* 9 Teilweise radizieren */
+folie(TH,'Teilweise radizieren',eng(figtxt('p9',
+ live('l9')+
+ st(1,'Ein Quadrat mit der Fläche \\(18\\) hat die Seite \\(\\sqrt{18}\\). Es lässt sich in \\(9\\) gleiche Quadrate der Fläche \\(2\\) zerlegen.')+
+ st(2,'An jeder Seite liegen \\(3\\) kleine Quadrate mit der Seite \\(\\sqrt2\\). Also ist \\(\\sqrt{18} = 3\\sqrt2\\): <b>teilweise radiziert</b>.')+
+ formel(2,'\\(\\sqrt{k^2 \\cdot r} = k\\sqrt{r}\\)','k2')+
+ st(3,'Rezept: die grösste <b>Quadratzahl</b> als Faktor abspalten. Dahinter steht das Potenzgesetz \\((ab)^{\\frac12} = a^{\\frac12} \\cdot b^{\\frac12}\\).')+
+ st(4,'<b>Nenner rational machen:</b> mit der Wurzel erweitern. <b class="cr">Achtung:</b> Herausziehen lassen sich nur Faktoren, nie Summanden.'),
+ ctl(regler('r9','Radikand',2,80,18,1,'a')))),4,r=>{
+  const svg=r.querySelector('#p9'),S={N:18,k:0},el=r.querySelector('#r9'),x0=96,yb=520;
+  const draw=()=>{const N=kl(Math.round(S.N),2,80),[q,rr]=teilrad(N),w=Math.sqrt(N),u=Math.min(100,460/w),s=w*u,c=s/q,k=S.k;svg.replaceChildren();   // u: kleine Radikanden grösser zeichnen
+    rechteck(svg,x0,yb-s,s,s,'sq-a');
+    if(k>=1&&q>1){rechteck(svg,x0,yb-c,c,c,'sq-b');
+      for(let i=1;i<q;i++){strich(svg,x0+i*c,yb,x0+i*c,yb-s,'ln kons');strich(svg,x0,yb-i*c,x0+s,yb-i*c,'ln kons')}
+      schrift(svg,x0+c/2,yb-c/2,String(rr),'lb kl');
+      if(k>=2)schrift(svg,x0-42,yb-c/2,rr===1?'1':'√'+rr,'lb kl fb')}
+    schrift(svg,x0+s/2,yb-s-22,`Seite √${N} ≈ ${zk(w,3)}`,'lb kl fa');
+    info({svg},[[`Fläche ${N}`+(k>=1&&q>1?` = ${q*q} · ${rr}`:''),'kl fa'],k>=1&&[q>1?`${q*q} Quadrate der Fläche ${rr}`:'kein Quadratfaktor','kl fb'],
+      k>=2&&[q>1?`Seite = ${wurzelK(q,rr)}`:`√${N} bleibt stehen`,'kl fh']],590,250);
+    mjHTML(r.querySelector('#l9'),`\\(${radTeX(N).replace(`\\sqrt{${N}}`,`\\sqrt{\\ca{${N}}}`)} ${rr===1?'':`\\approx ${z(w,3)}`}\\)`+(k>=4?`<br>\\(${nennerTeX(N)}\\)`:''));
+    el.value=N};
+  sl(r,'r9',v=>{halt(S,'N');S.N=Math.round(v);draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){halt(S,'N');S.N=18;draw()}else if(k===3&&p<3)tween(S,'N',48,2600,draw);else if(k===4&&p<4){halt(S,'N');S.N=18;draw()}else draw()}}});
+
+/* 10 Kein Gesetz für Summen */
+folie(TH,'Kein Gesetz für Summen',eng(figtxt('p10',
+ wahl('w10',['(a + b)²','√(a² + b²)'])+
+ live('l10')+
+ st(1,'Das Quadrat mit der Seite \\(a + b\\) enthält \\(\\ca{a^2}\\) und \\(\\cb{b^2}\\), dazu aber zwei <b class="cr">Rechtecke</b> \\(a \\cdot b\\).')+
+ st(2,'<b class="cr">Häufiger Fehler:</b> \\((a + b)^2 = a^2 + b^2\\). Es fehlt die Lücke \\(2ab\\). Verändere die Regler: Sie verschwindet nie.')+
+ formel(2,'\\((a + b)^2 = a^2 + \\cr{2ab} + b^2\\)','k2')+
+ st(3,'Dasselbe bei der Wurzel: \\(\\sqrt{a^2 + b^2}\\) ist die Hypotenuse, \\(a + b\\) der Umweg über die Katheten. Die Wurzel einer Summe ist <b>nicht</b> die Summe der Wurzeln.')+
+ st(4,'Potenzen und Wurzeln vertragen sich mit der <b>Punkt</b>rechnung: \\((ab)^n = a^n b^n\\), \\(\\sqrt{ab} = \\sqrt{a} \\cdot \\sqrt{b}\\). Mit der <b>Strich</b>rechnung nie.'),
+ ctl(regler('r10a','\\(a\\)',1,5,3,.5,'a')+regler('r10b','\\(b\\)',1,5,4,.5,'b')))),4,r=>{
+  const svg=r.querySelector('#p10'),S={v:0,a:3,b:4,k:0},ea=r.querySelector('#r10a'),eb=r.querySelector('#r10b'),x0=96,yb=520;
+  const draw=()=>{const {v,a,b,k}=S,Q=binom(a,b),ganz=Number.isInteger(Q.h);svg.replaceChildren();
+    if(v===0){const u=46,A=a*u,B=b*u;
+      rechteck(svg,x0,yb-A-B,A+B,A+B,'sq-c');rechteck(svg,x0,yb-A,A,A,'sq-a');rechteck(svg,x0+A,yb-A-B,B,B,'sq-b');
+      if(k>=1){rechteck(svg,x0+A,yb-A,B,A,'sq-r');rechteck(svg,x0,yb-A-B,A,B,'sq-r');schrift(svg,x0+A+B/2,yb-A/2,'a · b','lb kl fr');schrift(svg,x0+A/2,yb-A-B/2,'a · b','lb kl fr')}
+      schrift(svg,x0+A/2,yb-A/2,'a²','lb fa');schrift(svg,x0+A+B/2,yb-A-B/2,'b²','lb fb');
+      schrift(svg,x0+A/2,yb+17,'a','lb kl fa');schrift(svg,x0+A+B/2,yb+17,'b','lb kl fb');schrift(svg,x0-20,yb-A/2,'a','lb kl fa');schrift(svg,x0-20,yb-A-B/2,'b','lb kl fb');
+      info({svg},[[`(a + b)² = ${zk(Q.q)}`,'kl'],[`a² + b² = ${zk(Q.s)}`,'kl'],k>=1&&[`Lücke 2ab = ${zk(Q.l)}`,'kl fr']],600,250)}
+    else{const u=60,P=[x0,yb],A=[x0+a*u,yb],B=[x0,yb-b*u],u2=40,xb=440;
+      svg.append(sv('polygon',{points:[P,A,B].map(q=>q.join(',')).join(' '),class:'tri'}));
+      strich(svg,P[0],P[1],A[0],A[1],'ln a');strich(svg,P[0],P[1],B[0],B[1],'ln b');strich(svg,A[0],A[1],B[0],B[1],'ln c');
+      rechteck(svg,x0,yb-22,22,22,'ra');
+      schrift(svg,x0+a*u/2,yb+18,'a = '+zk(a),'lb kl fa');schrift(svg,x0-44,yb-b*u/2,'b = '+zk(b),'lb kl fb');
+      schrift(svg,x0+a*u/2+26,yb-b*u/2-26,'√(a² + b²)','lb kl fc');
+      schrift(svg,xb,150,`Umweg: a + b = ${zk(Q.u)}`,'lb li kl');strich(svg,xb,186,xb+a*u2,186,'ln a');strich(svg,xb+a*u2,186,xb+Q.u*u2,186,'ln b');
+      schrift(svg,xb,260,`direkt: √(a² + b²) ${ganz?'=':'≈'} ${zk(Q.h,3)}`,'lb li kl fc');strich(svg,xb,296,xb+Q.h*u2,296,'ln c')}
+    mjHTML(r.querySelector('#l10'),v===0?`\\((\\ca{${z(a)}} + \\cb{${z(b)}})^2 = ${z(Q.q)}\\), aber \\(\\ca{${z(a)}}^2 + \\cb{${z(b)}}^2 = ${z(Q.s)}\\)<br>Es fehlen \\(\\cr{2 \\cdot ${z(a)} \\cdot ${z(b)} = ${z(Q.l)}}\\).`:
+      `\\(\\sqrt{\\ca{${z(a)}}^2 + \\cb{${z(b)}}^2} = \\sqrt{${z(Q.s)}} ${ganz?'=':'\\approx'} ${z(Q.h,3)}\\), aber \\(\\ca{${z(a)}} + \\cb{${z(b)}} = ${z(Q.u)}\\)`);
+    ea.value=a;eb.value=b};
+  sl(r,'r10a',v=>{halt(S,'a');S.a=v;draw()});sl(r,'r10b',v=>{halt(S,'b');S.b=v;draw()});
+  const zu=v=>{S.v=v;setWahl(r,'w10',v)};
+  wahlAn(r,'w10',v=>{S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===3&&p<3){zu(1);draw()}else if(k<3&&p>=3){zu(0);draw()}else draw()}}});
+
+/* 11 Definitionsbereich */
+folie(TH,'Definitionsbereich: Wurzel und Vorzeichen',eng(figtxt('p11',
+ wahl('w11',['√x','√(x²)'])+
+ live('l11')+
+ st(1,'\\(\\sqrt{a}\\) ist die <b>nicht negative</b> Zahl, deren Quadrat \\(a\\) ist. Für \\(a \\lt 0\\) gibt es keine: Der Radikand muss \\(\\ge 0\\) sein.')+
+ st(2,'\\(\\sqrt{9} = 3\\), nicht \\(\\pm 3\\). Die Gleichung \\(x^2 = 9\\) hat zwei Lösungen, die Wurzel ist nur <b>eine</b> Zahl.')+
+ st(3,'Erst quadrieren, dann die Wurzel ziehen gibt nicht immer \\(x\\) zurück: Das Quadrat schluckt das Vorzeichen.')+
+ formel(3,'\\(\\sqrt{x^2} = |x|\\)','k2')+
+ st(4,'Darum gelten die Gesetze für rationale Exponenten nur für \\(a \\gt 0\\). Sonst wäre \\((-8)^{\\frac13} = (-8)^{\\frac26} = \\sqrt[6]{(-8)^2} = \\sqrt[6]{64} = 2\\), obwohl \\(2^3 \\neq -8\\).'),
+ ctl(regler('r11','\\(x\\)',-4,4,2,.25,'a')))),4,r=>{
+  const svg=r.querySelector('#p11'),fig=new Fig(svg),S={v:0,x:2,k:0},el=r.querySelector('#r11');
+  const draw=()=>{const {v,x}=S,xt=z(x),w=Math.sqrt(Math.abs(x)),gz=Number.isInteger(w*4);fig.clear();
+    if(v===0){fig.koord({x:[-4.5,4.5],y:[-1,3.5],box:[56,16,836,520]});fig.band(-4.5,0,'fz');fig.achsen({dx:1,dy:1});
+      fig.text([-2.25,2.9],'nicht definiert','lb kl fr');fig.kurve(t=>Math.sqrt(t),0,4.5,'kv a',400);fig.text([3.3,2.35],'y = √x','lb kl fa');
+      if(x>=0){fig.lot([x,w]);fig.dot([x,w],'pt drag',10)}else{fig.line([x,-1],[x,3.5],'rail');fig.dot([x,0],'pt drag',10)}
+      mjHTML(r.querySelector('#l11'),x>=0?`\\(\\sqrt{\\ca{${xt}}} ${gz?'=':'\\approx'} ${z(w,3)}\\), denn \\(${z(w,3)}^2 ${gz?'=':'\\approx'} ${xt}\\)`:
+        `\\(\\sqrt{\\ca{${xt}}}\\) ist <span class="cr">nicht definiert</span>: Kein Quadrat ist negativ.`)}
+    else{fig.koord({x:[-4.5,4.5],y:[-4.5,4.5],box:[56,16,836,540]}).achsen({dx:1,dy:1});
+      fig.kurve(t=>t,-4.5,4.5,'kv g d');fig.kurve(t=>Math.abs(t),-4.5,4.5,'kv a');
+      fig.text([-2.6,3.9],'y = √(x²)','lb kl fa',-20,0);fig.text([-1.5,-2.6],'y = x','lb kl g0',0,0);
+      if(x<0){fig.line([x,x],[x,-x],'ln d');fig.dot([x,x],'pt g',8)}
+      fig.dot([x,Math.abs(x)],'pt drag',10);
+      mjHTML(r.querySelector('#l11'),`\\(\\sqrt{${x<0?`(\\ca{${xt}})`:`\\ca{${xt}}`}^2} = \\sqrt{${z(x*x,4)}} = ${z(Math.abs(x))}\\)`+(x<0?`, nicht \\(${xt}\\)`:''))}
+    el.value=x};
+  sl(r,'r11',v=>{halt(S,'x');S.x=v;draw()});
+  const zu=v=>{S.v=v;setWahl(r,'w11',v)};
+  wahlAn(r,'w11',v=>{halt(S,'x');S.v=v;draw()});draw();
+  return {onStep:(k,p)=>{S.k=k;if(k===1&&p<1){zu(0);S.x=2;tween(S,'x',-3,2600,draw)}else if(k===3&&p<3){zu(1);S.x=3;tween(S,'x',-3,3000,draw)}else if(k<3&&p>=3){zu(0);draw()}else draw()}}});
+
+/* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
+const AUF=["Wie viele Punkte hat das Muster zu \\(4^5\\)? Vergleiche mit \\(4 \\cdot 5\\) und mit \\(5^4\\).",
+  "Vereinfache \\(x^5 \\cdot x^3\\) und \\(\\dfrac{y^7}{y^4}\\). Berechne \\(\\dfrac{2^3 \\cdot 2^6}{2^5}\\) ohne Rechner.",
+  "Schreibe ohne negativen Exponenten und berechne: \\(5^{-2}\\), \\(10^{-3}\\) und \\(\\left(\\tfrac23\\right)^{-2}\\).",
+  "Vereinfache \\((x^4)^3\\) und \\(x^4 \\cdot x^3\\). Berechne geschickt \\(4^3 \\cdot 25^3\\) und \\(\\dfrac{14^3}{7^3}\\).",
+  "Berechne ohne Rechner: \\(2 \\cdot 3^2 - (1 - 4)^2 \\cdot 2\\) und \\(-2^4 + (-2)^3\\).",
+  "Schreibe \\(0.00072\\) und \\(48\\,500\\,000\\) wissenschaftlich. Berechne \\((6 \\cdot 10^4) \\cdot (5 \\cdot 10^{-9})\\).",
+  "Berechne ohne Rechner: \\(9^{\\frac12}\\), \\(8^{\\frac13}\\), \\(4^{-\\frac12}\\) und \\(9^{1.5}\\). Prüfe am Graphen.",
+  "Berechne ohne Rechner \\(32^{\\frac35}\\) und \\(16^{-\\frac34}\\). Schreibe \\(\\sqrt[3]{x} \\cdot \\sqrt[6]{x}\\) als eine Potenz.",
+  "Radiziere teilweise: \\(\\sqrt{72}\\) und \\(\\sqrt{75}\\). Mache den Nenner rational: \\(\\dfrac{6}{\\sqrt3}\\).",
+  "Stelle \\(a = 2\\) und \\(b = 3\\) ein. Wie gross ist die Lücke zwischen \\((a + b)^2\\) und \\(a^2 + b^2\\)? Richtig oder falsch: \\(\\sqrt{16 + 9} = 4 + 3\\)?",
+  "Für welche \\(x\\) ist \\(\\sqrt{x - 3}\\) definiert? Vereinfache \\(\\sqrt{(-7)^2}\\) und \\(\\sqrt{x^2}\\) für \\(x \\lt 0\\)."];
+const LOE=["\\(4^5 = 1024\\) Punkte. Dagegen ist \\(4 \\cdot 5 = 20\\) und \\(5^4 = 625\\): Basis und Exponent darf man nicht vertauschen.",
+  "\\(x^{5+3} = x^8\\) und \\(y^{7-4} = y^3\\). Der Bruch ergibt \\(2^{3+6-5} = 2^4 = 16\\).",
+  "\\(5^{-2} = \\dfrac{1}{25} = 0.04\\), \\(10^{-3} = \\dfrac{1}{1000} = 0.001\\), \\(\\left(\\dfrac23\\right)^{-2} = \\left(\\dfrac32\\right)^2 = \\dfrac94 = 2.25\\).",
+  "\\(x^{4 \\cdot 3} = x^{12}\\) und \\(x^{4+3} = x^7\\). Geschickt: \\(4^3 \\cdot 25^3 = 100^3 = 1\\,000\\,000\\) und \\(\\dfrac{14^3}{7^3} = 2^3 = 8\\).",
+  "\\(2 \\cdot 9 - (-3)^2 \\cdot 2 = 18 - 9 \\cdot 2 = 18 - 18 = 0\\). \\(-2^4 + (-2)^3 = -16 + (-8) = -24\\).",
+  "\\(7.2 \\cdot 10^{-4}\\) und \\(4.85 \\cdot 10^7\\). Das Produkt: \\(6 \\cdot 5 \\cdot 10^{4-9} = 30 \\cdot 10^{-5} = 3 \\cdot 10^{-4}\\).",
+  "\\(9^{\\frac12} = \\sqrt9 = 3\\), \\(8^{\\frac13} = \\sqrt[3]{8} = 2\\), \\(4^{-\\frac12} = \\dfrac{1}{\\sqrt4} = \\dfrac12\\), \\(9^{1.5} = 9^{\\frac32} = \\left(\\sqrt9\\right)^3 = 27\\).",
+  "\\(32^{\\frac35} = \\left(\\sqrt[5]{32}\\right)^3 = 2^3 = 8\\) und \\(16^{-\\frac34} = \\dfrac{1}{\\left(\\sqrt[4]{16}\\right)^3} = \\dfrac18\\). \\(x^{\\frac13 + \\frac16} = x^{\\frac12} = \\sqrt{x}\\).",
+  "\\(\\sqrt{72} = \\sqrt{36 \\cdot 2} = 6\\sqrt2\\), \\(\\sqrt{75} = \\sqrt{25 \\cdot 3} = 5\\sqrt3\\). \\(\\dfrac{6}{\\sqrt3} = \\dfrac{6\\sqrt3}{3} = 2\\sqrt3\\).",
+  "\\((2 + 3)^2 = 25\\), \\(2^2 + 3^2 = 13\\): Die Lücke ist \\(12 = 2 \\cdot 2 \\cdot 3\\). Falsch: \\(\\sqrt{16 + 9} = \\sqrt{25} = 5\\), nicht \\(7\\).",
+  "Für \\(x \\ge 3\\), denn der Radikand darf nicht negativ sein. \\(\\sqrt{(-7)^2} = \\sqrt{49} = 7\\). Für \\(x \\lt 0\\) ist \\(\\sqrt{x^2} = |x| = -x\\)."];
+// Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema. TS: Kürzel → [Pfad ab Repo-Wurzel ohne .html, Linktext]
+const TS={p:['schwerpunkt/s1-2-potenzen','1.2 Potenzen']};
+const STOFF=[['p','definition'],['p','potenzgesetze'],['p','definition'],['p','potenzgesetze'],['p','hierarchie'],['p','hierarchie'],['p','rationale-exponenten'],['p','rationale-exponenten'],['p','rationale-exponenten'],['p','potenzgesetze'],['p','rationale-exponenten']];
+const stoffHref=i=>'../'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
+const deck=document.getElementById('deck'),pos=document.getElementById('pos');
+SL.forEach((s,i)=>{
+  const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
+  <h1>${s.title}</h1><div class="body">${s.html}</div>
+  <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
+  deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};
+  {let x0=sec.querySelector('#x0');if(x0)x0.className='auf';else{sec.querySelector('.fig').insertAdjacentHTML('beforeend','<div class="auftrag"></div>');x0=sec.querySelector('.auftrag')}
+   let offen=false;const zeig=z=>{offen=z&&!!LOE[i];mjHTML(x0,'<span>'+(offen?'<b>Lösung:</b> '+LOE[i]:'<b>Auftrag:</b> '+AUF[i])+'</span>'+(LOE[i]?`<button type="button" aria-pressed="${offen}">${offen?'Auftrag':'Lösung'}</button>`:''))};
+   x0.addEventListener('click',e=>{if(e.target.closest('button'))zeig(!offen)});zeig(false);s.auf=zeig}
+});
+let cur=0;
+/* Folienindex: je Thema ein Eintrag */
+const idx=document.getElementById('index'),idxKnopf=document.getElementById('idx');
+const wahlListe=document.getElementById('folienwahl');
+{const h=document.createElement('div');h.className='sek';h.textContent=SL[0].sec;idx.append(h);
+ const g=document.createElement('optgroup');g.label=SL[0].sec;wahlListe.append(g);
+ SL.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="nr">'+(i+1)+'</span><span class="t"></span>';
+  mjHTML(b.querySelector('.t'),s.title);b.addEventListener('click',()=>{go(i);b.blur()});idx.append(b);
+  const o=document.createElement('option');o.value=i;o.textContent=(i+1)+' · '+s.title.replace(/<[^>]*>/g,'');g.append(o)})}
+wahlListe.addEventListener('change',()=>{go(+wahlListe.value);wahlListe.blur()});
+
+function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
+if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
+function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}
+function ui(){const s=SL[cur];pos.textContent=`Thema ${cur+1} / ${SL.length} · Schritt ${s.step} / ${s.n}`;
+  [...idx.querySelectorAll('button')].forEach((b,i)=>{b.setAttribute('aria-current',i===cur);if(i===cur&&b.scrollIntoView)b.scrollIntoView({block:'nearest'})});wahlListe.value=String(cur);
+  document.getElementById('prev').disabled=cur===0&&s.step<=0;document.getElementById('next').disabled=cur===SL.length-1&&s.step>=s.n}
+function setStep(k){const s=SL[cur],prev=s.step;k=Math.max(0,Math.min(s.n,k));s.step=k;
+  s.el.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('on',+e.dataset.step<=k));
+  if(s.ctl.onStep)s.ctl.onStep(k,prev);ui()}
+function go(i){i=Math.max(0,Math.min(SL.length-1,i));SL[cur].el.hidden=true;cur=i;SL[cur].el.hidden=false;ui()}
+function fwd(){const s=SL[cur];if(s.step<s.n)setStep(s.step+1);else go(cur+1)}   // am Ende des Themas ins nächste (30.11.2026)
+function back(){const s=SL[cur];if(s.step>0)setStep(s.step-1);else go(cur-1)}
+document.getElementById('next').addEventListener('click',fwd);document.getElementById('prev').addEventListener('click',back);
+document.getElementById('full').addEventListener('click',()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}});
+addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.target.matches('button,a')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();fwd()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
+  else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
+document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m)go(+m[1]-1)}   // Vorwahl aus der Themenseite: potenzen.html#thema=4
+ui();
+/* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
+{const zeigen=()=>document.body.classList.add('mj');
+  if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){
+    MathJax.startup.promise.then(()=>{MJ=true;MJ_EL.forEach(el=>mjHTML(el,el._mj));return MathJax.typesetPromise([deck])})
+      .catch(e=>console.error(e)).finally(zeigen)}
+  else zeigen();
+  setTimeout(zeigen,4000)}
+</script>
+</body>
+</html>
