@@ -458,6 +458,12 @@ SEITEN = {
    titel='Leitprogramm Diagramme — Histogramm, Boxplot, Streudiagramm',
    beschreibung='Leitprogramm zu den Diagrammen nach RLP GF 4.2: Häufigkeiten, Balken- und Kuchendiagramm, Klassen und Histogramm, Form einer Verteilung, Boxplot und Streudiagramm — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Datenanalyse', 'Histogramm', 'Boxplot', 'Streudiagramm', 'Häufigkeit', 'Leitprogramm']),
+ 'leitprogramme/terme-strukturen.html': dict(
+   ort='Leitprogramm · Struktur-Blick auf Terme',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Struktur-Blick auf Terme — Strukturen erkennen und nutzen',
+   beschreibung='Leitprogramm zu den Termstrukturen nach RLP SP 1.1: erkennen, was sich verteilt, Bausteine in Binomen mit zwei Variablen sehen, geschickt rechnen und Bruchterme und Doppelbrüche nach Fahrplan umformen — mit Clips, Umformer, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Termstruktur', 'Binomische Formeln', 'Rechenvorteil', 'Doppelbruch', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

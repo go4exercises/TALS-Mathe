@@ -1534,3 +1534,41 @@ Offen: Ergebnisse bis 3 s vor dem Wort und Stille bis 2.75 s in unveränderten S
 ### Themenseiten g4-2 und g4-3 (gemeldet, nicht geändert)
 - [ ] **g4-3: `QUARTILE.INKL` (Formeltabelle) interpoliert und liefert im Allgemeinen andere Werte als die Definition «Median der Hälften» weiter oben.**
 - [ ] g4-2: «Säulendiagramm» neben «Balkendiagramm»; Lösung A3 «unimodal bzw. flache Doppelspitze»; Tippfehler «positiv-en» im Mini-Check; «Whisker» im Text, «Antennen» in den Clips; «wir».
+
+## Prüfung Struktur-Blick auf Terme, SP 1.1 (24.12.2026)
+
+`leitprogramme/terme-strukturen.html` (neu, erstes Schwerpunkt-Leitprogramm der Serie; Quelle `scripts/lp/terme-strukturen/`), geprüft nach
+`/lp-pruefung` mit drei unabhängigen Agenten: 2 HOCH · 26 MITTEL · 26 NIEDRIG.
+
+**Rechenfehler: keine.** Werkzeuge grün (`pruef-uebungen` 11 × 1000, `pruef-leiste` 4, `pruef-umformer`, `pruef-fragen` 4 × 9/9, `pruef-clip`,
+`pruefe_terme.py`, `pruefe_sperre.mjs` 11 × 20 000, `pruef-sims.mjs`).
+
+**Behoben 24.12.2026** (Bau-Agent): alle HOCH und MITTEL (Quotientenregel nur teilweise: im Festhalten und in 1a, ohne eigenen Übungstyp).
+Neu 210 min, Gesamttest 26 P / 30 min. Offen: Stille in «geschickt rechnen»; Bruchzeilen in den Clips dicht; Bewertungspaket 6 Seiten;
+`pruef-clip` nach dem Beheben für `kontrolle-bausteine` und `kontrolle-rechenvorteil` nicht erneut gelaufen (nur Fragetexte geändert);
+interpolierte Anker der neu gesprochenen Szenen nicht nachgemessen.
+
+### HOCH (beide nur im Bild sichtbar, alle Werkzeuge waren grün)
+- [x] **H1 · Regel-Prüfstand zeigte die Regel nicht an**: `querySelector('.sim-formel')` traf den Kopf selbst; leerer Balken in allen sechs Aufgaben.
+- [x] **H2 · Prüfstand Aufgabe 6: Balken liefen aus dem Bild**, gleich lang, Zahlen unsichtbar. → Massstab aus dem Reglerbereich; `pruef-sims.mjs` prüft jetzt Regeltext und Balkenlage.
+
+### Entschieden (Hauptagent)
+- [x] **Gesamttest ohne Taschenrechner**, obwohl der RLP bei SP 1.1 keinen Vermerk «auch ohne Hilfsmittel» trägt: Der Rechner würde die Kompetenz (Struktur nutzen) verdecken. Die Seite gibt es nicht als RLP-Vorgabe aus. — Zu bestätigen.
+- [x] **G5/G6: «Ein Ergebnis ohne sichtbare Umformung gibt keinen Punkt»** steht jetzt in der Aufgabe; das Raster sagt, was als «Struktur genutzt» zählt.
+- [x] **Kürz-Beispiele**, bei denen der typische Fehler ein anderes Ergebnis gibt (\((x^2-4)/(2x-4)\), \((x^2-4x)/(x-4)\)); das Beispiel der Themenseite nur noch im Warnkasten.
+- [x] Kapitel 2 und 4 verweisen auf die Grundlagenfach-Leitprogramme, statt neu herzuleiten.
+
+### MITTEL (Auswahl)
+- [x] Fragekasten ragte in 13 Zuständen über die Bühne. → 128 Zustände nachgemessen, höchstens 1041 px.
+- [x] `kontrolle-fahrplan` F3: als falsch markierte Option war ein gültiger Weg.
+- [x] Musterproben verstiessen an acht Stellen gegen die eigene Regel «nicht 0, nicht 1, nicht gleiche Zahlen».
+- [x] `pruefe_sperre.mjs` übersah alle LaTeX-Brüche (Filter), meldete 0 Treffer trotz würfelbarem Kontrollclip-Term. → Pflichtliste und Gegenprobe.
+- [x] Bauart \((x+p)^2-q^2\) an acht Stellen; Zwischenzeile galt als fertig; fehlende Bedingungen in den Clips.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `verteilen` «Summe im Quadrat»; `kontrolle-verteilen` F1, F3; `fahrplan` «Der Fahrplan»; `kontrolle-fahrplan` F2, F4; dazu Fragetöne in allen vier Kontrollclips. Einige Rückmeldungen sind im Bild kürzer als im Ton. Aussprache einzelner Buchstaben (a, b, y, u, v), «widerlegt», «Mittelglied».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+### Themenseite s1-1 (gemeldet, nicht geändert)
+- [ ] **Beispiel 1, \((x^2-9)/(x+3)\): Auch falsches gliedweises Kürzen gibt \(x-3\); die Zahlenprobe bestätigt den Fehler.**
+- [ ] \(\sqrt{a+b} \neq \sqrt{a}+\sqrt{b}\) als Allaussage (Gleichheit bei \(b = 0\)); Tabelle führt \(\sqrt{a\cdot b} = \sqrt{a}\cdot\sqrt{b}\) ohne \(a, b \geq 0\).

@@ -1,0 +1,177 @@
+% Bewertungspaket zum Gesamttest «Struktur-Blick auf Terme» (SP 1.1) — Quelle des PDFs (python3 scripts/build-lp-pdf.py terme-strukturen).
+% Ganze Punkte je Teilschritt; Zahlen und Terme mit python3 nachgerechnet (24.12.2026, Fehlerwerte eingeschlossen:
+% scripts/lp/terme-strukturen/pruefe_terme.py, Liste FEST). Aufbau, Auftrag an die KI und Folgefehler-Regel wie im
+% Bewertungspaket Algebraische Terme.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Struktur-Blick auf Terme}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{1.1}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg, ohne dieses Paket und ohne Taschenrechner.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Struktur-Blick auf Terme» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G8 zuerst ab, was du in meiner Lösung liest — Rechenweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten. Achte besonders auf Vorzeichen und Exponenten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Zwei Ausnahmen: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt; und wo «Typische Fehler» für eine Folgezeile ausdrücklich 0 nennt, gilt 0. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll. \textbf{Ausnahme G5 und G6 (Zeile «Einsetzen»):} Dort zählt nur ein Weg, der eine Struktur sichtbar nutzt; was das heisst, steht beim Raster von G5. Gleichwertige Schreibweisen zählen voll: andere Reihenfolge der Glieder oder Faktoren ($(2x - 5)(2x + 7)$ statt $(2x + 7)(2x - 5)$), ein Quadrat als zwei gleiche Faktoren geschrieben ($(7x - 2y)(7x - 2y)$ statt $(7x - 2y)^2$), beide Vorzeichen in einem Quadrat gekehrt ($(2y - 7x)^2$ statt $(7x - 2y)^2$), ein Bruch als gemischte Summe ($\tfrac{x}{3} + 1$ statt $\tfrac{x + 3}{3}$), eine Dezimalzahl oder gemischte Zahl statt eines Bruchs ($1.5$ oder $1\tfrac{1}{2}$ statt $\tfrac{3}{2}$). Zeilen mit \textbf{(E)} sind Ergebnispunkte für Ergebnisse direkt aus den Angaben: Das Ergebnis muss stimmen; wo das Raster «Das Ergebnis allein genügt» sagt, braucht es keinen Zwischenschritt. Zeilen mit «Folgezeile» bewerten Schritte aus eigenen Zwischenwerten: richtig weitergerechnet gibt den Punkt — ausser «Typische Fehler» nennt für diesen Fall ausdrücklich 0. Alle übrigen Zeilen bewerten den Schritt selbst, so wie er in der Musterlösung steht: Er muss stimmen.\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Quadrat über die Summe verteilt», «Mittelglied nicht geprüft» oder «aus Summe gekürzt»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 26) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{6\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Drei Arten von Zeilen, im ganzen Raster gleich:
+\textbf{(E)}~= Ergebnispunkt für ein Ergebnis direkt aus den Angaben — nur wenn es stimmt, nie als Folgepunkt. Steht dabei «Das Ergebnis allein genügt», braucht es keinen Zwischenschritt.
+\textbf{Folgezeile}~= Schritt aus eigenen Zwischenwerten: Wer mit einem eigenen falschen Zwischenwert richtig weiterrechnet, erhält den Punkt (ein Fehler wird nur einmal abgezogen).
+\textbf{Zeilen ohne Vermerk} bewerten den genannten Schritt selbst; er muss stimmen.
+\textbf{Ausnahme von der Folgezeile:} Nimmt der Fehler der Folgezeile die Arbeit ab (es bleibt nichts Gleichwertiges zu rechnen), gibt sie 0 — diese Fälle nennt «Typische Fehler» ausdrücklich. Derselbe Begriffsfehler in einer späteren Zeile derselben Aufgabe gibt keinen zweiten Folgepunkt.
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben; es ist kein zusätzlicher Abzug.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte —
+ausser die Zeile nennt ausdrücklich eine Aufteilung. Der ganze Test ist ohne Taschenrechner gestellt (ein Entscheid dieses Leitprogramms: Geprüft wird der Blick für die Struktur).
+
+\begin{lpaufgabe}{G1}{Struktur bestimmen}{3 P}
+\begin{raster}
+(a) & 1 & Potenz eines Produkts: verteilt sich. Die Potenz gilt für jeden Faktor: $2^3 \cdot x^3 \cdot y^3 = 8x^3y^3$. Struktur \emph{und} Term nötig.\\
+(b) & 1 & Potenz einer Summe: verteilt sich nicht. Struktur \emph{und} «verteilt sich nicht» nötig.\\
+(c) & 1 & Wurzel aus einem Produkt: verteilt sich. $\sqrt{36} \cdot \sqrt{121} = 6 \cdot 11 = 66$. Struktur \emph{und} Wert nötig.\\
+\end{raster}
+\fehler{(a) $2x^3y^3$ oder $6x^3y^3$ (die $2$ nicht oder falsch potenziert): Zeile (a) 0.
+(b) «$x^2 + 49$»: Zeile (b) 0. Wer richtig «verteilt sich nicht» schreibt und zusätzlich richtig $x^2 + 14x + 49$ angibt: 1.
+(c) $6 + 11 = 17$ oder $\sqrt{36 \cdot 121} = 36 \cdot 11$: Zeile (c) 0. $\sqrt{4356} = 66$ schriftlich gefunden, mit richtiger Struktur: 1.
+Ist nur die Bezeichnung ungenau («Potenz» statt «Potenz eines Produkts», «Produkt unter der Wurzel»), der Rest der Zeile aber richtig: Punkt geben. Fehlt die Bezeichnung ganz: Zeile 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Eine Regel prüfen}{3 P}
+\begin{raster}
+(a) & 1 & Links $\sqrt{25 - 9} = \sqrt{16} = 4$, rechts $\sqrt{25} - \sqrt{9} = 5 - 3 = 2$. $4 \neq 2$: Die Regel ist widerlegt. Beide Werte \emph{und} der Schluss nötig.\\
+(b) Zahlenpaar & 1\E & Ein Paar mit $a = b > 0$, zum Beispiel $a = 9$, $b = 9$: links $\sqrt{0} = 0$, rechts $3 - 3 = 0$. Andere Paare mit $b > 0$ gibt es nicht. Das Paar allein genügt, wenn es stimmt.\\
+(b) Erklärung & 1 & Eine Regel muss für \emph{alle} zugelassenen Zahlen gelten; ein einzelner Treffer zeigt das nicht. Gleichwertig: Ein Gegenbeispiel genügt zum Widerlegen, ein Treffer hebt es nicht auf. Sinngemäss genügt. Der Punkt ist unabhängig von der Zeile «Zahlenpaar».\\
+\end{raster}
+\fehler{(a) Links $\sqrt{25} - \sqrt{9} = 2$ gerechnet (also die Regel benutzt, die zu prüfen ist) und «stimmt» geschlossen: Zeile (a) 0. Nur eine Seite ausgerechnet: Zeile (a) 0.
+(b) Paar mit $b = 0$ (verlangt ist $b > 0$) oder ein Paar, bei dem die Seiten verschieden sind: Zeile «Zahlenpaar» 0.
+(b) «Weil man durch null nicht teilen darf» oder «weil $a$ und $b$ verschieden sein müssen» ohne den Gedanken «für alle Zahlen» oder «ein Gegenbeispiel genügt»: Zeile «Erklärung» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Umformen mit Bausteinen}{5 P}
+\begin{raster}
+(a) & 1\E & Bausteine $7x$ und $2y$; Mittelglied $2 \cdot 7x \cdot 2y = 28xy$ passt: $(7x - 2y)^2$. Das Ergebnis allein genügt. Gleichwertig: $(2y - 7x)^2$.\\
+(b) & 1\E & Bausteine $9a$ und $4b$: $(9a + 4b)(9a - 4b)$. Das Ergebnis allein genügt.\\
+(c) Ansatz & 1 & Die Klammer als Baustein, $36 = 6^2$: $(2x + 1 + 6)(2x + 1 - 6)$. Gleichwertig: ausmultiplizieren zu $4x^2 + 4x - 35$ \emph{und} neu faktorisieren. Steht nur das richtige Ergebnis da, gilt der Ansatz als gemacht.\\
+(c) Ergebnis & 1 & $(2x + 7)(2x - 5)$. Folgezeile: Wer die eigenen Klammern richtig zusammenfasst, erhält den Punkt.\\
+(d) & 1\E & Bausteine $3a$ und $5b$: $9a^2 - 30ab + 25b^2$. Das Ergebnis allein genügt.\\
+\end{raster}
+\fehler{(a) $(7x + 2y)^2$, $(49x - 4y)^2$ oder $(7x - 2y)(7x + 2y)$: Zeile (a) 0.
+(b) $(9a - 4b)^2$ oder $(81a + 16b)(81a - 16b)$: Zeile (b) 0.
+(c) $(2x + 1 + 36)(2x + 1 - 36)$: Zeile «Ansatz» 0; daraus richtig $(2x + 37)(2x - 35)$: Folgezeile 1.
+(c) $(2x + 1 - 6)^2 = (2x - 5)^2$: Zeile «Ansatz» 0, Zeile «Ergebnis» 0 (Ausnahme von der Folgezeile: derselbe Begriffsfehler, es bleibt nichts Gleichwertiges zusammenzufassen).
+(c) Bei $(2x + 1 + 6)(2x + 1 - 6)$ stehen geblieben: Zeile «Ansatz» 1, Zeile «Ergebnis» 0.
+(c) Nur ausmultipliziert zu $4x^2 + 4x - 35$ und dort stehen geblieben: beide (c)-Zeilen 0 — verlangt ist ein Produkt.
+(d) $9a^2 - 25b^2$, $9a^2 + 25b^2$ (Mittelglied fehlt), $9a^2 - 15ab + 25b^2$ (nicht verdoppelt) oder $9a^2 + 30ab + 25b^2$: Zeile (d) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Fehlersuche}{2 P}
+\begin{raster}
+Probe & 1 & Eigene Zahlen, zum Beispiel $x = 2$, $y = 1$: links $36 - 25 = 11$, rechts $(6 - 5)^2 = 1$. $11 \neq 1$. Beide Werte nötig; jedes Paar zählt, bei dem die richtig gerechneten Seiten verschieden sind.\\
+Richtig & 1\E & Zwei Quadrate mit einem Minus dazwischen sind Summe mal Differenz der Bausteine: $9x^2 - 25y^2 = (3x + 5y)(3x - 5y)$. Das Ergebnis allein genügt.\\
+\end{raster}
+\fehler{Probe mit $y = 0$ oder mit $3x = 5y$ (etwa $x = 5$, $y = 3$): Beide Seiten sind gleich, die Probe zeigt nichts — Zeile «Probe» 0.
+Probe: rechts $3^2x^2 - 5^2y^2$ gerechnet (also die zu prüfende Gleichung benutzt): Zeile «Probe» 0.
+Richtig: $(9x + 25y)(9x - 25y)$ oder $(3x + 5y)^2$: Zeile «Richtig» 0. Nur gesagt, was falsch ist («das wäre $9x^2 - 30xy + 25y^2$»), ohne die richtige rechte Seite: Zeile «Richtig» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Rechnen mit Struktur}{4 P}
+\begin{raster}
+(a) & 1 & $(40 - 2)(40 + 2) = 40^2 - 2^2 = 1600 - 4 = 1596$.\\
+(b) & 1 & $(100 + 3)^2 = 10\,000 + 600 + 9 = 10\,609$.\\
+(c) & 1 & $15 \cdot (27 + 73) = 15 \cdot 100 = 1500$.\\
+(d) & 1 & $x^2 - 25 = (x + 5)(x - 5)$; für $x = 95$: $100 \cdot 90 = 9000$.\\
+\end{raster}
+In jeder Zeile sind eine sichtbar genutzte Struktur \emph{und} das richtige Ergebnis nötig; der Test kündigt das in der Aufgabe an.
+\textbf{«Struktur genutzt» heisst:} Als Gleichungskette steht eine Zerlegung da, nach der nur noch Kopfrechnen bleibt —
+eine binomische Formel, ein ausgeklammerter Faktor oder ein zerlegter Faktor. Darum zählen auch diese Wege voll:
+(a) $38 \cdot 40 + 38 \cdot 2 = 1520 + 76$ oder $40 \cdot 42 - 2 \cdot 42 = 1680 - 84$;
+(b) $103 \cdot 100 + 103 \cdot 3 = 10\,300 + 309$;
+(d) $(100 - 5)^2 - 25 = 10\,000 - 1000 + 25 - 25$.
+\textbf{Nicht genutzt} ist die Struktur, wenn nur das Ergebnis dasteht oder wenn stellenweise schriftlich gerechnet wird
+(Ziffern untereinander, mit Übertrag), ohne eine solche Zeile: 0 Punkte für die Zeile, auch bei richtigem Ergebnis.
+\fehler{(a) $1600$ oder $1604$ oder $1598$ (Abweichung nicht, falsch oder unquadriert abgezogen): Zeile (a) 0.
+(b) $10\,009$ (doppeltes Produkt vergessen) oder $10\,309$ (nicht verdoppelt): Zeile (b) 0.
+(c) $3000$ (Faktor verdoppelt): Zeile (c) 0.
+(d) $95^2 = 9025$ schriftlich untereinander gerechnet und $9025 - 25 = 9000$: Ergebnis richtig, Struktur nicht genutzt — Zeile (d) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Kreisring}{2 P}
+\begin{raster}
+Faktorisieren & 1\E & $\pi R^2 - \pi r^2 = \pi (R^2 - r^2) = \pi (R + r)(R - r)$. Ausklammern \emph{und} dritte binomische Formel nötig.\\
+Einsetzen & 1 & $\pi \cdot (6.5 + 3.5) \cdot (6.5 - 3.5) = \pi \cdot 10 \cdot 3 = 30\pi$, also $A = 30\pi\ \text{cm}^2$. Wie in G5 zählt nur die Rechnung mit Summe mal Differenz.\\
+\end{raster}
+\fehler{Bei $\pi (R^2 - r^2)$ stehen geblieben und $\pi \cdot (42.25 - 12.25) = 30\pi$ gerechnet: Zeile «Faktorisieren» 0, Zeile «Einsetzen» 0 (Struktur nicht genutzt, wie in G5).
+Bei $\pi (R^2 - r^2)$ stehen geblieben, dann aber $6.5^2 - 3.5^2 = (6.5 + 3.5)(6.5 - 3.5) = 30$ gerechnet: Zeile «Faktorisieren» 0, Zeile «Einsetzen» 1.
+$\pi (R - r)^2 = 9\pi$: beide Zeilen 0 (Der Fehler ist der Begriffsfehler, den die Aufgabe prüft).
+Einheit fehlt oder $\text{cm}$ statt $\text{cm}^2$: kein Abzug, aber anmerken.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Bruchterm kürzen und prüfen}{5 P}
+\begin{raster}
+(a) Zähler & 1\E & Erste binomische Formel rückwärts: $x^2 + 6x + 9 = (x + 3)^2$.\\
+(a) Nenner & 1\E & Ausklammern: $3x + 9 = 3(x + 3)$.\\[7pt]
+(a) Kürzen & 1 & $\dfrac{(x + 3)^2}{3(x + 3)} = \dfrac{x + 3}{3}$. Folgezeile nur, wenn ein gemeinsamer \emph{Faktor} gekürzt wird.\\[9pt]
+(b) Probe & 1 & $x = 2$: $\dfrac{4 + 12 + 9}{6 + 9} = \dfrac{25}{15} = \dfrac{5}{3}$ und $\dfrac{2 + 3}{3} = \dfrac{5}{3}$ \checkmark. Beide Werte nötig. Folgezeile: Wer mit dem eigenen falschen Ergebnis richtig rechnet und richtig feststellt, dass die Werte \emph{nicht} übereinstimmen, erhält den Punkt (auch ohne (a) zu berichtigen).\\[5pt]
+(c) & 1 & Die $9$ ist oben und unten ein Summand, kein Faktor des ganzen Zählers und des ganzen Nenners. Kürzen heisst Zähler und Nenner durch dieselbe Zahl teilen; wer die $9$ streicht, zieht sie ab. Sinngemäss genügt: «Summand, kein Faktor» \emph{oder} eine Zahlenprobe, die den Unterschied zeigt (mit $x = 2$: $\tfrac{4 + 12}{6} = \tfrac{8}{3} \neq \tfrac{5}{3}$).\\
+\end{raster}
+\fehler{(a) Aus Summen gekürzt ($9$ gegen $9$, oder $3x$ gegen $6x$), ohne zu faktorisieren: alle drei (a)-Zeilen 0.
+(a) Zähler richtig, alles zu $\tfrac{1}{3}$ gekürzt (der Faktor $(x + 3)$ steht oben zweimal): Zeile «Kürzen» 0.
+(a) Ergebnis $\tfrac{x}{3} + 1$: gleichwertig, voll.
+(b) Nur den gekürzten Term ausgewertet: 0. Eigene Werte verschieden, aber «stimmt» behauptet: 0.
+(c) «Weil man das nicht darf» oder «weil $x$ nicht $-3$ sein darf»: 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G8}{Doppelbruch}{2 P}
+\begin{raster}
+Zähler & 1\E & Hauptnenner $6$: $\dfrac{2}{3} + \dfrac{1}{2} = \dfrac{4}{6} + \dfrac{3}{6} = \dfrac{7}{6}$.\\[7pt]
+Kehrwert, kürzen & 1 & $\dfrac{7}{6} \cdot \dfrac{9}{7} = \dfrac{9}{6} = \dfrac{3}{2}$. Folgezeile: mit dem eigenen Zähler richtig mit $\tfrac{9}{7}$ multipliziert und vollständig gekürzt. $1.5$ und $1\tfrac{1}{2}$ zählen.\\
+\end{raster}
+\textbf{Anderer Weg} (Zähler und Nenner des grossen Bruchs mit $18$ erweitern): 1 Punkt für $\dfrac{12 + 9}{14} = \dfrac{21}{14}$, 1 Punkt für $\dfrac{3}{2}$.
+\fehler{Zähler als $\tfrac{2 + 1}{3 + 2} = \tfrac{3}{5}$: Zeile «Zähler» 0; daraus richtig $\tfrac{3}{5} \cdot \tfrac{9}{7} = \tfrac{27}{35}$: Folgezeile 1.
+Mit $\tfrac{7}{9}$ multipliziert statt mit dem Kehrwert ($\tfrac{49}{54}$): Zeile «Kehrwert, kürzen» 0.
+Bei $\tfrac{63}{42}$, $\tfrac{21}{14}$ oder $\tfrac{9}{6}$ stehen geblieben: zweite Zeile 0 — verlangt ist der gekürzte Bruch.}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+23 – 26 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+17 – 22 P & Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+11 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 10 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1, G2 $\to$ Kapitel 1 (Struktur, verteilen, Gegenbeispiel); G3, G4 $\to$ Kapitel 2 (Bausteine, beide Richtungen); G5, G6 $\to$ Kapitel 3 (geschickt rechnen); G7, G8 $\to$ Kapitel 4 (Struktur-Fahrplan, Doppelbruch; fehlt in G7 die Faktorisierung: Kapitel 2).}\\\bottomrule
+\end{tabularx}
+\end{document}

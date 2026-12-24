@@ -416,6 +416,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Geometrie: Grundlagen', 'thema'),
     ('leitprogramme/diagramme.html', '▤',
      'Leitprogramm Diagramme', 'thema'),
+    ('leitprogramme/terme-strukturen.html', '▤',
+     'Leitprogramm Struktur-Blick auf Terme', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',
