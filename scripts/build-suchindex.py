@@ -410,6 +410,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Algebraische Terme', 'thema'),
     ('leitprogramme/zahlen-grundoperationen.html', '▤',
      'Leitprogramm Zahlen und Grundoperationen', 'thema'),
+    ('leitprogramme/datenanalyse-grundlagen.html', '▤',
+     'Leitprogramm Datenanalyse: Grundlagen', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

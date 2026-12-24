@@ -1,0 +1,94 @@
+% Gesamttest «Datenanalyse: Grundlagen» (GF 4.1) — Quelle des PDFs (python3 scripts/build-lp-pdf.py /datenanalyse-grundlagen/).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (24.12.2026; Proben in
+% scripts/lp/datenanalyse-grundlagen/seite.py). Kein \lt/\gt — pdfLaTeX kennt sie nicht.
+% Teile nach Kompetenz: A = K1 (Kapitel 1 und 2), B = K2 (Kapitel 3), C = K3 (Kapitel 4). Jede Aufgabe mit neuem
+% Zusammenhang, neuen Zahlen (Sperrliste FEST in seite.py) und anderer Bauart als die Kapitelaufgaben (Prüfung 24.12.2026):
+% G1 Fehlersuche an einer Zusammenfassung, G2 so gewählt, dass Abzählen in der Urliste andere Zahlen gibt als der Rang,
+% G3 Bereich ab Zeile 3 mit Fehlersuche (k zu gross) und Text in einer Zelle, G4 mit Messung (a), Auswahl und Frage (b, c)
+% und zu kleinem Umfang (d).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Datenanalyse: Grundlagen}
+\renewcommand{\lpteilgebiet}{4.1}
+\renewcommand{\lpbereich}{Grundlagenfach}
+\renewcommand{\lpfuss}{Gesamttest · 22 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 22
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 25 Minuten. \textbf{Hilfsmittel:} Ein Taschenrechner ist erlaubt, aber nicht nötig. Keine Tabellenkalkulation: Du sagst voraus, was die Formeln liefern.
+Schreib zu jeder Antwort eine kurze \textbf{Begründung} oder den Rechenweg auf.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Grundbegriffe}{Kapitel 1 und 2 · 10 Punkte}
+
+\begin{lpaufgabe}{G1}{Eine Zeitungsmeldung}{5 P}
+In einer Zeitung steht: «Im Kanton besuchen 3600 Lernende eine Berufsmaturitätsschule. 540 von ihnen wurden gefragt, wie lange ihr Schulweg dauert.»
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Eine Leserin fasst zusammen: «Die Grundgesamtheit sind die 540 Befragten. Der Stichprobenumfang ist 3600. Das Merkmal ist ‹25 Minuten›.» Alle drei Sätze sind falsch. Schreib jeden Satz richtig hin.
+\item Beim nächsten Mal sollen $20\,\%$ der Grundgesamtheit befragt werden. Wie viele Personen sind das mehr als diesmal?
+\item Die Zeitung titelt: «BM-Lernende in der ganzen Schweiz haben einen langen Schulweg.» Warum ist dieser Titel durch die Erhebung nicht gedeckt? Argumentiere mit einem Fachbegriff.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Urliste und Rang}{5 P}
+Bei einem Geschicklichkeitsspiel werden die Punktzahlen in der Reihenfolge der Versuche notiert:
+\[ 14;\quad 9;\quad 17;\quad 12;\quad 9;\quad 20;\quad 15;\quad 12;\quad 9 \]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Schreib die Rangliste auf.
+\item Welchen Rang hat der Wert $14$? Welcher Wert hat Rang $3$?
+\item Jemand sagt: «Die $17$ hat Rang $3$, denn sie ist die dritte Zahl der Liste.» Korrigiere und begründe.
+\item Wie viele Werte der Liste sind kleiner als $15$? Erkläre, wie du daraus ohne weiteres Abzählen den Rang von $15$ bekommst.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\needspace{16\baselineskip}
+\lpteil{Teil B · Tabellenkalkulation}{Kapitel 3 · 6 Punkte}
+
+\begin{lpaufgabe}{G3}{Schlafdauer in der Tabelle}{6 P}
+\begin{minipage}[t]{0.30\linewidth}\vspace{0pt}
+{\small\begin{tabular}{@{}r|l|c|@{}}
+ & \textsf{A} & \textsf{B}\\\hline
+1 & \multicolumn{2}{l|}{Umfrage Schlaf}\\\hline
+2 & Name & Schlaf [h]\\\hline
+3 & Ava & 7.5\\\hline
+4 & Björn & 6\\\hline
+5 & Chiara & 8\\\hline
+6 & Deniz & 6.5\\\hline
+7 & Eva & 7\\\hline
+8 & Finn & 6\\\hline
+9 & Gül & 9\\\hline
+10 & Hana & 8.5\\\hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.66\linewidth}\vspace{0pt}\raggedright
+Lernende haben notiert, wie lange sie geschlafen haben.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Wie heisst der Bereich, der genau alle Schlafdauern abdeckt? Was liefert \texttt{ANZAHL} über diesen Bereich?
+\item Was liefert \texttt{KKLEINSTE} über diesen Bereich mit $k = 4$? Zeig es an der Rangliste.
+\item Jemand will den grössten Wert finden und setzt in \texttt{KKLEINSTE} für $k$ die Zahl $9$ ein. Was zeigt die Zelle, und warum? Welches $k$ ist richtig, und was liefert die Formel dann?
+\item Deniz tippt in seine Zelle «6.5 h» statt 6.5. Was liefern \texttt{ANZAHL} und \texttt{KKLEINSTE} mit $k = 4$ jetzt?
+\end{enumerate}
+\end{minipage}
+\lpplatz{9}
+\end{lpaufgabe}
+
+\lpteil{Teil C · Datengewinnung und Datenqualität}{Kapitel 4 · 6 Punkte}
+
+\begin{lpaufgabe}{G4}{Die Umfrage des Schülerrats}{6 P}
+Eine Schule hat 900 Lernende. Der Schülerrat stellt in der Mittagspause einen Stand vor den Haupteingang. Wer will, füllt einen Zettel aus mit der Frage: «Findest du nicht auch, dass der Unterricht später beginnen sollte?» Am Ende liegen 108 Zettel im Korb. Der Schülerrat zählt 81 Ja und schreibt: «$75\,\%$ unserer Schule wollen einen späteren Beginn.»
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Einige Zettel sind undeutlich angekreuzt. Ein Mitglied zählt 81 Ja, ein anderes zählt dieselben Zettel nach und kommt auf 77. Welche Anforderung an eine Messung ist hier verletzt? Begründe in einem Satz.
+\item Nenne zwei Schwächen dieser Erhebung, die von verschiedener Art sind, und erkläre je in einem Satz, warum die Antworten dadurch anders ausfallen können als in der ganzen Schule.
+\item Mach zwei Vorschläge, die zwei verschiedene Schwächen der Erhebung beheben.
+\item Für eine zweite Umfrage schlägt ein Mitglied vor: «Wir losen 8 Lernende aus den Klassenlisten aus und fragen sie: ‹Wann sollte der Unterricht beginnen: früher, wie bisher oder später?›» Welche neue Schwäche hat dieser Plan? Begründe.
+\end{enumerate}
+\lpplatz{13}
+\end{lpaufgabe}
+\end{document}

@@ -1436,3 +1436,33 @@ zu 2a und 5c–5e; Bewertungspaket 6 Seiten, Umbruch nicht überarbeitet; bei «
 ### Hörprobe (liegt beim Auftraggeber)
 - [ ] Neu gesprochen: `kontrolle-darstellen` Frage 4 (Szene und alle Töne), `kontrolle-intervalle` gesprochene Frage 4. Verdacht aus der Abschrift: «drei Fünftel mal zehn Neuntel», «null Komma drei sieben fünf», «neun Zwanzigstel».
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+## Prüfung Datenanalyse: Grundlagen, GF 4.1 (24.12.2026)
+
+`leitprogramme/datenanalyse-grundlagen.html` (neu, Quelle `scripts/lp/datenanalyse-grundlagen/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 2 HOCH · 29 MITTEL · 35 NIEDRIG. Clips H1 vom Hauptagenten an der Quelle bestätigt.
+
+**Rechenfehler: keine.** Werkzeuge grün (`pruef-uebungen` 8 × 1000, `pruef-leiste` 4, `pruef-fragen` 4 ×, `pruef-clip`, `pruef-sims.mjs`, `pruef-sperre.mjs` 8 × 20 000).
+Die Aussagen zu ANZAHL, MIN, KKLEINSTE sind beurteilt, nicht in Excel/LibreOffice nachgestellt (beides hier nicht installiert).
+
+**Behoben 24.12.2026** (Bau-Agent): alle HOCH und MITTEL, fast alle NIEDRIG. Neu 195 min (Kap. 3: 45, Gesamttest 25). Offen: Stille am
+Szenenende in unveränderten Szenen; `sprechzeiten.py` nach dem Beheben nicht erneut gelaufen.
+
+### HOCH
+- [x] **H1 · `clips.py` `_plus` verwarf den Versatz bei Wortankern**: in `rangliste`/«Ordnen» sprangen alle zehn Karten gleichzeitig, statt zu wandern; ebenso die Stichproben-Punkte in `qualitaet` und `kontrolle-qualitaet` F4.
+- [x] **H2 · Bewertungspaket G4(b)**: «Umfang nur als Zusatz» zweideutig, «nur 12 % haben mitgemacht» nicht geregelt, 108 nach der eigenen Faustregel \(n \geq 30\) nicht zu klein. → Schwächen in vier Arten, tiefe Beteiligung zählt als Auswahl.
+
+### MITTEL (Auswahl)
+- [x] Simulation 1 nannte eine Vollerhebung «Stichprobe: n = 240», Kontrollfrage 4 wertete das als falsch. → «Vollerhebung: n = N».
+- [x] Gesamttest wiederholte Kapitelaufgaben bis zur selben Formel; G2(c) gab auch ohne Ordnen volle Punkte. → Test neu gebaut.
+- [x] Zufallsübungen, in denen der Hauptfehler unsichtbar blieb (Platz in der Urliste = Rang; verkürzter Bereich ohne Wirkung). → nur noch Fälle, die unterscheiden.
+- [x] «Wie wurde gemessen?» ohne eigene Szene; «repräsentativ» las sich wie «jede Zufallsstichprobe». → neue Szene, neu formuliert.
+- [x] «Prozentpunkte» benutzt, nie eingeführt; Auftrag, die Tabellenkalkulation wirklich zu öffnen, nur in einer zugeklappten Lösung.
+- [x] Rang bei gleichen Werten als «Vereinbarung in diesem Lehrmittel» formuliert (passt zu KKLEINSTE; `RANG.GLEICH` gibt denselben Rang).
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `qualitaet` ganz (7 Szenen); `rangliste` «Gleiche Werte»; `kontrolle-stichprobe` Frage 4 und Fragetöne 2, 4; `kontrolle-tabelle` Fragetöne 1, 5. Aussprache «K kleinste», «Min», «B zwei», «Suggestivfrage», einzelnes «n».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4) — hier besonders G4 (Textantworten).
+
+### Themenseite g4-1 (gemeldet, nicht geändert)
+- [ ] **Rang bei gleichen Werten**: aufeinanderfolgende Ränge (keine geteilten) — fachlicher Entscheid, zu bestätigen. Karte «Kategorial» sagt «zählen und ordnen» (stimmt für Augenfarbe nicht); «n ist die Anzahl der Werte» statt der Merkmalsträger; «Vollerhebung» und \(N\) fehlen; «wir» und „…".

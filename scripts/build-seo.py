@@ -440,6 +440,12 @@ SEITEN = {
    titel='Leitprogramm Zahlen und Grundoperationen — Zahlenmengen, Intervalle, Vorzeichen, Hierarchie',
    beschreibung='Leitprogramm zu Zahlen und Grundoperationen nach RLP GF 1.2: Zahlenmengen, Bruch–Dezimalzahl–Prozent, Runden, Intervalle, Vorzeichen, Betrag und Hierarchie der Operationen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Zahlenmengen', 'Intervall', 'Betrag', 'Hierarchie der Operationen', 'Leitprogramm']),
+ 'leitprogramme/datenanalyse-grundlagen.html': dict(
+   ort='Leitprogramm · Datenanalyse: Grundlagen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Datenanalyse: Grundlagen — Stichprobe, Rangliste, Tabellenkalkulation, Datenqualität',
+   beschreibung='Leitprogramm zu den Grundlagen der Datenanalyse nach RLP GF 4.1: Grundgesamtheit und Stichprobe, Urliste und Rangliste, Formeln der Tabellenkalkulation und Datenqualität beurteilen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Datenanalyse', 'Stichprobe', 'Rangliste', 'Tabellenkalkulation', 'Datenqualität', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',
