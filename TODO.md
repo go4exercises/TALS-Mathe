@@ -1324,3 +1324,58 @@ Nachgeprüft vom Hauptagenten: H1 (`clips.py:616`), H3 (`seite.js:411` `fam.valu
 - [x] Clips: gesprochene Gleichungen ohne Klammern (kontrolle-addition F3, kontrolle-drei F1 auch im Text); «\(6x+3y=9 = 3\cdot(…)\)» als Kette (kontrolle-faelle F2); «null gleich fünf» vs. Beispiel \(0=2\); «heissen gleiche Steigung»; orange Gerade ohne \(k\)-Marke (faelle); C5 Klammer beim Einsetzen fehlt in der richtigen Antwort; «wandert»; (I)/(II) im Fragetext kontrolle-schnittpunkt F1; «Lösungsmenge ist eins und zwei»; «|+2» fehlt (einsetzen «Lösen»); \(7=7\) zu spät; Vorwissensclip-Farben blau/orange anders belegt.
 - [x] PDFs: G3 Zeile 1 verlangt alle drei Lagen, Begründung über Eliminieren streichen; G4 «am kürzesten» knapp (Addition gleich kurz) — begründete Addition regeln; G1(b) «Verfahren deiner Wahl» vs. Probe; G5 Probe in geordneter Form; G6 Probe allein als Begründung; G7(b) Folgepunkt nach falschem k; Selbsteinschätzung ohne K1/K2; Layout Seite 3 halb leer, G8 allein, G1 wenig Linien.
 - [ ] Themenseite g2-3 (beim Bau gemeldet, nicht Teil des LP): 3×3-Beispiel schreibt \(\{(t \mid t \mid 6-2t) \mid t\in\mathbb{R}\}\) statt Doppelpunkt mit x; dasselbe Beispiel «mit dem Additionsverfahren» rechnet mit Einsetzen; Beschriftung G1/G2/G3 vs. (I)/(II) gemischt.
+
+## Prüfung Terme lesen, GF 1.1 (24.12.2026)
+
+`leitprogramme/arithmetik-grundlagen.html` (neu, Quelle `scripts/lp/arithmetik-grundlagen/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten (Seite, Clips, PDFs): 0 HOCH · 15 MITTEL · 32 NIEDRIG.
+
+**Rechenfehler: keine.** Werkzeuge grün (`pruef-uebungen` 9 × 1000, `pruef-leiste` 4, `pruef-fragen` 4 × alle, `pruef-clip`, eigener `pruef-sims.mjs`).
+
+**Behoben 24.12.2026** (Bau-Agent): alle 15 MITTEL, 28 von 32 NIEDRIG. Offen: Vortest prüft Dezimalzahlen und gleichartige Glieder nicht;
+Meldung «Erlaubt …» in Simulation 1 unerreichbar; Gesamttest prüft «erklären» und das Kommutativgesetz nicht.
+
+### MITTEL (Auswahl)
+- [x] **Sperrliste lückenhaft**: Zufallsübungen würfelten Gesamttest-Aufgaben (G4b–d). → maschinell erzeugt (150 Einträge), neues `pruef-sperre.mjs` (400 000 Würfe je Typ, 0 Treffer).
+- [x] **Verlangt, aber nie gezeigt**: \(5x - 3x = 2x\) (Zusammenfassen), Ausklammern in Schritten, «grösster gemeinsamer Faktor». → Festhalten Kap. 4.
+- [x] **«Summe oder Produkt?» verlangt drei Bausteine**, der Strukturbaum ist binär. → Festhalten Kap. 2 erklärt beides am selben Term.
+- [x] **Bild vor Ton**: Ergebnis stand in drei Szenen vor der Herleitung (Anker traf ein früheres gleiches Wort). → `@Wort#2`, Ergebnis erst mit der Marke.
+- [x] **Kontrollfrage wiederholte die Leistenaufgabe** direkt davor. → Leiste neu \(4\cdot(3+6)\).
+- [x] **Gesamttest**: 330-Fehler uneinheitlich bewertet; G3(b), G4(b), G4(c) neu (Wiederholungen von Kapitelaufgaben).
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `einfuehrung-rechengesetze` Szene «Hin und zurück»; Rückmeldungen `kontrolle-hauptoperation` F1/F3, `kontrolle-termwert` F3, `kontrolle-strukturbaum` F3. Aussprache «Minuend», «Subtrahend».
+- [ ] Bewertungspaket mit einer fehlerhaften Schülerlösung an einer KI erproben (§15 Punkt 4).
+
+## Prüfung Zehnerpotenzen und Quadratwurzeln, GF 1.4 (24.12.2026)
+
+`leitprogramme/zehnerpotenzen-quadratwurzeln.html` (neu, löst das ausgeblendete `potenzen.html` ab; Quelle
+`scripts/lp/zehnerpotenzen-quadratwurzeln/`), geprüft wie oben: 3 HOCH · 19 MITTEL · 28 NIEDRIG.
+
+**Rechenfehler: keine in Aufgaben und Lösungen; ein falscher Merksatz (H2).** Werkzeuge grün (`pruef-uebungen` 11 × 1000, `pruef-leiste` 5,
+`pruef-umformer`, `pruef-fragen` 5 × 9/9, `pruef-clip`).
+
+**Behoben 24.12.2026** (Bau-Agent): alle HOCH und MITTEL, NIEDRIG bis auf Stille an Szenenenden (Hörprobe). Gesamttest neu 25 P (A 12, B 9, C 4).
+
+### HOCH
+- [x] **H1 · P4 «Produkt potenzieren» abgefragt vor der Einführung** (Kontrollfrage \(2^3\cdot 5^3\), dazu im Beweis des Wurzelgesetzes benutzt). → eigene Szene «Gleiche Exponenten» im Einführungsclip, Festhalten Kap. 2, Merkbild.
+- [x] **H2 · Festhalten Kap. 3 «Wurzeln aus Zahlen, die keine Quadratzahlen sind, sind irrational»** — falsch (\(\sqrt{0.36} = 0.6\)). → «aus natürlichen Zahlen, die …».
+- [x] **H3 · Gesamttest G3 verlangt einen Sachansatz, den kein Kapitel übt.** → Aufgabe 2e (Sachaufgabe mit Division) und Beispiel im Festhalten.
+
+### MITTEL (Auswahl)
+- [x] Kapitelaufgaben wiederholten Clip-Beispiele und Kontrollfragen wörtlich (zehn Teilaufgaben neu); \(\sqrt{9+16}\) kam sechsmal vor.
+- [x] Clip «Achtung»: «nur bei gleicher Basis» galt so nicht für P4/P5. → neu gesprochen.
+- [x] Vorgelesene Antwortliste nannte die richtige Antwort immer zuerst. → Aufzählung aus dem Ton gestrichen (10 Fragen).
+- [x] Vergleichsregel der wissenschaftlichen Notation ohne «positiv und normiert».
+- [x] Sperrliste: maschinell aus allen festen Aufgaben abgeleitet (186 Schlüssel), 20 000 Würfe je Typ, 0 Treffer.
+- [x] Bei 360 px waren die Formeln der Gesetzestabellen abgeschnitten (beim Beheben gefunden).
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Fünf Clips ganz neu gesprochen (`potenzgesetze`, `zehnerpotenzen`, `kontrolle-potenzgesetze`, `kontrolle-wurzelgesetze`, `kontrolle-hierarchie`); neuer Text in «Gleiche Exponenten», «Achtung», «Vergleichen», zweimal «Merke», «Frage 3». Fragetöne neu: kontrolle-zehnerpotenzen F5, kontrolle-wurzel F1, kontrolle-wurzelgesetze F1/F2/F4/F5, kontrolle-hierarchie F1/F2/F3/F5.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+## Themenseiten 1.1–1.4: beim Bau der Leitprogramme gemeldet (24.12.2026)
+
+Nicht geändert (ausserhalb des Auftrags), zu entscheiden:
+- [ ] g1-1: \(-x^2\) heisst einmal «Negation einer Potenz», in A1 «Multiplikation mit \(-1\)»; Farbe der Hauptoperation uneinheitlich; A2 zählt «drei Summanden», der Strukturbaum ist binär.
+- [ ] g1-4: **Irrationalität «keine perfekten Quadrate» gilt nur für natürliche Zahlen** (wie H2 oben); Mini-Check schreibt \(m\cdot 10^n\), sonst \(a\cdot 10^n\); Warnkasten Hierarchie «prüfen … aus» statt «werten … aus»; Vergleichsregel ohne «positiv, normiert».

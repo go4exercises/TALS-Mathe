@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Terme lesen: Rechengesetze und das Distributivgesetz</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Arithmetik · Terme</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>24.12.2026</span></div>
+<div class="l hand mitte" data-at="0.40" data-out="18.04" data-anim="rise" style="left:150px;top:250px;font-size:78px;font-weight:600;color:var(--tinte)">Drei Rechengesetze</div>
+<div class="l m row" data-at="2.90" data-out="18.04" data-anim="rise" style="left:150px;top:390px;font-size:50px"><span>\(a + b = b + a \qquad a \cdot b = b \cdot a\)</span></div>
+<div class="l m row" data-at="6.06" data-out="18.04" data-anim="rise" style="left:150px;top:500px;font-size:50px"><span>\((a + b) + c = a + (b + c)\)</span></div>
+<div class="l hand" data-at="9.58" data-out="18.04" data-anim="rise" style="left:150px;top:610px;font-size:42px;color:var(--blau)">nur für Addition und Multiplikation</div>
+<div class="l m row" data-at="12.04" data-out="18.04" data-anim="rise" style="left:150px;top:720px;font-size:52px"><span>\(\fd{7 - 2 \neq 2 - 7}\)</span></div>
+<div class="l m row" data-at="24.50" data-out="36.44" data-anim="rise" style="left:150px;top:280px;font-size:56px"><span>\(3 \cdot (\fa{4} + \fb{2})\)</span></div>
+<div class="l hand" data-at="25.14" data-out="36.44" data-anim="rise" style="left:150px;top:370px;font-size:42px;color:var(--blau)">ein Produkt</div>
+<div class="l m row" data-at="29.75" data-out="36.44" data-anim="rise" style="left:150px;top:500px;font-size:56px"><span>\(= 3 \cdot \fa{4} + 3 \cdot \fb{2}\)</span></div>
+<div class="l hand" data-at="31.02" data-out="36.44" data-anim="rise" style="left:150px;top:590px;font-size:42px;color:var(--blau)">eine Summe</div>
+<div class="l m row" data-at="33.84" data-out="36.44" data-anim="rise" style="left:150px;top:720px;font-size:56px"><span>\(= 12 + 6 = \fc{18}\)</span></div>
+<div class="l graf" data-at="21.08" data-out="36.44" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fg706c5a70"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fg706c5a70)"><polygon points="119.6,454.4 417.2,454.4 417.2,231.2 119.6,231.2" fill="#1a4f8a" fill-opacity="0.16" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/><text x="82.4" y="354.0" font-size="40" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3</text><text x="268.4" y="208.9" font-size="40" font-style="normal" fill="#1a4f8a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">4</text><g class="fb" data-fbis="28.04"><polygon points="417.2,454.4 566.0,454.4 566.0,231.2 417.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.04" data-fbis="28.09"><polygon points="417.3,454.4 566.1,454.4 566.1,231.2 417.3,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.09" data-fbis="28.14"><polygon points="417.9,454.4 566.7,454.4 566.7,231.2 417.9,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.14" data-fbis="28.19"><polygon points="419.0,454.4 567.8,454.4 567.8,231.2 419.0,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.19" data-fbis="28.24"><polygon points="420.6,454.4 569.4,454.4 569.4,231.2 420.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.24" data-fbis="28.29"><polygon points="422.7,454.4 571.5,454.4 571.5,231.2 422.7,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.29" data-fbis="28.34"><polygon points="425.2,454.4 574.0,454.4 574.0,231.2 425.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.34" data-fbis="28.39"><polygon points="428.1,454.4 576.9,454.4 576.9,231.2 428.1,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.39" data-fbis="28.44"><polygon points="431.2,454.4 580.0,454.4 580.0,231.2 431.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.44" data-fbis="28.49"><polygon points="434.7,454.4 583.5,454.4 583.5,231.2 434.7,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.49" data-fbis="28.54"><polygon points="438.4,454.4 587.2,454.4 587.2,231.2 438.4,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.54" data-fbis="28.59"><polygon points="442.2,454.4 591.0,454.4 591.0,231.2 442.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.59" data-fbis="28.64"><polygon points="446.2,454.4 595.0,454.4 595.0,231.2 446.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.64" data-fbis="28.69"><polygon points="450.3,454.4 599.1,454.4 599.1,231.2 450.3,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.69" data-fbis="28.75"><polygon points="454.4,454.4 603.2,454.4 603.2,231.2 454.4,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.75" data-fbis="28.80"><polygon points="458.5,454.4 607.3,454.4 607.3,231.2 458.5,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.80" data-fbis="28.85"><polygon points="462.6,454.4 611.4,454.4 611.4,231.2 462.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.85" data-fbis="28.90"><polygon points="466.6,454.4 615.4,454.4 615.4,231.2 466.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.90" data-fbis="28.95"><polygon points="470.4,454.4 619.2,454.4 619.2,231.2 470.4,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="28.95" data-fbis="29.00"><polygon points="474.1,454.4 622.9,454.4 622.9,231.2 474.1,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.00" data-fbis="29.05"><polygon points="477.6,454.4 626.4,454.4 626.4,231.2 477.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.05" data-fbis="29.10"><polygon points="480.7,454.4 629.5,454.4 629.5,231.2 480.7,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.10" data-fbis="29.15"><polygon points="483.6,454.4 632.4,454.4 632.4,231.2 483.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.15" data-fbis="29.20"><polygon points="486.1,454.4 634.9,454.4 634.9,231.2 486.1,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.20" data-fbis="29.25"><polygon points="488.2,454.4 637.0,454.4 637.0,231.2 488.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.25" data-fbis="29.30"><polygon points="489.8,454.4 638.6,454.4 638.6,231.2 489.8,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.30" data-fbis="29.35"><polygon points="490.9,454.4 639.7,454.4 639.7,231.2 490.9,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.35" data-fbis="29.40"><polygon points="491.5,454.4 640.3,454.4 640.3,231.2 491.5,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="29.40"><polygon points="491.6,454.4 640.4,454.4 640.4,231.2 491.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fbis="28.04"><text x="491.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.04" data-fbis="28.09"><text x="491.7" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.09" data-fbis="28.14"><text x="492.3" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.14" data-fbis="28.19"><text x="493.4" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.19" data-fbis="28.24"><text x="495.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.24" data-fbis="28.29"><text x="497.1" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.29" data-fbis="28.34"><text x="499.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.34" data-fbis="28.39"><text x="502.5" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.39" data-fbis="28.44"><text x="505.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.44" data-fbis="28.49"><text x="509.1" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.49" data-fbis="28.54"><text x="512.8" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.54" data-fbis="28.59"><text x="516.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.59" data-fbis="28.64"><text x="520.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.64" data-fbis="28.69"><text x="524.7" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.69" data-fbis="28.75"><text x="528.8" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.75" data-fbis="28.80"><text x="532.9" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.80" data-fbis="28.85"><text x="537.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.85" data-fbis="28.90"><text x="541.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.90" data-fbis="28.95"><text x="544.8" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="28.95" data-fbis="29.00"><text x="548.5" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.00" data-fbis="29.05"><text x="552.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.05" data-fbis="29.10"><text x="555.1" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.10" data-fbis="29.15"><text x="558.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.15" data-fbis="29.20"><text x="560.5" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.20" data-fbis="29.25"><text x="562.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.25" data-fbis="29.30"><text x="564.2" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.30" data-fbis="29.35"><text x="565.3" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.35" data-fbis="29.40"><text x="565.9" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="29.40"><text x="566.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="zt" data-ein="29.75"><text x="268.4" y="354.0" font-size="38" font-style="normal" fill="#1a4f8a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 4</text></g><g class="zt" data-ein="29.75"><text x="566.0" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g></g><path data-fenster="-1.5,8.5,-4,6,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="36.94" data-out="56.55" data-anim="rise" style="left:150px;top:280px;font-size:52px"><span>\(a \cdot (b + c) = a \cdot b + a \cdot c\)</span></div>
+<div class="l hand" data-at="41.85" data-out="56.55" data-anim="rise" style="left:150px;top:410px;font-size:44px;color:var(--blau)">→ ausmultiplizieren:<br>Produkt wird Summe</div>
+<div class="l hand" data-at="45.61" data-out="56.55" data-anim="rise" style="left:150px;top:580px;font-size:44px;color:var(--blau)">← ausklammern:<br>Summe wird Produkt</div>
+<div class="l m row" data-at="49.69" data-out="52.33" data-anim="rise" style="left:150px;top:730px;font-size:50px"><span>\(6x + 15\)</span></div>
+<div class="l m row" data-at="52.03" data-out="56.55" data-anim="rise" style="left:150px;top:730px;font-size:50px"><span>\(6x + 15 = 3 \cdot 2x + 3 \cdot 5\)</span></div>
+<div class="l m row" data-at="53.95" data-out="56.55" data-anim="rise" style="left:150px;top:830px;font-size:50px"><span>\(= \fc{3 \cdot (2x + 5)}\)</span></div>
+<div class="l graf" data-at="36.49" data-out="56.55" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fg24f50177"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fg24f50177)"><polygon points="119.6,454.4 417.2,454.4 417.2,231.2 119.6,231.2" fill="#1a4f8a" fill-opacity="0.16" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/><text x="82.4" y="354.0" font-size="40" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3</text><text x="268.4" y="208.9" font-size="40" font-style="normal" fill="#1a4f8a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">4</text><g class="fb" data-fbis="46.99"><polygon points="491.6,454.4 640.4,454.4 640.4,231.2 491.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="46.99" data-fbis="47.04"><polygon points="491.2,454.4 640.0,454.4 640.0,231.2 491.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.04" data-fbis="47.09"><polygon points="488.4,454.4 637.2,454.4 637.2,231.2 488.4,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.09" data-fbis="47.14"><polygon points="483.3,454.4 632.1,454.4 632.1,231.2 483.3,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.14" data-fbis="47.20"><polygon points="476.3,454.4 625.1,454.4 625.1,231.2 476.3,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.20" data-fbis="47.25"><polygon points="468.1,454.4 616.9,454.4 616.9,231.2 468.1,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.25" data-fbis="47.30"><polygon points="459.0,454.4 607.8,454.4 607.8,231.2 459.0,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.30" data-fbis="47.35"><polygon points="449.8,454.4 598.6,454.4 598.6,231.2 449.8,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.35" data-fbis="47.40"><polygon points="440.7,454.4 589.5,454.4 589.5,231.2 440.7,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.40" data-fbis="47.45"><polygon points="432.5,454.4 581.3,454.4 581.3,231.2 432.5,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.45" data-fbis="47.51"><polygon points="425.5,454.4 574.3,454.4 574.3,231.2 425.5,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.51" data-fbis="47.56"><polygon points="420.4,454.4 569.2,454.4 569.2,231.2 420.4,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.56" data-fbis="47.61"><polygon points="417.6,454.4 566.4,454.4 566.4,231.2 417.6,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="47.61"><polygon points="417.2,454.4 566.0,454.4 566.0,231.2 417.2,231.2" fill="#b85c00" fill-opacity="0.16" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fbis="46.99"><text x="566.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="46.99" data-fbis="47.04"><text x="565.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.04" data-fbis="47.09"><text x="562.8" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.09" data-fbis="47.14"><text x="557.7" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.14" data-fbis="47.20"><text x="550.7" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.20" data-fbis="47.25"><text x="542.5" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.25" data-fbis="47.30"><text x="533.4" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.30" data-fbis="47.35"><text x="524.2" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.35" data-fbis="47.40"><text x="515.1" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.40" data-fbis="47.45"><text x="506.9" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.45" data-fbis="47.51"><text x="499.9" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.51" data-fbis="47.56"><text x="494.8" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.56" data-fbis="47.61"><text x="492.0" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="fb" data-fvon="47.61"><text x="491.6" y="208.9" font-size="40" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text></g><g class="zt" data-ein="36.49"><text x="268.4" y="354.0" font-size="38" font-style="normal" fill="#1a4f8a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 4</text></g><g class="zt" data-ein="36.49"><g class="fb" data-fbis="46.99"><text x="566.0" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="46.99" data-fbis="47.04"><text x="565.6" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.04" data-fbis="47.09"><text x="562.8" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.09" data-fbis="47.14"><text x="557.7" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.14" data-fbis="47.20"><text x="550.7" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.20" data-fbis="47.25"><text x="542.5" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.25" data-fbis="47.30"><text x="533.4" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.30" data-fbis="47.35"><text x="524.2" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.35" data-fbis="47.40"><text x="515.1" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.40" data-fbis="47.45"><text x="506.9" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.45" data-fbis="47.51"><text x="499.9" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.51" data-fbis="47.56"><text x="494.8" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.56" data-fbis="47.61"><text x="492.0" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g><g class="fb" data-fvon="47.61"><text x="491.6" y="354.0" font-size="38" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 · 2</text></g></g></g><path data-fenster="-1.5,8.5,-4,6,760,760,8" d="" fill="none"/></svg></div>
+<div class="l hand mitte" data-at="56.95" data-out="69.51" data-anim="rise" style="left:150px;top:250px;font-size:72px;font-weight:600;color:var(--tinte)">Minus vor der Klammer</div>
+<div class="l m row" data-at="63.15" data-out="69.51" data-anim="rise" style="left:150px;top:400px;font-size:56px"><span>\(7 - (x - 2)\)</span></div>
+<div class="l m row" data-at="65.01" data-out="69.51" data-anim="rise" style="left:150px;top:510px;font-size:56px"><span>\(= 7 - x + 2\)</span></div>
+<div class="l m row" data-at="66.91" data-out="69.51" data-anim="rise" style="left:150px;top:620px;font-size:56px"><span>\(= \fc{9 - x}\)</span></div>
+<div class="l hand" data-at="60.47" data-out="69.51" data-anim="rise" style="left:150px;top:740px;font-size:42px;color:var(--blau)">Jedes Vorzeichen in der Klammer dreht.</div>
+<div class="l hand mitte" data-at="69.91" data-out="80.74" data-anim="rise" style="left:150px;top:250px;font-size:76px;font-weight:600;color:var(--tinte)">Zum Mitnehmen</div>
+<div class="l hand" data-at="70.71" data-out="80.74" data-anim="rise" style="left:150px;top:390px;font-size:44px;color:var(--blau)">vertauschen, umklammern: nur bei + und ·<br>\(a \cdot (b + c) = a \cdot b + a \cdot c\)<br>Minus vor der Klammer dreht jedes Vorzeichen</div>
+<div class="l hand mitte" data-at="81.14" data-out="86.80" data-anim="rise" style="left:150px;top:280px;font-size:86px;font-weight:600;color:var(--tinte)">Jetzt du</div>
+<div class="l hand" data-at="81.34" data-out="86.80" data-anim="rise" style="left:150px;top:430px;font-size:50px;color:var(--blau)">Erkunde diese Zusammenhänge<br>in der nachfolgenden Animation<br>und löse die Aufgaben.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/g1-1-lp-einfuehrung-rechengesetze.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 86.8;
+const SPRECHER = [{"bei": 0.4, "text": "Beim Addieren und beim Multiplizieren darfst du vertauschen: Das ist das Kommutativgesetz. Und du darfst Klammern versetzen: Das ist das Assoziativgesetz. Beim Subtrahieren und beim Dividieren gilt beides nicht. Sieben minus zwei ist fünf, zwei minus sieben ist minus fünf."}, {"bei": 18.44, "text": "Das dritte Gesetz verbindet mal und plus. Ein Rechteck mit der Höhe drei und der Breite vier plus zwei. Seine Fläche ist ein Produkt: drei mal Klammer vier plus zwei. Jetzt trennt ein Schnitt die beiden Teile. Dieselbe Fläche ist jetzt eine Summe: drei mal vier, plus drei mal zwei. Beide Male achtzehn."}, {"bei": 36.84, "text": "Dieses Gesetz heisst Distributivgesetz, und es gilt in beide Richtungen. Von links nach rechts multiplizierst du aus: Aus dem Produkt wird eine Summe. Von rechts nach links klammerst du aus: Die Teile rücken zusammen, aus der Summe wird ein Produkt. Zum Beispiel sechs x plus fünfzehn: Beide Glieder enthalten den Faktor drei. Er kommt vor die Klammer."}, {"bei": 56.95, "text": "Steht ein Minus vor der Klammer, multiplizierst du mit minus eins. Jedes Glied in der Klammer wechselt das Vorzeichen: Aus sieben minus Klammer x minus zwei wird sieben minus x plus zwei, also neun minus x."}, {"bei": 69.91, "text": "Zum Mitnehmen: Vertauschen und umklammern nur bei plus und mal. Das Distributivgesetz macht aus einem Produkt eine Summe und umgekehrt. Ein Minus vor der Klammer dreht jedes Vorzeichen."}, {"bei": 81.14, "text": "Jetzt du: Erkunde diese Zusammenhänge in der nachfolgenden Animation und löse die Aufgaben."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>

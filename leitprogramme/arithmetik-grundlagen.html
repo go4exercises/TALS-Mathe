@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitprogramm Terme lesen: Hierarchie, Struktur, Rechengesetze</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Leitprogramm zu Termen nach RLP GF 1.1: Hierarchie der Operationen, Hauptoperation, Strukturbaum, Termwert berechnen und Rechengesetze — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/leitprogramme/arithmetik-grundlagen.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Leitprogramm Terme lesen — Hierarchie, Struktur, Rechengesetze">
+<meta property="og:description" content="Leitprogramm zu Termen nach RLP GF 1.1: Hierarchie der Operationen, Hauptoperation, Strukturbaum, Termwert berechnen und Rechengesetze — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/leitprogramme/arithmetik-grundlagen.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/leitprogramme/arithmetik-grundlagen.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/leitprogramme/arithmetik-grundlagen.html",
+   "name": "Leitprogramm Terme lesen — Hierarchie, Struktur, Rechengesetze",
+   "description": "Leitprogramm zu Termen nach RLP GF 1.1: Hierarchie der Operationen, Hauptoperation, Strukturbaum, Termwert berechnen und Rechengesetze — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Term"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Hauptoperation"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Strukturbaum"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Rechengesetze"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Leitprogramm"
+    }
+   ],
+   "keywords": "Mathematik, Term, Hauptoperation, Strukturbaum, Rechengesetze, Leitprogramm",
+   "learningResourceType": "Leitprogramm",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+
+<link rel="stylesheet" href="../schriften.css">
+<!-- Die Seite erbt Farben, Karten und die Clip-Buehne von der Site.
+     Reihenfolge zaehlt: der eigene <style> unten gewinnt bei gleichem
+     Gewicht, das Leitprogramm behaelt also sein Layout. -->
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{
+  /* Die Palette kommt aus ../style.css — 20 Tokens, Wert fuer Wert dieselben.
+     Hier steht nur, was dort anders heisst oder fehlt. Damit kann sie nicht
+     mehr auseinanderlaufen. */
+  --karte:var(--weiss);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --papier:#171512; --papier-2:#1f1c17; --karte:#211e19; --weiss:#211e19;
+    --tinte:#f1ece1; --tinte-2:#b6ab97; --linie:#3a342a;
+    --blau:#8ab6e8; --blau-hell:#1b2a3d; --blau-rand:#3f6da3;
+    --gruen:#79c894; --gruen-hell:#162c1f; --gruen-rand:#3f8058;
+    --lila:#c3a0ec; --lila-hell:#251b33; --lila-rand:#7d5cae;
+    --orange:#e9a25e; --orange-hell:#33240f; --orange-rand:#9c6a2c;
+    --rot:#ef9393; --rot-hell:#331a1a; --rot-rand:#a35050;
+    --s:0 2px 10px rgba(0,0,0,.35); --sl:0 4px 22px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#171512; --papier-2:#1f1c17; --karte:#211e19; --weiss:#211e19;
+  --tinte:#f1ece1; --tinte-2:#b6ab97; --linie:#3a342a;
+  --blau:#8ab6e8; --blau-hell:#1b2a3d; --blau-rand:#3f6da3;
+  --gruen:#79c894; --gruen-hell:#162c1f; --gruen-rand:#3f8058;
+  --lila:#c3a0ec; --lila-hell:#251b33; --lila-rand:#7d5cae;
+  --orange:#e9a25e; --orange-hell:#33240f; --orange-rand:#9c6a2c;
+  --rot:#ef9393; --rot-hell:#331a1a; --rot-rand:#a35050;
+  --s:0 2px 10px rgba(0,0,0,.35); --sl:0 4px 22px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);
+  font-family:var(--serif);font-size:17px;line-height:1.62;
+  -webkit-text-size-adjust:100%}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.22;margin:0}
+a{color:var(--blau)}
+:focus-visible{outline:2.5px solid var(--lila-rand);outline-offset:2px;border-radius:3px}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+
+/* ---------- Gerüst ---------- */
+.huelle{max-width:1180px;margin:0 auto;padding:0 20px 100px}
+.raster{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:1000px){
+  .raster{grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+}
+.inhalt{min-width:0;max-width:70ch}
+
+/* ---------- Kopf ---------- */
+.kopf{border-bottom:1px solid var(--linie);background:var(--papier-2);
+  margin-bottom:44px;padding:0 20px}
+.kopf-innen{max-width:1180px;margin:0 auto;padding:30px 0 34px;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.marke{font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--tinte-2);margin:0 0 10px}
+.kopf h1{font-size:clamp(2rem,5.2vw,2.9rem);font-weight:700;letter-spacing:-.015em}
+.kopf .unter{font-family:var(--sans);color:var(--tinte-2);margin:10px 0 0;font-size:1rem;max-width:52ch}
+.kopf-rechts{font-family:var(--sans);font-size:.82rem;color:var(--tinte-2);text-align:right;
+  display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.themenschalter{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--tinte-2);
+  background:var(--karte);border:1px solid var(--linie);border-radius:999px;
+  padding:6px 13px;cursor:pointer}
+.themenschalter:hover{color:var(--tinte);border-color:var(--tinte-2)}
+
+/* ---------- Seitenschiene ---------- */
+.schiene{font-family:var(--sans);font-size:.87rem;margin-bottom:40px}
+@media(min-width:1000px){.schiene{position:sticky;top:22px;margin-bottom:0}}
+.schiene h2{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--tinte-2);margin-bottom:12px}
+.schiene ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.schiene a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:5px;
+  text-decoration:none;color:var(--tinte);border-left:2.5px solid transparent}
+.schiene a:hover{background:var(--papier-2)}
+.schiene a.aktiv{border-left-color:var(--lila-rand);background:var(--papier-2);font-weight:600}
+.schiene .nr{font-family:var(--mono);font-size:.76rem;color:var(--tinte-2);min-width:1.6em}
+.schiene .lekt{font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--tinte-2);margin:16px 0 5px;padding-left:8px}
+.fortschritt{margin-top:22px;padding-top:16px;border-top:1px solid var(--linie)}
+.balken{height:6px;background:var(--papier-2);border:1px solid var(--linie);border-radius:99px;overflow:hidden}
+.balken i{display:block;height:100%;background:var(--gruen-rand);width:0;transition:width .35s ease}
+.fortschritt p{margin:9px 0 0;font-size:.79rem;color:var(--tinte-2)}
+.fortschritt button{margin-top:10px;font-family:var(--sans);font-size:.75rem;color:var(--tinte-2);
+  background:none;border:none;padding:0;cursor:pointer;text-decoration:underline}
+
+/* ---------- Anleitung ---------- */
+.anleitung{background:var(--karte);border:1px solid var(--linie);border-radius:10px;
+  padding:22px 26px;margin-bottom:46px;box-shadow:var(--s)}
+.anleitung summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px}
+.anleitung summary::-webkit-details-marker{display:none}
+.anleitung summary::after{content:"";flex:none;margin-left:auto;width:.5em;height:.5em;
+  border-right:2px solid var(--tinte-2);border-bottom:2px solid var(--tinte-2);
+  transform:translateY(-.15em) rotate(45deg);transition:transform .2s}
+.anleitung[open] summary::after{transform:translateY(.1em) rotate(-135deg)}
+.anleitung h2{font-size:1.12rem}
+.anleitung ol{margin:12px 0 0;padding-left:1.25em;font-family:var(--sans);font-size:.94rem;color:var(--tinte-2)}
+.anleitung li{margin:6px 0}
+.anleitung li b{color:var(--tinte)}
+
+/* ---------- Lektionsband ---------- */
+.band{display:flex;align-items:center;gap:14px;margin:56px 0 30px}
+.band:first-of-type{margin-top:8px}
+.band .strich{flex:1;height:1px;background:var(--linie)}
+.band span{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--tinte-2);white-space:nowrap}
+
+/* ---------- Kapitel ---------- */
+.kap{margin-bottom:52px;scroll-margin-top:20px}
+.kap-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.marker{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.04em;
+  padding:3px 8px;border-radius:4px;background:var(--papier-2);color:var(--tinte-2)}
+.abz{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.05em;
+  padding:3px 9px;border-radius:999px;border:1px solid}
+.abz-gf{color:var(--blau);border-color:var(--blau-rand);background:var(--blau-hell)}
+.abz-sf{color:var(--lila);border-color:var(--lila-rand);background:var(--lila-hell)}
+.zeit{font-family:var(--sans);font-size:.78rem;color:var(--tinte-2)}
+.kap h2{font-size:1.62rem;font-weight:700;letter-spacing:-.01em}
+.ziel{font-family:var(--sans);font-size:.95rem;color:var(--tinte-2);
+  border-left:2.5px solid var(--linie);padding-left:13px;margin:12px 0 22px}
+.kap h3{font-family:var(--sans);font-size:1rem;font-weight:700;margin:30px 0 10px}
+.kap p{margin:0 0 14px}
+
+/* ---------- Clipkarte ---------- */
+.clipkarte{margin:22px 0 26px}
+.clip-start{display:flex;width:100%;align-items:center;gap:15px;text-align:left;cursor:pointer;
+  background:var(--lila-hell);border:1px solid var(--lila-rand);border-radius:10px;
+  padding:14px 17px;font-family:var(--sans);color:var(--tinte)}
+.clip-start:hover{box-shadow:var(--sl)}
+.clip-play{flex:none;width:38px;height:38px;border-radius:50%;background:var(--lila);color:#fff;
+  display:grid;place-items:center;font-size:.9rem;padding-left:3px}
+:root[data-theme="dark"] .clip-play,
+:root:not([data-theme="light"]) .clip-play{color:#171512}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .clip-play{color:#fff}}
+.clip-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.clip-titel{font-weight:600;font-size:.97rem;line-height:1.32}
+.clip-quelle{font-size:.75rem;color:var(--tinte-2);letter-spacing:.03em}
+.clip-zeit{font-family:var(--mono);font-size:.8rem;color:var(--tinte-2);flex:none}
+@media(max-width:720px){
+}
+
+/* ---------- Merkkasten, Beispiele, Warnung ---------- */
+.merk{background:var(--blau-hell);border:1px solid var(--blau-rand);border-left-width:4px;
+  border-radius:8px;padding:16px 20px;margin:20px 0}
+.merk .titel{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--blau);margin-bottom:8px}
+.merk p:last-child{margin-bottom:0}
+.warn{background:var(--orange-hell);border:1px solid var(--orange-rand);border-left-width:4px;
+  border-radius:8px;padding:16px 20px;margin:20px 0}
+.warn .titel{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.warn p:last-child{margin-bottom:0}
+
+table.gesetze{width:100%;border-collapse:collapse;margin:18px 0;font-size:.97rem}
+.tabhuelle{overflow-x:auto}
+table.gesetze th,table.gesetze td{border-bottom:1px solid var(--linie);padding:9px 10px;text-align:left;vertical-align:middle}
+table.gesetze th{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--tinte-2)}
+table.gesetze td:first-child{font-family:var(--mono);font-size:.82rem;color:var(--tinte-2);white-space:nowrap;width:1%}
+table.gesetze td.wort{font-family:var(--sans);font-size:.88rem;color:var(--tinte-2)}
+
+.beisp{margin:18px 0;border:1px solid var(--linie);border-radius:8px;background:var(--karte);overflow:hidden}
+.beisp .kopfz{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--tinte-2);background:var(--papier-2);
+  padding:7px 16px;border-bottom:1px solid var(--linie)}
+.beisp ul{list-style:none;margin:0;padding:12px 16px;display:flex;flex-direction:column;gap:9px}
+.beisp li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.beisp .schritt{font-family:var(--sans);font-size:.82rem;color:var(--tinte-2)}
+
+/* ---------- Selbsttest ---------- */
+.test{border:1.5px solid var(--gruen-rand);border-radius:11px;background:var(--karte);
+  margin:30px 0 0;overflow:hidden}
+.test-kopf{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+  background:var(--gruen-hell);padding:11px 18px;border-bottom:1px solid var(--gruen-rand)}
+.test-kopf h3{font-family:var(--sans);font-size:.94rem;font-weight:700;color:var(--gruen);margin:0}
+.test-kopf .werkz{display:flex;gap:14px;align-items:center;font-family:var(--sans);font-size:.78rem}
+.test-kopf button{font-family:var(--sans);font-size:.78rem;background:none;border:none;
+  color:var(--gruen);cursor:pointer;text-decoration:underline;padding:0}
+.test-kopf label{display:flex;gap:6px;align-items:center;color:var(--tinte-2);cursor:pointer}
+.aufg{list-style:none;margin:0;padding:6px 18px 18px}
+.aufg>li{border-bottom:1px dotted var(--linie);padding:11px 0}
+.aufg>li:last-child{border-bottom:none;padding-bottom:2px}
+.frage{display:flex;gap:11px;align-items:baseline}
+.frage .nr{font-family:var(--mono);font-size:.83rem;font-weight:700;color:var(--gruen);
+  flex:none;min-width:2.4em}
+.frage .pkt{font-family:var(--mono);font-size:.72rem;color:var(--tinte-2);
+  flex:none;min-width:3.4em;margin-left:-4px}
+.frage .txt{flex:1;min-width:0}
+details.loes{margin:7px 0 0 calc(5.8em + 11px)}
+details.loes summary{font-family:var(--sans);font-size:.79rem;color:var(--tinte-2);
+  cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center;
+  border:1px solid var(--linie);border-radius:999px;padding:2px 11px}
+details.loes summary::-webkit-details-marker{display:none}
+details.loes summary:hover{border-color:var(--gruen-rand);color:var(--gruen)}
+details.loes[open] summary{color:var(--gruen);border-color:var(--gruen-rand)}
+details.loes .inhaltbox{border-left:2.5px solid var(--gruen-rand);padding:6px 0 2px 13px;margin-top:9px}
+details.loes .inhaltbox p{margin:0 0 7px}
+details.loes .inhaltbox p:last-child{margin-bottom:0}
+.komm{font-family:var(--sans);font-size:.87rem;color:var(--tinte-2)}
+
+/* ---------- Gesamttest ---------- */
+.gesamt{border:2px solid var(--tinte-2);border-radius:12px;background:var(--karte);
+  padding:0;overflow:hidden;margin-top:20px}
+.gesamt-kopf{background:var(--papier-2);padding:16px 20px;border-bottom:1px solid var(--linie)}
+.gesamt-kopf h2{font-size:1.4rem}
+.gesamt-kopf p{font-family:var(--sans);font-size:.88rem;color:var(--tinte-2);margin:7px 0 0}
+.gesamt-teil{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinte-2);padding:18px 20px 0}
+.gesamt .aufg{padding:6px 20px 16px}
+.summe{font-family:var(--mono);font-size:.76rem;color:var(--tinte-2);white-space:nowrap}
+.bewertung{margin:0;padding:16px 20px 20px;border-top:1px solid var(--linie);
+  font-family:var(--sans);font-size:.88rem;color:var(--tinte-2)}
+.bewertung table{width:100%;border-collapse:collapse;margin-top:8px}
+.bewertung td{padding:5px 8px;border-bottom:1px solid var(--linie)}
+.bewertung td:first-child{font-family:var(--mono);white-space:nowrap;width:1%;color:var(--tinte)}
+
+/* ---------- Fuss ---------- */
+.fuss{margin-top:64px;padding-top:20px;border-top:1px solid var(--linie);
+  font-family:var(--sans);font-size:.8rem;color:var(--tinte-2);
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .huelle{padding:0 15px 70px}
+  details.loes{margin-left:0}
+}
+@media print{
+  .schiene,.themenschalter,.clip-buehne,.test-kopf .werkz{display:none}
+  .kap{break-inside:avoid}
+  details.loes{display:none}
+  body{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ── Fuss im Dunkelmodus ─────────────────────────────────────────
+   Kopf und Menue kommen ohne Nachhilfe aus: style.css faerbt seine
+   Flaechen mit --weiss, und das ist oben dunkel gesetzt. Nur der Fuss
+   braucht eine Regel — er benutzt --tinte als *Flaeche*, und die kippt
+   im Dunkelmodus mit dem Text nach hell. */
+:root[data-theme="dark"] .site-footer{
+  background:var(--papier-2); color:var(--tinte-2);
+  border-top:1px solid var(--linie);
+}
+:root[data-theme="dark"] .site-footer a{ color:var(--blau); }
+
+/* Das Lektionsband traegt `white-space:nowrap`. Auf schmalen Schirmen
+   laeuft ein laengerer Untertitel damit ueber den Rand hinaus — in der
+   Uebungspruefung derselbe Fall, dort mit derselben Zeile behoben. */
+@media(max-width:600px){ .band span{white-space:normal} }
+/* ════════ HOWTO-leitprogramme.md §6 — Fliesstext schmal, Arbeitsflaechen breit ════════
+   Vorher: .inhalt max-width 70ch (~620 px), .huelle 1180 px. Auf 1280 px blieben
+   rechts ~230 px leer. Jetzt begrenzen die Textelemente sich selbst, Beispiele,
+   Tabellen, Tests und Erkundungen nehmen die ganze Spalte, und .duo stellt zwei
+   zusammengehoerige Teile ab 1180 px nebeneinander. Quelltextreihenfolge =
+   Lesereihenfolge auf dem Handy. */
+.huelle,.kopf-innen{max-width:1440px}
+.inhalt{max-width:none}
+.kap>p,.kap>h2,.kap>h3,.ziel,.duo>div>p,.erkunden p,.erkunden ol{max-width:68ch}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px;align-items:start}
+.duo>*{min-width:0}
+@media(min-width:1180px){
+  .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .aufg.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:34px}
+  .aufg.zwei>li:nth-last-child(2):nth-child(odd){border-bottom:none}
+}
+.duo>.anleitung{margin-bottom:24px}
+.duo>.rlp-kompetenzen{margin:0 0 24px}
+.rlp-kompetenzen .rlp-fuss{font-family:var(--sans);font-size:.84rem;color:var(--tinte-2);margin:8px 0 0}
+
+/* Didaktische Farben nach STYLEGUIDE §5: Rot = Fehler/Achtung, Orange = Aufgabe.
+   Die Vorlage faerbte den Haeufigen Fehler orange; hier rot, damit das Orange
+   frei ist fuer den Erkundungsauftrag. */
+.warn{background:var(--rot-hell);border-color:var(--rot-rand)}
+.warn .titel{color:var(--rot)}
+.erkunden{background:var(--orange-hell);border:1px solid var(--orange-rand);border-left-width:4px;
+  border-radius:8px;padding:16px 20px;margin:20px 0}
+.erkunden .titel{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.erkunden ol{margin:6px 0 10px;padding-left:1.3em}
+.erkunden li{margin:4px 0}
+.erkunden p:last-child{margin-bottom:0}
+.notiz{font-family:var(--sans);font-size:.9rem;color:var(--tinte-2)}
+.ausf{font-family:var(--sans);font-size:.92rem;border-top:1px solid var(--linie);padding-top:12px;margin-top:26px}
+.knopf-link{font-family:var(--sans);font-size:.8rem;background:none;border:none;padding:0;
+  color:var(--tinte-2);text-decoration:underline;cursor:pointer}
+table.gesetze.formen td:first-child{font-family:var(--sans);font-size:.86rem;color:var(--tinte);
+  white-space:normal;width:auto;font-weight:600}
+table.gesetze.formen td:first-child .wort{font-weight:400}
+.weiter{margin-top:30px}
+.beisp .wert{flex:1;min-width:0}
+
+/* ---------- eingebettete Simulation (§8b) ---------- */
+.sim{margin:20px 0;background:var(--karte);border:1px solid var(--linie);border-radius:10px;
+  padding:14px 16px 12px}
+.sim > svg{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 10px}
+.sim-formel{font-family:var(--mono);font-size:1rem;text-align:center;padding:6px 8px;
+  background:var(--papier-2);border-radius:6px}
+.sim figcaption{font-family:var(--sans);font-size:.84rem;color:var(--tinte-2);text-align:center;margin-top:8px}
+.sl-row{display:flex;gap:10px;align-items:center;font-family:var(--sans);font-size:.9rem}
+.sl-row input[type=range]{flex:1}
+.sl-val{font-family:var(--mono);font-size:.86rem;min-width:2.6em}
+.sim .gitter{stroke:var(--linie);stroke-width:.6}
+.sim .achse{stroke:var(--tinte-2);stroke-width:1.2}
+.sim .skala{fill:var(--tinte-2);font-family:var(--sans);font-size:10px}
+.sim .normal{fill:none;stroke:var(--tinte-2);stroke-width:1.4;stroke-dasharray:5 4;opacity:.7}
+.sim .kurve{fill:none;stroke:var(--blau);stroke-width:2.6}
+.sim .scheitel{fill:var(--tinte)}
+.sim .s-text{fill:var(--tinte);font-family:var(--sans);font-size:12px;font-weight:600}
+
+/* ════════ Fassung 2 — «zuerst sehen» (HOWTO-leitprogramme.md §4, §8) ════════ */
+.phase{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tinte-2);margin:34px 0 8px;display:flex;align-items:center;gap:8px}
+.phase span{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;
+  background:var(--papier-2);border:1px solid var(--linie);color:var(--tinte);font-size:.9rem;letter-spacing:0}
+.sim-knoepfe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:8px 0 2px;
+  font-family:var(--sans);font-size:.8rem;color:var(--tinte-2)}
+.sim-knoepfe button,.formen-live button{font-family:var(--sans);font-size:.8rem;cursor:pointer;
+  background:var(--karte);color:var(--tinte);border:1px solid var(--linie);border-radius:999px;padding:4px 12px}
+.sim-knoepfe button.aktiv{background:var(--gruen-hell);border-color:var(--gruen-rand);color:var(--gruen);font-weight:700}
+.formen-live{display:flex;flex-direction:column;gap:5px}
+.formen-live button{border-radius:7px;display:flex;gap:10px;align-items:baseline;text-align:left;padding:6px 10px;
+  font-family:var(--mono);font-size:.86rem}
+.formen-live .fl-name{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;min-width:8.5em;color:var(--tinte-2)}
+.formen-live button[data-form="g"].aktiv{border-color:var(--blau-rand);background:var(--blau-hell)}
+.formen-live button[data-form="s"].aktiv{border-color:var(--gruen-rand);background:var(--gruen-hell)}
+.formen-live button[data-form="p"].aktiv{border-color:var(--orange-rand);background:var(--orange-hell)}
+.sim.treffer{border-color:var(--gruen-rand);box-shadow:0 0 0 2px var(--gruen-hell)}
+.sim .zielkurve{fill:none;stroke:var(--gruen);stroke-width:3;stroke-dasharray:7 5;opacity:.85}
+.sim .symachse{stroke:var(--tinte-2);stroke-width:1.3;stroke-dasharray:6 5}
+.p-s{fill:var(--gruen)} .p-g{fill:var(--blau)} .p-n{fill:var(--orange)} .p-geist{fill:var(--orange);opacity:.35}
+text.p-text{font-family:var(--sans);font-size:11.5px;font-weight:700}
+.sim .feld-rahmen{fill:none;stroke:var(--linie);stroke-dasharray:4 4}
+.sim .feld{fill:var(--gruen-hell);stroke:var(--gruen);stroke-width:2}
+.mini-reihe{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 6px calc(5.8em + 11px)}
+.beisp .mini-reihe{margin:10px 16px 0}
+svg.mini{width:128px;height:auto;background:var(--karte);border:1px solid var(--linie);border-radius:6px}
+svg.mini.gross{width:190px}
+svg.mini .kurve{fill:none;stroke:var(--blau);stroke-width:2.2}
+svg.mini .gitter{stroke:var(--linie);stroke-width:.5}
+svg.mini .achse{stroke:var(--tinte-2);stroke-width:1}
+svg.mini .skala{font-size:8px}
+svg.mini .mini-titel{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--tinte)}
+@media(max-width:600px){ .mini-reihe{margin-left:0} svg.mini{width:110px} }
+
+/* ---------- Üben mit Rückmeldung (Prototyp) ---------- */
+.uebung{border:1.5px solid var(--orange-rand);border-radius:11px;background:var(--karte);padding:12px 16px 14px;margin:14px 0}
+.ue-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--sans);font-size:.8rem;margin-bottom:6px}
+.ue-titel{font-weight:700;color:var(--orange)}
+.ue-serie{color:var(--tinte-2)}
+.ue-aufgabe{margin:6px 0 10px}
+.ue-zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:.95rem}
+.ue-eingabe input{width:4.2em;font-family:var(--mono);font-size:.95rem;padding:4px 6px;margin:0 3px;border:1.5px solid var(--linie);
+  border-radius:6px;background:var(--papier);color:var(--tinte);text-align:center}
+.ue-eingabe input:focus{outline:none;border-color:var(--orange-rand)}
+.ue-eingabe input.falsch{border-color:var(--rot-rand)}
+.ue-zeile button,.ue-weiter{font-family:var(--sans);font-size:.8rem;cursor:pointer;border-radius:999px;padding:4px 12px;
+  border:1px solid var(--orange-rand);background:var(--orange-hell);color:var(--tinte)}
+.ue-zeile .ue-neu{background:none;border-color:var(--linie);color:var(--tinte-2)}
+.ue-rueck{font-family:var(--sans);font-size:.9rem;margin-top:10px;border-radius:7px}
+.ue-rueck:empty{display:none}
+.ue-rueck.richtig{background:var(--gruen-hell);border-left:4px solid var(--gruen-rand);padding:8px 12px}
+.ue-rueck.falsch{background:var(--rot-hell);border-left:4px solid var(--rot-rand);padding:8px 12px}
+.ue-rueck.hinweis{background:var(--papier-2);padding:8px 12px}
+.ue-loes{margin-top:6px} .ue-loes summary{cursor:pointer;color:var(--tinte-2)}
+.uebung .ue-bild{display:block;margin:4px 0 6px}
+
+.fahrplan{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px;font-family:var(--sans);font-size:.78rem}
+.fahrplan span{padding:3px 10px;border-radius:999px;background:var(--papier-2);border:1px solid var(--linie);color:var(--tinte-2)}
+
+.pdf-weg{margin:14px 0 4px;display:flex;flex-direction:column;gap:10px;font-family:var(--sans);font-size:.92rem}
+.pdf-schritt{display:flex;gap:12px;align-items:flex-start}
+.pdf-schritt .nr{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;
+  background:var(--karte);border:1px solid var(--linie);font-weight:700}
+.pdf-knoepfe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.pdf-knopf{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--blau-hell);border:1px solid var(--blau-rand);
+  color:var(--tinte);text-decoration:none;font-weight:600}
+.pdf-knopf:hover{box-shadow:var(--sl)}
+.pdf-link{font-size:.85rem}
+
+/* ════════ Arithmetik/Algebra: Grundlagen (24.12.2026) — Kapitelmuster wie die anderen Leitprogramme ════════
+   Grundgerüst (Leiste, Übungen, Festhalten, PDF-Weg) wie im Leitprogramm Lineare Gleichungen. Neu: Term als
+   antippbare Zeile, Strukturbaum, Termpaare am Zahlenstrahl, Flächenmodell.
+   Farben: erster Baustein (linker Term) blau, zweiter Baustein (rechter Term) orange, Ergebnis grün, Fehler rot.
+   Die Hauptoperation steht ungefärbt (Tinte) zwischen ihren beiden farbigen Bausteinen. */
+.sim-gross{max-width:640px;margin:10px auto 6px}
+.sim-gross > svg{max-width:520px}
+.leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:9px 12px;border-radius:9px;
+  background:var(--orange-hell);border:1px solid var(--orange-rand);font-family:var(--sans);font-size:.92rem}
+.leiste .ls-nr{font-family:var(--mono);font-size:.78rem;color:var(--orange);font-weight:700}
+.leiste .ls-text{flex:1 1 260px;min-width:0}
+.leiste .ls-ok{color:var(--gruen);font-weight:700;font-size:1.1rem;min-width:1em}
+.leiste .ls-weiter,.leiste .ls-neu{font-family:var(--sans);font-size:.8rem;cursor:pointer;border-radius:999px;padding:4px 12px;
+  border:1px solid var(--linie);background:var(--karte);color:var(--tinte-2)}
+.leiste.geloest{background:var(--gruen-hell);border-color:var(--gruen-rand)}
+.leiste.geloest .ls-weiter{border-color:var(--gruen-rand);color:var(--tinte);font-weight:700}
+.leiste.fertig{background:var(--gruen-hell);border-color:var(--gruen-rand)}
+.kap-clip{max-width:640px}
+.kompetenzen ul{margin:10px 0 0;padding-left:1.25em;font-family:var(--sans);font-size:.92rem}
+.kompetenzen li{margin:5px 0}
+.kompetenzen .rlp-quelle{font-family:var(--sans);font-size:.8rem;color:var(--tinte-2);margin:8px 0 0}
+.sim .pfeil{fill:var(--tinte-2)}
+text.p-text{stroke:var(--karte);stroke-width:4px;paint-order:stroke;font-family:var(--sans);font-size:12px;font-weight:700}
+.sim-schalter{display:flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center;font-family:var(--sans);font-size:.82rem;color:var(--tinte-2);margin:2px 0 8px;cursor:pointer}
+.festhalten{display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px}
+@media(min-width:1180px){.festhalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pdf-weg{margin:14px 0 4px;display:flex;flex-direction:column;gap:10px;font-family:var(--sans);font-size:.92rem}
+.pdf-schritt{display:flex;gap:12px;align-items:flex-start}
+.pdf-schritt .nr{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:var(--karte);border:1px solid var(--linie);font-weight:700}
+.pdf-knopf{display:inline-block;margin-top:6px;padding:6px 14px;border-radius:999px;background:var(--blau-hell);border:1px solid var(--blau-rand);color:var(--tinte);text-decoration:none;font-weight:600}
+.ue-eingabe select{font-family:var(--sans);font-size:.88rem;padding:4px 6px;margin:0 3px;border:1.5px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte);max-width:100%}
+.ue-eingabe select:focus{outline:none;border-color:var(--orange-rand)}
+.sim-formel{line-height:1.6}
+.sim .sl-grp:not([class*="akz-"]) input[type=range]{accent-color:var(--tinte-2)}   /* x und a tragen keine Farbe: Blau und Orange gehören den beiden Bausteinen */
+.sim .senk{stroke:var(--tinte-2);stroke-width:1;stroke-dasharray:3 3}
+.p-loes{fill:var(--gruen)} .p-links{fill:var(--blau)} .p-rechts{fill:var(--orange)}
+.nb{white-space:nowrap}
+.tx-blau{color:var(--blau)} .tx-orange{color:var(--orange)} .tx-gruen{color:var(--gruen)}
+.sim-wahl{font-family:var(--sans);font-size:.88rem;padding:4px 8px;border:1.5px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte);max-width:100%}
+.wertetab{border-collapse:collapse;font-family:var(--sans);font-size:.9rem;margin:6px 0}
+.wertetab td,.wertetab th{border:1px solid var(--linie);padding:3px 10px;text-align:center}
+/* Term als Zeile: Zahlen, Variablen, Operationen (als Knopf, wo sie antippbar sind). */
+.term{font-family:var(--serif);font-size:1.2rem;line-height:2;white-space:nowrap}
+.term sup{font-size:.72em;line-height:0}
+.term .t-v{font-style:italic}
+.term .t-z.neu{color:var(--gruen);font-weight:700}
+.term .t-haupt{font-weight:800;padding:0 5px;border-bottom:2.5px solid var(--tinte)}
+.t-bruch{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.35;margin:0 3px}
+.t-bruch .t-zae,.t-bruch .t-nen{padding:0 4px}
+span.t-strich{display:block;align-self:stretch;border-top:1.5px solid currentColor;margin:2px 0}
+.t-wurzel{display:inline-flex;align-items:center;vertical-align:middle}
+.t-rad{border-top:1.5px solid currentColor;padding:0 4px;line-height:1.5}
+button.t-op{font-family:var(--serif);font-size:1em;line-height:1.25;cursor:pointer;min-width:1.7em;padding:1px 6px;margin:0 2px;border-radius:7px;
+  border:1.5px solid var(--linie);background:var(--papier-2);color:var(--tinte)}
+button.t-op:hover,button.t-op:focus-visible{border-color:var(--tinte);outline:none}
+button.t-strich{display:block;align-self:stretch;min-width:2.4em;height:15px;margin:3px 0;padding:0;
+  background:linear-gradient(var(--tinte),var(--tinte)) center/calc(100% - 8px) 1.5px no-repeat var(--papier-2)}
+button.t-hoch{font-size:.95em;min-width:1.5em;padding:0 5px}
+button.t-vz{min-width:1.4em}
+.tb-verlauf,.tb-term{padding:4px 14px;overflow-x:auto}
+.tb-verlauf{border:1px solid var(--linie);border-radius:9px;background:var(--karte);min-height:2.6em}
+.tb-verlauf:empty{display:none}
+.tb-zeile,.tb-term{display:flex;gap:8px;align-items:center}
+.tb-term{min-height:3em;margin-top:6px}
+.tb-term:empty{display:none}
+.tb-gl{flex:none;width:1em;color:var(--tinte-2);font-family:var(--serif);font-size:1.2rem}
+.tb-rueck{font-family:var(--sans);font-size:.9rem;margin-top:10px;border-radius:7px}
+.tb-rueck:empty{display:none}
+.tb-rueck.richtig{background:var(--gruen-hell);border-left:4px solid var(--gruen-rand);padding:8px 12px}
+.tb-rueck.falsch{background:var(--rot-hell);border-left:4px solid var(--rot-rand);padding:8px 12px}
+.tb-rueck.hinweis{background:var(--papier-2);padding:8px 12px}
+.tb-werkzeug{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.tb-werkzeug button{font-family:var(--sans);font-size:.8rem;cursor:pointer;border-radius:999px;padding:4px 12px;border:1px solid var(--linie);background:var(--karte);color:var(--tinte-2)}
+.tb-werkzeug button:disabled{opacity:.4;cursor:default}
+/* Strukturbaum: Hauptoperation zuoberst; linker Ast blau, rechter orange. */
+.sb-baum,.baum-fest{display:flex;justify-content:safe center;overflow-x:auto;padding:8px 2px 4px}
+.baum-fest{margin:8px 0}
+.sb-knoten{display:flex;flex-direction:column;align-items:center;position:relative;padding:0 5px;flex:none}
+.sb-kinder{display:flex;justify-content:center;align-items:flex-start;position:relative;margin-top:12px}
+.sb-kinder::before{content:'';position:absolute;top:-12px;left:50%;height:12px;border-left:1.5px solid var(--tinte-2)}
+.sb-kinder > .sb-knoten{padding-top:12px}
+.sb-kinder > .sb-knoten::before{content:'';position:absolute;top:0;left:0;right:0;border-top:1.5px solid var(--tinte-2)}
+.sb-kinder > .sb-knoten:first-child::before{left:50%}
+.sb-kinder > .sb-knoten:last-child::before{right:50%}
+.sb-kinder > .sb-knoten:only-child::before{display:none}
+.sb-kinder > .sb-knoten::after{content:'';position:absolute;top:0;left:50%;height:12px;border-left:1.5px solid var(--tinte-2)}
+.sb-kopf,.sb-kasten{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 9px;border-radius:9px;border:1.5px solid var(--linie);
+  background:var(--karte);color:var(--tinte);font-family:var(--sans)}
+.sb-kasten{display:block;border-style:dashed;padding:2px 8px}
+.sb-kopf .term,.sb-kasten.term{font-size:1.02rem;line-height:1.7}
+.sb-kasten.term{line-height:2}
+.sb-kopf .sb-teil{font-size:.92rem;color:var(--tinte-2)}
+.sb-op{font-family:var(--serif);font-weight:800;font-size:1.05rem;line-height:1.1}
+.sb-name{font-size:.7rem;color:var(--tinte-2);letter-spacing:.02em}
+.sb-kopf.f-a,.sb-kasten.f-a{border-color:var(--blau-rand);background:var(--blau-hell)}
+.sb-kopf.f-b,.sb-kasten.f-b{border-color:var(--orange-rand);background:var(--orange-hell)}
+button.sb-wahl{cursor:pointer}
+button.sb-wahl:hover,button.sb-wahl:focus-visible{border-color:var(--tinte);outline:none}
+/* Termpaare */
+.pa-zeile{overflow-x:auto;white-space:nowrap}
+.pa-zeile .term{font-size:1.05rem}
+.pa-x{font-family:var(--sans);font-size:.86rem;color:var(--tinte-2)}
+/* Flächenmodell */
+.fl-a{fill:var(--blau-hell)} .fl-b{fill:var(--orange-hell)} .fl-rest{fill:var(--gruen-hell)} .fl-weg{fill:var(--papier-2)}
+.fl-gitter{stroke:var(--linie);stroke-width:.6}
+.fl-rand{fill:none;stroke:var(--tinte);stroke-width:1.6}
+.fl-schnitt{stroke:var(--tinte-2);stroke-width:1.2;stroke-dasharray:4 3}
+.fl-text{font-family:var(--sans);font-size:12px;font-weight:600;fill:var(--tinte)}
+.fl-text.tx-blau{fill:var(--blau)} .fl-text.tx-orange{fill:var(--orange)}
+svg.mini-fl{display:block;width:100%;max-width:230px;margin:8px 0}
+.namen-tab{border-collapse:collapse;font-family:var(--sans);font-size:.88rem;margin:8px 0;width:100%}
+.namen-tab td,.namen-tab th{border-bottom:1px solid var(--linie);padding:4px 8px 4px 0;text-align:left;vertical-align:baseline}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<!-- Leitprogramm Arithmetik/Algebra: Grundlagen, Version 1.0 (24.12.2026). Gebaut aus
+     scripts/lp/arithmetik-grundlagen/seite.py — Änderungen dort, nicht in dieser Datei.
+     Grundlage: HOWTO-leitprogramme.md; Gerüst vom Leitprogramm Lineare Gleichungen.
+
+     RLP-BM 2030, Grundlagenfach, Lerngebiet 1 Arithmetik/Algebra, Teilgebiet 1.1 Grundlagen — die eine Kompetenz
+     wörtlich (Math-GL.pdf; gleich in der RLP-Box der Themenseite grundlagen/g1-1-grundlagen.html):
+       «Strukturen von algebraischen Ausdrücken erkennen und beim Berechnen sowie Umformen entsprechend
+        berücksichtigen»
+     Kein Vermerk «auch ohne Hilfsmittel» bei 1.1. Für die Kompetenzmatrix in vier Teile gegliedert:
+       K1  Strukturen erkennen: die Hierarchie der Operationen anwenden und die Hauptoperation bestimmen
+       K2  Strukturen erkennen: einen Term in Bausteine zerlegen (Strukturbaum) und die Bausteine benennen
+       K3  beim Berechnen berücksichtigen: Termwerte Stufe um Stufe berechnen, auch mit negativen Zahlen
+       K4  beim Umformen berücksichtigen: Kommutativ-, Assoziativ- und Distributivgesetz anwenden
+           (ausmultiplizieren, ausklammern), Äquivalenz mit Einsetzen prüfen
+
+     Kompetenzmatrix (Kompetenz | ohne HM? | Kapitel | Kapitelaufgaben | Gesamttest):
+       K1 | RLP ohne Vermerk; hier ohne TR lösbar | 1 | 1a–1e | G1
+       K2 | — (kein Rechnen)                      | 2 | 2a–2e | G2
+       K3 | RLP ohne Vermerk; hier ohne TR lösbar | 3 | 3a–3e | G3
+       K4 | RLP ohne Vermerk; hier ohne TR lösbar | 4 | 4a–4e | G4
+     Der Taschenrechner kommt nirgends vor: Die Zahlen sind klein, bewertet wird der Rechenweg.
+     Kompetenzdeckung: «Grundoperationen … unter Einhaltung der Regeln (Vorzeichenregeln, Hierarchie der Operationen)
+     durchführen (auch ohne Hilfsmittel)» steht im RLP bei Teilgebiet 1.2. K1 und K3 decken das mit ab, weil die
+     Themenseite 1.1 es auch tut; die Kompetenzbox sagt es.
+
+     Planung (Kapitel | Lernziel | Kompetenz | Clips | Tüfteln | Beispiel (Quelle) | Häufiger Fehler | min):
+       0 | Vorwissen prüfen | Sek I | kein Clip (1.1 ist das erste Teilgebiet) | — | — | — | 10
+       1 | Hierarchie, Hauptoperation | K1 | g1-1-lp-einfuehrung-hauptoperation, -kontrolle-hauptoperation | Auswerter, 9 Aufgaben | 2 + 3·4 = 14, 2·3² = 18, 10 − 3 + 2 = 9, 3·(x+2)² − 5 (Themenseite «Hierarchie», mit x = 2) | Punkt vor Strich, Potenz vor Punkt | 40
+       2 | Strukturbaum, Bausteine | K2 | g1-1-lp-einfuehrung-strukturbaum, -kontrolle-strukturbaum | Baum bauen und Baustein antippen, 7 Aufgaben | 3·(x+2)² − 5 (Themenseite «Strukturbäume»), 4x + 3x + 5 (Einstieg) | nach dem ersten Zeichen urteilen | 40
+       3 | Termwert berechnen | K3 | g1-1-lp-einfuehrung-termwert, -kontrolle-termwert | Termpaare am Zahlenstrahl, 7 Aufgaben | −x² und (−x)² mit x = 3 (Themenseite «Häufige Fehler») | Klammer beim Einsetzen, minus mal minus | 40
+       4 | Rechengesetze | K4 | g1-1-lp-einfuehrung-rechengesetze, -kontrolle-rechengesetze | Flächenmodell, 6 Aufgaben | a·(b+c) mit a = 3, b = 4, c = 2 (Themenseite «Flächenmodell») | nur erstes Glied, a − b vertauschen | 45
+       Gesamttest | 25
+     Zeiten: 10 + 40 + 40 + 40 + 45 + 25 = 200 min (≈ 4½ Lektionen à 45 min). Clips: 8 eigene.
+     Punkte: Vortest 10, Kapitel 12 · 12 · 12 · 13, Gesamttest 22 (G1 5, G2 5, G3 6, G4 6).
+
+     Kern: K1–K4. Keine Vertiefung.
+     Bewusst weggelassen: zwei Klammern (a+b)·(c+d) und binomische Formeln (Themenseite «Flächenmodell» zweite
+     Stufe, A7; → 1.3 Algebraische Terme); Faktorisieren über das Ausklammern einer Zahl hinaus (→ 1.3);
+     Potenz- und Wurzelgesetze (→ 1.4); Zahlenmengen (→ 1.2); Wurzeln in Strukturbäumen (die Wurzel kommt nur im
+     Auswerter als «klammert wie der Bruchstrich» vor); Sachaufgabe Brett (Themenseite A6, Modellieren → 2.M).
+
+     Konventionen wie auf der Themenseite: Hauptoperation = zuletzt ausgeführte Operation; vier Stufen Klammern,
+     Potenzen/Wurzeln, Punkt, Strich; Namen Summand, Minuend/Subtrahend, Faktor, Dividend/Divisor bzw.
+     Zähler/Nenner, Basis/Exponent; Dezimalpunkt; Malpunkt ausgeschrieben, wo die Struktur das Thema ist.
+     Widerspruch auf der Themenseite, hier so entschieden: −x² heisst dort in der Tabelle «Negation einer Potenz»,
+     in der Lösung von A1 «Multiplikation mit −1». Hier: «Vorzeichen» bzw. «Gegenzahl», als Regel «Potenz vor
+     Vorzeichen»; in Übungen zur Hauptoperation kommt kein Term mit führendem Minus vor.
+     Bewusst anders als auf der Themenseite: Dort färben die Animationen die Hauptoperation blau, das Flächenmodell
+     aber b blau und c orange. Hier trägt eine Farbe überall eine Bedeutung — erster Baustein (linker Term) blau,
+     zweiter Baustein (rechter Term) orange, Ergebnis grün, Fehler rot —, und die Hauptoperation steht ungefärbt
+     (Tinte, unterstrichen) zwischen ihren Bausteinen.
+
+     Muster je Kapitel: ① Einführungsclip → ② Tüfteln mit Aufgabenleiste → ③ Kontrollclip mit Fragen → Festhalten
+     → ④ Übungen mit Rückmeldung → ⑤ Aufgaben mit Lösungen. Gesamttest und Bewertungspaket nur als PDF aus LaTeX
+     (downloads/leitprogramme/arithmetik-grundlagen/*.tex). -->
+<header class="kopf">
+  <div class="kopf-innen">
+    <div>
+      <p class="marke">begreifbar.ch · Leitprogramm</p>
+      <h1>Terme lesen: Hierarchie, Struktur, Rechengesetze</h1>
+      <p class="unter">Zuschauen, antippen, kontrollieren, üben. Vier Kapitel zu je einer Lektion, dazu Vorwissen und Gesamttest — zusammen rund 200 Minuten.</p>
+    </div>
+    <div class="kopf-rechts">
+      <button class="themenschalter" type="button" id="themenschalter">Dunkel / Hell</button>
+      <span>Grundlagenfach 1.1</span>
+    </div>
+  </div>
+</header>
+
+<div class="huelle">
+<div class="raster">
+
+  <nav class="schiene" aria-label="Kapitelnavigation">
+    <h2 id="ablauf">Ablauf</h2>
+    <p class="lekt">Vorab</p>
+    <ol>
+      <li><a href="#k0"><span class="nr">0</span><span>Vorwissen</span></a></li>
+    </ol>
+    <p class="lekt">Kapitel</p>
+    <ol>
+      <li><a href="#k1"><span class="nr">1</span><span>Hauptoperation</span></a></li>
+      <li><a href="#k2"><span class="nr">2</span><span>Strukturbaum</span></a></li>
+      <li><a href="#k3"><span class="nr">3</span><span>Termwert</span></a></li>
+      <li><a href="#k4"><span class="nr">4</span><span>Rechengesetze</span></a></li>
+    </ol>
+    <p class="lekt">Abschluss</p>
+    <ol>
+      <li><a href="#gesamttest"><span class="nr">✓</span><span>Gesamttest</span></a></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="balken"><i id="balken-fuellung"></i></div>
+      <p id="fortschritt-text">0 von 5 Aufgabenblöcken bearbeitet</p>
+      <button type="button" id="fortschritt-reset">zurücksetzen</button>
+    </div>
+  </nav>
+
+  <main class="inhalt">
+
+    <div class="duo">
+      <details class="anleitung">
+        <summary><h2 id="so-arbeitest-du">So arbeitest du</h2></summary>
+        <ol>
+          <li><b>① Clip</b> anschauen.</li>
+          <li><b>② Tüfteln:</b> In Kapitel 1 und 2 tippst du im Term die Operation an, die dran ist. In Kapitel 3 und 4 ziehst du am Regler. Die Leiste stellt die Aufgaben und zeigt ✓, wenn eine gelöst ist.</li>
+          <li><b>③ Kontrollfragen:</b> Der Clip hält an. Erst antworten.</li>
+          <li><b>④ Üben</b> mit Rückmeldung, bis drei in Folge sitzen.</li>
+          <li><b>⑤ Aufgaben</b> auf Papier, dann Lösung aufklappen und abhaken.</li>
+        </ol>
+      </details>
+      <details class="anleitung kompetenzen">
+        <summary><h2 id="kompetenzen">Kompetenzen</h2></summary>
+        <p class="rlp-quelle">RLP-BM 2030, Grundlagenfach, Teilgebiet 1.1:</p>
+        <p>Strukturen von algebraischen Ausdrücken erkennen und beim Berechnen sowie Umformen entsprechend berücksichtigen</p>
+        <p class="rlp-quelle">Hier in vier Teile gegliedert:</p>
+        <ul>
+          <li><b>K1</b> die Hierarchie der Operationen anwenden und die Hauptoperation bestimmen — Kapitel 1</li>
+          <li><b>K2</b> einen Term in Bausteine zerlegen (Strukturbaum) und die Bausteine benennen — Kapitel 2</li>
+          <li><b>K3</b> Termwerte Stufe um Stufe berechnen, auch mit negativen Zahlen — Kapitel 3</li>
+          <li><b>K4</b> Terme mit Kommutativ-, Assoziativ- und Distributivgesetz umformen — Kapitel 4</li>
+        </ul>
+        <p class="rlp-quelle">Nicht hier, sondern später: zwei Klammern miteinander multiplizieren, binomische Formeln und Faktorisieren (Teilgebiet 1.3), Potenz- und Wurzelgesetze (Teilgebiet 1.4), Zahlenmengen (Teilgebiet 1.2).</p>
+        <p class="rlp-quelle">Die Hierarchie der Operationen und die Vorzeichenregeln nennt der Rahmenlehrplan bei Teilgebiet 1.2 (dort «auch ohne Hilfsmittel»). Hier sind sie die Grundlage, um die Struktur eines Terms zu erkennen.</p>
+      </details>
+    </div>
+
+    <section class="kap" id="k0">
+      <div class="kap-meta"><span class="marker">Kapitel 0</span><span class="abz abz-gf">Vorwissen · Sekundarstufe I</span><span class="zeit">≈ 10 min</span></div>
+      <h2 id="vorwissen">Vorwissen</h2>
+      <p class="ziel">Mit negativen Zahlen rechnen, Quadratzahlen kennen, die Namen der vier Grundoperationen und einen Wortlaut als Term schreiben — das bringst du aus der Sekundarstufe I mit. Teilgebiet 1.1 ist das erste des Lehrmittels, es baut auf keinem anderen auf.</p>
+<div class="test" data-test="t0">
+        <div class="test-kopf">
+          <h3>Vortest <span class="summe">· 10 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg zwei">
+          <li>
+            <div class="frage"><span class="nr">0a</span><span class="pkt">(2 P)</span><span class="txt">Berechne: \(-7 + 4\); \(3 - 8\); \((-3) \cdot (-5)\); \((-12) : 4\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(-3\); \(-5\); \(15\); \(-3\).</p><p class="komm">Negative Zahlen braucht Kapitel 3.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0b</span><span class="pkt">(2 P)</span><span class="txt">Berechne: \(7^2\); \(12^2\); \(2^3\); \(10^3\); \(\sqrt{81}\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(49\); \(144\); \(8\); \(1000\); \(9\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0c</span><span class="pkt">(2 P)</span><span class="txt">Wie heisst das Ergebnis einer Addition, einer Subtraktion, einer Multiplikation und einer Division?</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Summe, Differenz, Produkt, Quotient.</p><p class="komm">Mit diesen Namen arbeiten Kapitel 1 und 2.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0d</span><span class="pkt">(2 P)</span><span class="txt">Schreib als Term: «das Dreifache von \(x\), vermehrt um \(4\)»; «die Hälfte von \(x\)».</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(3 \cdot x + 4\); \(x : 2\) oder \(\dfrac{x}{2}\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0e</span><span class="pkt">(2 P)</span><span class="txt">Berechne \(4 \cdot 5 + 4 \cdot 2\) und \(4 \cdot 7\). Was fällt auf?</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(20 + 8 = 28\) und \(28\): gleich viel, denn \(5 + 2 = 7\).</p><p class="komm">Das ist das Distributivgesetz aus Kapitel 4.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="komm">Weniger als 7 von 10 Punkten: Wiederhole das Rechnen mit negativen Zahlen und die Quadratzahlen bis \(12^2\), bevor du mit Kapitel 1 beginnst — zum Beispiel mit dem <a href="../werkzeuge/rechentrainer.html#thema=reihenfolge,vorzeichen">Rechentrainer</a>.</p>
+    </section>
+    <section class="kap" id="k1">
+      <div class="kap-meta"><span class="marker">Kapitel 1</span><span class="abz abz-gf">GF 1.1 · K1</span><span class="zeit">≈ 40 min</span></div>
+      <h2 id="hierarchie">Hierarchie und Hauptoperation</h2>
+      <p class="ziel">Du rechnest einen Term in der richtigen Reihenfolge aus — Klammer, Potenz, Punkt, Strich — und bestimmst seine Hauptoperation: die Operation, die zuletzt ausgeführt wird.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-einfuehrung-hauptoperation.html" data-titel="Vier Stufen und die Hauptoperation">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Vier Stufen und die Hauptoperation</span></span>
+          <span class="clip-zeit">1:11</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln im Auswerter</p>
+      <figure class="sim sim-gross" id="sim1" aria-label="Auswerter: die Operation antippen, die als Nächstes dran ist">
+        <div class="leiste" aria-live="polite"></div>
+        <div class="tb-verlauf" aria-live="polite"></div>
+        <div class="tb-term"></div>
+        <div class="tb-rueck" aria-live="polite"></div>
+        <div class="tb-werkzeug"><button type="button" class="tb-neu">↺ Term von vorn</button></div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-kontrolle-hauptoperation.html" data-titel="Kontrollfragen zur Hauptoperation">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zur Hauptoperation</span></span>
+          <span class="clip-zeit">0:46</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Vier Stufen und die Hauptoperation</div>
+          <p>Ein <b>Term</b> ist ein Rechenausdruck aus Zahlen, Variablen, Operationszeichen und Klammern. Die Reihenfolge, in der gerechnet wird, ist festgelegt (Themenseite, Hierarchie):</p>
+          <ol>
+            <li><b>Klammern</b> — von innen nach aussen. Auch ein Bruchstrich und ein Wurzelzeichen klammern.</li>
+            <li><b>Potenzen und Wurzeln</b></li>
+            <li><b>Punktrechnung</b> — Multiplikation und Division</li>
+            <li><b>Strichrechnung</b> — Addition und Subtraktion</li>
+          </ol>
+          <p>Auf gleicher Stufe von links nach rechts: \(10 - 3 + 2 = 7 + 2 = 9\).</p>
+          <p>Die <b>Hauptoperation</b> ist die Operation, die <b>zuletzt</b> ausgeführt wird. Sie gibt dem Term den Namen: Summe, Differenz, Produkt, Quotient oder Potenz.</p>
+          <p>\[ 3 \cdot (2 + 2)^2 - 5 = 3 \cdot 4^2 - 5 = 3 \cdot 16 - 5 = 48 - 5 = 43 \]</p>
+          <p>Zuletzt wird subtrahiert: Der Term ist eine Differenz.</p>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Von links nach rechts durchrechnen: \(2 + 3 \cdot 4\) ist \(2 + 12 = 14\), nicht \(5 \cdot 4 = 20\). Punkt vor Strich.</p>
+          <p>Den Faktor mitpotenzieren: \(2 \cdot 3^2\) ist \(2 \cdot 9 = 18\), nicht \(6^2 = 36\). Potenz vor Punkt.</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <div class="duo">
+        <div class="uebung" data-typ="rechnen">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Stufe um Stufe rechnen</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="hauptop">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Hauptoperation bestimmen</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t1">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 1 <span class="summe">· 12 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">1a</span><span class="pkt">(3 P)</span><span class="txt">Berechne ohne Taschenrechner, eine Stufe pro Zeile: (a) \(7 + 3 \cdot 6\) (b) \(20 - 8 : 4 \cdot 2\) (c) \(5 \cdot 2^3 - 4\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(a) \(7 + 18 = 25\). (b) \(20 - 2 \cdot 2 = 20 - 4 = 16\). (c) \(5 \cdot 8 - 4 = 40 - 4 = 36\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1b</span><span class="pkt">(2 P)</span><span class="txt">Berechne: \((9 - 5)^2 : 8 + 3 \cdot (4 - 1)\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(4^2 : 8 + 3 \cdot 3 = 16 : 8 + 9 = 2 + 9 = 11\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1c</span><span class="pkt">(3 P)</span><span class="txt">Gib Hauptoperation und Namen des Terms an: (a) \(6 \cdot x - 5\) (b) \(6 \cdot (x - 5)\) (c) \((x - 5)^2\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(a) Zuletzt die Subtraktion: eine Differenz. (b) Zuletzt die Multiplikation: ein Produkt. (c) Zuletzt die Potenz: eine Potenz.</p><p class="komm">Dieselben Zeichen, andere Klammern — andere Hauptoperation.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1d</span><span class="pkt">(2 P)</span><span class="txt">Jemand rechnet: «\(24 : 4 \cdot 2 = 24 : 8 = 3\)». Was ist falsch? Rechne richtig.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Division und Multiplikation stehen auf derselben Stufe: von links nach rechts. \(24 : 4 \cdot 2 = 6 \cdot 2 = 12\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1e</span><span class="pkt">(2 P)</span><span class="txt">Setz in \(3 + 4 \cdot 5 - 2\) ein Klammerpaar so, dass der Wert (a) \(33\), (b) \(15\) ist. Welche Hauptoperation hat der Term jeweils?</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(a) \((3 + 4) \cdot 5 - 2 = 35 - 2 = 33\), Hauptoperation Subtraktion. (b) \(3 + 4 \cdot (5 - 2) = 3 + 12 = 15\), Hauptoperation Addition.</p><p class="komm">Ohne Klammer: \(3 + 20 - 2 = 21\).</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-1-grundlagen.html#hierarchie">Themenseite 1.1, Hierarchie der Operationen</a></p>
+    </section>
+    <section class="kap" id="k2">
+      <div class="kap-meta"><span class="marker">Kapitel 2</span><span class="abz abz-gf">GF 1.1 · K2</span><span class="zeit">≈ 40 min</span></div>
+      <h2 id="strukturbaum">Strukturbaum und Bausteine</h2>
+      <p class="ziel">Du zerlegst einen Term von der Hauptoperation aus in seine Bausteine, zeichnest den Strukturbaum und benennst die Bausteine: Summand, Minuend, Subtrahend, Faktor, Zähler, Nenner, Basis, Exponent.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-einfuehrung-strukturbaum.html" data-titel="Ein Term als Baum">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Ein Term als Baum</span></span>
+          <span class="clip-zeit">1:00</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim sim-gross" id="sim2" aria-label="Strukturbaum: von oben nach unten bauen und Bausteine benennen">
+        <div class="leiste" aria-live="polite"></div>
+        <div class="sb-baum" aria-live="polite"></div>
+        <div class="tb-rueck" aria-live="polite"></div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-kontrolle-strukturbaum.html" data-titel="Kontrollfragen zum Strukturbaum">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zum Strukturbaum</span></span>
+          <span class="clip-zeit">0:50</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Strukturbaum und Bausteine</div>
+          <p>Der <b>Strukturbaum</b> zeigt den Aufbau eines Terms: zuoberst die Hauptoperation, darunter ihre Bausteine, die selbst wieder Terme sind — bis unten nur noch Zahlen und Variablen stehen. Gerechnet wird von unten nach oben.</p>
+          <div class="baum-fest" data-term="3*(x+2)^2-5" aria-label="Strukturbaum von 3 mal Klammer x plus 2 hoch 2 minus 5: zuoberst die Differenz, links das Produkt, rechts die 5"></div>
+          <table class="namen-tab">
+            <tr><th>Term</th><th>Hauptoperation</th><th>Bausteine</th></tr>
+            <tr><td>Summe \(a + b\)</td><td>Addition</td><td>Summand, Summand</td></tr>
+            <tr><td>Differenz \(a - b\)</td><td>Subtraktion</td><td>Minuend, Subtrahend</td></tr>
+            <tr><td>Produkt \(a \cdot b\)</td><td>Multiplikation</td><td>Faktor, Faktor</td></tr>
+            <tr><td>Quotient \(a : b\) oder \(\tfrac{a}{b}\)</td><td>Division</td><td>Dividend, Divisor — beim Bruch Zähler, Nenner</td></tr>
+            <tr><td>Potenz \(a^n\)</td><td>Potenz</td><td>Basis, Exponent</td></tr>
+          </table>
+          <p>Eine Summe kann mehr als zwei Summanden haben, ein Produkt mehr als zwei Faktoren: \(4 \cdot x + 3 \cdot x + 5\) ist eine Summe aus drei Summanden.</p>
+          <div class="baum-fest" data-term="4*x+3*x+5" aria-label="Strukturbaum von 4 mal x plus 3 mal x plus 5: zuoberst eine Summe; ihr linker Baustein ist wieder eine Summe aus zwei Produkten, der rechte die 5"></div>
+          <p>Im Baum hat jede Operation genau zwei Bausteine: Unter dem obersten Plus hängt links wieder eine Summe. Plus und Plus stehen aber auf derselben Stufe — darum zählt man sie zusammen: drei Summanden \(4 \cdot x\), \(3 \cdot x\) und \(5\). Für Mal und Mal gilt dasselbe.</p>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Nach dem ersten Zeichen urteilen: \(2 \cdot x + 3 \cdot x\) beginnt mit einem Produkt, ist aber eine Summe — das Plus wird zuletzt ausgeführt.</p>
+          <p>Bausteine zerreissen: In \(5 \cdot (x + 3)^2\) ist die ganze Potenz \((x + 3)^2\) ein Faktor, nicht nur die Klammer.</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <div class="duo">
+        <div class="uebung" data-typ="baustein">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Wie heisst der Baustein?</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="ebenen">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Summe oder Produkt?</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t2">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 2 <span class="summe">· 12 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">2a</span><span class="pkt">(3 P)</span><span class="txt">Zeichne den Strukturbaum von \(7 - 3 \cdot x^2\) und benenne die beiden Bausteine der Hauptoperation.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Zuoberst die Subtraktion: eine Differenz. Minuend \(7\), Subtrahend \(3 \cdot x^2\) — ein Produkt aus dem Faktor \(3\) und der Potenz \(x^2\).</p>
+            <div class="baum-fest" data-term="7-3*x^2" aria-label="Strukturbaum"></div></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2b</span><span class="pkt">(2 P)</span><span class="txt">Der Baum zeigt nur Operationen und Blätter. Welcher Term gehört dazu? Was für ein Term ist es?</span></div>
+            <div class="baum-fest" data-term="(x+1)*3-x^2" data-ohne aria-label="Strukturbaum ohne Teilterme: zuoberst Differenz; links Produkt aus der Summe von x und 1 und der Zahl 3; rechts Potenz mit Basis x und Exponent 2"></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\((x + 1) \cdot 3 - x^2\). Zuoberst steht die Subtraktion: eine Differenz. Die Summe \(x + 1\) braucht die Klammer, weil sie unter dem Produkt hängt.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2c</span><span class="pkt">(3 P)</span><span class="txt">\(5 \cdot (x - 2)^2 + 7\): Nenne (a) die beiden Summanden, (b) die Faktoren des ersten Summanden, (c) Basis und Exponent der Potenz.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(a) \(5 \cdot (x - 2)^2\) und \(7\). (b) \(5\) und \((x - 2)^2\). (c) Basis \(x - 2\), Exponent \(2\).</p>
+            <div class="baum-fest" data-term="5*(x-2)^2+7" aria-label="Strukturbaum"></div></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2d</span><span class="pkt">(2 P)</span><span class="txt">Warum ist \(2 \cdot x + 3 \cdot x\) eine Summe, obwohl zwei Multiplikationen und nur eine Addition vorkommen?</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Entscheidend ist nicht, was am häufigsten vorkommt, sondern was zuletzt ausgeführt wird. Punkt vor Strich: Zuerst die beiden Produkte, zuletzt die Addition. Die Produkte sind die Summanden.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2e</span><span class="pkt">(2 P)</span><span class="txt">Schreib als Term und gib die Hauptoperation an: «Das Produkt aus \(4\) und der Summe von \(x\) und \(3\), vermindert um \(5\).»</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(4 \cdot (x + 3) - 5\). Zuletzt wird \(5\) subtrahiert: Hauptoperation Subtraktion, der Term ist eine Differenz.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-1-grundlagen.html#strukturbaum">Themenseite 1.1, Strukturbäume</a> und <a href="../grundlagen/g1-1-grundlagen.html#definition">Definition</a></p>
+    </section>
+    <section class="kap" id="k3">
+      <div class="kap-meta"><span class="marker">Kapitel 3</span><span class="abz abz-gf">GF 1.1 · K3</span><span class="zeit">≈ 40 min</span></div>
+      <h2 id="termwert">Termwert berechnen</h2>
+      <p class="ziel">Du setzt eine Zahl in einen Term ein — negative Zahlen in Klammern — und berechnest den Wert Stufe um Stufe. Du erklärst, warum \(-x^2\) und \((-x)^2\) verschiedene Terme sind und warum ein Bruchstrich klammert.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-einfuehrung-termwert.html" data-titel="Einsetzen: Die Struktur entscheidet">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Einsetzen: Die Struktur entscheidet</span></span>
+          <span class="clip-zeit">1:12</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim sim-gross" id="sim3">
+        <div class="leiste" aria-live="polite"></div>
+        <label class="sim-schalter">Termpaar <select class="sim-wahl" aria-label="Termpaar">
+          <option value="A" selected>A: −x² und (−x)²</option>
+          <option value="B">B: 2 · x² und (2 · x)²</option>
+          <option value="C">C: 2 + x · 3 und (2 + x) · 3</option>
+          <option value="D">D: (x + 6) / 2 und x + 6 / 2</option>
+        </select></label>
+        <div class="sim-formel" data-rolle="formel" aria-live="polite"></div>
+        <svg viewBox="0 0 320 96" role="img" aria-label="Zahlenstrahl mit den Werten der beiden Terme: erster Term blau oben, zweiter Term orange unten"></svg>
+        <div class="sl-row">
+          <div class="sl-grp"><label for="s3-x"><span class="var">x</span></label><input type="range" id="s3-x" data-p="x" min="-4" max="4" step="1" value="3"><span class="sl-val"></span></div>
+        </div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-kontrolle-termwert.html" data-titel="Kontrollfragen zum Termwert">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zum Termwert</span></span>
+          <span class="clip-zeit">0:52</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Termwert berechnen</div>
+          <ol>
+            <li><b>Einsetzen:</b> jede Variable durch die Zahl ersetzen, negative Zahlen in Klammern.</li>
+            <li><b>Stufe um Stufe</b> rechnen wie in Kapitel 1, eine Zeile pro Schritt.</li>
+          </ol>
+          <p>\(T(x)\), gelesen «T von x», ist ein Term mit der Variablen \(x\); \(T(-4)\) ist sein Wert für \(x = -4\).</p>
+          <p>\(T(x) = 3 \cdot x^2 - 5\) für \(x = -4\):</p>
+          <p>\[ T(-4) = 3 \cdot (-4)^2 - 5 = 3 \cdot 16 - 5 = 48 - 5 = 43 \]</p>
+          <p>Die Struktur entscheidet über den Wert:</p>
+          <ul>
+            <li>Für \(x = 3\): \(-x^2 = -(3^2) = -9\), aber \((-x)^2 = (-3)^2 = 9\). Potenz vor Vorzeichen.</li>
+            <li>Für \(x = 3\): \(2 \cdot x^2 = 2 \cdot 9 = 18\), aber \((2 \cdot x)^2 = 6^2 = 36\).</li>
+            <li>Für \(x = 4\): \(\dfrac{x + 6}{2} = \dfrac{10}{2} = 5\), aber \(x + \dfrac{6}{2} = 4 + 3 = 7\). Der Bruchstrich klammert Zähler und Nenner.</li>
+            <li>\(2 + x \cdot 3\) und \((2 + x) \cdot 3\) haben für kein \(x\) denselben Wert: Der Unterschied ist immer \(4\). Warum, zeigt Kapitel 4.</li>
+          </ul>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Die Klammer beim Einsetzen weglassen: Für \(x = -4\) ist \(x^2 = (-4)^2 = 16\). Wer \(-4^2\) schreibt, rechnet \(-16\).</p>
+          <p>Minus mal minus übersehen: \(10 - 2 \cdot (-3) = 10 + 6 = 16\), nicht \(4\).</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <div class="duo">
+        <div class="uebung" data-typ="termwert">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Termwert berechnen</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="minus-potenz">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Minus und Potenz</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t3">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 3 <span class="summe">· 12 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">3a</span><span class="pkt">(3 P)</span><span class="txt">Berechne \(T(x) = 2 \cdot x^2 - 3 \cdot x + 1\) für \(x = 3\) und für \(x = -2\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(T(3) = 2 \cdot 9 - 9 + 1 = 18 - 9 + 1 = 10\).</p><p>\(T(-2) = 2 \cdot (-2)^2 - 3 \cdot (-2) + 1 = 2 \cdot 4 + 6 + 1 = 15\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3b</span><span class="pkt">(2 P)</span><span class="txt">Berechne: \(-5^2\); \((-5)^2\); \(-2^3\); \((-2)^3\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(-25\); \(25\); \(-8\); \(-8\).</p><p class="komm">Bei ungeradem Exponenten bleibt das Minus auch mit Klammer: \((-2) \cdot (-2) \cdot (-2) = -8\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3c</span><span class="pkt">(2 P)</span><span class="txt">Berechne \(\dfrac{x + 9}{x - 1}\) für \(x = 3\) und für \(x = -3\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x = 3\): \(\dfrac{12}{2} = 6\). \(x = -3\): \(\dfrac{6}{-4} = -1.5\).</p><p class="komm">Zuerst Zähler und Nenner je für sich, dann teilen.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3d</span><span class="pkt">(3 P)</span><span class="txt">Jemand berechnet \(T(x) = 10 - x^2\) für \(x = -3\): «\(10 - (-3)^2 = 10 + 9 = 19\)». Was ist falsch? Rechne richtig.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Eingesetzt ist richtig. Dann gilt Potenz vor Strich: \((-3)^2 = 9\), und diese \(9\) wird subtrahiert: \(10 - 9 = 1\). Im Fehler wurde das Minus der Basis zweimal gebraucht — einmal beim Quadrieren, einmal als «minus mal minus».</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3e</span><span class="pkt">(2 P)</span><span class="txt">Warum haben \(2 \cdot x^2\) und \((2 \cdot x)^2\) für jedes \(x \neq 0\) verschiedene Werte?</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>In \(2 \cdot x^2\) wird nur \(x\) quadriert, dann verdoppelt. In \((2 \cdot x)^2\) wird das ganze Produkt quadriert: \((2 \cdot x) \cdot (2 \cdot x) = 4 \cdot x^2\), also das Doppelte von \(2 \cdot x^2\). Nur für \(x = 0\) sind beide \(0\).</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-1-grundlagen.html#hierarchie">Themenseite 1.1, Hierarchie (Häufige Fehler)</a> und <a href="../grundlagen/g1-1-grundlagen.html#aufgaben">Aufgabe A4</a></p>
+    </section>
+    <section class="kap" id="k4">
+      <div class="kap-meta"><span class="marker">Kapitel 4</span><span class="abz abz-gf">GF 1.1 · K4</span><span class="zeit">≈ 45 min</span></div>
+      <h2 id="gesetze">Rechengesetze: Struktur umbauen</h2>
+      <p class="ziel">Du formst Terme mit dem Kommutativ-, dem Assoziativ- und dem Distributivgesetz um: ausmultiplizieren macht aus einem Produkt eine Summe, ausklammern aus einer Summe ein Produkt. Du prüfst mit Einsetzen, ob zwei Terme äquivalent sein können.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-einfuehrung-rechengesetze.html" data-titel="Distributivgesetz: Produkt wird Summe">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Distributivgesetz: Produkt wird Summe</span></span>
+          <span class="clip-zeit">1:26</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim sim-gross" id="sim4">
+        <div class="leiste" aria-live="polite"></div>
+        <label class="sim-schalter">Bild <select class="sim-wahl" aria-label="Bild">
+          <option value="plus" selected>a · (b + c): zwei Flächen zusammen</option>
+          <option value="minus">a · (b − c): ein Streifen fällt weg</option>
+        </select></label>
+        <div class="sim-formel" data-rolle="formel" aria-live="polite"></div>
+        <svg viewBox="0 0 320 186" role="img" aria-label="Rechteck mit der Höhe a, geteilt in zwei Teilflächen mit den Breiten b und c"></svg>
+        <div class="sl-row">
+          <div class="sl-grp"><label for="s4-a"><span class="var">a</span></label><input type="range" id="s4-a" data-p="a" min="1" max="6" step="1" value="3"><span class="sl-val"></span></div>
+          <div class="sl-grp akz-blau"><label for="s4-b"><span class="var">b</span></label><input type="range" id="s4-b" data-p="b" min="1" max="6" step="1" value="4"><span class="sl-val"></span></div>
+          <div class="sl-grp akz-orange"><label for="s4-c"><span class="var">c</span></label><input type="range" id="s4-c" data-p="c" min="1" max="6" step="1" value="2"><span class="sl-val"></span></div>
+        </div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-1-lp-kontrolle-rechengesetze.html" data-titel="Kontrollfragen zu den Rechengesetzen">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zu den Rechengesetzen</span></span>
+          <span class="clip-zeit">0:57</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Rechengesetze</div>
+          <p>Zwei Terme sind <b>äquivalent</b>, wenn sie für jede erlaubte Einsetzung denselben Wert haben. Diese Gesetze formen einen Term in einen äquivalenten um:</p>
+          <ul>
+            <li><b>Kommutativgesetz</b> (vertauschen): \(a + b = b + a\) und \(a \cdot b = b \cdot a\)</li>
+            <li><b>Assoziativgesetz</b> (Klammern versetzen): \((a + b) + c = a + (b + c)\) und \((a \cdot b) \cdot c = a \cdot (b \cdot c)\)</li>
+            <li><b>Distributivgesetz:</b> \(a \cdot (b + c) = a \cdot b + a \cdot c\) und \(a \cdot (b - c) = a \cdot b - a \cdot c\)</li>
+          </ul>
+          <p>Kommutativ- und Assoziativgesetz gelten nur für Addition und Multiplikation. Eine Subtraktion schreibst du dafür als Addition der Gegenzahl: \(a - b = a + (-b)\).</p>
+          <p>Das Distributivgesetz wechselt die Struktur: links ein Produkt, rechts eine Summe.</p>
+          <p>\[ \underbrace{3 \cdot (2x + 5)}_{\text{Produkt}} \;\; \underset{\text{ausklammern}}{\overset{\text{ausmultiplizieren}}{\rightleftarrows}} \;\; \underbrace{6x + 15}_{\text{Summe}} \]</p>
+          <p>Ab hier steht \(2x\) für \(2 \cdot x\): Zwischen Zahl und Variable darf der Malpunkt fehlen.</p>
+          <p><b>Ausklammern</b> in drei Schritten, am Beispiel \(8x + 20\):</p>
+          <ol>
+            <li>Den grössten gemeinsamen Faktor suchen: Der grösste gemeinsame Teiler von \(8\) und \(20\) ist \(4\).</li>
+            <li>Jedes Glied als Produkt mit diesem Faktor schreiben und ihn vor die Klammer setzen: \(8x + 20 = 4 \cdot 2x + 4 \cdot 5 = 4 \cdot (2x + 5)\).</li>
+            <li>Probe durch Ausmultiplizieren: \(4 \cdot 2x + 4 \cdot 5 = 8x + 20\) ✓</li>
+          </ol>
+          <p>Minus vor der Klammer heisst mal \(-1\): \(7 - (x - 2) = 7 - x + 2 = 9 - x\).</p>
+          <p><b>Zusammenfassen:</b> Gleichartige Glieder sammelst du mit dem Distributivgesetz, rückwärts gelesen: \(5x - 3x = (5 - 3) \cdot x = 2x\). Vorher ordnest du mit dem Kommutativgesetz: \(6x + 4 - 2x + 9 = 6x - 2x + 4 + 9 = 4x + 13\).</p>
+          <p>Geschickt rechnen mit Kommutativ- und Assoziativgesetz: \(25 \cdot 17 \cdot 4 = 17 \cdot (25 \cdot 4) = 17 \cdot 100 = 1700\).</p>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Nur das erste Glied multiplizieren: \(3 \cdot (2x + 5)\) ist \(6x + 15\), nicht \(6x + 5\).</p>
+          <p>Bei der Subtraktion vertauschen: \(a - b\) und \(b - a\) sind Gegenzahlen, \(7 - 2 = 5\), aber \(2 - 7 = -5\).</p>
+          <p>Ein Gegenbeispiel genügt, um eine Umformung zu widerlegen: Für \(x = 0\) ist \(3 \cdot (x + 5) = 15\), aber \(3x + 5 = 5\).</p>
+          <p>Umgekehrt beweist eine Probe, die stimmt, noch nichts: \(x^2\) und \(2x\) sind für \(x = 2\) beide \(4\), für \(x = 3\) aber \(9\) und \(6\).</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <div class="duo">
+        <div class="uebung" data-typ="ausmultiplizieren">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Klammer auflösen</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="ausklammern">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Ausklammern</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="gesetz">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Welches Gesetz?</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t4">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 4 <span class="summe">· 13 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">4a</span><span class="pkt">(3 P)</span><span class="txt">Löse die Klammer auf und fasse zusammen: (a) \(4 \cdot (3x + 2)\) (b) \(-2 \cdot (x - 4)\) (c) \(7 - (x - 2)\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(a) \(12x + 8\). (b) \(-2x + 8\). (c) \(7 - x + 2 = 9 - x\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4b</span><span class="pkt">(2 P)</span><span class="txt">Klammere den grössten gemeinsamen Faktor aus: (a) \(12x + 18\) (b) \(15x - 10\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(a) \(6 \cdot (2x + 3)\). (b) \(5 \cdot (3x - 2)\).</p><p class="komm">Probe durch Ausmultiplizieren. Aus der Summe wird ein Produkt.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4c</span><span class="pkt">(3 P)</span><span class="txt">Vereinfache \(5 \cdot (x + 2) - 3 \cdot (x - 1)\) und mach die Probe mit \(x = 1\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(5x + 10 - 3x + 3 = 2x + 13\). Probe mit \(x = 1\): \(5 \cdot 3 - 3 \cdot 0 = 15\) und \(2 + 13 = 15\) ✓.</p><p class="komm">\(-3 \cdot (-1) = +3\): Das Minus vor der \(3\) gilt für beide Glieder der Klammer.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4d</span><span class="pkt">(2 P)</span><span class="txt">Schreib die ganze Fläche des Rechtecks als Produkt und als Summe und berechne sie auf beide Arten.</span></div>
+            <svg class="mini-fl" data-abc="4,5,2" aria-label="Rechteck mit der Höhe 4, geteilt in eine Teilfläche der Breite 5 und eine der Breite 2"></svg>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Produkt: \(4 \cdot (5 + 2) = 4 \cdot 7 = 28\). Summe: \(4 \cdot 5 + 4 \cdot 2 = 20 + 8 = 28\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4e</span><span class="pkt">(3 P)</span><span class="txt">Äquivalent oder nicht? Begründe mit einem Gesetz oder widerlege mit einem Gegenbeispiel: (a) \(2 \cdot (x + 3)\) und \(2x + 3\) (b) \((x + 1)^2\) und \(x^2 + 1\) (c) \(3x + 6\) und \(3 \cdot (x + 2)\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(a) Nicht äquivalent: Für \(x = 0\) ist \(2 \cdot 3 = 6\), aber \(0 + 3 = 3\). (b) Nicht äquivalent: Für \(x = 1\) ist \(2^2 = 4\), aber \(1 + 1 = 2\). (c) Äquivalent nach dem Distributivgesetz: \(3 \cdot (x + 2) = 3x + 6\).</p><p class="komm">Das Distributivgesetz verteilt einen Faktor auf eine Summe — keinen Exponenten.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-1-grundlagen.html#theorie">Themenseite 1.1, Rechengesetze</a></p>
+    </section>
+    <section class="kap" id="gesamttest">
+      <div class="gesamt">
+        <div class="gesamt-kopf">
+          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-gf">GF 1.1 · Kapitel 1–4</span><span class="zeit">≈ 25 min · 22 Punkte</span></div>
+          <h2 id="gesamttest-titel">Gesamttest</h2>
+          <div class="pdf-weg">
+            <div class="pdf-schritt"><span class="nr">1</span><div><b>Lösen</b> — auf Papier, mit Rechenweg. Die Zahlen sind so gewählt, dass du keinen Taschenrechner brauchst.<br>
+              <a class="pdf-knopf" href="../downloads/leitprogramme/arithmetik-grundlagen/gesamttest.pdf" download>⬇ Gesamttest (PDF)</a></div></div>
+            <div class="pdf-schritt"><span class="nr">2</span><div><b>Bewerten lassen</b> — Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem Bewertungspaket einer KI geben. Das Paket enthält die Musterlösung: erst danach öffnen.<br>
+              <a class="pdf-knopf" href="../downloads/leitprogramme/arithmetik-grundlagen/bewertungspaket.pdf" download>⬇ Bewertungspaket (PDF)</a></div></div>
+            <div class="pdf-schritt"><span class="nr">3</span><div><b>Gezielt wiederholen</b> — nach der Tabelle unten.</div></div>
+          </div>
+        </div>
+        <div class="bewertung">
+          <b>Selbsteinschätzung</b>
+          <table>
+            <tr><td>19 – 22 P</td><td>Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).</td></tr>
+            <tr><td>14 – 18 P</td><td>Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.</td></tr>
+            <tr><td>9 – 13 P</td><td>Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.</td></tr>
+            <tr><td>0 – 8 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
+          </table>
+          <p>Aufgabe → Kapitel: G1 → 1; G2 → 2; G3 → 3; G4 → 4</p>
+        </div>
+      </div>
+    </section>
+    <div class="fuss">
+      <span>Leitprogramm Terme lesen · Clips von mathe.begreifbar.ch</span>
+      <span>Raphael Arnold Kohler</span>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+  };
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+
+<script>
+(function(){
+  'use strict';
+  // Relativ, nicht absolut: Im Repo liegt die Datei eine Ebene tief, und die
+  // Clips sollen von hier kommen — sonst zeigt eine lokale Vorschau den Stand
+  // der Live-Site und ohne Netz gar nichts.
+  var BASIS = '../';
+
+  /* ---- Theme ---- */
+  var schalter = document.getElementById('themenschalter');
+  function themaLesen(){ try { return localStorage.getItem('lp-arithmetik-grundlagen-thema'); } catch(e){ return null; } }
+  var gespeichert = themaLesen();
+  if (gespeichert === 'dark' || gespeichert === 'light') document.documentElement.setAttribute('data-theme', gespeichert);
+  schalter.addEventListener('click', function(){
+    var jetzt = document.documentElement.getAttribute('data-theme');
+    if (!jetzt) jetzt = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var neu = jetzt === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', neu);
+    try { localStorage.setItem('lp-arithmetik-grundlagen-thema', neu); } catch(e){}
+  });
+
+  /* ---- Clip-Buehne (nach clipBuehne/clipZu von mathe.begreifbar.ch) ---- */
+
+  /* Clip-Buehne kommt aus ../mathlib.js — clipBuehne(quelle, titel).
+     Vorher stand hier eine Kopie; Scrollsperre und Fokusrueckgabe
+     sind dabei nach mathlib.js gewandert und gelten jetzt ueberall. */
+
+  document.querySelectorAll('.clipkarte').forEach(function(karte){
+    var knopf = karte.querySelector('.clip-start');
+    knopf.addEventListener('click', function(){
+      if (document.querySelector('.clip-buehne')) return;
+      clipBuehne(BASIS + karte.dataset.clip, karte.dataset.titel || 'Clip');
+    });
+  });
+
+  /* ---- Lösungen: alle auf/zu ---- */
+  document.querySelectorAll('.alle-loesungen').forEach(function(knopf){
+    knopf.addEventListener('click', function(){
+      var test = knopf.closest('.test') || knopf.closest('.gesamt');
+      var alle = test.querySelectorAll('details.loes');
+      var oeffnen = Array.prototype.some.call(alle, function(d){ return !d.open; });
+      alle.forEach(function(d){ d.open = oeffnen; });
+      knopf.textContent = oeffnen ? 'Lösungen zuklappen' : 'alle Lösungen';
+    });
+  });
+
+  /* ---- Fortschritt ---- */
+  var tests = Array.prototype.slice.call(document.querySelectorAll('.test'));
+  var fuellung = document.getElementById('balken-fuellung');
+  var text = document.getElementById('fortschritt-text');
+  function standLesen(){
+    try { return JSON.parse(localStorage.getItem('lp-arithmetik-grundlagen-stand') || '{}'); } catch(e){ return {}; }
+  }
+  function standSchreiben(s){ try { localStorage.setItem('lp-arithmetik-grundlagen-stand', JSON.stringify(s)); } catch(e){} }
+  function zeichnen(){
+    var fertig = tests.filter(function(t){ return t.querySelector('.erledigt').checked; }).length;
+    fuellung.style.width = (fertig / tests.length * 100) + '%';
+    text.textContent = fertig + ' von ' + tests.length + ' Aufgabenblöcken bearbeitet';
+  }
+  var stand = standLesen();
+  tests.forEach(function(t){
+    var box = t.querySelector('.erledigt');
+    if (stand[t.dataset.test]) box.checked = true;
+    box.addEventListener('change', function(){
+      var s = standLesen();
+      s[t.dataset.test] = box.checked;
+      standSchreiben(s);
+      zeichnen();
+    });
+  });
+  zeichnen();
+  document.getElementById('fortschritt-reset').addEventListener('click', function(){
+    tests.forEach(function(t){ t.querySelector('.erledigt').checked = false; });
+    standSchreiben({});
+    zeichnen();
+  });
+
+  /* ---- aktives Kapitel in der Schiene ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.schiene a'));
+  var ziele = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && ziele.length){
+    var beobachter = new IntersectionObserver(function(eintraege){
+      eintraege.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('aktiv', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    ziele.forEach(function(z){ beobachter.observe(z); });
+  }
+})();
+</script>
+<script>
+/* Leitprogramm Arithmetik/Algebra: Grundlagen (GF 1.1) — Termbaum (lesen, setzen, auswerten), Auswerter (Kapitel 1),
+   Strukturbaum zum Bauen und Benennen (Kapitel 2), Termpaare am Zahlenstrahl (Kapitel 3), Flächenmodell (Kapitel 4),
+   je mit Aufgabenleiste; Übungen mit Rückmeldung; feste Bäume und Flächenbilder der Aufgaben.
+   Aufgabenleiste und Übungsgerüst wie im Leitprogramm Lineare Gleichungen (scripts/lp/lineare-gleichungen/seite.js).
+   Notation wie auf der Themenseite 1.1: Malpunkt ausgeschrieben, Dezimalpunkt, Hauptoperation = zuletzt ausgeführt.
+   Eine Farbe, eine Bedeutung (wie in den Clips): blau = erster Baustein (linker Term), orange = zweiter Baustein
+   (rechter Term) · grün = Ergebnis, Zwischenergebnis · rot = Fehler. Die Hauptoperation steht ungefärbt zwischen
+   ihren beiden farbigen Bausteinen. */
+(function(){
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function z(n){ var r = Math.round(n * 1000) / 1000; if (Object.is(r, -0)) r = 0; return (r < 0 ? '−' : '') + String(Math.abs(r)); }
+  function el(eltern, name, attr, text){
+    var e = document.createElementNS(NS, name);
+    for (var k in attr) e.setAttribute(k, attr[k]);
+    if (text != null) e.textContent = text;
+    eltern.appendChild(e); return e;
+  }
+  function sp(cls, s){ return '<span class="' + cls + '">' + s + '</span>'; }
+  function setzen(e){ if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([e]).catch(function(){}); }
+  function gl(a, b){ return Math.abs(a - b) < 1e-9; }
+  function tz(n){ var r = Math.round(n * 1000) / 1000; return r < 0 ? '-' + Math.abs(r) : String(r); }
+  /* Zahl lesen: -3, 0.5, 1/2; Dezimalkomma wird verstanden (und angemerkt). */
+  function zahl(s){
+    var komma = /\d,\d/.test(s);
+    s = String(s).trim().replace(/\u2212/g, '-').replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, '').replace(/^\+/, '');
+    if (!s) return { wert: NaN, leer: true };
+    var m = s.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))\/(-?\d+(?:\.\d+)?)$/);
+    if (m) return { wert: parseFloat(m[1]) / parseFloat(m[2]), komma: komma };
+    return { wert: /^-?(\d+(\.\d+)?|\.\d+)$/.test(s) ? parseFloat(s) : NaN, komma: komma };
+  }
+
+  /* ---------- Termbaum ----------
+     Knoten: { t: 'n', v } Zahl · { t: 'v', n } Variable · { t: '+' | '-' | '*' | ':' | '/' | '^', a, b } ·
+     { t: 'neg', a } Vorzeichen · { t: 'w', a } Quadratwurzel. '/' ist der Bruchstrich, ':' das Divisionszeichen.
+     lies('3*(x+2)^2-5') baut den Baum nach den Vorrangregeln: Klammer, Potenz, Punkt, Strich; gleiche Stufe von
+     links nach rechts; das Vorzeichen bindet schwächer als die Potenz (−x² = −(x²)). */
+  function lies(s){
+    var i = 0; s = s.replace(/\s+/g, '');
+    function atom(){
+      var c = s[i];
+      if (c === '('){ i++; var e = summe(); i++; return e; }
+      if (c === 'w'){ i += 2; var r = summe(); i++; return { t: 'w', a: r }; }
+      if (/[0-9]/.test(c)){ var j = i; while (i < s.length && /[0-9.]/.test(s[i])) i++; return { t: 'n', v: parseFloat(s.slice(j, i)) }; }
+      i++; return { t: 'v', n: c };
+    }
+    function potenz(){ var b = atom(); if (s[i] === '^'){ i++; return { t: '^', a: b, b: atom() }; } return b; }
+    function bruch(){ var a = potenz(); while (s[i] === '/'){ i++; a = { t: '/', a: a, b: potenz() }; } return a; }
+    function vorz(){ if (s[i] === '-'){ i++; return { t: 'neg', a: vorz() }; } return bruch(); }
+    function produkt(){ var a = vorz(); while (s[i] === '*' || s[i] === ':'){ var o = s[i++]; a = { t: o, a: a, b: vorz() }; } return a; }
+    function summe(){ var a = produkt(); while (s[i] === '+' || s[i] === '-'){ var o = s[i++]; a = { t: o, a: a, b: produkt() }; } return a; }
+    return summe();
+  }
+  var RANG = { '+': 1, '-': 1, '*': 2, ':': 2, 'neg': 2, '^': 4, '/': 9, 'w': 9, 'n': 9, 'v': 9 };
+  var ZEICHEN = { '+': '+', '-': '−', '*': '·', ':': ':' };
+  var OPNAME = { '+': 'Addition', '-': 'Subtraktion', '*': 'Multiplikation', ':': 'Division', '/': 'Division', '^': 'Potenz', 'neg': 'Vorzeichen', 'w': 'Wurzel' };
+  var TERMNAME = { '+': 'eine Summe', '-': 'eine Differenz', '*': 'ein Produkt', ':': 'ein Quotient', '/': 'ein Quotient (Bruch)', '^': 'eine Potenz', 'neg': 'eine Gegenzahl', 'w': 'eine Wurzel' };
+  var KURZ = { '+': 'Summe', '-': 'Differenz', '*': 'Produkt', ':': 'Quotient', '/': 'Bruch', '^': 'Potenz', 'neg': 'Gegenzahl', 'w': 'Wurzel' };
+  var ROLLE = { '+': ['ein Summand', 'ein Summand'], '-': ['der Minuend', 'der Subtrahend'], '*': ['ein Faktor', 'ein Faktor'],
+    ':': ['der Dividend', 'der Divisor'], '/': ['der Zähler', 'der Nenner'], '^': ['die Basis', 'der Exponent'],
+    'neg': ['die Zahl hinter dem Vorzeichen'], 'w': ['der Term unter der Wurzel'] };
+  function blatt(k){ return k.t === 'n' || k.t === 'v'; }
+  /* Braucht das Kind als Operand von «eltern» eine Klammer? Bruchstrich und Wurzel klammern selbst. */
+  function klammer(eltern, kind, rechts){
+    var e = eltern.t;
+    if (e === '/' || e === 'w') return false;
+    if (kind.t === 'n') return kind.v < 0 && !(e === '^' && rechts) && !(!rechts && (e === '+' || e === '-'));
+    if (kind.t === 'v') return false;
+    if (e === '^') return !rechts;
+    if (e === 'neg') return RANG[kind.t] < 4;
+    if (kind.t === 'neg') return rechts;
+    if (RANG[kind.t] < RANG[e]) return true;
+    return rechts && RANG[kind.t] === RANG[e];
+  }
+  /* Term als HTML; mit klick = true sind die Operationen Knöpfe mit ihrem Pfad ('' = Wurzel, '0' links, '1' rechts). */
+  function termHtml(k, p, klick){
+    function op(inh, cls, name){
+      return klick ? '<button type="button" class="t-op' + (cls ? ' ' + cls : '') + '" data-p="' + p + '" aria-label="' + name + '">' + inh + '</button>'
+                   : '<span class="t-op' + (cls ? ' ' + cls : '') + '">' + inh + '</span>';
+    }
+    function kind(c, rechts, pfad){ var h = termHtml(c, pfad, klick); return klammer(k, c, rechts) ? '<span class="t-kl">(</span>' + h + '<span class="t-kl">)</span>' : h; }
+    switch (k.t){
+      case 'n': return '<span class="t-z' + (k.neu ? ' neu' : '') + '">' + z(k.v) + '</span>';
+      case 'v': return '<i class="t-v">' + k.n + '</i>';
+      case 'neg': return op('−', 't-vz', OPNAME.neg) + kind(k.a, true, p + '0');
+      case 'w': return '<span class="t-wurzel">' + op('√', 't-wz', OPNAME.w) + '<span class="t-rad">' + termHtml(k.a, p + '0', klick) + '</span></span>';
+      case '^': return kind(k.a, false, p + '0') + '<sup>' + op(termHtml(k.b, p + '1', false), 't-hoch', OPNAME['^']) + '</sup>';
+      case '/': return '<span class="t-bruch"><span class="t-zae">' + termHtml(k.a, p + '0', klick) + '</span>' + op('', 't-strich', 'Bruchstrich') + '<span class="t-nen">' + termHtml(k.b, p + '1', klick) + '</span></span>';
+      default: return kind(k.a, false, p + '0') + ' ' + op(ZEICHEN[k.t], '', OPNAME[k.t]) + ' ' + kind(k.b, true, p + '1');
+    }
+  }
+  /* Term als LaTeX; «mark» ist der Pfad eines Bausteins, der unterstrichen wird. */
+  function tex(k, eltern, rechts, p, mark){
+    var s; p = p || '';
+    switch (k.t){
+      case 'n': s = tz(k.v); break;
+      case 'v': s = k.n; break;
+      case 'neg': s = '-' + tex(k.a, k, true, p + '0', mark); break;
+      case 'w': s = '\\sqrt{' + tex(k.a, k, false, p + '0', mark) + '}'; break;
+      case '^': s = tex(k.a, k, false, p + '0', mark) + '^{' + tex(k.b, k, true, p + '1', mark) + '}'; break;
+      case '/': s = '\\dfrac{' + tex(k.a, k, false, p + '0', mark) + '}{' + tex(k.b, k, true, p + '1', mark) + '}'; break;
+      default: s = tex(k.a, k, false, p + '0', mark) + ({ '+': ' + ', '-': ' - ', '*': ' \\cdot ', ':': ' : ' })[k.t] + tex(k.b, k, true, p + '1', mark);
+    }
+    if (eltern && klammer(eltern, k, rechts)) s = '(' + s + ')';
+    return mark != null && mark === p ? '\\underline{' + s + '}' : s;
+  }
+  function wert(k, env){
+    switch (k.t){
+      case 'n': return k.v;
+      case 'v': return env[k.n];
+      case 'neg': return -wert(k.a, env);
+      case 'w': return Math.sqrt(wert(k.a, env));
+      case '+': return wert(k.a, env) + wert(k.b, env);
+      case '-': return wert(k.a, env) - wert(k.b, env);
+      case '*': return wert(k.a, env) * wert(k.b, env);
+      case '^': return Math.pow(wert(k.a, env), wert(k.b, env));
+      default: return wert(k.a, env) / wert(k.b, env);
+    }
+  }
+  function setzeEin(k, env){
+    if (k.t === 'v') return k.n in env ? { t: 'n', v: env[k.n] } : k;
+    if (k.t === 'n') return { t: 'n', v: k.v };
+    var r = { t: k.t, a: setzeEin(k.a, env) }; if (k.b) r.b = setzeEin(k.b, env); return r;
+  }
+  function hol(k, p){ for (var i = 0; i < p.length; i++) k = p[i] === '0' ? k.a : k.b; return k; }
+  function ersetze(k, p, neu){
+    if (!p.length) return neu;
+    var r = { t: k.t, a: k.a }; if (k.b) r.b = k.b; if (k.v != null) r.v = k.v; if (k.n) r.n = k.n;
+    if (p[0] === '0') r.a = ersetze(k.a, p.slice(1), neu); else r.b = ersetze(k.b, p.slice(1), neu);
+    return r;
+  }
+  function ohneNeu(k){ if (k.neu) delete k.neu; if (k.a) ohneNeu(k.a); if (k.b) ohneNeu(k.b); }
+  function bereit(k){ return !blatt(k) && k.a.t === 'n' && (!k.b || k.b.t === 'n'); }
+  function stufe(k){ return k.t === '^' || k.t === 'w' ? 2 : (k.t === '+' || k.t === '-') ? 4 : 3; }
+  /* Alle Operationen mit Pfad und Klammertiefe (Zähler, Nenner und Radikand zählen als Klammer). */
+  function alleOps(k, p, tiefe, aus){
+    if (blatt(k)) return aus;
+    aus.push([p, k, tiefe]);
+    function kt(c, r){ return tiefe + ((k.t === '/' || k.t === 'w' || klammer(k, c, r)) ? 1 : 0); }
+    alleOps(k.a, p + '0', kt(k.a, k.t === 'neg'), aus);
+    if (k.b) alleOps(k.b, p + '1', kt(k.b, true), aus);
+    return aus;
+  }
+  /* Die Operation, die nach der Regel als Nächstes dran ist: innerste Klammer, dann Stufe, dann von links. */
+  function ueblich(k){
+    var r = alleOps(k, '', 0, []).filter(function(e){ return bereit(e[1]); });
+    r.sort(function(a, b){ return b[2] - a[2] || stufe(a[1]) - stufe(b[1]) || (a[0] < b[0] ? -1 : 1); });
+    return r[0];
+  }
+  /* Rechenkette: jede Zeile ein Zustand, bis nur noch eine Zahl dasteht. */
+  function kette(k, als){
+    var aus = [als(k)], g = 0, neutral = tex(k);
+    while (k.t !== 'n' && g++ < 40){
+      var u = ueblich(k); if (!u) break;
+      k = ersetze(k, u[0], { t: 'n', v: wert(u[1], {}) });
+      var s = als(k), n = tex(k); if (n !== neutral){ aus.push(s); neutral = n; }   // Vergleich über tex(): «−9» als Vorzeichen-Knoten und als Zahl sehen gleich aus
+    }
+    return aus;
+  }
+  /* Warum die angetippte Operation noch nicht dran ist. */
+  function warumNicht(k){
+    var c = k.a.t !== 'n' ? k.a : k.b, rechts = c !== k.a || k.t === 'neg';
+    if (k.t === '/') return 'Der Bruchstrich wirkt wie eine Klammer um Zähler und Nenner: Zuerst ausrechnen, was oben und unten steht.';
+    if (k.t === 'w') return 'Die Wurzel klammert, was unter ihr steht: Zuerst \\(' + tex(c) + '\\) ausrechnen.';
+    if (klammer(k, c, rechts)) return 'Klammer zuerst: \\(' + tex(c) + '\\) ist noch nicht ausgerechnet.';
+    var sc = stufe(c), sk = stufe(k);
+    if (k.t === 'neg' && sc === 2) return 'Potenz vor Vorzeichen: \\(' + tex(k) + '\\) heisst \\(-(' + tex(c) + ')\\). Zuerst die Potenz.';
+    if (sc === 2) return (c.t === 'w' ? 'Wurzel' : 'Potenz') + (sk === 3 ? ' vor Punkt' : ' vor Strich') + ': Zuerst \\(' + tex(c) + '\\).';
+    if (sc === 3 && sk === 4) return 'Punkt vor Strich: Zuerst \\(' + tex(c) + '\\).';
+    return 'Gleiche Stufe: von links nach rechts. Zuerst \\(' + tex(c) + '\\).';
+  }
+  /* Der Term mit gefärbten Bausteinen der Hauptoperation: erster blau, zweiter orange. */
+  function gefaerbt(k){
+    if (blatt(k)) return termHtml(k, '', false);
+    function teil(c, rechts, cls){ var h = termHtml(c, '', false); return sp(cls, klammer(k, c, rechts) ? '(' + h + ')' : h); }
+    switch (k.t){
+      case 'neg': return '−' + teil(k.a, true, 'tx-blau');
+      case 'w': return '<span class="t-wurzel"><span class="t-op t-wz">√</span><span class="t-rad tx-blau">' + termHtml(k.a, '', false) + '</span></span>';
+      case '^': return teil(k.a, false, 'tx-blau') + '<sup class="tx-orange">' + termHtml(k.b, '', false) + '</sup>';
+      case '/': return '<span class="t-bruch"><span class="t-zae tx-blau">' + termHtml(k.a, '', false) + '</span><span class="t-op t-strich"></span><span class="t-nen tx-orange">' + termHtml(k.b, '', false) + '</span></span>';
+      default: return teil(k.a, false, 'tx-blau') + ' <b class="t-haupt">' + ZEICHEN[k.t] + '</b> ' + teil(k.b, true, 'tx-orange');
+    }
+  }
+
+  /* ---------- Aufgabenleiste (wie in den anderen Leitprogrammen) ----------
+     Eine Aufgabe nach der anderen; ✓ sobald der Zustand stimmt. «überspringen» geht immer. */
+  function Leiste(fig, aufgaben, sim){
+    var box = fig.querySelector('.leiste'); if (!box) return function(){};
+    var n = aufgaben.length, i = 0, erledigt = {};
+    box.innerHTML = '<span class="ls-nr"></span><span class="ls-text"></span><span class="ls-ok" aria-live="polite"></span><button type="button" class="ls-weiter"></button><button type="button" class="ls-neu" hidden>von vorn</button>';
+    var nr = box.querySelector('.ls-nr'), tx = box.querySelector('.ls-text'), ok = box.querySelector('.ls-ok'),
+        bt = box.querySelector('.ls-weiter'), bv = box.querySelector('.ls-neu');
+    function anzahl(){ var k = 0; for (var j = 0; j < n; j++) if (erledigt[j]) k++; return k; }
+    function offen(ab){ for (var j = ab; j < n; j++) if (!erledigt[j]) return j; return n; }
+    function zeigen(){
+      if (i >= n){
+        var k = anzahl();
+        ok.textContent = ''; box.classList.remove('geloest');
+        if (k === n){ nr.textContent = '✓'; tx.innerHTML = 'Alle ' + n + ' Aufgaben gelöst — weiter mit dem Kontrollclip.'; bt.textContent = 'nochmals'; bv.hidden = true; box.classList.add('fertig'); }
+        else { nr.textContent = k + '/' + n; tx.innerHTML = k + ' von ' + n + ' gelöst, ' + (n - k) + ' übersprungen.'; bt.textContent = 'zu den offenen ▶'; bv.hidden = false; box.classList.remove('fertig'); }
+        if (sim.ende) sim.ende();
+        return;
+      }
+      box.classList.remove('fertig'); bv.hidden = true;
+      nr.textContent = (i + 1) + '/' + n; tx.innerHTML = aufgaben[i].text; setzen(tx);
+      if (aufgaben[i].setup) aufgaben[i].setup(sim);
+      pruefen();
+    }
+    function pruefen(){
+      if (i >= n) return;
+      var gut = !!aufgaben[i].ok(sim.zustand());
+      if (gut) erledigt[i] = true;
+      ok.textContent = erledigt[i] ? '✓' : '';
+      bt.textContent = erledigt[i] ? 'Nächste ▶' : 'überspringen';
+      box.classList.toggle('geloest', !!erledigt[i]);
+    }
+    // Beim Wechsel alles auf den Startwert, sonst erfüllt der Endzustand der vorigen Aufgabe die
+    // nächste schon (HOWTO §15).
+    function gehe(j){
+      i = j;
+      fig.querySelectorAll('input[type=range]').forEach(function(inp){ inp.value = inp.defaultValue; });
+      fig.querySelectorAll('.sim-schalter input').forEach(function(inp){ inp.checked = inp.defaultChecked; });
+      if (sim.aufraeumen) sim.aufraeumen(); zeigen(); if (sim.zeichnen) sim.zeichnen();
+    }
+    bt.addEventListener('click', function(){
+      if (i >= n){ if (anzahl() === n){ erledigt = {}; gehe(0); } else gehe(offen(0)); }
+      else gehe(offen(i + 1));
+    });
+    bv.addEventListener('click', function(){ erledigt = {}; gehe(0); });
+    setTimeout(zeigen, 0);
+    return pruefen;
+  }
+  function meldung(rueck, cls, html){ rueck.className = 'tb-rueck' + (cls ? ' ' + cls : ''); rueck.innerHTML = html || ''; if (html) setzen(rueck); }
+
+  /* ---------- Kapitel 1: Auswerter ----------
+     Unterschied zur Animation «Auswertungs-Reihenfolge» der Themenseite: Dort führt ein Schritt-Regler durch drei
+     feste Terme. Hier tippen die Lernenden selbst die Operation an, die als Nächstes dran ist; jede gültige
+     Reihenfolge führt zum Ziel, ein verfrühter Tipp bekommt die Regel genannt, die er verletzt. Bei den Aufgaben
+     «Hauptoperation» wird nicht gerechnet, sondern direkt die zuletzt ausgeführte Operation angetippt.
+     Aufgaben: { text, term, art: 'rechnen' | 'haupt' }. Die Terme sind nicht die Beispiele aus den Clips
+     (2 + 3·4, 3·(2+2)² − 5, 10 − 3 + 2, 8 : 4 · 2, (2 + 3)·4). */
+  function Auswerter(fig){
+    var verl = fig.querySelector('.tb-verlauf'), feld = fig.querySelector('.tb-term'), rueck = fig.querySelector('.tb-rueck'),
+        neuB = fig.querySelector('.tb-neu');
+    var A = null, start = null, baum = null, zeilen = [], fertig = false, pruefen = function(){};
+    function zeichnen(){
+      if (!A){ verl.innerHTML = ''; feld.innerHTML = ''; neuB.disabled = true; return; }
+      neuB.disabled = false;
+      verl.innerHTML = zeilen.map(function(h, j){ return '<div class="tb-zeile"><span class="tb-gl">' + (j ? '=' : '') + '</span><span class="term">' + h + '</span></div>'; }).join('');
+      feld.innerHTML = fertig ? '' : '<span class="tb-gl">' + (zeilen.length ? '=' : '') + '</span><span class="term">' + termHtml(baum, '', true) + '</span>';
+      feld.querySelectorAll('button.t-op').forEach(function(b){ b.addEventListener('click', function(){ tippe(b.dataset.p); }); });
+    }
+    function tippe(p){
+      var k = hol(baum, p);
+      if (A.art === 'haupt'){
+        if (p === ''){
+          fertig = true; zeilen = [gefaerbt(start)];
+          meldung(rueck, 'richtig', '✓ Richtig: Die ' + OPNAME[k.t] + ' wird zuletzt ausgeführt. Der Term ist ' + TERMNAME[k.t] + '.');
+          zeichnen(); pruefen(); return;
+        }
+        return meldung(rueck, 'falsch', 'Diese ' + OPNAME[k.t] + ' wird früher ausgeführt: Sie liefert erst den Baustein \\(' + tex(k) + '\\). Welche Operation kommt <b>ganz zuletzt</b>?');
+      }
+      if (!bereit(k)) return meldung(rueck, 'falsch', warumNicht(k));
+      var u = ueblich(baum), letzte = p === '';
+      ohneNeu(baum);
+      zeilen.push(termHtml(baum, '', false));
+      baum = ersetze(baum, p, { t: 'n', v: wert(k, {}), neu: true });
+      if (letzte){
+        fertig = true; zeilen[0] = gefaerbt(start); zeilen.push(termHtml(baum, '', false));
+        meldung(rueck, 'richtig', '✓ Fertig. Zuletzt ausgeführt: die ' + OPNAME[k.t] + ' — das ist die <b>Hauptoperation</b>. Der Term ist ' + TERMNAME[k.t] + '.');
+      } else if (u[0] !== p) meldung(rueck, 'hinweis', 'Erlaubt, das Ergebnis bleibt gleich. Nach der Regel «Klammer vor Potenz vor Punkt vor Strich, sonst von links nach rechts» wäre zuerst \\(' + tex(u[1]) + '\\) dran gewesen.');
+      else meldung(rueck, '', '');
+      zeichnen(); if (fertig) pruefen();
+    }
+    neuB.addEventListener('click', function(){ if (A) laden(A); });
+    function laden(a){ A = a; start = lies(a.term); baum = lies(a.term); zeilen = []; fertig = false; meldung(rueck, '', ''); zeichnen(); }
+    return {
+      laden: laden,
+      leeren: function(){ A = null; zeilen = []; fertig = false; meldung(rueck, '', ''); zeichnen(); },
+      zustand: function(){ return { fertig: fertig, aufgabe: A }; },
+      setPruefen: function(f){ pruefen = f; }
+    };
+  }
+  function termSim(id, Bau, aufgaben){
+    var fig = document.getElementById(id); if (!fig) return;
+    var U = Bau(fig);
+    fig.__aufgaben = aufgaben; fig.__U = U;      // Testhaken
+    var sim = { zustand: U.zustand, aufraeumen: function(){}, ende: U.leeren };
+    var pr = Leiste(fig, aufgaben.map(function(a){
+      return { text: a.text, setup: function(){ U.laden(a); }, ok: function(s){ return s.fertig && s.aufgabe === a; } }; }), sim);
+    U.setPruefen(pr);
+  }
+  var TIPP = 'Tippe immer die Operation an, die als Nächstes dran ist: ';
+  termSim('sim1', Auswerter, [
+    { art: 'rechnen', term: '4+2*5', text: TIPP + '\\(4 + 2 \\cdot 5\\)' },
+    { art: 'rechnen', term: '18-12:3+2', text: TIPP + '\\(18 - 12 : 3 + 2\\)' },
+    { art: 'rechnen', term: '2*(7-4)^2', text: TIPP + '\\(2 \\cdot (7 - 4)^2\\)' },
+    { art: 'rechnen', term: '30-2*3^2+4', text: TIPP + '\\(30 - 2 \\cdot 3^2 + 4\\)' },
+    { art: 'rechnen', term: '(6+2*5)/4-1', text: 'Ein Bruch: Tippe den Bruchstrich an, sobald er dran ist. \\(\\dfrac{6 + 2 \\cdot 5}{4} - 1\\)' },
+    { art: 'rechnen', term: 'w(20+5)*2', text: 'Eine Wurzel: Tippe das Wurzelzeichen an, sobald es dran ist. \\(\\sqrt{20 + 5} \\cdot 2\\)' },
+    { art: 'haupt', term: '5*(x-1)+2', text: 'Ohne zu rechnen: Tippe die <b>Hauptoperation</b> an — die Operation, die zuletzt ausgeführt wird. \\(5 \\cdot (x - 1) + 2\\)' },
+    { art: 'haupt', term: '5*(x-1)^2', text: 'Tippe die Hauptoperation an: \\(5 \\cdot (x - 1)^2\\)' },
+    { art: 'haupt', term: '(2*x+1)^2', text: 'Tippe die Hauptoperation an (bei einer Potenz den Exponenten): \\((2 \\cdot x + 1)^2\\)' }
+  ]);
+
+  /* ---------- Kapitel 2: Strukturbaum bauen und Bausteine benennen ----------
+     Unterschied zur Animation «Strukturbaum erkunden» der Themenseite: Dort erscheint der fertige Baum zu vier
+     Vorgaben oder einem eigenen Term. Hier bauen die Lernenden ihn von oben nach unten selbst — in jedem Kasten
+     die zuletzt ausgeführte Operation antippen — und tippen danach benannte Bausteine an.
+     Aufgaben: { text, term, art: 'bau' } oder { text, term, art: 'baustein', ziel: Pfad }. Nicht die Clip-Terme
+     3·(x+2)² − 5 und (2x+3)/(x²−1). */
+  var OPSYM = { '+': '+', '-': '−', '*': '·', ':': ':', '/': '—', '^': 'hoch', 'neg': '−', 'w': '√' };
+  function baumHtml(k, p, modus, geteilt, ohne){
+    var farbe = p === '' ? '' : (p.slice(-1) === '0' ? ' f-a' : ' f-b');
+    if (blatt(k)){
+      var b = '<span class="term">' + termHtml(k, p, false) + '</span>';
+      return '<div class="sb-knoten">' + (modus === 'wahl' ? '<button type="button" class="sb-kopf sb-blatt sb-wahl' + farbe + '" data-p="' + p + '">' + b + '</button>'
+        : '<div class="sb-kopf sb-blatt' + farbe + '">' + b + '</div>') + '</div>';
+    }
+    if (modus === 'bau' && !geteilt[p])
+      return '<div class="sb-knoten"><div class="sb-kasten term' + farbe + '" data-p="' + p + '">' + termHtml(k, p, true) + '</div></div>';
+    var kopf = (ohne ? '' : '<span class="sb-teil term">' + termHtml(k, p, false) + '</span>')
+      + '<span class="sb-op">' + OPSYM[k.t] + '</span><span class="sb-name">' + KURZ[k.t] + '</span>';
+    var kinder = [k.a].concat(k.b ? [k.b] : []);
+    return '<div class="sb-knoten">' + (modus === 'wahl' ? '<button type="button" class="sb-kopf sb-wahl' + farbe + '" data-p="' + p + '">' + kopf + '</button>'
+        : '<div class="sb-kopf' + farbe + '">' + kopf + '</div>')
+      + '<div class="sb-kinder">' + kinder.map(function(c, j){ return baumHtml(c, p + j, modus, geteilt, ohne); }).join('') + '</div></div>';
+  }
+  function rolleVon(baum, p){
+    if (p === '') return 'der ganze Term mit der Hauptoperation zuoberst';
+    var e = hol(baum, p.slice(0, -1));
+    return ROLLE[e.t][+p.slice(-1)] + ' von \\(' + tex(e) + '\\)';
+  }
+  function Strukturbaum(fig){
+    var feld = fig.querySelector('.sb-baum'), rueck = fig.querySelector('.tb-rueck');
+    var A = null, baum = null, geteilt = {}, fertig = false, pruefen = function(){};
+    function zeichnen(){
+      if (!A){ feld.innerHTML = ''; return; }
+      feld.innerHTML = baumHtml(baum, '', A.art === 'bau' ? 'bau' : (fertig ? 'fest' : 'wahl'), geteilt, false);
+      feld.querySelectorAll('button.t-op').forEach(function(b){ b.addEventListener('click', function(){ teile(b.dataset.p, b.closest('.sb-kasten').dataset.p); }); });
+      feld.querySelectorAll('button.sb-wahl').forEach(function(b){ b.addEventListener('click', function(){ waehle(b.dataset.p); }); });
+    }
+    function teile(q, p){
+      var k = hol(baum, q);
+      if (q !== p) return meldung(rueck, 'falsch', 'Diese ' + OPNAME[k.t] + ' wird früher ausgeführt: Sie liefert erst den Baustein \\(' + tex(k) + '\\). Welche Operation dieses Kastens wird <b>zuletzt</b> ausgeführt?');
+      geteilt[p] = true;
+      var r = ROLLE[k.t], namen = k.b ? (r[0] === r[1] ? 'Beide Bausteine heissen ' + (k.t === '+' ? 'Summand' : 'Faktor') + '.'
+        : 'Links ' + r[0] + ', rechts ' + r[1] + '.') : '';
+      if (k.t === '/') namen = 'Oben der Zähler, unten der Nenner.';
+      if (alleOps(baum, '', 0, []).every(function(e){ return geteilt[e[0]]; })){
+        fertig = true; meldung(rueck, 'richtig', '✓ Der Baum steht. Zuoberst die Hauptoperation: Der Term ist ' + TERMNAME[baum.t] + '.');
+      } else meldung(rueck, 'richtig', '✓ ' + KURZ[k.t] + '. ' + namen);
+      zeichnen(); if (fertig) pruefen();
+    }
+    function waehle(p){
+      if (p === A.ziel){
+        fertig = true; meldung(rueck, 'richtig', '✓ Richtig: \\(' + tex(hol(baum, p)) + '\\) ist ' + rolleVon(baum, p) + '.');
+        zeichnen(); pruefen(); return;
+      }
+      meldung(rueck, 'falsch', 'Das ist ' + rolleVon(baum, p) + '. Schau, <b>unter</b> welcher Operation der gesuchte Baustein hängt: Sie gibt ihm den Namen.');
+    }
+    return {
+      laden: function(a){ A = a; baum = lies(a.term); geteilt = {}; fertig = false; meldung(rueck, '', ''); zeichnen(); },
+      leeren: function(){ A = null; fertig = false; meldung(rueck, '', ''); zeichnen(); },
+      zustand: function(){ return { fertig: fertig, aufgabe: A }; },
+      setPruefen: function(f){ pruefen = f; }
+    };
+  }
+  var BAU = 'Bau den Strukturbaum: Tippe in jedem Kasten die Operation an, die <b>zuletzt</b> ausgeführt wird. ';
+  termSim('sim2', Strukturbaum, [
+    { art: 'bau', term: '2*x+7', text: BAU + '\\(2 \\cdot x + 7\\)' },
+    { art: 'bau', term: '4*(x-3)^2+1', text: BAU + '\\(4 \\cdot (x - 3)^2 + 1\\)' },
+    { art: 'bau', term: '(x+5)*(2*x-1)', text: BAU + '\\((x + 5) \\cdot (2 \\cdot x - 1)\\)' },
+    { art: 'bau', term: '(3*x-2)/(x+4)', text: 'Ein Bruch: Auch hier beginnst du oben. Welche Operation wird <b>zuletzt</b> ausgeführt? \\(\\dfrac{3 \\cdot x - 2}{x + 4}\\)' },
+    { art: 'baustein', term: '6-2*(x+1)', ziel: '1', text: 'Der Baum von \\(6 - 2 \\cdot (x + 1)\\) steht. Tippe den <b>Subtrahenden</b> an.' },
+    { art: 'baustein', term: '5*(x+3)^2', ziel: '10', text: 'Baum von \\(5 \\cdot (x + 3)^2\\): Tippe die <b>Basis</b> der Potenz an.' },
+    { art: 'baustein', term: '(x^2+1)/(2*x)', ziel: '1', text: 'Baum von \\(\\dfrac{x^2 + 1}{2 \\cdot x}\\): Tippe den <b>Nenner</b> an.' }
+  ]);
+
+  /* Feste Bäume in Festhalten und Aufgaben: Element .baum-fest mit data-term und wahlweise data-ohne. Mit data-ohne
+     fehlen die Teilterme über den Knoten — dann ist der Term aus dem Baum zu lesen. */
+  document.querySelectorAll('.baum-fest[data-term]').forEach(function(d){
+    d.innerHTML = baumHtml(lies(d.dataset.term), '', 'fest', {}, d.hasAttribute('data-ohne'));
+    d.setAttribute('role', 'img');
+    if (!d.getAttribute('aria-label')) d.setAttribute('aria-label', 'Strukturbaum');
+  });
+
+  /* ---------- Kapitel 3: Termpaare am Zahlenstrahl ----------
+     Die Themenseite hat dazu keine Animation (nur den Kasten «Häufige Fehler» mit x = 3). Die Simulation zeigt je
+     zwei Terme, die sich nur in der Struktur unterscheiden, rechnet beide für das eingestellte x Schritt für
+     Schritt vor und legt die beiden Werte auf einen Zahlenstrahl. Start: Paar A mit x = 3 wie im Clip und im
+     Kasten der Themenseite. Fenster je Paar so, dass alle Werte für x von −4 bis 4 im Bild liegen
+     (nachgerechnet: A −16…16, B 0…64, C −10…18, D −1…7). */
+  (function(){
+    var fig = document.getElementById('sim3'); if (!fig) return;
+    var svg = fig.querySelector('svg'), xr = fig.querySelector('input[data-p="x"]'), fam = fig.querySelector('.sim-wahl');
+    var PAAR = { A: ['-x^2', '(-x)^2', -18, 18, 4], B: ['2*x^2', '(2*x)^2', -4, 68, 8], C: ['2+x*3', '(2+x)*3', -12, 20, 4], D: ['(x+6)/2', 'x+6/2', -2, 8, 1] };
+    var bewegt = {}, besucht = {}, pruefen = function(){};
+    xr.addEventListener('input', function(){ bewegt.x = true; besucht[fam.value + xr.value] = true; zeichnen(); });
+    fam.addEventListener('change', zeichnen);
+    function zust(){
+      var x = +xr.value, P = PAAR[fam.value], w1 = wert(lies(P[0]), { x: x }), w2 = wert(lies(P[1]), { x: x });
+      xr.parentNode.querySelector('.sl-val').textContent = z(x);
+      return { fam: fam.value, x: x, w1: w1, w2: w2, gleich: gl(w1, w2), bewegt: bewegt, besucht: besucht };
+    }
+    var sim = { zustand: zust, zeichnen: zeichnen,
+      aufraeumen: function(){ for (var k in bewegt) delete bewegt[k]; for (var j in besucht) delete besucht[j]; fam.value = 'A'; } };
+    function zeile(t, x, cls){
+      var b = lies(t), k = kette(setzeEin(b, { x: x }), function(q){ return termHtml(q, '', false); });
+      return '<div class="pa-zeile"><span class="term ' + cls + '">' + termHtml(b, '', false) + '</span> <span class="term">= ' + k.join(' = ') + '</span></div>';
+    }
+    function zeichnen(){
+      var s = zust(), P = PAAR[s.fam], W = 320, x0 = P[2], x1 = P[3], Y = 46;
+      function X(v){ return 14 + (v - x0) / (x1 - x0) * (W - 28); }
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      el(svg, 'line', { x1: 6, y1: Y, x2: W - 6, y2: Y, 'class': 'achse' });
+      el(svg, 'polygon', { points: (W - 1) + ',' + Y + ' ' + (W - 8) + ',' + (Y - 3.5) + ' ' + (W - 8) + ',' + (Y + 3.5), 'class': 'pfeil' });
+      for (var v = Math.ceil(x0 / P[4]) * P[4]; v <= x1; v += P[4]){
+        el(svg, 'line', { x1: X(v), y1: Y - 4, x2: X(v), y2: Y + 4, 'class': 'achse' });
+        if (s.fam !== 'D' || v % 2 === 0) el(svg, 'text', { x: X(v), y: Y + 16, 'text-anchor': 'middle', 'class': 'skala' }, z(v));
+      }
+      var c1 = s.gleich ? 'p-loes' : 'p-links', c2 = s.gleich ? 'p-loes' : 'p-rechts';
+      el(svg, 'line', { x1: X(s.w1), y1: Y - 20, x2: X(s.w1), y2: Y, 'class': 'senk' });
+      el(svg, 'circle', { cx: X(s.w1), cy: Y - 20, r: 5.5, 'class': c1 });
+      el(svg, 'text', { x: X(s.w1), y: Y - 29, 'text-anchor': 'middle', 'class': 'p-text ' + c1 }, z(s.w1));
+      el(svg, 'line', { x1: X(s.w2), y1: Y, x2: X(s.w2), y2: Y + 26, 'class': 'senk' });
+      el(svg, 'circle', { cx: X(s.w2), cy: Y + 26, r: 5.5, 'class': c2 });
+      el(svg, 'text', { x: X(s.w2), y: Y + 43, 'text-anchor': 'middle', 'class': 'p-text ' + c2 }, z(s.w2));
+      fig.querySelector('[data-rolle="formel"]').innerHTML = '<div class="pa-x">x = ' + z(s.x) + '</div>' + zeile(P[0], s.x, 'tx-blau') + zeile(P[1], s.x, 'tx-orange')
+        + '<div class="pa-x">' + (s.gleich ? sp('tx-gruen', 'gleicher Wert') : 'Unterschied: ' + z(Math.abs(s.w1 - s.w2))) + '</div>';
+      pruefen();
+    }
+    pruefen = Leiste(fig, [
+      { text: 'Erkunde Paar A, \\(-x^2\\) und \\((-x)^2\\): Zieh an \\(x\\). Welcher der beiden Werte wird nie positiv?', ok: function(s){ return s.fam === 'A' && s.bewegt.x; } },
+      { text: 'Paar A: Stell \\(x\\) so ein, dass beide Terme denselben Wert haben.', ok: function(s){ return s.fam === 'A' && s.gleich; } },
+      { text: 'Paar A: Die beiden Werte sollen \\(32\\) auseinanderliegen.', ok: function(s){ return s.fam === 'A' && gl(Math.abs(s.w1 - s.w2), 32); } },
+      { text: 'Wähle Paar B, \\(2 \\cdot x^2\\) und \\((2 \\cdot x)^2\\). Stell \\(x\\) so ein, dass \\((2 \\cdot x)^2 = 16\\) ist.', ok: function(s){ return s.fam === 'B' && gl(s.w2, 16); } },
+      { text: 'Paar B: Die beiden Werte sollen sich nur um \\(2\\) unterscheiden.', setup: function(){ fam.value = 'B'; }, ok: function(s){ return s.fam === 'B' && gl(Math.abs(s.w1 - s.w2), 2); } },
+      { text: 'Wähle Paar C, \\(2 + x \\cdot 3\\) und \\((2 + x) \\cdot 3\\). Zieh \\(x\\) vom linken bis zum rechten Ende: Werden die Werte je gleich?', ok: function(s){ return s.fam === 'C' && s.besucht['C-4'] && s.besucht.C4; } },
+      { text: 'Wähle Paar D mit dem Bruch \\(\\dfrac{x + 6}{2}\\). Stell \\(x\\) so ein, dass der Bruch den Wert \\(1\\) hat.', ok: function(s){ return s.fam === 'D' && gl(s.w1, 1); } }
+    ], sim);
+    zeichnen();
+  })();
+
+  /* ---------- Kapitel 4: Flächenmodell ----------
+     Unterschied zur Animation «Flächenmodell» der Themenseite: Dort frei mit einer oder zwei Klammern. Hier mit
+     Zielen — einen gegebenen Term bauen, zu zwei Teilflächen die grösste gemeinsame Seite finden (ausklammern) —
+     und mit dem zweiten Bild a · (b − c), in dem ein Streifen wegfällt. Reglerfarben wie dort: a neutral, b blau,
+     c orange. Start a = 3, b = 4, c = 2 wie auf der Themenseite und im Clip. */
+  function flaeche(svg, a, b, c, minus, klein){
+    var u = klein ? 14 : 22, x0 = klein ? 20 : 30, y0 = klein ? 20 : 28, breit = minus ? b : b + c;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    function t(x, y, s, cls, anker){ return el(svg, 'text', { x: x, y: y, 'text-anchor': anker || 'middle', 'class': 'fl-text' + (cls ? ' ' + cls : '') }, s); }
+    if (minus && c >= b){ t(160, 60, 'c ist nicht kleiner als b:', '', 'middle'); t(160, 80, 'Es bleibt keine Fläche übrig.', '', 'middle'); return; }
+    var bl = minus ? b - c : b;
+    el(svg, 'rect', { x: x0, y: y0, width: bl * u, height: a * u, 'class': minus ? 'fl-rest' : 'fl-a' });
+    el(svg, 'rect', { x: x0 + bl * u, y: y0, width: c * u, height: a * u, 'class': minus ? 'fl-weg' : 'fl-b' });
+    for (var i = 1; i < breit; i++) el(svg, 'line', { x1: x0 + i * u, y1: y0, x2: x0 + i * u, y2: y0 + a * u, 'class': 'fl-gitter' });
+    for (var j = 1; j < a; j++) el(svg, 'line', { x1: x0, y1: y0 + j * u, x2: x0 + breit * u, y2: y0 + j * u, 'class': 'fl-gitter' });
+    el(svg, 'rect', { x: x0, y: y0, width: breit * u, height: a * u, 'class': 'fl-rand' });
+    el(svg, 'line', { x1: x0 + bl * u, y1: y0 - 5, x2: x0 + bl * u, y2: y0 + a * u + 5, 'class': 'fl-schnitt' });
+    t(x0 - 7, y0 + a * u / 2 + 4, z(a), '', 'end');
+    if (minus){
+      t(x0 + b * u / 2, y0 + a * u + (klein ? 16 : 20), 'b = ' + z(b), 'tx-blau');
+      t(x0 + (bl + c / 2) * u, y0 - 8, z(c), 'tx-orange');
+      t(x0 + bl * u / 2, y0 - 8, z(b) + ' − ' + z(c), '');
+    } else {
+      t(x0 + b * u / 2, y0 - 8, z(b), 'tx-blau');
+      t(x0 + (b + c / 2) * u, y0 - 8, z(c), 'tx-orange');
+    }
+  }
+  (function(){
+    var fig = document.getElementById('sim4'); if (!fig) return;
+    var svg = fig.querySelector('svg'), R = {}, bild = fig.querySelector('.sim-wahl'), bewegt = {}, pruefen = function(){};
+    fig.querySelectorAll('input[type=range]').forEach(function(r){ R[r.dataset.p] = r;
+      r.addEventListener('input', function(){ bewegt[r.dataset.p] = true; zeichnen(); }); });
+    bild.addEventListener('change', zeichnen);
+    function zust(){
+      var s = { a: +R.a.value, b: +R.b.value, c: +R.c.value, minus: bild.value === 'minus', bewegt: bewegt };
+      for (var p in R) R[p].parentNode.querySelector('.sl-val').textContent = z(s[p]);
+      return s;
+    }
+    var sim = { zustand: zust, zeichnen: zeichnen, aufraeumen: function(){ for (var k in bewegt) delete bewegt[k]; bild.value = 'plus'; } };
+    function zeichnen(){
+      var s = zust(), a = s.a, b = s.b, c = s.c, o = s.minus ? ' − ' : ' + ', g = s.minus ? a * (b - c) : a * (b + c);
+      flaeche(svg, a, b, c, s.minus, false);
+      fig.querySelector('[data-rolle="formel"]').innerHTML = s.minus && c >= b
+        ? a + ' · (' + sp('tx-blau', b) + ' − ' + sp('tx-orange', c) + '): Das Bild zeigt nur b grösser als c.'
+        : a + ' · (' + sp('tx-blau', b) + o + sp('tx-orange', c) + ') = ' + sp('tx-blau', a + ' · ' + b) + o + sp('tx-orange', a + ' · ' + c)
+          + ' <span class="nb">= ' + a * b + o + a * c + ' = ' + sp('tx-gruen', g) + '</span>';
+      pruefen();
+    }
+    pruefen = Leiste(fig, [
+      { text: 'Erkunde: Zieh an \\(a\\), \\(b\\) und \\(c\\). Stimmt die ganze Fläche immer mit der Summe der beiden Teilflächen überein?', ok: function(s){ return s.bewegt.a && s.bewegt.b && s.bewegt.c; } },
+      { text: 'Bau das Rechteck zum Term \\(4 \\cdot (3 + 6)\\).', ok: function(s){ return !s.minus && s.a === 4 && s.b === 3 && s.c === 6; } },
+      { text: 'Ausklammern: Die blaue Teilfläche soll \\(8\\) sein, die orange \\(20\\). Welche gemeinsame Seite \\(a\\) passt?', ok: function(s){ return !s.minus && s.a === 4 && s.b === 2 && s.c === 5; } },
+      { text: 'Wähle das Bild \\(a \\cdot (b - c)\\) und zeig damit \\(4 \\cdot (5 - 2)\\).', ok: function(s){ return s.minus && s.a === 4 && s.b === 5 && s.c === 2; } },
+      { text: 'Bild \\(a \\cdot (b - c)\\): Mit \\(a = 3\\) und \\(b = 5\\) soll die Restfläche \\(3\\) sein.', setup: function(){ bild.value = 'minus'; }, ok: function(s){ return s.minus && s.a === 3 && s.b === 5 && s.c === 4; } },
+      { text: 'Bild \\(a \\cdot (b - c)\\): Stell ein, was \\(5 \\cdot 6 - 5 \\cdot 2\\) zeigt.', setup: function(){ bild.value = 'minus'; }, ok: function(s){ return s.minus && s.a === 5 && s.b === 6 && s.c === 2; } }
+    ], sim);
+    zeichnen();
+  })();
+  /* Feste Flächenbilder der Aufgaben: <svg class="mini-fl" data-abc="4,5,2" [data-minus]>. */
+  document.querySelectorAll('svg.mini-fl[data-abc]').forEach(function(svg){
+    var q = svg.dataset.abc.split(',').map(Number), minus = svg.hasAttribute('data-minus');
+    svg.setAttribute('viewBox', '0 0 ' + (40 + (minus ? q[1] : q[1] + q[2]) * 14) + ' ' + (44 + q[0] * 14)); svg.setAttribute('role', 'img');
+    flaeche(svg, q[0], q[1], q[2], minus, true);
+    if (!svg.getAttribute('aria-label')) svg.setAttribute('aria-label', 'Rechteck aus zwei Teilflächen');
+  });
+
+  /* ---------- Übungen mit Rückmeldung ---------- */
+  (function(){
+    var ALLE = document.querySelectorAll('.uebung'); if (!ALLE.length) return;
+    function zufall(l){ return l[Math.floor(Math.random() * l.length)]; }
+    function zufallG(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+    function zT(v){ return String(+v); }
+    function ggT(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = a % b; a = b; b = t; } return a; }
+    function pm(v){ return v < 0 ? '- ' + (-v) : '+ ' + v; }
+    function fuell(s, w){ return s.replace(/[abcdn]/g, function(m){ return m in w ? w[m] : m; }); }
+    function kandidaten(liste, richtig){
+      return liste.filter(function(e, i){ return isFinite(e[0]) && !gl(e[0], richtig) && !liste.slice(0, i).some(function(f){ return gl(f[0], e[0]); }); });
+    }
+
+    /* Feste Aufgaben, die eine Zufallsübung nicht treffen darf (HOWTO §15): Clips · Simulationen · Festhalten ·
+       Aufgaben der Kapitel · Vortest · Gesamttest. Je Typ ein eigener Schlüssel (T.schl). Die Liste ist nicht von Hand
+       geführt: pruef-sperre.mjs sucht jede würfelbare Aufgabe in allen festen Texten (auch als Zwischenschritt
+       oder Fehlerbeispiel) und meldet, was fehlt. */
+    var SPERRE = [   // erzeugt mit pruef-sperre.mjs --roh (zweimal 400 000 Würfe je Typ, vereinigt); nach jeder neuen festen Aufgabe neu prüfen
+      // rechnen: Familie | a | b | c
+      're|div|24|4|2', 're|klp|2|7|4', 're|lr|10|3|2', 're|lr|20|6|4', 're|pm|12|2|5', 're|pot|2|3|0', 're|pot|3|4|0',
+      're|pot|4|3|0', 're|ps|2|3|4', 're|ps|2|4|3', 're|ps|2|5|2', 're|ps|2|5|3', 're|ps|3|4|5', 're|ps|4|2|5',
+      're|ps|6|2|5', 're|ps|7|3|6',
+      // hauptop: Term
+      'ho|(2*x)^2', 'ho|(x+3)^2', 'ho|(x+4)^2', 'ho|(x+6)/2', 'ho|2*(x+3)', 'ho|2*x+3', 'ho|2*x+5',
+      'ho|2*x+7', 'ho|2*x^2', 'ho|3*(x+2)', 'ho|3*(x+2)^2-5', 'ho|3*(x+4)', 'ho|3*(x+5)', 'ho|3*x+2',
+      'ho|3*x+4', 'ho|3*x+5', 'ho|3*x+6', 'ho|3*x^2', 'ho|4*(x+3)', 'ho|4*x^2', 'ho|4-2*x',
+      'ho|5*(x+2)', 'ho|5*(x+3)', 'ho|5*(x+8)', 'ho|5*x+3', 'ho|5*x+8', 'ho|6*x+4', 'ho|6*x+5',
+      'ho|7*x+2',
+      // baustein: Term | Pfad
+      'bs|(x+3)^2|0', 'bs|(x+3)^2|1', 'bs|(x+4)^2|0', 'bs|(x+4)^2|1', 'bs|2*(x+3)|0', 'bs|2*(x+3)|1', 'bs|2*x+3|0',
+      'bs|2*x+3|1', 'bs|2*x+5|0', 'bs|2*x+5|1', 'bs|2*x+7|0', 'bs|2*x+7|1', 'bs|3*(x+2)^2|1', 'bs|3*(x+2)^2|10',
+      'bs|3*(x+2)|0', 'bs|3*(x+2)|1', 'bs|3*(x+4)|0', 'bs|3*(x+4)|1', 'bs|3*(x+5)|0', 'bs|3*(x+5)|1', 'bs|3*x+2|0',
+      'bs|3*x+2|1', 'bs|3*x+4|0', 'bs|3*x+4|1', 'bs|3*x+5|0', 'bs|3*x+5|1', 'bs|3*x+6|0', 'bs|3*x+6|1',
+      'bs|3*x^2-5|0', 'bs|3*x^2-5|1', 'bs|4*(x+3)|0', 'bs|4*(x+3)|1', 'bs|4-2*x|0', 'bs|4-2*x|1', 'bs|5*(x+2)|0',
+      'bs|5*(x+2)|1', 'bs|5*(x+3)^2|1', 'bs|5*(x+3)^2|10', 'bs|5*(x+3)|0', 'bs|5*(x+3)|1', 'bs|5*(x+8)|0', 'bs|5*(x+8)|1',
+      'bs|5*x+3|0', 'bs|5*x+3|1', 'bs|5*x+8|0', 'bs|5*x+8|1', 'bs|6*x+4|0', 'bs|6*x+4|1', 'bs|6*x+5|0',
+      'bs|6*x+5|1', 'bs|7*x+2|0', 'bs|7*x+2|1',
+      // ebenen: Term
+      'eb|3*(x+2)^2', 'eb|5*(x+3)^2',
+      // termwert: Vorlage | a | b | c | (jedes x)
+      'tw|V1|3|-5|0|', 'tw|V3|10|2|1|', 'tw|V3|6|2|1|',
+      // minus-potenz: a | n
+      'mp|2|2', 'mp|6|2', 'mp|7|2',
+      // ausmultiplizieren: Form | a | b | c | d
+      'am|A|-2|1|-4|0', 'am|A|-3|1|-1|0', 'am|A|2|1|-1|0', 'am|A|2|1|3|0', 'am|A|3|1|2|0', 'am|A|3|1|4|0', 'am|A|3|1|5|0',
+      'am|A|3|2|5|0', 'am|A|4|1|3|0', 'am|A|4|2|-3|0', 'am|A|4|2|5|0', 'am|A|4|3|2|0', 'am|A|5|1|-1|0', 'am|A|5|1|2|0',
+      'am|A|5|1|3|0', 'am|A|5|2|3|0', 'am|A|5|3|-2|0', 'am|A|6|1|-5|0', 'am|A|6|2|3|0', 'am|B|1|1|-2|7', 'am|B|1|1|-3|8',
+      // ausklammern: g | p | q
+      'ak|2|1|-1', 'ak|2|1|3', 'ak|2|2|5', 'ak|2|3|2', 'ak|3|1|2', 'ak|3|1|4', 'ak|3|1|5',
+      'ak|3|2|5', 'ak|4|1|1', 'ak|4|1|3', 'ak|4|2|-3', 'ak|4|2|5', 'ak|4|3|2', 'ak|5|1|-1',
+      'ak|5|1|2', 'ak|5|1|3', 'ak|5|2|3', 'ak|5|3|-2', 'ak|6|1|-5', 'ak|6|2|3', 'ak|7|1|-1',
+      // gesetz: Formel
+      'gs|(x+3)+7=x+(3+7)', 'gs|x*5=5*x', 'gs|x-5=5-x'
+    ];
+    /* Ein Eintrag, der mit | endet, sperrt alle Schlüssel, die so beginnen (ein Term mit jedem x, jedem Baustein). */
+    function gesperrt(T, A){ if (!T.schl) return false; var s = T.schl(A);
+      return SPERRE.some(function(e){ return e === s || (e.charAt(e.length - 1) === '|' && s.indexOf(e) === 0); }); }
+    var NAMEN = ['Addition', 'Subtraktion', 'Multiplikation', 'Division', 'Potenz'];
+
+    var TYPEN = {
+      /* ── Kapitel 1 ─────────────────────────────────────────────── */
+      'rechnen': { felder: ['w'], muster: '= {w}',
+        schl: function(A){ return 're|' + A.f + '|' + A.a + '|' + A.b + '|' + A.c; },
+        neu: function(){
+          var f = zufall(['ps', 'pm', 'lr', 'pot', 'div', 'klp']), a, b, c = 0, term, falsch;
+          if (f === 'ps'){ a = zufallG(2, 9); b = zufallG(2, 6); c = zufallG(2, 6); term = a + '+' + b + '*' + c; falsch = [(a + b) * c, 'Punkt vor Strich']; }
+          else if (f === 'pm'){ b = zufallG(2, 5); c = zufallG(2, 5); a = b * c + zufallG(1, 9); term = a + '-' + b + '*' + c; falsch = [(a - b) * c, 'Punkt vor Strich']; }
+          else if (f === 'lr'){ a = zufallG(10, 20); b = zufallG(2, 8); c = zufallG(2, 7); term = a + '-' + b + '+' + c; falsch = [a - (b + c), 'von links nach rechts']; }
+          else if (f === 'pot'){ a = zufallG(2, 5); b = zufallG(2, 4); term = a + '*' + b + '^2'; falsch = [a * b * a * b, 'Potenz vor Punkt']; }
+          else if (f === 'div'){ b = zufallG(2, 4); c = zufallG(2, 4); a = b * c * zufallG(1, 4); term = a + ':' + b + '*' + c; falsch = [a / (b * c), 'von links nach rechts']; }
+          else { a = zufallG(2, 4); b = zufallG(5, 9); c = zufallG(1, b - 2); term = a + '*(' + b + '-' + c + ')^2'; falsch = [Math.pow(a * (b - c), 2), 'Potenz vor Punkt']; }
+          var k = lies(term);
+          return { f: f, a: a, b: b, c: c, term: term, w: wert(k, {}), falsch: falsch, text: 'Berechne ohne Taschenrechner: \\(' + tex(k) + '\\)' }; },
+        fehler: function(A){ return [[{ w: zT(A.falsch[0]) }, A.falsch[1]]]; },
+        pruefen: function(A, e){
+          if (gl(e.w, A.w)) return null;
+          if (gl(e.w, A.falsch[0])){
+            if (A.falsch[1] === 'Punkt vor Strich') return 'Punkt vor Strich: Zuerst das Produkt \\(' + A.b + ' \\cdot ' + A.c + '\\), erst dann die Strichrechnung.';
+            if (A.falsch[1] === 'Potenz vor Punkt') return 'Potenz vor Punkt: Zuerst die Potenz ausrechnen, erst dann mit \\(' + A.a + '\\) multiplizieren.';
+            return 'Gleiche Stufe: von links nach rechts rechnen. Zuerst die Operation, die weiter links steht.';
+          }
+          return 'Rechne Stufe um Stufe: Klammer, Potenz, Punkt, Strich — auf gleicher Stufe von links nach rechts.'; },
+        loesung: function(A){ return kette(lies(A.term), function(q){ return tex(q); }).join(' = '); } },
+
+      'hauptop': { felder: ['op'], muster: 'Hauptoperation: {op:' + NAMEN.join('|') + '}',
+        schl: function(A){ return 'ho|' + A.term; },
+        eingabe: function(A){ return { op: A.op }; },
+        neu: function(){
+          var w, d = 0;
+          do { w = { a: zufallG(2, 9), b: zufallG(2, 9), c: zufallG(2, 9) }; } while (w.a === w.b && d++ < 20);
+          var term = fuell(zufall(['a*(x+b)', 'a*x+b', 'a-b*x', '(x+a)^2', 'a*x^2', '(x+a)/b', '(x-a)*(x+b)', 'a*(x+b)^2-c', 'x^2+a*x',
+            '(a*x)^2', 'a+b*x^2', 'x^2-a', '(x-a)^3', 'a:(x+b)', 'a/(x^2+b)', 'a*(x-b)+c*x']), w), k = lies(term);
+          return { term: term, k: k, op: OPNAME[k.t], text: 'Welche Hauptoperation hat \\(' + tex(k) + '\\)?' }; },
+        fehler: function(A){ return NAMEN.filter(function(nm){ return nm !== A.op; }).map(function(nm){ return [{ op: nm }, 'zuletzt']; }); },
+        pruefen: function(A, e){
+          if (e.op === A.op) return null;
+          var kommtVor = alleOps(A.k, '', 0, []).some(function(o){ return OPNAME[o[1].t] === e.op; });
+          return kommtVor ? 'Eine ' + e.op + ' kommt vor, wird aber nicht <b>zuletzt</b> ausgeführt. Rechne in Gedanken Stufe um Stufe: Was bleibt ganz am Schluss?'
+            : 'Eine ' + e.op + ' kommt in diesem Term gar nicht vor. Welche Operation wird zuletzt ausgeführt?'; },
+        loesung: function(A){ return tex(A.k) + '\\ \\text{ ist ' + TERMNAME[A.k.t] + ': zuletzt die ' + A.op + '}'; } },
+
+      /* ── Kapitel 2 ─────────────────────────────────────────────── */
+      'baustein': { felder: ['name'], muster: 'Der Baustein ist {name:ein Summand|der Minuend|der Subtrahend|ein Faktor|der Zähler|der Nenner|die Basis|der Exponent}',
+        schl: function(A){ return 'bs|' + A.term + '|' + A.p; },
+        eingabe: function(A){ return { name: A.name }; },
+        neu: function(){
+          var w, d = 0;
+          do { w = { a: zufallG(2, 9), b: zufallG(2, 9), c: zufallG(2, 9), n: zufallG(2, 5) }; } while ((w.a === w.b || w.b === w.c || w.a === w.c || w.n === w.a) && d++ < 30);
+          var v = zufall([['a*x^2-b', '0'], ['a*x^2-b', '1'], ['a-b*x', '1'], ['a-b*x', '0'], ['a*(x+b)', '0'], ['a*(x+b)', '1'], ['(x+a)^n', '0'], ['(x+a)^n', '1'],
+            ['(x+a)/(b*x)', '0'], ['(x+a)/(b*x)', '1'], ['a*x+b', '0'], ['a*x+b', '1'], ['a-b*(x+c)', '10'], ['a-b*(x+c)', '1'], ['a*(x+b)^2', '1'],
+            ['a*(x+b)^2', '10'], ['a*x^n+b', '01'], ['(a*x-b)/c', '0']]);
+          var term = fuell(v[0], w), k = lies(term), e = hol(k, v[1].slice(0, -1)), i = +v[1].slice(-1);
+          return { term: term, p: v[1], k: k, e: e, name: ROLLE[e.t][i], text: 'Wie heisst der unterstrichene Baustein in \\(' + tex(k, null, false, '', v[1]) + '\\)?' }; },
+        fehler: function(A){
+          var r = ROLLE[A.e.t], partner = r[0] === A.name ? r[1] : r[0], f = [];
+          if (partner !== A.name) f.push([{ name: partner }, 'falsche Seite']);
+          f.push([{ name: A.e.t === '*' ? 'ein Summand' : 'ein Faktor' }, 'direkt über']);
+          return f; },
+        pruefen: function(A, e){
+          if (e.name === A.name) return null;
+          var r = ROLLE[A.e.t];
+          if (r.indexOf(e.name) >= 0) return 'Richtige Operation, falsche Seite: Bei \\(' + tex(A.e) + '\\) steht ' + r[0] + ' ' + (A.e.t === '/' ? 'oben' : A.e.t === '^' ? 'unten' : 'links')
+            + ', ' + r[1] + ' ' + (A.e.t === '/' ? 'unten' : A.e.t === '^' ? 'oben' : 'rechts') + '.';
+          return 'Entscheidend ist die Operation direkt über dem Baustein: \\(' + tex(A.e) + '\\) ist ' + TERMNAME[A.e.t] + '. Wie heissen ihre Bausteine?'; },
+        loesung: function(A){ return tex(A.e) + '\\ \\text{ ist ' + TERMNAME[A.e.t] + '; der Baustein ist ' + A.name + '}'; } },
+
+      'ebenen': { felder: ['art', 'n'], muster: 'Der Term ist {art:eine Summe|ein Produkt} mit {n} Bausteinen',
+        schl: function(A){ return 'eb|' + A.term; },
+        eingabe: function(A){ return { art: A.art, n: String(A.n) }; },
+        neu: function(){
+          var w = { a: zufallG(2, 9), b: zufallG(2, 9), c: zufallG(2, 9), d: zufallG(1, 9) };
+          var term = fuell(zufall(['a*x*(x+b)', 'a*(x+b)*(x+c)', '(x+a)*(x+b)', 'a*x+b*(x+c)', 'x^2+a*x+b', 'a*(x+b)+c*x+d', 'a*x*(x+b)+c',
+            '(a*x+b)*c', 'a+b*x*(x+c)', 'a*x^2*(x+b)', '(x+a)^2+b*x+c', 'a*(x+b)^2']), w), k = lies(term);
+          function zaehl(q){ return q.t === k.t ? zaehl(q.a) + zaehl(q.b) : 1; }
+          return { term: term, k: k, art: k.t === '+' ? 'eine Summe' : 'ein Produkt', n: zaehl(k),
+            text: 'Summe oder Produkt — und wie viele Summanden bzw. Faktoren auf der obersten Ebene? \\(' + tex(k) + '\\)' }; },
+        fehler: function(A){ return [[{ art: A.art === 'eine Summe' ? 'ein Produkt' : 'eine Summe', n: String(A.n) }, 'zuletzt'], [{ art: A.art, n: String(A.n + 1) }, 'oberste Ebene']]; },
+        pruefen: function(A, e){
+          if (e.art === A.art && gl(e.n, A.n)) return null;
+          if (e.art !== A.art) return 'Welche Operation wird <b>zuletzt</b> ausgeführt — ein Plus oder ein Mal? Sie entscheidet, ob der Term eine Summe oder ein Produkt ist.';
+          if (+e.n < A.n) return (A.art === 'eine Summe' ? 'Plus und Plus stehen auf derselben Stufe: Jedes Glied zwischen den Pluszeichen ist ein eigener Summand.'
+            : 'Mal und Mal stehen auf derselben Stufe: Jedes Glied zwischen den Malpunkten ist ein eigener Faktor.') + ' Im Baum hängen sie untereinander, gezählt werden sie zusammen.';
+          return 'Zähl nur die oberste Ebene: Eine Klammer, eine Potenz oder ' + (A.art === 'eine Summe' ? 'ein Produkt' : 'eine Summe in einer Klammer') + ' zählt als <b>ein</b> Baustein.'; },
+        loesung: function(A){
+          var teile = []; (function sammle(q){ if (q.t === A.k.t){ sammle(q.a); sammle(q.b); } else teile.push(tex(q)); })(A.k);
+          return '\\text{' + A.art + ' mit ' + A.n + ' ' + (A.k.t === '+' ? 'Summanden' : 'Faktoren') + ': }\\ ' + teile.join(';\\ \\ '); } },
+
+      /* ── Kapitel 3 ─────────────────────────────────────────────── */
+      'termwert': { felder: ['w'], muster: 'T = {w}',
+        schl: function(A){ return 'tw|' + A.v + '|' + A.a + '|' + A.b + '|' + A.c + '|' + A.x; },
+        neu: function(){
+          var v = zufall(['V1', 'V2', 'V3', 'V4', 'V5']), a = 0, b = 0, c = 0, x, term, f;
+          if (v === 'V1'){ a = zufallG(2, 4); b = zufall([-9, -7, -5, -3, 1, 2, 4, 6]); x = zufall([-4, -3, -2, 2, 3]);
+            term = a + '*x^2' + (b < 0 ? '-' + (-b) : '+' + b); f = [[a * a * x * x + b, 'Potenz vor Punkt'], [x < 0 ? -a * x * x + b : NaN, 'in der Klammer']]; }
+          else if (v === 'V2'){ a = zufallG(1, 12); x = zufall([-5, -4, -3, -2, 2, 3, 4, 5]); term = '-x^2+' + a; f = [[x * x + a, 'Potenz vor Vorzeichen']]; }
+          else if (v === 'V3'){ a = zufallG(5, 20); b = zufallG(2, 4); c = zufallG(1, 5); x = zufall([-5, -4, -3, -2, -1, 1, 2, 3, 4]);
+            term = a + '-' + b + '*(x+' + c + ')'; f = [[(a - b) * (x + c), 'Punkt vor Strich'], [a - b * x + c, 'Klammer zuerst']]; }
+          else if (v === 'V4'){ a = zufallG(1, 4); b = zufallG(2, 5); x = zufall([-5, -4, -3, -2, 2, 3, 4]);
+            term = '(x+' + a + ')^2-' + b + '*x'; f = [[x * x + a * a - b * x, 'Klammer zuerst'], [(x + a) * (x + a) - b * Math.abs(x), 'minus mal minus']]; }
+          else { c = zufall([2, 3, 4, 5]); a = zufallG(2, 5); x = zufall([-4, -3, -2, 2, 3, 4]); var q = zufallG(-3, 6); b = c * q - a * x;
+            if (b === 0 || Math.abs(b) > 30) return TYPEN.termwert.neu();
+            term = '(' + a + '*x' + (b < 0 ? '-' + (-b) : '+' + b) + ')/' + c; f = [[a * x + b / c, 'Bruchstrich']]; }
+          var k = lies(term);
+          return { v: v, a: a, b: b, c: c, x: x, term: term, k: k, w: wert(k, { x: x }), kand: kandidaten(f, wert(k, { x: x })),
+            text: 'Berechne den Wert von \\(T(x) = ' + tex(k) + '\\) für \\(x = ' + x + '\\).' }; },
+        fehler: function(A){ return A.kand.map(function(e){ return [{ w: zT(e[0]) }, e[1]]; }); },
+        pruefen: function(A, e){
+          if (gl(e.w, A.w)) return null;
+          for (var i = 0; i < A.kand.length; i++) if (gl(e.w, A.kand[i][0])){
+            var s = A.kand[i][1], xk = A.x < 0 ? '(' + A.x + ')' : A.x;
+            if (s === 'Potenz vor Punkt') return 'Potenz vor Punkt: Zuerst \\(' + xk + '^2\\), erst dann mal \\(' + A.a + '\\).';
+            if (s === 'in der Klammer') return 'Setz die negative Zahl in der Klammer ein: \\((' + A.x + ')^2 = ' + A.x * A.x + '\\), das Minus wird mitquadriert.';
+            if (s === 'Potenz vor Vorzeichen') return 'Potenz vor Vorzeichen: \\(-x^2\\) heisst \\(-(x^2)\\). Zuerst \\(' + xk + '^2 = ' + A.x * A.x + '\\), dann das Minus davor.';
+            if (s === 'Punkt vor Strich') return 'Punkt vor Strich: \\(' + A.b + ' \\cdot (\\ldots)\\) ist ein Produkt. Zuerst die Klammer, dann das Produkt, erst zuletzt die Subtraktion.';
+            if (s === 'Klammer zuerst') return 'Klammer zuerst: Rechne \\(' + xk + ' + ' + (A.v === 'V3' ? A.c : A.a) + '\\) aus, bevor du weiterrechnest.';
+            if (s === 'minus mal minus') return 'Vorzeichen: \\(-' + A.b + ' \\cdot ' + xk + '\\) — minus mal minus gibt plus.';
+            return 'Der Bruchstrich klammert den Zähler: Zuerst den ganzen Zähler ausrechnen, dann durch \\(' + A.c + '\\) teilen.';
+          }
+          return 'Setz \\(x = ' + A.x + '\\) ein (negative Zahlen in Klammern) und rechne Stufe um Stufe.'; },
+        loesung: function(A){ return kette(setzeEin(A.k, { x: A.x }), function(q){ return tex(q); }).join(' = '); } },
+
+      'minus-potenz': { felder: ['p', 'q'], muster: 'ohne Klammer: {p}; mit Klammer: {q}',
+        schl: function(A){ return 'mp|' + A.a + '|' + A.n; },
+        neu: function(){
+          var v = zufall([[2, 2], [2, 4], [3, 3], [3, 4], [4, 3], [5, 3], [6, 2], [7, 2], [8, 2], [9, 2], [2, 5], [10, 2], [10, 3], [6, 3], [11, 2], [12, 2], [20, 2], [5, 4], [2, 6], [4, 4]]), a = v[0], n = v[1], h = Math.pow(a, n);
+          return { a: a, n: n, h: h, p: -h, q: n % 2 ? -h : h, text: 'Berechne beide Terme: \\(-' + a + '^{' + n + '}\\) und \\((-' + a + ')^{' + n + '}\\).' }; },
+        fehler: function(A){ return [[{ p: String(A.h), q: String(A.q) }, 'Potenz vor Vorzeichen'], [{ p: String(A.p), q: String(-A.q) }, A.n % 2 ? 'ungerade' : 'minus mal minus']]; },
+        pruefen: function(A, e){
+          var r = [];
+          if (gl(e.p, A.p) && gl(e.q, A.q)) return null;
+          if (!gl(e.p, A.p)) r.push(gl(e.p, A.h) ? 'Ohne Klammer gilt Potenz vor Vorzeichen: \\(-' + A.a + '^{' + A.n + '} = -(' + A.a + '^{' + A.n + '})\\), das Minus gehört nicht zur Basis.'
+            : 'Ohne Klammer: zuerst \\(' + A.a + '^{' + A.n + '}\\) ausrechnen, dann das Minus davor.');
+          if (!gl(e.q, A.q)) r.push(!gl(e.q, -A.q) ? 'Mit Klammer ist \\(-' + A.a + '\\) die Basis: ' + A.n + '-mal mit sich selbst multiplizieren.'
+            : A.n % 2 ? 'Mit Klammer: Eine ungerade Anzahl Minuszeichen gibt wieder minus.' : 'Mit Klammer ist \\(-' + A.a + '\\) die Basis, und minus mal minus gibt plus.');
+          return r.join(' '); },
+        loesung: function(A){ return '-' + A.a + '^{' + A.n + '} = -(' + A.a + '^{' + A.n + '}) = ' + A.p + ';\\quad (-' + A.a + ')^{' + A.n + '} = ' + A.q; } },
+
+      /* ── Kapitel 4 ─────────────────────────────────────────────── */
+      'gesetz': { felder: ['g'], muster: '{g:Kommutativgesetz|Assoziativgesetz|Distributivgesetz|keines, die Umformung ist falsch}',
+        schl: function(A){ return 'gs|' + A.formel.replace(/\\cdot/g, '*').replace(/ /g, ''); },
+        eingabe: function(A){ return { g: A.g }; },
+        neu: function(){
+          var a = zufallG(2, 9), b, v;
+          do { b = zufallG(2, 9); } while (b === a);
+          v = zufall([
+            ['Kommutativgesetz', a + ' + x = x + ' + a], ['Kommutativgesetz', 'x \\cdot ' + a + ' = ' + a + ' \\cdot x'],
+            ['Assoziativgesetz', '(x + ' + a + ') + ' + b + ' = x + (' + a + ' + ' + b + ')'], ['Assoziativgesetz', a + ' \\cdot (' + b + ' \\cdot x) = (' + a + ' \\cdot ' + b + ') \\cdot x'],
+            ['Distributivgesetz', a + ' \\cdot (x + ' + b + ') = ' + a + ' \\cdot x + ' + a + ' \\cdot ' + b], ['Distributivgesetz', a + ' \\cdot x + ' + b + ' \\cdot x = (' + a + ' + ' + b + ') \\cdot x'],
+            ['keines', 'x - ' + a + ' = ' + a + ' - x', 'K'], ['keines', '(x - ' + a + ') - ' + b + ' = x - (' + a + ' - ' + b + ')', 'A'],
+            ['keines', a + ' \\cdot (' + b + ' \\cdot x) = ' + a + ' \\cdot ' + b + ' \\cdot ' + a + ' \\cdot x', 'D'], ['keines', a + ' : x = x : ' + a, 'K']]);
+          return { a: a, b: b, g: v[0] === 'keines' ? 'keines, die Umformung ist falsch' : v[0], falle: v[2], formel: v[1],
+            text: 'Welches Gesetz erlaubt die Umformung \\(' + v[1] + '\\) — oder ist sie falsch?' }; },
+        fehler: function(A){
+          var alle = ['Kommutativgesetz', 'Assoziativgesetz', 'Distributivgesetz', 'keines, die Umformung ist falsch'];
+          return alle.filter(function(g){ return g !== A.g; }).map(function(g){ return [{ g: g }, A.falle ? 'nur' : (g.charAt(0) === 'k' ? 'stimmt' : 'Was passiert')]; }); },
+        pruefen: function(A, e){
+          if (e.g === A.g) return null;
+          if (A.falle === 'K') return 'Das Kommutativgesetz gilt nur für Addition und Multiplikation. Setz \\(x = 1\\) ein: Stehen links und rechts dieselben Werte?';
+          if (A.falle === 'A') return 'Das Assoziativgesetz gilt nur für Addition und Multiplikation. Setz \\(x = 10\\) ein und vergleiche beide Seiten.';
+          if (A.falle === 'D') return 'Das Distributivgesetz gilt nur für eine Summe oder Differenz in der Klammer. Hier steht in der Klammer ein Produkt.';
+          if (e.g.charAt(0) === 'k') return 'Doch, die Umformung stimmt für jedes \\(x\\). Welches Gesetz steckt dahinter?';
+          return 'Was passiert hier? Kommutativ: Reihenfolge vertauscht. Assoziativ: Klammern versetzt. Distributiv: Klammer mit einer Summe aufgelöst oder ein Faktor ausgeklammert.'; },
+        loesung: function(A){ return A.falle ? '\\text{falsch — das ' + (A.falle === 'K' ? 'Kommutativ' : A.falle === 'A' ? 'Assoziativ' : 'Distributiv') + 'gesetz gilt hier nicht}' : '\\text{' + A.g + '}'; } },
+
+      'ausmultiplizieren': { felder: ['p', 'q'], muster: '= {p} · x + {q}',
+        schl: function(A){ return 'am|' + A.form + '|' + A.a + '|' + A.b + '|' + A.c + '|' + A.d; },
+        neu: function(){
+          var form = zufall(['A', 'A', 'B']), a, b = 1, c, d = 0, A;
+          do { c = zufallG(-6, 6); } while (c === 0 || c === 1);
+          if (form === 'A'){ a = zufall([2, 3, 4, 5, 6, -2, -3]); b = zufallG(1, 4);
+            A = { p: a * b, q: a * c, links: tz(a) + ' \\cdot (' + (b === 1 ? '' : b) + 'x ' + pm(c) + ')',
+              kand: [[{ p: a * b, q: c }, 'jedes Glied'], [{ p: a * b, q: -a * c }, 'Vorzeichen']] }; }
+          else { a = zufallG(1, 5); do { d = zufallG(1, 12); } while (d === a * c);
+            A = { p: -a, q: d - a * c, links: d + ' - ' + (a === 1 ? '' : a + ' \\cdot ') + '(x ' + pm(c) + ')',
+              kand: [[{ p: -a, q: d + a * c }, 'jedes Vorzeichen'], [{ p: -a, q: d - c }, 'jedes Glied'], [{ p: a, q: d - a * c }, 'Minus vor']] }; }
+          A.form = form; A.a = a; A.b = b; A.c = c; A.d = d;
+          A.kand = A.kand.filter(function(e, i){ return !(e[0].p === A.p && e[0].q === A.q) && !A.kand.slice(0, i).some(function(f){ return f[0].p === e[0].p && f[0].q === e[0].q; }); });
+          A.text = 'Löse die Klammer auf und fasse zusammen: \\(' + A.links + '\\). Negative Zahlen mit Minus eingeben' + (A.p === -1 ? '; steht vor \\(x\\) nur ein Minus, trägst du \\(-1\\) ein.' : '.');
+          return A; },
+        fehler: function(A){ return A.kand.map(function(e){ return [{ p: String(e[0].p), q: String(e[0].q) }, e[1]]; }); },
+        pruefen: function(A, e){
+          if (gl(e.p, A.p) && gl(e.q, A.q)) return null;
+          for (var i = 0; i < A.kand.length; i++) if (gl(e.p, A.kand[i][0].p) && gl(e.q, A.kand[i][0].q)){
+            var s = A.kand[i][1], fk = A.form === 'A' ? A.a : -A.a, ck = A.c < 0 ? '(' + A.c + ')' : A.c;
+            if (s === 'jedes Glied') return 'Der Faktor vor der Klammer gilt für jedes Glied in der Klammer: \\(' + tz(fk) + ' \\cdot ' + ck + ' = ' + tz(fk * A.c) + '\\).';
+            if (s === 'Vorzeichen') return 'Vorzeichen: \\(' + tz(fk) + ' \\cdot ' + ck + ' = ' + tz(fk * A.c) + '\\).';
+            if (s === 'jedes Vorzeichen') return 'Das Minus vor der Klammer dreht jedes Vorzeichen in der Klammer: \\(' + tz(fk) + ' \\cdot ' + ck + ' = ' + tz(fk * A.c) + '\\).';
+            return 'Das Minus vor der Klammer gilt auch für \\(x\\): Vor \\(x\\) steht \\(' + tz(-A.a) + '\\).';
+          }
+          return 'Distributivgesetz: Der Faktor vor der Klammer multipliziert jedes Glied. Mach die Probe mit \\(x = 1\\).'; },
+        loesung: function(A){ var kx = A.p === -1 ? '-x ' : tz(A.p) + 'x ';
+          return A.links + ' = ' + (A.form === 'B' ? A.d + ' - ' + (A.a === 1 ? '' : A.a) + 'x ' + pm(-A.a * A.c) + ' = ' : '') + kx + pm(A.q); } },
+
+      'ausklammern': { felder: ['g', 'p', 'q'], muster: '= {g} · ({p} · x + {q})',
+        schl: function(A){ return 'ak|' + A.g + '|' + A.p + '|' + A.q; },
+        neu: function(){
+          var g = zufall([2, 3, 4, 5, 6, 7, 8]), p, q;
+          do { p = zufallG(1, 5); q = zufall([-7, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 7]); } while (ggT(p, q) !== 1);
+          return { g: g, p: p, q: q, text: 'Klammere den grössten gemeinsamen Faktor aus: \\(' + g * p + 'x ' + pm(g * q) + '\\). Negative Zahlen mit Minus eingeben.' }; },
+        fehler: function(A){
+          var f = [[{ g: String(A.g), p: String(A.p), q: String(A.q + 1) }, 'Probe']];
+          [2, 3].forEach(function(t){ if (A.g % t === 0 && A.g > t && f.length < 2) f.push([{ g: String(t), p: String(A.g / t * A.p), q: String(A.g / t * A.q) }, 'noch mehr']); });
+          return f; },
+        pruefen: function(A, e){
+          if (gl(e.g, A.g) && gl(e.p, A.p) && gl(e.q, A.q)) return null;
+          if (gl(e.g * e.p, A.g * A.p) && gl(e.g * e.q, A.g * A.q)){
+            if (e.g < 0) return 'Als Umformung stimmt das. Gefragt ist der grösste gemeinsame Faktor, eine positive Zahl.';
+            return 'Die Umformung stimmt, aber es geht noch mehr: In deiner Klammer haben \\(' + tz(e.p) + '\\) und \\(' + tz(e.q) + '\\) noch einen gemeinsamen Teiler.';
+          }
+          if (gl(e.g, A.g)) return 'Der Faktor stimmt. Mach die Probe durch Ausmultiplizieren: \\(' + A.g + ' \\cdot ' + tz(e.p) + '\\) und \\(' + A.g + ' \\cdot ' + (e.q < 0 ? '(' + tz(e.q) + ')' : tz(e.q)) + '\\) müssen \\(' + A.g * A.p + '\\) und \\(' + tz(A.g * A.q) + '\\) geben.';
+          return 'Such den grössten gemeinsamen Teiler von \\(' + A.g * A.p + '\\) und \\(' + Math.abs(A.g * A.q) + '\\) und mach die Probe durch Ausmultiplizieren.'; },
+        loesung: function(A){ return A.g * A.p + 'x ' + pm(A.g * A.q) + ' = ' + A.g + ' \\cdot (' + (A.p === 1 ? '' : A.p) + 'x ' + pm(A.q) + ')'; } }
+    };
+
+    ALLE.forEach(function(box){
+      var T = TYPEN[box.dataset.typ]; if (!T) return;
+      var A, serie = 0, versuche = 0, geloest = false;
+      var auf = box.querySelector('.ue-aufgabe'), ein = box.querySelector('.ue-eingabe'), rueck = box.querySelector('.ue-rueck'),
+          zaehler = box.querySelector('.ue-serie');
+      function neu(){
+        A = T.neu();
+        for (var v = 0; v < 40 && gesperrt(T, A); v++) A = T.neu();
+        versuche = 0; geloest = false; box.__aufgabe = A; box.__typ = T; box.__gesperrt = function(B){ return gesperrt(T, B); };   // Testhaken (.claude/tools/pruef-uebungen.mjs)
+        auf.innerHTML = A.text;
+        var html = T.muster;
+        T.felder.forEach(function(f){
+          html = html.replace(new RegExp('\\{' + f + '(?::([^}]*))?\\}'), function(m, wahl){
+            if (!wahl) return '<input type="text" inputmode="text" autocomplete="off" aria-label="' + f + '" data-f="' + f + '">';
+            return '<select aria-label="' + f + '" data-f="' + f + '"><option value="">?</option>' + wahl.split('|').map(function(w){ return '<option>' + w + '</option>'; }).join('') + '</select>';
+          }); });
+        ein.innerHTML = html; rueck.className = 'ue-rueck'; rueck.innerHTML = '';
+        setzen(auf);
+      }
+      function pruefen(){
+        if (geloest) return;
+        var e = {}, leer = false, kaputt = false, komma = false;
+        ein.querySelectorAll('select').forEach(function(w){ e[w.dataset.f] = w.value; if (!w.value) leer = true; });
+        ein.querySelectorAll('input').forEach(function(i){
+          var r = zahl(i.value); e[i.dataset.f] = r.wert;
+          if (r.leer) leer = true; else if (isNaN(r.wert)) kaputt = true; if (r.komma) komma = true;
+          i.classList.toggle('falsch', !r.leer && isNaN(r.wert)); });
+        if (leer){ rueck.className = 'ue-rueck hinweis'; rueck.textContent = 'Fülle alle Felder aus.'; return; }
+        if (kaputt){ rueck.className = 'ue-rueck hinweis'; rueck.innerHTML = 'Zahlen wie <code>-3</code>, <code>0.5</code>, <code>1/2</code>.'; return; }
+        versuche++;
+        var f = T.pruefen(A, e);
+        if (f === null){
+          serie = versuche === 1 ? serie + 1 : 0; geloest = true;
+          rueck.className = 'ue-rueck richtig';
+          rueck.innerHTML = '✓ Richtig' + (komma ? ' (Hier schreibt man den Dezimalpunkt.)' : '') + ' <button type="button" class="ue-weiter">Nächste</button>';
+          rueck.querySelector('.ue-weiter').addEventListener('click', neu);
+        } else {
+          serie = 0; rueck.className = 'ue-rueck falsch';
+          rueck.innerHTML = f + (versuche >= 2 ? ' <details class="ue-loes"><summary>Lösung</summary>\\(' + T.loesung(A) + '\\)</details>' : '');
+        }
+        zaehler.textContent = serie + ' in Folge' + (serie >= 3 ? ' ✓' : '');
+        setzen(rueck);
+      }
+      box.querySelector('.ue-pruefen').addEventListener('click', pruefen);
+      box.querySelector('.ue-neu').addEventListener('click', neu);
+      ein.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') pruefen(); });
+      neu();
+    });
+  })();
+})();
+</script>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Leitprogramm · Terme lesen</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../leitprogramme.html">Alle Leitprogramme</a> · <a href="../clips.html">Clips</a> · <a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../mathlib.js"></script>
+<script src="../nav.js"></script>
+<script>buildNav({ id: 'leitprogramme' });</script>
+</body>
+</html>

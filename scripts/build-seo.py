@@ -416,6 +416,18 @@ SEITEN = {
    titel='Leitprogramm Planimetrie — Dreiecke, Vierecke, Kreis und Ähnlichkeit',
    beschreibung='Leitprogramm zur Planimetrie nach RLP GF 5.2: Dreiecke beschreiben und ihre Elemente, Dreiecksfläche und zugehörige Höhe, Vierecke mit Mittellinie und Pythagoras, Kreis und Kreisteile, zentrische Streckung, Ähnlichkeit und Strahlensätze — mit Clips, einem Geometrie-Arbeitsbereich zum Tüfteln, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Planimetrie', 'Dreieck', 'Kreis', 'Ähnlichkeit', 'Leitprogramm']),
+ 'leitprogramme/arithmetik-grundlagen.html': dict(
+   ort='Leitprogramm · Terme lesen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Terme lesen — Hierarchie, Struktur, Rechengesetze',
+   beschreibung='Leitprogramm zu Termen nach RLP GF 1.1: Hierarchie der Operationen, Hauptoperation, Strukturbaum, Termwert berechnen und Rechengesetze — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Term', 'Hauptoperation', 'Strukturbaum', 'Rechengesetze', 'Leitprogramm']),
+ 'leitprogramme/zehnerpotenzen-quadratwurzeln.html': dict(
+   ort='Leitprogramm · Zehnerpotenzen und Quadratwurzeln',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Zehnerpotenzen und Quadratwurzeln — wissenschaftliche Notation, Potenz- und Wurzelgesetze',
+   beschreibung='Leitprogramm zu Zehnerpotenzen und Quadratwurzeln nach RLP GF 1.4: wissenschaftliche Notation, Potenzgesetze, Quadratwurzeln, Wurzelgesetze und Hierarchie der Operationen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Zehnerpotenzen', 'Wissenschaftliche Notation', 'Potenzgesetze', 'Quadratwurzeln', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

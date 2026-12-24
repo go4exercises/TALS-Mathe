@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Hierarchie: was zuerst gerechnet wird</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Arithmetik · Potenzen</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>24.12.2026</span></div>
+<div class="l hand mitte" data-at="0.40" data-out="15.50" data-anim="rise" style="left:150px;top:250px;font-size:70px;font-weight:600;color:var(--tinte)">Hierarchie der Operationen</div>
+<div class="l hand" data-at="6.22" data-out="15.50" data-anim="rise" style="left:150px;top:380px;font-size:48px;color:var(--blau)">1. Klammern</div>
+<div class="l hand" data-at="6.96" data-out="15.50" data-anim="rise" style="left:150px;top:460px;font-size:48px;color:var(--blau)">2. Potenzen und Wurzeln</div>
+<div class="l hand" data-at="8.62" data-out="15.50" data-anim="rise" style="left:150px;top:540px;font-size:48px;color:var(--blau)">3. Punktrechnungen \(\cdot\) \(:\)</div>
+<div class="l hand" data-at="9.56" data-out="15.50" data-anim="rise" style="left:150px;top:620px;font-size:48px;color:var(--blau)">4. Strichrechnungen \(+\) \(-\)</div>
+<div class="l m row" data-at="15.90" data-out="38.00" data-anim="rise" style="left:150px;top:280px;font-size:54px"><span>\(3 + 2 \cdot \sqrt{16} - \fb{(5 - 1)}^2\)</span></div>
+<div class="l m row" data-at="19.70" data-out="38.00" data-anim="rise" style="left:150px;top:380px;font-size:54px"><span>\(= 3 + 2 \cdot \fb{\sqrt{16}} - \fb{4^2}\)</span></div>
+<div class="l m row" data-at="24.44" data-out="38.00" data-anim="rise" style="left:150px;top:480px;font-size:54px"><span>\(= 3 + \fb{2 \cdot 4} - 16\)</span></div>
+<div class="l m row" data-at="26.56" data-out="38.00" data-anim="rise" style="left:150px;top:580px;font-size:54px"><span>\(= 3 + 8 - 16\)</span></div>
+<div class="l m row" data-at="30.58" data-out="38.00" data-anim="rise" style="left:150px;top:680px;font-size:58px"><span>\(= \fc{-5}\)</span></div>
+<div class="l hand" data-at="18.10" data-out="38.00" data-anim="rise" style="left:1050px;top:280px;font-size:40px;color:var(--gold)">Klammer</div>
+<div class="l hand" data-at="21.04" data-out="38.00" data-anim="rise" style="left:1050px;top:380px;font-size:40px;color:var(--gold)">Wurzel, Potenz</div>
+<div class="l hand" data-at="25.56" data-out="38.00" data-anim="rise" style="left:1050px;top:480px;font-size:40px;color:var(--gold)">Punkt</div>
+<div class="l hand" data-at="27.30" data-out="38.00" data-anim="rise" style="left:1050px;top:580px;font-size:40px;color:var(--gold)">Strich</div>
+<div class="l m row" data-at="38.40" data-out="55.14" data-anim="rise" style="left:150px;top:290px;font-size:58px"><span>\(-3^2\)</span></div>
+<div class="l m row" data-at="45.90" data-out="55.14" data-anim="rise" style="left:150px;top:380px;font-size:58px"><span>\(= -(3 \cdot 3) = \fc{-9}\)</span></div>
+<div class="l m row" data-at="47.66" data-out="55.14" data-anim="rise" style="left:150px;top:500px;font-size:58px"><span>\((-3)^2\)</span></div>
+<div class="l m row" data-at="50.02" data-out="55.14" data-anim="rise" style="left:150px;top:590px;font-size:58px"><span>\(= (-3) \cdot (-3) = \fc{9}\)</span></div>
+<div class="l hand" data-at="52.02" data-out="55.14" data-anim="rise" style="left:150px;top:720px;font-size:42px;color:var(--blau)">Der Exponent gehört zu dem,<br>was direkt vor ihm steht.</div>
+<div class="l m row" data-at="55.54" data-out="69.71" data-anim="rise" style="left:150px;top:300px;font-size:58px"><span>\(\sqrt{25 - 9}\)</span></div>
+<div class="l m row" data-at="63.16" data-out="69.71" data-anim="rise" style="left:150px;top:400px;font-size:58px"><span>\(= \sqrt{16} = \fc{4}\)</span></div>
+<div class="l m row" data-at="64.32" data-out="69.71" data-anim="rise" style="left:150px;top:550px;font-size:56px"><span>\(\fd{\sqrt{25 - 9} \neq \sqrt{25} - \sqrt{9} = 2}\)</span></div>
+<div class="l m row" data-at="70.11" data-out="80.70" data-anim="rise" style="left:150px;top:290px;font-size:52px"><span>\(2 + 3 \cdot 4^2\)</span></div>
+<div class="l m row" data-at="74.26" data-out="80.70" data-anim="rise" style="left:150px;top:380px;font-size:52px"><span>\(= 2 + 3 \cdot 16 = 2 + 48 = \fc{50}\)</span></div>
+<div class="l m row" data-at="70.11" data-out="80.70" data-anim="rise" style="left:150px;top:520px;font-size:52px"><span>\(\fb{(2 + 3)} \cdot 4^2\)</span></div>
+<div class="l m row" data-at="77.64" data-out="80.70" data-anim="rise" style="left:150px;top:610px;font-size:52px"><span>\(= 5 \cdot 16 = \fc{80}\)</span></div>
+<div class="l hand mitte" data-at="81.10" data-out="84.97" data-anim="rise" style="left:150px;top:280px;font-size:86px;font-weight:600;color:var(--tinte)">Jetzt du</div>
+<div class="l hand" data-at="81.30" data-out="84.97" data-anim="rise" style="left:150px;top:430px;font-size:50px;color:var(--blau)">Löse die Aufgaben<br>im Umformer unter dem Clip.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/g1-4-lp-hierarchie.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 84.97;
+const SPRECHER = [{"bei": 0.4, "text": "In einem Term wird nicht einfach von links nach rechts gerechnet. Es gilt eine feste Reihenfolge: zuerst die Klammern, dann Potenzen und Wurzeln, dann die Punktrechnungen und zuletzt die Strichrechnungen."}, {"bei": 15.9, "text": "Ein Term mit allen vier Stufen. Zuerst die Klammer: fünf minus eins ist vier. Dann die Wurzel und die Potenz: Wurzel aus sechzehn ist vier, vier im Quadrat ist sechzehn. Dann das Produkt: zwei mal vier ist acht. Zuletzt von links nach rechts: drei plus acht minus sechzehn gibt minus fünf."}, {"bei": 38.4, "text": "Eine Falle: Minus drei hoch zwei ohne Klammer. Die Potenz bindet stärker als das Vorzeichen. Der Exponent gehört nur zur Drei, das Ergebnis ist minus neun. Mit Klammer ist minus drei die Basis, und das Ergebnis ist plus neun."}, {"bei": 55.54, "text": "Das Wurzelzeichen wirkt wie eine Klammer: Was darunter steht, wird zuerst zusammengerechnet. Fünfundzwanzig minus neun gibt sechzehn, die Wurzel daraus ist vier. Einzeln gezogen wäre es fünf minus drei, und das ist falsch."}, {"bei": 70.11, "text": "Dieselben Zahlen, zwei Terme. Ohne Klammer kommt zuerst die Potenz, dann das Produkt, dann die Summe: fünfzig. Mit Klammer kommt zuerst die Summe: fünf mal sechzehn gibt achtzig."}, {"bei": 81.1, "text": "Jetzt du: Löse die Aufgaben im Umformer unter dem Clip."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>
