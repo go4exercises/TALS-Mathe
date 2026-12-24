@@ -109,3 +109,8 @@ Schwerpunktseite keinen eigenen Abschnitt hat (g1-3, g2-2a, g3-1).
   behebt das mit `mjx-container svg text{font-family:var(--serif);font-weight:400}`; die anderen 13 haben keine Umlaute
   in Formeltexten. Wer einen einführt, braucht die Regel auch.
 - Vektoren in den Figuren von `vektorgeometrie.html` tragen einen gezeichneten Pfeil, Spalten stehen als `pmatrix`.
+- **Entschieden am 24.12.2026** (der Auftraggeber überliess die Wahl): `L`/`D` bleiben, weil die Schwerpunkt-Themenseiten
+  so schreiben; `\cup` bleibt, es steht schon auf g2-2b; Pfeil und `pmatrix` in der Vektorgeometrie bleiben (die
+  Themenseiten schreiben ebenfalls `\vec`). Teilweises Radizieren und Nenner rational machen (`potenzen.html`, Thema 9)
+  bleiben, sie stehen auf g1-4; Bruchungleichungen (`gleichungstypen.html`, Thema 14) bleiben, g2-2b weist sie
+  ausdrücklich dem Schwerpunktfach zu.
