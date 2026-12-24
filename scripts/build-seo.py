@@ -452,6 +452,12 @@ SEITEN = {
    titel='Leitprogramm Geometrie: Grundlagen — Winkelpaare, Grad und Radiant, Skizze, Plausibilität',
    beschreibung='Leitprogramm zu den Grundlagen der Geometrie nach RLP GF 5.1: Winkelpaare an Geraden und Parallelen, Grad und Radiant umrechnen, vom Text zur Skizze und Resultate auf Plausibilität prüfen — mit Clips, Arbeitsbereichen, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Geometrie', 'Winkelpaare', 'Radiant', 'Skizze', 'Plausibilität', 'Leitprogramm']),
+ 'leitprogramme/diagramme.html': dict(
+   ort='Leitprogramm · Diagramme',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Diagramme — Histogramm, Boxplot, Streudiagramm',
+   beschreibung='Leitprogramm zu den Diagrammen nach RLP GF 4.2: Häufigkeiten, Balken- und Kuchendiagramm, Klassen und Histogramm, Form einer Verteilung, Boxplot und Streudiagramm — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Datenanalyse', 'Histogramm', 'Boxplot', 'Streudiagramm', 'Häufigkeit', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

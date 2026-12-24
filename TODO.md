@@ -1497,3 +1497,40 @@ unabhängigen Agenten: 2 HOCH · 22 MITTEL · 29 NIEDRIG.
 
 Zur Kenntnis: Kapitel 1 (Winkelpaare) steht unter keiner eigenen RLP-Kompetenz von 5.1; es ist Stoff der Themenseite und so ausgewiesen.
 Themenseite g5-1: keine Widersprüche gemeldet.
+
+## Prüfung Diagramme, GF 4.2 (24.12.2026)
+
+`leitprogramme/diagramme.html` (neu, Quelle `scripts/lp/diagramme/`), geprüft nach `/lp-pruefung` mit drei unabhängigen Agenten:
+3 HOCH · 21 MITTEL · 24 NIEDRIG.
+
+**Rechenfehler: keine**; jedes Diagramm stimmt mit seinen Daten, alle Boxplot-Zahlen nachgerechnet, «rechts-/linksschief» überall richtig herum.
+Werkzeuge grün (`pruef-uebungen` 10 × 1000, `pruef-leiste` 5, `pruef-fragen` 5 ×, `pruef-clip`, `pruef-sims.mjs`, `pruef-sperre.mjs` 10 × 20 000).
+
+**Behoben 24.12.2026** (Bau-Agent): alle HOCH und MITTEL ausser Clips M4 (Abspieler, siehe unten). Neu 245 min, Gesamttest 26 P / 35 min.
+Offen: Ergebnisse bis 3 s vor dem Wort und Stille bis 2.75 s in unveränderten Szenen; halb leere PDF-Seiten.
+
+### HOCH
+- [x] **H1 · Simulation 5 «Richtung 0» zeigte eine steigende Wolke (r = 0.41), die Leiste bestätigte «kein Zusammenhang»** (feste Abweichungen mit x korreliert). → orthogonalisiert, r = 0.000.
+- [x] **H2 · `kontrolle-streudiagramm` F3: Fragekasten bis 1184 px bei 1080 px Bühne**, richtige Antwort halb abgeschnitten; bei 12 von 25 Fragen Kasten zu hoch. → alle Fragen gekürzt, 75 Fälle nachgemessen (höchstens 1051 px).
+- [x] **H3 · Bewertungspaket: «multimodal» gab 0 Punkte**, ist aber der Begriff von RLP und Themenseite.
+
+### Entschieden (Hauptagent, im Sinn der Themenseiten)
+- [x] **Quartile: Median der Hälften**, bei ungeradem \(n\) ohne den Median (g4-2, g4-3). Die Testaufgabe nennt das Verfahren; das Raster regelt die Werte anderer Verfahren (8.25/14.75) eigens; Festhalten 4 sagt, dass Programme anders rechnen können.
+- [x] **Klassen halboffen \([a; b[\), die letzte geschlossen** wie g4-2 A2 — sonst fiel der grösste Wert in keine Klasse.
+
+### MITTEL (Auswahl)
+- [x] Merksatz «Gipfel» gegen Simulation (Plateau) und Lösung 3d (Randklasse); Histogramm «nur stetig» gegen eigene diskrete Beispiele.
+- [x] Leistenaufgaben, die gültigen Einstellungen kein ✓ gaben; sechs Leistenfragen ohne Auflösung; Urlisten bei 360 px unlesbar.
+- [x] «Lage» benutzt, nie eingeführt; Kontrollfragen wiederholten Clip-Beispiele.
+- [x] Histogramm-Zeichenaufgabe: eine Alles-oder-nichts-Zeile, kein Karo. → Karofeld mit Achsenkreuz, Raster in Zeilen.
+
+### Abspieler (alle Leitprogramme, nicht behoben)
+- [ ] **Bei 390 px ist der Fragetext in der Clip-Bühne 7.4 px hoch, die Antwortknöpfe 13 px** (Prüfung Clips M4); hochkant ist die Bühne 154 px breit (Prüfung 5.1). Liegt in `scripts/build-clips.py` (geteilt mit Physik) — nicht angefasst.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `kontrolle-form` F3–F5, `kontrolle-streudiagramm` F1/F2, `streudiagramm` «Welches Diagramm»; alle 25 Fragetöne und Rückmeldungen. Aussprache: unimodal, bimodal, multimodal, kategorial, diskret, bivariat, Histogramm, Boxplot, Quartil, rechts-/linksschief.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4) — hier besonders die Zeichenaufgaben.
+
+### Themenseiten g4-2 und g4-3 (gemeldet, nicht geändert)
+- [ ] **g4-3: `QUARTILE.INKL` (Formeltabelle) interpoliert und liefert im Allgemeinen andere Werte als die Definition «Median der Hälften» weiter oben.**
+- [ ] g4-2: «Säulendiagramm» neben «Balkendiagramm»; Lösung A3 «unimodal bzw. flache Doppelspitze»; Tippfehler «positiv-en» im Mini-Check; «Whisker» im Text, «Antennen» in den Clips; «wir».
