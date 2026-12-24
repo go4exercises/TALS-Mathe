@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Terme umformen: Bruchterme addieren — der Hauptnenner</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Algebraische Terme</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>24.12.2026</span></div>
+<div class="l m row" data-at="2.48" data-out="18.43" data-anim="rise" style="left:150px;top:270px;font-size:54px"><span>\(\dfrac{1}{2} + \dfrac{1}{3}\)</span></div>
+<div class="l hand" data-at="7.18" data-out="18.43" data-anim="rise" style="left:700px;top:244px;font-size:40px;color:var(--gold)">erweitern</div>
+<div class="l m row" data-at="8.18" data-out="18.43" data-anim="rise" style="left:150px;top:420px;font-size:54px"><span>\(= \dfrac{3}{6} + \dfrac{2}{6}\)</span></div>
+<div class="l m row" data-at="12.82" data-out="18.43" data-anim="rise" style="left:150px;top:570px;font-size:54px"><span>\(= \fc{\dfrac{5}{6}}\)</span></div>
+<div class="l hand" data-at="14.27" data-out="18.43" data-anim="rise" style="left:150px;top:720px;font-size:42px;color:var(--blau)">Hauptnenner: kleinstes gemeinsames<br>Vielfaches der Nenner</div>
+<div class="l graf" data-at="3.28" data-out="18.43" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fg3f0bd2db"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fg3f0bd2db)"><polygon points="82.4,186.6 677.6,186.6 677.6,112.2 82.4,112.2" fill="#1c1a17" fill-opacity="0" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"/><polygon points="82.4,186.6 380.0,186.6 380.0,112.2 82.4,112.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/><line x1="380.0" y1="186.6" x2="380.0" y2="112.2" stroke="#1c1a17" stroke-width="3" stroke-linecap="round"/><g class="zt" data-ein="6.88"><line x1="181.6" y1="186.6" x2="181.6" y2="112.2" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="6.88"><line x1="280.8" y1="186.6" x2="280.8" y2="112.2" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="6.88"><line x1="479.2" y1="186.6" x2="479.2" y2="112.2" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="6.88"><line x1="578.4" y1="186.6" x2="578.4" y2="112.2" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><text x="67.5" y="158.3" font-size="36" font-style="normal" fill="#1a4f8a" text-anchor="end" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">1/2</text><polygon points="82.4,365.1 677.6,365.1 677.6,290.7 82.4,290.7" fill="#1c1a17" fill-opacity="0" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"/><polygon points="82.4,365.1 280.8,365.1 280.8,290.7 82.4,290.7" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/><line x1="280.8" y1="365.1" x2="280.8" y2="290.7" stroke="#1c1a17" stroke-width="3" stroke-linecap="round"/><line x1="479.2" y1="365.1" x2="479.2" y2="290.7" stroke="#1c1a17" stroke-width="3" stroke-linecap="round"/><g class="zt" data-ein="6.88"><line x1="181.6" y1="365.1" x2="181.6" y2="290.7" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="6.88"><line x1="380.0" y1="365.1" x2="380.0" y2="290.7" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="6.88"><line x1="578.4" y1="365.1" x2="578.4" y2="290.7" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><text x="67.5" y="336.8" font-size="36" font-style="normal" fill="#b85c00" text-anchor="end" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">1/3</text><g class="zt" data-ein="11.02"><polygon points="82.4,633.0 677.6,633.0 677.6,558.6 82.4,558.6" fill="#1c1a17" fill-opacity="0" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"/></g><g class="zt" data-ein="11.02"><line x1="181.6" y1="633.0" x2="181.6" y2="558.6" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="11.02"><line x1="280.8" y1="633.0" x2="280.8" y2="558.6" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="11.02"><line x1="380.0" y1="633.0" x2="380.0" y2="558.6" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="11.02"><line x1="479.2" y1="633.0" x2="479.2" y2="558.6" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="11.02"><line x1="578.4" y1="633.0" x2="578.4" y2="558.6" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="11.02"><g class="fb" data-fbis="11.02"><polygon points="82.4,186.6 380.0,186.6 380.0,112.2 82.4,112.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.02" data-fbis="11.07"><polygon points="82.4,186.8 380.0,186.8 380.0,112.4 82.4,112.4" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.07" data-fbis="11.12"><polygon points="82.4,188.8 380.0,188.8 380.0,114.4 82.4,114.4" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.12" data-fbis="11.17"><polygon points="82.4,192.7 380.0,192.7 380.0,118.3 82.4,118.3" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.17" data-fbis="11.22"><polygon points="82.4,198.4 380.0,198.4 380.0,124.0 82.4,124.0" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.22" data-fbis="11.27"><polygon points="82.4,205.7 380.0,205.7 380.0,131.3 82.4,131.3" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.27" data-fbis="11.32"><polygon points="82.4,214.6 380.0,214.6 380.0,140.2 82.4,140.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.32" data-fbis="11.37"><polygon points="82.4,225.0 380.0,225.0 380.0,150.6 82.4,150.6" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.37" data-fbis="11.42"><polygon points="82.4,236.6 380.0,236.6 380.0,162.2 82.4,162.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.42" data-fbis="11.47"><polygon points="82.4,249.5 380.0,249.5 380.0,175.1 82.4,175.1" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.47" data-fbis="11.52"><polygon points="82.4,263.4 380.0,263.4 380.0,189.0 82.4,189.0" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.52" data-fbis="11.57"><polygon points="82.4,278.3 380.0,278.3 380.0,203.9 82.4,203.9" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.57" data-fbis="11.62"><polygon points="82.4,294.1 380.0,294.1 380.0,219.7 82.4,219.7" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.62" data-fbis="11.67"><polygon points="82.4,310.6 380.0,310.6 380.0,236.2 82.4,236.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.67" data-fbis="11.72"><polygon points="82.4,327.8 380.0,327.8 380.0,253.4 82.4,253.4" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.72" data-fbis="11.77"><polygon points="82.4,345.5 380.0,345.5 380.0,271.1 82.4,271.1" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.77" data-fbis="11.82"><polygon points="82.4,363.6 380.0,363.6 380.0,289.2 82.4,289.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.82" data-fbis="11.87"><polygon points="82.4,381.9 380.0,381.9 380.0,307.5 82.4,307.5" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.87" data-fbis="11.92"><polygon points="82.4,400.5 380.0,400.5 380.0,326.1 82.4,326.1" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.92" data-fbis="11.97"><polygon points="82.4,419.1 380.0,419.1 380.0,344.7 82.4,344.7" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.97" data-fbis="12.02"><polygon points="82.4,437.6 380.0,437.6 380.0,363.2 82.4,363.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.02" data-fbis="12.07"><polygon points="82.4,456.0 380.0,456.0 380.0,381.6 82.4,381.6" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.07" data-fbis="12.12"><polygon points="82.4,474.0 380.0,474.0 380.0,399.6 82.4,399.6" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.12" data-fbis="12.17"><polygon points="82.4,491.7 380.0,491.7 380.0,417.3 82.4,417.3" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.17" data-fbis="12.22"><polygon points="82.4,508.9 380.0,508.9 380.0,434.5 82.4,434.5" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.22" data-fbis="12.27"><polygon points="82.4,525.4 380.0,525.4 380.0,451.0 82.4,451.0" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.27" data-fbis="12.32"><polygon points="82.4,541.2 380.0,541.2 380.0,466.8 82.4,466.8" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.32" data-fbis="12.37"><polygon points="82.4,556.1 380.0,556.1 380.0,481.7 82.4,481.7" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.37" data-fbis="12.42"><polygon points="82.4,570.1 380.0,570.1 380.0,495.7 82.4,495.7" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.42" data-fbis="12.47"><polygon points="82.4,582.9 380.0,582.9 380.0,508.5 82.4,508.5" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.47" data-fbis="12.52"><polygon points="82.4,594.6 380.0,594.6 380.0,520.2 82.4,520.2" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.52" data-fbis="12.57"><polygon points="82.4,604.9 380.0,604.9 380.0,530.5 82.4,530.5" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.57" data-fbis="12.62"><polygon points="82.4,613.8 380.0,613.8 380.0,539.4 82.4,539.4" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.62" data-fbis="12.67"><polygon points="82.4,621.1 380.0,621.1 380.0,546.7 82.4,546.7" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.67" data-fbis="12.72"><polygon points="82.4,626.8 380.0,626.8 380.0,552.4 82.4,552.4" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.72" data-fbis="12.77"><polygon points="82.4,630.7 380.0,630.7 380.0,556.3 82.4,556.3" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.77" data-fbis="12.82"><polygon points="82.4,632.7 380.0,632.7 380.0,558.3 82.4,558.3" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.82"><polygon points="82.4,633.0 380.0,633.0 380.0,558.6 82.4,558.6" fill="#1a4f8a" fill-opacity="0.3" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g></g><g class="zt" data-ein="11.02"><g class="fb" data-fbis="11.02"><polygon points="82.4,365.1 280.8,365.1 280.8,290.7 82.4,290.7" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.02" data-fbis="11.07"><polygon points="82.6,365.3 281.0,365.3 281.0,290.9 82.6,290.9" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.07" data-fbis="11.12"><polygon points="83.9,366.5 282.3,366.5 282.3,292.1 83.9,292.1" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.12" data-fbis="11.17"><polygon points="86.5,368.8 284.9,368.8 284.9,294.4 86.5,294.4" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.17" data-fbis="11.22"><polygon points="90.3,372.2 288.7,372.2 288.7,297.8 90.3,297.8" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.22" data-fbis="11.27"><polygon points="95.2,376.6 293.6,376.6 293.6,302.2 95.2,302.2" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.27" data-fbis="11.32"><polygon points="101.1,382.0 299.5,382.0 299.5,307.6 101.1,307.6" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.32" data-fbis="11.37"><polygon points="108.0,388.2 306.4,388.2 306.4,313.8 108.0,313.8" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.37" data-fbis="11.42"><polygon points="115.8,395.2 314.2,395.2 314.2,320.8 115.8,320.8" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.42" data-fbis="11.47"><polygon points="124.3,402.9 322.8,402.9 322.8,328.5 124.3,328.5" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.47" data-fbis="11.52"><polygon points="133.6,411.2 332.1,411.2 332.1,336.8 133.6,336.8" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.52" data-fbis="11.57"><polygon points="143.6,420.2 342.0,420.2 342.0,345.8 143.6,345.8" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.57" data-fbis="11.62"><polygon points="154.1,429.7 352.5,429.7 352.5,355.3 154.1,355.3" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.62" data-fbis="11.67"><polygon points="165.1,439.6 363.5,439.6 363.5,365.2 165.1,365.2" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.67" data-fbis="11.72"><polygon points="176.6,449.9 375.0,449.9 375.0,375.5 176.6,375.5" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.72" data-fbis="11.77"><polygon points="188.3,460.5 386.8,460.5 386.8,386.1 188.3,386.1" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.77" data-fbis="11.82"><polygon points="200.4,471.3 398.8,471.3 398.8,396.9 200.4,396.9" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.82" data-fbis="11.87"><polygon points="212.6,482.3 411.1,482.3 411.1,407.9 212.6,407.9" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.87" data-fbis="11.92"><polygon points="225.0,493.5 423.4,493.5 423.4,419.1 225.0,419.1" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.92" data-fbis="11.97"><polygon points="237.4,504.6 435.8,504.6 435.8,430.2 237.4,430.2" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="11.97" data-fbis="12.02"><polygon points="249.8,515.7 448.2,515.7 448.2,441.3 249.8,441.3" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.02" data-fbis="12.07"><polygon points="262.0,526.8 460.4,526.8 460.4,452.4 262.0,452.4" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.07" data-fbis="12.12"><polygon points="274.1,537.6 472.5,537.6 472.5,463.2 274.1,463.2" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.12" data-fbis="12.17"><polygon points="285.8,548.2 484.3,548.2 484.3,473.8 285.8,473.8" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.17" data-fbis="12.22"><polygon points="297.3,558.5 495.7,558.5 495.7,484.1 297.3,484.1" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.22" data-fbis="12.27"><polygon points="308.3,568.4 506.7,568.4 506.7,494.0 308.3,494.0" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.27" data-fbis="12.32"><polygon points="318.8,577.9 517.2,577.9 517.2,503.5 318.8,503.5" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.32" data-fbis="12.37"><polygon points="328.8,586.8 527.2,586.8 527.2,512.4 328.8,512.4" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.37" data-fbis="12.42"><polygon points="338.1,595.2 536.5,595.2 536.5,520.8 338.1,520.8" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.42" data-fbis="12.47"><polygon points="346.6,602.9 545.1,602.9 545.1,528.5 346.6,528.5" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.47" data-fbis="12.52"><polygon points="354.4,609.9 552.8,609.9 552.8,535.5 354.4,535.5" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.52" data-fbis="12.57"><polygon points="361.3,616.1 559.7,616.1 559.7,541.7 361.3,541.7" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.57" data-fbis="12.62"><polygon points="367.2,621.5 565.6,621.5 565.6,547.1 367.2,547.1" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.62" data-fbis="12.67"><polygon points="372.1,625.9 570.5,625.9 570.5,551.5 372.1,551.5" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.67" data-fbis="12.72"><polygon points="375.9,629.3 574.3,629.3 574.3,554.9 375.9,554.9" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.72" data-fbis="12.77"><polygon points="378.5,631.6 576.9,631.6 576.9,557.2 378.5,557.2" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.77" data-fbis="12.82"><polygon points="379.8,632.8 578.3,632.8 578.3,558.4 379.8,558.4" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g><g class="fb" data-fvon="12.82"><polygon points="380.0,633.0 578.4,633.0 578.4,558.6 380.0,558.6" fill="#b85c00" fill-opacity="0.3" stroke="#b85c00" stroke-width="4" stroke-linejoin="round"/></g></g><g class="zt" data-ein="8.18"><text x="231.2" y="234.9" font-size="34" font-style="normal" fill="#1a4f8a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">= 3/6</text></g><g class="zt" data-ein="9.78"><text x="181.4" y="413.5" font-size="34" font-style="normal" fill="#b85c00" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">= 2/6</text></g><g class="zt" data-ein="12.82"><text x="330.2" y="681.3" font-size="38" font-style="normal" fill="#1f6b3a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3/6 + 2/6 = 5/6</text></g></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="19.46" data-out="38.64" data-anim="rise" style="left:150px;top:250px;font-size:50px"><span>\(\dfrac{3}{x - 2} + \dfrac{2}{x + 2}\)</span></div>
+<div class="l hand" data-at="27.38" data-out="38.64" data-anim="rise" style="left:700px;top:244px;font-size:40px;color:var(--gold)">erweitern</div>
+<div class="l m row" data-at="27.98" data-out="38.64" data-anim="rise" style="left:150px;top:390px;font-size:46px"><span>\(= \dfrac{3\fb{(x + 2)}}{(x - 2)\fb{(x + 2)}} + \dfrac{2\fb{(x - 2)}}{(x + 2)\fb{(x - 2)}}\)</span></div>
+<div class="l m row" data-at="32.72" data-out="38.64" data-anim="rise" style="left:150px;top:540px;font-size:50px"><span>\(= \dfrac{3(x + 2) + 2(x - 2)}{(x - 2)(x + 2)}\)</span></div>
+<div class="l m row" data-at="36.04" data-out="38.64" data-anim="rise" style="left:150px;top:690px;font-size:50px"><span>\(= \fc{\dfrac{5x + 2}{(x - 2)(x + 2)}}\)</span></div>
+<div class="l m row" data-at="39.04" data-out="60.30" data-anim="rise" style="left:150px;top:250px;font-size:50px"><span>\(\dfrac{2x}{x^2 - 4} - \dfrac{1}{x - 2}\)</span></div>
+<div class="l m row" data-at="47.50" data-out="60.30" data-anim="rise" style="left:150px;top:390px;font-size:46px"><span>\(= \dfrac{2x}{(x + 2)(x - 2)} - \dfrac{1 \cdot \fb{(x + 2)}}{(x - 2)\fb{(x + 2)}}\)</span></div>
+<div class="l m row" data-at="50.64" data-out="60.30" data-anim="rise" style="left:150px;top:540px;font-size:46px"><span>\(= \dfrac{2x - \fb{(x + 2)}}{(x + 2)(x - 2)}\)</span></div>
+<div class="l m row" data-at="55.30" data-out="60.30" data-anim="rise" style="left:570px;top:540px;font-size:46px"><span>\(= \dfrac{x - 2}{(x + 2)(x - 2)}\)</span></div>
+<div class="l m row" data-at="57.70" data-out="60.30" data-anim="rise" style="left:150px;top:690px;font-size:50px"><span>\(= \fc{\dfrac{1}{x + 2}}\)</span></div>
+<div class="l m row" data-at="64.10" data-out="76.10" data-anim="rise" style="left:150px;top:260px;font-size:52px"><span>\(x = 3:\)</span></div>
+<div class="l m row" data-at="65.62" data-out="76.10" data-anim="rise" style="left:150px;top:380px;font-size:50px"><span>\(\dfrac{2 \cdot 3}{3^2 - 4} - \dfrac{1}{3 - 2} = \dfrac{6}{5} - 1 = \dfrac{1}{5}\)</span></div>
+<div class="l m row" data-at="69.14" data-out="76.10" data-anim="rise" style="left:150px;top:540px;font-size:50px"><span>\(\dfrac{1}{3 + 2} = \dfrac{1}{5} \;\checkmark\)</span></div>
+<div class="l hand" data-at="72.95" data-out="76.10" data-anim="rise" style="left:150px;top:680px;font-size:44px;color:var(--blau)">Die Probe findet Fehler,<br>sie beweist nichts.</div>
+<div class="l hand mitte" data-at="76.50" data-out="87.30" data-anim="rise" style="left:150px;top:250px;font-size:76px;font-weight:600;color:var(--tinte)">Zum Mitnehmen</div>
+<div class="l hand" data-at="77.30" data-out="87.30" data-anim="rise" style="left:150px;top:390px;font-size:44px;color:var(--blau)">1. Nenner faktorisieren<br>2. Hauptnenner: jeder Faktor so oft wie nötig<br>3. erweitern mit dem fehlenden Faktor<br>4. Zähler in Klammern auf einen Bruchstrich<br>5. zusammenfassen, kürzen</div>
+<div class="l hand mitte" data-at="87.70" data-out="91.52" data-anim="rise" style="left:150px;top:280px;font-size:86px;font-weight:600;color:var(--tinte)">Jetzt du</div>
+<div class="l hand" data-at="87.90" data-out="91.52" data-anim="rise" style="left:150px;top:430px;font-size:50px;color:var(--blau)">Löse die Aufgaben<br>im Umformer unter dem Clip.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/g1-3-lp-hauptnenner.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 91.52;
+const SPRECHER = [{"bei": 0.4, "text": "Brüche addierst du nur mit gleichen Nennern. Ein Halb plus ein Drittel: Halbe und Drittel passen nicht zusammen. Teil beide Streifen in Sechstel: Ein Halb sind drei Sechstel, ein Drittel sind zwei Sechstel. Jetzt lassen sich die Stücke aneinanderlegen: fünf Sechstel. Der Hauptnenner sechs ist das kleinste gemeinsame Vielfache von zwei und drei."}, {"bei": 18.83, "text": "Bei Bruchtermen geht es genauso. Die beiden Nenner, x minus zwei und x plus zwei, haben keinen gemeinsamen Faktor. Dann ist der Hauptnenner ihr Produkt. Erweitere den ersten Bruch mit x plus zwei, den zweiten mit x minus zwei. Jetzt kommt alles auf einen Bruchstrich. Ausmultipliziert und zusammengefasst steht im Zähler fünf x plus zwei."}, {"bei": 39.04, "text": "Vorsicht beim Subtrahieren. Faktorisiere zuerst: x Quadrat minus vier ist x plus zwei, mal x minus zwei. Das ist schon der Hauptnenner. Nur der zweite Bruch wird erweitert, mit x plus zwei. Auf einem Bruchstrich gilt das Minus für den ganzen zweiten Zähler: Er kommt in eine Klammer. Im Zähler bleibt x minus zwei. Und jetzt lässt sich kürzen."}, {"bei": 60.7, "text": "Mach die Probe mit einer Zahl aus der Definitionsmenge, zum Beispiel mit x gleich drei. Links: sechs Fünftel minus eins, das ist ein Fünftel. Rechts: eins durch drei plus zwei, auch ein Fünftel. Eine Probe beweist nichts, aber sie findet fast jeden Fehler."}, {"bei": 76.5, "text": "Zum Mitnehmen: Nenner faktorisieren, Hauptnenner bilden, jeden Bruch mit dem fehlenden Faktor erweitern. Dann die Zähler auf einen Bruchstrich, jeden in einer Klammer, zusammenfassen und kürzen."}, {"bei": 87.7, "text": "Jetzt du: Löse die Aufgaben im Umformer unter dem Clip."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>

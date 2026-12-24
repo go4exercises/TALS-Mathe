@@ -823,6 +823,36 @@ gegen sie und darüber hinaus.
 - **Folgepunkte bei Konstruktionen** auf die eigene Konstruktion beziehen (S auf der Geraden durch den eigenen P),
   nicht auf eine feste Koordinate mit Toleranz.
 
+
+**Aus der Prüfung der Leitprogramme GF 1.1–1.4 (24.12.2026)** — alle Werkzeuge waren grün, die Prüfer fanden je
+Leitprogramm trotzdem 15–20 mittlere und bis zu drei schwere Befunde:
+
+- **Sperrliste maschinell, nicht von Hand.** In allen vier würfelten die Zufallsübungen feste Aufgaben (Clip,
+  Festhalten, Kapitelaufgaben, Gesamttest samt Lösung); von Hand gepflegte Schlüssel waren lückenhaft oder falsch
+  geformt und damit wirkungslos. Ein Skript liest alle festen Aufgaben aus Seite, Drehbüchern und beiden `.tex`,
+  erzeugt oder prüft die Liste und weist mit mindestens 20 000 Würfen je Typ nach, dass keine fällt (Muster:
+  `scripts/lp/zahlen-grundoperationen/sperre.mjs`, `scripts/lp/algebraische-terme/pruefe_sperre.mjs`). Danach
+  nachsehen, wie viele verschiedene Aufgaben je Typ bleiben.
+- **Feste Aufgaben paarweise verschieden — auch in der Bauart.** Kapitelaufgaben wiederholten Clip-Beispiele und
+  Festhalten wörtlich, Kontrollfragen die Leistenaufgabe direkt davor, der Gesamttest die Kapitelaufgaben mit anderen
+  Zahlen (\(\sqrt{9+16}\) kam sechsmal vor). Eine Liste aller festen Aufgaben führen.
+- **Ein Anker trifft das erste gleichlautende Wort** («Beide»/«beiden», «Darum»/«darum», «die»): Das Ergebnis stand
+  Sekunden vor der Herleitung im Bild. Jeden Anker mit `sprechzeiten.py` gegen die Wortzeiten prüfen, sonst `@Wort#2`.
+  Rechenketten Glied um Glied zum Wort zeigen, nicht auf einen Schlag.
+- **Stille am Szenenende** (bis 7.5 s, zusammen 91 s in einem Leitprogramm): Die `dauer` stammte aus geschätzten
+  Ankern. Nach der Wortzeitmessung auf Sprechende + rund 0.8 s setzen; die bestehende Spur lässt sich schneiden
+  (`kuerzen.py`, `dauern.py`), neu gesprochen wird dafür nichts. Danach `clip-zeit` nachführen.
+- **Vorgelesene Antwortlisten:** Die richtige Antwort stand im Ton immer zuerst. Aufzählung aus `sprich` streichen
+  oder die richtige Antwort über die Fragen verteilen; der gesprochene Fragetext darf die Antwort nicht nennen.
+- **Merksätze gegen die eigenen Beispiele prüfen.** «Wurzeln aus Nicht-Quadratzahlen sind irrational» (\(\sqrt{0.36}\)),
+  «nur bei gleicher Basis» (gilt nicht für \(a^n b^n\)), «die grössere ist negativ» (gemeint: der grössere Betrag).
+- **Ein Fehlknopf im Umformer darf keine gültige Regel benennen**, und ein gültiger Umweg ist grau (`?`), nicht rot.
+- **Formprüfungen** («zusammengefasst», «ausgerechnet») mit der angezeigten Zwischenzeile füttern: Sie darf nicht
+  als fertig gelten.
+- **Klickfragen bei 390 px nachmessen:** Trefferflächen von ±4 px sind mit dem Finger nicht zu treffen.
+- **Jedes Kapitelziel hat eine Aufgabe im Gesamttest**, und der Test enthält mindestens eine Begründung oder
+  Fehlersuche, nicht nur Rechenaufträge.
+
 **Zeit:** geschätzt aus den Teilen, nicht aus der Planung übernommen (§3).
 
 ---

@@ -1378,4 +1378,61 @@ Meldung «Erlaubt …» in Simulation 1 unerreichbar; Gesamttest prüft «erklä
 
 Nicht geändert (ausserhalb des Auftrags), zu entscheiden:
 - [ ] g1-1: \(-x^2\) heisst einmal «Negation einer Potenz», in A1 «Multiplikation mit \(-1\)»; Farbe der Hauptoperation uneinheitlich; A2 zählt «drei Summanden», der Strukturbaum ist binär.
+- [ ] g1-2: Mengen mit Komma statt Strichpunkt aufgezählt; Hierarchie der Operationen (RLP-Kompetenz) nur in A3 und im TI-Clip; Zeile zu Ordnungsrelationen «\(-7 < -2\): … kleinerer Betrag nach Vorzeichen-Wechsel = grösser» unklar; Rundungstabelle zeigt «0.0», «284500.0»; negative Zahlen gerundet ohne Regel; «\(\mathbb{N}^*\)» in der Zusammenfassung nicht erklärt; «minus von minus = plus» ungenau.
+- [ ] g1-3: Definitionsmenge im Text \(D\), im Werkzeug-Kasten \(\mathbb{D}\); «Fr.» statt CHF im Einstieg; **Abschnitt 7.4, Beispiel 1 endet mit ausmultipliziertem Nenner \((5x+2)/(x^2-4)\), der Merksatz «Die zwei Ablaufketten» sagt, Nenner würden nie ausmultipliziert.**
 - [ ] g1-4: **Irrationalität «keine perfekten Quadrate» gilt nur für natürliche Zahlen** (wie H2 oben); Mini-Check schreibt \(m\cdot 10^n\), sonst \(a\cdot 10^n\); Warnkasten Hierarchie «prüfen … aus» statt «werten … aus»; Vergleichsregel ohne «positiv, normiert».
+
+## Prüfung Algebraische Terme, GF 1.3 (24.12.2026)
+
+`leitprogramme/algebraische-terme.html` (neu, Quelle `scripts/lp/algebraische-terme/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 2 HOCH · 17 MITTEL · 33 NIEDRIG. Beide HOCH vom Hauptagenten an der Quelle bestätigt.
+
+**Rechenfehler: keine** (Aufgaben, Lösungen, Festhalten, Umformer-Knoten, 35 Gleichheiten und 45 Antworten der Clips, Gesamttest).
+Werkzeuge grün (`pruef-uebungen` 12 × 1000, `pruef-leiste` 6, `pruef-umformer`, `pruef-fragen` 5 ×, `pruef-clip`, `pruefe_terme.py`, `pruefe_sperre.mjs`).
+
+**Behoben 24.12.2026** (Bau-Agent): alle HOCH und MITTEL, fast alle NIEDRIG; nichts neu gesprochen. Gesamttest neu 25 P (A 9, B 5, C 11).
+Offen: Kapitel 5 mit 40 min knapp; Bewertungspaket Seite 6 trägt nur die Selbsteinschätzung.
+
+### HOCH
+- [x] **H1 · Umformer Kap. 3, Aufgabe 5: «Die Summe ist negativ: Die grössere ist negativ»** — bei 3 und −4 falsch. → «Die Zahl mit dem grösseren Betrag ist negativ.»
+- [x] **H2 · Umformer Kap. 4, Aufgabe 5: Fehlknopf «Zähler durch Zähler und Nenner durch Nenner»** ist eine gültige Regel; die Formel zeigte einen anderen Fehler. → «nur den Doppelpunkt durch einen Malpunkt ersetzen».
+
+### MITTEL (Auswahl)
+- [x] Formprüfung «zusammengefasst» nahm unausgerechnete Zeilen an (abgetippte Zwischenzeile gab «✓ Fertig»).
+- [x] Wertprobe verriet in Kap. 4 die Definitionsmenge schon im Startzustand. → gesperrt, bis \(D\) bestimmt ist.
+- [x] 21 Szenen endeten mit 2.6–7.5 s Stille (zusammen rund 91 s). → `kuerzen.py` schneidet die bestehende Spur; Clipzeiten nachgeführt.
+- [x] Gesamttest wiederholte Kapitelmodelle und liess Kapitelziele aus; \((x+5)(x-5)\) stand in Kontrollclip und Test. → G2(b) Fehlersuche, G2(c), G3(b), G6(b) neu.
+- [x] Raster: (E) nie gesetzt, Folgefehler in G4 anders als sonst, zwei Schritte in einer Zeile (G5).
+- [x] Sperrliste: `pruefe_sperre.mjs` fand im ersten Lauf 62 würfelbare feste Terme; jetzt 12 × 20 000 Würfe ohne Treffer.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Alle 21 gekürzten Szenenenden; `kontrolle-hauptnenner` Frage 3 (Rückmeldungs-Töne umbenannt, nicht gehört).
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+## Prüfung Zahlen und Grundoperationen, GF 1.2 (24.12.2026)
+
+`leitprogramme/zahlen-grundoperationen.html` (neu, Quelle `scripts/lp/zahlen-grundoperationen/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 1 HOCH · 18 MITTEL · 38 NIEDRIG.
+
+**Rechenfehler: keine in Texten und Lösungen; eine falsch berechnete Diagnose (Seite M1).** Werkzeuge grün (`pruef-uebungen` 13 × 1000,
+`pruef-leiste` 5, `pruef-umformer`, `pruef-fragen` 5 × 9/9, `pruef-clip`, `sperre.mjs` 13 × 200 000).
+
+**Behoben 24.12.2026** (Bau-Agent): HOCH und alle MITTEL (zwei teilweise), 27 von 38 NIEDRIG. Kapitel 5 neu 50 min (gesamt 240 min).
+Offen: Klickfragen haben keine Eingabe als Ausweg (bräuchte Änderung am geteilten Clip-Bauer); Gesamttest G2 und G9 bleiben typgleich
+zu 2a und 5c–5e; Bewertungspaket 6 Seiten, Umbruch nicht überarbeitet; bei «Umwandeln» und «Als Bruch» sperrt die Liste rund 53 % der Würfe (78 bzw. 90 Aufgaben bleiben).
+
+### HOCH
+- [x] **H1 · Kontrollfrage «Runde 3.85 auf eine Nachkommastelle»** prüfte «bei 5 aufrunden» vor der Einführung, und 3.85 liegt genau in der Mitte. → Frage neu mit 3.849; die Regel wird erst nach dem Festhalten abgefragt.
+
+### MITTEL (Auswahl)
+- [x] Runden-Übung: Fehlerkandidat «Falsche Stelle» falsch berechnet (38.034 gab 3.8 statt 38.0).
+- [x] Simulation 3, Aufgaben 6 und 7: kein ✓ bei Einstellungen, die den Wortlaut erfüllten. → Wortlaut und Bedingung angeglichen (nur mit `pruef-leiste` geprüft, das Gegenbeispiel der Prüfung nicht nachgestellt).
+- [x] «Betrag» in Kapitel 3 benutzt, erst in Kapitel 4 eingeführt; «Gegenzahl» nirgends eingeführt.
+- [x] Klickfragen am Handy kaum zu treffen (±4 px). → breitere Zahlengerade, rechnerisch ±10 bis ±14 px bei 390 px; im Abspieler nicht nachgemessen.
+- [x] Rechenketten standen 3–6.5 s vor dem Wort im Bild. → Helfer `kette()` zeigt Glied um Glied.
+- [x] Sperrliste lückenhaft und teils falsch geschlüsselt. → `sperre.mjs` gleicht maschinell gegen Seite, Clips und `.tex` ab.
+- [x] Raster: «→ 1» las sich als Punktzahl; (E)/(A) widersprüchlich; Kapitelziel «abbrechend am Nenner erkennen» ohne Testaufgabe.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `kontrolle-darstellen` Frage 4 (Szene und alle Töne), `kontrolle-intervalle` gesprochene Frage 4. Verdacht aus der Abschrift: «drei Fünftel mal zehn Neuntel», «null Komma drei sieben fünf», «neun Zwanzigstel».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).

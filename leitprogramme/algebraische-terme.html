@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leitprogramm Algebraische Terme</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Leitprogramm zu den algebraischen Termen nach RLP GF 1.3: Klammern auflösen, binomische Formeln, Faktorisieren und Bruchterme — mit Clips, einem Umformer zum Tüfteln, Übungen mit Rückmeldung und Gesamttest.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/leitprogramme/algebraische-terme.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Leitprogramm Algebraische Terme — Klammern, Binome, Faktorisieren, Bruchterme">
+<meta property="og:description" content="Leitprogramm zu den algebraischen Termen nach RLP GF 1.3: Klammern auflösen, binomische Formeln, Faktorisieren und Bruchterme — mit Clips, einem Umformer zum Tüfteln, Übungen mit Rückmeldung und Gesamttest.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/leitprogramme/algebraische-terme.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/leitprogramme/algebraische-terme.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/leitprogramme/algebraische-terme.html",
+   "name": "Leitprogramm Algebraische Terme — Klammern, Binome, Faktorisieren, Bruchterme",
+   "description": "Leitprogramm zu den algebraischen Termen nach RLP GF 1.3: Klammern auflösen, binomische Formeln, Faktorisieren und Bruchterme — mit Clips, einem Umformer zum Tüfteln, Übungen mit Rückmeldung und Gesamttest.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Terme umformen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Binomische Formeln"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Faktorisieren"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Bruchterme"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Leitprogramm"
+    }
+   ],
+   "keywords": "Mathematik, Terme umformen, Binomische Formeln, Faktorisieren, Bruchterme, Leitprogramm",
+   "learningResourceType": "Leitprogramm",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+
+<link rel="stylesheet" href="../schriften.css">
+<!-- Die Seite erbt Farben, Karten und die Clip-Buehne von der Site.
+     Reihenfolge zaehlt: der eigene <style> unten gewinnt bei gleichem
+     Gewicht, das Leitprogramm behaelt also sein Layout. -->
+<link rel="stylesheet" href="../style.css">
+<style>
+:root{
+  /* Die Palette kommt aus ../style.css — 20 Tokens, Wert fuer Wert dieselben.
+     Hier steht nur, was dort anders heisst oder fehlt. Damit kann sie nicht
+     mehr auseinanderlaufen. */
+  --karte:var(--weiss);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --papier:#171512; --papier-2:#1f1c17; --karte:#211e19; --weiss:#211e19;
+    --tinte:#f1ece1; --tinte-2:#b6ab97; --linie:#3a342a;
+    --blau:#8ab6e8; --blau-hell:#1b2a3d; --blau-rand:#3f6da3;
+    --gruen:#79c894; --gruen-hell:#162c1f; --gruen-rand:#3f8058;
+    --lila:#c3a0ec; --lila-hell:#251b33; --lila-rand:#7d5cae;
+    --orange:#e9a25e; --orange-hell:#33240f; --orange-rand:#9c6a2c;
+    --rot:#ef9393; --rot-hell:#331a1a; --rot-rand:#a35050;
+    --s:0 2px 10px rgba(0,0,0,.35); --sl:0 4px 22px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#171512; --papier-2:#1f1c17; --karte:#211e19; --weiss:#211e19;
+  --tinte:#f1ece1; --tinte-2:#b6ab97; --linie:#3a342a;
+  --blau:#8ab6e8; --blau-hell:#1b2a3d; --blau-rand:#3f6da3;
+  --gruen:#79c894; --gruen-hell:#162c1f; --gruen-rand:#3f8058;
+  --lila:#c3a0ec; --lila-hell:#251b33; --lila-rand:#7d5cae;
+  --orange:#e9a25e; --orange-hell:#33240f; --orange-rand:#9c6a2c;
+  --rot:#ef9393; --rot-hell:#331a1a; --rot-rand:#a35050;
+  --s:0 2px 10px rgba(0,0,0,.35); --sl:0 4px 22px rgba(0,0,0,.5);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--tinte);
+  font-family:var(--serif);font-size:17px;line-height:1.62;
+  -webkit-text-size-adjust:100%}
+h1,h2,h3,h4{text-wrap:balance;line-height:1.22;margin:0}
+a{color:var(--blau)}
+:focus-visible{outline:2.5px solid var(--lila-rand);outline-offset:2px;border-radius:3px}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+
+/* ---------- Gerüst ---------- */
+.huelle{max-width:1180px;margin:0 auto;padding:0 20px 100px}
+.raster{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:1000px){
+  .raster{grid-template-columns:236px minmax(0,1fr);gap:52px;align-items:start}
+}
+.inhalt{min-width:0;max-width:70ch}
+
+/* ---------- Kopf ---------- */
+.kopf{border-bottom:1px solid var(--linie);background:var(--papier-2);
+  margin-bottom:44px;padding:0 20px}
+.kopf-innen{max-width:1180px;margin:0 auto;padding:30px 0 34px;
+  display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+.marke{font-family:var(--sans);font-size:.76rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--tinte-2);margin:0 0 10px}
+.kopf h1{font-size:clamp(2rem,5.2vw,2.9rem);font-weight:700;letter-spacing:-.015em}
+.kopf .unter{font-family:var(--sans);color:var(--tinte-2);margin:10px 0 0;font-size:1rem;max-width:52ch}
+.kopf-rechts{font-family:var(--sans);font-size:.82rem;color:var(--tinte-2);text-align:right;
+  display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.themenschalter{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--tinte-2);
+  background:var(--karte);border:1px solid var(--linie);border-radius:999px;
+  padding:6px 13px;cursor:pointer}
+.themenschalter:hover{color:var(--tinte);border-color:var(--tinte-2)}
+
+/* ---------- Seitenschiene ---------- */
+.schiene{font-family:var(--sans);font-size:.87rem;margin-bottom:40px}
+@media(min-width:1000px){.schiene{position:sticky;top:22px;margin-bottom:0}}
+.schiene h2{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--tinte-2);margin-bottom:12px}
+.schiene ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.schiene a{display:flex;gap:9px;align-items:baseline;padding:6px 8px;border-radius:5px;
+  text-decoration:none;color:var(--tinte);border-left:2.5px solid transparent}
+.schiene a:hover{background:var(--papier-2)}
+.schiene a.aktiv{border-left-color:var(--lila-rand);background:var(--papier-2);font-weight:600}
+.schiene .nr{font-family:var(--mono);font-size:.76rem;color:var(--tinte-2);min-width:1.6em}
+.schiene .lekt{font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--tinte-2);margin:16px 0 5px;padding-left:8px}
+.fortschritt{margin-top:22px;padding-top:16px;border-top:1px solid var(--linie)}
+.balken{height:6px;background:var(--papier-2);border:1px solid var(--linie);border-radius:99px;overflow:hidden}
+.balken i{display:block;height:100%;background:var(--gruen-rand);width:0;transition:width .35s ease}
+.fortschritt p{margin:9px 0 0;font-size:.79rem;color:var(--tinte-2)}
+.fortschritt button{margin-top:10px;font-family:var(--sans);font-size:.75rem;color:var(--tinte-2);
+  background:none;border:none;padding:0;cursor:pointer;text-decoration:underline}
+
+/* ---------- Anleitung ---------- */
+.anleitung{background:var(--karte);border:1px solid var(--linie);border-radius:10px;
+  padding:22px 26px;margin-bottom:46px;box-shadow:var(--s)}
+.anleitung summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px}
+.anleitung summary::-webkit-details-marker{display:none}
+.anleitung summary::after{content:"";flex:none;margin-left:auto;width:.5em;height:.5em;
+  border-right:2px solid var(--tinte-2);border-bottom:2px solid var(--tinte-2);
+  transform:translateY(-.15em) rotate(45deg);transition:transform .2s}
+.anleitung[open] summary::after{transform:translateY(.1em) rotate(-135deg)}
+.anleitung h2{font-size:1.12rem}
+.anleitung ol{margin:12px 0 0;padding-left:1.25em;font-family:var(--sans);font-size:.94rem;color:var(--tinte-2)}
+.anleitung li{margin:6px 0}
+.anleitung li b{color:var(--tinte)}
+
+/* ---------- Lektionsband ---------- */
+.band{display:flex;align-items:center;gap:14px;margin:56px 0 30px}
+.band:first-of-type{margin-top:8px}
+.band .strich{flex:1;height:1px;background:var(--linie)}
+.band span{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--tinte-2);white-space:nowrap}
+
+/* ---------- Kapitel ---------- */
+.kap{margin-bottom:52px;scroll-margin-top:20px}
+.kap-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.marker{font-family:var(--mono);font-size:.74rem;font-weight:700;letter-spacing:.04em;
+  padding:3px 8px;border-radius:4px;background:var(--papier-2);color:var(--tinte-2)}
+.abz{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.05em;
+  padding:3px 9px;border-radius:999px;border:1px solid}
+.abz-gf{color:var(--blau);border-color:var(--blau-rand);background:var(--blau-hell)}
+.abz-sf{color:var(--lila);border-color:var(--lila-rand);background:var(--lila-hell)}
+.zeit{font-family:var(--sans);font-size:.78rem;color:var(--tinte-2)}
+.kap h2{font-size:1.62rem;font-weight:700;letter-spacing:-.01em}
+.ziel{font-family:var(--sans);font-size:.95rem;color:var(--tinte-2);
+  border-left:2.5px solid var(--linie);padding-left:13px;margin:12px 0 22px}
+.kap h3{font-family:var(--sans);font-size:1rem;font-weight:700;margin:30px 0 10px}
+.kap p{margin:0 0 14px}
+
+/* ---------- Clipkarte ---------- */
+.clipkarte{margin:22px 0 26px}
+.clip-start{display:flex;width:100%;align-items:center;gap:15px;text-align:left;cursor:pointer;
+  background:var(--lila-hell);border:1px solid var(--lila-rand);border-radius:10px;
+  padding:14px 17px;font-family:var(--sans);color:var(--tinte)}
+.clip-start:hover{box-shadow:var(--sl)}
+.clip-play{flex:none;width:38px;height:38px;border-radius:50%;background:var(--lila);color:#fff;
+  display:grid;place-items:center;font-size:.9rem;padding-left:3px}
+:root[data-theme="dark"] .clip-play,
+:root:not([data-theme="light"]) .clip-play{color:#171512}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .clip-play{color:#fff}}
+.clip-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.clip-titel{font-weight:600;font-size:.97rem;line-height:1.32}
+.clip-quelle{font-size:.75rem;color:var(--tinte-2);letter-spacing:.03em}
+.clip-zeit{font-family:var(--mono);font-size:.8rem;color:var(--tinte-2);flex:none}
+@media(max-width:720px){
+}
+
+/* ---------- Merkkasten, Beispiele, Warnung ---------- */
+.merk{background:var(--blau-hell);border:1px solid var(--blau-rand);border-left-width:4px;
+  border-radius:8px;padding:16px 20px;margin:20px 0}
+.merk .titel{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--blau);margin-bottom:8px}
+.merk p:last-child{margin-bottom:0}
+.warn{background:var(--orange-hell);border:1px solid var(--orange-rand);border-left-width:4px;
+  border-radius:8px;padding:16px 20px;margin:20px 0}
+.warn .titel{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.warn p:last-child{margin-bottom:0}
+
+table.gesetze{width:100%;border-collapse:collapse;margin:18px 0;font-size:.97rem}
+.tabhuelle{overflow-x:auto}
+table.gesetze th,table.gesetze td{border-bottom:1px solid var(--linie);padding:9px 10px;text-align:left;vertical-align:middle}
+table.gesetze th{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--tinte-2)}
+table.gesetze td:first-child{font-family:var(--mono);font-size:.82rem;color:var(--tinte-2);white-space:nowrap;width:1%}
+table.gesetze td.wort{font-family:var(--sans);font-size:.88rem;color:var(--tinte-2)}
+
+.beisp{margin:18px 0;border:1px solid var(--linie);border-radius:8px;background:var(--karte);overflow:hidden}
+.beisp .kopfz{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--tinte-2);background:var(--papier-2);
+  padding:7px 16px;border-bottom:1px solid var(--linie)}
+.beisp ul{list-style:none;margin:0;padding:12px 16px;display:flex;flex-direction:column;gap:9px}
+.beisp li{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.beisp .schritt{font-family:var(--sans);font-size:.82rem;color:var(--tinte-2)}
+
+/* ---------- Selbsttest ---------- */
+.test{border:1.5px solid var(--gruen-rand);border-radius:11px;background:var(--karte);
+  margin:30px 0 0;overflow:hidden}
+.test-kopf{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;
+  background:var(--gruen-hell);padding:11px 18px;border-bottom:1px solid var(--gruen-rand)}
+.test-kopf h3{font-family:var(--sans);font-size:.94rem;font-weight:700;color:var(--gruen);margin:0}
+.test-kopf .werkz{display:flex;gap:14px;align-items:center;font-family:var(--sans);font-size:.78rem}
+.test-kopf button{font-family:var(--sans);font-size:.78rem;background:none;border:none;
+  color:var(--gruen);cursor:pointer;text-decoration:underline;padding:0}
+.test-kopf label{display:flex;gap:6px;align-items:center;color:var(--tinte-2);cursor:pointer}
+.aufg{list-style:none;margin:0;padding:6px 18px 18px}
+.aufg>li{border-bottom:1px dotted var(--linie);padding:11px 0}
+.aufg>li:last-child{border-bottom:none;padding-bottom:2px}
+.frage{display:flex;gap:11px;align-items:baseline}
+.frage .nr{font-family:var(--mono);font-size:.83rem;font-weight:700;color:var(--gruen);
+  flex:none;min-width:2.4em}
+.frage .pkt{font-family:var(--mono);font-size:.72rem;color:var(--tinte-2);
+  flex:none;min-width:3.4em;margin-left:-4px}
+.frage .txt{flex:1;min-width:0}
+details.loes{margin:7px 0 0 calc(5.8em + 11px)}
+details.loes summary{font-family:var(--sans);font-size:.79rem;color:var(--tinte-2);
+  cursor:pointer;list-style:none;display:inline-flex;gap:6px;align-items:center;
+  border:1px solid var(--linie);border-radius:999px;padding:2px 11px}
+details.loes summary::-webkit-details-marker{display:none}
+details.loes summary:hover{border-color:var(--gruen-rand);color:var(--gruen)}
+details.loes[open] summary{color:var(--gruen);border-color:var(--gruen-rand)}
+details.loes .inhaltbox{border-left:2.5px solid var(--gruen-rand);padding:6px 0 2px 13px;margin-top:9px}
+details.loes .inhaltbox p{margin:0 0 7px}
+details.loes .inhaltbox p:last-child{margin-bottom:0}
+.komm{font-family:var(--sans);font-size:.87rem;color:var(--tinte-2)}
+
+/* ---------- Gesamttest ---------- */
+.gesamt{border:2px solid var(--tinte-2);border-radius:12px;background:var(--karte);
+  padding:0;overflow:hidden;margin-top:20px}
+.gesamt-kopf{background:var(--papier-2);padding:16px 20px;border-bottom:1px solid var(--linie)}
+.gesamt-kopf h2{font-size:1.4rem}
+.gesamt-kopf p{font-family:var(--sans);font-size:.88rem;color:var(--tinte-2);margin:7px 0 0}
+.gesamt-teil{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--tinte-2);padding:18px 20px 0}
+.gesamt .aufg{padding:6px 20px 16px}
+.summe{font-family:var(--mono);font-size:.76rem;color:var(--tinte-2);white-space:nowrap}
+.bewertung{margin:0;padding:16px 20px 20px;border-top:1px solid var(--linie);
+  font-family:var(--sans);font-size:.88rem;color:var(--tinte-2)}
+.bewertung table{width:100%;border-collapse:collapse;margin-top:8px}
+.bewertung td{padding:5px 8px;border-bottom:1px solid var(--linie)}
+.bewertung td:first-child{font-family:var(--mono);white-space:nowrap;width:1%;color:var(--tinte)}
+
+/* ---------- Fuss ---------- */
+.fuss{margin-top:64px;padding-top:20px;border-top:1px solid var(--linie);
+  font-family:var(--sans);font-size:.8rem;color:var(--tinte-2);
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+@media(max-width:600px){
+  body{font-size:16px}
+  .huelle{padding:0 15px 70px}
+  details.loes{margin-left:0}
+}
+@media print{
+  .schiene,.themenschalter,.clip-buehne,.test-kopf .werkz{display:none}
+  .kap{break-inside:avoid}
+  details.loes{display:none}
+  body{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ── Fuss im Dunkelmodus ─────────────────────────────────────────
+   Kopf und Menue kommen ohne Nachhilfe aus: style.css faerbt seine
+   Flaechen mit --weiss, und das ist oben dunkel gesetzt. Nur der Fuss
+   braucht eine Regel — er benutzt --tinte als *Flaeche*, und die kippt
+   im Dunkelmodus mit dem Text nach hell. */
+:root[data-theme="dark"] .site-footer{
+  background:var(--papier-2); color:var(--tinte-2);
+  border-top:1px solid var(--linie);
+}
+:root[data-theme="dark"] .site-footer a{ color:var(--blau); }
+
+/* Das Lektionsband traegt `white-space:nowrap`. Auf schmalen Schirmen
+   laeuft ein laengerer Untertitel damit ueber den Rand hinaus — in der
+   Uebungspruefung derselbe Fall, dort mit derselben Zeile behoben. */
+@media(max-width:600px){ .band span{white-space:normal} }
+/* ════════ HOWTO-leitprogramme.md §6 — Fliesstext schmal, Arbeitsflaechen breit ════════
+   Vorher: .inhalt max-width 70ch (~620 px), .huelle 1180 px. Auf 1280 px blieben
+   rechts ~230 px leer. Jetzt begrenzen die Textelemente sich selbst, Beispiele,
+   Tabellen, Tests und Erkundungen nehmen die ganze Spalte, und .duo stellt zwei
+   zusammengehoerige Teile ab 1180 px nebeneinander. Quelltextreihenfolge =
+   Lesereihenfolge auf dem Handy. */
+.huelle,.kopf-innen{max-width:1440px}
+.inhalt{max-width:none}
+.kap>p,.kap>h2,.kap>h3,.ziel,.duo>div>p,.erkunden p,.erkunden ol{max-width:68ch}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px;align-items:start}
+.duo>*{min-width:0}
+@media(min-width:1180px){
+  .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .aufg.zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:34px}
+  .aufg.zwei>li:nth-last-child(2):nth-child(odd){border-bottom:none}
+}
+.duo>.anleitung{margin-bottom:24px}
+.duo>.rlp-kompetenzen{margin:0 0 24px}
+.rlp-kompetenzen .rlp-fuss{font-family:var(--sans);font-size:.84rem;color:var(--tinte-2);margin:8px 0 0}
+
+/* Didaktische Farben nach STYLEGUIDE §5: Rot = Fehler/Achtung, Orange = Aufgabe.
+   Die Vorlage faerbte den Haeufigen Fehler orange; hier rot, damit das Orange
+   frei ist fuer den Erkundungsauftrag. */
+.warn{background:var(--rot-hell);border-color:var(--rot-rand)}
+.warn .titel{color:var(--rot)}
+.erkunden{background:var(--orange-hell);border:1px solid var(--orange-rand);border-left-width:4px;
+  border-radius:8px;padding:16px 20px;margin:20px 0}
+.erkunden .titel{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.erkunden ol{margin:6px 0 10px;padding-left:1.3em}
+.erkunden li{margin:4px 0}
+.erkunden p:last-child{margin-bottom:0}
+.notiz{font-family:var(--sans);font-size:.9rem;color:var(--tinte-2)}
+.ausf{font-family:var(--sans);font-size:.92rem;border-top:1px solid var(--linie);padding-top:12px;margin-top:26px}
+.knopf-link{font-family:var(--sans);font-size:.8rem;background:none;border:none;padding:0;
+  color:var(--tinte-2);text-decoration:underline;cursor:pointer}
+table.gesetze.formen td:first-child{font-family:var(--sans);font-size:.86rem;color:var(--tinte);
+  white-space:normal;width:auto;font-weight:600}
+table.gesetze.formen td:first-child .wort{font-weight:400}
+.weiter{margin-top:30px}
+.beisp .wert{flex:1;min-width:0}
+
+/* ---------- eingebettete Simulation (§8b) ---------- */
+.sim{margin:20px 0;background:var(--karte);border:1px solid var(--linie);border-radius:10px;
+  padding:14px 16px 12px}
+.sim > svg{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 10px}
+.sim-formel{font-family:var(--mono);font-size:1rem;text-align:center;padding:6px 8px;
+  background:var(--papier-2);border-radius:6px}
+.sim figcaption{font-family:var(--sans);font-size:.84rem;color:var(--tinte-2);text-align:center;margin-top:8px}
+.sl-row{display:flex;gap:10px;align-items:center;font-family:var(--sans);font-size:.9rem}
+.sl-row input[type=range]{flex:1}
+.sl-val{font-family:var(--mono);font-size:.86rem;min-width:2.6em}
+.sim .gitter{stroke:var(--linie);stroke-width:.6}
+.sim .achse{stroke:var(--tinte-2);stroke-width:1.2}
+.sim .skala{fill:var(--tinte-2);font-family:var(--sans);font-size:10px}
+.sim .normal{fill:none;stroke:var(--tinte-2);stroke-width:1.4;stroke-dasharray:5 4;opacity:.7}
+.sim .kurve{fill:none;stroke:var(--blau);stroke-width:2.6}
+.sim .scheitel{fill:var(--tinte)}
+.sim .s-text{fill:var(--tinte);font-family:var(--sans);font-size:12px;font-weight:600}
+
+/* ════════ Fassung 2 — «zuerst sehen» (HOWTO-leitprogramme.md §4, §8) ════════ */
+.phase{font-family:var(--sans);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--tinte-2);margin:34px 0 8px;display:flex;align-items:center;gap:8px}
+.phase span{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;
+  background:var(--papier-2);border:1px solid var(--linie);color:var(--tinte);font-size:.9rem;letter-spacing:0}
+.sim-knoepfe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:8px 0 2px;
+  font-family:var(--sans);font-size:.8rem;color:var(--tinte-2)}
+.sim-knoepfe button,.formen-live button{font-family:var(--sans);font-size:.8rem;cursor:pointer;
+  background:var(--karte);color:var(--tinte);border:1px solid var(--linie);border-radius:999px;padding:4px 12px}
+.sim-knoepfe button.aktiv{background:var(--gruen-hell);border-color:var(--gruen-rand);color:var(--gruen);font-weight:700}
+.formen-live{display:flex;flex-direction:column;gap:5px}
+.formen-live button{border-radius:7px;display:flex;gap:10px;align-items:baseline;text-align:left;padding:6px 10px;
+  font-family:var(--mono);font-size:.86rem}
+.formen-live .fl-name{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;min-width:8.5em;color:var(--tinte-2)}
+.formen-live button[data-form="g"].aktiv{border-color:var(--blau-rand);background:var(--blau-hell)}
+.formen-live button[data-form="s"].aktiv{border-color:var(--gruen-rand);background:var(--gruen-hell)}
+.formen-live button[data-form="p"].aktiv{border-color:var(--orange-rand);background:var(--orange-hell)}
+.sim.treffer{border-color:var(--gruen-rand);box-shadow:0 0 0 2px var(--gruen-hell)}
+.sim .zielkurve{fill:none;stroke:var(--gruen);stroke-width:3;stroke-dasharray:7 5;opacity:.85}
+.sim .symachse{stroke:var(--tinte-2);stroke-width:1.3;stroke-dasharray:6 5}
+.p-s{fill:var(--gruen)} .p-g{fill:var(--blau)} .p-n{fill:var(--orange)} .p-geist{fill:var(--orange);opacity:.35}
+text.p-text{font-family:var(--sans);font-size:11.5px;font-weight:700}
+.sim .feld-rahmen{fill:none;stroke:var(--linie);stroke-dasharray:4 4}
+.sim .feld{fill:var(--gruen-hell);stroke:var(--gruen);stroke-width:2}
+.mini-reihe{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 6px calc(5.8em + 11px)}
+.beisp .mini-reihe{margin:10px 16px 0}
+svg.mini{width:128px;height:auto;background:var(--karte);border:1px solid var(--linie);border-radius:6px}
+svg.mini.gross{width:190px}
+svg.mini .kurve{fill:none;stroke:var(--blau);stroke-width:2.2}
+svg.mini .gitter{stroke:var(--linie);stroke-width:.5}
+svg.mini .achse{stroke:var(--tinte-2);stroke-width:1}
+svg.mini .skala{font-size:8px}
+svg.mini .mini-titel{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--tinte)}
+@media(max-width:600px){ .mini-reihe{margin-left:0} svg.mini{width:110px} }
+
+/* ---------- Üben mit Rückmeldung (Prototyp) ---------- */
+.uebung{border:1.5px solid var(--orange-rand);border-radius:11px;background:var(--karte);padding:12px 16px 14px;margin:14px 0}
+.ue-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-family:var(--sans);font-size:.8rem;margin-bottom:6px}
+.ue-titel{font-weight:700;color:var(--orange)}
+.ue-serie{color:var(--tinte-2)}
+.ue-aufgabe{margin:6px 0 10px}
+.ue-zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--mono);font-size:.95rem}
+.ue-eingabe input{width:4.2em;font-family:var(--mono);font-size:.95rem;padding:4px 6px;margin:0 3px;border:1.5px solid var(--linie);
+  border-radius:6px;background:var(--papier);color:var(--tinte);text-align:center}
+.ue-eingabe input:focus{outline:none;border-color:var(--orange-rand)}
+.ue-eingabe input.falsch{border-color:var(--rot-rand)}
+.ue-zeile button,.ue-weiter{font-family:var(--sans);font-size:.8rem;cursor:pointer;border-radius:999px;padding:4px 12px;
+  border:1px solid var(--orange-rand);background:var(--orange-hell);color:var(--tinte)}
+.ue-zeile .ue-neu{background:none;border-color:var(--linie);color:var(--tinte-2)}
+.ue-rueck{font-family:var(--sans);font-size:.9rem;margin-top:10px;border-radius:7px}
+.ue-rueck:empty{display:none}
+.ue-rueck.richtig{background:var(--gruen-hell);border-left:4px solid var(--gruen-rand);padding:8px 12px}
+.ue-rueck.falsch{background:var(--rot-hell);border-left:4px solid var(--rot-rand);padding:8px 12px}
+.ue-rueck.hinweis{background:var(--papier-2);padding:8px 12px}
+.ue-loes{margin-top:6px} .ue-loes summary{cursor:pointer;color:var(--tinte-2)}
+.uebung .ue-bild{display:block;margin:4px 0 6px}
+
+.fahrplan{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px;font-family:var(--sans);font-size:.78rem}
+.fahrplan span{padding:3px 10px;border-radius:999px;background:var(--papier-2);border:1px solid var(--linie);color:var(--tinte-2)}
+
+.pdf-weg{margin:14px 0 4px;display:flex;flex-direction:column;gap:10px;font-family:var(--sans);font-size:.92rem}
+.pdf-schritt{display:flex;gap:12px;align-items:flex-start}
+.pdf-schritt .nr{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;
+  background:var(--karte);border:1px solid var(--linie);font-weight:700}
+.pdf-knoepfe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.pdf-knopf{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--blau-hell);border:1px solid var(--blau-rand);
+  color:var(--tinte);text-decoration:none;font-weight:600}
+.pdf-knopf:hover{box-shadow:var(--sl)}
+.pdf-link{font-size:.85rem}
+
+/* ════════ Algebraische Terme (24.12.2026) — Kapitelmuster wie die anderen Leitprogramme ════════
+   Grundgerüst (Leiste, Übungen, Festhalten, PDF-Weg, Umformer) wie im Leitprogramm Lineare Gleichungen.
+   Farben: der Term blau, die Regel (Umformung) orange, Ergebnis grün, Fehler rot.
+   Flächenmodell: a blau, b orange, die gemischten Rechtecke a·b grün. */
+.sim-gross{max-width:640px;margin:10px auto 6px}
+.sim-gross > svg{max-width:400px}
+.leiste{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;padding:9px 12px;border-radius:9px;
+  background:var(--orange-hell);border:1px solid var(--orange-rand);font-family:var(--sans);font-size:.92rem}
+.leiste .ls-nr{font-family:var(--mono);font-size:.78rem;color:var(--orange);font-weight:700}
+.leiste .ls-text{flex:1 1 260px;min-width:0}
+.leiste .ls-ok{color:var(--gruen);font-weight:700;font-size:1.1rem;min-width:1em}
+.leiste .ls-weiter,.leiste .ls-neu{font-family:var(--sans);font-size:.8rem;cursor:pointer;border-radius:999px;padding:4px 12px;
+  border:1px solid var(--linie);background:var(--karte);color:var(--tinte-2)}
+.leiste.geloest{background:var(--gruen-hell);border-color:var(--gruen-rand)}
+.leiste.geloest .ls-weiter{border-color:var(--gruen-rand);color:var(--tinte);font-weight:700}
+.leiste.fertig{background:var(--gruen-hell);border-color:var(--gruen-rand)}
+.kap-clip{max-width:640px}
+.kompetenzen ul{margin:10px 0 0;padding-left:1.25em;font-family:var(--sans);font-size:.92rem}
+.kompetenzen li{margin:5px 0}
+.kompetenzen .rlp-quelle{font-family:var(--sans);font-size:.8rem;color:var(--tinte-2);margin:8px 0 0}
+.kompetenzen .ohm{font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--orange-hell);border:1px solid var(--orange-rand);white-space:nowrap}
+.festhalten{display:grid;grid-template-columns:minmax(0,1fr);gap:0 26px}
+@media(min-width:1180px){.festhalten{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pdf-weg{margin:14px 0 4px;display:flex;flex-direction:column;gap:10px;font-family:var(--sans);font-size:.92rem}
+.pdf-schritt{display:flex;gap:12px;align-items:flex-start}
+.pdf-schritt .nr{flex:none;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:var(--karte);border:1px solid var(--linie);font-weight:700}
+.pdf-knopf{display:inline-block;margin-top:6px;padding:6px 14px;border-radius:999px;background:var(--blau-hell);border:1px solid var(--blau-rand);color:var(--tinte);text-decoration:none;font-weight:600}
+.sim-formel{line-height:1.7}
+.nb{white-space:nowrap}
+/* Übungen: Felder für ganze Terme */
+.ue-eingabe{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
+.ue-eingabe input{width:11em;max-width:100%}
+.uebung[data-typ="kuerzen"] .ue-eingabe input,.uebung[data-typ="bruch-add"] .ue-eingabe input,.uebung[data-typ="bruch-hn"] .ue-eingabe input{width:8.5em}
+.ue-aufgabe{line-height:2}
+/* Umformer: Verlauf wie im Heft — Term links, die Regel rechts daneben. */
+.umformer{max-width:720px;margin:10px auto 6px}
+.uf-verlauf{display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:start;align-items:center;gap:6px 22px;padding:10px 14px;
+  border:1px solid var(--linie);border-radius:9px;background:var(--karte);min-height:2.6em;overflow-x:auto}
+.uf-zeile{display:contents}
+.uf-gl{color:var(--blau)}
+.uf-op{color:var(--orange);font-family:var(--sans);font-size:.82rem}
+.uf-probe-zeile{margin:10px 2px 0}
+.uf-probe-zeile label{font-family:var(--sans);font-size:.85rem;white-space:nowrap}
+.uf-wert{font-family:var(--sans);font-size:.85rem;color:var(--tinte-2);margin:4px 2px 0;min-height:1.4em}
+.uf-wert b{color:var(--tinte)}
+.uf-frage{font-family:var(--sans);font-size:.88rem;color:var(--tinte-2);margin:10px 2px 6px}
+.uf-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.uf-knopf{font-family:var(--sans);font-size:.88rem;cursor:pointer;border-radius:8px;padding:6px 12px;border:1.5px solid var(--orange-rand);
+  background:var(--orange-hell);color:var(--tinte);text-align:left;max-width:100%}
+.uf-knopf:hover,.uf-knopf:focus-visible{border-color:var(--orange);outline:none}
+.uf-feld{font-family:var(--sans);font-size:.92rem;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
+.uf-feld input{width:11em;max-width:100%;font-family:var(--mono);font-size:.95rem;padding:4px 6px;border:1.5px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte)}
+.uf-feld input.uf-schmal{width:4.2em}
+.uf-feld input:focus{outline:none;border-color:var(--orange-rand)}
+.uf-pruefen,.uf-werkzeug button{font-family:var(--sans);font-size:.8rem;cursor:pointer;border-radius:999px;padding:4px 12px;border:1px solid var(--orange-rand);background:var(--karte);color:var(--tinte)}
+.uf-werkzeug{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.uf-werkzeug button{border-color:var(--linie);color:var(--tinte-2)}
+.uf-werkzeug button:disabled{opacity:.4;cursor:default}
+.uf-rueck{font-family:var(--sans);font-size:.9rem;margin-top:10px;border-radius:7px}
+.uf-rueck:empty{display:none}
+.uf-rueck.richtig{background:var(--gruen-hell);border-left:4px solid var(--gruen-rand);padding:8px 12px}
+.uf-rueck.falsch{background:var(--rot-hell);border-left:4px solid var(--rot-rand);padding:8px 12px}
+.uf-rueck.hinweis{background:var(--papier-2);padding:8px 12px}
+.uf-loesung{color:var(--gruen);font-size:1.02rem;padding:4px 2px;overflow-x:auto;max-width:100%}
+.eingabehilfe{font-family:var(--sans);font-size:.84rem;color:var(--tinte-2);margin:6px 0 12px}
+.merk ul,.merk ol{margin:0 0 10px;padding-left:1.25em}
+.merk li{margin:2px 0}
+.eingabehilfe code{font-family:var(--mono);font-size:.9em;background:var(--papier-2);padding:1px 5px;border-radius:4px}
+/* Flächenmodell */
+.fl-a{fill:var(--blau-hell);stroke:var(--blau);stroke-width:2}
+.fl-b{fill:var(--orange-hell);stroke:var(--orange);stroke-width:2}
+.fl-ab{fill:var(--gruen-hell);stroke:var(--gruen);stroke-width:2}
+.fl-t{font-family:var(--sans);font-size:12px;font-weight:600}
+.fl-ta{fill:var(--blau)} .fl-tb{fill:var(--orange)} .fl-tab{fill:var(--gruen)} .fl-tn{fill:var(--tinte)}
+svg.fl-bild{display:block;width:100%;max-width:250px;height:auto;margin:8px 0 6px calc(5.8em + 11px)}
+@media(max-width:560px){svg.fl-bild{margin-left:0}}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<!-- Leitprogramm Algebraische Terme, Version 1.0 (24.12.2026). Gebaut aus scripts/lp/algebraische-terme/seite.py —
+     Änderungen dort, nicht in dieser Datei. Grundlage: HOWTO-leitprogramme.md; Vorbild für Gerüst, Umformer und
+     Übungen ist das Leitprogramm Lineare Gleichungen (scripts/lp/lineare-gleichungen/).
+
+     RLP-BM 2030, Grundlagenfach, Teilgebiet 1.3 «Grundoperationen mit algebraischen Termen» — Kompetenzen wörtlich
+     wie in der RLP-Box der Themenseite grundlagen/g1-3-algebraische-terme.html (und im RLP, Math-GL.pdf):
+       K1  «algebraische Terme unter Einhaltung der Regeln für die Grundoperationen umformen, ohne Polynomdivision
+            (auch ohne Hilfsmittel)»
+       K2  «einfache algebraische Terme faktorisieren (auch ohne Hilfsmittel)»
+
+     Kompetenzmatrix (Kompetenz | ohne HM? | Kapitel | Kapitelaufgaben | Gesamttest):
+       K1 | ja | 1 (zusammenfassen, Klammern)        | 1a–1f | G1
+       K1 | ja | 2 (ausmultiplizieren, Binome)       | 2a–2f | G2
+       K2 | ja | 3 (faktorisieren)                   | 3a–3f | G3
+       K1, K2 | ja | 4 (Bruchterme: D, kürzen, · und :) | 4a–4e | G4, G5
+       K1, K2 | ja | 5 (Bruchterme: + und −)          | 5a–5e | G6
+     Alles ohne Taschenrechner (RLP-Vermerk «auch ohne Hilfsmittel» bei beiden Kompetenzen).
+
+     Planung (Kapitel | Lernziel | Kompetenz | Clips | Tüfteln | Beispiel (Quelle) | Häufiger Fehler | min):
+       0 | Vorwissen prüfen | 1.1, 1.2 | g1-2-zahlenbrueche (Themenseite 1.2) | — | — | — | 10
+       1 | zusammenfassen, Klammern auflösen | K1 | g1-3-lp-klammern, -kontrolle-klammern | Umformer 6 Aufgaben, Wertprobe | 5x + 3 − 2x + 7, 5 − (3x − 2) (Themenseite «Zusammenfassen», «Klammern») | Ungleichartiges addieren, Minusklammer halb | 40
+       2 | Klammer mal Klammer, binomische Formeln | K1 | g1-3-lp-binome, -kontrolle-binome | Flächenmodell 4 Aufgaben, Umformer 6 Aufgaben | (x + 3)², (2x − 5)², (3a + 4)(3a − 4) (Themenseite «Binomische Formeln») | (a + b)² = a² + b² | 45
+       3 | faktorisieren | K2 | g1-3-lp-faktorisieren, -kontrolle-faktorisieren | Umformer 7 Aufgaben | 6x + 9, x² + 5x + 6, 2x³ − 18x (Themenseite «Faktorisieren») | zu früh aufhören, x² + 9 zerlegen | 45
+       4 | Bruchterme: D, kürzen, mal, durch | K1, K2 | g1-3-lp-bruchterme, -kontrolle-bruchterme | Umformer 5 Aufgaben, Wertprobe zeigt «nicht definiert» | (x² − 9)/(x² + 6x + 9) (Themenseite «Kürzen») | aus Summen kürzen, D nach dem Kürzen | 45
+       5 | Bruchterme addieren, subtrahieren | K1, K2 | g1-3-lp-hauptnenner, -kontrolle-hauptnenner | Umformer 5 Aufgaben | 3/(x − 2) + 2/(x + 2), 4/(x² − 4) + 1/(x + 2) (Themenseite «Strichoperationen») | Zähler + Zähler, Minus vor dem Zähler | 40
+       Gesamttest | 25
+     Zeiten: 10 + 40 + 45 + 45 + 45 + 40 + 25 = 250 min (≈ 5½ Lektionen à 45 min). Clips: 10 eigene + 1 der Themenseite 1.2.
+     Punkte: Vortest 10, Kapitel 12 · 13 · 14 · 13 · 13, Gesamttest 25 (A 9, B 5, C 11).
+
+     Kern: K1, K2 wie oben. Vertiefung: verschachtelte Klammern (Kapitel 1, Aufgabe 6 im Umformer, 1e), nicht im Gesamttest
+     ausser in G1b.
+     Bewusst weggelassen (→ Themenseite 1.3): Begriffe Monom, Polynom, Koeffizient, Grad im Einzelnen (Abschnitt
+     «Definition», Animation «Polynom-Begriffe»); Gruppieren bei vier Gliedern (Faktorisieren, 6.4); Doppelbrüche
+     (Bruchterme, 7.3); Terme mit mehreren Variablen kommen nur am Rand vor. Polynomdivision ist im RLP ausgeschlossen.
+
+     Konventionen wie auf der Themenseite: Definitionsmenge D = ℝ \ {…} mit Strichpunkt (kursives D wie im Fliesstext
+     der Themenseite und STYLEGUIDE §2.5; der Werkzeug-Kasten der Themenseite schreibt 𝔻), «Zweiklammersatz»,
+     «gleichartige Glieder», «Hauptnenner», Dezimalpunkt.
+     Bewusst anders als auf der Themenseite: Der Umformer zeigt unter jeder Rechnung eine Wertprobe (Regler setzt
+     eine Zahl ein) — Äquivalenz und Definitionsmenge werden so sichtbar. Die Themenseite zeigt die Äquivalenz in
+     einer eigenen Animation.
+     Farben: Term blau, Regel/Schritt orange, Ergebnis grün, Fehler rot. Flächenmodell: a blau, b orange, a·b grün.
+
+     Muster je Kapitel: ① Einführungsclip → ② Umformer mit Aufgabenleiste (Kapitel 2 zuerst das Flächenmodell)
+     → ③ Kontrollclip mit Fragen → Festhalten → ④ Übungen mit Rückmeldung → ⑤ Aufgaben mit Lösungen. Gesamttest und
+     Bewertungspaket nur als PDF aus LaTeX (downloads/leitprogramme/algebraische-terme/*.tex). -->
+<header class="kopf">
+  <div class="kopf-innen">
+    <div>
+      <p class="marke">begreifbar.ch · Leitprogramm</p>
+      <h1>Algebraische Terme</h1>
+      <p class="unter">Zuschauen, umformen, kontrollieren, üben. Fünf Kapitel zu je einer Lektion, dazu Vorwissen und Gesamttest — zusammen rund 250 Minuten.</p>
+    </div>
+    <div class="kopf-rechts">
+      <button class="themenschalter" type="button" id="themenschalter">Dunkel / Hell</button>
+      <span>Grundlagenfach 1.3</span>
+    </div>
+  </div>
+</header>
+
+<div class="huelle">
+<div class="raster">
+
+  <nav class="schiene" aria-label="Kapitelnavigation">
+    <h2 id="ablauf">Ablauf</h2>
+    <p class="lekt">Vorab</p>
+    <ol>
+      <li><a href="#k0"><span class="nr">0</span><span>Vorwissen</span></a></li>
+    </ol>
+    <p class="lekt">Kapitel</p>
+    <ol>
+      <li><a href="#k1"><span class="nr">1</span><span>Klammern auflösen</span></a></li>
+      <li><a href="#k2"><span class="nr">2</span><span>Ausmultiplizieren</span></a></li>
+      <li><a href="#k3"><span class="nr">3</span><span>Faktorisieren</span></a></li>
+      <li><a href="#k4"><span class="nr">4</span><span>Bruchterme kürzen</span></a></li>
+      <li><a href="#k5"><span class="nr">5</span><span>Bruchterme addieren</span></a></li>
+    </ol>
+    <p class="lekt">Abschluss</p>
+    <ol>
+      <li><a href="#gesamttest"><span class="nr">✓</span><span>Gesamttest</span></a></li>
+    </ol>
+    <div class="fortschritt">
+      <div class="balken"><i id="balken-fuellung"></i></div>
+      <p id="fortschritt-text">0 von 6 Aufgabenblöcken bearbeitet</p>
+      <button type="button" id="fortschritt-reset">zurücksetzen</button>
+    </div>
+  </nav>
+
+  <main class="inhalt">
+
+    <div class="duo">
+      <details class="anleitung">
+        <summary><h2 id="so-arbeitest-du">So arbeitest du</h2></summary>
+        <ol>
+          <li><b>① Clip</b> anschauen.</li>
+          <li><b>② Tüfteln:</b> Im Umformer wählst du jeden Schritt selbst und schreibst die neue Zeile. Der Regler darunter setzt eine Zahl ein: Ausgangsterm und letzte Zeile müssen denselben Wert haben. Die Leiste zeigt ✓, wenn der Term fertig umgeformt ist.</li>
+          <li><b>③ Kontrollfragen:</b> Der Clip hält an. Erst antworten.</li>
+          <li><b>④ Üben</b> mit Rückmeldung, bis drei in Folge sitzen.</li>
+          <li><b>⑤ Aufgaben</b> auf Papier, dann Lösung aufklappen und abhaken.</li>
+        </ol>
+      </details>
+      <details class="anleitung kompetenzen">
+        <summary><h2 id="kompetenzen">Kompetenzen</h2></summary>
+        <p class="rlp-quelle">RLP-BM 2030, Grundlagenfach, Teilgebiet 1.3 (Grundoperationen mit algebraischen Termen):</p>
+        <ul>
+          <li><b>K1</b> algebraische Terme unter Einhaltung der Regeln für die Grundoperationen umformen, ohne Polynomdivision <span class="ohm">auch ohne Hilfsmittel</span> — Kapitel 1, 2, 4 und 5</li>
+          <li><b>K2</b> einfache algebraische Terme faktorisieren <span class="ohm">auch ohne Hilfsmittel</span> — Kapitel 3, angewendet in Kapitel 4 und 5</li>
+        </ul>
+        <p class="rlp-quelle">Alles in diesem Leitprogramm löst du ohne Taschenrechner.</p>
+        <p class="rlp-quelle">Nicht hier, sondern auf der <a href="../grundlagen/g1-3-algebraische-terme.html">Themenseite 1.3</a>: die Begriffe Monom, Polynom und Grad im Einzelnen, das Gruppieren bei vier Gliedern und Doppelbrüche.</p>
+      </details>
+    </div>
+
+    <section class="kap" id="k0">
+      <div class="kap-meta"><span class="marker">Kapitel 0</span><span class="abz abz-gf">Vorwissen · GF 1.1 · 1.2</span><span class="zeit">≈ 10 min</span></div>
+      <h2 id="vorwissen">Vorwissen</h2>
+      <p class="ziel">Punkt vor Strich, Vorzeichenregeln, einfache Potenzen, Zahlenbrüche, grösster gemeinsamer Teiler und kleinstes gemeinsames Vielfaches. Wenn das wackelt: <a href="../grundlagen/g1-1-grundlagen.html">Teilgebiet 1.1, Grundlagen</a> und <a href="../grundlagen/g1-2-zahlen-grundoperationen.html">Teilgebiet 1.2, Zahlen und Grundoperationen</a>.</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-2-zahlenbrueche.html" data-titel="Zahlenbrüche: Strich- und Punktoperation">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Zahlenbrüche: Strich- und Punktoperation</span></span>
+          <span class="clip-zeit">0:36</span>
+        </button>
+      </div>
+<div class="test" data-test="t0">
+        <div class="test-kopf">
+          <h3>Vortest <span class="summe">· 10 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg zwei">
+          <li>
+            <div class="frage"><span class="nr">0a</span><span class="pkt">(2 P)</span><span class="txt">Rechne ohne Taschenrechner: \(7 - 3 \cdot (2 - 5)\) und \(-2^2 + (-2)^2\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(7 - 3 \cdot (-3) = 7 + 9 = 16\); \(-4 + 4 = 0\).</p><p class="komm">Punkt vor Strich und Minus mal Minus braucht jedes Kapitel.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0b</span><span class="pkt">(2 P)</span><span class="txt">Schreib als eine Potenz oder ein Produkt: \(x \cdot x\), \(2x \cdot 3x\), \(x^2 \cdot x\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x^2\); \(6x^2\); \(x^3\).</p><p class="komm">Das braucht Kapitel 2 beim Ausmultiplizieren.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0c</span><span class="pkt">(2 P)</span><span class="txt">Rechne mit Brüchen: \(\tfrac{3}{4} + \tfrac{1}{6}\) und \(\tfrac{2}{3} \cdot \tfrac{9}{4}\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(\tfrac{9}{12} + \tfrac{2}{12} = \tfrac{11}{12};\) \(\tfrac{18}{12} = \tfrac{3}{2}\).</p><p class="komm">Bruchterme in Kapitel 4 und 5 folgen denselben Regeln.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0d</span><span class="pkt">(2 P)</span><span class="txt">Bestimme den grössten gemeinsamen Teiler von \(12\) und \(18\) und das kleinste gemeinsame Vielfache von \(4\) und \(6\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(6\); \(12\).</p><p class="komm">Ausklammern (Kapitel 3) sucht den grössten gemeinsamen Faktor, der Hauptnenner (Kapitel 5) ist ein kleinstes gemeinsames Vielfaches.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">0e</span><span class="pkt">(2 P)</span><span class="txt">Kürze \(\tfrac{18}{24}\). Warum darf man in \(\tfrac{2 + 6}{2 + 10}\) die \(2\) nicht streichen?</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(\tfrac{3}{4}\). Der Bruch hat den Wert \(\tfrac{8}{12} = \tfrac{2}{3}\); nach dem Streichen stünde \(\tfrac{6}{10} = \tfrac{3}{5}\). Kürzen heisst Zähler und Nenner durch dieselbe Zahl teilen — das geht nur mit Faktoren, nicht mit Summanden.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="komm">Weniger als 7 von 10 Punkten: zuerst die verlinkten Teilgebiete, dann Kapitel 1.</p>
+    </section>
+    <section class="kap" id="k1">
+      <div class="kap-meta"><span class="marker">Kapitel 1</span><span class="abz abz-gf">GF 1.3 · K1</span><span class="zeit">≈ 40 min</span></div>
+      <h2 id="zusammenfassen">Zusammenfassen und Klammern auflösen</h2>
+      <p class="ziel">Du fasst gleichartige Glieder zusammen und löst Klammern auf — mit Plus, Minus oder einem Faktor davor, auch verschachtelt — und prüfst mit einer Wertprobe, ob zwei Terme äquivalent sein können.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-klammern.html" data-titel="Zusammenfassen und Klammern auflösen">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Zusammenfassen und Klammern auflösen</span></span>
+          <span class="clip-zeit">1:44</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim umformer" id="sim1" aria-label="Umformer: Terme zusammenfassen und Klammern auflösen">
+        <div class="leiste" aria-live="polite"></div>
+        <div class="uf-verlauf" aria-live="polite"></div>
+        <div class="sl-row uf-probe-zeile"><div class="sl-grp akz-blau"><label for="sim1-x">Wertprobe: <span class="var">x</span> =</label><input type="range" id="sim1-x" min="-6" max="6" step="1" value="4"><span class="sl-val">4</span></div></div>
+        <p class="uf-wert" aria-live="polite"></p>
+        <p class="uf-frage"></p>
+        <div class="uf-wahl"></div>
+        <div class="uf-rueck" aria-live="polite"></div>
+        <div class="uf-werkzeug"><button type="button" class="uf-zurueck">↶ Schritt zurück</button></div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-kontrolle-klammern.html" data-titel="Kontrollfragen zum Zusammenfassen und zu Klammern">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zum Zusammenfassen und zu Klammern</span></span>
+          <span class="clip-zeit">0:51</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Zusammenfassen und Klammern auflösen</div>
+          <p><b>Termumformen heisst:</b> die Form verändern, ohne den Wert zu verändern. Zwei Terme sind <b>äquivalent</b>, wenn sie für jede Zahl, die man einsetzt, denselben Wert haben. Ein einziges Gegenbeispiel widerlegt die Äquivalenz.</p>
+          <p><b>Gleichartige Glieder</b> haben dieselben Variablen mit denselben Exponenten. Nur sie lassen sich zusammenfassen — man rechnet mit den Zahlen vor den Variablen (den Koeffizienten), das Vorzeichen gehört zum Glied:</p>
+          <p>\[ 4x^2 + 3x - x^2 + 2x - 5 = 3x^2 + 5x - 5 \]</p>
+          <p><b>Klammern auflösen:</b></p>
+          <ul>
+            <li>Plus vor der Klammer: Klammer weglassen. \(a + (b - c) = a + b - c\)</li>
+            <li>Minus vor der Klammer: <b>jedes</b> Vorzeichen in der Klammer kehren. \(a - (b - c) = a - b + c\)</li>
+            <li>Faktor vor der Klammer (Distributivgesetz): mit <b>jedem</b> Glied multiplizieren. \(a(b + c) = ab + ac\)</li>
+            <li>Verschachtelt: von innen nach aussen.</li>
+          </ul>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Ungleichartiges zusammenzählen: \(3x + 2x^2\) ist weder \(5x^2\) noch \(5x^3\) — der Term bleibt so stehen.</p>
+          <p>Minusklammer nur halb auflösen: \(5 - (3x - 2)\) ist \(5 - 3x + 2 = 7 - 3x\), nicht \(5 - 3x - 2\).</p>
+          <p>Nur das erste Glied multiplizieren: \(2(3x - 4)\) ist \(6x - 8\), nicht \(6x - 4\).</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <p class="eingabehilfe">Terme tippst du so: <code>3x^2 - 2x + 1</code>; <code>2x(x + 3)(x - 3)</code>; <code>(x + 5)^2</code>. Das Malzeichen darfst du weglassen, Leerschläge sind egal.</p>
+      <div class="duo">
+        <div class="uebung" data-typ="zusammenfassen">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Gleichartige Glieder zusammenfassen</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="minusklammer">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Minus vor der Klammer</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="faktor-klammer">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Faktor vor der Klammer</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t1">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 1 <span class="summe">· 12 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">1a</span><span class="pkt">(2 P)</span><span class="txt">Vereinfache: \(6x - 5 + 2x + 9\) und \(2x^2 + 7x - 5x^2 - x + 4\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(6x + 2x - 5 + 9 = 8x + 4\); \(2x^2 - 5x^2 + 7x - x + 4 = -3x^2 + 6x + 4.\)</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1b</span><span class="pkt">(2 P)</span><span class="txt">Löse die Klammer auf und vereinfache: \(12 - (5x + 4)\) und \(6x - (2x - 7)\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(12 - 5x - 4 = 8 - 5x\); \(6x - 2x + 7 = 4x + 7\).</p><p class="komm">Das Minus kehrt jedes Vorzeichen in der Klammer.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1c</span><span class="pkt">(2 P)</span><span class="txt">Vereinfache \(4(2x - 1) - 3(x + 2)\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(8x - 4 - 3x - 6 = 5x - 10\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1d</span><span class="pkt">(2 P)</span><span class="txt">Jemand rechnet: «\(7 - (2x - 3) = 4 - 2x\)». Mach die Probe mit \(x = 1\), finde den Fehler und rechne richtig.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Probe: \(7 - (2 \cdot 1 - 3) = 7 - (-1) = 8\), aber \(4 - 2 \cdot 1 = 2\). Die Terme sind nicht äquivalent. Fehler: Das Vorzeichen von \(-3\) wurde nicht gekehrt. Richtig: \(7 - 2x + 3 = 10 - 2x\); Probe: \(10 - 2 = 8\) ✓.</p><p class="komm">Die Probe mit einer Zahl kann einen Fehler aufdecken. Beweisen kann sie die Äquivalenz nicht.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1e</span><span class="pkt">(2 P)</span><span class="txt">Vereinfache \(3a - [2a - (5 - a)]\). Die eckige Klammer ist die äussere Klammer.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Von innen nach aussen: \(3a - [2a - 5 + a] = 3a - [3a - 5] = 3a - 3a + 5 = 5.\)</p><p class="komm">Der Term hat für jedes \(a\) den Wert \(5\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">1f</span><span class="pkt">(2 P)</span><span class="txt">Ein Rechteck hat die Seiten \(3x + 2\) und \(x - 1\) (in cm, \(x \gt 1\)). Schreib den Umfang als möglichst einfachen Term und prüfe mit \(x = 2\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(2(3x + 2) + 2(x - 1) = 6x + 4 + 2x - 2 = 8x + 2.\) Probe mit \(x = 2\): Seiten \(8\) und \(1\), Umfang \(18\); \(8 \cdot 2 + 2 = 18\) ✓.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-3-algebraische-terme.html#zusammenfassen">Themenseite 1.3, Zusammenfassen</a> und <a href="../grundlagen/g1-3-algebraische-terme.html#klammern">Klammern auflösen</a></p>
+    </section>
+    <section class="kap" id="k2">
+      <div class="kap-meta"><span class="marker">Kapitel 2</span><span class="abz abz-gf">GF 1.3 · K1</span><span class="zeit">≈ 45 min</span></div>
+      <h2 id="ausmultiplizieren">Ausmultiplizieren und binomische Formeln</h2>
+      <p class="ziel">Du multiplizierst zwei Klammern aus («jedes mit jedem»), erkennst, wann eine binomische Formel passt, und erklärst am Flächenbild, warum \((a + b)^2\) nicht \(a^2 + b^2\) ist.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-binome.html" data-titel="Klammer mal Klammer und binomische Formeln">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Klammer mal Klammer und binomische Formeln</span></span>
+          <span class="clip-zeit">1:38</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim sim-gross" id="sim2f" aria-label="Flächenmodell: Quadrat mit der Seite a plus b">
+        <div class="leiste" aria-live="polite"></div>
+        <svg role="img" aria-label="Quadrat mit der Seite a plus b, zerlegt in a Quadrat, zwei Rechtecke a mal b und b Quadrat"></svg>
+        <div class="sim-formel" aria-live="polite"></div>
+        <div class="sl-row">
+          <div class="sl-grp akz-blau"><label for="s2-a"><span class="var">a</span></label><input type="range" id="s2-a" data-p="a" min="1" max="6" step="1" value="3"><span class="sl-val" data-v="a">3</span></div>
+          <div class="sl-grp akz-orange"><label for="s2-b"><span class="var">b</span></label><input type="range" id="s2-b" data-p="b" min="1" max="6" step="1" value="2"><span class="sl-val" data-v="b">2</span></div>
+        </div>
+        <figcaption>Das Quadrat mit der Seite \(a + b\) besteht aus vier Teilen: \(a^2\), zweimal \(a \cdot b\) und \(b^2\).</figcaption>
+      </figure>
+      <figure class="sim umformer" id="sim2" aria-label="Umformer: Klammern ausmultiplizieren, binomische Formeln anwenden">
+        <div class="leiste" aria-live="polite"></div>
+        <div class="uf-verlauf" aria-live="polite"></div>
+        <div class="sl-row uf-probe-zeile"><div class="sl-grp akz-blau"><label for="sim2-x">Wertprobe: <span class="var">x</span> =</label><input type="range" id="sim2-x" min="-6" max="6" step="1" value="4"><span class="sl-val">4</span></div></div>
+        <p class="uf-wert" aria-live="polite"></p>
+        <p class="uf-frage"></p>
+        <div class="uf-wahl"></div>
+        <div class="uf-rueck" aria-live="polite"></div>
+        <div class="uf-werkzeug"><button type="button" class="uf-zurueck">↶ Schritt zurück</button></div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-kontrolle-binome.html" data-titel="Kontrollfragen zum Ausmultiplizieren">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zum Ausmultiplizieren</span></span>
+          <span class="clip-zeit">0:52</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Ausmultiplizieren und binomische Formeln</div>
+          <p><b>Klammer mal Klammer:</b> jedes Glied der ersten mit jedem Glied der zweiten multiplizieren, dann zusammenfassen.</p>
+          <p>\[ (a + b)(c + d) = ac + ad + bc + bd \]</p>
+          <p><b>Binomische Formeln</b> — drei Abkürzungen dafür:</p>
+          <p>\[ (a + b)^2 = a^2 + 2ab + b^2 \qquad (a - b)^2 = a^2 - 2ab + b^2 \qquad (a + b)(a - b) = a^2 - b^2 \]</p>
+          <p>\(a\) und \(b\) stehen für beliebige Terme: In \((2x - 5)^2\) ist \(a = 2x\) und \(b = 5\), also \(4x^2 - 20x + 25\).</p>
+          <p>Steht ein Minus vor einem Produkt, kommt das ausmultiplizierte Produkt zuerst in eine Klammer: \(-(x - 1)(x + 1) = -(x^2 - 1) = -x^2 + 1.\)</p>
+          <p>Auch Zahlen lassen sich so zerlegen: \(21^2 = (20 + 1)^2 = 400 + 40 + 1 = 441\) und \(19 \cdot 21 = (20 - 1)(20 + 1) = 400 - 1 = 399.\)</p>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Das doppelte Produkt vergessen: \((a + b)^2\) ist <b>nicht</b> \(a^2 + b^2\). Probe mit \(a = 3\), \(b = 4\): \(49 \neq 25\). Im Quadrat mit der Seite \(a + b\) fehlen sonst die beiden Rechtecke \(a \cdot b\).</p>
+          <p>Den Faktor nicht mitquadrieren: \((3x)^2 = 9x^2\), nicht \(3x^2\).</p>
+          <p>Bei \((a - b)^2\) ein Minus vor \(b^2\) setzen: \(b^2\) ist immer positiv.</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <p class="eingabehilfe">Terme tippst du so: <code>3x^2 - 2x + 1</code>; <code>2x(x + 3)(x - 3)</code>; <code>(x + 5)^2</code>. Das Malzeichen darfst du weglassen, Leerschläge sind egal.</p>
+      <div class="duo">
+        <div class="uebung" data-typ="ausmultiplizieren">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Klammer mal Klammer</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="binom">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Binomische Formeln</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t2">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 2 <span class="summe">· 13 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">2a</span><span class="pkt">(2 P)</span><span class="txt">Multipliziere aus: \((x + 4)(x - 6)\) und \((3x + 2)(x - 5)\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x^2 - 6x + 4x - 24 = x^2 - 2x - 24\); \(3x^2 - 15x + 2x - 10 = 3x^2 - 13x - 10.\)</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2b</span><span class="pkt">(3 P)</span><span class="txt">Multipliziere mit der passenden binomischen Formel aus: \((x - 7)^2\), \((5x + 2)^2\), \((2x + 7)(2x - 7)\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x^2 - 14x + 49\); \(25x^2 + 20x + 4\); \(4x^2 - 49\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2c</span><span class="pkt">(2 P)</span><span class="txt">Jemand rechnet: «\((x + 5)^2 = x^2 + 25\)». Widerlege mit \(x = 1\), rechne richtig und sag am Quadrat mit der Seite \(x + 5\), was in der falschen Rechnung fehlt.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x = 1\): \((1 + 5)^2 = 36\), aber \(1 + 25 = 26\). Richtig: \(x^2 + 2 \cdot x \cdot 5 + 5^2 = x^2 + 10x + 25;\) Probe: \(1 + 10 + 25 = 36\) ✓.</p><p class="komm">Das Quadrat mit der Seite \(x + 5\) besteht aus \(x^2\), \(25\) und zwei Rechtecken \(5 \cdot x\). Die falsche Rechnung lässt die beiden Rechtecke weg, zusammen \(10x\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2d</span><span class="pkt">(2 P)</span><span class="txt">Rechne im Kopf mit einer binomischen Formel: \(41^2\) und \(39 \cdot 41\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(41^2 = (40 + 1)^2 = 1600 + 80 + 1 = 1681;\) \(39 \cdot 41 = (40 - 1)(40 + 1) = 1600 - 1 = 1599.\)</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2e</span><span class="pkt">(2 P)</span><span class="txt">Vereinfache \((x + 3)^2 - (x - 3)^2\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x^2 + 6x + 9 - (x^2 - 6x + 9) = x^2 + 6x + 9 - x^2 + 6x - 9 = 12x.\)</p><p class="komm">Das zweite Quadrat zuerst in eine Klammer setzen, dann die Minusklammer auflösen.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">2f</span><span class="pkt">(2 P)</span><span class="txt">Das Rechteck hat die Seiten \(x + 4\) und \(x + 2\). Gib die Flächen der vier Teile an und schreib die ganze Fläche als Summe.</span></div>
+            <svg class="fl-bild" viewBox="0 0 204 164" role="img" aria-label="Rechteck mit den Seiten x plus 4 und x plus 2, in vier Teile zerlegt"><rect x="34" y="26" width="96" height="96" class="fl-a"/><rect x="130" y="26" width="64" height="96" class="fl-ab"/><rect x="34" y="122" width="96" height="32" class="fl-ab"/><rect x="130" y="122" width="64" height="32" class="fl-b"/><text x="82.0" y="18" text-anchor="middle" class="fl-t fl-tn">x</text><text x="162.0" y="18" text-anchor="middle" class="fl-t fl-tn">4</text><text x="27" y="78.0" text-anchor="end" class="fl-t fl-tn">x</text><text x="27" y="142.0" text-anchor="end" class="fl-t fl-tn">2</text></svg>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>Die Teile: \(x^2\), \(4x\), \(2x\) und \(8\). Zusammen: \((x + 4)(x + 2) = x^2 + 4x + 2x + 8 = x^2 + 6x + 8.\)</p><p class="komm">«Jedes mit jedem» heisst im Bild: Jeder Abschnitt der einen Seite bildet mit jedem Abschnitt der anderen ein Teilrechteck.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-3-algebraische-terme.html#klammern">Themenseite 1.3, Klammern auflösen</a> und <a href="../grundlagen/g1-3-algebraische-terme.html#binomi">Binomische Formeln</a></p>
+    </section>
+    <section class="kap" id="k3">
+      <div class="kap-meta"><span class="marker">Kapitel 3</span><span class="abz abz-gf">GF 1.3 · K2</span><span class="zeit">≈ 45 min</span></div>
+      <h2 id="faktorisieren">Faktorisieren</h2>
+      <p class="ziel">Du verwandelst eine Summe in ein Produkt: grössten gemeinsamen Faktor ausklammern, binomische Formeln rückwärts lesen, den Zweiklammersatz anwenden — in dieser Reihenfolge und bis kein Faktor mehr zerfällt.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-faktorisieren.html" data-titel="Faktorisieren: aus der Summe ein Produkt">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Faktorisieren: aus der Summe ein Produkt</span></span>
+          <span class="clip-zeit">1:51</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim umformer" id="sim3" aria-label="Umformer: Terme vollständig faktorisieren">
+        <div class="leiste" aria-live="polite"></div>
+        <div class="uf-verlauf" aria-live="polite"></div>
+        <div class="sl-row uf-probe-zeile"><div class="sl-grp akz-blau"><label for="sim3-x">Wertprobe: <span class="var">x</span> =</label><input type="range" id="sim3-x" min="-6" max="6" step="1" value="4"><span class="sl-val">4</span></div></div>
+        <p class="uf-wert" aria-live="polite"></p>
+        <p class="uf-frage"></p>
+        <div class="uf-wahl"></div>
+        <div class="uf-rueck" aria-live="polite"></div>
+        <div class="uf-werkzeug"><button type="button" class="uf-zurueck">↶ Schritt zurück</button></div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-kontrolle-faktorisieren.html" data-titel="Kontrollfragen zum Faktorisieren">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zum Faktorisieren</span></span>
+          <span class="clip-zeit">0:54</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Faktorisieren: aus der Summe ein Produkt</div>
+          <p>Faktorisieren ist Ausmultiplizieren rückwärts. Die Kontrolle ist darum immer: wieder ausmultiplizieren.</p>
+          <p><b>Reihenfolge</b> (Themenseite, Faktorisieren):</p>
+          <ol>
+            <li><b>Gemeinsamer Faktor?</b> Den grössten ausklammern: \(6x^2 + 9x = 3x(2x + 3)\).</li>
+            <li><b>Zwei Glieder,</b> Differenz zweier Quadrate: \(a^2 - b^2 = (a + b)(a - b)\).</li>
+            <li><b>Drei Glieder:</b> Passt eine binomische Formel, \(a^2 \pm 2ab + b^2 = (a \pm b)^2\)? Sonst der <b>Zweiklammersatz</b>: \(x^2 + px + q = (x + r)(x + s)\) mit \(r + s = p\) und \(r \cdot s = q\).</li>
+            <li>Jeden Faktor nochmals anschauen: <b>vollständig</b> faktorisiert ist der Term erst, wenn keiner mehr zerfällt.</li>
+          </ol>
+          <p>\[ 2x^3 - 18x = 2x(x^2 - 9) = 2x(x + 3)(x - 3) \]</p>
+          <p>Vorzeichen beim Zweiklammersatz: Ist \(q\) positiv, haben \(r\) und \(s\) dasselbe Vorzeichen wie \(p\). Ist \(q\) negativ, haben sie verschiedene Vorzeichen, und die Zahl mit dem grösseren Betrag hat das Vorzeichen von \(p\).</p>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Eine Summe von Quadraten zerlegen wollen: \(x^2 + 9\) ist nicht \((x + 3)^2\) und lässt sich nicht in Faktoren mit reellen Zahlen zerlegen.</p>
+          <p>Zu früh aufhören: \(3(x^2 - 4)\) ist noch nicht fertig, \(x^2 - 4 = (x + 2)(x - 2)\).</p>
+          <p>Beim Ausklammern ein Glied nicht teilen: \(6x^2 + 9x\) ist \(3x(2x + 3)\), nicht \(3x(2x + 9)\).</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <p class="eingabehilfe">Terme tippst du so: <code>3x^2 - 2x + 1</code>; <code>2x(x + 3)(x - 3)</code>; <code>(x + 5)^2</code>. Das Malzeichen darfst du weglassen, Leerschläge sind egal.</p>
+      <div class="duo">
+        <div class="uebung" data-typ="ausklammern">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Gemeinsamen Faktor ausklammern</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="binom-rueck">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Binomische Formeln rückwärts</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="zweiklammer">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Zweiklammersatz</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t3">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 3 <span class="summe">· 14 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">3a</span><span class="pkt">(2 P)</span><span class="txt">Klammere den grössten gemeinsamen Faktor aus: \(8x^2 + 12x\) und \(10x^3 - 15x^2\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(4x(2x + 3)\); \(5x^2(2x - 3)\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3b</span><span class="pkt">(3 P)</span><span class="txt">Faktorisiere mit einer binomischen Formel: \(x^2 - 36\), \(4x^2 - 25\), \(x^2 - 12x + 36\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\((x + 6)(x - 6)\); \((2x + 5)(2x - 5)\); \((x - 6)^2\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3c</span><span class="pkt">(3 P)</span><span class="txt">Faktorisiere mit dem Zweiklammersatz: \(x^2 + 9x + 20\), \(x^2 - 3x - 10\), \(x^2 - 8x + 15\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\((x + 4)(x + 5)\), denn \(4 + 5 = 9\) und \(4 \cdot 5 = 20\); \((x + 2)(x - 5)\), denn \(2 + (-5) = -3\) und \(2 \cdot (-5) = -10\); \((x - 3)(x - 5)\), denn \((-3) + (-5) = -8\) und \((-3) \cdot (-5) = 15\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3d</span><span class="pkt">(2 P)</span><span class="txt">Faktorisiere vollständig: \(5x^2 - 45\) und \(2x^3 - 4x^2 - 30x\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(5(x^2 - 9) = 5(x + 3)(x - 3)\); \(2x(x^2 - 2x - 15) = 2x(x + 3)(x - 5)\).</p><p class="komm">Immer zuerst ausklammern, dann die Klammer weiter zerlegen.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3e</span><span class="pkt">(2 P)</span><span class="txt">Jemand schreibt: «\(x^2 + 1 = (x + 1)^2\)». Widerlege mit \(x = 2\). Was ist \((x + 1)^2\) wirklich?</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x = 2\): \(4 + 1 = 5\), aber \((2 + 1)^2 = 9\). Richtig ist \((x + 1)^2 = x^2 + 2x + 1\): Es fehlt das doppelte Produkt \(2x\). Eine Summe von zwei Quadraten wie \(x^2 + 1\) lässt sich nicht in Faktoren mit reellen Zahlen zerlegen.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">3f</span><span class="pkt">(2 P)</span><span class="txt">Welches Verfahren passt? Entscheide zuerst, dann faktorisiere: (A) \(7x^2 - 14x\) (B) \(x^2 - 100\) (C) \(x^2 + 3x - 18\) (D) \(x^2 - 16x + 64\)</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>(A) ausklammern: \(7x(x - 2)\). (B) Differenz zweier Quadrate: \((x + 10)(x - 10)\). (C) Zweiklammersatz: \((x + 6)(x - 3)\). (D) zweite binomische Formel: \((x - 8)^2\).</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-3-algebraische-terme.html#faktorisieren">Themenseite 1.3, Faktorisieren</a> (dort auch das Gruppieren bei vier Gliedern)</p>
+    </section>
+    <section class="kap" id="k4">
+      <div class="kap-meta"><span class="marker">Kapitel 4</span><span class="abz abz-gf">GF 1.3 · K1 · K2</span><span class="zeit">≈ 45 min</span></div>
+      <h2 id="bruchterme">Bruchterme: Definitionsmenge, kürzen, multiplizieren, dividieren</h2>
+      <p class="ziel">Du bestimmst die Definitionsmenge eines Bruchterms, kürzest ihn vollständig — nur Faktoren, nie Summanden — und multiplizierst und dividierst Bruchterme.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-bruchterme.html" data-titel="Bruchterme: Definitionsmenge und Kürzen">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Bruchterme: Definitionsmenge und Kürzen</span></span>
+          <span class="clip-zeit">1:46</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim umformer" id="sim4" aria-label="Umformer: Definitionsmenge bestimmen, Bruchterme kürzen, multiplizieren und dividieren">
+        <div class="leiste" aria-live="polite"></div>
+        <div class="uf-verlauf" aria-live="polite"></div>
+        <div class="sl-row uf-probe-zeile"><div class="sl-grp akz-blau"><label for="sim4-x">Wertprobe: <span class="var">x</span> =</label><input type="range" id="sim4-x" min="-6" max="6" step="1" value="4"><span class="sl-val">4</span></div></div>
+        <p class="uf-wert" aria-live="polite"></p>
+        <p class="uf-frage"></p>
+        <div class="uf-wahl"></div>
+        <div class="uf-rueck" aria-live="polite"></div>
+        <div class="uf-werkzeug"><button type="button" class="uf-zurueck">↶ Schritt zurück</button></div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-kontrolle-bruchterme.html" data-titel="Kontrollfragen zu Definitionsmenge und Kürzen">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zu Definitionsmenge und Kürzen</span></span>
+          <span class="clip-zeit">0:54</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Bruchterme: Definitionsmenge, kürzen, mal, durch</div>
+          <p>Ein <b>Bruchterm</b> hat eine Variable im Nenner. Der Nenner darf nicht null werden: Die <b>Definitionsmenge</b> \(D\) enthält alle Zahlen, für die jeder Nenner \(\neq 0\) ist. Man bestimmt sie am <b>ursprünglichen</b> Term, mit faktorisiertem Nenner.</p>
+          <p><b>Kürzen:</b> Zähler und Nenner faktorisieren, dann gemeinsame <b>Faktoren</b> streichen.</p>
+          <p>\[ \frac{x^2 - 9}{x^2 + 6x + 9} = \frac{(x + 3)(x - 3)}{(x + 3)^2} = \frac{x - 3}{x + 3}, \qquad D = \mathbb{R} \setminus \{-3\} \]</p>
+          <p><b>Multiplizieren:</b> Zähler mal Zähler, Nenner mal Nenner — vorher faktorisieren und kürzen.</p>
+          <p><b>Dividieren:</b> mit dem Kehrwert des zweiten Bruchs multiplizieren. Dann darf auch der Zähler des zweiten Bruchs nicht null sein.</p>
+          <p>\[ \frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d} \qquad\qquad \frac{a}{b} : \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} \]</p>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>Aus Summen kürzen: In \(\dfrac{x + 6}{x + 2}\) lässt sich nichts kürzen — \(x\) und die Zahlen sind Summanden, keine Faktoren. Probe mit \(x = 1\): \(\tfrac{7}{3}\), nicht \(3\).</p>
+          <p>\(D\) erst nach dem Kürzen bestimmen: Aus \(\tfrac{x^2 - 9}{x^2 + 3x}\) wird gekürzt \(\tfrac{x - 3}{x}\). Der gekürzte Term verrät nicht mehr, dass im ursprünglichen auch \(-3\) ausgeschlossen war.</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <p class="eingabehilfe">Terme tippst du so: <code>3x^2 - 2x + 1</code>; <code>2x(x + 3)(x - 3)</code>; <code>(x + 5)^2</code>. Das Malzeichen darfst du weglassen, Leerschläge sind egal.</p>
+      <div class="duo">
+        <div class="uebung" data-typ="defmenge">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Definitionsmenge</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="kuerzen">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Bruchterm kürzen</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t4">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 4 <span class="summe">· 13 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">4a</span><span class="pkt">(2 P)</span><span class="txt">Bestimme die Definitionsmenge: \(\dfrac{x + 1}{x^2 - 16}\) und \(\dfrac{5}{x^2 + 4x}\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x^2 - 16 = (x + 4)(x - 4)\): \(D = \mathbb{R} \setminus \{-4;\, 4\}\). \(x^2 + 4x = x(x + 4)\): \(D = \mathbb{R} \setminus \{-4;\, 0\}\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4b</span><span class="pkt">(3 P)</span><span class="txt">Bestimme \(D\) und kürze: \(\dfrac{x^2 - 16}{x^2 + 4x}\) und \(\dfrac{2x + 6}{x^2 - 9}\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(\dfrac{(x + 4)(x - 4)}{x(x + 4)} = \dfrac{x - 4}{x}\) mit \(D = \mathbb{R} \setminus \{-4;\, 0\}\). \(\dfrac{2(x + 3)}{(x + 3)(x - 3)} = \dfrac{2}{x - 3}\) mit \(D = \mathbb{R} \setminus \{-3;\, 3\}\).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4c</span><span class="pkt">(2 P)</span><span class="txt">Jemand kürzt: «\(\dfrac{x + 10}{x + 5} = 2\)». Widerlege mit \(x = 1\) und erkläre den Fehler.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x = 1\): \(\tfrac{11}{6} \neq 2\). Es wurde aus Summen gekürzt (\(x\) gegen \(x\), \(10\) gegen \(5\)). Kürzen darf man nur Faktoren von Zähler und Nenner. \(x + 10\) und \(x + 5\) haben keinen gemeinsamen Faktor: Der Bruch bleibt, wie er ist.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4d</span><span class="pkt">(3 P)</span><span class="txt">Multipliziere und kürze: \(\dfrac{x^2 - 9}{2x} \cdot \dfrac{4x^2}{x - 3}.\) Gib auch \(D\) an.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(\dfrac{(x + 3)(x - 3) \cdot 4x^2}{2x \cdot (x - 3)} = 2x(x + 3)\), mit \(D = \mathbb{R} \setminus \{0;\, 3\}\).</p><p class="komm">Gekürzt: \((x - 3)\) und \(2x\) (aus \(4x^2 : 2x = 2x\)).</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">4e</span><span class="pkt">(3 P)</span><span class="txt">Dividiere und kürze: \(\dfrac{x - 3}{x + 1} : \dfrac{x^2 - 9}{2x + 2}.\) Gib auch \(D\) an.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(\dfrac{x - 3}{x + 1} \cdot \dfrac{2(x + 1)}{(x + 3)(x - 3)} = \dfrac{2}{x + 3}\), mit \(D = \mathbb{R} \setminus \{-3;\, -1;\, 3\}.\)</p><p class="komm">Ausgeschlossen sind die Nullstellen beider Nenner (\(-1\)) und die des Divisor-Zählers \(x^2 - 9\) (\(-3\) und \(3\)): Durch null teilt man nicht.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-3-algebraische-terme.html#bruchterme">Themenseite 1.3, Bruchterme</a> (dort auch Doppelbrüche)</p>
+    </section>
+    <section class="kap" id="k5">
+      <div class="kap-meta"><span class="marker">Kapitel 5</span><span class="abz abz-gf">GF 1.3 · K1 · K2</span><span class="zeit">≈ 40 min</span></div>
+      <h2 id="addieren">Bruchterme addieren und subtrahieren</h2>
+      <p class="ziel">Du addierst und subtrahierst Bruchterme: Nenner faktorisieren, Hauptnenner bilden, erweitern, Zähler zusammenfassen und zum Schluss kürzen.</p>
+
+      <p class="phase"><span>①</span> Clip</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-hauptnenner.html" data-titel="Bruchterme addieren: der Hauptnenner">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Bruchterme addieren: der Hauptnenner</span></span>
+          <span class="clip-zeit">1:31</span>
+        </button>
+      </div>
+
+      <p class="phase"><span>②</span> Tüfteln</p>
+      <figure class="sim umformer" id="sim5" aria-label="Umformer: Bruchterme auf den Hauptnenner bringen und addieren">
+        <div class="leiste" aria-live="polite"></div>
+        <div class="uf-verlauf" aria-live="polite"></div>
+        <div class="sl-row uf-probe-zeile"><div class="sl-grp akz-blau"><label for="sim5-x">Wertprobe: <span class="var">x</span> =</label><input type="range" id="sim5-x" min="-6" max="6" step="1" value="4"><span class="sl-val">4</span></div></div>
+        <p class="uf-wert" aria-live="polite"></p>
+        <p class="uf-frage"></p>
+        <div class="uf-wahl"></div>
+        <div class="uf-rueck" aria-live="polite"></div>
+        <div class="uf-werkzeug"><button type="button" class="uf-zurueck">↶ Schritt zurück</button></div>
+      </figure>
+
+      <p class="phase"><span>③</span> Kontrollfragen</p>
+      <div class="clipkarte kap-clip" data-clip="clips/g1-3-lp-kontrolle-hauptnenner.html" data-titel="Kontrollfragen zum Addieren von Bruchtermen">
+        <button class="clip-start" type="button">
+          <span class="clip-play" aria-hidden="true">▶</span>
+          <span class="clip-txt"><span class="clip-titel">Kontrollfragen zum Addieren von Bruchtermen</span></span>
+          <span class="clip-zeit">1:01</span>
+        </button>
+      </div>
+
+      <h3>Festhalten</h3>
+      <div class="festhalten">
+        <div class="merk">
+          <div class="titel">Bruchterme addieren und subtrahieren</div>
+          <p>Wie bei Zahlenbrüchen: Addieren und subtrahieren geht nur mit <b>gleichen Nennern</b>.</p>
+          <ol>
+            <li>Nenner <b>faktorisieren</b>.</li>
+            <li><b>Hauptnenner</b> bilden: das kleinste gemeinsame Vielfache der Nenner — jeder Faktor so oft, wie er in einem Nenner höchstens vorkommt.</li>
+            <li>Jeden Bruch mit dem Faktor <b>erweitern</b>, der seinem Nenner fehlt.</li>
+            <li>Zähler auf <b>einen Bruchstrich</b> schreiben — jeden Zähler in Klammern —, ausmultiplizieren, zusammenfassen.</li>
+            <li>Zähler faktorisieren und, wenn möglich, <b>kürzen</b>.</li>
+          </ol>
+          <p>\[ \frac{3}{x - 2} + \frac{2}{x + 2} = \frac{3(x + 2) + 2(x - 2)}{(x - 2)(x + 2)} = \frac{5x + 2}{(x - 2)(x + 2)} \]</p>
+        </div>
+        <div class="warn">
+          <div class="titel">Häufiger Fehler</div>
+          <p>«Zähler plus Zähler, Nenner plus Nenner»: \(\tfrac{1}{2} + \tfrac{1}{3}\) ist \(\tfrac{5}{6}\), nicht \(\tfrac{2}{5}\) — bei Bruchtermen genauso.</p>
+          <p>Das Minus vor einem Bruch gilt für den <b>ganzen</b> Zähler: \(-\dfrac{2(x - 3)}{\ldots}\) gibt im Zähler \(-2x + 6\). Der Bruchstrich wirkt wie eine Klammer.</p>
+          <p>Nur den Nenner erweitern: Wer den Nenner mit \((x + 2)\) multipliziert, multipliziert auch den Zähler damit.</p>
+        </div>
+      </div>
+
+      <p class="phase"><span>④</span> Üben mit Rückmeldung</p>
+      <p class="eingabehilfe">Terme tippst du so: <code>3x^2 - 2x + 1</code>; <code>2x(x + 3)(x - 3)</code>; <code>(x + 5)^2</code>. Das Malzeichen darfst du weglassen, Leerschläge sind egal.</p>
+      <div class="duo">
+        <div class="uebung" data-typ="bruch-add">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Zwei Brüche, zwei Nenner</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+        <div class="uebung" data-typ="bruch-hn">
+          <div class="ue-kopf"><span class="ue-titel">🔁 Ein Nenner steckt im anderen</span><span class="ue-serie">0 in Folge</span></div>
+          <p class="ue-aufgabe"></p>
+          <div class="ue-zeile"><span class="ue-eingabe"></span><button type="button" class="ue-pruefen">Prüfen</button><button type="button" class="ue-neu">Neue Zahlen</button></div>
+          <div class="ue-rueck" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="phase"><span>⑤</span> Aufgaben mit Lösungen</p>
+<div class="test" data-test="t5">
+        <div class="test-kopf">
+          <h3>Aufgaben · Kapitel 5 <span class="summe">· 13 P</span></h3>
+          <span class="werkz"><button type="button" class="alle-loesungen">alle Lösungen</button><label title="Aufgaben auf Papier gelöst und mit den Lösungen verglichen — ob alles sitzt, zeigt der Gesamttest."><input type="checkbox" class="erledigt" aria-label="Aufgaben dieses Kapitels bearbeitet"> bearbeitet</label></span>
+        </div>
+        <ol class="aufg">
+          <li>
+            <div class="frage"><span class="nr">5a</span><span class="pkt">(2 P)</span><span class="txt">Addiere: \(\dfrac{3}{x + 1} + \dfrac{2}{x - 2}\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(\dfrac{3(x - 2) + 2(x + 1)}{(x + 1)(x - 2)} = \dfrac{3x - 6 + 2x + 2}{(x + 1)(x - 2)} = \dfrac{5x - 4}{(x + 1)(x - 2)}.\)</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">5b</span><span class="pkt">(3 P)</span><span class="txt">Subtrahiere: \(\dfrac{4}{x - 1} - \dfrac{3}{x + 2}\).</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(\dfrac{4(x + 2) - 3(x - 1)}{(x - 1)(x + 2)} = \dfrac{4x + 8 - 3x + 3}{(x - 1)(x + 2)} = \dfrac{x + 11}{(x - 1)(x + 2)}.\)</p><p class="komm">\(-3 \cdot (-1) = +3\): Das Minus gilt für den ganzen zweiten Zähler.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">5c</span><span class="pkt">(3 P)</span><span class="txt">Addiere und kürze: \(\dfrac{8}{x^2 - 16} + \dfrac{1}{x + 4}.\) Gib auch \(D\) an.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x^2 - 16 = (x + 4)(x - 4)\) ist der Hauptnenner; \(D = \mathbb{R} \setminus \{-4;\, 4\}\). \(\dfrac{8 + (x - 4)}{(x + 4)(x - 4)} = \dfrac{x + 4}{(x + 4)(x - 4)} = \dfrac{1}{x - 4}.\)</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">5d</span><span class="pkt">(2 P)</span><span class="txt">Jemand rechnet: «\(\dfrac{1}{x} + \dfrac{1}{x + 2} = \dfrac{2}{2x + 2}\)». Widerlege mit \(x = 1\) und rechne richtig.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x = 1\): \(1 + \tfrac{1}{3} = \tfrac{4}{3}\), aber \(\tfrac{2}{4} = \tfrac{1}{2}\). Richtig: \(\dfrac{(x + 2) + x}{x(x + 2)} = \dfrac{2x + 2}{x(x + 2)};\) Probe: \(\tfrac{4}{3}\) ✓.</p></div></details>
+          </li>
+          <li>
+            <div class="frage"><span class="nr">5e</span><span class="pkt">(3 P)</span><span class="txt">Subtrahiere und kürze: \(\dfrac{x}{x - 2} - \dfrac{4}{x^2 - 2x}.\) Gib auch \(D\) an.</span></div>
+            <details class="loes"><summary>Lösung</summary><div class="inhaltbox"><p>\(x^2 - 2x = x(x - 2)\) ist der Hauptnenner; \(D = \mathbb{R} \setminus \{0;\, 2\}\). \(\dfrac{x \cdot x - 4}{x(x - 2)} = \dfrac{(x + 2)(x - 2)}{x(x - 2)} = \dfrac{x + 2}{x}.\)</p><p class="komm">Hier treffen sich alle Kapitel: Hauptnenner, dritte binomische Formel rückwärts, kürzen.</p></div></details>
+          </li>
+        </ol>
+      </div>
+      <p class="ausf">Mehr dazu: <a href="../grundlagen/g1-3-algebraische-terme.html#bruchterme">Themenseite 1.3, Bruchterme (Strichoperationen)</a></p>
+    </section>
+    <section class="kap" id="gesamttest">
+      <div class="gesamt">
+        <div class="gesamt-kopf">
+          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-gf">GF 1.3 · Kapitel 1–5</span><span class="zeit">≈ 25 min · 25 Punkte</span></div>
+          <h2 id="gesamttest-titel">Gesamttest</h2>
+          <div class="pdf-weg">
+            <div class="pdf-schritt"><span class="nr">1</span><div><b>Lösen</b> — auf Papier, mit Rechenweg, ohne Taschenrechner.<br>
+              <a class="pdf-knopf" href="../downloads/leitprogramme/algebraische-terme/gesamttest.pdf" download>⬇ Gesamttest (PDF)</a></div></div>
+            <div class="pdf-schritt"><span class="nr">2</span><div><b>Bewerten lassen</b> — Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem Bewertungspaket einer KI geben. Das Paket enthält die Musterlösung: erst danach öffnen.<br>
+              <a class="pdf-knopf" href="../downloads/leitprogramme/algebraische-terme/bewertungspaket.pdf" download>⬇ Bewertungspaket (PDF)</a></div></div>
+            <div class="pdf-schritt"><span class="nr">3</span><div><b>Gezielt wiederholen</b> — nach der Tabelle unten.</div></div>
+          </div>
+        </div>
+        <div class="bewertung">
+          <b>Selbsteinschätzung</b>
+          <table>
+            <tr><td>22 – 25 P</td><td>Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).</td></tr>
+            <tr><td>17 – 21 P</td><td>Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.</td></tr>
+            <tr><td>10 – 16 P</td><td>Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.</td></tr>
+            <tr><td>0 – 9 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
+          </table>
+          <p>Aufgabe → Kapitel: G1 → 1; G2 → 2 (Wertprobe: 1); G3 → 3; G4, G5 → 4 (fehlt die Faktorisierung: 3); G6 → 5. Das Begründen am Flächenbild (Kapitel 2) kommt im Test nicht vor — dafür ist Aufgabe 2c da.</p>
+        </div>
+      </div>
+    </section>
+    <div class="fuss">
+      <span>Leitprogramm Algebraische Terme · Clips von mathe.begreifbar.ch</span>
+      <span>Raphael Arnold Kohler</span>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+    svg: { fontCache: 'global' },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+  };
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+
+<script>
+(function(){
+  'use strict';
+  // Relativ, nicht absolut: Im Repo liegt die Datei eine Ebene tief, und die
+  // Clips sollen von hier kommen — sonst zeigt eine lokale Vorschau den Stand
+  // der Live-Site und ohne Netz gar nichts.
+  var BASIS = '../';
+
+  /* ---- Theme ---- */
+  var schalter = document.getElementById('themenschalter');
+  function themaLesen(){ try { return localStorage.getItem('lp-algebraische-terme-thema'); } catch(e){ return null; } }
+  var gespeichert = themaLesen();
+  if (gespeichert === 'dark' || gespeichert === 'light') document.documentElement.setAttribute('data-theme', gespeichert);
+  schalter.addEventListener('click', function(){
+    var jetzt = document.documentElement.getAttribute('data-theme');
+    if (!jetzt) jetzt = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var neu = jetzt === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', neu);
+    try { localStorage.setItem('lp-algebraische-terme-thema', neu); } catch(e){}
+  });
+
+  /* ---- Clip-Buehne (nach clipBuehne/clipZu von mathe.begreifbar.ch) ---- */
+
+  /* Clip-Buehne kommt aus ../mathlib.js — clipBuehne(quelle, titel).
+     Vorher stand hier eine Kopie; Scrollsperre und Fokusrueckgabe
+     sind dabei nach mathlib.js gewandert und gelten jetzt ueberall. */
+
+  document.querySelectorAll('.clipkarte').forEach(function(karte){
+    var knopf = karte.querySelector('.clip-start');
+    knopf.addEventListener('click', function(){
+      if (document.querySelector('.clip-buehne')) return;
+      clipBuehne(BASIS + karte.dataset.clip, karte.dataset.titel || 'Clip');
+    });
+  });
+
+  /* ---- Lösungen: alle auf/zu ---- */
+  document.querySelectorAll('.alle-loesungen').forEach(function(knopf){
+    knopf.addEventListener('click', function(){
+      var test = knopf.closest('.test') || knopf.closest('.gesamt');
+      var alle = test.querySelectorAll('details.loes');
+      var oeffnen = Array.prototype.some.call(alle, function(d){ return !d.open; });
+      alle.forEach(function(d){ d.open = oeffnen; });
+      knopf.textContent = oeffnen ? 'Lösungen zuklappen' : 'alle Lösungen';
+    });
+  });
+
+  /* ---- Fortschritt ---- */
+  var tests = Array.prototype.slice.call(document.querySelectorAll('.test'));
+  var fuellung = document.getElementById('balken-fuellung');
+  var text = document.getElementById('fortschritt-text');
+  function standLesen(){
+    try { return JSON.parse(localStorage.getItem('lp-algebraische-terme-stand') || '{}'); } catch(e){ return {}; }
+  }
+  function standSchreiben(s){ try { localStorage.setItem('lp-algebraische-terme-stand', JSON.stringify(s)); } catch(e){} }
+  function zeichnen(){
+    var fertig = tests.filter(function(t){ return t.querySelector('.erledigt').checked; }).length;
+    fuellung.style.width = (fertig / tests.length * 100) + '%';
+    text.textContent = fertig + ' von ' + tests.length + ' Aufgabenblöcken bearbeitet';
+  }
+  var stand = standLesen();
+  tests.forEach(function(t){
+    var box = t.querySelector('.erledigt');
+    if (stand[t.dataset.test]) box.checked = true;
+    box.addEventListener('change', function(){
+      var s = standLesen();
+      s[t.dataset.test] = box.checked;
+      standSchreiben(s);
+      zeichnen();
+    });
+  });
+  zeichnen();
+  document.getElementById('fortschritt-reset').addEventListener('click', function(){
+    tests.forEach(function(t){ t.querySelector('.erledigt').checked = false; });
+    standSchreiben({});
+    zeichnen();
+  });
+
+  /* ---- aktives Kapitel in der Schiene ---- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.schiene a'));
+  var ziele = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if ('IntersectionObserver' in window && ziele.length){
+    var beobachter = new IntersectionObserver(function(eintraege){
+      eintraege.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('aktiv', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    ziele.forEach(function(z){ beobachter.observe(z); });
+  }
+})();
+</script>
+<script>
+/* Leitprogramm Algebraische Terme — Term-Umformer mit Wertprobe (Kapitel 1–5), Flächenmodell (Kapitel 2) mit
+   Aufgabenleiste, Übungen mit Rückmeldung. Grundgerüst (Aufgabenleiste, Umformer, Übungen) wie im Leitprogramm
+   Lineare Gleichungen (scripts/lp/lineare-gleichungen/seite.js); neu ist der Termkern: Eingaben wie
+   «3x^2 - 2x + 1», «2x(x + 3)(x - 3)» werden gelesen, exakt als Quotient zweier Polynome verglichen und in ihrer
+   Form geprüft (ausmultipliziert, vollständig faktorisiert, gekürzt) — Idee wie im Termtrainer
+   (werkzeuge/termtrainer.html), hier eigenständig und knapp.
+   Notation wie auf der Themenseite 1.3: Definitionsmenge D = ℝ \ {…} mit Strichpunkt, Dezimalpunkt.
+   Eine Farbe, eine Bedeutung (wie in den Clips): blau = der Term (im Flächenmodell: a) · orange = die Regel, der
+   Schritt (im Flächenmodell: b) · grün = Ergebnis (im Flächenmodell: die gemischten Rechtecke 2ab) · rot = Fehler. */
+(function(){
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  function z(n){ var r = Math.round(n * 1000) / 1000; if (Object.is(r, -0)) r = 0; return (r < 0 ? '−' : '') + String(Math.abs(r)); }
+  function el(eltern, name, attr, text){
+    var e = document.createElementNS(NS, name);
+    for (var k in attr) e.setAttribute(k, attr[k]);
+    if (text != null) e.textContent = text;
+    eltern.appendChild(e); return e;
+  }
+  function setzen(e){ if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([e]).catch(function(){}); }
+  function gl(a, b){ return Math.abs(a - b) < 1e-9; }
+  function ggT(a, b){ a = Math.abs(a); b = Math.abs(b); while (b){ var t = a % b; a = b; b = t; } return a; }
+
+  /* ---------- Zahlen und Mengen lesen (für die Definitionsmenge) ---------- */
+  function zahl(s){
+    s = String(s).trim().replace(/\u2212/g, '-').replace(/\s+/g, '').replace(/^\+/, '');
+    if (!s) return { wert: NaN, leer: true };
+    var m = s.match(/^(-?\d+)\/(-?\d+)$/);
+    if (m) return { wert: parseInt(m[1], 10) / parseInt(m[2], 10) };
+    return { wert: /^-?(\d+(\.\d+)?|\.\d+)$/.test(s) ? parseFloat(s) : NaN };
+  }
+  function menge(s){
+    var t = String(s).trim().replace(/\u2212/g, '-');
+    if (!t) return { leer: true };
+    t = t.replace(/^\{/, '').replace(/\}$/, '').trim();
+    if (!t || /^(leer|keine)$/i.test(t)) return { werte: [] };
+    if (/^[a-z]\w*\s*=/i.test(t)) return { kaputt: true };
+    t = t.replace(/-\s+(?=[\d.])/g, '-');
+    var teile = t.split(/;|,\s+|\||\s+/), w = [];
+    for (var i = 0; i < teile.length; i++){
+      if (!teile[i].trim()) continue;
+      var r = zahl(teile[i]); if (isNaN(r.wert)) return { kaputt: true };
+      if (!w.some(function(v){ return gl(v, r.wert); })) w.push(r.wert);
+    }
+    return { werte: w };
+  }
+  function mengeGleich(e, soll){
+    if (e.werte.length !== soll.length) return false;
+    return soll.every(function(v){ return e.werte.some(function(w){ return gl(v, w); }); });
+  }
+  function tz(n){ return n < 0 ? '-' + Math.abs(n) : String(n); }
+  function dTex(liste){ return 'D = \\mathbb{R} \\setminus \\{' + liste.slice().sort(function(a, b){ return a - b; }).map(tz).join(';\\ ') + '\\}'; }
+  function dText(liste){ return liste.slice().sort(function(a, b){ return a - b; }).join('; '); }
+
+  /* ---------- Termkern ----------
+     Polynome als Objekt Monom → ganzzahliger Koeffizient («a2,x1» für a²x, «» für die Zahl). Ein Term hat den
+     Wert { z, n }: Zählerpolynom durch Nennerpolynom. Zwei Terme sind gleichwertig, wenn z₁·n₂ = z₂·n₁. */
+  function pAdd(a, b, s){
+    var r = {}, k; s = s || 1;
+    for (k in a) r[k] = a[k];
+    for (k in b){ r[k] = (r[k] || 0) + s * b[k]; if (r[k] === 0) delete r[k]; }
+    return r;
+  }
+  function kMul(k1, k2){
+    var m = {};
+    (k1 ? k1.split(',') : []).concat(k2 ? k2.split(',') : []).forEach(function(t){ m[t[0]] = (m[t[0]] || 0) + (+t.slice(1)); });
+    return Object.keys(m).sort().map(function(v){ return v + m[v]; }).join(',');
+  }
+  function pMul(a, b){
+    var r = {};
+    for (var i in a) for (var j in b){ var k = kMul(i, j); r[k] = (r[k] || 0) + a[i] * b[j]; if (r[k] === 0) delete r[k]; }
+    return r;
+  }
+  function pNull(a){ return Object.keys(a).length === 0; }
+  function pGleich(a, b){ return pNull(pAdd(a, b, -1)); }
+  function pKonst(a){ for (var k in a) if (k) return false; return true; }
+  function pInhalt(a){ var g = 0; for (var k in a) g = ggT(g, a[k]); return g; }
+  var EINS = { '': 1 };
+  function wert(k){
+    var a, b, i, r;
+    switch (k.t){
+      case 'num': return { z: k.v ? { '': k.v } : {}, n: EINS };
+      case 'var': r = {}; r[k.n + '1'] = 1; return { z: r, n: EINS };
+      case 'par': return wert(k.a);
+      case 'neg': a = wert(k.a); return { z: pAdd({}, a.z, -1), n: a.n };
+      case 'pow': a = wert(k.a); r = { z: EINS, n: EINS };
+        for (i = 0; i < k.n; i++) r = { z: pMul(r.z, a.z), n: pMul(r.n, a.n) };
+        return r;
+    }
+    a = wert(k.a); b = wert(k.b);
+    if (k.t === 'mul') return { z: pMul(a.z, b.z), n: pMul(a.n, b.n) };
+    if (k.t === 'div'){ if (pNull(b.z)) throw new Error('durch0'); return { z: pMul(a.z, b.n), n: pMul(a.n, b.z) }; }
+    return { z: pAdd(pMul(a.z, b.n), pMul(b.z, a.n), k.t === 'add' ? 1 : -1), n: pMul(a.n, b.n) };
+  }
+  function gleich(u, v){ return pGleich(pMul(u.z, v.n), pMul(v.z, u.n)); }
+  var UNLESBAR = 'Diese Eingabe kann ich nicht lesen. Schreib zum Beispiel <code>3x^2 - 2x + 1</code> oder <code>2(x + 3)(x - 3)</code>.';
+  /* Termtext → { baum, w } oder { leer } oder { fehler }. Punktrechnung und Bruchstrich von links nach rechts;
+     «2x/(x^2 - 4)» ist darum (2x)/(x² − 4). «:» ist die Division als Rechenzeichen (bleibt im Formelsatz ein Doppelpunkt). */
+  function lies(s){
+    var t = String(s).replace(/[\u2212\u2013]/g, '-').replace(/[·×⋅]/g, '*').replace(/²/g, '^2').replace(/³/g, '^3')
+      .replace(/\[/g, '(').replace(/\]/g, ')').replace(/\s+/g, '').toLowerCase();
+    if (!t) return { leer: true };
+    if (/[.,]/.test(t)) return { fehler: 'Schreib Brüche mit Schrägstrich, zum Beispiel <code>1/2</code>, nicht als Dezimalzahl.' };
+    var i = 0;
+    function halt(m){ throw new Error(m); }
+    function expr(){
+      var a;
+      if (t[i] === '-'){ i++; a = { t: 'neg', a: term() }; } else { if (t[i] === '+') i++; a = term(); }
+      while (t[i] === '+' || t[i] === '-'){ var o = t[i++]; a = { t: o === '+' ? 'add' : 'sub', a: a, b: term() }; }
+      return a;
+    }
+    function term(){
+      var a = faktor();
+      for (;;){
+        var c = t[i];
+        if (c === '*'){ i++; a = { t: 'mul', a: a, b: faktor() }; }
+        else if (c === '/' || c === ':'){ i++; a = { t: 'div', a: a, b: faktor(), kol: c === ':' }; }
+        else if (c !== undefined && /[a-z0-9(]/.test(c)) a = { t: 'mul', a: a, b: faktor(), imp: true };
+        else return a;
+      }
+    }
+    function faktor(){
+      var b = basis();
+      if (t[i] === '^'){ i++; var m = /^\d+/.exec(t.slice(i)); if (!m || +m[0] > 6) halt('hoch'); i += m[0].length; b = { t: 'pow', a: b, n: +m[0] }; }
+      return b;
+    }
+    function basis(){
+      var c = t[i];
+      if (c === '('){ i++; var a = expr(); if (t[i] !== ')') halt('klammer'); i++; return { t: 'par', a: a }; }
+      var m = /^\d+/.exec(t.slice(i));
+      if (m){ i += m[0].length; return { t: 'num', v: +m[0] }; }
+      if (c !== undefined && /[a-z]/.test(c)){ i++; return { t: 'var', n: c }; }
+      halt('zeichen');
+    }
+    try { var b = expr(); if (i < t.length) halt('rest'); return { baum: b, w: wert(b) }; }
+    catch (e){ return { fehler: e.message === 'durch0' ? 'Durch null kann man nicht teilen.' : UNLESBAR }; }
+  }
+  /* Termtext → LaTeX, so wie er dasteht (nichts wird vereinfacht). */
+  function istBruch(k){ return k.t === 'div' && !k.kol; }
+  function bruchig(k){ return istBruch(k) || (k.t === 'par' && istBruch(k.a)); }
+  function ohnePar(k){ return k.t === 'par' ? k.a : k; }
+  function texB(k){
+    switch (k.t){
+      case 'num': return String(k.v);
+      case 'var': return k.n;
+      case 'par': return istBruch(k.a) ? texB(k.a) : '(' + texB(k.a) + ')';
+      case 'neg': return '-' + texB(k.a);
+      case 'pow': return (bruchig(k.a) ? '\\left(' + texB(ohnePar(k.a)) + '\\right)' : texB(k.a)) + '^{' + k.n + '}';
+      case 'add': return texB(k.a) + ' + ' + texB(k.b);
+      case 'sub': return texB(k.a) + ' - ' + texB(k.b);
+      case 'div':
+        if (k.kol) return texB(k.a) + ' : ' + texB(k.b);
+        return '\\dfrac{' + texB(ohnePar(k.a)) + '}{' + texB(ohnePar(k.b)) + '}';
+    }
+    var l = texB(k.a), r = texB(k.b);
+    var punkt = !k.imp || (/\d$/.test(l) && /^\d/.test(r)) || bruchig(k.a) || bruchig(k.b) || (k.a.t === 'mul' && bruchig(k.a.b));
+    return l + (punkt ? ' \\cdot ' : '') + r;
+  }
+  function tx(s){ var L = lies(s); if (!L.baum) throw new Error('Term unlesbar: ' + s); return texB(L.baum); }
+  function mx(s){ return '\\(' + tx(s) + '\\)'; }
+  /* Formprüfung am Baum */
+  function summanden(k, aus){
+    if (k.t === 'add' || k.t === 'sub'){ summanden(k.a, aus); summanden(k.b, aus); }
+    else if (k.t === 'neg') summanden(k.a, aus);
+    else aus.push(k);
+    return aus;
+  }
+  function hatKlammerSumme(k){
+    if (k.t === 'par' && (k.a.t === 'add' || k.a.t === 'sub')) return true;
+    return !!((k.a && hatKlammerSumme(k.a)) || (k.b && hatKlammerSumme(k.b)));
+  }
+  /* Ein Summand ist ausgerechnet, wenn er höchstens eine Zahl und jede Variable höchstens einmal enthält (als x oder
+     x^n). Erlaubt ist ein gekürzter Zahlbruch als Koeffizient («x/2», «3x/4»). Nicht erlaubt: «2·4», «3x·3x»,
+     «(3x)^2», «5^2», «22x/2» — das ist noch auszurechnen. */
+  function monomFertig(k){
+    var zahlen = [], nenner = [], vars = {}, ok = true;
+    (function geh(q, unten){
+      if (q.t === 'mul'){ geh(q.a, unten); geh(q.b, unten); }
+      else if (q.t === 'par' || q.t === 'neg') geh(q.a, unten);
+      else if (q.t === 'num') (unten ? nenner : zahlen).push(q.v);
+      else if (q.t === 'var' || (q.t === 'pow' && q.a.t === 'var')){
+        var v = q.t === 'var' ? q.n : q.a.n;
+        if (unten || vars[v]) ok = false;
+        vars[v] = 1;
+      }
+      else if (q.t === 'div' && !unten){ geh(q.a, false); geh(q.b, true); }
+      else ok = false;
+    })(k, false);
+    if (!ok || zahlen.length > 1 || nenner.length > 1) return false;
+    if (nenner.length && (nenner[0] < 2 || ggT(zahlen.length ? zahlen[0] : 1, nenner[0]) !== 1)) return false;
+    return true;
+  }
+  function summenformK(k){
+    while (k.t === 'par') k = k.a;                       // eine Klammer um den ganzen Term stört nicht
+    if (hatKlammerSumme(k)) return 'Gleichwertig, aber es stehen noch Klammern da. Löse sie auf.';
+    var gl_ = summanden(k, []), w = wert(k);
+    if (!gl_.every(monomFertig)) return 'Gleichwertig, aber noch nicht ausgerechnet: Rechne die Produkte und Potenzen aus.';
+    if (gl_.length > (Object.keys(w.z).length || 1)) return 'Gleichwertig, aber noch nicht zusammengefasst: Es stehen noch gleichartige Glieder da.';
+    return null;
+  }
+  function summenform(L){ return summenformK(L.baum); }
+  /* Zähler oder Nenner eines Ergebnisbruchs: eine zusammengefasste Summe oder ein Produkt aus solchen Summen. */
+  function teilFertig(k){
+    while (k.t === 'par') k = k.a;
+    if (k.t === 'add' || k.t === 'sub') return summenformK(k) === null;
+    return faktoren(k, []).every(function(q){ return summenformK(q) === null; });
+  }
+  function faktoren(k, aus){
+    if (k.t === 'mul'){ faktoren(k.a, aus); faktoren(k.b, aus); }
+    else if (k.t === 'par') faktoren(k.a, aus);
+    else if (k.t === 'pow'){ for (var i = 0; i < k.n; i++) faktoren(k.a, aus); }
+    else if (k.t === 'neg'){ aus.push({ t: 'num', v: -1 }); faktoren(k.a, aus); }
+    else aus.push(k);
+    return aus;
+  }
+  function nichtKonst(L){ return faktoren(L.baum, []).filter(function(q){ return !pKonst(wert(q).z); }).length; }
+  function produktform(L, S){
+    var f = faktoren(L.baum, []), soll = nichtKonst(S), anz = 0, zahlDrin = false;
+    f.forEach(function(q){ var w = wert(q); if (!pKonst(w.z)){ anz++; if (Object.keys(w.z).length > 1 && pInhalt(w.z) > 1) zahlDrin = true; } });
+    if (f.length === 1 && faktoren(S.baum, []).length > 1) return 'Gleichwertig, aber das ist noch eine Summe. Gesucht ist ein Produkt.';
+    if (f.some(function(q){ return !pGleich(wert(q).n, EINS); })) return 'Gleichwertig, aber in einer Klammer steht ein Bruch. Klammere so aus, dass in der Klammer nur ganze Zahlen stehen.';
+    if (anz < soll) return 'Gleichwertig, aber noch nicht vollständig zerlegt: Ein Faktor lässt sich weiter zerlegen.';
+    if (zahlDrin) return 'Gleichwertig, aber in einer Klammer steckt noch ein gemeinsamer Zahlfaktor. Klammere ihn aus.';
+    return null;
+  }
+  /* Zahlenwert eines Terms für die Wertprobe: exakter Bruch [p, q] oder null (nicht definiert). */
+  function rat(p, q){ if (q < 0){ p = -p; q = -q; } var g = ggT(p, q) || 1; return [p / g, q / g]; }
+  function num(k, env){
+    var a, b;
+    switch (k.t){
+      case 'num': return [k.v, 1];
+      case 'var': return [env[k.n], 1];
+      case 'par': return num(k.a, env);
+      case 'neg': a = num(k.a, env); return a && [-a[0], a[1]];
+      case 'pow': a = num(k.a, env); return a && rat(Math.pow(a[0], k.n), Math.pow(a[1], k.n));
+    }
+    a = num(k.a, env); b = num(k.b, env);
+    if (!a || !b) return null;
+    if (k.t === 'mul') return rat(a[0] * b[0], a[1] * b[1]);
+    if (k.t === 'div') return b[0] === 0 ? null : rat(a[0] * b[1], a[1] * b[0]);
+    return rat(a[0] * b[1] + (k.t === 'add' ? 1 : -1) * b[0] * a[1], a[1] * b[1]);
+  }
+  function ratText(r){ return r === null ? 'nicht definiert' : r[1] === 1 ? z(r[0]) : (r[0] < 0 ? '−' : '') + Math.abs(r[0]) + '/' + r[1]; }
+  function variablen(k, aus){ if (k.t === 'var'){ if (aus.indexOf(k.n) < 0) aus.push(k.n); } if (k.a) variablen(k.a, aus); if (k.b) variablen(k.b, aus); return aus.sort(); }
+
+  /* ---------- Aufgabenleiste (wie in den anderen Leitprogrammen) ----------
+     Eine Aufgabe nach der anderen; ✓ sobald der Zustand stimmt. «überspringen» geht immer. */
+  function Leiste(fig, aufgaben, sim){
+    var box = fig.querySelector('.leiste'); if (!box) return function(){};
+    var n = aufgaben.length, i = 0, erledigt = {};
+    box.innerHTML = '<span class="ls-nr"></span><span class="ls-text"></span><span class="ls-ok" aria-live="polite"></span><button type="button" class="ls-weiter"></button><button type="button" class="ls-neu" hidden>von vorn</button>';
+    var nr = box.querySelector('.ls-nr'), tx_ = box.querySelector('.ls-text'), ok = box.querySelector('.ls-ok'),
+        bt = box.querySelector('.ls-weiter'), bv = box.querySelector('.ls-neu');
+    function anzahl(){ var k = 0; for (var j = 0; j < n; j++) if (erledigt[j]) k++; return k; }
+    function offen(ab){ for (var j = ab; j < n; j++) if (!erledigt[j]) return j; return n; }
+    function zeigen(){
+      if (i >= n){
+        var k = anzahl();
+        ok.textContent = ''; box.classList.remove('geloest');
+        if (k === n){ nr.textContent = '✓'; tx_.innerHTML = 'Alle ' + n + ' Aufgaben gelöst — weiter mit ' + (sim.danach || 'dem Kontrollclip') + '.'; bt.textContent = 'nochmals'; bv.hidden = true; box.classList.add('fertig'); }
+        else { nr.textContent = k + '/' + n; tx_.innerHTML = k + ' von ' + n + ' gelöst, ' + (n - k) + ' übersprungen.'; bt.textContent = 'zu den offenen ▶'; bv.hidden = false; box.classList.remove('fertig'); }
+        if (sim.ende) sim.ende();
+        return;
+      }
+      box.classList.remove('fertig'); bv.hidden = true;
+      nr.textContent = (i + 1) + '/' + n; tx_.innerHTML = aufgaben[i].text; setzen(tx_);
+      if (aufgaben[i].setup) aufgaben[i].setup(sim);
+      pruefen();
+    }
+    function pruefen(){
+      if (i >= n) return;
+      var gut = !!aufgaben[i].ok(sim.zustand());
+      if (gut) erledigt[i] = true;
+      ok.textContent = erledigt[i] ? '✓' : '';
+      bt.textContent = erledigt[i] ? 'Nächste ▶' : 'überspringen';
+      box.classList.toggle('geloest', !!erledigt[i]);
+    }
+    // Beim Wechsel alles auf den Startwert, sonst erfüllt der Endzustand der vorigen Aufgabe die
+    // nächste schon (HOWTO §15).
+    function gehe(j){
+      i = j;
+      fig.querySelectorAll('input[type=range]').forEach(function(inp){ inp.value = inp.defaultValue; });
+      if (sim.aufraeumen) sim.aufraeumen(); zeigen(); if (sim.zeichnen) sim.zeichnen();
+    }
+    bt.addEventListener('click', function(){
+      if (i >= n){ if (anzahl() === n){ erledigt = {}; gehe(0); } else gehe(offen(0)); }
+      else gehe(offen(i + 1));
+    });
+    bv.addEventListener('click', function(){ erledigt = {}; gehe(0); });
+    setTimeout(zeigen, 0);
+    return pruefen;
+  }
+
+  /* ---------- Term-Umformer: jeden Schritt selbst wählen ----------
+     Wie der Umformer der Gleichungs-Leitprogramme (HOWTO-leitprogramme §8d), aber für Terme: Eine Aufgabe ist ein
+     kleiner Graph von Knoten
+       { t: 'Termtext der Zeile' (fehlt bei reinen Eingabeknoten), frage: 'Text über den Knöpfen',
+         w: [[Knopftext, Ziel | '!Fehler' | '?Umweg', Regel (steht orange neben der Zeile), Hinweis], …]
+         feld: { muster, pruef(e) → null | Meldung ('~…' = grauer Hinweis), beispiel: { Feld: richtige Eingabe }, nach, op }
+         L: 'T' — Endknoten: Der Term ist fertig umgeformt. }
+     Wer an einem Endknoten ankommt, ist fertig (die Leiste zeigt ✓). Das Feld L hält die Schnittstelle des
+     Prüfwerkzeugs .claude/tools/pruef-umformer.mjs ein (Endknoten = Knoten mit L).
+     Wertprobe: Der Regler setzt eine Zahl ein. Ausgangsterm und letzte Zeile müssen denselben Wert haben —
+     ausser dort, wo der Ausgangsterm nicht definiert ist (Bruchterme). */
+  function Umformer(fig){
+    var verl = fig.querySelector('.uf-verlauf'), frage = fig.querySelector('.uf-frage'), wahl = fig.querySelector('.uf-wahl'),
+        rueck = fig.querySelector('.uf-rueck'), zur = fig.querySelector('.uf-zurueck'), regler = fig.querySelector('input[type=range]'),
+        rName = fig.querySelector('.sl-grp .var'), rWert = fig.querySelector('.sl-val'), probe = fig.querySelector('.uf-wert');
+    var A = null, pfad = [], ops = [], fertig = false, pruefen = function(){};
+    function knoten(id){ return A.k[id]; }
+    function meldung(cls, html){ rueck.className = 'uf-rueck ' + cls; rueck.innerHTML = html; setzen(rueck); }
+    function letzterTerm(){ for (var j = pfad.length - 1; j >= 0; j--) if (knoten(pfad[j]).t) return knoten(pfad[j]).t; return null; }
+    function wertprobe(){
+      if (!A){ probe.textContent = ''; return; }
+      // Bruchterme: Solange die Definitionsmenge gefragt und noch nicht bestimmt ist, bleibt die Wertprobe zu —
+      // sonst liest man D am Regler ab, statt den Nenner zu faktorisieren (HOWTO §15: Die Live-Zeile verrät keine Antwort).
+      var dFrage = false, dFertig = false, id_;
+      for (id_ in A.k) if (A.k[id_].feld && A.k[id_].feld.istD) dFrage = true;
+      for (var q_ = 0; q_ < pfad.length - 1; q_++) if (knoten(pfad[q_]).feld && knoten(pfad[q_]).feld.istD) dFertig = true;
+      regler.disabled = dFrage && !dFertig;
+      if (regler.disabled){
+        probe.innerHTML = 'Wertprobe: Bestimme zuerst die Definitionsmenge. Danach prüfst du sie hier mit dem Regler.';
+        rWert.textContent = '–'; return;
+      }
+      var start = lies(knoten(pfad[0]).t).baum, vars = variablen(start, []), env = {}, fest = [];
+      vars.forEach(function(v, j){ env[v] = j === 0 ? +regler.value : j + 2; if (j) fest.push(v + ' = ' + (j + 2)); });
+      rName.textContent = vars[0]; rWert.textContent = z(+regler.value);
+      var w0 = num(start, env), w1 = num(lies(letzterTerm()).baum, env);
+      var gleichW = w0 !== null && w1 !== null && w0[0] === w1[0] && w0[1] === w1[1];
+      probe.innerHTML = 'Wertprobe mit <span class="tx-blau">' + vars[0] + ' = ' + z(+regler.value) + '</span>' + (fest.length ? ' (' + fest.join(', ') + ')' : '') +
+        ': Ausgangsterm <b>' + ratText(w0) + '</b>; letzte Zeile <b>' + ratText(w1) + '</b>' +
+        (w0 === null ? ' — hier ist der Ausgangsterm nicht definiert: Diese Zahl gehört nicht zu \\(D\\).' : gleichW ? ' — gleicher Wert ✓' : '');
+      setzen(probe);
+    }
+    function zeichnen(){
+      if (!A){ verl.innerHTML = ''; frage.innerHTML = ''; wahl.innerHTML = ''; probe.textContent = ''; return; }
+      var html = '', erste = true;
+      pfad.forEach(function(id, j){
+        var K = knoten(id); if (!K.t) return;
+        html += '<div class="uf-zeile"><span class="uf-gl">\\(' + (erste ? '' : '= ') + tx(K.t) + '\\)</span><span class="uf-op">' + (ops[j] ? ops[j] : '') + '</span></div>';
+        erste = false;
+      });
+      verl.innerHTML = html;
+      var K = knoten(pfad[pfad.length - 1]);
+      zur.disabled = pfad.length < 2 || fertig;
+      if (fertig){
+        frage.innerHTML = '';
+        wahl.innerHTML = '<div class="uf-loesung">\\(' + tx(knoten(pfad[0]).t) + ' = ' + tx(K.t) + '\\)' + (A.D ? ' &nbsp; mit \\(' + dTex(A.D) + '\\)' : '') + '</div>';
+      } else if (K.w){
+        frage.innerHTML = K.frage || 'Wähle den nächsten Schritt:';
+        wahl.innerHTML = K.w.map(function(o, j){ return '<button type="button" class="uf-knopf" data-j="' + j + '">' + o[0] + '</button>'; }).join('');
+        wahl.querySelectorAll('.uf-knopf').forEach(function(b){ b.addEventListener('click', function(){ waehle(+b.dataset.j); }); });
+      } else if (K.feld){
+        frage.innerHTML = K.frage || 'Schreib die nächste Zeile:';
+        wahl.innerHTML = '<span class="uf-feld">' + K.feld.muster.replace(/«(\w+)»/g, function(m, f){
+          return '<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' + (K.feld.namen && K.feld.namen[f] || 'Eingabe') + '" data-f="' + f + '"' + (K.feld.schmal ? ' class="uf-schmal"' : '') + '>'; })
+          + '</span><button type="button" class="uf-pruefen">Prüfen</button>';
+        wahl.querySelector('.uf-pruefen').addEventListener('click', feldPruefen);
+        wahl.querySelectorAll('input').forEach(function(i){ i.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') feldPruefen(); }); });
+      }
+      setzen(verl); setzen(frage); setzen(wahl);
+      wertprobe();
+    }
+    function weiter(ziel, op, hinweis){
+      ops[pfad.length - 1] = op || '';
+      pfad.push(ziel); ops.push('');
+      if (knoten(ziel).L != null) fertig = true;
+      if (fertig) meldung('richtig', '✓ Fertig' + (hinweis ? ' — ' + hinweis : '.'));
+      else if (hinweis) meldung('hinweis', hinweis); else { rueck.className = 'uf-rueck'; rueck.innerHTML = ''; }
+      zeichnen();
+      if (fertig) pruefen();
+    }
+    function waehle(j){
+      var o = knoten(pfad[pfad.length - 1]).w[j];
+      if (typeof o[1] === 'string' && o[1].charAt(0) === '!') return meldung('falsch', o[1].slice(1));
+      if (typeof o[1] === 'string' && o[1].charAt(0) === '?') return meldung('hinweis', o[1].slice(1));
+      weiter(o[1], o[2], o[3]);
+    }
+    function feldPruefen(){
+      var F = knoten(pfad[pfad.length - 1]).feld, e = {}, leer = false;
+      wahl.querySelectorAll('input').forEach(function(i){ e[i.dataset.f] = i.value; if (!i.value.trim()) leer = true; });
+      if (leer) return meldung('hinweis', 'Fülle alle Felder aus.');
+      var f = F.pruef(e);
+      if (f === null) return weiter(F.nach, F.op, F.richtig);
+      if (f.charAt(0) === '~') return meldung('hinweis', f.slice(1));
+      meldung('falsch', f);
+    }
+    zur.addEventListener('click', function(){ if (pfad.length > 1 && !fertig){ pfad.pop(); ops.pop(); ops[pfad.length - 1] = ''; rueck.className = 'uf-rueck'; rueck.innerHTML = ''; zeichnen(); } });
+    regler.addEventListener('input', wertprobe);
+    return {
+      laden: function(a){ A = a; pfad = [a.start || 'a']; ops = ['']; fertig = false; rueck.className = 'uf-rueck'; rueck.innerHTML = ''; zeichnen(); },
+      leeren: function(){ A = null; pfad = []; ops = []; fertig = false; rueck.className = 'uf-rueck'; rueck.innerHTML = ''; zeichnen(); },
+      zustand: function(){ return { fertig: fertig, aufgabe: A }; },
+      knoten: function(){ return pfad[pfad.length - 1]; },
+      setPruefen: function(f){ pruefen = f; }
+    };
+  }
+  function umformerSim(id, aufgaben){
+    var fig = document.getElementById(id); if (!fig) return;
+    var U = Umformer(fig);
+    fig.__aufgaben = aufgaben; fig.__U = U;      // Testhaken (.claude/tools/pruef-umformer.mjs)
+    var sim = { zustand: U.zustand, aufraeumen: function(){}, ende: U.leeren };
+    var pr = Leiste(fig, aufgaben.map(function(a){
+      return { text: a.text, setup: function(){ U.laden(a); }, ok: function(s){ return s.fertig && s.aufgabe === a; } }; }), sim);
+    U.setPruefen(pr);
+  }
+  /* Felder des Umformers.
+     TF: ein Term, exakt verglichen; form 'summe' (ausmultipliziert und zusammengefasst), 'produkt' (vollständig
+     faktorisiert) oder 'frei'. o.fehler = [[Termtext, Meldung], …] für typische falsche Ergebnisse. */
+  function TF(soll, form, nach, o){
+    o = o || {};
+    var S = lies(soll);
+    return { muster: o.muster || '\\(=\\) «t»', beispiel: { t: soll }, nach: nach, op: o.op, richtig: o.richtig, namen: { t: 'Term' },
+      pruef: function(e){
+        var E = lies(e.t);
+        if (E.leer) return '~Gib einen Term ein.';
+        if (E.fehler) return '~' + E.fehler;
+        if (!gleich(E.w, S.w)){
+          for (var q = 0; o.fehler && q < o.fehler.length; q++) if (gleich(E.w, lies(o.fehler[q][0]).w)) return o.fehler[q][1];
+          return o.tipp || 'Noch nicht gleichwertig: Die Wertprobe ergäbe verschiedene Werte. Rechne Glied für Glied nach.';
+        }
+        return form === 'summe' ? summenform(E) : form === 'produkt' ? produktform(E, S) : null;
+      } };
+  }
+  /* BF: ein Bruch in zwei Feldern (Zähler, Nenner), gleichwertig und vollständig gekürzt. */
+  function bruchPruefen(ez, en, Z, N, fehler, tipp){
+    var z_ = lies(ez), n_ = lies(en);
+    if (z_.leer || n_.leer) return '~Fülle Zähler und Nenner aus.';
+    if (z_.fehler || n_.fehler) return '~' + (z_.fehler || n_.fehler);
+    if (pNull(n_.w.z)) return '~Der Nenner darf nicht null sein.';
+    var E = lies('(' + ez + ')/(' + en + ')'), S = lies('(' + Z + ')/(' + N + ')'), zs = lies(Z).w.z;
+    if (!gleich(E.w, S.w)){
+      for (var q = 0; fehler && q < fehler.length; q++) if (gleich(E.w, lies('(' + fehler[q][0] + ')/(' + fehler[q][1] + ')').w)) return fehler[q][2];
+      return tipp || 'Noch nicht gleichwertig. Rechne Zähler und Nenner einzeln nach.';
+    }
+    if (!pKonst(z_.w.n) || !pKonst(n_.w.n)) return 'Schreib Zähler und Nenner ohne weitere Bruchstriche.';
+    if (!teilFertig(z_.baum)) return 'Gleichwertig, aber der Zähler ist noch nicht ausmultipliziert und zusammengefasst.';
+    if (!teilFertig(n_.baum)) return 'Gleichwertig, aber der Nenner ist noch nicht ausgerechnet: Schreib ihn als Produkt oder ausmultipliziert, ohne offene Rechnungen.';
+    if (!(pGleich(z_.w.z, zs) || pGleich(z_.w.z, pAdd({}, zs, -1)))) return 'Gleichwertig, aber noch nicht vollständig gekürzt: Zähler und Nenner haben noch einen gemeinsamen Faktor.';
+    return null;
+  }
+  function BF(Z, N, nach, o){
+    o = o || {};
+    return { muster: '\\(=\\) Zähler «z» &nbsp;durch Nenner «n»', beispiel: { z: Z, n: N }, nach: nach, op: o.op, richtig: o.richtig, namen: { z: 'Zähler', n: 'Nenner' },
+      pruef: function(e){ return bruchPruefen(e.z, e.n, Z, N, o.fehler, o.tipp); } };
+  }
+  /* DF: die ausgeschlossenen Stellen der Definitionsmenge. */
+  function DF(soll, nach, o){
+    o = o || {};
+    return { istD: true, muster: '\\(D = \\mathbb{R} \\setminus\\) { «d» }', beispiel: { d: dText(soll) }, nach: nach, op: o.op, richtig: o.richtig, namen: { d: 'ausgeschlossene Zahlen' },
+      pruef: function(e){
+        var m = menge(e.d);
+        if (m.leer || m.kaputt) return '~Gib die ausgeschlossenen Zahlen mit Strichpunkt getrennt ein, zum Beispiel <code>-3; 0</code>.';
+        if (mengeGleich(m, soll)) return null;
+        if (mengeGleich(m, soll.map(function(v){ return -v; }))) return 'Vorzeichen: Ein Faktor \\(x + a\\) wird null bei \\(x = -a\\), nicht bei \\(a\\). Setz jeden Faktor gleich null und löse nach \\(x\\) auf.';
+        if (m.werte.length < soll.length && m.werte.every(function(w){ return soll.some(function(v){ return gl(v, w); }); })) return 'Es fehlt eine Zahl: Jeder Faktor, durch den geteilt wird, kann null werden — auch einer, der sich später wegkürzt.';
+        return o.tipp || 'Setz jeden Faktor des Nenners gleich null. Diese Zahlen sind ausgeschlossen.';
+      } };
+  }
+  /* ZF: zwei Zahlen ohne Reihenfolge (Zweiklammersatz). */
+  function ZF(r, s, summe, produkt, nach){
+    return { muster: 'Die beiden Zahlen: «r» und «s»', beispiel: { r: r, s: s }, nach: nach, schmal: true, namen: { r: 'erste Zahl', s: 'zweite Zahl' },
+      pruef: function(e){
+        var a = zahl(e.r).wert, b = zahl(e.s).wert;
+        if (isNaN(a) || isNaN(b)) return '~Gib zwei ganze Zahlen ein, zum Beispiel <code>-4</code> und <code>3</code>.';
+        if ((a === r && b === s) || (a === s && b === r)) return null;
+        if (a * b === produkt && a + b === -summe) return 'Das Produkt stimmt, aber die Summe ist \\(' + tz(a + b) + '\\) statt \\(' + tz(summe) + '\\): Kehr beide Vorzeichen.';
+        if (a + b === summe) return 'Die Summe stimmt, aber das Produkt ist \\(' + tz(a * b) + '\\) statt \\(' + tz(produkt) + '\\).';
+        if (a * b === produkt) return 'Das Produkt stimmt, aber die Summe ist \\(' + tz(a + b) + '\\) statt \\(' + tz(summe) + '\\). Probier ein anderes Teilerpaar.';
+        return 'Gesucht: Summe \\(' + tz(summe) + '\\) und Produkt \\(' + tz(produkt) + '\\). Geh die Teilerpaare von \\(' + tz(produkt) + '\\) durch.';
+      } };
+  }
+  var R = { ord: 'ordnen', zus: 'zusammenfassen', plus: 'Plusklammer', minus: 'Minusklammer', dist: 'Faktor mal jedes Glied', jmj: 'jedes mit jedem',
+    b1: '1. binomische Formel', b2: '2. binomische Formel', b3: '3. binomische Formel', aus: 'ausklammern', zks: 'Zweiklammersatz',
+    fakt: 'faktorisieren', kuerz: 'kürzen', kehr: 'mal Kehrwert', erw: 'erweitern', ein: 'auf einen Bruchstrich' };
+  var NUR_GLEICHARTIG = '!Nur gleichartige Glieder lassen sich zusammenfassen: gleiche Variable, gleicher Exponent. ';
+
+  /* ---------- Kapitel 1: Zusammenfassen und Klammern auflösen ----------
+     Die Terme sind nicht die Beispiele aus den Clips (5x + 3 − 2x + 7, 9 − (4x − 6), 3(2x − 5)). */
+  umformerSim('sim1', [
+    { text: 'Vereinfache \\(7x + 4 - 3x + 9\\).', k: {
+      a: { t: '7x+4-3x+9', w: [['gleichartige Glieder nebeneinanderstellen', 'b', R.ord],
+        ['\\(7x + 4 = 11x\\) rechnen', NUR_GLEICHARTIG + '\\(7x\\) und \\(4\\) sind nicht gleichartig. Probe mit \\(x = 2\\): \\(7 \\cdot 2 + 4 = 18\\), aber \\(11 \\cdot 2 = 22\\).'],
+        ['alle Zahlen addieren: \\(7 + 4 - 3 + 9 = 17\\), also \\(17x\\)', NUR_GLEICHARTIG + 'Die Zahlen \\(4\\) und \\(9\\) haben kein \\(x\\).']] },
+      b: { t: '7x-3x+4+9', feld: TF('4x+13', 'summe', 'c', { op: R.zus, fehler: [['10x+13', 'Vorzeichen: Vor \\(3x\\) steht ein Minus, \\(7x - 3x = 4x\\).'], ['4x+5', 'Vorzeichen: \\(+4 + 9 = 13\\).']] }) },
+      c: { t: '4x+13', L: 'T' } } },
+    { text: 'Vereinfache \\(3a^2 + 5a - a^2 + 2a - 6\\).', k: {
+      a: { t: '3a^2+5a-a^2+2a-6', w: [['nach Potenzen ordnen: \\(a^2\\)-Glieder, \\(a\\)-Glieder, Zahl', 'b', R.ord],
+        ['\\(3a^2 + 5a = 8a^3\\) rechnen', NUR_GLEICHARTIG + '\\(a^2\\) und \\(a\\) sind verschiedene Glieder — wie Quadratmeter und Meter.'],
+        ['\\(5a + 2a = 7a^2\\) rechnen', '!Beim Addieren bleibt die Variable, wie sie ist: \\(5a + 2a = 7a\\). Exponenten ändern sich nur beim Multiplizieren.']] },
+      b: { t: '3a^2-a^2+5a+2a-6', feld: TF('2a^2+7a-6', 'summe', 'c', { op: R.zus, fehler: [['3a^2+7a-6', '\\(-a^2\\) heisst \\(-1 \\cdot a^2\\): \\(3a^2 - a^2 = 2a^2\\).'], ['4a^2+7a-6', 'Vorzeichen: Vor \\(a^2\\) steht ein Minus.']] }) },
+      c: { t: '2a^2+7a-6', L: 'T' } } },
+    { text: 'Löse die Klammer auf und vereinfache: \\(8 - (3x - 5)\\).', k: {
+      a: { t: '8-(3x-5)', w: [['Minusklammer: Klammer weg, jedes Vorzeichen darin kehren', 'b', R.minus],
+        ['Klammer weglassen: \\(8 - 3x - 5\\)', '!Das Minus gilt für die ganze Klammer, also auch für \\(-5\\): Aus \\(-5\\) wird \\(+5\\). Probe mit \\(x = 1\\): \\(8 - (3 - 5) = 10\\), aber \\(8 - 3 - 5 = 0\\).'],
+        ['zuerst \\(8 - 3x = 5x\\) rechnen', '!Die Klammer geht vor, und \\(8\\) und \\(3x\\) sind nicht gleichartig.']] },
+      b: { t: '8-3x+5', feld: TF('13-3x', 'summe', 'c', { op: R.zus, fehler: [['3-3x', 'In der Zeile steht \\(+5\\): \\(8 + 5 = 13\\).']] }) },
+      c: { t: '13-3x', L: 'T' } } },
+    { text: 'Löse die Klammer auf und vereinfache: \\(2(3x - 4) + 5x\\).', k: {
+      a: { t: '2(3x-4)+5x', w: [['den Faktor \\(2\\) mit jedem Glied der Klammer multiplizieren', 'b', R.dist],
+        ['\\(2 \\cdot 3x = 6x\\), die \\(-4\\) bleibt: \\(6x - 4 + 5x\\)', '!Der Faktor multipliziert <b>jedes</b> Glied der Klammer (Distributivgesetz): \\(2 \\cdot (-4) = -8\\).'],
+        ['zuerst \\(3x - 4 + 5x\\) in der Klammer zusammenfassen', '!\\(5x\\) steht nicht in der Klammer und wird nicht mit \\(2\\) multipliziert.']] },
+      b: { t: '6x-8+5x', feld: TF('11x-8', 'summe', 'c', { op: R.zus }) },
+      c: { t: '11x-8', L: 'T' } } },
+    { text: 'Löse die Klammern auf und vereinfache: \\(4x - 3(x - 2) + (2x - 1)\\).', k: {
+      a: { t: '4x-3(x-2)+(2x-1)', w: [['\\(-3\\) mit jedem Glied multiplizieren, die Plusklammer weglassen', 'b', R.dist],
+        ['\\(-3 \\cdot x = -3x\\) und \\(-3 \\cdot 2 = -6\\): \\(4x - 3x - 6 + 2x - 1\\)', '!In der Klammer steht \\(-2\\): \\((-3) \\cdot (-2) = +6\\). Minus mal Minus gibt Plus.'],
+        ['zuerst \\(4x - 3 = 1x\\) rechnen', '!Punkt vor Strich: \\(3\\) gehört als Faktor zur Klammer. Und \\(4x\\) und \\(3\\) sind nicht gleichartig.']] },
+      b: { t: '4x-3x+6+2x-1', feld: TF('3x+5', 'summe', 'c', { op: R.zus, fehler: [['3x-7', 'Vorzeichen: \\(+6 - 1 = 5\\).']] }) },
+      c: { t: '3x+5', L: 'T' } } },
+    { text: 'Verschachtelt: Vereinfache \\(5a - (2a - (a - 3))\\).', k: {
+      a: { t: '5a-(2a-(a-3))', w: [['die innere Klammer zuerst auflösen', 'b', R.minus],
+        ['die äussere Klammer zuerst auflösen', 'd', R.minus, 'Geht auch: Die innere Klammer wird dabei wie ein einziges Glied behandelt, und aus \\(-(a - 3)\\) wird \\(+(a - 3)\\).'],
+        ['alle Klammern weglassen: \\(5a - 2a - a - 3\\)', '!Vor beiden Klammern steht ein Minus. Jedes kehrt die Vorzeichen in seiner Klammer.']] },
+      b: { t: '5a-(2a-a+3)', w: [['in der Klammer zusammenfassen', 'c', R.zus], ['Klammer weglassen: \\(5a - 2a - a + 3\\)', '!Vor der Klammer steht ein Minus: Alle drei Vorzeichen kehren, auch \\(-a\\) und \\(+3\\).']] },
+      c: { t: '5a-(a+3)', feld: TF('4a-3', 'summe', 'e', { op: R.minus, fehler: [['4a+3', 'Minusklammer: Aus \\(+3\\) wird \\(-3\\).']] }) },
+      d: { t: '5a-2a+(a-3)', feld: TF('4a-3', 'summe', 'e', { op: R.plus + ', ' + R.zus, fehler: [['2a-3', 'Vor \\((a - 3)\\) steht jetzt ein Plus: \\(5a - 2a + a = 4a\\).']] }) },
+      e: { t: '4a-3', L: 'T' } } }
+  ]);
+
+  /* ---------- Kapitel 2: Ausmultiplizieren und binomische Formeln ----------
+     Nicht die Terme der Clips ((x + 2)(x + 3), (x + 3)², (2x − 5)², (3a + 4)(3a − 4)). */
+  umformerSim('sim2', [
+    { text: 'Multipliziere aus: \\((x + 3)(x + 5)\\).', k: {
+      a: { t: '(x+3)(x+5)', w: [['jedes Glied der ersten Klammer mit jedem der zweiten multiplizieren', 'b', R.jmj],
+        ['erste mal erste, zweite mal zweite: \\(x^2 + 15\\)', '!Es fehlen die gemischten Produkte \\(x \\cdot 5\\) und \\(3 \\cdot x\\). Zwei Glieder mal zwei Glieder gibt vier Produkte.'],
+        ['die Klammern addieren: \\(2x + 8\\)', '!Zwischen den Klammern steht kein Plus: Sie werden multipliziert.']] },
+      b: { t: 'x^2+5x+3x+15', feld: TF('x^2+8x+15', 'summe', 'c', { op: R.zus }) },
+      c: { t: 'x^2+8x+15', L: 'T' } } },
+    { text: 'Multipliziere aus: \\((2x - 3)(x + 4)\\).', k: {
+      a: { t: '(2x-3)(x+4)', w: [['jedes mit jedem, die Vorzeichen gehören zum Glied', 'b', R.jmj],
+        ['\\(2x^2 + 8x - 3x + 12\\)', '!Vorzeichen: \\((-3) \\cdot 4 = -12\\). Das Minus gehört zur \\(3\\).'],
+        ['\\(2x^2 - 12\\)', '!Es fehlen die gemischten Produkte \\(2x \\cdot 4\\) und \\((-3) \\cdot x\\).']] },
+      b: { t: '2x^2+8x-3x-12', feld: TF('2x^2+5x-12', 'summe', 'c', { op: R.zus, fehler: [['2x^2+11x-12', 'Vorzeichen: \\(8x - 3x = 5x\\).']] }) },
+      c: { t: '2x^2+5x-12', L: 'T' } } },
+    { text: 'Multipliziere aus: \\((x + 6)^2\\).', k: {
+      a: { t: '(x+6)^2', w: [['1. binomische Formel mit \\(a = x\\), \\(b = 6\\)', 'b', R.b1],
+        ['als \\((x + 6)(x + 6)\\) schreiben und jedes mit jedem multiplizieren', 'c', R.jmj, 'Das geht immer. Die binomische Formel ist die Abkürzung dafür.'],
+        ['jedes Glied quadrieren: \\(x^2 + 36\\)', '!Es fehlt das doppelte Produkt \\(2 \\cdot x \\cdot 6\\). Probe mit \\(x = 1\\): \\(7^2 = 49\\), aber \\(1 + 36 = 37\\).']] },
+      b: { frage: 'Schreib \\(a^2 + 2ab + b^2\\) mit \\(a = x\\), \\(b = 6\\):', feld: TF('x^2+12x+36', 'summe', 'e', { fehler: [['x^2+6x+36', 'Das mittlere Glied ist das <b>doppelte</b> Produkt: \\(2 \\cdot x \\cdot 6 = 12x\\).'], ['x^2+36', 'Es fehlt das doppelte Produkt \\(2 \\cdot x \\cdot 6\\).'], ['x^2+12x+12', '\\(b^2 = 6^2 = 36\\), nicht \\(2 \\cdot 6\\).']] }) },
+      c: { t: 'x^2+6x+6x+36', feld: TF('x^2+12x+36', 'summe', 'e', { op: R.zus }) },
+      e: { t: 'x^2+12x+36', L: 'T' } } },
+    { text: 'Multipliziere aus: \\((3x - 2)^2\\).', k: {
+      a: { t: '(3x-2)^2', w: [['2. binomische Formel mit \\(a = 3x\\), \\(b = 2\\)', 'b', R.b2],
+        ['3. binomische Formel: \\(9x^2 - 4\\)', '!Die 3. Formel gilt für \\((a + b)(a - b)\\). Hier steht zweimal dieselbe Klammer \\((3x - 2)\\).'],
+        ['\\(3x^2 - 12x + 4\\)', '!\\(a = 3x\\), also \\(a^2 = (3x)^2 = 9x^2\\): Auch die \\(3\\) wird quadriert.']] },
+      b: { t: '(3x)^2-2*3x*2+2^2', feld: TF('9x^2-12x+4', 'summe', 'c', { fehler: [['9x^2-12x-4', '\\(b^2 = 2^2 = 4\\) ist positiv. Das Minus steht nur vor dem doppelten Produkt.'], ['9x^2-6x+4', 'Doppeltes Produkt: \\(2 \\cdot 3x \\cdot 2 = 12x\\).'], ['3x^2-12x+4', '\\((3x)^2 = 9x^2\\).']] }) },
+      c: { t: '9x^2-12x+4', L: 'T' } } },
+    { text: 'Multipliziere aus: \\((4a + 5)(4a - 5)\\).', k: {
+      a: { t: '(4a+5)(4a-5)', w: [['3. binomische Formel: gleiche Glieder, einmal Plus, einmal Minus', 'b', R.b3],
+        ['2. binomische Formel: \\(16a^2 - 40a + 25\\)', '!Die 2. Formel gilt für \\((a - b)^2\\), also zweimal dieselbe Klammer. Hier unterscheiden sich die Klammern im Vorzeichen: Die gemischten Produkte \\(-20a\\) und \\(+20a\\) heben sich auf.'],
+        ['jedes mit jedem multiplizieren', 'c', R.jmj, 'Geht immer — und zeigt, warum das mittlere Glied wegfällt.']] },
+      b: { frage: 'Schreib \\(a^2 - b^2\\) für diesen Term:', feld: TF('16a^2-25', 'summe', 'e', { fehler: [['4a^2-25', '\\((4a)^2 = 16a^2\\): Auch die \\(4\\) wird quadriert.'], ['16a^2+25', 'Plus mal Minus: \\(5 \\cdot (-5) = -25\\).']] }) },
+      c: { t: '16a^2-20a+20a-25', feld: TF('16a^2-25', 'summe', 'e', { op: R.zus }) },
+      e: { t: '16a^2-25', L: 'T' } } },
+    { text: 'Vereinfache \\((x + 2)^2 - (x - 1)(x + 1)\\).', k: {
+      a: { t: '(x+2)^2-(x-1)(x+1)', w: [['beide Produkte ausmultiplizieren, das zweite in einer Klammer lassen', 'b', R.b1 + ', ' + R.b3],
+        ['\\(x^2 + 4x + 4 - x^2 - 1\\)', '!Das Minus gilt für das ganze Produkt \\((x - 1)(x + 1) = x^2 - 1\\). Setz es in eine Klammer: \\(-(x^2 - 1)\\).'],
+        ['\\(x^2 + 4 - (x^2 - 1)\\)', '!\\((x + 2)^2 = x^2 + 4x + 4\\): Das doppelte Produkt \\(2 \\cdot x \\cdot 2\\) fehlt.']] },
+      b: { t: 'x^2+4x+4-(x^2-1)', w: [['Minusklammer auflösen', 'c', R.minus], ['\\(x^2 + 4x + 4 - x^2 - 1\\)', '!Minusklammer: Aus \\(-1\\) wird \\(+1\\).']] },
+      c: { t: 'x^2+4x+4-x^2+1', feld: TF('4x+5', 'summe', 'e', { op: R.zus }) },
+      e: { t: '4x+5', L: 'T' } } }
+  ]);
+
+  /* ---------- Kapitel 2: Flächenmodell (a + b)² ----------
+     Quadrat mit Seite a + b, zerlegt in a², zwei Rechtecke a·b und b². Die Leiste stellt vier Aufgaben. */
+  (function(){
+    var fig = document.getElementById('sim2f'); if (!fig) return;
+    var svg = fig.querySelector('svg'), ra = fig.querySelector('[data-p=a]'), rb = fig.querySelector('[data-p=b]'),
+        va = fig.querySelector('[data-v=a]'), vb = fig.querySelector('[data-v=b]'), formel = fig.querySelector('.sim-formel');
+    svg.setAttribute('viewBox', '0 0 330 330');
+    function zust(){ return { a: +ra.value, b: +rb.value }; }
+    function zeichnen(){
+      var s = zust(), a = s.a, b = s.b, u = 24, x0 = 171 - (a + b) * 12, y0 = x0;   // Quadrat in der Bildmitte
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      el(svg, 'rect', { x: x0, y: y0, width: a * u, height: a * u, 'class': 'fl-a' });
+      el(svg, 'rect', { x: x0 + a * u, y: y0, width: b * u, height: a * u, 'class': 'fl-ab' });
+      el(svg, 'rect', { x: x0, y: y0 + a * u, width: a * u, height: b * u, 'class': 'fl-ab' });
+      el(svg, 'rect', { x: x0 + a * u, y: y0 + a * u, width: b * u, height: b * u, 'class': 'fl-b' });
+      // Bei a = 1 oder b = 1 ist das Feld schmaler als die Beschriftung: dann vom Trennstrich weg setzen.
+      el(svg, 'text', a === 1 ? { x: x0 + a * u - 3, y: y0 - 8, 'text-anchor': 'end', 'class': 'fl-t fl-ta' } : { x: x0 + a * u / 2, y: y0 - 8, 'text-anchor': 'middle', 'class': 'fl-t fl-ta' }, 'a = ' + a);
+      el(svg, 'text', b === 1 ? { x: x0 + a * u + 3, y: y0 - 8, 'text-anchor': 'start', 'class': 'fl-t fl-tb' } : { x: x0 + a * u + b * u / 2, y: y0 - 8, 'text-anchor': 'middle', 'class': 'fl-t fl-tb' }, 'b = ' + b);
+      el(svg, 'text', { x: x0 - 6, y: y0 + a * u / 2 + 4, 'text-anchor': 'end', 'class': 'fl-t fl-ta' }, 'a');
+      el(svg, 'text', { x: x0 - 6, y: y0 + a * u + b * u / 2 + 4, 'text-anchor': 'end', 'class': 'fl-t fl-tb' }, 'b');
+      el(svg, 'text', { x: x0 + a * u / 2, y: y0 + a * u / 2 + 5, 'text-anchor': 'middle', 'class': 'fl-t fl-ta' }, a === 1 ? String(a * a) : 'a² = ' + a * a);
+      el(svg, 'text', { x: x0 + a * u + b * u / 2, y: y0 + a * u / 2 + 5, 'text-anchor': 'middle', 'class': 'fl-t fl-tab' }, b === 1 ? String(a * b) : 'ab = ' + a * b);
+      el(svg, 'text', { x: x0 + a * u / 2, y: y0 + a * u + b * u / 2 + 5, 'text-anchor': 'middle', 'class': 'fl-t fl-tab' }, a === 1 || b === 1 ? String(a * b) : 'ab = ' + a * b);
+      el(svg, 'text', { x: x0 + a * u + b * u / 2, y: y0 + a * u + b * u / 2 + 5, 'text-anchor': 'middle', 'class': 'fl-t fl-tb' }, b === 1 ? String(b * b) : 'b² = ' + b * b);
+      va.textContent = a; vb.textContent = b;
+      formel.innerHTML = '(<span class="tx-blau">' + a + '</span> + <span class="tx-orange">' + b + '</span>)² = ' + (a + b) * (a + b) +
+        ' &nbsp;=&nbsp; <span class="tx-blau">' + a * a + '</span> + <span class="tx-gruen">2 · ' + a * b + '</span> + <span class="tx-orange">' + b * b + '</span>' +
+        '<br>ohne die Rechtecke: <span class="tx-blau">' + a * a + '</span> + <span class="tx-orange">' + b * b + '</span> = ' + (a * a + b * b) + ' — es fehlen <span class="tx-gruen">' + 2 * a * b + '</span>';
+      pr();
+    }
+    var sim = { zustand: zust, zeichnen: zeichnen, danach: 'dem Umformer' };
+    var pr = function(){};
+    pr = Leiste(fig, [
+      { text: 'Stell \\(a\\) und \\(b\\) so ein, dass das ganze Quadrat die Fläche \\(49\\) hat und die beiden Rechtecke zusammen \\(24\\) messen.',
+        ok: function(s){ return (s.a + s.b) * (s.a + s.b) === 49 && 2 * s.a * s.b === 24; } },
+      { text: 'Wer \\((a + b)^2 = a^2 + b^2\\) rechnet, vergisst die Rechtecke. Stell ein: \\(a^2 + b^2 = 20\\), und es fehlen \\(16\\).',
+        ok: function(s){ return s.a * s.a + s.b * s.b === 20 && 2 * s.a * s.b === 16; } },
+      { text: 'Stell \\(a = 5\\) ein. Für welches \\(b\\) (von \\(1\\) bis \\(6\\)) ist der Fehler von «\\(a^2 + b^2\\)» am kleinsten? Stell auch dieses \\(b\\) ein.',
+        ok: function(s){ return s.a === 5 && s.b === 1; } },
+      { text: 'Alle vier Teile sollen gleich gross sein, und das ganze Quadrat hat die Fläche \\(64\\).',
+        ok: function(s){ return s.a === s.b && (s.a + s.b) * (s.a + s.b) === 64; } }
+    ], sim);
+    ra.addEventListener('input', zeichnen); rb.addEventListener('input', zeichnen);
+    zeichnen();
+  })();
+
+  /* ---------- Kapitel 3: Faktorisieren ----------
+     Nicht die Terme der Clips (6x + 9, x² + 5x + 6, x² − 49 kommt im Clip nicht vor; 2x³ − 18x ist Clip). */
+  var NICHT_FERTIG = '!Noch nicht fertig: Ein Faktor lässt sich weiter zerlegen. Vollständig faktorisiert ist der Term erst, wenn kein Faktor mehr zerfällt.';
+  umformerSim('sim3', [
+    { text: 'Faktorisiere \\(6x^2 + 9x\\).', k: {
+      a: { t: '6x^2+9x', w: [['den grössten gemeinsamen Faktor \\(3x\\) ausklammern', 'b', R.aus],
+        ['nur \\(3\\) ausklammern: \\(3(2x^2 + 3x)\\)', '?Richtig, aber nicht vollständig: In beiden Gliedern der Klammer steckt noch \\(x\\). Nimm gleich den grössten gemeinsamen Faktor.'],
+        ['3. binomische Formel', '!Dafür bräuchte es eine Differenz zweier Quadrate. Hier steht eine Summe, und \\(6x^2\\) ist kein Quadrat. Erster Blick: gemeinsamer Faktor?']] },
+      b: { frage: 'Schreib das Produkt: \\(3x\\) mal Klammer.', feld: TF('3x(2x+3)', 'produkt', 'c', { fehler: [['3x(2x+9)', 'Auch das zweite Glied wird durch \\(3x\\) geteilt: \\(9x : 3x = 3\\).'], ['3x(2x^2+3)', '\\(6x^2 : 3x = 2x\\): Ein \\(x\\) geht nach vorn.'], ['3x(2x+3x)', '\\(9x : 3x = 3\\), ohne \\(x\\).']], tipp: 'Kontrolle durch Ausmultiplizieren: Es muss wieder \\(6x^2 + 9x\\) entstehen.' }) },
+      c: { t: '3x(2x+3)', L: 'T' } } },
+    { text: 'Faktorisiere \\(x^2 - 64\\).', k: {
+      a: { t: 'x^2-64', w: [['3. binomische Formel rückwärts: Differenz zweier Quadrate', 'b', R.b3],
+        ['2. binomische Formel rückwärts: \\((x - 8)^2\\)', '!\\((x - 8)^2 = x^2 - 16x + 64\\) hat drei Glieder. Hier stehen zwei Glieder mit Minus dazwischen.'],
+        ['\\(x\\) ausklammern', '!\\(64\\) enthält kein \\(x\\): Die beiden Glieder haben keinen gemeinsamen Faktor.']] },
+      b: { frage: '\\(x^2 - 64 = x^2 - 8^2\\). Schreib das Produkt:', feld: TF('(x+8)(x-8)', 'produkt', 'c', { fehler: [['(x-8)^2', '\\((x - 8)^2\\) gibt \\(x^2 - 16x + 64\\). Du brauchst einmal Plus und einmal Minus.'], ['(x+32)(x-32)', '\\(64 = 8^2\\): Gesucht ist die Zahl, deren Quadrat \\(64\\) ist, nicht die Hälfte.']] }) },
+      c: { t: '(x+8)(x-8)', L: 'T' } } },
+    { text: 'Faktorisiere \\(x^2 + 14x + 49\\).', k: {
+      a: { t: 'x^2+14x+49', w: [['1. binomische Formel rückwärts prüfen: \\(49 = 7^2\\) und \\(14x = 2 \\cdot x \\cdot 7\\)', 'b', R.b1],
+        ['3. binomische Formel rückwärts: \\((x + 7)(x - 7)\\)', '!\\((x + 7)(x - 7) = x^2 - 49\\) hat zwei Glieder. Hier stehen drei.'],
+        ['\\(x\\) ausklammern: \\(x(x + 14) + 49\\)', '!Das ist kein Produkt: Am Schluss steht noch \\(+ 49\\). Ausklammern geht nur mit einem Faktor, der in <b>allen</b> Gliedern steckt.']] },
+      b: { frage: 'Schreib das Quadrat:', feld: TF('(x+7)^2', 'produkt', 'c', { fehler: [['(x+7)(x-7)', 'Das gibt \\(x^2 - 49\\).'], ['(x+49)^2', '\\(49 = 7^2\\): In die Klammer kommt \\(7\\).']] }) },
+      c: { t: '(x+7)^2', L: 'T' } } },
+    { text: 'Faktorisiere \\(x^2 + 7x + 10\\).', k: {
+      a: { t: 'x^2+7x+10', w: [['Zweiklammersatz: zwei Zahlen mit Summe \\(7\\) und Produkt \\(10\\) suchen', 'b', R.zks],
+        ['binomische Formel rückwärts', '!\\(10\\) ist keine Quadratzahl — eine binomische Formel passt nicht. Für drei Glieder bleibt der Zweiklammersatz.'],
+        ['\\(x\\) ausklammern', '!\\(10\\) enthält kein \\(x\\).']] },
+      b: { frage: '\\(x^2 + 7x + 10 = (x + r)(x + s)\\) mit \\(r + s = 7\\) und \\(r \\cdot s = 10\\).', feld: ZF(2, 5, 7, 10, 'c') },
+      c: { frage: 'Schreib das Produkt:', feld: TF('(x+2)(x+5)', 'produkt', 'd') },
+      d: { t: '(x+2)(x+5)', L: 'T' } } },
+    { text: 'Faktorisiere \\(x^2 - x - 12\\).', k: {
+      a: { t: 'x^2-x-12', w: [['Zweiklammersatz: Summe \\(-1\\), Produkt \\(-12\\)', 'b', R.zks],
+        ['Zweiklammersatz: Summe \\(1\\), Produkt \\(12\\)', '!Die Vorzeichen gehören dazu: Vor \\(x\\) steht \\(-1\\), am Schluss \\(-12\\).'],
+        ['3. binomische Formel rückwärts', '!Dafür dürfte es kein \\(x\\)-Glied geben, und \\(12\\) ist keine Quadratzahl.']] },
+      b: { frage: 'Das Produkt ist negativ: Die Zahlen haben verschiedene Vorzeichen. Die Summe ist negativ: Die Zahl mit dem grösseren Betrag ist negativ.', feld: ZF(3, -4, -1, -12, 'c') },
+      c: { frage: 'Schreib das Produkt:', feld: TF('(x+3)(x-4)', 'produkt', 'd', { fehler: [['(x-3)(x+4)', 'Das gibt \\(x^2 + x - 12\\): Summe \\(+1\\) statt \\(-1\\).']] }) },
+      d: { t: '(x+3)(x-4)', L: 'T' } } },
+    { text: 'Faktorisiere vollständig: \\(3x^2 - 12\\).', k: {
+      a: { t: '3x^2-12', w: [['zuerst den gemeinsamen Faktor \\(3\\) ausklammern', 'b', R.aus],
+        ['3. binomische Formel: \\((3x + 12)(3x - 12)\\)', '!\\((3x)^2 = 9x^2\\), nicht \\(3x^2\\). Weder \\(3x^2\\) noch \\(12\\) ist ein Quadrat — zuerst ausklammern.'],
+        ['geht nicht weiter', '!Erster Blick: Gibt es einen gemeinsamen Faktor? \\(3\\) steckt in \\(3x^2\\) und in \\(12\\).']] },
+      b: { t: '3(x^2-4)', w: [['in der Klammer: 3. binomische Formel rückwärts', 'c', R.b3], ['fertig', NICHT_FERTIG + ' \\(x^2 - 4 = x^2 - 2^2\\).']] },
+      c: { frage: 'Schreib das vollständige Produkt:', feld: TF('3(x+2)(x-2)', 'produkt', 'd', { fehler: [['(x+2)(x-2)', 'Der ausgeklammerte Faktor \\(3\\) bleibt stehen.'], ['3(x-2)^2', '\\(x^2 - 4\\) ist eine Differenz zweier Quadrate: einmal Plus, einmal Minus.']] }) },
+      d: { t: '3(x+2)(x-2)', L: 'T' } } },
+    { text: 'Faktorisiere vollständig: \\(2x^3 + 12x^2 + 18x\\).', k: {
+      a: { t: '2x^3+12x^2+18x', w: [['den gemeinsamen Faktor \\(2x\\) ausklammern', 'b', R.aus],
+        ['nur \\(x\\) ausklammern: \\(x(2x^2 + 12x + 18)\\)', '?Richtig, aber in der Klammer steckt noch der Faktor \\(2\\). Nimm gleich \\(2x\\).'],
+        ['Zweiklammersatz', '!Der Zweiklammersatz braucht die Form \\(x^2 + px + q\\). Erster Blick: gemeinsamer Faktor.']] },
+      b: { t: '2x(x^2+6x+9)', w: [['in der Klammer: 1. binomische Formel rückwärts (\\(9 = 3^2\\), \\(6x = 2 \\cdot x \\cdot 3\\))', 'c', R.b1], ['fertig', NICHT_FERTIG]] },
+      c: { frage: 'Schreib das vollständige Produkt:', feld: TF('2x(x+3)^2', 'produkt', 'd', { fehler: [['2x(x+3)(x-3)', 'Das gäbe in der Klammer \\(x^2 - 9\\). Hier steht \\(x^2 + 6x + 9\\).'], ['(x+3)^2', 'Der ausgeklammerte Faktor \\(2x\\) bleibt stehen.']] }) },
+      d: { t: '2x(x+3)^2', L: 'T' } } }
+  ]);
+
+  /* ---------- Kapitel 4: Bruchterme — Definitionsmenge, kürzen, multiplizieren, dividieren ---------- */
+  var AUS_SUMMEN = '!Aus Summen kürzt man nicht: Gekürzt werden nur Faktoren, die den <b>ganzen</b> Zähler und den <b>ganzen</b> Nenner teilen. Zuerst faktorisieren.';
+  umformerSim('sim4', [
+    { text: 'Bestimme \\(D\\) und kürze: \\(\\dfrac{x^2 - 9}{x^2 + 3x}\\).', D: [-3, 0], k: {
+      a: { t: '(x^2-9)/(x^2+3x)', w: [['Zähler und Nenner faktorisieren', 'b', R.fakt],
+        ['\\(x^2\\) oben und unten streichen', AUS_SUMMEN + ' Probe mit \\(x = 1\\): Der Term hat den Wert \\(-2\\), nach dem Streichen stünde \\(\\tfrac{-9}{3} = -3\\).'],
+        ['\\(D = \\mathbb{R}\\), denn der Nenner ist nicht \\(0\\)', '!Der Nenner \\(x^2 + 3x\\) kann null werden. Faktorisiere ihn, dann siehst du, wo.']] },
+      b: { t: '((x+3)(x-3))/(x(x+3))', frage: 'Für welche \\(x\\) wird der Nenner null? Diese Zahlen sind ausgeschlossen.', feld: DF([-3, 0], 'c') },
+      c: { w: [['den gemeinsamen Faktor \\((x + 3)\\) kürzen', 'd', R.kuerz], ['\\(x\\) kürzen', '!\\(x\\) ist im Nenner ein Faktor, im Zähler aber nicht: Dort steht \\(x\\) nur in den Klammern, als Summand.']] },
+      d: { frage: 'Schreib den gekürzten Bruch:', feld: BF('x-3', 'x', 'e', { op: R.kuerz }) },
+      e: { t: '(x-3)/x', L: 'T' } } },
+    { text: 'Bestimme \\(D\\) und kürze: \\(\\dfrac{4x - 8}{x^2 - 4}\\).', D: [-2, 2], k: {
+      a: { t: '(4x-8)/(x^2-4)', w: [['Zähler und Nenner faktorisieren', 'b', R.fakt],
+        ['\\(4\\) und \\(-4\\) kürzen', AUS_SUMMEN],
+        ['zuerst kürzen, dann \\(D\\) bestimmen', '!\\(D\\) gehört zum ursprünglichen Term. Nach dem Kürzen sieht man eine ausgeschlossene Zahl nicht mehr.']] },
+      b: { t: '(4(x-2))/((x+2)(x-2))', frage: 'Für welche \\(x\\) wird der Nenner null?', feld: DF([-2, 2], 'c') },
+      c: { frage: 'Kürze mit \\((x - 2)\\) und schreib den Bruch:', feld: BF('4', 'x+2', 'e', { op: R.kuerz, fehler: [['4', 'x-2', 'Gekürzt wird der Faktor \\((x - 2)\\). Im Nenner bleibt \\((x + 2)\\).']] }) },
+      e: { t: '4/(x+2)', L: 'T' } } },
+    { text: 'Bestimme \\(D\\) und kürze: \\(\\dfrac{x^2 + 10x + 25}{x^2 - 25}\\).', D: [-5, 5], k: {
+      a: { t: '(x^2+10x+25)/(x^2-25)', w: [['Zähler: 1. binomische Formel, Nenner: 3. binomische Formel', 'b', R.fakt],
+        ['\\(x^2\\) und \\(25\\) kürzen, es bleibt \\(10x\\)', AUS_SUMMEN],
+        ['Zähler und Nenner sind beide \\((x + 5)(x - 5)\\)', '!Im Zähler stehen drei Glieder: \\(x^2 + 10x + 25 = (x + 5)^2\\).']] },
+      b: { t: '((x+5)^2)/((x+5)(x-5))', frage: 'Für welche \\(x\\) wird der Nenner null?', feld: DF([-5, 5], 'c') },
+      c: { frage: 'Kürze und schreib den Bruch:', feld: BF('x+5', 'x-5', 'e', { op: R.kuerz, fehler: [['1', 'x-5', '\\((x + 5)^2\\) hat den Faktor \\((x + 5)\\) zweimal. Einer wird gekürzt, einer bleibt.']] }) },
+      e: { t: '(x+5)/(x-5)', L: 'T' } } },
+    { text: 'Multipliziere und kürze: \\(\\dfrac{x + 2}{x - 1} \\cdot \\dfrac{3x - 3}{x^2 - 4}\\).', D: [-2, 1, 2], k: {
+      a: { t: '((x+2)/(x-1))*((3x-3)/(x^2-4))', w: [['zuerst faktorisieren, dann kürzen, dann multiplizieren', 'b', R.fakt],
+        ['zuerst alles ausmultiplizieren', '?Erlaubt, aber dann stehen oben \\(3x^2 + 3x - 6\\) und unten \\(x^3 - x^2 - 4x + 4\\), und du müsstest beides wieder zerlegen. Zuerst faktorisieren und kürzen.'],
+        ['Hauptnenner suchen', '!Einen Hauptnenner braucht es nur bei Plus und Minus. Beim Multiplizieren gilt: Zähler mal Zähler, Nenner mal Nenner.']] },
+      b: { t: '((x+2)/(x-1))*((3(x-1))/((x+2)(x-2)))', frage: 'Für welche \\(x\\) wird einer der Nenner null?', feld: DF([-2, 1, 2], 'c') },
+      c: { frage: 'Kürze über Kreuz mit \\((x + 2)\\) und \\((x - 1)\\) und schreib das Ergebnis:', feld: BF('3', 'x-2', 'e', { op: R.kuerz }) },
+      e: { t: '3/(x-2)', L: 'T' } } },
+    { text: 'Dividiere und kürze: \\(\\dfrac{x^2 - 1}{2x} : \\dfrac{x + 1}{4x^2}\\).', D: [-1, 0], k: {
+      a: { t: '((x^2-1)/(2x)):((x+1)/(4x^2))', w: [['mit dem Kehrwert des zweiten Bruchs multiplizieren', 'b', R.kehr],
+        ['beide Brüche umkehren', '!Nur der Divisor (der zweite Bruch) wird umgekehrt.'],
+        ['nur den Doppelpunkt durch einen Malpunkt ersetzen: \\(\\dfrac{x^2 - 1}{2x} \\cdot \\dfrac{x + 1}{4x^2}\\)', '!Aus dem Doppelpunkt wird nur dann ein Malpunkt, wenn du den zweiten Bruch umkehrst.']] },
+      b: { t: '((x^2-1)/(2x))*((4x^2)/(x+1))', frage: 'Ausgeschlossen ist jede Zahl, für die ein Nenner null wird — und auch der Zähler \\(x + 1\\) des Divisors, denn durch null teilt man nicht.', feld: DF([-1, 0], 'c') },
+      c: { w: [['\\(x^2 - 1 = (x + 1)(x - 1)\\) zerlegen, dann \\((x + 1)\\) und \\(2x\\) kürzen', 'd', R.fakt + ', ' + R.kuerz], ['\\(x^2\\) mit \\(x^2\\) kürzen', AUS_SUMMEN]] },
+      d: { frage: 'Schreib das Ergebnis (ein Produkt ohne Bruch):', feld: TF('2x(x-1)', 'frei', 'e', { fehler: [['2x(x+1)', 'Gekürzt wird \\((x + 1)\\), es bleibt \\((x - 1)\\).'], ['x(x-1)', '\\(4x^2 : 2x = 2x\\).'], ['2(x-1)', '\\(4x^2 : 2x = 2x\\): Ein \\(x\\) bleibt.']] }) },
+      e: { t: '2x(x-1)', L: 'T' } } }
+  ]);
+
+  /* ---------- Kapitel 5: Bruchterme addieren und subtrahieren ---------- */
+  var ZPLUSZ = '!So rechnet man nicht einmal mit Zahlen: \\(\\tfrac{1}{2} + \\tfrac{1}{3}\\) ist nicht \\(\\tfrac{2}{5}\\). Addieren geht nur mit gleichen Nennern — zuerst auf den Hauptnenner erweitern.';
+  umformerSim('sim5', [
+    { text: 'Addiere: \\(\\dfrac{2}{x} + \\dfrac{3}{x + 1}\\).', D: [-1, 0], k: {
+      a: { t: '2/x+3/(x+1)', w: [['Hauptnenner \\(x(x + 1)\\): jeden Bruch mit dem fehlenden Faktor erweitern', 'b', R.erw],
+        ['Zähler plus Zähler, Nenner plus Nenner: \\(\\dfrac{5}{2x + 1}\\)', ZPLUSZ],
+        ['Hauptnenner \\(x + 1\\): nur den ersten Bruch erweitern', '!\\(x + 1\\) ist kein Vielfaches von \\(x\\). Die Nenner haben keinen gemeinsamen Faktor: Der Hauptnenner ist ihr Produkt.']] },
+      b: { t: '(2(x+1))/(x(x+1))+(3x)/(x(x+1))', w: [['auf einen Bruchstrich schreiben und den Zähler ausmultiplizieren', 'c', R.ein], ['\\((x + 1)\\) im ersten Bruch gleich wieder kürzen', '?Erlaubt, aber dann stehst du wieder am Anfang. Jetzt haben beide Brüche denselben Nenner: Addiere die Zähler.']] },
+      c: { frage: 'Zähler: \\(2(x + 1) + 3x\\). Fass zusammen:', feld: BF('5x+2', 'x(x+1)', 'e', { fehler: [['5x+1', 'x(x+1)', '\\(2 \\cdot (x + 1) = 2x + 2\\): Auch die \\(1\\) wird mit \\(2\\) multipliziert.'], ['5', 'x(x+1)', 'Die Zähler wurden erweitert: \\(2(x + 1) + 3x\\), nicht \\(2 + 3\\).']] }) },
+      e: { t: '(5x+2)/(x(x+1))', L: 'T' } } },
+    { text: 'Subtrahiere: \\(\\dfrac{5}{x - 3} - \\dfrac{2}{x + 3}\\).', D: [-3, 3], k: {
+      a: { t: '5/(x-3)-2/(x+3)', w: [['Hauptnenner \\((x - 3)(x + 3)\\), beide Brüche erweitern', 'b', R.erw],
+        ['Zähler minus Zähler, Nenner minus Nenner', ZPLUSZ],
+        ['Hauptnenner \\(x^2 + 9\\)', '!\\((x - 3)(x + 3) = x^2 - 9\\) (3. binomische Formel). Lass den Hauptnenner am besten als Produkt stehen.']] },
+      b: { t: '(5(x+3))/((x-3)(x+3))-(2(x-3))/((x-3)(x+3))', w: [['auf einen Bruchstrich, den zweiten Zähler in Klammern: \\(5(x + 3) - 2(x - 3)\\)', 'c', R.ein],
+        ['auf einen Bruchstrich: \\(5x + 15 - 2x - 6\\)', '!Das Minus gilt für den ganzen zweiten Zähler: \\(-2 \\cdot (-3) = +6\\). Der Bruchstrich wirkt wie eine Klammer.']] },
+      c: { frage: 'Zähler: \\(5(x + 3) - 2(x - 3)\\). Multipliziere aus und fass zusammen:', feld: BF('3x+21', '(x-3)(x+3)', 'e', { fehler: [['3x+9', '(x-3)(x+3)', 'Vorzeichen: \\(-2 \\cdot (-3) = +6\\), also \\(15 + 6 = 21\\).']] }) },
+      e: { t: '(3x+21)/((x-3)(x+3))', L: 'T' } } },
+    { text: 'Addiere und kürze: \\(\\dfrac{6}{x^2 - 9} + \\dfrac{1}{x + 3}\\).', D: [-3, 3], k: {
+      a: { t: '6/(x^2-9)+1/(x+3)', w: [['zuerst den Nenner \\(x^2 - 9\\) faktorisieren', 'b', R.fakt],
+        ['Hauptnenner \\((x^2 - 9)(x + 3)\\)', '?Das geht, ist aber nicht der kleinste gemeinsame Nenner: \\(x + 3\\) steckt schon in \\(x^2 - 9\\). Faktorisiere zuerst.'],
+        ['Zähler plus Zähler: \\(\\dfrac{7}{x^2 + x - 6}\\)', ZPLUSZ]] },
+      b: { t: '6/((x+3)(x-3))+1/(x+3)', w: [['Hauptnenner \\((x + 3)(x - 3)\\): nur den zweiten Bruch mit \\((x - 3)\\) erweitern', 'c', R.erw],
+        ['beide Brüche mit \\((x - 3)\\) erweitern', '?Erlaubt, aber unnötig: Der erste Bruch hat den Hauptnenner schon, und der gemeinsame Nenner würde grösser als nötig. Erweitert wird nur, was fehlt.']] },
+      c: { t: '6/((x+3)(x-3))+(x-3)/((x+3)(x-3))', frage: 'Zähler: \\(6 + x - 3\\). Fass zusammen und kürze, wenn es geht:', feld: BF('1', 'x-3', 'e', { op: R.ein + ', ' + R.kuerz }) },
+      e: { t: '1/(x-3)', L: 'T' } } },
+    { text: 'Addiere: \\(\\dfrac{1}{2x} + \\dfrac{3}{x^2}\\).', D: [0], k: {
+      a: { t: '1/(2x)+3/(x^2)', w: [['Hauptnenner \\(2x^2\\): den ersten Bruch mit \\(x\\), den zweiten mit \\(2\\) erweitern', 'b', R.erw],
+        ['Hauptnenner \\(2x \\cdot x^2 = 2x^3\\)', '?Das geht, aber \\(2x^3\\) ist nicht das kleinste gemeinsame Vielfache: \\(x\\) steckt schon in \\(x^2\\). Am Schluss müsstest du wieder kürzen.'],
+        ['Hauptnenner \\(x^2\\)', '!\\(x^2\\) ist kein Vielfaches von \\(2x\\): Es fehlt der Faktor \\(2\\).']] },
+      b: { t: 'x/(2x^2)+6/(2x^2)', feld: BF('x+6', '2x^2', 'e', { op: R.ein }) },
+      e: { t: '(x+6)/(2x^2)', L: 'T' } } },
+    { text: 'Subtrahiere: \\(\\dfrac{x + 1}{x} - \\dfrac{x - 2}{x - 1}\\).', D: [0, 1], k: {
+      a: { t: '(x+1)/x-(x-2)/(x-1)', w: [['Hauptnenner \\(x(x - 1)\\), beide Brüche erweitern', 'b', R.erw],
+        ['\\(x\\) kürzen: \\(\\dfrac{x + 1}{x} = 1 + 1\\)', AUS_SUMMEN],
+        ['Zähler minus Zähler, Nenner minus Nenner', ZPLUSZ]] },
+      b: { t: '((x+1)(x-1))/(x(x-1))-(x(x-2))/(x(x-1))', w: [['Zähler ausmultiplizieren, den zweiten in Klammern: \\(x^2 - 1 - (x^2 - 2x)\\)', 'c', R.ein],
+        ['Zähler: \\(x^2 - 1 - x^2 - 2x\\)', '!Minus vor dem ganzen zweiten Zähler: \\(-(x^2 - 2x) = -x^2 + 2x\\).']] },
+      c: { frage: 'Zähler: \\(x^2 - 1 - (x^2 - 2x)\\). Fass zusammen:', feld: BF('2x-1', 'x(x-1)', 'e', { fehler: [['-2x-1', 'x(x-1)', 'Minusklammer: Aus \\(-2x\\) wird \\(+2x\\).']] }) },
+      e: { t: '(2x-1)/(x(x-1))', L: 'T' } } }
+  ]);
+
+  /* ---------- Übungen mit Rückmeldung ---------- */
+  (function(){
+    var ALLE = document.querySelectorAll('.uebung'); if (!ALLE.length) return;
+    function zufall(l){ return l[Math.floor(Math.random() * l.length)]; }
+    function zufallG(a, b){ return a + Math.floor(Math.random() * (b - a + 1)); }
+    function ohne0(a, b){ var v; do { v = zufallG(a, b); } while (v === 0); return v; }
+    /* Summe aus Gliedern [[Koeffizient, 'x^2'], [Koeffizient, 'x'], [Zahl, '']] als Termtext: «3x^2 - 2x + 1». */
+    function summe(glieder){
+      var s = '';
+      glieder.forEach(function(g){
+        var c = g[0], v = g[1]; if (c === 0) return;
+        var betrag = Math.abs(c) === 1 && v ? '' : String(Math.abs(c));
+        s += (c < 0 ? (s ? ' - ' : '-') : (s ? ' + ' : '')) + betrag + v;
+      });
+      return s || '0';
+    }
+    function lin(m, q, v){ return summe([[m, v || 'x'], [q, '']]); }
+    function quad(a, b, c){ return summe([[a, 'x^2'], [b, 'x'], [c, '']]); }
+    function xp(q){ return lin(1, q); }                    // x + q
+    function mischen(l){ for (var i = l.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+
+    /* Feste Terme, die eine Zufallsübung nicht stellen darf (HOWTO §15): Clips · Umformer · Aufgaben der Kapitel ·
+       Vortest · Gesamttest. Verglichen wird der Wert des Aufgabenterms, nicht die Schreibweise. */
+    var SPERRE = [
+      '5x+3-2x+7', '7x+4-3x+9', '3a^2+5a-a^2+2a-6', '4x^2+3x-x^2+2x-5', '6x-5+2x+9', '9x+4-5x-11', '2x^2+7x-5x^2-x+4',
+      '9-(4x-6)', '8-(3x-5)', '5-(3x-2)', '7-(2x-3)', '12-(5x+4)', '6x-(2x-7)',
+      '3(2x-5)', '2(3x-4)+5x', '3(x+2)-2(x-5)', '4(2x-1)-3(x+2)', '5(x-2)-2(3x-4)', '2(3x+1)-4(x-2)', '3(2x-5)+4(x+2)',
+      '(x+2)(x+3)', '(x+3)(x+5)', '(2x-3)(x+4)', '(x+4)(x-6)', '(3x+2)(x-5)', '(2x+1)(x-3)', '(x-2)(x+7)',
+      '(x+3)^2', '(2x-5)^2', '(3a+4)(3a-4)', '(x+6)^2', '(3x-2)^2', '(4a+5)(4a-5)', '(x-7)^2', '(5x+2)^2', '(2x+7)(2x-7)', '(x+5)^2', '(3x-4)^2', '(x+4)^2', '(2x+3)^2', '(x-5)^2',
+      '6x+9', '6x^2+9x', '4x^3-2x^2+6x', '12x^2-8x', '8x^2+12x', '10x^3-15x^2', '9x^2-6x',
+      'x^2+5x+6', 'x^2-7x+12', 'x^2+2x-15', 'x^2+7x+10', 'x^2-x-12', 'x^2+7x+12', 'x^2-x-6', 'x^2+9x+20', 'x^2-3x-10', 'x^2-8x+15', 'x^2+3x-18', 'x^2+8x+12', 'x^2-2x-8', 'x^2+x-20',
+      'x^2-49', 'x^2-64', 'x^2+14x+49', 'x^2+10x+25', '4y^2-12y+9', 'x^2+6x+9', '9a^2-16', 'x^2-81', '3x^2-12', '2x^3-18x', '3a^2-27', 'x^2-36', '4x^2-25', 'x^2-12x+36', '5x^2-45', 'x^2-16x+64', '2x^2-50', 'x^2-25', 'x^2-9', 'x^2+8x+16',
+      '(x^2-9)/(x^2+3x)', '(4x-8)/(x^2-4)', '(x^2+10x+25)/(x^2-25)', '(x^2-9)/(x^2+6x+9)', '(3x^2-12)/(x^2+4x+4)', '(x^2-16)/(x^2+4x)', '(x^2-4)/(x^2-4x+4)', '(2x+6)/(x^2-9)', '(x^2+5x)/(x^2-25)', '(x^2-4)/(x^2+2x)', '(3x+6)/(x^2-4)', '(x^2-6x+9)/(x^2-9)',
+      '3/(x-2)+2/(x+2)', '2/x+3/(x+1)', '5/(x-3)-2/(x+3)', '6/(x^2-9)+1/(x+3)', '4/(x^2-4)+1/(x+2)', '2x/(x^2-4)-1/(x-2)', '3/(x+1)+2/(x-2)', '4/(x-1)-3/(x+2)', '2/(x+3)+1/(x-1)', '3/(x-4)-1/(x+1)', '8/(x^2-16)+1/(x+4)', '2/(x+2)+3/(x-1)', '2/(x-1)+3/(x+2)', '4/(x+1)-2/(x-3)', '4/(x^2-4)+3/(x+2)',
+      /* Clips und Gesamttest, soweit oben nicht schon genannt */
+      '2x+3+x+1', '3x+5+4x-2', '6-(2x-4)', '3(x+2)', '-2(x-5)', '4(x+3)', '2(x+3)', '(x+1)(x+4)', '(3x-1)^2', '(x+5)(x-5)', '5/(x+1)-2/(x-1)', '(2x-3)(x+5)', '3(2x-1)-(4x-5)',
+      /* nach der Prüfung vom 24.12.2026 (maschineller Abgleich, pruefe_sperre.mjs) */
+      '(x+1)/(x^2-9)', '(x+1)/(x^2-16)', 'x^2-100', 'x^2+10x+16', '(2x+1)^2', '(2x+1)(2x-1)', '2/(x-3)-12/(x^2-9)', '(2x-3)^2',
+      '2x-(3x-3)', '5(x+3)-2(x-3)', '(x-3)(x+1)', '(x-3)(x+4)', '(x-2)(x+4)', '(x+2)(x-1)', '(x+2)(x+4)', '(3x-6)(x-2)',
+      '(3x-3)(x+2)', '(x+4)(x-4)', '(x+1)(x-1)', '(x+1)^2', '(x-2)^2', '(4x-5)^2', '(x-9)^2', '(2x+3)(2x-3)', '(x+2)(x-2)',
+      '(x+2)^2', '(3x+2)(3x-2)', '3x+9', '2x^2-2x', '5x-5', '2x-6', '8x-4', '2x+4', '6x-3', '2x+8', '4x+2', '2x-8', '3x+3',
+      '2x^2+6x', '6x-8', '3x-3', '8x+2', '3x+21', '2x-2', '6x-4', '(x-1)/(x^2-1)', '(2x)/(x^2+2x)', '(x+4)/(x^2+5x+4)',
+      '(x^2-4)/(x^2+4x+4)', '(x^2+4x+4)/(2x+4)', '(2x-4)/(x^2-4)', '4/(x+3)-2/(x-3)'
+    ].map(function(s){ var L = lies(aufX(s)); if (!L.w) throw new Error('SPERRE unlesbar: ' + s); return L.w; });
+    /* Verglichen wird der Wert, und zwar unabhängig vom Namen der Variablen: (y + 2)(y − 2) ist dieselbe Aufgabe
+       wie (x + 2)(x − 2). Terme mit genau einem Buchstaben werden darum vor dem Vergleich auf x umgeschrieben. */
+    function aufX(t){ var b = String(t).match(/[a-z]/g) || [], e = b.filter(function(c, i){ return b.indexOf(c) === i; }); return e.length === 1 ? String(t).replace(/[a-z]/g, 'x') : String(t); }
+    function gesperrt(A){ if (!A.term) return false; var w = lies(aufX(A.term)).w; return SPERRE.some(function(s){ return gleich(s, w); }); }
+    window.__lpTerme = { lies: lies, gleich: gleich, aufX: aufX, gesperrt: function(t){ return gesperrt({ term: t }); }, fertig: function(t){ return summenform(lies(t)) === null; } };   // Testhaken (pruefe_sperre.mjs)
+
+    /* Typen mit Termeingabe: neu() liefert { term (Aufgabenterm), text, soll, form, falsch: [[Term, Meldung, Stichwort]], tipp, weg }. */
+    function kandidaten(A){
+      var S = lies(A.soll).w, aus = [];
+      A.falsch.forEach(function(k){
+        var w = lies(k[0]).w;
+        if (!gleich(w, S) && !aus.some(function(q){ return gleich(lies(q[0]).w, w); })) aus.push(k);
+      });
+      return aus;
+    }
+    function termTyp(neu){
+      return { felder: ['t'], muster: '\\(=\\) {t}', roh: true, neu: neu,
+        eingabe: function(A){ return { t: A.soll }; },
+        fehler: function(A){ return kandidaten(A).map(function(k){ return [{ t: k[0] }, k[2]]; }); },
+        pruefen: function(A, e){
+          var E_ = lies(String(e.t)), S = lies(A.soll);
+          if (E_.leer) return '~Gib einen Term ein.';
+          if (E_.fehler) return '~' + E_.fehler;
+          if (!gleich(E_.w, S.w)){
+            var k = kandidaten(A);
+            for (var i = 0; i < k.length; i++) if (gleich(E_.w, lies(k[i][0]).w)) return k[i][1];
+            return A.tipp;
+          }
+          return A.form === 'summe' ? summenform(E_) : A.form === 'produkt' ? produktform(E_, S) : null;
+        },
+        loesung: function(A){ return A.weg; } };
+    }
+    /* Typen mit Bruch in zwei Feldern: neu() liefert { term, text, z, n, falsch: [[Zähler, Nenner, Meldung, Stichwort]], tipp, weg }. */
+    function bruchKandidaten(A){
+      var S = lies('(' + A.z + ')/(' + A.n + ')').w, aus = [];
+      A.falsch.forEach(function(k){
+        var w = lies('(' + k[0] + ')/(' + k[1] + ')').w;
+        if (!gleich(w, S) && !aus.some(function(q){ return gleich(lies('(' + q[0] + ')/(' + q[1] + ')').w, w); })) aus.push(k);
+      });
+      return aus;
+    }
+    function bruchTyp(neu){
+      return { felder: ['z', 'n'], muster: '\\(=\\) Zähler {z} &nbsp;durch Nenner {n}', roh: true, neu: neu,
+        eingabe: function(A){ return { z: A.z, n: A.n }; },
+        fehler: function(A){ return bruchKandidaten(A).map(function(k){ return [{ z: k[0], n: k[1] }, k[3]]; }); },
+        pruefen: function(A, e){
+          var f = bruchPruefen(String(e.z), String(e.n), A.z, A.n, bruchKandidaten(A), A.tipp);
+          return f;
+        },
+        loesung: function(A){ return A.weg; } };
+    }
+
+    var TYPEN = {
+      /* ── Kapitel 1 ─────────────────────────────────────────────── */
+      'zusammenfassen': termTyp(function(){
+        var a, b, c, d, e, glieder, soll, falsch, v = zufall(['x', 'x', 'a', 'y']);
+        if (Math.random() < 0.5){
+          do { a = ohne0(-9, 9); c = ohne0(-9, 9); b = ohne0(-12, 12); d = ohne0(-12, 12); } while (a + c === 0 || b + d === 0 || a + c === 1 && b + d === 1);
+          glieder = [[a, v], [b, ''], [c, v], [d, '']]; if (Math.random() < 0.5) glieder = [[a, v], [c, v], [b, ''], [d, '']].reverse();
+          if (glieder[0][0] < 0 && Math.random() < 0.6) glieder.reverse();
+          soll = summe([[a + c, v], [b + d, '']]);
+          falsch = [[summe([[a + b + c + d, v]]), 'Nur gleichartige Glieder lassen sich zusammenfassen: Die Zahlen ohne \\(' + v + '\\) bleiben für sich.', 'gleichartige'],
+            [summe([[Math.abs(a) + Math.abs(c), v], [b + d, '']]), 'Vorzeichen: Das Zeichen vor einem Glied gehört zu ihm. Rechne \\(' + tz(a) + ' ' + (c < 0 ? '-' : '+') + ' ' + Math.abs(c) + '\\) für die \\(' + v + '\\)-Glieder.', 'Vorzeichen']];
+        } else {
+          do { a = ohne0(-6, 6); c = ohne0(-6, 6); b = ohne0(-9, 9); d = ohne0(-9, 9); e = ohne0(-9, 9); } while (a + c === 0 || b + d === 0);
+          glieder = [[a, v + '^2'], [b, v], [c, v + '^2'], [d, v], [e, '']];
+          if (glieder[0][0] < 0){ glieder = [[b, v], [a, v + '^2'], [e, ''], [d, v], [c, v + '^2']]; if (b < 0) glieder = [[e, ''], [b, v], [a, v + '^2'], [d, v], [c, v + '^2']]; }
+          soll = summe([[a + c, v + '^2'], [b + d, v], [e, '']]);
+          falsch = [[summe([[a + b + c + d, v + '^2'], [e, '']]), '\\(' + v + '^2\\) und \\(' + v + '\\) sind nicht gleichartige Glieder. Fass sie getrennt zusammen.', 'gleichartige'],
+            [summe([[a + c, v + '^4'], [b + d, v + '^2'], [e, '']]), 'Beim Addieren bleibt die Potenz, wie sie ist: \\(' + v + '^2 + ' + v + '^2 = 2' + v + '^2\\), nicht \\(' + v + '^4\\).', 'bleibt die Potenz']];
+        }
+        var term = summe(glieder);
+        return { term: term, text: 'Vereinfache \\(' + tx(term) + '\\).', soll: soll, form: 'summe', falsch: falsch,
+          tipp: 'Ordne zuerst: gleichartige Glieder nebeneinander, jedes mit seinem Vorzeichen. Dann fass sie zusammen.', weg: tx(term) + ' = ' + tx(soll) };
+      }),
+      'minusklammer': termTyp(function(){
+        var p = ohne0(2, 12), b = ohne0(-6, 6), c = ohne0(-9, 9), vorn, soll, falsch, term, q = 0;
+        if (b === 1 || b === -1) b = 2 * b;
+        if (Math.random() < 0.5){ vorn = String(p); soll = summe([[-b, 'x'], [p - c, '']]); if (p - c === 0){ p += 1; vorn = String(p); soll = summe([[-b, 'x'], [p - c, '']]); }
+          falsch = [[summe([[-b, 'x'], [p + c, '']]), 'Das Minus vor der Klammer kehrt <b>jedes</b> Vorzeichen in der Klammer, auch das von \\(' + tz(c) + '\\).', 'jedes'],
+            [summe([[b, 'x'], [p + c, '']]), 'Minus vor der Klammer: Beim Auflösen kehren alle Vorzeichen in der Klammer. Aus \\(' + tx(lin(b, c)) + '\\) wird \\(' + tx(lin(-b, -c)) + '\\).', 'kehren']];
+        } else { q = p; if (q === b) q += 1; vorn = q + 'x'; soll = summe([[q - b, 'x'], [-c, '']]);
+          falsch = [[summe([[q - b, 'x'], [c, '']]), 'Das Minus vor der Klammer kehrt <b>jedes</b> Vorzeichen in der Klammer, auch das von \\(' + tz(c) + '\\).', 'jedes'],
+            [summe([[q + b, 'x'], [c, '']]), 'Minus vor der Klammer: Beim Auflösen kehren alle Vorzeichen in der Klammer. Aus \\(' + tx(lin(b, c)) + '\\) wird \\(' + tx(lin(-b, -c)) + '\\).', 'kehren']];
+        }
+        term = vorn + ' - (' + lin(b, c) + ')';
+        return { term: term, text: 'Löse die Klammer auf und vereinfache: \\(' + tx(term) + '\\).', soll: soll, form: 'summe', falsch: falsch,
+          tipp: 'Schreib zuerst die Zeile ohne Klammer hin — jedes Vorzeichen in der Klammer gekehrt — und fass dann zusammen.',
+          weg: tx(term) + ' = ' + tx(vorn + (b > 0 ? ' - ' : ' + ') + Math.abs(b) + 'x' + (c > 0 ? ' - ' : ' + ') + Math.abs(c)) + ' = ' + tx(soll) };
+      }),
+      'faktor-klammer': termTyp(function(){
+        var a, b, c, d, e, f;
+        do { a = zufallG(2, 5); b = zufallG(1, 4); c = ohne0(-6, 6); d = zufallG(2, 5); e = zufallG(1, 3); f = ohne0(-6, 6); } while (a * b === d * e || a * c === d * f);
+        var term = a + '(' + lin(b, c) + ') - ' + d + '(' + lin(e, f) + ')';
+        var soll = summe([[a * b - d * e, 'x'], [a * c - d * f, '']]);
+        return { term: term, text: 'Löse die Klammern auf und vereinfache: \\(' + tx(term) + '\\).', soll: soll, form: 'summe',
+          falsch: [[summe([[a * b - d * e, 'x'], [a * c + d * f, '']]), 'Vorzeichen bei der zweiten Klammer: \\(-' + d + ' \\cdot ' + (f < 0 ? '(' + f + ')' : f) + ' = ' + tz(-d * f) + '\\). Das Minus gehört zum Faktor.', 'Vorzeichen'],
+            [summe([[a * b - d * e, 'x'], [c - f, '']]), 'Der Faktor multipliziert <b>jedes</b> Glied der Klammer, auch die Zahl: \\(' + a + ' \\cdot ' + (c < 0 ? '(' + c + ')' : c) + ' = ' + tz(a * c) + '\\).', 'jedes'],
+            [summe([[a * b - d * e, 'x'], [a * c - f, '']]), 'Auch in der zweiten Klammer wird jedes Glied multipliziert: \\(-' + d + ' \\cdot ' + (f < 0 ? '(' + f + ')' : f) + ' = ' + tz(-d * f) + '\\).', 'jedes']],
+          tipp: 'Multipliziere zuerst jede Klammer aus (vier Produkte), dann fass zusammen.',
+          weg: tx(term) + ' = ' + tx(summe([[a * b, 'x'], [a * c, ''], [-d * e, 'x'], [-d * f, '']])) + ' = ' + tx(soll) };
+      }),
+      /* ── Kapitel 2 ─────────────────────────────────────────────── */
+      'ausmultiplizieren': termTyp(function(){
+        var a, b, c, d;
+        do { a = zufall([1, 1, 1, 2, 3]); c = zufall([1, 1, 2]); b = ohne0(-7, 7); d = ohne0(-7, 7); } while (a * d + b * c === 0 || (a === c && b === d));
+        var term = '(' + lin(a, b) + ')(' + lin(c, d) + ')', soll = quad(a * c, a * d + b * c, b * d);
+        return { term: term, text: 'Multipliziere aus und fass zusammen: \\(' + tx(term) + '\\).', soll: soll, form: 'summe',
+          falsch: [[quad(a * c, 0, b * d), 'Es fehlen die gemischten Produkte: jedes Glied der ersten Klammer mit jedem der zweiten — das gibt vier Produkte.', 'jedes Glied'],
+            [quad(a * c, a * d + b * c, -b * d), 'Vorzeichen beim letzten Glied: \\(' + (b < 0 ? '(' + b + ')' : b) + ' \\cdot ' + (d < 0 ? '(' + d + ')' : d) + ' = ' + tz(b * d) + '\\).', 'Vorzeichen'],
+            [quad(a * c, Math.abs(a * d) + Math.abs(b * c), b * d), 'Vorzeichen bei den gemischten Produkten: \\(' + tx(summe([[a * d, 'x'], [b * c, 'x']])) + ' = ' + tx(summe([[a * d + b * c, 'x']])) + '\\).', 'Vorzeichen']],
+          tipp: 'Schreib alle vier Produkte hin, bevor du zusammenfasst.',
+          weg: tx(term) + ' = ' + tx(summe([[a * c, 'x^2'], [a * d, 'x'], [b * c, 'x'], [b * d, '']])) + ' = ' + tx(soll) };
+      }),
+      'binom': termTyp(function(){
+        var art = zufall([1, 2, 2, 3]), a = zufall([1, 1, 2, 3, 4, 5]), b = zufallG(1, 9), v = zufall(['x', 'x', 'a', 'y']), term, soll, falsch, weg;
+        var av = (a === 1 ? '' : a) + v, a2 = a * a, m = 2 * a * b, b2 = b * b;
+        function q(p, r, s){ return summe([[p, v + '^2'], [r, v], [s, '']]); }
+        if (art === 3){
+          term = '(' + av + ' + ' + b + ')(' + av + ' - ' + b + ')'; soll = q(a2, 0, -b2);
+          falsch = [[q(a2, 0, b2), 'Plus mal Minus: \\(' + b + ' \\cdot (-' + b + ') = -' + b2 + '\\). Die 3. binomische Formel gibt eine <b>Differenz</b> \\(a^2 - b^2\\).', 'Differenz'],
+            [q(a2, -m, b2), 'Das wäre \\((' + av + ' - ' + b + ')^2\\). Hier unterscheiden sich die Klammern im Vorzeichen: Die gemischten Produkte heben sich auf.', 'heben sich auf'],
+            [q(a, 0, -b2), 'Auch der Faktor vor \\(' + v + '\\) wird quadriert: \\((' + av + ')^2 = ' + a2 + v + '^2\\).', 'quadriert']];
+          weg = tx(term) + ' = ' + (a === 1 ? v + '^2' : '(' + av + ')^2') + ' - ' + b + '^2 = ' + tx(soll);
+        } else {
+          var s = art === 1 ? 1 : -1;
+          term = '(' + av + (s > 0 ? ' + ' : ' - ') + b + ')^2'; soll = q(a2, s * m, b2);
+          falsch = [[q(a2, 0, b2), 'Es fehlt das doppelte Produkt \\(2 \\cdot ' + av + ' \\cdot ' + b + '\\) — das mittlere Glied.', 'mittlere'],
+            [q(a2, 0, s * b2), 'Es fehlt das doppelte Produkt \\(2 \\cdot ' + av + ' \\cdot ' + b + '\\) — das mittlere Glied. Und \\(b^2\\) ist immer positiv.', 'mittlere'],
+            [q(a2, s * m / 2, b2), 'Das mittlere Glied ist das <b>doppelte</b> Produkt: \\(2 \\cdot ' + av + ' \\cdot ' + b + ' = ' + m + v + '\\).', 'doppelte'],
+            [q(a2, s * m, -b2), '\\(b^2 = ' + b + '^2 = ' + b2 + '\\) ist positiv; das Minus steht nur vor dem doppelten Produkt.', 'positiv'],
+            [q(a, s * m, b2), 'Auch der Faktor vor \\(' + v + '\\) wird quadriert: \\((' + av + ')^2 = ' + a2 + v + '^2\\).', 'quadriert'],
+            [q(a2, s * m, 2 * b), '\\(b^2 = ' + b + ' \\cdot ' + b + ' = ' + b2 + '\\), nicht \\(2 \\cdot ' + b + '\\).', 'nicht']];
+          weg = tx(term) + ' = ' + (a === 1 ? v + '^2 ' : '(' + av + ')^2 ') + (s > 0 ? '+' : '-') + ' 2 \\cdot ' + av + ' \\cdot ' + b + ' + ' + b + '^2 = ' + tx(soll);
+        }
+        return { term: term, text: 'Multipliziere mit der passenden binomischen Formel aus: \\(' + tx(term) + '\\).', soll: soll, form: 'summe', falsch: falsch,
+          tipp: 'Welche Formel passt? Bestimme zuerst \\(a\\) und \\(b\\), dann setz ein.', weg: weg };
+      }),
+      /* ── Kapitel 3 ─────────────────────────────────────────────── */
+      'ausklammern': termTyp(function(){
+        var k, m, a, b;
+        do { k = zufallG(2, 6); m = zufall([0, 1, 1, 2]); a = zufallG(1, 5); b = ohne0(-7, 7); } while (ggT(a, b) !== 1);
+        var xm = m === 0 ? '' : m === 1 ? 'x' : 'x^2', hoch = function(e){ return e === 0 ? '' : e === 1 ? 'x' : 'x^' + e; };
+        var term = summe([[k * a, hoch(m + 1)], [k * b, hoch(m)]]), soll = k + xm + '(' + lin(a, b) + ')';
+        return { term: term, text: 'Klammere den grössten gemeinsamen Faktor aus: \\(' + tx(term) + '\\).', soll: soll, form: 'produkt',
+          falsch: [[k + xm + '(' + lin(a, k * b) + ')', 'Auch das zweite Glied wird durch den ausgeklammerten Faktor geteilt: \\(' + tz(k * b) + ' : ' + k + ' = ' + tz(b) + '\\).', 'zweite Glied'],
+            [k + xm + '(' + lin(k * a, b) + ')', 'Auch das erste Glied wird durch den ausgeklammerten Faktor geteilt: \\(' + k * a + ' : ' + k + ' = ' + a + '\\).', 'erste Glied']],
+          tipp: 'Kontrolle durch Ausmultiplizieren: Es muss wieder der Ausgangsterm entstehen.', weg: tx(term) + ' = ' + tx(soll) };
+      }),
+      'zweiklammer': termTyp(function(){
+        var r, s;
+        do { r = ohne0(-9, 9); s = ohne0(-9, 9); } while (r + s === 0 || r === s || Math.abs(r * s) > 40);
+        var term = quad(1, r + s, r * s), soll = '(' + xp(r) + ')(' + xp(s) + ')';
+        return { term: term, text: 'Faktorisiere mit dem Zweiklammersatz: \\(' + tx(term) + '\\).', soll: soll, form: 'produkt',
+          falsch: [['(' + xp(-r) + ')(' + xp(-s) + ')', 'Das Produkt der beiden Zahlen stimmt, aber ihre Summe ist \\(' + tz(-r - s) + '\\) statt \\(' + tz(r + s) + '\\): Kehr beide Vorzeichen.', 'Summe'],
+            ['(' + xp(-r) + ')(' + xp(s) + ')', 'Multiplizier zur Kontrolle aus: Das Produkt der beiden Zahlen muss \\(' + tz(r * s) + '\\) sein, bei dir ist es \\(' + tz(-r * s) + '\\).', 'Produkt'],
+            ['(' + xp(r) + ')(' + xp(-s) + ')', 'Multiplizier zur Kontrolle aus: Das Produkt der beiden Zahlen muss \\(' + tz(r * s) + '\\) sein, bei dir ist es \\(' + tz(-r * s) + '\\).', 'Produkt']],
+          tipp: 'Gesucht sind zwei Zahlen mit Summe \\(' + tz(r + s) + '\\) und Produkt \\(' + tz(r * s) + '\\). Geh die Teilerpaare von \\(' + tz(r * s) + '\\) durch.',
+          weg: tz(r) + ' + ' + (s < 0 ? '(' + s + ')' : s) + ' = ' + tz(r + s) + ',\\ ' + tz(r) + ' \\cdot ' + (s < 0 ? '(' + s + ')' : s) + ' = ' + tz(r * s) + ':\\quad ' + tx(term) + ' = ' + tx(soll) };
+      }),
+      'binom-rueck': termTyp(function(){
+        /* Wurfraum (Prüfung 24.12.2026, M8): b bis 12, bei der Differenz zweier Quadrate a bis 5; a und b teilerfremd
+           (sonst wäre zuerst auszuklammern). Statt bei gemeinsamem Teiler auf a = 1 zurückzufallen — das häufte
+           x² − b² —, wird b neu gewürfelt. Rund 115 verschiedene Aufgaben vor Abzug der Sperrliste. */
+        var art = zufall([1, 2, 3, 3, 4]), a = zufall([1, 1, 2, 3]), b, k = zufall([2, 3, 5, 7]), term, soll, falsch;
+        if (art === 3) a = zufall([1, 2, 3, 4, 5]);
+        do { b = zufallG(2, 12); } while (ggT(a, b) !== 1);
+        var ax = (a === 1 ? '' : a) + 'x';
+        if (art === 1 || art === 2){
+          var s = art === 1 ? 1 : -1, kl = '(' + ax + (s > 0 ? ' + ' : ' - ') + b + ')';
+          term = quad(a * a, s * 2 * a * b, b * b); soll = kl + '^2';
+          falsch = [['(' + ax + ' + ' + b + ')(' + ax + ' - ' + b + ')', 'Das gibt \\(' + tx(quad(a * a, 0, -b * b)) + '\\) — nur zwei Glieder. Hier stehen drei Glieder: ein Quadrat einer Klammer.', 'drei Glieder'],
+            ['(' + ax + (s > 0 ? ' - ' : ' + ') + b + ')^2', 'Vorzeichen: Das mittlere Glied \\(' + tx(summe([[s * 2 * a * b, 'x']])) + '\\) bestimmt das Zeichen in der Klammer.', 'Vorzeichen']];
+        } else if (art === 3){
+          term = quad(a * a, 0, -b * b); soll = '(' + ax + ' + ' + b + ')(' + ax + ' - ' + b + ')';
+          falsch = [['(' + ax + ' - ' + b + ')^2', 'Das gibt ein mittleres Glied: \\(' + tx(quad(a * a, -2 * a * b, b * b)) + '\\). Eine Differenz zweier Quadrate zerfällt in \\((a + b)(a - b)\\).', 'mittleres Glied'],
+            ['(' + ax + ' + ' + b + ')^2', 'Das gibt ein mittleres Glied: \\(' + tx(quad(a * a, 2 * a * b, b * b)) + '\\). Eine Differenz zweier Quadrate zerfällt in \\((a + b)(a - b)\\).', 'mittleres Glied']];
+        } else {
+          b = zufallG(2, 8);
+          term = quad(k, 0, -k * b * b); soll = k + '(x + ' + b + ')(x - ' + b + ')';
+          falsch = [['(x + ' + b + ')(x - ' + b + ')', 'Der ausgeklammerte Faktor \\(' + k + '\\) bleibt vor dem Produkt stehen.', 'bleibt'],
+            [k + '(x - ' + b + ')^2', 'In der Klammer steht nach dem Ausklammern \\(x^2 - ' + b * b + '\\): eine Differenz zweier Quadrate, also \\((x + ' + b + ')(x - ' + b + ')\\).', 'Differenz']];
+        }
+        return { term: term, text: 'Faktorisiere vollständig: \\(' + tx(term) + '\\).', soll: soll, form: 'produkt', falsch: falsch,
+          tipp: 'Erster Blick: gemeinsamer Faktor? Dann: zwei Glieder → Differenz zweier Quadrate, drei Glieder → Quadrat einer Klammer. Kontrolle durch Ausmultiplizieren.',
+          weg: tx(term) + ' = ' + tx(soll) };
+      }),
+      /* ── Kapitel 4 ─────────────────────────────────────────────── */
+      'defmenge': { felder: ['d'], muster: '\\(D = \\mathbb{R} \\setminus\\) { {d} }', roh: true,
+        neu: function(){
+          var art = zufall([1, 2, 3]), p = zufallG(1, 9), q, nenner, d, fakt, zaehler = zufall(['x + 1', '2x', '3', 'x - 1', '5x', 'x + 4']);
+          if (art === 1){ nenner = quad(1, 0, -p * p); d = [-p, p]; fakt = '(x + ' + p + ')(x - ' + p + ')'; }
+          else if (art === 2){ p = ohne0(-9, 9); nenner = quad(1, p, 0); d = [0, -p]; fakt = 'x(' + xp(p) + ')'; }
+          else { do { p = ohne0(-7, 7); q = ohne0(-7, 7); } while (p === q || p + q === 0); nenner = quad(1, -(p + q), p * q); d = [p, q]; fakt = '(' + xp(-p) + ')(' + xp(-q) + ')'; }
+          var term = '(' + zaehler + ')/(' + nenner + ')';
+          return { term: term, art: art, dsoll: d, fakt: fakt, text: 'Bestimme die Definitionsmenge von \\(' + tx(term) + '\\). Gib die ausgeschlossenen Zahlen an.' }; },
+        eingabe: function(A){ return { d: dText(A.dsoll) }; },
+        fehler: function(A){
+          var k = [[{ d: String(A.dsoll[0]) }, 'jeder Faktor'], [{ d: dText(A.dsoll.map(function(v){ return -v; })) }, 'Vorzeichen']];
+          if (A.art === 1) k.pop();
+          if (A.art === 2) k[1] = [{ d: dText([0, -A.dsoll[1]]) }, 'Vorzeichen'];
+          return k; },
+        pruefen: function(A, e){
+          var m = menge(String(e.d));
+          if (m.leer || m.kaputt) return '~Gib die ausgeschlossenen Zahlen mit Strichpunkt getrennt ein, zum Beispiel <code>-3; 0</code>.';
+          if (mengeGleich(m, A.dsoll)) return null;
+          if (m.werte.length < A.dsoll.length && m.werte.every(function(w){ return A.dsoll.some(function(v){ return gl(v, w); }); })) return 'Es fehlt eine Zahl: Der Nenner ist \\(' + tx(A.fakt) + '\\), und jeder Faktor kann null werden.';
+          if (m.werte.every(function(w){ return A.dsoll.some(function(v){ return gl(Math.abs(v), Math.abs(w)); }); })) return 'Vorzeichen: Der Nenner ist \\(' + tx(A.fakt) + '\\). Setz jeden Faktor gleich null und löse nach \\(x\\) auf.';
+          return 'Faktorisiere den Nenner: \\(' + tx(A.fakt) + '\\). Wo wird ein Faktor null?'; },
+        loesung: function(A){ return tx(A.term.split('/')[1].replace(/^\(|\)$/g, '')) + ' = ' + tx(A.fakt) + ' = 0 \\ \\Rightarrow\\ ' + dTex(A.dsoll); } },
+      'kuerzen': bruchTyp(function(){
+        var art = zufall([1, 2, 3, 4]), p = zufallG(2, 9), k = zufallG(2, 6), s = zufall([1, -1]), term, z_, n_, falsch, weg;
+        var plus = '(x + ' + p + ')', minus = '(x - ' + p + ')', A_ = s > 0 ? plus : minus, B_ = s > 0 ? minus : plus;
+        if (art === 1){        // (x² − p²)/(x² ± 2px + p²)
+          term = '(' + quad(1, 0, -p * p) + ')/(' + quad(1, s * 2 * p, p * p) + ')'; z_ = xp(-s * p); n_ = xp(s * p);
+          falsch = [['-' + p * p, summe([[s * 2 * p, 'x'], [p * p, '']]), 'Aus Summen kürzt man nicht: \\(x^2\\) ist oben und unten nur ein Summand. Zuerst faktorisieren, dann gemeinsame Faktoren kürzen.', 'Faktoren'],
+            ['1', '1', 'Zähler und Nenner sind verschieden: oben eine Differenz zweier Quadrate, unten das Quadrat einer Klammer. Es bleibt ein Bruch.', 'verschieden']];
+          weg = tx(term) + ' = ' + tx('(' + plus + minus + ')/(' + A_ + '^2)') + ' = ' + tx('(' + z_ + ')/(' + n_ + ')');
+        } else if (art === 2){ // (kx ± kp)/(x² − p²)
+          term = '(' + lin(k, s * k * p) + ')/(' + quad(1, 0, -p * p) + ')'; z_ = String(k); n_ = xp(-s * p);
+          falsch = [[String(k), xp(s * p), 'Gekürzt wird der Faktor \\(' + tx(A_) + '\\); im Nenner bleibt \\(' + tx(B_) + '\\).', 'bleibt'],
+            [lin(k, s * k), summe([[1, 'x^2'], [-p, '']]), 'Aus Summen kürzt man nicht. Klammere oben \\(' + k + '\\) aus und zerlege den Nenner in \\((x + ' + p + ')(x - ' + p + ')\\).', 'Summen']];
+          weg = tx(term) + ' = ' + tx('(' + k + A_ + ')/(' + plus + minus + ')') + ' = ' + tx(z_ + '/(' + n_ + ')');
+        } else if (art === 3){ // (x² ± px)/(x² − p²)
+          term = '(' + quad(1, s * p, 0) + ')/(' + quad(1, 0, -p * p) + ')'; z_ = 'x'; n_ = xp(-s * p);
+          falsch = [['x', xp(s * p), 'Gekürzt wird der Faktor \\(' + tx(A_) + '\\); im Nenner bleibt \\(' + tx(B_) + '\\).', 'bleibt'],
+            [summe([[s * p, 'x']]), String(-p * p), 'Aus Summen kürzt man nicht: \\(x^2\\) ist oben und unten nur ein Summand. Klammere oben \\(x\\) aus.', 'Summen']];
+          weg = tx(term) + ' = ' + tx('(x' + A_ + ')/(' + plus + minus + ')') + ' = ' + tx('x/(' + n_ + ')');
+        } else {               // (x² ± 2px + p²)/(kx ± kp)
+          term = '(' + quad(1, s * 2 * p, p * p) + ')/(' + lin(k, s * k * p) + ')'; z_ = xp(s * p); n_ = String(k);
+          falsch = [['1', String(k), 'Im Zähler steht der Faktor \\(' + tx(A_) + '\\) zweimal. Einer wird gekürzt, einer bleibt.', 'zweimal'],
+            [xp(s * 2 * p), String(k), 'Aus Summen kürzt man nicht. Zerlege den Zähler in \\(' + tx(A_ + '^2') + '\\) und klammere unten \\(' + k + '\\) aus.', 'Summen']];
+          weg = tx(term) + ' = ' + tx('(' + A_ + '^2)/(' + k + A_ + ')') + ' = ' + tx('(' + z_ + ')/' + n_);
+        }
+        return { term: term, text: 'Kürze vollständig: \\(' + tx(term) + '\\).', z: z_, n: n_, falsch: falsch,
+          tipp: 'Faktorisiere Zähler und Nenner und kürze dann die gemeinsamen Faktoren.', weg: weg };
+      }),
+      /* ── Kapitel 5 ─────────────────────────────────────────────── */
+      'bruch-add': bruchTyp(function(){
+        var a, b, p, q, s = zufall([1, -1, -1]);
+        do { a = zufallG(1, 6); b = zufallG(1, 6); p = ohne0(-6, 6); q = ohne0(-6, 6); } while (p === q || a + s * b === 0 || a * q + s * b * p === 0);
+        var term = a + '/(' + xp(p) + ') ' + (s > 0 ? '+' : '-') + ' ' + b + '/(' + xp(q) + ')';
+        var z_ = lin(a + s * b, a * q + s * b * p), n_ = '(' + xp(p) + ')(' + xp(q) + ')';
+        var falsch = [[String(a + s * b), n_, 'Die Zähler müssen mit erweitert werden: Der erste Bruch wird mit \\(' + tx('(' + xp(q) + ')') + '\\) erweitert, der zweite mit \\(' + tx('(' + xp(p) + ')') + '\\).', 'erweitert'],
+          [String(a + s * b), lin(2, p + q), 'Brüche ' + (s > 0 ? 'addiert man nicht «Zähler plus Zähler, Nenner plus Nenner»' : 'subtrahiert man nicht, indem man Zähler und Nenner einzeln verrechnet') + '. Bring beide auf den Hauptnenner \\(' + tx(n_) + '\\).', 'Hauptnenner']];
+        if (s < 0) falsch.push([String(a - b), String(p - q), 'Brüche subtrahiert man nicht «Zähler minus Zähler, Nenner minus Nenner». Bring beide auf den Hauptnenner \\(' + tx(n_) + '\\).', 'Hauptnenner']);
+        if (s < 0) falsch.push([lin(a - b, a * q + b * p), n_, 'Vorzeichen: Das Minus gilt für den ganzen zweiten Zähler \\(' + b + tx('(' + xp(p) + ')') + '\\), also \\(-' + b + ' \\cdot ' + (p < 0 ? '(' + p + ')' : p) + ' = ' + tz(-b * p) + '\\).', 'Vorzeichen']);
+        return { term: term, text: (s > 0 ? 'Addiere' : 'Subtrahiere') + ': \\(' + tx(term) + '\\). Den Nenner kannst du als Produkt stehen lassen.', z: z_, n: n_, falsch: falsch,
+          tipp: 'Hauptnenner \\(' + tx(n_) + '\\): Erweitere jeden Bruch mit dem fehlenden Faktor, dann fass die Zähler zusammen.',
+          weg: tx(term) + ' = \\dfrac{' + a + tx('(' + xp(q) + ')') + (s > 0 ? ' + ' : ' - ') + b + tx('(' + xp(p) + ')') + '}{' + tx(n_) + '} = ' + tx('(' + z_ + ')/(' + n_ + ')') };
+      }),
+      'bruch-hn': bruchTyp(function(){
+        var a, b, p, s = zufall([1, -1]), v = zufall([1, 1, -1]);       // a/(x² − p²) ± b/(x + s·p)
+        a = zufallG(1, 9); b = zufallG(1, 4); p = zufallG(1, 6);
+        // Zähler: a ± b(x − s·p) = ±b·x + (a ∓ b·s·p). Kürzbar wäre der Bruch, wenn der Zähler bei x = ±p null würde — dann a erhöhen.
+        var c1 = v * b, c0 = a - v * b * s * p;
+        while (c1 * (-s * p) + c0 === 0 || c1 * (s * p) + c0 === 0){ a += 1; c0 = a - v * b * s * p; }
+        var term = a + '/(' + quad(1, 0, -p * p) + ') ' + (v > 0 ? '+' : '-') + ' ' + b + '/(' + xp(s * p) + ')';
+        var z_ = lin(c1, c0), n_ = '(x + ' + p + ')(x - ' + p + ')';
+        var falsch = [[String(a + v * b), n_, 'Der zweite Bruch muss mit \\(' + tx('(' + xp(-s * p) + ')') + '\\) erweitert werden — auch sein Zähler.', 'erweitert'],
+          // Bei der Subtraktion fallen zwei Fehler auf denselben Zähler: falscher Erweiterungsfaktor und Minus nur
+          // auf das erste Glied. Die Meldung nennt dann beide.
+          [lin(c1, a + v * b * s * p), n_, v > 0
+            ? 'Erweitert wird mit dem Faktor, der dem zweiten Nenner <b>fehlt</b>: \\(' + tx('(' + xp(-s * p) + ')') + '\\), nicht \\(' + tx('(' + xp(s * p) + ')') + '\\).'
+            : 'Zwei mögliche Ursachen. Entweder gilt das Minus nicht für den ganzen zweiten Zähler \\(' + (b === 1 ? '' : b) + tx('(' + xp(-s * p) + ')') + '\\): \\(-' + b + ' \\cdot ' + (-s * p < 0 ? '(' + (-s * p) + ')' : -s * p) + ' = ' + tz(b * s * p) + '\\). Oder du hast mit \\(' + tx('(' + xp(s * p) + ')') + '\\) erweitert statt mit dem Faktor, der dem zweiten Nenner <b>fehlt</b>: \\(' + tx('(' + xp(-s * p) + ')') + '\\).', 'fehlt']];
+        return { term: term, text: (v > 0 ? 'Addiere' : 'Subtrahiere') + ': \\(' + tx(term) + '\\). Den Nenner kannst du als Produkt stehen lassen.', z: z_, n: n_, falsch: falsch,
+          tipp: 'Faktorisiere zuerst \\(' + tx(quad(1, 0, -p * p)) + ' = ' + tx(n_) + '\\). Das ist der Hauptnenner; nur der zweite Bruch wird erweitert.',
+          weg: tx(term) + ' = \\dfrac{' + a + (v > 0 ? ' + ' : ' - ') + (b === 1 ? '' : b) + tx('(' + xp(-s * p) + ')') + '}{' + tx(n_) + '} = ' + tx('(' + z_ + ')/(' + n_ + ')') };
+      })
+    };
+
+    ALLE.forEach(function(box){
+      var T = TYPEN[box.dataset.typ]; if (!T) return;
+      var A, serie = 0, versuche = 0, geloest = false;
+      var auf = box.querySelector('.ue-aufgabe'), ein = box.querySelector('.ue-eingabe'), rueck = box.querySelector('.ue-rueck'),
+          zaehler = box.querySelector('.ue-serie');
+      function neu(){
+        A = T.neu();
+        for (var v = 0; v < 40 && gesperrt(A); v++) A = T.neu();
+        versuche = 0; geloest = false; box.__aufgabe = A; box.__typ = T;   // Testhaken (.claude/tools/pruef-uebungen.mjs)
+        auf.innerHTML = A.text;
+        var html = T.muster;
+        T.felder.forEach(function(f){
+          html = html.replace(new RegExp('\\{' + f + '\\}'), '<input type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="' +
+            ({ t: 'Term', z: 'Zähler', n: 'Nenner', d: 'ausgeschlossene Zahlen' })[f] + '" data-f="' + f + '">'); });
+        ein.innerHTML = html; rueck.className = 'ue-rueck'; rueck.innerHTML = '';
+        setzen(auf); setzen(ein);
+      }
+      function pruefen(){
+        if (geloest) return;
+        var e = {}, leer = false;
+        ein.querySelectorAll('input').forEach(function(i){ e[i.dataset.f] = i.value; if (!i.value.trim()) leer = true; });
+        if (leer){ rueck.className = 'ue-rueck hinweis'; rueck.textContent = 'Fülle alle Felder aus.'; return; }
+        var f = T.pruefen(A, e);
+        if (f !== null && f.charAt(0) === '~'){ rueck.className = 'ue-rueck hinweis'; rueck.innerHTML = f.slice(1); return; }
+        versuche++;
+        if (f === null){
+          serie = versuche === 1 ? serie + 1 : 0; geloest = true;
+          rueck.className = 'ue-rueck richtig';
+          rueck.innerHTML = '✓ Richtig <button type="button" class="ue-weiter">Nächste</button>';
+          rueck.querySelector('.ue-weiter').addEventListener('click', neu);
+        } else {
+          serie = 0; rueck.className = 'ue-rueck falsch';
+          rueck.innerHTML = f + (versuche >= 2 ? ' <details class="ue-loes"><summary>Lösung</summary>\\(' + T.loesung(A) + '\\)</details>' : '');
+        }
+        zaehler.textContent = serie + ' in Folge' + (serie >= 3 ? ' ✓' : '');
+        setzen(rueck);
+      }
+      box.querySelector('.ue-pruefen').addEventListener('click', pruefen);
+      box.querySelector('.ue-neu').addEventListener('click', neu);
+      ein.addEventListener('keydown', function(ev){ if (ev.key === 'Enter') pruefen(); });
+      neu();
+    });
+  })();
+})();
+</script>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Leitprogramm · Algebraische Terme</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../leitprogramme.html">Alle Leitprogramme</a> · <a href="../clips.html">Clips</a> · <a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="../mathlib.js"></script>
+<script src="../nav.js"></script>
+<script>buildNav({ id: 'leitprogramme' });</script>
+</body>
+</html>

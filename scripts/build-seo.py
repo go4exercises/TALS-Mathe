@@ -428,6 +428,18 @@ SEITEN = {
    titel='Leitprogramm Zehnerpotenzen und Quadratwurzeln — wissenschaftliche Notation, Potenz- und Wurzelgesetze',
    beschreibung='Leitprogramm zu Zehnerpotenzen und Quadratwurzeln nach RLP GF 1.4: wissenschaftliche Notation, Potenzgesetze, Quadratwurzeln, Wurzelgesetze und Hierarchie der Operationen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Zehnerpotenzen', 'Wissenschaftliche Notation', 'Potenzgesetze', 'Quadratwurzeln', 'Leitprogramm']),
+ 'leitprogramme/algebraische-terme.html': dict(
+   ort='Leitprogramm · Algebraische Terme',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Algebraische Terme — Klammern, Binome, Faktorisieren, Bruchterme',
+   beschreibung='Leitprogramm zu den algebraischen Termen nach RLP GF 1.3: Klammern auflösen, binomische Formeln, Faktorisieren und Bruchterme — mit Clips, einem Umformer zum Tüfteln, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Terme umformen', 'Binomische Formeln', 'Faktorisieren', 'Bruchterme', 'Leitprogramm']),
+ 'leitprogramme/zahlen-grundoperationen.html': dict(
+   ort='Leitprogramm · Zahlen und Grundoperationen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Zahlen und Grundoperationen — Zahlenmengen, Intervalle, Vorzeichen, Hierarchie',
+   beschreibung='Leitprogramm zu Zahlen und Grundoperationen nach RLP GF 1.2: Zahlenmengen, Bruch–Dezimalzahl–Prozent, Runden, Intervalle, Vorzeichen, Betrag und Hierarchie der Operationen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Zahlenmengen', 'Intervall', 'Betrag', 'Hierarchie der Operationen', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

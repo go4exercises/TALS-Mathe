@@ -15,7 +15,7 @@ Pfade sind vom Repo-Root aus gelesen. Bei Widerspruch gilt STYLEGUIDE.md.
   30.11.2026 aber nicht mehr in `leitprogramme.html` verlinkt (nur noch über ihre Adresse erreichbar); sie tragen `noindex` und fehlen
   im Suchindex. Die Indexseite zeigt neben jeder Themenseite mit Leitprogramm eine
   kleine Pille «LP» (`.karte-lp`/`.lp-link` in `index.html`). Die zwei Arten:
-  - *nach Thema* (21, davon 18 sichtbar, Liste in `leitprogramme.html`)
+  - *nach Thema* (25, davon 22 sichtbar, Liste in `leitprogramme.html`; seit 24.12.2026 kommen die noch fehlenden Teilgebiete dazu, zuerst GF 1.1–1.4 — `zehnerpotenzen-quadratwurzeln` löst das ausgeblendete `potenzen` ab)
     — Vorwissenstest, 4–5 Kapitel,
     Gesamttest. `quadratische-funktionen.html` ist das Vorbild für neue (Kapitelmuster mit
     Einführungs- und Kontrollclip, Animation mit Aufgabenleiste, Übungen mit Rückmeldung,
