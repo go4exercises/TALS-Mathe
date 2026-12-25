@@ -1,0 +1,117 @@
+% Gesamttest «Gleichungen: Grundlagen» (GF 2.1) — Quelle des PDFs (python3 scripts/build-lp-pdf.py /gleichungen-grundlagen/).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (25.12.2026, nach der Prüfung neu gefasst).
+% Kein \lt/\gt — pdfLaTeX kennt sie nicht, < und > tun es.
+% Teile nach Kapitel. Ziele und Aufgaben: Probe, Lösungsmenge und Grundmenge (G1); Äquivalenzumformungen anwenden (G2),
+% einen Verstoss erkennen (G3), Äquivalenz erklären und «mal 0» begründen (G4); Typ bestimmen (G5), Definitionsmenge und
+% Scheinlösung (G6, G7); Sachverhalt als Gleichung mit Probe am Text (G8), als Ungleichung mit «mindestens» und
+% Zahlenstrahl (G9), als Gleichungssystem mit einem Vergleich (G10). Die Bauart jeder Aufgabe ist gegen die Kapitel-
+% aufgaben, Umformer, Clips und Zufallsübungen abgegrenzt (Prüfung PDF M6–M10); die Zahlen prüft sperrliste.py.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Gleichungen: Grundlagen}
+\renewcommand{\lpteilgebiet}{2.1}
+\renewcommand{\lpbereich}{Grundlagenfach}
+\renewcommand{\lpfuss}{Gesamttest · 30 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 30
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 30 Minuten. \textbf{Hilfsmittel:} Der Taschenrechner ist erlaubt, nötig ist er nicht.
+Schreib zu jeder Aufgabe den \textbf{Rechenweg} auf — bewertet wird der Weg. Gib Lösungen als Lösungsmenge $\mathbb{L}$ an, z.\,B. $\mathbb{L} = \{4\}$ oder $\mathbb{L} = \{\,\}$.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Gleichung, Lösung und Probe}{Kapitel 1 · 3 Punkte}
+
+\begin{lpaufgabe}{G1}{Eine fremde Probe beurteilen}{3 P}
+Gegeben ist $2x + 15 = 3 - x$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Jemand prüft $x = -4$ so: «links $2 \cdot (-4) + 15 = 7$, rechts $3 - 4 = -1$. Verschieden, also keine Lösung.» Finde den Fehler und entscheide richtig.
+\item Prüfe mit der Probe, ob $x = 4$ eine Lösung ist.
+\item Die Gleichung hat genau eine Lösung. Gib die Lösungsmenge für die Grundmenge $\mathbb{G} = \mathbb{Z}$ und für $\mathbb{G} = \mathbb{N}$ an.
+\end{enumerate}
+\lpplatz{5}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Äquivalenzumformungen}{Kapitel 2 · 8 Punkte}
+
+\begin{lpaufgabe}{G2}{Mit Äquivalenzumformungen lösen}{3 P}
+Löse $2x + 3 = 7x + 18$. Notiere zu jedem Schritt die Umformung und prüfe dein Ergebnis in der Ausgangsgleichung.
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Eine fremde Rechnung prüfen}{3 P}
+Jemand rechnet: «$\dfrac{x}{2} - 3 = 5 \;\Rightarrow\; x - 3 = 10 \;\Rightarrow\; x = 13$».
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Mach die Probe mit $13$ in der Ausgangsgleichung.
+\item Welcher Schritt ist keine Äquivalenzumformung? Begründe.
+\item Löse die Gleichung richtig.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Äquivalent oder nicht?}{2 P}
+Jemand behauptet: «Wenn ich auf beiden Seiten dasselbe tue, bleibt die Lösungsmenge immer gleich.»
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Multipliziere beide Seiten von $5x = 35$ mit $0$. Vergleiche die Lösungsmenge der neuen Gleichung mit der Lösungsmenge der alten. Was folgt für die Behauptung?
+\item Erkläre, wann zwei Gleichungen äquivalent heissen, und entscheide damit, ob $x = -8$ und $x^2 = 64$ äquivalent sind.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\lpteil{Teil C · Gleichungstyp und Lösungsweg}{Kapitel 3 · 7 Punkte}
+
+\begin{lpaufgabe}{G5}{Typ bestimmen}{3 P}
+Bestimme den Typ jeder Gleichung (linear, quadratisch, Bruchgleichung oder Wurzelgleichung) und nenne das Merkmal, an dem du ihn erkennst. Lösen musst du sie nicht.
+\[ \text{(a)}\;\; \sqrt{3x + 1} = x - 3 \qquad\quad \text{(b)}\;\; 4x - 7 = 2(x + 1) \qquad\quad \text{(c)}\;\; \dfrac{5}{x - 2} = 3 + x \]
+\lpplatz{4}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Eine fremde Lösung prüfen}{2 P}
+Jemand löst die Gleichung
+\[ \dfrac{4x - 12}{x - 3} = 2 \]
+so: «beidseitig mal $(x - 3)$: $4x - 12 = 2x - 6$, also $2x = 6$, $x = 3$ und $\mathbb{L} = \{3\}$».
+Was stimmt nicht? Begründe und gib die richtige Lösungsmenge an.
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Zwei Wurzelgleichungen, ein Kandidat}{2 P}
+Gegeben sind $\sqrt{2x + 7} = 5$ und $\sqrt{2x + 7} = -5$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Zeige, dass beide Gleichungen nach dem Quadrieren auf denselben Kandidaten führen, und bestimme ihn.
+\item Entscheide für jede der beiden Gleichungen mit der Probe und gib beide Lösungsmengen an.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\lpteil{Teil D · Sachverhalte formulieren}{Kapitel 4 und 5 · 12 Punkte}
+
+\begin{lpaufgabe}{G8}{Gleichung aufstellen}{5 P}
+Tank A enthält 200 Liter und wird mit 15 Litern pro Minute gefüllt. Tank B enthält 560 Liter und wird mit 25 Litern pro Minute geleert. Nach wie vielen Minuten enthalten beide Tanks gleich viel?
+Leg die Variable fest, stell die Gleichung auf, löse sie, prüfe dein Ergebnis am Text und antworte in einem Satz.
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G9}{Ungleichung aufstellen}{4 P}
+Ein Fundament braucht mindestens 800 Liter Beton. 120 Liter sind schon gegossen; der Mischer liefert 35 Liter pro Ladung.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Stell die Ungleichung für die Anzahl $n$ der Ladungen auf.
+\item Löse sie nach $n$ auf.
+\item Wie viele Ladungen braucht es mindestens? Begründe.
+\item Ohne Sachverhalt: Zeichne einen Zahlenstrahl von $0$ bis $20$, stell darauf die Lösungsmenge von $x < 12$ (Grundmenge $\mathbb{R}$) dar und schreib sie als Intervall.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{Gleichungssystem aufstellen}{3 P}
+Ein Rechteck hat den Umfang 54 cm. Die Länge $x$ ist doppelt so gross wie die Breite $y$ (beide in cm).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Stell das Gleichungssystem aus zwei Gleichungen auf.
+\item Prüfe, ob das Paar $(x \mid y) = (18 \mid 9)$ das System löst.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+\end{document}

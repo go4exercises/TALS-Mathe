@@ -464,6 +464,12 @@ SEITEN = {
    titel='Leitprogramm Struktur-Blick auf Terme — Strukturen erkennen und nutzen',
    beschreibung='Leitprogramm zu den Termstrukturen nach RLP SP 1.1: erkennen, was sich verteilt, Bausteine in Binomen mit zwei Variablen sehen, geschickt rechnen und Bruchterme und Doppelbrüche nach Fahrplan umformen — mit Clips, Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Termstruktur', 'Binomische Formeln', 'Rechenvorteil', 'Doppelbruch', 'Leitprogramm']),
+ 'leitprogramme/gleichungen-grundlagen.html': dict(
+   ort='Leitprogramm · Gleichungen: Grundlagen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Gleichungen: Grundlagen – Lösung, Probe, Äquivalenz, Formulieren',
+   beschreibung='Gleichungen von Grund auf: Lösung und Probe, Äquivalenzumformungen, Gleichungstypen, Sachverhalte als Gleichung, Ungleichung oder Gleichungssystem formulieren — mit Clips, Waage, Umformer, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Gleichung', 'Lösungsmenge', 'Probe', 'Äquivalenzumformung', 'Scheinlösung', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

@@ -1572,3 +1572,43 @@ interpolierte Anker der neu gesprochenen Szenen nicht nachgemessen.
 ### Themenseite s1-1 (gemeldet, nicht geändert)
 - [ ] **Beispiel 1, \((x^2-9)/(x+3)\): Auch falsches gliedweises Kürzen gibt \(x-3\); die Zahlenprobe bestätigt den Fehler.**
 - [ ] \(\sqrt{a+b} \neq \sqrt{a}+\sqrt{b}\) als Allaussage (Gleichheit bei \(b = 0\)); Tabelle führt \(\sqrt{a\cdot b} = \sqrt{a}\cdot\sqrt{b}\) ohne \(a, b \geq 0\).
+
+## Prüfung Gleichungen: Grundlagen, GF 2.1 (25.12.2026)
+
+`leitprogramme/gleichungen-grundlagen.html` (neu; Quelle `scripts/lp/gleichungen-grundlagen/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 1 HOCH · 29 MITTEL · 33 NIEDRIG.
+
+**Rechenfehler: keine.** Werkzeuge grün (`pruef-uebungen` 12 × 1000, `pruef-leiste` 5, `pruef-umformer`, `pruef-fragen` 5 × 9/9,
+`pruef-clip` 10, Sperrliste 12 × 20 000). Die Waage kippt in allen 132 gemessenen Zuständen richtig.
+
+**Behoben 25.12.2026** (Bau-Agent): HOCH und alle MITTEL. Neu 240 min, Gesamttest 30 P / 30 min (G1–G10).
+Offen: Übung «bruch» ohne Scheinlösung; Antwortsatz im Umformer nur angezeigt; Kapitel 2 deckt sich inhaltlich mit Kapitel 1 des
+Leitprogramms 2.2a; der Typ «quadratisch» wird im Test nicht bestimmt; Antworten der Kontrollfragen sind sehr kurz geworden
+(damit der Fragekasten in die Bühne passt).
+
+### HOCH
+- [x] **Simulation 1, Leistenaufgabe 6: «Zieh x vom linken bis zum rechten Ende» gab mit echter Maus kein ✓** (Startwert zählte nicht als besucht). → mit Playwright-Maus nachgeprüft.
+
+### Entschieden (Hauptagent)
+- [x] **Ungleichungen** werden nur mit positiven Zahlen umgeformt; die Regel steht jetzt ausdrücklich in Clip und Festhalten 5, für negative Faktoren Verweis auf 2.2a.
+- [x] **Lösungsmengen von Sachaufgaben in der Grundmenge des Sachverhalts** (Anzahlen in ℕ statt \(]-\infty; 12]\)).
+- [x] **«Doppelt so gross wie»** (Vergleich zweier Unbekannter) wird in Kapitel 5 eingeführt und geübt (neue Aufgabe 5f), statt es aus dem Test zu streichen.
+- [x] Kapitel 3 löst je eine einfachste Bruch- und Wurzelgleichung (Rand zu späteren Teilgebieten), mit Probe und Definitionsmenge im Schlussbild. — Zu bestätigen.
+
+### MITTEL (Auswahl)
+- [x] Drei Fehlanker: Ergebnis 5–12 s vor dem Ton im Bild (`gleichung`/Probe, `ungleichung`).
+- [x] Fragekasten in elf Zuständen über der Bühne. → 200 Messungen, höchstens 1057 px.
+- [x] Festhalten 2 «nur eine Seite verändern: die Waage kippt» gegen «Klammer auflösen»; «quadratisch: x² kommt vor» als Allaussage; Umformer las `{-4,4}` als −4.4.
+- [x] Sechs von neun Testaufgaben in der Bauart fester Aufgaben; fünf Ziele ohne Testaufgabe; widersprüchliche Folgepunkt-Regel.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `gleichung` «Probe»; `typen` «Vier Typen», «Bruchgleichung», «Scheinlösung»; `ungleichung` «Signalwörter», «Gerüst»; `kontrolle-aequivalenz` Frage 5; Fragetöne in vier Kontrollclips. 30 Szenenenden gekürzt (nur Stille). «null» (Whisper hörte «Müll»), «Äquivalenzumformung», «Scheinlösung», «Definitionsmenge».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+### Themenseite g2-1 (gemeldet, nicht geändert)
+- [ ] **«Mal 0 ändert die Lösungsmenge» als Allaussage** (stimmt nicht immer; genauer: nicht umkehrbar).
+- [ ] Merkmal «quadratisch: x² kommt vor» (Gegenbeispiel \(x^2 + 3x = x^2 + 5\)); das Wurzelbeispiel \(\sqrt{x+3} = x - 1\) führt auf eine quadratische Gleichung.
+
+### Abspieler (alle Leitprogramme, `scripts/build-clips.py`, nicht geändert)
+- [ ] Ein Klick auf Play bei offener Frage lässt den Clip weiterlaufen; die Frage schliesst nach 1 s unbeantwortet.
+- [ ] Der Fragekasten wächst nach unten über die Bühne, statt sich zu begrenzen; Knöpfe bei 390 px 14 px hoch.

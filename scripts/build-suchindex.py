@@ -418,6 +418,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Diagramme', 'thema'),
     ('leitprogramme/terme-strukturen.html', '▤',
      'Leitprogramm Struktur-Blick auf Terme', 'thema'),
+    ('leitprogramme/gleichungen-grundlagen.html', '▤',
+     'Leitprogramm Gleichungen: Grundlagen', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',
