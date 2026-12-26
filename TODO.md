@@ -1695,3 +1695,36 @@ Die Gleichungs-Leitprogramme (GF 2.1 `gleichungen-grundlagen`, SP 2.1 und die fo
 **Gleichung** als \(\mathbb{D}\), passend zu \(\mathbb{L}\) (HOWTO §10). Die Funktions-Leitprogramme und `STYLEGUIDE.md` (Begriffstabelle)
 schreiben \(D\) für die Definitionsmenge einer **Funktion**; die Schwerpunkt-Themenseiten schreiben L und D. Vom Hauptagenten so belassen;
 wer vereinheitlichen will, entscheidet eine Richtung für alle.
+
+## Prüfung Potenzen und Wurzeln, SP 1.2 (26.12.2026)
+
+`leitprogramme/potenzen-wurzeln.html` (neu; Quelle `scripts/lp/potenzen-wurzeln/`; nicht das ältere, ausgeblendete `potenzen.html`), geprüft
+nach `/lp-pruefung` mit drei unabhängigen Agenten: 2 HOCH · 30 MITTEL · 38 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine.** Werkzeuge grün (`pruef-uebungen` 11 × 1000, `pruef-leiste` 5, `pruef-umformer`,
+`pruef-fragen` 5 × 9/9, `pruef-clip` 10, Sperrliste 11 × 20 000; neu `pruefe_roh.mjs`, `pruefe_leiter.py`).
+
+**Behoben 26.12.2026** (Bau-Agent): beide HOCH, alle MITTEL. Neu 245 min, Gesamttest 25 P / 30 min, alles ohne Taschenrechner.
+Offen: einige gestalterische Kleinigkeiten in Clips (bräuchten neuen Ton); \(0^{1/n}\) nicht behandelt.
+
+### HOCH
+- [x] **Roher Formelcode auf der Seite an zehn Stellen** (Umformer Kapitel 4, fünf Übungstypen): `\\gt 0\)\)` mit einfachem Rückstrich, auf der Seite stand «\((x \gt 0)).». Kein Werkzeug sah es. → neuer Prüfer liest jeden Leisten- und Übungstext.
+- [x] **Exponenten-Leiter: gerundete Zahl hinter «=»** («16⁸ = 4.29 · 10⁹», «100⁻⁸ = 1/1 · 10¹⁶»). → exakt mit «=», sonst «≈» mit drei geltenden Ziffern; alle 816 Stellungen gegen `python3`.
+
+### Entschieden (Hauptagent)
+- [x] **\(\sqrt[n]{a}\) nur für \(a \geq 0\), \(a^{m/n}\) nur für \(a > 0\)** — wie die Schwerpunkt-Themenseiten. Das ältere Leitprogramm `potenz-wurzelfunktionen.html` rechnet mit \(\sqrt[3]{-8} = -2\) (dort Z. 1203, 1208); die Themenseite 3.2b nennt es und beschränkt sich dann auf nichtnegative Radikanden. — Uneinheitlich zwischen den Leitprogrammen, zu entscheiden.
+- [x] Ein ungekürzter richtiger Bruch zählt als richtig, mit Hinweis; die Sperrliste sperrt nur gestellte Aufgaben.
+
+### MITTEL (Auswahl)
+- [x] «1/0» galt in 8 von 11 Übungstypen als richtig. → 5280 unsinnige Eingaben geprüft, keine gilt.
+- [x] Beispiel mit Basis 4 verdeckte den Fehler «Exponent als Faktor» (\(4 \cdot \tfrac12 = \sqrt4\)); Allaussage «der negative Exponent macht die Zahl klein» (Gegenbeispiel \((1/4)^{-1/2} = 2\)).
+- [x] Clip: \(a^{1/2}\) als Folgerung statt Festlegung; Kacheln zeigten \(a^2\) unter der Beschriftung \(a^{-2}\); sechs Szenen mit leerer Bühne am Anfang; zwei Kontrollfragen fragten vor der Einführung.
+- [x] Test: «warum Basis > 0» und «wo kein Gesetz passt» ungeprüft; fünf Aufgaben wiederholten feste Beispiele.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `nte-wurzel` «Definition», «Halber Exponent»; `rationale-exponenten` «Negativ»; `hierarchie` «Rangordnung»; `kontrolle-wurzelterme` Frage 4. «Nenner» (Whisper verhörte es in sieben Aufnahmen), «Kehrwert», «subtrahiert», «drei Viertel» (als «Fünftel» gehört, `kontrolle-rationale-exponenten` Frage 5).
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+### Themenseite s1-2 (gemeldet, nicht geändert)
+- [ ] Sie definiert \(\sqrt[n]{a}\) nicht selbst und begründet nicht, warum \(a^{m/n}\) eine positive Basis braucht.
+- [ ] Das Lernziel «exponentielles und lineares Wachstum unterscheiden» steht nicht im RLP SP 1.2 (gehört zu 3.4).

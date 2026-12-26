@@ -482,6 +482,12 @@ SEITEN = {
    titel='Leitprogramm Logarithmen — gesuchter Exponent, Logarithmengesetze, Basiswechsel',
    beschreibung='Logarithmen selbstständig erarbeiten: der Logarithmus als gesuchter Exponent, Logarithmen ohne Rechner, Logarithmengesetze und Basiswechsel — mit Clips, Simulationen, einem Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Logarithmus', 'Logarithmengesetze', 'Basiswechsel', 'Zehnerlogarithmus', 'natürlicher Logarithmus', 'Leitprogramm']),
+ 'leitprogramme/potenzen-wurzeln.html': dict(
+   ort='Leitprogramm · Potenzen und Wurzeln',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Potenzen und Wurzeln (SP 1.2)',
+   beschreibung='Leitprogramm zu SP 1.2: Potenzterme mit negativen Exponenten, n-te Wurzeln, rationale Exponenten, Wurzelterme und Hierarchie der Operationen — ohne Taschenrechner, mit Clips, Simulationen, Umformer, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Potenzgesetze', 'negative Exponenten', 'n-te Wurzel', 'rationale Exponenten', 'Hierarchie der Operationen', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',
