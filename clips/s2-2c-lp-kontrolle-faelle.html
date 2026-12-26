@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Betragsgleichungen: Kontrollfragen zur Fallunterscheidung</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Gleichungen · Betrag, Polynom, Ungleichung</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>25.12.2026</span></div>
+<div class="l m row" data-at="1.82" data-out="7.44" data-anim="rise" style="left:150px;top:300px;font-size:58px"><span>\(x - 5 \geq 0\)</span></div>
+<div class="l m row" data-at="4.84" data-out="7.44" data-anim="rise" style="left:150px;top:430px;font-size:52px"><span>\(|x - 5| = x - 5 \quad \text{für } \fb{x \geq 5}\)</span></div>
+<div class="l m row" data-at="7.89" data-out="14.73" data-anim="rise" style="left:150px;top:300px;font-size:48px"><span>\(\fb{x \geq 4}:\quad x - 4 = 3x \;\Rightarrow\; x = -2\)</span></div>
+<div class="l m row" data-at="10.29" data-out="14.73" data-anim="rise" style="left:150px;top:420px;font-size:52px"><span>\(-2 \geq 4 \quad \fd{\text{falsch}}\)</span></div>
+<div class="l hand" data-at="12.13" data-out="14.73" data-anim="rise" style="left:150px;top:540px;font-size:46px;color:var(--rot)">Kandidat verworfen</div>
+<div class="l m row" data-at="15.31" data-out="17.93" data-anim="rise" style="left:150px;top:290px;font-size:44px"><span>\(\fb{x \geq 0}:\quad x = x - 2\phantom{ \;\Rightarrow\; 0 = -2 \quad \fd{\text{falsch}}}\)</span></div>
+<div class="l m row" data-at="17.93" data-out="27.12" data-anim="rise" style="left:150px;top:290px;font-size:44px"><span>\(\fb{x \geq 0}:\quad x = x - 2 \;\Rightarrow\; 0 = -2 \quad \fd{\text{falsch}}\)</span></div>
+<div class="l m row" data-at="20.51" data-out="22.83" data-anim="rise" style="left:150px;top:400px;font-size:44px"><span>\(\fb{x \lt 0}:\quad -x = x - 2 \;\Rightarrow\; x = 1\phantom{ \quad \fd{1 \lt 0\ \text{falsch}}}\)</span></div>
+<div class="l m row" data-at="22.83" data-out="27.12" data-anim="rise" style="left:150px;top:400px;font-size:44px"><span>\(\fb{x \lt 0}:\quad -x = x - 2 \;\Rightarrow\; x = 1 \quad \fd{1 \lt 0\ \text{falsch}}\)</span></div>
+<div class="l m row" data-at="24.59" data-out="27.12" data-anim="rise" style="left:150px;top:530px;font-size:56px"><span>\(\mathbb{L} = \{\,\}\)</span></div>
+<div class="l m row" data-at="29.67" data-out="38.57" data-anim="rise" style="left:150px;top:290px;font-size:42px"><span>\(\fb{x \lt 1}:\quad -2x + 2 = x + 2 \;\Rightarrow\; x = \fc{0}\)</span></div>
+<div class="l m row" data-at="34.05" data-out="38.57" data-anim="rise" style="left:150px;top:400px;font-size:42px"><span>\(\fb{x \geq 1}:\quad 2x - 2 = x + 2 \;\Rightarrow\; x = 4\)</span></div>
+<div class="l graf" data-at="27.17" data-out="38.57" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><line x1="90.7" y1="0" x2="90.7" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="173.3" y1="0" x2="173.3" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="338.7" y1="0" x2="338.7" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="421.3" y1="0" x2="421.3" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="504.0" y1="0" x2="504.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="586.7" y1="0" x2="586.7" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="669.3" y1="0" x2="669.3" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="481.5" x2="760" y2="481.5" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="346.2" x2="760" y2="346.2" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="210.9" x2="760" y2="210.9" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="75.6" x2="760" y2="75.6" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="616.7" x2="760" y2="616.7" stroke="#1c1a17" stroke-width="3"/><line x1="256.0" y1="760" x2="256.0" y2="0" stroke="#1c1a17" stroke-width="3"/><polygon points="760.0,616.7 742.0,607.7 742.0,625.7" fill="#1c1a17"/><polygon points="256.0,0 247.0,18 265.0,18" fill="#1c1a17"/><text x="734.0" y="602.7" font-size="26" font-style="italic" fill="#1c1a17">x</text><text x="270.0" y="26" font-size="26" font-style="italic" fill="#1c1a17">y</text><line x1="90.7" y1="609.7" x2="90.7" y2="623.7" stroke="#1c1a17" stroke-width="2.5"/><text x="90.7" y="648.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="173.3" y1="609.7" x2="173.3" y2="623.7" stroke="#1c1a17" stroke-width="2.5"/><text x="173.3" y="648.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−1</text><line x1="338.7" y1="609.7" x2="338.7" y2="623.7" stroke="#1c1a17" stroke-width="2.5"/><text x="338.7" y="648.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">1</text><line x1="421.3" y1="609.7" x2="421.3" y2="623.7" stroke="#1c1a17" stroke-width="2.5"/><text x="421.3" y="648.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">2</text><line x1="504.0" y1="609.7" x2="504.0" y2="623.7" stroke="#1c1a17" stroke-width="2.5"/><text x="504.0" y="648.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">3</text><line x1="586.7" y1="609.7" x2="586.7" y2="623.7" stroke="#1c1a17" stroke-width="2.5"/><text x="586.7" y="648.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">4</text><line x1="669.3" y1="609.7" x2="669.3" y2="623.7" stroke="#1c1a17" stroke-width="2.5"/><text x="669.3" y="648.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">5</text><line x1="249.0" y1="481.5" x2="263.0" y2="481.5" stroke="#1c1a17" stroke-width="2.5"/><text x="243.0" y="489.5" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">2</text><line x1="249.0" y1="346.2" x2="263.0" y2="346.2" stroke="#1c1a17" stroke-width="2.5"/><text x="243.0" y="354.2" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">4</text><line x1="249.0" y1="210.9" x2="263.0" y2="210.9" stroke="#1c1a17" stroke-width="2.5"/><text x="243.0" y="218.9" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">6</text><line x1="249.0" y1="75.6" x2="263.0" y2="75.6" stroke="#1c1a17" stroke-width="2.5"/><text x="243.0" y="83.6" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">8</text><polyline points="8.0,75.6 9.5,78.2 11.1,80.7 12.6,83.2 14.2,85.8 15.8,88.3 17.3,90.9 18.9,93.4 20.4,95.9 22.0,98.5 23.5,101.0 25.0,103.5 26.6,106.1 28.1,108.6 29.7,111.1 31.2,113.7 32.8,116.2 34.4,118.8 35.9,121.3 37.5,123.8 39.0,126.4 40.5,128.9 42.1,131.4 43.6,134.0 45.2,136.5 46.8,139.0 48.3,141.6 49.9,144.1 51.4,146.7 53.0,149.2 54.5,151.7 56.0,154.3 57.6,156.8 59.1,159.3 60.7,161.9 62.2,164.4 63.8,166.9 65.3,169.5 66.9,172.0 68.5,174.6 70.0,177.1 71.5,179.6 73.1,182.2 74.6,184.7 76.2,187.2 77.8,189.8 79.3,192.3 80.9,194.8 82.4,197.4 84.0,199.9 85.5,202.5 87.0,205.0 88.6,207.5 90.1,210.1 91.7,212.6 93.2,215.1 94.8,217.7 96.4,220.2 97.9,222.7 99.4,225.3 101.0,227.8 102.5,230.4 104.1,232.9 105.6,235.4 107.2,238.0 108.8,240.5 110.3,243.0 111.9,245.6 113.4,248.1 114.9,250.6 116.5,253.2 118.0,255.7 119.6,258.3 121.1,260.8 122.7,263.3 124.2,265.9 125.8,268.4 127.4,270.9 128.9,273.5 130.4,276.0 132.0,278.5 133.6,281.1 135.1,283.6 136.7,286.2 138.2,288.7 139.8,291.2 141.3,293.8 142.9,296.3 144.4,298.8 146.0,301.4 147.5,303.9 149.0,306.4 150.6,309.0 152.1,311.5 153.7,314.1 155.2,316.6 156.8,319.1 158.3,321.7 159.9,324.2 161.4,326.7 163.0,329.3 164.6,331.8 166.1,334.3 167.6,336.9 169.2,339.4 170.8,342.0 172.3,344.5 173.9,347.0 175.4,349.6 177.0,352.1 178.5,354.6 180.0,357.2 181.6,359.7 183.2,362.2 184.7,364.8 186.2,367.3 187.8,369.9 189.4,372.4 190.9,374.9 192.5,377.5 194.0,380.0 195.5,382.5 197.1,385.1 198.6,387.6 200.2,390.1 201.8,392.7 203.3,395.2 204.8,397.8 206.4,400.3 208.0,402.8 209.5,405.4 211.0,407.9 212.6,410.4 214.2,413.0 215.7,415.5 217.2,418.0 218.8,420.6 220.3,423.1 221.9,425.7 223.5,428.2 225.0,430.7 226.5,433.3 228.1,435.8 229.7,438.3 231.2,440.9 232.8,443.4 234.3,445.9 235.9,448.5 237.4,451.0 239.0,453.6 240.5,456.1 242.0,458.6 243.6,461.2 245.1,463.7 246.7,466.2 248.2,468.8 249.8,471.3 251.3,473.8 252.9,476.4 254.5,478.9 256.0,481.5 257.5,484.0 259.1,486.5 260.6,489.1 262.2,491.6 263.8,494.1 265.3,496.7 266.8,499.2 268.4,501.7 270.0,504.3 271.5,506.8 273.0,509.4 274.6,511.9 276.1,514.4 277.7,517.0 279.2,519.5 280.8,522.0 282.4,524.6 283.9,527.1 285.4,529.6 287.0,532.2 288.6,534.7 290.1,537.3 291.6,539.8 293.2,542.3 294.8,544.9 296.3,547.4 297.9,549.9 299.4,552.5 301.0,555.0 302.5,557.5 304.0,560.1 305.6,562.6 307.2,565.2 308.7,567.7 310.2,570.2 311.8,572.8 313.3,575.3 314.9,577.8 316.5,580.4 318.0,582.9 319.5,585.4 321.1,588.0 322.6,590.5 324.2,593.1 325.8,595.6 327.3,598.1 328.9,600.7 330.4,603.2 331.9,605.7 333.5,608.3 335.1,610.8 336.6,613.3 338.1,615.9 339.7,615.0 341.2,612.5 342.8,610.0 344.3,607.4 345.9,604.9 347.5,602.4 349.0,599.8 350.5,597.3 352.1,594.7 353.7,592.2 355.2,589.7 356.8,587.1 358.3,584.6 359.8,582.1 361.4,579.5 363.0,577.0 364.5,574.5 366.0,571.9 367.6,569.4 369.2,566.8 370.7,564.3 372.2,561.8 373.8,559.2 375.3,556.7 376.9,554.2 378.4,551.6 380.0,549.1 381.6,546.6 383.1,544.0 384.7,541.5 386.2,538.9 387.8,536.4 389.3,533.9 390.8,531.3 392.4,528.8 394.0,526.3 395.5,523.7 397.1,521.2 398.6,518.7 400.2,516.1 401.7,513.6 403.2,511.0 404.8,508.5 406.3,506.0 407.9,503.4 409.4,500.9 411.0,498.4 412.5,495.8 414.1,493.3 415.7,490.8 417.2,488.2 418.8,485.7 420.3,483.1 421.8,480.6 423.4,478.1 424.9,475.5 426.5,473.0 428.1,470.5 429.6,467.9 431.2,465.4 432.7,462.9 434.2,460.3 435.8,457.8 437.3,455.2 438.9,452.7 440.5,450.2 442.0,447.6 443.6,445.1 445.1,442.6 446.7,440.0 448.2,437.5 449.8,435.0 451.3,432.4 452.8,429.9 454.4,427.3 455.9,424.8 457.5,422.3 459.0,419.7 460.6,417.2 462.2,414.7 463.7,412.1 465.2,409.6 466.8,407.1 468.3,404.5 469.9,402.0 471.4,399.4 473.0,396.9 474.6,394.4 476.1,391.8 477.7,389.3 479.2,386.8 480.8,384.2 482.3,381.7 483.8,379.2 485.4,376.6 487.0,374.1 488.5,371.5 490.1,369.0 491.6,366.5 493.2,363.9 494.7,361.4 496.2,358.9 497.8,356.3 499.3,353.8 500.9,351.3 502.4,348.7 504.0,346.2 505.5,343.6 507.1,341.1 508.7,338.6 510.2,336.0 511.8,333.5 513.3,331.0 514.8,328.4 516.4,325.9 518.0,323.4 519.5,320.8 521.0,318.3 522.6,315.7 524.2,313.2 525.7,310.7 527.2,308.1 528.8,305.6 530.3,303.1 531.9,300.5 533.5,298.0 535.0,295.5 536.6,292.9 538.1,290.4 539.6,287.8 541.2,285.3 542.8,282.8 544.3,280.2 545.9,277.7 547.4,275.2 548.9,272.6 550.5,270.1 552.0,267.6 553.6,265.0 555.2,262.5 556.7,259.9 558.2,257.4 559.8,254.9 561.3,252.3 562.9,249.8 564.5,247.3 566.0,244.7 567.5,242.2 569.1,239.7 570.7,237.1 572.2,234.6 573.8,232.0 575.3,229.5 576.8,227.0 578.4,224.4 580.0,221.9 581.5,219.4 583.1,216.8 584.6,214.3 586.1,211.8 587.7,209.2 589.2,206.7 590.8,204.1 592.4,201.6 593.9,199.1 595.4,196.5 597.0,194.0 598.5,191.5 600.1,188.9 601.7,186.4 603.2,183.9 604.8,181.3 606.3,178.8 607.8,176.2 609.4,173.7 611.0,171.2 612.5,168.6 614.0,166.1 615.6,163.6 617.2,161.0 618.7,158.5 620.2,156.0 621.8,153.4 623.3,150.9 624.9,148.3 626.5,145.8 628.0,143.3 629.6,140.7 631.1,138.2 632.6,135.7 634.2,133.1 635.8,130.6 637.3,128.1 638.9,125.5 640.4,123.0 641.9,120.4 643.5,117.9 645.0,115.4 646.6,112.8 648.2,110.3 649.7,107.8 651.2,105.2 652.8,102.7 654.3,100.2 655.9,97.6 657.5,95.1 659.0,92.5 660.5,90.0 662.1,87.5 663.7,84.9 665.2,82.4 666.8,79.9 668.3,77.3 669.8,74.8 671.4,72.3 672.9,69.7 674.5,67.2 676.1,64.6 677.6,62.1 679.1,59.6 680.7,57.0 682.2,54.5 683.8,52.0 685.4,49.4 686.9,46.9 688.4,44.4 690.0,41.8 691.6,39.3 693.1,36.7 694.7,34.2 696.2,31.7 697.8,29.1 699.3,26.6 700.8,24.1 702.4,21.5 703.9,19.0 705.5,16.5 707.1,13.9 708.6,11.4 710.2,8.8" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><polyline points="8.0,684.4 9.5,683.1 11.1,681.8 12.6,680.6 14.2,679.3 15.8,678.0 17.3,676.8 18.9,675.5 20.4,674.2 22.0,673.0 23.5,671.7 25.0,670.4 26.6,669.1 28.1,667.9 29.7,666.6 31.2,665.3 32.8,664.1 34.4,662.8 35.9,661.5 37.5,660.3 39.0,659.0 40.5,657.7 42.1,656.5 43.6,655.2 45.2,653.9 46.8,652.7 48.3,651.4 49.9,650.1 51.4,648.9 53.0,647.6 54.5,646.3 56.0,645.0 57.6,643.8 59.1,642.5 60.7,641.2 62.2,640.0 63.8,638.7 65.3,637.4 66.9,636.2 68.5,634.9 70.0,633.6 71.5,632.4 73.1,631.1 74.6,629.8 76.2,628.6 77.8,627.3 79.3,626.0 80.9,624.8 82.4,623.5 84.0,622.2 85.5,621.0 87.0,619.7 88.6,618.4 90.1,617.1 91.7,615.9 93.2,614.6 94.8,613.3 96.4,612.1 97.9,610.8 99.4,609.5 101.0,608.3 102.5,607.0 104.1,605.7 105.6,604.5 107.2,603.2 108.8,601.9 110.3,600.7 111.9,599.4 113.4,598.1 114.9,596.9 116.5,595.6 118.0,594.3 119.6,593.1 121.1,591.8 122.7,590.5 124.2,589.2 125.8,588.0 127.4,586.7 128.9,585.4 130.4,584.2 132.0,582.9 133.6,581.6 135.1,580.4 136.7,579.1 138.2,577.8 139.8,576.6 141.3,575.3 142.9,574.0 144.4,572.8 146.0,571.5 147.5,570.2 149.0,569.0 150.6,567.7 152.1,566.4 153.7,565.2 155.2,563.9 156.8,562.6 158.3,561.3 159.9,560.1 161.4,558.8 163.0,557.5 164.6,556.3 166.1,555.0 167.6,553.7 169.2,552.5 170.8,551.2 172.3,549.9 173.9,548.7 175.4,547.4 177.0,546.1 178.5,544.9 180.0,543.6 181.6,542.3 183.2,541.1 184.7,539.8 186.2,538.5 187.8,537.3 189.4,536.0 190.9,534.7 192.5,533.5 194.0,532.2 195.5,530.9 197.1,529.6 198.6,528.4 200.2,527.1 201.8,525.8 203.3,524.6 204.8,523.3 206.4,522.0 208.0,520.8 209.5,519.5 211.0,518.2 212.6,517.0 214.2,515.7 215.7,514.4 217.2,513.2 218.8,511.9 220.3,510.6 221.9,509.4 223.5,508.1 225.0,506.8 226.5,505.6 228.1,504.3 229.7,503.0 231.2,501.7 232.8,500.5 234.3,499.2 235.9,497.9 237.4,496.7 239.0,495.4 240.5,494.1 242.0,492.9 243.6,491.6 245.1,490.3 246.7,489.1 248.2,487.8 249.8,486.5 251.3,485.3 252.9,484.0 254.5,482.7 256.0,481.5 257.5,480.2 259.1,478.9 260.6,477.6 262.2,476.4 263.8,475.1 265.3,473.8 266.8,472.6 268.4,471.3 270.0,470.0 271.5,468.8 273.0,467.5 274.6,466.2 276.1,465.0 277.7,463.7 279.2,462.4 280.8,461.2 282.4,459.9 283.9,458.6 285.4,457.4 287.0,456.1 288.6,454.8 290.1,453.6 291.6,452.3 293.2,451.0 294.8,449.8 296.3,448.5 297.9,447.2 299.4,445.9 301.0,444.7 302.5,443.4 304.0,442.1 305.6,440.9 307.2,439.6 308.7,438.3 310.2,437.1 311.8,435.8 313.3,434.5 314.9,433.3 316.5,432.0 318.0,430.7 319.5,429.5 321.1,428.2 322.6,426.9 324.2,425.7 325.8,424.4 327.3,423.1 328.9,421.9 330.4,420.6 331.9,419.3 333.5,418.0 335.1,416.8 336.6,415.5 338.1,414.2 339.7,413.0 341.2,411.7 342.8,410.4 344.3,409.2 345.9,407.9 347.5,406.6 349.0,405.4 350.5,404.1 352.1,402.8 353.7,401.6 355.2,400.3 356.8,399.0 358.3,397.8 359.8,396.5 361.4,395.2 363.0,393.9 364.5,392.7 366.0,391.4 367.6,390.1 369.2,388.9 370.7,387.6 372.2,386.3 373.8,385.1 375.3,383.8 376.9,382.5 378.4,381.3 380.0,380.0 381.6,378.7 383.1,377.5 384.7,376.2 386.2,374.9 387.8,373.7 389.3,372.4 390.8,371.1 392.4,369.9 394.0,368.6 395.5,367.3 397.1,366.1 398.6,364.8 400.2,363.5 401.7,362.2 403.2,361.0 404.8,359.7 406.3,358.4 407.9,357.2 409.4,355.9 411.0,354.6 412.5,353.4 414.1,352.1 415.7,350.8 417.2,349.6 418.8,348.3 420.3,347.0 421.8,345.8 423.4,344.5 424.9,343.2 426.5,342.0 428.1,340.7 429.6,339.4 431.2,338.1 432.7,336.9 434.2,335.6 435.8,334.3 437.3,333.1 438.9,331.8 440.5,330.5 442.0,329.3 443.6,328.0 445.1,326.7 446.7,325.5 448.2,324.2 449.8,322.9 451.3,321.7 452.8,320.4 454.4,319.1 455.9,317.9 457.5,316.6 459.0,315.3 460.6,314.1 462.2,312.8 463.7,311.5 465.2,310.2 466.8,309.0 468.3,307.7 469.9,306.4 471.4,305.2 473.0,303.9 474.6,302.6 476.1,301.4 477.7,300.1 479.2,298.8 480.8,297.6 482.3,296.3 483.8,295.0 485.4,293.8 487.0,292.5 488.5,291.2 490.1,290.0 491.6,288.7 493.2,287.4 494.7,286.2 496.2,284.9 497.8,283.6 499.3,282.4 500.9,281.1 502.4,279.8 504.0,278.5 505.5,277.3 507.1,276.0 508.7,274.7 510.2,273.5 511.8,272.2 513.3,270.9 514.8,269.7 516.4,268.4 518.0,267.1 519.5,265.9 521.0,264.6 522.6,263.3 524.2,262.1 525.7,260.8 527.2,259.5 528.8,258.3 530.3,257.0 531.9,255.7 533.5,254.4 535.0,253.2 536.6,251.9 538.1,250.6 539.6,249.4 541.2,248.1 542.8,246.8 544.3,245.6 545.9,244.3 547.4,243.0 548.9,241.8 550.5,240.5 552.0,239.2 553.6,238.0 555.2,236.7 556.7,235.4 558.2,234.2 559.8,232.9 561.3,231.6 562.9,230.4 564.5,229.1 566.0,227.8 567.5,226.6 569.1,225.3 570.7,224.0 572.2,222.7 573.8,221.5 575.3,220.2 576.8,218.9 578.4,217.7 580.0,216.4 581.5,215.1 583.1,213.9 584.6,212.6 586.1,211.3 587.7,210.1 589.2,208.8 590.8,207.5 592.4,206.3 593.9,205.0 595.4,203.7 597.0,202.5 598.5,201.2 600.1,199.9 601.7,198.6 603.2,197.4 604.8,196.1 606.3,194.8 607.8,193.6 609.4,192.3 611.0,191.0 612.5,189.8 614.0,188.5 615.6,187.2 617.2,186.0 618.7,184.7 620.2,183.4 621.8,182.2 623.3,180.9 624.9,179.6 626.5,178.4 628.0,177.1 629.6,175.8 631.1,174.6 632.6,173.3 634.2,172.0 635.8,170.8 637.3,169.5 638.9,168.2 640.4,166.9 641.9,165.7 643.5,164.4 645.0,163.1 646.6,161.9 648.2,160.6 649.7,159.3 651.2,158.1 652.8,156.8 654.3,155.5 655.9,154.3 657.5,153.0 659.0,151.7 660.5,150.5 662.1,149.2 663.7,147.9 665.2,146.7 666.8,145.4 668.3,144.1 669.8,142.9 671.4,141.6 672.9,140.3 674.5,139.0 676.1,137.8 677.6,136.5 679.1,135.2 680.7,134.0 682.2,132.7 683.8,131.4 685.4,130.2 686.9,128.9 688.4,127.6 690.0,126.4 691.6,125.1 693.1,123.8 694.7,122.6 696.2,121.3 697.8,120.0 699.3,118.8 700.8,117.5 702.4,116.2 703.9,115.0 705.5,113.7 707.1,112.4 708.6,111.1 710.2,109.9 711.7,108.6 713.2,107.3 714.8,106.1 716.3,104.8 717.9,103.5 719.4,102.3 721.0,101.0 722.6,99.7 724.1,98.5 725.6,97.2 727.2,95.9 728.8,94.7 730.3,93.4 731.9,92.1 733.4,90.9 734.9,89.6 736.5,88.3 738.1,87.0 739.6,85.8 741.2,84.5 742.7,83.2 744.2,82.0 745.8,80.7 747.3,79.4 748.9,78.2 750.4,76.9 752.0,75.6" fill="none" stroke="#b85c00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><path data-fenster="-3,6,-2,9,760,760,8" d="" fill="none"/></svg></div>
+<div class="l graf" data-at="32.44" data-out="38.57" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><circle cx="256.0" cy="481.5" r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle cx="256.0" cy="481.5" r="5" fill="#1f6b3a"/><text x="293.2" y="484.8" font-size="29" font-weight="600" fill="#1f6b3a" text-anchor="start">(0 | 2)</text></svg></div>
+<div class="l graf" data-at="34.05" data-out="38.57" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><circle cx="586.7" cy="210.9" r="11" fill="#f8f6f1" stroke="#1c1a17" stroke-width="3.5"/><circle cx="586.7" cy="210.9" r="5" fill="#1c1a17"/><text x="561.9" y="163.6" font-size="29" font-weight="600" fill="#1c1a17" text-anchor="end">(4 | 6)</text></svg></div>
+<div class="l m row" data-at="40.97" data-out="49.07" data-anim="rise" style="left:150px;top:290px;font-size:46px"><span>\(\fb{x \geq 1}:\quad 3x - 3 = x + 5 \;\Rightarrow\; x = 4\ \fc{\checkmark}\)</span></div>
+<div class="l m row" data-at="43.51" data-out="49.07" data-anim="rise" style="left:150px;top:400px;font-size:46px"><span>\(\fb{x \lt 1}:\quad -3x + 3 = x + 5 \;\Rightarrow\; x = -0.5\ \fc{\checkmark}\)</span></div>
+<div class="l m row" data-at="46.65" data-out="49.07" data-anim="rise" style="left:150px;top:530px;font-size:54px"><span>\(\mathbb{L} = \{\fc{{-}0.5};\ \fc{4}\}\)</span></div>
+<div class="l hand mitte" data-at="49.47" data-out="54.87" data-anim="rise" style="left:150px;top:250px;font-size:76px;font-weight:600;color:var(--tinte)">Zum Mitnehmen</div>
+<div class="l hand" data-at="50.27" data-out="54.87" data-anim="rise" style="left:150px;top:400px;font-size:46px;color:var(--blau)">Jeder Fall hat eine Bedingung.<br>Ein Kandidat zählt nur,<br>wenn er sie erfüllt.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/s2-2c-lp-kontrolle-faelle.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 54.87;
+const SPRECHER = [{"bei": 0.4, "text": "Die Striche dürfen weg, wenn der Term im Betrag nicht negativ ist. x minus fünf ist ab x gleich fünf nicht mehr negativ."}, {"bei": 7.84, "text": "Der Fall gilt nur für x ab vier. Minus zwei liegt nicht in diesem Bereich. Der Kandidat wird verworfen."}, {"bei": 15.13, "text": "Im ersten Fall, x mindestens null, bleibt null gleich minus zwei stehen: Das ist falsch. Im zweiten Fall ergibt sich x gleich eins, aber eins ist nicht kleiner als null. Kein Kandidat besteht."}, {"bei": 27.52, "text": "Die Wechselstelle liegt bei eins. Links davon, auf dem fallenden Ast, liegt der Schnittpunkt null, zwei. Der andere, vier, sechs, gehört zum Fall x mindestens eins."}, {"bei": 38.97, "text": "Die Wechselstelle ist eins. Der erste Fall gibt x gleich vier, das passt. Der zweite Fall gibt x gleich minus ein halb, das passt auch. Beide gehören dazu."}, {"bei": 49.47, "text": "Zum Mitnehmen: Jeder Fall hat eine Bedingung. Ein Kandidat zählt nur, wenn er sie erfüllt."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+const FRAGEN = [{"typ": "wahl", "text": "Für welche x gilt |x − 5| = x − 5?", "optionen": ["für x ≥ 5", "für x ≥ 0", "für x ≥ −5"], "richtig": 0, "rueck": {"0": "Ja.", "1": "Entscheidend ist der Term im Betrag: Wann ist x − 5 nicht negativ?", "2": "Setz x = 0 ein: |−5| ist nicht −5."}, "t": 0.3, "ton": {"frage": "ton/s2-2c-lp-kontrolle-faelle-f0-frage.mp3", "r1": "ton/s2-2c-lp-kontrolle-faelle-f0-r1.mp3", "r2": "ton/s2-2c-lp-kontrolle-faelle-f0-r2.mp3"}}, {"typ": "wahl", "text": "|x − 4| = 3x, Fall x ≥ 4: Die Rechnung gibt x = −2. Was folgt?", "optionen": ["Lösung: 2", "verwerfen", "Lösung: −2"], "richtig": 1, "rueck": {"1": "Ja.", "2": "Erfüllt −2 die Bedingung x ≥ 4?", "0": "Die Rechnung gibt −2, nicht 2. Erfüllt −2 die Bedingung?"}, "t": 7.74, "ton": {"frage": "ton/s2-2c-lp-kontrolle-faelle-f1-frage.mp3", "r0": "ton/s2-2c-lp-kontrolle-faelle-f1-r0.mp3", "r2": "ton/s2-2c-lp-kontrolle-faelle-f1-r2.mp3"}}, {"typ": "wahl", "text": "Wie viele Lösungen hat |x| = x − 2?", "optionen": ["eine", "zwei", "keine"], "richtig": 2, "rueck": {"2": "Ja.", "0": "Prüf deinen Kandidaten gegen die Bedingung seines Falls.", "1": "Rechne beide Fälle und prüf jeden Kandidaten."}, "t": 15.03, "ton": {"frage": "ton/s2-2c-lp-kontrolle-faelle-f2-frage.mp3", "r0": "ton/s2-2c-lp-kontrolle-faelle-f2-r0.mp3", "r1": "ton/s2-2c-lp-kontrolle-faelle-f2-r1.mp3"}}, {"typ": "klick", "text": "Im Bild: y = |2x − 2| und y = x + 2. Tipp den Schnittpunkt an, der zum Fall x < 1 gehört.", "ziel": [0, 2], "toleranz": 0.9, "richtig_text": "Getroffen: (0 | 2).", "fallen": [{"bei": [4, 6], "text": "Dieser gehört zum Fall x ≥ 1."}, {"bei": [1, 0], "text": "Das ist die Wechselstelle, kein Schnittpunkt."}], "falsch_text": "Nicht ganz. Der grüne Kreis zeigt die Stelle.", "eingabe": ["x", "y"], "t": 27.42, "ton": {"frage": "ton/s2-2c-lp-kontrolle-faelle-f3-frage.mp3", "fall0": "ton/s2-2c-lp-kontrolle-faelle-f3-fall0.mp3", "fall1": "ton/s2-2c-lp-kontrolle-faelle-f3-fall1.mp3", "falsch": "ton/s2-2c-lp-kontrolle-faelle-f3-falsch.mp3"}}, {"typ": "wahl", "text": "Löse |3x − 3| = x + 5. Welche Lösungsmenge?", "optionen": ["𝕃 = {−0.5; 4}", "𝕃 = {4}", "𝕃 = {−4; 0.5}"], "richtig": 0, "rueck": {"0": "Ja.", "1": "Prüf auch den Kandidaten aus dem Fall x < 1.", "2": "Setz −4 ein: links 15, rechts 1."}, "t": 38.87, "ton": {"frage": "ton/s2-2c-lp-kontrolle-faelle-f4-frage.mp3", "r1": "ton/s2-2c-lp-kontrolle-faelle-f4-r1.mp3", "r2": "ton/s2-2c-lp-kontrolle-faelle-f4-r2.mp3"}}];
+(() => {
+  if (location.search.includes('render')) return;
+  const pp = document.getElementById('pp');
+  const css = document.createElement('style');
+  css.textContent = `
+    #frage{position:absolute;left:110px;top:560px;width:820px;z-index:50;display:none;
+      background:rgba(255,255,255,.97);border:3px solid var(--f2);border-radius:22px;
+      padding:28px 34px;box-shadow:0 10px 40px rgba(0,0,0,.18);font-family:inherit;color:inherit}
+    #frage .fr-kopf{font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--f2);margin-bottom:10px}
+    #frage .fr-text{font-size:38px;line-height:1.3;margin-bottom:22px}
+    #frage .fr-knoepfe{display:flex;flex-wrap:wrap;gap:14px}
+    #frage button{font:inherit;font-size:32px;padding:10px 26px;border-radius:999px;cursor:pointer;
+      border:2.5px solid var(--f2);background:var(--f2w);color:inherit}
+    #frage button.ok{border-color:var(--f3);background:var(--f3w)}
+    #frage button.nein{border-color:var(--f4);background:var(--f4w)}
+    #frage .fr-rueck{font-size:32px;line-height:1.35;margin-top:20px}
+    #frage .fr-weiter{margin-top:20px}
+    #frage .fr-eingabe{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:30px;margin-top:14px;width:100%}
+    #frage .fr-eingabe input{font:inherit;font-size:30px;width:4.2em;padding:4px 10px;border:2.5px solid var(--f2);border-radius:12px}
+    .fr-tippbar, .fr-tippbar svg{pointer-events:auto !important;cursor:crosshair}`;
+  document.head.appendChild(css);
+  const box = document.createElement('div'); box.id = 'frage'; stage.appendChild(box);
+  let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false;
+  // Vorlesen mit derselben Stimme wie der Clip — nur wenn dessen Ton an ist.
+  const hauptton = document.getElementById('ton');
+  const vorlesen = src => {
+    if (stimme) { stimme.pause(); stimme = null; }
+    if (!src || !hauptton || hauptton.muted) return;
+    stimme = new Audio(src); stimme.play().catch(() => {});
+  };
+  const erledigt = new Set();     // beantwortete Fragen
+  const pause = () => { if (pp.textContent === 'Pause') pp.click(); };
+  const weiter = () => { if (pp.textContent === 'Play') pp.click(); };
+  function schliessen() {
+    vorlesen(null);
+    // Fokus zurueck auf Play/Pause — auch wenn er mit dem gesperrten Antwortknopf
+    // schon auf <body> gefallen ist
+    const fo = document.activeElement;
+    if (!fo || fo === document.body || box.contains(fo)) pp.focus({ preventScroll: true });
+    box.style.display = 'none'; box.innerHTML = '';
+    document.querySelectorAll('.fr-marke').forEach(m => m.remove());
+    document.querySelectorAll('.fr-tippbar').forEach(l => l.classList.remove('fr-tippbar'));
+    if (tippen) { stage.removeEventListener('click', tippen); tippen = null; }
+    offen = null;
+  }
+  function antwort(F, ok, text, schl) {
+    const o = offen; erledigt.add(o.i);
+    box.dataset.fertig = '1';
+    vorlesen((F.ton || {})[schl]);
+    if (F.typ === 'klick') box.querySelector('.fr-knoepfe').innerHTML = '';
+    const r = box.querySelector('.fr-rueck');
+    r.innerHTML = (ok ? '✓ ' : '') + text;
+    r.style.color = ok ? 'var(--f3)' : '';
+    if (ok) {                      // richtig: kurz bestaetigen, dann von selbst weiter
+      setTimeout(() => { if (offen === o) { schliessen(); weiter(); } }, 1300);
+      return;
+    }
+    const w = document.createElement('button'); w.className = 'fr-weiter'; w.textContent = 'Weiter ▶';
+    w.onclick = () => { schliessen(); weiter(); };
+    box.appendChild(w); w.focus();
+  }
+  function zeigen(i, F) {
+    offen = { i, t: F.t }; pause(); delete box.dataset.fertig;
+    box.innerHTML = '<div class="fr-kopf"></div><div class="fr-text"></div>'
+      + '<div class="fr-knoepfe"></div><div class="fr-rueck"></div>';
+    box.querySelector('.fr-kopf').textContent = F.kopf || 'Deine Vorhersage';  // "kopf": z. B. «Dein Vorgehen»
+    box.querySelector('.fr-text').textContent = F.text;
+    const kn = box.querySelector('.fr-knoepfe');
+    if (F.typ === 'wahl') {
+      F.optionen.forEach((o, j) => {
+        const b = document.createElement('button'); b.textContent = o;
+        b.onclick = () => {
+          kn.querySelectorAll('button').forEach(x => x.disabled = true);
+          b.classList.add(j === F.richtig ? 'ok' : 'nein');
+          antwort(F, j === F.richtig, (F.rueck || {})[j] || (j === F.richtig ? 'Richtig.' : 'Schau, was der Clip zeigt.'), 'r' + j);
+        };
+        kn.appendChild(b);
+      });
+    } else if (F.typ === 'klick') {
+      const L = [...document.querySelectorAll('.l')].find(l => +l.style.opacity > 0.5 && l.querySelector('[data-fenster]'));
+      if (!L) { schliessen(); weiter(); return; }
+      const svg = L.querySelector('svg'), fe = L.querySelector('[data-fenster]').dataset.fenster.split(',').map(Number);
+      const [x0, x1, y0, y1, b, h, rd] = fe;
+      L.classList.add('fr-tippbar');
+      // Toleranz: eine Zahl (Abstand in Dateneinheiten) oder [dx, dy] je Achse —
+      // Letzteres, wenn die Achsen verschiedene Grössen tragen (s und C).
+      const tol = F.toleranz || 0.5;
+      // Ziel und Fallen sind ein Punkt [x, y] oder eine Strecke [[x1, y1], [x2, y2]] (seit 08.10.2026):
+      // Bei einer Strecke zaehlt ihr naechster Punkt — gerechnet in Toleranz-Einheiten, wenn die Achsen
+      // verschiedene Toleranzen tragen.
+      const tx_ = Array.isArray(tol) ? tol[0] : 1, ty_ = Array.isArray(tol) ? tol[1] : 1;
+      const fuss = (x, y, z) => {
+        if (!Array.isArray(z[0])) return z;
+        const [[ax, ay], [bx, by]] = z, dx = (bx - ax) / tx_, dy = (by - ay) / ty_, l2 = dx * dx + dy * dy;
+        const q = l2 ? Math.max(0, Math.min(1, ((x - ax) / tx_ * dx + (y - ay) / ty_ * dy) / l2)) : 0;
+        return [ax + (bx - ax) * q, ay + (by - ay) * q];
+      };
+      const nah = (x, y, z) => { z = fuss(x, y, z);
+        return Array.isArray(tol) ? Math.abs(x - z[0]) <= tol[0] && Math.abs(y - z[1]) <= tol[1]
+                                  : Math.hypot(x - z[0], y - z[1]) <= tol; };
+      // Wie weit weg, in Toleranzen — liegt ein Tipp in zwei Fallen, gewinnt die naechste (seit 08.10.2026)
+      const weit = (x, y, z) => { z = fuss(x, y, z);
+        return Array.isArray(tol) ? Math.max(Math.abs(x - z[0]) / tol[0], Math.abs(y - z[1]) / tol[1])
+                                  : Math.hypot(x - z[0], y - z[1]) / tol; };
+      const px = (x, y) => [rd + (x - x0) / (x1 - x0) * (b - 2 * rd), h - rd - (y - y0) / (y1 - y0) * (h - 2 * rd)];
+      const mk = (cx, cy, farbe) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 16); c.setAttribute('class', 'fr-marke');
+        c.setAttribute('fill', 'none'); c.setAttribute('stroke', farbe); c.setAttribute('stroke-width', 6); svg.appendChild(c); };
+      const pruefePunkt = (x, y) => {
+        mk(...px(x, y), 'var(--f2)');
+        if (nah(x, y, F.ziel)) return antwort(F, true, F.richtig_text || 'Getroffen.', 'ok');
+        if (Array.isArray(F.ziel[0])) {        // Strecke als Ziel: grün nachgezogen
+          const [a, e] = [px(...F.ziel[0]), px(...F.ziel[1])], l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', e[0]); l.setAttribute('y2', e[1]);
+          l.setAttribute('class', 'fr-marke'); l.setAttribute('stroke', 'var(--f3)'); l.setAttribute('stroke-width', 14);
+          l.setAttribute('stroke-linecap', 'round'); l.setAttribute('stroke-opacity', '.6'); svg.appendChild(l);
+        } else mk(...px(F.ziel[0], F.ziel[1]), 'var(--f3)');
+        let fk = -1;
+        (F.fallen || []).forEach((f, k) => { if (nah(x, y, f.bei) && (fk < 0 || weit(x, y, f.bei) < weit(x, y, F.fallen[fk].bei))) fk = k; });
+        antwort(F, false, fk >= 0 ? F.fallen[fk].text : (F.falsch_text || 'Nicht ganz — der grüne Kreis zeigt die Stelle.'),
+                fk >= 0 ? 'fall' + fk : 'falsch');
+      };
+      // Am Stage horchen, nicht am Layer: unsichtbare spaetere Layer (Deckkraft 0)
+      // liegen obenauf und wuerden den Tipp abfangen.
+      tippen = ev => {
+        if (!offen || box.dataset.fertig || box.contains(ev.target)) return;
+        const r = svg.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
+        const sx = (ev.clientX - r.left) / r.width * b, sy = (ev.clientY - r.top) / r.height * h;
+        pruefePunkt(x0 + (sx - rd) / (b - 2 * rd) * (x1 - x0), y0 + (h - rd - sy) / (h - 2 * rd) * (y1 - y0));
+      };
+      stage.addEventListener('click', tippen);
+      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild rechts.</span>';
+      // Ohne Zeigegeraet: dieselbe Antwort als zwei Zahlen ("eingabe": [Name x, Name y])
+      if (F.eingabe) {
+        const f = document.createElement('form'); f.className = 'fr-eingabe';
+        f.innerHTML = '<span>oder eingeben:</span>' + F.eingabe.map((n, k) =>
+          '<label>' + n + ' <input inputmode="decimal" autocomplete="off" data-k="' + k + '"></label>').join('')
+          + '<button type="submit">Prüfen</button>';
+        f.onsubmit = ev => {
+          ev.preventDefault();
+          if (box.dataset.fertig) return;
+          const w = [...f.querySelectorAll('input')].map(i => parseFloat(i.value.replace(',', '.')));
+          if (w.some(isNaN)) { f.querySelector('input').focus(); return; }
+          pruefePunkt(w[0], w[1]);
+        };
+        kn.appendChild(f);
+      }
+    }
+    box.style.display = 'block';
+    // Fokus auf die erste Antwort: Tab, Enter und Leertaste reichen dann
+    const erst = box.querySelector('.fr-knoepfe button, .fr-eingabe input');
+    if (erst) erst.focus({ preventScroll: true });
+    vorlesen((F.ton || {}).frage);
+  }
+  // Spulen wird ausdruecklich erkannt: Pfeiltasten und ein Klick auf die
+  // Zeitleiste setzen ein Zeichen, das das naechste Bild auswertet. Ein
+  // spaetes Bild (langsames Laden, Hintergrund-Tab) ist kein Spulen.
+  // Neustart (R) und ein Sprung vor die erste Frage stellen alle Fragen neu;
+  // nach R laeuft der Clip ab 0 wie beim ersten Abspielen.
+  document.addEventListener('keydown', e => {
+    if (e.target && e.target.closest && e.target.closest('input, select, textarea')) return;
+    if ((e.key || '').toLowerCase() === 'r') { schliessen(); erledigt.clear(); letzt = 0; }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') sprung = true;
+  });
+  const bar = document.getElementById('bar');
+  bar.addEventListener('click', () => { sprung = true; });
+  // Die Abspielzeit ist im Abspieler lokal; zurueckgestellt wird sie ueber
+  // dessen Zeitleiste.
+  const zurueck = s => {
+    const r = bar.getBoundingClientRect();
+    if (r.width > 0 && bar.onclick) bar.onclick({ currentTarget: bar, clientX: r.left + s / DUR * r.width });
+  };
+  const vorFragen = seek;
+  seek = function (t) {
+    vorFragen(t);
+    if (sprung) {
+      // gespult: eine uebersprungene Frage wird nicht gestellt, eine
+      // beantwortete kommt nicht wieder — ausser zurueck an den Anfang
+      sprung = false;
+      if (FRAGEN.length && t < Math.min(...FRAGEN.map(F => F.t))) { schliessen(); erledigt.clear(); }
+    } else if (!offen && pp.textContent === 'Pause') {
+      // gewoehnliches Abspielen, auch wenn ein Bild weit springt: die erste
+      // ueberschrittene Frage wird gestellt, der Clip geht an ihre Stelle zurueck
+      let i = -1;
+      FRAGEN.forEach((F, j) => {
+        if (!erledigt.has(j) && letzt < F.t && t >= F.t && (i < 0 || F.t < FRAGEN[i].t)) i = j;
+      });
+      if (i >= 0) {
+        zeigen(i, FRAGEN[i]);
+        if (offen && t - offen.t > 0.1) { t = offen.t; zurueck(t); vorFragen(t); }
+      }
+    }
+    if (offen && Math.abs(t - offen.t) > 1.0) schliessen();
+    letzt = t;
+  };
+})();
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>

@@ -512,6 +512,12 @@ SEITEN = {
    titel='Leitprogramm Potenz-, Wurzel- und Bruchgleichungen (SP 2.2a)',
    beschreibung='Leitprogramm zu SP 2.2a: Potenzgleichungen und ihre Anzahl Lösungen, Wurzelgleichungen mit Probe, Gleichungen mit zwei Wurzeln, Bruchgleichungen mit Definitionsmenge und Hauptnenner — ohne Taschenrechner, mit Clips, Simulationen, Umformer, Übungen und Gesamttest.',
    themen=['Mathematik', 'Potenzgleichung', 'Wurzelgleichung', 'Bruchgleichung', 'Scheinlösung', 'Hauptnenner', 'Leitprogramm']),
+ 'leitprogramme/betrag-polynom-ungleichungen.html': dict(
+   ort='Leitprogramm · Betragsgleichungen, Polynomgleichungen, Ungleichungen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Betragsgleichungen, Polynomgleichungen, Ungleichungen (SP 2.2c)',
+   beschreibung='Leitprogramm zu SP 2.2c: Betragsgleichungen mit Fallunterscheidung, Polynomgleichungen mit dem Nullprodukt, lineare und nichtlineare Ungleichungen mit Vorzeichentabelle — ohne Taschenrechner, mit Clips, Simulationen, Umformer, Übungen und Gesamttest.',
+   themen=['Mathematik', 'Betragsgleichung', 'Fallunterscheidung', 'Nullprodukt', 'Ungleichung', 'Vorzeichentabelle', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

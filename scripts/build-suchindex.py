@@ -434,6 +434,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Exponential- und Logarithmusgleichungen', 'thema'),
     ('leitprogramme/potenz-wurzel-bruchgleichungen.html', '▤',
      'Leitprogramm Potenz-, Wurzel- und Bruchgleichungen', 'thema'),
+    ('leitprogramme/betrag-polynom-ungleichungen.html', '▤',
+     'Leitprogramm Betragsgleichungen, Polynomgleichungen, Ungleichungen', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

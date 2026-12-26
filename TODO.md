@@ -1859,3 +1859,36 @@ alles ohne Taschenrechner.
 
 ### Themenseite s2-2a (gemeldet, nicht geändert)
 - [ ] Tabelle \(x = -\sqrt[n]{|c|}\) gegen Mini-Check und Lösung A3 mit \(\sqrt[3]{-27} = -3\).
+
+## Prüfung Betragsgleichungen, Polynomgleichungen, Ungleichungen, SP 2.2c (26.12.2026)
+
+`leitprogramme/betrag-polynom-ungleichungen.html` (neu; Quelle `scripts/lp/betrag-polynom-ungleichungen/`), geprüft nach
+`/lp-pruefung` mit drei unabhängigen Agenten: 2 HOCH · 22 MITTEL · 33 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine.** Werkzeuge grün (`pruef-uebungen` 13 × 1000, `pruef-leiste` 5, `pruef-umformer`,
+`pruef-fragen` 5, `pruef-clip` 10, Sperrliste 13 × 20 000 gegen eine maschinelle Aufstellung aus 1146 Formeln).
+
+**Behoben 26.12.2026** (Bau-Agent): beide HOCH, alle MITTEL ausser der Hörprobe. Neu 280 min, Vortest 10 P, Gesamttest 30 P / 45 min
+in zehn Aufgaben, alles ohne Taschenrechner.
+
+### HOCH
+- [x] **Mengeneingabe mit Komma:** `{-8,4}` als −8.4 gelesen und fachlich rot gewertet, `{4,-8}` Formathinweis, `{4, -8}` ✓. → Komma gibt immer denselben Formathinweis; Formathinweise kosten die Serie nicht mehr.
+- [x] **Klickfragen:** Nachbarmarke galt als getroffen (Tipp auf −4 → «Getroffen: x = −5»; auf 2 → «x = 1», bei \(|x-3| \leq 2\) eine naheliegende falsche Antwort). → Toleranz 0.45 Einheiten, breitere Achse; beide Nachbarn getippt und eingegeben gelten als falsch.
+
+### Entschieden (Hauptagent)
+- [x] Betrags- und Polynomfunktionen stehen unter «Weiter», nicht als Vorwissen. **Das ältere Leitprogramm `betragsfunktionen.html` nennt umgekehrt 2.2c als Vorwissen** — nicht angefasst, zu entscheiden.
+- [x] Fallunterscheidung mit Bedingung und Bruchungleichungen bleiben (RLP K1, K2), ausgewiesen als «Erweiterung über die Themenseite hinaus»; im Gesamttest 5 von 30 Punkten.
+- [x] Vereinigung mit \(\cup\); das Raster lässt Intervall, Ungleichungskette und die Mengenschreibweise der Themenseite gelten.
+
+### MITTEL (Auswahl)
+- [x] Formeln bei 360 px auf 39–59 % geschrumpft (vier Tabellen/Ketten). → umbrechen oder rollen; 488 Formeln gemessen.
+- [x] Übungen zur Fallunterscheidung hatten immer genau eine Lösung (3000 von 3000). → zwei, eine, keine je 28–39 %.
+- [x] Bewertungspaket: Periodenstrich ging in der Textebene des PDFs verloren («−0.3 statt −1/3»); drei Listen für «begründete Vorzeichen»; Kapitel 5 nur halb geprüft.
+- [x] Clips: Ton «Der Nenner wird nie null» (falsch) neu gesprochen; Intervall am Zahlenstrahl mit Klammern statt Ringpunkten; Tabelle bleibt beim Ablesen im Bild.
+
+### Offen
+- [ ] **Hörprobe:** Whisper hört «x minus 2» statt «x plus zwei» (`vorzeichentabelle` «Faktor im Quadrat», zweimal) und «x-4» (`kontrolle-vorzeichentabelle` Frage 1); die Sprechertexte stimmen. Neu gesprochen: `kontrolle-vorzeichentabelle` Szene 6, `kontrolle-nullprodukt` Frage 4.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+### Themenseite s2-2c (gemeldet, nicht geändert)
+- [ ] Lösungsmengen als \(\{x \mid x < a \lor x > b\}\) und L ohne Doppelstrich (Leitprogramm: Intervalle mit \(\cup\), \(\mathbb{L}\)).

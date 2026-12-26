@@ -1,0 +1,142 @@
+% Gesamttest «Betragsgleichungen, Polynomgleichungen, Ungleichungen» (SP 2.2c) — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py betrag-polynom-ungleichungen). Musterlösung und Raster: bewertungspaket.tex.
+% Alle Zahlen mit python3 nachgerechnet (26.12.2026, scripts/lp/betrag-polynom-ungleichungen/pruefe_zahlen.py).
+% Ohne Taschenrechner: Alle drei RLP-Kompetenzen von 2.2, die das Leitprogramm trägt, haben den Vermerk
+% «auch ohne Hilfsmittel».
+% Jedes Kapitelziel hat eine Aufgabe: K1 zwei Fälle, Betrag allein, rechte Seite (G1), Abstand rückwärts (G2);
+% K2 Fallunterscheidung mit Prüfung (G3); K3 Nullprodukt, ausklammern (G4), Faktoren ohne Beitrag, doppelt (G5);
+% K4 Zeichen dreht, Intervall, Sachansatz (G6), Betragsungleichung in beiden Richtungen (G7);
+% K5 quadratische Ungleichung und mehrfacher Faktor (G8), Bruch mit Definitionslücke (G9), Produkt aus drei
+% Faktoren an der Grafik (G10).
+% Neue Bauart gegenüber den Kapitelaufgaben (nicht nur andere Zahlen): G2 (Gleichung zu gegebenen Lösungen),
+% G6(b) (Sachansatz mit Zeichendreher und Grundmenge t ≥ 0), G7(b) (Intervall aus dem Sachtext → Betrag),
+% G8(b) (doppelte Nullstelle als einzelne Zahl in der Lösungsmenge), G10 (kubischer Graph ablesen und mit den
+% Vorzeichen der Faktoren bestätigen) — 11 von 30 Punkten.
+% Erweiterung über die Themenseite hinaus: G3 (3 P) und G9 (2 P) — 5 von 30 Punkten.
+% Nach der Prüfung vom 26.12.2026: G3 neu (der Kandidat aus Fall 2 fällt), G8(b) mehrfacher Faktor statt Bruch,
+% G9 nur noch ein Bruch (2 P), G10 neu, Zeit 45 Minuten.
+% Die Aufgaben stehen in feste.py (Sperrliste der Zufallsübungen).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Betragsgleichungen, Polynomgleichungen, Ungleichungen}
+\renewcommand{\lpteilgebiet}{2.2c}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 30 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 30
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 45 Minuten. \textbf{Hilfsmittel:} keine — löse ohne Taschenrechner.
+Schreib deinen \textbf{Rechenweg} auf: Ein Ergebnis ohne Weg gibt nur dort Punkte, wo das Raster es zulässt.
+Lösungsmengen von Gleichungen schreibst du als Menge, zum Beispiel $\mathbb{L} = \{-2;\ 5\}$,
+Lösungsmengen von Ungleichungen als Intervall oder Vereinigung von Intervallen (gleichwertig: als Ungleichung).
+In G3 gehört die \textbf{Prüfung jedes Kandidaten} zur Lösung, in G8 und G9 die \textbf{Begründung der Vorzeichen}
+(Vorzeichentabelle). In G6(a) ist ausdrücklich das Intervall verlangt.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Betragsgleichungen}{Kapitel 1 und 2 · 8 Punkte}
+
+\begin{lpaufgabe}{G1}{Zwei Fälle}{3 P}
+Löse.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $|2x - 3| = 9$
+\item $6 - |x + 4| = 8$
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Rückwärts}{2 P}
+Gib eine Betragsgleichung der Form $|x - m| = r$ an, die genau die Lösungen $-1$ und $7$ hat.
+Begründe deine Wahl von $m$ und $r$ in einem Satz.
+\lpplatz{4}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Fallunterscheidung}{3 P}
+Löse $|x + 5| = 3x - 1$ mit einer Fallunterscheidung. Schreib zu jedem Fall seine Bedingung
+und prüfe jeden Kandidaten sichtbar (gegen die Bedingung oder mit der Probe).
+\lpplatz{8}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Polynomgleichungen}{Kapitel 3 · 6 Punkte}
+
+\begin{lpaufgabe}{G4}{Nullprodukt}{4 P}
+Löse.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $(x - 2)(3x + 1)(x^2 + 7) = 0$
+\item $x^3 + 12x = 8x^2$
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Wie viele Lösungen?}{2 P}
+Jemand sagt: «Die Gleichung $(x^2 + 4)(x^2 - 4)(x - 2) = 0$ hat fünf Lösungen, denn links steht ein Polynom vom Grad~5.»
+Wie viele verschiedene reelle Lösungen hat die Gleichung wirklich? Begründe an den Faktoren.
+\lpplatz{5}
+\end{lpaufgabe}
+
+\lpteil{Teil C · Lineare Ungleichungen und Betragsungleichungen}{Kapitel 4 · 8 Punkte}
+
+\begin{lpaufgabe}{G6}{Ungleichungen}{5 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Löse $7 - 4x \geq 19$ und gib die Lösungsmenge als Intervall an.
+\item Ein Tank enthält $500$ Liter Wasser. Durch ein Ventil fliessen pro Minute $12$ Liter ab.
+  Während welcher Zeit $t$ (in Minuten, ab dem Öffnen des Ventils) sind noch mindestens $140$ Liter im Tank?
+  Stell eine Ungleichung auf, löse sie und gib die Lösungsmenge an, die zum Sachverhalt passt.
+\end{enumerate}
+\lpplatz{9}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Betragsungleichungen}{3 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Löse $|x + 2| < 6$.
+\item Eine Abfüllanlage liefert Säcke. Zulässig ist jede Masse $m$ von $24.6\ \text{kg}$ bis $25.4\ \text{kg}$, die Grenzen eingeschlossen.
+  Schreib diese Bedingung als Betragsungleichung der Form $|m - a| \leq r$.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\lpteil{Teil D · Vorzeichentabelle}{Kapitel 5 · 8 Punkte}
+
+\begin{lpaufgabe}{G8}{Produkte}{4 P}
+Löse mit einer Vorzeichentabelle.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $x^2 - 3x - 10 \geq 0$
+\item $(x - 3)^2\,(x + 1) \leq 0$
+\end{enumerate}
+\lpplatz{9}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G9}{Bruch}{2 P}
+Löse $\dfrac{x + 5}{x - 2} \leq 0$ mit einer Vorzeichentabelle.
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{An der Grafik}{2 P}
+Abgebildet ist der Graph von $f(x) = \tfrac{1}{4}\,(x + 3)(x - 1)(x - 4)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Lies am Graphen die Lösungsmenge von $(x + 3)(x - 1)(x - 4) < 0$ ab.
+\item Bestätige für den Abschnitt $1 < x < 4$ das Vorzeichen des Produkts mit den Vorzeichen der drei Faktoren.
+\end{enumerate}
+\par\smallskip\centering
+\begin{tikzpicture}
+\begin{axis}[width=11cm,height=7.2cm,axis lines=middle,xmin=-4.5,xmax=5.5,ymin=-4.5,ymax=6.5,
+  xtick={-4,-3,-2,-1,1,2,3,4,5},ytick={-4,-3,-2,-1,1,2,3,4,5,6},grid=both,grid style={lplinie},minor tick num=0,axis on top,tick label style={font=\scriptsize},
+  xlabel=$x$,ylabel=$y$,
+  % Beschriftungen, durch die die Kurve liefe (Nullstellen −3, 1, 4; y = 4), stehen von Hand daneben; y = 3 bleibt ohne Zahl (die Kurve geht durch (0|3))
+  xticklabels={$-4$,,$-2$,$-1$,,$2$,$3$,,$5$},yticklabels={$-4$,$-3$,$-2$,$-1$,$1$,$2$,,,$5$,$6$},
+  yticklabel style={fill=white,inner sep=1pt,xshift=-2pt},xticklabel style={fill=white,inner sep=1pt,yshift=-2pt}]
+\addplot[lpblau,very thick,domain=-3.45:4.8,samples=200]{0.25*(x+3)*(x-1)*(x-4)};
+\node[font=\scriptsize,anchor=north west,inner sep=2.5pt] at (axis cs:-3,0) {$-3$};
+\node[font=\scriptsize,anchor=north east,inner sep=2.5pt] at (axis cs:1,0) {$1$};
+\node[font=\scriptsize,anchor=north west,inner sep=2.5pt] at (axis cs:4,0) {$4$};
+\node[font=\scriptsize,anchor=west,inner sep=3pt] at (axis cs:0,4) {$4$};
+\end{axis}
+\end{tikzpicture}
+\par\raggedright
+\lpplatz{3}
+\end{lpaufgabe}
+\end{document}

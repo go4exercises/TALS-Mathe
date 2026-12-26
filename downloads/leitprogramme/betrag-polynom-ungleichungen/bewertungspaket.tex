@@ -1,0 +1,201 @@
+% Bewertungspaket zum Gesamttest «Betragsgleichungen, Polynomgleichungen, Ungleichungen» (SP 2.2c) — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py betrag-polynom-ungleichungen). Ganze Punkte je Teilschritt; alle Zahlen, auch die
+% Fehlerwerte, mit python3 nachgerechnet (26.12.2026, scripts/lp/betrag-polynom-ungleichungen/pruefe_zahlen.py).
+% Aufbau, Auftrag an die KI und Folgefehler-Regel wie im Bewertungspaket «Struktur-Blick auf Terme» (SP 1.1).
+% Strenge Regeln sind im Test angekündigt (Anleitung, G3, G6(a), G8, G9) und im Auftrag an die KI als Ausnahme genannt.
+% Nach der Prüfung vom 26.12.2026: eine einzige Liste «begründete Vorzeichen» (Auftrag, Punkt 3), gleichwertige
+% Schreibweisen ausdrücklich, keine periodische Dezimalzahl mit Überstrich (geht in der Textebene des PDFs verloren).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Betragsgleichungen, Polynomgleichungen, Ungleichungen}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{2.2c}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg, ohne dieses Paket und ohne Taschenrechner.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Betragsgleichungen, Polynomgleichungen, Ungleichungen» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G10 zuerst ab, was du in meiner Lösung liest — Rechenweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten. Achte besonders auf Vorzeichen, auf die Relationszeichen ($<$, $\leq$, $>$, $\geq$) und auf die Richtung der Intervallklammern.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Zwei Ausnahmen: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt; und wo «Typische Fehler» für eine Folgezeile ausdrücklich 0 nennt, gilt 0. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll. \textbf{Ausnahmen, im Test angekündigt:} In G3 gibt es den Punkt «Prüfung und Lösungsmenge» nur, wenn jeder Kandidat sichtbar geprüft ist (gegen die Bedingung seines Falls, mit der Probe oder gegen die Vorbedingung «rechte Seite nicht negativ»). In G8 und G9 gibt es den Punkt für die Lösungsmenge nur, wenn die Vorzeichen begründet sind. \textbf{Als begründet gilt (einzige Liste, gilt für G8 und G9):} die Vorzeichentabelle; gleichwertig eine Skizze des Graphen, eine Fallunterscheidung oder — nachdem die Nullstellen bestimmt sind — ein Testwert in \emph{jedem} Abschnitt. Testwerte ohne bestimmte Nullstellen (Probieren) genügen nie.\par
+\textbf{Gleichwertige Schreibweisen zählen voll:} eine Lösungsmenge als Intervall, als Ungleichung oder Ungleichungskette, oder in Mengenschreibweise — zum Beispiel $-3 < x < 7$ oder $\{x \mid -3 < x < 7\}$ statt $]{-3};\ 7[$; «$x \leq -4$ oder $x \geq 1$» oder $\{x \mid x \leq -4 \ \vee\ x \geq 1\}$ statt der Vereinigung $]{-\infty};\ {-4}]\ \cup\ [1;\ +\infty[$. Ebenso: runde Klammern für offene Grenzen ($(-3;\ 7)$), $\infty$ statt $+\infty$, «keine Lösung» statt $\{\,\}$, Elemente in anderer Reihenfolge. Einzige Ausnahme: G6(a) verlangt ausdrücklich das Intervall; dort gibt die Zeile «Intervall» nur mit dem Intervall einen Punkt. Brüche: In G4(a) zählt der Bruch $-\tfrac{1}{3}$ (minus ein Drittel); die abgebrochene oder gerundete Dezimalzahl ($-0.3$ oder $-0.33$) zählt nicht.\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «nur ein Fall», «Kandidat nicht geprüft», «durch $x$ geteilt», «Zeichen nicht gedreht», «Vorzeichen blind abgewechselt» oder «mit dem Nenner multipliziert»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 30) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{6\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Drei Arten von Zeilen, im ganzen Raster gleich:
+\textbf{(E)}~= Ergebnispunkt für ein Ergebnis direkt aus den Angaben — nur wenn es stimmt, nie als Folgepunkt. Steht dabei «Das Ergebnis allein genügt», braucht es keinen Zwischenschritt.
+\textbf{Folgezeile}~= Schritt aus eigenen Zwischenwerten: Wer mit einem eigenen falschen Zwischenwert richtig weiterrechnet, erhält den Punkt (ein Fehler wird nur einmal abgezogen).
+\textbf{Zeilen ohne Vermerk} bewerten den genannten Schritt selbst; er muss stimmen.
+\textbf{Ausnahme von der Folgezeile:} Ist der Fehler genau der, den die Aufgabe prüft (eine Lösung geht verloren, ein ungeprüfter Kandidat bleibt stehen, eine Definitionslücke wird eingeschlossen), gibt die Folgezeile 0 — diese Fälle nennt «Typische Fehler» ausdrücklich.
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben; es ist kein zusätzlicher Abzug.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte — ausser die Zeile nennt ausdrücklich eine Aufteilung.
+
+\textbf{Ergebnis ohne Rechenweg:} Steht nur das richtige Endergebnis da, gibt es die Zeilen mit «Das Ergebnis allein genügt» und die Zeile «Lösungsmenge» des Aufgabenteils — ausser in G3, G8 und G9, wo diese Zeile ohne sichtbare Prüfung beziehungsweise ohne begründete Vorzeichen 0 gibt. Alle anderen Zeilen verlangen den sichtbaren Schritt.
+\textbf{Ergebnis aus dem Taschenrechner oder aus einer Wertetabelle:} Der Test ist ohne Taschenrechner gestellt. Eine Lösung, die nur durch Probieren, aus einer Wertetabelle oder mit dem Rechner gefunden und nicht hergeleitet ist, zählt wie ein Ergebnis ohne Rechenweg. Für Ungleichungen genügen Testwerte ohne bestimmte Nullstellen (Probieren) nie als Herleitung der Lösungsmenge; nach bestimmten Nullstellen begründet ein Testwert in jedem Abschnitt die Vorzeichen (Auftrag, Punkt 3). Als \emph{Kontrolle} neben der Rechnung sind Testwerte immer willkommen.
+\textbf{Probe:} Eine Probe ist nur dort verlangt, wo die Aufgabe es sagt (G3: Prüfung der Kandidaten). Fehlt sie anderswo, gibt es keinen Abzug. Fehlt in G3 jede sichtbare Prüfung, gibt die Zeile «Prüfung und Lösungsmenge» 0 — auch wenn die Lösungsmenge stimmt.
+Näherungsverfahren (Einkreisen mit der Tabellenfunktion) kommen in diesem Test nicht vor.
+
+\begin{lpaufgabe}{G1}{Zwei Fälle}{3 P}
+\begin{raster}
+(a) Fälle & 1 & Der Term im Betrag ist $9$ oder $-9$: $2x - 3 = 9$ oder $2x - 3 = -9$.\\
+(a) Lösungsmenge & 1 & $x = 6$ oder $x = -3$: $\mathbb{L} = \{-3;\ 6\}$. Folgezeile: beide eigenen Gleichungen richtig gelöst.\\
+(b) & 1 & Betrag allein stellen: $-|x + 4| = 2$, also $|x + 4| = -2$. Ein Betrag ist nie negativ: $\mathbb{L} = \{\,\}$. Nötig: die Zeile $|x + 4| = -2$ \emph{oder} die Begründung in Worten, dazu «keine Lösung».\\
+\end{raster}
+\fehler{(a) Nur $2x - 3 = 9$ gelöst, $\mathbb{L} = \{6\}$: Zeile «Fälle» 0, Zeile «Lösungsmenge» 0 (Ausnahme von der Folgezeile: die zweite Lösung geht verloren).
+(a) Zweiter Fall als $2x + 3 = 9$ (Vorzeichen im Term statt rechts), $\mathbb{L} = \{3;\ 6\}$: Zeile «Fälle» 0, Folgezeile 1.
+(a) Nur $\{-3;\ 6\}$ ohne Fälle: Zeile «Lösungsmenge» 1, Zeile «Fälle» 0.
+(b) Fälle vor dem Isolieren, $6 - (x + 4) = \pm 8$, mit $\mathbb{L} = \{-6;\ 10\}$, oder $x + 4 = \pm 2$ mit $\mathbb{L} = \{-6;\ -2\}$ (Vorzeichen der rechten Seite übersehen): 0.
+(b) Nur «$\mathbb{L} = \{\,\}$» ohne Zeile und ohne Begründung: 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Rückwärts}{2 P}
+\begin{raster}
+Gleichung & 1\E & $|x - 3| = 4$. Das Ergebnis allein genügt. Gleichwertig: $|3 - x| = 4$; auch ein Vielfaches wie $|2x - 6| = 8$ zählt.\\
+Begründung & 1 & $m$ ist die Mitte der beiden Lösungen, $m = \tfrac{-1 + 7}{2} = 3$; $r$ ist der Abstand von der Mitte zu jeder Lösung, $r = 7 - 3 = 4$. Gleichwertig: die Probe, dass \emph{beide} Zahlen die eigene Gleichung erfüllen ($|{-1} - 3| = 4$ und $|7 - 3| = 4$), oder die eigene Gleichung gelöst ($x - 3 = 4$ oder $x - 3 = -4$, also $7$ und $-1$). Folgezeile zu einer eigenen falschen Gleichung gibt es nicht.\\
+\end{raster}
+\fehler{$|x - 4| = 3$ ($m$ und $r$ vertauscht; Lösungen wären $1$ und $7$) oder $|x + 3| = 4$ (Lösungen $-7$ und $1$) oder $|x - 3| = 8$ (ganzer Abstand statt halber): Zeile «Gleichung» 0, Zeile «Begründung» 0.
+Richtige Gleichung, als Begründung nur «weil es passt» oder nur eine der beiden Lösungen eingesetzt: Zeile «Begründung» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Fallunterscheidung}{3 P}
+\begin{raster}
+Fälle & 1 & Wechselstelle $-5$. Fall 1 ($x \geq -5$): $x + 5 = 3x - 1$. Fall 2 ($x < -5$): $-(x + 5) = 3x - 1$, also $-x - 5 = 3x - 1$. Beide Gleichungen nötig. Die Bedingungen werden nicht hier, sondern in der Zeile «Prüfung und Lösungsmenge» bewertet.\\
+Kandidaten & 1 & Fall 1: $6 = 2x$, $x = 3$. Fall 2: $-4 = 4x$, $x = -1$. Folgezeile: beide eigenen Gleichungen richtig gelöst.\\
+Prüfung und Lösungsmenge & 1 & $3 \geq -5$ stimmt: Lösung. $-1 < -5$ ist falsch: verworfen. $\mathbb{L} = \{3\}$. Gleichwertig die Probe: $x = 3$: links $|8| = 8$, rechts $8$ \checkmark; $x = -1$: links $|4| = 4$, rechts $-4$, falsch. Gleichwertig die Vorbedingung «rechte Seite nicht negativ»: $3x - 1 \geq 0$ verlangt $x \geq \tfrac{1}{3}$; $-1$ erfüllt das nicht. \emph{Beide} Kandidaten müssen sichtbar geprüft sein, und die Menge enthält genau die Kandidaten, die bestanden haben. Folgezeile: eigene Kandidaten richtig geprüft, Menge dazu passend.\\
+\end{raster}
+\fehler{Keine Prüfung, $\mathbb{L} = \{-1;\ 3\}$: Zeile «Prüfung und Lösungsmenge» 0 — es bleiben 2 Punkte.
+Keine sichtbare Prüfung, aber $\mathbb{L} = \{3\}$: Zeile «Prüfung und Lösungsmenge» 0 (der Test kündigt an, dass die Prüfung zur Lösung gehört) — es bleiben 2 Punkte.
+Falsch geprüft: $-1$ gegen die Bedingung des anderen Falls gehalten («$-1 \geq -5$ stimmt») und behalten, $\mathbb{L} = \{-1;\ 3\}$: Zeile «Prüfung und Lösungsmenge» 0 — es bleiben 2 Punkte.
+Fall 2 als $-x + 5 = 3x - 1$ (Minus nur vor dem ersten Glied), Kandidat $x = 1.5$: Zeile «Fälle» 0; Kandidaten $3$ und $1.5$: Folgezeile 1; wer $1.5$ richtig verwirft ($1.5 < -5$ ist falsch; oder Probe: links $|6.5| = 6.5$, rechts $3.5$) und $\{3\}$ angibt, erhält auch die zweite Folgezeile — es bleiben 2 Punkte.
+Nur Fall 1 gerechnet, $\mathbb{L} = \{3\}$: alle drei Zeilen 0 (dass der zweite Fall keine Lösung beiträgt, ist nicht gezeigt).
+Nur $\{3\}$ ohne jede Rechnung: 0 Punkte.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Nullprodukt}{4 P}
+\begin{raster}
+(a) & 1\E & Jeden Faktor null setzen: $x = 2$; $3x + 1 = 0$ gibt $x = -\tfrac{1}{3}$; $x^2 + 7$ wird nie null. $\mathbb{L} = \{-\tfrac{1}{3};\ 2\}$. Das Ergebnis allein genügt.\\
+(b) Ausklammern & 1 & Alles auf eine Seite: $x^3 - 8x^2 + 12x = 0$, dann $x\,(x^2 - 8x + 12) = 0$.\\
+(b) Faktor zerlegen & 1 & $x^2 - 8x + 12 = (x - 2)(x - 6)$ oder mit der Lösungsformel $x = 2$, $x = 6$. Folgezeile: eigener quadratischer Faktor richtig gelöst.\\
+(b) Lösungsmenge & 1 & $\mathbb{L} = \{0;\ 2;\ 6\}$. Folgezeile: alle Lösungen der eigenen Produktform.\\
+\end{raster}
+\fehler{(a) $\{-2;\ \tfrac{1}{3}\}$ (Vorzeichen) oder $\{-1;\ 2\}$ ($3x + 1 = 0$ nicht zu Ende gelöst) oder eine zusätzliche «Lösung» aus $x^2 + 7$: Zeile (a) 0.
+(b) Durch $x$ geteilt, $x^2 - 8x + 12 = 0$, $\mathbb{L} = \{2;\ 6\}$: Zeile «Ausklammern» 0, Zeile «Faktor zerlegen» 1, Zeile «Lösungsmenge» 0 (Ausnahme von der Folgezeile: die Lösung $0$ geht verloren) — es bleibt 1 Punkt.
+(b) $x^3 + 12x - 8x^2$ falsch geordnet zu $x\,(x^2 + 8x + 12)$, daraus richtig $\{-6;\ -2;\ 0\}$: Zeile «Ausklammern» 0, beide Folgezeilen 1.
+(b) Nur $\{0;\ 2;\ 6\}$ ohne Rechnung: 1 Punkt (Zeile «Lösungsmenge»).}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Wie viele Lösungen?}{2 P}
+\begin{raster}
+Faktoren & 1 & $x^2 + 4 = 0$ hat keine reelle Lösung (ein Quadrat ist nie negativ). $x^2 - 4 = 0$ gibt $x = 2$ und $x = -2$. $x - 2 = 0$ gibt $x = 2$. Alle drei Aussagen nötig.\\
+Anzahl & 1 & Die $2$ kommt zweimal vor und zählt einmal: $\mathbb{L} = \{-2;\ 2\}$, also \textbf{zwei} verschiedene reelle Lösungen. Folgezeile: Anzahl der verschiedenen eigenen Lösungen.\\
+\end{raster}
+\fehler{«Fünf» oder «vier» (Lösungen mehrfach gezählt, oder $\pm 2$ auch aus $x^2 + 4$ geholt): Zeile «Anzahl» 0; Zeile «Faktoren» nur, wenn alle drei Aussagen stimmen.
+«Drei», weil die $2$ doppelt gezählt ist ($-2$, $2$, $2$): Zeile «Anzahl» 0.
+«Drei», weil drei \emph{verschiedene} eigene Lösungen dastehen (zum Beispiel $-4$ aus $x^2 + 4$, dazu $-2$ und $2$): Zeile «Faktoren» 0, Zeile «Anzahl» 1 (Folgezeile).
+Nur «zwei» ohne Begründung: Zeile «Anzahl» 1, Zeile «Faktoren» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Ungleichungen}{5 P}
+\begin{raster}
+(a) Lösen & 1 & $-4x \geq 12$; durch $-4$ geteilt dreht das Zeichen: $x \leq -3$.\\
+(a) Intervall & 1 & $\mathbb{L} = \,]{-\infty};\ {-3}]$. Die Aufgabe verlangt das Intervall. Folgezeile: das Intervall zum eigenen Ergebnis, mit der richtigen Klammer.\\
+(b) Ansatz & 1 & Nach $t$ Minuten sind $500 - 12t$ Liter im Tank: $500 - 12t \geq 140$. Gleichwertig: $12t \leq 360$.\\
+(b) Lösen & 1 & $-12t \geq -360$; durch $-12$ geteilt dreht das Zeichen: $t \leq 30$. Folgezeile: eigene Ungleichung richtig gelöst.\\
+(b) Lösungsmenge & 1 & Die Zeit beginnt beim Öffnen: $t \geq 0$. $\mathbb{L} = [0;\ 30]$ — in den ersten $30$ Minuten, die Grenze eingeschlossen. Gleichwertig: $0 \leq t \leq 30$ oder in Worten «von $0$ bis $30$ Minuten, beide Grenzen eingeschlossen» (hier ist kein Intervall verlangt). Folgezeile: eigene obere Grenze, untere Grenze $0$.\\
+\end{raster}
+\fehler{(a) $x \geq -3$ (Zeichen nicht gedreht): Zeile «Lösen» 0; daraus $[-3;\ +\infty[$: Folgezeile 1.
+(a) $]{-\infty};\ {-3}[$ (Grenze ausgeschlossen): Zeile «Intervall» 0.
+(a) Nur $x \leq -3$ ohne Intervall: Zeile «Lösen» 1, Zeile «Intervall» 0.
+(b) Ansatz $500 - 12t \leq 140$ oder $500 - 12t > 140$ (falsches Relationszeichen): Zeile «Ansatz» 0; richtig weitergerechnet: Folgezeile «Lösen» 1. $t \geq 30$ aus dem richtigen Ansatz: Zeile «Lösen» 0.
+(b) $]{-\infty};\ 30]$ oder nur «$t \leq 30$»: Zeile «Lösungsmenge» 0 — negative Zeiten gehören nicht zum Sachverhalt.
+(b) Nur «30 Minuten» ohne Ungleichung: 0 Punkte für (b); verlangt sind Ansatz und Lösungsmenge.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Betragsungleichungen}{3 P}
+\begin{raster}
+(a) & 1\E & Abstand von $-2$ kleiner als $6$: $-6 < x + 2 < 6$, also $-8 < x < 4$. $\mathbb{L} = \,]{-8};\ 4[$. Das Ergebnis allein genügt.\\
+(b) Mitte & 1\E & $a = \tfrac{24.6 + 25.4}{2} = 25$. Das Ergebnis allein genügt; $a = 25$ darf in der Ungleichung abgelesen werden.\\
+(b) Ungleichung & 1\E & $r = 25.4 - 25 = 0.4$: $|m - 25| \leq 0.4$. Das Ergebnis allein genügt. Gleichwertig: $|25 - m| \leq 0.4$. Keine Folgezeile: Mit einer falschen Mitte beschreibt die Ungleichung ein anderes Intervall.\\
+\end{raster}
+\fehler{(a) $[-8;\ 4]$ (Ränder eingeschlossen), $]{-4};\ 8[$ (Mitte $+2$ statt $-2$) oder «$x < -8$ oder $x > 4$»: 0.
+(b) Nur $|m - 25| \leq 0.4$ ohne Rechnung: 2 Punkte.
+(b) $|m - 25| \leq 0.8$ (ganze Länge): Zeile «Ungleichung» 0. $|m - 25| < 0.4$: Zeile «Ungleichung» 0 (die Grenzen sind eingeschlossen). $|m - 0.4| \leq 25$: beide (b)-Zeilen 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G8}{Produkte}{4 P}
+\begin{raster}
+(a) Nullstellen & 1 & $x^2 - 3x - 10 = (x - 5)(x + 2)$, Nullstellen $-2$ und $5$.\\
+(a) Lösungsmenge & 1 & Tabelle: $x < -2$: $(-)\cdot(-) = +$; $-2 < x < 5$: $(-)\cdot(+) = -$; $x > 5$: $(+)\cdot(+) = +$. Gesucht $\geq 0$, die Nullstellen gehören dazu: $\mathbb{L} = \,]{-\infty};\ {-2}]\ \cup\ [5;\ +\infty[$. Folgezeile: eigene Nullstellen, richtige Vorzeichen und Klammern.\\
+(b) Vorzeichen & 1 & Nullstellen $-1$ (einfach) und $3$ (doppelt). $(x - 3)^2$ ist nie negativ; das Produkt hat das Vorzeichen von $x + 1$: $x < -1$: $(+)\cdot(-) = -$; $-1 < x < 3$: $(+)\cdot(+) = +$; $x > 3$: $(+)\cdot(+) = +$. Bei $3$ wechselt das Vorzeichen nicht.\\
+(b) Lösungsmenge & 1 & Gesucht $\leq 0$: negativ für $x < -1$, null bei $-1$ und bei $3$. $\mathbb{L} = \,]{-\infty};\ {-1}]\ \cup\ \{3\}$. Gleichwertig: «$x \leq -1$ oder $x = 3$». Folgezeile: Abschnitte nach der eigenen Tabelle, mit richtigen Klammern.\\
+\end{raster}
+Die Vorzeichen müssen begründet sein (Liste im Auftrag, Punkt 3). Steht nur die Lösungsmenge da, gibt die Zeile «Lösungsmenge» 0; der Test kündigt das an.
+\fehler{(a) $[-2;\ 5]$ (falsche Abschnitte): Zeile «Lösungsmenge» 0. Offene Klammern bei $-2$ und $5$: Zeile «Lösungsmenge» 0.
+(a) Nullstellen $2$ und $-5$ (Vorzeichen), daraus richtig $]{-\infty};\ {-5}]\ \cup\ [2;\ +\infty[$: Zeile «Nullstellen» 0, Folgezeile 1.
+(b) Vorzeichen blind abgewechselt ($-$, $+$, $-$): Zeile «Vorzeichen» 0; daraus $]{-\infty};\ {-1}]\ \cup\ [3;\ +\infty[$: Folgezeile 1.
+(b) $]{-\infty};\ {-1}]$ ohne die $3$: Zeile «Lösungsmenge» 0 — bei $3$ ist das Produkt $0$, und $0 \leq 0$ stimmt.
+(b) $]{-\infty};\ 3]$ (alles bis zur $3$): Zeile «Lösungsmenge» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G9}{Bruch}{2 P}
+\begin{raster}
+Vorzeichen & 1 & Zähler null bei $-5$, Nenner null bei $2$. $x < -5$: $(-) : (-) = +$; $-5 < x < 2$: $(+) : (-) = -$; $x > 2$: $(+) : (+) = +$.\\
+Lösungsmenge & 1 & Gesucht $\leq 0$: $\mathbb{L} = [-5;\ 2[$. Bei $-5$ ist der Bruch $0$ (gehört dazu), bei $2$ ist er nicht definiert (gehört nie dazu). Gleichwertig: $-5 \leq x < 2$. Folgezeile: Abschnitte nach der eigenen Tabelle, mit richtigen Klammern.\\
+\end{raster}
+\textbf{Anderer Weg}, zählt voll: Fallunterscheidung nach dem Vorzeichen von $x - 2$. Für $x > 2$: $x + 5 \leq 0$, also $x \leq -5$ — kein solches $x$. Für $x < 2$ dreht das Zeichen: $x + 5 \geq 0$, also $x \geq -5$. Zusammen $[-5;\ 2[$ (1 Punkt für beide Fälle mit Bedingung, 1 Punkt für die Lösungsmenge).
+\fehler{$[-5;\ 2]$ (Definitionslücke eingeschlossen): Zeile «Lösungsmenge» 0, auch als Folgezeile.
+$]{-5};\ 2[$ ($-5$ ausgeschlossen, obwohl der Bruch dort $0$ ist): Zeile «Lösungsmenge» 0.
+Mit $(x - 2)$ multipliziert, $x + 5 \leq 0$, $\mathbb{L} = \,]{-\infty};\ {-5}]$: beide Zeilen 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{An der Grafik}{2 P}
+\begin{raster}
+(a) Ablesen & 1\E & Der Graph schneidet die $x$-Achse bei $-3$, $1$ und $4$ und liegt für $x < -3$ und für $1 < x < 4$ unter der Achse: $\mathbb{L} = \,]{-\infty};\ {-3}[\ \cup\ ]1;\ 4[$. Das Ergebnis allein genügt. Gleichwertig: «$x < -3$ oder $1 < x < 4$».\\
+(b) Bestätigen & 1 & Für $1 < x < 4$, zum Beispiel $x = 2$: $x + 3 = 5$ ist positiv, $x - 1 = 1$ ist positiv, $x - 4 = -2$ ist negativ: $(+)\cdot(+)\cdot(-) = -$. Das Produkt ist dort negativ, wie abgelesen. Alle drei Vorzeichen und der Schluss nötig; ein anderer Testwert aus dem Abschnitt oder die Begründung ohne Testwert («$x > 1$, also $x + 3$ und $x - 1$ positiv; $x < 4$, also $x - 4$ negativ») zählt gleich.\\
+\end{raster}
+\fehler{(a) $[-3;\ 1]\ \cup\ [4;\ +\infty[$ oder $]{-3};\ 1[\ \cup\ ]4;\ +\infty[$ (die Abschnitte \emph{über} der Achse): 0.
+(a) Geschlossene Klammern, $]{-\infty};\ {-3}]\ \cup\ [1;\ 4]$: 0 — an den Nullstellen ist das Produkt $0$, und $0 < 0$ ist falsch.
+(a) Nur $]1;\ 4[$ (der Abschnitt links von $-3$ fehlt): 0.
+(b) Nur der Funktionswert ($f(2) = -2.5$) ohne die Vorzeichen der Faktoren: 0 — verlangt sind die drei Faktoren.}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+27 – 30 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+20 – 26 P & Das Kapitel, in dem du die meisten Punkte verloren hast, nochmals: Tüfteln und Übungen.\\
+13 – 19 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 12 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (zwei Fälle); G2 $\to$ Kapitel 1 und 4 (Betrag als Abstand, Mitte und halbe Länge); G3 $\to$ Kapitel 2 (Fallunterscheidung mit Bedingung); G4, G5 $\to$ Kapitel 3 (Nullprodukt, ausklammern); G6, G7 $\to$ Kapitel 4 (lineare Ungleichungen, Betragsungleichungen); G8, G9, G10 $\to$ Kapitel 5 (Vorzeichentabelle, mehrfacher Faktor, Bruch, Grafik). G3 und G9 gehören zur Erweiterung über die Themenseite hinaus (5 von 30 Punkten).}\\\bottomrule
+\end{tabularx}
+\end{document}
