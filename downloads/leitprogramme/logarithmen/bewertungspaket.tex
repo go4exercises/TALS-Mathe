@@ -1,0 +1,175 @@
+% Bewertungspaket zum Gesamttest «Logarithmen» (SP 1.3) — Quelle des PDFs (python3 scripts/build-lp-pdf.py logarithmen).
+% Ganze Punkte je Teilschritt; Zahlen mit python3 nachgerechnet (25.12.2026, Fehlerwerte eingeschlossen:
+% scripts/lp/logarithmen/pruefe_zahlen.py). Aufbau, Auftrag an die KI und Folgefehler-Regel wie im
+% Bewertungspaket Struktur-Blick auf Terme.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Logarithmen}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{1.3}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg, ohne dieses Paket. Teile A bis D ohne Taschenrechner, Teil E mit.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Logarithmen» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G8 zuerst ab, was du in meiner Lösung liest — Rechenweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten. Achte besonders auf die tiefgestellte Basis, auf Vorzeichen und auf Exponenten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Zwei Ausnahmen: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt; und wo «Typische Fehler» für eine Folgezeile ausdrücklich 0 nennt, gilt 0. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll. Gleichwertige Schreibweisen zählen voll: eine Dezimalzahl statt eines Bruchs ($0.5$ statt $\tfrac{1}{2}$, $0.6$ statt $\tfrac{3}{5}$), eine andere Reihenfolge der Summanden, $\log_{10}$ statt $\lg$, in Teil E auch $\log$ ohne Basis für $\lg$ (so heisst die Taste des Rechners), ein Logarithmus ohne Klammer um das Argument ($\lg 30$ statt $\lg(30)$), $\ln$ statt $\lg$ beim Basiswechsel, ein Doppelpunkt statt eines Bruchstrichs. In Teil E zählt die Direkteingabe eines Logarithmus mit beliebiger Basis (am Rechner «logBASE») gleich wie der Quotient, wenn Argument und Basis richtig zugeordnet sind. Ein Näherungswert in Teil E zählt, wenn er — auf zwei Dezimalen gerundet — den Wert des Rasters ergibt; mehr Dezimalen sind kein Fehler. Zeilen mit \textbf{(E)} sind Ergebnispunkte für Ergebnisse direkt aus den Angaben: Das Ergebnis muss stimmen; wo das Raster «Das Ergebnis allein genügt» sagt, braucht es keinen Zwischenschritt. Zeilen mit «Folgezeile» bewerten Schritte aus eigenen Zwischenwerten: richtig weitergerechnet gibt den Punkt — ausser «Typische Fehler» nennt für diesen Fall ausdrücklich 0. Alle übrigen Zeilen bewerten den Schritt selbst, so wie er in der Musterlösung steht: Er muss stimmen.\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Basis und Argument vertauscht», «Gesetz für eine Summe im Argument erfunden» oder «Quotient von Logarithmen als Logarithmus eines Quotienten gelesen»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 28) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{6\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Drei Arten von Zeilen, im ganzen Raster gleich:
+\textbf{(E)}~= Ergebnispunkt für ein Ergebnis direkt aus den Angaben — nur wenn es stimmt, nie als Folgepunkt. Steht dabei «Das Ergebnis allein genügt», braucht es keinen Zwischenschritt.
+\textbf{Folgezeile}~= Schritt aus eigenen Zwischenwerten: Wer mit einem eigenen falschen Zwischenwert richtig weiterrechnet, erhält den Punkt (ein Fehler wird nur einmal abgezogen).
+\textbf{Zeilen ohne Vermerk} bewerten den genannten Schritt selbst; er muss stimmen.
+\textbf{Ausnahme von der Folgezeile:} Nimmt der Fehler der Folgezeile die Arbeit ab (es bleibt nichts Gleichwertiges zu rechnen), gibt sie 0 — diese Fälle nennt «Typische Fehler» ausdrücklich.
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben; es ist kein zusätzlicher Abzug.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte —
+ausser die Zeile nennt ausdrücklich eine Aufteilung.
+\textbf{Ergebnis ohne Weg:} Steht von einer Teilaufgabe nur das richtige Endergebnis da, gelten alle ihre Zeilen als
+gelöst — ausser die Aufgabe verlangt den Weg oder eine Begründung ausdrücklich (G2b, G3d, G5, G7, G8a «Ausdruck», G8c).
+\textbf{Näherungswerte (Teil E):} Ein Wert zählt, wenn er auf zwei Dezimalen gerundet den Wert des Rasters ergibt.
+Die Teile A bis D sind ohne Taschenrechner gestellt, Teil E mit.
+
+\begin{lpaufgabe}{G1}{Übersetzen}{2 P}
+\begin{raster}
+(a) & 1\E & $3^{-4} = \tfrac{1}{81}$. Das Ergebnis allein genügt.\\
+(b) & 1\E & $a^3 = 343$, also $a = 7$ (denn $7 \cdot 7 \cdot 7 = 343$). Das Ergebnis allein genügt.\\
+\end{raster}
+\fehler{(a) $3^{4} = \tfrac{1}{81}$ (Vorzeichen verloren), $(-4)^3 = \tfrac{1}{81}$ oder $\left(\tfrac{1}{81}\right)^{-4} = 3$: Zeile (a) 0.
+(b) $a = 343 : 3 \approx 114.3$ oder $a = 3^{343}$: Zeile (b) 0. Nur $a^3 = 343$ ohne Wert für $a$: Zeile (b) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Besondere Basen}{2 P}
+\begin{raster}
+(a) & 1\E & $\left(\tfrac{1}{4}\right)^{-2} = 4^2 = 16$, also $\log_{\frac{1}{4}}(16) = -2$. Das Ergebnis allein genügt.\\
+(b) & 1 & $1^x = 1$ für jeden Exponenten $x$; $7$ wird nie erreicht. Gleichwertig: «Es gibt keinen Exponenten $x$ mit $1^x = 7$» oder «Mit der Basis $1$ lässt sich nur die Zahl $1$ erreichen». Sinngemäss genügt.\\
+\end{raster}
+\fehler{(a) $2$ (Vorzeichen: $\left(\tfrac{1}{4}\right)^2 = \tfrac{1}{16}$, nicht $16$), $-4$ oder $\tfrac{1}{2}$: Zeile (a) 0.
+(b) Nur «weil die Basis nicht $1$ sein darf» ohne den Grund, «weil $\log_1(7) = 0$ wäre» oder «weil $7$ keine Potenz ist»: Zeile (b) 0. «$1^7 = 1$» allein: 0 — das zeigt nur einen Exponenten.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Bestimmen und einschachteln}{4 P}
+\begin{raster}
+(a) & 1\E & $0.000001 = 10^{-6}$, also $\lg(0.000001) = -6$. Das Ergebnis allein genügt.\\
+(b) & 1\E & $\sqrt{36} = 6$, also $36^{\frac{1}{2}} = 6$ und $\log_{36}(6) = \tfrac{1}{2}$. Das Ergebnis allein genügt.\\
+(c) & 1\E & $5^{\log_5(9)} = 9$. Das Ergebnis allein genügt.\\
+(d) & 1 & $3^2 = 9$ und $3^3 = 27$, also passt jede ganze Zahl $b$ mit $9 < b < 27$, zum Beispiel $b = 10$ oder $b = 20$. Eine passende Zahl \emph{und} beide Potenzen nötig.\\
+\end{raster}
+\fehler{(a) $-5$ (Nullen nach dem Punkt gezählt), $6$ (Vorzeichen) oder $-7$: Zeile (a) 0.
+(b) $6$ (die Wurzel als Wert genommen), $2$ oder $\tfrac{1}{6}$: Zeile (b) 0.
+(c) $5^9$, $45$ oder $\log_5(9)$ stehen gelassen: Zeile (c) 0.
+(d) $b = 9$ oder $b = 27$ (die Grenzen selbst: $\log_3(9) = 2$ ist nicht grösser als $2$): 0. $b = 7$ oder $b = 8$ ($2 \cdot 3 < b < 3 \cdot 3$, mal statt hoch): 0. Passende Zahl ohne die Potenzen $9$ und $27$: 0 — verlangt ist die Begründung.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Zusammenfassen und zerlegen}{3 P}
+\begin{raster}
+(a) & 1 & $\log_{12}(3 \cdot 48) = \log_{12}(144) = 2$. Der Wert muss dastehen.\\
+(b) $\lg(30)$ & 1 & $\lg(3 \cdot 10) = \lg(3) + \lg(10) \approx 0.477 + 1 = 1.477$.\\
+(b) $\lg(0.3)$ & 1 & $\lg\!\left(\tfrac{3}{10}\right) = \lg(3) - \lg(10) \approx 0.477 - 1 = -0.523$.\\
+\end{raster}
+\fehler{(a) $\log_{12}(51)$ (Argumente addiert): Zeile (a) 0. Bei $\log_{12}(144)$ stehen geblieben: Zeile (a) 0.
+(b) $\lg(30) \approx 4.77$ ($10 \cdot 0.477$) oder $10.477$: Zeile «$\lg(30)$» 0.
+(b) $\lg(0.3) \approx 0.0477$ ($0.477 : 10$), $0.1431$ ($0.3 \cdot 0.477$) oder $+0.523$ (Vorzeichen): Zeile «$\lg(0.3)$» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Begründen und Fehler finden}{3 P}
+\begin{raster}
+(a) Potenzen & 1 & $8 = 2^3$, $32 = 2^5$, also $8 \cdot 32 = 2^3 \cdot 2^5 = 2^{3+5} = 2^8$. Das Potenzgesetz (Exponenten addieren) muss sichtbar sein.\\
+(a) Vergleich & 1 & Links: $\log_2(2^8) = 8$. Rechts: $\log_2(8) + \log_2(32) = 3 + 5 = 8$. Beim Multiplizieren addieren sich die Exponenten, und die Logarithmen sind diese Exponenten.\\
+(b) & 1 & Links: $\log_2(4 + 4) = \log_2(8) = 3$. Rechts: $\log_2(4) + \log_2(4) = 2 + 2 = 4$. $3 \neq 4$. Beide Werte \emph{und} der Vergleich nötig.\\
+\end{raster}
+\fehler{(a) Nur ausgerechnet ($8 \cdot 32 = 256$, $\log_2(256) = 8$ und $3 + 5 = 8$) ohne $2^3 \cdot 2^5 = 2^{3+5}$: Zeile «Potenzen» 0, Zeile «Vergleich» 1 — das ist eine Probe, keine Begründung.
+(a) $2^3 \cdot 2^5 = 2^{15}$ (Exponenten multipliziert): beide (a)-Zeilen 0.
+(a) Nur das Gesetz $\log_a(u \cdot v) = \log_a(u) + \log_a(v)$ zitiert: beide (a)-Zeilen 0 — das ist die Behauptung.
+(b) Links $\log_2(4) + \log_2(4) = 4$ gerechnet (also die Gleichung benutzt, die zu prüfen ist) oder $\log_2(8) = 8 : 2 = 4$: Zeile (b) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Zerlegen und zusammenfassen}{5 P}
+\begin{raster}
+(a) & 1 & $4 \cdot \log_3(27) = 4 \cdot 3 = 12$. Gleichwertig: $27^4 = 3^{12}$.\\[2pt]
+(b) Zerlegen & 1 & Quotient und Produkt: $\lg(1000) + \lg(a^2) - \lg\!\left(\sqrt{b}\right)$. Steht direkt die richtige Endform da, gilt der Schritt als gemacht.\\
+(b) Endform & 1 & $3 + 2 \cdot \lg(a) - \tfrac{1}{2} \cdot \lg(b)$. Alle drei Teile nötig. Gleichwertig: $-0.5 \cdot \lg(b)$, $+\left(-\tfrac{1}{2}\right) \cdot \lg(b)$, $-\tfrac{\lg(b)}{2}$, jede Reihenfolge. Folgezeile: aus der eigenen Zerlegung jeden Exponenten richtig nach vorn geholt und $\lg(1000) = 3$.\\
+(c) Faktor hinein & 1 & $\tfrac{1}{3} \cdot \log_6(8) = \log_6\!\left(8^{\frac{1}{3}}\right) = \log_6(2)$.\\
+(c) Zusammenfassen & 1 & $\log_6(2) + \log_6(18) = \log_6(36) = 2$. Folgezeile: mit dem eigenen ersten Logarithmus richtig zu einem Logarithmus zusammengefasst; ausgerechnet nur, soweit es ohne Rechner geht.\\
+\end{raster}
+\fehler{(a) $27^4$ ausgerechnet und stehen geblieben, $\log_3(108)$ oder $3^4 = 81$: Zeile (a) 0. $7$ ($4 + 3$): Zeile (a) 0.
+(b) $\lg(1000) \cdot \lg(a^2) : \lg(\sqrt{b})$ (Produkt und Quotient von Logarithmen): beide (b)-Zeilen 0.
+(b) $2 \cdot \lg(1000\,a)$ (Exponent auf das ganze Produkt bezogen): Zeile «Zerlegen» 0, Zeile «Endform» 0.
+(b) Richtig zerlegt, dann $1000 + 2 \cdot \lg(a) - \tfrac{1}{2} \cdot \lg(b)$ oder $+ \tfrac{1}{2} \cdot \lg(b)$ oder $- 2 \cdot \lg(b)$: Zeile «Zerlegen» 1, Zeile «Endform» 0. Steht eine solche falsche Endform ohne Zwischenzeile da: ebenso «Zerlegen» 1, «Endform» 0.
+(b) Richtig, aber nicht fertig — $\lg(1000)$ stehen gelassen, $\lg(a^2)$ oder $\lg(\sqrt{b})$ nicht aufgelöst: Zeile «Zerlegen» 1, Zeile «Endform» 0 — verlangt ist «so weit wie möglich».
+(c) $\tfrac{1}{3} \cdot \log_6(8) = \log_6\!\left(\tfrac{8}{3}\right)$ (gedrittelt statt dritte Wurzel gezogen): Zeile «Faktor hinein» 0; daraus richtig $\log_6\!\left(\tfrac{8}{3} \cdot 18\right) = \log_6(48)$: Folgezeile 1.
+(c) $\tfrac{1}{3} \cdot \log_6(8 \cdot 18) = \tfrac{1}{3} \cdot \log_6(144)$ (Faktor auf beide Logarithmen bezogen): beide (c)-Zeilen 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Exakt mit dem Basiswechsel}{2 P}
+\begin{raster}
+Ansatz & 1 & Basiswechsel zur Basis $5$: $\log_{125}(25) = \dfrac{\log_5(25)}{\log_5(125)}$. Gleichwertig: $125^x = 25$, also $5^{3x} = 5^2$.\\[9pt]
+Wert & 1 & $\dfrac{2}{3}$. Muss stimmen und aus dem Ansatz folgen.\\[5pt]
+\end{raster}
+\fehler{$\tfrac{25}{125} = \tfrac{1}{5}$ (Argument durch Basis): beide Zeilen 0. $\tfrac{3}{2}$ (oben und unten vertauscht): beide Zeilen 0.
+Nur $\tfrac{2}{3}$ oder $0.67$ ohne Weg: beide Zeilen 0 — die Aufgabe kündigt es an. $0.67$ oder $0.666$ statt des Bruchs, mit richtigem Weg: Zeile «Ansatz» 1, Zeile «Wert» 0 — verlangt ist der exakte Wert. Ungekürzt stehen gelassen (zum Beispiel $\tfrac{4}{6}$): Zeile «Wert» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G8}{Verschiedene Basen}{7 P}
+\begin{raster}
+(a) Ausdruck & 1 & $\dfrac{\lg(40)}{\lg(6)}$ oder $\dfrac{\ln(40)}{\ln(6)}$. Gleichwertig: die Direkteingabe von $\log_6(40)$ am Rechner (logBASE) mit Argument $40$ und Basis $6$. Der Ausdruck muss dastehen.\\[9pt]
+(a) Wert & 1\E & $\approx 2.06$.\\[3pt]
+(b) Logarithmus & 1\E & $t = \log_{1.2}(5)$. Gleichwertig: $t = \dfrac{\lg(5)}{\lg(1.2)}$ oder die Direkteingabe mit Argument $5$ und Basis $1.2$.\\[7pt]
+(b) Wert & 1\E & $t \approx 8.83$ (Stunden).\\
+(b) Deutung & 1 & Nach $9$ vollen Stunden: Nach $8$ Stunden ist das Fünffache noch nicht erreicht ($8 < 8.83$). Folgezeile: aus dem eigenen Wert für $t$ richtig auf die nächste ganze Zahl aufgerundet.\\
+(c) $\log_7(3)$ & 1 & Basis und Argument getauscht, also der Kehrwert: $\dfrac{1}{1.77} \approx 0.56$. Auch $0.565$ oder $0.57$ zählt (der gegebene Wert ist gerundet).\\[7pt]
+(c) $\log_9(7)$ & 1 & Basiswechsel zur Basis $3$: $\dfrac{\log_3(7)}{\log_3(9)} = \dfrac{1.77}{2} = 0.885 \approx 0.89$. Auch $0.885$ zählt.\\[5pt]
+\end{raster}
+\fehler{(a) $\lg\!\left(\tfrac{40}{6}\right) \approx 0.82$ oder $\lg(40) - \lg(6) \approx 0.82$: beide (a)-Zeilen 0. $\tfrac{\lg(6)}{\lg(40)} \approx 0.49$ oder die Direkteingabe mit vertauschtem Argument und vertauschter Basis ($\approx 0.49$): beide (a)-Zeilen 0.
+(a) $2.05$ (abgeschnitten oder aus gerundeten Zwischenwerten, zum Beispiel $1.60 : 0.78$) oder $2.1$ (nur eine Dezimale): Zeile «Wert» 0, Zeile «Ausdruck» 1 — erst das Ergebnis runden.
+(a) Richtiger Wert, aber kein Ausdruck: Zeile «Ausdruck» 0, Zeile «Wert» 1.
+(b) $t = 5 : 1.2 \approx 4.17$: Zeilen «Logarithmus» und «Wert» 0. $t = \log_5(1.2) \approx 0.11$: Zeilen «Logarithmus» und «Wert» 0. In beiden Fällen Zeile «Deutung» als Folgezeile ($5$ bzw. $1$ Stunde): 1.
+(b) $8.85$, $8.86$ oder $8.75$ (Zwischenwerte zu früh gerundet, zum Beispiel $0.699 : 0.079$): Zeile «Wert» 0, Zeile «Logarithmus» 1 — erst das Ergebnis runden. $8.82$ (abgeschnitten): Zeile «Wert» 0.
+(b) «Nach $8$ Stunden» (abgerundet): Zeile «Deutung» 0 — nach $8$ Stunden ist es erst das $4.3$-Fache.
+(c) $\log_7(3) \approx -1.77$ (Vorzeichen statt Kehrwert) oder $1.77$: Zeile «$\log_7(3)$» 0.
+(c) $\log_9(7) \approx 3.54$ ($2 \cdot 1.77$), $5.31$ ($3 \cdot 1.77$), $0.59$ ($1.77 : 3$) oder $3.13$ ($1.77^2$): Zeile «$\log_9(7)$» 0.
+(c) Richtige Werte mit der Logarithmus-Taste bestimmt ($0.5646$, $0.8856$), ohne Rechnung aus $1.77$: je Zeile 0 — verlangt ist das Umformen.
+Einheit fehlt: kein Abzug, aber anmerken.}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+25 – 28 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+19 – 24 P & Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+12 – 18 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 11 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1, G2 $\to$ Kapitel 1 (übersetzen, Basis zwischen 0 und 1, Bedingungen); G3 $\to$ Kapitel 2 (Potenzen und Wurzeln der Basis, Zehnerlogarithmus, einschachteln); G4, G5 $\to$ Kapitel 3 (Produkt und Quotient, Begründung); G6 $\to$ Kapitel 4 (Potenzregel); G7, G8 $\to$ Kapitel 5 (Basiswechsel).}\\\bottomrule
+\end{tabularx}
+\end{document}

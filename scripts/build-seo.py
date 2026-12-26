@@ -476,6 +476,12 @@ SEITEN = {
    titel='Leitprogramm Datenanalyse: Masszahlen',
    beschreibung='Leitprogramm zu den Masszahlen der Datenanalyse: Mittelwert, Median, Modus, Quartile, Quartilsdifferenz und Standardabweichung berechnen, mit der Tabellenkalkulation prüfen und passend wählen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Mittelwert', 'Median', 'Modus', 'Quartilsdifferenz', 'Standardabweichung', 'Leitprogramm']),
+ 'leitprogramme/logarithmen.html': dict(
+   ort='Leitprogramm · Logarithmen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Logarithmen — gesuchter Exponent, Logarithmengesetze, Basiswechsel',
+   beschreibung='Logarithmen selbstständig erarbeiten: der Logarithmus als gesuchter Exponent, Logarithmen ohne Rechner, Logarithmengesetze und Basiswechsel — mit Clips, Simulationen, einem Umformer, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Logarithmus', 'Logarithmengesetze', 'Basiswechsel', 'Zehnerlogarithmus', 'natürlicher Logarithmus', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

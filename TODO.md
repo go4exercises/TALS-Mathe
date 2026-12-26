@@ -1650,3 +1650,48 @@ mehrdeutigen Anker, 42 von Hand durchgesehen); eine Szene bräuchte für eine Kl
 - [ ] **Eine Aufgabe rechnet die Quartilsdifferenz mit `QUARTILE.INKL`, entgegen der eigenen Definition; die Formel steht ohne Vorbehalt neben «Median der Hälften».**
 - [ ] «25 % der Werte ≤ Q1» gilt bei kleinen Stichproben nicht (eigene Aufgabe A1: 2 von 7); «Ausreisser haben keinen Einfluss» auf den Median als Allaussage; «Position» gegen «Rang» (4.1).
 - [ ] Der Tastenweg zur Ein-Variablen-Statistik ist in `g4-3-ti30x-lagemasse` und `g4-3-ti30x-haeufigkeiten` verschieden beschrieben.
+
+## Prüfung Logarithmen, SP 1.3 (26.12.2026)
+
+`leitprogramme/logarithmen.html` (neu; Quelle `scripts/lp/logarithmen/`), geprüft nach `/lp-pruefung` mit drei unabhängigen Agenten:
+3 HOCH · 35 MITTEL · 32 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine.** 7642 Reglerstellungen je Breite stimmten mit `python3` (bis auf H2). Werkzeuge grün
+(`pruef-uebungen` 15 × 1000, `pruef-leiste` 5, `pruef-umformer`, `pruef-fragen` 5 × 9/9, `pruef-clip` 10, Sperrliste 15 × 20 000,
+`pruefe_zahlen.py` 243 Behauptungen).
+
+**Behoben 26.12.2026** (Bau-Agent): alle HOCH und MITTEL, 23 von 32 NIEDRIG. Neu rund 255 min, Gesamttest 28 P / 35 min (G1–G8;
+Teile A–D ohne, Teil E mit Taschenrechner). Offen: Bildschrift der Simulationen bei 360 px klein; drei Kleinigkeiten in Clips
+bräuchten neuen Ton; Stille nur in den neu vertonten Szenen gekürzt; Bewertungspaket 6 Seiten.
+
+### HOCH
+- [x] **Clip `ohne-rechner`: «Bei Zehnerpotenzen zählst du nur die Stellen. Hunderttausend ist zehn hoch fünf»** — 100 000 hat sechs Stellen; der Clip lehrte den Fehler, den die Seite als typisch führt. → «Nullen zählen», neu vertont.
+- [x] **Einschachteln zeigte gerundete Werte mit «=»** (\(5^6 = 15\,630\), \(4^7 = 16\,380\)). → exakt mit «=», gerundet mit «≈»; Gegenprobe über alle Reglerstellungen.
+- [x] **Umformer bei 360 px nicht lesbar** (Ziffern rund 6 px). → Regel unter der Formel, jede Aufgabe als Bild angesehen.
+
+### Entschieden (Hauptagent)
+- [x] Die Sperrliste sperrt nur gestellte Aufgaben (vorher auch Zwischenschritte: übrig blieb \(\log_a(6859) = 3\) ohne Rechner); keine Dublette in einer Serie.
+- [x] Ein ungekürzter richtiger Bruch zählt als richtig, mit Hinweis auf die gekürzte Form.
+- [x] Kein vorgemachtes Zwischenrunden; das Raster hat eine Toleranzregel. Direkteingabe und Quotient zählen im Rechner-Teil gleich.
+- [x] Die Basis zwischen 0 und 1 hat einen eigenen Abschnitt (Leiter, Festhalten 1, Übung, Kontrollfrage, Test); Allaussagen tragen «bei Basis grösser als 1».
+- [x] Ein Drittel der Testpunkte in neuer Bauart; Begründung des Produktgesetzes, Bedingung an die Basis und Umformen zwischen Basen werden geprüft.
+
+### MITTEL (Auswahl)
+- [x] 15 Formeln zeigten ihr Ergebnis 3–7 s vor dem Ton; ein Fehlanker; richtige Antwort in 12 von 20 Fragen an erster Stelle.
+- [x] «Auf eine Dezimale» gab ✓ bei 2.8 statt 2.9 (\(\log_5 100 \approx 2.861\)); falsche Begründung «näher bei sechzehn → näher bei vier».
+- [x] `pruef-sims.mjs` prüfte die Bildränder am falschen SVG (MathJax-Formel); der berichtigte Prüfer fand echte Überstände bei 360 px.
+
+### Hörprobe (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `ohne-rechner` «Zehnerlogarithmus», «Einschachteln», «Merke»; `produkt` «Kein Gesetz für Summen»; `kontrolle-basiswechsel` Frage 1 (Whisper hatte «von 12 durch von 12 … 1,4» gehört; nach der Neuaufnahme «… von 5 … 1,54»); `kontrolle-exponent` neue Frage 5; einzelne Rückmeldungen in `kontrolle-potenz` und `kontrolle-produkt`.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+### Themenseite s1-3 (gemeldet, nicht geändert)
+- [ ] Die Logarithmengesetze stehen «für \(a, u, v \in \mathbb{R}^+\)» ohne \(a \neq 1\).
+- [ ] Der Themenseiten-Clip verwendet «Argument» ohne Einführung.
+
+## Notation der Definitionsmenge in Leitprogrammen (26.12.2026) — zu bestätigen
+
+Die Gleichungs-Leitprogramme (GF 2.1 `gleichungen-grundlagen`, SP 2.1 und die folgenden SP 2.2a–c) schreiben die Definitionsmenge einer
+**Gleichung** als \(\mathbb{D}\), passend zu \(\mathbb{L}\) (HOWTO §10). Die Funktions-Leitprogramme und `STYLEGUIDE.md` (Begriffstabelle)
+schreiben \(D\) für die Definitionsmenge einer **Funktion**; die Schwerpunkt-Themenseiten schreiben L und D. Vom Hauptagenten so belassen;
+wer vereinheitlichen will, entscheidet eine Richtung für alle.
