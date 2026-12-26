@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Bruchgleichungen, die quadratisch werden</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Gleichungen · Potenzen, Wurzeln, Brüche</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>25.12.2026</span></div>
+<div class="l m row" data-at="0.40" data-out="12.77" data-anim="rise" style="left:150px;top:270px;font-size:56px"><span>\(\fa{\dfrac{10}{x}} = \fb{x + 3}\)</span></div>
+<div class="l hand" data-at="8.04" data-out="12.77" data-anim="rise" style="left:150px;top:450px;font-size:46px;color:var(--gruen)">hier zwei Schnittpunkte:<br>zwei Kandidaten</div>
+<div class="l graf" data-at="0.40" data-t0="0.00" data-out="12.77" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><line x1="101.0" y1="0" x2="101.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="194.0" y1="0" x2="194.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="287.0" y1="0" x2="287.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="473.0" y1="0" x2="473.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="566.0" y1="0" x2="566.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="659.0" y1="0" x2="659.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="659.0" x2="760" y2="659.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="566.0" x2="760" y2="566.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="473.0" x2="760" y2="473.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="287.0" x2="760" y2="287.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="194.0" x2="760" y2="194.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="101.0" x2="760" y2="101.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="380.0" x2="760" y2="380.0" stroke="#1c1a17" stroke-width="3"/><line x1="380.0" y1="760" x2="380.0" y2="0" stroke="#1c1a17" stroke-width="3"/><polygon points="760.0,380.0 742.0,371.0 742.0,389.0" fill="#1c1a17"/><polygon points="380.0,0 371.0,18 389.0,18" fill="#1c1a17"/><text x="734.0" y="366.0" font-size="26" font-style="italic" fill="#1c1a17">x</text><text x="394.0" y="26" font-size="26" font-style="italic" fill="#1c1a17">y</text><line x1="101.0" y1="373.0" x2="101.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="101.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−6</text><line x1="194.0" y1="373.0" x2="194.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="194.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−4</text><line x1="287.0" y1="373.0" x2="287.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="287.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="473.0" y1="373.0" x2="473.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="473.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">2</text><line x1="566.0" y1="373.0" x2="566.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="566.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">4</text><line x1="659.0" y1="373.0" x2="659.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="659.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">6</text><line x1="373.0" y1="659.0" x2="387.0" y2="659.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="667.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−6</text><line x1="373.0" y1="566.0" x2="387.0" y2="566.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="574.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−4</text><line x1="373.0" y1="473.0" x2="387.0" y2="473.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="481.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="373.0" y1="287.0" x2="387.0" y2="287.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="295.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">2</text><line x1="373.0" y1="194.0" x2="387.0" y2="194.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="202.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">4</text><line x1="373.0" y1="101.0" x2="387.0" y2="101.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="109.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">6</text><path data-bewg="[[0, 1, 3], [5.1, 1, 3], [6.3, 1, -4], [7.88, 1, 5], [9.32, 1, 3]]" data-paar="bewg0" data-fenster="-8,8,-8,8,760,760,8" fill="none" stroke="#b85c00" stroke-width="5" stroke-linecap="round" /><g class="bew-gs-tab" data-zu="bewg0" data-tab="[-1.25,-1.25313,-1.25628,-1.25945,-1.26263,-1.26582,-1.26904,-1.27226,-1.27551,-1.27877,-1.28205,-1.28535,-1.28866,-1.29199,-1.29534,-1.2987,-1.30208,-1.30548,-1.3089,-1.31234,-1.31579,-1.31926,-1.32275,-1.32626,-1.32979,-1.33333,-1.3369,-1.34048,-1.34409,-1.34771,-1.35135,-1.35501,-1.3587,-1.3624,-1.36612,-1.36986,-1.37363,-1.37741,-1.38122,-1.38504,-1.38889,-1.39276,-1.39665,-1.40056,-1.40449,-1.40845,-1.41243,-1.41643,-1.42045,-1.4245,-1.42857,-1.43266,-1.43678,-1.44092,-1.44509,-1.44928,-1.45349,-1.45773,-1.46199,-1.46628,-1.47059,-1.47493,-1.47929,-1.48368,-1.4881,-1.49254,-1.49701,-1.5015,-1.50602,-1.51057,-1.51515,-1.51976,-1.52439,-1.52905,-1.53374,-1.53846,-1.54321,-1.54799,-1.5528,-1.55763,-1.5625,-1.5674,-1.57233,-1.57729,-1.58228,-1.5873,-1.59236,-1.59744,-1.60256,-1.60772,-1.6129,-1.61812,-1.62338,-1.62866,-1.63399,-1.63934,-1.64474,-1.65017,-1.65563,-1.66113,-1.66667,-1.67224,-1.67785,-1.6835,-1.68919,-1.69492,-1.70068,-1.70648,-1.71233,-1.71821,-1.72414,-1.7301,-1.73611,-1.74216,-1.74825,-1.75439,-1.76056,-1.76678,-1.77305,-1.77936,-1.78571,-1.79211,-1.79856,-1.80505,-1.81159,-1.81818,-1.82482,-1.8315,-1.83824,-1.84502,-1.85185,-1.85874,-1.86567,-1.87266,-1.8797,-1.88679,-1.89394,-1.90114,-1.9084,-1.91571,-1.92308,-1.9305,-1.93798,-1.94553,-1.95312,-1.96078,-1.9685,-1.97628,-1.98413,-1.99203,-2.0,-2.00803,-2.01613,-2.02429,-2.03252,-2.04082,-2.04918,-2.05761,-2.06612,-2.07469,-2.08333,-2.09205,-2.10084,-2.1097,-2.11864,-2.12766,-2.13675,-2.14592,-2.15517,-2.1645,-2.17391,-2.18341,-2.19298,-2.20264,-2.21239,-2.22222,-2.23214,-2.24215,-2.25225,-2.26244,-2.27273,-2.28311,-2.29358,-2.30415,-2.31481,-2.32558,-2.33645,-2.34742,-2.35849,-2.36967,-2.38095,-2.39234,-2.40385,-2.41546,-2.42718,-2.43902,-2.45098,-2.46305,-2.47525,-2.48756,-2.5,-2.51256,-2.52525,-2.53807,-2.55102,-2.5641,-2.57732,-2.59067,-2.60417,-2.6178,-2.63158,-2.6455,-2.65957,-2.6738,-2.68817,-2.7027,-2.71739,-2.73224,-2.74725,-2.76243,-2.77778,-2.7933,-2.80899,-2.82486,-2.84091,-2.85714,-2.87356,-2.89017,-2.90698,-2.92398,-2.94118,-2.95858,-2.97619,-2.99401,-3.01205,-3.0303,-3.04878,-3.06748,-3.08642,-3.10559,-3.125,-3.14465,-3.16456,-3.18471,-3.20513,-3.22581,-3.24675,-3.26797,-3.28947,-3.31126,-3.33333,-3.3557,-3.37838,-3.40136,-3.42466,-3.44828,-3.47222,-3.4965,-3.52113,-3.5461,-3.57143,-3.59712,-3.62319,-3.64964,-3.67647,-3.7037,-3.73134,-3.7594,-3.78788,-3.81679,-3.84615,-3.87597,-3.90625,-3.93701,-3.96825,-4.0,-4.03226,-4.06504,-4.09836,-4.13223,-4.16667,-4.20168,-4.23729,-4.2735,-4.31034,-4.34783,-4.38596,-4.42478,-4.46429,-4.5045,-4.54545,-4.58716,-4.62963,-4.6729,-4.71698,-4.7619,-4.80769,-4.85437,-4.90196,-4.9505,-5.0,-5.05051,-5.10204,-5.15464,-5.20833,-5.26316,-5.31915,-5.37634,-5.43478,-5.49451,-5.55556,-5.61798,-5.68182,-5.74713,-5.81395,-5.88235,-5.95238,-6.0241,-6.09756,-6.17284,-6.25,-6.32911,-6.41026,-6.49351,-6.57895,-6.66667,-6.75676,-6.84932,-6.94444,-7.04225,-7.14286,-7.24638,-7.35294,-7.46269,-7.57576,-7.69231,-7.8125,-7.93651,-8.06452,-8.19672,-8.33333,-8.47458,-8.62069,-8.77193,-8.92857,-9.09091,-9.25926,-9.43396,-9.61538,-9.80392,-10.0,-10.20408,-10.41667,-10.6383,-10.86957,-11.11111,-11.36364,-11.62791,-11.90476,-12.19512,-12.5,-12.82051,-13.15789,-13.51351,-13.88889,-14.28571,-14.70588,-15.15152,-15.625,-16.12903,-16.66667,-17.24138,-17.85714,-18.51852,-19.23077,-20.0,-20.83333,-21.73913,-22.72727,-23.80952,-25.0,-26.31579,-27.77778,-29.41176,-31.25,-33.33333,-35.71429,-38.46154,-41.66667,-45.45455,-50.0,-55.55556,-62.5,-71.42857,-83.33333,-100.0,-125.0,-166.66667,-250.0,-500.0,null,500.0,250.0,166.66667,125.0,100.0,83.33333,71.42857,62.5,55.55556,50.0,45.45455,41.66667,38.46154,35.71429,33.33333,31.25,29.41176,27.77778,26.31579,25.0,23.80952,22.72727,21.73913,20.83333,20.0,19.23077,18.51852,17.85714,17.24138,16.66667,16.12903,15.625,15.15152,14.70588,14.28571,13.88889,13.51351,13.15789,12.82051,12.5,12.19512,11.90476,11.62791,11.36364,11.11111,10.86957,10.6383,10.41667,10.20408,10.0,9.80392,9.61538,9.43396,9.25926,9.09091,8.92857,8.77193,8.62069,8.47458,8.33333,8.19672,8.06452,7.93651,7.8125,7.69231,7.57576,7.46269,7.35294,7.24638,7.14286,7.04225,6.94444,6.84932,6.75676,6.66667,6.57895,6.49351,6.41026,6.32911,6.25,6.17284,6.09756,6.0241,5.95238,5.88235,5.81395,5.74713,5.68182,5.61798,5.55556,5.49451,5.43478,5.37634,5.31915,5.26316,5.20833,5.15464,5.10204,5.05051,5.0,4.9505,4.90196,4.85437,4.80769,4.7619,4.71698,4.6729,4.62963,4.58716,4.54545,4.5045,4.46429,4.42478,4.38596,4.34783,4.31034,4.2735,4.23729,4.20168,4.16667,4.13223,4.09836,4.06504,4.03226,4.0,3.96825,3.93701,3.90625,3.87597,3.84615,3.81679,3.78788,3.7594,3.73134,3.7037,3.67647,3.64964,3.62319,3.59712,3.57143,3.5461,3.52113,3.4965,3.47222,3.44828,3.42466,3.40136,3.37838,3.3557,3.33333,3.31126,3.28947,3.26797,3.24675,3.22581,3.20513,3.18471,3.16456,3.14465,3.125,3.10559,3.08642,3.06748,3.04878,3.0303,3.01205,2.99401,2.97619,2.95858,2.94118,2.92398,2.90698,2.89017,2.87356,2.85714,2.84091,2.82486,2.80899,2.7933,2.77778,2.76243,2.74725,2.73224,2.71739,2.7027,2.68817,2.6738,2.65957,2.6455,2.63158,2.6178,2.60417,2.59067,2.57732,2.5641,2.55102,2.53807,2.52525,2.51256,2.5,2.48756,2.47525,2.46305,2.45098,2.43902,2.42718,2.41546,2.40385,2.39234,2.38095,2.36967,2.35849,2.34742,2.33645,2.32558,2.31481,2.30415,2.29358,2.28311,2.27273,2.26244,2.25225,2.24215,2.23214,2.22222,2.21239,2.20264,2.19298,2.18341,2.17391,2.1645,2.15517,2.14592,2.13675,2.12766,2.11864,2.1097,2.10084,2.09205,2.08333,2.07469,2.06612,2.05761,2.04918,2.04082,2.03252,2.02429,2.01613,2.00803,2.0,1.99203,1.98413,1.97628,1.9685,1.96078,1.95313,1.94553,1.93798,1.9305,1.92308,1.91571,1.9084,1.90114,1.89394,1.88679,1.8797,1.87266,1.86567,1.85874,1.85185,1.84502,1.83824,1.8315,1.82482,1.81818,1.81159,1.80505,1.79856,1.79211,1.78571,1.77936,1.77305,1.76678,1.76056,1.75439,1.74825,1.74216,1.73611,1.7301,1.72414,1.71821,1.71233,1.70648,1.70068,1.69492,1.68919,1.6835,1.67785,1.67224,1.66667,1.66113,1.65563,1.65017,1.64474,1.63934,1.63399,1.62866,1.62338,1.61812,1.6129,1.60772,1.60256,1.59744,1.59236,1.5873,1.58228,1.57729,1.57233,1.5674,1.5625,1.55763,1.5528,1.54799,1.54321,1.53846,1.53374,1.52905,1.52439,1.51976,1.51515,1.51057,1.50602,1.5015,1.49701,1.49254,1.4881,1.48368,1.47929,1.47493,1.47059,1.46628,1.46199,1.45773,1.45349,1.44928,1.44509,1.44092,1.43678,1.43266,1.42857,1.4245,1.42045,1.41643,1.41243,1.40845,1.40449,1.40056,1.39665,1.39276,1.38889,1.38504,1.38122,1.37741,1.37363,1.36986,1.36612,1.3624,1.3587,1.35501,1.35135,1.34771,1.34409,1.34048,1.3369,1.33333,1.32979,1.32626,1.32275,1.31926,1.31579,1.31234,1.3089,1.30548,1.30208,1.2987,1.29534,1.29199,1.28866,1.28535,1.28205,1.27877,1.27551,1.27226,1.26904,1.26582,1.26263,1.25945,1.25628,1.25313,1.25]" data-ab="-8" data-bis="8"></g><g class="bew-gs" data-zu="bewg0" data-i="0"><g class="bew-pt"><circle r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle r="5" fill="#1f6b3a"/></g></g><g class="bew-gs" data-zu="bewg0" data-i="1"><g class="bew-pt"><circle r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle r="5" fill="#1f6b3a"/></g></g><g class="bew-gs" data-zu="bewg0" data-i="2"><g class="bew-pt"><circle r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle r="5" fill="#1f6b3a"/></g></g><g class="bew-gs" data-zu="bewg0" data-i="3"><g class="bew-pt"><circle r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle r="5" fill="#1f6b3a"/></g></g><g class="bew-gs" data-zu="bewg0" data-i="4"><g class="bew-pt"><circle r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle r="5" fill="#1f6b3a"/></g></g><g class="bew-gs" data-zu="bewg0" data-i="5"><g class="bew-pt"><circle r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle r="5" fill="#1f6b3a"/></g></g><polyline points="8.0,438.1 9.5,438.4 11.1,438.6 12.6,438.9 14.2,439.1 15.8,439.4 17.3,439.6 18.9,439.9 20.4,440.1 21.9,440.4 23.5,440.7 25.0,440.9 26.6,441.2 28.2,441.5 29.7,441.7 31.2,442.0 32.8,442.3 34.3,442.6 35.9,442.8 37.4,443.1 39.0,443.4 40.6,443.7 42.1,444.0 43.6,444.3 45.2,444.6 46.7,444.9 48.3,445.2 49.9,445.5 51.4,445.8 53.0,446.1 54.5,446.4 56.0,446.7 57.6,447.1 59.1,447.4 60.7,447.7 62.3,448.0 63.8,448.4 65.3,448.7 66.9,449.1 68.4,449.4 70.0,449.8 71.6,450.1 73.1,450.5 74.7,450.8 76.2,451.2 77.8,451.5 79.3,451.9 80.8,452.3 82.4,452.7 83.9,453.0 85.5,453.4 87.1,453.8 88.6,454.2 90.1,454.6 91.7,455.0 93.2,455.4 94.8,455.8 96.4,456.2 97.9,456.6 99.5,457.1 101.0,457.5 102.5,457.9 104.1,458.4 105.6,458.8 107.2,459.3 108.7,459.7 110.3,460.2 111.9,460.6 113.4,461.1 114.9,461.6 116.5,462.1 118.1,462.5 119.6,463.0 121.2,463.5 122.7,464.0 124.2,464.5 125.8,465.1 127.3,465.6 128.9,466.1 130.4,466.6 132.0,467.2 133.6,467.7 135.1,468.3 136.7,468.9 138.2,469.4 139.8,470.0 141.3,470.6 142.9,471.2 144.4,471.8 146.0,472.4 147.5,473.0 149.0,473.6 150.6,474.3 152.1,474.9 153.7,475.5 155.2,476.2 156.8,476.9 158.3,477.6 159.9,478.2 161.4,478.9 163.0,479.6 164.6,480.4 166.1,481.1 167.7,481.8 169.2,482.6 170.8,483.3 172.3,484.1 173.8,484.9 175.4,485.7 176.9,486.5 178.5,487.3 180.1,488.1 181.6,489.0 183.2,489.8 184.7,490.7 186.3,491.6 187.8,492.5 189.4,493.4 190.9,494.3 192.5,495.3 194.0,496.2 195.5,497.2 197.1,498.2 198.6,499.2 200.2,500.3 201.8,501.3 203.3,502.4 204.8,503.5 206.4,504.6 207.9,505.7 209.5,506.8 211.0,508.0 212.6,509.2 214.2,510.4 215.7,511.6 217.2,512.9 218.8,514.1 220.3,515.4 221.9,516.8 223.5,518.1 225.0,519.5 226.6,520.9 228.1,522.3 229.7,523.8 231.2,525.3 232.8,526.8 234.3,528.4 235.9,530.0 237.4,531.6 239.0,533.3 240.5,535.0 242.0,536.7 243.6,538.5 245.1,540.3 246.7,542.2 248.2,544.1 249.8,546.1 251.3,548.1 252.9,550.1 254.4,552.2 256.0,554.4 257.5,556.6 259.1,558.8 260.6,561.2 262.2,563.6 263.8,566.0 265.3,568.5 266.8,571.1 268.4,573.8 270.0,576.5 271.5,579.3 273.1,582.2 274.6,585.1 276.1,588.2 277.7,591.4 279.2,594.6 280.8,598.0 282.4,601.4 283.9,605.0 285.4,608.7 287.0,612.5 288.6,616.4 290.1,620.5 291.6,624.7 293.2,629.1 294.8,633.6 296.3,638.3 297.9,643.2 299.4,648.3 300.9,653.5 302.5,659.0 304.0,664.7 305.6,670.6 307.2,676.8 308.7,683.3 310.2,690.0 311.8,697.0 313.3,704.4 314.9,712.1 316.5,720.2 318.0,728.8 319.6,737.7 321.1,747.1" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><polyline points="438.9,12.9 440.5,22.3 442.0,31.3 443.6,39.8 445.1,47.9 446.7,55.6 448.2,63.0 449.8,70.0 451.3,76.7 452.8,83.2 454.4,89.4 455.9,95.3 457.5,101.0 459.0,106.5 460.6,111.7 462.2,116.8 463.7,121.7 465.2,126.4 466.8,130.9 468.4,135.3 469.9,139.5 471.4,143.6 473.0,147.5 474.6,151.3 476.1,155.0 477.6,158.6 479.2,162.0 480.8,165.4 482.3,168.6 483.8,171.8 485.4,174.9 487.0,177.8 488.5,180.7 490.1,183.5 491.6,186.2 493.2,188.9 494.7,191.5 496.2,194.0 497.8,196.4 499.3,198.8 500.9,201.2 502.4,203.4 504.0,205.6 505.5,207.8 507.1,209.9 508.7,211.9 510.2,213.9 511.8,215.9 513.3,217.8 514.9,219.7 516.4,221.5 518.0,223.3 519.5,225.0 521.0,226.7 522.6,228.4 524.1,230.0 525.7,231.6 527.2,233.2 528.8,234.7 530.3,236.2 531.9,237.7 533.5,239.1 535.0,240.5 536.6,241.9 538.1,243.2 539.6,244.6 541.2,245.9 542.8,247.1 544.3,248.4 545.9,249.6 547.4,250.8 548.9,252.0 550.5,253.2 552.0,254.3 553.6,255.4 555.2,256.5 556.7,257.6 558.2,258.7 559.8,259.7 561.4,260.8 562.9,261.8 564.5,262.8 566.0,263.8 567.5,264.7 569.1,265.7 570.6,266.6 572.2,267.5 573.8,268.4 575.3,269.3 576.8,270.2 578.4,271.0 580.0,271.9 581.5,272.7 583.1,273.5 584.6,274.3 586.1,275.1 587.7,275.9 589.2,276.7 590.8,277.4 592.4,278.2 593.9,278.9 595.4,279.6 597.0,280.4 598.5,281.1 600.1,281.8 601.7,282.4 603.2,283.1 604.8,283.8 606.3,284.5 607.9,285.1 609.4,285.7 611.0,286.4 612.5,287.0 614.0,287.6 615.6,288.2 617.1,288.8 618.7,289.4 620.2,290.0 621.8,290.6 623.3,291.1 624.9,291.7 626.5,292.3 628.0,292.8 629.6,293.4 631.1,293.9 632.6,294.4 634.2,294.9 635.8,295.5 637.3,296.0 638.9,296.5 640.4,297.0 641.9,297.5 643.5,297.9 645.0,298.4 646.6,298.9 648.2,299.4 649.7,299.8 651.2,300.3 652.8,300.7 654.4,301.2 655.9,301.6 657.5,302.1 659.0,302.5 660.5,302.9 662.1,303.4 663.6,303.8 665.2,304.2 666.8,304.6 668.3,305.0 669.8,305.4 671.4,305.8 673.0,306.2 674.5,306.6 676.1,307.0 677.6,307.3 679.1,307.7 680.7,308.1 682.2,308.5 683.8,308.8 685.4,309.2 686.9,309.5 688.4,309.9 690.0,310.2 691.5,310.6 693.1,310.9 694.7,311.3 696.2,311.6 697.8,312.0 699.3,312.3 700.9,312.6 702.4,312.9 704.0,313.3 705.5,313.6 707.0,313.9 708.6,314.2 710.1,314.5 711.7,314.8 713.2,315.1 714.8,315.4 716.3,315.7 717.9,316.0 719.5,316.3 721.0,316.6 722.6,316.9 724.1,317.2 725.6,317.4 727.2,317.7 728.8,318.0 730.3,318.3 731.9,318.5 733.4,318.8 734.9,319.1 736.5,319.3 738.0,319.6 739.6,319.9 741.2,320.1 742.7,320.4 744.2,320.6 745.8,320.9 747.4,321.1 748.9,321.4 750.5,321.6 752.0,321.9" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+<div class="l m row" data-at="13.07" data-out="33.93" data-anim="rise" style="left:150px;top:250px;font-size:50px"><span>\(\fa{\dfrac{10}{x}} = \fb{x + 3}\)</span></div>
+<div class="l hand" data-at="14.08" data-out="33.93" data-anim="rise" style="left:560px;top:270px;font-size:44px;color:var(--blau)">\(\mathbb{D} = \mathbb{R} \setminus \{0\}\)</div>
+<div class="l hand" data-at="15.84" data-out="33.93" data-anim="rise" style="left:560px;top:344px;font-size:40px;color:var(--gold)">\(\mid \cdot x\)</div>
+<div class="l m row" data-at="17.44" data-out="33.93" data-anim="rise" style="left:150px;top:380px;font-size:52px"><span>\(10 = x^2 + 3x\)</span></div>
+<div class="l m row" data-at="21.08" data-out="33.93" data-anim="rise" style="left:150px;top:465px;font-size:52px"><span>\(x^2 + 3x - 10 = 0\)</span></div>
+<div class="l m row" data-at="24.18" data-out="33.93" data-anim="rise" style="left:150px;top:550px;font-size:52px"><span>\((x + 5)(x - 2) = 0\)</span></div>
+<div class="l m row" data-at="32.02" data-out="33.93" data-anim="rise" style="left:150px;top:660px;font-size:54px"><span>\(\fc{\mathbb{L} = \{-5;\ 2\}}\)</span></div>
+<div class="l graf" data-at="12.82" data-out="33.93" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><line x1="101.0" y1="0" x2="101.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="194.0" y1="0" x2="194.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="287.0" y1="0" x2="287.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="473.0" y1="0" x2="473.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="566.0" y1="0" x2="566.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="659.0" y1="0" x2="659.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="659.0" x2="760" y2="659.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="566.0" x2="760" y2="566.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="473.0" x2="760" y2="473.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="287.0" x2="760" y2="287.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="194.0" x2="760" y2="194.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="101.0" x2="760" y2="101.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="380.0" x2="760" y2="380.0" stroke="#1c1a17" stroke-width="3"/><line x1="380.0" y1="760" x2="380.0" y2="0" stroke="#1c1a17" stroke-width="3"/><polygon points="760.0,380.0 742.0,371.0 742.0,389.0" fill="#1c1a17"/><polygon points="380.0,0 371.0,18 389.0,18" fill="#1c1a17"/><text x="734.0" y="366.0" font-size="26" font-style="italic" fill="#1c1a17">x</text><text x="394.0" y="26" font-size="26" font-style="italic" fill="#1c1a17">y</text><line x1="101.0" y1="373.0" x2="101.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="101.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−6</text><line x1="194.0" y1="373.0" x2="194.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="194.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−4</text><line x1="287.0" y1="373.0" x2="287.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="287.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="473.0" y1="373.0" x2="473.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="473.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">2</text><line x1="566.0" y1="373.0" x2="566.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="566.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">4</text><line x1="659.0" y1="373.0" x2="659.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="659.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">6</text><line x1="373.0" y1="659.0" x2="387.0" y2="659.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="667.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−6</text><line x1="373.0" y1="566.0" x2="387.0" y2="566.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="574.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−4</text><line x1="373.0" y1="473.0" x2="387.0" y2="473.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="481.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="373.0" y1="287.0" x2="387.0" y2="287.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="295.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">2</text><line x1="373.0" y1="194.0" x2="387.0" y2="194.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="202.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">4</text><line x1="373.0" y1="101.0" x2="387.0" y2="101.0" stroke="#1c1a17" stroke-width="2.5"/><text x="367.0" y="109.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">6</text><line x1="8.0" y1="612.5" x2="612.5" y2="8.0" stroke="#b85c00" stroke-width="5" stroke-linecap="round" /><polyline points="8.0,438.1 9.5,438.4 11.1,438.6 12.6,438.9 14.2,439.1 15.8,439.4 17.3,439.6 18.9,439.9 20.4,440.1 21.9,440.4 23.5,440.7 25.0,440.9 26.6,441.2 28.2,441.5 29.7,441.7 31.2,442.0 32.8,442.3 34.3,442.6 35.9,442.8 37.4,443.1 39.0,443.4 40.6,443.7 42.1,444.0 43.6,444.3 45.2,444.6 46.7,444.9 48.3,445.2 49.9,445.5 51.4,445.8 53.0,446.1 54.5,446.4 56.0,446.7 57.6,447.1 59.1,447.4 60.7,447.7 62.3,448.0 63.8,448.4 65.3,448.7 66.9,449.1 68.4,449.4 70.0,449.8 71.6,450.1 73.1,450.5 74.7,450.8 76.2,451.2 77.8,451.5 79.3,451.9 80.8,452.3 82.4,452.7 83.9,453.0 85.5,453.4 87.1,453.8 88.6,454.2 90.1,454.6 91.7,455.0 93.2,455.4 94.8,455.8 96.4,456.2 97.9,456.6 99.5,457.1 101.0,457.5 102.5,457.9 104.1,458.4 105.6,458.8 107.2,459.3 108.7,459.7 110.3,460.2 111.9,460.6 113.4,461.1 114.9,461.6 116.5,462.1 118.1,462.5 119.6,463.0 121.2,463.5 122.7,464.0 124.2,464.5 125.8,465.1 127.3,465.6 128.9,466.1 130.4,466.6 132.0,467.2 133.6,467.7 135.1,468.3 136.7,468.9 138.2,469.4 139.8,470.0 141.3,470.6 142.9,471.2 144.4,471.8 146.0,472.4 147.5,473.0 149.0,473.6 150.6,474.3 152.1,474.9 153.7,475.5 155.2,476.2 156.8,476.9 158.3,477.6 159.9,478.2 161.4,478.9 163.0,479.6 164.6,480.4 166.1,481.1 167.7,481.8 169.2,482.6 170.8,483.3 172.3,484.1 173.8,484.9 175.4,485.7 176.9,486.5 178.5,487.3 180.1,488.1 181.6,489.0 183.2,489.8 184.7,490.7 186.3,491.6 187.8,492.5 189.4,493.4 190.9,494.3 192.5,495.3 194.0,496.2 195.5,497.2 197.1,498.2 198.6,499.2 200.2,500.3 201.8,501.3 203.3,502.4 204.8,503.5 206.4,504.6 207.9,505.7 209.5,506.8 211.0,508.0 212.6,509.2 214.2,510.4 215.7,511.6 217.2,512.9 218.8,514.1 220.3,515.4 221.9,516.8 223.5,518.1 225.0,519.5 226.6,520.9 228.1,522.3 229.7,523.8 231.2,525.3 232.8,526.8 234.3,528.4 235.9,530.0 237.4,531.6 239.0,533.3 240.5,535.0 242.0,536.7 243.6,538.5 245.1,540.3 246.7,542.2 248.2,544.1 249.8,546.1 251.3,548.1 252.9,550.1 254.4,552.2 256.0,554.4 257.5,556.6 259.1,558.8 260.6,561.2 262.2,563.6 263.8,566.0 265.3,568.5 266.8,571.1 268.4,573.8 270.0,576.5 271.5,579.3 273.1,582.2 274.6,585.1 276.1,588.2 277.7,591.4 279.2,594.6 280.8,598.0 282.4,601.4 283.9,605.0 285.4,608.7 287.0,612.5 288.6,616.4 290.1,620.5 291.6,624.7 293.2,629.1 294.8,633.6 296.3,638.3 297.9,643.2 299.4,648.3 300.9,653.5 302.5,659.0 304.0,664.7 305.6,670.6 307.2,676.8 308.7,683.3 310.2,690.0 311.8,697.0 313.3,704.4 314.9,712.1 316.5,720.2 318.0,728.8 319.6,737.7 321.1,747.1" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><polyline points="438.9,12.9 440.5,22.3 442.0,31.3 443.6,39.8 445.1,47.9 446.7,55.6 448.2,63.0 449.8,70.0 451.3,76.7 452.8,83.2 454.4,89.4 455.9,95.3 457.5,101.0 459.0,106.5 460.6,111.7 462.2,116.8 463.7,121.7 465.2,126.4 466.8,130.9 468.4,135.3 469.9,139.5 471.4,143.6 473.0,147.5 474.6,151.3 476.1,155.0 477.6,158.6 479.2,162.0 480.8,165.4 482.3,168.6 483.8,171.8 485.4,174.9 487.0,177.8 488.5,180.7 490.1,183.5 491.6,186.2 493.2,188.9 494.7,191.5 496.2,194.0 497.8,196.4 499.3,198.8 500.9,201.2 502.4,203.4 504.0,205.6 505.5,207.8 507.1,209.9 508.7,211.9 510.2,213.9 511.8,215.9 513.3,217.8 514.9,219.7 516.4,221.5 518.0,223.3 519.5,225.0 521.0,226.7 522.6,228.4 524.1,230.0 525.7,231.6 527.2,233.2 528.8,234.7 530.3,236.2 531.9,237.7 533.5,239.1 535.0,240.5 536.6,241.9 538.1,243.2 539.6,244.6 541.2,245.9 542.8,247.1 544.3,248.4 545.9,249.6 547.4,250.8 548.9,252.0 550.5,253.2 552.0,254.3 553.6,255.4 555.2,256.5 556.7,257.6 558.2,258.7 559.8,259.7 561.4,260.8 562.9,261.8 564.5,262.8 566.0,263.8 567.5,264.7 569.1,265.7 570.6,266.6 572.2,267.5 573.8,268.4 575.3,269.3 576.8,270.2 578.4,271.0 580.0,271.9 581.5,272.7 583.1,273.5 584.6,274.3 586.1,275.1 587.7,275.9 589.2,276.7 590.8,277.4 592.4,278.2 593.9,278.9 595.4,279.6 597.0,280.4 598.5,281.1 600.1,281.8 601.7,282.4 603.2,283.1 604.8,283.8 606.3,284.5 607.9,285.1 609.4,285.7 611.0,286.4 612.5,287.0 614.0,287.6 615.6,288.2 617.1,288.8 618.7,289.4 620.2,290.0 621.8,290.6 623.3,291.1 624.9,291.7 626.5,292.3 628.0,292.8 629.6,293.4 631.1,293.9 632.6,294.4 634.2,294.9 635.8,295.5 637.3,296.0 638.9,296.5 640.4,297.0 641.9,297.5 643.5,297.9 645.0,298.4 646.6,298.9 648.2,299.4 649.7,299.8 651.2,300.3 652.8,300.7 654.4,301.2 655.9,301.6 657.5,302.1 659.0,302.5 660.5,302.9 662.1,303.4 663.6,303.8 665.2,304.2 666.8,304.6 668.3,305.0 669.8,305.4 671.4,305.8 673.0,306.2 674.5,306.6 676.1,307.0 677.6,307.3 679.1,307.7 680.7,308.1 682.2,308.5 683.8,308.8 685.4,309.2 686.9,309.5 688.4,309.9 690.0,310.2 691.5,310.6 693.1,310.9 694.7,311.3 696.2,311.6 697.8,312.0 699.3,312.3 700.9,312.6 702.4,312.9 704.0,313.3 705.5,313.6 707.0,313.9 708.6,314.2 710.1,314.5 711.7,314.8 713.2,315.1 714.8,315.4 716.3,315.7 717.9,316.0 719.5,316.3 721.0,316.6 722.6,316.9 724.1,317.2 725.6,317.4 727.2,317.7 728.8,318.0 730.3,318.3 731.9,318.5 733.4,318.8 734.9,319.1 736.5,319.3 738.0,319.6 739.6,319.9 741.2,320.1 742.7,320.4 744.2,320.6 745.8,320.9 747.4,321.1 748.9,321.4 750.5,321.6 752.0,321.9" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g class="zt" data-ein="27.54"><circle cx="473.0" cy="147.5" r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle cx="473.0" cy="147.5" r="5" fill="#1f6b3a"/><text x="496.2" y="166.1" font-size="29" font-weight="600" fill="#1f6b3a" text-anchor="start">(2 | 5)</text></g><g class="zt" data-ein="27.54"><circle cx="147.5" cy="473.0" r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle cx="147.5" cy="473.0" r="5" fill="#1f6b3a"/><text x="133.6" y="435.8" font-size="29" font-weight="600" fill="#1f6b3a" text-anchor="end">(−5 | −2)</text></g></svg></div>
+<div class="l m row" data-at="34.23" data-out="71.08" data-anim="rise" style="left:150px;top:240px;font-size:48px"><span>\(\dfrac{1}{x - 2} + 1 = \dfrac{4}{\fa{x^2 - 4}}\)</span></div>
+<div class="l hand" data-at="40.28" data-out="71.08" data-anim="rise" style="left:800px;top:256px;font-size:42px;color:var(--blau)">\(\fa{x^2 - 4} = (x - 2)(x + 2)\)</div>
+<div class="l hand" data-at="45.02" data-out="71.08" data-anim="rise" style="left:800px;top:336px;font-size:42px;color:var(--blau)">\(\mathbb{D} = \mathbb{R} \setminus \{-2;\ 2\}\)</div>
+<div class="l hand" data-at="52.48" data-out="71.08" data-anim="rise" style="left:800px;top:416px;font-size:40px;color:var(--gold)">\(\mid \cdot (x - 2)(x + 2)\)</div>
+<div class="l m row" data-at="55.12" data-out="71.08" data-anim="rise" style="left:150px;top:380px;font-size:50px"><span>\((x + 2) + (x^2 - 4) = 4\)</span></div>
+<div class="l m row" data-at="60.00" data-out="71.08" data-anim="rise" style="left:150px;top:465px;font-size:50px"><span>\(x^2 + x - 6 = 0\)</span></div>
+<div class="l m row" data-at="63.32" data-out="71.08" data-anim="rise" style="left:150px;top:550px;font-size:50px"><span>\((x - 2)(x + 3) = 0\)</span></div>
+<div class="l hand" data-at="66.34" data-out="71.08" data-anim="rise" style="left:150px;top:640px;font-size:44px;color:var(--rot)">\(x = \fd{2} \notin \mathbb{D}\)   und   \(x = -3\)</div>
+<div class="l m row" data-at="68.48" data-out="71.08" data-anim="rise" style="left:150px;top:730px;font-size:54px"><span>\(\fc{\mathbb{L} = \{-3\}}\)</span></div>
+<div class="l hand" data-at="71.48" data-out="101.27" data-anim="rise" style="left:150px;top:240px;font-size:42px;color:var(--blau)">Rechnung: 240 Fr.,  \(n\) Personen<br>2 Personen mehr: je 4 Fr. weniger</div>
+<div class="l m row" data-at="82.01" data-out="101.27" data-anim="rise" style="left:150px;top:375px;font-size:50px"><span>\(\dfrac{240}{n} - \dfrac{240}{n + 2} = 4\)</span></div>
+<div class="l hand" data-at="88.55" data-out="101.27" data-anim="rise" style="left:760px;top:383px;font-size:40px;color:var(--gold)">\(\mid \cdot n(n + 2)\)</div>
+<div class="l m row" data-at="88.81" data-out="101.27" data-anim="rise" style="left:150px;top:505px;font-size:46px"><span>\(240(n + 2) - 240n = 4n(n + 2)\)</span></div>
+<div class="l m row" data-at="90.37" data-out="101.27" data-anim="rise" style="left:150px;top:583px;font-size:46px"><span>\(n^2 + 2n - 120 = 0\)</span></div>
+<div class="l m row" data-at="93.99" data-out="101.27" data-anim="rise" style="left:150px;top:661px;font-size:46px"><span>\((n - 10)(n + 12) = 0\)</span></div>
+<div class="l hand" data-at="96.53" data-out="101.27" data-anim="rise" style="left:150px;top:745px;font-size:42px;color:var(--gruen)">\(n = 10\)   (\(n = -12\) passt nicht zur Frage)</div>
+<div class="l hand" data-at="98.65" data-out="101.27" data-anim="rise" style="left:150px;top:815px;font-size:42px;color:var(--gruen)">Es sind 10 Personen:  \(24 - 20 = 4\)  ✓</div>
+<div class="l hand mitte" data-at="101.67" data-out="116.35" data-anim="rise" style="left:150px;top:250px;font-size:76px;font-weight:600;color:var(--tinte)">Zum Mitnehmen</div>
+<div class="l hand" data-at="102.47" data-out="116.35" data-anim="rise" style="left:150px;top:390px;font-size:44px;color:var(--blau)">1. Nenner faktorisieren, \(\mathbb{D}\) bestimmen<br>2. mit dem Hauptnenner multiplizieren<br>3. quadratische Gleichung lösen<br>4. Kandidaten mit \(\mathbb{D}\) vergleichen<br>Sachaufgabe: Passt die Lösung zur Frage?</div>
+<div class="l hand mitte" data-at="116.75" data-out="120.30" data-anim="rise" style="left:150px;top:280px;font-size:86px;font-weight:600;color:var(--tinte)">Jetzt du</div>
+<div class="l hand" data-at="116.95" data-out="120.30" data-anim="rise" style="left:150px;top:430px;font-size:50px;color:var(--blau)">Löse die Aufgaben<br>im Umformer unter dem Clip.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/s2-2a-lp-bruchquad.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 120.3;
+const SPRECHER = [{"bei": 0.4, "text": "Zehn durch x gleich x plus drei. Links steht eine Hyperbel, rechts eine Gerade. Schieb die Gerade hin und her: Sie trifft die Hyperbel immer zweimal. Zwei Schnittpunkte, das passt zu einer quadratischen Gleichung."}, {"bei": 13.17, "text": "Gerechnet: Ausgeschlossen ist die Null. Multipliziere jedes Glied mit x: zehn gleich x Quadrat plus drei x. Alles auf eine Seite: x Quadrat plus drei x minus zehn gleich null. Faktorisiert: x plus fünf, mal x minus zwei. Die Kandidaten sind minus fünf und zwei. Beide liegen in der Definitionsmenge, beide sind Lösungen."}, {"bei": 34.33, "text": "Eins durch x minus zwei, plus eins, gleich vier durch x Quadrat minus vier. Faktorisiere zuerst den Nenner rechts: x Quadrat minus vier ist x minus zwei, mal x plus zwei. Ausgeschlossen sind also zwei und minus zwei. Der Hauptnenner ist der kleinste gemeinsame Nenner: Jeder Faktor kommt nur einmal vor. Er ist darum x minus zwei, mal x plus zwei. Multipliziert: x plus zwei, plus x Quadrat minus vier, gleich vier. Geordnet: x Quadrat plus x minus sechs gleich null. Die Kandidaten sind zwei und minus drei. Die Zwei ist ausgeschlossen: Die Lösungsmenge enthält nur minus drei."}, {"bei": 71.48, "text": "Eine Gruppe teilt eine Rechnung von zweihundertvierzig Franken. Kämen zwei Personen dazu, zahlte jede vier Franken weniger. Mit n Personen zahlt jede zweihundertvierzig durch n. Die Gleichung: zweihundertvierzig durch n, minus zweihundertvierzig durch n plus zwei, gleich vier. Mit dem Hauptnenner multipliziert und geordnet: n Quadrat plus zwei n minus hundertzwanzig gleich null. Die Lösungen sind zehn und minus zwölf. Eine Anzahl Personen ist nicht negativ: Es sind zehn Personen."}, {"bei": 101.67, "text": "Zum Mitnehmen: Nenner faktorisieren. Definitionsmenge bestimmen. Mit dem Hauptnenner multiplizieren. Die quadratische Gleichung lösen: Das gibt höchstens zwei Kandidaten. Jeden mit der Definitionsmenge vergleichen, und in Sachaufgaben mit der Frage."}, {"bei": 116.75, "text": "Jetzt du: Löse die Aufgaben im Umformer unter dem Clip."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+
+const RUHIG = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const BEW = [...document.querySelectorAll('[data-t0]')].map(L => ({
+  t0: parseFloat(L.dataset.t0),
+  teile: [...L.querySelectorAll('[data-bew]')].map(p => ({
+    art: 'p', p, L, t0: parseFloat(L.dataset.t0), k: JSON.parse(p.dataset.bew), f: p.dataset.fenster.split(',').map(Number) }))
+    .concat([...L.querySelectorAll('[data-bewg]')].map(p => ({
+      art: 'g', p, L, t0: parseFloat(L.dataset.t0), k: JSON.parse(p.dataset.bewg), f: p.dataset.fenster.split(',').map(Number) })))
+    .concat([...L.querySelectorAll('[data-bewk]')].map(p => ({
+      art: 'k', p, L, t0: parseFloat(L.dataset.t0), k: JSON.parse(p.dataset.bewk), f: p.dataset.fenster.split(',').map(Number),
+      stufen: p.dataset.stufen === '1', poly: p.dataset.poly === '1', el: p.dataset.el || '', lin: p.dataset.gleich === '1' })))
+    .concat([...L.querySelectorAll('[data-fkl]')].map(p => ({
+      art: 'f', p, L, t0: parseFloat(L.dataset.t0), k: JSON.parse(p.dataset.fkl), f: p.dataset.fenster.split(',').map(Number),
+      tab: JSON.parse(p.dataset.tab), ab: parseFloat(p.dataset.ab), bis: parseFloat(p.dataset.bis) })))
+    .concat([...L.querySelectorAll('[data-fp]')].map(p => {
+      const namen = p.dataset.namen.split(',');
+      return { art: 'fp', p, L, t0: parseFloat(L.dataset.t0), k: JSON.parse(p.dataset.fp), f: p.dataset.fenster.split(',').map(Number),
+        fn: new Function('x', ...namen, 'return ' + p.dataset.js), namen };
+    }))
+}));
+// Formelkurve mit Parametern ("parameter", seit 07.10.2026): die Formel kommt als JavaScript aus
+// dem Bauer (formel_js), die Buchstaben aus der Zeit. Luecken (NaN, Pole) brechen den Zug ab.
+function bewegeFormel(T, t, px, py, x0, x1, y0, y1) {
+  const P = bewZustand(T.k, t - T.t0);
+  const f = x => { const y = T.fn(x, ...P); return isFinite(y) ? y : null; };
+  const a0 = Math.max(x0, parseFloat(T.p.dataset.von)), a1 = Math.min(x1, parseFloat(T.p.dataset.bis));
+  let d = '', an = false;
+  for (let i = 0; i <= 600; i++) {
+    const x = a0 + (a1 - a0) * i / 600, y = f(x);
+    if (y === null || y < y0 || y > y1) { an = false; continue; }
+    d += (an ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(y).toFixed(1); an = true;
+  }
+  T.p.setAttribute('d', d);
+  for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+    const fx = g._fx || (g._fx = new Function(...T.namen, 'return ' + g.dataset.xjs));
+    const x = fx(...P), y = f(x);
+    const ok = y !== null && x >= x0 && x <= x1 && y >= y0 && y <= y1;
+    g.style.display = ok ? '' : 'none';
+    if (!ok) continue;
+    g.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); });
+    const tx = g.querySelector(':scope > text'); if (!tx) continue;
+    const rechts = x > x1 - (x1 - x0) * 0.3;
+    tx.setAttribute('x', px(x) + (rechts ? -18 : 18)); tx.setAttribute('y', py(y) < 60 ? py(y) + 44 : py(y) - 22);
+    tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+    tx.textContent = g.dataset.text.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y));
+  }
+}
+// Zuletzt die Beschriftungen der mitfahrenden Punkte (seit 07.10.2026): "lage" setzt sie fest
+// (oben, unten, links, rechts, auch zwei davon), und keine ragt ueber den Rand des Bildes.
+function beschriftungenRichten() {
+  for (const L of document.querySelectorAll('[data-t0]'))
+    for (const g of L.querySelectorAll('[data-zu], .fk-l')) {
+      if (g.style.display === 'none') continue;
+      const tx = g.querySelector(':scope > text'), c = g.querySelector('.bew-pt circle');
+      if (!tx || !c || !tx.textContent) continue;
+      const X = parseFloat(c.getAttribute('cx')), Y = parseFloat(c.getAttribute('cy'));
+      if (g.dataset.lage) {
+        const w = g.dataset.lage.split(/\s+/), li = w.includes('links'), re = w.includes('rechts');
+        const ob = w.includes('oben'), un = w.includes('unten');
+        tx.setAttribute('x', X + (li ? -18 : re ? 18 : 0));
+        tx.setAttribute('y', ob ? Y - 22 : un ? Y + 44 : Y + 10);
+        tx.setAttribute('text-anchor', li ? 'end' : re ? 'start' : 'middle');
+      }
+      let w;
+      try { w = tx.getComputedTextLength(); } catch (e) { continue; }
+      const svg = tx.ownerSVGElement; if (!w || !svg) continue;
+      const B = svg.viewBox.baseVal && svg.viewBox.baseVal.width || svg.width.baseVal.value;
+      const x = parseFloat(tx.getAttribute('x')), an = tx.getAttribute('text-anchor') || 'start';
+      const l = an === 'start' ? x : an === 'end' ? x - w : x - w / 2;
+      // Seitlich stehende Beschriftung auf die andere Seite des Punkts klappen, mittige schieben
+      if (l + w > B - 4) {
+        if (an === 'start' && X - 18 - w >= 4) { tx.setAttribute('x', X - 18); tx.setAttribute('text-anchor', 'end'); }
+        else tx.setAttribute('x', x - (l + w - (B - 4)));
+      } else if (l < 4) {
+        if (an === 'end' && X + 18 + w <= B - 4) { tx.setAttribute('x', X + 18); tx.setAttribute('text-anchor', 'start'); }
+        else tx.setAttribute('x', x + (4 - l));
+      }
+    }
+}
+// Laeufer auf einer festen Formelkurve: x aus der Bahn, y linear aus der Wertetabelle.
+function laufeFest(T, t, px, py, x0, x1, y0, y1) {
+  const x = bewZustand(T.k, t - T.t0)[0], n = T.tab.length - 1;
+  const q = (x - T.ab) / (T.bis - T.ab) * n, i = Math.min(n - 1, Math.max(0, Math.floor(q)));
+  const ya = T.tab[i], yb = T.tab[i + 1];
+  const y = ya === null || yb === null ? null : ya + (yb - ya) * (q - i);
+  const ok = y !== null && q >= 0 && q <= n && x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  T.p.style.display = ok ? '' : 'none';
+  if (!ok) return;
+  T.p.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); });
+  const tx = T.p.querySelector(':scope > text'); if (!tx) return;
+  const rechts = x > x1 - (x1 - x0) * 0.25;
+  tx.setAttribute('x', px(x) + (rechts ? -18 : 18)); tx.setAttribute('y', py(y) < 60 ? py(y) + 44 : py(y) - 22);
+  tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+  tx.textContent = T.p.dataset.text.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y));
+}
+// Zwischen zwei Stuetzpunkten weich (lin: gleichmaessig). Wie viele Zahlen ein Stuetzpunkt traegt, sagt er
+// selbst: [t, a, u, v] bei einer Parabel, [t, m, q] bei einer Geraden, [t, x] bei einer Bahn.
+function bewZustand(k, t, lin) {
+  const n = k[0].length - 1;
+  if (t <= k[0][0]) return k[0].slice(1);
+  for (let i = 0; i < k.length - 1; i++) {
+    if (t < k[i + 1][0]) {
+      let q = (t - k[i][0]) / (k[i + 1][0] - k[i][0]);
+      q = RUHIG ? 0 : lin ? q : q * q * (3 - 2 * q);
+      const aus = [];
+      for (let j = 1; j <= n; j++) aus.push(k[i][j] + (k[i + 1][j] - k[i][j]) * q);
+      return aus;
+    }
+  }
+  return k[k.length - 1].slice(1);
+}
+// Eine Nachkommastelle — ausser der Wert hat genau zwei (−0.75, −1.25): dann beide, sonst
+// stuende an einem ruhenden Punkt eine falsch gerundete Zahl (seit 07.10.2026). Waehrend einer
+// Bewegung sind die Werte krumm und bleiben bei einer Stelle.
+const bewZahl = x => {
+  const z = Math.round(x * 100);
+  const r = Math.abs(x * 100 - z) < 1e-6 && z % 10 !== 0 ? z / 100 : Math.round(x * 10) / 10;
+  return (r < 0 ? '−' : '') + Math.abs(r);
+};
+// Eine bewegte Gerade y = m x + q: am Fenster abgeschnitten, dazu ihre Begleiter.
+function bewegeGerade(T, t, px, py, x0, x1, y0, y1) {
+  const [m, q] = bewZustand(T.k, t - T.t0);
+  if (T.p.dataset.ab !== undefined) x0 = Math.max(x0, parseFloat(T.p.dataset.ab));
+  const f = x => m * x + q, innen = (x, y) => x >= x0 - 1e-9 && x <= x1 + 1e-9 && y >= y0 - 1e-9 && y <= y1 + 1e-9;
+  const pt = [];
+  for (const x of [x0, x1]) { const y = f(x); if (y >= y0 - 1e-9 && y <= y1 + 1e-9) pt.push([x, y]); }
+  if (Math.abs(m) > 1e-9) for (const y of [y0, y1]) { const x = (y - q) / m; if (x >= x0 - 1e-9 && x <= x1 + 1e-9) pt.push([x, y]); }
+  pt.sort((u, v) => u[0] - v[0]);
+  T.p.setAttribute('d', pt.length > 1
+    ? 'M' + px(pt[0][0]).toFixed(1) + ',' + py(pt[0][1]).toFixed(1) +
+      'L' + px(pt[pt.length - 1][0]).toFixed(1) + ',' + py(pt[pt.length - 1][1]).toFixed(1)
+    : '');
+  const setze = (g, x, y) => { g.style.display = innen(x, y) ? '' : 'none';
+    g.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); }); };
+  const beschrifte = (g, x, y, text) => {
+    const tx = g.querySelector(':scope > text'); if (!tx) return;
+    const rechts = x > x1 - (x1 - x0) * 0.3;
+    tx.setAttribute('x', px(x) + (rechts ? -18 : 18));
+    const nahAchse = Math.abs(py(y) - py(0)) < 40;             // dort stehen die x-Marken
+    tx.setAttribute('y', py(y) + (nahAchse ? -18 : (m > 0 ? 44 : -18)));
+    tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+    tx.textContent = text;
+  };
+  const fuell = (v, x, y) => v.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y))
+                              .replace('{m}', bewZahl(m)).replace('{q}', bewZahl(q));
+  for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+    if (g.classList.contains('bew-gy')) {
+      setze(g, 0, q); beschrifte(g, 0, q, '(0 | ' + bewZahl(q) + ')');
+    } else if (g.classList.contains('bew-gn')) {
+      if (Math.abs(m) < 1e-9) { g.style.display = 'none'; continue; }
+      const xn = -q / m; setze(g, xn, 0); beschrifte(g, xn, 0, '(' + bewZahl(xn) + ' | 0)');
+    } else if (g.classList.contains('bew-gm')) {
+      const x = parseFloat(g.dataset.x);
+      setze(g, x, f(x)); beschrifte(g, x, f(x), fuell(g.dataset.text, x, f(x)));
+    } else if (g.classList.contains('bew-gl')) {
+      const bahn = g._bahn || (g._bahn = JSON.parse(g.dataset.bahn));
+      const x = bewZustand(bahn, t - T.t0)[0];
+      setze(g, x, f(x)); beschrifte(g, x, f(x), fuell(g.dataset.text, x, f(x)));
+    } else if (g.classList.contains('bew-gs-tab')) {
+      // Schnittpunkte mit einer festen Kurve (Tabelle): Vorzeichenwechsel von Kurve − Gerade,
+      // dazu Beruehrstellen (|Differenz| lokal minimal und fast null).
+      const tab = g._tab || (g._tab = JSON.parse(g.dataset.tab));
+      const ab = parseFloat(g.dataset.ab), bis = parseFloat(g.dataset.bis), n = tab.length - 1;
+      const X = i => ab + (bis - ab) * i / n, d = i => tab[i] === null ? null : tab[i] - f(X(i));
+      const eps = (y1 - y0) * 2e-3, sn = [];
+      for (let i = 0; i < n; i++) {
+        const da = d(i), db = d(i + 1);
+        if (da === null || db === null) continue;
+        if (da === 0) sn.push(X(i));
+        else if (da * db < 0) sn.push(X(i) + (X(i + 1) - X(i)) * da / (da - db));
+        else if (i > 0 && d(i - 1) !== null && Math.abs(da) < eps && Math.abs(da) <= Math.abs(d(i - 1)) && Math.abs(da) <= Math.abs(db)) sn.push(X(i));
+      }
+      const gs = [];
+      for (const x of sn) if (!gs.length || x - gs[gs.length - 1] > (bis - ab) / n * 1.5) gs.push(x);
+      T._gs = gs;
+    } else if (g.classList.contains('bew-gs')) {
+      const x = (T._gs || [])[parseInt(g.dataset.i)];
+      if (x === undefined) { g.style.display = 'none'; continue; }
+      setze(g, x, f(x)); beschrifte(g, x, f(x), '(' + bewZahl(x) + ' | ' + bewZahl(f(x)) + ')');
+      // abwechselnd ueber und unter der Geraden, sonst stossen nahe Beschriftungen zusammen
+      const tx = g.querySelector(':scope > text');
+      if (tx) { tx.setAttribute('y', py(f(x)) + (parseInt(g.dataset.i) % 2 ? 44 : -18));
+        tx.setAttribute('text-anchor', 'middle'); tx.setAttribute('x', px(x)); }
+    } else if (g.classList.contains('bew-gd')) {
+      // Steigungsdreieck: von (x | f(x)) nach rechts, dann senkrecht auf die Gerade.
+      let xa, dx;
+      if (g.dataset.bahn) {
+        const bahn = g._bahn || (g._bahn = JSON.parse(g.dataset.bahn));
+        [xa, dx] = bewZustand(bahn, t - T.t0);
+      } else { xa = parseFloat(g.dataset.x); dx = parseFloat(g.dataset.dx); }
+      const xb = xa + dx;
+      // dx = 0: kein Dreieck, auch keine Beschriftung «Δx = 0» (es waechst erst noch)
+      const ya = f(xa), yb = f(xb), sichtbar = Math.abs(dx) > 1e-9 && innen(xa, ya) && innen(xb, yb);
+      g.style.display = sichtbar ? '' : 'none';
+      if (!sichtbar) continue;
+      g.querySelector('.bew-gd-w').setAttribute('d', 'M' + px(xa) + ',' + py(ya) + 'L' + px(xb) + ',' + py(ya));
+      g.querySelector('.bew-gd-s').setAttribute('d', 'M' + px(xb) + ',' + py(ya) + 'L' + px(xb) + ',' + py(yb));
+      const tx = g.querySelector('.bew-gd-tx'), ty = g.querySelector('.bew-gd-ty');
+      tx.setAttribute('x', px((xa + xb) / 2)); tx.setAttribute('y', py(ya) + (m > 0 ? 36 : -14));
+      tx.textContent = 'Δx = ' + bewZahl(dx);
+      // dx < 0: die senkrechte Kathete steht links, ihre Beschriftung auch (sonst liegt sie
+      // auf der Geraden oder der y-Achse)
+      ty.setAttribute('x', px(xb) + (dx < 0 ? -12 : 12)); ty.setAttribute('y', py((ya + yb) / 2) + 10);
+      ty.setAttribute('text-anchor', dx < 0 ? 'end' : 'start');
+      ty.textContent = 'Δy = ' + bewZahl(yb - ya);
+    }
+  }
+}
+// Eine bewegte Potenz- oder Wurzelkurve y = a*(x-u)^p + v, am Fenster abgeschnitten.
+// Wo es keinen Wert gibt (Pol, negative Basis mit gebrochenem Exponenten), bricht der
+// Streckenzug ab und beginnt danach neu — genau so entstehen Aeste und Definitionsluecken.
+// x einer Marke an einer bewegten Kurve: fest (data-x) oder aus einer Bahn [[t, x], …] (Laeufer).
+function kmX(g, T) {
+  if (!g.dataset.bahn) return parseFloat(g.dataset.x);
+  const bahn = g._bahn || (g._bahn = JSON.parse(g.dataset.bahn));
+  return bewZustand(bahn, T._t - T.t0, T.lin)[0];
+}
+// Definitionsbereich einer bewegten Kurve: fest (data-von/data-bis) oder mitwandernd
+// ("grenzen": [[t, von, bis], …], seit 07.10.2026 — Einschraenken, ein Intervall zieht sich zu).
+function kGrenzen(T) {
+  if (!T.p.dataset.grenzen) return [parseFloat(T.p.dataset.von), parseFloat(T.p.dataset.bis)];
+  const gr = T._gr || (T._gr = JSON.parse(T.p.dataset.grenzen));
+  return bewZustand(gr, T._t - T.t0, T.lin);
+}
+function bewegeKurve(T, t, px, py, x0, x1, y0, y1) {
+  T._t = t;
+  const Z = bewZustand(T.k, t - T.t0, T.lin);
+  if (T.poly) return bewegePolynom(T, Z, px, py, x0, x1, y0, y1);
+  if (T.el === 's' || T.el === 't') return bewegeTrig(T, Z, t, px, py, x0, x1, y0, y1);
+  if (T.el === 'v') return bewegeBetrag(T, Z, px, py, x0, x1, y0, y1);
+  if (T.el) return bewegeExpLog(T, Z, px, py, x0, x1, y0, y1);
+  const [a, p0, u, v] = Z;
+  const p = T.stufen ? Math.round(p0) : p0;
+  // Negative Basis: Math.pow(-8, 1/3) ist NaN, die dritte Wurzel aus -8 ist -2.
+  // Bei ungeradem Wurzelexponenten (1/p ganz und ungerade) gibt es den Wert, bei
+  // geradem nicht — genau dort endet die Definitionsmenge.
+  const pot = b => {
+    if (b >= 0 || Number.isInteger(p)) return Math.pow(b, p);
+    const q = Math.round(1 / p);
+    return (Math.abs(1 / p - q) < 1e-9 && q % 2 !== 0) ? -Math.pow(-b, p) : NaN;
+  };
+  const f = x => { const y = a * pot(x - u) + v;
+    return (isFinite(y) && !isNaN(y)) ? y : null; };
+  const [vx, bx] = kGrenzen(T);
+  const a0 = Math.max(x0, vx), a1 = Math.min(x1, bx);
+  const zug = (abx, aby) => {           // abx/aby: wie der Punkt auf die Achsen faellt
+    let d = '', an = false;
+    if (a1 <= a0) return '';
+    for (let i = 0; i <= 600; i++) {
+      const x = a0 + (a1 - a0) * i / 600, y = f(x);
+      if (y === null) { an = false; continue; }
+      const sx = abx(x, y), sy = aby(x, y);
+      if (sx < -5 || sx > 1e5 || sy < -5 || sy > 1e5) { an = false; continue; }
+      if (!(abx === px ? (y >= y0 && y <= y1) : (y >= x0 && y <= x1 && x >= y0 && x <= y1))) { an = false; continue; }
+      d += (an ? 'L' : 'M') + sx.toFixed(1) + ',' + sy.toFixed(1); an = true;
+    }
+    return d;
+  };
+  T.p.setAttribute('d', zug(px, (x, y) => py(y)));
+  // Spiegelkurve an y = x: aus (x | y) wird (y | x) — die Umkehrfunktion.
+  const sp = T.L.querySelector('[data-spiegel="' + T.p.dataset.paar + '"]');
+  if (sp) sp.setAttribute('d', zug((x, y) => px(y), (x, y) => py(x)));
+  const innen = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  const setze = (g, x, y) => { g.style.display = innen(x, y) ? '' : 'none';
+    g.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); }); };
+  const beschrifte = (g, x, y, text) => {
+    const tx = g.querySelector(':scope > text'); if (!tx) return;
+    const rechts = x > x1 - (x1 - x0) * 0.3;
+    tx.setAttribute('x', px(x) + (rechts ? -18 : 18));
+    const nahAchse = Math.abs(py(y) - py(0)) < 40;             // dort stehen die x-Marken
+    tx.setAttribute('y', py(y) + (nahAchse ? -18 : (a > 0 ? 44 : -18)));
+    tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+    tx.textContent = text;
+  };
+  for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+    if (g.classList.contains('bew-ks')) {
+      setze(g, u, v); beschrifte(g, u, v, '(' + bewZahl(u) + ' | ' + bewZahl(v) + ')');
+    } else if (g.classList.contains('bew-ka')) {
+      // Polgerade x = u und waagrechte Asymptote y = v
+      g.querySelector('.bew-ka-s').setAttribute('d',
+        (u >= x0 && u <= x1) ? 'M' + px(u) + ',' + py(y0) + 'L' + px(u) + ',' + py(y1) : '');
+      g.querySelector('.bew-ka-w').setAttribute('d',
+        (v >= y0 && v <= y1) ? 'M' + px(x0) + ',' + py(v) + 'L' + px(x1) + ',' + py(v) : '');
+    } else if (g.classList.contains('bew-km')) {
+      const x = kmX(g, T), y = f(x);
+      if (y === null) { g.style.display = 'none'; continue; }
+      setze(g, x, y);
+      beschrifte(g, x, y, g.dataset.text.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y)));
+    }
+  }
+}
+// Exponentialkurve y = c*a^x + v (el 'e') oder Logarithmuskurve y = c*log_a(x) + v (el 'l');
+// Z = [c, a, v]. Die Spiegelkurve an y = x ist die Umkehrfunktion.
+function bewegeExpLog(T, Z, px, py, x0, x1, y0, y1) {
+  const [c, a, v] = Z, ex = T.el === 'e';
+  const f = x => { if (ex) return c * Math.pow(a, x) + v;
+    if (x <= 0 || Math.abs(Math.log(a)) < 1e-9) return null; return c * Math.log(x) / Math.log(a) + v; };
+  const [vx, bx] = kGrenzen(T);
+  const a0 = Math.max(x0, vx), a1 = Math.min(x1, bx);
+  const zug = (abx, aby, imBild) => {
+    let d = '', an = false;
+    for (let i = 0; i <= 800; i++) {
+      // Nahe x = 0 fein abtasten, sonst endet die Logarithmuskurve weit über der Asymptote.
+      const q = i / 800, x = a0 + (a1 - a0) * (T.el === 'l' ? q * q : q), y = f(x);
+      if (y === null || !isFinite(y) || !imBild(x, y)) { an = false; continue; }
+      d += (an ? 'L' : 'M') + abx(x, y).toFixed(1) + ',' + aby(x, y).toFixed(1); an = true;
+    }
+    return d;
+  };
+  const H = y1 - y0;
+  T.p.setAttribute('d', zug(px, (x, y) => py(y), (x, y) => y >= y0 - H && y <= y1 + H));
+  const sp = T.L.querySelector('[data-spiegel="' + T.p.dataset.paar + '"]');
+  if (sp) sp.setAttribute('d', zug((x, y) => px(y), (x, y) => py(x), (x, y) => y >= x0 - 1 && y <= x1 + 1 && x >= y0 - 1 && x <= y1 + 1));
+  const innen = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  const setze = (g, x, y) => { g.style.display = innen(x, y) ? '' : 'none';
+    g.querySelectorAll('circle').forEach(k => { k.setAttribute('cx', px(x)); k.setAttribute('cy', py(y)); }); };
+  // Beschriftung auf die Seite, auf der die Kurve nicht verläuft: rechts unter dem Punkt bei
+  // steigender, rechts über ihm bei fallender Kurve (sonst kreuzt die Kurve den Text).
+  const beschrifte = (g, x, y, text) => {
+    const tx = g.querySelector(':scope > text'); if (!tx) return;
+    const rechts = x > x1 - (x1 - x0) * 0.3;
+    const ya = f(x - 1e-3), yb = f(x + 1e-3), steigt = ya !== null && yb !== null && yb > ya;
+    tx.setAttribute('x', px(x) + (rechts ? -18 : 18));
+    tx.setAttribute('y', py(y) + ((steigt !== rechts) ? 44 : -18));
+    tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+    tx.textContent = text;
+  };
+  for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+    if (g.classList.contains('bew-ka')) {
+      g.querySelector('.bew-ka-s').setAttribute('d', ex ? '' : 'M' + px(0) + ',' + py(y0) + 'L' + px(0) + ',' + py(y1));
+      g.querySelector('.bew-ka-w').setAttribute('d', ex && v >= y0 && v <= y1 ? 'M' + px(x0) + ',' + py(v) + 'L' + px(x1) + ',' + py(v) : '');
+    } else if (g.classList.contains('bew-ks')) {
+      const x = ex ? 0 : 1, y = f(x); setze(g, x, y); beschrifte(g, x, y, '(' + bewZahl(x) + ' | ' + bewZahl(y) + ')');
+    } else if (g.classList.contains('bew-km')) {
+      const x = kmX(g, T), y = f(x);
+      if (y === null) { g.style.display = 'none'; continue; }
+      setze(g, x, y); beschrifte(g, x, y, g.dataset.text.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y)));
+    }
+  }
+}
+// Betragskurve y = a*|x - u| + v (el 'v'); Z = [a, u, v]. Begleiter: Knickpunkt (startpunkt),
+// Symmetrieachse x = u (asymptoten), Marken.
+function bewegeBetrag(T, Z, px, py, x0, x1, y0, y1) {
+  const [a, u, v] = Z;
+  const f = x => a * Math.abs(x - u) + v;
+  const [vx, bx] = kGrenzen(T);
+  const a0 = Math.max(x0, vx), a1 = Math.min(x1, bx);
+  // Drei Punkte genügen: linker Rand, Knick, rechter Rand — der Knick bleibt scharf.
+  const xs = [a0, Math.min(Math.max(u, a0), a1), a1];
+  T.p.setAttribute('d', a1 > a0 ? xs.map((x, i) => (i ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(f(x)).toFixed(1)).join('') : '');
+  const innen = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  const setze = (g, x, y) => { g.style.display = innen(x, y) ? '' : 'none';
+    g.querySelectorAll('circle').forEach(k => { k.setAttribute('cx', px(x)); k.setAttribute('cy', py(y)); }); };
+  const beschrifte = (g, x, y, text) => {
+    const tx = g.querySelector(':scope > text'); if (!tx) return;
+    const rechts = x > x1 - (x1 - x0) * 0.3;
+    tx.setAttribute('x', px(x) + (rechts ? -18 : 18));
+    // Unter dem Knick eines V (a > 0) ist Platz, über dem Knick eines Dachs (a < 0).
+    tx.setAttribute('y', py(y) + (Math.abs(x - u) < 1e-9 ? (a > 0 ? 44 : -22) : (a > 0 ? -22 : 44)));
+    tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+    tx.textContent = text;
+  };
+  for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+    if (g.classList.contains('bew-ka')) {
+      g.querySelector('.bew-ka-s').setAttribute('d', u >= x0 && u <= x1 ? 'M' + px(u) + ',' + py(y0) + 'L' + px(u) + ',' + py(y1) : '');
+      g.querySelector('.bew-ka-w').setAttribute('d', '');
+    } else if (g.classList.contains('bew-ks')) {
+      setze(g, u, v); beschrifte(g, u, v, '(' + bewZahl(u) + ' | ' + bewZahl(v) + ')');
+    } else if (g.classList.contains('bew-km')) {
+      const x = kmX(g, T), y = f(x);
+      setze(g, x, y); beschrifte(g, x, y, g.dataset.text.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y)));
+    }
+  }
+}
+// Sinus- oder Tangenskurve y = a*sin(b(x-u)) + v (el 's') bzw. a*tan(b(x-u)) + v (el 't');
+// Z = [a, b, u, v]. Begleiter: Mittellinie bzw. Pole, Marken, Einheitskreis mit Läufer.
+function bewegeTrig(T, Z, t, px, py, x0, x1, y0, y1) {
+  const [a, b, u, v] = Z, tg = T.el === 't';
+  const f = x => { const w = b * (x - u);
+    if (tg) { if (Math.abs(Math.cos(w)) < 1e-4) return null; return a * Math.tan(w) + v; }
+    return a * Math.sin(w) + v; };
+  const kk = T.L.querySelector('.bew-kk[data-zu="' + T.p.dataset.paar + '"]');
+  let th = null;
+  if (kk) { const bahn = kk._bahn || (kk._bahn = JSON.parse(kk.dataset.bahn)); th = bewZustand(bahn, t - T.t0, T.lin)[0]; }
+  const kg_ = kGrenzen(T), vx = kg_[0];
+  let bx = kg_[1];
+  if (kk && kk.dataset.spur === '1') bx = Math.min(bx, th);
+  const a0 = Math.max(x0, vx), a1 = Math.min(x1, bx), H = y1 - y0;
+  let d = '', an = false, yl = null;
+  for (let i = 0; i <= 900 && a1 > a0; i++) {
+    const x = a0 + (a1 - a0) * i / 900, y = f(x);
+    if (y === null || !isFinite(y) || y < y0 - H || y > y1 + H) { an = false; yl = null; continue; }
+    // Am Pol springt der Tangens von oben nach unten: dort neu ansetzen, nicht verbinden.
+    if (tg && yl !== null && Math.abs(y - yl) > H) an = false;
+    d += (an ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(y).toFixed(1); an = true; yl = y;
+  }
+  T.p.setAttribute('d', d);
+  const innen = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  const setze = (g, x, y) => { g.style.display = innen(x, y) ? '' : 'none';
+    g.querySelectorAll('circle').forEach(k => { k.setAttribute('cx', px(x)); k.setAttribute('cy', py(y)); }); };
+  const beschrifte = (g, x, y, text) => {
+    const tx = g.querySelector(':scope > text'); if (!tx) return;
+    const rechts = x > x1 - (x1 - x0) * 0.25;
+    const ya = f(x - 1e-3), yb = f(x + 1e-3), steigt = ya !== null && yb !== null && yb > ya;
+    const oben = y > v + 1e-9 || (Math.abs(y - v) < 1e-9 && !steigt);
+    tx.setAttribute('x', px(x) + (rechts ? -18 : 18));
+    tx.setAttribute('y', py(y) + (oben ? -22 : 44));
+    tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+    tx.textContent = text;
+  };
+  for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+    if (g.classList.contains('bew-ka')) {
+      let pole = '';
+      if (tg && Math.abs(b) > 1e-9) {
+        const per = Math.PI / Math.abs(b), start = u + per / 2;
+        for (let k = Math.ceil((x0 - start) / per); start + k * per <= x1; k++) {
+          const xp = start + k * per;
+          pole += 'M' + px(xp).toFixed(1) + ',' + py(y0) + 'L' + px(xp).toFixed(1) + ',' + py(y1);
+        }
+      }
+      g.querySelector('.bew-ka-s').setAttribute('d', pole);
+      g.querySelector('.bew-ka-w').setAttribute('d', !tg && Math.abs(v) > 1e-9 && v >= y0 && v <= y1
+        ? 'M' + px(x0) + ',' + py(v) + 'L' + px(x1) + ',' + py(v) : '');
+    } else if (g.classList.contains('bew-km')) {
+      const x = kmX(g, T), y = f(x);
+      if (y === null) { g.style.display = 'none'; continue; }
+      setze(g, x, y); beschrifte(g, x, y, g.dataset.text.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y)));
+    } else if (g.classList.contains('bew-kk')) {
+      // Einheitskreis: Pixelradius aus der y-Teilung, Mittelpunkt (mx | 0).
+      const r = Math.abs(py(1) - py(0)), cx = px(parseFloat(g.dataset.mx)), cy = py(0);
+      const P = [cx + r * Math.cos(th), cy - r * Math.sin(th)];
+      const k = g.querySelector('.kk-kreis'); k.setAttribute('cx', cx); k.setAttribute('cy', cy); k.setAttribute('r', r);
+      const lin = (c, xa, ya, xb, yb) => { const l = g.querySelector(c);
+        l.setAttribute('x1', xa); l.setAttribute('y1', ya); l.setAttribute('x2', xb); l.setAttribute('y2', yb); };
+      // "projektion": false — nur der Kreis, ohne Strecke zur Kurve (Winkel zeigen).
+      const yq = f(th), sichtbar = yq !== null && innen(th, yq) && g.dataset.proj !== '0';
+      if (tg) {
+        // Tangente x = 1 am Kreis; der Strahl durch P trifft sie in T = (1 | tan th).
+        // Ueber den Fensterrand hinaus: die Strecke am Rand abschneiden (seit 07.10.2026), nicht
+        // ausblenden — «waechst ueber alle Grenzen» soll man sehen. Die Projektion faellt dann weg.
+        const ty0 = Math.tan(th), drin = ty0 >= y0 && ty0 <= y1, ty = Math.min(y1, Math.max(y0, ty0));
+        const T_ = [cx + r, cy - r * ty], ok = Math.abs(Math.cos(th)) > 1e-4;
+        lin('.kk-tang', cx + r, py(y0), cx + r, py(y1));
+        // P links der y-Achse (2. und 3. Quadrant): der Strahl geht von P durch M zur Tangente,
+        // sonst haengt P neben der Linie.
+        const vonP = ok && Math.cos(th) < 0;
+        // abgeschnitten: der Strahl endet am Fensterrand, auf seiner eigenen Richtung
+        const R_ = drin ? T_ : [cx + r * ty / ty0, cy - r * ty];
+        lin('.kk-radius', vonP ? P[0] : cx, vonP ? P[1] : cy, ok ? R_[0] : P[0], ok ? R_[1] : P[1]);
+        lin('.kk-hoehe', cx + r, cy, ok ? T_[0] : cx + r, ok ? T_[1] : cy);
+        lin('.kk-proj', ok ? T_[0] : 0, ok ? T_[1] : 0, ok && drin && sichtbar ? px(th) : (ok ? T_[0] : 0), ok ? T_[1] : 0);
+        const q = g.querySelector('.kk-q'); q.style.display = ok && drin && sichtbar ? '' : 'none';
+        q.setAttribute('cx', px(th)); q.setAttribute('cy', py(ty));
+      } else if (g.dataset.art === 'cos') {
+        // Cosinus: die waagrechte Koordinate von P als Strecke auf der Achse, ohne Projektion.
+        lin('.kk-tang', 0, 0, 0, 0);
+        lin('.kk-radius', cx, cy, P[0], P[1]);
+        lin('.kk-hoehe', cx, cy, P[0], cy);
+        lin('.kk-proj', P[0], P[1], P[0], cy);
+        const q = g.querySelector('.kk-q'); q.style.display = sichtbar ? '' : 'none';
+        q.setAttribute('cx', px(th)); q.setAttribute('cy', sichtbar ? py(yq) : 0);
+      } else {
+        lin('.kk-tang', 0, 0, 0, 0);
+        lin('.kk-radius', cx, cy, P[0], P[1]);
+        lin('.kk-hoehe', P[0], cy, P[0], P[1]);
+        lin('.kk-proj', P[0], P[1], sichtbar ? px(th) : P[0], P[1]);
+        const q = g.querySelector('.kk-q'); q.style.display = sichtbar ? '' : 'none';
+        q.setAttribute('cx', px(th)); q.setAttribute('cy', sichtbar ? py(yq) : 0);
+      }
+      // Der Bogen vom Start (1 | 0) bis P — seine Länge ist der Winkel im Bogenmass.
+      const gross = Math.abs(th) > Math.PI ? 1 : 0, dreh = th >= 0 ? 0 : 1;
+      g.querySelector('.kk-bogen').setAttribute('d', Math.abs(th) < 1e-6 ? '' :
+        Math.abs(th) >= 2 * Math.PI - 1e-6
+          ? 'M' + (cx + r) + ',' + cy + 'A' + r + ',' + r + ' 0 1 0 ' + (cx - r) + ',' + cy + 'A' + r + ',' + r + ' 0 1 0 ' + (cx + r) + ',' + cy
+          : 'M' + (cx + r) + ',' + cy + 'A' + r + ',' + r + ' 0 ' + gross + ' ' + dreh + ' ' + P[0].toFixed(1) + ',' + P[1].toFixed(1));
+      const pp = g.querySelector('.kk-p'); pp.setAttribute('cx', P[0]); pp.setAttribute('cy', P[1]);
+    }
+  }
+}
+// Polynom in Linearfaktordarstellung y = a*(x-x1)*(x-x2)*…; Z = [a, x1, x2, …].
+function bewegePolynom(T, Z, px, py, x0, x1, y0, y1) {
+  const a = Z[0], r = Z.slice(1);
+  const f = x => r.reduce((s, q) => s * (x - q), a);
+  const [vx, bx] = kGrenzen(T);
+  const a0 = Math.max(x0, vx), a1 = Math.min(x1, bx);
+  let d = '', an = false;
+  for (let i = 0; i <= 600; i++) {
+    const x = a0 + (a1 - a0) * i / 600, y = f(x);
+    if (y < y0 - (y1 - y0) || y > y1 + (y1 - y0)) { an = false; continue; }
+    d += (an ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(y).toFixed(1); an = true;
+  }
+  T.p.setAttribute('d', d);
+  // Extrempunkte: Vorzeichenwechsel der Steigung, verfeinert durch Halbieren.
+  const ex = [];
+  const df = x => (f(x + 1e-5) - f(x - 1e-5)) / 2e-5;
+  for (let i = 0; i < 800; i++) {
+    let p = a0 + (a1 - a0) * i / 800, q = a0 + (a1 - a0) * (i + 1) / 800;
+    const dp = df(p), dq = df(q);
+    // Faellt ein Gitterpunkt genau auf die Extremstelle, ist dort df = 0 — darum
+    // «bis einschliesslich null», sonst geht der Scheitel x = 3 von (x−1)(x−5) verloren.
+    if ((dp > 0 && dq <= 0) || (dp < 0 && dq >= 0)) {
+      const hoch = dp > 0;
+      for (let k = 0; k < 40; k++) { const m = (p + q) / 2; if ((df(m) > 0) === (df(p) > 0)) p = m; else q = m; }
+      ex.push([(p + q) / 2, hoch]);
+    }
+  }
+  const innen = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+  const setze = (g, x, y) => { g.style.display = innen(x, y) ? '' : 'none';
+    g.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); }); };
+  const beschrifte = (g, x, y, text, unten) => {
+    const tx = g.querySelector(':scope > text'); if (!tx) return;
+    const rechts = x > x1 - (x1 - x0) * 0.3;
+    tx.setAttribute('x', px(x) + (rechts ? -18 : 18));
+    tx.setAttribute('y', py(y) + (unten ? 44 : -18));
+    tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+    tx.textContent = text;
+  };
+  for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+    if (g.classList.contains('bew-kn')) {
+      const i = +g.dataset.i, x = r[i];
+      // Zusammenfallende Nullstellen zeigen nur einen Punkt — den ersten.
+      if (r.slice(0, i).some(q => Math.abs(q - x) < 0.05)) { g.style.display = 'none'; continue; }
+      setze(g, x, 0);
+      // Beschriftungen abwechselnd ueber und unter der x-Achse, nach der Lage von
+      // links nach rechts — sonst laufen zwei nahe Nullstellen ineinander.
+      const rang = [...new Set(r.map(q => Math.round(q * 20)))].sort((p, q) => p - q).indexOf(Math.round(x * 20));
+      beschrifte(g, x, 0, '(' + bewZahl(x) + ' | 0)', rang % 2 === 1);
+    } else if (g.classList.contains('bew-ke')) {
+      const e = ex[+g.dataset.i];
+      if (!e) { g.style.display = 'none'; continue; }
+      const y = f(e[0]); setze(g, e[0], y);
+      beschrifte(g, e[0], y, (e[1] ? 'H' : 'T') + '(' + bewZahl(e[0]) + ' | ' + bewZahl(y) + ')', !e[1]);
+    } else if (g.classList.contains('bew-km')) {
+      const x = kmX(g, T), y = f(x);
+      setze(g, x, y);
+      beschrifte(g, x, y, g.dataset.text.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y)), a < 0);
+    }
+  }
+}
+function bewegen(t) {
+  for (const L of BEW) for (const T of L.teile) {
+    const [x0, x1, y0, y1, b, h, rd] = T.f;
+    const px = x => rd + (x - x0) / (x1 - x0) * (b - 2 * rd);
+    const py = y => h - rd - (y - y0) / (y1 - y0) * (h - 2 * rd);
+    if (T.art === 'g') { bewegeGerade(T, t, px, py, x0, x1, y0, y1); continue; }
+    if (T.art === 'k') { bewegeKurve(T, t, px, py, x0, x1, y0, y1); continue; }
+    if (T.art === 'f') { laufeFest(T, t, px, py, x0, x1, y0, y1); continue; }
+    if (T.art === 'fp') { bewegeFormel(T, t, px, py, x0, x1, y0, y1); continue; }
+    // Scheitelform [a, u, v] oder Normalform [a, b, c] (data-normal); f ist die Kurve,
+    // u und v der Scheitel (bei a = 0 keiner: NaN).
+    const Z = bewZustand(T.k, t - L.t0), normal = T.p.dataset.normal === '1';
+    const a = Z[0];
+    const f = normal ? (x => a * x * x + Z[1] * x + Z[2]) : (x => a * (x - Z[1]) * (x - Z[1]) + Z[2]);
+    const u = normal ? (Math.abs(a) > 1e-9 ? -Z[1] / (2 * a) : NaN) : Z[1];
+    const v = normal ? f(u) : Z[2];
+    const xa = T.p.dataset.ab !== undefined ? Math.max(x0, parseFloat(T.p.dataset.ab)) : x0;
+    const xb = T.p.dataset.bis !== undefined ? Math.min(x1, parseFloat(T.p.dataset.bis)) : x1;
+    let d = '', zug = false;
+    for (let i = 0; i <= 240; i++) {
+      const x = xa + (xb - xa) * i / 240, y = f(x);
+      if (y >= y0 && y <= y1) { d += (zug ? 'L' : 'M') + px(x).toFixed(1) + ',' + py(y).toFixed(1); zug = true; }
+      else zug = false;
+    }
+    T.p.setAttribute('d', d);
+    const innen = (x, y) => x >= x0 && x <= x1 && y >= y0 && y <= y1;
+    const setze = (g, x, y) => { g.style.display = innen(x, y) ? '' : 'none';
+      g.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', px(x)); c.setAttribute('cy', py(y)); }); };
+    const beschrifte = (g, x, y, text, unten) => {
+      const tx = g.querySelector(':scope > text'); if (!tx) return;
+      const rechts = x > x1 - (x1 - x0) * 0.3;
+      tx.setAttribute('x', px(x) + (rechts ? -18 : 18));
+      tx.setAttribute('y', py(y) + (unten ? 44 : -18));
+      tx.setAttribute('text-anchor', rechts ? 'end' : 'start');
+      tx.textContent = text;
+    };
+    const fuell = (vorlage, x, y) => vorlage.replace('{x}', bewZahl(x)).replace('{y}', bewZahl(y));
+    for (const g of T.L.querySelectorAll('[data-zu="' + T.p.dataset.paar + '"]')) {
+      if (g.classList.contains('bew-a')) {
+        g.style.display = isNaN(u) || u < x0 || u > x1 ? 'none' : '';
+        g.querySelector('path').setAttribute('d', 'M' + px(u) + ',' + py(y0) + 'L' + px(u) + ',' + py(y1));
+      } else if (g.classList.contains('bew-s')) {
+        if (isNaN(u)) { g.style.display = 'none'; continue; }
+        setze(g, u, v); beschrifte(g, u, v, 'S(' + bewZahl(u) + ' | ' + bewZahl(v) + ')', a > 0);
+      } else if (g.classList.contains('bew-n')) {
+        let xn;
+        if (isNaN(u)) {
+          // a = 0 (nur Normalform): eine Gerade b x + c, hoechstens eine Nullstelle (als n1)
+          if (g.classList.contains('bew-n2') || Math.abs(Z[1]) < 1e-9) { g.style.display = 'none'; continue; }
+          xn = -Z[2] / Z[1];
+        } else {
+          const q = a !== 0 ? -v / a : -1, w = q >= 0 ? Math.sqrt(q) : NaN;
+          if (isNaN(w)) { g.style.display = 'none'; continue; }
+          xn = g.classList.contains('bew-n1') ? u - w : u + w;
+        }
+        setze(g, xn, 0);
+        if (g.querySelector(':scope > text')) {
+          const tx = g.querySelector(':scope > text'), links = g.classList.contains('bew-n1') && !isNaN(u) && Math.abs(xn - u) > 1e-9;
+          tx.setAttribute('x', px(xn) + (links ? -16 : 16)); tx.setAttribute('y', py(0) + (a > 0 ? -18 : 44));
+          tx.setAttribute('text-anchor', links ? 'end' : 'start'); tx.textContent = '(' + bewZahl(xn) + ' | 0)';
+        }
+      } else if (g.classList.contains('bew-y')) {
+        setze(g, 0, f(0)); beschrifte(g, 0, f(0), '(0 | ' + bewZahl(f(0)) + ')', false);
+      } else if (g.classList.contains('bew-m')) {
+        const x = parseFloat(g.dataset.x);
+        setze(g, x, f(x)); beschrifte(g, x, f(x), fuell(g.dataset.text, x, f(x)), false);
+      } else if (g.classList.contains('bew-l')) {
+        const bahn = g._bahn || (g._bahn = JSON.parse(g.dataset.bahn).map(b => [b[0], b[1], 0, 0]));
+        const x = bewZustand(bahn, t - L.t0)[0], y = f(x);
+        setze(g.querySelector('.bew-pt'), x, y);
+        g.style.display = innen(x, y) ? '' : 'none';
+        const gs = g.querySelector('.bew-geist');
+        if (gs) { const xs = 2 * u - x; gs.style.display = !isNaN(u) && Math.abs(xs - x) > 0.05 && innen(xs, f(xs)) ? '' : 'none';
+          gs.querySelectorAll('circle').forEach(c => { c.setAttribute('cx', px(xs)); c.setAttribute('cy', py(f(xs))); }); }
+        beschrifte(g, x, y, fuell(g.dataset.text, x, y), a > 0 && Math.abs(x - u) < (x1 - x0) * 0.15);
+      }
+    }
+  }
+}
+const seekOhneBewegung = seek;
+seek = function (t) { seekOhneBewegung(t); bewegen(t); beschriftungenRichten(); };
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>

@@ -1822,3 +1822,40 @@ Werkzeuge grün (`pruef-uebungen` 13 × 1000, `pruef-leiste` 5, `pruef-umformer`
 
 ### Themenseite s2-2b (gemeldet, nicht geändert)
 - [ ] «Entlogarithmieren ist keine Äquivalenzumformung» (siehe oben); `lg x` ohne Klammern.
+
+## Prüfung Potenz-, Wurzel- und Bruchgleichungen, SP 2.2a (26.12.2026)
+
+`leitprogramme/potenz-wurzel-bruchgleichungen.html` (neu; Quelle `scripts/lp/potenz-wurzel-bruchgleichungen/`), geprüft nach
+`/lp-pruefung` mit drei unabhängigen Agenten: 1 HOCH · 32 MITTEL · 34 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (106 Gleichungen, 25 Fehlerwerte). Werkzeuge grün (`pruef-uebungen` 14 × 1000,
+`pruef-leiste` 5, `pruef-umformer`, `pruef-fragen` 5, `pruef-clip` 10, Sperrliste 14 × 20 000).
+
+**Behoben 26.12.2026** (Bau-Agent): HOCH und alle MITTEL. Neu 325 min (≈ 7–8 Lektionen), Vortest 13 P, Gesamttest 34 P / 45 min,
+alles ohne Taschenrechner.
+
+### HOCH
+- [x] **Mengeneingabe mit Komma:** `{6,0}` als 6.0 gelesen — bei \(\sqrt{25 - 4x} = x - 5\) wurde die Scheinlösung 0 als «✓ Richtig» bestätigt; jede richtige zweielementige Menge mit Komma fiel durch. → Komma gibt nur den Formathinweis; 28 152 Komma-Eingaben, keine gewertet.
+
+### Entschieden (Hauptagent)
+- [x] Die **Probe** gehört zu jeder Wurzelgleichung (Festhalten, Clips, Kontrollfrage), darum im Test eine eigene, angekündigte Rasterzeile; «rechte Seite ≥ 0» zählt gleich.
+- [x] **Hauptnenner** = kleinster gemeinsamer Nenner, bei teilerfremden Nennern ihr Produkt.
+- [x] **Scheinlösung bei Bruchgleichungen:** nicht «mal 0 gibt 0 = 0», sondern: für die ausgeschlossene Zahl gibt es die Gleichung nicht; Multiplizieren mit dem Hauptnenner ist nur in \(\mathbb{D}\) äquivalent.
+- [x] Vorwissen GF 2.1 (Kapitel 3) und SP 2.1 genannt und im Vortest geprüft; Kapitel 2 und 4 rufen auf.
+- [x] Ungerade Wurzeln nur aus nichtnegativen Zahlen (\(x = -\sqrt[n]{|c|}\)), wie die Tabelle der Themenseite.
+
+### MITTEL (Auswahl)
+- [x] Umformer-Ziffern bei 360 px 4–5 px; Regler sprangen, Ziele 3–4 px breit.
+- [x] Sperrliste übersah gespiegelte Gleichungen und Aufgaben fremder Gesamttests; `potenz-iso` mit Zahlen bis 40 020.
+- [x] Gesamttest: «Kehrwert» nirgends eingeführt; Ziele ungeprüft; kaum Transfer → 15 von 34 Punkten in neuer Bauart.
+- [x] Clips: zweideutige Fliesstext-Gleichung «x + 6/x = 5»; «Das gibt zwei Kandidaten»; neun Zeilen 2–4 s vor dem Ton.
+
+### Offen
+- [ ] Clip-Beispiele \(x^4 = 256\) und \(\sqrt{x+6} = x\) stehen auch in SP 2.1 (Ersatz = zwei Clips neu); für die Übungen gesperrt.
+- [ ] Verteilung in der Übung `bruchquad` nicht nachgemessen.
+- [ ] Hörprobe: «Hauptnenner» (als «Hauptmänner»/«Hauptvenner» gehört); neu gesprochene Szenen im README des Bauordners.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] `scripts/build-clips.py` (um Z. 855): ein `laeufer` an einer festen Geraden ohne `bewegung` wird still weggelassen — geteiltes Werkzeug, nicht angefasst; hier umgangen mit `bewegung: [[0, 1, 0]]`.
+
+### Themenseite s2-2a (gemeldet, nicht geändert)
+- [ ] Tabelle \(x = -\sqrt[n]{|c|}\) gegen Mini-Check und Lösung A3 mit \(\sqrt[3]{-27} = -3\).

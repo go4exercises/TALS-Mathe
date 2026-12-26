@@ -506,6 +506,12 @@ SEITEN = {
    titel='Leitprogramm Exponential- und Logarithmusgleichungen (SP 2.2b)',
    beschreibung='Leitprogramm zu SP 2.2b: Exponentialgleichungen durch Exponentenvergleich, Logarithmieren und Substitution lösen, Logarithmusgleichungen mit Definitionsmenge und Scheinlösungen — mit Clips, Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Exponentialgleichung', 'Logarithmusgleichung', 'Exponentenvergleich', 'Substitution', 'Scheinlösung', 'Leitprogramm']),
+ 'leitprogramme/potenz-wurzel-bruchgleichungen.html': dict(
+   ort='Leitprogramm · Potenz-, Wurzel- und Bruchgleichungen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Potenz-, Wurzel- und Bruchgleichungen (SP 2.2a)',
+   beschreibung='Leitprogramm zu SP 2.2a: Potenzgleichungen und ihre Anzahl Lösungen, Wurzelgleichungen mit Probe, Gleichungen mit zwei Wurzeln, Bruchgleichungen mit Definitionsmenge und Hauptnenner — ohne Taschenrechner, mit Clips, Simulationen, Umformer, Übungen und Gesamttest.',
+   themen=['Mathematik', 'Potenzgleichung', 'Wurzelgleichung', 'Bruchgleichung', 'Scheinlösung', 'Hauptnenner', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

@@ -1,0 +1,107 @@
+% Gesamttest «Potenz-, Wurzel- und Bruchgleichungen» (SP 2.2a) — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py potenz-wurzel-bruchgleichungen).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Gleichungen, Lösungen und Scheinlösungen mit python3 nachgerechnet
+% (26.12.2026, scripts/lp/potenz-wurzel-bruchgleichungen/pruefe.py, Liste FEST in feste.py, Einträge G1–G10).
+% Fünf Teile, je einer pro Kapitel. Hilfsmittel: Beide RLP-Kompetenzen tragen den Vermerk «auch ohne Hilfsmittel»;
+% der Test ist darum ohne Taschenrechner gestellt.
+% Nach der Prüfung vom 26.12.2026 neu gefasst. Jedes Kapitelziel hat eine Aufgabe:
+%   K1 x^n = a lösen (G1a, b), Anzahl Lösungen begründen (G1c), Potenz allein stellen (G2);
+%   K2 quadrieren, Probe, Scheinlösung erklären (G3), Wurzel = negative Zahl (G4);
+%   K3 zusammenfassen (G5), Wurzel = Wurzel (G6), zweimal quadrieren (G7);
+%   K4 𝔻, Hauptnenner, jedes Glied, Vergleich (G8);
+%   K5 Nenner faktorisieren, Kandidat aussortieren (G9), Sachaufgabe mit unbrauchbarer Lösung (G10).
+% Neu in der Bauart (kein Modell aus Clip, Umformer, Übung oder Kapitelaufgabe mit anderen Zahlen): G1c (Umkehrfrage,
+% 1 P), G3b (Erklärung, 1 P), G4 (Begründung statt Rechnung, 2 P), G6 (Fehler in fremder Lösung, 2 P), G9 (Nenner
+% durch Ausklammern, beide Brüche links, 4 P), G10 (neuer Sachzusammenhang, 5 P) — 15 von 34 Punkten.
+% Die Gleichungen sind gegen alle festen Aufgaben, die Themenseite und die Gesamttests der Nachbar-Leitprogramme
+% geprüft (pruefe_sperre.mjs) und stehen in der Sperrliste.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Potenz-, Wurzel- und Bruchgleichungen}
+\renewcommand{\lpteilgebiet}{2.2}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 34 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 34
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 45 Minuten. \textbf{Hilfsmittel:} keine — löse ohne Taschenrechner.
+Schreib deinen \textbf{Rechenweg} auf und gib am Schluss jeder Gleichung die \textbf{Lösungsmenge} $\mathbb{L}$ an.
+\textbf{Zur Lösung gehört:} bei \emph{jeder} Wurzelgleichung die Probe in der Ausgangsgleichung, bei \emph{jeder}
+Bruchgleichung die Definitionsmenge $\mathbb{D}$ und der Vergleich der Kandidaten mit ihr. Dafür gibt es Punkte.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Potenzgleichungen}{Kapitel 1 · 5 Punkte}
+
+\begin{lpaufgabe}{G1}{Potenzgleichungen}{3 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Gib die Lösungsmenge an: $\;x^6 = 1$
+\item Gib die Lösungsmenge an: $\;x^3 = -0.008$
+\item Für welche Zahlen $a$ hat die Gleichung $x^4 = a - 3$ \emph{keine} Lösung? Begründe in einem Satz.
+\end{enumerate}
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Potenz allein stellen}{2 P}
+Löse die Gleichung $\;3x^3 + 192 = 0$.
+\lpplatz{4}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Wurzelgleichungen}{Kapitel 2 · 7 Punkte}
+
+\begin{lpaufgabe}{G3}{Quadrieren und Probe}{5 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Löse die Gleichung $\;\sqrt{2x - 1} = x - 2$. Mach die Probe mit jedem Kandidaten.
+\item Einer deiner Kandidaten ist keine Lösung. Erkläre in ein bis zwei Sätzen, warum er die quadrierte Gleichung erfüllt, die Ausgangsgleichung aber nicht.
+\end{enumerate}
+\lpplatz{10}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Ohne Rechnung}{2 P}
+Gegeben ist $\;\sqrt{5x - 1} + 7 = 4$. Stell die Wurzel allein und begründe in einem Satz, welche Lösungsmenge die Gleichung hat.
+\lpplatz{4}
+\end{lpaufgabe}
+
+\lpteil{Teil C · Zwei Wurzeln}{Kapitel 3 · 9 Punkte}
+
+\begin{lpaufgabe}{G5}{Gleiche Wurzeln}{3 P}
+Löse die Gleichung $\;6\sqrt{x} - 5 = 2\sqrt{x} + 11$. Mach die Probe.
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Eine fremde Lösung prüfen}{2 P}
+Jemand löst die Gleichung $\sqrt{3x - 10} = \sqrt{x - 4}$ so: «Quadriert: $3x - 10 = x - 4$, also $x = 3$ und $\mathbb{L} = \{3\}$.»
+Die Rechnung stimmt, die Lösungsmenge nicht. Zeig das und gib die richtige Lösungsmenge an.
+\lpplatz{4}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Zwei verschiedene Wurzeln}{4 P}
+Löse die Gleichung $\;\sqrt{x + 4} + \sqrt{x - 4} = 4$. Mach die Probe.
+\lpplatz{10}
+\end{lpaufgabe}
+
+\lpteil{Teil D · Bruchgleichungen}{Kapitel 4 · 4 Punkte}
+
+\begin{lpaufgabe}{G8}{Definitionsmenge und Hauptnenner}{4 P}
+Bestimme die Definitionsmenge und löse die Gleichung $\;\dfrac{x + 1}{x - 3} = \dfrac{x + 4}{x - 2}$.
+\lpplatz{8}
+\end{lpaufgabe}
+
+\lpteil{Teil E · Bruchgleichungen, die quadratisch werden}{Kapitel 5 · 9 Punkte}
+
+\begin{lpaufgabe}{G9}{Nenner faktorisieren}{4 P}
+Bestimme die Definitionsmenge und löse die Gleichung $\;\dfrac{x}{x - 3} + \dfrac{2}{x} = \dfrac{9}{x^2 - 3x}$.
+\lpplatz{10}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{Ein Beet}{5 P}
+Ein rechteckiges Beet hat die Fläche $72\ \text{m}^2$. Macht man es $3\ \text{m}$ breiter, so muss es bei gleicher Fläche $4\ \text{m}$ kürzer werden.
+Wie breit ist das Beet? Stell eine Gleichung für die Breite $x$ (in Metern) auf, löse sie und antworte in einem Satz
+(Länge $=$ Fläche $:$ Breite).
+\lpplatz{10}
+\end{lpaufgabe}
+\end{document}
