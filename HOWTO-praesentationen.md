@@ -6,7 +6,9 @@ eingebaut und mit den Themenseiten verbunden wird. Die Gegenstücke sind `HOWTO-
 
 Ablauf als Skill: **`/einbau ../<Datei>.html`** (`.claude/skills/einbau/SKILL.md`).
 
-Präsentationen werden **extern gebaut** und hier mit wenig Eingriff übernommen, nach dem Grundsatz von
+Präsentationen werden **extern gebaut** und hier mit wenig Eingriff übernommen (die vier zum Grundlagenfach) oder
+**im Repo gebaut** nach dem Muster von `polynomfunktionen.html` (die 14 zum Schwerpunktfach, seit 24.12.2026;
+Einzelheiten in `praesentationen/CLAUDE.md`). Für beide gilt der Grundsatz von
 `HOWTO-werkzeuge.md` §9: eigenes Aussehen, sonst die Regeln der Site.
 
 **Vorbilder:** `praesentationen/sinussatz-cosinussatz.html` (mit Rechenkern und Selbsttest),
@@ -60,6 +62,10 @@ Angepasst werden nur die Punkte hier.
   auch in einer heruntergeladenen Datei zur Site führt, rechts die Foliennummer.
 - **Taste «Präsentationen»** neben «Vollbild» in der Leiste: `<a id="praes" href="../praesentationen.html">`, gestaltet
   wie die Knöpfe der Leiste (Regel `#bar #praes`).
+- **Folienindex und Vollbild** (aus Physik übernommen, 26.12.2026): Beim Wechsel ins Vollbild blendet sich der
+  Folienindex aus (grösseres Blatt, lesbarer am Beamer; rechts erscheint die Auswahlliste `#folienwahl`), beim Verlassen
+  kommt der vorige Zustand zurück: Listener auf `fullscreenchange` mit dem Merker `indexVorher`, gleich nach
+  `zeigeIndex`. Einen Sprung per `hashchange` wie in Physik gibt es nicht — Mathe wählt nur beim Laden vor (`#thema=N`).
 - **Rücklink** auf der Titelfolie, als Satz unter dem Tastenhinweis, mit Anker auf den Abschnitt:
   `Der Stoff dazu steht in <a href="../grundlagen/…html#abschnitt">5.3 …</a>.` Dazu
   `.stage a{color:inherit}`. In der Tastensteuerung `e.target.matches('button,a')`, damit Enter

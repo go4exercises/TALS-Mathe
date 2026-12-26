@@ -964,6 +964,8 @@ const wahlListe=document.getElementById('folienwahl');
 wahlListe.addEventListener('change',()=>{go(+wahlListe.value);wahlListe.blur()});
 
 function zeigeIndex(an){document.body.classList.toggle('ohne-index',!an);idxKnopf.setAttribute('aria-pressed',String(an));fit()}
+var indexVorher=null; // im Vollbild Index aus (grösseres Blatt, Auswahlliste sichtbar), danach wie vorher
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){indexVorher=!document.body.classList.contains('ohne-index');zeigeIndex(false)}else if(indexVorher!==null){zeigeIndex(indexVorher);indexVorher=null}});
 idxKnopf.addEventListener('click',()=>zeigeIndex(document.body.classList.contains('ohne-index')));
 if(matchMedia('(max-width:900px)').matches)document.body.classList.add('ohne-index'),idxKnopf.setAttribute('aria-pressed','false');
 function fit(){const s=Math.min(deck.clientWidth/1600,deck.clientHeight/900);document.documentElement.style.setProperty('--s',s)}

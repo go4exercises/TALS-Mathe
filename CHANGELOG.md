@@ -92,6 +92,30 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 26. Dezember 2026 · 20 neue Leitprogramme, 14 Präsentationen zum Schwerpunktfach
+
+### Hinzugefügt
+
+- **20 Leitprogramme** zu den Themenseiten, die noch keines hatten (je Themenseite eines): Grundlagenfach 1.1, 1.2,
+  1.3, 1.4, 2.1, 3.1, 4.1, 4.2, 4.3, 5.1 — damit vollständig — und Schwerpunktfach 1.1, 1.2, 1.3, 2.1, 2.2a, 2.2b,
+  2.2c, 3.1, 4.1, 4.2a. Je fünf Kapitel mit Einführungs- und Kontrollclip, Simulation, Umformer oder
+  Geometrie-Arbeitsbereich mit Aufgabenleiste, Zufallsübungen mit Rückmeldung, Gesamttest und Bewertungspaket als
+  PDF. Jedes ist von drei unabhängigen Agenten geprüft (Seite, Clips, PDFs) und danach behoben; die Befunde stehen
+  je Leitprogramm in `TODO.md`. 38 Leitprogramme sind sichtbar. **Es fehlen** SP 4.2b, 4.2c, 4.3a–d.
+  Hörprobe der neuen Clips und Erprobung der Bewertungspakete an einer KI stehen aus.
+- **14 Präsentationen zum Schwerpunktfach** (24.12.2026), je Teilgebiet eine, im Repo gebaut nach dem Muster von
+  `polynomfunktionen.html`; Tabelle in `praesentationen/CLAUDE.md`. Extrempunkte werden mit der Tabelle des
+  TI-30X Pro MathPrint numerisch eingekreist, nicht am Graphen abgelesen.
+
+### Geändert
+
+- **Präsentationen im Vollbild** (aus Physik übernommen): Der Folienindex blendet sich beim Wechsel ins Vollbild aus
+  und kommt beim Verlassen im vorigen Zustand zurück, in allen 18.
+- `HOWTO-leitprogramme.md` §15: zwölf Fehlerklassen aus den Prüfungen nachgetragen (Klickfragen, erzeugte
+  Sperrlisten, verdeckende Vorzeigebeispiele, Komma in Mengeneingaben, Anforderungen an den Gesamttest).
+- `README.md`, `CLAUDE.md`, `STYLEGUIDE.md` §6.4, `HOWTO-praesentationen.md`, `leitprogramme/CLAUDE.md`,
+  `praesentationen/CLAUDE.md`: Zahlen und Stand nachgeführt.
+
 ## [2.0] — 7. Dezember 2026 · Kurzserien, Begriff «Grundform»
 
 ### Hinzugefügt

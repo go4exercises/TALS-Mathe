@@ -49,7 +49,7 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   `HOWTO-werkzeuge.md` §9, gilt auch für Simulationen; der ganze Ablauf mit Prüfung als Skill `/einbau ../<Datei>.html`
   (auch für Präsentationen). Alte Adressen leitet `404.html` weiter (Tabelle `WEITERLEITUNGEN`).
 - `praesentationen/` — seit 23.11.2026 dritte Rubrik neben Simulationen und Werkzeugen: **Foliensätze für den
-  Unterricht am Beamer** (16:9, am Handy nicht lesbar), extern gebaut, mit eigenem Aussehen, ohne `style.css` und
+  Unterricht am Beamer** (16:9, am Handy nicht lesbar), extern oder im Repo gebaut (18, davon 14 zum Schwerpunktfach), mit eigenem Aussehen, ohne `style.css` und
   `nav.js`; jeder Link darauf öffnet ein neues Fenster. Übersicht `praesentationen.html`, Baustein `📽 Präsentation:`.
   Alle Formeln in MathJax, auch die im Skript erzeugten (`mjHTML`). Selbsttest `scripts/verify_praesentationen.js`
   für alle (Laufzeit, Formelsatz jedes Zustands), ein eigener für jede Präsentation, die rechnet. Anleitung:

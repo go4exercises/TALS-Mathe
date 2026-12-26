@@ -14,6 +14,8 @@ wo das Original eine hatte. Neben «Vollbild» führt die Taste «Präsentatione
 Ist der Index ausgeblendet (Taste «Index», unter 900 px von Anfang an), erscheint rechts daneben eine Auswahlliste der Folien
 (`select#folienwahl`, nach Kapiteln, Einträge «n · Titel» in Klartext; aus Physik übernommen, dort `id="wahl"` — in Mathe
 anders, weil `sinussatz-cosinussatz.html` schon ein `#wahl` auf einer Folie hat). Im Skript heisst sie `wahlListe`.
+Im Vollbild blendet sich der Index von selbst aus und kommt beim Verlassen im vorigen Zustand zurück (`fullscreenchange`,
+Merker `indexVorher`; seit 26.12.2026 in allen 18, aus Physik übernommen).
 
 - `praesentationen/planimetrie.html` (seit 30.11.2026, Vorlage `Planimetrie-kompakt.html`), gebaut wie `einheitskreis.html`:
   14 Themen über den Index rechts (seit 30.11.2026 statt der Auswahlliste oben), je mit Schritten und Auftrag mit Lösung. Winkel an Geraden, Winkel im Dreieck, Winkel am
