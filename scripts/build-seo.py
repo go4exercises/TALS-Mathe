@@ -470,6 +470,12 @@ SEITEN = {
    titel='Leitprogramm Gleichungen: Grundlagen – Lösung, Probe, Äquivalenz, Formulieren',
    beschreibung='Gleichungen von Grund auf: Lösung und Probe, Äquivalenzumformungen, Gleichungstypen, Sachverhalte als Gleichung, Ungleichung oder Gleichungssystem formulieren — mit Clips, Waage, Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Gleichung', 'Lösungsmenge', 'Probe', 'Äquivalenzumformung', 'Scheinlösung', 'Leitprogramm']),
+ 'leitprogramme/masszahlen.html': dict(
+   ort='Leitprogramm · Datenanalyse: Masszahlen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Datenanalyse: Masszahlen',
+   beschreibung='Leitprogramm zu den Masszahlen der Datenanalyse: Mittelwert, Median, Modus, Quartile, Quartilsdifferenz und Standardabweichung berechnen, mit der Tabellenkalkulation prüfen und passend wählen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Mittelwert', 'Median', 'Modus', 'Quartilsdifferenz', 'Standardabweichung', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

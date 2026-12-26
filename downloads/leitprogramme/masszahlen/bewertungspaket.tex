@@ -1,0 +1,151 @@
+% Bewertungspaket zum Gesamttest «Datenanalyse: Masszahlen» (GF 4.3) — Quelle des PDFs (python3 scripts/build-lp-pdf.py /masszahlen/).
+% Stand nach der unabhängigen Prüfung vom 25.12.2026 (G2 als Lückenaufgabe, G3 mit Vergleich, G4 mit Fehlersuche, G5 Velokurier).
+% Ganze Punkte je Teilschritt; die Werte von QUARTILE.INKL stehen im Raster in eigenen Zeilen (nicht unter den typischen Fehlern); Werte mit python3 nachgerechnet (24.12.2026, Fehlerwerte eingeschlossen:
+% scripts/lp/masszahlen/pruef-pdf.py).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Datenanalyse: Masszahlen}
+\renewcommand{\lpbereich}{Grundlagenfach}
+\renewcommand{\lpteilgebiet}{4.3}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg und Begründungen, ohne dieses Paket und ohne Tabellenkalkulation.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Datenanalyse: Masszahlen» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G5 zuerst ab, was du in meiner Lösung liest — Ergebnis, Rechenweg und Begründung. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: In Zeilen mit dem Vermerk «Folgezeile» gibt es den Punkt auch, wenn ich mit einem eigenen falschen Zwischenergebnis richtig weiterarbeite. In allen anderen Zeilen zählt nur, was das Raster verlangt; Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, auch ohne Rechenweg. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Quartile gelten nach dem Verfahren des Leitprogramms: Median der unteren und der oberen Hälfte der Rangliste; bei ungerader Anzahl gehört der Median zu keiner Hälfte. Die Standardabweichung wird mit $n - 1$ gerechnet. Beides steht in den Aufgaben (G1, G3: Median der Hälften; G2: durch $n - 1$ teilen). Eine Tabellenkalkulation (\texttt{QUARTILE.INKL}) rechnet anders und liefert zum Teil andere Werte; das Raster nennt sie bei G1 und G3 in einer eigenen Zeile «Werte der Tabellenkalkulation» und sagt dort, wie sie zu bewerten sind.\par
+4. Gleichwertige Schreibweisen zählen voll: Dezimalpunkt oder Dezimalkomma, Bruch oder Dezimalzahl ($4.5$ oder $\tfrac{9}{2}$), Listen mit Strichpunkt oder Komma getrennt, mit oder ohne Einheit, «Durchschnitt» oder «arithmetisches Mittel» für Mittelwert, «Zentralwert» für Median, «Interquartilsabstand» für Quartilsdifferenz; Formeln mit oder ohne Gleichheitszeichen und Leerzeichen, gross oder klein geschrieben, Strichpunkt oder Komma zwischen Argumenten; \texttt{STDEV.S}, \texttt{STABW} oder \texttt{STDEV} statt \texttt{STABW.S} (englisch eingestellte oder ältere Programme; \texttt{STABW.N}, \texttt{STABWN}, \texttt{STDEV.P} dagegen nicht). Ein anderer richtiger Rechenweg zählt voll, solange die Aufgabe keinen Weg vorschreibt (vorgeschrieben sind: Quartile als Median der Hälften; in G2 durch $n - 1$ teilen). Bei Textantworten zählt der Sinn, nicht der Wortlaut der Musterlösung. Die Zeile «Gegeben» nennt bei jeder Aufgabe die Ausgangslage, an der du Textantworten misst.\par
+5. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Median aus der Urliste abgelesen», «Median in die Hälften mitgenommen» oder «durch $n$ statt durch $n - 1$ geteilt»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+6. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 25) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+7. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{16\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Ein Fehler wird nur einmal abgezogen (Folgefehler): Zeilen mit dem Vermerk
+«Folgezeile» geben den Punkt auch, wenn mit einem eigenen falschen Zwischenergebnis richtig weitergearbeitet wird;
+in allen anderen Zeilen gibt es keinen Folgepunkt.
+\textbf{(E)}~= Ergebnispunkt für ein Ergebnis direkt aus den Angaben: nur wenn es stimmt, dann aber auch ohne Rechenweg.
+In Zeilen ohne (E) gehört der Weg dazu, soweit die Zeile ihn nennt (Rangliste, Hälften, Begründung).
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile ausdrücklich mehrere Angaben («beides nötig») und stimmt nur ein Teil, gibt die Zeile 0 Punkte.
+\textbf{Quartile:} Verlangt ist in jeder Aufgabe der Median der Hälften; bei ungerader Anzahl gehört der Median zu keiner Hälfte. Die Formel \texttt{QUARTILE.INKL} einer Tabellenkalkulation rechnet nach einem anderen Verfahren. Was sie liefert und wie das zählt, steht bei G1 und G3 in der Zeile «Werte der Tabellenkalkulation».
+\textbf{Einheiten} sind nirgends nötig. Bei Textantworten zählt der Sinn, nicht der Wortlaut.
+
+\begin{lpaufgabe}{G1}{Gelesene Bücher}{5 P}
+{\small\textbf{Gegeben:} Urliste $4;\ 0;\ 12;\ 3;\ 7;\ 3;\ 5;\ 6$ (acht Lernende, Anzahl gelesener Bücher). (a)~Mittelwert, Median, Modus. (b)~$Q_1$ und $Q_3$ als Median der unteren und der oberen Hälfte der Rangliste, daraus die Quartilsdifferenz. (c)~Was sagt die Quartilsdifferenz aus?\par}
+\begin{raster}
+(a) Mittelwert & 1\E & $\bar{x} = \tfrac{40}{8} = 5$\\
+(a) Median und Modus & 1\E & Rangliste $0;\ 3;\ 3;\ 4;\ 5;\ 6;\ 7;\ 12$. Die Ränge 4 und 5 stehen in der Mitte: $\tilde{x} = \tfrac{4 + 5}{2} = 4.5$. Modus $3$ (kommt zweimal vor). Beides nötig; die Ergebnisse $4.5$ und $3$ genügen.\\
+(b) $Q_1$ und $Q_3$ & 1 & Untere Hälfte $0;\ 3;\ 3;\ 4$: $Q_1 = 3$. Obere Hälfte $5;\ 6;\ 7;\ 12$: $Q_3 = \tfrac{6 + 7}{2} = 6.5$. Beides nötig. Folgezeile nur, wenn eine Rangliste erkennbar versucht wurde (höchstens zwei Werte am falschen Platz oder ein Wert vergessen) und daraus richtig weitergearbeitet ist. Wurde gar nicht geordnet, gibt die Zeile 0: Das Ordnen gehört hier zum geprüften Schritt, auch wenn schon der Median in (a) daran gescheitert ist.\\
+(b) Quartilsdifferenz & 1 & $\text{QD} = 6.5 - 3 = 3.5$. Folgezeile: $Q_3 - Q_1$ mit den eigenen Quartilen.\\
+(c) Deutung & 1 & Die mittlere Hälfte der Lernenden liegt in einem Bereich von $3.5$ Büchern Breite (von $3$ bis $6.5$ Büchern). Es zählt jede Antwort, die sagt: Breite des Bereichs, in dem rund die mittlere Hälfte der Werte liegt. Die Zahl muss nicht nochmals genannt sein; wer mit der eigenen Quartilsdifferenz aus (b) deutet, erhält den Punkt.\\
+\midrule Werte der Tabellenkalkulation & — & \texttt{QUARTILE.INKL} liefert für diese Liste $Q_1 = 3$ und $Q_3 = 6.25$, also $\text{QD} = 3.25$. $Q_1$ stimmt mit der Handrechnung überein, $Q_3$ nicht. Wer $Q_3 = 6.25$ angibt, hat nicht nach dem verlangten Verfahren gerechnet: Zeile «$Q_1$ und $Q_3$» 0; $\text{QD} = 3.25$ daraus gibt die Folgezeile 1.\\
+\end{raster}
+\fehler{(a) Mittelwert $\tfrac{40}{7} \approx 5.71$ (die $0$ nicht mitgezählt): Zeile Mittelwert 0.
+(a) Median $5$ (Mitte der Urliste: $\tfrac{3 + 7}{2}$) oder nur $4$ (einer der beiden mittleren Werte): Zeile «Median und Modus» 0.
+(b) Hälften aus der Urliste gebildet ($Q_1 = 3.5$, $Q_3 = 5.5$): Zeile «$Q_1$ und $Q_3$» 0; $\text{QD} = 2$ daraus gibt die Folgezeile 1.
+(b) $12 - 0 = 12$ (Spannweite) als Quartilsdifferenz: Zeile Quartilsdifferenz 0.
+(c) «Der Unterschied zwischen dem, der am meisten, und dem, der am wenigsten liest» (das ist die Spannweite) oder «die Hälfte liest $3.5$ Bücher»: Zeile (c) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Fünf Würfe}{5 P}
+{\small\textbf{Gegeben:} Vier von Lenas fünf Wurfweiten in Metern: $21;\ 15;\ 25;\ 17$; die fünfte fehlt. Mittelwert aller fünf Weiten: $20\,\mathrm{m}$. (a)~Abweichungen der vier Weiten, fünfte Abweichung, fünfte Weite. (b)~Summe der Quadrate aller fünf Abweichungen. (c)~Varianz und Standardabweichung, geteilt durch $n - 1$. (d)~Marco: derselbe Mittelwert, Standardabweichung $1\,\mathrm{m}$.\par}
+\begin{raster}
+(a) vier Abweichungen & 1\E & $1;\ -5;\ 5;\ -3$ (Weite minus Mittelwert, in der Reihenfolge der Liste). Alle vier mit Vorzeichen nötig. Durchgehend umgekehrte Vorzeichen (Mittelwert minus Weite: $-1;\ 5;\ -5;\ 3$) zählen als richtig.\\
+(a) fünfte Abweichung und fünfte Weite & 1 & Die Summe aller Abweichungen ist $0$; die vier bekannten geben zusammen $-2$, also ist die fünfte $+2$ und die fünfte Weite $20 + 2 = 22$. Beides nötig. Anderer Weg, zählt voll: Summe aller Weiten $5 \cdot 20 = 100$, fünfte Weite $100 - 78 = 22$, Abweichung $2$. Folgezeile: aus den eigenen vier Abweichungen richtig auf die fünfte und auf die Weite geschlossen.\\
+(b) Summe der Quadrate & 1 & $1 + 25 + 25 + 9 + 4 = 64$. Folgezeile: Quadrate der eigenen fünf Abweichungen richtig zusammengezählt.\\
+(c) Varianz und $s$ & 1 & $s^2 = \tfrac{64}{5 - 1} = 16$, $s = \sqrt{16} = 4$. Beides nötig; die Varianz muss erkennbar sein, auch als $\tfrac{64}{4}$ unter der Wurzel. Folgezeile: eigene Summe der Quadrate durch $4$ geteilt und daraus die Wurzel gezogen, als Wurzelausdruck oder auf mindestens eine Dezimale richtig gerundet; gerechnet wird mit den eigenen, auch gerundeten Zwischenwerten. \textbf{Kein Folgepunkt} für $s = 0$: Wer die Abweichungen selbst zusammenzählt (Summe $0$) und daraus $s = 0$ erhält, bekommt die Zeile nicht. Bei verschiedenen Werten ist $s$ nie $0$.\\
+(d) Deutung & 1 & Marcos Weiten liegen näher beim Mittelwert als Lenas: Er wirft gleichmässiger, seine Würfe streuen weniger. Es zählt jede Antwort mit diesem Sinn. «Alle Würfe Marcos liegen zwischen $19$ und $21\,\mathrm{m}$» ist zu stark (einzelne Würfe können weiter weg liegen), zählt aber als richtig gemeint; die Rückmeldung stellt es richtig.\\
+\end{raster}
+\fehler{(a) Vorzeichen weggelassen ($1;\ 5;\ 5;\ 3$): Zeile «vier Abweichungen» 0. Wer daraus die fünfte Abweichung nicht bestimmen kann oder $-14$ erhält (Summe der Beträge), bekommt die zweite Zeile nur über den anderen Weg ($100 - 78 = 22$).
+(a) Fünfte Abweichung $-2$ und Weite $18$ (Vorzeichen der Summe verwechselt): zweite Zeile 0; die Summe der Quadrate $64$ in (b) gibt trotzdem 1.
+(b) Beträge statt Quadrate zusammengezählt ($16$): Zeile «Summe der Quadrate» 0. Wer mit $16$ richtig weiterrechnet ($s^2 = 4$, $s = 2$), erhält die Folgezeile (c). Die Abweichungen selbst zusammengezählt ($0$): Zeile «Summe der Quadrate» 0 und kein Folgepunkt in (c).
+(c) Durch $5$ geteilt ($s^2 = 12.8$, $s \approx 3.58$): Zeile (c) 0 — die Aufgabe verlangt $n - 1$. Nur die Varianz $16$ ohne Wurzel, oder $16$ als Standardabweichung bezeichnet: Zeile (c) 0.
+(d) «Marco wirft weniger weit» oder «Marco wirft schlechter»: Zeile (d) 0 — der Mittelwert ist gleich.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Ein Wert kommt dazu}{5 P}
+{\small\textbf{Gegeben:} Rangliste $2;\ 4;\ 4;\ 5;\ 7;\ 9;\ 11$. (a)~Median, $Q_1$, $Q_3$ (Median der Hälften; bei ungerader Anzahl gehört der Median zu keiner Hälfte), Quartilsdifferenz. (b)~Ein achter Wert $30$ kommt dazu: Median und Quartilsdifferenz neu. (c)~Mittelwert vorher und nachher; welche Zahl hat der neue Wert stärker verändert, Mittelwert oder Median, und warum?\par}
+\begin{raster}
+(a) Median & 1\E & $\tilde{x} = 5$ (Rang 4 von 7)\\
+(a) $Q_1$, $Q_3$, QD & 1 & Der Median gehört zu keiner Hälfte. Untere Hälfte $2;\ 4;\ 4$: $Q_1 = 4$. Obere Hälfte $7;\ 9;\ 11$: $Q_3 = 9$. $\text{QD} = 9 - 4 = 5$. Alle drei nötig.\\
+(b) mit dem Wert $30$ & 1 & Rangliste $2;\ 4;\ 4;\ 5;\ 7;\ 9;\ 11;\ 30$. Median $\tfrac{5 + 7}{2} = 6$. $Q_1 = \tfrac{4 + 4}{2} = 4$, $Q_3 = \tfrac{9 + 11}{2} = 10$, $\text{QD} = 6$. Median und Quartilsdifferenz, beides nötig. Wird unabhängig von (a) bewertet.\\
+(c) Mittelwerte & 1 & Vorher $\tfrac{42}{7} = 6$, nachher $\tfrac{72}{8} = 9$. Beides nötig. Anderer Weg, zählt voll: $\tfrac{42 + 30}{8}$.\\
+(c) Vergleich & 1 & Den Mittelwert: Er steigt um $3$ (von $6$ auf $9$), der Median nur um $1$ (von $5$ auf $6$). Grund: Der Mittelwert rechnet mit dem Wert $30$ selbst, der Median nur mit den Rängen. Entscheid und Grund nötig; als Grund zählt jede Aussage mit diesem Sinn («der Median schaut nur auf die Mitte der Rangliste», «wie gross der neue Wert ist, spielt für den Median keine Rolle»). Folgezeile: Vergleich mit den eigenen Zahlen aus (a) bis (c), solange der Grund stimmt.\\
+\midrule Werte der Tabellenkalkulation & — & \texttt{QUARTILE.INKL} liefert in (a) $Q_1 = 4$ und $Q_3 = 8$, also $\text{QD} = 4$ (statt $9$ und $5$), in (b) $Q_1 = 4$ und $Q_3 = 9.5$, also $\text{QD} = 5.5$ (statt $10$ und $6$). Diese Werte entstehen nicht nach dem verlangten Verfahren: Die Zeile «$Q_1$, $Q_3$, QD» beziehungsweise die Zeile (b) gibt damit 0. Der Median ist in beiden Verfahren derselbe. \textbf{Massgebend sind die Zahlen, nicht der vermutete Weg:} $Q_3 = 8$ beziehungsweise $\text{QD} = 4$ in (a) gibt 0 — gleich, ob der Median in die Hälften mitgenommen oder eine Tabellenkalkulation benutzt wurde (bei ungerader Anzahl liefern beide Wege immer dieselben Zahlen). Als Fehlerart nennst du «Median in die Hälften mitgenommen», ausser der Rechenweg zeigt etwas anderes.\\
+\end{raster}
+\fehler{(a) Median in beide Hälften mitgenommen (untere Hälfte $2;\ 4;\ 4;\ 5$, obere Hälfte $5;\ 7;\ 9;\ 11$, also $Q_1 = 4$, $Q_3 = 8$, $\text{QD} = 4$): Zeile «$Q_1$, $Q_3$, QD» 0.
+(b) Median unverändert $5$ oder $7$ (nur einer der beiden mittleren Werte): Zeile (b) 0. $\text{QD} = 30 - 2 = 28$ (Spannweite): Zeile (b) 0.
+(c) Nachher weiter durch $7$ geteilt ($\tfrac{72}{7} \approx 10.29$) oder den neuen Wert nicht mitgezählt: Zeile Mittelwerte 0.
+(c) «Der Mittelwert, weil er grösser ist» oder nur «der Mittelwert» ohne Grund: Zeile Vergleich 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Arbeitswege in der Tabelle}{5 P}
+{\small\textbf{Gegeben:} Arbeitswege von $60$ Angestellten in Minuten, Zellen \texttt{D2} bis \texttt{D61}. (a)~Getippt wurde \texttt{=MITTELWERT(D2:D60)}: Was ist falsch, wie lautet die richtige Formel? (b)~Formeln für Median und Standardabweichung der Stichprobe. (c)~Anzeige: kleinster Wert $12$, grösster Wert $58$, Mittelwert $31.5$, Median $61.4$, Standardabweichung $9.8$; eine der drei Masszahlen kann nicht stimmen. (d)~Die beiden anderen mit je einer Probe prüfen. (e)~\texttt{QUARTILE.INKL} liefert für das untere Quartil $26.5$, die Handrechnung (Median der unteren Hälfte) $26$; welcher Wert gehört in den Bericht nach dem Verfahren des Leitprogramms, und warum ist der andere kein Rechenfehler?\par}
+\begin{raster}
+(a) Fehler im Bereich & 1 & Der Bereich hört eine Zeile zu früh auf: \texttt{D2:D60} erfasst nur $59$ Werte, der Wert in \texttt{D61} fehlt. Richtig: \texttt{=MITTELWERT(D2:D61)}. Fehler benannt und richtige Formel, beides nötig.\\
+(b) Formeln & 1 & \texttt{=MEDIAN(D2:D61)} und \texttt{=STABW.S(D2:D61)}. Beide nötig, mit dem richtigen Bereich.\\
+(c) unmögliche Zahl & 1 & Der Median $61.4$: Er ist ein Wert aus der Mitte der Rangliste und kann nicht über dem grössten Wert $58$ liegen. Zahl und Vergleich mit dem grössten Wert nötig.\\
+(d) zwei Proben & 1 & Mittelwert $31.5$: liegt zwischen $12$ und $58$, kann stimmen. Standardabweichung $9.8$: ist nicht negativ und nicht grösser als die Spannweite $58 - 12 = 46$, kann stimmen. Je eine zutreffende Probe für jede der beiden Zahlen nötig. Jede andere sachlich richtige Probe zählt gleich (zum Beispiel: Die Summe $60 \cdot 31.5 = 1890$ Minuten ist bei Werten zwischen $12$ und $58$ möglich). «Anzahl prüfen» ist keine Probe dieser beiden Zahlen.\\
+(e) Entscheid & 1 & In den Bericht gehört $26$, der Median der unteren Hälfte. \texttt{QUARTILE.INKL} rechnet nach einem anderen Verfahren; $26.5$ ist nach diesem Verfahren richtig, also kein Rechenfehler. Entscheid und Grund nötig.\\
+\end{raster}
+\fehler{(a) «Es fehlt das Gleichheitszeichen», «\texttt{D1} fehlt» oder nur «der Bereich ist falsch» ohne die richtige Formel: Zeile (a) 0.
+(b) \texttt{STABW.N} statt \texttt{STABW.S} (verlangt ist die Stichprobe), Bereich \texttt{D1:D61} oder \texttt{D2:D60}, oder nur eine der beiden Formeln: Zeile (b) 0. Wer in (a) den Bereich falsch berichtigt hat und denselben Bereich hier wieder benutzt, verliert den Punkt nur einmal: Zeile (b) dann 1, wenn beide Formelnamen stimmen.
+(c) «Der Mittelwert, weil er nicht gleich dem Median ist» oder nur «$61.4$ ist zu gross» ohne den Vergleich mit dem grössten Wert: Zeile (c) 0.
+(d) «Plausibel» ohne Probe, oder nur eine der beiden Zahlen geprüft: Zeile (d) 0.
+(e) «$26.5$, weil das Programm genauer rechnet» oder «das Programm hat sich verrechnet»: Zeile (e) 0. «$26$» ohne Grund: Zeile (e) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Strecken eines Velokuriers}{5 P}
+{\small\textbf{Gegeben:} Strecken von acht Aufträgen eines Velokuriers in Kilometern: $3;\ 4;\ 4;\ 5;\ 6;\ 6;\ 7;\ 45$ (der letzte führte in eine andere Stadt). (b)~Welche Zahl beschreibt die übliche Länge eines Auftrags besser? (c)~Welches Streumass passt zur Wahl in (b)? (d)~Mit welcher Zahl lässt sich die gesamte Tagesstrecke berechnen?\par}
+\begin{raster}
+(a) Mittelwert & 1\E & $\bar{x} = \tfrac{80}{8} = 10$\\
+(a) Median & 1\E & $\tilde{x} = \tfrac{5 + 6}{2} = 5.5$\\
+(b) & 1 & Der Median. Wahl und Begründung an den Daten, beides nötig. Als Begründung zählt jede Aussage, die an diesen Daten zeigt, dass $5.5$ die üblichen Strecken trifft und $10$ nicht: Der eine lange Auftrag zieht den Mittelwert hoch; sieben der acht Strecken sind kürzer als $10\,\mathrm{km}$; der Median liegt mitten in den sieben ähnlichen Strecken. Nur die Definition des Medians ohne Bezug zu den Daten: 0.\\
+(c) & 1 & Die Quartilsdifferenz. Wahl und Begründung, beides nötig; eine der Begründungen genügt: Sie gehört zum Median · sie arbeitet wie der Median mit Rängen · sie reagiert kaum auf den Ausreisser (die Standardabweichung wird durch ihn stark vergrössert). Quartilsdifferenz mit richtiger Begründung gibt den Punkt auch nach der Wahl «Mittelwert» in (b). Folgezeile: Wer in (b) den Mittelwert gewählt hat und hier folgerichtig «Standardabweichung, weil sie zum Mittelwert gehört» schreibt, erhält den Punkt. Standardabweichung nach der Wahl «Median» in (b): 0.\\
+(d) & 1 & Mit dem Mittelwert: $8 \cdot 10 = 80\,\mathrm{km}$. Wahl und Rechnung, beides nötig. Folgezeile: acht mal der eigene Mittelwert aus (a). Wer schreibt «die Summe $80$ aus (a), also der Mittelwert mal $8$», erhält den Punkt.\\
+\end{raster}
+\fehler{(a) Median $5$ oder $6$ (nur einer der beiden mittleren Werte): Zeile Median 0.
+(b) «Der Mittelwert, weil alle Werte eingehen»: Zeile (b) 0 — genau das ist hier der Nachteil. «Der Median» ohne Begründung: Zeile (b) 0.
+(c) «Spannweite»: Zeile (c) 0 — sie hängt ganz am Ausreisser und stand nicht zur Wahl. «Quartilsdifferenz» ohne Begründung: Zeile (c) 0.
+(d) «Mit dem Median: $8 \cdot 5.5 = 44$»: Zeile (d) 0 — das ist nicht die Summe der Strecken. Alle acht Strecken neu zusammengezählt, ohne eine der beiden Zahlen aus (a) zu nennen: Zeile (d) 0.}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+22 – 25 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+17 – 21 P & Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+12 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 11 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Mittelwert, Median, Modus) und Kapitel 2 (Quartile, Quartilsdifferenz); G2 $\to$ Kapitel 3 (Standardabweichung); G3 $\to$ Kapitel 1 und 2; G4 $\to$ Kapitel 4 (Hilfsmittel und Plausibilität); G5 $\to$ Kapitel 5 (Welche Masszahl passt?)}\\\bottomrule
+\end{tabularx}
+\end{document}

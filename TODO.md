@@ -1612,3 +1612,41 @@ Leitprogramms 2.2a; der Typ «quadratisch» wird im Test nicht bestimmt; Antwort
 ### Abspieler (alle Leitprogramme, `scripts/build-clips.py`, nicht geändert)
 - [ ] Ein Klick auf Play bei offener Frage lässt den Clip weiterlaufen; die Frage schliesst nach 1 s unbeantwortet.
 - [ ] Der Fragekasten wächst nach unten über die Bühne, statt sich zu begrenzen; Knöpfe bei 390 px 14 px hoch.
+
+## Prüfung Datenanalyse: Masszahlen, GF 4.3 (26.12.2026)
+
+`leitprogramme/masszahlen.html` (neu; Quelle `scripts/lp/masszahlen/`), geprüft nach `/lp-pruefung` mit drei unabhängigen Agenten:
+2 HOCH · 22 MITTEL · 36 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine.** Alle Anzeigen der fünf Simulationen stimmten in 216 geprüften Zuständen mit `python3`.
+Standardabweichung überall mit \(n - 1\) wie auf der Themenseite. Werkzeuge grün (`pruef-uebungen` 10 × 1000, `pruef-leiste` 5,
+`pruef-fragen` 5 × 9/9, `pruef-clip` 10, Sperrliste 10 × 20 000, neu `pruef-plausibel.mjs` 100 000 und `pruef-pixel.mjs`).
+
+**Behoben 26.12.2026** (Bau-Agent): beide HOCH, alle MITTEL. 235 min, Gesamttest 25 P / 30 min.
+Offen: keine Kapitelaufgabe zum Modus; blaue Treppe in Simulation 3; `sprechzeiten.py` lief nicht (stattdessen Liste aller
+mehrdeutigen Anker, 42 von Hand durchgesehen); eine Szene bräuchte für eine Kleinigkeit neuen Ton; Bewertungspaket 7 Seiten.
+
+### HOCH
+- [x] **Übung «Kann das stimmen?» wertete Unmögliches als «kann stimmen»** (5.5 % der Aufgaben): bei gegebenem Minimum und Maximum gilt \(s \ge R/\sqrt{2(n-1)}\); z. B. 50 Grössen von 150 bis 191 mit \(s = 2\) (nötig \(\ge 4.14\)). → Erzeuger und Gegenprobe über 100 000 Würfe.
+- [x] **Simulation 5 (Löhne): drei Leistenaufgaben bei 360 px nicht einstellbar** (371 Stufen auf 92 px). → Schritte von 500 Fr., Ziele als Bereich, mit Mausklicks je Pixel nachgewiesen.
+
+### Entschieden (Hauptagent)
+- [x] **Quartile als «Median der Hälften»** (bei ungerader Anzahl ohne den Median), wie die Themenseite definiert; auch im Leitprogramm 4.2. `QUARTILE.INKL` liefert andere Werte und steht nur in Kapitel 4 mit Vorbehalt; Test und Raster nennen das Verfahren. — Zu bestätigen.
+- [x] **«Ohne Reihenfolge bleibt nur der Modus»** statt «ohne Zahlen» (geordnete Merkmale erlauben den Median, wie in 4.1).
+- [x] «Teile durch \(n - 1\)» steht in der Testaufgabe; Kapitel 2 ruft die Quartile mit Verweis auf 4.2 auf; die Ausreisserregel \(1.5 \cdot \text{QD}\) steht als Ausblick in einem Satz (4.2 und 4.3 hatten dafür aufeinander verwiesen).
+
+### MITTEL (Auswahl)
+- [x] Fragekasten in 35 von 80 Zuständen über der Bühne, bei zwei Fragen die richtige Antwort angeschnitten. → 160 Zustände, höchstens 1051 px.
+- [x] Drei Fehlanker (Ergebnis bis 11 s vor dem Ton); 6.4 s Stille; «s² = 4 s²»; Punktbild mit Mittelwert 7.93 statt 12.
+- [x] `ANZAHL` zählt nur Zahlen (Aussage berichtigt); Übung «Welche Formel?» ohne `QUARTILE.INKL`.
+- [x] Raster: Folgezeile belohnte \(s = 0\); widersprüchliche Proben-Regel; Testaufgaben in Bauart der Kapitelaufgaben.
+
+### Hörprobe und Abnahme (liegt beim Auftraggeber)
+- [ ] Neu gesprochen: `entscheiden` «Paare»; `kontrolle-standardabweichung` Frage 4; Fragen und Rückmeldungen in allen fünf Kontrollclips. «Varianz», «symmetrisch», «Urliste», «Quartilsdifferenz».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] **Formeln der Tabellenkalkulation in Excel/LibreOffice prüfen** (`MODUS.EINF`, `STABW.S`, `QUARTILE.INKL`, Verhalten von `ANZAHL`): hier nicht installiert.
+
+### Themenseite g4-3 (gemeldet, nicht geändert)
+- [ ] **Eine Aufgabe rechnet die Quartilsdifferenz mit `QUARTILE.INKL`, entgegen der eigenen Definition; die Formel steht ohne Vorbehalt neben «Median der Hälften».**
+- [ ] «25 % der Werte ≤ Q1» gilt bei kleinen Stichproben nicht (eigene Aufgabe A1: 2 von 7); «Ausreisser haben keinen Einfluss» auf den Median als Allaussage; «Position» gegen «Rang» (4.1).
+- [ ] Der Tastenweg zur Ein-Variablen-Statistik ist in `g4-3-ti30x-lagemasse` und `g4-3-ti30x-haeufigkeiten` verschieden beschrieben.

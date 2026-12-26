@@ -1,0 +1,100 @@
+% Gesamttest «Datenanalyse: Masszahlen» (GF 4.3) — Quelle des PDFs (python3 scripts/build-lp-pdf.py masszahlen).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (25.12.2026; Proben in
+% scripts/lp/masszahlen/pruef-pdf.py). Kein \lt/\gt — pdfLaTeX kennt sie nicht.
+% Teile: A = K1 ohne Hilfsmittel (Kapitel 1 bis 3), B = K1 mit Hilfsmitteln und Plausibilität (Kapitel 4), C = K2 (Kapitel 5).
+% Jede Aufgabe mit neuem Zusammenhang und neuen Zahlen (die Listen stehen über seite.py auf der Sperrliste der Übungen).
+% Bauart nach der Prüfung vom 25.12.2026 von den Kapitelaufgaben und Kontrollfragen abgesetzt:
+%   G1 alle Masszahlen an einer Urliste (Grundrechnung, bewusst wie geübt) samt Deutung der Quartilsdifferenz;
+%   G2 Lückenaufgabe: vier Weiten und der Mittelwert sind gegeben, die fünfte Abweichung folgt aus «Summe der
+%      Abweichungen = 0», dann Quadratsumme, Varianz, s und der Vergleich zweier s;
+%   G3 ungerades n, dann ein achter Wert: was verändert er an Median, Quartilsdifferenz und Mittelwert, und warum;
+%   G4 Fehlersuche in einer Formel, eine von drei Anzeigen ist unmöglich, je eine Probe für die beiden anderen,
+%      Entscheid zwischen Handwert und QUARTILE.INKL;
+%   G5 Wahl der Masszahl an Kurierstrecken mit einem Ausreisser, mit der Gegenfrage nach der Summe.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Datenanalyse: Masszahlen}
+\renewcommand{\lpteilgebiet}{4.3}
+\renewcommand{\lpbereich}{Grundlagenfach}
+\renewcommand{\lpfuss}{Gesamttest · 25 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 25
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 30 Minuten. \textbf{Hilfsmittel:} Teil A ohne Taschenrechner. Für die Teile B und C ist ein Taschenrechner erlaubt, aber nicht nötig. Keine Tabellenkalkulation: Du schreibst die Formeln auf und beurteilst, was sie liefern.
+Schreib zu jeder Antwort den \textbf{Rechenweg} oder eine kurze \textbf{Begründung} auf.
+Quartile bestimmst du wie im Leitprogramm als Median der Hälften, die Standardabweichung mit $n - 1$; beides steht bei den Aufgaben nochmals.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Masszahlen ohne Hilfsmittel}{Kapitel 1 bis 3 · 15 Punkte}
+
+\begin{lpaufgabe}{G1}{Gelesene Bücher}{5 P}
+Acht Lernende geben an, wie viele Bücher sie im letzten Jahr gelesen haben:
+\[ 4;\quad 0;\quad 12;\quad 3;\quad 7;\quad 3;\quad 5;\quad 6 \]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Bestimme Mittelwert, Median und Modus.
+\item Bestimme die Quartile $Q_1$ und $Q_3$ als Median der unteren und der oberen Hälfte der Rangliste. Berechne daraus die Quartilsdifferenz.
+\item Was sagt die Quartilsdifferenz über diese acht Lernenden aus? Antworte in einem Satz.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Fünf Würfe}{5 P}
+Lena wirft einen Ball fünfmal. Vier Weiten in Metern sind notiert, die fünfte fehlt:
+\[ 21;\quad 15;\quad 25;\quad 17 \]
+Der Mittelwert aller fünf Weiten ist $20\,\mathrm{m}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Schreib die Abweichungen der vier notierten Weiten vom Mittelwert auf. Bestimme daraus die fünfte Abweichung und die fünfte Weite.
+\item Berechne die Summe der Quadrate aller fünf Abweichungen.
+\item Berechne die Varianz und die Standardabweichung. Teile wie im Leitprogramm durch $n - 1$.
+\item Marco hat bei fünf Würfen denselben Mittelwert wie Lena, aber die Standardabweichung $1\,\mathrm{m}$. Was unterscheidet seine Würfe von denen Lenas?
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\needspace{14\baselineskip}
+\begin{lpaufgabe}{G3}{Ein Wert kommt dazu}{5 P}
+Eine Rangliste mit sieben Werten:
+\[ 2;\quad 4;\quad 4;\quad 5;\quad 7;\quad 9;\quad 11 \]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Bestimme den Median, die Quartile $Q_1$ und $Q_3$ (Median der Hälften; bei ungerader Anzahl gehört der Median zu keiner Hälfte) und die Quartilsdifferenz.
+\item Ein achter Wert kommt dazu: $30$. Bestimme den Median und die Quartilsdifferenz nach demselben Verfahren neu.
+\item Berechne den Mittelwert vor und nach dem neuen Wert. Welche der beiden Zahlen hat der neue Wert stärker verändert, den Mittelwert oder den Median? Begründe in einem Satz.
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\needspace{14\baselineskip}
+\lpteil{Teil B · Hilfsmittel und Plausibilität}{Kapitel 4 · 5 Punkte}
+
+\begin{lpaufgabe}{G4}{Arbeitswege in der Tabelle}{5 P}
+Eine Firma hat ihre $60$ Angestellten gefragt, wie viele Minuten ihr Arbeitsweg dauert. Die Antworten stehen in einer Tabellenkalkulation in den Zellen \texttt{D2} bis \texttt{D61}.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Für den Mittelwert hat jemand \texttt{=MITTELWERT(D2:D60)} getippt. Was ist daran falsch? Schreib die richtige Formel auf.
+\item Schreib die Formeln für den Median und für die Standardabweichung der Stichprobe auf.
+\item Das Programm zeigt: kleinster Wert $12$, grösster Wert $58$, Mittelwert $31.5$, Median $61.4$, Standardabweichung $9.8$. Eine der drei Masszahlen kann nicht stimmen. Welche, und warum?
+\item Prüfe die beiden anderen Masszahlen aus (c) mit je einer Probe: Können sie stimmen?
+\item Im Bericht soll das untere Quartil nach dem Verfahren des Leitprogramms stehen. Die Formel \texttt{QUARTILE.INKL} liefert $26.5$, von Hand (Median der unteren Hälfte) ergibt sich $26$. Welchen Wert schreibst du in den Bericht? Warum ist der andere trotzdem kein Rechenfehler?
+\end{enumerate}
+\lpplatz{11}
+\end{lpaufgabe}
+
+\lpteil{Teil C · Welche Masszahl passt?}{Kapitel 5 · 5 Punkte}
+
+\begin{lpaufgabe}{G5}{Strecken eines Velokuriers}{5 P}
+Ein Velokurier fährt an einem Tag acht Aufträge. Die Strecken in Kilometern:
+\[ 3;\quad 4;\quad 4;\quad 5;\quad 6;\quad 6;\quad 7;\quad 45 \]
+Der letzte Auftrag führte in eine andere Stadt.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Berechne den Mittelwert und den Median.
+\item Welche der beiden Zahlen beschreibt besser, wie lang ein Auftrag dieses Kuriers üblicherweise ist? Begründe mit den Daten.
+\item Welches Streumass passt zu deiner Wahl in (b): die Standardabweichung oder die Quartilsdifferenz? Begründe.
+\item Der Kurier wird pro Kilometer bezahlt und braucht die gesamte Strecke des Tages. Mit welcher der beiden Zahlen aus (a) lässt sie sich berechnen, und wie?
+\end{enumerate}
+\lpplatz{10}
+\end{lpaufgabe}
+\end{document}
