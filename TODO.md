@@ -1954,3 +1954,36 @@ unabhängigen Agenten: 4 HOCH · 27 MITTEL · 39 NIEDRIG.
 
 ### Themenseite s4-1 (gemeldet, nicht geändert)
 - [ ] Winkelbereich `]0°;90°]` (Z. 388); A6 Firstwinkel 126.87°; 30°/⅓ als «übliches Paar»; Oberfläche und Volumen gehen über RLP 4.1 hinaus.
+
+## Prüfung Funktionen: Graphen und Transformationen, SP 3.1 (26.12.2026)
+
+`leitprogramme/funktionen-transformationen.html` (neu; Quelle `scripts/lp/funktionen-transformationen/`), geprüft nach
+`/lp-pruefung` mit drei unabhängigen Agenten: 1 HOCH · 30 MITTEL · 36 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, 42 Gegenrechnungen der Clips, Musterlösung und Raster).
+
+**Behoben 26.12.2026** (Bau-Agent): der HOCH-Befund und alle MITTEL bis auf die Klickziele am Handy (Abspieler). Neu 290 min,
+Gesamttest 24 P / 35 min.
+
+### HOCH
+- [x] **Simulation 3, Schalter «an der y-Achse spiegeln (x → −x)»** rechnete \(a\cdot f(-(x-u))+v\), bei \(u \neq 0\) also eine Spiegelung an \(x = u\): für \(\sqrt{x-2}\) zeigte das Bild den Startpunkt (2 | 0) statt (−2 | 0). → ersetzt x durch −x in der ganzen Gleichung; Festhalten-Absatz zur Reihenfolge; Gegenprobe über 5789 Reglerstellungen gegen python3.
+
+### MITTEL (Auswahl)
+- [x] «In jedem Abschnitt liegt ein Graph durchgehend über dem anderen» gilt nicht über eine Definitionslücke hinweg. → Abschnitte durch Schnittstellen und Lücken; Beispiel, Aufgabe, Übung. **Der Satz steht auch auf der Themenseite s3-1** (nicht geändert).
+- [x] Einkreisen mit der Tabelle: der Schritt mit dem Wert in der Mitte (1.715) fehlte, obwohl Aufgaben und Test die Rundung verlangen.
+- [x] Kapitel 5 überschnitt sich mit «Quadratische Funktionen» (Zaun-Aufgabe). → dort nur aufgerufen; neu Definitionsbereich, Rand statt Scheitel, nicht quadratische Zielfunktion mit der Tabelle; im Gesamttest G6.
+- [x] Sperrliste von Hand (65 Schlüssel ohne Normalform). → `sperre.py` erzeugt sie aus Seite, Clips, Test und Themenseite (216 Schlüssel).
+- [x] Clips: Formel «+ 2» neben Kurve bei −2; Streckung sprang wegen Anker `@Aus`; «acht Grundkurven», gezeigt sieben; Lösungsbalken ohne Randklammern; Gehege im Einführungsbild schon im Optimum; Merksatz «Scheitel in der Mitte der Nullstellen» als Allaussage.
+- [x] Gesamttest: G3 mit falscher Begründung im Raster, kein Extremum per Tabelle, keine Skizze, zu wenig neue Bauart.
+
+### Entschieden (Hauptagent)
+- [x] f und g nebeneinander in der Tabelle des TI-30X Pro MathPrint bleiben: belegt durch `clips/g3-1-ti30x-wertetabelle.json` (Spalten x, f(x), g(x)).
+
+### Offen
+- [ ] **Hörprobe**, neu gesprochen: grundgraphen «Parabel und Kubik»; ungleichung-sehen «Merke»; extremwert «Merke»; kontrolle-ungleichung-sehen Frage 2; kontrolle-extremwert Frage 5; kontrolle-strecken-spiegeln Frage 3 (eine Rückmeldung). Whisper hört «Asymptote» an 19 Stellen anders.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Klickziele am Handy nur 12–16 px (Abspieler); Fragekasten ragt an fünf Stellen nach einer Rückmeldung aus der Bühne (bräuchte neu gesprochene Rückmeldungen); einzelne Punktbeschriftungen überlappen Skalenzahlen (Simulation 3, 4, 5).
+- [ ] `scripts/build-clips.py:2329`: ein typografisches Minus «−» in der Zahleneingabe einer Klickfrage wird stumm verworfen (nicht angefasst, geteiltes Werkzeug).
+
+### Themenseite s3-1 (gemeldet, nicht geändert)
+- [ ] L ohne Doppelstrich und \(\{x \mid \dots\}\); A6/A7 «lies ab», «grafisch oder mit Wertetabelle»; Abschnitts-Satz ohne Definitionslücken (siehe oben).

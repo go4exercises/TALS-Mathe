@@ -1,0 +1,171 @@
+% Gesamttest «Funktionen: Graphen und Transformationen» — Quelle des PDFs (python3 scripts/build-lp-pdf.py funktionen-transformationen).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (26.12.2026). Fassung nach der unabhängigen Prüfung: G1 (zuordnen) und
+% G3 (Fehlersuche) in neuer Bauart, G2 mit Skizze, G5 mit gegebener Tabelle, G6 Extremum mit der Tabelle.
+% Kein \lt/\gt — pdfLaTeX kennt sie nicht, < und > tun es.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Funktionen: Graphen und Transformationen}
+\renewcommand{\lpteilgebiet}{3.1}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 24 Punkte}
+\begin{document}
+% Die Kopfzeile ist länger als eine Zeile: ohne Trennung umbrechen (zwischen zwei Wörtern statt «TRANSFORMA-TIONEN»).
+\begingroup\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy\hbadness=10000 % hbadness: die lockere Zeile nicht melden (die Meldung enthält «·» in einer Kodierung, an der build-lp-pdf.py scheitert)
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 24
+  \end{tabularx}}
+\endgroup
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 35 Minuten. \textbf{Hilfsmittel:} Teil~A \textbf{ohne Taschenrechner} — Graphen erkennen, skizzieren und ihre Gleichung bestimmen verlangt der Lehrplan «auch ohne Hilfsmittel». Teil~B \textbf{mit Taschenrechner}. Lineal und Bleistift sind immer erlaubt.
+Schreib zu jeder Aufgabe den \textbf{Rechenweg} auf — bewertet wird der Weg.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Graphen und Transformationen — ohne Taschenrechner}{Kapitel 1 bis 3 · 12 Punkte}
+
+\begin{lpaufgabe}{G1}{Grundkurven erkennen}{4 P}
+Die vier Bilder zeigen je den Graphen einer Grundfunktion. Ein Kästchen ist eine Einheit, die markierten Punkte liegen auf Gitterpunkten.
+
+\smallskip\noindent\hspace*{-2mm}%
+\begin{tikzpicture}
+\begin{axis}[width=4.75cm,height=4.75cm,axis lines=middle,xmin=-3.6,xmax=5.6,ymin=-4.6,ymax=4.6,
+  xtick={-3,-2,-1,1,2,3,4,5},ytick={-4,-3,-2,-1,1,2,3,4},
+  xticklabels={,,,$1$,,,,},yticklabels={,,,,$1$,,,},grid=both,grid style={lplinie},tick label style={font=\tiny},
+  xlabel=$x$,ylabel=$y$,label style={font=\scriptsize},title={\small\bfseries Bild 1},title style={yshift=-4pt}]
+\addplot[lpblau,very thick,domain=-4.6:2.48,samples=120] ({2^x},{x});
+\addplot[only marks,mark=*,mark size=1.6pt,color=black] coordinates {(1,0) (2,1) (4,2)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=4.75cm,height=4.75cm,axis lines=middle,xmin=-3.6,xmax=5.6,ymin=-4.6,ymax=4.6,
+  xtick={-3,-2,-1,1,2,3,4,5},ytick={-4,-3,-2,-1,1,2,3,4},
+  xticklabels={,,,$1$,,,,},yticklabels={,,,,$1$,,,},grid=both,grid style={lplinie},tick label style={font=\tiny},
+  xlabel=$x$,ylabel=$y$,label style={font=\scriptsize},title={\small\bfseries Bild 2},title style={yshift=-4pt}]
+\addplot[lpblau,very thick,domain=-1.66:1.66,samples=120] {x^3};
+\addplot[only marks,mark=*,mark size=1.6pt,color=black] coordinates {(-1,-1) (0,0) (1,1)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=4.75cm,height=4.75cm,axis lines=middle,xmin=-3.6,xmax=5.6,ymin=-4.6,ymax=4.6,
+  xtick={-3,-2,-1,1,2,3,4,5},ytick={-4,-3,-2,-1,1,2,3,4},
+  xticklabels={,,,$1$,,,,},yticklabels={,,,,$1$,,,},grid=both,grid style={lplinie},tick label style={font=\tiny},
+  xlabel=$x$,ylabel=$y$,label style={font=\scriptsize},title={\small\bfseries Bild 3},title style={yshift=-4pt}]
+\addplot[lpblau,very thick,domain=0:2.366,samples=120] ({x^2},{x});
+\addplot[only marks,mark=*,mark size=1.6pt,color=black] coordinates {(0,0) (1,1) (4,2)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=4.75cm,height=4.75cm,axis lines=middle,xmin=-3.6,xmax=5.6,ymin=-4.6,ymax=4.6,
+  xtick={-3,-2,-1,1,2,3,4,5},ytick={-4,-3,-2,-1,1,2,3,4},
+  xticklabels={,,,$1$,,,,},yticklabels={,,,,$1$,,,},grid=both,grid style={lplinie},tick label style={font=\tiny},
+  xlabel=$x$,ylabel=$y$,label style={font=\scriptsize},title={\small\bfseries Bild 4},title style={yshift=-4pt}]
+\addplot[lpblau,very thick,domain=-3.6:-0.2174,samples=120] {1/x};
+\addplot[lpblau,very thick,domain=0.2174:5.6,samples=120] {1/x};
+\addplot[only marks,mark=*,mark size=1.6pt,color=black] coordinates {(-1,-1) (1,1)};
+\end{axis}
+\end{tikzpicture}
+
+\smallskip\noindent Zur Auswahl:\quad
+\textbf{A}~$y = x^{2}$\quad \textbf{B}~$y = x^{3}$\quad \textbf{C}~$y = \sqrt{x}$\quad \textbf{D}~$y = \dfrac{1}{x}$\quad \textbf{E}~$y = 2^{x}$\quad \textbf{F}~$y = \log_2 x$
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Schreib zu jedem Bild den Buchstaben der passenden Gleichung. Zwei Gleichungen bleiben übrig.
+\item Gib für die Kurve in Bild~4 die Definitionsmenge $D$ an.
+\item Gib für die Kurve in Bild~4 beide Asymptoten als Gleichungen an.
+\end{enumerate}
+\lpplatz{4}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Von der Gleichung zum Graphen}{4 P}
+Gegeben ist $y = -\sqrt{x - 2} + 3$. Im Gitter ist die Grundkurve $y = \sqrt{x}$ gestrichelt eingezeichnet.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Gib den Startpunkt, die Definitionsmenge $D$ und die Wertemenge $W$ an.
+\item Skizziere den Graphen ins Gitter. Trag den Startpunkt und mindestens einen weiteren Gitterpunkt des Graphen ein und schreib die Koordinaten dazu.
+\end{enumerate}
+\lpplatz{2}
+\par\smallskip\noindent\centering
+\begin{tikzpicture}
+\begin{axis}[x=0.8cm,y=0.8cm,axis lines=middle,xmin=-1.6,xmax=12.7,ymin=-1.6,ymax=5.6,
+  xtick={-1,1,2,...,12},ytick={-1,1,2,3,4,5},grid=both,grid style={lplinie},tick label style={font=\scriptsize},
+  xlabel=$x$,ylabel=$y$]
+\addplot[black,dashed,thick,domain=0:3.564,samples=120] ({x^2},{x});
+\node[font=\small,anchor=south east] at (axis cs:12.3,3.55) {$y = \sqrt{x}$};
+\end{axis}
+\end{tikzpicture}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Fehlersuche: vom Graphen zur Gleichung}{4 P}
+\begin{minipage}[t]{0.47\linewidth}
+Das Bild zeigt eine Hyperbel $y = \dfrac{a}{x - u} + v$. Die Asymptoten sind gestrichelt eingezeichnet, die markierten Punkte liegen auf Gitterpunkten.
+
+\smallskip Noah liest ab: «$u = 1$, $v = 2$, $a = 4$.» Nicht alle drei Angaben stimmen.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Welche Angaben sind falsch? Berichtige sie und begründe am Bild oder mit einer Rechnung.
+\item Gib die richtige Gleichung an.
+\item Mach die Probe mit einem markierten Punkt auf dem \textbf{anderen Ast} als dem, mit dem du $a$ bestimmt hast.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[x=0.64cm,y=0.64cm,axis lines=middle,xmin=-6.6,xmax=5.6,ymin=-4.6,ymax=7.6,
+  xtick={-6,-5,-4,-3,-2,-1,1,2,3,4,5},ytick={-4,-3,-2,-1,1,2,3,4,5,6,7},
+  xticklabels={$-6$,$-5$,$-4$,$-3$,,,$1$,$2$,$3$,$4$,$5$},yticklabels={,,$-2$,$-1$,$1$,,$3$,$4$,$5$,$6$,$7$},
+  grid=both,grid style={lplinie},tick label style={font=\scriptsize},
+  xlabel=$x$,ylabel=$y$,
+  yticklabel style={fill=white,inner sep=1pt,xshift=-3pt},xticklabel style={fill=white,inner sep=1pt,yshift=-3pt}]
+% Die Zahlen an den Asymptoten (x = -1, y = 2) stehen neben der gestrichelten Linie, nicht darunter;
+% -2 auf der x-Achse fehlt, damit -1 Platz hat; -3 und -4 auf der y-Achse fehlen, weil dort der rechte Ast durchläuft (abzählbar am Gitter).
+\node[font=\scriptsize,anchor=north east,inner sep=1.5pt,fill=white] at (axis cs:-1.08,-0.14) {$-1$};
+\node[font=\scriptsize,anchor=south east,inner sep=1.5pt,fill=white] at (axis cs:-0.14,2.08) {$2$};
+\addplot[black,dashed,domain=-6.6:5.6,samples=2] {2};
+\draw[black,dashed] (axis cs:-1,-4.6) -- (axis cs:-1,7.6);
+\addplot[lpblau,very thick,domain=-6.6:-1.7143,samples=140] {-4/(x+1)+2};
+\addplot[lpblau,very thick,domain=-0.3939:5.6,samples=140] {-4/(x+1)+2};
+\addplot[only marks,mark=*,color=black] coordinates {(0,-2) (1,0) (3,1) (-2,6) (-3,4) (-5,3)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{5}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Schnittpunkte und Extremwerte — mit Taschenrechner}{Kapitel 4 und 5 · 12 Punkte}
+
+\begin{lpaufgabe}{G4}{Zwei Parabeln}{4 P}
+Gegeben sind $f(x) = x^{2} - 2x - 1$ und $g(x) = -x^{2} + 4x + 7$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Berechne die Schnittpunkte der beiden Graphen.
+\item Gib die Lösungsmenge der Ungleichung $f(x) < g(x)$ an und begründe mit einem Testwert. Was heisst das Ergebnis für die Lage der beiden Parabeln?
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Eine Tabelle deuten und verfeinern}{4 P}
+Gesucht ist die Lösung der Gleichung $2^{x} = \dfrac{4}{x}$ für $x > 0$. Sie lässt sich nicht nach $x$ auflösen. Die Tabelle zeigt Werte von $f(x) = 2^{x}$ und $g(x) = \dfrac{4}{x}$ mit Start~$1$ und Step~$0.5$, auf zwei Dezimalen gerundet:
+
+\smallskip\noindent\hspace*{8mm}\begin{tabular}{@{}c|ccc@{}}
+$x$ & $1$ & $1.5$ & $2$\\\hline
+$f(x)$ & $2$ & $2.83$ & $4$\\
+$g(x)$ & $4$ & $2.67$ & $2$\\
+\end{tabular}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Begründe mit dem Verlauf der beiden Graphen, dass die Gleichung für $x > 0$ höchstens eine Lösung hat.
+\item Zwischen welchen zwei Stellen der Tabelle liegt die Lösung? Begründe mit den Werten. Welchen Start und welchen Step wählst du als Nächstes?
+\item Kreis die Lösung mit der Wertetabelle des Rechners weiter ein, bis du zwei Stellen im Abstand $0.01$ hast, zwischen denen sie liegt. Schreib zu jedem Schritt die beiden Stellen mit den Werten von $f$ und $g$ auf.
+\item Entscheide mit dem Wert in der Mitte dieser beiden Stellen, wie die Lösung auf zwei Dezimalen gerundet heisst.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Das grösste Paket}{4 P}
+Ein Paket hat einen quadratischen Querschnitt mit der Seite $x$ und die Länge $l$ (beides in cm). Für den Versand gilt: Länge plus Umfang des Querschnitts dürfen zusammen höchstens $100$~cm messen. Diese Grenze wird ganz ausgenützt: $l + 4x = 100$.
+
+Bei welcher Seite $x$ hat das Paket das grösste Volumen $V = x^{2} \cdot l$?
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Stell die Zielfunktion $V(x)$ auf und gib ihre Definitionsmenge $D$ an.
+\item Die Zielfunktion ist nicht quadratisch. Kreis das Maximum mit der Wertetabelle des Rechners ein: zuerst grob über ganz $D$, dann fein, bis du $x$ auf eine Dezimale angeben kannst. Schreib zu jedem Schritt die Werte auf, an denen du das Maximum erkennst.
+\item Gib $x$, $l$ und das grösste Volumen an.
+\end{enumerate}
+\lpplatz{14}
+\end{lpaufgabe}
+\end{document}

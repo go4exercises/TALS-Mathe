@@ -1,0 +1,177 @@
+% Bewertungspaket zum Gesamttest «Funktionen: Graphen und Transformationen» — Quelle des PDFs (python3 scripts/build-lp-pdf.py funktionen-transformationen).
+% Ganze Punkte je Teilschritt; Werte mit python3 nachgerechnet (26.12.2026, Folgefehler-Fälle eingeschlossen).
+% Fassung nach der unabhängigen Prüfung (neuer Gesamttest G1–G6).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Funktionen: Graphen und Transformationen}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{3.1}
+\renewcommand{\lpfuss}{Bewertungspaket}
+% Die Raster dürfen hier über den Seitenrand umbrechen (zwischen Tabelle und «Typische Fehler»), sonst bleiben halbe Seiten leer.
+\renewtcolorbox{lpaufgabe}[3]{colback=white,colframe=lplinie,boxrule=0.6pt,arc=1mm,breakable,
+  before upper={{\color{lporange}\bfseries #1}\hspace{4mm}{\bfseries #2}\hfill{\small\ttfamily\color{lpgrau}#3}\par\smallskip}}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\newcommand{\A}{\,{\footnotesize\bfseries\color{lpblau}(A)}}
+\begin{document}
+% Kopfzeile ohne Trennung umbrechen; hbadness: die lockere Zeile nicht melden (die Meldung enthält «·» in einer
+% Kodierung, an der build-lp-pdf.py scheitert).
+\begingroup\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy\hbadness=10000
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+\endgroup
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg, ohne dieses Paket. Teil~A ohne, Teil~B mit Taschenrechner.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\needspace{14\baselineskip}
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Funktionen: Graphen und Transformationen» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G6 zuerst ab, was du in meiner Lösung liest — Rechenweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Ausnahme: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll. Gleichwertige Schreibweisen zählen voll: Dezimalpunkt oder Dezimalkomma, Bruch oder Dezimalzahl ($-\tfrac12 = -0.5$), $y = \ldots$ oder $f(x) = \ldots$, Intervall oder Ungleichung ($]{-}1;\,4[$, $(-1;\,4)$ oder $-1 < x < 4$), $D = [2;\,\infty[$ oder $x \ge 2$ — ausser wo das Raster eine bestimmte Form verlangt. Drei Stufen: Zeilen mit \textbf{(A)} verlangen nur eine Angabe oder Ablesen (Zuordnung, Startpunkt, $D$, $W$, Asymptote), diese Punkte gibt es auch ohne Rechenweg und ohne Begründung. Zeilen mit \textbf{(E)} sind Ergebnispunkte: Das Ergebnis muss stimmen \emph{und} aus einem erkennbaren Weg hervorgehen, ausser die Zeile sagt ausdrücklich etwas anderes. Alle übrigen Zeilen bewerten den Weg oder die Skizze selbst; was sie verlangen, steht in der Zeile. Skizzen werden nach der Lage der kennzeichnenden Punkte und dem Verlauf bewertet, nicht nach der Schönheit.\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Verschiebung in die falsche Richtung», «Testwert fehlt» oder «Tabellenwerte ohne Vergleich»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 24) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{16\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Ein Fehler wird nur einmal abgezogen (Folgefehler). Gleichwertige Wege und
+Schreibweisen zählen voll. In der Spalte P:
+\textbf{(A)}~= nur ablesen, zählt auch ohne Rechenweg · \textbf{(E)}~= Ergebnispunkt, Ergebnis richtig
+\emph{und} Weg erkennbar (ausser die Zeile sagt ausdrücklich etwas anderes) · ohne Zeichen = die Zeile bewertet den Weg oder die Skizze; was sie verlangt, steht in der Zeile.
+Zeilen, die nur eine Angabe verlangen (Zuordnung, Startpunkt, $D$, $W$, Asymptote), tragen (A) und zählen ohne Begründung.
+Teil~A ist ohne Taschenrechner gestellt, Teil~B mit.
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte —
+ausser die Zeile nennt ausdrücklich eine Aufteilung.
+
+\needspace{17\baselineskip}
+\begin{lpaufgabe}{G1}{Grundkurven erkennen}{4 P}
+\begin{raster}
+(a) Zuordnung, Teil & 1\A & Bild~1 $\to$ \textbf{F} ($y = \log_2 x$: nur rechts der $y$-Achse, durch $(1 \mid 0)$, $(2 \mid 1)$, $(4 \mid 2)$) · Bild~2 $\to$ \textbf{B} ($y = x^{3}$: durch $(-1 \mid -1)$, $(0 \mid 0)$, $(1 \mid 1)$) · Bild~3 $\to$ \textbf{C} ($y = \sqrt{x}$: beginnt in $(0 \mid 0)$, durch $(1 \mid 1)$, $(4 \mid 2)$) · Bild~4 $\to$ \textbf{D} ($y = \frac{1}{x}$: zwei Äste, durch $(1 \mid 1)$, $(-1 \mid -1)$). Übrig bleiben A und E. Diese Zeile: \textbf{mindestens zwei} Bilder richtig.\\
+(a) Zuordnung, ganz & 1\A & \textbf{Alle vier} Bilder richtig.\\
+(b) $D$ zu Bild 4 & 1\A & $D = \mathbb{R} \setminus \{0\}$ (auch «alle $x$ ausser $0$» oder $x \ne 0$)\\
+(c) Asymptoten zu Bild 4 & 1\A & $x = 0$ und $y = 0$ (auch «die $y$-Achse und die $x$-Achse»). Beide nötig.\\
+\end{raster}
+\fehler{Bild~1 und Bild~3 vertauscht (beide Kurven laufen durch $(4 \mid 2)$; die Wurzelkurve beginnt im Ursprung, die Logarithmuskurve schneidet die $x$-Achse bei $1$): zwei Bilder richtig $\to$ erste Zeile 1, zweite 0 $\to$ höchstens 3 von 4\,P.
+Bild~1 $\to$ E ($2^{x}$ mit $\log_2 x$ verwechselt): drei richtig $\to$ zweite Zeile 0 $\to$ 3 von 4\,P.
+Nur ein Bild oder keines richtig: beide (a)-Zeilen 0.
+$D = \,]0;\,\infty[$ (linker Ast übersehen) oder $D = \mathbb{R}$: Zeile (b) 0 $\to$ 3 von 4\,P.
+Nur eine Asymptote genannt: Zeile (c) 0 $\to$ 3 von 4\,P.
+(b) und (c) werden am Bild~4 gemessen, auch wenn Bild~4 in (a) falsch zugeordnet ist.}
+\end{lpaufgabe}
+
+\needspace{17\baselineskip}
+\begin{lpaufgabe}{G2}{$y = -\sqrt{x - 2} + 3$}{4 P}
+\begin{raster}
+(a) Startpunkt & 1\A & $(2 \mid 3)$\\
+(a) $D$ und $W$ & 1\A & $D = [2;\,\infty[$, $W = \,]{-}\infty;\,3]$ (auch $x \ge 2$, $y \le 3$). Beides nötig.\\
+(b) Punkte der Skizze & 1 & Der Startpunkt $(2 \mid 3)$ und mindestens ein weiterer richtiger Punkt sind eingetragen und beschriftet: $(3 \mid 2)$, $(6 \mid 1)$ oder $(11 \mid 0)$. Rechnung dazu: $-\sqrt{3 - 2} + 3 = 2$, $-\sqrt{6 - 2} + 3 = 1$, $-\sqrt{11 - 2} + 3 = 0$.\\
+(b) Verlauf der Skizze & 1 & Die Kurve beginnt im Startpunkt, fällt nach rechts und wird dabei immer flacher; links von $x = 2$ ist nichts gezeichnet. Bewertet wird die Lage, nicht die Schönheit: Die Kurve geht erkennbar durch die eingetragenen Punkte und ist nicht mit dem Lineal gezogen.\\
+\end{raster}
+\fehler{Um $2$ nach \emph{links} verschoben (Vorzeichen in der Klammer gegenläufig übersehen), Startpunkt $(-2 \mid 3)$: Startpunkt-Zeile 0; $D = [-2;\,\infty[$ zählt als Folgefehler, wenn $W$ stimmt; Punkte-Zeile 0 (der Startpunkt der Skizze ist falsch); die Verlaufs-Zeile zählt, wenn die Kurve von dort nach rechts fällt und flacher wird $\to$ höchstens 2 von 4\,P.
+Spiegelung vergessen (Kurve steigt von $(2 \mid 3)$ aus, Punkte $(3 \mid 4)$, $(6 \mid 5)$, $W = [3;\,\infty[$): $D$/$W$-Zeile 0, Punkte-Zeile 0, Verlaufs-Zeile 0 $\to$ 1 von 4\,P.
+Nur $W = [3;\,\infty[$ falsch, Skizze richtig: $D$/$W$-Zeile 0 $\to$ 3 von 4\,P.
+An der $y$-Achse statt an der $x$-Achse gespiegelt (Kurve läuft von $(2 \mid 3)$ nach links): Punkte-Zeile 0, Verlaufs-Zeile 0 $\to$ höchstens 2 von 4\,P.
+Punkte richtig, aber mit dem Lineal verbunden: Verlaufs-Zeile 0 $\to$ 3 von 4\,P.
+Koordinaten nicht angeschrieben, die Punkte liegen aber eindeutig auf den richtigen Gitterpunkten: kein Abzug.
+Wer zusätzlich die Entstehung beschreibt: Massgebend ist, ob die beschriebene Folge auf $y = -\sqrt{x - 2} + 3$ führt. Die Verschiebung nach rechts darf an beliebiger Stelle stehen; «um $3$ nach unten, dann an der $x$-Achse spiegeln» ist richtig; falsch ist nur «zuerst um $3$ nach oben, dann spiegeln» (gibt $-\sqrt{x - 2} - 3$). Die Beschreibung gibt keine Punkte und keinen Abzug.}
+\end{lpaufgabe}
+
+\needspace{17\baselineskip}
+\begin{lpaufgabe}{G3}{Fehlersuche an der Hyperbel}{4 P}
+\begin{raster}
+(a) $u$ berichtigt & 1\A & Falsch ist $u = 1$: Die senkrechte Asymptote ist $x = -1$, also $u = -1$. $v = 2$ stimmt (waagrechte Asymptote $y = 2$). Wer auch $v$ «berichtigt», bekommt die Zeile nicht.\\
+(a) $a$ berichtigt & 1 & Falsch ist $a = 4$. Punkt in $y = \dfrac{a}{x + 1} + 2$ einsetzen, z.\,B. $(1 \mid 0)$: $0 = \dfrac{a}{2} + 2 \Rightarrow a = -4$. Jeder markierte Punkt gibt $a = -4$: $(0 \mid -2)$: $-2 = a + 2$; $(3 \mid 1)$: $1 = \frac{a}{4} + 2$; $(-2 \mid 6)$: $6 = \frac{a}{-1} + 2$; $(-3 \mid 4)$: $4 = \frac{a}{-2} + 2$; $(-5 \mid 3)$: $3 = \frac{a}{-4} + 2$. Zählt auch: «Der rechte Ast liegt unter der waagrechten Asymptote, also ist $a$ negativ: $a = -4$», wenn die Probe in (c) den Wert bestätigt.\\
+(b) Gleichung & 1\E & $y = \dfrac{-4}{x + 1} + 2$ (auch $y = -\dfrac{4}{x + 1} + 2$)\\
+(c) Probe & 1 & Mit einem Punkt des anderen Asts, z.\,B. $a$ aus $(1 \mid 0)$, Probe mit $(-3 \mid 4)$: $\dfrac{-4}{-3 + 1} + 2 = 2 + 2 = 4$. Punkte des linken Asts: $(-2 \mid 6)$, $(-3 \mid 4)$, $(-5 \mid 3)$; des rechten: $(0 \mid -2)$, $(1 \mid 0)$, $(3 \mid 1)$.\\
+\end{raster}
+\fehler{Nur $a$ berichtigt, $u = 1$ behalten (Ansatz $\frac{a}{x - 1} + 2$): $u$-Zeile 0. Jeder Punkt gibt dann ein anderes $a$ ($(0 \mid -2)$: $4$; $(3 \mid 1)$: $-2$; $(-2 \mid 6)$: $-12$; $(-3 \mid 4)$: $-8$; $(-5 \mid 3)$: $-6$; $(1 \mid 0)$ liegt auf der Polstelle) — die $a$-Zeile zählt als Folgefehler, wenn richtig eingesetzt ist; die (E)-Zeile 0; die Probe geht mit keinem zweiten Punkt auf — wer das rechnet und feststellt, bekommt die Probe-Zeile $\to$ höchstens 2 von 4\,P.
+Nur $u$ berichtigt, $a = 4$ behalten: $\frac{4}{0 + 1} + 2 = 6 \ne -2$ — $a$-Zeile 0, (E)-Zeile 0 $\to$ höchstens 2 von 4\,P.
+«Alles stimmt» (Noahs Gleichung $\frac{4}{x - 1} + 2$ geht durch $(0 \mid -2)$, aber durch keinen anderen markierten Punkt, z.\,B. $\frac{4}{3 - 1} + 2 = 4 \ne 1$): 0 von 4\,P.
+Probe mit einem Punkt desselben Asts oder mit dem Punkt, aus dem $a$ berechnet wurde: Probe-Zeile 0 $\to$ 3 von 4\,P.
+Probe fehlt: Probe-Zeile 0 $\to$ 3 von 4\,P.}
+\end{lpaufgabe}
+
+\needspace{17\baselineskip}
+\begin{lpaufgabe}{G4}{$f(x) = x^{2} - 2x - 1$, $g(x) = -x^{2} + 4x + 7$}{4 P}
+\begin{raster}
+(a) Schnittstellen & 1 & $x^{2} - 2x - 1 = -x^{2} + 4x + 7 \Rightarrow 2x^{2} - 6x - 8 = 0$ (oder $x^{2} - 3x - 4 = 0$); $(x - 4)(x + 1) = 0$ oder Lösungsformel: $x_1 = -1$, $x_2 = 4$\\
+(a) Schnittpunkte & 1\E & $f(-1) = 1 + 2 - 1 = 2$, $f(4) = 16 - 8 - 1 = 7$: $S_1(-1 \mid 2)$, $S_2(4 \mid 7)$. Beide nötig.\\
+(b) Lösungsmenge & 1 & Testwert, z.\,B. $0$: $f(0) = -1 < g(0) = 7$, stimmt — oder ein Testwert ausserhalb, z.\,B. $5$: $f(5) = 14 > g(5) = 2$, stimmt dort nicht — oder die Begründung über die Öffnung der Parabeln. $\mathbb{L} = \,]{-}1;\,4[$; gleichwertig $-1 < x < 4$ oder $(-1;\,4)$. Begründung und Lösungsmenge nötig.\\
+(b) Deutung & 1 & Zwischen den Schnittstellen liegt die Parabel von $f$ unter der Parabel von $g$ (ausserhalb darüber). Sinngemäss genügt.\\
+\end{raster}
+\fehler{Vorzeichenfehler beim Zusammenfassen oder Faktorisieren (z.\,B. $x_1 = -4$, $x_2 = 1$ oder $2x^{2} - 2x - 8 = 0$ mit $x \approx -1.56$ und $2.56$): Schnittstellen-Zeile 0, (E)-Zeile 0; (b) zählt als Folgefehler, wenn Testwert, Lösungsmenge und Deutung zu den eigenen Schnittstellen passen $\to$ höchstens 2 von 4\,P.
+Nur die Schnittstellen, keine $y$-Werte: (E)-Zeile 0 $\to$ 3 von 4\,P.
+$\mathbb{L} = [-1;\,4]$ (Ränder dazugenommen) oder $]{-}\infty;\,-1[\, \cup\, ]4;\,\infty[$ (falsche Seite): Lösungsmengen-Zeile 0; die Deutung zählt, wenn sie für sich stimmt.
+Intervall richtig, aber ohne Testwert und ohne Begründung: Lösungsmengen-Zeile 0 $\to$ 3 von 4\,P.
+Deutung fehlt oder verkehrt («$f$ liegt darüber»): Deutungs-Zeile 0 $\to$ 3 von 4\,P.}
+\end{lpaufgabe}
+
+\needspace{17\baselineskip}
+\begin{lpaufgabe}{G5}{$2^{x} = \dfrac{4}{x}$ für $x > 0$}{4 P}
+\begin{raster}
+(a) Begründung & 1 & Für $x > 0$ steigt $f(x) = 2^{x}$ überall und fällt $g(x) = \frac{4}{x}$ überall: Die Graphen schneiden sich dort höchstens einmal.\\
+(b) Tabelle gedeutet & 1 & Zwischen $1$ und $1.5$: $f(1) = 2 < g(1) = 4$, aber $f(1.5) = 2.83 > g(1.5) = 2.67$. Nächste Tabelle: Start $1$, Step $0.1$ (auch ein kleinerer Step oder ein Start zwischen $1$ und $1.4$). Stellen mit Begründung und Start/Step nötig.\\
+(c) eingekreist & 1 & Step $0.1$: $f(1.4) \approx 2.639 < 2.857$ und $f(1.5) \approx 2.828 > 2.667$ — zwischen $1.4$ und $1.5$. Step $0.01$: $f(1.45) \approx 2.732 < 2.759$ und $f(1.46) \approx 2.751 > 2.740$ — zwischen $1.45$ und $1.46$. Die Zeile verlangt die zwei Stellen $1.45$ und $1.46$, je mit $f$- und $g$-Wert (oder mit dem Vorzeichen von $f - g$: $-0.027$ und $+0.011$).\\
+(d) gerundet & 1\E & Mitte $1.455$: $f(1.455) \approx 2.742 < g(1.455) \approx 2.749$ — die Lösung liegt zwischen $1.455$ und $1.46$, also $x \approx 1.46$. Gleichwertig: ein belegter genauerer Wert ($f(1.456) < g(1.456)$, $f(1.457) > g(1.457)$: $x \approx 1.457$).\\
+\end{raster}
+\fehler{Es zählt, was belegt ist — gleich, ob die Werte aus der Tabelle stammen oder einzeln gerechnet sind, und gleich, ob $f$ und $g$ verglichen werden oder das Vorzeichen von $d(x) = 2^{x} - \frac{4}{x}$ wechselt. Wer den Schritt mit Step $0.1$ überspringt und $1.45$/$1.46$ belegt, bekommt Zeile (c); ein engeres belegtes Paar ($1.456$/$1.457$) deckt Zeile (c) mit.
+Nur bis zu einer Dezimalen eingekreist (zwischen $1.4$ und $1.5$): Zeile (c) 0, Zeile (d) 0 $\to$ höchstens 2 von 4\,P.
+Nur die Spalte $f$ notiert, ohne $g$ und ohne Vorzeichen von $f - g$: Zeile (c) 0 und Zeile (d) 0 — der Wechsel ist erst im Vergleich sichtbar $\to$ höchstens 2 von 4\,P.
+«Am Graphen abgelesen» oder geraten, ohne Werte: Zeilen (c) und (d) 0.
+$x \approx 1.46$ ohne den Wert in der Mitte (oder $x \approx 1.45$): Zeile (d) 0 — aus «zwischen $1.45$ und $1.46$» allein folgt die Rundung nicht $\to$ 3 von 4\,P.
+In (b) nur die Stellen, ohne Start und Step: Zeile (b) 0.
+Begründung in (a) «man sieht es» oder «weil es Kurven sind»: Zeile (a) 0.}
+\end{lpaufgabe}
+
+\needspace{17\baselineskip}
+\begin{lpaufgabe}{G6}{Das grösste Paket: $l + 4x = 100$}{4 P}
+\begin{raster}
+(a) Zielfunktion mit $D$ & 1 & $l = 100 - 4x$, also $V(x) = x^{2} \cdot (100 - 4x)$ mit $D = \,]0;\,25[$ (aus $x > 0$ und $100 - 4x > 0$; auch $[0;\,25]$ oder $0 < x < 25$). Beides nötig.\\
+(b) grob & 1 & Über ganz $D$, z.\,B. Step $5$: $V(5) = 2000$, $V(10) = 6000$, $V(15) = 9000$, $V(20) = 8000$; dann Step $1$: $V(16) = 9216$, $V(17) = 9248$, $V(18) = 9072$ — die Werte steigen und fallen wieder: Das Maximum liegt zwischen $16$ und $18$. Die Zeile verlangt drei Nachbarwerte, bei denen der mittlere der grösste ist, und das Intervall.\\
+(b) fein & 1 & Step $0.1$: $V(16.6) \approx 9258.82$, $V(16.7) \approx 9259.15$, $V(16.8) \approx 9257.47$ — das Maximum liegt zwischen $16.6$ und $16.8$, $x \approx 16.7$. Drei Werte nötig.\\
+(c) Antwort & 1\E & $x \approx 16.7$ cm, $l = 100 - 4 \cdot 16.7 = 33.2$ cm, $V \approx 9259\ \text{cm}^3$. Genauer zählt auch ($x \approx 16.67$, $l \approx 33.3$, $V \approx 9259.3$). $x$, $l$ und $V$ nötig.\\
+\end{raster}
+\fehler{Nach $l$ statt nach $x$ aufgelöst ($x = \frac{100 - l}{4}$, $V(l) = \left(\frac{100 - l}{4}\right)^{2} \cdot l$, $D = \,]0;\,100[$, Maximum bei $l \approx 33.3$): zählt voll.
+Umfang falsch ($l + 2x = 100$, $V = x^{2}(100 - 2x)$, Maximum bei $x \approx 33.3$ mit $V \approx 37\,037$): Zeile (a) 0; die (b)-Zeilen zählen als Folgefehler, wenn das Maximum der eigenen Funktion mit Werten eingekreist ist; die (E)-Zeile 0 $\to$ höchstens 2 von 4\,P.
+Fläche statt Volumen ($x \cdot (100 - 4x)$, quadratisch, Scheitel bei $x = 12.5$): Zeile (a) 0, (E)-Zeile 0; die (b)-Zeilen zählen, wenn das Maximum der eigenen Funktion belegt ist (Tabelle oder Scheitel) $\to$ höchstens 2 von 4\,P.
+$D$ fehlt: Zeile (a) 0 $\to$ 3 von 4\,P.
+Bei Step $1$ aufgehört, «$x = 17$» ($l = 32$, $V = 9248$): Zeile «fein» 0, (E)-Zeile 0 $\to$ 2 von 4\,P.
+Nur der grösste Tabellenwert ohne Nachbarn («$V(17)$ ist am grössten»): die betroffene (b)-Zeile 0 — erst die Nachbarn zeigen die Umkehr.
+Nur $x$ ohne $l$ und $V$: (E)-Zeile 0 $\to$ 3 von 4\,P.
+Ohne Einheiten: kein Abzug.}
+\end{lpaufgabe}
+
+\needspace{14\baselineskip}
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+21 – 24 P & Die Teile dieses Tests sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+16 – 20 P & Den schwächsten Teil nochmals: Simulation und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+11 – 15 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 10 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1; G2 $\to$ Kapitel 2 und 3; G3 $\to$ Kapitel 3; G4 $\to$ Kapitel 4; G5 $\to$ Kapitel 4 (Einkreisen); G6 $\to$ Kapitel 5}\\\bottomrule
+\end{tabularx}
+\end{document}

@@ -440,6 +440,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Prismen und Zylinder', 'thema'),
     ('leitprogramme/raumgeometrie-grundlagen.html', '▤',
      'Leitprogramm Raumgeometrie: Grundlagen', 'thema'),
+    ('leitprogramme/funktionen-transformationen.html', '▤',
+     'Leitprogramm Funktionen: Graphen und Transformationen', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

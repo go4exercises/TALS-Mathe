@@ -530,6 +530,12 @@ SEITEN = {
    titel='Leitprogramm Raumgeometrie: Grundlagen (SP 4.1)',
    beschreibung='Leitprogramm Raumgeometrie für die BM: Schrägbild und Netz lesen, Lagen im Raum, Hilfsdreieck, Winkel zwischen Gerade und Ebene und zwischen Ebenen, Plausibilität.',
    themen=['Mathematik', 'Schrägbild', 'Netz', 'windschief', 'Raumdiagonale', 'Hilfsdreieck', 'Winkel Gerade Ebene', 'Winkel zwischen Ebenen', 'Leitprogramm']),
+ 'leitprogramme/funktionen-transformationen.html': dict(
+   ort='Leitprogramm · Funktionen: Graphen und Transformationen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Funktionen: Graphen und Transformationen (SP 3.1)',
+   beschreibung='Leitprogramm zu Funktionsgraphen: acht Grundkurven, Verschieben, Strecken, Spiegeln, Ungleichungen am Graphen und Extremwertaufgaben. Mit Clips, Übungen, Gesamttest.',
+   themen=['Mathematik', 'Grundfunktionen', 'Verschieben', 'Strecken', 'Spiegeln', 'Asymptote', 'Ungleichung am Graphen', 'Extremwertaufgabe', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',
