@@ -430,6 +430,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Gleichungen: Typ und Strategie', 'thema'),
     ('leitprogramme/funktionen-grundlagen.html', '▤',
      'Leitprogramm Funktionen: Grundlagen', 'thema'),
+    ('leitprogramme/exp-log-gleichungen.html', '▤',
+     'Leitprogramm Exponential- und Logarithmusgleichungen', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

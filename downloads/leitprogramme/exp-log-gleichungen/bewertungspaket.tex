@@ -1,0 +1,213 @@
+% Bewertungspaket zum Gesamttest «Exponential- und Logarithmusgleichungen» (SP 2.2b) — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py exp-log-gleichungen). Ganze Punkte je Teilschritt; alle Zahlen mit python3 nachgerechnet
+% (26.12.2026, Fehlerwerte eingeschlossen: scripts/lp/exp-log-gleichungen/pruefe_zahlen.py, Abschnitt Gesamttest).
+% Aufbau, Auftrag an die KI und Folgefehler-Regel wie im Bewertungspaket Struktur-Blick auf Terme.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+% leicht schmaler gesetzt, damit die Kopfzeile auf eine Zeile passt (ohne Trennung im Wort)
+\renewcommand{\lpname}{\scalebox{0.9}[1]{Exponential- und Logarithmusgleichungen}}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{2.2}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+% Typische Fehler als Liste, je Fall ein \item (Prüfung 26.12.2026, N6)
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:}%
+  \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=1pt,parsep=0pt,partopsep=0pt] #1\end{itemize}}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Lösungsweg, ohne dieses Paket. Teile A bis D ohne Taschenrechner, Teil E mit.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Exponential- und Logarithmusgleichungen» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G10 zuerst ab, was du in meiner Lösung liest — Lösungsweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten. Achte besonders auf Exponenten, auf die Basis der Logarithmen und auf Vorzeichen.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Zwei Ausnahmen: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt; und wo «Typische Fehler» für eine Folgezeile ausdrücklich 0 nennt, gilt 0. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll. \textbf{Ausnahmen, die der Test ankündigt:} Ein Ergebnis ohne Weg zählt nur in Zeilen mit «Das Ergebnis allein genügt»; in G4(b) ist das Ausklammern verlangt; in G9(b) gibt ein nur durch Probieren gefundener Näherungswert höchstens 1 Punkt (Regel beim Raster von G9). In G10 ist die Jahrestabelle ein gültiger Weg (Regel beim Raster von G10). In G8 sind eigene Beispiele verlangt: Prüfe jede Gleichung selbst an den Kriterien der Rasterzeile. Eine fehlende Probe gibt nie einen Abzug. Gleichwertige Schreibweisen zählen voll: ein Bruch als Dezimalzahl oder gemischte Zahl ($1.25$ oder $1\tfrac{1}{4}$ statt $\tfrac{5}{4}$), ein Logarithmus in anderer Basis ($\tfrac{\lg(15)}{\lg(7)}$ oder $\tfrac{\ln(15)}{\ln(7)}$ statt $\log_7(15)$), $x = 3$ statt $\mathbb{L} = \{3\}$, die leere Menge als $\{\,\}$, als «keine Lösung» oder mit dem Zeichen der leeren Menge. In den Teilen A bis D ist eine gerundete Dezimalzahl an Stelle eines Logarithmus \emph{nicht} gleichwertig (verlangt ist die exakte Lösung). In Teil E zählt ein Näherungswert, der gerundet mit dem Raster übereinstimmt; steht «$=$» statt «$\approx$», gibt das keinen Abzug, aber eine Anmerkung.\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Exponenten bei verschiedenen Basen verglichen», «negatives $u$ nicht verworfen», «Rücksubstitution fehlt», «mal statt hoch», «Definitionsmenge fehlt», «Scheinlösung nicht ausgeschlossen» oder «abgerundet statt aufgerundet»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 26) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{6\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Drei Arten von Zeilen, im ganzen Raster gleich:
+\textbf{(E)}~= Ergebnispunkt für ein Ergebnis direkt aus den Angaben — nur wenn es stimmt, nie als Folgepunkt. Steht dabei «Das Ergebnis allein genügt», braucht es keinen Zwischenschritt.
+\textbf{Folgezeile}~= Schritt aus eigenen Zwischenwerten: Wer mit einem eigenen falschen Zwischenwert richtig weiterrechnet, erhält den Punkt (ein Fehler wird nur einmal abgezogen).
+\textbf{Zeilen ohne Vermerk} bewerten den genannten Schritt selbst; er muss stimmen.
+\textbf{Ausnahme von der Folgezeile:} Nimmt der Fehler der Folgezeile die Arbeit ab (es bleibt nichts Gleichwertiges zu rechnen), gibt sie 0 — diese Fälle nennt «Typische Fehler» ausdrücklich.
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben; es ist kein zusätzlicher Abzug.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte —
+ausser die Zeile nennt ausdrücklich eine Aufteilung.
+\textbf{Schreibweise:} $x = 3$ und $\mathbb{L} = \{3\}$ zählen gleich. Die Teile A bis D sind ohne Taschenrechner gestellt; verlangt sind dort exakte Lösungen.
+\textbf{Probe fehlt:} kein Abzug. Eine Probe ist nirgends verlangt. Bei G5 ersetzt die Probe \emph{aller} Kandidaten in der gegebenen Gleichung den Vergleich mit der Definitionsmenge, nicht aber die Angabe der Definitionsmenge.
+\textbf{Ergebnis ohne Weg:} zählt nur in Zeilen mit «Das Ergebnis allein genügt». Eine Lösung, die vom Rechner oder aus einer Wertetabelle stammt, ohne dass der verlangte Weg dasteht, gibt die Wegzeilen nicht. Zwei Aufgaben haben dazu eine eigene Regel, und nur sie gilt dort: G9(b) (Logarithmieren ist verlangt) und G10 (die Jahrestabelle ist ein gültiger Weg).
+\textbf{Logarithmen ausrechnen:} Ein Logarithmus, der sich ohne Rechner ausrechnen lässt, muss ausgerechnet sein ($\log_9(27)$ ist $\tfrac{3}{2}$). Wer in G1(a) logarithmiert und bei $x = \tfrac{1 + \log_9(27)}{2}$ stehen bleibt, erhält die Zeile nicht.
+\textbf{Wertetabellen:} In G9(a) sind die Stellen $x = 1, 2, 3$ vorgegeben. In G10 zählt eine Jahrestabelle nur, wenn sie in Schritten von einem Jahr bis mindestens zum achten Jahr geht und die Beträge nach $7$ und nach $8$ Jahren zeigt; Startwert und Schrittweite müssen also zur Frage «nach wie vielen ganzen Jahren» passen.
+
+\begin{lpaufgabe}{G1}{Gleiche Basis}{2 P}
+\begin{raster}
+(a) & 1\E & $9 = 3^2$, $27 = 3^3$: $3^{4x-2} = 3^3$, also $4x - 2 = 3$ und $x = \tfrac{5}{4}$: $\mathbb{L} = \left\{\tfrac{5}{4}\right\}$. Das Ergebnis allein genügt. Gleichwertig: $1.25$.\\
+(b) & 1\E & $b = 4^{-\frac{1}{2}} = \tfrac{1}{\sqrt{4}} = \tfrac{1}{2}$. Das Ergebnis allein genügt. Gleichwertig: $0.5$ oder $2^{-1}$.\\
+\end{raster}
+\fehler{\item (a) $x = 1$ (aus $4x - 1 = 3$: die $2$ nur mit $2x$ multipliziert), $x = 2$ (aus $2x - 1 = 3$, also $27 : 9$) oder $x = \tfrac{5}{6}$ (aus $6x - 3 = 2$: Exponenten vertauscht): Zeile (a) 0.
+\item (b) $b = -2$ (negativer Exponent als negative Zahl gelesen), $b = 2$ (Vorzeichen des Exponenten übergangen) oder $b = \tfrac{1}{16}$ ($4^{-2}$): Zeile (b) 0.
+\item (b) Bei $b = 4^{-\frac{1}{2}}$ stehen geblieben: Zeile (b) 0 — die Potenz lässt sich ohne Rechner ausrechnen.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Exakte Lösung}{3 P}
+\begin{raster}
+(a) Potenz allein & 1 & Beide Seiten durch $2$: $7^{x} = 15$.\\
+(a) Logarithmus & 1 & $x = \log_7(15)$. Folgezeile: aus der eigenen Gleichung $7^x = c$ mit $c > 0$ richtig $x = \log_7(c)$. Gleichwertig: $\tfrac{\lg(15)}{\lg(7)}$. Steht nur $x = \log_7(15)$ da, ohne Zwischenzeile: beide Zeilen 1.\\
+(b) & 1\E & $x - 2 = \log_6(11)$, also $x = 2 + \log_6(11)$. Das Ergebnis allein genügt. Gleichwertig: $\log_6(396)$ oder $\tfrac{\lg(11)}{\lg(6)} + 2$.\\
+\end{raster}
+\fehler{\item (a) $14^{x} = 30$, also $x = \log_{14}(30)$ (Faktor und Basis zusammengezogen): Zeile «Potenz allein» 0, Zeile «Logarithmus» 0 (Ausnahme von der Folgezeile: Es steht keine Gleichung $7^x = c$ da).
+\item (a) $x = \log_{15}(7)$ (Basis und Argument vertauscht): Zeile «Logarithmus» 0.
+\item (a) Gleichwertige Formen ohne Division zählen voll, zum Beispiel $x = \tfrac{\lg(30) - \lg(2)}{\lg(7)}$: beide Zeilen 1.
+\item (a) Nur der Näherungswert $1.392$: Zeile «Logarithmus» 0 — verlangt ist die exakte Lösung.
+\item (b) $x = \log_6(11) - 2$ (Vorzeichen), $x = \log_6(13)$ (die $2$ ins Argument addiert) oder $x = \log_6(11 - 2)$: Zeile (b) 0.
+\item (b) Bei $x - 2 = \log_6(11)$ stehen geblieben: Zeile (b) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Substituieren}{3 P}
+\begin{raster}
+Substitution & 1 & $5^{2x} = \left(5^x\right)^2$; mit $u = 5^x$: $u^2 - 30u + 125 = 0$. Der Buchstabe ist frei.\\
+Lösungen in $u$ & 1 & $(u - 5)(u - 25) = 0$: $u = 5$ oder $u = 25$. Folgezeile: die eigene \emph{quadratische} Gleichung richtig gelöst.\\
+Zurück zu $x$ & 1 & Beide $u$ sind positiv. $5^x = 5$ gibt $x = 1$, $5^x = 25$ gibt $x = 2$: $\mathbb{L} = \{1;\ 2\}$. Folgezeile: aus den eigenen $u$-Werten die negativen verworfen \emph{und} für die positiven $5^x = u$ richtig gelöst.\\
+\end{raster}
+\fehler{\item $2u - 30u + 125 = 0$ ($5^{2x}$ als $2 \cdot 5^x$ gelesen), daraus $u = \tfrac{125}{28}$: Zeile «Substitution» 0, Zeile «Lösungen in $u$» 0 (keine quadratische Gleichung), Zeile «Zurück zu $x$» 1, wenn daraus richtig $x = \log_5\left(\tfrac{125}{28}\right)$ wird.
+\item $u = 5^{2x}$ gesetzt: Zeile «Substitution» 0; Folgezeilen nur, wenn eine quadratische Gleichung entsteht und richtig gelöst wird.
+\item $u = -5$ oder $u = -25$ (Vorzeichen): Zeile «Lösungen in $u$» 0; wer danach beide verwirft und $\mathbb{L} = \{\,\}$ schreibt: Zeile «Zurück zu $x$» 1.
+\item $\mathbb{L} = \{5;\ 25\}$ (keine Rücksubstitution): Zeile «Zurück zu $x$» 0.
+\item $u = 5$ verworfen oder vergessen, $\mathbb{L} = \{2\}$: Zeile «Zurück zu $x$» 0.
+\item Nur $x = 1$ und $x = 2$ durch Probieren gefunden, ohne Substitution: 0 von 3 — das Probieren zeigt nicht, dass es keine weitere Lösung gibt.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Ausklammern}{2 P}
+\begin{raster}
+(a) & 1\E & $x = 2$ einsetzen: $c = 5^4 - 5^2 = 625 - 25 = 600$. Das Ergebnis allein genügt.\\
+(b) & 1 & $5^{x+2} = 25 \cdot 5^x$, also $5^x \cdot (25 - 1) = 600$, das heisst $24 \cdot 5^x = 600$ und $5^x = 25$. Eine Potenz nimmt jeden positiven Wert an genau einer Stelle an: nur $x = 2$. Folgezeile mit dem eigenen $c > 0$: richtig ausgeklammert und auf $5^x = \tfrac{c}{24}$ gebracht. Der Schlusssatz darf fehlen, wenn $5^x = 25$ dasteht.\\
+\end{raster}
+\fehler{\item (a) $c = 5^2 = 25$ (Exponenten subtrahiert), $c = 5^{6}$ (Exponenten $4$ und $2$ addiert) oder $c = 20 - 10 = 10$ ($5 \cdot 4 - 5 \cdot 2$): Zeile (a) 0.
+\item (b) Mit einem eigenen $c \leq 0$ (etwa $c = -600$ aus vertauschter Differenz): Zeile (b) 1 nur, wenn richtig ausgeklammert ist \emph{und} dasteht, dass $5^x = \tfrac{c}{24}$ dann gar keine Lösung hat.
+\item (b) $5^x \cdot 25 = 600$ (die $1$ in der Klammer vergessen): Zeile (b) 0.
+\item (b) Nur «$x = 2$ stimmt» mit der Probe, ohne Ausklammern: Zeile (b) 0 — die Probe zeigt nicht, dass es keine weitere Lösung gibt, und die Aufgabe verlangt das Ausklammern.
+\item (b) Jedes Glied einzeln logarithmiert: Zeile (b) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Zwei Logarithmen}{3 P}
+\begin{raster}
+Definitionsmenge & 1\E & $x > 0$ und $x - 9 > 0$, zusammen $\mathbb{D}:\ x > 9$. Das Ergebnis allein genügt. Gleichwertig: $\mathbb{D} = \,]9;\ \infty[$.\\
+Kandidaten & 1 & $\lg\left(x \cdot (x - 9)\right) = 1$, also $x^2 - 9x = 10^1 = 10$. Aus $x^2 - 9x - 10 = 0$ folgt $(x - 10)(x + 1) = 0$: $x = 10$ oder $x = -1$.\\
+Lösungsmenge & 1 & $-1$ liegt nicht in $\mathbb{D}$ (Scheinlösung): $\mathbb{L} = \{10\}$. Folgezeile: die eigenen Kandidaten richtig mit der eigenen Definitionsmenge verglichen. Gleichwertig: Probe \emph{beider} Kandidaten in der gegebenen Gleichung.\\
+\end{raster}
+\fehler{\item $\mathbb{D}:\ x > 0$ (nur ein Argument geprüft): Zeile «Definitionsmenge» 0; wer danach $-1$ richtig ausschliesst: Zeile «Lösungsmenge» 1.
+\item Keine Definitionsmenge, aber $-1$ mit Grund verworfen («$\lg(-1)$ gibt es nicht») und $\mathbb{L} = \{10\}$: Zeile «Definitionsmenge» 0, Zeile «Lösungsmenge» 1.
+\item $\mathbb{L} = \{10\}$ ohne jeden Hinweis, warum $-1$ wegfällt (keine Definitionsmenge, kein Grund, keine Probe): Zeile «Lösungsmenge» 0.
+\item $\lg(2x - 9) = 1$ (Argumente addiert), daraus $x = 9.5$: Zeile «Kandidaten» 0; Zeile «Lösungsmenge» als Folgezeile 1, wenn $9.5$ mit $\mathbb{D}$ verglichen wird.
+\item $x^2 - 9x = 1$ (nicht entlogarithmiert) oder $= 0$: Zeile «Kandidaten» 0.
+\item $\mathbb{L} = \{-1;\ 10\}$: Zeile «Lösungsmenge» 0.
+\item Nur $x = 10$ erraten und mit der Probe $\lg(10) + \lg(1) = 1$ belegt, ohne Weg: Zeilen «Kandidaten» 0 und «Lösungsmenge» 0 — die Probe zeigt nicht, dass es die einzige Lösung ist.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Richtig oder falsch?}{2 P}
+Jede Zeile verlangt das Urteil \emph{und} einen Grund oder ein Gegenbeispiel, das stimmt. Prüfe ein eigenes Gegenbeispiel durch Einsetzen.
+\begin{raster}
+(a) & 1 & Falsch. Positiv sein muss das \emph{Argument}, nicht $x$. Gegenbeispiel: $\lg(x + 11) = 1$ hat die Lösung $x = -1$, denn $\lg(10) = 1$. Jedes richtige Gegenbeispiel zählt, auch $\log_2(-x) = 3$ mit $x = -8$ oder $\lg\left(x^2\right) = 2$ mit $x = -10$.\\
+(b) & 1 & Falsch. Den ersten Term gibt es nur für $x > 4$. Den zweiten, $\log_2\left(x \cdot (x - 4)\right)$, gibt es auch für $x < 0$, weil das Produkt zweier negativer Zahlen positiv ist. Als Grund genügt ein Gegenbeispiel mit $x < 0$, etwa $x = -1$: $(-1) \cdot (-5) = 5 > 0$, aber $\log_2(-1)$ gibt es nicht.\\
+\end{raster}
+\fehler{\item (a) «Richtig, weil es von negativen Zahlen keinen Logarithmus gibt»: Zeile (a) 0.
+\item (a) «Falsch» ohne Grund: Zeile (a) 0. «Falsch, weil ein Logarithmus negativ sein kann» (verwechselt den Wert des Logarithmus mit der Lösung; $\lg(x) = -2$ hat die positive Lösung $0.01$): Zeile (a) 0.
+\item (a) Gegenbeispiel, das nicht stimmt (eingesetzt entsteht ein negatives Argument oder eine falsche Aussage): Zeile (a) 0.
+\item (b) «Richtig, das ist die Produktregel»: Zeile (b) 0.
+\item (b) «Falsch» mit einem Beispiel zwischen $0$ und $4$ (etwa $x = 2$: Dort ist \emph{keiner} der beiden Terme definiert): Zeile (b) 0.
+\item (b) «Falsch», aber der erste Term sei für $x > 0$ definiert: Zeile (b) 0 — es gilt die strengere Bedingung $x > 4$.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Fehlersuche}{2 P}
+\begin{raster}
+(a) & 1 & Fehler: Eine Potenz von $3$ ist nie negativ; $3^{-3}$ ist $\tfrac{1}{27}$, nicht $-27$. Richtig: $\mathbb{L} = \{\,\}$. Fehler \emph{und} Lösungsmenge nötig; sinngemäss genügt.\\
+(b) & 1 & Fehler: $2 \cdot 5$ gerechnet statt $2^5$. Der Logarithmus ist ein Exponent: $\log_2(x) = 5$ heisst $x = 2^5 = 32$, also $\mathbb{L} = \{32\}$. Fehler \emph{und} Lösungsmenge nötig; sinngemäss genügt («mal statt hoch»).\\
+\end{raster}
+\fehler{\item (a) «Richtig wäre $x = 3$»: Zeile (a) 0. Nur «$\mathbb{L} = \{\,\}$» ohne Grund: Zeile (a) 0.
+\item (b) $x = 5^2 = 25$ (Basis und Wert vertauscht): Zeile (b) 0.
+\item (b) Nur $\mathbb{L} = \{32\}$, ohne den Fehler zu benennen: Zeile (b) 0. Steht $x = 2^5 = 32$ da, gilt der Fehler als benannt: Zeile (b) 1.
+\item (b) Bei $x = 2^5$ stehen geblieben: Zeile (b) 0 — die Potenz lässt sich ohne Rechner ausrechnen.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G8}{Drei Wege}{3 P}
+Eigene Beispiele: Es gibt viele richtige Antworten. Jede Zeile verlangt eine passende Gleichung \emph{und} einen Grund, der an ihrer Form abzulesen ist. Ob die eigene Gleichung Lösungen hat und wie sie lauten, spielt in (a) und (c) keine Rolle.
+\begin{raster}
+(a) & 1 & Auf jeder Seite eine Potenz mit der Unbekannten im Exponenten; die Basen sind \emph{verschieden}, aber Potenzen derselben Grundzahl. Der Grund nennt die gemeinsame Grundzahl. Beispiel: $4^{x} = 8^{x-1}$, denn $4 = 2^2$ und $8 = 2^3$.\\
+(b) & 1 & Eine Gleichung, die sich durch Logarithmieren lösen lässt, bei der sich aber die beiden Seiten \emph{nicht} als Potenzen derselben Grundzahl schreiben lassen. Der Grund sagt das. Beispiel: $2^{x} = 7$, denn $7$ ist keine Potenz von $2$. Auch zwei Potenzen: $2^{x} = 3^{x+1}$, denn $2$ und $3$ haben keine gemeinsame Grundzahl.\\
+(c) & 1 & Eine Gleichung mit einer Potenz und ihrem Quadrat, sonst nur Zahlen. Der Grund nennt, welches Glied das Quadrat welcher Potenz ist, oder schreibt die quadratische Gleichung in $u$ hin. Beispiel: $9^{x} - 6 \cdot 3^{x} + 5 = 0$, denn $9^x = \left(3^x\right)^2$. Auch mit $3^{2x}$ geschrieben.\\
+\end{raster}
+\fehler{\item (a) Eine Potenz gleich einer Zahl: zählt, wenn die Zahl dieselbe Grundzahl hat, aber keine Potenz der Basis mit ganzem Exponenten ist ($9^{x} = 27$, $4^x = 8$): Zeile (a) 1. Ist die Zahl eine ganzzahlige Potenz der Basis ($2^x = 16$): Zeile (a) 0 — es gibt nur eine Basis, verlangt sind zwei verschiedene.
+\item (a) Gleiche Basis auf beiden Seiten ($2^{x+1} = 2^{5}$): Zeile (a) 0. Basen ohne gemeinsame Grundzahl ($2^x = 3^x$, $2^x = 9$): Zeile (a) 0.
+\item (b) Gleichung, bei der der Exponentenvergleich geht: Zeile (b) 0. Dazu gehören $2^x = 8$, auch $4^x = 8$ mit dem Grund «$8$ ist keine Potenz von $4$» (beide sind Potenzen von $2$) und $5^x = 3^x$ (derselbe Exponent auf beiden Seiten: Teilen gibt $\left(\tfrac{5}{3}\right)^x = 1$, also $x = 0$ ohne Logarithmus).
+\item (b) Rechte Seite null oder negativ ($2^x = -7$): Zeile (b) 0, die Gleichung hat keine Lösung.
+\item (c) $4^x + 2^{x+1} = 12$ zählt (führt auf $u^2 + 2u = 12$). $2^x + 2^{-x} = 2.5$ zählt nur, wenn der Grund sagt, dass nach dem Multiplizieren mit $2^x$ eine quadratische Gleichung entsteht.
+\item (c) $2^{x+1} + 2^x = 12$ mit $u = 2^x$: Zeile (c) 0, mit Anmerkung — die Substitution ist erlaubt, es entsteht aber $2u + u = 12$, keine quadratische Gleichung; hier genügt Ausklammern.
+\item (c) Eine dritte Basis ($4^x + 2^x = 6^x$): Zeile (c) 0 — nach der Substitution bleibt $6^x$ stehen.
+\item Gleichung ohne Grund, oder ein Grund, der nichts unterscheidet («weil $x$ im Exponenten steht», «weil es so geht»): Zeile 0.
+\item Aus dem Test: Zeile 0. Als «aus dem Test» gilt die abgeschriebene Gleichung und dieselbe Gleichung mit geänderten Zahlen: in (a) eine Gleichung mit den Basen $9$ und $27$ (G1), in (b) eine Gleichung der Form $c \cdot 7^x = d$, $6^{x-k} = d$ (G2) oder mit den Basen $5$ und $3$ (G9), in (c) eine Gleichung mit $5^{2x}$ oder $25^x$ und $5^x$ (G3).}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G9}{Zwei verschiedene Basen}{3 P}
+\begin{raster}
+(a) & 1 & $x = 1$: $5$ und $9$. $x = 2$: $25$ und $27$. $x = 3$: $125$ und $81$. Bei $x = 2$ ist die linke Seite noch kleiner, bei $x = 3$ schon grösser: Die Lösung liegt zwischen $2$ und $3$. Nötig sind die Werte für $x = 2$ und $x = 3$ und die Antwort «zwischen $2$ und $3$»; die Werte gelten als Begründung, der Vergleichssatz darf fehlen.\\
+(b) Logarithmieren & 1 & $x \cdot \lg(5) = (x + 1) \cdot \lg(3)$. Jede Basis zählt ($\ln$, $\log_3$, $\log_5$); gleichwertig: $\left(\tfrac{5}{3}\right)^x = 3$.\\
+(b) Lösung & 1 & $x \cdot \left(\lg(5) - \lg(3)\right) = \lg(3)$, also $x = \dfrac{\lg(3)}{\lg(5) - \lg(3)} \approx 2.151$. Folgezeile: die eigene lineare Gleichung richtig aufgelöst. Es zählt $2.151$; $2.15$ zählt mit Anmerkung (zwei statt drei Dezimalen). $2.150$ (abgeschnitten statt gerundet) und gröbere Werte wie $2.2$: Zeile 0.\\
+\end{raster}
+\textbf{Näherungswert ohne Weg:} Wer $x \approx 2.151$ nur durch Probieren mit dem Rechner oder mit einer feineren Wertetabelle findet (ohne zu logarithmieren), erhält für (b) 1 Punkt statt 2 — Zeile «Logarithmieren» 0, Zeile «Lösung» 1, wenn der Wert $2.151$ dasteht und der Weg des Einkreisens sichtbar ist (mindestens zwei Wertepaare, zwischen denen die grössere Seite wechselt). Ein nackter Wert ohne jede Rechnung: (b) 0. Die Aufgabe kündigt das an.
+\fehler{\item (a) Nur «zwischen $2$ und $3$» ohne Werte: Zeile (a) 0. Rechte Seite als $3^x + 1$ gerechnet ($4$, $10$, $28$): Zeile (a) 0.
+\item (b) $x \cdot \lg(5) = x + 1 \cdot \lg(3)$ (Klammer fehlt): Zeile «Logarithmieren» 0; daraus richtig $x = \tfrac{\lg(3)}{\lg(5) - 1} \approx -1.585$: Folgezeile 1 — mit Anmerkung, dass der Wert (a) widerspricht.
+\item (b) $x = x + 1$ (Exponenten bei verschiedenen Basen verglichen), «keine Lösung»: beide (b)-Zeilen 0.
+\item (b) Formel richtig, Wert $0.205$ (am Rechner den Nenner ohne Klammer getippt: $\lg(3) : \lg(5) - \lg(3)$): Zeile «Lösung» 0.
+\item (b) $x \approx 0.683$ ($\lg(3) : \lg(5)$, das $x$ rechts vergessen): Zeile «Lösung» 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{Kapital}{3 P}
+\begin{raster}
+Gleichung & 1 & $6000 \cdot 1.02^{n} = 7000$. Gleichwertig: $1.02^n = \tfrac{7}{6}$ oder die Ungleichung mit $>$.\\
+Lösen & 1 & $1.02^n = \tfrac{7}{6}$, also $n = \dfrac{\lg(7/6)}{\lg(1.02)} \approx 7.78$. Folgezeile: die eigene Gleichung der Form $K \cdot a^n = Z$ richtig gelöst. Es zählt $7.78$, auch $7.8$. Gleichwertig: die Jahrestabelle mit den Beträgen nach $7$ und nach $8$ Jahren (siehe unten).\\
+Antwort & 1 & Der Zins kommt nur am Jahresende: nach $8$ Jahren. (Kontrolle: nach $7$ Jahren $6892.11$ CHF, nach $8$ Jahren $7029.96$ CHF.) Folgezeile: den eigenen Wert auf das nächste ganze Jahr \emph{auf}gerundet — aber nur, wenn die Antwort zur Aufgabe passt: Mit dem Faktor $1.02$ liegt der Betrag nach der genannten Zahl Jahre über $7000$ CHF und ein Jahr davor darunter. Das trifft nur auf «nach $8$ Jahren» zu.\\
+\end{raster}
+\textbf{Jahrestabelle:} Einkreisen mit der Tabelle ist hier ein gültiger Weg. Wer Jahr für Jahr mit $1.02$ multipliziert (von Hand oder mit der Tabellenfunktion des Rechners, Schrittweite ein Jahr) und die Beträge nach $7$ und nach $8$ Jahren hinschreibt ($6892.11$ und $7029.96$ CHF, gerundete Werte zählen), erhält die Zeilen «Lösen» und «Antwort». \textbf{Gleichung aufgestellt und mit der Jahrestabelle gelöst: 3 Punkte.} Jahrestabelle ohne die Gleichung $6000 \cdot 1.02^n = 7000$: 2 Punkte — die Aufgabe verlangt die Gleichung. Nur die Antwort «nach $8$ Jahren» ohne Rechnung: 0.
+\fehler{\item $6000 \cdot 2^n = 7000$ ($n \approx 0.22$, «nach $1$ Jahr»): Zeile «Gleichung» 0, Zeile «Lösen» 1 (Folgezeile), Zeile «Antwort» 0 — nach $1$ Jahr sind es $6120$ CHF.
+\item $6000 \cdot 0.02^n = 7000$ ($n$ negativ): Zeile «Gleichung» 0, Zeile «Lösen» 1, wenn richtig gelöst ($n \approx -0.04$), Zeile «Antwort» 0.
+\item $6000 + 120n = 7000$ (einfacher Zins, $n \approx 8.33$, Antwort $9$): alle drei Zeilen 0 — das ist keine Exponentialgleichung.
+\item «nach $7.78$ Jahren» oder «nach $7$ Jahren»: Zeile «Antwort» 0.
+\item $n = \tfrac{\lg(1.02)}{\lg(7/6)} \approx 0.13$ (vertauscht): Zeile «Lösen» 0; die Antwort «nach $1$ Jahr»: Zeile «Antwort» 0 — nach $1$ Jahr sind es $6120$ CHF.}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+23 – 26 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+17 – 22 P & Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+11 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 10 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Exponenten vergleichen); G2, G9 $\to$ Kapitel 2 (logarithmieren); G3, G4 $\to$ Kapitel 3 (substituieren, ausklammern); G5, G6 $\to$ Kapitel 4 (Logarithmusgleichungen); G7 $\to$ Kapitel 1 (a) und Kapitel 4 (b); G8, G10 $\to$ Kapitel 5 (Weg wählen, Sachaufgabe).}\\\bottomrule
+\end{tabularx}
+\end{document}

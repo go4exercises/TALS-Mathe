@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Logarithmusgleichungen: Definitionsmenge zuerst</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Gleichungen · Exponential und Logarithmus</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>25.12.2026</span></div>
+<div class="l m row" data-at="0.60" data-out="28.32" data-anim="rise" style="left:150px;top:250px;font-size:56px"><span>\(\log_{\fa{2}}(x - 1) = \fb{3}\)</span></div>
+<div class="l hand" data-at="9.24" data-out="28.32" data-anim="rise" style="left:150px;top:340px;font-size:46px;color:var(--blau)">\(\mathbb{D}:\ x \gt 1\)</div>
+<div class="l m row" data-at="15.54" data-out="28.32" data-anim="rise" style="left:150px;top:430px;font-size:56px"><span>\(x - 1 = \fa{2}^{\fb{3}}\)</span></div>
+<div class="l m row" data-at="18.54" data-out="28.32" data-anim="rise" style="left:150px;top:520px;font-size:56px"><span>\(x - 1 = 8\)</span></div>
+<div class="l m row" data-at="20.34" data-out="28.32" data-anim="rise" style="left:150px;top:610px;font-size:56px"><span>\(\fc{x = 9}\)</span></div>
+<div class="l m row" data-at="25.72" data-out="28.32" data-anim="rise" style="left:150px;top:700px;font-size:56px"><span>\(\fc{\mathbb{L} = \{9\}}\)</span></div>
+<div class="l graf" data-at="20.80" data-out="28.32" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><line x1="256.0" y1="0" x2="256.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="366.2" y1="0" x2="366.2" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="476.4" y1="0" x2="476.4" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="586.7" y1="0" x2="586.7" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="696.9" y1="0" x2="696.9" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="708.2" x2="760" y2="708.2" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="620.7" x2="760" y2="620.7" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="533.2" x2="760" y2="533.2" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="358.1" x2="760" y2="358.1" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="270.6" x2="760" y2="270.6" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="183.1" x2="760" y2="183.1" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="95.5" x2="760" y2="95.5" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="445.6" x2="760" y2="445.6" stroke="#1c1a17" stroke-width="3"/><line x1="145.8" y1="760" x2="145.8" y2="0" stroke="#1c1a17" stroke-width="3"/><polygon points="760.0,445.6 742.0,436.6 742.0,454.6" fill="#1c1a17"/><polygon points="145.8,0 136.8,18 154.8,18" fill="#1c1a17"/><text x="734.0" y="431.6" font-size="26" font-style="italic" fill="#1c1a17">x</text><text x="159.8" y="26" font-size="26" font-style="italic" fill="#1c1a17">y</text><line x1="256.0" y1="438.6" x2="256.0" y2="452.6" stroke="#1c1a17" stroke-width="2.5"/><text x="256.0" y="477.6" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">2</text><line x1="366.2" y1="438.6" x2="366.2" y2="452.6" stroke="#1c1a17" stroke-width="2.5"/><text x="366.2" y="477.6" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">4</text><line x1="476.4" y1="438.6" x2="476.4" y2="452.6" stroke="#1c1a17" stroke-width="2.5"/><text x="476.4" y="477.6" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">6</text><line x1="586.7" y1="438.6" x2="586.7" y2="452.6" stroke="#1c1a17" stroke-width="2.5"/><text x="586.7" y="477.6" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">8</text><line x1="696.9" y1="438.6" x2="696.9" y2="452.6" stroke="#1c1a17" stroke-width="2.5"/><text x="696.9" y="477.6" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">10</text><line x1="138.8" y1="708.2" x2="152.8" y2="708.2" stroke="#1c1a17" stroke-width="2.5"/><text x="132.8" y="716.2" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−3</text><line x1="138.8" y1="620.7" x2="152.8" y2="620.7" stroke="#1c1a17" stroke-width="2.5"/><text x="132.8" y="628.7" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="138.8" y1="533.2" x2="152.8" y2="533.2" stroke="#1c1a17" stroke-width="2.5"/><text x="132.8" y="541.2" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−1</text><line x1="138.8" y1="358.1" x2="152.8" y2="358.1" stroke="#1c1a17" stroke-width="2.5"/><text x="132.8" y="366.1" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">1</text><line x1="138.8" y1="270.6" x2="152.8" y2="270.6" stroke="#1c1a17" stroke-width="2.5"/><text x="132.8" y="278.6" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">2</text><line x1="138.8" y1="183.1" x2="152.8" y2="183.1" stroke="#1c1a17" stroke-width="2.5"/><text x="132.8" y="191.1" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">3</text><line x1="138.8" y1="95.5" x2="152.8" y2="95.5" stroke="#1c1a17" stroke-width="2.5"/><text x="132.8" y="103.5" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">4</text><polyline points="205.8,749.7 207.0,723.6 208.1,702.0 209.3,683.6 210.4,667.5 211.5,653.2 212.7,640.4 213.8,628.8 215.0,618.1 216.1,608.3 217.2,599.2 218.4,590.7 219.5,582.7 220.6,575.2 221.8,568.2 222.9,561.5 224.1,555.1 225.2,549.0 226.3,543.3 227.5,537.7 228.6,532.4 229.7,527.4 230.9,522.5 232.0,517.8 233.2,513.2 234.3,508.9 235.4,504.6 236.6,500.5 237.7,496.6 238.8,492.7 240.0,489.0 241.1,485.4 242.3,481.9 243.4,478.4 244.5,475.1 245.7,471.9 246.8,468.7 247.9,465.6 249.1,462.6 250.2,459.6 251.4,456.7 252.5,453.9 253.6,451.2 254.8,448.5 255.9,445.8 257.1,443.3 258.2,440.7 259.3,438.2 260.5,435.8 261.6,433.4 262.7,431.1 263.9,428.8 265.0,426.5 266.2,424.3 267.3,422.1 268.4,420.0 269.6,417.9 270.7,415.8 271.8,413.7 273.0,411.7 274.1,409.8 275.3,407.8 276.4,405.9 277.5,404.0 278.7,402.1 279.8,400.3 280.9,398.5 282.1,396.7 283.2,395.0 284.4,393.2 285.5,391.5 286.6,389.8 287.8,388.2 288.9,386.5 290.0,384.9 291.2,383.3 292.3,381.7 293.5,380.2 294.6,378.6 295.7,377.1 296.9,375.6 298.0,374.1 299.1,372.6 300.3,371.2 301.4,369.7 302.6,368.3 303.7,366.9 304.8,365.5 306.0,364.1 307.1,362.8 308.3,361.4 309.4,360.1 310.5,358.8 311.7,357.5 312.8,356.2 313.9,354.9 315.1,353.7 316.2,352.4 317.4,351.2 318.5,349.9 319.6,348.7 320.8,347.5 321.9,346.3 323.0,345.1 324.2,344.0 325.3,342.8 326.5,341.7 327.6,340.5 328.7,339.4 329.9,338.3 331.0,337.2 332.1,336.1 333.3,335.0 334.4,333.9 335.6,332.8 336.7,331.8 337.8,330.7 339.0,329.7 340.1,328.6 341.2,327.6 342.4,326.6 343.5,325.6 344.7,324.6 345.8,323.6 346.9,322.6 348.1,321.6 349.2,320.6 350.4,319.7 351.5,318.7 352.6,317.8 353.8,316.8 354.9,315.9 356.0,314.9 357.2,314.0 358.3,313.1 359.5,312.2 360.6,311.3 361.7,310.4 362.9,309.5 364.0,308.6 365.1,307.7 366.3,306.9 367.4,306.0 368.6,305.1 369.7,304.3 370.8,303.4 372.0,302.6 373.1,301.8 374.2,300.9 375.4,300.1 376.5,299.3 377.7,298.5 378.8,297.7 379.9,296.9 381.1,296.1 382.2,295.3 383.3,294.5 384.5,293.7 385.6,292.9 386.8,292.1 387.9,291.4 389.0,290.6 390.2,289.8 391.3,289.1 392.5,288.3 393.6,287.6 394.7,286.8 395.9,286.1 397.0,285.4 398.1,284.6 399.3,283.9 400.4,283.2 401.6,282.5 402.7,281.7 403.8,281.0 405.0,280.3 406.1,279.6 407.2,278.9 408.4,278.2 409.5,277.5 410.7,276.9 411.8,276.2 412.9,275.5 414.1,274.8 415.2,274.1 416.3,273.5 417.5,272.8 418.6,272.2 419.8,271.5 420.9,270.8 422.0,270.2 423.2,269.5 424.3,268.9 425.4,268.3 426.6,267.6 427.7,267.0 428.9,266.3 430.0,265.7 431.1,265.1 432.3,264.5 433.4,263.9 434.5,263.2 435.7,262.6 436.8,262.0 438.0,261.4 439.1,260.8 440.2,260.2 441.4,259.6 442.5,259.0 443.7,258.4 444.8,257.8 445.9,257.2 447.1,256.6 448.2,256.1 449.3,255.5 450.5,254.9 451.6,254.3 452.8,253.8 453.9,253.2 455.0,252.6 456.2,252.1 457.3,251.5 458.4,250.9 459.6,250.4 460.7,249.8 461.9,249.3 463.0,248.7 464.1,248.2 465.3,247.6 466.4,247.1 467.5,246.6 468.7,246.0 469.8,245.5 471.0,244.9 472.1,244.4 473.2,243.9 474.4,243.4 475.5,242.8 476.6,242.3 477.8,241.8 478.9,241.3 480.1,240.8 481.2,240.2 482.3,239.7 483.5,239.2 484.6,238.7 485.8,238.2 486.9,237.7 488.0,237.2 489.2,236.7 490.3,236.2 491.4,235.7 492.6,235.2 493.7,234.7 494.9,234.2 496.0,233.8 497.1,233.3 498.3,232.8 499.4,232.3 500.5,231.8 501.7,231.3 502.8,230.9 504.0,230.4 505.1,229.9 506.2,229.4 507.4,229.0 508.5,228.5 509.6,228.0 510.8,227.6 511.9,227.1 513.1,226.7 514.2,226.2 515.3,225.7 516.5,225.3 517.6,224.8 518.7,224.4 519.9,223.9 521.0,223.5 522.2,223.0 523.3,222.6 524.4,222.1 525.6,221.7 526.7,221.2 527.9,220.8 529.0,220.4 530.1,219.9 531.3,219.5 532.4,219.1 533.5,218.6 534.7,218.2 535.8,217.8 537.0,217.3 538.1,216.9 539.2,216.5 540.4,216.1 541.5,215.6 542.6,215.2 543.8,214.8 544.9,214.4 546.1,214.0 547.2,213.6 548.3,213.1 549.5,212.7 550.6,212.3 551.7,211.9 552.9,211.5 554.0,211.1 555.2,210.7 556.3,210.3 557.4,209.9 558.6,209.5 559.7,209.1 560.8,208.7 562.0,208.3 563.1,207.9 564.3,207.5 565.4,207.1 566.5,206.7 567.7,206.3 568.8,205.9 569.9,205.5 571.1,205.1 572.2,204.7 573.4,204.4 574.5,204.0 575.6,203.6 576.8,203.2 577.9,202.8 579.1,202.4 580.2,202.1 581.3,201.7 582.5,201.3 583.6,200.9 584.7,200.6 585.9,200.2 587.0,199.8 588.2,199.4 589.3,199.1 590.4,198.7 591.6,198.3 592.7,198.0 593.8,197.6 595.0,197.2 596.1,196.9 597.3,196.5 598.4,196.1 599.5,195.8 600.7,195.4 601.8,195.1 602.9,194.7 604.1,194.3 605.2,194.0 606.4,193.6 607.5,193.3 608.6,192.9 609.8,192.6 610.9,192.2 612.0,191.9 613.2,191.5 614.3,191.2 615.5,190.8 616.6,190.5 617.7,190.1 618.9,189.8 620.0,189.5 621.2,189.1 622.3,188.8 623.4,188.4 624.6,188.1 625.7,187.7 626.8,187.4 628.0,187.1 629.1,186.7 630.3,186.4 631.4,186.1 632.5,185.7 633.7,185.4 634.8,185.1 635.9,184.7 637.1,184.4 638.2,184.1 639.4,183.8 640.5,183.4 641.6,183.1 642.8,182.8 643.9,182.5 645.0,182.1 646.2,181.8 647.3,181.5 648.5,181.2 649.6,180.8 650.7,180.5 651.9,180.2 653.0,179.9 654.1,179.6 655.3,179.2 656.4,178.9 657.6,178.6 658.7,178.3 659.8,178.0 661.0,177.7 662.1,177.4 663.3,177.1 664.4,176.7 665.5,176.4 666.7,176.1 667.8,175.8 668.9,175.5 670.1,175.2 671.2,174.9 672.4,174.6 673.5,174.3 674.6,174.0 675.8,173.7 676.9,173.4 678.0,173.1 679.2,172.8 680.3,172.5 681.5,172.2 682.6,171.9 683.7,171.6 684.9,171.3 686.0,171.0 687.1,170.7 688.3,170.4 689.4,170.1 690.6,169.8 691.7,169.5 692.8,169.2 694.0,168.9 695.1,168.6 696.2,168.3 697.4,168.1 698.5,167.8 699.7,167.5 700.8,167.2 701.9,166.9 703.1,166.6 704.2,166.3 705.3,166.0 706.5,165.8 707.6,165.5 708.8,165.2 709.9,164.9 711.0,164.6 712.2,164.4 713.3,164.1 714.5,163.8 715.6,163.5 716.7,163.2 717.9,163.0 719.0,162.7 720.1,162.4 721.3,162.1 722.4,161.8 723.6,161.6 724.7,161.3 725.8,161.0 727.0,160.8 728.1,160.5 729.2,160.2 730.4,159.9 731.5,159.7 732.7,159.4 733.8,159.1 734.9,158.9 736.1,158.6 737.2,158.3 738.3,158.0 739.5,157.8 740.6,157.5 741.8,157.2 742.9,157.0 744.0,156.7 745.2,156.5 746.3,156.2 747.4,155.9 748.6,155.7 749.7,155.4 750.9,155.1 752.0,154.9" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g class="zt" data-ein="20.80"><line x1="200.9" y1="752.0" x2="200.9" y2="8.0" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 7"/></g><g class="zt" data-ein="23.18"><line x1="145.8" y1="183.1" x2="641.8" y2="183.1" stroke="#b85c00" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7"/></g><g class="zt" data-ein="23.68"><line x1="641.8" y1="445.6" x2="641.8" y2="183.1" stroke="#1f6b3a" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7"/></g><g class="zt" data-ein="23.68"><circle cx="641.8" cy="183.1" r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle cx="641.8" cy="183.1" r="5" fill="#1f6b3a"/><text x="531.6" y="130.5" font-size="29" font-weight="600" fill="#1f6b3a" text-anchor="start">(9 | 3)</text></g></svg></div>
+<div class="l m row" data-at="28.92" data-out="52.39" data-anim="rise" style="left:150px;top:250px;font-size:52px"><span>\(\log_2(x) + \log_2(x - 6) = 4\)</span></div>
+<div class="l hand" data-at="36.34" data-out="52.39" data-anim="rise" style="left:150px;top:350px;font-size:44px;color:var(--blau)">\(x \gt 0\)   und   \(x - 6 \gt 0\)</div>
+<div class="l m row" data-at="42.12" data-out="52.39" data-anim="rise" style="left:150px;top:440px;font-size:54px"><span>\(\fa{\mathbb{D}:\ x \gt 6}\)</span></div>
+<div class="l hand" data-at="44.02" data-out="52.39" data-anim="rise" style="left:700px;top:544px;font-size:38px;color:var(--gold)">zusammenfassen</div>
+<div class="l m row" data-at="45.22" data-out="52.39" data-anim="rise" style="left:150px;top:550px;font-size:52px"><span>\(\log_2\left(\fb{x \cdot (x - 6)}\right) = 4\)</span></div>
+<div class="l hand" data-at="48.32" data-out="52.39" data-anim="rise" style="left:700px;top:654px;font-size:38px;color:var(--gold)">entlogarithmieren</div>
+<div class="l m row" data-at="49.32" data-out="52.39" data-anim="rise" style="left:150px;top:660px;font-size:52px"><span>\(\fb{x \cdot (x - 6)} = 2^4 = 16\)</span></div>
+<div class="l m row" data-at="52.99" data-out="76.45" data-anim="rise" style="left:150px;top:250px;font-size:54px"><span>\(x^2 - 6x - 16 = 0\)</span></div>
+<div class="l m row" data-at="57.80" data-out="76.45" data-anim="rise" style="left:150px;top:345px;font-size:54px"><span>\((x - 8)(x + 2) = 0\)</span></div>
+<div class="l hand" data-at="61.34" data-out="76.45" data-anim="rise" style="left:150px;top:445px;font-size:44px;color:var(--gold)">Kandidaten: \(8\) und \(-2\)</div>
+<div class="l hand" data-at="64.70" data-out="76.45" data-anim="rise" style="left:150px;top:530px;font-size:44px;color:var(--gruen)">\(8 \gt 6\): in \(\mathbb{D}\)</div>
+<div class="l hand" data-at="67.20" data-out="76.45" data-anim="rise" style="left:150px;top:610px;font-size:44px;color:var(--rot)">\(-2\): nicht in \(\mathbb{D}\), Scheinlösung</div>
+<div class="l m row" data-at="73.86" data-out="76.45" data-anim="rise" style="left:150px;top:700px;font-size:54px"><span>\(\fc{\mathbb{L} = \{8\}}\)</span></div>
+<div class="l graf" data-at="61.82" data-out="76.45" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><line x1="8.0" y1="380.0" x2="734.4" y2="380.0" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><polygon points="752.0,380.0 730.0,389.9 730.0,370.1" fill="#1c1a17"/><line x1="32.0" y1="391.2" x2="32.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="128.0" y1="391.2" x2="128.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="224.0" y1="391.2" x2="224.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="320.0" y1="391.2" x2="320.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="416.0" y1="391.2" x2="416.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="512.0" y1="391.2" x2="512.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="608.0" y1="391.2" x2="608.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="704.0" y1="391.2" x2="704.0" y2="368.8" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" /><line x1="512.0" y1="380.0" x2="732.8" y2="380.0" stroke="#1a4f8a" stroke-width="12" stroke-linecap="round" /><text x="540.8" y="277.7" font-size="40" font-weight="600" fill="#1a4f8a" text-anchor="start" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">𝔻: x &gt; 6</text><text x="32.0" y="437.7" font-size="27" font-weight="600" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">−4</text><text x="224.0" y="437.7" font-size="27" font-weight="600" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">0</text><text x="320.0" y="437.7" font-size="27" font-weight="600" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2</text><text x="416.0" y="437.7" font-size="27" font-weight="600" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">4</text><text x="512.0" y="437.7" font-size="27" font-weight="600" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">6</text><text x="704.0" y="437.7" font-size="27" font-weight="600" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">10</text><text x="500.0" y="410.7" font-size="64" font-weight="600" fill="#1a4f8a" text-anchor="start" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">(</text><g class="zt" data-ein="64.70"><circle cx="608.0" cy="380.0" r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle cx="608.0" cy="380.0" r="5" fill="#1f6b3a"/><text x="598.4" y="449.8" font-size="29" font-weight="600" fill="#1f6b3a" text-anchor="start">8</text></g><g class="zt" data-ein="67.20"><circle cx="128.0" cy="380.0" r="11" fill="#f8f6f1" stroke="#9b1c1c" stroke-width="3.5"/><circle cx="128.0" cy="380.0" r="5" fill="#9b1c1c"/><text x="104.0" y="449.8" font-size="29" font-weight="600" fill="#9b1c1c" text-anchor="start">−2</text></g></svg></div>
+<div class="l hand" data-at="78.10" data-out="100.41" data-anim="rise" style="left:150px;top:250px;font-size:44px;color:var(--gold)">\(x = -2\) einsetzen</div>
+<div class="l m row" data-at="80.60" data-out="100.41" data-anim="rise" style="left:150px;top:350px;font-size:50px"><span>\(\log_2\left((-2) \cdot (-8)\right) = \log_2(16) = 4\)</span></div>
+<div class="l m row" data-at="87.38" data-out="100.41" data-anim="rise" style="left:150px;top:470px;font-size:50px"><span>\(\fd{\log_2(-2) + \log_2(-8)}\)</span></div>
+<div class="l hand" data-at="92.40" data-out="100.41" data-anim="rise" style="left:150px;top:550px;font-size:44px;color:var(--rot)">nicht definiert</div>
+<div class="l hand" data-at="93.60" data-out="100.41" data-anim="rise" style="left:150px;top:660px;font-size:44px;color:var(--blau)">Zusammenfassen kann die Definitionsmenge vergrössern.<br>Es zählt \(\mathbb{D}\) der ursprünglichen Gleichung.</div>
+<div class="l hand mitte" data-at="100.81" data-out="112.42" data-anim="rise" style="left:150px;top:250px;font-size:76px;font-weight:600;color:var(--tinte)">Zum Mitnehmen</div>
+<div class="l hand" data-at="101.61" data-out="112.42" data-anim="rise" style="left:150px;top:390px;font-size:42px;color:var(--blau)">zuerst \(\mathbb{D}\): jedes Argument positiv<br>zusammenfassen, dann entlogarithmieren:<br>\(\log_a(T) = c\)  heisst  \(T = a^c\)<br>Lösungen sind Kandidaten<br>Kandidaten mit \(\mathbb{D}\) vergleichen</div>
+<div class="l hand mitte" data-at="112.82" data-out="115.88" data-anim="rise" style="left:150px;top:280px;font-size:86px;font-weight:600;color:var(--tinte)">Jetzt du</div>
+<div class="l hand" data-at="113.02" data-out="115.88" data-anim="rise" style="left:150px;top:430px;font-size:50px;color:var(--blau)">Löse sechs Aufgaben<br>im Umformer unter dem Clip.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/s2-2b-lp-logarithmusgleichungen.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 115.88;
+const SPRECHER = [{"bei": 0.4, "text": "Logarithmus von x minus eins zur Basis zwei, gleich drei. Die Unbekannte steht im Argument eines Logarithmus. Zuerst die Definitionsmenge: Das Argument muss positiv sein, also muss x grösser als eins sein. Dann hilft die Bedeutung des Logarithmus: Er ist ein Exponent. Zwei hoch drei gibt das Argument. Also ist x minus eins gleich acht und x gleich neun. Die Kurve der linken Seite bestätigt es: Die Höhe drei erreicht sie bei x gleich neun. Neun liegt in der Definitionsmenge."}, {"bei": 28.72, "text": "Logarithmus von x plus Logarithmus von x minus sechs, beide zur Basis zwei, gleich vier. Zuerst die Definitionsmenge. Beide Argumente müssen positiv sein: x grösser als null und x grösser als sechs. Beides zusammen heisst: x grösser als sechs. Dann zusammenfassen: Eine Summe von Logarithmen ist der Logarithmus des Produkts. Entlogarithmieren: Das Produkt ist zwei hoch vier, also sechzehn."}, {"bei": 52.79, "text": "Ausmultipliziert und geordnet: x Quadrat minus sechs x minus sechzehn gleich null. Diese Gleichung hat die Lösungen acht und minus zwei. Das sind erst Kandidaten. Vergleiche sie mit der Definitionsmenge: Acht ist grösser als sechs, das passt. Minus zwei liegt nicht in der Definitionsmenge, denn den Logarithmus von minus zwei gibt es nicht. Minus zwei ist eine Scheinlösung. Die Lösungsmenge enthält nur die Acht."}, {"bei": 76.85, "text": "Woher kommt die Scheinlösung? Setz minus zwei in die zusammengefasste Gleichung ein: Minus zwei mal minus acht ist sechzehn, und der Logarithmus von sechzehn ist vier. Dort passt es. In der ursprünglichen Gleichung stehen aber die Logarithmen von minus zwei und von minus acht, und die gibt es nicht. Das Zusammenfassen hat die Definitionsmenge vergrössert. Darum zählt immer die Definitionsmenge der ursprünglichen Gleichung."}, {"bei": 100.81, "text": "Zum Mitnehmen: Bestimme zuerst die Definitionsmenge. Fasse zusammen und entlogarithmiere. Die Lösungen der neuen Gleichung sind Kandidaten. Was nicht in der Definitionsmenge liegt, ist eine Scheinlösung."}, {"bei": 112.82, "text": "Jetzt du: sechs Aufgaben im Umformer."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>

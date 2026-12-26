@@ -1790,3 +1790,35 @@ unabhängigen Agenten: 3 HOCH · 37 MITTEL · 34 NIEDRIG.
 
 ### Themenseite g3-1 (gemeldet, nicht geändert)
 - [ ] Z. 426–428 «dem Definitionsmenge/Wertemenge» (Artikel); Z. 568/572 Zielmenge und Wertemenge vermischt.
+
+## Prüfung Exponential- und Logarithmusgleichungen, SP 2.2b (26.12.2026)
+
+`leitprogramme/exp-log-gleichungen.html` (neu; Quelle `scripts/lp/exp-log-gleichungen/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 1 HOCH · 26 MITTEL · 34 NIEDRIG.
+
+**Rechenfehler in festen Zahlen:** zwei Diagnosewerte im Umformer (0.778 statt 0.961; 2.146 dem falschen Fehler zugeordnet) — behoben.
+Werkzeuge grün (`pruef-uebungen` 13 × 1000, `pruef-leiste` 5, `pruef-umformer`, `pruef-fragen` 5, `pruef-clip` 10, Sperrliste 13 × 20 000).
+
+**Behoben 26.12.2026** (Bau-Agent): HOCH und alle MITTEL. Neu 285 min, Gesamttest 26 P / 40 min. Die feine Teilung (je Themenseite
+2.2a, 2.2b, 2.2c ein Leitprogramm) hat der Auftraggeber am 26.12.2026 bestätigt.
+
+### HOCH
+- [x] **Übung «Entlogarithmieren»:** Lösung auf drei Dezimalen gerundet gespeichert und exakt verglichen — `{1/3}` falsch, `{0.333}` richtig, «\(3^{-1} = 0.333\)» im Lösungstext (4.3 % der Würfe). → exakt als Bruch; 2434 Musterlösungen in die gestellte Gleichung eingesetzt.
+
+### Entschieden (Hauptagent)
+- [x] **Entlogarithmieren:** \(\log_a(T) = c \Leftrightarrow T = a^c\) ist äquivalent; Scheinlösungen entstehen beim Zusammenfassen und beim Gleichsetzen der Argumente. Das Festhalten nennt beide Quellen.
+- [x] Je eine Bildaufgabe in Kapitel 1 und 4 (nur Schnittpunkte zählen), obwohl das Teilgebiet Gleichungslehre ist (HOWTO §9).
+- [x] Mengeneingabe: ein Komma wird nie umgedeutet.
+
+### MITTEL (Auswahl)
+- [x] Sperrliste ohne Normalform (vertauschte Seiten, andere Basis-Schreibweise); Beispiel der Themenseite in 2.1 % der Würfe. → Vergleich über Abdrücke der Gleichung.
+- [x] Clips: «jede Höhe erreicht sie genau einmal»; Graph \(\log_2(x)\) neben der Rechnung zu \(\log_2(x-1) = 3\); Tabellenergebnis 5 s vor dem Ton; Aufrunde-Frage, bei der gewöhnliches Runden dasselbe gab.
+- [x] Gesamttest: Aufgaben verrieten einander (G5/G6, G3/G7b); offene Aufgabe G8 ohne eindeutiges Raster; \(2^x = -8\) wörtlich im Test von SP 2.1.
+
+### Offen
+- [ ] Hörprobe: «fünf hoch» rund ein Dutzend Mal als «von hoch» gehört, «Logarithmus» oft verstümmelt; neu gesprochene Szenen im README des Bauordners.
+- [ ] Bewertungspaket an einer KI erproben, besonders G8 (§15 Punkt 4).
+- [ ] `scripts/build-lp-pdf.py` bricht nach erfolgreichem Bau mit `UnicodeDecodeError` ab, wenn latexmk eine Warnung mit Umlaut ausgibt (`text=True` ohne `errors=`). Geteiltes Werkzeug — nicht angefasst.
+
+### Themenseite s2-2b (gemeldet, nicht geändert)
+- [ ] «Entlogarithmieren ist keine Äquivalenzumformung» (siehe oben); `lg x` ohne Klammern.

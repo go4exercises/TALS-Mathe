@@ -500,6 +500,12 @@ SEITEN = {
    titel='Leitprogramm Funktionen: Grundlagen (GF 3.1)',
    beschreibung='Leitprogramm zu GF 3.1: Funktion als eindeutige Zuordnung, Darstellungen (Gleichung, Tabelle, Graph), Definitions- und Wertemenge, Gleichungen am Graphen sehen, Schnittpunkte von Graphen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Funktionsbegriff', 'Wertetabelle', 'Definitionsmenge', 'Wertemenge', 'Schnittpunkte', 'Leitprogramm']),
+ 'leitprogramme/exp-log-gleichungen.html': dict(
+   ort='Leitprogramm · Exponential- und Logarithmusgleichungen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Exponential- und Logarithmusgleichungen (SP 2.2b)',
+   beschreibung='Leitprogramm zu SP 2.2b: Exponentialgleichungen durch Exponentenvergleich, Logarithmieren und Substitution lösen, Logarithmusgleichungen mit Definitionsmenge und Scheinlösungen — mit Clips, Umformer, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Exponentialgleichung', 'Logarithmusgleichung', 'Exponentenvergleich', 'Substitution', 'Scheinlösung', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

@@ -1,0 +1,131 @@
+% Gesamttest «Exponential- und Logarithmusgleichungen» (SP 2.2b) — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py exp-log-gleichungen). Musterlösung und Raster: bewertungspaket.tex.
+% Alle Zahlen mit python3 nachgerechnet (26.12.2026, scripts/lp/exp-log-gleichungen/pruefe_zahlen.py, Abschnitt Gesamttest).
+% Fünf Teile: A Kapitel 1 und 2 (exakt), B Kapitel 3, C Kapitel 4, D Fehlersuche und Wegwahl (Kapitel 1, 4 und 5),
+% E mit Taschenrechner (Kapitel 2 und 5).
+% Hilfsmittel: Der RLP verlangt die Kompetenz «auch ohne Hilfsmittel». Darum sind die Teile A bis D ohne Taschenrechner
+% gestellt (20 von 26 Punkten); nur Teil E braucht ihn für zwei Näherungswerte.
+% Neue Bauart (nicht bloss Zahlenvarianten der Kapitelaufgaben), 9 von 26 Punkten (Prüfung 26.12.2026, M8):
+% G1(b) rechte Seite zur gegebenen Lösung bestimmen (1), G4 rechte Seite bestimmen und Eindeutigkeit begründen (2),
+% G6 Aussagen über Definitionsmenge und Lösungen beurteilen (2), G8 eigene Beispiele zu drei Verfahren (3),
+% G9(a) Einschachteln bei zwei Basen (1). Zahlenvarianten bleiben: G1(a), G2, G3, G5, G7, G9(b), G10.
+% Die Aufgaben verraten einander nicht (M1): G6 stellt keine Rechnung vor, G7 zeigt keinen Weg einer anderen Aufgabe
+% (G7(a) negative rechte Seite, G7(b) «mal statt hoch» beim Entlogarithmieren), G8 schliesst Testgleichungen mit
+% geänderten Zahlen aus.
+% Jedes Kapitelziel hat eine Aufgabe: K1 gleiche Basis (G1), keine Lösung (G7a); K2 exakt (G2), zwei Basen und
+% Näherung (G9); K3 substituieren (G3), ausklammern (G4); K4 Verfahren mit Scheinlösung (G5), Definitionsmenge
+% verstehen (G6), entlogarithmieren (G7b); K5 Verfahren an der Form erkennen (G8), Sachaufgabe mit Grundmenge (G10).
+% Die Gleichungen sind gegen alle festen Aufgaben der Seite, der Clips, der Themenseite und der Gesamttests der
+% vorausgesetzten Leitprogramme geprüft (pruefe_sperre.mjs, Normalform) und stehen in der Sperrliste.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+% leicht schmaler gesetzt, damit die Kopfzeile auf eine Zeile passt (ohne Trennung im Wort)
+\renewcommand{\lpname}{\scalebox{0.9}[1]{Exponential- und Logarithmusgleichungen}}
+\renewcommand{\lpteilgebiet}{2.2}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 26 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 26
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 40 Minuten. \textbf{Hilfsmittel:} Teile A bis D \textbf{ohne} Taschenrechner, Teil E \textbf{mit} Taschenrechner.
+Schreib deinen \textbf{Lösungsweg} auf: \textbf{Ein Ergebnis ohne Weg gibt nur dort Punkte, wo das Raster es ausdrücklich zulässt;}
+ein Näherungswert, der nur durch Probieren mit dem Rechner gefunden ist, gibt in Aufgabe G9(b) höchstens 1 Punkt.
+Gib Lösungen exakt an (als Zahl, Bruch oder Logarithmus); gerundet wird nur in Teil E.
+Bei jeder Logarithmusgleichung gehört die Definitionsmenge dazu. Eine Probe ist nicht verlangt.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Exponenten vergleichen, logarithmieren}{Kapitel 1 und 2 · 5 Punkte · ohne Taschenrechner}
+
+\begin{lpaufgabe}{G1}{Gleiche Basis}{2 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Bestimme die Lösungsmenge: $\;9^{2x-1} = 27$
+\item Die Gleichung $4^{x} = b$ soll die Lösung $x = -\tfrac{1}{2}$ haben. Bestimme $b$.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Exakte Lösung}{3 P}
+Gib die Lösung exakt an, als Logarithmus. Nicht runden.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $2 \cdot 7^{x} = 30$
+\item $6^{x-2} = 11$
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Summen von Potenzen}{Kapitel 3 · 5 Punkte · ohne Taschenrechner}
+
+\begin{lpaufgabe}{G3}{Substituieren}{3 P}
+Bestimme die Lösungsmenge: $\;5^{2x} - 30 \cdot 5^{x} + 125 = 0$
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Ausklammern}{2 P}
+Die Gleichung $5^{x+2} - 5^{x} = c$ soll die Lösung $x = 2$ haben.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Bestimme $c$.
+\item Zeig durch Ausklammern, dass die Gleichung mit diesem $c$ keine weitere Lösung hat.
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\lpteil{Teil C · Logarithmusgleichungen}{Kapitel 4 · 5 Punkte · ohne Taschenrechner}
+
+\begin{lpaufgabe}{G5}{Zwei Logarithmen}{3 P}
+Gib die Definitionsmenge an und bestimme die Lösungsmenge: $\;\lg(x) + \lg(x - 9) = 1$
+\lpplatz{9}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Richtig oder falsch?}{2 P}
+Entscheide bei jeder Aussage, ob sie richtig oder falsch ist, und begründe mit einem Satz oder einem Gegenbeispiel.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item «Eine negative Zahl kann nie Lösung einer Logarithmusgleichung sein.»
+\item «Die Terme $\log_2(x) + \log_2(x - 4)$ und $\log_2\left(x \cdot (x - 4)\right)$ sind für genau dieselben Zahlen $x$ definiert.»
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\lpteil{Teil D · Fehler finden, Weg wählen}{Kapitel 1, 4 und 5 · 5 Punkte · ohne Taschenrechner}
+
+\begin{lpaufgabe}{G7}{Fehlersuche}{2 P}
+Beide Lösungen enthalten einen Fehler. Benenne ihn und gib die richtige Lösungsmenge an.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item «$3^{x} = -27$, also $x = -3$.»
+\item «$\log_2(x) = 5$, also $x = 10$.»
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G8}{Drei Wege}{3 P}
+Schreib je \textbf{eine eigene} Exponentialgleichung auf, zu der das Verfahren passt, und begründe in einem Satz an der Form
+deiner Gleichung. Du musst die Gleichungen \textbf{nicht} lösen. Gleichungen aus diesem Test zählen nicht, auch nicht mit geänderten Zahlen.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Exponenten vergleichen: zwei Potenzen mit \textbf{verschiedenen} Basen
+\item logarithmieren: Exponenten vergleichen soll \emph{nicht} möglich sein
+\item substituieren: Es soll eine quadratische Gleichung entstehen.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\lpteil{Teil E · Näherungen und Anwendung}{Kapitel 2 und 5 · 6 Punkte · mit Taschenrechner}
+
+\begin{lpaufgabe}{G9}{Zwei verschiedene Basen}{3 P}
+Gegeben ist $5^{x} = 3^{x+1}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Berechne beide Seiten für $x = 1$, $x = 2$ und $x = 3$. Zwischen welchen dieser Zahlen liegt die Lösung? Begründe.
+\item Löse die Gleichung durch Logarithmieren. Gib die Lösung auf drei Dezimalen an.
+\end{enumerate}
+\lpplatz{9}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{Kapital}{3 P}
+Ein Kapital von $6000$ CHF wird zu $2\,\%$ Jahreszins angelegt. Der Zins wird am Ende jedes Jahres gutgeschrieben und mitverzinst.
+Nach wie vielen Jahren sind es erstmals mehr als $7000$ CHF? Stell eine Gleichung auf, löse sie und beantworte die Frage.
+\lpplatz{8}
+\end{lpaufgabe}
+\end{document}
