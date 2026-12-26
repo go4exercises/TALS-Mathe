@@ -1892,3 +1892,37 @@ in zehn Aufgaben, alles ohne Taschenrechner.
 
 ### Themenseite s2-2c (gemeldet, nicht geändert)
 - [ ] Lösungsmengen als \(\{x \mid x < a \lor x > b\}\) und L ohne Doppelstrich (Leitprogramm: Intervalle mit \(\cup\), \(\mathbb{L}\)).
+
+## Prüfung Prismen und Zylinder, SP 4.2a (26.12.2026)
+
+`leitprogramme/prismen-zylinder.html` (neu; Quelle `scripts/lp/prismen-zylinder/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 4 HOCH · 27 MITTEL · 39 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, 80 Clipzahlen, Musterlösung und Fehlerwerte des Rasters; 13 Übungstypen × 20 000 Würfe).
+
+**Behoben 26.12.2026** (Bau-Agent): alle HOCH und MITTEL. Neu 255 min, Gesamttest 24 P / 35 min (Taschenrechner erlaubt).
+
+### HOCH
+- [x] **Klickfrage «Höhe des schiefen Prismas»:** schiefe Kanten galten als richtig (rechte Seitenkante auf 49 % ihrer Länge, Deckkante 41 %), weil der Abspieler das Ziel vor den Fallen prüft. → Wahlfrage mit den Strecken p, q, u.
+- [x] **Klickfrage «Grundfläche des Trogs»:** 36.6 % der richtigen Fläche galten als falsch, die Öffnung nahe der Kante als richtig. → Trog fast frontal, Ziel um die Trapezmitte; 38 echte Tipps.
+- [x] **Trefferfläche am Handy** ±6.5 px statt der gemeldeten ±17 px (gemessen wurde die Clip-Datei statt die eingebettete Bühne). → `klick.mjs` misst im Leitprogramm; jetzt ±16 px und mehr.
+- [x] **Gesamttest G7(b)** verlangte die Oberfläche zweier aneinanderstossender Körper, die nirgends gerechnet wurde. → Vorzeigebeispiel, Aufgabe 5f, Übung.
+
+### MITTEL (Auswahl)
+- [x] Beispiele, die Verwechslungen verdecken: Dreiecke 6-8-10 und 5-12-13 (U = G), Zylinder r = 2 (M = V), Würfel a = 6 (O = V). → ersetzt; die Übungen verwerfen solche Würfe (ohne Filter 6217 Treffer, mit 0).
+- [x] Sperrliste von Hand: Körper aus dem TI-30X-Clip, der Themenseite und dem Gesamttest fehlten. → `pruefe_fest.py` liest die Zahlengruppen der festen Aufgaben; 1669 Schlüssel.
+- [x] Rundung: eine Regel für Seite, Clips und Test (zwei Dezimalen, Endnullen, Exaktes exakt); «zu grob gerundet» getrennt von «mit 3.14 gerechnet».
+- [x] Clip `schief`: «Seitenflächen sind Parallelogramme, keine Rechtecke» (für das gezeigte Prisma falsch) neu gesprochen.
+- [x] Raster: d statt r kostete 3 von 5 P; Folgepunkte; Mindestinhalt der Begründungen (Cavalieri, positive Wurzel).
+
+### Entschieden (Hauptagent)
+- [x] Ähnlichkeit und Skalierung (K3) erst in 4.2b. Liter als L. «Seitenkante» und «Mantellinie».
+- [x] Die Clips rechnen sieben Aufgaben der Themenseite vor (A3a, A3c–e, A4, A5, A6); «Mehr dazu» verweist zum Üben darum nur auf die übrigen.
+
+### Offen
+- [ ] **Hörprobe**, neu gesprochen: prisma 3, 5 · volumen 2, 5 · zylinder 2, 3, 5 · schief 1, 3, 4, 5 · rueckwaerts 4, 5 · kontrolle-zylinder 1, 3 · kontrolle-rueckwaerts 5 und 14 Fragetöne. Whisper hört «Würfel» als «Wafel», «Volumen» als «Wohlungen», «Pi» als «B».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Zylinder r = 2, h = 6 steht im Clip `schief` und in Aufgabe 5d weiterhin doppelt (NIEDRIG).
+
+### Themenseite s4-2a (gemeldet, nicht geändert)
+- [ ] Liter als l, L und «Liter» gemischt; «Seitenlinie» statt «Mantellinie».

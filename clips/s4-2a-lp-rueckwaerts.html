@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Rückwärts rechnen und zusammensetzen</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Stereometrie · Prismen und Zylinder</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>26.12.2026</span></div>
+<div class="l m row" data-at="7.58" data-out="23.13" data-anim="rise" style="left:150px;top:270px;font-size:52px"><span>\(V = \pi r^2 \cdot h\)</span></div>
+<div class="l m row" data-at="9.60" data-out="13.94" data-anim="rise" style="left:150px;top:390px;font-size:44px"><span>\(r^2 = \dfrac{V}{\pi \cdot h} = \dfrac{500}{10\pi}\phantom{ \approx 15.92}\)</span></div>
+<div class="l m row" data-at="13.64" data-out="23.13" data-anim="fade" style="left:150px;top:390px;font-size:44px"><span>\(r^2 = \dfrac{V}{\pi \cdot h} = \dfrac{500}{10\pi} \approx 15.92\)</span></div>
+<div class="l m row" data-at="16.26" data-out="23.13" data-anim="rise" style="left:150px;top:540px;font-size:46px"><span>\(r = \sqrt{\dfrac{V}{\pi \cdot h}} \approx 3.99\ \text{cm}\)</span></div>
+<div class="l hand" data-at="19.36" data-out="23.13" data-anim="rise" style="left:150px;top:670px;font-size:44px;color:var(--gold)">nur r &gt; 0: eine Länge</div>
+<div class="l graf" data-at="0.05" data-out="23.13" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fgdb11684a"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fgdb11684a)"><polygon points="213.7,577.2 216.5,585.3 222.2,593.2 230.5,600.7 241.5,607.8 254.7,614.3 270.1,620.1 287.4,625.1 306.3,629.2 326.4,632.3 347.5,634.4 369.1,635.4 390.9,635.4 412.5,634.4 433.6,632.3 453.7,629.2 472.6,625.1 489.9,620.1 505.3,614.3 518.5,607.8 529.5,600.7 537.8,593.2 543.5,585.3 546.3,577.2 546.3,190.9 543.5,199.1 537.8,206.9 529.5,214.5 518.5,221.5 505.3,228.0 489.9,233.8 472.6,238.8 453.7,242.8 433.6,245.9 412.5,248.1 390.9,249.1 369.1,249.1 347.5,248.1 326.4,245.9 306.3,242.8 287.4,238.8 270.1,233.8 254.7,228.0 241.5,221.5 230.5,214.5 222.2,206.9 216.5,199.1 213.7,190.9" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/><line x1="546.3" y1="577.2" x2="546.3" y2="569.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="543.5" y1="560.9" x2="537.8" y2="553.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="529.5" y1="545.5" x2="518.5" y2="538.5" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="505.3" y1="532.0" x2="489.9" y2="526.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="472.6" y1="521.2" x2="453.7" y2="517.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="433.6" y1="514.1" x2="412.5" y2="511.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="390.9" y1="510.9" x2="369.1" y2="510.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="347.5" y1="511.9" x2="326.4" y2="514.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="306.3" y1="517.2" x2="287.4" y2="521.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="270.1" y1="526.2" x2="254.7" y2="532.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="241.5" y1="538.5" x2="230.5" y2="545.5" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="222.2" y1="553.1" x2="216.5" y2="560.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><line x1="213.7" y1="569.1" x2="213.7" y2="577.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/><polygon points="287.4,238.8 306.3,242.8 326.4,245.9 347.5,248.1 369.1,249.1 390.9,249.1 412.5,248.1 433.6,245.9 453.7,242.8 472.6,238.8 489.9,233.8 505.3,228.0 518.5,221.5 529.5,214.5 537.8,206.9 543.5,199.1 546.3,190.9 546.3,182.8 543.5,174.7 537.8,166.8 529.5,159.3 518.5,152.2 505.3,145.7 489.9,139.9 472.6,134.9 453.7,130.8 433.6,127.7 412.5,125.6 390.9,124.6 369.1,124.6 347.5,125.6 326.4,127.7 306.3,130.8 287.4,134.9 270.1,139.9 254.7,145.7 241.5,152.2 230.5,159.3 222.2,166.8 216.5,174.7 213.7,182.8 213.7,190.9 216.5,199.1 222.2,206.9 230.5,214.5 241.5,221.5 254.7,228.0 270.1,233.8" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/><line x1="380.0" y1="186.9" x2="546.7" y2="186.9" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round"/><circle cx="380.0" cy="186.9" r="6.0" fill="#1a4f8a" fill-opacity="1" stroke="#1a4f8a" stroke-width="2"/><text x="463.3" y="164.5" font-size="28" font-style="normal" fill="#1a4f8a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">r = ?</text><text x="565.3" y="380.0" font-size="26" font-style="normal" fill="#1f6b3a" text-anchor="start" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">h = 10 cm</text><text x="380.0" y="662.7" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">V = 500 cm³</text></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="25.58" data-out="38.14" data-anim="rise" style="left:150px;top:280px;font-size:50px"><span>\(O = 6a^2 = 96\ \text{cm}^2\)</span></div>
+<div class="l m row" data-at="30.42" data-out="38.14" data-anim="rise" style="left:150px;top:380px;font-size:50px"><span>\(a^2 = 16\ \text{cm}^2\)</span></div>
+<div class="l m row" data-at="31.54" data-out="38.14" data-anim="rise" style="left:150px;top:480px;font-size:50px"><span>\(a = 4\ \text{cm}\)</span></div>
+<div class="l m row" data-at="33.56" data-out="35.54" data-anim="rise" style="left:150px;top:600px;font-size:50px"><span>\(V = a^3 = 4^3\ \text{cm}^3\phantom{ = 64\ \text{cm}^3}\)</span></div>
+<div class="l m row" data-at="35.24" data-out="38.14" data-anim="fade" style="left:150px;top:600px;font-size:50px"><span>\(V = a^3 = 4^3\ \text{cm}^3 = 64\ \text{cm}^3\)</span></div>
+<div class="l graf" data-at="23.18" data-out="38.14" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fgf476f504"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fgf476f504)"><polygon points="176.7,538.1 434.5,598.6 434.5,326.7 176.7,266.2" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><polygon points="434.5,598.6 583.3,493.8 583.3,221.9 434.5,326.7" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="176.7" y1="538.1" x2="325.5" y2="433.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="583.3" y1="493.8" x2="325.5" y2="433.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="325.5" y1="433.3" x2="325.5" y2="161.4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><polygon points="176.7,266.2 434.5,326.7 583.3,221.9 325.5,161.4" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="176.7" y1="538.1" x2="434.5" y2="598.6" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="176.7" y1="538.1" x2="176.7" y2="266.2" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="434.5" y1="598.6" x2="583.3" y2="493.8" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="434.5" y1="598.6" x2="434.5" y2="326.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="583.3" y1="493.8" x2="583.3" y2="221.9" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="176.7" y1="266.2" x2="434.5" y2="326.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="176.7" y1="266.2" x2="325.5" y2="161.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="434.5" y1="326.7" x2="583.3" y2="221.9" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="583.3" y1="221.9" x2="325.5" y2="161.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><text x="298.2" y="605.6" font-size="34" font-style="italic" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">a</text></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="49.46" data-out="57.68" data-anim="rise" style="left:150px;top:290px;font-size:42px"><span>\(V_{\text{Quader}} = 10 \cdot 6 \cdot 3\ \text{m}^3 = 180\ \text{m}^3\)</span></div>
+<div class="l m row" data-at="51.24" data-out="57.68" data-anim="rise" style="left:150px;top:400px;font-size:42px"><span>\(V_{\text{Dach}} = \tfrac{1}{2} \cdot 6 \cdot 1.5 \cdot 10\ \text{m}^3 = 45\ \text{m}^3\)</span></div>
+<div class="l m row" data-at="53.94" data-out="57.68" data-anim="rise" style="left:150px;top:530px;font-size:46px"><span>\(V = 180\ \text{m}^3 + 45\ \text{m}^3 = 225\ \text{m}^3\)</span></div>
+<div class="l graf" data-at="38.19" data-out="57.68" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fgb9621500"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fgb9621500)"><polygon points="125.8,364.2 231.7,333.3 528.3,200.9 422.3,231.7" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><polygon points="231.7,333.3 337.7,430.7 634.2,298.4 528.3,200.9" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><polygon points="337.7,430.7 337.7,559.1 634.2,426.7 634.2,298.4" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="125.8" y1="492.4" x2="422.3" y2="360.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="634.2" y1="426.7" x2="422.3" y2="360.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="422.3" y1="360.1" x2="422.3" y2="231.7" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><polygon points="337.7,430.7 231.7,333.3 125.8,364.2 125.8,492.4 337.7,559.1" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="337.7" y1="559.1" x2="125.8" y2="492.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="337.7" y1="559.1" x2="337.7" y2="430.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="337.7" y1="559.1" x2="634.2" y2="426.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="125.8" y1="492.4" x2="125.8" y2="364.2" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="125.8" y1="364.2" x2="231.7" y2="333.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="125.8" y1="364.2" x2="422.3" y2="231.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="231.7" y1="333.3" x2="337.7" y2="430.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="231.7" y1="333.3" x2="528.3" y2="200.9" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="337.7" y1="430.7" x2="634.2" y2="298.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="634.2" y1="426.7" x2="634.2" y2="298.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="422.3" y1="231.7" x2="528.3" y2="200.9" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="528.3" y1="200.9" x2="634.2" y2="298.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><g class="zt" data-ein="43.52"><line x1="337.7" y1="430.7" x2="125.8" y2="364.2" stroke="#1c1a17" stroke-width="3" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="46.92"><polygon points="125.8,364.2 231.7,333.3 337.7,430.7" fill="#b85c00" fill-opacity="0.25" stroke="#b85c00" stroke-width="0" stroke-linejoin="round"/></g><text x="220.6" y="559.2" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">6 m</text><text x="530.7" y="522.6" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">10 m</text><text x="110.9" y="428.3" font-size="26" font-style="normal" fill="#1c1a17" text-anchor="end" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 m</text><text x="213.1" y="311.0" font-size="24" font-style="normal" fill="#1c1a17" text-anchor="end" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">1.5 m</text></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="65.60" data-out="66.50" data-anim="rise" style="left:150px;top:280px;font-size:44px"><span>\(V_{\text{Würfel}} = 6^3\ \text{cm}^3\phantom{ = 216\ \text{cm}^3}\)</span></div>
+<div class="l m row" data-at="66.20" data-out="84.05" data-anim="fade" style="left:150px;top:280px;font-size:44px"><span>\(V_{\text{Würfel}} = 6^3\ \text{cm}^3 = 216\ \text{cm}^3\)</span></div>
+<div class="l m row" data-at="68.64" data-out="72.86" data-anim="rise" style="left:150px;top:380px;font-size:44px"><span>\(V_{\text{Loch}} = \pi \cdot 1^2 \cdot 6\ \text{cm}^3\phantom{ = 6\pi\ \text{cm}^3}\)</span></div>
+<div class="l m row" data-at="72.56" data-out="84.05" data-anim="fade" style="left:150px;top:380px;font-size:44px"><span>\(V_{\text{Loch}} = \pi \cdot 1^2 \cdot 6\ \text{cm}^3 = 6\pi\ \text{cm}^3\)</span></div>
+<div class="l m row" data-at="73.66" data-out="76.14" data-anim="rise" style="left:150px;top:500px;font-size:48px"><span>\(V = 216 - 6\pi\phantom{ \approx 197.15\ \text{cm}^3}\)</span></div>
+<div class="l m row" data-at="75.84" data-out="84.05" data-anim="fade" style="left:150px;top:500px;font-size:48px"><span>\(V = 216 - 6\pi \approx 197.15\ \text{cm}^3\)</span></div>
+<div class="l hand" data-at="80.10" data-out="84.05" data-anim="rise" style="left:150px;top:620px;font-size:42px;color:var(--gold)">Und die Oberfläche?</div>
+<div class="l graf" data-at="57.73" data-out="84.05" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fgb92e1df6"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fgb92e1df6)"><polygon points="160.4,550.2 438.9,620.7 438.9,331.8 160.4,261.3" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><polygon points="438.9,620.7 599.6,498.7 599.6,209.8 438.9,331.8" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="160.4" y1="550.2" x2="321.1" y2="428.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="599.6" y1="498.7" x2="321.1" y2="428.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="321.1" y1="428.2" x2="321.1" y2="139.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><polygon points="160.4,261.3 438.9,331.8 599.6,209.8 321.1,139.3" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="160.4" y1="550.2" x2="438.9" y2="620.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="160.4" y1="550.2" x2="160.4" y2="261.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="438.9" y1="620.7" x2="599.6" y2="498.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="438.9" y1="620.7" x2="438.9" y2="331.8" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="599.6" y1="498.7" x2="599.6" y2="209.8" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="160.4" y1="261.3" x2="438.9" y2="331.8" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="160.4" y1="261.3" x2="321.1" y2="139.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="438.9" y1="331.8" x2="599.6" y2="209.8" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="599.6" y1="209.8" x2="321.1" y2="139.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><polygon points="426.4,247.3 430.4,243.6 432.7,239.6 433.6,235.6 432.7,231.5 430.4,227.6 426.4,223.8 421.1,220.5 414.4,217.6 406.8,215.2 398.3,213.5 389.3,212.5 380.0,212.1 370.7,212.5 361.7,213.5 353.2,215.2 345.6,217.6 338.9,220.5 333.6,223.8 329.6,227.6 327.3,231.5 326.4,235.6 327.3,239.6 329.6,243.6 333.6,247.3 338.9,250.6 345.6,253.5 353.2,255.9 361.7,257.6 370.7,258.7 380.0,259.0 389.3,258.7 398.3,257.6 406.8,255.9 414.4,253.5 421.1,250.6" fill="#1c1a17" fill-opacity="0.25" stroke="#1c1a17" stroke-width="3" stroke-linejoin="round"/><line x1="426.4" y1="536.2" x2="430.4" y2="532.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="432.7" y1="528.5" x2="433.6" y2="524.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="432.7" y1="520.4" x2="430.4" y2="516.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="426.4" y1="512.7" x2="421.1" y2="509.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="414.4" y1="506.5" x2="406.8" y2="504.1" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="398.3" y1="502.4" x2="389.3" y2="501.3" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="380.0" y1="501.0" x2="370.7" y2="501.3" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="361.7" y1="502.4" x2="353.2" y2="504.1" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="345.6" y1="506.5" x2="338.9" y2="509.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="333.6" y1="512.7" x2="329.6" y2="516.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="327.3" y1="520.4" x2="326.4" y2="524.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="327.3" y1="528.5" x2="329.6" y2="532.4" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="333.6" y1="536.2" x2="338.9" y2="539.5" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="345.6" y1="542.4" x2="353.2" y2="544.8" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="361.7" y1="546.5" x2="370.7" y2="547.5" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="380.0" y1="547.9" x2="389.3" y2="547.5" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="398.3" y1="546.5" x2="406.8" y2="544.8" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="414.4" y1="542.4" x2="421.1" y2="539.5" stroke="#1c1a17" stroke-width="2" stroke-linecap="round"/><line x1="433.6" y1="524.4" x2="433.6" y2="235.6" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="326.4" y1="524.4" x2="326.4" y2="235.6" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><text x="292.2" y="622.6" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">6 cm</text></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l hand mitte" data-at="84.45" data-out="90.44" data-anim="rise" style="left:150px;top:280px;font-size:86px;font-weight:600;color:var(--tinte)">Jetzt du</div>
+<div class="l hand" data-at="84.65" data-out="90.44" data-anim="rise" style="left:150px;top:430px;font-size:50px;color:var(--blau)">Erkunde diese Zusammenhänge<br>in der Simulation unter dem Clip<br>und löse die Aufgaben.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/s4-2a-lp-rueckwaerts.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 90.44;
+const SPRECHER = [{"bei": 0.4, "text": "Eine Dose soll fünfhundert Kubikzentimeter fassen und zehn Zentimeter hoch sein. Wie gross ist der Radius? Starte mit der Volumenformel und löse nach r Quadrat auf: V durch Pi mal h, also fünfhundert durch zehn Pi, rund fünfzehn Komma neun zwei. Jetzt die Wurzel: r ist rund drei Komma neun neun Zentimeter. Die negative Lösung fällt weg, denn ein Radius ist eine Länge."}, {"bei": 23.53, "text": "Von einem Würfel kennst du die Oberfläche: sechsundneunzig Quadratzentimeter. Sie besteht aus sechs gleichen Quadraten. Also ist a Quadrat gleich sechzehn und a gleich vier Zentimeter. Daraus folgt das Volumen: vier hoch drei gleich vierundsechzig Kubikzentimeter."}, {"bei": 38.54, "text": "Viele Körper sind zusammengesetzt. Zerlege sie in bekannte Teile. Diese Halle besteht aus einem Quader, zehn mal sechs mal drei Meter, und einem liegenden Dreiecksprisma als Dach. Der Quader fasst hundertachtzig Kubikmeter, das Dach vier Komma fünf mal zehn gleich fünfundvierzig. Zusammen sind es zweihundertfünfundzwanzig Kubikmeter."}, {"bei": 58.08, "text": "Bei einer Bohrung ziehst du ab. Ein Würfel mit sechs Zentimeter Kantenlänge wird mit Radius ein Zentimeter durchbohrt. Der Würfel allein hat zweihundertsechzehn Kubikzentimeter. Das Loch ist ein Zylinder mit dem Volumen Pi mal eins Quadrat mal sechs, also sechs Pi. Es bleiben zweihundertsechzehn minus sechs Pi, rund hundertsiebenundneunzig Komma eins fünf Kubikzentimeter. Was dabei mit der Oberfläche geschieht, überlegst du dir gleich in den Kontrollfragen."}, {"bei": 84.45, "text": "Jetzt du: Erkunde diese Zusammenhänge in der Simulation unter dem Clip und löse die Aufgaben."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>

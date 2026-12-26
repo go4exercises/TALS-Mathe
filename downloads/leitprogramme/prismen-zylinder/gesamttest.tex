@@ -1,0 +1,168 @@
+% Gesamttest «Prismen und Zylinder» — Quelle des PDFs (python3 scripts/build-lp-pdf.py prismen-zylinder).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (scripts/lp/prismen-zylinder/zahlen.py, 26.12.2026).
+% Kein \lt/\gt — pdfLaTeX kennt sie nicht, < und > tun es.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Prismen und Zylinder}
+\renewcommand{\lpteilgebiet}{4.2a}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 24 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 24
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 35 Minuten. \textbf{Hilfsmittel:} Taschenrechner und Formelsammlung, für alle Aufgaben; rechne mit der
+$\pi$-Taste. Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg — und gib jedes Ergebnis \textbf{mit Einheit} an.
+\textbf{Runden:} Was nicht aufgeht, rundest du auf zwei Dezimalen; was aufgeht, gibst du genau an (zum Beispiel
+$2.5\,\text{cm}$ oder $0.125\,\text{m}^3$). Rechne mit ungerundeten Zwischenwerten weiter. Figuren sind Skizzen, nicht massstäblich.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Aufgaben G1 bis G7}{Kapitel 1 bis 5 · Taschenrechner erlaubt · 24 Punkte}
+
+\begin{lpaufgabe}{G1}{Vom Netz zum Körper}{2 P}
+Das Netz eines geraden Prismas besteht aus einem Rechteck, $30\,\text{cm}$ breit und $8\,\text{cm}$ hoch, und zwei
+regelmässigen Zehnecken, die oben und unten an das Rechteck anschliessen.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Welcher Teil des Prismas ist das Rechteck? Wie lang ist eine Seite des Zehnecks, und wie hoch ist das Prisma?
+\item Wie viele Ecken, Kanten und Flächen hat das Prisma?
+\end{enumerate}
+\lpplatz{4}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Zelt}{4 P}
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+Ein Zelt hat die Form eines liegenden Prismas. Der Giebel ist ein gleichschenkliges Dreieck: unten $2.4\,\text{m}$ breit,
+die beiden schrägen Seiten je $2\,\text{m}$ lang, $1.6\,\text{m}$ hoch. Das Zelt ist $3\,\text{m}$ lang (Bild).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne den Mantel des Prismas.
+\item Wie viel Stoff braucht das Zelt ohne Boden (zwei Dachflächen und zwei Giebel)?
+\item Wie viel Luft ist im Zelt?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=1.05]
+  \fill[lpblau!8] (0,0) -- (2.4,0) -- (1.2,1.6) -- cycle;
+  \fill[lpblau!4] (2.4,0) -- (4.2,0.9) -- (3.0,2.5) -- (1.2,1.6) -- cycle;
+  \draw[lpblau,thick] (0,0) -- (2.4,0) -- (1.2,1.6) -- cycle;
+  \draw[lpblau,thick] (2.4,0) -- (4.2,0.9) -- (3.0,2.5) -- (1.2,1.6);
+  \draw[lpblau,thin,dashed] (0,0) -- (1.8,0.9) -- (4.2,0.9); \draw[lpblau,thin,dashed] (1.8,0.9) -- (3.0,2.5);
+  \draw[lpgrau,dashed] (1.2,0) -- (1.2,1.6);
+  \draw[lpgrau] (1.2,0.16) -- (1.04,0.16) -- (1.04,0);
+  \node[below] at (1.2,0) {\small $2.4\,\text{m}$};
+  \node[left] at (0.6,0.9) {\small $2\,\text{m}$};
+  \node[right,inner sep=1pt,xshift=1.5pt] at (1.2,0.3) {\footnotesize $1.6\,\text{m}$};
+  \node[below right] at (3.2,0.45) {\small $3\,\text{m}$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Betontreppe}{3 P}
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+Eine Treppe aus Beton hat zwei Stufen. Jede Stufe ist $30\,\text{cm}$ tief und $20\,\text{cm}$ hoch; die Treppe ist
+$1.2\,\text{m}$ breit und innen ganz mit Beton gefüllt (Bild).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Die Treppe ist ein Prisma. Welche Fläche ist seine Grundfläche, und wie gross ist sie?
+\item Wie viel Beton steckt in der Treppe, in $\text{m}^3$ und in Litern?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.045]
+  \def\dx{38}\def\dy{22}
+  \fill[lpblau!8] (0,0) -- (60,0) -- (60,20) -- (30,20) -- (30,40) -- (0,40) -- cycle;
+  \fill[lpblau!14] (0,40) -- (\dx,40+\dy) -- (30+\dx,40+\dy) -- (30,40) -- cycle;
+  \fill[lpblau!14] (30,20) -- (30+\dx,20+\dy) -- (60+\dx,20+\dy) -- (60,20) -- cycle;
+  \fill[lpblau!4] (30,20) -- (30+\dx,20+\dy) -- (30+\dx,40+\dy) -- (30,40) -- cycle;
+  \fill[lpblau!4] (60,0) -- (60+\dx,\dy) -- (60+\dx,20+\dy) -- (60,20) -- cycle;
+  \draw[lpblau,thick] (0,0) -- (60,0) -- (60,20) -- (30,20) -- (30,40) -- (0,40) -- cycle;
+  \draw[lpblau,thick] (0,40) -- (\dx,40+\dy) -- (30+\dx,40+\dy) -- (30,40);
+  \draw[lpblau,thick] (30+\dx,40+\dy) -- (30+\dx,20+\dy) -- (60+\dx,20+\dy) -- (60,20);
+  \draw[lpblau,thick] (30,20) -- (30+\dx,20+\dy);
+  \draw[lpblau,thick] (60,0) -- (60+\dx,\dy) -- (60+\dx,20+\dy);
+  % jedes Mass an seiner Kante: Tritte 30 tief, Stufen 20 hoch
+  \node[below] at (45,20) {\small $30$}; \node[below] at (15,40) {\small $30$};
+  \node[right,inner sep=2pt] at (60,9) {\small $20$}; \node[right,inner sep=2pt] at (30,29) {\small $20$};
+  \node[below right] at (60+\dx/2,\dy/2) {\small $1.2\,\text{m}$};
+  \node[below] at (30,-9) {\footnotesize Masse der Stufen in cm};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Kochtopf}{5 P}
+Ein zylinderförmiger Kochtopf hat innen den Durchmesser $24\,\text{cm}$ und die Höhe $15\,\text{cm}$. Er hat keinen Deckel.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Wie viele Liter fasst der Topf?
+\item Wie gross ist die Innenfläche des Topfs (Boden und Wand zusammen)?
+\end{enumerate}
+\lpplatz{9}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Schiefes Prisma}{4 P}
+\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}
+Ein schiefes Prisma hat die Grundfläche $30\,\text{cm}^2$. Seine Seitenkanten sind $14\,\text{cm}$ lang und um $50^\circ$
+gegen die Grundfläche geneigt (Bild: Ansicht von der Seite).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne die Höhe des Prismas.
+\item Berechne sein Volumen.
+\item Warum gilt $V = G \cdot h$ auch für ein schiefes Prisma? Begründe in ein bis zwei Sätzen.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.30]
+  \fill[lpblau!8] (0,0) -- (5,0) -- (14,10.72) -- (9,10.72) -- cycle;
+  \draw[lpblau,thick] (0,0) -- (5,0) -- (14,10.72) -- (9,10.72) -- cycle;
+  \draw[lpgrau,dashed] (5,0) -- (14,0) -- (14,10.72);
+  \draw[lpgrau] (6.6,0) arc (0:50:1.6);
+  \node at (7.4,0.85) {\small $50^\circ$};
+  \draw[lpgrau] (13.2,0) -- (13.2,0.8) -- (14,0.8);
+  \node[above left,inner sep=1.5pt] at (4.5,5.4) {\small $14\,\text{cm}$};
+  \node[right] at (14,5.3) {\small $h$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Säule mit quadratischer Grundfläche}{3 P}
+Ein Quader mit quadratischer Grundfläche ist $12\,\text{cm}$ hoch und hat das Volumen $507\,\text{cm}^3$. Berechne die
+Seitenlänge $a$ des Quadrats. Die Gleichung $a^2 = \dots$, auf die du dabei kommst, hat zwei Lösungen für $a$. Erkläre,
+warum hier trotzdem nur eine zählt.
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Zwei Würfel}{3 P}
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+Auf einem Würfel mit der Kante $4\,\text{cm}$ steht ein Würfel mit der Kante $2\,\text{cm}$. Die beiden Würfel sind fest
+verklebt und bilden einen einzigen Körper (Bild).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne das Volumen des Körpers.
+\item Berechne seine Oberfläche.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+  \def\dx{1.4}\def\dy{0.8}
+  \fill[lpblau!8] (0,0) rectangle (4,4);
+  \fill[lpblau!14] (0,4) -- (\dx,4+\dy) -- (4+\dx,4+\dy) -- (4,4) -- cycle;
+  \fill[lpblau!4] (4,0) -- (4+\dx,\dy) -- (4+\dx,4+\dy) -- (4,4) -- cycle;
+  \draw[lpblau,thick] (0,0) rectangle (4,4);
+  \draw[lpblau,thick] (0,4) -- (\dx,4+\dy) -- (4+\dx,4+\dy) -- (4,4);
+  \draw[lpblau,thick] (4,0) -- (4+\dx,\dy) -- (4+\dx,4+\dy);
+  % kleiner Würfel, mittig auf der Deckfläche
+  \fill[lpblau!8] (1.35,4.2) rectangle (3.35,6.2);
+  \fill[lpblau!14] (1.35,6.2) -- (1.35+0.7,6.6) -- (3.35+0.7,6.6) -- (3.35,6.2) -- cycle;
+  \fill[lpblau!4] (3.35,4.2) -- (3.35+0.7,4.6) -- (3.35+0.7,6.6) -- (3.35,6.2) -- cycle;
+  \draw[lpblau,thick] (1.35,4.2) rectangle (3.35,6.2);
+  \draw[lpblau,thick] (1.35,6.2) -- (1.35+0.7,6.6) -- (3.35+0.7,6.6) -- (3.35,6.2);
+  \draw[lpblau,thick] (3.35,4.2) -- (3.35+0.7,4.6) -- (3.35+0.7,6.6);
+  \node[below] at (2,0) {\small $4\,\text{cm}$};
+  \node[left] at (1.35,5.2) {\small $2\,\text{cm}$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{6}
+\end{lpaufgabe}
+\end{document}

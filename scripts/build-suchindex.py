@@ -436,6 +436,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Potenz-, Wurzel- und Bruchgleichungen', 'thema'),
     ('leitprogramme/betrag-polynom-ungleichungen.html', '▤',
      'Leitprogramm Betragsgleichungen, Polynomgleichungen, Ungleichungen', 'thema'),
+    ('leitprogramme/prismen-zylinder.html', '▤',
+     'Leitprogramm Prismen und Zylinder', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

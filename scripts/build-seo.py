@@ -518,6 +518,12 @@ SEITEN = {
    titel='Leitprogramm Betragsgleichungen, Polynomgleichungen, Ungleichungen (SP 2.2c)',
    beschreibung='Leitprogramm zu SP 2.2c: Betragsgleichungen mit Fallunterscheidung, Polynomgleichungen mit dem Nullprodukt, lineare und nichtlineare Ungleichungen mit Vorzeichentabelle — ohne Taschenrechner, mit Clips, Simulationen, Umformer, Übungen und Gesamttest.',
    themen=['Mathematik', 'Betragsgleichung', 'Fallunterscheidung', 'Nullprodukt', 'Ungleichung', 'Vorzeichentabelle', 'Leitprogramm']),
+ 'leitprogramme/prismen-zylinder.html': dict(
+   ort='Leitprogramm · Prismen und Zylinder',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Prismen und Zylinder (SP 4.2a)',
+   beschreibung='Leitprogramm Prismen und Zylinder: Netz, Mantel, Oberfläche, Volumen als Grundfläche mal Höhe, schiefe Körper nach Cavalieri – mit Clips, Simulationen, Gesamttest.',
+   themen=['Mathematik', 'Prisma', 'Kreiszylinder', 'Netz', 'Mantel', 'Oberfläche', 'Volumen', 'Cavalieri', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

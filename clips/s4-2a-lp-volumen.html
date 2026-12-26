@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Volumen: Grundfläche mal Höhe</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Stereometrie · Prismen und Zylinder</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>26.12.2026</span></div>
+<div class="l m row" data-at="0.78" data-out="7.86" data-anim="rise" style="left:150px;top:280px;font-size:46px"><span>\(\fa{G} = 4 \cdot 3\ \text{cm}^2\phantom{ = 12\ \text{cm}^2}\)</span></div>
+<div class="l m row" data-at="7.56" data-out="22.18" data-anim="fade" style="left:150px;top:280px;font-size:46px"><span>\(\fa{G} = 4 \cdot 3\ \text{cm}^2 = 12\ \text{cm}^2\)</span></div>
+<div class="l hand" data-at="7.56" data-out="22.18" data-anim="rise" style="left:150px;top:380px;font-size:44px;color:var(--blau)">1 Schicht: 12 Würfel</div>
+<div class="l hand" data-at="14.26" data-out="22.18" data-anim="rise" style="left:150px;top:450px;font-size:44px;color:var(--gruen)">2 Schichten</div>
+<div class="l m row" data-at="16.48" data-out="17.80" data-anim="rise" style="left:150px;top:560px;font-size:48px"><span>\(V = \fa{12} \cdot \fc{2}\ \text{cm}^3\phantom{ = 24\ \text{cm}^3}\)</span></div>
+<div class="l m row" data-at="17.50" data-out="22.18" data-anim="fade" style="left:150px;top:560px;font-size:48px"><span>\(V = \fa{12} \cdot \fc{2}\ \text{cm}^3 = 24\ \text{cm}^3\)</span></div>
+<div class="l m row" data-at="19.54" data-out="22.18" data-anim="rise" style="left:150px;top:680px;font-size:64px"><span>\(V = \fa{G} \cdot \fc{h}\)</span></div>
+<div class="l graf" data-at="0.05" data-out="22.18" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fg6b2da51b"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fg6b2da51b)"><g class="zt" data-ein="4.66"><polygon points="149.1,476.3 471.4,551.9 471.4,467.0 149.1,391.3" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/></g><g class="zt" data-ein="4.66"><polygon points="471.4,551.9 610.9,453.7 610.9,368.7 471.4,467.0" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/></g><g class="zt" data-ein="4.66"><line x1="149.1" y1="476.3" x2="288.6" y2="378.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="4.66"><line x1="610.9" y1="453.7" x2="288.6" y2="378.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="4.66"><line x1="288.6" y1="378.0" x2="288.6" y2="293.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="4.66"><line x1="149.1" y1="476.3" x2="471.4" y2="551.9" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="149.1" y1="476.3" x2="149.1" y2="391.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="471.4" y1="551.9" x2="610.9" y2="453.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="471.4" y1="551.9" x2="471.4" y2="467.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="610.9" y1="453.7" x2="610.9" y2="368.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="149.1" y1="391.3" x2="471.4" y2="467.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="149.1" y1="391.3" x2="288.6" y2="293.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="471.4" y1="467.0" x2="610.9" y2="368.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="610.9" y1="368.7" x2="288.6" y2="293.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="0.05" data-aus="4.66"><polygon points="288.6,378.0 610.9,453.7 471.4,551.9 149.1,476.3" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="4" stroke-linejoin="round"/></g><g class="zt" data-ein="4.66" data-aus="14.26"><polygon points="149.1,391.3 471.4,467.0 610.9,368.7 288.6,293.0" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/></g><g class="zt" data-ein="4.66" data-aus="14.26"><line x1="229.7" y1="410.2" x2="369.2" y2="311.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66" data-aus="14.26"><line x1="310.2" y1="429.1" x2="449.8" y2="330.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66" data-aus="14.26"><line x1="390.8" y1="448.1" x2="530.3" y2="349.8" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66" data-aus="14.26"><line x1="195.6" y1="358.6" x2="517.9" y2="434.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66" data-aus="14.26"><line x1="242.1" y1="325.8" x2="564.4" y2="401.4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="229.7" y1="495.2" x2="229.7" y2="410.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="310.2" y1="514.1" x2="310.2" y2="429.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="390.8" y1="533.0" x2="390.8" y2="448.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="517.9" y1="519.2" x2="517.9" y2="434.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="4.66"><line x1="564.4" y1="486.4" x2="564.4" y2="401.4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><polygon points="149.1,391.3 471.4,467.0 471.4,382.0 149.1,306.3" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/></g><g class="zt" data-ein="14.26"><polygon points="471.4,467.0 610.9,368.7 610.9,283.7 471.4,382.0" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/></g><g class="zt" data-ein="14.26"><line x1="149.1" y1="391.3" x2="288.6" y2="293.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="14.26"><line x1="610.9" y1="368.7" x2="288.6" y2="293.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="14.26"><line x1="288.6" y1="293.0" x2="288.6" y2="208.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/></g><g class="zt" data-ein="14.26"><polygon points="149.1,306.3 471.4,382.0 610.9,283.7 288.6,208.1" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/></g><g class="zt" data-ein="14.26"><line x1="149.1" y1="391.3" x2="471.4" y2="467.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="149.1" y1="391.3" x2="149.1" y2="306.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="471.4" y1="467.0" x2="610.9" y2="368.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="471.4" y1="467.0" x2="471.4" y2="382.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="610.9" y1="368.7" x2="610.9" y2="283.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="149.1" y1="306.3" x2="471.4" y2="382.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="149.1" y1="306.3" x2="288.6" y2="208.1" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="471.4" y1="382.0" x2="610.9" y2="283.7" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="610.9" y1="283.7" x2="288.6" y2="208.1" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="229.7" y1="325.2" x2="369.2" y2="227.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="229.7" y1="410.2" x2="229.7" y2="325.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="310.2" y1="344.2" x2="449.8" y2="245.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="310.2" y1="429.1" x2="310.2" y2="344.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="390.8" y1="363.1" x2="530.3" y2="264.8" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="390.8" y1="448.1" x2="390.8" y2="363.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="195.6" y1="273.6" x2="517.9" y2="349.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="517.9" y1="434.2" x2="517.9" y2="349.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="242.1" y1="240.8" x2="564.4" y2="316.5" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="14.26"><line x1="564.4" y1="401.4" x2="564.4" y2="316.5" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><text x="302.8" y="551.3" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">4 cm</text><text x="596.9" y="525.1" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">3 cm</text><g class="zt" data-ein="14.26"><text x="134.3" y="391.3" font-size="28" font-style="normal" fill="#1f6b3a" text-anchor="end" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">2 cm</text></g></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="22.78" data-out="45.13" data-anim="rise" style="left:150px;top:280px;font-size:64px"><span>\(V = \fa{G} \cdot \fc{h}\)</span></div>
+<div class="l m row" data-at="35.68" data-out="45.13" data-anim="rise" style="left:150px;top:410px;font-size:48px"><span>\(\fa{G} \approx 15.59\ \text{cm}^2\)</span></div>
+<div class="l m row" data-at="38.78" data-out="45.13" data-anim="rise" style="left:150px;top:500px;font-size:48px"><span>\(\fc{h} = 10\ \text{cm}\)</span></div>
+<div class="l m row" data-at="41.28" data-out="45.13" data-anim="rise" style="left:150px;top:610px;font-size:52px"><span>\(V \approx 155.88\ \text{cm}^3\)</span></div>
+<div class="l graf" data-at="22.23" data-out="45.13" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fg9a1a39e9"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fg9a1a39e9)"><polygon points="248.1,564.7 420.3,641.5 420.3,227.6 248.1,150.8" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><polygon points="420.3,641.5 511.9,547.3 511.9,133.4 420.3,227.6" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="248.1" y1="564.7" x2="511.9" y2="547.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><polygon points="248.1,150.8 420.3,227.6 511.9,133.4" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="248.1" y1="564.7" x2="420.3" y2="641.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="248.1" y1="564.7" x2="248.1" y2="150.8" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="420.3" y1="641.5" x2="511.9" y2="547.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="420.3" y1="641.5" x2="420.3" y2="227.6" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="511.9" y1="547.3" x2="511.9" y2="133.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="248.1" y1="150.8" x2="420.3" y2="227.6" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="248.1" y1="150.8" x2="511.9" y2="133.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="420.3" y1="227.6" x2="511.9" y2="133.4" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><g class="zt" data-ein="26.60"><line x1="248.1" y1="523.3" x2="420.3" y2="600.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="600.1" x2="511.9" y2="505.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="481.9" x2="420.3" y2="558.8" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="558.8" x2="511.9" y2="464.4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="440.5" x2="420.3" y2="517.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="517.3" x2="511.9" y2="423.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="399.1" x2="420.3" y2="476.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="476.0" x2="511.9" y2="381.7" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="357.8" x2="420.3" y2="434.6" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="434.6" x2="511.9" y2="340.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="316.3" x2="420.3" y2="393.2" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="393.2" x2="511.9" y2="298.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="274.9" x2="420.3" y2="351.8" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="351.8" x2="511.9" y2="257.5" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="233.6" x2="420.3" y2="310.4" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="310.4" x2="511.9" y2="216.1" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="248.1" y1="192.1" x2="420.3" y2="269.0" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="26.60"><line x1="420.3" y1="269.0" x2="511.9" y2="174.7" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round"/></g><g class="zt" data-ein="38.78"><line x1="420.3" y1="641.5" x2="420.3" y2="227.6" stroke="#1f6b3a" stroke-width="6" stroke-linecap="round"/></g><g class="zt" data-ein="38.78"><text x="438.9" y="434.6" font-size="34" font-style="italic" fill="#1f6b3a" text-anchor="start" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">h</text></g><text x="393.4" y="179.5" font-size="30" font-style="italic" fill="#1a4f8a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">G</text></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l hand" data-at="48.83" data-out="62.87" data-anim="rise" style="left:150px;top:270px;font-size:44px;color:var(--blau)">Grundfläche: das Giebeldreieck</div>
+<div class="l m row" data-at="49.61" data-out="62.87" data-anim="rise" style="left:150px;top:380px;font-size:44px"><span>\(\fa{G} = \tfrac{1}{2} \cdot 6 \cdot 1.5\ \text{m}^2 = 4.5\ \text{m}^2\)</span></div>
+<div class="l m row" data-at="55.95" data-out="62.87" data-anim="rise" style="left:150px;top:480px;font-size:48px"><span>\(\fc{h} = 10\ \text{m}\)</span></div>
+<div class="l m row" data-at="57.95" data-out="60.27" data-anim="rise" style="left:150px;top:590px;font-size:48px"><span>\(V = \fa{4.5} \cdot \fc{10}\ \text{m}^3\phantom{ = 45\ \text{m}^3}\)</span></div>
+<div class="l m row" data-at="59.97" data-out="62.87" data-anim="fade" style="left:150px;top:590px;font-size:48px"><span>\(V = \fa{4.5} \cdot \fc{10}\ \text{m}^3 = 45\ \text{m}^3\)</span></div>
+<div class="l graf" data-at="45.18" data-out="62.87" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fg1df009b5"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fg1df009b5)"><polygon points="84.7,436.1 207.8,400.2 552.2,246.5 429.0,282.3" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><polygon points="207.8,400.2 331.0,513.5 675.3,359.8 552.2,246.5" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="675.3" y1="359.8" x2="429.0" y2="282.3" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><polygon points="207.8,400.2 84.7,436.1 331.0,513.5" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="331.0" y1="513.5" x2="84.7" y2="436.1" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="331.0" y1="513.5" x2="207.8" y2="400.2" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="331.0" y1="513.5" x2="675.3" y2="359.8" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="84.7" y1="436.1" x2="207.8" y2="400.2" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="84.7" y1="436.1" x2="429.0" y2="282.3" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="207.8" y1="400.2" x2="552.2" y2="246.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="675.3" y1="359.8" x2="552.2" y2="246.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="429.0" y1="282.3" x2="552.2" y2="246.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><text x="196.7" y="512.0" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">6 m</text><line x1="207.8" y1="474.8" x2="207.8" y2="400.2" stroke="#1c1a17" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><text x="216.8" y="446.4" font-size="24" font-style="normal" fill="#1c1a17" text-anchor="start" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">1.5 m</text><g class="zt" data-ein="55.95"><line x1="84.7" y1="436.1" x2="429.0" y2="282.3" stroke="#1f6b3a" stroke-width="7" stroke-linecap="round"/></g><g class="zt" data-ein="55.95"><text x="301.5" y="400.2" font-size="28" font-style="normal" fill="#1f6b3a" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">h = 10 m</text></g></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="70.19" data-out="85.43" data-anim="rise" style="left:150px;top:290px;font-size:42px"><span>\(1\ \text{dm}^3 = 10 \cdot 10 \cdot 10\ \text{cm}^3 = 1000\ \text{cm}^3\)</span></div>
+<div class="l m row" data-at="74.53" data-out="85.43" data-anim="rise" style="left:150px;top:390px;font-size:52px"><span>\(1\ \text{dm}^3 = 1\ \text{L}\)</span></div>
+<div class="l m row" data-at="75.17" data-out="85.43" data-anim="rise" style="left:150px;top:490px;font-size:44px"><span>\(1\ \text{m}^3 = 1000\ \text{dm}^3 = 1000\ \text{L}\)</span></div>
+<div class="l hand" data-at="77.45" data-out="85.43" data-anim="rise" style="left:150px;top:590px;font-size:44px;color:var(--gold)">Volumen: Faktor 1000</div>
+<div class="l m row" data-at="79.81" data-out="85.43" data-anim="rise" style="left:150px;top:690px;font-size:42px"><span>\(112\,000\ \text{cm}^3 = 112\ \text{dm}^3 = 112\ \text{L}\)</span></div>
+<div class="l graf" data-at="62.92" data-out="85.43" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><clipPath id="fgf79afd84"><rect x="0" y="0" width="760" height="760"/></clipPath><g clip-path="url(#fgf79afd84)"><polygon points="166.5,546.0 437.2,609.5 437.2,324.1 166.5,260.5" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><polygon points="437.2,609.5 593.5,499.5 593.5,214.0 437.2,324.1" fill="#1a4f8a" fill-opacity="0.1" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="166.5" y1="546.0" x2="322.8" y2="435.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="593.5" y1="499.5" x2="322.8" y2="435.9" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><line x1="322.8" y1="435.9" x2="322.8" y2="150.5" stroke="#1a4f8a" stroke-width="2" stroke-linecap="round" stroke-dasharray="14 10"/><polygon points="166.5,260.5 437.2,324.1 593.5,214.0 322.8,150.5" fill="#1a4f8a" fill-opacity="0.2" stroke="#1a4f8a" stroke-width="0" stroke-linejoin="round"/><line x1="166.5" y1="546.0" x2="437.2" y2="609.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="166.5" y1="546.0" x2="166.5" y2="260.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="437.2" y1="609.5" x2="593.5" y2="499.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="437.2" y1="609.5" x2="437.2" y2="324.1" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="593.5" y1="499.5" x2="593.5" y2="214.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="166.5" y1="260.5" x2="437.2" y2="324.1" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="166.5" y1="260.5" x2="322.8" y2="150.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="437.2" y1="324.1" x2="593.5" y2="214.0" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><line x1="593.5" y1="214.0" x2="322.8" y2="150.5" stroke="#1a4f8a" stroke-width="4" stroke-linecap="round"/><g class="zt" data-ein="70.19"><line x1="193.6" y1="266.9" x2="349.9" y2="156.8" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="182.2" y1="249.5" x2="452.8" y2="313.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="193.6" y1="552.3" x2="193.6" y2="266.9" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="517.4" x2="437.2" y2="581.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="452.8" y1="598.5" x2="452.8" y2="313.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="581.0" x2="593.5" y2="470.9" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="220.7" y1="273.2" x2="376.9" y2="163.2" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="197.8" y1="238.5" x2="468.5" y2="302.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="220.7" y1="558.7" x2="220.7" y2="273.2" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="488.9" x2="437.2" y2="552.5" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="468.5" y1="587.5" x2="468.5" y2="302.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="552.5" x2="593.5" y2="442.3" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="247.8" y1="279.6" x2="404.0" y2="169.5" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="213.4" y1="227.5" x2="484.1" y2="291.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="247.8" y1="565.0" x2="247.8" y2="279.6" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="460.4" x2="437.2" y2="523.9" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="484.1" y1="576.5" x2="484.1" y2="291.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="523.9" x2="593.5" y2="413.9" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="274.8" y1="286.0" x2="431.0" y2="175.8" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="229.0" y1="216.5" x2="499.7" y2="280.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="274.8" y1="571.4" x2="274.8" y2="286.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="431.8" x2="437.2" y2="495.3" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="499.7" y1="565.5" x2="499.7" y2="280.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="495.3" x2="593.5" y2="385.3" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="301.9" y1="292.3" x2="458.1" y2="182.2" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="244.7" y1="205.5" x2="515.3" y2="269.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="301.9" y1="577.8" x2="301.9" y2="292.3" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="403.3" x2="437.2" y2="466.8" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="515.3" y1="554.5" x2="515.3" y2="269.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="466.8" x2="593.5" y2="356.7" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="329.0" y1="298.7" x2="485.2" y2="188.6" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="260.3" y1="194.5" x2="531.0" y2="258.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="329.0" y1="584.2" x2="329.0" y2="298.7" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="374.7" x2="437.2" y2="438.3" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="531.0" y1="543.5" x2="531.0" y2="258.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="438.3" x2="593.5" y2="328.2" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="356.0" y1="305.0" x2="512.2" y2="195.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="275.9" y1="183.5" x2="546.6" y2="247.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="356.0" y1="590.5" x2="356.0" y2="305.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="346.1" x2="437.2" y2="409.7" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="546.6" y1="532.5" x2="546.6" y2="247.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="409.7" x2="593.5" y2="299.6" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="383.1" y1="311.4" x2="539.3" y2="201.3" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="291.5" y1="172.5" x2="562.2" y2="236.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="383.1" y1="596.8" x2="383.1" y2="311.4" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="317.7" x2="437.2" y2="381.2" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="562.2" y1="521.5" x2="562.2" y2="236.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="381.2" x2="593.5" y2="271.1" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="410.1" y1="317.7" x2="566.4" y2="207.7" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="307.2" y1="161.5" x2="577.8" y2="225.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="410.1" y1="603.2" x2="410.1" y2="317.7" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="166.5" y1="289.1" x2="437.2" y2="352.6" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="577.8" y1="510.5" x2="577.8" y2="225.0" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><g class="zt" data-ein="70.19"><line x1="437.2" y1="352.6" x2="593.5" y2="242.6" stroke="#1a4f8a" stroke-width="1" stroke-linecap="round"/></g><text x="294.4" y="615.0" font-size="28" font-style="normal" fill="#1c1a17" text-anchor="middle" stroke="#f8f6f1" stroke-width="8" paint-order="stroke">1 dm = 10 cm</text></g><path data-fenster="0,10,0,10,760,760,8" d="" fill="none"/></svg></div>
+<div class="l hand mitte" data-at="85.83" data-out="91.79" data-anim="rise" style="left:150px;top:280px;font-size:86px;font-weight:600;color:var(--tinte)">Jetzt du</div>
+<div class="l hand" data-at="86.03" data-out="91.79" data-anim="rise" style="left:150px;top:430px;font-size:50px;color:var(--blau)">Erkunde diese Zusammenhänge<br>in der Simulation unter dem Clip<br>und löse die Aufgaben.</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/s4-2a-lp-volumen.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 91.79;
+const SPRECHER = [{"bei": 0.4, "text": "Die Grundfläche dieses Quaders misst vier mal drei Zentimeter. Darauf liegen Würfel von einem Kubikzentimeter. Die erste Schicht fasst zwölf Würfel: so viele, wie die Grundfläche Quadratzentimeter hat. Der Quader ist zwei Zentimeter hoch, es passen zwei Schichten hinein. Das Volumen ist darum zwölf mal zwei gleich vierundzwanzig Kubikzentimeter. Volumen gleich Grundfläche mal Höhe."}, {"bei": 22.58, "text": "Das gilt für jedes Prisma, auch wenn die Grundfläche kein Rechteck ist. Jede Schicht von einem Zentimeter Höhe fasst so viele Kubikzentimeter, wie die Grundfläche Quadratzentimeter misst. Beispiel: Die Grundfläche ist ein gleichseitiges Dreieck mit fünfzehn Komma fünf neun Quadratzentimetern, die Höhe zehn Zentimeter. Das Volumen ist rund hundertfünfundfünfzig Komma acht acht Kubikzentimeter."}, {"bei": 45.53, "text": "Dieses Dach ist ein liegendes Prisma. Seine Grundfläche ist das Giebeldreieck: sechs Meter breit und ein Komma fünf Meter hoch, also vier Komma fünf Quadratmeter. Die Höhe des Prismas ist die Länge des Dachs, zehn Meter. Das Volumen ist vier Komma fünf mal zehn gleich fünfundvierzig Kubikmeter."}, {"bei": 63.27, "text": "Volumen misst du in Kubikzentimetern, Kubikdezimetern oder Kubikmetern. Ein Würfel von einem Dezimeter Kantenlänge fasst zehn mal zehn mal zehn, also tausend Kubikzentimeter. Das ist genau ein Liter. Der Faktor von einer Einheit zur nächsten ist beim Volumen tausend, nicht zehn und nicht hundert. Ein Aquarium mit hundertzwölftausend Kubikzentimetern fasst darum hundertzwölf Liter."}, {"bei": 85.83, "text": "Jetzt du: Erkunde diese Zusammenhänge in der Simulation unter dem Clip und löse die Aufgaben."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>
