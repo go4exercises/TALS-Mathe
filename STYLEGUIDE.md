@@ -1332,6 +1332,9 @@ Eigene Seiten neben den Themenseiten, in drei getrennten Ordnern. Wie Leitprogra
 - **Verlinkt im Abschnitt**, zu dem sie gehören, mit dem Baustein `.block-tipp` und dem Titel
   «🧪 Simulation: …», «🛠 Werkzeug: …» bzw. «📽 Präsentation: …» — nicht am Seitenanfang, nicht auf den Kacheln
   von `index.html`. Die Seite verweist umgekehrt per Anker auf diesen Abschnitt.
+- **Übersichten** `simulationen.html`, `werkzeuge.html`, `praesentationen.html`: nach Fach und Themenbereich, darin
+  nach dem Aufbau der Themenseiten; je Kachel ein Vorschaubild `<ordner>/bilder/<name>.jpg` (480 × 270, seit
+  26.12.2026), erzeugt mit `.claude/tools/build-sim-bilder.mjs`.
 - Dateinamen ohne Nummer; alte Adressen leitet `404.html` weiter (Tabelle `WEITERLEITUNGEN`).
 - **Präsentationen** behalten ihr eigenes Aussehen (kein `style.css`, kein `nav.js`) und öffnen sich darum
   immer in einem neuen Fenster; sonst gelten die Regeln der Site (`HOWTO-praesentationen.md`).

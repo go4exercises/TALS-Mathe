@@ -107,6 +107,12 @@ nicht auffindbar.
    in `.lp-pillen` je verweisende Themenseite eine Pille ohne Text davor, die auf den Abschnitt zeigt. Bedient es mehrere Fächer, steht die Kachel in
    jedem Fach einmal. Ohne Themenbereich unter
    `<h2 id="ausserhalb">Ausserhalb der Lerngebiete</h2>`.
+   **Vorschaubild** (seit 26.12.2026, aus Physik übernommen): gleich nach `a.karte` ein
+   `<img class="lp-bild" src="werkzeuge/bilder/<name>.jpg" width="480" height="270" alt="" loading="lazy">`, erzeugt mit
+   `node .claude/tools/build-sim-bilder.mjs <name>` (Aufgabe über `zufall`, Fensterbreite und Ausschnitt in der Tabelle `BILD`), danach ansehen. Reihenfolge der
+   Kacheln: je Themenbereich nach dem Aufbau der Themenseiten. Der Pre-Flight meldet ein fehlendes Bild als Fehler.
+   Eine Kachel, die auf eine Seite ausserhalb von `werkzeuge/` zeigt (Kurzserien, Ansatz-Trainer), bekommt ihr Bild
+   über die Tabelle `ZUSATZ` im selben Werkzeug; ein Trainer, der in mehreren Bereichen steht, zeigt überall dasselbe.
 2. **`scripts/build-seo.py`**, Tabelle `SEITEN`: Schlüssel `'werkzeuge/<name>.html'`,
    `typ='article'`, `lrt=['Werkzeug', …]`, Titel, Beschreibung 140–165 Zeichen, `themen`, `ort`
    (Footer-Ortszeile, z.B. `ort='Werkzeuge · Notationstrainer'`).
@@ -197,7 +203,7 @@ verschoben oder umbenannt:
 - [ ] `buildNav({ id: 'werkzeuge' })`, `pt-bereich` «WZ · Werkzeuge», Rücklink mit Anker
 - [ ] Daten in einer Struktur, jede Lösung in `python3` nachgerechnet
 - [ ] Bei gespeichertem Stand: eigener Schlüssel, `try/catch`, Zurücksetzen, Absatz in `rechtliches.html`
-- [ ] Kachel in `werkzeuge.html` (je Fach)
+- [ ] Kachel mit Vorschaubild in `werkzeuge.html` (je Fach)
 - [ ] `build-seo.py` `SEITEN` + zweimal laufen lassen
 - [ ] `build-suchindex.py` `ZUSATZSEITEN` + laufen lassen
 - [ ] Baustein «🛠 Werkzeug:» im passenden Abschnitt jeder verweisenden Themenseite

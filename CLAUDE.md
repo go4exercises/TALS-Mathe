@@ -44,7 +44,8 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   Übersicht (`simulationen.html`, `werkzeuge.html`), verlinkt aus dem Abschnitt der
   Themenseite, zu dem sie gehören (Baustein `🛠 Werkzeug:` / `🧪 Simulation:` in
   `.block-tipp`) — **nicht** am Seitenanfang und **nicht** auf den Kacheln von
-  `index.html`. Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`; der Pre-Flight
+  `index.html`. Jede Kachel der drei Übersichten (auch `praesentationen.html`) trägt seit 26.12.2026 ein Vorschaubild
+  `<ordner>/bilder/<name>.jpg` (480 × 270) aus `.claude/tools/build-sim-bilder.mjs`; fehlt eines, meldet der Pre-Flight einen Fehler. Anleitung: `HOWTO-simulationen.md`, `HOWTO-werkzeuge.md`; der Pre-Flight
   prüft mit `check_sim_wz`. **Extern gebaute Datei übernehmen** (eigenes Aussehen, sonst Site-Regeln, neues Tab):
   `HOWTO-werkzeuge.md` §9, gilt auch für Simulationen; der ganze Ablauf mit Prüfung als Skill `/einbau ../<Datei>.html`
   (auch für Präsentationen). Alte Adressen leitet `404.html` weiter (Tabelle `WEITERLEITUNGEN`).

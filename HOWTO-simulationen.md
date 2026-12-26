@@ -90,6 +90,10 @@ nicht auffindbar.
    zu mehreren Fächern, steht die Kachel in jedem Fach einmal. Ohne Themenbereich unter
    `<h2 id="ausserhalb">Ausserhalb der Lerngebiete</h2>`. Den Satz `.ue-leer` löschen,
    sobald die erste Kachel steht.
+   **Vorschaubild** (seit 26.12.2026, aus Physik übernommen): gleich nach `a.karte` ein
+   `<img class="lp-bild" src="simulationen/bilder/<name>.jpg" width="480" height="270" alt="" loading="lazy">`, erzeugt mit
+   `node .claude/tools/build-sim-bilder.mjs <name>` (Bühne und Ausschnitt in der Tabelle `BILD`), danach ansehen. Reihenfolge der
+   Kacheln: je Themenbereich nach dem Aufbau der Themenseiten. Der Pre-Flight meldet ein fehlendes Bild als Fehler.
 2. **`scripts/build-seo.py`**, Tabelle `SEITEN`: Schlüssel `'simulationen/<name>.html'`,
    `typ='article'`, `lrt='Simulation'`, Titel, Beschreibung 140–165 Zeichen, `themen`, `ort`
    (Footer-Ortszeile, z.B. `ort='Simulationen · ⟪Name⟫'`).
@@ -163,7 +167,7 @@ verschoben oder umbenannt:
 - [ ] `simulationen/<name>.html`, ohne Nummer, Einbindungen mit `../`, kein fremder Host
 - [ ] `buildNav({ id: 'simulationen' })`, `pt-bereich` «SIM · Simulationen», Rücklink mit Anker
 - [ ] 👁/💡-Hinweise, Werte in `python3` nachgerechnet
-- [ ] Kachel in `simulationen.html` (je Fach), `.ue-leer` entfernt
+- [ ] Kachel mit Vorschaubild in `simulationen.html` (je Fach), `.ue-leer` entfernt
 - [ ] `build-seo.py` `SEITEN` + zweimal laufen lassen
 - [ ] `build-suchindex.py` `ZUSATZSEITEN` + laufen lassen
 - [ ] Baustein «🧪 Simulation:» im passenden Abschnitt jeder verweisenden Themenseite

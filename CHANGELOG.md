@@ -109,6 +109,9 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Geändert
 
+- **Vorschaubilder auf den Übersichten** Simulationen, Werkzeuge und Präsentationen (aus Physik übernommen): je Kachel
+  ein kleines Bild der Seite (38 Bilder, 480 × 270, zusammen rund 420 kB), am Handy klein links neben dem Text.
+  Werkzeug `.claude/tools/build-sim-bilder.mjs`; der Pre-Flight meldet ein fehlendes Bild als Fehler.
 - **Präsentationen im Vollbild** (aus Physik übernommen): Der Folienindex blendet sich beim Wechsel ins Vollbild aus
   und kommt beim Verlassen im vorigen Zustand zurück, in allen 18.
 - `HOWTO-leitprogramme.md` §15: zwölf Fehlerklassen aus den Prüfungen nachgetragen (Klickfragen, erzeugte

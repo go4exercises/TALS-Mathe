@@ -99,7 +99,7 @@
 .lp-gl .lp-nr { background: var(--blau-hell); color: var(--blau); }
 .lp-sp .lp-nr { background: var(--lila-hell); color: var(--lila); }
 .lp-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-.karte-lp { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 6px; min-width: 0; min-height: 44px;
+.karte-lp { position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px;
   background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 10px 9px 10px 15px; overflow: hidden;
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
 .karte-lp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tinte-2); }
@@ -120,6 +120,13 @@
 /* Kachel der Kurzserien in der Farbe des Fachs, damit sie sich von den Trainern abhebt. */
 #kurzserien-gf { background: var(--blau-hell); border-color: var(--blau-rand); }
 #kurzserien-sf { background: var(--lila-hell); border-color: var(--lila-rand); }
+/* Vorschaubild oben auf der Kachel, randlos; der Link liegt darüber. */
+.lp-bild { display: block; width: calc(100% + 24px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -10px -9px 3px -15px; border-bottom: 1px solid var(--linie); }
+/* Handy: Bild klein links neben dem Text, sonst wird die Seite sehr lang */
+@media (max-width: 600px) {
+  .karte-lp { display: grid; grid-template-columns: 104px 1fr; column-gap: 11px; row-gap: 4px; align-content: center; }
+  .lp-bild { grid-row: 1 / span 3; align-self: center; width: 104px; margin: 0; border: 1px solid var(--linie); border-radius: 4px; }
+}
 </style>
 </head>
 <body>
@@ -142,6 +149,7 @@
 <div class="lp-kacheln">
   <div class="karte-lp" id="kurzserien-gf">
     <a href="kurzserien/grundlagenfach.html" class="karte" aria-label="Kurzserien Grundlagenfach"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/kurzserien-grundlagenfach.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Gemischte Kurzserien</div>
     <div class="lp-satz">Je zehn Serien mit Zeitlimit, ohne und mit Hilfsmitteln, aus allen Themenbereichen.</div>
   </div>
@@ -150,30 +158,35 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/rechentrainer.html" class="karte" aria-label="Werkzeug Rechentrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/rechentrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Rechentrainer</div>
     <div class="lp-satz">Kopfrechnen mit Fehlerdiagnose.</div>
     <div class="lp-pillen"><a href="grundlagen/g1-1-grundlagen.html#hierarchie" class="ts-link" title="Themenseite 1.1 Grundlagen">g1.1</a> <a href="grundlagen/g1-2-zahlen-grundoperationen.html#definition" class="ts-link" title="Themenseite 1.2 Zahlen und Grundoperationen">g1.2</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/strategietrainer.html" class="karte" aria-label="Werkzeug Strategietrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/strategietrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Strategietrainer</div>
     <div class="lp-satz">Den nächsten Lösungsschritt wählen.</div>
     <div class="lp-pillen"><a href="grundlagen/g1-3-algebraische-terme.html#faktorisieren" class="ts-link" title="Themenseite 1.3 Algebraische Terme">g1.3</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/termtrainer.html" class="karte" aria-label="Werkzeug Termtrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/termtrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Termtrainer</div>
     <div class="lp-satz">Terme umformen, faktorisieren, kürzen.</div>
     <div class="lp-pillen"><a href="grundlagen/g1-3-algebraische-terme.html#klammern" class="ts-link" title="Themenseite 1.3 Algebraische Terme">g1.3</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/gesetzetrainer.html" class="karte" aria-label="Werkzeug Gesetzetrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/gesetzetrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Gesetzetrainer</div>
     <div class="lp-satz">Potenz- und Wurzelgesetze üben.</div>
     <div class="lp-pillen"><a href="grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#potenzgesetze" class="ts-link" title="Themenseite 1.4 Zehnerpotenzen und Quadratwurzeln">g1.4</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/zehnerpotenztrainer.html" class="karte" aria-label="Werkzeug Zehnerpotenztrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/zehnerpotenztrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Zehnerpotenztrainer</div>
     <div class="lp-satz">Wissenschaftliche Notation, Vorsilben, Einheiten.</div>
     <div class="lp-pillen"><a href="grundlagen/g1-4-zehnerpotenzen-quadratwurzeln.html#wissenschaftlich" class="ts-link" title="Themenseite 1.4 Zehnerpotenzen und Quadratwurzeln">g1.4</a></div>
@@ -183,30 +196,35 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/notationstrainer.html" class="karte" aria-label="Werkzeug Notationstrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/notationstrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Notationstrainer</div>
     <div class="lp-satz">Lernkartei zu Lösungsmengen und Intervallen.</div>
     <div class="lp-pillen"><a href="grundlagen/g2-1-grundlagen.html#definition" class="ts-link" title="Themenseite 2.1 Grundlagen">g2.1</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/strategietrainer.html" class="karte" aria-label="Werkzeug Strategietrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/strategietrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Strategietrainer</div>
     <div class="lp-satz">Den nächsten Lösungsschritt wählen.</div>
     <div class="lp-pillen"><a href="grundlagen/g2-2a-lineare-gleichungen.html#verfahren" class="ts-link" title="Themenseite 2.2a Lineare Gleichungen">g2.2a</a> <a href="grundlagen/g2-2b-quadratische-gleichungen.html#verfahren" class="ts-link" title="Themenseite 2.2b Quadratische Gleichungen">g2.2b</a> <a href="grundlagen/g2-3-lineare-gleichungssysteme.html#verfahren" class="ts-link" title="Themenseite 2.3 Lineare Gleichungssysteme">g2.3</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/systemtrainer.html" class="karte" aria-label="Werkzeug Systemtrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/systemtrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Systemtrainer</div>
     <div class="lp-satz">Das Vorgehen bei Gleichungssystemen üben.</div>
     <div class="lp-pillen"><a href="grundlagen/g2-3-lineare-gleichungssysteme.html#verfahren" class="ts-link" title="Themenseite 2.3 Lineare Gleichungssysteme">g2.3</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/parametertrainer.html" class="karte" aria-label="Werkzeug Parametertrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/parametertrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Parametertrainer</div>
     <div class="lp-satz">Für welche Werte keine, eine oder zwei Lösungen?</div>
     <div class="lp-pillen"><a href="grundlagen/g2-2b-quadratische-gleichungen.html#parameter" class="ts-link" title="Themenseite 2.2b Quadratische Gleichungen">g2.2b</a> <a href="grundlagen/g3-3-quadratische-funktionen.html#diskriminante" class="ts-link" title="Themenseite 3.3 Quadratische Funktionen">g3.3</a></div>
   </div>
   <div class="karte-lp">
     <a href="grundlagen/g2-modellieren.html#trainer" class="karte" aria-label="Werkzeug Ansatz-Trainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/ansatz-trainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Ansatz-Trainer</div>
     <div class="lp-satz">Textaufgaben: deklarieren, dann bilanzieren.</div>
     <div class="lp-pillen"><a href="grundlagen/g2-modellieren.html#trainer" class="ts-link" title="Themenseite 2.M Textaufgaben modellieren">g2.M</a></div>
@@ -216,12 +234,14 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/parabeltrainer.html" class="karte" target="_blank" rel="noopener" aria-label="Werkzeug Geraden- und Parabeltrainer (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/parabeltrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Geraden- und Parabeltrainer</div>
     <div class="lp-satz">Graphen zeichnen und Gleichungen ablesen.</div>
     <div class="lp-pillen"><a href="grundlagen/g3-2-lineare-funktionen.html#gleichung-aufstellen" class="ts-link" title="Themenseite 3.2 Lineare Funktionen">g3.2</a> <a href="grundlagen/g3-3-quadratische-funktionen.html#darstellungen" class="ts-link" title="Themenseite 3.3 Quadratische Funktionen">g3.3</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/steckbrieftrainer.html" class="karte" aria-label="Werkzeug Steckbrieftrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/steckbrieftrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Steckbrieftrainer</div>
     <div class="lp-satz">Geraden und Parabeln aus Angaben aufstellen.</div>
     <div class="lp-pillen"><a href="grundlagen/g3-2-lineare-funktionen.html#gleichung-aufstellen" class="ts-link" title="Themenseite 3.2 Lineare Funktionen">g3.2</a> <a href="grundlagen/g3-3-quadratische-funktionen.html#aufstellen" class="ts-link" title="Themenseite 3.3 Quadratische Funktionen">g3.3</a></div>
@@ -231,6 +251,7 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/kennzahlentrainer.html" class="karte" aria-label="Werkzeug Kennzahlentrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/kennzahlentrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Kennzahlentrainer</div>
     <div class="lp-satz">Mittelwert, Median, Quartile, Boxplot.</div>
     <div class="lp-pillen"><a href="grundlagen/g4-2-diagramme.html#darstellungen" class="ts-link" title="Themenseite 4.2 Diagramme">g4.2</a> <a href="grundlagen/g4-3-masszahlen.html#darstellungen" class="ts-link" title="Themenseite 4.3 Masszahlen">g4.3</a></div>
@@ -240,18 +261,21 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/einheitskreistrainer.html" class="karte" aria-label="Werkzeug Einheitskreistrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/einheitskreistrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Einheitskreistrainer</div>
     <div class="lp-satz">Exakte Werte, Bogenmass, Gleichungen und Symmetrien.</div>
     <div class="lp-pillen"><a href="grundlagen/g5-1-grundlagen.html#darstellungen" class="ts-link" title="Themenseite 5.1 Grundlagen">g5.1</a> <a href="grundlagen/g5-4-einheitskreis.html#definition" class="ts-link" title="Themenseite 5.4 Einheitskreis">g5.4</a> <a href="grundlagen/g5-5-trigonometrische-gleichungen.html#schemata" class="ts-link" title="Themenseite 5.5 Trigonometrische Gleichungen">g5.5</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/winkeltrainer.html" class="karte" aria-label="Werkzeug Winkeltrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/winkeltrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Winkeltrainer</div>
     <div class="lp-satz">Fehlende Winkel bestimmen und begründen.</div>
     <div class="lp-pillen"><a href="grundlagen/g5-1-grundlagen.html#typen" class="ts-link" title="Themenseite 5.1 Grundlagen">g5.1</a> <a href="grundlagen/g5-2a-dreiecke.html#darstellungen" class="ts-link" title="Themenseite 5.2a Dreiecke">g5.2a</a> <a href="grundlagen/g5-2b-vierecke.html#typen" class="ts-link" title="Themenseite 5.2b Vierecke">g5.2b</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/kongruenztrainer.html" class="karte" aria-label="Werkzeug Kongruenztrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/kongruenztrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Kongruenztrainer</div>
     <div class="lp-satz">Kongruenzsatz, Anzahl Dreiecke, Sinus- oder Cosinussatz.</div>
     <div class="lp-pillen"><a href="grundlagen/g5-2a-dreiecke.html#kongruenz" class="ts-link" title="Themenseite 5.2a Dreiecke">g5.2a</a> <a href="grundlagen/g5-3-trigonometrische-berechnungen.html#strategie" class="ts-link" title="Themenseite 5.3 Trigonometrische Berechnungen">g5.3</a></div>
@@ -264,6 +288,7 @@
 <div class="lp-kacheln">
   <div class="karte-lp" id="kurzserien-sf">
     <a href="kurzserien/schwerpunktfach.html" class="karte" aria-label="Kurzserien Schwerpunktfach"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/kurzserien-schwerpunktfach.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Gemischte Kurzserien</div>
     <div class="lp-satz">Je zehn Serien mit Zeitlimit, ohne und mit Hilfsmitteln, aus allen Themenbereichen.</div>
   </div>
@@ -272,12 +297,14 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/termtrainer.html" class="karte" aria-label="Werkzeug Termtrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/termtrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Termtrainer</div>
     <div class="lp-satz">Terme umformen, faktorisieren, kürzen.</div>
     <div class="lp-pillen"><a href="schwerpunkt/s1-1-grundlagen.html#darstellungen" class="ts-link" title="Themenseite SF 1.1 Grundlagen">s1.1</a></div>
   </div>
   <div class="karte-lp">
     <a href="werkzeuge/gesetzetrainer.html" class="karte" aria-label="Werkzeug Gesetzetrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/gesetzetrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Gesetzetrainer</div>
     <div class="lp-satz">Potenzen, Wurzeln, Logarithmen üben.</div>
     <div class="lp-pillen"><a href="schwerpunkt/s1-2-potenzen.html#potenzgesetze" class="ts-link" title="Themenseite SF 1.2 Potenzen">s1.2</a> <a href="schwerpunkt/s1-3-logarithmen.html#logarithmengesetze" class="ts-link" title="Themenseite SF 1.3 Logarithmen">s1.3</a></div>
@@ -287,6 +314,7 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/strategietrainer.html" class="karte" aria-label="Werkzeug Strategietrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/strategietrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Strategietrainer</div>
     <div class="lp-satz">Den nächsten Lösungsschritt wählen.</div>
     <div class="lp-pillen"><a href="schwerpunkt/s2-2a-potenz-wurzel-rationale-gleichungen.html#typen" class="ts-link" title="Themenseite SF 2.2a Potenz-, Wurzel- und rationale Gleichungen">s2.2a</a></div>
@@ -296,6 +324,7 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/strategietrainer.html" class="karte" aria-label="Werkzeug Strategietrainer"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/strategietrainer.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Strategietrainer</div>
     <div class="lp-satz">Den nächsten Lösungsschritt wählen.</div>
     <div class="lp-pillen"><a href="schwerpunkt/s3-1-grundlagen.html#theorie" class="ts-link" title="Themenseite SF 3.1 Grundlagen">s3.1</a></div>
@@ -305,6 +334,7 @@
 <div class="lp-kacheln">
   <div class="karte-lp">
     <a href="werkzeuge/schraegbild-werkstatt.html" class="karte" target="_blank" rel="noopener" aria-label="Werkzeug Schrägbild-Werkstatt (öffnet in neuem Fenster)"></a>
+    <img class="lp-bild" src="werkzeuge/bilder/schraegbild-werkstatt.jpg" width="480" height="270" alt="" loading="lazy">
     <div class="lp-kopf">Schrägbild-Werkstatt</div>
     <div class="lp-satz">Körper zeichnen und prüfen lassen.</div>
     <div class="lp-pillen"><a href="schwerpunkt/s4-1-grundlagen.html#definition" class="ts-link" title="Themenseite SF 4.1 Grundlagen">s4.1</a><a href="schwerpunkt/s4-2a-prismen-zylinder.html#typen" class="ts-link" title="Themenseite SF 4.2a Prismen und Zylinder">s4.2a</a><a href="schwerpunkt/s4-2b-pyramiden-kegel-stuempfe.html#definition" class="ts-link" title="Themenseite SF 4.2b Pyramiden, Kegel und Stümpfe">s4.2b</a></div>

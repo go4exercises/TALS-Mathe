@@ -130,6 +130,10 @@ Eine Präsentation hängt an vier Stellen:
 1. **Übersicht** `praesentationen.html`, zwischen `<!-- PRAESENTATIONEN:ANFANG -->` und
    `<!-- PRAESENTATIONEN:ENDE -->`: eine Kachel nach Fach und Themenbereich, wie in `simulationen.html`,
    der Link mit `target="_blank" rel="noopener"` und `aria-label="Präsentation … (öffnet in neuem Fenster)"`.
+   **Vorschaubild** (seit 26.12.2026, aus Physik übernommen): gleich nach `a.karte` ein
+   `<img class="lp-bild" src="praesentationen/bilder/<name>.jpg" width="480" height="270" alt="" loading="lazy">`, erzeugt mit
+   `node .claude/tools/build-sim-bilder.mjs <name>` (Thema über `hash` (`#thema=N`), Schritte über `weiter(n)` in der Tabelle `BILD`), danach ansehen. Reihenfolge der
+   Kacheln: je Themenbereich nach dem Aufbau der Themenseiten. Der Pre-Flight meldet ein fehlendes Bild als Fehler.
 2. **`scripts/build-seo.py`**, Tabelle `SEITEN`: `'praesentationen/<name>.html'`, `typ='article'`,
    `lrt='Präsentation'`, Beschreibung 140–165 Zeichen, `ort='Präsentationen · <Titel>'`. Dann
    `python3 scripts/build-seo.py`, nach dem Commit ein zweites Mal.
@@ -185,7 +189,7 @@ umstellen.
 - [ ] CSS-Fallen: `svg`-Regeln eingeschränkt, Formeln in Flex-Leisten in `<span>`; Karoraster entfernt
 - [ ] Rücklink mit Anker auf der Titelfolie, Enter auf Links
 - [ ] Lösungen in `python3` nachgerechnet; bei Rechenkern: `KERN`-Marken und eigener Selbsttest im Pre-Flight
-- [ ] Kachel in `praesentationen.html`, `build-seo.py` (zweimal laufen lassen), `build-suchindex.py`
+- [ ] Kachel mit Vorschaubild in `praesentationen.html`, `build-seo.py` (zweimal laufen lassen), `build-suchindex.py`
 - [ ] Baustein «📽 Präsentation:» im Abschnitt jeder Themenseite, mit `target="_blank"`
 - [ ] Absatz in `praesentationen/CLAUDE.md`
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, jede Folie im Browser angesehen
