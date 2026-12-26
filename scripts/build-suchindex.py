@@ -426,6 +426,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Logarithmen', 'thema'),
     ('leitprogramme/potenzen-wurzeln.html', '▤',
      'Leitprogramm Potenzen und Wurzeln', 'thema'),
+    ('leitprogramme/gleichungen-strategie.html', '▤',
+     'Leitprogramm Gleichungen: Typ und Strategie', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

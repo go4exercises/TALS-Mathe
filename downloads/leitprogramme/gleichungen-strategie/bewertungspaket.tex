@@ -1,0 +1,187 @@
+% Bewertungspaket zum Gesamttest «Gleichungen: Typ und Strategie» (SP 2.1) — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py gleichungen-strategie).
+% Ganze Punkte je Teilschritt; Zahlen mit python3 nachgerechnet (26.12.2026, Fehlerwerte eingeschlossen:
+% scripts/lp/gleichungen-strategie/pruefe_zahlen.py). Aufbau, Auftrag an die KI und Folgefehler-Regel wie im
+% Bewertungspaket Struktur-Blick auf Terme.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Gleichungen: Typ und Strategie}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{2.1}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Lösungsweg, ohne dieses Paket. Der Taschenrechner ist erlaubt.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Gleichungen: Typ und Strategie» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G11 zuerst ab, was du in meiner Lösung liest — Lösungsweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten. Achte besonders auf Vorzeichen, Exponenten und Mengenklammern.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Zwei Ausnahmen: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt; und wo «Typische Fehler» für eine Folgezeile ausdrücklich 0 nennt, gilt 0. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll. Gleichwertige Schreibweisen zählen voll: Dezimalpunkt oder Dezimalkomma; $\mathbb{L} = \{9\}$ oder «$x = 9$»; $\mathbb{L} = \{-1;\ 5\}$ oder «$x = -1$ oder $x = 5$» oder «$x_1 = -1$, $x_2 = 5$», die Elemente in beliebiger Reihenfolge, mit Strichpunkt oder Komma getrennt; $\mathbb{L} = \{\,\}$ oder «keine Lösung» oder «leere Menge»; $L$ statt $\mathbb{L}$ und $D$ statt $\mathbb{D}$; $x \neq 5$ oder $\mathbb{D} = \mathbb{R} \setminus \{5\}$; $x \leq 3$ oder $]-\infty;\ 3]$ oder $(-\infty;\ 3]$; $x > 5$ oder $]5;\ \infty[$ oder $(5;\ \infty)$; andere Typnamen mit demselben Sinn («Bruchgleichung» für «rationale Gleichung», «x im Exponenten» für «Exponentialgleichung», «x in der Basis» für «Potenzgleichung», «Gleichung 1.~Grades» für «lineare Gleichung»). Zeilen mit \textbf{(E)} sind Ergebnispunkte für Ergebnisse direkt aus den Angaben: Das Ergebnis muss stimmen, ein Zwischenschritt ist nicht nötig. Zeilen mit «Folgezeile» bewerten Schritte aus eigenen Zwischenwerten: richtig weitergerechnet gibt den Punkt — ausser «Typische Fehler» nennt für diesen Fall ausdrücklich 0. Alle übrigen Zeilen bewerten den Schritt selbst, so wie er in der Musterlösung steht: Er muss stimmen.\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «negative Lösung vergessen», «nur ein Fall beim Betrag», «Probe fehlt» oder «Scheinlösung nicht erkannt»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 25) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{6\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Drei Arten von Zeilen, im ganzen Raster gleich:
+\textbf{(E)}~= Ergebnispunkt für ein Ergebnis direkt aus den Angaben — nur wenn es stimmt, nie als Folgepunkt; ein Zwischenschritt ist nicht nötig.
+\textbf{Folgezeile}~= Schritt aus eigenen Zwischenwerten: Wer mit einem eigenen falschen Zwischenwert richtig weiterrechnet, erhält den Punkt (ein Fehler wird nur einmal abgezogen).
+\textbf{Zeilen ohne Vermerk} bewerten den genannten Schritt selbst; er muss stimmen.
+\textbf{Ausnahme von der Folgezeile:} Nimmt der Fehler der Folgezeile die Arbeit ab (es bleibt nichts Gleichwertiges zu rechnen), gibt sie 0 — diese Fälle nennt «Typische Fehler» ausdrücklich.
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben; es ist kein zusätzlicher Abzug.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte —
+ausser die Zeile nennt ausdrücklich eine Aufteilung.
+\textbf{Ergebnis ohne Lösungsweg:} In G4, G7 und G8 gibt ein richtiges Schlussergebnis ohne jeden Lösungsweg nur den Punkt der letzten Zeile.
+\textbf{Taschenrechner:} Er ist im ganzen Test erlaubt. Ein Zwischenergebnis, das mit dem Rechner bestimmt ist (Logarithmus, Wertetabelle, Gleichungslöser), zählt wie ein von Hand gerechnetes, sofern die Zeile davor dasteht — zum Beispiel in G7 die Lösungen von $x^2 - 11x + 18 = 0$ oder in G4 der Wert der Potenz.
+
+\begin{lpaufgabe}{G1}{Typ und Methode}{3 P}
+\begin{raster}
+(a) & 1 & Die Potenz $5^2$ enthält kein $x$, sie ist die Zahl $25$: lineare Gleichung. Methode: nach $x$ auflösen (durch $25$ teilen). Der Typ ist nötig; als Methode zählt jedes Stichwort wie «umformen», «nach $x$ auflösen», «durch $25$ teilen», «Äquivalenzumformung» — oder an ihrer Stelle die Begründung «die Potenz enthält kein $x$».\\
+(b) & 1 & $x$ steht im Argument des Logarithmus: Logarithmusgleichung. Methode: als Potenz schreiben ($x - 4 = 10^1$). Typ \emph{und} Methode nötig; «entlogarithmieren» oder «10 hoch beide Seiten» zählt.\\
+(c) & 1 & $x$ steht im Nenner: rationale Gleichung. Methode: Definitionsmenge notieren, mit dem Nenner multiplizieren. Typ \emph{und} Methode nötig; «mal Nenner» ohne «Definitionsmenge» genügt.\\
+\end{raster}
+\fehler{(a) «Exponentialgleichung» oder «Potenzgleichung»: Zeile (a) 0, auch wenn «durch 25» dasteht — geprüft wird, dass eine Potenz ohne $x$ den Typ nicht ändert.
+(b) «Exponentialgleichung» oder als Methode «durch lg teilen»: Zeile (b) 0.
+(c) «linear»: Zeile (c) 0.
+Wer statt der Methode die Gleichung richtig löst ($x = 3$; $x = 14$; $x = 1$) und den Typ richtig nennt: Punkt geben.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Eigene Gleichungen}{2 P}
+\begin{raster}
+(a) & 1 & Zum Beispiel $x^2 = 9$, $x^4 = 81$ oder $x^6 = 729$. Jede Gleichung zählt, in der $x$ in der Basis einer Potenz mit geradem Exponenten steht und deren Lösungsmenge genau $\{-3;\ 3\}$ ist — auch mit Vorfaktor oder Summand ($2x^2 = 18$, $x^2 - 9 = 0$). Nachrechnen: $-3$ und $3$ einsetzen.\\
+(b) & 1 & Zum Beispiel $2^x = 8$, $3^x = 27$, $5^x = 125$ oder $10^x = 1000$. Jede Gleichung zählt, in der $x$ im Exponenten steht und deren einzige Lösung $3$ ist — auch mit weiteren Schichten ($2 \cdot 3^x = 54$). Nachrechnen: $3$ einsetzen.\\
+\end{raster}
+\fehler{(a) $x^3 = 27$ (ungerader Exponent: nur die Lösung $3$): Zeile (a) 0. $|x| = 3$ oder $(x - 3)(x + 3) = 0$ (richtige Lösungen, aber keine Potenzgleichung): Zeile (a) 0.
+(b) $x^3 = 27$ ($x$ steht in der Basis): Zeile (b) 0. $3^x = 9$ (Lösung $2$): Zeile (b) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Wie viele Lösungen?}{3 P}
+Je Zeile sind die Anzahl \emph{und} eine Begründung nötig. Als Begründung genügt ein Stichwort (gerader oder ungerader Exponent; eine Potenz von $2$ ist immer positiv) oder die ausgerechneten Lösungen.
+\begin{raster}
+(a) & 1 & Zwei Lösungen: Der Exponent ist gerade, die rechte Seite positiv ($x = \pm\sqrt[6]{50} \approx \pm 1.92$).\\
+(b) & 1 & Genau eine Lösung: Der Exponent ist ungerade ($x = -\sqrt[5]{50} \approx -2.19$).\\
+(c) & 1 & Keine Lösung: Eine Potenz von $2$ ist für jedes $x$ positiv.\\
+\end{raster}
+\fehler{(a) «eine» (negative Lösung vergessen) oder «sechs» (Exponent als Anzahl): Zeile (a) 0.
+(b) «keine» (wegen der negativen rechten Seite), «zwei» oder «fünf»: Zeile (b) 0.
+(c) «eine, nämlich $x = -3$»: Zeile (c) 0, denn $2^{-3} = \tfrac{1}{8}$, nicht $-8$.
+Richtige Anzahl ganz ohne Begründung: Zeile 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Schicht um Schicht}{2 P}
+\begin{raster}
+Logarithmus allein & 1 & Von aussen nach innen: $5 \cdot \log_3(x) = 10$, dann $\log_3(x) = 2$.\\
+Als Potenz & 1 & $x = 3^2 = 9$. Folgezeile: Wer zum eigenen Wert des Logarithmus richtig die Potenz bildet ($x = 3^{\text{eigener Wert}}$), erhält den Punkt.\\
+\end{raster}
+\fehler{$5 \cdot \log_3(x) = 2$ (minus statt plus): Zeile «Logarithmus allein» 0; daraus richtig $\log_3(x) = 0.4$ und $x = 3^{0.4} \approx 1.55$: Folgezeile 1.
+$x = 2^3 = 8$ (Basis und Exponent vertauscht) oder $x = 6$ (gerechnet $3 \cdot 2$): Zeile «Als Potenz» 0.
+$\log_3(5x) = 10$ oder $\log_3(x) = 10 - 5$ (den Faktor $5$ falsch behandelt): Zeile «Logarithmus allein» 0; richtig als Potenz geschrieben: Folgezeile 1.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Betragsgleichung}{1 P}
+\begin{raster}
+Lösungsmenge & 1\E & Zwei Fälle, $3x - 6 = 9$ oder $3x - 6 = -9$: $x = 5$ oder $x = -1$, $\mathbb{L} = \{-1;\ 5\}$.\\
+\end{raster}
+\fehler{Nur $\{5\}$ (ein Fall), $\{-5;\ 5\}$, $\{1;\ -5\}$ oder $\{-3;\ 15\}$ (nicht durch $3$ geteilt): 0 Punkte.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Definitionsbedingung}{2 P}
+\begin{raster}
+(a) & 1\E & Der Radikand ist nicht negativ, $6 - 2x \geq 0$: $x \leq 3$.\\
+(b) & 1\E & Das Argument ist positiv, $4x - 20 > 0$: $x > 5$.\\
+\end{raster}
+\fehler{(a) $x \geq 3$ (Zeichen nicht gedreht), $x < 3$ (Grenze ausgeschlossen), $x \leq -3$ oder $x \neq 3$: Zeile (a) 0.
+(b) $x \geq 5$ (Grenze eingeschlossen), $x \neq 5$ oder $x > -5$: Zeile (b) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Wurzelgleichung}{3 P}
+\begin{raster}
+Kandidaten & 1 & Quadrieren: $x + 7 = (x - 5)^2 = x^2 - 10x + 25$, also $x^2 - 11x + 18 = 0$, $(x - 2)(x - 9) = 0$. Kandidaten $2$ und $9$.\\
+Probe & 1 & In der Ausgangsgleichung, für beide Kandidaten: $x = 9$: $\sqrt{16} = 4$ und $9 - 5 = 4$ \checkmark. $x = 2$: $\sqrt{9} = 3 \neq -3$. Folgezeile zu den eigenen Kandidaten. Gleichwertig statt der Probe mit $2$: «Die rechte Seite $x - 5$ darf nicht negativ sein, also kommt nur $x \geq 5$ in Frage.»\\
+Lösungsmenge & 1 & $\mathbb{L} = \{9\}$. Folgezeile zur eigenen Probe.\\
+\end{raster}
+\fehler{Kandidaten $-2$ und $-9$ (Vorzeichen beim Faktorisieren): Zeile «Kandidaten» 0; die Proben richtig gemacht ($\sqrt{5} \neq -7$; für $-9$ ist die Wurzel nicht definiert) und $\{\,\}$ gefolgert: Folgezeilen je 1.
+$(x - 5)^2 = x^2 + 25$ gerechnet: Zeile «Kandidaten» 0; daraus $x^2 - x + 18 = 0$ ohne Lösung: Zeile «Probe» 0 (nichts zu prüfen), Zeile «Lösungsmenge» 1 für $\{\,\}$.
+\textbf{Probe fehlt:} Kandidaten richtig, keine Probe, $\mathbb{L} = \{2;\ 9\}$: Zeilen «Probe» und «Lösungsmenge» 0. Keine Probe, aber $\mathbb{L} = \{9\}$ ohne Begründung: Zeile «Probe» 0, Zeile «Lösungsmenge» 1. Probe nur für $9$, die $2$ ohne Begründung weggelassen: Zeile «Probe» 0, Zeile «Lösungsmenge» 1.
+Probe in der quadrierten Gleichung ($9 = 9$) und $\mathbb{L} = \{2;\ 9\}$: Zeile «Probe» 0, Zeile «Lösungsmenge» 0 (Ausnahme von der Folgezeile: Die Scheinlösung zu erkennen ist der Kern der Aufgabe).
+$\sqrt{9} = \pm 3$ gerechnet und $2$ behalten: Zeile «Probe» 0, Zeile «Lösungsmenge» 0.
+Nur $x = 9$ durch Probieren gefunden, ohne Kandidaten und ohne Aussage zu weiteren Lösungen: nur Zeile «Lösungsmenge» 1.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G8}{Nach dem Fahrplan}{3 P}
+\begin{raster}
+Definitionsmenge & 1 & Der Nenner ist nicht null: $\mathbb{D} = \mathbb{R} \setminus \{5\}$ (oder $x \neq 5$). Der Typname «rationale Gleichung» ist nicht nötig.\\
+Kandidaten & 1 & Mal $(x - 5)$: $x^2 = 25$. Kandidaten $5$ und $-5$. Beide nötig.\\
+Lösungsmenge & 1 & $5$ liegt nicht in $\mathbb{D}$: Scheinlösung. $-5$ liegt in $\mathbb{D}$; Probe: $\tfrac{25}{-10} = -2.5$ auf beiden Seiten \checkmark. $\mathbb{L} = \{-5\}$. Die Probe mit $-5$ ist nicht nötig, der Vergleich mit $\mathbb{D}$ genügt. Folgezeile zu den eigenen Kandidaten.\\
+\end{raster}
+\fehler{Nur der Kandidat $5$ (negative Lösung von $x^2 = 25$ vergessen): Zeile «Kandidaten» 0; daraus richtig $\mathbb{L} = \{\,\}$, weil $5$ nicht in $\mathbb{D}$ liegt: Folgezeile 1.
+$\mathbb{L} = \{-5;\ 5\}$: Zeile «Lösungsmenge» 0, auch wenn $\mathbb{D}$ richtig notiert ist (Ausnahme von der Folgezeile: Die Scheinlösung zu erkennen ist der Kern der Aufgabe).
+$\mathbb{D}$ nicht notiert, aber $5$ mit der Begründung «Nenner null» verworfen: Zeile «Definitionsmenge» 0, Zeile «Lösungsmenge» 1.
+$\mathbb{D} = \mathbb{R} \setminus \{-5\}$ (Vorzeichen): Zeile «Definitionsmenge» 0; damit folgerichtig $\mathbb{L} = \{5\}$: Zeile «Lösungsmenge» 0 (Einsetzen von $5$ zeigt den Nenner null).}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G9}{Eine Rechnung am Bild prüfen}{3 P}
+\begin{raster}
+(a) & 1 & Kurve und Gerade schneiden sich dreimal: Die Gleichung hat drei Lösungen, die Rechnung nennt nur zwei. Eine fehlt. Anzahl \emph{und} Schluss nötig.\\
+(b) & 1 & Es fehlt $x = 0$: Geteilt wurde durch $x$, und für $x = 0$ ist das eine Division durch null. Einsetzen: $0^3 = 0$ und $4 \cdot 0 = 0$ \checkmark. Die Zahl $0$ \emph{und} der Grund (durch $x$ geteilt, $x$ kann null sein) nötig; fehlt nur das Einsetzen: Punkt geben, aber anmerken.\\
+(c) & 1 & Alles auf eine Seite und ausklammern: $x^3 - 4x = 0$, $x\,(x^2 - 4) = 0$, also $x = 0$ oder $x^2 = 4$: $\mathbb{L} = \{-2;\ 0;\ 2\}$. Gleichwertig: $x\,(x - 2)(x + 2) = 0$.\\
+\end{raster}
+\fehler{(a) «zwei Lösungen» oder «die Rechnung stimmt»: Zeile (a) 0.
+(b) Eine andere Zahl als $0$ oder $0$ ohne Grund: Zeile (b) 0.
+(c) Wieder durch $x$ geteilt und $\{-2;\ 2\}$: Zeile (c) 0. Die drei Lösungen nur am Bild abgelesen und alle drei durch Einsetzen bestätigt ($(-2)^3 = -8 = 4 \cdot (-2)$, $0 = 0$, $2^3 = 8 = 4 \cdot 2$): Punkt geben; abgelesen ohne Einsetzen: Zeile (c) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{Eine Lösung einkreisen}{2 P}
+\begin{raster}
+(a) & 1 & $f(x) = 2^x - (5 - x)$, gleichwertig $f(x) = 2^x + x - 5$. $f(1) = -2$ und $f(2) = 1$: Das Vorzeichen wechselt, die Lösung liegt zwischen $1$ und $2$. Die Funktion, beide Werte \emph{und} der Schluss nötig. Mit umgekehrtem Vorzeichen, $f(x) = (5 - x) - 2^x$, sind es $2$ und $-1$: gleichwertig.\\
+(b) & 1 & Start $1$, Step $0.1$. $f(1.7) \approx -0.051$ und $f(1.8) \approx 0.282$: Die Lösung liegt zwischen $1.7$ und $1.8$. Start, Step, beide Zehntel \emph{und} beide Funktionswerte nötig (gerundet, zum Beispiel $-0.05$ und $0.28$, genügt). Gleichwertig: jeder Start von $0$ bis $1.7$, sofern die Tabelle $1.7$ und $1.8$ erreicht, und Step $0.1$ oder $0.01$. Folgezeile zum eigenen $f$ aus (a), wenn es zwischen zwei ganzen Zahlen das Vorzeichen wechselt.\\
+\end{raster}
+\fehler{(a) $f(x) = 2^x - 5 - x$ (Klammer vergessen): Die Tabelle zeigt $f(3) = 0$, aber $3$ löst die Gleichung nicht ($2^3 = 8$, $5 - 3 = 2$). Zeile (a) 0 und Zeile (b) 0 (Ausnahme von der Folgezeile: Es gibt keinen Vorzeichenwechsel einzukreisen).
+(a) Schluss «die Lösung liegt zwischen $-2$ und $1$» (Funktionswerte statt $x$-Werte): Zeile (a) 0.
+(b) Step $1$ beibehalten, Step $0.5$ oder $0.2$ (liefert die Zehntel $1.7$ und $1.8$ nicht beide) oder Start $2$: Zeile (b) 0.
+(b) Nur «$x \approx 1.7$» ohne die beiden Zehntel und ohne Funktionswerte: Zeile (b) 0. «Zwischen $1.7$ und $1.8$» mit dem genaueren Wert $x \approx 1.72$ aus einer feineren Tabelle statt der beiden Funktionswerte: Punkt geben.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G11}{Schachtel}{1 P}
+\begin{raster}
+Plausibilität & 1 & Nur $x = 6$ passt: Die Grundfläche hat dann die Seite $20 - 2 \cdot 6 = 8$ cm, und $8^2 = 64$ \checkmark. Für $x = 14$ wäre die Seite $20 - 28 = -8$ cm; mehr als $10$ cm lassen sich an jeder Ecke nicht wegschneiden. Die Zahl $6$ \emph{und} eine Begründung gegen $14$ nötig.\\
+\end{raster}
+\fehler{«Beide passen» oder «$14$»: 0 Punkte. «$6$» ohne Begründung: 0 Punkte. «$14$ ist zu gross» ohne weiteren Grund: Punkt geben, aber anmerken.}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+22 – 25 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+16 – 21 P & Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+10 – 15 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 9 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1, G2 $\to$ Kapitel 1 (Typ und Methode); G3, G4, G5 $\to$ Kapitel 2 (gerader und ungerader Exponent, Schicht um Schicht, Logarithmus als Potenz, Betrag); G6, G7, G8 $\to$ Kapitel 3 (Definitionsmenge, Scheinlösung nach dem Quadrieren und über die Definitionsmenge); G9, G10, G11 $\to$ Kapitel 4 (Bild, Wertetabelle, Plausibilität; die verlorene Lösung in G9 auch Kapitel 3. Fehlt in G7 die Lösung der quadratischen Gleichung: Leitprogramm Quadratische Gleichungen).}\\\bottomrule
+\end{tabularx}
+\end{document}

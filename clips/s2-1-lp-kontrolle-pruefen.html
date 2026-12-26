@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><title>Kontrollfragen: Überprüfen</title><style>
+@import url("../schriften.css");
+:root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#0d1418;overflow:hidden}
+#wrap{position:absolute;left:0;right:0;top:0;bottom:60px;overflow:hidden}
+:fullscreen #wrap{bottom:0} :fullscreen #ui{display:none}
+#stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;overflow:hidden;
+ background:var(--papier);color:var(--tinte);font-family:'Source Serif 4',Georgia,serif;transform-origin:center center}
+body.render #wrap{bottom:0} body.render #stage{left:0;top:0;transform:none!important}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;}
+#stage::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(120% 100% at 50% 40%,rgba(255,255,255,0) 55%,rgba(90,80,64,.09) 100%)}
+#rand{position:absolute;left:76px;top:0;bottom:0;width:3px}
+
+#kopf,#fuss{position:absolute;left:130px;right:100px;display:flex;justify-content:space-between;
+ align-items:baseline;font-family:'Source Sans 3',sans-serif;z-index:5}
+#kopf{top:46px;font-size:27px}
+#kopf .marke{font-weight:600;letter-spacing:.01em;color:var(--blau)}
+#kopf .bereich{color:var(--tinte);opacity:.55;letter-spacing:.07em;text-transform:uppercase;font-size:22px}
+#fuss{bottom:44px;font-size:21px;color:var(--tinte);opacity:.42}
+
+/* Bedingungsleiste: die Voraussetzung, auf der die Rechnung steht.
+   Sie liegt ausserhalb des Szenenflusses — darum kostet sie keine Zeile
+   und kann trotzdem stehen bleiben, solange sie gilt. Unterhalb des
+   Inhalts, oberhalb der Fusszeile. */
+#vorleiste{position:absolute;left:130px;right:100px;top:96px;
+ display:flex;justify-content:center;gap:14px;z-index:5;pointer-events:none}
+.vor{display:inline-flex;align-items:center;gap:.58em;
+ background:var(--f1w);border:1.5px solid var(--f1);border-radius:10px;
+ padding:7px 19px 8px;color:var(--tinte);font-size:30px;line-height:1.14;
+ box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.vor .vor-tag{font-family:'Source Sans 3',sans-serif;font-size:18px;font-weight:700;
+ letter-spacing:.13em;text-transform:uppercase;color:var(--f1);opacity:.95;
+ white-space:nowrap;align-self:center}
+.vor .vor-txt{white-space:nowrap}
+
+.l{position:absolute;will-change:opacity,transform}
+.l.flow{position:relative}
+.m{font-family:'Source Serif 4',Georgia,serif} .m i,i{font-style:italic}
+.hand{font-family:'Caveat',cursive;line-height:1.24}
+.sans{font-family:'Source Sans 3',system-ui,sans-serif}
+.huelle{display:flex;justify-content:flex-start}
+.mitte.huelle{justify-content:center}
+.huelle>span{white-space:nowrap}
+.f1,.f2,.f3,.f4{border-radius:7px;padding:0 .14em;margin:0 .02em}
+.f1{color:var(--f1);background:var(--f1w)}
+.f2{color:var(--f2);background:var(--f2w)}
+.f3{color:var(--f3);background:var(--f3w)}
+.f4{color:var(--f4);background:var(--f4w)}
+.dim{opacity:.62}
+.graf{line-height:0}
+.graf svg{display:inline-block;vertical-align:top}
+.ov{display:inline-block;line-height:1;padding-top:.07em;margin-top:.12em;border-top:3.5px solid currentColor}
+.row{display:flex;align-items:center;line-height:1.06;white-space:nowrap;gap:.26em}
+.mitte.row{justify-content:center}
+.fr{position:relative;z-index:1;display:inline-flex;flex-direction:column;align-items:center;
+ line-height:1.08;margin:0 .12em;vertical-align:middle}
+.fr>span:first-child{padding:0 .32em .07em}
+.fr>span:last-child{padding:.20em .32em 0;border-top:3.5px solid currentColor}
+.box{border:3.5px solid var(--tinte);border-radius:14px;padding:12px 30px;background:rgba(255,255,255,.62)}
+.boxg{border-color:var(--gruen);color:var(--gruen)}
+.karte{background:rgba(255,255,255,.70);border:2.5px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 26px}
+.strich{height:5px;background:var(--rot);border-radius:3px;transform-origin:left center}
+.lz{display:flex;align-items:baseline;gap:22px;margin-bottom:26px}
+.ln{color:var(--blau);font-weight:600;min-width:34px}
+.step{display:flex;align-items:flex-start;gap:18px;margin-bottom:34px}
+.num{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--blau);color:var(--papier);
+ font-family:'Source Sans 3',sans-serif;font-weight:600;font-size:31px;display:grid;place-items:center}
+.stxt{font-family:'Source Sans 3',sans-serif;font-size:31px;line-height:1.24;padding-top:7px}
+
+#ui{position:absolute;left:0;right:0;bottom:0;height:60px;display:flex;align-items:center;gap:18px;
+ padding:0 26px;background:rgba(13,20,24,.85);color:#e8eef2;font-family:system-ui,sans-serif;font-size:14px;z-index:99}
+body.render #ui{display:none}
+#bar{flex:1;height:8px;background:rgba(255,255,255,.18);border-radius:4px;overflow:hidden;cursor:pointer}
+#barf{height:100%;width:0;background:var(--gold)}
+#ui button{background:rgba(255,255,255,.12);color:#e8eef2;border:0;border-radius:7px;padding:7px 14px;
+ font-size:14px;cursor:pointer;white-space:nowrap}
+#tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+#tip{opacity:.6;white-space:nowrap}
+/* Auf dem Telefon gibt es weder Leertaste noch Pfeiltasten — der Hinweis
+   waere dort nur Text, der die 60px hohe Leiste sprengt. */
+@media (max-width:700px){#ui{gap:11px;padding:0 12px} #tip{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[],macros:{fa:['\\bbox[##ddeaf8,3px]{\\textcolor{##1a4f8a}{#1}}',1],fb:['\\bbox[##fdefd8,3px]{\\textcolor{##b85c00}{#1}}',1],fc:['\\bbox[##d8f0e2,3px]{\\textcolor{##1f6b3a}{#1}}',1],fd:['\\bbox[##fde8e8,3px]{\\textcolor{##9b1c1c}{#1}}',1]}},svg:{fontCache:'global'},options:{enableMenu:false}};</script><script src="../vendor/mathjax/tex-svg.js"></script></head><body>
+<div id="wrap"><div id="stage">
+
+<div id="kopf"><span class="marke">begreifbar.ch</span><span class="bereich">Gleichungen · Grundlagen</span></div>
+<div id="fuss"><span>Raphael Arnold Kohler</span><span>25.12.2026</span></div>
+<div class="l m row" data-at="1.00" data-out="13.16" data-anim="rise" style="left:150px;top:250px;font-size:50px"><span>\(\fa{|x - 2|} = \fb{0.5x + 1}\)</span></div>
+<div class="l hand" data-at="4.18" data-out="13.16" data-anim="rise" style="left:150px;top:345px;font-size:42px;color:var(--rot)">zwei Schnittpunkte, eine Lösung gefunden</div>
+<div class="l m row" data-at="6.38" data-out="13.16" data-anim="rise" style="left:150px;top:460px;font-size:50px"><span>\(2 - x = 0.5x + 1\)</span></div>
+<div class="l m row" data-at="10.56" data-out="13.16" data-anim="rise" style="left:150px;top:570px;font-size:52px"><span>\(\fc{\mathbb{L} = \left\{\tfrac{2}{3};\ 6\right\}}\)</span></div>
+<div class="l graf" data-at="0.05" data-out="13.16" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><line x1="8.0" y1="0" x2="8.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="70.0" y1="0" x2="70.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="132.0" y1="0" x2="132.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="194.0" y1="0" x2="194.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="256.0" y1="0" x2="256.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="318.0" y1="0" x2="318.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="380.0" y1="0" x2="380.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="442.0" y1="0" x2="442.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="504.0" y1="0" x2="504.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="566.0" y1="0" x2="566.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="628.0" y1="0" x2="628.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="690.0" y1="0" x2="690.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="752.0" y1="0" x2="752.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="752.0" x2="760" y2="752.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="669.3" x2="760" y2="669.3" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="586.7" x2="760" y2="586.7" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="504.0" x2="760" y2="504.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="421.3" x2="760" y2="421.3" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="338.7" x2="760" y2="338.7" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="256.0" x2="760" y2="256.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="173.3" x2="760" y2="173.3" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="90.7" x2="760" y2="90.7" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="8.0" x2="760" y2="8.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="586.7" x2="760" y2="586.7" stroke="#1c1a17" stroke-width="3"/><line x1="194.0" y1="760" x2="194.0" y2="0" stroke="#1c1a17" stroke-width="3"/><polygon points="760.0,586.7 742.0,577.7 742.0,595.7" fill="#1c1a17"/><polygon points="194.0,0 185.0,18 203.0,18" fill="#1c1a17"/><text x="734.0" y="572.7" font-size="26" font-style="italic" fill="#1c1a17">x</text><text x="208.0" y="26" font-size="26" font-style="italic" fill="#1c1a17">y</text><line x1="8.0" y1="579.7" x2="8.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="8.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−3</text><line x1="70.0" y1="579.7" x2="70.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="70.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="132.0" y1="579.7" x2="132.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="132.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−1</text><line x1="256.0" y1="579.7" x2="256.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="256.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">1</text><line x1="318.0" y1="579.7" x2="318.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="318.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">2</text><line x1="380.0" y1="579.7" x2="380.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="380.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">3</text><line x1="442.0" y1="579.7" x2="442.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="442.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">4</text><line x1="504.0" y1="579.7" x2="504.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="504.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">5</text><line x1="566.0" y1="579.7" x2="566.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="566.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">6</text><line x1="628.0" y1="579.7" x2="628.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="628.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">7</text><line x1="690.0" y1="579.7" x2="690.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="690.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">8</text><line x1="752.0" y1="579.7" x2="752.0" y2="593.7" stroke="#1c1a17" stroke-width="2.5"/><text x="752.0" y="618.7" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">9</text><line x1="187.0" y1="752.0" x2="201.0" y2="752.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="760.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="187.0" y1="669.3" x2="201.0" y2="669.3" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="677.3" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−1</text><line x1="187.0" y1="504.0" x2="201.0" y2="504.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="512.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">1</text><line x1="187.0" y1="421.3" x2="201.0" y2="421.3" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="429.3" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">2</text><line x1="187.0" y1="338.7" x2="201.0" y2="338.7" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="346.7" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">3</text><line x1="187.0" y1="256.0" x2="201.0" y2="256.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="264.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">4</text><line x1="187.0" y1="173.3" x2="201.0" y2="173.3" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="181.3" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">5</text><line x1="187.0" y1="90.7" x2="201.0" y2="90.7" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="98.7" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">6</text><line x1="187.0" y1="8.0" x2="201.0" y2="8.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="16.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">7</text><polyline points="8.0,173.3 9.5,175.4 11.1,177.5 12.7,179.5 14.2,181.6 15.8,183.7 17.3,185.7 18.8,187.8 20.4,189.9 22.0,191.9 23.5,194.0 25.0,196.1 26.6,198.1 28.2,200.2 29.7,202.3 31.2,204.3 32.8,206.4 34.3,208.5 35.9,210.5 37.5,212.6 39.0,214.7 40.5,216.7 42.1,218.8 43.7,220.9 45.2,222.9 46.8,225.0 48.3,227.1 49.8,229.1 51.4,231.2 53.0,233.3 54.5,235.3 56.0,237.4 57.6,239.5 59.2,241.5 60.7,243.6 62.2,245.7 63.8,247.7 65.3,249.8 66.9,251.9 68.5,253.9 70.0,256.0 71.5,258.1 73.1,260.1 74.7,262.2 76.2,264.3 77.8,266.3 79.3,268.4 80.8,270.5 82.4,272.5 84.0,274.6 85.5,276.7 87.0,278.7 88.6,280.8 90.1,282.9 91.7,284.9 93.2,287.0 94.8,289.1 96.4,291.1 97.9,293.2 99.5,295.3 101.0,297.3 102.5,299.4 104.1,301.5 105.7,303.5 107.2,305.6 108.8,307.7 110.3,309.7 111.9,311.8 113.4,313.9 115.0,315.9 116.5,318.0 118.0,320.1 119.6,322.1 121.1,324.2 122.7,326.3 124.2,328.3 125.8,330.4 127.4,332.5 128.9,334.5 130.4,336.6 132.0,338.7 133.5,340.7 135.1,342.8 136.7,344.9 138.2,346.9 139.8,349.0 141.3,351.1 142.8,353.1 144.4,355.2 146.0,357.3 147.5,359.3 149.0,361.4 150.6,363.5 152.2,365.5 153.7,367.6 155.2,369.7 156.8,371.7 158.3,373.8 159.9,375.9 161.5,377.9 163.0,380.0 164.6,382.1 166.1,384.1 167.7,386.2 169.2,388.3 170.8,390.3 172.3,392.4 173.8,394.5 175.4,396.5 176.9,398.6 178.5,400.7 180.0,402.7 181.6,404.8 183.2,406.9 184.7,408.9 186.2,411.0 187.8,413.1 189.3,415.1 190.9,417.2 192.5,419.3 194.0,421.3 195.5,423.4 197.1,425.5 198.7,427.5 200.2,429.6 201.8,431.7 203.3,433.7 204.8,435.8 206.4,437.9 207.9,439.9 209.5,442.0 211.0,444.1 212.6,446.1 214.2,448.2 215.7,450.3 217.2,452.3 218.8,454.4 220.3,456.5 221.9,458.5 223.5,460.6 225.0,462.7 226.6,464.7 228.1,466.8 229.7,468.9 231.2,470.9 232.8,473.0 234.3,475.1 235.8,477.1 237.4,479.2 239.0,481.3 240.5,483.3 242.0,485.4 243.6,487.5 245.2,489.5 246.7,491.6 248.2,493.7 249.8,495.7 251.3,497.8 252.9,499.9 254.4,501.9 256.0,504.0 257.6,506.1 259.1,508.1 260.6,510.2 262.2,512.3 263.8,514.3 265.3,516.4 266.8,518.5 268.4,520.5 269.9,522.6 271.5,524.7 273.1,526.7 274.6,528.8 276.1,530.9 277.7,532.9 279.2,535.0 280.8,537.1 282.3,539.1 283.9,541.2 285.4,543.3 287.0,545.3 288.6,547.4 290.1,549.5 291.7,551.5 293.2,553.6 294.8,555.7 296.3,557.7 297.9,559.8 299.4,561.9 300.9,563.9 302.5,566.0 304.1,568.1 305.6,570.1 307.2,572.2 308.7,574.3 310.2,576.3 311.8,578.4 313.3,580.5 314.9,582.5 316.4,584.6 318.0,586.7 319.6,584.6 321.1,582.5 322.6,580.5 324.2,578.4 325.8,576.3 327.3,574.3 328.8,572.2 330.4,570.1 331.9,568.1 333.5,566.0 335.1,563.9 336.6,561.9 338.2,559.8 339.7,557.7 341.2,555.7 342.8,553.6 344.4,551.5 345.9,549.5 347.4,547.4 349.0,545.3 350.6,543.3 352.1,541.2 353.7,539.1 355.2,537.1 356.8,535.0 358.3,532.9 359.8,530.9 361.4,528.8 362.9,526.7 364.5,524.7 366.1,522.6 367.6,520.5 369.1,518.5 370.7,516.4 372.2,514.3 373.8,512.3 375.3,510.2 376.9,508.1 378.4,506.1 380.0,504.0 381.6,501.9 383.1,499.9 384.6,497.8 386.2,495.7 387.8,493.7 389.3,491.6 390.8,489.5 392.4,487.5 393.9,485.4 395.5,483.3 397.1,481.3 398.6,479.2 400.2,477.1 401.7,475.1 403.2,473.0 404.8,470.9 406.3,468.9 407.9,466.8 409.4,464.7 411.0,462.7 412.6,460.6 414.1,458.5 415.7,456.5 417.2,454.4 418.8,452.3 420.3,450.3 421.9,448.2 423.4,446.1 424.9,444.1 426.5,442.0 428.1,439.9 429.6,437.9 431.1,435.8 432.7,433.7 434.2,431.7 435.8,429.6 437.3,427.5 438.9,425.5 440.4,423.4 442.0,421.3 443.6,419.3 445.1,417.2 446.7,415.1 448.2,413.1 449.8,411.0 451.3,408.9 452.8,406.9 454.4,404.8 455.9,402.7 457.5,400.7 459.1,398.6 460.6,396.5 462.2,394.5 463.7,392.4 465.2,390.3 466.8,388.3 468.4,386.2 469.9,384.1 471.4,382.1 473.0,380.0 474.6,377.9 476.1,375.9 477.6,373.8 479.2,371.7 480.8,369.7 482.3,367.6 483.8,365.5 485.4,363.5 486.9,361.4 488.5,359.3 490.1,357.3 491.6,355.2 493.2,353.1 494.7,351.1 496.2,349.0 497.8,346.9 499.3,344.9 500.9,342.8 502.4,340.7 504.0,338.7 505.6,336.6 507.1,334.5 508.6,332.5 510.2,330.4 511.8,328.3 513.3,326.3 514.9,324.2 516.4,322.1 518.0,320.1 519.5,318.0 521.0,315.9 522.6,313.9 524.1,311.8 525.7,309.7 527.2,307.7 528.8,305.6 530.4,303.5 531.9,301.5 533.4,299.4 535.0,297.3 536.6,295.3 538.1,293.2 539.6,291.1 541.2,289.1 542.8,287.0 544.3,284.9 545.9,282.9 547.4,280.8 548.9,278.7 550.5,276.7 552.1,274.6 553.6,272.5 555.1,270.5 556.7,268.4 558.2,266.3 559.8,264.3 561.4,262.2 562.9,260.1 564.5,258.1 566.0,256.0 567.5,253.9 569.1,251.9 570.6,249.8 572.2,247.7 573.8,245.7 575.3,243.6 576.9,241.5 578.4,239.5 579.9,237.4 581.5,235.3 583.1,233.3 584.6,231.2 586.1,229.1 587.7,227.1 589.2,225.0 590.8,222.9 592.4,220.9 593.9,218.8 595.4,216.7 597.0,214.7 598.6,212.6 600.1,210.5 601.6,208.5 603.2,206.4 604.8,204.3 606.3,202.3 607.9,200.2 609.4,198.1 611.0,196.1 612.5,194.0 614.0,191.9 615.6,189.9 617.1,187.8 618.7,185.7 620.2,183.7 621.8,181.6 623.4,179.5 624.9,177.5 626.4,175.4 628.0,173.3 629.6,171.3 631.1,169.2 632.6,167.1 634.2,165.1 635.8,163.0 637.3,160.9 638.9,158.9 640.4,156.8 641.9,154.7 643.5,152.7 645.1,150.6 646.6,148.5 648.1,146.5 649.7,144.4 651.2,142.3 652.8,140.3 654.4,138.2 655.9,136.1 657.5,134.1 659.0,132.0 660.5,129.9 662.1,127.9 663.6,125.8 665.2,123.7 666.8,121.7 668.3,119.6 669.9,117.5 671.4,115.5 672.9,113.4 674.5,111.3 676.1,109.3 677.6,107.2 679.1,105.1 680.7,103.1 682.2,101.0 683.8,98.9 685.4,96.9 686.9,94.8 688.4,92.7 690.0,90.7 691.6,88.6 693.1,86.5 694.6,84.5 696.2,82.4 697.8,80.3 699.3,78.3 700.9,76.2 702.4,74.1 704.0,72.1 705.5,70.0 707.0,67.9 708.6,65.9 710.1,63.8 711.7,61.7 713.2,59.7 714.8,57.6 716.4,55.5 717.9,53.5 719.4,51.4 721.0,49.3 722.6,47.3 724.1,45.2 725.6,43.1 727.2,41.1 728.8,39.0 730.3,36.9 731.9,34.9 733.4,32.8 734.9,30.7 736.5,28.7 738.1,26.6 739.6,24.5 741.1,22.5 742.7,20.4 744.2,18.3 745.8,16.3 747.4,14.2 748.9,12.1 750.5,10.1 752.0,8.0" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><polyline points="8.0,628.0 9.5,627.0 11.1,625.9 12.7,624.9 14.2,623.9 15.8,622.8 17.3,621.8 18.8,620.8 20.4,619.7 22.0,618.7 23.5,617.7 25.0,616.6 26.6,615.6 28.2,614.6 29.7,613.5 31.2,612.5 32.8,611.5 34.3,610.4 35.9,609.4 37.5,608.4 39.0,607.3 40.5,606.3 42.1,605.3 43.7,604.2 45.2,603.2 46.8,602.2 48.3,601.1 49.8,600.1 51.4,599.1 53.0,598.0 54.5,597.0 56.0,596.0 57.6,594.9 59.2,593.9 60.7,592.9 62.2,591.8 63.8,590.8 65.3,589.8 66.9,588.7 68.5,587.7 70.0,586.7 71.5,585.6 73.1,584.6 74.7,583.6 76.2,582.5 77.8,581.5 79.3,580.5 80.8,579.4 82.4,578.4 84.0,577.4 85.5,576.3 87.0,575.3 88.6,574.3 90.1,573.2 91.7,572.2 93.2,571.2 94.8,570.1 96.4,569.1 97.9,568.1 99.5,567.0 101.0,566.0 102.5,565.0 104.1,563.9 105.7,562.9 107.2,561.9 108.8,560.8 110.3,559.8 111.9,558.8 113.4,557.7 115.0,556.7 116.5,555.7 118.0,554.6 119.6,553.6 121.1,552.6 122.7,551.5 124.2,550.5 125.8,549.5 127.4,548.4 128.9,547.4 130.4,546.4 132.0,545.3 133.5,544.3 135.1,543.3 136.7,542.2 138.2,541.2 139.8,540.2 141.3,539.1 142.8,538.1 144.4,537.1 146.0,536.0 147.5,535.0 149.0,534.0 150.6,532.9 152.2,531.9 153.7,530.9 155.2,529.8 156.8,528.8 158.3,527.8 159.9,526.7 161.5,525.7 163.0,524.7 164.6,523.6 166.1,522.6 167.7,521.6 169.2,520.5 170.8,519.5 172.3,518.5 173.8,517.4 175.4,516.4 176.9,515.4 178.5,514.3 180.0,513.3 181.6,512.3 183.2,511.2 184.7,510.2 186.2,509.2 187.8,508.1 189.3,507.1 190.9,506.1 192.5,505.0 194.0,504.0 195.5,503.0 197.1,501.9 198.7,500.9 200.2,499.9 201.8,498.8 203.3,497.8 204.8,496.8 206.4,495.7 207.9,494.7 209.5,493.7 211.0,492.6 212.6,491.6 214.2,490.6 215.7,489.5 217.2,488.5 218.8,487.5 220.3,486.4 221.9,485.4 223.5,484.4 225.0,483.3 226.6,482.3 228.1,481.3 229.7,480.2 231.2,479.2 232.8,478.2 234.3,477.1 235.8,476.1 237.4,475.1 239.0,474.0 240.5,473.0 242.0,472.0 243.6,470.9 245.2,469.9 246.7,468.9 248.2,467.8 249.8,466.8 251.3,465.8 252.9,464.7 254.4,463.7 256.0,462.7 257.6,461.6 259.1,460.6 260.6,459.6 262.2,458.5 263.8,457.5 265.3,456.5 266.8,455.4 268.4,454.4 269.9,453.4 271.5,452.3 273.1,451.3 274.6,450.3 276.1,449.2 277.7,448.2 279.2,447.2 280.8,446.1 282.3,445.1 283.9,444.1 285.4,443.0 287.0,442.0 288.6,441.0 290.1,439.9 291.7,438.9 293.2,437.9 294.8,436.8 296.3,435.8 297.9,434.8 299.4,433.7 300.9,432.7 302.5,431.7 304.1,430.6 305.6,429.6 307.2,428.6 308.7,427.5 310.2,426.5 311.8,425.5 313.3,424.4 314.9,423.4 316.4,422.4 318.0,421.3 319.6,420.3 321.1,419.3 322.6,418.2 324.2,417.2 325.8,416.2 327.3,415.1 328.8,414.1 330.4,413.1 331.9,412.0 333.5,411.0 335.1,410.0 336.6,408.9 338.2,407.9 339.7,406.9 341.2,405.8 342.8,404.8 344.4,403.8 345.9,402.7 347.4,401.7 349.0,400.7 350.6,399.6 352.1,398.6 353.7,397.6 355.2,396.5 356.8,395.5 358.3,394.5 359.8,393.4 361.4,392.4 362.9,391.4 364.5,390.3 366.1,389.3 367.6,388.3 369.1,387.2 370.7,386.2 372.2,385.2 373.8,384.1 375.3,383.1 376.9,382.1 378.4,381.0 380.0,380.0 381.6,379.0 383.1,377.9 384.6,376.9 386.2,375.9 387.8,374.8 389.3,373.8 390.8,372.8 392.4,371.7 393.9,370.7 395.5,369.7 397.1,368.6 398.6,367.6 400.2,366.6 401.7,365.5 403.2,364.5 404.8,363.5 406.3,362.4 407.9,361.4 409.4,360.4 411.0,359.3 412.6,358.3 414.1,357.3 415.7,356.2 417.2,355.2 418.8,354.2 420.3,353.1 421.9,352.1 423.4,351.1 424.9,350.0 426.5,349.0 428.1,348.0 429.6,346.9 431.1,345.9 432.7,344.9 434.2,343.8 435.8,342.8 437.3,341.8 438.9,340.7 440.4,339.7 442.0,338.7 443.6,337.6 445.1,336.6 446.7,335.6 448.2,334.5 449.8,333.5 451.3,332.5 452.8,331.4 454.4,330.4 455.9,329.4 457.5,328.3 459.1,327.3 460.6,326.3 462.2,325.2 463.7,324.2 465.2,323.2 466.8,322.1 468.4,321.1 469.9,320.1 471.4,319.0 473.0,318.0 474.6,317.0 476.1,315.9 477.6,314.9 479.2,313.9 480.8,312.8 482.3,311.8 483.8,310.8 485.4,309.7 486.9,308.7 488.5,307.7 490.1,306.6 491.6,305.6 493.2,304.6 494.7,303.5 496.2,302.5 497.8,301.5 499.3,300.4 500.9,299.4 502.4,298.4 504.0,297.3 505.6,296.3 507.1,295.3 508.6,294.2 510.2,293.2 511.8,292.2 513.3,291.1 514.9,290.1 516.4,289.1 518.0,288.0 519.5,287.0 521.0,286.0 522.6,284.9 524.1,283.9 525.7,282.9 527.2,281.8 528.8,280.8 530.4,279.8 531.9,278.7 533.4,277.7 535.0,276.7 536.6,275.6 538.1,274.6 539.6,273.6 541.2,272.5 542.8,271.5 544.3,270.5 545.9,269.4 547.4,268.4 548.9,267.4 550.5,266.3 552.1,265.3 553.6,264.3 555.1,263.2 556.7,262.2 558.2,261.2 559.8,260.1 561.4,259.1 562.9,258.1 564.5,257.0 566.0,256.0 567.5,255.0 569.1,253.9 570.6,252.9 572.2,251.9 573.8,250.8 575.3,249.8 576.9,248.8 578.4,247.7 579.9,246.7 581.5,245.7 583.1,244.6 584.6,243.6 586.1,242.6 587.7,241.5 589.2,240.5 590.8,239.5 592.4,238.4 593.9,237.4 595.4,236.4 597.0,235.3 598.6,234.3 600.1,233.3 601.6,232.2 603.2,231.2 604.8,230.2 606.3,229.1 607.9,228.1 609.4,227.1 611.0,226.0 612.5,225.0 614.0,224.0 615.6,222.9 617.1,221.9 618.7,220.9 620.2,219.8 621.8,218.8 623.4,217.8 624.9,216.7 626.4,215.7 628.0,214.7 629.6,213.6 631.1,212.6 632.6,211.6 634.2,210.5 635.8,209.5 637.3,208.5 638.9,207.4 640.4,206.4 641.9,205.4 643.5,204.3 645.1,203.3 646.6,202.3 648.1,201.2 649.7,200.2 651.2,199.2 652.8,198.1 654.4,197.1 655.9,196.1 657.5,195.0 659.0,194.0 660.5,193.0 662.1,191.9 663.6,190.9 665.2,189.9 666.8,188.8 668.3,187.8 669.9,186.8 671.4,185.7 672.9,184.7 674.5,183.7 676.1,182.6 677.6,181.6 679.1,180.6 680.7,179.5 682.2,178.5 683.8,177.5 685.4,176.4 686.9,175.4 688.4,174.4 690.0,173.3 691.6,172.3 693.1,171.3 694.6,170.2 696.2,169.2 697.8,168.2 699.3,167.1 700.9,166.1 702.4,165.1 704.0,164.0 705.5,163.0 707.0,162.0 708.6,160.9 710.1,159.9 711.7,158.9 713.2,157.8 714.8,156.8 716.4,155.8 717.9,154.7 719.4,153.7 721.0,152.7 722.6,151.6 724.1,150.6 725.6,149.6 727.2,148.5 728.8,147.5 730.3,146.5 731.9,145.4 733.4,144.4 734.9,143.4 736.5,142.3 738.1,141.3 739.6,140.3 741.1,139.2 742.7,138.2 744.2,137.2 745.8,136.1 747.4,135.1 748.9,134.1 750.5,133.0 752.0,132.0" fill="none" stroke="#b85c00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><g class="zt" data-ein="4.18"><circle cx="566.0" cy="256.0" r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle cx="566.0" cy="256.0" r="5" fill="#1f6b3a"/><text x="572.2" y="322.1" font-size="29" font-weight="600" fill="#1f6b3a" text-anchor="start">(6 | 4)</text></g><g class="zt" data-ein="10.56"><circle cx="235.3" cy="476.4" r="11" fill="#f8f6f1" stroke="#1f6b3a" stroke-width="3.5"/><circle cx="235.3" cy="476.4" r="5" fill="#1f6b3a"/></g><path data-fenster="-3,9,-2,7,760,760,8" d="" fill="none"/></svg></div>
+<div class="l m row" data-at="14.16" data-out="21.41" data-anim="rise" style="left:150px;top:260px;font-size:52px"><span>\(f(x) = x^3 + x - 5\)</span></div>
+<div class="l m row" data-at="14.76" data-out="21.41" data-anim="rise" style="left:150px;top:370px;font-size:52px"><span>\(f(1) = -3 \qquad f(2) = 5\)</span></div>
+<div class="l hand" data-at="16.87" data-out="21.41" data-anim="rise" style="left:150px;top:480px;font-size:42px;color:var(--gruen)">Vorzeichenwechsel: Lösung zwischen \(1\) und \(2\)</div>
+<div class="l graf" data-at="14.16" data-out="21.41" data-anim="fade" style="left:1010px;top:175px"><svg width="760" height="760" viewBox="0 0 760 760"><line x1="8.0" y1="0" x2="8.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="194.0" y1="0" x2="194.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="380.0" y1="0" x2="380.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="566.0" y1="0" x2="566.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="752.0" y1="0" x2="752.0" y2="760" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="752.0" x2="760" y2="752.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="690.0" x2="760" y2="690.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="628.0" x2="760" y2="628.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="566.0" x2="760" y2="566.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="504.0" x2="760" y2="504.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="442.0" x2="760" y2="442.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="380.0" x2="760" y2="380.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="318.0" x2="760" y2="318.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="256.0" x2="760" y2="256.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="194.0" x2="760" y2="194.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="132.0" x2="760" y2="132.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="70.0" x2="760" y2="70.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="8.0" x2="760" y2="8.0" stroke="#1c1a17" stroke-opacity=".13" stroke-width="1.5"/><line x1="0" y1="380.0" x2="760" y2="380.0" stroke="#1c1a17" stroke-width="3"/><line x1="194.0" y1="760" x2="194.0" y2="0" stroke="#1c1a17" stroke-width="3"/><polygon points="760.0,380.0 742.0,371.0 742.0,389.0" fill="#1c1a17"/><polygon points="194.0,0 185.0,18 203.0,18" fill="#1c1a17"/><text x="734.0" y="366.0" font-size="26" font-style="italic" fill="#1c1a17">x</text><text x="208.0" y="26" font-size="26" font-style="italic" fill="#1c1a17">y</text><line x1="8.0" y1="373.0" x2="8.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="8.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">−1</text><line x1="380.0" y1="373.0" x2="380.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="380.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">1</text><line x1="566.0" y1="373.0" x2="566.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="566.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">2</text><line x1="752.0" y1="373.0" x2="752.0" y2="387.0" stroke="#1c1a17" stroke-width="2.5"/><text x="752.0" y="412.0" font-size="22" text-anchor="middle" fill="#1c1a17" fill-opacity=".75">3</text><line x1="187.0" y1="752.0" x2="201.0" y2="752.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="760.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−6</text><line x1="187.0" y1="690.0" x2="201.0" y2="690.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="698.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−5</text><line x1="187.0" y1="628.0" x2="201.0" y2="628.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="636.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−4</text><line x1="187.0" y1="566.0" x2="201.0" y2="566.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="574.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−3</text><line x1="187.0" y1="504.0" x2="201.0" y2="504.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="512.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−2</text><line x1="187.0" y1="442.0" x2="201.0" y2="442.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="450.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">−1</text><line x1="187.0" y1="318.0" x2="201.0" y2="318.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="326.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">1</text><line x1="187.0" y1="256.0" x2="201.0" y2="256.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="264.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">2</text><line x1="187.0" y1="194.0" x2="201.0" y2="194.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="202.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">3</text><line x1="187.0" y1="132.0" x2="201.0" y2="132.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="140.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">4</text><line x1="187.0" y1="70.0" x2="201.0" y2="70.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="78.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">5</text><line x1="187.0" y1="8.0" x2="201.0" y2="8.0" stroke="#1c1a17" stroke-width="2.5"/><text x="181.0" y="16.0" font-size="22" text-anchor="end" fill="#1c1a17" fill-opacity=".75">6</text><g class="zt" data-ein="16.87"><polyline points="68.4,750.9 70.0,749.7 71.6,748.5 73.1,747.3 74.7,746.2 76.2,745.0 77.8,743.9 79.3,742.8 80.8,741.7 82.4,740.6 84.0,739.5 85.5,738.5 87.1,737.4 88.6,736.4 90.1,735.4 91.7,734.4 93.2,733.4 94.8,732.5 96.3,731.5 97.9,730.6 99.5,729.7 101.0,728.8 102.5,727.9 104.1,727.0 105.7,726.1 107.2,725.2 108.8,724.4 110.3,723.5 111.9,722.7 113.4,721.9 114.9,721.1 116.5,720.3 118.0,719.5 119.6,718.8 121.1,718.0 122.7,717.3 124.2,716.5 125.8,715.8 127.4,715.1 128.9,714.4 130.4,713.7 132.0,713.0 133.6,712.3 135.1,711.6 136.7,710.9 138.2,710.3 139.8,709.6 141.3,709.0 142.8,708.3 144.4,707.7 146.0,707.1 147.5,706.5 149.0,705.9 150.6,705.3 152.2,704.7 153.7,704.1 155.2,703.5 156.8,702.9 158.3,702.3 159.9,701.7 161.4,701.2 163.0,700.6 164.6,700.1 166.1,699.5 167.6,699.0 169.2,698.4 170.8,697.9 172.3,697.3 173.9,696.8 175.4,696.3 176.9,695.7 178.5,695.2 180.1,694.7 181.6,694.2 183.2,693.6 184.7,693.1 186.2,692.6 187.8,692.1 189.3,691.6 190.9,691.0 192.5,690.5 194.0,690.0 195.5,689.5 197.1,689.0 198.6,688.4 200.2,687.9 201.8,687.4 203.3,686.9 204.8,686.4 206.4,685.8 207.9,685.3 209.5,684.8 211.0,684.3 212.6,683.7 214.2,683.2 215.7,682.7 217.2,682.1 218.8,681.6 220.3,681.0 221.9,680.5 223.5,679.9 225.0,679.4 226.6,678.8 228.1,678.3 229.7,677.7 231.2,677.1 232.8,676.5 234.3,675.9 235.9,675.3 237.4,674.7 239.0,674.1 240.5,673.5 242.0,672.9 243.6,672.3 245.1,671.7 246.7,671.0 248.2,670.4 249.8,669.7 251.3,669.1 252.9,668.4 254.4,667.7 256.0,667.0 257.5,666.3 259.1,665.6 260.6,664.9 262.2,664.2 263.8,663.5 265.3,662.7 266.8,662.0 268.4,661.2 270.0,660.5 271.5,659.7 273.1,658.9 274.6,658.1 276.1,657.3 277.7,656.5 279.2,655.6 280.8,654.8 282.4,653.9 283.9,653.0 285.4,652.1 287.0,651.2 288.6,650.3 290.1,649.4 291.6,648.5 293.2,647.5 294.8,646.6 296.3,645.6 297.9,644.6 299.4,643.6 300.9,642.6 302.5,641.5 304.0,640.5 305.6,639.4 307.2,638.3 308.7,637.2 310.2,636.1 311.8,635.0 313.3,633.8 314.9,632.7 316.5,631.5 318.0,630.3 319.6,629.1 321.1,627.9 322.6,626.6 324.2,625.3 325.8,624.0 327.3,622.7 328.9,621.4 330.4,620.1 331.9,618.7 333.5,617.3 335.1,615.9 336.6,614.5 338.1,613.1 339.7,611.6 341.2,610.2 342.8,608.7 344.4,607.1 345.9,605.6 347.4,604.0 349.0,602.5 350.5,600.8 352.1,599.2 353.7,597.6 355.2,595.9 356.8,594.2 358.3,592.5 359.8,590.8 361.4,589.0 363.0,587.2 364.5,585.4 366.1,583.6 367.6,581.7 369.1,579.8 370.7,577.9 372.2,576.0 373.8,574.1 375.4,572.1 376.9,570.1 378.4,568.1 380.0,566.0 381.6,563.9 383.1,561.8 384.6,559.7 386.2,557.5 387.8,555.3 389.3,553.1 390.8,550.9 392.4,548.6 394.0,546.3 395.5,544.0 397.1,541.7 398.6,539.3 400.2,536.9 401.7,534.4 403.2,532.0 404.8,529.5 406.3,527.0 407.9,524.4 409.4,521.8 411.0,519.2 412.5,516.6 414.1,513.9 415.7,511.2 417.2,508.5 418.8,505.7 420.3,502.9 421.9,500.1 423.4,497.2 424.9,494.3 426.5,491.4 428.1,488.5 429.6,485.5 431.1,482.4 432.7,479.4 434.2,476.3 435.8,473.2 437.3,470.0 438.9,466.8 440.5,463.6 442.0,460.4 443.6,457.1 445.1,453.8 446.7,450.4 448.2,447.0 449.8,443.6 451.3,440.1 452.8,436.6 454.4,433.1 455.9,429.5 457.5,425.9 459.0,422.2 460.6,418.6 462.2,414.8 463.7,411.1 465.2,407.3 466.8,403.5 468.4,399.6 469.9,395.7 471.4,391.7 473.0,387.8 474.6,383.7 476.1,379.7 477.6,375.6 479.2,371.4 480.8,367.2 482.3,363.0 483.8,358.8 485.4,354.5 487.0,350.1 488.5,345.7 490.1,341.3 491.6,336.8 493.2,332.3 494.7,327.8 496.2,323.2 497.8,318.6 499.3,313.9 500.9,309.2 502.4,304.4 504.0,299.6 505.5,294.8 507.1,289.9 508.7,285.0 510.2,280.0 511.8,275.0 513.3,269.9 514.9,264.8 516.4,259.7 518.0,254.5 519.5,249.2 521.0,243.9 522.6,238.6 524.1,233.2 525.7,227.8 527.2,222.3 528.8,216.8 530.3,211.3 531.9,205.6 533.5,200.0 535.0,194.3 536.6,188.5 538.1,182.7 539.6,176.9 541.2,171.0 542.8,165.1 544.3,159.1 545.9,153.0 547.4,146.9 548.9,140.8 550.5,134.6 552.0,128.4 553.6,122.1 555.2,115.8 556.7,109.4 558.2,102.9 559.8,96.5 561.4,89.9 562.9,83.3 564.5,76.7 566.0,70.0 567.5,63.3 569.1,56.5 570.6,49.6 572.2,42.7 573.8,35.8 575.3,28.8 576.8,21.7 578.4,14.6" fill="none" stroke="#1a4f8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g><g class="zt" data-ein="14.16"><circle cx="380.0" cy="566.0" r="11" fill="#f8f6f1" stroke="#1c1a17" stroke-width="3.5"/><circle cx="380.0" cy="566.0" r="5" fill="#1c1a17"/><text x="398.6" y="603.2" font-size="29" font-weight="600" fill="#1c1a17" text-anchor="start">(1 | −3)</text></g><g class="zt" data-ein="14.16"><circle cx="566.0" cy="70.0" r="11" fill="#f8f6f1" stroke="#1c1a17" stroke-width="3.5"/><circle cx="566.0" cy="70.0" r="5" fill="#1c1a17"/><text x="547.4" y="57.6" font-size="29" font-weight="600" fill="#1c1a17" text-anchor="end">(2 | 5)</text></g><path data-fenster="-1,3,-6,6,760,760,8" d="" fill="none"/></svg></div>
+<div class="l hand" data-at="21.46" data-out="35.36" data-anim="rise" style="left:150px;top:250px;font-size:44px;color:var(--blau)">\(f(1) = -3\),  \(f(2) = 5\):  Lösung zwischen \(1\) und \(2\)</div>
+<div class="l hand" data-at="22.41" data-out="35.36" data-anim="rise" style="left:150px;top:360px;font-size:46px;color:var(--gold)">Start \(1\), Step \(0.1\)</div>
+<div class="l m row" data-at="29.32" data-out="35.36" data-anim="rise" style="left:150px;top:470px;font-size:46px"><span>\(f(1.5) = -0.125 \qquad f(1.6) = 0.696\)</span></div>
+<div class="l hand" data-at="32.76" data-out="35.36" data-anim="rise" style="left:150px;top:580px;font-size:44px;color:var(--gruen)">Lösung zwischen \(1.5\) und \(1.6\)</div>
+<div class="l m row" data-at="36.36" data-out="46.12" data-anim="rise" style="left:150px;top:260px;font-size:54px"><span>\(x\,(x + 3) = 40\)</span></div>
+<div class="l hand" data-at="36.96" data-out="46.12" data-anim="rise" style="left:150px;top:370px;font-size:42px;color:var(--blau)">\(5 \cdot 8 = 40\) ✓   \((-8) \cdot (-5) = 40\) ✓</div>
+<div class="l hand" data-at="40.27" data-out="46.12" data-anim="rise" style="left:150px;top:460px;font-size:44px;color:var(--rot)">Breite \(-8\) m: nicht plausibel</div>
+<div class="l m row" data-at="41.67" data-out="46.12" data-anim="rise" style="left:150px;top:570px;font-size:54px"><span>\(\fc{x = 5\ \text{m}}\)</span></div>
+<div class="l hand" data-at="47.12" data-out="57.26" data-anim="rise" style="left:150px;top:280px;font-size:44px;color:var(--blau)">Probe: fängt Rechenfehler und Scheinlösungen</div>
+<div class="l hand" data-at="53.17" data-out="57.26" data-anim="rise" style="left:150px;top:400px;font-size:44px;color:var(--gruen)">Bild: zeigt, wie viele Lösungen im Ausschnitt liegen</div>
+<div class="l hand" data-at="54.55" data-out="57.26" data-anim="rise" style="left:150px;top:520px;font-size:44px;color:var(--gold)">Plausibilität: passt die Lösung zur Aufgabe?</div>
+</div></div>
+<audio id="ton" preload="auto" src="ton/s2-1-lp-kontrolle-pruefen.mp3"></audio>
+<div id="ui">
+  <button id="pp">Pause</button>
+  <button id="ts" hidden>🔇 Ton an</button>
+  <div id="bar"><div id="barf"></div></div>
+  <span id="tt">0.0 s</span>
+  <span id="tip">Leertaste = Pause &middot; &larr; &rarr; = 5 s &middot; R = Neustart &middot; F = Vollbild</span>
+</div>
+<script>
+const DUR = 57.26;
+const SPRECHER = [{"bei": 0.4, "text": "Die Kurven schneiden sich zweimal, also sind zwei Lösungen zu erwarten. Gefunden ist nur die Sechs. Es fehlt der zweite Fall des Betrags: zwei minus x gleich ein halb x plus eins. Das gibt x gleich zwei Drittel."}, {"bei": 13.56, "text": "f von eins ist negativ, f von zwei ist positiv. Dazwischen wechselt das Vorzeichen: Zwischen eins und zwei liegt eine Lösung."}, {"bei": 21.81, "text": "Die Lösung liegt zwischen eins und zwei. Also Start eins und Step null Komma eins: Die Tabelle läuft in Zehnteln von eins bis zwei. Gerechnet: f von eins Komma fünf ist negativ, f von eins Komma sechs ist positiv."}, {"bei": 35.76, "text": "Beide Zahlen erfüllen die Gleichung. Aber x ist eine Breite in Metern, und eine Breite ist nicht negativ. Nur fünf passt: Das Beet ist fünf Meter breit und acht Meter lang."}, {"bei": 46.52, "text": "Die Probe prüft nur die Zahlen, die du gefunden hast. Eine Lösung, die unterwegs verloren ging, kommt in ihr gar nicht vor. Das Bild zeigt sie: ein Schnittpunkt mehr als gefundene Lösungen."}];
+const stage = document.getElementById('stage');
+const layers = [...document.querySelectorAll('.l')].map(el => ({
+  el, at: parseFloat(el.dataset.at || '0'),
+  out: el.dataset.out ? parseFloat(el.dataset.out) : Infinity,
+  anim: el.dataset.anim || 'fade',
+  dim: el.dataset.dim ? el.dataset.dim.split(',').map(Number) : null
+}));
+const IN = 0.5, OUT = 0.4;
+// Teile eines Bildes mit eigenem "ein"/"aus" (g.zt): blenden fuer sich ein und aus.
+// Bewegte Figuren (g.fb): vorgerechnete Bilder, je eines zwischen data-fvon und data-fbis.
+const fbilder = [...document.querySelectorAll('g.fb')].map(el => ({
+  el, von: el.dataset.fvon ? parseFloat(el.dataset.fvon) : -Infinity,
+  bis: el.dataset.fbis ? parseFloat(el.dataset.fbis) : Infinity }));
+const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
+  el, at: el.dataset.ein ? parseFloat(el.dataset.ein) : -Infinity,
+  out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
+const ease = p => 1 - Math.pow(1 - p, 3);
+const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+function seek(t)  {
+  for (const L of layers) {
+    const pi = ease(cl((t - L.at) / IN));
+    const po = L.out === Infinity ? 0 : ease(cl((t - L.out) / OUT));
+    let o = pi * (1 - po), tr = '';
+    if (L.anim === 'rise') tr = 'translateY(' + ((1 - pi) * 26) + 'px)';
+    else if (L.anim === 'pop') tr = 'scale(' + (0.90 + 0.10 * pi) + ')';
+    else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
+    if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
+    L.el.style.transform = tr; L.el.style.opacity = o;
+  }
+  for (const Z of zteile) {
+    const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
+    const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
+    Z.el.style.opacity = pi * (1 - po);
+  }
+  for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
+}
+const FRAGEN = [{"typ": "wahl", "text": "Blau: |x − 2|. Orange: 0.5x + 1. Gerechnet: nur x = 6. Was sagt das Bild?", "optionen": ["6 ist falsch.", "Alles gefunden.", "Eine fehlt."], "richtig": 2, "rueck": {"2": "Ja.", "0": "Schau bei x = 6: Treffen sich die Kurven dort?", "1": "Zähl die Schnittpunkte der beiden Kurven."}, "t": 0.3, "ton": {"frage": "ton/s2-1-lp-kontrolle-pruefen-f0-frage.mp3", "r0": "ton/s2-1-lp-kontrolle-pruefen-f0-r0.mp3", "r1": "ton/s2-1-lp-kontrolle-pruefen-f0-r1.mp3"}}, {"typ": "wahl", "text": "f(x) = x³ + x − 5: f(1) = −3, f(2) = 5. Wo wird f(x) null?", "optionen": ["1 < x < 2", "x = 5", "2 < x < 5"], "richtig": 0, "rueck": {"0": "Ja.", "1": "5 ist ein Wert von f, kein x.", "2": "Bei x = 2 ist f schon positiv. Wo wechselt das Vorzeichen?"}, "t": 13.46, "ton": {"frage": "ton/s2-1-lp-kontrolle-pruefen-f1-frage.mp3", "r1": "ton/s2-1-lp-kontrolle-pruefen-f1-r1.mp3", "r2": "ton/s2-1-lp-kontrolle-pruefen-f1-r2.mp3"}}, {"typ": "wahl", "text": "Welche Tabelle kreist diese Lösung enger ein?", "optionen": ["Start −3, Step 2", "Start 1, Step 0.1", "Start 2, Step 1"], "richtig": 1, "rueck": {"1": "Ja.", "2": "Diese Tabelle beginnt erst hinter der Lösung.", "0": "Ein grösserer Step sucht gröber."}, "t": 21.71, "ton": {"frage": "ton/s2-1-lp-kontrolle-pruefen-f2-frage.mp3", "r0": "ton/s2-1-lp-kontrolle-pruefen-f2-r0.mp3", "r2": "ton/s2-1-lp-kontrolle-pruefen-f2-r2.mp3"}}, {"typ": "wahl", "text": "x(x + 3) = 40 gibt x = 5 oder x = −8. Dabei ist x die Breite eines Beets in Metern. Was gilt?", "optionen": ["Nur 5 passt.", "Beide passen.", "Nur −8 passt."], "richtig": 0, "rueck": {"0": "Ja.", "1": "Rechnerisch stimmen beide. Was bedeutet x in der Aufgabe?", "2": "Was bedeutet x in der Aufgabe?"}, "t": 35.66, "ton": {"frage": "ton/s2-1-lp-kontrolle-pruefen-f3-frage.mp3", "r1": "ton/s2-1-lp-kontrolle-pruefen-f3-r1.mp3", "r2": "ton/s2-1-lp-kontrolle-pruefen-f3-r2.mp3"}}, {"typ": "wahl", "text": "Welche Kontrolle findet eine Lösung, die unterwegs verloren ging?", "optionen": ["keine", "das Bild", "die Probe"], "richtig": 1, "rueck": {"1": "Ja.", "2": "Welche Zahlen setzt du bei der Probe ein? Ist die verlorene dabei?", "0": "Denk an die Gleichung x² = 3x: Was hat dort die zweite Lösung gezeigt?"}, "t": 46.42, "ton": {"frage": "ton/s2-1-lp-kontrolle-pruefen-f4-frage.mp3", "r0": "ton/s2-1-lp-kontrolle-pruefen-f4-r0.mp3", "r2": "ton/s2-1-lp-kontrolle-pruefen-f4-r2.mp3"}}];
+(() => {
+  if (location.search.includes('render')) return;
+  const pp = document.getElementById('pp');
+  const css = document.createElement('style');
+  css.textContent = `
+    #frage{position:absolute;left:110px;top:560px;width:820px;z-index:50;display:none;
+      background:rgba(255,255,255,.97);border:3px solid var(--f2);border-radius:22px;
+      padding:28px 34px;box-shadow:0 10px 40px rgba(0,0,0,.18);font-family:inherit;color:inherit}
+    #frage .fr-kopf{font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--f2);margin-bottom:10px}
+    #frage .fr-text{font-size:38px;line-height:1.3;margin-bottom:22px}
+    #frage .fr-knoepfe{display:flex;flex-wrap:wrap;gap:14px}
+    #frage button{font:inherit;font-size:32px;padding:10px 26px;border-radius:999px;cursor:pointer;
+      border:2.5px solid var(--f2);background:var(--f2w);color:inherit}
+    #frage button.ok{border-color:var(--f3);background:var(--f3w)}
+    #frage button.nein{border-color:var(--f4);background:var(--f4w)}
+    #frage .fr-rueck{font-size:32px;line-height:1.35;margin-top:20px}
+    #frage .fr-weiter{margin-top:20px}
+    #frage .fr-eingabe{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:30px;margin-top:14px;width:100%}
+    #frage .fr-eingabe input{font:inherit;font-size:30px;width:4.2em;padding:4px 10px;border:2.5px solid var(--f2);border-radius:12px}
+    .fr-tippbar, .fr-tippbar svg{pointer-events:auto !important;cursor:crosshair}`;
+  document.head.appendChild(css);
+  const box = document.createElement('div'); box.id = 'frage'; stage.appendChild(box);
+  let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false;
+  // Vorlesen mit derselben Stimme wie der Clip — nur wenn dessen Ton an ist.
+  const hauptton = document.getElementById('ton');
+  const vorlesen = src => {
+    if (stimme) { stimme.pause(); stimme = null; }
+    if (!src || !hauptton || hauptton.muted) return;
+    stimme = new Audio(src); stimme.play().catch(() => {});
+  };
+  const erledigt = new Set();     // beantwortete Fragen
+  const pause = () => { if (pp.textContent === 'Pause') pp.click(); };
+  const weiter = () => { if (pp.textContent === 'Play') pp.click(); };
+  function schliessen() {
+    vorlesen(null);
+    // Fokus zurueck auf Play/Pause — auch wenn er mit dem gesperrten Antwortknopf
+    // schon auf <body> gefallen ist
+    const fo = document.activeElement;
+    if (!fo || fo === document.body || box.contains(fo)) pp.focus({ preventScroll: true });
+    box.style.display = 'none'; box.innerHTML = '';
+    document.querySelectorAll('.fr-marke').forEach(m => m.remove());
+    document.querySelectorAll('.fr-tippbar').forEach(l => l.classList.remove('fr-tippbar'));
+    if (tippen) { stage.removeEventListener('click', tippen); tippen = null; }
+    offen = null;
+  }
+  function antwort(F, ok, text, schl) {
+    const o = offen; erledigt.add(o.i);
+    box.dataset.fertig = '1';
+    vorlesen((F.ton || {})[schl]);
+    if (F.typ === 'klick') box.querySelector('.fr-knoepfe').innerHTML = '';
+    const r = box.querySelector('.fr-rueck');
+    r.innerHTML = (ok ? '✓ ' : '') + text;
+    r.style.color = ok ? 'var(--f3)' : '';
+    if (ok) {                      // richtig: kurz bestaetigen, dann von selbst weiter
+      setTimeout(() => { if (offen === o) { schliessen(); weiter(); } }, 1300);
+      return;
+    }
+    const w = document.createElement('button'); w.className = 'fr-weiter'; w.textContent = 'Weiter ▶';
+    w.onclick = () => { schliessen(); weiter(); };
+    box.appendChild(w); w.focus();
+  }
+  function zeigen(i, F) {
+    offen = { i, t: F.t }; pause(); delete box.dataset.fertig;
+    box.innerHTML = '<div class="fr-kopf"></div><div class="fr-text"></div>'
+      + '<div class="fr-knoepfe"></div><div class="fr-rueck"></div>';
+    box.querySelector('.fr-kopf').textContent = F.kopf || 'Deine Vorhersage';  // "kopf": z. B. «Dein Vorgehen»
+    box.querySelector('.fr-text').textContent = F.text;
+    const kn = box.querySelector('.fr-knoepfe');
+    if (F.typ === 'wahl') {
+      F.optionen.forEach((o, j) => {
+        const b = document.createElement('button'); b.textContent = o;
+        b.onclick = () => {
+          kn.querySelectorAll('button').forEach(x => x.disabled = true);
+          b.classList.add(j === F.richtig ? 'ok' : 'nein');
+          antwort(F, j === F.richtig, (F.rueck || {})[j] || (j === F.richtig ? 'Richtig.' : 'Schau, was der Clip zeigt.'), 'r' + j);
+        };
+        kn.appendChild(b);
+      });
+    } else if (F.typ === 'klick') {
+      const L = [...document.querySelectorAll('.l')].find(l => +l.style.opacity > 0.5 && l.querySelector('[data-fenster]'));
+      if (!L) { schliessen(); weiter(); return; }
+      const svg = L.querySelector('svg'), fe = L.querySelector('[data-fenster]').dataset.fenster.split(',').map(Number);
+      const [x0, x1, y0, y1, b, h, rd] = fe;
+      L.classList.add('fr-tippbar');
+      // Toleranz: eine Zahl (Abstand in Dateneinheiten) oder [dx, dy] je Achse —
+      // Letzteres, wenn die Achsen verschiedene Grössen tragen (s und C).
+      const tol = F.toleranz || 0.5;
+      // Ziel und Fallen sind ein Punkt [x, y] oder eine Strecke [[x1, y1], [x2, y2]] (seit 08.10.2026):
+      // Bei einer Strecke zaehlt ihr naechster Punkt — gerechnet in Toleranz-Einheiten, wenn die Achsen
+      // verschiedene Toleranzen tragen.
+      const tx_ = Array.isArray(tol) ? tol[0] : 1, ty_ = Array.isArray(tol) ? tol[1] : 1;
+      const fuss = (x, y, z) => {
+        if (!Array.isArray(z[0])) return z;
+        const [[ax, ay], [bx, by]] = z, dx = (bx - ax) / tx_, dy = (by - ay) / ty_, l2 = dx * dx + dy * dy;
+        const q = l2 ? Math.max(0, Math.min(1, ((x - ax) / tx_ * dx + (y - ay) / ty_ * dy) / l2)) : 0;
+        return [ax + (bx - ax) * q, ay + (by - ay) * q];
+      };
+      const nah = (x, y, z) => { z = fuss(x, y, z);
+        return Array.isArray(tol) ? Math.abs(x - z[0]) <= tol[0] && Math.abs(y - z[1]) <= tol[1]
+                                  : Math.hypot(x - z[0], y - z[1]) <= tol; };
+      // Wie weit weg, in Toleranzen — liegt ein Tipp in zwei Fallen, gewinnt die naechste (seit 08.10.2026)
+      const weit = (x, y, z) => { z = fuss(x, y, z);
+        return Array.isArray(tol) ? Math.max(Math.abs(x - z[0]) / tol[0], Math.abs(y - z[1]) / tol[1])
+                                  : Math.hypot(x - z[0], y - z[1]) / tol; };
+      const px = (x, y) => [rd + (x - x0) / (x1 - x0) * (b - 2 * rd), h - rd - (y - y0) / (y1 - y0) * (h - 2 * rd)];
+      const mk = (cx, cy, farbe) => { const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 16); c.setAttribute('class', 'fr-marke');
+        c.setAttribute('fill', 'none'); c.setAttribute('stroke', farbe); c.setAttribute('stroke-width', 6); svg.appendChild(c); };
+      const pruefePunkt = (x, y) => {
+        mk(...px(x, y), 'var(--f2)');
+        if (nah(x, y, F.ziel)) return antwort(F, true, F.richtig_text || 'Getroffen.', 'ok');
+        if (Array.isArray(F.ziel[0])) {        // Strecke als Ziel: grün nachgezogen
+          const [a, e] = [px(...F.ziel[0]), px(...F.ziel[1])], l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', e[0]); l.setAttribute('y2', e[1]);
+          l.setAttribute('class', 'fr-marke'); l.setAttribute('stroke', 'var(--f3)'); l.setAttribute('stroke-width', 14);
+          l.setAttribute('stroke-linecap', 'round'); l.setAttribute('stroke-opacity', '.6'); svg.appendChild(l);
+        } else mk(...px(F.ziel[0], F.ziel[1]), 'var(--f3)');
+        let fk = -1;
+        (F.fallen || []).forEach((f, k) => { if (nah(x, y, f.bei) && (fk < 0 || weit(x, y, f.bei) < weit(x, y, F.fallen[fk].bei))) fk = k; });
+        antwort(F, false, fk >= 0 ? F.fallen[fk].text : (F.falsch_text || 'Nicht ganz — der grüne Kreis zeigt die Stelle.'),
+                fk >= 0 ? 'fall' + fk : 'falsch');
+      };
+      // Am Stage horchen, nicht am Layer: unsichtbare spaetere Layer (Deckkraft 0)
+      // liegen obenauf und wuerden den Tipp abfangen.
+      tippen = ev => {
+        if (!offen || box.dataset.fertig || box.contains(ev.target)) return;
+        const r = svg.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
+        const sx = (ev.clientX - r.left) / r.width * b, sy = (ev.clientY - r.top) / r.height * h;
+        pruefePunkt(x0 + (sx - rd) / (b - 2 * rd) * (x1 - x0), y0 + (h - rd - sy) / (h - 2 * rd) * (y1 - y0));
+      };
+      stage.addEventListener('click', tippen);
+      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild rechts.</span>';
+      // Ohne Zeigegeraet: dieselbe Antwort als zwei Zahlen ("eingabe": [Name x, Name y])
+      if (F.eingabe) {
+        const f = document.createElement('form'); f.className = 'fr-eingabe';
+        f.innerHTML = '<span>oder eingeben:</span>' + F.eingabe.map((n, k) =>
+          '<label>' + n + ' <input inputmode="decimal" autocomplete="off" data-k="' + k + '"></label>').join('')
+          + '<button type="submit">Prüfen</button>';
+        f.onsubmit = ev => {
+          ev.preventDefault();
+          if (box.dataset.fertig) return;
+          const w = [...f.querySelectorAll('input')].map(i => parseFloat(i.value.replace(',', '.')));
+          if (w.some(isNaN)) { f.querySelector('input').focus(); return; }
+          pruefePunkt(w[0], w[1]);
+        };
+        kn.appendChild(f);
+      }
+    }
+    box.style.display = 'block';
+    // Fokus auf die erste Antwort: Tab, Enter und Leertaste reichen dann
+    const erst = box.querySelector('.fr-knoepfe button, .fr-eingabe input');
+    if (erst) erst.focus({ preventScroll: true });
+    vorlesen((F.ton || {}).frage);
+  }
+  // Spulen wird ausdruecklich erkannt: Pfeiltasten und ein Klick auf die
+  // Zeitleiste setzen ein Zeichen, das das naechste Bild auswertet. Ein
+  // spaetes Bild (langsames Laden, Hintergrund-Tab) ist kein Spulen.
+  // Neustart (R) und ein Sprung vor die erste Frage stellen alle Fragen neu;
+  // nach R laeuft der Clip ab 0 wie beim ersten Abspielen.
+  document.addEventListener('keydown', e => {
+    if (e.target && e.target.closest && e.target.closest('input, select, textarea')) return;
+    if ((e.key || '').toLowerCase() === 'r') { schliessen(); erledigt.clear(); letzt = 0; }
+    if (e.code === 'ArrowLeft' || e.code === 'ArrowRight') sprung = true;
+  });
+  const bar = document.getElementById('bar');
+  bar.addEventListener('click', () => { sprung = true; });
+  // Die Abspielzeit ist im Abspieler lokal; zurueckgestellt wird sie ueber
+  // dessen Zeitleiste.
+  const zurueck = s => {
+    const r = bar.getBoundingClientRect();
+    if (r.width > 0 && bar.onclick) bar.onclick({ currentTarget: bar, clientX: r.left + s / DUR * r.width });
+  };
+  const vorFragen = seek;
+  seek = function (t) {
+    vorFragen(t);
+    if (sprung) {
+      // gespult: eine uebersprungene Frage wird nicht gestellt, eine
+      // beantwortete kommt nicht wieder — ausser zurueck an den Anfang
+      sprung = false;
+      if (FRAGEN.length && t < Math.min(...FRAGEN.map(F => F.t))) { schliessen(); erledigt.clear(); }
+    } else if (!offen && pp.textContent === 'Pause') {
+      // gewoehnliches Abspielen, auch wenn ein Bild weit springt: die erste
+      // ueberschrittene Frage wird gestellt, der Clip geht an ihre Stelle zurueck
+      let i = -1;
+      FRAGEN.forEach((F, j) => {
+        if (!erledigt.has(j) && letzt < F.t && t >= F.t && (i < 0 || F.t < FRAGEN[i].t)) i = j;
+      });
+      if (i >= 0) {
+        zeigen(i, FRAGEN[i]);
+        if (offen && t - offen.t > 0.1) { t = offen.t; zurueck(t); vorFragen(t); }
+      }
+    }
+    if (offen && Math.abs(t - offen.t) > 1.0) schliessen();
+    letzt = t;
+  };
+})();
+window.__seek = seek;
+window.__dauer = DUR;
+if (!location.search.includes('render')) {
+  let t0 = performance.now(), playing = true, t = 0;
+  const barf = document.getElementById('barf'), tt = document.getElementById('tt'),
+        pp = document.getElementById('pp'), wrap = document.getElementById('wrap');
+  const fit = () => { stage.style.transform = 'translate(-50%,-50%) scale('
+      + Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080) + ')'; };
+  window.addEventListener('resize', fit);
+  document.addEventListener('fullscreenchange', () => setTimeout(fit, 60));
+  fit();
+  // Der Ton laeuft von selbst und hoerbar los. Erlaubt ist das, weil der
+  // Klick auf die Clipkarte die noetige Nutzergeste war und das <iframe>
+  // sie ueber `allow="autoplay"` weitergereicht bekommt (clipRahmen in
+  // physiklib.js bzw. mathlib.js). Verweigert der Browser trotzdem — etwa wenn jemand die
+  // Clipdatei direkt aufruft, ohne vorher zu klicken —, faellt der Clip auf
+  // stumm zurueck und der Knopf «Ton an» holt ihn hervor. Sobald der Ton
+  // laeuft, fuehrt er die Uhr: Tondrift faellt auf, Bilddrift nicht.
+  const ton = document.getElementById('ton'), ts = document.getElementById('ts');
+  const tonBeschriften = () => {
+    if (ts) ts.textContent = (!ton || ton.muted) ? '🔇 Ton an' : '🔊 Ton aus';
+  };
+  if (ton) {
+    ts.hidden = false;
+    ton.muted = false;
+    ton.play().then(tonBeschriften).catch(() => {
+      ton.muted = true;
+      tonBeschriften();
+      ton.play().catch(() => {});
+    });
+    tonBeschriften();
+    ts.onclick = () => {
+      ton.muted = !ton.muted;
+      tonBeschriften();
+      if (!ton.muted) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); }
+    };
+  }
+  const tonLaeuft = () => ton && !ton.paused && !ton.ended;
+  function loop(now) {
+    if (playing) {
+      if (tonLaeuft()) t = ton.currentTime;
+      else { t += (now - t0) / 1000; if (t > DUR) t = DUR; }
+    }
+    t0 = now; seek(t);
+    barf.style.width = (t / DUR * 100) + '%'; tt.textContent = t.toFixed(1) + ' s';
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  const tonAn = () => { if (ton) { ton.currentTime = t; if (playing) ton.play().catch(() => {}); } };
+  const toggle = () => {
+    playing = !playing;
+    pp.textContent = playing ? 'Pause' : 'Play';
+    if (ton) { if (playing) ton.play().catch(() => {}); else ton.pause(); }
+  };
+  pp.onclick = toggle;
+  // Tastenkuerzel nicht in Eingabefeldern; die Leertaste nicht auf Knoepfen —
+  // dort bestaetigt sie den Knopf (Antwort einer Frage, Play/Pause selbst).
+  document.addEventListener('keydown', e => {
+    const ziel = e.target && e.target.closest ? e.target : null;
+    if (ziel && ziel.closest('input, select, textarea')) return;
+    if (e.code === 'Space' && ziel && ziel.closest('button, a, summary')) return;
+    if (e.code === 'Space') { e.preventDefault(); toggle(); }
+    if (e.code === 'ArrowRight') { t = Math.min(DUR, t + 5); tonAn(); }
+    if (e.code === 'ArrowLeft') { t = Math.max(0, t - 5); tonAn(); }
+    const k = e.key.toLowerCase();
+    if (k === 'r') { t = 0; playing = true; pp.textContent = 'Pause'; tonAn(); }
+    if (k === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.getElementById('bar').onclick = e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    t = (e.clientX - r.left) / r.width * DUR; tonAn();
+  };
+} else { document.body.classList.add('render'); seek(0); }
+</script></body></html>

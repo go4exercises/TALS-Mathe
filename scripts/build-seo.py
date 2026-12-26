@@ -488,6 +488,12 @@ SEITEN = {
    titel='Leitprogramm Potenzen und Wurzeln (SP 1.2)',
    beschreibung='Leitprogramm zu SP 1.2: Potenzterme mit negativen Exponenten, n-te Wurzeln, rationale Exponenten, Wurzelterme und Hierarchie der Operationen — ohne Taschenrechner, mit Clips, Simulationen, Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Potenzgesetze', 'negative Exponenten', 'n-te Wurzel', 'rationale Exponenten', 'Hierarchie der Operationen', 'Leitprogramm']),
+ 'leitprogramme/gleichungen-strategie.html': dict(
+   ort='Leitprogramm · Gleichungen: Typ und Strategie',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Gleichungen: Typ und Strategie (SP 2.1)',
+   beschreibung='Leitprogramm zu SP 2.1: den Typ einer Gleichung erkennen, die passende Umkehroperation wählen, Definitionsmenge und Scheinlösungen beachten, Lösungen am Bild und mit der Wertetabelle überprüfen — mit Clips, Simulationen, Umformer, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Gleichungstypen', 'Umkehroperation', 'Definitionsmenge', 'Scheinlösung', 'Wertetabelle', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

@@ -1728,3 +1728,36 @@ Offen: einige gestalterische Kleinigkeiten in Clips (bräuchten neuen Ton); \(0^
 ### Themenseite s1-2 (gemeldet, nicht geändert)
 - [ ] Sie definiert \(\sqrt[n]{a}\) nicht selbst und begründet nicht, warum \(a^{m/n}\) eine positive Basis braucht.
 - [ ] Das Lernziel «exponentielles und lineares Wachstum unterscheiden» steht nicht im RLP SP 1.2 (gehört zu 3.4).
+
+## Prüfung Gleichungen: Typ und Strategie, SP 2.1 (26.12.2026)
+
+`leitprogramme/gleichungen-strategie.html` (neu; Quelle `scripts/lp/gleichungen-strategie/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 2 HOCH · 29 MITTEL · 38 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine.** Werkzeuge grün (`pruef-uebungen` 10 × 1000, `pruef-leiste` 4, `pruef-umformer`,
+`pruef-fragen` 4, `pruef-clip` 8, Sperrliste 10 × 100 000, eigene Gegenproben).
+
+**Behoben 26.12.2026** (Bau-Agent): beide HOCH, alle MITTEL. 215 min, Gesamttest 25 P in 11 Aufgaben, Vortest 12 P.
+
+### HOCH
+- [x] **Wertetabelle zeigte eine gerundete 0** (Kapitel 4): \(f(-1.69) = -0.0000731\) stand als rote «0», daneben hiess eine 0 «genau 0». → «0» nur bei exakter Gleichheit; 176 121 Zellen gegengerechnet.
+- [x] **Übung «Methode wählen»:** Musterantwort «Exponenten vergleichen» bei 98 % der Exponentialgleichungen, auch wo es nicht geht (\(6 \cdot 2^x = 228\)). → nach Fall, 46 % zu 54 %.
+
+### Entschieden (Hauptagent)
+- [x] \(\mathbb{L}\) und \(\mathbb{D}\) bleiben (siehe Abschnitt «Notation der Definitionsmenge»).
+- [x] «Lies die Lösung ab» → Anzahl und ungefähre Lage am Bild, bestätigt durch Einsetzen; Näherungen nur mit der Wertetabelle des TI-30X (Clip `g3-1-ti30x-wertetabelle`).
+- [x] Vorwissen GF 3.1 (Funktionswert, Graph, Wertetabelle) im Kapitel 0 mit Vortest-Aufgabe.
+- [x] Mengeneingabe: ein Komma wird nie umgedeutet. **Dieselbe Eingabelogik steht im älteren `quadratische-gleichungen` (`seite.js`, `menge`/`zahl`): `{6,0}` wird als 6.0 gelesen, eine richtige zweielementige Menge mit Komma fällt durch.** — nicht angefasst, zu entscheiden.
+
+### MITTEL (Auswahl)
+- [x] Typ-Baukasten: abgeschnittene Beschriftungen («6» statt «−6» in 32 Zuständen); Umformer bei 360 px 5.6 px hoch; springende Regler; gültige Umwege rot.
+- [x] Clips: Fragekasten 1082 px nach Fehltipp; Klickziel 18 × 24 px bei 390 px; Zahlenstrahl verriet die Lösung 7 s vorher; eine «falsche» Antwort stimmte auch.
+- [x] Gesamttest: nur Zahlenvarianten, Ziele ungeprüft → 11 von 25 Punkten in neuer Bauart, eine Aufgabe mit Bild.
+
+### Offen
+- [ ] Klickfrage bei 390 px: Tipps 0.4 px innerhalb des Fallenrands bekommen die allgemeine statt der besonderen Rückmeldung.
+- [ ] Hörprobe; neu gesprochen: `typ` Szenen 1 und 2; `kontrolle-typ` Frage 2, Frage 5 r1; `kontrolle-gefahr` Frage 4; `kontrolle-pruefen` Frage 2 r2, Frage 4.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+### Themenseite s2-1 (gemeldet, nicht geändert)
+- [ ] Sie nennt das Entlogarithmieren «keine Äquivalenzumformung»; genauer: \(\log_a(T) = c \Leftrightarrow T = a^c\) ist äquivalent, Scheinlösungen entstehen beim Zusammenfassen und bei \(\log_a(T_1) = \log_a(T_2)\) (so geklärt in der Prüfung von SP 2.2b).

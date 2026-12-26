@@ -1,0 +1,136 @@
+% Gesamttest «Gleichungen: Typ und Strategie» (SP 2.1) — Quelle des PDFs (python3 scripts/build-lp-pdf.py gleichungen-strategie).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Zahlen mit python3 nachgerechnet (26.12.2026,
+% scripts/lp/gleichungen-strategie/pruefe_zahlen.py).
+% Vier Teile, je einer pro Kapitel. RLP SP 2.1: K1 «den Typ einer Gleichung bestimmen und beim Lösen entsprechend
+% beachten» (Teile A, B, C), K2 «mit geeigneten Lösungsmethoden die Lösung berechnen und überprüfen» (Teile B, C, D).
+% Hilfsmittel: Der RLP trägt bei SP 2.1 keinen Vermerk «auch ohne Hilfsmittel». Der Taschenrechner ist erlaubt und in
+% G10 nötig (Wertetabelle oder einzelne Funktionswerte).
+% Bauart (nach der Prüfung vom 26.12.2026 neu gesetzt): Mehr als ein Drittel der Punkte verlangt etwas, das die
+% Kapitelaufgaben so nicht stellen — G2 eigene Gleichungen angeben (2 P), G3 Zahl der Lösungen begründen, ohne zu
+% lösen (3 P), G4 Schichten um einen Logarithmus (2 P), G9 eine fremde Rechnung am Bild prüfen (3 P), G11 eine positive
+% Lösung, die nicht zur Sache passt (1 P): 11 von 25. Die übrigen Aufgaben sind Varianten mit anderer Zusammenstellung
+% (G1 mit beiden Fallen-Arten und Logarithmus, G6 mit negativem Koeffizienten, G7 mit rechter Seite x − 5, G8 nach
+% dem Fahrplan, G10 mit selbst gebildetem f). Keine Gleichung steht auf der Seite, in den Clips, auf der Themenseite
+% oder im Leitprogramm des Grundlagenfachs; die Sperrliste der Übungen kennt sie (sperre_fuellen.py).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Gleichungen: Typ und Strategie}
+\renewcommand{\lpteilgebiet}{2.1}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 25 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 25
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 30 Minuten. \textbf{Hilfsmittel:} Taschenrechner (in G10 brauchst du seine Wertetabelle).
+Schreib deinen \textbf{Lösungsweg} auf. Lösungsmengen schreibst du mit geschweiften Klammern, zum Beispiel $\mathbb{L} = \{-2;\ 2\}$; die leere Menge als $\{\,\}$.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Wo steht die Unbekannte?}{Kapitel 1 · 5 Punkte}
+
+\begin{lpaufgabe}{G1}{Typ und Methode}{3 P}
+Bestimme den Typ der Gleichung und nenne in einem Stichwort die Methode, die zu diesem Typ gehört. Lösen musst du nicht.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $5^2 \cdot x = 75$
+\item $\lg(x - 4) = 1$
+\item $\dfrac{8}{x + 3} = 2$
+\end{enumerate}
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Eigene Gleichungen}{2 P}
+Gib je eine Gleichung an, die passt.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item eine Potenzgleichung, die genau die Lösungen $-3$ und $3$ hat
+\item eine Exponentialgleichung mit der Lösung $3$
+\end{enumerate}
+\lpplatz{4}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Umkehren, Schicht um Schicht}{Kapitel 2 · 6 Punkte}
+
+\begin{lpaufgabe}{G3}{Wie viele Lösungen?}{3 P}
+Wie viele Lösungen hat die Gleichung? Begründe in einem Satz. Ausrechnen musst du die Lösungen nicht.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $x^6 = 50$
+\item $x^5 = -50$
+\item $2^x = -8$
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Schicht um Schicht}{2 P}
+Löse $5 \cdot \log_3(x) - 4 = 6$.
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Betragsgleichung}{1 P}
+Gib die Lösungsmenge von $|3x - 6| = 9$ an.
+\lpplatz{4}
+\end{lpaufgabe}
+
+\lpteil{Teil C · Gefährliche Umformungen}{Kapitel 3 · 8 Punkte}
+
+\begin{lpaufgabe}{G6}{Definitionsbedingung}{2 P}
+Für welche $x$ ist der Term definiert?
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item $\sqrt{6 - 2x}$
+\item $\lg(4x - 20)$
+\end{enumerate}
+\lpplatz{4}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Wurzelgleichung}{3 P}
+Löse $\sqrt{x + 7} = x - 5$. Mach für jeden Kandidaten die Probe und gib die Lösungsmenge an.
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G8}{Nach dem Fahrplan}{3 P}
+Löse $\dfrac{x^2}{x - 5} = \dfrac{25}{x - 5}$. Notiere zuerst die Definitionsmenge und gib am Schluss die Lösungsmenge an.
+\lpplatz{7}
+\end{lpaufgabe}
+
+\lpteil{Teil D · Überprüfen}{Kapitel 4 · 6 Punkte}
+
+\begin{lpaufgabe}{G9}{Eine Rechnung am Bild prüfen}{3 P}
+In einer Lösung steht: «$x^3 = 4x \mid\, :x$, also $x^2 = 4$ und $\mathbb{L} = \{-2;\ 2\}$.»
+Das Bild zeigt beide Seiten der Gleichung: die Kurve $y = x^3$ und die Gerade $y = 4x$.
+\par\smallskip\centering
+\begin{tikzpicture}
+\begin{axis}[width=9.5cm,height=7cm,axis lines=middle,xmin=-3.4,xmax=3.4,ymin=-11,ymax=11,
+  xtick={-3,-2,-1,1,2,3},ytick={-10,-8,-6,-4,-2,2,4,6,8,10},grid=both,grid style={lplinie},minor tick num=0,tick label style={font=\scriptsize},
+  xlabel=$x$,ylabel=$y$,
+  yticklabel style={fill=white,inner sep=1pt,xshift=-2pt},xticklabel style={fill=white,inner sep=1pt,yshift=-2pt}]
+\addplot[lporange,very thick,domain=-2.75:2.75,samples=2]{4*x};
+\addplot[lpblau,very thick,domain=-2.22:2.22,samples=200]{x^3};
+\node[lpblau,font=\small,anchor=west] at (axis cs:1.3,1.2) {$y = x^3$};
+\node[lporange,font=\small,anchor=south east,inner sep=2pt] at (axis cs:1.3,5.6) {$y = 4x$};
+\end{axis}
+\end{tikzpicture}
+\par\raggedright
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Wie viele Lösungen zeigt das Bild? Was heisst das für die Rechnung?
+\item Welche Lösung fehlt, und warum ging sie verloren? Bestätige sie durch Einsetzen.
+\item Löse die Gleichung richtig.
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G10}{Eine Lösung einkreisen}{2 P}
+Zur Gleichung $2^x = 5 - x$ passt kein Typ. Sie hat genau eine Lösung.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Welche Funktion $f(x)$ gibst du in die Wertetabelle ein? Wähl Start $0$ und Step $1$: Zwischen welchen ganzen Zahlen liegt die Lösung? Gib die beiden Funktionswerte an, die das zeigen.
+\item Kreise die Lösung auf Zehntel genau ein. Welchen Start und welchen Step wählst du? Zwischen welchen zwei Zehnteln liegt die Lösung? Gib wieder beide Funktionswerte an.
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G11}{Schachtel}{1 P}
+Aus einem quadratischen Karton mit $20\ \text{cm}$ Seitenlänge wird an jeder Ecke ein Quadrat mit der Seitenlänge $x$ (in cm) weggeschnitten; die Ränder werden hochgeklappt. Die Schachtel soll eine Grundfläche von $64\ \text{cm}^2$ haben. Die Gleichung $(20 - 2x)^2 = 64$ hat die Lösungen $6$ und $14$. Welche passt zur Aufgabe? Begründe.
+\lpplatz{3}
+\end{lpaufgabe}
+\end{document}
