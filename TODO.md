@@ -1926,3 +1926,31 @@ unabhängigen Agenten: 4 HOCH · 27 MITTEL · 39 NIEDRIG.
 
 ### Themenseite s4-2a (gemeldet, nicht geändert)
 - [ ] Liter als l, L und «Liter» gemischt; «Seitenlinie» statt «Mantellinie».
+
+## Prüfung Raumgeometrie: Grundlagen, SP 4.1 (26.12.2026)
+
+`leitprogramme/raumgeometrie-grundlagen.html` (neu; Quelle `scripts/lp/raumgeometrie-grundlagen/`), geprüft nach
+`/lp-pruefung` mit drei unabhängigen Agenten: 3 HOCH · 29 MITTEL · 37 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: einer, beim Beheben gefunden** (Arbeitsbereich 1 nannte für BG im Bild 4.63 statt 4.64 cm). Keine Kante falsch gestrichelt.
+
+**Behoben 26.12.2026** (Bau-Agent): alle HOCH und MITTEL. Neu 270 min, Gesamttest 25 P / 40 min (Taschenrechner erlaubt).
+
+### HOCH
+- [x] **Allaussage «was in die Tiefe läuft, zeigt das Bild verzerrt»** ist falsch: beim Quader 6 × 4 × 3 mit α = 60°, q = 0.5 ist AC im Bild genau √52. Die Übung «Wahr oder verzerrt?» lehnte in 1.5 % der Würfe eine zweite richtige Antwort ab. → «sicher wahr ist nur, was parallel zur Bildebene liegt; Parallelität und Teilverhältnisse bleiben»; Würfe mit zufällig wahrer Bildlänge fallen weg; Clip-Merksatz neu gesprochen.
+- [x] **Arbeitsbereich 2, Aufgabe 3:** Die scheinbare Kreuzung sollte beim Drehen «wandern», bewegte sich aber 0.2–3 px. → neue Strecken und Drehbereich, rund 83 px bei 1280 und 44 px bei 360.
+- [x] **Klickfragen in vier Kontrollclips:** Tipp auf eine falsche Strecke nahe der gemeinsamen Ecke galt als getroffen (9–26 % der falschen Strecke), weil der Abspieler das Ziel vor den Fallen prüft. → Ziele und Fallen ohne gemeinsame Ecke, eine Frage als Wahlfrage; 150 echte Tipps im Leitprogramm, 0 falsch gewertet.
+
+### MITTEL (Auswahl)
+- [x] **Kompetenz «mit Skizzen visualisieren» dünn gedeckt:** skizziert wurde nur in zwei Aufgaben und nirgends kontrolliert, der Test verlangte keine Raumskizze. → Skizzieraufgaben mit Musterskizze und Selbstkontroll-Liste in jedem Kapitel; der Gesamttest verlangt ein Schrägbild und das herausgezeichnete Hilfsdreieck.
+- [x] Bilder, in denen eine Strecke durch fremde Ecken läuft oder eine Ebene zum Strich wird (Schrägbild 30° mit 5 × 4 × 3). → Bildregel (mindestens 8 px) überall, maschinell geprüft: 1401 Reglerstellungen, 15 000 Übungsbilder, alle Clip- und PDF-Figuren.
+- [x] Gesamttest: fünf wörtliche Wiederholungen, kaum neue Bauart, Figur mit 35°/0.65 statt 45°/½, kürzester Weg (√221 über die Deckfläche ungeregelt). → neu gebaut.
+- [x] Würfe, in denen eine falsche Rechnung den Sollwert liefert (45°, Kante 1): vorher 647–2220 je 20 000, jetzt 0.
+
+### Offen
+- [ ] **Hörprobe**, neu gesprochen: schraegbild «Merke»; kontrolle-schraegbild Szene 2 und Frage 2; kontrolle-lagen Szene 2 und Frage 4; kontrolle-ebenenwinkel Frage 1; kontrolle-hilfsdreieck Frage 1. Whisper hört «M, N und S … bei M» als «N, N und es … bei N».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Clipzeit 13.5 min (Zielgrösse 8–12), bewusst nicht gekürzt.
+
+### Themenseite s4-1 (gemeldet, nicht geändert)
+- [ ] Winkelbereich `]0°;90°]` (Z. 388); A6 Firstwinkel 126.87°; 30°/⅓ als «übliches Paar»; Oberfläche und Volumen gehen über RLP 4.1 hinaus.

@@ -524,6 +524,12 @@ SEITEN = {
    titel='Leitprogramm Prismen und Zylinder (SP 4.2a)',
    beschreibung='Leitprogramm Prismen und Zylinder: Netz, Mantel, Oberfläche, Volumen als Grundfläche mal Höhe, schiefe Körper nach Cavalieri – mit Clips, Simulationen, Gesamttest.',
    themen=['Mathematik', 'Prisma', 'Kreiszylinder', 'Netz', 'Mantel', 'Oberfläche', 'Volumen', 'Cavalieri', 'Leitprogramm']),
+ 'leitprogramme/raumgeometrie-grundlagen.html': dict(
+   ort='Leitprogramm · Raumgeometrie: Grundlagen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Raumgeometrie: Grundlagen (SP 4.1)',
+   beschreibung='Leitprogramm Raumgeometrie für die BM: Schrägbild und Netz lesen, Lagen im Raum, Hilfsdreieck, Winkel zwischen Gerade und Ebene und zwischen Ebenen, Plausibilität.',
+   themen=['Mathematik', 'Schrägbild', 'Netz', 'windschief', 'Raumdiagonale', 'Hilfsdreieck', 'Winkel Gerade Ebene', 'Winkel zwischen Ebenen', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

@@ -1,0 +1,221 @@
+% Bewertungspaket zum Gesamttest «Raumgeometrie: Grundlagen» — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py raumgeometrie-grundlagen).
+% Ganze Punkte je Teilschritt (6 + 5 + 5 + 5 + 4 = 25); Werte mit python3 nachgerechnet (scripts/lp/raumgeometrie-grundlagen/zahlen.py, 26.12.2026,
+% Fehlerfälle eingeschlossen). Aufbau wie geometrie-grundlagen/bewertungspaket.tex: eine Regel für (E) und Folgepunkte
+% (auch: kein Folgepunkt aus Unmöglichem).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Raumgeometrie: Grundlagen}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{4.1}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\newcommand{\A}{\,{\footnotesize\bfseries\color{lpblau}(A)}}
+\hyphenation{Raum-diagonale Boden-diagonale Flächen-diagonale Schnitt-gerade Seiten-fläche Seiten-kante Seiten-höhe Grund-fläche Deck-fläche Hilfs-dreieck}
+\usetikzlibrary{calc}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Skizzen, Begründung und Rechenweg, ohne dieses Paket; Geodreieck und Taschenrechner sind erlaubt.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\newpage
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[breakable,colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Raumgeometrie: Grundlagen» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\smallskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G5 zuerst ab, was du in meiner Lösung liest — Rechenweg, Begründung und Ergebnis — und beschreib jede Skizze in einem Satz (was ist gezeichnet, was beschriftet, was gestrichelt). Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Ausnahme: Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt. Auch die Folgepunkte entfallen, wenn mein Zwischenergebnis unmöglich ist (zum Beispiel eine Raumdiagonale, die kürzer ist als eine Kante) oder wenn ich denselben Begriffsfehler wiederhole.\par
+3. Andere richtige Lösungswege zählen voll, ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, exakte Werte wie $\sqrt{45}$ oder $3\sqrt{5}$ statt Dezimalzahlen, $\tan^{-1}$ oder $\arctan$, der Winkel auch über Sinus oder Kosinus berechnet. Bei gerundeten Werten gilt die Toleranz $\pm 0.01$; wer mit gerundeten Zwischenwerten weiterrechnet und darum bis $0.15$ abweicht, verliert nichts. Wer richtig auf eine Dezimale rundet statt auf zwei ($16.8\,\text{cm}$ statt $16.76\,\text{cm}$), bekommt den Punkt mit einem Hinweis; gröber gerundet zählt nicht. Ein gerundeter Wert mit «$=$» statt «$\approx$» kostet keinen Punkt — weise mich aber darauf hin. Skizzen bewertest du nach den Kriterien der Zeile im Raster, nicht nach Sauberkeit.\par
+4. Ein richtiges Ergebnis ganz ohne Rechenweg zählt nur in Zeilen mit \textbf{(A)}. In Zeilen, die eine Begründung verlangen, gibt eine Antwort ohne Begründung 0 Punkte.\par
+5. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «zur Kante statt zur Projektion gemessen» oder «Seitenkante statt Seitenhöhe»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+6. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 25) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+7. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. In der Spalte P:
+\textbf{(E)}~= Ergebnis, das direkt aus den gegebenen Grössen folgt: Den Punkt gibt es nur für das richtige Ergebnis mit
+erkennbarem Weg, nie als Folgepunkt. \textbf{(A)}~= erkennen oder ablesen, zählt auch ohne Rechenweg. Ohne Zeichen = die Zeile
+bewertet den Weg, die Skizze oder die Begründung.
+\textbf{Folgepunkte:} Steht in einer Zeile «Folgepunkt», baut sie auf einem eigenen früheren Ergebnis auf:
+Wer mit einem eigenen falschen Zwischenergebnis richtig weiterrechnet, bekommt den Punkt — \textbf{ausser das eigene
+Zwischenergebnis ist unmöglich} (eine Diagonale, die kürzer ist als eine ihrer Katheten; eine Hypotenuse, die länger ist als
+beide Katheten zusammen; ein Winkel im rechtwinkligen Dreieck von $90^\circ$ oder mehr) \textbf{oder derselbe Begriffsfehler wird
+wiederholt}. Steht in einer Zeile kein «Folgepunkt», gibt es keinen. Diese eine Regel gilt in allen Aufgaben, ohne Ausnahme.
+\textbf{Ergebnis ohne Rechenweg:} zählt nur in Zeilen mit (A). \textbf{Begründungen:} Verlangt eine Zeile eine Begründung,
+gibt die blosse Antwort 0 Punkte.
+\textbf{Skizzen:} Bewertet werden die Kriterien, die in der Zeile stehen (rechter Winkel markiert, Längen angeschrieben,
+verdeckte Kanten gestrichelt, Ecken beschriftet) — nicht, wie sauber gezeichnet ist.
+\textbf{Schreibweisen:} Exakte Werte ($\sqrt{45}$, $3\sqrt{5}$, $\sqrt{281}$) zählen wie die gerundeten; der Winkel darf auch
+mit Sinus oder Kosinus berechnet sein. \textbf{Rundung:} Verlangt sind zwei Dezimalen, Toleranz $\pm 0.01$. Wer mit gerundeten
+Zwischenwerten weiterrechnet und darum bis $0.15$ abweicht, verliert nichts. Wer richtig auf \emph{eine} Dezimale rundet
+($16.8\,\text{cm}$, $35.5^\circ$), bekommt den Punkt mit einem Hinweis; gröber gerundet ($17\,\text{cm}$, $36^\circ$) gibt 0.
+Ein gerundeter Wert mit «$=$» kostet nichts, wird aber angemerkt. Ein Winkel in Radiant (Rechner auf RAD) gibt in der
+betroffenen Zeile 0 Punkte, ausser die Einheit rad steht dabei \emph{und} der Wert stimmt.
+\textbf{Einheiten:} Eine fehlende oder falsche Längeneinheit (cm, dm) kostet beim ersten Mal im ganzen Test die Zeile dieses
+Ergebnisses, danach nichts mehr. Ein fehlendes Gradzeichen bei einem Wert in Grad kostet nichts.
+«Typische Fehler» nennt, welche Zeilen 0 Punkte geben, und die Punkte, die bleiben.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte.
+
+\begin{lpaufgabe}{G1}{Schrägbild und Netz}{6 P}
+\noindent\begin{minipage}[t]{0.50\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \coordinate (A) at (0,0); \coordinate (B) at (10,0); \coordinate (C) at (12.121,2.121); \coordinate (D) at (2.121,2.121);
+  \coordinate (E) at (0,5); \coordinate (F) at (10,5); \coordinate (G) at (12.121,7.121); \coordinate (H) at (2.121,7.121);
+  \draw[lpblau,dashed] (A) -- (D) -- (C) (D) -- (H);
+  \draw[lpblau,thick] (A) -- (B) -- (F) -- (E) -- cycle (B) -- (C) -- (G) -- (F) (E) -- (H) -- (G);
+  \node[below left] at (A) {\small $A$}; \node[below right] at (B) {\small $B$}; \node[right] at (C) {\small $C$};
+  \node[below right,inner sep=1.5pt] at (D) {\small $D$}; \node[left] at (E) {\small $E$}; \node[below right,inner sep=1.5pt] at (F) {\small $F$};
+  \node[above right] at (G) {\small $G$}; \node[above left] at (H) {\small $H$};
+  \node[below] at (5,0) {\small $10\,\text{cm}$}; \node[left] at (0,2.5) {\small $5\,\text{cm}$}; \node[below right,inner sep=1pt] at (11.2,1.0) {\small $3\,\text{cm}$};
+\end{tikzpicture}\\[-2pt]{\small Schrägbild (hier im Massstab 1:2)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.38cm,y=0.38cm]
+  \fill[lpblau!10] (0,0) rectangle (16,5); \draw[lpblau,thick] (0,0) rectangle (16,5); \draw[lpblau] (10,0) -- (10,5);
+  \draw[lpgruen,thick] (0,0) -- (16,5);
+  \node[below left] at (0,0) {\small $A$}; \node[below] at (10,0) {\small $B$}; \node[below right] at (16,0) {\small $C$};
+  \node[above left] at (0,5) {\small $E$}; \node[above] at (10,5) {\small $F$}; \node[above right] at (16,5) {\small $G$};
+  \node[below] at (5,0) {\small $10$}; \node[below] at (13,0) {\small $6$}; \node[right] at (16,2.5) {\small $5$};
+  \node at (4,3.6) {\small Front}; \node at (13,1.1) {\small rechts};
+\end{tikzpicture}\\[-2pt]{\small Netz: Front und rechte Seitenfläche}
+\end{minipage}
+\begin{raster}
+(a) Front und Tiefe & 1 & Frontfläche als Rechteck $10\,\text{cm} \times 5\,\text{cm}$; die Tiefenkanten unter $45^\circ$, $6 \cdot \tfrac{1}{2} = 3\,\text{cm}$ lang, alle parallel. Toleranz $\pm 2\,\text{mm}$ und $\pm 3^\circ$. Beides nötig.\\
+(a) Kanten und Ecken & 1 & Genau die drei verdeckten Kanten $AD$, $DC$, $DH$ gestrichelt; alle acht Ecken richtig beschriftet ($E$ über $A$, $C$ hinten rechts). Beides nötig. Folgepunkt: auch bei falscher Tiefe.\\
+(b) wahre Länge & 1 & $CH$. Sie liegt in der Rückwand $CDHG$, und die ist parallel zur Bildebene (wie die Front). $AD$ ist eine Tiefenkante (verkürzt); $AG$ liegt nicht parallel zur Bildebene, auf ihre Bildlänge ist kein Verlass. Antwort und Begründung für $CH$ nötig.\\
+(c) Winkel & 1 & $\angle BAE$ liegt in der Front: Das Bild zeigt ihn wahr, $90^\circ$. $\angle BAD$ erscheint als $45^\circ$ (das ist $\alpha$), $\angle EHG$ als $135^\circ$ ($180^\circ - 45^\circ$). Alle drei Angaben nötig. Folgepunkt: Werte, die zum eigenen Bild aus (a) passen.\\
+(d) Netz & 1 & Frontfläche ($10 \times 5$) und rechte Seitenfläche ($6 \times 5$) nebeneinander: ein Rechteck $16\,\text{cm} \times 5\,\text{cm}$, mit Massen; $A$ und $G$ liegen in gegenüberliegenden Ecken.\\
+(d) Weg & 1 & Im Netz stimmen alle Längen; der kürzeste Weg ist die gerade Strecke: $\sqrt{16^2 + 5^2} = \sqrt{281} \approx 16.76\,\text{cm}$. Folgepunkt: gerade Strecke von $A$ nach $G$ im eigenen Netz, wenn es zwei Flächen des Quaders in wahrer Grösse richtig aneinanderlegt.\\
+\end{raster}
+\fehler{(a) Tiefenkante unverkürzt ($6\,\text{cm}$) oder Front mitverkürzt: erste Zeile 0. Keine oder falsche Kanten gestrichelt: zweite Zeile 0.
+(b) «$AD$, weil sie eine Kante ist» oder «$AG$»: 0. $CH$ ohne Begründung: 0.
+(c) «Alle drei, es sind ja rechte Winkel»: 0.
+(d) Front und \emph{Deckfläche} aneinandergelegt ($10 \times 11$, Weg $\sqrt{221} \approx 14.87\,\text{cm}$ — überhaupt der kürzeste Weg, aber nicht der verlangte über die rechte Seitenfläche): Netz-Zeile 0, Weg-Zeile als Folgepunkt 1.
+Raumdiagonale gerechnet ($\sqrt{161} \approx 12.69$; sie läuft durchs Innere): Weg-Zeile 0. Weg mit Knick über die Ecke $B$ ($10 + \sqrt{61} \approx 17.81$) oder entlang der Kanten ($21$): Weg-Zeile 0. Mit der verkürzten Tiefe aus dem Schrägbild gerechnet ($\sqrt{13^2 + 5^2} \approx 13.93$): beide Zeilen 0 — als «im Bild gemessen statt mit den wahren Massen gerechnet» benennen.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Lagen im Raum}{5 P}
+\begin{raster}
+(a) Paare (1), (2) & 1\A & (1)~$AB$ und $GH$: parallel. (2)~$BC$ und $EF$: windschief. Beide nötig.\\
+(a) Paare (3), (4) & 1\A & (3)~$AF$ und $CH$: windschief. (4)~$CE$ und $DF$: schneidend (beide sind Raumdiagonalen, sie treffen sich im Mittelpunkt des Quaders). Beide nötig.\\
+(b) Begründung & 1 & Zwei Teile: \emph{kein gemeinsamer Punkt} ($BC$ liegt im Boden, $EF$ in der Deckfläche) \emph{und nicht parallel} ($BC$ läuft in die Tiefe, $EF$ in die Breite). Beide Teile nötig. Gleichwertig und allein vollständig: «$B$, $C$, $E$ und $F$ liegen in keiner gemeinsamen Ebene.» Kein Folgepunkt: Wer in (a) für das Paar (2) etwas anderes angegeben hat, bekommt den Punkt nicht.\\
+(c) Gerade und Ebene & 1 & Parallel. Begründung in zwei Teilen, beide nötig: $EF$ hat dieselbe Richtung wie $AB$ (oder $GH$), das in der Ebene liegt; und $EF$ liegt nicht selbst in der Ebene ($E$ liegt nicht darin). Gleichwertig: $EF$ liegt in der Deckfläche, und die schneidet die Ebene in $GH$; $EF$ ist parallel zu $GH$ und verschieden davon.\\
+(d) Schnittgerade & 1 & $BE$: $B$ und $E$ liegen in beiden Ebenen, also auch die ganze Gerade durch sie. Antwort und Begründung nötig.\\
+\end{raster}
+\fehler{(a) «parallel» für jedes Paar ohne gemeinsamen Punkt ($BC$/$EF$ oder $AF$/$CH$ parallel): betroffene Zeile 0 — als «nicht schneidend mit parallel verwechselt» benennen.
+(a) $AF$ und $CH$ «schneidend», weil sich die Linien im Bild kreuzen: Zeile 0 — als «Kreuzung im Bild für einen Schnittpunkt gehalten» benennen.
+(b) Nur «sie treffen sich nicht»: 0 (das gilt auch für parallele Geraden).
+(c) «durchstösst», weil die Ebene schräg liegt: 0. «parallel» ohne Begründung oder nur mit dem ersten Teil: 0.
+(d) $BC$ oder $EH$ (liegen in der Ebene $BCHE$, aber nicht in der Frontfläche): 0. $AF$ (die andere Diagonale der Front): 0. $BE$ ohne Begründung: 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Hilfsdreieck, Raumdiagonale, Winkel}{5 P}
+\noindent\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.62cm,y=0.62cm]
+  \coordinate (A) at (0,0); \coordinate (C) at (6.71,0); \coordinate (G) at (6.71,2);
+  \fill[lporange!20] (A) -- (C) -- (G) -- cycle;
+  \draw[lporange,thick] (A) -- (C) -- (G); \draw[lpgruen,thick] (A) -- (G);
+  \draw[lporange] (6.71,0.45) -- (6.26,0.45) -- (6.26,0);
+  \draw[lporange] (A) ++(1.6,0) arc (0:16.6:1.6); \node at (2.15,0.3) {\small $\varphi$};
+  \node[left] at (A) {\small $A$}; \node[below right] at (C) {\small $C$}; \node[above right] at (G) {\small $G$};
+  \node[below] at (3.35,0) {\small $\sqrt{45}\,\text{cm}$}; \node[right] at (6.71,1) {\small $2\,\text{cm}$};
+  \node[above] at (3.1,1.0) {\small $7\,\text{cm}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\small Sechs rechtwinklige Dreiecke haben $AG$ als Hypotenuse; alle gelten in (a). Rechter Winkel und Katheten:
+$ACG$ bei $C$ ($\sqrt{45}$, $2$) · $AEG$ bei $E$ ($2$, $\sqrt{45}$) · $ABG$ bei $B$ ($6$, $\sqrt{13}$) · $AHG$ bei $H$ ($\sqrt{13}$, $6$) ·
+$ADG$ bei $D$ ($3$, $\sqrt{40}$) · $AFG$ bei $F$ ($\sqrt{40}$, $3$). Gezeichnet ist $ACG$: Dieses Dreieck braucht (d).
+\end{minipage}
+\begin{raster}
+(a) Skizze & 1 & Eines der sechs Dreiecke, im Quader eingezeichnet und flach herausgezeichnet: Ecken benannt, rechter Winkel an der richtigen Ecke markiert, beide Katheten mit ihrer Länge (exakt oder gerundet, cm). Alle drei Kriterien nötig; die Quaderskizze selbst wird nicht bewertet.\\
+(b) Raumdiagonale & 1 & $\overline{AG} = \sqrt{6^2 + 3^2 + 2^2} = \sqrt{49} = 7\,\text{cm}$, direkt oder über das eigene Dreieck (zum Beispiel $\sqrt{45 + 2^2}$). Folgepunkt: Hypotenuse aus den Katheten des eigenen Dreiecks aus (a).\\
+(c) Begründung & 1 & Bei $B$. Die Kante $AB$ steht senkrecht auf der Seitenfläche $BCGF$, also senkrecht auf jeder Geraden dieser Fläche durch $B$ — auch auf $BG$. Ort und Begründung nötig. «$AB$ steht senkrecht auf der Seitenfläche» genügt.\\
+(d) Winkel $\varphi$ & 1 & Der Winkel liegt bei $A$, zwischen $AG$ und der Projektion $AC$: $\tan\varphi = \tfrac{2}{\sqrt{45}}$, $\varphi \approx 16.60^\circ$ (gleichwertig $\sin\varphi = \tfrac{2}{7}$). Folgepunkt mit der eigenen Raumdiagonale.\\
+(e) Winkel $\psi$ & 1 & Das Lot von $G$ auf die Frontfläche ist $GF$: Die Projektion ist $AF$, $\overline{AF} = \sqrt{6^2 + 2^2} = \sqrt{40}$. $\tan\psi = \tfrac{3}{\sqrt{40}}$, $\psi \approx 25.38^\circ$ (gleichwertig $\sin\psi = \tfrac{3}{7}$). Projektion und Winkel nötig. Folgepunkt mit der eigenen Raumdiagonale.\\
+\end{raster}
+\fehler{(a) Ein Dreieck ohne rechten Winkel (zum Beispiel $ABC$ mit $AG$ verwechselt) oder der rechte Winkel an der falschen Ecke: 0.
+(b) Kanten addiert ($6 + 3 + 2 = 11$) oder nur zwei Kanten ($\sqrt{6^2 + 2^2} \approx 6.32$, das ist die Flächendiagonale $AF$): 0.
+(c) Nur «$AB$ steht senkrecht auf $BC$» oder «Kanten stehen senkrecht aufeinander» ($BG$ ist keine Kante): 0. «Man sieht es» oder «weil es ein Quader ist»: 0.
+(d) Zur Kante statt zur Projektion gemessen ($\tan\varphi = \tfrac{2}{6}$, $18.43^\circ$): 0. Winkel bei $G$ ($73.40^\circ$): 0.
+(e) Wieder den Winkel zum Boden angegeben ($16.60^\circ$): 0. Mit der Kante $AB$ statt mit $AF$ gerechnet ($\tan\psi = \tfrac{3}{6}$, $26.57^\circ$): 0. Winkel bei $G$ ($64.62^\circ$): 0.
+Rechner auf RAD ($0.29$ in (d), $0.44$ in (e)) ohne Einheit: betroffene Zeile 0 — als «Rechner auf RAD» benennen.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Pyramide über einem Rechteck}{5 P}
+\noindent\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \coordinate (N) at (0,0); \coordinate (M) at (7,0); \coordinate (S) at (7,5);
+  \fill[lporange!20] (N) -- (M) -- (S) -- cycle; \draw[lporange,thick] (N) -- (M) -- (S); \draw[lpgruen,thick] (N) -- (S);
+  \draw[lporange] (7,0.5) -- (6.5,0.5) -- (6.5,0); \draw[lporange] (N) ++(1.8,0) arc (0:35.5:1.8); \node at (2.5,0.7) {\small $\varphi_1$};
+  \node[left] at (N) {\small $N$}; \node[below right] at (M) {\small $M$}; \node[above] at (S) {\small $S$};
+  \node[below] at (3.5,0) {\small $7\,\text{cm}$}; \node[right] at (7,2.5) {\small $5\,\text{cm}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm]
+  \coordinate (K) at (0,0); \coordinate (M) at (4,0); \coordinate (S) at (4,5);
+  \fill[lporange!20] (K) -- (M) -- (S) -- cycle; \draw[lporange,thick] (K) -- (M) -- (S); \draw[lpgruen,thick] (K) -- (S);
+  \draw[lporange] (4,0.5) -- (3.5,0.5) -- (3.5,0); \draw[lporange] (K) ++(1.5,0) arc (0:51.3:1.5); \node at (2.15,0.85) {\small $\varphi_2$};
+  \node[left] at (K) {\small $K$}; \node[below right] at (M) {\small $M$}; \node[above] at (S) {\small $S$};
+  \node[below] at (2,0) {\small $4\,\text{cm}$}; \node[right] at (4,2.5) {\small $5\,\text{cm}$};
+\end{tikzpicture}
+\end{minipage}
+\begin{raster}
+(a) Schenkel, Dreieck & 1 & Schnittgerade $BC$. Schenkel: $NM$ (in der Grundfläche) und $NS$ (in der Seitenfläche), beide senkrecht auf $BC$. Hilfsdreieck $MNS$ flach: rechter Winkel bei $M$ markiert, $\overline{MN} = 7\,\text{cm}$ (die halbe Länge $AB$), $\overline{MS} = 5\,\text{cm}$. Schnittgerade, beide Schenkel und das Dreieck mit beiden Längen nötig.\\
+(b) Winkel $\varphi_1$ & 1\E & $\tan\varphi_1 = \tfrac{5}{7}$, $\varphi_1 \approx 35.54^\circ$\\
+(c) Winkel $\varphi_2$ & 1\E & Schnittgerade $AB$, Schenkel $KM$ und $KS$; $\overline{KM} = 4\,\text{cm}$ (die halbe Länge $BC$): $\tan\varphi_2 = \tfrac{5}{4}$, $\varphi_2 \approx 51.34^\circ$\\
+(d) Urteil & 1 & Nein. Das Doppelte wäre $102.68^\circ$ — der Winkel zwischen zwei Ebenen misst höchstens $90^\circ$, und im rechtwinkligen Hilfsdreieck ist er kleiner als $90^\circ$. Antwort und Begründung nötig. Folgepunkt mit dem eigenen $\varphi_2$, wenn dessen Doppeltes $90^\circ$ übersteigt; liegt es darunter, zählt nur eine andere richtige Begründung (zum Beispiel: Bei sehr grosser Höhe nähert sich der Winkel $90^\circ$ und kann sich nicht mehr verdoppeln).\\
+(d) Rechnung & 1\E & Höhe $10\,\text{cm}$: $\tan\varphi = \tfrac{10}{4}$, $\varphi \approx 68.20^\circ$\\
+\end{raster}
+\fehler{(a) Als Schenkel die Seitenkante $BS$ oder die Höhe $MS$ genannt: 0. $\overline{MN} = 4\,\text{cm}$ (die Hälfte der falschen Seite) oder $14\,\text{cm}$ (die ganze): 0.
+(b), (c) Die beiden Hälften vertauscht ($\varphi_1 \approx 51.34^\circ$, $\varphi_2 \approx 35.54^\circ$): beide Zeilen 0 — als «die Hälfte der falschen Rechteckseite» benennen. Ganze Seite eingesetzt ($\tan\varphi_1 = \tfrac{5}{14}$, $19.65^\circ$; $\tan\varphi_2 = \tfrac{5}{8}$, $32.01^\circ$): 0. Mit der halben Diagonale $\sqrt{65}$ gerechnet ($31.81^\circ$, das ist der Winkel einer Seitenkante): 0. Quotient verkehrt ($54.46^\circ$ und $38.66^\circ$) oder Nebenwinkel ($144.46^\circ$ und $128.66^\circ$): 0 — als «Winkel bei $S$» oder «Nebenwinkel» benennen.
+(d) «Ja, doppelte Höhe gibt den doppelten Winkel»: beide Zeilen 0, ausser die Rechnung $68.20^\circ$ stimmt (dann Rechnung-Zeile 1). Nur gerechnet und verglichen ($68.20^\circ \neq 102.68^\circ$), ohne Begründung vorab: Urteil-Zeile 0, Rechnung-Zeile 1.
+Rechner auf RAD ($0.62$, $0.90$, $1.19$) ohne Einheit: betroffene Zeile 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Plausibel oder nicht?}{4 P}
+\begin{raster}
+(a) Bodendiagonale, Dreieck & 1\E & $e = \sqrt{12^2 + 9^2} = \sqrt{225} = 15\,\text{dm}$. Flaches Dreieck: Katheten $e = 15\,\text{dm}$ und Höhe $8\,\text{dm}$ mit dem rechten Winkel dazwischen, Hypotenuse $d$. Beides nötig.\\
+(a) Schranken & 1 & $15 < d < 23$: $d$ ist die Hypotenuse, also länger als die längere Kathete $e = 15$; und $d$ ist kürzer als der Umweg über beide Katheten, $15 + 8 = 23$. Beide Schranken mit Begründung nötig. Folgepunkt mit der eigenen Bodendiagonale. \textbf{Nur die engsten zählen:} Richtige, aber gröbere Schranken geben 0, auch wenn sie am Hilfsdreieck begründet sind — unten $8 < d$ (kürzere Kathete) oder $12 < d$ (längste Kante), oben $d < 29$ (Weg über drei Kanten). Eine engste und eine gröbere Schranke: 0.\\
+(b) Urteil und Rechnung & 1 & $14.2$ ist unmöglich (kleiner als $15$). $17$ und $21.4$ liegen beide zwischen den Schranken — die Schranken entscheiden hier nicht. Rechnung: $d = \sqrt{15^2 + 8^2} = \sqrt{289} = 17\,\text{dm}$; $21.4$ ist falsch. Ausschluss und Rechnung nötig. Folgepunkt: Ausschluss nach den eigenen Schranken; die Rechnung muss $17$ ergeben.\\
+(c) Vergleich mit $45^\circ$ & 1 & Kleiner als $45^\circ$: Die Höhe ($8$) ist kleiner als die Bodendiagonale ($15$); bei $45^\circ$ wären die beiden Katheten gleich lang. Die Kiste müsste also $15\,\text{dm}$ hoch sein. Antwort mit Begründung und die Höhe nötig. Folgepunkt mit der eigenen Bodendiagonale.\\
+\end{raster}
+\fehler{(a) Kanten addiert ($e = 21$): erste Zeile 0; die Schranken $21 < d < 29$ geben keinen Folgepunkt (eine Bodendiagonale, die so lang ist wie beide Bodenkanten zusammen, ist unmöglich), ebenso wenig (b) und (c).
+(a) Schranken ohne Begründung, oder $d$ ausgerechnet und daraus Schranken «geraten»: Schranken-Zeile 0.
+(b) «$17$ ist richtig, weil es zwischen den Schranken liegt» ($21.4$ liegt auch dazwischen): 0 — als «plausibel mit bewiesen verwechselt» benennen. Nur gerechnet ($d = 17$), ohne $14.2$ über die Schranke auszuschliessen: 0.
+(c) Mit der Bodenkante verglichen («kleiner, weil $8 < 12$», Höhe für $45^\circ$: $12\,\text{dm}$): 0 — als «mit der Kante statt mit der Bodendiagonale verglichen» benennen. Den Winkel mit dem Taschenrechner berechnet ($28.07^\circ$) statt verglichen: 0.}
+\end{lpaufgabe}
+
+\needspace{14\baselineskip}
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+22 – 25 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+17 – 21 P & Das schwächste Kapitel nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+11 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 10 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Schrägbild und Netz); G2 $\to$ Kapitel 2 (Lagen im Raum); G3 $\to$ Kapitel 3 (Hilfsdreieck, Winkel Gerade–Ebene); G4 $\to$ Kapitel 4 (Winkel zwischen zwei Ebenen); G5 $\to$ Kapitel 5 (Plausibilität), die Bodendiagonale in (a) mit Kapitel 3.}\\\bottomrule
+\end{tabularx}
+\end{document}

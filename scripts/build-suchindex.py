@@ -438,6 +438,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Betragsgleichungen, Polynomgleichungen, Ungleichungen', 'thema'),
     ('leitprogramme/prismen-zylinder.html', '▤',
      'Leitprogramm Prismen und Zylinder', 'thema'),
+    ('leitprogramme/raumgeometrie-grundlagen.html', '▤',
+     'Leitprogramm Raumgeometrie: Grundlagen', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

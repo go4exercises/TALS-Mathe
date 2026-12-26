@@ -1,0 +1,132 @@
+% Gesamttest «Raumgeometrie: Grundlagen» — Quelle des PDFs (python3 scripts/build-lp-pdf.py raumgeometrie-grundlagen).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet
+% (scripts/lp/raumgeometrie-grundlagen/zahlen.py, 26.12.2026).
+% Ein Teil: RLP SP 4.1 trägt keinen Vermerk «auch ohne Hilfsmittel», der Taschenrechner ist überall erlaubt.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Raumgeometrie: Grundlagen}
+\renewcommand{\lpteilgebiet}{4.1}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 25 Punkte}
+\hyphenation{Raum-diagonale Boden-diagonale Flächen-diagonale Schnitt-gerade Seiten-fläche Seiten-kante Seiten-höhe Grund-fläche Deck-fläche Hilfs-dreieck}
+\usetikzlibrary{calc}
+% Quader ABCDEFGH als Schrägbild mit alpha = 45 Grad und q = 1/2 (Tiefe 3 Einheiten -> Bildvektor (1.06 | 1.06));
+% #1 Breite, #2 Höhe. Mit 3.4 x 2.2 läuft keine Diagonale näher als 2 mm an einer fremden Ecke vorbei (zahlen.py).
+\newcommand{\quader}[2]{%
+  \coordinate (A) at (0,0); \coordinate (B) at (#1,0); \coordinate (C) at ($(B)+(1.06,1.06)$); \coordinate (D) at (1.06,1.06);
+  \coordinate (E) at (0,#2); \coordinate (F) at (#1,#2); \coordinate (G) at ($(F)+(1.06,1.06)$); \coordinate (H) at ($(E)+(1.06,1.06)$);
+  \draw[lpblau,dashed] (A) -- (D) -- (C) (D) -- (H);
+  \draw[lpblau,thick] (A) -- (B) -- (F) -- (E) -- cycle (B) -- (C) -- (G) -- (F) (E) -- (H) -- (G);
+  \node[below left] at (A) {\small $A$}; \node[below right] at (B) {\small $B$}; \node[right] at (C) {\small $C$};
+  \node[below right,inner sep=1.5pt] at (D) {\small $D$}; \node[left] at (E) {\small $E$}; \node[below right,inner sep=1.5pt] at (F) {\small $F$};
+  \node[above right] at (G) {\small $G$}; \node[above left] at (H) {\small $H$};}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 25
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 40 Minuten. \textbf{Hilfsmittel:} Geodreieck und Taschenrechner (RLP 4.1 trägt keinen Vermerk «auch ohne Hilfsmittel»).
+Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg. Wo eine Skizze oder eine Begründung verlangt ist, gehört sie zur Lösung.
+Skizzen dürfen von Hand sein: Es zählt, ob rechte Winkel markiert, bekannte Längen angeschrieben und verdeckte Kanten gestrichelt sind — nicht, wie schön sie sind.
+Winkel in Grad. Gerundete Längen und Winkel auf zwei Dezimalen, mit «$\approx$».
+Alle Quader heissen $ABCDEFGH$: Boden $ABCD$, Deckfläche $EFGH$, $E$ liegt über $A$.
+Die gedruckten Figuren sind Skizzen — \textbf{miss nichts aus dem Bild}.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Kapitel 1 bis 5}{Geodreieck und Taschenrechner erlaubt · 25 Punkte}
+
+\begin{lpaufgabe}{G1}{Schrägbild und Netz}{6 P}
+Ein Quader ist $10\,\text{cm}$ breit ($AB$), $6\,\text{cm}$ tief ($BC$) und $5\,\text{cm}$ hoch ($BF$).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Zeichne sein Schrägbild in wahrer Grösse mit dem Geodreieck: $\alpha = 45^\circ$, $q = \tfrac{1}{2}$, die Frontfläche $ABFE$
+  parallel zur Bildebene. Beschrifte die Ecken und strichle die verdeckten Kanten.
+\item Welche der Strecken $CH$, $AD$ und $AG$ zeigt dein Schrägbild sicher in wahrer Länge? Begründe.
+\item Die Winkel $\angle BAE$, $\angle BAD$ und $\angle EHG$ messen am Quader alle $90^\circ$. Welchen davon zeigt dein Schrägbild
+  in wahrer Grösse? Wie gross erscheinen die beiden anderen im Bild?
+\item Eine Ameise läuft auf der Oberfläche von $A$ nach $G$: zuerst über die Frontfläche, dann über die rechte Seitenfläche
+  $BCGF$. Skizziere die beiden Flächen als Teil des Netzes nebeneinander (mit Massen) und berechne die Länge des kürzesten
+  solchen Wegs.
+\end{enumerate}
+\lpplatz{24}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Lagen im Raum}{5 P}
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+Am Quader $ABCDEFGH$ (die Masse spielen hier keine Rolle).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Wie liegen die beiden Geraden zueinander — schneidend, parallel oder windschief?\\
+  (1)~$AB$ und $GH$ \qquad (2)~$BC$ und $EF$\\ (3)~$AF$ und $CH$ \qquad (4)~$CE$ und $DF$
+\item Begründe deine Antwort für das Paar (2) in ein bis zwei Sätzen.
+\item Die Ebene durch $A$, $B$, $G$ und $H$ schneidet den Quader schräg. Wie liegt die Kante $EF$ zu dieser Ebene:
+  Liegt sie darin, ist sie parallel dazu, oder durchstösst sie die Ebene? Begründe.
+\item Die Ebene durch $B$, $C$, $H$ und $E$ schneidet die Frontfläche $ABFE$. Nenne die Schnittgerade und begründe.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.86]
+  \quader{3.4}{2.2}
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{12}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Hilfsdreieck, Raumdiagonale, Winkel}{5 P}
+Ein Quader ist $6\,\text{cm}$ breit ($AB$), $3\,\text{cm}$ tief ($BC$) und $2\,\text{cm}$ hoch ($CG$).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Skizziere den Quader von Hand und zeichne ein rechtwinkliges Hilfsdreieck ein, in dem die Raumdiagonale $AG$ liegt.
+  Zeichne dieses Dreieck daneben flach heraus: mit Eckennamen, dem markierten rechten Winkel und den Längen der beiden Katheten.
+\item Berechne die Raumdiagonale $AG$.
+\item Auch das Dreieck $ABG$ ist rechtwinklig. Wo liegt sein rechter Winkel? Begründe — «man sieht es im Bild» zählt nicht.
+\item Berechne den Winkel $\varphi$ zwischen der Raumdiagonale $AG$ und der Bodenebene.
+\item Berechne den Winkel $\psi$ zwischen der Raumdiagonale $AG$ und der Frontfläche $ABFE$. Nenne zuerst die Projektion von
+  $AG$ in die Frontfläche.
+\end{enumerate}
+\lpplatz{20}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Pyramide über einem Rechteck}{5 P}
+\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}
+Eine gerade Pyramide $ABCDS$ hat als Grundfläche ein Rechteck mit $\overline{AB} = 14\,\text{cm}$ und $\overline{BC} = 8\,\text{cm}$;
+ihre Höhe misst $5\,\text{cm}$. $M$ ist der Mittelpunkt der Grundfläche, $N$ die Mitte der Kante $BC$, $K$ die Mitte der Kante $AB$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Gesucht ist der Winkel $\varphi_1$ zwischen der Seitenfläche $BCS$ und der Grundfläche. Nenne die Schnittgerade und die zwei
+  Strecken, die den Winkel einschliessen, und zeichne das Hilfsdreieck flach heraus (Eckennamen, rechter Winkel, Längen der Katheten).
+\item Berechne $\varphi_1$.
+\item Berechne den Winkel $\varphi_2$ zwischen der Seitenfläche $ABS$ und der Grundfläche.
+\item Die Höhe der Pyramide wird verdoppelt. Verdoppelt sich damit $\varphi_2$? Entscheide zuerst ohne Rechnung und
+  begründe; rechne dann nach.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.86]
+  \coordinate (A) at (0,0); \coordinate (B) at (4.2,0); \coordinate (C) at (5.7,0.7); \coordinate (D) at (1.5,0.7);
+  \coordinate (M) at (2.85,0.35); \coordinate (S) at (2.85,2.75); \coordinate (N) at (4.95,0.35); \coordinate (K) at (2.1,0);
+  \draw[lpblau,dashed] (A) -- (D) -- (C) (D) -- (S);
+  \draw[lpgrau,dashed] (M) -- (S);
+  \draw[lpblau,thick] (A) -- (B) -- (C) -- (S) -- cycle (B) -- (S);
+  \fill (M) circle (1.3pt) (N) circle (1.3pt) (K) circle (1.3pt);
+  \node[below left] at (A) {\small $A$}; \node[below right] at (B) {\small $B$}; \node[right] at (C) {\small $C$};
+  \node[below right,inner sep=1.5pt] at (D) {\small $D$}; \node[above] at (S) {\small $S$};
+  \node[right,inner sep=2.5pt] at (M) {\small $M$}; \node[below right,inner sep=1.5pt] at (N) {\small $N$}; \node[below] at (K) {\small $K$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{18}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Plausibel oder nicht?}{4 P}
+Eine quaderförmige Kiste ist $12\,\text{dm}$ breit, $9\,\text{dm}$ tief und $8\,\text{dm}$ hoch. Gefragt ist nach der
+Raumdiagonale $d$ und nach dem Winkel $\varphi$, den sie mit dem Boden einschliesst.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne die Bodendiagonale $e$ und zeichne das Hilfsdreieck aus $e$, der Höhe und $d$ flach heraus. Gib damit —
+  \emph{ohne} $d$ auszurechnen — die engsten Schranken für $d$ an, die dieses Dreieck liefert, und begründe beide.
+\item Drei Resultate für $d$ liegen vor: $14.2\,\text{dm}$, $17\,\text{dm}$ und $21.4\,\text{dm}$. Welche schliessen deine
+  Schranken aus? Entscheide für die übrigen mit einer Rechnung.
+\item Ist $\varphi$ grösser oder kleiner als $45^\circ$? Entscheide \emph{ohne} Taschenrechner und begründe. Wie hoch müsste
+  die Kiste bei gleichem Boden sein, damit $\varphi$ genau $45^\circ$ misst?
+\end{enumerate}
+\lpplatz{14}
+\end{lpaufgabe}
+\end{document}
