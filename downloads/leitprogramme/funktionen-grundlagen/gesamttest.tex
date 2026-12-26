@@ -1,0 +1,156 @@
+% Gesamttest «Funktionen: Grundlagen» — Quelle des PDFs (python3 scripts/build-lp-pdf.py funktionen-grundlagen).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (26.12.2026).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Funktionen: Grundlagen}
+\renewcommand{\lpteilgebiet}{3.1}
+\renewcommand{\lpfuss}{Gesamttest · 26 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 26
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 35 Minuten. \textbf{Hilfsmittel:} Taschenrechner erlaubt — keine Kompetenz des Teilgebiets 3.1 trägt im Lehrplan den Vermerk «auch ohne Hilfsmittel». Lineal und Bleistift für G7.
+Schreib zu jeder Aufgabe den \textbf{Rechenweg} auf — bewertet wird der Weg. Punkte gibt es je vollständig gelöstem Teilschritt.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Funktion und Darstellungen}{Kapitel 1 bis 3 · 12 Punkte}
+
+\begin{lpaufgabe}{G1}{Einsetzen}{3 P}
+Gegeben ist $f(x) = 2x^2 - 3x - 4$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Berechne $f(-2)$ und $f(1.5)$.
+\item Liegt $P(3 \mid 4)$ auf dem Graphen von $f$? Rechne nach.
+\end{enumerate}
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Funktion oder nicht?}{3 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Die Tabelle gehört zu einer Zuordnung zwischen $x$ und $y$. Ist $y$ eine Funktion von $x$? Und umgekehrt: Ist $x$ eine Funktion von $y$? Begründe beide Antworten.
+\item Entscheide für die Kurven (b) und (c), ob $y$ eine Funktion von $x$ ist, und begründe jeweils in einem Satz.
+\end{enumerate}
+
+\smallskip\noindent
+\begin{minipage}[t]{0.30\linewidth}\vspace{0pt}\centering
+(a)\par\smallskip
+\begin{tabular}{c|cccc}
+$x$ & $-1$ & $0$ & $2$ & $3$\\\hline
+$y$ & $6$ & $2$ & $2$ & $6$
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\centering
+(b)\par
+\begin{tikzpicture}
+\begin{axis}[width=5.2cm,height=5.2cm,axis lines=middle,xmin=-4,xmax=4,ymin=-4,ymax=4,
+  xtick={-4,...,4},ytick={-4,...,4},grid=both,grid style={lplinie},xticklabels={},yticklabels={},
+  xlabel=$x$,ylabel=$y$,axis equal image]
+\addplot[lpblau,very thick] coordinates {(3,3.5) (-2,0) (3,-3.5)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\centering
+(c)\par
+\begin{tikzpicture}
+\begin{axis}[width=5.2cm,height=5.2cm,axis lines=middle,xmin=-4,xmax=4,ymin=-4,ymax=4,
+  xtick={-4,...,4},ytick={-4,...,4},grid=both,grid style={lplinie},xticklabels={},yticklabels={},
+  xlabel=$x$,ylabel=$y$,axis equal image]
+\addplot[lpblau,very thick,domain=-3.25:3.25,samples=80] {0.25*x^3-1.5*x};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Akku laden}{6 P}
+Ein Akku ist zu 20\,\% geladen. Am Ladegerät steigt der Ladestand gleichmässig um 4 Prozentpunkte pro Minute, bis der Akku voll ist (100\,\%).
+Die Funktion $L$ ordnet der Zeit $t$ (in Minuten seit Ladebeginn) den Ladestand $L(t)$ (in Prozent) zu.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Fülle die Wertetabelle aus.\par\smallskip
+\begin{tabular}{c|*{4}{>{\centering\arraybackslash}p{14mm}}}
+$t$ & $0$ & $5$ & $10$ & $20$\\\hline
+$L(t)$ & & & & \rule{0pt}{14pt}
+\end{tabular}
+\item Gib den Funktionsterm $L(t)$ an.
+\item Bestimme die Definitionsmenge $D$ und die Wertemenge $W$, die zur Sache passen.
+\item Schreib die Funktion mit diesen Mengen in der Form $L\colon D \to W,\ t \mapsto \dots$
+\item Um wie viel ändert sich der Ladestand in 3 Minuten?
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Definitionsmenge und Wertemenge}{Kapitel 3 · 3 Punkte}
+
+\begin{lpaufgabe}{G4}{Was darf hinein, was kommt heraus?}{3 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Bestimme die grösstmögliche Definitionsmenge von $f(x) = \dfrac{7}{2x - 6}$. Schreib die Bedingung hin, aus der sie folgt.
+\item Bestimme die grösstmögliche Definitionsmenge von $g(x) = \sqrt{4 - x}$. Schreib die Bedingung hin, aus der sie folgt.
+\item Bestimme die Wertemenge von $k(x) = x^2 - 6$ auf der Definitionsmenge $D = [-1;\,4]$. Zeig, wie du sie findest.
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\needspace{30\baselineskip}
+\lpteil{Teil C · Gleichungen und Schnittpunkte}{Kapitel 4 und 5 · 11 Punkte}
+
+\begin{lpaufgabe}{G5}{Gleichungen am Graphen}{4 P}
+\begin{minipage}[t]{0.50\linewidth}
+Das Bild zeigt den Graphen von $f(x) = 0.5x^2 + 4x + 6$. Alle gefragten Punkte liegen auf Gitterpunkten.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Lies die Nullstellen ab und bestätige eine davon durch Einsetzen.
+\item Gib den $y$-Achsenabschnitt an.
+\item Lies die Lösungsmenge von $f(x) = 6$ ab und bestätige eine Lösung durch Einsetzen.
+\item Für welche Zahl $c$ hat die Gleichung $f(x) = c$ genau eine Lösung? Wie viele Lösungen hat sie, wenn $c$ kleiner ist? Begründe am Graphen.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+% Achsenzahlen von Hand gesetzt: jede steht dort, wo die Kurve nicht durchläuft.
+\begin{axis}[width=7.4cm,height=8.2cm,axis lines=middle,xmin=-9.5,xmax=1.5,ymin=-3.5,ymax=8.5,
+  xtick={-9,...,1},ytick={-3,...,8},grid=both,grid style={lplinie},xticklabels={},yticklabels={},
+  xlabel=$x$,ylabel=$y$,ylabel style={at={(axis cs:0,8.5)},anchor=south east},axis equal image,clip=false]
+\addplot[lpblau,very thick,domain=-8.45:0.45,samples=100] {0.5*x^2+4*x+6};
+\node[font=\scriptsize,anchor=north,inner sep=2.5pt] at (axis cs:-8,0) {$-8$};
+\node[font=\scriptsize,anchor=north east,inner sep=2.5pt] at (axis cs:-6,0) {$-6$};
+\node[font=\scriptsize,anchor=north,inner sep=2.5pt] at (axis cs:-4,0) {$-4$};
+\node[font=\scriptsize,anchor=north west,inner sep=2.5pt] at (axis cs:-2,0) {$-2$};
+\node[font=\scriptsize,anchor=north,inner sep=2.5pt] at (axis cs:1,0) {$1$};
+\node[font=\scriptsize,anchor=east,inner sep=2.5pt] at (axis cs:0,6) {$6$};
+\node[font=\scriptsize,anchor=west,inner sep=2.5pt] at (axis cs:0,4) {$4$};
+\node[font=\scriptsize,anchor=west,inner sep=2.5pt] at (axis cs:0,2) {$2$};
+\node[font=\scriptsize,anchor=west,inner sep=2.5pt] at (axis cs:0,-2) {$-2$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Schnittpunkte berechnen}{3 P}
+Berechne die Schnittpunkte der Graphen von $f(x) = x^2 - 2x$ und $g(x) = x + 4$.
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Zwei Ballone}{4 P}
+\begin{minipage}[t]{0.47\linewidth}
+Ballon A ist zur Zeit $t = 0$ auf 50\,m über dem Boden und steigt gleichmässig um 25\,m pro Minute.
+Ballon B ist zur selben Zeit auf 350\,m und sinkt gleichmässig um 50\,m pro Minute, bis er nach 7 Minuten landet.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt]
+\item Stelle für beide Ballone den Term für die Höhe nach $t$ Minuten auf ($0 \le t \le 7$).
+\item Zeichne beide Graphen in das Koordinatensystem und lies ab, wann und auf welcher Höhe beide Ballone gleich hoch sind.
+\item Bestätige den abgelesenen Punkt durch eine Rechnung.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=7.6cm,axis lines=left,xmin=0,xmax=8,ymin=0,ymax=420,
+  xtick={0,...,8},ytick={0,50,...,400},grid=both,grid style={lplinie},tick label style={font=\scriptsize},
+  xlabel={$t$ in min},ylabel={$h$ in m},label style={font=\small}]
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{5}
+\end{lpaufgabe}
+\end{document}

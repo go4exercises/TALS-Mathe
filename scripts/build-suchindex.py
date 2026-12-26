@@ -428,6 +428,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Potenzen und Wurzeln', 'thema'),
     ('leitprogramme/gleichungen-strategie.html', '▤',
      'Leitprogramm Gleichungen: Typ und Strategie', 'thema'),
+    ('leitprogramme/funktionen-grundlagen.html', '▤',
+     'Leitprogramm Funktionen: Grundlagen', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

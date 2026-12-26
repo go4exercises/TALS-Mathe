@@ -1761,3 +1761,32 @@ unabhängigen Agenten: 2 HOCH · 29 MITTEL · 38 NIEDRIG.
 
 ### Themenseite s2-1 (gemeldet, nicht geändert)
 - [ ] Sie nennt das Entlogarithmieren «keine Äquivalenzumformung»; genauer: \(\log_a(T) = c \Leftrightarrow T = a^c\) ist äquivalent, Scheinlösungen entstehen beim Zusammenfassen und bei \(\log_a(T_1) = \log_a(T_2)\) (so geklärt in der Prüfung von SP 2.2b).
+
+## Prüfung Funktionen: Grundlagen, GF 3.1 (26.12.2026)
+
+`leitprogramme/funktionen-grundlagen.html` (neu; Quelle `scripts/lp/funktionen-grundlagen/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 3 HOCH · 37 MITTEL · 34 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine.** Werkzeuge grün (`pruef-uebungen` 13 × 1000, `pruef-leiste` 5, `pruef-fragen`,
+`pruef-clip` 10, Sperrliste 13 × 20 000 gegen eine zweite, unabhängige Aufstellung).
+
+**Behoben 26.12.2026** (Bau-Agent): alle HOCH, die MITTEL bis auf die unten offenen. Rund 250 min, Gesamttest 26 P / 35 min.
+
+### HOCH
+- [x] **Sperrliste liess Aufgaben des Gesamttests würfeln** (G5, G6); der eigene Prüfer zählte nur gegen die eigene Liste. → Schlüssel in Normalform, Prüfer mit zweiter Aufstellung und Wortsuche in Seite, Drehbüchern, `.tex`.
+- [x] **Kapitelaufgabe 3d = G8 im Gesamttest «Lineare Funktionen»,** samt Lösung. → neue Aufgabe (Gleitschirm).
+- [x] **Merksatz zur Wertemenge** «vom tiefsten bis zum höchsten Punkt» falsch für \(\sqrt{x+2}\) und \(6/(x-1)\). → «alle Höhen, die der Graph erreicht»; neu gesprochen.
+
+### Entschieden (Hauptagent)
+- [x] **Näherungen nie am Graphen ablesen** (Vorgabe vom 24.12.2026): nur Gitterpunkte, bestätigt durch Einsetzen; sonst Einkreisen mit der Tabelle des TI-30X Pro MathPrint, Clip `g3-1-ti30x-wertetabelle` eingebettet, Schrittfolge vor der ersten Aufgabe dazu.
+- [x] «zweimal» → «mehr als einmal»; «zwei, eine oder keine Lösung» nur für die Parabel; Regler beim Aufgabenwechsel zurückgesetzt.
+
+### Offen
+- [ ] Klickfragen `kontrolle-zuordnung` F1 und `kontrolle-definitionsmenge` F3: Zielfläche am Handy klein (Toleranz 0.45, eine Falle liegt eine Einheit neben dem Ziel).
+- [ ] Die Parabel \(x^2 - 2x - 3\) steht weiter im Clip `gleichung-sehen` und in Kontrollfrage 3 von Kapitel 5 (Wechsel = ganzer Clip neu).
+- [ ] Minigrafik zu 3c zeigt Intervallenden als Kurvenenden statt als Klammern.
+- [ ] Hörprobe; neu gesprochen: `definitionsmenge` Szene 7, `gleichung-sehen` Szene 6, Fragen in allen fünf Kontrollclips (Liste im README des Bauordners). «Waagrechte» (dreimal als «Wahrkräfte» gehört), einzeln gesprochene Buchstaben.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+
+### Themenseite g3-1 (gemeldet, nicht geändert)
+- [ ] Z. 426–428 «dem Definitionsmenge/Wertemenge» (Artikel); Z. 568/572 Zielmenge und Wertemenge vermischt.

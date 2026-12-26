@@ -494,6 +494,12 @@ SEITEN = {
    titel='Leitprogramm Gleichungen: Typ und Strategie (SP 2.1)',
    beschreibung='Leitprogramm zu SP 2.1: den Typ einer Gleichung erkennen, die passende Umkehroperation wählen, Definitionsmenge und Scheinlösungen beachten, Lösungen am Bild und mit der Wertetabelle überprüfen — mit Clips, Simulationen, Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Gleichungstypen', 'Umkehroperation', 'Definitionsmenge', 'Scheinlösung', 'Wertetabelle', 'Leitprogramm']),
+ 'leitprogramme/funktionen-grundlagen.html': dict(
+   ort='Leitprogramm · Funktionen: Grundlagen',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Funktionen: Grundlagen (GF 3.1)',
+   beschreibung='Leitprogramm zu GF 3.1: Funktion als eindeutige Zuordnung, Darstellungen (Gleichung, Tabelle, Graph), Definitions- und Wertemenge, Gleichungen am Graphen sehen, Schnittpunkte von Graphen — mit Clips, Simulationen, Übungen mit Rückmeldung und Gesamttest.',
+   themen=['Mathematik', 'Funktionsbegriff', 'Wertetabelle', 'Definitionsmenge', 'Wertemenge', 'Schnittpunkte', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',
