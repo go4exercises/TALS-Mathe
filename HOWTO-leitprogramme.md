@@ -853,6 +853,44 @@ Leitprogramm trotzdem 15–20 mittlere und bis zu drei schwere Befunde:
 - **Jedes Kapitelziel hat eine Aufgabe im Gesamttest**, und der Test enthält mindestens eine Begründung oder
   Fehlersuche, nicht nur Rechenaufträge.
 
+**Nachtrag 26.12.2026 — aus den Prüfungen von zwanzig weiteren Leitprogrammen** (Einzelheiten je Leitprogramm in `TODO.md`):
+
+- **Klickfragen: Der Abspieler prüft das Ziel vor den Fallen.** Teilt eine falsche Strecke eine Ecke mit dem Ziel oder
+  liegt sie in dessen Toleranz, gilt ein Tipp darauf als «Getroffen» (gemessen: 9 bis 49 % der falschen Strecke). Ziel
+  und Fallen ohne gemeinsame Ecke wählen und nichts Falsches in Zielnähe lassen; geht das nicht, eine Wahlfrage mit
+  beschrifteten Strecken stellen. Auf ganzzahligem Raster Toleranz unter 0.5, sonst gilt die Nachbarmarke.
+  Flächenziele decken den grössten Teil der richtigen Fläche und nichts Falsches.
+- **Trefferfläche am Handy im Leitprogramm messen, nicht an der Clip-Datei.** Die Clip-Datei für sich wird auf rund
+  980 px ausgelegt; eingebettet ist die Bühne bei 390 px nur 374 px breit, und ±0.45 Einheiten waren dort ±6.5 px
+  statt der gemeldeten ±17 px. Mit echten Tipps auf Ziel (Mitte, Enden), jede Falle und jede Nachbarstrecke nachweisen.
+- **Sperrliste erzeugen, nicht von Hand führen.** Von Hand geführte Listen hatten Lücken in jedem Leitprogramm
+  (gespiegelte Gleichungen, Clip-Aufgaben, die Themenseite, fremde Gesamttests). Die Schlüssel in Normalform aus Seite,
+  Leistenzielen, Drehbüchern, Gesamttest und Themenseite lesen; ein Prüfer würfelt 20 000-mal je Typ dagegen.
+- **Ein Vorzeigebeispiel darf einen Denkfehler nicht verdecken.** Dreieck 6-8-10 als Grundfläche (Umfang = Fläche),
+  Zylinder mit \(r = 2\) (Mantel = Volumen), Würfel mit \(a = 6\): Die Verwechslung gibt dieselbe Zahl. Dasselbe in
+  den Übungen: Würfe verwerfen, in denen eine der eigenen Fehlerdiagnosen den Sollwert liefert, und nachzählen.
+- **Komma in einer Mengeneingabe nie umdeuten.** `{-8,4}` wurde als −8.4 gelesen und fachlich rot gewertet. Ein Komma
+  gibt immer denselben Formathinweis; Formathinweise zählen nicht als Fehlversuch.
+- **Gerundetes nie hinter «=»**, auch nicht in Live-Zeilen und Tabellen (gerundete 0, «x = 1.63» für 1.625). Eine
+  Rundungsregel für Seite, Clips und Test; Endnullen nach «≈» bleiben; Ton und Bild nennen dieselbe Zahl.
+- **Beim Einkreisen mit der Tabelle den Mittenwert zeigen.** «Zwischen 1.71 und 1.72» begründet noch kein «≈ 1.72»;
+  erst der Wert bei 1.715 entscheidet. Jede Rechnerangabe an einem bestehenden Clip belegen.
+- **Schalter und Regler tun, was sie sagen.** «An der y-Achse spiegeln (x → −x)» spiegelte bei verschobenen Kurven
+  an \(x = u\). Gezeichnete Kurve gegen die angezeigte Gleichung über alle Reglerstellungen in `python3` prüfen.
+  Leistenziele sind erreichbar, nicht schon im Startwert erfüllt, und die Regler werden beim Aufgabenwechsel
+  zurückgesetzt.
+- **Raumbilder: keine Ansicht, in der eine Strecke durch fremde Ecken läuft oder eine Ebene zum Strich wird**
+  (Abstand mindestens rund 8 px, maschinell über alle Reglerstellungen, Übungsbilder, Clip- und PDF-Figuren).
+  Eine Aussage über das Bild («wandert», «kreuzt») in Pixeln nachmessen.
+- **Allaussagen an einem Gegenbeispiel prüfen**, auch in Clips: «was in die Tiefe läuft, ist verzerrt», «in jedem
+  Abschnitt entscheidet ein Testwert» (Definitionslücke), «Seitenflächen sind keine Rechtecke», «Scheitel in der Mitte
+  der Nullstellen».
+- **Der Gesamttest prüft nichts Ungeübtes und wiederholt nichts wörtlich:** mindestens ein Drittel der Punkte in neuer
+  Bauart, keine Kontrollfrage und keine Kapitelaufgabe mit denselben Zahlen; was der Lehrplan als Tätigkeit verlangt
+  (skizzieren), wird geübt, kontrolliert und im Test verlangt. Das Raster regelt Rundung, Folgepunkte, gleichwertige
+  Wege und den Mindestinhalt jeder Begründung; ein Fehler kostet nur einmal.
+- **Die Zeit wächst mit der Behebung.** Nach jeder Prüfung stieg sie um 10 bis 60 Minuten; Angabe nachführen.
+
 **Zeit:** geschätzt aus den Teilen, nicht aus der Planung übernommen (§3).
 
 ---

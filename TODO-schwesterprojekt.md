@@ -55,3 +55,31 @@ gemeinsamen Rahmen, Physiks HOWTO-werkzeuge kennt den Rahmen nicht. Übertrag: z
 (Datei ist in beiden Repos gleich gegliedert), dann entscheiden, welche der sechs Trainer sind (Einheitentrainer,
 Formeln umstellen sicher; die übrigen eher Rechner/Simulation-nahe) und nur diese umbauen. Leitfarbe Bernstein statt
 Blau beachten (`--blau` in `.tr-opt.aktiv`).
+
+### 26.12.2026 · Clip-Abspieler: Klickfragen (`scripts/build-clips.py`)
+
+**Wo.** `scripts/build-clips.py`, in beiden Repos an denselben Zeilen (Ähnlichkeit 99.8 %): 2297–2306 (Wertung der
+Klickfrage), 2324 und 2329 (Zahleneingabe). In Mathe **nicht geändert** — geteiltes Werkzeug, zuerst entscheiden.
+**Warum.** Befunde aus den Prüfungen von zwanzig Mathe-Leitprogrammen (Dezember 2026, `TODO.md`):
+1. *Ziel vor Fallen* (Z. 2297): `if (nah(x, y, F.ziel)) return … 'Getroffen.'` steht vor der Suche nach der nächsten
+   Falle (Z. 2305). Ein Tipp auf eine falsche Strecke nahe der gemeinsamen Ecke gilt als richtig — gemessen 9 bis 49 %
+   der falschen Strecke (SP 4.1, SP 4.2a). In Mathe mit den Drehbüchern umgangen (keine gemeinsame Ecke, sonst
+   Wahlfrage). Vorschlag: liegt der Tipp in Ziel **und** Falle, entscheidet der kleinere Abstand.
+2. *Typografisches Minus* (Z. 2329): `parseFloat(i.value.replace(',', '.'))` verwirft «−3» stumm. Vorschlag:
+   `i.value.replace(/[−–]/g, '-').replace(',', '.')`; dazu Z. 2324 `inputmode="text"` statt `"decimal"`, sobald ein
+   Ziel negativ ist (der Ziffernblock mancher Handys hat kein Minus — nicht am Gerät geprüft).
+3. *Trefferfläche am Handy:* Eingebettet im Leitprogramm ist die Bühne bei 390 px 374 px breit; eine Toleranz von
+   0.45 Einheiten gibt dort 5 bis 16 px. Der Fragekasten wächst nach einer langen Rückmeldung unten aus der Bühne.
+**Was.** Nachgezählt am 26.12.2026 (nur gelesen): Mathe hat 99 Klickfragen, alle mit Fallen, 71 mit `eingabe`, 25 davon
+mit negativer Zielkoordinate; grob gezählt liegt in 13 eine Falle näher als die doppelte Toleranz am Ziel (auch in
+älteren Leitprogrammen — dort nicht mit Tipps nachgemessen). Physik hat 6 Klickfragen, alle mit Fallen und `eingabe`,
+keine mit negativem Ziel und keine mit einer Falle in Zielnähe: Physik ist heute nicht betroffen, erbt die Fehler aber
+mit jeder neuen Klickfrage. Wer den Abspieler ändert, tut es in beiden Repos gleich und baut alle Clips neu.
+
+### 26.12.2026 · `scripts/build-lp-pdf.py`: Absturz bei Umlaut in der latexmk-Ausgabe
+
+**Wo.** `scripts/build-lp-pdf.py`, Mathe Z. 22, Physik Z. 26: `subprocess.run(…, capture_output=True, text=True)`.
+**Warum.** Gibt latexmk eine Warnung mit einem Umlaut in Latin-1 aus, bricht das Skript mit `UnicodeDecodeError` ab,
+obwohl das PDF gebaut ist (aufgefallen beim Leitprogramm SP 2.2b). In Mathe **nicht geändert**.
+**Was.** Vorschlag in beiden Repos: `errors="replace"` ergänzen. Die Zeile ist in Physik gleich, nur vier Zeilen tiefer.
+

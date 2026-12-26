@@ -1987,3 +1987,11 @@ Gesamttest 24 P / 35 min.
 
 ### Themenseite s3-1 (gemeldet, nicht geändert)
 - [ ] L ohne Doppelstrich und \(\{x \mid \dots\}\); A6/A7 «lies ab», «grafisch oder mit Wertetabelle»; Abschnitts-Satz ohne Definitionslücken (siehe oben).
+
+## Klickfragen in älteren Leitprogrammen nachmessen (26.12.2026) — offen
+
+Der Clip-Abspieler prüft bei Klickfragen das Ziel vor den Fallen (`scripts/build-clips.py` Z. 2297). In den zwanzig neuen
+Leitprogrammen ist das mit echten Tipps geprüft und über die Drehbücher umgangen. Eine grobe Zählung über alle 99
+Klickfragen findet 13, in denen eine Falle näher als die doppelte Toleranz am Ziel liegt — darunter Fragen älterer
+Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspieler ändern (Eintrag vom 26.12.2026 in
+`TODO-schwesterprojekt.md`) oder die betroffenen Drehbücher anpassen.
