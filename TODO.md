@@ -2025,9 +2025,9 @@ Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspie
 
 ### check-quali (27.12.2026)
 Fachliche Fehler: keine. Umgesetzt (fünf kleine Stellen der Seite): Lösungsweg in der Übung «Durchstosspunkt berechnen» (Seite N6), «nicht kollinear» statt «verschiedene Richtungen» (1d), Fall «liegt in E» im Fehlerkasten von Festhalten 4, Zwischenschritt in Arbeitsbereich 4 Aufgabe 3, ein Komma.
-- [ ] Vorschlag Gesamttest G4 (c): «Erkläre mit einer Rechnung …» lässt offen, welche Rechnung; wer auf (b) verweist, erhält laut Raster 0 P. → «Zeig, dass der Richtungsvektor von h eine Kombination der Spannvektoren ist, und erkläre damit …».
-- [ ] Vorschlag Gesamttest G5: Gerade, 3×3-System und Treffpunkt geben 1 P, dieselbe Arbeit in G4 (a) 4 P. → (b) teilen, G5 auf 5 P.
-- [ ] Vorschlag Aufgabe 3d (Tisch): Fussenden «in cm» ergeben einen 4 cm grossen Tisch; neu einkleiden oder realistische Zahlen.
+- [x] Vorschlag Gesamttest G4 (c): «Erkläre mit einer Rechnung …» lässt offen, welche Rechnung; wer auf (b) verweist, erhält laut Raster 0 P. → «Zeig, dass der Richtungsvektor von h eine Kombination der Spannvektoren ist, und erkläre damit …». — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G5: Gerade, 3×3-System und Treffpunkt geben 1 P, dieselbe Arbeit in G4 (a) 4 P. → (b) teilen, G5 auf 5 P. — umgesetzt 27.12.2026.
+- [x] Vorschlag Aufgabe 3d (Tisch): Fussenden «in cm» ergeben einen 4 cm grossen Tisch; neu einkleiden oder realistische Zahlen. — umgesetzt 27.12.2026.
 - [ ] Clip «drei-punkte» sagt «Spitze minus Anfang», Seite und Kontrollclip «Spitze minus Fuss» (bräuchte neuen Ton).
 - [ ] Die Ansicht der Arbeitsbereiche dreht nur über den Regler, nicht durch Ziehen im Bild.
 
@@ -2091,9 +2091,9 @@ Gesamttest neu geschrieben, 24 P / 40 min.
 
 ### check-quali (27.12.2026)
 Fachliche Fehler: keine. Umgesetzt (acht kleine Stellen der Seite): Herleitung des Stumpfmantels über Strahlensatz, Begründung von h < h_s < s, «Spitze verschieben» begründet, Bildunterschrift Simulation 5, «Prinzip von Cavalieri» und «ein Drittel» einheitlich, Zuordnung G1 (d) in der Selbsteinschätzung. Dabei entdeckt und behoben: `pruefe_fest.py` war mit frischem Auszug nicht zuverlässig grün (der Auszug hielt je Schlüssel nur eine zufällige Textvariante) — Auszug jetzt mit festem Zufall und allen Varianten, dreimal gleich grün, 1305 Schlüssel.
-- [ ] Vorschlag Gesamttest G4 (a): 175.5 cm² entsteht auf zwei Wegen, die das Raster verschieden wertet (Quadratwurzel statt dritter Wurzel 1 P, direkt mit 3.375 multipliziert 0 P). → gleich behandeln.
-- [ ] Vorschlag Gesamttest G7 (b): Raster nennt 14.22 cm (mit k ≈ 0.79) «zu grob gerundet», die Regel «Allgemein» lässt zwei Dezimalen zu und die Musterlösung schreibt selbst k ≈ 0.79. → k ≈ 0.7937 oder 14.22 gelten lassen; die Aufgabe verdient 2 P.
-- [ ] Vorschlag Gesamttest G1 (b): Satz, dass die genannten Strecken auch beim Folgepunkt nötig sind.
+- [x] Vorschlag Gesamttest G4 (a): 175.5 cm² entsteht auf zwei Wegen, die das Raster verschieden wertet (Quadratwurzel statt dritter Wurzel 1 P, direkt mit 3.375 multipliziert 0 P). → gleich behandeln. — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G7 (b): Raster nennt 14.22 cm (mit k ≈ 0.79) «zu grob gerundet», die Regel «Allgemein» lässt zwei Dezimalen zu und die Musterlösung schreibt selbst k ≈ 0.79. → k ≈ 0.7937 oder 14.22 gelten lassen; die Aufgabe verdient 2 P. — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G1 (b): Satz, dass die genannten Strecken auch beim Folgepunkt nötig sind. — umgesetzt 27.12.2026.
 - [ ] Simulation 2 bei 30–40 Schichten: fast schwarzer Block (dünnere Kantenstriche wären ein Eingriff in den Zeichenkern).
 - [ ] NIEDRIG, nicht behoben: siehe Prüfberichte (Umbau oder Neuvertonung nötig).
 
@@ -2130,16 +2130,16 @@ Agenten: 1 HOCH · 20 MITTEL · 33 NIEDRIG.
 
 ### check-quali Kugel und zusammengesetzte Körper (27.12.2026)
 Fachliche Fehler: keine. Umgesetzt (Seite): Grund für den Ring «aussen r, innen h» im Festhalten 1; «so hoch wie sein Radius» statt «so hoch wie breit» (Simulation 1); Hinweis auf die zwei Bedeutungen von h (Kapitel 1 vom Mittelpunkt, Kapitel 3 vom Pol); Sektor als Pyramiden (verbindet Kappe und Sektor); Simulation 1 bei h = r ohne Restlinie (Seite N3).
-- [ ] Vorschlag Gesamttest G2: zweiter gültiger Weg (Kugel mit d = 30 cm fasst ≈ 14.14 L > 12 L) fehlt im Raster.
-- [ ] Vorschlag Gesamttest G3: «in jeder Zeile einer» passt nicht zum Druck (beide Rechnungen auf einer Zeile); typischer Fehler 20 310.83 cm³ entsteht nur mit ungerundetem Radius, mit 16.93 sind es 20 326.35 — beide nennen; «mit gerundetem Zwischenwert» als genannter Fehler nicht geregelt.
-- [ ] Vorschlag Gesamttest: 35 min sind knapp, eher «rund 40 Minuten»; Seite 1 zu zwei Dritteln leer.
+- [x] Vorschlag Gesamttest G2: zweiter gültiger Weg (Kugel mit d = 30 cm fasst ≈ 14.14 L > 12 L) fehlt im Raster. — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G3: «in jeder Zeile einer» passt nicht zum Druck (beide Rechnungen auf einer Zeile); typischer Fehler 20 310.83 cm³ entsteht nur mit ungerundetem Radius, mit 16.93 sind es 20 326.35 — beide nennen; «mit gerundetem Zwischenwert» als genannter Fehler nicht geregelt. — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest: 35 min sind knapp, eher «rund 40 Minuten»; Seite 1 zu zwei Dritteln leer. — umgesetzt 27.12.2026.
 - [ ] Sprechtext «so hoch wie breit» in `s4-2c-lp-volumen` und `-kontrolle-volumen` (bei nächster Neuvertonung «so hoch wie sein Radius»).
 
 ### check-quali Geraden in Ebene und Raum (27.12.2026)
 Fachliche Fehler: keine. Umgesetzt (Seite): allgemeiner Geradenpunkt F vor dem Vektor PF im Festhalten 5; «parallel oder identisch» bei φ = 0°; Simulation 4 Aufgabe 6 «dieselbe Richtung wie g» statt «parallel» (die Geraden fallen zusammen); Diagnose der Übung «Lotfusspunkt»; «Vogel» statt «Segelflieger» mit 3–9 m/s; abgesetzte Formeln mit mehreren Gleichungen stehen am Handy untereinander statt geschrumpft (Helfer `paar()`).
-- [ ] Vorschlag Gesamttest G5 (b): «Bei welchen Geradenpaaren …» ist unscharf (es hängt von den gewählten Richtungsvektoren ab). → «Woran erkennt Tim an u · v, ob …».
-- [ ] Vorschlag Gesamttest G6 (b): Raster gibt für den Weg über das Minimum von |PF|² 0 P in der Zeile «Lotbedingung», der KI-Auftrag sagt «andere richtige Wege zählen voll». → Halbsatz «ausser wo die Aufgabe das Verfahren vorschreibt».
-- [ ] Vorschlag Gesamttest: 45 min eher knapp, 50 min wären sicherer.
+- [x] Vorschlag Gesamttest G5 (b): «Bei welchen Geradenpaaren …» ist unscharf (es hängt von den gewählten Richtungsvektoren ab). → «Woran erkennt Tim an u · v, ob …». — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G6 (b): Raster gibt für den Weg über das Minimum von |PF|² 0 P in der Zeile «Lotbedingung», der KI-Auftrag sagt «andere richtige Wege zählen voll». → Halbsatz «ausser wo die Aufgabe das Verfahren vorschreibt». — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest: 45 min eher knapp, 50 min wären sicherer. — umgesetzt 27.12.2026.
 - [ ] Übungen «Dieselbe Gerade?», «Lage», «Schnittpunkt», «Schnittwinkel» setzen g und h am Handy weiterhin nebeneinander (klein, lesbar); dasselbe dürfte Ebenen, Skalarprodukt und Vektoren treffen.
 
 ## Prüfung Skalarprodukt, SP 4.3b (27.12.2026)
@@ -2220,17 +2220,23 @@ mit drei unabhängigen Agenten: 5 HOCH · 27 MITTEL · 29 NIEDRIG.
 
 ### check-quali Vektoren: Begriff und Komponenten (27.12.2026)
 Fachliche Fehler: keine. Umgesetzt (Seite): Formeln in Festhalten 2, 3 und 5 am Handy untereinander (Schrift vorher 10.6 px, jetzt mindestens 14.8 px), Tabelle «Vom Rechnerwert zum Winkel» lesbar, Zwischenschritt bei der Addition, «jedes b mehr ersetzt zwei a» bei den unendlich vielen Zerlegungen, fehlende Marke «(i)» in Lösung 5e, «=» statt «≈» bei exakten Werten in den Übungen zur Polarform (Seite N6).
-- [ ] Vorschlag Gesamttest G2 (c): In «Typische Fehler» passt die Erklärung nicht zur Zahl (k = −3/5 entsteht aus dem über Kreuz gestellten Verhältnis, «Faktor verkehrt» gäbe −5/3). → beide Werte mit ihrer Ursache nennen.
-- [ ] Vorschlag Gesamttest G1 (c): 1 P für zwei Leistungen (Vektor und Erklärung); in der Aufgabe sagen, dass beides zusammengehört, oder die Erklärung allein werten.
-- [ ] Vorschlag Gesamttest G4 (a): «Ohne zu rechnen» — am Gitter sind s = 2 und t = −1 exakt ablesbar, die Lösung von (c) ist damit bekannt (als Selbstkontrolle vertretbar).
-- [ ] Vorschlag Gesamttest G5 (b): «r ≈ 8.06» ohne Wurzelzeile gibt 0 (gleich streng wie G3 (a); bewusst entscheiden).
+- [x] Vorschlag Gesamttest G2 (c): In «Typische Fehler» passt die Erklärung nicht zur Zahl (k = −3/5 entsteht aus dem über Kreuz gestellten Verhältnis, «Faktor verkehrt» gäbe −5/3). → beide Werte mit ihrer Ursache nennen. — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G1 (c): 1 P für zwei Leistungen (Vektor und Erklärung); in der Aufgabe sagen, dass beides zusammengehört, oder die Erklärung allein werten. — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G4 (a): «Ohne zu rechnen» — am Gitter sind s = 2 und t = −1 exakt ablesbar, die Lösung von (c) ist damit bekannt (als Selbstkontrolle vertretbar). — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G5 (b): «r ≈ 8.06» ohne Wurzelzeile gibt 0 (gleich streng wie G3 (a); bewusst entscheiden). — umgesetzt 27.12.2026.
 - [ ] Simulation 5 zeigt den kollinearen Fall (keine / unendlich viele Zerlegungen) nie; eine sechste Leistenaufgabe wäre ein Umbau.
 - [ ] Kapitel 4 eher 50 statt 45 min.
 
 ### check-quali Skalarprodukt (27.12.2026)
 Fachliche Fehler: keine. Umgesetzt (Seite): Herleitung «beide Formeln geben dieselbe Zahl» in drei Zeilen mit dem fehlenden Zwischenschritt, Zahlenprobe zeigt jetzt beide Rechnungen (Cosinussatz und Komponenten); Festhalten 4 begründet die Formel für den Betrag der Projektion; Aufgabe 4d (i) «Wie gross ist die Kraft in Wegrichtung?» statt «Welcher Anteil»; lange Formeln am Handy am Gleichheitszeichen umbrochen. Der Linktext auf das Leitprogramm 4.3a trägt dessen Titel.
-- [ ] Vorschlag Gesamttest, Anleitung: «Winkel … mit dem Skalarprodukt (ausser in G6 (d))» übersieht G3 (e); «Jede Teilaufgabe gibt einen Punkt» stimmt für G5 (b) nicht (zwei Punkte).
-- [ ] Vorschlag Gesamttest G5 (c): KI-Auftrag zählt die Zeile zu den strengen Winkelzeilen (ohne Beträge 0 P), die Zeile selbst erlaubt 180° − α. → aus der Liste der strengen Zeilen nehmen.
-- [ ] Vorschlag Gesamttest G4 (c): Wer in (a) selbst das Minus verliert, erhält Bens Wert und soll Bens Fehler erklären; Halbsatz im KI-Auftrag.
+- [x] Vorschlag Gesamttest, Anleitung: «Winkel … mit dem Skalarprodukt (ausser in G6 (d))» übersieht G3 (e); «Jede Teilaufgabe gibt einen Punkt» stimmt für G5 (b) nicht (zwei Punkte). — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G5 (c): KI-Auftrag zählt die Zeile zu den strengen Winkelzeilen (ohne Beträge 0 P), die Zeile selbst erlaubt 180° − α. → aus der Liste der strengen Zeilen nehmen. — umgesetzt 27.12.2026.
+- [x] Vorschlag Gesamttest G4 (c): Wer in (a) selbst das Minus verliert, erhält Bens Wert und soll Bens Fehler erklären; Halbsatz im KI-Auftrag. — umgesetzt 27.12.2026.
 - [ ] Kontrollclip Komponenten Frage 4 (Ton): «in der Richtung von c, gestreckt oder gestaucht» stimmt bei negativem oder verschwindendem Skalarprodukt nicht → «ein Vielfaches von c» (bräuchte neuen Ton).
 - [ ] Simulation 6 (Quader): keine Drehung, bei der nie ein Pfeil durch eine fremde Ecke läuft; nur ein Hinweis «dreh, bis kein Pfeil eine Ecke verdeckt» hilft.
+
+
+### Gesamttests der letzten sechs: Vorschläge umgesetzt, KI-Test (27.12.2026)
+Alle Vorschläge oben auf Auftrag umgesetzt. Neu: Ebenen 26 P (G5 mit 5 P), Pyramiden 25 P (G7 (b) zwei Zeilen), Kugel 40 min (Leitprogramm 265 min), Geraden 50 min (Leitprogramm 285 min); Vektoren und Skalarprodukt unverändert 25 P / 45 min.
+KI-Test: je eine absichtlich fehlerhafte Lösung, bewertet von einem frischen Claude-Agenten nur mit dem Bewertungspaket. Erwartet = vergeben: Geraden 20/28, Vektoren 16/25, Skalarprodukt 19/25, Kugel 19/24, Pyramiden 18/25. Ebenen: erwartet 20, vergeben 21 von 26 — die Zeile G4 (a) «Lösen» liess offen, ob ein Rechenfehler im erkennbaren Weg sie kostet; entschieden und ins Raster geschrieben: er kostet nur die Zeile «Parameter» (ein Fehler, ein Abzug). Aus den gemeldeten Unschärfen geschärft: Geraden (Massstab in G1c ist kein Einheitenfehler), Vektoren (G3 (d) erklärender Satz), Kugel (G7 Umrechnung → Regel «Einheiten»), Pyramiden (G1 Folgepunkt in (b) nur mit Strecken), Ebenen (G4 (a) wie eben).
+- [ ] Derselbe Test mit einer anderen KI (die Lernenden wählen selbst) und mit Fotos einer Handschrift statt Text steht aus.
