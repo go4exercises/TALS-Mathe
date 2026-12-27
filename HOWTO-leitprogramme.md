@@ -890,6 +890,24 @@ Leitprogramm trotzdem 15–20 mittlere und bis zu drei schwere Befunde:
   (skizzieren), wird geübt, kontrolliert und im Test verlangt. Das Raster regelt Rundung, Folgepunkte, gleichwertige
   Wege und den Mindestinhalt jeder Begründung; ein Fehler kostet nur einmal.
 - **Die Zeit wächst mit der Behebung.** Nach jeder Prüfung stieg sie um 10 bis 60 Minuten; Angabe nachführen.
+- **Ziehen mit dem Finger prüfen, nicht nur mit der Maus** (SP 4.3a, 4.3b, 27.12.2026): `touch-action:none` gehört
+  auf das `<svg>` der Zieh-Simulation, nicht nur auf den Griff, sonst bricht der Zug nach wenigen Bewegungen ab
+  (`pointercancel`, die Seite rollt). Jede Leistenaufgabe mit echtem Touch bei 360 px lösen (Playwright `hasTouch`);
+  die Seite muss neben dem Bild weiter rollen. Zwei Griffe dürfen nie unerreichbar übereinander liegen.
+- **Die Formelzeile über einem Zieh-Bild hat eine feste Höhe.** Bricht sie beim Ziehen um, springt das Bild, und der
+  Zug landet ein Kästchen daneben.
+- **Ein Prüfer muss zweimal dasselbe sagen.** Ein Auszug, der würfelt, braucht festen Zufall und alle Textvarianten je
+  Schlüssel (SP 4.2b: «Radius 4.5» und «Durchmesser 9» sind dieselbe Aufgabe); sonst ist er einmal grün, einmal rot.
+- **Die Sperrliste sperrt Gestelltes, nicht Familien.** Wer ganze Tripel oder jedes Richtungspaar sperrt, verdrängt
+  eine Bauart aus den Übungen (SP 4.3c: ebene Schnittwinkel von 29 auf 4 %); der Anteil je Bauart wird mitgeprüft.
+- **Ein Fehlweg, der zufällig das richtige Ergebnis gibt, ist kein Übungswurf:** solche Würfe verwerfen und zählen
+  (0 Treffer), feste Aufgaben mit anderen Zahlen.
+- **Ein Name, ein Zweck im Bauskript** (SP 4.3a): Eine zweite Zuweisung an die Wortzeiten machte still alle Anker
+  zweier Clips zu Schätzwerten; Ergebnisse kamen bis 4 s nach dem Wort.
+- **Fragekasten nach jeder Antwort messen** (1600 und 390 px, eingebettet): `pruef-clip` und `pruef-fragen` sehen
+  nicht, wenn er nach einer langen Rückmeldung aus der Bühne wächst.
+- **Abgesetzte Formeln mit mehreren Gleichungen nebeneinander** schrumpfen bei 360 px auf halbe Schrift; untereinander
+  setzen. Raster in PDF-Figuren mit ausdrücklichem `step` zur Einheit.
 
 **Zeit:** geschätzt aus den Teilen, nicht aus der Planung übernommen (§3).
 

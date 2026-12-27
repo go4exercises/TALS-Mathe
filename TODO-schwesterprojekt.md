@@ -83,3 +83,26 @@ mit jeder neuen Klickfrage. Wer den Abspieler ändert, tut es in beiden Repos gl
 obwohl das PDF gebaut ist (aufgefallen beim Leitprogramm SP 2.2b). In Mathe **nicht geändert**.
 **Was.** Vorschlag in beiden Repos: `errors="replace"` ergänzen. Die Zeile ist in Physik gleich, nur vier Zeilen tiefer.
 
+
+### 27.12.2026 · Clip-Abspieler: Fragekasten am Handy und zwei Prüfer-Lücken
+
+**Wo.** `scripts/build-clips.py` (in beiden Repos dieselben Zeilen: 2196 `#frage .fr-text{font-size:38px…}`, 2197
+`.fr-knoepfe`, 3035 `fit()` skaliert die Bühne 1920 × 1080 als Ganzes) und `.claude/tools/pruef-fragen.mjs` Z. 61
+(in beiden Repos gleich). In Mathe **nicht geändert** — geteiltes Werkzeug.
+**Warum.** Befunde aus den Prüfungen der letzten sechs Mathe-Leitprogramme (SP 4.2b, 4.2c, 4.3a–d, `TODO.md`):
+1. *Schrift und Knöpfe am Handy:* Im Leitprogramm eingebettet ist die Bühne bei 390 px Fensterbreite 374 × 210 px, der
+   Faktor also 1080 : 210 ≈ 5.14. Der Fragetext (38 px) erscheint mit 7.4 px, die Antwortknöpfe sind 13 px hoch
+   (gemessen mit `getBoundingClientRect`, Chromium mit Touch-Emulation, kein echtes Gerät). Vorschlag: unter einer
+   Bühnenbreite von rund 600 px den Fragekasten ausserhalb der skalierten Bühne unter dem Bild setzen.
+2. *Fragekasten wächst aus der Bühne:* Nach einer falschen Antwort mit langer Rückmeldung ragt der Kasten unten hinaus.
+   `pruef-clip.mjs` und `pruef-fragen.mjs` sehen das nicht. In Mathe je Leitprogramm mit einem eigenen Prüfer gemessen
+   (`scripts/lp/<name>/kasten.mjs` bzw. `pruef-kasten.mjs`: jede Antwort jeder Frage bei 1600 und 390 px) und die Texte
+   gekürzt. Vorschlag: die Messung nach `pruef-fragen.mjs` übernehmen.
+3. *Rest der Vorszene:* Eine Frage, die bei 0.3 s einsetzt, zeigt die Auflösung der vorigen Szene noch mit 1–2 %
+   Deckkraft (gemessen, nicht sichtbar). Kein Handlungsbedarf, nur als Grenze notiert: früher als 0.3 s nicht.
+4. *`pruef-fragen.mjs` Z. 61* findet die Frage über die ersten 20 Zeichen ihres Texts; zwei Fragen eines Clips mit
+   gleichem Anfang werden verwechselt. Vorschlag: über den Index der Szene suchen.
+**Was.** Nachgezählt am 27.12.2026 (nur gelesen): Mathe hat 222 Clips mit zusammen 1102 Fragen, Physik 114 Clips mit
+337 Fragen. Punkt 1 trifft jede davon, sobald der Clip in einem Leitprogramm eingebettet am Handy läuft (Physik hat
+21 Leitprogramme). Punkt 4 trifft heute in Mathe einen Clip, in Physik keinen. Wer den Abspieler ändert, tut es in
+beiden Repos gleich und baut alle Clips neu.
