@@ -566,6 +566,12 @@ SEITEN = {
    titel='Leitprogramm Skalarprodukt (SP 4.3b)',
    beschreibung='Leitprogramm zum Skalarprodukt: Komponentenformel, Länge mal Schatten, Winkel zwischen Vektoren, Normalprojektion, Arbeit und Winkel in Figuren, mit Clips.',
    themen=['Mathematik', 'Skalarprodukt', 'Zwischenwinkel', 'senkrechte Vektoren', 'Normalprojektion', 'Arbeit', 'Cosinussatz', 'Winkel im Dreieck', 'Leitprogramm']),
+ 'leitprogramme/vektoren-komponenten.html': dict(
+   ort='Leitprogramm · Vektoren: Begriff und Komponenten',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Vektoren: Begriff und Komponenten (SP 4.3a)',
+   beschreibung='Leitprogramm zu Vektoren: Pfeile ziehen, Komponenten ablesen, addieren und vervielfachen, Betrag, Einheitsvektor, Polarform und Zerlegung – mit Clips und Übungen.',
+   themen=['Mathematik', 'Vektor', 'Komponenten', 'Ortsvektor', 'Betrag', 'Einheitsvektor', 'Polarform', 'Linearkombination', 'kollinear', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

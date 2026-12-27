@@ -1,0 +1,143 @@
+% Gesamttest «Vektoren: Begriff und Komponenten» — Quelle des PDFs (python3 scripts/build-lp-pdf.py vektoren-komponenten).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet
+% (scripts/lp/vektoren-komponenten/zahlen.py, 27.12.2026).
+% Kein Vektorpaar und keine Polarform dieses Tests kommt auf der Seite, in einer Leiste oder in einem Clip vor.
+% Gitter in den Bildern immer mit step=1: Ohne step zeichnet TikZ alle 1 cm eine Linie, nicht je Einheit.
+% Zwei Teile: RLP SP 4.3 trägt bei «Vektoren definieren, skalieren, addieren, subtrahieren und normieren», bei den Begriffen (Betrag, Ortsvektor, Einheitsvektor)
+% und bei der Linearkombination den Vermerk «auch ohne Hilfsmittel» (Teil A); die Polarform braucht den Taschenrechner (Teil B).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Vektoren: Begriff und Komponenten}
+\renewcommand{\lpteilgebiet}{4.3a}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 25 Punkte}
+\hyphenation{Verbindungs-vektor Orts-vektor Einheits-vektor Linear-kombination Gegen-vektor Koordinaten-system Eigen-geschwindigkeit}
+\newcommand{\vk}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\newcommand{\vkk}[3]{\begin{pmatrix} #1 \\ #2 \\ #3 \end{pmatrix}}
+% Häuschenfeld mit Achsen: #1 #2 = x von … bis, #3 #4 = y von … bis (Einheit 5 mm)
+\newcommand{\feld}[4]{\draw[lplinie,line width=0.3pt,step=1] (#1,#3) grid (#2,#4);
+  \draw[->,line width=0.6pt] (#1,0) -- (#2+0.5,0) node[below] {\small $x$};
+  \draw[->,line width=0.6pt] (0,#3) -- (0,#4+0.5) node[left] {\small $y$};
+  \draw[line width=0.6pt] (1,0.12) -- (1,-0.12) node[below,inner sep=2pt] {\scriptsize $1$};
+  \draw[line width=0.6pt] (0.12,1) -- (-0.12,1) node[left,inner sep=2pt] {\scriptsize $1$};}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 25
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 45 Minuten. \textbf{Teil A} (G1 bis G4) löst du \textbf{ohne Taschenrechner}, \textbf{Teil B} (G5 und G6) mit.
+Leg den Rechner erst für Teil B bereit und stell ihn auf Grad.
+Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg. Wo eine Zeichnung oder eine Begründung verlangt ist, gehört sie zur Lösung.
+Punkte stehen in einer Zeile, $A(x \mid y)$, Vektoren in einer Spalte. Winkel in Grad, gemessen von der positiven $x$-Achse aus im
+Gegenuhrzeigersinn, $0^\circ \le \varphi < 360^\circ$. Gerundete Werte auf zwei Dezimalen, mit «$\approx$».
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A}{ohne Taschenrechner · 16 Punkte}
+
+\begin{lpaufgabe}{G1}{Pfeil, Verbindungsvektor, Ortsvektor, Abstand}{4 P}
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+Im Bild rechts sind die Punkte $A$ und $B$ und der Pfeil von $A$ nach $B$ gezeichnet.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Lies die Komponenten des Vektors $\vec{AB}$ aus dem Bild ab.
+\item Ein Pfeil zeigt denselben Vektor wie in (a) und \emph{endet} im Punkt $D(6 \mid 4)$. In welchem Punkt $C$ beginnt er?
+\item Gib den Ortsvektor $\vec{r}_B$ des Punkts $B$ an. Erkläre in einem Satz, worin sich der Punkt $B$ und sein Ortsvektor unterscheiden.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,>=stealth]
+  \feld{-6}{6}{-2}{4}
+  \draw[->,lpblau,line width=1.3pt] (-5,2) -- (4,-1);
+  \fill (-5,2) circle (1.6pt) node[above,inner sep=3pt] {\small $A$};
+  \fill (4,-1) circle (1.6pt) node[below right,inner sep=2pt] {\small $B$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,start=4]
+\item Im Raum: Berechne den Abstand der Punkte $P(1 \mid -3 \mid 4)$ und $Q(3 \mid -13 \mid 15)$. \emph{Hilfe:} $11^2 = 121$.
+\end{enumerate}
+\lpplatz{11}
+\end{lpaufgabe}
+
+\newpage
+\begin{lpaufgabe}{G2}{Rechnen, zeichnen, kollinear}{4 P}
+\begin{minipage}[t]{0.50\linewidth}\vspace{0pt}
+Gegeben sind $\vec{a} = \vk{-1}{5}$ und $\vec{b} = \vk{5}{1}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Bestimme den Vektor $\vec{x}$, für den $\vec{a} + 2\vec{x} = \vec{b}$ gilt.
+\item Zeichne im Feld rechts $\vec{a}$, $\vec{b}$ und $\vec{a} + \vec{b}$ (als Kette oder als Parallelogramm), dazu den Pfeil von
+  $\vec{a} - \vec{b}$. Beschrifte alle Pfeile.
+\item Für welche Zahl $k$ ist $\vec{w} = \vk{3}{k}$ kollinear zu $\vec{a}$? Begründe.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,>=stealth]
+  \feld{-7}{6}{-2}{7}
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Betrag und Einheitsvektor}{4 P}
+Gegeben ist $\vec{a} = \vk{-7}{24}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne $|\vec{a}|$. \emph{Hilfe:} $24^2 = 576$.
+\item Gib den Einheitsvektor $\vec{e}_a$ an.
+\item Du startest im Punkt $A(3 \mid -10)$ und gehst $50$ Einheiten weit in die Richtung von $\vec{a}$. In welchem Punkt $E$ kommst du an?
+\item Mit $\vec{b} = \vk{7}{24}$ behauptet jemand: «$|\vec{a} + \vec{b}| = |\vec{a}| + |\vec{b}| = 50$.» Prüf das mit einer Rechnung und
+  erkläre das Ergebnis in einem Satz.
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\newpage
+\begin{lpaufgabe}{G4}{Zerlegen in zwei Richtungen}{4 P}
+\begin{minipage}[t]{0.50\linewidth}\vspace{0pt}
+Der Vektor $\vec{c} = \vk{9}{7}$ soll als $s \cdot \vec{a} + t \cdot \vec{b}$ geschrieben werden, mit
+$\vec{a} = \vk{5}{2}$ und $\vec{b} = \vk{1}{-3}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Entscheide zuerst am Bild, ohne zu rechnen: Welches Vorzeichen hat $s$, welches hat $t$? Zeichne dazu die Parallelen zu
+  $\vec{a}$ und zu $\vec{b}$ durch die Spitze von $\vec{c}$ und begründe in einem Satz.
+\item Stell das Gleichungssystem für $s$ und $t$ auf.
+\item Löse das Gleichungssystem.
+\item Mach die Probe mit den Vektoren.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.44cm,y=0.44cm,>=stealth]
+  \feld{-3}{11}{-4}{8}
+  \draw[->,lpblau,line width=1.3pt] (0,0) -- (5,2) node[pos=0.62,below right,inner sep=1.5pt] {\small $\vec{a}$};
+  \draw[->,lporange,line width=1.3pt] (0,0) -- (1,-3) node[pos=0.7,right,inner sep=3pt] {\small $\vec{b}$};
+  \draw[->,lpgruen,line width=1.3pt] (0,0) -- (9,7) node[pos=0.72,above left,inner sep=2pt] {\small $\vec{c}$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\lpteil{Teil B}{mit Taschenrechner (auf Grad) · 9 Punkte}
+
+\begin{lpaufgabe}{G5}{Polarform und Komponenten}{4 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Ein Vektor hat die Länge $r = 9$ und den Winkel $\varphi = 250^\circ$. Berechne seine Komponenten.
+\item Berechne für $\vec{c} = \vk{-7}{4}$ die Länge $r$ und den Winkel $\varphi$. Zeig mit einer Skizze oder in Worten, in welchem Quadranten der Pfeil liegt.
+\item Lea sucht den Winkel von $\vec{d} = \vk{-8}{-3}$. Sie tippt $\arctan\dfrac{-3}{-8}$ ein, liest $20.56^\circ$ ab und schreibt $\varphi = 20.56^\circ$.
+  Zu welchem Vektor gehört dieser Winkel, und warum liefert der Rechner ihn?
+\end{enumerate}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\newpage
+\begin{lpaufgabe}{G6}{Flugzeug im Wind}{5 P}
+Ein Flugzeug bewegt sich gegenüber dem Boden mit $210\,\text{km/h}$ in die Richtung $\varphi = 65^\circ$. Der Wind bläst dabei mit
+$50\,\text{km/h}$ in die Richtung $\varphi = 200^\circ$. Die $x$-Achse zeigt nach Osten, die $y$-Achse nach Norden.
+Die Geschwindigkeit gegenüber dem Boden ist die Summe aus der Geschwindigkeit $\vec{v}$ gegenüber der Luft und dem Wind:
+$\vec{g} = \vec{v} + \vec{w}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne die Komponenten von $\vec{g}$ und von $\vec{w}$.
+\item Berechne die Komponenten von $\vec{v}$ und den Betrag von $\vec{v}$.
+\item In welche Richtung $\varphi$ zeigt $\vec{v}$?
+\end{enumerate}
+\lpplatz{26}
+\end{lpaufgabe}
+\end{document}

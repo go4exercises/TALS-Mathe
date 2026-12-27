@@ -261,10 +261,10 @@ k0 = '''
       </div>
 ''' + test('t0', 'Vortest', 10, [
     ('0a', 2, r'Gegeben sind die Punkte \(P%s\) und \(Q%s\). Berechne den Vektor \(\overrightarrow{PQ}\).' % (p(2, -1, 4), p(5, 3, 1)),
-     r'<p>Spitze minus Fuss: \(\overrightarrow{PQ} = %s = %s\).</p><p class="komm">Ausführlich: <a href="%s">Leitprogramm Vektoren in Komponenten</a> (SP 4.3a).</p>'
+     r'<p>Spitze minus Fuss: \(\overrightarrow{PQ} = %s = %s\).</p><p class="komm">Ausführlich: <a href="%s">Leitprogramm Vektoren: Begriff und Komponenten</a> (SP 4.3a).</p>'
      % (r'\begin{pmatrix} 5 - 2 \\ 3 - (-1) \\ 1 - 4 \end{pmatrix}', v(3, 4, -3), LP_A), ''),
     ('0b', 2, r'Gegeben sind \(\vec a = %s\) und \(\vec b = %s\). Berechne \(3\,\vec a - 2\,\vec b\).' % (v(1, 2, 0), v(-2, 1, 3)),
-     r'<p>Komponente für Komponente: \(3\,\vec a - 2\,\vec b = %s = %s\).</p><p class="komm">Ausführlich: <a href="%s">Leitprogramm Vektoren in Komponenten</a> (SP 4.3a).</p>'
+     r'<p>Komponente für Komponente: \(3\,\vec a - 2\,\vec b = %s = %s\).</p><p class="komm">Ausführlich: <a href="%s">Leitprogramm Vektoren: Begriff und Komponenten</a> (SP 4.3a).</p>'
      % (r'\begin{pmatrix} 3 + 4 \\ 6 - 2 \\ 0 - 6 \end{pmatrix}', v(7, 4, -6), LP_A), ''),
     ('0c', 2, r'Sind die Vektoren kollinear (parallel)? (1) \(%s\) und \(%s\); (2) \(%s\) und \(%s\).' % (v(6, -3, 9), v(-4, 2, -6), v(2, 4, 1), v(4, 8, 3)),
      r'<p>(1) Ja: Jede Komponente des zweiten Vektors ist das \(-\tfrac{2}{3}\)-Fache der Komponente des ersten. (2) Nein: Die ersten beiden Komponenten verlangen den Faktor \(2\), die dritte den Faktor \(3\).</p><p class="komm">Kollinear heisst: Ein Vektor ist ein Vielfaches des anderen — mit <b>einem</b> Faktor für alle Komponenten. Das braucht Kapitel 1.</p>', ''),
@@ -585,7 +585,7 @@ gt = f'''
 
     <section class="kap" id="weiter">
       <h2 id="weiter-titel">Weiter</h2>
-      <p>Mit den Ebenen endet die Vektorgeometrie dieses Lehrmittels. Zum Wiederholen der ganzen Reihe: <a href="{LP_A}">Vektoren in Komponenten</a> (4.3a), <a href="{LP_B}">Skalarprodukt</a> (4.3b), <a href="{LP_C}">Geraden im Raum</a> (4.3c).</p>
+      <p>Mit den Ebenen endet die Vektorgeometrie dieses Lehrmittels. Zum Wiederholen der ganzen Reihe: <a href="{LP_A}">Vektoren: Begriff und Komponenten</a> (4.3a), <a href="{LP_B}">Skalarprodukt</a> (4.3b), <a href="{LP_C}">Geraden im Raum</a> (4.3c).</p>
       <p>Nicht in diesem Leitprogramm: die Normalenform und die Koordinatenform der Ebene, das Vektorprodukt, der Abstand eines Punkts von einer Ebene, der Winkel zwischen Gerade und Ebene in Koordinaten und die Berechnung der Schnittgeraden zweier Ebenen. Zum Weiterüben: die Vertiefungsaufgabe <a href="{TS}#aufgaben">A7</a> der Themenseite (eine Drohne durchstösst das Dach schräg) — sie verbindet Kapitel 4 und 5. Die <a href="{TS}#theorie">Themenseite 4.3d</a> nennt die Normalenform als Ausblick, und ihr Clip zeigt sie bereits; verlangt ist sie hier nicht.</p>
     </section>'''
 
@@ -737,7 +737,7 @@ oben = '''<div id="nav-root"></div>
           <li><b>K4</b> die gegenseitige Lage von Gerade und Ebene sowie von zwei Ebenen beschreiben — Kapitel 4</li>
           <li><b>K5</b> ebene Flächen aus Technik und Architektur (Dächer, Rampen) vektoriell modellieren — Kapitel 5</li>
         </ul>
-        <p class="rlp-quelle">Auswahl und Notation folgen der <a href="''' + TS + '''">Themenseite 4.3d</a>. Vorausgesetzt sind die Leitprogramme <a href="''' + LP_A + '''">Vektoren in Komponenten</a> (SP 4.3a), <a href="''' + LP_C + '''">Geraden im Raum</a> (SP 4.3c) und <a href="gleichungssysteme.html">Gleichungssysteme</a> (GF 2.3).</p>
+        <p class="rlp-quelle">Auswahl und Notation folgen der <a href="''' + TS + '''">Themenseite 4.3d</a>. Vorausgesetzt sind die Leitprogramme <a href="''' + LP_A + '''">Vektoren: Begriff und Komponenten</a> (SP 4.3a), <a href="''' + LP_C + '''">Geraden im Raum</a> (SP 4.3c) und <a href="gleichungssysteme.html">Gleichungssysteme</a> (GF 2.3).</p>
       </details>
     </div>
 '''

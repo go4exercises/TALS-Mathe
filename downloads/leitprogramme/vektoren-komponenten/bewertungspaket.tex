@@ -1,0 +1,231 @@
+% Bewertungspaket zum Gesamttest «Vektoren: Begriff und Komponenten» — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py vektoren-komponenten).
+% Ganze Punkte je Teilschritt (4 + 4 + 4 + 4 + 4 + 5 = 25; Teil A 16, Teil B 9); Werte mit python3 nachgerechnet
+% (scripts/lp/vektoren-komponenten/zahlen.py, 27.12.2026, Fehlerfälle eingeschlossen).
+% Aufbau wie raumgeometrie-grundlagen/bewertungspaket.tex: eine Regel für (E) und Folgepunkte.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Vektoren: Begriff und Komponenten}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{4.3a}
+\renewcommand{\lpfuss}{Bewertungspaket}
+% Aufgaben ohne Kasten, Raster als xltabular: So kann eine Seite zwischen zwei Rasterzeilen umbrechen, und keine
+% Seite bleibt halb leer. «Typische Fehler» hängt mit \nopagebreak am Raster und wird nicht bis auf zwei Zeilen zerrissen.
+% Gitter in den Bildern immer mit step=1 (ohne step zeichnet TikZ alle 1 cm eine Linie, nicht je Einheit).
+\usepackage{xltabular}
+% \platz{n}: Umbruch davor, wenn weniger als n Zeilen frei sind — wie \needspace, aber ohne dessen Strafe von −100,
+% die bei \raggedbottom den Umbruch an jede Aufgabe heranzieht und die Seiten halb leer lässt.
+\newcommand{\platz}[1]{\par\penalty0\vskip#1\baselineskip\penalty9999\vskip-#1\baselineskip\relax}
+\setlength{\LTpre}{3pt}\setlength{\LTpost}{0pt}
+\renewenvironment{lpaufgabe}[3]{\par\platz{7}\medskip\noindent{\color{lporange}\bfseries #1}\hspace{4mm}{\bfseries #2}\hfill{\small\ttfamily\color{lpgrau}#3}\par\nopagebreak\vspace{-5pt}\noindent{\color{lplinie}\rule{\linewidth}{1pt}}\par\nopagebreak\smallskip}{\par}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\nopagebreak\xltabular{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule\endfirsthead\endhead}{\bottomrule\endxltabular}
+% «Typische Fehler» ist die letzte Zeile des Rasters (über alle Spalten) und hängt mit \\* an der Zeile davor:
+% So trennt kein Seitenwechsel die Fehlerliste vom Raster, und sie wird nicht zerrissen.
+\newcommand{\fehler}[1]{\multicolumn{3}{@{}p{\linewidth}@{}}{\footnotesize\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\feld}[4]{\draw[lplinie,line width=0.3pt,step=1] (#1,#3) grid (#2,#4);
+  \draw[->,line width=0.5pt] (#1,0) -- (#2+0.5,0) node[below] {\small $x$};
+  \draw[->,line width=0.5pt] (0,#3) -- (0,#4+0.5) node[left] {\small $y$};
+  \draw[line width=0.5pt] (1,0.12) -- (1,-0.12) node[below,inner sep=2pt] {\scriptsize $1$};
+  \draw[line width=0.5pt] (-0.12,1) -- (0.12,1) node[right,inner sep=2pt] {\scriptsize $1$};}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\newcommand{\A}{\,{\footnotesize\bfseries\color{lpblau}(A)}}
+\newcommand{\vk}[2]{\begin{pmatrix} #1 \\ #2 \end{pmatrix}}
+\newcommand{\vkk}[3]{\begin{pmatrix} #1 \\ #2 \\ #3 \end{pmatrix}}
+\newcommand{\vz}[2]{\bigl(\begin{smallmatrix} #1 \\ #2 \end{smallmatrix}\bigr)}
+\newcommand{\vzz}[3]{\bigl(\begin{smallmatrix} #1 \\ #2 \\ #3 \end{smallmatrix}\bigr)}
+\hyphenation{Verbindungs-vektor Orts-vektor Einheits-vektor Linear-kombination Gegen-vektor Koordinaten-system Zwischen-ergebnis Gleichungs-system}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\enlargethispage{2\baselineskip}
+\section*{1 · So gehst du vor}
+\small\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt,parsep=1pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg, Zeichnung und Begründung, ohne dieses Paket; Teil~A ohne Taschenrechner, Teil~B mit.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}\normalsize
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[breakable,colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Vektoren: Begriff und Komponenten» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\smallskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G6 zuerst ab, was du in meiner Lösung liest — Rechenweg, Begründung und Ergebnis — und beschreib jede Zeichnung in einem Satz (welche Pfeile, wo sie beginnen und enden, was beschriftet ist). Achte bei Vektoren auf jedes Vorzeichen. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte, wo die Zeile «Folgepunkt» nennt. Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt. Die Folgepunkte entfallen, wenn mein Zwischenergebnis unmöglich ist (zum Beispiel ein negativer Betrag oder ein Betrag, der kleiner ist als der Betrag einer Komponente; vollständige Liste in Abschnitt 3).\par
+3. Andere richtige Lösungswege zählen voll, ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, Brüche oder exakte Werte wie $\sqrt{65}$ statt Dezimalzahlen, $\tan^{-1}$ oder $\arctan$, der Winkel auch über Sinus oder Kosinus berechnet, Komponenten einzeln genannt ($a_1 = \dots$, $a_2 = \dots$) statt als Spalte. Bei gerundeten Werten gilt die Toleranz $\pm 0.01$; wer mit gerundeten Zwischenwerten weiterrechnet und darum bis $0.15$ abweicht, verliert nichts.\par
+4. Ein richtiges Ergebnis ganz ohne Rechenweg zählt in Zeilen mit \textbf{(A)} und in Zeilen mit \textbf{(E)}, deren Rechnung ein einziger Schritt ist (im Raster vermerkt). In Zeilen, die eine Begründung verlangen, gibt eine Antwort ohne Begründung 0 Punkte.\par
+5. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Fuss minus Spitze gerechnet», «Beträge statt Vektoren addiert» oder «Rechnerwinkel ohne Blick auf den Quadranten übernommen»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+6. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 25) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+7. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\section*{3 · Musterlösung und Punkteraster}
+{\small \textbf{Allgemein:} Ganze Punkte je Zeile. In der Spalte P:
+\textbf{(E)}~= Ergebnis, das direkt aus den gegebenen Grössen folgt: Den Punkt gibt es nur für das richtige Ergebnis,
+nie als Folgepunkt. \textbf{(A)}~= erkennen oder ablesen. Ohne Zeichen = die Zeile bewertet den Weg, die Zeichnung oder die
+Begründung.
+\textbf{Ergebnis ohne Rechenweg:} zählt in Zeilen mit (A) und in Zeilen mit dem Vermerk «ein Schritt» (das Ergebnis lässt sich
+im Kopf bilden). In allen anderen Zeilen gehört der Weg dazu.
+\textbf{Folgepunkte:} Steht in einer Zeile «Folgepunkt», baut sie auf einem eigenen früheren Ergebnis auf:
+Wer mit einem eigenen falschen Zwischenergebnis richtig weiterrechnet, bekommt den Punkt — \textbf{ausser das eigene
+Zwischenergebnis ist unmöglich} (ein negativer Betrag; ein Betrag, der kleiner ist als der Betrag einer Komponente; ein
+Gleichungssystem ohne eindeutige Lösung). Steht in einer Zeile kein «Folgepunkt», gibt es keinen.
+Diese eine Regel gilt in allen Aufgaben, ohne Ausnahme; wo «Typische Fehler» einen Folgewert nennt, ist er nach ihr gerechnet.
+\textbf{Begründungen:} Verlangt eine Zeile eine Begründung, gibt die blosse Antwort 0 Punkte.
+\textbf{Punkt und Vektor:} Punkte stehen in einer Zeile, $A(x \mid y)$, Vektoren in einer Spalte. Als Punkt gilt eine Zeile
+mit Punktnamen oder mit dem Strich $(x \mid y)$. Wer einen Vektor so schreibt (oder einen Punkt als Spalte), verliert beim
+ersten Mal im ganzen Test die Zeile dieses Ergebnisses, danach nichts mehr. Sind Komponenten verlangt, zählen sie auch
+einzeln ($a_1 = \dots$, $a_2 = \dots$ oder $v_x$, $v_y$). Ein fehlender Pfeil über dem Buchstaben wird angemerkt und kostet nichts.
+\textbf{Zeichnungen:} Bewertet werden die Kriterien, die in der Zeile stehen — nicht, wie sauber gezeichnet ist.
+\textbf{Schreibweisen:} Brüche und exakte Werte ($\tfrac{24}{25}$, $\sqrt{65}$) zählen wie die Dezimalzahlen.
+\textbf{Rundung:} Verlangt sind zwei Dezimalen, Toleranz $\pm 0.01$. Wer mit gerundeten Zwischenwerten weiterrechnet und
+darum bis $0.15$ abweicht, verliert nichts. Wer richtig auf \emph{eine} Dezimale rundet, bekommt den Punkt mit einem Hinweis.
+Gröber gerundet (ganze Zahlen) kostet \emph{einmal} im ganzen Test: Die erste solche Zeile gibt 0, jede spätere wird mit
+einem Hinweis so bewertet, als wäre richtig gerundet (auch Zeilen mit (E); Vergleichswerte aus den grob gerundeten Zahlen).
+Ein gerundeter Wert mit «$=$» kostet nichts, wird aber angemerkt.
+\textbf{Rechner auf RAD:} kostet ebenfalls \emph{einmal} im ganzen Test: Die erste betroffene Zeile gibt 0 (als «Rechner auf RAD»
+benennen), jede spätere bekommt den Punkt mit einem Hinweis, wenn der aufgeschriebene Weg stimmt (richtige Funktion, richtige
+Werte) — auch in Zeilen mit (E). Erkennbar an den Werten: G5~(a) $\vz{2.17}{-8.73}$, G6~(a) $\vz{-118.12}{173.63}$ und $\vz{24.36}{-43.66}$.
+\textbf{Winkel:} Verlangt ist $0^\circ \le \varphi < 360^\circ$. Ein gleichwertiger Winkel für denselben Pfeil ausserhalb dieses
+Bereichs ($-209.74^\circ$ oder $510.26^\circ$ statt $150.26^\circ$) bekommt den Punkt mit einem Hinweis.
+\textbf{Einheiten:} Eine fehlende oder falsche Einheit ($\text{km/h}$) kostet beim ersten Mal im ganzen Test die Zeile dieses
+Ergebnisses, danach nichts mehr. Ein fehlendes Gradzeichen bei einem Wert in Grad kostet nichts.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte.
+«Typische Fehler» nennt, welche Zeilen 0 Punkte geben, und die Punkte, die bleiben.\par}
+
+\begin{lpaufgabe}{G1}{Pfeil, Verbindungsvektor, Ortsvektor, Abstand}{4 P}
+\begin{raster}
+(a) ablesen & 1\A & Im Bild: $A(-5 \mid 2)$, $B(4 \mid -1)$. Vom Fuss zur Spitze 9 nach rechts und 3 nach unten: $\vec{AB} = \vk{9}{-3}$ (gleichwertig gerechnet: Spitze minus Fuss).\\
+(b) Anfangspunkt & 1 & Von der Spitze $D$ aus die Schritte des Vektors rückwärts: $C(6 - 9 \mid 4 - (-3)) = C(-3 \mid 7)$. Folgepunkt mit dem eigenen Vektor aus (a).\\
+(c) Ortsvektor & 1 & $\vec{r}_B = \vk{4}{-1}$. Der Punkt $B$ ist ein Ort; der Ortsvektor ist die Verschiebung vom Ursprung zu diesem Ort (ein Pfeil, den man auch anderswo ansetzen kann). Vektor und Erklärung nötig; sinngemäss genügt.\\
+(d) Abstand im Raum & 1\E & $\vec{PQ} = \vkk{3 - 1}{-13 - (-3)}{15 - 4} = \vkk{2}{-10}{11}$, Abstand $|\vec{PQ}| = \sqrt{4 + 100 + 121} = \sqrt{225} = 15$. Der Weg gehört dazu.\\*[3pt]
+\fehler{(a) Fuss minus Spitze, $\vz{-9}{3}$: 0 — als «Fuss minus Spitze gerechnet» benennen. Die Koordinaten von $B$ als Vektor genommen, $\vz{4}{-1}$: 0.
+(b) $C(15 \mid 1)$ (vorwärts statt rückwärts gegangen): 0. $C(9 \mid -3)$ (die Zahlen des Vektors als Punkt genommen): 0. Mit $\vz{-9}{3}$ aus (a) folgt $C(15 \mid 1)$: Folgepunkt — die Zahl allein entscheidet nicht, sondern ob sie zum eigenen (a) passt.
+(c) Nur der Vektor, ohne Erklärung: 0. «Kein Unterschied, es sind dieselben Zahlen»: 0.
+(d) Nur $\vec{PQ}$, ohne Betrag: 0. Koordinaten addiert statt subtrahiert, $\vzz{4}{-16}{19}$: 0. $3$ (Komponenten addiert) oder $5$ (aus $\sqrt{4 - 100 + 121}$, Minus nicht geklammert): 0. $\vec{QP}$ statt $\vec{PQ}$ gibt denselben Abstand: voller Punkt.}\\
+\end{raster}
+\end{lpaufgabe}
+
+\platz{15}
+\begin{lpaufgabe}{G2}{Rechnen, zeichnen, kollinear}{4 P}
+\noindent\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.38cm,y=0.38cm,>=stealth]
+  \feld{-7}{6}{-2}{7}
+  \draw[->,lpblau,line width=1.2pt] (0,0) -- (-1,5) node[pos=0.55,left,inner sep=2pt] {\small $\vec{a}$};
+  \draw[->,lporange,line width=1.2pt] (-1,5) -- (4,6) node[midway,above,inner sep=2pt] {\small $\vec{b}$};
+  \draw[->,lpgruen,line width=1.2pt] (0,0) -- (4,6) node[pos=0.55,right,inner sep=3pt] {\small $\vec{a}+\vec{b}$};
+  \draw[->,lporange,line width=1.2pt] (0,0) -- (5,1) node[pos=0.7,below,inner sep=3pt] {\small $\vec{b}$};
+  \draw[->,lprot,line width=1.2pt] (5,1) -- (-1,5);
+  \draw[->,lprot,line width=1.2pt] (0,0) -- (-6,4) node[pos=0.6,below left,inner sep=1pt] {\small $\vec{a}-\vec{b}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\linewidth}\vspace{0pt}
+\small Zu (b): Im Bild die Kette ($\vec{b}$ an der Spitze von $\vec{a}$) mit dem Summenpfeil vom Start zum Ende.
+Der Pfeil von $\vec{a} - \vec{b}$ ist in beiden Lagen rot gezeichnet: von der Spitze von $\vec{b}$ zur Spitze von $\vec{a}$
+und im Ursprung angesetzt; eine Lage genügt.
+\end{minipage}
+\begin{raster}
+(a) Vektorgleichung & 1 & $2\vec{x} = \vec{b} - \vec{a} = \vk{5 - (-1)}{1 - 5} = \vk{6}{-4}$, also $\vec{x} = \vk{3}{-2}$. Der Weg gehört dazu (gleichwertig: zeilenweise $-1 + 2x_1 = 5$ und $5 + 2x_2 = 1$).\\
+(b) Summe & 1 & Kette: $\vec{a}$ vom Ursprung nach $(-1 \mid 5)$, $\vec{b}$ von dort nach $(4 \mid 6)$, Summenpfeil vom Ursprung nach $(4 \mid 6)$. Oder Parallelogramm: $\vec{a}$ und $\vec{b}$ im Ursprung, ergänzt zum Parallelogramm, Summenpfeil als Diagonale nach $(4 \mid 6)$. Drei Pfeile mit Spitze und Namen nötig.\\
+(b) Differenz & 1 & Ein Pfeil mit den Schritten 6 nach links und 4 nach oben, mit Spitze und Namen: von der Spitze von $\vec{b}$ zur Spitze von $\vec{a}$, also von $(5 \mid 1)$ nach $(-1 \mid 5)$, oder vom Ursprung nach $(-6 \mid 4)$, oder als Kette $\vec{a}$, dann $-\vec{b}$.\\
+(c) kollinear & 1 & $\vec{w} = s \cdot \vec{a}$: oben $3 = s \cdot (-1)$, also $s = -3$; unten $k = -3 \cdot 5 = -15$. Wert und Begründung über den gemeinsamen Faktor nötig (gleichwertig: gleiches Verhältnis $\tfrac{k}{3} = \tfrac{5}{-1}$).\\*[3pt]
+\fehler{(a) $\vz{6}{-4}$ (nicht halbiert): 0. $\vz{-3}{2}$ ($\vec{a} - \vec{b}$ statt $\vec{b} - \vec{a}$): 0. $\vz{2}{3}$ ($\vec{a}$ addiert statt subtrahiert): 0.
+(b) Summe: Beide Pfeile im Ursprung und der Summenpfeil fehlt oder ist nicht die Diagonale nach $(4 \mid 6)$: 0. Pfeile ohne Spitzen oder ohne Namen: 0.
+(b) Differenz: Pfeil von der Spitze von $\vec{a}$ zur Spitze von $\vec{b}$ oder vom Ursprung nach $(6 \mid -4)$ (das ist $\vec{b} - \vec{a}$): 0. Vom Ursprung nach $(-6 \mid 6)$ (unten addiert): 0.
+(c) $k = 15$ (Vorzeichen des Faktors verloren): 0. $k = -\tfrac{3}{5}$ (Faktor verkehrt herum angewendet): 0. $k = -15$ ohne Faktor oder Verhältnis: 0. «Geht nicht, die Vorzeichen passen nicht»: 0 — kollinear heisst Vielfaches, auch mit negativem Faktor.}\\
+\end{raster}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Betrag und Einheitsvektor}{4 P}
+\begin{raster}
+(a) Betrag & 1\E & $|\vec{a}| = \sqrt{(-7)^2 + 24^2} = \sqrt{49 + 576} = \sqrt{625} = 25$. Der Weg gehört dazu.\\
+(b) Einheitsvektor & 1 & $\vec{e}_a = \tfrac{1}{25} \cdot \vec{a} = \vk{-0.28}{0.96}$ (gleichwertig $-\tfrac{7}{25}$, $\tfrac{24}{25}$). Folgepunkt mit dem eigenen Betrag aus (a).\\
+(c) Endpunkt & 1 & $50$ Einheiten in Richtung $\vec{a}$ sind $50 \cdot \vec{e}_a = 2 \cdot \vec{a} = \vk{-14}{48}$. Vom Start aus: $E(3 - 14 \mid -10 + 48) = E(-11 \mid 38)$. Folgepunkt mit dem eigenen Einheitsvektor aus (b) oder dem eigenen Betrag aus (a).\\
+(d) Betrag der Summe & 1 & $\vec{a} + \vec{b} = \vk{0}{48}$, also $|\vec{a} + \vec{b}| = 48$ und nicht $50$. Erklärung: $\vec{a}$ und $\vec{b}$ zeigen nicht in dieselbe Richtung; die Kette aus beiden ist ein Umweg, der direkte Pfeil ist kürzer. Rechnung und Satz nötig.\\*[3pt]
+\fehler{(a) Komponenten addiert ($17$) oder ihre Beträge ($31$): 0. Minus nicht geklammert ($\sqrt{-49 + 576} = \sqrt{527} \approx 22.96$): 0. Diese drei Werte sind kleiner als die Komponente $24$, also unmöglich: kein Folgepunkt in (b) und (c).
+(b) $\vz{0.28}{0.96}$ (Vorzeichen verloren): 0; in (c) Folgepunkt für $E(17 \mid 38)$.
+(c) Nur der Vektor $\vz{-14}{48}$, nicht vom Start aus abgetragen: 0. $E(-4 \mid 14)$ (einmal $\vec{a}$, Länge $25$): 0. $E(17 \mid -58)$ (Gegenrichtung): 0. $E(-347 \mid 1190)$ ($50 \cdot \vec{a}$ statt $50 \cdot \vec{e}_a$): 0.
+(d) «Stimmt, $25 + 25 = 50$»: 0 — als «Beträge statt Vektoren addiert» benennen. Nur «stimmt nicht», ohne Rechnung: 0. Rechnung ohne Satz: 0.}\\
+\end{raster}
+\end{lpaufgabe}
+
+\platz{17}
+\begin{lpaufgabe}{G4}{Zerlegen in zwei Richtungen}{4 P}
+\noindent\begin{minipage}[t]{0.44\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.40cm,y=0.40cm,>=stealth]
+  \feld{-3}{11}{-4}{8}
+  \draw[lpblau,dashed] (-3,-1.2) -- (11,4.4); \draw[lporange,dashed] (-2.667,8) -- (1.333,-4);
+  \draw[lporange,dashed] (9.333,6) -- (11,1); \draw[lporange,dashed] (9,7) -- (10,4); \draw[lpblau,dashed] (9,7) -- (-1,3);
+  \draw[->,lpblau,line width=1.2pt] (0,0) -- (10,4) node[pos=0.55,below right,inner sep=1.5pt] {\small $2\vec{a}$};
+  \draw[->,lporange,line width=1.2pt] (0,0) -- (-1,3) node[pos=0.75,left,inner sep=3pt] {\small $-\vec{b}$};
+  \draw[->,lporange,line width=0.7pt] (0,0) -- (1,-3) node[pos=0.8,right,inner sep=3pt] {\small $\vec{b}$};
+  \draw[->,lpgruen,line width=1.2pt] (0,0) -- (9,7) node[pos=0.7,above left,inner sep=2pt] {\small $\vec{c}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+\small Die Parallele zu $\vec{b}$ durch die Spitze von $\vec{c}$ trifft die Gerade von $\vec{a}$ in $(10 \mid 4)$ — auf der Seite, in die $\vec{a}$ zeigt: $s$ ist positiv ($2\vec{a}$).
+Die Parallele zu $\vec{a}$ durch die Spitze von $\vec{c}$ trifft die Gerade von $\vec{b}$ in $(-1 \mid 3)$ — auf der Seite, die $\vec{b}$ entgegengesetzt ist: $t$ ist negativ ($-\vec{b}$).
+\end{minipage}
+\begin{raster}
+(a) Vorzeichen am Bild & 1 & Beide Parallelen durch die Spitze von $\vec{c}$ gezeichnet. $s > 0$, $t < 0$, mit Begründung: Der Schnittpunkt auf der Geraden von $\vec{b}$ liegt auf der Rückseite (man geht $\vec{b}$ rückwärts). Abgelesene Werte $s = 2$, $t = -1$ zählen als Begründung.\\
+(b) Gleichungssystem & 1\E & Jede Zeile gibt eine Gleichung: $5s + t = 9$ und $2s - 3t = 7$ (ein Schritt).\\
+(c) Lösung & 1 & Zum Beispiel die erste Gleichung mal $3$: $15s + 3t = 27$; addiert: $17s = 34$, $s = 2$; eingesetzt: $t = -1$. Folgepunkt mit dem eigenen Gleichungssystem aus (b), wenn es genau eine Lösung hat.\\
+(d) Probe & 1 & $2 \cdot \vk{5}{2} - 1 \cdot \vk{1}{-3} = \vk{10 - 1}{4 + 3} = \vk{9}{7} = \vec{c}$. Die Probe muss mit den Vektoren ausgeschrieben sein. Folgepunkt: Wer mit eigenen falschen Werten die Probe rechnet und feststellt, dass sie nicht aufgeht, bekommt den Punkt.\\*[3pt]
+\fehler{(a) Vorzeichen ohne Parallelen im Bild (nur aus (c) übernommen): 0. Beide positiv («$\vec{c}$ zeigt nach rechts oben»): 0.
+(b) Zeilen und Spalten gemischt, $5s + 2t = 9$ und $s - 3t = 7$ (die Komponenten von $\vec{a}$ in einer Gleichung): 0 — als «Gleichungen aus den Spalten statt aus den Zeilen» benennen; in (c) Folgepunkt für $s = \tfrac{41}{17}$, $t = -\tfrac{26}{17}$.
+(c) Nur die Werte aus (a) hingeschrieben, ohne Rechnung: 0.
+(d) Probe nur in einer Gleichung oder nur behauptet («stimmt»): 0. Probe geht nicht auf und wird trotzdem als richtig bezeichnet: 0.}\\
+\end{raster}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Polarform und Komponenten}{4 P}
+\begin{raster}
+(a) Komponenten & 1\E & $a_1 = 9 \cdot \cos 250^\circ \approx -3.08$, $\ a_2 = 9 \cdot \sin 250^\circ \approx -8.46$, also $\vk{-3.08}{-8.46}$ (beide negativ: 3.~Quadrant)\\
+(b) Länge & 1\E & $r = \sqrt{(-7)^2 + 4^2} = \sqrt{65} \approx 8.06$\\
+(b) Winkel & 1 & $a_1 < 0$, $a_2 > 0$: Der Pfeil liegt im 2.~Quadranten (links oben). $\arctan\tfrac{4}{-7} \approx -29.74^\circ$, dazu $180^\circ$: $\varphi \approx 150.26^\circ$. Winkel und Quadrant (Skizze oder Worte) nötig.\\
+(c) Rechnerwinkel & 1 & $20.56^\circ$ gehört zum Gegenvektor $\vk{8}{3}$ (rechts oben). Der Rechner sieht nur den Quotienten $\tfrac{-3}{-8} = \tfrac{3}{8} = 0.375$ und liefert immer einen Winkel zwischen $-90^\circ$ und $90^\circ$, also einen Pfeil nach rechts. Vektor (oder «die Gegenrichtung») und Begründung nötig. Der richtige Winkel ($200.56^\circ$) ist nicht verlangt.\\*[3pt]
+\fehler{(a) Kosinus und Sinus vertauscht, $\vz{-8.46}{-3.08}$: 0. Rechner auf RAD, $\vz{2.17}{-8.73}$: 0 (einmal im Test, siehe «Rechner auf RAD»). Vorzeichen «von Hand» weggelassen, $\vz{3.08}{8.46}$: 0.
+(b) Länge: Komponenten addiert ($-3$) oder ihre Beträge ($11$): 0. $\sqrt{33} \approx 5.74$ (Quadrate subtrahiert): 0.
+(b) Winkel: $-29.74^\circ$ (Rechnerwert übernommen), $29.74^\circ$ (mit den Beträgen gerechnet) oder $330.26^\circ$ ($360^\circ$ statt $180^\circ$ addiert): 0 — als «Quadrant nicht geprüft» benennen. $150.26^\circ$ ohne ein Wort oder eine Skizze zum Quadranten: 0.
+(c) «Der Rechner ist falsch eingestellt» oder «Lea hat sich vertippt»: 0. Nur «es fehlen $180^\circ$» oder nur «richtig wäre $200.56^\circ$», ohne zu sagen, wohin der Pfeil mit $20.56^\circ$ zeigt: 0.}\\
+\end{raster}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Flugzeug im Wind}{5 P}
+\begin{raster}
+(a) Boden & 1\E & $\vec{g} = \vk{210 \cdot \cos 65^\circ}{210 \cdot \sin 65^\circ} \approx \vk{88.75}{190.32}\,\text{km/h}$\\
+(a) Wind & 1\E & $\vec{w} = \vk{50 \cdot \cos 200^\circ}{50 \cdot \sin 200^\circ} \approx \vk{-46.98}{-17.10}\,\text{km/h}$\\
+(b) Differenz & 1 & Aus $\vec{g} = \vec{v} + \vec{w}$ folgt $\vec{v} = \vec{g} - \vec{w} \approx \vk{88.75 + 46.98}{190.32 + 17.10} = \vk{135.73}{207.42}\,\text{km/h}$ (ohne Zwischenrunden: $207.43$, zählt gleich). Folgepunkt mit den eigenen Komponenten aus (a).\\
+(b) Betrag & 1 & $|\vec{v}| = \sqrt{135.73^2 + 207.42^2} \approx 247.88\,\text{km/h}$ (ohne Zwischenrunden: $247.89$, zählt gleich). Folgepunkt mit dem eigenen $\vec{v}$.\\
+(c) Richtung & 1 & Beide Komponenten positiv: 1.~Quadrant, der Rechnerwinkel stimmt. $\tan\varphi = \tfrac{207.42}{135.73}$, $\varphi \approx 56.80^\circ$. Folgepunkt mit dem eigenen $\vec{v}$ aus (b); liegt er nicht im 1.~Quadranten, muss der Winkel dazu passen.\\*[3pt]
+\fehler{(a) Kosinus und Sinus vertauscht, $\vz{190.32}{88.75}$ und $\vz{-17.10}{-46.98}$: beide Zeilen 0; in (b) und (c) Folgepunkte für $\vz{207.42}{135.73}$, $247.88\,\text{km/h}$ und $33.20^\circ$.
+(a) Wind mit positiven Komponenten, $\vz{46.98}{17.10}$ (mit $20^\circ$ statt $200^\circ$ gerechnet oder die Vorzeichen «korrigiert»): Wind-Zeile 0; in (b) und (c) Folgepunkte für $\vz{41.77}{173.22}$, $178.19\,\text{km/h}$ und $76.44^\circ$.
+(b) Differenz: $\vec{g} + \vec{w} = \vz{41.77}{173.22}$ (addiert statt subtrahiert) bei richtigem (a): 0 — als «Wind addiert statt abgezogen» benennen; Betrag und Richtung dann als Folgepunkte ($178.19\,\text{km/h}$, $76.44^\circ$).
+(b) Betrag: Beträge subtrahiert ($160\,\text{km/h}$) oder addiert ($260\,\text{km/h}$) statt die Vektoren: 0 — als «Beträge statt Vektoren verrechnet» benennen.
+(c) $65^\circ$ (die Richtung über Grund): 0. Winkel verrechnet ($65^\circ - 200^\circ$ oder der Mittelwert $132.5^\circ$): 0.
+Auf ganze Zahlen gerundet ($\vz{136}{207}$, $248$, $57^\circ$): einmal im Test die erste solche Zeile, danach Punkt mit Hinweis. Einheit $\text{km/h}$ fehlt: einmal im Test die Zeile dieses Ergebnisses.}\\
+\end{raster}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+22 – 25 P & Die Teile dieses Tests sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+17 – 21 P & Den schwächsten Teil nochmals: Simulation und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+12 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 11 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Vektor, Pfeil, Komponenten), Teil (d) Kapitel 3; G2 $\to$ Kapitel 2 (rechnen mit Vektoren); G3 $\to$ Kapitel 3 (Betrag und Einheitsvektor); G4 $\to$ Kapitel 5 (zerlegen); G5 $\to$ Kapitel 4 (Polarform); G6 $\to$ Kapitel 4 (Polarform) und Kapitel 2 (Differenz).}\\\bottomrule
+\end{tabularx}
+\end{document}

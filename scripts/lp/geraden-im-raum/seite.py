@@ -347,7 +347,7 @@ k2 = kapitel(2, 'punktprobe', 'Punktprobe — und viele Gleichungen für eine Ge
              sim2, ck('kontrolle-punktprobe', 'Geraden sehen: Kontrollfragen zur Punktprobe'),
              fest2, [uebung('punktprobe', 'Punktprobe'), uebung('fehlende-koordinate', 'Fehlende Koordinaten'),
                      uebung('gleiche-gerade', 'Dieselbe Gerade?')],
-             auf2, f'<a href="{TS}#theorie">Themenseite 4.3c, Parametergleichung</a>. Kollineare Vektoren: Leitprogramm <a href="vektoren-komponenten.html">Vektoren in Komponenten</a>.')
+             auf2, f'<a href="{TS}#theorie">Themenseite 4.3c, Parametergleichung</a>. Kollineare Vektoren: Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>.')
 
 # ------------------------------------------------------------------ Kapitel 3
 sim3 = f'''      <figure class="sim sim-gross" id="sim3">
@@ -512,14 +512,14 @@ k0 = '''
     <section class="kap" id="k0">
       <div class="kap-meta"><span class="marker">Kapitel 0</span><span class="abz abz-sf">Vorwissen · SP 4.3 · GF 2.3</span><span class="zeit">≈ 10 min</span></div>
       <h2 id="vorwissen">Vorwissen</h2>
-      <p class="ziel">Verbindungsvektor, kollineare Vektoren, Betrag und Skalarprodukt kommen aus den Leitprogrammen <a href="vektoren-komponenten.html">Vektoren in Komponenten</a> und <a href="skalarprodukt.html">Skalarprodukt</a>, das Lösen eines Systems aus zwei Gleichungen aus dem Leitprogramm <a href="gleichungssysteme.html">Gleichungssysteme</a>. Alles wird hier gebraucht, nicht neu erklärt.</p>
+      <p class="ziel">Verbindungsvektor, kollineare Vektoren, Betrag und Skalarprodukt kommen aus den Leitprogrammen <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a> und <a href="skalarprodukt.html">Skalarprodukt</a>, das Lösen eines Systems aus zwei Gleichungen aus dem Leitprogramm <a href="gleichungssysteme.html">Gleichungssysteme</a>. Alles wird hier gebraucht, nicht neu erklärt.</p>
 ''' + test('t0', 'Vortest', 10, [
     ('0a', 2, rf'Berechne den Verbindungsvektor \(\overrightarrow{{AB}}\) für \(A{P(3, -1, 2)}\) und \(B{P(-1, 4, 5)}\).',
-     rf'<p>\(\overrightarrow{{AB}} = {v('-1 - 3', '4 + 1', '5 - 2')} = {v(-4, 5, 3)}\) — Spitze minus Anfang.</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren in Komponenten</a></p>', ''),
+     rf'<p>\(\overrightarrow{{AB}} = {v('-1 - 3', '4 + 1', '5 - 2')} = {v(-4, 5, 3)}\) — Spitze minus Anfang.</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a></p>', ''),
     ('0b', 2, rf'Sind die Vektoren kollinear? (i) \({v(6, -9, 3)}\) und \({v(-4, 6, -2)}\); (ii) \({v(2, 3)}\) und \({v(4, 5)}\).',
-     r'<p>(i) Ja: Jede Komponente des zweiten ist das \(\left(-\frac{2}{3}\right)\)-Fache der entsprechenden des ersten. (ii) Nein: \(4 = 2 \cdot 2\), aber \(5 \neq 2 \cdot 3\).</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren in Komponenten</a></p>', ''),
+     r'<p>(i) Ja: Jede Komponente des zweiten ist das \(\left(-\frac{2}{3}\right)\)-Fache der entsprechenden des ersten. (ii) Nein: \(4 = 2 \cdot 2\), aber \(5 \neq 2 \cdot 3\).</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a></p>', ''),
     ('0c', 2, rf'Berechne ohne Rechner die Beträge von \({v(2, -6, 3)}\) und \({v(-5, 12)}\).',
-     r'<p>\(\sqrt{4 + 36 + 9} = \sqrt{49} = 7\) und \(\sqrt{25 + 144} = \sqrt{169} = 13\).</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren in Komponenten</a></p>', ''),
+     r'<p>\(\sqrt{4 + 36 + 9} = \sqrt{49} = 7\) und \(\sqrt{25 + 144} = \sqrt{169} = 13\).</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a></p>', ''),
     ('0d', 2, rf'Berechne das Skalarprodukt von \({v(3, -2, 4)}\) und \({v(2, 5, 1)}\). Was folgt daraus für die beiden Vektoren?',
      r'<p>\(3 \cdot 2 + (-2) \cdot 5 + 4 \cdot 1 = 6 - 10 + 4 = 0\): Die Vektoren stehen senkrecht aufeinander.</p><p class="komm">Falsch? Leitprogramm <a href="skalarprodukt.html">Skalarprodukt</a></p>', ''),
     ('0e', 2, r'Löse das Gleichungssystem: (I) \(2t - s = 4\), (II) \(t + 3s = 9\).',
@@ -690,7 +690,7 @@ oben = '''<div id="nav-root"></div>
           <li><b>K1</b> die Parametergleichung einer Geraden aufstellen und die gegenseitige Lage von zwei Geraden bestimmen, in numerisch einfachen Fällen ohne, in schwierigen mit Hilfsmitteln</li>
           <li><b>K2</b> Längen-, Winkel- und Abstandsprobleme lösen: numerisch einfache Fälle und geometrisch einfache Lagen auch ohne Hilfsmittel, numerisch schwierige Fälle und geometrisch komplizierte Lagen mit Hilfsmitteln</li>
         </ul>
-        <p class="rlp-quelle">Nicht hier, sondern in eigenen Leitprogrammen: Vektoren und ihre Rechenregeln — <a href="vektoren-komponenten.html">Vektoren in Komponenten</a>; Skalarprodukt und Winkel zwischen Vektoren — <a href="skalarprodukt.html">Skalarprodukt</a>; Ebenen, Durchstosspunkt und die Lage von Gerade und Ebene — <a href="ebenen-im-raum.html">Ebenen im Raum</a>.</p>
+        <p class="rlp-quelle">Nicht hier, sondern in eigenen Leitprogrammen: Vektoren und ihre Rechenregeln — <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>; Skalarprodukt und Winkel zwischen Vektoren — <a href="skalarprodukt.html">Skalarprodukt</a>; Ebenen, Durchstosspunkt und die Lage von Gerade und Ebene — <a href="ebenen-im-raum.html">Ebenen im Raum</a>.</p>
       </details>
     </div>
 '''

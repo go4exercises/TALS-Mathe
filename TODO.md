@@ -2178,3 +2178,42 @@ unabhängigen Agenten: 2 HOCH · 27 MITTEL · 35 NIEDRIG.
 
 ### Themenseite s4-3b (gemeldet, nicht geändert)
 - [ ] Die Vorzeichentabelle ordnet 0° und 180° keinem eigenen Fall zu.
+
+## Prüfung Vektoren: Begriff und Komponenten, SP 4.3a (27.12.2026)
+
+`leitprogramme/vektoren-komponenten.html` (neu; Quelle `scripts/lp/vektoren-komponenten/`), geprüft nach `/lp-pruefung`
+mit drei unabhängigen Agenten: 5 HOCH · 27 MITTEL · 29 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, zehn Clips, Musterlösung und Raster).
+
+**Behoben 27.12.2026** (Bau-Agent): alle HOCH- und MITTEL-Befunde. Neu 280 min (≈ 6½ Lektionen), Gesamttest 25 P /
+45 min (Teil A ohne Rechner 16 P, Teil B 9 P), 15 Übungstypen.
+
+### HOCH
+- [x] `clips.py`: eine zweite Zuweisung an `WZ` überschrieb die Wortzeiten; alle 120 Anker von «zerlegen» und «kontrolle-zerlegen» waren still geschätzt, Ergebnisse bis 4.4 s nach dem Wort. → Name getrennt; `clips.py` bricht ab, statt einen Anker zu schätzen.
+- [x] Clip «zerlegen», Szene «Negative Faktoren»: Die Kette −2·a + b wurde nie fertig. → endet in (1 | 7).
+- [x] Simulationen 1 und 3: Lagen zwei Griffe übereinander, griff der Finger nur den oberen (Sackgasse). → der lösende Griff liegt oben, der untere bekommt einen versetzten Knopf; `pruef-finger.mjs` stellt den Nullvektor her und löst ihn auf.
+- [x] Übung «Geht die Zerlegung?» fragte in 12 % der Würfe «unendlich viele Arten», was nirgends eingeführt war. → Festhalten 5 mit Beispiel, Aufgabe 5e (ii).
+- [x] Gesamttest: Gitter ohne `step` passte nicht zur Einheit, G4 (a) nicht ablesbar. → `step=1`, am PDF nachgewiesen.
+
+### MITTEL (Auswahl)
+- [x] «Kapitel 1 bis 3 und 5 gehen ohne Taschenrechner» stimmte nicht. → «Kapitel 1 und 2».
+- [x] Sperrliste nahm Kapitel 3 alle kleinen Tripel. → sperrt den Vektor, nicht die Familie.
+- [x] Gerundeter Einheitsvektor in 70 % der Würfe falsch gewertet. → Toleranz mit «runde erst am Schluss».
+- [x] Fünf Fehlwege gaben in 2–10 % der Würfe den Sollwert. → verworfen, unabhängig nachgezählt (0).
+- [x] «Gleich nur, wenn beide in dieselbe Richtung zeigen» überging den Nullvektor.
+- [x] Clips: Ergebnisse 3–6 s vor dem Wort, 83 s Stille an Szenenenden (neu 22 s), Kontrollfragen mit wiederholten Tripeln und verratender Rückmeldung, vierter Quadrant fehlte in der Merkszene.
+- [x] Klickfragen am Handy mit 4.7–6.5 px Trefferradius, alle Ziele mit negativer Koordinate. → 10–12 px, alle Ziele nichtnegativ.
+- [x] Gesamttest: 16 % neue Bauart (neu 10 von 25 P), Zahlen aus Kapitelaufgaben, drei Kapitelziele ohne Aufgabe, Raster mit Widersprüchen, 40 min zu knapp.
+
+### Entschieden (Hauptagent)
+- [x] Notation bleibt (Spalten als `pmatrix`, wie die Themenseite s4-3a). Die Nachbar-Leitprogramme nennen dieses Leitprogramm jetzt mit seinem Titel.
+
+### Offen
+- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-pfeil-vektor Frage 2, kontrolle-addieren Frage 2, kontrolle-betrag Fragen 2 und 3, kontrolle-polarform Fragen 3–5 und Merke, kontrolle-zerlegen Frage 1, je mit Frageton. Hinhören bei «Quotient», «kollinear», «Linearkombination», «Gegenuhrzeigersinn», «er wird nie negativ».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Die Formelhöhen der Zieh-Simulationen brauchen `:has()` (Browser ab 2023).
+- [ ] NIEDRIG, nicht behoben: Seite N6, N10, N12 (Kapitel 4 eher 50 min); Clips N1, N4, N5 (neuer Ton), N7–N9.
+
+### Themenseite s4-3a (gemeldet, nicht geändert)
+- [ ] «Kräfteparallelogramm» bei Geschwindigkeiten und Winkel «zur Querrichtung» sind uneinheitlich; der Schwerpunkt (A6) kommt im Leitprogramm nicht vor.

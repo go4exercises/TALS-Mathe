@@ -452,6 +452,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Kugel und zusammengesetzte Körper', 'thema'),
     ('leitprogramme/skalarprodukt.html', '▤',
      'Leitprogramm Skalarprodukt', 'thema'),
+    ('leitprogramme/vektoren-komponenten.html', '▤',
+     'Leitprogramm Vektoren: Begriff und Komponenten', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',
