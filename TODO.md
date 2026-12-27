@@ -2026,3 +2026,62 @@ Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspie
 
 ### Themenseite s4-3d (gemeldet, nicht geändert)
 - [ ] Ihr Clip `s4-3d-ebene` führt Normalenvektor und Koordinatenform ein, die Seite bleibt bei der Parameterform; der «Parallel-Test» sagt nicht, wie man die Kombinierbarkeit prüft.
+
+## Prüfung Geraden in Ebene und Raum, SP 4.3c (27.12.2026)
+
+`leitprogramme/geraden-im-raum.html` (neu; Quelle `scripts/lp/geraden-im-raum/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 1 HOCH · 25 MITTEL · 43 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, 4000 Würfe je Übungstyp, zehn Clips, Musterlösung und Raster).
+
+**Behoben 27.12.2026** (Bau-Agent): der HOCH-Befund und alle MITTEL bis auf den Fragekasten am Handy (Abspieler). Neu 280 min
+(≈ 6½ Lektionen), Gesamttest 28 P / 45 min (Teil A ohne Rechner).
+
+### HOCH
+- [x] Clip «lage», Szene «Windschief»: Die Drehung der Ansicht endete dort, wo h durch g zu laufen schien; das Kernbild widersprach dem Ton. → Drehung in die andere Richtung (28° → −60°), Stillstand am Ende, Schilder g und h; scheinbarer Abstand für jeden Zeitpunkt nachgerechnet. Kein neuer Ton.
+
+### MITTEL (Auswahl)
+- [x] Gerundete Werte hinter «=» (Simulation 5, Übung «Dieselbe Gerade?»). → Regler in Achteln mit exakter Anzeige, Brüche.
+- [x] Vorzeigebeispiel Schnittwinkel mit positivem Skalarprodukt verdeckte den vergessenen Betrag. → u · v = −4, ohne Betrag 116.39°.
+- [x] Kontrollclip Punktprobe: eine wahre Antwort galt als falsch; Frage 3 griff vor und las die richtige Antwort zuerst vor. → neu gestellt und neu gesprochen.
+- [x] Sperrliste verdrängte ebene Aufgaben (Schnittwinkel 29 → 4 %). → sperrt nur Gestelltes, 789 statt 1922 Schlüssel; `pruef-sperre.mjs` prüft den Anteil mit.
+- [x] Gesamttest: G5 mit demselben Kosinus und denselben Winkeln wie G4 im Gesamttest Skalarprodukt; (b) verriet (a); zu wenig neue Bauart; Folgepunktregel uneinheitlich; 35 min zu knapp.
+- [x] Zeiten: Kapitel 3 neu 65 min, Kapitel 5 neu 45 min.
+
+### Entschieden (Hauptagent)
+- [x] Der Verweis auf den Rechner bleibt: `clips/g2-3-ti30x-sys-solv.json` zeigt genau das Behauptete (ordnen, sys-solv 2×2, x und y ablesen); die dritte Zeile wird von Hand geprüft.
+
+### Offen
+- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-punktprobe Szene «Frage 3», Fragetöne zu Frage 3 und eine Rückmeldung zu Frage 2. Whisper hört «kürzeste», «kollinear», «rund» vor Zahlen und «null» mehrfach anders.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler).
+- [ ] NIEDRIG, nicht behoben: Seite N3–N11, N13–N17 (Schildlagen in Simulation 2 und 3, Tastengrössen, Tabelle bei 360 px, Diagnosen); Clips N4, N6, N7, N10, N12–N15 (bräuchten neuen Sprechtext).
+
+## Prüfung Pyramiden, Kegel und Stümpfe, SP 4.2b (27.12.2026)
+
+`leitprogramme/pyramiden-kegel-stuempfe.html` (neu; Quelle `scripts/lp/pyramiden-kegel-stuempfe/`), geprüft nach
+`/lp-pruefung` mit drei unabhängigen Agenten: 0 HOCH · 24 MITTEL · 38 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, zehn Clips, Musterlösung und Raster).
+
+**Behoben 27.12.2026** (Bau-Agent): alle MITTEL bis auf den Fragekasten am Handy (Abspieler). Neu 280 min (≈ 6½ Lektionen),
+Gesamttest neu geschrieben, 24 P / 40 min.
+
+### MITTEL (Auswahl)
+- [x] Sperrliste mit Lücken: feste Körper (Festhalten, Zielkörper der Leisten, Kontrollfragen) wurden gewürfelt. → `pruefe_fest.py` mit Tabelle `KOERPER` (58 Körper), `fest.json` ganz maschinell (1285 Schlüssel).
+- [x] Begründung des Drittels nur für den Sonderfall gezeigt; Cavalieri ohne Bedingung. → Festhalten 2 sagt je Argument, was es zeigt; Clip «drittel» Szenen 2 und 3 neu gesprochen.
+- [x] Clip «pyramide»: Stützdreieck klappte beim Herausheben um; Clip «stumpf»: «3 cm» an der 5-cm-Linie; R und r im Ton nicht unterscheidbar («gross R», «klein r»).
+- [x] Zwölf Ergebnisse 2–8 s vor dem Ton; Rückmeldung «Der Faktor wirkt dreimal.» bestätigte ohne Ton den Fehler 3 · 5.
+- [x] Jeder feste Stumpf mit Mantellinie 5, fast überall 3-4-5. → neue Zahlen auf Seite und im Test.
+- [x] Gesamttest: drei Kapitelziele ohne Aufgabe (Begründung des Drittels, k rückwärts, Pyramidenstumpf), zu wenig neue Bauart, Anleitung verriet ein Ergebnis, Raster mit Zeilen ohne Regel.
+
+### Offen
+- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: drittel Szenen 2 und 3; stumpf Szenen 3 und 4 (Whisper hört «gross R» als «xr»); kontrolle-stumpf Frage 4. In unverändertem Ton bleibt «einen Drittel» und «Satz von Cavalieri».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Fragekasten am Handy: Schrift 7.4 px, Knöpfe 13 px hoch (Abspieler; gemessen bei 390 px im Leitprogramm, Bühne 374 × 210 px).
+- [ ] Bildtext und Ton weichen in den Kontrollclips an vielen Stellen ab (sinngleiche Kürzungen, damit der Fragekasten in die Bühne passt).
+- [ ] Gesamttest G4 (a): Wer die Oberfläche direkt mit dem Volumenverhältnis multipliziert, verliert zwei Zeilen.
+- [ ] NIEDRIG, nicht behoben: siehe Prüfberichte (Umbau oder Neuvertonung nötig).
+
+### Themenseite s4-2b (gemeldet, nicht geändert)
+- [ ] Ihr Clip `s4-2b-pyramide-kegel` nennt die Mantellinie «s», die Seite schreibt m; das Lernziel nennt den Mantel des Pyramidenstumpfs, gerechnet werden nur die Trapeze einzeln.

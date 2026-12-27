@@ -1,0 +1,106 @@
+% Gesamttest «Geraden in Ebene und Raum» — Quelle des PDFs (python3 scripts/build-lp-pdf.py geraden-im-raum).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet
+% (scripts/lp/geraden-im-raum/pruefe_zahlen.py, 27.12.2026).
+% Zwei Teile: RLP SP 4.3 verlangt «numerisch einfache Fälle und geometrisch grundlegende Probleme auch ohne Hilfsmittel»
+% — Teil A (G1 bis G4) ohne Taschenrechner, Teil B (G5, G6) mit Taschenrechner (der Arkuskosinus braucht ihn).
+% Neue Bauart gegenüber den Übungen, Aufgaben und Kontrollfragen der Seite (mindestens ein Drittel der Punkte):
+% G1c Fahrzeit (1 P), G3b (eine Koordinate ändern, ohne neu zu lösen begründen, 1 P), G4 (Parameter im Stützpunkt,
+% alle anderen Fälle, Gleichung nach Vorgabe bauen, 4 P), G5b (Formel ohne Betrag beurteilen, 2 P), G6c Zeit (1 P),
+% G6d Strecke aus Tempo und Zeit (1 P) = 10 von 28 Punkten.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Geraden in Ebene und Raum}
+\renewcommand{\lpteilgebiet}{4.3}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 28 Punkte}
+\hyphenation{Richtungs-vektor Richtungs-vektoren Stütz-punkt Stütz-vektor Parameter-gleichung Parameter-wert Lot-fuss-punkt Schnitt-winkel Schnitt-punkt Punkt-probe Skalar-produkt Verbindungs-vektor Lot-bedingung}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 28
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 45 Minuten. \textbf{Teil A} (G1 bis G4) löst du \textbf{ohne Taschenrechner}, \textbf{Teil B} (G5 und G6) mit Taschenrechner.
+Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg. Wo eine Begründung verlangt ist, gehört sie zur Lösung.
+Fragt eine Teilaufgabe nach zwei Dingen, gib beide an.
+Winkel in Grad, auf zwei Dezimalen gerundet, mit «$\approx$». Exakte Werte dürfen als Wurzel oder Bruch stehen bleiben.
+Für zwei Geraden braucht es zwei verschiedene Parameter; bei zwei Geraden im Raum gehört die Probe in der dritten Gleichung zur Lösung.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · ohne Taschenrechner}{Kapitel 1 bis 3 · 17 Punkte}
+
+\begin{lpaufgabe}{G1}{Seilbahn}{4 P}
+Eine Seilbahn führt geradlinig von der Talstation $T(2 \mid 1 \mid 0)$ zur Bergstation $B(8 \mid 4 \mid 2)$.
+Eine Einheit im Koordinatensystem entspricht $100\,\text{m}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Stell eine Parametergleichung der Geraden durch $T$ und $B$ auf, mit $T$ als Stützpunkt und dem Verbindungsvektor $\overrightarrow{TB}$ als Richtungsvektor.
+\item Welcher Punkt gehört in deiner Gleichung zum Parameterwert $t = 0.5$? Was bedeutet er für die Seilbahn?
+\item Wie lang ist das Seil zwischen den beiden Stationen in Metern? Die Gondel fährt mit $5\,\text{m/s}$: Wie lange dauert die Fahrt?
+\end{enumerate}
+\lpplatz{14}
+\end{lpaufgabe}
+
+\newpage
+\begin{lpaufgabe}{G2}{Punktprobe}{3 P}
+Gegeben ist die Gerade \[g\colon\ \vec{r} = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} + t\begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix}.\]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Prüfe mit einer vollständigen Punktprobe, ob der Punkt $P(5 \mid 8 \mid -3)$ auf $g$ liegt.
+\item Der Punkt $Q(0 \mid a \mid 7)$ liegt auf $g$. Bestimme $a$.
+\end{enumerate}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Zwei Geraden im Raum}{6 P}
+Gegeben sind
+\[g\colon\ \vec{r} = \begin{pmatrix} 1 \\ 1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}\qquad\text{und}\qquad h\colon\ \vec{r} = \begin{pmatrix} 2 \\ 9 \\ -3 \end{pmatrix} + s\begin{pmatrix} 1 \\ -2 \\ 1 \end{pmatrix}.\]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Bestimme die gegenseitige Lage von $g$ und $h$. Geh in der festen Reihenfolge vor und gib, falls es ihn gibt, den Schnittpunkt an.
+\item Bei $h$ wird nur die dritte Koordinate des Stützpunkts geändert: Aus $-3$ wird $1$. Wie liegen $g$ und die neue Gerade zueinander?
+  Begründe mit deiner Rechnung aus (a), ohne das Gleichungssystem neu zu lösen.
+\end{enumerate}
+\lpplatz{11}
+\end{lpaufgabe}
+
+\newpage
+\begin{lpaufgabe}{G4}{Zwei Gleichungen — eine Gerade?}{4 P}
+Mia beschreibt eine Gerade in der Ebene mit
+\[g\colon\ \vec{r} = \begin{pmatrix} 4 \\ -2 \end{pmatrix} + t\begin{pmatrix} -6 \\ 9 \end{pmatrix}.\qquad\text{Noah schreibt}\qquad h\colon\ \vec{r} = \begin{pmatrix} 0 \\ c \end{pmatrix} + s\begin{pmatrix} 2 \\ -3 \end{pmatrix}.\]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Für welche Zahl $c$ beschreibt Noahs Gleichung dieselbe Gerade wie Mias? Rechne in zwei Schritten.
+\item Wie liegen $g$ und $h$ für alle anderen Werte von $c$ zueinander? Begründe.
+\item Gib eine weitere Gleichung von Mias Geraden an: Der Stützpunkt soll die $x$-Koordinate $-2$ haben, der Richtungsvektor die erste Komponente $4$.
+\end{enumerate}
+\lpplatz{16}
+\end{lpaufgabe}
+
+\newpage
+\lpteil{Teil B · mit Taschenrechner}{Kapitel 4 und 5 · 11 Punkte}
+
+\begin{lpaufgabe}{G5}{Schnittwinkel}{5 P}
+Zwei Geraden schneiden sich. Ihre Richtungsvektoren sind
+\[\vec{u} = \begin{pmatrix} 4 \\ -4 \\ 7 \end{pmatrix}\qquad\text{und}\qquad \vec{v} = \begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix}.\]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne den Schnittwinkel der beiden Geraden.
+\item Tim rechnet immer mit $\cos\alpha = \dfrac{\vec{u} \cdot \vec{v}}{|\vec{u}| \cdot |\vec{v}|}$. Welchen Winkel erhält er für diese beiden Geraden, und was bedeutet
+  dieser Winkel? Bei welchen Geradenpaaren erhält Tim trotzdem den Schnittwinkel?
+\item Für welchen Wert von $k$ steht eine Gerade mit dem Richtungsvektor $\vec{w} = \begin{pmatrix} k \\ 5 \\ 4 \end{pmatrix}$ senkrecht auf einer Geraden mit dem Richtungsvektor $\vec{u}$ (wenn sich die beiden schneiden)?
+\end{enumerate}
+\lpplatz{14}
+\end{lpaufgabe}
+
+\newpage
+\begin{lpaufgabe}{G6}{Drohne und Sensor}{6 P}
+Eine Drohne fliegt geradlinig und gleichförmig. Zur Zeit $t$ (in Sekunden) ist sie am Ort
+\[\vec{r}(t) = \begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix} + t\begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix}\qquad\text{(Längen in Metern).}\]
+Ein Sensor steht im Punkt $P(7 \mid 1 \mid 3)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Stell den Vektor $\overrightarrow{PF}$ vom Sensor zum allgemeinen Punkt $F$ der Flugbahn auf.
+\item Bestimme mit der Lotbedingung den Lotfusspunkt $F$.
+\item Wie nah kommt die Drohne dem Sensor? Nach wie vielen Sekunden ist sie ihm am nächsten?
+\item Welche Strecke hat die Drohne von $t = 0$ bis zu diesem Zeitpunkt zurückgelegt?
+\end{enumerate}
+\lpplatz{18}
+\end{lpaufgabe}
+\end{document}

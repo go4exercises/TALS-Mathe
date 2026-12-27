@@ -542,6 +542,18 @@ SEITEN = {
    titel='Leitprogramm Ebenen im Raum (SP 4.3d)',
    beschreibung='Leitprogramm Ebenen im Raum: Parametergleichung aus zwei Spannvektoren oder drei Punkten, Punktprobe, Durchstosspunkt und Lagen. Mit Clips, Übungen und Test.',
    themen=['Mathematik', 'Ebene', 'Parametergleichung', 'Spannvektoren', 'Stützpunkt', 'Punktprobe', 'Durchstosspunkt', 'Lage Gerade–Ebene', 'Pultdach', 'Leitprogramm']),
+ 'leitprogramme/geraden-im-raum.html': dict(
+   ort='Leitprogramm · Geraden in Ebene und Raum',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Geraden in Ebene und Raum (SP 4.3c)',
+   beschreibung='Leitprogramm Geraden für die BM: Parametergleichung, Punktprobe, gegenseitige Lage zweier Geraden, Schnittpunkt, Schnittwinkel, Lotfusspunkt, Abstand Punkt–Gerade.',
+   themen=['Mathematik', 'Parametergleichung', 'Punktprobe', 'gegenseitige Lage', 'windschief', 'Schnittwinkel', 'Lotfusspunkt', 'Abstand Punkt–Gerade', 'Leitprogramm']),
+ 'leitprogramme/pyramiden-kegel-stuempfe.html': dict(
+   ort='Leitprogramm · Pyramiden, Kegel und Stümpfe',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Pyramiden, Kegel und Stümpfe (SP 4.2b)',
+   beschreibung='Leitprogramm zu Pyramide, Kegel und Stumpf: Stützdreiecke, Mantel und Oberfläche, Volumen mit dem Faktor ein Drittel, Ähnlichkeit im Raum. Mit Clips und Übungen.',
+   themen=['Mathematik', 'Pyramide', 'Kegel', 'Pyramidenstumpf', 'Kegelstumpf', 'Seitenhöhe', 'Mantellinie', 'Öffnungswinkel', 'Ähnlichkeit im Raum', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

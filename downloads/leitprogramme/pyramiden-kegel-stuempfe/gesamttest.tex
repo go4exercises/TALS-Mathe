@@ -1,0 +1,165 @@
+% Gesamttest «Pyramiden, Kegel und Stümpfe» — Quelle des PDFs (python3 scripts/build-lp-pdf.py pyramiden-kegel-stuempfe).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet
+% (scripts/lp/pyramiden-kegel-stuempfe/zahlen.py, 27.12.2026).
+% Kein \lt/\gt — pdfLaTeX kennt sie nicht, < und > tun es.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Pyramiden, Kegel und Stümpfe}
+\renewcommand{\lpteilgebiet}{4.2b}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 24 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 24
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 40 Minuten. \textbf{Hilfsmittel:} Taschenrechner und ein eigenes Formelblatt (die Formeln aus den Kästen
+«Festhalten» des Leitprogramms, ohne Beispiele), für alle Aufgaben; rechne mit der
+$\pi$-Taste. Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg — und gib jedes Ergebnis \textbf{mit Einheit} an.
+\textbf{Runden:} Was nicht aufgeht, rundest du auf zwei Dezimalen; was aufgeht, gibst du genau an (zum Beispiel
+$6.5\,\text{cm}$ oder $84\,\text{cm}^3$). Rechne mit ungerundeten Zwischenwerten weiter. Figuren sind Skizzen, nicht massstäblich.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Aufgaben G1 bis G7}{Kapitel 1 bis 5 · Taschenrechner erlaubt · 24 Punkte}
+
+\begin{lpaufgabe}{G1}{Turmhelm}{4 P}
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+Ein Turmhelm hat die Form einer geraden Pyramide mit quadratischer Grundfläche. Die Grundkante misst $a = 18\,\text{dm}$,
+die vier Seitenflächen haben zusammen den Flächeninhalt $M = 1476\,\text{dm}^2$ (Bild).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne die Seitenhöhe $h_s$.
+\item Berechne die Höhe $h$ der Pyramide. Gib an, aus welchen drei Strecken das rechtwinklige Dreieck besteht, mit dem du rechnest.
+\item Berechne die Länge $s$ einer Seitenkante.
+\item Berechne das Volumen der Pyramide.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.8]
+  % Skizze, nicht massstäblich: Grundfläche als Parallelogramm, Fusspunkt F in der Mitte, Spitze S senkrecht darüber
+  \coordinate (A) at (0,0); \coordinate (B) at (3.6,0); \coordinate (C) at (5.4,1.2); \coordinate (D) at (1.8,1.2);
+  \coordinate (F) at (2.7,0.6); \coordinate (S) at (2.7,5.0);
+  \fill[lpblau!8] (A) -- (B) -- (S) -- cycle;
+  \fill[lpblau!4] (B) -- (C) -- (S) -- cycle;
+  \draw[lpblau,thick] (A) -- (B) -- (C); \draw[lpblau,thick] (A) -- (S) -- (B); \draw[lpblau,thick] (S) -- (C);
+  \draw[lpblau,thin,dashed] (A) -- (D) -- (C); \draw[lpblau,thin,dashed] (D) -- (S);
+  \node[below] at (1.8,0) {\small $18\,\text{dm}$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Warum ein Drittel?}{3 P}
+\begin{minipage}[t]{0.66\linewidth}\vspace{0pt}
+Ein Würfel mit der Kante $12\,\text{cm}$ wird in drei Pyramiden zerlegt. Alle drei haben ihre Spitze in derselben Ecke
+des Würfels; ihre Grundflächen sind die drei Würfelflächen, die diese Ecke nicht berühren (Bild: eine der drei).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Begründe, warum die drei Pyramiden gleich viel fassen, und berechne damit das Volumen einer von ihnen.
+\item Eine \emph{gerade} Pyramide hat dieselbe Grundfläche und dieselbe Höhe wie eine dieser drei; ihre Spitze liegt
+über dem Mittelpunkt der Grundfläche. Erkläre, warum sie gleich viel fasst.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.72]
+  % Würfel im Schrägbild; Pyramide mit der Bodenfläche als Grundfläche und der Spitze in der Ecke oben vorn links
+  \coordinate (A) at (0,0); \coordinate (B) at (3,0); \coordinate (C) at (4.2,0.9); \coordinate (D) at (1.2,0.9);
+  \coordinate (E) at (0,3); \coordinate (F) at (3,3); \coordinate (G) at (4.2,3.9); \coordinate (H) at (1.2,3.9);
+  \fill[lpblau!10] (A) -- (B) -- (E) -- cycle;
+  \draw[lpgrau] (A) -- (B) -- (F) -- (E) -- cycle; \draw[lpgrau] (B) -- (C) -- (G) -- (F); \draw[lpgrau] (E) -- (H) -- (G);
+  \draw[lpgrau,thin,dashed] (A) -- (D) -- (C); \draw[lpgrau,thin,dashed] (D) -- (H);
+  \draw[lpblau,thick] (E) -- (A) -- (B) -- cycle; \draw[lpblau,thick] (B) -- (C);
+  \draw[lpblau,thin,dashed] (E) -- (C); \draw[lpblau,thin,dashed] (E) -- (D);
+  \fill[lpblau] (E) circle (0.07);
+  \node[below] at (1.5,0) {\small $12\,\text{cm}$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Vom Sektor zum Kegel}{4 P}
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+Ein Kreissektor mit dem Radius $15\,\text{cm}$ und dem Winkel $240^\circ$ wird zum Mantel eines geraden Kreiskegels
+gerollt (Bild: der Sektor).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne den Radius $r$ des Kegels.
+\item Berechne die Höhe $h$ des Kegels.
+\item Berechne den Öffnungswinkel $w$ des Kegels.
+\item Der Kegel wird in halber Höhe parallel zur Grundfläche durchgeschnitten. Berechne den Mantel des unteren Teils
+(des Kegelstumpfs).
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.11]
+  \fill[lpblau!8] (0,0) -- (-30:15) arc (-30:210:15) -- cycle;
+  \draw[lpblau,thick] (0,0) -- (-30:15) arc (-30:210:15) -- cycle;
+  \draw[lpgrau] (-30:4) arc (-30:210:4);
+  \node at (0,6.3) {\small $240^\circ$};
+  \path (0,0) -- node[above,sloped,inner sep=2pt] {\small $15\,\text{cm}$} (-30:15);
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{10}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Zwei ähnliche Körper}{3 P}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Zwei Pyramiden sind ähnlich. Die kleine hat das Volumen $40\,\text{cm}^3$ und die Oberfläche $52\,\text{cm}^2$, die
+grosse hat das Volumen $135\,\text{cm}^3$. Berechne die Oberfläche der grossen Pyramide.
+\item Ein Trichter aus Blech hat die Form eines Kegelmantels. Ein zweiter Trichter ist dem ersten ähnlich und doppelt so
+hoch. Jemand sagt: «Dann braucht er doppelt so viel Blech.» Stimmt das? Begründe.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Kegelstumpf}{4 P}
+\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}
+Ein gerader Kreiskegelstumpf hat unten den Radius $R = 9\,\text{cm}$, oben den Radius $r = 6\,\text{cm}$ und die Höhe
+$h = 5\,\text{cm}$ (Bild).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Wie hoch ist der Kegel, der dem Stumpf oben fehlt (der Ergänzungskegel)?
+\item Berechne das Volumen des Stumpfs.
+\item Berechne die Mantellinie $m$ und den Mantel $M$ des Stumpfs.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.24]
+  % Skizze, nicht massstäblich
+  \fill[lpblau!8] (-9,0) arc (180:360:9 and 1.6) -- (6,6) arc (0:180:6 and 1.07) -- cycle;
+  \fill[lpblau!14] (0,6) ellipse (6 and 1.07);
+  \draw[lpblau,thick] (-9,0) arc (180:360:9 and 1.6);
+  \draw[lpblau,thin,dashed] (9,0) arc (0:180:9 and 1.6);
+  \draw[lpblau,thick] (0,6) ellipse (6 and 1.07);
+  \draw[lpblau,thick] (-9,0) -- (-6,6); \draw[lpblau,thick] (9,0) -- (6,6);
+  \draw[lpgrau,dashed] (0,0) -- (0,6);
+  \draw[lpgrau] (0,0) -- (9,0); \draw[lpgrau] (0,6) -- (6,6);
+  \node[below,inner sep=1.5pt] at (4.5,-1.7) {\footnotesize $R = 9\,\text{cm}$};
+  \node[above,inner sep=1.5pt] at (3,7.2) {\footnotesize $r = 6\,\text{cm}$};
+  \node[left,inner sep=2pt] at (0,3.4) {\footnotesize $h = 5\,\text{cm}$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{11}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Pyramidenstumpf}{3 P}
+Ein Sockel hat die Form eines geraden Pyramidenstumpfs mit quadratischer Grund- und Deckfläche: unten
+$a_1 = 30\,\text{cm}$, oben $a_2 = 20\,\text{cm}$, Höhe $h = 12\,\text{cm}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne das Volumen des Sockels.
+\item Die vier Seitenflächen sind Trapeze. Berechne die Höhe eines solchen Trapezes und damit den Mantel des Sockels.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Sand umfüllen}{3 P}
+Ein Kegel und ein Zylinder haben dieselbe Grundfläche und beide die Höhe $18\,\text{cm}$. Der Kegel ist bis zum Rand mit
+Sand gefüllt.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Der ganze Sand wird in den leeren, aufrecht stehenden Zylinder geschüttet und glatt gestrichen. Wie hoch steht
+der Sand im Zylinder? Begründe.
+\item Nun wird genau die Hälfte dieses Sandes zurück in den leeren Kegel geschüttet, der mit der Spitze nach unten steht.
+Wie hoch steht der Sand im Kegel, von der Spitze aus gemessen?
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+\end{document}

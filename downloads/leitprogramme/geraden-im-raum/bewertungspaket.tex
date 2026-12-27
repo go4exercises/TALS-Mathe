@@ -1,0 +1,174 @@
+% Bewertungspaket zum Gesamttest «Geraden in Ebene und Raum» — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py geraden-im-raum).
+% Ganze Punkte je Teilschritt (4 + 3 + 6 + 4 + 5 + 6 = 28); Werte mit python3 nachgerechnet
+% (scripts/lp/geraden-im-raum/pruefe_zahlen.py, 27.12.2026, Fehlerfälle eingeschlossen). Aufbau wie
+% raumgeometrie-grundlagen/bewertungspaket.tex: eine Regel für (E) und Folgepunkte; die «Typischen Fehler» wenden nur
+% diese Regel an (Durchsicht 27.12.2026: keine Ausnahmen, kein doppelter Abzug).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Geraden in Ebene und Raum}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{4.3}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\hyphenation{Richtungs-vektor Richtungs-vektoren Stütz-punkt Stütz-vektor Parameter-gleichung Parameter-wert Lot-fuss-punkt Schnitt-winkel Schnitt-punkt Punkt-probe Skalar-produkt Verbindungs-vektor Lot-bedingung}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg und Begründungen, ohne dieses Paket; Teil A ohne Taschenrechner, Teil B mit.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[breakable,colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Geraden in Ebene und Raum» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G6 zuerst ab, was du in meiner Lösung liest — Rechenweg, Begründung und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit «[unsicher]» und bewertest es nicht.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte in den Zeilen, in denen «Folgepunkt» steht (Regel und ihre zwei Ausnahmen in Abschnitt 3). Zeilen mit \textbf{(E)} geben den Punkt nur für das richtige Ergebnis.\par
+3. Andere richtige Lösungswege zählen voll, ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, Vektoren als Spalte oder Zeile, andere Buchstaben für die Parameter, ein anderer Stützpunkt oder ein Vielfaches des Richtungsvektors (dann ändern sich die Parameterwerte — prüf sie nach), exakte Werte statt Dezimalzahlen, $\cos^{-1}$ oder $\arccos$.\par
+4. Ein richtiges Ergebnis ganz ohne Rechenweg zählt in keiner Zeile. In Zeilen, die eine Begründung verlangen, gibt eine Antwort ohne Begründung 0 Punkte.\par
+5. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Ortsvektor statt Verbindungsvektor», «nur eine Zeile geprüft», «derselbe Parameter für beide Geraden» oder «Abstand zum Stützpunkt statt zum Lotfusspunkt»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+6. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 28) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+7. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. In der Spalte P:
+\textbf{(E)}~= Ergebnis, das direkt aus den gegebenen Grössen folgt: Den Punkt gibt es nur für das richtige Ergebnis mit
+erkennbarem Weg, nie als Folgepunkt. Ohne Zeichen = die Zeile bewertet einen Schritt des Wegs oder eine Begründung; was
+genau dastehen muss, sagt die Zeile selbst.
+\textbf{Folgepunkte:} Steht in einer Zeile «Folgepunkt», baut sie auf einem eigenen früheren Ergebnis auf:
+Wer mit einem eigenen falschen Zwischenergebnis richtig weiterrechnet, bekommt den Punkt — \textbf{ausser das eigene
+Zwischenergebnis ist unmöglich} (ein Kosinus grösser als 1, ein negativer Abstand, eine negative Länge, «windschief» in der
+Ebene) \textbf{oder derselbe Begriffsfehler wird wiederholt}. Ein Begriffsfehler gilt als wiederholt, solange spätere Zeilen
+auf derselben falschen Vorstellung aufbauen (ein «Lotfusspunkt» aus einer Bedingung, die kein Lot beschreibt; eine Länge
+aus einem Ortsvektor statt aus dem Verbindungsvektor). Steht in einer Zeile kein «Folgepunkt», gibt es keinen.
+\textbf{Ein Schritt, der ganz fehlt,} kostet nur seine eigene Zeile; die anderen Zeilen werden für sich bewertet.
+Diese eine Regel gilt in allen Aufgaben; «Typische Fehler» wendet sie nur an und nennt die Punkte, die bleiben.
+\textbf{Ergebnis ohne Rechenweg:} zählt in keiner Zeile. \textbf{Begründungen:} Verlangt eine Zeile eine Begründung,
+gibt die blosse Antwort 0 Punkte.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben («beide nötig», «alle drei nötig») und stimmt nur ein Teil, gibt die Zeile 0 Punkte.
+\textbf{Andere Gleichung derselben Geraden:} Ein anderer Punkt der Geraden als Stützpunkt, ein Vielfaches des Richtungsvektors
+und andere Buchstaben für die Parameter sind richtig. Die Parameterwerte sind dann andere als in der Musterlösung; es
+zählt, ob sie zur eigenen Gleichung passen. Ausnahme: G1a verlangt $T$ als Stützpunkt und $\overrightarrow{TB}$ als Richtungsvektor, weil G1b darauf aufbaut.
+\textbf{Schreibweisen:} Vektoren als Spalte oder als Zeile; exakte Werte ($\tfrac{2}{3}$, $\sqrt{9}$) zählen wie die gerundeten.
+\textbf{Rundung:} Winkel auf zwei Dezimalen, Toleranz $\pm 0.01^\circ$. Wer richtig auf \emph{eine} Dezimale rundet
+($48.2^\circ$), bekommt den Punkt mit einem Hinweis; gröber gerundet ($48^\circ$) gibt 0.
+Längen und Zeiten exakt (auch als Wurzel) oder auf zwei Dezimalen.
+Ein gerundeter Wert mit «$=$» kostet nichts, wird aber angemerkt. Ein Winkel in Radiant (Rechner auf RAD, hier rund $0.84$) gibt in der
+betroffenen Zeile 0 Punkte: Verlangt sind Grad.
+\textbf{Einheiten:} Eine fehlende oder falsche Einheit (m, s) in G1c, G6c oder G6d kostet beim ersten Mal im ganzen Test die Zeile dieses
+Ergebnisses, danach nichts mehr. Ein fehlendes Gradzeichen bei einem Wert in Grad kostet nichts.
+\textbf{Taschenrechner in Teil A:} lässt sich an der Lösung nicht erkennen und wird nicht bewertet.
+
+\begin{lpaufgabe}{G1}{Seilbahn}{4 P}
+\begin{raster}
+(a) Parametergleichung & 1\E & $\overrightarrow{TB} = \begin{pmatrix} 8-2 \\ 4-1 \\ 2-0 \end{pmatrix} = \begin{pmatrix} 6 \\ 3 \\ 2 \end{pmatrix}$, also $g\colon\ \vec{r} = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 6 \\ 3 \\ 2 \end{pmatrix}$\\
+(b) Punkt und Deutung & 1 & $t = 0.5$: $(2 + 3 \mid 1 + 1.5 \mid 0 + 1) = (5 \mid 2.5 \mid 1)$ — die Mitte der Strecke zwischen den Stationen (die Gondel hat die halbe Strecke hinter sich). Beide nötig. Folgepunkt mit einer eigenen Gleichung mit Stützpunkt $T$, wenn der Punkt zu ihr passt \emph{und} die Deutung zum eigenen Punkt.\\
+(c) Länge des Seils & 1 & $|\overrightarrow{TB}| = \sqrt{6^2 + 3^2 + 2^2} = \sqrt{49} = 7$ Einheiten, also $700\,\text{m}$. Folgepunkt mit eigenem Verbindungsvektor.\\
+(c) Fahrzeit & 1 & $700\,\text{m} : 5\,\text{m/s} = 140\,\text{s}$ (2 Minuten 20 Sekunden). Folgepunkt mit eigener Länge.\\
+\end{raster}
+\fehler{Ortsvektor von $B$, also $(8 \mid 4 \mid 2)$, als Richtungsvektor: (a) 0 Punkte. (b) gibt dann $(6 \mid 3 \mid 1)$; dieser Punkt ist nicht die Mitte — wer «Mitte» schreibt, bekommt 0 Punkte, wer den Punkt richtig deutet (er liegt nicht auf dem Seil), den Folgepunkt. (c) Länge $\sqrt{84}$ Einheiten ($\approx 916.52\,\text{m}$): 0 Punkte, derselbe Begriffsfehler wird wiederholt; Folgepunkt für die Zeit ($\approx 183.30\,\text{s}$).
+Anfang minus Spitze, $\overrightarrow{BT} = (-6 \mid -3 \mid -2)$: (a) 0 Punkte (verlangt ist $\overrightarrow{TB}$); (b) gibt $(-1 \mid -0.5 \mid -1)$, Folgepunkt nur mit passender Deutung (der Punkt liegt hinter der Talstation, nicht auf dem Seil); (c) voll, der Betrag ist derselbe.
+$7\,\text{m}$ statt $700\,\text{m}$ (Massstab vergessen): Zeile «Länge» 0 Punkte, Folgepunkt für die Zeit ($1.4\,\text{s}$).
+Komponenten addiert statt Betrag ($6 + 3 + 2 = 11$, also $1100\,\text{m}$): Zeile «Länge» 0 Punkte, Folgepunkt für die Zeit ($220\,\text{s}$).}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Punktprobe}{3 P}
+\begin{raster}
+(a) drei Zeilen & 1 & $2 + t = 5$ gibt $t = 3$; $-1 + 3t = 8$ gibt $t = 3$; $3 - 2t = -3$ gibt $t = 3$. Gleichwertig: $t = 3$ aus einer Zeile, eingesetzt in die beiden anderen ($-1 + 9 = 8$, $3 - 6 = -3$). Der Punkt verlangt alle drei Zeilen, richtig gerechnet; bei einem Rechenfehler 0 Punkte.\\
+(a) Schluss & 1 & Alle drei Zeilen geben dasselbe $t = 3$: $P$ liegt auf $g$. Folgepunkt bei einem Rechenfehler in einer Zeile, wenn der Schluss zu den eigenen Werten passt.\\
+(b) $a$ & 1\E & Erste Zeile: $2 + t = 0$ gibt $t = -2$ (Kontrolle mit der dritten Zeile: $3 - 2 \cdot (-2) = 7$). Also $a = -1 + 3 \cdot (-2) = -7$.\\
+\end{raster}
+\fehler{Nur eine oder zwei Zeilen geprüft und «liegt auf $g$» gefolgert: Zeile «drei Zeilen» 0 Punkte, Zeile «Schluss» 0 Punkte (der Schluss ist nicht belegt, also keine richtige Folgerung aus den eigenen Werten).
+In (b) $t$ aus der dritten Zeile bestimmt ($3 - 2t = 7$, $t = -2$): gleichwertig, voll.
+In (b) Vorzeichenfehler $t = 2$ und $a = 5$: 0 Punkte.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Zwei Geraden im Raum}{6 P}
+\begin{raster}
+(a) Richtungen & 1 & $(2 \mid 1 \mid -1)$ und $(1 \mid -2 \mid 1)$ sind nicht kollinear: Aus der ersten Komponente folgte der Faktor $2$, aus der zweiten $-\tfrac{1}{2}$. Also schneidend oder windschief. Feststellung mit Begründung nötig.\\
+(a) Gleichsetzen & 1 & Drei Gleichungen mit zwei verschiedenen Parametern: (I) $1 + 2t = 2 + s$, (II) $1 + t = 9 - 2s$, (III) $2 - t = -3 + s$.\\
+(a) Lösen & 1 & (I) gibt $s = 2t - 1$, (III) gibt $s = 5 - t$; gleichgesetzt: $2t - 1 = 5 - t$, also $t = 2$ und $s = 3$. Jedes richtige Lösungsverfahren mit zwei der drei Gleichungen zählt. Beide Werte nötig; Folgepunkt mit eigenen Gleichungen, wenn sie zwei verschiedene Parameter haben.\\
+(a) Probe und Lage & 1 & In der nicht gebrauchten Gleichung, hier (II): $1 + 2 = 3$ und $9 - 6 = 3$, stimmt — die Geraden schneiden sich. Gleichwertig: $S$ aus $g$ \emph{und} aus $h$ berechnet, alle drei Koordinaten gleich. Folgepunkt, wenn die Probe mit eigenen Werten ausgeführt und richtig gedeutet ist (bei einem Widerspruch: «windschief»).\\
+(a) Schnittpunkt & 1 & $t = 2$ in $g$: $S(5 \mid 3 \mid 0)$ (oder $s = 3$ in $h$). Folgepunkt mit eigenem Parameterwert, wenn die eigene Probe aufgegangen ist (sonst gibt es keinen Schnittpunkt).\\
+(b) geänderte Gerade & 1 & Die Richtungsvektoren bleiben, also weiterhin nicht kollinear. Die Gleichungen (I) und (II) ändern sich nicht; sie haben nur die Lösung $t = 2$, $s = 3$. Die neue dritte Gleichung $2 - t = 1 + s$ verlangt damit $0 = 4$: Widerspruch, kein gemeinsamer Punkt — die Geraden sind windschief. Lage und Begründung nötig. Folgepunkt mit eigenen Werten aus (a).\\
+\end{raster}
+\fehler{Derselbe Buchstabe für beide Geraden in (a): Zeile «Gleichsetzen» 0 Punkte. Die folgenden Zeilen bauen auf diesem Begriffsfehler auf (ein gemeinsamer Parameterwert): keine Folgepunkte in «Lösen», «Probe und Lage» und «Schnittpunkt».
+Dritte Gleichung nicht geprüft und trotzdem «schneidend»: Zeile «Probe und Lage» 0 Punkte (der Schritt fehlt); der richtige Schnittpunkt $S(5 \mid 3 \mid 0)$ zählt.
+Rechenfehler beim Lösen: Zeile «Lösen» 0 Punkte; «Probe und Lage» als Folgepunkt (mit falschen Werten geht die Probe nicht auf: «windschief»), Zeile «Schnittpunkt» dann 0 Punkte.
+In (b) das System neu gelöst und richtig «windschief» gefolgert: voll. Nur «windschief» ohne Begründung: 0 Punkte.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Zwei Gleichungen — eine Gerade?}{4 P}
+\begin{raster}
+(a) Richtungen & 1 & $\begin{pmatrix} -6 \\ 9 \end{pmatrix} = -3 \cdot \begin{pmatrix} 2 \\ -3 \end{pmatrix}$: Die Richtungsvektoren sind kollinear, für jedes $c$. Die Geraden sind parallel oder identisch.\\[4pt]
+(a) $c$ & 1\E & Dieselbe Gerade, wenn der Stützpunkt $(0 \mid c)$ von $h$ auf $g$ liegt: $4 - 6t = 0$ gibt $t = \tfrac{2}{3}$, also $c = -2 + 9 \cdot \tfrac{2}{3} = 4$. (Oder Stützpunkt von $g$ in $h$: $2s = 4$ gibt $s = 2$, dann $c - 6 = -2$.)\\
+(b) alle anderen $c$ & 1 & Für $c \neq 4$ liegt $(0 \mid c)$ nicht auf $g$, die Richtungsvektoren bleiben kollinear: $g$ und $h$ sind echt parallel (kein gemeinsamer Punkt). Lage und Begründung nötig. Folgepunkt mit eigenem $c$.\\
+(c) neue Gleichung & 1 & $4 - 6t = -2$ gibt $t = 1$, Stützpunkt $(-2 \mid 7)$; Richtungsvektor $-\tfrac{2}{3} \cdot (-6 \mid 9) = (4 \mid -6)$. Also zum Beispiel $\vec{r} = \begin{pmatrix} -2 \\ 7 \end{pmatrix} + r\begin{pmatrix} 4 \\ -6 \end{pmatrix}$. Beide nötig.\\
+\end{raster}
+\fehler{In (a) nur die Richtungen verglichen und «für jedes $c$ dieselbe Gerade» gefolgert: Zeile «Richtungen» 1 Punkt, Zeile «$c$» 0 Punkte.
+«Verschiedene Stützpunkte, also nie dieselbe Gerade»: Zeile «$c$» 0 Punkte.
+Über $y = mx + q$ gerechnet ($g$: $y = -1.5x + 4$, $h$: $y = -1.5x + c$): gleichwertig, voll.
+In (b) «windschief»: 0 Punkte — in der Ebene unmöglich. «Schneidend»: 0 Punkte.
+In (c) ein Stützpunkt, der nicht auf $g$ liegt, oder ein nicht kollinearer Richtungsvektor: 0 Punkte.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Schnittwinkel}{5 P}
+\begin{raster}
+(a) Skalarprodukt und Beträge & 1\E & $\vec{u} \cdot \vec{v} = 4 \cdot 1 + (-4) \cdot 2 + 7 \cdot (-2) = -18$; $|\vec{u}| = \sqrt{16 + 16 + 49} = 9$; $|\vec{v}| = \sqrt{1 + 4 + 4} = 3$. Alle drei nötig.\\
+(a) Schnittwinkel & 1 & $\cos\varphi = \dfrac{|{-18}|}{9 \cdot 3} = \dfrac{2}{3}$, also $\varphi \approx 48.19^\circ$. Folgepunkt mit eigenen Werten, wenn der Betrag im Zähler steht oder der Winkel sonst richtig auf höchstens $90^\circ$ gebracht ist.\\[6pt]
+(b) Tims Winkel & 1 & $\cos\alpha = -\tfrac{2}{3}$, also $\alpha \approx 131.81^\circ$ (auch als $180^\circ - 48.19^\circ$). Das ist der Winkel zwischen den Vektoren $\vec{u}$ und $\vec{v}$, der grössere der beiden Winkel an der Kreuzung. Wert und Bedeutung nötig. Folgepunkt mit eigenen Werten aus (a).\\
+(b) wann es stimmt & 1 & Genau dann, wenn das Skalarprodukt der Richtungsvektoren nicht negativ ist ($\vec{u} \cdot \vec{v} \geq 0$) — der Winkel zwischen den Vektoren ist dann höchstens $90^\circ$ und selbst der Schnittwinkel.\\
+(c) $k$ & 1\E & $\vec{w} \cdot \vec{u} = 4k - 20 + 28 = 0$, also $k = -2$.\\
+\end{raster}
+\fehler{In (a) $131.81^\circ$ als Schnittwinkel: Zeile «Schnittwinkel» 0 Punkte; die Zeilen (b) werden für sich bewertet.
+Rechner auf RAD ($\approx 0.84$ bzw. $\approx 2.30$): die betroffene Zeile 0 Punkte.
+In (b) nur «wenn der Winkel spitz ist» ohne Bezug zum Skalarprodukt oder zu den Richtungsvektoren: zählt, wenn klar ist, dass der Winkel zwischen den Richtungsvektoren gemeint ist.
+In (c) Vorzeichenfehler ($4k + 20 + 28 = 0$, $k = -12$): 0 Punkte.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Drohne und Sensor}{6 P}
+\begin{raster}
+(a) Vektor $\overrightarrow{PF}$ & 1\E & $F(1 + 2t \mid -2 + 2t \mid 3 - t)$, also\par $\overrightarrow{PF} = \begin{pmatrix} 1 + 2t - 7 \\ -2 + 2t - 1 \\ 3 - t - 3 \end{pmatrix} = \begin{pmatrix} 2t - 6 \\ 2t - 3 \\ -t \end{pmatrix}$.\par Der umgekehrte Vektor $\overrightarrow{FP} = (6 - 2t \mid 3 - 2t \mid t)$ zählt gleich: Die Lotbedingung ist dieselbe.\\[4pt]
+(b) Lotbedingung & 1 & $\overrightarrow{PF} \cdot \begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix} = 2\,(2t - 6) + 2\,(2t - 3) + t = 9t - 18 = 0$, also $t = 2$. Bedingung und richtig aufgelöstes $t$ nötig. Folgepunkt mit eigenem Vektor aus (a).\\
+(b) Lotfusspunkt & 1 & $t = 2$ in die Flugbahn: $F(5 \mid 2 \mid 1)$. Folgepunkt mit eigenem $t$ aus einer Lotbedingung.\\
+(c) Abstand & 1 & $\overrightarrow{PF} = (-2 \mid 1 \mid -2)$, $d = \sqrt{4 + 1 + 4} = 3$: Die Drohne kommt dem Sensor auf $3\,\text{m}$ nahe. Folgepunkt mit eigenem $F$.\\
+(c) Zeit & 1 & Der Parameterwert des Lotfusspunkts ist die Zeit: nach $2\,\text{s}$. Folgepunkt mit eigenem $t$.\\
+(d) Strecke & 1 & Tempo $|(2 \mid 2 \mid -1)| = \sqrt{9} = 3\,\text{m/s}$, in $2\,\text{s}$ also $6\,\text{m}$ (oder: Betrag des Vektors vom Startpunkt $(1 \mid -2 \mid 3)$ zu $F$, $|(4 \mid 4 \mid -2)| = 6$). Folgepunkt mit eigenem $t$.\\
+\end{raster}
+\fehler{Abstand zum Stützpunkt, $|(-6 \mid -3 \mid 0)| = \sqrt{45} \approx 6.71$, als Abstand zur Flugbahn: Das ist der Abstand zur Zeit $t = 0$; Zeile «Abstand» 0 Punkte, die Zeilen (b) ebenfalls, wenn die Lotbedingung fehlt.
+$\overrightarrow{PF} = \vec{u}$ oder $|\overrightarrow{PF}| = 0$ als Bedingung: Zeile «Lotbedingung» 0 Punkte; die Zeilen «Lotfusspunkt», «Abstand», «Zeit» und «Strecke» bauen auf dieser Bedingung auf, die kein Lot beschreibt — keine Folgepunkte (derselbe Begriffsfehler).
+Rechenfehler beim Auflösen von $9t - 18 = 0$: Zeile «Lotbedingung» 0 Punkte, Folgepunkte in allen späteren Zeilen.
+$t = 2$ über das Minimum von $|\overrightarrow{PF}|^2 = 9t^2 - 36t + 45$ gefunden: Zeile «Lotbedingung» 0 Punkte (verlangt war die Lotbedingung), alle anderen Zeilen voll.
+In (d) die Komponenten addiert ($2 + 2 - 1 = 3$) statt den Betrag gebildet: 0 Punkte, auch wenn zufällig $6\,\text{m}$ herauskommt.}
+\end{lpaufgabe}
+
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+25 – 28 P & Die Teile dieses Tests sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+19 – 24 P & Den schwächsten Teil nochmals: Simulation und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+13 – 18 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 12 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Parametergleichung, Punkt, Länge); G2 $\to$ Kapitel 2 (Punktprobe, fehlende Koordinate); G3 $\to$ Kapitel 3 (Lage, Schnittpunkt, windschief); G4 $\to$ Kapitel 2 und 3 (dieselbe Gerade, echt parallel); G5 $\to$ Kapitel 4 (Schnittwinkel, senkrecht); G6 $\to$ Kapitel 1 und 5 (Lotfusspunkt, Abstand, Tempo).}\\\bottomrule
+\end{tabularx}
+\end{document}
