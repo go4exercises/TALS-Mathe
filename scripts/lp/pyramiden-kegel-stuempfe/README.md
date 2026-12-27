@@ -103,6 +103,12 @@ Latin-1 ausgibt («Underfull \hbox … Stützdreieck»). Dann den Absatz umformu
   Stumpf sperren keinen Kegel und keine Pyramide. Der Typ «aehnlich» kennt rund 260 000 Aufgaben; darum würfelt
   `--dump` zwei Millionen Mal je Typ. Nach jeder Änderung an festen Aufgaben: Auszug, `--nachtragen`, `seite.py`,
   wiederholen, bis `pruefe_fest.py` grün ist; dann `pruefe_sperre.mjs`.
+- **Der Auszug ist fest, nicht gewürfelt (Nacharbeit 27.12.2026):** `pruefe_sperre.mjs --dump` würfelt mit festem
+  Zufall (mulberry32, feste Saat) und hält **jede Textvariante** eines Schlüssels fest (Radius oder Durchmesser, Höhe
+  oder Seitenhöhe, Sektor mit Winkel oder mit Radius, Spitze oder Stumpf), «aehnlich» mit 8 Millionen Würfen, bis alle
+  263 070 Schlüssel gefallen sind. Zwei Auszüge derselben Seite sind Zeichen für Zeichen gleich. Vorher hielt der
+  Auszug je Schlüssel nur die zuerst gewürfelte Variante fest, und `pruefe_fest.py` meldete mit jedem Auszug andere
+  fehlende Schlüssel. Port des Vorschau-Servers: Umgebungsvariable `PORT`, Vorgabe 8961 (alle `.mjs` hier).
 - **Feste Körper ausdrücklich (seit der Behebung vom 27.12.2026):** Das Zahlengruppen-Verfahren verfehlt Körper, die
   nicht als würfelbare Zahlengruppe neben einem Stichwort stehen. `pruefe_fest.py` kennt darum zusätzlich die Tabelle
   `KOERPER` (von Hand: Zielkörper der Leistenaufgaben, Körper der Clips und Kontrollfragen, der Clips der Themenseite

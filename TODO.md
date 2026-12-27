@@ -2088,6 +2088,13 @@ Gesamttest neu geschrieben, 24 P / 40 min.
 - [ ] Fragekasten am Handy: Schrift 7.4 px, Knöpfe 13 px hoch (Abspieler; gemessen bei 390 px im Leitprogramm, Bühne 374 × 210 px).
 - [ ] Bildtext und Ton weichen in den Kontrollclips an vielen Stellen ab (sinngleiche Kürzungen, damit der Fragekasten in die Bühne passt).
 - [ ] Gesamttest G4 (a): Wer die Oberfläche direkt mit dem Volumenverhältnis multipliziert, verliert zwei Zeilen.
+
+### check-quali (27.12.2026)
+Fachliche Fehler: keine. Umgesetzt (acht kleine Stellen der Seite): Herleitung des Stumpfmantels über Strahlensatz, Begründung von h < h_s < s, «Spitze verschieben» begründet, Bildunterschrift Simulation 5, «Prinzip von Cavalieri» und «ein Drittel» einheitlich, Zuordnung G1 (d) in der Selbsteinschätzung. Dabei entdeckt und behoben: `pruefe_fest.py` war mit frischem Auszug nicht zuverlässig grün (der Auszug hielt je Schlüssel nur eine zufällige Textvariante) — Auszug jetzt mit festem Zufall und allen Varianten, dreimal gleich grün, 1305 Schlüssel.
+- [ ] Vorschlag Gesamttest G4 (a): 175.5 cm² entsteht auf zwei Wegen, die das Raster verschieden wertet (Quadratwurzel statt dritter Wurzel 1 P, direkt mit 3.375 multipliziert 0 P). → gleich behandeln.
+- [ ] Vorschlag Gesamttest G7 (b): Raster nennt 14.22 cm (mit k ≈ 0.79) «zu grob gerundet», die Regel «Allgemein» lässt zwei Dezimalen zu und die Musterlösung schreibt selbst k ≈ 0.79. → k ≈ 0.7937 oder 14.22 gelten lassen; die Aufgabe verdient 2 P.
+- [ ] Vorschlag Gesamttest G1 (b): Satz, dass die genannten Strecken auch beim Folgepunkt nötig sind.
+- [ ] Simulation 2 bei 30–40 Schichten: fast schwarzer Block (dünnere Kantenstriche wären ein Eingriff in den Zeichenkern).
 - [ ] NIEDRIG, nicht behoben: siehe Prüfberichte (Umbau oder Neuvertonung nötig).
 
 ### Themenseite s4-2b (gemeldet, nicht geändert)

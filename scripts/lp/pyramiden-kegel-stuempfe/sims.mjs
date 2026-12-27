@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const ziel = process.argv[2], breite = +(process.argv[3] || 1280), dunkel = process.argv[4] === 'dunkel';
 const b = await chromium.launch(); const page = await b.newPage({ viewport: { width: breite, height: 900 } });
 const fehler = []; page.on('pageerror', e => fehler.push(e.message)); page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
-await page.goto('http://localhost:8961/leitprogramme/pyramiden-kegel-stuempfe.html'); await page.waitForTimeout(3500);
+await page.goto('http://localhost:' + (process.env.PORT || 8961) + '/leitprogramme/pyramiden-kegel-stuempfe.html'); await page.waitForTimeout(3500);
 if (dunkel) { await page.click('#themenschalter'); await page.waitForTimeout(300); }
 const name = (s, t) => `${ziel}/${s}-${breite}${dunkel ? 'd' : ''}-${t}.png`;
 async function bild(fig, id, t) {

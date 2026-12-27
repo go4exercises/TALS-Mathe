@@ -19,7 +19,8 @@ Text in Worten; sicher lesen lässt sich seine **Zahlengruppe**.
 Das sperrt eher zu viel als zu wenig — gewollt: Niemand soll in der Übung die Zahlen einer festen Aufgabe
 wiederfinden. Wie viel je Typ übrig bleibt, prüft pruefe_sperre.mjs (mindestens 12 verschiedene Aufgaben).
 
-Grenze: wuerfe.json ist gewürfelt, nicht aufgezählt; ein zweiter Lauf findet vereinzelt weitere Schlüssel.
+wuerfe.json ist seit dem 27.12.2026 fest: pruefe_sperre.mjs --dump würfelt mit festem Zufall und hält jede
+Textvariante eines Schlüssels fest; zwei Auszüge derselben Seite sind gleich, und der Prüfer gibt mit jedem dasselbe Urteil.
 
 Quellen: die eigene Seite (Aufgaben, Beispiele, Leisten), die eigenen Clips, der eigene Gesamttest; die Themenseite
 4.2b mit ihren Clips und Druckseiten; die Leitprogramme des Vorwissens (Prismen und Zylinder, Raumgeometrie,

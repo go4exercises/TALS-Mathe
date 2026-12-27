@@ -1,8 +1,10 @@
 // Gleicht die Zufallsübungen mit den festen Aufgaben und Beispielen des Leitprogramms ab (HOWTO §15, Sperrliste).
 //
 //   node scripts/lp/pyramiden-kegel-stuempfe/pruefe_sperre.mjs [Würfe je Typ = 20000] [--dump <datei.json>]
+//   Vorschau-Server: Port aus der Umgebungsvariablen PORT, sonst 8961.
 //
-// --dump: würfelt ohne Sperrliste 2 000 000-mal je Typ (der Typ «aehnlich» kennt rund 260 000 Aufgaben) (ohne Bildschirm, T.neu() direkt) und schreibt jede verschiedene
+// --dump: würfelt ohne Sperrliste mit festem Zufall 2 000 000-mal je Typ («aehnlich» 8 000 000-mal, bis alle 263 070 Schlüssel gefallen sind;
+// ohne Bildschirm, T.neu() direkt) und schreibt jede verschiedene Textvariante jeder
 // Aufgabe mit ihren Zahlen in die Datei — das Futter für pruefe_fest.py, das die Zahlengruppen der festen Aufgaben
 // aus den Texten liest und mit fest.json abgleicht.
 //
@@ -44,15 +46,24 @@ async function wuerfeln(leer){
   });
   const fehler = [];
   p.on('pageerror', e => fehler.push(String(e)));
-  await p.goto('http://localhost:8961/leitprogramme/pyramiden-kegel-stuempfe.html');
+  await p.goto('http://localhost:' + (process.env.PORT || 8961) + '/leitprogramme/pyramiden-kegel-stuempfe.html');
   await p.waitForTimeout(800);
   if (leer === 'dump'){
     const d = await p.evaluate(M => {
       const zahlen = t => (t.replace(/\^\{?\\?\w+\}?/g, '').replace(/\\tfrac\{1\}\{2\}/g, '').match(/\d+(?:\\,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g) || []).map(s => parseFloat(s.replace(/\\,/g, '')));
       const aus = [];
       document.querySelectorAll('.uebung[data-typ]').forEach(box => {
-        const T = box.__typ, seen = new Set();
-        for (let k = 0; k < M; k++){ const A = T.neu(); if (seen.has(A.schl)) continue; seen.add(A.schl); aus.push([box.dataset.typ, A.schl, zahlen(A.text)]); }
+        // Fester Zufall (mulberry32, Saat je Typ gleich): Zwei Auszüge derselben Seite sind Zeichen für Zeichen gleich.
+        // Festgehalten wird jede Textvariante eines Schlüssels (Radius oder Durchmesser, Höhe oder Seitenhöhe, Sektor
+        // mit Winkel oder mit Radius …), nicht nur die zuerst gewürfelte — sonst hinge am Zufall, welche Zahlengruppe
+        // pruefe_fest.py zu einem Schlüssel kennt. «aehnlich» kennt rund 263 000 Schlüssel und braucht darum mehr Würfe,
+        // bis jeder gefallen ist (bei 2 Millionen fehlten jedes Mal rund 130 andere).
+        let a = 20261227;
+        const echt = Math.random;
+        Math.random = function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+        const T = box.__typ, seen = new Set(), n = box.dataset.typ === 'aehnlich' ? 4 * M : M;
+        for (let k = 0; k < n; k++){ const A = T.neu(), z = zahlen(A.text), id = A.schl + '|' + z.join(','); if (seen.has(id)) continue; seen.add(id); aus.push([box.dataset.typ, A.schl, z]); }
+        Math.random = echt;
       });
       return aus;
     }, 2000000);

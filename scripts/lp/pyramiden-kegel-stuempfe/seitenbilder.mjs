@@ -9,7 +9,7 @@ for (const breite of [360, 1280, 1600]) for (const dunkel of [false, true]) {
   const page = await b.newPage({ viewport: { width: breite, height: 900 } });
   const fehler = []; page.on('pageerror', e => fehler.push(e.message)); page.on('console', m => { if (m.type() === 'error') fehler.push(m.text()); });
   page.on('response', r => { if (r.status() >= 400) fehler.push(r.status() + ' ' + r.url()); });
-  await page.goto('http://localhost:8961/leitprogramme/pyramiden-kegel-stuempfe.html'); await page.waitForTimeout(3000);
+  await page.goto('http://localhost:' + (process.env.PORT || 8961) + '/leitprogramme/pyramiden-kegel-stuempfe.html'); await page.waitForTimeout(3000);
   if (dunkel) { await page.click('#themenschalter'); await page.waitForTimeout(200); }
   await page.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true));
   await page.waitForTimeout(2500);

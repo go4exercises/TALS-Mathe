@@ -24,7 +24,7 @@ const ZIELE = {
 };
 const b = await chromium.launch(); const page = await b.newPage({ viewport: { width: 1280, height: 1000 } });
 const fehler = []; page.on('pageerror', e => fehler.push('Seitenfehler: ' + e.message));
-await page.goto('http://localhost:8961/leitprogramme/pyramiden-kegel-stuempfe.html'); await page.waitForTimeout(3500);
+await page.goto('http://localhost:' + (process.env.PORT || 8961) + '/leitprogramme/pyramiden-kegel-stuempfe.html'); await page.waitForTimeout(3500);
 let n = 0;
 for (const id of Object.keys(ZIELE)) {
   const fig = page.locator('#' + id); await fig.scrollIntoViewIfNeeded();

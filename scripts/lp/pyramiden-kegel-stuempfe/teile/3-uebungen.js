@@ -158,7 +158,7 @@
       /* Kapitel 2 */
       'vol-spitz': numTyp(['V'], { V: 'Volumen' }, function(){
         var art = zufall(['pyr', 'rpyr', 'kegel', 'kegeld']), a, b, h = zufallG(2, 20), r, d, V;
-        var DR = 'Ein spitzer Körper fasst einen Drittel des Prismas oder Zylinders mit gleicher Grundfläche und Höhe.';
+        var DR = 'Ein spitzer Körper fasst ein Drittel des Prismas oder Zylinders mit gleicher Grundfläche und Höhe.';
         if (art === 'pyr'){ a = zufallG(2, 15); V = a * a * h / 3;
           return { schl: 'pyr:' + a + ',' + h, text: 'Eine quadratische Pyramide hat die Grundkante ' + cm(a) + ' und die Höhe ' + cm(h) + '. Berechne ihr Volumen.' + RUND,
             muster: '\\(V\\): {V} \\(\\text{cm}^3\\)', soll: { V: V }, dez: { V: 2 },

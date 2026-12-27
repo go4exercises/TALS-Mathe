@@ -240,7 +240,7 @@ k0 = r'''
     ('0d', 2, r'In einem rechtwinkligen Dreieck messen die Katheten \(5\ \text{cm}\) und \(8\ \text{cm}\). Wie gross ist der Winkel, der der kürzeren Kathete gegenüberliegt? Runde auf zwei Dezimalen.',
      r'<p>\(\tan(\varphi) = \tfrac{5}{8}\), also \(\varphi = \arctan\left(\tfrac{5}{8}\right) \approx 32.01^\circ\).</p><p class="komm">Unsicher? Leitprogramm <a href="trigonometrische-berechnungen.html#k2">Trigonometrische Berechnungen</a>, Kapitel 2.</p>', ''),
     ('0e', 2, r'Ein Zylinder hat den Radius \(6\ \text{cm}\) und die Höhe \(3.5\ \text{cm}\). Berechne sein Volumen und seinen Mantel, je auf zwei Dezimalen.',
-     r'<p>\(V = \pi r^2 h = \pi \cdot 6^2 \cdot 3.5\ \text{cm}^3\) \(= 126\pi\ \text{cm}^3 \approx 395.84\ \text{cm}^3\);</p><p>\(M = 2\pi r h = 2\pi \cdot 6 \cdot 3.5\ \text{cm}^2\) \(= 42\pi\ \text{cm}^2 \approx 131.95\ \text{cm}^2\).</p><p class="komm">Unsicher? Leitprogramm <a href="prismen-zylinder.html#k3">Prismen und Zylinder</a>, Kapitel 3. Aus Kapitel 4 dort brauchst du hier auch den Satz von Cavalieri.</p>', ''),
+     r'<p>\(V = \pi r^2 h = \pi \cdot 6^2 \cdot 3.5\ \text{cm}^3\) \(= 126\pi\ \text{cm}^3 \approx 395.84\ \text{cm}^3\);</p><p>\(M = 2\pi r h = 2\pi \cdot 6 \cdot 3.5\ \text{cm}^2\) \(= 42\pi\ \text{cm}^2 \approx 131.95\ \text{cm}^2\).</p><p class="komm">Unsicher? Leitprogramm <a href="prismen-zylinder.html#k3">Prismen und Zylinder</a>, Kapitel 3. Aus Kapitel 4 dort brauchst du hier auch das Prinzip von Cavalieri.</p>', ''),
 ], zwei=True) + '''
       <p class="komm">Weniger als 7 von 10 Punkten: zuerst die verlinkten Leitprogramme, dann Kapitel 1.</p>
     </section>'''
@@ -275,7 +275,7 @@ fest1 = r'''      <div class="festhalten">
           <p><b>Zwei Stützdreiecke:</b> Im Leitprogramm «Raumgeometrie: Grundlagen» hiessen sie Hilfsdreiecke, hier heissen sie Stützdreiecke — es ist dasselbe. Die Höhe steht senkrecht auf der Grundfläche, also senkrecht auf jeder Strecke, die in der Grundfläche durch ihren Fusspunkt geht. Darum sind beide Dreiecke beim Fusspunkt rechtwinklig, und \(h\) ist in beiden eine Kathete.</p>
           <p>\[ h_s = \sqrt{h^2 + \left(\tfrac{a}{2}\right)^2} \]</p>
           <p>\[ s = \sqrt{h^2 + \left(\tfrac{d}{2}\right)^2} \quad\text{mit } \tfrac{d}{2} = \tfrac{a\sqrt{2}}{2} \]</p>
-          <p>Weil \(\tfrac{d}{2}\) länger ist als \(\tfrac{a}{2}\), gilt immer \(h \lt h_s \lt s\).</p>
+          <p>In beiden Dreiecken ist \(h\) eine Kathete, also kürzer als die Hypotenuse. Und weil \(\tfrac{d}{2}\) länger ist als \(\tfrac{a}{2}\), ist \(s\) länger als \(h_s\). Es gilt immer \(h \lt h_s \lt s\).</p>
           <p><b>Mantel und Oberfläche:</b> Der Mantel besteht aus vier gleichen Dreiecken mit der Grundseite \(a\) und der Höhe \(h_s\).</p>
           <p>\[ M = 4 \cdot \tfrac{1}{2} \cdot a \cdot h_s = 2 \cdot a \cdot h_s \qquad\quad O = a^2 + M \]</p>
           <p><b>Beispiel:</b> \(a = 16\ \text{cm}\), \(h = 15\ \text{cm}\). \(h_s = \sqrt{15^2 + 8^2}\ \text{cm} = 17\ \text{cm}\); \(s = \sqrt{15^2 + 128}\ \text{cm} = \sqrt{353}\ \text{cm} \approx 18.79\ \text{cm}\); \(M = 2 \cdot 16 \cdot 17\ \text{cm}^2 = 544\ \text{cm}^2\); \(O = 256\ \text{cm}^2 + 544\ \text{cm}^2 = 800\ \text{cm}^2\).</p>
@@ -332,7 +332,7 @@ fest2 = r'''      <div class="festhalten">
           <p><b>Warum ein Drittel?</b></p>
           <ul>
             <li><b>Würfel zerlegen:</b> Ein Würfel mit der Kante \(a\) zerfällt in drei Pyramiden. Ihre gemeinsame Spitze ist eine Ecke, ihre Grundflächen sind die drei Würfelflächen, die diese Ecke nicht berühren. Die drei sind deckungsgleich: Dreht man den Würfel um die Raumdiagonale durch diese Ecke um ein Drittel einer vollen Drehung, so geht jede in die nächste über. Also fasst jede \(\tfrac{1}{3} a^3\); mit \(G = a^2\) und \(h = a\) ist das \(\tfrac{1}{3} \cdot G \cdot h\). <i>Gezeigt ist das Drittel damit für diese eine schiefe Pyramide.</i></li>
-            <li><b>Spitze verschieben:</b> Das Prinzip von Cavalieri sagt: Zwei Körper mit gleicher Höhe, deren Schnittflächen in jeder Höhe gleich gross sind, haben dasselbe Volumen. Wandert die Spitze parallel zur Grundfläche, so bleibt die Schnittfläche in jeder Höhe gleich gross. <i>Also gilt das Drittel für jede Pyramide über einem Quadrat mit \(h = a\), auch für die gerade.</i></li>
+            <li><b>Spitze verschieben:</b> Das Prinzip von Cavalieri sagt: Zwei Körper mit gleicher Höhe, deren Schnittflächen in jeder Höhe gleich gross sind, haben dasselbe Volumen. Wandert die Spitze parallel zur Grundfläche, so wird die Schnittfläche in jeder Höhe nur zur Seite geschoben: Sie bleibt gleich gross. <i>Also gilt das Drittel für jede Pyramide über einem Quadrat mit \(h = a\), auch für die gerade.</i></li>
             <li><b>Höhe ändern:</b> Wird eine Pyramide bei gleicher Grundfläche \(c\)-mal so hoch, so wird jede dünne Schicht \(c\)-mal so dick. Pyramide und Prisma wachsen beide auf das \(c\)-Fache: Das Drittel bleibt. <i>Damit gilt es für jede Höhe.</i></li>
             <li><b>Grundfläche ändern:</b> In jeder Pyramide und in jedem Kegel ist die Schnittfläche eine verkleinerte Kopie der Grundfläche; wie stark sie verkleinert ist, hängt nur davon ab, wie hoch der Schnitt liegt (Kapitel 4). Zwei spitze Körper mit gleich grosser Grundfläche und gleicher Höhe haben darum in jeder Höhe gleich grosse Schnittflächen, nach Cavalieri also dasselbe Volumen. <i>Damit gilt das Drittel für jede Grundfläche, auch für den Kreis.</i></li>
             <li><b>Schichten:</b> Die Treppen der Simulation sind kein Beweis, aber eine Probe in Zahlen: Sie schliessen die Pyramide von aussen und von innen ein, und beide Anteile nähern sich einem Drittel des Prismas.</li>
@@ -397,7 +397,7 @@ fest3 = r'''      <div class="festhalten">
           <p>\[ \alpha = \frac{r}{m} \cdot 360^\circ \]</p>
           <p>\[ M = \frac{r}{m} \cdot \pi m^2 = \pi \cdot r \cdot m \]</p>
           <p>\[ O = \pi r^2 + \pi r m = \pi r \cdot (r + m) \]</p>
-          <p><b>Öffnungswinkel</b> \(w\): der Winkel an der Spitze zwischen zwei gegenüberliegenden Mantellinien. Die Achse halbiert ihn; im Stützdreieck liegt \(\tfrac{w}{2}\) an der Spitze, dem Radius gegenüber.</p>
+          <p><b>Öffnungswinkel</b> \(w\): der Winkel an der Spitze zwischen zwei gegenüberliegenden Mantellinien. Die Höhe (die Achse des Kegels) halbiert ihn; im Stützdreieck liegt \(\tfrac{w}{2}\) an der Spitze, dem Radius gegenüber.</p>
           <p>\[ \sin\left(\tfrac{w}{2}\right) = \frac{r}{m} \qquad\quad \tan\left(\tfrac{w}{2}\right) = \frac{r}{h} \]</p>
           <p><b>Beispiel:</b> \(r = 7\ \text{cm}\), \(h = 24\ \text{cm}\). \(m = \sqrt{7^2 + 24^2}\ \text{cm} = 25\ \text{cm}\); \(\alpha = \tfrac{7}{25} \cdot 360^\circ = 100.8^\circ\); \(M = \pi \cdot 7 \cdot 25\ \text{cm}^2 = 175\pi\ \text{cm}^2 \approx 549.78\ \text{cm}^2\); \(O = \pi \cdot 7 \cdot 32\ \text{cm}^2 = 224\pi\ \text{cm}^2 \approx 703.72\ \text{cm}^2\); \(w = 2 \cdot \arcsin\left(\tfrac{7}{25}\right) \approx 32.52^\circ\).</p>
           <p><b>Vom Sektor zum Kegel:</b> Der Radius des Sektors wird zur Mantellinie, sein Bogen zum Umfang des Grundkreises: \(r = m \cdot \dfrac{\alpha}{360^\circ}\), dann \(h = \sqrt{m^2 - r^2}\).</p>
@@ -496,7 +496,7 @@ sim5 = r'''      <figure class="sim sim-gross" id="sim5" aria-label="Kegelstumpf
           ''' + regler('s5', 'r', 'akz-blau', 'oben <span class="var">r</span>', 1, 5.5, 3, '3 cm', 0.5) + '''
           ''' + regler('s5', 'h', 'akz-gruen', 'Höhe <span class="var">h</span>', 2, 8, 6, '6 cm', 0.5) + r'''
         </div>
-        <figcaption>Blau sind der Deckkreis und die Radien \(R\) und \(r\), orange ist die Mantellinie \(m\), grün die Höhe \(h\) des Stumpfs. Liegt die Spitze ausserhalb des Bildes, zeigt \(x\), wie hoch sie ist. Gestrichelt ist der Ergänzungskegel mit der Höhe \(x\): die Spitze, die dem ganzen Kegel fehlt. Der obere Radius bleibt kleiner als der untere.</figcaption>
+        <figcaption>Blau sind der Deckkreis und die Radien \(R\) und \(r\), orange ist die Mantellinie \(m\), grün die Höhe \(h\) des Stumpfs. Gestrichelt ist der Ergänzungskegel mit der Höhe \(x\): die Spitze, die dem Stumpf zum ganzen Kegel fehlt. Liegt sie ausserhalb des Bildes, nennt die Zeile unter dem Bild ihre Höhe \(x\). Der obere Radius bleibt kleiner als der untere.</figcaption>
       </figure>'''
 fest5 = r'''      <div class="festhalten">
         <div class="merk">
@@ -513,6 +513,7 @@ fest5 = r'''      <div class="festhalten">
           <p><b>Mantel des Kegelstumpfs:</b> Die Mantellinie \(m\) ist die Hypotenuse eines Stützdreiecks mit den Katheten \(h\) und \(R - r\). Der Mantel ist der grosse Sektor minus den kleinen.</p>
           <p>\[ m = \sqrt{h^2 + (R - r)^2} \]</p>
           <p>\[ M = \pi \cdot (R + r) \cdot m \qquad\quad O = \pi R^2 + \pi r^2 + M \]</p>
+          <p class="komm">So entsteht die Formel: Nach dem Strahlensatz misst die Mantellinie des ganzen Kegels \(\tfrac{R}{R - r} \cdot m\), die der Spitze \(\tfrac{r}{R - r} \cdot m\). Grosser Mantel minus kleiner: \(\pi R \cdot \tfrac{R}{R - r} \cdot m - \pi r \cdot \tfrac{r}{R - r} \cdot m\) \(= \pi \cdot \tfrac{R^2 - r^2}{R - r} \cdot m\) \(= \pi \cdot (R + r) \cdot m\), denn \(R^2 - r^2 = (R + r) \cdot (R - r)\).</p>
           <p>Im Beispiel: \(m = \sqrt{9^2 + 6^2}\ \text{cm} = \sqrt{117}\ \text{cm} \approx 10.82\ \text{cm}\), \(M = \pi \cdot 10 \cdot \sqrt{117}\ \text{cm}^2 \approx 339.82\ \text{cm}^2\), \(O = 64\pi\ \text{cm}^2 + 4\pi\ \text{cm}^2 + M\) \(\approx 553.44\ \text{cm}^2\).</p>
           <p><b>Pyramidenstumpf:</b> Mit Quadraten der Kanten \(a_1\) und \(a_2\) ist \(\sqrt{G_1 \cdot G_2} = a_1 \cdot a_2\). Beispiel: \(a_1 = 10\ \text{cm}\), \(a_2 = 4\ \text{cm}\), \(h = 9\ \text{cm}\): \(V = \tfrac{9}{3} \cdot (100 + 40 + 16)\ \text{cm}^3 = 468\ \text{cm}^3\). Sein Mantel besteht aus vier Trapezen; du rechnest sie einzeln, mit der Höhe eines Trapezes aus einem Stützdreieck.</p>
         </div>
@@ -568,7 +569,7 @@ gt = f'''
             <tr><td>10 – 15 P</td><td>Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.</td></tr>
             <tr><td>0 – 9 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
-          <p>Aufgabe → Kapitel: G1 → 1; G2 → 2; G3 → 3 (Teil d: 4); G4 → 4; G5 → 5; G6 → 5; G7 → 2 (Teil b: 4).</p>
+          <p>Aufgabe → Kapitel: G1 → 1 (Teil d: 2); G2 → 2; G3 → 3 (Teil d: 4); G4 → 4; G5 → 5; G6 → 5; G7 → 2 (Teil b: 4).</p>
         </div>
       </div>
     </section>'''
