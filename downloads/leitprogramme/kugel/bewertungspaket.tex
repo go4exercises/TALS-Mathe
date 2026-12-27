@@ -1,0 +1,180 @@
+% Bewertungspaket zum Gesamttest «Kugel und zusammengesetzte Körper» — Quelle des PDFs
+% (python3 scripts/build-lp-pdf.py kugel). Ganze Punkte je Teilschritt; Werte mit python3 nachgerechnet
+% (scripts/lp/kugel/zahlen.py, 27.12.2026, Folgefehler-Fälle eingeschlossen). Fassung nach der Prüfung vom 27.12.2026. Aufbau wie
+% prismen-zylinder/bewertungspaket.tex.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Kugel und zusammengesetzte Körper}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{4.2c}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+\newenvironment{raster}{\par\smallskip\noindent\tabularx{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule}{\bottomrule\endtabularx\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\newcommand{\F}{\,{\footnotesize\bfseries\color{lpblau}(F)}}
+\begin{document}
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg, ohne dieses Paket; der Taschenrechner ist erlaubt.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\needspace{4\baselineskip}
+\section*{2 · Auftrag an die KI}
+Diesen Text gibst du der KI, zusammen mit diesem PDF und den Bildern deiner Lösung.\par\smallskip
+\begin{tcolorbox}[breakable,colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Kugel und zusammengesetzte Körper» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\smallskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G7 zuerst ab, was du in meiner Lösung liest — Rechenweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile, und halte dich an die Regeln «Allgemein» dort. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Punkte der \textbf{(F)}-Zeilen. Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt. Macht mein Zwischenergebnis den Körper unmöglich, gibt es danach keine Folgepunkte. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Andere richtige Lösungswege zählen voll, ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, Ergebnisse mit kleiner Abweichung ($\pm 0.01$ oder durch Zwischenwerte erklärbar, die auf mindestens zwei Dezimalen gerundet sind, wie $r \approx 8.46$ statt $8.4628$; $\pi \approx 3.14$ ist kein gerundeter Zwischenwert). Für zu grob gerundete Ergebnisse, für Ergebnisse nur als Vielfaches von $\pi$, für gerundete aufgehende Werte, für $3.14$, für Einheiten und für Ergebnisse ohne Rechenweg gelten die Regeln «Runden», «$\pi$», «Einheiten» und «Ohne Weg» in Abschnitt 3. Zeilen mit \textbf{(E)} sind Ergebnispunkte: Das Ergebnis muss stimmen \emph{und} aus einem erkennbaren Weg hervorgehen. Zeilen mit \textbf{(F)} geben den Punkt, wenn der Wert aus meinen eigenen früheren Ergebnissen richtig gerechnet ist. Alle übrigen Zeilen bewerten den Weg selbst (Ansatz, Beschreibung, Begründung); was dafür mindestens dastehen muss, sagt die Zeile unter «Nötig» oder «Zählt».\par
+4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Durchmesser statt Radius» oder «Muldenkreis nicht abgezogen»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 24) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\needspace{4\baselineskip}
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. In der Spalte P: \textbf{(E)}~= Ergebnispunkt für einen Wert, der direkt aus
+den Angaben folgt: nur für das richtige Ergebnis \emph{und} einen erkennbaren Weg, nie als Folgepunkt ·
+\textbf{(F)}~= Folgezeile für einen Wert, der aus eigenen früheren Ergebnissen folgt: Der Punkt gilt, wenn mit diesen
+— auch falschen — Ergebnissen richtig weitergerechnet ist (ein neuer Fehler in dieser Zeile gibt 0) · ohne Zeichen = die
+Zeile bewertet den Weg (Ansatz, Beschreibung, Begründung); «Nötig» und «Zählt» nennen, was mindestens dastehen muss.
+\textbf{Folgefehler:} Ein Fehler kostet genau eine Zeile, nämlich die, in der er geschieht. Jede (F)-Zeile danach
+gibt ihren Punkt, wenn sie mit den eigenen Werten richtig gerechnet ist — auch dann, wenn die Zeile davor 0 Punkte hat.
+\textbf{Kein Folgepunkt für Unmögliches:} Macht ein eigenes Zwischenergebnis den Körper unmöglich — eine negative Länge,
+eine Schale, die tiefer ist als der Durchmesser ihrer Kugel —, gibt es in den folgenden Zeilen dieser Aufgabe keine Folgepunkte.
+\textbf{Ohne Weg:} Steht nur ein Ergebnis da, ohne Rechnung, gibt die (E)- oder (F)-Zeile dieses Ergebnisses 0 Punkte,
+und die Weg-Zeilen davor geben ebenfalls 0. Eine blosse Umrechnung (durch $1000$ von $\text{cm}^3$ in Liter oder von
+Gramm in Kilogramm) braucht keinen aufgeschriebenen Weg.
+\textbf{Runden:} Was nicht aufgeht, steht als Dezimalzahl auf zwei Dezimalen da, Toleranz $\pm 0.01$. Zwischenwerte, die
+auf mindestens zwei Dezimalen gerundet sind (etwa $r \approx 8.46$ statt $8.4628$), dürfen das Ergebnis verschieben:
+Es zählt. Was aufgeht, steht genau da ($5\,\text{cm}$, $7.5\,\text{cm}$): Ein aufgehender Wert, der gerundet wurde
+($8\,\text{cm}$ statt $7.5\,\text{cm}$), ist falsch, die Zeile gibt 0.
+\textbf{Zu grob gerundet} — das Ergebnis selbst oder ein Zwischenwert, mit dem weitergerechnet wurde, hat nur eine
+Dezimale oder keine (etwa $0.9\,\text{L}$ statt $0.85\,\text{L}$, oder mit $r \approx 8.5$ weitergerechnet), oder das
+Ergebnis steht nur als Vielfaches von $\pi$ da ($304\pi\,\text{cm}^2$ ohne Dezimalzahl): Der erste solche Fall im
+ganzen Test kostet die Zeile dieses Ergebnisses, weitere nichts.
+\textbf{$\pi$:} Gerechnet wird mit der $\pi$-Taste; $\pi \approx 3.14$ ist kein gerundeter Zwischenwert. Wer mit $3.14$
+rechnet, verliert den Punkt der ersten Zeile im ganzen Test, deren Ergebnis dadurch um mehr als $0.01$ abweicht; weitere
+solche Zeilen kosten nichts mehr.
+\textbf{Einheiten:} Geprüft wird die Einheit bei jedem Ergebnis einer (E)- oder (F)-Zeile. Fehlt sie, ist sie falsch
+($\text{cm}^2$ statt $\text{cm}^3$) oder ist es nicht die verlangte ($\text{cm}^3$ stehen gelassen, wo Liter gefragt
+sind; Gramm, wo Kilogramm gefragt sind), so ist das ein Einheitenfehler: Der erste im ganzen Test kostet die Zeile
+dieses Ergebnisses, weitere nichts. \textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur
+ein Teil, gibt die Zeile 0 Punkte. «Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben.
+
+\begin{lpaufgabe}{G1}{Halbkugel und Vergleichskörper}{5 P}
+\begin{raster}
+(a) Formen und Radien & 1 & Halbkugel: ein Kreis. Vergleichskörper: ein Ring (Kreisring), aussen $18\,\text{cm}$ (Zylinder), innen $10\,\text{cm}$: Der Kegel ist so hoch wie sein Radius, also ist sein Radius in jeder Höhe gleich dieser Höhe. \emph{Nötig:} «Kreis», «Ring» und beide Radien des Rings; die Begründung für $10\,\text{cm}$ ist nicht nötig.\\
+(b) Warum es nicht genügt & 1 & Das Prinzip von Cavalieri verlangt, dass die Schnittflächen in \emph{jeder} Höhe gleich gross sind (bei gleich hohen Körpern). Eine einzige Höhe sagt nichts über die übrigen. \emph{Zählt:} «in jeder Höhe», «in allen Höhen», «für jedes $h$», «überall». \emph{Zählt nicht:} nur «das ist Zufall», nur «man muss genauer rechnen», nur «es ist nur ein Beispiel» ohne den Hinweis auf alle Höhen.\\
+(c) Kreis für $h$ & 1 & Kugelradius $18$, Höhe $h$ und Radius $a$ des Schnittkreises bilden ein rechtwinkliges Dreieck mit der Hypotenuse $18$: $a^2 = 18^2 - h^2$. Kreisfläche $\pi a^2 = \pi\,(324 - h^2)$. \emph{Nötig:} die Fläche als Term mit $h$ (auch mit $r$ statt $18$).\\
+(c) Ring für $h$, Vergleich & 1 & Ring: aussen $18$, innen $h$, also $\pi \cdot 18^2 - \pi h^2 = \pi\,(324 - h^2)$. Das ist derselbe Term: gleich gross in jeder Höhe. \emph{Nötig:} die Ringfläche als Term mit $h$ \emph{und} die Feststellung, dass beide Terme gleich sind. Diese Zeile hängt nicht an der Zeile darüber.\\
+(d) Volumen & 1\E & Zylinder minus Kegel: $V = \pi \cdot 18^2 \cdot 18 - \tfrac{1}{3}\pi \cdot 18^2 \cdot 18 = 5832\pi - 1944\pi = 3888\pi\,\text{cm}^3 \approx 12\,214.51\,\text{cm}^3$. Wer direkt $\tfrac{2}{3}\pi \cdot 18^3$ rechnet, erhält dasselbe; das zählt.\\
+\end{raster}
+\fehler{In (a) als inneren Radius den Radius des Schnittkreises der Halbkugel genannt ($\sqrt{224} \approx 14.97\,\text{cm}$): (a) 0.
+In (c) nochmals mit einer Zahl gerechnet (etwa $h = 5$: beide $299\pi$) statt mit $h$: beide Zeilen von (c) 0.
+In (d) den Kegel nicht abgezogen ($5832\pi \approx 18\,321.77\,\text{cm}^3$), nur den Kegel gerechnet ($1944\pi \approx 6107.26\,\text{cm}^3$) oder die ganze Kugel ($7776\pi \approx 24\,429.02\,\text{cm}^3$): (d) 0.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Passt der Ballon durch den Ring?}{3 P}
+\begin{raster}
+Ansatz & 1 & $12\,\text{L} = 12\,000\,\text{cm}^3$. Aus $V = \tfrac{4}{3}\pi r^3$ folgt $r^3 = \dfrac{3V}{4\pi} = \dfrac{36\,000}{4\pi} \approx 2864.79$. \emph{Nötig:} die Umrechnung in $\text{cm}^3$ (oder in $\text{dm}^3$ mit $r$ in dm) \emph{und} die nach $r^3$ aufgelöste Formel.\\[6pt]
+Radius & 1\F & $r = \sqrt[3]{2864.79}\,\text{cm} \approx 14.20\,\text{cm}$. Folgepunkt: die dritte Wurzel aus dem eigenen $r^3$.\\
+Entscheid & 1\F & Durchmesser $2r \approx 28.40\,\text{cm} < 30\,\text{cm}$: Der Ballon passt durch. \emph{Nötig:} der Durchmesser (oder der Radius mit $15\,\text{cm}$ verglichen) \emph{und} der Entscheid. Folgepunkt: mit dem eigenen Radius richtig verglichen und entschieden.\\
+\end{raster}
+\fehler{Liter nicht umgerechnet ($r^3 \approx 2.86$, $r \approx 1.42$): Ansatz 0; Radius und Entscheid («passt») als Folgepunkte $\to$ 2 von 3\,P.
+Quadratwurzel statt dritter Wurzel ($r \approx 53.52\,\text{cm}$): Radius 0; Entscheid «passt nicht» als Folgepunkt $\to$ 2 von 3\,P.
+Radius mit dem Durchmesser des Rings verglichen ($14.20 < 30$): Entscheid 0.
+Entscheid ohne Rechnung: 0 von 3\,P.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Fehler finden}{4 P}
+\begin{raster}
+(a) Fehler in Zeile 1 & 1 & Geteilt wurde durch $\pi$ statt durch $4\pi$: Aus $O = 4\pi r^2$ folgt $r^2 = \dfrac{O}{4\pi}$. \emph{Zählt:} der fehlende Faktor $4$ genannt oder die richtige Formel hingeschrieben. \emph{Zählt nicht:} nur «der Radius ist falsch».\\[6pt]
+(a) Fehler in Zeile 2 & 1 & Im Volumen steht $r^3$, nicht $r^2$: $V = \tfrac{4}{3}\pi r^3$. \emph{Zählt:} «hoch drei statt hoch zwei», die richtige Formel, auch «$r^2$ gibt keine $\text{cm}^3$».\\
+(b) Radius & 1\E & $r = \sqrt{\dfrac{900}{4\pi}}\,\text{cm} \approx 8.46\,\text{cm}$\\[6pt]
+(b) Volumen & 1\F & $V = \tfrac{4}{3}\pi r^3 \approx 2538.85\,\text{cm}^3$ (mit dem gerundeten $r = 8.46$: $2536.29\,\text{cm}^3$, zählt). Folgepunkt: mit dem eigenen Radius und $r^3$ richtig gerechnet.\\
+\end{raster}
+\fehler{Nur den Fehler in Zeile 2 gefunden und mit $r \approx 16.93$ weitergerechnet ($V \approx 20\,310.83\,\text{cm}^3$): Fehler in Zeile 1 0, Radius 0; Volumen als Folgepunkt $\to$ 2 von 4\,P.
+Nur den Fehler in Zeile 1 gefunden ($r \approx 8.46$, dann $V = \tfrac{4}{3}\pi r^2 = 300.00$): Fehler in Zeile 2 0, Volumen 0 $\to$ 2 von 4\,P.
+Die zwei Zeilen von (a) sind unabhängig von (b): Wer die Fehler richtig beschreibt und sich in (b) verrechnet, behält die Punkte von (a).}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Schale}{4 P}
+\begin{raster}
+(a) Hilfsdreieck & 1 & Rechtwinkliges Dreieck aus dem Mittelpunkt $M$, der Mitte des Randkreises und einem Punkt auf dem Rand: Hypotenuse $12.5\,\text{cm}$ (Kugelradius), eine Kathete $10\,\text{cm}$ (Radius des Randkreises), die andere Kathete $r - h$, der Abstand der Randebene von $M$. \emph{Nötig:} im Bild oder in der Rechnung erkennbar, mit $12.5$ als Hypotenuse. Wer ohne Dreieck mit $a^2 = h\,(2r - h)$ richtig rechnet ($100 = h\,(25 - h)$, also $h = 5$ oder $h = 20$; flacher als die Halbkugel: $h = 5$), bekommt diese Zeile auch.\\
+(a) Tiefe & 1\E & $r - h = \sqrt{12.5^2 - 10^2}\,\text{cm} = \sqrt{56.25}\,\text{cm} = 7.5\,\text{cm}$, also $h = 12.5\,\text{cm} - 7.5\,\text{cm} = 5\,\text{cm}$\\
+(b) Volumen & 1\F & Kugelsegment: $V = \tfrac{1}{3}\pi h^2 (3r - h) = \tfrac{1}{3}\pi \cdot 25 \cdot 32.5\,\text{cm}^3 \approx 850.85\,\text{cm}^3 \approx 0.85\,\text{L}$. Folgepunkt: mit der eigenen Tiefe richtig gerechnet, sofern $0 < h < 25\,\text{cm}$.\\
+(c) Glasur & 1\F & Die Innenfläche ist eine Kugelkappe: $A = 2\pi r h = 2\pi \cdot 12.5 \cdot 5\,\text{cm}^2 = 125\pi\,\text{cm}^2 \approx 392.70\,\text{cm}^2$. Der Name ist nicht nötig. Folgepunkt: mit der eigenen Tiefe richtig gerechnet.\\
+\end{raster}
+\fehler{Die Kathete als Tiefe genommen ($h = 7.5\,\text{cm}$): Tiefe 0; (b) $1767.15\,\text{cm}^3 \approx 1.77\,\text{L}$ und (c) $187.5\pi \approx 589.05\,\text{cm}^2$ als Folgepunkte $\to$ 3 von 4\,P.
+Die tiefere Lösung $h = 12.5 + 7.5 = 20\,\text{cm}$ genommen (mehr als die Halbkugel): Tiefe 0; (b) $7330.38\,\text{cm}^3 \approx 7.33\,\text{L}$ und (c) $500\pi \approx 1570.80\,\text{cm}^2$ als Folgepunkte.
+In (c) den ebenen Randkreis gerechnet ($\pi \cdot 10^2 = 100\pi \approx 314.16\,\text{cm}^2$) oder $2\pi a h$ mit dem Radius des Randkreises (ebenfalls $100\pi$): (c) 0.
+In (b) den Sektor statt des Segments ($\tfrac{2}{3}\pi r^2 h \approx 1636.25\,\text{cm}^3$): (b) 0.
+In (b) $850.85\,\text{cm}^3$ ohne Liter: Einheitenfehler nach der Regel «Einheiten».}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Werkstück mit Mulde}{4 P}
+\begin{raster}
+(a) Ansatz & 1 & Zylinder minus Halbkugel: $V = \pi \cdot 8^2 \cdot 10 - \tfrac{2}{3}\pi \cdot 4^3$\\
+(a) Volumen & 1\F & $V = 640\pi - \tfrac{128}{3}\pi = \tfrac{1792}{3}\pi\,\text{cm}^3 \approx 1876.58\,\text{cm}^3$. Folgepunkt: den eigenen Ansatz richtig ausgerechnet.\\
+(b) Flächen & 1 & Boden (Kreis mit Radius $8$), Mantel des Zylinders, Deckfläche als Ring (Kreis mit Radius $8$ ohne den Kreis mit Radius $4$) und die gewölbte Wand der Mulde (halbe Kugelfläche mit Radius $4$). \emph{Nötig:} alle vier, in Worten oder als Formeln, die Deckfläche ohne den Muldenkreis.\\
+(b) Oberfläche & 1\F & $O = 64\pi + 160\pi + (64\pi - 16\pi) + 32\pi = 304\pi\,\text{cm}^2 \approx 955.04\,\text{cm}^2$. Folgepunkt: die eigenen, in der Zeile darüber genannten Flächen richtig gerechnet — auch wenn jene Zeile 0 Punkte hat.\\
+\end{raster}
+\fehler{Mulde dazugezählt statt abgezogen ($\approx 2144.66\,\text{cm}^3$) oder ganze Kugel abgezogen ($\approx 1742.54\,\text{cm}^3$): Ansatz 0; Volumen als Folgepunkt $\to$ 1 von 2\,P in (a).
+Muldenkreis in der Deckfläche nicht abgezogen ($320\pi \approx 1005.31\,\text{cm}^2$): Flächen 0; Oberfläche als Folgepunkt $\to$ 1 von 2\,P in (b).
+Wand der Mulde vergessen ($272\pi \approx 854.51\,\text{cm}^2$) oder Boden vergessen ($240\pi \approx 753.98\,\text{cm}^2$): ebenso.
+Mulde als ganze Kugelfläche ($336\pi \approx 1055.58\,\text{cm}^2$): ebenso.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Zwei Schokoladenkugeln}{2 P}
+\begin{raster}
+Faktor & 1 & Doppelter Durchmesser heisst Streckfaktor $k = 2$. Das Volumen, also die Menge Schokolade, wächst mit $k^3 = 8$. \emph{Nötig:} $k = 2$ \emph{und} «$8$-mal so viel» (oder $2^3$).\\
+Entscheid & 1\F & Die grosse Kugel bietet $8$-mal so viel Schokolade für den $4$-fachen Preis, also doppelt so viel pro Franken: Die grosse Kugel ist das bessere Angebot. \emph{Nötig:} der Vergleich des eigenen Faktors mit dem Faktor $4$ des Preises \emph{und} der Entscheid. Folgepunkt: mit dem eigenen Faktor folgerichtig entschieden.\\
+\end{raster}
+\fehler{Mit $k^2 = 4$ gerechnet (so wächst die Oberfläche): Faktor 0; Entscheid «beide gleich» als Folgepunkt $\to$ 1 von 2\,P.
+Mit $k = 2$ gerechnet («doppelt so viel Schokolade»): Faktor 0; Entscheid «die kleine» als Folgepunkt $\to$ 1 von 2\,P.
+Entscheid ohne Faktor («die grosse, weil sie grösser ist»): 0 von 2\,P.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Hohlkugel aus Stahl}{2 P}
+\begin{raster}
+Ansatz & 1 & Aussenradius $R = 6\,\text{cm}$, Innenradius $r = 6\,\text{cm} - 0.5\,\text{cm} = 5.5\,\text{cm}$. Wand: $V = \tfrac{4}{3}\pi\,(6^3 - 5.5^3)\,\text{cm}^3$. \emph{Nötig:} beide Radien \emph{und} die Differenz der zwei Kugelvolumen; der Zahlenwert gehört zur nächsten Zeile.\\
+Masse & 1\F & $V \approx 207.87\,\text{cm}^3$, $m = \rho \cdot V = 7.85\,\text{g/cm}^3 \cdot 207.87\,\text{cm}^3 \approx 1631.77\,\text{g} \approx 1.63\,\text{kg}$. Folgepunkt: den eigenen Ansatz richtig ausgerechnet, mit $7.85$ multipliziert und in Kilogramm umgerechnet.\\
+\end{raster}
+\fehler{Durchmesser als Radius ($R = 12$, $r = 11.5$: $V \approx 867.60\,\text{cm}^3$): Ansatz 0; $6.81\,\text{kg}$ als Folgepunkt $\to$ 1 von 2\,P.
+Wandstärke vom Durchmesser abgezogen ($r = 5.75$: $V \approx 108.45\,\text{cm}^3$): Ansatz 0; $0.85\,\text{kg}$ als Folgepunkt.
+Dritte Potenz der Differenz, $\tfrac{4}{3}\pi\,(6 - 5.5)^3 \approx 0.52\,\text{cm}^3$: Ansatz 0; $4.11\,\text{g} \approx 0.00\,\text{kg}$ als Folgepunkt.
+Volle Kugel ohne Hohlraum ($904.78\,\text{cm}^3$): Ansatz 0; $7.10\,\text{kg}$ als Folgepunkt.
+Hohlraum statt Wand ($\tfrac{4}{3}\pi \cdot 5.5^3 \approx 696.91\,\text{cm}^3$): Ansatz 0; $5.47\,\text{kg}$ als Folgepunkt.
+$1631.77\,\text{g}$ ohne Kilogramm: Einheitenfehler nach der Regel «Einheiten».}
+\end{lpaufgabe}
+
+\needspace{6\baselineskip}
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+21 – 24 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+16 – 20 P & Den schwächsten Teil nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+10 – 15 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 9 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Volumen, Schnittflächen); G2, G3 $\to$ Kapitel 2 (Oberfläche, Radius); G4 $\to$ Kapitel 3 (Kugelteile); G5 $\to$ Kapitel 4 (zusammengesetzte Körper); G6, G7 $\to$ Kapitel 5 (Ähnlichkeit, Dichte)}\\\bottomrule
+\end{tabularx}
+\end{document}

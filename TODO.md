@@ -2085,3 +2085,31 @@ Gesamttest neu geschrieben, 24 P / 40 min.
 
 ### Themenseite s4-2b (gemeldet, nicht geändert)
 - [ ] Ihr Clip `s4-2b-pyramide-kegel` nennt die Mantellinie «s», die Seite schreibt m; das Lernziel nennt den Mantel des Pyramidenstumpfs, gerechnet werden nur die Trapeze einzeln.
+
+## Prüfung Kugel und zusammengesetzte Körper, SP 4.2c (27.12.2026)
+
+`leitprogramme/kugel.html` (neu; Quelle `scripts/lp/kugel/`), geprüft nach `/lp-pruefung` mit drei unabhängigen
+Agenten: 1 HOCH · 20 MITTEL · 33 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, zehn Clips, Musterlösung und Raster).
+
+**Behoben 27.12.2026** (Bau-Agent): der HOCH-Befund und alle MITTEL. 260 min (≈ 6 Lektionen), Gesamttest neu geschrieben,
+24 P / 35 min.
+
+### HOCH
+- [x] Sperrliste mit Lücken: zwölf feste Aufgaben (Festhalten, Leisten, Clips) konnten gewürfelt werden, daneben unbegründete Sperren. → von Hand geführte `feste.json` (123 Stellen), `fest.json` nur noch daraus erzeugt (146 statt 560 Schlüssel); `pruefe_fest.py` meldet jede Stelle ohne Eintrag.
+
+### MITTEL (Auswahl)
+- [x] Simulationen 1 und 3 zeigten den Radikanden, der das Ergebnis verriet; Simulation 5 mit Massstab nach der kleinen Kugel.
+- [x] Die Stahlkugel r = 2 stand im Clip, im Festhalten und in drei Aufgaben. → nur noch im Clip.
+- [x] Gerundetes hinter «=» in den Auflösungen. → «≈».
+- [x] Kontrollclip Volumen: Frage 3 im Bild anders als im Ton; Frage 4 mit falscher Einheit auf einem Knopf.
+- [x] Sieben Auflösungen an festen Sekunden statt am gesprochenen Wort.
+- [x] Gesamttest: zu wenig neue Bauart (neu mindestens 11 von 24 P), Anleitung verriet Ergebnisse, Raster ohne einheitliche Folgepunkt-, Rundungs- und Einheitenregel.
+
+### Offen
+- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: eine Rückmeldung in kontrolle-volumen Frage 4. Hinhören bei: zusammen «Eine Mulde» (Kubikzentimeter, undeutlich), kontrolle-aehnlich-dichte Frage 3, «Würfel», «gewölbte».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4); die letzte Seite trägt nur die Selbsteinschätzung.
+- [ ] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler).
+- [ ] `pruef-clip` meldet in drei Kontrollclips «ÜBERLAPP» einer Zeile mit sich selbst (0.3 s Überblendung am selben Ort).
+- [ ] NIEDRIG, nicht behoben: Seite N1–N3 (Simulationen 1 und 3 bei kleinem r), N6–N8, N12; Clips N2, N6–N9.

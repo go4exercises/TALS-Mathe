@@ -1,0 +1,162 @@
+% Gesamttest «Kugel und zusammengesetzte Körper» — Quelle des PDFs (python3 scripts/build-lp-pdf.py kugel).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (scripts/lp/kugel/zahlen.py, 27.12.2026).
+% Fassung nach der Prüfung vom 27.12.2026: über ein Drittel der Punkte in neuer Bauart (Argument, Fehlersuche, Entscheid).
+% Kein \lt/\gt — pdfLaTeX kennt sie nicht, < und > tun es.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Kugel und zusammengesetzte Körper}
+\renewcommand{\lpteilgebiet}{4.2c}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 24 Punkte}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 24
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 35 Minuten. \textbf{Hilfsmittel:} Taschenrechner, für alle Aufgaben, und die Formeln im Kasten unten
+(eine eigene Formelsammlung ist ebenfalls erlaubt); rechne mit der $\pi$-Taste. Schreib den \textbf{Rechenweg} auf —
+bewertet wird der Weg — und gib jedes Ergebnis als Dezimalzahl \textbf{mit Einheit} an.
+\textbf{Runden:} Was nicht aufgeht, rundest du auf zwei Dezimalen; was aufgeht, gibst du genau an (zum Beispiel
+$7\,\text{cm}$ oder $2.25\,\text{cm}$). Lass Zwischenwerte im Rechner stehen; schreibst du einen auf, dann mit mindestens
+zwei Dezimalen. Die Figuren sind Skizzen: Abmessen gilt nicht, es zählt die Rechnung.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\begin{lpinfo}{Formeln}
+\textbf{Kugel:} $V = \tfrac{4}{3}\pi r^3$, $O = 4\pi r^2$ \quad
+\textbf{Kugelkappe:} $A = 2\pi r h$ \quad
+\textbf{Kugelsegment:} $V = \tfrac{1}{3}\pi h^2 (3r - h)$ \quad
+\textbf{Kugelsektor:} $V = \tfrac{2}{3}\pi r^2 h$\\
+\textbf{Zylinder:} $V = \pi r^2 h$, $M = 2\pi r h$ \quad
+\textbf{Kegel:} $V = \tfrac{1}{3}\pi r^2 h$ \quad
+\textbf{Kreis:} $A = \pi r^2$ \quad
+\textbf{Dichte:} $\rho = \dfrac{m}{V}$ \quad $1\,\text{L} = 1\,\text{dm}^3 = 1000\,\text{cm}^3$
+\end{lpinfo}
+
+\lpteil{Aufgaben G1 bis G7}{Kapitel 1 bis 5 · Taschenrechner erlaubt · 24 Punkte}
+
+\begin{lpaufgabe}{G1}{Halbkugel und Vergleichskörper}{5 P}
+Eine Halbkugel mit dem Radius $18\,\text{cm}$ liegt mit der ebenen Seite auf dem Tisch. Daneben steht der
+Vergleichskörper: ein Zylinder mit dem Radius $18\,\text{cm}$ und der Höhe $18\,\text{cm}$, aus dem ein Kegel herausgenommen
+ist. Der Kegel hat die Deckfläche des Zylinders als Grundfläche, seine Spitze liegt unten in der Mitte des Bodens. Beide
+Körper werden $10\,\text{cm}$ über dem Tisch waagrecht durchgeschnitten (Bild: beide Körper von der Seite, im Schnitt).
+
+\smallskip\noindent\centering
+\begin{tikzpicture}[scale=0.1]
+  \fill[lpblau!8] (-18,0) arc (180:0:18) -- cycle;
+  \draw[lpblau,thick] (-18,0) arc (180:0:18) -- cycle;
+  \draw[lporange,thick] (-21,10) -- (21,10);
+  \fill[lpblau] (0,0) circle (0.6);
+  \draw[lpgrau,<->] (0,-2.5) -- (18,-2.5);
+  \node[below,inner sep=2pt] at (9,-2.5) {\small $18$};
+  \draw[lpgrau,<->] (-24,0) -- (-24,10);
+  \node[left,inner sep=2pt] at (-24,5) {\small $10$};
+  \begin{scope}[xshift=62cm]
+    \fill[lpblau!8] (-18,0) -- (18,0) -- (18,18) -- (0,0) -- (-18,18) -- cycle;
+    \draw[lpblau,thick] (-18,0) rectangle (18,18);
+    \draw[lpblau,thick] (-18,18) -- (0,0) -- (18,18);
+    \draw[lporange,thick] (-21,10) -- (21,10);
+    \draw[lpgrau,<->] (0,-2.5) -- (18,-2.5);
+    \node[below,inner sep=2pt] at (9,-2.5) {\small $18$};
+    \draw[lpgrau,<->] (24,0) -- (24,18);
+    \node[right,inner sep=2pt] at (24,9) {\small $18$};
+  \end{scope}
+  \node[below] at (31,-3) {\footnotesize Masse in cm};
+\end{tikzpicture}\par
+\raggedright
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Beschreibe die zwei Schnittflächen: Welche Form hat die Schnittfläche der Halbkugel, welche die des
+Vergleichskörpers? Gib für den Vergleichskörper die Radien an, die seine Schnittfläche begrenzen.
+\item Mia rechnet nach: In der Höhe $10\,\text{cm}$ sind die zwei Schnittflächen gleich gross. Sie schliesst: «Also fassen die
+zwei Körper gleich viel.» Warum genügt das nicht? Was verlangt das Prinzip von Cavalieri?
+\item Führe den Nachweis, der Mia fehlt: Berechne beide Schnittflächen für eine beliebige Höhe $h$ und vergleiche sie.
+\item Berechne mit dem Vergleichskörper das Volumen der Halbkugel.
+\end{enumerate}
+\lpplatz{9}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Passt der Ballon durch den Ring?}{3 P}
+Ein kugelförmiger Ballon enthält $12\,\text{L}$ Luft. Passt er durch einen Ring mit dem Innendurchmesser $30\,\text{cm}$,
+ohne dass er zusammengedrückt wird? Entscheide mit einer Rechnung.
+\lpplatz{5}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Fehler finden}{4 P}
+Eine Kugel hat die Oberfläche $900\,\text{cm}^2$. Gesucht sind ihr Radius und ihr Volumen. Jemand rechnet so:
+\[ r = \sqrt{\frac{900}{\pi}}\,\text{cm} \approx 16.93\,\text{cm} \qquad\qquad V = \tfrac{4}{3} \cdot \pi \cdot 16.93^2\,\text{cm}^3 \approx 1200.61\,\text{cm}^3 \]
+In dieser Rechnung stecken zwei Fehler, in jeder Zeile einer.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Beschreibe die zwei Fehler.
+\item Berechne den Radius und das Volumen richtig.
+\end{enumerate}
+\lpplatz{8}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Schale}{4 P}
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+Eine Schale hat die Form eines Kugelsegments. Die Kugel, zu der sie gehört, hat den Radius $12.5\,\text{cm}$. Der Rand der
+Schale ist ein Kreis mit dem Radius $10\,\text{cm}$. Die Schale ist flacher als eine Halbkugel (Bild: Schnitt durch den
+Mittelpunkt $M$ der Kugel, die Schale ist dick gezeichnet).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Wie tief ist die Schale? Zeichne dazu das Hilfsdreieck ins Bild ein und schreib an, was du von seinen Seiten weisst.
+\item Wie viele Liter fasst die Schale?
+\item Die Schale wird innen glasiert. Wie gross ist die glasierte Fläche?
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.21]
+  \draw[lpgrau,dashed] (0,0) circle (12.5);
+  \draw[lpblau,line width=1.6pt] (-9.2,-8.46) arc (222.6:317.4:12.5);
+  \draw[lpblau,thick] (-9.2,-8.46) -- (9.2,-8.46);
+  \fill[lpblau] (0,0) circle (0.28);
+  \node[above,inner sep=3pt] at (0,0) {\small $M$};
+  \draw[lpgrau,<->] (0,-7.3) -- (9.2,-7.3);
+  \node[above,inner sep=1.5pt] at (4.6,-7.3) {\small $10$};
+  \draw[lpgrau] (0,0) -- (-11.3,5.3);
+  \node[above,inner sep=2pt] at (-5.6,2.9) {\small $12.5$};
+  \node[below] at (0,-13.2) {\footnotesize Masse in cm};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{6}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Werkstück mit Mulde}{4 P}
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+Ein massiver Zylinder hat den Radius $8\,\text{cm}$ und die Höhe $10\,\text{cm}$. Oben wird in der Mitte eine Mulde in der
+Form einer Halbkugel mit dem Radius $4\,\text{cm}$ ausgefräst (Bild: Schnitt durch die Achse).
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne das Volumen des Werkstücks.
+\item Das Werkstück wird ganz in Lack getaucht. Schreib zuerst auf, aus welchen Flächen seine Oberfläche besteht, und
+berechne sie dann.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.2]
+  \fill[lpblau!8] (-8,0) -- (8,0) -- (8,10) -- (4,10) arc (0:-180:4) -- (-8,10) -- cycle;
+  \draw[lpblau,thick] (-8,0) -- (8,0) -- (8,10) -- (4,10) arc (0:-180:4) -- (-8,10) -- cycle;
+  \draw[lpgrau,dashed] (-4,10) -- (4,10);
+  \draw[lpgrau,<->] (0,10.9) -- (4,10.9);
+  \node[above,inner sep=1.5pt] at (2,10.9) {\small $4$};
+  \draw[lpgrau,<->] (0,-1.2) -- (8,-1.2);
+  \node[below,inner sep=1.5pt] at (4,-1.2) {\small $8$};
+  \node[right] at (8,5) {\small $10$};
+  \node[below] at (-4,-1) {\footnotesize Masse in cm};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{7}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Zwei Schokoladenkugeln}{2 P}
+Eine massive Schokoladenkugel kostet $1$ Franken. Eine zweite Kugel aus derselben Schokolade hat den doppelten Durchmesser
+und kostet $4$ Franken. Bei welcher Kugel bekommst du mehr Schokolade für dein Geld? Begründe mit dem Streckfaktor.
+\lpplatz{4}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G7}{Hohlkugel aus Stahl}{2 P}
+Eine Hohlkugel aus Stahl hat den Aussendurchmesser $12\,\text{cm}$ und die Wandstärke $0.5\,\text{cm}$. Stahl hat die Dichte
+$7.85\,\text{g/cm}^3$. Wie schwer ist die Hohlkugel in Kilogramm?
+\lpplatz{5}
+\end{lpaufgabe}
+\end{document}

@@ -448,6 +448,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Geraden in Ebene und Raum', 'thema'),
     ('leitprogramme/pyramiden-kegel-stuempfe.html', '▤',
      'Leitprogramm Pyramiden, Kegel und Stümpfe', 'thema'),
+    ('leitprogramme/kugel.html', '▤',
+     'Leitprogramm Kugel und zusammengesetzte Körper', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

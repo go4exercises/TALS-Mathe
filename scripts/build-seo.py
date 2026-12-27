@@ -554,6 +554,12 @@ SEITEN = {
    titel='Leitprogramm Pyramiden, Kegel und Stümpfe (SP 4.2b)',
    beschreibung='Leitprogramm zu Pyramide, Kegel und Stumpf: Stützdreiecke, Mantel und Oberfläche, Volumen mit dem Faktor ein Drittel, Ähnlichkeit im Raum. Mit Clips und Übungen.',
    themen=['Mathematik', 'Pyramide', 'Kegel', 'Pyramidenstumpf', 'Kegelstumpf', 'Seitenhöhe', 'Mantellinie', 'Öffnungswinkel', 'Ähnlichkeit im Raum', 'Leitprogramm']),
+ 'leitprogramme/kugel.html': dict(
+   ort='Leitprogramm · Kugel und zusammengesetzte Körper',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Kugel und zusammengesetzte Körper (SP 4.2c)',
+   beschreibung='Leitprogramm zur Kugel: Volumen mit Cavalieri, Oberfläche, Radius zurückrechnen, Kappe, Segment und Sektor, zusammengesetzte Körper, Ähnlichkeit und Dichte.',
+   themen=['Mathematik', 'Kugel', 'Kugelvolumen', 'Kugeloberfläche', 'Cavalieri', 'Kugelkappe', 'Kugelsegment', 'Kugelsektor', 'zusammengesetzte Körper', 'Dichte', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',
