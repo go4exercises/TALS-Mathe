@@ -175,3 +175,11 @@ python3 .claude/tools/sprechzeiten.py clips/s4-3d-lp-*.json
 - **Fragekasten:** Knopftexte bleiben kurz genug für eine Reihe, wenn der Fragetext zwei Zeilen braucht; Fragetext und
   Ton sagen dasselbe. Einstellige Antworten sind ausgeschrieben («drei», «y = 6»), damit der Knopf am Handy breiter ist;
   die Knopfhöhe am Handy ist Sache des Abspielers.
+
+## Nachtrag 27.12.2026 — Durchsicht check-quali
+
+- Übung `durchstoss`: Die Lösung zeigt jetzt den Weg (aus der Zeile ohne `t`: `s` durch `r` ausgedrückt, aus der Zeile
+  ohne `s`: `t`, beides in die dritte eingesetzt) statt nur der drei Gleichungen und des Ergebnisses (Seite N6).
+- Wortlaut: Aufgabe 1d («nicht kollinear» statt «verschiedene Richtungen» — Gegenrichtung ist auch kollinear),
+  Festhalten 4 («Kombination der Spannvektoren: echt parallel **oder** in E»), Arbeitsbereich 4 Aufgabe 3 (woher `4 − 3`
+  kommt), Ziel von Kapitel 5 (Komma).

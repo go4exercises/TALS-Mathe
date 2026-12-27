@@ -691,7 +691,7 @@
         loesung: 'Gleichsetzen: \\(s = 1\\); \\(2t = r\\); \\(4 - s = 5 - r\\). Aus der ersten und dritten: \\(r = 2\\), dann \\(t = 1\\). \\(D(1 \\mid 2 \\mid 3)\\); Kontrolle mit der Ebene: \\((0 + 1 + 0 \\mid 0 + 0 + 2 \\mid 4 - 1 + 0) = (1 \\mid 2 \\mid 3)\\). ✓' },
       { text: 'Zurück zur Geraden mit den Reglern. Stell sie so ein, dass es <b>keinen</b> Durchstosspunkt gibt.',
         probe: { c: 0 }, ziel: function(w){ return w.c === 0 && w.h !== 1; },
-        loesung: 'Mit \\(c = 0\\) ist der Richtungsvektor \\(' + vek([0, 1, 0]) + ' = \\tfrac{1}{2}\\,\\vec v\\): \\(g\\) läuft in einer Richtung der Ebene. Die \\(z\\)-Gleichung \\(4 - 3 = h\\) enthält kein \\(r\\) mehr und ist für \\(h \\neq 1\\) falsch — ein Widerspruch. \\(g\\) ist echt parallel zu \\(E\\).' },
+        loesung: 'Mit \\(c = 0\\) ist der Richtungsvektor \\(' + vek([0, 1, 0]) + ' = \\tfrac{1}{2}\\,\\vec v\\): \\(g\\) läuft in einer Richtung der Ebene. Die \\(x\\)-Gleichung gibt \\(s = 3\\); damit wird die \\(z\\)-Gleichung \\(4 - s = h\\) zu \\(4 - 3 = h\\). Sie enthält kein \\(r\\) mehr und ist für \\(h \\neq 1\\) falsch — ein Widerspruch. \\(g\\) ist echt parallel zu \\(E\\).' },
       { text: 'Lass \\(c = 0\\) und verschieb \\(g\\) mit dem Regler \\(h\\) in die Ebene hinein.', setup: function(s){ s.setze({ c: 0 }); s.sperre('c'); },
         probe: { h: 1 }, ziel: function(w){ return w.c === 0 && w.h === 1; },
         loesung: 'Bei \\(h = 1\\) liegt der Stützpunkt \\((3 \\mid 0 \\mid 1)\\) in \\(E\\). Die \\(z\\)-Gleichung wird zu \\(1 = 1\\): wahr für jedes \\(r\\). Das System hat unendlich viele Lösungen — \\(g\\) liegt in \\(E\\).' },
@@ -994,8 +994,13 @@
           if (vgleich(ev, A.Q)) return 'Das ist der Stützpunkt der Geraden. Setz \\(r\\) in die Geradengleichung ein.';
           if (vgleich(ev, plus(A.Q, A.d, -A.r))) return 'Vorzeichen: \\(D\\) ist Stützpunkt <b>plus</b> \\(r\\) mal Richtungsvektor.';
           return '\\(r\\) stimmt. Setz \\(r\\) in die Geradengleichung ein — Komponente für Komponente.'; },
-        loesung: function(A){ return ['x', 'y', 'z'].map(function(n, i){ return n + '{:}\\ ' + summe(A.A[i], [[A.u[i], 's'], [A.v[i], 't']]) + ' = ' + summe(A.Q[i], [[A.d[i], 'r']]); }).join('\\); \\(') +
-          '\\); \\(\\Rightarrow\\ r = ' + z(A.r) + ',\\ s = ' + z(A.s) + ',\\ t = ' + z(A.t) + '\\); \\(D = ' + pkt(A.D); } },
+        loesung: function(A){ var N = ['x', 'y', 'z'], iu = A.u.indexOf(0), jv = A.v.indexOf(0), k = 3 - iu - jv;   // Zeile iu enthält nur t und r, Zeile jv nur s und r
+          function linR(c, m, den){ var t = c !== 0 || m === 0 ? bruch(c, den) : '', a = bruch(Math.abs(m), Math.abs(den)), neg = (m < 0) !== (den < 0);
+            if (m !== 0) t += (t ? (neg ? ' - ' : ' + ') : (neg ? '-' : '')) + (a === '1' ? '' : a) + 'r';
+            return t; }
+          return N.map(function(n, i){ return n + '{:}\\ ' + summe(A.A[i], [[A.u[i], 's'], [A.v[i], 't']]) + ' = ' + summe(A.Q[i], [[A.d[i], 'r']]); }).join('\\); \\(') +
+          '\\); \\(\\text{aus } ' + N[jv] + '{:}\\ s = ' + linR(A.Q[jv] - A.A[jv], A.d[jv], A.u[jv]) + '\\); \\(\\text{aus } ' + N[iu] + '{:}\\ t = ' + linR(A.Q[iu] - A.A[iu], A.d[iu], A.v[iu]) +
+          '\\); \\(\\text{beides in } ' + N[k] + ' \\text{ eingesetzt:}\\) \\(r = ' + z(A.r) + ',\\ s = ' + z(A.s) + ',\\ t = ' + z(A.t) + '\\); \\(D = ' + pkt(A.D); } },
 
       /* K4: Lage Gerade–Ebene. Die Richtung der Geraden ist α·u + β·v (+ γ in z-Richtung beim Durchstossen), ihr Stützpunkt
          liegt in E oder um δ darüber. Falle: Der Stützpunkt liegt in E, die Gerade durchstösst trotzdem. */

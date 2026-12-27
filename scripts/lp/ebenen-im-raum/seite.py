@@ -318,7 +318,7 @@ auf1 = test('t1', 'Aufgaben · Kapitel 1', 12, [
     ('1c', 3, r'Welche Paare spannen eine Ebene auf, welche nicht? Begründe. (1) \(%s\) und \(%s\); (2) \(%s\) und \(%s\); (3) \(%s\) und \(%s\).' % (v(2, -1, 3), v(-6, 3, -9), v(1, 2, 0), v(2, 1, 0), v(4, 0, -2), v(-2, 0, 1)),
      r'<p>(1) Keine Ebene: Der zweite Vektor ist das \(-3\)-Fache des ersten. (2) Eine Ebene: Die erste Komponente verlangt den Faktor \(2\), die zweite den Faktor \(\tfrac{1}{2}\) — kein gemeinsamer Faktor. (3) Keine Ebene: Der zweite Vektor ist das \(-\tfrac{1}{2}\)-Fache des ersten; die mittlere Komponente \(0\) passt zu jedem Faktor.</p>', ''),
     ('1d', 3, r'Lia schreibt: «\(%s\) ist eine Ebene, denn die Gleichung hat zwei Spannvektoren.» (a) Was beschreibt die Gleichung wirklich? (b) Ersetze den zweiten Vektor so, dass eine Ebene entsteht.' % E((1, 1, 1), (1, 2, 3), (2, 4, 6)),
-     r'<p>(a) Der zweite Vektor ist das Doppelte des ersten. Jeder Punkt hat darum die Form \(%s + (s + 2t)\,%s\): Das ist die Gerade durch \((1 \mid 1 \mid 1)\) mit dem Richtungsvektor \(%s\). (b) Jeder Vektor, der kein Vielfaches von \(%s\) ist, zum Beispiel \(%s\).</p><p class="komm">Zwei Vektoren hinzuschreiben genügt nicht — sie müssen in verschiedene Richtungen zeigen.</p>'
+     r'<p>(a) Der zweite Vektor ist das Doppelte des ersten. Jeder Punkt hat darum die Form \(%s + (s + 2t)\,%s\): Das ist die Gerade durch \((1 \mid 1 \mid 1)\) mit dem Richtungsvektor \(%s\). (b) Jeder Vektor, der kein Vielfaches von \(%s\) ist, zum Beispiel \(%s\).</p><p class="komm">Zwei Vektoren hinzuschreiben genügt nicht — sie dürfen nicht kollinear sein.</p>'
      % (v(1, 1, 1), v(1, 2, 3), v(1, 2, 3), v(1, 2, 3), v(1, 0, 0)), ''),
 ])
 k1 = kapitel(1, 'aufspannen', 'Die Ebene aufspannen', 40,
@@ -459,7 +459,7 @@ fest4 = r'''      <div class="festhalten">
           <div class="titel">Häufiger Fehler</div>
           <p>Der Geraden und der Ebene denselben Buchstaben geben. Jeder Parameter gehört zu seinem Objekt: \(r\) zur Geraden, \(s\) und \(t\) zur Ebene.</p>
           <p>\(r\) in die Ebenengleichung einsetzen statt in die Geradengleichung.</p>
-          <p>«Der Richtungsvektor der Geraden ist kein Spannvektor, also schneidet sie.» Parallel ist \(g\) auch dann, wenn ihr Richtungsvektor eine Kombination der Spannvektoren ist.</p>
+          <p>«Der Richtungsvektor der Geraden ist kein Spannvektor, also schneidet sie.» Auch wenn ihr Richtungsvektor eine Kombination der Spannvektoren ist (zum Beispiel \(\vec u + 2\,\vec v\)), durchstösst \(g\) die Ebene nicht: Sie ist dann echt parallel zu \(E\) oder liegt in \(E\).</p>
           <p>Die Kontrolle mit \(s\) und \(t\) weglassen.</p>
         </div>
       </div>'''
@@ -549,7 +549,7 @@ auf5 = test('t5', 'Aufgaben · Kapitel 5', 17, [
      % (v(6, 0, 0), v(0, 3, 1.5), E((0, 0, 2), (6, 0, 0), (0, 3, 1.5)), G((2, -1, 0), (1, 1, 1))), ''),
 ])
 k5 = kapitel(5, 'modellieren', 'Flächen modellieren', 55,
-             r'Du beschreibst eine ebene Fläche aus Technik und Architektur — ein Dach, eine Rampe — mit einer Parametergleichung und ihrem Bereich, legst dazu Koordinatensystem und Einheit fest berechnest die Höhe der Fläche über einem Grundrisspunkt und prüfst, ob eine schräge Gerade die Fläche trifft.',
+             r'Du beschreibst eine ebene Fläche aus Technik und Architektur — ein Dach, eine Rampe — mit einer Parametergleichung und ihrem Bereich, legst dazu Koordinatensystem und Einheit fest, berechnest die Höhe der Fläche über einem Grundrisspunkt und prüfst, ob eine schräge Gerade die Fläche trifft.',
              ('s4-3d-lp-modellieren', 'Flächen modellieren: das Flugdach'), sim5, ('s4-3d-lp-kontrolle-modellieren', 'Kontrollfragen zum Modellieren'),
              fest5, [uebung('dachhoehe', 'Höhe über dem Grundriss'), uebung('unter-dach', 'Auf dem Dach oder daneben?'), uebung('schraeg', 'Schräge Gerade trifft die Fläche')],
              auf5, f'<a href="{TS}#einstieg">Themenseite 4.3d, Einstieg (Pultdach)</a>, <a href="{TS}#anim-dachflaeche">Animation «Dachfläche»</a> und <a href="{TS}#aufgaben">Aufgaben A4 bis A6</a>', komp='K5 modellieren')

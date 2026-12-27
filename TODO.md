@@ -2021,7 +2021,14 @@ Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspie
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-drei-punkte Szene 1 und 3 und Fragetext 3; kontrolle-punktprobe Fragetext 2. Whisper hört «Stützvektor», «Durchstosspunkt», «kollinear» mehrfach anders.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 - [ ] Fragekasten am Handy (390 px, im Leitprogramm): Schrift rund 7 px, Antwortknöpfe 13 px hoch (Abspieler, betrifft alle Leitprogramme).
-- [ ] NIEDRIG, nicht behoben (Umbau oder Neuvertonung): Seite N4–N6, N8–N13; Clips N1, N3, N7, N9–N11; PDFs N7 (keine Skizze), N8.
+- [ ] NIEDRIG, nicht behoben (Umbau oder Neuvertonung): Seite N4, N5, N8–N13; Clips N1, N3, N7, N9–N11; PDFs N7 (keine Skizze), N8.
+
+### check-quali (27.12.2026)
+Fachliche Fehler: keine. Umgesetzt (fünf kleine Stellen der Seite): Lösungsweg in der Übung «Durchstosspunkt berechnen» (Seite N6), «nicht kollinear» statt «verschiedene Richtungen» (1d), Fall «liegt in E» im Fehlerkasten von Festhalten 4, Zwischenschritt in Arbeitsbereich 4 Aufgabe 3, ein Komma.
+- [ ] Vorschlag Gesamttest G4 (c): «Erkläre mit einer Rechnung …» lässt offen, welche Rechnung; wer auf (b) verweist, erhält laut Raster 0 P. → «Zeig, dass der Richtungsvektor von h eine Kombination der Spannvektoren ist, und erkläre damit …».
+- [ ] Vorschlag Gesamttest G5: Gerade, 3×3-System und Treffpunkt geben 1 P, dieselbe Arbeit in G4 (a) 4 P. → (b) teilen, G5 auf 5 P.
+- [ ] Vorschlag Aufgabe 3d (Tisch): Fussenden «in cm» ergeben einen 4 cm grossen Tisch; neu einkleiden oder realistische Zahlen.
+- [ ] Clip «drei-punkte» sagt «Spitze minus Anfang», Seite und Kontrollclip «Spitze minus Fuss» (bräuchte neuen Ton).
 - [ ] Die Ansicht der Arbeitsbereiche dreht nur über den Regler, nicht durch Ziehen im Bild.
 
 ### Themenseite s4-3d (gemeldet, nicht geändert)
