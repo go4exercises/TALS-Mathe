@@ -1,6 +1,6 @@
 % Bewertungspaket zum Gesamttest «Ebenen im Raum» — Quelle des PDFs
 % (python3 scripts/build-lp-pdf.py ebenen-im-raum).
-% Ganze Punkte je Teilschritt (4 + 4 + 5 + 8 + 4 = 25); Werte mit python3 nachgerechnet (scripts/lp/ebenen-im-raum/zahlen.py, 27.12.2026, nach der Durchsicht umgebaut,
+% Ganze Punkte je Teilschritt (4 + 4 + 5 + 8 + 5 = 26; G5 seit 27.12.2026 mit 5 P: Ansatz und Treffpunkt getrennt); Werte mit python3 nachgerechnet (scripts/lp/ebenen-im-raum/zahlen.py, 27.12.2026, nach der Durchsicht umgebaut,
 % Fehlerfälle eingeschlossen). Aufbau wie raumgeometrie-grundlagen/bewertungspaket.tex: eine Regel für (E) und Folgepunkte
 % (auch: kein Folgepunkt aus Unmöglichem).
 \documentclass[11pt]{article}
@@ -52,7 +52,7 @@ Geh so vor:\par
 3. Andere richtige Lösungswege zählen voll, ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, Brüche statt Dezimalzahlen ($\tfrac{4}{5}$ statt $0.8$), Punkte mit Strichpunkt oder Komma statt senkrechtem Strich, Vektoren als Zeile statt als Spalte. Eine Parametergleichung ist nicht eindeutig: Sie ist richtig, wenn ihr Stützpunkt in der Ebene liegt und ihre beiden Spannvektoren in der Ebene liegen (Verbindungsvektoren zwischen Punkten der Ebene oder Vielfache davon) und nicht kollinear sind. Vertauschte Spannvektoren, Vielfache, der Gegenvektor ($\overrightarrow{BA}$ statt $\overrightarrow{AB}$) oder $\overrightarrow{AB}$ und $\overrightarrow{BC}$ statt $\overrightarrow{AB}$ und $\overrightarrow{AC}$ beschreiben dieselbe Ebene und zählen voll. Beim Lösen der Gleichungssysteme ist jede Reihenfolge recht.\par
 4. Ein richtiges Ergebnis ganz ohne Rechenweg zählt nur in Zeilen mit \textbf{(A)}. In Zeilen, die eine Begründung verlangen, gibt eine Antwort ohne Begründung 0 Punkte.\par
 5. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Ortsvektor statt Verbindungsvektor», «dritte Gleichung nicht geprüft» oder «derselbe Parameter für Gerade und Ebene»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
-6. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 25) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+6. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 26) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
 7. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
 \end{tcolorbox}
 
@@ -125,37 +125,39 @@ Nur gezeigt «$s = 1$, $t = 0$ gibt $\p{5}{-1}{5}$, nicht $B$»: Punktprobe 0 �
 (a) Punkt, Kontrolle & 1 & aus $g$: $\vek{2}{2}{1} + 2\,\vek{1}{-1}{2}$, also $D\p{4}{0}{5}$. Kontrolle mit $E$: $\vek{1}{1}{0} + 3\,\vek{1}{0}{2} + (-1)\,\vek{0}{1}{1} = \vek{4}{0}{5}$, stimmt. Punkt und Kontrolle nötig. Folgepunkt mit den eigenen Parametern: $D$ aus $g$ richtig berechnet und die Kontrolle mit $E$ durchgeführt; zeigt die Kontrolle den eigenen Fehler und wird das gesagt, zählt die Zeile.\\
 (b) Rechnung & 1 & $x$: $1 + s = 1 + 2r$, also $s = 2r$; \ $y$: $1 + t = 3 + r$, also $t = 2 + r$; \ in die $z$-Zeile $2s + t = 2 + 5r$: $4r + 2 + r = 2 + 5r$, also $2 + 5r = 2 + 5r$ — wahr für jedes $r$.\\
 (b) Lage & 1 & Das System hat unendlich viele Lösungen: Jeder Punkt von $h$ liegt in $E$, $h$ liegt in der Ebene. Folgepunkt, wenn die Deutung zum eigenen Rechenergebnis passt (genau eine Lösung: durchstösst; Widerspruch: echt parallel).\\
-(c) Lenas Schluss & 1 & $\vek{2}{1}{5} = 2 \cdot \vek{1}{0}{2} + \vek{0}{1}{1}$: Der Richtungsvektor von $h$ ist eine Kombination der Spannvektoren. Eine solche Gerade verläuft in der Stellung der Ebene — sie ist echt parallel zu $E$ oder liegt in $E$, sie durchstösst nicht. Kombination mit Zahlen nötig.\\
+(c) Kombination, Lenas Schluss & 1 & $\vek{2}{1}{5} = 2 \cdot \vek{1}{0}{2} + \vek{0}{1}{1}$ (Kontrolle: $2 + 0 = 2$, $0 + 1 = 1$, $4 + 1 = 5$): Der Richtungsvektor von $h$ ist eine Kombination der Spannvektoren. Eine solche Gerade verläuft in der Stellung der Ebene — sie ist echt parallel zu $E$ oder liegt in $E$, sie durchstösst nicht; «kein Vielfaches eines Spannvektors» genügt also nicht. Kombination mit den Zahlen $2$ und $1$ und die Erklärung nötig.\\
 (c) Nicht kombinierbar & 1 & $\vek{0}{0}{1} = a \cdot \vek{1}{0}{2} + b \cdot \vek{0}{1}{1}$: $x$-Zeile $a = 0$, $y$-Zeile $b = 0$, $z$-Zeile $0 = 1$ — Widerspruch. Eine Gerade mit diesem Richtungsvektor durchstösst $E$ in genau einem Punkt. Drei Zeilen und Lage nötig.\\
 \end{raster}
 \fehler{(a) Die Parameter als Koordinaten gelesen («$D\p{2}{3}{-1}$»): letzte Zeile 0. $r$ in die Ebenengleichung eingesetzt statt in $g$ (als $s$ oder als $t$): letzte Zeile 0. $r = 2$ gefunden, $D$ nicht berechnet oder ohne Kontrolle: letzte Zeile 0.
 (b) Gleichwertiger zweiter Weg: Richtungsvektor als Kombination der Spannvektoren gezeigt ($\vek{2}{1}{5} = 2\vec u + \vec v$) \emph{und} mit der Punktprobe für $\p{1}{3}{2}$ entschieden ($s = 0$, $t = 2$, $z$: $0 + 2 = 2$, stimmt): Rechnung 1, Lage 1. Kombination gezeigt, aber ohne Punktprobe «liegt in $E$» oder «echt parallel» behauptet: Rechnung 1, Lage 0. «$2 + 5r = 2 + 5r$, also keine Lösung» oder «also echt parallel»: Rechnung 1, Lage 0.
-(c) «Lena hat recht»: beide Zeilen 0. Nur gesagt «$h$ liegt ja in $E$, das zeigt (b)», ohne die Kombination: erste Zeile 0. $\vek{0}{0}{1}$ nur mit «ist kein Vielfaches» begründet: zweite Zeile 0 — das ist Lenas Fehlschluss.}
+(c) «Lena hat recht»: beide Zeilen 0. Nur gesagt «$h$ liegt ja in $E$, das zeigt (b)», ohne die Kombination: erste Zeile 0 — verlangt ist die Kombination. Steht die Kombination $\vek{2}{1}{5} = 2\vec u + \vec v$ schon in (b) (zweiter Weg) und wird in (c) darauf verwiesen und der Schluss erklärt: erste Zeile 1. Kombination richtig gezeigt, aber nicht gesagt, was daraus für Lenas Schluss folgt: erste Zeile 0. $\vek{0}{0}{1}$ nur mit «ist kein Vielfaches» begründet: zweite Zeile 0 — das ist Lenas Fehlschluss.}
 \end{lpaufgabe}
 
-\begin{lpaufgabe}{G5}{Ein Glasvordach}{4 P}
+\begin{lpaufgabe}{G5}{Ein Glasvordach}{5 P}
 \begin{raster}
 (a) Gleichung & 1 & Stützpunkt: linke vordere Ecke $\p{2}{0}{2.4}$. Erster Spannvektor der Vorderkante entlang: $\vek{8}{0}{0}$. Zweiter zur Hinterkante: $6\,\text{m}$ nach hinten, $3.3 - 2.4 = 0.9\,\text{m}$ nach oben: $\vek{0}{6}{0.9}$. Also $E\colon\ \vec r = \vek{2}{0}{2.4} + s\,\vek{8}{0}{0} + t\,\vek{0}{6}{0.9}$.\\
 (a) Bereich & 1\A & $0 \leq s \leq 1$ und $0 \leq t \leq 1$. Folgepunkt: Der Bereich muss zur eigenen Gleichung passen — mit anderen Spannvektoren der dazu passende Bereich, zum Beispiel $0 \leq s \leq 8$ und $0 \leq t \leq 6$ für $\vek{1}{0}{0}$ und $\vek{0}{1}{0.15}$.\\
-(b) Treffpunkt & 1 & Stütze: $\vec r = \vek{3}{-2}{0} + r\,\vek{1}{2}{1}$. Gleichsetzen: $2 + 8s = 3 + r$; \ $6t = -2 + 2r$; \ $2.4 + 0.9t = r$. Aus der zweiten: $t = \tfrac{r - 1}{3}$; in die dritte: $2.4 + 0.3(r - 1) = r$, also $2.1 = 0.7r$ und $r = 3$. Treffpunkt $T\p{6}{4}{3}$. Folgepunkt mit der eigenen Gleichung aus (a).\\
-(b) Auf dem Dach? & 1 & $s = \tfrac{1}{2}$ und $t = \tfrac{2}{3}$ liegen beide zwischen $0$ und $1$: Der Punkt liegt auf dem Dach ($3\,\text{m}$ über dem Boden). Begründung nötig — mit $s$ und $t$ im eigenen Bereich oder gleichwertig im Grundriss: $2 \leq 6 \leq 10$ und $0 \leq 4 \leq 6$. Folgepunkt mit dem eigenen Treffpunkt. Die Werte von $s$ und $t$ hängen von der gewählten Gleichung ab (mit $\vek{1}{0}{0}$ und $\vek{0}{1}{0.15}$: $s = 4$, $t = 4$); massgebend ist der eigene Bereich.\\
+(b) Gerade, Gleichsetzen & 1 & Stütze: $\vec r = \vek{3}{-2}{0} + r\,\vek{1}{2}{1}$, mit einem eigenen Parameter. Gleichsetzen: $2 + 8s = 3 + r$; \ $6t = -2 + 2r$; \ $2.4 + 0.9t = r$ — drei Gleichungen mit $r$, $s$, $t$. Folgepunkt mit der eigenen Gleichung aus (a).\\
+(b) Treffpunkt & 1 & Aus der zweiten Gleichung: $t = \tfrac{r - 1}{3}$; in die dritte: $2.4 + 0.3(r - 1) = r$, also $2.1 = 0.7r$ und $r = 3$. Treffpunkt aus der Geraden: $T\p{6}{4}{3}$. Der Weg muss erkennbar sein. Folgepunkt, wenn die eigenen drei Gleichungen richtig gelöst sind.\\
+(c) Auf dem Dach? & 1 & $s = \tfrac{1}{2}$ und $t = \tfrac{2}{3}$ liegen beide zwischen $0$ und $1$: Der Punkt liegt auf dem Dach ($3\,\text{m}$ über dem Boden). Begründung nötig — mit $s$ und $t$ im eigenen Bereich oder gleichwertig im Grundriss: $2 \leq 6 \leq 10$ und $0 \leq 4 \leq 6$. Folgepunkt mit dem eigenen Treffpunkt. Die Werte von $s$ und $t$ hängen von der gewählten Gleichung ab (mit $\vek{1}{0}{0}$ und $\vek{0}{1}{0.15}$: $s = 4$, $t = 4$); massgebend ist der eigene Bereich.\\
 \end{raster}
-\fehler{(a) Stützpunkt $\p{0}{0}{2.4}$ (Ecke über dem Ursprung statt über $\p{2}{0}{0}$): Gleichung 0; in (b) als Folgepunkte: Treffpunkt $\p{6}{4}{3}$ mit $s = \tfrac{3}{4}$, $t = \tfrac{2}{3}$, «auf dem Dach» — beide Zeilen 1.
-Höhe der Hinterkante statt Höhenunterschied im Spannvektor ($\vek{0}{6}{3.3}$): Gleichung 0; in (b) wird $r = -13$, der «Treffpunkt» läge unter dem Boden — unmöglich, kein Folgepunkt.
-Stützpunkt am Boden ($\p{2}{0}{0}$): Gleichung 0, in (b) kein Folgepunkt (ein Dach, das am Boden beginnt, ist unmöglich).
-Ortsvektoren der Nachbarecken als Spannvektoren ($\vek{10}{0}{2.4}$, $\vek{2}{6}{3.3}$): Gleichung 0, in (b) kein Folgepunkt.
+\fehler{(a) Stützpunkt $\p{0}{0}{2.4}$ (Ecke über dem Ursprung statt über $\p{2}{0}{0}$): Gleichung 0; in (b) und (c) als Folgepunkte: Treffpunkt $\p{6}{4}{3}$ mit $s = \tfrac{3}{4}$, $t = \tfrac{2}{3}$, «auf dem Dach» — alle drei Zeilen 1.
+Höhe der Hinterkante statt Höhenunterschied im Spannvektor ($\vek{0}{6}{3.3}$): Gleichung 0; in (b) zählt «Gerade, Gleichsetzen» als Folgepunkt 1; dann wird $r = -13$, der «Treffpunkt» $\p{-10}{-28}{-13}$ läge unter dem Boden — unmöglich: Treffpunkt 0 und (c) 0.
+Stützpunkt am Boden ($\p{2}{0}{0}$): Gleichung 0, in (b) und (c) kein Folgepunkt (ein Dach, das am Boden beginnt, ist unmöglich).
+Ortsvektoren der Nachbarecken als Spannvektoren ($\vek{10}{0}{2.4}$, $\vek{2}{6}{3.3}$): Gleichung 0, in (b) und (c) kein Folgepunkt.
 Bereich vergessen oder «$s$ und $t$ beliebig»: Bereich 0.
-(b) Derselbe Buchstabe für Stütze und Dach ($s$ oder $t$ statt $r$ in der Geradengleichung; das führt auf einen Widerspruch und den Schluss «die Stütze trifft die Dachebene nicht»): beide Zeilen 0 — als «derselbe Parameter für Gerade und Ebene» benennen.
-Senkrechte statt schräge Stütze gerechnet (Höhe über dem Grundrisspunkt $(3 \mid -2)$): beide Zeilen 0. Treffpunkt richtig, aber «liegt auf dem Dach» ohne Blick auf $s$ und $t$ oder auf den Grundriss: zweite Zeile 0.}
+(b) Derselbe Buchstabe für Stütze und Dach ($s$ oder $t$ statt $r$ in der Geradengleichung; das führt auf einen Widerspruch und den Schluss «die Stütze trifft die Dachebene nicht»): beide Zeilen von (b) 0 und (c) 0 — als «derselbe Parameter für Gerade und Ebene» benennen.
+Senkrechte statt schräge Stütze gerechnet (Höhe über dem Grundrisspunkt $(3 \mid -2)$): beide Zeilen von (b) 0 und (c) 0. Gerade richtig aufgestellt und gleichgesetzt, beim Lösen verrechnet: erste Zeile 1, Treffpunkt 0; (c) als Folgepunkt mit dem eigenen Treffpunkt, wenn er nicht unter dem Boden liegt.
+(c) Treffpunkt richtig, aber «liegt auf dem Dach» ohne Blick auf $s$ und $t$ oder auf den Grundriss: 0.}
 \end{lpaufgabe}
 
 \needspace{14\baselineskip}
 \section*{4 · Selbsteinschätzung}
 \begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
-22 – 25 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
-17 – 21 P & Das schwächste Kapitel nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
-11 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
-0 – 10 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+23 – 26 P & Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+18 – 22 P & Das schwächste Kapitel nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+12 – 17 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 11 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
 \multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1 (Parametergleichung, Spannvektoren); G2 $\to$ Kapitel 2 (Ebene durch drei Punkte), die Punktprobe in (b) mit Kapitel 3; G3 $\to$ Kapitel 3 (Punktprobe), der Vergleich zweier Ebenen in (b) mit Kapitel 4; G4 $\to$ Kapitel 4 (Durchstosspunkt, Lagen); G5 $\to$ Kapitel 5 (Flächen modellieren, schräge Gerade), das Gleichungssystem in (b) mit Kapitel 4.}\\\bottomrule
 \end{tabularx}
 \end{document}

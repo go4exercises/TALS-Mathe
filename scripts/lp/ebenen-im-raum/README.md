@@ -87,7 +87,7 @@ Nur das Bild geändert (Lage, Figur), Sprechertext gleich: `clips.py` → `kuerz
 | Kapitelaufgaben, Vortest | siehe `zahlen.py` (jede Aufgabe mit Namen) |
 | Gesamttest | G1 `(3∣0∣−1) + s(1∣2∣0) + t(−2∣1∣1)`; G2 `A(1∣−1∣2)`, `B(4∣0∣3)`, `C(2∣2∣0)`; G3 `(0∣2∣1) + s(3∣0∣1) + t(1∣1∣−1)` und `F: (4∣3∣1) + s(4∣1∣0) + t(2∣−1∣2)`; G4 `(1∣1∣0) + s(1∣0∣2) + t(0∣1∣1)` mit `g: (2∣2∣1) + r(1∣−1∣2)` und `h: (1∣3∣2) + r(2∣1∣5)`; G5 Glasvordach 8 m × 6 m, 2.4 m → 3.3 m, Ecke über `(2∣0∣0)`, schräge Stütze ab `(3∣−2∣0)` in Richtung `(1∣2∣1)` |
 
-Bauart verschieden gehalten (Stand nach der Durchsicht vom 27.12.2026, 11 von 25 Punkten in einer Bauart, die auf der
+Bauart verschieden gehalten (Stand nach der Durchsicht vom 27.12.2026, 11 von 26 Punkten in einer Bauart, die auf der
 Seite so nicht vorkommt): G1 (b) fragt umgekehrt («für welches k keine Ebene mehr?») und verlangt die Deutung; G2 (b) und
 G3 (a) sind Fehlersuchen (G3 a: eine vorgerechnete Punktprobe, der die dritte Zeile fehlt); G3 (b) lässt «dieselbe
 Ebene» zeigen; G4 (b) ist der Fall «Gerade liegt in der Ebene» (0 = 0); G4 (c) widerlegt einen Fehlschluss. G5 (b) ist
@@ -183,3 +183,17 @@ python3 .claude/tools/sprechzeiten.py clips/s4-3d-lp-*.json
 - Wortlaut: Aufgabe 1d («nicht kollinear» statt «verschiedene Richtungen» — Gegenrichtung ist auch kollinear),
   Festhalten 4 («Kombination der Spannvektoren: echt parallel **oder** in E»), Arbeitsbereich 4 Aufgabe 3 (woher `4 − 3`
   kommt), Ziel von Kapitel 5 (Komma).
+
+## Nachtrag 27.12.2026 — freigegebene Vorschläge zum Gesamttest
+
+- **G4 (c)** nennt die verlangte Rechnung: «Zeig, dass der Richtungsvektor von h eine Kombination der Spannvektoren von
+  E ist, und erkläre damit, was an Lenas Schluss falsch ist.» Raster: Zeile «Kombination, Lenas Schluss» (Kombination mit
+  den Zahlen 2 und 1 und die Erklärung); wer die Kombination schon in (b) gezeigt hat und darauf verweist, erhält den Punkt.
+- **G5 neu 5 P, Gesamttest neu 26 P** (4 + 4 + 5 + 8 + 5): (b) verlangt Geradengleichung und Treffpunkt T (zwei Zeilen:
+  «Gerade, Gleichsetzen» und «Treffpunkt»), die Frage «Liegt T auf dem Dach?» ist Teil (c). Die Arbeit ist dieselbe wie
+  vorher, darum bleibt die Zeit bei 45 min (Summe 305 min). Selbsteinschätzung: 23–26 · 18–22 · 12–17 · 0–11 (dieselben
+  Anteile wie vorher bei 25 P), in `bewertungspaket.tex` und in `seite.py` gleich. Die Vorgabe «20–25 Punkte» aus
+  HOWTO-leitprogramme ist damit um einen Punkt überschritten.
+- **Aufgabe 3d (Tisch)**: realistische Masse. Der Tisch liegt umgedreht auf der Werkbank, Fussenden in Zentimetern
+  `A(0∣0∣72)`, `B(120∣0∣72.2)`, `C(0∣80∣71.9)`, `D(120∣80∣72.3)`; `s = 1`, `t = 1`, z-Zeile `72.1 ≠ 72.3` (D liegt 0.2 cm
+  über der Ebene). Nachgeführt: `zahlen.py` («3d») und die Handliste in `pruef-sperre.mjs` (`HAND_UV`, `HAND_P3`).

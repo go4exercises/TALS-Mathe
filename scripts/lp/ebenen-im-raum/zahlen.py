@@ -200,9 +200,9 @@ A, u, v = V(2, 1, 0), V(1, 0, 2), V(0, 1, -1)                      # 3a, 3b
 ok(probe(A, u, v, V(4, 3, 2)) == (2, 2), '3a')
 ok(probe(A, u, v, V(1, 4, -4)) is None and punkt(A, u, v, -1, 3) == V(1, 4, -5), '3b')
 ok(punkt(V(0, 1, 1), V(2, 1, 0), V(1, -1, 3), 2, 3) == V(7, 0, 10), '3c')
-A, B, C = V(1, 0, 1), V(3, 1, 1), V(1, 2, 2)                       # 3d
-ok(sub(B, A) == V(2, 1, 0) and sub(C, A) == V(0, 2, 1) and probe(A, sub(B, A), sub(C, A), V(5, 4, 3)) is None
-   and punkt(A, sub(B, A), sub(C, A), 2, 1) == V(5, 4, 2), '3d')
+A, B, C = V(0, 0, 72), V(120, 0, 72.2), V(0, 80, 71.9)             # 3d (Tisch umgedreht, Zentimeter)
+ok(sub(B, A) == V(120, 0, 0.2) and sub(C, A) == V(0, 80, -0.1) and probe(A, sub(B, A), sub(C, A), V(120, 80, 72.3)) is None
+   and punkt(A, sub(B, A), sub(C, A), 1, 1) == V(120, 80, 72.1) and F(72.3) - F(72.1) == F(0.2), '3d')
 A, u, v = V(0, 1, 2), V(1, 0, 1), V(0, 1, -1)                      # 4a–4e
 ok(durchstoss(A, u, v, V(4, 0, 1), V(-1, 1, 1)) == ('punkt', 2, 2, 1, V(2, 2, 3)), '4a')
 ok(durchstoss(A, u, v, V(1, 1, 5), V(1, 2, -1)) == ('parallel',), '4b')

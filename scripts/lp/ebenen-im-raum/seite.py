@@ -411,9 +411,9 @@ auf3 = test('t3', 'Aufgaben · Kapitel 3', 12, [
      r'<p>\(x\): \(2 + s = 1\), also \(s = -1\). \(y\): \(1 + t = 4\), also \(t = 3\). Test in \(z\): \(0 + 2 \cdot (-1) - 3 = -5 \neq -4\). \(Q \notin E\).</p><p class="komm">Zu \(s = -1\), \(t = 3\) gehört der Ebenenpunkt \((1 \mid 4 \mid -5)\): \(Q\) liegt eine Einheit darüber.</p>', ''),
     ('3c', 3, r'Der Punkt \(R%s\) liegt in der Ebene \(%s\). Bestimme \(z\).' % (p(7, 0, 'z'), E((0, 1, 1), (2, 1, 0), (1, -1, 3))),
      r'<p>\(x\): \(2s + t = 7\). \(y\): \(1 + s - t = 0\), also \(s - t = -1\). Addieren: \(3s = 6\), \(s = 2\), dann \(t = 3\). \(z = 1 + 0 + 3 \cdot 3 = 10\).</p><p class="komm">Hier enthält keine Gleichung nur einen Parameter: \(x\) und \(y\) bilden ein Gleichungssystem mit zwei Unbekannten.</p>', ''),
-    ('3d', 3, r'Ein Tisch wackelt, wenn seine vier Fussenden nicht in einer Ebene liegen. Gemessen wurden (in cm) \(A%s\), \(B%s\), \(C%s\) und \(D%s\). Wackelt der Tisch? Stell die Ebene durch \(A\), \(B\), \(C\) auf und mach die Punktprobe für \(D\).' % (p(1, 0, 1), p(3, 1, 1), p(1, 2, 2), p(5, 4, 3)),
-     r'<p>\(\overrightarrow{AB} = %s\), \(\overrightarrow{AC} = %s\): \(%s\). Punktprobe für \(D\): \(x\): \(1 + 2s = 5\), also \(s = 2\). \(y\): \(s + 2t = 4\), also \(t = 1\). Test in \(z\): \(1 + 1 = 2 \neq 3\). \(D\) liegt nicht in der Ebene der anderen drei Fussenden — der Tisch wackelt.</p><p class="komm">Drei Punkte liegen immer in einer Ebene, erst der vierte kann herausfallen. Darum wackelt ein dreibeiniger Hocker nie.</p>'
-     % (v(2, 1, 0), v(0, 2, 1), E((1, 0, 1), (2, 1, 0), (0, 2, 1))), ''),
+    ('3d', 3, r'Ein Tisch wackelt, wenn seine vier Fussenden nicht in einer Ebene liegen. Zum Nachmessen liegt ein Tisch umgedreht auf einer ebenen Werkbank. Gemessen wurden seine Fussenden in Zentimetern (\(z\) ist die Höhe über der Werkbank): \(A%s\), \(B%s\), \(C%s\) und \(D%s\). Wackelt der Tisch? Stell die Ebene durch \(A\), \(B\), \(C\) auf und mach die Punktprobe für \(D\).' % (p(0, 0, 72), p(120, 0, 72.2), p(0, 80, 71.9), p(120, 80, 72.3)),
+     r'<p>\(\overrightarrow{AB} = %s\), \(\overrightarrow{AC} = %s\): \(%s\). Punktprobe für \(D\): \(x\): \(120s = 120\), also \(s = 1\). \(y\): \(80t = 80\), also \(t = 1\). Test in \(z\): \(72 + 0.2 - 0.1 = 72.1 \neq 72.3\). \(D\) liegt nicht in der Ebene der anderen drei Fussenden, sondern \(0.2\,\text{cm}\) darüber — der Tisch wackelt.</p><p class="komm">Drei Punkte liegen immer in einer Ebene, erst der vierte kann herausfallen. Darum wackelt ein dreibeiniger Hocker nie.</p>'
+     % (v(120, 0, 0.2), v(0, 80, -0.1), E((0, 0, 72), (120, 0, 0.2), (0, 80, -0.1))), ''),
 ])
 k3 = kapitel(3, 'punktprobe', 'Punktprobe', 45,
              r'Du prüfst mit der Punktprobe, ob ein Punkt in einer Ebene liegt: Zwei Gleichungen bestimmen \(s\) und \(t\), die dritte ist der Test. Du bestimmst eine fehlende Koordinate so, dass ein Punkt in der Ebene liegt.',
@@ -560,7 +560,7 @@ gt = f'''
     <section class="kap" id="gesamttest">
       <div class="gesamt">
         <div class="gesamt-kopf">
-          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3d · Kapitel 1–5</span><span class="zeit">≈ 45 min · 25 Punkte</span></div>
+          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3d · Kapitel 1–5</span><span class="zeit">≈ 45 min · 26 Punkte</span></div>
           <h2 id="gesamttest-titel">Gesamttest</h2>
           <div class="pdf-weg">
             <div class="pdf-schritt"><span class="nr">1</span><div><b>Lösen</b> — auf Papier, mit Rechenweg; Taschenrechner erlaubt.<br>
@@ -573,10 +573,10 @@ gt = f'''
         <div class="bewertung">
           <b>Selbsteinschätzung</b>
           <table>
-            <tr><td>22 – 25 P</td><td>Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).</td></tr>
-            <tr><td>17 – 21 P</td><td>Das schwächste Kapitel nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.</td></tr>
-            <tr><td>11 – 16 P</td><td>Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.</td></tr>
-            <tr><td>0 – 10 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
+            <tr><td>23 – 26 P</td><td>Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).</td></tr>
+            <tr><td>18 – 22 P</td><td>Das schwächste Kapitel nochmals: Tüfteln und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.</td></tr>
+            <tr><td>12 – 17 P</td><td>Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.</td></tr>
+            <tr><td>0 – 11 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2 → 2 (die Punktprobe in b mit Kapitel 3); G3 → 3 (der Vergleich zweier Ebenen in b mit Kapitel 4); G4 → 4; G5 → 5 (das Gleichungssystem in b mit Kapitel 4)</p>
         </div>
@@ -615,7 +615,7 @@ oben = '''<div id="nav-root"></div>
        K4 Lage Gerade–Ebene, Lage zweier Ebenen (beschreiben) | nein | 4 | sim4 A3–A5, lage-ge, lage-ee | 4b–4e | G4 (b), (c), G3 (b)
        K5 Fläche modellieren: Koordinatensystem, Einheit, Bereich, Höhe über Grundrisspunkt, schräge Gerade trifft die Fläche | nein | 5 | sim5 A1–A6,
           dachhoehe, unter-dach, schraeg | 5a–5e | G5
-     Kein Kapitelziel ohne Gesamttestaufgabe. Neue Bauart (11 von 25 Punkten, nach der Durchsicht vom 27.12.2026): G1 (b)
+     Kein Kapitelziel ohne Gesamttestaufgabe. Neue Bauart (11 von 26 Punkten, nach der Durchsicht vom 27.12.2026): G1 (b)
      umgekehrt gefragt (für welches k keine Ebene) mit Deutung, G2 (b) Fehlersuche, G3 (a) Lücke in einer vorgerechneten
      Punktprobe finden, G3 (b) «dieselbe Ebene?» zeigen, G4 (b) Gerade liegt in der Ebene (0 = 0), G4 (c) einen Fehlschluss
      widerlegen. G5 (b) schräge Stütze mit Bereich: Die Bauart wird in Festhalten 5 mit Schritten gezeigt und in der Übung
