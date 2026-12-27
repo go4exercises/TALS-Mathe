@@ -1,0 +1,154 @@
+% Gesamttest «Skalarprodukt» — Quelle des PDFs (python3 scripts/build-lp-pdf.py skalarprodukt).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet
+% (scripts/lp/skalarprodukt/zahlen.py, 27.12.2026).
+% Fassung nach der Prüfung vom 27.12.2026: 25 Punkte, 45 Minuten, G2 und G3 neu gebaut (Bild lesen, zeichnen,
+% rückwärts rechnen), eine einzige Rundungsregel (0.05 Grad).
+% Zwei Teile: RLP SP 4.3 verlangt die Operationen «in numerisch einfachen Fällen ohne» Hilfsmittel (Teil A),
+% Winkelprobleme in schwierigen Fällen mit Hilfsmitteln (Teil B).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Skalarprodukt}
+\renewcommand{\lpteilgebiet}{4.3}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 25 Punkte}
+\hyphenation{Skalar-produkt Normal-projektion Zwischen-winkel Parallelo-gramm Raum-diagonale Null-vektor}
+\newcommand{\vk}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 25
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 45 Minuten. \textbf{Teil~A} (G1 bis G3) löst du \textbf{ohne} Taschenrechner, \textbf{Teil~B} (G4 bis G6) mit.
+Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg. Jede Teilaufgabe gibt einen Punkt, aber nur, wenn alles
+Verlangte dasteht; wo eine Begründung verlangt ist, gehört sie zur Lösung.
+\textbf{Winkel} berechnest du in diesem Test mit dem Skalarprodukt (ausser in G6\,(d)): Schreib die beiden Vektoren, ihr
+Skalarprodukt und ihre Beträge hin — sonst gibt es den Punkt für den Winkel nicht. Winkel in Grad, auf zwei Dezimalen
+gerundet und mit «$\approx$». Den Cosinus rundest du \textbf{nicht} vor: Tipp den ganzen Bruch ein. Ein Winkel zählt, wenn er
+höchstens $0.05^\circ$ vom genauen Wert abweicht.
+Reicht der Platz nicht, schreibst du auf der Rückseite weiter.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Teil A · Kapitel 1, 2 und 4}{ohne Taschenrechner · 13 Punkte}
+
+\begin{lpaufgabe}{G1}{Rechnen mit dem Skalarprodukt}{4 P}
+Gegeben sind $\vec a = \vk{3 \\ -4}$, $\vec b = \vk{-2 \\ 5}$ und $\vec c = \vk{6 \\ 1}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne $\vec a \cdot \vec b$ und $\vec a \cdot \vec c$.
+\item Berechne $\vec a \cdot (\vec b - \vec c)$ auf zwei Wegen: zuerst mit den Ergebnissen aus (a), dann zur Kontrolle über den Vektor $\vec b - \vec c$.
+\item Für welche Zahl $k$ gilt $(k\,\vec a) \cdot \vec b = 52$? Begründe mit einer Rechenregel.
+\item Ist $(\vec a \cdot \vec b)\,\vec c$ eine Zahl oder ein Vektor? Gib das Ergebnis an.
+\end{enumerate}
+\lpplatz{13}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Länge mal Schatten, Vorzeichen, senkrecht}{4 P}
+\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Das Bild zeigt $\vec a$ und $\vec b$. Lies ab, wie lang der Schatten von $\vec b$ auf $\vec a$ ist und wohin er zeigt.
+  Berechne damit $\vec a \cdot \vec b$ als «Länge mal Schatten» — und zur Kontrolle mit den Komponenten.
+\item Spitzer, rechter oder stumpfer Winkel? Entscheide mit dem Skalarprodukt, ohne den Winkel zu berechnen:\\[3pt]
+  (1)~$\vk{7 \\ -2}$ und $\vk{3 \\ 8}$ \qquad (2)~$\vk{2 \\ -3 \\ 1}$ und $\vk{4 \\ 2 \\ -2}$
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.55]
+  \draw[lplinie,very thin] (-3,-1) grid (6,5);
+  \draw[lpgrau,->] (-3,0) -- (6.4,0) node[right] {\scriptsize $x$};
+  \draw[lpgrau,->] (0,-1) -- (0,5.4) node[above] {\scriptsize $y$};
+  \foreach \x in {-2,2,4} \node[below=1pt,lpgrau,fill=white,inner sep=1pt] at (\x,0) {\scriptsize $\x$};
+  \foreach \y in {2,4} \node[left=1pt,lpgrau,fill=white,inner sep=1pt] at (0,\y) {\scriptsize $\y$};
+  \draw[lpblau,very thick,-{Stealth[length=2.4mm]}] (0,0) -- (5,0) node[midway,below=7pt] {\small $\vec a$};
+  \draw[lporange,very thick,-{Stealth[length=2.4mm]}] (0,0) -- (-2,4) node[pos=0.72,left=2pt] {\small $\vec b$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,start=3]
+\item Bestimme $t$ so, dass $\vk{t \\ -3 \\ 2}$ senkrecht auf $\vk{4 \\ 2 \\ t}$ steht.
+\item Von zwei anderen Vektoren $\vec u$ und $\vec v$ kennst du nur $\vec u \cdot \vec v = -12$ und $|\vec u| = 8$.
+  Wie lang ist der Schatten von $\vec v$ auf $\vec u$, und wohin zeigt er? Begründe.
+\end{enumerate}
+\lpplatz{20}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Normalprojektion und Arbeit}{5 P}
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+Gegeben sind $\vec a = \vk{2 \\ -1}$ und $\vec b = \vk{-4 \\ 7}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Zeichne $\vec a$ und $\vec b$ vom Ursprung aus ins Gitter. Fäll das Lot von der Spitze von $\vec b$ auf die Gerade durch $\vec a$
+  und zeichne die Normalprojektion $\vec b_a$ ein (den Schatten von $\vec b$ auf $\vec a$).
+\item Berechne $\vec b_a$ und vergleiche mit deiner Zeichnung.
+\item Wie lang ist $\vec b_a$? Gib die Länge als Wurzel an.
+\item Mach die Probe: Berechne das Lot $\vec b - \vec b_a$ und zeig, dass es senkrecht auf $\vec a$ steht.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+  \draw[lplinie,very thin] (-8,-2) grid (3,8);
+  \draw[lpgrau,->] (-8,0) -- (3.4,0) node[right] {\scriptsize $x$};
+  \draw[lpgrau,->] (0,-2) -- (0,8.4) node[above] {\scriptsize $y$};
+  \foreach \x in {-6,-4,-2,2} \node[below=1pt,lpgrau,fill=white,inner sep=1pt] at (\x,0) {\scriptsize $\x$};
+  \foreach \y in {2,4,6} \node[right=1pt,lpgrau,fill=white,inner sep=1pt] at (0,\y) {\scriptsize $\y$};
+\end{tikzpicture}
+\end{minipage}
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,start=5]
+\item Eine Kraft von $40\,\text{N}$ zieht einen Wagen $12\,\text{m}$ weit geradeaus und verrichtet dabei die Arbeit $240\,\text{J}$.
+  Welchen Winkel schliesst die Kraft mit der Wegrichtung ein? (Hier brauchst du keine Vektoren.)
+\end{enumerate}
+\lpplatz{20}
+\end{lpaufgabe}
+
+\lpteil{Teil B · Kapitel 3 und 5}{mit Taschenrechner · 12 Punkte}
+
+\begin{lpaufgabe}{G4}{Winkel im Raum}{4 P}
+Gegeben sind $\vec a = \vk{3 \\ -2 \\ 6}$ und $\vec b = \vk{4 \\ 4 \\ -2}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne $\vec a \cdot \vec b$, $|\vec a|$ und $|\vec b|$.
+\item Berechne mit dem Skalarprodukt den Zwischenwinkel $\varphi$ von $\vec a$ und $\vec b$.
+\item Ben erhält für denselben Winkel $79.02^\circ$. Welcher Fehler führt zu diesem Wert? Woran hätte Ben ohne Rechnung merken können,
+  dass sein Ergebnis nicht stimmt?
+\item Wie gross ist der Zwischenwinkel von $\vec a$ und $3\,\vec b$, wie gross der von $-\vec a$ und $-\vec b$? Antworte ohne neue
+  Rechnung mit dem Taschenrechner und begründe beide Antworten.
+\end{enumerate}
+\lpplatz{21}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Parallelogramm}{4 P}
+\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+Vom Parallelogramm $ABCD$ kennst du $A(-2 \mid 1)$, $B(4 \mid 2)$ und $D(0 \mid 6)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne die Koordinaten von $C$.
+\item Berechne mit dem Skalarprodukt den Winkel $\alpha$ bei der Ecke $A$.
+\item Wie gross ist der Winkel $\beta$ bei der Ecke $B$? Zeig es mit dem Skalarprodukt der beiden Vektoren, die zu diesem Winkel gehören.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.5]
+  \draw[lplinie,very thin] (-3,0) grid (7,8);
+  \draw[lpgrau,->] (-3,0) -- (7.4,0) node[right] {\scriptsize $x$};
+  \draw[lpgrau,->] (0,0) -- (0,8.4) node[above] {\scriptsize $y$};
+  \foreach \x in {-2,2,4,6} \node[below=1pt,lpgrau,fill=white,inner sep=1pt] at (\x,0) {\scriptsize $\x$};
+  \foreach \y in {2,4,6} \node[left=1pt,lpgrau,fill=white,inner sep=1pt] at (0,\y) {\scriptsize $\y$};
+  \draw[lpblau,thick] (-2,1) -- (4,2) (-2,1) -- (0,6);
+  \fill (-2,1) circle (3pt) (4,2) circle (3pt) (0,6) circle (3pt);
+  \node[below left] at (-2,1) {\small $A$}; \node[below right] at (4,2) {\small $B$}; \node[above right] at (0,6) {\small $D$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{9}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G6}{Quader im Koordinatensystem}{4 P}
+Ein Quader $ABCDEFGH$ hat die Ecken $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $D(0 \mid 8 \mid 0)$ und $E(0 \mid 0 \mid 1)$;
+$G$ liegt $A$ räumlich gegenüber.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Gib $G$ und den Vektor $\vv{AG}$ an und berechne die Länge der Raumdiagonale $AG$.
+\item Berechne mit dem Skalarprodukt den Winkel $\varphi$ zwischen der Raumdiagonale $AG$ und der Kante $AD$.
+\item Zeig mit dem Skalarprodukt, dass das Dreieck $ADG$ bei $D$ einen rechten Winkel hat.
+\item Kontrolliere $\varphi$ auf einem zweiten Weg: im rechtwinkligen Dreieck $ADG$, ohne Skalarprodukt.
+\end{enumerate}
+\lpplatz{9}
+\end{lpaufgabe}
+\end{document}

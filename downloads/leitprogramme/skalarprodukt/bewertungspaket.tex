@@ -1,0 +1,210 @@
+% Bewertungspaket zum Gesamttest «Skalarprodukt» — Quelle des PDFs (python3 scripts/build-lp-pdf.py skalarprodukt).
+% Ganze Punkte je Teilschritt; Werte mit python3 nachgerechnet (scripts/lp/skalarprodukt/zahlen.py, 27.12.2026,
+% Folgefehler-Fälle eingeschlossen).
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Skalarprodukt}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpteilgebiet}{4.3}
+\renewcommand{\lpfuss}{Bewertungspaket}
+\hyphenation{Skalar-produkt Normal-projektion Zwischen-winkel Parallelo-gramm Raum-diagonale Null-vektor}
+% Die Raster dürfen hier über den Seitenrand umbrechen (zwischen Tabelle und «Typische Fehler»), sonst bleiben halbe Seiten leer.
+\renewtcolorbox{lpaufgabe}[3]{colback=white,colframe=lplinie,boxrule=0.6pt,arc=1mm,breakable,
+  before upper={{\color{lporange}\bfseries #1}\hspace{4mm}{\bfseries #2}\hfill{\small\ttfamily\color{lpgrau}#3}\par\smallskip}}
+\newcolumntype{P}{>{\centering\arraybackslash}p{10mm}}
+% Jede Rasterzeile ist eine eigene Tabelle: So darf der Kasten zwischen zwei Zeilen umbrechen, und es bleibt
+% keine halbe Seite leer.
+\newcommand{\rzeile}[3]{\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}#1 & #2 & #3\end{tabularx}\par\vspace{2pt}}
+\newenvironment{raster}{\par\smallskip\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{38mm}P X@{}}\toprule
+  \small\textsc{Teilschritt} & \small\textsc{P} & \small\textsc{Musterlösung}\\\midrule\end{tabularx}\par\nopagebreak\vspace{2pt}}{\par\vspace{-4pt}\noindent\rule{\linewidth}{0.8pt}\par}
+\newcommand{\fehler}[1]{\par\smallskip{\small\textcolor{lprot}{\bfseries Typische Fehler:} #1}}
+\newcommand{\E}{\,{\footnotesize\bfseries\color{lpgruen}(E)}}
+\newcommand{\A}{\,{\footnotesize\bfseries\color{lpblau}(A)}}
+\newcommand{\vk}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\vv}[1]{\overrightarrow{#1}}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+% Kopfzeile ohne Trennung umbrechen; hbadness: die lockere Zeile nicht melden (die Meldung enthält «·» in einer
+% Kodierung, an der build-lp-pdf.py scheitert).
+\begingroup\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy\hbadness=10000
+\lpkopf{Bewertungspaket zum Gesamttest}{}
+\endgroup
+
+\begin{lpachtung}{Erst lösen, dann öffnen}
+Dieses Paket enthält die Musterlösung. Wer es vor dem Lösen liest, misst am Ende nur, wie gut das Abschreiben gelingt.
+\end{lpachtung}
+
+\section*{1 · So gehst du vor}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Gesamttest lösen} — vollständig, mit Rechenweg, ohne dieses Paket. Teil~A ohne, Teil~B mit Taschenrechner.
+\item \textbf{Fotografieren oder scannen}, gut lesbar, eine Seite pro Bild. \textbf{Kein Name} auf den Bildern.
+  Handyfotos tragen oft unsichtbar Standort, Zeit und Gerät mit (Metadaten). Lade darum lieber einen Scan oder ein
+  Bildschirmfoto des Fotos hoch, oder entferne vorher die Standortangaben.
+\item \textbf{Bewerten lassen.} Ob du dafür eine KI nutzt und welche, entscheidest du selbst und in eigener Verantwortung —
+  je nachdem, was dir aufgrund deines Alters und deiner persönlichen Situation erlaubt ist (Altersgrenzen und
+  Nutzungsbedingungen des Anbieters, allenfalls Einverständnis deiner Eltern). Lade nur deine Lösung und dieses PDF hoch,
+  keine persönlichen Daten, und füge den Auftrag aus Abschnitt~2 ein. Ohne KI kannst du dich mit Abschnitt~3 selbst bewerten.
+\item \textbf{Rückmeldung prüfen.} Stimmt, was die KI aus deiner Handschrift gelesen hat? Eine KI kann sich irren —
+  im Zweifel gilt das Raster in Abschnitt~3.
+\item \textbf{Gezielt wiederholen} nach Abschnitt~4.
+\end{enumerate}
+
+\section*{2 · Auftrag an die KI}
+\begin{tcolorbox}[colback=lplinie!25,colframe=lplinie,boxrule=0.5pt,arc=1mm,fontupper=\small,breakable]
+Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmaturitätsschule. Im Anhang findest du (1)~das Bewertungspaket zum Gesamttest «Skalarprodukt» mit Musterlösung und Punkteraster und (2)~Fotos meiner handschriftlichen Lösung.\par\medskip
+Geh so vor:\par
+1. Schreib zu jeder Aufgabe G1 bis G6 zuerst ab, was du in meiner Lösung liest — Rechenweg, Ergebnis und bei G3\,(a) die Zeichnung in Worten. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
+2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Folgepunkte. Ausnahme: Zeilen mit \textbf{(E)} und \textbf{(A)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
+3. Gleichwertige Schreibweisen zählen voll: Dezimalpunkt oder Dezimalkomma, Bruch oder Dezimalzahl, Wurzel oder Dezimalzahl ($\sqrt{45} = 3\sqrt{5} \approx 6.71$), Vektoren als Spalte oder als Zeile, $\vv{AB}$ oder $\vec{AB}$. Andere richtige Lösungswege zählen voll — mit einer Ausnahme, die in der Anleitung des Tests und in den Aufgaben steht: Die Winkel in G4\,(b), G5\,(b), G5\,(c) und G6\,(b) sind \emph{mit dem Skalarprodukt} verlangt. Fehlen dort die beiden Vektoren, ihr Skalarprodukt oder ihre Beträge, oder ist der Winkel auf einem anderen Weg berechnet (Cosinussatz, rechtwinkliges Dreieck), gibt die Winkelzeile 0 Punkte.\par
+4. \textbf{Eine einzige Rundungsregel für alle Winkel:} Ein Winkel ist richtig, wenn er höchstens $0.05^\circ$ vom genauen Wert abweicht — bei Folgepunkten vom genauen Wert, der aus meinen eigenen Zahlen folgt. Ein vorgerundeter Cosinus ist für sich kein Fehler; er kostet den Punkt nur, wenn der Winkel dadurch ausserhalb dieser Grenze liegt. Weise mich in beiden Fällen darauf hin.\par
+5. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Vorzeichen im Skalarprodukt», «durch den Betrag statt durch sein Quadrat geteilt», «Pfeil zeigt zur Ecke hin: Nebenwinkel» oder «Cosinus vorgerundet, Winkel ausserhalb $0.05^\circ$»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
+6. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 25) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
+7. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
+\end{tcolorbox}
+
+\section*{3 · Musterlösung und Punkteraster}
+\textbf{Allgemein:} Ganze Punkte je Zeile. Ein Fehler wird nur einmal abgezogen (Folgefehler). Gleichwertige
+Schreibweisen zählen voll, andere richtige Wege auch — ausser in den Winkelzeilen G4\,(b), G5\,(b), G5\,(c) und G6\,(b):
+Dort ist das Skalarprodukt verlangt (Anleitung des Tests), und ohne die beiden Vektoren, ihr Skalarprodukt und ihre Beträge
+gibt die Zeile 0 Punkte. In der Spalte P:
+\textbf{(A)}~= Angaben, die stimmen müssen; zählt auch ohne Rechenweg, nie als Folgepunkt ·
+\textbf{(E)}~= Ergebnispunkt, Ergebnis richtig \emph{und} Weg erkennbar, nie als Folgepunkt ·
+ohne Zeichen = die Zeile bewertet den Weg oder die Begründung und zählt auch als Folgepunkt zu eigenen Werten; was sie verlangt, steht in der Zeile.
+«Typische Fehler» nennt, welche Zeile 0 Punkte gibt, und die Punkte, die bleiben.
+\textbf{Teilrichtige Zeilen:} Verlangt eine Zeile mehrere Angaben und stimmt nur ein Teil, gibt die Zeile 0 Punkte
+(im Test angekündigt).
+\textbf{Ergebnis ohne Rechenweg:} In Zeilen ohne Zeichen und in (E)-Zeilen gibt ein blosses Ergebnis 0 Punkte; in (A)-Zeilen zählt es.
+\textbf{Winkel:} richtig, wenn höchstens $0.05^\circ$ vom genauen Wert entfernt (bei Folgepunkten: vom genauen Wert aus den
+eigenen Zahlen). Ein vorgerundeter Cosinus kostet den Punkt nur, wenn der Winkel deshalb ausserhalb liegt. Die Musterlösung
+schreibt den Cosinus darum mit Auslassungspunkten. Die Winkelart muss zum Vorzeichen des eigenen Skalarprodukts passen
+(negativ: stumpf), sonst gibt die Winkelzeile 0 Punkte.
+\textbf{Rechner im Bogenmass} ($1.76$ in G4, $1.03$ in G5, $0.48$ in G6): Winkelzeile 0 Punkte.
+Teil~A ist ohne Taschenrechner gestellt, Teil~B mit.
+
+\needspace{9\baselineskip}
+\begin{lpaufgabe}{G1}{Rechnen mit dem Skalarprodukt}{4 P}
+\begin{raster}
+\rzeile{(a) zwei Produkte}{1\E}{$\vec a \cdot \vec b = 3 \cdot (-2) + (-4) \cdot 5 = -6 - 20 = -26$; $\vec a \cdot \vec c = 3 \cdot 6 + (-4) \cdot 1 = 18 - 4 = 14$. Beide nötig.}
+\rzeile{(b) zwei Wege}{1}{Weg 1: $\vec a \cdot (\vec b - \vec c) = \vec a \cdot \vec b - \vec a \cdot \vec c = -26 - 14 = -40$. Weg 2: $\vec b - \vec c = \vk{-8 \\ 4}$, $3 \cdot (-8) + (-4) \cdot 4 = -24 - 16 = -40$. Beide Wege nötig. Mit falschen Werten aus (a) zählt die Zeile nur, wenn beide Wege dasselbe geben oder der Widerspruch zwischen ihnen bemerkt ist.}
+\rzeile{(c) Faktor $k$}{1}{$(k\,\vec a) \cdot \vec b = k \cdot (\vec a \cdot \vec b) = k \cdot (-26) = 52$, also $k = -2$. Die Regel (Zahl herausziehen) muss benutzt oder genannt sein; gleichwertig: $\vk{3k \\ -4k} \cdot \vk{-2 \\ 5} = -26k = 52$. Folgepunkt zum eigenen $\vec a \cdot \vec b$.}
+\rzeile{(d) Zahl oder Vektor}{1}{Ein \textbf{Vektor}: Die Klammer ist eine Zahl, und Zahl mal Vektor gibt einen Vektor. $-26 \cdot \vk{6 \\ 1} = \vk{-156 \\ -26}$. «Vektor» und die Komponenten nötig; die Komponenten müssen zum eigenen $\vec a \cdot \vec b$ passen (Folgepunkt).}
+\end{raster}
+\fehler{Vorzeichenfehler in einem Produkt (z.\,B. $\vec a \cdot \vec b = -6 + 20 = 14$): Zeile (a) 0. Weg 1 gibt dann $14 - 14 = 0$, Weg 2 gibt $-40$: Zeile (b) zählt nur, wenn der Widerspruch bemerkt ist. (c) mit $k = 52 : 14$ und (d) mit $\vk{84 \\ 14}$ zählen als Folgepunkte $\to$ höchstens 3 von 4\,P.
+Über Kreuz multipliziert ($3 \cdot 5 + (-4) \cdot (-2) = 23$ und $3 \cdot 1 + (-4) \cdot 6 = -21$): Zeile (a) 0; (b), (c), (d) als Folgepunkte wie oben $\to$ höchstens 3 von 4\,P.
+Komponenten multipliziert, aber nicht addiert ($\vk{-6 \\ -20}$ als Ergebnis): Zeilen (a), (b) und (c) 0 — das Ergebnis ist kein Skalarprodukt; (d) zählt nur mit «Vektor» und Komponenten aus einer Zahl mal $\vec c$ $\to$ höchstens 1 von 4\,P.
+In (b) nur ein Weg: Zeile (b) 0.
+In (c) $k = -2$ ohne Rechnung: Zeile (c) 0.
+In (d) «eine Zahl» (weil «Skalarprodukt»), oder «Vektor» mit falschen Komponenten wie $\vk{-156 \\ 26}$: Zeile (d) 0.}
+\end{lpaufgabe}
+
+\needspace{9\baselineskip}
+\begin{lpaufgabe}{G2}{Länge mal Schatten, Vorzeichen, senkrecht}{4 P}
+\begin{raster}
+\rzeile{(a) Schatten ablesen, zwei Formen}{1}{Im Bild: $\vec a = \vk{5 \\ 0}$, $\vec b = \vk{-2 \\ 4}$. Der Schatten von $\vec b$ auf $\vec a$ ist $2$ lang und zeigt \textbf{gegen} $\vec a$. Länge mal Schatten: $\vec a \cdot \vec b = -(5 \cdot 2) = -10$. Komponenten: $5 \cdot (-2) + 0 \cdot 4 = -10$. Beide Rechnungen nötig.}
+\rzeile{(b) Winkelart}{1}{(1) $7 \cdot 3 + (-2) \cdot 8 = 21 - 16 = 5 > 0$: spitz. (2) $8 - 6 - 2 = 0$: rechter Winkel. Je Skalarprodukt und Winkelart; beide nötig.}
+\rzeile{(c) Parameter}{1}{$4t + (-3) \cdot 2 + 2t = 0 \Rightarrow 6t - 6 = 0 \Rightarrow t = 1$. Probe (nicht verlangt): $\vk{1 \\ -3 \\ 2} \cdot \vk{4 \\ 2 \\ 1} = 4 - 6 + 2 = 0$.}
+\rzeile{(d) vom Produkt zum Schatten}{1}{$\vec u \cdot \vec v = \pm\,|\vec u| \cdot \text{Schatten}$, also Schatten $= 12 : 8 = 1.5$. Das Skalarprodukt ist negativ: Der Schatten zeigt \textbf{gegen} $\vec u$ (der Zwischenwinkel ist stumpf). Länge, Richtung und Begründung mit dem Vorzeichen nötig; «$-1.5$» zählt, wenn das Minus als «gegen $\vec u$» gedeutet ist.}
+\end{raster}
+\fehler{In (a) das Vorzeichen des Schattens übersehen ($5 \cdot 2 = +10$) und den Widerspruch zu den Komponenten nicht bemerkt, oder mit $|\vec b| = \sqrt{20}$ statt mit dem Schatten gerechnet: Zeile (a) 0. Nur die Komponentenrechnung: Zeile (a) 0.
+In (b) richtig gerechnet, aber falsch gedeutet («$5 > 0$: stumpf») oder nur die Winkelart ohne Skalarprodukt: Zeile (b) 0.
+Wer in (b) den Winkel ausrechnet ($\approx 85.39^\circ$ und $90^\circ$) und richtig einordnet: zählt, obwohl die Aufgabe es anders verlangt — die Skalarprodukte stehen dann ohnehin da.
+In (c) das Glied mit dem zweiten $t$ vergessen ($4t - 6 = 0$, $t = 1.5$) oder Vorzeichenfehler ($t = -1$): Zeile (c) 0.
+In (d) $8 : 12 \approx 0.67$ oder $12 \cdot 8 = 96$: Zeile (d) 0. Länge $1.5$ ohne Richtung oder «in Richtung $\vec u$»: Zeile (d) 0.}
+\end{lpaufgabe}
+
+\needspace{9\baselineskip}
+\begin{lpaufgabe}{G3}{Normalprojektion und Arbeit}{5 P}
+\begin{raster}
+\rzeile{(a) Zeichnung}{1}{$\vec a$ und $\vec b$ richtig eingezeichnet; das Lot von der Spitze von $\vec b$ steht senkrecht auf der Geraden durch $\vec a$; $\vec b_a$ liegt auf dieser Geraden und endet am Fusspunkt des Lots, bei $(-6 \mid 3)$. Ablesegenauigkeit: ein halbes Kästchen. Alle vier Teile nötig.}
+\rzeile{(b) Normalprojektion}{1\E}{$\vec a \cdot \vec b = 2 \cdot (-4) + (-1) \cdot 7 = -15$, $|\vec a|^2 = 4 + 1 = 5$, Faktor $\dfrac{-15}{5} = -3$: $\vec b_a = -3 \cdot \vk{2 \\ -1} = \vk{-6 \\ 3}$. Der Vergleich mit der Zeichnung ist ein Auftrag zur Selbstkontrolle und wird nicht bewertet; aus der Zeichnung abgelesen statt gerechnet: 0.}
+\rzeile{(c) Länge}{1}{$|\vec b_a| = \sqrt{36 + 9} = \sqrt{45}$ (auch $3\sqrt{5}$; gleichwertig $\dfrac{|\vec a \cdot \vec b|}{|\vec a|} = \dfrac{15}{\sqrt{5}}$). Folgepunkt zum eigenen $\vec b_a$.}
+\rzeile{(d) Probe mit dem Lot}{1}{$\vec b - \vec b_a = \vk{-4 \\ 7} - \vk{-6 \\ 3} = \vk{2 \\ 4}$; $\vec a \cdot \vk{2 \\ 4} = 4 - 4 = 0$. Lot und Rechnung nötig. Mit einem falschen $\vec b_a$ aus (b) geht die Probe nicht auf — die Zeile zählt dann nur, wenn das festgestellt ist.}
+\rzeile{(e) Winkel aus der Arbeit}{1}{$W = |\vec F| \cdot |\vec s| \cdot \cos\varphi$: $240 = 40 \cdot 12 \cdot \cos\varphi = 480 \cdot \cos\varphi$, also $\cos\varphi = 0.5$ und $\varphi = 60^\circ$. Ansatz und Winkel nötig.}
+\end{raster}
+\par\smallskip\noindent
+\begin{minipage}[t]{0.60\linewidth}\vspace{0pt}\small
+\textbf{Zeichnung zu (a):} $\vec a$ endet in $(2 \mid -1)$, $\vec b$ in $(-4 \mid 7)$. Das Lot von der Spitze von $\vec b$ trifft die
+Gerade durch $\vec a$ im Punkt $(-6 \mid 3)$ — auf der Verlängerung von $\vec a$ über den Ursprung hinaus. $\vec b_a$ führt vom
+Ursprung zu diesem Punkt. Das Lot steht im Bild senkrecht auf der Geraden (auf $2$ nach rechts kommen $4$ nach oben).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.42]
+  \draw[lplinie,very thin] (-8,-2) grid (3,8);
+  \draw[lpgrau,->] (-8,0) -- (3.4,0) node[right] {\scriptsize $x$};
+  \draw[lpgrau,->] (0,-2) -- (0,8.4) node[above] {\scriptsize $y$};
+  \foreach \x in {-6,-4,-2,2} \node[below=1pt,lpgrau,fill=white,inner sep=1pt] at (\x,0) {\tiny $\x$};
+  \foreach \y in {2,4,6} \node[right=1pt,lpgrau,fill=white,inner sep=1pt] at (0,\y) {\tiny $\y$};
+  \draw[lpgrau,dashed] (-8,4) -- (3,-1.5);
+  \draw[lpblau,very thick,-{Stealth[length=2mm]}] (0,0) -- (2,-1) node[below] {\scriptsize $\vec a$};
+  \draw[lporange,very thick,-{Stealth[length=2mm]}] (0,0) -- (-4,7) node[above] {\scriptsize $\vec b$};
+  \draw[lpgruen,very thick,-{Stealth[length=2mm]}] (0,0) -- (-6,3) node[below left=-2pt] {\scriptsize $\vec b_a$};
+  \draw[thick,dashed] (-6,3) -- (-4,7);
+\end{tikzpicture}
+\end{minipage}
+\par
+\fehler{In (a) $\vec b_a$ auf der Seite von $\vec a$ gezeichnet (nach rechts unten) oder das Lot senkrecht zur $x$-Achse statt zur Geraden durch $\vec a$ gefällt: Zeile (a) 0.
+Durch $|\vec a| = \sqrt{5}$ statt durch $|\vec a|^2 = 5$ geteilt (Faktor $\approx -6.71$, $\vec b_a \approx \vk{-13.42 \\ 6.71}$): Zeile (b) 0; (c) zählt als Folgepunkt (Länge $15$) oder mit der Formel ($\sqrt{45}$); in (d) geht die Probe nicht auf (Produkt $\approx 18.54$), die Zeile zählt nur, wenn das festgestellt ist $\to$ höchstens 4 von 5\,P.
+Rollen vertauscht, $\vec a_b = \dfrac{-15}{65} \cdot \vk{-4 \\ 7} \approx \vk{0.92 \\ -1.62}$: Zeile (b) 0; (c) und (d) zählen als Folgepunkte, wenn Länge und Lot $\vec a - \vec a_b$ (senkrecht auf $\vec b$) dazu passen $\to$ höchstens 4 von 5\,P.
+In (c) die Betragsstriche vergessen ($\frac{-15}{\sqrt{5}}$, eine negative «Länge»): Zeile (c) 0.
+In (e) $\cos\varphi = 0.5$ ohne Winkel, $\varphi = 30^\circ$ (Sinus statt Cosinus) oder $240 : 40 = 6$ als Ergebnis: Zeile (e) 0.}
+\end{lpaufgabe}
+
+\needspace{9\baselineskip}
+\begin{lpaufgabe}{G4}{Winkel im Raum}{4 P}
+\begin{raster}
+\rzeile{(a) Skalarprodukt, Beträge}{1\A}{$\vec a \cdot \vec b = 12 - 8 - 12 = -8$; $|\vec a| = \sqrt{9 + 4 + 36} = 7$; $|\vec b| = \sqrt{16 + 16 + 4} = 6$. Alle drei nötig.}
+\rzeile{(b) Winkel}{1}{$\cos\varphi = \dfrac{-8}{7 \cdot 6} = -\dfrac{4}{21} = -0.19047\ldots$, $\varphi \approx 100.98^\circ$. Folgepunkt: Winkelformel mit den eigenen Werten aus (a) richtig eingesetzt und der Winkel dazu richtig.}
+\rzeile{(c) Fehler gefunden}{1}{$79.02^\circ = 180^\circ - 100.98^\circ$ ist der Nebenwinkel: Er entsteht, wenn im Zähler $+8$ statt $-8$ steht. Als Fehler gilt jede Erklärung, die darauf hinausläuft: Minus des Skalarprodukts verloren, Betrag des Skalarprodukts genommen, einen der Vektoren umgedreht, am Schluss den Nebenwinkel gebildet. Merken können: Das Skalarprodukt ist negativ, also muss der Winkel stumpf sein — $79.02^\circ$ ist spitz. Fehler und Merkmal nötig.}
+\rzeile{(d) Vielfache}{1}{Beide Winkel sind gleich $\varphi$, also $\approx 100.98^\circ$. Mit $3\,\vec b$ werden Skalarprodukt und $|\vec b|$ beide dreimal so gross, der Cosinus bleibt ($3\,\vec b$ zeigt in dieselbe Richtung wie $\vec b$). Mit $-\vec a$ und $-\vec b$ wechselt das Skalarprodukt sein Vorzeichen zweimal, die Beträge bleiben (beide Pfeile sind umgedreht, der Winkel dazwischen ist derselbe). Sinngemäss genügt. Beide Antworten mit Begründung nötig; Folgepunkt zum eigenen Winkel aus (b).}
+\end{raster}
+\fehler{Vorzeichenfehler im Skalarprodukt ($+8$ oder $-32$): Zeile (a) 0; (b) zählt als Folgepunkt ($\approx 79.02^\circ$ oder $\approx 139.63^\circ$); (c) und (d) zählen für sich $\to$ höchstens 3 von 4\,P.
+Im Nenner die Quadrate statt der Beträge ($\frac{-8}{49 \cdot 36}$, $\varphi \approx 90.26^\circ$): Zeile (b) 0.
+Cosinus vorgerundet: $-0.19$ gibt $\approx 100.95^\circ$ — innerhalb von $0.05^\circ$, Zeile (b) zählt, mit Hinweis. $-0.2$ gibt $\approx 101.54^\circ$ — ausserhalb, Zeile (b) 0.
+Winkel ohne Skalarprodukt und Beträge: Zeile (b) 0 (Anleitung des Tests).
+In (c) nur «verrechnet» ohne den Fehler zu nennen: Zeile (c) 0.
+In (d) für $-\vec a$ und $-\vec b$ den Nebenwinkel ($\approx 79.02^\circ$) oder für $3\,\vec b$ den dreifachen Winkel: Zeile (d) 0.}
+\end{lpaufgabe}
+
+\needspace{9\baselineskip}
+\begin{lpaufgabe}{G5}{Parallelogramm}{4 P}
+\begin{raster}
+\rzeile{(a) Ecke $C$}{1\A}{$\vv{AD} = \vk{2 \\ 5}$, $C = B + \vv{AD}$: $C(6 \mid 7)$ (gleichwertig $C = D + \vv{AB}$ mit $\vv{AB} = \vk{6 \\ 1}$)}
+\rzeile{(b) Vektoren, Skalarprodukt, Beträge}{1\A}{$\vv{AB} = \vk{6 \\ 1}$, $\vv{AD} = \vk{2 \\ 5}$ — beide von $A$ weg; $\vv{AB} \cdot \vv{AD} = 12 + 5 = 17$; $|\vv{AB}| = \sqrt{37}$, $|\vv{AD}| = \sqrt{29}$. Alles nötig.}
+\rzeile{(b) Winkel}{1}{$\cos\alpha = \dfrac{17}{\sqrt{37} \cdot \sqrt{29}} = 0.51897\ldots$, $\alpha \approx 58.74^\circ$. Folgepunkt: Winkelformel mit den eigenen Werten der Zeile davor richtig eingesetzt und der Winkel dazu richtig.}
+\rzeile{(c) Winkel bei $B$}{1}{$\vv{BA} = \vk{-6 \\ -1}$, $\vv{BC} = \vk{2 \\ 5}$, $\vv{BA} \cdot \vv{BC} = -12 - 5 = -17$; $\cos\beta = \dfrac{-17}{\sqrt{37} \cdot \sqrt{29}} = -0.51897\ldots$, $\beta \approx 121.26^\circ$. Verlangt sind die beiden Vektoren von $B$ weg mit ihrem Skalarprodukt; der Winkel darf dann auch als $180^\circ - \alpha$ folgen. Folgepunkt zum eigenen $C$ und zum eigenen $\alpha$ — die Winkelart muss zum Vorzeichen des Skalarprodukts passen.}
+\end{raster}
+\fehler{In (b) $\vv{BA}$ statt $\vv{AB}$ (ein Pfeil zeigt zur Ecke hin): Skalarprodukt $-17$, $\alpha \approx 121.26^\circ$ — Zeile «Vektoren» 0; die Winkelzeile zählt als Folgepunkt; (c) zählt, wenn dort die Vektoren von $B$ weg stimmen und $\beta$ stumpf ist (nicht $180^\circ - 121.26^\circ$) $\to$ höchstens 3 von 4\,P.
+In (b) die Diagonale $\vv{AC} = \vk{8 \\ 6}$ statt $\vv{AD}$: Zeile «Vektoren» 0; die Winkelzeile zählt als Folgepunkt ($\approx 27.41^\circ$).
+$C$ falsch (z.\,B. $C = D + \vv{AD} = (2 \mid 11)$): Zeile (a) 0; (b) ist davon unabhängig; (c) zählt als Folgepunkt, wenn $\vv{BC}$ zum eigenen $C$ passt (hier $\vv{BC} = \vk{-2 \\ 9}$, Skalarprodukt $3$, $\beta \approx 86.93^\circ$). Liegt das eigene $C$ auf der Geraden $AB$ ($\beta = 0^\circ$ oder $180^\circ$), gibt (c) 0 — ein Parallelogramm hat keinen gestreckten Winkel.
+In (c) nur «$180^\circ - \alpha$» ohne die Vektoren und ihr Skalarprodukt: Zeile (c) 0 — die Aufgabe verlangt den Nachweis mit dem Skalarprodukt.
+In (b) mit dem Cosinussatz gerechnet ($\cos\alpha = \frac{37 + 29 - 32}{2 \sqrt{37} \sqrt{29}}$): richtig, aber nicht der verlangte Weg — beide Zeilen (b) 0, mit Hinweis.
+Cosinus vorgerundet: $0.52$ gibt $\approx 58.67^\circ$ — ausserhalb von $0.05^\circ$, Winkelzeile 0; $0.519$ gibt $\approx 58.73^\circ$ — zählt.}
+\end{lpaufgabe}
+
+\needspace{9\baselineskip}
+\begin{lpaufgabe}{G6}{Quader im Koordinatensystem}{4 P}
+\begin{raster}
+\rzeile{(a) Raumdiagonale}{1\A}{$G(4 \mid 8 \mid 1)$, $\vv{AG} = \vk{4 \\ 8 \\ 1}$, $|\vv{AG}| = \sqrt{16 + 64 + 1} = \sqrt{81} = 9$. Vektor und Länge nötig.}
+\rzeile{(b) Winkel}{1}{$\vv{AD} = \vk{0 \\ 8 \\ 0}$, $\vv{AG} \cdot \vv{AD} = 64$, $|\vv{AD}| = 8$: $\cos\varphi = \dfrac{64}{9 \cdot 8} = \dfrac{8}{9} = 0.88888\ldots$, $\varphi \approx 27.27^\circ$. Folgepunkt zum eigenen $\vv{AG}$ aus (a).}
+\rzeile{(c) rechter Winkel bei $D$}{1}{Vektoren von $D$ weg: $\vv{DA} = \vk{0 \\ -8 \\ 0}$, $\vv{DG} = \vk{4 \\ 0 \\ 1}$; $\vv{DA} \cdot \vv{DG} = 0 + 0 + 0 = 0$. Beide Vektoren und das Produkt nötig.}
+\rzeile{(d) zweiter Weg}{1}{Im Dreieck $ADG$ (rechter Winkel bei $D$) ist $AD = 8$ die Ankathete und $AG = 9$ die Hypotenuse: $\cos\varphi = \dfrac{8}{9}$, $\varphi \approx 27.27^\circ$. Gleichwertig mit $DG = \sqrt{17} \approx 4.12$: $\tan\varphi = \dfrac{\sqrt{17}}{8}$ oder $\sin\varphi = \dfrac{\sqrt{17}}{9}$. Ansatz im Dreieck und Wert nötig; Folgepunkt zur eigenen Länge aus (a).}
+\end{raster}
+\fehler{$G$ falsch (z.\,B. $(4 \mid 8 \mid 0)$, die Bodenecke $C$): Zeile (a) 0; (b), (c) und (d) zählen als Folgepunkte, wenn mit dem eigenen Punkt richtig gerechnet ist (hier $\varphi \approx 26.57^\circ$) $\to$ höchstens 3 von 4\,P.
+In (b) der Winkel zur Kante $AB$ ($\cos\varphi = \frac{4}{9}$, $\approx 63.61^\circ$) oder zur Kante $AE$ ($\frac{1}{9}$, $\approx 83.62^\circ$): Zeile (b) 0.
+In (b) $\cos\varphi = \frac{8}{9}$ nur aus dem rechtwinkligen Dreieck, ohne Skalarprodukt: Zeile (b) 0 — dieser Weg gehört zu (d).
+Cosinus vorgerundet: $0.89$ gibt $\approx 27.13^\circ$ — ausserhalb von $0.05^\circ$, Zeile 0; $0.889$ gibt $\approx 27.25^\circ$ — zählt.
+In (c) $\vv{AD}$ statt $\vv{DA}$ (ein Pfeil zeigt zur Ecke hin): Das Produkt ist ebenfalls $0$, die Zeile zählt — mit dem Hinweis, dass beide Vektoren in $D$ beginnen sollen (bei jedem anderen Winkel entstünde so der Nebenwinkel).
+In (c) «man sieht es am Quader» ohne Rechnung: Zeile (c) 0.
+In (d) noch einmal das Skalarprodukt: Zeile (d) 0 — verlangt ist der Weg über das rechtwinklige Dreieck.}
+\end{lpaufgabe}
+
+\needspace{12\baselineskip}
+\section*{4 · Selbsteinschätzung}
+\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule
+22 – 25 P & Die Teile dieses Tests sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).\\
+17 – 21 P & Den schwächsten Teil nochmals: Simulation und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.\\
+12 – 16 P & Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.\\
+0 – 11 P & Zurück zu Kapitel 1 und von dort der Reihe nach weiter.\\\midrule
+\multicolumn{2}{@{}p{\linewidth}@{}}{\small\textbf{Aufgabe $\to$ Kapitel:} G1 $\to$ Kapitel 1; G2 $\to$ Kapitel 2; G3 $\to$ Kapitel 4; G4 $\to$ Kapitel 3; G5 $\to$ Kapitel 5; G6 $\to$ Kapitel 5 (und 3)}\\\bottomrule
+\end{tabularx}
+\end{document}

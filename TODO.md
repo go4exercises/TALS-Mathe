@@ -2141,3 +2141,40 @@ Fachliche Fehler: keine. Umgesetzt (Seite): allgemeiner Geradenpunkt F vor dem V
 - [ ] Vorschlag Gesamttest G6 (b): Raster gibt für den Weg über das Minimum von |PF|² 0 P in der Zeile «Lotbedingung», der KI-Auftrag sagt «andere richtige Wege zählen voll». → Halbsatz «ausser wo die Aufgabe das Verfahren vorschreibt».
 - [ ] Vorschlag Gesamttest: 45 min eher knapp, 50 min wären sicherer.
 - [ ] Übungen «Dieselbe Gerade?», «Lage», «Schnittpunkt», «Schnittwinkel» setzen g und h am Handy weiterhin nebeneinander (klein, lesbar); dasselbe dürfte Ebenen, Skalarprodukt und Vektoren treffen.
+
+## Prüfung Skalarprodukt, SP 4.3b (27.12.2026)
+
+`leitprogramme/skalarprodukt.html` (neu; Quelle `scripts/lp/skalarprodukt/`), geprüft nach `/lp-pruefung` mit drei
+unabhängigen Agenten: 2 HOCH · 27 MITTEL · 35 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, zehn Clips, Musterlösung und Raster).
+
+**Behoben 27.12.2026** (Bau-Agent): beide HOCH-Befunde und alle MITTEL bis auf zwei am gemeinsamen Abspieler. Neu 265 min
+(≈ 6 Lektionen), Gesamttest 25 P / 45 min (Teil A ohne Rechner 13 P, Teil B 12 P), 14 Übungstypen.
+
+### HOCH
+- [x] Ziehen mit dem Finger brach nach 1–4 Bewegungen ab (`touch-action:none` nur auf dem Griff): mit dem Finger waren 3 von 23 Leistenaufgaben lösbar. → Regel auf dem `<svg>`; `pruef-sims.mjs` löst alle 23 mit echtem Touch bei 360 px, Gegenprobe fällt durch.
+- [x] Bewertungsraster widersprach sich beim vorgerundeten Cosinus. → eine Regel in Anleitung, KI-Auftrag und Raster: Winkel zählt bei höchstens 0.05° Abweichung.
+
+### MITTEL (Auswahl)
+- [x] Festhalten 3 und Kontrollclip Winkel begründeten «Cosinus grösser als 1» falsch (vergessene Wurzeln machen den Nenner grösser). → richtiggestellt (fehlender Betrag, addierte Beträge); Frage 5 neu gesprochen.
+- [x] 0° hiess «spitz», 180° «stumpf». → «gleich gerichtet», «entgegengesetzt».
+- [x] Bild sprang beim Ziehen (Formelzeile änderte ihre Höhe), 7 von 12 Zügen ein Kästchen daneben. → feste Höhe, 0 daneben.
+- [x] Leistenaufgaben mit ✓ ohne erfüllten Wortlaut oder halb gelöst durch den Startwert; Leistenaufgaben waren Clip-Beispiele.
+- [x] «Über Kreuz multipliziert» gab in 12–16 % der Würfe das richtige Ergebnis. → solche Würfe verworfen, `pruef-eigen.mjs` zählt mit.
+- [x] Kontrollclip Figuren Frage 5: Bild zeigte ein Quadrat, «Quadrat» galt als falsch. → echtes Rechteck. Kontrollclip Winkel Frage 2: 90° ablesbar. → neue Vektoren, neu gesprochen.
+- [x] Clip «projektion»: «Dreht b», der Pfeil schrumpfte. → dreht mit fester Länge. 15 Ergebnisse über 2 s vor dem Ton. → auf das Wort.
+- [x] Gesamttest: drei Kapitelziele ohne Aufgabe, zu wenig neue Bauart (neu rund 9 von 25 P), Cosinussatz als anderer Weg ungeregelt («mit dem Skalarprodukt» steht jetzt in den Aufgaben), G4 (c) druckte das Ergebnis von (d).
+
+### Entschieden (Hauptagent)
+- [x] Klickfragen bleiben mit Toleranz 0.9: 386 Tipps bei 1600 und 390 px richtig gewertet, kein Nachbar-Gitterpunkt zählt.
+- [x] Angeschnittener Anlaut einiger Fragetöne (Whisper «Wilde» statt «Bilde»): an der Hüllkurve nicht bestätigt, nichts neu erzeugt.
+
+### Offen
+- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-winkel Szenen «Frage 2» und «Frage 5», Frageton zu Frage 2. Whisper hört durchgehend «Skalaprodukt».
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Abspieler: Eingabe ohne Maus nimmt «−1» mit typografischem Minus und «- 1» nicht an, `inputmode="decimal"` bietet auf iOS kein Minus; am Handy Knöpfe 13 px hoch, Klickziele 29–33 px.
+- [ ] NIEDRIG, nicht behoben: Seite N4 (teilweise), N11, N12; Clips N2, N3, N11 (neuer Ton), N4, N8, N9, N13; PDFs: Quader in G6 ohne Skizze.
+
+### Themenseite s4-3b (gemeldet, nicht geändert)
+- [ ] Die Vorzeichentabelle ordnet 0° und 180° keinem eigenen Fall zu.

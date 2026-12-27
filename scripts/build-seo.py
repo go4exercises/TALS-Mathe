@@ -560,6 +560,12 @@ SEITEN = {
    titel='Leitprogramm Kugel und zusammengesetzte Körper (SP 4.2c)',
    beschreibung='Leitprogramm zur Kugel: Volumen mit Cavalieri, Oberfläche, Radius zurückrechnen, Kappe, Segment und Sektor, zusammengesetzte Körper, Ähnlichkeit und Dichte.',
    themen=['Mathematik', 'Kugel', 'Kugelvolumen', 'Kugeloberfläche', 'Cavalieri', 'Kugelkappe', 'Kugelsegment', 'Kugelsektor', 'zusammengesetzte Körper', 'Dichte', 'Leitprogramm']),
+ 'leitprogramme/skalarprodukt.html': dict(
+   ort='Leitprogramm · Skalarprodukt',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Skalarprodukt (SP 4.3b)',
+   beschreibung='Leitprogramm zum Skalarprodukt: Komponentenformel, Länge mal Schatten, Winkel zwischen Vektoren, Normalprojektion, Arbeit und Winkel in Figuren, mit Clips.',
+   themen=['Mathematik', 'Skalarprodukt', 'Zwischenwinkel', 'senkrechte Vektoren', 'Normalprojektion', 'Arbeit', 'Cosinussatz', 'Winkel im Dreieck', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',

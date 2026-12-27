@@ -450,6 +450,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Pyramiden, Kegel und Stümpfe', 'thema'),
     ('leitprogramme/kugel.html', '▤',
      'Leitprogramm Kugel und zusammengesetzte Körper', 'thema'),
+    ('leitprogramme/skalarprodukt.html', '▤',
+     'Leitprogramm Skalarprodukt', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',
