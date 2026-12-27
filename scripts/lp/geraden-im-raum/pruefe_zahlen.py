@@ -292,7 +292,9 @@ for m in re.finditer(r'\\begin\{lpaufgabe\}\{(G\d)\}\{[^}]*\}\{(\d+) P\}(.*?)\\e
     ok(raster[-1] == int(m.group(2)), 'Raster %s: %d Punkte in den Zeilen, %s im Kopf' % (m.group(1), raster[-1], m.group(2)))
 ok(raster == kopf, 'Raster und Test: %s / %s' % (raster, kopf))
 ok('/ 28' in test and 'von 28' in paket and '25 – 28 P' in paket and '25 – 28 P' in seite and '28 Punkte' in seite and '24' not in re.sub(r'19 – 24 P', '', paket[paket.index('Selbsteinsch'):]), 'Gesamtpunktzahl 28 überall')
-ok('45 Minuten' in test and '45 min' in seite and 'rund 280 Minuten' in seite and '35 min · 24' not in seite, 'Zeiten: Gesamttest 45 min, Summe 280 min')
+ok('50 Minuten' in test and '45 Minuten' not in test and '≈ 50 min · 28 Punkte' in seite and 'Rund 50 Minuten' in seite and 'rund 285 Minuten' in seite
+   and '280' not in re.sub(r'viewBox="[^"]*"', '', seite[seite.index('Planung (Minuten)'):seite.index('Planung (Minuten)') + 1500])
+   and 10 + 40 + 40 + 65 + 35 + 45 + 50 == 285, 'Zeiten: Gesamttest 50 min, Summe 285 min')
 
 # ════════════════ (5) Kontrollclips
 for k, d in clips.items():

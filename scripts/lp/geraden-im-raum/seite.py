@@ -544,10 +544,10 @@ gt = f'''
     <section class="kap" id="gesamttest">
       <div class="gesamt">
         <div class="gesamt-kopf">
-          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3 · K1–K2</span><span class="zeit">≈ 45 min · 28 Punkte</span></div>
+          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3 · K1–K2</span><span class="zeit">≈ 50 min · 28 Punkte</span></div>
           <h2 id="gesamttest-titel">Gesamttest</h2>
           <div class="pdf-weg">
-            <div class="pdf-schritt"><span class="nr">1</span><div><b>Lösen</b> — auf Papier, mit Rechenweg. Rund 45 Minuten. Teil A (G1–G4) ohne Taschenrechner: Der Lehrplan verlangt numerisch einfache Fälle «ohne Hilfsmittel». Teil B (G5–G6) mit Taschenrechner.<br>
+            <div class="pdf-schritt"><span class="nr">1</span><div><b>Lösen</b> — auf Papier, mit Rechenweg. Rund 50 Minuten. Teil A (G1–G4) ohne Taschenrechner: Der Lehrplan verlangt numerisch einfache Fälle «ohne Hilfsmittel». Teil B (G5–G6) mit Taschenrechner.<br>
               <a class="pdf-knopf" href="{PDF}gesamttest.pdf" download>⬇ Gesamttest (PDF)</a></div></div>
             <div class="pdf-schritt"><span class="nr">2</span><div><b>Bewerten lassen</b> — mit dem Punkteraster im Bewertungspaket selbst, zusammen mit einer Lehrperson, oder wahlweise von einer KI. Für den KI-Weg die Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem Paket hochladen. Das Paket enthält die Musterlösung: erst nach dem Lösen öffnen.<br>
               <a class="pdf-knopf" href="{PDF}bewertungspaket.pdf" download>⬇ Bewertungspaket (PDF)</a></div></div>
@@ -596,8 +596,8 @@ oben = '''<div id="nav-root"></div>
        3  Gegenseitige Lage                     K1          65   Clip 4 · Tüfteln 9 · Kontrolle 4 · Festhalten 8 · Üben 18 · Aufgaben 22 (15 P)
        4  Schnittwinkel                         K2          35   Clip 3 · Tüfteln 7 · Kontrolle 4 · Festhalten 4 · Üben 7 · Aufgaben 10 (12 P)
        5  Abstand Punkt–Gerade                  K2          45   Clip 3 · Tüfteln 8 · Kontrolle 4 · Festhalten 6 · Üben 12 · Aufgaben 12 (12 P)
-       ✓  Gesamttest (28 P)                                 45
-       Summe 280 min — sechs bis sieben Lektionen (Durchsicht 27.12.2026: Kapitel 3 mit mindestens sechs von Hand
+       ✓  Gesamttest (28 P)                                 50
+       Summe 285 min — sechs bis sieben Lektionen (Durchsicht 27.12.2026: Kapitel 3 mit mindestens sechs von Hand
        gelösten Gleichungssystemen und der Gesamttest waren zu knapp gerechnet).
 
      Abgrenzung. Vorwissen aus den Leitprogrammen Vektoren in Komponenten (SP 4.3a: Ortsvektor,
@@ -633,7 +633,7 @@ oben = '''<div id="nav-root"></div>
     <div>
       <p class="marke">begreifbar.ch · Leitprogramm</p>
       <h1>Geraden in Ebene und Raum</h1>
-      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Fünf Kapitel, dazu Vorwissen und Gesamttest — zusammen rund 280 Minuten.</p>
+      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Fünf Kapitel, dazu Vorwissen und Gesamttest — zusammen rund 285 Minuten.</p>
     </div>
     <div class="kopf-rechts">
       <button class="themenschalter" type="button" id="themenschalter">Dunkel / Hell</button>
@@ -704,7 +704,7 @@ unten = '''
 </div>
 </div>
 '''
-# Zeiten: Vorwissen 10 · K1 40 · K2 40 · K3 65 · K4 35 · K5 45 · Gesamttest 45 = 280 min
+# Zeiten: Vorwissen 10 · K1 40 · K2 40 · K3 65 · K4 35 · K5 45 · Gesamttest 50 = 285 min
 body = oben + k0 + k1 + k2 + k3 + k4 + k5 + gt + unten
 # Ein Satzzeichen direkt hinter einer Formel bleibt an ihr (sonst steht es allein auf der nächsten Zeile).
 body = re.sub(r'(\\\((?:(?!\\\(|\\\))[^<>]){1,80}\\\))([.,;:!?])(?=[\s<])', r'<span class="nb">\1\2</span>', body)
