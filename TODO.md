@@ -2134,3 +2134,10 @@ Fachliche Fehler: keine. Umgesetzt (Seite): Grund für den Ring «aussen r, inne
 - [ ] Vorschlag Gesamttest G3: «in jeder Zeile einer» passt nicht zum Druck (beide Rechnungen auf einer Zeile); typischer Fehler 20 310.83 cm³ entsteht nur mit ungerundetem Radius, mit 16.93 sind es 20 326.35 — beide nennen; «mit gerundetem Zwischenwert» als genannter Fehler nicht geregelt.
 - [ ] Vorschlag Gesamttest: 35 min sind knapp, eher «rund 40 Minuten»; Seite 1 zu zwei Dritteln leer.
 - [ ] Sprechtext «so hoch wie breit» in `s4-2c-lp-volumen` und `-kontrolle-volumen` (bei nächster Neuvertonung «so hoch wie sein Radius»).
+
+### check-quali Geraden in Ebene und Raum (27.12.2026)
+Fachliche Fehler: keine. Umgesetzt (Seite): allgemeiner Geradenpunkt F vor dem Vektor PF im Festhalten 5; «parallel oder identisch» bei φ = 0°; Simulation 4 Aufgabe 6 «dieselbe Richtung wie g» statt «parallel» (die Geraden fallen zusammen); Diagnose der Übung «Lotfusspunkt»; «Vogel» statt «Segelflieger» mit 3–9 m/s; abgesetzte Formeln mit mehreren Gleichungen stehen am Handy untereinander statt geschrumpft (Helfer `paar()`).
+- [ ] Vorschlag Gesamttest G5 (b): «Bei welchen Geradenpaaren …» ist unscharf (es hängt von den gewählten Richtungsvektoren ab). → «Woran erkennt Tim an u · v, ob …».
+- [ ] Vorschlag Gesamttest G6 (b): Raster gibt für den Weg über das Minimum von |PF|² 0 P in der Zeile «Lotbedingung», der KI-Auftrag sagt «andere richtige Wege zählen voll». → Halbsatz «ausser wo die Aufgabe das Verfahren vorschreibt».
+- [ ] Vorschlag Gesamttest: 45 min eher knapp, 50 min wären sicherer.
+- [ ] Übungen «Dieselbe Gerade?», «Lage», «Schnittpunkt», «Schnittwinkel» setzen g und h am Handy weiterhin nebeneinander (klein, lesbar); dasselbe dürfte Ebenen, Skalarprodukt und Vektoren treffen.

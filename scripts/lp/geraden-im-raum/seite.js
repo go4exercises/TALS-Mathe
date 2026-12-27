@@ -490,8 +490,8 @@
         aufl: 'Der Winkel zwischen den Vektoren springt von \\(135°\\) auf \\(45°\\); der Schnittwinkel bleibt \\(45°\\). \\(\\vec{v}\\) und \\(-\\vec{v}\\) beschreiben dieselbe Gerade.' },
       { text: 'Stell einen Schnittwinkel zwischen \\(80°\\) und \\(90°\\) ein, der nicht genau \\(90°\\) ist.', ok: function(s){ return !s.nul && s.phi > 80 && s.phi < 90 - 1e-9; },
         aufl: 'Das Skalarprodukt ist dann nahe bei null, aber nicht null — zum Beispiel \\(1\\) oder \\(-1\\).' },
-      { text: 'Stell \\(h\\) parallel zu \\(g\\) ein. Was zeigt die Anzeige?', ok: function(s){ return !s.nul && kollinear(U, s.v); },
-        aufl: 'Schnittwinkel \\(0°\\): Die Geraden haben dieselbe Richtung. Der Winkel zwischen den Vektoren ist \\(0°\\) oder \\(180°\\), je nachdem, ob \\(\\vec{v}\\) gleich oder entgegengesetzt zeigt.' }
+      { text: 'Gib \\(h\\) dieselbe Richtung wie \\(g\\). Was zeigt die Anzeige?', ok: function(s){ return !s.nul && kollinear(U, s.v); },
+        aufl: 'Schnittwinkel \\(0°\\): Die Richtungsvektoren sind kollinear. Weil hier beide Geraden durch den Ursprung gehen, fallen sie zusammen; mit einem anderen Stützpunkt wären sie echt parallel. Der Winkel zwischen den Vektoren ist \\(0°\\) oder \\(180°\\), je nachdem, ob \\(\\vec{v}\\) gleich oder entgegengesetzt zeigt.' }
     ], sim);
     zeichnen();
   })();
@@ -543,7 +543,7 @@
       { text: 'Fall B: Stell den Lotfusspunkt ein.', ok: function(s){ return s.k === 2 && gl(s.sp, 0); },
         aufl: '\\(t = 4\\), \\(F(3 \\mid 2)\\), Abstand \\(\\sqrt{20} \\approx 4.47\\).' },
       { text: 'Fall B: Stell ein \\(t\\) ein, bei dem \\(|\\overrightarrow{PF}|\\) genau \\(5\\) ist.', ok: function(s){ return s.k === 2 && gl(s.d, 5); },
-        aufl: 'Es gibt zwei solche Punkte, bei \\(t = 3\\) und bei \\(t = 5\\) — gleich weit vom Lotfusspunkt bei \\(t = 4\\) entfernt. Mit \\(P\\) und \\(F\\) bildet jeder ein rechtwinkliges Dreieck.' },
+        aufl: 'Es gibt zwei solche Punkte, bei \\(t = 3\\) und bei \\(t = 5\\) — gleich weit vom Lotfusspunkt bei \\(t = 4\\) entfernt. Mit \\(P\\) und dem Lotfusspunkt bildet jeder ein rechtwinkliges Dreieck.' },
       { text: 'Fall C: Stell den Lotfusspunkt ein.', ok: function(s){ return s.k === 3 && gl(s.sp, 0); },
         aufl: '\\(t = 1.5\\), \\(F(2 \\mid 0)\\), Abstand \\(\\sqrt{5} \\approx 2.24\\). Der Parameter muss keine ganze Zahl sein.' },
       { text: 'Fall C: Das Skalarprodukt soll <b>positiv</b> sein und \\(|\\overrightarrow{PF}|\\) kleiner als \\(3\\).', ok: function(s){ return s.k === 3 && s.sp > 1e-9 && s.d < 3; },
@@ -689,7 +689,7 @@
             var v = basis.map(function(x){ return x * zufall([1, 1, -1]); }), a = vek(n, -9, 9).map(function(x){ return x * (n === 2 ? 5 : 2); });
             var T = zufall([2, 3, 4, 5, 6]), w = norm(basis), P = vadd(a, v, T), su = v.reduce(function(s, x){ return s + x; }, 0), sb = basis.reduce(function(s, x){ return s + x; }, 0);
             if (gl(su, w) || null_(a)) continue;
-            var ding = zufall(n === 2 ? [['Ein Schiff', 'es'], ['Ein Roboter', 'er'], ['Ein Velo', 'es']] : [['Eine Drohne', 'sie'], ['Ein Ballon', 'er'], ['Ein Segelflieger', 'er']]);
+            var ding = zufall(n === 2 ? [['Ein Schiff', 'es'], ['Ein Roboter', 'er'], ['Ein Velo', 'es']] : [['Eine Drohne', 'sie'], ['Ein Ballon', 'er'], ['Ein Vogel', 'er']]);
             return { n: n, a: a, v: v, T: T, w: w, P: P, su: su, sb: sb, schluessel: [gkey(a, v)], muster: 'Ort ' + felder('p', n) + ';   Tempo {w} m/s',
               text: ding[0] + ' bewegt sich geradlinig: \\(\\vec{r}(t) = ' + sv(a) + ' + t' + sv(v) + '\\) (Längen in m, \\(t\\) in s). Wo ist ' + ding[1] + ' nach \\(' + T + '\\) Sekunden, und wie schnell ist ' + ding[1] + '?' };
           } },
@@ -944,7 +944,7 @@
           if (gl(e.t, A.t) && fOk) return null;
           if (gl(e.t, A.t) && gleich(f, A.P)) return 'Der Parameterwert stimmt. \\(F\\) ist aber nicht \\(P\\): Der Lotfusspunkt liegt auf der Geraden — setz \\(t\\) in \\(g\\) ein.';
           if (gl(e.t, A.t)) return 'Der Parameterwert stimmt. Für \\(F\\): \\(t\\) in die Geradengleichung einsetzen.';
-          if (A.t !== 0 && gl(e.t, -A.t)) return 'Der Betrag von \\(t\\) stimmt, das Vorzeichen nicht. Prüf \\(\\overrightarrow{PF}\\): Spitze \\(F\\) minus Anfang \\(P\\), und lös die Gleichung nochmals auf.';
+          if (A.t !== 0 && gl(e.t, -A.t)) return 'Der Betrag von \\(t\\) stimmt, das Vorzeichen nicht. Lös die Lotbedingung nochmals nach \\(t\\) auf: Wechselt die Zahl die Seite, wechselt ihr Vorzeichen.';
           return 'Stell die Lotbedingung auf: \\(F\\) ist der allgemeine Geradenpunkt, \\(\\overrightarrow{PF} = F - P\\), und \\(\\overrightarrow{PF} \\cdot \\vec{u} = 0\\). Das ist eine Gleichung für \\(t\\).'; },
         loesung: function(A){
           var pf = [0, 1].map(function(i){ return zeile(A.a[i] - A.P[i], A.u[i], 't'); });

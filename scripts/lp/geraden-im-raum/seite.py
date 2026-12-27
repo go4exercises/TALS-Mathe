@@ -237,6 +237,11 @@ def G(name, A, u, par='t'):
     return r'%s\colon\ \vec{r} = %s + %s%s' % (name, v(*A), par, v(*u))
 
 
+def paar(a, b):
+    """Zwei Gleichungen untereinander: nebeneinander schrumpft die Zeile bei 360 px auf die halbe Schriftgrösse."""
+    return r'\begin{gathered} %s \\[5pt] %s \end{gathered}' % (a, b)
+
+
 TS = '../schwerpunkt/s4-3c-geraden.html'
 
 
@@ -263,7 +268,8 @@ fest1 = rf'''      <div class="festhalten">
           <p>\[g\colon\ \vec{{r}} = \vec{{r}}_A + t \cdot \vec{{u}}, \qquad t \in \mathbb{{R}}\]</p>
           <p>\(\vec{{r}}_A\) ist der <b>Stützvektor</b> (Ortsvektor des Stützpunkts \(A\)), \(\vec{{u}} \neq \vec{{0}}\) der <b>Richtungsvektor</b>, \(t\) der <b>Parameter</b>. Jeder Wert von \(t\) liefert genau einen Punkt: \(t = 0\) den Stützpunkt, \(t = 1\) einen Schritt weiter, negatives \(t\) die Gegenrichtung. In der Ebene haben die Vektoren zwei Komponenten, im Raum drei — sonst ändert sich nichts.</p>
           <p><b>Gerade durch zwei Punkte:</b> Stützpunkt \(A\), Richtungsvektor \(\overrightarrow{{AB}} = \vec{{r}}_B - \vec{{r}}_A\). Beispiel \(A{P(2, 5)}\), \(B{P(6, 3)}\):</p>
-          <p>\[\overrightarrow{{AB}} = {v(6, 3)} - {v(2, 5)} = {v(4, -2)} \qquad {G('g', (2, 5), (4, -2))}\]</p>
+          <p>\[\overrightarrow{{AB}} = {v(6, 3)} - {v(2, 5)} = {v(4, -2)}\]</p>
+          <p>\[{G('g', (2, 5), (4, -2))}\]</p>
           <p>\(t = 1\) gibt \(B\), \(t = 0.5\) die Mitte \({P(4, 4)}\) der Strecke \(AB\), \(t = 2\) den Punkt \({P(10, 1)}\) jenseits von \(B\).</p>
           <p><b>In der Ebene</b> gehört zum Richtungsvektor \((u_1 \mid u_2)\) mit \(u_1 \neq 0\) die Steigung \(m = \dfrac{{u_2}}{{u_1}}\) — hier \(m = -0.5\). Ist \(u_1 = 0\), läuft die Gerade parallel zur \(y\)-Achse; \(y = mx + q\) kann das nicht, die Parametergleichung schon.</p>
           <p><b>Bewegung:</b> Ist \(t\) die Zeit, beschreibt \(\vec{{r}}(t) = \vec{{r}}_0 + t \cdot \vec{{v}}\) eine geradlinige Bewegung mit konstantem Tempo \(|\vec{{v}}|\): In jeder Zeiteinheit kommt ein \(\vec{{v}}\) dazu.</p>
@@ -312,7 +318,7 @@ fest2 = rf'''      <div class="festhalten">
             <li>Dieses \(t\) in <b>allen</b> anderen Zeilen prüfen. Stimmen alle: \(P\) liegt auf \(g\). Widerspricht eine: \(P\) liegt nicht auf \(g\).</li>
           </ol>
           <p>Beispiel \({G('g', (5, 1, -2), (2, -3, 1))}\) und \(P{P(-1, 10, -5)}\):</p>
-          <p>\[5 + 2t = -1 \Rightarrow t = -3 \qquad 1 - 3t = 10 \Rightarrow t = -3 \qquad -2 + t = -5 \Rightarrow t = -3\]</p>
+          <p>\[\begin{{aligned}} 5 + 2t &= -1 &&\Rightarrow\ t = -3 \\ 1 - 3t &= 10 &&\Rightarrow\ t = -3 \\ -2 + t &= -5 &&\Rightarrow\ t = -3 \end{{aligned}}\]</p>
           <p>Dreimal dasselbe \(t\): \(P\) liegt auf \(g\).</p>
           <p><b>Nullkomponente:</b> Bei \({G('g', (1, 4, 2), (3, 0, -1))}\) lautet die zweite Zeile \(y = 4\) — ohne \(t\). Sie ist eine Bedingung an den Punkt: \({P(7, 4, 0)}\) erfüllt sie, und die anderen beiden Zeilen geben \(t = 2\). Ein Punkt mit \(y \neq 4\) liegt nie auf \(g\).</p>
           <p><b>Eine Gerade, viele Gleichungen.</b> Stützpunkt darf jeder Punkt der Geraden sein, Richtungsvektor jedes Vielfache (ausser dem Nullfachen). Diese drei Gleichungen beschreiben dieselbe Gerade:</p>
@@ -329,7 +335,7 @@ auf2 = test('t2', 'Aufgaben · Kapitel 2', 12, [
      rf'<p>\(P\): \(4 - 2t = -2 \Rightarrow t = 3\); \(-1 + t = 2 \Rightarrow t = 3\); \(3 + 2t = 9 \Rightarrow t = 3\). Dasselbe \(t\): \(P\) liegt auf \(g\).</p><p>\(Q\): \(4 - 2t = 0 \Rightarrow t = 2\); \(-1 + t = 1 \Rightarrow t = 2\); \(3 + 2t = 6 \Rightarrow t = 1.5\). Die dritte Zeile widerspricht: \(Q\) liegt nicht auf \(g\).</p>', ''),
     ('2b', 3, rf'Der Punkt \(P(10 \mid y \mid z)\) liegt auf \({G("g", (1, 2, -4), (3, -1, 2))}\). Bestimme \(y\) und \(z\).',
      rf'<p>Erste Zeile: \(1 + 3t = 10 \Rightarrow t = 3\).</p><p>\(y = 2 - 3 = -1\), \(z = -4 + 6 = 2\), also \(P{P(10, -1, 2)}\).</p>', ''),
-    ('2c', 3, rf'Gegeben ist \({G("g", (3, 1), (2, -4))}\). Welche der beiden Gleichungen beschreibt dieselbe Gerade? \[{G("h", (0, 7), (-1, 2), "s")} \qquad {G("k", (5, -2), (1, -2), "r")}\]',
+    ('2c', 3, rf'Gegeben ist \({G("g", (3, 1), (2, -4))}\). Welche der beiden Gleichungen beschreibt dieselbe Gerade? \[{paar(G("h", (0, 7), (-1, 2), "s"), G("k", (5, -2), (1, -2), "r"))}\]',
      rf'<p>Beide Richtungsvektoren sind Vielfache von \({v(2, -4)}\) (Faktoren \(-0.5\) und \(0.5\)). Es entscheidet die Punktprobe mit dem Stützpunkt:</p><p>\(h\): \(3 + 2t = 0 \Rightarrow t = -1.5\); \(1 - 4 \cdot (-1.5) = 7\) ✓ — \(h\) ist dieselbe Gerade wie \(g\).</p><p>\(k\): \(3 + 2t = 5 \Rightarrow t = 1\); \(1 - 4 = -3 \neq -2\) — \(k\) ist parallel zu \(g\), aber nicht dieselbe Gerade.</p>'
      + mini('<svg class="mini gross" data-fenster="-2,8,-5,9" data-linien="3,1,2,-4;5,-2,1,-2,2" data-punkte="3,1;0,7;5,-2" data-xm="1" data-ym="1"></svg>'), ''),
     ('2d', 3, rf'Gegeben ist \({G("g", (2, -3, 5), (0, 4, -1))}\). (i) Liegt \(P{P(2, 9, 2)}\) auf \(g\)? (ii) Warum kann kein Punkt mit \(x = 3\) auf \(g\) liegen? (iii) Gib eine zweite Gleichung derselben Geraden an — mit anderem Stützpunkt und anderem Richtungsvektor.',
@@ -369,9 +375,9 @@ fest3 = rf'''      <div class="tabhuelle">
         <div class="merk">
           <div class="titel">Gleichsetzen — mit zwei Parametern</div>
           <p>Die Reihenfolge ist fest: <b>zuerst die Richtungen</b>, dann Punktprobe oder Gleichsetzen. Beim Gleichsetzen bekommt jede Gerade ihren eigenen Parameter, \(t\) für \(g\) und \(s\) für \(h\). Beispiel:</p>
-          <p>\[{G('g', (0, 3, 1), (1, -1, 2))} \qquad {G('h', (5, 2, 4), (3, 1, -1), 's')}\]</p>
+          <p>\[{paar(G('g', (0, 3, 1), (1, -1, 2)), G('h', (5, 2, 4), (3, 1, -1), 's'))}\]</p>
           <p>Die Richtungsvektoren sind nicht kollinear. Zeilenweise gleichsetzen:</p>
-          <p>\[\text{{(I)}}\ \ t = 5 + 3s \qquad \text{{(II)}}\ \ 3 - t = 2 + s \qquad \text{{(III)}}\ \ 1 + 2t = 4 - s\]</p>
+          <p>\[\begin{{array}}{{lrcl}} \text{{(I)}} & t & = & 5 + 3s \\ \text{{(II)}} & 3 - t & = & 2 + s \\ \text{{(III)}} & 1 + 2t & = & 4 - s \end{{array}}\]</p>
           <p>(I) in (II): \(3 - 5 - 3s = 2 + s\), also \(s = -1\) und \(t = 2\). <b>Probe in (III):</b> \(1 + 4 = 5\) und \(4 + 1 = 5\) ✓. Die Geraden schneiden sich; \(t = 2\) in \(g\) gibt \(S{P(2, 1, 5)}\), \(s = -1\) in \(h\) denselben Punkt.</p>
           <p>Stünde bei \(h\) der Stützpunkt \({P(5, 2, 3)}\), blieben (I) und (II) gleich, aber (III) verlangte \(5 = 4\): Widerspruch, die Geraden wären <b>windschief</b>.</p>
           <p><b>In der Ebene</b> gibt es nur zwei Zeilen und zwei Unbekannte: Sind die Richtungsvektoren nicht kollinear, hat das System immer genau eine Lösung. Windschief gibt es dort nicht.</p>
@@ -385,15 +391,16 @@ fest3 = rf'''      <div class="tabhuelle">
           <p><b>Bahnen kreuzen sich — Fahrzeuge nicht unbedingt.</b> Bei Bewegungen ist der Parameter die Zeit. Die Bahnen schneiden sich, wenn es <i>irgendwelche</i> \(t\) und \(s\) gibt; zum Zusammenstoss kommt es nur, wenn beide zur <b>selben</b> Zeit am Schnittpunkt sind.</p>
         </div>
       </div>'''
+ROBOTER = (rf'\vec{{r}}_1(t) = {v(0, 2)} + t{v(2, 1)}', rf'\vec{{r}}_2(t) = {v(10, 0)} + t{v(-1, 3)}')
 auf3 = test('t3', 'Aufgaben · Kapitel 3', 15, [
-    ('3a', 3, rf'Berechne den Schnittpunkt der Geraden in der Ebene. \[{G("g", (-1, 4), (2, -3))} \qquad {G("h", (6, 4), (1, 2), "s")}\]',
+    ('3a', 3, rf'Berechne den Schnittpunkt der Geraden in der Ebene. \[{paar(G("g", (-1, 4), (2, -3)), G("h", (6, 4), (1, 2), "s"))}\]',
      rf'<p>(I) \(-1 + 2t = 6 + s\), (II) \(4 - 3t = 4 + 2s\). Aus (I): \(s = 2t - 7\). In (II): \(4 - 3t = 4 + 4t - 14\), also \(7t = 14\), \(t = 2\) und \(s = -3\).</p><p>\(t = 2\) in \(g\): \(S{P(3, -2)}\). Kontrolle mit \(s = -3\) in \(h\): \({P('6 - 3', '4 - 6')} = {P(3, -2)}\) ✓</p>'
      + mini('<svg class="mini gross" data-fenster="-3,8,-5,6" data-linien="-1,4,2,-3;6,4,1,2,2" data-punkte="3,-2,S" data-xm="1" data-ym="1"></svg>'), ''),
-    ('3b', 4, rf'Gegeben ist \({G("g", (1, 2, -1), (1, -2, 2))}\). Bestimme die Lage von \(g\) zu jeder der beiden Geraden. \[{G("h", (3, -1, 4), (-3, 6, -6), "s")} \qquad {G("k", (-1, 6, -5), (2, -4, 4), "r")}\]',
+    ('3b', 4, rf'Gegeben ist \({G("g", (1, 2, -1), (1, -2, 2))}\). Bestimme die Lage von \(g\) zu jeder der beiden Geraden. \[{paar(G("h", (3, -1, 4), (-3, 6, -6), "s"), G("k", (-1, 6, -5), (2, -4, 4), "r"))}\]',
      rf'<p>Beide Richtungsvektoren sind Vielfache von \({v(1, -2, 2)}\) (Faktoren \(-3\) und \(2\)): parallel oder identisch.</p><p>\(h\), Punktprobe mit \({P(3, -1, 4)}\): \(1 + t = 3 \Rightarrow t = 2\); \(2 - 2t = -1 \Rightarrow t = 1.5\). Widerspruch: \(g\) und \(h\) sind <b>echt parallel</b>.</p><p>\(k\), Punktprobe mit \({P(-1, 6, -5)}\): \(1 + t = -1 \Rightarrow t = -2\); \(2 + 4 = 6\) ✓; \(-1 - 4 = -5\) ✓. \(g\) und \(k\) sind <b>identisch</b>.</p>', ''),
-    ('3c', 4, rf'Bestimme die gegenseitige Lage. \[{G("g", (3, 0, -2), (1, 2, 1))} \qquad {G("h", (0, 4, 6), (2, -1, -3), "s")}\]',
+    ('3c', 4, rf'Bestimme die gegenseitige Lage. \[{paar(G("g", (3, 0, -2), (1, 2, 1)), G("h", (0, 4, 6), (2, -1, -3), "s"))}\]',
      rf'<p>Die Richtungsvektoren sind nicht kollinear (\(1 \cdot 2 = 2\), aber \(2 \cdot 2 \neq -1\)).</p><p>(I) \(3 + t = 2s\), (II) \(2t = 4 - s\), (III) \(-2 + t = 6 - 3s\). Aus (I): \(t = 2s - 3\). In (II): \(4s - 6 = 4 - s\), also \(s = 2\) und \(t = 1\).</p><p>Probe in (III): links \(-2 + 1 = -1\), rechts \(6 - 6 = 0\). Widerspruch: Die Geraden sind <b>windschief</b>.</p>', ''),
-    ('3d', 4, rf'Zwei Roboter fahren geradlinig durch eine Halle (Längen in m, \(t\) in s, beide starten bei \(t = 0\)): \[\vec{{r}}_1(t) = {v(0, 2)} + t{v(2, 1)} \qquad \vec{{r}}_2(t) = {v(10, 0)} + t{v(-1, 3)}\] (i) Wo kreuzen sich die Bahnen? (ii) Stossen die Roboter zusammen? Begründe. (iii) Wie weit sind sie zur Zeit \(t = 2\) voneinander entfernt?',
+    ('3d', 4, rf'Zwei Roboter fahren geradlinig durch eine Halle (Längen in m, \(t\) in s, beide starten bei \(t = 0\)): \[{paar(ROBOTER[0], ROBOTER[1])}\] (i) Wo kreuzen sich die Bahnen? (ii) Stossen die Roboter zusammen? Begründe. (iii) Wie weit sind sie zur Zeit \(t = 2\) voneinander entfernt?',
      rf'<p>(i) Bahnen gleichsetzen, mit \(t\) und \(s\): \(2t = 10 - s\) und \(2 + t = 3s\). Aus der zweiten: \(t = 3s - 2\); eingesetzt: \(6s - 4 = 10 - s\), also \(s = 2\), \(t = 4\). Kreuzungspunkt \({P(8, 6)}\).</p><p>(ii) Nein: Roboter 1 ist nach \(4\) s dort, Roboter 2 schon nach \(2\) s.</p><p>(iii) \(t = 2\): Roboter 1 bei \({P(4, 4)}\), Roboter 2 bei \({P(8, 6)}\). Abstand \(\sqrt{{4^2 + 2^2}} = \sqrt{{20}} \approx 4.47\) m.</p>', ''),
 ])
 k3 = kapitel(3, 'lage', 'Gegenseitige Lage zweier Geraden', 'K1', 65,
@@ -419,12 +426,12 @@ fest4 = rf'''      <div class="festhalten">
           <div class="titel">Schnittwinkel zweier Geraden</div>
           <p>Schneiden sich zwei Geraden, entstehen an der Kreuzung zwei Winkel, die sich zu \(180^\circ\) ergänzen. Der <b>Schnittwinkel</b> \(\varphi\) ist der kleinere: \(0^\circ \leq \varphi \leq 90^\circ\). Er hängt nur von den Richtungsvektoren ab:</p>
           <p>\[\cos\varphi = \frac{{|\vec{{u}} \cdot \vec{{v}}|}}{{|\vec{{u}}| \cdot |\vec{{v}}|}}\]</p>
-          <p>Der <b>Betrag im Zähler</b> sorgt dafür, dass der Kosinus nicht negativ wird — also \(\varphi \leq 90^\circ\). Ohne Betrag liefert die Formel den Winkel zwischen den Vektoren, und der liegt zwischen \(0^\circ\) und \(180^\circ\): Zeigt ein Richtungsvektor «rückwärts», ist er stumpf. Für die Gerade ist es gleich, ob \(\vec{{v}}\) oder \(-\vec{{v}}\) in der Gleichung steht.</p>
+          <p>Der <b>Betrag im Zähler</b> sorgt dafür, dass der Kosinus nicht negativ wird — also \(\varphi \leq 90^\circ\). Ohne Betrag liefert die Formel den Winkel zwischen den Vektoren, und der liegt zwischen \(0^\circ\) und \(180^\circ\): Zeigt ein Richtungsvektor «rückwärts», ist dieser Winkel stumpf. Für die Gerade ist es gleich, ob \(\vec{{v}}\) oder \(-\vec{{v}}\) in der Gleichung steht.</p>
           <p>Beispiel im Raum, \(\vec{{u}} = {v(1, 2, 2)}\) und \(\vec{{v}} = {v(-2, 1, -2)}\):</p>
           <p>\[\vec{{u}} \cdot \vec{{v}} = -2 + 2 - 4 = -4 \qquad |\vec{{u}}| = |\vec{{v}}| = \sqrt{{9}} = 3\]</p>
           <p>\[\cos\varphi = \frac{{|-4|}}{{3 \cdot 3}} = \frac{{4}}{{9}} \qquad \varphi \approx 63.61^\circ\]</p>
           <p>Ohne den Betrag stünde \(-\frac{{4}}{{9}}\) da, und der Rechner lieferte \(116.39^\circ\) — den Winkel zwischen den Vektoren. Der Schnittwinkel ist seine Ergänzung auf \(180^\circ\).</p>
-          <p><b>Sonderfälle:</b> \(\vec{{u}} \cdot \vec{{v}} = 0\) heisst \(\varphi = 90^\circ\) — die Geraden stehen <b>senkrecht</b> aufeinander, ganz ohne Rechner. Kollineare Richtungsvektoren geben \(\varphi = 0^\circ\).</p>
+          <p><b>Sonderfälle:</b> \(\vec{{u}} \cdot \vec{{v}} = 0\) heisst \(\varphi = 90^\circ\) — die Geraden stehen <b>senkrecht</b> aufeinander, ganz ohne Rechner. Kollineare Richtungsvektoren geben \(\varphi = 0^\circ\): Die Geraden sind dann parallel oder identisch.</p>
           <p>Der Rechner muss im Gradmass stehen (Kopfzeile <b>DEG</b>).</p>
         </div>
         <div class="warn">
@@ -434,9 +441,9 @@ fest4 = rf'''      <div class="festhalten">
         </div>
       </div>'''
 auf4 = test('t4', 'Aufgaben · Kapitel 4', 12, [
-    ('4a', 3, rf'Berechne den Schnittwinkel (zwei Dezimalen). \[{G("g", (1, 2), (3, -2))} \qquad {G("h", (1, 2), (1, 5), "s")}\]',
+    ('4a', 3, rf'Berechne den Schnittwinkel (zwei Dezimalen). \[{paar(G("g", (1, 2), (3, -2)), G("h", (1, 2), (1, 5), "s"))}\]',
      rf'<p>\(\vec{{u}} \cdot \vec{{v}} = 3 - 10 = -7\), \(|\vec{{u}}| = \sqrt{{13}}\), \(|\vec{{v}}| = \sqrt{{26}}\)</p><p>\(\cos\varphi = \dfrac{{|-7|}}{{\sqrt{{13}} \cdot \sqrt{{26}}}} = \dfrac{{7}}{{\sqrt{{338}}}}\), also \(\varphi \approx 67.62^\circ\).</p>', ''),
-    ('4b', 3, rf'Die Geraden schneiden sich im gemeinsamen Stützpunkt. Berechne den Schnittwinkel; die Beträge findest du ohne Rechner. \[{G("g", (2, 0, 1), (2, 2, 1))} \qquad {G("h", (2, 0, 1), (1, -4, 8), "s")}\]',
+    ('4b', 3, rf'Die Geraden schneiden sich im gemeinsamen Stützpunkt. Berechne den Schnittwinkel; die Beträge findest du ohne Rechner. \[{paar(G("g", (2, 0, 1), (2, 2, 1)), G("h", (2, 0, 1), (1, -4, 8), "s"))}\]',
      rf'<p>\(\vec{{u}} \cdot \vec{{v}} = 2 - 8 + 8 = 2\), \(|\vec{{u}}| = \sqrt{{9}} = 3\), \(|\vec{{v}}| = \sqrt{{81}} = 9\)</p><p>\(\cos\varphi = \dfrac{{2}}{{27}}\), also \(\varphi \approx 85.75^\circ\).</p>', ''),
     ('4c', 3, rf'(i) Zeig ohne Rechner, dass zwei Geraden mit den Richtungsvektoren \({v(6, -3)}\) und \({v(2, 4)}\) senkrecht aufeinander stehen. (ii) Für welches \(k\) stehen Geraden mit den Richtungsvektoren \(\begin{{pmatrix}} 4 \\ k \\ -2 \end{{pmatrix}}\) und \({v(3, 2, 5)}\) senkrecht aufeinander?',
      rf'<p>(i) \(6 \cdot 2 + (-3) \cdot 4 = 12 - 12 = 0\): senkrecht.</p><p>(ii) \(4 \cdot 3 + k \cdot 2 + (-2) \cdot 5 = 2k + 2 = 0\), also \(k = -1\).</p>', ''),
@@ -471,14 +478,15 @@ fest5 = rf'''      <div class="festhalten">
             <li>\(t\) in \(g\) einsetzen gibt \(F\); der <b>Abstand</b> ist \(d = |\overrightarrow{{PF}}|\).</li>
           </ol>
           <p>Beispiel im Raum, \({G('g', (1, 0, 2), (2, 1, -2))}\) und \(P{P(8, -1, 4)}\):</p>
+          <p>Allgemeiner Geradenpunkt: \(F(1 + 2t \mid t \mid 2 - 2t)\). Davon \(P\) abziehen:</p>
           <p>\[\overrightarrow{{PF}} = \begin{{pmatrix}} 1 + 2t - 8 \\ t + 1 \\ 2 - 2t - 4 \end{{pmatrix}} = \begin{{pmatrix}} 2t - 7 \\ t + 1 \\ -2t - 2 \end{{pmatrix}}\]</p>
-          <p>\[\overrightarrow{{PF}} \cdot \vec{{u}} = 2(2t - 7) + (t + 1) - 2(-2t - 2) = 9t - 9 = 0 \quad\Rightarrow\quad t = 1\]</p>
+          <p>\[\begin{{aligned}} \overrightarrow{{PF}} \cdot \vec{{u}} &= 2(2t - 7) + (t + 1) - 2(-2t - 2) \\ &= 9t - 9 = 0 \quad\Rightarrow\quad t = 1 \end{{aligned}}\]</p>
           <p>\(F{P(3, 1, 0)}\), \(\overrightarrow{{PF}} = {v(-5, 2, -4)}\), \(d = \sqrt{{25 + 4 + 16}} = \sqrt{{45}} \approx 6.71\).</p>
           <p>Kontrolle: \(\overrightarrow{{PF}} \cdot \vec{{u}} = -10 + 2 + 8 = 0\) ✓. Ist \(d = 0\), liegt \(P\) auf \(g\).</p>
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
-          <p>Den Abstand zum Stützpunkt nehmen. Der Stützpunkt ist irgendein Punkt der Geraden — nur zufällig der nächste. Im Beispiel ist \(P\) vom Stützpunkt \({P(1, 0, 2)}\) um \(\sqrt{{49 + 1 + 4}} = \sqrt{{54}} \approx 7.35\) entfernt, vom Lotfusspunkt nur um \(6.71\).</p>
+          <p>Den Abstand zum Stützpunkt nehmen. Der Stützpunkt ist irgendein Punkt der Geraden — und höchstens zufällig der nächste. Im Beispiel ist \(P\) vom Stützpunkt \({P(1, 0, 2)}\) um \(\sqrt{{49 + 1 + 4}} = \sqrt{{54}} \approx 7.35\) entfernt, vom Lotfusspunkt nur um \(6.71\).</p>
         </div>
       </div>'''
 auf5 = test('t5', 'Aufgaben · Kapitel 5', 12, [
