@@ -19,9 +19,9 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
 
 ## Was Version 2.0 dazubringt
 
-- **38 Leitprogramme nach Kapitelmuster** (Stand 26.12.2026; sichtbar unter *Nachschlagen → Leitprogramme*). Im
-  Dezember 2026 kamen 20 dazu: das Grundlagenfach ist damit vollständig (1.1–1.4, 2.1, 3.1, 4.1–4.3, 5.1), im
-  Schwerpunktfach 1.1–1.3, 2.1, 2.2a–c, 3.1, 4.1 und 4.2a; es fehlen noch 4.2b, 4.2c und 4.3a–d. Schon vorher:
+- **44 Leitprogramme nach Kapitelmuster** (Stand 27.12.2026; je Themenseite eines; sichtbar unter *Nachschlagen → Leitprogramme*). Im
+  Dezember 2026 kamen 26 dazu: im Grundlagenfach 1.1–1.4, 2.1, 3.1, 4.1–4.3 und 5.1, im
+  Schwerpunktfach 1.1–1.3, 2.1, 2.2a–c, 3.1, 4.1, 4.2a–c und 4.3a–d. Schon vorher:
   Quadratische, lineare, Potenz- und Wurzel-, Polynom-, Exponential- und Logarithmus-,
   trigonometrische und Betragsfunktionen; lineare und quadratische Gleichungen;
   Textaufgaben modellieren; Dreiecke, Vierecke, Kreis und Kreisteile, Ähnlichkeit;
@@ -31,7 +31,7 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
   Leitprogramme sind seit 30.11.2026 nicht mehr verlinkt.
 - **18 Präsentationen** für den Unterricht am Beamer (*Nachschlagen → Präsentationen*): vier zum Grundlagenfach,
   seit 24.12.2026 je eine zu den 14 Teilgebieten des Schwerpunktfachs.
-- **Vertonte Clips:** 391 in der Bibliothek, dazu 415 Clips der Leitprogramme und
+- **Vertonte Clips:** 391 in der Bibliothek, dazu 475 Clips der Leitprogramme und
   Übungsprüfungen — alle mit Tonspur; die Aussprache der Stimme nach Hörproben abgestimmt.
 - **Simulationen und Werkzeuge** als eigene Rubriken mit Übersicht; der
   **Notationstrainer** ist nach `werkzeuge/` umgezogen (die alte Adresse leitet weiter).

@@ -92,6 +92,28 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 27. Dezember 2026 · Die letzten sechs Leitprogramme: zu jedem Teilgebiet eines
+
+### Hinzugefügt
+
+- **Sechs Leitprogramme** zum Schwerpunktfach 4: Pyramiden, Kegel und Stümpfe (4.2b), Kugel und zusammengesetzte
+  Körper (4.2c), Vektoren: Begriff und Komponenten (4.3a), Skalarprodukt (4.3b), Geraden in Ebene und Raum (4.3c),
+  Ebenen im Raum (4.3d, TALS-Ergänzung). Je fünf Kapitel, zehn Clips, Simulationen oder Arbeitsbereiche mit
+  Aufgabenleiste (Raumbilder; Pfeile zum Ziehen, mit dem Finger geprüft), Zufallsübungen, Gesamttest und
+  Bewertungspaket. Jedes von drei unabhängigen Agenten geprüft und behoben, danach mit dem Skill `check-quali`
+  durchgesehen (kleine Verbesserungen umgesetzt, Vorschläge zu den Gesamttests in `TODO.md`). **44 Leitprogramme
+  sind sichtbar; 46 der 47 Themenseiten führen zu einem** (alle ausser dem Praxisbeispiel `g4-0`; SP 3.2a/b und 3.4a/b teilen sich je eines).
+  Hörprobe der 60 neuen Clips und Erprobung der Bewertungspakete an einer KI stehen aus.
+
+### Geändert
+
+- `HOWTO-leitprogramme.md` §15: neun neue Fehlerklassen (Ziehen mit dem Finger, feste Höhe der Formelzeile,
+  deterministische Prüfer, Sperrliste sperrt Gestelltes, Fehlwege mit richtigem Ergebnis, doppelt belegte Namen im
+  Bauskript, Fragekasten nach jeder Antwort messen, Formeln am Handy untereinander).
+- `TODO-schwesterprojekt.md`: Befunde am gemeinsamen Clip-Abspieler (Fragekasten am Handy), nachgezählt in beiden Repos.
+
+---
+
 ## [2.0] — 26. Dezember 2026 · 20 neue Leitprogramme, 14 Präsentationen zum Schwerpunktfach
 
 ### Hinzugefügt
