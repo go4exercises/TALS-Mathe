@@ -1995,3 +1995,34 @@ Leitprogrammen ist das mit echten Tipps geprüft und über die Drehbücher umgan
 Klickfragen findet 13, in denen eine Falle näher als die doppelte Toleranz am Ziel liegt — darunter Fragen älterer
 Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspieler ändern (Eintrag vom 26.12.2026 in
 `TODO-schwesterprojekt.md`) oder die betroffenen Drehbücher anpassen.
+
+## Prüfung Ebenen im Raum, SP 4.3d (27.12.2026)
+
+`leitprogramme/ebenen-im-raum.html` (neu, TALS-Ergänzung; Quelle `scripts/lp/ebenen-im-raum/`), geprüft nach
+`/lp-pruefung` mit drei unabhängigen Agenten: 2 HOCH · 20 MITTEL · 36 NIEDRIG.
+
+**Rechenfehler in festen Zahlen: keine** (Seite, zehn Clips, Musterlösung und Raster exakt nachgerechnet).
+
+**Behoben 27.12.2026** (Bau-Agent): beide HOCH-Befunde und alle MITTEL. Neu 305 min (≈ 7 Lektionen), Gesamttest 25 P / 45 min,
+12 Übungstypen.
+
+### HOCH
+- [x] Kapitel 2, Kasten «Häufiger Fehler»: «AB und BC mit dem Stützpunkt C» galt als Fehler, ist aber eine richtige Gleichung derselben Ebene; dieselbe Begründung in drei Rückmeldungen. → nur noch echte Fehler; gleichwertige Gleichungen gelten nie als falsch (`pruef-sperre.mjs` prüft es in jedem Wurf).
+- [x] Gesamttest G5 (b), schräge Strebe: Bauart nirgends vorgerechnet oder geübt. → Festhalten 5 mit Kasten «Schräge Stange, Seil, Strahl», Übung `schraeg`, Aufgabe 5e.
+
+### MITTEL (Auswahl)
+- [x] «Zwei Gleichungen haben hier immer eine Lösung», «welche zwei ist egal»: gilt nicht (Pultdach: zwei Zeilen nur mit t). → «zwei Zeilen, die s und t festlegen».
+- [x] Rückmeldung über den Reglern schob sie bis 194 px weg; Durchstosspunkt bei flacher Geraden ausserhalb des Bildes; Kapitel 4 mit 60 min zu knapp (neu 75).
+- [x] Clip «durchstoss», Szene «Zwei Ebenen»: 1/3 Abstand las sich als Rahmen. → F rot, Abstand auf der z-Achse, Punktprobe als Zeile (kein neuer Ton).
+- [x] Clips: Stützvektor \(\vec a\) statt \(\vec r_A\); zwei Läuferpunkte gleichzeitig; drei Ergebnisse 4–6 s vor dem Ton; Kontrollclip 2 mit den Zahlen des Einführungsclips; Kontrollclip 3 Frage 3 hing vom Rechenweg ab.
+- [x] Gesamttest: nur 12 % neue Bauart (neu 11 von 25 P); Folgepunktregel mit Ausnahmen; gleichwertige Ebenengleichungen ohne Kriterium; 40 min zu knapp (neu 45).
+
+### Offen
+- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-drei-punkte Szene 1 und 3 und Fragetext 3; kontrolle-punktprobe Fragetext 2. Whisper hört «Stützvektor», «Durchstosspunkt», «kollinear» mehrfach anders.
+- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [ ] Fragekasten am Handy (390 px, im Leitprogramm): Schrift rund 7 px, Antwortknöpfe 13 px hoch (Abspieler, betrifft alle Leitprogramme).
+- [ ] NIEDRIG, nicht behoben (Umbau oder Neuvertonung): Seite N4–N6, N8–N13; Clips N1, N3, N7, N9–N11; PDFs N7 (keine Skizze), N8.
+- [ ] Die Ansicht der Arbeitsbereiche dreht nur über den Regler, nicht durch Ziehen im Bild.
+
+### Themenseite s4-3d (gemeldet, nicht geändert)
+- [ ] Ihr Clip `s4-3d-ebene` führt Normalenvektor und Koordinatenform ein, die Seite bleibt bei der Parameterform; der «Parallel-Test» sagt nicht, wie man die Kombinierbarkeit prüft.

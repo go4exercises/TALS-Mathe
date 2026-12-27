@@ -442,6 +442,8 @@ ZUSATZSEITEN = [
      'Leitprogramm Raumgeometrie: Grundlagen', 'thema'),
     ('leitprogramme/funktionen-transformationen.html', '▤',
      'Leitprogramm Funktionen: Graphen und Transformationen', 'thema'),
+    ('leitprogramme/ebenen-im-raum.html', '▤',
+     'Leitprogramm Ebenen im Raum', 'thema'),
     ('leitprogramme/lineare-gleichungen.html', '▤',
      'Leitprogramm Lineare Gleichungen', 'thema'),
     ('leitprogramme/quadratische-gleichungen.html', '▤',

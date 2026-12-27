@@ -1,0 +1,102 @@
+% Gesamttest «Ebenen im Raum» — Quelle des PDFs (python3 scripts/build-lp-pdf.py ebenen-im-raum).
+% Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet
+% (scripts/lp/ebenen-im-raum/zahlen.py, 27.12.2026).
+% Ein Teil: Das Teilgebiet 4.3d ist eine TALS-Ergänzung (im RLP ohne eigenen Eintrag); der Taschenrechner ist überall erlaubt.
+\documentclass[11pt]{article}
+\usepackage{../lp-druck}
+\renewcommand{\lpname}{Ebenen im Raum}
+\renewcommand{\lpteilgebiet}{4.3d}
+\renewcommand{\lpbereich}{Schwerpunktfach}
+\renewcommand{\lpfuss}{Gesamttest · 25 Punkte}
+\hyphenation{Parameter-gleichung Spann-vektoren Spann-vektor Stütz-punkt Stütz-vektor Durch-stoss-punkt Punkt-probe Vorder-kante Hinter-kante Gleichungs-system}
+\newcommand{\vek}[3]{\begin{pmatrix} #1 \\ #2 \\ #3 \end{pmatrix}}
+\begin{document}
+\lpkopf{Gesamttest}{%
+  \vspace{4pt}\noindent\begin{tabularx}{\linewidth}{@{}X X@{}}
+  Code (kein Name): \hrulefill & Punkte: \hrulefill\ / 25
+  \end{tabularx}}
+
+\begin{lpinfo}{Anleitung}
+\textbf{Zeit:} rund 45 Minuten. \textbf{Hilfsmittel:} Taschenrechner erlaubt (gebraucht wird er kaum).
+Schreib den \textbf{Rechenweg} auf — bewertet wird der Weg. Wo eine Begründung verlangt ist, gehört sie zur Lösung.
+Punkte schreibst du als $P(x \mid y \mid z)$, Vektoren als Spalten. Dezimalzahlen mit Punkt; Brüche dürfen stehen bleiben.
+Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
+\end{lpinfo}
+
+\lpteil{Kapitel 1 bis 5}{Taschenrechner erlaubt · 25 Punkte}
+
+\begin{lpaufgabe}{G1}{Parametergleichung lesen}{4 P}
+Gegeben ist die Ebene
+\[ E\colon\ \vec r = \vek{3}{0}{-1} + s\,\vek{1}{2}{0} + t\,\vek{-2}{1}{1}. \]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne den Punkt $P$ der Ebene, der zu $s = 3$ und $t = -2$ gehört.
+\item Der zweite Spannvektor wird durch $\vek{k}{-6}{0}$ ersetzt. Für welche Zahl $k$ beschreibt die Gleichung
+  \emph{keine} Ebene mehr? Begründe mit einer Rechnung und sag, welche Punktmenge die Gleichung für dieses $k$ beschreibt.
+\end{enumerate}
+\lpplatz{15}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G2}{Ebene durch drei Punkte}{4 P}
+Gegeben sind die Punkte $A(1 \mid -1 \mid 2)$, $B(4 \mid 0 \mid 3)$ und $C(2 \mid 2 \mid 0)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Stell eine Parametergleichung der Ebene $E$ durch $A$, $B$ und $C$ auf, mit $A$ als Stützpunkt.
+\item Noa schreibt für dieselbe Ebene:
+  \[ \vec r = \vek{1}{-1}{2} + s\,\vek{4}{0}{3} + t\,\vek{2}{2}{0}. \]
+  Zeig mit einer Punktprobe, dass $B$ \emph{nicht} in Noas Ebene liegt, und sag, welchen Fehler Noa gemacht hat.
+\end{enumerate}
+\lpplatz{24}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G3}{Punktprobe und gleiche Ebene}{5 P}
+Gegeben ist die Ebene
+\[ E\colon\ \vec r = \vek{0}{2}{1} + s\,\vek{3}{0}{1} + t\,\vek{1}{1}{-1}. \]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Mia prüft, ob $P(10 \mid 4 \mid 2)$ in $E$ liegt. Sie schreibt: «$y$-Zeile: $2 + t = 4$, also $t = 2$.
+  $z$-Zeile: $1 + s - 2 = 2$, also $s = 3$. Es gibt ein $s$ und ein $t$, also liegt $P$ in $E$.»\\
+  Mias Zahlen stimmen, ihr Schluss nicht. Was hat sie ausgelassen? Führe die Punktprobe zu Ende und schreib einen
+  Antwortsatz.
+\item Zeig mit einer Rechnung, dass
+  $F\colon\ \vec r = \vek{4}{3}{1} + s\,\vek{4}{1}{0} + t\,\vek{2}{-1}{2}$
+  dieselbe Ebene beschreibt wie $E$.
+\end{enumerate}
+\lpplatz{26}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Gerade und Ebene}{8 P}
+Gegeben ist die Ebene
+\[ E\colon\ \vec r = \vek{1}{1}{0} + s\,\vek{1}{0}{2} + t\,\vek{0}{1}{1}. \]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Berechne den Durchstosspunkt $D$ der Geraden $g\colon\ \vec r = \vek{2}{2}{1} + r\,\vek{1}{-1}{2}$ durch die Ebene $E$.
+  Kontrolliere $D$ mit der Ebenengleichung.
+\end{enumerate}
+\lpplatz{22}
+\smallskip
+\emph{Die Teile (b) und (c) stehen auf der nächsten Seite.}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G4}{Fortsetzung}{}
+Weiterhin ist $E\colon\ \vec r = \vek{1}{1}{0} + s\,\vek{1}{0}{2} + t\,\vek{0}{1}{1}$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,start=2]
+\item Wie liegt die Gerade $h\colon\ \vec r = \vek{1}{3}{2} + r\,\vek{2}{1}{5}$ zur Ebene $E$? Entscheide mit einer Rechnung.
+\item Lena behauptet: «Der Richtungsvektor von $h$ ist kein Vielfaches von $\vek{1}{0}{2}$ und keines von $\vek{0}{1}{1}$.
+  Also durchstösst $h$ die Ebene in einem Punkt.» Erkläre mit einer Rechnung, was an Lenas Schluss falsch ist.
+  Zeig dann, dass sich $\vek{0}{0}{1}$ \emph{nicht} aus den Spannvektoren von $E$ kombinieren lässt, und sag, wie eine
+  Gerade mit diesem Richtungsvektor zu $E$ liegt.
+\end{enumerate}
+\lpplatz{20}
+\end{lpaufgabe}
+
+\begin{lpaufgabe}{G5}{Ein Glasvordach}{4 P}
+Ein rechteckiges Glasvordach ist $8\,\text{m}$ breit und im Grundriss $6\,\text{m}$ tief. Seine Vorderkante liegt
+$2.4\,\text{m}$ über dem Boden, seine Hinterkante $3.3\,\text{m}$. Koordinaten in Metern: $x$ läuft der Vorderkante
+entlang, $y$ nach hinten, $z$ nach oben; die linke vordere Ecke des Dachs liegt senkrecht über dem Bodenpunkt
+$(2 \mid 0 \mid 0)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\item Stell die Gleichung der Dachfläche auf. Nimm die linke vordere Ecke als Stützpunkt und die beiden Dachkanten, die
+  von ihr ausgehen, als Spannvektoren. Gib an, welche Werte $s$ und $t$ annehmen dürfen.
+\item Eine schräge Stütze beginnt im Bodenpunkt $Q(3 \mid -2 \mid 0)$ und zeigt in Richtung $\vek{1}{2}{1}$.
+  In welchem Punkt trifft ihre Gerade die Ebene des Dachs? Liegt dieser Punkt auf dem Dach? Begründe.
+\end{enumerate}
+\lpplatz{24}
+\end{lpaufgabe}
+\end{document}

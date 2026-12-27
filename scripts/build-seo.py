@@ -536,6 +536,12 @@ SEITEN = {
    titel='Leitprogramm Funktionen: Graphen und Transformationen (SP 3.1)',
    beschreibung='Leitprogramm zu Funktionsgraphen: acht Grundkurven, Verschieben, Strecken, Spiegeln, Ungleichungen am Graphen und Extremwertaufgaben. Mit Clips, Übungen, Gesamttest.',
    themen=['Mathematik', 'Grundfunktionen', 'Verschieben', 'Strecken', 'Spiegeln', 'Asymptote', 'Ungleichung am Graphen', 'Extremwertaufgabe', 'Leitprogramm']),
+ 'leitprogramme/ebenen-im-raum.html': dict(
+   ort='Leitprogramm · Ebenen im Raum',
+   typ='article', lrt='Leitprogramm',
+   titel='Leitprogramm Ebenen im Raum (SP 4.3d)',
+   beschreibung='Leitprogramm Ebenen im Raum: Parametergleichung aus zwei Spannvektoren oder drei Punkten, Punktprobe, Durchstosspunkt und Lagen. Mit Clips, Übungen und Test.',
+   themen=['Mathematik', 'Ebene', 'Parametergleichung', 'Spannvektoren', 'Stützpunkt', 'Punktprobe', 'Durchstosspunkt', 'Lage Gerade–Ebene', 'Pultdach', 'Leitprogramm']),
  'leitprogramme/lineare-gleichungen.html': dict(
    ort='Leitprogramm · Lineare Gleichungen',
    typ='article', lrt='Leitprogramm',
