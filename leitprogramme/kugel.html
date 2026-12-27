@@ -800,7 +800,7 @@ svg.mini .mini-titel{font-family:var(--sans);font-size:13px;font-weight:700;fill
           <p><b>Die Idee (Cavalieri):</b> Die Halbkugel wird mit einem Körper verglichen, dessen Volumen bekannt ist: einem Zylinder mit Radius \(r\) und Höhe \(r\), aus dem ein Kegel mit der Spitze unten herausgenommen ist.</p>
           <ul>
             <li>Halbkugel in der Höhe \(h\): ein Kreis mit \(a^2 = r^2 - h^2\) (Pythagoras), also \(\pi a^2 = \pi (r^2 - h^2)\).</li>
-            <li>Vergleichskörper in der Höhe \(h\): ein Ring, aussen \(r\), innen \(h\), also \(\pi r^2 - \pi h^2\).</li>
+            <li>Vergleichskörper in der Höhe \(h\): ein Ring, aussen \(r\), innen \(h\), also \(\pi r^2 - \pi h^2\). Innen fehlt der Kegel: Er ist so hoch wie sein Radius, darum hat er in der Höhe \(h\) den Radius \(h\).</li>
           </ul>
           <p>Die Schnittflächen sind in <b>jeder</b> Höhe gleich gross. Also haben die zwei Körper dasselbe Volumen:</p>
           <p>\[ V_{\text{Halbkugel}} = \pi r^2 \cdot r - \tfrac{1}{3}\pi r^2 \cdot r = \tfrac{2}{3}\pi r^3 \]</p>
@@ -1041,12 +1041,13 @@ svg.mini .mini-titel{font-family:var(--sans);font-size:13px;font-weight:700;fill
           <p><b>Hilfsdreieck:</b> Mittelpunkt der Kugel, Mittelpunkt des Schnittkreises und ein Punkt auf dem Schnittkreis bilden ein rechtwinkliges Dreieck mit den Katheten \(r - h\) und \(a\) und der Hypotenuse \(r\).</p>
           <p>\[ a^2 = r^2 - (r - h)^2 = h \cdot (2r - h) \]</p>
           <p><b>Beispiel:</b> \(r = 8.5\ \text{cm}\), \(h = 1\ \text{cm}\). Hilfsdreieck: \(r - h = 7.5\ \text{cm}\), \(a = \sqrt{8.5^2 - 7.5^2}\ \text{cm} = 4\ \text{cm}.\) Kappe: \(A = 2\pi \cdot 8.5 \cdot 1\ \text{cm}^2 = 17\pi\ \text{cm}^2 \approx 53.41\ \text{cm}^2.\) Segment: \(V = \tfrac{1}{3}\pi \cdot 1^2 \cdot (25.5 - 1)\ \text{cm}^3 \approx 25.66\ \text{cm}^3.\) Sektor: \(V = \tfrac{2}{3}\pi \cdot 8.5^2 \cdot 1\ \text{cm}^3 \approx 151.32\ \text{cm}^3.\)</p>
+          <p class="komm">So hängen die Formeln zusammen: Wie die ganze Kugel in Kapitel 2 lässt sich der Sektor in schmale Pyramiden mit der Spitze im Mittelpunkt zerlegen. Ihre Grundflächen bilden die Kappe, ihre Höhe ist \(r\): \(V_{\text{Sektor}} = \tfrac{1}{3} \cdot A_{\text{Kappe}} \cdot r = \tfrac{1}{3} \cdot 2\pi r h \cdot r.\) Für \(h = 2r\) wird die Kappe zur ganzen Kugeloberfläche \(4\pi r^2\).</p>
           <p class="komm">Ist \(h\) grösser als \(r\), so ist das Segment mehr als die halbe Kugel. Die Formeln gelten weiter; im Hilfsdreieck steht dann die Kathete \(h - r\). Der Sektor ist in diesem Fall das Segment ohne den Kegel.</p>
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
           <p>Kappe und Segment verwechseln: Die Kappe ist eine Fläche (\(\text{cm}^2\)), das Segment ein Körper (\(\text{cm}^3\)).</p>
-          <p>Die Höhe \(h\) vom Mittelpunkt aus messen: \(h\) misst vom Pol. Der Abstand der Schnittebene vom Mittelpunkt ist \(r - h\).</p>
+          <p>Die Höhe \(h\) vom Mittelpunkt aus messen: \(h\) misst vom Pol. Der Abstand der Schnittebene vom Mittelpunkt ist \(r - h\). In Kapitel 1 war \(h\) die Schnitthöhe über dem Mittelpunkt; darum stand dort \(a^2 = r^2 - h^2\).</p>
           <p>Für die Kappe den Schnittkreis \(\pi a^2\) rechnen: Der Schnittkreis ist eben, die Kappe gewölbt und grösser.</p>
           <p>In \(2\pi r h\) den Schnittkreisradius \(a\) einsetzen: In der Formel steht der Kugelradius \(r\).</p>
         </div>
@@ -1665,7 +1666,7 @@ svg.mini .mini-titel{font-family:var(--sans);font-size:13px;font-weight:700;fill
       B.zug(m(Z, kreisE(0, r, SE, CE, 0, 180)), 'rk-v');
       B.flaeche(m(Z, kreisE(0, r, SE, CE, 180, 360).concat(kreisE(r, r, SE, CE, 0, 180))), 'kg-neutral');
       B.flaeche(m(Z, kreisE(r, r, SE, CE, 0, 360)), 'kg-loch');
-      B.ring([m(Z, kreisE(h, r, SE, CE, 0, 360)), m(Z, kreisE(h, h, SE, CE, 0, 360))], 'kg-schnitt');
+      if (a > 0) B.ring([m(Z, kreisE(h, r, SE, CE, 0, 360)), m(Z, kreisE(h, h, SE, CE, 0, 360))], 'kg-schnitt');   // bei h = r ist die Fläche null, wie der Kreis links
       // der herausgenommene Kegel: Spitze unten in der Mitte, Umrisslinien bis zum oberen Rand (verdeckt, gestrichelt)
       var t = -Math.asin(SE / CE) * 180 / PI, T1 = Z([r * Math.cos(rad(t)), r * CE + r * SE * Math.sin(rad(t))]), T2 = [2 * 410 - T1[0], T1[1]], A0 = Z([0, 0]);
       B.linie(A0, T1, 'kg-kegel'); B.linie(A0, T2, 'kg-kegel'); B.punkt(A0, 'kg-spitze');
@@ -1677,7 +1678,7 @@ svg.mini .mini-titel{font-family:var(--sans);font-size:13px;font-weight:700;fill
       // die zwei Schnittflächen von oben gesehen, im selben Massstab
       B.text([280, 194], 'Die Schnittflächen von oben:', '', 'middle');
       if (a > 0) B.kreis([150, 110], a * KD, 'kg-schnitt');
-      B.ring([ell(410, 110, r * KD, r * KD), ell(410, 110, h * KD, h * KD)], 'kg-schnitt');
+      if (a > 0) B.ring([ell(410, 110, r * KD, r * KD), ell(410, 110, h * KD, h * KD)], 'kg-schnitt');
       B.text([150, 14], 'Kreis mit Radius a', 'rk-orange', 'middle'); B.text([410, 14], 'Ring: aussen r, innen h', 'rk-orange', 'middle');
       werte(fig, { r: r + ' cm', h: h + ' cm' });
       formel.innerHTML = nb(AO + ' = √(' + RB + '² − ' + HG + '²)') + ' ' + nb(lv(sim, 'a', '= √' + fz(s.q, 4) + ' cm')) + ' ' + nb(lv(sim, 'a', wz(s.q) + ' cm')) + '<br>' +
@@ -1696,7 +1697,7 @@ svg.mini .mini-titel{font-family:var(--sans);font-size:13px;font-weight:700;fill
         aufl: 'Im Hilfsdreieck ist \\(r\\) die Hypotenuse: \\(h = \\sqrt{6.5^2 - 2.5^2}\\ \\text{cm} = \\sqrt{36}\\ \\text{cm} = 6\\ \\text{cm}\\).',
         verb: { a: 1, A: 1 }, ok: function(s){ return s.r === 6.5 && s.h === 6; } },
       { text: 'Stell \\(r = 4\\ \\text{cm}\\) ein und schneide so, dass der Ring innen den Radius \\(1.5\\ \\text{cm}\\) hat. Wie gross ist die Ringfläche?',
-        aufl: 'Der Kegel ist so hoch wie breit, also ist der innere Radius gleich der Höhe: \\(h = 1.5\\ \\text{cm}\\). Ring: \\(\\pi \\cdot 4^2 - \\pi \\cdot 1.5^2 = 13.75\\pi\\ \\text{cm}^2 \\approx 43.20\\ \\text{cm}^2\\).',
+        aufl: 'Der Kegel ist so hoch wie sein Radius, also ist der innere Radius des Rings gleich der Höhe: \\(h = 1.5\\ \\text{cm}\\). Ring: \\(\\pi \\cdot 4^2 - \\pi \\cdot 1.5^2 = 13.75\\pi\\ \\text{cm}^2 \\approx 43.20\\ \\text{cm}^2\\).',
         verb: { A: 1, a: 1 }, ok: function(s){ return s.r === 4 && s.h === 1.5; } },
       { text: 'Stell eine Höhe ein, in der die Schnittfläche genau drei Viertel der Grundfläche \\(\\pi r^2\\) misst.',
         aufl: 'Dann fehlt ein Viertel: \\(\\pi h^2 = \\tfrac{1}{4} \\pi r^2\\), also \\(h = \\tfrac{r}{2}\\).',

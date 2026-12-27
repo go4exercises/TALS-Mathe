@@ -2120,3 +2120,10 @@ Agenten: 1 HOCH · 20 MITTEL · 33 NIEDRIG.
 - [ ] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler).
 - [ ] `pruef-clip` meldet in drei Kontrollclips «ÜBERLAPP» einer Zeile mit sich selbst (0.3 s Überblendung am selben Ort).
 - [ ] NIEDRIG, nicht behoben: Seite N1–N3 (Simulationen 1 und 3 bei kleinem r), N6–N8, N12; Clips N2, N6–N9.
+
+### check-quali Kugel und zusammengesetzte Körper (27.12.2026)
+Fachliche Fehler: keine. Umgesetzt (Seite): Grund für den Ring «aussen r, innen h» im Festhalten 1; «so hoch wie sein Radius» statt «so hoch wie breit» (Simulation 1); Hinweis auf die zwei Bedeutungen von h (Kapitel 1 vom Mittelpunkt, Kapitel 3 vom Pol); Sektor als Pyramiden (verbindet Kappe und Sektor); Simulation 1 bei h = r ohne Restlinie (Seite N3).
+- [ ] Vorschlag Gesamttest G2: zweiter gültiger Weg (Kugel mit d = 30 cm fasst ≈ 14.14 L > 12 L) fehlt im Raster.
+- [ ] Vorschlag Gesamttest G3: «in jeder Zeile einer» passt nicht zum Druck (beide Rechnungen auf einer Zeile); typischer Fehler 20 310.83 cm³ entsteht nur mit ungerundetem Radius, mit 16.93 sind es 20 326.35 — beide nennen; «mit gerundetem Zwischenwert» als genannter Fehler nicht geregelt.
+- [ ] Vorschlag Gesamttest: 35 min sind knapp, eher «rund 40 Minuten»; Seite 1 zu zwei Dritteln leer.
+- [ ] Sprechtext «so hoch wie breit» in `s4-2c-lp-volumen` und `-kontrolle-volumen` (bei nächster Neuvertonung «so hoch wie sein Radius»).

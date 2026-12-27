@@ -52,7 +52,7 @@
       B.zug(m(Z, kreisE(0, r, SE, CE, 0, 180)), 'rk-v');
       B.flaeche(m(Z, kreisE(0, r, SE, CE, 180, 360).concat(kreisE(r, r, SE, CE, 0, 180))), 'kg-neutral');
       B.flaeche(m(Z, kreisE(r, r, SE, CE, 0, 360)), 'kg-loch');
-      B.ring([m(Z, kreisE(h, r, SE, CE, 0, 360)), m(Z, kreisE(h, h, SE, CE, 0, 360))], 'kg-schnitt');
+      if (a > 0) B.ring([m(Z, kreisE(h, r, SE, CE, 0, 360)), m(Z, kreisE(h, h, SE, CE, 0, 360))], 'kg-schnitt');   // bei h = r ist die Fläche null, wie der Kreis links
       // der herausgenommene Kegel: Spitze unten in der Mitte, Umrisslinien bis zum oberen Rand (verdeckt, gestrichelt)
       var t = -Math.asin(SE / CE) * 180 / PI, T1 = Z([r * Math.cos(rad(t)), r * CE + r * SE * Math.sin(rad(t))]), T2 = [2 * 410 - T1[0], T1[1]], A0 = Z([0, 0]);
       B.linie(A0, T1, 'kg-kegel'); B.linie(A0, T2, 'kg-kegel'); B.punkt(A0, 'kg-spitze');
@@ -64,7 +64,7 @@
       // die zwei Schnittflächen von oben gesehen, im selben Massstab
       B.text([280, 194], 'Die Schnittflächen von oben:', '', 'middle');
       if (a > 0) B.kreis([150, 110], a * KD, 'kg-schnitt');
-      B.ring([ell(410, 110, r * KD, r * KD), ell(410, 110, h * KD, h * KD)], 'kg-schnitt');
+      if (a > 0) B.ring([ell(410, 110, r * KD, r * KD), ell(410, 110, h * KD, h * KD)], 'kg-schnitt');
       B.text([150, 14], 'Kreis mit Radius a', 'rk-orange', 'middle'); B.text([410, 14], 'Ring: aussen r, innen h', 'rk-orange', 'middle');
       werte(fig, { r: r + ' cm', h: h + ' cm' });
       formel.innerHTML = nb(AO + ' = √(' + RB + '² − ' + HG + '²)') + ' ' + nb(lv(sim, 'a', '= √' + fz(s.q, 4) + ' cm')) + ' ' + nb(lv(sim, 'a', wz(s.q) + ' cm')) + '<br>' +
@@ -83,7 +83,7 @@
         aufl: 'Im Hilfsdreieck ist \\(r\\) die Hypotenuse: \\(h = \\sqrt{6.5^2 - 2.5^2}\\ \\text{cm} = \\sqrt{36}\\ \\text{cm} = 6\\ \\text{cm}\\).',
         verb: { a: 1, A: 1 }, ok: function(s){ return s.r === 6.5 && s.h === 6; } },
       { text: 'Stell \\(r = 4\\ \\text{cm}\\) ein und schneide so, dass der Ring innen den Radius \\(1.5\\ \\text{cm}\\) hat. Wie gross ist die Ringfläche?',
-        aufl: 'Der Kegel ist so hoch wie breit, also ist der innere Radius gleich der Höhe: \\(h = 1.5\\ \\text{cm}\\). Ring: \\(\\pi \\cdot 4^2 - \\pi \\cdot 1.5^2 = 13.75\\pi\\ \\text{cm}^2 \\approx 43.20\\ \\text{cm}^2\\).',
+        aufl: 'Der Kegel ist so hoch wie sein Radius, also ist der innere Radius des Rings gleich der Höhe: \\(h = 1.5\\ \\text{cm}\\). Ring: \\(\\pi \\cdot 4^2 - \\pi \\cdot 1.5^2 = 13.75\\pi\\ \\text{cm}^2 \\approx 43.20\\ \\text{cm}^2\\).',
         verb: { A: 1, a: 1 }, ok: function(s){ return s.r === 4 && s.h === 1.5; } },
       { text: 'Stell eine Höhe ein, in der die Schnittfläche genau drei Viertel der Grundfläche \\(\\pi r^2\\) misst.',
         aufl: 'Dann fehlt ein Viertel: \\(\\pi h^2 = \\tfrac{1}{4} \\pi r^2\\), also \\(h = \\tfrac{r}{2}\\).',

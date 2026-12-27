@@ -275,7 +275,7 @@ fest1 = r'''      <div class="festhalten">
           <p><b>Die Idee (Cavalieri):</b> Die Halbkugel wird mit einem Körper verglichen, dessen Volumen bekannt ist: einem Zylinder mit Radius \(r\) und Höhe \(r\), aus dem ein Kegel mit der Spitze unten herausgenommen ist.</p>
           <ul>
             <li>Halbkugel in der Höhe \(h\): ein Kreis mit \(a^2 = r^2 - h^2\) (Pythagoras), also \(\pi a^2 = \pi (r^2 - h^2)\).</li>
-            <li>Vergleichskörper in der Höhe \(h\): ein Ring, aussen \(r\), innen \(h\), also \(\pi r^2 - \pi h^2\).</li>
+            <li>Vergleichskörper in der Höhe \(h\): ein Ring, aussen \(r\), innen \(h\), also \(\pi r^2 - \pi h^2\). Innen fehlt der Kegel: Er ist so hoch wie sein Radius, darum hat er in der Höhe \(h\) den Radius \(h\).</li>
           </ul>
           <p>Die Schnittflächen sind in <b>jeder</b> Höhe gleich gross. Also haben die zwei Körper dasselbe Volumen:</p>
           <p>\[ V_{\text{Halbkugel}} = \pi r^2 \cdot r - \tfrac{1}{3}\pi r^2 \cdot r = \tfrac{2}{3}\pi r^3 \]</p>
@@ -381,12 +381,13 @@ fest3 = r'''      <div class="festhalten">
           <p><b>Hilfsdreieck:</b> Mittelpunkt der Kugel, Mittelpunkt des Schnittkreises und ein Punkt auf dem Schnittkreis bilden ein rechtwinkliges Dreieck mit den Katheten \(r - h\) und \(a\) und der Hypotenuse \(r\).</p>
           <p>\[ a^2 = r^2 - (r - h)^2 = h \cdot (2r - h) \]</p>
           <p><b>Beispiel:</b> \(r = 8.5\ \text{cm}\), \(h = 1\ \text{cm}\). Hilfsdreieck: \(r - h = 7.5\ \text{cm}\), \(a = \sqrt{8.5^2 - 7.5^2}\ \text{cm} = 4\ \text{cm}\). Kappe: \(A = 2\pi \cdot 8.5 \cdot 1\ \text{cm}^2 = 17\pi\ \text{cm}^2 \approx 53.41\ \text{cm}^2\). Segment: \(V = \tfrac{1}{3}\pi \cdot 1^2 \cdot (25.5 - 1)\ \text{cm}^3 \approx 25.66\ \text{cm}^3\). Sektor: \(V = \tfrac{2}{3}\pi \cdot 8.5^2 \cdot 1\ \text{cm}^3 \approx 151.32\ \text{cm}^3\).</p>
+          <p class="komm">So hängen die Formeln zusammen: Wie die ganze Kugel in Kapitel 2 lässt sich der Sektor in schmale Pyramiden mit der Spitze im Mittelpunkt zerlegen. Ihre Grundflächen bilden die Kappe, ihre Höhe ist \(r\): \(V_{\text{Sektor}} = \tfrac{1}{3} \cdot A_{\text{Kappe}} \cdot r = \tfrac{1}{3} \cdot 2\pi r h \cdot r\). Für \(h = 2r\) wird die Kappe zur ganzen Kugeloberfläche \(4\pi r^2\).</p>
           <p class="komm">Ist \(h\) grösser als \(r\), so ist das Segment mehr als die halbe Kugel. Die Formeln gelten weiter; im Hilfsdreieck steht dann die Kathete \(h - r\). Der Sektor ist in diesem Fall das Segment ohne den Kegel.</p>
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
           <p>Kappe und Segment verwechseln: Die Kappe ist eine Fläche (\(\text{cm}^2\)), das Segment ein Körper (\(\text{cm}^3\)).</p>
-          <p>Die Höhe \(h\) vom Mittelpunkt aus messen: \(h\) misst vom Pol. Der Abstand der Schnittebene vom Mittelpunkt ist \(r - h\).</p>
+          <p>Die Höhe \(h\) vom Mittelpunkt aus messen: \(h\) misst vom Pol. Der Abstand der Schnittebene vom Mittelpunkt ist \(r - h\). In Kapitel 1 war \(h\) die Schnitthöhe über dem Mittelpunkt; darum stand dort \(a^2 = r^2 - h^2\).</p>
           <p>Für die Kappe den Schnittkreis \(\pi a^2\) rechnen: Der Schnittkreis ist eben, die Kappe gewölbt und grösser.</p>
           <p>In \(2\pi r h\) den Schnittkreisradius \(a\) einsetzen: In der Formel steht der Kugelradius \(r\).</p>
         </div>
