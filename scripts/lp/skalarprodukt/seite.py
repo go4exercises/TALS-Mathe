@@ -297,8 +297,8 @@ fest1 = rf'''      <div class="festhalten">
               <thead><tr><th>Rechenregel</th><th>Formel</th></tr></thead>
               <tbody>
                 <tr><td>vertauschen <span class="wort">(kommutativ)</span></td><td>\(\vec a \cdot \vec b = \vec b \cdot \vec a\)</td></tr>
-                <tr><td>ausmultiplizieren <span class="wort">(distributiv)</span></td><td>\(\vec a \cdot (\vec b + \vec c) = \vec a \cdot \vec b + \vec a \cdot \vec c\)</td></tr>
-                <tr><td>Zahl herausziehen</td><td>\((k\,\vec a) \cdot \vec b = k \cdot (\vec a \cdot \vec b)\)</td></tr>
+                <tr><td>ausmultiplizieren <span class="wort">(distributiv)</span></td><td>\(\vec a \cdot (\vec b + \vec c)\) \(= \vec a \cdot \vec b + \vec a \cdot \vec c\)</td></tr>
+                <tr><td>Zahl herausziehen</td><td>\((k\,\vec a) \cdot \vec b\) \(= k \cdot (\vec a \cdot \vec b)\)</td></tr>
                 <tr><td>mit sich selbst</td><td>\(\vec a \cdot \vec a = |\vec a|^2\)</td></tr>
               </tbody>
             </table>
@@ -316,7 +316,7 @@ auf1 = test('t1', 'Aufgaben · Kapitel 1', 12, [
     ('1a', 3, rf'Berechne ohne Rechner: (i) \({V(5, -2)} \cdot {V(3, 4)}\); (ii) \({V(-6, 1)} \cdot {V(2, 9)}\); (iii) \({V(1, -4, 2)} \cdot {V(3, 2, 5)}\).',
      r'<p>(i) \(5 \cdot 3 + (-2) \cdot 4 = 15 - 8 = 7\)</p><p>(ii) \((-6) \cdot 2 + 1 \cdot 9 = -12 + 9 = -3\)</p><p>(iii) \(1 \cdot 3 + (-4) \cdot 2 + 2 \cdot 5 = 3 - 8 + 10 = 5\)</p>', ''),
     ('1b', 2, rf'Gegeben sind \(\vec a = {V(2, -3)}\), \(\vec b = {V(4, 1)}\) und \(\vec c = {V(-1, 5)}\). Berechne \(\vec a \cdot (\vec b + \vec c)\) auf zwei Wegen: zuerst die Summe, dann das Produkt — und umgekehrt.',
-     rf'<p>Weg 1: \(\vec b + \vec c = {V(3, 6)}\), also \(\vec a \cdot (\vec b + \vec c) = 2 \cdot 3 + (-3) \cdot 6 = 6 - 18 = -12\).</p><p>Weg 2: \(\vec a \cdot \vec b = 8 - 3 = 5\) und \(\vec a \cdot \vec c = -2 - 15 = -17\); zusammen \(5 + (-17) = -12\). Beide Wege stimmen überein (Distributivgesetz).</p>', ''),
+     rf'<p>Weg 1: \(\vec b + \vec c = {V(3, 6)}\), also \(\vec a \cdot (\vec b + \vec c) = 2 \cdot 3 + (-3) \cdot 6\) \(= 6 - 18 = -12\).</p><p>Weg 2: \(\vec a \cdot \vec b = 8 - 3 = 5\) und \(\vec a \cdot \vec c = -2 - 15 = -17\); zusammen \(5 + (-17) = -12\). Beide Wege stimmen überein (Distributivgesetz).</p>', ''),
     ('1c', 3, rf'Lena schreibt für \(\vec a = {V(1, 2)}\), \(\vec b = {V(3, 1)}\), \(\vec c = {V(2, 2)}\) den Ausdruck «\(\vec a \cdot \vec b \cdot \vec c\)» hin. (i) Berechne \((\vec a \cdot \vec b)\,\vec c\). (ii) Berechne \(\vec a\,(\vec b \cdot \vec c)\). (iii) Was zeigt der Vergleich?',
      rf'<p>(i) \(\vec a \cdot \vec b = 3 + 2 = 5\), also \((\vec a \cdot \vec b)\,\vec c = 5 \cdot {V(2, 2)} = {V(10, 10)}\).</p><p>(ii) \(\vec b \cdot \vec c = 6 + 2 = 8\), also \(\vec a\,(\vec b \cdot \vec c) = 8 \cdot {V(1, 2)} = {V(8, 16)}\).</p><p>(iii) Je nach Klammer entsteht ein anderer Vektor. Ohne Klammern ist der Ausdruck nicht festgelegt — ein «Skalarprodukt von drei Vektoren» gibt es nicht.</p>', ''),
     ('1d', 2, rf'Es ist \(\vec a = {V(3, 1)}\) und \(\vec b = {V(2, 2)}\). Gib einen Vektor \(\vec c \neq \vec b\) an, für den \(\vec a \cdot \vec c = \vec a \cdot \vec b\) gilt. Was folgt daraus für das «Kürzen» von \(\vec a\)?',
@@ -356,10 +356,10 @@ fest2 = rf'''      <div class="festhalten">
           <p>\(\vec a\) und \(\vec b\) spannen ein Dreieck auf. Seine dritte Seite ist der Verbindungsvektor der beiden Spitzen, \(\vec c = \vec a - \vec b\). Für ihre Länge gibt es zwei Rechnungen:</p>
           <ol class="schritte">
             <li><b>Cosinussatz</b> (der Winkel \(\varphi\) liegt der Seite \(\vec c\) gegenüber): \(|\vec c|^2 = |\vec a|^2 + |\vec b|^2 - 2 \cdot |\vec a| \cdot |\vec b| \cdot \cos\varphi\)</li>
-            <li><b>Komponenten</b>, mit der binomischen Formel: \(|\vec c|^2 = (a_1 - b_1)^2 + (a_2 - b_2)^2 = a_1^2 + a_2^2 + b_1^2 + b_2^2 - 2 \cdot (a_1 b_1 + a_2 b_2)\). Die ersten vier Summanden sind \(|\vec a|^2 + |\vec b|^2\).</li>
+            <li><b>Komponenten</b>, mit der binomischen Formel: \(|\vec c|^2 = (a_1 - b_1)^2 + (a_2 - b_2)^2\) \(= a_1^2 - 2 a_1 b_1 + b_1^2 + a_2^2 - 2 a_2 b_2 + b_2^2\) \(= a_1^2 + a_2^2 + b_1^2 + b_2^2 - 2\,(a_1 b_1 + a_2 b_2)\). Die ersten vier Summanden sind \(|\vec a|^2 + |\vec b|^2\).</li>
             <li><b>Vergleich:</b> Beide Zeilen beginnen mit \(|\vec a|^2 + |\vec b|^2\). Also muss auch der Rest gleich sein: \(|\vec a| \cdot |\vec b| \cdot \cos\varphi = a_1 b_1 + a_2 b_2\).</li>
           </ol>
-          <p>Zahlenprobe mit \(\vec a = {V(5, 0)}\), \(\vec b = {V(3, 4)}\): \(\vec c = {V(2, -4)}\), \(|\vec c|^2 = 20\), und \(25 + 25 - 2 \cdot 15 = 20\). Im Raum läuft die Rechnung gleich, mit einem dritten Summanden. Liegen \(\vec a\) und \(\vec b\) auf einer Geraden, gibt es kein Dreieck; die Formel stimmt trotzdem, mit \(\cos 0^\circ = 1\) und \(\cos 180^\circ = -1\).</p>
+          <p>Zahlenprobe mit \(\vec a = {V(5, 0)}\), \(\vec b = {V(3, 4)}\): \(\vec c = {V(2, -4)}\), also \(|\vec c|^2 = 4 + 16 = 20\). Cosinussatz mit \(\cos\varphi = \frac{{3}}{{5}}\) (Schatten \(3\), \(|\vec b| = 5\)): \(25 + 25 - 2 \cdot 5 \cdot 5 \cdot \frac{{3}}{{5}} = 20\). Komponenten: \(25 + 25 - 2 \cdot 15 = 20\). Im Raum läuft die Rechnung gleich, mit einem dritten Summanden. Liegen \(\vec a\) und \(\vec b\) auf einer Geraden, gibt es kein Dreieck; die Formel stimmt trotzdem, mit \(\cos 0^\circ = 1\) und \(\cos 180^\circ = -1\).</p>
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
@@ -445,8 +445,9 @@ fest4 = rf'''      <div class="festhalten">
           <div class="titel">Normalprojektion — der Schatten als Vektor</div>
           <p>Der Schatten von \(\vec b\) auf \(\vec a\) bei senkrechtem Licht heisst <b>Normalprojektion</b> \(\vec b_a\). Er liegt auf der Geraden von \(\vec a\); \(\vec a\) darf dabei nicht der Nullvektor sein:</p>
           <p>\[\vec b_a = \frac{{\vec a \cdot \vec b}}{{|\vec a|^2}} \cdot \vec a \qquad\qquad |\vec b_a| = \frac{{|\vec a \cdot \vec b|}}{{|\vec a|}}\]</p>
-          <p><b>Woher der Faktor kommt:</b> Der Schatten ist ein Vielfaches von \(\vec a\), also \(\vec b_a = k \cdot \vec a\). Das Lot \(\vec b - k \cdot \vec a\) steht senkrecht auf \(\vec a\):</p>
-          <p>\[\vec a \cdot (\vec b - k \cdot \vec a) = 0 \quad\Rightarrow\quad \vec a \cdot \vec b - k \cdot |\vec a|^2 = 0 \quad\Rightarrow\quad k = \frac{{\vec a \cdot \vec b}}{{|\vec a|^2}}\]</p>
+          <p><b>Woher der Faktor kommt:</b> Der Schatten ist ein Vielfaches von \(\vec a\), also \(\vec b_a = k \cdot \vec a\). Das Lot \(\vec b - k \cdot \vec a\) steht senkrecht auf \(\vec a\). Ausmultipliziert, mit \(\vec a \cdot \vec a = |\vec a|^2\):</p>
+          <p>\[\begin{{aligned}}\vec a \cdot (\vec b - k \cdot \vec a) &= 0 \\ \vec a \cdot \vec b - k \cdot |\vec a|^2 &= 0 \\ k &= \frac{{\vec a \cdot \vec b}}{{|\vec a|^2}}\end{{aligned}}\]</p>
+          <p>Die Länge folgt daraus: \(|\vec b_a| = |k| \cdot |\vec a|\), und einmal \(|\vec a|\) kürzt sich weg. Es ist der Schatten aus Kapitel 2, \(|\vec b| \cdot |\cos\varphi|\).</p>
           <p>Beispiel \(\vec a = {V(2, 4)}\), \(\vec b = {V(5, 0)}\): \(\vec a \cdot \vec b = 10\), \(|\vec a|^2 = 20\), \(k = 0.5\), also \(\vec b_a = {V(1, 2)}\). Probe: Das Lot \(\vec b - \vec b_a = {V(4, -2)}\) steht senkrecht auf \(\vec a\), denn \(8 - 8 = 0\).</p>
           <p>Ist das Skalarprodukt <b>negativ</b>, ist auch \(k\) negativ: Der Schatten zeigt gegen \(\vec a\). Der Betrag \(|\vec b_a|\) ist trotzdem positiv — darum stehen im Zähler Betragsstriche. Stehen die Vektoren senkrecht, ist \(\vec b_a\) der Nullvektor.</p>
         </div>
@@ -469,7 +470,7 @@ auf4 = test('t4', 'Aufgaben · Kapitel 4', 13, [
      rf'<p>\(\vec a \cdot \vec b = -4 - 6 = -10\), \(|\vec a|^2 = 5\): \(\vec b_a = -2 \cdot {V(1, -2)} = {V(-2, 4)}\).</p><p>Der Faktor ist negativ: Der Schatten zeigt gegen \(\vec a\), der Zwischenwinkel ist stumpf.</p>', ''),
     ('4c', 3, rf'Im Raum: Berechne \(\vec b_a\) für \(\vec a = {V(2, 2, 1)}\) und \(\vec b = {V(5, 1, 6)}\), den Betrag von \(\vec b_a\) und das Lot. Prüf, dass das Lot senkrecht auf \(\vec a\) steht.',
      rf'<p>\(\vec a \cdot \vec b = 10 + 2 + 6 = 18\), \(|\vec a|^2 = 9\): \(\vec b_a = 2 \cdot {V(2, 2, 1)} = {V(4, 4, 2)}\), \(|\vec b_a| = 6\).</p><p>Lot: \(\vec b - \vec b_a = {V(1, -3, 4)}\); \({V(2, 2, 1)} \cdot {V(1, -3, 4)} = 2 - 6 + 4 = 0\).</p>', ''),
-    ('4d', 3, r'Ein Rollkoffer wird \(25\,\text{m}\) weit gezogen. Die Zugkraft misst \(30\,\text{N}\), der Griff schliesst mit der Bewegungsrichtung \(50^\circ\) ein. (i) Welcher Anteil der Kraft wirkt in Wegrichtung? (ii) Wie gross ist die Arbeit? (iii) Bei welchem Winkel wäre die Arbeit halb so gross wie bei \(0^\circ\)?',
+    ('4d', 3, r'Ein Rollkoffer wird \(25\,\text{m}\) weit gezogen. Die Zugkraft misst \(30\,\text{N}\), der Griff schliesst mit der Bewegungsrichtung \(50^\circ\) ein. (i) Wie gross ist die Kraft in Wegrichtung? (ii) Wie gross ist die Arbeit? (iii) Bei welchem Winkel wäre die Arbeit halb so gross wie bei \(0^\circ\)?',
      r'<p>(i) \(30\,\text{N} \cdot \cos 50^\circ \approx 19.28\,\text{N}\)</p><p>(ii) \(W = 30\,\text{N} \cdot 25\,\text{m} \cdot \cos 50^\circ \approx 482.1\,\text{J}\)</p><p>(iii) Verlangt ist \(\cos\varphi = 0.5\), also \(\varphi = 60^\circ\).</p>', ''),
     ('4e', 2, rf'Die Kraft \(\vec F = {V(12, -5)}\,\text{{N}}\) verschiebt einen Körper um \(\vec s = {V(6, 8)}\,\text{{m}}\). (i) Berechne die Arbeit. (ii) Zeig, dass die Kraft \(\vec F_2 = {V(4, -3)}\,\text{{N}}\) auf demselben Weg keine Arbeit leistet, und deute das.',
      r'<p>(i) \(W = 12 \cdot 6 + (-5) \cdot 8 = 72 - 40 = 32\,\text{J}\)</p><p>(ii) \(4 \cdot 6 + (-3) \cdot 8 = 24 - 24 = 0\): \(\vec F_2\) steht senkrecht auf dem Weg und hat keinen Anteil in Wegrichtung.</p>', ''),
@@ -535,7 +536,7 @@ auf5 = test('t5', 'Aufgaben · Kapitel 5', 15, [
     ('5b', 3, r'Dreieck \(P(1 \mid -2)\), \(Q(5 \mid 1)\), \(R(-2 \mid 2)\). Hat es einen rechten Winkel — und wenn ja, bei welcher Ecke? Berechne dann seinen Flächeninhalt.',
      rf'<p>Bei \(P\): \(\vec{{PQ}} = {V(4, 3)}\), \(\vec{{PR}} = {V(-3, 4)}\), Skalarprodukt \(-12 + 12 = 0\) — rechter Winkel bei \(P\). (Bei \(Q\) und \(R\) ist das Skalarprodukt je \(25\).)</p><p>Die Katheten messen \(|\vec{{PQ}}| = |\vec{{PR}}| = 5\): \(A = \tfrac{{1}}{{2}} \cdot 5 \cdot 5 = 12.5\).</p>', ''),
     ('5c', 3, r'Viereck \(A(1 \mid 1)\), \(B(7 \mid 3)\), \(C(6 \mid 6)\), \(D(0 \mid 4)\). (i) Zeig, dass es ein Parallelogramm ist. (ii) Ist es ein Rechteck? (iii) Stehen seine Diagonalen senkrecht aufeinander?',
-     rf'<p>(i) \(\vec{{AB}} = {V(6, 2)}\) und \(\vec{{DC}} = {V(6, 2)}\) sind gleich: Parallelogramm.</p><p>(ii) \(\vec{{AB}} \cdot \vec{{AD}} = {V(6, 2)} \cdot {V(-1, 3)} = -6 + 6 = 0\): rechter Winkel bei \(A\). Ein Parallelogramm mit einem rechten Winkel ist ein Rechteck.</p><p>(iii) \(\vec{{AC}} \cdot \vec{{BD}} = {V(5, 5)} \cdot {V(-7, 1)} = -35 + 5 = -30 \neq 0\): nein. Das Rechteck ist kein Quadrat.</p>', ''),
+     rf'<p>(i) \(\vec{{AB}} = {V(6, 2)}\) und \(\vec{{DC}} = {V(6, 2)}\) sind gleich: Parallelogramm.</p><p>(ii) \(\vec{{AB}} \cdot \vec{{AD}} = {V(6, 2)} \cdot {V(-1, 3)} = -6 + 6 = 0\): rechter Winkel bei \(A\). Ein Parallelogramm mit einem rechten Winkel ist ein Rechteck.</p><p>(iii) \(\vec{{AC}} \cdot \vec{{BD}} = {V(5, 5)} \cdot {V(-7, 1)}\) \(= -35 + 5 = -30 \neq 0\): nein. Das Rechteck ist kein Quadrat.</p>', ''),
     ('5d', 3, r'Gerade Pyramide mit der Grundfläche \(A(0 \mid 0 \mid 0)\), \(B(4 \mid 0 \mid 0)\), \(C(4 \mid 4 \mid 0)\), \(D(0 \mid 4 \mid 0)\) und der Spitze \(S(2 \mid 2 \mid 5)\). Berechne (i) den Winkel \(\angle ASB\) an der Spitze; (ii) den Winkel zwischen der Seitenkante \(AS\) und der Grundkante \(AB\).',
      rf'<p>(i) \(\vec{{SA}} = {V(-2, -2, -5)}\), \(\vec{{SB}} = {V(2, -2, -5)}\), Skalarprodukt \(-4 + 4 + 25 = 25\), beide Beträge \(\sqrt{{33}}\): \(\cos\varphi = \dfrac{{25}}{{33}} \approx 0.7576\), \(\varphi \approx 40.75^\circ\).</p><p>(ii) \(\vec{{AS}} = {V(2, 2, 5)}\), \(\vec{{AB}} = {V(4, 0, 0)}\), Skalarprodukt \(8\): \(\cos\varphi = \dfrac{{8}}{{\sqrt{{33}} \cdot 4}} \approx 0.3482\), \(\varphi \approx 69.63^\circ\).</p>', ''),
     ('5e', 2, r'Im Dreieck \(A(2 \mid 1)\), \(B(8 \mid 2)\), \(C(5 \mid 6)\) berechnet Noah den Winkel bei \(B\) mit \(\vec{AB}\) und \(\vec{BC}\) und erhält \(117.41^\circ\). Finde seinen Fehler und berechne den richtigen Winkel.',
@@ -554,16 +555,16 @@ k0 = '''
     <section class="kap" id="k0">
       <div class="kap-meta"><span class="marker">Kapitel 0</span><span class="abz abz-gf">Vorwissen · SP 4.3a · GF 5.3 · 5.4</span><span class="zeit">≈ 10 min</span></div>
       <h2 id="vorwissen">Vorwissen</h2>
-      <p class="ziel">Vektoren in Komponenten, Verbindungsvektor «Spitze minus Fuss» und Betrag kommen aus dem Leitprogramm <a href="vektoren-komponenten.html">Vektoren und Komponenten</a>. Dazu aus dem Grundlagenfach: der Cosinus besonderer und stumpfer Winkel, seine Umkehrung und der Cosinussatz. Alles wird hier gebraucht, nicht neu erklärt.</p>
+      <p class="ziel">Vektoren in Komponenten, Verbindungsvektor «Spitze minus Fuss» und Betrag kommen aus dem Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>. Dazu aus dem Grundlagenfach: der Cosinus besonderer und stumpfer Winkel, seine Umkehrung und der Cosinussatz. Alles wird hier gebraucht, nicht neu erklärt.</p>
 ''' + test('t0', 'Vortest', 10, [
     ('0a', 2, r'Gegeben sind \(A(2 \mid -1)\) und \(B(-3 \mid 4)\). Gib den Verbindungsvektor \(\vec{AB}\) und seinen Betrag an.',
-     rf'<p>Spitze minus Fuss: \(\vec{{AB}} = {V('-3 - 2', '4 - (-1)')} = {V(-5, 5)}\); \(|\vec{{AB}}| = \sqrt{{25 + 25}} = \sqrt{{50}} \approx 7.07\).</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren und Komponenten</a></p>', ''),
+     rf'<p>Spitze minus Fuss: \(\vec{{AB}} = {V('-3 - 2', '4 - (-1)')} = {V(-5, 5)}\); \(|\vec{{AB}}| = \sqrt{{25 + 25}} = \sqrt{{50}} \approx 7.07\).</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a></p>', ''),
     ('0b', 2, rf'Berechne ohne Rechner den Betrag von \(\vec v = {V(2, -6, 3)}\).',
-     r'<p>\(|\vec v| = \sqrt{4 + 36 + 9} = \sqrt{49} = 7\)</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren und Komponenten</a></p>', ''),
+     r'<p>\(|\vec v| = \sqrt{4 + 36 + 9} = \sqrt{49} = 7\)</p><p class="komm">Falsch? Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a></p>', ''),
     ('0c', 2, r'Gib ohne Rechner an: \(\cos 60^\circ\), \(\cos 90^\circ\), \(\cos 120^\circ\), \(\cos 180^\circ\).',
      r'<p>\(\cos 60^\circ = 0.5\), \(\cos 90^\circ = 0\), \(\cos 120^\circ = -0.5\), \(\cos 180^\circ = -1\). Für stumpfe Winkel ist der Cosinus negativ.</p><p class="komm">Falsch? Leitprogramm <a href="einheitskreis.html#k2">Einheitskreis, Kapitel 2 und 4</a></p>', ''),
     ('0d', 2, r'In einem Dreieck messen zwei Seiten \(8\,\text{cm}\) und \(3\,\text{cm}\); sie schliessen \(60^\circ\) ein. Wie lang ist die dritte Seite?',
-     r'<p>Cosinussatz: \(c^2 = 8^2 + 3^2 - 2 \cdot 8 \cdot 3 \cdot \cos 60^\circ = 64 + 9 - 24 = 49\), also \(c = 7\,\text{cm}\).</p><p class="komm">Falsch? Leitprogramm <a href="trigonometrische-berechnungen.html#k5">Trigonometrische Berechnungen, Kapitel 5</a></p>', ''),
+     r'<p>Cosinussatz: \(c^2 = 8^2 + 3^2 - 2 \cdot 8 \cdot 3 \cdot \cos 60^\circ\) \(= 64 + 9 - 24 = 49\), also \(c = 7\,\text{cm}\).</p><p class="komm">Falsch? Leitprogramm <a href="trigonometrische-berechnungen.html#k5">Trigonometrische Berechnungen, Kapitel 5</a></p>', ''),
     ('0e', 2, r'Bestimme mit dem Rechner den Winkel zwischen \(0^\circ\) und \(180^\circ\): (i) \(\cos\varphi = 0.4\); (ii) \(\cos\varphi = -0.4\).',
      r'<p>(i) \(\varphi \approx 66.42^\circ\); (ii) \(\varphi \approx 113.58^\circ\) — auf dem Rechner mit \(\cos^{-1}\) im Modus DEG. Die beiden Winkel ergänzen sich zu \(180^\circ\).</p><p class="komm">Falsch? Leitprogramme <a href="trigonometrische-berechnungen.html#k2">Trigonometrische Berechnungen, Kapitel 2</a> und <a href="einheitskreis.html#k5">Einheitskreis, Kapitel 5</a></p>', ''),
 ]) + '''
@@ -605,7 +606,7 @@ gt = f'''
             <tr><td>0 – 11 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel: G1 rechnen mit dem Skalarprodukt → 1; G2 Länge mal Schatten, Vorzeichen und senkrecht → 2; G3 Normalprojektion und Arbeit → 4; G4 Winkel im Raum mit Fehlersuche → 3; G5 Parallelogramm → 5; G6 Quader im Raum → 5 (und 3)</p>
-          <p><b>Noch gezielter — nach Fehlerart:</b> Vorzeichenfehler beim Multiplizieren oder Rechenregel falsch angewendet (G1) → Kapitel 1, Übungen; Winkelart aus dem Vorzeichen falsch gelesen oder die Richtung des Schattens übersehen (G2) → Kapitel 2, Festhalten; durch den Betrag statt durch sein Quadrat geteilt oder die Rollen vertauscht (G3) → Kapitel 4; Cosinus vorgerundet oder Nenner ohne Wurzeln (G4) → Kapitel 3; falsche Pfeilrichtung, Nebenwinkel erhalten (G4, G5, G6) → Kapitel 5, Simulation mit «Pfeil umdrehen»; Verbindungsvektor falsch aufgestellt (G5, G6) → Leitprogramm <a href="vektoren-komponenten.html">Vektoren und Komponenten</a>.</p>
+          <p><b>Noch gezielter — nach Fehlerart:</b> Vorzeichenfehler beim Multiplizieren oder Rechenregel falsch angewendet (G1) → Kapitel 1, Übungen; Winkelart aus dem Vorzeichen falsch gelesen oder die Richtung des Schattens übersehen (G2) → Kapitel 2, Festhalten; durch den Betrag statt durch sein Quadrat geteilt oder die Rollen vertauscht (G3) → Kapitel 4; Cosinus vorgerundet oder Nenner ohne Wurzeln (G4) → Kapitel 3; falsche Pfeilrichtung, Nebenwinkel erhalten (G4, G5, G6) → Kapitel 5, Simulation mit «Pfeil umdrehen»; Verbindungsvektor falsch aufgestellt (G5, G6) → Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>.</p>
         </div>
       </div>
     </section>'''
@@ -743,7 +744,7 @@ oben = '''<div id="nav-root"></div>
           <li><b>K1</b> die Operationen (Addition, Subtraktion, Multiplikation mit einem Skalar, Skalarprodukt) koordinatenbezogen ausführen und grafisch visualisieren, <span class="ohm">in numerisch einfachen Fällen ohne, in schwierigen mit Hilfsmitteln</span> — hier: das <b>Skalarprodukt</b></li>
           <li><b>K2</b> Längen-, Winkel- und Abstandsprobleme lösen: <span class="ohm">numerisch einfache Fälle und geometrisch einfache Lagen auch ohne Hilfsmittel</span>, numerisch schwierige Fälle und geometrisch komplizierte Lagen mit Hilfsmitteln — hier: die <b>Winkelprobleme</b></li>
         </ul>
-        <p class="rlp-quelle">Nicht hier, sondern in eigenen Leitprogrammen: Vektorbegriff, Addition, Vielfache, Betrag und Längen — <a href="vektoren-komponenten.html">Vektoren und Komponenten</a>; Geraden, Winkel zwischen Geraden und Abstände — <a href="geraden-im-raum.html">Geraden im Raum</a>; Ebenen — <a href="ebenen-im-raum.html">Ebenen im Raum</a>.</p>
+        <p class="rlp-quelle">Nicht hier, sondern in eigenen Leitprogrammen: Vektorbegriff, Addition, Vielfache, Betrag und Längen — <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>; Geraden, Winkel zwischen Geraden und Abstände — <a href="geraden-im-raum.html">Geraden im Raum</a>; Ebenen — <a href="ebenen-im-raum.html">Ebenen im Raum</a>.</p>
       </details>
     </div>
 '''

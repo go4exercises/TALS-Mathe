@@ -2226,3 +2226,11 @@ Fachliche Fehler: keine. Umgesetzt (Seite): Formeln in Festhalten 2, 3 und 5 am 
 - [ ] Vorschlag Gesamttest G5 (b): «r ≈ 8.06» ohne Wurzelzeile gibt 0 (gleich streng wie G3 (a); bewusst entscheiden).
 - [ ] Simulation 5 zeigt den kollinearen Fall (keine / unendlich viele Zerlegungen) nie; eine sechste Leistenaufgabe wäre ein Umbau.
 - [ ] Kapitel 4 eher 50 statt 45 min.
+
+### check-quali Skalarprodukt (27.12.2026)
+Fachliche Fehler: keine. Umgesetzt (Seite): Herleitung «beide Formeln geben dieselbe Zahl» in drei Zeilen mit dem fehlenden Zwischenschritt, Zahlenprobe zeigt jetzt beide Rechnungen (Cosinussatz und Komponenten); Festhalten 4 begründet die Formel für den Betrag der Projektion; Aufgabe 4d (i) «Wie gross ist die Kraft in Wegrichtung?» statt «Welcher Anteil»; lange Formeln am Handy am Gleichheitszeichen umbrochen. Der Linktext auf das Leitprogramm 4.3a trägt dessen Titel.
+- [ ] Vorschlag Gesamttest, Anleitung: «Winkel … mit dem Skalarprodukt (ausser in G6 (d))» übersieht G3 (e); «Jede Teilaufgabe gibt einen Punkt» stimmt für G5 (b) nicht (zwei Punkte).
+- [ ] Vorschlag Gesamttest G5 (c): KI-Auftrag zählt die Zeile zu den strengen Winkelzeilen (ohne Beträge 0 P), die Zeile selbst erlaubt 180° − α. → aus der Liste der strengen Zeilen nehmen.
+- [ ] Vorschlag Gesamttest G4 (c): Wer in (a) selbst das Minus verliert, erhält Bens Wert und soll Bens Fehler erklären; Halbsatz im KI-Auftrag.
+- [ ] Kontrollclip Komponenten Frage 4 (Ton): «in der Richtung von c, gestreckt oder gestaucht» stimmt bei negativem oder verschwindendem Skalarprodukt nicht → «ein Vielfaches von c» (bräuchte neuen Ton).
+- [ ] Simulation 6 (Quader): keine Drehung, bei der nie ein Pfeil durch eine fremde Ecke läuft; nur ein Hinweis «dreh, bis kein Pfeil eine Ecke verdeckt» hilft.
