@@ -123,7 +123,7 @@ Latin-1 ausgibt («Underfull \hbox … Stützdreieck»). Dann den Absatz umformu
   `build-clip-fragen-ton.py <clip> --fragen 4`), dann `wortzeiten.py <name>`, `clips.py`, `kuerzen.py`, `clips.py`,
   `build-clips.py` je Clip. Den Bildtext einer Frage nicht ändern: Aus ihm wird die Reihenfolge der Antworten
   gebildet, und die Tondateien der Rückmeldungen hängen daran.
-- **Gesamttest:** 24 Punkte, rund 40 Minuten, sieben Aufgaben; G2 (Begründung des Drittels), G3d, G4a (rückwärts mit
+- **Gesamttest:** 25 Punkte (seit 27.12.2026, G7 (b) mit zwei Zeilen), rund 40 Minuten, sieben Aufgaben; G2 (Begründung des Drittels), G3d, G4a (rückwärts mit
   dritter Wurzel), G6 (Pyramidenstumpf) und G7b sind anders gebaut als die Aufgaben der Seite. Hilfsmittel: ein
   eigenes Formelblatt, keine «Formelsammlung» (die der Site enthält weder Kegel noch Stumpf). Arbeitszeit der Seite:
   280 Minuten (40 + 40 + 55 + 40 + 55, Gesamttest 40, Vorwissen 10).

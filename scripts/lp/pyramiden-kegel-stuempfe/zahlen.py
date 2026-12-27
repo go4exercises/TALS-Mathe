@@ -171,8 +171,23 @@ soll('G6 Trapezhöhe', sqrt(144 + 25), 13, wo=T); soll('G6 M', 4 * (30 + 20) / 2
 soll('G6 falsch V', (900 + 400) / 2 * 12, 7800, wo=T); soll('G6 falsch V 2', 12 / 3 * (900 + 400), 5200, wo=T)
 soll('G6 falsch Höhe', sqrt(144 + 100), 15.62, wo=T); soll('G6 Folge M', 4 * 25 * sqrt(244), 1562.05, wo=T)
 soll('G6 falsch M', 4 * 25 * 12, 1200, wo=T); soll('G6 falsch M 2', 4 * 50 * 13, 2600, wo=T)
-soll('G7 a', 18 / 3, 6, wo=T); soll('G7 k', 0.5 ** (1 / 3), 0.79, wo=T); soll('G7 b', 18 * 0.5 ** (1 / 3), 14.29, wo=T)
-soll('G7 falsch', 18 * sqrt(0.5), 12.73, wo=T); soll('G7 grob', 18 * 0.79, 14.22, wo=T); soll('G7 genug', 18 * 0.794, 14.29, wo=T)
+soll('G7 a', 18 / 3, 6, wo=T); soll('G7 k', 0.5 ** (1 / 3), 0.7937, st=4, wo=T); soll('G7 b', 18 * 0.5 ** (1 / 3), 14.29, wo=T)
+soll('G7 falsch', 18 * sqrt(0.5), 12.73, wo=T); soll('G7 falsch k', sqrt(0.5), 0.71, wo=T); soll('G7 falsch 2', 18 * 0.5, 9, wo=T)
+soll('G7 zwei Dezimalen', 18 * 0.79, 14.22, wo=T); soll('G7 k grob', 0.5 ** (1 / 3), 0.79, wo=T); soll('G7 zu grob', 18 * 0.8, 14.4, wo=T)
+soll('G7 ohne k', 18 ** 3 / 2, 2916, wo=T); soll('G7 ohne k x', 2916 ** (1 / 3), 14.29, wo=T)
+soll('G4 falsch k gerundet', 1.84 ** 2 * 52, 176.05, wo=T)
+# Punkte: Kopf = Summe der Aufgaben = Summe der Rasterzeilen, in beiden PDFs
+import re as _re
+for _d in ('gesamttest', 'bewertungspaket'):
+    _t = open(W + 'downloads/leitprogramme/pyramiden-kegel-stuempfe/' + _d + '.tex').read()
+    _k = [int(x) for x in _re.findall(r'\\begin\{lpaufgabe\}\{G\d\}\{[^}]*\}\{(\d+) P\}', _t)]
+    N[0] += 1
+    if sum(_k) != 25 or len(_k) != 7: FEHLER.append('%s: Aufgabenpunkte %s geben nicht 25' % (_d, _k))
+    if _d == 'bewertungspaket':
+        _z = [len(_re.findall(r'(?m)^\([a-d]\) [^&]*& 1', a)) for a in _t.split('\\begin{lpaufgabe}')[1:]]
+        if _z != _k: FEHLER.append('Rasterzeilen %s passen nicht zu den Aufgabenpunkten %s' % (_z, _k))
+    if _d == 'gesamttest' and _t.count('25 Punkte') != 2 or _d == 'gesamttest' and '/ 25' not in _t: FEHLER.append('gesamttest: Kopf nennt nicht 25 Punkte')
+if 'von 25' not in QUELLEN[T] or '25 Punkte' not in QUELLEN[S] or '22 – 25 P' not in QUELLEN[S] or '22 – 25 P' not in QUELLEN[T]: FEHLER.append('Gesamtpunktzahl 25 fehlt an einer Stelle')
 
 if FEHLER:
     print('\n'.join(FEHLER))
