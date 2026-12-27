@@ -1242,6 +1242,11 @@ weitere Leitprogramme zu SP 4.2b, 4.2c, 4.3a–d) und 35 Prüfungsclips.
   07.09.2026 den **Inhalt**, nicht den Container: Eine `nowrap`-Zeile kann über ihren
   Container hinauslaufen, ohne dass dieser breiter wird. Deckungsgleiche Kästen gelten
   als Stapel und werden nicht gemeldet (Rechner-Clips).
+- **Clips mit Fragen zusätzlich mit `node .claude/tools/pruef-fragen.mjs <clip>` prüfen** (seit 27.12.2026 mit
+  Kastenmessung): Der Fragekasten liegt bei 1600 px in jedem Zustand — gestellt und nach jeder Antwort — ganz in der
+  Bühne. Unter 600 px Bühnenbreite setzt ihn der Abspieler in echter Grösse ausserhalb der skalierten Bühne
+  (Schrift ab 14 px, Knöpfe ab 40 px, «Bild zeigen»); auch das misst der Prüfer. Einzelheiten: HOWTO-clips
+  «Fragen im Clip».
 
 ## 6.5 Leitprogramme (verbindlich seit 01.09.2026)
 

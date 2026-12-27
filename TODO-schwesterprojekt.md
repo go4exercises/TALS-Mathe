@@ -106,3 +106,64 @@ obwohl das PDF gebaut ist (aufgefallen beim Leitprogramm SP 2.2b). In Mathe **ni
 337 Fragen. Punkt 1 trifft jede davon, sobald der Clip in einem Leitprogramm eingebettet am Handy läuft (Physik hat
 21 Leitprogramme). Punkt 4 trifft heute in Mathe einen Clip, in Physik keinen. Wer den Abspieler ändert, tut es in
 beiden Repos gleich und baut alle Clips neu.
+
+**In Mathe umgesetzt am 27.12.2026 (Punkte 1, 2 und 4; Punkt 3 bleibt eine notierte Grenze).** Physik übernimmt beides
+unverändert: Vor der Änderung waren `FRAGEN_JS` in beiden Repos Zeichen für Zeichen gleich und `pruef-fragen.mjs` bis
+auf drei Zeilen (Mathe tippt bei einer Strecke als Ziel ihre Mitte an — Physiks Abspieler kann Strecken schon, nur der
+Prüfer nicht). Am einfachsten: **den Block `FRAGEN_JS` samt Kommentar davor (Mathe `scripts/build-clips.py` Z. 2182–2438)
+und die ganze Datei `.claude/tools/pruef-fragen.mjs` aus Mathe übernehmen**, dann alle Clips neu bauen. Die übrige
+`build-clips.py` (auch `fit()` und die Vorlage) ist unberührt. Im Einzelnen, Zeilen nach dem Stand in Mathe:
+
+*`scripts/build-clips.py`, alles in `FRAGEN_JS` (+52 Zeilen):*
+- Z. 2187–2195: Kommentar «Schmale Buehne».
+- Z. 2218–2236 (CSS, nach `.fr-tippbar…`): `#frage .fr-bild{display:none}` und die Regeln `#frage.fr-schmal …`:
+  Kasten `left:0;right:0;bottom:0;top:auto;width:auto;max-height:100%;overflow-y:auto;z-index:100` (über `#ui`,
+  z-index 99), deckend weiss, Schrift ausdrücklich gesetzt (er erbt nicht mehr von `#stage`); `.fr-kopf` 12 px,
+  `.fr-text` 16 px, Knöpfe 16 px mit `min-height:44px`, `.fr-rueck` 15 px, Eingabefelder 16 px/44 px, `.fr-bild`
+  rechts fliessend mit `min-height:40px`; `.fr-klein` blendet alles ausser Kopfzeile und Knopf aus (58 px hoch).
+  Die alten Regeln (Z. 2203–2217, darunter `.fr-text{font-size:38px}` und `.fr-knoepfe`) sind **nicht** geändert.
+- Z. 2239–2253 (nach `stage.appendChild(box)`): `SCHMAL = 600`; Knopf `bild` («Bild zeigen»/«Frage zeigen»);
+  `klein(an)` klappt zusammen; `lage()` hängt den Kasten je nach `#wrap.clientWidth < SCHMAL` in `<body>` oder in
+  `#stage` und setzt `fr-schmal`; aufgerufen bei `resize`, `fullscreenchange`, beim Laden und in `zeigen()`.
+- `schliessen()` Z. 2272: `delete box.dataset.frage`.
+- `antwort()` Z. 2285–2291, 2298: `klein(false)`; `rollen()` setzt schmal `box.scrollTop` auf die Rückmeldung (nach
+  dem Anhängen von «Weiter» nochmals); `w.focus({ preventScroll: schmal })` statt `w.focus()`.
+- `zeigen()` Z. 2302: `box.dataset.frage = i` (Index der offenen Frage, für den Prüfer); Z. 2305: Knopf einsetzen,
+  aufklappen, `lage()`, `scrollTop = 0`; Z. 2373: Hinweis der Klickfrage schmal «Tipp ins Bild: zuerst «Bild
+  zeigen».», sonst wie bisher «Tipp ins Bild rechts.».
+- Ab 600 px Bühnenbreite ändert sich nichts: Der Knopf steht mit `display:none` im Kasten. Nachgewiesen mit 240
+  Bildschirmfotos bei 1600 px (12 Clips, jede Frage gestellt und nach jeder Antwort), vorher/nachher bytegleich.
+  Clips ohne `fragen` bleiben Byte für Byte gleich (Mathe: 222 von 866 Clipdateien geändert, kein Ton, kein
+  Sprechertext, `clips.json` gleich).
+- Messwerte eingebettet bei 390 px (Chromium mit Touch-Emulation, Rahmen 374 × 279 px, Bühne 374 × 210 px): Fragetext
+  7.4 → 16 px, Knopfschrift 6.2 → 16 px, Knopfhöhe 13.2 → 44 px, Rückmeldung 6.2 → 15 px.
+- **Nicht** angefasst: die einbettende Seite. Der Rahmen wächst nicht mit; der Kasten liegt über Bedienleiste und
+  unterem Bildteil und rollt in sich, wenn er höher wird als der Clip. Mitwachsen liesse sich an einer Stelle
+  (`.cb-rahmen` in `style.css`, Physik Z. 1402, dazu `clipRahmen` in `physiklib.js` Z. 542 bzw. `mathlib.js`), wäre
+  aber eine zweite Änderung in beiden Repos und träfe jeden Clip, auch die ohne Fragen. Nicht gemacht, nur notiert.
+
+*`.claude/tools/pruef-fragen.mjs` (138 → 294 Zeilen):*
+- Punkt 4, Z. 70–75 (`antworte`): Die offene Frage ist `FRAGEN[+box.dataset.frage]`; trägt ein alter Clip den Index
+  nicht, entscheidet die Zeit (nächstes `F.t` zur Anzeige `#tt`). Kein Vergleich von Textanfängen mehr.
+- Punkt 2, Z. 97–228: neue Fälle **K** (Fenster 1600 × 960) und **K2** (374 × 270, so gross ist der Clip im
+  Leitprogramm am Handy), Funktion `kasten(vw, vh)`: je Frage «gestellt», jede Antwort (Wahlfrage) bzw. Ziel, jede
+  Falle, daneben (Klickfrage, echte Maus; liegt die Stelle unter dem Kasten oder ausserhalb des Bildes, über die
+  Zahlfelder; beim Ziel ist das ein Befund). K: Kasten ganz in
+  der Bühne (Bühnenmass), Bühne nicht gerollt, kein Knopf läuft über. K2: Kasten in `<body>` mit `fr-schmal`, ganz
+  im Fenster, nichts seitlich über, Schrift ≥ 14 px, Knöpfe und Felder ≥ 40 px hoch, Rückmeldung sichtbar, «Weiter»
+  ohne Rollen erreichbar (ausser die Rückmeldung allein füllt den Clip), «Bild zeigen» gibt die ganze Bühne frei.
+  Eine Seite je Breite; jeder Zustand beginnt mit R und einem Sprung 0.4 s vor die Frage.
+- Z. 34 Schalter `--kasten` (nur K und K2, rund 35 s je Clip); Z. 285–290 Ausgabe: je Befund eine Zeile, höchstens 12.
+- Gegenprobe: An einem noch nicht neu gebauten Clip meldet K2 «Kasten steht in der skalierten Bühne», «nur 7.4 px
+  gross», «nur 13 px hoch». **In Physik wird K2 darum bei jedem Clip rot sein, bis die Clips neu gebaut sind.**
+- **K findet Altlasten** — in Mathe in 79 von 222 Clips (alle 222 gemessen, K2 in allen grün): in 77 ragt der Kasten
+  nach einer langen Rückmeldung bei 1600 px unten aus der Bühne (bis 234 px, ein Drittel der Fälle höchstens 10 px),
+  in 2 liegt das Ziel einer Klickfrage unter dem Kasten (`g1-2-lp-kontrolle-vorzeichen` Frage 3 ohne Zahlfelder, also
+  am grossen Bildschirm nicht richtig zu beantworten; `s3-5-lp-kontrolle-parameter` Frage 4). Das war vorher schon so
+  und betrifft die älteren Leitprogramme; in Mathe noch **offen**. In Physik ist dasselbe zu erwarten. Behoben wird
+  es im Drehbuch (Text kürzen und Frageton neu, Bild oder Frage verlegen), nicht im Abspieler.
+- Die eigenen Prüfer einzelner Leitprogramme (Mathe: `scripts/lp/<name>/kasten.mjs`, `pruef-kasten.mjs`) messen bei
+  390 px die Lage in der Bühne und passen dort nicht mehr; K und K2 ersetzen sie.
+
+*Doku in Mathe nachgeführt:* HOWTO-clips («Fragen im Clip»: schmale Bühne; Schritt 4: `pruef-fragen` mit K/K2),
+STYLEGUIDE §6.4 (ein Punkt), HOWTO-leitprogramme (zwei Stolpersteine berichtigt) — in Physik sinngemäss.

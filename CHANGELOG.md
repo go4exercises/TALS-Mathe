@@ -92,6 +92,27 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 28. Dezember 2026 · Kontrollfragen der Clips am Handy lesbar, Gesamttests der letzten sechs geschärft
+
+### Geändert
+
+- **Clip-Abspieler** (`scripts/build-clips.py`, 222 Clips mit Fragen neu gebaut): Unter 600 px Bühnenbreite steht der
+  Fragekasten in echter Grösse am unteren Rand des Clips (Fragetext 16 px statt 7.4 px, Antwortknöpfe 44 px statt 13 px
+  hoch), der Knopf «Bild zeigen» klappt ihn weg. Ab 600 px ist alles wie zuvor (240 Bildschirmfotos bytegleich).
+  Gemessen in Chromium mit Touch-Emulation, nicht am echten Gerät.
+- `.claude/tools/pruef-fragen.mjs`: neue Fälle K (1600 px) und K2 (Handy) messen den Fragekasten in jedem Zustand;
+  die offene Frage wird über ihren Index gefunden. K meldet in 79 älteren Clips einen Kasten, der nach langer
+  Rückmeldung unten aus der Bühne ragt (offen, `TODO.md`).
+- **Gesamttests der sechs Leitprogramme vom 27.12.** nach den Vorschlägen aus `check-quali` geschärft: Ebenen im Raum
+  neu 26 Punkte, Pyramiden, Kegel und Stümpfe neu 25 Punkte, Kugel 40 min (Leitprogramm 265 min), Geraden 50 min
+  (Leitprogramm 285 min). Jedes Bewertungspaket mit einer absichtlich fehlerhaften Lösung von einem frischen
+  Claude-Agenten bewertet; fünf von sechs trafen die erwartete Punktzahl, die sechste Abweichung (1 P) ist im Raster
+  entschieden. Der Test mit einer anderen KI und mit Fotos einer Handschrift steht aus.
+- `feedback.html`: Das Fach wird auch am Hostnamen erkannt (aus Physik übernommen); Rückmeldungen kamen seit dem
+  Umzug auf `mathe.begreifbar.ch` ohne Fach an.
+
+---
+
 ## [2.0] — 27. Dezember 2026 · Die letzten sechs Leitprogramme: zu jedem Teilgebiet eines
 
 ### Hinzugefügt

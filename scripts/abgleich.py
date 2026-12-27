@@ -132,6 +132,13 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
+    dict(quelle='Mathe', was='Clip-Abspieler: Fragekasten am Handy, Pruefer K/K2 (27.12.2026)',
+         wie='scripts/build-clips.py (FRAGEN_JS): unter 600 px Buehnenbreite haengt der Fragekasten '
+             'unskaliert in <body>, mit Knopf «Bild zeigen»; ab 600 px unveraendert. '
+             '.claude/tools/pruef-fragen.mjs: Faelle K und K2 (Kasten in jedem Zustand), Frage ueber '
+             '#frage[data-frage] statt ueber die ersten 20 Zeichen. Beide Dateien 1:1 uebernehmen, '
+             'alle Clips mit Fragen neu bauen (in Physik 114); Einzelheiten in Mathes '
+             'TODO-schwesterprojekt.md, Eintrag vom 27.12.2026. Danach diesen Eintrag streichen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

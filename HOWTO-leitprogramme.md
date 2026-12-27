@@ -778,8 +778,8 @@ gegen sie und darüber hinaus.
   eines Testbeispiels prüfen, ob die neue Zahl schon in Festhalten, Clip oder Simulation steht.
 - **Sperrliste gegen den Schlüssel prüfen, nicht gegen die Aufgabe.** Ein Schlüssel mit
   falschem Vorzeichen (`bg|1|-1|3` für \(|x - 1| = 3\)) sperrt nichts — der Clip-Fall kam weiter.
-- **Fragetexte eines Kontrollclips verschieden beginnen lassen**: `pruef-fragen` erkennt eine Frage
-  an ihren ersten 20 Zeichen; zwei Fragen «Welche Nullstellen hat …» lassen den Durchlauf scheitern.
+- **Fragetexte eines Kontrollclips verschieden beginnen lassen** war bis 27.12.2026 nötig: `pruef-fragen` erkannte
+  eine Frage an ihren ersten 20 Zeichen. Seither liest er den Index der offenen Frage (`#frage[data-frage]`).
 - Live-Anzeigen runden nur mit «≈».
 - **Die Live-Zeile verrät keine Antwort** (Planimetrie 06.10.2026): Fragt eine Aufgabe der Leiste nach einer
   Grösse, darf die Zeile über der Figur sie nicht anzeigen — auch nicht in den Aufgaben davor bei denselben
@@ -904,8 +904,10 @@ Leitprogramm trotzdem 15–20 mittlere und bis zu drei schwere Befunde:
   (0 Treffer), feste Aufgaben mit anderen Zahlen.
 - **Ein Name, ein Zweck im Bauskript** (SP 4.3a): Eine zweite Zuweisung an die Wortzeiten machte still alle Anker
   zweier Clips zu Schätzwerten; Ergebnisse kamen bis 4 s nach dem Wort.
-- **Fragekasten nach jeder Antwort messen** (1600 und 390 px, eingebettet): `pruef-clip` und `pruef-fragen` sehen
-  nicht, wenn er nach einer langen Rückmeldung aus der Bühne wächst.
+- **Fragekasten nach jeder Antwort messen** (1600 px und Handy): `pruef-clip` sieht nicht, wenn er nach einer
+  langen Rückmeldung aus der Bühne wächst — `pruef-fragen` seit 27.12.2026 schon (Fälle K und K2, `--kasten` nur
+  diese). Ein eigener `kasten.mjs` je Leitprogramm ist nicht mehr nötig; die älteren messen bei 390 px noch die
+  Lage in der Bühne, wo der Kasten seither gar nicht mehr steht (HOWTO-clips «Fragen im Clip», schmale Bühne).
 - **Abgesetzte Formeln mit mehreren Gleichungen nebeneinander** schrumpfen bei 360 px auf halbe Schrift; untereinander
   setzen. Raster in PDF-Figuren mit ausdrücklichem `step` zur Einheit.
 

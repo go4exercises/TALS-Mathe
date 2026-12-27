@@ -169,9 +169,43 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie heisst (4x + 8)/4 vollständig gek�
     #frage .fr-weiter{margin-top:20px}
     #frage .fr-eingabe{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:30px;margin-top:14px;width:100%}
     #frage .fr-eingabe input{font:inherit;font-size:30px;width:4.2em;padding:4px 10px;border:2.5px solid var(--f2);border-radius:12px}
-    .fr-tippbar, .fr-tippbar svg{pointer-events:auto !important;cursor:crosshair}`;
+    .fr-tippbar, .fr-tippbar svg{pointer-events:auto !important;cursor:crosshair}
+    #frage .fr-bild{display:none}
+    #frage.fr-schmal{left:0;right:0;top:auto;bottom:0;width:auto;max-height:100%;overflow-y:auto;z-index:100;background:#fff;
+      border-width:2px;border-bottom:0;border-radius:14px 14px 0 0;padding:10px 12px 12px;
+      box-shadow:0 -4px 18px rgba(0,0,0,.3);font-family:'Source Serif 4',Georgia,serif;color:var(--tinte);
+      -webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:contain}
+    #frage.fr-schmal::after{content:"";display:block;clear:both}
+    #frage.fr-schmal .fr-kopf{font-size:12px;line-height:1.3;margin-bottom:5px}
+    #frage.fr-schmal .fr-text{font-size:16px;margin-bottom:10px}
+    #frage.fr-schmal .fr-knoepfe{gap:8px;clear:both}
+    #frage.fr-schmal button{font-size:16px;line-height:1.2;min-height:44px;padding:6px 16px;border-width:2px;border-radius:22px;touch-action:manipulation}
+    #frage.fr-schmal .fr-knoepfe>span{font-size:15px !important;line-height:1.3}
+    #frage.fr-schmal .fr-rueck{font-size:15px;margin-top:10px}
+    #frage.fr-schmal .fr-weiter{margin-top:10px}
+    #frage.fr-schmal .fr-eingabe{font-size:16px;gap:8px 12px;margin-top:8px}
+    #frage.fr-schmal .fr-eingabe input{font-size:16px;min-height:44px;border-width:2px}
+    #frage.fr-schmal .fr-bild{display:block;float:right;margin:0 0 6px 10px;min-height:40px;font-size:14px;padding:4px 12px;background:#fff}
+    #frage.fr-schmal.fr-klein{overflow:hidden;padding-top:8px;padding-bottom:8px}
+    #frage.fr-schmal.fr-klein>:not(.fr-kopf):not(.fr-bild){display:none}
+    #frage.fr-schmal.fr-klein .fr-bild{margin-bottom:0}`;
   document.head.appendChild(css);
   const box = document.createElement('div'); box.id = 'frage'; stage.appendChild(box);
+  // Schmale Buehne: Kasten in echter Groesse ausserhalb der skalierten Buehne (siehe oben)
+  const SCHMAL = 600, rahmen = document.getElementById('wrap');
+  const bild = document.createElement('button'); bild.type = 'button'; bild.className = 'fr-bild';
+  const klein = an => { box.classList.toggle('fr-klein', an);
+    bild.textContent = an ? 'Frage zeigen' : 'Bild zeigen'; bild.setAttribute('aria-expanded', an ? 'false' : 'true'); };
+  bild.onclick = () => klein(!box.classList.contains('fr-klein'));
+  const lage = () => {
+    const s = rahmen.clientWidth < SCHMAL, ort = s ? document.body : stage;
+    if (box.parentNode !== ort) ort.appendChild(box);
+    box.classList.toggle('fr-schmal', s);
+    if (!s) klein(false);
+  };
+  window.addEventListener('resize', lage);
+  document.addEventListener('fullscreenchange', () => setTimeout(lage, 60));
+  lage();
   let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false;
   // Vorlesen mit derselben Stimme wie der Clip — nur wenn dessen Ton an ist.
   const hauptton = document.getElementById('ton');
@@ -190,6 +224,7 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie heisst (4x + 8)/4 vollständig gek�
     const fo = document.activeElement;
     if (!fo || fo === document.body || box.contains(fo)) pp.focus({ preventScroll: true });
     box.style.display = 'none'; box.innerHTML = '';
+    delete box.dataset.frage;
     document.querySelectorAll('.fr-marke').forEach(m => m.remove());
     document.querySelectorAll('.fr-tippbar').forEach(l => l.classList.remove('fr-tippbar'));
     if (tippen) { stage.removeEventListener('click', tippen); tippen = null; }
@@ -203,18 +238,26 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie heisst (4x + 8)/4 vollständig gek�
     const r = box.querySelector('.fr-rueck');
     r.innerHTML = (ok ? '✓ ' : '') + text;
     r.style.color = ok ? 'var(--f3)' : '';
+    const schmal = box.classList.contains('fr-schmal');
+    klein(false);
+    // Schmal und hoeher als der Clip: so weit rollen, dass die Rueckmeldung oben steht — reicht der Platz
+    // fuer mehr, bleibt mehr stehen (scrollTop endet von selbst am unteren Anschlag, «Weiter» ist dann im Bild)
+    const rollen = () => { if (schmal) box.scrollTop = Math.max(0, r.offsetTop - 10); };
+    rollen();
     if (ok) {                      // richtig: kurz bestaetigen, dann von selbst weiter
       setTimeout(() => { if (offen === o) { schliessen(); weiter(); } }, 1300);
       return;
     }
     const w = document.createElement('button'); w.className = 'fr-weiter'; w.textContent = 'Weiter ▶';
     w.onclick = () => { schliessen(); weiter(); };
-    box.appendChild(w); w.focus();
+    box.appendChild(w); w.focus({ preventScroll: schmal }); rollen();
   }
   function zeigen(i, F) {
     offen = { i, t: F.t }; pause(); delete box.dataset.fertig;
+    box.dataset.frage = i;         // Index der offenen Frage — fuer pruef-fragen.mjs (seit 27.12.2026)
     box.innerHTML = '<div class="fr-kopf"></div><div class="fr-text"></div>'
       + '<div class="fr-knoepfe"></div><div class="fr-rueck"></div>';
+    box.insertBefore(bild, box.firstChild); klein(false); lage(); box.scrollTop = 0;
     box.querySelector('.fr-kopf').textContent = F.kopf || 'Deine Vorhersage';  // "kopf": z. B. «Dein Vorgehen»
     box.querySelector('.fr-text').textContent = F.text;
     const kn = box.querySelector('.fr-knoepfe');
@@ -282,7 +325,7 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie heisst (4x + 8)/4 vollständig gek�
         pruefePunkt(x0 + (sx - rd) / (b - 2 * rd) * (x1 - x0), y0 + (h - rd - sy) / (h - 2 * rd) * (y1 - y0));
       };
       stage.addEventListener('click', tippen);
-      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild rechts.</span>';
+      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild' + (box.classList.contains('fr-schmal') ? ': zuerst «Bild zeigen».' : ' rechts.') + '</span>';
       // Ohne Zeigegeraet: dieselbe Antwort als zwei Zahlen ("eingabe": [Name x, Name y])
       if (F.eingabe) {
         const f = document.createElement('form'); f.className = 'fr-eingabe';

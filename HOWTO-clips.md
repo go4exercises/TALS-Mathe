@@ -355,6 +355,18 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   Die Leertaste schaltet nur dann Play/Pause, wenn kein Knopf, Link oder Eingabefeld den Fokus
   hat. Nach der Frage geht der Fokus zurück auf Play/Pause. `kopf` ersetzt die Kopfzeile «Deine
   Vorhersage» (z. B. «Dein Vorgehen»); ohne das Feld unverändert.
+- **Schmale Bühne — der Kasten in echter Grösse** (seit 27.12.2026): Die Bühne wird als Ganzes skaliert, der
+  Fragekasten darin also mit. Im Leitprogramm am Handy (Fenster 390 px, Bühne 374 × 210 px) erschien der Fragetext
+  mit 7.4 px, die Knöpfe waren 13 px hoch. Ist die Bühne **schmaler als 600 px** (`SCHMAL` in `FRAGEN_JS`), hängt der
+  Kasten darum nicht mehr in `#stage`, sondern in `<body>` (Klasse `fr-schmal`): unskaliert am unteren Rand des Clips,
+  über der Bedienleiste und dem unteren Bildteil, Fragetext und Knöpfe 16 px, Rückmeldung 15 px, Knöpfe und Felder
+  44 px hoch. Wird er höher als der Clip, rollt er in sich; nach einer Antwort steht die Rückmeldung oben. **«Bild
+  zeigen»** oben rechts klappt ihn auf die Kopfzeile zusammen — so hoch wie die Bedienleiste, die ganze Bühne ist
+  frei —, «Frage zeigen» klappt ihn wieder auf; eine Antwort (auch ein Tipp ins Bild) ebenso. Bei einer Klickfrage
+  heisst der Hinweis dort «Tipp ins Bild: zuerst «Bild zeigen».». Solange die Frage offen ist, liegt die Bedienleiste
+  unter dem Kasten. **Ab 600 px ist alles wie zuvor**, Pixel für Pixel (der Knopf steht dann unsichtbar im Kasten).
+  Die einbettende Seite ändert sich nicht; der Rahmen wächst nicht mit. Für Drehbücher heisst das: nichts — ausser
+  dass am Handy auch ein langer Text lesbar bleibt. Die Grenze für 1600 px (Kasten nicht aus der Bühne) gilt weiter.
 - Der Clip hält nur beim **Abspielen** an. Spulen erkennt `FRAGEN_JS` ausdrücklich
   (Klick auf die Zeitleiste, ← →), nicht am Zeitabstand zweier Bilder: Ein Sprung an
   einer Frage vorbei löst sie nicht aus, eine beantwortete Frage kommt beim Zurückspulen
@@ -995,6 +1007,14 @@ ohnehin.
    lange Formelzeile ohne `|` schreibt, verlässt sich jetzt zu Recht auf den Prüfer.
    **Deckungsgleiche Kästen meldet er nicht**: Die Rechner-Clips stapeln die
    Display-Zustände absichtlich an derselben Stelle.
+   **Clips mit `fragen`: zusätzlich `node .claude/tools/pruef-fragen.mjs <clip> …`** (im Prüfmodus von
+   `pruef-clip` gibt es keine Fragen). Neben dem Ablauf (Fälle A–H) misst er seit dem 27.12.2026 den **Fragekasten
+   in jedem Zustand** — gestellt, jede Antwort einer Wahlfrage, bei einer Klickfrage Ziel, jede Falle und daneben:
+   **K** bei 1600 px (der Kasten liegt ganz in der Bühne; eine lange Rückmeldung nach einer falschen Antwort lässt
+   ihn sonst unten hinauswachsen — dann den Text kürzen) und **K2** am Handy (Fenster 374 × 270 px wie im
+   Leitprogramm: Kasten in echter Grösse und ganz im Fenster, Schrift mindestens 14 px, Knöpfe mindestens 40 px
+   hoch, Rückmeldung sichtbar, «Bild zeigen» gibt die Bühne frei). `--kasten` lässt nur K und K2 laufen (rund
+   35 s je Clip). Welche Frage offen ist, liest der Prüfer am Index `#frage[data-frage]`, nicht mehr am Textanfang.
 1. **Pre-Flight** über die geänderten Lektionsseiten, wie immer vor dem Commit.
 2. **Im Browser bei 1280 und 360 px**: Karte sichtbar, Klick lädt den Clip, Rahmen im
    richtigen Verhältnis, Bedienleiste ohne Überlauf. Auf schmalen Schirmen blendet der
