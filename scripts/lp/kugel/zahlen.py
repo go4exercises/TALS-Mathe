@@ -139,11 +139,16 @@ rb = (3 * 12000 / (4 * pi)) ** (1 / 3)
 soll('G2 r³', rb ** 3, 2864.79, wo=T); soll('G2 r', rb, 14.2, wo=T, text='14.20'); soll('G2 d', 2 * rb, 28.4, wo=T, text='28.40')
 soll('G2 Fehler ohne Umrechnen', (3 * 12 / (4 * pi)) ** (1 / 3), 1.42, wo=T); soll('G2 Fehler Quadratwurzel', sqrt(3 * 12000 / (4 * pi)), 53.52, wo=T)
 assert 2 * rb < 30 < 2 * sqrt(3 * 12000 / (4 * pi))
+# G2, zweiter Weg: die grösste Kugel, die durch den Ring passt (d = 30, r = 15), fasst mehr als 12 L
+soll('G2 Weg 2 V/π', 4 / 3 * 15 ** 3, 4500, wo=T); soll('G2 Weg 2 V', K(15), 14137.17, wo=T, text='14\\,137.17'); soll('G2 Weg 2 L', K(15) / 1000, 14.14, wo=T)
+soll('G2 Weg 2 Fehler r = 30, V/π', 4 / 3 * 30 ** 3, 36000, wo=T, text='36\\,000\\pi'); soll('G2 Weg 2 Fehler r = 30', K(30), 113097.34, wo=T, text='113\\,097.34'); soll('G2 Weg 2 Fehler r = 30 L', K(30) / 1000, 113.1, wo=T, text='113.10')
+assert K(15) > 12000 and K(30) > 12000 and (K(15) > 12000) == (2 * rb < 30)          # beide Wege entscheiden gleich
 # G3 Fehler finden, O = 900
 rg = sqrt(900 / (4 * pi))
 soll('G3 falsches r', sqrt(900 / pi), 16.93, wo=T); soll('G3 falsches V', 4 / 3 * pi * 16.93 ** 2, 1200.61, wo=T)
 soll('G3 r', rg, 8.46, wo=T); soll('G3 r genauer', rg, 8.4628, st=4, wo=T); soll('G3 V', K(rg), 2538.85, wo=T); soll('G3 V mit 8.46', K(8.46), 2536.29, wo=T)
 soll('G3 Fehler nur Exponent', K(sqrt(900 / pi)), 20310.83, wo=T, text='20\\,310.83'); soll('G3 Fehler nur Radius', 4 / 3 * pi * rg ** 2, 300, wo=T, text='300.00')
+soll('G3 Fehler nur Exponent, mit 16.93', K(16.93), 20326.35, wo=T, text='20\\,326.35'); soll('G3 Fehler nur Radius, mit 8.46', 4 / 3 * pi * 8.46 ** 2, 299.8, wo=T, text='299.80')
 # G4 Schale: Kugelradius 12.5, Randkreis 10
 hs = 12.5 - sqrt(12.5 ** 2 - 100)
 soll('G4 r − h', sqrt(12.5 ** 2 - 100), 7.5, wo=T); soll('G4 h', hs, 5, wo=T); soll('G4 V', SEGM(12.5, 5), 850.85, wo=T); soll('G4 L', SEGM(12.5, 5) / 1000, 0.85, wo=T)
@@ -171,7 +176,7 @@ assert 5 + 3 + 4 + 4 + 4 + 2 + 2 == 24
 # ---------------- Fehlwerte fallen nie mit dem Sollwert zusammen
 verschieden('G1', K(18) / 2, K(18), pi * 18 ** 3, pi * 18 ** 3 / 3)
 verschieden('G2', rb, (3 * 12 / (4 * pi)) ** (1 / 3), sqrt(3 * 12000 / (4 * pi)))
-verschieden('G3', K(rg), K(sqrt(900 / pi)), 4 / 3 * pi * rg ** 2, 1200.61)
+verschieden('G3', K(rg), K(sqrt(900 / pi)), K(16.93), 4 / 3 * pi * rg ** 2, 4 / 3 * pi * 8.46 ** 2, 1200.61)
 verschieden('G4 V', SEGM(12.5, 5), SEGM(12.5, 7.5), SEGM(12.5, 20), SEKT(12.5, 5))
 verschieden('G4 Kappe', KAPPE(12.5, 5), KAPPE(12.5, 7.5), KAPPE(12.5, 20), 100 * pi)
 verschieden('G5 V', 1792 / 3 * pi, (640 + 2 / 3 * 64) * pi, 640 * pi - K(4))

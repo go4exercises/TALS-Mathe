@@ -518,7 +518,7 @@ gt = f'''
     <section class="kap" id="gesamttest">
       <div class="gesamt">
         <div class="gesamt-kopf">
-          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.2 · Kapitel 1–5</span><span class="zeit">≈ 35 min · 24 Punkte</span></div>
+          <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.2 · Kapitel 1–5</span><span class="zeit">≈ 40 min · 24 Punkte</span></div>
           <h2 id="gesamttest-titel">Gesamttest</h2>
           <div class="pdf-weg">
             <div class="pdf-schritt"><span class="nr">1</span><div><b>Lösen</b> — auf Papier, mit Taschenrechner. Die Formeln stehen auf dem Blatt.<br>
@@ -577,8 +577,8 @@ oben = '''<div id="nav-root"></div>
        3 | Kappe (Fläche), Segment, Sektor (Körper); Hilfsdreieck r − h, a, r | s4-2c-lp-kugelteile, -kontrolle-kugelteile | Querschnitt mit Hilfsdreieck, 6 Aufgaben | r = 8.5, h = 1 (eigenes) | Kappe/Segment; h vom Mittelpunkt; a statt r | 45
        4 | zerlegen; Volumen addieren/abziehen; welche Flächen zählen | s4-2c-lp-zusammen, -kontrolle-zusammen | Silo, Kapsel, Eistüte zum Zerlegen, 5 Aufgaben | Zylinder r = 6, h = 10 mit Halbkugel (eigenes; das Silo der Themenseite hat r = 3, dort ist 2/3 π r³ = 2 π r² in Zahlen) | Oberflächen addieren; ganze statt halbe Kugel | 45
        5 | alle Kugeln ähnlich: k, k², k³; m = ρ · V; Dichteeinheiten | s4-2c-lp-aehnlich-dichte, -kontrolle-aehnlich-dichte | zwei Kugeln mit Faktor k und Material, 5 Aufgaben | k = 6; Betonkugel d = 20 cm; Dichten (Themenseite «Ähnlichkeit und Anwendungen») | doppelter Radius, doppeltes Volumen; Faktor 100 | 40
-       Gesamttest | 35
-     Zeiten: 10 + 40 + 45 + 45 + 45 + 40 + 35 = 260 min (knapp 6 Lektionen à 45 min). Clips: 10 eigene + 2 bestehende.
+       Gesamttest | 40
+     Zeiten: 10 + 40 + 45 + 45 + 45 + 40 + 40 = 265 min (knapp 6 Lektionen à 45 min). Clips: 10 eigene + 2 bestehende.
      Punkte: Vortest 10, Kapitel 12 · 13 · 13 · 13 · 12, Gesamttest 24.
      Runden, eine Regel für Seite, Clips und Gesamttest: Was nicht aufgeht, auf zwei Dezimalen (Endnullen bleiben
      stehen); was aufgeht, genau. Beispiele ohne Zahlengleichheit: keine Kugel mit r = 3 dort, wo Volumen und
@@ -609,7 +609,7 @@ oben = '''<div id="nav-root"></div>
     <div>
       <p class="marke">begreifbar.ch · Leitprogramm</p>
       <h1>Kugel und zusammengesetzte Körper</h1>
-      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Fünf Kapitel, dazu Vorwissen und Gesamttest — zusammen rund 260 Minuten.</p>
+      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Fünf Kapitel, dazu Vorwissen und Gesamttest — zusammen rund 265 Minuten.</p>
     </div>
     <div class="kopf-rechts">
       <button class="themenschalter" type="button" id="themenschalter">Dunkel / Hell</button>
@@ -682,8 +682,8 @@ unten = '''
 </div>
 </div>
 '''
-# Zeiten: Vorwissen 10 · K1 40 · K2 45 · K3 45 · K4 45 · K5 40 · Gesamttest 35 = 260 min
-assert 10 + 40 + 45 + 45 + 45 + 40 + 35 == 260
+# Zeiten: Vorwissen 10 · K1 40 · K2 45 · K3 45 · K4 45 · K5 40 · Gesamttest 40 = 265 min
+assert 10 + 40 + 45 + 45 + 45 + 40 + 40 == 265
 body = oben + k0 + k1 + k2 + k3 + k4 + k5 + gt + unten
 body = body.replace('@TS@', TS)
 assert '@' not in re.sub(r'<!--.*?-->', '', body, flags=re.S), 'Platzhalter übrig'

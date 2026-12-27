@@ -1,7 +1,8 @@
 % Bewertungspaket zum Gesamttest «Kugel und zusammengesetzte Körper» — Quelle des PDFs
 % (python3 scripts/build-lp-pdf.py kugel). Ganze Punkte je Teilschritt; Werte mit python3 nachgerechnet
 % (scripts/lp/kugel/zahlen.py, 27.12.2026, Folgefehler-Fälle eingeschlossen). Fassung nach der Prüfung vom 27.12.2026. Aufbau wie
-% prismen-zylinder/bewertungspaket.tex.
+% prismen-zylinder/bewertungspaket.tex. Nachtrag 27.12.2026 (check-quali): G2 mit zweitem Weg (grösste Kugel, die durch den Ring
+% passt), G3 mit beiden Folgewerten (ungerundeter und gerundeter Radius) und der Regel für «gerundet» als genannten Fehler.
 \documentclass[11pt]{article}
 \usepackage{../lp-druck}
 \renewcommand{\lpname}{Kugel und zusammengesetzte Körper}
@@ -44,7 +45,7 @@ Du bist Korrektorin oder Korrektor für Mathematik an einer Schweizer Berufsmatu
 Geh so vor:\par
 1. Schreib zu jeder Aufgabe G1 bis G7 zuerst ab, was du in meiner Lösung liest — Rechenweg und Ergebnis. Was du nicht sicher lesen kannst, markierst du mit [unsicher]. Nicht raten.\par
 2. Vergib die Punkte genau nach dem Raster im Bewertungspaket (Abschnitt 3), ganze Punkte je Zeile, und halte dich an die Regeln «Allgemein» dort. Ziehe einen Fehler nur einmal ab: Rechne ich mit einem falschen Zwischenergebnis richtig weiter, gibt es die Punkte der \textbf{(F)}-Zeilen. Zeilen mit \textbf{(E)} gibt es nur für das richtige Ergebnis, nie als Folgepunkt. Macht mein Zwischenergebnis den Körper unmöglich, gibt es danach keine Folgepunkte. Die Zeilen «Typische Fehler» sagen, welche Rasterzeile bei diesem Fehler 0 Punkte gibt — sie sind kein zusätzlicher Abzug.\par
-3. Andere richtige Lösungswege zählen voll, ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, Ergebnisse mit kleiner Abweichung ($\pm 0.01$ oder durch Zwischenwerte erklärbar, die auf mindestens zwei Dezimalen gerundet sind, wie $r \approx 8.46$ statt $8.4628$; $\pi \approx 3.14$ ist kein gerundeter Zwischenwert). Für zu grob gerundete Ergebnisse, für Ergebnisse nur als Vielfaches von $\pi$, für gerundete aufgehende Werte, für $3.14$, für Einheiten und für Ergebnisse ohne Rechenweg gelten die Regeln «Runden», «$\pi$», «Einheiten» und «Ohne Weg» in Abschnitt 3. Zeilen mit \textbf{(E)} sind Ergebnispunkte: Das Ergebnis muss stimmen \emph{und} aus einem erkennbaren Weg hervorgehen. Zeilen mit \textbf{(F)} geben den Punkt, wenn der Wert aus meinen eigenen früheren Ergebnissen richtig gerechnet ist. Alle übrigen Zeilen bewerten den Weg selbst (Ansatz, Beschreibung, Begründung); was dafür mindestens dastehen muss, sagt die Zeile unter «Nötig» oder «Zählt».\par
+3. Andere richtige Lösungswege zählen voll (nennt das Raster zwei Wege, wie bei G2, bewerte nach dem Weg, den ich gegangen bin), ebenso gleichwertige Schreibweisen: Dezimalpunkt oder Dezimalkomma, Ergebnisse mit kleiner Abweichung ($\pm 0.01$ oder durch Zwischenwerte erklärbar, die auf mindestens zwei Dezimalen gerundet sind, wie $r \approx 8.46$ statt $8.4628$; $\pi \approx 3.14$ ist kein gerundeter Zwischenwert). Für zu grob gerundete Ergebnisse, für Ergebnisse nur als Vielfaches von $\pi$, für gerundete aufgehende Werte, für $3.14$, für Einheiten und für Ergebnisse ohne Rechenweg gelten die Regeln «Runden», «$\pi$», «Einheiten» und «Ohne Weg» in Abschnitt 3. Zeilen mit \textbf{(E)} sind Ergebnispunkte: Das Ergebnis muss stimmen \emph{und} aus einem erkennbaren Weg hervorgehen. Zeilen mit \textbf{(F)} geben den Punkt, wenn der Wert aus meinen eigenen früheren Ergebnissen richtig gerechnet ist. Alle übrigen Zeilen bewerten den Weg selbst (Ansatz, Beschreibung, Begründung); was dafür mindestens dastehen muss, sagt die Zeile unter «Nötig» oder «Zählt».\par
 4. Begründe jeden Abzug in einem Satz und nenne die Fehlerart (zum Beispiel «Durchmesser statt Radius» oder «Muldenkreis nicht abgezogen»). Schreib die Musterlösung nicht ab — zeig mir, wo mein Fehler liegt.\par
 5. Gib zum Schluss eine Tabelle «Aufgabe | Punkte | Begründung», die Gesamtpunktzahl (von 24) und — nach der Selbsteinschätzung in Abschnitt 4 — welches Kapitel des Leitprogramms ich wiederholen soll. Keine Note.\par
 6. Fehlt ein Foto oder ist eine Aufgabe unlesbar, sag es, statt sie zu bewerten.
@@ -95,15 +96,29 @@ In (d) den Kegel nicht abgezogen ($5832\pi \approx 18\,321.77\,\text{cm}^3$), nu
 \end{lpaufgabe}
 
 \begin{lpaufgabe}{G2}{Passt der Ballon durch den Ring?}{3 P}
+Zwei Wege führen zum Entscheid. Bewertet wird der Weg, den die Lösung geht, mit höchstens 3\,P; die Punkte der zwei Wege
+werden nicht zusammengezählt. Stehen beide Wege da, zählt der Weg mit mehr Punkten.
+
+\smallskip\textbf{Weg 1 — Durchmesser des Ballons}
 \begin{raster}
 Ansatz & 1 & $12\,\text{L} = 12\,000\,\text{cm}^3$. Aus $V = \tfrac{4}{3}\pi r^3$ folgt $r^3 = \dfrac{3V}{4\pi} = \dfrac{36\,000}{4\pi} \approx 2864.79$. \emph{Nötig:} die Umrechnung in $\text{cm}^3$ (oder in $\text{dm}^3$ mit $r$ in dm) \emph{und} die nach $r^3$ aufgelöste Formel.\\[6pt]
 Radius & 1\F & $r = \sqrt[3]{2864.79}\,\text{cm} \approx 14.20\,\text{cm}$. Folgepunkt: die dritte Wurzel aus dem eigenen $r^3$.\\
 Entscheid & 1\F & Durchmesser $2r \approx 28.40\,\text{cm} < 30\,\text{cm}$: Der Ballon passt durch. \emph{Nötig:} der Durchmesser (oder der Radius mit $15\,\text{cm}$ verglichen) \emph{und} der Entscheid. Folgepunkt: mit dem eigenen Radius richtig verglichen und entschieden.\\
 \end{raster}
-\fehler{Liter nicht umgerechnet ($r^3 \approx 2.86$, $r \approx 1.42$): Ansatz 0; Radius und Entscheid («passt») als Folgepunkte $\to$ 2 von 3\,P.
+
+\smallskip\textbf{Weg 2 — grösste Kugel, die durch den Ring passt}
+\begin{raster}
+Ansatz & 1 & Die grösste Kugel, die durch den Ring passt, hat den Durchmesser $30\,\text{cm}$, also den Radius $15\,\text{cm}$. Ihr Volumen: $V = \tfrac{4}{3}\pi \cdot 15^3\,\text{cm}^3$. \emph{Nötig:} der Radius $15\,\text{cm}$ \emph{und} die Volumenformel mit diesem Radius.\\
+Volumen & 1\F & $V = 4500\pi\,\text{cm}^3 \approx 14\,137.17\,\text{cm}^3 \approx 14.14\,\text{L}$. Folgepunkt: den eigenen Ansatz richtig ausgerechnet. Das Volumen darf in $\text{cm}^3$ stehen bleiben, wenn der Vergleich in der Zeile darunter stimmt.\\
+Entscheid & 1\F & $14.14\,\text{L} > 12\,\text{L}$: Der Ballon ist kleiner als die grösste Kugel, die durchpasst — er passt durch. \emph{Nötig:} beide Volumen in derselben Einheit verglichen ($14.14\,\text{L}$ mit $12\,\text{L}$ oder $14\,137.17\,\text{cm}^3$ mit $12\,000\,\text{cm}^3$) \emph{und} der Entscheid. Folgepunkt: mit dem eigenen Volumen richtig verglichen und entschieden.\\
+\end{raster}
+\fehler{\emph{Weg 1:} Liter nicht umgerechnet ($r^3 \approx 2.86$, $r \approx 1.42$): Ansatz 0; Radius und Entscheid («passt») als Folgepunkte $\to$ 2 von 3\,P.
 Quadratwurzel statt dritter Wurzel ($r \approx 53.52\,\text{cm}$): Radius 0; Entscheid «passt nicht» als Folgepunkt $\to$ 2 von 3\,P.
 Radius mit dem Durchmesser des Rings verglichen ($14.20 < 30$): Entscheid 0.
-Entscheid ohne Rechnung: 0 von 3\,P.}
+\emph{Weg 2:} Durchmesser als Radius genommen ($r = 30$: $V = 36\,000\pi \approx 113\,097.34\,\text{cm}^3 \approx 113.10\,\text{L}$): Ansatz 0; Volumen und Entscheid («passt») als Folgepunkte $\to$ 2 von 3\,P.
+Ohne Umrechnung verglichen ($14\,137.17 > 12$): Entscheid 0.
+Verkehrt geschlossen («$14.14\,\text{L}$ ist mehr als $12\,\text{L}$, also passt er nicht»): Entscheid 0.
+\emph{Beide Wege:} Entscheid ohne Rechnung: 0 von 3\,P.}
 \end{lpaufgabe}
 
 \begin{lpaufgabe}{G3}{Fehler finden}{4 P}
@@ -113,8 +128,9 @@ Entscheid ohne Rechnung: 0 von 3\,P.}
 (b) Radius & 1\E & $r = \sqrt{\dfrac{900}{4\pi}}\,\text{cm} \approx 8.46\,\text{cm}$\\[6pt]
 (b) Volumen & 1\F & $V = \tfrac{4}{3}\pi r^3 \approx 2538.85\,\text{cm}^3$ (mit dem gerundeten $r = 8.46$: $2536.29\,\text{cm}^3$, zählt). Folgepunkt: mit dem eigenen Radius und $r^3$ richtig gerechnet.\\
 \end{raster}
-\fehler{Nur den Fehler in Zeile 2 gefunden und mit $r \approx 16.93$ weitergerechnet ($V \approx 20\,310.83\,\text{cm}^3$): Fehler in Zeile 1 0, Radius 0; Volumen als Folgepunkt $\to$ 2 von 4\,P.
-Nur den Fehler in Zeile 1 gefunden ($r \approx 8.46$, dann $V = \tfrac{4}{3}\pi r^2 = 300.00$): Fehler in Zeile 2 0, Volumen 0 $\to$ 2 von 4\,P.
+\fehler{Nur den Fehler in Zeile 2 gefunden und mit dem falschen Radius weitergerechnet — mit dem Wert im Rechner $V \approx 20\,310.83\,\text{cm}^3$, mit dem gerundeten $r = 16.93$ aus der Aufgabe $V \approx 20\,326.35\,\text{cm}^3$ (beides ist richtig weitergerechnet): Fehler in Zeile 1 0, Radius 0; Volumen als Folgepunkt $\to$ 2 von 4\,P.
+Nur den Fehler in Zeile 1 gefunden ($r \approx 8.46$, dann $V = \tfrac{4}{3}\pi r^2 = 300.00$, mit dem gerundeten $r = 8.46$: $299.80$): Fehler in Zeile 2 0, Volumen 0 $\to$ 2 von 4\,P.
+In (a) «mit dem gerundeten Zwischenwert $16.93$ weitergerechnet» als Fehler genannt: Das ist kein Fehler — die Anleitung erlaubt aufgeschriebene Zwischenwerte mit zwei Dezimalen, und das Blatt sagt «Am Runden liegt es nicht». Dafür gibt es keinen Punkt und keinen Abzug; jede Zeile von (a) richtet sich allein danach, ob ihr Fehler (Faktor $4$, Exponent $3$) beschrieben ist.
 Die zwei Zeilen von (a) sind unabhängig von (b): Wer die Fehler richtig beschreibt und sich in (b) verrechnet, behält die Punkte von (a).}
 \end{lpaufgabe}
 
@@ -158,7 +174,7 @@ Entscheid ohne Faktor («die grosse, weil sie grösser ist»): 0 von 2\,P.}
 \begin{lpaufgabe}{G7}{Hohlkugel aus Stahl}{2 P}
 \begin{raster}
 Ansatz & 1 & Aussenradius $R = 6\,\text{cm}$, Innenradius $r = 6\,\text{cm} - 0.5\,\text{cm} = 5.5\,\text{cm}$. Wand: $V = \tfrac{4}{3}\pi\,(6^3 - 5.5^3)\,\text{cm}^3$. \emph{Nötig:} beide Radien \emph{und} die Differenz der zwei Kugelvolumen; der Zahlenwert gehört zur nächsten Zeile.\\
-Masse & 1\F & $V \approx 207.87\,\text{cm}^3$, $m = \rho \cdot V = 7.85\,\text{g/cm}^3 \cdot 207.87\,\text{cm}^3 \approx 1631.77\,\text{g} \approx 1.63\,\text{kg}$. Folgepunkt: den eigenen Ansatz richtig ausgerechnet, mit $7.85$ multipliziert und in Kilogramm umgerechnet.\\
+Masse & 1\F & $V \approx 207.87\,\text{cm}^3$, $m = \rho \cdot V = 7.85\,\text{g/cm}^3 \cdot 207.87\,\text{cm}^3 \approx 1631.77\,\text{g} \approx 1.63\,\text{kg}$. Folgepunkt: den eigenen Ansatz richtig ausgerechnet, mit $7.85$ multipliziert und in Kilogramm umgerechnet (fehlt nur die Umrechnung, gilt die Regel «Einheiten»).\\
 \end{raster}
 \fehler{Durchmesser als Radius ($R = 12$, $r = 11.5$: $V \approx 867.60\,\text{cm}^3$): Ansatz 0; $6.81\,\text{kg}$ als Folgepunkt $\to$ 1 von 2\,P.
 Wandstärke vom Durchmesser abgezogen ($r = 5.75$: $V \approx 108.45\,\text{cm}^3$): Ansatz 0; $0.85\,\text{kg}$ als Folgepunkt.

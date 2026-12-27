@@ -1,6 +1,8 @@
 % Gesamttest «Kugel und zusammengesetzte Körper» — Quelle des PDFs (python3 scripts/build-lp-pdf.py kugel).
 % Musterlösung und Raster: bewertungspaket.tex. Alle Werte mit python3 nachgerechnet (scripts/lp/kugel/zahlen.py, 27.12.2026).
 % Fassung nach der Prüfung vom 27.12.2026: über ein Drittel der Punkte in neuer Bauart (Argument, Fehlersuche, Entscheid).
+% Fassung vom 27.12.2026 (check-quali): rund 40 Minuten; Formelkasten auf Seite 2, damit G1 ganz auf Seite 1 steht; G3 mit zwei
+% benannten Zeilen.
 % Kein \lt/\gt — pdfLaTeX kennt sie nicht, < und > tun es.
 \documentclass[11pt]{article}
 \usepackage{../lp-druck}
@@ -15,7 +17,7 @@
   \end{tabularx}}
 
 \begin{lpinfo}{Anleitung}
-\textbf{Zeit:} rund 35 Minuten. \textbf{Hilfsmittel:} Taschenrechner, für alle Aufgaben, und die Formeln im Kasten unten
+\textbf{Zeit:} rund 40 Minuten. \textbf{Hilfsmittel:} Taschenrechner, für alle Aufgaben, und die Formeln im Kasten auf Seite~2
 (eine eigene Formelsammlung ist ebenfalls erlaubt); rechne mit der $\pi$-Taste. Schreib den \textbf{Rechenweg} auf —
 bewertet wird der Weg — und gib jedes Ergebnis als Dezimalzahl \textbf{mit Einheit} an.
 \textbf{Runden:} Was nicht aufgeht, rundest du auf zwei Dezimalen; was aufgeht, gibst du genau an (zum Beispiel
@@ -24,19 +26,8 @@ zwei Dezimalen. Die Figuren sind Skizzen: Abmessen gilt nicht, es zählt die Rec
 Danach: Lösung scannen oder fotografieren (ohne Namen und Standort) und mit dem \emph{Bewertungspaket} bewerten lassen.
 \end{lpinfo}
 
-\begin{lpinfo}{Formeln}
-\textbf{Kugel:} $V = \tfrac{4}{3}\pi r^3$, $O = 4\pi r^2$ \quad
-\textbf{Kugelkappe:} $A = 2\pi r h$ \quad
-\textbf{Kugelsegment:} $V = \tfrac{1}{3}\pi h^2 (3r - h)$ \quad
-\textbf{Kugelsektor:} $V = \tfrac{2}{3}\pi r^2 h$\\
-\textbf{Zylinder:} $V = \pi r^2 h$, $M = 2\pi r h$ \quad
-\textbf{Kegel:} $V = \tfrac{1}{3}\pi r^2 h$ \quad
-\textbf{Kreis:} $A = \pi r^2$ \quad
-\textbf{Dichte:} $\rho = \dfrac{m}{V}$ \quad $1\,\text{L} = 1\,\text{dm}^3 = 1000\,\text{cm}^3$
-\end{lpinfo}
-
-\lpteil{Aufgaben G1 bis G7}{Kapitel 1 bis 5 · Taschenrechner erlaubt · 24 Punkte}
-
+% Ohne die Zeile \lpteil{Aufgaben G1 bis G7}{…}: Der Test hat einen einzigen Teil, Hilfsmittel und Punkte stehen in Kopf und
+% Anleitung — und nur ohne sie hat G1 samt Schreibfläche auf Seite 1 Platz.
 \begin{lpaufgabe}{G1}{Halbkugel und Vergleichskörper}{5 P}
 Eine Halbkugel mit dem Radius $18\,\text{cm}$ liegt mit der ebenen Seite auf dem Tisch. Daneben steht der
 Vergleichskörper: ein Zylinder mit dem Radius $18\,\text{cm}$ und der Höhe $18\,\text{cm}$, aus dem ein Kegel herausgenommen
@@ -44,7 +35,7 @@ ist. Der Kegel hat die Deckfläche des Zylinders als Grundfläche, seine Spitze 
 Körper werden $10\,\text{cm}$ über dem Tisch waagrecht durchgeschnitten (Bild: beide Körper von der Seite, im Schnitt).
 
 \smallskip\noindent\centering
-\begin{tikzpicture}[scale=0.1]
+\begin{tikzpicture}[scale=0.09]  % 0.09 statt 0.1: gibt die 3 mm, die G1 für Seite 1 fehlen
   \fill[lpblau!8] (-18,0) arc (180:0:18) -- cycle;
   \draw[lpblau,thick] (-18,0) arc (180:0:18) -- cycle;
   \draw[lporange,thick] (-21,10) -- (21,10);
@@ -67,7 +58,7 @@ Körper werden $10\,\text{cm}$ über dem Tisch waagrecht durchgeschnitten (Bild:
 \end{tikzpicture}\par
 \raggedright
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
-\item Beschreibe die zwei Schnittflächen: Welche Form hat die Schnittfläche der Halbkugel, welche die des
+\item Welche Form hat die Schnittfläche der Halbkugel, welche die des
 Vergleichskörpers? Gib für den Vergleichskörper die Radien an, die seine Schnittfläche begrenzen.
 \item Mia rechnet nach: In der Höhe $10\,\text{cm}$ sind die zwei Schnittflächen gleich gross. Sie schliesst: «Also fassen die
 zwei Körper gleich viel.» Warum genügt das nicht? Was verlangt das Prinzip von Cavalieri?
@@ -77,6 +68,17 @@ zwei Körper gleich viel.» Warum genügt das nicht? Was verlangt das Prinzip vo
 \lpplatz{9}
 \end{lpaufgabe}
 
+\begin{lpinfo}{Formeln}
+\textbf{Kugel:} $V = \tfrac{4}{3}\pi r^3$, $O = 4\pi r^2$ \quad
+\textbf{Kugelkappe:} $A = 2\pi r h$ \quad
+\textbf{Kugelsegment:} $V = \tfrac{1}{3}\pi h^2 (3r - h)$ \quad
+\textbf{Kugelsektor:} $V = \tfrac{2}{3}\pi r^2 h$\\
+\textbf{Zylinder:} $V = \pi r^2 h$, $M = 2\pi r h$ \quad
+\textbf{Kegel:} $V = \tfrac{1}{3}\pi r^2 h$ \quad
+\textbf{Kreis:} $A = \pi r^2$ \quad
+\textbf{Dichte:} $\rho = \dfrac{m}{V}$ \quad $1\,\text{L} = 1\,\text{dm}^3 = 1000\,\text{cm}^3$
+\end{lpinfo}
+
 \begin{lpaufgabe}{G2}{Passt der Ballon durch den Ring?}{3 P}
 Ein kugelförmiger Ballon enthält $12\,\text{L}$ Luft. Passt er durch einen Ring mit dem Innendurchmesser $30\,\text{cm}$,
 ohne dass er zusammengedrückt wird? Entscheide mit einer Rechnung.
@@ -85,8 +87,11 @@ ohne dass er zusammengedrückt wird? Entscheide mit einer Rechnung.
 
 \begin{lpaufgabe}{G3}{Fehler finden}{4 P}
 Eine Kugel hat die Oberfläche $900\,\text{cm}^2$. Gesucht sind ihr Radius und ihr Volumen. Jemand rechnet so:
-\[ r = \sqrt{\frac{900}{\pi}}\,\text{cm} \approx 16.93\,\text{cm} \qquad\qquad V = \tfrac{4}{3} \cdot \pi \cdot 16.93^2\,\text{cm}^3 \approx 1200.61\,\text{cm}^3 \]
-In dieser Rechnung stecken zwei Fehler, in jeder Zeile einer.
+\begin{align*}
+\text{Zeile 1:}\quad & r = \sqrt{\frac{900}{\pi}}\,\text{cm} \approx 16.93\,\text{cm}\\
+\text{Zeile 2:}\quad & V = \tfrac{4}{3} \cdot \pi \cdot 16.93^2\,\text{cm}^3 \approx 1200.61\,\text{cm}^3
+\end{align*}
+In dieser Rechnung stecken zwei Fehler, in jeder Zeile einer. Am Runden liegt es nicht.
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
 \item Beschreibe die zwei Fehler.
 \item Berechne den Radius und das Volumen richtig.
