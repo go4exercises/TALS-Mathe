@@ -349,7 +349,8 @@ fest2 = r'''      <div class="festhalten">
         <div class="merk">
           <div class="titel">Rechnen mit Vektoren — Zeile für Zeile</div>
           <p><b>Addieren:</b> Häng den Fuss von \(\vec{b}\) an die Spitze von \(\vec{a}\). Die Summe führt vom ersten Fuss zur letzten Spitze. Gerechnet wird komponentenweise:</p>
-          <p>\[\vec{a} + \vec{b} = \begin{pmatrix} a_1 + b_1 \\ a_2 + b_2 \end{pmatrix}, \qquad \begin{pmatrix} 2 \\ 3 \end{pmatrix} + \begin{pmatrix} 4 \\ -1 \end{pmatrix} = \begin{pmatrix} 6 \\ 2 \end{pmatrix}\]</p>
+          <p>\[\vec{a} + \vec{b} = \begin{pmatrix} a_1 + b_1 \\ a_2 + b_2 \end{pmatrix}\]</p>
+          <p>\[\begin{pmatrix} 2 \\ 3 \end{pmatrix} + \begin{pmatrix} 4 \\ -1 \end{pmatrix} = \begin{pmatrix} 2 + 4 \\ 3 + (-1) \end{pmatrix} = \begin{pmatrix} 6 \\ 2 \end{pmatrix}\]</p>
           <p>Die Reihenfolge ist egal: \(\vec{a} + \vec{b} = \vec{b} + \vec{a}\). Beide Ketten zusammen bilden ein Parallelogramm, die Summe ist seine Diagonale.</p>
           <p><b>Gegenvektor:</b> \(-\vec{a}\) ist gleich lang wie \(\vec{a}\) und entgegengesetzt gerichtet; alle Komponenten wechseln das Vorzeichen. \(\vec{a} + (-\vec{a}) = \vec{0}\), der <b>Nullvektor</b>.</p>
           <p><b>Subtrahieren</b> heisst den Gegenvektor addieren: \(\vec{a} - \vec{b} = \vec{a} + (-\vec{b})\), zum Beispiel \(\begin{pmatrix} 2 \\ 3 \end{pmatrix} - \begin{pmatrix} 4 \\ -1 \end{pmatrix} = \begin{pmatrix} -2 \\ 4 \end{pmatrix}\).</p>
@@ -399,13 +400,16 @@ fest3 = r'''      <div class="festhalten">
         <div class="merk">
           <div class="titel">Betrag und Einheitsvektor</div>
           <p>Der <b>Betrag</b> \(|\vec{a}|\) ist die Länge des Pfeils. Die Komponenten sind die Katheten, der Pfeil ist die Hypotenuse — Pythagoras:</p>
-          <p>\[|\vec{a}| = \sqrt{a_1^2 + a_2^2}, \qquad \left|\begin{pmatrix} -12 \\ 16 \end{pmatrix}\right| = \sqrt{(-12)^2 + 16^2} = \sqrt{400} = 20\]</p>
+          <p>\[|\vec{a}| = \sqrt{a_1^2 + a_2^2}\]</p>
+          <p>\[\left|\begin{pmatrix} -12 \\ 16 \end{pmatrix}\right| = \sqrt{(-12)^2 + 16^2} = \sqrt{400} = 20\]</p>
           <p>Im Raum kommt das dritte Quadrat dazu (wie bei der Raumdiagonale im Quader): \(|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}\), zum Beispiel \(\left|\begin{pmatrix} 4 \\ -4 \\ 7 \end{pmatrix}\right| = \sqrt{16 + 16 + 49} = 9\).</p>
           <p>Ein Betrag ist nie negativ. Null ist er nur beim Nullvektor \(\vec{0}\) — der hat die Länge 0 und keine Richtung.</p>
           <p>Der <b>Abstand</b> zweier Punkte ist der Betrag ihres Verbindungsvektors: \(|\vec{AB}|\).</p>
           <p>Beim Vervielfachen gilt \(|s \cdot \vec{a}| = |s| \cdot |\vec{a}|\): \(-2\vec{a}\) ist doppelt so lang wie \(\vec{a}\).</p>
           <p>Der <b>Einheitsvektor</b> \(\vec{e}_a\) zeigt wie \(\vec{a}\) und hat die Länge 1. Du erhältst ihn, indem du \(\vec{a}\) durch seinen Betrag teilst — das heisst <b>normieren</b>:</p>
-          <p>\[\vec{e}_a = \frac{1}{|\vec{a}|} \cdot \vec{a}, \qquad \vec{a} = \begin{pmatrix} -12 \\ 16 \end{pmatrix}\text{:} \quad \vec{e}_a = \frac{1}{20} \cdot \begin{pmatrix} -12 \\ 16 \end{pmatrix} = \begin{pmatrix} -0.6 \\ 0.8 \end{pmatrix}\]</p>
+          <p>\[\vec{e}_a = \frac{1}{|\vec{a}|} \cdot \vec{a}\]</p>
+          <p>Für \(\vec{a} = \begin{pmatrix} -12 \\ 16 \end{pmatrix}\) mit \(|\vec{a}| = 20\):</p>
+          <p>\[\vec{e}_a = \frac{1}{20} \cdot \begin{pmatrix} -12 \\ 16 \end{pmatrix} = \begin{pmatrix} -0.6 \\ 0.8 \end{pmatrix}\]</p>
           <p>Ein Vektor der Länge \(L\) in Richtung von \(\vec{a}\) ist \(L \cdot \vec{e}_a\); in die Gegenrichtung zeigt \(-L \cdot \vec{e}_a\).</p>
         </div>
         <div class="warn">
@@ -448,7 +452,7 @@ sim4 = f'''      <figure class="sim sim-gross" id="sim4">
 fest4 = r'''      <div class="festhalten">
         <div class="merk">
           <div class="titel">Polarform \((r;\ \varphi)\)</div>
-          <p>Ein Vektor der Ebene lässt sich auch durch seinen <b>Betrag</b> \(r = |\vec{a}|\) und seinen <b>Winkel</b> \(\varphi\) angeben. \(\varphi\) wird von der positiven \(x\)-Achse aus gegen den Uhrzeigersinn gemessen, in Grad, mit \(0^\circ \leq \varphi \lt 360^\circ\).</p>
+          <p>Ein Vektor der Ebene lässt sich auch durch seinen <b>Betrag</b> \(r = |\vec{a}|\) und seinen <b>Winkel</b> \(\varphi\) angeben. \(\varphi\) wird von der positiven \(x\)-Achse aus gegen den Uhrzeigersinn gemessen, in Grad, mit <span class="nb">\(0^\circ \leq \varphi \lt 360^\circ\).</span></p>
           <p><b>Von der Polarform zu den Komponenten</b> — wie am Einheitskreis, mit \(r\) gestreckt:</p>
           <p>\[a_1 = r \cdot \cos\varphi, \qquad a_2 = r \cdot \sin\varphi\]</p>
           <p>Beispiel \((4;\ 150^\circ)\): \(a_1 = 4 \cdot \cos 150^\circ \approx -3.46\) und \(a_2 = 4 \cdot \sin 150^\circ = 2\). Die Vorzeichen liefern Cosinus und Sinus selbst.</p>
@@ -463,12 +467,13 @@ fest4 = r'''      <div class="festhalten">
           <div class="titel">Vom Rechnerwert zum Winkel</div>
           <div class="tabhuelle">
             <table class="gesetze formen">
-              <thead><tr><th>Komponenten</th><th>Quadrant</th><th>\(\varphi\)</th></tr></thead>
+              <thead><tr><th>Komponenten</th><th>Quadrant</th><th>\(\varphi =\)</th></tr></thead>
               <tbody>
-                <tr><td>\(a_1 \gt 0\), \(a_2 \geq 0\)</td><td class="wort">1.</td><td>\(\varphi = \varphi^{\prime}\)</td></tr>
-                <tr><td>\(a_1 \lt 0\)</td><td class="wort">2. oder 3.</td><td>\(\varphi = \varphi^{\prime} + 180^\circ\)</td></tr>
-                <tr><td>\(a_1 \gt 0\), \(a_2 \lt 0\)</td><td class="wort">4.</td><td>\(\varphi = \varphi^{\prime} + 360^\circ\)</td></tr>
-                <tr><td>\(a_1 = 0\)</td><td class="wort">auf der \(y\)-Achse</td><td>\(90^\circ\) (\(a_2 \gt 0\)) oder \(270^\circ\) (\(a_2 \lt 0\))</td></tr>
+                <tr><td>\(a_1 \gt 0\), \(a_2 \geq 0\)</td><td class="wort">1.</td><td>\(\varphi^{\prime}\)</td></tr>
+                <tr><td>\(a_1 \lt 0\)</td><td class="wort">2. oder 3.</td><td>\(\varphi^{\prime} + 180^\circ\)</td></tr>
+                <tr><td>\(a_1 \gt 0\), \(a_2 \lt 0\)</td><td class="wort">4.</td><td>\(\varphi^{\prime} + 360^\circ\)</td></tr>
+                <tr><td>\(a_1 = 0\), \(a_2 \gt 0\)</td><td class="wort">nach oben</td><td>\(90^\circ\)</td></tr>
+                <tr><td>\(a_1 = 0\), \(a_2 \lt 0\)</td><td class="wort">nach unten</td><td>\(270^\circ\)</td></tr>
               </tbody>
             </table>
           </div>
@@ -516,10 +521,12 @@ fest5 = r'''      <div class="festhalten">
           <p>Umgekehrt heisst es <b>zerlegen</b>: Gegeben sind \(\vec{c}\) und die beiden Richtungen, gesucht sind \(s\) und \(t\).</p>
           <p><b>Zeichnerisch:</b> Alle drei Pfeile im selben Punkt beginnen lassen. Durch die Spitze von \(\vec{c}\) die Parallele zu \(\vec{a}\) und die Parallele zu \(\vec{b}\) zeichnen. Es entsteht ein Parallelogramm; seine Seiten sind \(s \cdot \vec{a}\) und \(t \cdot \vec{b}\).</p>
           <p><b>Rechnerisch:</b> Jede Zeile gibt eine Gleichung. Für \(\vec{a} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}\), \(\vec{b} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}\) und \(\vec{c} = \begin{pmatrix} 7 \\ 7 \end{pmatrix}\):</p>
-          <p>\[s \cdot \begin{pmatrix} 3 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} -1 \\ 2 \end{pmatrix} = \begin{pmatrix} 7 \\ 7 \end{pmatrix} \quad\Longrightarrow\quad \begin{aligned} 3s - t &= 7 \\ s + 2t &= 7 \end{aligned}\]</p>
+          <p>\[s \cdot \begin{pmatrix} 3 \\ 1 \end{pmatrix} + t \cdot \begin{pmatrix} -1 \\ 2 \end{pmatrix} = \begin{pmatrix} 7 \\ 7 \end{pmatrix}\]</p>
+          <p>Oben und unten je für sich gelesen:</p>
+          <p>\[\begin{aligned} 3s - t &= 7 \\ s + 2t &= 7 \end{aligned}\]</p>
           <p>Das Gleichungssystem hat die Lösung \(s = 3\), \(t = 2\). Probe: \(3 \cdot 3 - 2 = 7\) und \(3 + 2 \cdot 2 = 7\).</p>
           <p>Sind \(\vec{a}\) und \(\vec{b}\) <b>nicht kollinear</b>, lässt sich jeder Vektor der Ebene so zerlegen — auf genau eine Art. Sind sie kollinear, erreichst du nur Vielfache von \(\vec{a}\), also nur Pfeile auf einer Geraden durch den Ursprung.</p>
-          <p>Dann gibt es zwei Fälle. Liegt \(\vec{c}\) <b>neben</b> dieser Geraden, gibt es <b>keine</b> Zerlegung. Liegt \(\vec{c}\) <b>auf</b> ihr, gibt es <b>unendlich viele</b>: Für \(\vec{a} = \begin{pmatrix} 3 \\ 2 \end{pmatrix}\), \(\vec{b} = \begin{pmatrix} 6 \\ 4 \end{pmatrix}\) und \(\vec{c} = \begin{pmatrix} 15 \\ 10 \end{pmatrix}\) ist \(\vec{c} = 5\vec{a} + 0\vec{b} = 3\vec{a} + 1\vec{b} = 1\vec{a} + 2\vec{b} = \dots\) — was du bei \(\vec{b}\) dazunimmst, lässt du bei \(\vec{a}\) weg.</p>
+          <p>Dann gibt es zwei Fälle. Liegt \(\vec{c}\) <b>neben</b> dieser Geraden, gibt es <b>keine</b> Zerlegung. Liegt \(\vec{c}\) <b>auf</b> ihr, gibt es <b>unendlich viele</b>: Für \(\vec{a} = \begin{pmatrix} 3 \\ 2 \end{pmatrix}\), \(\vec{b} = \begin{pmatrix} 6 \\ 4 \end{pmatrix}\) und \(\vec{c} = \begin{pmatrix} 15 \\ 10 \end{pmatrix}\) ist \(\vec{c} = 5\vec{a} + 0\vec{b} = 3\vec{a} + 1\vec{b} = 1\vec{a} + 2\vec{b} = \dots\) — jedes \(\vec{b}\) mehr ersetzt zwei \(\vec{a}\), denn \(\vec{b} = 2\vec{a}\).</p>
           <p>Die Komponenten selbst sind eine Zerlegung: Mit den Einheitsvektoren \(\vec{e}_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix}\) und \(\vec{e}_2 = \begin{pmatrix} 0 \\ 1 \end{pmatrix}\) in Achsenrichtung ist \(\vec{a} = a_1 \cdot \vec{e}_1 + a_2 \cdot \vec{e}_2\).</p>
           <p><b>Anwendung:</b> Geschwindigkeiten und Kräfte überlagern sich wie Vektoren. Ein Boot mit Eigengeschwindigkeit \(\vec{v}\) in einer Strömung \(\vec{w}\) bewegt sich über Grund mit \(\vec{v} + \vec{w}\); zwei Kräfte am selben Punkt wirken wie ihre Summe, die resultierende Kraft.</p>
         </div>
@@ -540,7 +547,7 @@ auf5 = test('t5', 'Aufgaben · Kapitel 5', 14, [
     ('5d', 3, r'Eine Fähre steuert genau quer zum Fluss, mit der Eigengeschwindigkeit \(\vec{v} = \begin{pmatrix} 0 \\ 2.4 \end{pmatrix}\text{m/s}\). Die Strömung treibt sie mit \(\vec{w} = \begin{pmatrix} 1.0 \\ 0 \end{pmatrix}\text{m/s}\) flussabwärts (die \(x\)-Achse liegt am Ufer). Der Fluss ist \(120\,\text{m}\) breit. (i) Wie schnell ist die Fähre über Grund? (ii) Unter welchem Winkel zum Ufer bewegt sie sich? (iii) Wie lange dauert die Überfahrt, und wie weit wird die Fähre abgetrieben?',
      r'<p>(i) \(\vec{v} + \vec{w} = \begin{pmatrix} 1.0 \\ 2.4 \end{pmatrix}\text{m/s}\), Betrag \(\sqrt{1.0^2 + 2.4^2} = \sqrt{6.76} = 2.6\,\text{m/s}\).</p><p>(ii) \(\varphi = \arctan\dfrac{2.4}{1.0} \approx 67.38^\circ\) (1. Quadrant).</p><p>(iii) Quer zum Fluss zählt nur die \(y\)-Komponente: \(120\,\text{m} : 2.4\,\text{m/s} = 50\,\text{s}\). In dieser Zeit treibt die Strömung die Fähre um \(1.0\,\text{m/s} \cdot 50\,\text{s} = 50\,\text{m}\) ab.</p><p>Probe über den Weg: \(\sqrt{50^2 + 120^2} = 130\,\text{m}\), und \(2.6\,\text{m/s} \cdot 50\,\text{s} = 130\,\text{m}\).</p>', ''),
     ('5e', 3, r'Tim will \(\vec{c} = \begin{pmatrix} 4 \\ 3 \end{pmatrix}\) in die Richtungen \(\vec{a} = \begin{pmatrix} 2 \\ -1 \end{pmatrix}\) und \(\vec{b} = \begin{pmatrix} -6 \\ 3 \end{pmatrix}\) zerlegen und findet keine Lösung. (i) Erkläre ohne Gleichungssystem, warum es keine geben kann. (ii) Mit denselben Richtungen soll nun \(\vec{d} = \begin{pmatrix} -8 \\ 4 \end{pmatrix}\) zerlegt werden. Gib zwei verschiedene Zerlegungen an. Wie viele gibt es?',
-     r'<p>\(\vec{b} = -3 \cdot \vec{a}\): Die beiden Richtungen sind kollinear. Jede Linearkombination ist darum selbst ein Vielfaches von \(\vec{a}\), hat also die Form \(\begin{pmatrix} 2k \\ -k \end{pmatrix}\).</p><p>Für \(\vec{c}\) müsste \(2k = 4\) und \(-k = 3\) gelten — \(k = 2\) und \(k = -3\) zugleich. Das geht nicht: \(\vec{c}\) liegt neben der Geraden von \(\vec{a}\).</p><p>(ii) \(\vec{d} = -4 \cdot \vec{a}\) liegt auf dieser Geraden. Zum Beispiel \(\vec{d} = -4\vec{a} + 0\vec{b}\) oder \(\vec{d} = -1\vec{a} + 1\vec{b}\), denn \(\begin{pmatrix} -2 \\ 1 \end{pmatrix} + \begin{pmatrix} -6 \\ 3 \end{pmatrix} = \begin{pmatrix} -8 \\ 4 \end{pmatrix}\). Es gibt unendlich viele: Jedes \(\vec{b}\) mehr gleichst du mit drei \(\vec{a}\) mehr aus (\(\vec{b} + 3\vec{a} = \vec{0}\)), etwa \(\vec{d} = 2\vec{a} + 2\vec{b}\).</p>', ''),
+     r'<p>(i) \(\vec{b} = -3 \cdot \vec{a}\): Die beiden Richtungen sind kollinear. Jede Linearkombination ist darum selbst ein Vielfaches von \(\vec{a}\), hat also die Form \(\begin{pmatrix} 2k \\ -k \end{pmatrix}\).</p><p>Für \(\vec{c}\) müsste \(2k = 4\) und \(-k = 3\) gelten — \(k = 2\) und \(k = -3\) zugleich. Das geht nicht: \(\vec{c}\) liegt neben der Geraden von \(\vec{a}\).</p><p>(ii) \(\vec{d} = -4 \cdot \vec{a}\) liegt auf dieser Geraden. Zum Beispiel \(\vec{d} = -4\vec{a} + 0\vec{b}\) oder \(\vec{d} = -1\vec{a} + 1\vec{b}\), denn \(\begin{pmatrix} -2 \\ 1 \end{pmatrix} + \begin{pmatrix} -6 \\ 3 \end{pmatrix} = \begin{pmatrix} -8 \\ 4 \end{pmatrix}\). Es gibt unendlich viele: Jedes \(\vec{b}\) mehr gleichst du mit drei \(\vec{a}\) mehr aus <span class="nb">(\(\vec{b} + 3\vec{a} = \vec{0}\)),</span> etwa \(\vec{d} = 2\vec{a} + 2\vec{b}\).</p>', ''),
 ])
 k5 = kapitel(5, 'linearkombination', 'Zerlegen und Linearkombination', 'K3 · K5', 55,
              r'Du zerlegst einen Vektor zeichnerisch und rechnerisch in zwei vorgegebene Richtungen, berechnest Linearkombinationen und überlagerst Geschwindigkeiten und Kräfte.',

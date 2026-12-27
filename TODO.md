@@ -2217,3 +2217,12 @@ mit drei unabhängigen Agenten: 5 HOCH · 27 MITTEL · 29 NIEDRIG.
 
 ### Themenseite s4-3a (gemeldet, nicht geändert)
 - [ ] «Kräfteparallelogramm» bei Geschwindigkeiten und Winkel «zur Querrichtung» sind uneinheitlich; der Schwerpunkt (A6) kommt im Leitprogramm nicht vor.
+
+### check-quali Vektoren: Begriff und Komponenten (27.12.2026)
+Fachliche Fehler: keine. Umgesetzt (Seite): Formeln in Festhalten 2, 3 und 5 am Handy untereinander (Schrift vorher 10.6 px, jetzt mindestens 14.8 px), Tabelle «Vom Rechnerwert zum Winkel» lesbar, Zwischenschritt bei der Addition, «jedes b mehr ersetzt zwei a» bei den unendlich vielen Zerlegungen, fehlende Marke «(i)» in Lösung 5e, «=» statt «≈» bei exakten Werten in den Übungen zur Polarform (Seite N6).
+- [ ] Vorschlag Gesamttest G2 (c): In «Typische Fehler» passt die Erklärung nicht zur Zahl (k = −3/5 entsteht aus dem über Kreuz gestellten Verhältnis, «Faktor verkehrt» gäbe −5/3). → beide Werte mit ihrer Ursache nennen.
+- [ ] Vorschlag Gesamttest G1 (c): 1 P für zwei Leistungen (Vektor und Erklärung); in der Aufgabe sagen, dass beides zusammengehört, oder die Erklärung allein werten.
+- [ ] Vorschlag Gesamttest G4 (a): «Ohne zu rechnen» — am Gitter sind s = 2 und t = −1 exakt ablesbar, die Lösung von (c) ist damit bekannt (als Selbstkontrolle vertretbar).
+- [ ] Vorschlag Gesamttest G5 (b): «r ≈ 8.06» ohne Wurzelzeile gibt 0 (gleich streng wie G3 (a); bewusst entscheiden).
+- [ ] Simulation 5 zeigt den kollinearen Fall (keine / unendlich viele Zerlegungen) nie; eine sechste Leistenaufgabe wäre ein Umbau.
+- [ ] Kapitel 4 eher 50 statt 45 min.

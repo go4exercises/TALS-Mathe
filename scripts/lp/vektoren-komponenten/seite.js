@@ -907,7 +907,7 @@
           if (nahV([Math.abs(w[0]), Math.abs(w[1])], A.ab, 0.015)) return 'Die Beträge stimmen, die Vorzeichen nicht. Sinus und Cosinus liefern sie selbst — in welchem Quadranten liegt der Pfeil bei \\(' + A.p + '^\\circ\\)?';
           if (nahV(w, A.v, 0.12)) return 'Fast. Runde erst am Schluss — nicht schon den Sinus- oder Cosinuswert.';
           return 'Rechne \\(a_1 = r \\cdot \\cos\\varphi\\) und \\(a_2 = r \\cdot \\sin\\varphi\\), den Rechner auf Grad.'; },
-        loesung: function(A){ return 'a_1 = ' + tz(A.r) + ' \\cdot \\cos ' + A.p + '^\\circ \\approx ' + t2(A.v[0]) + ' \\qquad a_2 = ' + tz(A.r) + ' \\cdot \\sin ' + A.p + '^\\circ \\approx ' + t2(A.v[1]); } },
+        loesung: function(A){ return 'a_1 = ' + tz(A.r) + ' \\cdot \\cos ' + A.p + '^\\circ ' + gleichOderRund(A.v[0]) + ' \\qquad a_2 = ' + tz(A.r) + ' \\cdot \\sin ' + A.p + '^\\circ ' + gleichOderRund(A.v[1]); } },
 
       'komp-polar': { felder: ['r', 'p'],
         neu: function(){
@@ -944,10 +944,10 @@
         loesung: function(A){
           var s = 'r = ' + betragTex(A.a) + ' \\qquad ';
           if (A.q === 0) return s + '\\text{Der Pfeil liegt auf einer Achse: } \\varphi = ' + tz(A.p) + '^\\circ';
-          s += '\\arctan\\dfrac{' + tz(A.a[1]) + '}{' + tz(A.a[0]) + '} \\approx ' + t2(A.roh) + '^\\circ \\qquad ';
-          return s + (A.q === 1 ? '\\text{1. Quadrant: } \\varphi \\approx ' + t2(A.p) + '^\\circ'
-            : A.q === 4 ? '\\text{4. Quadrant: } \\varphi \\approx ' + t2(A.roh) + '^\\circ + 360^\\circ = ' + t2(A.p) + '^\\circ'
-            : '\\text{' + A.q + '. Quadrant } (a_1 \\lt 0)\\text{: } \\varphi \\approx ' + t2(A.roh) + '^\\circ + 180^\\circ = ' + t2(A.p) + '^\\circ'); } },
+          s += '\\arctan\\dfrac{' + tz(A.a[1]) + '}{' + tz(A.a[0]) + '} ' + gleichOderRund(A.roh) + '^\\circ \\qquad ';
+          return s + (A.q === 1 ? '\\text{1. Quadrant: } \\varphi ' + gleichOderRund(A.p) + '^\\circ'
+            : A.q === 4 ? '\\text{4. Quadrant: } \\varphi ' + gleichOderRund(A.roh) + '^\\circ + 360^\\circ = ' + t2(A.p) + '^\\circ'
+            : '\\text{' + A.q + '. Quadrant } (a_1 \\lt 0)\\text{: } \\varphi ' + gleichOderRund(A.roh) + '^\\circ + 180^\\circ = ' + t2(A.p) + '^\\circ'); } },
 
       'quadrant': { felder: ['w'], muster: '\\(\\varphi\\) ist {w:der Rechnerwert selbst|der Rechnerwert + 180°|der Rechnerwert + 360°}',
         WAHL: ['der Rechnerwert selbst', 'der Rechnerwert + 180°', 'der Rechnerwert + 360°'],
@@ -959,7 +959,7 @@
             if (q === 1 && Math.random() < 0.6) continue;
             var roh = grad(Math.atan(a[1] / a[0]));
             return { a: a, q: q, roh: roh, p: polar(a)[1], i: q === 1 ? 0 : q === 4 ? 2 : 1, schluessel: [ekey(a)],
-              text: 'Für \\(\\vec{a} = ' + spalte(a) + '\\) zeigt der Rechner \\(\\arctan\\dfrac{a_2}{a_1} \\approx ' + t2(roh) + '^\\circ\\). Wie gross ist der Winkel \\(\\varphi\\) der Polarform (zwischen \\(0^\\circ\\) und \\(360^\\circ\\))?' };
+              text: 'Für \\(\\vec{a} = ' + spalte(a) + '\\) zeigt der Rechner \\(\\arctan\\dfrac{a_2}{a_1} ' + gleichOderRund(roh) + '^\\circ\\). Wie gross ist der Winkel \\(\\varphi\\) der Polarform (zwischen \\(0^\\circ\\) und \\(360^\\circ\\))?' };
           } },
         eingabe: function(A){ return { w: TYPEN.quadrant.WAHL[A.i] }; },
         fehler: function(A){ return TYPEN.quadrant.WAHL.filter(function(w, i){ return i !== A.i; }).map(function(w){ return [{ w: w }, null]; }); },
@@ -973,9 +973,9 @@
           return A.q === 1 ? 'Beide Komponenten sind positiv: Der Pfeil liegt im 1. Quadranten, der Rechnerwert auch — und er liegt schon zwischen \\(0^\\circ\\) und \\(360^\\circ\\).'
             : 'Mit \\(+360^\\circ\\) bleibt die Richtung dieselbe wie beim Rechnerwert. Die ist hier aber falsch, denn \\(a_1\\) ist negativ.'; },
         loesung: function(A){
-          return A.q === 1 ? '\\text{1. Quadrant: } \\varphi \\approx ' + t2(A.p) + '^\\circ'
-            : A.q === 4 ? '\\text{4. Quadrant } (a_1 \\gt 0,\\ a_2 \\lt 0)\\text{:} \\qquad \\varphi \\approx ' + t2(A.roh) + '^\\circ + 360^\\circ = ' + t2(A.p) + '^\\circ'
-            : '\\text{' + A.q + '. Quadrant } (a_1 \\lt 0)\\text{:} \\qquad \\varphi \\approx ' + t2(A.roh) + '^\\circ + 180^\\circ = ' + t2(A.p) + '^\\circ'; } },
+          return A.q === 1 ? '\\text{1. Quadrant: } \\varphi ' + gleichOderRund(A.p) + '^\\circ'
+            : A.q === 4 ? '\\text{4. Quadrant } (a_1 \\gt 0,\\ a_2 \\lt 0)\\text{:} \\qquad \\varphi ' + gleichOderRund(A.roh) + '^\\circ + 360^\\circ = ' + t2(A.p) + '^\\circ'
+            : '\\text{' + A.q + '. Quadrant } (a_1 \\lt 0)\\text{:} \\qquad \\varphi ' + gleichOderRund(A.roh) + '^\\circ + 180^\\circ = ' + t2(A.p) + '^\\circ'; } },
 
       /* ---------- Kapitel 5 ---------- */
       'linearkombi': { felder: ['s', 't'], muster: '\\(s =\\) {s} &nbsp; \\(t =\\) {t}',
