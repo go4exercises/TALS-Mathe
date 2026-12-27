@@ -98,8 +98,12 @@ SP=<Ordner> node .claude/tools/pruef-clip.mjs clips/s4-3b-lp-<name>.html $(pytho
   höchstens 0.05° vom genauen Wert abweicht; ein vorgerundeter Cosinus kostet den Punkt nur, wenn der Winkel deshalb
   ausserhalb liegt. `zahlen.py` rechnet jedes Beispiel des Rasters gegen diese Grenze.
 - **Raster:** (E) und (A) stehen nur auf Zeilen ohne Vorgänger; Winkelzeilen sind Folgezeilen. So kostet ein Rechenfehler
-  überall genau einen Punkt. Winkel in G4 (b), G5 (b), (c), G6 (b) sind «mit dem Skalarprodukt» verlangt (steht in der
-  Anleitung und in jeder Aufgabe); der Cosinussatz gibt dort keinen Punkt.
+  überall genau einen Punkt. Winkel in G4 (b), G5 (b), G6 (b) sind «mit dem Skalarprodukt» verlangt (steht in der
+  Anleitung und in jeder Aufgabe); der Cosinussatz gibt dort keinen Punkt, und ohne Vektoren, Skalarprodukt und Beträge
+  gibt die Winkelzeile 0. G5 (c) gehört seit 27.12.2026 nicht mehr zu diesen strengen Zeilen: Dort genügen die beiden
+  Vektoren von B weg mit ihrem Skalarprodukt, der Winkel darf als 180° − α folgen. Die Anleitung nennt G3 (e) und G6 (d)
+  als Winkel ohne Skalarprodukt und sagt, dass G5 (b) zwei Punkte gibt. G4 (c) ist kein Folgepunkt: Wer in (a) selbst
+  das Minus verliert und Bens Wert erhält, bekommt (c) nur, wenn der Vorzeichenfehler trotzdem benannt ist.
 - **«Über Kreuz»:** `vpaar` verwirft in der Ebene Würfe mit \(a_1 = a_2\) oder \(b_1 = b_2\), weil dort «über Kreuz
   multipliziert» zufällig stimmt; `pruef-eigen.mjs` zählt solche Würfe (muss 0 sein).
 - **Zieh-Simulationen:** `touch-action:none` liegt auf dem `<svg>` (Chromium beachtet es auf inneren Elementen nicht). Das ✓
