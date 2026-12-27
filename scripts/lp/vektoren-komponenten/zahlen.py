@@ -192,7 +192,7 @@ print('alle Zahlen bestätigt')
 gleich(sub(v(-5, 2), v(4, -1)), v(-9, 3)); gleich(add(v(6, 4), v(9, -3)), v(15, 1)); gleich(sub(v(6, 4), v(-9, 3)), v(15, 1))   # G1
 gleich(add(v(1, -3, 4), v(3, -13, 15)), v(4, -16, 19)); assert 2 - 10 + 11 == 3 and math.sqrt(4 - 100 + 121) == 5
 gleich(sub(a, b), v(-6, 4)); gleich(mal(F(1, 2), sub(a, b)), v(-3, 2)); gleich(mal(F(1, 2), add(a, b)), v(2, 3)); gleich(sub(b, a), v(6, -4))   # G2
-gleich(v(a[0] - b[0], a[1] + b[1]), v(-6, 6)); assert F(3, -1) * 5 == -15 and F(-1, 5) * 3 == F(-3, 5)
+gleich(v(a[0] - b[0], a[1] + b[1]), v(-6, 6)); assert F(3, -1) * 5 == -15 and F(-1, 5) * 3 == F(-3, 5) and 5 / F(3, -1) == F(-5, 3)   # k: richtig · Verhältnis über Kreuz · Faktor verkehrt
 assert -7 + 24 == 17 and 7 + 24 == 31; print('G3 falsch: Minus nicht geklammert', r2(math.sqrt(-49 + 576))); nah(math.sqrt(527), 22.96)       # G3
 gleich(add(v(3, -10), mal(50, v(0.28, 0.96))), v(17, 38)); gleich(add(v(3, -10), v(-7, 24)), v(-4, 14))
 gleich(add(v(3, -10), mal(-2, v(-7, 24))), v(17, -58)); gleich(add(v(3, -10), mal(50, v(-7, 24))), v(-347, 1190))
