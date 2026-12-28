@@ -55,6 +55,13 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   Alle Formeln in MathJax, auch die im Skript erzeugten (`mjHTML`). Selbsttest `scripts/verify_praesentationen.js`
   für alle (Laufzeit, Formelsatz jedes Zustands), ein eigener für jede Präsentation, die rechnet. Anleitung:
   `HOWTO-praesentationen.md`, einzelne Präsentationen in `praesentationen/CLAUDE.md`.
+- `kompetenzen.html` — **Kompetenzmatrix**, seit 28.12.2026 als **Pilot** (GF 3.2 und SP 3.3), nirgends verlinkt und
+  `noindex`. Zwei Teile: Grundlagenfach (`#glf`, blau) und Schwerpunktfach (`#spf`, violett), je Kompetenz des RLP eine Zeile mit
+  Lernen, Üben, Automatisieren, Verknüpfen, drei Stufen mit Prüfaufgabe und Selbsteinschätzung (`localStorage`,
+  `tals-mathe-kompetenzen-v1`). **Generiert** zwischen den Marken: gepflegt werden `scripts/kompetenzen_g<n>.py` und
+  `_s<n>.py` (Regeln in `kompetenzen_daten.py`, Graphen mit `kompetenzen_bild.py`), gebaut mit
+  `python3 scripts/build-kompetenzen.py`; der Pre-Flight prüft `--check`. Freischalten heisst: `noindex` und Pilot-Hinweis weg, Menü
+  «Nachschlagen», Startseite, Suchindex, Link in `rechtliches.html`.
 - `kurzserien/` — seit 07.12.2026: 40 gemischte Serien mit Zeitlimit und zwei Übersichten, verlinkt aus
   `werkzeuge.html`, eigenes Aussehen; Einzelheiten am Ende von `werkzeuge/CLAUDE.md`. Nie «Prüfung» nennen.
 - **Einzelne Simulationen und Werkzeuge** (Zweck, Themen, Vorwahl, Besonderheiten) stehen in

@@ -96,6 +96,14 @@ SEITEN = {
    titel='Glossar — mathematische Begriffe von A bis Z',
    beschreibung='Mathematik-Glossar der Berufsmaturität: die zentralen Begriffe von A bis Z kurz erklärt, jeweils mit Formel und Verweis auf die passende Themenseite.',
    themen=['Mathematik', 'Glossar', 'Fachbegriffe', 'Berufsmaturität']),
+ 'kompetenzen.html': dict(
+   ort='Nachschlagen · Kompetenzmatrix',
+   typ='article', lrt='Kompetenzraster',
+   titel='Kompetenzmatrix — was der Lehrplan verlangt und wo du stehst',
+   beschreibung='Die Kompetenzen des RLP-BM 2030 in Mathematik, getrennt nach Grundlagenfach und Schwerpunktfach: Lernmaterial, Prüfaufgaben in drei Stufen und Selbsteinschätzung.',
+   themen=['Mathematik', 'Kompetenzen', 'RLP-BM 2030', 'Selbsteinschätzung', 'Berufsmaturität'],
+   # Pilot seit 28.12.2026: nirgends verlinkt; noindex faellt mit der Freischaltung
+   noindex=True),
  'clips.html': dict(
    ort='Nachschlagen · Clips',
    typ='article', lrt='Erklärclip',

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kompetenzmatrix — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="Die Kompetenzen des RLP-BM 2030 in Mathematik, getrennt nach Grundlagenfach und Schwerpunktfach: Lernmaterial, Prüfaufgaben in drei Stufen und Selbsteinschätzung.">
+<meta name="author" content="Raphael Arnold Kohler">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://mathe.begreifbar.ch/kompetenzen.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Kompetenzmatrix — was der Lehrplan verlangt und wo du stehst">
+<meta property="og:description" content="Die Kompetenzen des RLP-BM 2030 in Mathematik, getrennt nach Grundlagenfach und Schwerpunktfach: Lernmaterial, Prüfaufgaben in drei Stufen und Selbsteinschätzung.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/kompetenzen.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/kompetenzen.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/kompetenzen.html",
+   "name": "Kompetenzmatrix — was der Lehrplan verlangt und wo du stehst",
+   "description": "Die Kompetenzen des RLP-BM 2030 in Mathematik, getrennt nach Grundlagenfach und Schwerpunktfach: Lernmaterial, Prüfaufgaben in drei Stufen und Selbsteinschätzung.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Mathematik"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Kompetenzen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "RLP-BM 2030"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Selbsteinschätzung"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Berufsmaturität"
+    }
+   ],
+   "keywords": "Mathematik, Kompetenzen, RLP-BM 2030, Selbsteinschätzung, Berufsmaturität",
+   "learningResourceType": "Kompetenzraster",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="schriften.css">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Kompetenzmatrix — nur auf dieser Seite. Breite Tabelle, darum ohne Inhaltsspalte rechts.
+   Unter 900 px wird jede Kompetenz zur Karte (Spaltenname aus data-spalte). */
+/* Fachfarben: Grundlagenfach blau, Schwerpunktfach violett */
+div:has(> .content) { --km: var(--blau); --km-hell: var(--blau-hell); --km-rand: var(--blau-rand); }
+.km-s { --km: var(--lila); --km-hell: var(--lila-hell); --km-rand: var(--lila-rand); }
+div:has(> .content) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "content"; max-width: 1240px; }
+.km-auswahl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 18px 0 14px; scroll-margin-top: 80px; }
+.km-faecher { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.content a.km-fach-wahl { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 2px 10px; padding: 10px 14px; border: 1.5px solid var(--km-rand); border-radius: 10px; background: var(--km-hell); color: var(--km); font-family: var(--serif); font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+.content a.km-fach-wahl small { font-family: var(--sans); font-size: 0.78rem; font-weight: 400; }
+.content a.km-fach-wahl[aria-current="true"] { background: var(--km); border-color: var(--km); color: var(--weiss); }
+.content a:is(.km-fach-wahl, .km-tg-wahl):focus-visible { outline: 2px solid var(--km); outline-offset: 2px; }
+.km-teile { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.km-teile[hidden], .km-fach[hidden] { display: none; }
+.km-fach > h2 { color: var(--km); }
+.km-tg > h3 { font-family: var(--serif); font-size: 1.12rem; margin: 18px 0 8px; }
+.km-bild { display: block; width: 100%; height: auto; margin: 6px auto 10px; font-family: var(--sans); }
+.km-tabelle .ohm { display: inline-block; font-size: 0.72rem; color: var(--tinte-2); background: var(--papier-2); border-radius: 4px; padding: 0 6px; }
+.content .km-tabelle a, .content .km-schritt a { color: var(--km); }
+.km-pilot { background: var(--papier-2); border-left: 4px solid var(--linie); border-radius: 6px; padding: 10px 14px; font-size: 0.92rem; }
+.typ-btn { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 5px 13px; border-radius: 20px; border: 1.5px solid var(--linie); background: var(--papier-2); cursor: pointer; color: var(--tinte-2); }
+.typ-btn:hover { border-color: var(--blau-rand); background: var(--blau-hell); color: var(--blau); }
+.typ-btn.aktiv { border-color: var(--blau); background: var(--blau); color: var(--weiss); }
+.km-gruppe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.km-gruppe-titel { flex: 0 0 110px; font-family: var(--serif); font-weight: 700; color: var(--tinte-2); font-size: 0.92rem; }
+.content a.km-tg-wahl { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 11px; border: 1px solid var(--km-rand); border-radius: 8px; background: var(--weiss); color: var(--tinte); font-size: 0.88rem; line-height: 1.25; text-decoration: none; }
+.km-teile > a.km-tg-wahl { justify-self: start; }
+.content a.km-tg-wahl:hover { background: var(--km-hell); }
+.content a.km-tg-wahl b { color: var(--km); }
+.content a.km-tg-wahl small { font-size: 0.76rem; color: var(--tinte-2); white-space: nowrap; }
+.content a.km-tg-wahl[aria-current="true"], .content a.km-tg-wahl[aria-current="true"] :is(b, small) { background: var(--km); color: var(--weiss); }
+.km-tg, .km-komp { scroll-margin-top: 80px; }
+.km-nb { white-space: nowrap; }
+.km-tg[hidden] { display: none; }
+.km-leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0 6px; }
+.km-leiste .typ-btn { min-height: 34px; }
+.km-zahl { font-size: 0.88rem; color: var(--tinte-2); margin-right: auto; }
+.content .km-tabelle { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--weiss); font-size: 0.88rem; line-height: 1.45; }
+.km-tabelle th, .km-tabelle td { text-align: left; vertical-align: top; padding: 11px 11px; border: 1px solid var(--linie); }
+.km-tabelle thead th { background: var(--km); color: var(--weiss); font-family: var(--serif); font-size: 0.98rem; padding: 8px 11px; }
+.km-tabelle thead small { display: block; font-family: var(--sans); font-size: 0.74rem; font-weight: 400; line-height: 1.3; }
+.km-tabelle thead th:nth-child(1) { width: 23%; }
+.km-tabelle thead th:nth-child(2) { width: 27%; }
+.km-tabelle thead th:nth-child(3) { width: 9%; }
+.km-tabelle thead th:nth-child(4) { width: 15%; }
+.km-tabelle thead th:nth-child(5) { width: 14%; }
+.km-tabelle thead th:nth-child(6) { width: 12%; }
+.km-tabelle tbody th { font-weight: 400; font-size: 0.92rem; }
+.km-komp { border-top: 3px solid var(--km-rand); }
+.km-nr { display: block; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--km); }
+.km-art { margin-bottom: 7px; }
+.km-art:last-child { margin-bottom: 0; }
+.km-was { display: block; font-size: 0.72rem; color: var(--tinte-2); line-height: 1.3; }
+.km-leer { color: var(--tinte-2); font-style: italic; }
+.km-matrix td.km-dran { background: var(--km-hell); box-shadow: inset 0 0 0 2px var(--km-rand); }
+.km-stand { border: 0; display: grid; gap: 2px; }
+.km-wahl { display: flex; align-items: center; gap: 7px; min-height: 28px; cursor: pointer; border-radius: 6px; padding: 0 4px; }
+.km-wahl:hover { background: var(--papier-2); }
+.km-wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.km-wahl:focus-within { outline: 2px solid var(--km); outline-offset: 1px; }
+.km-wahl:has(input:checked) { font-weight: 700; color: var(--km); background: var(--km-hell); }
+.km-kreis { flex: none; width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--km); background: var(--weiss); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.km-kreis-1 { background: conic-gradient(var(--km) 33%, var(--weiss) 0); }
+.km-kreis-2 { background: conic-gradient(var(--km) 67%, var(--weiss) 0); }
+.km-kreis-3 { background: var(--km); }
+.km-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.km-mehr > td { background: var(--papier); padding: 8px 11px; }
+.content .km-schritt { margin: 0 0 6px; }
+.content .km-loesung ol { margin: 0 0 9px 1.2em; }
+.km-stufen > summary { cursor: pointer; font-weight: 700; color: var(--km); padding: 4px 0; }
+.km-stufen-raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 4px; }
+.km-stufe { background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 11px 13px; min-width: 0; }
+.km-stufe-kopf { font-family: var(--serif); font-size: 0.98rem; font-weight: 700; margin-bottom: 5px; }
+.km-marke { font-family: var(--sans); font-size: 0.72rem; font-weight: 700; color: var(--gruen); background: var(--gruen-hell); border-radius: 4px; padding: 1px 6px; white-space: nowrap; }
+.km-weiter { color: var(--tinte-2); background: var(--papier-2); }
+.content .km-stufe p { margin-bottom: 9px; }
+.content .km-kann { font-weight: 700; }
+.km-loesung summary { cursor: pointer; color: var(--gruen); font-weight: 700; }
+.km-loesung > div { border-top: 1px solid var(--gruen-rand); margin-top: 6px; padding-top: 8px; overflow-x: auto; }
+.km-nur-luecken .km-komp.km-sicher, .km-nur-luecken .km-tg.km-voll { display: none; }
+@media (max-width: 1100px) { .km-stufen-raster { grid-template-columns: minmax(0, 1fr); } }
+@media screen and (max-width: 900px) {
+  .content .km-tabelle, .km-tabelle tbody, .km-tabelle tr, .km-tabelle th, .km-tabelle td { display: block; width: auto; }
+  .content .km-tabelle { background: none; overflow: visible; }
+  .km-tabelle thead { display: none; }
+  .km-komp { background: var(--weiss); border: 1px solid var(--linie); border-top: 3px solid var(--km); border-radius: 8px; margin-bottom: 16px; overflow: hidden; }
+  .km-tabelle tbody th, .km-tabelle tbody td { border: 0; border-bottom: 1px solid var(--linie); padding: 10px 13px; }
+  .km-tabelle tbody td[data-spalte]::before { content: attr(data-spalte); display: block; font-family: var(--serif); font-weight: 700; color: var(--km); margin-bottom: 3px; }
+  .km-gruppe-titel { flex-basis: 100%; }
+  .content a.km-fach-wahl { font-size: 0.98rem; padding: 9px 6px; }
+  .content a.km-tg-wahl { min-height: 40px; }
+  .km-stand { grid-template-columns: 1fr 1fr; }
+  .km-wahl { min-height: 40px; }
+  .km-art a { display: inline-block; padding: 3px 0; }
+}
+/* Drucken: nur Titel und Matrix, A4 quer */
+@page { size: A4 landscape; margin: 11mm; }
+@media print {
+  #nav-root, .site-footer, .km-auswahl, .km-leiste, .km-einleitung, .km-mehr, .pt-untertitel { display: none !important; }
+  body { background: none; }
+  div:has(> .content) { display: block; padding: 0; max-width: none; }
+  .page-titel { margin-bottom: 6px; padding-bottom: 4px; }
+  .content .km-tabelle { font-size: 8.4pt; line-height: 1.3; }
+  .km-tabelle th, .km-tabelle td { padding: 5px 6px; }
+  .km-tabelle tbody th { font-size: 8.8pt; }
+  .km-tabelle thead th { background: var(--papier-2); color: var(--tinte); }
+  .km-tabelle a { color: inherit; text-decoration: none; }
+  .km-matrix { break-inside: avoid; }
+  .km-tg.km-neue-seite { break-before: page; }
+  /* Auf Papier ein Kästchen zum Ankreuzen statt der gefüllten Kreise */
+  .km-wahl { min-height: 0; padding: 0; gap: 5px; background: none !important; outline: none !important; }
+  .km-kreis { display: none; }
+  .km-wahl::before { content: ''; flex: none; width: 9pt; height: 9pt; border: 1px solid var(--tinte); text-align: center; font: 700 8pt/8pt var(--sans); }
+  .km-wahl:has(input:checked)::before { content: '✕'; }
+  .km-art { margin-bottom: 3px; }
+  .km-matrix td.km-dran { background: none; box-shadow: none; }
+}
+</style>
+
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']], packages:{'[+]':['boldsymbol']} },
+  svg: { fontCache:'global', scale:1.0 },
+  loader: { load:['[tex]/boldsymbol'] },
+  // Prüfaufgaben und Lösungen: gesetzt wird erst, wer eine Zeile öffnet (Seitenskript unten)
+  options: { skipHtmlTags:['script','noscript','style','textarea'], ignoreHtmlClass:'km-stufen-raster' }
+};
+</script>
+<script src="vendor/mathjax/tex-svg.js"></script>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap">
+  <main class="content">
+
+    <div class="page-titel">
+      <div class="pt-bereich">Lehrplan · Nachschlagen</div>
+      <h1 class="pt-h1">Kompetenzmatrix</h1>
+      <p class="pt-untertitel">Was der Lehrplan verlangt, womit du es lernst und wo du stehst.</p>
+    </div>
+
+    <div class="km-einleitung">
+    <p class="km-pilot"><strong>Pilot:</strong> Je ein Teilgebiet ist ausgearbeitet, im Grundlagenfach 3.2 Lineare Funktionen, im Schwerpunktfach 3.3 Polynomfunktionen.</p>
+    <p>Wähle dein Fach. Jede Zeile ist eine Kompetenz im Wortlaut des Rahmenlehrplans (RLP-BM 2030). Schätze bei «Mein Stand» ein, wie gut du sie beherrschst: Die passende Spalte wird hervorgehoben, darunter steht dein nächster Schritt. Bist du unsicher, löse zuerst die Prüfaufgabe der Stufe 2.</p>
+    <p>Die drei Stufen und ihre Aufgaben stehen nicht im Lehrplan, sie sind eine Hilfe dieses Lehrmittels. Die Spalte «Üben» füllt sich mit dem Lernpfad, bis dahin nennt dir der nächste Schritt passende Aufgaben im Leitprogramm.</p>
+    </div>
+
+<!-- AUSWAHL:ANFANG — generiert -->
+<nav class="km-auswahl" id="matrix" aria-label="Fach und Teilgebiet wählen">
+  <div class="km-faecher"><a class="km-fach-wahl km-g" href="#glf" data-fach="g">Grundlagenfach <small></small></a><a class="km-fach-wahl km-s" href="#spf" data-fach="s">Schwerpunktfach <small></small></a></div>
+  <div class="km-teile km-g" data-fach="g"><a class="km-tg-wahl" href="#glf" data-tg="">Alle Teilgebiete <small></small></a>
+    <div class="km-gruppe"><span class="km-gruppe-titel">Funktionen</span><a class="km-tg-wahl" href="#tg-g3-2" data-tg="tg-g3-2"><b>3.2</b> Lineare Funktionen <small></small></a></div></div>
+  <div class="km-teile km-s" data-fach="s"><a class="km-tg-wahl" href="#spf" data-tg="">Alle Teilgebiete <small></small></a>
+    <div class="km-gruppe"><span class="km-gruppe-titel">Funktionen</span><a class="km-tg-wahl" href="#tg-s3-3" data-tg="tg-s3-3"><b>3.3</b> Polynomfunktionen <small></small></a></div></div>
+</nav>
+<!-- AUSWAHL:ENDE -->
+
+    <div class="km-leiste">
+      <span class="km-zahl" id="km-zahl" aria-live="polite"></span>
+      <button type="button" class="typ-btn" id="km-luecken" aria-pressed="false">Was mir noch fehlt</button>
+      <button type="button" class="typ-btn" id="km-druck">Drucken mit meinem Stand</button>
+      <button type="button" class="typ-btn" id="km-druck-leer">Leer drucken</button>
+      <button type="button" class="typ-btn" id="km-reset">Zurücksetzen</button>
+    </div>
+
+<!-- MATRIX:ANFANG — generiert von scripts/build-kompetenzen.py, nicht von Hand ändern -->
+<section class="km-fach km-g" id="fach-g" data-fach="g">
+<h2>Grundlagenfach</h2>
+<section class="km-tg" id="tg-g3-2" aria-labelledby="h-tg-g3-2">
+<h3 id="h-tg-g3-2">3.2 Lineare Funktionen</h3>
+<table class="km-tabelle">
+  <thead><tr>
+    <th scope="col">Kompetenz <small>Wortlaut des Lehrplans</small></th>
+    <th scope="col">Lernen <small>Stoff erarbeiten</small></th>
+    <th scope="col">Üben <small>Aufgaben lösen</small></th>
+    <th scope="col">Automatisieren <small>sicher und schnell werden</small></th>
+    <th scope="col">Verknüpfen <small>Zusammenhänge erkunden</small></th>
+    <th scope="col">Mein Stand <small>so gut kann ich es</small></th>
+  </tr></thead>
+  <tbody class="km-komp" id="k-g3-2-1" data-nr="g3.2-1">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">3.2-1</span> den Graphen einer linearen Funktion als Gerade in der kartesischen Ebene darstellen <span class="ohm">auch ohne Hilfsmittel</span></th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/lineare-funktionen.html#k1">Kapitel 1</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-g3-2-achsenabschnitt">Der y-Achsenabschnitt</a> · <a href="clips.html#clip-g3-2-anim-a2-zeichnen">Gerade zeichnen</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="grundlagen/g3-2-lineare-funktionen.html#darstellungen">Die drei Darstellungen</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/parabeltrainer.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Geraden- und Parabeltrainer («Gerade» wählen)&nbsp;<span aria-hidden="true">↗</span></a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="grundlagen/g3-2-lineare-funktionen.html#anim-kartoffeln">Kartoffeln kaufen</a></div><div class="km-art"><a href="grundlagen/g2-3-lineare-gleichungssysteme.html#anim-kino">Gleichungssystem als Schnittpunkt</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 3.2-1</legend><label class="km-wahl"><input type="radio" name="k-g3-2-1" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-1" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-1" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-1" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/lineare-funktionen.html#k1">Leitprogramm, Kapitel 1</a> oder <a href="clips.html#clip-g3-2-achsenabschnitt">Clip «Der y-Achsenabschnitt»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/lineare-funktionen.html#k1">Aufgaben 1a und 1e im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/parabeltrainer.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Geraden- und Parabeltrainer («Gerade» wählen)&nbsp;<span aria-hidden="true">↗</span></a></span><span data-schritt="3" hidden>Verknüpfen: <a href="grundlagen/g3-2-lineare-funktionen.html#anim-kartoffeln">Kartoffeln kaufen</a> · <a href="grundlagen/g2-3-lineare-gleichungssysteme.html#anim-kino">Gleichungssystem als Schnittpunkt</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann erklären, wie die Gleichung und die Punkte des Graphen zusammenhängen.</p><p>Lena trägt für \(f(x) = -2x + 3\) die Punkte <span class="km-nb">\((0 \mid 3)\),</span> \((1 \mid 1)\) und \((3 \mid -2)\) ein. Einer davon ist falsch. Woran merkt sie das im Bild, und wie findet sie heraus, welcher?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Im Bild liegen die drei Punkte nicht auf einer Geraden. Der Graph einer linearen Funktion ist aber immer eine Gerade.</p><p>Welcher Punkt falsch ist, zeigt das Einsetzen: \(f(0) = 3\) und \(f(1) = 1\) stimmen, aber <span class="km-nb">\(f(3) = -2 \cdot 3 + 3 = -3\).</span> Richtig ist <span class="km-nb">\((3 \mid -3)\).</span></p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann die Gerade mit Achsenabschnitt und Steigungsdreieck zeichnen, ohne Wertetabelle.</p><p>Zeichne den Graphen von \(f(x) = \dfrac{3}{4}x - 2\) für <span class="km-nb">\(-4 \leq x \leq 8\).</span></p><details class="km-loesung"><summary>Lösung</summary><div><p>Start auf der \(y\)-Achse bei <span class="km-nb">\((0 \mid -2)\).</span> Dann vier nach rechts und drei hinauf: <span class="km-nb">\((4 \mid 1)\),</span> nochmals: <span class="km-nb">\((8 \mid 4)\).</span> Nach links vier zurück und drei hinunter: <span class="km-nb">\((-4 \mid -5)\).</span></p><svg class="km-bild" viewBox="0 0 264 204" style="max-width:264px" role="img" aria-label="Gerade durch (−4 | −5), (0 | −2), (4 | 1) und (8 | 4)"><path d="M12.0 192.0V12.0M32.0 192.0V12.0M52.0 192.0V12.0M72.0 192.0V12.0M92.0 192.0V12.0M112.0 192.0V12.0M132.0 192.0V12.0M152.0 192.0V12.0M172.0 192.0V12.0M192.0 192.0V12.0M212.0 192.0V12.0M232.0 192.0V12.0M252.0 192.0V12.0M12.0 192.0H252.0M12.0 172.0H252.0M12.0 152.0H252.0M12.0 132.0H252.0M12.0 112.0H252.0M12.0 92.0H252.0M12.0 72.0H252.0M12.0 52.0H252.0M12.0 32.0H252.0M12.0 12.0H252.0" stroke="#d9d4c8" stroke-width="1" fill="none"/><path d="M6.0 92.0H260.0m-6 -3.5l6 3.5l-6 3.5M92.0 198.0V4.0m-3.5 6l3.5 -6l3.5 6" stroke="#444" stroke-width="1.3" fill="none"/><path d="M12.0 192.0L12.6 191.5L13.2 191.1L13.8 190.7L14.4 190.2L15.0 189.8L15.6 189.3L16.2 188.9L16.8 188.4L17.4 187.9L18.0 187.5L18.6 187.0L19.2 186.6L19.8 186.1L20.4 185.7L21.0 185.2L21.6 184.8L22.2 184.3L22.8 183.9L23.4 183.4L24.0 183.0L24.6 182.6L25.2 182.1L25.8 181.7L26.4 181.2L27.0 180.8L27.6 180.3L28.2 179.8L28.8 179.4L29.4 178.9L30.0 178.5L30.6 178.1L31.2 177.6L31.8 177.2L32.4 176.7L33.0 176.2L33.6 175.8L34.2 175.4L34.8 174.9L35.4 174.5L36.0 174.0L36.6 173.6L37.2 173.1L37.8 172.6L38.4 172.2L39.0 171.8L39.6 171.3L40.2 170.8L40.8 170.4L41.4 169.9L42.0 169.5L42.6 169.1L43.2 168.6L43.8 168.2L44.4 167.7L45.0 167.2L45.6 166.8L46.2 166.3L46.8 165.9L47.4 165.4L48.0 165.0L48.6 164.5L49.2 164.1L49.8 163.7L50.4 163.2L51.0 162.8L51.6 162.3L52.2 161.8L52.8 161.4L53.4 160.9L54.0 160.5L54.6 160.1L55.2 159.6L55.8 159.2L56.4 158.7L57.0 158.2L57.6 157.8L58.2 157.3L58.8 156.9L59.4 156.4L60.0 156.0L60.6 155.6L61.2 155.1L61.8 154.7L62.4 154.2L63.0 153.8L63.6 153.3L64.2 152.9L64.8 152.4L65.4 152.0L66.0 151.5L66.6 151.1L67.2 150.6L67.8 150.2L68.4 149.7L69.0 149.2L69.6 148.8L70.2 148.3L70.8 147.9L71.4 147.4L72.0 147.0L72.6 146.6L73.2 146.1L73.8 145.7L74.4 145.2L75.0 144.8L75.6 144.3L76.2 143.8L76.8 143.4L77.4 142.9L78.0 142.5L78.6 142.0L79.2 141.6L79.8 141.1L80.4 140.7L81.0 140.2L81.6 139.8L82.2 139.3L82.8 138.9L83.4 138.4L84.0 138.0L84.6 137.6L85.2 137.1L85.8 136.7L86.4 136.2L87.0 135.8L87.6 135.3L88.2 134.8L88.8 134.4L89.4 133.9L90.0 133.5L90.6 133.1L91.2 132.6L91.8 132.2L92.4 131.7L93.0 131.2L93.6 130.8L94.2 130.3L94.8 129.9L95.4 129.5L96.0 129.0L96.6 128.6L97.2 128.1L97.8 127.6L98.4 127.2L99.0 126.8L99.6 126.3L100.2 125.8L100.8 125.4L101.4 125.0L102.0 124.5L102.6 124.0L103.2 123.6L103.8 123.2L104.4 122.7L105.0 122.2L105.6 121.8L106.2 121.4L106.8 120.9L107.4 120.5L108.0 120.0L108.6 119.5L109.2 119.1L109.8 118.7L110.4 118.2L111.0 117.8L111.6 117.3L112.2 116.8L112.8 116.4L113.4 115.9L114.0 115.5L114.6 115.0L115.2 114.6L115.8 114.2L116.4 113.7L117.0 113.2L117.6 112.8L118.2 112.3L118.8 111.9L119.4 111.5L120.0 111.0L120.6 110.6L121.2 110.1L121.8 109.7L122.4 109.2L123.0 108.8L123.6 108.3L124.2 107.8L124.8 107.4L125.4 107.0L126.0 106.5L126.6 106.0L127.2 105.6L127.8 105.1L128.4 104.7L129.0 104.3L129.6 103.8L130.2 103.3L130.8 102.9L131.4 102.5L132.0 102.0L132.6 101.5L133.2 101.1L133.8 100.7L134.4 100.2L135.0 99.7L135.6 99.3L136.2 98.9L136.8 98.4L137.4 98.0L138.0 97.5L138.6 97.0L139.2 96.6L139.8 96.2L140.4 95.7L141.0 95.2L141.6 94.8L142.2 94.3L142.8 93.9L143.4 93.4L144.0 93.0L144.6 92.5L145.2 92.1L145.8 91.7L146.4 91.2L147.0 90.8L147.6 90.3L148.2 89.8L148.8 89.4L149.4 89.0L150.0 88.5L150.6 88.1L151.2 87.6L151.8 87.1L152.4 86.7L153.0 86.2L153.6 85.8L154.2 85.3L154.8 84.9L155.4 84.5L156.0 84.0L156.6 83.5L157.2 83.1L157.8 82.6L158.4 82.2L159.0 81.8L159.6 81.3L160.2 80.8L160.8 80.4L161.4 80.0L162.0 79.5L162.6 79.0L163.2 78.6L163.8 78.2L164.4 77.7L165.0 77.2L165.6 76.8L166.2 76.4L166.8 75.9L167.4 75.5L168.0 75.0L168.6 74.5L169.2 74.1L169.8 73.7L170.4 73.2L171.0 72.8L171.6 72.3L172.2 71.8L172.8 71.4L173.4 70.9L174.0 70.5L174.6 70.0L175.2 69.6L175.8 69.2L176.4 68.7L177.0 68.2L177.6 67.8L178.2 67.3L178.8 66.9L179.4 66.5L180.0 66.0L180.6 65.6L181.2 65.1L181.8 64.7L182.4 64.2L183.0 63.7L183.6 63.3L184.2 62.9L184.8 62.4L185.4 62.0L186.0 61.5L186.6 61.0L187.2 60.6L187.8 60.2L188.4 59.7L189.0 59.3L189.6 58.8L190.2 58.3L190.8 57.9L191.4 57.4L192.0 57.0L192.6 56.6L193.2 56.1L193.8 55.7L194.4 55.2L195.0 54.7L195.6 54.3L196.2 53.8L196.8 53.4L197.4 53.0L198.0 52.5L198.6 52.0L199.2 51.6L199.8 51.1L200.4 50.7L201.0 50.3L201.6 49.8L202.2 49.3L202.8 48.9L203.4 48.4L204.0 48.0L204.6 47.5L205.2 47.1L205.8 46.6L206.4 46.2L207.0 45.8L207.6 45.3L208.2 44.9L208.8 44.4L209.4 44.0L210.0 43.5L210.6 43.1L211.2 42.6L211.8 42.2L212.4 41.7L213.0 41.2L213.6 40.8L214.2 40.4L214.8 39.9L215.4 39.5L216.0 39.0L216.6 38.5L217.2 38.1L217.8 37.7L218.4 37.2L219.0 36.8L219.6 36.3L220.2 35.8L220.8 35.4L221.4 34.9L222.0 34.5L222.6 34.1L223.2 33.6L223.8 33.2L224.4 32.7L225.0 32.2L225.6 31.8L226.2 31.3L226.8 30.9L227.4 30.5L228.0 30.0L228.6 29.5L229.2 29.1L229.8 28.6L230.4 28.2L231.0 27.8L231.6 27.3L232.2 26.8L232.8 26.4L233.4 25.9L234.0 25.5L234.6 25.0L235.2 24.6L235.8 24.1L236.4 23.7L237.0 23.2L237.6 22.8L238.2 22.4L238.8 21.9L239.4 21.5L240.0 21.0L240.6 20.6L241.2 20.1L241.8 19.7L242.4 19.2L243.0 18.7L243.6 18.3L244.2 17.9L244.8 17.4L245.4 17.0L246.0 16.5L246.6 16.0L247.2 15.6L247.8 15.2L248.4 14.7L249.0 14.3L249.6 13.8L250.2 13.3L250.8 12.9L251.4 12.4L252.0 12.0" stroke="#1a4f8a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><g font-size="10" fill="#444" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="12.0" y="104.0" text-anchor="middle">−4</text><text x="32.0" y="104.0" text-anchor="middle">−3</text><text x="52.0" y="104.0" text-anchor="middle">−2</text><text x="72.0" y="104.0" text-anchor="middle">−1</text><text x="112.0" y="104.0" text-anchor="middle">1</text><text x="132.0" y="104.0" text-anchor="middle">2</text><text x="152.0" y="104.0" text-anchor="middle">3</text><text x="172.0" y="104.0" text-anchor="middle">4</text><text x="192.0" y="104.0" text-anchor="middle">5</text><text x="212.0" y="104.0" text-anchor="middle">6</text><text x="232.0" y="104.0" text-anchor="middle">7</text><text x="87.0" y="195.5" text-anchor="end">−5</text><text x="87.0" y="175.5" text-anchor="end">−4</text><text x="87.0" y="155.5" text-anchor="end">−3</text><text x="87.0" y="135.5" text-anchor="end">−2</text><text x="87.0" y="115.5" text-anchor="end">−1</text><text x="87.0" y="75.5" text-anchor="end">1</text><text x="87.0" y="55.5" text-anchor="end">2</text><text x="87.0" y="35.5" text-anchor="end">3</text><text x="252.0" y="105.0" text-anchor="middle" font-style="italic" font-size="12">x</text><text x="99.0" y="17.0" font-style="italic" font-size="12">y</text></g><circle cx="12.0" cy="192.0" r="4" fill="#b85c00"/><circle cx="92.0" cy="132.0" r="4" fill="#b85c00"/><circle cx="172.0" cy="72.0" r="4" fill="#b85c00"/><circle cx="252.0" cy="12.0" r="4" fill="#b85c00"/></svg></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann eine Situation als Gerade zeichnen und sagen, welche Punkte darauf sinnvoll sind.</p><p>Ein Brötchen kostet 2 CHF, ein Getränk 3 CHF. Du gibst genau 12 CHF aus: <span class="km-nb">\(2x + 3y = 12\).</span> Zeichne den Graphen mit \(x\) für die Brötchen und \(y\) für die Getränke. Welche Einkäufe sind möglich?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Nach \(y\) auflösen, dann zeichnen.</p>\[ 3y = -2x + 12 \]\[ y = -\frac{2}{3}x + 4 \]<svg class="km-bild" viewBox="0 0 206 154" style="max-width:206px" role="img" aria-label="Gerade von (0 | 4) über (3 | 2) nach (6 | 0)"><path d="M12.0 142.0V12.0M38.0 142.0V12.0M64.0 142.0V12.0M90.0 142.0V12.0M116.0 142.0V12.0M142.0 142.0V12.0M168.0 142.0V12.0M194.0 142.0V12.0M12.0 142.0H194.0M12.0 116.0H194.0M12.0 90.0H194.0M12.0 64.0H194.0M12.0 38.0H194.0M12.0 12.0H194.0" stroke="#d9d4c8" stroke-width="1" fill="none"/><path d="M6.0 142.0H202.0m-6 -3.5l6 3.5l-6 3.5M12.0 148.0V4.0m-3.5 6l3.5 -6l3.5 6" stroke="#444" stroke-width="1.3" fill="none"/><path d="M12.0 38.0L12.4 38.3L12.8 38.5L13.2 38.8L13.6 39.0L13.9 39.3L14.3 39.6L14.7 39.8L15.1 40.1L15.5 40.3L15.9 40.6L16.3 40.9L16.7 41.1L17.1 41.4L17.5 41.6L17.9 41.9L18.2 42.2L18.6 42.4L19.0 42.7L19.4 42.9L19.8 43.2L20.2 43.5L20.6 43.7L21.0 44.0L21.4 44.2L21.8 44.5L22.1 44.8L22.5 45.0L22.9 45.3L23.3 45.5L23.7 45.8L24.1 46.1L24.5 46.3L24.9 46.6L25.3 46.8L25.6 47.1L26.0 47.4L26.4 47.6L26.8 47.9L27.2 48.1L27.6 48.4L28.0 48.7L28.4 48.9L28.8 49.2L29.2 49.4L29.6 49.7L29.9 50.0L30.3 50.2L30.7 50.5L31.1 50.7L31.5 51.0L31.9 51.3L32.3 51.5L32.7 51.8L33.1 52.0L33.5 52.3L33.8 52.6L34.2 52.8L34.6 53.1L35.0 53.3L35.4 53.6L35.8 53.9L36.2 54.1L36.6 54.4L37.0 54.6L37.3 54.9L37.7 55.2L38.1 55.4L38.5 55.7L38.9 55.9L39.3 56.2L39.7 56.5L40.1 56.7L40.5 57.0L40.9 57.2L41.2 57.5L41.6 57.8L42.0 58.0L42.4 58.3L42.8 58.5L43.2 58.8L43.6 59.1L44.0 59.3L44.4 59.6L44.8 59.8L45.1 60.1L45.5 60.4L45.9 60.6L46.3 60.9L46.7 61.1L47.1 61.4L47.5 61.7L47.9 61.9L48.3 62.2L48.7 62.4L49.1 62.7L49.4 63.0L49.8 63.2L50.2 63.5L50.6 63.7L51.0 64.0L51.4 64.3L51.8 64.5L52.2 64.8L52.6 65.0L52.9 65.3L53.3 65.6L53.7 65.8L54.1 66.1L54.5 66.3L54.9 66.6L55.3 66.9L55.7 67.1L56.1 67.4L56.5 67.6L56.9 67.9L57.2 68.2L57.6 68.4L58.0 68.7L58.4 68.9L58.8 69.2L59.2 69.5L59.6 69.7L60.0 70.0L60.4 70.2L60.8 70.5L61.1 70.8L61.5 71.0L61.9 71.3L62.3 71.5L62.7 71.8L63.1 72.1L63.5 72.3L63.9 72.6L64.3 72.8L64.7 73.1L65.0 73.4L65.4 73.6L65.8 73.9L66.2 74.1L66.6 74.4L67.0 74.7L67.4 74.9L67.8 75.2L68.2 75.4L68.5 75.7L68.9 76.0L69.3 76.2L69.7 76.5L70.1 76.7L70.5 77.0L70.9 77.3L71.3 77.5L71.7 77.8L72.1 78.0L72.5 78.3L72.8 78.6L73.2 78.8L73.6 79.1L74.0 79.3L74.4 79.6L74.8 79.9L75.2 80.1L75.6 80.4L76.0 80.6L76.4 80.9L76.7 81.2L77.1 81.4L77.5 81.7L77.9 81.9L78.3 82.2L78.7 82.5L79.1 82.7L79.5 83.0L79.9 83.2L80.2 83.5L80.6 83.8L81.0 84.0L81.4 84.3L81.8 84.5L82.2 84.8L82.6 85.1L83.0 85.3L83.4 85.6L83.8 85.8L84.1 86.1L84.5 86.4L84.9 86.6L85.3 86.9L85.7 87.1L86.1 87.4L86.5 87.7L86.9 87.9L87.3 88.2L87.7 88.4L88.0 88.7L88.4 89.0L88.8 89.2L89.2 89.5L89.6 89.7L90.0 90.0L90.4 90.3L90.8 90.5L91.2 90.8L91.6 91.0L92.0 91.3L92.3 91.6L92.7 91.8L93.1 92.1L93.5 92.3L93.9 92.6L94.3 92.9L94.7 93.1L95.1 93.4L95.5 93.6L95.9 93.9L96.2 94.2L96.6 94.4L97.0 94.7L97.4 94.9L97.8 95.2L98.2 95.5L98.6 95.7L99.0 96.0L99.4 96.2L99.8 96.5L100.1 96.8L100.5 97.0L100.9 97.3L101.3 97.5L101.7 97.8L102.1 98.1L102.5 98.3L102.9 98.6L103.3 98.8L103.6 99.1L104.0 99.4L104.4 99.6L104.8 99.9L105.2 100.1L105.6 100.4L106.0 100.7L106.4 100.9L106.8 101.2L107.2 101.4L107.5 101.7L107.9 102.0L108.3 102.2L108.7 102.5L109.1 102.7L109.5 103.0L109.9 103.3L110.3 103.5L110.7 103.8L111.1 104.0L111.5 104.3L111.8 104.6L112.2 104.8L112.6 105.1L113.0 105.3L113.4 105.6L113.8 105.9L114.2 106.1L114.6 106.4L115.0 106.6L115.4 106.9L115.7 107.2L116.1 107.4L116.5 107.7L116.9 107.9L117.3 108.2L117.7 108.5L118.1 108.7L118.5 109.0L118.9 109.2L119.2 109.5L119.6 109.8L120.0 110.0L120.4 110.3L120.8 110.5L121.2 110.8L121.6 111.1L122.0 111.3L122.4 111.6L122.8 111.8L123.2 112.1L123.5 112.4L123.9 112.6L124.3 112.9L124.7 113.1L125.1 113.4L125.5 113.7L125.9 113.9L126.3 114.2L126.7 114.4L127.0 114.7L127.4 115.0L127.8 115.2L128.2 115.5L128.6 115.7L129.0 116.0L129.4 116.3L129.8 116.5L130.2 116.8L130.6 117.0L130.9 117.3L131.3 117.6L131.7 117.8L132.1 118.1L132.5 118.3L132.9 118.6L133.3 118.9L133.7 119.1L134.1 119.4L134.5 119.6L134.8 119.9L135.2 120.2L135.6 120.4L136.0 120.7L136.4 120.9L136.8 121.2L137.2 121.5L137.6 121.7L138.0 122.0L138.4 122.2L138.8 122.5L139.1 122.8L139.5 123.0L139.9 123.3L140.3 123.5L140.7 123.8L141.1 124.1L141.5 124.3L141.9 124.6L142.3 124.8L142.7 125.1L143.0 125.4L143.4 125.6L143.8 125.9L144.2 126.1L144.6 126.4L145.0 126.7L145.4 126.9L145.8 127.2L146.2 127.4L146.5 127.7L146.9 128.0L147.3 128.2L147.7 128.5L148.1 128.7L148.5 129.0L148.9 129.3L149.3 129.5L149.7 129.8L150.1 130.0L150.5 130.3L150.8 130.6L151.2 130.8L151.6 131.1L152.0 131.3L152.4 131.6L152.8 131.9L153.2 132.1L153.6 132.4L154.0 132.6L154.3 132.9L154.7 133.2L155.1 133.4L155.5 133.7L155.9 133.9L156.3 134.2L156.7 134.5L157.1 134.7L157.5 135.0L157.9 135.2L158.2 135.5L158.6 135.8L159.0 136.0L159.4 136.3L159.8 136.5L160.2 136.8L160.6 137.1L161.0 137.3L161.4 137.6L161.8 137.8L162.2 138.1L162.5 138.4L162.9 138.6L163.3 138.9L163.7 139.1L164.1 139.4L164.5 139.7L164.9 139.9L165.3 140.2L165.7 140.4L166.0 140.7L166.4 141.0L166.8 141.2L167.2 141.5L167.6 141.7L168.0 142.0" stroke="#1a4f8a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><g font-size="10" fill="#444" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="38.0" y="154.0" text-anchor="middle">1</text><text x="64.0" y="154.0" text-anchor="middle">2</text><text x="90.0" y="154.0" text-anchor="middle">3</text><text x="116.0" y="154.0" text-anchor="middle">4</text><text x="142.0" y="154.0" text-anchor="middle">5</text><text x="168.0" y="154.0" text-anchor="middle">6</text><text x="7.0" y="119.5" text-anchor="end">1</text><text x="7.0" y="93.5" text-anchor="end">2</text><text x="7.0" y="67.5" text-anchor="end">3</text><text x="7.0" y="41.5" text-anchor="end">4</text><text x="194.0" y="155.0" text-anchor="middle" font-style="italic" font-size="12">x</text><text x="19.0" y="17.0" font-style="italic" font-size="12">y</text></g><circle cx="12.0" cy="38.0" r="4" fill="#b85c00"/><circle cx="90.0" cy="90.0" r="4" fill="#b85c00"/><circle cx="168.0" cy="142.0" r="4" fill="#b85c00"/></svg><p>Sinnvoll sind nur Punkte mit ganzen Zahlen, die nicht negativ sind: <span class="km-nb">\((0 \mid 4)\),</span> \((3 \mid 2)\) und <span class="km-nb">\((6 \mid 0)\).</span> Es gibt also drei Einkäufe. Die übrigen Punkte der Geraden erfüllen die Gleichung, aber halbe Getränke kauft niemand.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-g3-2-2" data-nr="g3.2-2">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">3.2-2</span> die Koeffizienten der Funktionsgleichung geometrisch interpretieren (Steigung, Achsenabschnitt) <span class="ohm">auch ohne Hilfsmittel</span></th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/lineare-funktionen.html#k1">Kapitel 1</a> · <a href="leitprogramme/lineare-funktionen.html#k2">Kapitel 2</a> · <a href="leitprogramme/lineare-funktionen.html#k3">Kapitel 3</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-g3-2-steigung-bedeutung">Was die Steigung bedeutet</a> · <a href="clips.html#clip-g3-2-anim-darstellungen">Was b verschiebt und m kippt</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="grundlagen/g3-2-lineare-funktionen.html#steigung">Steigung, Achsenabschnitt, Nullstelle</a> · <a href="grundlagen/g3-2-lineare-funktionen.html#typen">Typen</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/parabeltrainer.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Geraden- und Parabeltrainer («Gerade» wählen)&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><a href="leitprogramme/lineare-funktionen.html#k1">Zufallsübungen zu Kapitel 1</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="grundlagen/g3-2-lineare-funktionen.html#anim-kartoffeln">Fixkosten und Kilopreis</a></div><div class="km-art"><a href="grundlagen/g2-3-lineare-gleichungssysteme.html#anim-bueschel">Lösungsfälle im Geradenbüschel</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 3.2-2</legend><label class="km-wahl"><input type="radio" name="k-g3-2-2" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-2" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-2" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-2" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/lineare-funktionen.html#k1">Leitprogramm, Kapitel 1</a> oder <a href="clips.html#clip-g3-2-steigung-bedeutung">Clip «Was die Steigung bedeutet»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/lineare-funktionen.html#k2">Aufgaben 2a bis 2e im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/parabeltrainer.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Geraden- und Parabeltrainer («Gerade» wählen)&nbsp;<span aria-hidden="true">↗</span></a> · <a href="leitprogramme/lineare-funktionen.html#k1">Zufallsübungen zu Kapitel 1</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="grundlagen/g3-2-lineare-funktionen.html#anim-kartoffeln">Fixkosten und Kilopreis</a> · <a href="grundlagen/g2-3-lineare-gleichungssysteme.html#anim-bueschel">Lösungsfälle im Geradenbüschel</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann sagen, was \(m\) und \(b\) am Graphen bewirken.</p><p>Vergleiche ohne zu zeichnen die Graphen von <span class="km-nb">\(f(x) = 0.5x + 4\),</span> \(g(x) = 0.5x - 1\) und <span class="km-nb">\(h(x) = -3x + 4\).</span> Was haben je zwei gemeinsam, worin unterscheiden sie sich?</p><details class="km-loesung"><summary>Lösung</summary><div><p>\(f\) und \(g\) haben dieselbe Steigung <span class="km-nb">\(0.5\):</span> Die Geraden sind parallel, \(g\) liegt 5 Einheiten tiefer.</p><p>\(f\) und \(h\) haben denselben Achsenabschnitt: Beide gehen durch <span class="km-nb">\((0 \mid 4)\).</span> \(f\) steigt flach, \(h\) fällt steil.</p><p>\(g\) und \(h\) haben weder die Steigung noch den Achsenabschnitt gemeinsam. Sie schneiden sich irgendwo neben der \(y\)-Achse.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann Steigung, Achsenabschnitt und Nullstelle am Graphen bestimmen.</p><p>Bestimme <span class="km-nb">\(m\),</span> \(b\) und die Nullstelle der abgebildeten Geraden. Die markierten Punkte liegen auf Gitterpunkten.</p><svg class="km-bild" viewBox="0 0 216 168" style="max-width:216px" role="img" aria-label="Fallende Gerade durch die Gitterpunkte (−2 | 4) und (4 | 1)"><path d="M12.0 156.0V12.0M36.0 156.0V12.0M60.0 156.0V12.0M84.0 156.0V12.0M108.0 156.0V12.0M132.0 156.0V12.0M156.0 156.0V12.0M180.0 156.0V12.0M204.0 156.0V12.0M12.0 156.0H204.0M12.0 132.0H204.0M12.0 108.0H204.0M12.0 84.0H204.0M12.0 60.0H204.0M12.0 36.0H204.0M12.0 12.0H204.0" stroke="#d9d4c8" stroke-width="1" fill="none"/><path d="M6.0 132.0H212.0m-6 -3.5l6 3.5l-6 3.5M84.0 162.0V4.0m-3.5 6l3.5 -6l3.5 6" stroke="#444" stroke-width="1.3" fill="none"/><path d="M12.0 24.0L12.5 24.2L13.0 24.5L13.4 24.7L13.9 25.0L14.4 25.2L14.9 25.4L15.4 25.7L15.8 25.9L16.3 26.2L16.8 26.4L17.3 26.6L17.8 26.9L18.2 27.1L18.7 27.4L19.2 27.6L19.7 27.8L20.2 28.1L20.6 28.3L21.1 28.6L21.6 28.8L22.1 29.0L22.6 29.3L23.0 29.5L23.5 29.8L24.0 30.0L24.5 30.2L25.0 30.5L25.4 30.7L25.9 31.0L26.4 31.2L26.9 31.4L27.4 31.7L27.8 31.9L28.3 32.2L28.8 32.4L29.3 32.6L29.8 32.9L30.2 33.1L30.7 33.4L31.2 33.6L31.7 33.8L32.2 34.1L32.6 34.3L33.1 34.6L33.6 34.8L34.1 35.0L34.6 35.3L35.0 35.5L35.5 35.8L36.0 36.0L36.5 36.2L37.0 36.5L37.4 36.7L37.9 37.0L38.4 37.2L38.9 37.4L39.4 37.7L39.8 37.9L40.3 38.2L40.8 38.4L41.3 38.6L41.8 38.9L42.2 39.1L42.7 39.4L43.2 39.6L43.7 39.8L44.2 40.1L44.6 40.3L45.1 40.6L45.6 40.8L46.1 41.0L46.6 41.3L47.0 41.5L47.5 41.8L48.0 42.0L48.5 42.2L49.0 42.5L49.4 42.7L49.9 43.0L50.4 43.2L50.9 43.4L51.4 43.7L51.8 43.9L52.3 44.2L52.8 44.4L53.3 44.6L53.8 44.9L54.2 45.1L54.7 45.4L55.2 45.6L55.7 45.8L56.2 46.1L56.6 46.3L57.1 46.6L57.6 46.8L58.1 47.0L58.6 47.3L59.0 47.5L59.5 47.8L60.0 48.0L60.5 48.2L61.0 48.5L61.4 48.7L61.9 49.0L62.4 49.2L62.9 49.4L63.4 49.7L63.8 49.9L64.3 50.2L64.8 50.4L65.3 50.6L65.8 50.9L66.2 51.1L66.7 51.4L67.2 51.6L67.7 51.8L68.2 52.1L68.6 52.3L69.1 52.6L69.6 52.8L70.1 53.0L70.6 53.3L71.0 53.5L71.5 53.8L72.0 54.0L72.5 54.2L73.0 54.5L73.4 54.7L73.9 55.0L74.4 55.2L74.9 55.4L75.4 55.7L75.8 55.9L76.3 56.2L76.8 56.4L77.3 56.6L77.8 56.9L78.2 57.1L78.7 57.4L79.2 57.6L79.7 57.8L80.2 58.1L80.6 58.3L81.1 58.6L81.6 58.8L82.1 59.0L82.6 59.3L83.0 59.5L83.5 59.8L84.0 60.0L84.5 60.2L85.0 60.5L85.4 60.7L85.9 61.0L86.4 61.2L86.9 61.4L87.4 61.7L87.8 61.9L88.3 62.2L88.8 62.4L89.3 62.6L89.8 62.9L90.2 63.1L90.7 63.4L91.2 63.6L91.7 63.8L92.2 64.1L92.6 64.3L93.1 64.6L93.6 64.8L94.1 65.0L94.6 65.3L95.0 65.5L95.5 65.8L96.0 66.0L96.5 66.2L97.0 66.5L97.4 66.7L97.9 67.0L98.4 67.2L98.9 67.4L99.4 67.7L99.8 67.9L100.3 68.2L100.8 68.4L101.3 68.6L101.8 68.9L102.2 69.1L102.7 69.4L103.2 69.6L103.7 69.8L104.2 70.1L104.6 70.3L105.1 70.6L105.6 70.8L106.1 71.0L106.6 71.3L107.0 71.5L107.5 71.8L108.0 72.0L108.5 72.2L109.0 72.5L109.4 72.7L109.9 73.0L110.4 73.2L110.9 73.4L111.4 73.7L111.8 73.9L112.3 74.2L112.8 74.4L113.3 74.6L113.8 74.9L114.2 75.1L114.7 75.4L115.2 75.6L115.7 75.8L116.2 76.1L116.6 76.3L117.1 76.6L117.6 76.8L118.1 77.0L118.6 77.3L119.0 77.5L119.5 77.8L120.0 78.0L120.5 78.2L121.0 78.5L121.4 78.7L121.9 79.0L122.4 79.2L122.9 79.4L123.4 79.7L123.8 79.9L124.3 80.2L124.8 80.4L125.3 80.6L125.8 80.9L126.2 81.1L126.7 81.4L127.2 81.6L127.7 81.8L128.2 82.1L128.6 82.3L129.1 82.6L129.6 82.8L130.1 83.0L130.6 83.3L131.0 83.5L131.5 83.8L132.0 84.0L132.5 84.2L133.0 84.5L133.4 84.7L133.9 85.0L134.4 85.2L134.9 85.4L135.4 85.7L135.8 85.9L136.3 86.2L136.8 86.4L137.3 86.6L137.8 86.9L138.2 87.1L138.7 87.4L139.2 87.6L139.7 87.8L140.2 88.1L140.6 88.3L141.1 88.6L141.6 88.8L142.1 89.0L142.6 89.3L143.0 89.5L143.5 89.8L144.0 90.0L144.5 90.2L145.0 90.5L145.4 90.7L145.9 91.0L146.4 91.2L146.9 91.4L147.4 91.7L147.8 91.9L148.3 92.2L148.8 92.4L149.3 92.6L149.8 92.9L150.2 93.1L150.7 93.4L151.2 93.6L151.7 93.8L152.2 94.1L152.6 94.3L153.1 94.6L153.6 94.8L154.1 95.0L154.6 95.3L155.0 95.5L155.5 95.8L156.0 96.0L156.5 96.2L157.0 96.5L157.4 96.7L157.9 97.0L158.4 97.2L158.9 97.4L159.4 97.7L159.8 97.9L160.3 98.2L160.8 98.4L161.3 98.6L161.8 98.9L162.2 99.1L162.7 99.4L163.2 99.6L163.7 99.8L164.2 100.1L164.6 100.3L165.1 100.6L165.6 100.8L166.1 101.0L166.6 101.3L167.0 101.5L167.5 101.8L168.0 102.0L168.5 102.2L169.0 102.5L169.4 102.7L169.9 103.0L170.4 103.2L170.9 103.4L171.4 103.7L171.8 103.9L172.3 104.2L172.8 104.4L173.3 104.6L173.8 104.9L174.2 105.1L174.7 105.4L175.2 105.6L175.7 105.8L176.2 106.1L176.6 106.3L177.1 106.6L177.6 106.8L178.1 107.0L178.6 107.3L179.0 107.5L179.5 107.8L180.0 108.0L180.5 108.2L181.0 108.5L181.4 108.7L181.9 109.0L182.4 109.2L182.9 109.4L183.4 109.7L183.8 109.9L184.3 110.2L184.8 110.4L185.3 110.6L185.8 110.9L186.2 111.1L186.7 111.4L187.2 111.6L187.7 111.8L188.2 112.1L188.6 112.3L189.1 112.6L189.6 112.8L190.1 113.0L190.6 113.3L191.0 113.5L191.5 113.8L192.0 114.0L192.5 114.2L193.0 114.5L193.4 114.7L193.9 115.0L194.4 115.2L194.9 115.4L195.4 115.7L195.8 115.9L196.3 116.2L196.8 116.4L197.3 116.6L197.8 116.9L198.2 117.1L198.7 117.4L199.2 117.6L199.7 117.8L200.2 118.1L200.6 118.3L201.1 118.6L201.6 118.8L202.1 119.0L202.6 119.3L203.0 119.5L203.5 119.8L204.0 120.0" stroke="#1a4f8a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><g font-size="10" fill="#444" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="12.0" y="144.0" text-anchor="middle">−3</text><text x="36.0" y="144.0" text-anchor="middle">−2</text><text x="60.0" y="144.0" text-anchor="middle">−1</text><text x="108.0" y="144.0" text-anchor="middle">1</text><text x="132.0" y="144.0" text-anchor="middle">2</text><text x="156.0" y="144.0" text-anchor="middle">3</text><text x="180.0" y="144.0" text-anchor="middle">4</text><text x="79.0" y="159.5" text-anchor="end">−1</text><text x="79.0" y="111.5" text-anchor="end">1</text><text x="79.0" y="87.5" text-anchor="end">2</text><text x="79.0" y="63.5" text-anchor="end">3</text><text x="79.0" y="39.5" text-anchor="end">4</text><text x="204.0" y="145.0" text-anchor="middle" font-style="italic" font-size="12">x</text><text x="91.0" y="17.0" font-style="italic" font-size="12">y</text></g><circle cx="36.0" cy="36.0" r="4" fill="#b85c00"/><circle cx="180.0" cy="108.0" r="4" fill="#b85c00"/></svg><details class="km-loesung"><summary>Lösung</summary><div><p>Von \((-2 \mid 4)\) zu \((4 \mid 1)\) sind es sechs nach rechts und drei hinunter:</p>\[ m = \frac{1 - 4}{4 - (-2)} = -\frac{1}{2} \]<p>Die Gerade schneidet die \(y\)-Achse bei <span class="km-nb">\(b = 3\),</span> also ist <span class="km-nb">\(f(x) = -\frac{1}{2}x + 3\).</span></p><p>Die Nullstelle liegt nicht mehr im Bild, darum rechnen:</p>\[ 0 = -\tfrac{1}{2}x_0 + 3 \]\[ x_0 = 6 \]</div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann Steigung, Achsenabschnitt und Nullstelle in einer Situation deuten, mit Einheiten.</p><p>Auf einer Velotour beschreibt \(s(t) = 90 - 18t\) die Entfernung zum Ziel <span class="km-nb">(\(t\)</span> in Stunden, \(s\) in Kilometern). Was bedeuten <span class="km-nb">\(90\),</span> \(-18\) und die Nullstelle? Der Graph einer zweiten Person beginnt im selben Punkt, fällt aber steiler. Was heisst das?</p><details class="km-loesung"><summary>Lösung</summary><div><p><span class="km-nb">\(90\):</span> Beim Start sind es noch \(90\;\text{km}\) bis zum Ziel. <span class="km-nb">\(-18\):</span> Die Entfernung nimmt pro Stunde um \(18\;\text{km}\) ab, das Tempo beträgt also <span class="km-nb">\(18\;\text{km/h}\).</span></p>\[ 0 = 90 - 18t \]\[ t = 5 \]<p>Die Nullstelle ist der Zeitpunkt der Ankunft, nach 5 Stunden. Die zweite Person startet gleich weit weg und fährt schneller, kommt also früher an.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-g3-2-3" data-nr="g3.2-3">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">3.2-3</span> die Funktionsgleichung einer Geraden aufstellen <span class="ohm">auch ohne Hilfsmittel</span></th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/lineare-funktionen.html#k4">Kapitel 4</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-g3-2-punkt-und-steigung">Gerade aus Punkt und Steigung</a> · <a href="clips.html#clip-g3-2-parallel-und-senkrecht">Parallel und senkrecht</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="grundlagen/g3-2-lineare-funktionen.html#gleichung-aufstellen">Funktionsgleichung aufstellen</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/steckbrieftrainer.html#thema=gerade">Steckbrieftrainer: Geraden</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="grundlagen/g3-1-grundlagen.html#anim-schnittpunkte">Schnittpunkte von Gerade und Parabel</a></div><div class="km-art"><a href="grundlagen/g2-modellieren.html#trainer">Ansatz-Trainer für Textaufgaben</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 3.2-3</legend><label class="km-wahl"><input type="radio" name="k-g3-2-3" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-3" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-3" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-g3-2-3" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/lineare-funktionen.html#k4">Leitprogramm, Kapitel 4</a> oder <a href="clips.html#clip-g3-2-punkt-und-steigung">Clip «Gerade aus Punkt und Steigung»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/lineare-funktionen.html#k4">Aufgaben 4a bis 4e im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/steckbrieftrainer.html#thema=gerade">Steckbrieftrainer: Geraden</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="grundlagen/g3-1-grundlagen.html#anim-schnittpunkte">Schnittpunkte von Gerade und Parabel</a> · <a href="grundlagen/g2-modellieren.html#trainer">Ansatz-Trainer für Textaufgaben</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann sagen, welche Angaben eine Gerade festlegen.</p><p>Bei welchen Angaben gibt es genau eine Gerade?<br>(1) \(m = 2\) und \(b = -5\)<br>(2) nur der Punkt \(P(3 \mid 4)\)<br>(3) zwei verschiedene Punkte<br>(4) parallel zu \(y = 4x\) und durch \(P(1 \mid 1)\)<br>(5) nur die Steigung \(m = 3\)</p><details class="km-loesung"><summary>Lösung</summary><div><p>Genau eine Gerade gibt es bei (1), (3) und (4). Bei (2) gehen unendlich viele Geraden durch <span class="km-nb">\(P\),</span> bei (5) gibt es unendlich viele parallele Geraden.</p><p>Es braucht also zwei Angaben, zum Beispiel Steigung und Punkt. Liegen bei (3) die Punkte senkrecht übereinander, ist die Gerade kein Graph einer Funktion.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann die Gleichung aus zwei Punkten bestimmen und mit einer Probe kontrollieren.</p><p>Bestimme die Gleichung der Geraden durch \(A(-2 \mid 5)\) und <span class="km-nb">\(B(4 \mid -4)\).</span></p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> <span class="km-nb">\(y = m \cdot x + b\),</span> zuerst die Steigung.</p>\[ m = \frac{-4 - 5}{4 - (-2)} = \frac{-9}{6} = -1.5 \]<p>\(A\) einsetzen:</p>\[ 5 = -1.5 \cdot (-2) + b \]\[ b = 2 \]\[ f(x) = -1.5x + 2 \]<p>Probe mit <span class="km-nb">\(B\):</span> \(f(4) = -6 + 2 = -4\) ✓</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann eine geometrische Bedingung in eine Geradengleichung übersetzen.</p><p>Zwei Dörfer liegen bei \(A(1 \mid 2)\) und <span class="km-nb">\(B(5 \mid 4)\),</span> die Strasse verläuft auf der \(x\)-Achse (Angaben in Kilometern). An der Strasse soll eine Haltestelle entstehen, die von beiden Dörfern gleich weit entfernt ist. Wo?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Gleich weit von \(A\) und \(B\) entfernt sind die Punkte der Mittelsenkrechten. Sie geht durch die Mitte \(M(3 \mid 3)\) und steht senkrecht auf <span class="km-nb">\(AB\).</span></p>\[ m_{AB} = \frac{4 - 2}{5 - 1} = \frac{1}{2} \]\[ m = -2 \]<p>\(M\) einsetzen:</p>\[ 3 = -2 \cdot 3 + b \]\[ b = 9 \]<p>Die Mittelsenkrechte \(y = -2x + 9\) schneidet die \(x\)-Achse:</p>\[ 0 = -2x + 9 \]\[ x = 4.5 \]<p>Die Haltestelle liegt bei <span class="km-nb">\((4.5 \mid 0)\).</span> Kontrolle mit den Quadraten der Abstände: \(3.5^2 + 2^2 = 16.25\) und \(0.5^2 + 4^2 = 16.25\) ✓</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</section>
+</section>
+<section class="km-fach km-s" id="fach-s" data-fach="s">
+<h2>Schwerpunktfach</h2>
+<section class="km-tg" id="tg-s3-3" aria-labelledby="h-tg-s3-3">
+<h3 id="h-tg-s3-3">3.3 Polynomfunktionen</h3>
+<table class="km-tabelle">
+  <thead><tr>
+    <th scope="col">Kompetenz <small>Wortlaut des Lehrplans</small></th>
+    <th scope="col">Lernen <small>Stoff erarbeiten</small></th>
+    <th scope="col">Üben <small>Aufgaben lösen</small></th>
+    <th scope="col">Automatisieren <small>sicher und schnell werden</small></th>
+    <th scope="col">Verknüpfen <small>Zusammenhänge erkunden</small></th>
+    <th scope="col">Mein Stand <small>so gut kann ich es</small></th>
+  </tr></thead>
+  <tbody class="km-komp" id="k-s3-3-1" data-nr="s3.3-1">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">3.3-1</span> den Zusammenhang zwischen Linearfaktoren und Nullstellen einer Polynomfunktion algebraisch und grafisch herstellen (mehrfache Nullstellen) <span class="ohm">auch ohne Hilfsmittel</span></th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/polynomfunktionen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Linearfaktoren und Nullstellen&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/polynomfunktionen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Mehrfache Nullstellen&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/polynomfunktionen.html#k1">Kapitel 1</a> · <a href="leitprogramme/polynomfunktionen.html#k2">Kapitel 2</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-s3-3-anim-linearfaktoren">Nullstellen zusammenlegen</a> · <a href="clips.html#clip-s3-3-anim-a2-vielfachheit">Die Vielfachheit ablesen</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="schwerpunkt/s3-3-polynomfunktionen.html#darstellungen">Linearfaktoren und Nullstellen</a> · <a href="schwerpunkt/s3-3-polynomfunktionen.html#theorie">Mehrfache Nullstellen</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="werkzeuge/termtrainer.html#thema=ausklammern,faktorisieren">Termtrainer: Ausklammern und Faktorisieren</a></div><div class="km-art"><a href="leitprogramme/polynomfunktionen.html#k2">Zufallsübungen zu Kapitel 2</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="schwerpunkt/s3-3-polynomfunktionen.html#anim-linearfaktoren">Linearfaktor-Baukasten</a></div><div class="km-art"><a href="schwerpunkt/s2-2c-betrag-polynom-ungleichungen.html#anim-vorzeichentabelle">Vorzeichentabelle bei Ungleichungen</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 3.3-1</legend><label class="km-wahl"><input type="radio" name="k-s3-3-1" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-1" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-1" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-1" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/polynomfunktionen.html#k1">Leitprogramm, Kapitel 1</a> oder <a href="clips.html#clip-s3-3-anim-linearfaktoren">Clip «Nullstellen zusammenlegen»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/polynomfunktionen.html#k1">Aufgaben 1b bis 1d</a> · <a href="leitprogramme/polynomfunktionen.html#k2">Aufgaben 2a bis 2d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="werkzeuge/termtrainer.html#thema=ausklammern,faktorisieren">Termtrainer: Ausklammern und Faktorisieren</a> · <a href="leitprogramme/polynomfunktionen.html#k2">Zufallsübungen zu Kapitel 2</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="schwerpunkt/s3-3-polynomfunktionen.html#anim-linearfaktoren">Linearfaktor-Baukasten</a> · <a href="schwerpunkt/s2-2c-betrag-polynom-ungleichungen.html#anim-vorzeichentabelle">Vorzeichentabelle bei Ungleichungen</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann erklären, warum die Nullstellen in den Linearfaktoren stehen.</p><p>Jemand liest aus \(f(x) = 3\,(x + 5)(x - 2)^2\) die Nullstellen <span class="km-nb">\(3\),</span> \(5\) und \(-2\) ab. Was ist falsch, was ist richtig? Und was bedeutet das Quadrat für den Graphen?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Ein Produkt ist null, wenn ein Faktor null ist. \((x + 5)\) wird null bei <span class="km-nb">\(-5\),</span> \((x - 2)^2\) bei <span class="km-nb">\(2\).</span> Die Vorzeichen waren also beide verkehrt. Der Faktor \(3\) wird nie null, er streckt nur in \(y\)-Richtung.</p><p>\(-5\) ist eine einfache Nullstelle: Der Graph schneidet die \(x\)-Achse. \(2\) ist doppelt: Der Graph berührt sie nur.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann die Gleichung aus dem Graphen aufstellen, auch bei einer mehrfachen Nullstelle.</p><p>Der Graph gehört zu einer Polynomfunktion dritten Grades. Bestimme ihre Gleichung. Die markierten Punkte liegen auf Gitterpunkten.</p><svg class="km-bild" viewBox="0 0 192 222" style="max-width:192px" role="img" aria-label="Graph dritten Grades: berührt die x-Achse bei −2, geht durch (0 | 2) und schneidet die x-Achse bei 1"><path d="M12.0 210.0V12.0M40.0 210.0V12.0M68.0 210.0V12.0M96.0 210.0V12.0M124.0 210.0V12.0M152.0 210.0V12.0M180.0 210.0V12.0M12.0 210.0H180.0M12.0 188.0H180.0M12.0 166.0H180.0M12.0 144.0H180.0M12.0 122.0H180.0M12.0 100.0H180.0M12.0 78.0H180.0M12.0 56.0H180.0M12.0 34.0H180.0M12.0 12.0H180.0" stroke="#d9d4c8" stroke-width="1" fill="none"/><path d="M6.0 122.0H188.0m-6 -3.5l6 3.5l-6 3.5M124.0 216.0V4.0m-3.5 6l3.5 -6l3.5 6" stroke="#444" stroke-width="1.3" fill="none"/><path d="M25.9 9.8L26.3 12.3L26.7 14.9L27.1 17.4L27.5 19.9L28.0 22.4L28.4 24.8L28.8 27.1L29.2 29.5L29.6 31.8L30.1 34.0L30.5 36.3L30.9 38.5L31.3 40.6L31.7 42.8L32.2 44.9L32.6 46.9L33.0 49.0L33.4 50.9L33.8 52.9L34.3 54.8L34.7 56.7L35.1 58.6L35.5 60.4L35.9 62.2L36.4 64.0L36.8 65.7L37.2 67.4L37.6 69.1L38.0 70.7L38.5 72.4L38.9 73.9L39.3 75.5L39.7 77.0L40.1 78.5L40.6 80.0L41.0 81.4L41.4 82.8L41.8 84.2L42.2 85.5L42.7 86.8L43.1 88.1L43.5 89.4L43.9 90.6L44.3 91.8L44.8 93.0L45.2 94.1L45.6 95.2L46.0 96.3L46.4 97.4L46.9 98.5L47.3 99.5L47.7 100.5L48.1 101.4L48.5 102.4L49.0 103.3L49.4 104.2L49.8 105.0L50.2 105.9L50.6 106.7L51.1 107.5L51.5 108.3L51.9 109.0L52.3 109.7L52.7 110.4L53.2 111.1L53.6 111.7L54.0 112.4L54.4 113.0L54.8 113.6L55.3 114.1L55.7 114.7L56.1 115.2L56.5 115.7L56.9 116.2L57.4 116.6L57.8 117.1L58.2 117.5L58.6 117.9L59.0 118.3L59.5 118.6L59.9 119.0L60.3 119.3L60.7 119.6L61.1 119.9L61.6 120.1L62.0 120.4L62.4 120.6L62.8 120.8L63.2 121.0L63.7 121.2L64.1 121.3L64.5 121.5L64.9 121.6L65.3 121.7L65.8 121.8L66.2 121.9L66.6 121.9L67.0 122.0L67.4 122.0L67.9 122.0L68.3 122.0L68.7 122.0L69.1 121.9L69.5 121.9L70.0 121.8L70.4 121.8L70.8 121.7L71.2 121.6L71.6 121.5L72.1 121.3L72.5 121.2L72.9 121.0L73.3 120.9L73.7 120.7L74.2 120.5L74.6 120.3L75.0 120.1L75.4 119.9L75.8 119.7L76.3 119.4L76.7 119.2L77.1 118.9L77.5 118.6L77.9 118.3L78.4 118.0L78.8 117.7L79.2 117.4L79.6 117.1L80.0 116.8L80.5 116.4L80.9 116.1L81.3 115.7L81.7 115.4L82.1 115.0L82.6 114.6L83.0 114.2L83.4 113.8L83.8 113.4L84.2 113.0L84.7 112.6L85.1 112.2L85.5 111.8L85.9 111.4L86.3 110.9L86.8 110.5L87.2 110.1L87.6 109.6L88.0 109.2L88.4 108.7L88.9 108.2L89.3 107.8L89.7 107.3L90.1 106.8L90.5 106.4L91.0 105.9L91.4 105.4L91.8 104.9L92.2 104.4L92.6 103.9L93.1 103.5L93.5 103.0L93.9 102.5L94.3 102.0L94.7 101.5L95.2 101.0L95.6 100.5L96.0 100.0L96.4 99.5L96.8 99.0L97.3 98.5L97.7 98.0L98.1 97.5L98.5 97.0L98.9 96.5L99.4 96.1L99.8 95.6L100.2 95.1L100.6 94.6L101.0 94.1L101.5 93.6L101.9 93.2L102.3 92.7L102.7 92.2L103.1 91.8L103.6 91.3L104.0 90.8L104.4 90.4L104.8 89.9L105.2 89.5L105.7 89.1L106.1 88.6L106.5 88.2L106.9 87.8L107.3 87.4L107.8 87.0L108.2 86.6L108.6 86.2L109.0 85.8L109.4 85.4L109.9 85.0L110.3 84.6L110.7 84.3L111.1 83.9L111.5 83.6L112.0 83.2L112.4 82.9L112.8 82.6L113.2 82.3L113.6 82.0L114.1 81.7L114.5 81.4L114.9 81.1L115.3 80.8L115.7 80.6L116.2 80.3L116.6 80.1L117.0 79.9L117.4 79.7L117.8 79.5L118.3 79.3L118.7 79.1L119.1 79.0L119.5 78.8L119.9 78.7L120.4 78.5L120.8 78.4L121.2 78.3L121.6 78.2L122.0 78.2L122.5 78.1L122.9 78.1L123.3 78.0L123.7 78.0L124.1 78.0L124.6 78.0L125.0 78.0L125.4 78.1L125.8 78.1L126.2 78.2L126.7 78.3L127.1 78.4L127.5 78.5L127.9 78.7L128.3 78.8L128.8 79.0L129.2 79.2L129.6 79.4L130.0 79.6L130.4 79.9L130.9 80.1L131.3 80.4L131.7 80.7L132.1 81.0L132.5 81.4L133.0 81.7L133.4 82.1L133.8 82.5L134.2 82.9L134.6 83.4L135.1 83.8L135.5 84.3L135.9 84.8L136.3 85.3L136.7 85.9L137.2 86.4L137.6 87.0L138.0 87.6L138.4 88.3L138.8 88.9L139.3 89.6L139.7 90.3L140.1 91.0L140.5 91.7L140.9 92.5L141.4 93.3L141.8 94.1L142.2 95.0L142.6 95.8L143.0 96.7L143.5 97.6L143.9 98.6L144.3 99.5L144.7 100.5L145.1 101.5L145.6 102.6L146.0 103.7L146.4 104.8L146.8 105.9L147.2 107.0L147.7 108.2L148.1 109.4L148.5 110.6L148.9 111.9L149.3 113.2L149.8 114.5L150.2 115.8L150.6 117.2L151.0 118.6L151.4 120.0L151.9 121.5L152.3 123.0L152.7 124.5L153.1 126.1L153.5 127.6L154.0 129.3L154.4 130.9L154.8 132.6L155.2 134.3L155.6 136.0L156.1 137.8L156.5 139.6L156.9 141.4L157.3 143.3L157.7 145.2L158.2 147.1L158.6 149.1L159.0 151.0L159.4 153.1L159.8 155.1L160.3 157.2L160.7 159.4L161.1 161.5L161.5 163.7L161.9 166.0L162.4 168.2L162.8 170.5L163.2 172.9L163.6 175.2L164.0 177.6L164.5 180.1L164.9 182.6L165.3 185.1L165.7 187.7L166.1 190.2L166.6 192.9L167.0 195.5L167.4 198.2L167.8 201.0L168.2 203.8L168.7 206.6L169.1 209.4L169.5 212.3" stroke="#1a4f8a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><g font-size="10" fill="#444" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="12.0" y="134.0" text-anchor="middle">−4</text><text x="40.0" y="134.0" text-anchor="middle">−3</text><text x="68.0" y="134.0" text-anchor="middle">−2</text><text x="96.0" y="134.0" text-anchor="middle">−1</text><text x="152.0" y="134.0" text-anchor="middle">1</text><text x="119.0" y="213.5" text-anchor="end">−4</text><text x="119.0" y="191.5" text-anchor="end">−3</text><text x="119.0" y="169.5" text-anchor="end">−2</text><text x="119.0" y="147.5" text-anchor="end">−1</text><text x="119.0" y="103.5" text-anchor="end">1</text><text x="119.0" y="81.5" text-anchor="end">2</text><text x="119.0" y="59.5" text-anchor="end">3</text><text x="119.0" y="37.5" text-anchor="end">4</text><text x="180.0" y="135.0" text-anchor="middle" font-style="italic" font-size="12">x</text><text x="131.0" y="17.0" font-style="italic" font-size="12">y</text></g><circle cx="68.0" cy="122.0" r="4" fill="#b85c00"/><circle cx="124.0" cy="78.0" r="4" fill="#b85c00"/><circle cx="152.0" cy="122.0" r="4" fill="#b85c00"/></svg><details class="km-loesung"><summary>Lösung</summary><div><p>Bei \(-2\) berührt der Graph die \(x\)-Achse (doppelt), bei \(1\) schneidet er sie (einfach).</p><p><strong>Ansatz:</strong> Linearfaktoren mit unbekanntem Faktor <span class="km-nb">\(a\).</span></p>\[ f(x) = a\,(x + 2)^2 (x - 1) \]<p>\((0 \mid 2)\) einsetzen:</p>\[ 2 = a \cdot 2^2 \cdot (-1) \]\[ a = -0.5 \]\[ f(x) = -0.5\,(x + 2)^2 (x - 1) \]<p>Kontrolle: <span class="km-nb">\(a \lt 0\),</span> der Graph fällt nach rechts unten ✓</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann aus Eigenschaften des Graphen auf alle Linearfaktoren schliessen.</p><p>Eine Polynomfunktion vierten Grades ist achsensymmetrisch zur \(y\)-Achse, hat bei \(3\) eine doppelte Nullstelle und geht durch <span class="km-nb">\((0 \mid -27)\).</span> Bestimme ihre Gleichung und beschreibe den Graphen.</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Wegen der Symmetrie ist auch \(-3\) eine doppelte Nullstelle. Damit sind alle vier Linearfaktoren bekannt.</p>\[ f(x) = a\,(x - 3)^2 (x + 3)^2 \]\[ -27 = a \cdot 9 \cdot 9 \]\[ a = -\frac{1}{3} \]\[ f(x) = -\frac{1}{3}(x - 3)^2 (x + 3)^2 \]<p>Beide Enden zeigen nach unten. Der Graph berührt die \(x\)-Achse bei \(-3\) und \(3\) von unten, dort sind Hochpunkte. Dazwischen liegt der Tiefpunkt <span class="km-nb">\((0 \mid -27)\).</span></p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-s3-3-2" data-nr="s3.3-2">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">3.3-2</span> den Verlauf des Graphen einer Polynomfunktion qualitativ charakterisieren <span class="ohm">auch ohne Hilfsmittel</span></th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/polynomfunktionen.html#thema=2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Der höchste Term gewinnt&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/polynomfunktionen.html#thema=5" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Zur Skizze&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/polynomfunktionen.html#thema=7" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Symmetrie&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/polynomfunktionen.html#k3">Kapitel 3</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-s3-3-anim-globalverlauf">Was die beiden Enden verraten</a> · <a href="clips.html#clip-s3-3-anim-leitterm-zoom">Von weitem zählt nur x³</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="schwerpunkt/s3-3-polynomfunktionen.html#typen">Verlauf qualitativ</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="leitprogramme/polynomfunktionen.html#k3">Zufallsübungen zu Kapitel 3</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="schwerpunkt/s3-3-polynomfunktionen.html#anim-leitterm-zoom">Leitterm-Zoom</a></div><div class="km-art"><a href="schwerpunkt/s3-1-grundlagen.html#anim-galerie">Grundfunktionen-Galerie</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 3.3-2</legend><label class="km-wahl"><input type="radio" name="k-s3-3-2" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-2" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-2" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-2" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/polynomfunktionen.html#k3">Leitprogramm, Kapitel 3</a> oder <a href="clips.html#clip-s3-3-anim-globalverlauf">Clip «Was die beiden Enden verraten»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/polynomfunktionen.html#k3">Aufgaben 3a bis 3d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="leitprogramme/polynomfunktionen.html#k3">Zufallsübungen zu Kapitel 3</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="schwerpunkt/s3-3-polynomfunktionen.html#anim-leitterm-zoom">Leitterm-Zoom</a> · <a href="schwerpunkt/s3-1-grundlagen.html#anim-galerie">Grundfunktionen-Galerie</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann aus Grad und Leitkoeffizient sagen, wohin die Enden des Graphen zeigen.</p><p>Beim Graphen A zeigen beide Enden nach unten, der Graph B läuft von links unten nach rechts oben. Welcher gehört zu <span class="km-nb">\(f(x) = x^3 - 6x^2 + 4\),</span> welcher zu <span class="km-nb">\(g(x) = 5x - 2x^4\)?</span> Warum genügt dafür ein einziger Summand?</p><details class="km-loesung"><summary>Lösung</summary><div><p>\(f\) gehört zu B: Grad 3 (ungerade), Leitkoeffizient <span class="km-nb">\(1 \gt 0\).</span> \(g\) gehört zu A: Grad 4 (gerade), Leitkoeffizient <span class="km-nb">\(-2 \lt 0\).</span> Er steht bei \(g\) nicht vorne, sondern bei der höchsten Potenz.</p><p>Für grosse \(|x|\) wächst die höchste Potenz viel stärker als alle anderen. Die übrigen Summanden spielen für die Enden keine Rolle mehr.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann den Graphen aus der Produktform von Hand skizzieren.</p><p>Skizziere den Graphen von <span class="km-nb">\(f(x) = -x\,(x - 2)(x + 2)^2\).</span> Bestimme dafür den Verlauf der Enden, die Nullstellen mit ihrer Vielfachheit und je einen Funktionswert zwischen den Nullstellen.</p><details class="km-loesung"><summary>Lösung</summary><div><p>Grad 4, Leitkoeffizient <span class="km-nb">\(-1\):</span> Beide Enden zeigen nach unten.</p><p>Nullstellen: \(-2\) doppelt (berühren), \(0\) und \(2\) einfach (schneiden).</p><p>Zwischenwerte: \(f(-1) = -3\) und <span class="km-nb">\(f(1) = 9\).</span></p><svg class="km-bild" viewBox="0 0 204 204" style="max-width:204px" role="img" aria-label="Graph vierten Grades: berührt die x-Achse bei −2 von unten, schneidet sie bei 0 und 2, verläuft durch (−1 | −3) und (1 | 9)"><path d="M12.0 192.0V12.0M42.0 192.0V12.0M72.0 192.0V12.0M102.0 192.0V12.0M132.0 192.0V12.0M162.0 192.0V12.0M192.0 192.0V12.0M12.0 192.0H192.0M12.0 174.0H192.0M12.0 156.0H192.0M12.0 138.0H192.0M12.0 120.0H192.0M12.0 102.0H192.0M12.0 84.0H192.0M12.0 66.0H192.0M12.0 48.0H192.0M12.0 30.0H192.0M12.0 12.0H192.0" stroke="#d9d4c8" stroke-width="1" fill="none"/><path d="M6.0 120.0H200.0m-6 -3.5l6 3.5l-6 3.5M102.0 198.0V4.0m-3.5 6l3.5 -6l3.5 6" stroke="#444" stroke-width="1.3" fill="none"/><path d="M18.3 195.1L18.8 191.6L19.2 188.3L19.6 185.1L20.1 181.9L20.6 178.9L21.0 176.0L21.4 173.1L21.9 170.4L22.3 167.7L22.8 165.2L23.2 162.7L23.7 160.3L24.2 158.0L24.6 155.8L25.1 153.6L25.5 151.6L25.9 149.6L26.4 147.7L26.9 145.9L27.3 144.2L27.7 142.5L28.2 140.9L28.7 139.4L29.1 137.9L29.5 136.5L30.0 135.2L30.5 134.0L30.9 132.8L31.4 131.6L31.8 130.6L32.2 129.6L32.7 128.6L33.2 127.7L33.6 126.9L34.0 126.1L34.5 125.4L35.0 124.7L35.4 124.1L35.8 123.5L36.3 123.0L36.8 122.5L37.2 122.1L37.6 121.7L38.1 121.3L38.5 121.0L39.0 120.8L39.5 120.6L39.9 120.4L40.3 120.2L40.8 120.1L41.2 120.0L41.7 120.0L42.1 120.0L42.6 120.0L43.0 120.1L43.5 120.2L44.0 120.3L44.4 120.4L44.9 120.6L45.3 120.8L45.8 121.0L46.2 121.3L46.6 121.5L47.1 121.8L47.6 122.1L48.0 122.5L48.5 122.8L48.9 123.2L49.4 123.6L49.8 124.0L50.2 124.4L50.7 124.8L51.1 125.2L51.6 125.7L52.0 126.2L52.5 126.6L53.0 127.1L53.4 127.6L53.9 128.1L54.3 128.6L54.8 129.2L55.2 129.7L55.7 130.2L56.1 130.7L56.6 131.3L57.0 131.8L57.4 132.4L57.9 132.9L58.3 133.4L58.8 134.0L59.2 134.5L59.7 135.1L60.1 135.6L60.6 136.1L61.0 136.7L61.5 137.2L62.0 137.7L62.4 138.2L62.9 138.7L63.3 139.3L63.8 139.8L64.2 140.2L64.7 140.7L65.1 141.2L65.5 141.7L66.0 142.1L66.4 142.6L66.9 143.0L67.3 143.4L67.8 143.8L68.2 144.2L68.7 144.6L69.2 145.0L69.6 145.3L70.1 145.7L70.5 146.0L71.0 146.3L71.4 146.6L71.8 146.9L72.3 147.2L72.8 147.4L73.2 147.7L73.7 147.9L74.1 148.1L74.5 148.3L75.0 148.4L75.5 148.6L75.9 148.7L76.3 148.8L76.8 148.9L77.2 149.0L77.7 149.0L78.2 149.0L78.6 149.0L79.0 149.0L79.5 149.0L80.0 149.0L80.4 148.9L80.8 148.8L81.3 148.7L81.8 148.5L82.2 148.4L82.7 148.2L83.1 148.0L83.5 147.8L84.0 147.5L84.5 147.3L84.9 147.0L85.3 146.6L85.8 146.3L86.2 146.0L86.7 145.6L87.1 145.2L87.6 144.8L88.1 144.3L88.5 143.8L89.0 143.3L89.4 142.8L89.9 142.3L90.3 141.7L90.8 141.2L91.2 140.6L91.6 139.9L92.1 139.3L92.5 138.6L93.0 137.9L93.4 137.2L93.9 136.5L94.4 135.8L94.8 135.0L95.2 134.2L95.7 133.4L96.2 132.6L96.6 131.7L97.0 130.8L97.5 129.9L98.0 129.0L98.4 128.1L98.8 127.1L99.3 126.2L99.8 125.2L100.2 124.2L100.7 123.2L101.1 122.1L101.5 121.1L102.0 120.0L102.5 118.9L102.9 117.8L103.3 116.7L103.8 115.6L104.2 114.4L104.7 113.2L105.2 112.1L105.6 110.9L106.0 109.7L106.5 108.5L107.0 107.2L107.4 106.0L107.8 104.7L108.3 103.5L108.8 102.2L109.2 100.9L109.6 99.6L110.1 98.3L110.6 97.0L111.0 95.7L111.5 94.4L111.9 93.1L112.4 91.7L112.8 90.4L113.2 89.1L113.7 87.7L114.1 86.4L114.6 85.0L115.0 83.7L115.5 82.3L115.9 81.0L116.4 79.6L116.9 78.3L117.3 76.9L117.8 75.6L118.2 74.2L118.7 72.9L119.1 71.5L119.5 70.2L120.0 68.9L120.5 67.6L120.9 66.3L121.3 65.0L121.8 63.7L122.2 62.4L122.7 61.1L123.2 59.9L123.6 58.6L124.0 57.4L124.5 56.2L125.0 55.0L125.4 53.8L125.8 52.6L126.3 51.5L126.8 50.4L127.2 49.3L127.7 48.2L128.1 47.1L128.6 46.1L129.0 45.1L129.4 44.1L129.9 43.1L130.3 42.2L130.8 41.3L131.2 40.4L131.7 39.5L132.1 38.7L132.6 37.9L133.1 37.2L133.5 36.5L134.0 35.8L134.4 35.2L134.8 34.6L135.3 34.0L135.8 33.5L136.2 33.0L136.7 32.6L137.1 32.2L137.5 31.8L138.0 31.5L138.4 31.3L138.9 31.1L139.4 30.9L139.8 30.8L140.2 30.8L140.7 30.8L141.1 30.8L141.6 31.0L142.1 31.1L142.5 31.4L143.0 31.7L143.4 32.0L143.8 32.5L144.3 32.9L144.8 33.5L145.2 34.1L145.7 34.8L146.1 35.6L146.6 36.4L147.0 37.3L147.4 38.3L147.9 39.4L148.3 40.5L148.8 41.7L149.2 43.0L149.7 44.4L150.2 45.8L150.6 47.4L151.0 49.0L151.5 50.8L151.9 52.6L152.4 54.5L152.9 56.5L153.3 58.6L153.8 60.8L154.2 63.0L154.7 65.4L155.1 67.9L155.6 70.5L156.0 73.2L156.5 76.0L156.9 78.9L157.3 81.9L157.8 85.1L158.2 88.3L158.7 91.7L159.2 95.2L159.6 98.8L160.0 102.5L160.5 106.3L160.9 110.3L161.4 114.4L161.8 118.6L162.3 122.9L162.8 127.4L163.2 132.0L163.6 136.7L164.1 141.6L164.6 146.6L165.0 151.8L165.5 157.1L165.9 162.5L166.3 168.1L166.8 173.8L167.2 179.7L167.7 185.7L168.2 191.9" stroke="#1a4f8a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><g font-size="10" fill="#444" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="12.0" y="132.0" text-anchor="middle">−3</text><text x="42.0" y="132.0" text-anchor="middle">−2</text><text x="72.0" y="132.0" text-anchor="middle">−1</text><text x="132.0" y="132.0" text-anchor="middle">1</text><text x="162.0" y="132.0" text-anchor="middle">2</text><text x="97.0" y="195.5" text-anchor="end">−8</text><text x="97.0" y="159.5" text-anchor="end">−4</text><text x="97.0" y="87.5" text-anchor="end">4</text><text x="97.0" y="51.5" text-anchor="end">8</text><text x="192.0" y="133.0" text-anchor="middle" font-style="italic" font-size="12">x</text><text x="109.0" y="17.0" font-style="italic" font-size="12">y</text></g><circle cx="42.0" cy="120.0" r="4" fill="#b85c00"/><circle cx="72.0" cy="147.0" r="4" fill="#b85c00"/><circle cx="102.0" cy="120.0" r="4" fill="#b85c00"/><circle cx="132.0" cy="39.0" r="4" fill="#b85c00"/><circle cx="162.0" cy="120.0" r="4" fill="#b85c00"/></svg></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann vom Aussehen des Graphen auf Grad und Leitkoeffizient schliessen.</p><p>Der Graph einer Polynomfunktion hat genau drei lokale Extremstellen, und beide Enden zeigen nach oben. Welchen Grad hat sie mindestens, und welches Vorzeichen hat der Leitkoeffizient? Gib ein Beispiel an, das keine Nullstelle hat.</p><details class="km-loesung"><summary>Lösung</summary><div><p>Bei Grad \(n\) gibt es höchstens \(n - 1\) lokale Extremstellen. Drei Extremstellen verlangen also mindestens Grad 4. Beide Enden oben passt dazu: gerader Grad, Leitkoeffizient positiv.</p><p><strong>Beispiel:</strong> <span class="km-nb">\(f(x) = x^4 - 2x^2 + 2\).</span> Mit der binomischen Formel sieht man, dass es keine Nullstelle gibt:</p>\[ f(x) = (x^2 - 1)^2 + 1 \geq 1 \]<p>Die Tiefpunkte liegen bei \((-1 \mid 1)\) und <span class="km-nb">\((1 \mid 1)\),</span> der Hochpunkt dazwischen bei <span class="km-nb">\((0 \mid 2)\).</span></p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+  <tbody class="km-komp" id="k-s3-3-3" data-nr="s3.3-3">
+    <tr class="km-matrix">
+      <th scope="row" data-spalte="Kompetenz"><span class="km-nr">3.3-3</span> ausgezeichnete Stellen (Nullstellen, lokale und globale Extremwerte) grafisch bestimmen und berechnen</th>
+      <td data-spalte="Lernen"><div class="km-art"><span class="km-was">Präsentation</span> <a href="praesentationen/polynomfunktionen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Lokal oder global?&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/polynomfunktionen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Extrempunkte mit der Tabelle&nbsp;<span aria-hidden="true">↗</span></a> · <a href="praesentationen/polynomfunktionen.html#thema=10" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Polynomgleichungen&nbsp;<span aria-hidden="true">↗</span></a></div><div class="km-art"><span class="km-was">Leitprogramm</span> <a href="leitprogramme/polynomfunktionen.html#k4">Kapitel 4</a> · <a href="leitprogramme/polynomfunktionen.html#k5">Kapitel 5</a></div><div class="km-art"><span class="km-was">Clips</span> <a href="clips.html#clip-s3-3-anim-ablesen">Nullstelle und Extrempunkt</a> · <a href="clips.html#clip-s3-3-anim-schachtel">Schachtel falten</a></div><div class="km-art"><span class="km-was">Themenseite</span> <a href="schwerpunkt/s3-3-polynomfunktionen.html#darstellungen">Linearfaktor abspalten</a> · <a href="schwerpunkt/s3-3-polynomfunktionen.html#theorie">Extremalstellen</a></div></td>
+      <td data-spalte="Üben"><div class="km-art km-leer">Lernpfad folgt</div></td>
+      <td data-spalte="Automatisieren"><div class="km-art"><a href="leitprogramme/polynomfunktionen.html#k4">Zufallsübungen zu Kapitel 4</a></div><div class="km-art"><a href="werkzeuge/termtrainer.html#thema=ausklammern,faktorisieren">Termtrainer: Ausklammern und Faktorisieren</a></div></td>
+      <td data-spalte="Verknüpfen"><div class="km-art"><a href="schwerpunkt/s3-3-polynomfunktionen.html#anim-schachtel">Schachtel falten</a></div><div class="km-art"><a href="schwerpunkt/s3-1-grundlagen.html#anim-weide">Weide am Fluss</a></div></td>
+      <td data-spalte="Mein Stand"><fieldset class="km-stand"><legend class="km-sr">Mein Stand bei 3.3-3</legend><label class="km-wahl"><input type="radio" name="k-s3-3-3" value="0"><span class="km-kreis km-kreis-0" aria-hidden="true"></span><span>noch nicht</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-3" value="1"><span class="km-kreis km-kreis-1" aria-hidden="true"></span><span>mit Hilfe</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-3" value="2"><span class="km-kreis km-kreis-2" aria-hidden="true"></span><span>meistens</span></label><label class="km-wahl"><input type="radio" name="k-s3-3-3" value="3"><span class="km-kreis km-kreis-3" aria-hidden="true"></span><span>sicher</span></label></fieldset></td>
+    </tr>
+    <tr class="km-mehr">
+      <td colspan="6">
+        <p class="km-schritt" aria-live="polite" hidden><strong>Nächster Schritt</strong> <span data-schritt="0" hidden>Lernen: <a href="leitprogramme/polynomfunktionen.html#k4">Leitprogramm, Kapitel 4</a> oder <a href="clips.html#clip-s3-3-anim-ablesen">Clip «Nullstelle und Extrempunkt»</a></span><span data-schritt="1" hidden>Üben: <a href="leitprogramme/polynomfunktionen.html#k4">Aufgaben 4a bis 4d</a> · <a href="leitprogramme/polynomfunktionen.html#k5">Aufgaben 5a bis 5d im Leitprogramm</a>, danach die Prüfaufgabe der Stufe 2</span><span data-schritt="2" hidden>Automatisieren: <a href="leitprogramme/polynomfunktionen.html#k4">Zufallsübungen zu Kapitel 4</a> · <a href="werkzeuge/termtrainer.html#thema=ausklammern,faktorisieren">Termtrainer: Ausklammern und Faktorisieren</a></span><span data-schritt="3" hidden>Verknüpfen: <a href="schwerpunkt/s3-3-polynomfunktionen.html#anim-schachtel">Schachtel falten</a> · <a href="schwerpunkt/s3-1-grundlagen.html#anim-weide">Weide am Fluss</a>, dazu die Prüfaufgabe der Stufe 3</span></p>
+        <details class="km-stufen"><summary>Drei Stufen mit Prüfaufgaben</summary>
+        <div class="km-stufen-raster">
+        <div class="km-stufe"><div class="km-stufe-kopf">1 · Verstehen</div><p class="km-kann">Ich kann Nullstelle, Extremstelle und Extremwert unterscheiden.</p><p>Der Graph einer Polynomfunktion dritten Grades hat den Hochpunkt \(H(1 \mid 6)\) und den Tiefpunkt <span class="km-nb">\(T(4 \mid 0)\).</span> Gib die Extremstellen, das lokale Maximum und das lokale Minimum an. Was ist die Stelle \(4\) ausserdem? Ist \(6\) der grösste Funktionswert überhaupt?</p><details class="km-loesung"><summary>Lösung</summary><div><p>Extremstellen sind \(x\)-Werte: \(1\) und <span class="km-nb">\(4\).</span> Extremwerte sind \(y\)-Werte: Das lokale Maximum ist <span class="km-nb">\(6\),</span> das lokale Minimum <span class="km-nb">\(0\).</span></p><p>\(4\) ist auch eine Nullstelle, und zwar eine doppelte: Der Graph berührt dort die \(x\)-Achse.</p><p>\(6\) ist nicht der grösste Wert. Nach dem Tiefpunkt steigt der Graph bei Grad 3 über alle Grenzen, es gibt kein globales Maximum.</p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">2 · Anwenden <span class="km-marke">Ziel des Lehrplans</span></div><p class="km-kann">Ich kann Nullstellen berechnen und Extrempunkte mit der Wertetabelle des Rechners annähern.</p><p>Gegeben ist <span class="km-nb">\(f(x) = x^3 + x^2 - 10x + 8\).</span> Berechne alle Nullstellen. Bestimme danach den Hochpunkt und den Tiefpunkt mit der Tabellenfunktion des Rechners auf zwei Dezimalen.</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Nullstellen:</strong> Raten liefert <span class="km-nb">\(f(1) = 1 + 1 - 10 + 8 = 0\).</span> Linearfaktor abspalten:</p>\[ f(x) = (x - 1)(x^2 + 2x - 8) \]\[ f(x) = (x - 1)(x + 4)(x - 2) \]<p>Die Nullstellen sind <span class="km-nb">\(-4\),</span> \(1\) und <span class="km-nb">\(2\).</span></p><p><strong>Hochpunkt</strong> zwischen \(-4\) und <span class="km-nb">\(1\):</span> Mit Schrittweite \(0.1\) ist der Wert bei \(-2.2\) am grössten, mit Schrittweite \(0.01\) bei <span class="km-nb">\(-2.19\).</span> Also <span class="km-nb">\(H(-2.19 \mid 24.19)\).</span></p><p><strong>Tiefpunkt</strong> zwischen \(1\) und <span class="km-nb">\(2\):</span> zuerst <span class="km-nb">\(1.5\),</span> dann <span class="km-nb">\(1.52\).</span> Also <span class="km-nb">\(T(1.52 \mid -1.38)\).</span></p></div></details></div>
+        <div class="km-stufe"><div class="km-stufe-kopf">3 · Übertragen <span class="km-marke km-weiter">Weiterführend</span></div><p class="km-kann">Ich kann eine Grösse als Polynomfunktion beschreiben und ihren grössten Wert finden.</p><p>Aus einem runden Stamm mit Durchmesser \(30\;\text{cm}\) wird ein Balken mit rechteckigem Querschnitt gesägt, Breite \(b\) und Höhe <span class="km-nb">\(h\).</span> Seine Tragfähigkeit ist proportional zu <span class="km-nb">\(b \cdot h^2\).</span> Bei welcher Breite trägt er am meisten?</p><details class="km-loesung"><summary>Lösung</summary><div><p><strong>Ansatz:</strong> Die Diagonale des Querschnitts ist der Durchmesser, also <span class="km-nb">\(b^2 + h^2 = 30^2\).</span> Damit lässt sich \(h^2\) ersetzen.</p>\[ W(b) = b \cdot (900 - b^2) \]\[ W(b) = -b^3 + 900b \]<p>Sinnvoll ist <span class="km-nb">\(D = \,]0;\, 30[\),</span> an beiden Rändern wird \(W\) null. Tabelle mit Schrittweite <span class="km-nb">\(1\):</span> <span class="km-nb">\(W(16) = 10\,304\),</span> <span class="km-nb">\(W(17) = 10\,387\),</span> <span class="km-nb">\(W(18) = 10\,368\).</span> Mit Schrittweite \(0.1\) liegt der grösste Wert bei <span class="km-nb">\(b = 17.3\).</span></p>\[ h = \sqrt{900 - 17.3^2} \approx 24.5 \]<p>Am meisten trägt der Balken mit rund \(17.3\;\text{cm}\) Breite und \(24.5\;\text{cm}\) Höhe. Zum Vergleich: Ein quadratischer Balken aus demselben Stamm <span class="km-nb">(\(b = h \approx 21.2\;\text{cm}\))</span> erreicht nur <span class="km-nb">\(W \approx 9546\),</span> rund \(8\,\%\) weniger.</p></div></details></div>
+        </div></details>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</section>
+</section>
+<!-- MATRIX:ENDE -->
+
+    <p class="km-einleitung" style="margin-top:18px">Deine Einschätzung bleibt im Speicher dieses Browsers und wird nirgendwohin übermittelt (<a href="rechtliches.html#datenschutz-aufruf">Datenschutz</a>). Auf einem anderen Gerät siehst du sie nicht.</p>
+
+  </main>
+</div>
+
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Nachschlagen · Kompetenzmatrix</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="feedback.html">Kontakt &amp; Feedback</a> · <a href="rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+
+<script src="nav.js"></script>
+<script src="suche.js"></script>
+<script>
+  buildNav({ bereich:'index', id:'kompetenzen', homepage:true });
+
+  /* Selbsteinschätzung: { "g3.2-1": 0…3 } (g Grundlagenfach, s Schwerpunktfach) — 0 noch nicht, 1 mit Hilfe, 2 meistens, 3 sicher.
+     Bleibt im Browser; Schlüssel nie umbenennen, sonst ist der Stand weg. */
+  (function () {
+    const KEY = 'tals-mathe-kompetenzen-v1';
+    const komp = [...document.querySelectorAll('.km-komp')];
+    const zahl = document.getElementById('km-zahl');
+    const teile = [...document.querySelectorAll('.km-tg')];
+    const knoepfe = [...document.querySelectorAll('.km-tg-wahl')];
+    const faecher = [...document.querySelectorAll('.km-fach')];
+    const reiter = [...document.querySelectorAll('.km-fach-wahl')];
+    const luecken = document.getElementById('km-luecken');
+    const SPALTE = ['Lernen', 'Üben', 'Automatisieren', 'Verknüpfen'];
+
+    function lesen() {
+      try {
+        const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+        return s && typeof s === 'object' && !Array.isArray(s) ? s : {};
+      } catch (e) { return {}; }
+    }
+    let stand = lesen();
+    function schreiben() {
+      try { localStorage.setItem(KEY, JSON.stringify(stand)); } catch (e) { /* Speicher gesperrt: gilt nur bis zum Neuladen */ }
+    }
+
+    // Gewähltes Fach und Teilgebiet: stehen nur in der Adresse (#glf, #spf, #tg-g3-2); wahl leer = ganzes Fach
+    let fach = 'g', wahl = '';
+    const fachVon = el => el.closest('[data-fach]').dataset.fach;
+    const sichtbar = () => komp.filter(k => fachVon(k) === fach && (!wahl || k.closest('.km-tg').id === wahl));
+    const zaehle = liste => liste.filter(k => stand[k.dataset.nr] === 3).length;
+
+    function zeichnen() {
+      komp.forEach(k => {
+        const w = stand[k.dataset.nr];
+        const da = [0, 1, 2, 3].includes(w);
+        k.classList.toggle('km-sicher', w === 3);
+        k.querySelectorAll('.km-stand input').forEach(i => { i.checked = da && Number(i.value) === w; });
+        k.querySelectorAll('.km-matrix td').forEach(td =>
+          td.classList.toggle('km-dran', da && td.dataset.spalte === SPALTE[w]));
+        k.querySelector('.km-schritt').hidden = !da;
+        k.querySelectorAll('[data-schritt]').forEach(s => { s.hidden = Number(s.dataset.schritt) !== w; });
+      });
+      const nurLuecken = document.body.classList.contains('km-nur-luecken');
+      let erste = true;
+      teile.forEach(tg => {
+        const eigene = komp.filter(k => tg.contains(k));
+        const voll = zaehle(eigene) === eigene.length;
+        tg.hidden = fachVon(tg) !== fach || (!!wahl && tg.id !== wahl);
+        tg.classList.toggle('km-voll', voll);
+        const da = !tg.hidden && !(nurLuecken && voll);
+        tg.classList.toggle('km-neue-seite', da && !erste);          // Druck: je Teilgebiet ein Blatt
+        if (da) erste = false;
+      });
+      faecher.forEach(f => { f.hidden = f.dataset.fach !== fach; });
+      document.querySelectorAll('.km-teile').forEach(t => { t.hidden = t.dataset.fach !== fach; });
+      reiter.forEach(a => {
+        const eigene = komp.filter(k => fachVon(k) === a.dataset.fach);
+        a.querySelector('small').textContent = zaehle(eigene) + '/' + eigene.length + ' sicher';
+        if (a.dataset.fach === fach) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      knoepfe.forEach(a => {
+        const eigene = komp.filter(k => fachVon(k) === fachVon(a) && (!a.dataset.tg || k.closest('.km-tg').id === a.dataset.tg));
+        a.querySelector('small').textContent = zaehle(eigene) + '/' + eigene.length + ' sicher';
+        if (a.dataset.tg === wahl) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      const s = sichtbar(), n = s.filter(k => [0, 1, 2, 3].includes(stand[k.dataset.nr])).length, sicher = zaehle(s);
+      zahl.textContent = nurLuecken && sicher === s.length
+        ? 'Keine Lücken: Du hast alle ' + s.length + ' Kompetenzen als sicher eingeschätzt.'
+        : n + ' von ' + s.length + ' eingeschätzt, ' + sicher + ' sicher';
+    }
+
+    // Adresse → Auswahl. Auch #k-g3-2-1 (eine Kompetenz) führt zum richtigen Fach und Teilgebiet.
+    function ausAdresse() {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const ziel = id && document.getElementById({ glf: 'fach-g', spf: 'fach-s' }[id] || id);   // eigene ids, sonst springt der Browser selbst
+      const tg = ziel && ziel.closest('.km-tg');
+      wahl = tg ? tg.id : '';
+      const f = ziel && ziel.closest('.km-fach');
+      if (f) fach = f.dataset.fach;
+      zeichnen();
+      if (tg) ziel.scrollIntoView();
+      else if (f) document.getElementById('matrix').scrollIntoView();    // ganzes Fach: Auswahl bleibt sichtbar
+    }
+    [...reiter, ...knoepfe].forEach(a => a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();                                            // Leiste bleibt stehen, kein Sprung
+      fach = fachVon(a);
+      wahl = a.dataset.tg || '';
+      history.pushState(null, '', a.getAttribute('href'));
+      zeichnen();
+    }));
+    window.addEventListener('popstate', ausAdresse);
+
+    // Formeln der Prüfaufgaben erst setzen, wenn die Zeile geöffnet wird
+    document.querySelectorAll('.km-stufen').forEach(d => d.addEventListener('toggle', () => {
+      if (!d.open || d.dataset.gesetzt) return;
+      d.dataset.gesetzt = '1';
+      const setzen = () => MathJax.typesetPromise([...d.querySelectorAll('.km-stufe')]);
+      if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(setzen);
+    }));
+
+    komp.forEach(k => k.addEventListener('change', e => {
+      if (e.target.type !== 'radio') return;
+      stand[k.dataset.nr] = Number(e.target.value);
+      schreiben(); zeichnen();
+    }));
+
+    luecken.addEventListener('click', () => {
+      const an = document.body.classList.toggle('km-nur-luecken');
+      luecken.classList.toggle('aktiv', an);
+      luecken.setAttribute('aria-pressed', an);
+      zeichnen();
+    });
+    document.getElementById('km-reset').addEventListener('click', () => {
+      const was = wahl ? document.getElementById('h-' + wahl).textContent
+        : 'allen Teilgebieten im ' + reiter.find(a => a.dataset.fach === fach).firstChild.textContent.trim();
+      if (!confirm('Einschätzungen zu ' + was + ' löschen?')) return;
+      sichtbar().forEach(k => { delete stand[k.dataset.nr]; });
+      if (Object.keys(stand).length) schreiben();
+      else try { localStorage.removeItem(KEY); } catch (e) { /* nichts gespeichert */ }
+      zeichnen();
+    });
+    document.getElementById('km-druck').addEventListener('click', () => window.print());
+    document.getElementById('km-druck-leer').addEventListener('click', () => {
+      const merk = stand, filter = document.body.classList.contains('km-nur-luecken');
+      document.body.classList.remove('km-nur-luecken');
+      stand = {}; zeichnen();
+      window.print();
+      stand = merk;
+      document.body.classList.toggle('km-nur-luecken', filter);
+      zeichnen();
+    });
+
+    ausAdresse();
+    window.addEventListener('storage', e => { if (e.key === KEY || e.key === null) { stand = lesen(); zeichnen(); } });
+  })();
+</script>
+</body>
+</html>
