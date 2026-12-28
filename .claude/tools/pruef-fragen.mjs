@@ -109,7 +109,8 @@ for (const clip of clips) {
     await p.evaluate(() => window.MathJax?.startup?.promise ?? null);
     const mi = z => (Array.isArray(z[0]) ? [(z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2] : z);
     const F = await p.evaluate(() => FRAGEN.map(F => ({ t: F.t, typ: F.typ, n: (F.optionen || []).length, richtig: F.richtig,
-      ziel: F.ziel, fallen: (F.fallen || []).map(f => f.bei) })));
+      ziel: F.ziel, fallen: (F.fallen || []).map(f => f.bei),
+      texte: [F.richtig_text || 'Getroffen.', ...(F.fallen || []).map(f => f.text)].map(t => { const d = document.createElement('div'); d.innerHTML = t; return d.textContent; }) })));
     const stelle = async i => {
       await p.evaluate(() => { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); });
       await p.keyboard.press('r');
@@ -206,7 +207,7 @@ for (const clip of clips) {
             if (!(await p.locator('#frage .fr-eingabe input').count())) continue;
             if (await p.evaluate(() => document.getElementById('frage').classList.contains('fr-klein'))) await p.click('#frage .fr-bild');
             const felder = p.locator('#frage .fr-eingabe input');
-            await felder.nth(0).fill(String(faelle[j][1][0])); await felder.nth(1).fill(String(faelle[j][1][1]));
+            await felder.nth(0).fill(String(faelle[j][1][0]).replace('-', '−')); await felder.nth(1).fill(String(faelle[j][1][1]).replace('-', '−'));
             await p.locator('#frage .fr-eingabe button').click();
           }
         } else {
@@ -215,6 +216,11 @@ for (const clip of clips) {
         }
         await p.waitForTimeout(250);
         if (await p.evaluate(() => document.getElementById('frage').style.display === 'block' && !!document.getElementById('frage').dataset.fertig)) {
+          // Tipp aufs Ziel und auf jede Falle: Es muss genau deren Rückmeldung kommen (seit 28.12.2026)
+          if (F[i].typ === 'klick' && F[i].texte[j] !== undefined) {
+            const da = await p.evaluate(() => document.querySelector('#frage .fr-rueck').textContent), soll = (j ? '' : '✓ ') + F[i].texte[j];
+            if (da !== soll) hin(faelle[j][0])('falsche Rückmeldung «' + da.slice(0, 40) + '» statt «' + soll.slice(0, 40) + '»');
+          }
           zustaende++; const r = await messen(true); unten = Math.max(unten, r.unten); r.m.forEach(hin(faelle[j][0]));
         } else hin(faelle[j][0])('keine Rückmeldung');
       }

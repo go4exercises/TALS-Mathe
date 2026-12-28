@@ -856,8 +856,9 @@ Leitprogramm trotzdem 15–20 mittlere und bis zu drei schwere Befunde:
 
 **Nachtrag 26.12.2026 — aus den Prüfungen von zwanzig weiteren Leitprogrammen** (Einzelheiten je Leitprogramm in `TODO.md`):
 
-- **Klickfragen: Der Abspieler prüft das Ziel vor den Fallen.** Teilt eine falsche Strecke eine Ecke mit dem Ziel oder
-  liegt sie in dessen Toleranz, gilt ein Tipp darauf als «Getroffen» (gemessen: 9 bis 49 % der falschen Strecke). Ziel
+- **Klickfragen: Liegt ein Tipp in Ziel und Falle, entscheidet seit 28.12.2026 der kleinere Abstand** (vorher galt er
+  immer als «Getroffen», gemessen auf 9 bis 49 % der falschen Strecke). An der gemeinsamen Ecke selbst bleibt der Tipp
+  mehrdeutig, und was keine Falle ist, zählt in der Toleranz weiter als Treffer. Darum weiterhin: Ziel
   und Fallen ohne gemeinsame Ecke wählen und nichts Falsches in Zielnähe lassen; geht das nicht, eine Wahlfrage mit
   beschrifteten Strecken stellen. Auf ganzzahligem Raster Toleranz unter 0.5, sonst gilt die Nachbarmarke.
   Flächenziele decken den grössten Teil der richtigen Fläche und nichts Falsches.

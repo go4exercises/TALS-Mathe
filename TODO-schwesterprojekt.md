@@ -64,7 +64,7 @@ Blau beachten (`--blau` in `.tr-opt.aktiv`).
 ### 26.12.2026 · Clip-Abspieler: Klickfragen (`scripts/build-clips.py`)
 
 **Wo.** `scripts/build-clips.py`, in beiden Repos an denselben Zeilen (Ähnlichkeit 99.8 %): 2297–2306 (Wertung der
-Klickfrage), 2324 und 2329 (Zahleneingabe). In Mathe **nicht geändert** — geteiltes Werkzeug, zuerst entscheiden.
+Klickfrage), 2324 und 2329 (Zahleneingabe). In Mathe **behoben am 28.12.2026**, Einzelheiten am Schluss des Eintrags.
 **Warum.** Befunde aus den Prüfungen von zwanzig Mathe-Leitprogrammen (Dezember 2026, `TODO.md`):
 1. *Ziel vor Fallen* (Z. 2297): `if (nah(x, y, F.ziel)) return … 'Getroffen.'` steht vor der Suche nach der nächsten
    Falle (Z. 2305). Ein Tipp auf eine falsche Strecke nahe der gemeinsamen Ecke gilt als richtig — gemessen 9 bis 49 %
@@ -81,15 +81,24 @@ mit negativer Zielkoordinate; grob gezählt liegt in 13 eine Falle näher als di
 älteren Leitprogrammen — dort nicht mit Tipps nachgemessen). Physik hat 6 Klickfragen, alle mit Fallen und `eingabe`,
 keine mit negativem Ziel und keine mit einer Falle in Zielnähe: Physik ist heute nicht betroffen, erbt die Fehler aber
 mit jeder neuen Klickfrage. Wer den Abspieler ändert, tut es in beiden Repos gleich und baut alle Clips neu.
-**Stand 28.12.2026:** Punkte 1 und 2 in beiden Repos weiterhin offen (nachgesehen; heute 109 Klickfragen in Mathe).
+**In Mathe umgesetzt am 28.12.2026 (Punkte 1 und 2), alles in `FRAGEN_JS`** — kommt mit, wenn Physik den ganzen Block
+übernimmt (Eintrag vom 27.12.2026):
+- `pruefePunkt()`: Die nächste Falle wird zuerst gesucht; liegt sie näher als das Ziel, gilt die Falle. Durchgerechnet
+  für alle 109 Klickfragen: 13 berührt, kein Punkt eines Ziels geht verloren. Tipps bei 8 % der falschen Strecke (g5.2a, g5.2d)
+  hiessen vorher «Getroffen», jetzt kommt die Rückmeldung der Falle.
+- Zahleneingabe: «−», «–» und Leerzeichen werden angenommen (vorher 0 von 27 negativen Zielen, jetzt 27 von 27).
+  `inputmode="text"`, wenn die **Achse** ins Negative reicht — nicht nach dem Ziel, sonst verriete die Tastatur das
+  Vorzeichen. Nicht am Gerät geprüft.
+- `pruef-fragen.mjs` (Fall K, K2): Ein Tipp auf Ziel oder Falle muss genau deren Rückmeldung bringen; die Zahlfelder
+  füllt er mit «−».
+- Physik ist bei den sechs Klickfragen von Punkt 1 nicht betroffen: Keine Falle liegt in Zielnähe (Koordinaten nachgesehen).
 
 ### 26.12.2026 · `scripts/build-lp-pdf.py`: Absturz bei Umlaut in der latexmk-Ausgabe
 
 **Wo.** `scripts/build-lp-pdf.py`, Mathe Z. 22, Physik Z. 26: `subprocess.run(…, capture_output=True, text=True)`.
 **Warum.** Gibt latexmk eine Warnung mit einem Umlaut in Latin-1 aus, bricht das Skript mit `UnicodeDecodeError` ab,
-obwohl das PDF gebaut ist (aufgefallen beim Leitprogramm SP 2.2b). In Mathe **nicht geändert**.
-**Was.** Vorschlag in beiden Repos: `errors="replace"` ergänzen. Die Zeile ist in Physik gleich, nur vier Zeilen tiefer.
-**Stand 28.12.2026:** in beiden Repos noch offen (nachgesehen).
+obwohl das PDF gebaut ist (aufgefallen beim Leitprogramm SP 2.2b). In Mathe **behoben am 28.12.2026**.
+**Was.** In Physik `errors="replace"` in dieser Zeile ergänzen (nicht die Datei kopieren, sie ist dort weiter). Die Zeile ist in Physik gleich, nur vier Zeilen tiefer.
 
 
 ### 27.12.2026 · Clip-Abspieler: Fragekasten am Handy und zwei Prüfer-Lücken
@@ -174,7 +183,7 @@ und die ganze Datei `.claude/tools/pruef-fragen.mjs` aus Mathe übernehmen**, da
   Lage in der Bühne und passten dort nicht mehr; K und K2 ersetzen sie, in Mathe sind sie seit 28.12.2026 gelöscht.
 
 **Nachtrag 28.12.2026 — der Kasten in der breiten Bühne.** Ebenfalls in `FRAGEN_JS`; mit dem ganzen Block (von
-`# Abspieler-Zusatz fuer "fragen"` bis zum schliessenden `'''`, heute Z. 2182–2480) kommt es mit. Die Zeilennummern
+`# Abspieler-Zusatz fuer "fragen"` bis zum schliessenden `'''`, heute Z. 2182–2484) kommt es mit. Die Zeilennummern
 oben gelten für den Stand vom 27.12.
 - `platz()`: misst beim Stellen der Frage den höchsten Zustand (jede Rückmeldung samt «Weiter»), strafft bei Platznot
   die Abstände (`fr-eng`) und setzt `style.top` höher (24 px Rand). Kein Drehbuch und kein Ton ändert sich dafür.

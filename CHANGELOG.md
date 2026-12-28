@@ -112,6 +112,10 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
   (Leitprogramm 285 min). Jedes Bewertungspaket mit einer absichtlich fehlerhaften Lösung von einem frischen
   Claude-Agenten bewertet; fünf von sechs trafen die erwartete Punktzahl, die sechste Abweichung (1 P) ist im Raster
   entschieden. Der Test mit einer anderen KI und mit Fotos einer Handschrift steht aus.
+- **Klickfragen:** Ein Tipp auf eine falsche Strecke nahe der gemeinsamen Ecke gilt nicht mehr als richtig, es zählt, was
+  näher liegt. Die Zahleneingabe nimmt auch das typografische «−», und wo negative Werte vorkommen, erscheint am Handy die
+  ganze Tastatur. `pruef-fragen` prüft neu, dass jeder Tipp die passende Rückmeldung bringt.
+- `scripts/build-lp-pdf.py` bricht bei Umlauten in LaTeX-Meldungen nicht mehr ab.
 - **Anleitungen durchgesehen:** Bestandszahlen und Verzeichnisse in `README.md`, `STYLEGUIDE.md`, `HOWTO-clips.md`,
   `HOWTO-leitprogramme.md` und den `CLAUDE.md` nachgeführt; neue Regel in `CLAUDE.md`: «abgleichen» schliesst die
   Durchsicht der MD-Dateien ein. Vier überholte Kastenprüfer (`scripts/lp/*/kasten.mjs`) gelöscht.

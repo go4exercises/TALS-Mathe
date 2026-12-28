@@ -134,8 +134,8 @@ Rechnung liefert den Sollwert (Sonderwerte wie 45°, bei denen «Quotient verkeh
 
 ## Klickfragen der Kontrollclips
 
-Der Abspieler prüft zuerst das Ziel, dann die Fallen, je mit der Toleranz (Fenstereinheiten). **Ziel und Fallen
-haben keine gemeinsame Ecke** — sonst zählt ein Tipp auf die falsche Strecke nahe der Ecke als Treffer. Wo das nicht
+Liegt ein Tipp in der Toleranz (Fenstereinheiten) von Ziel und Falle, gewinnt seit 28.12.2026 der kleinere Abstand;
+vorher immer das Ziel. **Ziel und Fallen haben keine gemeinsame Ecke** — dort bliebe ein Tipp mehrdeutig. Wo das nicht
 geht (Kontrolle Hilfsdreieck, Frage 1: Lot und Bodenkanten treffen die Projektion zwingend in einer Ecke), steht eine
 Wahlfrage. `clips.py` rechnet bei jedem Lauf nach: Abstand Ziel – nächste Falle mindestens das Doppelte der Toleranz
 (Schrägbild 4.40 E / 0.8; Lagen 1.57 E / 0.7; Ebenenwinkel 1.66 E / 0.8). Alle wählbaren Strecken sind ausgezogen und

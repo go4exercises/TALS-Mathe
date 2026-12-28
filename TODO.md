@@ -1818,7 +1818,7 @@ Werkzeuge grün (`pruef-uebungen` 13 × 1000, `pruef-leiste` 5, `pruef-umformer`
 ### Offen
 - [ ] Hörprobe: «fünf hoch» rund ein Dutzend Mal als «von hoch» gehört, «Logarithmus» oft verstümmelt; neu gesprochene Szenen im README des Bauordners.
 - [ ] Bewertungspaket an einer KI erproben, besonders G8 (§15 Punkt 4).
-- [ ] `scripts/build-lp-pdf.py` bricht nach erfolgreichem Bau mit `UnicodeDecodeError` ab, wenn latexmk eine Warnung mit Umlaut ausgibt (`text=True` ohne `errors=`). Geteiltes Werkzeug — nicht angefasst.
+- [x] `scripts/build-lp-pdf.py` bricht nach erfolgreichem Bau mit `UnicodeDecodeError` ab, wenn latexmk eine Warnung mit Umlaut ausgibt (`text=True` ohne `errors=`). **Behoben 28.12.2026** (`errors="replace"`).
 
 ### Themenseite s2-2b (gemeldet, nicht geändert)
 - [ ] «Entlogarithmieren ist keine Äquivalenzumformung» (siehe oben); `lg x` ohne Klammern.
@@ -1983,14 +1983,14 @@ Gesamttest 24 P / 35 min.
 - [ ] **Hörprobe**, neu gesprochen: grundgraphen «Parabel und Kubik»; ungleichung-sehen «Merke»; extremwert «Merke»; kontrolle-ungleichung-sehen Frage 2; kontrolle-extremwert Frage 5; kontrolle-strecken-spiegeln Frage 3 (eine Rückmeldung). Whisper hört «Asymptote» an 19 Stellen anders.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 - [ ] Klickziele am Handy nur 12–16 px (Abspieler); Fragekasten ragt an fünf Stellen nach einer Rückmeldung aus der Bühne (bräuchte neu gesprochene Rückmeldungen); einzelne Punktbeschriftungen überlappen Skalenzahlen (Simulation 3, 4, 5).
-- [ ] `scripts/build-clips.py:2329`: ein typografisches Minus «−» in der Zahleneingabe einer Klickfrage wird stumm verworfen (nicht angefasst, geteiltes Werkzeug).
+- [x] `scripts/build-clips.py:2329`: ein typografisches Minus «−» in der Zahleneingabe einer Klickfrage wird stumm verworfen — **behoben 28.12.2026**.
 
 ### Themenseite s3-1 (gemeldet, nicht geändert)
 - [ ] L ohne Doppelstrich und \(\{x \mid \dots\}\); A6/A7 «lies ab», «grafisch oder mit Wertetabelle»; Abschnitts-Satz ohne Definitionslücken (siehe oben).
 
-## Klickfragen in älteren Leitprogrammen nachmessen (26.12.2026) — offen
+## Klickfragen in älteren Leitprogrammen nachmessen (26.12.2026) — erledigt 28.12.2026
 
-Der Clip-Abspieler prüft bei Klickfragen das Ziel vor den Fallen (`scripts/build-clips.py` Z. 2297). In den zwanzig neuen
+**Im Abspieler behoben 28.12.2026: Der kleinere Abstand entscheidet.** Stand davor: Der Clip-Abspieler prüft bei Klickfragen das Ziel vor den Fallen (`scripts/build-clips.py` Z. 2297). In den zwanzig neuen
 Leitprogrammen ist das mit echten Tipps geprüft und über die Drehbücher umgangen. Eine grobe Zählung über alle 99
 Klickfragen findet 13, in denen eine Falle näher als die doppelte Toleranz am Ziel liegt — darunter Fragen älterer
 Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspieler ändern (Eintrag vom 26.12.2026 in
@@ -2173,7 +2173,7 @@ unabhängigen Agenten: 2 HOCH · 27 MITTEL · 35 NIEDRIG.
 ### Offen
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-winkel Szenen «Frage 2» und «Frage 5», Frageton zu Frage 2. Whisper hört durchgehend «Skalaprodukt».
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
-- [ ] Abspieler: Eingabe ohne Maus nimmt «−1» mit typografischem Minus und «- 1» nicht an, `inputmode="decimal"` bietet auf iOS kein Minus; am Handy Knöpfe 13 px hoch, Klickziele 29–33 px.
+- [x] Abspieler: Eingabe ohne Maus nimmt «−1» mit typografischem Minus und «- 1» nicht an, `inputmode="decimal"` bietet auf iOS kein Minus; am Handy Knöpfe 13 px hoch, Klickziele 29–33 px. **Behoben 27./28.12.2026** (Minus, Leerzeichen, Tastatur, Knöpfe 44 px); die Klickziele bleiben so gross, wie das Bild es zulässt.
 - [ ] NIEDRIG, nicht behoben: Seite N4 (teilweise), N11, N12; Clips N2, N3, N11 (neuer Ton), N4, N8, N9, N13; PDFs: Quader in G6 ohne Skizze.
 
 ### Themenseite s4-3b (gemeldet, nicht geändert)

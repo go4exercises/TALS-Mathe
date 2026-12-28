@@ -340,15 +340,17 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie gross ist cos 240°?", "optionen": 
         c.setAttribute('fill', 'none'); c.setAttribute('stroke', farbe); c.setAttribute('stroke-width', 6); svg.appendChild(c); };
       const pruefePunkt = (x, y) => {
         mk(...px(x, y), 'var(--f2)');
-        if (nah(x, y, F.ziel)) return antwort(F, true, F.richtig_text || 'Getroffen.', 'ok');
+        // Naechste Falle; liegt der Tipp in Ziel UND Falle, entscheidet der kleinere Abstand (seit 28.12.2026) —
+        // sonst gaelte eine falsche Strecke nahe der gemeinsamen Ecke als richtig
+        let fk = -1;
+        (F.fallen || []).forEach((f, k) => { if (nah(x, y, f.bei) && (fk < 0 || weit(x, y, f.bei) < weit(x, y, F.fallen[fk].bei))) fk = k; });
+        if (nah(x, y, F.ziel) && !(fk >= 0 && weit(x, y, F.fallen[fk].bei) < weit(x, y, F.ziel))) return antwort(F, true, F.richtig_text || 'Getroffen.', 'ok');
         if (Array.isArray(F.ziel[0])) {        // Strecke als Ziel: grün nachgezogen
           const [a, e] = [px(...F.ziel[0]), px(...F.ziel[1])], l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
           l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', e[0]); l.setAttribute('y2', e[1]);
           l.setAttribute('class', 'fr-marke'); l.setAttribute('stroke', 'var(--f3)'); l.setAttribute('stroke-width', 14);
           l.setAttribute('stroke-linecap', 'round'); l.setAttribute('stroke-opacity', '.6'); svg.appendChild(l);
         } else mk(...px(F.ziel[0], F.ziel[1]), 'var(--f3)');
-        let fk = -1;
-        (F.fallen || []).forEach((f, k) => { if (nah(x, y, f.bei) && (fk < 0 || weit(x, y, f.bei) < weit(x, y, F.fallen[fk].bei))) fk = k; });
         antwort(F, false, fk >= 0 ? F.fallen[fk].text : (F.falsch_text || FALSCH),
                 fk >= 0 ? 'fall' + fk : 'falsch');
       };
@@ -366,13 +368,15 @@ const FRAGEN = [{"typ": "wahl", "text": "Wie gross ist cos 240°?", "optionen": 
       // Ohne Zeigegeraet: dieselbe Antwort als zwei Zahlen ("eingabe": [Name x, Name y])
       if (F.eingabe) {
         const f = document.createElement('form'); f.className = 'fr-eingabe';
+        // Reicht die Achse ins Negative, die ganze Tastatur: Der Ziffernblock mancher Handys hat kein Minus.
+        // Entschieden nach der Achse, nicht nach dem Ziel — sonst verriete die Tastatur das Vorzeichen.
         f.innerHTML = '<span>oder eingeben:</span>' + F.eingabe.map((n, k) =>
-          '<label>' + n + ' <input inputmode="decimal" autocomplete="off" data-k="' + k + '"></label>').join('')
+          '<label>' + n + ' <input inputmode="' + ((k ? y0 : x0) < 0 ? 'text' : 'decimal') + '" autocomplete="off" data-k="' + k + '"></label>').join('')
           + '<button type="submit">Prüfen</button>';
         f.onsubmit = ev => {
           ev.preventDefault();
           if (box.dataset.fertig) return;
-          const w = [...f.querySelectorAll('input')].map(i => parseFloat(i.value.replace(',', '.')));
+          const w = [...f.querySelectorAll('input')].map(i => parseFloat(i.value.replace(/[\u2212\u2010-\u2014]/g, '-').replace(/\s/g, '').replace(',', '.')));
           if (w.some(isNaN)) { f.querySelector('input').focus(); return; }
           pruefePunkt(w[0], w[1]);
         };

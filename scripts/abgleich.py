@@ -137,13 +137,17 @@ OFFEN = [
              'unskaliert in <body>, mit Knopf «Bild zeigen»; darueber rueckt er hoch, statt unten aus der '
              'Buehne zu ragen, und "kasten": "oben" stellt ihn ueber breite Figuren (28.12.2026). '
              '.claude/tools/pruef-fragen.mjs: Faelle K und K2 (Kasten in jedem Zustand), Frage ueber '
-             '#frage[data-frage] statt ueber die ersten 20 Zeichen. Beide Dateien 1:1 uebernehmen, '
+             '#frage[data-frage] statt ueber die ersten 20 Zeichen. Dazu Klickfragen (28.12.2026): Falle '
+             'gewinnt, wenn sie naeher liegt als das Ziel; Zahleneingabe nimmt «−». Beide Dateien 1:1 uebernehmen, '
              'alle Clips mit Fragen neu bauen (in Physik 114); Einzelheiten in Mathes '
              'TODO-schwesterprojekt.md, Eintrag vom 27.12.2026. Danach diesen Eintrag streichen.'),
     dict(quelle='Mathe', was='CLAUDE.md: Regel «abgleichen» schliesst die MD-Dateien ein (28.12.2026)',
          wie='Abschnitt ««Abgleichen» heisst: zuerst die MD-Dateien» aus Mathes CLAUDE.md sinngemaess '
              'uebernehmen; Abweichungen fuer Physik stehen in Mathes TODO-schwesterprojekt.md, Eintrag '
              'vom 28.12.2026. Danach diesen Eintrag streichen.'),
+    dict(quelle='Mathe', was='build-lp-pdf.py: Absturz bei Umlaut in der latexmk-Ausgabe (28.12.2026)',
+         wie='scripts/build-lp-pdf.py, subprocess.run(…, text=True): errors="replace" ergaenzen, in Physik '
+             'Z. 26. Nur diese Stelle, die Datei nicht kopieren. Danach diesen Eintrag streichen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

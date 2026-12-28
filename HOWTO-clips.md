@@ -342,11 +342,13 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   Clip löst sie gleich danach auf.
 - `klick`: Tippen ins bewegte Bild der Szene (braucht ein `graf` mit `bewegung` —
   Parabel oder Gerade —, denn dessen Fenster rechnet den Tipp in Koordinaten um). `fallen` sind typische falsche
-  Stellen mit eigener Rückmeldung (liegt ein Tipp in mehreren, gewinnt die nächste; Ziel und Fallen
+  Stellen mit eigener Rückmeldung (liegt ein Tipp in mehreren, gewinnt die nächste, seit 28.12.2026 auch gegen das Ziel; Ziel und Fallen
   auch als Strecke — «Dritte Runde» unten); ein grüner Kreis zeigt danach die richtige Stelle.
   `toleranz` ist eine Zahl (Abstand in Dateneinheiten) oder `[dx, dy]` je Achse, wenn die
   Achsen verschiedene Grössen tragen. **`eingabe`: `["x", "y"]`** — dieselbe Antwort ohne
-  Zeigegerät: zwei Zahlfelder und «Prüfen», gleiche Auswertung samt `fallen`. Die Namen sind die
+  Zeigegerät: zwei Zahlfelder und «Prüfen», gleiche Auswertung samt `fallen`. Angenommen werden Punkt und Komma, «-» und das
+  typografische «−»; reicht die Achse ins Negative, erscheint am Handy die ganze Tastatur (der Ziffernblock mancher
+  Geräte hat kein Minus). Die Namen sind die
   Achsennamen des `graf` (`["t", "y"]` beim Sättigungsclip). Gesetzt bei allen Klickfragen mit
   ablesbaren Koordinaten (81 von 109 Klickfragen, Stand 28.12.2026); nicht in der Planimetrie, deren Figuren
   ohne Achsen stehen. Die LP-Bauskripte setzen es im Helfer `klick()` (Vorgabe `('x', 'y')`).
@@ -1021,7 +1023,7 @@ ohnehin.
    `pruef-clip` gibt es keine Fragen). Neben dem Ablauf (Fälle A–H) misst er seit dem 27.12.2026 den **Fragekasten
    in jedem Zustand** — gestellt, jede Antwort einer Wahlfrage, bei einer Klickfrage Ziel, jede Falle und daneben:
    **K** bei 1600 px (der Kasten liegt ganz in der Bühne, und das Ziel einer Klickfrage liegt nicht unter ihm — sonst
-   `"kasten": "oben"`) und **K2** am Handy (Fenster 374 × 270 px wie im
+   `"kasten": "oben"`; seit 28.12.2026 muss ein Tipp auf Ziel oder Falle auch genau deren Rückmeldung bringen) und **K2** am Handy (Fenster 374 × 270 px wie im
    Leitprogramm: Kasten in echter Grösse und ganz im Fenster, Schrift mindestens 14 px, Knöpfe mindestens 40 px
    hoch, Rückmeldung sichtbar, «Bild zeigen» gibt die Bühne frei). `--kasten` lässt nur K und K2 laufen (rund
    35 s je Clip). Welche Frage offen ist, liest der Prüfer am Index `#frage[data-frage]`, nicht mehr am Textanfang.
