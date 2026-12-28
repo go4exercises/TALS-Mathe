@@ -40,6 +40,7 @@ Pfade sind vom Repo-Root aus gelesen. Bei Widerspruch gilt STYLEGUIDE.md.
   in `scripts/build-seo.py` (Sitemap), in `scripts/build-suchindex.py` (Volltext­suche)
   und ein Kasten «🧭 Lieber geführt?» auf der Themenseite nach den Lernzielen, dazu die Kompetenzmatrix (`scripts/kompetenzen_*.py`,
   Rückweg «🎯 Meinen Stand einschätzen» am Ende von `.bewertung`).
+  Danach `build-clips-einbau.py --schreiben`, sonst fehlen die Clips des Leitprogramms in `clips.html` (HOWTO-leitprogramme).
   Fehlt eine, ist die Seite entweder unsichtbar oder unauffindbar. Die `"probe": true`
   an den Prüfungsclips bleibt davon unberührt — sie hält die Clips aus der Bibliothek,
   nicht die Seite aus der Site.

@@ -131,17 +131,7 @@ BAUSTELLE = {
 # Offene Uebertraege. 'quelle' ist das Repo, in dem die bessere Fassung
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
-OFFEN = [
-    dict(quelle='Mathe', was='Kompetenzmatrix: Etiketten «Ziel des Lehrplans» und «Weiterführend» streichen (28.12.2026)',
-         wie='Entscheid des Auftraggebers: Der Lehrplan nennt die Kompetenz, aber keine Stufen, beide Etiketten sind Interpretation. '
-             'In Physik: scripts/build-kompetenzen.py Z. 150-151 (marke, je 44-mal auf der Seite), kompetenzen.html Z. 145-146 '
-             '(.km-marke, .km-weiter), STYLEGUIDE.md Z. 528. In die Einleitung der Seite gehoert, dass Verstehen, Anwenden, Uebertragen '
-             'eine Einteilung des Lehrmittels sind (Wortlaut: Mathes kompetenzen.html, .km-einleitung). Braucht eine Aufgabe der Stufe 3 '
-             'eine weitere Kompetenz, nennt Mathe sie im Feld verbindet=[(Nummer, Text)] («Verbindet mit GF 3.1-4 …», Funktion '
-             'verbindung() im Bauskript); dafuer waeren die 44 Aufgaben der Stufe 3 durchzusehen. Das Etikett «Weiterführend» in den '
-             'Praesentationen (Entscheid 24.12.2026) ist etwas anderes und bleibt. Dazu scripts/build-suchindex.py, SKIP_CLASSES: km-mehr und km-stand ergaenzen, '
-             'sonst stehen alle Pruefaufgaben samt Loesungen im Suchindex (in Mathe 330 KB). Danach diesen Eintrag streichen.'),
-]
+OFFEN = []
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
         'Skelett-Ausnahmen, Slot-Limits, Animationsnummern und die Selbsttests sind je Fach verschieden. Eine neue Pruefung, '

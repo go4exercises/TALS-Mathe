@@ -1172,7 +1172,8 @@ Leitprogramme nach Thema (die 150 der sichtbaren in `clips.html` in der Spalte �
 Stand 26.12.2026: unverändert 391 in `clips.json`, dazu 415 mit `"probe": true` — 380 Clips der Leitprogramme nach
 Thema (20 neue Leitprogramme seit 24.12.2026 mit je zehn Clips) und 35 Prüfungsclips.
 Stand 27.12.2026: 391 in `clips.json`, dazu 475 mit `"probe": true` — 440 Clips der Leitprogramme nach Thema (sechs
-weitere Leitprogramme zu SP 4.2b, 4.2c, 4.3a–d) und 35 Prüfungsclips. Am 28.12.2026 nachgezählt: unverändert.
+weitere Leitprogramme zu SP 4.2b, 4.2c, 4.3a–d) und 35 Prüfungsclips. Am 28.12.2026 nachgezählt: unverändert. `clips.html` zeigt 811: die 391
+und die 420 der sichtbaren Leitprogramme.
 
 - **`clips/` liegt genau eine Ebene unter der Wurzel.** Die Clips ziehen die Schriften per
   `@import url("../schriften.css")`. Tiefer verschoben sind die Schriften weg, ohne dass

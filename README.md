@@ -31,8 +31,8 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
   Leitprogramme sind seit 30.11.2026 nicht mehr verlinkt.
 - **18 Präsentationen** für den Unterricht am Beamer (*Nachschlagen → Präsentationen*): vier zum Grundlagenfach,
   seit 24.12.2026 je eine zu den 14 Teilgebieten des Schwerpunktfachs.
-- **Vertonte Clips:** 391 in der Bibliothek, dazu 475 Clips der Leitprogramme und
-  Übungsprüfungen — alle mit Tonspur; die Aussprache der Stimme nach Hörproben abgestimmt.
+- **Vertonte Clips:** 391 zu den Themenseiten, dazu 475 Clips der Leitprogramme und
+  Übungsprüfungen; *Nachschlagen → Clips* zeigt 811, ohne die der ausgeblendeten alten Leitprogramme — alle mit Tonspur; die Aussprache der Stimme nach Hörproben abgestimmt.
 - **Kompetenzmatrix** (*Nachschlagen → Kompetenzmatrix*, seit 28.12.2026): je Kompetenz des Lehrplans das passende Material, Prüfaufgaben in drei
   Stufen und eine Selbsteinschätzung, die im eigenen Browser bleibt; getrennt nach Grundlagen- und Schwerpunktfach. Gepflegt in
   `scripts/kompetenzen_*.py`, gebaut mit `python3 scripts/build-kompetenzen.py`.

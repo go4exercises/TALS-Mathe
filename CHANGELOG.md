@@ -92,6 +92,16 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 28. Dezember 2026 · Clip-Bibliothek nachgeführt, zwei Korrekturen
+
+### Behoben
+
+- **`clips.html`:** Die 250 Clips der 26 Leitprogramme vom Dezember fehlten in der Spalte «Leitprogramm»; die Bibliothek zeigt jetzt
+  811 Clips. Der Bauschritt `build-clips-einbau.py --schreiben` steht neu in `HOWTO-leitprogramme.md`.
+- **Leitprogramm Diagramme:** Die Selbsteinschätzung nach dem Gesamttest endete bei 24 statt 26 Punkten; die Stufen entsprechen jetzt
+  dem Bewertungspaket.
+- **GF 3.1, SP 3.1, SP 3.2b:** falsche Artikel vor «Definitionsmenge» und «Wertemenge».
+
 ## [2.0] — 28. Dezember 2026 · Kompetenzmatrix
 
 ### Hinzugefügt

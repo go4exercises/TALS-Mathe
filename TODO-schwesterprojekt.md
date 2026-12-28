@@ -43,6 +43,8 @@ in `scripts/abgleich.py`.
 **Abgeräumt am 28.12.2026 (zweiter Durchgang):** die zwei Einträge zum Clip-Abspieler (Klickfragen, 26.12.2026;
 Fragekasten am Handy, 27.12.2026) — in Physik umgesetzt (`4c03211`; nachgesehen: `FRAGEN_JS` und `pruef-fragen.mjs`
 gleich, 114 Clips neu gebaut; Physiks `abgleich.py` hier übernommen).
+**Abgeglichen am 28.12.2026 (dritter Durchgang):** Kompetenzmatrix ohne Etiketten, Prüfaufgaben nicht im Suchindex — in Physik
+umgesetzt (`1d9c2b0`; nachgesehen: Einleitung gleichlautend, `km-mehr`/`km-stand` in `SKIP_CLASSES`; Warteschlange beidseits leer).
 
 ## Offen
 

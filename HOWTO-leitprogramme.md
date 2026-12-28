@@ -488,7 +488,8 @@ Der Reihe nach; in Klammern, woran man merkt, dass der Punkt fehlt.
 | `index.html` | Pille «LP» neben der Karte jeder Themenseite, die das Leitprogramm abdeckt: Karte in `<div class="karte-lp">` legen, `<a class="lp-link">` daneben (seit 06.10.2026) |
 | Kompetenzmatrix (seit 28.12.2026) | `scripts/kompetenzen_g<n>.py` bzw. `_s<n>.py`: je Kompetenz das Kapitel unter `lernen`/`leitprogramm` und die Aufgaben unter `uebergang`, dann `build-kompetenzen.py`. Zurück im Leitprogramm am Ende von `.bewertung` die Zeile «🎯 Meinen Stand einschätzen» auf `../kompetenzen.html#tg-g3-2` (Vorlage: `scripts/lp/dreiecke/seite.py`) |
 
-Danach `python3 scripts/build-seo.py` und `python3 scripts/build-suchindex.py` (beide schreiben ohne Schalter; `--schreiben` aus der alten Fassung gibt es nicht).
+Danach `python3 scripts/build-clips-einbau.py --schreiben` (trägt die Clips des neuen Leitprogramms in `clips.html` ein; am 28.12.2026
+fehlten dort 250, weil der Schritt nirgends stand), dann `python3 scripts/build-seo.py` und `python3 scripts/build-suchindex.py` (beide schreiben ohne Schalter; `--schreiben` aus der alten Fassung gibt es nicht).
 **Nach jedem Bau mit `scripts/lp/<name>/seite.py` erneut `python3 scripts/build-seo.py`:** Das Bauskript gibt
 seit 10.10.2026 nur leere FUSS-Marken aus, den Footer (eine Version für das ganze Lehrmittel) schreibt `build-seo.py`.
 
