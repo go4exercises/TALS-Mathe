@@ -6,6 +6,8 @@ Claude Code editiert NIE über Repos hinweg — Einträge werden hier vermerkt u
 später in einer Physik-Session von Hand portiert.
 
 Format pro Eintrag: Datum · was · wo (Datei/Selektor) · warum.
+Als Listenpunkt `- **Datum · Titel**` unter «## Offen»: Nur diese Form meldet Physiks Pre-Flight (`check_todo_schwester`), eine
+`###`-Überschrift übersieht er.
 
 **Bereinigt am 28.09.2026:** Alle Einträge wurden gegen das Physik-Repo geprüft
 (Stand `f115899`, nur gelesen). Erledigte und gegenstandslose sind entfernt —
@@ -45,11 +47,9 @@ Fragekasten am Handy, 27.12.2026) — in Physik umgesetzt (`4c03211`; nachgesehe
 gleich, 114 Clips neu gebaut; Physiks `abgleich.py` hier übernommen).
 **Abgeglichen am 28.12.2026 (dritter Durchgang):** Kompetenzmatrix ohne Etiketten, Prüfaufgaben nicht im Suchindex — in Physik
 umgesetzt (`1d9c2b0`; nachgesehen: Einleitung gleichlautend, `km-mehr`/`km-stand` in `SKIP_CLASSES`; Warteschlange beidseits leer).
+**Abgeräumt am 28.12.2026 (vierter Durchgang):** der Trainer-Rahmen (11.10.2026) — entschieden: `einheitentrainer.html` und
+`formeln-umstellen.html` bleiben in Physik auf ihrem eigenen Skript (`1a00b0b`; nachgesehen: `werkzeuge/CLAUDE.md` in Physik).
 
 ## Offen
 
-### 11.10.2026 · Trainer-Rahmen und «Nächster Schritt» — nur noch ein Entscheid
-
-Physik hat seit dem 26.12.2026 einen eigenen Rahmen (`werkzeuge/trainer-rahmen.js`/`.css`, HOWTO-werkzeuge Z. 97 ff.)
-mit neun Trainern darauf (nachgesehen am 28.12.2026, nur gelesen). Offen ist nur, ob `einheitentrainer.html` und
-`formeln-umstellen.html` darauf umziehen; das entscheidet Physik. Der frühere Wortlaut steht in der Git-Geschichte.
+Zurzeit nichts.
