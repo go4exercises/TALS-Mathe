@@ -162,8 +162,8 @@ und die ganze Datei `.claude/tools/pruef-fragen.mjs` aus Mathe übernehmen**, da
   am grossen Bildschirm nicht richtig zu beantworten; `s3-5-lp-kontrolle-parameter` Frage 4). Das war vorher schon so
   und betrifft die älteren Leitprogramme; in Mathe **behoben am
   28.12.2026**, siehe Nachtrag unten. In Physik ist dasselbe zu erwarten.
-- Die eigenen Prüfer einzelner Leitprogramme (Mathe: `scripts/lp/<name>/kasten.mjs`, `pruef-kasten.mjs`) messen bei
-  390 px die Lage in der Bühne und passen dort nicht mehr; K und K2 ersetzen sie.
+- Die eigenen Prüfer einzelner Leitprogramme (Mathe: `scripts/lp/<name>/kasten.mjs`) massen bei 390 px die
+  Lage in der Bühne und passten dort nicht mehr; K und K2 ersetzen sie, in Mathe sind sie seit 28.12.2026 gelöscht.
 
 **Nachtrag 28.12.2026 — der Kasten in der breiten Bühne.** Ebenfalls in `FRAGEN_JS`; mit dem ganzen Block (von
 `# Abspieler-Zusatz fuer "fragen"` bis zum schliessenden `'''`, heute Z. 2182–2480) kommt es mit. Die Zeilennummern

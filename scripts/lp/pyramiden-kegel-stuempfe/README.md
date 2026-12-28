@@ -26,7 +26,6 @@ und die PDFs sind erzeugt.
 | `sims.mjs` | Bilder der Simulationen (Start, Regler an beiden Enden, jede Leistenaufgabe) |
 | `leisten.mjs` | löst jede Leistenaufgabe mit ihren Zielwerten: vorher offen, Gefragtes verborgen, danach ✓ |
 | `seitenbilder.mjs` | ganze Seite bei 360/1280/1600 px, hell und dunkel, dazu Bedienproben (unsinnige Eingaben, Reglerenden) |
-| `kasten.mjs` | Fragekasten jedes Kontrollclips in jedem Zustand: in der Bühne, überdeckt nichts |
 
 ## Bauen
 
@@ -78,7 +77,6 @@ Latin-1 ausgibt («Underfull \hbox … Stützdreieck»). Dann den Absatz umformu
     node scripts/lp/pyramiden-kegel-stuempfe/sims.mjs <ordner> [breite] [dunkel]
     node scripts/lp/pyramiden-kegel-stuempfe/leisten.mjs
     node scripts/lp/pyramiden-kegel-stuempfe/seitenbilder.mjs <ordner>
-    node scripts/lp/pyramiden-kegel-stuempfe/kasten.mjs [<ordner>]
     node scripts/lp/pyramiden-kegel-stuempfe/pruefe_sperre.mjs --dump <wuerfe.json> && python3 scripts/lp/pyramiden-kegel-stuempfe/pruefe_fest.py <wuerfe.json>
 
 ## Was man wissen muss
@@ -135,8 +133,8 @@ Latin-1 ausgibt («Underfull \hbox … Stützdreieck»). Dann den Absatz umformu
   «?» (`verb`, `lv()`). Beim Aufgabenwechsel stellt die Leiste Regler, Schalter und Auswahl zurück.
 - **Fragebild:** Im Kontrollclip steht während einer Frage nur das Gegebene im Bild; Stützdreieck, Ergänzungskegel
   und Sektor erscheinen erst in der Auflösung. Alle 25 Fragen sind Wahlfragen (keine Klickfrage).
-- **Fragekasten:** Lange Antworten brechen um, und der Kasten ragt mit der Rückmeldung unten aus der Bühne
-  (`kasten.mjs`). Antworten kurz halten.
+- **Fragekasten:** Lange Antworten brechen um; Antworten kurz halten. Die Lage des Kastens misst
+  `node .claude/tools/pruef-fragen.mjs --kasten <clip>`.
 - **Runden:** eine Regel für Seite, Clips und Gesamttest. Was nicht aufgeht, auf zwei Dezimalen, Endnullen bleiben
   (204.20), Ton und Bild gleich; was aufgeht, genau. Gerechnet wird mit der π-Taste, gerundet am Schluss, gerundete
   Werte mit «≈».

@@ -22,7 +22,6 @@ Normalen- und Koordinatenform, Vektorprodukt, Abstand windschiefer Geraden als V
 | `pruefe_zahlen.py` | rechnet jede feste Zahl mit exakten Brüchen nach (Vortest, Beispiele, Aufgaben, Simulationen, Clips, Gesamttest samt Fehlerfällen), prüft Punktsummen und Raster, die Verteilung der richtigen Antworten und dass feste Aufgaben paarweise verschieden sind | **ja**, muss «ALLE ZAHLEN BESTÄTIGT» melden |
 | `pruef-sperre.mjs` | 20 000 Würfe je Übungstyp gegen `FEST` und eine zweite, von Hand geschriebene Liste; Zähler `STATISTIK.widerspruch` bleibt 0; Antworten verteilt | **ja**, braucht einen Server (Vorgabe `http://127.0.0.1:8965`) |
 | `pruef-sims.mjs` | jede Simulation durch alle Reglerstufen bei 1280 und 360 px (kein NaN, Stufenzahl ≤ Pixel/3); jede einstellbare Gerade steht in `FEST` | **ja**, braucht einen Server |
-| `kasten.mjs` | Fragekasten jedes Kontrollclips in jedem Zustand bei 1600 und 390 px: in der Bühne, überdeckt nichts (Kopie aus `prismen-zylinder`, nur Clipnamen) | nein |
 
 Gesamttest und Bewertungspaket: `downloads/leitprogramme/geraden-im-raum/*.tex`, gebaut mit
 `python3 scripts/build-lp-pdf.py geraden-im-raum`.

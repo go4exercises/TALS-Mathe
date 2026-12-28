@@ -26,7 +26,6 @@ und die PDFs sind erzeugt.
 | `sims.mjs` | Bilder der Simulationen (Start, Regler an beiden Enden, alle Ecken, jede Auswahl, jede Leistenaufgabe); meldet Zeichnung ausserhalb des Rahmens, «NaN» und Live-Zeilen, die aus ihrem Kasten laufen |
 | `seitenbilder.mjs` | ganze Seite bei 360/1280/1600 px, hell und dunkel, dazu Bedienproben |
 | `pruef-seite.mjs` | rohes LaTeX im gesetzten Text, Unsinn-Eingaben in jeder Übung (leer, Text, 1/0 …; ein Dezimalkomma gibt einen Hinweis, nie «falsch»), Regler bei 360 px erreichbar, Fragekasten in jedem Zustand (aus `scripts/lp/ebenen-im-raum/` übernommen) |
-| `kasten.mjs` | Fragekasten jedes Kontrollclips in jedem Zustand: in der Bühne, überdeckt nichts |
 
 ## Bauen
 
@@ -71,7 +70,6 @@ PDFs:
     node scripts/lp/kugel/pruefe_sperre.mjs 20000
     node scripts/lp/kugel/sims.mjs <ordner> [breite] [dunkel]
     node scripts/lp/kugel/seitenbilder.mjs <ordner>
-    node scripts/lp/kugel/kasten.mjs [<ordner>]
     node scripts/lp/kugel/pruef-seite.mjs
     node scripts/lp/kugel/pruefe_sperre.mjs --dump <wuerfe.json> && python3 scripts/lp/kugel/pruefe_fest.py <wuerfe.json>   # Gegenprobe aus den Texten, Wurfraum
     python3 scripts/lp/kugel/pruefe_fest.py                               # Stellen vollständig, fest.json aktuell (ohne Server)
@@ -96,8 +94,8 @@ PDFs:
   Sprecherbeginn bei 0.4 s (HOWTO-clips.md: sonst bricht der Satz mitten im Wort ab); die Auflösung der vorigen
   Szene steht dann noch mit 2 % Deckkraft im Bild, was man nicht sieht. Die Auflösungszeilen hängen an Wortankern
   (`@gleich`, `@also` …), nicht an festen Sekunden. Der Bildtext einer Frage muss ohne Ton verständlich sein und
-  dasselbe fragen wie der Ton; eine Rückmeldung greift nie auf Stoff eines späteren Kapitels vor. Fragetext und Antworten kurz halten — zwei
-  Zeilen Text und zwei Zeilen Knöpfe zusammen schieben den Kasten unten aus der Bühne (`kasten.mjs`).
+  dasselbe fragen wie der Ton; eine Rückmeldung greift nie auf Stoff eines späteren Kapitels vor. Fragetext und Antworten kurz halten;
+  die Lage des Fragekastens misst `node .claude/tools/pruef-fragen.mjs --kasten <clip>`.
 - **Farben:** Blau = Kugel und Radius \(r\), Orange = Schnittkreis und sein Radius \(a\), Grün = Höhe \(h\), Rot =
   Fehler und Flächen, die innen liegen. Der Mantel des Zylinders in Simulation 2 ist darum neutral.
 - **Sperrliste:** Die Übungen nennen ihre Aufgabe als Schlüssel (`kugel:r`, `halb:r`, `arch:r`, `schnitt:r,d`,

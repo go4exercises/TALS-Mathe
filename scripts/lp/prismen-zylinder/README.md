@@ -26,7 +26,6 @@ sind erzeugt.
 | `sims.mjs` | Bilder der Simulationen (Start, Regler an beiden Enden, jede Leistenaufgabe) |
 | `seitenbilder.mjs` | ganze Seite bei 360/1280/1600 px, hell und dunkel, dazu Bedienproben |
 | `klick.mjs` | Klickfrage (Trog) mit echten Tipps **im Leitprogramm** (eingebettete Bühne), 390 und 1600 px; Tipps aus `klickpunkte.json` (schreibt `clips.py`) |
-| `kasten.mjs` | Fragekasten jedes Kontrollclips in jedem Zustand: in der Bühne, überdeckt nichts |
 
 ## Bauen
 
@@ -71,7 +70,6 @@ PDFs:
     node scripts/lp/prismen-zylinder/sims.mjs <ordner> [breite] [dunkel]
     node scripts/lp/prismen-zylinder/seitenbilder.mjs <ordner>
     node scripts/lp/prismen-zylinder/klick.mjs <ordner>
-    node scripts/lp/prismen-zylinder/kasten.mjs [<ordner>]
     node scripts/lp/prismen-zylinder/pruefe_sperre.mjs --dump <wuerfe.json> && python3 scripts/lp/prismen-zylinder/pruefe_fest.py <wuerfe.json>
 
 ## Was man wissen muss

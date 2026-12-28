@@ -906,8 +906,8 @@ Leitprogramm trotzdem 15–20 mittlere und bis zu drei schwere Befunde:
   zweier Clips zu Schätzwerten; Ergebnisse kamen bis 4 s nach dem Wort.
 - **Fragekasten nach jeder Antwort messen** (1600 px und Handy): `pruef-clip` sieht nicht, wenn er nach einer
   langen Rückmeldung aus der Bühne wächst — `pruef-fragen` seit 27.12.2026 schon (Fälle K und K2, `--kasten` nur
-  diese). Ein eigener `kasten.mjs` je Leitprogramm ist nicht mehr nötig; die älteren messen bei 390 px noch die
-  Lage in der Bühne, wo der Kasten seither gar nicht mehr steht (HOWTO-clips «Fragen im Clip», schmale Bühne).
+  diese). Ein eigener `kasten.mjs` je Leitprogramm ist nicht mehr nötig (die vier alten sind seit 28.12.2026
+  gelöscht). Ob der Kasten eine Formel verdeckt, meldet `pruef-fragen` nicht: am Bild ansehen.
 - **Abgesetzte Formeln mit mehreren Gleichungen nebeneinander** schrumpfen bei 360 px auf halbe Schrift; untereinander
   setzen. Raster in PDF-Figuren mit ausdrücklichem `step` zur Einheit.
 
