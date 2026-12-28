@@ -140,6 +140,10 @@ OFFEN = [
              '#frage[data-frage] statt ueber die ersten 20 Zeichen. Beide Dateien 1:1 uebernehmen, '
              'alle Clips mit Fragen neu bauen (in Physik 114); Einzelheiten in Mathes '
              'TODO-schwesterprojekt.md, Eintrag vom 27.12.2026. Danach diesen Eintrag streichen.'),
+    dict(quelle='Mathe', was='CLAUDE.md: Regel «abgleichen» schliesst die MD-Dateien ein (28.12.2026)',
+         wie='Abschnitt ««Abgleichen» heisst: zuerst die MD-Dateien» aus Mathes CLAUDE.md sinngemaess '
+             'uebernehmen; Abweichungen fuer Physik stehen in Mathes TODO-schwesterprojekt.md, Eintrag '
+             'vom 28.12.2026. Danach diesen Eintrag streichen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

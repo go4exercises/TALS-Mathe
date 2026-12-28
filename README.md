@@ -33,6 +33,8 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
   seit 24.12.2026 je eine zu den 14 Teilgebieten des Schwerpunktfachs.
 - **Vertonte Clips:** 391 in der Bibliothek, dazu 475 Clips der Leitprogramme und
   Übungsprüfungen — alle mit Tonspur; die Aussprache der Stimme nach Hörproben abgestimmt.
+- **40 Kurzserien** mit Zeitlimit und Auswertung, ohne und mit Hilfsmitteln, für beide Fächer (seit 7. Dezember 2026,
+  *Nachschlagen → Werkzeuge*).
 - **Simulationen und Werkzeuge** als eigene Rubriken mit Übersicht; der
   **Notationstrainer** ist nach `werkzeuge/` umgezogen (die alte Adresse leitet weiter).
 - **Keine fremden Hosts:** Schriften und MathJax werden lokal ausgeliefert.
@@ -47,7 +49,7 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
 - **Interaktive Canvas-Animationen** auf jeder Seite, mit Rollover-Hinweisen
   „Worauf achten?" und „Erkenntnis"
 - **391 Clips** — kurze, vertonte Animationen, die einen Gedankengang Zeile für Zeile
-  aufbauen (zusammen 362:25 min, davon 223 zu den Animationen der Seiten); auf der Themenseite und gesammelt unter *Nachschlagen → Clips*.
+  aufbauen (zusammen 363:05 min, davon 223 zu den Animationen der Seiten); auf der Themenseite und gesammelt unter *Nachschlagen → Clips*.
   22 davon führen den Taschenrechner TI-30X Pro MathPrint vor — jeweils dort, wo sein
   Stoff steht, nicht in einem eigenen Kapitel
 - **Volltextsuche** über alle Seiten, Glossar und Formelsammlung (Tastenkürzel `/`)
@@ -204,8 +206,15 @@ rechtliches.html        ← Verantwortlich, Haftung, Datenschutz
 feedback.html           ← Kontakt & Feedback (Formular)
 STYLEGUIDE.md           ← Verbindliche Konventionen für neue Themen
 TEMPLATE.html           ← Vorlage für neue Teilgebiete
-grundlagen/             ← 23 HTML-Dateien (g1-1 … g5-5, inkl. Sub-Splits)
+grundlagen/             ← 24 HTML-Dateien (g1-1 … g5-5, inkl. Sub-Splits und g2-modellieren)
 schwerpunkt/            ← 23 HTML-Dateien (s1-1 … s4-3d, inkl. Sub-Splits)
+leitprogramme/          ← Seiten zum selbstständigen Durcharbeiten
+simulationen/           ← Modelle zum Beobachten und Verändern
+werkzeuge/              ← Trainer und Rechner
+kurzserien/             ← 40 gemischte Serien mit Zeitlimit
+praesentationen/        ← Foliensätze für den Beamer
+clips/                  ← vertonte Clips (Drehbuch .json, der Rest GENERIERT)
+scripts/                ← Bau- und Prüfskripte
 downloads/              ← Materialien pro Teilgebiet
   README.md
   grundlagen/<datei-id>/  handout.html, aufgabenserie.html,

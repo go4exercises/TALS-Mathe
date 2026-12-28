@@ -55,6 +55,8 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   Alle Formeln in MathJax, auch die im Skript erzeugten (`mjHTML`). Selbsttest `scripts/verify_praesentationen.js`
   für alle (Laufzeit, Formelsatz jedes Zustands), ein eigener für jede Präsentation, die rechnet. Anleitung:
   `HOWTO-praesentationen.md`, einzelne Präsentationen in `praesentationen/CLAUDE.md`.
+- `kurzserien/` — seit 07.12.2026: 40 gemischte Serien mit Zeitlimit und zwei Übersichten, verlinkt aus
+  `werkzeuge.html`, eigenes Aussehen; Einzelheiten am Ende von `werkzeuge/CLAUDE.md`. Nie «Prüfung» nennen.
 - **Einzelne Simulationen und Werkzeuge** (Zweck, Themen, Vorwahl, Besonderheiten) stehen in
   `simulationen/CLAUDE.md` und `werkzeuge/CLAUDE.md` (laden, sobald dort gearbeitet wird). Für alle gilt: Rechnung
   zwischen `KERN:ANFANG`/`KERN:ENDE`, Selbsttest `scripts/verify_<name>.js` im Pre-Flight mit Gegenrechnung in
@@ -218,6 +220,19 @@ im Repo-Root; fehlen die Module, werden diese Checks als `[WARN]` übersprungen.
   Sonderfälle es dort gibt, was dort anders heisst. Ein Eintrag, aus dem sich die
   Portiersitzung direkt abarbeiten lässt, ist die halbe Arbeit; einer aus Vermutungen
   kostet sie doppelt.
+
+### «Abgleichen» heisst: zuerst die MD-Dateien (seit 28.12.2026)
+
+Sagt der Auftraggeber «abgleichen», gehört die Durchsicht der MD-Dateien immer dazu, in dieser Reihenfolge:
+
+1. **MD-Dateien durchsehen und nachführen.** `CLAUDE.md` (auch die in den Ordnern), `README.md`, `STYLEGUIDE.md`,
+   `HOWTO-*.md`, `.claude/skills/*/SKILL.md`, `TODO.md`, `CHANGELOG.md`: Bestandszahlen am Bestand nachzählen,
+   genannte Dateien und Skripte müssen existieren, Regeln müssen zum heutigen Code passen. Nur Falsches und Fehlendes
+   ändern; datierte Angaben («Stand 08.10.2026») sind Geschichte und bleiben.
+2. **`TODO-schwesterprojekt.md` gegen Physik prüfen** (nur lesen): dort Umgesetztes abräumen.
+3. **`python3 scripts/abgleich.py --diff scripts/abgleich.py`**, Einträge mit Quelle Physik abarbeiten, eigene
+   nach `OFFEN`; dann `python3 scripts/abgleich.py --check` und die Drift erklären.
+4. Pre-Flight, Commit, kurzer Bericht: was veraltet war, was übernommen ist, was drüben wartet.
 
 ## Externe Ressourcen
 

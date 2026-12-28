@@ -42,6 +42,11 @@ in `scripts/abgleich.py`.
 
 ### 11.10.2026 · Trainer-Rahmen und «Nächster Schritt»
 
+**Stand 28.12.2026 (nachgesehen, nur gelesen): grösstenteils erledigt.** Physik hat seit dem 26.12.2026 einen eigenen
+Rahmen (`werkzeuge/trainer-rahmen.js`/`.css`, HOWTO-werkzeuge Z. 97 ff.) mit neun Trainern darauf. Offen ist nur, ob
+`einheitentrainer.html` und `formeln-umstellen.html` darauf umziehen; das entscheidet Physik. Der Text unten ist der
+Stand vom 11.10.2026.
+
 **Wo.** `werkzeuge/trainer.css`, `werkzeuge/trainer.js`, HOWTO-werkzeuge §3 «Trainer-Rahmen».
 **Warum.** Die sieben Mathe-Trainer sahen verschieden aus, ihre Karten passten
 nicht auf einen Bildschirm (Oberkante 250–480 px, Höhe 470–785 px bei 800 px Fensterhöhe), und die neue Taste
@@ -69,12 +74,14 @@ Klickfrage), 2324 und 2329 (Zahleneingabe). In Mathe **nicht geändert** — get
    `i.value.replace(/[−–]/g, '-').replace(',', '.')`; dazu Z. 2324 `inputmode="text"` statt `"decimal"`, sobald ein
    Ziel negativ ist (der Ziffernblock mancher Handys hat kein Minus — nicht am Gerät geprüft).
 3. *Trefferfläche am Handy:* Eingebettet im Leitprogramm ist die Bühne bei 390 px 374 px breit; eine Toleranz von
-   0.45 Einheiten gibt dort 5 bis 16 px. Der Fragekasten wächst nach einer langen Rückmeldung unten aus der Bühne.
+   0.45 Einheiten gibt dort 5 bis 16 px. (Der Fragekasten, der aus der Bühne wuchs: in Mathe behoben am 28.12.2026,
+   siehe den Eintrag vom 27.12.)
 **Was.** Nachgezählt am 26.12.2026 (nur gelesen): Mathe hat 99 Klickfragen, alle mit Fallen, 71 mit `eingabe`, 25 davon
 mit negativer Zielkoordinate; grob gezählt liegt in 13 eine Falle näher als die doppelte Toleranz am Ziel (auch in
 älteren Leitprogrammen — dort nicht mit Tipps nachgemessen). Physik hat 6 Klickfragen, alle mit Fallen und `eingabe`,
 keine mit negativem Ziel und keine mit einer Falle in Zielnähe: Physik ist heute nicht betroffen, erbt die Fehler aber
 mit jeder neuen Klickfrage. Wer den Abspieler ändert, tut es in beiden Repos gleich und baut alle Clips neu.
+**Stand 28.12.2026:** Punkte 1 und 2 in beiden Repos weiterhin offen (nachgesehen; heute 109 Klickfragen in Mathe).
 
 ### 26.12.2026 · `scripts/build-lp-pdf.py`: Absturz bei Umlaut in der latexmk-Ausgabe
 
@@ -82,6 +89,7 @@ mit jeder neuen Klickfrage. Wer den Abspieler ändert, tut es in beiden Repos gl
 **Warum.** Gibt latexmk eine Warnung mit einem Umlaut in Latin-1 aus, bricht das Skript mit `UnicodeDecodeError` ab,
 obwohl das PDF gebaut ist (aufgefallen beim Leitprogramm SP 2.2b). In Mathe **nicht geändert**.
 **Was.** Vorschlag in beiden Repos: `errors="replace"` ergänzen. Die Zeile ist in Physik gleich, nur vier Zeilen tiefer.
+**Stand 28.12.2026:** in beiden Repos noch offen (nachgesehen).
 
 
 ### 27.12.2026 · Clip-Abspieler: Fragekasten am Handy und zwei Prüfer-Lücken
@@ -179,3 +187,14 @@ oben gelten für den Stand vom 27.12.
 
 *Doku in Mathe nachgeführt:* HOWTO-clips («Fragen im Clip»: schmale Bühne; Schritt 4: `pruef-fragen` mit K/K2),
 STYLEGUIDE §6.4 (ein Punkt), HOWTO-leitprogramme (zwei Stolpersteine berichtigt) — in Physik sinngemäss.
+
+### 28.12.2026 · Regel «abgleichen» schliesst die MD-Dateien ein
+
+**Wo.** `CLAUDE.md`, am Ende des Abschnitts «Schwesterprojekt», Mathe: ««Abgleichen» heisst: zuerst die MD-Dateien».
+**Warum.** `scripts/abgleich.py` vergleicht nur geteilten Code und lässt die MD-Dateien bewusst aus (Klasse FACH). Wer
+nur «abgleichen» schreibt, erwartet aber, dass die Anleitungen stimmen (Rückfrage des Auftraggebers, 28.12.2026). In
+Mathe fand die erste Durchsicht nach der Regel elf veraltete Stellen.
+**Was.** Den Abschnitt sinngemäss in Physiks `CLAUDE.md` übernehmen. Anders ist dort: Physik führt keine
+`TODO-schwesterprojekt.md`; Schritt 2 heisst dort, den Abschnitt «## Offen» in Mathes Datei von Hand zu lesen, weil
+Physiks `check_todo_schwester` nur Einträge der Form `- **…**` erkennt (steht in Physiks `CLAUDE.md` als Grenze). Am besten
+den Check gleich auf `### Datum · Titel` umstellen.

@@ -408,7 +408,8 @@ ganzen Grad, Toleranz gegen den ungerundeten Zielwinkel); Aufbau in den README i
     (3) **Musterlösung und Punkteraster** je Aufgabe (Teilschritt · Punkt · Lösung) mit
     typischen Fehlern und Abzug; (4) Selbsteinschätzung.
   - Ganze Punkte je Teilschritt — halbe Punkte machen die KI-Bewertung unzuverlässig.
-- **Gesamttest** 20–25 Punkte, rund 20 Minuten, Teile = Kapitel = Kompetenzen, Hilfsmittel
+- **Gesamttest** um 25 Punkte, 25 bis 50 Minuten (Stand 28.12.2026: 22–34 Punkte; die Vektorgeometrie braucht mit
+  45–50 Minuten am längsten), Teile = Kapitel = Kompetenzen, Hilfsmittel
   je Teil nach RLP-Vermerk (§1.1).
 - **Selbsteinschätzung** mit Punktebereichen, die auf **bestimmte Kapitel** zurückverweisen.
 - Punkte summieren (Kopf = Summe der Aufgaben), Minuten summieren (§3).

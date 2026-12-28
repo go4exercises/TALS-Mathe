@@ -856,7 +856,7 @@ buildNav({
 | **Genau diese Container-Hierarchie:** `body > div#nav-root > div.page-wrap > main.content` und parallel `aside.toc-wrap` *als Geschwister von `main`*, beide innerhalb von `.page-wrap`. | `.page-wrap` ist das CSS-Grid mit `grid-template-areas: "content toc"`. Ohne `.page-wrap` oder mit `<aside>` *vor* `<main>` greift das Grid nicht — Sidebar und Inhalt überlappen. |
 | **`<main class="content">`** — *nicht* `class="inhalt"` oder ähnlich. | CSS-Selektor `.content` definiert das gesamte Typographie-Stack der Themenseite. |
 | **TOC als leerer Container `<aside class="toc-wrap"><div id="toc"></div></aside>`**, keine hardcoded TOC-Liste. | nav.js generiert die TOC dynamisch aus den `<h2 id="…">` und hält sie sticky. Eine handgeschriebene TOC bleibt veraltet. |
-| **`<h2 id="…">…</h2>`** — IDs *direkt* an den h2, **nicht** an einem `<section>`-Wrapper. | Konsistenz aller 32 Seiten; Sticky-Highlight in nav.js orientiert sich an h2-IDs. Keine `<section>`-Wrapper rund um Abschnitte. |
+| **`<h2 id="…">…</h2>`** — IDs *direkt* an den h2, **nicht** an einem `<section>`-Wrapper. | Konsistenz aller 47 Themenseiten; Sticky-Highlight in nav.js orientiert sich an h2-IDs. Keine `<section>`-Wrapper rund um Abschnitte. |
 | **`<script src="../nav.js"></script>` ohne `defer`** — direkt vor dem `buildNav()`-Inline-Script am Ende des Body. | Mit `defer` läuft nav.js *nach* dem Inline-Aufruf. `buildNav` ist dann undefined, Navigation und TOC fehlen komplett. |
 | **`<script src="../mathlib.js"></script>` direkt nach `nav.js`** — auch wenn die Seite (scheinbar) keine mathlib-Funktion nutzt. | `toggleL` (Lösungs-Aufklapp-Mechanismus) lebt in `mathlib.js`. Fehlt das Skript, klappen die Lösungen ohne Konsole-Hinweis nicht auf — der User sieht nur, dass der Klick nichts tut. Auch `fmt`, `parseL` u.a. werden gerne ad-hoc gebraucht. |
 | **`buildNav()`-Signatur:** `{ bereich, id, kapitelNr, kapitelTitel, prev, next }`. | Die einzige API von nav.js. Falsche Signaturen (`{current: {…}}` o.ä.) führen zu stillen Fehlern. |
@@ -1157,7 +1157,7 @@ Leitprogramme nach Thema (die 150 der sichtbaren in `clips.html` in der Spalte �
 Stand 26.12.2026: unverändert 391 in `clips.json`, dazu 415 mit `"probe": true` — 380 Clips der Leitprogramme nach
 Thema (20 neue Leitprogramme seit 24.12.2026 mit je zehn Clips) und 35 Prüfungsclips.
 Stand 27.12.2026: 391 in `clips.json`, dazu 475 mit `"probe": true` — 440 Clips der Leitprogramme nach Thema (sechs
-weitere Leitprogramme zu SP 4.2b, 4.2c, 4.3a–d) und 35 Prüfungsclips.
+weitere Leitprogramme zu SP 4.2b, 4.2c, 4.3a–d) und 35 Prüfungsclips. Am 28.12.2026 nachgezählt: unverändert.
 
 - **`clips/` liegt genau eine Ebene unter der Wurzel.** Die Clips ziehen die Schriften per
   `@import url("../schriften.css")`. Tiefer verschoben sind die Schriften weg, ohne dass

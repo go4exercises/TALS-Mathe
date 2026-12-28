@@ -112,6 +112,9 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
   (Leitprogramm 285 min). Jedes Bewertungspaket mit einer absichtlich fehlerhaften Lösung von einem frischen
   Claude-Agenten bewertet; fünf von sechs trafen die erwartete Punktzahl, die sechste Abweichung (1 P) ist im Raster
   entschieden. Der Test mit einer anderen KI und mit Fotos einer Handschrift steht aus.
+- **Anleitungen durchgesehen:** Bestandszahlen und Verzeichnisse in `README.md`, `STYLEGUIDE.md`, `HOWTO-clips.md`,
+  `HOWTO-leitprogramme.md` und den `CLAUDE.md` nachgeführt; neue Regel in `CLAUDE.md`: «abgleichen» schliesst die
+  Durchsicht der MD-Dateien ein. Vier überholte Kastenprüfer (`scripts/lp/*/kasten.mjs`) gelöscht.
 - `feedback.html`: Das Fach wird auch am Hostnamen erkannt (aus Physik übernommen); Rückmeldungen kamen seit dem
   Umzug auf `mathe.begreifbar.ch` ohne Fach an.
 

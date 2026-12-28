@@ -348,7 +348,7 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   Achsen verschiedene Grössen tragen. **`eingabe`: `["x", "y"]`** — dieselbe Antwort ohne
   Zeigegerät: zwei Zahlfelder und «Prüfen», gleiche Auswertung samt `fallen`. Die Namen sind die
   Achsennamen des `graf` (`["t", "y"]` beim Sättigungsclip). Gesetzt bei allen Klickfragen mit
-  ablesbaren Koordinaten (34 Fragen, Stand 06.10.2026); nicht in der Planimetrie, deren Figuren
+  ablesbaren Koordinaten (81 von 109 Klickfragen, Stand 28.12.2026); nicht in der Planimetrie, deren Figuren
   ohne Achsen stehen. Die LP-Bauskripte setzen es im Helfer `klick()` (Vorgabe `('x', 'y')`).
 - **Bedienung ohne Maus** (aus Physik, 06.10.2026): Beim Erscheinen einer Frage liegt der Fokus
   auf der ersten Antwort bzw. dem ersten Eingabefeld; Tab, Enter und die Leertaste bedienen sie.
@@ -364,7 +364,7 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   zeigen»** oben rechts klappt ihn auf die Kopfzeile zusammen — so hoch wie die Bedienleiste, die ganze Bühne ist
   frei —, «Frage zeigen» klappt ihn wieder auf; eine Antwort (auch ein Tipp ins Bild) ebenso. Bei einer Klickfrage
   heisst der Hinweis dort «Tipp ins Bild: zuerst «Bild zeigen».». Solange die Frage offen ist, liegt die Bedienleiste
-  unter dem Kasten. **Ab 600 px ist alles wie zuvor**, Pixel für Pixel (der Knopf steht dann unsichtbar im Kasten).
+  unter dem Kasten. Ab 600 px steht der Kasten in der Bühne (der Knopf unsichtbar darin), siehe den nächsten Punkt.
   Die einbettende Seite ändert sich nicht; der Rahmen wächst nicht mit. Für Drehbücher heisst das: nichts — ausser
   dass am Handy auch ein langer Text lesbar bleibt.
 - **Breite Bühne — der Kasten macht sich selbst Platz** (seit 28.12.2026, `platz()` in `FRAGEN_JS`): Er steht links auf
@@ -1478,9 +1478,9 @@ Cache. Wer ihn direkt aufruft, lädt sie — gemessen 2190 statt 531 kB, 191 sta
 
 Mechanik und Inhalt stehen. Was bleibt, ist Feinarbeit und der Übertrag:
 
-- **Der Bestand ist beisammen.** Stand 30.09.2026: **426 Drehbücher**, alle vertont —
-  391 in der Bibliothek (362:25 min, 56 Reihen) und 35 unverlinkte Prüfungsclips mit
-  `"probe": true` (28:07 min). **46 der 47 Themenseiten tragen Clips** und den Marker;
+- **Der Bestand ist beisammen.** Stand 28.12.2026: **866 Drehbücher**, alle vertont —
+  391 in der Bibliothek (363:05 min, 56 Reihen) und 475 mit `"probe": true`: 440 Clips der Leitprogramme
+  nach Thema und 35 Prüfungsclips (dazu `vorlage.json` als Muster). **46 der 47 Themenseiten tragen Clips** und den Marker;
   ohne Clip ist nur `g4-0` (Praxisbeispiel, keine Animation). Seit den Animationsclips
   ist das Schwerpunktfach nicht mehr dünn besetzt: 259 Zuordnungen auf den 23
   GF-Seiten (Median 11 je Seite), 142 auf den 23 SF-Seiten (Median 6).
