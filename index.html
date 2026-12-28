@@ -138,20 +138,24 @@
   .gl-kap { border-color: var(--blau-rand); }
   .sp-kap { border-color: var(--lila-rand); }
 
-  .kap-hdr { display: flex; align-items: center; gap: 11px; padding: 12px 18px; background: var(--weiss); border-bottom: 1px solid var(--linie); cursor: pointer; user-select: none; transition: background 0.15s; }
+  /* Kapitelkopf: Name und Lektionsangabe auf einer Zeile; reicht der Platz nicht, rutscht die
+     Angabe darunter (wie in Physik, 28.12.2026). */
+  .kap-hdr { display: flex; align-items: center; gap: 10px; padding: 6px 14px; background: var(--weiss); border-bottom: 1px solid var(--linie); cursor: pointer; user-select: none; transition: background 0.15s; }
   .kap-hdr:hover, .kap-hdr.offen { background: var(--papier); }
   .k-nr { font-family: var(--mono); font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
   .gl-kap > .kap-hdr > .k-nr { background: var(--blau-hell); color: var(--blau); }
   .sp-kap > .kap-hdr > .k-nr { background: var(--lila-hell); color: var(--lila); }
-  .k-name { font-family: var(--serif); font-size: 0.96rem; font-weight: 600; color: var(--tinte); }
-  .k-lek { margin-left: auto; font-family: var(--mono); font-size: 0.62rem; color: var(--tinte-2); white-space: nowrap; }
+  .k-txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 12px; min-width: 0; flex: 1; }
+  .k-name { font-family: var(--serif); font-size: 0.96rem; font-weight: 600; color: var(--tinte); line-height: 1.2; }
+  .k-lek { font-family: var(--mono); font-size: 0.6rem; color: var(--tinte-2); line-height: 1.25; }
   .k-tog { color: var(--tinte-2); font-size: 0.72rem; transition: transform 0.2s; flex-shrink: 0; }
   .kap-hdr.offen .k-tog { transform: rotate(180deg); }
 
-  .tc { background: var(--papier); display: none; padding: 14px; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-  .tc.vis { display: grid; }
+  .tc { background: var(--papier); display: none; flex-wrap: wrap; padding: 8px 10px; gap: 6px; }
+  .tc.vis { display: flex; }
 
-  .karte { background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 12px 14px 12px 17px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; box-shadow: var(--s); position: relative; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+  /* Nummer und Titel auf einer Zeile, Kachel nur so breit wie ihr Inhalt */
+  .karte { background: var(--weiss); border: 1px solid var(--linie); border-radius: 7px; padding: 6px 11px 6px 13px; text-decoration: none; color: inherit; display: flex; align-items: baseline; gap: 7px; box-shadow: var(--s); position: relative; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
   .karte::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; }
   /* Nur fertige Karten haben einen sichtbaren grünen Streifen — geplante haben keinen Streifen */
   .karte.fertig::before { background: var(--gruen); }
@@ -160,83 +164,64 @@
   .k-id  { font-family: var(--mono); font-size: 0.62rem; color: var(--tinte-2); font-weight: 700; }
   .gl-kap .karte .k-id { color: var(--blau); }
   .sp-kap .karte .k-id { color: var(--lila); }
-  .karte .k-tit { font-family: var(--serif); font-size: 0.93rem; font-weight: 600; color: var(--tinte); line-height: 1.25; }
+  .karte .k-tit { font-family: var(--serif); font-size: 0.88rem; font-weight: 600; color: var(--tinte); line-height: 1.25; }
 
   /* Sub-Split-Gruppe: zwei oder mehr Sub-Karten unter einem RLP-Header (z.B. 2.2 → 2.2a + 2.2b;
-     5.2 → 5.2a–d). Belegt im äusseren Grid mehrere Spalten, damit Sub-Karten gleich breit
-     bleiben wie normale Karten. Inneres Grid skaliert mit Anzahl Sub-Karten. */
-  .ksub { background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; box-shadow: var(--s); padding: 9px 11px 11px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; }
-  .ksub.span-2 { grid-column: span 2; }
-  .ksub.span-3 { grid-column: span 3; }
-  .ksub.span-4 { grid-column: span 4; }
-  .ksub-hdr { display: flex; align-items: baseline; gap: 7px; padding: 0 2px 5px; border-bottom: 1px dashed var(--linie); }
-  .ksub-hdr .k-id  { font-family: var(--mono); font-size: 0.62rem; font-weight: 700; }
+     5.2 → 5.2a–d). So breit wie ihr Inhalt, höchstens so breit wie die Spalte. */
+  .ksub { background: var(--weiss); border: 1px solid var(--linie); border-radius: 7px; box-shadow: var(--s); padding: 5px 8px 8px; display: flex; flex-direction: column; gap: 5px; max-width: 100%; }
+  .ksub-hdr { display: flex; align-items: baseline; gap: 7px; padding: 0 2px 3px; border-bottom: 1px dashed var(--linie); }
   .gl-kap .ksub-hdr .k-id { color: var(--blau); }
   .sp-kap .ksub-hdr .k-id { color: var(--lila); }
-  .ksub-hdr .k-tit { font-family: var(--serif); font-size: 0.84rem; font-weight: 600; color: var(--tinte-2); line-height: 1.25; }
-  .ksub-grid { display: grid; gap: 6px; }
-  .ksub.span-2 .ksub-grid { grid-template-columns: repeat(2, 1fr); }
-  .ksub.span-3 .ksub-grid { grid-template-columns: repeat(3, 1fr); }
-  .ksub.span-4 .ksub-grid { grid-template-columns: repeat(4, 1fr); }
-  .ksub-grid .karte { padding: 8px 10px 8px 13px; box-shadow: none; border: 1px solid var(--linie); }
+  .ksub-hdr .k-tit { font-family: var(--serif); font-size: 0.82rem; font-weight: 600; color: var(--tinte-2); line-height: 1.25; }
+  .ksub-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ksub-grid .karte { padding-top: 4px; padding-bottom: 4px; box-shadow: none; }
   .ksub-grid .karte::before { width: 3px; }
   .ksub-grid .karte .k-tit { font-size: 0.84rem; }
-
-  /* Schmaler Viewport: Sub-Karten umbrechen in 2 Spalten bzw. 1 Spalte,
-     und der Sub-Container schrumpft auf eine Index-Spalte. */
-  @media (max-width: 900px) {
-    .ksub.span-3, .ksub.span-4 { grid-column: span 2; }
-    .ksub.span-3 .ksub-grid, .ksub.span-4 .ksub-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 480px) {
-    .ksub.span-2, .ksub.span-3, .ksub.span-4 { grid-column: span 1; }
-    .ksub.span-2 .ksub-grid, .ksub.span-3 .ksub-grid, .ksub.span-4 .ksub-grid { grid-template-columns: 1fr; }
-  }
 
   /* Geplante Karten: visueller Stub-Hinweis */
   /* «LP»: kleiner Link auf das Leitprogramm zur Themenseite (neben der Karte, nicht in ihr —
      ein Link darf keinen Link enthalten). */
-  .karte-lp { position: relative; display: flex; min-width: 0; }
-  .karte-lp > .karte { flex: 1; min-width: 0; }
-  .lp-link { position: absolute; right: 7px; top: 7px; font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.4px; color: var(--orange); background: var(--orange-hell); border: 1px solid var(--orange-rand); border-radius: 3px; padding: 1px 5px; text-decoration: none; z-index: 1; }
+  .karte-lp { position: relative; display: flex; min-width: 0; max-width: 100%; }
+  /* rechts Platz für die Pille lassen, damit sie nie über dem Titel liegt */
+  .karte-lp > .karte { flex: 1; min-width: 0; padding-right: 38px; }
+  .lp-link { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.4px; color: var(--orange); background: var(--orange-hell); border: 1px solid var(--orange-rand); border-radius: 3px; padding: 1px 5px; text-decoration: none; z-index: 1; }
   .lp-link:hover, .lp-link:focus-visible { background: var(--orange); color: var(--weiss); }
   .karte.geplant { cursor: help; }
   .karte.geplant .k-tit { color: var(--tinte-2); }
   .karte.geplant::after { content: 'in Vorbereitung'; position: absolute; right: 8px; top: 7px; font-family: var(--mono); font-size: 0.55rem; color: var(--tinte-2); background: var(--papier-2); padding: 1px 5px; border-radius: 3px; letter-spacing: 0.3px; }
 
-  /* Kleine Wege zu Clips, Leitprogrammen, Simulationen, Werkzeugen — letztes Element der rechten Spalte.
-     Die .kap-Bloecke stossen bündig aneinander (0 px), darum genuegen 8 px,
-     damit die Karte sichtbar abgesetzt ist.
-     ACHTUNG: 8 px margin plus 43 px Hoehe sind genau die 51 px, um die die
-     rechte Spalte kuerzer war — beide Spalten enden dadurch im eingeklappten
-     Zustand auf derselben Linie. Das haengt am aktuellen Inhalt beider
-     Spalten: Kommt links oder rechts ein Teilgebiet dazu, stimmt es nicht
-     mehr und der Wert muss nachgemessen werden. */
-  .clip-hinweis { display: flex; align-items: center; gap: 10px; margin-top: 8px;
+  /* Wege unter den beiden Fächern, gegliedert nach Lernen, Üben, Automatisieren, Verknüpfen — wie in
+     Physik (Auftraggeber, 28.12.2026). Zwei Zeilen: Lernen, darunter die drei übrigen; die Titel stehen
+     links neben den Kacheln. Über die ganze Breite: In einer halben Spalte hat die zweite Zeile nicht Platz. */
+  .wege { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 20px; margin-top: 16px; }
+  .weg { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .weg-lernen { grid-column: 1 / -1; }
+  .weg-titel { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--tinte); line-height: 1.3; }
+  .weg-lernen .weg-titel, .weg-ueben .weg-titel { min-width: 56px; }
+  .weg-leiste { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; flex: 1; min-width: 0; }
+  .clip-hinweis { display: flex; align-items: center; justify-content: center;
+    min-width: 0; min-height: 34px; padding: 4px 9px;
     background: var(--weiss); border: 1px solid var(--linie); border-left: 4px solid var(--blau);
-    border-radius: 8px; padding: 8px 13px; text-decoration: none; color: inherit;
+    border-radius: 7px; text-decoration: none; color: inherit;
     box-shadow: var(--s); transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
   .clip-hinweis:hover { transform: translateY(-1px); box-shadow: var(--sl); border-color: var(--blau-rand); }
   .clip-hinweis:focus-visible { outline: 2px solid var(--blau); outline-offset: 2px; }
-  .ch-ic { flex-shrink: 0; width: 24px; height: 24px; display: grid; place-items: center;
-    border-radius: 50%; background: var(--blau); color: #fff; font-size: 0.6rem; padding-left: 2px; }
-  .ch-t { font-family: var(--serif); font-size: 0.93rem; font-weight: 700; color: var(--blau); }
-  .ch-pfeil { margin-left: auto; font-family: var(--mono); font-size: 0.7rem; font-weight: 700; color: var(--blau); }
-  /* Vier Wege in einer Zeile (Clips, Leitprogramme, Simulationen, Werkzeuge) — gleiche Hoehe wie
-     die einzelne Karte zuvor (8 px Abstand + 43.5 px), damit die Spalten weiter buendig enden.
-     Schmal stehen die vier untereinander; dort liegen die Spalten ohnehin untereinander.
-     Spalten nach Inhalt (auto) statt gleich breit und ohne Symbol, sobald sie nebeneinander
-     stehen: Gleich breit und mit Symbol lief «Leitprogramme» ab 1061 px aus dem Kasten
-     (nachgemessen 10.10.2026, 601–1440 px, jetzt ueberall mindestens 16 px Luft). */
-  .weg-leiste { display: grid; grid-template-columns: repeat(4, auto); gap: 6px; margin-top: 8px; }
-  .weg-leiste .clip-hinweis { margin-top: 0; padding: 8px 9px; gap: 7px; min-width: 0; min-height: 43.5px; }
-  .weg-leiste .ch-t { font-size: 0.86rem; white-space: nowrap; }
-  .weg-leiste .ch-ic { padding-left: 0; font-size: 0.58rem; }
-  .weg-leiste a:first-child .ch-ic { padding-left: 2px; }
-  @media (min-width: 601px) { .weg-leiste .ch-ic { display: none; } .weg-leiste .clip-hinweis { justify-content: center; } }
-  @media (max-width: 600px) { .weg-leiste { grid-template-columns: 1fr; } }
+  .ch-t { font-family: var(--serif); font-size: 0.86rem; font-weight: 700; color: var(--blau); white-space: nowrap; }
+  .clip-hinweis.weg-folgt { border-style: dashed; border-left: 4px solid var(--linie); box-shadow: none; }
+  .clip-hinweis.weg-folgt:hover { transform: none; box-shadow: none; border-color: var(--linie); }
+  .weg-folgt .ch-t { color: var(--tinte-2); }
+  .weg-folgt .ch-t small { font-family: var(--sans); font-weight: 400; font-style: italic; }
+  /* Schmal: Titel über den Kacheln, Lernen zu zweit, die drei übrigen nebeneinander */
+  @media (max-width: 760px) {
+    .wege { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; }
+    .weg { flex-direction: column; align-items: stretch; gap: 3px; }
+    .weg-titel { font-size: 0.86rem; } }
+  @media (max-width: 600px) {
+    .weg-lernen .weg-leiste { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+    .clip-hinweis { min-height: 38px; padding: 4px 5px; border-left-width: 3px; }
+    .ch-t { font-size: 0.8rem; } }
 
-  .ds { background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; padding: 18px 22px; margin-top: 44px; box-shadow: var(--s); }
+  .ds { background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; padding: 18px 22px; margin-top: 28px; box-shadow: var(--s); }
   .ds-t { font-family: var(--serif); font-size: 0.88rem; font-weight: 700; margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--linie); display: flex; align-items: center; gap: 10px; }
   .ds-t span { font-family: var(--mono); font-size: 0.6rem; background: var(--papier-2); color: var(--tinte-2); padding: 2px 7px; border-radius: 4px; }
   /* feste Spaltenzahl statt auto-fill — Mathe hat FÜNF Kacheln, Physik sechs */
@@ -255,10 +240,7 @@
   @media (max-width: 600px) {
     .hero { padding: 16px 16px 14px; } .page { padding: 12px 12px 60px; }
     .ds-grid { grid-template-columns: repeat(2, 1fr); }
-    /* Lektionsangabe darf umbrechen, sonst läuft die Kapitelzeile rechts aus dem Bild */
-    .kap-hdr { align-items: flex-start; }
-    .k-lek   { white-space: normal; text-align: right; line-height: 1.4; }
-    .k-nr, .k-name { padding-top: 1px; }
+    .kap-hdr { padding: 7px 12px; }
   }
   /* ══════════════════════════════════════════════════════════════
      Die beiden Fachbereiche stehen nebeneinander. Grundlagen- und
@@ -266,33 +248,10 @@
      samt Farbcode-Legende ohne Scrollen in den ersten Bildschirm.
      ══════════════════════════════════════════════════════════════ */
   .spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  #faecher { scroll-margin-top: 72px; }  /* Sprungziel «Themenseiten» unter der festen Menüleiste */
   /* Kein Trenner-Abstand über dem Bereichskopf: er ist erstes Element seiner Spalte.
      Ersetzt die Regel `.page > .bereich:first-child` der Produktivseite. */
   .spalte > .bereich { margin-top: 0; }
-
-  /* Kapitelzeile: Lektionsangabe links unter dem Titel statt rechts aussen.
-     Polsterung 12 -> 9px und knappe line-heights halten die Zeilenhöhe fast
-     auf dem alten Wert, obwohl jetzt zwei Textzeilen darin stehen. */
-  .kap-hdr { padding: 9px 16px; align-items: center; gap: 10px; }
-  .k-txt   { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
-  .k-name  { line-height: 1.2; }
-  .k-lek   { margin-left: 0; font-size: 0.6rem; line-height: 1.25; white-space: normal; }
-
-  /* Die §9-Regel richtet .k-lek unter 600px rechts aus — richtig, solange die Angabe
-     am rechten Zeilenende sitzt. Hier steht sie unter dem Titel und muss mit ihm
-     linksbündig sein. Dasselbe gilt für das dortige align-items/padding-Gefummel. */
-  @media (max-width: 600px) {
-    .kap-hdr { align-items: center; }
-    .k-lek   { text-align: left; }
-    .k-nr, .k-name { padding-top: 0; }
-  }
-
-  /* Halbe Breite: Karten in 2 Spalten, Sub-Split-Container nie breiter als 2.
-     Ohne das würde `span-3`/`span-4` im schmalen Spaltengrid gestaucht. */
-  .spalte .tc { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); padding: 12px; }
-  .spalte .ksub.span-3, .spalte .ksub.span-4 { grid-column: span 2; }
-  .spalte .ksub.span-3 .ksub-grid,
-  .spalte .ksub.span-4 .ksub-grid { grid-template-columns: repeat(2, 1fr); }
 
   /* Unter 900px lohnt das Nebeneinander nicht mehr — zurück auf untereinander,
      mit dem Trenner-Abstand über dem zweiten Bereich. */
@@ -320,7 +279,7 @@
   <!-- ══════════════════════════════════════════
        GRUNDLAGENFACH · RLP 6.4.4.1 Gruppe 1 · 200 Lektionen
   ══════════════════════════════════════════ -->
-  <div class="spalten">
+  <div class="spalten" id="faecher">
     <div class="spalte">
   <div class="bereich b-gl" id="gl">
     <div class="bh">
@@ -397,7 +356,7 @@
         <a href="leitprogramme/gleichungen-grundlagen.html" class="lp-link" title="Leitprogramm Gleichungen: Grundlagen">LP</a>
       </div>
 
-      <div class="ksub span-2">
+      <div class="ksub">
         <div class="ksub-hdr">
           <span class="k-id">2.2</span>
           <span class="k-tit">Lineare und quadratische Gleichungen</span>
@@ -542,7 +501,7 @@
         <a href="leitprogramme/geometrie-grundlagen.html" class="lp-link" title="Leitprogramm Geometrie: Grundlagen">LP</a>
       </div>
 
-      <div class="ksub span-4">
+      <div class="ksub">
         <div class="ksub-hdr">
           <span class="k-id">5.2</span>
           <span class="k-tit">Planimetrie</span>
@@ -677,7 +636,7 @@
         <a href="leitprogramme/gleichungen-strategie.html" class="lp-link" title="Leitprogramm Gleichungen: Typ und Strategie">LP</a>
       </div>
 
-      <div class="ksub span-2">
+      <div class="ksub">
         <div class="ksub-hdr">
           <span class="k-id">2.2</span>
           <span class="k-tit">Gleichungstypen</span>
@@ -730,7 +689,7 @@
         <a href="leitprogramme/funktionen-transformationen.html" class="lp-link" title="Leitprogramm Funktionen: Graphen und Transformationen">LP</a>
       </div>
 
-      <div class="ksub span-2">
+      <div class="ksub">
         <div class="ksub-hdr">
           <span class="k-id">3.2</span>
           <span class="k-tit">Potenz- und Wurzelfunktionen</span>
@@ -761,7 +720,7 @@
         <a href="leitprogramme/polynomfunktionen.html" class="lp-link" title="Leitprogramm Polynomfunktionen">LP</a>
       </div>
 
-      <div class="ksub span-2">
+      <div class="ksub">
         <div class="ksub-hdr">
           <span class="k-id">3.4</span>
           <span class="k-tit">Exponential- und Logarithmusfunktionen</span>
@@ -823,7 +782,7 @@
         <a href="leitprogramme/raumgeometrie-grundlagen.html" class="lp-link" title="Leitprogramm Raumgeometrie: Grundlagen">LP</a>
       </div>
 
-      <div class="ksub span-2">
+      <div class="ksub">
         <div class="ksub-hdr">
           <span class="k-id">4.2</span>
           <span class="k-tit">Stereometrie</span>
@@ -853,7 +812,7 @@
         </div>
       </div>
 
-      <div class="ksub span-2">
+      <div class="ksub">
         <div class="ksub-hdr">
           <span class="k-id">4.3</span>
           <span class="k-tit">Zwei- und dreidimensionale Vektorgeometrie</span>
@@ -895,29 +854,51 @@
 
   <!-- ── DESIGN-SYSTEM LEGENDE ── -->
 
+    </div>
+  </div>
+
+  <div class="wege">
+    <section class="weg weg-lernen" aria-labelledby="weg-lernen">
+      <h2 class="weg-titel" id="weg-lernen">Lernen</h2>
       <div class="weg-leiste">
-        <a href="clips.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">▶</span>
-          <span class="ch-t">Clips</span>
-        </a>
-        <a href="leitprogramme.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">▤</span>
-          <span class="ch-t">Leitprogramme</span>
-        </a>
-        <a href="simulationen.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">SIM</span>
-          <span class="ch-t">Simulationen</span>
-        </a>
-        <a href="werkzeuge.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">WZ</span>
-          <span class="ch-t">Werkzeuge</span>
-        </a>
         <a href="praesentationen.html" class="clip-hinweis">
-          <span class="ch-ic" aria-hidden="true">PRÄ</span>
           <span class="ch-t">Präsentationen</span>
         </a>
+        <a href="leitprogramme.html" class="clip-hinweis">
+          <span class="ch-t">Leitprogramme</span>
+        </a>
+        <a href="clips.html" class="clip-hinweis">
+          <span class="ch-t">Clips</span>
+        </a>
+        <a href="#faecher" class="clip-hinweis" id="weg-themenseiten">
+          <span class="ch-t">Themenseiten</span>
+        </a>
       </div>
-    </div>
+    </section>
+    <section class="weg weg-ueben" aria-labelledby="weg-ueben">
+      <h2 class="weg-titel" id="weg-ueben">Üben</h2>
+      <div class="weg-leiste">
+        <span class="clip-hinweis weg-folgt">
+          <span class="ch-t">Lernpfad <small>folgt</small></span>
+        </span>
+      </div>
+    </section>
+    <section class="weg" aria-labelledby="weg-automatisieren">
+      <h2 class="weg-titel" id="weg-automatisieren">Automatisieren</h2>
+      <div class="weg-leiste">
+        <a href="werkzeuge.html" class="clip-hinweis">
+          <span class="ch-t">Werkzeuge</span>
+        </a>
+      </div>
+    </section>
+    <section class="weg" aria-labelledby="weg-verknuepfen">
+      <h2 class="weg-titel" id="weg-verknuepfen">Verknüpfen</h2>
+      <div class="weg-leiste">
+        <a href="simulationen.html" class="clip-hinweis">
+          <span class="ch-t">Simulationen</span>
+        </a>
+      </div>
+    </section>
   </div>
 
   <div class="ds">

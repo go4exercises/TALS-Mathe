@@ -154,19 +154,21 @@ function buildNav(cfg) {
     <div class="meta-titel">Ausblick</div>
     <div class="meta-sub">Erstellt</div>
     <ul>
-      <li>Grundlagenfach vollständig (23 Themenseiten, Lerngebiete 1–5)</li>
+      <li>Grundlagenfach vollständig (23 Themenseiten und ein Praxisbeispiel, Lerngebiete 1–5)</li>
       <li>Schwerpunktfach vollständig (23 Themenseiten, Lerngebiete 1–4, inkl. Ergänzungen 3.6 und 4.3d)</li>
       <li>Je Themenseite: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten, Anki-Deck und externe Ressourcen</li>
+      <li>Zu allen Themen: Leitprogramme und Clips</li>
+      <li>Präsentationen, Werkzeuge (mit 40 Kurzserien) und Simulationen</li>
       <li>Nachschlagen: Glossar und Formelsammlung</li>
       <li>Schwesterprojekt: <a href="https://physik.begreifbar.ch/" target="_blank" rel="noopener" class="meta-link">Physik begreifbar</a> — gleicher Aufbau für das Fach Physik</li>
     </ul>
     <div class="meta-sub">Ideen für den Ausbau</div>
     <ul>
+      <li>Lernpfad zum Üben mit einer neuen Aufgabensammlung</li>
       <li>Englische Übersetzung für Immersionsunterricht</li>
       <li>Kapitelweise Moodle-Fragesammlungen</li>
       <li>Animierte Lösungen zu alten BM-Abschlussprüfungen</li>
       <li>Erweiterung für die Vorbereitung auf die Passerelle und die eidgenössische Maturitätsprüfung</li>
-      <li>Kombinatorik für die Gruppe GS ergänzen</li>
     </ul>`;
 
   const metaLizenzHTML = `

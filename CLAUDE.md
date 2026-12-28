@@ -230,9 +230,15 @@ Sagt der Auftraggeber «abgleichen», gehört die Durchsicht der MD-Dateien imme
    genannte Dateien und Skripte müssen existieren, Regeln müssen zum heutigen Code passen. Nur Falsches und Fehlendes
    ändern; datierte Angaben («Stand 08.10.2026») sind Geschichte und bleiben.
 2. **`TODO-schwesterprojekt.md` gegen Physik prüfen** (nur lesen): dort Umgesetztes abräumen.
-3. **`python3 scripts/abgleich.py --diff scripts/abgleich.py`**, Einträge mit Quelle Physik abarbeiten, eigene
-   nach `OFFEN`; dann `python3 scripts/abgleich.py --check` und die Drift erklären.
-4. Pre-Flight, Commit, kurzer Bericht: was veraltet war, was übernommen ist, was drüben wartet.
+3. **Startseite, Menü und neue Seiten von Hand vergleichen** (seit 28.12.2026, wie in Physik): `index.html` und `nav.js`
+   sind Klasse `FACH`, und eine Seite, die es nur in einem Repo gibt, meldet `abgleich.py` nicht. Darum `git log` beider
+   Repos seit dem letzten Abgleich für `index.html`, `nav.js`, `style.css` und die Seiten im Root durchsehen: Gehört das
+   auch ins andere Fach? Wenn ja, in die Liste `OFFEN`; im Zweifel im Bericht vorlegen. «Keine Drift» heisst nur, dass
+   das geteilte Werkzeug gleich ist.
+4. **`python3 scripts/abgleich.py --diff scripts/abgleich.py`**, Einträge mit Quelle Physik abarbeiten, eigene
+   nach `OFFEN`; dann `python3 scripts/abgleich.py --check` und die Drift erklären. Ein grosser Übertrag bleibt in
+   `OFFEN` stehen und wird im Bericht vorgelegt.
+5. Pre-Flight, Commit, kurzer Bericht: was veraltet war, was übernommen ist, was drüben wartet.
 
 ## Externe Ressourcen
 
