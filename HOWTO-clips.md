@@ -366,7 +366,17 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   heisst der Hinweis dort «Tipp ins Bild: zuerst «Bild zeigen».». Solange die Frage offen ist, liegt die Bedienleiste
   unter dem Kasten. **Ab 600 px ist alles wie zuvor**, Pixel für Pixel (der Knopf steht dann unsichtbar im Kasten).
   Die einbettende Seite ändert sich nicht; der Rahmen wächst nicht mit. Für Drehbücher heisst das: nichts — ausser
-  dass am Handy auch ein langer Text lesbar bleibt. Die Grenze für 1600 px (Kasten nicht aus der Bühne) gilt weiter.
+  dass am Handy auch ein langer Text lesbar bleibt.
+- **Breite Bühne — der Kasten macht sich selbst Platz** (seit 28.12.2026, `platz()` in `FRAGEN_JS`): Er steht links auf
+  560 px Höhe. Schon beim Stellen der Frage misst der Abspieler den höchsten Zustand (jede Rückmeldung samt
+  «Weiter»). Reicht der Platz nicht, strafft er zuerst die Abstände (`fr-eng`) und setzt den Kasten dann so weit
+  höher, dass 24 px bis zur Unterkante bleiben; nach der Antwort springt nichts. Eine lange Rückmeldung muss darum
+  nicht mehr gekürzt werden, solange links über dem Kasten nichts steht (am Bild prüfen: `pruef-fragen` sieht nicht,
+  ob der Kasten eine Formel verdeckt).
+- **`"kasten": "oben"`** in der Frage stellt den Kasten breit und flach über das Bild (ab 100 px, 1700 px breit; der
+  Hinweis heisst dann «Tipp ins Bild unten.»). Pflicht, wenn die Figur über die ganze Bühnenbreite geht
+  (Zahlengerade, Sinuskurve mit Oberkante ab 500 px): Sonst verdeckt der Kasten ihre linke Hälfte. Heute 14 Fragen in
+  9 Clips. Am Handy ohne Wirkung.
 - Der Clip hält nur beim **Abspielen** an. Spulen erkennt `FRAGEN_JS` ausdrücklich
   (Klick auf die Zeitleiste, ← →), nicht am Zeitabstand zweier Bilder: Ein Sprung an
   einer Frage vorbei löst sie nicht aus, eine beantwortete Frage kommt beim Zurückspulen
@@ -1010,8 +1020,8 @@ ohnehin.
    **Clips mit `fragen`: zusätzlich `node .claude/tools/pruef-fragen.mjs <clip> …`** (im Prüfmodus von
    `pruef-clip` gibt es keine Fragen). Neben dem Ablauf (Fälle A–H) misst er seit dem 27.12.2026 den **Fragekasten
    in jedem Zustand** — gestellt, jede Antwort einer Wahlfrage, bei einer Klickfrage Ziel, jede Falle und daneben:
-   **K** bei 1600 px (der Kasten liegt ganz in der Bühne; eine lange Rückmeldung nach einer falschen Antwort lässt
-   ihn sonst unten hinauswachsen — dann den Text kürzen) und **K2** am Handy (Fenster 374 × 270 px wie im
+   **K** bei 1600 px (der Kasten liegt ganz in der Bühne, und das Ziel einer Klickfrage liegt nicht unter ihm — sonst
+   `"kasten": "oben"`) und **K2** am Handy (Fenster 374 × 270 px wie im
    Leitprogramm: Kasten in echter Grösse und ganz im Fenster, Schrift mindestens 14 px, Knöpfe mindestens 40 px
    hoch, Rückmeldung sichtbar, «Bild zeigen» gibt die Bühne frei). `--kasten` lässt nur K und K2 laufen (rund
    35 s je Clip). Welche Frage offen ist, liest der Prüfer am Index `#frage[data-frage]`, nicht mehr am Textanfang.

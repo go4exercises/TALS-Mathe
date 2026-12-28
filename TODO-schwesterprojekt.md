@@ -160,10 +160,22 @@ und die ganze Datei `.claude/tools/pruef-fragen.mjs` aus Mathe übernehmen**, da
   nach einer langen Rückmeldung bei 1600 px unten aus der Bühne (bis 234 px, ein Drittel der Fälle höchstens 10 px),
   in 2 liegt das Ziel einer Klickfrage unter dem Kasten (`g1-2-lp-kontrolle-vorzeichen` Frage 3 ohne Zahlfelder, also
   am grossen Bildschirm nicht richtig zu beantworten; `s3-5-lp-kontrolle-parameter` Frage 4). Das war vorher schon so
-  und betrifft die älteren Leitprogramme; in Mathe noch **offen**. In Physik ist dasselbe zu erwarten. Behoben wird
-  es im Drehbuch (Text kürzen und Frageton neu, Bild oder Frage verlegen), nicht im Abspieler.
+  und betrifft die älteren Leitprogramme; in Mathe **behoben am
+  28.12.2026**, siehe Nachtrag unten. In Physik ist dasselbe zu erwarten.
 - Die eigenen Prüfer einzelner Leitprogramme (Mathe: `scripts/lp/<name>/kasten.mjs`, `pruef-kasten.mjs`) messen bei
   390 px die Lage in der Bühne und passen dort nicht mehr; K und K2 ersetzen sie.
+
+**Nachtrag 28.12.2026 — der Kasten in der breiten Bühne.** Ebenfalls in `FRAGEN_JS`; mit dem ganzen Block (von
+`# Abspieler-Zusatz fuer "fragen"` bis zum schliessenden `'''`, heute Z. 2182–2480) kommt es mit. Die Zeilennummern
+oben gelten für den Stand vom 27.12.
+- `platz()`: misst beim Stellen der Frage den höchsten Zustand (jede Rückmeldung samt «Weiter»), strafft bei Platznot
+  die Abstände (`fr-eng`) und setzt `style.top` höher (24 px Rand). Kein Drehbuch und kein Ton ändert sich dafür.
+- Neues Feld `"kasten": "oben"` je Frage (`fr-oben`, 1700 px breit ab 100 px) für Figuren in Bühnenbreite; der Hinweis
+  heisst dort «Tipp ins Bild unten.». Physik hat das Feld noch nirgends (348 Drehbücher durchsucht). Nach dem Neubau
+  dort `pruef-fragen --kasten` laufen lassen und Klickfragen mit breiter Figur ansehen: Der Prüfer meldet nur ein
+  verdecktes *Ziel*, nicht eine verdeckte Figur.
+- In Mathe: 144 Fragen in 77 Clips ragten hinaus, 14 Fragen in 9 Clips verdeckten eine Figur; danach alle 222 Clips
+  in K und K2 grün, 925 der 1102 Fragen mit unveränderten Kastenmassen.
 
 *Doku in Mathe nachgeführt:* HOWTO-clips («Fragen im Clip»: schmale Bühne; Schritt 4: `pruef-fragen` mit K/K2),
 STYLEGUIDE §6.4 (ein Punkt), HOWTO-leitprogramme (zwei Stolpersteine berichtigt) — in Physik sinngemäss.

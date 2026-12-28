@@ -98,11 +98,15 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 - **Clip-Abspieler** (`scripts/build-clips.py`, 222 Clips mit Fragen neu gebaut): Unter 600 px Bühnenbreite steht der
   Fragekasten in echter Grösse am unteren Rand des Clips (Fragetext 16 px statt 7.4 px, Antwortknöpfe 44 px statt 13 px
-  hoch), der Knopf «Bild zeigen» klappt ihn weg. Ab 600 px ist alles wie zuvor (240 Bildschirmfotos bytegleich).
+  hoch), der Knopf «Bild zeigen» klappt ihn weg. Diese Änderung lässt die Bühne ab 600 px unberührt (240 Bildschirmfotos verglichen).
   Gemessen in Chromium mit Touch-Emulation, nicht am echten Gerät.
 - `.claude/tools/pruef-fragen.mjs`: neue Fälle K (1600 px) und K2 (Handy) messen den Fragekasten in jedem Zustand;
-  die offene Frage wird über ihren Index gefunden. K meldet in 79 älteren Clips einen Kasten, der nach langer
-  Rückmeldung unten aus der Bühne ragt (offen, `TODO.md`).
+  die offene Frage wird über ihren Index gefunden. K meldete 79 ältere Clips.
+- **Fragekasten auf grossen Bildschirmen:** Er ragte in 77 Clips nach einer langen Rückmeldung unten aus dem Bild und
+  rückt jetzt von selbst so weit hoch, dass alles Platz hat. Bei 14 Fragen in 9 Clips mit einer Figur in
+  Bühnenbreite (Zahlengerade, Sinuskurve) verdeckte er deren linke Hälfte; dort steht er neu über dem Bild
+  (`"kasten": "oben"` im Drehbuch). In `g1-2-lp-kontrolle-vorzeichen` lässt sich Frage 3 damit am Computer
+  beantworten. Kein Text geändert, kein Ton neu; `pruef-fragen --kasten` über alle 222 Clips ohne Befund.
 - **Gesamttests der sechs Leitprogramme vom 27.12.** nach den Vorschlägen aus `check-quali` geschärft: Ebenen im Raum
   neu 26 Punkte, Pyramiden, Kegel und Stümpfe neu 25 Punkte, Kugel 40 min (Leitprogramm 265 min), Geraden 50 min
   (Leitprogramm 285 min). Jedes Bewertungspaket mit einer absichtlich fehlerhaften Lösung von einem frischen

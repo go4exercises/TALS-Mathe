@@ -174,6 +174,11 @@ const FRAGEN = [{"typ": "wahl", "text": "−4², ohne Klammer: Welchen Wert hat 
     #frage .fr-eingabe input{font:inherit;font-size:30px;width:4.2em;padding:4px 10px;border:2.5px solid var(--f2);border-radius:12px}
     .fr-tippbar, .fr-tippbar svg{pointer-events:auto !important;cursor:crosshair}
     #frage .fr-bild{display:none}
+    #frage.fr-oben{top:100px;width:1700px}
+    #frage.fr-eng{padding:20px 34px}
+    #frage.fr-eng .fr-kopf{margin-bottom:6px}
+    #frage.fr-eng .fr-text{margin-bottom:14px}
+    #frage.fr-eng .fr-rueck,#frage.fr-eng .fr-weiter{margin-top:12px}
     #frage.fr-schmal{left:0;right:0;top:auto;bottom:0;width:auto;max-height:100%;overflow-y:auto;z-index:100;background:#fff;
       border-width:2px;border-bottom:0;border-radius:14px 14px 0 0;padding:10px 12px 12px;
       box-shadow:0 -4px 18px rgba(0,0,0,.3);font-family:'Source Serif 4',Georgia,serif;color:var(--tinte);
@@ -205,11 +210,38 @@ const FRAGEN = [{"typ": "wahl", "text": "−4², ohne Klammer: Welchen Wert hat 
     if (box.parentNode !== ort) ort.appendChild(box);
     box.classList.toggle('fr-schmal', s);
     if (!s) klein(false);
+    platz();
   };
+  let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false;
+  // Breite Buehne: so weit nach oben, dass auch die laengste Rueckmeldung samt «Weiter» Platz hat (siehe oben)
+  const RAND = 24;
+  function platz() {
+    if (!offen) return;
+    const F = FRAGEN[offen.i], fertig = box.dataset.fertig, oben = F.kasten === 'oben';
+    if (!fertig) box.classList.toggle('fr-eng', oben);
+    box.style.top = '';
+    if (box.classList.contains('fr-schmal')) return;
+    const r = box.querySelector('.fr-rueck'), kn = box.querySelector('.fr-knoepfe');
+    const texte = F.typ === 'klick' ? [...(F.fallen || []).map(f => f.text), F.falsch_text || FALSCH]
+      : F.optionen.map((o, j) => j === F.richtig ? '' : (F.rueck || {})[j] || SCHAU);
+    const ueber = () => {          // px, um die der hoechste Zustand unten uebersteht
+      let h = box.offsetHeight;
+      if (!fertig) {
+        const w = document.createElement('button'); w.className = 'fr-weiter'; w.textContent = 'Weiter ▶'; box.appendChild(w);
+        if (F.typ === 'klick') kn.style.display = 'none';      // die Antwort leert ihn
+        texte.forEach(x => { r.innerHTML = x; h = Math.max(h, box.offsetHeight); });
+        r.innerHTML = ''; w.remove(); kn.style.display = '';
+      }
+      return box.offsetTop + h + RAND - stage.offsetHeight;
+    };
+    if (!fertig && !oben && ueber() > 0) box.classList.add('fr-eng');
+    const u = ueber();
+    if (u > 0) box.style.top = (box.offsetTop - u) + 'px';
+  }
+  const SCHAU = 'Schau, was der Clip zeigt.', FALSCH = 'Nicht ganz — der grüne Kreis zeigt die Stelle.';
   window.addEventListener('resize', lage);
   document.addEventListener('fullscreenchange', () => setTimeout(lage, 60));
   lage();
-  let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false;
   // Vorlesen mit derselben Stimme wie der Clip — nur wenn dessen Ton an ist.
   const hauptton = document.getElementById('ton');
   const vorlesen = src => {
@@ -257,6 +289,7 @@ const FRAGEN = [{"typ": "wahl", "text": "−4², ohne Klammer: Welchen Wert hat 
   }
   function zeigen(i, F) {
     offen = { i, t: F.t }; pause(); delete box.dataset.fertig;
+    box.classList.toggle('fr-oben', F.kasten === 'oben');
     box.dataset.frage = i;         // Index der offenen Frage — fuer pruef-fragen.mjs (seit 27.12.2026)
     box.innerHTML = '<div class="fr-kopf"></div><div class="fr-text"></div>'
       + '<div class="fr-knoepfe"></div><div class="fr-rueck"></div>';
@@ -270,7 +303,7 @@ const FRAGEN = [{"typ": "wahl", "text": "−4², ohne Klammer: Welchen Wert hat 
         b.onclick = () => {
           kn.querySelectorAll('button').forEach(x => x.disabled = true);
           b.classList.add(j === F.richtig ? 'ok' : 'nein');
-          antwort(F, j === F.richtig, (F.rueck || {})[j] || (j === F.richtig ? 'Richtig.' : 'Schau, was der Clip zeigt.'), 'r' + j);
+          antwort(F, j === F.richtig, (F.rueck || {})[j] || (j === F.richtig ? 'Richtig.' : SCHAU), 'r' + j);
         };
         kn.appendChild(b);
       });
@@ -315,7 +348,7 @@ const FRAGEN = [{"typ": "wahl", "text": "−4², ohne Klammer: Welchen Wert hat 
         } else mk(...px(F.ziel[0], F.ziel[1]), 'var(--f3)');
         let fk = -1;
         (F.fallen || []).forEach((f, k) => { if (nah(x, y, f.bei) && (fk < 0 || weit(x, y, f.bei) < weit(x, y, F.fallen[fk].bei))) fk = k; });
-        antwort(F, false, fk >= 0 ? F.fallen[fk].text : (F.falsch_text || 'Nicht ganz — der grüne Kreis zeigt die Stelle.'),
+        antwort(F, false, fk >= 0 ? F.fallen[fk].text : (F.falsch_text || FALSCH),
                 fk >= 0 ? 'fall' + fk : 'falsch');
       };
       // Am Stage horchen, nicht am Layer: unsichtbare spaetere Layer (Deckkraft 0)
@@ -328,7 +361,7 @@ const FRAGEN = [{"typ": "wahl", "text": "−4², ohne Klammer: Welchen Wert hat 
         pruefePunkt(x0 + (sx - rd) / (b - 2 * rd) * (x1 - x0), y0 + (h - rd - sy) / (h - 2 * rd) * (y1 - y0));
       };
       stage.addEventListener('click', tippen);
-      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild' + (box.classList.contains('fr-schmal') ? ': zuerst «Bild zeigen».' : ' rechts.') + '</span>';
+      kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild' + (box.classList.contains('fr-schmal') ? ': zuerst «Bild zeigen».' : F.kasten === 'oben' ? ' unten.' : ' rechts.') + '</span>';
       // Ohne Zeigegeraet: dieselbe Antwort als zwei Zahlen ("eingabe": [Name x, Name y])
       if (F.eingabe) {
         const f = document.createElement('form'); f.className = 'fr-eingabe';
@@ -345,7 +378,7 @@ const FRAGEN = [{"typ": "wahl", "text": "−4², ohne Klammer: Welchen Wert hat 
         kn.appendChild(f);
       }
     }
-    box.style.display = 'block';
+    box.style.display = 'block'; platz();
     // Fokus auf die erste Antwort: Tab, Enter und Leertaste reichen dann
     const erst = box.querySelector('.fr-knoepfe button, .fr-eingabe input');
     if (erst) erst.focus({ preventScroll: true });
