@@ -9,10 +9,14 @@ dafuer mit Vorauswahl des Einheitentrainers.
 
   python3 scripts/build-kompetenzen.py            schreiben
   python3 scripts/build-kompetenzen.py --check    nur pruefen (so ruft der Pre-Flight es auf)
+  python3 scripts/build-kompetenzen.py --nur g4 VORSCHAU.html
+                                                  nur eine Datendatei pruefen und als Vorschau schreiben (die Seite
+                                                  bleibt unberuehrt; mit laufendem Server auf Port 8911 zu oeffnen)
 Exit 0 = aktuell, 1 = veraltet, 2 = Fehler: toter Link, fehlendes Material, Zahl der
 Kompetenzen stimmt nicht mit der Themenseite ueberein.
 """
 import html
+import importlib
 import os
 import re
 import sys
@@ -29,7 +33,8 @@ LERNEN = [('praesentation', 'Präsentation'), ('leitprogramm', 'Leitprogramm'),
           ('clips', 'Clips'), ('themenseite', 'Themenseite')]
 STAND = ['noch nicht', 'mit Hilfe', 'meistens', 'sicher']
 STUFEN = ['Verstehen', 'Anwenden', 'Übertragen']
-fehler = []
+KURZ = {'g': 'GF', 's': 'SP'}
+fehler, verweise, vorhanden = [], [], set()
 _text = {}
 
 
@@ -45,7 +50,7 @@ def pruefen(ziel, wo):
     t = lesen(rel)
     if t is None:
         fehler.append(f'{wo}: {rel} gibt es nicht')
-    elif anker.startswith(('thema=', 'bereich=')):      # Vorwahl eines Trainers oder Themas einer Praesentation
+    elif anker.startswith(('thema=', 'bereich=', 'teil=')):      # Vorwahl eines Trainers oder Themas einer Praesentation
         werte = anker.partition('=')[2].split(',')
         if rel.startswith('praesentationen/'):
             n = len(re.findall(r'^folie\(', t, re.M))
@@ -74,9 +79,25 @@ def liste(links, wo):
 
 
 def wortlaut(tg):
-    t = lesen(tg['seite']) or ''
-    m = re.search(r'<div class="rlp-kompetenzen">.*?<ul>(.*?)</ul>', t, re.S)
-    return [' '.join(x.split()) for x in re.findall(r'<li>(.*?)</li>', m.group(1), re.S)] if m else []
+    """`seite` darf eine Liste sein: 2.2 hat im Grundlagenfach zwei Seiten mit je einer eigenen Kompetenz."""
+    texte = []
+    for seite in [tg['seite']] if isinstance(tg['seite'], str) else tg['seite']:
+        m = re.search(r'<div class="rlp-kompetenzen">.*?<ul>(.*?)</ul>', lesen(seite) or '', re.S)
+        texte += [' '.join(x.split()) for x in re.findall(r'<li>(.*?)</li>', m.group(1), re.S)] if m else []
+    return texte
+
+
+def verbindung(k, wo):
+    """Stufe 3 braucht oft eine zweite Kompetenz: verbindet=[('s3.1-4', 'Extremwertaufgaben')] nennt sie."""
+    teile = []
+    for kid, name in k.get('verbindet', []):
+        m = re.fullmatch(r'([gs])([\d.]+[a-z]?)-(\d)', kid)
+        if not m:
+            fehler.append(f'{wo}: verbindet «{kid}» — erwartet wird z. B. s3.1-4')
+            continue
+        verweise.append((wo, kid))
+        teile.append(f'<a href="#k-{kid.replace(".", "-")}">{KURZ[m.group(1)]}&nbsp;{m.group(2)}-{m.group(3)}</a> {html.escape(name)}')
+    return f'<p class="km-verbindet">Verbindet mit {", ".join(teile)}</p>' if teile else ''
 
 
 def schritte(k, wo):
@@ -101,6 +122,7 @@ def tid(fach, tg):
 def zeile(fach, tg, i, text, k):
     nr = f"{tg['nr']}-{i}"
     kid = f"k-{fach}{nr.replace('.', '-')}"
+    vorhanden.add(fach + nr)
     zellen = []
     for art, name in LERNEN:
         if art == 'praesentation' and k['lernen'].get(art, '') is None:
@@ -125,12 +147,13 @@ def zeile(fach, tg, i, text, k):
     stufen = ''
     for s, stufe in enumerate(k['stufen']):
         kann, aufgabe, loesung = map(binden, stufe)
-        text_a, bild_a = (aufgabe.split('<svg', 1) + [''])[:2]      # Bild unter die Aufgabe, nicht in den Absatz
-        aufgabe = f'<p>{text_a}</p>' + ('<svg' + bild_a if bild_a else '')
-        marke = ' <span class="km-marke">Ziel des Lehrplans</span>' if s == 1 else \
-                ' <span class="km-marke km-weiter">Weiterführend</span>' if s == 2 else ''
-        stufen += (f'\n        <div class="km-stufe"><div class="km-stufe-kopf">{s + 1} · {STUFEN[s]}{marke}</div>'
-                   f'<p class="km-kann">{kann}</p>{aufgabe}'
+        block = re.search(r'<(?:svg|div|p|ol|ul)\b', aufgabe)          # Bild, Tabelle, Liste nicht in den Absatz
+        schnitt = block.start() if block else len(aufgabe)
+        aufgabe = f'<p>{aufgabe[:schnitt]}</p>{aufgabe[schnitt:]}'
+        if '$' in kann + aufgabe + loesung or 'ß' in kann + aufgabe + loesung:
+            fehler.append(f'{nr} Stufe {s + 1}: «$» oder «ß» im Text')
+        stufen += (f'\n        <div class="km-stufe"><div class="km-stufe-kopf">{s + 1} · {STUFEN[s]}</div>'
+                   f'<p class="km-kann">{kann}</p>{verbindung(k, nr) if s == 2 else ""}{aufgabe}'
                    f'<details class="km-loesung"><summary>Lösung</summary><div>{loesung}</div></details></div>')
     return f'''
   <tbody class="km-komp" id="{kid}" data-nr="{fach}{nr}">
@@ -154,16 +177,19 @@ def zeile(fach, tg, i, text, k):
 
 
 def teilgebiet(fach, tg):
+    """Titel als h2 mit id: Daran schneidet build-suchindex.py, so ist jedes Teilgebiet einzeln zu finden."""
     texte = wortlaut(tg)
     if len(texte) != len(tg['kompetenzen']):
         fehler.append(f"{tg['nr']}: Themenseite hat {len(texte)} Kompetenzen, die Datendatei {len(tg['kompetenzen'])}")
     zeilen = ''.join(zeile(fach, tg, i, t, k) for i, (t, k) in enumerate(zip(texte, tg['kompetenzen']), 1))
+    zusatz = ('\n<p class="km-zusatz">Ergänzung für TALS: Dieses Teilgebiet geht über den Lehrplan (RLP-BM 2030) hinaus.</p>'
+              if tg.get('ergaenzung') else '')
     return f'''
 <section class="km-tg" id="{tid(fach, tg)}" aria-labelledby="h-{tid(fach, tg)}">
-<h3 id="h-{tid(fach, tg)}">{tg['nr']} {tg['titel']}</h3>
+<h2 id="h-{tid(fach, tg)}"><span class="km-sr">{dict((f, n) for f, n, _ in FAECHER)[fach]} </span>{tg['nr']} {tg['titel']}</h2>{zusatz}
 <table class="km-tabelle">
   <thead><tr>
-    <th scope="col">Kompetenz <small>Wortlaut des Lehrplans</small></th>
+    <th scope="col">Kompetenz <small>{'Ergänzung dieses Lehrmittels' if zusatz else 'Wortlaut des Lehrplans'}</small></th>
     <th scope="col">Lernen <small>Stoff erarbeiten</small></th>
     <th scope="col">Üben <small>Aufgaben lösen</small></th>
     <th scope="col">Automatisieren <small>sicher und schnell werden</small></th>
@@ -184,13 +210,13 @@ def fach_id(fach):
     return {'g': 'glf', 's': 'spf'}[fach]
 
 
-def auswahl():
+def auswahl(faecher):
     """Oben die zwei Faecher, darunter je Fach seine Teilgebiete: echte Links, das Seitenskript zeigt das Gewaehlte."""
     h = '\n<nav class="km-auswahl" id="matrix" aria-label="Fach und Teilgebiet wählen">\n  <div class="km-faecher">'
     for f, name, _ in FAECHER:
         h += f'<a class="km-fach-wahl km-{f}" href="#{fach_id(f)}" data-fach="{f}">{name} <small></small></a>'
     h += '</div>'
-    for f, name, gebiete in FAECHER:
+    for f, name, gebiete in faecher:
         h += (f'\n  <div class="km-teile km-{f}" data-fach="{f}">'
               f'<a class="km-tg-wahl" href="#{fach_id(f)}" data-tg="">Alle Teilgebiete <small></small></a>')
         for gebiet, teil in gebiete:
@@ -203,11 +229,38 @@ def auswahl():
     return h + '\n</nav>\n'
 
 
+def laden(nur=None):
+    """[(Kuerzel, Name, [(Lerngebiet, [Teilgebiete])])] aus den Datendateien; nur='g4' laedt eine einzige."""
+    return [(f, name, [(gebiet, [tg for m in module if nur in (None, m) for tg in importlib.import_module('kompetenzen_' + m).TEIL])
+                       for gebiet, module in gebiete]) for f, name, gebiete in FAECHER]
+
+
+def vorschau(nur, ziel):
+    teile = [''.join(teilgebiet(f, tg) for _, teil in gebiete for tg in teil) for f, _, gebiete in laden(nur)]
+    if not any(teile):
+        fehler.append(f'«{nur}» steht nicht in FAECHER')
+    if fehler:
+        print(f'FEHLER in kompetenzen_{nur}.py:', *dict.fromkeys(fehler), sep='\n  ')
+        return 2
+    seite = open(SEITE, encoding='utf-8').read()
+    kopf = seite.split('<body>')[0].replace('<head>', '<head>\n<base href="http://localhost:8911/">', 1)
+    koerper = ''.join(f'<section class="km-{f}">{t}</section>' for (f, _, _), t in zip(FAECHER, teile) if t)
+    koerper = koerper.replace('<details', '<details open')
+    open(ziel, 'w', encoding='utf-8').write(
+        kopf.replace("ignoreHtmlClass:'km-stufen-raster'", '') + f'<body><div><main class="content">{koerper}</main></div></body></html>')
+    print(f'kompetenzen_{nur}.py in Ordnung, Vorschau: {ziel}')
+    return 0
+
+
 def main(argv):
+    if '--nur' in argv:
+        return vorschau(*argv[argv.index('--nur') + 1:][:2])
+    faecher = laden()
     matrix = ''.join(
         f'\n<section class="km-fach km-{f}" id="fach-{f}" data-fach="{f}">\n<h2>{name}</h2>'
         + ''.join(teilgebiet(f, tg) for _, teil in gebiete for tg in teil) + '\n</section>'
-        for f, name, gebiete in FAECHER)
+        for f, name, gebiete in faecher)
+    fehler.extend(f'{wo}: verbindet {kid} gibt es nicht' for wo, kid in verweise if kid not in vorhanden)
     alt = open(SEITE, encoding='utf-8').read()
     if alt.count(ANFANG) != 1 or alt.count(ENDE) != 1:
         fehler.append('kompetenzen.html: MATRIX-Marken fehlen oder stehen doppelt')
@@ -219,8 +272,8 @@ def main(argv):
     if neu.count(AUSWAHL_A) != 1 or neu.count(AUSWAHL_E) != 1:
         print('FEHLER: kompetenzen.html: AUSWAHL-Marken fehlen oder stehen doppelt')
         return 2
-    neu = neu.split(AUSWAHL_A)[0] + AUSWAHL_A + auswahl() + AUSWAHL_E + neu.split(AUSWAHL_E)[1]
-    alle = [tg for _, _, gebiete in FAECHER for _, teil in gebiete for tg in teil]
+    neu = neu.split(AUSWAHL_A)[0] + AUSWAHL_A + auswahl(faecher) + AUSWAHL_E + neu.split(AUSWAHL_E)[1]
+    alle = [tg for _, _, gebiete in faecher for _, teil in gebiete for tg in teil]
     n = sum(len(tg['kompetenzen']) for tg in alle)
     if neu == alt:
         print(f'Kompetenzmatrix aktuell ({n} Kompetenzen, {len(alle)} Teilgebiet(e)).')

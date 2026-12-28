@@ -552,6 +552,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1, G2 → 1; G3 → 2 (Tabelle, Term, Änderung) und 3 (Definitions- und Wertemenge, Schreibweise \\(h\\colon D \\to W\\)); G4 → 3; G5 → 4; G6, G7 → 5</p>
           <p><b>Noch gezielter — nach Fehlerart:</b> Vorzeichen beim Einsetzen (G1, G6) → Kapitel 1; Term aus dem Text falsch aufgestellt (G3, G7) → Kapitel 2; Ränder statt tiefster oder höchster Punkt (G4) → Kapitel 3; Nullstelle und <i>y</i>-Achsenabschnitt verwechselt (G5) → Kapitel 4; nur die Stelle statt den Punkt angegeben (G6, G7) oder den Schnittpunkt nicht aus der Zeichnung ablesen können (G7) → Kapitel 5.</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-g3-1">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
       </div>
     </section>'''

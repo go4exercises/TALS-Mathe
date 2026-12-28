@@ -92,6 +92,15 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 28. Dezember 2026 · Kompetenzmatrix
+
+### Hinzugefügt
+
+- **Kompetenzmatrix** (`kompetenzen.html`): alle 97 Kompetenzen, 48 im Grundlagenfach und 49 im Schwerpunktfach (davon 10
+  TALS-Ergänzung). Je Kompetenz das passende Material (Lernen, Automatisieren, Verknüpfen), 291 Prüfaufgaben mit Lösung in den Stufen
+  Verstehen, Anwenden, Übertragen und eine Selbsteinschätzung, die im Browser bleibt. Verlinkt neben dem Titel der Startseite, im Menü
+  «Nachschlagen», auf 46 Themenseiten und in 44 Leitprogrammen («🎯 Meinen Stand einschätzen»). Gebaut mit `scripts/build-kompetenzen.py`.
+
 ## [2.0] — 28. Dezember 2026 · Kontrollfragen der Clips am Handy lesbar, Gesamttests der letzten sechs geschärft
 
 ### Geändert

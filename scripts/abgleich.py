@@ -132,20 +132,15 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Physik', was='Kompetenzmatrix kompetenzen.html (28.12.2026)',
-         wie='In Physik seit 26.12.2026 (ab519f4, 3f819a4): je RLP-Kompetenz eine Zeile mit Lernen, Ueben, Automatisieren, '
-             'Verknuepfen, drei Stufen mit Pruefaufgabe und Loesung, Selbsteinschaetzung in localStorage. Vorlage: '
-             'kompetenzen.html, scripts/build-kompetenzen.py, scripts/kompetenzen_daten.py samt _lg4/_lg5/_lg6. '
-             'Nachgezaehlt in Mathe (28.12.2026): 46 Themenseiten mit .rlp-kompetenzen, 146 Listenpunkte, aber nur 97 '
-             'verschiedene Kompetenzen (48 Grundlagen-, 49 Schwerpunktfach): Unterseiten wie g5-2a bis g5-2d, '
-             's2-2a bis c, s4-2a bis c, s4-3a bis c wiederholen den Block ihres Teilgebiets. Je Kompetenz also EINE Zeile mit '
-             'mehreren Themenseiten; Physiks Bauskript kennt nur eine Seite je Teilgebiet. s3-6 und s4-3d sind '
-             'TALS-Ergaenzung ueber den RLP hinaus (10 der 97, bleiben 87 aus dem RLP) und so zu kennzeichnen. 62 Punkte tragen <span class="ohm"> '
-             '(auch ohne Hilfsmittel). Reihenfolge: zuerst ein Teilgebiet als Pilot, dem Auftraggeber zeigen, dann der Rest; '
-             'bei drei Stufen je Kompetenz 291 Pruefaufgaben, jede Zahl in python3 nachgerechnet. Mit dazu: Knopf '
-             '«Kompetenzmatrix» rechts neben dem Titel (.hero-zeile, .hero-km), Menue Nachschlagen unter dem Glossar, '
-             'SEITEN, Suchindex, Pre-Flight-Check (--check), Absatz in rechtliches.html, eigener Schluessel '
-             'tals-mathe-kompetenzen-v1. Danach diesen Eintrag streichen.'),
+    dict(quelle='Mathe', was='Kompetenzmatrix: Etiketten «Ziel des Lehrplans» und «Weiterführend» streichen (28.12.2026)',
+         wie='Entscheid des Auftraggebers: Der Lehrplan nennt die Kompetenz, aber keine Stufen, beide Etiketten sind Interpretation. '
+             'In Physik: scripts/build-kompetenzen.py Z. 150-151 (marke, je 44-mal auf der Seite), kompetenzen.html Z. 145-146 '
+             '(.km-marke, .km-weiter), STYLEGUIDE.md Z. 528. In die Einleitung der Seite gehoert, dass Verstehen, Anwenden, Uebertragen '
+             'eine Einteilung des Lehrmittels sind (Wortlaut: Mathes kompetenzen.html, .km-einleitung). Braucht eine Aufgabe der Stufe 3 '
+             'eine weitere Kompetenz, nennt Mathe sie im Feld verbindet=[(Nummer, Text)] («Verbindet mit GF 3.1-4 …», Funktion '
+             'verbindung() im Bauskript); dafuer waeren die 44 Aufgaben der Stufe 3 durchzusehen. Das Etikett «Weiterführend» in den '
+             'Praesentationen (Entscheid 24.12.2026) ist etwas anderes und bleibt. Dazu scripts/build-suchindex.py, SKIP_CLASSES: km-mehr und km-stand ergaenzen, '
+             'sonst stehen alle Pruefaufgaben samt Loesungen im Suchindex (in Mathe 330 KB). Danach diesen Eintrag streichen.'),
 ]
 FACH = {
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

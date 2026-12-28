@@ -567,6 +567,7 @@ gt = f'''
             <tr><td>0 – 12 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2 → 1 und 4; G3 → 2; G4, G5 → 3; G6, G7 → 4; G8, G9, G10 → 5</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-s2-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
         <p class="ausf">Weiter: <a href="potenz-wurzelfunktionen.html">Leitprogramm Potenz- und Wurzelfunktionen</a> (SP 3.2), <a href="polynomfunktionen.html">Polynomfunktionen</a> (SP 3.3, dort die Graphen zu Nullprodukt und Vorzeichentabelle) und <a href="betragsfunktionen.html">Betragsfunktionen</a> (Ergänzung 3.6, dort das V-Bild zu den Betragsgleichungen). Nicht in diesem Leitprogramm: Gleichungen mit zwei Beträgen wie \\(|x - 1| = |2x - 5|\\) (Themenseite, Aufgabe A7), Substitution und Polynomdivision (Polynome, die nicht als Produkt vorliegen) sowie das numerische Lösen mit dem Taschenrechner — auf der <a href="{TB}">Themenseite 2.2c</a> und im Leitprogramm Polynomfunktionen. Potenz-, Wurzel- und Bruchgleichungen: Teilgebiet 2.2a; Exponential- und Logarithmusgleichungen: 2.2b.</p>
       </div>

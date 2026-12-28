@@ -10,18 +10,21 @@ Links sind (Text, Ziel). Ziele relativ zum Root, mit Anker; jeder Anker wird gep
   uebergang      was zum Ueben dient, bis es den Lernpfad gibt
   automatisieren Liste von Links (Trainer, Zufallsuebungen der Leitprogramme)
   verknuepfen    Liste von Links (Animationen, Simulationen, Anwendungen in anderen Themen)
+  verbindet      (freiwillig) weitere Kompetenz, die Stufe 3 braucht: [('s3.1-4', 'Extremwertaufgaben')]
 Stufen: (Ich kann …, Aufgabe, Loesung) fuer 1 Verstehen, 2 Anwenden, 3 Uebertragen.
 Traegt die Kompetenz den Vermerk «auch ohne Hilfsmittel», sind alle Aufgaben von Hand loesbar.
+Der Lehrplan kennt keine Stufen: keine Aufgabe heisst «Ziel des Lehrplans» oder «weiterfuehrend».
 Zahlen vor dem Eintragen mit python3 nachrechnen; Aufgaben nicht aus Leitprogramm, Gesamttest oder Themenseite.
 Liegt ein Teilgebiet auf mehreren Themenseiten (2.2a bis c), steht jede Kompetenz nur EINMAL in der Matrix:
 `seite` nennt die Seite, von der der Wortlaut kommt, die uebrigen stehen unter lernen/themenseite.
 """
 
-import kompetenzen_g3
-import kompetenzen_s3
-
-# (Kuerzel, Name, [(Lerngebiet, Teilgebiete)])
+# (Kuerzel, Name, [(Lerngebiet, Datendateien kompetenzen_<…>.py)])
 FAECHER = [
-    ('g', 'Grundlagenfach', [('Funktionen', kompetenzen_g3.TEIL)]),
-    ('s', 'Schwerpunktfach', [('Funktionen', kompetenzen_s3.TEIL)]),
+    ('g', 'Grundlagenfach', [
+        ('Arithmetik/Algebra', ['g1']), ('Gleichungen', ['g2']), ('Funktionen', ['g3']),
+        ('Datenanalyse', ['g4']), ('Geometrie', ['g5'])]),
+    ('s', 'Schwerpunktfach', [
+        ('Arithmetik/Algebra', ['s1']), ('Gleichungen', ['s2']), ('Funktionen', ['s3']),
+        ('Geometrie', ['s4a', 's4b'])]),
 ]

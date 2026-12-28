@@ -126,7 +126,7 @@ function buildNav(cfg) {
   // Seite, auf Glossar/Formelsammlung «Nachschlagen». Beide Bereiche werden
   // gleich behandelt — auf der Startseite und den übrigen Seiten bleibt alles
   // zu und wird erst per Klick geöffnet.
-  const refAktiv = (cfg.id === 'glossar' || cfg.id === 'formeln' ||
+  const refAktiv = (cfg.id === 'glossar' || cfg.id === 'kompetenzen' || cfg.id === 'formeln' ||
                     cfg.id === 'clips' || cfg.id === 'leitprogramme' ||
                     cfg.id === 'simulationen' || cfg.id === 'werkzeuge' ||
                     cfg.id === 'praesentationen');
@@ -159,7 +159,7 @@ function buildNav(cfg) {
       <li>Je Themenseite: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten, Anki-Deck und externe Ressourcen</li>
       <li>Zu allen Themen: Leitprogramme und Clips</li>
       <li>Präsentationen, Werkzeuge (mit 40 Kurzserien) und Simulationen</li>
-      <li>Nachschlagen: Glossar und Formelsammlung</li>
+      <li>Nachschlagen: Glossar, Formelsammlung und Kompetenzmatrix mit Selbsteinschätzung</li>
       <li>Schwesterprojekt: <a href="https://physik.begreifbar.ch/" target="_blank" rel="noopener" class="meta-link">Physik begreifbar</a> — gleicher Aufbau für das Fach Physik</li>
     </ul>
     <div class="meta-sub">Ideen für den Ausbau</div>
@@ -212,7 +212,7 @@ function buildNav(cfg) {
       </div>
     </div>
     <div class="dropdown">
-      <button class="nav-btn${(cfg.id==='glossar'||cfg.id==='formeln'||cfg.id==='clips'||cfg.id==='simulationen'||cfg.id==='werkzeuge'||cfg.id==='praesentationen') ? ' aktiv':''}" onclick="toggleDD('dd-ref')">
+      <button class="nav-btn${(cfg.id==='glossar'||cfg.id==='kompetenzen'||cfg.id==='formeln'||cfg.id==='clips'||cfg.id==='simulationen'||cfg.id==='werkzeuge'||cfg.id==='praesentationen') ? ' aktiv':''}" onclick="toggleDD('dd-ref')">
         Nachschlagen ▾
       </button>
       <div class="dd-menu" id="dd-ref">
@@ -220,6 +220,9 @@ function buildNav(cfg) {
           <div class="dd-gruppe-titel">In diesem Lehrmittel</div>
           <a href="${prefix}glossar.html" class="${cfg.id==='glossar'?'dd-aktiv':''}">
             <span class="dd-nr">A–Z</span><span class="dd-tit">Glossar</span>
+          </a>
+          <a href="${prefix}kompetenzen.html" class="${cfg.id==='kompetenzen'?'dd-aktiv':''}">
+            <span class="dd-nr">KM</span><span class="dd-tit">Kompetenzmatrix</span>
           </a>
           <a href="${prefix}formelsammlung.html" class="${cfg.id==='formeln'?'dd-aktiv':''}">
             <span class="dd-nr">∑</span><span class="dd-tit">Formelsammlung</span>
@@ -293,6 +296,7 @@ function buildNav(cfg) {
     <summary>Nachschlagen</summary>
     <div class="mn-sektion-body">
       <a href="${prefix}glossar.html" class="${cfg.id==='glossar'?'mn-aktiv':''}">A–Z · Glossar</a>
+      <a href="${prefix}kompetenzen.html" class="${cfg.id==='kompetenzen'?'mn-aktiv':''}">KM · Kompetenzmatrix</a>
       <a href="${prefix}formelsammlung.html" class="${cfg.id==='formeln'?'mn-aktiv':''}">∑ · Formelsammlung</a>
       <a href="${prefix}clips.html" class="${cfg.id==='clips'?'mn-aktiv':''}">▶ · Clips</a>
       <a href="${prefix}leitprogramme.html" class="${cfg.id==='leitprogramme'?'mn-aktiv':''}">▤ · Leitprogramme</a>

@@ -477,7 +477,7 @@ Der Reihe nach; in Klammern, woran man merkt, dass der Punkt fehlt.
 
 ## 13 · Verknüpfen und Eintragen
 
-**Fünf Stellen** — fehlt eine, ist die Seite unsichtbar, unauffindbar oder einseitig:
+**Sechs Stellen** — fehlt eine, ist die Seite unsichtbar, unauffindbar oder einseitig:
 
 | Datei | was |
 |---|---|
@@ -486,6 +486,7 @@ Der Reihe nach; in Klammern, woran man merkt, dass der Punkt fehlt.
 | `scripts/build-suchindex.py` | Eintrag in der Liste `ZUSATZSEITEN` (Nachschlagewerke und Leitprogramme) |
 | Themenseite | Kasten nach den Lernzielen: «🧭 Lieber geführt? Leitprogramm *…* (≈ n Lektionen)» |
 | `index.html` | Pille «LP» neben der Karte jeder Themenseite, die das Leitprogramm abdeckt: Karte in `<div class="karte-lp">` legen, `<a class="lp-link">` daneben (seit 06.10.2026) |
+| Kompetenzmatrix (seit 28.12.2026) | `scripts/kompetenzen_g<n>.py` bzw. `_s<n>.py`: je Kompetenz das Kapitel unter `lernen`/`leitprogramm` und die Aufgaben unter `uebergang`, dann `build-kompetenzen.py`. Zurück im Leitprogramm am Ende von `.bewertung` die Zeile «🎯 Meinen Stand einschätzen» auf `../kompetenzen.html#tg-g3-2` (Vorlage: `scripts/lp/dreiecke/seite.py`) |
 
 Danach `python3 scripts/build-seo.py` und `python3 scripts/build-suchindex.py` (beide schreiben ohne Schalter; `--schreiben` aus der alten Fassung gibt es nicht).
 **Nach jedem Bau mit `scripts/lp/<name>/seite.py` erneut `python3 scripts/build-seo.py`:** Das Bauskript gibt
@@ -565,7 +566,7 @@ haben zwei unabhängige Prüfungen nach bestandener §14 noch je rund 25 Befunde
 4. **Abnahme durch den Auftraggeber** (kann niemand sonst): Hörprobe aller neu vertonten
    Clips mit Fragen — je eine Frage absichtlich falsch beantworten —, und das
    Bewertungspaket mit einer absichtlich fehlerhaften Schülerlösung einer KI geben.
-5. **Erst dann freischalten** (§13, alle fünf Stellen).
+5. **Erst dann freischalten** (§13, alle sechs Stellen).
 
 ### Prüfliste — was bei den Prüfungen des Vorbilds aufgefallen ist
 

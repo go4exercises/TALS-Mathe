@@ -206,6 +206,7 @@ verschoben oder umbenannt:
 - [ ] Kachel mit Vorschaubild in `werkzeuge.html` (je Fach)
 - [ ] `build-seo.py` `SEITEN` + zweimal laufen lassen
 - [ ] `build-suchindex.py` `ZUSATZSEITEN` + laufen lassen
+- [ ] Kompetenzmatrix: in `scripts/kompetenzen_g<n>.py` bzw. `_s<n>.py` bei jeder passenden Kompetenz unter `automatisieren` eingetragen, `python3 scripts/build-kompetenzen.py` gelaufen (dass ein Eintrag fehlt, meldet der Pre-Flight nicht)
 - [ ] Baustein «🛠 Werkzeug:» im passenden Abschnitt jeder verweisenden Themenseite
 - [ ] Selbsttest, sobald gerechnet wird; Pre-Flight `ALLE CHECKS BESTANDEN`; Render-Check 1280/360
 

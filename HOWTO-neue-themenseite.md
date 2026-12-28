@@ -80,6 +80,10 @@ Kompetenz-Wortlaut: **1:1 aus dem RLP-PDF.** Nicht umformulieren, nicht zusammen
 
 Die Pill ist **nur** für exakt „auch ohne Hilfsmittel" zu setzen. Differenzierte RLP-Formulierungen (z.B. „mit und ohne Hilfsmittel" in s3-5 oder „kleine Stichproben auch ohne Hilfsmittel und grosse Stichproben mit Hilfsmitteln" in g4-3) bleiben Inline-Klammertext im Bullet, nicht Pill.
 
+Direkt darunter, ausserhalb des Blocks, steht die Zeile «🎯 Meinen Stand einschätzen» mit dem Link auf ihr Teilgebiet in der
+Kompetenzmatrix (`../kompetenzen.html#tg-g3-2`; Vorlage: `g3-2`). Ändert der Block, `python3 scripts/build-kompetenzen.py` laufen lassen:
+Die Matrix übernimmt den Wortlaut von hier, und die Zahl der Punkte muss zur Datendatei passen.
+
 ### 1d. Schriften und MathJax (Pflicht-Standard)
 
 **Beides kommt aus dem Repo, nie von einem fremden Host** — siehe STYLEGUIDE §5.3.1. Der

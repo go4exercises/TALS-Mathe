@@ -36,8 +36,8 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
 - `mathlib.js` — Canvas-Bibliothek + globale Helfer (`toggleL` u.a.).
 - `minicheck.js` (Mini-Check-Akkordeon), `anim-hinweise.js` (👁/💡-Rollover, Pflicht bei
   interaktiven Animationen), `nav.js` (`buildNav`), `style.css`.
-- `formelsammlung.html`, `glossar.html`, `clips.html`, `leitprogramme.html`,
-  `simulationen.html`, `werkzeuge.html`, `praesentationen.html` — sieben Nachschlag-Seiten im Repo-Root.
+- `formelsammlung.html`, `glossar.html`, `kompetenzen.html`, `clips.html`, `leitprogramme.html`,
+  `simulationen.html`, `werkzeuge.html`, `praesentationen.html` — acht Nachschlag-Seiten im Repo-Root.
 - `simulationen/` und `werkzeuge/` — eigene Seiten neben den Themenseiten, seit 10.10.2026
   streng getrennt: **Simulation** = ein Modell beobachten und seine Grössen verändern,
   **Werkzeug** = eigene Aufgaben oder Daten eingeben bzw. üben (Trainer, Rechner). Je eine
@@ -55,13 +55,15 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   Alle Formeln in MathJax, auch die im Skript erzeugten (`mjHTML`). Selbsttest `scripts/verify_praesentationen.js`
   für alle (Laufzeit, Formelsatz jedes Zustands), ein eigener für jede Präsentation, die rechnet. Anleitung:
   `HOWTO-praesentationen.md`, einzelne Präsentationen in `praesentationen/CLAUDE.md`.
-- `kompetenzen.html` — **Kompetenzmatrix**, seit 28.12.2026 als **Pilot** (GF 3.2 und SP 3.3), nirgends verlinkt und
-  `noindex`. Zwei Teile: Grundlagenfach (`#glf`, blau) und Schwerpunktfach (`#spf`, violett), je Kompetenz des RLP eine Zeile mit
-  Lernen, Üben, Automatisieren, Verknüpfen, drei Stufen mit Prüfaufgabe und Selbsteinschätzung (`localStorage`,
-  `tals-mathe-kompetenzen-v1`). **Generiert** zwischen den Marken: gepflegt werden `scripts/kompetenzen_g<n>.py` und
-  `_s<n>.py` (Regeln in `kompetenzen_daten.py`, Graphen mit `kompetenzen_bild.py`), gebaut mit
-  `python3 scripts/build-kompetenzen.py`; der Pre-Flight prüft `--check`. Freischalten heisst: `noindex` und Pilot-Hinweis weg, Menü
-  «Nachschlagen», Startseite, Suchindex, Link in `rechtliches.html`.
+- `kompetenzen.html` — **Kompetenzmatrix** (seit 28.12.2026, alle 97 Kompetenzen: 48 im Grundlagenfach, 49 im Schwerpunktfach, davon 10
+  TALS-Ergänzung; Menü «Nachschlagen», Knopf neben dem Titel der Startseite). Zwei Teile: `#glf` (blau) und `#spf` (violett); `#tg-g3-2`
+  zeigt ein Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm), `#k-g3-2-1` eine Kompetenz. Je Kompetenz
+  Lernen, Üben («Lernpfad folgt»), Automatisieren, Verknüpfen, drei Stufen mit Prüfaufgabe und die Selbsteinschätzung (`localStorage`,
+  `tals-mathe-kompetenzen-v1`, Schlüssel nie umbenennen). **Generiert** zwischen den MATRIX- und AUSWAHL-Marken: gepflegt werden
+  `scripts/kompetenzen_g1.py` bis `_g5.py` und `_s1.py` bis `_s4b.py` (Regeln in `kompetenzen_daten.py`, Bilder mit `kompetenzen_bild.py`), gebaut
+  mit `python3 scripts/build-kompetenzen.py` (`--nur g4 VORSCHAU.html` prüft eine Datei für sich); der Pre-Flight prüft `--check`. Der Wortlaut kommt aus
+  `.rlp-kompetenzen` der Themenseite. **Verstehen, Anwenden, Übertragen sind unsere Einteilung, nicht die des Lehrplans**: nie «Ziel des
+  Lehrplans» oder «weiterführend» (Auftraggeber, 28.12.2026); braucht Stufe 3 eine weitere Kompetenz, nennt sie das Feld `verbindet`.
 - `kurzserien/` — seit 07.12.2026: 40 gemischte Serien mit Zeitlimit und zwei Übersichten, verlinkt aus
   `werkzeuge.html`, eigenes Aussehen; Einzelheiten am Ende von `werkzeuge/CLAUDE.md`. Nie «Prüfung» nennen.
 - **Einzelne Simulationen und Werkzeuge** (Zweck, Themen, Vorwahl, Besonderheiten) stehen in
@@ -75,8 +77,8 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
 - `leitprogramme/` — Seiten zum selbstständigen Durcharbeiten, je eigenständig mit eigenem `<style>` (vom
   Skelett-Check ausgenommen). **Einzelheiten in `leitprogramme/CLAUDE.md`** — vor jeder Arbeit an einem
   Leitprogramm lesen, auch wenn nur `index.html`, `leitprogramme.html` oder `scripts/lp/` berührt wird.
-  **Ein Leitprogramm hängt an fünf Stellen** (Pille «LP» auf der Indexseite, Kachel in `leitprogramme.html`,
-  `scripts/build-seo.py`, `scripts/build-suchindex.py`, Kasten «🧭 Lieber geführt?» auf der Themenseite);
+  **Ein Leitprogramm hängt an sechs Stellen** (Pille «LP» auf der Indexseite, Kachel in `leitprogramme.html`,
+  `scripts/build-seo.py`, `scripts/build-suchindex.py`, Kasten «🧭 Lieber geführt?» auf der Themenseite, Kompetenzmatrix);
   fehlt eine, ist die Seite unsichtbar oder unauffindbar. Anleitung: `HOWTO-leitprogramme.md`,
   `HOWTO-uebungspruefung.md`; vor der Freischaltung Skill `/lp-pruefung`. Verbindlich: STYLEGUIDE §6.5.
 - `clips/` — Drehbücher, alle vertont. **Einzelheiten in `clips/CLAUDE.md`** — vor jeder Arbeit an Clips lesen.

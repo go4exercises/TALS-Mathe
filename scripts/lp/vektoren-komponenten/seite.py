@@ -617,6 +617,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 Pfeil, Verbindungsvektor, Ortsvektor, Abstand → 1 (Teil d: 3); G2 rechnen und zeichnen, kollinear → 2; G3 Betrag und Einheitsvektor → 3; G4 zerlegen → 5; G5 Polarform → 4; G6 Flugzeug im Wind → 4 und 2 (Differenz)</p>
           <p><b>Noch gezielter — nach Fehlerart:</b> Fuss minus Spitze gerechnet oder Punkt und Vektor verwechselt (G1) → Kapitel 1; Faktor nur auf eine Komponente angewendet, Vorzeichen beim Subtrahieren (G2) → Kapitel 2, Übung «Vielfache kombinieren»; kollinear nicht erkannt (G2) → Kapitel 2, Übung «Kollineare Vektoren»; Komponenten addiert statt Pythagoras, Vorzeichen beim Quadrieren, Einheitsvektor ohne Division (G3) → Kapitel 3; Beträge addiert oder subtrahiert statt Vektoren (G3, G6) → Kapitel 3, Simulation mit Summe; Abstand ohne Verbindungsvektor gerechnet (G1) → Kapitel 3, Übung «Abstand zweier Punkte»; Gleichungen aus den falschen Zahlen gebildet oder Probe fehlt (G4) → Kapitel 5; Sinus und Cosinus vertauscht, Rechner nicht auf Grad (G5, G6) → Kapitel 4, Übung «Von der Polarform zu den Komponenten»; Rechnerwert ohne Quadrantenprüfung übernommen (G5) → Kapitel 4, Übung «Rechnerwert und Quadrant».</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-s4-3">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
       </div>
     </section>'''

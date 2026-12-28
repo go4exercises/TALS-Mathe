@@ -570,6 +570,7 @@ gt = f'''
             <tr><td>0 – 10 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel: G1 → 1 (Teil d: 2); G2 → 2; G3 → 3 (Teil d: 4); G4 → 4; G5 → 5; G6 → 5; G7 → 2 (Teil b: 4).</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-s4-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
       </div>
     </section>'''

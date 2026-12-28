@@ -170,6 +170,7 @@ verschoben oder umbenannt:
 - [ ] Kachel mit Vorschaubild in `simulationen.html` (je Fach), `.ue-leer` entfernt
 - [ ] `build-seo.py` `SEITEN` + zweimal laufen lassen
 - [ ] `build-suchindex.py` `ZUSATZSEITEN` + laufen lassen
+- [ ] Kompetenzmatrix: in `scripts/kompetenzen_g<n>.py` bzw. `_s<n>.py` bei jeder passenden Kompetenz unter `verknuepfen` eingetragen, `python3 scripts/build-kompetenzen.py` gelaufen (dass ein Eintrag fehlt, meldet der Pre-Flight nicht)
 - [ ] Baustein «🧪 Simulation:» im passenden Abschnitt jeder verweisenden Themenseite
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, Render-Check 1280/360 angesehen
 

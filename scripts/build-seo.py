@@ -101,9 +101,7 @@ SEITEN = {
    typ='article', lrt='Kompetenzraster',
    titel='Kompetenzmatrix — was der Lehrplan verlangt und wo du stehst',
    beschreibung='Die Kompetenzen des RLP-BM 2030 in Mathematik, getrennt nach Grundlagenfach und Schwerpunktfach: Lernmaterial, Prüfaufgaben in drei Stufen und Selbsteinschätzung.',
-   themen=['Mathematik', 'Kompetenzen', 'RLP-BM 2030', 'Selbsteinschätzung', 'Berufsmaturität'],
-   # Pilot seit 28.12.2026: nirgends verlinkt; noindex faellt mit der Freischaltung
-   noindex=True),
+   themen=['Mathematik', 'Kompetenzen', 'RLP-BM 2030', 'Selbsteinschätzung', 'Berufsmaturität']),
  'clips.html': dict(
    ort='Nachschlagen · Clips',
    typ='article', lrt='Erklärclip',

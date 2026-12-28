@@ -190,6 +190,7 @@ umstellen.
 - [ ] Rücklink mit Anker auf der Titelfolie, Enter auf Links
 - [ ] Lösungen in `python3` nachgerechnet; bei Rechenkern: `KERN`-Marken und eigener Selbsttest im Pre-Flight
 - [ ] Kachel mit Vorschaubild in `praesentationen.html`, `build-seo.py` (zweimal laufen lassen), `build-suchindex.py`
+- [ ] Kompetenzmatrix: in `scripts/kompetenzen_g<n>.py` bzw. `_s<n>.py` bei jeder passenden Kompetenz unter `lernen` eingetragen, `python3 scripts/build-kompetenzen.py` gelaufen (dass ein Eintrag fehlt, meldet der Pre-Flight nicht), Feld `praesentation`, Ziel `#thema=n`
 - [ ] Baustein «📽 Präsentation:» im Abschnitt jeder Themenseite, mit `target="_blank"`
 - [ ] Absatz in `praesentationen/CLAUDE.md`
 - [ ] Pre-Flight `ALLE CHECKS BESTANDEN`, jede Folie im Browser angesehen

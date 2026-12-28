@@ -1065,6 +1065,8 @@ zweite Treffer führte nur auf eine Seite mit hundertsechzig Clips.
 `build-clips-einbau.py`. Das zweite liest nur `clips.json` und baut selbst nichts; ohne
 den ersten Lauf steht in der Seite die alte Dauer und der alte Kurzbeschrieb.
 
+Trägt der Clip eine Kompetenz, kommt er auch in die **Kompetenzmatrix**: in `scripts/kompetenzen_g<n>.py` bzw. `_s<n>.py` bei jeder passenden Kompetenz unter `lernen` eingetragen, `python3 scripts/build-kompetenzen.py` gelaufen (dass ein Eintrag fehlt, meldet der Pre-Flight nicht), Feld `clips`.
+
 **`build-seo.py` danach**, damit `dateModified` und die Sitemap stimmen. Der Pre-Flight
 warnt, wenn es fehlt.
 

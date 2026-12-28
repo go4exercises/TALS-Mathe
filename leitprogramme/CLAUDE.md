@@ -36,9 +36,10 @@ Pfade sind vom Repo-Root aus gelesen. Bei Widerspruch gilt STYLEGUIDE.md.
     Clip, Musterlösung und Punktezeile. Der ganze Weg vom PDF zur Seite steht in
     **`HOWTO-uebungspruefung.md`**; er hat eigene Fallstricke (verlorene Hoch- und
     Überstriche in der PDF-Extraktion, `"probe": true` an den Clips).
-  **Ein Leitprogramm hängt an fünf Stellen**: Pille «LP» auf der Indexseite, eine Kachel je Leitprogramm in `leitprogramme.html` (führt zum Leitprogramm; darauf je Themenseite ihr Titel und eine Pille mit der Nummer wie `g5.2a`, die zur Themenseite führt; nach Fach und Themenbereich gegliedert, nach Nummer sortiert), Eintrag
+  **Ein Leitprogramm hängt an sechs Stellen**: Pille «LP» auf der Indexseite, eine Kachel je Leitprogramm in `leitprogramme.html` (führt zum Leitprogramm; darauf je Themenseite ihr Titel und eine Pille mit der Nummer wie `g5.2a`, die zur Themenseite führt; nach Fach und Themenbereich gegliedert, nach Nummer sortiert), Eintrag
   in `scripts/build-seo.py` (Sitemap), in `scripts/build-suchindex.py` (Volltext­suche)
-  und ein Kasten «🧭 Lieber geführt?» auf der Themenseite nach den Lernzielen.
+  und ein Kasten «🧭 Lieber geführt?» auf der Themenseite nach den Lernzielen, dazu die Kompetenzmatrix (`scripts/kompetenzen_*.py`,
+  Rückweg «🎯 Meinen Stand einschätzen» am Ende von `.bewertung`).
   Fehlt eine, ist die Seite entweder unsichtbar oder unauffindbar. Die `"probe": true`
   an den Prüfungsclips bleibt davon unberührt — sie hält die Clips aus der Bibliothek,
   nicht die Seite aus der Site.

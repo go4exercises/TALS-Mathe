@@ -450,6 +450,7 @@ gt = f'''
             <tr><td>0 – 10 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2 → 2; G3 → 1 und 2; G4 → 3 (Teile (c) und (d) mit 4); G5 → 3 (Vergleich in (c) mit 4); G6 → 4 (Umrechnung in (c) mit 2)</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-g5-1">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
       </div>
     </section>

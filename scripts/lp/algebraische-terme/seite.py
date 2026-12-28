@@ -514,6 +514,7 @@ gt = f'''
             <tr><td>0 – 9 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2 → 2 (Wertprobe: 1); G3 → 3; G4, G5 → 4 (fehlt die Faktorisierung: 3); G6 → 5. Das Begründen am Flächenbild (Kapitel 2) kommt im Test nicht vor — dafür ist Aufgabe 2c da.</p>
+          <p>🎯 <a href="../kompetenzen.html#tg-g1-3">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
         </div>
       </div>
     </section>'''

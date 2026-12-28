@@ -483,6 +483,21 @@ Das Schema ist **didaktisch begründet**:
 
 ---
 
+## 4.0 Kompetenzmatrix
+
+Alle Teilgebiete stehen in `kompetenzen.html`, getrennt nach Grundlagenfach (Blau) und Schwerpunktfach (Violett). Direkt unter dem Block
+`.rlp-kompetenzen`, ausserhalb des Zitats, steht die Zeile «🎯 Meinen Stand einschätzen» mit dem Link auf ihr Teilgebiet
+(`../kompetenzen.html#tg-g3-2`), ebenso im Leitprogramm am Ende der Bewertung des Gesamttests.
+
+- **Wortlaut und Eigenes sind getrennt.** Der Lehrplan nennt die Kompetenz, aber keine Stufen. Verstehen, Anwenden und Übertragen sind unsere
+  Einteilung, und die Seite sagt das. Darum nie «Ziel des Lehrplans» oder «weiterführend» (Auftraggeber, 28.12.2026).
+- **Die Aufgabe prüft den Wortlaut**, Verb für Verb. Braucht Stufe 3 eine weitere Kompetenz, steht «Verbindet mit GF 3.1-4 …» dabei.
+- **Prüfaufgaben sind neu**, nicht aus Leitprogramm, Gesamttest oder Themenseite. Lösungen beginnen mit dem Ansatz, eine Umformung je Zeile.
+- Bei «auch ohne Hilfsmittel» sind alle drei Aufgaben von Hand lösbar.
+- 3.6 und 4.3d sind als Ergänzung über den Lehrplan hinaus gekennzeichnet (`ergaenzung=True`).
+
+---
+
 ## 4.1 Sub-Split bei umfangreichen RLP-Punkten
 
 Manche RLP-Punkte umfassen so viel Stoff, dass eine einzelne Themenseite nach Master-Schema unhandlich wird (Richtwert: > 1500 HTML-Zeilen oder > 45 Min. Lesezeit). In diesem Fall wird das **RLP-Teilgebiet** auf **zwei oder mehr aufeinanderfolgende Themenseiten** aufgeteilt, die mit Buchstaben-Suffixen `a`, `b`, `c`… nummeriert sind.
