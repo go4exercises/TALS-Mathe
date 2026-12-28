@@ -2242,7 +2242,7 @@ KI-Test: je eine absichtlich fehlerhafte Lösung, bewertet von einem frischen Cl
 - [ ] Derselbe Test mit einer anderen KI (die Lernenden wählen selbst) und mit Fotos einer Handschrift statt Text steht aus.
 
 ### Clip-Abspieler am Handy (28.12.2026)
-Umgesetzt in `scripts/build-clips.py` (Fragekasten unter 600 px Bühnenbreite in echter Grösse, Knopf «Bild zeigen»), 222 Clips neu gebaut; Übertrag nach Physik in `TODO-schwesterprojekt.md` und in der Warteschlange von `scripts/abgleich.py`.
+Umgesetzt in `scripts/build-clips.py` (Fragekasten unter 600 px Bühnenbreite in echter Grösse, Knopf «Bild zeigen»), 222 Clips neu gebaut; in Physik seit 28.12.2026 übernommen (`4c03211`).
 - [ ] Am echten Handy ansehen (gemessen nur in Chromium mit Touch-Emulation). Nach einer falschen Antwort rollt der Kasten zur Rückmeldung; die Kopfzeile ist dann oben angeschnitten.
 - [x] Altlasten, die der Fall K meldete — **behoben 28.12.2026 im Abspieler, ohne neuen Ton**: Der Kasten strafft bei Platznot die Abstände und rückt so weit hoch, dass auch die längste Rückmeldung in der Bühne bleibt (144 Fragen in 77 Clips waren betroffen). Bei 14 Fragen in 9 Clips verdeckte er die linke Hälfte einer Figur in Bühnenbreite (darunter das nicht antippbare Ziel in `g1-2-lp-kontrolle-vorzeichen` Frage 3 und `s3-5-lp-kontrolle-parameter` Frage 4); dort steht er jetzt mit `"kasten": "oben"` über dem Bild. `pruef-fragen --kasten` über alle 222 Clips: K und K2 grün. Bildpunkte unter dem Kasten bei allen 1102 Fragen gemessen: nichts verdeckt.
 - [x] Die eigenen Kastenprüfer `scripts/lp/<name>/kasten.mjs` (geraden-im-raum, kugel, prismen-zylinder, pyramiden-kegel-stuempfe), abgelöst durch K/K2 — gelöscht 28.12.2026.
