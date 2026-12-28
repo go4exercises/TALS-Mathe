@@ -570,8 +570,8 @@ Zwei Fallstricke:
 - **MathJax-Erweiterungen** werden relativ zum Pfad der Startdatei nachgeladen, und
   zwar erst beim Gebrauch. Ein fehlendes Stück fällt darum weder beim Laden noch im
   Pre-Flight auf — nur im Netzwerk-Tab als 404. Was dort liegen muss:
-  `input/tex/extensions/boldsymbol.js` (alle Seiten setzen
-  `loader: { load:['[tex]/boldsymbol'] }`), `input/mml.js` mit `input/mml/`, `a11y/`
+  `input/tex/extensions/boldsymbol.js` (44 der 47 Themenseiten setzen
+  `loader: { load:['[tex]/boldsymbol'] }`; g1-3, g1-4 und g4-0 brauchen es nicht), `input/mml.js` mit `input/mml/`, `a11y/`
   und `sre/mathmaps/` für die Sprachausgabe (der Explorer zieht den MathML-Eingang
   nach) und `output/chtml.js` mit `output/chtml/` für den Renderer-Wechsel. Geprüft
   wird das nur im Browser, nicht statisch.
