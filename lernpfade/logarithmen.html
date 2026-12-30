@@ -108,12 +108,19 @@ MathJax = {
 <script src="../vendor/mathjax/tex-svg.js"></script>
 <style>
 .lpf-anleitung { background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
-.lpf-anleitung p:last-child { margin-bottom: 0; }
-.lpf-tafel { display: table !important; width: 100%; border-collapse: collapse; background: var(--weiss); border: 1px solid var(--linie); margin: 16px 0 6px; font-size: 0.9rem; }
+.lpf-anleitung > :last-child { margin-bottom: 0; }
+.lpf-anleitung > summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
+.lpf-anleitung > summary::-webkit-details-marker { display: none; }
+.lpf-anleitung > summary::after { content: '▸'; margin-left: auto; color: var(--lila); transition: transform 0.15s ease; }
+.lpf-anleitung[open] > summary::after { transform: rotate(90deg); }
+.lpf-anleitung > summary:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 4px; }
+.content .lpf-anleitung h2 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; } .lpf-anleitung[open] > summary { margin-bottom: 10px; }
+.lpf-tafel:not([hidden]) { display: table !important; }
+.lpf-tafel { width: 100%; border-collapse: collapse; background: var(--weiss); border: 1px solid var(--linie); margin: 16px 0 6px; font-size: 0.9rem; }
 .lpf-tafel th, .lpf-tafel td { padding: 8px 10px; border-bottom: 1px solid var(--linie); text-align: center; vertical-align: top; }
 .lpf-tafel thead th { background: var(--lila-hell); color: var(--lila); font-weight: 700; }
 .lpf-tafel th:first-child { text-align: left; font-weight: 600; }
-.lpf-tafel small { display: block; color: var(--tinte-2); font-weight: 400; }
+.lpf-tafel small { display: block; white-space: nowrap; color: var(--tinte-2); font-weight: 400; }
 .lpf-wortlaut { color: var(--tinte-2); font-size: 0.95rem; }
 .lpf-links { background: var(--weiss); border-left: 4px solid var(--blau-rand); border-radius: 6px; padding: 8px 14px; margin: 10px 0 16px; font-size: 0.92rem; }
 .lpf-links b { color: var(--blau); margin-right: 4px; }
@@ -164,11 +171,50 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
 .lpf-rechner code { background: var(--weiss); overflow-wrap: anywhere; }
 .lpf-nb { white-space: nowrap; }
 .lpf-bild { display: block; width: 100%; max-width: 620px; margin: 8px 0; }
+.lpf-leiste { display: grid; gap: 10px; margin: 14px 0 6px; }
+.lpf-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lpf-filter strong { flex: 0 0 104px; } .lpf-hinweis { font-size: 0.86rem; color: var(--tinte-2); flex: 1 1 260px; }
+.lpf-druckkopf, .lpf-tafel[hidden], .lpf-abschnitt[hidden] { display: none !important; }
+.lpf-filter button { font: 600 0.9rem var(--sans); min-height: 40px; padding: 4px 14px; border: 1.5px solid var(--lila); border-radius: 20px; background: var(--weiss); color: var(--lila); cursor: pointer; }
+.lpf-filter button:hover { background: var(--lila-hell); }
+.lpf-filter button[aria-pressed="true"] { background: var(--lila); color: #fff; }
+.lpf-gruppe[hidden], .lpf-leer > :not(h2) { display: none; }
+.lpf-leer::after { content: 'Auf diesem Niveau gibt es hier keine Aufgaben.'; color: var(--tinte-2); }
 @media (max-width: 600px) {
   .lpf-tafel { font-size: 0.8rem; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
   .lpf-nachlesen { margin-left: 0; flex-basis: 100%; }
 }
-@media print { .lpf-knoepfe, .toc-wrap { display: none; } .lpf-aufg { break-inside: avoid; box-shadow: none; } }
+@page { size: A4; margin: 14mm 15mm 16mm; @bottom-right { content: counter(page) ' / ' counter(pages); font: 9pt sans-serif; } }
+@media print {
+  #nav-root, .lpf-knoepfe, .lpf-leiste, .toc-wrap { display: none !important; }
+  .lpf-aufg.block { box-shadow: none; } mjx-container svg g { stroke: none; }   /* sonst druckt der Rand der Breite 0 die Formeln fett */
+  /* Aufgabenblatt (Knopf «Aufgabenblatt drucken»): gewählte Ansicht ohne Lösungen, unter jeder Aufgabe Platz (--platz) */
+  body.lpf-blatt { background: #fff; font-size: 10.5pt; }
+  .lpf-blatt .site-footer, .lpf-blatt .content > :not(.lpf-abschnitt):not(.lpf-druckkopf), .lpf-blatt .lpf-leer,
+  .lpf-blatt .lpf-abschnitt > p, .lpf-blatt .lpf-wortlaut, .lpf-blatt .lpf-links, .lpf-blatt .lpf-stufe small, .lpf-blatt .lpf-res, .lpf-blatt .lpf-weg,
+  .lpf-blatt .lpf-stand { display: none !important; }
+  .lpf-blatt > div:has(> .content), .lpf-blatt .content { display: block; max-width: none; width: auto; margin: 0; padding: 0; }
+  .lpf-blatt .lpf-druckkopf { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 2mm 8mm; border-bottom: 1.5px solid var(--tinte); padding-bottom: 3mm; }
+  .lpf-druckkopf strong { font: 700 17pt var(--serif); } .lpf-druckkopf div { flex-basis: 100%; font-size: 8.3pt; }
+  .lpf-blatt .content h2 { font-size: 14pt; margin: 7mm 0 2mm; } .lpf-blatt .content h3.lpf-stufe { font-size: 12pt; margin: 4mm 0 2mm; }
+  .lpf-blatt h2, .lpf-blatt h3 { break-after: avoid; }
+  /* Die ganze Aufgabe am Stück, danach der Platz: die ersten 45 mm bleiben bei der Aufgabe, der Rest darf auf die nächste Seite laufen */
+  .lpf-blatt .lpf-frage { break-inside: avoid; padding-bottom: min(var(--platz), 45mm); }
+  .lpf-blatt .lpf-aufg::after { content: ''; display: block; height: max(0mm, var(--platz) - 45mm); }
+  .lpf-blatt .lpf-aufg.block { border: 0; border-top: 1px solid var(--linie); border-radius: 0; margin: 0; padding: 4mm 0 0; font-size: 10.5pt; }
+  .lpf-blatt .lpf-nr { background: none; color: var(--tinte); border: 1px solid var(--tinte); } .lpf-blatt .lpf-bst { color: var(--tinte); }
+  .lpf-blatt .lpf-teile { grid-template-columns: repeat(auto-fill, minmax(52mm, 1fr)); gap: 2.5mm 6mm; margin: 2mm 0 0; }
+  .lpf-blatt .lpf-lang:not(:has(.lpf-platz)) { grid-template-columns: minmax(0, 1fr); }
+  .lpf-blatt .lpf-text { overflow: visible; } .lpf-blatt .lpf-antwort { gap: 7mm; }
+  .lpf-blatt .lpf-wahl { border: 0; background: none; color: var(--tinte); opacity: 1; padding: 0; min-height: 0; font-weight: 400; }
+  .lpf-blatt .lpf-wahl::after, .lpf-blatt .lpf-platz::after { content: none; }
+  /* Zuordnen: die Auswahl steht einmal über den Teilaufgaben, bei jeder Teilaufgabe eine leere Linie */
+  .lpf-blatt .content ul.lpf-auswahl { display: flex; gap: 2mm 3mm; margin: 2mm 0 3mm; }
+  .lpf-blatt .lpf-auswahl .lpf-wahl { border: 1px solid var(--linie); border-radius: 1.5mm; padding: 0.8mm 2.5mm; }
+  .lpf-blatt .lpf-platz { border: 0; border-bottom: 1px solid var(--tinte); border-radius: 0; background: none; color: transparent; width: 60mm; height: 6mm; min-height: 0; padding: 0; overflow: hidden; opacity: 1; }
+  .lpf-blatt abbr.lpf-marke { color: var(--tinte); border-color: var(--tinte); }
+  .lpf-blatt .lpf-antwort .lpf-wahl::before { content: ''; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid var(--tinte); margin-right: 2mm; vertical-align: -0.5mm; }
+}
 </style>
 </head>
 <body>
@@ -183,30 +229,54 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
 
 <p class="lead">43 Aufgaben mit 170 Teilaufgaben, von der ersten Umformung bis zu Anwendungen. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg.</p>
 
-<h2 id="anleitung">So arbeitest du</h2>
-<div class="lpf-anleitung">
+<details class="lpf-anleitung">
+  <summary><h2 id="anleitung">So arbeitest du</h2></summary>
   <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Bei «Richtig oder falsch» und beim Zuordnen tippst du die Antwort an und siehst sofort, ob sie stimmt.</p>
-  <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Der <strong>Zusatz</strong> ist freiwillig. Diese vier Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-s1-3">Kompetenzmatrix</a>.</p>
+  <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Der <strong>Zusatz</strong> ist freiwillig. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken.</p>
+  <p>Die Niveaus ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-s1-3">Kompetenzmatrix</a>.</p>
   <p><strong>oHm</strong> heisst «ohne Hilfsmittel»: Diese Aufgaben löst du ohne Taschenrechner und ohne Formelsammlung, so verlangt es der Lehrplan. Bei den übrigen Aufgaben ist beides erlaubt, ausser der Auftrag sagt etwas anderes.</p>
   <p><strong>Vorwissen:</strong> Potenzen mit negativen Exponenten und mit Brüchen im Exponenten, zum Beispiel \(2^{-3} = \frac{1}{8}\) und <span class="lpf-nb">\(9^{\frac{1}{2}} = 3\).</span> Unsicher? <a href="../praesentationen/potenzen.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation Potenzen und Wurzeln&nbsp;<span aria-hidden="true">↗</span></a> · <a href="../schwerpunkt/s1-2-potenzen.html">Themenseite Potenzen</a></p>
   <p><strong>Neu im Thema?</strong> Beginne mit der <a href="../praesentationen/logarithmen.html" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation&nbsp;<span aria-hidden="true">↗</span></a>. Bei jeder Aufgabe steht unter «Nachlesen» das passende Thema daraus. Die Präsentation braucht einen grossen Bildschirm, am Handy hilft die <a href="../schwerpunkt/s1-3-logarithmen.html">Themenseite</a>.</p>
-</div>
-<table class="lpf-tafel">
+</details>
+<table class="lpf-tafel" data-sicht="komp">
   <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th><th scope="col">Zusatz</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><a href="#k1">1.3-1 Begriff und Werte</a></th><td><a href="#kern-1">73</a><small>75 min</small></td><td><a href="#vertiefung-1">8</a><small>20 min</small></td><td><a href="#zusatz-1">2</a><small>10 min</small></td></tr>
-    <tr><th scope="row"><a href="#k2">1.3-2 Logarithmengesetze</a></th><td><a href="#kern-2">33</a><small>45 min</small></td><td><a href="#vertiefung-2">10</a><small>26 min</small></td><td><a href="#zusatz-2">4</a><small>20 min</small></td></tr>
-    <tr><th scope="row"><a href="#k3">1.3-3 Verschiedene Basen</a></th><td><a href="#kern-3">17</a><small>18 min</small></td><td><a href="#vertiefung-3">5</a><small>12 min</small></td><td><a href="#zusatz-3">2</a><small>10 min</small></td></tr>
+    <tr><th scope="row"><a href="#k1">1.3-1 Begriff und Werte</a></th><td><a href="#k1-kern">73</a><small>75 min</small></td><td><a href="#k1-vertiefung">8</a><small>20 min</small></td><td><a href="#k1-zusatz">2</a><small>10 min</small></td></tr>
+    <tr><th scope="row"><a href="#k2">1.3-2 Logarithmengesetze</a></th><td><a href="#k2-kern">33</a><small>45 min</small></td><td><a href="#k2-vertiefung">10</a><small>26 min</small></td><td><a href="#k2-zusatz">4</a><small>20 min</small></td></tr>
+    <tr><th scope="row"><a href="#k3">1.3-3 Verschiedene Basen</a></th><td><a href="#k3-kern">17</a><small>18 min</small></td><td><a href="#k3-vertiefung">5</a><small>12 min</small></td><td><a href="#k3-zusatz">2</a><small>10 min</small></td></tr>
     <tr><th scope="row"><a href="#anwendungen">Anwendungsaufgaben</a></th><td colspan="3"><a href="#anwendungen">16</a><small>62 min</small></td></tr>
   </tbody>
 </table>
+<table class="lpf-tafel" data-sicht="teil" hidden>
+  <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th><th scope="col">Zusatz</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#thema-1">Thema 1: Die Frage nach dem Exponenten</a></th><td><a href="#t1-kern">10</a><small>10 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-2">Thema 2: Drei Zahlen, drei Fragen</a></th><td><a href="#t2-kern">21</a><small>22 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-3">Thema 3: Besondere Werte und Grenzen</a></th><td><a href="#t3-kern">26</a><small>27 min</small></td><td><a href="#t3-vertiefung">6</a><small>15 min</small></td><td><a href="#t3-zusatz">2</a><small>10 min</small></td></tr>
+    <tr><th scope="row"><a href="#thema-4">Thema 4: Drei wichtige Basen: 10, 2 und e</a></th><td><a href="#t4-kern">16</a><small>16 min</small></td><td><a href="#t4-vertiefung">2</a><small>5 min</small></td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-5">Thema 5: Aus Mal wird Plus: der Rechenschieber</a></th><td><a href="#t5-kern">7</a><small>10 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-6">Thema 6: Aus Geteilt wird Minus, aus Hoch wird Mal</a></th><td>–</td><td>–</td><td><a href="#t6-zusatz">2</a><small>10 min</small></td></tr>
+    <tr><th scope="row"><a href="#thema-7">Thema 7: Drei Regeln, die es nicht gibt</a></th><td><a href="#t7-kern">7</a><small>10 min</small></td><td><a href="#t7-vertiefung">5</a><small>13 min</small></td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-8">Thema 8: Terme zerlegen und zusammenfassen</a></th><td><a href="#t8-kern">19</a><small>26 min</small></td><td><a href="#t8-vertiefung">5</a><small>13 min</small></td><td><a href="#t8-zusatz">2</a><small>10 min</small></td></tr>
+    <tr><th scope="row"><a href="#thema-9">Thema 9: Basiswechsel: jede Basis wird rechenbar</a></th><td><a href="#t9-kern">17</a><small>18 min</small></td><td><a href="#t9-vertiefung">5</a><small>12 min</small></td><td><a href="#t9-zusatz">2</a><small>10 min</small></td></tr>
+    <tr><th scope="row"><a href="#anwendungen">Anwendungsaufgaben</a></th><td colspan="3"><a href="#anwendungen">16</a><small>62 min</small></td></tr>
+  </tbody>
+</table>
+<div class="lpf-leiste">
+  <div class="lpf-filter" role="group" aria-label="Aufgaben nach Niveau filtern"><strong>Niveau:</strong> <button type="button" data-filter="alle" aria-pressed="true"><span>Alle</span> (43)</button><button type="button" data-filter="kern" aria-pressed="false"><span>Kern</span> (25)</button><button type="button" data-filter="vertiefung" aria-pressed="false"><span>Vertiefung</span> (7)</button><button type="button" data-filter="zusatz" aria-pressed="false"><span>Zusatz</span> (4)</button><button type="button" data-filter="anwendung" aria-pressed="false"><span>Anwendung</span> (7)</button></div>
+  <div class="lpf-filter" role="group" aria-label="Aufgaben ordnen"><strong>Ordnen nach:</strong> <button type="button" data-ordnung="teil" aria-pressed="false">Teilkapitel</button><button type="button" data-ordnung="komp" aria-pressed="true">Kompetenz</button></div>
+  <div class="lpf-filter"><button type="button" class="lpf-druck">Aufgabenblatt drucken</button><span class="lpf-hinweis">Druckt die gewählte Ansicht ohne Lösungen, mit Platz zum Lösen. Für ein PDF im Druckfenster «Als PDF speichern» wählen.</span></div>
+</div>
+<div class="lpf-druckkopf"><strong>Lernpfad Logarithmen</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · oHm: ohne Hilfsmittel lösen · Lösungen: mathe.begreifbar.ch/lernpfade/logarithmen.html</div></div>
 
-<h2 id="k1">1.3-1 Begriff und Werte</h2>
+<div class="lpf-abschnitt" data-sicht="komp">
+<h2 id="k1" data-anker="k1">1.3-1 Begriff und Werte</h2>
 <p class="lpf-wortlaut"><strong>Kompetenz:</strong> eine Exponentialgleichung in die entsprechende Logarithmusgleichung umformen und umgekehrt: \(a^x = b \Longleftrightarrow x = \log_a(b)\) mit \(a, b \in \mathbb{R}^+,\ a \neq 1\) <span class="ohm">auch ohne Hilfsmittel</span></p>
 <div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=1" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Die Frage nach dem Exponenten&nbsp;<span aria-hidden="true">↗</span></a>, <a href="../praesentationen/logarithmen.html#thema=2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Drei Zahlen, drei Fragen&nbsp;<span aria-hidden="true">↗</span></a>, <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Besondere Werte und Grenzen&nbsp;<span aria-hidden="true">↗</span></a> · Themenseite: <a href="../schwerpunkt/s1-3-logarithmen.html#definition">Definition des Logarithmus</a></div>
-<h3 class="lpf-stufe" id="kern-1">Kernaufgaben <small>14 Aufgaben, 73 Teilaufgaben · etwa 75 Minuten</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-k1" aria-labelledby="t-k1">
-  <div class="lpf-kopf"><span class="lpf-nr">K1</span><h4 id="t-k1">Aussagen prüfen</h4>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="k1-kern">
+<h3 class="lpf-stufe" id="k1-kern">Kernaufgaben <small>14 Aufgaben, 73 Teilaufgaben · etwa 75 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-k1" data-komp="k1-kern" data-teil="t3-kern" style="--platz:50mm" aria-labelledby="t-k1">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K1</span><h4 id="t-k1">Aussagen prüfen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Richtig oder falsch? Begründe oder nenne ein Gegenbeispiel.</p>
   <div class="lpf-teile lpf-lang">
@@ -215,7 +285,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Für jede erlaubte Basis \(a\) ist <span class="lpf-nb">\(\log_a(a) = 0\).</span></div><div class="lpf-antwort" role="group" aria-label="Antwort zu c)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">Die Zahl \(0\) hat zu keiner erlaubten Basis einen Logarithmus.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu d)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">Ist der Wert von \(\log_6(b)\) negativ, so ist auch \(b\) negativ.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu e)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Das ist die Definition: <span class="lpf-nb">\(7^x = 12 \iff x = \log_7(12)\).</span><div class="lpf-fazit">Resultat: Richtig</div></div></div>
@@ -225,8 +295,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">Negativ ist der Exponent, nicht die Potenz. Gegenbeispiel: \(\log_6(b) = -1\) heisst <span class="lpf-nb">\(b = 6^{-1} = \frac{1}{6}\).</span> Der Wert ist negativ, wenn \(b\) zwischen \(0\) und \(1\) liegt.<div class="lpf-fazit">Resultat: Falsch</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k2" aria-labelledby="t-k2">
-  <div class="lpf-kopf"><span class="lpf-nr">K2</span><h4 id="t-k2">Andere Schreibweise</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k2" data-komp="k1-kern" data-teil="t2-kern" style="--platz:46mm" aria-labelledby="t-k2">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K2</span><h4 id="t-k2">Andere Schreibweise</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Schreib als Logarithmusgleichung.</p>
   <div class="lpf-teile">
@@ -235,7 +305,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(10^{-5} = 0.00001\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\lg(0.00001) = -5\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(64^{\frac{1}{3}} = 4\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\log_{64}(4) = \frac{1}{3}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(e^x = 20\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = \ln(20)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k2">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k2">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 2&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Basis \(2\) bleibt Basis, der Exponent \(10\) steht allein.</div></div>
@@ -245,8 +315,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">Zur Basis \(e\) schreibt man \(\ln\) statt <span class="lpf-nb">\(\log_e\).</span> Der gesuchte Exponent ist <span class="lpf-nb">\(x\).</span><div class="lpf-fazit">Resultat: \(x = \ln(20)\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k3" aria-labelledby="t-k3">
-  <div class="lpf-kopf"><span class="lpf-nr">K3</span><h4 id="t-k3">Zurück übersetzen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k3" data-komp="k1-kern" data-teil="t2-kern" style="--platz:44mm" aria-labelledby="t-k3">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K3</span><h4 id="t-k3">Zurück übersetzen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Schreib als Potenzgleichung.</p>
   <div class="lpf-teile">
@@ -255,7 +325,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_{49}(7) = \frac{1}{2}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(49^{\frac{1}{2}} = 7\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{0.5}(0.125) = 3\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(0.5^3 = 0.125\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\ln(x) = 2.5\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = e^{2.5}\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k3">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k3">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 2&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Basis \(7\) bleibt Basis, der Wert \(2\) ist der Exponent.<div class="lpf-fazit">Resultat: \(7^2 = 49\)</div></div></div>
@@ -265,8 +335,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">\(\ln\) hat die Basis <span class="lpf-nb">\(e\),</span> der Exponent ist <span class="lpf-nb">\(2.5\).</span><div class="lpf-fazit">Resultat: \(x = e^{2.5}\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k4" aria-labelledby="t-k4">
-  <div class="lpf-kopf"><span class="lpf-nr">K4</span><h4 id="t-k4">Werte bestimmen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k4" data-komp="k1-kern" data-teil="t1-kern" style="--platz:31mm" aria-labelledby="t-k4">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K4</span><h4 id="t-k4">Werte bestimmen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme den Wert.</p>
   <div class="lpf-teile">
@@ -275,7 +345,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_{17}(17)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(1\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{12}(1)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(0\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\log_{20}(8000)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(3\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k4">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k4">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=1" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 1&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(13^2 = 169\)<div class="lpf-fazit">Resultat: \(2\)</div></div></div>
@@ -285,8 +355,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">\(20^3 = 2^3 \cdot 10^3 = 8000\)<div class="lpf-fazit">Resultat: \(3\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k5" aria-labelledby="t-k5">
-  <div class="lpf-kopf"><span class="lpf-nr">K5</span><h4 id="t-k5">Brüche im Logarithmus</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k5" data-komp="k1-kern" data-teil="t1-kern" style="--platz:42mm" aria-labelledby="t-k5">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K5</span><h4 id="t-k5">Brüche im Logarithmus</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme den Wert.</p>
   <div class="lpf-teile">
@@ -295,7 +365,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_{20}(0.05)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-1\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{\frac{1}{2}}\!\left(\frac{1}{32}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(5\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\log_{\frac{1}{3}}(81)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-4\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k5">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k5">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=1" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 1&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(6^{-2} = \frac{1}{6^2} = \frac{1}{36}\)<div class="lpf-fazit">Resultat: \(-2\)</div></div></div>
@@ -305,8 +375,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">Der negative Exponent kehrt den Bruch um: \(\left(\frac{1}{3}\right)^{-4} = 3^4 = 81\)<div class="lpf-fazit">Resultat: \(-4\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k6" aria-labelledby="t-k6">
-  <div class="lpf-kopf"><span class="lpf-nr">K6</span><h4 id="t-k6">Zehnerlogarithmen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k6" data-komp="k1-kern" data-teil="t4-kern" style="--platz:41mm" aria-labelledby="t-k6">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K6</span><h4 id="t-k6">Zehnerlogarithmen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme den Wert.</p>
   <div class="lpf-teile">
@@ -315,7 +385,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\lg\!\left(\frac{1}{10\,000}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-4\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\lg\!\left(\sqrt[3]{10}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{3}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\lg(0.1^6)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-6\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k6">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k6">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 4&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Gefragt ist der Exponent zur Basis <span class="lpf-nb">\(10\),</span> und der steht schon da.<div class="lpf-fazit">Resultat: \(12\)</div></div></div>
@@ -325,8 +395,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">\(0.1^6 = (10^{-1})^6 = 10^{-6}\)<div class="lpf-fazit">Resultat: \(-6\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k7" aria-labelledby="t-k7">
-  <div class="lpf-kopf"><span class="lpf-nr">K7</span><h4 id="t-k7">Natürliche Logarithmen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k7" data-komp="k1-kern" data-teil="t4-kern" style="--platz:40mm" aria-labelledby="t-k7">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K7</span><h4 id="t-k7">Natürliche Logarithmen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme den Wert.</p>
   <div class="lpf-teile">
@@ -335,7 +405,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\ln(e^{-0.4})\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-0.4\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\ln\!\left(\sqrt[3]{e}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{3}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\ln\!\left(\frac{1}{\sqrt[4]{e}}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-\frac{1}{4}\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k7">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k7">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 4&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(\ln\) fragt nach dem Exponenten zur Basis <span class="lpf-nb">\(e\).</span><div class="lpf-fazit">Resultat: \(8\)</div></div></div>
@@ -345,8 +415,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">\(\frac{1}{\sqrt[4]{e}} = \frac{1}{e^{\frac{1}{4}}} = e^{-\frac{1}{4}}\)<div class="lpf-fazit">Resultat: \(-\frac{1}{4}\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k8" aria-labelledby="t-k8">
-  <div class="lpf-kopf"><span class="lpf-nr">K8</span><h4 id="t-k8">Grosse Basis, kleine Zahl</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k8" data-komp="k1-kern" data-teil="t3-kern" style="--platz:34mm" aria-labelledby="t-k8">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K8</span><h4 id="t-k8">Grosse Basis, kleine Zahl</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme den Wert als Bruch.</p>
   <div class="lpf-teile">
@@ -354,7 +424,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_{125}(5)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{3}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_{64}(2)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{6}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{1\,000\,000}(10)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{6}\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k8">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k8">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(25^{\frac{1}{2}} = \sqrt{25} = 5\)<div class="lpf-fazit">Resultat: \(\frac{1}{2}\)</div></div></div>
@@ -363,8 +433,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln"><span class="lpf-nb">\(1\,000\,000 = 10^6\),</span> also \(1\,000\,000^{\frac{1}{6}} = 10\)<div class="lpf-fazit">Resultat: \(\frac{1}{6}\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-v1" aria-labelledby="t-v1">
-  <div class="lpf-kopf"><span class="lpf-nr">K9</span><h4 id="t-v1">Gebrochene Werte</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k8b" data-komp="k1-kern" data-teil="t3-kern" style="--platz:97mm" aria-labelledby="t-k8b">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K9</span><h4 id="t-k8b">Gebrochene Werte</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme den Wert als Bruch.</p>
   <div class="lpf-teile">
@@ -372,8 +442,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_{81}\!\left(\frac{1}{9}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-\frac{1}{2}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_{32}\!\left(\frac{1}{2}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-\frac{1}{5}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{\frac{1}{9}}(27)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-\frac{3}{2}\)</div></div></div>
-  </div>
-  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k8b">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k8b">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Ansatz: <span class="lpf-nb">\(16^x = 32\).</span> Beide Zahlen sind Potenzen von <span class="lpf-nb">\(2\):</span>\[ 2^{4x} = 2^5 \]\[ 4x = 5 \]\[ x = \frac{5}{4} \]</div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln"><span class="lpf-nb">\(81^{\frac{1}{2}} = 9\),</span> der Kehrwert braucht den negativen Exponenten: \(81^{-\frac{1}{2}} = \frac{1}{9}\)<div class="lpf-fazit">Resultat: \(-\frac{1}{2}\)</div></div></div>
@@ -381,8 +451,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Ansatz: <span class="lpf-nb">\(\left(\frac{1}{9}\right)^x = 27\).</span> Beide Zahlen sind Potenzen von <span class="lpf-nb">\(3\):</span>\[ 3^{-2x} = 3^3 \]\[ -2x = 3 \]\[ x = -\frac{3}{2} \]</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k9" aria-labelledby="t-k9">
-  <div class="lpf-kopf"><span class="lpf-nr">K10</span><h4 id="t-k9">Buchstaben als Basis</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k9" data-komp="k1-kern" data-teil="t3-kern" style="--platz:40mm" aria-labelledby="t-k9">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K10</span><h4 id="t-k9">Buchstaben als Basis</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme den Wert. Es gilt \(a \gt 0\) und <span class="lpf-nb">\(a \neq 1\).</span></p>
   <div class="lpf-teile">
@@ -391,7 +461,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_a\!\left(\sqrt[3]{a^2}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{2}{3}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_a\!\left(a^2 \cdot \sqrt{a}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{5}{2}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\log_a\!\left(\frac{1}{a^{-7}}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(7\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k9">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k9">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Gefragt ist der Exponent, der aus \(a\) die Zahl \(a^6\) macht.<div class="lpf-fazit">Resultat: \(6\)</div></div></div>
@@ -401,8 +471,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">\(\frac{1}{a^{-7}} = a^7\)<div class="lpf-fazit">Resultat: \(7\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k10" aria-labelledby="t-k10">
-  <div class="lpf-kopf"><span class="lpf-nr">K11</span><h4 id="t-k10">Zuordnen: Wie gross ist der Wert?</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k10" data-komp="k1-kern" data-teil="t3-kern" style="--platz:24mm" aria-labelledby="t-k10">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K11</span><h4 id="t-k10">Zuordnen: Wie gross ist der Wert?</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Welche Beschreibung passt? Entscheide, ohne den Wert zu berechnen. Eine Beschreibung darf mehrmals vorkommen.</p>
   <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0">nicht definiert</button></li><li><button type="button" class="lpf-wahl" data-wert="1">kleiner als \(0\)</button></li><li><button type="button" class="lpf-wahl" data-wert="2">gleich \(0\)</button></li><li><button type="button" class="lpf-wahl" data-wert="3">zwischen \(0\) und \(1\)</button></li><li><button type="button" class="lpf-wahl" data-wert="4">gleich \(1\)</button></li><li><button type="button" class="lpf-wahl" data-wert="5">grösser als \(1\)</button></li></ul><p class="lpf-stand" role="status"></p></div>
@@ -415,7 +485,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">f)</span><div class="lpf-text">\(\log_{0.3}(0.3)\)</div><div class="lpf-antwort" data-richtig="4"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu f) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">gleich \(1\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">g)</span><div class="lpf-text">\(\log_{0.5}(0.9)\)</div><div class="lpf-antwort" data-richtig="3"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu g) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">zwischen \(0\) und \(1\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">h)</span><div class="lpf-text">\(\log_{0.2}(6)\)</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu h) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">kleiner als \(0\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k10">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k10">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(18^0 = 1\)<div class="lpf-fazit">Resultat: gleich \(0\)</div></div></div>
@@ -428,8 +498,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">h)</span><div class="lpf-formeln">Bei einer Basis zwischen \(0\) und \(1\) gibt erst ein negativer Exponent mehr als <span class="lpf-nb">\(1\),</span> zum Beispiel <span class="lpf-nb">\(0.2^{-1} = 5\).</span><div class="lpf-fazit">Resultat: kleiner als \(0\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k11" aria-labelledby="t-k11">
-  <div class="lpf-kopf"><span class="lpf-nr">K12</span><h4 id="t-k11">Unbekannte in der Klammer</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k11" data-komp="k1-kern" data-teil="t2-kern" style="--platz:38mm" aria-labelledby="t-k11">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K12</span><h4 id="t-k11">Unbekannte in der Klammer</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme <span class="lpf-nb">\(x\).</span></p>
   <div class="lpf-teile">
@@ -438,7 +508,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_8(x) = -2\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = \frac{1}{64}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{144}(x) = \frac{1}{2}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = 12\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\log_{\frac{1}{2}}(x) = -6\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = 64\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k11">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k11">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 2&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(x = 15^2 = 225\)</div></div>
@@ -448,8 +518,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">\(x = \left(\frac{1}{2}\right)^{-6} = 2^6 = 64\)</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k12" aria-labelledby="t-k12">
-  <div class="lpf-kopf"><span class="lpf-nr">K13</span><h4 id="t-k12">Unbekannte als Basis</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k12" data-komp="k1-kern" data-teil="t2-kern" style="--platz:53mm" aria-labelledby="t-k12">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K13</span><h4 id="t-k12">Unbekannte als Basis</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Bestimme <span class="lpf-nb">\(x\).</span></p>
   <div class="lpf-teile">
@@ -459,7 +529,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_x(6) = \frac{1}{2}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = 36\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\log_x\!\left(\frac{1}{16}\right) = -2\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = 4\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">f)</span><div class="lpf-text">\(\log_x\!\left(\frac{1}{1000}\right) = 3\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(x = \frac{1}{10}\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k12">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k12">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 2&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln"><span class="lpf-nb">\(x^2 = 400\),</span> also <span class="lpf-nb">\(x = 20\).</span> Die Lösung \(-20\) fällt weg, eine Basis ist positiv.</div></div>
@@ -470,8 +540,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">f)</span><div class="lpf-formeln">\(x^3 = \frac{1}{1000} = \left(\frac{1}{10}\right)^3\)<div class="lpf-fazit">Resultat: \(x = \frac{1}{10}\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k13" aria-labelledby="t-k13">
-  <div class="lpf-kopf"><span class="lpf-nr">K14</span><h4 id="t-k13">Mit dem Rechner</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k13" data-komp="k1-kern" data-teil="t4-kern" style="--platz:55mm" aria-labelledby="t-k13">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K14</span><h4 id="t-k13">Mit dem Rechner</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-1</span></div>
   <p>Berechne auf drei Dezimalen.</p>
   <div class="lpf-teile">
@@ -481,7 +551,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\ln(0.6)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-0.511\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\lg(4.2 \cdot 10^{15})\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(15.623\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">f)</span><div class="lpf-text">\(\ln(-8)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">nicht definiert</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k13">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k13">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 4&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Der Zehnerlogarithmus \(\lg\) heisst auf dem Rechner log.<br><span class="lpf-rechner">Rechner: <code>log(75)</code> zeigt <code>1.875061263</code></span><div class="lpf-fazit">Resultat: \(1.875\)</div></div></div>
@@ -492,24 +562,26 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">f)</span><div class="lpf-formeln">Der Rechner meldet einen Fehler: \(e^x\) ist immer positiv und wird nie <span class="lpf-nb">\(-8\).</span><div class="lpf-fazit">Resultat: nicht definiert</div></div></div>
   </div>
 </article>
+</div>
 <div class="lpf-links"><b>Lieber mit einem Werkzeug üben?</b> <a href="../werkzeuge/gesetzetrainer.html#bereich=logarithmen">Gesetzetrainer: Logarithmen</a></div>
-<h3 class="lpf-stufe" id="vertiefung-1">Vertiefung <small>3 Aufgaben, 8 Teilaufgaben · etwa 20 Minuten</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-v2" aria-labelledby="t-v2">
-  <div class="lpf-kopf"><span class="lpf-nr">V1</span><h4 id="t-v2">Der Grösse nach</h4>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="k1-vertiefung">
+<h3 class="lpf-stufe" id="k1-vertiefung">Vertiefung <small>3 Aufgaben, 8 Teilaufgaben · etwa 20 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-v2" data-komp="k1-vertiefung" data-teil="t4-vertiefung" style="--platz:53mm" aria-labelledby="t-v2">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V1</span><h4 id="t-v2">Der Grösse nach</h4>
     <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Ordne die Zahlen aufsteigend.</p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text"><span class="lpf-nb">\(4\);</span> <span class="lpf-nb">\(\log_2(30)\);</span> <span class="lpf-nb">\(2\);</span> <span class="lpf-nb">\(\log_5(90)\);</span> <span class="lpf-nb">\(\lg(4000)\);</span> \(3\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(2\);</span> <span class="lpf-nb">\(\log_5(90)\);</span> <span class="lpf-nb">\(3\);</span> <span class="lpf-nb">\(\lg(4000)\);</span> <span class="lpf-nb">\(4\);</span> \(\log_2(30)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text"><span class="lpf-nb">\(-1\);</span> <span class="lpf-nb">\(\log_2(0.1)\);</span> <span class="lpf-nb">\(-4\);</span> <span class="lpf-nb">\(\lg(0.02)\);</span> <span class="lpf-nb">\(\log_3(0.01)\);</span> <span class="lpf-nb">\(\log_5(0.3)\);</span> \(-2\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(\log_3(0.01)\);</span> <span class="lpf-nb">\(-4\);</span> <span class="lpf-nb">\(\log_2(0.1)\);</span> <span class="lpf-nb">\(-2\);</span> <span class="lpf-nb">\(\lg(0.02)\);</span> <span class="lpf-nb">\(-1\);</span> \(\log_5(0.3)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v2">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v2">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 4&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Jeden Logarithmus zwischen zwei ganze Zahlen legen:<br>\(5^2 = 25 \lt 90 \lt 125 = 5^3\) heisst: \(\log_5(90)\) liegt zwischen \(2\) und <span class="lpf-nb">\(3\).</span><br>\(10^3 = 1000 \lt 4000 \lt 10\,000 = 10^4\) heisst: \(\lg(4000)\) liegt zwischen \(3\) und <span class="lpf-nb">\(4\).</span><br>\(2^4 = 16 \lt 30 \lt 32 = 2^5\) heisst: \(\log_2(30)\) liegt zwischen \(4\) und <span class="lpf-nb">\(5\).</span><div class="lpf-fazit">Resultat: <span class="lpf-nb">\(2\);</span> <span class="lpf-nb">\(\log_5(90)\);</span> <span class="lpf-nb">\(3\);</span> <span class="lpf-nb">\(\lg(4000)\);</span> <span class="lpf-nb">\(4\);</span> \(\log_2(30)\)</div></div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Mit Brüchen vergleichen:<br>\(3^{-5} = \frac{1}{243} \lt 0.01 \lt \frac{1}{81} = 3^{-4}\) heisst: \(\log_3(0.01)\) liegt zwischen \(-5\) und <span class="lpf-nb">\(-4\).</span><br>\(2^{-4} = 0.0625 \lt 0.1 \lt 0.125 = 2^{-3}\) heisst: \(\log_2(0.1)\) liegt zwischen \(-4\) und <span class="lpf-nb">\(-3\).</span><br>\(10^{-2} = 0.01 \lt 0.02 \lt 0.1 = 10^{-1}\) heisst: \(\lg(0.02)\) liegt zwischen \(-2\) und <span class="lpf-nb">\(-1\).</span><br>\(5^{-1} = 0.2 \lt 0.3 \lt 1 = 5^0\) heisst: \(\log_5(0.3)\) liegt zwischen \(-1\) und <span class="lpf-nb">\(0\).</span><div class="lpf-fazit">Resultat: <span class="lpf-nb">\(\log_3(0.01)\);</span> <span class="lpf-nb">\(-4\);</span> <span class="lpf-nb">\(\log_2(0.1)\);</span> <span class="lpf-nb">\(-2\);</span> <span class="lpf-nb">\(\lg(0.02)\);</span> <span class="lpf-nb">\(-1\);</span> \(\log_5(0.3)\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-v3" aria-labelledby="t-v3">
-  <div class="lpf-kopf"><span class="lpf-nr">V2</span><h4 id="t-v3">Logarithmus im Exponenten</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-v3" data-komp="k1-vertiefung" data-teil="t3-vertiefung" style="--platz:115mm" aria-labelledby="t-v3">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V2</span><h4 id="t-v3">Logarithmus im Exponenten</h4>
     <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Berechne.</p>
   <div class="lpf-teile">
@@ -517,7 +589,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(e^{-\ln(4)}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{4}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(5^{2 + \log_5(4)}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(100\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(9^{\log_3(4)}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(16\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v3">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v3">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Eine Differenz im Exponenten gehört zu einem Quotienten:\[ 10^{2 - \lg(8)} = \frac{10^2}{10^{\lg(8)}} \]\(\lg(8)\) ist der Exponent, der aus \(10\) die Zahl \(8\) macht:\[ \frac{100}{8} = 12.5 \]</div></div>
@@ -526,50 +598,56 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Die Basis zuerst als Potenz von \(3\) schreiben:\[ 9^{\log_3(4)} = \left(3^2\right)^{\log_3(4)} \]Die Reihenfolge der Exponenten darf man tauschen:\[ \left(3^{\log_3(4)}\right)^2 = 4^2 = 16 \]</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-v4" aria-labelledby="t-v4">
-  <div class="lpf-kopf"><span class="lpf-nr">V3</span><h4 id="t-v4">Erlaubte Zahlen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-v4" data-komp="k1-vertiefung" data-teil="t3-vertiefung" style="--platz:88mm" aria-labelledby="t-v4">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V3</span><h4 id="t-v4">Erlaubte Zahlen</h4>
     <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Welche Zahlen darf man für \(x\) einsetzen (Definitionsmenge)? Löse danach die Gleichung.</p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(\lg(40 - 3x) = 2\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Erlaubt sind alle <span class="lpf-nb">\(x \lt \frac{40}{3}\);</span> \(x = -20\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_5(x^2 - 11) = 2\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Erlaubt sind alle \(x \lt -\sqrt{11}\) und alle <span class="lpf-nb">\(x \gt \sqrt{11}\);</span> \(x = -6\) oder \(x = 6\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v4">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v4">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Klammer muss positiv sein: <span class="lpf-nb">\(40 - 3x \gt 0\),</span> also <span class="lpf-nb">\(x \lt \frac{40}{3}\).</span><br>Mit der Definition des Logarithmus:\[ 40 - 3x = 10^2 \]\[ -3x = 60 \]\[ x = -20 \]\(-20\) ist erlaubt. Eine negative Zahl für \(x\) stört nicht, nur die Klammer muss positiv sein.<div class="lpf-fazit">Resultat: Erlaubt sind alle <span class="lpf-nb">\(x \lt \frac{40}{3}\);</span> \(x = -20\)</div></div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Die Klammer muss positiv sein: <span class="lpf-nb">\(x^2 \gt 11\).</span> Das stimmt für \(x \gt \sqrt{11}\) und für <span class="lpf-nb">\(x \lt -\sqrt{11}\).</span><br>Mit der Definition des Logarithmus:\[ x^2 - 11 = 5^2 \]\[ x^2 = 36 \]\[ x = -6 \text{ oder } x = 6 \]Beide sind erlaubt, denn <span class="lpf-nb">\(\sqrt{11} \approx 3.3\).</span><div class="lpf-fazit">Resultat: Erlaubt sind alle \(x \lt -\sqrt{11}\) und alle <span class="lpf-nb">\(x \gt \sqrt{11}\);</span> \(x = -6\) oder \(x = 6\)</div></div></div>
   </div>
 </article>
-<h3 class="lpf-stufe" id="zusatz-1">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-z1" aria-labelledby="t-z1">
-  <div class="lpf-kopf"><span class="lpf-nr">Z1</span><h4 id="t-z1">Verschachtelte Terme</h4>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="k1-zusatz">
+<h3 class="lpf-stufe" id="k1-zusatz">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-z1" data-komp="k1-zusatz" data-teil="t3-zusatz" style="--platz:83mm" aria-labelledby="t-z1">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">Z1</span><h4 id="t-z1">Verschachtelte Terme</h4>
     <span class="lpf-marke">Zusatz</span><span class="lpf-marke">1.3-1</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Vereinfache so weit wie möglich. Es gilt <span class="lpf-nb">\(a, b \gt 0\),</span> <span class="lpf-nb">\(a \neq 1\),</span> <span class="lpf-nb">\(b \neq 1\),</span> und \(n\) ist eine natürliche Zahl ab <span class="lpf-nb">\(2\).</span></p>
   <div class="lpf-teile">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(\log_a\!\left(\log_b\!\left(b^{(a^n)}\right)\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(n\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_{a^2}\!\left(a \cdot \sqrt[n]{a}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{n + 1}{2n}\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-z1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-z1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 3&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Von innen nach aussen. Der innere Logarithmus fragt nach dem Exponenten zur Basis <span class="lpf-nb">\(b\):</span>\[ \log_b\!\left(b^{(a^n)}\right) = a^n \]Der äussere fragt nach dem Exponenten zur Basis <span class="lpf-nb">\(a\):</span>\[ \log_a(a^n) = n \]</div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Ansatz: Mit welchem Exponenten \(x\) wird aus \(a^2\) die Zahl in der Klammer?\[ \left(a^2\right)^x = a \cdot a^{\frac{1}{n}} \]\[ a^{2x} = a^{1 + \frac{1}{n}} \]\[ 2x = 1 + \frac{1}{n} = \frac{n + 1}{n} \]\[ x = \frac{n + 1}{2n} \]</div></div>
   </div>
 </article>
+</div>
 <div class="lpf-links"><b>Verknüpfen</b> <a href="../schwerpunkt/s1-3-logarithmen.html#anim-potenz-leiter">Zehnerpotenz-Leiter</a> · <a href="../schwerpunkt/s3-4b-logarithmusfunktionen.html#anim-spiegelung">Logarithmuskurve als Spiegelbild</a></div>
+</div>
 
-<h2 id="k2">1.3-2 Logarithmengesetze</h2>
+<div class="lpf-abschnitt" data-sicht="komp">
+<h2 id="k2" data-anker="k2">1.3-2 Logarithmengesetze</h2>
 <p class="lpf-wortlaut"><strong>Kompetenz:</strong> die Logarithmengesetze bei Berechnungen sowie bei Umformungen anwenden <span class="ohm">auch ohne Hilfsmittel</span></p>
 <div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=5" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Rechenschieber: Mal wird Plus&nbsp;<span aria-hidden="true">↗</span></a>, <a href="../praesentationen/logarithmen.html#thema=7" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Drei Regeln, die es nicht gibt&nbsp;<span aria-hidden="true">↗</span></a>, <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Terme zerlegen und zusammenfassen&nbsp;<span aria-hidden="true">↗</span></a> · Themenseite: <a href="../schwerpunkt/s1-3-logarithmen.html#logarithmengesetze">Logarithmengesetze</a></div>
-<h3 class="lpf-stufe" id="kern-2">Kernaufgaben <small>7 Aufgaben, 33 Teilaufgaben · etwa 45 Minuten</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-k14" aria-labelledby="t-k14">
-  <div class="lpf-kopf"><span class="lpf-nr">K15</span><h4 id="t-k14">Aussagen prüfen</h4>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="k2-kern">
+<h3 class="lpf-stufe" id="k2-kern">Kernaufgaben <small>7 Aufgaben, 33 Teilaufgaben · etwa 45 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-k14" data-komp="k2-kern" data-teil="t7-kern" style="--platz:30mm" aria-labelledby="t-k14">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K15</span><h4 id="t-k14">Aussagen prüfen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Gilt die Aussage für alle \(u, v \gt 0\) mit <span class="lpf-nb">\(u \gt v\)?</span> Begründe oder nenne ein Gegenbeispiel.</p>
   <div class="lpf-teile">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(\lg(u) \cdot \lg(v) = \lg(u \cdot v)\)</div><div class="lpf-antwort" role="group" aria-label="Antwort zu a)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\lg(u^3) = 3 \cdot \lg(u)\)</div><div class="lpf-antwort" role="group" aria-label="Antwort zu b)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\lg(u) - \lg(v) = \lg(u - v)\)</div><div class="lpf-antwort" role="group" aria-label="Antwort zu c)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k14">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k14">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=7" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 7&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Mit \(u = 1000\) und \(v = 10\) steht links <span class="lpf-nb">\(3 \cdot 1 = 3\),</span> rechts <span class="lpf-nb">\(\lg(10\,000) = 4\).</span> Richtig ist <span class="lpf-nb">\(\lg(u) + \lg(v) = \lg(u \cdot v)\).</span><div class="lpf-fazit">Resultat: Falsch</div></div></div>
@@ -577,15 +655,15 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Mit \(u = 100\) und \(v = 10\) steht links <span class="lpf-nb">\(2 - 1 = 1\),</span> rechts <span class="lpf-nb">\(\lg(90) \approx 1.95\).</span> Richtig ist <span class="lpf-nb">\(\lg(u) - \lg(v) = \lg\!\left(\frac{u}{v}\right)\).</span><div class="lpf-fazit">Resultat: Falsch</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k15" aria-labelledby="t-k15">
-  <div class="lpf-kopf"><span class="lpf-nr">K16</span><h4 id="t-k15">Summen und Differenzen berechnen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k15" data-komp="k2-kern" data-teil="t5-kern" style="--platz:26mm" aria-labelledby="t-k15">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K16</span><h4 id="t-k15">Summen und Differenzen berechnen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Berechne.</p>
   <div class="lpf-teile">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(\log_6(12) + \log_6(3)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(2\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_2(80) - \log_2(5)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(4\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(3\lg(2) + \lg(125)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(3\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k15">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k15">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=5" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 5&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(\log_6(12 \cdot 3) = \log_6(36) = 2\)</div></div>
@@ -593,8 +671,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">\(\lg(2^3) + \lg(125) = \lg(8 \cdot 125) = \lg(1000) = 3\)</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k16" aria-labelledby="t-k16">
-  <div class="lpf-kopf"><span class="lpf-nr">K17</span><h4 id="t-k16">Werte verrechnen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k16" data-komp="k2-kern" data-teil="t5-kern" style="--platz:75mm" aria-labelledby="t-k16">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K17</span><h4 id="t-k16">Werte verrechnen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Berechne.</p>
   <div class="lpf-teile">
@@ -602,7 +680,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\frac{1}{2}\log_5(625) - 4\log_{\frac{1}{2}}(8)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(14\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\ln\!\left(\sqrt{e^7}\right) + \ln\!\left(\frac{1}{e}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{5}{2}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_2\!\left(\sqrt[3]{32}\right) \cdot \log_{12}(1728)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(5\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k16">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k16">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=5" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 5&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Aus der Differenz wird ein Quotient: \(\lg\!\left(\frac{700}{0.7}\right) = \lg(1000) = 3\)</div></div>
@@ -611,8 +689,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">\(\sqrt[3]{32} = 2^{\frac{5}{3}}\) und <span class="lpf-nb">\(1728 = 12^3\):</span>\[ \frac{5}{3} \cdot 3 = 5 \]Für ein Produkt von zwei Logarithmen gibt es kein Gesetz. Darum zuerst die Werte bestimmen.</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k17" aria-labelledby="t-k17">
-  <div class="lpf-kopf"><span class="lpf-nr">K18</span><h4 id="t-k17">Zuordnen: Was ist gleich gross?</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k17" data-komp="k2-kern" data-teil="t7-kern" style="--platz:12mm" aria-labelledby="t-k17">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K18</span><h4 id="t-k17">Zuordnen: Was ist gleich gross?</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Welcher Term aus der Auswahl ist für alle \(x \gt 0\) gleich gross? Zwei Terme bleiben übrig.</p>
   <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0">\(100\lg(x)\)</button></li><li><button type="button" class="lpf-wahl" data-wert="1">\(\lg(x) - 2\)</button></li><li><button type="button" class="lpf-wahl" data-wert="2">\(\frac{1}{2}\lg(x)\)</button></li><li><button type="button" class="lpf-wahl" data-wert="3">\(2\lg(x)\)</button></li><li><button type="button" class="lpf-wahl" data-wert="4">\(2 + \lg(x)\)</button></li><li><button type="button" class="lpf-wahl" data-wert="5">\(\lg(x) \cdot \lg(x)\)</button></li></ul><p class="lpf-stand" role="status"></p></div>
@@ -621,7 +699,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\lg(x^2)\)</div><div class="lpf-antwort" data-richtig="3"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu b) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(2\lg(x)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\lg\!\left(\frac{x}{100}\right)\)</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu c) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\lg(x) - 2\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\lg\!\left(\sqrt{x}\right)\)</div><div class="lpf-antwort" data-richtig="2"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu d) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{2}\lg(x)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k17">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k17">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=7" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 7&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(\lg(100x) = \lg(100) + \lg(x) = 2 + \lg(x)\)<br>Ein Faktor in der Klammer wird zu einem Summanden, nicht zu einem Faktor.</div></div>
@@ -630,8 +708,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">\(\lg\!\left(\sqrt{x}\right) = \lg\!\left(x^{\frac{1}{2}}\right) = \frac{1}{2}\lg(x)\)</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k18" aria-labelledby="t-k18">
-  <div class="lpf-kopf"><span class="lpf-nr">K19</span><h4 id="t-k18">Zerlegen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k18" data-komp="k2-kern" data-teil="t8-kern" style="--platz:130mm" aria-labelledby="t-k18">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K19</span><h4 id="t-k18">Zerlegen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Zerlege so weit wie möglich. Alle Variablen sind positiv.</p>
   <div class="lpf-teile">
@@ -642,7 +720,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\lg(x^2 z^5)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(2\lg(x) + 5\lg(z)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">f)</span><div class="lpf-text">\(\ln\!\left(\frac{x^3}{2y}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(3\ln(x) - \ln(2) - \ln(y)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">g)</span><div class="lpf-text">\(\lg\!\left(\sqrt{x^3 y}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{3}{2}\lg(x) + \frac{1}{2}\lg(y)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k18">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k18">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 8&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Der Logarithmus eines Produkts ist die Summe der Logarithmen.<div class="lpf-fazit">Resultat: \(\log_3(7) + \log_3(x)\)</div></div></div>
@@ -654,8 +732,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">g)</span><div class="lpf-formeln">Die Wurzel als Potenz schreiben, der Exponent gilt für das ganze Produkt:\[ \lg\!\left(\left(x^3 y\right)^{\frac{1}{2}}\right) = \frac{1}{2}\lg(x^3 y) \]\[ = \frac{1}{2}\left(3\lg(x) + \lg(y)\right) \]\[ = \frac{3}{2}\lg(x) + \frac{1}{2}\lg(y) \]</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k19" aria-labelledby="t-k19">
-  <div class="lpf-kopf"><span class="lpf-nr">K20</span><h4 id="t-k19">Zusammenfassen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k19" data-komp="k2-kern" data-teil="t8-kern" style="--platz:149mm" aria-labelledby="t-k19">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K20</span><h4 id="t-k19">Zusammenfassen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Schreib als einen einzigen Logarithmus. Alle Variablen sind positiv.</p>
   <div class="lpf-teile">
@@ -667,7 +745,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">f)</span><div class="lpf-text">\(4\log_3(a) - \log_3(b) - \log_3(c)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\log_3\!\left(\frac{a^4}{bc}\right)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">g)</span><div class="lpf-text">\(\frac{3}{4}\lg(x) - \frac{1}{2}\lg(y)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\lg\!\left(\frac{\sqrt[4]{x^3}}{\sqrt{y}}\right)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">h)</span><div class="lpf-text">\(2 + \log_3(x) - \frac{1}{2}\log_3(y)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\log_3\!\left(\frac{9x}{\sqrt{y}}\right)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k19">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k19">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 8&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Aus der Summe wird ein Produkt in der Klammer.<div class="lpf-fazit">Resultat: \(\lg(3x)\)</div></div></div>
@@ -680,8 +758,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">h)</span><div class="lpf-formeln">Auch die Zahl \(2\) als Logarithmus zur Basis \(3\) schreiben: <span class="lpf-nb">\(2 = \log_3(3^2) = \log_3(9)\).</span>\[ \log_3(9) + \log_3(x) - \log_3\!\left(\sqrt{y}\right) \]\[ = \log_3\!\left(\frac{9x}{\sqrt{y}}\right) \]</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k20" aria-labelledby="t-k20">
-  <div class="lpf-kopf"><span class="lpf-nr">K21</span><h4 id="t-k20">Alles zusammen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k20" data-komp="k2-kern" data-teil="t8-kern" style="--platz:123mm" aria-labelledby="t-k20">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K21</span><h4 id="t-k20">Alles zusammen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Vereinfache und schreib als einen einzigen Logarithmus. Alle Variablen sind positiv, <span class="lpf-nb">\(a \neq 1\).</span></p>
   <div class="lpf-teile lpf-lang">
@@ -689,7 +767,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(2\left(\lg(x) - 3\lg(y)\right) + 7\lg(y)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\lg(x^2 y)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_a(x^2 y) - 2\left(\log_a(x) - 1\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\log_a(a^2 y)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{11}(121) \cdot \left(\lg(x) + 4\lg(y) - 2\lg(xy)\right) + 3\lg(xy)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\lg(x y^7)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k20">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k20">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 8&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(\log_5(125) = 3\) ist eine Zahl:\[ 3\lg(x) - 2\lg(x) = \lg(x) \]</div></div>
@@ -698,17 +776,19 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Mit \(\lg(xy) = \lg(x) + \lg(y)\) wird die Klammer zu <span class="lpf-nb">\(-\lg(x) + 2\lg(y)\).</span> Dazu ist <span class="lpf-nb">\(\log_{11}(121) = 2\):</span>\[ 2\left(-\lg(x) + 2\lg(y)\right) + 3\left(\lg(x) + \lg(y)\right) \]\[ = \lg(x) + 7\lg(y) = \lg(x y^7) \]</div></div>
   </div>
 </article>
+</div>
 <div class="lpf-links"><b>Lieber mit einem Werkzeug üben?</b> <a href="../werkzeuge/gesetzetrainer.html#bereich=logarithmen">Gesetzetrainer: Logarithmen</a></div>
-<h3 class="lpf-stufe" id="vertiefung-2">Vertiefung <small>3 Aufgaben, 10 Teilaufgaben · etwa 26 Minuten</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-v5" aria-labelledby="t-v5">
-  <div class="lpf-kopf"><span class="lpf-nr">V4</span><h4 id="t-v5">Wurzeln und Brüche</h4>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="k2-vertiefung">
+<h3 class="lpf-stufe" id="k2-vertiefung">Vertiefung <small>3 Aufgaben, 10 Teilaufgaben · etwa 26 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-v5" data-komp="k2-vertiefung" data-teil="t8-vertiefung" style="--platz:93mm" aria-labelledby="t-v5">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V4</span><h4 id="t-v5">Wurzeln und Brüche</h4>
     <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Zerlege so weit wie möglich. Alle Variablen sind positiv, <span class="lpf-nb">\(a \neq 1\).</span></p>
   <div class="lpf-teile">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(\log_2\!\left(\frac{\sqrt[3]{x}}{16y^2}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{3}\log_2(x) - 4 - 2\log_2(y)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\lg\!\left(\left(\frac{10x}{y^2}\right)^3\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(3 + 3\lg(x) - 6\lg(y)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_a\!\left(\sqrt[4]{\frac{a^3}{b}}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{3}{4} - \frac{1}{4}\log_a(b)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v5">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v5">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 8&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Der ganze Nenner wird abgezogen:\[ \log_2\!\left(x^{\frac{1}{3}}\right) - \left(\log_2(16) + \log_2(y^2)\right) \]\[ = \frac{1}{3}\log_2(x) - 4 - 2\log_2(y) \]</div></div>
@@ -716,8 +796,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">\[ \frac{1}{4}\log_a\!\left(\frac{a^3}{b}\right) = \frac{1}{4}\left(\log_a(a^3) - \log_a(b)\right) \]Mit <span class="lpf-nb">\(\log_a(a^3) = 3\):</span>\[ \frac{1}{4}\left(3 - \log_a(b)\right) = \frac{3}{4} - \frac{1}{4}\log_a(b) \]</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-v6" aria-labelledby="t-v6">
-  <div class="lpf-kopf"><span class="lpf-nr">V5</span><h4 id="t-v6">Geht es noch weiter?</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-v6" data-komp="k2-vertiefung" data-teil="t7-vertiefung" style="--platz:117mm" aria-labelledby="t-v6">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V5</span><h4 id="t-v6">Geht es noch weiter?</h4>
     <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Zerlege so weit wie möglich. Geht es nicht, begründe. Es gilt \(x \gt 4\) und <span class="lpf-nb">\(y \gt 0\).</span></p>
   <div class="lpf-teile">
@@ -726,7 +806,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_2(x^2 - 16)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\log_2(x + 4) + \log_2(x - 4)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\lg(x^2 + 6x + 9)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(2\lg(x + 3)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\ln\!\left(\frac{x^2 - x}{x^2 + 1}\right)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\ln(x) + \ln(x - 1) - \ln(x^2 + 1)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v6">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v6">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=7" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 7&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Ausklammern macht aus der Summe ein Produkt:\[ \lg\!\left(5(x + y)\right) = \lg(5) + \lg(x + y) \]\(\lg(x + y)\) lässt sich nicht weiter zerlegen.</div></div>
@@ -736,64 +816,70 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">Der Zähler lässt sich faktorisieren, der Nenner nicht:\[ \ln\!\left(\frac{x(x - 1)}{x^2 + 1}\right) \]\[ = \ln(x) + \ln(x - 1) - \ln(x^2 + 1) \]</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-v7" aria-labelledby="t-v7">
-  <div class="lpf-kopf"><span class="lpf-nr">V6</span><h4 id="t-v7">Ein einziger Logarithmus</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-v7" data-komp="k2-vertiefung" data-teil="t8-vertiefung" style="--platz:42mm" aria-labelledby="t-v7">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V6</span><h4 id="t-v7">Ein einziger Logarithmus</h4>
     <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Schreib als einen einzigen Logarithmus und vereinfache. Es gilt <span class="lpf-nb">\(x \gt 3\).</span></p>
   <div class="lpf-teile">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(\lg(x^2 - 9) - \lg(x - 3)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\lg(x + 3)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\ln(x^2 + 10x + 25) - \ln(x^2 + 5x)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\ln\!\left(\frac{x + 5}{x}\right)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v7">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v7">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 8&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Als Quotient schreiben, dann den Zähler faktorisieren und kürzen:\[ \lg\!\left(\frac{(x + 3)(x - 3)}{x - 3}\right) = \lg(x + 3) \]</div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Zähler und Nenner faktorisieren und kürzen:\[ \ln\!\left(\frac{(x + 5)^2}{x(x + 5)}\right) = \ln\!\left(\frac{x + 5}{x}\right) \]</div></div>
   </div>
 </article>
-<h3 class="lpf-stufe" id="zusatz-2">Zusatz <small>2 Aufgaben, 4 Teilaufgaben · etwa 20 Minuten · freiwillig</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-z2" aria-labelledby="t-z2">
-  <div class="lpf-kopf"><span class="lpf-nr">Z2</span><h4 id="t-z2">Allgemein begründen</h4>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="k2-zusatz">
+<h3 class="lpf-stufe" id="k2-zusatz">Zusatz <small>2 Aufgaben, 4 Teilaufgaben · etwa 20 Minuten · freiwillig</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-z2" data-komp="k2-zusatz" data-teil="t8-zusatz" style="--platz:93mm" aria-labelledby="t-z2">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">Z2</span><h4 id="t-z2">Allgemein begründen</h4>
     <span class="lpf-marke">Zusatz</span><span class="lpf-marke">1.3-2</span><abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr></div>
   <p>Zeige, dass die Gleichung für alle erlaubten Zahlen gilt.</p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(u^{\log_a(v)} = v^{\log_a(u)}\) für \(a, u, v \gt 0\) und \(a \neq 1\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Beide Seiten haben den Logarithmus <span class="lpf-nb">\(\log_a(u) \cdot \log_a(v)\).</span></div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_a\!\left(x - \sqrt{x^2 - 1}\right) = -\log_a\!\left(x + \sqrt{x^2 - 1}\right)\) für <span class="lpf-nb">\(x \gt 1\),</span> \(a \gt 0\) und \(a \neq 1\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Die Summe der beiden Logarithmen ist <span class="lpf-nb">\(0\).</span></div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-z2">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-z2">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 8&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Von beiden Seiten den Logarithmus zur Basis \(a\) bilden und die Exponenten nach vorne holen:\[ \log_a\!\left(u^{\log_a(v)}\right) = \log_a(v) \cdot \log_a(u) \]\[ \log_a\!\left(v^{\log_a(u)}\right) = \log_a(u) \cdot \log_a(v) \]Die Logarithmen sind gleich. Zu jedem Logarithmus gehört nur eine Zahl, also sind auch die beiden Potenzen gleich.<br>Probe mit <span class="lpf-nb">\(a = 10\),</span> <span class="lpf-nb">\(u = 100\),</span> <span class="lpf-nb">\(v = 1000\):</span> \(100^3 = 1\,000\,000\) und \(1000^2 = 1\,000\,000\)<div class="lpf-fazit">Resultat: Beide Seiten haben den Logarithmus <span class="lpf-nb">\(\log_a(u) \cdot \log_a(v)\).</span></div></div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Beide Logarithmen addieren, das gibt ein Produkt in der Klammer:\[ \log_a\!\left(\left(x - \sqrt{x^2 - 1}\right)\left(x + \sqrt{x^2 - 1}\right)\right) \]Das ist die Differenz zweier Quadrate:\[ x^2 - (x^2 - 1) = 1 \]\[ \log_a(1) = 0 \]Die Summe ist <span class="lpf-nb">\(0\),</span> also ist der eine Logarithmus das Negative des anderen.<div class="lpf-fazit">Resultat: Die Summe der beiden Logarithmen ist <span class="lpf-nb">\(0\).</span></div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-z3" aria-labelledby="t-z3">
-  <div class="lpf-kopf"><span class="lpf-nr">Z3</span><h4 id="t-z3">Zu gross für die Anzeige</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-z3" data-komp="k2-zusatz" data-teil="t6-zusatz" style="--platz:71mm" aria-labelledby="t-z3">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">Z3</span><h4 id="t-z3">Zu gross für die Anzeige</h4>
     <span class="lpf-marke">Zusatz</span><span class="lpf-marke">1.3-2</span></div>
   <p>Schreib in wissenschaftlicher Schreibweise <span class="lpf-nb">\(m \cdot 10^k\),</span> \(m\) auf zwei Dezimalen.</p>
   <div class="lpf-teile">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(7^{500}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(3.54 \cdot 10^{422}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(6^{(6^6)}\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(2.66 \cdot 10^{36305}\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-z3">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-z3">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=6" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 6&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Der Rechner kann die Zahl nicht anzeigen, ihren Logarithmus schon:\[ \lg(7^{500}) = 500 \cdot \lg(7) \approx 422.54902 \]<span class="lpf-rechner">Rechner: <code>500×log(7)</code> zeigt <code>422.54902</code></span><br>Zurück zur Potenz, ganze Zahl und Rest trennen:\[ 7^{500} \approx 10^{422.54902} = 10^{0.54902} \cdot 10^{422} \]<span class="lpf-rechner">Rechner: <code>10^(0.54902)</code> zeigt <code>3.540136436</code></span><div class="lpf-fazit">Resultat: \(3.54 \cdot 10^{422}\)</div></div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Zuerst der Exponent: <span class="lpf-nb">\(6^6 = 46\,656\).</span>\[ \lg(6^{46\,656}) = 46\,656 \cdot \lg(6) \approx 36\,305.42474 \]<span class="lpf-rechner">Rechner: <code>46656×log(6)</code> zeigt <code>36305.42474</code></span><br>\[ 6^{(6^6)} \approx 10^{0.42474} \cdot 10^{36\,305} \]<span class="lpf-rechner">Rechner: <code>10^(0.42474)</code> zeigt <code>2.659132635</code></span><div class="lpf-fazit">Resultat: \(2.66 \cdot 10^{36305}\)</div></div></div>
   </div>
 </article>
+</div>
 <div class="lpf-links"><b>Verknüpfen</b> <a href="../schwerpunkt/s1-3-logarithmen.html#anim-rechenschieber">Rechenschieber</a> · <a href="../schwerpunkt/s2-2b-exponential-logarithmische-gleichungen.html#anim-scheinloesung">Gleichungen mit Logarithmen</a></div>
+</div>
 
-<h2 id="k3">1.3-3 Verschiedene Basen</h2>
+<div class="lpf-abschnitt" data-sicht="komp">
+<h2 id="k3" data-anker="k3">1.3-3 Verschiedene Basen</h2>
 <p class="lpf-wortlaut"><strong>Kompetenz:</strong> Terme mit Logarithmen zu verschiedenen Basen umformen und berechnen</p>
 <div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Jede Basis wird rechenbar&nbsp;<span aria-hidden="true">↗</span></a>, <a href="../praesentationen/logarithmen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Die Basen 10, 2 und e&nbsp;<span aria-hidden="true">↗</span></a> · Themenseite: <a href="../schwerpunkt/s1-3-logarithmen.html#basiswechsel">Basiswechsel</a></div>
-<h3 class="lpf-stufe" id="kern-3">Kernaufgaben <small>4 Aufgaben, 17 Teilaufgaben · etwa 18 Minuten</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-k21" aria-labelledby="t-k21">
-  <div class="lpf-kopf"><span class="lpf-nr">K22</span><h4 id="t-k21">Nur lg oder ln</h4>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="k3-kern">
+<h3 class="lpf-stufe" id="k3-kern">Kernaufgaben <small>4 Aufgaben, 17 Teilaufgaben · etwa 18 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-k21" data-komp="k3-kern" data-teil="t9-kern" style="--platz:28mm" aria-labelledby="t-k21">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K22</span><h4 id="t-k21">Nur lg oder ln</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-3</span></div>
   <p>Schreib in a) und b) nur mit <span class="lpf-nb">\(\lg\),</span> in c) nur mit <span class="lpf-nb">\(\ln\).</span> Alle Variablen sind positiv, <span class="lpf-nb">\(a \neq 1\).</span></p>
   <div class="lpf-teile">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(\log_5(18)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{\lg(18)}{\lg(5)}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_8(x)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{\lg(x)}{\lg(8)}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_a(3)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{\ln(3)}{\ln(a)}\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k21">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k21">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Zahl aus der Klammer steht oben, die alte Basis unten.<div class="lpf-fazit">Resultat: \(\frac{\lg(18)}{\lg(5)}\)</div></div></div>
@@ -801,8 +887,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Auch eine Variable als Basis kommt in den Nenner. Ihr Logarithmus ist nicht <span class="lpf-nb">\(0\),</span> weil \(a \neq 1\) ist.<div class="lpf-fazit">Resultat: \(\frac{\ln(3)}{\ln(a)}\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k22" aria-labelledby="t-k22">
-  <div class="lpf-kopf"><span class="lpf-nr">K23</span><h4 id="t-k22">Verschiedene Basen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k22" data-komp="k3-kern" data-teil="t9-kern" style="--platz:67mm" aria-labelledby="t-k22">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K23</span><h4 id="t-k22">Verschiedene Basen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-3</span></div>
   <p>Berechne auf drei Dezimalen.</p>
   <div class="lpf-teile">
@@ -812,7 +898,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_6(0.3)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-0.672\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">\(\log_{1.02}(1.5)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(20.475\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">f)</span><div class="lpf-text">\(\log_{0.9}(0.4)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(8.697\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k22">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k22">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(\log_2(9) = \frac{\lg(9)}{\lg(2)}\)<br><span class="lpf-rechner">Rechner: <code>log(9)÷log(2)</code> zeigt <code>3.169925001</code></span><br>Nicht log(9÷2) eingeben: Das wäre <span class="lpf-nb">\(\lg(9) - \lg(2)\).</span><div class="lpf-fazit">Resultat: \(3.170\)</div></div></div>
@@ -823,8 +909,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">f)</span><div class="lpf-formeln">\(\log_{0.9}(0.4) = \frac{\lg(0.4)}{\lg(0.9)}\)<br><span class="lpf-rechner">Rechner: <code>log(0.4)÷log(0.9)</code> zeigt <code>8.696718369</code></span><br>Positiv, weil Basis und Zahl beide zwischen \(0\) und \(1\) liegen.<div class="lpf-fazit">Resultat: \(8.697\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k23" aria-labelledby="t-k23">
-  <div class="lpf-kopf"><span class="lpf-nr">K24</span><h4 id="t-k23">Lage und Wert</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k23" data-komp="k3-kern" data-teil="t9-kern" style="--platz:43mm" aria-labelledby="t-k23">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K24</span><h4 id="t-k23">Lage und Wert</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-3</span></div>
   <p>Zwischen welchen zwei benachbarten ganzen Zahlen liegt der Wert? Entscheide ohne Rechner. Berechne ihn dann auf zwei Dezimalen.</p>
   <div class="lpf-teile">
@@ -832,7 +918,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_5(700)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(4.07\),</span> zwischen \(4\) und \(5\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_2(0.2)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(-2.32\),</span> zwischen \(-3\) und \(-2\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_{0.5}(12)\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(-3.58\),</span> zwischen \(-4\) und \(-3\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k23">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k23">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(3^4 = 81 \lt 100 \lt 243 = 3^5\)<br><span class="lpf-rechner">Rechner: <code>log(100)÷log(3)</code> zeigt <code>4.191806549</code></span><div class="lpf-fazit">Resultat: <span class="lpf-nb">\(4.19\),</span> zwischen \(4\) und \(5\)</div></div></div>
@@ -841,8 +927,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">\(0.5^{-3} = 8 \lt 12 \lt 16 = 0.5^{-4}\)<br>Bei einer Basis zwischen \(0\) und \(1\) wird die Potenz grösser, wenn der Exponent kleiner wird.<br><span class="lpf-rechner">Rechner: <code>log(12)÷log(0.5)</code> zeigt <code>-3.584962501</code></span><div class="lpf-fazit">Resultat: <span class="lpf-nb">\(-3.58\),</span> zwischen \(-4\) und \(-3\)</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-k24" aria-labelledby="t-k24">
-  <div class="lpf-kopf"><span class="lpf-nr">K25</span><h4 id="t-k24">Aussagen prüfen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-k24" data-komp="k3-kern" data-teil="t9-kern" style="--platz:40mm" aria-labelledby="t-k24">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K25</span><h4 id="t-k24">Aussagen prüfen</h4>
     <span class="lpf-marke">Kern</span><span class="lpf-marke">1.3-3</span></div>
   <p>Richtig oder falsch? Begründe ohne Rechner.</p>
   <div class="lpf-teile lpf-lang">
@@ -850,7 +936,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">\(\log_4(10)\) ist grösser als <span class="lpf-nb">\(\log_3(10)\),</span> weil \(4\) grösser ist als <span class="lpf-nb">\(3\).</span></div><div class="lpf-antwort" role="group" aria-label="Antwort zu b)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">\(\log_4(9) = \log_2(3)\)</div><div class="lpf-antwort" role="group" aria-label="Antwort zu c)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(\log_6(11) \cdot \log_{11}(6) = 1\)</div><div class="lpf-antwort" role="group" aria-label="Antwort zu d)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k24">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k24">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Richtig ist <span class="lpf-nb">\(\log_3(8) = \frac{\lg(8)}{\lg(3)}\),</span> ein Quotient von zwei Logarithmen. \(\lg(8 : 3)\) ist die Differenz <span class="lpf-nb">\(\lg(8) - \lg(3)\).</span> Auch Schätzen hilft: <span class="lpf-nb">\(\log_3(8) \gt 1\),</span> aber <span class="lpf-nb">\(\lg(8 : 3) \lt 1\).</span><div class="lpf-fazit">Resultat: Falsch</div></div></div>
@@ -859,10 +945,12 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">\[ \frac{\lg(11)}{\lg(6)} \cdot \frac{\lg(6)}{\lg(11)} = 1 \]Basis und Zahl zu tauschen gibt den Kehrwert.<div class="lpf-fazit">Resultat: Richtig</div></div></div>
   </div>
 </article>
+</div>
 <div class="lpf-links"><b>Lieber mit einem Werkzeug üben?</b> <a href="../werkzeuge/gesetzetrainer.html#bereich=logarithmen">Gesetzetrainer: Logarithmen</a></div>
-<h3 class="lpf-stufe" id="vertiefung-3">Vertiefung <small>1 Aufgabe, 5 Teilaufgaben · etwa 12 Minuten</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-v8" aria-labelledby="t-v8">
-  <div class="lpf-kopf"><span class="lpf-nr">V7</span><h4 id="t-v8">Vorgegebene Basis</h4>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="k3-vertiefung">
+<h3 class="lpf-stufe" id="k3-vertiefung">Vertiefung <small>1 Aufgabe, 5 Teilaufgaben · etwa 12 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-v8" data-komp="k3-vertiefung" data-teil="t9-vertiefung" style="--platz:114mm" aria-labelledby="t-v8">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V7</span><h4 id="t-v8">Vorgegebene Basis</h4>
     <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">1.3-3</span></div>
   <p>Schreib mit Logarithmen zur angegebenen Basis und vereinfache. Es gilt \(x \gt 0\) und <span class="lpf-nb">\(x \neq 1\).</span></p>
   <div class="lpf-teile">
@@ -871,7 +959,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text"><span class="lpf-nb">\(\log_{\frac{1}{5}}(x)\),</span> Basis \(5\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(-\log_5(x)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text"><span class="lpf-nb">\(\log_x(7)\),</span> Basis \(7\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{1}{\log_7(x)}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text"><span class="lpf-nb">\(\log_4(8x^3)\),</span> Basis \(2\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\frac{3}{2} + \frac{3}{2}\log_2(x)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v8">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v8">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\[ \log_9(x) = \frac{\log_3(x)}{\log_3(9)} = \frac{\log_3(x)}{2} \]<div class="lpf-fazit">Resultat: \(\frac{1}{2}\log_3(x)\)</div></div></div>
@@ -881,105 +969,207 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">\[ \log_4(8x^3) = \frac{\log_2(8x^3)}{\log_2(4)} \]\[ = \frac{\log_2(8) + 3\log_2(x)}{2} \]\[ = \frac{3 + 3\log_2(x)}{2} = \frac{3}{2} + \frac{3}{2}\log_2(x) \]</div></div>
   </div>
 </article>
-<h3 class="lpf-stufe" id="zusatz-3">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
-<article class="block block-aufg lpf-aufg" id="aufg-z4" aria-labelledby="t-z4">
-  <div class="lpf-kopf"><span class="lpf-nr">Z4</span><h4 id="t-z4">Mehrere Basen, ein Logarithmus</h4>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="k3-zusatz">
+<h3 class="lpf-stufe" id="k3-zusatz">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-z4" data-komp="k3-zusatz" data-teil="t9-zusatz" style="--platz:93mm" aria-labelledby="t-z4">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">Z4</span><h4 id="t-z4">Mehrere Basen, ein Logarithmus</h4>
     <span class="lpf-marke">Zusatz</span><span class="lpf-marke">1.3-3</span></div>
   <p>Schreib als einen einzigen Logarithmus zur angegebenen Basis. Alle Variablen sind positiv, <span class="lpf-nb">\(a \neq 1\).</span></p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text"><span class="lpf-nb">\(\log_2(x) - \log_4(y) + \log_8(z^3)\),</span> Basis \(2\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\log_2\!\left(\frac{xz}{\sqrt{y}}\right)\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text"><span class="lpf-nb">\(\log_a(x) + \log_{a^2}(y) + \log_{\frac{1}{a}}(z)\),</span> Basis \(a\)</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(\log_a\!\left(\frac{x\sqrt{y}}{z}\right)\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-z4">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-z4">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Jeden Summanden zur Basis \(2\) schreiben:\[ \log_4(y) = \frac{\log_2(y)}{2} = \log_2\!\left(\sqrt{y}\right) \]\[ \log_8(z^3) = \frac{3\log_2(z)}{3} = \log_2(z) \]Zusammenfassen:\[ \log_2(x) - \log_2\!\left(\sqrt{y}\right) + \log_2(z) = \log_2\!\left(\frac{xz}{\sqrt{y}}\right) \]</div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Die Nenner beim Basiswechsel sind \(\log_a(a^2) = 2\) und <span class="lpf-nb">\(\log_a\!\left(\frac{1}{a}\right) = -1\):</span>\[ \log_{a^2}(y) = \frac{\log_a(y)}{2} = \log_a\!\left(\sqrt{y}\right) \]\[ \log_{\frac{1}{a}}(z) = -\log_a(z) \]Zusammenfassen:\[ \log_a(x) + \log_a\!\left(\sqrt{y}\right) - \log_a(z) = \log_a\!\left(\frac{x\sqrt{y}}{z}\right) \]</div></div>
   </div>
 </article>
+</div>
 <div class="lpf-links"><b>Verknüpfen</b> <a href="../schwerpunkt/s1-3-logarithmen.html#anim-basiswechsel">Basiswechsel-Labor</a> · <a href="../schwerpunkt/s3-4b-logarithmusfunktionen.html#anim-radiokarbon">Alter bestimmen mit Radiokohlenstoff</a></div>
+</div>
 
-<h2 id="anwendungen">Anwendungsaufgaben</h2>
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-1">Thema 1: Die Frage nach dem Exponenten</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=1" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 1&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t1-kern">
+<h3 class="lpf-stufe" id="t1-kern">Kernaufgaben <small>2 Aufgaben, 10 Teilaufgaben · etwa 10 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-2">Thema 2: Drei Zahlen, drei Fragen</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=2" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 2&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t2-kern">
+<h3 class="lpf-stufe" id="t2-kern">Kernaufgaben <small>4 Aufgaben, 21 Teilaufgaben · etwa 22 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-3">Thema 3: Besondere Werte und Grenzen</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=3" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 3&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t3-kern">
+<h3 class="lpf-stufe" id="t3-kern">Kernaufgaben <small>5 Aufgaben, 26 Teilaufgaben · etwa 27 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t3-vertiefung">
+<h3 class="lpf-stufe" id="t3-vertiefung">Vertiefung <small>2 Aufgaben, 6 Teilaufgaben · etwa 15 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="t3-zusatz">
+<h3 class="lpf-stufe" id="t3-zusatz">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-4">Thema 4: Drei wichtige Basen: 10, 2 und e</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 4&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t4-kern">
+<h3 class="lpf-stufe" id="t4-kern">Kernaufgaben <small>3 Aufgaben, 16 Teilaufgaben · etwa 16 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t4-vertiefung">
+<h3 class="lpf-stufe" id="t4-vertiefung">Vertiefung <small>1 Aufgabe, 2 Teilaufgaben · etwa 5 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-5">Thema 5: Aus Mal wird Plus: der Rechenschieber</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=5" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 5&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t5-kern">
+<h3 class="lpf-stufe" id="t5-kern">Kernaufgaben <small>2 Aufgaben, 7 Teilaufgaben · etwa 10 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-6">Thema 6: Aus Geteilt wird Minus, aus Hoch wird Mal</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=6" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 6&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="t6-zusatz">
+<h3 class="lpf-stufe" id="t6-zusatz">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-7">Thema 7: Drei Regeln, die es nicht gibt</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=7" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 7&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t7-kern">
+<h3 class="lpf-stufe" id="t7-kern">Kernaufgaben <small>2 Aufgaben, 7 Teilaufgaben · etwa 10 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t7-vertiefung">
+<h3 class="lpf-stufe" id="t7-vertiefung">Vertiefung <small>1 Aufgabe, 5 Teilaufgaben · etwa 13 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-8">Thema 8: Terme zerlegen und zusammenfassen</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=8" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 8&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t8-kern">
+<h3 class="lpf-stufe" id="t8-kern">Kernaufgaben <small>3 Aufgaben, 19 Teilaufgaben · etwa 26 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t8-vertiefung">
+<h3 class="lpf-stufe" id="t8-vertiefung">Vertiefung <small>2 Aufgaben, 5 Teilaufgaben · etwa 13 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="t8-zusatz">
+<h3 class="lpf-stufe" id="t8-zusatz">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-9">Thema 9: Basiswechsel: jede Basis wird rechenbar</h2>
+<div class="lpf-links"><b>Lernen</b> Präsentation: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Thema 9&nbsp;<span aria-hidden="true">↗</span></a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t9-kern">
+<h3 class="lpf-stufe" id="t9-kern">Kernaufgaben <small>4 Aufgaben, 17 Teilaufgaben · etwa 18 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t9-vertiefung">
+<h3 class="lpf-stufe" id="t9-vertiefung">Vertiefung <small>1 Aufgabe, 5 Teilaufgaben · etwa 12 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="t9-zusatz">
+<h3 class="lpf-stufe" id="t9-zusatz">Zusatz <small>1 Aufgabe, 2 Teilaufgaben · etwa 10 Minuten · freiwillig</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt">
+<h2 id="anwendungen" data-anker="anwendungen">Anwendungsaufgaben</h2>
 <p>Hier sind die drei Kompetenzen gemischt. Entscheide selbst, was gefragt ist.</p>
+<div class="lpf-gruppe" data-niveau="anwendung" data-fach="-anwendung">
 <p class="lpf-wortlaut">7 Aufgaben, 16 Teilaufgaben · etwa 62 Minuten</p>
-<article class="block block-aufg lpf-aufg" id="aufg-a1" aria-labelledby="t-a1">
-  <div class="lpf-kopf"><span class="lpf-nr">A1</span><h4 id="t-a1">Messwerte speichern</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-a1" style="--platz:49mm" aria-labelledby="t-a1">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A1</span><h4 id="t-a1">Messwerte speichern</h4>
     <span class="lpf-marke">Anwendung · einfach</span><span class="lpf-marke">1.3-1, 1.3-3</span></div>
   <p>Ein Messgerät teilt seinen Messbereich in \(N\) gleich grosse Stufen und speichert die Nummer der Stufe. Mit \(n\) Bits lassen sich \(2^n\) Stufen unterscheiden. Nötig sind also \(n = \log_2(N)\) Bits, aufgerundet auf eine ganze Zahl. Wie viele Bits braucht das Gerät?</p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Ein Thermometer misst von \(-40\,°\text{C}\) bis \(85\,°\text{C}\) in Stufen von <span class="lpf-nb">\(0.5\,°\text{C}\).</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(8\) Bits</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Ein Kraftsensor misst von \(0\,\text{N}\) bis \(500\,\text{N}\) in Stufen von <span class="lpf-nb">\(0.02\,\text{N}\).</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(15\) Bits</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Anzahl Stufen: \(N = \frac{85 - (-40)}{0.5} = 250\)\[ n = \log_2(250) = \frac{\lg(250)}{\lg(2)} \approx 7.97 \]<span class="lpf-rechner">Rechner: <code>log(250)÷log(2)</code> zeigt <code>7.965784285</code></span><br>Aufgerundet \(8\) Bits. Probe: \(2^7 = 128\) Stufen sind zu wenig, \(2^8 = 256\) genügen.</div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Anzahl Stufen: \(N = \frac{500}{0.02} = 25\,000\)\[ n = \log_2(25\,000) = \frac{\lg(25\,000)}{\lg(2)} \approx 14.61 \]<span class="lpf-rechner">Rechner: <code>log(25000)÷log(2)</code> zeigt <code>14.60964047</code></span><br>Aufgerundet \(15\) Bits.</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-a2" aria-labelledby="t-a2">
-  <div class="lpf-kopf"><span class="lpf-nr">A2</span><h4 id="t-a2">Tonhöhen vergleichen</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-a2" style="--platz:48mm" aria-labelledby="t-a2">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A2</span><h4 id="t-a2">Tonhöhen vergleichen</h4>
     <span class="lpf-marke">Anwendung · einfach</span><span class="lpf-marke">1.3-3</span></div>
   <p>Den Abstand zweier Töne misst man in Cent. Für die Frequenzen \(f_1\) und \(f_2\) gilt <span class="lpf-nb">\(c = 1200 \cdot \log_2\!\left(\frac{f_2}{f_1}\right)\).</span> Ein Halbton hat \(100\) Cent. Berechne \(c\) auf ganze Cent.</p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Eine Saite sollte mit \(440\,\text{Hz}\) schwingen, das Stimmgerät misst <span class="lpf-nb">\(446\,\text{Hz}\).</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(23\) Cent zu hoch</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Zwei benachbarte Saiten einer Geige schwingen mit \(196\,\text{Hz}\) und <span class="lpf-nb">\(294\,\text{Hz}\).</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(702\) Cent</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a2">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a2">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\[ c = 1200 \cdot \log_2\!\left(\frac{446}{440}\right) = 1200 \cdot \frac{\lg\!\left(\frac{446}{440}\right)}{\lg(2)} \approx 23 \]<span class="lpf-rechner">Rechner: <code>1200×log(446÷440)÷log(2)</code> zeigt <code>23.44822367</code></span><br>Das ist knapp ein Viertel eines Halbtons.</div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">\[ c = 1200 \cdot \log_2\!\left(\frac{294}{196}\right) = 1200 \cdot \log_2(1.5) \approx 702 \]<span class="lpf-rechner">Rechner: <code>1200×log(294÷196)÷log(2)</code> zeigt <code>701.9550009</code></span><br>Das sind rund sieben Halbtöne.</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-a3" aria-labelledby="t-a3">
-  <div class="lpf-kopf"><span class="lpf-nr">A3</span><h4 id="t-a3">Schutzfilter</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-a3" style="--platz:52mm" aria-labelledby="t-a3">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A3</span><h4 id="t-a3">Schutzfilter</h4>
     <span class="lpf-marke">Anwendung · mittel</span><span class="lpf-marke">1.3-1, 1.3-2</span></div>
   <p>Ein Filter lässt nur den Anteil \(T\) des Lichts durch. Seine optische Dichte ist <span class="lpf-nb">\(D = -\lg(T)\).</span></p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Ein Filter lässt \(3.5\,\%\) des Lichts durch. Wie gross ist <span class="lpf-nb">\(D\),</span> auf zwei Dezimalen?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(D \approx 1.46\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Zwei Filter mit \(D_1 = 0.6\) und \(D_2 = 1.2\) stehen hintereinander. Wie viel Prozent des Lichts gehen durch beide, auf eine Dezimale? Wie gross ist die optische Dichte beider Filter zusammen?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(1.6\,\%\) des Lichts, Dichte \(1.8\)</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a3">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a3">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=5" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 5&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\[ D = -\lg(0.035) \approx 1.46 \]<span class="lpf-rechner">Rechner: <code>-log(0.035)</code> zeigt <code>1.455931956</code></span></div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Nach dem Anteil auflösen: <span class="lpf-nb">\(\lg(T) = -D\),</span> also <span class="lpf-nb">\(T = 10^{-D}\).</span><br>Durch den zweiten Filter geht nur ein Teil von dem, was der erste durchlässt. Die Anteile werden multipliziert:\[ T = 10^{-0.6} \cdot 10^{-1.2} = 10^{-1.8} \approx 0.016 \]<span class="lpf-rechner">Rechner: <code>10^(-1.8)</code> zeigt <code>0.01584893192</code></span><br>Es gehen rund \(1.6\,\%\) durch. Zusammen ist <span class="lpf-nb">\(D = -\lg(10^{-1.8}) = 1.8\):</span> Anteile werden multipliziert, Dichten addiert.</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-a4" aria-labelledby="t-a4">
-  <div class="lpf-kopf"><span class="lpf-nr">A4</span><h4 id="t-a4">Raketenstart</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-a4" style="--platz:75mm" aria-labelledby="t-a4">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A4</span><h4 id="t-a4">Raketenstart</h4>
     <span class="lpf-marke">Anwendung · mittel</span><span class="lpf-marke">1.3-1</span></div>
   <p>Eine Rakete stösst Gas mit der Geschwindigkeit \(w\) aus. Beim Start hat sie die Masse <span class="lpf-nb">\(m_0\),</span> nach dem Brennen des Treibstoffs noch die Masse <span class="lpf-nb">\(m_1\).</span> Ohne Luft und Schwerkraft nimmt ihre Geschwindigkeit um \(v = w \cdot \ln\!\left(\frac{m_0}{m_1}\right)\) zu. Hier ist <span class="lpf-nb">\(w = 3.1\,\frac{\text{km}}{\text{s}}\).</span></p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Wie gross ist \(v\) für \(m_0 = 540\,\text{t}\) und <span class="lpf-nb">\(m_1 = 130\,\text{t}\),</span> auf zwei Dezimalen?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(v \approx 4.41\,\frac{\text{km}}{\text{s}}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Für eine Umlaufbahn rechnet man mit <span class="lpf-nb">\(v = 9.3\,\frac{\text{km}}{\text{s}}\).</span> Darin ist ein Zuschlag für Luft und Schwerkraft enthalten. Wie viel Mal so schwer wie am Schluss muss die Rakete beim Start sein, auf eine Dezimale? Wie viel Prozent der Startmasse sind dann Treibstoff, auf ganze Prozent?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(20.1\)-mal so schwer, \(95\,\%\) Treibstoff</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a4">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a4">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=4" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 4&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\[ v = 3.1 \cdot \ln\!\left(\frac{540}{130}\right) \approx 4.41 \]<span class="lpf-rechner">Rechner: <code>3.1×ln(540÷130)</code> zeigt <code>4.414507536</code></span><br>Die Geschwindigkeit nimmt um rund \(4.41\,\frac{\text{km}}{\text{s}}\) zu.</div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Zuerst den Logarithmus allein stellen:\[ 9.3 = 3.1 \cdot \ln\!\left(\frac{m_0}{m_1}\right) \]\[ 3 = \ln\!\left(\frac{m_0}{m_1}\right) \]Als Potenz schreiben:\[ \frac{m_0}{m_1} = e^3 \approx 20.1 \]<span class="lpf-rechner">Rechner: <code>e^(3)</code> zeigt <code>20.08553692</code></span><br>Am Schluss bleibt der Anteil <span class="lpf-nb">\(\frac{1}{e^3} \approx 0.05\),</span> also rund <span class="lpf-nb">\(5\,\%\).</span> Der Treibstoff macht rund \(95\,\%\) aus. Für Rakete und Nutzlast bleibt so wenig, dass man mehrere Stufen baut.</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-a5" aria-labelledby="t-a5">
-  <div class="lpf-kopf"><span class="lpf-nr">A5</span><h4 id="t-a5">Wert einer Maschine</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-a5" style="--platz:81mm" aria-labelledby="t-a5">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A5</span><h4 id="t-a5">Wert einer Maschine</h4>
     <span class="lpf-marke">Anwendung · mittel</span><span class="lpf-marke">1.3-1, 1.3-3</span></div>
   <p>Eine Maschine kostet neu \(48\,000\) Franken. Jedes Jahr verliert sie \(15\,\%\) ihres Werts. Nach \(n\) Jahren ist sie also noch \(48\,000 \cdot 0.85^n\) Franken wert.</p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Nach wie vielen Jahren ist sie noch \(20\,000\) Franken wert, auf eine Dezimale?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Nach \(5.4\) Jahren</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Nach wie vielen ganzen Jahren ist sie zum ersten Mal weniger als ein Viertel des Neupreises wert?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Nach \(9\) Jahren</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a5">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a5">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=9" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 9&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\[ 48\,000 \cdot 0.85^n = 20\,000 \]\[ 0.85^n = \frac{20\,000}{48\,000} = \frac{5}{12} \]Der gesuchte Exponent ist ein Logarithmus zur Basis <span class="lpf-nb">\(0.85\):</span>\[ n = \log_{0.85}\!\left(\frac{5}{12}\right) = \frac{\ln\!\left(\frac{5}{12}\right)}{\ln(0.85)} \approx 5.4 \]<span class="lpf-rechner">Rechner: <code>ln(5÷12)÷ln(0.85)</code> zeigt <code>5.38687241</code></span><div class="lpf-fazit">Resultat: Nach \(5.4\) Jahren</div></div></div>
     <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Der Neupreis spielt keine Rolle:\[ 0.85^n = 0.25 \]\[ n = \log_{0.85}(0.25) = \frac{\ln(0.25)}{\ln(0.85)} \approx 8.53 \]<span class="lpf-rechner">Rechner: <code>ln(0.25)÷ln(0.85)</code> zeigt <code>8.530048564</code></span><br>Nach \(8\) Jahren ist es noch etwas mehr als ein Viertel, nach \(9\) Jahren weniger.<div class="lpf-fazit">Resultat: Nach \(9\) Jahren</div></div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-a6" aria-labelledby="t-a6">
-  <div class="lpf-kopf"><span class="lpf-nr">A6</span><h4 id="t-a6">Richtig belichten</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-a6" style="--platz:111mm" aria-labelledby="t-a6">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A6</span><h4 id="t-a6">Richtig belichten</h4>
     <span class="lpf-marke">Anwendung · anspruchsvoll</span><span class="lpf-marke">1.3-1, 1.3-2, 1.3-3</span></div>
   <p>Beim Fotografieren wählt man die Blendenzahl \(k\) und die Belichtungszeit \(t\) (in Sekunden). Daraus ergibt sich der Lichtwert <span class="lpf-nb">\(E = \log_2\!\left(\frac{k^2}{t}\right)\).</span> Ein Bild ist richtig belichtet, wenn der Lichtwert der Kamera zur Helligkeit der Szene passt. Dabei ist \(\frac{k^2}{t}\) proportional zur Helligkeit.</p>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Berechne \(E\) für \(k = 8\) und <span class="lpf-nb">\(t = \frac{1}{125}\),</span> auf eine Dezimale.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(E \approx 13.0\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Zu einer Strasse in der Sonne gehört <span class="lpf-nb">\(E = 15\),</span> zu einem Büro <span class="lpf-nb">\(E = 7.5\).</span> Wie viel Mal so hell ist die Strasse, auf ganze Zahlen gerundet?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(181\)-mal so hell</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Du verdoppelst die Blendenzahl. Zeige, dass \(E\) bei gleicher Belichtungszeit immer um gleich viel zunimmt. Wie musst du die Belichtungszeit ändern, damit \(E\) gleich bleibt?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(E\) nimmt um \(2\) zu; die Belichtungszeit vervierfachen.</div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a6">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a6">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=6" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 6&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\[ \frac{k^2}{t} = 8^2 \cdot 125 = 8000 \]\[ E = \log_2(8000) = \frac{\lg(8000)}{\lg(2)} \approx 13.0 \]<span class="lpf-rechner">Rechner: <code>log(8000)÷log(2)</code> zeigt <code>12.96578428</code></span></div></div>
@@ -987,15 +1177,15 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Mit \(2k\) statt <span class="lpf-nb">\(k\):</span>\[ \log_2\!\left(\frac{(2k)^2}{t}\right) = \log_2\!\left(4 \cdot \frac{k^2}{t}\right) \]\[ = \log_2(4) + \log_2\!\left(\frac{k^2}{t}\right) = 2 + E \]Die Zunahme \(2\) hängt weder von \(k\) noch von \(t\) ab.<br>\(E\) bleibt gleich, wenn der Bruch gleich bleibt. Der Zähler ist \(4\)-mal so gross, also muss auch der Nenner \(4\)-mal so gross werden:\[ \frac{(2k)^2}{4t} = \frac{4k^2}{4t} = \frac{k^2}{t} \]</div></div>
   </div>
 </article>
-<article class="block block-aufg lpf-aufg" id="aufg-a7" aria-labelledby="t-a7">
-  <div class="lpf-kopf"><span class="lpf-nr">A7</span><h4 id="t-a7">Frequenzachse</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-a7" style="--platz:111mm" aria-labelledby="t-a7">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A7</span><h4 id="t-a7">Frequenzachse</h4>
     <span class="lpf-marke">Anwendung · anspruchsvoll</span><span class="lpf-marke">1.3-1, 1.3-2</span></div>
   <p>Der Frequenzgang eines Lautsprechers wird über dieser Achse gezeichnet. Eine Frequenz \(f\) (in Hz) steht an der Stelle <span class="lpf-nb">\(\lg(f)\).</span> In der Originalgrösse ist es von \(10\,\text{Hz}\) bis \(100\,\text{Hz}\) genau <span class="lpf-nb">\(3\,\text{cm}\).</span></p><svg class="lpf-bild" viewBox="0 0 360 74" role="img" aria-label="Logarithmisch geteilte Achse von 10 Hz bis 100 kHz. Der Punkt P liegt genau in der Mitte zwischen 100 Hz und 1 kHz. Der Punkt Q liegt auf dem dritten Teilstrich nach 1 kHz."><line x1="22.0" y1="40" x2="334.0" y2="40" stroke="#1c1a17" stroke-width="1.4"/><line x1="22.0" y1="33" x2="22.0" y2="47" stroke="#1c1a17" stroke-width="1.4"/><line x1="45.5" y1="36" x2="45.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="59.2" y1="36" x2="59.2" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="69.0" y1="36" x2="69.0" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="76.5" y1="36" x2="76.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="82.7" y1="36" x2="82.7" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="87.9" y1="36" x2="87.9" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="92.4" y1="36" x2="92.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="96.4" y1="36" x2="96.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><text x="22.0" y="62" text-anchor="middle" font-size="14" fill="#1c1a17">10 Hz</text><line x1="100.0" y1="33" x2="100.0" y2="47" stroke="#1c1a17" stroke-width="1.4"/><line x1="123.5" y1="36" x2="123.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="137.2" y1="36" x2="137.2" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="147.0" y1="36" x2="147.0" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="154.5" y1="36" x2="154.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="160.7" y1="36" x2="160.7" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="165.9" y1="36" x2="165.9" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="170.4" y1="36" x2="170.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="174.4" y1="36" x2="174.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><text x="100.0" y="62" text-anchor="middle" font-size="14" fill="#1c1a17">100 Hz</text><line x1="178.0" y1="33" x2="178.0" y2="47" stroke="#1c1a17" stroke-width="1.4"/><line x1="201.5" y1="36" x2="201.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="215.2" y1="36" x2="215.2" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="225.0" y1="36" x2="225.0" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="232.5" y1="36" x2="232.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="238.7" y1="36" x2="238.7" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="243.9" y1="36" x2="243.9" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="248.4" y1="36" x2="248.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="252.4" y1="36" x2="252.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><text x="178.0" y="62" text-anchor="middle" font-size="14" fill="#1c1a17">1 kHz</text><line x1="256.0" y1="33" x2="256.0" y2="47" stroke="#1c1a17" stroke-width="1.4"/><line x1="279.5" y1="36" x2="279.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="293.2" y1="36" x2="293.2" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="303.0" y1="36" x2="303.0" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="310.5" y1="36" x2="310.5" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="316.7" y1="36" x2="316.7" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="321.9" y1="36" x2="321.9" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="326.4" y1="36" x2="326.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><line x1="330.4" y1="36" x2="330.4" y2="44" stroke="#1c1a17" stroke-width="0.8"/><text x="256.0" y="62" text-anchor="middle" font-size="14" fill="#1c1a17">10 kHz</text><line x1="334.0" y1="33" x2="334.0" y2="47" stroke="#1c1a17" stroke-width="1.4"/><text x="334.0" y="62" text-anchor="middle" font-size="14" fill="#1c1a17">100 kHz</text><circle cx="139.0" cy="40" r="4" fill="#b85c00"/><text x="139.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#b85c00">P</text><circle cx="225.0" cy="40" r="4" fill="#b85c00"/><text x="225.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#b85c00">Q</text></svg>
   <div class="lpf-teile lpf-lang">
     <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Lies die Frequenzen bei \(P\) und \(Q\) ab. \(P\) liegt genau in der Mitte zwischen \(100\,\text{Hz}\) und <span class="lpf-nb">\(1\,\text{kHz}\).</span> Gib \(P\) auf ganze Hertz an.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(P\):</span> <span class="lpf-nb">\(316\,\text{Hz}\);</span> <span class="lpf-nb">\(Q\):</span> \(4000\,\text{Hz}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Wie weit liegen \(50\,\text{Hz}\) und \(20\,\text{kHz}\) in der Originalgrösse auseinander, auf eine Dezimale?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(7.8\,\text{cm}\)</div></div></div>
     <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Zeige allgemein: Genau in der Mitte zwischen den Frequenzen \(f_1\) und \(f_2\) steht die Frequenz <span class="lpf-nb">\(\sqrt{f_1 \cdot f_2}\).</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Die Mitte steht an der Stelle <span class="lpf-nb">\(\lg\!\left(\sqrt{f_1 \cdot f_2}\right)\).</span></div></div></div>
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a7">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a7">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../praesentationen/logarithmen.html#thema=10" target="_blank" rel="noopener" title="öffnet in neuem Fenster">Präsentation, Thema 10&nbsp;<span aria-hidden="true">↗</span></a></span></div>
   <div class="lpf-weg lpf-zu" hidden>
     <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">\(P\) liegt in der Mitte zwischen \(\lg(100) = 2\) und <span class="lpf-nb">\(\lg(1000) = 3\),</span> also bei <span class="lpf-nb">\(\lg(f) = 2.5\):</span>\[ f = 10^{2.5} \approx 316 \]<span class="lpf-rechner">Rechner: <code>10^(2.5)</code> zeigt <code>316.227766</code></span><br>Es ist nicht <span class="lpf-nb">\(550\,\text{Hz}\):</span> Gleich weit entfernt heisst hier gleicher Faktor, nicht gleiche Differenz.<br>\(Q\) steht beim dritten Teilstrich nach <span class="lpf-nb">\(1\,\text{kHz}\).</span> Die Teilstriche bedeuten <span class="lpf-nb">\(2\),</span> \(3\) und <span class="lpf-nb">\(4\,\text{kHz}\),</span> also ist <span class="lpf-nb">\(f = 4000\,\text{Hz}\).</span><div class="lpf-fazit">Resultat: <span class="lpf-nb">\(P\):</span> <span class="lpf-nb">\(316\,\text{Hz}\);</span> <span class="lpf-nb">\(Q\):</span> \(4000\,\text{Hz}\)</div></div></div>
@@ -1003,6 +1193,8 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
     <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Die Mitte zwischen zwei Stellen ist ihr Mittelwert:\[ \frac{\lg(f_1) + \lg(f_2)}{2} = \frac{1}{2}\lg(f_1 \cdot f_2) \]\[ = \lg\!\left((f_1 \cdot f_2)^{\frac{1}{2}}\right) = \lg\!\left(\sqrt{f_1 \cdot f_2}\right) \]An dieser Stelle steht die Frequenz <span class="lpf-nb">\(\sqrt{f_1 \cdot f_2}\).</span> Probe mit a): \(\sqrt{100 \cdot 1000} \approx 316\)<div class="lpf-fazit">Resultat: Die Mitte steht an der Stelle <span class="lpf-nb">\(\lg\!\left(\sqrt{f_1 \cdot f_2}\right)\).</span></div></div></div>
   </div>
 </article>
+</div>
+</div>
 
 <h2 id="schluss">Sitzt es?</h2>
 <p>Löse in der Kompetenzmatrix die Prüfaufgaben zu <a href="../kompetenzen.html#k-s1-3-1">1.3-1</a> · <a href="../kompetenzen.html#k-s1-3-2">1.3-2</a> · <a href="../kompetenzen.html#k-s1-3-3">1.3-3</a> und schätze deinen Stand neu ein.</p>
@@ -1024,6 +1216,55 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
 <script>
 buildNav({ bereich:'schwerpunkt', id:'s1-3', kapitelNr:'1.3', kapitelTitel:'Logarithmen' });
 
+// Ansicht: Filter nach Niveau, Ordnung nach Teilkapitel oder Kompetenz. Die Aufgaben wandern, Nummern und Antworten bleiben.
+const lpfAufgaben = [...document.querySelectorAll('.lpf-aufg[data-komp]')];   // Anwendungen stehen in beiden Ordnungen am Schluss
+const lpfDruecke = (feld, wert) => document.querySelectorAll('button[data-' + feld + ']').forEach(k => k.setAttribute('aria-pressed', k.dataset[feld] === wert));
+function lpfFilter(niveau) {
+  lpfDruecke('filter', niveau);
+  document.querySelectorAll('.lpf-gruppe').forEach(g => { g.hidden = niveau !== 'alle' && g.dataset.niveau !== niveau; });
+  document.querySelectorAll('.lpf-abschnitt').forEach(a => a.classList.toggle('lpf-leer', !a.querySelector('.lpf-gruppe:not([hidden])')));
+}
+function lpfOrdne(sicht) {
+  lpfDruecke('ordnung', sicht);
+  document.querySelectorAll('.lpf-tafel, .lpf-abschnitt[data-sicht]').forEach(e => {
+    e.hidden = e.dataset.sicht !== sicht;
+    const h = e.querySelector(':scope > h2');                  // ohne id fehlt der Titel im Inhaltsverzeichnis
+    if (h && e.hidden) h.removeAttribute('id'); else if (h) h.id = h.dataset.anker;
+  });
+  lpfAufgaben.forEach(a => document.querySelector('.lpf-gruppe[data-fach="' + a.dataset[sicht] + '"]').append(a));
+  buildToC();
+}
+// Führt ein Link zu etwas Ausgeblendetem, stellt sich die Ansicht darauf ein
+function lpfZeige(id) {
+  const ziel = id && (document.getElementById(id) || document.querySelector('[data-anker="' + CSS.escape(id) + '"]'));
+  if (!ziel) return null;
+  const anleitung = ziel.closest('details'), zu = ziel.closest('.lpf-abschnitt[hidden]');
+  if (anleitung) anleitung.open = true;
+  if (zu) lpfOrdne(zu.dataset.sicht);
+  if (ziel.closest('.lpf-gruppe[hidden], .lpf-leer')) lpfFilter('alle');
+  return ziel;
+}
+document.querySelectorAll('button[data-filter]').forEach(k => k.addEventListener('click', () => lpfFilter(k.dataset.filter)));
+document.querySelectorAll('button[data-ordnung]').forEach(k => k.addEventListener('click', () => lpfOrdne(k.dataset.ordnung)));
+document.addEventListener('click', e => { const l = e.target.closest('a[href^="#"]'); if (l) lpfZeige(l.hash.slice(1)); }, true);
+document.addEventListener('DOMContentLoaded', () => {
+  const zu = document.querySelector('.lpf-abschnitt[hidden] [data-anker="' + CSS.escape(location.hash.slice(1)) + '"]');
+  if (zu) lpfZeige(zu.dataset.anker).scrollIntoView();
+});
+let lpfOrte = [];                                             // Auswahlen zum Zuordnen: im Druck über den Teilaufgaben, danach zurück
+document.querySelector('.lpf-druck').addEventListener('click', () => {
+  const an = f => document.querySelector('button[data-' + f + '][aria-pressed="true"]').firstChild.textContent.trim();
+  document.querySelector('.lpf-ansicht').textContent = 'Niveau: ' + an('filter') + ' · geordnet nach ' + an('ordnung');
+  lpfOrte = [...document.querySelectorAll('.lpf-wahlfeld')].map(f => [f, f.previousElementSibling]);
+  lpfOrte.forEach(([f]) => f.closest('.lpf-aufg').querySelector('.lpf-teile').before(f));
+  document.body.classList.add('lpf-blatt');
+  window.print();
+});
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('lpf-blatt');
+  lpfOrte.forEach(([f, davor]) => davor.after(f));
+  lpfOrte = [];
+});
 // Resultat und Lösungsweg getrennt; Formeln werden erst beim ersten Öffnen gesetzt
 document.querySelectorAll('.lpf-knopf').forEach(k => k.addEventListener('click', () => {
   const aufgabe = k.closest('.lpf-aufg'), auf = k.getAttribute('aria-expanded') !== 'true';

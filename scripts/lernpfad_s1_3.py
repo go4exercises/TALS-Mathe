@@ -5,7 +5,7 @@ Eigene Aufgaben: Nichts aus Lehrbüchern übernehmen (öffentliches Repo) und ke
 Leitprogramm, «Teste dich selbst», Aufgabenserie, Gesamttest oder Kompetenzmatrix wiederholen.
 
 Aufgabe   id (Buchstabe = Stufe: k Kern, v Vertiefung, z Zusatz, a Anwendung), kompetenz, stufe, titel (neutral, verrät
-          keine Methode), rechner (True = braucht den Rechner; sonst steht «oHm» dabei, wenn der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt), lernen (Kürzel aus LERNEN, nur bei Kernaufgaben Pflicht), auftrag, teile.
+          keine Methode), rechner (True = braucht den Rechner; sonst steht «oHm» dabei, wenn der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt), lernen (Kürzel aus LERNEN, Pflicht: bestimmt auch die Ordnung nach Teilkapitel), auftrag, teile.
           Nur Anwendung: niveau; freiwillig: bild (SVG), auswahl (Liste zum Zuordnen; jedes Resultat ist ein Eintrag daraus), logarithmisch (die pruefung nennt den Zehnerlogarithmus des Resultats), bedingung (Python, Zusatz zu «alle Variablen positiv, nicht 1»).
 Teil      text, resultat, loesung (HTML mit MathJax), pruefung; freiwillig bedingung und werte (Hilfsgrössen des Lösungswegs, damit
           der Selbsttest auch die Zwischenzeilen nachrechnet: dict(x='log(16, 32)')).
@@ -143,7 +143,7 @@ AUFGABEN = [
   t(r'\(\log_{1\,000\,000}(10)\)', r'\(\frac{1}{6}\)', r'\(1\,000\,000 = 10^6\), also \(1\,000\,000^{\frac{1}{6}} = 10\)', 'log(1000000, 10)'),
  ]),
 
- dict(id='v1', kompetenz='1.3-1', stufe='kern', titel='Gebrochene Werte', rechner=False, lernen='p3',
+ dict(id='k8b', kompetenz='1.3-1', stufe='kern', titel='Gebrochene Werte', rechner=False, lernen='p3',
   auftrag='Bestimme den Wert als Bruch.', teile=[
   t(r'\(\log_{16}(32)\)', r'\(\frac{5}{4}\)',
     r'Ansatz: \(16^x = 32\). Beide Zahlen sind Potenzen von \(2\):\[ 2^{4x} = 2^5 \]\[ 4x = 5 \]\[ x = \frac{5}{4} \]', 'log(16, 32)', werte=dict(x='log(16, 32)')),

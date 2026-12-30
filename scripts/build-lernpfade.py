@@ -36,12 +36,19 @@ fehler = km.fehler
 
 STIL = '''
 .lpf-anleitung { background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
-.lpf-anleitung p:last-child { margin-bottom: 0; }
-.lpf-tafel { display: table !important; width: 100%; border-collapse: collapse; background: var(--weiss); border: 1px solid var(--linie); margin: 16px 0 6px; font-size: 0.9rem; }
+.lpf-anleitung > :last-child { margin-bottom: 0; }
+.lpf-anleitung > summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
+.lpf-anleitung > summary::-webkit-details-marker { display: none; }
+.lpf-anleitung > summary::after { content: '▸'; margin-left: auto; color: var(--lila); transition: transform 0.15s ease; }
+.lpf-anleitung[open] > summary::after { transform: rotate(90deg); }
+.lpf-anleitung > summary:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 4px; }
+.content .lpf-anleitung h2 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; } .lpf-anleitung[open] > summary { margin-bottom: 10px; }
+.lpf-tafel:not([hidden]) { display: table !important; }
+.lpf-tafel { width: 100%; border-collapse: collapse; background: var(--weiss); border: 1px solid var(--linie); margin: 16px 0 6px; font-size: 0.9rem; }
 .lpf-tafel th, .lpf-tafel td { padding: 8px 10px; border-bottom: 1px solid var(--linie); text-align: center; vertical-align: top; }
 .lpf-tafel thead th { background: var(--lila-hell); color: var(--lila); font-weight: 700; }
 .lpf-tafel th:first-child { text-align: left; font-weight: 600; }
-.lpf-tafel small { display: block; color: var(--tinte-2); font-weight: 400; }
+.lpf-tafel small { display: block; white-space: nowrap; color: var(--tinte-2); font-weight: 400; }
 .lpf-wortlaut { color: var(--tinte-2); font-size: 0.95rem; }
 .lpf-links { background: var(--weiss); border-left: 4px solid var(--blau-rand); border-radius: 6px; padding: 8px 14px; margin: 10px 0 16px; font-size: 0.92rem; }
 .lpf-links b { color: var(--blau); margin-right: 4px; }
@@ -92,14 +99,102 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
 .lpf-rechner code { background: var(--weiss); overflow-wrap: anywhere; }
 .lpf-nb { white-space: nowrap; }
 .lpf-bild { display: block; width: 100%; max-width: 620px; margin: 8px 0; }
+.lpf-leiste { display: grid; gap: 10px; margin: 14px 0 6px; }
+.lpf-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lpf-filter strong { flex: 0 0 104px; } .lpf-hinweis { font-size: 0.86rem; color: var(--tinte-2); flex: 1 1 260px; }
+.lpf-druckkopf, .lpf-tafel[hidden], .lpf-abschnitt[hidden] { display: none !important; }
+.lpf-filter button { font: 600 0.9rem var(--sans); min-height: 40px; padding: 4px 14px; border: 1.5px solid var(--lila); border-radius: 20px; background: var(--weiss); color: var(--lila); cursor: pointer; }
+.lpf-filter button:hover { background: var(--lila-hell); }
+.lpf-filter button[aria-pressed="true"] { background: var(--lila); color: #fff; }
+.lpf-gruppe[hidden], .lpf-leer > :not(h2) { display: none; }
+.lpf-leer::after { content: 'Auf diesem Niveau gibt es hier keine Aufgaben.'; color: var(--tinte-2); }
 @media (max-width: 600px) {
   .lpf-tafel { font-size: 0.8rem; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
   .lpf-nachlesen { margin-left: 0; flex-basis: 100%; }
 }
-@media print { .lpf-knoepfe, .toc-wrap { display: none; } .lpf-aufg { break-inside: avoid; box-shadow: none; } }
+@page { size: A4; margin: 14mm 15mm 16mm; @bottom-right { content: counter(page) ' / ' counter(pages); font: 9pt sans-serif; } }
+@media print {
+  #nav-root, .lpf-knoepfe, .lpf-leiste, .toc-wrap { display: none !important; }
+  .lpf-aufg.block { box-shadow: none; } mjx-container svg g { stroke: none; }   /* sonst druckt der Rand der Breite 0 die Formeln fett */
+  /* Aufgabenblatt (Knopf «Aufgabenblatt drucken»): gewählte Ansicht ohne Lösungen, unter jeder Aufgabe Platz (--platz) */
+  body.lpf-blatt { background: #fff; font-size: 10.5pt; }
+  .lpf-blatt .site-footer, .lpf-blatt .content > :not(.lpf-abschnitt):not(.lpf-druckkopf), .lpf-blatt .lpf-leer,
+  .lpf-blatt .lpf-abschnitt > p, .lpf-blatt .lpf-wortlaut, .lpf-blatt .lpf-links, .lpf-blatt .lpf-stufe small, .lpf-blatt .lpf-res, .lpf-blatt .lpf-weg,
+  .lpf-blatt .lpf-stand { display: none !important; }
+  .lpf-blatt > div:has(> .content), .lpf-blatt .content { display: block; max-width: none; width: auto; margin: 0; padding: 0; }
+  .lpf-blatt .lpf-druckkopf { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 2mm 8mm; border-bottom: 1.5px solid var(--tinte); padding-bottom: 3mm; }
+  .lpf-druckkopf strong { font: 700 17pt var(--serif); } .lpf-druckkopf div { flex-basis: 100%; font-size: 8.3pt; }
+  .lpf-blatt .content h2 { font-size: 14pt; margin: 7mm 0 2mm; } .lpf-blatt .content h3.lpf-stufe { font-size: 12pt; margin: 4mm 0 2mm; }
+  .lpf-blatt h2, .lpf-blatt h3 { break-after: avoid; }
+  /* Die ganze Aufgabe am Stück, danach der Platz: die ersten 45 mm bleiben bei der Aufgabe, der Rest darf auf die nächste Seite laufen */
+  .lpf-blatt .lpf-frage { break-inside: avoid; padding-bottom: min(var(--platz), 45mm); }
+  .lpf-blatt .lpf-aufg::after { content: ''; display: block; height: max(0mm, var(--platz) - 45mm); }
+  .lpf-blatt .lpf-aufg.block { border: 0; border-top: 1px solid var(--linie); border-radius: 0; margin: 0; padding: 4mm 0 0; font-size: 10.5pt; }
+  .lpf-blatt .lpf-nr { background: none; color: var(--tinte); border: 1px solid var(--tinte); } .lpf-blatt .lpf-bst { color: var(--tinte); }
+  .lpf-blatt .lpf-teile { grid-template-columns: repeat(auto-fill, minmax(52mm, 1fr)); gap: 2.5mm 6mm; margin: 2mm 0 0; }
+  .lpf-blatt .lpf-lang:not(:has(.lpf-platz)) { grid-template-columns: minmax(0, 1fr); }
+  .lpf-blatt .lpf-text { overflow: visible; } .lpf-blatt .lpf-antwort { gap: 7mm; }
+  .lpf-blatt .lpf-wahl { border: 0; background: none; color: var(--tinte); opacity: 1; padding: 0; min-height: 0; font-weight: 400; }
+  .lpf-blatt .lpf-wahl::after, .lpf-blatt .lpf-platz::after { content: none; }
+  /* Zuordnen: die Auswahl steht einmal über den Teilaufgaben, bei jeder Teilaufgabe eine leere Linie */
+  .lpf-blatt .content ul.lpf-auswahl { display: flex; gap: 2mm 3mm; margin: 2mm 0 3mm; }
+  .lpf-blatt .lpf-auswahl .lpf-wahl { border: 1px solid var(--linie); border-radius: 1.5mm; padding: 0.8mm 2.5mm; }
+  .lpf-blatt .lpf-platz { border: 0; border-bottom: 1px solid var(--tinte); border-radius: 0; background: none; color: transparent; width: 60mm; height: 6mm; min-height: 0; padding: 0; overflow: hidden; opacity: 1; }
+  .lpf-blatt abbr.lpf-marke { color: var(--tinte); border-color: var(--tinte); }
+  .lpf-blatt .lpf-antwort .lpf-wahl::before { content: ''; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid var(--tinte); margin-right: 2mm; vertical-align: -0.5mm; }
+}
 '''
 
 SKRIPT = '''
+// Ansicht: Filter nach Niveau, Ordnung nach Teilkapitel oder Kompetenz. Die Aufgaben wandern, Nummern und Antworten bleiben.
+const lpfAufgaben = [...document.querySelectorAll('.lpf-aufg[data-komp]')];   // Anwendungen stehen in beiden Ordnungen am Schluss
+const lpfDruecke = (feld, wert) => document.querySelectorAll('button[data-' + feld + ']').forEach(k => k.setAttribute('aria-pressed', k.dataset[feld] === wert));
+function lpfFilter(niveau) {
+  lpfDruecke('filter', niveau);
+  document.querySelectorAll('.lpf-gruppe').forEach(g => { g.hidden = niveau !== 'alle' && g.dataset.niveau !== niveau; });
+  document.querySelectorAll('.lpf-abschnitt').forEach(a => a.classList.toggle('lpf-leer', !a.querySelector('.lpf-gruppe:not([hidden])')));
+}
+function lpfOrdne(sicht) {
+  lpfDruecke('ordnung', sicht);
+  document.querySelectorAll('.lpf-tafel, .lpf-abschnitt[data-sicht]').forEach(e => {
+    e.hidden = e.dataset.sicht !== sicht;
+    const h = e.querySelector(':scope > h2');                  // ohne id fehlt der Titel im Inhaltsverzeichnis
+    if (h && e.hidden) h.removeAttribute('id'); else if (h) h.id = h.dataset.anker;
+  });
+  lpfAufgaben.forEach(a => document.querySelector('.lpf-gruppe[data-fach="' + a.dataset[sicht] + '"]').append(a));
+  buildToC();
+}
+// Führt ein Link zu etwas Ausgeblendetem, stellt sich die Ansicht darauf ein
+function lpfZeige(id) {
+  const ziel = id && (document.getElementById(id) || document.querySelector('[data-anker="' + CSS.escape(id) + '"]'));
+  if (!ziel) return null;
+  const anleitung = ziel.closest('details'), zu = ziel.closest('.lpf-abschnitt[hidden]');
+  if (anleitung) anleitung.open = true;
+  if (zu) lpfOrdne(zu.dataset.sicht);
+  if (ziel.closest('.lpf-gruppe[hidden], .lpf-leer')) lpfFilter('alle');
+  return ziel;
+}
+document.querySelectorAll('button[data-filter]').forEach(k => k.addEventListener('click', () => lpfFilter(k.dataset.filter)));
+document.querySelectorAll('button[data-ordnung]').forEach(k => k.addEventListener('click', () => lpfOrdne(k.dataset.ordnung)));
+document.addEventListener('click', e => { const l = e.target.closest('a[href^="#"]'); if (l) lpfZeige(l.hash.slice(1)); }, true);
+document.addEventListener('DOMContentLoaded', () => {
+  const zu = document.querySelector('.lpf-abschnitt[hidden] [data-anker="' + CSS.escape(location.hash.slice(1)) + '"]');
+  if (zu) lpfZeige(zu.dataset.anker).scrollIntoView();
+});
+let lpfOrte = [];                                             // Auswahlen zum Zuordnen: im Druck über den Teilaufgaben, danach zurück
+document.querySelector('.lpf-druck').addEventListener('click', () => {
+  const an = f => document.querySelector('button[data-' + f + '][aria-pressed="true"]').firstChild.textContent.trim();
+  document.querySelector('.lpf-ansicht').textContent = 'Niveau: ' + an('filter') + ' · geordnet nach ' + an('ordnung');
+  lpfOrte = [...document.querySelectorAll('.lpf-wahlfeld')].map(f => [f, f.previousElementSibling]);
+  lpfOrte.forEach(([f]) => f.closest('.lpf-aufg').querySelector('.lpf-teile').before(f));
+  document.body.classList.add('lpf-blatt');
+  window.print();
+});
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('lpf-blatt');
+  lpfOrte.forEach(([f, davor]) => davor.after(f));
+  lpfOrte = [];
+});
 // Resultat und Lösungsweg getrennt; Formeln werden erst beim ersten Öffnen gesetzt
 document.querySelectorAll('.lpf-knopf').forEach(k => k.addEventListener('click', () => {
   const aufgabe = k.closest('.lpf-aufg'), auf = k.getAttribute('aria-expanded') !== 'true';
@@ -202,6 +297,15 @@ def steht_da(t):
     return t['resultat'].startswith('\\(') and len(soll) < 3 and all(x in ist for x in soll)
 
 
+def platz(a, t):
+    """Millimeter zum Lösen auf dem gedruckten Aufgabenblatt, geschätzt aus der Länge des Lösungswegs."""
+    if 'auswahl' in a:
+        return 3                                                 # die Antwort steht auf der Linie
+    if t['resultat'] in RICHTIG_FALSCH:
+        return 10                                                # eine Zeile Begründung
+    return min(60, 6 + 8 * len(re.findall(r'\\\[', t['loesung'])) + len(re.sub(r'<[^>]*>', '', t['loesung'])) // 18)
+
+
 def aufgabe(a, nr, modul, ziele, ohm):
     wo = f"{modul.SEITE['datei']} {a['id']}"
     stufe = dict((s, k) for s, _, k in STUFEN)[a['stufe']]
@@ -240,17 +344,29 @@ def aufgabe(a, nr, modul, ziele, ohm):
         if not steht_da(t):
             loesung += f'<div class="lpf-fazit">Resultat: {binden(t["resultat"])}</div>'
         weg += f'\n    <div class="lpf-schritt"><span class="lpf-bst">{b})</span><div class="lpf-formeln">{loesung}</div></div>'
+    # In welche Behälter die Aufgabe je Ordnung gehört; Anwendungen bleiben am Schluss
+    orte = '' if a['stufe'] == 'anwendung' else f' data-komp="{behaelter("k" + a["kompetenz"].rpartition("-")[2], a["stufe"])}" data-teil="{behaelter(thema(a), a["stufe"])}"'
     return f'''
-<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" aria-labelledby="t-{a['id']}">
-  <div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
+<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}"{orte} style="--platz:{sum(platz(a, t) for t in a['teile'])}mm" aria-labelledby="t-{a['id']}">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span>{'<abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr>' if a['id'] in ohm else ''}</div>
   <p>{binden(a['auftrag'])}</p>{a.get('bild', '')}{wahl}
   <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
-  </div>
+  </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-{a['id']}">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-{a['id']}">Ganzer Lösungsweg</button>{lesen}</div>
   <div class="lpf-weg lpf-zu" hidden>{weg}
   </div>
 </article>'''
+
+
+def thema(a):
+    """Teilkapitel der Aufgabe = Thema der Präsentation, auf das «Nachlesen» führt: t3."""
+    return 't' + a['lernen'][1:]
+
+
+def behaelter(gruppe, stufe):
+    """Schlüssel des Behälters, in den eine Aufgabe gehört: k1-kern, t3-zusatz."""
+    return f'{gruppe}-{stufe}'
 
 
 def kasten(titel, gruppen):
@@ -277,42 +393,79 @@ def seite(modul):
     ohm_ids = {k for k, w in zip(ids, worte) if 'auch ohne Hilfsmittel' in w}
     ohm = {a['id'] for a in AUFG if not a['rechner'] and set(a['kompetenz'].split(', ')) <= ohm_ids}
 
-    def stufe_html(s, name, k):
-        auswahl = [a for a in AUFG if a['stufe'] == s and (k is None or a['kompetenz'] == ids[k])]
-        ziele = [z.partition('#')[0] for komp in tg['kompetenzen'] for links in komp['lernen'].values() for _, z in links or []]
-        minuten = modul.ZEIT[s] if k is None else modul.ZEIT[s][k]
-        n = sum(len(a['teile']) for a in auswahl)
-        frei = ' · freiwillig' if s == 'zusatz' else ''
-        angabe = f"{zahl(len(auswahl), 'Aufgaben')}, {zahl(n, 'Teilaufgaben')} · etwa {minuten} Minuten{frei}"
-        block = ''.join(aufgabe(a, nummern[a['id']], modul, ziele, ohm) for a in auswahl)
-        return (f'\n<h3 class="lpf-stufe" id="{s}{"" if k is None else "-" + str(k + 1)}">{name} <small>{angabe}</small></h3>{block}'
-                if k is not None else f'\n<p class="lpf-wortlaut">{angabe}</p>{block}'), n, minuten
+    ziele = [z.partition('#')[0] for komp in tg['kompetenzen'] for links in komp['lernen'].values() for _, z in links or []]
+    teile_je = {}                                                # Teilaufgaben je Stufe und Kompetenz, um die Richtzeit zu verteilen
+    for a in AUFG:
+        schluessel = (a['stufe'], a['kompetenz'])
+        teile_je[schluessel] = teile_je.get(schluessel, 0) + len(a['teile'])
 
-    # Abschnitte je Kompetenz
-    koerper, zeilen = '', ''
+    def minuten(auswahl):
+        return round(sum(modul.ZEIT[a['stufe']][ids.index(a['kompetenz'])] * len(a['teile']) / teile_je[a['stufe'], a['kompetenz']] for a in auswahl))
+
+    def stufe_html(s, name, gruppe, auswahl, voll):
+        """(HTML, Teilaufgaben, Minuten); voll=False lässt den Behälter leer, das Skript füllt ihn beim Umstellen."""
+        if not auswahl:
+            return '', 0, 0
+        n, zeit = sum(len(a['teile']) for a in auswahl), minuten(auswahl) if gruppe else modul.ZEIT[s]
+        frei = ' · freiwillig' if s == 'zusatz' else ''
+        angabe = f"{zahl(len(auswahl), 'Aufgaben')}, {zahl(n, 'Teilaufgaben')} · etwa {zeit} Minuten{frei}"
+        kopf = f'<h3 class="lpf-stufe" id="{behaelter(gruppe, s)}">{name} <small>{angabe}</small></h3>' if gruppe else f'<p class="lpf-wortlaut">{angabe}</p>'
+        block = ''.join(aufgabe(a, nummern[a['id']], modul, ziele, ohm) for a in auswahl) if voll else ''
+        return f'\n<div class="lpf-gruppe" data-niveau="{s}" data-fach="{behaelter(gruppe, s)}">\n{kopf}{block}\n</div>', n, zeit
+
+    def zeile(anker, titel, gruppe, teile):
+        return (f'\n    <tr><th scope="row"><a href="#{anker}">{titel}</a></th>'
+                + ''.join(f'<td><a href="#{behaelter(gruppe, s)}">{teile[s][1]}</a><small>{teile[s][2]} min</small></td>' if teile[s][1] else '<td>–</td>'
+                          for s, _, _ in STUFEN[:3]) + '</tr>')
+
+    # Ordnung nach Kompetenz: hier stehen die Aufgaben im HTML
+    koerper, zeilen_k, zeilen_t = '', '', ''
     for k, (nr, wort) in enumerate(zip(ids, worte)):
-        komp, wo = tg['kompetenzen'][k], f'{datei} {nr}'
-        teile = {s: stufe_html(s, name, k) for s, name, _ in STUFEN[:3]}
+        komp, wo, g = tg['kompetenzen'][k], f'{datei} {nr}', f'k{k + 1}'
+        teile = {s: stufe_html(s, name, g, [a for a in AUFG if a['stufe'] == s and a['kompetenz'] == nr], True) for s, name, _ in STUFEN[:3]}
         lernen = [f'{name}: {", ".join(link(t, z, wo) for t, z in komp["lernen"][art])}'
                   for art, name in LERNEN if komp['lernen'].get(art)]
         alternativ = [link(t, z, wo) for t, z in komp['automatisieren'] if not z.startswith('leitprogramme/')] if isinstance(komp['automatisieren'], list) else []
-        koerper += (f'\n\n<h2 id="k{k + 1}">{nr} {S["kurz"][k]}</h2>\n<p class="lpf-wortlaut"><strong>Kompetenz:</strong> {binden(wort)}</p>'
+        koerper += (f'\n\n<div class="lpf-abschnitt" data-sicht="komp">\n<h2 id="{g}" data-anker="{g}">{nr} {S["kurz"][k]}</h2>'
+                    f'\n<p class="lpf-wortlaut"><strong>Kompetenz:</strong> {binden(wort)}</p>'
                     + kasten('Lernen', lernen) + teile['kern'][0]
                     + (kasten('Lieber mit einem Werkzeug üben?', alternativ) if alternativ else '')
                     + teile['vertiefung'][0] + teile['zusatz'][0]
-                    + kasten('Verknüpfen', [link(t, z, wo) for t, z in komp['verknuepfen']]))
-        zeilen += (f'\n    <tr><th scope="row"><a href="#k{k + 1}">{nr} {S["kurz"][k]}</a></th>'
-                   + ''.join(f'<td><a href="#{s}-{k + 1}">{teile[s][1]}</a><small>{teile[s][2]} min</small></td>' for s, _, _ in STUFEN[:3]) + '</tr>')
-    anw, n_anw, min_anw = stufe_html('anwendung', 'Anwendungsaufgaben', None)
-    zeilen += (f'\n    <tr><th scope="row"><a href="#anwendungen">Anwendungsaufgaben</a></th>'
-               f'<td colspan="3"><a href="#anwendungen">{n_anw}</a><small>{min_anw} min</small></td></tr>')
+                    + kasten('Verknüpfen', [link(t, z, wo) for t, z in komp['verknuepfen']]) + '\n</div>')
+        zeilen_k += zeile(g, f'{nr} {S["kurz"][k]}', g, teile)
+    # Ordnung nach Teilkapitel (= Themen der Präsentation): leere Behälter, die das Skript beim Umstellen füllt
+    praes = tg['kompetenzen'][0]['lernen']['praesentation'][0][1].partition('#')[0]
+    themen = re.findall(r"^folie\(TH,'([^']*)'", km.lesen(praes) or '', re.M)
+    for n, titel in enumerate(themen, 1):
+        g = f't{n}'
+        da = [a for a in AUFG if a['stufe'] != 'anwendung' and thema(a) == g]
+        if not da:
+            continue
+        teile = {s: stufe_html(s, name, g, [a for a in da if a['stufe'] == s], False) for s, name, _ in STUFEN[:3]}
+        koerper += (f'\n\n<div class="lpf-abschnitt" data-sicht="teil" hidden>\n<h2 data-anker="thema-{n}">Thema {n}: {titel}</h2>'
+                    + kasten('Lernen', ['Präsentation: ' + link(f'Thema {n}', f'{praes}#thema={n}', datei)])
+                    + ''.join(x[0] for x in teile.values()) + '\n</div>')
+        zeilen_t += zeile(f'thema-{n}', f'Thema {n}: {titel}', g, teile)
+    fremd = {thema(a) for a in AUFG} - {f't{n}' for n in range(1, len(themen) + 1)}
+    if fremd:
+        fehler.append(f'{datei}: {praes} hat kein Thema {", ".join(sorted(fremd))}')
+    anw, n_anw, min_anw = stufe_html('anwendung', 'Anwendungsaufgaben', '', [a for a in AUFG if a['stufe'] == 'anwendung'], True)
+    zeile_anw = (f'\n    <tr><th scope="row"><a href="#anwendungen">Anwendungsaufgaben</a></th>'
+                 f'<td colspan="3"><a href="#anwendungen">{n_anw}</a><small>{min_anw} min</small></td></tr>')
+    tafeln = ''.join(f'''
+<table class="lpf-tafel" data-sicht="{sicht}"{zu}>
+  <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th><th scope="col">Zusatz</th></tr></thead>
+  <tbody>{zeilen}{zeile_anw}
+  </tbody>
+</table>''' for sicht, zu, zeilen in (('komp', '', zeilen_k), ('teil', ' hidden', zeilen_t)))
+    filter_ = ''.join(f'<button type="button" data-filter="{s}" aria-pressed="{str(s == "alle").lower()}"><span>{k}</span> ({n})</button>'
+                      for s, k, n in [('alle', 'Alle', len(AUFG))] + [(s, k, zaehler[s]) for s, _, k in STUFEN if s in zaehler])
     pruef = ' · '.join(link(nr, f'kompetenzen.html#k-{fach}{nr.replace(".", "-")}', datei) for nr in ids)
     n_alle = sum(len(a['teile']) for a in AUFG)
     if f"{len(AUFG)} Aufgaben mit {n_alle} Teilaufgaben" not in S['lead']:
         fehler.append(f'{datei}: Zahlen im Lead stimmen nicht ({len(AUFG)} Aufgaben, {n_alle} Teilaufgaben)')
     fachname = dict((f, n) for f, n, _ in km.FAECHER)[fach]
     vor = ' · '.join(link(*v, datei) for v in S['vorlink'])
-    praes = tg['kompetenzen'][0]['lernen']['praesentation'][0][1].partition('#')[0]
     themenseite = tg['seite'] if isinstance(tg['seite'], str) else tg['seite'][0]
     return f'''<!DOCTYPE html>
 <html lang="de-CH">
@@ -349,22 +502,26 @@ MathJax = {{
 
 <p class="lead">{S['lead']}</p>
 
-<h2 id="anleitung">So arbeitest du</h2>
-<div class="lpf-anleitung">
+<details class="lpf-anleitung">
+  <summary><h2 id="anleitung">So arbeitest du</h2></summary>
   <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Bei «Richtig oder falsch» und beim Zuordnen tippst du die Antwort an und siehst sofort, ob sie stimmt.</p>
-  <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Der <strong>Zusatz</strong> ist freiwillig. Diese vier Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#{tid}">Kompetenzmatrix</a>.</p>
+  <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Der <strong>Zusatz</strong> ist freiwillig. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken.</p>
+  <p>Die Niveaus ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#{tid}">Kompetenzmatrix</a>.</p>
   <p><strong>oHm</strong> heisst «ohne Hilfsmittel»: Diese Aufgaben löst du ohne Taschenrechner und ohne Formelsammlung, so verlangt es der Lehrplan. Bei den übrigen Aufgaben ist beides erlaubt, ausser der Auftrag sagt etwas anderes.</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
   <p><strong>Neu im Thema?</strong> Beginne mit der {link('Präsentation', praes, datei)}. Bei jeder Aufgabe steht unter «Nachlesen» das passende Thema daraus. Die Präsentation braucht einen grossen Bildschirm, am Handy hilft die <a href="../{themenseite}">Themenseite</a>.</p>
+</details>{tafeln}
+<div class="lpf-leiste">
+  <div class="lpf-filter" role="group" aria-label="Aufgaben nach Niveau filtern"><strong>Niveau:</strong> {filter_}</div>
+  <div class="lpf-filter" role="group" aria-label="Aufgaben ordnen"><strong>Ordnen nach:</strong> <button type="button" data-ordnung="teil" aria-pressed="false">Teilkapitel</button><button type="button" data-ordnung="komp" aria-pressed="true">Kompetenz</button></div>
+  <div class="lpf-filter"><button type="button" class="lpf-druck">Aufgabenblatt drucken</button><span class="lpf-hinweis">Druckt die gewählte Ansicht ohne Lösungen, mit Platz zum Lösen. Für ein PDF im Druckfenster «Als PDF speichern» wählen.</span></div>
 </div>
-<table class="lpf-tafel">
-  <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th><th scope="col">Zusatz</th></tr></thead>
-  <tbody>{zeilen}
-  </tbody>
-</table>{koerper}
+<div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · oHm: ohne Hilfsmittel lösen · Lösungen: mathe.begreifbar.ch/{datei}</div></div>{koerper}
 
-<h2 id="anwendungen">Anwendungsaufgaben</h2>
+<div class="lpf-abschnitt">
+<h2 id="anwendungen" data-anker="anwendungen">Anwendungsaufgaben</h2>
 <p>{S['anwendung']}</p>{anw}
+</div>
 
 <h2 id="schluss">Sitzt es?</h2>
 <p>Löse in der Kompetenzmatrix die Prüfaufgaben zu {pruef} und schätze deinen Stand neu ein.</p>
