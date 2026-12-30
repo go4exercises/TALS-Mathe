@@ -488,6 +488,12 @@ SEITEN = {
    titel='Leitprogramm Logarithmen — gesuchter Exponent, Logarithmengesetze, Basiswechsel',
    beschreibung='Logarithmen selbstständig erarbeiten: der Logarithmus als gesuchter Exponent, Logarithmen ohne Rechner, Logarithmengesetze und Basiswechsel — mit Clips, Simulationen, einem Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Logarithmus', 'Logarithmengesetze', 'Basiswechsel', 'Zehnerlogarithmus', 'natürlicher Logarithmus', 'Leitprogramm']),
+ 'lernpfade/logarithmen.html': dict(
+   ort='Lernpfad · Logarithmen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Logarithmen (SP 1.3): Aufgaben mit Lösungsweg',
+   beschreibung='35 Aufgaben mit 145 Teilaufgaben zu Logarithmen, Logarithmengesetzen und Basiswechsel: Kernaufgaben, Vertiefung, Zusatz und Anwendungen, je mit Resultat und ganzem Lösungsweg.',
+   themen=['Mathematik', 'Logarithmus', 'Logarithmengesetze', 'Basiswechsel', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'leitprogramme/potenzen-wurzeln.html': dict(
    ort='Leitprogramm · Potenzen und Wurzeln',
    typ='article', lrt='Leitprogramm',

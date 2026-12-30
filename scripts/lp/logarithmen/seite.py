@@ -581,6 +581,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1, G2 → 1; G3 → 2; G4, G5 → 3; G6 → 4; G7, G8 → 5.</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s1-3">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/logarithmen.html">Lernpfad Logarithmen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

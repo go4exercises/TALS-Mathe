@@ -19,6 +19,9 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Geändert
 
+- **Lernpfad Logarithmen** (30.12.2026, Pilot für SP 1.3): `lernpfade/logarithmen.html` mit 35 Aufgaben und 145 Teilaufgaben in vier
+  Stufen, Resultat und Lösungsweg getrennt aufklappbar; verlinkt aus Kompetenzmatrix, Themenseite und Leitprogramm. Generiert aus
+  `scripts/lernpfad_s1_3.py`, nachgerechnet von `scripts/verify_lernpfade.py`.
 - **Footer aus einer Quelle:** `scripts/build-seo.py` erzeugt ihn zwischen `FUSS`-Marken (Ortszeile
   über `ort=` in `SEITEN`, Version über `VERSION`/`VERSION_STAND`); einheitliche Titelzeile mit
   «· RLP-BM 2030». Leitprogramme tragen keine eigene Version mehr im Footer. Neu mit Footer:

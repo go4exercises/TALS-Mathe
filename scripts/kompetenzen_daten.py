@@ -8,6 +8,7 @@ hier das Material und die drei Stufen dieses Hauses.
 Links sind (Text, Ziel). Ziele relativ zum Root, mit Anker; jeder Anker wird geprueft.
   lernen         dict mit praesentation, leitprogramm, clips, themenseite; praesentation=None: es gibt keine
   uebergang      was zum Ueben dient, bis es den Lernpfad gibt
+  lernpfad       (freiwillig) Liste von Links in die Spalte «Ueben», ersetzt dort «Lernpfad folgt» und den uebergang
   automatisieren Liste von Links (Trainer, Zufallsuebungen der Leitprogramme)
   verknuepfen    Liste von Links (Animationen, Simulationen, Anwendungen in anderen Themen)
   verbindet      (freiwillig) weitere Kompetenz, die Stufe 3 braucht: [('s3.1-4', 'Extremwertaufgaben')]
