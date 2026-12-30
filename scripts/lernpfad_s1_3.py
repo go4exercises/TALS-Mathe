@@ -26,7 +26,7 @@ SEITE = dict(datei='lernpfade/logarithmen.html', nr='1.3', titel='Logarithmen', 
                        r'\(2^{-3} = \frac{1}{8}\) und \(9^{\frac{1}{2}} = 3\).',
              vorlink=('Leitprogramm Potenzen und Wurzeln', 'leitprogramme/potenzen-wurzeln.html'),
              kurz=['Begriff und Werte', 'Logarithmengesetze', 'Verschiedene Basen'],
-             anwendung='Für diese Aufgaben brauchst du alle drei Kompetenzen. Entscheide selbst, was gefragt ist.')
+             anwendung='Hier sind die drei Kompetenzen gemischt. Entscheide selbst, was gefragt ist.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Vorgabe: Kern 110, Vertiefung 60, Zusatz 40, Anwendung 55)
 ZEIT = dict(kern=[70, 25, 15], vertiefung=[20, 28, 12], zusatz=[10, 20, 10], anwendung=55)
 
@@ -106,19 +106,7 @@ AUFGABEN = [
   t(r'\(\ln(x) = 2.5\)', r'\(x = e^{2.5}\)', r'\(\ln\) hat die Basis \(e\), der Exponent ist \(2.5\).', 'e**2.5'),
  ]),
 
- dict(id='k4', kompetenz='1.3-1', stufe='kern', titel='Zehnerlogarithmen', rechner=False, lernen='k2',
-  auftrag='Bestimme den Wert.', teile=[
-  t(r'\(\lg(10^{12})\)', r'\(12\)', r'Gefragt ist der Exponent zur Basis \(10\), und der steht schon da.', 'lg(10**12)'),
-  t(r'\(\lg(100\,000\,000)\)', r'\(8\)', r'\(100\,000\,000 = 10^8\): so viele Nullen, so gross der Exponent.', 'lg(100000000)'),
-  t(r'\(\lg(0.0000001)\)', r'\(-7\)', r'Die \(1\) steht an der siebten Stelle nach dem Punkt: \(0.0000001 = 10^{-7}\).', 'lg(0.0000001)'),
-  t(r'\(\lg\!\left(\frac{1}{10\,000}\right)\)', r'\(-4\)', r'\(\frac{1}{10\,000} = \frac{1}{10^4} = 10^{-4}\)', 'lg(1/10000)'),
-  t(r'\(\lg(10^{-2.5})\)', r'\(-2.5\)', r'Der Exponent zur Basis \(10\) darf auch eine Dezimalzahl sein.', 'lg(10**-2.5)'),
-  t(r'\(\lg\!\left(\sqrt[3]{10}\right)\)', r'\(\frac{1}{3}\)', r'\(\sqrt[3]{10} = 10^{\frac{1}{3}}\)', 'lg(wurzel(3, 10))'),
-  t(r'\(\lg(0.1^6)\)', r'\(-6\)', r'\(0.1^6 = (10^{-1})^6 = 10^{-6}\)', 'lg(0.1**6)'),
-  t(r'\(\lg\!\left(\frac{1}{\sqrt{10}}\right)\)', r'\(-\frac{1}{2}\)', r'\(\frac{1}{\sqrt{10}} = \frac{1}{10^{\frac{1}{2}}} = 10^{-\frac{1}{2}}\)', 'lg(1/sqrt(10))'),
- ]),
-
- dict(id='k5', kompetenz='1.3-1', stufe='kern', titel='Werte bestimmen', rechner=False, lernen='k1',
+ dict(id='k4', kompetenz='1.3-1', stufe='kern', titel='Werte bestimmen', rechner=False, lernen='k1',
   auftrag='Bestimme den Wert.', teile=[
   t(r'\(\log_{13}(169)\)', r'\(2\)', r'\(13^2 = 169\)', 'log(13, 169)'),
   t(r'\(\log_2(256)\)', r'\(8\)', r'\(2^8 = 256\)', 'log(2, 256)'),
@@ -130,7 +118,7 @@ AUFGABEN = [
   t(r'\(\log_{20}(8000)\)', r'\(3\)', r'\(20^3 = 2^3 \cdot 10^3 = 8000\)', 'log(20, 8000)'),
  ]),
 
- dict(id='k6', kompetenz='1.3-1', stufe='kern', titel='Brüche im Logarithmus', rechner=False, lernen='k1',
+ dict(id='k5', kompetenz='1.3-1', stufe='kern', titel='Brüche im Logarithmus', rechner=False, lernen='k1',
   auftrag='Bestimme den Wert.', teile=[
   t(r'\(\log_6\!\left(\frac{1}{36}\right)\)', r'\(-2\)', r'\(6^{-2} = \frac{1}{6^2} = \frac{1}{36}\)', 'log(6, 1/36)'),
   t(r'\(\log_2\!\left(\frac{1}{128}\right)\)', r'\(-7\)', r'\(2^{-7} = \frac{1}{2^7} = \frac{1}{128}\)', 'log(2, 1/128)'),
@@ -138,6 +126,18 @@ AUFGABEN = [
   t(r'\(\log_{20}(0.05)\)', r'\(-1\)', r'\(0.05 = \frac{5}{100} = \frac{1}{20} = 20^{-1}\)', 'log(20, 0.05)'),
   t(r'\(\log_{\frac{1}{2}}\!\left(\frac{1}{32}\right)\)', r'\(5\)', r'\(\left(\frac{1}{2}\right)^5 = \frac{1}{32}\)', 'log(1/2, 1/32)'),
   t(r'\(\log_{\frac{1}{3}}(81)\)', r'\(-4\)', r'Der negative Exponent kehrt den Bruch um: \(\left(\frac{1}{3}\right)^{-4} = 3^4 = 81\)', 'log(1/3, 81)'),
+ ]),
+
+ dict(id='k6', kompetenz='1.3-1', stufe='kern', titel='Zehnerlogarithmen', rechner=False, lernen='k2',
+  auftrag='Bestimme den Wert.', teile=[
+  t(r'\(\lg(10^{12})\)', r'\(12\)', r'Gefragt ist der Exponent zur Basis \(10\), und der steht schon da.', 'lg(10**12)'),
+  t(r'\(\lg(100\,000\,000)\)', r'\(8\)', r'\(100\,000\,000 = 10^8\): so viele Nullen, so gross der Exponent.', 'lg(100000000)'),
+  t(r'\(\lg(0.0000001)\)', r'\(-7\)', r'Die \(1\) steht an der siebten Stelle nach dem Punkt: \(0.0000001 = 10^{-7}\).', 'lg(0.0000001)'),
+  t(r'\(\lg\!\left(\frac{1}{10\,000}\right)\)', r'\(-4\)', r'\(\frac{1}{10\,000} = \frac{1}{10^4} = 10^{-4}\)', 'lg(1/10000)'),
+  t(r'\(\lg(10^{-2.5})\)', r'\(-2.5\)', r'Der Exponent zur Basis \(10\) darf auch eine Dezimalzahl sein.', 'lg(10**-2.5)'),
+  t(r'\(\lg\!\left(\sqrt[3]{10}\right)\)', r'\(\frac{1}{3}\)', r'\(\sqrt[3]{10} = 10^{\frac{1}{3}}\)', 'lg(wurzel(3, 10))'),
+  t(r'\(\lg(0.1^6)\)', r'\(-6\)', r'\(0.1^6 = (10^{-1})^6 = 10^{-6}\)', 'lg(0.1**6)'),
+  t(r'\(\lg\!\left(\frac{1}{\sqrt{10}}\right)\)', r'\(-\frac{1}{2}\)', r'\(\frac{1}{\sqrt{10}} = \frac{1}{10^{\frac{1}{2}}} = 10^{-\frac{1}{2}}\)', 'lg(1/sqrt(10))'),
  ]),
 
  dict(id='k7', kompetenz='1.3-1', stufe='kern', titel='Natürliche Logarithmen', rechner=False, lernen='def',
@@ -181,7 +181,7 @@ AUFGABEN = [
 
  dict(id='k11', kompetenz='1.3-1', stufe='kern', titel='Mit dem Rechner', rechner=True, lernen='def',
   auftrag='Berechne auf drei Dezimalen.', teile=[
-  t(r'\(\lg(75)\)', r'\(1.875\)', r'[[log(75)|1.875061263]]', 'lg(75)'),
+  t(r'\(\lg(75)\)', r'\(1.875\)', r'Der Zehnerlogarithmus \(\lg\) heisst auf dem Rechner log.<br>[[log(75)|1.875061263]]', 'lg(75)'),
   t(r'\(\ln(75)\)', r'\(4.317\)', r'[[ln(75)|4.317488114]]', 'ln(75)'),
   t(r'\(\lg(0.036)\)', r'\(-1.444\)', r'[[log(0.036)|-1.443697499]]<br>Negativ, weil \(0.036 \lt 1\) ist.', 'lg(0.036)'),
   t(r'\(\ln(0.6)\)', r'\(-0.511\)', r'[[ln(0.6)|-0.5108256238]]', 'ln(0.6)'),
@@ -226,12 +226,12 @@ AUFGABEN = [
  ]),
 
  dict(id='v4', kompetenz='1.3-1', stufe='vertiefung', titel='Erlaubte Zahlen', rechner=False, lernen='def',
-  auftrag=r'Für welche \(x\) ist der Logarithmus definiert? Bestimme danach \(x\).', teile=[
-  t(r'\(\lg(40 - 3x) = 2\)', r'Definiert für \(x \lt \frac{40}{3}\); \(x = -20\)',
+  auftrag=r'Welche Zahlen darf man für \(x\) einsetzen (Definitionsmenge)? Löse danach die Gleichung.', teile=[
+  t(r'\(\lg(40 - 3x) = 2\)', r'Erlaubt sind alle \(x \lt \frac{40}{3}\); \(x = -20\)',
     r'Die Klammer muss positiv sein: \(40 - 3x \gt 0\), also \(x \lt \frac{40}{3}\).<br>Mit der Definition des Logarithmus:'
     r'\[ 40 - 3x = 10^2 \]\[ -3x = 60 \]\[ x = -20 \]\(-20\) ist erlaubt. Eine negative Zahl für \(x\) stört nicht, nur die Klammer muss positiv sein.',
     "(40/3, -20, undefiniert('lg(40 - 3*13.34)'), gleich(40 - 3*(40/3), 0), lg(40 - 3*13.33) < 0)"),
-  t(r'\(\log_5(x^2 - 11) = 2\)', r'Definiert für \(x \lt -\sqrt{11}\) oder \(x \gt \sqrt{11}\); \(x = -6\) oder \(x = 6\)',
+  t(r'\(\log_5(x^2 - 11) = 2\)', r'Erlaubt sind alle \(x \lt -\sqrt{11}\) und alle \(x \gt \sqrt{11}\); \(x = -6\) oder \(x = 6\)',
     r'Die Klammer muss positiv sein: \(x^2 \gt 11\). Das stimmt für \(x \gt \sqrt{11}\) und für \(x \lt -\sqrt{11}\).<br>Mit der Definition des Logarithmus:'
     r'\[ x^2 - 11 = 5^2 \]\[ x^2 = 36 \]\[ x = -6 \text{ oder } x = 6 \]Beide sind erlaubt, denn \(\sqrt{11} \approx 3.3\).',
     "(-sqrt(11), sqrt(11), -6, 6, undefiniert('log(5, 3.31**2 - 11)'), log(5, 3.32**2 - 11) < 0, gleich(log(5, 36 - 11), 2))"),
@@ -239,7 +239,7 @@ AUFGABEN = [
 
  # ══ 1.3-1 Zusatz (1 Aufgabe, 2 Teile) ═════════════════════════════════════════════════════════════
  dict(id='z1', kompetenz='1.3-1', stufe='zusatz', titel='Verschachtelte Terme', rechner=False, lernen='k2',
-  auftrag=r'Vereinfache so weit wie möglich. Es gilt \(a, b \gt 0\), \(a \neq 1\), \(b \neq 1\) und \(n \gt 0\).', teile=[
+  auftrag=r'Vereinfache so weit wie möglich. Es gilt \(a, b \gt 0\), \(a \neq 1\), \(b \neq 1\), und \(n\) ist eine natürliche Zahl ab \(2\).', teile=[
   t(r'\(\log_a\!\left(\log_b\!\left(b^{(a^n)}\right)\right)\)', r'\(n\)',
     r'Von innen nach aussen. Der innere Logarithmus fragt nach dem Exponenten zur Basis \(b\):\[ \log_b\!\left(b^{(a^n)}\right) = a^n \]'
     r'Der äussere fragt nach dem Exponenten zur Basis \(a\):\[ \log_a(a^n) = n \]', 'log(a, a**n)', bedingung='n < 3 and a < 3 and b < 3'),
@@ -261,7 +261,14 @@ AUFGABEN = [
     'gleich(lg(100) - lg(10), lg(100 - 10))'),
  ]),
 
- dict(id='k13', kompetenz='1.3-2', stufe='kern', titel='Zerlegen', rechner=False, lernen='k4',
+ dict(id='k13', kompetenz='1.3-2', stufe='kern', titel='Summen und Differenzen berechnen', rechner=False, lernen='k3',
+  auftrag='Berechne.', teile=[
+  t(r'\(\log_6(12) + \log_6(3)\)', r'\(2\)', r'\(\log_6(12 \cdot 3) = \log_6(36) = 2\)', 'log(6, 12) + log(6, 3)'),
+  t(r'\(\log_2(80) - \log_2(5)\)', r'\(4\)', r'\(\log_2\!\left(\frac{80}{5}\right) = \log_2(16) = 4\)', 'log(2, 80) - log(2, 5)'),
+  t(r'\(3\lg(2) + \lg(125)\)', r'\(3\)', r'\(\lg(2^3) + \lg(125) = \lg(8 \cdot 125) = \lg(1000) = 3\)', '3*lg(2) + lg(125)'),
+ ]),
+
+ dict(id='k14', kompetenz='1.3-2', stufe='kern', titel='Zerlegen', rechner=False, lernen='k4',
   auftrag='Zerlege so weit wie möglich. Alle Variablen sind positiv.', teile=[
   t(r'\(\log_3(7x)\)', r'\(\log_3(7) + \log_3(x)\)', r'Der Logarithmus eines Produkts ist die Summe der Logarithmen.', 'log(3, 7*x)'),
   t(r'\(\lg\!\left(\frac{x}{8}\right)\)', r'\(\lg(x) - \lg(8)\)', r'Der Logarithmus eines Quotienten ist die Differenz: Zähler minus Nenner. Auch \(\lg(x) - 3\lg(2)\) ist richtig.', 'lg(x/8)'),
@@ -272,7 +279,7 @@ AUFGABEN = [
     r'Der ganze Nenner wird abgezogen, darum die Klammer:\[ \ln(x^3) - \left(\ln(2) + \ln(y)\right) \]\[ = 3\ln(x) - \ln(2) - \ln(y) \]', 'ln(x**3/(2*y))'),
  ]),
 
- dict(id='k14', kompetenz='1.3-2', stufe='kern', titel='Zusammenfassen', rechner=False, lernen='k4',
+ dict(id='k15', kompetenz='1.3-2', stufe='kern', titel='Zusammenfassen', rechner=False, lernen='k4',
   auftrag='Schreib als einen einzigen Logarithmus. Alle Variablen sind positiv.', teile=[
   t(r'\(\lg(3) + \lg(x)\)', r'\(\lg(3x)\)', r'Aus der Summe wird ein Produkt in der Klammer.', 'lg(3) + lg(x)'),
   t(r'\(\ln(20) - \ln(4)\)', r'\(\ln(5)\)', r'Aus der Differenz wird ein Quotient: \(\ln\!\left(\frac{20}{4}\right) = \ln(5)\)', 'ln(20) - ln(4)'),
@@ -280,13 +287,6 @@ AUFGABEN = [
   t(r'\(\lg(x) + \lg(y) - \lg(6)\)', r'\(\lg\!\left(\frac{xy}{6}\right)\)', r'Was addiert wird, kommt in den Zähler; was abgezogen wird, in den Nenner.', 'lg(x) + lg(y) - lg(6)'),
   t(r'\(2\ln(x) + 3\ln(y)\)', r'\(\ln(x^2 y^3)\)', r'Zuerst die Faktoren in die Exponenten, dann das Produkt: \(\ln(x^2) + \ln(y^3) = \ln(x^2 y^3)\)', '2*ln(x) + 3*ln(y)'),
   t(r'\(4\log_3(a) - \log_3(b) - \log_3(c)\)', r'\(\log_3\!\left(\frac{a^4}{bc}\right)\)', r'Beide abgezogenen Logarithmen kommen in den Nenner:\[ \log_3(a^4) - \left(\log_3(b) + \log_3(c)\right) \]\[ = \log_3(a^4) - \log_3(bc) = \log_3\!\left(\frac{a^4}{bc}\right) \]', '4*log(3, a) - log(3, b) - log(3, c)'),
- ]),
-
- dict(id='k15', kompetenz='1.3-2', stufe='kern', titel='Summen und Differenzen berechnen', rechner=False, lernen='k3',
-  auftrag='Berechne.', teile=[
-  t(r'\(\log_6(12) + \log_6(3)\)', r'\(2\)', r'\(\log_6(12 \cdot 3) = \log_6(36) = 2\)', 'log(6, 12) + log(6, 3)'),
-  t(r'\(\log_2(80) - \log_2(5)\)', r'\(4\)', r'\(\log_2\!\left(\frac{80}{5}\right) = \log_2(16) = 4\)', 'log(2, 80) - log(2, 5)'),
-  t(r'\(3\lg(2) + \lg(125)\)', r'\(3\)', r'\(\lg(2^3) + \lg(125) = \lg(8 \cdot 125) = \lg(1000) = 3\)', '3*lg(2) + lg(125)'),
  ]),
 
  # ══ 1.3-2 Vertiefung (2 Aufgaben, 11 Teile) ═══════════════════════════════════════════════════════
@@ -317,7 +317,7 @@ AUFGABEN = [
   t(r'\(\log_2(x^2 - 16)\)', r'\(\log_2(x + 4) + \log_2(x - 4)\)',
     r'Differenz zweier Quadrate:\[ \log_2\!\left((x + 4)(x - 4)\right) \]\[ = \log_2(x + 4) + \log_2(x - 4) \]Wegen \(x \gt 4\) sind beide Klammern positiv.', 'log(2, x**2 - 16)'),
   t(r'\(\lg(x^2 + 6x + 9)\)', r'\(2\lg(x + 3)\)',
-    r'In der Klammer steht ein Binom:\[ \lg\!\left((x + 3)^2\right) = 2\lg(x + 3) \]', 'lg(x**2 + 6*x + 9)'),
+    r'In der Klammer steht ein Binom:\[ \lg\!\left((x + 3)^2\right) = 2\lg(x + 3) \]Wegen \(x \gt 4\) ist \(x + 3\) positiv.', 'lg(x**2 + 6*x + 9)'),
   t(r'\(\ln\!\left(\frac{x^2 - x}{x^2 + 1}\right)\)', r'\(\ln(x) + \ln(x - 1) - \ln(x^2 + 1)\)',
     r'Der Zähler lässt sich faktorisieren, der Nenner nicht:\[ \ln\!\left(\frac{x(x - 1)}{x^2 + 1}\right) \]\[ = \ln(x) + \ln(x - 1) - \ln(x^2 + 1) \]', 'ln((x**2 - x)/(x**2 + 1))'),
  ]),
@@ -348,21 +348,21 @@ AUFGABEN = [
  ]),
 
  # ══ 1.3-3 Basiswechsel: Kern (3 Aufgaben, 13 Teile) ═══════════════════════════════════════════════
- dict(id='k16', kompetenz='1.3-3', stufe='kern', titel='Verschiedene Basen', rechner=True, lernen='rechner',
-  auftrag='Berechne auf drei Dezimalen.', teile=[
-  t(r'\(\log_2(9)\)', r'\(3.170\)', r'\(\log_2(9) = \frac{\lg(9)}{\lg(2)}\)<br>[[log(9)÷log(2)|3.169925001]]', 'log(2, 9)'),
-  t(r'\(\log_4(50)\)', r'\(2.822\)', r'\(\log_4(50) = \frac{\lg(50)}{\lg(4)}\)<br>[[log(50)÷log(4)|2.821928095]]', 'log(4, 50)'),
-  t(r'\(\log_7(2)\)', r'\(0.356\)', r'\(\log_7(2) = \frac{\lg(2)}{\lg(7)}\)<br>[[log(2)÷log(7)|0.3562071871]]', 'log(7, 2)'),
-  t(r'\(\log_6(0.3)\)', r'\(-0.672\)', r'\(\log_6(0.3) = \frac{\lg(0.3)}{\lg(6)}\)<br>[[log(0.3)÷log(6)|-0.6719500162]]', 'log(6, 0.3)'),
-  t(r'\(\log_{1.02}(1.5)\)', r'\(20.475\)', r'\(\log_{1.02}(1.5) = \frac{\lg(1.5)}{\lg(1.02)}\)<br>[[log(1.5)÷log(1.02)|20.47531886]]', 'log(1.02, 1.5)'),
-  t(r'\(\log_{0.9}(0.4)\)', r'\(8.697\)', r'\(\log_{0.9}(0.4) = \frac{\lg(0.4)}{\lg(0.9)}\)<br>[[log(0.4)÷log(0.9)|8.696718369]]', 'log(0.9, 0.4)'),
- ]),
-
- dict(id='k17', kompetenz='1.3-3', stufe='kern', titel='Nur lg oder ln', rechner=False, lernen='k5',
+ dict(id='k16', kompetenz='1.3-3', stufe='kern', titel='Nur lg oder ln', rechner=False, lernen='k5',
   auftrag=r'Schreib in a) und b) nur mit \(\lg\), in c) nur mit \(\ln\). Alle Variablen sind positiv, \(a \neq 1\).', teile=[
   t(r'\(\log_5(18)\)', r'\(\frac{\lg(18)}{\lg(5)}\)', r'Die Zahl aus der Klammer steht oben, die alte Basis unten.', 'log(5, 18)'),
   t(r'\(\log_8(x)\)', r'\(\frac{\lg(x)}{\lg(8)}\)', r'Die Variable steht oben, die alte Basis \(8\) unten.', 'log(8, x)'),
   t(r'\(\log_a(3)\)', r'\(\frac{\ln(3)}{\ln(a)}\)', r'Auch eine Variable als Basis kommt in den Nenner. Ihr Logarithmus ist nicht \(0\), weil \(a \neq 1\) ist.', 'log(a, 3)'),
+ ]),
+
+ dict(id='k17', kompetenz='1.3-3', stufe='kern', titel='Verschiedene Basen', rechner=True, lernen='rechner',
+  auftrag='Berechne auf drei Dezimalen.', teile=[
+  t(r'\(\log_2(9)\)', r'\(3.170\)', r'\(\log_2(9) = \frac{\lg(9)}{\lg(2)}\)<br>[[log(9)÷log(2)|3.169925001]]<br>Nicht log(9÷2) eingeben: Das wäre \(\lg(9) - \lg(2)\).', 'log(2, 9)'),
+  t(r'\(\log_4(50)\)', r'\(2.822\)', r'\(\log_4(50) = \frac{\lg(50)}{\lg(4)}\)<br>[[log(50)÷log(4)|2.821928095]]', 'log(4, 50)'),
+  t(r'\(\log_7(2)\)', r'\(0.356\)', r'\(\log_7(2) = \frac{\lg(2)}{\lg(7)}\)<br>[[log(2)÷log(7)|0.3562071871]]', 'log(7, 2)'),
+  t(r'\(\log_6(0.3)\)', r'\(-0.672\)', r'\(\log_6(0.3) = \frac{\lg(0.3)}{\lg(6)}\)<br>[[log(0.3)÷log(6)|-0.6719500162]]<br>Negativ, weil \(0.3 \lt 1\) und die Basis grösser als \(1\) ist.', 'log(6, 0.3)'),
+  t(r'\(\log_{1.02}(1.5)\)', r'\(20.475\)', r'\(\log_{1.02}(1.5) = \frac{\lg(1.5)}{\lg(1.02)}\)<br>[[log(1.5)÷log(1.02)|20.47531886]]', 'log(1.02, 1.5)'),
+  t(r'\(\log_{0.9}(0.4)\)', r'\(8.697\)', r'\(\log_{0.9}(0.4) = \frac{\lg(0.4)}{\lg(0.9)}\)<br>[[log(0.4)÷log(0.9)|8.696718369]]<br>Positiv, weil Basis und Zahl beide zwischen \(0\) und \(1\) liegen.', 'log(0.9, 0.4)'),
  ]),
 
  dict(id='k18', kompetenz='1.3-3', stufe='kern', titel='Lage und Wert', rechner=True, lernen='k5',
@@ -370,7 +370,7 @@ AUFGABEN = [
   t(r'\(\log_3(100)\)', r'\(4.19\), zwischen \(4\) und \(5\)', r'\(3^4 = 81 \lt 100 \lt 243 = 3^5\)<br>[[log(100)÷log(3)|4.191806549]]', '(log(3, 100), 4, 5, 4 < log(3, 100) < 5)'),
   t(r'\(\log_5(700)\)', r'\(4.07\), zwischen \(4\) und \(5\)', r'\(5^4 = 625 \lt 700 \lt 3125 = 5^5\)<br>[[log(700)÷log(5)|4.070415071]]', '(log(5, 700), 4, 5, 4 < log(5, 700) < 5)'),
   t(r'\(\log_2(0.2)\)', r'\(-2.32\), zwischen \(-3\) und \(-2\)', r'\(2^{-3} = 0.125 \lt 0.2 \lt 0.25 = 2^{-2}\)<br>[[log(0.2)÷log(2)|-2.321928095]]', '(log(2, 0.2), -3, -2, -3 < log(2, 0.2) < -2)'),
-  t(r'\(\log_{0.5}(12)\)', r'\(-3.58\), zwischen \(-4\) und \(-3\)', r'\(0.5^{-3} = 8 \lt 12 \lt 16 = 0.5^{-4}\)<br>[[log(12)÷log(0.5)|-3.584962501]]', '(log(0.5, 12), -4, -3, -4 < log(0.5, 12) < -3)'),
+  t(r'\(\log_{0.5}(12)\)', r'\(-3.58\), zwischen \(-4\) und \(-3\)', r'\(0.5^{-3} = 8 \lt 12 \lt 16 = 0.5^{-4}\)<br>Bei einer Basis zwischen \(0\) und \(1\) wird die Potenz grösser, wenn der Exponent kleiner wird.<br>[[log(12)÷log(0.5)|-3.584962501]]', '(log(0.5, 12), -4, -3, -4 < log(0.5, 12) < -3)'),
  ]),
 
  # ══ 1.3-3 Vertiefung (1 Aufgabe, 5 Teile) ═════════════════════════════════════════════════════════
@@ -432,10 +432,10 @@ AUFGABEN = [
           r'Ohne Luft und Schwerkraft nimmt ihre Geschwindigkeit um \(v = w \cdot \ln\!\left(\frac{m_0}{m_1}\right)\) zu. Hier ist \(w = 3.1\,\frac{\text{km}}{\text{s}}\).', teile=[
   t(r'Wie gross ist \(v\) für \(m_0 = 540\,\text{t}\) und \(m_1 = 130\,\text{t}\), auf zwei Dezimalen?', r'\(v \approx 4.41\,\frac{\text{km}}{\text{s}}\)',
     r'\[ v = 3.1 \cdot \ln\!\left(\frac{540}{130}\right) \approx 4.41 \][[3.1×ln(540÷130)|4.414507536]]<br>Die Geschwindigkeit nimmt um rund \(4.41\,\frac{\text{km}}{\text{s}}\) zu.', '3.1*ln(540/130)', werte=dict(v='3.1*ln(540/130)')),
-  t(r'Für eine Umlaufbahn braucht die Rakete \(v = 9.3\,\frac{\text{km}}{\text{s}}\). Wie viel Mal so schwer wie am Schluss muss sie beim Start sein, auf eine Dezimale? '
+  t(r'Für eine Umlaufbahn rechnet man mit \(v = 9.3\,\frac{\text{km}}{\text{s}}\). Darin ist ein Zuschlag für Luft und Schwerkraft enthalten. Wie viel Mal so schwer wie am Schluss muss die Rakete beim Start sein, auf eine Dezimale? '
     r'Wie viel Prozent der Startmasse sind dann Treibstoff, auf ganze Prozent?', r'\(20.1\)-mal so schwer, \(95\,\%\) Treibstoff',
     r'Zuerst den Logarithmus allein stellen:\[ 9.3 = 3.1 \cdot \ln\!\left(\frac{m_0}{m_1}\right) \]\[ 3 = \ln\!\left(\frac{m_0}{m_1}\right) \]Als Potenz schreiben:\[ \frac{m_0}{m_1} = e^3 \approx 20.1 \]'
-    r'[[e^(3)|20.08553692]]<br>Am Schluss bleibt der Anteil \(\frac{1}{e^3} \approx 0.05\), also rund \(5\,\%\). Der Treibstoff macht rund \(95\,\%\) aus.', '(e**(9.3/3.1), 1 - e**(-9.3/3.1))', werte=dict(m_0='e**3 * 130', m_1='130', v='9.3')),
+    r'[[e^(3)|20.08553692]]<br>Am Schluss bleibt der Anteil \(\frac{1}{e^3} \approx 0.05\), also rund \(5\,\%\). Der Treibstoff macht rund \(95\,\%\) aus. Für Rakete und Nutzlast bleibt so wenig, dass man mehrere Stufen baut.', '(e**(9.3/3.1), 1 - e**(-9.3/3.1))', werte=dict(m_0='e**3 * 130', m_1='130', v='9.3')),
  ]),
 
  dict(id='a5', kompetenz='1.3-1, 1.3-2, 1.3-3', stufe='anwendung', niveau='anspruchsvoll', titel='Richtig belichten', rechner=True, lernen='k4',

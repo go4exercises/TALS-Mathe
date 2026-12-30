@@ -124,7 +124,7 @@ def steht_da(t):
     glied = lambda f: [x.strip() for x in re.split(r'=|\\approx|\\iff', f)]
     soll = [glied(f)[-1] for f in re.findall(r'\\\((.*?)\\\)', t['resultat'])]
     ist = {x for a, b in re.findall(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', t['loesung'], re.S) for x in glied(a or b)}
-    return bool(soll) and all(x in ist for x in soll)
+    return 0 < len(soll) < 3 and all(x in ist for x in soll)
 
 
 def aufgabe(a, nr, modul, ziele):
