@@ -557,6 +557,10 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
             if x is None:
                 i += 1
                 continue
+            if isinstance(x, str):                               # Zuordnen ohne Formel: pruefung nennt den Eintrag als Text
+                if x != t['resultat']:
+                    melde(f"Resultat {t['resultat']} ist nicht {x}")
+                continue
             if isinstance(x, (bool, np.bool_)):
                 if not x:
                     melde('Bedingung in pruefung nicht erfüllt')
@@ -620,6 +624,8 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
     bekannt = set(kandidaten) | set(liste) | ({unbekannte} if loesungen else set())
     for name, q in quellen:
         for f in formeln(q):
+            if '\\square' in f and res:                           # Lücke: das Resultat einsetzen, dann ist die Gleichung prüfbar
+                f = f.replace('\\square', '(' + res[0] + ')')
             for m in MENGE.finditer(f):
                 try:
                     gut = not any(isinstance(x, Menge) for x in einzeln(soll[0])) or any(
@@ -715,7 +721,7 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
         if t['resultat'] not in a['auswahl']:
             melde('Resultat steht nicht in der auswahl')
         if any(isinstance(z, str) for z in soll):
-            pass                                                 # schon in 1. verglichen
+            pass                                                 # in 1. mit dem Resultat verglichen
         elif not any(isinstance(z, (bool, np.bool_, tuple)) for z in soll):
             passt = [w for w in a['auswahl'] if all(gleich(wert(formeln(w)[0], env), x) for env, x in zip(envs, soll))]
             if passt != [t['resultat']]:

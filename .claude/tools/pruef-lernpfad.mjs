@@ -111,6 +111,7 @@ async function durchspielen(w) {
   melde(w, 'Formelsatz', !r.roh.length && !r.merr, r.roh.join(' | '));
   melde(w, 'Breite', !r.eng.length && r.breit <= w, r.eng.join(' | '));
   melde(w, 'Laufzeit und Netz', !p.err.length, p.err.join(' | '));
+  await p.addStyleTag({ content: '#nav-root { display: none !important; }' });      // die mitlaufende Menüleiste verdeckt sonst Teile
   for (const a of await p.$$('.lpf-aufg')) await a.screenshot({ path: `${ziel}/${await a.getAttribute('id')}-${w}.png` });
 }
 

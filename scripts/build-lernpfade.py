@@ -334,7 +334,7 @@ def aufgabe(a, nr, modul, ziele, ohm):
         if ziel.partition('#')[0] not in ziele:
             fehler.append(f'{wo}: {ziel} gehört zu keiner Seite, die in der Kompetenzmatrix unter «Lernen» steht')
         lesen = f'<span class="lpf-nachlesen">Nachlesen: {link(text, ziel, wo)}</span>'
-    lang = max(max(laenge(t['text']), laenge(t['resultat'])) for t in a['teile']) > 30
+    lang = a.get('lang') or max(max(laenge(t['text']), laenge(t['resultat'])) for t in a['teile']) > 30
     # Anklickbar: Zuordnen (eine gemeinsame Auswahl, das Skript setzt sie in die offene Teilaufgabe) und Richtig/Falsch
     wahl, rf = '', all(t['resultat'] in RICHTIG_FALSCH for t in a['teile'])
     if 'auswahl' in a:

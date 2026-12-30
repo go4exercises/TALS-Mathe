@@ -6,7 +6,7 @@ Leitprogramm, «Teste dich selbst», Aufgabenserie, Gesamttest oder Kompetenzmat
 
 Aufgabe   id (Buchstabe = Stufe: k Kern, v Vertiefung, z Zusatz, a Anwendung), kompetenz, stufe, titel (neutral, verrät
           keine Methode), rechner (True = braucht den Rechner; sonst steht «oHm» dabei, wenn der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt), lernen (Kürzel aus LERNEN, Pflicht: bestimmt auch die Ordnung nach Teilkapitel), auftrag, teile.
-          Nur Anwendung: niveau; freiwillig: bild (SVG), auswahl (Liste zum Zuordnen; jedes Resultat ist ein Eintrag daraus), logarithmisch (die pruefung nennt den Zehnerlogarithmus des Resultats), bedingung (Python, Zusatz zu «alle Variablen positiv, nicht 1»).
+          Nur Anwendung: niveau; freiwillig: bild (SVG), auswahl (Liste zum Zuordnen; jedes Resultat ist ein Eintrag daraus), lang (True = eine Teilaufgabe je Zeile, wenn eine Formel in der Spalte zu klein würde), logarithmisch (die pruefung nennt den Zehnerlogarithmus des Resultats), bedingung (Python, Zusatz zu «alle Variablen positiv, nicht 1»).
 Teil      text, resultat, loesung (HTML mit MathJax), pruefung; freiwillig bedingung und werte (Hilfsgrössen des Lösungswegs, damit
           der Selbsttest auch die Zwischenzeilen nachrechnet: dict(x='log(16, 32)')).
 pruefung  Python-Ausdruck, aus dem AUFTRAG gebildet und nicht aus dem Resultat abgeschrieben:
@@ -23,7 +23,7 @@ Anklicken Aufgaben mit auswahl und Aufgaben, deren Resultate alle «Richtig» od
 from math import log10
 
 SEITE = dict(datei='lernpfade/logarithmen.html', nr='1.3', titel='Logarithmen', matrix='s1', nav='s1-3',
-             lead='43 Aufgaben mit 170 Teilaufgaben, von der ersten Umformung bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
+             lead='48 Aufgaben mit 193 Teilaufgaben, von der ersten Umformung bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
                   'Resultat und den ganzen Lösungsweg.',
              vorwissen='Potenzen mit negativen Exponenten und mit Brüchen im Exponenten, zum Beispiel '
                        r'\(2^{-3} = \frac{1}{8}\) und \(9^{\frac{1}{2}} = 3\).',
@@ -31,9 +31,9 @@ SEITE = dict(datei='lernpfade/logarithmen.html', nr='1.3', titel='Logarithmen', 
              kurz=['Begriff und Werte', 'Logarithmengesetze', 'Verschiedene Basen'],
              anwendung='Hier sind die drei Kompetenzen gemischt. Entscheide selbst, was gefragt ist.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[75, 45, 18], vertiefung=[20, 26, 12], zusatz=[10, 20, 10], anwendung=62)
+ZEIT = dict(kern=[75, 70, 23], vertiefung=[20, 26, 12], zusatz=[10, 20, 10], anwendung=62)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
-UMFANG = {('kern', '1.3-1'): 73, ('kern', '1.3-2'): 33, ('kern', '1.3-3'): 17,
+UMFANG = {('kern', '1.3-1'): 73, ('kern', '1.3-2'): 53, ('kern', '1.3-3'): 20,
           ('vertiefung', '1.3-1'): 8, ('vertiefung', '1.3-2'): 10, ('vertiefung', '1.3-3'): 5,
           ('zusatz', '1.3-1'): 2, ('zusatz', '1.3-2'): 4, ('zusatz', '1.3-3'): 2, ('anwendung', ''): 16}
 OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
@@ -263,7 +263,7 @@ AUFGABEN = [
     r'\[ a^{2x} = a^{1 + \frac{1}{n}} \]\[ 2x = 1 + \frac{1}{n} = \frac{n + 1}{n} \]\[ x = \frac{n + 1}{2n} \]', 'log(a**2, a*wurzel(n, a))', werte=dict(x='log(a**2, a*wurzel(n, a))')),
  ]),
 
- # ══ 1.3-2 Logarithmengesetze: Kern (7 Aufgaben, 33 Teile) ═════════════════════════════════════════
+ # ══ 1.3-2 Logarithmengesetze: Kern (11 Aufgaben, 53 Teile) ═════════════════════════════════════════
  dict(id='k14', kompetenz='1.3-2', stufe='kern', titel='Aussagen prüfen', rechner=False, lernen='p7',
   auftrag=r'Gilt die Aussage für alle \(u, v \gt 0\) mit \(u \gt v\)? Begründe oder nenne ein Gegenbeispiel.', teile=[
   t(r'\(\lg(u) \cdot \lg(v) = \lg(u \cdot v)\)', 'Falsch',
@@ -340,6 +340,45 @@ AUFGABEN = [
     r'Zerlegen und ausmultiplizieren. Das Minus gilt für die ganze Klammer:\[ 2\log_a(x) + \log_a(y) - 2\log_a(x) + 2 \]\[ = \log_a(y) + 2 \]Die Zahl \(2\) als Logarithmus zur Basis \(a\) schreiben, \(2 = \log_a(a^2)\):\[ \log_a(y) + \log_a(a^2) = \log_a(a^2 y) \]', 'log(a, x**2*y) - 2*(log(a, x) - 1)'),
   t(r'\(\log_{11}(121) \cdot \left(\lg(x) + 4\lg(y) - 2\lg(xy)\right) + 3\lg(xy)\)', r'\(\lg(x y^7)\)',
     r'Mit \(\lg(xy) = \lg(x) + \lg(y)\) wird die Klammer zu \(-\lg(x) + 2\lg(y)\). Dazu ist \(\log_{11}(121) = 2\):\[ 2\left(-\lg(x) + 2\lg(y)\right) + 3\left(\lg(x) + \lg(y)\right) \]\[ = \lg(x) + 7\lg(y) = \lg(x y^7) \]', 'log(11, 121)*(lg(x) + 4*lg(y) - 2*lg(x*y)) + 3*lg(x*y)'),
+  t(r'\(\frac{1}{2}\left(\log_a(x^4 y) - 3\right) - \left(\log_a\!\left(\sqrt{y}\right) - \frac{1}{2}\right)\)', r'\(\log_a\!\left(\frac{x^2}{a}\right)\)',
+    r'Die Logarithmen zerlegen und ausmultiplizieren:\[ 2\log_a(x) + \frac{1}{2}\log_a(y) - \frac{3}{2} - \frac{1}{2}\log_a(y) + \frac{1}{2} \]\[ = 2\log_a(x) - 1 \]'
+    r'Mit \(1 = \log_a(a)\) folgt:\[ \log_a(x^2) - \log_a(a) = \log_a\!\left(\frac{x^2}{a}\right) \]', '(log(a, x**4*y) - 3)/2 - (log(a, sqrt(y)) - 1/2)'),
+ ]),
+
+ dict(id='k20b', kompetenz='1.3-2', stufe='kern', titel='Zwei Werte sind bekannt', rechner=False, lernen='p8',
+  auftrag=r'Es gilt \(\log_a(x) = 4\) und \(\log_a(y) = -3\). Bestimme den Wert.', teile=[
+  t(r'\(\log_a(xy)\)', r'\(1\)', r'\(\log_a(xy) = \log_a(x) + \log_a(y) = 4 + (-3) = 1\)', 'log(a, a**4*a**-3)', werte=dict(x='a**4', y='a**-3')),
+  t(r'\(\log_a\!\left(\frac{x^2}{y}\right)\)', r'\(11\)', r'\[ 2\log_a(x) - \log_a(y) = 2 \cdot 4 - (-3) = 11 \]', 'log(a, (a**4)**2/a**-3)', werte=dict(x='a**4', y='a**-3')),
+  t(r'\(\log_a\!\left(\sqrt{x} \cdot y\right)\)', r'\(-1\)', r'\[ \frac{1}{2}\log_a(x) + \log_a(y) = 2 - 3 = -1 \]', 'log(a, sqrt(a**4)*a**-3)', werte=dict(x='a**4', y='a**-3')),
+  t(r'\(\log_a\!\left(\frac{a}{x y^2}\right)\)', r'\(3\)', r'Im Zähler steht die Basis, \(\log_a(a) = 1\):\[ 1 - \log_a(x) - 2\log_a(y) = 1 - 4 + 6 = 3 \]', 'log(a, a/(a**4*(a**-3)**2))', werte=dict(x='a**4', y='a**-3')),
+  t(r'\(\frac{\log_a(x)}{\log_a(y)}\)', r'\(-\frac{4}{3}\)', r'Hier steht ein Quotient von zwei Logarithmen, kein Logarithmus eines Quotienten. Die Werte direkt einsetzen:\[ \frac{4}{-3} = -\frac{4}{3} \]'
+    r'\(\log_a\!\left(\frac{x}{y}\right)\) wäre dagegen \(4 - (-3) = 7\).', 'log(a, a**4)/log(a, a**-3)', werte=dict(x='a**4', y='a**-3')),
+ ]),
+
+ dict(id='k20c', kompetenz='1.3-2', stufe='kern', titel='Ohne Logarithmustaste', rechner=False, lernen='p8',
+  auftrag=r'Gerundet gilt \(\lg(2) \approx 0.301\) und \(\lg(7) \approx 0.845\). Berechne daraus einen Näherungswert auf drei Dezimalen.', teile=[
+  t(r'\(\lg(28)\)', r'\(\lg(28) \approx 1.447\)', r'\(28 = 2^2 \cdot 7\):\[ 2\lg(2) + \lg(7) \approx 0.602 + 0.845 = 1.447 \]', 'lg(28)'),
+  t(r'\(\lg(3.5)\)', r'\(\lg(3.5) \approx 0.544\)', r'\(3.5 = \frac{7}{2}\):\[ \lg(7) - \lg(2) \approx 0.845 - 0.301 = 0.544 \]', 'lg(3.5)'),
+  t(r'\(\lg(5)\)', r'\(\lg(5) \approx 0.699\)', r'Aus \(2\) und \(7\) allein entsteht die \(5\) nicht. Es hilft aber \(\lg(10) = 1\) mit \(5 = \frac{10}{2}\):\[ \lg(10) - \lg(2) \approx 1 - 0.301 = 0.699 \]', 'lg(5)'),
+  t(r'\(\lg\!\left(\sqrt{14}\right)\)', r'\(\lg\!\left(\sqrt{14}\right) \approx 0.573\)', r'\[ \frac{1}{2}\left(\lg(2) + \lg(7)\right) \approx \frac{1}{2} \cdot 1.146 = 0.573 \]', 'lg(sqrt(14))'),
+ ]),
+
+ dict(id='k20d', kompetenz='1.3-2', stufe='kern', titel='Lücken füllen', rechner=False, lernen='p8', lang=True,
+  auftrag=r'Welcher Term gehört in die Lücke \(\square\)? Es gilt \(x, y \gt 0\).', teile=[
+  t(r'\(\lg(\square) + \lg(5x) = \lg(20x^3)\)', r'\(4x^2\)', r'Die Summe gehört zum Produkt, also \(\square \cdot 5x = 20x^3\). Teilen durch \(5x\):\[ \frac{20x^3}{5x} = 4x^2 \]', '20*x**3/(5*x)'),
+  t(r'\(3\log_7(\square) = \log_7(8y^6)\)', r'\(2y^2\)', r'Der Faktor \(3\) gehört in den Exponenten: \(\square^3 = 8y^6\). Dritte Wurzel ziehen:\[ \sqrt[3]{8y^6} = 2y^2 \]', 'wurzel(3, 8*y**6)'),
+  t(r'\(\ln(x^4 y) - \ln(\square) = \ln(x y^3)\)', r'\(\frac{x^3}{y^2}\)', r'Die Differenz gehört zum Quotienten: \(x^4 y\) geteilt durch \(\square\) gibt \(x y^3\). Also:\[ \frac{x^4 y}{x y^3} = \frac{x^3}{y^2} \]', 'x**4*y/(x*y**3)'),
+  t(r'\(2\log_5(\square) + \log_5(y) = \log_5(49x^6 y^5)\)', r'\(7x^3 y^2\)', r'Es gilt \(\square^2 \cdot y = 49x^6 y^5\), also \(\square^2 = 49x^6 y^4\). Das Argument ist positiv:\[ \sqrt{49x^6 y^4} = 7x^3 y^2 \]', 'sqrt(49*x**6*y**5/y)'),
+ ]),
+
+ dict(id='k20e', kompetenz='1.3-2', stufe='kern', titel='Immer gleich gross?', rechner=False, lernen='p7',
+  auftrag=r'Ist der Term für alle \(x \gt 0\) gleich gross wie \(\log_5(9x^4)\)? Entscheide mit Richtig oder Falsch und begründe.', teile=[
+  t(r'\(2\log_5(3x^2)\)', 'Richtig', r'\[ 2\log_5(3x^2) = \log_5\!\left((3x^2)^2\right) = \log_5(9x^4) \]', 'gleich(log(5, 9*x**4), 2*log(5, 3*x**2))'),
+  t(r'\(4\log_5(9x)\)', 'Falsch', r'\[ 4\log_5(9x) = \log_5\!\left((9x)^4\right) = \log_5(6561x^4) \]Der Exponent \(4\) gehört nur zu \(x\), nicht zu \(9\).', 'gleich(log(5, 9*x**4), 4*log(5, 9*x))'),
+  t(r'\(2\log_5(3) + 4\log_5(x)\)', 'Richtig', r'\[ \log_5(9x^4) = \log_5(3^2) + \log_5(x^4) \]\[ = 2\log_5(3) + 4\log_5(x) \]', 'gleich(log(5, 9*x**4), 2*log(5, 3) + 4*log(5, x))'),
+  t(r'\(\log_5(9) \cdot \log_5(x^4)\)', 'Falsch', r'Aus dem Produkt in der Klammer wird eine Summe:\[ \log_5(9x^4) = \log_5(9) + \log_5(x^4) \]Für \(x = 1\) ist der angegebene Term \(0\), \(\log_5(9)\) aber nicht.', 'gleich(log(5, 9*x**4), log(5, 9)*log(5, x**4))'),
+  t(r'\(\log_5(45x^4) - 1\)', 'Richtig', r'Mit \(1 = \log_5(5)\):\[ \log_5(45x^4) - \log_5(5) \]\[ = \log_5\!\left(\frac{45x^4}{5}\right) = \log_5(9x^4) \]', 'gleich(log(5, 9*x**4), log(5, 45*x**4) - 1)'),
+  t(r'\(\frac{\lg(9x^4)}{\lg(5)}\)', 'Richtig', r'Das ist die Formel für den Wechsel zur Basis \(10\):\[ \log_5(9x^4) = \frac{\lg(9x^4)}{\lg(5)} \]', 'gleich(log(5, 9*x**4), lg(9*x**4)/lg(5))'),
  ]),
 
  # ══ 1.3-2 Vertiefung (3 Aufgaben, 10 Teile) ═══════════════════════════════════════════════════════
@@ -401,7 +440,7 @@ AUFGABEN = [
     r'\[ 6^{(6^6)} \approx 10^{0.42474} \cdot 10^{36\,305} \][[10^(0.42474)|2.659132635]]', '6**6*lg(6)'),
  ]),
 
- # ══ 1.3-3 Basiswechsel: Kern (4 Aufgaben, 17 Teile) ═══════════════════════════════════════════════
+ # ══ 1.3-3 Basiswechsel: Kern (5 Aufgaben, 20 Teile) ═══════════════════════════════════════════════
  dict(id='k21', kompetenz='1.3-3', stufe='kern', titel='Nur lg oder ln', rechner=False, lernen='p9',
   auftrag=r'Schreib in a) und b) nur mit \(\lg\), in c) nur mit \(\ln\). Alle Variablen sind positiv, \(a \neq 1\).', teile=[
   t(r'\(\log_5(18)\)', r'\(\frac{\lg(18)}{\lg(5)}\)', r'Die Zahl aus der Klammer steht oben, die alte Basis unten.', 'log(5, 18)'),
@@ -439,6 +478,16 @@ AUFGABEN = [
     r'Zur Basis \(2\) wechseln:\[ \log_4(9) = \frac{\log_2(9)}{\log_2(4)} = \frac{2\log_2(3)}{2} = \log_2(3) \]', 'gleich(log(4, 9), log(2, 3))'),
   t(r'\(\log_6(11) \cdot \log_{11}(6) = 1\)', 'Richtig',
     r'\[ \frac{\lg(11)}{\lg(6)} \cdot \frac{\lg(6)}{\lg(11)} = 1 \]Basis und Zahl zu tauschen gibt den Kehrwert.', 'gleich(log(6, 11)*log(11, 6), 1)'),
+ ]),
+
+ dict(id='k24b', kompetenz='1.3-3', stufe='kern', titel='Verwandte Basen', rechner=False, lernen='p9',
+  auftrag=r'Vereinfache so, dass kein Logarithmus mehr vorkommt. Es gilt \(a \gt 0\) und \(a \neq 1\).', teile=[
+  t(r'\(\log_9\!\left(\sqrt{3^n}\right)\)', r'\(\frac{n}{4}\)', r'Alles als Potenz von \(3\) schreiben: \(\sqrt{3^n} = 3^{\frac{n}{2}}\) und \(9 = 3^2\). Zur Basis \(3\) wechseln:'
+    r'\[ \frac{\log_3\!\left(3^{\frac{n}{2}}\right)}{\log_3(9)} = \frac{\frac{n}{2}}{2} = \frac{n}{4} \]', 'log(9, sqrt(3**n))'),
+  t(r'\(\log_8\!\left(4^{3n + 1}\right)\)', r'\(2n + \frac{2}{3}\)', r'\(4\) und \(8\) sind Potenzen von \(2\), und \(4^{3n + 1} = 2^{6n + 2}\). Zur Basis \(2\) wechseln:'
+    r'\[ \frac{\log_2(2^{6n + 2})}{\log_2(8)} = \frac{6n + 2}{3} = 2n + \frac{2}{3} \]', 'log(8, 4**(3*n + 1))'),
+  t(r'\(\log_{\frac{1}{a}}(a^5) + \log_{\frac{1}{a}}\!\left(\sqrt{a}\right)\)', r'\(-\frac{11}{2}\)',
+    r'Es gilt \(\log_{\frac{1}{a}}(a) = -1\), denn \(\left(\frac{1}{a}\right)^{-1} = a\). Potenzen von \(a\) geben darum den Exponenten mit umgekehrtem Vorzeichen:\[ -5 - \frac{1}{2} = -\frac{11}{2} \]', 'log(1/a, a**5) + log(1/a, sqrt(a))'),
  ]),
 
  # ══ 1.3-3 Vertiefung (1 Aufgabe, 5 Teile) ═════════════════════════════════════════════════════════

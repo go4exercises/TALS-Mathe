@@ -29,7 +29,7 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 - [ ] 4.2 Stereometrie
 - [ ] 4.3 Vektorgeometrie
 - [ ] 4.3d Ebenen
-- [ ] **1.3 Logarithmen nochmals gegen die Abschlussprüfungen halten**: Beim Bau lagen nur die Kurzserien als Massstab vor.
+- [x] **1.3 Logarithmen nochmals gegen die Abschlussprüfungen gehalten** (31.12.2026): fünf Kernaufgaben ergänzt.
 
 ## 3 · Grundlagenfach (18 Teilgebiete)
 
