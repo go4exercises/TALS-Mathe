@@ -50,6 +50,9 @@ umgesetzt (`1d9c2b0`; nachgesehen: Einleitung gleichlautend, `km-mehr`/`km-stand
 **Abgeräumt am 28.12.2026 (vierter Durchgang):** der Trainer-Rahmen (11.10.2026) — entschieden: `einheitentrainer.html` und
 `formeln-umstellen.html` bleiben in Physik auf ihrem eigenen Skript (`1a00b0b`; nachgesehen: `werkzeuge/CLAUDE.md` in Physik).
 
+**Abgeglichen am 30.12.2026:** Lernpfade — Marke «oHm» und Satz zum Niveau aus Physik übernommen. In der Warteschlange `OFFEN` stehen
+Filter, Ordnung und Aufgabenblatt (Quelle Physik) sowie das Feld `lernpfad` der Kompetenzmatrix (Quelle Mathe).
+
 ## Offen
 
-Zurzeit nichts.
+Hier nichts; der offene Übertrag an Physik (Feld `lernpfad`) steht in `OFFEN` in `scripts/abgleich.py`.

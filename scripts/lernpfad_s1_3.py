@@ -5,7 +5,7 @@ Eigene Aufgaben: Nichts aus Lehrbüchern übernehmen (öffentliches Repo) und ke
 Leitprogramm, «Teste dich selbst», Aufgabenserie, Gesamttest oder Kompetenzmatrix wiederholen.
 
 Aufgabe   id (Buchstabe = Stufe: k Kern, v Vertiefung, z Zusatz, a Anwendung), kompetenz, stufe, titel (neutral, verrät
-          keine Methode), rechner (True = mit Rechner), lernen (Kürzel aus LERNEN, nur bei Kernaufgaben Pflicht), auftrag, teile.
+          keine Methode), rechner (True = braucht den Rechner; sonst steht «oHm» dabei, wenn der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt), lernen (Kürzel aus LERNEN, nur bei Kernaufgaben Pflicht), auftrag, teile.
           Nur Anwendung: niveau; freiwillig: bild (SVG), auswahl (Liste zum Zuordnen; jedes Resultat ist ein Eintrag daraus), logarithmisch (die pruefung nennt den Zehnerlogarithmus des Resultats), bedingung (Python, Zusatz zu «alle Variablen positiv, nicht 1»).
 Teil      text, resultat, loesung (HTML mit MathJax), pruefung; freiwillig bedingung und werte (Hilfsgrössen des Lösungswegs, damit
           der Selbsttest auch die Zwischenzeilen nachrechnet: dict(x='log(16, 32)')).
@@ -16,7 +16,7 @@ pruefung  Python-Ausdruck, aus dem AUFTRAG gebildet und nicht aus dem Resultat a
           Bekannt sind log(basis, zahl), lg, ln, wurzel(n, x), e, gleich(a, b), undefiniert('Ausdruck').
 Rechner   [[Eingabe|Anzeige]] im Lösungsweg: Eingabe am TI-30X Pro MathPrint in einer Zeile, Anzeige mit bis zu zehn
           Ziffern; der Selbsttest rechnet beides nach. Der Zehnerlogarithmus heisst auf dem Rechner log.
-Niveau    Kern = Stoff, den alle sicher können müssen, auch Aufgaben, die mehrere Regeln verknüpfen (Massstab: Aufgaben zu 1.3 in den
+Niveau    Kern und Vertiefung sollen alle sicher können (Auftraggeber, 30.12.2026). Kern = auch Aufgaben, die mehrere Regeln verknüpfen (Massstab: Aufgaben zu 1.3 in den
           Schwerpunkt-Kurzserien). Vertiefung und Zusatz gehen bewusst darüber hinaus.
 Anklicken Aufgaben mit auswahl und Aufgaben, deren Resultate alle «Richtig» oder «Falsch» heissen, sind auf der Seite anklickbar.
 """

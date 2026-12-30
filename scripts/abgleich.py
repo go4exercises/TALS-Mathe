@@ -103,6 +103,7 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
+    'scripts/build-lernpfade.py': 0.477,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -131,8 +132,22 @@ BAUSTELLE = {
 # Offene Uebertraege. 'quelle' ist das Repo, in dem die bessere Fassung
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
-OFFEN = []
+OFFEN = [
+    dict(quelle='Physik', was='Lernpfade: Filter, Ordnung, Aufgabenblatt drucken (30.12.2026)',
+         wie='Auftrag des Auftraggebers, Vorlage scripts/build-lernpfade.py in Physik. Filter Alle | Kern | Vertiefung | ...: lpfFilter(). '
+             'Ordnen nach Teilkapitel | Kompetenz: lpfOrdne(), die Aufgaben wandern in leere Behaelter (.lpf-gruppe mit data-fach), die '
+             'Titel der ausgeblendeten Ordnung haben keine id. Mathe gliedert heute nach Kompetenz; ein Feld fuer das Teilkapitel fehlt, '
+             'naheliegend sind die Themen der Praesentation (lernen p1 bis p10, bei Vertiefung, Zusatz und Anwendung ergaenzen). '
+             'Drucken: Knopf .lpf-druck, body.lpf-blatt im @media print, Platz je Teilaufgabe aus platz() (in Mathe eigene Werte, die '
+             'Loesungen sind kuerzer). mjx-container svg g braucht im Druck stroke: none, sonst werden die Formeln fett.'),
+    dict(quelle='Mathe', was='Kompetenzmatrix: Spalte «Üben» mit dem Lernpfad fuellen (30.12.2026)',
+         wie='Erst nach der Freigabe von lernpfade/dynamik.html noetig. scripts/build-kompetenzen.py: freiwilliges Feld lernpfad je '
+             'Kompetenz (Liste von Links) ersetzt «Lernpfad folgt» und im naechsten Schritt den uebergang, zwei Stellen; Physik hat den '
+             'Text heute fest in Z. 168. Beschreibung des Felds in scripts/kompetenzen_daten.py.'),
+]
 FACH = {
+    'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
+        'Rechnereingaben. Aufgaben (lernpfad_*.py) und Figuren (lernpfad_figuren.py) gibt es nur je Fach.',
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
         'Skelett-Ausnahmen, Slot-Limits, Animationsnummern und die Selbsttests sind je Fach verschieden. Eine neue Pruefung, '
         'die beide brauchen, wird weiterhin per OFFEN uebertragen; check_duplicate_ids ist seit 30.11.2026 in beiden gleich.',

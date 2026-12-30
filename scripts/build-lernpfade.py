@@ -52,6 +52,7 @@ STIL = '''
 .lpf-kopf h4 { margin: 0; font-size: 1.05rem; flex: 1 1 200px; color: var(--tinte); }
 .lpf-nr { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; background: var(--orange); color: #fff; border-radius: 5px; padding: 2px 8px; }
 .lpf-marke { font-size: 0.78rem; border: 1px solid var(--linie); border-radius: 12px; padding: 1px 9px; color: var(--tinte-2); white-space: nowrap; }
+abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-rand); color: var(--gruen); font-weight: 600; }
 .lpf-teile { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px 22px; margin: 10px 0 14px; padding: 0; }
 .lpf-teile.lpf-lang { grid-template-columns: minmax(0, 1fr); }
 .lpf-teil { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; min-width: 0; }
@@ -201,7 +202,7 @@ def steht_da(t):
     return t['resultat'].startswith('\\(') and len(soll) < 3 and all(x in ist for x in soll)
 
 
-def aufgabe(a, nr, modul, ziele):
+def aufgabe(a, nr, modul, ziele, ohm):
     wo = f"{modul.SEITE['datei']} {a['id']}"
     stufe = dict((s, k) for s, _, k in STUFEN)[a['stufe']]
     if 'niveau' in a:
@@ -242,7 +243,7 @@ def aufgabe(a, nr, modul, ziele):
     return f'''
 <article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" aria-labelledby="t-{a['id']}">
   <div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
-    <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span><span class="lpf-marke">{'mit' if a['rechner'] else 'ohne'} Rechner</span></div>
+    <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span>{'<abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr>' if a['id'] in ohm else ''}</div>
   <p>{binden(a['auftrag'])}</p>{a.get('bild', '')}{wahl}
   <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
   </div>
@@ -272,6 +273,10 @@ def seite(modul):
         zaehler[a['stufe']] = zaehler.get(a['stufe'], 0) + 1
         nummern[a['id']] = a['stufe'][0].upper() + str(zaehler[a['stufe']])
 
+    # oHm: nur, wo der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt und die Aufgabe keinen Rechner braucht
+    ohm_ids = {k for k, w in zip(ids, worte) if 'auch ohne Hilfsmittel' in w}
+    ohm = {a['id'] for a in AUFG if not a['rechner'] and set(a['kompetenz'].split(', ')) <= ohm_ids}
+
     def stufe_html(s, name, k):
         auswahl = [a for a in AUFG if a['stufe'] == s and (k is None or a['kompetenz'] == ids[k])]
         ziele = [z.partition('#')[0] for komp in tg['kompetenzen'] for links in komp['lernen'].values() for _, z in links or []]
@@ -279,7 +284,7 @@ def seite(modul):
         n = sum(len(a['teile']) for a in auswahl)
         frei = ' · freiwillig' if s == 'zusatz' else ''
         angabe = f"{zahl(len(auswahl), 'Aufgaben')}, {zahl(n, 'Teilaufgaben')} · etwa {minuten} Minuten{frei}"
-        block = ''.join(aufgabe(a, nummern[a['id']], modul, ziele) for a in auswahl)
+        block = ''.join(aufgabe(a, nummern[a['id']], modul, ziele, ohm) for a in auswahl)
         return (f'\n<h3 class="lpf-stufe" id="{s}{"" if k is None else "-" + str(k + 1)}">{name} <small>{angabe}</small></h3>{block}'
                 if k is not None else f'\n<p class="lpf-wortlaut">{angabe}</p>{block}'), n, minuten
 
@@ -347,7 +352,8 @@ MathJax = {{
 <h2 id="anleitung">So arbeitest du</h2>
 <div class="lpf-anleitung">
   <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Bei «Richtig oder falsch» und beim Zuordnen tippst du die Antwort an und siehst sofort, ob sie stimmt.</p>
-  <p>Die Kernaufgaben solltest du alle sicher können, auch die verknüpfenden. Danach folgen <strong>Vertiefung</strong>, die über den Kern hinausgeht, und <strong>Anwendungsaufgaben</strong>. Der <strong>Zusatz</strong> ist freiwillig. Diese vier Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#{tid}">Kompetenzmatrix</a>.</p>
+  <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Der <strong>Zusatz</strong> ist freiwillig. Diese vier Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#{tid}">Kompetenzmatrix</a>.</p>
+  <p><strong>oHm</strong> heisst «ohne Hilfsmittel»: Diese Aufgaben löst du ohne Taschenrechner und ohne Formelsammlung, so verlangt es der Lehrplan. Bei den übrigen Aufgaben ist beides erlaubt, ausser der Auftrag sagt etwas anderes.</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
   <p><strong>Neu im Thema?</strong> Beginne mit der {link('Präsentation', praes, datei)}. Bei jeder Aufgabe steht unter «Nachlesen» das passende Thema daraus. Die Präsentation braucht einen grossen Bildschirm, am Handy hilft die <a href="../{themenseite}">Themenseite</a>.</p>
 </div>
