@@ -114,6 +114,12 @@ SEITEN = {
    titel='Leitprogramme — selbstständig durch ein Thema',
    beschreibung='Leitprogramme der BM-Mathematik: Ein Thema in Kapiteln zum selbstständigen Durcharbeiten, mit Vorwissenstest, Beispielen, Aufgaben und Gesamttest.',
    themen=['Mathematik', 'Leitprogramm', 'Selbststudium', 'Berufsmaturität']),
+ 'lernpfade.html': dict(
+   ort='Nachschlagen · Lernpfade',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfade — Übungsaufgaben mit Lösungsweg',
+   beschreibung='Lernpfade zur Mathematik der Berufsmaturität: Übungsaufgaben zu einem Teilgebiet in vier Stufen, je mit Resultat und ganzem Lösungsweg, auch als Aufgabenblatt.',
+   themen=['Mathematik', 'Aufgaben mit Lösungen', 'Übungen', 'Berufsmaturität']),
  'simulationen.html': dict(
    ort='Nachschlagen · Simulationen',
    typ='article', lrt='Simulation',

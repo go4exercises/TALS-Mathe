@@ -8,6 +8,8 @@ Ein neuer Clip oder Trainer steht so an beiden Orten.
 
   python3 scripts/build-lernpfade.py            schreiben (danach build-seo.py und build-suchindex.py)
   python3 scripts/build-lernpfade.py --check    nur prüfen (so ruft der Pre-Flight es auf)
+  python3 scripts/build-lernpfade.py --nur s1_2 eine Datei bauen, auch wenn sie noch nicht in lernpfade_liste.py steht
+Welche Lernpfade es gibt, steht in lernpfade_liste.py. Die Übersicht lernpfade.html entsteht aus derselben Liste.
 Exit 0 = aktuell, 1 = veraltet, 2 = Fehler (toter Link, Aufgabe ohne Kompetenz, …). Rechnen: scripts/verify_lernpfade.py
 """
 import html
@@ -23,7 +25,8 @@ _spec = importlib.util.spec_from_file_location('build_kompetenzen', os.path.join
 km = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(km)                                     # Links prüfen, Wortlaut lesen, Formeln binden: derselbe Code
 
-PFADE = ['s1_3']
+from lernpfade_liste import PFADE  # noqa: E402
+
 STUFEN = [('kern', 'Kernaufgaben', 'Kern'), ('vertiefung', 'Vertiefung', 'Vertiefung'),
           ('zusatz', 'Zusatz', 'Zusatz'), ('anwendung', 'Anwendungsaufgaben', 'Anwendung')]
 RICHTIG_FALSCH = ['Richtig', 'Falsch']
@@ -98,6 +101,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
 .lpf-rechner { display: inline-block; font-size: 0.92rem; }
 .lpf-rechner code { background: var(--weiss); overflow-wrap: anywhere; }
 .lpf-nb { white-space: nowrap; }
+.lpf-karo { display: none; }
 .lpf-bild { display: block; width: 100%; max-width: 620px; margin: 8px 0; }
 .lpf-leiste { display: flex; gap: 8px; margin: 12px 0 6px; }
 .lpf-leiste select, .lpf-druck { font: 600 0.9rem var(--sans); min-height: 40px; min-width: 0; border: 1.5px solid var(--lila); border-radius: 8px; background: var(--weiss); color: var(--lila); cursor: pointer; }
@@ -123,6 +127,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
   .lpf-blatt .site-footer, .lpf-blatt .content > :not(.lpf-abschnitt):not(.lpf-druckkopf), .lpf-blatt .lpf-leer,
   .lpf-blatt .lpf-abschnitt > p, .lpf-blatt .lpf-wortlaut, .lpf-blatt .lpf-links, .lpf-blatt .lpf-stufe small, .lpf-blatt .lpf-res, .lpf-blatt .lpf-weg,
   .lpf-blatt .lpf-stand { display: none !important; }
+  .lpf-blatt .lpf-karo { display: block; width: 100%; margin: 3mm 0 0; border: 0.6px solid #b9b4a8; border-width: 0 0.6px 0.6px 0; }
   .lpf-blatt > div:has(> .content), .lpf-blatt .content { display: block; max-width: none; width: auto; margin: 0; padding: 0; }
   .lpf-blatt .lpf-druckkopf { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 2mm 8mm; border-bottom: 1.5px solid var(--tinte); padding-bottom: 3mm; }
   .lpf-druckkopf strong { font: 700 17pt var(--serif); } .lpf-druckkopf div { flex-basis: 100%; font-size: 8.3pt; }
@@ -305,7 +310,15 @@ def platz(a, t):
         return 3                                                 # die Antwort steht auf der Linie
     if t['resultat'] in RICHTIG_FALSCH:
         return 10                                                # eine Zeile Begründung
+    if 'platz' in t:
+        return t['platz']                                        # zum Beispiel 0, wenn auf das Karofeld gezeichnet wird
     return min(60, 6 + 8 * len(re.findall(r'\\\[', t['loesung'])) + len(re.sub(r'<[^>]*>', '', t['loesung'])) // 18)
+
+
+def karofeld(hoehe, kennung):
+    """Karopapier (5 mm) zum Zeichnen, nur auf dem gedruckten Aufgabenblatt; hoehe in Millimetern."""
+    return (f'<svg class="lpf-karo" style="height:{hoehe}mm" aria-hidden="true"><defs><pattern id="karo-{kennung}" width="5mm" height="5mm" patternUnits="userSpaceOnUse">'
+            f'<path d="M0 0H20M0 0V20" stroke="#b9b4a8" stroke-width="0.6" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#karo-{kennung})"/></svg>')
 
 
 def aufgabe(a, nr, modul, ziele, ohm):
@@ -352,7 +365,7 @@ def aufgabe(a, nr, modul, ziele, ohm):
 <article class="block block-aufg lpf-aufg" id="aufg-{a['id']}"{orte} style="--platz:{sum(platz(a, t) for t in a['teile'])}mm" aria-labelledby="t-{a['id']}">
   <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span>{'<abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr>' if a['id'] in ohm else ''}</div>
-  <p>{binden(a['auftrag'])}</p>{a.get('bild', '')}{wahl}
+  <p>{binden(a['auftrag'])}</p>{a.get('bild', '')}{karofeld(a['karo'], a['id']) if 'karo' in a else ''}{wahl}
   <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
   </div></div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-{a['id']}">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-{a['id']}">Ganzer Lösungsweg</button>{lesen}</div>
@@ -391,8 +404,9 @@ def seite(modul):
         zaehler[a['stufe']] = zaehler.get(a['stufe'], 0) + 1
         nummern[a['id']] = a['stufe'][0].upper() + str(zaehler[a['stufe']])
 
-    # oHm: nur, wo der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt und die Aufgabe keinen Rechner braucht
-    ohm_ids = {k for k, w in zip(ids, worte) if 'auch ohne Hilfsmittel' in w}
+    # oHm: nur, wo der Lehrplan es verlangt («auch ohne», «mit und ohne Hilfsmittel», «in einfachen Fällen ohne») und die Aufgabe
+    # keinen Rechner braucht
+    ohm_ids = {k for k, w in zip(ids, worte) if re.search(r'ohne Hilfsmittel|Fällen ohne', w)}
     ohm = {a['id'] for a in AUFG if not a['rechner'] and set(a['kompetenz'].split(', ')) <= ohm_ids}
 
     ziele = [z.partition('#')[0] for komp in tg['kompetenzen'] for links in komp['lernen'].values() for _, z in links or []]
@@ -509,7 +523,7 @@ MathJax = {{
   <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Bei «Richtig oder falsch» und beim Zuordnen tippst du die Antwort an und siehst sofort, ob sie stimmt.</p>
   <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Der <strong>Zusatz</strong> ist freiwillig. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken, ohne Lösungen und mit Platz zum Lösen. Für ein PDF wählst du im Druckfenster «Als PDF speichern».</p>
   <p>Die Niveaus ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#{tid}">Kompetenzmatrix</a>.</p>
-  <p><strong>oHm</strong> heisst «ohne Hilfsmittel»: Diese Aufgaben löst du ohne Taschenrechner und ohne Formelsammlung, so verlangt es der Lehrplan. Bei den übrigen Aufgaben ist beides erlaubt, ausser der Auftrag sagt etwas anderes.</p>
+  <p>{'''<strong>oHm</strong> heisst «ohne Hilfsmittel»: Diese Aufgaben löst du ohne Taschenrechner und ohne Formelsammlung, so verlangt es der Lehrplan. Bei den übrigen Aufgaben ist beides erlaubt, ausser der Auftrag sagt etwas anderes.''' if ohm else 'Taschenrechner und Formelsammlung sind erlaubt, ausser der Auftrag sagt etwas anderes.'}</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
   <p><strong>Neu im Thema?</strong> Beginne mit der {link('Präsentation', praes, datei)}. Bei jeder Aufgabe steht unter «Nachlesen» das passende Thema daraus. Die Präsentation braucht einen grossen Bildschirm, am Handy hilft die <a href="../{themenseite}">Themenseite</a>.</p>
 </details>{tafeln}
@@ -518,7 +532,7 @@ MathJax = {{
   <select id="lpf-ordnung" aria-label="Aufgaben ordnen" autocomplete="off"><option value="komp" data-name="Kompetenz">Nach Kompetenz</option><option value="teil" data-name="Teilkapitel">Nach Teilkapitel</option></select>
   <button type="button" class="lpf-druck" aria-label="Aufgabenblatt drucken"><span>Aufgabenblatt drucken</span><b>Drucken</b></button>
 </div>
-<div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · oHm: ohne Hilfsmittel lösen · Lösungen: mathe.begreifbar.ch/{datei}</div></div>{koerper}
+<div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span>{' · oHm: ohne Hilfsmittel lösen' if ohm else ''} · Lösungen: mathe.begreifbar.ch/{datei}</div></div>{koerper}
 
 <div class="lpf-abschnitt">
 <h2 id="anwendungen" data-anker="anwendungen">Anwendungsaufgaben</h2>
@@ -543,6 +557,90 @@ buildNav({{ bereich:'{'schwerpunkt' if fach == 's' else 'grundlagen'}', id:'{S['
 '''
 
 
+STIL_UEBERSICHT = '''
+/* Kacheln wie auf leitprogramme.html: die Kachel führt zum Lernpfad, die Pille zur Themenseite */
+.lp-fach { margin: 22px 0 4px; } .lp-fach.lp-gl { color: var(--blau); } .lp-fach.lp-sp { color: var(--lila); }
+.lp-bereich { margin: 12px 0 6px; font-family: var(--serif); font-weight: 600; color: var(--tinte); }
+.lp-nr { font-family: var(--mono); font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 4px; vertical-align: 1px; }
+.lp-gl .lp-nr { background: var(--blau-hell); color: var(--blau); } .lp-sp .lp-nr { background: var(--lila-hell); color: var(--lila); }
+.lp-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.karte-lp { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; min-height: 56px;
+  background: var(--weiss); border: 1px solid var(--linie); border-radius: 8px; padding: 9px 9px 9px 15px; overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; }
+.karte-lp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--blau); }
+.lp-sp .karte-lp::before { background: var(--lila); }
+.karte-lp:hover, .karte-lp:focus-within { transform: translateY(-2px); box-shadow: var(--sl); border-color: var(--blau-rand); }
+.karte-lp > .karte { position: absolute; inset: 0; z-index: 0; border-radius: 8px; }
+.lp-zeile { position: relative; z-index: 1; pointer-events: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lp-zeile .k-tit { font-family: var(--serif); font-size: 0.95rem; font-weight: 600; color: var(--tinte); line-height: 1.25; }
+.lp-menge { position: relative; z-index: 1; pointer-events: none; font-size: 0.82rem; color: var(--tinte-2); }
+.ts-link { pointer-events: auto; flex-shrink: 0; font-family: var(--mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.3px; border-radius: 3px; padding: 1px 6px; text-decoration: none; border: 1px solid; }
+.lp-gl .ts-link { color: var(--blau); background: var(--blau-hell); border-color: var(--blau-rand); }
+.lp-sp .ts-link { color: var(--lila); background: var(--lila-hell); border-color: var(--lila-rand); }
+.lp-gl .ts-link:hover, .lp-gl .ts-link:focus-visible { background: var(--blau); color: var(--weiss); }
+.lp-sp .ts-link:hover, .lp-sp .ts-link:focus-visible { background: var(--lila); color: var(--weiss); }
+'''
+BEREICHE = {'g': {'1': 'Arithmetik und Algebra', '2': 'Gleichungen, Ungleichungen und Gleichungssysteme', '3': 'Funktionen', '4': 'Datenanalyse', '5': 'Geometrie'},
+            's': {'1': 'Arithmetik und Algebra', '2': 'Gleichungen und Ungleichungen', '3': 'Funktionen', '4': 'Geometrie'}}
+
+
+def uebersicht():
+    """lernpfade.html: eine Kachel je fertigem Lernpfad, nach Fach und Lerngebiet."""
+    bloecke = ''
+    for fach, titel, klasse in (('g', 'Grundlagenfach', 'lp-gl'), ('s', 'Schwerpunktfach', 'lp-sp')):
+        module = [importlib.import_module('lernpfad_' + p) for p in PFADE if p[0] == fach]
+        if not module:
+            continue
+        bloecke += f'\n<h2 class="lp-fach {klasse}">{titel}</h2>\n<div class="{klasse}">'
+        for lg, bereich in BEREICHE[fach].items():
+            da = [m for m in module if m.SEITE['nr'][0] == lg]
+            if not da:
+                continue
+            bloecke += f'\n<p class="lp-bereich"><span class="lp-nr">{lg}</span> {bereich}</p>\n<div class="lp-kacheln">'
+            for m in da:
+                S, teile = m.SEITE, sum(len(a['teile']) for a in m.AUFGABEN)
+                tg = next(t for t in importlib.import_module('kompetenzen_' + S['matrix']).TEIL if t['nr'] == S['nr'])
+                ts = tg['seite'] if isinstance(tg['seite'], str) else tg['seite'][0]
+                bloecke += (f'\n  <div class="karte-lp">\n    <a href="{S["datei"]}" class="karte" aria-label="Lernpfad {S["titel"]}"></a>'
+                            f'\n    <div class="lp-zeile"><span class="k-tit">{S["titel"]}</span><a href="{ts}" class="ts-link" title="Themenseite {S["nr"]} {tg["titel"]}">{fach}{S["nr"]}</a></div>'
+                            f'\n    <div class="lp-menge">{len(m.AUFGABEN)} Aufgaben mit {teile} Teilaufgaben</div>\n  </div>')
+            bloecke += '\n</div>'
+        bloecke += '\n</div>'
+    return f'''<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernpfade — Mathe begreifbar</title>
+{SEO[0]}
+{SEO[1]}
+<link rel="stylesheet" href="schriften.css">
+<link rel="stylesheet" href="style.css">
+<!-- Diese Seite ist generiert: scripts/build-lernpfade.py aus scripts/lernpfade_liste.py. Nicht von Hand ändern. -->
+<style>{STIL_UEBERSICHT}</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap">
+  <main class="content">
+    <div class="page-titel">
+      <div class="pt-bereich">ÜB · Nachschlagen</div>
+      <h1 class="pt-h1">Lernpfade</h1>
+      <p class="pt-untertitel">Ein Lernpfad ist die Aufgabensammlung zu einem Teilgebiet: Kernaufgaben, Vertiefung, freiwilliger Zusatz und Anwendungen. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg. Du wählst Niveau und Reihenfolge und kannst die Auswahl als Aufgabenblatt drucken.</p>
+    </div>
+{bloecke}
+
+  </main>
+</div>
+{FUSS[0]}
+{FUSS[1]}
+<script src="nav.js"></script>
+<script>buildNav({{ id: 'lernpfade' }});</script>
+</body>
+</html>
+'''
+
+
 def zwischen(s, marken):
     m = re.search(re.escape(marken[0]) + r'.*?' + re.escape(marken[1]), s, re.S)
     return m.group(0) if m else None
@@ -550,10 +648,13 @@ def zwischen(s, marken):
 
 def main(argv):
     veraltet = False
-    for pfad in PFADE:
-        modul = importlib.import_module('lernpfad_' + pfad)
-        ziel = os.path.join(ROOT, modul.SEITE['datei'])
-        neu = seite(modul)
+    auftraege = [(m.SEITE['datei'], lambda m=m: seite(m)) for m in (
+        importlib.import_module('lernpfad_' + p) for p in ([argv[argv.index('--nur') + 1]] if '--nur' in argv else PFADE))]
+    if '--nur' not in argv:
+        auftraege.append(('lernpfade.html', uebersicht))
+    for datei, bauen in auftraege:
+        ziel = os.path.join(ROOT, datei)
+        neu = bauen()
         if fehler:
             print('FEHLER in den Lernpfaden:', *dict.fromkeys(fehler), sep='\n  ')
             return 2
@@ -563,14 +664,14 @@ def main(argv):
             if behalten:
                 neu = neu.replace(zwischen(neu, marken), behalten)
         if neu == alt:
-            print(f"{modul.SEITE['datei']} aktuell.")
+            print(f"{datei} aktuell.")
         elif '--check' in argv:
             veraltet = True
-            print(f"{modul.SEITE['datei']} VERALTET — python3 scripts/build-lernpfade.py")
+            print(f"{datei} VERALTET — python3 scripts/build-lernpfade.py")
         else:
             os.makedirs(os.path.dirname(ziel), exist_ok=True)
             open(ziel, 'w', encoding='utf-8').write(neu)
-            print(f"{modul.SEITE['datei']} geschrieben.")
+            print(f"{datei} geschrieben.")
     return 1 if veraltet else 0
 
 

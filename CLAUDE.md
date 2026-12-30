@@ -37,7 +37,7 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
 - `minicheck.js` (Mini-Check-Akkordeon), `anim-hinweise.js` (👁/💡-Rollover, Pflicht bei
   interaktiven Animationen), `nav.js` (`buildNav`), `style.css`.
 - `formelsammlung.html`, `glossar.html`, `kompetenzen.html`, `clips.html`, `leitprogramme.html`,
-  `simulationen.html`, `werkzeuge.html`, `praesentationen.html` — acht Nachschlag-Seiten im Repo-Root.
+  `simulationen.html`, `werkzeuge.html`, `praesentationen.html`, `lernpfade.html` — neun Nachschlag-Seiten im Repo-Root.
 - `simulationen/` und `werkzeuge/` — eigene Seiten neben den Themenseiten, seit 10.10.2026
   streng getrennt: **Simulation** = ein Modell beobachten und seine Grössen verändern,
   **Werkzeug** = eigene Aufgaben oder Daten eingeben bzw. üben (Trainer, Rechner). Je eine
@@ -71,8 +71,8 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   Marke «oHm» nur, wo der Lehrplan «auch ohne Hilfsmittel» verlangt. Über den Aufgaben in einer Zeile: Auswahllisten für
   Niveau und Ordnung, Knopf «Aufgabenblatt drucken». Geordnet wird nach Kompetenz oder Teilkapitel (= Themen der Präsentation, aus dem
   Feld `lernen`; Anwendungen bleiben am Schluss), gedruckt die gewählte Ansicht ohne Lösungen, jede Aufgabe am Stück, danach Platz aus `platz()`. «Nachlesen» führt zur Präsentation
-  (dazu Themenseite), **nie zum Leitprogramm** (Konkurrenzangebot, Auftraggeber 30.12.2026). **Generiert**: gepflegt wird `scripts/lernpfad_s1_3.py` (Regeln im
-  Kopf), gebaut mit `python3 scripts/build-lernpfade.py`, nachgerechnet mit `scripts/verify_lernpfade.py` (beide im Pre-Flight), im Browser durchgespielt mit `.claude/tools/pruef-lernpfad.mjs`. Nie Zahlen
+  (dazu Themenseite), **nie zum Leitprogramm** (Konkurrenzangebot, Auftraggeber 30.12.2026). **Generiert**: gepflegt wird je Lernpfad `scripts/lernpfad_<kürzel>.py` (Felder im Kopf von `lernpfad_s1_3.py`), die Liste der fertigen in
+  `scripts/lernpfade_liste.py` (daraus auch die Übersicht `lernpfade.html`), Bilder aus `scripts/lernpfad_bild.py`; gebaut mit `python3 scripts/build-lernpfade.py`, nachgerechnet mit `scripts/verify_lernpfade.py` (beide im Pre-Flight), im Browser durchgespielt mit `.claude/tools/pruef-lernpfad.mjs`. **Massstab für jede Aufgabe: Buchkapitel und Abschlussprüfungen** (Auftraggeber, 30.12.2026). Nie Zahlen
   oder Wortlaut aus Lehrbüchern. In der Kompetenzmatrix ersetzt das Feld `lernpfad` den Eintrag «Lernpfad folgt».
 - `kurzserien/` — seit 07.12.2026: 40 gemischte Serien mit Zeitlimit und zwei Übersichten, verlinkt aus
   `werkzeuge.html`, eigenes Aussehen; Einzelheiten am Ende von `werkzeuge/CLAUDE.md`. Nie «Prüfung» nennen.

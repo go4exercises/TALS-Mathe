@@ -5,34 +5,31 @@ Erledigtes abhaken. Ist die Liste leer, wird die Datei gelöscht (sie steht in d
 
 ## 1 · Vor dem zweiten Lernpfad
 
-- [ ] **Übersicht `lernpfade.html`** wie bei Simulationen und Werkzeugen, sobald es zwei gibt. Dann zeigt die Kachel «Lernpfad» der
-  Startseite dorthin statt direkt auf Logarithmen, und das Menü «Nachschlagen» bekommt einen Eintrag.
-- [ ] **`HOWTO-lernpfade.md` am zweiten Lernpfad erproben** und danach berichtigen: Bisher kennt sie nur einen Fall.
+- [x] **Übersicht `lernpfade.html`**, generiert; Startseite und Menü «Nachschlagen» zeigen dorthin (31.12.2026).
+- [ ] **`HOWTO-lernpfade.md`** nach den ersten vier Lernpfaden berichtigen.
 
 ## 2 · Schwerpunktfach (15 Teilgebiete, alle mit Präsentation)
 
-Vorschlag für die Reihenfolge: zuerst Potenzen, weil 1.3 darauf aufbaut, dann die Teilgebiete mit den meisten Kompetenzen «auch ohne
-Hilfsmittel». Höchstens drei nebeneinander, je ein Bau-Agent und ein frischer Prüfer; der Auftraggeber beurteilt jeden Schub, bevor
-der nächste beginnt.
+Der Reihe nach (Auftraggeber, 30.12.2026). Massstab sind die Aufgaben des Buchkapitels und die Abschlussprüfungen (`HOWTO-lernpfade.md` §2).
+Je Lernpfad ein Bau-Agent und ein frischer Prüfer, höchstens drei nebeneinander, ein Commit je Lernpfad. Auch die kleinen
+Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentation mit rund zehn Themen hat.
 
-| Schub | Teilgebiet | Kompetenzen | davon auch oHm |
-|---|---|---|---|
-| fertig | [x] 1.3 Logarithmen | 3 | 2 |
-| 1 | [ ] 1.2 Potenzen | 2 | 1 |
-| 1 | [ ] 2.2 Gleichungen und Ungleichungen | 6 | 6 |
-| 2 | [ ] 3.4 Exponential- und Logarithmusfunktionen | 4 | 4 |
-| 2 | [ ] 3.3 Polynomfunktionen | 3 | 2 |
-| 2 | [ ] 3.2 Potenz- und Wurzelfunktionen | 1 | 1 |
-| 3 | [ ] 4.3 Vektorgeometrie | 7 | 4 |
-| 3 | [ ] 4.2 Stereometrie | 3 | 0 |
-| 3 | [ ] 3.5 Trigonometrische Funktionen | 1 | 0 |
-| 4 | [ ] 3.6 Betragsfunktionen | 5 | 2 |
-| 4 | [ ] 4.3d Ebenen | 5 | 0 |
-| 5 | [ ] 3.1 Grundlagen (Funktionen) | 5 | 1 |
-| 5 | [ ] 1.1, 2.1, 4.1 Grundlagen | 1, 2, 1 | 0 |
-
-**Zu entscheiden:** Bekommen die kleinen Grundlagen-Teilgebiete (1.1, 2.1, 4.1) einen eigenen Lernpfad, oder kommen ihre Aufgaben in den
-des nächsten Teilgebiets?
+- [ ] 1.1 Grundlagen (Terme und ihre Struktur)
+- [ ] 1.2 Potenzen
+- [x] 1.3 Logarithmen
+- [ ] 2.1 Grundlagen (Gleichungstyp und Strategie)
+- [ ] 2.2 Gleichungen und Ungleichungen
+- [ ] 3.1 Grundlagen (Funktionen und Transformationen)
+- [ ] 3.2 Potenz- und Wurzelfunktionen
+- [ ] 3.3 Polynomfunktionen
+- [ ] 3.4 Exponential- und Logarithmusfunktionen
+- [ ] 3.5 Trigonometrische Funktionen
+- [ ] 3.6 Betragsfunktionen
+- [ ] 4.1 Grundlagen (Raumgeometrie)
+- [ ] 4.2 Stereometrie
+- [ ] 4.3 Vektorgeometrie
+- [ ] 4.3d Ebenen
+- [ ] **1.3 Logarithmen nochmals gegen die Abschlussprüfungen halten**: Beim Bau lagen nur die Kurzserien als Massstab vor.
 
 ## 3 · Grundlagenfach (18 Teilgebiete)
 

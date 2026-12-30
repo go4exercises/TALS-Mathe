@@ -36,6 +36,11 @@ Dass ein Trainer oder das Leitprogramm einen Aufgabentyp schon übt, ist kein Gr
 - **Abgrenzen**, was ins nächste Teilgebiet gehört (beim Piloten: Exponentialgleichungen gehören zu 2.2).
 - Das Wort «Prüfung» oder «Abschlussprüfung» steht nicht auf der Seite (Ausnahme: der Verweis auf die Prüfaufgaben der Matrix).
 
+**Immer beachten (Auftraggeber, 30.12.2026): die Aufgaben des Buchkapitels und die Abschlussprüfungen.** Vor dem Schreiben entstehen zwei
+Listen: alle Aufgabentypen des Buchkapitels und alle Typen, die in Abschlussprüfungen zu diesem Teilgebiet vorkommen. Am Schluss steht zu
+jedem Typ eine eigene Aufgabe oder ein Grund, warum er fehlt. Typen der Abschlussprüfungen sind **Kern**, auch wenn sie mehrere Themen
+verknüpfen und in ihren Antwortformen (ankreuzen, zuordnen, ergänzen, skizzieren). Beides ist nur Massstab, übernommen wird nichts (§3).
+
 ## 3 · Aufgaben schreiben
 
 **Das Repo ist öffentlich.** Keine Aufgaben, Zahlen, Bilder oder Formulierungen aus Lehrbüchern, Sammlungen oder fremden Prüfungen,
@@ -56,11 +61,15 @@ Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_s1_3.py`. Zwei sind le
 
 ## 4 · Bauen
 
-1. `scripts/lernpfad_<fach><lg>_<nr>.py` anlegen (Kopie des Piloten, Inhalt ersetzen); Kürzel in `PFADE` von
-   `build-lernpfade.py` **und** `verify_lernpfade.py`, dort auch `UMFANG` und `OFFEN_MAX`.
-2. `python3 scripts/verify_lernpfade.py --offen` — rechnet alles nach; «nicht auswertbar» soll 0 sein.
-3. `python3 scripts/build-lernpfade.py` — die HTML-Datei ist ganz generiert, nie von Hand ändern.
-4. Einbinden (§6), dann `build-kompetenzen.py`, `build-seo.py`, `build-suchindex.py`.
+1. `scripts/lernpfad_<fach><lg>_<nr>.py` anlegen, Aufbau wie `lernpfad_s1_3.py` (dort stehen die Felder), mit `UMFANG` und `OFFEN_MAX`.
+   Was `pruefung` und `werte` können (Lösungsmengen, Intervalle, Punkte, Vektoren, Funktionen), steht im Kopf von `verify_lernpfade.py`.
+   Bilder kommen aus `scripts/lernpfad_bild.py`, Zeichenaufgaben bekommen mit `karo=60` Karopapier auf dem Aufgabenblatt.
+2. `python3 scripts/verify_lernpfade.py --nur s1_2 --offen --lose` — rechnet alles nach. «Nicht auswertbar» soll 0 sein. «Lose» sind Teilaufgaben,
+   deren Wortlaut der Test nicht mit der Rechnung verbinden kann: selber lesen.
+3. `python3 scripts/build-lernpfade.py --nur s1_2` — die HTML-Datei ist ganz generiert, nie von Hand ändern.
+4. Ist der Lernpfad fertig geprüft, das Kürzel in `scripts/lernpfade_liste.py` eintragen: Von dort lesen beide Skripte, und daraus entsteht die
+   Übersicht `lernpfade.html`.
+5. Einbinden (§6), dann `build-kompetenzen.py`, `build-seo.py`, `build-suchindex.py`.
 
 Der Erzeuger liest die Themen aus den Zeilen `folie(…,'Titel'` der Präsentation. Das geht bei allen 14 Präsentationen des
 Schwerpunktfachs, nicht bei `einheitskreis`, `rechtwinkliges-dreieck` und `sinussatz-cosinussatz`. Teilgebiete **ohne** Präsentation
@@ -86,9 +95,9 @@ Fehlt eine Stelle, ist der Lernpfad schwer zu finden:
 1. **Kompetenzmatrix:** Feld `lernpfad` je Kompetenz in `scripts/kompetenzen_*.py` (Anker `#k1`, `#k2`, … und `#anwendungen`).
 2. **Themenseite:** Kasten «✏️ Aufgaben zum Üben» nach «🧭 Lieber geführt?».
 3. **Leitprogramm:** eine Zeile am Schluss (in `scripts/lp/<name>/seite.py`), dann neu bauen.
-4. **Startseite:** Kachel «Lernpfad» unter «Üben».
+4. **Übersicht** `lernpfade.html`: entsteht aus `lernpfade_liste.py` (Startseite und Menü «Nachschlagen» zeigen dorthin).
 5. **`build-seo.py`** (Tabelle `SEITEN`) und **`build-suchindex.py`** (Kürzel `ÜB`).
-6. **`nav.js`**, Panel «Ausblick», `README.md`, `CHANGELOG.md`, und den Punkt in `TODO-lernpfade.md` abhaken.
+6. `README.md`, `CHANGELOG.md`, und den Punkt in `TODO-lernpfade.md` abhaken.
 
 ## 7 · Die Seite
 

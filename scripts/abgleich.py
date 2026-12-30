@@ -146,6 +146,10 @@ OFFEN = [
              'Bauen, Pruefen, Einbinden), .claude/tools/pruef-lernpfad.mjs (Knoepfe, Antippen, Filter, Ordnung, Druck als PDF) und '
              'verify_lernpfade.py --gegenprobe (verfaelscht jede Ziffer). In Physik je eine eigene Fassung: Folien statt Themen, Einheiten, '
              'Kraefteskizzen. Die Kachel «Lernpfad folgt» der Startseite erst nach der Freigabe von dynamik.html aendern.'),
+    dict(quelle='Mathe', was='Lernpfade: Uebersicht, Liste und Karopapier (31.12.2026)',
+         wie='Ab dem zweiten Lernpfad: scripts/lernpfade_liste.py nennt die fertigen, build-lernpfade.py baut daraus auch lernpfade.html '
+             '(uebersicht()), --nur prueft und baut einen noch nicht eingetragenen. Feld karo (mm) druckt Karopapier unter Zeichenaufgaben, '
+             'platz im Teil ueberschreibt die Schaetzung. verify_lernpfade.py zaehlt «lose» Teilaufgaben, deren Wortlaut die pruefung nicht erreicht.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',

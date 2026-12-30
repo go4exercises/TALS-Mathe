@@ -337,6 +337,7 @@ ZUSATZSEITEN = [
     ('formelsammlung.html', '∑', 'Formelsammlung', 'formeln'),
     ('clips.html', '▶', 'Clips', 'thema'),
     ('leitprogramme.html', '▤', 'Leitprogramme', 'thema'),
+    ('lernpfade.html', 'ÜB', 'Lernpfade', 'thema'),
     ('simulationen.html', 'SIM', 'Simulationen', 'thema'),
     ('werkzeuge.html', 'WZ', 'Werkzeuge', 'thema'),
     ('praesentationen.html', 'PRÄ', 'Präsentationen', 'thema'),

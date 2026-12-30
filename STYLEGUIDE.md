@@ -1349,7 +1349,7 @@ Eigene Seiten neben den Themenseiten, in vier getrennten Ordnern. Wie Leitprogra
 | **Simulation** | ein Modell beobachten und seine Grössen verändern | `simulationen/` | `simulationen.html` | `HOWTO-simulationen.md` |
 | **Werkzeug** | eigene Aufgaben oder Daten eingeben, üben (Trainer, Rechner) | `werkzeuge/` | `werkzeuge.html` | `HOWTO-werkzeuge.md` |
 | **Präsentation** | die Lehrperson führt am Beamer Folie für Folie durch ein Thema | `praesentationen/` | `praesentationen.html` | `HOWTO-praesentationen.md` |
-| **Lernpfad** | Aufgaben zu einem Teilgebiet lösen, mit Resultat und Lösungsweg | `lernpfade/` | folgt mit dem zweiten | `HOWTO-lernpfade.md` |
+| **Lernpfad** | Aufgaben zu einem Teilgebiet lösen, mit Resultat und Lösungsweg | `lernpfade/` | `lernpfade.html` | `HOWTO-lernpfade.md` |
 
 - **Abgrenzung zur Animation (§2.10):** eigene Seite nur, wenn sie mehr als einen Bildschirm
   braucht, eine eigene Abfolge hat oder auch ohne die Themenseite benutzt wird.

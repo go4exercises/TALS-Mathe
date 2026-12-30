@@ -32,6 +32,11 @@ SEITE = dict(datei='lernpfade/logarithmen.html', nr='1.3', titel='Logarithmen', 
              anwendung='Hier sind die drei Kompetenzen gemischt. Entscheide selbst, was gefragt ist.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
 ZEIT = dict(kern=[75, 45, 18], vertiefung=[20, 26, 12], zusatz=[10, 20, 10], anwendung=62)
+# Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
+UMFANG = {('kern', '1.3-1'): 73, ('kern', '1.3-2'): 33, ('kern', '1.3-3'): 17,
+          ('vertiefung', '1.3-1'): 8, ('vertiefung', '1.3-2'): 10, ('vertiefung', '1.3-3'): 5,
+          ('zusatz', '1.3-1'): 2, ('zusatz', '1.3-2'): 4, ('zusatz', '1.3-3'): 2, ('anwendung', ''): 16}
+OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
 
 # Nachlesen: Zum Lernpfad gehört die Präsentation, nicht das Leitprogramm (das führt selbst durch Theorie und Aufgaben).
 # Der Text steht bei der Aufgabe und nennt nur die Nummer des Themas: Der Titel könnte die Methode verraten.

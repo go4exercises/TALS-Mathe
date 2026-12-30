@@ -127,7 +127,7 @@ function buildNav(cfg) {
   // gleich behandelt — auf der Startseite und den übrigen Seiten bleibt alles
   // zu und wird erst per Klick geöffnet.
   const refAktiv = (cfg.id === 'glossar' || cfg.id === 'kompetenzen' || cfg.id === 'formeln' ||
-                    cfg.id === 'clips' || cfg.id === 'leitprogramme' ||
+                    cfg.id === 'clips' || cfg.id === 'leitprogramme' || cfg.id === 'lernpfade' ||
                     cfg.id === 'simulationen' || cfg.id === 'werkzeuge' ||
                     cfg.id === 'praesentationen');
   const spOffen  = (cfg.bereich === 'schwerpunkt');
@@ -159,7 +159,7 @@ function buildNav(cfg) {
       <li>Je Themenseite: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten, Anki-Deck und externe Ressourcen</li>
       <li>Zu allen Themen: Leitprogramme und Clips</li>
       <li>Präsentationen, Werkzeuge (mit 40 Kurzserien) und Simulationen</li>
-      <li>Lernpfad <a href="${prefix}lernpfade/logarithmen.html" class="meta-link">Logarithmen</a>: Übungsaufgaben in vier Stufen mit Lösungsweg und Aufgabenblatt</li>
+      <li><a href="${prefix}lernpfade.html" class="meta-link">Lernpfade</a>: Übungsaufgaben zu einem Teilgebiet in vier Stufen mit Lösungsweg und Aufgabenblatt, die ersten zum Schwerpunktfach</li>
       <li>Nachschlagen: Glossar, Formelsammlung und Kompetenzmatrix mit Selbsteinschätzung</li>
       <li>Schwesterprojekt: <a href="https://physik.begreifbar.ch/" target="_blank" rel="noopener" class="meta-link">Physik begreifbar</a> — gleicher Aufbau für das Fach Physik</li>
     </ul>
@@ -234,6 +234,9 @@ function buildNav(cfg) {
           <a href="${prefix}leitprogramme.html" class="${cfg.id==='leitprogramme'?'dd-aktiv':''}">
             <span class="dd-nr">▤</span><span class="dd-tit">Leitprogramme</span>
           </a>
+          <a href="${prefix}lernpfade.html" class="${cfg.id==='lernpfade'?'dd-aktiv':''}">
+            <span class="dd-nr">ÜB</span><span class="dd-tit">Lernpfade</span>
+          </a>
           <a href="${prefix}simulationen.html" class="${cfg.id==='simulationen'?'dd-aktiv':''}">
             <span class="dd-nr">SIM</span><span class="dd-tit">Simulationen</span>
           </a>
@@ -301,6 +304,7 @@ function buildNav(cfg) {
       <a href="${prefix}formelsammlung.html" class="${cfg.id==='formeln'?'mn-aktiv':''}">∑ · Formelsammlung</a>
       <a href="${prefix}clips.html" class="${cfg.id==='clips'?'mn-aktiv':''}">▶ · Clips</a>
       <a href="${prefix}leitprogramme.html" class="${cfg.id==='leitprogramme'?'mn-aktiv':''}">▤ · Leitprogramme</a>
+      <a href="${prefix}lernpfade.html" class="${cfg.id==='lernpfade'?'mn-aktiv':''}">ÜB · Lernpfade</a>
       <a href="${prefix}simulationen.html" class="${cfg.id==='simulationen'?'mn-aktiv':''}">SIM · Simulationen</a>
       <a href="${prefix}werkzeuge.html" class="${cfg.id==='werkzeuge'?'mn-aktiv':''}">WZ · Werkzeuge</a>
       <a href="${prefix}praesentationen.html" class="${cfg.id==='praesentationen'?'mn-aktiv':''}">PRÄ · Präsentationen</a>
