@@ -56,6 +56,8 @@ STIL = '''
 .lpf-text, .lpf-res { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .lpf-res { grid-column: 2; color: var(--gruen); font-weight: 600; }
 .lpf-res[hidden], .lpf-weg[hidden] { display: none; }
+.content ul.lpf-auswahl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 14px; padding: 0; }
+.content .lpf-auswahl li { margin: 0; padding: 3px 12px; border: 1.5px solid var(--orange-rand); border-radius: 8px; background: var(--orange-hell); }
 .lpf-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .lpf-knopf { font: 600 0.9rem var(--sans); min-height: 40px; padding: 6px 15px; border-radius: 8px; border: 1.5px solid var(--gruen); background: var(--weiss); color: var(--gruen); cursor: pointer; }
 .lpf-knopf:hover { background: var(--gruen-hell); }
@@ -124,7 +126,7 @@ def steht_da(t):
     glied = lambda f: [x.strip() for x in re.split(r'=|\\approx|\\iff', f)]
     soll = [glied(f)[-1] for f in re.findall(r'\\\((.*?)\\\)', t['resultat'])]
     ist = {x for a, b in re.findall(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', t['loesung'], re.S) for x in glied(a or b)}
-    return 0 < len(soll) < 3 and all(x in ist for x in soll)
+    return t['resultat'].startswith('\\(') and len(soll) < 3 and all(x in ist for x in soll)
 
 
 def aufgabe(a, nr, modul, ziele):
@@ -141,6 +143,8 @@ def aufgabe(a, nr, modul, ziele):
             fehler.append(f'{wo}: {ziel} steht in der Kompetenzmatrix nicht unter «Lernen»')
         lesen = f'<span class="lpf-nachlesen">Nachlesen: {link(text, ziel, wo)}</span>'
     lang = max(max(laenge(t['text']), laenge(t['resultat'])) for t in a['teile']) > 30
+    wahl = ''.join(f'<li>{binden(w)}</li>' for w in a.get('auswahl', []))
+    wahl = f'\n  <ul class="lpf-auswahl" aria-label="Auswahl">{wahl}</ul>' if wahl else ''
     teile = weg = ''
     for b, t in zip('abcdefghij', a['teile']):
         teile += (f'\n    <div class="lpf-teil"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}</div>'
@@ -153,7 +157,7 @@ def aufgabe(a, nr, modul, ziele):
 <article class="block block-aufg lpf-aufg" id="aufg-{a['id']}" aria-labelledby="t-{a['id']}">
   <div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span><span class="lpf-marke">{'mit' if a['rechner'] else 'ohne'} Rechner</span></div>
-  <p>{binden(a['auftrag'])}</p>{a.get('bild', '')}
+  <p>{binden(a['auftrag'])}</p>{a.get('bild', '')}{wahl}
   <div class="lpf-teile{' lpf-lang' if lang else ''}">{teile}
   </div>
   <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-{a['id']}">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-{a['id']}">Ganzer Lösungsweg</button>{lesen}</div>

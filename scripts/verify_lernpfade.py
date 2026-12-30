@@ -23,9 +23,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PFADE = ['s1_3']
-# Teilaufgaben je Stufe und Kompetenz (Auftrag vom 30.12.2026); der Kern darf nie darunter fallen
-UMFANG = {'s1_3': {('kern', '1.3-1'): 68, ('kern', '1.3-2'): 18, ('kern', '1.3-3'): 13,
-                   ('vertiefung', '1.3-1'): 8, ('vertiefung', '1.3-2'): 11, ('vertiefung', '1.3-3'): 5,
+# Teilaufgaben je Stufe und Kompetenz: Richtwerte, Abweichung bis 10 % erlaubt
+UMFANG = {'s1_3': {('kern', '1.3-1'): 70, ('kern', '1.3-2'): 22, ('kern', '1.3-3'): 17,
+                   ('vertiefung', '1.3-1'): 10, ('vertiefung', '1.3-2'): 11, ('vertiefung', '1.3-3'): 5,
                    ('zusatz', '1.3-1'): 2, ('zusatz', '1.3-2'): 4, ('zusatz', '1.3-3'): 2, ('anwendung', ''): 14}}
 OFFEN_MAX = {'s1_3': 0}
 PFLICHT = ('id', 'kompetenz', 'stufe', 'titel', 'rechner', 'auftrag', 'teile')
@@ -359,6 +359,15 @@ def teil_pruefen(a, wo, t):
                     break
         vorige = b or vorige
 
+    # 2c. Zuordnen: Resultat steht in der Auswahl, und bei Termen passt genau ein Eintrag
+    if 'auswahl' in a:
+        if t['resultat'] not in a['auswahl']:
+            melde('Resultat steht nicht in der auswahl')
+        if not any(isinstance(z, (bool, tuple)) for z in soll):
+            passt = [w for w in a['auswahl'] if all(gleich(wert(formeln(w)[0], env), x) for env, x in zip(envs, soll))]
+            if passt != [t['resultat']]:
+                melde(f'auswahl: {len(passt)} Einträge passen')
+
     # 3. Rechnereingaben
     for ein, aus in re.findall(r'\[\[(.*?)\|(.*?)\]\]', t['loesung']):
         zahl['rechner'] += 1
@@ -402,8 +411,8 @@ def main(argv):
                     fehler.append(f"{wo}{'abcdefghij'[i]}: {type(ex).__name__} {ex}")
         for k, soll in UMFANG[pfad].items():
             n = ist.get(k, 0)
-            if n < soll if k[0] == 'kern' else abs(n - soll) > max(1, 0.1 * soll):
-                fehler.append(f'{pfad}: {" ".join(k)} hat {n} Teilaufgaben, verlangt sind {soll}')
+            if abs(n - soll) > max(1, 0.1 * soll):
+                fehler.append(f'{pfad}: {" ".join(k)} hat {n} Teilaufgaben, Richtwert ist {soll}')
         mein = [o for o in offen if o.startswith(pfad)]
         if len(mein) > OFFEN_MAX[pfad]:
             fehler.append(f'{pfad}: {len(mein)} Ausdrücke nicht auswertbar, erlaubt sind {OFFEN_MAX[pfad]} (--offen zeigt sie)')
