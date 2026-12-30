@@ -15,7 +15,7 @@ Je Lernpfad ein Bau-Agent und ein frischer Prüfer, höchstens drei nebeneinande
 Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentation mit rund zehn Themen hat.
 
 - [x] 1.1 Grundlagen (Terme und ihre Struktur)
-- [ ] 1.2 Potenzen
+- [x] 1.2 Potenzen
 - [x] 1.3 Logarithmen
 - [ ] 2.1 Grundlagen (Gleichungstyp und Strategie)
 - [ ] 2.2 Gleichungen und Ungleichungen

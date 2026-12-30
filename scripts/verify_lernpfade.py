@@ -613,7 +613,7 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
     quellen = [('Resultat', t['resultat']), ('Lösung', t['loesung'])] + ([] if aussage else [('Aufgabe', t['text'])])
     unbekannt = [dict(zip(kandidaten, k)) for k in zip(*kandidaten.values())] if kandidaten and all(
         len(k) == len(next(iter(kandidaten.values()))) for k in kandidaten.values()) else [{}]
-    unbekannte, leer = a.get('unbekannte', 'x'), any(isinstance(x, Menge) and not x for x in einzeln(soll[0]))
+    unbekannte, leer = a.get('unbekannte', 'x'), any(isinstance(x, Menge) and not x for x in einzeln(soll[0])) or t['resultat'] == r'\(\{\,\}\)'
     loesungen += [float(x) for x in t.get('schein', [])]         # Kandidaten, die die Probe ausschliesst: nur im Lösungsweg erlaubt
     if loesungen:
         unbekannt = [{**u, unbekannte: x} for u in unbekannt for x in loesungen]
@@ -656,17 +656,47 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
                     melde(f'{name}: {f} ist nicht der Lösungsbereich')
                 continue
             for s in aussagen(f):
+                hat_x = re.search(rf'(?<![a-zA-Z\\]){unbekannte}(?![a-zA-Z])', s)
+                # Produkt gleich null: jede richtige Lösung muss es erfüllen, und jede Nullstelle muss Lösung oder Scheinlösung sein.
+                # Sonst fiele ein falscher zweiter Faktor nicht auf.
+                produkt = len(loesungen) > 1 and hat_x and name == 'Lösung' and re.search(r'\)\s*(?:\\cdot\s*)?(?:\\left)?\(.*=\s*0\s*$', s)
                 try:
-                    gut = any(all(stimmt(s, {**env, **u, **h}) for env, h in zip(envs, hilf)) for u in unbekannt for hilf in hilfen)
+                    trifft, grund = [], None
+                    for u in unbekannt:                          # eine Scheinlösung darf nicht einsetzbar sein, solange eine andere passt
+                        try:
+                            trifft.append(any(all(stimmt(s, {**env, **u, **h}) for env, h in zip(envs, hilf)) for hilf in hilfen))
+                        except (Unlesbar, ValueError, ZeroDivisionError) as ex:
+                            trifft.append(False)
+                            grund = grund or ex
+                        if trifft[-1] and not produkt:
+                            break
+                    if grund and not any(trifft):
+                        raise grund
+                    gut = any(trifft)
+                    if produkt and gut:
+                        schein = [float(x) for x in t.get('schein', [])]
+                        gut = all(ja or any(gleich(u[unbekannte], x) for x in schein) for u, ja in zip(unbekannt, trifft))
+                        links = s.rsplit('=', 1)[0]
+                        allein = not re.search(r'[a-zA-Z]', re.sub(r'\\[a-zA-Z]+', ' ', links).replace(unbekannte, ''))
+                        try:
+                            null = nullstellen(lambda x: wert(links, {**envs[0], **hilfen[0][0], unbekannte: x}), -40, 40) if gut and allein else []
+                        except (Unlesbar, ValueError, ZeroDivisionError):
+                            null = []                            # nicht überall definiert: es bleibt beim Einsetzen der Lösungen
+                        for z in null:
+                            if not any(abs(z - x) < 1e-6 * max(1, abs(x)) for x in loesungen):
+                                melde(f'{name}: {s.strip()} hat die Nullstelle {z:.4g}, die weder Lösung noch Scheinlösung (schein) ist')
                 except OverflowError:                            # 7^500: nur über den Logarithmus geprüft
                     zahl['gross'] = zahl.get('gross', 0) + 1
                     continue
                 except (Unlesbar, ValueError, ZeroDivisionError, TypeError, IndexError) as ex:
                     if name == 'Aufgabe' and setzt_funktion(s, werte):
                         continue
+                    if leer and hat_x and (not isinstance(ex, Unlesbar) or 'Wurzel aus' in str(ex)):   # kein Probewert lässt sich einsetzen
+                        zahl['ohne Lösung'] = zahl.get('ohne Lösung', 0) + 1
+                        continue
                     offen.append(f'{wo} {name}: {s.strip()}  ({ex})')
                     continue
-                if not gut and leer and re.search(rf'(?<![a-zA-Z\\\\]){unbekannte}(?![a-zA-Z])', s):
+                if not gut and leer and hat_x:
                     zahl['ohne Lösung'] = zahl.get('ohne Lösung', 0) + 1     # keine Zahl erfüllt die Gleichung: nicht prüfbar
                     continue
                 zahl['relationen'] += 1

@@ -500,6 +500,12 @@ SEITEN = {
    titel='Lernpfad Terme und ihre Struktur (SP 1.1): Aufgaben mit Lösungsweg',
    beschreibung='33 Übungsaufgaben zu Termen im Schwerpunktfach: Struktur erkennen, faktorisieren, Bruchterme kürzen und addieren, Doppelbrüche. Mit Resultat und Lösungsweg.',
    themen=['Terme umformen', 'Faktorisieren', 'Binomische Formeln', 'Bruchterme', 'Doppelbruch', 'Ausklammern', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/potenzen.html': dict(
+   ort='Lernpfad · Potenzen und Wurzeln',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Potenzen und Wurzeln (SP 1.2): Aufgaben mit Lösungsweg',
+   beschreibung='Übungsaufgaben zu Potenzen und Wurzeln in vier Stufen: Potenzgesetze, rationale Exponenten, Wurzelterme, Zehnerpotenzen und Rechenreihenfolge, mit Lösungsweg.',
+   themen=['Potenzgesetze', 'Wurzeln', 'rationale Exponenten', 'wissenschaftliche Schreibweise', 'Nenner rational machen', 'Hierarchie der Operationen', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',
