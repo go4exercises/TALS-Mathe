@@ -26,7 +26,10 @@ _spec.loader.exec_module(km)                                     # Links prüfen
 PFADE = ['s1_3']
 STUFEN = [('kern', 'Kernaufgaben', 'Kern'), ('vertiefung', 'Vertiefung', 'Vertiefung'),
           ('zusatz', 'Zusatz', 'Zusatz'), ('anwendung', 'Anwendungsaufgaben', 'Anwendung')]
+RICHTIG_FALSCH = ['Richtig', 'Falsch']
 NIVEAU = ['einfach', 'mittel', 'anspruchsvoll']
+# Das Leitprogramm führt selbst durch Theorie und Aufgaben und fehlt hier absichtlich (Auftraggeber, 30.12.2026)
+LERNEN = [('praesentation', 'Präsentation'), ('themenseite', 'Themenseite')]
 SEO = ('<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->', '<!-- SEO:ENDE -->')
 FUSS = ('<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->', '<!-- FUSS:ENDE -->')
 fehler = km.fehler
@@ -56,8 +59,21 @@ STIL = '''
 .lpf-text, .lpf-res { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .lpf-res { grid-column: 2; color: var(--gruen); font-weight: 600; }
 .lpf-res[hidden], .lpf-weg[hidden] { display: none; }
-.content ul.lpf-auswahl { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 14px; padding: 0; }
-.content .lpf-auswahl li { margin: 0; padding: 3px 12px; border: 1.5px solid var(--orange-rand); border-radius: 8px; background: var(--orange-hell); }
+.content ul.lpf-auswahl:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 14px; padding: 0; }
+.content .lpf-auswahl li { margin: 0; padding: 0; }
+.lpf-wahl, .lpf-platz { font: 600 0.92rem var(--sans); min-height: 40px; padding: 4px 13px; border: 1.5px solid var(--orange-rand); border-radius: 8px; background: var(--orange-hell); color: var(--tinte); cursor: pointer; }
+.lpf-platz { border-style: dashed; background: var(--weiss); color: var(--tinte-2); }
+.lpf-platz[aria-expanded="true"] { border-color: var(--orange); color: var(--orange); }
+.lpf-wahl:hover, .lpf-platz:hover { border-color: var(--orange); }
+.lpf-wahl:focus-visible, .lpf-platz:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
+.lpf-wahl[aria-disabled="true"], .lpf-platz[aria-disabled="true"] { cursor: default; opacity: 0.55; }
+.lpf-wahl.lpf-ja, .lpf-platz.lpf-ja { border: 1.5px solid var(--gruen); background: var(--gruen-hell); color: var(--gruen); opacity: 1; }
+.lpf-wahl.lpf-nein { border-color: var(--rot); background: var(--rot-hell); color: var(--rot); opacity: 1; }
+.lpf-ja::after { content: ' ✓'; } .lpf-nein::after { content: ' ✗'; }
+.lpf-antwort, .lpf-teil .lpf-wahlfeld { grid-column: 2; }
+.lpf-antwort { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.lpf-stand { font-size: 0.92rem; color: var(--tinte-2); }
+.content p.lpf-stand { margin: 0 0 8px; min-height: 1.5em; }
 .lpf-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 .lpf-knopf { font: 600 0.9rem var(--sans); min-height: 40px; padding: 6px 15px; border-radius: 8px; border: 1.5px solid var(--gruen); background: var(--weiss); color: var(--gruen); cursor: pointer; }
 .lpf-knopf:hover { background: var(--gruen-hell); }
@@ -94,6 +110,62 @@ document.querySelectorAll('.lpf-knopf').forEach(k => k.addEventListener('click',
   const setzen = () => MathJax.typesetPromise(felder.flatMap(f => [...f.querySelectorAll('.lpf-formeln')]));
   if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(setzen);
 }));
+
+// Richtig/Falsch: ein Versuch je Aussage, die Antwort bleibt stehen
+document.querySelectorAll('.lpf-antwort .lpf-wahl').forEach(k => k.addEventListener('click', () => {
+  if (k.getAttribute('aria-disabled')) return;
+  const feld = k.parentElement, ja = k.dataset.wert === feld.dataset.richtig;
+  k.classList.add(ja ? 'lpf-ja' : 'lpf-nein');
+  feld.querySelectorAll('.lpf-wahl').forEach(x => x.setAttribute('aria-disabled', 'true'));
+  feld.querySelector('.lpf-stand').textContent = ja ? 'Stimmt.' : 'Stimmt nicht. Warum, steht im Lösungsweg.';
+}));
+
+// Zuordnen: Die Auswahl steht in der offenen Teilaufgabe und rückt nach jeder richtigen Antwort weiter
+document.querySelectorAll('.lpf-wahlfeld').forEach(feld => {
+  const teile = [...feld.closest('.lpf-aufg').querySelectorAll('.lpf-teil')], stand = feld.querySelector('.lpf-stand');
+  const wahlen = [...feld.querySelectorAll('.lpf-wahl')], daneben = teile.map(() => new Set()), fertig = new Set();
+  const platz = i => teile[i].querySelector('.lpf-platz');
+  let offen = 0;
+  const oeffne = i => {
+    offen = i;
+    teile.forEach((t, j) => platz(j).setAttribute('aria-expanded', j === i));
+    teile[i].querySelector('.lpf-antwort').after(feld);
+    wahlen.forEach(k => {
+      const weg = daneben[i].has(k.dataset.wert);
+      k.classList.toggle('lpf-nein', weg);
+      if (weg) k.setAttribute('aria-disabled', 'true'); else k.removeAttribute('aria-disabled');
+    });
+  };
+  teile.forEach((t, i) => platz(i).addEventListener('click', () => { if (!fertig.has(i)) { oeffne(i); stand.textContent = ''; } }));
+  wahlen.forEach(k => k.addEventListener('click', () => {
+    if (k.getAttribute('aria-disabled')) return;
+    const p = platz(offen), bst = 'abcdefghij'[offen];
+    if (k.dataset.wert !== p.parentElement.dataset.richtig) {
+      daneben[offen].add(k.dataset.wert);
+      oeffne(offen);
+      k.focus({ preventScroll: true });
+      stand.textContent = 'Das passt nicht zu ' + bst + '). Versuch es nochmals.';
+      return;
+    }
+    p.innerHTML = k.innerHTML;
+    p.classList.add('lpf-ja');
+    p.setAttribute('aria-disabled', 'true');
+    p.removeAttribute('aria-label');
+    fertig.add(offen);
+    const naechste = teile.findIndex((t, j) => !fertig.has(j));
+    if (naechste >= 0) {
+      oeffne(naechste);
+      wahlen[0].focus({ preventScroll: true });
+      stand.textContent = bst + ') stimmt. Weiter mit ' + 'abcdefghij'[naechste] + ').';
+    } else {
+      p.setAttribute('aria-expanded', 'false');
+      feld.querySelector('ul').hidden = true;
+      teile[0].parentElement.after(feld);
+      stand.textContent = 'Alles zugeordnet, ' + daneben.filter(d => !d.size).length + ' von ' + teile.length + ' im ersten Versuch.';
+    }
+  }));
+  oeffne(0);
+});
 '''
 
 
@@ -139,15 +211,29 @@ def aufgabe(a, nr, modul, ziele):
     lesen = ''
     if a.get('lernen'):
         text, ziel = modul.LERNEN[a['lernen']]
-        if ziel not in ziele:
-            fehler.append(f'{wo}: {ziel} steht in der Kompetenzmatrix nicht unter «Lernen»')
+        if ziel.partition('#')[0] not in ziele:
+            fehler.append(f'{wo}: {ziel} gehört zu keiner Seite, die in der Kompetenzmatrix unter «Lernen» steht')
         lesen = f'<span class="lpf-nachlesen">Nachlesen: {link(text, ziel, wo)}</span>'
     lang = max(max(laenge(t['text']), laenge(t['resultat'])) for t in a['teile']) > 30
-    wahl = ''.join(f'<li>{binden(w)}</li>' for w in a.get('auswahl', []))
-    wahl = f'\n  <ul class="lpf-auswahl" aria-label="Auswahl">{wahl}</ul>' if wahl else ''
+    # Anklickbar: Zuordnen (eine gemeinsame Auswahl, das Skript setzt sie in die offene Teilaufgabe) und Richtig/Falsch
+    wahl, rf = '', all(t['resultat'] in RICHTIG_FALSCH for t in a['teile'])
+    if 'auswahl' in a:
+        lang = True
+        wahl = ''.join(f'<li><button type="button" class="lpf-wahl" data-wert="{i}">{binden(w)}</button></li>' for i, w in enumerate(a['auswahl']))
+        wahl = f'\n  <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl">{wahl}</ul><p class="lpf-stand" role="status"></p></div>'
+
+    def antwort(b, t):
+        if 'auswahl' in a:
+            return (f'<div class="lpf-antwort" data-richtig="{a["auswahl"].index(t["resultat"])}">'
+                    f'<button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu {b}) wählen">wählen</button></div>')
+        if rf:
+            knoepfe = ''.join(f'<button type="button" class="lpf-wahl" data-wert="{i}">{w}</button>' for i, w in enumerate(RICHTIG_FALSCH))
+            return (f'<div class="lpf-antwort" role="group" aria-label="Antwort zu {b})" data-richtig="{RICHTIG_FALSCH.index(t["resultat"])}">'
+                    f'{knoepfe}<span class="lpf-stand" role="status"></span></div>')
+        return ''
     teile = weg = ''
     for b, t in zip('abcdefghij', a['teile']):
-        teile += (f'\n    <div class="lpf-teil"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}</div>'
+        teile += (f'\n    <div class="lpf-teil"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}</div>{antwort(b, t)}'
                   f'<div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">{binden(t["resultat"])}</div></div></div>')
         loesung = re.sub(r'\[\[(.*?)\|(.*?)\]\]', rechnerzeile, binden(t['loesung']))
         if not steht_da(t):
@@ -188,7 +274,7 @@ def seite(modul):
 
     def stufe_html(s, name, k):
         auswahl = [a for a in AUFG if a['stufe'] == s and (k is None or a['kompetenz'] == ids[k])]
-        ziele = [z for i, komp in enumerate(tg['kompetenzen']) if k in (None, i) for links in komp['lernen'].values() for _, z in links or []]
+        ziele = [z.partition('#')[0] for komp in tg['kompetenzen'] for links in komp['lernen'].values() for _, z in links or []]
         minuten = modul.ZEIT[s] if k is None else modul.ZEIT[s][k]
         n = sum(len(a['teile']) for a in auswahl)
         frei = ' · freiwillig' if s == 'zusatz' else ''
@@ -203,8 +289,8 @@ def seite(modul):
         komp, wo = tg['kompetenzen'][k], f'{datei} {nr}'
         teile = {s: stufe_html(s, name, k) for s, name, _ in STUFEN[:3]}
         lernen = [f'{name}: {", ".join(link(t, z, wo) for t, z in komp["lernen"][art])}'
-                  for art, name in km.LERNEN if komp['lernen'].get(art)]
-        alternativ = [link(t, z, wo) for t, z in komp['automatisieren']] if isinstance(komp['automatisieren'], list) else []
+                  for art, name in LERNEN if komp['lernen'].get(art)]
+        alternativ = [link(t, z, wo) for t, z in komp['automatisieren'] if not z.startswith('leitprogramme/')] if isinstance(komp['automatisieren'], list) else []
         koerper += (f'\n\n<h2 id="k{k + 1}">{nr} {S["kurz"][k]}</h2>\n<p class="lpf-wortlaut"><strong>Kompetenz:</strong> {binden(wort)}</p>'
                     + kasten('Lernen', lernen) + teile['kern'][0]
                     + (kasten('Lieber mit einem Werkzeug üben?', alternativ) if alternativ else '')
@@ -220,7 +306,8 @@ def seite(modul):
     if f"{len(AUFG)} Aufgaben mit {n_alle} Teilaufgaben" not in S['lead']:
         fehler.append(f'{datei}: Zahlen im Lead stimmen nicht ({len(AUFG)} Aufgaben, {n_alle} Teilaufgaben)')
     fachname = dict((f, n) for f, n, _ in km.FAECHER)[fach]
-    vor = link(*S['vorlink'], datei)
+    vor = ' · '.join(link(*v, datei) for v in S['vorlink'])
+    praes = tg['kompetenzen'][0]['lernen']['praesentation'][0][1].partition('#')[0]
     themenseite = tg['seite'] if isinstance(tg['seite'], str) else tg['seite'][0]
     return f'''<!DOCTYPE html>
 <html lang="de-CH">
@@ -259,10 +346,10 @@ MathJax = {{
 
 <h2 id="anleitung">So arbeitest du</h2>
 <div class="lpf-anleitung">
-  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg».</p>
-  <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Der <strong>Zusatz</strong> ist freiwillig. Diese vier Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#{tid}">Kompetenzmatrix</a>.</p>
+  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Bei «Richtig oder falsch» und beim Zuordnen tippst du die Antwort an und siehst sofort, ob sie stimmt.</p>
+  <p>Die Kernaufgaben solltest du alle sicher können, auch die verknüpfenden. Danach folgen <strong>Vertiefung</strong>, die über den Kern hinausgeht, und <strong>Anwendungsaufgaben</strong>. Der <strong>Zusatz</strong> ist freiwillig. Diese vier Stufen ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#{tid}">Kompetenzmatrix</a>.</p>
   <p><strong>Vorwissen:</strong> {binden(S['vorwissen'])} Unsicher? {vor}</p>
-  <p><strong>Neu im Thema?</strong> Beginne mit der <a href="../{themenseite}">Themenseite</a> oder mit dem {link('Leitprogramm', tg['kompetenzen'][0]['lernen']['leitprogramm'][0][1].partition('#')[0], datei)}.</p>
+  <p><strong>Neu im Thema?</strong> Beginne mit der {link('Präsentation', praes, datei)}. Bei jeder Aufgabe steht unter «Nachlesen» das passende Thema daraus. Die Präsentation braucht einen grossen Bildschirm, am Handy hilft die <a href="../{themenseite}">Themenseite</a>.</p>
 </div>
 <table class="lpf-tafel">
   <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th><th scope="col">Zusatz</th></tr></thead>

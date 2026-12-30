@@ -24,9 +24,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PFADE = ['s1_3']
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, Abweichung bis 10 % erlaubt
-UMFANG = {'s1_3': {('kern', '1.3-1'): 70, ('kern', '1.3-2'): 22, ('kern', '1.3-3'): 17,
-                   ('vertiefung', '1.3-1'): 10, ('vertiefung', '1.3-2'): 11, ('vertiefung', '1.3-3'): 5,
-                   ('zusatz', '1.3-1'): 2, ('zusatz', '1.3-2'): 4, ('zusatz', '1.3-3'): 2, ('anwendung', ''): 14}}
+UMFANG = {'s1_3': {('kern', '1.3-1'): 73, ('kern', '1.3-2'): 33, ('kern', '1.3-3'): 17,
+                   ('vertiefung', '1.3-1'): 8, ('vertiefung', '1.3-2'): 10, ('vertiefung', '1.3-3'): 5,
+                   ('zusatz', '1.3-1'): 2, ('zusatz', '1.3-2'): 4, ('zusatz', '1.3-3'): 2, ('anwendung', ''): 16}}
 OFFEN_MAX = {'s1_3': 0}
 PFLICHT = ('id', 'kompetenz', 'stufe', 'titel', 'rechner', 'auftrag', 'teile')
 MATHE = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', re.S)
@@ -358,6 +358,10 @@ def teil_pruefen(a, wo, t):
                     melde(f'Zeile {b.strip()} passt nicht zur Zeile davor')
                     break
         vorige = b or vorige
+
+    # Anklickbar ist eine Aufgabe nur, wenn alle Resultate Richtig/Falsch heissen: gemischt wäre ein Teil nicht anklickbar
+    if aussage and any(x['resultat'] not in ('Richtig', 'Falsch') for x in a['teile']):
+        melde('Richtig/Falsch gemischt mit anderen Resultaten')
 
     # 2c. Zuordnen: Resultat steht in der Auswahl, und bei Termen passt genau ein Eintrag
     if 'auswahl' in a:

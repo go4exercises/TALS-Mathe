@@ -65,7 +65,9 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
   `.rlp-kompetenzen` der Themenseite. **Verstehen, Anwenden, Übertragen sind unsere Einteilung, nicht die des Lehrplans**: nie «Ziel des
   Lehrplans» oder «weiterführend» (Auftraggeber, 28.12.2026); braucht Stufe 3 eine weitere Kompetenz, nennt sie das Feld `verbindet`.
 - `lernpfade/` — seit 30.12.2026, Pilot `logarithmen.html` (SP 1.3): Übungsaufgaben je Kompetenz in vier Stufen (Kern, Vertiefung,
-  Zusatz, Anwendung), Resultat und Lösungsweg getrennt aufklappbar. **Generiert**: gepflegt wird `scripts/lernpfad_s1_3.py` (Regeln im
+  Zusatz, Anwendung), Resultat und Lösungsweg getrennt aufklappbar, Zuordnen und Richtig/Falsch anklickbar. Kern = Niveau der
+  Schwerpunkt-Kurzserien, auch verknüpfende Aufgaben; Vertiefung geht darüber hinaus. «Nachlesen» führt zur Präsentation
+  (dazu Themenseite), **nie zum Leitprogramm** (Konkurrenzangebot, Auftraggeber 30.12.2026). **Generiert**: gepflegt wird `scripts/lernpfad_s1_3.py` (Regeln im
   Kopf), gebaut mit `python3 scripts/build-lernpfade.py`, nachgerechnet mit `scripts/verify_lernpfade.py` (beide im Pre-Flight). Nie Zahlen
   oder Wortlaut aus Lehrbüchern. In der Kompetenzmatrix ersetzt das Feld `lernpfad` den Eintrag «Lernpfad folgt».
 - `kurzserien/` — seit 07.12.2026: 40 gemischte Serien mit Zeitlimit und zwei Übersichten, verlinkt aus
