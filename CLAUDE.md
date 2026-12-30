@@ -67,9 +67,9 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
 - `lernpfade/` — seit 30.12.2026, Pilot `logarithmen.html` (SP 1.3): Übungsaufgaben je Kompetenz in vier Stufen (Kern, Vertiefung,
   Zusatz, Anwendung), Resultat und Lösungsweg getrennt aufklappbar, Zuordnen und Richtig/Falsch anklickbar. Kern = Niveau der
   Schwerpunkt-Kurzserien, auch verknüpfende Aufgaben; Vertiefung geht darüber hinaus; beides sollen alle sicher können.
-  Marke «oHm» nur, wo der Lehrplan «auch ohne Hilfsmittel» verlangt. Über den Aufgaben: Filter «Niveau», Ordnung nach Kompetenz oder
-  Teilkapitel (= Themen der Präsentation, aus dem Feld `lernen`; Anwendungen bleiben am Schluss) und «Aufgabenblatt drucken»: gewählte
-  Ansicht ohne Lösungen, jede Aufgabe am Stück, danach Platz aus `platz()`. «Nachlesen» führt zur Präsentation
+  Marke «oHm» nur, wo der Lehrplan «auch ohne Hilfsmittel» verlangt. Über den Aufgaben in einer Zeile: Auswahllisten für
+  Niveau und Ordnung, Knopf «Aufgabenblatt drucken». Geordnet wird nach Kompetenz oder Teilkapitel (= Themen der Präsentation, aus dem
+  Feld `lernen`; Anwendungen bleiben am Schluss), gedruckt die gewählte Ansicht ohne Lösungen, jede Aufgabe am Stück, danach Platz aus `platz()`. «Nachlesen» führt zur Präsentation
   (dazu Themenseite), **nie zum Leitprogramm** (Konkurrenzangebot, Auftraggeber 30.12.2026). **Generiert**: gepflegt wird `scripts/lernpfad_s1_3.py` (Regeln im
   Kopf), gebaut mit `python3 scripts/build-lernpfade.py`, nachgerechnet mit `scripts/verify_lernpfade.py` (beide im Pre-Flight). Nie Zahlen
   oder Wortlaut aus Lehrbüchern. In der Kompetenzmatrix ersetzt das Feld `lernpfad` den Eintrag «Lernpfad folgt».

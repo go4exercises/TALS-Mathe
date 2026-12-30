@@ -137,6 +137,10 @@ OFFEN = [
          wie='Erst nach der Freigabe von lernpfade/dynamik.html noetig. scripts/build-kompetenzen.py: freiwilliges Feld lernpfad je '
              'Kompetenz (Liste von Links) ersetzt «Lernpfad folgt» und im naechsten Schritt den uebergang, zwei Stellen; Physik hat den '
              'Text heute fest in Z. 168. Beschreibung des Felds in scripts/kompetenzen_daten.py.'),
+    dict(quelle='Mathe', was='Lernpfade: Leiste ueber den Aufgaben in einer Zeile (30.12.2026)',
+         wie='Auftrag des Auftraggebers: Niveau und Ordnung als Auswahlliste (select#lpf-niveau, select#lpf-ordnung), daneben der '
+             'Druckknopf, alles in einer Zeile, auch bei 360 px. lpfDruecke() und die runden Knoepfe entfallen, der Hinweis zum PDF steht '
+             'in der Anleitung. Vorlage scripts/build-lernpfade.py in Mathe: .lpf-leiste, lpfFilter(), lpfOrdne(), .lpf-druck.'),
 ]
 FACH = {
     'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
