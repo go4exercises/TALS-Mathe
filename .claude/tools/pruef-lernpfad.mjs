@@ -106,10 +106,16 @@ async function durchspielen(w) {
     const eng = [...document.querySelectorAll('.lpf-text,.lpf-formeln,.lpf-res,.lpf-aufg p,.lpf-wortlaut')]
       .filter(e => e.clientWidth && e.scrollWidth > e.clientWidth + 1)
       .map(e => (e.closest('.lpf-aufg')?.id || '') + ' ' + e.scrollWidth + ' statt ' + e.clientWidth);
-    return { roh, eng, merr: document.querySelectorAll('mjx-merror,[data-mml-node=merror]').length, breit: document.documentElement.scrollWidth };
+    // Zeichnung, die über den Rand ihres Bildes hinausläuft, wird still abgeschnitten
+    const ab = [...document.querySelectorAll('svg.lpf-bild')].filter(b => b.getClientRects().length).map(b => {
+      const g = b.getBBox(), v = b.viewBox.baseVal;
+      return g.x < v.x - 1 || g.y < v.y - 1 || g.x + g.width > v.x + v.width + 1 || g.y + g.height > v.y + v.height + 1 ? (b.closest('.lpf-aufg')?.id || '?') : '';
+    }).filter(Boolean);
+    return { ab, roh, eng, merr: document.querySelectorAll('mjx-merror,[data-mml-node=merror]').length, breit: document.documentElement.scrollWidth };
   });
   melde(w, 'Formelsatz', !r.roh.length && !r.merr, r.roh.join(' | '));
   melde(w, 'Breite', !r.eng.length && r.breit <= w, r.eng.join(' | '));
+  melde(w, 'Bilder vollständig', !r.ab.length, r.ab.join(' | '));
   melde(w, 'Laufzeit und Netz', !p.err.length, p.err.join(' | '));
   await p.addStyleTag({ content: '#nav-root { display: none !important; }' });      // die mitlaufende Menüleiste verdeckt sonst Teile
   for (const a of await p.$$('.lpf-aufg')) await a.screenshot({ path: `${ziel}/${await a.getAttribute('id')}-${w}.png` });

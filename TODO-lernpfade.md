@@ -14,7 +14,7 @@ Der Reihe nach (Auftraggeber, 30.12.2026). Massstab sind die Aufgaben des Buchka
 Je Lernpfad ein Bau-Agent und ein frischer Prüfer, höchstens drei nebeneinander, ein Commit je Lernpfad. Auch die kleinen
 Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentation mit rund zehn Themen hat.
 
-- [ ] 1.1 Grundlagen (Terme und ihre Struktur)
+- [x] 1.1 Grundlagen (Terme und ihre Struktur)
 - [ ] 1.2 Potenzen
 - [x] 1.3 Logarithmen
 - [ ] 2.1 Grundlagen (Gleichungstyp und Strategie)

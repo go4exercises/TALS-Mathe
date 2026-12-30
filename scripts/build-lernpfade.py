@@ -296,9 +296,18 @@ def laenge(tex):
     return len(re.sub(r'[{}^_]', '', re.sub(r'\\[a-zA-Z]+', 'x', s)))
 
 
+def resultat_html(r):
+    """Brüche mit Buchstaben gross setzen, wenn das Resultat nur aus einer Formel besteht: klein sind sie schlecht lesbar."""
+    m = re.fullmatch(r'\\\((.*)\\\)', r)
+    if m and '\\(' not in m[1] and 'displaystyle' not in m[1] and any(
+            re.search('[a-z]', re.sub(r'\\[a-zA-Z]+', '', z + n)) for z, n in re.findall(r'(?<!\^\{)(?<!_\{)\\frac\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}\{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}', m[1])):
+        return binden(f'\\(\\displaystyle {m[1]}\\)')
+    return binden(r)
+
+
 def steht_da(t):
     """Endet der Lösungsweg schon sichtbar beim Resultat? Sonst hängt aufgabe() es an, der Weg soll für sich stehen."""
-    glied = lambda f: [x.strip() for x in re.split(r'=|\\approx|\\iff', f)]
+    glied = lambda f: [x.strip() for x in re.split(r'=|\\approx|\\iff', f.replace('\\displaystyle', ''))]
     soll = [glied(f)[-1] for f in re.findall(r'\\\((.*?)\\\)', t['resultat'])]
     ist = {x for a, b in re.findall(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', t['loesung'], re.S) for x in glied(a or b)}
     return t['resultat'].startswith('\\(') and len(soll) < 3 and all(x in ist for x in soll)
@@ -354,10 +363,10 @@ def aufgabe(a, nr, modul, ziele, ohm):
     teile = weg = ''
     for b, t in zip('abcdefghij', a['teile']):
         teile += (f'\n    <div class="lpf-teil"><span class="lpf-bst">{b})</span><div class="lpf-text">{binden(t["text"])}</div>{antwort(b, t)}'
-                  f'<div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">{binden(t["resultat"])}</div></div></div>')
+                  f'<div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">{resultat_html(t["resultat"])}</div></div></div>')
         loesung = re.sub(r'\[\[(.*?)\|(.*?)\]\]', rechnerzeile, binden(t['loesung']))
         if not steht_da(t):
-            loesung += f'<div class="lpf-fazit">Resultat: {binden(t["resultat"])}</div>'
+            loesung += f'<div class="lpf-fazit">Resultat: {resultat_html(t["resultat"])}</div>'
         weg += f'\n    <div class="lpf-schritt"><span class="lpf-bst">{b})</span><div class="lpf-formeln">{loesung}</div></div>'
     # In welche Behälter die Aufgabe je Ordnung gehört; Anwendungen bleiben am Schluss
     orte = '' if a['stufe'] == 'anwendung' else f' data-komp="{behaelter("k" + a["kompetenz"].rpartition("-")[2], a["stufe"])}" data-teil="{behaelter(thema(a), a["stufe"])}"'

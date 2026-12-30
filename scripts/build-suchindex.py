@@ -426,6 +426,7 @@ ZUSATZSEITEN = [
     ('leitprogramme/masszahlen.html', '▤',
      'Leitprogramm Datenanalyse: Masszahlen', 'thema'),
     ('lernpfade/logarithmen.html', 'ÜB', 'Lernpfad Logarithmen', 'thema'),
+    ('lernpfade/terme-strukturen.html', 'ÜB', 'Lernpfad Terme und ihre Struktur', 'thema'),
     ('leitprogramme/logarithmen.html', '▤',
      'Leitprogramm Logarithmen', 'thema'),
     ('leitprogramme/potenzen-wurzeln.html', '▤',

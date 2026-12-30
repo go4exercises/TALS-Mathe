@@ -494,6 +494,12 @@ SEITEN = {
    titel='Leitprogramm Logarithmen — gesuchter Exponent, Logarithmengesetze, Basiswechsel',
    beschreibung='Logarithmen selbstständig erarbeiten: der Logarithmus als gesuchter Exponent, Logarithmen ohne Rechner, Logarithmengesetze und Basiswechsel — mit Clips, Simulationen, einem Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Logarithmus', 'Logarithmengesetze', 'Basiswechsel', 'Zehnerlogarithmus', 'natürlicher Logarithmus', 'Leitprogramm']),
+ 'lernpfade/terme-strukturen.html': dict(
+   ort='Lernpfad · Terme und ihre Struktur',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Terme und ihre Struktur (SP 1.1): Aufgaben mit Lösungsweg',
+   beschreibung='33 Übungsaufgaben zu Termen im Schwerpunktfach: Struktur erkennen, faktorisieren, Bruchterme kürzen und addieren, Doppelbrüche. Mit Resultat und Lösungsweg.',
+   themen=['Terme umformen', 'Faktorisieren', 'Binomische Formeln', 'Bruchterme', 'Doppelbruch', 'Ausklammern', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',

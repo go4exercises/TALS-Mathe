@@ -16,6 +16,7 @@ TEIL = [
     clips=[('Ein Treffer beweist keine Regel', CL + 's1-1-anim-regel-pruefstand'),
            ('Was im ganzen Quadrat steckt', CL + 's1-1-anim-struktur-waage')],
     themenseite=[('Werkzeuge zum Umformen', T1 + '#darstellungen'), ('Struktur-Regeln', T1 + '#typen')]),
+   lernpfad=[('Lernpfad', 'lernpfade/terme-strukturen.html#k1'), ('Anwendungen', 'lernpfade/terme-strukturen.html#anwendungen')],
    uebergang=[('Aufgaben 1a bis 1e', L1 + '#k1'), ('Aufgaben 4a bis 4e im Leitprogramm', L1 + '#k4')],
    automatisieren=[('Termtrainer: Binome, Faktorisieren, Brüche', WZ + 'termtrainer.html#thema=binome,faktorisieren,bruchterme'),
                    ('Zufallsübungen zu Kapitel 2', L1 + '#k2')],
