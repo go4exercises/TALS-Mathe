@@ -437,7 +437,7 @@ def seite(modul):
         zeilen_k += zeile(g, f'{nr} {S["kurz"][k]}', g, teile)
     # Ordnung nach Teilkapitel (= Themen der Präsentation): leere Behälter, die das Skript beim Umstellen füllt
     praes = tg['kompetenzen'][0]['lernen']['praesentation'][0][1].partition('#')[0]
-    themen = re.findall(r"^folie\(TH,'([^']*)'", km.lesen(praes) or '', re.M)
+    themen = re.findall(r"^folie\([\w\[\]]+,'([^']*)'", km.lesen(praes) or '', re.M)
     for n, titel in enumerate(themen, 1):
         g = f't{n}'
         da = [a for a in AUFG if a['stufe'] != 'anwendung' and thema(a) == g]

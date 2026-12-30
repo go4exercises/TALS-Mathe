@@ -1339,9 +1339,9 @@ Hier nur, was für beide nicht verhandelbar ist.
   „Aufgabe/Übung": Sie sagt, was in der Prüfung zählt. Sie kommt aus der Musterlösung —
   steht dort keine Aufteilung, wird keine erfunden.
 
-## 6.6 Simulationen, Werkzeuge und Präsentationen (verbindlich seit 10.10.2026, Präsentationen seit 23.11.2026)
+## 6.6 Simulationen, Werkzeuge, Präsentationen und Lernpfade (verbindlich seit 10.10.2026, Präsentationen seit 23.11.2026, Lernpfade seit 30.12.2026)
 
-Eigene Seiten neben den Themenseiten, in drei getrennten Ordnern. Wie Leitprogramme sind sie
+Eigene Seiten neben den Themenseiten, in vier getrennten Ordnern. Wie Leitprogramme sind sie
 **keine Themenseiten** und folgen nicht dem Skelett aus §6.1.
 
 | | was man tut | Ordner | Übersicht | Anleitung |
@@ -1349,6 +1349,7 @@ Eigene Seiten neben den Themenseiten, in drei getrennten Ordnern. Wie Leitprogra
 | **Simulation** | ein Modell beobachten und seine Grössen verändern | `simulationen/` | `simulationen.html` | `HOWTO-simulationen.md` |
 | **Werkzeug** | eigene Aufgaben oder Daten eingeben, üben (Trainer, Rechner) | `werkzeuge/` | `werkzeuge.html` | `HOWTO-werkzeuge.md` |
 | **Präsentation** | die Lehrperson führt am Beamer Folie für Folie durch ein Thema | `praesentationen/` | `praesentationen.html` | `HOWTO-praesentationen.md` |
+| **Lernpfad** | Aufgaben zu einem Teilgebiet lösen, mit Resultat und Lösungsweg | `lernpfade/` | folgt mit dem zweiten | `HOWTO-lernpfade.md` |
 
 - **Abgrenzung zur Animation (§2.10):** eigene Seite nur, wenn sie mehr als einen Bildschirm
   braucht, eine eigene Abfolge hat oder auch ohne die Themenseite benutzt wird.
@@ -1362,6 +1363,9 @@ Eigene Seiten neben den Themenseiten, in drei getrennten Ordnern. Wie Leitprogra
 - Dateinamen ohne Nummer; alte Adressen leitet `404.html` weiter (Tabelle `WEITERLEITUNGEN`).
 - **Präsentationen** behalten ihr eigenes Aussehen (kein `style.css`, kein `nav.js`) und öffnen sich darum
   immer in einem neuen Fenster; sonst gelten die Regeln der Site (`HOWTO-praesentationen.md`).
+
+- **Lernpfade** sind ganz generiert und liegen auf der Startseite unter «Üben»; auf der Themenseite steht der Kasten «✏️ Aufgaben zum
+  Üben» oben bei «🧭 Lieber geführt?», nicht im Abschnitt.
 
 ## 7. Footer-Konvention
 

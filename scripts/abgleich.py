@@ -141,8 +141,14 @@ OFFEN = [
          wie='Auftrag des Auftraggebers: Niveau und Ordnung als Auswahlliste (select#lpf-niveau, select#lpf-ordnung), daneben der '
              'Druckknopf, alles in einer Zeile, auch bei 360 px. lpfDruecke() und die runden Knoepfe entfallen, der Hinweis zum PDF steht '
              'in der Anleitung. Vorlage scripts/build-lernpfade.py in Mathe: .lpf-leiste, lpfFilter(), lpfOrdne(), .lpf-druck.'),
+    dict(quelle='Mathe', was='Lernpfade: Anleitung, Browser-Pruefer und Gegenprobe (30.12.2026)',
+         wie='Der Auftraggeber hat den Mathe-Lernpfad als Vorlage freigegeben. Neu in Mathe: HOWTO-lernpfade.md (Abgrenzung, Niveau, '
+             'Bauen, Pruefen, Einbinden), .claude/tools/pruef-lernpfad.mjs (Knoepfe, Antippen, Filter, Ordnung, Druck als PDF) und '
+             'verify_lernpfade.py --gegenprobe (verfaelscht jede Ziffer). In Physik je eine eigene Fassung: Folien statt Themen, Einheiten, '
+             'Kraefteskizzen. Die Kachel «Lernpfad folgt» der Startseite erst nach der Freigabe von dynamik.html aendern.'),
 ]
 FACH = {
+    'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',
     'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
         'Rechnereingaben. Aufgaben (lernpfad_*.py) und Figuren (lernpfad_figuren.py) gibt es nur je Fach.',
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '

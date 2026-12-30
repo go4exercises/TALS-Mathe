@@ -51,8 +51,9 @@ umgesetzt (`1d9c2b0`; nachgesehen: Einleitung gleichlautend, `km-mehr`/`km-stand
 `formeln-umstellen.html` bleiben in Physik auf ihrem eigenen Skript (`1a00b0b`; nachgesehen: `werkzeuge/CLAUDE.md` in Physik).
 
 **Abgeglichen am 30.12.2026:** Lernpfade — Marke «oHm» und Satz zum Niveau aus Physik übernommen. Danach auch Filter,
-Ordnung und Aufgabenblatt. In der Warteschlange `OFFEN` steht das Feld `lernpfad` der Kompetenzmatrix (Quelle Mathe).
+Ordnung und Aufgabenblatt. In der Warteschlange `OFFEN` stehen das Feld `lernpfad` der Kompetenzmatrix,
+die Leiste in einer Zeile und die Anleitung (Quelle Mathe).
 
 ## Offen
 
-Hier nichts; der offene Übertrag an Physik (Feld `lernpfad`) steht in `OFFEN` in `scripts/abgleich.py`.
+Hier nichts; die offenen Überträge an Physik zu den Lernpfaden stehen in `OFFEN` in `scripts/abgleich.py`.

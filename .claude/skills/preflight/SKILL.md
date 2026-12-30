@@ -41,6 +41,9 @@ div/details-Bilanz · doppelte HTML-`id` · kein `ß` · Dezimalkomma in Body-Ma
   der Übersicht, zeigt ein Rücklink-Anker ins Leere oder verlinkt eine Themenseite
   eine Datei, die es nicht gibt, ist das ein **[FEHLER]**; verlinkt keine Themenseite
   auf die Seite (und steht sie nicht unter «Ausserhalb der Lerngebiete»), ein `[WARN]`.
+- **build-kompetenzen.py --check** — Kompetenzmatrix: tote Links und Anker, fehlendes Material, veralteter Stand.
+- **build-lernpfade.py --check** und **verify_lernpfade.py** — Lernpfade: veralteter Stand, tote Links, jedes Resultat, jede
+  Gleichung im Lösungsweg und jede Rechneranzeige nachgerechnet.
 
 Fehlt ein npm-Modul, meldet der Pre-Flight das als `[WARN]` und überspringt nur diesen
 Teil. Einmalig installieren mit: `npm install mathjax-full jsdom` (im Repo-Root).
