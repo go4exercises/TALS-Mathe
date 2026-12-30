@@ -40,6 +40,7 @@ Weitere freiwillige Felder
   winkel='rad'         (Aufgabe) Rechnereingaben im Bogenmass statt in Grad
   terme=False          (Aufgabe oder Teil) ein Term der Aufgabe ist nicht gleich der pruefung (Beispiel: «Bestimme die Nullstellen»)
 """
+import functools
 import importlib
 import itertools
 import math
@@ -72,6 +73,7 @@ TOKEN = re.compile(r'\\[a-zA-Z]+(?:§[a-zA-Z0-9]+)?|\\%|\d+(?:\.\d+)?|[a-zA-Z]|[
 EINHEIT = r'\\text\{[^}]*\}(?:\^\{?-?\d\}?)?'
 
 
+@functools.lru_cache(maxsize=4096)
 def zerlege(s):
     s = re.sub(r'_\{?\\text\{([a-zA-Z0-9]+)\}\}?', r'_{\1}', s)  # V_{\text{K}} ist ein Name, keine Einheit
     s = re.sub(r'\\frac\{' + EINHEIT + r'\}\{' + EINHEIT + r'\}', '', s)
@@ -96,7 +98,7 @@ def zerlege(s):
             raise Unlesbar(s[i:i + 12])
         tok.append(m.group(0))
         i = m.end()
-    return tok
+    return tuple(tok)
 
 
 def betrag(x):
@@ -303,7 +305,7 @@ class Leser:
 
 
 def wert(tex, env):
-    leser = Leser(zerlege(tex), env)
+    leser = Leser(list(zerlege(tex)), env)
     v = leser.summe()
     if leser.da() is not None:
         raise Unlesbar(f'Rest ab {leser.da()}')
@@ -439,15 +441,16 @@ def raster(von=-30, bis=30):
 def nullstellen(f, von, bis, n=4000):
     """Nullstellen mit Vorzeichenwechsel im Intervall, durch Halbieren."""
     xs, aus = [von + (bis - von) * i / n for i in range(n + 1)], []
-    for a, b in zip(xs, xs[1:]):
-        if f(a) == 0:
+    ys = [f(x) for x in xs]
+    for a, b, fa, fb in zip(xs, xs[1:], ys, ys[1:]):
+        if fa == 0:
             aus.append(a)
-        elif f(a) * f(b) < 0:
+        elif fa * fb < 0:
             for _ in range(80):
                 m = (a + b) / 2
                 a, b = (a, m) if f(a) * f(m) <= 0 else (m, b)
             aus.append((a + b) / 2)
-    return aus + ([bis] if f(bis) == 0 else [])
+    return aus + ([bis] if ys[-1] == 0 else [])
 
 
 NAMEN = dict(log=lambda b, x: math.log(x) / math.log(b), lg=math.log10, ln=math.log, sqrt=math.sqrt, e=math.e, pi=math.pi, ceil=math.ceil,
@@ -505,6 +508,10 @@ def intervalle(tex, env):
     rand = lambda s: -math.inf if re.fullmatch(r'\s*-\s*\\infty\s*', s) else math.inf if re.fullmatch(r'\s*\+?\s*\\infty\s*', s) else wert(s, env)
     s = re.sub(r'\\left|\\right|\\[,!]', '', tex)
     s = re.sub(r'^\s*(?:\\mathbb\{[LD]\}|[LDW](?:_f)?)\s*=\s*', '', s)
+    ohne = re.fullmatch(r'\s*\\mathbb\{R\}\s*(?:\\setminus\s*(.*))?', s)            # R oder R ohne einzelne Zahlen
+    if ohne:
+        weg = liste_werte(re.sub(r'\\left|\\right|\\[{}]', '', ohne.group(1)), env) if ohne.group(1) else []
+        return lambda x: not any(gleich(x, z) for z in weg)
     stuecke = [re.fullmatch(r'\s*([\[\](])([^;,]*)[;,]([^;,]*)([\[\])])\s*', x) for x in re.split(r'\\cup', s)]
     if not all(stuecke):
         return None
@@ -679,7 +686,7 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
                         links = s.rsplit('=', 1)[0]
                         allein = not re.search(r'[a-zA-Z]', re.sub(r'\\[a-zA-Z]+', ' ', links).replace(unbekannte, ''))
                         try:
-                            null = nullstellen(lambda x: wert(links, {**envs[0], **hilfen[0][0], unbekannte: x}), -40, 40) if gut and allein else []
+                            null = nullstellen(lambda x: wert(links, {**envs[0], **hilfen[0][0], unbekannte: x}), -40, 40, 480) if gut and allein else []
                         except (Unlesbar, ValueError, ZeroDivisionError):
                             null = []                            # nicht überall definiert: es bleibt beim Einsetzen der Lösungen
                         for z in null:

@@ -506,6 +506,12 @@ SEITEN = {
    titel='Lernpfad Potenzen und Wurzeln (SP 1.2): Aufgaben mit Lösungsweg',
    beschreibung='Übungsaufgaben zu Potenzen und Wurzeln in vier Stufen: Potenzgesetze, rationale Exponenten, Wurzelterme, Zehnerpotenzen und Rechenreihenfolge, mit Lösungsweg.',
    themen=['Potenzgesetze', 'Wurzeln', 'rationale Exponenten', 'wissenschaftliche Schreibweise', 'Nenner rational machen', 'Hierarchie der Operationen', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/gleichungen-strategie.html': dict(
+   ort='Lernpfad · Gleichungen: Typ und Strategie',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Gleichungen: Typ und Strategie (SP 2.1): Aufgaben mit Lösungsweg',
+   beschreibung='36 Übungsaufgaben zu Gleichungen: Typ erkennen, Definitionsmenge bestimmen, Lösungsweg wählen, Scheinlösungen finden, Probe machen. Mit allen Lösungswegen.',
+   themen=['Gleichungstyp', 'Definitionsmenge', 'Äquivalenzumformung', 'Scheinlösung', 'Substitution', 'Gleichung mit Parameter', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',

@@ -17,7 +17,7 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 - [x] 1.1 Grundlagen (Terme und ihre Struktur)
 - [x] 1.2 Potenzen
 - [x] 1.3 Logarithmen
-- [ ] 2.1 Grundlagen (Gleichungstyp und Strategie)
+- [x] 2.1 Grundlagen (Gleichungstyp und Strategie)
 - [ ] 2.2 Gleichungen und Ungleichungen
 - [ ] 3.1 Grundlagen (Funktionen und Transformationen)
 - [ ] 3.2 Potenz- und Wurzelfunktionen
