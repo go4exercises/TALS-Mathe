@@ -494,6 +494,12 @@ SEITEN = {
    titel='Leitprogramm Logarithmen — gesuchter Exponent, Logarithmengesetze, Basiswechsel',
    beschreibung='Logarithmen selbstständig erarbeiten: der Logarithmus als gesuchter Exponent, Logarithmen ohne Rechner, Logarithmengesetze und Basiswechsel — mit Clips, Simulationen, einem Umformer, Übungen mit Rückmeldung und Gesamttest.',
    themen=['Mathematik', 'Logarithmus', 'Logarithmengesetze', 'Basiswechsel', 'Zehnerlogarithmus', 'natürlicher Logarithmus', 'Leitprogramm']),
+ 'lernpfade/zahlen-grundoperationen.html': dict(
+   ort='Lernpfad · 1.2 Zahlen und zugehörige Grundoperationen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Zahlen und zugehörige Grundoperationen (GF 1.2): Aufgaben mit Lösungsweg',
+   beschreibung='40 Übungsaufgaben mit Lösungsweg zu Zahlen: Zahlenmengen, Prozent, periodische Dezimalzahlen, Betrag, Runden, Intervalle, Vorzeichen und Bruchrechnen.',
+   themen=['Zahlenmengen', 'Bruchrechnen', 'Prozentrechnen', 'periodische Dezimalzahl', 'Betrag', 'Intervall', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',

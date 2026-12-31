@@ -567,6 +567,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2, G3 → 2; G4, G5 → 3; G6, G7 → 4; G8, G9 → 5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-g1-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/zahlen-grundoperationen.html">Lernpfad 1.2 Zahlen und zugehörige Grundoperationen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

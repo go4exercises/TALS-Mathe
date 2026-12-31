@@ -68,7 +68,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
 .lpf-teil { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; min-width: 0; }
 .lpf-bst { font-weight: 700; color: var(--orange); }
 .lpf-text, .lpf-res { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
-.lpf-res { grid-column: 2; color: var(--gruen); font-weight: 600; }
+.lpf-res { grid-column: 2; color: var(--gruen); font-weight: 600; padding-top: 6px; }
 .lpf-res[hidden], .lpf-weg[hidden] { display: none; }
 .content ul.lpf-auswahl:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 14px; padding: 0; }
 .content .lpf-auswahl li { margin: 0; padding: 0; }
@@ -397,19 +397,26 @@ def aufgabe(a, nr, modul, ziele, ohm):
 </article>'''
 
 
+def seitenname(modul, ziel):
+    """«Themenseite»; mit Nummer, wenn sie zu einem anderen Teilgebiet gehört: «Themenseite 1.1»."""
+    m = re.match(r'\w+/[gs](\d)-(\d[a-d]?)-', ziel)
+    nr = f'{m[1]}.{m[2]}' if m else ''
+    return 'Themenseite' + (f' {nr}' if nr and nr != modul.SEITE['nr'] else '')
+
+
 def lernen(modul):
     """LERNEN der Datendatei; fehlt es, führt «Nachlesen» zu den Stellen aus SEITE['themen']. Der Text nennt keinen Titel: Er könnte
     die Methode verraten."""
     if hasattr(modul, 'LERNEN'):
         return modul.LERNEN
-    return {f'p{n}': (f"Präsentation, Folie {ziel.partition('thema=')[2]}" if ziel.startswith('praesentationen/') else 'Abschnitt auf der Themenseite', ziel)
+    return {f'p{n}': (f"Präsentation, Folie {ziel.partition('thema=')[2]}" if ziel.startswith('praesentationen/') else 'Abschnitt auf der ' + seitenname(modul, ziel), ziel)
             for n, (_, ziel) in enumerate(modul.SEITE['themen'], 1)}
 
 
 def teilkapitel(modul, praes):
     """[(Titel, Art, Linktext, Ziel)]: aus SEITE['themen'], sonst die Themen der Präsentation."""
     if 'themen' in modul.SEITE:
-        return [(titel, 'Präsentation', f"Folie {ziel.partition('thema=')[2]}", ziel) if ziel.startswith('praesentationen/') else (titel, 'Themenseite', titel, ziel)
+        return [(titel, 'Präsentation', f"Folie {ziel.partition('thema=')[2]}", ziel) if ziel.startswith('praesentationen/') else (titel, seitenname(modul, ziel), titel, ziel)
                 for titel, ziel in modul.SEITE['themen']]
     titel = re.findall(r"^folie\([\w\[\]]+,'([^']*)'", km.lesen(praes) or '', re.M)
     return [(t, 'Präsentation', f'Thema {n}', f'{praes}#thema={n}') for n, t in enumerate(titel, 1)]
@@ -491,7 +498,7 @@ def seite(modul):
                     + kasten('Verknüpfen', [link(t, z, wo) for t, z in komp['verknuepfen']]) + '\n</div>')
         zeilen_k += zeile(g, f'{nr} {S["kurz"][k]}', g, teile)
     # Ordnung nach Teilkapitel (= Themen der Präsentation oder Abschnitte der Themenseite): leere Behälter, die das Skript beim Umstellen füllt
-    praes = next((z.partition('#')[0] for _, z in tg['kompetenzen'][0]['lernen']['praesentation']), None)
+    praes = next((z.partition('#')[0] for _, z in tg['kompetenzen'][0]['lernen']['praesentation'] or []), None)
     if not praes and 'themen' not in S:
         fehler.append(f"{datei}: keine Präsentation, also braucht SEITE das Feld themen")
         return ''

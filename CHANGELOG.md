@@ -19,6 +19,9 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Geändert
 
+- **Lernpfade zum Grundlagenfach** (ab 31.12.2026, Stand in `TODO-lernpfade.md`): gleiches Verfahren und gleicher Aufbau wie im Schwerpunktfach, Bereichsfarbe Blau.
+  «Nachlesen» führt zur Präsentation oder, wo es keine gibt, zum passenden Abschnitt der Themenseite. Der Selbsttest liest auch periodische Dezimalzahlen und
+  beschreibende Mengen. Unbeschränkte Intervalle heissen in allen Lernpfaden \([a; +\infty[\) (STYLEGUIDE §2.7).
 - **«Horizontal» und «vertikal» statt «waagrecht» und «senkrecht»** (31.12.2026, Auftraggeber): Themenseiten, Lernpfade, Präsentationen,
   Kompetenzmatrix, Werkzeuge und Kurzserien. «Senkrecht» heisst nur noch «im rechten Winkel zu». Vertonte Clips und Leitprogramme bleiben (STYLEGUIDE §2.5).
 - **SP 1.1 bis 1.3 unabhängig nachgerechnet** (31.12.2026): alle Resultate stimmten. Berichtigt sind Aussagen, die zu viel behaupteten (Dezibel-Stufe

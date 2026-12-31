@@ -25,6 +25,7 @@ Was in pruefung stehen darf (auch gemischt in einem Tupel, der Reihe nach zu den
   True/False           Bedingung; beginnt das Resultat mit «Richtig»/«Falsch», ist es der Wahrheitswert der Aussage
   menge(2, -3)         Lösungsmenge, im Resultat \mathbb{L} = \{-3; 2\}; menge() ist leer: \{\,\}
   bereich('x < 2 or x >= 5')   Lösungsbereich einer Ungleichung: im Resultat als Ungleichung oder als Intervall
+                                oder als Menge \{x \in R | …\}; in Auftrag und Lösungsweg wird diese Form nicht geprüft
   punkt(2, -3)         im Resultat S(2 \mid -3)
   v(1, 2, 3)           Vektor, im Resultat als pmatrix
 Weitere Namen: log(basis, zahl), lg, ln, wurzel(n, x), sqrt, sin, cos, tan (Bogenmass), sind, cosd, tand (Grad), asind, acosd,
@@ -71,11 +72,14 @@ UMKEHR = {'\\sin': math.asin, '\\cos': math.acos, '\\tan': math.atan}
 GRIECHISCH = {'\\alpha', '\\beta', '\\gamma', '\\delta', '\\varphi', '\\phi', '\\omega', '\\lambda', '\\mu', '\\epsilon',
               '\\varepsilon', '\\Delta', '\\theta', '\\sigma', '\\rho'}
 TOKEN = re.compile(r'\\[a-zA-Z]+(?:§[a-zA-Z0-9]+)?|\\%|\d+(?:\.\d+)?|[a-zA-Z]|[-+()^_{}\[\]:=|\']')
+PERIODE = re.compile(r'(\d+)\.(\d*)\\overline\{(\d+)\}')           # 0.58\\overline{3}: genauer Bruch
+BESCHREIBEND = re.compile(r'(?:[A-Z]\s*=\s*)?\\\{\s*([a-z])\s*\\in\s*\\mathbb\{([NZQR])\}(\^\*)?\s*\\mid(.*?)\\\}', re.S)   # {x \\in R | Bedingung}
 EINHEIT = r'\\text\{[^}]*\}(?:\^\{?-?\d\}?)?'
 
 
 @functools.lru_cache(maxsize=4096)
 def zerlege(s):
+    s = PERIODE.sub(lambda m: f"(\\frac{{{int(m[1] + m[2] + m[3]) - int(m[1] + m[2])}}}{{{(10 ** len(m[3]) - 1) * 10 ** len(m[2])}}})", s)
     s = re.sub(r'_\{?\\text\{([a-zA-Z0-9]+)\}\}?', r'_{\1}', s)  # V_{\text{K}} ist ein Name, keine Einheit
     s = re.sub(r'\\frac\{' + EINHEIT + r'\}\{' + EINHEIT + r'\}', '', s)
     s = re.sub(r'°?' + EINHEIT, '', s)
@@ -351,7 +355,7 @@ UND_ODER = r'\\text\{\s*(?:oder|und)\s*\}|\\(?:vee|wedge|lor|land)(?![a-z])'
 
 def aussagen(tex):
     """Aussagen einer Formel: an \\iff, «und», «oder» und Strichpunkt getrennt, nur die mit Relationszeichen."""
-    tex = PUNKT.sub(' ', MENGE.sub(' ', tex))
+    tex = PUNKT.sub(' ', MENGE.sub(' ', BESCHREIBEND.sub(' ', tex)))      # beschreibende Form: nur in bereich_stimmt geprüft
     return [a for a in re.split(r'\\iff|\\(?:Longl|L)eftrightarrow|\\(?:Longr|R)ightarrow|\\qquad|\\quad|' + UND_ODER + r'|;|(?<!\\),', tex) if REL.search(a)]
 
 
@@ -527,6 +531,10 @@ def intervalle(tex, env):
 
 def bereich_stimmt(tex, soll, env):
     """Resultat einer Ungleichung gegen die Bedingung der pruefung, an jeder Stelle des Rasters."""
+    m = BESCHREIBEND.search(tex)
+    if m:                                                        # Grundmenge und Bedingung getrennt
+        ganz = {'N': lambda x: x == int(x) and x >= (1 if m[3] else 0), 'Z': lambda x: x == int(x)}.get(m[2], lambda x: True)
+        return all((ganz(x) and kette_stimmt(m[4], {**env, m[1]: x})) == soll.gilt(x) for x in raster())
     ist = intervalle(tex, env)
     if ist is None:
         def ist(x):

@@ -199,10 +199,10 @@ AUFGABEN = [
 
  dict(id='k2', kompetenz='2.2-1', stufe='kern', titel='Umformen und lösen', rechner=False, lernen='p11',
   auftrag='Löse die Ungleichung. Gib die Lösungsmenge als Intervall an.', teile=[
-  t(r'\(5x + 8 \gt 3x - 4\)', r'\(\mathbb{L} = \left]-6; \infty\right[\)', r'\(3x\) und \(8\) auf beiden Seiten abziehen, dann durch \(2\) teilen:\[ 2x \gt -12 \]\[ x \gt -6 \]',
+  t(r'\(5x + 8 \gt 3x - 4\)', r'\(\mathbb{L} = \left]-6; +\infty\right[\)', r'\(3x\) und \(8\) auf beiden Seiten abziehen, dann durch \(2\) teilen:\[ 2x \gt -12 \]\[ x \gt -6 \]',
     U('5*x + 8 > 3*x - 4')),
   t(r'\(7 - 3x \geq 19\)', r'\(\mathbb{L} = \left]-\infty; -4\right]\)', r'\(7\) abziehen:\[ -3x \geq 12 \]Durch \(-3\) teilen, das Zeichen dreht sich:\[ x \leq -4 \]', U('7 - 3*x >= 19')),
-  t(r'\(\frac{x}{4} - \frac{x - 1}{3} \leq 1\)', r'\(\mathbb{L} = \left[-8; \infty\right[\)',
+  t(r'\(\frac{x}{4} - \frac{x - 1}{3} \leq 1\)', r'\(\mathbb{L} = \left[-8; +\infty\right[\)',
     r'Mit dem Hauptnenner \(12\) multiplizieren. Er ist positiv, das Zeichen bleibt:\[ 3x - 4(x - 1) \leq 12 \]\[ -x + 4 \leq 12 \]\[ -x \leq 8 \]'
     r'Mit \(-1\) multiplizieren, das Zeichen dreht sich:\[ x \geq -8 \]', U('x/4 - (x - 1)/3 <= 1')),
   t(r'\(-5 \lt 2x + 1 \leq 9\)', r'\(\mathbb{L} = \left]-3; 4\right]\)', r'Das sind zwei Ungleichungen zugleich. Jeden Schritt an allen drei Stellen machen. \(1\) abziehen:'
@@ -211,10 +211,10 @@ AUFGABEN = [
 
  dict(id='k3', kompetenz='2.2-1', stufe='kern', titel='Zuordnen: Welche Zahlen passen?', rechner=False, lernen='p12',
   auftrag='Ordne jeder Ungleichung ihre Lösungsmenge zu. Jede Menge kommt einmal vor.',
-  auswahl=[r'\(\mathbb{R}\)', r'\(\left]-8; 8\right[\)', r'\(\{8\}\)', r'\(\{\,\}\)', r'\(\left]-\infty; -8\right] \cup \left[8; \infty\right[\)', r'\(\mathbb{R} \setminus \{-8\}\)'], teile=[
+  auswahl=[r'\(\mathbb{R}\)', r'\(\left]-8; 8\right[\)', r'\(\{8\}\)', r'\(\{\,\}\)', r'\(\left]-\infty; -8\right] \cup \left[8; +\infty\right[\)', r'\(\mathbb{R} \setminus \{-8\}\)'], teile=[
   t(r'\(x^2 \lt 64\)', r'\(\left]-8; 8\right[\)', r'Das Quadrat ist kleiner als \(64\), wenn \(x\) zwischen \(-8\) und \(8\) liegt.', "r'\\(\\left]-8; 8\\right[\\)' if gleichwertig('x**2 < 64', '-8 < x < 8') else ''"),
-  t(r'\(x^2 \geq 64\)', r'\(\left]-\infty; -8\right] \cup \left[8; \infty\right[\)', r'Das sind alle Zahlen ausserhalb von \(\left]-8; 8\right[\). Die Grenzen gehören dazu, denn \(8^2 = 64\).',
-    "r'\\(\\left]-\\infty; -8\\right] \\cup \\left[8; \\infty\\right[\\)' if gleichwertig('x**2 >= 64', 'x <= -8 or x >= 8') else ''", schein=[-8, 9]),
+  t(r'\(x^2 \geq 64\)', r'\(\left]-\infty; -8\right] \cup \left[8; +\infty\right[\)', r'Das sind alle Zahlen ausserhalb von \(\left]-8; 8\right[\). Die Grenzen gehören dazu, denn \(8^2 = 64\).',
+    "r'\\(\\left]-\\infty; -8\\right] \\cup \\left[8; +\\infty\\right[\\)' if gleichwertig('x**2 >= 64', 'x <= -8 or x >= 8') else ''", schein=[-8, 9]),
   t(r'\((x - 8)^2 \leq 0\)', r'\(\{8\}\)', r'Ein Quadrat ist nie negativ. Null ist es nur, wenn die Klammer null ist, also für \(x = 8\).',
     "r'\\(\\{8\\}\\)' if gleichwertig('(x - 8)**2 <= 0', 'x == 8') else ''", schein=[8]),
   t(r'\(x^2 + 64 \gt 0\)', r'\(\mathbb{R}\)', r'\(x^2\) ist mindestens \(0\), die linke Seite also mindestens \(64\). Jede Zahl ist Lösung.',
@@ -229,9 +229,9 @@ AUFGABEN = [
   auftrag='Bestimme die Lösungsmenge.', teile=[
   t(r'\(x^2 - 5x - 14 \lt 0\)', r'\(\mathbb{L} = \left]-2; 7\right[\)', r'Die linke Seite faktorisieren:\[ (x - 7)(x + 2) \lt 0 \]Die Nullstellen sind \(-2\) und \(7\). Die Parabel ist nach oben geöffnet '
     r'und liegt zwischen den Nullstellen unter der \(x\)-Achse.', U('x**2 - 5*x - 14 < 0'), schein=[-2, 7]),
-  t(r'\(4x^2 \gt 20x\)', r'\(\mathbb{L} = \left]-\infty; 0\right[ \cup \left]5; \infty\right[\)', r'Nicht durch \(x\) teilen, denn \(x\) kann negativ sein. Alles auf eine Seite bringen und ausklammern:'
+  t(r'\(4x^2 \gt 20x\)', r'\(\mathbb{L} = \left]-\infty; 0\right[ \cup \left]5; +\infty\right[\)', r'Nicht durch \(x\) teilen, denn \(x\) kann negativ sein. Alles auf eine Seite bringen und ausklammern:'
     r'\[ 4x(x - 5) \gt 0 \]Die Nullstellen sind \(0\) und \(5\). Die Parabel ist nach oben geöffnet und liegt ausserhalb der Nullstellen über der \(x\)-Achse.', U('4*x**2 > 20*x')),
-  t(r'\(x^2 + 4x + 9 \gt 0\)', r'\(\mathbb{L} = \left]-\infty; \infty\right[\), also ganz \(\mathbb{R}\)', r'Diskriminante: \(4^2 - 4 \cdot 1 \cdot 9 = -20 \lt 0\). Es gibt keine Nullstelle. Die Parabel ist nach oben geöffnet und liegt '
+  t(r'\(x^2 + 4x + 9 \gt 0\)', r'\(\mathbb{L} = \left]-\infty; +\infty\right[\), also ganz \(\mathbb{R}\)', r'Diskriminante: \(4^2 - 4 \cdot 1 \cdot 9 = -20 \lt 0\). Es gibt keine Nullstelle. Die Parabel ist nach oben geöffnet und liegt '
     r'darum ganz über der \(x\)-Achse. Jede Zahl ist Lösung.', U('x**2 + 4*x + 9 > 0')),
  ]),
 
@@ -239,14 +239,14 @@ AUFGABEN = [
   auftrag=r'Das Bild zeigt die Graphen von \(f\) und \(g\). Lies die Lösungsmenge ab.', werte=dict(f='lambda x: -x**2/2 + x + 4', g='lambda x: x/2 + 1'), teile=[
   t(r'\(f(x) \gt g(x)\)', r'\(\mathbb{L} = \left]-2; 3\right[\)', r'Die Graphen schneiden sich bei \(x = -2\) und bei \(x = 3\). Dazwischen liegt die Parabel über der Geraden. '
     'Die Schnittstellen selbst gehören nicht dazu, dort sind beide Werte gleich.', U('-x**2/2 + x + 4 > x/2 + 1'), schein=[-2, 3]),
-  t(r'\(f(x) \leq 0\)', r'\(\mathbb{L} = \left]-\infty; -2\right] \cup \left[4; \infty\right[\)', r'Gesucht sind die Stellen, an denen die Parabel auf oder unter der \(x\)-Achse liegt. '
+  t(r'\(f(x) \leq 0\)', r'\(\mathbb{L} = \left]-\infty; -2\right] \cup \left[4; +\infty\right[\)', r'Gesucht sind die Stellen, an denen die Parabel auf oder unter der \(x\)-Achse liegt. '
     r'Die Nullstellen sind \(-2\) und \(4\), aussen liegt die Parabel darunter.', U('-x**2/2 + x + 4 <= 0')),
   t(r'\(f(x) \geq 4\)', r'\(\mathbb{L} = [0; 2]\)', r'Auf der Höhe \(4\) liegt die Parabel bei \(x = 0\) und bei \(x = 2\). Dazwischen liegt sie höher.', U('-x**2/2 + x + 4 >= 4')),
  ]),
 
  dict(id='k6', kompetenz='2.2-1', stufe='kern', titel='Skizze und Lösungsmenge', rechner=False, lernen='p13', karo=60,
   auftrag='Skizziere grob den Graphen der linken Seite: Nullstellen und Vorzeichen genügen. Gib dann die Lösungsmenge in Intervallschreibweise an.', teile=[
-  t(r'\((x + 5)(x - 1)(x - 4) \geq 0\)', r'\(\mathbb{L} = [-5; 1] \cup \left[4; \infty\right[\)', r'Nullstellen: \(-5\), \(1\) und \(4\), alle einfach. In jedem Abschnitt die Vorzeichen der drei Faktoren bestimmen und multiplizieren:'
+  t(r'\((x + 5)(x - 1)(x - 4) \geq 0\)', r'\(\mathbb{L} = [-5; 1] \cup \left[4; +\infty\right[\)', r'Nullstellen: \(-5\), \(1\) und \(4\), alle einfach. In jedem Abschnitt die Vorzeichen der drei Faktoren bestimmen und multiplizieren:'
     + vztabelle([('x + 5', lambda x: x + 5), ('x − 1', lambda x: x - 1), ('x − 4', lambda x: x - 4)], [(-5, '−5'), (1, '1'), (4, '4')], '+')
     + skizze('Graph, der bei −5, 1 und 4 die x-Achse schneidet', lambda x: 0.07 * (x + 5) * (x - 1) * (x - 4), (-6, 5.5, -4, 5), [(-5, '[', 1, ']'), (4, '[', None, '')], [(-5, '−5', 12), (1, '1', -6), (4, '4', 11)])
     + r'Gesucht ist positiv oder null. Die Nullstellen gehören dazu.', U('(x + 5)*(x - 1)*(x - 4) >= 0'), platz=12),
@@ -262,7 +262,7 @@ AUFGABEN = [
 
  dict(id='k7', kompetenz='2.2-1', stufe='kern', titel='Höhere Potenzen', rechner=False, lernen='p13',
   auftrag='Bestimme die Lösungsmenge.', teile=[
-  t(r'\(x^3 \geq 7x^2\)', r'\(\mathbb{L} = \{0\} \cup \left[7; \infty\right[\), also \(x = 0 \text{ oder } x \geq 7\)', r'\[ x^2(x - 7) \geq 0 \]\(x^2\) ist nie negativ. Für \(x \neq 0\) muss darum \(x - 7 \geq 0\) sein, also \(x \geq 7\). '
+  t(r'\(x^3 \geq 7x^2\)', r'\(\mathbb{L} = \{0\} \cup \left[7; +\infty\right[\), also \(x = 0 \text{ oder } x \geq 7\)', r'\[ x^2(x - 7) \geq 0 \]\(x^2\) ist nie negativ. Für \(x \neq 0\) muss darum \(x - 7 \geq 0\) sein, also \(x \geq 7\). '
     r'Für \(x = 0\) ist die linke Seite null, das ist erlaubt.', '(None, ' + U('x**3 >= 7*x**2') + ')'),
   t(r'\(x^4 - 11x^2 + 18 \lt 0\)', r'\(\mathbb{L} = \left]-3; -\sqrt{2}\right[ \cup \left]\sqrt{2}; 3\right[\)', r'Die linke Seite ist quadratisch in \(x^2\):\[ (x^2 - 2)(x^2 - 9) \lt 0 \]Das Produkt ist negativ, wenn \(x^2\) zwischen \(2\) und \(9\) liegt:'
     r'\[ 2 \lt x^2 \lt 9 \]Der Betrag von \(x\) liegt also zwischen \(\sqrt{2}\) und \(3\). Das gibt ein Intervall rechts und eines links von null.', U('x**4 - 11*x**2 + 18 < 0')),
@@ -275,7 +275,7 @@ AUFGABEN = [
   t(r'\(\displaystyle \frac{8}{x - 1} \geq 2\)', r'\(\mathbb{L} = \left]1; 5\right]\)', r'Nicht mit \(x - 1\) multiplizieren, das Vorzeichen ist unbekannt. Stattdessen alles auf eine Seite bringen und auf einen Bruch schreiben:'
     r'\[ \frac{8 - 2(x - 1)}{x - 1} \geq 0 \]\[ \frac{10 - 2x}{x - 1} \geq 0 \]' + vztabelle([('10 − 2x', lambda x: 10 - 2 * x), ('x − 1', lambda x: x - 1)], [(1, '1'), (5, '5')], '+', (1,))
     + r'Die Stelle \(5\) gehört dazu, dort ist der Bruch null. Die Stelle \(1\) gehört nicht dazu, dort ist der Nenner null.', U('8/(x - 1) >= 2')),
-  t(r'\(\displaystyle \frac{10}{x + 3} \lt x\)', r'\(\mathbb{L} = \left]-5; -3\right[ \cup \left]2; \infty\right[\)', r'Alles auf eine Seite, dann ein Bruch:\[ \frac{10 - x(x + 3)}{x + 3} \lt 0 \]\[ \frac{-(x^2 + 3x - 10)}{x + 3} \lt 0 \]'
+  t(r'\(\displaystyle \frac{10}{x + 3} \lt x\)', r'\(\mathbb{L} = \left]-5; -3\right[ \cup \left]2; +\infty\right[\)', r'Alles auf eine Seite, dann ein Bruch:\[ \frac{10 - x(x + 3)}{x + 3} \lt 0 \]\[ \frac{-(x^2 + 3x - 10)}{x + 3} \lt 0 \]'
     r'Mit \(-1\) multiplizieren, das Zeichen dreht sich. Dann faktorisieren:\[ \frac{(x + 5)(x - 2)}{x + 3} \gt 0 \]'
     + vztabelle([('x + 5', lambda x: x + 5), ('x − 2', lambda x: x - 2), ('x + 3', lambda x: x + 3)], [(-5, '−5'), (-3, '−3'), (2, '2')], '+', (-3,), streng=True)
     + r'Gesucht ist positiv. Die Stellen \(-5\) und \(2\) gehören nicht dazu, dort ist der Bruch null. Bei \(-3\) ist er nicht definiert.', U('10/(x + 3) < x')),
@@ -286,7 +286,7 @@ AUFGABEN = [
   t(r'\(|x - 6| \lt 2.5\)', r'\(\mathbb{L} = \left]3.5; 8.5\right[\)', r'\(|x - 6|\) ist der Abstand der Zahl \(x\) von \(6\). Er ist kleiner als \(2.5\):\[ 6 - 2.5 \lt x \lt 6 + 2.5 \]\[ 3.5 \lt x \lt 8.5 \]', U('abs(x - 6) < 2.5')),
   t(r'\(7 - |x + 1| \gt 3\)', r'\(\mathbb{L} = \left]-5; 3\right[\)', r'Zuerst den Betrag allein stellen:\[ -|x + 1| \gt -4 \]Mit \(-1\) multiplizieren, das Zeichen dreht sich:\[ |x + 1| \lt 4 \]'
     r'\(x\) ist weniger als \(4\) von \(-1\) entfernt:\[ -5 \lt x \lt 3 \]', U('7 - abs(x + 1) > 3')),
-  t(r'\(|2x + 3| \geq 11\)', r'\(\mathbb{L} = \left]-\infty; -7\right] \cup \left[4; \infty\right[\)', r'Der Term im Betrag ist mindestens \(11\) oder höchstens \(-11\).<br>Fall 1: \(2x + 3 \geq 11\), also \(x \geq 4\).<br>'
+  t(r'\(|2x + 3| \geq 11\)', r'\(\mathbb{L} = \left]-\infty; -7\right] \cup \left[4; +\infty\right[\)', r'Der Term im Betrag ist mindestens \(11\) oder höchstens \(-11\).<br>Fall 1: \(2x + 3 \geq 11\), also \(x \geq 4\).<br>'
     r'Fall 2: \(2x + 3 \leq -11\), also \(2x \leq -14\) und \(x \leq -7\).', U('abs(2*x + 3) >= 11')),
  ]),
 
@@ -340,13 +340,13 @@ AUFGABEN = [
 
  dict(id='k15', kompetenz='2.2-3', stufe='kern', titel='Eine Wurzel', rechner=False, lernen='p2',
   auftrag=r'Bestimme zuerst die Definitionsmenge \(\mathbb{D}\), dann die Lösungsmenge \(\mathbb{L}\).', teile=[
-  t(r'\(\sqrt{3x - 5} = 4\)', r'\(\mathbb{D} = \left[\frac{5}{3}; \infty\right[\), \(\mathbb{L} = \{7\}\)', r'\(3x - 5 \geq 0\) gibt \(x \geq \frac{5}{3}\). Quadrieren:\[ 3x - 5 = 16 \]\[ x = 7 \]Probe: \(\sqrt{16} = 4\)',
+  t(r'\(\sqrt{3x - 5} = 4\)', r'\(\mathbb{D} = \left[\frac{5}{3}; +\infty\right[\), \(\mathbb{L} = \{7\}\)', r'\(3x - 5 \geq 0\) gibt \(x \geq \frac{5}{3}\). Quadrieren:\[ 3x - 5 = 16 \]\[ x = 7 \]Probe: \(\sqrt{16} = 4\)',
     L('sqrt(3*x - 5)', '4', 'sqrt(3*x - 5)')),
-  t(r'\(\sqrt{2x + 9} + 6 = 3\)', r'\(\mathbb{D} = \left[-4.5; \infty\right[\), \(\mathbb{L} = \{\,\}\)', r'\(2x + 9 \geq 0\) gibt \(x \geq -4.5\). Die Wurzel allein stellen:\[ \sqrt{2x + 9} = -3 \]Eine Wurzel ist nie negativ, es gibt keine Lösung. '
+  t(r'\(\sqrt{2x + 9} + 6 = 3\)', r'\(\mathbb{D} = \left[-4.5; +\infty\right[\), \(\mathbb{L} = \{\,\}\)', r'\(2x + 9 \geq 0\) gibt \(x \geq -4.5\). Die Wurzel allein stellen:\[ \sqrt{2x + 9} = -3 \]Eine Wurzel ist nie negativ, es gibt keine Lösung. '
     r'Wer trotzdem quadriert, erhält \(x = 0\), und die Probe zeigt \(3 + 6 \neq 3\).', L('sqrt(2*x + 9) + 6', '3', 'sqrt(2*x + 9)'), schein=[0]),
-  t(r'\(5\sqrt{x - 2} - 4 = 2\sqrt{x - 2} + 5\)', r'\(\mathbb{D} = \left[2; \infty\right[\), \(\mathbb{L} = \{11\}\)', r'\(x - 2 \geq 0\) gibt \(x \geq 2\). Beide Seiten enthalten dieselbe Wurzel, also zusammenfassen:'
+  t(r'\(5\sqrt{x - 2} - 4 = 2\sqrt{x - 2} + 5\)', r'\(\mathbb{D} = \left[2; +\infty\right[\), \(\mathbb{L} = \{11\}\)', r'\(x - 2 \geq 0\) gibt \(x \geq 2\). Beide Seiten enthalten dieselbe Wurzel, also zusammenfassen:'
     r'\[ 3\sqrt{x - 2} = 9 \]\[ \sqrt{x - 2} = 3 \]\[ x - 2 = 9 \]\[ x = 11 \]Probe: \(5 \cdot 3 - 4 = 11\) und \(2 \cdot 3 + 5 = 11\)', L('5*sqrt(x - 2) - 4', '2*sqrt(x - 2) + 5', 'sqrt(x - 2)')),
-  t(r'\(\sqrt{x^2 - 36} = 8\)', r'\(\mathbb{D} = \left]-\infty; -6\right] \cup \left[6; \infty\right[\), \(\mathbb{L} = \{-10; 10\}\)', r'\(x^2 \geq 36\) gilt ausserhalb von \(-6\) und \(6\), die Grenzen eingeschlossen. Quadrieren:\[ x^2 - 36 = 64 \]\[ x^2 = 100 \]\[ x = \pm 10 \]'
+  t(r'\(\sqrt{x^2 - 36} = 8\)', r'\(\mathbb{D} = \left]-\infty; -6\right] \cup \left[6; +\infty\right[\), \(\mathbb{L} = \{-10; 10\}\)', r'\(x^2 \geq 36\) gilt ausserhalb von \(-6\) und \(6\), die Grenzen eingeschlossen. Quadrieren:\[ x^2 - 36 = 64 \]\[ x^2 = 100 \]\[ x = \pm 10 \]'
     r'Beide Zahlen gehören zu \(\mathbb{D}\). Probe: \(\sqrt{100 - 36} = 8\)', L('sqrt(x**2 - 36)', '8', 'sqrt(x**2 - 36)')),
  ]),
 
@@ -477,15 +477,15 @@ AUFGABEN = [
 
  dict(id='k29', kompetenz='2.2-4', stufe='kern', titel='Mehrere Logarithmen', rechner=False, lernen='p8',
   auftrag=r'Bestimme zuerst die Definitionsmenge \(\mathbb{D}\), dann die Lösungsmenge \(\mathbb{L}\).', teile=[
-  t(r'\(\log_3(x + 5) + \log_3(x - 3) = 2\)', r'\(\mathbb{D} = \left]3; \infty\right[\), \(\mathbb{L} = \{4\}\)', r'Beide Argumente müssen positiv sein: \(x \gt -5\) und \(x \gt 3\), zusammen \(x \gt 3\).\[ \log_3\left((x + 5)(x - 3)\right) = 2 \]\[ x^2 + 2x - 15 = 3^2 \]\[ x^2 + 2x - 24 = 0 \]\[ (x - 4)(x + 6) = 0 \]'
+  t(r'\(\log_3(x + 5) + \log_3(x - 3) = 2\)', r'\(\mathbb{D} = \left]3; +\infty\right[\), \(\mathbb{L} = \{4\}\)', r'Beide Argumente müssen positiv sein: \(x \gt -5\) und \(x \gt 3\), zusammen \(x \gt 3\).\[ \log_3\left((x + 5)(x - 3)\right) = 2 \]\[ x^2 + 2x - 15 = 3^2 \]\[ x^2 + 2x - 24 = 0 \]\[ (x - 4)(x + 6) = 0 \]'
     r'\(-6\) gehört nicht zu \(\mathbb{D}\). Probe: \(\log_3(9) + \log_3(1) = 2 + 0 = 2\)', L('log(3, x + 5) + log(3, x - 3)', '2', 'log(3, x + 5) + log(3, x - 3)')),
-  t(r'\(2\log_3(x) - 1 = \log_3(x + 6)\)', r'\(\mathbb{D} = \left]0; \infty\right[\), \(\mathbb{L} = \{6\}\)', r'\(x \gt 0\) und \(x \gt -6\) geben zusammen \(x \gt 0\). Die \(1\) als \(\log_3(3)\) schreiben und alles zusammenfassen:\[ \log_3\left(\frac{x^2}{3}\right) = \log_3(x + 6) \]\[ x^2 = 3x + 18 \]\[ x^2 - 3x - 18 = 0 \]'
+  t(r'\(2\log_3(x) - 1 = \log_3(x + 6)\)', r'\(\mathbb{D} = \left]0; +\infty\right[\), \(\mathbb{L} = \{6\}\)', r'\(x \gt 0\) und \(x \gt -6\) geben zusammen \(x \gt 0\). Die \(1\) als \(\log_3(3)\) schreiben und alles zusammenfassen:\[ \log_3\left(\frac{x^2}{3}\right) = \log_3(x + 6) \]\[ x^2 = 3x + 18 \]\[ x^2 - 3x - 18 = 0 \]'
     r'\[ (x - 6)(x + 3) = 0 \]\(-3\) gehört nicht zu \(\mathbb{D}\). Probe: \(\log_3\left(\frac{36}{3}\right) = \log_3(12)\) und \(\log_3(6 + 6) = \log_3(12)\)', L('2*log(3, x) - 1', 'log(3, x + 6)', 'log(3, x) - log(3, x + 6)')),
-  t(r'\(\log_2(x + 3) + \log_2(x) = 2 + \log_2(x + 5)\)', r'\(\mathbb{D} = \left]0; \infty\right[\), \(\mathbb{L} = \{5\}\)', r'Alle drei Argumente sind positiv für \(x \gt 0\). Die \(2\) als \(\log_2(4)\) schreiben:\[ \log_2(x(x + 3)) = \log_2(4(x + 5)) \]\[ x^2 + 3x = 4x + 20 \]\[ x^2 - x - 20 = 0 \]\[ (x - 5)(x + 4) = 0 \]'
+  t(r'\(\log_2(x + 3) + \log_2(x) = 2 + \log_2(x + 5)\)', r'\(\mathbb{D} = \left]0; +\infty\right[\), \(\mathbb{L} = \{5\}\)', r'Alle drei Argumente sind positiv für \(x \gt 0\). Die \(2\) als \(\log_2(4)\) schreiben:\[ \log_2(x(x + 3)) = \log_2(4(x + 5)) \]\[ x^2 + 3x = 4x + 20 \]\[ x^2 - x - 20 = 0 \]\[ (x - 5)(x + 4) = 0 \]'
     r'\(-4\) gehört nicht zu \(\mathbb{D}\). Probe: \(\log_2(8 \cdot 5) = \log_2(40)\) und \(\log_2(4 \cdot 10) = \log_2(40)\)', L('log(2, x + 3) + log(2, x)', '2 + log(2, x + 5)', 'log(2, x) + log(2, x + 3) + log(2, x + 5)')),
-  t(r'\(\ln(x - 5) - \ln(x - 2) = \ln(2)\)', r'\(\mathbb{D} = \left]5; \infty\right[\), \(\mathbb{L} = \{\,\}\)', r'Es braucht \(x \gt 5\) und \(x \gt 2\), zusammen \(x \gt 5\).\[ \ln\left(\frac{x - 5}{x - 2}\right) = \ln(2) \]\[ x - 5 = 2(x - 2) \]\[ x = -1 \]\(-1\) gehört nicht zu \(\mathbb{D}\), es gibt keine Lösung.',
+  t(r'\(\ln(x - 5) - \ln(x - 2) = \ln(2)\)', r'\(\mathbb{D} = \left]5; +\infty\right[\), \(\mathbb{L} = \{\,\}\)', r'Es braucht \(x \gt 5\) und \(x \gt 2\), zusammen \(x \gt 5\).\[ \ln\left(\frac{x - 5}{x - 2}\right) = \ln(2) \]\[ x - 5 = 2(x - 2) \]\[ x = -1 \]\(-1\) gehört nicht zu \(\mathbb{D}\), es gibt keine Lösung.',
     L('ln(x - 5) - ln(x - 2)', 'ln(2)', 'ln(x - 5) - ln(x - 2)'), schein=[-1]),
-  t(r'\(\frac{1}{2}\lg(x) + \lg\left(\sqrt{x + 21}\right) = 1\)', r'\(\mathbb{D} = \left]0; \infty\right[\), \(\mathbb{L} = \{4\}\)', r'Es braucht \(x \gt 0\) und \(x \gt -21\), zusammen \(x \gt 0\). Es gilt \(\lg\left(\sqrt{x + 21}\right) = \frac{1}{2}\lg(x + 21)\). Mit \(2\) multiplizieren und zusammenfassen:'
+  t(r'\(\frac{1}{2}\lg(x) + \lg\left(\sqrt{x + 21}\right) = 1\)', r'\(\mathbb{D} = \left]0; +\infty\right[\), \(\mathbb{L} = \{4\}\)', r'Es braucht \(x \gt 0\) und \(x \gt -21\), zusammen \(x \gt 0\). Es gilt \(\lg\left(\sqrt{x + 21}\right) = \frac{1}{2}\lg(x + 21)\). Mit \(2\) multiplizieren und zusammenfassen:'
     r'\[ \lg(x) + \lg(x + 21) = 2 \]\[ x(x + 21) = 10^2 \]\[ x^2 + 21x - 100 = 0 \]\[ (x - 4)(x + 25) = 0 \]\(-25\) gehört nicht zu \(\mathbb{D}\). Probe: \(\frac{1}{2}\lg(4) + \lg(\sqrt{25}) = \lg(2) + \lg(5) = \lg(10) = 1\)', L('lg(x)/2 + lg(sqrt(x + 21))', '1', 'lg(x) + lg(x + 21)')),
  ]),
 
@@ -520,7 +520,7 @@ AUFGABEN = [
           r'\(m\) ist die Mitte, \(r\) der Abstand.', bereich=(2, 6), teile=[
   t('die beiden markierten Zahlen im Bild', r'\(|x - 2| = 5\)', r'Markiert sind \(-3\) und \(7\).<br>Mitte: \(\frac{-3 + 7}{2} = 2\)<br>Abstand zur Mitte: \(7 - 2 = 5\)', "bereich('x == -3 or x == 7')", schein=[7]),
   t(r'das Intervall \([1; 9]\)', r'\(|x - 5| \leq 4\)', r'Mitte: \(\frac{1 + 9}{2} = 5\)<br>Abstand: \(9 - 5 = 4\)<br>Gesucht sind alle Zahlen, die höchstens \(4\) von \(5\) entfernt sind.', "bereich('1 <= x <= 9')"),
-  t(r'\(\left]-\infty; -4\right[ \cup \left]2; \infty\right[\)', r'\(|x + 1| \gt 3\)', r'Mitte zwischen den Grenzen: \(\frac{-4 + 2}{2} = -1\)<br>Abstand: \(2 - (-1) = 3\)<br>Gesucht sind die Zahlen, die mehr als \(3\) von \(-1\) entfernt sind: \(|x - (-1)| = |x + 1|\)', "bereich('x < -4 or x > 2')"),
+  t(r'\(\left]-\infty; -4\right[ \cup \left]2; +\infty\right[\)', r'\(|x + 1| \gt 3\)', r'Mitte zwischen den Grenzen: \(\frac{-4 + 2}{2} = -1\)<br>Abstand: \(2 - (-1) = 3\)<br>Gesucht sind die Zahlen, die mehr als \(3\) von \(-1\) entfernt sind: \(|x - (-1)| = |x + 1|\)', "bereich('x < -4 or x > 2')"),
  ]),
 
  dict(id='k34', kompetenz='2.2-5', stufe='kern', titel='Betrag und Term', rechner=False, lernen='p9',
@@ -585,7 +585,7 @@ AUFGABEN = [
   auftrag='Bestimme die Lösungsmenge.', teile=[
   t(r'\(\displaystyle \frac{x}{x - 2} \leq \frac{3}{x + 2}\)', r'\(\mathbb{L} = \left]-2; 2\right[\)', r'Alles auf eine Seite und auf einen Bruch:\[ \frac{x(x + 2) - 3(x - 2)}{(x - 2)(x + 2)} \leq 0 \]\[ \frac{x^2 - x + 6}{(x - 2)(x + 2)} \leq 0 \]Der Zähler hat die Diskriminante \(1 - 24 = -23\), also keine Nullstelle. Er ist immer positiv.<br>'
     r'Darum entscheidet der Nenner. \((x - 2)(x + 2)\) ist negativ zwischen \(-2\) und \(2\).', U('x/(x - 2) <= 3/(x + 2)')),
-  t(r'\(\left(\frac{1}{2}\right)^{x - 1} \lt 8\)', r'\(\mathbb{L} = \left]-2; \infty\right[\)', r'Beide Seiten zur Basis \(2\):\[ 2^{-(x - 1)} \lt 2^3 \]Bei der Basis \(2\) gehört zum kleineren Wert der kleinere Exponent:\[ -x + 1 \lt 3 \]\[ -x \lt 2 \]\[ x \gt -2 \]'
+  t(r'\(\left(\frac{1}{2}\right)^{x - 1} \lt 8\)', r'\(\mathbb{L} = \left]-2; +\infty\right[\)', r'Beide Seiten zur Basis \(2\):\[ 2^{-(x - 1)} \lt 2^3 \]Bei der Basis \(2\) gehört zum kleineren Wert der kleinere Exponent:\[ -x + 1 \lt 3 \]\[ -x \lt 2 \]\[ x \gt -2 \]'
     r'Kontrolle mit \(0\): \(\left(\frac{1}{2}\right)^{-1} = 2 \lt 8\), stimmt.', U('(1/2)**(x - 1) < 8')),
   t(r'\(\log_2(x) + \log_2(x - 4) \leq 5\)', r'\(\mathbb{L} = \left]4; 8\right]\)', r'Definiert für \(x \gt 4\). Zusammenfassen:\[ \log_2(x(x - 4)) \leq \log_2(32) \]Die Basis ist grösser als \(1\). Darum gehört zum kleineren Logarithmus das kleinere Argument:'
     r'\[ x^2 - 4x - 32 \leq 0 \]\[ (x - 8)(x + 4) \leq 0 \]Das gilt für \(-4 \leq x \leq 8\). Mit der Definitionsmenge bleibt \(4 \lt x \leq 8\).', U('log(2, x) + log(2, x - 4) <= 5')),

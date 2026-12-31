@@ -220,11 +220,11 @@ AUFGABEN = [
 
  dict(id='k7', kompetenz='3.4-1', stufe='kern', titel='Achsen, Asymptote und Wertemenge', rechner=False, lernen='p7', lang=True, terme=False,
   auftrag=r'Berechne die Schnittpunkte \(S_y\) mit der \(y\)-Achse und \(S_x\) mit der \(x\)-Achse, sofern es sie gibt. Gib auch die Asymptote und die Wertemenge an.', teile=[
-  t(r'\(f(x) = 2 \cdot 3^x - 18\)', r'\(S_y(0 \mid -16)\), \(S_x(2 \mid 0)\), Asymptote \(y = -18\), Wertemenge \(\left]-18; \infty\right[\)', r'\(f(0) = 2 \cdot 1 - 18 = -16\)<br>\(f(x) = 0\) nach der Potenz auflösen:\[ 2 \cdot 3^x = 18 \]\[ 3^x = 9 \]\[ x = 2 \]Links nähert sich \(2 \cdot 3^x\) der \(0\). Der Graph nähert sich also der Geraden \(y = -18\) und liegt ganz über ihr.',
+  t(r'\(f(x) = 2 \cdot 3^x - 18\)', r'\(S_y(0 \mid -16)\), \(S_x(2 \mid 0)\), Asymptote \(y = -18\), Wertemenge \(\left]-18; +\infty\right[\)', r'\(f(0) = 2 \cdot 1 - 18 = -16\)<br>\(f(x) = 0\) nach der Potenz auflösen:\[ 2 \cdot 3^x = 18 \]\[ 3^x = 9 \]\[ x = 2 \]Links nähert sich \(2 \cdot 3^x\) der \(0\). Der Graph nähert sich also der Geraden \(y = -18\) und liegt ganz über ihr.',
     '(punkt(0, 2*3**0 - 18), punkt(nst(lambda x: 2*3**x - 18, 0, 5), 0), 2*3**-99 - 18, bereich("x > -18"))', f='2*3**x - 18', x=[2]),
   t(r'\(f(x) = 8 - \left(\frac{1}{2}\right)^x\)', r'\(S_y(0 \mid 7)\), \(S_x(-3 \mid 0)\), Asymptote \(y = 8\), Wertemenge \(\left]-\infty; 8\right[\)', r'\(f(0) = 8 - 1 = 7\)<br>\(f(x) = 0\):\[ \left(\frac{1}{2}\right)^x = 8 \]\[ 2^{-x} = 2^3 \]\[ x = -3 \]Rechts nähert sich \(\left(\frac{1}{2}\right)^x\) der \(0\), der Graph also der Geraden \(y = 8\). Er liegt ganz unter ihr.',
     '(punkt(0, 8 - 0.5**0), punkt(nst(lambda x: 8 - 0.5**x, -9, 9), 0), 8 - 0.5**99, bereich("x < 8"))', f='8 - 0.5**x', x=[-3]),
-  t(r'\(f(x) = 5 \cdot 2^{-x} + 1\)', r'\(S_y(0 \mid 6)\), Asymptote \(y = 1\), Wertemenge \(\left]1; \infty\right[\), kein Schnittpunkt mit der \(x\)-Achse', r'\(f(0) = 5 \cdot 1 + 1 = 6\)<br>Für einen Schnittpunkt mit der \(x\)-Achse müsste \(2^{-x}\) den Wert \(-\frac{1}{5}\) haben. Eine Potenz mit positiver Basis ist aber nie negativ. Der ganze Graph liegt über seiner Asymptote \(y = 1\).',
+  t(r'\(f(x) = 5 \cdot 2^{-x} + 1\)', r'\(S_y(0 \mid 6)\), Asymptote \(y = 1\), Wertemenge \(\left]1; +\infty\right[\), kein Schnittpunkt mit der \(x\)-Achse', r'\(f(0) = 5 \cdot 1 + 1 = 6\)<br>Für einen Schnittpunkt mit der \(x\)-Achse müsste \(2^{-x}\) den Wert \(-\frac{1}{5}\) haben. Eine Potenz mit positiver Basis ist aber nie negativ. Der ganze Graph liegt über seiner Asymptote \(y = 1\).',
     '(punkt(0, 5*2**0 + 1), 5*2**-99 + 1, bereich("x > 1"), all(5*2**(-k) + 1 > 0 for k in range(-99, 99)))', f='5*2**(-x) + 1'),
  ]),
 
