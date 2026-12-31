@@ -42,7 +42,7 @@ Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfa
   `rechtwinkliges-dreieck` und `sinussatz-cosinussatz` kennen jetzt die Vorwahl `#thema=N`.
 - [ ] 1.1 Grundlagen
 - [x] 1.2 Zahlen und zugehörige Grundoperationen
-- [ ] 1.3 Grundoperationen mit algebraischen Termen
+- [x] 1.3 Grundoperationen mit algebraischen Termen
 - [x] 1.4 Zehnerpotenzen und Quadratwurzeln
 - [ ] 2.1 Grundlagen
 - [ ] 2.2 Lineare und quadratische Gleichungen

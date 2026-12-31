@@ -506,6 +506,12 @@ SEITEN = {
    titel='Lernpfad Zehnerpotenzen und Quadratwurzeln (GF 1.4): Aufgaben mit Lösungsweg',
    beschreibung='41 Übungsaufgaben mit Lösungsweg zu Potenzgesetzen mit ganzen Exponenten, wissenschaftlicher Schreibweise, Vorsätzen, Quadratwurzeln und Rechenreihenfolge.',
    themen=['Potenzgesetze', 'Zehnerpotenzen', 'wissenschaftliche Schreibweise', 'Quadratwurzeln', 'teilweise radizieren', 'Hierarchie der Operationen', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/algebraische-terme.html': dict(
+   ort='Lernpfad · 1.3 Grundoperationen mit algebraischen Termen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Grundoperationen mit algebraischen Termen (GF 1.3): Aufgaben mit Lösungsweg',
+   beschreibung='45 Übungsaufgaben mit Lösungsweg zu Termen: ausmultiplizieren, binomische Formeln, faktorisieren, Bruchterme kürzen und addieren, Doppelbrüche.',
+   themen=['Terme vereinfachen', 'binomische Formeln', 'Faktorisieren', 'Zweiklammersatz', 'Bruchterme', 'Doppelbrüche', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',
