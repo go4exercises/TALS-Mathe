@@ -66,6 +66,9 @@ Angepasst werden nur die Punkte hier.
   Folienindex aus (grösseres Blatt, lesbarer am Beamer; rechts erscheint die Auswahlliste `#folienwahl`), beim Verlassen
   kommt der vorige Zustand zurück: Listener auf `fullscreenchange` mit dem Merker `indexVorher`, gleich nach
   `zeigeIndex`. Einen Sprung per `hashchange` wie in Physik gibt es nicht — Mathe wählt nur beim Laden vor (`#thema=N`).
+- **Reihenfolge der Themen und Folien ist eine Adresse.** Die Lernpfade verweisen mit `#thema=N` auf jede Präsentation. Wird ein Thema
+  eingefügt, gestrichen oder verschoben, `scripts/lernpfad_*.py` und `scripts/kompetenzen_*.py` nach dem Dateinamen durchsuchen und die Nummern
+  nachführen: Der Pre-Flight merkt nur, wenn es die Nummer nicht mehr gibt, nicht wenn sie auf ein anderes Thema zeigt.
 - **Rücklink** auf der Titelfolie, als Satz unter dem Tastenhinweis, mit Anker auf den Abschnitt:
   `Der Stoff dazu steht in <a href="../grundlagen/…html#abschnitt">5.3 …</a>.` Dazu
   `.stage a{color:inherit}`. In der Tastensteuerung `e.target.matches('button,a')`, damit Enter

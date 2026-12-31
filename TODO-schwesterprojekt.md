@@ -66,6 +66,10 @@ der am Seitenende abbricht; in Mathe entstehen keine leeren Seiten. Neu in `OFFE
 **Abgeglichen am 31.12.2026 (dritter Durchgang):** am geteilten Werkzeug nichts Neues. Physik hat die Aufgaben der Themenseiten und die
 Prüfaufgaben der Matrix nachgerechnet (`c990fb3`); die Vorlage dazu ist in `TODO-lernpfade.md` §4 vermerkt.
 
+**Abgeglichen am 31.12.2026 (vierter Durchgang, nach den Lernpfaden des Grundlagenfachs):** aus Physik nichts Neues (dort seither nur
+`481e402`, ein Inhalt zu 0.5). `build-lernpfade.py` steht neu unter `FACH`, weil die beiden Erzeuger verschieden gliedern; Aussehen, Leiste und Druck
+weiterhin per `OFFEN`. «Horizontal und vertikal» wartet noch in Physik.
+
 ## Offen
 
 Hier nichts; der offene Übertrag an Physik (Wortwahl horizontal/vertikal) steht in `OFFEN` in `scripts/abgleich.py`.

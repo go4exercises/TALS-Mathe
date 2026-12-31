@@ -244,7 +244,7 @@ Hyperbeln (\(p \lt 0\)) und Wurzelkurven (\(p = \tfrac1n\)) mit demselben Schlü
 | Schlüssel | zeigt |
 |---|---|
 | `"startpunkt": {}` | den Punkt \((u \mid v)\) mit Beschriftung — der Anfang einer Wurzelkurve |
-| `"asymptoten": {}` | Polgerade \(x = u\) und waagrechte Asymptote \(y = v\), gestrichelt |
+| `"asymptoten": {}` | Polgerade \(x = u\) und horizontale Asymptote \(y = v\), gestrichelt |
 | `"marken": [{"x": 1, "text": "(1 \| {y})"}]` | Punkt an festem \(x\) mit Live-Wert |
 | `"spiegel": {}` | **dieselbe Kurve an \(y = x\) gespiegelt** — die Umkehrfunktion |
 | `"von"` / `"bis"` | schränken die Kurve auf ein Stück ein; \(y = x^2\) ist erst auf \(x \geq 0\) umkehrbar |
@@ -258,7 +258,7 @@ der Steigung) und `marken` wie oben. Vorbild: `scripts/lp/polynomfunktionen/clip
 
 **Exponential- und Logarithmuskurven** (seit 04.10.2026): `"exponential": true` bzw.
 `"logarithmus": true` lesen die Stützpunkte als `[t, c, a, v]` für \(y = c \cdot a^x + v\) bzw.
-\(y = c \cdot \log_a x + v\). Begleiter: `asymptoten` (waagrecht \(y = v\) bzw. senkrecht
+\(y = c \cdot \log_a x + v\). Begleiter: `asymptoten` (horizontal \(y = v\) bzw. vertikal
 \(x = 0\)), `startpunkt` (\((0 \mid c + v)\) bzw. \((1 \mid v)\)), `marken` und `spiegel` — die an
 \(y = x\) gespiegelte Exponentialkurve ist die Logarithmuskurve. Die Live-Beschriftung rundet auf
 eine Stelle: Wo es auf zwei Stellen ankommt (\(0.25\)), die Marke mit festem Text schreiben.
@@ -271,7 +271,7 @@ Mittellinie \(y = v\), beim Tangens alle Polgeraden. **`kreis`** setzt den Einhe
 neben die Kurve: `{"mx": -1.6, "bahn": [[t, Winkel], …], "spur": true}` — Mittelpunkt
 \((mx \mid 0)\), Radius 1 in \(y\)-Einheiten (bleibt rund, auch bei ungleicher Teilung), der Punkt
 \(P\) folgt der Bahn, der markierte Bogen zeigt den Winkel im Bogenmass, eine gestrichelte
-Waagrechte trägt die Höhe zur Kurve; beim Tangens trifft der Strahl die Tangente \(x = 1\).
+Horizontale trägt die Höhe zur Kurve; beim Tangens trifft der Strahl die Tangente \(x = 1\).
 `spur` zeichnet die Kurve nur bis zum aktuellen Winkel (Abrollen), `"projektion": false` zeigt
 nur den Kreis. Die Kurve muss dann bei \(x = 0\) beginnen (`von`), sonst liegt sie über dem Kreis.
 Für Sinuskurven das Bild breit statt quadratisch setzen (1640 × 480 unter dem Text).
@@ -464,12 +464,12 @@ die Achsenbeschriftung am linken Rand — im Bild sichtbar, für den Prüfer uns
 Szene mit grossem Bild ist die Versuchung gross, `oben` klein zu setzen — dann lieber die
 Bildhöhe verkleinern.
 
-**Der senkrechte Strich `|` bricht im Fliesstext die Zeile.** Wer in einer Notiz
+**Der vertikale Strich `|` bricht im Fliesstext die Zeile.** Wer in einer Notiz
 \(2|a|\) schreiben will, packt es in `@…@` — dort ist der Strich geschützt. Sonst steht
 die Hälfte des Satzes auf einer neuen Zeile und die Betragsstriche sind weg.
 
 **`abstand` von Hand setzen**, sonst überschreibt die nächste Zeile das Bild: Der
-senkrechte Fluss nimmt ohne Angabe `hoehe` als Abstand, und dann beginnt die nächste
+vertikale Fluss nimmt ohne Angabe `hoehe` als Abstand, und dann beginnt die nächste
 Zeile genau an der Unterkante. Faustregel: `hoehe` plus 30.
 
 In einer Szene mit Merkschiene ist das Bild **nicht** zentriert (dort ist nichts
@@ -667,7 +667,7 @@ bei \(a = 0\) zeigen `nullstellen` die eine Nullstelle der Geraden, `scheitel` v
 
 **Mitlaufende Schnittpunkte.** An einer bewegten Geraden:
 `"schnitte": {"kurve": 0, "farbe": 2, "beschriftung": true, "anzahl": 6}` — die Schnittpunkte mit
-der festen Formelkurve `kurven[0]`, auch Berührstellen (Knick auf der Waagrechten). Beschriftungen
+der festen Formelkurve `kurven[0]`, auch Berührstellen (Knick auf der Horizontalen). Beschriftungen
 stehen abwechselnd über und unter der Geraden; bei vielen Punkten `"beschriftung": false` und die
 Werte als Notiz.
 
@@ -750,7 +750,7 @@ waren vier Kontrollclips mit überlappenden Fallen (`g3-2-lp-kontrolle-typen`, `
    {"art": "text", "text": "P", "folgt": 1, "radial": 0.17, "farbe": 5, "groesse": 34}]}
 ```
 
-**Noch nicht:** ein bewegtes Fenster (Zoom) und eine senkrechte bewegte Gerade. Behelf für den Zoom:
+**Noch nicht:** ein bewegtes Fenster (Zoom) und eine vertikale bewegte Gerade. Behelf für den Zoom:
 mehrere `graf` nacheinander mit wachsendem Fenster.
 
 ### Bild einer Animation — `typ: "bild"` und `"animation"`

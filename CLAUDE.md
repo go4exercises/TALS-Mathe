@@ -196,7 +196,7 @@ im Repo-Root; fehlen die Module, werden diese Checks als `[WARN]` übersprungen.
   Hoch- und Überstriche: aus \(3^2\) wird `32`, aus \(0.\overline{6}\) wird `0.6` — beides
   plausibel und falsch. Wo eine mitgelieferte Musterlösung der eigenen Rechnung
   widerspricht, ist meist die Extraktion schuld. Nachweisen lässt sich ein Überstrich
-  am Inhaltsstrom (waagrechte Linie genau über der Ziffer), eine Hochstellung an der
+  am Inhaltsstrom (horizontale Linie genau über der Ziffer), eine Hochstellung an der
   kleineren Schriftgrösse im `visitor_text`-Rückruf. Rezept in
   `HOWTO-uebungspruefung.md` Schritt 0.
 - **Keine erfundenen Quellen, Zitate oder Lehrplan-Stellen.** Im Zweifel: „muss

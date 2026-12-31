@@ -217,7 +217,7 @@ schwerpunkt/            ← 23 HTML-Dateien (s1-1 … s4-3d, inkl. Sub-Splits)
 leitprogramme/          ← Seiten zum selbstständigen Durcharbeiten
 simulationen/           ← Modelle zum Beobachten und Verändern
 werkzeuge/              ← Trainer und Rechner
-lernpfade/              ← Übungsaufgaben mit Lösungsweg, generiert (Stand: TODO-lernpfade.md)
+lernpfade/              ← Übungsaufgaben mit Lösungsweg, generiert (Anleitung: HOWTO-lernpfade.md)
 kurzserien/             ← 40 gemischte Serien mit Zeitlimit
 praesentationen/        ← Foliensätze für den Beamer
 clips/                  ← vertonte Clips (Drehbuch .json, der Rest GENERIERT)

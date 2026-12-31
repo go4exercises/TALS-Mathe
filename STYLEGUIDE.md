@@ -75,7 +75,7 @@ f : \mathbb{R} \longrightarrow \mathbb{R}, \quad x \longmapsto m \cdot x + b
 
 ### 2.4 Punkt-Komma-Notation
 
-- Koordinatenpaar: `P(2 | 3)` (mit senkrechtem Strich, **nicht** Komma) — FTB-Standard
+- Koordinatenpaar: `P(2 | 3)` (mit vertikalem Strich, **nicht** Komma) — FTB-Standard
 - Zahlen: Dezimal**punkt** (Schweizer Schulkonvention), nicht Dezimalkomma: `0.5`, nicht `0,5`
 
 ### 2.5 Begriffe (verbindlich)

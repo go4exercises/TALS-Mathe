@@ -65,7 +65,7 @@ Beide Male war es die **Musterlösung**, die den Widerspruch aufdeckte. Darum:
 ### Einen Überstrich am PDF selbst nachweisen
 
 Raten reicht nicht. `\overline` ist in LaTeX kein Zeichen, sondern ein *gezeichneter
-Strich* — im Textextrakt taucht er nie auf, im Inhaltsstrom dagegen als waagrechte
+Strich* — im Textextrakt taucht er nie auf, im Inhaltsstrom dagegen als horizontale
 Linie. So findet man sie:
 
 ```python
@@ -76,7 +76,7 @@ for ox, oy, w, x1, y1, x2, y2 in re.findall(
         r"q\n1 0 0 1 ([\d.\-]+) ([\d.\-]+) cm\n\[\]0 d 0 J "
         r"([\d.\-]+) w ([\d.\-]+) ([\d.\-]+) m ([\d.\-]+) ([\d.\-]+) l S\n", data):
     ox, oy, x1, y1, x2, y2 = map(float, (ox, oy, x1, y1, x2, y2))
-    if abs(y1 - y2) < 0.2:                       # waagrecht
+    if abs(y1 - y2) < 0.2:                       # horizontal
         print(f"x {ox+x1:7.1f} → {ox+x2:7.1f}   y {oy+y1:7.1f}")
 ```
 
@@ -363,7 +363,7 @@ node .claude/tools/pruef-mathjax.mjs http://localhost:8899/leitprogramme/uebungs
 
 **Was keine Prüfung sieht** — dafür in den Browser, hell und dunkel, 1280 px und 360 px:
 
-- **Waagrechter Überlauf.** Im ersten Durchgang 61 px auf 360 px, aus zwei Ursachen:
+- **Horizontaler Überlauf.** Im ersten Durchgang 61 px auf 360 px, aus zwei Ursachen:
   eine Tabelle in einem `.bewertung`-Block erbte von dort
   `td:first-child { white-space:nowrap }`, und ein `.band` mit langem Text konnte wegen
   `white-space:nowrap` nicht umbrechen. Messen statt schauen:
