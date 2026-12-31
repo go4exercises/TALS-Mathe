@@ -19,7 +19,7 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Geändert
 
-- **Lernpfade zum Schwerpunktfach** (ab 31.12.2026): Übersicht `lernpfade.html` (Startseite, Menü «Nachschlagen»), je Teilgebiet ein Lernpfad, Stand in
+- **Lernpfade zum Schwerpunktfach** (ab 31.12.2026): Übersicht `lernpfade.html` (Startseite, Menü «Nachschlagen»), alle 15 Teilgebiete, Stand in
   `TODO-lernpfade.md`. Massstab sind die Aufgaben des Buchkapitels und die Abschlussprüfungen. Der Selbsttest liest auch Lösungsmengen, Ungleichungen,
   Punkte, Funktionen, trigonometrische Terme und Vektoren; Bilder aus `scripts/lernpfad_bild.py`, Karopapier auf dem Aufgabenblatt.
 - **Lernpfad Logarithmen** (30.12.2026, SP 1.3, als Vorlage freigegeben; Anleitung `HOWTO-lernpfade.md`, Ausbau `TODO-lernpfade.md`): `lernpfade/logarithmen.html` mit 48 Aufgaben und 193 Teilaufgaben (31.12.2026 nach Durchsicht der Abschlussprüfungen erweitert) in vier

@@ -26,7 +26,7 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 - [x] 3.5 Trigonometrische Funktionen
 - [x] 3.6 Betragsfunktionen
 - [x] 4.1 Grundlagen (Raumgeometrie)
-- [ ] 4.2 Stereometrie
+- [x] 4.2 Stereometrie
 - [x] 4.3 Vektorgeometrie
 - [x] 4.3d Ebenen
 - [x] **1.3 Logarithmen nochmals gegen die Abschlussprüfungen gehalten** (31.12.2026): fünf Kernaufgaben ergänzt.

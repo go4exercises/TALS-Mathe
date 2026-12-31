@@ -572,6 +572,12 @@ SEITEN = {
    titel='Lernpfad Vektorgeometrie (SP 4.3): Aufgaben mit Lösungsweg',
    beschreibung='Aufgaben zur Vektorgeometrie im Schwerpunktfach der BM: Vektoren, Polarform, Linearkombination, Skalarprodukt, Geraden und Abstände, mit ganzem Lösungsweg.',
    themen=['Vektorgeometrie', 'Skalarprodukt', 'Linearkombination', 'Parametergleichung der Geraden', 'Polarkoordinaten', 'Abstand Punkt Gerade', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/stereometrie.html': dict(
+   ort='Lernpfad · Stereometrie',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Stereometrie (SP 4.2): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad Stereometrie: 45 Aufgaben mit Lösungsweg zu Prisma, Zylinder, Pyramide, Kegel, Stumpf und Kugel, von Volumen und Oberfläche bis zur Ähnlichkeit.',
+   themen=['Stereometrie', 'Volumen und Oberfläche', 'Pyramide und Kegel', 'Kegelstumpf', 'Kugelsegment', 'ähnliche Körper', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',
