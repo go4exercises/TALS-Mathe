@@ -512,6 +512,12 @@ SEITEN = {
    titel='Lernpfad Grundoperationen mit algebraischen Termen (GF 1.3): Aufgaben mit Lösungsweg',
    beschreibung='45 Übungsaufgaben mit Lösungsweg zu Termen: ausmultiplizieren, binomische Formeln, faktorisieren, Bruchterme kürzen und addieren, Doppelbrüche.',
    themen=['Terme vereinfachen', 'binomische Formeln', 'Faktorisieren', 'Zweiklammersatz', 'Bruchterme', 'Doppelbrüche', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/arithmetik-grundlagen.html': dict(
+   ort='Lernpfad · 1.1 Grundlagen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Grundlagen (GF 1.1): Aufgaben mit Lösungsweg',
+   beschreibung='26 Übungsaufgaben mit Lösungsweg zur Struktur von Termen: Hauptoperation, Klammern, Einsetzen, erlaubte Werte, Rechengesetze, gleichwertige Terme.',
+   themen=['Term', 'Hauptoperation', 'Strukturbaum', 'Klammern', 'Definitionsmenge', 'gleichwertige Terme', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',

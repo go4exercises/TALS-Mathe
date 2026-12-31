@@ -40,7 +40,7 @@ Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfa
   Themenseite. Kommt später eine Präsentation dazu, wird in der Datendatei das Feld `themen` ersetzt.
 - [x] **Erzeuger angepasst** (31.12.2026): Feld `themen` für die Teilkapitel, `einstieg` für den ersten Link, Bereichsfarbe Blau. `einheitskreis`,
   `rechtwinkliges-dreieck` und `sinussatz-cosinussatz` kennen jetzt die Vorwahl `#thema=N`.
-- [ ] 1.1 Grundlagen
+- [x] 1.1 Grundlagen
 - [x] 1.2 Zahlen und zugehörige Grundoperationen
 - [x] 1.3 Grundoperationen mit algebraischen Termen
 - [x] 1.4 Zehnerpotenzen und Quadratwurzeln

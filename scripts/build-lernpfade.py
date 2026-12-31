@@ -407,19 +407,25 @@ def seitenname(modul, ziel):
     return 'Themenseite' + (f' {nr}' if nr and nr != modul.SEITE['nr'] else '')
 
 
+def folienwort(ziel):
+    """«Thema 3», wenn die Präsentation nummerierte Themen hat (Folien mit folie(…,'Titel')), sonst «Folie 3»."""
+    datei, _, n = ziel.partition('#thema=')
+    return ('Thema ' if re.search(r"^folie\([\w\[\]]+,'", km.lesen(datei) or '', re.M) else 'Folie ') + n
+
+
 def lernen(modul):
     """LERNEN der Datendatei; fehlt es, führt «Nachlesen» zu den Stellen aus SEITE['themen']. Der Text nennt keinen Titel: Er könnte
     die Methode verraten."""
     if hasattr(modul, 'LERNEN'):
         return modul.LERNEN
-    return {f'p{n}': (f"Präsentation, Folie {ziel.partition('thema=')[2]}" if ziel.startswith('praesentationen/') else 'Abschnitt auf der ' + seitenname(modul, ziel), ziel)
+    return {f'p{n}': (f'Präsentation, {folienwort(ziel)}' if ziel.startswith('praesentationen/') else 'Abschnitt auf der ' + seitenname(modul, ziel), ziel)
             for n, (_, ziel) in enumerate(modul.SEITE['themen'], 1)}
 
 
 def teilkapitel(modul, praes):
     """[(Titel, Art, Linktext, Ziel)]: aus SEITE['themen'], sonst die Themen der Präsentation."""
     if 'themen' in modul.SEITE:
-        return [(titel, 'Präsentation', f"Folie {ziel.partition('thema=')[2]}", ziel) if ziel.startswith('praesentationen/') else (titel, seitenname(modul, ziel), titel, ziel)
+        return [(titel, 'Präsentation', folienwort(ziel), ziel) if ziel.startswith('praesentationen/') else (titel, seitenname(modul, ziel), titel, ziel)
                 for titel, ziel in modul.SEITE['themen']]
     titel = re.findall(r"^folie\([\w\[\]]+,'([^']*)'", km.lesen(praes) or '', re.M)
     return [(t, 'Präsentation', f'Thema {n}', f'{praes}#thema={n}') for n, t in enumerate(titel, 1)]
@@ -506,16 +512,17 @@ def seite(modul):
         fehler.append(f"{datei}: keine Präsentation, also braucht SEITE das Feld themen")
         return ''
     themen = teilkapitel(modul, praes)
+    teilwort = 'Teil' if 'themen' in S else 'Thema'          # eigene Zählung: Sie folgt nicht den Themen der Präsentation
     for n, (titel, art, linktext, ziel) in enumerate(themen, 1):
         g = f't{n}'
         da = [a for a in AUFG if a['stufe'] != 'anwendung' and thema(a) == g]
         if not da:
             continue
         teile = {s: stufe_html(s, name, g, [a for a in da if a['stufe'] == s], False) for s, name, _ in STUFEN[:3]}
-        koerper += (f'\n\n<div class="lpf-abschnitt" data-sicht="teil" hidden>\n<h2 data-anker="thema-{n}">Thema {n}: {titel}</h2>'
+        koerper += (f'\n\n<div class="lpf-abschnitt" data-sicht="teil" hidden>\n<h2 data-anker="thema-{n}">{teilwort} {n}: {titel}</h2>'
                     + kasten('Lernen', [f'{art}: ' + link(linktext, ziel, datei)])
                     + ''.join(x[0] for x in teile.values()) + '\n</div>')
-        zeilen_t += zeile(f'thema-{n}', f'Thema {n}: {titel}', g, teile)
+        zeilen_t += zeile(f'thema-{n}', f'{teilwort} {n}: {titel}', g, teile)
     fremd = {thema(a) for a in AUFG} - {f't{n}' for n in range(1, len(themen) + 1)}
     if fremd:
         fehler.append(f'{datei}: Es gibt kein Thema {", ".join(sorted(fremd))}')
