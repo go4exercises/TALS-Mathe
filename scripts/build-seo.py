@@ -548,6 +548,12 @@ SEITEN = {
    titel='Lernpfad Polynomfunktionen (SP 3.3): Aufgaben mit Lösungsweg',
    beschreibung='Lernpfad Polynomfunktionen: 39 Aufgaben zu Linearfaktoren, mehrfachen Nullstellen, Verlauf des Graphen und Extrempunkten, jede mit Resultat und Lösungsweg.',
    themen=['Polynomfunktion', 'Linearfaktoren', 'mehrfache Nullstellen', 'Verlauf des Graphen', 'Hochpunkt und Tiefpunkt', 'Extremwertaufgabe', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/betragsfunktionen.html': dict(
+   ort='Lernpfad · Betragsfunktionen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Betragsfunktionen (SP 3.6): Aufgaben mit Lösungsweg',
+   beschreibung='Betragsfunktionen üben: 32 Aufgaben mit 79 Teilaufgaben zu Knickpunkt, |f(x)|, abschnittsweisen Termen, Gleichungen und Ungleichungen, mit Lösungsweg.',
+   themen=['Betragsfunktion', 'Knickpunkt', 'abschnittsweise definierte Funktion', 'Betragsgleichung', 'Betragsungleichung', 'Betrag einer Funktion', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',

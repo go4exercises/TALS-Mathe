@@ -24,7 +24,7 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 - [x] 3.3 Polynomfunktionen
 - [x] 3.4 Exponential- und Logarithmusfunktionen
 - [x] 3.5 Trigonometrische Funktionen
-- [ ] 3.6 Betragsfunktionen
+- [x] 3.6 Betragsfunktionen
 - [ ] 4.1 Grundlagen (Raumgeometrie)
 - [ ] 4.2 Stereometrie
 - [ ] 4.3 Vektorgeometrie
