@@ -21,6 +21,9 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 - **«Horizontal» und «vertikal» statt «waagrecht» und «senkrecht»** (31.12.2026, Auftraggeber): Themenseiten, Lernpfade, Präsentationen,
   Kompetenzmatrix, Werkzeuge und Kurzserien. «Senkrecht» heisst nur noch «im rechten Winkel zu». Vertonte Clips und Leitprogramme bleiben (STYLEGUIDE §2.5).
+- **SP 1.1 bis 1.3 unabhängig nachgerechnet** (31.12.2026): alle Resultate stimmten. Berichtigt sind Aussagen, die zu viel behaupteten (Dezibel-Stufe
+  als Faktor 10, negative Logarithmen ohne Bedingung an die Basis, «jede Zahl» in Exponentenschreibweise), fehlende Voraussetzungen, gerundete Live-Werte mit «=»,
+  dazu die Druckseiten und drei gesprochene Sätze in zwei Clips. Fünf Aufgaben in 1.1 wiederholten Beispiele der Seite und haben neue Zahlen.
 - **Lernpfade fachlich und didaktisch durchgesehen** (31.12.2026, alle 15 zum Schwerpunktfach): jede Teilaufgabe nochmals gelesen, kein falsches
   Resultat; ungenaue Begründungen, Begriffe und Aufträge berichtigt, Doppelungen gestrichen (625 Aufgaben, neu 1851 Teilaufgaben), typische Fehler als
   neue Teilaufgaben, Richtzeiten angehoben, Zeichnungen bereinigt (Zahlen frei von den Kurven, verdeckte Kanten gestrichelt).

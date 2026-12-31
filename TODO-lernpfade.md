@@ -49,9 +49,12 @@ einmal unabhängig geprüft. Die Themenseiten wurden nur beim Schreiben nachgere
 **Erfahrung aus Physik (31.12.2026, dort `c990fb3`):** Das Nachrechnen aller Themenseiten brachte Korrekturen auf 16 Seiten (falsche Werte,
 Begründungen, unklare Aufträge), dazu 13 Verständnisfragen im falschen Abschnitt. Es lohnt sich also auch hier.
 
-- [ ] **Probe an SP 1** (`s1-1`, `s1-2`, `s1-3`): Ein frischer Agent bekommt nur die Aufgaben ohne Lösung, löst sie mit `python3` und
-  vergleicht erst danach mit der Seite, auch bei Beispielen und Mini-Checks. Er ändert nichts, sondern meldet Abweichungen und unklare
-  Aufträge. Nach der Probe entscheidet der Auftraggeber, ob alle Seiten drankommen.
+- [x] **Probe an SP 1** (`s1-1`, `s1-2`, `s1-3`, 31.12.2026): je Seite ein frischer Agent, der zuerst nur die Aufträge sah. Geprüft: 60 Mini-Checks, die
+  Aufgaben A1 bis A7, Beispiele, Sätze, Code der Animationen, vier Druckseiten je Thema. **Kein Resultat war falsch.** Falsch oder unvollständig waren Aussagen und
+  Voraussetzungen (rund 50 Stellen, alle behoben), Live-Anzeigen (gerundet mit «=», zu grob gerundet) und drei gesprochene Sätze in zwei Clips.
+  **Für die übrigen Seiten merken:** auch Merksätze, Fehlermeldungen, Druckseiten und die Transkripte der Clips lesen lassen; nach Aussagen mit «jede», «immer», «nie»
+  suchen; prüfen, ob eine Aufgabe nur ein Beispiel der Seite wiederholt.
+  **Falle:** `build_print_s3.py` und `build_print_g4.py` nicht laufen lassen, sie bauen noch fremde Hosts ein. Druckseite und Skript gleich ändern.
 - [ ] **Übrige Themenseiten** (insgesamt 47 Seiten mit rund 330 nummerierten Aufgaben und 205 Mini-Checks), kapitelweise.
 - [ ] **Prüfaufgaben der Matrix dauerhaft absichern** (291): je Aufgabe ein Feld `pruefung` wie im Lernpfad, nachgerechnet im Pre-Flight.
   Begründungs- und Zeichenaufgaben gehen so nicht; sie werden gezählt und bleiben beim unabhängigen Prüfer.

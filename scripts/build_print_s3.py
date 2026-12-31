@@ -5250,7 +5250,7 @@ U_HANDOUT = r'''
     <p>\( a^n = a \cdot a \cdot \ldots \cdot a \) (\(n\) Faktoren) — Basis \(a\), Exponent \(n\).
     Fortsetzung nach unten (für \( a \neq 0 \)): <strong>\( a^0 = 1 \)</strong>,
     <strong>\( a^{-n} = \tfrac{1}{a^n} \)</strong> (Divisions-Treppe: jeder Schritt teilt durch
-    die Basis). Rationale Exponenten (für \( a > 0 \)):
+    die Basis). Rationale Exponenten (für \( a > 0 \), \( m \in \mathbb{Z} \), \( n \in \mathbb{N}^* \)):
     <strong>\( a^{1/n} = \sqrt[n]{a} \)</strong>, \( a^{m/n} = \sqrt[n]{a^m} \) —
     Wurzeln sind Potenzen.</p>
   </div>
@@ -5265,7 +5265,8 @@ U_HANDOUT = r'''
       <tr><td class="li">gleicher Exponent, Geteilt</td><td>\( a^n : b^n = (a : b)^n \)</td></tr>
     </tbody>
   </table>
-  <p><strong>Kein Gesetz für Summen:</strong> \( a^2 + a^3 \neq a^5 \) (Probe \( a = 2 \):
+  <p>Voraussetzung: Basen nicht null, bei rationalen Exponenten positiv.</p>
+  <p><strong>Kein Gesetz für Summen:</strong> \( a^2 + a^3 \) ist im Allgemeinen nicht \( a^5 \) (Probe \( a = 2 \):
   \( 12 \neq 32 \)) — Summen höchstens ausklammern.</p>
 
   <h2>3. Hierarchie der Operationen</h2>
@@ -5274,7 +5275,7 @@ U_HANDOUT = r'''
   \( -3^2 = -9 \), aber \( (-3)^2 = 9 \).</p>
 
   <h2>4. Exponentenschreibweise</h2>
-  <p>Jede Zahl als \( m \cdot 10^k \) mit Mantisse \( 1 \leq m < 10 \):
+  <p>Jede positive Zahl als \( m \cdot 10^k \) mit Mantisse \( 1 \leq m < 10 \):
   \( 5\,420\,000 = 5.42 \cdot 10^6 \). Beim Rechnen: Mantissen und Zehnerpotenzen getrennt
   verarbeiten — die Potenzgesetze erledigen die Grössenordnung.</p>
 
@@ -5290,11 +5291,11 @@ U_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Nullexponent / negativ</td><td>\( a^0 = 1; \quad a^{-n} = \tfrac{1}{a^n} \) (\( a \neq 0 \))</td></tr>
-      <tr><td class="li">rationale Exponenten</td><td>\( a^{1/n} = \sqrt[n]{a}; \quad a^{m/n} = \sqrt[n]{a^m} \) (\( a > 0 \))</td></tr>
+      <tr><td class="li">rationale Exponenten</td><td>\( a^{1/n} = \sqrt[n]{a}; \quad a^{m/n} = \sqrt[n]{a^m} \) (\( a > 0 \), \( m \in \mathbb{Z} \), \( n \in \mathbb{N}^* \))</td></tr>
     </tbody>
   </table>
 
-  <h2>2. Potenzgesetze</h2>
+  <h2>2. Potenzgesetze (Basen ≠ 0, bei rationalen Exponenten > 0)</h2>
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">gleiche Basis</td><td>\( a^m a^n = a^{m+n}; \quad a^m : a^n = a^{m-n} \)</td></tr>
@@ -5336,7 +5337,7 @@ U_TDS = (
     + aufg(3, 'Vorzeichen-Falle', 1, r'''    <p>Berechne \( -3^2 \), \( (-3)^2 \) und \( (-2)^3 \).</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Potenzgesetze</div>\n'
-    + aufg(4, 'Vereinfachen', 2, r'''    <p>Vereinfache: (a) \( x^4 \cdot x^{-7} \cdot x^5 \) &nbsp; (b) \( \dfrac{(a^3)^2 b}{a^4 b^{-2}} \)</p>
+    + aufg(4, 'Vereinfachen', 2, r'''    <p>Vereinfache (\( a, b, x \neq 0 \)): (a) \( x^4 \cdot x^{-7} \cdot x^5 \) &nbsp; (b) \( \dfrac{(a^3)^2 b}{a^4 b^{-2}} \)</p>
 ''' + LINS)
     + aufg(5, 'Gleicher Exponent', 2, r'''    <p>Berechne ohne Rechner: \( \dfrac{15^4}{5^4} \) und \( 5^3 \cdot 2^3 \).</p>
 ''' + LINS)
@@ -5345,7 +5346,7 @@ U_TDS = (
     + '  <div class="gruppe-titel">Rationale Exponenten</div>\n'
     + aufg(7, 'Auswerten', 2, r'''    <p>Berechne: (a) \( 8^{2/3} \) &nbsp; (b) \( 16^{-1/2} \) &nbsp; (c) \( 4^{3/2} \)</p>
 ''' + LINS)
-    + aufg(8, 'Wurzeln als Potenzen', 2, r'''    <p>Schreibe \( \sqrt{x} \cdot \sqrt[4]{x} \) als eine Potenz und als eine Wurzel.</p>
+    + aufg(8, 'Wurzeln als Potenzen', 2, r'''    <p>Schreibe \( \sqrt{x} \cdot \sqrt[4]{x} \) (\( x > 0 \)) als eine Potenz und als eine Wurzel.</p>
 ''' + LINS)
     + aufg(9, 'Rückwärts', 3, r'''    <p>Für welchen Exponenten \(x\) gilt \( 27^x = 9 \)? (Beide Seiten als Dreierpotenzen!)</p>
 ''' + LINS)
@@ -5408,7 +5409,7 @@ U_SERIE = (
     <p>(b) Zuwachs im 1. Jahr und im 10. Jahr — warum sind sie verschieden?</p>
 ''' + LINS4, tag='Finanzen')
     + aufg(3, 'Kilo oder Kibi?', 2, r'''    <p>1 KiB \( = 2^{10} \) Byte, 1 kB \( = 10^3 \) Byte.</p>
-    <p>(a) Berechne \( 2^{10} \) und die prozentuale Abweichung.</p>
+    <p>(a) Berechne \( 2^{10} \). Um wie viel Prozent ist 1 KiB grösser als 1 kB?</p>
     <p>(b) Schätze \( 2^{30} \) mit der Faustregel \( 2^{10} \approx 10^3 \).</p>
     <p>(c) Ein «500-GB»-Datenträger (\( 500 \cdot 10^9 \) Byte): Wie viele GiB
     (\( 2^{30} \) Byte) zeigt das Betriebssystem an?</p>
@@ -5421,7 +5422,7 @@ U_SERIE = (
     + aufg(5, 'Grössenordnungen im Universum', 3, r'''    <p>Wasserstoffatom \( \approx 10^{-10} \) m, Mensch \( \approx 2 \cdot 10^0 \) m,
     beobachtbares Universum \( \approx 8.8 \cdot 10^{26} \) m.</p>
     <p>(a) Wie viele Zehnerpotenzen liegen zwischen Atom und Mensch?</p>
-    <p>(b) Wie viele zwischen Mensch und Universum? Wo steht der Mensch «in der Mitte»?</p>
+    <p>(b) Wie viele zwischen Mensch und Universum? Steht der Mensch in der Mitte?</p>
 ''' + LINS4, tag='Physik')
     + aufg(6, 'Potenztürme im Vergleich', 3, r'''    <p>(a) Berechne \( 2^{3^2} \) und \( (2^3)^2 \).</p>
     <p>(b) Welcher Turm ist grösser: \( 3^{2^3} \) oder \( 2^{3^3} \)? Erst schätzen,
@@ -5431,23 +5432,23 @@ U_SERIE = (
     + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
     + loes(1, r'''    <p>(a) \( 0.1 \cdot 2^{10} = 102.4 \) mm.</p>
     <p>(b) \( \approx 439\,805 \) km — am Mond vorbei.</p>
-    <p>(c) Die Fläche halbiert sich pro Faltung; nach 7–8 Faltungen ist das Blatt
-    dicker als breit.</p>''')
-    + loes(2, r'''    <p>(a) \( \approx 6094.97 \) Fr.</p>
-    <p>(b) 1. Jahr: 100 Fr.; 10. Jahr: \( 5000 \cdot 1.02^9 \cdot 0.02 \approx 119.51 \) Fr.
+    <p>(c) Die Fläche halbiert sich pro Faltung; nach 8 Faltungen wäre ein A4-Blatt
+    25.6 mm dick, aber nur noch rund 13 mm × 19 mm gross.</p>''')
+    + loes(2, r'''    <p>(a) \( \approx 6094.97 \) CHF.</p>
+    <p>(b) 1. Jahr: 100 CHF; 10. Jahr: \( 5000 \cdot 1.02^9 \cdot 0.02 \approx 119.51 \) CHF
     — der Zins wirkt auf den gewachsenen Betrag.</p>''')
-    + loes(3, r'''    <p>(a) 1024; +2.4 %.</p>
+    + loes(3, r'''    <p>(a) 1024; 1 KiB ist 2.4 % grösser als 1 kB.</p>
     <p>(b) \( 2^{30} = (2^{10})^3 \approx 10^9 \).</p>
     <p>(c) \( 500 \cdot 10^9 / 2^{30} \approx 465.7 \) GiB — daher die «fehlenden» GB.</p>''')
     + loes(4, r'''    <p>(a) 2 h = 6 Verdopplungen: \( 100 \cdot 2^6 = 6400 \).</p>
-    <p>(b) \( 100 \cdot 2^n > 10^6 \Rightarrow 2^n > 10^4 \approx 2^{13.3} \):
-    ab 14 Verdopplungen (\( \approx 4.7 \) h).</p>''')
-    + loes(5, r'''    <p>(a) \( \lg(2 \cdot 10^0) - \lg(10^{-10}) \approx 10.3 \) Zehnerpotenzen.</p>
-    <p>(b) \( \approx 26.6 \) — der Mensch steht näher am Atom als am Universum,
-    aber «logarithmisch mittendrin».</p>''')
+    <p>(b) \( 100 \cdot 2^n > 10^6 \Rightarrow 2^n > 10^4 = 10 \cdot 10^3 \approx 10 \cdot 2^{10} \).
+    Wegen \( 2^3 < 10 < 2^4 \) braucht es 14 Verdopplungen (\( 2^{13} = 8192 \), \( 2^{14} = 16\,384 \)), also rund 4.7 h.</p>''')
+    + loes(5, r'''    <p>(a) \( \dfrac{2 \cdot 10^0}{10^{-10}} = 2 \cdot 10^{10} \): gut 10 Zehnerpotenzen.</p>
+    <p>(b) \( \dfrac{8.8 \cdot 10^{26}}{2 \cdot 10^0} = 4.4 \cdot 10^{26} \): gut 26 Zehnerpotenzen. Nein, der Mensch
+    steht viel näher beim Atom. Die Mitte läge bei rund \( 3 \cdot 10^8 \) m, etwa der Distanz Erde–Mond.</p>''')
     + loes(6, r'''    <p>(a) \( 512 \) und \( 64 \).</p>
-    <p>(b) \( 3^8 = 6561 \) vs. \( 2^{27} = 134\,217\,728 \) — der höhere Exponent schlägt
-    die grössere Basis.</p>
+    <p>(b) \( 3^8 = 6561 \) vs. \( 2^{27} = 134\,217\,728 \) — hier schlägt der viel höhere
+    Exponent die grössere Basis.</p>
     <p>(c) Türme ohne Klammer von oben auswerten (Konvention); \( (a^m)^n = a^{mn} \)
     gilt nur mit Klammer.</p>''')
 )
@@ -5478,8 +5479,8 @@ V_HANDOUT = r'''
       <tr><td class="li">Potenz → Faktor</td><td>\( \log_a(u^k) = k \log_a u \)</td></tr>
     </tbody>
   </table>
-  <p><strong>Kein Gesetz für Summen:</strong> \( \log_a(u + v) \neq \log_a u + \log_a v \)
-  (Probe: \( \lg 100 = 2 \), aber \( \lg 10 + \lg 90 \approx 2.95 \)).</p>
+  <p><strong>Kein Gesetz für Summen:</strong> \( \log_a(u + v) \) ist im Allgemeinen nicht
+  \( \log_a u + \log_a v \) (Probe: \( \lg(10 + 90) = 2 \), aber \( \lg 10 + \lg 90 \approx 2.95 \)).</p>
 
   <h2>3. Basiswechsel</h2>
   <p style="text-align:center">\( \log_a(b) = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a} \)</p>
@@ -5493,8 +5494,8 @@ V_HANDOUT = r'''
   \( 1.03^n = 2 \Rightarrow n \approx 23.45 \) Jahre.</p>
 
   <h2>5. Logarithmische Skalen</h2>
-  <p>pH \( = -\lg[\text{H}^+] \), Dezibel, Richter: eine Stufe = Faktor 10.
-  Stellenzahl von \(N\): \( \lfloor \lg N \rfloor + 1 \) — so hat \( 2^{100} \)
+  <p>pH \( = -\lg[\text{H}^+] \) und Richter: eine Stufe = Faktor 10. Dezibel: 10 dB = Faktor 10 in der
+  Intensität. Stellenzahl von \( N \geq 1 \): \( \lfloor \lg N \rfloor + 1 \) — so hat \( 2^{100} \)
   genau 31 Stellen.</p>
 
   <div class="block block-merksatz">
@@ -5529,23 +5530,23 @@ V_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Formel</td><td>\( \log_a b = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a} \)</td></tr>
-      <tr><td class="li">Kehrwert-Beziehung</td><td>\( \log_a b \cdot \log_b a = 1 \)</td></tr>
+      <tr><td class="li">Kehrwert-Beziehung</td><td>\( \log_a b \cdot \log_b a = 1 \) (\( a, b \neq 1 \))</td></tr>
     </tbody>
   </table>
 
   <h2>4. Anwendungen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Exponentialgleichung</td><td>\( a^x = b \Rightarrow x = \lg b / \lg a \)</td></tr>
+      <tr><td class="li" style="width:35%">Exponentialgleichung</td><td>\( a^x = b \Rightarrow x = \lg b / \lg a \) (\( a, b > 0, a \neq 1 \))</td></tr>
       <tr><td class="li">Verdopplungszeit</td><td>\( q^n = 2 \Rightarrow n = \lg 2 / \lg q \)</td></tr>
       <tr><td class="li">pH-Wert</td><td>\( \text{pH} = -\lg[\text{H}^+] \)</td></tr>
-      <tr><td class="li">Stellenzahl</td><td>\( \lfloor \lg N \rfloor + 1 \)</td></tr>
+      <tr><td class="li">Stellenzahl von \( N \geq 1 \)</td><td>\( \lfloor \lg N \rfloor + 1 \)</td></tr>
     </tbody>
   </table>
 '''
 
 V_TDS = (
-    A_TDS_INTRO
+    A_TDS_INTRO.replace('nur Formelsammlung\n    Promath.', 'Formelsammlung\n    Promath, Taschenrechner nur für die Aufgaben 10 bis 12.')
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
     + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
     <div class="lueckentext">
@@ -5567,25 +5568,26 @@ V_TDS = (
     + aufg(6, 'Fenster angeben', 2, r'''    <p>Zwischen welchen ganzen Zahlen liegt \( \lg(7000) \)? Und \( \log_2(40) \)?</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Gesetze</div>\n'
-    + aufg(7, 'Zerlegen', 2, r'''    <p>Zerlege \( \lg\!\left(\dfrac{1000\, a^2}{b}\right) \) so weit wie möglich.</p>
+    + aufg(7, 'Zerlegen', 2, r'''    <p>Zerlege \( \lg\!\left(\dfrac{1000\, a^2}{b}\right) \) (\( a, b > 0 \)) so weit wie möglich.</p>
 ''' + LINS)
-    + aufg(8, 'Zusammenfassen', 2, r'''    <p>Fasse zusammen: \( 3\ln(x) + \ln(y) - 2\ln(z) \) und \( \lg(4) + \lg(25) \).</p>
+    + aufg(8, 'Zusammenfassen', 2, r'''    <p>Fasse zusammen (\( x, y, z > 0 \)): \( 3\ln(x) + \ln(y) - 2\ln(z) \) und \( \lg(4) + \lg(25) \).</p>
 ''' + LINS)
     + aufg(9, 'Falsch oder richtig?', 2, r'''    <p>Gilt \( \lg(u + v) = \lg(u) + \lg(v) \)? Prüfe mit \( u = v = 10 \).</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Basiswechsel und Gleichungen</div>\n'
     + aufg(10, 'Basiswechsel', 2, r'''    <p>Berechne \( \log_2(5) \) (zwei Dezimalen) und \( \log_4(8) \) exakt.</p>
 ''' + LINS)
-    + aufg(11, 'Exponentialgleichung', 3, r'''    <p>Löse \( 3^x = 20 \) — mit Plausibilitäts-Fenster.</p>
+    + aufg(11, 'Exponentialgleichung', 3, r'''    <p>Löse \( 3^x = 20 \) — mit Plausibilitäts-Fenster (zwei Dezimalen).</p>
 ''' + LINS)
-    + aufg(12, 'Verdopplungszeit', 3, r'''    <p>Wie lange dauert die Verdopplung bei 3 % Wachstum pro Jahr?</p>
+    + aufg(12, 'Verdopplungszeit', 3, r'''    <p>Wie lange dauert die Verdopplung bei 3 % Wachstum pro Jahr (zwei Dezimalen)?</p>
 ''' + LINS)
     + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
     + loes(1, r'''    <p><strong>\(b\)</strong> · <strong>0</strong> · <strong>1</strong>.</p>''')
     + loes(2, r'''    <p>(a) \( \log_2(64) = 6 \). (b) \( x = 3^4 = 81 \).</p>''')
     + loes(3, r'''    <p>\( 2 \), \( 0 \), \( -3 \), \( 3 \).</p>''')
     + loes(4, r'''    <p>\( 5 \), \( 0 \), \( -3 \) (denn \( \tfrac{1}{8} = 2^{-3} \)).</p>''')
-    + loes(5, r'''    <p>\( -2 \) — negativ für Argumente zwischen 0 und 1.</p>''')
+    + loes(5, r'''    <p>\( -2 \), denn \( \tfrac{1}{25} = 5^{-2} \). Bei einer Basis grösser als 1 ist der Logarithmus negativ
+    für Argumente zwischen 0 und 1.</p>''')
     + loes(6, r'''    <p>\( 3 < \lg 7000 < 4 \); \( 5 < \log_2 40 < 6 \) (32 &lt; 40 &lt; 64).</p>''')
     + loes(7, r'''    <p>\( 3 + 2\lg(a) - \lg(b) \).</p>''')
     + loes(8, r'''    <p>\( \ln\!\left(\tfrac{x^3 y}{z^2}\right) \); \( \lg(100) = 2 \).</p>''')
@@ -5625,7 +5627,7 @@ V_SERIE = (
     <p>(c) Prüfe die 70er-Faustregel (70 : Prozentsatz).</p>
 ''' + LINS4, tag='Finanzen')
     + aufg(2, 'pH-Werte', 2, r'''    <p>Definition: \( \text{pH} = -\lg[\text{H}^+] \).</p>
-    <p>(a) Berechne den pH-Wert für \( [\text{H}^+] = 3.2 \cdot 10^{-5} \) mol/l.</p>
+    <p>(a) Berechne den pH-Wert für \( [\text{H}^+] = 3.2 \cdot 10^{-5} \) mol/l (zwei Dezimalen).</p>
     <p>(b) Welche Konzentration gehört zu pH 7 (neutral)?</p>
     <p>(c) Um welchen Faktor unterscheiden sich pH 4 und pH 6?</p>
 ''' + LINS4, tag='Chemie')
@@ -5645,7 +5647,7 @@ V_SERIE = (
     <p>(b) Um wie viele dB steigt der Pegel bei Verdopplung der Intensität
     (\( \lg 2 \approx 0.301 \))?</p>
 ''' + LINS4, tag='Akustik')
-    + aufg(6, 'Stellen von Riesenzahlen', 3, r'''    <p>Stellenzahl von \(N\): \( \lfloor \lg N \rfloor + 1 \); \( \lg 2 \approx 0.30103 \).</p>
+    + aufg(6, 'Stellen von Riesenzahlen', 3, r'''    <p>Stellenzahl von \( N \geq 1 \): \( \lfloor \lg N \rfloor + 1 \); \( \lg 2 \approx 0.30103 \).</p>
     <p>(a) Wie viele Stellen hat \( 2^{100} \)?</p>
     <p>(b) Wie viele Stellen hat \( 2^{1000} \)?</p>
     <p>(c) Begründe die Stellenformel.</p>
@@ -5666,8 +5668,8 @@ V_SERIE = (
     <p>(b) \( 10 \lg 2 \approx 3 \) dB — «+3 dB = doppelte Intensität».</p>''')
     + loes(6, r'''    <p>(a) \( \lfloor 30.103 \rfloor + 1 = 31 \).</p>
     <p>(b) \( \lfloor 301.03 \rfloor + 1 = 302 \).</p>
-    <p>(c) \(k\)-stellig heisst \( 10^{k-1} \leq N < 10^k \), also
-    \( k - 1 \leq \lg N < k \).</p>''')
+    <p>(c) Die kleinste \(k\)-stellige Zahl ist \( 10^{k-1} \), die grösste \( 10^k - 1 \). Also \( 10^{k-1} \leq N < 10^k \)
+    und \( k - 1 \leq \lg N < k \): Abgerundet ergibt das \( k - 1 \), plus 1 ist genau \(k\).</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -5681,7 +5683,7 @@ W_HANDOUT = r'''
     <p>Der <strong>zuletzt ausgeführte Rechenschritt</strong> bestimmt die Struktur:
     \( a^2 + 2ab + b^2 \) ist eine <strong>Summe</strong>, \( 3x(x-2) \) ein
     <strong>Produkt</strong>, \( (a+b)^2 \) eine <strong>Potenz</strong>,
-    \( x/(x+1) \) ein <strong>Quotient</strong>. Die Struktur bestimmt das erlaubte
+    \( x/(x+1) \) ein <strong>Quotient</strong>, \( a^2 - b^2 \) eine <strong>Differenz</strong>. Die Struktur bestimmt das erlaubte
     Werkzeug.</p>
   </div>
 
@@ -5703,7 +5705,8 @@ W_HANDOUT = r'''
       <tr><td class="li">Logarithmus</td><td>\( \log(ab) = \log a + \log b \), aber nicht für Summen</td></tr>
     </tbody>
   </table>
-  <p><strong>Merksatz:</strong> Multiplikative Strukturen verteilen sich — additive nicht.</p>
+  <p>\( \neq \) heisst: im Allgemeinen nicht gleich. <strong>Merksatz:</strong> Wurzel und Potenz verteilen sich auf
+  Produkte und Quotienten, nicht auf Summen und Differenzen.</p>
 
   <h2>4. Strukturgerecht berechnen</h2>
   <p>Hierarchie: Klammern → Potenzen → Punkt → Strich. Negative Zahlen beim Einsetzen
@@ -5711,13 +5714,14 @@ W_HANDOUT = r'''
   \( 17 \cdot 23 = (20-3)(20+3) = 391 \); \( 99^2 = (100-1)^2 = 9801 \).</p>
 
   <h2>5. Die Zahlenprobe</h2>
-  <p>Ein einfacher Wert, in Original und Ergebnis eingesetzt, <strong>widerlegt</strong> jede
-  falsche Umformung (z.B. \( (3+4)^2 = 49 \neq 25 \)) — beweisen kann nur die Algebra.</p>
+  <p>Einen einfachen Wert (nicht 0 oder 1) in Original und Ergebnis einsetzen: Verschiedene Resultate
+  <strong>widerlegen</strong> die Umformung (z.B. \( (3+4)^2 = 49 \neq 25 \)). Gleiche Resultate beweisen
+  nichts — beweisen kann nur die Algebra.</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
     <p>Erst die Struktur lesen (letzter Rechenschritt), dann das Werkzeug wählen:
-    Kürzen nur bei Faktoren, Verteilen nur über Produkte — und jede Umformung
+    Kürzen nur bei Faktoren, Verteilen nur über Produkte und Quotienten — und jede Umformung
     verträgt eine Zahlenprobe.</p>
   </div>
 '''
@@ -5746,7 +5750,7 @@ W_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Kürzen</td><td class="li">nur gemeinsame <strong>Faktoren</strong> — vorher faktorisieren</td></tr>
       <tr><td class="li">Verteilen (√, Potenz, log)</td><td class="li">nur über Produkte/Quotienten, nie über Summen</td></tr>
-      <tr><td class="li">typische Fehler</td><td>\( \tfrac{x+6}{6} \neq x; \quad \sqrt{a^2+b^2} \neq a+b; \quad (2x)^3 = 8x^3 \)</td></tr>
+      <tr><td class="li">typische Fehler (im Allgemeinen \( \neq \))</td><td>\( \tfrac{x+6}{6} \neq x; \quad \sqrt{a^2+b^2} \neq a+b; \quad (2x)^3 = 8x^3 \)</td></tr>
     </tbody>
   </table>
 
@@ -5767,7 +5771,7 @@ W_TDS = (
     <div class="lueckentext">
       Der <span class="lueck"></span> ausgeführte Rechenschritt bestimmt die Struktur.<br>
       Kürzen streicht gemeinsame <span class="lueck"></span>, nie Summanden.<br>
-      Eine <span class="lueck"></span> widerlegt eine falsche Umformung.
+      Ein <span class="lueck"></span> widerlegt eine falsche Umformung.
     </div>''')
     + aufg(2, 'Struktur bestimmen', 1, r'''    <p>Bestimme die Struktur: (a) \( (a+b)^2 \) &nbsp; (b) \( 3x(x-2) \) &nbsp;
     (c) \( a^2 - b^2 \) &nbsp; (d) \( \tfrac{x}{x+1} \)</p>
@@ -5798,7 +5802,8 @@ W_TDS = (
     + aufg(12, 'Nachbarzahlen', 3, r'''    <p>Beweise: \( (n-1)(n+1) = n^2 - 1 \) — und berechne damit \( 29 \cdot 31 \).</p>
 ''' + LINS)
     + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>zuletzt</strong> · <strong>Faktoren</strong> · <strong>Zahlenprobe</strong>.</p>''')
+    + loes(1, r'''    <p><strong>zuletzt</strong> · <strong>Faktoren</strong> · <strong>Gegenbeispiel</strong>
+    (Zahlenprobe mit verschiedenen Werten).</p>''')
     + loes(2, r'''    <p>(a) Potenz · (b) Produkt · (c) Differenz · (d) Quotient.</p>''')
     + loes(3, r'''    <p>\( 3 \cdot 4 + 4 + 1 = 17 \).</p>''')
     + loes(4, r'''    <p>(a) \( 4x(2x-3) \). (b) \( 25(16+4) = 500 \).</p>''')
@@ -5807,7 +5812,7 @@ W_TDS = (
     \( 2 \cdot 3a \cdot 2b = 12ab \) ✓.</p>''')
     + loes(7, r'''    <p>(a) \( \tfrac{3(2x+3)}{3} = 2x+3 \). (b) \( \tfrac{(x-3)(x+3)}{x+3} = x-3 \)
     (\( x \neq -3 \)).</p>''')
-    + loes(8, r'''    <p>(a) \( x=6 \): \( 2 \neq 6 \). (b) \( 3,4 \): \( 5 \neq 7 \).</p>''')
+    + loes(8, r'''    <p>(a) \( x=6 \): \( 2 \neq 6 \). (b) \( a = 3, b = 4 \): \( 5 \neq 7 \).</p>''')
     + loes(9, r'''    <p>\( \tfrac{5/6}{1/6} = 5 \).</p>''')
     + loes(10, r'''    <p>(a) \( 400 - 9 = 391 \). (b) \( 2500 - 1 = 2499 \).</p>''')
     + loes(11, r'''    <p>\( (100-1)^2 = 10000 - 200 + 1 = 9801 \).</p>''')
@@ -5849,8 +5854,8 @@ W_SERIE = (
     <p>(a) \( \tfrac{x+6}{6} = x \) &nbsp; (b) \( \sqrt{a^2+b^2} = a+b \) &nbsp;
     (c) \( (2x)^3 = 2x^3 \) &nbsp; (d) \( \tfrac{a+c}{b+c} = \tfrac{a}{b} \)</p>
 ''' + LINS4, tag='Fehleranalyse')
-    + aufg(4, 'Flächenbeweis der Binome', 3, r'''    <p>Ein Quadrat mit Seite \( a + b \) wird durch zwei Schnitte in vier Teilflächen
-    zerlegt.</p>
+    + aufg(4, 'Flächenbeweis der Binome', 3, r'''    <p>Ein Quadrat mit Seite \( a + b \) wird durch einen horizontalen und einen vertikalen
+    Schnitt so in vier Teilflächen zerlegt, dass ein Quadrat \( a^2 \) und ein Quadrat \( b^2 \) entstehen.</p>
     <p>(a) Skizziere die Zerlegung und beschrifte die vier Teilflächen.</p>
     <p>(b) Lies daraus die erste binomische Formel ab.</p>
     <p>(c) Warum «fehlt» im falschen \( a^2 + b^2 \) genau \( 2ab \)?</p>
@@ -5858,7 +5863,7 @@ W_SERIE = (
     + aufg(5, 'Formel strukturgerecht auswerten', 3, r'''    <p>Die Brennweite einer Linse erfüllt \( \tfrac{1}{f} = \tfrac{1}{g} + \tfrac{1}{b} \)
     mit \( g = 30 \) cm und \( b = 20 \) cm.</p>
     <p>(a) Bestimme die Struktur der rechten Seite und fasse sie zusammen.</p>
-    <p>(b) Berechne \( f \) — warum wäre «\( f = g + b = 50 \)» ein Struktur-Fehler?</p>
+    <p>(b) Berechne \( f \) — warum wäre «\( f = g + b = 50 \) cm» ein Struktur-Fehler?</p>
 ''' + LINS4, tag='Technik')
     + aufg(6, 'Nachbarzahlen und Quadrate', 3, r'''    <p>(a) Beweise mit einer binomischen Formel: \( (n-1)(n+1) = n^2 - 1 \).</p>
     <p>(b) Berechne damit \( 199 \cdot 201 \).</p>
@@ -5871,20 +5876,21 @@ W_SERIE = (
     + loes(2, r'''    <p>(a) \( 1.44 - 0.64 = 0.8\ \text{m}^2 \).</p>
     <p>(b) \( 2 \cdot 0.4 = 0.8\ \text{m}^2 \) — die faktorisierte Form ist reine
     Kopfrechnung.</p>''')
-    + loes(3, r'''    <p>(a) \( x=6 \): \( 2 \neq 6 \) — aus Summe gekürzt. (b) \( 3,4 \): \( 5 \neq 7 \)
+    + loes(3, r'''    <p>(a) \( x=6 \): \( 2 \neq 6 \) — aus Summe gekürzt. (b) \( a = 3, b = 4 \): \( 5 \neq 7 \)
     — Wurzel verteilt. (c) \( x=1 \): \( 8 \neq 2 \) — Faktor nicht mitpotenziert.
-    (d) \( 1,2,2 \): \( \tfrac{3}{4} \neq \tfrac{1}{2} \) — Summanden «gekürzt».</p>''')
+    (d) \( a = 1, b = 2, c = 2 \): \( \tfrac{3}{4} \neq \tfrac{1}{2} \) — Summanden «gekürzt».</p>''')
     + loes(4, r'''    <p>(a) Teilflächen: \( a^2 \), \( b^2 \) und zwei Rechtecke \( ab \).</p>
     <p>(b) Gesamtfläche \( (a+b)^2 = a^2 + 2ab + b^2 \).</p>
     <p>(c) \( a^2 + b^2 \) zählt nur die zwei Quadrate — die beiden Rechtecke
     \( 2ab \) fehlen.</p>''')
     + loes(5, r'''    <p>(a) Summe von Quotienten: \( \tfrac{1}{30} + \tfrac{1}{20} = \tfrac{2+3}{60}
     = \tfrac{5}{60} = \tfrac{1}{12} \).</p>
-    <p>(b) \( f = 12 \) cm. «\( g + b \)» addiert die Kehrwerte falsch — die Struktur
-    (Kehrwert einer Summe von Kehrwerten) lässt sich nicht «durchaddieren».</p>''')
+    <p>(b) \( \tfrac{1}{f} = \tfrac{1}{12} \), also \( f = 12 \) cm. Bei \( f = g + b \) würde der Kehrwert
+    einzeln auf die Summanden verteilt; der Kehrwert einer Summe ist aber nicht die Summe der Kehrwerte.</p>''')
     + loes(6, r'''    <p>(a) 3. Binom mit \( b = 1 \).</p>
     <p>(b) \( 200^2 - 1 = 39\,999 \).</p>
-    <p>(c) \( 41^2 = 40 \cdot 42 + 1 = 1680 + 1 = 1681 \).</p>''')
+    <p>(c) Aus (a): \( (n-1)(n+1) + 1 = n^2 - 1 + 1 = n^2 \). Mit \( n = 41 \):
+    \( 41^2 = 40 \cdot 42 + 1 = 1680 + 1 = 1681 \).</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════

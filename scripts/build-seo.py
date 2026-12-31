@@ -904,7 +904,7 @@ SEITEN = {
    tg='1.2 Potenzen'),
  'schwerpunkt/s1-3-logarithmen.html': dict(
    ort='Schwerpunktfach · 1.3 Logarithmen',
-   beschreibung='Logarithmen: Definition und die Spezialbasen lg, ln und ld, die drei Logarithmengesetze, der Basiswechsel und das Lösen von Exponentialgleichungen.',
+   beschreibung='Logarithmen: Definition und die Spezialbasen lg, ln und log₂, die drei Logarithmengesetze, der Basiswechsel und das Lösen von Exponentialgleichungen.',
    themen=['Logarithmus', 'Logarithmengesetze', 'Basiswechsel', 'Natürlicher Logarithmus', 'Exponentialgleichung'],
    tg='1.3 Logarithmen'),
  'schwerpunkt/s2-1-grundlagen.html': dict(
