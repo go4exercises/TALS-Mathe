@@ -19,6 +19,8 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Geändert
 
+- **Namen der Teilgebiete vereinheitlicht** (31.12.2026): Lernpfade und Kompetenzmatrix heissen wie der Rahmenlehrplan und die Startseite,
+  mit Nummer davor («Lernpfad 2.2 Gleichungstypen»), ebenso die Angaben in den Metadaten.
 - **Lernpfade zum Schwerpunktfach** (ab 31.12.2026): Übersicht `lernpfade.html` (Startseite, Menü «Nachschlagen»), alle 15 Teilgebiete, Stand in
   `TODO-lernpfade.md`. Massstab sind die Aufgaben des Buchkapitels und die Abschlussprüfungen. Der Selbsttest liest auch Lösungsmengen, Ungleichungen,
   Punkte, Funktionen, trigonometrische Terme und Vektoren; Bilder aus `scripts/lernpfad_bild.py`, Karopapier auf dem Aufgabenblatt.

@@ -54,6 +54,10 @@ umgesetzt (`1d9c2b0`; nachgesehen: Einleitung gleichlautend, `km-mehr`/`km-stand
 Ordnung und Aufgabenblatt. In der Warteschlange `OFFEN` stehen das Feld `lernpfad` der Kompetenzmatrix,
 die Leiste in einer Zeile und die Anleitung (Quelle Mathe).
 
+**Abgeglichen am 31.12.2026:** der Eintrag zu den Lernpfaden (Übersicht, Liste, Karopapier) — in Physik umgesetzt (`cb91fe7`; nachgesehen:
+`uebersicht()`, `--nur` und `karo` in Physiks `build-lernpfade.py`; Physiks `abgleich.py` hier übernommen). Neu in `OFFEN`: Namen wie im
+Lehrplan, `steht_da()`.
+
 ## Offen
 
 Hier nichts; die offenen Überträge an Physik zu den Lernpfaden stehen in `OFFEN` in `scripts/abgleich.py`.

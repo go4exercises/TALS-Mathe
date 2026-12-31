@@ -1366,6 +1366,8 @@ Eigene Seiten neben den Themenseiten, in vier getrennten Ordnern. Wie Leitprogra
 
 - **Lernpfade** sind ganz generiert und liegen auf der Startseite unter «Üben»; auf der Themenseite steht der Kasten «✏️ Aufgaben zum
   Üben» oben bei «🧭 Lieber geführt?», nicht im Abschnitt.
+- **Teilgebiete heissen überall wie im Rahmenlehrplan** (Startseite, Lernpfade, Kompetenzmatrix, Metadaten), bei Ergänzungen wie auf der
+  Themenseite. «Grundlagen» gibt es mehrmals, darum steht die Nummer davor (seit 31.12.2026).
 
 ## 7. Footer-Konvention
 

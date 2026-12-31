@@ -23,15 +23,16 @@ Dass ein Trainer oder das Leitprogramm einen Aufgabentyp schon übt, ist kein Gr
 
 ## 2 · Niveau und Umfang
 
-| Stufe | Massstab | Pilot 1.3 |
+| Stufe | Massstab | Vorlage 1.3 |
 |---|---|---|
-| **Kern** | Niveau der Abschlussprüfung und der Schwerpunkt-Kurzserien, auch Aufgaben, die mehrere Regeln verknüpfen | 25 Aufgaben, 123 Teile |
+| **Kern** | Niveau der Abschlussprüfung und der Schwerpunkt-Kurzserien, auch Aufgaben, die mehrere Regeln verknüpfen | 30 Aufgaben, 146 Teile |
 | **Vertiefung** | geht bewusst über den Kern hinaus, wie eine Prüfung im Schuljahr | 7 / 23 |
 | **Zusatz** | freiwillig, über dem Testniveau | 4 / 8 |
 | **Anwendung** | Sachkontext, einfach / mittel / anspruchsvoll, mehrere Kompetenzen | 7 / 16 |
 
 - **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
-- **Mengen sind Richtwerte**, keine Vorgabe. Bewährt haben sich 100 bis 130 Teilaufgaben; bei mehr prüfen, welche entbehrlich sind. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
+- **Mengen sind Richtwerte**, keine Vorgabe. Die 15 Lernpfade des Schwerpunktfachs haben 26 bis 57 Aufgaben mit 63 bis 193 Teilen, die meisten
+  100 bis 140; bei mehr prüfen, welche entbehrlich sind. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - Auch andere Formen als Rechnen: Richtig/Falsch mit Begründung, Zuordnen, Ordnen, Begründen, Ablesen.
 - **Abgrenzen**, was ins nächste Teilgebiet gehört (beim Piloten: Exponentialgleichungen gehören zu 2.2).
 - Das Wort «Prüfung» oder «Abschlussprüfung» steht nicht auf der Seite (Ausnahme: der Verweis auf die Prüfaufgaben der Matrix).
@@ -65,12 +66,11 @@ Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_s1_3.py`. Zwei sind le
 
 ## 4 · Bauen
 
-**Ablauf mit Agenten** (bei den ersten Lernpfaden bewährt, höchstens drei bauen gleichzeitig): Einer baut, ein **frischer** prüft und schreibt
+**Ablauf mit Agenten** (bei allen Lernpfaden des Schwerpunktfachs bewährt, höchstens drei bauen gleichzeitig): Einer baut, ein **frischer** prüft und schreibt
 nur einen Bericht, der erste setzt ihn um. Danach selber die Bilder und Aufgabenansichten ansehen und einbinden. Die Prüfer fanden kaum
 falsche Resultate, aber Aufgaben, die dem Buch oder einer Abschlussprüfung zu ähnlich waren, und entbehrliche Teilaufgaben: beides
 ausdrücklich fragen. Beim Ersetzen darf kein Aufgabentyp der Abschlussprüfungen verloren gehen: Er bleibt in anderer Verknüpfung, mit
 eigenen Zahlen und eigenem Kontext.
-
 
 1. `scripts/lernpfad_<fach><lg>_<nr>.py` anlegen, Aufbau wie `lernpfad_s1_3.py` (dort stehen die Felder), mit `UMFANG` und `OFFEN_MAX`.
    Was `pruefung` und `werte` können (Lösungsmengen, Intervalle, Punkte, Vektoren, Funktionen), steht im Kopf von `verify_lernpfade.py`.
@@ -100,8 +100,8 @@ Schwerpunktfachs, nicht bei `einheitskreis`, `rechtwinkliges-dreieck` und `sinus
 | Aussehen | die Bilder und **jede Seite** des Aufgabenblatts ansehen, auch die letzten |
 | Fachlich und didaktisch | Skill `check-quali`, beim Bau durch Agenten ein frischer Prüfer, der die Lösungen erst nach dem eigenen Rechnen sieht |
 
-**Was der Selbsttest nicht sieht:** Zahlen, die im Lösungsweg allein im Satz stehen («die Basis ist 2»). Beim Piloten sind das 339 von
-2245 Ziffern. Sie werden gelesen, nicht gerechnet. Ebenso wenig sieht er unklare Aufträge, Doppelungen und ein falsches Niveau.
+**Was der Selbsttest nicht sieht:** Zahlen, die im Lösungsweg allein im Satz stehen («die Basis ist 2»). Bei der Vorlage sind das 373 von
+2526 Ziffern. Sie werden gelesen, nicht gerechnet. Ebenso wenig sieht er unklare Aufträge, Doppelungen und ein falsches Niveau.
 
 ## 6 · Einbinden
 

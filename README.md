@@ -36,7 +36,7 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
 - **Kompetenzmatrix** (*Nachschlagen → Kompetenzmatrix*, seit 28.12.2026): je Kompetenz des Lehrplans das passende Material, Prüfaufgaben in drei
   Stufen und eine Selbsteinschätzung, die im eigenen Browser bleibt; getrennt nach Grundlagen- und Schwerpunktfach. Gepflegt in
   `scripts/kompetenzen_*.py`, gebaut mit `python3 scripts/build-kompetenzen.py`.
-- **Lernpfade** (*Nachschlagen → Lernpfade*, seit 30.12.2026, zu allen 15 Teilgebieten des Schwerpunktfachs; Grundlagenfach siehe `TODO-lernpfade.md`): Übungsaufgaben zu einem Teilgebiet
+- **Lernpfade** (*Nachschlagen → Lernpfade*, seit 30.12.2026, zu allen 15 Teilgebieten des Schwerpunktfachs, zusammen 625 Aufgaben; Grundlagenfach siehe `TODO-lernpfade.md`): Übungsaufgaben zu einem Teilgebiet
   in vier Stufen, je mit Resultat und Lösungsweg; Richtig/Falsch und Zuordnen zum Anklicken; filtern, ordnen und als Aufgabenblatt drucken. Verlinkt
   aus Startseite, Themenseite, Leitprogramm und Kompetenzmatrix.
 - **40 Kurzserien** mit Zeitlimit und Auswertung, ohne und mit Hilfsmitteln, für beide Fächer (seit 7. Dezember 2026,

@@ -87,7 +87,7 @@ GRUNDLINIE = {
     'downloads/print.css': 0.900,
     'feedback.html': 0.977,
     'LICENSE': 0.955,
-    'scripts/build-suchindex.py': 0.947,   # ohne DATEN; 0.957 -> 0.947 (10.10.2026): Seitenliste bewusst verschieden — Kopfkommentare «ABWEICHUNG ZUR PHYSIK-FASSUNG» (Mathe) und «ABWEICHUNG ZUR MATHE-FASSUNG» (Physik)
+    'scripts/build-suchindex.py': 0.942,   # ohne DATEN; 0.947 -> 0.942 (31.12.2026): Eintrag lernpfade.html; 0.957 -> 0.947 (10.10.2026): Seitenliste bewusst verschieden — Kopfkommentare «ABWEICHUNG ZUR PHYSIK-FASSUNG» (Mathe) und «ABWEICHUNG ZUR MATHE-FASSUNG» (Physik)
     'scripts/build-clips.py': 0.998,   # gemeinsamer Bauer, drei Projektwerte (07.10.2026)
     'scripts/build-clips-einbau.py': 0.830,
     'scripts/build-clip-ton.py': 1.000,
@@ -103,7 +103,7 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
-    'scripts/build-lernpfade.py': 0.473,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
+    'scripts/build-lernpfade.py': 0.533,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -133,11 +133,13 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Mathe', was='Lernpfade: Uebersicht, Liste und Karopapier (31.12.2026)',
-         wie='Ab dem zweiten Lernpfad: scripts/lernpfade_liste.py nennt die fertigen, build-lernpfade.py baut daraus auch lernpfade.html '
-             '(uebersicht()), --nur prueft und baut einen noch nicht eingetragenen. Feld karo (mm) druckt Karopapier unter Zeichenaufgaben, '
-             'platz im Teil ueberschreibt die Schaetzung. verify_lernpfade.py zaehlt «lose» Teilaufgaben, deren Wortlaut die pruefung nicht erreicht. '
-             'steht_da(): Eine Zeichnung, die nur im Resultat steht, erscheint auch im Loesungsweg. platz() zaehlt Spaltenvektoren (pmatrix) kurz.'),
+    dict(quelle='Mathe', was='Lernpfade und Matrix heissen wie im Lehrplan (31.12.2026)',
+         wie='Auftraggeber: keine eigenen Namen. Titel = Teilgebiet im RLP bzw. auf der Themenseite, Nummer davor («Lernpfad 4.4 Statik von '
+             'Festkörpern») in h1, Druckkopf und Kachel von build-lernpfade.py, dazu die Verweise auf Themenseiten, in Leitprogrammen, build-seo '
+             'und Suche. In Physik weichen ab: 4.4 «Statik», in kompetenzen_lg4.py auch 4.1 «Kinematik»; die uebrigen 6.x nachsehen.'),
+    dict(quelle='Mathe', was='build-lernpfade.py: steht_da() (31.12.2026)',
+         wie='Eine Zeichnung, die nur im Resultat steht, erscheint auch im ganzen Loesungsweg. In Physik nur noetig, sobald ein Resultat '
+             'selbst eine Figur ist (Stand heute: keines); sonst streichen.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',

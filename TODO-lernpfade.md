@@ -1,14 +1,15 @@
 # TODO — Lernpfade und Nachrechnen der Aufgaben
 
-Stand 30.12.2026. Der Pilot `lernpfade/logarithmen.html` ist freigegeben und dient als Vorlage; Verfahren: `HOWTO-lernpfade.md`.
+Stand 31.12.2026: Das Schwerpunktfach ist fertig (15 Lernpfade, 625 Aufgaben mit 1870 Teilaufgaben), offen sind Abschnitt 3 und 4.
+Vorlage ist `lernpfade/logarithmen.html`; Verfahren: `HOWTO-lernpfade.md`.
 Erledigtes abhaken. Ist die Liste leer, wird die Datei gelöscht (sie steht in der Git-Geschichte).
 
-## 1 · Vor dem zweiten Lernpfad
+## 1 · Vor dem zweiten Lernpfad (erledigt)
 
 - [x] **Übersicht `lernpfade.html`**, generiert; Startseite und Menü «Nachschlagen» zeigen dorthin (31.12.2026).
 - [x] **`HOWTO-lernpfade.md`** nach den ersten vier Lernpfaden berichtigen.
 
-## 2 · Schwerpunktfach (15 Teilgebiete, alle mit Präsentation)
+## 2 · Schwerpunktfach (15 Teilgebiete, erledigt am 31.12.2026)
 
 Der Reihe nach (Auftraggeber, 30.12.2026). Massstab sind die Aufgaben des Buchkapitels und die Abschlussprüfungen (`HOWTO-lernpfade.md` §2).
 Je Lernpfad ein Bau-Agent und ein frischer Prüfer, höchstens drei nebeneinander, ein Commit je Lernpfad. Auch die kleinen
@@ -42,7 +43,7 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 
 ## 4 · Aufgaben unabhängig nachrechnen
 
-Ausgangslage: Lernpfad, Trainer und Kurzserien haben Selbsttests. Die Prüfaufgaben der Kompetenzmatrix und die Leitprogramme wurden je
+Ausgangslage: Lernpfade, Trainer und Kurzserien haben Selbsttests. Die Prüfaufgaben der Kompetenzmatrix und die Leitprogramme wurden je
 einmal unabhängig geprüft. Die Themenseiten wurden nur beim Schreiben nachgerechnet.
 
 - [ ] **Probe an SP 1** (`s1-1`, `s1-2`, `s1-3`): Ein frischer Agent bekommt nur die Aufgaben ohne Lösung, löst sie mit `python3` und
