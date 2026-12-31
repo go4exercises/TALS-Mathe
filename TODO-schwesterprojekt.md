@@ -63,6 +63,9 @@ Titel, 4.1 und 4.4 in `kompetenzen_lg4.py`). `steht_da()` gestrichen: In Physik 
 Prüfer misst, ob Figuren auf dem Aufgabenblatt in die Satzbreite passen (`3c295ab`; hier alle 15 ohne Befund). Nicht übernommen: Lösungsplatz,
 der am Seitenende abbricht; in Mathe entstehen keine leeren Seiten. Neu in `OFFEN`: horizontal und vertikal.
 
+**Abgeglichen am 31.12.2026 (dritter Durchgang):** am geteilten Werkzeug nichts Neues. Physik hat die Aufgaben der Themenseiten und die
+Prüfaufgaben der Matrix nachgerechnet (`c990fb3`); die Vorlage dazu ist in `TODO-lernpfade.md` §4 vermerkt.
+
 ## Offen
 
 Hier nichts; der offene Übertrag an Physik (Wortwahl horizontal/vertikal) steht in `OFFEN` in `scripts/abgleich.py`.

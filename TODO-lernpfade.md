@@ -46,9 +46,15 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 Ausgangslage: Lernpfade, Trainer und Kurzserien haben Selbsttests. Die Prüfaufgaben der Kompetenzmatrix und die Leitprogramme wurden je
 einmal unabhängig geprüft. Die Themenseiten wurden nur beim Schreiben nachgerechnet.
 
+**Erfahrung aus Physik (31.12.2026, dort `c990fb3`):** Das Nachrechnen aller Themenseiten brachte Korrekturen auf 16 Seiten (falsche Werte,
+Begründungen, unklare Aufträge), dazu 13 Verständnisfragen im falschen Abschnitt. Es lohnt sich also auch hier.
+
 - [ ] **Probe an SP 1** (`s1-1`, `s1-2`, `s1-3`): Ein frischer Agent bekommt nur die Aufgaben ohne Lösung, löst sie mit `python3` und
   vergleicht erst danach mit der Seite, auch bei Beispielen und Mini-Checks. Er ändert nichts, sondern meldet Abweichungen und unklare
   Aufträge. Nach der Probe entscheidet der Auftraggeber, ob alle Seiten drankommen.
 - [ ] **Übrige Themenseiten** (insgesamt 47 Seiten mit rund 330 nummerierten Aufgaben und 205 Mini-Checks), kapitelweise.
 - [ ] **Prüfaufgaben der Matrix dauerhaft absichern** (291): je Aufgabe ein Feld `pruefung` wie im Lernpfad, nachgerechnet im Pre-Flight.
   Begründungs- und Zeichenaufgaben gehen so nicht; sie werden gezählt und bleiben beim unabhängigen Prüfer.
+  Vorlage in Physik (nur lesen): `verify_kompetenzen.py` und `kompetenzen_pruefung.py`. Dort stehen die Rechnungen in einer eigenen Datei, nur aus
+  dem Auftrag gebildet, und jede Zahl der Lösung muss gedeckt sein, dazu eine Gegenprobe. Der Aufbau passt; der Leser rechnet dort mit
+  Einheiten, hier gehört der aus `verify_lernpfade.py` hinein (Terme, Lösungsmengen, Vektoren).
