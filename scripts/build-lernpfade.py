@@ -297,7 +297,11 @@ def rechnerzeile(m):
 
 
 def laenge(tex):
-    """Grobe Breite in Zeichen: Befehle zählen wie ein Zeichen, Klammern der Schreibweise gar nicht."""
+    """Grobe Breite in Zeichen: Befehle zählen wie ein Zeichen, Klammern der Schreibweise gar nicht. Beim Gleichungssystem zählt die längste Zeile."""
+    if 'display:inline-grid' in tex:
+        zeilen = re.findall(r'<span style="white-space:nowrap">(.*?)</span>', tex)
+        return max(map(laenge, zeilen)) + 7
+    tex = re.sub(r'<[^>]*>', '', tex)
     s = re.sub(r'\\(?:left|right|[,;!()\[\]])', '', tex)
     return len(re.sub(r'[{}^_]', '', re.sub(r'\\[a-zA-Z]+', 'x', s)))
 
@@ -402,6 +406,8 @@ def aufgabe(a, nr, modul, ziele, ohm):
 
 def seitenname(modul, ziel):
     """«Themenseite»; mit Nummer, wenn sie zu einem anderen Teilgebiet gehört: «Themenseite 1.1»."""
+    if ziel.startswith('grundlagen/g2-modellieren'):
+        return 'Themenseite Modellieren'
     m = re.match(r'\w+/[gs](\d)-(\d[a-d]?)-', ziel)
     nr = f'{m[1]}.{m[2]}' if m else ''
     return 'Themenseite' + (f' {nr}' if nr and nr != modul.SEITE['nr'] else '')

@@ -509,6 +509,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1 und 2; G2 → 2 und 4; G3 → 3 und 4; G4 → 3 und 4; G5 → 4, 1 und 3; G6, G7 → 5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-g2-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/lineare-quadratische-gleichungen.html">Lernpfad 2.2 Lineare und quadratische Gleichungen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
         <p class="ausf">Weiter: <a href="gleichungssysteme.html">Leitprogramm Gleichungssysteme</a> (GF 2.3). Nicht in diesem Leitprogramm: Bruchgleichungen, Gleichungen wie \\(x^4 - 10x^2 + 9 = 0\\) (Substitution) und quadratische Ungleichungen — auf der <a href="{TB}#bruchgleichungen">Themenseite 2.2b</a>.</p>
       </div>

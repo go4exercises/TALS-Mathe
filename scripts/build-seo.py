@@ -518,6 +518,12 @@ SEITEN = {
    titel='Lernpfad Grundlagen (GF 1.1): Aufgaben mit Lösungsweg',
    beschreibung='26 Übungsaufgaben mit Lösungsweg zur Struktur von Termen: Hauptoperation, Klammern, Einsetzen, erlaubte Werte, Rechengesetze, gleichwertige Terme.',
    themen=['Term', 'Hauptoperation', 'Strukturbaum', 'Klammern', 'Definitionsmenge', 'gleichwertige Terme', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/lineare-quadratische-gleichungen.html': dict(
+   ort='Lernpfad · 2.2 Lineare und quadratische Gleichungen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Lineare und quadratische Gleichungen (GF 2.2): Aufgaben mit Lösungsweg',
+   beschreibung='52 Übungsaufgaben mit Lösungsweg zu linearen und quadratischen Gleichungen: Parameter, Diskriminante, Bruchgleichungen, Ungleichungen, Textaufgaben.',
+   themen=['lineare Gleichung', 'quadratische Gleichung', 'Diskriminante', 'Parameter', 'Bruchgleichung', 'Satz von Vieta', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',
