@@ -33,11 +33,11 @@ async function durchspielen(w) {
   const anfang = await reihe();
   await p.selectOption('#lpf-ordnung', 'teil');
   const verirrt = await p.evaluate(() => [...document.querySelectorAll('.lpf-abschnitt[data-sicht=teil] .lpf-gruppe')].filter(g => {
-    const thema = g.closest('.lpf-abschnitt').querySelector('h2').textContent.match(/\d+/)[0];
+    const thema = g.closest('.lpf-abschnitt').querySelector('.lpf-links a').href;
     const a = [...g.querySelectorAll('.lpf-aufg')];
     const n = a.reduce((s, x) => s + x.querySelectorAll('.lpf-teil').length, 0);
     const m = g.querySelector('h3 small').textContent.match(/\d+/g);
-    return !a.length || a.length !== +m[0] || n !== +m[1] || a.some(x => (h => h.includes('thema=') && !h.endsWith('thema=' + thema))(x.querySelector('.lpf-nachlesen a').href));
+    return !a.length || a.length !== +m[0] || n !== +m[1] || a.some(x => x.querySelector('.lpf-nachlesen a').href !== thema);
   }).length);
   melde(w, 'Ordnung nach Teilkapitel', verirrt === 0);
   await p.selectOption('#lpf-ordnung', 'komp');

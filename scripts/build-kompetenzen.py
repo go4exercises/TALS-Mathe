@@ -53,7 +53,7 @@ def pruefen(ziel, wo):
     elif anker.startswith(('thema=', 'bereich=', 'teil=')):      # Vorwahl eines Trainers oder Themas einer Praesentation
         werte = anker.partition('=')[2].split(',')
         if rel.startswith('praesentationen/'):
-            n = len(re.findall(r'^folie\(', t, re.M))
+            n = len(re.findall(r'^(?:folie|aufgaben)\(', t, re.M))
             if n and not (werte[0].isdigit() and 1 <= int(werte[0]) <= n):
                 fehler.append(f'{wo}: {rel} hat kein Thema {werte[0]} (1 bis {n})')
         else:

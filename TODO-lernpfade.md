@@ -34,12 +34,30 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 
 ## 3 · Grundlagenfach (18 Teilgebiete)
 
-- [ ] **Zuerst klären, wohin «Nachlesen» führt.** Eine Präsentation haben nur 1.1, 1.3, 1.4 (Terme, Potenzen), 5.1, 5.4, 5.5
-  (Einheitskreis), 5.2 (Planimetrie) und 5.3 (rechtwinkliges Dreieck, Sinus- und Cosinussatz). Zu 1.2, 2.1 bis 2.3, 3.1 bis 3.3 und 4.1
-  bis 4.3 gibt es keine. Entweder zuerst die Präsentation bauen oder dort auf die Themenseite verweisen.
-- [ ] **Erzeuger anpassen:** Er verlangt heute eine Präsentation und liest die Teilkapitel aus ihren Folientiteln. Ohne Präsentation
-  müssen die Teilkapitel in der Datendatei stehen, ebenso bei `einheitskreis`, `rechtwinkliges-dreieck` und `sinussatz-cosinussatz`.
-- [ ] Danach die Reihenfolge festlegen.
+Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfahren.
+
+- [x] **Wohin «Nachlesen» führt** (31.12.2026): zur Präsentation, wo es eine gibt (1.1, 1.3, 1.4, 5.1 bis 5.5), sonst zum passenden Abschnitt der
+  Themenseite. Kommt später eine Präsentation dazu, wird in der Datendatei das Feld `themen` ersetzt.
+- [x] **Erzeuger angepasst** (31.12.2026): Feld `themen` für die Teilkapitel, `einstieg` für den ersten Link, Bereichsfarbe Blau. `einheitskreis`,
+  `rechtwinkliges-dreieck` und `sinussatz-cosinussatz` kennen jetzt die Vorwahl `#thema=N`.
+- [ ] 1.1 Grundlagen
+- [ ] 1.2 Zahlen und zugehörige Grundoperationen
+- [ ] 1.3 Grundoperationen mit algebraischen Termen
+- [ ] 1.4 Zehnerpotenzen und Quadratwurzeln
+- [ ] 2.1 Grundlagen
+- [ ] 2.2 Lineare und quadratische Gleichungen
+- [ ] 2.3 Lineare Gleichungssysteme
+- [ ] 3.1 Grundlagen
+- [ ] 3.2 Lineare Funktionen
+- [ ] 3.3 Quadratische Funktionen
+- [ ] 4.1 Grundlagen
+- [ ] 4.2 Diagramme
+- [ ] 4.3 Masszahlen
+- [ ] 5.1 Grundlagen
+- [ ] 5.2 Planimetrie
+- [ ] 5.3 Trigonometrische Berechnungen
+- [ ] 5.4 Einheitskreis
+- [ ] 5.5 Trigonometrische Gleichungen
 
 ## 4 · Aufgaben unabhängig nachrechnen
 
@@ -55,7 +73,8 @@ Begründungen, unklare Aufträge), dazu 13 Verständnisfragen im falschen Abschn
   **Für die übrigen Seiten merken:** auch Merksätze, Fehlermeldungen, Druckseiten und die Transkripte der Clips lesen lassen; nach Aussagen mit «jede», «immer», «nie»
   suchen; prüfen, ob eine Aufgabe nur ein Beispiel der Seite wiederholt.
   **Falle:** `build_print_s3.py` und `build_print_g4.py` nicht laufen lassen, sie bauen noch fremde Hosts ein. Druckseite und Skript gleich ändern.
-- [ ] **Übrige Themenseiten** (insgesamt 47 Seiten mit rund 330 nummerierten Aufgaben und 205 Mini-Checks), kapitelweise.
+- [ ] **Übrige Themenseiten** (insgesamt 47 Seiten mit rund 330 nummerierten Aufgaben und 205 Mini-Checks), kapitelweise. **Zurückgestellt**
+  (Auftraggeber, 31.12.2026): erst wieder aufnehmen, wenn er es sagt.
 - [ ] **Prüfaufgaben der Matrix dauerhaft absichern** (291): je Aufgabe ein Feld `pruefung` wie im Lernpfad, nachgerechnet im Pre-Flight.
   Begründungs- und Zeichenaufgaben gehen so nicht; sie werden gezählt und bleiben beim unabhängigen Prüfer.
   Vorlage in Physik (nur lesen): `verify_kompetenzen.py` und `kompetenzen_pruefung.py`. Dort stehen die Rechnungen in einer eigenen Datei, nur aus

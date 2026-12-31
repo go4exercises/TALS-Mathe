@@ -670,7 +670,9 @@ addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;if(e.t
   else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();back()}
   else if(e.key==='Home'){go(0)}else if(e.key==='End'){go(SL.length-1)}});
 document.addEventListener('pointerup',e=>{if(e.target.matches&&e.target.matches('input[type=range]'))e.target.blur()});
-addEventListener('resize',fit);fit();ui();
+addEventListener('resize',fit);fit();
+{const m=/thema=(\d+)/.exec(location.hash);if(m){go(+m[1]-1);deck.scrollTo({left:cur*deck.clientWidth,behavior:'instant'})}}   // Vorwahl aus dem Lernpfad: sinussatz-cosinussatz.html#thema=3
+ui();
 /* MathJax: statische Formeln setzen, Live-Texte nachsetzen, dann die Folien zeigen */
 {const zeigen=()=>document.body.classList.add('mj');
   if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){

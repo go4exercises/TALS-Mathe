@@ -14,7 +14,7 @@ ganzem Lösungsweg. Wer nur damit arbeitet, übt den ganzen Stoff des Teilgebiet
 | Angebot | Rolle | Im Lernpfad |
 |---|---|---|
 | Präsentation | Lernen | **die** Seite zum Nachlesen, bei jeder Aufgabe auf das passende Thema |
-| Themenseite | Lernen | im Kasten «Lernen», für das Handy |
+| Themenseite | Lernen | im Kasten «Lernen», für das Handy; zum Nachlesen, wo es keine Präsentation gibt |
 | Leitprogramm | führt selbst durch Theorie und Aufgaben | **nie verlinkt**, es ist ein Konkurrenzangebot |
 | Werkzeuge, Kurzserien | Automatisieren | Kasten nach den Kernaufgaben, kein Ersatz für Aufgaben |
 | Simulationen | Verknüpfen | Kasten am Schluss des Abschnitts |
@@ -86,9 +86,14 @@ eigenen Zahlen und eigenem Kontext.
    Übersicht `lernpfade.html`.
 5. Einbinden (§6), dann `build-kompetenzen.py`, `build-seo.py`, `build-suchindex.py`.
 
-Der Erzeuger liest die Themen aus den Zeilen `folie(…,'Titel'` der Präsentation. Das geht bei allen 14 Präsentationen des
-Schwerpunktfachs, nicht bei `einheitskreis`, `rechtwinkliges-dreieck` und `sinussatz-cosinussatz`. Teilgebiete **ohne** Präsentation
-(viele im Grundlagenfach) kann er noch nicht: siehe `TODO-lernpfade.md`.
+**Teilkapitel und «Nachlesen».** Ohne weitere Angabe liest der Erzeuger die Themen aus den Zeilen `folie(…,'Titel'` der Präsentation, die in der
+Kompetenzmatrix steht; `LERNEN` nennt die Links. Gibt es keine Präsentation, oder zwei, oder eine mit Aufgabenfolien dazwischen
+(`rechtwinkliges-dreieck`, `sinussatz-cosinussatz`), stehen die Teilkapitel in der Datendatei: `SEITE['themen'] = [('Titel', 'grundlagen/g2-3-….html#verfahren'), …]`
+in Lernreihenfolge (`p1` ist der erste Eintrag, `LERNEN` entfällt) und `SEITE['einstieg']` mit den Links für «Beginne mit …». Bei
+Präsentationen lautet das Ziel `praesentationen/<name>.html#thema=<Foliennummer>`.
+
+**Grundlagenfach:** gleiches Verfahren, Bereichsfarbe Blau (macht der Erzeuger), `matrix='g2'`, `nav='g2-3'`, Massstab sind die Abschlussprüfungen im
+Grundlagenfach und die Kurzserien `kurzserie-glf-*`. Vom Lernpfad des Schwerpunktfachs zum verwandten Thema abgrenzen.
 
 ## 5 · Prüfen
 
