@@ -437,6 +437,8 @@ ZUSATZSEITEN = [
     ('lernpfade/datenanalyse-grundlagen.html', 'ÜB', 'Lernpfad 4.1 Grundlagen', 'thema'),
     ('lernpfade/masszahlen.html', 'ÜB', 'Lernpfad 4.3 Masszahlen', 'thema'),
     ('lernpfade/quadratische-funktionen.html', 'ÜB', 'Lernpfad 3.3 Quadratische Funktionen', 'thema'),
+    ('lernpfade/diagramme.html', 'ÜB', 'Lernpfad 4.2 Diagramme', 'thema'),
+    ('lernpfade/geometrie-grundlagen.html', 'ÜB', 'Lernpfad 5.1 Grundlagen', 'thema'),
     ('lernpfade/logarithmen.html', 'ÜB', 'Lernpfad 1.3 Logarithmen', 'thema'),
     ('lernpfade/stereometrie.html', 'ÜB', 'Lernpfad 4.2 Stereometrie', 'thema'),
     ('lernpfade/vektorgeometrie.html', 'ÜB', 'Lernpfad 4.3 Zwei- und dreidimensionale Vektorgeometrie', 'thema'),

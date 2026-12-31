@@ -566,6 +566,18 @@ SEITEN = {
    titel='Lernpfad Quadratische Funktionen (GF 3.3): Aufgaben mit Lösungsweg',
    beschreibung='Lernpfad Quadratische Funktionen: 42 Aufgaben mit 121 Teilaufgaben und Lösungsweg zu Scheitelform, Nullstellen, Tangenten, Parabelgleichung und Extremwerten.',
    themen=['Parabel', 'Scheitelform', 'Nullstellen', 'Diskriminante', 'Parabelgleichung aufstellen', 'Extremwertaufgaben', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/diagramme.html': dict(
+   ort='Lernpfad · 4.2 Diagramme',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Diagramme (GF 4.2): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad 4.2 Diagramme: 33 Aufgaben mit 103 Teilaufgaben zu Balken- und Kuchendiagramm, Histogramm, Boxplot und Streudiagramm, mit ganzem Lösungsweg.',
+   themen=['Histogramm', 'Boxplot', 'Kuchendiagramm', 'Streudiagramm', 'Klassenbreite', 'irreführende Diagramme', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/geometrie-grundlagen.html': dict(
+   ort='Lernpfad · 5.1 Grundlagen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Grundlagen (GF 5.1): Aufgaben mit Lösungsweg',
+   beschreibung='Grundlagen der Geometrie üben: 25 Aufgaben mit 80 Teilaufgaben zu Skizze, Plausibilität, Grad, Radiant und Winkelpaaren, mit Resultat und Lösungsweg.',
+   themen=['Bogenmass', 'Grad und Radiant umrechnen', 'Winkelarten', 'Winkelpaare', 'geometrische Skizze', 'Plausibilität', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',
