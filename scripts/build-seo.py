@@ -584,6 +584,18 @@ SEITEN = {
    titel='Lernpfad Einheitskreis (GF 5.4): Aufgaben mit Lösungsweg',
    beschreibung='Lernpfad Einheitskreis: 35 Aufgaben mit 113 Teilaufgaben und Lösungsweg zu Sinus, Cosinus und Tangens, Bogenmass, exakten Werten und Symmetrien.',
    themen=['Einheitskreis', 'Bogenmass', 'exakte Werte', 'Quadranten', 'Arkusfunktionen', 'trigonometrischer Pythagoras', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/planimetrie.html': dict(
+   ort='Lernpfad · 5.2 Planimetrie',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Planimetrie (GF 5.2): Aufgaben mit Lösungsweg',
+   beschreibung='50 Aufgaben mit 134 Teilaufgaben zur Planimetrie: Winkel, Dreiecke, Vierecke, Kreisteile, Strahlensätze und Ähnlichkeit, mit Resultat und Lösungsweg.',
+   themen=['Planimetrie', 'Kreisteile', 'Strahlensatz', 'Ähnlichkeit', 'Satz des Pythagoras', 'Satz des Thales', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/trigonometrische-berechnungen.html': dict(
+   ort='Lernpfad · 5.3 Trigonometrische Berechnungen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Trigonometrische Berechnungen (GF 5.3): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad zu trigonometrischen Berechnungen: 39 Aufgaben mit 105 Teilaufgaben und Lösungsweg zu Sinus, Cosinus, Tangens, Sinussatz, Cosinussatz und Fläche.',
+   themen=['Trigonometrie', 'Sinussatz', 'Cosinussatz', 'rechtwinkliges Dreieck', 'Dreiecksfläche', 'Höhenwinkel', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',

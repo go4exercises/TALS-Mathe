@@ -66,11 +66,13 @@ Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_s1_3.py`. Zwei sind le
 
 ## 4 · Bauen
 
-**Ablauf mit Agenten** (bei allen Lernpfaden des Schwerpunktfachs bewährt, höchstens drei bauen gleichzeitig): Einer baut, ein **frischer** prüft und schreibt
+**Ablauf mit Agenten** (bei allen 33 Lernpfaden bewährt, höchstens drei bauen gleichzeitig): Einer baut, ein **frischer** prüft und schreibt
 nur einen Bericht, der erste setzt ihn um. Danach selber die Bilder und Aufgabenansichten ansehen und einbinden. Die Prüfer fanden kaum
 falsche Resultate, aber Aufgaben, die dem Buch oder einer Abschlussprüfung zu ähnlich waren, und entbehrliche Teilaufgaben: beides
 ausdrücklich fragen. Beim Ersetzen darf kein Aufgabentyp der Abschlussprüfungen verloren gehen: Er bleibt in anderer Verknüpfung, mit
 eigenen Zahlen und eigenem Kontext.
+Kompetenzmatrix, Themenseiten und gemeinsame Skripte ändert nur, wer einbindet, und nie, während ein Pre-Flight läuft. Fehlt auf der
+Themenseite, was der Lernpfad im Kern übt, wird sie kurz ergänzt (Abschnitt mit `id`), sonst führt «Nachlesen» ins Leere.
 
 1. `scripts/lernpfad_<fach><lg>_<nr>.py` anlegen, Aufbau wie `lernpfad_s1_3.py` (dort stehen die Felder), mit `UMFANG` und `OFFEN_MAX`.
    Was `pruefung` und `werte` können (Lösungsmengen, Intervalle, Punkte, Vektoren, Funktionen), steht im Kopf von `verify_lernpfade.py`.
@@ -90,7 +92,9 @@ eigenen Zahlen und eigenem Kontext.
 Kompetenzmatrix steht; `LERNEN` nennt die Links. Gibt es keine Präsentation, oder zwei, oder eine mit Aufgabenfolien dazwischen
 (`rechtwinkliges-dreieck`, `sinussatz-cosinussatz`), stehen die Teilkapitel in der Datendatei: `SEITE['themen'] = [('Titel', 'grundlagen/g2-3-….html#verfahren'), …]`
 in Lernreihenfolge (`p1` ist der erste Eintrag, `LERNEN` entfällt) und `SEITE['einstieg']` mit den Links für «Beginne mit …». Bei
-Präsentationen lautet das Ziel `praesentationen/<name>.html#thema=<Foliennummer>`.
+Präsentationen lautet das Ziel `praesentationen/<name>.html#thema=<Foliennummer>`. Jede Zielseite muss in der Kompetenzmatrix unter «Lernen»
+stehen, jeder Anker auf der Seite vorhanden sein. Ob der Link «Thema 3» oder «Folie 3» heisst, richtet sich nach der Zählung, die die
+Präsentation selbst anzeigt; die Nummern einmal im Browser kontrollieren.
 
 **Grundlagenfach:** gleiches Verfahren, Bereichsfarbe Blau (macht der Erzeuger), `matrix='g2'`, `nav='g2-3'`, Massstab sind die Abschlussprüfungen im
 Grundlagenfach und die Kurzserien `kurzserie-glf-*`. Vom Lernpfad des Schwerpunktfachs zum verwandten Thema abgrenzen.

@@ -429,6 +429,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1, G2 → 1; G3 (a) → 2, G3 (b) → 4; G4 → 3; G5 (a) → 1, G5 (b)–(d) → 4; G6 → 3; G7 → 2 und 4</p>
           <p>🎯 <a href="../kompetenzen.html#tg-g5-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/planimetrie.html">Lernpfad 5.2 Planimetrie</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>

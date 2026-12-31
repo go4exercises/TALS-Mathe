@@ -54,8 +54,8 @@ Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfa
 - [x] 4.2 Diagramme
 - [x] 4.3 Masszahlen
 - [x] 5.1 Grundlagen
-- [ ] 5.2 Planimetrie
-- [ ] 5.3 Trigonometrische Berechnungen
+- [x] 5.2 Planimetrie
+- [x] 5.3 Trigonometrische Berechnungen
 - [x] 5.4 Einheitskreis
 - [ ] 5.5 Trigonometrische Gleichungen
 

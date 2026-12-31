@@ -416,6 +416,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2, G3 → 2; G4 → 3 (Seite \\(b\\) mit 4); G5, G6 → 4 (Fläche und Umfang mit 3); G7 → 2 und 4</p>
           <p>🎯 <a href="../kompetenzen.html#tg-g5-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/planimetrie.html">Lernpfad 5.2 Planimetrie</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>
