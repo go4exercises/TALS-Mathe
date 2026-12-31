@@ -19,11 +19,11 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 - [x] 1.3 Logarithmen
 - [x] 2.1 Grundlagen (Gleichungstyp und Strategie)
 - [x] 2.2 Gleichungen und Ungleichungen
-- [ ] 3.1 Grundlagen (Funktionen und Transformationen)
-- [ ] 3.2 Potenz- und Wurzelfunktionen
+- [x] 3.1 Grundlagen (Funktionen und Transformationen)
+- [x] 3.2 Potenz- und Wurzelfunktionen
 - [ ] 3.3 Polynomfunktionen
-- [ ] 3.4 Exponential- und Logarithmusfunktionen
-- [ ] 3.5 Trigonometrische Funktionen
+- [x] 3.4 Exponential- und Logarithmusfunktionen
+- [x] 3.5 Trigonometrische Funktionen
 - [ ] 3.6 Betragsfunktionen
 - [ ] 4.1 Grundlagen (Raumgeometrie)
 - [ ] 4.2 Stereometrie

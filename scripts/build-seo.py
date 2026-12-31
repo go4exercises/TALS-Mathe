@@ -518,6 +518,30 @@ SEITEN = {
    titel='Lernpfad Gleichungen und Ungleichungen (SP 2.2): Aufgaben mit Lösungsweg',
    beschreibung='56 Übungsaufgaben mit Lösungsweg zu Potenz-, Wurzel-, Bruch-, Exponential-, Logarithmus-, Betrags- und Polynomgleichungen und zu Ungleichungen, für die BM.',
    themen=['Wurzelgleichung', 'Bruchgleichung', 'Exponentialgleichung', 'Logarithmusgleichung', 'Betragsgleichung', 'Ungleichung', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/funktionen-transformationen.html': dict(
+   ort='Lernpfad · Funktionen und Transformationen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Funktionen und Transformationen (SP 3.1): Aufgaben mit Lösungsweg',
+   beschreibung='46 Übungsaufgaben zu Funktionen und Transformationen (SP 3.1): Graph und Gleichung, Schnittpunkte, Extremwertaufgaben und Abbildungen, mit ganzem Lösungsweg.',
+   themen=['Funktionsgraph', 'Transformationen', 'Schnittpunkte', 'Extremwertaufgaben', 'Asymptoten', 'Ungleichungen am Graphen', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/potenz-wurzelfunktionen.html': dict(
+   ort='Lernpfad · Potenz- und Wurzelfunktionen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Potenz- und Wurzelfunktionen (SP 3.2): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad Potenz- und Wurzelfunktionen: 39 Aufgaben zu Graphen, Asymptoten, Umkehrfunktion, Definitions- und Wertemenge, mit Resultat und Lösungsweg.',
+   themen=['Potenzfunktion', 'Wurzelfunktion', 'Umkehrfunktion', 'Definitionsmenge und Wertemenge', 'Hyperbel und Asymptoten', 'Umkehrbarkeit', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/exponential-logarithmusfunktionen.html': dict(
+   ort='Lernpfad · Exponential- und Logarithmusfunktionen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Exponential- und Logarithmusfunktionen (SP 3.4): Aufgaben mit Lösungsweg',
+   beschreibung='Exponential- und Logarithmusfunktionen üben: 49 Aufgaben mit Lösungsweg zu Graphen, Wachstum, Zerfall, Sättigung, e-Funktion, Basiswechsel und Umkehrfunktion.',
+   themen=['Exponentialfunktion', 'Logarithmusfunktion', 'Wachstum und Zerfall', 'Halbwertszeit', 'Sättigung', 'e-Funktion', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/trigonometrische-funktionen.html': dict(
+   ort='Lernpfad · Trigonometrische Funktionen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Trigonometrische Funktionen (SP 3.5): Aufgaben mit Lösungsweg',
+   beschreibung='Übungsaufgaben zu Sinus, Cosinus und Tangens: Einheitskreis, Graphen zeichnen und lesen, Schwingungen, Gleichungen. Mit Resultat und ganzem Lösungsweg.',
+   themen=['Sinusfunktion', 'Cosinusfunktion', 'Tangensfunktion', 'Amplitude und Periode', 'harmonische Schwingung', 'trigonometrische Gleichungen', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',

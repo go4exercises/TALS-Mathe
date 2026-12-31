@@ -96,7 +96,7 @@ abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-
 .lpf-schritt:last-child { border-bottom: none; }
 .lpf-schritt > div { min-width: 0; overflow-x: auto; overflow-y: hidden; }
 .lpf-schritt .lpf-bst { color: var(--gruen); }
-.lpf-schritt mjx-container[display="true"] { margin: 7px 0 !important; text-align: left !important; }
+.lpf-schritt mjx-container[display="true"] { margin: 7px 0 !important; padding-bottom: 1px; text-align: left !important; }
 .lpf-fazit { font-weight: 600; color: var(--gruen); }
 .lpf-rechner { display: inline-block; font-size: 0.92rem; }
 .lpf-rechner code { background: var(--weiss); overflow-wrap: anywhere; }
@@ -278,7 +278,9 @@ def link(text, ziel, wo):
 
 
 def binden(t):
-    return km.binden(t).replace('class="km-nb"', 'class="lpf-nb"')
+    t = km.binden(t).replace('class="km-nb"', 'class="lpf-nb"')
+    # «x-Achse»: nach der Formel (ein SVG) dürfte die Zeile sonst vor dem Bindestrich brechen
+    return re.sub(r'(?<!\\)(\\\((?:(?!\\\)).)*\\\))(-[A-ZÄÖÜa-zäöü]+)', r'<span class="lpf-nb">\1\2</span>', t)
 
 
 def zahl(n, wort):

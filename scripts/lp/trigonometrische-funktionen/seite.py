@@ -495,6 +495,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1, 2; G2 → 1, 3; G3 → 2; G4 → 3; G5, G6 → 4; G7 → 5; G8 → 4, 5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s3-5">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/trigonometrische-funktionen.html">Lernpfad Trigonometrische Funktionen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''
