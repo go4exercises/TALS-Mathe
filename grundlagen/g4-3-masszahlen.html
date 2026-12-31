@@ -255,6 +255,10 @@ MathJax = {
   <div class="block-titel">🧭 Lieber geführt?</div>
   <p>Das <a href="../leitprogramme/masszahlen.html">Leitprogramm Datenanalyse: Masszahlen</a> führt in fünf Kapiteln mit Clips, Simulationen und Übungen von Mittelwert und Median bis zur Wahl der passenden Masszahl (≈ 5–6 Lektionen).</p>
 </div>
+<div class="block block-tipp">
+  <div class="block-titel">✏️ Aufgaben zum Üben</div>
+  <p>Der <a href="../lernpfade/masszahlen.html">Lernpfad 4.3 Masszahlen</a> hat Aufgaben in vier Stufen, vom Mittelwert einer kurzen Liste bis zur begründeten Wahl der Masszahl, je mit Resultat und Lösungsweg.</p>
+</div>
 
 <h2 id="einstieg">Einstieg — Welche Klasse ist besser?</h2>
 
@@ -354,7 +358,7 @@ MathJax = {
     Schuhgrössen einer Klasse: 38, 39, 39, 40, 40, 40, 41, 42, 43.
     <br>Die Grösse <strong>40</strong> kommt dreimal vor — das ist der Modus.
   </div>
-  <p><strong>Wichtig:</strong> Der Modus ist das <em>einzige</em> Lagemass, das auch für <strong>kategoriale</strong> Daten funktioniert. Bei „Lieblingsfach" gibt es keinen Mittelwert — aber sehr wohl ein häufigstes Fach.</p>
+  <p><strong>Wichtig:</strong> Der Modus ist das <em>einzige</em> Lagemass, das auch für Daten <strong>ohne Reihenfolge</strong> funktioniert. Bei „Lieblingsfach" gibt es keinen Mittelwert und keinen Median — aber sehr wohl ein häufigstes Fach.</p>
 </div>
 
 <details class="minicheck">
@@ -375,12 +379,12 @@ MathJax = {
   Sie ist das einfachste Streumass. Nachteil: Sie hängt nur von den beiden Extremwerten ab und reagiert darum empfindlich auf einen einzigen <strong>Ausreisser</strong> — die Quartilsdifferenz (unten) ist in solchen Fällen robuster. Beispiel: Werte \(2\) bis \(14\) ergeben \(R = 14 - 2 = 12\).
 </div>
 
-<h3>Standardabweichung \(s\)</h3>
+<h3 id="standardabweichung">Standardabweichung \(s\)</h3>
 
 <div class="block block-def"><div class="block-titel">📘 Definition (empirische Standardabweichung)</div>
   Die <strong>Standardabweichung</strong> misst die typische Streuung der Werte um den Mittelwert — als quadratisches Mittel der Abweichungen:
   \[s = \sqrt{\dfrac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}\]
-  Das Quadrat in der Klammer heisst <em>Varianz</em> \(s^2\). Die Wurzel bringt die Einheit zurück (z. B. Punkte statt Punkte²).
+  Der Ausdruck unter der Wurzel heisst <em>Varianz</em> \(s^2\). Die Wurzel bringt die Einheit zurück (z. B. Punkte statt Punkte²).
 </div>
 
 <div class="block block-bsp"><div class="block-titel">🟢 Beispiel — Klasse A händisch</div>
@@ -411,7 +415,7 @@ MathJax = {
   <p>Messwerte auf dem Zahlenstrahl verschieben und Schritt für Schritt sehen, woher die Formel kommt: warum man die Abweichungen quadriert, was \(s^2\) als Fläche bedeutet und wie ein Ausreisser \(R\), \(\text{QD}\) und \(s\) verändert. <a href="../simulationen/standardabweichung.html">Zur Simulation →</a></p>
 </div>
 
-<h3>Quartile und Quartilsdifferenz <a class="quer" href="g4-2-diagramme.html">↗ 4.2</a></h3>
+<h3 id="quartile">Quartile und Quartilsdifferenz <a class="quer" href="g4-2-diagramme.html">↗ 4.2</a></h3>
 
 <div class="block block-def"><div class="block-titel">📘 Definition — Quartile</div>
   Die <strong>Quartile</strong> Q<sub>1</sub>, Q<sub>2</sub>, Q<sub>3</sub> teilen die <em>sortierte</em> Stichprobe in vier gleich grosse Teile:
@@ -505,6 +509,33 @@ MathJax = {
 </div>
 
 
+<h3 id="haeufigkeitstabelle">Masszahlen aus einer Häufigkeitstabelle</h3>
+
+<div class="block block-def">
+  <div class="block-titel">📘 Jeder Wert zählt so oft, wie er vorkommt</div>
+  <p>Für die Summe rechnest du Wert mal Anzahl. Geteilt wird durch die Anzahl aller Werte \(n\), nicht durch die Anzahl Zeilen. Für Median und Quartile zählst du die Anzahlen der Reihe nach zusammen, bis die gesuchte Position erreicht ist.</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel: defekte Lampen in 20 Kisten</div>
+  <table class="ftb-tabelle" style="margin-top:6px">
+    <thead><tr><th>Defekte Lampen</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+    <tbody><tr><td>Anzahl Kisten</td><td>3</td><td>8</td><td>5</td><td>4</td></tr></tbody>
+  </table>
+  <p style="margin-top:8px"><strong>Mittelwert:</strong></p>
+  \[\bar{x} = \frac{0 \cdot 3 + 1 \cdot 8 + 2 \cdot 5 + 3 \cdot 4}{20} = \frac{30}{20} = 1.5\]
+  <p><strong>Median:</strong> Die Positionen 10 und 11 liegen beide beim Wert 1, denn \(3 + 8 = 11\). Also \(\tilde{x} = 1\).</p>
+  <p><strong>Standardabweichung:</strong> Auch jede quadrierte Abweichung zählt mal ihre Anzahl.</p>
+  \[3 \cdot (-1.5)^2 + 8 \cdot (-0.5)^2 + 5 \cdot 0.5^2 + 4 \cdot 1.5^2 = 19\]
+  \[s = \sqrt{\frac{19}{20 - 1}} = 1\]
+</div>
+
+<div class="block block-tipp" style="margin-top:10px">
+  <div class="block-titel">💡 Nur Klassen bekannt? Mit den Klassenmitten rechnen</div>
+  <p>Fehlen die genauen Werte, nimmst du für jeden Wert die Mitte seiner Klasse. Das Ergebnis ist eine Näherung. Beispiel: 4 Werte in \([0; 10[\), 10 Werte in \([10; 20[\) und 6 Werte in \([20; 30[\) geben</p>
+  \[\bar{x} \approx \frac{4 \cdot 5 + 10 \cdot 15 + 6 \cdot 25}{20} = \frac{320}{20} = 16\]
+</div>
+
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Streumasse</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Spannweite der Werte 2 bis 14 ist …</p><ul class="mc-optionen"><li data-opt="A">\(12\)</li><li data-opt="B">\(14\)</li><li data-opt="C">\(16\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> \(R = x_{\max} - x_{\min} = Q_4 - Q_0 = 14 - 2 = 12\).</div></details></div>
@@ -539,6 +570,11 @@ MathJax = {
   noch um eine Datenpunkt-Position abweichen. Für Schul-Rechnungen ist die hier gelernte
   Methode verbindlich; wer Excel-Ergebnisse vergleicht, sollte die Methodik-Differenz
   kennen.</p>
+</div>
+
+<div class="block block-tipp" style="margin-bottom:10px">
+  <div class="block-titel">💡 Kann das stimmen?</div>
+  <p>Mittelwert und Median liegen nie unter dem kleinsten und nie über dem grössten Wert. Die Standardabweichung ist nie negativ und nie grösser als die Spannweite.</p>
 </div>
 
 <div class="block block-tipp">

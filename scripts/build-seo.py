@@ -554,6 +554,18 @@ SEITEN = {
    titel='Lernpfad Grundlagen (GF 4.1): Aufgaben mit Lösungsweg',
    beschreibung='25 Übungsaufgaben mit Lösungsweg zur Datenanalyse: Grundbegriffe, Rang, Häufigkeiten, Formeln der Tabellenkalkulation, Datengewinnung und Datenqualität.',
    themen=['Grundgesamtheit', 'Stichprobe', 'Urliste und Rang', 'Merkmalstypen', 'Tabellenkalkulation', 'Datenqualität', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/masszahlen.html': dict(
+   ort='Lernpfad · 4.3 Masszahlen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Masszahlen (GF 4.3): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad Masszahlen: 37 Aufgaben mit 109 Teilaufgaben zu Mittelwert, Median, Modus, Quartilen und Standardabweichung, je mit Resultat und Lösungsweg.',
+   themen=['Mittelwert', 'Median', 'Modus', 'Quartilsdifferenz', 'Standardabweichung', 'Ausreisser', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/quadratische-funktionen.html': dict(
+   ort='Lernpfad · 3.3 Quadratische Funktionen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Quadratische Funktionen (GF 3.3): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad Quadratische Funktionen: 42 Aufgaben mit 121 Teilaufgaben und Lösungsweg zu Scheitelform, Nullstellen, Tangenten, Parabelgleichung und Extremwerten.',
+   themen=['Parabel', 'Scheitelform', 'Nullstellen', 'Diskriminante', 'Parabelgleichung aufstellen', 'Extremwertaufgaben', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',

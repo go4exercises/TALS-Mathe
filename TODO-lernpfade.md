@@ -49,10 +49,10 @@ Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfa
 - [x] 2.3 Lineare Gleichungssysteme
 - [x] 3.1 Grundlagen
 - [x] 3.2 Lineare Funktionen
-- [ ] 3.3 Quadratische Funktionen
+- [x] 3.3 Quadratische Funktionen
 - [x] 4.1 Grundlagen
 - [ ] 4.2 Diagramme
-- [ ] 4.3 Masszahlen
+- [x] 4.3 Masszahlen
 - [ ] 5.1 Grundlagen
 - [ ] 5.2 Planimetrie
 - [ ] 5.3 Trigonometrische Berechnungen
