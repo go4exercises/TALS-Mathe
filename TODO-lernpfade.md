@@ -1,6 +1,6 @@
 # TODO — Lernpfade und Nachrechnen der Aufgaben
 
-Stand 31.12.2026: Das Schwerpunktfach ist fertig (15 Lernpfade, 625 Aufgaben mit 1851 Teilaufgaben), offen sind Abschnitt 3 und 4.
+Stand 31.12.2026: Alle Lernpfade sind fertig, 18 im Grundlagenfach (673 Aufgaben mit 2066 Teilaufgaben) und 15 im Schwerpunktfach (625 mit 1851). Offen ist Abschnitt 4.
 Vorlage ist `lernpfade/logarithmen.html`; Verfahren: `HOWTO-lernpfade.md`.
 Erledigtes abhaken. Ist die Liste leer, wird die Datei gelöscht (sie steht in der Git-Geschichte).
 
@@ -32,7 +32,7 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 - [x] 4.3d Ebenen
 - [x] **1.3 Logarithmen nochmals gegen die Abschlussprüfungen gehalten** (31.12.2026): fünf Kernaufgaben ergänzt.
 
-## 3 · Grundlagenfach (18 Teilgebiete)
+## 3 · Grundlagenfach (18 Teilgebiete, erledigt am 31.12.2026)
 
 Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfahren.
 
@@ -57,7 +57,7 @@ Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfa
 - [x] 5.2 Planimetrie
 - [x] 5.3 Trigonometrische Berechnungen
 - [x] 5.4 Einheitskreis
-- [ ] 5.5 Trigonometrische Gleichungen
+- [x] 5.5 Trigonometrische Gleichungen
 
 ## 4 · Aufgaben unabhängig nachrechnen
 

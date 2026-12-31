@@ -442,6 +442,7 @@ ZUSATZSEITEN = [
     ('lernpfade/einheitskreis.html', 'ÜB', 'Lernpfad 5.4 Einheitskreis', 'thema'),
     ('lernpfade/planimetrie.html', 'ÜB', 'Lernpfad 5.2 Planimetrie', 'thema'),
     ('lernpfade/trigonometrische-berechnungen.html', 'ÜB', 'Lernpfad 5.3 Trigonometrische Berechnungen', 'thema'),
+    ('lernpfade/trigonometrische-gleichungen.html', 'ÜB', 'Lernpfad 5.5 Trigonometrische Gleichungen', 'thema'),
     ('lernpfade/logarithmen.html', 'ÜB', 'Lernpfad 1.3 Logarithmen', 'thema'),
     ('lernpfade/stereometrie.html', 'ÜB', 'Lernpfad 4.2 Stereometrie', 'thema'),
     ('lernpfade/vektorgeometrie.html', 'ÜB', 'Lernpfad 4.3 Zwei- und dreidimensionale Vektorgeometrie', 'thema'),

@@ -547,6 +547,7 @@ TEIL = [
            ('Mit der Arkusfunktion lösen', CL + 'g5-5-lp-arkus')],
     themenseite=[('Visualisierung am Einheitskreis', T5 + '#visualisierung'), ('Lösungsschemata', T5 + '#schemata'),
                  ('Zuerst umformen', T5 + '#umformen')]),
+   lernpfad=[('Lernpfad', 'lernpfade/trigonometrische-gleichungen.html#k1'), ('Anwendungen', 'lernpfade/trigonometrische-gleichungen.html#anwendungen')],
    uebergang=[('Aufgaben 1a bis 1e im Leitprogramm', L5 + '#k1'), ('Aufgaben 2a bis 2e im Leitprogramm', L5 + '#k2')],
    automatisieren=[('Einheitskreistrainer: Gleichungen', EKT + 'gleichung'), ('Zufallsübungen zu Kapitel 2', L5 + '#k2')],
    verknuepfen=[('Riesenrad: wann auf halber Höhe?', T5 + '#anim-riesenrad'),

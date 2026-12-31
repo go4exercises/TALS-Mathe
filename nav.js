@@ -159,13 +159,12 @@ function buildNav(cfg) {
       <li>Je Themenseite: interaktive Animationen, Aufgaben, Zusammenfassung, Druckseiten, Anki-Deck und externe Ressourcen</li>
       <li>Zu allen Themen: Leitprogramme und Clips</li>
       <li>Präsentationen, Werkzeuge (mit 40 Kurzserien) und Simulationen</li>
-      <li><a href="${prefix}lernpfade.html" class="meta-link">Lernpfade</a>: Übungsaufgaben zu einem Teilgebiet in vier Stufen mit Lösungsweg und Aufgabenblatt, zum ganzen Schwerpunktfach</li>
+      <li><a href="${prefix}lernpfade.html" class="meta-link">Lernpfade</a>: Übungsaufgaben zu einem Teilgebiet in vier Stufen mit Lösungsweg und Aufgabenblatt, zu allen Teilgebieten</li>
       <li>Nachschlagen: Glossar, Formelsammlung und Kompetenzmatrix mit Selbsteinschätzung</li>
       <li>Schwesterprojekt: <a href="https://physik.begreifbar.ch/" target="_blank" rel="noopener" class="meta-link">Physik begreifbar</a> — gleicher Aufbau für das Fach Physik</li>
     </ul>
     <div class="meta-sub">Ideen für den Ausbau</div>
     <ul>
-      <li>Lernpfade zum Grundlagenfach</li>
       <li>Englische Übersetzung für Immersionsunterricht</li>
       <li>Kapitelweise Moodle-Fragesammlungen</li>
       <li>Animierte Lösungen zu alten BM-Abschlussprüfungen</li>

@@ -59,22 +59,21 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
 - `kompetenzen.html` — **Kompetenzmatrix** (seit 28.12.2026, alle 97 Kompetenzen: 48 im Grundlagenfach, 49 im Schwerpunktfach, davon 10
   TALS-Ergänzung; Menü «Nachschlagen», Knopf neben dem Titel der Startseite). Zwei Teile: `#glf` (blau) und `#spf` (violett); `#tg-g3-2`
   zeigt ein Teilgebiet (Verweis «Meinen Stand einschätzen» auf Themenseite und im Leitprogramm), `#k-g3-2-1` eine Kompetenz. Je Kompetenz
-  Lernen, Üben («Lernpfad folgt»), Automatisieren, Verknüpfen, drei Stufen mit Prüfaufgabe und die Selbsteinschätzung (`localStorage`,
+  Lernen, Üben (Lernpfad), Automatisieren, Verknüpfen, drei Stufen mit Prüfaufgabe und die Selbsteinschätzung (`localStorage`,
   `tals-mathe-kompetenzen-v1`, Schlüssel nie umbenennen). **Generiert** zwischen den MATRIX- und AUSWAHL-Marken: gepflegt werden
   `scripts/kompetenzen_g1.py` bis `_g5.py` und `_s1.py` bis `_s4b.py` (Regeln in `kompetenzen_daten.py`, Bilder mit `kompetenzen_bild.py`), gebaut
   mit `python3 scripts/build-kompetenzen.py` (`--nur g4 VORSCHAU.html` prüft eine Datei für sich); der Pre-Flight prüft `--check`. Der Wortlaut kommt aus
   `.rlp-kompetenzen` der Themenseite. **Verstehen, Anwenden, Übertragen sind unsere Einteilung, nicht die des Lehrplans**: nie «Ziel des
   Lehrplans» oder «weiterführend» (Auftraggeber, 28.12.2026); braucht Stufe 3 eine weitere Kompetenz, nennt sie das Feld `verbindet`.
-- `lernpfade/` — seit 30.12.2026, 15 Seiten: alle Teilgebiete des Schwerpunktfachs (31.12.2026), Vorlage ist `logarithmen.html` (SP 1.3), das
-  Grundlagenfach folgt. **Anleitung `HOWTO-lernpfade.md`, was offen ist: `TODO-lernpfade.md`.** Übungsaufgaben je Kompetenz in vier Stufen (Kern, Vertiefung,
+- `lernpfade/` — seit 30.12.2026, 33 Seiten: alle Teilgebiete des Grundlagenfachs (18) und des Schwerpunktfachs (15), Vorlage ist `logarithmen.html` (SP 1.3). **Anleitung `HOWTO-lernpfade.md`, was offen ist: `TODO-lernpfade.md`.** Übungsaufgaben je Kompetenz in vier Stufen (Kern, Vertiefung,
   Zusatz, Anwendung), Resultat und Lösungsweg getrennt aufklappbar, Zuordnen und Richtig/Falsch anklickbar. Kern = Niveau der
   Schwerpunkt-Kurzserien, auch verknüpfende Aufgaben; Vertiefung geht darüber hinaus; beides sollen alle sicher können.
   Marke «oHm» nur, wo der Lehrplan «auch ohne Hilfsmittel» verlangt. Über den Aufgaben in einer Zeile: Auswahllisten für
   Niveau und Ordnung, Knopf «Aufgabenblatt drucken». Geordnet wird nach Kompetenz oder Teilkapitel (= Themen der Präsentation, aus dem
   Feld `lernen`; Anwendungen bleiben am Schluss), gedruckt die gewählte Ansicht ohne Lösungen, jede Aufgabe am Stück, danach Platz aus `platz()`. «Nachlesen» führt zur Präsentation
-  (dazu Themenseite), **nie zum Leitprogramm** (Konkurrenzangebot, Auftraggeber 30.12.2026). **Generiert**: gepflegt wird je Lernpfad `scripts/lernpfad_<kürzel>.py` (Felder im Kopf von `lernpfad_s1_3.py`), die Liste der fertigen in
+  (dazu Themenseite), im Grundlagenfach ohne Präsentation zum Abschnitt der Themenseite, **nie zum Leitprogramm** (Konkurrenzangebot, Auftraggeber 30.12.2026). **Generiert**: gepflegt wird je Lernpfad `scripts/lernpfad_<kürzel>.py` (Felder im Kopf von `lernpfad_s1_3.py`), die Liste der fertigen in
   `scripts/lernpfade_liste.py` (daraus auch die Übersicht `lernpfade.html`), Bilder aus `scripts/lernpfad_bild.py` und `lernpfad_raum.py` (Körper, Netze); gebaut mit `python3 scripts/build-lernpfade.py`, nachgerechnet mit `scripts/verify_lernpfade.py` (beide im Pre-Flight), im Browser durchgespielt mit `.claude/tools/pruef-lernpfad.mjs`. **Massstab für jede Aufgabe: Buchkapitel und Abschlussprüfungen** (Auftraggeber, 30.12.2026). **Titel = Name des Teilgebiets im RLP**, Nummer davor, bei Ergänzungen wie auf der Themenseite, nie eigene Namen (Auftraggeber, 31.12.2026); gilt auch für die Kompetenzmatrix und `tg=` in `build-seo.py`. Nie Zahlen
-  oder Wortlaut aus Lehrbüchern. In der Kompetenzmatrix ersetzt das Feld `lernpfad` den Eintrag «Lernpfad folgt».
+  oder Wortlaut aus Lehrbüchern. In der Kompetenzmatrix steht der Link im Feld `lernpfad`.
 - `kurzserien/` — seit 07.12.2026: 40 gemischte Serien mit Zeitlimit und zwei Übersichten, verlinkt aus
   `werkzeuge.html`, eigenes Aussehen; Einzelheiten am Ende von `werkzeuge/CLAUDE.md`. Nie «Prüfung» nennen.
 - **Einzelne Simulationen und Werkzeuge** (Zweck, Themen, Vorwahl, Besonderheiten) stehen in

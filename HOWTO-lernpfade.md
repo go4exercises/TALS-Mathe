@@ -31,7 +31,7 @@ Dass ein Trainer oder das Leitprogramm einen Aufgabentyp schon übt, ist kein Gr
 | **Anwendung** | Sachkontext, einfach / mittel / anspruchsvoll, mehrere Kompetenzen | 7 / 16 |
 
 - **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
-- **Mengen sind Richtwerte**, keine Vorgabe. Die 15 Lernpfade des Schwerpunktfachs haben 26 bis 57 Aufgaben mit 63 bis 182 Teilen, die meisten
+- **Mengen sind Richtwerte**, keine Vorgabe. Die 33 Lernpfade haben 25 bis 57 Aufgaben mit 63 bis 182 Teilen, die meisten
   100 bis 140; bei mehr prüfen, welche entbehrlich sind. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - Auch andere Formen als Rechnen: Richtig/Falsch mit Begründung, Zuordnen, Ordnen, Begründen, Ablesen.
 - **Abgrenzen**, was ins nächste Teilgebiet gehört (beim Piloten: Exponentialgleichungen gehören zu 2.2).

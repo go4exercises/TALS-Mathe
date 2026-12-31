@@ -493,6 +493,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2 → 1, 3, 4; G3 → 1, 3, 4; G4 → 2, 4; G5 → 2, 4; G6 → 3, 4; G7 → 2</p>
           <p>🎯 <a href="../kompetenzen.html#tg-g5-5">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/trigonometrische-gleichungen.html">Lernpfad 5.5 Trigonometrische Gleichungen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

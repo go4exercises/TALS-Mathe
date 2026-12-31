@@ -596,6 +596,12 @@ SEITEN = {
    titel='Lernpfad Trigonometrische Berechnungen (GF 5.3): Aufgaben mit Lösungsweg',
    beschreibung='Lernpfad zu trigonometrischen Berechnungen: 39 Aufgaben mit 105 Teilaufgaben und Lösungsweg zu Sinus, Cosinus, Tangens, Sinussatz, Cosinussatz und Fläche.',
    themen=['Trigonometrie', 'Sinussatz', 'Cosinussatz', 'rechtwinkliges Dreieck', 'Dreiecksfläche', 'Höhenwinkel', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/trigonometrische-gleichungen.html': dict(
+   ort='Lernpfad · 5.5 Trigonometrische Gleichungen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Trigonometrische Gleichungen (GF 5.5): Aufgaben mit Lösungsweg',
+   beschreibung='29 Aufgaben mit Lösungsweg zu trigonometrischen Gleichungen: zweite Lösung am Einheitskreis, exakte Werte, Rechner, Bogenmass, Intervalle und Anwendungen.',
+   themen=['trigonometrische Gleichung', 'zweite Lösung', 'Einheitskreis', 'Arkusfunktion', 'Lösungsmenge', 'Bogenmass', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',
