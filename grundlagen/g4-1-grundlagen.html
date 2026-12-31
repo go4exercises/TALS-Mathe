@@ -264,6 +264,10 @@ MathJax = {
   <div class="block-titel">🧭 Lieber geführt?</div>
   <p>Das <a href="../leitprogramme/datenanalyse-grundlagen.html">Leitprogramm Datenanalyse: Grundlagen</a> führt in vier Kapiteln von der Stichprobe über Urliste und Rangliste und die Formeln der Tabellenkalkulation bis zur Datenqualität — mit Clips, Simulationen zum Tüfteln, Übungen mit Rückmeldung und einem Gesamttest (≈ 4½ Lektionen).</p>
 </div>
+<div class="block block-tipp">
+  <div class="block-titel">✏️ Aufgaben zum Üben</div>
+  <p>Der <a href="../lernpfade/datenanalyse-grundlagen.html">Lernpfad 4.1 Grundlagen</a> hat Aufgaben in vier Stufen, von der Urliste bis zur Beurteilung einer Umfrage, je mit Resultat und Lösungsweg.</p>
+</div>
 
 
 <!-- ══ 2. EINSTIEG ══ -->
@@ -350,7 +354,7 @@ MathJax = {
   <p style="margin-top:8px">Im Klassenbeispiel oben: \(n = 22\). Deine eigene Urliste aus dem Einstieg hält die Werte in der Reihenfolge deiner Klicks fest. Damit alle mit denselben Zahlen arbeiten, rechnen wir im Folgenden mit dieser Beispiel-Urliste: <code>3, 5, 2, 4, 6, 3, 0, …</code>.</p>
 </div>
 
-<div class="block block-def" style="margin-top:10px">
+<div id="rang" class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Sortierte Liste und Rang</div>
   <p>Wird die Urliste der Grösse nach sortiert (aufsteigend), entsteht die <strong>sortierte Liste</strong> oder <em>Rangliste</em>. Der <strong>Rang</strong> eines Wertes ist seine Position in der sortierten Liste: der kleinste Wert hat Rang 1, der zweitkleinste Rang 2, und so weiter.</p>
 </div>
@@ -493,21 +497,22 @@ MathJax = {
   <li><strong>Sortieren, Filtern, Gruppieren.</strong> Die Operationen aus Schritt 2 des Workflows — Ordnen, Klassieren — sind eingebaut.</li>
 </ul>
 
-<div class="block block-bsp">
+<div id="tabellenformeln" class="block block-bsp">
   <div class="block-titel">🟢 Klassenumfrage in der Tabellenkalkulation</div>
   <div class="tk-demo">
-    <div class="tk-head"><div></div><div>A: Name</div><div>B: Lernzeit [h]</div><div>C: Sortiert</div></div>
-    <div class="tk-row"><div class="tk-rn">1</div><div>Anna</div><div>3</div><div>0</div></div>
-    <div class="tk-row"><div class="tk-rn">2</div><div>Ben</div><div>5</div><div>2</div></div>
-    <div class="tk-row"><div class="tk-rn">3</div><div>Clara</div><div>2</div><div>2</div></div>
-    <div class="tk-row"><div class="tk-rn">4</div><div>Dario</div><div>4</div><div>3</div></div>
+    <div class="tk-head"><div>1</div><div>A: Name</div><div>B: Lernzeit [h]</div><div>C: Sortiert</div></div>
+    <div class="tk-row"><div class="tk-rn">2</div><div>Anna</div><div>3</div><div>0</div></div>
+    <div class="tk-row"><div class="tk-rn">3</div><div>Ben</div><div>5</div><div>2</div></div>
+    <div class="tk-row"><div class="tk-rn">4</div><div>Clara</div><div>2</div><div>2</div></div>
+    <div class="tk-row"><div class="tk-rn">5</div><div>Dario</div><div>4</div><div>3</div></div>
     <div class="tk-row"><div class="tk-rn">…</div><div>…</div><div>…</div><div>…</div></div>
   </div>
   <p style="font-size:0.9rem;margin-top:8px">Spalte B enthält die Urliste. Spalte C entsteht durch Sortieren von B (in Excel: <code>=KKLEINSTE(B$2:B$23; ZEILE()-1)</code> oder einfach „Daten → Sortieren"). Aus Spalte C ist sofort der Rang ablesbar.</p>
+  <p style="font-size:0.9rem;margin-top:8px">Das Zeichen <code>$</code> hält beim Kopieren einer Formel fest, was direkt danach steht: <code>B$2</code> bleibt in Zeile 2, <code>$B$2</code> bleibt ganz gleich. Ohne <code>$</code> wandert der Bezug mit. <code>ZEILE()</code> liefert die Nummer der eigenen Zeile, <code>ZEILE()-1</code> also den Rang.</p>
 </div>
 
 <div class="block block-def" style="margin-top:14px">
-  <div class="block-titel">📘 Vier nützliche Tabellenkalkulations-Funktionen</div>
+  <div class="block-titel">📘 Nützliche Tabellenkalkulations-Funktionen</div>
   <table class="ftb-tabelle" style="margin-top:6px">
     <thead><tr><th>Funktion</th><th>Was sie tut</th><th>Beispiel</th></tr></thead>
     <tbody>
@@ -515,9 +520,11 @@ MathJax = {
       <tr><td style="font-style:italic">MITTELWERT(...)</td><td>arithmetisches Mittel</td><td>siehe Kapitel 4.3</td></tr>
       <tr><td style="font-style:italic">MEDIAN(...)</td><td>mittlerer Wert</td><td>siehe Kapitel 4.3</td></tr>
       <tr><td style="font-style:italic">KKLEINSTE(...; k)</td><td>k-kleinster Wert</td><td>Wert von Rang \(k\)</td></tr>
+      <tr><td style="font-style:italic">MIN(...), MAX(...)</td><td>kleinster und grösster Wert</td><td>Werte von Rang \(1\) und Rang \(n\)</td></tr>
+      <tr><td style="font-style:italic">ZÄHLENWENN(...; Kriterium)</td><td>zählt die Zellen, die ein Kriterium erfüllen</td><td>Häufigkeit; Kriterium <code>3</code>, <code>"Velo"</code> oder <code>"&lt;5"</code></td></tr>
     </tbody>
   </table>
-  <p style="font-size:0.85rem;margin-top:8px;color:var(--tinte-2)">Englisch: <code>COUNT</code>, <code>AVERAGE</code>, <code>MEDIAN</code>, <code>SMALL</code>. In Google Sheets identisch zu Excel.</p>
+  <p style="font-size:0.85rem;margin-top:8px;color:var(--tinte-2)">Englisch: <code>COUNT</code>, <code>AVERAGE</code>, <code>MEDIAN</code>, <code>SMALL</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNTIF</code>. In Google Sheets identisch zu Excel.</p>
 </div>
 
 <details class="minicheck">
@@ -534,6 +541,16 @@ MathJax = {
 
 <p>Eine Auswertung ist nur so gut wie die Daten, auf denen sie beruht. Bevor man rechnet, lohnt es sich zu fragen: <em>Sind diese Daten überhaupt aussagekräftig?</em> Zwei Fragen sind dabei zu unterscheiden: <em>Welche Personen / Objekte kommen in die Stichprobe?</em> (Stichproben-Design — Kriterien <strong>Repräsentativität</strong>, <strong>Stichprobenumfang</strong>, <strong>Verzerrung</strong>) und <em>Wie sauber wird gemessen?</em> (Mess-Setup — Kriterien <strong>Objektivität</strong>, <strong>Genauigkeit</strong>).</p>
 
+<div class="block block-def" style="margin-bottom:10px">
+  <div class="block-titel">📘 Woher die Daten kommen</div>
+  <ul style="margin-left:1.2em;margin-top:6px">
+    <li><strong>Befragung:</strong> Personen geben selbst Auskunft.</li>
+    <li><strong>Beobachtung:</strong> Es wird gezählt oder gemessen, was ohnehin geschieht.</li>
+    <li><strong>Experiment:</strong> Eine Bedingung wird gezielt verändert und ihre Wirkung gemessen.</li>
+    <li><strong>Vorhandene Daten:</strong> Sie wurden früher für einen anderen Zweck gesammelt.</li>
+  </ul>
+</div>
+
 <div class="block block-def">
   <div class="block-titel">📘 Repräsentativität</div>
   <p>Eine Stichprobe ist <strong>repräsentativ</strong>, wenn sie die Grundgesamtheit in den relevanten Eigenschaften annähernd widerspiegelt. Eine BM-Klasse aus dem Aargau ist nicht automatisch repräsentativ für „alle BM-Lernenden in der Schweiz" — Region, Schwerpunktfach und Klassengrösse können das Ergebnis verzerren.</p>
@@ -544,7 +561,7 @@ MathJax = {
   <p>Je grösser \(n\), desto kleiner sind zufällige Schwankungen. Bei \(n = 5\) kann ein einzelner Ausreisser den Mittelwert kippen; bei \(n = 500\) nicht mehr. Faustregel für Klassenumfragen: \(n \geq 30\) liefert verlässliche Tendenzen, darunter sind Aussagen mit Vorsicht zu geniessen.</p>
 </div>
 
-<div class="block block-def" style="margin-top:10px">
+<div id="verzerrung" class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Verzerrung (Bias)</div>
   <p>Eine Erhebung ist <strong>verzerrt</strong>, wenn die Methode der Datengewinnung selbst das Ergebnis beeinflusst. Klassische Quellen:</p>
   <ul style="margin-left:1.2em;margin-top:6px">
@@ -560,6 +577,16 @@ MathJax = {
   <ul style="margin-left:1.2em;margin-top:6px">
     <li><strong>Objektivität:</strong> Würde eine andere Person mit derselben Methode dieselben Werte messen? Eine Lehrperson, die mündlich nach Lernzeiten fragt, beeinflusst die Antworten anders als ein anonymer Fragebogen — die Erhebung ist <em>nicht objektiv</em>.</li>
     <li><strong>Genauigkeit (Messpräzision):</strong> Passt die Messpräzision zum Zweck? Körpergrössen werden auf cm gemessen, nicht auf 0.1 mm — das wäre unverhältnismässig genau und täuscht eine Präzision vor, die das Massband nicht liefert. Umgekehrt sind „grob 1.6 m" oder „1.8 m" zu unscharf, wenn man Quartile berechnen will.</li>
+  </ul>
+</div>
+
+<div class="block block-def" style="margin-top:10px">
+  <div class="block-titel">📘 Vier Arten von Fehlern</div>
+  <ul style="margin-left:1.2em;margin-top:6px">
+    <li><strong>Zufälliger Fehler:</strong> Die Werte schwanken bei jeder Messung ein wenig, nach oben und nach unten.</li>
+    <li><strong>Systematischer Fehler:</strong> Das Gerät oder die Methode verschiebt alle Werte in dieselbe Richtung.</li>
+    <li><strong>Übertragungsfehler:</strong> Ein Wert wird falsch notiert oder abgetippt.</li>
+    <li><strong>Fälschung:</strong> Jemand verändert oder entfernt Daten mit Absicht.</li>
   </ul>
 </div>
 

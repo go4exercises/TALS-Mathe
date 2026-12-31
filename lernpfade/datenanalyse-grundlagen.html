@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lernpfad 4.1 Grundlagen — Mathe begreifbar</title>
+<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<meta name="description" content="25 Übungsaufgaben mit Lösungsweg zur Datenanalyse: Grundbegriffe, Rang, Häufigkeiten, Formeln der Tabellenkalkulation, Datengewinnung und Datenqualität.">
+<meta name="author" content="Raphael Arnold Kohler">
+<link rel="canonical" href="https://mathe.begreifbar.ch/lernpfade/datenanalyse-grundlagen.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mathe begreifbar">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Lernpfad Grundlagen (GF 4.1): Aufgaben mit Lösungsweg">
+<meta property="og:description" content="25 Übungsaufgaben mit Lösungsweg zur Datenanalyse: Grundbegriffe, Rang, Häufigkeiten, Formeln der Tabellenkalkulation, Datengewinnung und Datenqualität.">
+<meta property="og:url" content="https://mathe.begreifbar.ch/lernpfade/datenanalyse-grundlagen.html">
+<meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://mathe.begreifbar.ch/lernpfade/datenanalyse-grundlagen.html#inhalt",
+   "url": "https://mathe.begreifbar.ch/lernpfade/datenanalyse-grundlagen.html",
+   "name": "Lernpfad Grundlagen (GF 4.1): Aufgaben mit Lösungsweg",
+   "description": "25 Übungsaufgaben mit Lösungsweg zur Datenanalyse: Grundbegriffe, Rang, Häufigkeiten, Formeln der Tabellenkalkulation, Datengewinnung und Datenqualität.",
+   "inLanguage": "de-CH",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
+   "creator": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "publisher": {
+    "@type": "Person",
+    "name": "Raphael Arnold Kohler"
+   },
+   "dateModified": "2026-08-02",
+   "isPartOf": {
+    "@id": "https://mathe.begreifbar.ch/#website"
+   },
+   "about": [
+    {
+     "@type": "DefinedTerm",
+     "name": "Grundgesamtheit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Stichprobe"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Urliste und Rang"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Merkmalstypen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Tabellenkalkulation"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Datenqualität"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Aufgaben mit Lösungen"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Lernpfad"
+    }
+   ],
+   "keywords": "Grundgesamtheit, Stichprobe, Urliste und Rang, Merkmalstypen, Tabellenkalkulation, Datenqualität, Aufgaben mit Lösungen, Lernpfad",
+   "learningResourceType": "Aufgabensammlung",
+   "educationalLevel": "Sekundarstufe II — Berufsmaturität (Schweiz)",
+   "typicalAgeRange": "16-20",
+   "audience": {
+    "@type": "EducationalAudience",
+    "educationalRole": [
+     "student",
+     "teacher"
+    ]
+   },
+   "interactivityType": "active"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://mathe.begreifbar.ch/#website",
+   "url": "https://mathe.begreifbar.ch/",
+   "name": "Mathe begreifbar"
+  }
+ ]
+}
+</script>
+<!-- SEO:ENDE -->
+<link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../style.css">
+<!-- Diese Seite ist generiert: scripts/build-lernpfade.py aus scripts/lernpfad_g4_1.py. Nicht von Hand ändern. -->
+<script>
+MathJax = {
+  tex: { inlineMath:[['\\(','\\)']], displayMath:[['\\[','\\]']], packages:{'[+]':['boldsymbol']} },
+  svg: { fontCache:'global', scale:1.05 },
+  loader: { load:['[tex]/boldsymbol'] },
+  // Resultate und Lösungswege setzt das Seitenskript beim ersten Öffnen
+  options: { skipHtmlTags:['script','noscript','style','textarea','code'], ignoreHtmlClass:'lpf-zu' }
+};
+</script>
+<script src="../vendor/mathjax/tex-svg.js"></script>
+<style>
+.lpf-anleitung { background: var(--weiss); border: 1px solid var(--linie); border-radius: 10px; padding: 14px 18px; margin: 16px 0; }
+.lpf-anleitung > :last-child { margin-bottom: 0; }
+.lpf-anleitung > summary { display: flex; align-items: center; cursor: pointer; list-style: none; }
+.lpf-anleitung > summary::-webkit-details-marker { display: none; }
+.lpf-anleitung > summary::after { content: '▸'; margin-left: auto; color: var(--blau); transition: transform 0.15s ease; }
+.lpf-anleitung[open] > summary::after { transform: rotate(90deg); }
+.lpf-anleitung > summary:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 4px; }
+.content .lpf-anleitung h2 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; } .lpf-anleitung[open] > summary { margin-bottom: 10px; }
+.lpf-tafel:not([hidden]) { display: table !important; }
+.lpf-tafel { width: 100%; border-collapse: collapse; background: var(--weiss); border: 1px solid var(--linie); margin: 16px 0 6px; font-size: 0.9rem; }
+.lpf-tafel th, .lpf-tafel td { padding: 8px 10px; border-bottom: 1px solid var(--linie); text-align: center; vertical-align: top; }
+.lpf-tafel thead th { background: var(--blau-hell); color: var(--blau); font-weight: 700; }
+.lpf-tafel th:first-child { text-align: left; font-weight: 600; }
+.lpf-tafel small { display: block; white-space: nowrap; color: var(--tinte-2); font-weight: 400; }
+.lpf-wortlaut { color: var(--tinte-2); font-size: 0.95rem; }
+.lpf-links { background: var(--weiss); border-left: 4px solid var(--blau-rand); border-radius: 6px; padding: 8px 14px; margin: 10px 0 16px; font-size: 0.92rem; }
+.lpf-links b { color: var(--blau); margin-right: 4px; }
+.content h3.lpf-stufe { margin-top: 30px; }
+.lpf-stufe small { font-family: var(--sans); font-weight: 400; font-size: 0.85rem; color: var(--tinte-2); margin-left: 6px; }
+.lpf-aufg.block { background: var(--weiss); box-shadow: var(--s); scroll-margin-top: 66px; font-size: 1rem; }
+.lpf-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 8px; }
+.lpf-kopf h4 { margin: 0; font-size: 1.05rem; flex: 1 1 200px; color: var(--tinte); }
+.lpf-nr { font-family: var(--mono); font-size: 0.82rem; font-weight: 700; background: var(--orange); color: #fff; border-radius: 5px; padding: 2px 8px; }
+.lpf-marke { font-size: 0.78rem; border: 1px solid var(--linie); border-radius: 12px; padding: 1px 9px; color: var(--tinte-2); white-space: nowrap; }
+abbr.lpf-marke { text-decoration: none; cursor: help; border-color: var(--gruen-rand); color: var(--gruen); font-weight: 600; }
+.lpf-teile { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px 22px; margin: 10px 0 14px; padding: 0; }
+.lpf-teile.lpf-lang { grid-template-columns: minmax(0, 1fr); }
+.lpf-teil { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; min-width: 0; }
+.lpf-bst { font-weight: 700; color: var(--orange); }
+.lpf-text, .lpf-res { min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.lpf-res { grid-column: 2; color: var(--gruen); font-weight: 600; padding-top: 6px; }
+.lpf-res[hidden], .lpf-weg[hidden] { display: none; }
+.content ul.lpf-auswahl:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 8px 0 14px; padding: 0; }
+.content .lpf-auswahl li { margin: 0; padding: 0; }
+.lpf-wahl, .lpf-platz { font: 600 0.92rem var(--sans); min-height: 40px; padding: 4px 13px; border: 1.5px solid var(--orange-rand); border-radius: 8px; background: var(--orange-hell); color: var(--tinte); cursor: pointer; }
+.lpf-platz { border-style: dashed; background: var(--weiss); color: var(--tinte-2); }
+.lpf-platz[aria-expanded="true"] { border-color: var(--orange); color: var(--orange); }
+.lpf-wahl:hover, .lpf-platz:hover { border-color: var(--orange); }
+.lpf-wahl:focus-visible, .lpf-platz:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
+.lpf-wahl[aria-disabled="true"], .lpf-platz[aria-disabled="true"] { cursor: default; opacity: 0.55; }
+.lpf-wahl.lpf-ja, .lpf-platz.lpf-ja { border: 1.5px solid var(--gruen); background: var(--gruen-hell); color: var(--gruen); opacity: 1; }
+.lpf-wahl.lpf-nein { border-color: var(--rot); background: var(--rot-hell); color: var(--rot); opacity: 1; }
+.lpf-ja::after { content: ' ✓'; } .lpf-nein::after { content: ' ✗'; }
+.lpf-antwort, .lpf-teil .lpf-wahlfeld { grid-column: 2; }
+.lpf-antwort { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.lpf-stand { font-size: 0.92rem; color: var(--tinte-2); }
+.content p.lpf-stand { margin: 0 0 8px; min-height: 1.5em; }
+.lpf-knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.lpf-knopf { font: 600 0.9rem var(--sans); min-height: 40px; padding: 6px 15px; border-radius: 8px; border: 1.5px solid var(--gruen); background: var(--weiss); color: var(--gruen); cursor: pointer; }
+.lpf-knopf:hover { background: var(--gruen-hell); }
+.lpf-knopf[aria-expanded="true"] { background: var(--gruen); color: #fff; }
+.lpf-knopf:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
+.lpf-nachlesen { font-size: 0.86rem; color: var(--tinte-2); margin-left: auto; }
+.lpf-weg { background: var(--gruen-hell); border-radius: 8px; padding: 6px 14px; margin-top: 12px; }
+.lpf-schritt { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--gruen-rand); }
+.lpf-schritt:last-child { border-bottom: none; }
+.lpf-schritt > div { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.lpf-schritt .lpf-bst { color: var(--gruen); }
+.lpf-schritt mjx-container[display="true"] { margin: 7px 0 !important; padding-bottom: 1px; text-align: left !important; }
+.lpf-schritt mjx-container[display="true"]:has([data-mml-node="mtable"]) { margin: 12px 0 !important; }
+.lpf-fazit { font-weight: 600; color: var(--gruen); }
+.lpf-rechner { display: inline-block; font-size: 0.92rem; }
+.lpf-rechner code { background: var(--weiss); overflow-wrap: anywhere; }
+.lpf-nb { white-space: nowrap; }
+.lpf-karo { display: none; }
+.lpf-bild { display: block; width: 100%; max-width: 620px; margin: 8px 0; }
+.lpf-leiste { display: flex; gap: 8px; margin: 12px 0 6px; }
+.lpf-leiste select, .lpf-druck { font: 600 0.9rem var(--sans); min-height: 40px; min-width: 0; border: 1.5px solid var(--blau); border-radius: 8px; background: var(--weiss); color: var(--blau); cursor: pointer; }
+.lpf-leiste select { padding: 4px 8px; } .lpf-druck { padding: 4px 14px; white-space: nowrap; } .lpf-druck b { display: none; font-weight: 600; }
+.lpf-leiste select:hover, .lpf-druck:hover { background: var(--blau-hell); }
+.lpf-leiste select:focus-visible, .lpf-druck:focus-visible { outline: 3px solid var(--blau-rand); outline-offset: 2px; }
+.lpf-druckkopf, .lpf-tafel[hidden], .lpf-abschnitt[hidden] { display: none !important; }
+.lpf-gruppe[hidden], .lpf-leer > :not(h2) { display: none; }
+.lpf-leer::after { content: 'Auf diesem Niveau gibt es hier keine Aufgaben.'; color: var(--tinte-2); }
+@media (max-width: 600px) {
+  .lpf-tafel { font-size: 0.8rem; } .lpf-tafel th, .lpf-tafel td { padding: 6px 4px; }
+  .lpf-nachlesen { margin-left: 0; flex-basis: 100%; }
+  .lpf-leiste { gap: 6px; } .lpf-leiste select, .lpf-druck { font-size: 0.82rem; padding: 4px 6px; } .lpf-leiste select { flex: 1 1 auto; } .lpf-druck span { display: none; } .lpf-druck b { display: inline; }
+}
+@media (max-width: 345px) { .lpf-leiste select, .lpf-druck { font-size: 0.7rem; padding: 4px 3px; } }
+@media (min-width: 601px) { .lpf-tafel small { display: inline; margin-left: 8px; } .lpf-tafel th, .lpf-tafel td { padding: 5px 10px; } }
+@page { size: A4; margin: 14mm 15mm 16mm; @bottom-right { content: counter(page) ' / ' counter(pages); font: 9pt sans-serif; } }
+@media print {
+  #nav-root, .lpf-knoepfe, .lpf-leiste, .toc-wrap { display: none !important; }
+  .lpf-aufg.block { box-shadow: none; } mjx-container svg g { stroke: none; }   /* sonst druckt der Rand der Breite 0 die Formeln fett */
+  /* Aufgabenblatt (Knopf «Aufgabenblatt drucken»): gewählte Ansicht ohne Lösungen, unter jeder Aufgabe Platz (--platz) */
+  body.lpf-blatt { background: #fff; font-size: 10.5pt; }
+  .lpf-blatt .site-footer, .lpf-blatt .content > :not(.lpf-abschnitt):not(.lpf-druckkopf), .lpf-blatt .lpf-leer,
+  .lpf-blatt .lpf-abschnitt > p, .lpf-blatt .lpf-wortlaut, .lpf-blatt .lpf-links, .lpf-blatt .lpf-stufe small, .lpf-blatt .lpf-res, .lpf-blatt .lpf-weg,
+  .lpf-blatt .lpf-stand { display: none !important; }
+  .lpf-blatt .lpf-karo { display: block; width: 100%; margin: 3mm 0 0; border: 0.6px solid #b9b4a8; border-width: 0 0.6px 0.6px 0; }
+  .lpf-blatt > div:has(> .content), .lpf-blatt .content { display: block; max-width: none; width: auto; margin: 0; padding: 0; }
+  .lpf-blatt .lpf-druckkopf { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: 2mm 8mm; border-bottom: 1.5px solid var(--tinte); padding-bottom: 3mm; }
+  .lpf-druckkopf strong { font: 700 17pt var(--serif); } .lpf-druckkopf div { flex-basis: 100%; font-size: 8.3pt; }
+  .lpf-blatt .content h2 { font-size: 14pt; margin: 7mm 0 2mm; } .lpf-blatt .content h3.lpf-stufe { font-size: 12pt; margin: 4mm 0 2mm; }
+  .lpf-blatt h2, .lpf-blatt h3 { break-after: avoid; }
+  /* Die ganze Aufgabe am Stück, danach der Platz: die ersten 45 mm bleiben bei der Aufgabe, der Rest darf auf die nächste Seite laufen */
+  .lpf-blatt .lpf-frage { break-inside: avoid; padding-bottom: min(var(--platz), 45mm); }
+  .lpf-blatt .lpf-aufg::after { content: ''; display: block; height: max(0mm, var(--platz) - 45mm); }
+  .lpf-blatt .lpf-aufg.block { border: 0; border-top: 1px solid var(--linie); border-radius: 0; margin: 0; padding: 4mm 0 0; font-size: 10.5pt; }
+  .lpf-blatt .lpf-nr { background: none; color: var(--tinte); border: 1px solid var(--tinte); } .lpf-blatt .lpf-bst { color: var(--tinte); }
+  .lpf-blatt .lpf-teile { grid-template-columns: repeat(auto-fill, minmax(52mm, 1fr)); gap: 2.5mm 6mm; margin: 2mm 0 0; }
+  .lpf-blatt .lpf-lang:not(:has(.lpf-platz)) { grid-template-columns: minmax(0, 1fr); }
+  .lpf-blatt .lpf-text { overflow: visible; } .lpf-blatt .lpf-antwort { gap: 7mm; }
+  .lpf-blatt .lpf-wahl { border: 0; background: none; color: var(--tinte); opacity: 1; padding: 0; min-height: 0; font-weight: 400; }
+  .lpf-blatt .lpf-wahl::after, .lpf-blatt .lpf-platz::after { content: none; }
+  /* Zuordnen: die Auswahl steht einmal über den Teilaufgaben, bei jeder Teilaufgabe eine leere Linie */
+  .lpf-blatt .content ul.lpf-auswahl { display: flex; gap: 2mm 3mm; margin: 2mm 0 3mm; }
+  .lpf-blatt .lpf-auswahl .lpf-wahl { border: 1px solid var(--linie); border-radius: 1.5mm; padding: 0.8mm 2.5mm; }
+  .lpf-blatt .lpf-platz { border: 0; border-bottom: 1px solid var(--tinte); border-radius: 0; background: none; color: transparent; width: 60mm; height: 6mm; min-height: 0; padding: 0; overflow: hidden; opacity: 1; }
+  .lpf-blatt abbr.lpf-marke { color: var(--tinte); border-color: var(--tinte); }
+  .lpf-blatt .lpf-antwort .lpf-wahl::before { content: ''; display: inline-block; width: 3.4mm; height: 3.4mm; border: 1px solid var(--tinte); margin-right: 2mm; vertical-align: -0.5mm; }
+}
+</style>
+</head>
+<body>
+<div id="nav-root"></div>
+<div class="page-wrap">
+<main class="content">
+
+<div class="page-titel">
+  <div class="pt-bereich">Grundlagenfach · Teilgebiet 4.1 · Üben</div>
+  <h1 class="pt-h1">Lernpfad 4.1 Grundlagen</h1>
+</div>
+
+<p class="lead">25 Aufgaben mit 83 Teilaufgaben, von den Grundbegriffen über Formeln in der Tabellenkalkulation bis zur Beurteilung einer Erhebung. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg.</p>
+
+<details class="lpf-anleitung">
+  <summary><h2 id="anleitung">So arbeitest du</h2></summary>
+  <p>Löse zuerst die <strong>Kernaufgaben</strong>, in jeder Aufgabe von a) an. Vergleiche mit «Resultat». Stimmt etwas nicht, suche den Fehler zuerst selbst und öffne dann «Ganzer Lösungsweg». Bei «Richtig oder falsch» und beim Zuordnen tippst du die Antwort an und siehst sofort, ob sie stimmt.</p>
+  <p>Danach folgen <strong>Vertiefung</strong> und <strong>Anwendungsaufgaben</strong>. Die Kern- und Vertiefungsaufgaben solltest du alle sicher können. Der <strong>Zusatz</strong> ist freiwillig. Unter der Übersicht wählst du, welche Aufgaben du siehst und wie sie geordnet sind. Diese Auswahl kannst du auch als Aufgabenblatt drucken, ohne Lösungen und mit Platz zum Lösen. Für ein PDF wählst du im Druckfenster «Als PDF speichern».</p>
+  <p>Die Niveaus ordnen die Aufgaben. Sie sind eine andere Einteilung als Verstehen, Anwenden und Übertragen in der <a href="../kompetenzen.html#tg-g4-1">Kompetenzmatrix</a>.</p>
+  <p>Taschenrechner und Formelsammlung sind erlaubt, ausser der Auftrag sagt etwas anderes.</p>
+  <p><strong>Vorwissen:</strong> Dezimalzahlen ordnen und mit Prozenten rechnen, zum Beispiel <span class="lpf-nb">\(\frac{6}{40} = 0.15 = 15\,\%\).</span> Unsicher? <a href="../grundlagen/g1-2-zahlen-grundoperationen.html">Themenseite 1.2 Zahlen und zugehörige Grundoperationen</a></p>
+  <p><strong>Neu im Thema?</strong> Beginne mit <a href="../grundlagen/g4-1-grundlagen.html">der Themenseite 4.1</a> und <a href="../grundlagen/g4-0-praxisbeispiel-bm2-klasse.html">dem Praxisbeispiel</a>. Unter «Nachlesen» führt jede Aufgabe zur passenden Stelle.</p>
+</details>
+<table class="lpf-tafel" data-sicht="komp">
+  <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th><th scope="col">Zusatz</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#k1">4.1-1 Grundbegriffe</a></th><td><a href="#k1-kern">22</a><small>35 min</small></td><td><a href="#k1-vertiefung">3</a><small>6 min</small></td><td>–</td></tr>
+    <tr><th scope="row"><a href="#k2">4.1-2 Tabellenkalkulation</a></th><td><a href="#k2-kern">16</a><small>30 min</small></td><td><a href="#k2-vertiefung">3</a><small>8 min</small></td><td>–</td></tr>
+    <tr><th scope="row"><a href="#k3">4.1-3 Datengewinnung und Datenqualität</a></th><td><a href="#k3-kern">21</a><small>35 min</small></td><td><a href="#k3-vertiefung">3</a><small>12 min</small></td><td><a href="#k3-zusatz">3</a><small>12 min</small></td></tr>
+    <tr><th scope="row"><a href="#anwendungen">Anwendungsaufgaben</a></th><td colspan="3"><a href="#anwendungen">12</a><small>45 min</small></td></tr>
+  </tbody>
+</table>
+<table class="lpf-tafel" data-sicht="teil" hidden>
+  <thead><tr><th scope="col">Teilaufgaben</th><th scope="col">Kern</th><th scope="col">Vertiefung</th><th scope="col">Zusatz</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="#thema-1">Teil 1: Grundgesamtheit und Stichprobe</a></th><td><a href="#t1-kern">5</a><small>8 min</small></td><td><a href="#t1-vertiefung">3</a><small>6 min</small></td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-2">Teil 2: Merkmale und ihre Typen</a></th><td><a href="#t2-kern">5</a><small>8 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-3">Teil 3: Urliste und Rang</a></th><td><a href="#t3-kern">6</a><small>10 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-4">Teil 4: Häufigkeiten</a></th><td><a href="#t4-kern">6</a><small>10 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-5">Teil 5: Daten in der Tabelle</a></th><td><a href="#t5-kern">3</a><small>6 min</small></td><td><a href="#t5-vertiefung">3</a><small>8 min</small></td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-6">Teil 6: Formeln der Tabellenkalkulation</a></th><td><a href="#t6-kern">13</a><small>24 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#thema-7">Teil 7: Daten gewinnen, Stichprobe auswählen</a></th><td><a href="#t7-kern">11</a><small>18 min</small></td><td><a href="#t7-vertiefung">3</a><small>12 min</small></td><td><a href="#t7-zusatz">3</a><small>12 min</small></td></tr>
+    <tr><th scope="row"><a href="#thema-8">Teil 8: Fragen, messen, notieren</a></th><td><a href="#t8-kern">10</a><small>17 min</small></td><td>–</td><td>–</td></tr>
+    <tr><th scope="row"><a href="#anwendungen">Anwendungsaufgaben</a></th><td colspan="3"><a href="#anwendungen">12</a><small>45 min</small></td></tr>
+  </tbody>
+</table>
+<div class="lpf-leiste">
+  <select id="lpf-niveau" aria-label="Niveau" autocomplete="off"><option value="alle" data-name="Alle">Alle Niveaus (25)</option><option value="kern" data-name="Kern">Kern (17)</option><option value="vertiefung" data-name="Vertiefung">Vertiefung (3)</option><option value="zusatz" data-name="Zusatz">Zusatz (1)</option><option value="anwendung" data-name="Anwendung">Anwendung (4)</option></select>
+  <select id="lpf-ordnung" aria-label="Aufgaben ordnen" autocomplete="off"><option value="komp" data-name="Kompetenz">Nach Kompetenz</option><option value="teil" data-name="Teilkapitel">Nach Teilkapitel</option></select>
+  <button type="button" class="lpf-druck" aria-label="Aufgabenblatt drucken"><span>Aufgabenblatt drucken</span><b>Drucken</b></button>
+</div>
+<div class="lpf-druckkopf"><strong>Lernpfad 4.1 Grundlagen</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span> · Lösungen: mathe.begreifbar.ch/lernpfade/datenanalyse-grundlagen.html</div></div>
+
+<div class="lpf-abschnitt" data-sicht="komp">
+<h2 id="k1" data-anker="k1">4.1-1 Grundbegriffe</h2>
+<p class="lpf-wortlaut"><strong>Kompetenz:</strong> Grundbegriffe der Datenanalyse (Grundgesamtheit, Urliste, Stichprobe, Stichprobenumfang, Rang) erklären</p>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#definition">Definitionen</a>, <a href="../grundlagen/g4-0-praxisbeispiel-bm2-klasse.html#begriffe">Praxisbeispiel: Urliste und Rang</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="k1-kern">
+<h3 class="lpf-stufe" id="k1-kern">Kernaufgaben <small>6 Aufgaben, 22 Teilaufgaben · etwa 35 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-k1" data-komp="k1-kern" data-teil="t1-kern" style="--platz:15mm" aria-labelledby="t-k1">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K1</span><h4 id="t-k1">Zuordnen: Wer, was, wie viele?</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-1</span></div>
+  <p>Eine Gemeinde hat \(380\) Hausanschlüsse für Trinkwasser. Sie will wissen, wie hart das Wasser in den Häusern ist, und lost \(24\) Anschlüsse aus. Dort wird die Wasserhärte gemessen. Am Anschluss Nr. \(117\) sind es \(21.5\,^\circ\text{fH}\) (französische Härtegrade). Ordne den richtigen Begriff zu. Ein Begriff bleibt übrig.</p>
+  <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0">Grundgesamtheit</button></li><li><button type="button" class="lpf-wahl" data-wert="1">Stichprobe</button></li><li><button type="button" class="lpf-wahl" data-wert="2">Stichprobenumfang</button></li><li><button type="button" class="lpf-wahl" data-wert="3">Merkmal</button></li><li><button type="button" class="lpf-wahl" data-wert="4">Ausprägung</button></li><li><button type="button" class="lpf-wahl" data-wert="5">Merkmalsträger</button></li></ul><p class="lpf-stand" role="status"></p></div>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">die \(24\) ausgelosten Anschlüsse</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu a) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Stichprobe</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">die \(380\) Anschlüsse der Gemeinde</div><div class="lpf-antwort" data-richtig="0"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu b) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Grundgesamtheit</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">die Wasserhärte</div><div class="lpf-antwort" data-richtig="3"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu c) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Merkmal</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">\(21.5\,^\circ\text{fH}\)</div><div class="lpf-antwort" data-richtig="4"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu d) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Ausprägung</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">der Anschluss Nr. \(117\)</div><div class="lpf-antwort" data-richtig="5"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu e) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Merkmalsträger</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#definition">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">An diesen Anschlüssen wird wirklich gemessen. Sie sind ein Teil aller Anschlüsse.<div class="lpf-fazit">Resultat: Stichprobe</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Über alle Häuser der Gemeinde will man etwas wissen, nicht nur über die ausgelosten.<div class="lpf-fazit">Resultat: Grundgesamtheit</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Das Merkmal ist die Eigenschaft, die an jedem Anschluss gemessen wird.<div class="lpf-fazit">Resultat: Merkmal</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Das ist der Wert, den das Merkmal bei einem bestimmten Anschluss annimmt.<div class="lpf-fazit">Resultat: Ausprägung</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">An diesem einzelnen Objekt wird das Merkmal gemessen.<br>Übrig bleibt der Stichprobenumfang. Er ist eine Zahl: <span class="lpf-nb">\(n = 24\).</span><div class="lpf-fazit">Resultat: Merkmalsträger</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k2" data-komp="k1-kern" data-teil="t2-kern" style="--platz:15mm" aria-labelledby="t-k2">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K2</span><h4 id="t-k2">Zuordnen: Merkmalstypen</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-1</span></div>
+  <p>Welcher Merkmalstyp liegt vor? Ein Typ darf mehrmals vorkommen.</p>
+  <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0">nominal</button></li><li><button type="button" class="lpf-wahl" data-wert="1">ordinal</button></li><li><button type="button" class="lpf-wahl" data-wert="2">diskret</button></li><li><button type="button" class="lpf-wahl" data-wert="3">stetig</button></li></ul><p class="lpf-stand" role="status"></p></div>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Holzart eines Bretts</div><div class="lpf-antwort" data-richtig="0"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu a) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">nominal</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Kraft, bei der ein Seil reisst, in \(\text{kN}\)</div><div class="lpf-antwort" data-richtig="3"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu b) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">stetig</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Energieklasse eines Kühlschranks (A bis G)</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu c) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">ordinal</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">Tischnummer in einem Restaurant</div><div class="lpf-antwort" data-richtig="0"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu d) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">nominal</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">e)</span><div class="lpf-text">Anzahl Fahrgäste in einem Bus</div><div class="lpf-antwort" data-richtig="2"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu e) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">diskret</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k2">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k2">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#darstellungen">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Fichte, Buche, Eiche: Das sind Kategorien ohne Reihenfolge.<div class="lpf-fazit">Resultat: nominal</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Eine Kraft wird gemessen. Zwischen zwei Werten sind immer weitere möglich.<div class="lpf-fazit">Resultat: stetig</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Die Klassen haben eine Reihenfolge, A ist sparsamer als B. Rechnen kann man damit nicht.<div class="lpf-fazit">Resultat: ordinal</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Die Zahl ist nur ein Name für den Tisch. Eine Summe oder ein Mittelwert von Tischnummern sagt nichts aus.<div class="lpf-fazit">Resultat: nominal</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">e)</span><div class="lpf-formeln">Personen werden gezählt. Zwischen zwei benachbarten Werten wie \(12\) und \(13\) gibt es keinen weiteren.<div class="lpf-fazit">Resultat: diskret</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k3" data-komp="k1-kern" data-teil="t3-kern" style="--platz:46mm" aria-labelledby="t-k3">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K3</span><h4 id="t-k3">Ladezeiten</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-1</span></div>
+  <p>An einer Schnellladesäule wurden die Ladezeiten von zwölf Elektroautos in Minuten notiert:<br><span class="lpf-nb">\(23\);</span>&ensp;<span class="lpf-nb">\(41\);</span>&ensp;<span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(27\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(52\);</span>&ensp;<span class="lpf-nb">\(30\);</span>&ensp;<span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(44\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;\(26\)<br>Der kleinste Wert hat Rang <span class="lpf-nb">\(1\).</span> Gleiche Werte belegen aufeinanderfolgende Ränge.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Schreib die Rangliste auf.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(23\);</span>&ensp;<span class="lpf-nb">\(26\);</span>&ensp;<span class="lpf-nb">\(27\);</span>&ensp;<span class="lpf-nb">\(30\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(41\);</span>&ensp;<span class="lpf-nb">\(44\);</span>&ensp;\(52\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Welche Ränge belegt der Wert <span class="lpf-nb">\(35\)?</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">die Ränge <span class="lpf-nb">\(7\),</span> \(8\) und \(9\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Ein dreizehntes Auto lädt \(29\) Minuten. Welchen Rang hat jetzt der Wert <span class="lpf-nb">\(44\)?</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Rang \(12\)</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k3">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k3">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#rang">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Ordne vom kleinsten zum grössten Wert und streiche jeden übertragenen Wert in der Urliste durch. Mehrfache Werte schreibst du so oft auf, wie sie vorkommen. Kontrolle: Auch die Rangliste hat \(12\) Werte.<div class="lpf-fazit">Resultat: <span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(23\);</span>&ensp;<span class="lpf-nb">\(26\);</span>&ensp;<span class="lpf-nb">\(27\);</span>&ensp;<span class="lpf-nb">\(30\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(41\);</span>&ensp;<span class="lpf-nb">\(44\);</span>&ensp;\(52\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Vor \(35\) stehen sechs Werte: <span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(18\);</span>&ensp;<span class="lpf-nb">\(23\);</span>&ensp;<span class="lpf-nb">\(26\);</span>&ensp;<span class="lpf-nb">\(27\);</span>&ensp;<span class="lpf-nb">\(30\).</span> Der Wert \(35\) kommt dreimal vor und belegt die nächsten drei Plätze.<div class="lpf-fazit">Resultat: die Ränge <span class="lpf-nb">\(7\),</span> \(8\) und \(9\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Bisher hatte \(44\) den Rang <span class="lpf-nb">\(11\),</span> nur \(52\) ist grösser. Der neue Wert ist kleiner als \(44\) und schiebt sich davor. Darum rückt \(44\) um einen Platz nach hinten.<div class="lpf-fazit">Resultat: Rang \(12\)</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k4" data-komp="k1-kern" data-teil="t3-kern" style="--platz:41mm" aria-labelledby="t-k4">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K4</span><h4 id="t-k4">Ein Wert ist unlesbar</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-1</span></div>
+  <p>Sieben Kisten Birnen wurden gewogen, die Massen stehen in Kilogramm da. Ein Wert ist verschmiert:<br><span class="lpf-nb">\(14.2\);</span>&ensp;<span class="lpf-nb">\(13.1\);</span>&ensp;<span class="lpf-nb">\(\square\);</span>&ensp;<span class="lpf-nb">\(13.8\);</span>&ensp;<span class="lpf-nb">\(15.0\);</span>&ensp;<span class="lpf-nb">\(13.5\);</span>&ensp;\(14.6\)<br>Du weisst noch: Alle sieben Werte sind verschieden, und \(13.8\) hat den Rang <span class="lpf-nb">\(4\).</span></p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Ist der verschmierte Wert kleiner oder grösser als <span class="lpf-nb">\(13.8\)?</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">kleiner</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Welchen Rang hat <span class="lpf-nb">\(14.6\)?</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Rang \(6\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Welche Ränge kann der verschmierte Wert haben?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Rang <span class="lpf-nb">\(1\),</span> \(2\) oder \(3\)</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k4">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k4">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#rang">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Rang \(4\) heisst: Drei Werte sind kleiner als <span class="lpf-nb">\(13.8\).</span> Lesbar sind davon nur zwei, nämlich \(13.1\) und <span class="lpf-nb">\(13.5\).</span> Der dritte ist der verschmierte.<div class="lpf-fazit">Resultat: kleiner</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Nur \(15.0\) ist grösser. Bei sieben Werten hat der grösste den Rang <span class="lpf-nb">\(7\),</span> der zweitgrösste den Rang <span class="lpf-nb">\(6\).</span><div class="lpf-fazit">Resultat: Rang \(6\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Er ist kleiner als <span class="lpf-nb">\(13.8\).</span> Unter \(13.1\) hätte er den Rang <span class="lpf-nb">\(1\),</span> zwischen \(13.1\) und \(13.5\) den Rang <span class="lpf-nb">\(2\),</span> zwischen \(13.5\) und \(13.8\) den Rang <span class="lpf-nb">\(3\).</span><div class="lpf-fazit">Resultat: Rang <span class="lpf-nb">\(1\),</span> \(2\) oder \(3\)</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k5" data-komp="k1-kern" data-teil="t4-kern" style="--platz:71mm" aria-labelledby="t-k5">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K5</span><h4 id="t-k5">Autos auszählen</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-1</span></div>
+  <p>In einer Tiefgarage wurde bei \(20\) Autos der Antrieb notiert: B für Benzin, D für Diesel, E für Elektro, H für Hybrid.<br><strong><span class="lpf-nb">B E B D H</span> &emsp; <span class="lpf-nb">B E B D B</span> &emsp; <span class="lpf-nb">H E B D B</span> &emsp; <span class="lpf-nb">E B H B D</span></strong></p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Gib für jeden Antrieb die absolute Häufigkeit an.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">B: <span class="lpf-nb">\(9\),</span> D: <span class="lpf-nb">\(4\),</span> E: <span class="lpf-nb">\(4\),</span> H: \(3\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Gib die relativen Häufigkeiten in Prozent an.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">B: <span class="lpf-nb">\(45\,\%\),</span> D: <span class="lpf-nb">\(20\,\%\),</span> E: <span class="lpf-nb">\(20\,\%\),</span> H: \(15\,\%\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Danach fahren noch fünf Elektroautos ein. Wie gross ist jetzt die relative Häufigkeit von E?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(36\,\%\)</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k5">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k5">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#clip-g4-1-haeufigkeit">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Mach eine Strichliste und geh die Urliste nur einmal durch. Kontrolle: <span class="lpf-nb">\(9 + 4 + 4 + 3 = 20\).</span><div class="lpf-fazit">Resultat: B: <span class="lpf-nb">\(9\),</span> D: <span class="lpf-nb">\(4\),</span> E: <span class="lpf-nb">\(4\),</span> H: \(3\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Teile jede absolute Häufigkeit durch den Stichprobenumfang <span class="lpf-nb">\(20\):</span>\[ \frac{9}{20} = 0.45 = 45\,\% \]\[ \frac{4}{20} = 0.2 = 20\,\% \]\[ \frac{3}{20} = 0.15 = 15\,\% \]Kontrolle: Zusammen sind es <span class="lpf-nb">\(100\,\%\).</span><div class="lpf-fazit">Resultat: B: <span class="lpf-nb">\(45\,\%\),</span> D: <span class="lpf-nb">\(20\,\%\),</span> E: <span class="lpf-nb">\(20\,\%\),</span> H: \(15\,\%\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Zähler und Nenner wachsen beide um <span class="lpf-nb">\(5\):</span>\[ \frac{4 + 5}{20 + 5} = \frac{9}{25} = 36\,\% \]</div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k6" data-komp="k1-kern" data-teil="t4-kern" style="--platz:60mm" aria-labelledby="t-k6">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K6</span><h4 id="t-k6">Aus Anteilen schliessen</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-1</span></div>
+  <p>In einer Umfrage gibt jede Person genau eine Antwort.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Auf eine Frage gibt es nur «Ja» und «Nein». «Nein» sagen <span class="lpf-nb">\(35\,\%\),</span> und «Ja» sagen \(24\) Personen mehr als «Nein». Wie viele Personen wurden befragt?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(80\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Für vier Antworten stehen in einem Bericht die relativen Häufigkeiten <span class="lpf-nb">\(0.28\),</span> <span class="lpf-nb">\(0.35\),</span> \(0.22\) und <span class="lpf-nb">\(0.25\).</span> Nur die letzte ist falsch. Wie heisst sie richtig?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(0.15\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Bei \(25\) Befragten soll eine Antwort die relative Häufigkeit \(0.3\) haben, ohne Rundung. Ist das möglich?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">nein</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k6">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k6">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#clip-g4-1-haeufigkeit">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">«Ja» sagen <span class="lpf-nb">\(100\,\% - 35\,\% = 65\,\%\).</span> Der Unterschied ist <span class="lpf-nb">\(65\,\% - 35\,\% = 30\,\%\),</span> und das sind \(24\) Personen. Dann ist \(1\,\%\) gleich \(24 : 30 = 0.8\) Personen, und \(100\,\%\) sind \(100 \cdot 0.8 = 80\) Personen.<br>Kontrolle: \(0.35 \cdot 80 = 28\) und <span class="lpf-nb">\(0.65 \cdot 80 = 52\),</span> der Unterschied ist <span class="lpf-nb">\(24\).</span></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Alle relativen Häufigkeiten zusammen geben <span class="lpf-nb">\(1\).</span> Hier ist die Summe <span class="lpf-nb">\(1.1\),</span> also um \(0.1\) zu gross.\[ 1 - 0.28 - 0.35 - 0.22 = 0.15 \]</div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Die absolute Häufigkeit wäre <span class="lpf-nb">\(0.3 \cdot 25 = 7.5\).</span> Gezählt werden aber ganze Personen. Möglich sind nur Vielfache von <span class="lpf-nb">\(\frac{1}{25} = 0.04\),</span> zum Beispiel \(0.28\) oder <span class="lpf-nb">\(0.32\).</span><div class="lpf-fazit">Resultat: nein</div></div></div>
+  </div>
+</article>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="k1-vertiefung">
+<h3 class="lpf-stufe" id="k1-vertiefung">Vertiefung <small>1 Aufgabe, 3 Teilaufgaben · etwa 6 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-v1" data-komp="k1-vertiefung" data-teil="t1-vertiefung" style="--platz:47mm" aria-labelledby="t-v1">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V1</span><h4 id="t-v1">Im Käsekeller</h4>
+    <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">4.1-1</span></div>
+  <p>In einem Keller lagern \(480\) Käselaibe. Eine Maschine wägt jeden davon. Wird die ganze Grundgesamtheit untersucht, ist es eine Vollerhebung, sonst eine Stichprobe. Entscheide und begründe.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Gefragt ist: Wie viele der Laibe in diesem Keller sind schwerer als <span class="lpf-nb">\(7\,\text{kg}\)?</span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Vollerhebung</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Gefragt ist: Wie schwer sind die Laibe, die diese Käserei in einem Jahr herstellt?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Stichprobe</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Um den Geschmack zu beurteilen, schneidet man nur \(12\) Laibe an. Nenne zwei Gründe, warum man hier keine Vollerhebung macht.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Zum Beispiel: Angeschnittene Laibe lassen sich nicht mehr ganz verkaufen. Und alle zu probieren dauert zu lange.</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#definition">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Grundgesamtheit sind die \(480\) Laibe im Keller, und alle werden gewogen. Der Umfang der Messung ist gleich gross wie die Grundgesamtheit.<div class="lpf-fazit">Resultat: Vollerhebung</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Die Daten sind dieselben, die Frage ist eine andere. Jetzt gehören alle Laibe eines Jahres zur Grundgesamtheit. Die \(480\) im Keller sind nur ein Teil davon. Zufällig ausgewählt sind sie nicht: Im Winter hergestellte Laibe könnten anders sein als jene vom Sommer.<div class="lpf-fazit">Resultat: Stichprobe</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Beim Wägen bleibt der Laib heil, beim Probieren nicht. Bei einer Vollerhebung wären alle \(480\) Laibe angeschnitten. Darum genügt eine Stichprobe, am besten eine ausgeloste. Auch die Kosten sind ein richtiger Grund.<div class="lpf-fazit">Resultat: Zum Beispiel: Angeschnittene Laibe lassen sich nicht mehr ganz verkaufen. Und alle zu probieren dauert zu lange.</div></div></div>
+  </div>
+</article>
+</div>
+<div class="lpf-links"><b>Verknüpfen</b> <a href="../grundlagen/g4-0-praxisbeispiel-bm2-klasse.html#stichprobe">Stichproben aus einer Klasse ziehen</a> · <a href="../grundlagen/g4-3-masszahlen.html#anim-quartile">Quartile in der sortierten Liste</a></div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="komp">
+<h2 id="k2" data-anker="k2">4.1-2 Tabellenkalkulation</h2>
+<p class="lpf-wortlaut"><strong>Kompetenz:</strong> Tabellenkalkulation für die deskriptive Datenanalyse und -auswertung einsetzen</p>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#typen">Tabellenkalkulation als Werkzeug</a>, <a href="../grundlagen/g4-3-masszahlen.html#typen">Formeln für Masszahlen</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="k2-kern">
+<h3 class="lpf-stufe" id="k2-kern">Kernaufgaben <small>5 Aufgaben, 16 Teilaufgaben · etwa 30 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-k7" data-komp="k2-kern" data-teil="t5-kern" style="--platz:33mm" aria-labelledby="t-k7">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K7</span><h4 id="t-k7">Drohnenflüge</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-2</span></div>
+  <p>Eine Vermessungsfirma führt Buch über die Flüge ihrer Drohne.</p><table style="border-collapse:collapse;margin:8px 0 12px;font-size:0.92em" aria-label="Tabelle mit den Spalten A bis D und den Zeilen 1 bis 7"><tr><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center"> </th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">A</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">B</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">C</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">D</th></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">1</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Flug</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Pilotin</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Dauer [min]</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Akku am Ende [%]</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">2</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">1</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Lena</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">18</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">41</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">3</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">2</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Yara</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">24</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">22</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">4</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">3</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Lena</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">15</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">53</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">5</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">4</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Ivana</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">27</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">17</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">6</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">5</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Yara</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">21</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">30</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">7</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">6</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Ivana</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">19</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">38</td></tr></table>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Was ist hier ein Merkmalsträger, und welche drei Merkmale werden zu ihm notiert?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Merkmalsträger: ein Flug. Merkmale: Pilotin, Dauer und Akkustand am Ende.</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Beschreib in einem Satz, was in der Zelle <code>D5</code> steht.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Nach Flug \(4\) hatte der Akku noch <span class="lpf-nb">\(17\,\%\).</span></div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Unten kommen \(35\) weitere Flüge dazu, einer je Zeile. Welcher Bereich enthält dann alle Flugdauern?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>C2:C42</code></div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k7">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k7">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#typen">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Jede Zeile ab Zeile 2 gehört zu einem Flug. Jede Spalte gehört zu einem Merkmal, sein Name steht in Zeile 1. Spalte A nummeriert nur die Flüge.<div class="lpf-fazit">Resultat: Merkmalsträger: ein Flug. Merkmale: Pilotin, Dauer und Akkustand am Ende.</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Spalte D enthält den Akkustand am Ende. In Zeile \(5\) steht Flug <span class="lpf-nb">\(4\),</span> denn Zeile \(1\) ist für die Überschriften da.<div class="lpf-fazit">Resultat: Nach Flug \(4\) hatte der Akku noch <span class="lpf-nb">\(17\,\%\).</span></div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Dann sind es \(6 + 35 = 41\) Flüge. Der erste steht in Zeile <span class="lpf-nb">\(2\),</span> der letzte in Zeile <span class="lpf-nb">\(41 + 1 = 42\).</span> Die Dauer steht in Spalte C.<div class="lpf-fazit">Resultat: <code>C2:C42</code></div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k8" data-komp="k2-kern" data-teil="t6-kern" style="--platz:36mm" aria-labelledby="t-k8">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K8</span><h4 id="t-k8">Was zeigt die Zelle?</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-2</span></div>
+  <p>Eine Wetterstation hat eine Woche lang den Niederschlag gemessen. Am Donnerstag ist das Gerät ausgefallen. Welche Zahl liefert die Formel?</p><table style="border-collapse:collapse;margin:8px 0 12px;font-size:0.92em" aria-label="Tabelle mit den Spalten A und B und den Zeilen 1 bis 8"><tr><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center"> </th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">A</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">B</th></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">1</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Tag</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Niederschlag [mm]</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">2</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Montag</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">5.5</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">3</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Dienstag</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">0</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">4</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Mittwoch</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">12</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">5</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Donnerstag</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">defekt</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">6</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Freitag</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">3.5</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">7</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Samstag</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">0</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">8</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Sonntag</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">9</td></tr></table>
+  <div class="lpf-teile">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text"><code>=ANZAHL(B2:B8)</code></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(6\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text"><code>=KKLEINSTE(B2:B8; 3)</code></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(3.5\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text"><code>=MITTELWERT(B2:B8)</code></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(5\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text"><code>=ZÄHLENWENN(B2:B8; 0)</code></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(2\)</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k8">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k8">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#tabellenformeln">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">ANZAHL zählt nur Zellen mit einer Zahl. «defekt» ist ein Text und zählt nicht. Die Null zählt dagegen mit, sie ist ein Messwert.<div class="lpf-fazit">Resultat: \(6\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Gesucht ist der Wert mit Rang 3. Die Rangliste ist <span class="lpf-nb">\(0\);</span>&ensp;<span class="lpf-nb">\(0\);</span>&ensp;<span class="lpf-nb">\(3.5\);</span>&ensp;<span class="lpf-nb">\(5.5\);</span>&ensp;<span class="lpf-nb">\(9\);</span>&ensp;<span class="lpf-nb">\(12\).</span> Auf den Rängen 1 und 2 stehen die beiden Nullen.</div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Der Mittelwert ist die Summe geteilt durch die Anzahl. Der Text wird übergangen, also wird durch \(6\) geteilt, nicht durch <span class="lpf-nb">\(7\):</span>\[ \frac{5.5 + 0 + 12 + 3.5 + 0 + 9}{6} = \frac{30}{6} = 5 \]</div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Die Formel zählt die Zellen, in denen genau 0 steht. Das sind Dienstag und Samstag, also die Tage, an denen die Station keinen Niederschlag gemessen hat.<div class="lpf-fazit">Resultat: \(2\)</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k9" data-komp="k2-kern" data-teil="t6-kern" style="--platz:9mm" aria-labelledby="t-k9">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K9</span><h4 id="t-k9">Zuordnen: Welche Formel passt?</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-2</span></div>
+  <p>Ein Labor hat \(30\) Relais getestet. In <code>B2:B31</code> steht die Schaltzeit in Millisekunden, alle Werte sind verschieden. In <code>C2:C31</code> steht der Befund, «gut» oder «defekt». Welche Formel liefert die gesuchte Zahl? Drei Formeln bleiben übrig.</p>
+  <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0"><code>=ANZAHL(B2:B31)</code></button></li><li><button type="button" class="lpf-wahl" data-wert="1"><code>=ANZAHL(C2:C31)</code></button></li><li><button type="button" class="lpf-wahl" data-wert="2"><code>=ZÄHLENWENN(C2:C31; "defekt")</code></button></li><li><button type="button" class="lpf-wahl" data-wert="3"><code>=KKLEINSTE(B2:B31; 3)</code></button></li><li><button type="button" class="lpf-wahl" data-wert="4"><code>=KKLEINSTE(B2:B31; 28)</code></button></li><li><button type="button" class="lpf-wahl" data-wert="5"><code>=KKLEINSTE(B2:B31; 30)</code></button></li></ul><p class="lpf-stand" role="status"></p></div>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Anzahl der defekten Relais</div><div class="lpf-antwort" data-richtig="2"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu a) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>=ZÄHLENWENN(C2:C31; "defekt")</code></div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">die längste Schaltzeit</div><div class="lpf-antwort" data-richtig="5"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu b) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>=KKLEINSTE(B2:B31; 30)</code></div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">die drittlängste Schaltzeit</div><div class="lpf-antwort" data-richtig="4"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu c) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>=KKLEINSTE(B2:B31; 28)</code></div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k9">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k9">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#tabellenformeln">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">ZÄHLENWENN zählt die Zellen, die ein Kriterium erfüllen. Der Befund steht in Spalte C, der gesuchte Text gehört in Anführungszeichen. ANZAHL zählt nur Zahlen, in Spalte C also keine Zelle.<div class="lpf-fazit">Resultat: <code>=ZÄHLENWENN(C2:C31; "defekt")</code></div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Der grösste von \(30\) Werten hat den Rang <span class="lpf-nb">\(30\).</span><div class="lpf-fazit">Resultat: <code>=KKLEINSTE(B2:B31; 30)</code></div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Die längste hat den Rang <span class="lpf-nb">\(30\),</span> die zweitlängste <span class="lpf-nb">\(29\),</span> die drittlängste <span class="lpf-nb">\(28\).</span> Mit \(k = 3\) erhält man die dritt<em>kürzeste</em>.<div class="lpf-fazit">Resultat: <code>=KKLEINSTE(B2:B31; 28)</code></div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k10" data-komp="k2-kern" data-teil="t6-kern" style="--platz:36mm" aria-labelledby="t-k10">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K10</span><h4 id="t-k10">Eine Formel nach unten kopieren</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-2</span></div>
+  <p>In Spalte C soll die Rangliste entstehen. In <code>C2</code> steht <code>=KKLEINSTE(B2:B7; ZEILE()-1)</code>. Die Formel wird nach unten bis <code>C7</code> kopiert. Dabei wächst jede Zeilennummer in der Formel mit, ausser vor ihr steht ein <code>&#36;</code>. <code>ZEILE()</code> liefert die Nummer der Zeile, in der die Formel steht.</p><table style="border-collapse:collapse;margin:8px 0 12px;font-size:0.92em" aria-label="Tabelle mit den Spalten A bis C und den Zeilen 1 bis 7, Spalte C ist noch leer"><tr><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center"> </th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">A</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">B</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">C</th></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">1</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Bohrkern</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Länge [cm]</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Rangliste</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">2</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">1</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">48</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">3</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">2</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">31</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">4</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">3</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">57</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">5</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">4</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">39</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">6</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">5</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">44</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">7</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">6</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">52</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr></table>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Welche Formel steht nach dem Kopieren in <code>C4</code>?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>=KKLEINSTE(B4:B9; ZEILE()-1)</code></div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Welche Zahl zeigt <code>C4</code>, und welche müsste dort stehen?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Sie zeigt \(52\) statt <span class="lpf-nb">\(44\).</span></div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Wie muss die Formel in <code>C2</code> heissen, damit das Kopieren stimmt? Welche Zahl steht dann in <code>C5</code>?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>=KKLEINSTE(B&#36;2:B&#36;7; ZEILE()-1)</code>, in <code>C5</code> steht \(48\)</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k10">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k10">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#tabellenformeln">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Von <code>C2</code> nach <code>C4</code> sind es zwei Zeilen. Aus <code>B2</code> wird <code>B4</code>, aus <code>B7</code> wird <code>B9</code>.<div class="lpf-fazit">Resultat: <code>=KKLEINSTE(B4:B9; ZEILE()-1)</code></div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">In Zeile \(4\) ist <code>ZEILE()-1</code> gleich <span class="lpf-nb">\(3\).</span> Der verschobene Bereich enthält nur noch <span class="lpf-nb">\(57\);</span>&ensp;<span class="lpf-nb">\(39\);</span>&ensp;<span class="lpf-nb">\(44\);</span>&ensp;<span class="lpf-nb">\(52\),</span> die Zellen darunter sind leer. Davon ist \(52\) der drittkleinste Wert.<br>Unter allen sechs Werten <span class="lpf-nb">\(31\);</span>&ensp;<span class="lpf-nb">\(39\);</span>&ensp;<span class="lpf-nb">\(44\);</span>&ensp;<span class="lpf-nb">\(48\);</span>&ensp;<span class="lpf-nb">\(52\);</span>&ensp;\(57\) ist der drittkleinste <span class="lpf-nb">\(44\).</span><div class="lpf-fazit">Resultat: Sie zeigt \(52\) statt <span class="lpf-nb">\(44\).</span></div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Das Zeichen <code>&#36;</code> vor den Zeilennummern hält den Bereich fest. <code>ZEILE()-1</code> darf mitwachsen, das ist der Rang. In Zeile \(5\) ist er <span class="lpf-nb">\(4\),</span> und der viertkleinste Wert ist <span class="lpf-nb">\(48\).</span><br>Auch <code>&#36;B&#36;2:&#36;B&#36;7</code> ist richtig. Das <code>&#36;</code> vor dem B braucht es nur, wenn man nach rechts kopiert.<div class="lpf-fazit">Resultat: <code>=KKLEINSTE(B&#36;2:B&#36;7; ZEILE()-1)</code>, in <code>C5</code> steht \(48\)</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k11" data-komp="k2-kern" data-teil="t6-kern" style="--platz:40mm" aria-labelledby="t-k11">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K11</span><h4 id="t-k11">Anteile in der Tabelle</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-2</span></div>
+  <p>Bei der Kontrolle von Türen wurde die Art der Mängel gezählt. <code>B5</code> soll die Summe zeigen, Spalte C die relativen Häufigkeiten. SUMME addiert die Zahlen eines Bereichs.</p><table style="border-collapse:collapse;margin:8px 0 12px;font-size:0.92em" aria-label="Tabelle mit den Spalten A bis C und den Zeilen 1 bis 5, die Summe und Spalte C sind noch leer"><tr><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center"> </th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">A</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">B</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">C</th></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">1</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Mangel</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Anzahl</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Anteil</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">2</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Kratzer</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">24</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">3</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Delle</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">12</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">4</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Riss</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">4</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">5</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Summe</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left"></td></tr></table>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Welche Formel gehört in <code>B5</code>, und welche Zahl zeigt sie?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>=SUMME(B2:B4)</code>, sie zeigt \(40\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">In <code>C2</code> steht eine Formel, die du bis <code>C4</code> kopieren kannst. Wie heisst sie?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>=B2/B&#36;5</code></div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Welche Zahlen stehen dann in <code>C2</code> bis <code>C4</code>? Was geschieht in <code>C3</code>, wenn das <code>&#36;</code> fehlt?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(0.6\),</span> \(0.3\) und <span class="lpf-nb">\(0.1\).</span> Ohne <code>&#36;</code> zeigt <code>C3</code> eine Fehlermeldung.</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k11">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k11">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#tabellenformeln">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Der Bereich reicht von der ersten bis zur letzten Anzahl: <span class="lpf-nb">\(24 + 12 + 4 = 40\).</span> Auch <code>=B2+B3+B4</code> ist richtig.<div class="lpf-fazit">Resultat: <code>=SUMME(B2:B4)</code>, sie zeigt \(40\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Der Anteil ist die Anzahl geteilt durch die Summe. Der Zähler soll beim Kopieren mitwachsen, der Nenner nicht. Darum steht das <code>&#36;</code> nur vor der 5. Auch <code>=B2/&#36;B&#36;5</code> ist richtig.<div class="lpf-fazit">Resultat: <code>=B2/B&#36;5</code></div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">\[ \frac{24}{40} = 0.6 \]\[ \frac{12}{40} = 0.3 \]\[ \frac{4}{40} = 0.1 \]Kontrolle: Zusammen geben sie <span class="lpf-nb">\(1\).</span><br>Ohne <code>&#36;</code> heisst die Formel in <code>C3</code> <code>=B3/B6</code>. Die Zelle <code>B6</code> ist leer und zählt als 0, und durch 0 kann man nicht teilen.<div class="lpf-fazit">Resultat: <span class="lpf-nb">\(0.6\),</span> \(0.3\) und <span class="lpf-nb">\(0.1\).</span> Ohne <code>&#36;</code> zeigt <code>C3</code> eine Fehlermeldung.</div></div></div>
+  </div>
+</article>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="k2-vertiefung">
+<h3 class="lpf-stufe" id="k2-vertiefung">Vertiefung <small>1 Aufgabe, 3 Teilaufgaben · etwa 8 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-v2" data-komp="k2-vertiefung" data-teil="t5-vertiefung" style="--platz:36mm" aria-labelledby="t-v2">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V2</span><h4 id="t-v2">Verdächtige Einträge</h4>
+    <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">4.1-2</span></div>
+  <p>Die Längen von sieben ähnlichen Latten wurden erfasst. Abgelesen wurde richtig, aber beim Eintippen ging dreimal etwas schief.</p><table style="border-collapse:collapse;margin:8px 0 12px;font-size:0.92em" aria-label="Tabelle mit den Spalten A und B und den Zeilen 1 bis 8"><tr><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center"> </th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">A</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">B</th></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">1</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Latte</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">Länge [cm]</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">2</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">1</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">182</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">3</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">2</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">1.79</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">4</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">3</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">185</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">5</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">4</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">190 cm</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">6</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">5</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">1810</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">7</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">6</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">188</td></tr><tr><th scope="row" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">8</th><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">7</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">184</td></tr></table>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Was liefern <code>=ANZAHL(B2:B8)</code> und <code>=MAX(B2:B8)</code> vor der Korrektur? MAX steht für den grössten Wert.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(6\) und \(1810\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Welche drei Zellen musst du korrigieren, und welche Zahl gehört hinein?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><code>B3</code>: <span class="lpf-nb">\(179\),</span> <code>B5</code>: <span class="lpf-nb">\(190\),</span> <code>B6</code>: \(181\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Was liefern nach der Korrektur <code>=ANZAHL(B2:B8)</code> und <code>=KKLEINSTE(B2:B8; 2)</code>?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(7\) und \(181\)</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v2">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v2">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#typen">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">In <code>B5</code> steht wegen der Einheit ein Text. ANZAHL zählt ihn nicht mit, es bleiben \(6\) Zahlen. MAX kennt die Einheit nicht und nimmt die grösste Zahl, auch wenn \(1810\,\text{cm}\) für eine Latte unmöglich ist.<div class="lpf-fazit">Resultat: \(6\) und \(1810\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Alle Latten sind ungefähr gleich lang, rund <span class="lpf-nb">\(1.8\,\text{m}\).</span><br><code>B3</code> wurde in Metern notiert: <span class="lpf-nb">\(1.79 \cdot 100 = 179\).</span><br><code>B5</code> enthält die Einheit. Sie gehört nur in die Überschrift.<br><code>B6</code> wurde in Millimetern notiert: <span class="lpf-nb">\(1810 : 10 = 181\).</span><div class="lpf-fazit">Resultat: <code>B3</code>: <span class="lpf-nb">\(179\),</span> <code>B5</code>: <span class="lpf-nb">\(190\),</span> <code>B6</code>: \(181\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Jetzt stehen in allen sieben Zellen Zahlen. Die Rangliste ist <span class="lpf-nb">\(179\);</span>&ensp;<span class="lpf-nb">\(181\);</span>&ensp;<span class="lpf-nb">\(182\);</span>&ensp;<span class="lpf-nb">\(184\);</span>&ensp;<span class="lpf-nb">\(185\);</span>&ensp;<span class="lpf-nb">\(188\);</span>&ensp;<span class="lpf-nb">\(190\).</span> Rang \(2\) hat der Wert <span class="lpf-nb">\(181\).</span><div class="lpf-fazit">Resultat: \(7\) und \(181\)</div></div></div>
+  </div>
+</article>
+</div>
+<div class="lpf-links"><b>Verknüpfen</b> <a href="../grundlagen/g4-0-praxisbeispiel-bm2-klasse.html#urliste">Praxisbeispiel: Urliste ändern, exportieren</a> · <a href="../grundlagen/g4-0-praxisbeispiel-bm2-klasse.html#kennzahlen">Masszahlen am Praxisbeispiel</a></div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="komp">
+<h2 id="k3" data-anker="k3">4.1-3 Datengewinnung und Datenqualität</h2>
+<p class="lpf-wortlaut"><strong>Kompetenz:</strong> Datengewinnung und -qualität diskutieren</p>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Datengewinnung und Datenqualität</a>, <a href="../grundlagen/g4-0-praxisbeispiel-bm2-klasse.html#qualitaet">Praxisbeispiel: typische Fallen</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="k3-kern">
+<h3 class="lpf-stufe" id="k3-kern">Kernaufgaben <small>6 Aufgaben, 21 Teilaufgaben · etwa 35 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-k12" data-komp="k3-kern" data-teil="t7-kern" style="--platz:12mm" aria-labelledby="t-k12">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K12</span><h4 id="t-k12">Zuordnen: Woher kommen die Daten?</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-3</span></div>
+  <p><strong>Befragung:</strong> Personen geben selbst Auskunft. <strong>Beobachtung:</strong> Es wird gezählt oder gemessen, was ohnehin geschieht. <strong>Experiment:</strong> Eine Bedingung wird gezielt verändert und ihre Wirkung gemessen. <strong>Vorhandene Daten:</strong> Sie wurden früher für einen anderen Zweck gesammelt.<br>Welche Art liegt vor?</p>
+  <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0">Befragung</button></li><li><button type="button" class="lpf-wahl" data-wert="1">Beobachtung</button></li><li><button type="button" class="lpf-wahl" data-wert="2">Experiment</button></li><li><button type="button" class="lpf-wahl" data-wert="3">Vorhandene Daten</button></li></ul><p class="lpf-stand" role="status"></p></div>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Eine Schlaufe im Asphalt erfasst jedes Fahrzeug, das darüberfährt.</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu a) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Beobachtung</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Ein Labor lagert gleiche Brote bei <span class="lpf-nb">\(5\),</span> \(15\) und \(25\,^\circ\text{C}\) und zählt die Tage bis zum ersten Schimmel.</div><div class="lpf-antwort" data-richtig="2"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu b) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Experiment</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Patientinnen geben am Telefon an, wie lange sie in der letzten Nacht geschlafen haben.</div><div class="lpf-antwort" data-richtig="0"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu c) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Befragung</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">Für eine Arbeit über Hitzetage wertet Nina die Aufzeichnungen einer Wetterstation aus den letzten \(40\) Jahren aus.</div><div class="lpf-antwort" data-richtig="3"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu d) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Vorhandene Daten</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k12">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k12">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Fahrzeuge fahren auch ohne die Schlaufe vorbei. Sie werden nur gezählt, niemand gibt Auskunft.<div class="lpf-fazit">Resultat: Beobachtung</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Das Labor verändert gezielt eine Bedingung, die Temperatur. Alles andere bleibt gleich. So lässt sich die Wirkung der Temperatur erkennen.<div class="lpf-fazit">Resultat: Experiment</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Gemessen wird der Schlaf nicht. Die Angaben hängen von der Erinnerung und der Ehrlichkeit der Befragten ab.<div class="lpf-fazit">Resultat: Befragung</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Nina misst nicht selbst. Sie muss prüfen, ob die alten Daten zu ihrer Frage passen, zum Beispiel ob die Station immer am gleichen Ort stand.<div class="lpf-fazit">Resultat: Vorhandene Daten</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k13" data-komp="k3-kern" data-teil="t7-kern" style="--platz:9mm" aria-labelledby="t-k13">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K13</span><h4 id="t-k13">Wer fehlt in der Stichprobe?</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-3</span></div>
+  <p>Zu jeder Frage steht, wer oder was untersucht wird. Fällt das Ergebnis eher zu hoch oder eher zu tief aus?</p>
+  <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0">eher zu hoch</button></li><li><button type="button" class="lpf-wahl" data-wert="1">eher zu tief</button></li></ul><p class="lpf-stand" role="status"></p></div>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Welcher Anteil der Haushalte hat keinen Internetanschluss? Ausgewertet wird eine Online-Umfrage.</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu a) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">eher zu tief</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Wie viele Jahre läuft eine Waschmaschine bis zum ersten Defekt? Ausgewertet werden die Maschinen, die in den ersten fünf Jahren in die Reparatur kamen.</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu b) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">eher zu tief</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Wie viel Strom braucht ein Haushalt einer Gemeinde durchschnittlich pro Jahr? Ausgewertet werden nur Einfamilienhäuser.</div><div class="lpf-antwort" data-richtig="0"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu c) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">eher zu hoch</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k13">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k13">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Haushalte ohne Anschluss können kaum mitmachen. Gerade sie fehlen, der Anteil wird unterschätzt.<div class="lpf-fazit">Resultat: eher zu tief</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Maschinen, die länger als fünf Jahre ohne Defekt laufen, kommen in den Daten nicht vor. Alle ausgewerteten Zeiten sind höchstens fünf Jahre.<div class="lpf-fazit">Resultat: eher zu tief</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Es fehlen die Wohnungen in Mehrfamilienhäusern. Sie sind meist kleiner, und dort leben oft weniger Personen. Sie brauchen darum im Durchschnitt weniger Strom als ein Einfamilienhaus.<div class="lpf-fazit">Resultat: eher zu hoch</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k14" data-komp="k3-kern" data-teil="t8-kern" style="--platz:42mm" aria-labelledby="t-k14">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K14</span><h4 id="t-k14">Fragen verbessern</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-3</span></div>
+  <p>Jede Frage aus einem Fragebogen hat mindestens eine deutliche Schwäche. Nenne sie und verbessere die Frage oder die Antworten.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">«Unterstützen Sie den dringend nötigen Ausbau der Ladestationen?»<br>Antworten: «ja», «nein»</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Die Wörter «dringend nötig» werten. Besser: «Sollen mehr Ladestationen gebaut werden?» mit «ja», «nein», «weiss nicht»</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">«Wie zufrieden sind Sie mit den Preisen und der Auswahl?»<br>Antworten: «sehr», «eher», «eher nicht», «gar nicht»</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Es sind zwei Fragen in einer. Besser: je eine Frage zu den Preisen und zur Auswahl.</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">«Wie viele Stunden arbeiten Sie pro Woche am Bildschirm?»<br>Antworten: <span class="lpf-nb">«\(0\) bis \(10\)»</span>, <span class="lpf-nb">«\(10\) bis \(20\)»</span>, <span class="lpf-nb">«\(20\) bis \(30\)»</span><br>Hier sind es zwei Schwächen.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Die Antworten überschneiden sich bei \(10\) und <span class="lpf-nb">\(20\),</span> und über \(30\) fehlt eine. Besser: <span class="lpf-nb">«unter \(10\)»</span>, <span class="lpf-nb">«\(10\) bis unter \(20\)»</span>, <span class="lpf-nb">«\(20\) bis unter \(30\)»</span>, <span class="lpf-nb">«\(30\) und mehr»</span></div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k14">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k14">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#verzerrung">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Frage sagt schon, was richtig sein soll, und drängt zum Ja. Eine Frage, die eine Antwort nahelegt, heisst Suggestivfrage. Neutral ist sie ohne Wertung und mit einer Antwort für Unentschiedene.<div class="lpf-fazit">Resultat: Die Wörter «dringend nötig» werten. Besser: «Sollen mehr Ladestationen gebaut werden?» mit «ja», «nein», «weiss nicht»</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Wer die Auswahl gut findet und die Preise zu hoch, kann nicht passend antworten. Beim Auswerten weiss niemand, worauf sich die Antwort bezieht.<div class="lpf-fazit">Resultat: Es sind zwei Fragen in einer. Besser: je eine Frage zu den Preisen und zur Auswahl.</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Wer \(10\) Stunden arbeitet, kann zwei Antworten ankreuzen. Wer \(38\) Stunden arbeitet, findet keine. Zu jedem Wert muss genau eine Antwort gehören.<div class="lpf-fazit">Resultat: Die Antworten überschneiden sich bei \(10\) und <span class="lpf-nb">\(20\),</span> und über \(30\) fehlt eine. Besser: <span class="lpf-nb">«unter \(10\)»</span>, <span class="lpf-nb">«\(10\) bis unter \(20\)»</span>, <span class="lpf-nb">«\(20\) bis unter \(30\)»</span>, <span class="lpf-nb">«\(30\) und mehr»</span></div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k15" data-komp="k3-kern" data-teil="t8-kern" style="--platz:12mm" aria-labelledby="t-k15">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K15</span><h4 id="t-k15">Zuordnen: Was ist schiefgegangen?</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-3</span></div>
+  <p><strong>Systematischer Fehler:</strong> Das Gerät oder die Methode verschiebt alle Werte in dieselbe Richtung. <strong>Zufälliger Fehler:</strong> Die Werte schwanken bei jeder Messung ein wenig, nach oben und nach unten. <strong>Übertragungsfehler:</strong> Ein Wert wird falsch notiert oder abgetippt. <strong>Fälschung:</strong> Jemand verändert oder entfernt Daten mit Absicht.<br>Was liegt vor?</p>
+  <div class="lpf-wahlfeld"><ul class="lpf-auswahl" aria-label="Auswahl"><li><button type="button" class="lpf-wahl" data-wert="0">systematischer Fehler</button></li><li><button type="button" class="lpf-wahl" data-wert="1">zufälliger Fehler</button></li><li><button type="button" class="lpf-wahl" data-wert="2">Übertragungsfehler</button></li><li><button type="button" class="lpf-wahl" data-wert="3">Fälschung</button></li></ul><p class="lpf-stand" role="status"></p></div>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Eine Waage zeigt schon <span class="lpf-nb">\(4\,\text{g}\),</span> wenn nichts darauf liegt. Damit werden alle Teebeutel gewogen.</div><div class="lpf-antwort" data-richtig="0"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu a) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">systematischer Fehler</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Livia liest den Wasserstand in einem Messzylinder ab. Zwischen zwei Strichen muss sie schätzen, einmal schätzt sie etwas zu viel, einmal etwas zu wenig.</div><div class="lpf-antwort" data-richtig="1"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu b) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">zufälliger Fehler</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Drei Messwerte liegen über dem erlaubten Grenzwert. Der Betrieb lässt sie im Protokoll weg.</div><div class="lpf-antwort" data-richtig="3"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu c) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Fälschung</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">Im Protokoll steht \(407\) Ohm, in der Tabelle \(47\) Ohm. Alle anderen Werte liegen zwischen \(395\) und \(420\) Ohm.</div><div class="lpf-antwort" data-richtig="2"><button type="button" class="lpf-platz" aria-expanded="false" aria-label="Antwort zu d) wählen">wählen</button></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Übertragungsfehler</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k15">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k15">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#verzerrung">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Jede Masse ist um \(4\,\text{g}\) zu gross. Auch viele Messungen helfen nicht. Man muss die Waage richtig einstellen oder von jedem Wert \(4\,\text{g}\) abziehen.<div class="lpf-fazit">Resultat: systematischer Fehler</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Das Schätzen gelingt nicht jedes Mal gleich gut, und die Abweichung geht in beide Richtungen. Ganz vermeiden lässt sich das nicht. Der Mittelwert aus mehreren Ablesungen gleicht die Fehler zum Teil aus.<div class="lpf-fazit">Resultat: zufälliger Fehler</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Unerwünschte Werte wegzulassen verändert das Ergebnis mit Absicht. Ein auffälliger Wert darf nur weg, wenn ein Messfehler nachgewiesen ist, und das gehört ins Protokoll.<div class="lpf-fazit">Resultat: Fälschung</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Beim Abtippen ging die Null verloren. Der Wert fällt auf, weil er weit neben allen anderen liegt. Ein solcher Blick auf die Daten heisst Plausibilitätskontrolle.<div class="lpf-fazit">Resultat: Übertragungsfehler</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k16" data-komp="k3-kern" data-teil="t7-kern" style="--platz:40mm" aria-labelledby="t-k16">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K16</span><h4 id="t-k16">Was folgt aus der Tabelle?</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-3</span></div>
+  <p>Ein Brockenhaus hat an einem Samstag gezählt, wie viele Personen eingekauft und wie viele Gegenstände sie gekauft haben. «Richtig» heisst: Die Aussage folgt aus der Tabelle. «Falsch» heisst: Sie folgt nicht daraus. Es können mehrere Aussagen richtig sein.</p><table style="border-collapse:collapse;margin:8px 0 12px;font-size:0.92em" aria-label="Personen und verkaufte Gegenstände in drei Zeitabschnitten"><tr><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">Zeit</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">Personen</th><th scope="col" style="border:1px solid var(--linie);padding:4px 11px;background:var(--papier-2, #f0ede6);color:var(--tinte-2);font-weight:600;text-align:center">Gegenstände</th></tr><tr><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">9 bis 11 Uhr</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">84</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">252</td></tr><tr><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">11 bis 13 Uhr</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">96</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">144</td></tr><tr><td style="border:1px solid var(--linie);padding:4px 11px;text-align:left">13 bis 15 Uhr</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">60</td><td style="border:1px solid var(--linie);padding:4px 11px;text-align:right">90</td></tr></table>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">\(35\,\%\) der Personen haben zwischen \(9\) und \(11\) Uhr eingekauft.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu a)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Zwischen \(9\) und \(11\) Uhr hat jede Person drei Gegenstände gekauft.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu b)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Am Samstag kaufen mehr Leute ein als an den anderen Tagen.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu c)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">d)</span><div class="lpf-text">Mehr als die Hälfte der Gegenstände wurde zwischen \(9\) und \(11\) Uhr verkauft.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu d)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k16">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k16">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Insgesamt waren es \(84 + 96 + 60 = 240\) Personen. Davon kamen \(\frac{84}{240} = 0.35 = 35\,\%\) zwischen \(9\) und \(11\) Uhr.<div class="lpf-fazit">Resultat: Richtig</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Richtig ist nur der Durchschnitt: <span class="lpf-nb">\(252 : 84 = 3\).</span> Wie sich die Gegenstände auf die Personen verteilen, steht nicht in der Tabelle. Jemand kann einen gekauft haben, jemand anderes zehn.<div class="lpf-fazit">Resultat: Falsch</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Das kann stimmen, folgt aber nicht aus der Tabelle. Gezählt wurde nur an einem einzigen Tag, es fehlt der Vergleich.<div class="lpf-fazit">Resultat: Falsch</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">d)</span><div class="lpf-formeln">Verkauft wurden \(252 + 144 + 90 = 486\) Gegenstände. Die Hälfte davon ist <span class="lpf-nb">\(243\),</span> und <span class="lpf-nb">\(252 \gt 243\).</span><div class="lpf-fazit">Resultat: Richtig</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-k17" data-komp="k3-kern" data-teil="t8-kern" style="--platz:30mm" aria-labelledby="t-k17">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">K17</span><h4 id="t-k17">Drei Messungen beurteilen</h4>
+    <span class="lpf-marke">Kern</span><span class="lpf-marke">4.1-3</span></div>
+  <p>Richtig oder falsch? Begründe.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Mia und Jonas bestimmen mit einer Farbkarte, welche Aprikosen einer Kiste reif sind. Unabhängig voneinander wählen sie dieselben Früchte aus. Das spricht dafür, dass die Messung objektiv ist.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu a)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Eine Fahrzeugwaage misst auf \(20\,\text{kg}\) genau. Um Kiesladungen von rund \(12\,\text{t}\) zu vergleichen, die sich um mehrere hundert Kilogramm unterscheiden, ist sie genau genug.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu b)" data-richtig="0"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Richtig</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Ein Thermometer zeigt <span class="lpf-nb">\(21.34\,^\circ\text{C}\),</span> sein Fühler misst auf \(0.5\,^\circ\text{C}\) genau. Dann ist die Temperatur auf Hundertstelgrad genau bekannt.</div><div class="lpf-antwort" role="group" aria-label="Antwort zu c)" data-richtig="1"><button type="button" class="lpf-wahl" data-wert="0">Richtig</button><button type="button" class="lpf-wahl" data-wert="1">Falsch</button><span class="lpf-stand" role="status"></span></div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Falsch</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-k17">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-k17">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#verzerrung">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Objektiv heisst: Das Ergebnis hängt nicht davon ab, wer misst. Nach Augenmass wäre das anders, denn jede Person hält etwas anderes für reif.<div class="lpf-fazit">Resultat: Richtig</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Die Unsicherheit von \(20\,\text{kg}\) ist viel kleiner als die Unterschiede, um die es geht. Genauigkeit muss zum Zweck passen, sie muss nicht möglichst gross sein.<div class="lpf-fazit">Resultat: Richtig</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Die Anzeige hat mehr Stellen, als der Fühler hergibt. Die Temperatur kann irgendwo zwischen \(20.84\,^\circ\text{C}\) und \(21.84\,^\circ\text{C}\) liegen. Sinnvoll ist die Angabe «rund \(21\,^\circ\text{C}\)».<div class="lpf-fazit">Resultat: Falsch</div></div></div>
+  </div>
+</article>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="k3-vertiefung">
+<h3 class="lpf-stufe" id="k3-vertiefung">Vertiefung <small>1 Aufgabe, 3 Teilaufgaben · etwa 12 Minuten</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-v3" data-komp="k3-vertiefung" data-teil="t7-vertiefung" style="--platz:115mm" aria-labelledby="t-v3">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">V3</span><h4 id="t-v3">Drei Ortsteile</h4>
+    <span class="lpf-marke">Vertiefung</span><span class="lpf-marke">4.1-3</span></div>
+  <p>Eine Gemeinde hat \(3000\) Haushalte: \(1500\) im Dorf, \(900\) in der Au und \(600\) am Berg. Sie will \(120\) Haushalte fragen, ob sie einen Nachtbus wünschen.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Jeder Ortsteil soll in der Stichprobe denselben Anteil haben wie in der Gemeinde. Wie viele Haushalte sind je Ortsteil auszulosen?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Dorf: <span class="lpf-nb">\(60\),</span> Au: <span class="lpf-nb">\(36\),</span> Berg: \(24\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Ausgelost wurden stattdessen in jedem Ortsteil <span class="lpf-nb">\(40\).</span> Ja sagen im Dorf <span class="lpf-nb">\(10\),</span> in der Au <span class="lpf-nb">\(20\),</span> am Berg <span class="lpf-nb">\(30\).</span> Die Gemeinde schreibt: «Die Hälfte aller Haushalte wünscht einen Nachtbus.» Berechne einen besseren Schätzwert in Prozent.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(42.5\,\%\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Wie lost man im Dorf \(60\) von \(1500\) Haushalten so aus, dass jeder dieselbe Chance hat?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Zum Beispiel alle Haushalte von \(1\) bis \(1500\) nummerieren und mit einem Zufallsgenerator \(60\) verschiedene Nummern ziehen.</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-v3">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-v3">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Die Stichprobe umfasst \(\frac{120}{3000} = 0.04 = 4\,\%\) der Haushalte. Dieser Anteil gilt in jedem Ortsteil:\[ 0.04 \cdot 1500 = 60 \]\[ 0.04 \cdot 900 = 36 \]\[ 0.04 \cdot 600 = 24 \]Kontrolle: <span class="lpf-nb">\(60 + 36 + 24 = 120\).</span><div class="lpf-fazit">Resultat: Dorf: <span class="lpf-nb">\(60\),</span> Au: <span class="lpf-nb">\(36\),</span> Berg: \(24\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Von den \(120\) Antworten sind \(60\) ein Ja. Der Berg mit seinen vielen Ja ist aber zu stark vertreten. Rechne darum jeden Ortsteil einzeln auf seine Haushalte hoch:\[ \frac{10}{40} \cdot 1500 = 375 \]\[ \frac{20}{40} \cdot 900 = 450 \]\[ \frac{30}{40} \cdot 600 = 450 \]Zusammen sind es \(375 + 450 + 450 = 1275\) von \(3000\) Haushalten.\[ \frac{1275}{3000} = 0.425 = 42.5\,\% \]</div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Wichtig sind zwei Dinge: eine vollständige Liste aller Haushalte und eine Auswahl, die niemand beeinflusst. Wer einfach an den ersten Türen läutet oder Freiwillige sucht, hat keine Zufallsstichprobe.<div class="lpf-fazit">Resultat: Zum Beispiel alle Haushalte von \(1\) bis \(1500\) nummerieren und mit einem Zufallsgenerator \(60\) verschiedene Nummern ziehen.</div></div></div>
+  </div>
+</article>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="k3-zusatz">
+<h3 class="lpf-stufe" id="k3-zusatz">Zusatz <small>1 Aufgabe, 3 Teilaufgaben · etwa 12 Minuten · freiwillig</small></h3>
+<article class="block block-aufg lpf-aufg" id="aufg-z1" data-komp="k3-zusatz" data-teil="t7-zusatz" style="--platz:75mm" aria-labelledby="t-z1">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">Z1</span><h4 id="t-z1">Wie viele Karpfen sind im Weiher?</h4>
+    <span class="lpf-marke">Zusatz</span><span class="lpf-marke">4.1-3</span></div>
+  <p>Eine Biologin fängt \(60\) Karpfen, markiert sie und setzt sie zurück. Zwei Wochen später fängt sie \(75\) Karpfen, davon sind \(18\) markiert. Nimm an, dass dieser zweite Fang ein gutes Abbild aller Karpfen ist und dass keine dazugekommen oder gestorben sind.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Schätze, wie viele Karpfen im Weiher leben.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">rund \(250\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Wie gross wäre die Schätzung mit \(16\) statt \(18\) markierten Karpfen? Runde auf ganze Karpfen.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(281\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Markierte Karpfen sind scheu geworden und gehen seltener ins Netz. Fällt die Schätzung dadurch zu hoch oder zu tief aus?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">zu hoch</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-z1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-z1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Im zweiten Fang ist der Anteil der markierten Karpfen <span class="lpf-nb">\(\frac{18}{75} = 0.24\).</span> Im ganzen Weiher soll er gleich gross sein. Dort sind \(60\) markiert, also gilt für die Anzahl \(N\) aller Karpfen:\[ 0.24 \cdot N = 60 \]\[ N = \frac{60}{0.24} = 250 \]<div class="lpf-fazit">Resultat: rund \(250\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">\[ \frac{60 \cdot 75}{16} = 281.25 \approx 281 \]Zwei markierte Karpfen weniger im Fang verschieben die Schätzung um mehr als <span class="lpf-nb">\(30\).</span> Das Resultat ist darum nur ein ungefährer Wert.</div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Im zweiten Fang sind dann zu wenige markierte Karpfen. Ihr Anteil wird unterschätzt. Er steht im Nenner, ein kleinerer Nenner gibt einen grösseren Bruch. Der zweite Fang ist kein gutes Abbild mehr.<div class="lpf-fazit">Resultat: zu hoch</div></div></div>
+  </div>
+</article>
+</div>
+<div class="lpf-links"><b>Verknüpfen</b> <a href="../grundlagen/g4-0-praxisbeispiel-bm2-klasse.html#stichprobe">Zufallsstichproben schwanken</a> · <a href="../grundlagen/g4-2-diagramme.html#anim-achse-abschneiden">Abgeschnittene Achse</a></div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-1">Teil 1: Grundgesamtheit und Stichprobe</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#definition">Grundgesamtheit und Stichprobe</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t1-kern">
+<h3 class="lpf-stufe" id="t1-kern">Kernaufgaben <small>1 Aufgabe, 5 Teilaufgaben · etwa 8 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t1-vertiefung">
+<h3 class="lpf-stufe" id="t1-vertiefung">Vertiefung <small>1 Aufgabe, 3 Teilaufgaben · etwa 6 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-2">Teil 2: Merkmale und ihre Typen</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#darstellungen">Merkmale und ihre Typen</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t2-kern">
+<h3 class="lpf-stufe" id="t2-kern">Kernaufgaben <small>1 Aufgabe, 5 Teilaufgaben · etwa 8 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-3">Teil 3: Urliste und Rang</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#rang">Urliste und Rang</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t3-kern">
+<h3 class="lpf-stufe" id="t3-kern">Kernaufgaben <small>2 Aufgaben, 6 Teilaufgaben · etwa 10 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-4">Teil 4: Häufigkeiten</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#clip-g4-1-haeufigkeit">Häufigkeiten</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t4-kern">
+<h3 class="lpf-stufe" id="t4-kern">Kernaufgaben <small>2 Aufgaben, 6 Teilaufgaben · etwa 10 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-5">Teil 5: Daten in der Tabelle</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#typen">Daten in der Tabelle</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t5-kern">
+<h3 class="lpf-stufe" id="t5-kern">Kernaufgaben <small>1 Aufgabe, 3 Teilaufgaben · etwa 6 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t5-vertiefung">
+<h3 class="lpf-stufe" id="t5-vertiefung">Vertiefung <small>1 Aufgabe, 3 Teilaufgaben · etwa 8 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-6">Teil 6: Formeln der Tabellenkalkulation</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#tabellenformeln">Formeln der Tabellenkalkulation</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t6-kern">
+<h3 class="lpf-stufe" id="t6-kern">Kernaufgaben <small>4 Aufgaben, 13 Teilaufgaben · etwa 24 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-7">Teil 7: Daten gewinnen, Stichprobe auswählen</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Daten gewinnen, Stichprobe auswählen</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t7-kern">
+<h3 class="lpf-stufe" id="t7-kern">Kernaufgaben <small>3 Aufgaben, 11 Teilaufgaben · etwa 18 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="vertiefung" data-fach="t7-vertiefung">
+<h3 class="lpf-stufe" id="t7-vertiefung">Vertiefung <small>1 Aufgabe, 3 Teilaufgaben · etwa 12 Minuten</small></h3>
+</div>
+<div class="lpf-gruppe" data-niveau="zusatz" data-fach="t7-zusatz">
+<h3 class="lpf-stufe" id="t7-zusatz">Zusatz <small>1 Aufgabe, 3 Teilaufgaben · etwa 12 Minuten · freiwillig</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt" data-sicht="teil" hidden>
+<h2 data-anker="thema-8">Teil 8: Fragen, messen, notieren</h2>
+<div class="lpf-links"><b>Lernen</b> Themenseite: <a href="../grundlagen/g4-1-grundlagen.html#verzerrung">Fragen, messen, notieren</a></div>
+<div class="lpf-gruppe" data-niveau="kern" data-fach="t8-kern">
+<h3 class="lpf-stufe" id="t8-kern">Kernaufgaben <small>3 Aufgaben, 10 Teilaufgaben · etwa 17 Minuten</small></h3>
+</div>
+</div>
+
+<div class="lpf-abschnitt">
+<h2 id="anwendungen" data-anker="anwendungen">Anwendungsaufgaben</h2>
+<p>Hier sind die drei Kompetenzen gemischt. Entscheide selbst, was gefragt ist.</p>
+<div class="lpf-gruppe" data-niveau="anwendung" data-fach="-anwendung">
+<p class="lpf-wortlaut">4 Aufgaben, 12 Teilaufgaben · etwa 45 Minuten</p>
+<article class="block block-aufg lpf-aufg" id="aufg-a1" style="--platz:51mm" aria-labelledby="t-a1">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A1</span><h4 id="t-a1">Tempo im Quartier</h4>
+    <span class="lpf-marke">Anwendung · einfach</span><span class="lpf-marke">4.1-1, 4.1-3</span></div>
+  <p>In einer Quartierstrasse sind \(30\,\frac{\text{km}}{\text{h}}\) erlaubt. An einem Mittwoch werden zwischen \(14\) und \(15\) Uhr die Tempi von \(20\) Autos gemessen, in Kilometern pro Stunde:<br><span class="lpf-nb">\(28\);</span>&ensp;<span class="lpf-nb">\(31\);</span>&ensp;<span class="lpf-nb">\(26\);</span>&ensp;<span class="lpf-nb">\(34\);</span>&ensp;<span class="lpf-nb">\(29\);</span>&ensp;<span class="lpf-nb">\(30\);</span>&ensp;<span class="lpf-nb">\(37\);</span>&ensp;<span class="lpf-nb">\(25\);</span>&ensp;<span class="lpf-nb">\(32\);</span>&ensp;<span class="lpf-nb">\(28\);</span>&ensp;<span class="lpf-nb">\(30\);</span>&ensp;<span class="lpf-nb">\(33\);</span>&ensp;<span class="lpf-nb">\(27\);</span>&ensp;<span class="lpf-nb">\(29\);</span>&ensp;<span class="lpf-nb">\(41\);</span>&ensp;<span class="lpf-nb">\(30\);</span>&ensp;<span class="lpf-nb">\(26\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(28\);</span>&ensp;\(31\)</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Wie viel Prozent der Autos fahren zu schnell?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(40\,\%\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Der kleinste Wert hat Rang <span class="lpf-nb">\(1\).</span> Die Gemeinde schaut die Fahrten ab Rang \(18\) genauer an. Bei welchem Tempo beginnt diese Gruppe?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">bei \(35\,\frac{\text{km}}{\text{h}}\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Die Zeitung schreibt: «In dieser Strasse fahren \(40\,\%\) zu schnell.» Was ist an diesem Satz nicht belegt?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Gemessen wurde nur eine Stunde an einem Tag. Für andere Zeiten ist nichts bekannt, zum Beispiel für den Morgenverkehr, die Nacht oder das Wochenende.</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a1">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a1">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#clip-g4-1-haeufigkeit">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Zu schnell sind nur Werte über <span class="lpf-nb">\(30\),</span> genau \(30\) ist erlaubt: <span class="lpf-nb">\(31\);</span>&ensp;<span class="lpf-nb">\(34\);</span>&ensp;<span class="lpf-nb">\(37\);</span>&ensp;<span class="lpf-nb">\(32\);</span>&ensp;<span class="lpf-nb">\(33\);</span>&ensp;<span class="lpf-nb">\(41\);</span>&ensp;<span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(31\).</span> Das sind \(8\) von \(20\) Autos.\[ \frac{8}{20} = 0.4 = 40\,\% \]</div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Von Rang \(18\) bis Rang \(20\) sind es die drei schnellsten Autos. Dafür brauchst du nur das Ende der Rangliste: <span class="lpf-nb">\(35\);</span>&ensp;<span class="lpf-nb">\(37\);</span>&ensp;<span class="lpf-nb">\(41\).</span><div class="lpf-fazit">Resultat: bei \(35\,\frac{\text{km}}{\text{h}}\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Die Grundgesamtheit wären alle Fahrten in dieser Strasse. Die \(20\) Autos sind eine kleine Stichprobe und nicht zufällig über die Woche verteilt. Belegt ist nur: «Am Mittwoch zwischen \(14\) und \(15\) Uhr fuhren \(8\) von \(20\) gemessenen Autos zu schnell.»<div class="lpf-fazit">Resultat: Gemessen wurde nur eine Stunde an einem Tag. Für andere Zeiten ist nichts bekannt, zum Beispiel für den Morgenverkehr, die Nacht oder das Wochenende.</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-a2" style="--platz:62mm" aria-labelledby="t-a2">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A2</span><h4 id="t-a2">Pipettenspitzen im Labor</h4>
+    <span class="lpf-marke">Anwendung · mittel</span><span class="lpf-marke">4.1-2, 4.1-3</span></div>
+  <p>Ein Labor erhält \(8000\) Pipettenspitzen. Von \(50\) wird das Volumen gemessen. Die Werte stehen in den Zellen <code>B2:B51</code>, in Mikrolitern <span class="lpf-nb">(\(\mu\text{l}\)).</span> Brauchbar sind Spitzen mit \(197\,\mu\text{l}\) bis <span class="lpf-nb">\(203\,\mu\text{l}\),</span> die Grenzen gehören dazu.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Was zählt die Formel <code>=ZÄHLENWENN(B2:B51; "&lt;197")</code>? Schreib die Formel auf, welche die Spitzen mit zu grossem Volumen zählt.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Sie zählt die Spitzen mit zu kleinem Volumen. Zu gross: <code>=ZÄHLENWENN(B2:B51; "&gt;203")</code></div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Die Formeln liefern \(2\) und <span class="lpf-nb">\(1\).</span> Mit wie vielen unbrauchbaren Spitzen muss das Labor in der ganzen Lieferung rechnen?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">mit rund \(480\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Alle \(50\) Spitzen stammen aus derselben Schachtel. Die Lieferung hat \(80\) Schachteln. Warum ist die Schätzung unsicher, und wie geht es besser?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Über die anderen Schachteln weiss man nichts, und diese eine kann besonders gut oder schlecht sein. Besser sind \(50\) Spitzen aus vielen zufällig gewählten Schachteln.</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a2">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a2">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#tabellenformeln">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Das Kriterium in Anführungszeichen vergleicht jede Zelle mit <span class="lpf-nb">\(197\).</span> Gezählt werden nur Werte unter <span class="lpf-nb">\(197\),</span> nicht \(197\) selbst. Für zu grosse Volumen braucht es das andere Vergleichszeichen und die obere Grenze.<div class="lpf-fazit">Resultat: Sie zählt die Spitzen mit zu kleinem Volumen. Zu gross: <code>=ZÄHLENWENN(B2:B51; "&gt;203")</code></div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">In der Stichprobe sind \(3\) von \(50\) unbrauchbar, das sind <span class="lpf-nb">\(\frac{3}{50} = 6\,\%\).</span> Hochgerechnet auf die Lieferung:\[ 0.06 \cdot 8000 = 480 \]Das ist eine Schätzung. Eine einzige unbrauchbare Spitze mehr in der Stichprobe gäbe schon <span class="lpf-nb">\(\frac{4}{50} \cdot 8000 = 640\).</span><div class="lpf-fazit">Resultat: mit rund \(480\)</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Spitzen aus einer Schachtel wurden vermutlich kurz nacheinander auf derselben Maschine hergestellt und gleichen sich. Über die anderen \(79\) Schachteln sagen sie wenig. Mehr Spitzen aus derselben Schachtel würden daran nichts ändern.<div class="lpf-fazit">Resultat: Über die anderen Schachteln weiss man nichts, und diese eine kann besonders gut oder schlecht sein. Besser sind \(50\) Spitzen aus vielen zufällig gewählten Schachteln.</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-a3" style="--platz:56mm" aria-labelledby="t-a3">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A3</span><h4 id="t-a3">Sitzplätze im Freien</h4>
+    <span class="lpf-marke">Anwendung · mittel</span><span class="lpf-marke">4.1-1, 4.1-3</span></div>
+  <p>Eine Architektin plant für eine Schule mit \(720\) Lernenden Sitzplätze im Freien. Du sollst mit einer Befragung herausfinden, was gebraucht wird. Bei offenen Fragen ist das Resultat ein Beispiel.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Nenne die Grundgesamtheit. Im Entwurf des Fragebogens steht auch «Hast du ein Haustier?». Soll diese Frage bleiben? Begründe.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Grundgesamtheit: alle \(720\) Lernenden der Schule. Die Frage soll weg, sie hilft bei der Planung der Sitzplätze nicht.</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Welcher Merkmalstyp gehört zu jeder Frage?<br>(1) «Was würdest du dort am häufigsten tun?» (essen, lernen, ausruhen, anderes)<br>(2) «Wie wichtig ist dir Schatten?» (unwichtig, eher wichtig, sehr wichtig)<br>(3) «An wie vielen Tagen pro Woche würdest du dort sitzen?»<br>Formuliere eine vierte passende Frage mit einem stetigen Merkmal.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">(1) nominal, (2) ordinal, (3) diskret<br>stetig zum Beispiel: «Wie viele Minuten bist du an einem Schultag draussen?»</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">Du willst \(60\) Lernende befragen. Warum genügt es nicht, sie über Mittag im Schulhof anzusprechen? Schlage etwas Besseres vor.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Im Schulhof fehlen jene, die drinnen oder auswärts essen. Besser: \(60\) Namen aus der Liste aller Lernenden auslosen.</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a3">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a3">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#darstellungen">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Zur Grundgesamtheit gehören alle, für die die Antwort gelten soll. Sollen auch die Lehrpersonen dort sitzen, gehören sie dazu.<br>Frag nur, was du für die Auswertung brauchst. Ein kurzer Fragebogen wird eher ganz ausgefüllt, und unnötige persönliche Daten sammelt man nicht.<div class="lpf-fazit">Resultat: Grundgesamtheit: alle \(720\) Lernenden der Schule. Die Frage soll weg, sie hilft bei der Planung der Sitzplätze nicht.</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">(1) Die Tätigkeiten haben keine Reihenfolge. (2) Die Antworten lassen sich ordnen, aber man kann mit ihnen nicht rechnen. (3) Tage werden gezählt.<br>Stetig ist, was man misst, zum Beispiel eine Dauer oder eine Länge. Wird die Dauer auf ganze Minuten gerundet, bleibt das Merkmal stetig. Nur die Angabe ist gerundet.<div class="lpf-fazit">Resultat: (1) nominal, (2) ordinal, (3) diskret<br>stetig zum Beispiel: «Wie viele Minuten bist du an einem Schultag draussen?»</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Wer schon jetzt draussen ist, nutzt neue Plätze wohl häufiger. Das Ergebnis fiele zu günstig aus. Beim Auslosen hat jede Person dieselbe Chance, nämlich <span class="lpf-nb">\(\frac{60}{720} = \frac{1}{12}\).</span> Wichtig ist auch, bei Ausgelosten nachzufragen, die nicht antworten.<div class="lpf-fazit">Resultat: Im Schulhof fehlen jene, die drinnen oder auswärts essen. Besser: \(60\) Namen aus der Liste aller Lernenden auslosen.</div></div></div>
+  </div>
+</article>
+<article class="block block-aufg lpf-aufg" id="aufg-a4" style="--platz:58mm" aria-labelledby="t-a4">
+  <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">A4</span><h4 id="t-a4">Neun von zehn schlafen besser</h4>
+    <span class="lpf-marke">Anwendung · anspruchsvoll</span><span class="lpf-marke">4.1-1, 4.1-3</span></div>
+  <p>Eine Firma wirbt: «Neun von zehn schlafen mit unserer App besser.» Im Kleingedruckten steht: \(1200\) Personen haben die App geladen, \(150\) davon benutzten sie nach vier Wochen noch. Diese \(150\) erhielten eine Umfrage, \(60\) antworteten, und \(54\) gaben an, besser zu schlafen.</p>
+  <div class="lpf-teile lpf-lang">
+    <div class="lpf-teil"><span class="lpf-bst">a)</span><div class="lpf-text">Woher kommt «neun von zehn»? Gib den Bruch an und sag, auf wen er sich bezieht.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln"><span class="lpf-nb">\(\frac{54}{60} = 90\,\%\),</span> bezogen auf die Personen, die geantwortet haben</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">b)</span><div class="lpf-text">Von wie viel Prozent aller \(1200\) Personen weiss man, dass sie nach eigener Angabe besser schlafen?</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">\(4.5\,\%\)</div></div></div>
+    <div class="lpf-teil"><span class="lpf-bst">c)</span><div class="lpf-text">An zwei Stellen fallen viele Personen weg. Nenne beide und erkläre, warum das Ergebnis dadurch eher zu günstig ausfällt.</div><div class="lpf-res lpf-zu" hidden><div class="lpf-formeln">Zuerst fallen jene weg, die die App nicht mehr benutzen, danach jene, die nicht antworten. Beide Male bleiben eher die Zufriedenen übrig.</div></div></div>
+  </div></div>
+  <div class="lpf-knoepfe"><button type="button" class="lpf-knopf" data-zeigt=".lpf-res" aria-expanded="false" aria-describedby="t-a4">Resultat</button><button type="button" class="lpf-knopf" data-zeigt=".lpf-weg" aria-expanded="false" aria-describedby="t-a4">Ganzer Lösungsweg</button><span class="lpf-nachlesen">Nachlesen: <a href="../grundlagen/g4-1-grundlagen.html#theorie">Abschnitt auf der Themenseite</a></span></div>
+  <div class="lpf-weg lpf-zu" hidden>
+    <div class="lpf-schritt"><span class="lpf-bst">a)</span><div class="lpf-formeln">Geteilt wird durch die Anzahl der Antworten. Das sind weder alle, die die App geladen haben, noch alle, die sie nach vier Wochen benutzen.<div class="lpf-fazit">Resultat: <span class="lpf-nb">\(\frac{54}{60} = 90\,\%\),</span> bezogen auf die Personen, die geantwortet haben</div></div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">b)</span><div class="lpf-formeln">Eine solche Antwort haben nur \(54\) Personen gegeben:\[ \frac{54}{1200} = 0.045 = 4.5\,\% \]Das heisst nicht, dass die übrigen \(1200 - 54 = 1146\) Personen schlecht schlafen. Von den meisten fehlt die Antwort.</div></div>
+    <div class="lpf-schritt"><span class="lpf-bst">c)</span><div class="lpf-formeln">Wer keine Wirkung spürt, löscht die App eher: \(1200 - 150 = 1050\) Personen wurden gar nicht gefragt. Von den Gefragten schweigen <span class="lpf-nb">\(150 - 60 = 90\).</span> Wer zufrieden ist, antwortet einer Firma vermutlich lieber.<br>Dazu kommt: Auch ohne App schläft man manchmal nach vier Wochen besser. Dafür bräuchte es eine Vergleichsgruppe ohne App.<div class="lpf-fazit">Resultat: Zuerst fallen jene weg, die die App nicht mehr benutzen, danach jene, die nicht antworten. Beide Male bleiben eher die Zufriedenen übrig.</div></div></div>
+  </div>
+</article>
+</div>
+</div>
+
+<h2 id="schluss">Sitzt es?</h2>
+<p>Löse in der Kompetenzmatrix die Prüfaufgaben zu <a href="../kompetenzen.html#k-g4-1-1">4.1-1</a> · <a href="../kompetenzen.html#k-g4-1-2">4.1-2</a> · <a href="../kompetenzen.html#k-g4-1-3">4.1-3</a> und schätze deinen Stand neu ein.</p>
+
+</main>
+<aside class="toc-wrap"><div id="toc"></div></aside>
+</div>
+<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
+<footer class="site-footer">
+  <p><strong>Mathe begreifbar</strong> — Lernmaterial für die Berufsmaturität Technik, Architektur, Life Sciences · RLP-BM 2030</p>
+  <p>Lernpfad · 4.1 Grundlagen</p>
+  <p>© 2026 Raphael Arnold Kohler · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC 4.0</a></p>
+  <p><a href="../feedback.html">Kontakt &amp; Feedback</a> · <a href="../rechtliches.html">Rechtliches &amp; Datenschutz</a></p>
+  <p>Keine Cookies · Kein Tracking · Version 2.0 · Stand 10. Oktober 2026</p>
+</footer>
+<!-- FUSS:ENDE -->
+<script src="../nav.js"></script>
+<script src="../suche.js"></script>
+<script>
+buildNav({ bereich:'grundlagen', id:'g4-1', kapitelNr:'4.1', kapitelTitel:'Grundlagen' });
+
+// Ansicht: Filter nach Niveau, Ordnung nach Teilkapitel oder Kompetenz. Die Aufgaben wandern, Nummern und Antworten bleiben.
+const lpfAufgaben = [...document.querySelectorAll('.lpf-aufg[data-komp]')];   // Anwendungen stehen in beiden Ordnungen am Schluss
+const lpfNiveau = document.getElementById('lpf-niveau'), lpfOrdnung = document.getElementById('lpf-ordnung');
+function lpfFilter(niveau) {
+  lpfNiveau.value = niveau;
+  document.querySelectorAll('.lpf-gruppe').forEach(g => { g.hidden = niveau !== 'alle' && g.dataset.niveau !== niveau; });
+  document.querySelectorAll('.lpf-abschnitt').forEach(a => a.classList.toggle('lpf-leer', !a.querySelector('.lpf-gruppe:not([hidden])')));
+}
+function lpfOrdne(sicht) {
+  lpfOrdnung.value = sicht;
+  document.querySelectorAll('.lpf-tafel, .lpf-abschnitt[data-sicht]').forEach(e => {
+    e.hidden = e.dataset.sicht !== sicht;
+    const h = e.querySelector(':scope > h2');                  // ohne id fehlt der Titel im Inhaltsverzeichnis
+    if (h && e.hidden) h.removeAttribute('id'); else if (h) h.id = h.dataset.anker;
+  });
+  lpfAufgaben.forEach(a => document.querySelector('.lpf-gruppe[data-fach="' + a.dataset[sicht] + '"]').append(a));
+  buildToC();
+}
+// Führt ein Link zu etwas Ausgeblendetem, stellt sich die Ansicht darauf ein
+function lpfZeige(id) {
+  const ziel = id && (document.getElementById(id) || document.querySelector('[data-anker="' + CSS.escape(id) + '"]'));
+  if (!ziel) return null;
+  const anleitung = ziel.closest('details'), zu = ziel.closest('.lpf-abschnitt[hidden]');
+  if (anleitung) anleitung.open = true;
+  if (zu) lpfOrdne(zu.dataset.sicht);
+  if (ziel.closest('.lpf-gruppe[hidden], .lpf-leer')) lpfFilter('alle');
+  return ziel;
+}
+lpfNiveau.addEventListener('change', () => lpfFilter(lpfNiveau.value));
+lpfOrdnung.addEventListener('change', () => lpfOrdne(lpfOrdnung.value));
+document.addEventListener('click', e => { const l = e.target.closest('a[href^="#"]'); if (l) lpfZeige(l.hash.slice(1)); }, true);
+document.addEventListener('DOMContentLoaded', () => {
+  const zu = document.querySelector('.lpf-abschnitt[hidden] [data-anker="' + CSS.escape(location.hash.slice(1)) + '"]');
+  if (zu) lpfZeige(zu.dataset.anker).scrollIntoView();
+});
+let lpfOrte = [];                                             // Auswahlen zum Zuordnen: im Druck über den Teilaufgaben, danach zurück
+document.querySelector('.lpf-druck').addEventListener('click', () => {
+  const an = wahl => wahl.selectedOptions[0].dataset.name;
+  document.querySelector('.lpf-ansicht').textContent = 'Niveau: ' + an(lpfNiveau) + ' · geordnet nach ' + an(lpfOrdnung);
+  lpfOrte = [...document.querySelectorAll('.lpf-wahlfeld')].map(f => [f, f.previousElementSibling]);
+  lpfOrte.forEach(([f]) => f.closest('.lpf-aufg').querySelector('.lpf-teile').before(f));
+  document.body.classList.add('lpf-blatt');
+  window.print();
+});
+window.addEventListener('afterprint', () => {
+  document.body.classList.remove('lpf-blatt');
+  lpfOrte.forEach(([f, davor]) => davor.after(f));
+  lpfOrte = [];
+});
+// Resultat und Lösungsweg getrennt; Formeln werden erst beim ersten Öffnen gesetzt
+document.querySelectorAll('.lpf-knopf').forEach(k => k.addEventListener('click', () => {
+  const aufgabe = k.closest('.lpf-aufg'), auf = k.getAttribute('aria-expanded') !== 'true';
+  const felder = [...aufgabe.querySelectorAll(k.dataset.zeigt)];
+  k.setAttribute('aria-expanded', auf);
+  felder.forEach(f => { f.hidden = !auf; });
+  if (!auf || k.dataset.gesetzt) return;
+  k.dataset.gesetzt = '1';
+  const setzen = () => MathJax.typesetPromise(felder.flatMap(f => [...f.querySelectorAll('.lpf-formeln')]));
+  if (window.MathJax && MathJax.startup && MathJax.startup.promise) MathJax.startup.promise.then(setzen);
+}));
+
+// Richtig/Falsch: ein Versuch je Aussage, die Antwort bleibt stehen
+document.querySelectorAll('.lpf-antwort .lpf-wahl').forEach(k => k.addEventListener('click', () => {
+  if (k.getAttribute('aria-disabled')) return;
+  const feld = k.parentElement, ja = k.dataset.wert === feld.dataset.richtig;
+  k.classList.add(ja ? 'lpf-ja' : 'lpf-nein');
+  feld.querySelectorAll('.lpf-wahl').forEach(x => x.setAttribute('aria-disabled', 'true'));
+  feld.querySelector('.lpf-stand').textContent = ja ? 'Stimmt.' : 'Stimmt nicht. Warum, steht im Lösungsweg.';
+}));
+
+// Zuordnen: Die Auswahl steht in der offenen Teilaufgabe und rückt nach jeder richtigen Antwort weiter
+document.querySelectorAll('.lpf-wahlfeld').forEach(feld => {
+  const teile = [...feld.closest('.lpf-aufg').querySelectorAll('.lpf-teil')], stand = feld.querySelector('.lpf-stand');
+  const wahlen = [...feld.querySelectorAll('.lpf-wahl')], daneben = teile.map(() => new Set()), fertig = new Set();
+  const platz = i => teile[i].querySelector('.lpf-platz');
+  let offen = 0;
+  const oeffne = i => {
+    offen = i;
+    teile.forEach((t, j) => platz(j).setAttribute('aria-expanded', j === i));
+    teile[i].querySelector('.lpf-antwort').after(feld);
+    wahlen.forEach(k => {
+      const weg = daneben[i].has(k.dataset.wert);
+      k.classList.toggle('lpf-nein', weg);
+      if (weg) k.setAttribute('aria-disabled', 'true'); else k.removeAttribute('aria-disabled');
+    });
+  };
+  teile.forEach((t, i) => platz(i).addEventListener('click', () => { if (!fertig.has(i)) { oeffne(i); stand.textContent = ''; } }));
+  wahlen.forEach(k => k.addEventListener('click', () => {
+    if (k.getAttribute('aria-disabled')) return;
+    const p = platz(offen), bst = 'abcdefghij'[offen];
+    if (k.dataset.wert !== p.parentElement.dataset.richtig) {
+      daneben[offen].add(k.dataset.wert);
+      oeffne(offen);
+      k.focus({ preventScroll: true });
+      stand.textContent = 'Das passt nicht zu ' + bst + '). Versuch es nochmals.';
+      return;
+    }
+    p.innerHTML = k.innerHTML;
+    p.classList.add('lpf-ja');
+    p.setAttribute('aria-disabled', 'true');
+    p.removeAttribute('aria-label');
+    fertig.add(offen);
+    const naechste = teile.findIndex((t, j) => !fertig.has(j));
+    if (naechste >= 0) {
+      oeffne(naechste);
+      wahlen[0].focus({ preventScroll: true });
+      stand.textContent = bst + ') stimmt. Weiter mit ' + 'abcdefghij'[naechste] + ').';
+    } else {
+      p.setAttribute('aria-expanded', 'false');
+      feld.querySelector('ul').hidden = true;
+      teile[0].parentElement.after(feld);
+      stand.textContent = 'Alles zugeordnet, ' + daneben.filter(d => !d.size).length + ' von ' + teile.length + ' im ersten Versuch.';
+    }
+  }));
+  oeffne(0);
+});
+</script>
+</body>
+</html>

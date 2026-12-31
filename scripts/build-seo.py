@@ -536,6 +536,24 @@ SEITEN = {
    titel='Lernpfad Grundlagen (GF 2.1): Aufgaben mit Lösungsweg',
    beschreibung='35 Übungsaufgaben mit Lösungsweg zu den Grundlagen der Gleichungen: Ansatz aufstellen, Äquivalenz, Typ und Lösungsmenge, Probe, Formeln umstellen.',
    themen=['Gleichung aufstellen', 'Äquivalenzumformung', 'Lösungsmenge', 'Definitionsmenge', 'Formel umstellen', 'Ungleichung', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/funktionen-grundlagen.html': dict(
+   ort='Lernpfad · 3.1 Grundlagen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Grundlagen (GF 3.1): Aufgaben mit Lösungsweg',
+   beschreibung='44 Übungsaufgaben mit Lösungsweg zu den Grundlagen der Funktionen: Definitions- und Wertemenge, Graphen und Tabellen lesen, Schreibweisen, Schnittpunkte.',
+   themen=['Funktion', 'Definitionsmenge', 'Wertemenge', 'Funktionsgraph', 'Nullstelle', 'Schnittpunkt', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/lineare-funktionen.html': dict(
+   ort='Lernpfad · 3.2 Lineare Funktionen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Lineare Funktionen (GF 3.2): Aufgaben mit Lösungsweg',
+   beschreibung='37 Übungsaufgaben mit Lösungsweg zu linearen Funktionen: Geraden zeichnen, Steigung und Achsenabschnitt deuten, Gleichungen aufstellen, Tarife vergleichen.',
+   themen=['lineare Funktion', 'Gerade', 'Steigung', 'Achsenabschnitt', 'Geradengleichung', 'parallel und senkrecht', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/datenanalyse-grundlagen.html': dict(
+   ort='Lernpfad · 4.1 Grundlagen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Grundlagen (GF 4.1): Aufgaben mit Lösungsweg',
+   beschreibung='25 Übungsaufgaben mit Lösungsweg zur Datenanalyse: Grundbegriffe, Rang, Häufigkeiten, Formeln der Tabellenkalkulation, Datengewinnung und Datenqualität.',
+   themen=['Grundgesamtheit', 'Stichprobe', 'Urliste und Rang', 'Merkmalstypen', 'Tabellenkalkulation', 'Datenqualität', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',
