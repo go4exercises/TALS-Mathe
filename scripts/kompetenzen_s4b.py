@@ -108,7 +108,7 @@ def funkmast(X, Y):
 
 
 TEIL = [
- dict(nr='4.3', titel='Vektorgeometrie', seite=TA, kompetenzen=[
+ dict(nr='4.3', titel='Zwei- und dreidimensionale Vektorgeometrie', seite=TA, kompetenzen=[
 
   # ── 4.3-1 definieren, skalieren, addieren, subtrahieren, normieren ──
   dict(

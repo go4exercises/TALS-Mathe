@@ -104,7 +104,7 @@ TEIL = [
    ]),
  ]),
 
- dict(nr='2.2', titel='Gleichungen und Ungleichungen', seite=TA, kompetenzen=[
+ dict(nr='2.2', titel='Gleichungstypen', seite=TA, kompetenzen=[
 
   # ── 2.2-1 Ungleichungen ──────────────────────────────────────
   dict(

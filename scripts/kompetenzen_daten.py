@@ -23,7 +23,7 @@ Liegt ein Teilgebiet auf mehreren Themenseiten (2.2a bis c), steht jede Kompeten
 # (Kuerzel, Name, [(Lerngebiet, Datendateien kompetenzen_<…>.py)])
 FAECHER = [
     ('g', 'Grundlagenfach', [
-        ('Arithmetik/Algebra', ['g1']), ('Gleichungen', ['g2']), ('Funktionen', ['g3']),
+        ('Arithmetik/Algebra', ['g1']), ('Gleichungen, Ungleichungen und Gleichungssysteme', ['g2']), ('Funktionen', ['g3']),
         ('Datenanalyse', ['g4']), ('Geometrie', ['g5'])]),
     ('s', 'Schwerpunktfach', [
         ('Arithmetik/Algebra', ['s1']), ('Gleichungen', ['s2']), ('Funktionen', ['s3']),

@@ -858,22 +858,22 @@ SEITEN = {
    ort='Grundlagenfach · 5.2a Dreiecke',
    beschreibung='Dreiecke: Eckpunkte, Seiten und Winkel, Innenwinkelsumme mit Beweis, spezielle Dreiecke und Transversalen, Umfang, Fläche, Kongruenz und Pythagoras.',
    themen=['Dreieck', 'Innenwinkelsumme', 'Satz des Pythagoras', 'Kongruenz', 'Höhe', 'Mittelsenkrechte'],
-   tg='5.2 Ebene Figuren'),
+   tg='5.2 Planimetrie'),
  'grundlagen/g5-2b-vierecke.html': dict(
    ort='Grundlagenfach · 5.2b Vierecke',
    beschreibung='Vierecke und ihre Hierarchie: Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Drachen — Zerlegung in Dreiecke, Umfang und Flächeninhalt.',
    themen=['Viereck', 'Parallelogramm', 'Trapez', 'Raute', 'Drachenviereck', 'Flächeninhalt'],
-   tg='5.2 Ebene Figuren'),
+   tg='5.2 Planimetrie'),
  'grundlagen/g5-2c-kreis-und-kreisteile.html': dict(
    ort='Grundlagenfach · 5.2c Kreis und Kreisteile',
    beschreibung='Kreis und Kreisteile: Radius, Durchmesser, Sehne, Sekante und Tangente, die Kreiszahl π, Umfang und Fläche sowie Kreissektor und Kreisbogen berechnen.',
    themen=['Kreis', 'Kreiszahl Pi', 'Kreissektor', 'Kreisbogen', 'Tangente', 'Sehne'],
-   tg='5.2 Ebene Figuren'),
+   tg='5.2 Planimetrie'),
  'grundlagen/g5-2d-zentrische-streckung-aehnlichkeit.html': dict(
    ort='Grundlagenfach · 5.2d Zentrische Streckung und Ähnlichkeit',
    beschreibung='Zentrische Streckung und Ähnlichkeit: Streckzentrum und Streckfaktor, die Strahlensätze, ähnliche Figuren und die Ähnlichkeitssätze für Dreiecke.',
    themen=['Zentrische Streckung', 'Strahlensatz', 'Ähnlichkeit', 'Streckfaktor', 'Ähnlichkeitssätze'],
-   tg='5.2 Ebene Figuren'),
+   tg='5.2 Planimetrie'),
  'grundlagen/g5-3-trigonometrische-berechnungen.html': dict(
    ort='Grundlagenfach · 5.3 Trigonometrische Berechnungen',
    beschreibung='Trigonometrie am Dreieck: Sinus, Cosinus und Tangens am rechtwinkligen Dreieck, dazu Sinussatz und Cosinussatz für beliebige schiefwinklige Dreiecke.',
@@ -917,17 +917,17 @@ SEITEN = {
    ort='Schwerpunktfach · 2.2a Potenz-, Wurzel- und rationale Gleichungen',
    beschreibung='Potenz-, Wurzel- und rationale Gleichungen lösen: Paritätsregel, Quadrieren mit Probe, Definitionsmenge bei Brüchen und Substitution bei mehrfacher Wurzel.',
    themen=['Potenzgleichung', 'Wurzelgleichung', 'Rationale Gleichung', 'Scheinlösung', 'Substitution'],
-   tg='2.2 Gleichungen und Ungleichungen'),
+   tg='2.2 Gleichungstypen'),
  'schwerpunkt/s2-2b-exponential-logarithmische-gleichungen.html': dict(
    ort='Schwerpunktfach · 2.2b Exponential- und logarithmische Gleichungen',
    beschreibung='Exponential- und Logarithmusgleichungen: Exponentenvergleich, Logarithmieren, Ausklammern und Substitution — dazu Definitionsmenge und Probe.',
    themen=['Exponentialgleichung', 'Logarithmusgleichung', 'Exponentenvergleich', 'Substitution', 'Definitionsmenge'],
-   tg='2.2 Gleichungen und Ungleichungen'),
+   tg='2.2 Gleichungstypen'),
  'schwerpunkt/s2-2c-betrag-polynom-ungleichungen.html': dict(
    ort='Schwerpunktfach · 2.2c Betrags- und Polynomgleichungen, Ungleichungen',
    beschreibung='Betrags- und Polynomgleichungen sowie Ungleichungen: Fallunterscheidung, Nullprodukt, Vorzeichentabelle und der Betrag als Abstand auf der Zahlengeraden.',
    themen=['Betragsgleichung', 'Polynomgleichung', 'Ungleichung', 'Vorzeichentabelle', 'Nullprodukt'],
-   tg='2.2 Gleichungen und Ungleichungen'),
+   tg='2.2 Gleichungstypen'),
  'schwerpunkt/s3-1-grundlagen.html': dict(
    ort='Schwerpunktfach · 3.1 Grundlagen',
    titel='3.1 Elementare Funktionen und Transformationen — Schwerpunktfach — Mathe begreifbar',
@@ -979,37 +979,37 @@ SEITEN = {
    ort='Schwerpunktfach · 4.2a Prismen und Zylinder',
    beschreibung='Prismen und Kreiszylinder: das Prinzip von Cavalieri, Quader und Würfel, Raumdiagonale, Volumen und Oberfläche sowie das Umstellen der Formeln.',
    themen=['Prisma', 'Zylinder', 'Quader', 'Cavalieri', 'Raumdiagonale', 'Volumen'],
-   tg='4.2 Körper'),
+   tg='4.2 Stereometrie'),
  'schwerpunkt/s4-2b-pyramiden-kegel-stuempfe.html': dict(
    ort='Schwerpunktfach · 4.2b Pyramiden, Kegel und Stümpfe',
    beschreibung='Pyramide, Kegel und Stümpfe: warum der Faktor ein Drittel gilt, Mantellinie und Seitenhöhe, Öffnungswinkel, Volumen, Oberfläche und Rückwärtsrechnen.',
    themen=['Pyramide', 'Kegel', 'Pyramidenstumpf', 'Mantellinie', 'Öffnungswinkel', 'Volumen'],
-   tg='4.2 Körper'),
+   tg='4.2 Stereometrie'),
  'schwerpunkt/s4-2c-kugel.html': dict(
    ort='Schwerpunktfach · 4.2c Kugel und zusammengesetzte Körper',
    beschreibung='Kugel und zusammengesetzte Körper: Archimedes und der Zylinder, Volumen und Oberfläche, Kugelkappe, -segment und -sektor sowie Ähnlichkeit und Dichte.',
    themen=['Kugel', 'Kugelkappe', 'Kugelsektor', 'Archimedes', 'Zusammengesetzte Körper', 'Dichte'],
-   tg='4.2 Körper'),
+   tg='4.2 Stereometrie'),
  'schwerpunkt/s4-3a-vektorbegriff-komponenten.html': dict(
    ort='Schwerpunktfach · 4.3a Vektorbegriff und Komponenten',
    beschreibung='Vektoren: Betrag, Gegenvektor und Komponenten, Addition und Skalierung, Polarform mit Betrag und Winkel, Einheitsvektoren und Linearkombinationen.',
    themen=['Vektor', 'Komponenten', 'Betrag', 'Polarform', 'Einheitsvektor', 'Linearkombination'],
-   tg='4.3 Vektorgeometrie'),
+   tg='4.3 Zwei- und dreidimensionale Vektorgeometrie'),
  'schwerpunkt/s4-3b-skalarprodukt.html': dict(
    ort='Schwerpunktfach · 4.3b Skalarprodukt',
    beschreibung='Das Skalarprodukt zweier Vektoren: beide Formeln, das Vorzeichen als Winkelaussage, der Nulltest auf Rechtwinkligkeit, Projektion und Winkel in Figuren.',
    themen=['Skalarprodukt', 'Winkel zwischen Vektoren', 'Orthogonalität', 'Projektion', 'Rechtwinkligkeit'],
-   tg='4.3 Vektorgeometrie'),
+   tg='4.3 Zwei- und dreidimensionale Vektorgeometrie'),
  'schwerpunkt/s4-3c-geraden.html': dict(
    ort='Schwerpunktfach · 4.3c Geraden',
    beschreibung='Geraden in Parameterform: Punktprobe, gegenseitige Lage von zwei Geraden inklusive windschief, Schnittwinkel und der Abstand Punkt–Gerade über das Lot.',
    themen=['Parametergleichung', 'Gerade', 'Windschief', 'Schnittwinkel', 'Lotfusspunkt', 'Abstand'],
-   tg='4.3 Vektorgeometrie'),
+   tg='4.3 Zwei- und dreidimensionale Vektorgeometrie'),
  'schwerpunkt/s4-3d-ebenen.html': dict(
    ort='Schwerpunktfach · 4.3d Ebenen (Ergänzung)',
    beschreibung='Ebenen in Parameterform: aus Punkt und zwei Richtungen oder aus drei Punkten, Punktprobe, Durchstosspunkt einer Geraden und Lagen im Überblick.',
    themen=['Ebene', 'Parametergleichung', 'Durchstosspunkt', 'Punktprobe', 'Lagebeziehung'],
-   tg='4.3 Vektorgeometrie (Ergänzung TALS)'),
+   tg='4.3 Zwei- und dreidimensionale Vektorgeometrie (Ergänzung TALS)'),
 }
 
 # Kurzserien (kurzserien/, werkzeuge/CLAUDE.md): zwei Übersichten und je 20 gleich gebaute Serien.
