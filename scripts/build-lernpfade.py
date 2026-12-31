@@ -309,6 +309,8 @@ def resultat_html(r):
 
 def steht_da(t):
     """Endet der Lösungsweg schon sichtbar beim Resultat? Sonst hängt aufgabe() es an, der Weg soll für sich stehen."""
+    if '<svg' in t['resultat'] and '<svg' not in t['loesung']:
+        return False                                             # die Zeichnung gehört auch in den Lösungsweg
     glied = lambda f: [x.strip() for x in re.split(r'=|\\approx|\\iff', f.replace('\\displaystyle', ''))]
     soll = [glied(f)[-1] for f in re.findall(r'\\\((.*?)\\\)', t['resultat'])]
     ist = {x for a, b in re.findall(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', t['loesung'], re.S) for x in glied(a or b)}

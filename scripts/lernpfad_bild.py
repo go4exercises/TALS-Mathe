@@ -5,6 +5,7 @@ r"""Bilder für die Lernpfade als SVG, gemeinsam für alle Datendateien (Ergänz
   tafel(...)      mehrere kleine Bilder mit Namen (Zuordnen); zug(...) Streckenzug als Funktion; tabelle(...) Wertetabelle;
                   vztabelle(...) Vorzeichentabelle zu Faktoren
   figur(...)      freie Figur in Pixeln (y nach unten) aus strecke, vieleck, kreis, bogen, ellipse, schrift, name, vektorname
+  lernpfad_raum.py: Koerperbild und Blatt für Körper, Netze und Stützdreiecke (verdeckte Kanten gerechnet)
   Raum(...)       Schrägbild: rechnet Raumpunkte in Bildpunkte um; kanten(), rechteck(), kreisbild(), pfeil() zeichnen damit
 
 Regeln: Die Breite (viewBox) bleibt bei höchstens 360, Schrift mindestens 13, sonst ist das Bild am Handy nicht lesbar. Im

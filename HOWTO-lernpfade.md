@@ -71,7 +71,8 @@ ausdrücklich fragen.
    Was `pruefung` und `werte` können (Lösungsmengen, Intervalle, Punkte, Vektoren, Funktionen), steht im Kopf von `verify_lernpfade.py`.
    Fallen: offene Intervalle als `\left]-2; 3\right[` setzen; eine Zeile «… = 0» muss jede Lösung erfüllen, sonst die Scheinlösung ins Feld
    `schein`; eine Lücke im Auftrag ist `\square`; lange Terme oder Text in jeder Teilaufgabe brauchen `lang=True` bei der Aufgabe.
-   Bilder kommen aus `scripts/lernpfad_bild.py` (`graph_frei`, `tafel`, `zug`, `tabelle`, `vztabelle`, `Raum`; vor dem Selberzeichnen nachsehen), Zeichenaufgaben bekommen mit `karo=60` Karopapier auf dem Aufgabenblatt.
+   Bilder kommen aus `scripts/lernpfad_bild.py` (`graph_frei`, `tafel`, `zug`, `tabelle`, `vztabelle`, `Raum`; vor dem Selberzeichnen nachsehen), Körper und Netze aus
+   `scripts/lernpfad_raum.py` (`Koerperbild`, `Blatt`, `netz`, `flach`), Zeichenaufgaben bekommen mit `karo=60` Karopapier auf dem Aufgabenblatt.
 2. `python3 scripts/verify_lernpfade.py --nur s1_2 --offen --lose` — rechnet alles nach. «Nicht auswertbar» soll 0 sein. «Lose» sind Teilaufgaben,
    deren Wortlaut der Test nicht mit der Rechnung verbinden kann: selber lesen. Dazu nennt `--lose` Zeilen bei Ungleichungen und Polynomen, die nicht dasselbe sagen wie das Resultat: Fallunterscheidung oder
    Fehler?

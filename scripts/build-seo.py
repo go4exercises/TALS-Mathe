@@ -542,6 +542,12 @@ SEITEN = {
    titel='Lernpfad Trigonometrische Funktionen (SP 3.5): Aufgaben mit Lösungsweg',
    beschreibung='Übungsaufgaben zu Sinus, Cosinus und Tangens: Einheitskreis, Graphen zeichnen und lesen, Schwingungen, Gleichungen. Mit Resultat und ganzem Lösungsweg.',
    themen=['Sinusfunktion', 'Cosinusfunktion', 'Tangensfunktion', 'Amplitude und Periode', 'harmonische Schwingung', 'trigonometrische Gleichungen', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/polynomfunktionen.html': dict(
+   ort='Lernpfad · Polynomfunktionen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Polynomfunktionen (SP 3.3): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad Polynomfunktionen: 39 Aufgaben zu Linearfaktoren, mehrfachen Nullstellen, Verlauf des Graphen und Extrempunkten, jede mit Resultat und Lösungsweg.',
+   themen=['Polynomfunktion', 'Linearfaktoren', 'mehrfache Nullstellen', 'Verlauf des Graphen', 'Hochpunkt und Tiefpunkt', 'Extremwertaufgabe', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',
