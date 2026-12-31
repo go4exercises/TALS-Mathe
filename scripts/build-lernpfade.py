@@ -325,7 +325,8 @@ def platz(a, t):
         return 10                                                # eine Zeile Begründung
     if 'platz' in t:
         return t['platz']                                        # zum Beispiel 0, wenn auf das Karofeld gezeichnet wird
-    return min(60, 6 + 8 * len(re.findall(r'\\\[', t['loesung'])) + len(re.sub(r'<[^>]*>', '', t['loesung'])) // 18)
+    text = re.sub(r'\\begin\{pmatrix\}.*?\\end\{pmatrix\}', 'Vektor', re.sub(r'<[^>]*>', '', t['loesung']), flags=re.S)
+    return min(60, 6 + 8 * len(re.findall(r'\\\[', text)) + len(text) // 18)
 
 
 def platz_ganz(a, lang):

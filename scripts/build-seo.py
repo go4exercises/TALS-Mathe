@@ -554,6 +554,12 @@ SEITEN = {
    titel='Lernpfad Betragsfunktionen (SP 3.6): Aufgaben mit Lösungsweg',
    beschreibung='Betragsfunktionen üben: 32 Aufgaben mit 79 Teilaufgaben zu Knickpunkt, |f(x)|, abschnittsweisen Termen, Gleichungen und Ungleichungen, mit Lösungsweg.',
    themen=['Betragsfunktion', 'Knickpunkt', 'abschnittsweise definierte Funktion', 'Betragsgleichung', 'Betragsungleichung', 'Betrag einer Funktion', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/raumgeometrie-grundlagen.html': dict(
+   ort='Lernpfad · Grundlagen der Raumgeometrie',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Grundlagen der Raumgeometrie (SP 4.1): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad zu den Grundlagen der Raumgeometrie: Aufgaben mit Lösungsweg zu Schrägbild, Netz, Lage, Winkeln im Raum, Plausibilität und Satz von Cavalieri.',
+   themen=['Raumgeometrie', 'Schrägbild', 'Netz', 'Stützdreieck', 'Winkel zwischen Gerade und Ebene', 'Satz von Cavalieri', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',
