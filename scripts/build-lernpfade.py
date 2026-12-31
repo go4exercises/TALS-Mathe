@@ -279,7 +279,10 @@ def link(text, ziel, wo):
 
 
 def binden(t):
+    # Semikolon in Mengen, Intervallen und Aufzählungen: mit schmalem Abstand wie im Styleguide §2.7, sonst kleben die Zahlen aneinander
+    t = re.sub(r'\\\(.*?\\\)|\\\[.*?\\\]', lambda m: re.sub(r'(?<!\\);(?! *\\[,;! ])(?=\s)', r';\\,', m[0]), t, flags=re.S)
     t = km.binden(t).replace('class="km-nb"', 'class="lpf-nb"')
+    t = re.sub(r'\\\);(</span>)? (?=(?:<span class="lpf-nb">)?\\\()', r'\\);\1&ensp;', t)     # Aufzählung aus einzelnen Formeln
     # «x-Achse»: nach der Formel (ein SVG) dürfte die Zeile sonst vor dem Bindestrich brechen
     return re.sub(r'(?<!\\)(\\\((?:(?!\\\)).)*\\\))(-[A-ZÄÖÜa-zäöü]+)', r'<span class="lpf-nb">\1\2</span>', t)
 

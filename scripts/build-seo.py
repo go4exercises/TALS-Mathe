@@ -500,6 +500,12 @@ SEITEN = {
    titel='Lernpfad Zahlen und zugehörige Grundoperationen (GF 1.2): Aufgaben mit Lösungsweg',
    beschreibung='40 Übungsaufgaben mit Lösungsweg zu Zahlen: Zahlenmengen, Prozent, periodische Dezimalzahlen, Betrag, Runden, Intervalle, Vorzeichen und Bruchrechnen.',
    themen=['Zahlenmengen', 'Bruchrechnen', 'Prozentrechnen', 'periodische Dezimalzahl', 'Betrag', 'Intervall', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/zehnerpotenzen-quadratwurzeln.html': dict(
+   ort='Lernpfad · 1.4 Zehnerpotenzen und Quadratwurzeln',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Zehnerpotenzen und Quadratwurzeln (GF 1.4): Aufgaben mit Lösungsweg',
+   beschreibung='41 Übungsaufgaben mit Lösungsweg zu Potenzgesetzen mit ganzen Exponenten, wissenschaftlicher Schreibweise, Vorsätzen, Quadratwurzeln und Rechenreihenfolge.',
+   themen=['Potenzgesetze', 'Zehnerpotenzen', 'wissenschaftliche Schreibweise', 'Quadratwurzeln', 'teilweise radizieren', 'Hierarchie der Operationen', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',
