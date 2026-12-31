@@ -58,6 +58,11 @@ die Leiste in einer Zeile und die Anleitung (Quelle Mathe).
 `uebersicht()`, `--nur` und `karo` in Physiks `build-lernpfade.py`; Physiks `abgleich.py` hier übernommen). Neu in `OFFEN`: Namen wie im
 Lehrplan, `steht_da()`.
 
+**Abgeglichen am 31.12.2026 (zweiter Durchgang):** Namen wie im Lehrplan — in Physik umgesetzt (`055d1bd`; nachgesehen: alle zehn
+Titel, 4.1 und 4.4 in `kompetenzen_lg4.py`). `steht_da()` gestrichen: In Physik ist kein Resultat eine Figur. Aus Physik übernommen: Der
+Prüfer misst, ob Figuren auf dem Aufgabenblatt in die Satzbreite passen (`3c295ab`; hier alle 15 ohne Befund). Nicht übernommen: Lösungsplatz,
+der am Seitenende abbricht; in Mathe entstehen keine leeren Seiten. Neu in `OFFEN`: horizontal und vertikal.
+
 ## Offen
 
-Hier nichts; die offenen Überträge an Physik zu den Lernpfaden stehen in `OFFEN` in `scripts/abgleich.py`.
+Hier nichts; der offene Übertrag an Physik (Wortwahl horizontal/vertikal) steht in `OFFEN` in `scripts/abgleich.py`.

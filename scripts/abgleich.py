@@ -133,13 +133,12 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Mathe', was='Lernpfade und Matrix heissen wie im Lehrplan (31.12.2026)',
-         wie='Auftraggeber: keine eigenen Namen. Titel = Teilgebiet im RLP bzw. auf der Themenseite, Nummer davor («Lernpfad 4.4 Statik von '
-             'Festkörpern») in h1, Druckkopf und Kachel von build-lernpfade.py, dazu die Verweise auf Themenseiten, in Leitprogrammen, build-seo '
-             'und Suche. In Physik weichen ab: 4.4 «Statik», in kompetenzen_lg4.py auch 4.1 «Kinematik»; die uebrigen 6.x nachsehen.'),
-    dict(quelle='Mathe', was='build-lernpfade.py: steht_da() (31.12.2026)',
-         wie='Eine Zeichnung, die nur im Resultat steht, erscheint auch im ganzen Loesungsweg. In Physik nur noetig, sobald ein Resultat '
-             'selbst eine Figur ist (Stand heute: keines); sonst streichen.'),
+    dict(quelle='Mathe', was='Horizontal und vertikal statt waagrecht und senkrecht (31.12.2026)',
+         wie='Auftraggeber: «Bevorzuge vertikal und horizontal». «Senkrecht» heisst nur noch «im rechten Winkel zu», Regel in STYLEGUIDE 2.5 '
+             '(Mathe). Nicht blind ersetzen: jede Stelle mit «senkrecht» einzeln einordnen (Lot oder rechter Winkel, z. B. zur Ebene, zum '
+             'Hebel). In Physik waagrecht/senkrecht: themen 115/137, lernpfad_*.py 296/258, kompetenzen_*.py 28/22, praesentationen 68/67, '
+             'simulationen 31/51, werkzeuge 171/109, dazu build-seo.py. Vertonte Clips und Leitprogramme bleiben. Der Wurf heisst dort '
+             'heute beides: «horizontaler» und «waagrechter Wurf». Selbsttests koennen den alten Wortlaut erwarten.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',

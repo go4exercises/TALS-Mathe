@@ -13,6 +13,7 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
 - **Dezimaltrennzeichen ist der Punkt, nie das Komma** — überall: LaTeX (`9.81`, nicht
   `9{,}81`), Aufgabentexte, Live-Anzeigen, JS-Code.
 - MathJax-Delimiter: `\(…\)` inline, `\[…\]` abgesetzt. Niemals `$…$`.
+- **Horizontal und vertikal**, nicht waagrecht und senkrecht; «senkrecht» heisst nur «im rechten Winkel zu» (STYLEGUIDE §2.5).
 - **Leere Menge als `\{\,\}`**, nie `\emptyset` oder `∅` (STYLEGUIDE §2.11).
 - Alles Mathematische in LaTeX/MathJax.
 

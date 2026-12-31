@@ -130,6 +130,15 @@ async function blatt(niveau, ordnung) {
   await p.selectOption('#lpf-niveau', niveau);
   await p.selectOption('#lpf-ordnung', ordnung);
   await p.click('.lpf-druck');
+  await p.emulateMedia({ media: 'print' });                    // vor dem PDF messen: Es löst afterprint aus und beendet die Druckansicht
+  const breit = await p.evaluate(() => {                       // Satzbreite A4 mit 15 mm Rand: Ragt eine Figur hinaus, schneidet der Druck sie ab
+    const c = document.querySelector('.content'); c.style.width = '680px';
+    const rand = c.getBoundingClientRect().right + 1;
+    const r = [...document.querySelectorAll('.lpf-aufg svg.lpf-bild')].filter(e => e.getClientRects().length && e.getBoundingClientRect().right > rand).map(e => e.closest('.lpf-aufg').id);
+    c.style.width = ''; return r;
+  });
+  await p.emulateMedia({ media: null });
+  melde('Blatt', niveau + ': Figuren in der Satzbreite', !breit.length, breit.join(', '));
   await p.pdf({ path: `${ziel}/blatt-${niveau}.pdf`, preferCSSPageSize: true });
   const zurueck = await p.evaluate(() => {
     dispatchEvent(new Event('afterprint'));

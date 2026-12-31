@@ -92,7 +92,7 @@ f : \mathbb{R} \longrightarrow \mathbb{R}, \quad x \longmapsto m \cdot x + b
 | Wertemenge \(W\) | Wertebereich |
 | Probe (Einsetzen in Ausgangsgleichung) | Kontrolle |
 | Streckfaktor \(k\) | Streckungsfaktor / Streckenfaktor / Ähnlichkeitsfaktor |
-| horizontal, vertikal (Lage und Richtung, auch bei Asymptoten; Auftraggeber, 31.12.2026) | waagrecht, senkrecht. «Senkrecht» heisst nur noch «im rechten Winkel zu». Ausnahme: vertonte Clips und Leitprogramme, weil Bild und Ton übereinstimmen müssen |
+| horizontal, vertikal (Lage und Richtung, auch bei Asymptoten; Auftraggeber, 31.12.2026) | waagrecht, senkrecht. «Senkrecht» heisst nur noch «im rechten Winkel zu». Ausnahme: die Clips und Leitprogramme von vor diesem Datum, weil Bild und Ton übereinstimmen müssen; neue folgen der Regel |
 | Vertikaltest, Horizontaltest | Senkrechtentest, Waagrechtentest |
 | CHF (Währung) | Fr. |
 | Grundform \(a \cdot x^2 + b \cdot x + c\) bzw. \(\ldots = 0\) (seit 07.12.2026; nur die Definition auf g2.2b und g3.3 nennt dazu «allgemeine Form») | allgemeine Form |
