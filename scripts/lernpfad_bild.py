@@ -1,6 +1,9 @@
 r"""Bilder für die Lernpfade als SVG, gemeinsam für alle Datendateien (Ergänzung zu kompetenzen_bild.py).
 
   graph(...)      Koordinatensystem mit mehreren benannten Kurven, Asymptoten, Punkten und Flächen
+  graph_frei(...) wie graph(), aber Achsenzahlen weichen Kurven und Punkten aus (für neue Bilder die bessere Wahl)
+  tafel(...)      mehrere kleine Bilder mit Namen (Zuordnen); zug(...) Streckenzug als Funktion; tabelle(...) Wertetabelle;
+                  vztabelle(...) Vorzeichentabelle zu Faktoren
   figur(...)      freie Figur in Pixeln (y nach unten) aus strecke, vieleck, kreis, bogen, ellipse, schrift, name, vektorname
   Raum(...)       Schrägbild: rechnet Raumpunkte in Bildpunkte um; kanten(), rechteck(), kreisbild(), pfeil() zeichnen damit
 
@@ -9,11 +12,13 @@ Bild steht nur das Gegebene. alt beschreibt, was man sieht, ohne die Lösung zu 
 """
 import html
 import math
+import re
 
 from kompetenzen_bild import _strich, bogen, kreis, strecke, vieleck, zahl
 
 BLAU, ORANGE, GRUEN, LILA, ROT, SCHWARZ, GRAU, GITTER = '#1a4f8a', '#b85c00', '#1f6b3a', '#5b3a8c', '#a32020', '#1c1a17', '#6b665c', '#d9d4c8'
 FARBEN = [BLAU, ORANGE, GRUEN, LILA, ROT]
+MINUS = '−'
 HALO = 'paint-order="stroke" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"'
 
 
@@ -27,9 +32,11 @@ def schrift(x, y, text, farbe=SCHWARZ, groesse=13, anker='middle', stil=''):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{groesse}" text-anchor="{anker}" fill="{farbe}" {stil} {HALO}>{text}</text>'
 
 
-def name(x, y, text, farbe=SCHWARZ, groesse=15, anker='middle', index=''):
-    """Grösse oder Punkt: kursiv wie im Formelsatz, index tiefgestellt (Punkte A, B sind auch kursiv)."""
+def name(x, y, text, farbe=SCHWARZ, groesse=15, anker='middle', index='', hoch=''):
+    """Grösse oder Punkt: kursiv wie im Formelsatz, index tiefgestellt, hoch hochgestellt (f mit hoch='−1'). Punkte sind auch kursiv."""
     i = f'<tspan font-size="{groesse * 0.7:.0f}" dy="{groesse * 0.25:.0f}">{index}</tspan>' if index != '' else ''
+    if hoch:
+        i += f'<tspan font-size="{groesse * 0.7:.0f}" dy="-{groesse * 0.4:.0f}">{hoch}</tspan>'
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{groesse}" text-anchor="{anker}" fill="{farbe}" font-family="\'Source Serif 4\', Georgia, serif" '
             f'font-style="italic" font-weight="600" {HALO}>{text}{i}</text>')
 
@@ -118,7 +125,7 @@ def graph(alt, fenster, kurven=(), punkte=(), schritt=(1, 1), einheit=(24, 24), 
         t.append(f'<path d="{d}" {_strich(farbe, 2.4, k.get("art", ""))} stroke-linejoin="round" stroke-linecap="round"/>')
         if k.get('name'):
             bei = k.get('bei', (von + bis) / 2)
-            schilder.append(name(X(bei) + k.get('dx', 8), Y(min(max(f(bei), y0), y1)) + k.get('dy', -6), k['name'], farbe, 16, index=k.get('index', '')))
+            schilder.append(name(X(bei) + k.get('dx', 8), Y(min(max(f(bei), y0), y1)) + k.get('dy', -6), k['name'], farbe, 16, index=k.get('index', ''), hoch=k.get('hoch', '')))
     if zahlen:
         for x in xs:
             if abs(x - ax) > 1e-9 and round(x / schritt[0]) % text[0] == 0 and x < x1 - 1e-9:
@@ -134,6 +141,84 @@ def graph(alt, fenster, kurven=(), punkte=(), schritt=(1, 1), einheit=(24, 24), 
         if p.get('name'):
             t.append(name(X(p['x']) + p.get('dx', 9), Y(p['y']) + p.get('dy', -8), p['name'], farbe, 15, index=p.get('index', '')))
     return figur(alt, b, h, *t, extra)
+
+
+def graph_frei(*args, **rest):
+    """graph(); eine Achsenzahl, die auf einer Kurve läge, rückt auf die andere Seite der Achse."""
+    svg = graph(*args, **rest)
+    ecken = [[(float(a), float(b)) for a, b in re.findall(r'(-?[\d.]+) (-?[\d.]+)', d)] for d in re.findall(r'<path d="(M[^"]*)"[^>]*stroke-linejoin', svg)]
+    kurve = [(a + (c - a) * i / 20, b + (d - b) * i / 20) for zug_ in ecken for (a, b), (c, d) in zip(zug_, zug_[1:]) if abs(c - a) < 60 for i in range(21)]
+    kurve += [(float(a), float(b)) for a, b in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)"', svg) for _ in range(9)]
+
+    def versetzt(m):
+        x, y, ende = float(m['x']), float(m['y']), 'text-anchor="end"' in m[0]
+        lang = 6.5 * len(m['zahl'])
+        stoss = lambda links, unten: sum(links - 1.5 < a < links + lang + 1.5 and unten - 10 < b < unten + 1 for a, b in kurve)
+        if ende:
+            hier, dort = stoss(x - lang, y), stoss(x + 10, y)
+            return m[0].replace(f'x="{m["x"]}"', f'x="{x + 10:g}"').replace('text-anchor="end"', 'text-anchor="start"') if dort < hier else m[0]
+        hier, dort = stoss(x - lang / 2, y), stoss(x - lang / 2, y - 20)
+        return m[0].replace(f'y="{m["y"]}"', f'y="{y - 20:g}"') if dort < hier else m[0]
+    return re.sub(r'<text x="(?P<x>[\d.]+)" y="(?P<y>[\d.]+)"[^>]*>(?P<zahl>−?[\d.]+)</text>', versetzt, svg)
+
+
+def tafel(bilder, spalten=4, breit=112):
+    """Mehrere kleine Graphen, darüber ihr Name: am Bildschirm spalten nebeneinander, am Handy so viele, wie breit (Pixel) zulässt."""
+    kacheln = ''.join(f'<div><strong>{n}</strong>{svg}</div>' for n, svg in bilder)
+    return f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(max({breit}px,{100 // spalten - 3}%),1fr));gap:10px 14px;margin:10px 0 14px">{kacheln}</div>'
+
+
+def tabelle(xs, ys):
+    zelle = 'padding:3px 10px;border:1px solid var(--linie);text-align:center'
+    reihe = lambda kopf, werte: f'<tr><th style="{zelle};font-style:italic">{kopf}</th>' + ''.join(f'<td style="{zelle}">{w}</td>' for w in werte) + '</tr>'
+    return f'<table style="border-collapse:collapse;margin:4px 0">{reihe("x", xs)}{reihe("y", ys)}</table>'
+
+
+def zug(*ecken):
+    """Streckenzug durch die Ecken als Funktion für graph(); ausserhalb nicht definiert."""
+    def f(x):
+        for (a, b), (c, d) in zip(ecken, ecken[1:]):
+            if a <= x <= c:
+                return b + (d - b) * (x - a) / (c - a)
+        raise ValueError('nicht definiert')
+    f.von, f.bis = ecken[0][0], ecken[-1][0]
+    return f
+
+
+def vztabelle(faktoren, stellen, zeichen, luecken=(), streng=False):
+    """Vorzeichentabelle: faktoren [(Text, Funktion)], stellen aufsteigend [(Zahl, Text)]; zeichen = gesuchtes Vorzeichen, luecken = nicht definiert.
+    streng: Die Nullstellen gehören nicht zur Lösung (< oder >). Die Tönung lässt bei jeder ausgeschlossenen Stelle einen weissen Spalt."""
+    n, zh, oben = len(stellen), 28, 26
+    links = max(80, 14 + 7.6 * max(len(txt) for txt, _ in faktoren))
+    rechts = min(352, links + 58 * (n + 1))
+    breite = (rechts - links) / (n + 1)
+    X = lambda i: links + breite * (i + 1)                       # Trennlinie bei der i-ten Stelle
+    z = [s for s, _ in stellen]
+    mitten = [z[0] - 1, *[(a + b) / 2 for a, b in zip(z, z[1:])], z[-1] + 1]
+    t_, zeilen = [], [*faktoren, ('linke Seite', None)]
+    unten = oben + zh * len(zeilen)
+    ganz = [math.prod(f(m) for _, f in faktoren) for m in mitten]
+    for i, g in enumerate(ganz):
+        if (g > 0) == (zeichen == '+'):
+            von = links + breite * i + (4 if i and (streng or z[i - 1] in luecken) else 0)
+            bis = links + breite * (i + 1) - (4 if i < n and (streng or z[i] in luecken) else 0)
+            t_.append(f'<rect x="{von:.1f}" y="{unten - zh}" width="{bis - von:.1f}" height="{zh}" fill="{GRUEN}" fill-opacity="0.16"/>')
+    for i, (_, txt) in enumerate(stellen):
+        t_ += [strecke(X(i), oben, X(i), unten, GRAU, 1), schrift(X(i), 17, txt, SCHWARZ, 14)]
+    t_.append(schrift(6, 17, 'Stelle', GRAU, 13, 'start'))
+    for k, (txt, f) in enumerate(zeilen):
+        y = oben + zh * k
+        t_ += [strecke(4, y, rechts, y, SCHWARZ if f is None else GRAU, 1.6 if f is None or k == 0 else 0.7), schrift(6, y + 19, txt, SCHWARZ, 14 if f else 13, 'start')]
+        for i, m in enumerate(mitten):
+            plus = (f(m) if f else ganz[i]) > 0
+            t_.append(schrift(links + breite * (i + 0.5), y + 20, '+' if plus else MINUS, BLAU if plus else ORANGE, 18, stil='font-weight="700"'))
+        for i, s in enumerate(z):
+            if f is None and s in luecken:
+                t_ += [strecke(X(i) - 2.5, y + 4, X(i) - 2.5, y + zh - 4, ORANGE, 1.8), strecke(X(i) + 2.5, y + 4, X(i) + 2.5, y + zh - 4, ORANGE, 1.8)]
+            elif f is None or abs(f(s)) < 1e-9:
+                t_.append(schrift(X(i), y + 19, '0', SCHWARZ, 14))
+    t_.append(strecke(4, unten, rechts, unten, GRAU, 0.7))
+    return figur('Vorzeichentabelle zu den Faktoren und zur linken Seite', rechts + 4, unten + 4, *t_)
 
 
 class Raum:

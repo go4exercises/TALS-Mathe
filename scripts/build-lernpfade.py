@@ -324,6 +324,14 @@ def platz(a, t):
     return min(60, 6 + 8 * len(re.findall(r'\\\[', t['loesung'])) + len(re.sub(r'<[^>]*>', '', t['loesung'])) // 18)
 
 
+def platz_ganz(a, lang):
+    """Platz unter der ganzen Aufgabe. Kurze Teilaufgaben (in Spalten) löst man auch auf Papier nebeneinander; über einer halben Seite
+    entstünden leere Seiten."""
+    fest = sum(t['platz'] for t in a['teile'] if 'platz' in t)
+    frei = sum(platz(a, t) for t in a['teile'] if 'platz' not in t)
+    return fest + min(130, round(frei * (1 if lang else 0.7)))
+
+
 def karofeld(hoehe, kennung):
     """Karopapier (5 mm) zum Zeichnen, nur auf dem gedruckten Aufgabenblatt; hoehe in Millimetern."""
     return (f'<svg class="lpf-karo" style="height:{hoehe}mm" aria-hidden="true"><defs><pattern id="karo-{kennung}" width="5mm" height="5mm" patternUnits="userSpaceOnUse">'
@@ -371,7 +379,7 @@ def aufgabe(a, nr, modul, ziele, ohm):
     # In welche Behälter die Aufgabe je Ordnung gehört; Anwendungen bleiben am Schluss
     orte = '' if a['stufe'] == 'anwendung' else f' data-komp="{behaelter("k" + a["kompetenz"].rpartition("-")[2], a["stufe"])}" data-teil="{behaelter(thema(a), a["stufe"])}"'
     return f'''
-<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}"{orte} style="--platz:{sum(platz(a, t) for t in a['teile'])}mm" aria-labelledby="t-{a['id']}">
+<article class="block block-aufg lpf-aufg" id="aufg-{a['id']}"{orte} style="--platz:{platz_ganz(a, lang)}mm" aria-labelledby="t-{a['id']}">
   <div class="lpf-frage"><div class="lpf-kopf"><span class="lpf-nr">{nr}</span><h4 id="t-{a['id']}">{a['titel']}</h4>
     <span class="lpf-marke">{stufe}</span><span class="lpf-marke">{a['kompetenz']}</span>{'<abbr class="lpf-marke" title="ohne Hilfsmittel">oHm</abbr>' if a['id'] in ohm else ''}</div>
   <p>{binden(a['auftrag'])}</p>{a.get('bild', '')}{karofeld(a['karo'], a['id']) if 'karo' in a else ''}{wahl}

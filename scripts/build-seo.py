@@ -512,6 +512,12 @@ SEITEN = {
    titel='Lernpfad Gleichungen: Typ und Strategie (SP 2.1): Aufgaben mit Lösungsweg',
    beschreibung='36 Übungsaufgaben zu Gleichungen: Typ erkennen, Definitionsmenge bestimmen, Lösungsweg wählen, Scheinlösungen finden, Probe machen. Mit allen Lösungswegen.',
    themen=['Gleichungstyp', 'Definitionsmenge', 'Äquivalenzumformung', 'Scheinlösung', 'Substitution', 'Gleichung mit Parameter', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/gleichungen.html': dict(
+   ort='Lernpfad · Gleichungen und Ungleichungen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Gleichungen und Ungleichungen (SP 2.2): Aufgaben mit Lösungsweg',
+   beschreibung='56 Übungsaufgaben mit Lösungsweg zu Potenz-, Wurzel-, Bruch-, Exponential-, Logarithmus-, Betrags- und Polynomgleichungen und zu Ungleichungen, für die BM.',
+   themen=['Wurzelgleichung', 'Bruchgleichung', 'Exponentialgleichung', 'Logarithmusgleichung', 'Betragsgleichung', 'Ungleichung', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',

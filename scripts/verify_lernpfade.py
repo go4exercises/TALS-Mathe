@@ -12,7 +12,7 @@ Dazu Umfang (UMFANG), Pflichtfelder, eindeutige ids, kein ß, kein Dezimalkomma.
 Zwei Zähler zeigen, was der Test NICHT prüft, sonst gälte es still als geprüft:
   nicht auswertbar   Formeln, die sich nicht lesen lassen; mehr als OFFEN_MAX der Datendatei ist ein Fehler (--offen)
   lose               Teilaufgaben, deren pruefung nur Bedingungen liefert: Der Wortlaut des Resultats ist nicht mit ihr
-                     verbunden und muss gelesen werden (--lose)
+                     verbunden und muss gelesen werden (--lose, zeigt auch auffällige Zeilen bei Ungleichungen und Polynomen)
 
   python3 scripts/verify_lernpfade.py [--offen] [--lose] [--nur s1_2]
   python3 scripts/verify_lernpfade.py --gegenprobe [--nur s1_2]   verfälscht jede Ziffer einzeln und zeigt, was der Test
@@ -56,6 +56,7 @@ from lernpfade_liste import PFADE
 
 PFLICHT = ('id', 'kompetenz', 'stufe', 'titel', 'rechner', 'lernen', 'auftrag', 'teile')
 MATHE = re.compile(r'\\\((.*?)\\\)|\\\[(.*?)\\\]', re.S)
+ansehen = None                                                   # Liste nur mit --lose
 fehler, offen, lose, zahl = [], [], [], dict(relationen=0, resultate=0, rechner=0)
 
 
@@ -78,7 +79,7 @@ def zerlege(s):
     s = re.sub(r'_\{?\\text\{([a-zA-Z0-9]+)\}\}?', r'_{\1}', s)  # V_{\text{K}} ist ein Name, keine Einheit
     s = re.sub(r'\\frac\{' + EINHEIT + r'\}\{' + EINHEIT + r'\}', '', s)
     s = re.sub(r'°?' + EINHEIT, '', s)
-    s = re.sub(r'\^\{?\\circ\}?', r' \\grad ', s)
+    s = re.sub(r'\^(?:\{\\circ\}|\\circ)', r' \\grad ', s).replace('\\dfrac', '\\frac')
     s = re.sub(r'\\begin\{pmatrix\}', r' \\vektor ', s)
     s = re.sub(r'\\end\{pmatrix\}', r' \\ende ', s)
     s = re.sub(r'\\\\', r' \\zeile ', s)
@@ -411,13 +412,18 @@ class Punkt(tuple):
     """Punkt in der Ebene oder im Raum."""
 
 
+@functools.lru_cache(maxsize=2048)
+def uebersetzt(ausdruck):
+    return compile(ausdruck.strip(), 'pruefung', 'eval')
+
+
 class Bereich:
     """Lösungsbereich einer Ungleichung, als Bedingung für eine Variable."""
     def __init__(self, bedingung, variable='x', namen=None):
         self.text, self.var, self.namen = bedingung, variable, namen or {}
 
     def gilt(self, x):
-        return bool(eval(self.text, {**NAMEN, **self.namen}, {self.var: x}))
+        return bool(eval(uebersetzt(self.text), {**NAMEN, **self.namen}, {self.var: x}))
 
 
 def undefiniert(ausdruck):
@@ -430,7 +436,7 @@ def undefiniert(ausdruck):
 
 def gleichwertig(a, b, von=-30, bis=30, variable='x'):
     """Zwei Bedingungen gelten für dieselben Zahlen (geprüft auf einem feinen Raster mit allen Vierteln und Dritteln)."""
-    ja = lambda text, x: bool(eval(text, dict(NAMEN), {variable: x}))
+    ja = lambda text, x: bool(eval(uebersetzt(text), dict(NAMEN), {variable: x}))
     return all(ja(a, x) == ja(b, x) for x in raster(von, bis))
 
 
@@ -550,7 +556,7 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
 
     # 1. Resultat gegen pruefung
     zahl['resultate'] += 1
-    kandidaten, loesungen = {}, []
+    kandidaten, loesungen, schon = {}, [], {}
     aussage = re.match(r'(Richtig|Falsch)\b', t['resultat'])
     if aussage:
         if any(bool(s) != (aussage.group(1) == 'Richtig') for s in soll):
@@ -587,7 +593,10 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
                 loesungen = list(x)
             elif isinstance(x, Bereich):
                 x.namen = {**(hilfen_modul or {}), **funktionen}
-                if not bereich_stimmt(f, x, env):
+                schluessel = (f, x.text, *(repr(env.get(k)) for k in sorted(set(re.findall(r'[a-zA-Z]', re.sub(r'\\[a-zA-Z]+', ' ', f)))) if k != x.var))
+                if schluessel not in schon:                      # ohne weitere Variablen genügt eine Probe statt sechs
+                    schon[schluessel] = bereich_stimmt(f, x, env)
+                if not schon[schluessel]:
                     melde(f'Resultat {f} ist nicht der Bereich {x.text}')
                 if not loesungen:
                     treffer = [z for z in raster(-12, 12) if x.gilt(z)]
@@ -667,6 +676,7 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
                 # Produkt gleich null: jede richtige Lösung muss es erfüllen, und jede Nullstelle muss Lösung oder Scheinlösung sein.
                 # Sonst fiele ein falscher zweiter Faktor nicht auf.
                 produkt = len(loesungen) > 1 and hat_x and name == 'Lösung' and re.search(r'\)\s*(?:\\cdot\s*)?(?:\\left)?\(.*=\s*0\s*$', s)
+                polynom = not produkt and len(loesungen) > 1 and hat_x and name == 'Lösung' and re.search(rf'{unbekannte}\^\{{?\d.*=\s*0\s*$', s)
                 try:
                     trifft, grund = [], None
                     for u in unbekannt:                          # eine Scheinlösung darf nicht einsetzbar sein, solange eine andere passt
@@ -675,11 +685,15 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
                         except (Unlesbar, ValueError, ZeroDivisionError) as ex:
                             trifft.append(False)
                             grund = grund or ex
-                        if trifft[-1] and not produkt:
+                        if trifft[-1] and not (produkt or polynom and ansehen is not None):
                             break
                     if grund and not any(trifft):
                         raise grund
                     gut = any(trifft)
+                    if polynom and gut and ansehen is not None:
+                        schein = [float(x) for x in t.get('schein', [])]
+                        if not all(ja or any(gleich(u[unbekannte], x) for x in schein) for u, ja in zip(unbekannt, trifft)):
+                            ansehen.append(f'{wo}: {s.strip()}  (nicht jede Lösung erfüllt diese Zeile)')
                     if produkt and gut:
                         schein = [float(x) for x in t.get('schein', [])]
                         gut = all(ja or any(gleich(u[unbekannte], x) for x in schein) for u, ja in zip(unbekannt, trifft))
@@ -709,6 +723,21 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
                 zahl['relationen'] += 1
                 if not gut and not setzt(s, bekannt):
                     melde(f'{name}: {s.strip()} stimmt nicht')
+
+    # 2a. Umformungszeilen einer Ungleichung haben meist denselben Lösungsbereich wie die Aufgabe. Fälle und Definitionsmengen
+    #     dürfen abweichen, darum kein Fehler, sondern eine Liste zum Ansehen (--lose).
+    b0 = next((x for x in einzeln(soll[0]) if isinstance(x, Bereich)), None)
+    if b0 is not None and ansehen is not None:
+        for _, f in MATHE.findall(t['loesung']):
+            if f and re.search(r'\\(?:lt|gt|leq|geq)\b', f) and re.search(rf'(?<![a-zA-Z\\]){b0.var}(?![a-zA-Z])', f):
+                def ja(z):
+                    try:
+                        return stimmt(f, {**envs[0], **hilfen[0][0], b0.var: z})
+                    except (Unlesbar, ValueError, ZeroDivisionError, TypeError, IndexError):
+                        return False
+                anders = [z for z in raster(-12, 12) if ja(z) != b0.gilt(z)]
+                if anders:
+                    ansehen.append(f'{wo}: {f.strip()}  (anders als das Resultat bei {anders[0]:.4g}{", …" if len(anders) > 1 else ""})')
 
     # 2b. Terme ohne Relationszeichen: der Term der Aufgabe und jede abgesetzte Zeile sind gleich gross wie die pruefung;
     #     eine Zeile, die mit = beginnt, setzt die vorige fort. terme=False (Aufgabe oder Teil) schaltet es ab und wird gezählt.
@@ -760,7 +789,7 @@ def teil_pruefen(a, wo, t, hilfen_modul=None):
         if any(isinstance(z, str) for z in soll):
             pass                                                 # in 1. mit dem Resultat verglichen
         elif not any(isinstance(z, (bool, np.bool_, tuple)) for z in soll):
-            passt = [w for w in a['auswahl'] if all(gleich(wert(formeln(w)[0], env), x) for env, x in zip(envs, soll))]
+            passt = [w for w in a['auswahl'] if all(gleich(wert(re.sub(r'^\s*(?:y|[a-zA-Z]\(x\))\s*=', '', formeln(w)[0]), env), x) for env, x in zip(envs, soll))]
             if passt != [t['resultat']]:
                 melde(f'auswahl: {len(passt)} Einträge passen')
 
@@ -821,6 +850,8 @@ def gegenprobe(pfade):
 
 
 def main(argv):
+    global ansehen
+    ansehen = [] if '--lose' in argv else None
     pfade = [argv[argv.index('--nur') + 1]] if '--nur' in argv else PFADE
     if '--gegenprobe' in argv:
         return gegenprobe(pfade)
@@ -862,6 +893,7 @@ def main(argv):
         print('Nicht auswertbar:', *offen, sep='\n  ')
     if '--lose' in argv:
         print('Lose (Resultat selber lesen):', *lose, sep='\n  ')
+        print('Zeilen, die nicht dasselbe sagen wie das Resultat (Fall oder Definitionsmenge? selber lesen):', *ansehen, sep='\n  ')
     if fehler:
         print('FEHLER:', *dict.fromkeys(fehler), sep='\n  ')
         return 1

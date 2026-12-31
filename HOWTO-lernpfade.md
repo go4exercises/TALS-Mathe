@@ -31,7 +31,7 @@ Dass ein Trainer oder das Leitprogramm einen Aufgabentyp schon übt, ist kein Gr
 | **Anwendung** | Sachkontext, einfach / mittel / anspruchsvoll, mehrere Kompetenzen | 7 / 16 |
 
 - **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
-- **Mengen sind Richtwerte**, keine Vorgabe. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
+- **Mengen sind Richtwerte**, keine Vorgabe. Bewährt haben sich 100 bis 130 Teilaufgaben; bei mehr prüfen, welche entbehrlich sind. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - Auch andere Formen als Rechnen: Richtig/Falsch mit Begründung, Zuordnen, Ordnen, Begründen, Ablesen.
 - **Abgrenzen**, was ins nächste Teilgebiet gehört (beim Piloten: Exponentialgleichungen gehören zu 2.2).
 - Das Wort «Prüfung» oder «Abschlussprüfung» steht nicht auf der Seite (Ausnahme: der Verweis auf die Prüfaufgaben der Matrix).
@@ -61,11 +61,20 @@ Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_s1_3.py`. Zwei sind le
 
 ## 4 · Bauen
 
+**Ablauf mit Agenten** (bei den ersten Lernpfaden bewährt, höchstens drei bauen gleichzeitig): Einer baut, ein **frischer** prüft und schreibt
+nur einen Bericht, der erste setzt ihn um. Danach selber die Bilder und Aufgabenansichten ansehen und einbinden. Die Prüfer fanden kaum
+falsche Resultate, aber Aufgaben, die dem Buch oder einer Abschlussprüfung zu ähnlich waren, und entbehrliche Teilaufgaben: beides
+ausdrücklich fragen.
+
+
 1. `scripts/lernpfad_<fach><lg>_<nr>.py` anlegen, Aufbau wie `lernpfad_s1_3.py` (dort stehen die Felder), mit `UMFANG` und `OFFEN_MAX`.
    Was `pruefung` und `werte` können (Lösungsmengen, Intervalle, Punkte, Vektoren, Funktionen), steht im Kopf von `verify_lernpfade.py`.
-   Bilder kommen aus `scripts/lernpfad_bild.py`, Zeichenaufgaben bekommen mit `karo=60` Karopapier auf dem Aufgabenblatt.
+   Fallen: offene Intervalle als `\left]-2; 3\right[` setzen; eine Zeile «… = 0» muss jede Lösung erfüllen, sonst die Scheinlösung ins Feld
+   `schein`; eine Lücke im Auftrag ist `\square`; lange Terme oder Text in jeder Teilaufgabe brauchen `lang=True` bei der Aufgabe.
+   Bilder kommen aus `scripts/lernpfad_bild.py` (`graph_frei`, `tafel`, `zug`, `tabelle`, `vztabelle`, `Raum`; vor dem Selberzeichnen nachsehen), Zeichenaufgaben bekommen mit `karo=60` Karopapier auf dem Aufgabenblatt.
 2. `python3 scripts/verify_lernpfade.py --nur s1_2 --offen --lose` — rechnet alles nach. «Nicht auswertbar» soll 0 sein. «Lose» sind Teilaufgaben,
-   deren Wortlaut der Test nicht mit der Rechnung verbinden kann: selber lesen.
+   deren Wortlaut der Test nicht mit der Rechnung verbinden kann: selber lesen. Dazu nennt `--lose` Zeilen bei Ungleichungen und Polynomen, die nicht dasselbe sagen wie das Resultat: Fallunterscheidung oder
+   Fehler?
 3. `python3 scripts/build-lernpfade.py --nur s1_2` — die HTML-Datei ist ganz generiert, nie von Hand ändern.
 4. Ist der Lernpfad fertig geprüft, das Kürzel in `scripts/lernpfade_liste.py` eintragen: Von dort lesen beide Skripte, und daraus entsteht die
    Übersicht `lernpfade.html`.
@@ -103,5 +112,5 @@ Fehlt eine Stelle, ist der Lernpfad schwer zu finden:
 
 Der Kopf ist kompakt: «So arbeitest du» eingeklappt, Übersicht, darunter **eine Zeile** mit zwei Auswahllisten (Niveau, Ordnung) und
 dem Druckknopf, auch bei 360 px. Das Aufgabenblatt zeigt die gewählte Ansicht ohne Lösungen: jede Aufgabe mit allen Teilaufgaben am
-Stück, danach der Platz zum Lösen aus `platz()`. Gespeichert wird nichts. Änderungen am Aussehen gehören in `build-lernpfade.py` und über
+Stück, danach der Platz zum Lösen aus `platz()` und `platz_ganz()` (geschätzt, höchstens 130 mm; ein Feld `platz` am Teil geht vor). Gespeichert wird nichts. Änderungen am Aussehen gehören in `build-lernpfade.py` und über
 die Warteschlange `OFFEN` in `scripts/abgleich.py` auch nach Physik.

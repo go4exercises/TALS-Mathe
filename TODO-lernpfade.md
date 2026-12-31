@@ -6,7 +6,7 @@ Erledigtes abhaken. Ist die Liste leer, wird die Datei gelöscht (sie steht in d
 ## 1 · Vor dem zweiten Lernpfad
 
 - [x] **Übersicht `lernpfade.html`**, generiert; Startseite und Menü «Nachschlagen» zeigen dorthin (31.12.2026).
-- [ ] **`HOWTO-lernpfade.md`** nach den ersten vier Lernpfaden berichtigen.
+- [x] **`HOWTO-lernpfade.md`** nach den ersten vier Lernpfaden berichtigen.
 
 ## 2 · Schwerpunktfach (15 Teilgebiete, alle mit Präsentation)
 
@@ -18,7 +18,7 @@ Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentat
 - [x] 1.2 Potenzen
 - [x] 1.3 Logarithmen
 - [x] 2.1 Grundlagen (Gleichungstyp und Strategie)
-- [ ] 2.2 Gleichungen und Ungleichungen
+- [x] 2.2 Gleichungen und Ungleichungen
 - [ ] 3.1 Grundlagen (Funktionen und Transformationen)
 - [ ] 3.2 Potenz- und Wurzelfunktionen
 - [ ] 3.3 Polynomfunktionen
