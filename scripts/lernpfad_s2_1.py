@@ -151,7 +151,7 @@ def leitung():
     X = lambda m: 34 + 2.9 * m
     oben, unten = 34, 150
     mass = lambda a, b, y: (strecke(X(a), y, X(b), y, GRAU, 1.2), strecke(X(a), y - 5, X(a), y + 5, GRAU, 1.2), strecke(X(b), y - 5, X(b), y + 5, GRAU, 1.2))
-    return figur('Ein Haus H liegt 40 m senkrecht über dem Punkt F an einer geraden Strasse. Der Anschluss S liegt 100 m von F entfernt an der '
+    return figur('Ein Haus H liegt 40 m vertikal über dem Punkt F an einer geraden Strasse. Der Anschluss S liegt 100 m von F entfernt an der '
                  'Strasse. Dazwischen liegt der Punkt P im Abstand x von F. Die Leitung führt gerade von H nach P und dann der Strasse entlang nach S.', 360, 226,
                  strecke(X(-6), unten + 1, X(106), unten + 1, GRAU, 9), strecke(X(0), oben, X(0), unten, SCHWARZ, 1.3, '5 4'),
                  f'<path d="M{X(0) + 11:.0f} {unten - 4}v-11h-11" stroke="{GRAU}" stroke-width="1.2" fill="none"/>',
@@ -334,7 +334,7 @@ AUFGABEN = [
   t(r'\(|x| = 6 - x^2\)', 'genau zwei', r'Links ein V mit der Spitze im Ursprung, rechts eine nach unten geöffnete Parabel mit dem Scheitel \((0 \mid 6)\). Beide sind symmetrisch zur \(y\)-Achse und schneiden sich bei \(-2\) und bei \(2\).', "len(los('abs(x)', '6-x**2')) == 2", schein=[2]),
   t(r'\(|x - 2| = x - 3\)', r'keine, \(\mathbb{L} = \{\,\}\)', r'Rechts von \(2\) ist die linke Seite \(x - 2\). Die Gerade \(x - 3\) verläuft parallel dazu eine Einheit tiefer. Links von \(2\) ist die Gerade unter der \(x\)-Achse, das V nie.', "menge(*los('abs(x-2)', 'x-3'))"),
   t(r'\(2(x + 11) = 2x + 22\)', 'unendlich viele', r'Beide Seiten haben denselben Graphen. Jede Zahl ist eine Lösung, \(\mathbb{L}\) ist die ganze Menge \(\mathbb{R}\).', "all(gleich(2*(z + 11), 2*z + 22) for z in (-7.3, 0, 4.1))", schein=[1]),
-  t(r'\(\sin(x) = 0.3\)', 'unendlich viele', r'Die Sinuskurve schwankt ohne Ende zwischen \(-1\) und \(1\). Die waagrechte Gerade auf der Höhe \(0.3\) schneidet sie in jeder Periode zweimal.', "len(los('sin(x)', '0.3')) > 30", schein=[math.asin(0.3)]),
+  t(r'\(\sin(x) = 0.3\)', 'unendlich viele', r'Die Sinuskurve schwankt ohne Ende zwischen \(-1\) und \(1\). Die horizontale Gerade auf der Höhe \(0.3\) schneidet sie in jeder Periode zweimal.', "len(los('sin(x)', '0.3')) > 30", schein=[math.asin(0.3)]),
   t(r'\(2^x = x^2\)', 'genau drei', r'Durch Einsetzen findest du \(2\) und \(4\): \(2^2 = 2^2\) und \(2^4 = 4^2\). Links der \(y\)-Achse fällt die Parabel von oben bis null, die Exponentialkurve liegt dort zwischen null und eins. Dort liegt der dritte Schnittpunkt. Rechts von \(4\) wächst die Exponentialkurve schneller als die Parabel, weitere Schnittpunkte gibt es nicht.' + drei_schnittpunkte(), "len(los('2**x', 'x**2', -20, 20)) == 3", schein=[2]),
  ]),
 
@@ -391,14 +391,14 @@ AUFGABEN = [
   auftrag='Das Bild zeigt die Graphen von \\(f\\) und \\(g\\). Lies die Antworten ab.', werte=dict(f='lambda x: x**2 - 2*x - 3', g='lambda x: x + 1'), teile=[
   t(r'Löse \(f(x) = g(x)\).', r'\(\mathbb{L} = \{-1; 4\}\)', r'Gesucht sind die Stellen \(x\), an denen sich die Graphen schneiden: \((-1 \mid 0)\) und \((4 \mid 5)\). Zur Lösungsmenge gehören nur die \(x\)-Werte.', "menge(*los('x**2-2*x-3', 'x+1'))", terme=False),
   t(r'Löse \(f(x) = 0\).', r'\(\mathbb{L} = \{-1; 3\}\)', r'Das sind die Nullstellen von \(f\): Dort schneidet die Parabel die \(x\)-Achse.', "menge(*los('x**2-2*x-3'))", terme=False),
-  t(r'Löse \(f(x) = -3\).', r'\(\mathbb{L} = \{0; 2\}\)', r'Rechts steht eine Zahl, dazu gehört die waagrechte Gerade auf der Höhe \(-3\). Sie schneidet die Parabel bei \(0\) und bei \(2\).', "menge(*los('x**2-2*x-3', '-3'))", terme=False),
+  t(r'Löse \(f(x) = -3\).', r'\(\mathbb{L} = \{0; 2\}\)', r'Rechts steht eine Zahl, dazu gehört die horizontale Gerade auf der Höhe \(-3\). Sie schneidet die Parabel bei \(0\) und bei \(2\).', "menge(*los('x**2-2*x-3', '-3'))", terme=False),
  ]),
 
  dict(id='k23', kompetenz='2.1-2', stufe='kern', titel='Auf welcher Höhe?', rechner=False, lernen='p9', bild=kubisch(), bereich=(-9, 9),
   auftrag=r'Das Bild zeigt den Graphen von \(f\) mit den Punkten \(H\) und \(T\). Er setzt sich links und rechts wie gezeichnet fort. Wie viele Lösungen die Gleichung \(f(x) = a\) hat, hängt von der Zahl \(a\) ab.', teile=[
-  t(r'Für welche \(a\) gibt es genau drei Lösungen?', r'\(-1 \lt a \lt 3\)', r'Eine waagrechte Gerade auf der Höhe \(a\) schneidet den Graphen dreimal, wenn sie zwischen \(T(1 \mid -1)\) und \(H(-1 \mid 3)\) verläuft.', '''bereich("len(los('x**3-3*x+1', 'a', -5, 5, a=a)) == 3", 'a')''', bedingung='-1 < a < 3', werte=dict(T='(1, -1)', H='(-1, 3)')),
+  t(r'Für welche \(a\) gibt es genau drei Lösungen?', r'\(-1 \lt a \lt 3\)', r'Eine horizontale Gerade auf der Höhe \(a\) schneidet den Graphen dreimal, wenn sie zwischen \(T(1 \mid -1)\) und \(H(-1 \mid 3)\) verläuft.', '''bereich("len(los('x**3-3*x+1', 'a', -5, 5, a=a)) == 3", 'a')''', bedingung='-1 < a < 3', werte=dict(T='(1, -1)', H='(-1, 3)')),
   t(r'Für welche \(a\) gibt es genau zwei Lösungen?', r'\(a = -1\) oder \(a = 3\)', r'Die Gerade berührt den Graphen in \(T\) oder in \(H\) und schneidet ihn an einer zweiten Stelle.', '''(-1, 3, [z/4 for z in range(-30, 30) if len(los('x**3-3*x+1', 'a', -5, 5, a=z/4)) == 2] == [-1, 3])''', terme=False),
-  t(r'Gibt es eine Zahl \(a\), für die es keine Lösung gibt? Begründe.', 'Nein, es gibt immer mindestens eine Lösung.', r'Der Graph kommt von beliebig weit unten und geht beliebig weit nach oben. Jede waagrechte Gerade trifft ihn mindestens einmal.', '''all(len(los('x**3-3*x+1', 'a', -5, 5, a=z/2)) >= 1 for z in range(-60, 61))'''),
+  t(r'Gibt es eine Zahl \(a\), für die es keine Lösung gibt? Begründe.', 'Nein, es gibt immer mindestens eine Lösung.', r'Der Graph kommt von beliebig weit unten und geht beliebig weit nach oben. Jede horizontale Gerade trifft ihn mindestens einmal.', '''all(len(los('x**3-3*x+1', 'a', -5, 5, a=z/2)) >= 1 for z in range(-60, 61))'''),
  ]),
 
  dict(id='k24', kompetenz='2.1-2', stufe='kern', titel='Kein Rechenweg in Sicht', rechner=True, lernen='p8',

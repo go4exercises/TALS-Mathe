@@ -423,8 +423,8 @@ function loesungen(fn,v){let tr,a1,a2;
   else if(fn==='cos'){tr=Math.acos(v);a1=tr;a2=norm(-tr)}
   else{tr=Math.atan(v);a1=tr<0?tr+Math.PI:tr;a2=a1+Math.PI}
   return {tr,a1,a2,eins:fn!=='tan'&&Math.abs(v)>1-1e-9}}
-const UMK={sin:{ort:'\\(y\\)-Achse',linie:'Die <b>Waagrechte</b> auf dieser Höhe',arc:'\\arcsin',zwei:(L,W,b)=>`\\(\\varphi_2 = ${b?'\\pi':'180^\\circ'} - ${L.tr<0?'('+W(L.tr)+')':W(L.tr)} = \\B{${W(L.a2)}}\\) (Spiegelung an der \\(y\\)-Achse)`,per:'360°'},
- cos:{ort:'\\(x\\)-Achse',linie:'Die <b>Senkrechte</b> an dieser Stelle',arc:'\\arccos',zwei:(L,W,b)=>`\\(\\varphi_2 = ${b?'2\\pi':'360^\\circ'} - ${W(L.tr)} = \\B{${W(L.a2)}}\\) (Spiegelung an der \\(x\\)-Achse)`,per:'360°'},
+const UMK={sin:{ort:'\\(y\\)-Achse',linie:'Die <b>Horizontale</b> auf dieser Höhe',arc:'\\arcsin',zwei:(L,W,b)=>`\\(\\varphi_2 = ${b?'\\pi':'180^\\circ'} - ${L.tr<0?'('+W(L.tr)+')':W(L.tr)} = \\B{${W(L.a2)}}\\) (Spiegelung an der \\(y\\)-Achse)`,per:'360°'},
+ cos:{ort:'\\(x\\)-Achse',linie:'Die <b>Vertikale</b> an dieser Stelle',arc:'\\arccos',zwei:(L,W,b)=>`\\(\\varphi_2 = ${b?'2\\pi':'360^\\circ'} - ${W(L.tr)} = \\B{${W(L.a2)}}\\) (Spiegelung an der \\(x\\)-Achse)`,per:'360°'},
  tan:{ort:'rechten Tangente',linie:'Die <b>Gerade durch \\(M\\)</b> und diesen Punkt',arc:'\\arctan',zwei:(L,W,b)=>`\\(\\varphi_2 = ${W(L.a1)} + ${b?'\\pi':'180^\\circ'} = \\B{${W(L.a2)}}\\) (gegenüberliegender Punkt)`,per:'180°'}};
 const EX=[['0','1'],['1','2'],['\\sqrt{2}','2'],['\\sqrt{3}','2'],['1','1']];
 const bruch=(p,neg)=>(neg?'-':'')+(p[1]==='1'?p[0]:'\\dfrac{'+p[0]+'}{'+p[1]+'}');
@@ -515,7 +515,7 @@ folie('Einheitskreis','Sinus und Cosinus am Einheitskreis',eng(figtxt('e2',
 
 /* 3 Tangens */
 folie('Einheitskreis','Tangens an der rechten Tangente',eng(figtxt('e3',
- st(1,'Tangente an den Einheitskreis im Punkt \\(E(1 \\mid 0)\\): Sie steht senkrecht, rechts vom Kreis.')+
+ st(1,'Tangente an den Einheitskreis im Punkt \\(E(1 \\mid 0)\\): Sie steht vertikal, rechts vom Kreis.')+
  st(2,'Die Gerade durch \\(M\\) und \\(P\\) schneidet die Tangente im Punkt <b class="cc">\\(T\\)</b>.')+
  st(3,'\\(F\\) ist der Lotfusspunkt von \\(P\\). Die Dreiecke \\(MFP\\) und \\(MET\\) sind ähnlich. Also: <b class="cc">\\(\\tan\\varphi\\) = \\(y\\)-Koordinate von \\(T\\)</b>.')+
  formel(3,'\\(\\tan\\varphi = \\dfrac{\\sin\\varphi}{\\cos\\varphi} = \\dfrac{y_T}{1}\\)','k2')+

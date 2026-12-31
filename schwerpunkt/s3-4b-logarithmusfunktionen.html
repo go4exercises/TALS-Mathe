@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3.4b Logarithmusfunktionen — Mathe begreifbar</title>
 <!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->
-<meta name="description" content="Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), senkrechte Asymptote und die ln-Funktion.">
+<meta name="description" content="Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), vertikale Asymptote und die ln-Funktion.">
 <meta name="author" content="Raphael Arnold Kohler">
 <link rel="canonical" href="https://mathe.begreifbar.ch/schwerpunkt/s3-4b-logarithmusfunktionen.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Mathe begreifbar">
 <meta property="og:locale" content="de_CH">
 <meta property="og:title" content="3.4b Logarithmusfunktionen — Mathe begreifbar">
-<meta property="og:description" content="Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), senkrechte Asymptote und die ln-Funktion.">
+<meta property="og:description" content="Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), vertikale Asymptote und die ln-Funktion.">
 <meta property="og:url" content="https://mathe.begreifbar.ch/schwerpunkt/s3-4b-logarithmusfunktionen.html">
 <meta property="og:image" content="https://mathe.begreifbar.ch/og-bild.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,7 +31,7 @@
    "@id": "https://mathe.begreifbar.ch/schwerpunkt/s3-4b-logarithmusfunktionen.html#inhalt",
    "url": "https://mathe.begreifbar.ch/schwerpunkt/s3-4b-logarithmusfunktionen.html",
    "name": "3.4b Logarithmusfunktionen — Mathe begreifbar",
-   "description": "Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), senkrechte Asymptote und die ln-Funktion.",
+   "description": "Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), vertikale Asymptote und die ln-Funktion.",
    "inLanguage": "de-CH",
    "isAccessibleForFree": true,
    "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.de",
@@ -695,13 +695,13 @@ MathJax = {
     <div class="anim-hinweis links">
       <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
       <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-        <div class="ah-text">Suche die senkrechte Asymptote und die Nullstelle. Einer der vier Graphen ist gar keine Logarithmusfunktion — an welchem Merkmal erkennst du ihn?</div>
+        <div class="ah-text">Suche die vertikale Asymptote und die Nullstelle. Einer der vier Graphen ist gar keine Logarithmusfunktion — an welchem Merkmal erkennst du ihn?</div>
       </div>
     </div>
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Jede Funktion \(y = \log_a x\) hat die Nullstelle \((1\mid 0)\) und die \(y\)-Achse als senkrechte Asymptote; eine Basis kleiner als \(1\) dreht die Kurve nach unten. Bei \(\log_2(x-2)\) wandern Asymptote und Nullstelle gemeinsam um \(2\) nach rechts. Graph 4 ist die Exponentialfunktion \(2^x\): Sie hat eine <em>waagrechte</em> Asymptote statt einer senkrechten — die beiden Bilder sind Spiegelbilder an \(y = x\).</div>
+        <div class="ah-text">Jede Funktion \(y = \log_a x\) hat die Nullstelle \((1\mid 0)\) und die \(y\)-Achse als vertikale Asymptote; eine Basis kleiner als \(1\) dreht die Kurve nach unten. Bei \(\log_2(x-2)\) wandern Asymptote und Nullstelle gemeinsam um \(2\) nach rechts. Graph 4 ist die Exponentialfunktion \(2^x\): Sie hat eine <em>horizontale</em> Asymptote statt einer vertikalen — die beiden Bilder sind Spiegelbilder an \(y = x\).</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -1215,7 +1215,7 @@ function updateEK(){
   ctx.beginPath(); ctx.moveTo(cx(y), cy(t)); ctx.lineTo(cx(0), cy(t)); ctx.stroke();
   ctx.setLineDash([]);
   // Funktionsterm zur Kurve — im Bild, nicht nur in der Reglerzeile; nach den
-  // Hilfslinien, damit der Halo die waagrechte Linie bei t ≈ 10 unterbricht
+  // Hilfslinien, damit der Halo die horizontale Linie bei t ≈ 10 unterbricht
   ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.fillStyle = '#5b2d8e';
   beschriftung(ctx, 't(y) = log₂(y)', 53, 36, {align:'left', halo:true, W: W, H: H});
   // Punktlabel rechts unterhalb (dort verläuft die steigende Kurve nicht), bei
@@ -1346,7 +1346,7 @@ function updateTR(){
   plotFx(ctx, cx, cy, x => x > u ? b.f(x - u) + v : NaN, u + 1e-9, 8, '#5b2d8e', 2.5, 60);   // ab 1e-9: lg läuft sonst über dem Rand aus
   // Nullstelle markieren
   if(x0 >= -4 && x0 <= 8) drawDot(ctx, cx, cy, x0, 0, '#1f6b3a', 5);
-  // Term und Lage der senkrechten Asymptote im Bild
+  // Term und Lage der vertikalen Asymptote im Bild
   const argP = u === 0 ? 'x' : (u > 0 ? `x − ${u}` : `x + ${Math.abs(u)}`);
   const vP   = v === 0 ? '' : (v > 0 ? ` + ${v}` : ` − ${Math.abs(v)}`);
   // Term an die erste freie Stelle: oben links, unten rechts (unterste Zeile oder eine

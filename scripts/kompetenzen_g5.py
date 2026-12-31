@@ -83,7 +83,7 @@ def _schaukel():
     e, u, m = 50, 170, 90                                          # 50 px je Meter
     o = u - 3 * e
     x, y = m + e, o + 2.4 * e
-    return figur('Aufhängung 3 m über dem Boden, Kette 2.6 m, Sitz 1 m neben der Mitte; das Hilfsdreieck hat die senkrechte Kathete a', 230, 190,
+    return figur('Aufhängung 3 m über dem Boden, Kette 2.6 m, Sitz 1 m neben der Mitte; das Hilfsdreieck hat die vertikale Kathete a', 230, 190,
                  strecke(20, u, 210, u, farbe=ACHSE, dicke=1.4), strecke(m, o, m, u, farbe=ACHSE, dicke=1.4, art='5 4'),
                  strecke(m, o, x, y, dicke=2.4), strecke(m, y, x, y, farbe=PUNKT), rechter_winkel(m, y, (1, 0), (0, -1)),
                  strecke(x, y, x, u, farbe=PUNKT, art='3 3'), kreis(x, y, 4, fuellung=KURVE),
@@ -95,9 +95,9 @@ def _schrank():
     e, u, px = 66, 185, 95                                         # 66 px je Meter
     w = 0.6 / 2.3
     n = sqrt(1 + w * w)
-    c, s = 1 / n, w / n                                            # Diagonale senkrecht gestellt
+    c, s = 1 / n, w / n                                            # Diagonale vertikal gestellt
     p = _punkte((px, u), e, [(0, 0), (0.6 * c, 0.6 * s), (0.6 * c - 2.3 * s, 0.6 * s + 2.3 * c), (-2.3 * s, 2.3 * c)])
-    return figur('Schrank von der Seite, auf die Kante gekippt: Die Diagonale d des Rechtecks 2.30 m mal 0.60 m steht senkrecht', 240, 205,
+    return figur('Schrank von der Seite, auf die Kante gekippt: Die Diagonale d des Rechtecks 2.30 m mal 0.60 m steht vertikal', 240, 205,
                  strecke(15, u, 225, u, farbe=ACHSE, dicke=1.4), vieleck(p, fuellung=HELL), strecke(*p[0], *p[2], farbe=PUNKT, art='5 4'),
                  schrift(p[0][0] + 8, 105, 'd', farbe=PUNKT, anker='start'), schrift(48, 98, '2.30 m', anker='end'),
                  schrift(p[1][0] - 18, u + 16, '0.60 m'))
@@ -194,7 +194,7 @@ def _hang():
     p, q = (x - 15 * e * c, y + 15 * e * s), (x + 15 * e * c, y - 15 * e * s)
     o = (x, y - 20 * e)
     l, m = (x - 128 * c, y + 128 * s), (x + 128 * c, y - 128 * s)
-    return figur('Senkrechter Mast von 20 m auf einem Hang mit 12 Grad Steigung, Seile zu den Punkten P und Q je 15 m vom Mastfuss entfernt', 285, 218,
+    return figur('Vertikaler Mast von 20 m auf einem Hang mit 12 Grad Steigung, Seile zu den Punkten P und Q je 15 m vom Mastfuss entfernt', 285, 218,
                  strecke(*l, *m, farbe=ACHSE), strecke(x, y, x + 128, y, farbe=ACHSE, dicke=1.2, art='4 3'),
                  bogen(x, y, 84, 0, 12), schrift(x + 101, y - 5, '12°', farbe=PUNKT),
                  strecke(x, y, *o, dicke=3), strecke(*p, *o, farbe=PUNKT), strecke(*q, *o, farbe=PUNKT),
@@ -214,7 +214,7 @@ def _abc(X, Y, r):
 
 
 def _hoehe(c, name):
-    """Waagrechte y = c mit Beschriftung."""
+    """Horizontale y = c mit Beschriftung."""
     def f(X, Y, r):
         return strecke(X(-1.2), Y(c), X(1.2), Y(c), farbe='#1f6b3a', dicke=1.6, art='6 4') + schrift(X(1.24), Y(c) + 4, name, farbe='#1f6b3a', anker='start')
     return f
@@ -234,7 +234,7 @@ def _windrad():
     e, x, y, r = 1.4, 120, 85, 63                                  # 1.4 px je Meter
     ecken = [(x + r * cos(radians(w)), y - r * sin(radians(w))) for w in (25, 145, 265)]
     u = y + 90 * e
-    return figur('Windrad mit Nabe 90 m über dem Boden und 45 m langen Rotorblättern; der Winkel Phi wird ab der Waagrechten gemessen', 250, 228,
+    return figur('Windrad mit Nabe 90 m über dem Boden und 45 m langen Rotorblättern; der Winkel Phi wird ab der Horizontalen gemessen', 250, 228,
                  strecke(20, u, 230, u, farbe=ACHSE, dicke=1.4), strecke(x, y, x, u, farbe=ACHSE, dicke=3),
                  kreis(x, y, r, dicke=1.2, art='4 4'), strecke(x, y, x + r + 14, y, farbe=ACHSE, dicke=1.2, art='4 3'),
                  *[strecke(x, y, *p, dicke=3) for p in ecken], kreis(x, y, 4, fuellung=KURVE), bogen(x, y, 34, 0, 25),
@@ -261,17 +261,17 @@ TEIL = [
     (r'Ich kann prüfen, ob eine Skizze zur Aufgabe passt, und ein Resultat mit Schranken beurteilen.',
      r'Ein Seil ist straff vom Dachrand eines 20 m hohen Hauses zur Spitze eines 8 m hohen Mastes gespannt. Haus und Mast stehen 35 m auseinander auf ebenem Boden. Emil zeichnet diese Skizze und erhält \(s \approx 40.3\;\text{m}\). Was ist an der Skizze falsch? Zeichne sie richtig und berechne die Seillänge. Hätte eine Abschätzung den Fehler gezeigt?'
      + _emil(),
-     r'<p>In Emils Skizze endet das Seil am Boden. In Wirklichkeit endet es an der Mastspitze, also 8 m höher. Die senkrechte Kathete ist nur der Höhenunterschied \(20\;\text{m} - 8\;\text{m} = 12\;\text{m}\).</p>'
+     r'<p>In Emils Skizze endet das Seil am Boden. In Wirklichkeit endet es an der Mastspitze, also 8 m höher. Die vertikale Kathete ist nur der Höhenunterschied \(20\;\text{m} - 8\;\text{m} = 12\;\text{m}\).</p>'
      + _emil_richtig()
      + r'\[ s = \sqrt{35^2 + 12^2} \]\[ s = \sqrt{1369} = 37 \]<p>Das Seil ist 37 m lang.</p><p>Abschätzung an der richtigen Skizze: Die Hypotenuse ist länger als 35 m und kürzer als \(35 + 12 = 47\;\text{m}\). Auch 40.3 m liegt dazwischen. Die Abschätzung findet grobe Fehler, aber nicht jeden. Darum muss auch die Skizze stimmen.</p>'),
     (r'Ich kann aus einem Text eine Skizze zeichnen, damit rechnen und das Resultat abschätzen.',
-     r'Eine Schaukel hängt an 2.6 m langen Ketten, die Aufhängung ist 3 m über dem Boden. Am Umkehrpunkt ist der Sitz waagrecht gemessen 1 m von der Mitte entfernt. Zeichne eine Skizze und berechne, wie hoch der Sitz dort über dem Boden ist. Prüfe mit der Skizze, ob das Resultat plausibel ist.',
-     r'<p><strong>Ansatz:</strong> Kette, Senkrechte durch die Aufhängung und waagrechter Abstand bilden ein rechtwinkliges Dreieck. Die Kette ist die Hypotenuse.</p>'
+     r'Eine Schaukel hängt an 2.6 m langen Ketten, die Aufhängung ist 3 m über dem Boden. Am Umkehrpunkt ist der Sitz horizontal gemessen 1 m von der Mitte entfernt. Zeichne eine Skizze und berechne, wie hoch der Sitz dort über dem Boden ist. Prüfe mit der Skizze, ob das Resultat plausibel ist.',
+     r'<p><strong>Ansatz:</strong> Kette, Vertikale durch die Aufhängung und horizontaler Abstand bilden ein rechtwinkliges Dreieck. Die Kette ist die Hypotenuse.</p>'
      + _schaukel()
      + r'\[ a = \sqrt{2.6^2 - 1^2} \]\[ a = \sqrt{5.76} = 2.4 \]\[ h = 3 - 2.4 = 0.6 \]<p>Der Sitz ist 0.6 m über dem Boden.</p><p>Plausibel: Ganz unten ist der Sitz \(3 - 2.6 = 0.4\;\text{m}\) über dem Boden, am Umkehrpunkt muss er höher sein. Weil er nur wenig zur Seite schwingt, ist er nur wenig höher.</p>'),
     (r'Ich kann in einer neuen Situation die entscheidende Skizze selbst finden und das Resultat damit beurteilen.',
      r'Ein Schrank ist 2.30 m hoch und 0.60 m tief. Er liegt auf der Rückseite und soll in einem 2.35 m hohen Zimmer aufgestellt werden, indem man ihn über die untere Kante kippt. Skizziere den heikelsten Moment von der Seite. Geht es? Wie hoch darf ein 0.60 m tiefer Schrank höchstens sein? Beurteile beide Resultate mit deiner Skizze.',
-     r'<p>Von der Seite ist der Schrank ein Rechteck. Beim Kippen ist er am höchsten, wenn die Diagonale senkrecht steht.</p>'
+     r'<p>Von der Seite ist der Schrank ein Rechteck. Beim Kippen ist er am höchsten, wenn die Diagonale vertikal steht.</p>'
      + _schrank()
      + r'<p><strong>Ansatz:</strong> Die Diagonale \(d\) mit der Zimmerhöhe vergleichen.</p>\[ d = \sqrt{2.30^2 + 0.60^2} \]\[ d = \sqrt{5.65} \approx 2.377 \]<p>Es geht nicht: Die Diagonale ist knapp 3 cm länger als die Zimmerhöhe von 2.35 m.</p><p>Für die grösste Höhe \(x\) ist die Diagonale genau 2.35 m:</p>\[ x = \sqrt{2.35^2 - 0.60^2} \]\[ x = \sqrt{5.1625} \approx 2.272 \]<p>Der Schrank darf höchstens etwa 2.27 m hoch sein.</p><p>Beides ist plausibel: Die Diagonale muss länger als 2.30 m und kürzer als \(2.30 + 0.60 = 2.90\;\text{m}\) sein. Der erlaubte Schrank muss niedriger sein als das Zimmer, aber nur wenig, weil er schmal ist.</p>'),
    ]),
@@ -330,7 +330,7 @@ TEIL = [
      + bild('Viereck mit den Ecken A(1 | 1), B(6 | 1), C(9 | 5) und D(4 | 5)', (0, 10, 0, 6),
             [(lambda x: 1, 1, 6), (lambda x: 5, 4, 9), (lambda x: 4 / 3 * (x - 1) + 1, 1, 4), (lambda x: 4 / 3 * (x - 6) + 1, 6, 9)],
             [(1, 1, 'A', -10, 14), (6, 1, 'B', 4, 14), (9, 5, 'C', 6, -5), (4, 5, 'D', -12, -5)], einheit=(24, 24)),
-     r'<p>\(AB\) und \(DC\) sind 5 Einheiten lang. \(AD\) und \(BC\) gehen je drei nach rechts und vier hinauf:</p>\[ \sqrt{3^2 + 4^2} = 5 \]<p>Alle vier Seiten sind gleich lang, gegenüberliegende sind parallel. Das Viereck ist ein <strong>Rhombus</strong>.</p><p>Die Diagonalen halbieren einander im Punkt \((5 \mid 3)\) und stehen senkrecht aufeinander. Beide sind Symmetrieachsen, und \((5 \mid 3)\) ist Symmetriezentrum.</p><p>Ein Quadrat ist es nicht: \(AB\) ist waagrecht, \(AD\) aber nicht senkrecht dazu. Auch die Diagonalen sind verschieden lang: \(\overline{AC} = \sqrt{8^2 + 4^2} \approx 8.94\) und \(\overline{BD} = \sqrt{2^2 + 4^2} \approx 4.47\).</p>'),
+     r'<p>\(AB\) und \(DC\) sind 5 Einheiten lang. \(AD\) und \(BC\) gehen je drei nach rechts und vier hinauf:</p>\[ \sqrt{3^2 + 4^2} = 5 \]<p>Alle vier Seiten sind gleich lang, gegenüberliegende sind parallel. Das Viereck ist ein <strong>Rhombus</strong>.</p><p>Die Diagonalen halbieren einander im Punkt \((5 \mid 3)\) und stehen senkrecht aufeinander. Beide sind Symmetrieachsen, und \((5 \mid 3)\) ist Symmetriezentrum.</p><p>Ein Quadrat ist es nicht: \(AB\) ist horizontal, \(AD\) aber nicht senkrecht dazu. Auch die Diagonalen sind verschieden lang: \(\overline{AC} = \sqrt{8^2 + 4^2} \approx 8.94\) und \(\overline{BD} = \sqrt{2^2 + 4^2} \approx 4.47\).</p>'),
     (r'Ich kann Figuren aus ihrer Entstehung erkennen und die Bedingung für Spezialfälle nennen.',
      r'Zwei Kreise mit demselben Radius \(r\) und den Mittelpunkten \(A\) und \(B\) schneiden sich in \(C\) und \(D\). Was für ein Viereck ist \(ADBC\), und welche besondere Linie zur Strecke \(AB\) ist die Gerade \(CD\)? Begründe. Was für ein Dreieck ist \(ABC\), wenn \(\overline{AB} = r\) ist? Wie lang muss \(AB\) sein, damit das Viereck ein Quadrat ist?'
      + _zwei_kreise(),
@@ -423,12 +423,12 @@ TEIL = [
      + _noel(),
      r'<p>«Gegenkathete durch Hypotenuse» gilt nur im rechtwinkligen Dreieck. Hier ist \(\gamma = 180° - 40° - 75° = 65°\). Es gibt keinen rechten Winkel, und \(c\) ist keine Hypotenuse.</p><p><strong>Ansatz:</strong> Ein Paar aus Seite und Gegenwinkel ist bekannt (\(c\) und \(\gamma\)), also Sinussatz.</p>\[ \frac{a}{\sin(40°)} = \frac{9}{\sin(65°)} \]\[ a = \frac{9 \cdot \sin(40°)}{\sin(65°)} \approx 6.38 \]<p>Die Seite \(a\) misst etwa 6.38 cm.</p><p>Noels Rechnung stimmt, wenn \(\gamma = 90°\) ist, also für \(\beta = 180° - 40° - 90° = 50°\). Dann ist \(\sin(\gamma) = 1\), und aus dem Sinussatz wird genau seine Formel.</p>'),
     (r'Ich kann fehlende Seiten und Winkel im rechtwinkligen und im allgemeinen Dreieck berechnen.',
-     r'(1) Ein gerades Förderband ist 14 m lang und steigt unter \(18°\) an. Welche Höhe überwindet es, und wie lang ist es waagrecht gemessen?<br>(2) In einem Dreieck sind \(b = 11\;\text{cm}\), \(c = 7\;\text{cm}\) und \(\alpha = 64°\). Berechne \(a\) und \(\beta\).',
-     r'<p><strong>(1) Ansatz:</strong> Rechtwinkliges Dreieck, das Band ist die Hypotenuse.</p>\[ h = 14 \cdot \sin(18°) \approx 4.33 \]\[ w = 14 \cdot \cos(18°) \approx 13.31 \]<p>Das Band überwindet 4.33 m und ist waagrecht gemessen 13.31 m lang.</p><p><strong>(2) Ansatz:</strong> Zwei Seiten und der eingeschlossene Winkel, also Cosinussatz.</p>\[ a^2 = 11^2 + 7^2 - 2 \cdot 11 \cdot 7 \cdot \cos(64°) \]\[ a^2 \approx 102.49 \]\[ a \approx 10.12 \]<p>\(\beta\) ebenfalls mit dem Cosinussatz, das Resultat ist dann eindeutig:</p>\[ \cos(\beta) = \frac{a^2 + c^2 - b^2}{2ac} \approx 0.2151 \]\[ \beta \approx 77.6° \]<p>\(a\) misst 10.12 cm, \(\beta\) etwa \(77.6°\). Plausibel: Die längste Seite \(b\) liegt dem grössten Winkel gegenüber, denn \(\gamma \approx 38.4°\).</p>'),
+     r'(1) Ein gerades Förderband ist 14 m lang und steigt unter \(18°\) an. Welche Höhe überwindet es, und wie lang ist es horizontal gemessen?<br>(2) In einem Dreieck sind \(b = 11\;\text{cm}\), \(c = 7\;\text{cm}\) und \(\alpha = 64°\). Berechne \(a\) und \(\beta\).',
+     r'<p><strong>(1) Ansatz:</strong> Rechtwinkliges Dreieck, das Band ist die Hypotenuse.</p>\[ h = 14 \cdot \sin(18°) \approx 4.33 \]\[ w = 14 \cdot \cos(18°) \approx 13.31 \]<p>Das Band überwindet 4.33 m und ist horizontal gemessen 13.31 m lang.</p><p><strong>(2) Ansatz:</strong> Zwei Seiten und der eingeschlossene Winkel, also Cosinussatz.</p>\[ a^2 = 11^2 + 7^2 - 2 \cdot 11 \cdot 7 \cdot \cos(64°) \]\[ a^2 \approx 102.49 \]\[ a \approx 10.12 \]<p>\(\beta\) ebenfalls mit dem Cosinussatz, das Resultat ist dann eindeutig:</p>\[ \cos(\beta) = \frac{a^2 + c^2 - b^2}{2ac} \approx 0.2151 \]\[ \beta \approx 77.6° \]<p>\(a\) misst 10.12 cm, \(\beta\) etwa \(77.6°\). Plausibel: Die längste Seite \(b\) liegt dem grössten Winkel gegenüber, denn \(\gamma \approx 38.4°\).</p>'),
     (r'Ich kann in einer Sachsituation das passende Dreieck finden, auch wenn der entscheidende Winkel nicht gegeben ist.',
-     r'Auf einem Hang mit \(12°\) Steigung steht ein senkrechter Mast von 20 m Höhe. Von der Spitze \(S\) gehen zwei Seile zum Boden: eines zum Punkt \(P\), 15 m hangabwärts, und eines zum Punkt \(Q\), 15 m hangaufwärts, beides entlang des Hangs ab dem Mastfuss \(F\) gemessen. Berechne beide Seillängen. Vergleiche mit einem Mast auf ebenem Boden.'
+     r'Auf einem Hang mit \(12°\) Steigung steht ein vertikaler Mast von 20 m Höhe. Von der Spitze \(S\) gehen zwei Seile zum Boden: eines zum Punkt \(P\), 15 m hangabwärts, und eines zum Punkt \(Q\), 15 m hangaufwärts, beides entlang des Hangs ab dem Mastfuss \(F\) gemessen. Berechne beide Seillängen. Vergleiche mit einem Mast auf ebenem Boden.'
      + _hang(),
-     r'<p><strong>Ansatz:</strong> Zuerst die Winkel zwischen Mast und Hang, dann Cosinussatz. Mit der Waagrechten bildet der Mast \(90°\). Hangabwärts kommen \(12°\) dazu, hangaufwärts gehen \(12°\) weg.</p><p>Zu \(P\) mit \(90° + 12° = 102°\):</p>\[ p^2 = 20^2 + 15^2 - 2 \cdot 20 \cdot 15 \cdot \cos(102°) \]\[ p^2 \approx 749.75 \]\[ p \approx 27.4 \]<p>Zu \(Q\) mit \(90° - 12° = 78°\):</p>\[ q^2 = 20^2 + 15^2 - 2 \cdot 20 \cdot 15 \cdot \cos(78°) \]\[ q^2 \approx 500.25 \]\[ q \approx 22.4 \]<p>Die Seile sind 27.4 m und 22.4 m lang. Auf ebenem Boden wären beide \(\sqrt{20^2 + 15^2} = 25\;\text{m}\) lang. Hangabwärts braucht es mehr Seil, hangaufwärts weniger, das passt.</p>'),
+     r'<p><strong>Ansatz:</strong> Zuerst die Winkel zwischen Mast und Hang, dann Cosinussatz. Mit der Horizontalen bildet der Mast \(90°\). Hangabwärts kommen \(12°\) dazu, hangaufwärts gehen \(12°\) weg.</p><p>Zu \(P\) mit \(90° + 12° = 102°\):</p>\[ p^2 = 20^2 + 15^2 - 2 \cdot 20 \cdot 15 \cdot \cos(102°) \]\[ p^2 \approx 749.75 \]\[ p \approx 27.4 \]<p>Zu \(Q\) mit \(90° - 12° = 78°\):</p>\[ q^2 = 20^2 + 15^2 - 2 \cdot 20 \cdot 15 \cdot \cos(78°) \]\[ q^2 \approx 500.25 \]\[ q \approx 22.4 \]<p>Die Seile sind 27.4 m und 22.4 m lang. Auf ebenem Boden wären beide \(\sqrt{20^2 + 15^2} = 25\;\text{m}\) lang. Hangabwärts braucht es mehr Seil, hangaufwärts weniger, das passt.</p>'),
    ]),
  ]),
 
@@ -449,19 +449,19 @@ TEIL = [
    stufen=[
     (r'Ich kann Sinus, Cosinus und Tangens am Einheitskreis zeigen und ihr Vorzeichen erklären.',
      r'Zum Winkel \(\varphi = 140°\) gehört der Punkt \(P\) auf dem Einheitskreis. Die gestrichelte Gerade geht durch \(P\) und den Mittelpunkt. Welche der Strecken \(a\), \(b\) und \(c\) gehört zu \(\sin(\varphi)\), welche zu \(\cos(\varphi)\) und welche zu \(\tan(\varphi)\)? Erkläre an der Figur, welches Vorzeichen jeder Wert hat.'
-     + einheitskreis('Einheitskreis mit dem Punkt P bei 140 Grad: Strecke a von der x-Achse zu P, Strecke b auf der x-Achse, Strecke c auf der Senkrechten x = 1',
+     + einheitskreis('Einheitskreis mit dem Punkt P bei 140 Grad: Strecke a von der x-Achse zu P, Strecke b auf der x-Achse, Strecke c auf der Vertikalen x = 1',
                      _abc, radius(140, 'P', -10, -6), breit=250),
      r'<p>\(\sin(\varphi)\) ist die \(y\)-Koordinate von \(P\). Ihr Betrag ist die Strecke \(a\). \(P\) liegt über der \(x\)-Achse, also ist \(\sin(140°)\) positiv.</p><p>\(\cos(\varphi)\) ist die \(x\)-Koordinate von \(P\). Ihr Betrag ist die Strecke \(b\). \(P\) liegt links der \(y\)-Achse, also ist \(\cos(140°)\) negativ.</p><p>\(\tan(\varphi)\) liest man auf der Tangente \(x = 1\) ab, dort wo die Gerade durch \(P\) und den Mittelpunkt sie schneidet. Der Betrag ist die Strecke \(c\). Der Schnittpunkt liegt unter der \(x\)-Achse, also ist \(\tan(140°)\) negativ.</p><p>Das passt zu \(\tan(\varphi) = \dfrac{\sin(\varphi)}{\cos(\varphi)}\): positiv durch negativ gibt negativ.</p>'),
     (r'Ich kann die Umkehroperationen am Einheitskreis erläutern.',
      r'Der Rechner liefert \(\sin^{-1}(0.55) \approx 33.4°\) und \(\cos^{-1}(-0.35) \approx 110.5°\). Erläutere am Einheitskreis, was die beiden Eingaben suchen. Welcher zweite Winkel zwischen \(0°\) und \(360°\) hat jeweils denselben Sinus beziehungsweise Cosinus? Warum zeigt der Rechner nur einen Winkel an?',
      r'<p>\(\sin^{-1}(0.55)\) sucht einen Winkel, dessen Punkt auf dem Einheitskreis die Höhe \(y = 0.55\) hat. Auf dieser Höhe liegen zwei Punkte, spiegelbildlich zur \(y\)-Achse:</p>\[ 180° - 33.4° = 146.6° \]<p>\(\cos^{-1}(-0.35)\) sucht einen Winkel, dessen Punkt die \(x\)-Koordinate \(-0.35\) hat. Hier liegen die zwei Punkte spiegelbildlich zur \(x\)-Achse:</p>\[ 360° - 110.5° = 249.5° \]'
-     + einheitskreis('Links und rechts je zwei Punkte: auf der Höhe 0.55 bei 33.4 und 146.6 Grad, auf der Senkrechten x = −0.35 bei 110.5 und 249.5 Grad',
+     + einheitskreis('Links und rechts je zwei Punkte: auf der Höhe 0.55 bei 33.4 und 146.6 Grad, auf der Vertikalen x = −0.35 bei 110.5 und 249.5 Grad',
                      _hoehe(0.55, 'y = 0.55'), _senkrechte(-0.35, 'x = −0.35'), radius(33.37, winkel=False), radius(146.63, winkel=False),
                      radius(110.49, winkel=False), radius(249.51, winkel=False), breit=278)
      + r'<p>Der Rechner kann nur ein Resultat anzeigen. Darum ist ein Bereich festgelegt, in dem jeder Wert genau einmal vorkommt: bei \(\sin^{-1}\) von \(-90°\) bis \(90°\), bei \(\cos^{-1}\) von \(0°\) bis \(180°\).</p>'),
     (r'Ich kann erklären, wann Umkehren wieder zum Ausgangswinkel führt.',
      r'Ada rechnet \(\sin(160°)\) und wendet auf das Resultat \(\sin^{-1}\) an. Der Rechner zeigt \(20°\) statt \(160°\). Erkläre am Einheitskreis, warum das kein Fehler ist. Was zeigt der Rechner ohne weitere Hilfe bei \(\cos^{-1}(\cos(250°))\), was bei \(\tan^{-1}(\tan(250°))\)? Für welche Winkel von \(0°\) bis \(360°\) liefert \(\cos^{-1}(\cos(\varphi))\) wieder \(\varphi\)?',
-     r'<p>Die Punkte zu \(160°\) und \(20°\) liegen gleich hoch, denn \(180° - 160° = 20°\). Beide Winkel haben denselben Sinus. \(\sin^{-1}\) antwortet immer mit dem Winkel von \(-90°\) bis \(90°\), das ist \(20°\).</p><p>Beim Cosinus zählt die \(x\)-Koordinate. Der Punkt zu \(250°\) liegt senkrecht unter dem Punkt zu \(360° - 250° = 110°\). \(\cos^{-1}\) antwortet mit einem Winkel von \(0°\) bis \(180°\):</p>\[ \cos^{-1}(\cos(250°)) = 110° \]<p>Beim Tangens zählt die Gerade durch den Punkt und den Mittelpunkt. Auf derselben Geraden liegt gegenüber der Punkt zu \(250° - 180° = 70°\). \(\tan^{-1}\) antwortet mit einem Winkel zwischen \(-90°\) und \(90°\):</p>\[ \tan^{-1}(\tan(250°)) = 70° \]<p>Beim Cosinus kommt für alle Winkel von \(0°\) bis \(180°\) wieder \(\varphi\) heraus. Für Winkel darüber kommt \(360° - \varphi\) heraus.</p>'),
+     r'<p>Die Punkte zu \(160°\) und \(20°\) liegen gleich hoch, denn \(180° - 160° = 20°\). Beide Winkel haben denselben Sinus. \(\sin^{-1}\) antwortet immer mit dem Winkel von \(-90°\) bis \(90°\), das ist \(20°\).</p><p>Beim Cosinus zählt die \(x\)-Koordinate. Der Punkt zu \(250°\) liegt vertikal unter dem Punkt zu \(360° - 250° = 110°\). \(\cos^{-1}\) antwortet mit einem Winkel von \(0°\) bis \(180°\):</p>\[ \cos^{-1}(\cos(250°)) = 110° \]<p>Beim Tangens zählt die Gerade durch den Punkt und den Mittelpunkt. Auf derselben Geraden liegt gegenüber der Punkt zu \(250° - 180° = 70°\). \(\tan^{-1}\) antwortet mit einem Winkel zwischen \(-90°\) und \(90°\):</p>\[ \tan^{-1}(\tan(250°)) = 70° \]<p>Beim Cosinus kommt für alle Winkel von \(0°\) bis \(180°\) wieder \(\varphi\) heraus. Für Winkel darüber kommt \(360° - \varphi\) heraus.</p>'),
    ]),
 
   # ── 5.4-2 Funktionswerte bestimmen und visualisieren ─────────
@@ -544,18 +544,18 @@ TEIL = [
    stufen=[
     (r'Ich kann am Einheitskreis zeigen, wie viele Lösungen eine Gleichung hat.',
      r'Wie viele Lösungen hat jede Gleichung im Intervall \([0°;\, 360°[\), und in welchen Quadranten oder auf welcher Achse liegen sie? Antworte ohne Rechner und begründe am Einheitskreis.<br>(1) \(\sin(\varphi) = -0.55\)<br>(2) \(\cos(\varphi) = 1\)<br>(3) \(\sin(\varphi) = 1.3\)<br>(4) \(\tan(\varphi) = -5\)',
-     r'<p>(1) Zwei Lösungen. Die Waagrechte \(y = -0.55\) schneidet den Kreis unterhalb der \(x\)-Achse in zwei Punkten, im III. und im IV. Quadranten.</p><p>(2) Eine Lösung. Die Senkrechte \(x = 1\) berührt den Kreis nur im Punkt \((1 \mid 0)\) auf der \(x\)-Achse, also bei \(0°\).</p><p>(3) Keine Lösung. Kein Punkt des Einheitskreises liegt höher als 1.</p><p>(4) Zwei Lösungen. Der Tangens kann jeden Wert annehmen. Die Gerade durch den Mittelpunkt und den Punkt \((1 \mid -5)\) schneidet den Kreis zweimal, im II. und im IV. Quadranten.</p>'),
+     r'<p>(1) Zwei Lösungen. Die Horizontale \(y = -0.55\) schneidet den Kreis unterhalb der \(x\)-Achse in zwei Punkten, im III. und im IV. Quadranten.</p><p>(2) Eine Lösung. Die Vertikale \(x = 1\) berührt den Kreis nur im Punkt \((1 \mid 0)\) auf der \(x\)-Achse, also bei \(0°\).</p><p>(3) Keine Lösung. Kein Punkt des Einheitskreises liegt höher als 1.</p><p>(4) Zwei Lösungen. Der Tangens kann jeden Wert annehmen. Die Gerade durch den Mittelpunkt und den Punkt \((1 \mid -5)\) schneidet den Kreis zweimal, im II. und im IV. Quadranten.</p>'),
     (r'Ich kann eine Gleichung am Einheitskreis darstellen und mit der Arkusfunktion alle Lösungen berechnen.',
      r'Zeichne zu jeder Gleichung die passende Hilfslinie in einen Einheitskreis und berechne alle Lösungen im Intervall \([0°;\, 360°[\) auf eine Dezimale.<br>(1) \(\sin(\varphi) = -0.62\)<br>(2) \(\cos(\varphi) = 0.37\)',
-     r'<p><strong>(1)</strong> Hilfslinie ist die Waagrechte \(y = -0.62\).</p>'
-     + einheitskreis('Waagrechte y = −0.62 mit zwei Schnittpunkten im dritten und vierten Quadranten', _hoehe(-0.62, 'y = −0.62'),
+     r'<p><strong>(1)</strong> Hilfslinie ist die Horizontale \(y = -0.62\).</p>'
+     + einheitskreis('Horizontale y = −0.62 mit zwei Schnittpunkten im dritten und vierten Quadranten', _hoehe(-0.62, 'y = −0.62'),
                      radius(218.32, winkel=False), radius(321.68, winkel=False), _name(-0.98, -0.92, '218.3°'), _name(1.05, -0.42, '321.7°'), breit=278)
-     + r'\[ \arcsin(-0.62) \approx -38.3° \]<p>Dieser Winkel liegt nicht im Intervall. Eine Runde dazu, und der gespiegelte Punkt:</p>\[ \varphi_1 = -38.3° + 360° = 321.7° \]\[ \varphi_2 = 180° - (-38.3°) = 218.3° \]\[ \mathbb{L} = \{218.3°;\, 321.7°\} \]<p><strong>(2)</strong> Hilfslinie ist die Senkrechte \(x = 0.37\).</p>'
-     + einheitskreis('Senkrechte x = 0.37 mit zwei Schnittpunkten im ersten und vierten Quadranten', _senkrechte(0.37, 'x = 0.37'),
+     + r'\[ \arcsin(-0.62) \approx -38.3° \]<p>Dieser Winkel liegt nicht im Intervall. Eine Runde dazu, und der gespiegelte Punkt:</p>\[ \varphi_1 = -38.3° + 360° = 321.7° \]\[ \varphi_2 = 180° - (-38.3°) = 218.3° \]\[ \mathbb{L} = \{218.3°;\, 321.7°\} \]<p><strong>(2)</strong> Hilfslinie ist die Vertikale \(x = 0.37\).</p>'
+     + einheitskreis('Vertikale x = 0.37 mit zwei Schnittpunkten im ersten und vierten Quadranten', _senkrechte(0.37, 'x = 0.37'),
                      radius(68.28, '68.3°', 26, -2, False), radius(291.72, '291.7°', 30, 4, False))
      + r'\[ \varphi_1 = \arccos(0.37) \approx 68.3° \]\[ \varphi_2 = 360° - 68.3° = 291.7° \]\[ \mathbb{L} = \{68.3°;\, 291.7°\} \]<p>Kontrolle: Alle vier Winkel liegen in den Quadranten der Schnittpunkte ✓</p>'),
     (r'Ich kann eine Situation in eine trigonometrische Gleichung übersetzen und beide Lösungen deuten.',
-     r'Die Nabe eines Windrads ist 90 m über dem Boden, die Rotorblätter sind 45 m lang. Der Winkel \(\varphi\) eines Blatts wird wie am Einheitskreis ab der Waagrechten gemessen, eine Umdrehung dauert 5 Sekunden. Bei welchen Winkeln ist die Blattspitze genau 120 m hoch? Wie lange ist sie bei jeder Umdrehung höher als 120 m?'
+     r'Die Nabe eines Windrads ist 90 m über dem Boden, die Rotorblätter sind 45 m lang. Der Winkel \(\varphi\) eines Blatts wird wie am Einheitskreis ab der Horizontalen gemessen, eine Umdrehung dauert 5 Sekunden. Bei welchen Winkeln ist die Blattspitze genau 120 m hoch? Wie lange ist sie bei jeder Umdrehung höher als 120 m?'
      + _windrad(),
      r'<p><strong>Ansatz:</strong> Die Spitze ist \(45 \cdot \sin(\varphi)\) höher oder tiefer als die Nabe.</p>\[ 90 + 45 \cdot \sin(\varphi) = 120 \]\[ \sin(\varphi) = \frac{30}{45} = \frac{2}{3} \]\[ \varphi_1 = \arcsin\left(\tfrac{2}{3}\right) \approx 41.8° \]\[ \varphi_2 = 180° - 41.8° = 138.2° \]<p>Bei \(41.8°\) und bei \(138.2°\) ist die Spitze 120 m hoch. Zwischen den beiden Winkeln ist sie höher:</p>\[ 138.2° - 41.8° = 96.4° \]\[ \frac{96.4°}{360°} \cdot 5\;\text{s} \approx 1.34\;\text{s} \]<p>Bei jeder Umdrehung ist die Spitze etwa 1.3 Sekunden höher als 120 m. Plausibel: Ein Viertel der Umdrehung wären 1.25 Sekunden.</p>'),
    ]),

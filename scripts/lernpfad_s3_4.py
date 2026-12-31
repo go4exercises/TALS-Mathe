@@ -150,7 +150,7 @@ LUFT = lambda x: 1000 * 10 ** (-x / 4)
 
 
 def halblog():
-    """Hochachse logarithmisch geteilt: 1 bis 1000, waagrecht 0 bis 12 Stunden."""
+    """Hochachse logarithmisch geteilt: 1 bis 1000, horizontal 0 bis 12 Stunden."""
     X, Y = (lambda x: 48 + 24 * x), (lambda y: 24 + 62 * (3 - math.log10(y)))
     s = [strecke(X(0), Y(n * 10 ** d), X(12), Y(n * 10 ** d), '#b9b4a8' if n == 1 else GITTER, 1.2 if n == 1 else 0.8) for d in range(3) for n in range(1, 10)]
     s += [strecke(X(0), Y(1000), X(12), Y(1000), '#b9b4a8', 1.2)] + [strecke(X(x), Y(1000), X(x), Y(1), GITTER, 1) for x in range(0, 13, 2)]
@@ -427,7 +427,7 @@ AUFGABEN = [
 
  dict(id='k34', kompetenz='3.4-4', stufe='kern', titel='Definitionsmenge und Nullstelle', rechner=False, lernen='p12', lang=True, terme=False,
   auftrag=r'Für welche \(x\) ist die Funktion definiert? Berechne auch die Nullstelle.', teile=[
-  t(r'\(f(x) = \log_3(x + 9) - 2\)', r'definiert für \(x \gt -9\), Nullstelle \(0\)', r'Die Klammer muss positiv sein: \(x + 9 \gt 0\), also \(x \gt -9\).\[ \log_3(x + 9) = 2 \]\[ x + 9 = 3^2 = 9 \]\[ x = 0 \]Bei \(x = -9\) liegt die senkrechte Asymptote.', "(bereich('x + 9 > 0'), nst(lambda x: log(3, x + 9) - 2, -8, 90))", f='log(3, x + 9) - 2', x=[0, -9]),
+  t(r'\(f(x) = \log_3(x + 9) - 2\)', r'definiert für \(x \gt -9\), Nullstelle \(0\)', r'Die Klammer muss positiv sein: \(x + 9 \gt 0\), also \(x \gt -9\).\[ \log_3(x + 9) = 2 \]\[ x + 9 = 3^2 = 9 \]\[ x = 0 \]Bei \(x = -9\) liegt die vertikale Asymptote.', "(bereich('x + 9 > 0'), nst(lambda x: log(3, x + 9) - 2, -8, 90))", f='log(3, x + 9) - 2', x=[0, -9]),
   t(r'\(f(x) = \ln(6 - 2x)\)', r'definiert für \(x \lt 3\), Nullstelle \(2.5\)', r'\(6 - 2x \gt 0\) heisst \(2x \lt 6\), also \(x \lt 3\).\[ \ln(6 - 2x) = 0 \]\[ 6 - 2x = e^0 = 1 \]\[ x = 2.5 \]Der Wert \(2.5\) liegt in der Definitionsmenge.', "(bereich('6 - 2*x > 0'), nst(lambda x: ln(6 - 2*x), -9, 2.9))", f='ln(6 - 2*x)', x=[2.5]),
  ]),
 
@@ -477,7 +477,7 @@ AUFGABEN = [
 
  dict(id='v7', kompetenz='3.4-4', stufe='vertiefung', titel='Auf der Spiegelachse', rechner=True, lernen='p10', lang=True, terme=False,
   auftrag=r'Gegeben ist \(f(x) = 4^x - 3\).', teile=[
-  t(r'Bestimme \(f^{-1}\) und die Asymptote ihres Graphen.', r'\(f^{-1}(x) = \log_4(x + 3)\), Asymptote \(x = -3\)', r'\[ y = 4^x - 3 \]\[ 4^x = y + 3 \]\[ x = \log_4(y + 3) \]\(x\) und \(y\) tauschen gibt \(f^{-1}(x) = \log_4(x + 3)\). Die Klammer muss positiv sein. Bei \(x = -3\) liegt darum die senkrechte Asymptote.', '(inv(lambda x: 4**x - 3, -40, 40, x), 4**-99 - 3)', f='4**x - 3', werte=dict(y='4**x - 3', f_inv='lambda z: log(4, z + 3)', x=['x', '-3'])),
+  t(r'Bestimme \(f^{-1}\) und die Asymptote ihres Graphen.', r'\(f^{-1}(x) = \log_4(x + 3)\), Asymptote \(x = -3\)', r'\[ y = 4^x - 3 \]\[ 4^x = y + 3 \]\[ x = \log_4(y + 3) \]\(x\) und \(y\) tauschen gibt \(f^{-1}(x) = \log_4(x + 3)\). Die Klammer muss positiv sein. Bei \(x = -3\) liegt darum die vertikale Asymptote.', '(inv(lambda x: 4**x - 3, -40, 40, x), 4**-99 - 3)', f='4**x - 3', werte=dict(y='4**x - 3', f_inv='lambda z: log(4, z + 3)', x=['x', '-3'])),
   t(r'Die Graphen von \(f\) und \(f^{-1}\) schneiden sich in zwei Punkten, beide auf der Geraden \(y = x\). Bestimme die \(x\)-Werte mit der Tabellenfunktion. Runde auf zwei Dezimalen, wo es nötig ist.', r'bei \(x \approx -2.98\) und bei \(x = 1\)', r'Gesucht sind die Stellen mit \(f(x) = x\).<br>' + TAB + r'<br>Bei \(1\) steht \(f(1) = 4 - 3 = 1\), das passt genau. Links liegt der Graph knapp über der Höhe \(-3\), darum die Tabelle mit Step \(0.01\) ab \(-3\):\[ f(-2.99) \approx -2.98416 \]\[ f(-2.98) \approx -2.98394 \]Bei \(-2.99\) liegt der Funktionswert über der Geraden, bei \(-2.98\) darunter. Die Stelle liegt dazwischen, bei rund \(-2.984\).',
     '(nst(lambda x: 4**x - 3 - x, -5, 0), nst(lambda x: 4**x - 3 - x, 0, 5))', f='4**x - 3', y=['1', 'nst(lambda x: 4**x - 3 - x, -5, 0)'], werte=dict(x=['1', 'nst(lambda x: 4**x - 3 - x, -5, 0)'])),
  ]),
@@ -491,7 +491,7 @@ AUFGABEN = [
 
  dict(id='z2', kompetenz='3.4-4', stufe='zusatz', titel='Ein Logarithmus mit zwei Rändern', rechner=False, lernen='p12', karo=60, lang=True, terme=False,
   auftrag=r'Gegeben ist \(f(x) = \log_2(8x - x^2)\).', teile=[
-  t(r'Für welche \(x\) ist die Funktion definiert? Berechne den höchsten Punkt \(H\) und skizziere den Graphen.', r'definiert für \(0 \lt x \lt 8\), höchster Punkt \(H(4 \mid 4)\)' + BILD_Z2, r'Die Klammer muss positiv sein: \(x(8 - x) \gt 0\). Beide Faktoren sind positiv für \(0 \lt x \lt 8\).<br>\(\log_2\) steigt überall. Darum ist \(f\) dort am grössten, wo die Klammer am grössten ist. Quadratisch ergänzen:\[ 8x - x^2 = 16 - (x - 4)^2 \]Am grössten ist die Klammer bei \(x = 4\) mit dem Wert \(16\), und \(\log_2(16) = 4\). An beiden Rändern geht die Klammer gegen null, der Graph fällt dort steil ab. Beide Ränder sind senkrechte Asymptoten.',
+  t(r'Für welche \(x\) ist die Funktion definiert? Berechne den höchsten Punkt \(H\) und skizziere den Graphen.', r'definiert für \(0 \lt x \lt 8\), höchster Punkt \(H(4 \mid 4)\)' + BILD_Z2, r'Die Klammer muss positiv sein: \(x(8 - x) \gt 0\). Beide Faktoren sind positiv für \(0 \lt x \lt 8\).<br>\(\log_2\) steigt überall. Darum ist \(f\) dort am grössten, wo die Klammer am grössten ist. Quadratisch ergänzen:\[ 8x - x^2 = 16 - (x - 4)^2 \]Am grössten ist die Klammer bei \(x = 4\) mit dem Wert \(16\), und \(\log_2(16) = 4\). An beiden Rändern geht die Klammer gegen null, der Graph fällt dort steil ab. Beide Ränder sind vertikale Asymptoten.',
     "(bereich('8*x - x**2 > 0'), punkt(*[round(z, 6) for z in hoch(lambda x: log(2, 8*x - x**2), 0.1, 7.9)]))", f='log(2, 8*x - x**2)', x=[4], bedingung='x < 7.9'),
   t(r'Berechne die Nullstellen exakt.', r'\(x_1 = 4 - \sqrt{15}\) und \(x_2 = 4 + \sqrt{15}\)', r'\[ \log_2(8x - x^2) = 0 \]\[ 8x - x^2 = 2^0 = 1 \]\[ x^2 - 8x + 1 = 0 \]\[ x = \frac{8 \pm \sqrt{64 - 4}}{2} = 4 \pm \sqrt{15} \]Wegen \(\sqrt{15} \approx 3.9\) liegen beide zwischen \(0\) und \(8\).', '(nst(lambda x: log(2, 8*x - x**2), 0.01, 4), nst(lambda x: log(2, 8*x - x**2), 4, 7.99))', f='log(2, 8*x - x**2)', werte=dict(x_1='4 - sqrt(15)', x_2='4 + sqrt(15)', x=['4 - sqrt(15)', '4 + sqrt(15)']), bedingung='x < 7.9'),
  ]),

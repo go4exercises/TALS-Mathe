@@ -469,7 +469,7 @@ const FEHLER = {
   umkehrVz: ['Vorzeichen beim Rückweg', 'Die Referenzwinkel stimmen, aber nicht die Quadranten: Das Vorzeichen des Werts entscheidet, in welchen Quadranten die Lösungen liegen.', S54Q],
   cos180: ['Zweite Lösung beim Cosinus', 'Beim Cosinus liegt die zweite Lösung bei \\(360° - \\varphi_1\\) (Spiegelung an der x-Achse), nicht bei \\(180° - \\varphi_1\\). Im Bogenmass: \\(2\\pi - \\varphi_1\\).', S55S],
   sin360: ['Zweite Lösung beim Sinus', 'Beim Sinus liegt die zweite Lösung bei \\(180° - \\varphi_1\\) (Spiegelung an der y-Achse), nicht bei \\(360° - \\varphi_1\\). Im Bogenmass: \\(\\pi - \\varphi_1\\).', S55S],
-  randEine: ['Nur eine Lösung pro Umlauf', 'Der Wert \\(1\\) bzw. \\(-1\\) trifft den Einheitskreis nur in einem Punkt: Die Waagrechte \\(y = \\pm 1\\) (Sinus) bzw. die Senkrechte \\(x = \\pm 1\\) (Cosinus) berührt den Kreis nur. Darum gibt es pro Umlauf nur eine Lösung.', S55G],
+  randEine: ['Nur eine Lösung pro Umlauf', 'Der Wert \\(1\\) bzw. \\(-1\\) trifft den Einheitskreis nur in einem Punkt: Die Horizontale \\(y = \\pm 1\\) (Sinus) bzw. die Vertikale \\(x = \\pm 1\\) (Cosinus) berührt den Kreis nur. Darum gibt es pro Umlauf nur eine Lösung.', S55G],
   nichtKeine: ['Lösungen übersehen', 'Die Gleichung hat Lösungen: Sinus und Cosinus brauchen einen Wert zwischen \\(-1\\) und \\(1\\), beim Tangens gibt es immer Lösungen.', S55G],
   keineLoesung: ['Keine Lösung übersehen', 'Sinus und Cosinus liegen immer zwischen \\(-1\\) und \\(1\\). Liegt der Wert ausserhalb, gibt es keine Lösung: \\(\\mathbb{L} = \\{\\,\\}\\). Eingabe: <code>keine</code>.', S55G],
   gradStattRadGl: ['Grad statt Bogenmass', 'Gefragt sind die Lösungen im Bogenmass, in \\([0;\\,2\\pi[\\). Den Taschenrechner auf RAD stellen oder umrechnen: Winkel mal \\(\\frac{\\pi}{180°}\\).', S51],
@@ -703,8 +703,8 @@ function pruefeListe(a, e) {
   if (g.length === 1 && L.some(s => passt(a, g[0], s))) return { status: 'falsch', code: a.f === 'tan' ? 'umkehrEineTan' : 'umkehrEine' };
   // Wert ±1 (auch nach dem Auflösen von k·f(φ) + b = d): Berührpunkt, nur eine Lösung — zwei Werte angegeben, einer davon richtig
   if (L.length === 1 && a.f !== 'tan' && g.length === 2 && g.some(x => passt(a, x, L[0]))) {
-    const plus = a.c > 0, wo = a.f === 'sin' ? (plus ? 'die Waagrechte \\(y = 1\\) den Kreis nur oben' : 'die Waagrechte \\(y = -1\\) den Kreis nur unten')
-      : (plus ? 'die Senkrechte \\(x = 1\\) den Kreis nur rechts' : 'die Senkrechte \\(x = -1\\) den Kreis nur links');
+    const plus = a.c > 0, wo = a.f === 'sin' ? (plus ? 'die Horizontale \\(y = 1\\) den Kreis nur oben' : 'die Horizontale \\(y = -1\\) den Kreis nur unten')
+      : (plus ? 'die Vertikale \\(x = 1\\) den Kreis nur rechts' : 'die Vertikale \\(x = -1\\) den Kreis nur links');
     return { status: 'falsch', code: 'randEine', zusatz: 'Hier berührt ' + wo + ': \\(\\' + a.f + '\\varphi = ' + (plus ? '1' : '-1') + '\\) gilt einzig für \\(\\varphi = ' + wTex(L[0], a.mass) + '\\).' };
   }
   for (const [code, menge] of gleichungFallen(a)) if (deckt(a, g, menge)) return { status: 'falsch', code };

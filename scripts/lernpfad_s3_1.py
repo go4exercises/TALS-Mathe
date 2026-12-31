@@ -141,7 +141,7 @@ BILD_ZWEI = rueck(rueck(graph('Graph f: Kurve von links unten, sie schneidet die
 BILD_AUSSEN = graph('Nach oben geöffnete Parabel f mit Scheitel (0 | −2) und steigende Gerade g durch (−4 | 2) und (0 | 6). Im Bild schneiden sie sich in (−4 | 2).', (-6, 6, -3, 8),
                     [dict(f=lambda x: x * x / 4 - 2, farbe=BLAU, name='f', bei=4, dx=12, dy=8), dict(f=lambda x: x + 6, farbe=GRUEN, name='g', bei=0.8, dx=12, dy=8)], einheit=(24, 22), text=(2, 4))
 
-BILD_ABSTAND = graph('Nach unten geöffnete Parabel f und steigende Gerade g. Eine senkrechte Strecke verbindet die Graphen an einer Stelle x zwischen den Schnittpunkten.', (-2, 6, -3, 8),
+BILD_ABSTAND = graph('Nach unten geöffnete Parabel f und steigende Gerade g. Eine vertikale Strecke verbindet die Graphen an einer Stelle x zwischen den Schnittpunkten.', (-2, 6, -3, 8),
                      [dict(f=lambda x: -x * x + 4 * x + 3, farbe=BLAU, name='f', bei=1, dx=-12, dy=-4), dict(f=lambda x: x - 1, farbe=GRUEN, name='g', bei=5.2, dx=2, dy=20)],
                      einheit=(30, 22), text=(1, 2),
                      extra=strecke(14 + 5 * 30, 14 + 2 * 22, 14 + 5 * 30, 14 + 6 * 22, ORANGE, 3) + name(14 + 5 * 30 - 11, 14 + 4 * 22 + 5, 'd', ORANGE, 16))
@@ -189,7 +189,7 @@ def regal():
     x0, x1, y0, y1 = 70, 210, 16, 226
     hoehen = [y0, y0 + 70, y0 + 140, y1]
     bretter = ''.join(strecke(x0, y, x1, y, BLAU, 6) for y in hoehen)
-    return figur('Gestell von vorn: zwei senkrechte Pfosten der Höhe h und vier Querlatten der Breite b.', 280, 262, strecke(x0, y0 - 3, x0, y1 + 3, ORANGE, 6), strecke(x1, y0 - 3, x1, y1 + 3, ORANGE, 6), bretter,
+    return figur('Gestell von vorn: zwei vertikale Pfosten der Höhe h und vier Querlatten der Breite b.', 280, 262, strecke(x0, y0 - 3, x0, y1 + 3, ORANGE, 6), strecke(x1, y0 - 3, x1, y1 + 3, ORANGE, 6), bretter,
                  strecke(40, y0, 40, y1, GRAU, 1.2), strecke(35, y0, 45, y0, GRAU, 1.2), strecke(35, y1, 45, y1, GRAU, 1.2), name(24, 126, 'h', SCHWARZ, 16),
                  strecke(x0, 240, x1, 240, GRAU, 1.2), strecke(x0, 235, x0, 245, GRAU, 1.2), strecke(x1, 235, x1, 245, GRAU, 1.2), name(140, 257, 'b', SCHWARZ, 16))
 
@@ -273,7 +273,7 @@ AUFGABEN = [
   t(r'\(y = 2\sqrt{x + 3} - 1\) mit dem Startpunkt \(S\) und dem Punkt \(P\) bei \(x = 1\)', r'\(S(-3 \mid -1)\) und \(P(1 \mid 3)\)' + skizze('Wurzelkurve ab (−3 | −1) durch (−2 | 1) und (1 | 3).', (-4, 5, -2, 5), lambda x: 2 * math.sqrt(x + 3) - 1, [dict(x=-3, y=-1, name='S', dx=12, dy=14), dict(x=1, y=3, name='P', dx=2, dy=-10)], text=(2, 1)),
     r'Der Startpunkt der Wurzelkurve wandert um \(3\) nach links und um \(1\) nach unten. Bei \(x = 1\):\[ 2 \cdot \sqrt{1 + 3} - 1 = 2 \cdot 2 - 1 = 3 \]Ein dritter Punkt ist \((-2 \mid 1)\).', '(punkt(-3, 2*sqrt(-3 + 3) - 1), punkt(1, 2*sqrt(1 + 3) - 1))', y='2*sqrt(x + 3) - 1', x=[1, -3], platz=0),
   t(r'\(y = -\frac{2}{x - 1}\) mit den Punkten \(P\) bei \(x = 0\) und \(Q\) bei \(x = 2\)', r'\(P(0 \mid 2)\) und \(Q(2 \mid -2)\)' + achse(achse(skizze('Hyperbel mit der gestrichelten Asymptote x = 1, linker Ast durch (−1 | 1) und (0 | 2), rechter Ast durch (2 | −2) und (3 | −1).', (-4, 6, -5, 5), lambda x: -2 / (x - 1), [dict(x=0, y=2, name='P', dx=-12, dy=-7), dict(x=2, y=-2, name='Q', dx=13, dy=9)], einheit=(22, 20), text=(1, 2), senk=[1]), 'y', -22), 'x', 0, -27),
-    r'Die Hyperbel ist um \(1\) nach rechts verschoben, ihre senkrechte Asymptote liegt bei \(x = 1\). Der negative Faktor spiegelt sie: Der linke Ast liegt oben, der rechte unten.\[ -\frac{2}{0 - 1} = 2 \]\[ -\frac{2}{2 - 1} = -2 \]', '(punkt(0, -2/(0 - 1)), punkt(2, -2/(2 - 1)))', y='-2/(x - 1)', x=[2, 0, 1], platz=0, bedingung='x > 1.2'),
+    r'Die Hyperbel ist um \(1\) nach rechts verschoben, ihre vertikale Asymptote liegt bei \(x = 1\). Der negative Faktor spiegelt sie: Der linke Ast liegt oben, der rechte unten.\[ -\frac{2}{0 - 1} = 2 \]\[ -\frac{2}{2 - 1} = -2 \]', '(punkt(0, -2/(0 - 1)), punkt(2, -2/(2 - 1)))', y='-2/(x - 1)', x=[2, 0, 1], platz=0, bedingung='x > 1.2'),
  ]),
 
  dict(id='k5', kompetenz='3.1-1', stufe='kern', titel='Gleichung gesucht', rechner=False, lernen='p8', lang=True, terme=False,
@@ -293,11 +293,11 @@ AUFGABEN = [
     '(-0.5*(x + 3)**2 + 2, gleich(-0.5*(-1 + 3)**2 + 2, 0))', y='-0.5*(x + 3)**2 + 2', werte=dict(a='-0.5', u='-3', v='2'), platz=5),
   t(r'Graph B: \(y = a\sqrt{x - u} + v\)', r'\(y = \frac{3}{2}\sqrt{x + 4} - 2\)', r'Startpunkt \((-4 \mid -2)\), also \(u = -4\) und \(v = -2\). Den Punkt \((0 \mid 1)\) einsetzen:\[ 1 = a \cdot \sqrt{0 + 4} - 2 \]\[ 3 = 2a \]\[ a = \frac{3}{2} \]',
     '(1.5*sqrt(x + 4) - 2, gleich(1.5*sqrt(0 + 4) - 2, 1))', y='1.5*sqrt(x + 4) - 2', werte=dict(a='1.5', u='-4', v='-2'), platz=5),
-  t(r'Graph C: \(y = \frac{a}{x - u} + v\)', r'\(y = -\frac{2}{x + 1} + 2\)', r'Die Asymptoten liegen bei \(-1\) (senkrecht) und auf der Höhe \(2\) (waagrecht), also \(u = -1\) und \(v = 2\). Den Punkt \((0 \mid 0)\) einsetzen:\[ 0 = \frac{a}{0 + 1} + 2 \]\[ a = -2 \]Kontrolle mit \((-2 \mid 4)\):\[ -\frac{2}{-2 + 1} + 2 = 2 + 2 = 4 \]',
+  t(r'Graph C: \(y = \frac{a}{x - u} + v\)', r'\(y = -\frac{2}{x + 1} + 2\)', r'Die Asymptoten liegen bei \(-1\) (vertikal) und auf der Höhe \(2\) (horizontal), also \(u = -1\) und \(v = 2\). Den Punkt \((0 \mid 0)\) einsetzen:\[ 0 = \frac{a}{0 + 1} + 2 \]\[ a = -2 \]Kontrolle mit \((-2 \mid 4)\):\[ -\frac{2}{-2 + 1} + 2 = 2 + 2 = 4 \]',
     '(-2/(x + 1) + 2, gleich(-2/(0 + 1) + 2, 0), gleich(-2/(-2 + 1) + 2, 4))', y='-2/(x + 1) + 2', werte=dict(a='-2', u='-1', v='2'), platz=5),
   t(r'Graph D: \(y = b^{x - u} + v\)', r'\(y = 2^{x - 1} - 3\)', r'Die Asymptote liegt auf der Höhe \(-3\), also \(v = -3\). Der Punkt \((1 \mid -2)\) liegt genau \(1\) über der Asymptote:\[ b^{1 - u} = 1 \]Das gilt, wenn der Exponent \(0\) ist, also \(u = 1\). Den Punkt \((3 \mid 1)\) einsetzen:\[ 1 = b^{3 - 1} - 3 \]\[ b^2 = 4 \]\[ b = 2 \]Die Lösung \(-2\) fällt weg, eine Basis ist positiv.',
     '(2**(x - 1) - 3, gleich(2**(1 - 1) - 3, -2), gleich(2**(3 - 1) - 3, 1))', y='2**(x - 1) - 3', werte=dict(b='2', u='1', v='-3'), platz=5),
-  t(r'Graph E: \(y = \log_b(x - u)\)', r'\(y = \log_2(x + 2)\)', r'Die senkrechte Asymptote liegt bei \(-2\), also \(u = -2\). Den Punkt \((2 \mid 2)\) einsetzen:\[ 2 = \log_b(2 + 2) \]\[ b^2 = 4 \]\[ b = 2 \]Kontrolle mit der Nullstelle: \(\log_2(-1 + 2) = \log_2(1) = 0\)',
+  t(r'Graph E: \(y = \log_b(x - u)\)', r'\(y = \log_2(x + 2)\)', r'Die vertikale Asymptote liegt bei \(-2\), also \(u = -2\). Den Punkt \((2 \mid 2)\) einsetzen:\[ 2 = \log_b(2 + 2) \]\[ b^2 = 4 \]\[ b = 2 \]Kontrolle mit der Nullstelle: \(\log_2(-1 + 2) = \log_2(1) = 0\)',
     '(log(2, x + 2), gleich(log(2, 2 + 2), 2), gleich(log(2, -1 + 2), 0))', y='log(2, x + 2)', werte=dict(b='2', u='-2'), platz=5),
  ]),
 
@@ -306,16 +306,16 @@ AUFGABEN = [
   t(r'\(y = -(x - 1)^2 + 3\)', 'Bild A', r'Parabel, nach unten geöffnet, Scheitel \((1 \mid 3)\). Bild F hat den Scheitel \((-1 \mid 3)\), dort stünde \((x + 1)^2\).', 'bild_zu(GEMISCHT, lambda x: -(x - 1)**2 + 3)', y='-(x - 1)**2 + 3'),
   t(r'\(y = \sqrt{x + 4} - 3\)', 'Bild H', r'Wurzelkurve mit dem Startpunkt \((-4 \mid -3)\).', 'bild_zu(GEMISCHT, lambda x: sqrt(x + 4) - 3)', y='sqrt(x + 4) - 3'),
   t(r'\(y = 2^{-x} - 2\)', 'Bild G', r'Das Minus im Exponenten spiegelt an der \(y\)-Achse: Die Kurve fällt. Die Asymptote liegt auf der Höhe \(-2\). Kontrolle: \(2^{-(-1)} - 2 = 0\), der Graph geht durch \((-1 \mid 0)\).', 'bild_zu(GEMISCHT, lambda x: 2**(-x) - 2)', y='2**(-x) - 2'),
-  t(r'\(y = \frac{1}{x + 2} + 1\)', 'Bild C', r'Hyperbel mit der senkrechten Asymptote bei \(-2\) und der waagrechten auf der Höhe \(1\).', 'bild_zu(GEMISCHT, lambda x: 1/(x + 2) + 1)', y='1/(x + 2) + 1'),
+  t(r'\(y = \frac{1}{x + 2} + 1\)', 'Bild C', r'Hyperbel mit der vertikalen Asymptote bei \(-2\) und der horizontalen auf der Höhe \(1\).', 'bild_zu(GEMISCHT, lambda x: 1/(x + 2) + 1)', y='1/(x + 2) + 1'),
   t(r'\(y = \log_2(x + 3)\)', 'Bild D', r'Logarithmuskurve, um \(3\) nach links verschoben: Asymptote bei \(-3\), Nullstelle bei \(-2\), denn \(\log_2(-2 + 3) = 0\).', 'bild_zu(GEMISCHT, lambda x: log(2, x + 3))', y='log(2, x + 3)'),
   t(r'\(y = -x^3 + 2\)', 'Bild E', r'Der Graph von \(x^3\) ist an der \(x\)-Achse gespiegelt und um \(2\) nach oben verschoben. Er fällt überall und geht durch \((0 \mid 2)\) und \((1 \mid 1)\).', 'bild_zu(GEMISCHT, lambda x: -x**3 + 2)', y='-x**3 + 2'),
  ]),
 
  dict(id='k8', kompetenz='3.1-1', stufe='kern', titel='Asymptoten und Nullstellen', rechner=False, lernen='p8', lang=True, terme=False,
-  auftrag='Gib alle waagrechten und senkrechten Asymptoten des Graphen an und berechne die Nullstelle.', teile=[
+  auftrag='Gib alle horizontalen und vertikalen Asymptoten des Graphen an und berechne die Nullstelle.', teile=[
   t(r'\(f(x) = \frac{4}{x + 3} - 2\)', r'\(x = -3\) und \(y = -2\), Nullstelle \(-1\)', r'Die Hyperbel ist um \(3\) nach links und um \(2\) nach unten verschoben, die Asymptoten wandern mit. Nullstelle:\[ \frac{4}{x + 3} = 2 \]\[ 4 = 2(x + 3) \]\[ x = -1 \]', '(-3, -2, -1, gleich(4/(-1 + 3) - 2, 0))', f='4/(x + 3) - 2', schein=[-1, -3]),
-  t(r'\(f(x) = 3^x - 9\)', r'\(y = -9\), Nullstelle \(2\)', r'\(3^x\) nähert sich links der \(0\), also nähert sich \(3^x - 9\) der Höhe \(-9\). Eine senkrechte Asymptote gibt es nicht. Nullstelle:\[ 3^x = 9 \]\[ x = 2 \]', '(-9, 2, gleich(3**2 - 9, 0))', f='3**x - 9', schein=[2]),
-  t(r'\(f(x) = \log_5(x - 4)\)', r'\(x = 4\), Nullstelle \(5\)', r'Der Logarithmus ist für \(x \gt 4\) definiert. Nahe bei \(4\) fällt der Graph steil ab, dort liegt die senkrechte Asymptote. Nullstelle:\[ \log_5(x - 4) = 0 \]\[ x - 4 = 5^0 = 1 \]\[ x = 5 \]', '(4, 5, gleich(log(5, 5 - 4), 0))', f='log(5, x - 4)', schein=[5, 4]),
+  t(r'\(f(x) = 3^x - 9\)', r'\(y = -9\), Nullstelle \(2\)', r'\(3^x\) nähert sich links der \(0\), also nähert sich \(3^x - 9\) der Höhe \(-9\). Eine vertikale Asymptote gibt es nicht. Nullstelle:\[ 3^x = 9 \]\[ x = 2 \]', '(-9, 2, gleich(3**2 - 9, 0))', f='3**x - 9', schein=[2]),
+  t(r'\(f(x) = \log_5(x - 4)\)', r'\(x = 4\), Nullstelle \(5\)', r'Der Logarithmus ist für \(x \gt 4\) definiert. Nahe bei \(4\) fällt der Graph steil ab, dort liegt die vertikale Asymptote. Nullstelle:\[ \log_5(x - 4) = 0 \]\[ x - 4 = 5^0 = 1 \]\[ x = 5 \]', '(4, 5, gleich(log(5, 5 - 4), 0))', f='log(5, x - 4)', schein=[5, 4]),
   t(r'\(f(x) = (x + 1)^3 - 27\)', r'Keine Asymptoten, Nullstelle \(2\)', r'Der Graph von \(x^3\) hat keine Asymptoten, und Verschieben ändert daran nichts. Nullstelle:\[ (x + 1)^3 = 27 \]\[ x + 1 = 3 \]\[ x = 2 \]', '(2, gleich((2 + 1)**3 - 27, 0))', f='(x + 1)**3 - 27', schein=[2]),
  ]),
 
@@ -371,8 +371,8 @@ AUFGABEN = [
  dict(id='v3', kompetenz='3.1-2', stufe='vertiefung', titel='Sehne und Tangenten', rechner=False, lernen='p9', lang=True, terme=False,
   auftrag=r'Gegeben ist die Parabel \(p(x) = x^2 - 2x - 5\) mit dem Scheitel \(S\).', teile=[
   t(r'Die Gerade \(g(x) = 2x\) schneidet die Parabel in \(A\) und \(B\). Berechne die Länge der Strecke \(\overline{AB}\) und den Flächeninhalt des Dreiecks \(ABS\).', r'\(\overline{AB} = 6\sqrt{5}\), Flächeninhalt \(24\)',
-    r'Gleichsetzen:\[ x^2 - 2x - 5 = 2x \]\[ x^2 - 4x - 5 = 0 \]\[ (x + 1)(x - 5) = 0 \]Die Punkte sind \(A(-1 \mid -2)\) und \(B(5 \mid 10)\). Sie liegen waagrecht um \(6\) und senkrecht um \(12\) auseinander:\[ \overline{AB} = \sqrt{6^2 + 12^2} = \sqrt{180} = 6\sqrt{5} \]Scheitel: \(p(1) = -6\), also \(S(1 \mid -6)\).<br>'
-    r'Senkrecht über \(S\) liegt auf der Geraden der Punkt mit der Höhe \(g(1) = 2\). Der Abstand bis \(S\) ist \(2 - (-6) = 8\). Diese Strecke teilt das Dreieck in zwei Teile mit den Breiten \(2\) und \(4\):\[ \frac{8 \cdot 2}{2} + \frac{8 \cdot 4}{2} = 8 + 16 = 24 \]',
+    r'Gleichsetzen:\[ x^2 - 2x - 5 = 2x \]\[ x^2 - 4x - 5 = 0 \]\[ (x + 1)(x - 5) = 0 \]Die Punkte sind \(A(-1 \mid -2)\) und \(B(5 \mid 10)\). Sie liegen horizontal um \(6\) und vertikal um \(12\) auseinander:\[ \overline{AB} = \sqrt{6^2 + 12^2} = \sqrt{180} = 6\sqrt{5} \]Scheitel: \(p(1) = -6\), also \(S(1 \mid -6)\).<br>'
+    r'Vertikal über \(S\) liegt auf der Geraden der Punkt mit der Höhe \(g(1) = 2\). Der Abstand bis \(S\) ist \(2 - (-6) = 8\). Diese Strecke teilt das Dreieck in zwei Teile mit den Breiten \(2\) und \(4\):\[ \frac{8 \cdot 2}{2} + \frac{8 \cdot 4}{2} = 8 + 16 = 24 \]',
     '(norm(v(5 + 1, 10 + 2)), abs((5 + 1)*(-6 + 2) - (10 + 2)*(1 + 1))/2)', g='2*x', schein=[-1, 5], werte=dict(p='lambda x: x**2 - 2*x - 5', A='punkt(-1, -2)', B='punkt(5, 10)', S='punkt(1, -6)', str_AB='sqrt(180)')),
   t(r'Welche Gerade mit der Steigung \(4\) berührt die Parabel? Gib auch den Berührungspunkt \(T\) an.', r'\(y = 4x - 14\), \(T(3 \mid -2)\)', r'Ansatz \(y = 4x + q\):\[ x^2 - 2x - 5 = 4x + q \]\[ x^2 - 6x - 5 - q = 0 \]Berühren heisst \(D = 0\):\[ D = 36 - 4(-5 - q) = 56 + 4q \]\[ 56 + 4q = 0 \]\[ q = -14 \]'
     r'Die Berührstelle ist \(x = \frac{6}{2} = 3\), die Höhe \(4 \cdot 3 - 14 = -2\).', '(4*x - 14, punkt(3, 3**2 - 2*3 - 5), gleich(4*3 - 14, 3**2 - 2*3 - 5), gleich(6**2 - 4*(-5 + 14), 0))', werte=dict(y='4*x - 14', q='-14', D='0', x=['x', '3'])),
@@ -419,8 +419,8 @@ AUFGABEN = [
  # ══ 3.1-3 Vertiefung ══════════════════════════════════════════════════════════════════════════════
  dict(id='v4', kompetenz='3.1-3', stufe='vertiefung', titel='Wie viele Lösungen?', rechner=False, lernen='p10', lang=True, bild=BILD_VIER,
   auftrag=r'Gezeichnet ist der Graph von \(f\). Die markierten Punkte sind \((-2 \mid -1)\), \((0 \mid 3)\) und \((2 \mid -1)\). Links und rechts steigt der Graph immer weiter.', teile=[
-  t(r'Wie viele Lösungen hat die Gleichung \(f(x) = 1\)?', r'\(4\) Lösungen', r'Die Waagrechte auf der Höhe \(1\) liegt zwischen den tiefsten Punkten und dem mittleren Hochpunkt. Sie trifft den Graphen viermal.', 'len(nullstellen(lambda x: x**4/4 - 2*x**2 + 2, -6, 6.01))', terme=False, f='x**4/4 - 2*x**2 + 3', x=['sqrt(4 + 2*sqrt(2))']),
-  t(r'Für welche Zahlen \(k\) hat \(f(x) = k\) genau zwei Lösungen?', r'\(k = -1 \text{ oder } k \gt 3\)', r'Auf der Höhe \(-1\) berührt die Waagrechte den Graphen in den beiden tiefsten Punkten. Über der Höhe \(3\) trifft sie nur noch die beiden äusseren Äste. Dazwischen gibt es vier Lösungen, auf der Höhe \(3\) drei, unter \(-1\) keine.', "bereich('k == -1 or k > 3', 'k')", werte=dict(f='lambda x: 5', k=['5', '-1'])),
+  t(r'Wie viele Lösungen hat die Gleichung \(f(x) = 1\)?', r'\(4\) Lösungen', r'Die Horizontale auf der Höhe \(1\) liegt zwischen den tiefsten Punkten und dem mittleren Hochpunkt. Sie trifft den Graphen viermal.', 'len(nullstellen(lambda x: x**4/4 - 2*x**2 + 2, -6, 6.01))', terme=False, f='x**4/4 - 2*x**2 + 3', x=['sqrt(4 + 2*sqrt(2))']),
+  t(r'Für welche Zahlen \(k\) hat \(f(x) = k\) genau zwei Lösungen?', r'\(k = -1 \text{ oder } k \gt 3\)', r'Auf der Höhe \(-1\) berührt die Horizontale den Graphen in den beiden tiefsten Punkten. Über der Höhe \(3\) trifft sie nur noch die beiden äusseren Äste. Dazwischen gibt es vier Lösungen, auf der Höhe \(3\) drei, unter \(-1\) keine.', "bereich('k == -1 or k > 3', 'k')", werte=dict(f='lambda x: 5', k=['5', '-1'])),
   t(r'Der Graph wird um \(v\) in \(y\)-Richtung verschoben. Für welche \(v\) hat \(f(x) + v = 0\) keine Lösung?', r'\(v \gt 1\)', r'Es gibt keine Nullstelle, wenn auch die tiefsten Punkte über der \(x\)-Achse liegen. Sie wandern auf die Höhe \(-1 + v\):\[ -1 + v \gt 0 \]\[ v \gt 1 \]', "bereich('F_TIEF + v > 0', 'v')", terme=False, werte=dict(f='lambda x: -1.5', v='1.5')),
  ]),
 
@@ -447,9 +447,9 @@ AUFGABEN = [
  ]),
 
  dict(id='k20', kompetenz='3.1-4', stufe='kern', titel='Abstand zwischen zwei Graphen', rechner=False, lernen='p11', lang=True, terme=False, bild=BILD_ABSTAND,
-  auftrag=r'Gegeben sind \(f(x) = -x^2 + 4x + 3\) und \(g(x) = x - 1\). Zwischen den beiden Schnittpunkten verbindet an der Stelle \(x\) eine senkrechte Strecke der Länge \(d\) die beiden Graphen.', teile=[
+  auftrag=r'Gegeben sind \(f(x) = -x^2 + 4x + 3\) und \(g(x) = x - 1\). Zwischen den beiden Schnittpunkten verbindet an der Stelle \(x\) eine vertikale Strecke der Länge \(d\) die beiden Graphen.', teile=[
   t(r'Stelle \(d(x)\) auf und gib an, für welche \(x\) die Strecke zwischen den Schnittpunkten liegt.', r'\(d(x) = -x^2 + 3x + 4\) für \(-1 \leq x \leq 4\)', r'Oben liegt \(f\), unten \(g\). Der Abstand ist die Differenz der Höhen:\[ d(x) = f(x) - g(x) \]\[ = -x^2 + 4x + 3 - (x - 1) \]\[ = -x^2 + 3x + 4 \]Schnittstellen: \(d(x) = 0\), also \((x + 1)(x - 4) = 0\) mit den Lösungen \(-1\) und \(4\).', "(-x**2 + 4*x + 3 - (x - 1), bereich('-x**2 + 4*x + 3 >= x - 1'))", f='-x**2 + 4*x + 3', g='x - 1', werte=dict(d='lambda x: -x**2 + 3*x + 4', x=['x', '4', '0.5'])),
-  t(r'An welcher Stelle ist der senkrechte Abstand am grössten, und wie gross ist er dort?', r'Bei \(x = 1.5\), Abstand \(6.25\)', r'Der Scheitel von \(d(x) = -x^2 + 3x + 4\) liegt in der Mitte der Nullstellen \(-1\) und \(4\):\[ x = \frac{-1 + 4}{2} = 1.5 \]\[ d(1.5) = -2.25 + 4.5 + 4 = 6.25 \]', '(hoch(lambda x: -x**2 + 4*x + 3 - (x - 1), -1, 4, True), hoch(lambda x: -x**2 + 4*x + 3 - (x - 1), -1, 4))', werte=dict(d='lambda x: -x**2 + 3*x + 4')),
+  t(r'An welcher Stelle ist der vertikale Abstand am grössten, und wie gross ist er dort?', r'Bei \(x = 1.5\), Abstand \(6.25\)', r'Der Scheitel von \(d(x) = -x^2 + 3x + 4\) liegt in der Mitte der Nullstellen \(-1\) und \(4\):\[ x = \frac{-1 + 4}{2} = 1.5 \]\[ d(1.5) = -2.25 + 4.5 + 4 = 6.25 \]', '(hoch(lambda x: -x**2 + 4*x + 3 - (x - 1), -1, 4, True), hoch(lambda x: -x**2 + 4*x + 3 - (x - 1), -1, 4))', werte=dict(d='lambda x: -x**2 + 3*x + 4')),
  ]),
 
  dict(id='k31', kompetenz='3.1-4', stufe='kern', titel='Rechteck unter einer Parabel', rechner=True, lernen='p12', lang=True, terme=False, bild=BILD_PARABEL,
@@ -497,7 +497,7 @@ AUFGABEN = [
   auftrag=r'Der Graph wird nur nach oben oder unten verschoben. Gib die neue Gleichung an.', teile=[
   t(r'\(y = x^2\), der neue Graph geht durch \((3 \mid 5)\).', r'\(y = x^2 - 4\)', r'An der Stelle \(3\) ist \(3^2 = 9\), gebraucht wird \(5\). Der Graph rückt um \(4\) nach unten.', '(x**2 + (5 - 3**2), gleich(3**2 - 4, 5))', werte=dict(y=['x**2', 'x**2 - 4'])),
   t(r'\(y = \sqrt{x}\), der neue Graph hat die Nullstelle \(25\).', r'\(y = \sqrt{x} - 5\)', r'An der Stelle \(25\) ist \(\sqrt{25} = 5\), gebraucht wird \(0\). Der Graph rückt um \(5\) nach unten.', '(sqrt(x) - sqrt(25), gleich(sqrt(25) - 5, 0))', werte=dict(y=['sqrt(x)', 'sqrt(x) - 5'])),
-  t(r'\(y = 2^x\), der neue Graph hat die Wertemenge \(\left]7; \infty\right[\).', r'\(y = 2^x + 7\)', r'\(2^x\) hat die Wertemenge \(\left]0; \infty\right[\). Sie beginnt neu bei \(7\), also rückt der Graph um \(7\) nach oben. Die waagrechte Asymptote wandert mit.', '2**x + 7', werte=dict(y=['2**x', '2**x + 7'])),
+  t(r'\(y = 2^x\), der neue Graph hat die Wertemenge \(\left]7; \infty\right[\).', r'\(y = 2^x + 7\)', r'\(2^x\) hat die Wertemenge \(\left]0; \infty\right[\). Sie beginnt neu bei \(7\), also rückt der Graph um \(7\) nach oben. Die horizontale Asymptote wandert mit.', '2**x + 7', werte=dict(y=['2**x', '2**x + 7'])),
  ]),
 
  dict(id='k24', kompetenz='3.1-5', stufe='kern', titel='Links oder rechts?', rechner=False, lernen='p4', lang=True,
@@ -533,7 +533,7 @@ AUFGABEN = [
   auftrag='Führe die Schritte in der angegebenen Reihenfolge aus und gib die Gleichung des letzten Graphen an.', teile=[
   t(r'\(y = \sqrt{x}\): zuerst in \(y\)-Richtung mit dem Faktor \(3\) strecken, dann um \(4\) nach unten verschieben', r'\(y = 3\sqrt{x} - 4\)', r'Strecken gibt \(3\sqrt{x}\). Danach kommt \(-4\) dazu.', '3*sqrt(x) - 4', werte=dict(y=['sqrt(x)', '3*sqrt(x) - 4'])),
   t(r'\(y = \sqrt{x}\): zuerst um \(4\) nach unten verschieben, dann in \(y\)-Richtung mit dem Faktor \(3\) strecken', r'\(y = 3\sqrt{x} - 12\)', r'Verschieben gibt \(\sqrt{x} - 4\). Der Faktor wirkt auf die ganze Höhe, darum die Klammer:\[ 3\left(\sqrt{x} - 4\right) = 3\sqrt{x} - 12 \]Die Verschiebung wird mitgestreckt. Die Reihenfolge spielt hier eine Rolle.', '3*(sqrt(x) - 4)', werte=dict(y=['sqrt(x)', '3*sqrt(x) - 12'])),
-  t(r'\(y = \frac{1}{x}\): zuerst um \(2\) nach links verschieben, dann an der \(y\)-Achse spiegeln', r'\(y = \frac{1}{-x + 2}\)', r'Nach links gibt \(\frac{1}{x + 2}\). Spiegeln an der \(y\)-Achse heisst: \(x\) durch \(-x\) ersetzen, sonst nichts ändern:\[ \frac{1}{-x + 2} \]Kontrolle: Die senkrechte Asymptote wandert von \(0\) nach \(-2\) und durch das Spiegeln nach \(2\).', '1/(2 - x)', werte=dict(y=['1/x', '1/(2 - x)'])),
+  t(r'\(y = \frac{1}{x}\): zuerst um \(2\) nach links verschieben, dann an der \(y\)-Achse spiegeln', r'\(y = \frac{1}{-x + 2}\)', r'Nach links gibt \(\frac{1}{x + 2}\). Spiegeln an der \(y\)-Achse heisst: \(x\) durch \(-x\) ersetzen, sonst nichts ändern:\[ \frac{1}{-x + 2} \]Kontrolle: Die vertikale Asymptote wandert von \(0\) nach \(-2\) und durch das Spiegeln nach \(2\).', '1/(2 - x)', werte=dict(y=['1/x', '1/(2 - x)'])),
  ]),
 
  dict(id='k29', kompetenz='3.1-5', stufe='kern', titel='Am Term gerechnet', rechner=False, lernen='p6', lang=True, terme=False,
@@ -562,15 +562,15 @@ AUFGABEN = [
   t(r'\(f(x) = 2^x\): in \(x\)-Richtung mit dem Faktor \(\frac{1}{3}\) stauchen, um \(2\) nach links verschieben, an der \(x\)-Achse spiegeln, um \(1\) nach oben verschieben', r'\(y = -2^{3x + 6} + 1\)', r'Stauchen, \(x\) durch \(3x\) ersetzen: \(2^{3x}\)<br>Nach links, \(x\) durch \(x + 2\) ersetzen: \(2^{3(x + 2)} = 2^{3x + 6}\)<br>Spiegeln: \(-2^{3x + 6}\)<br>Nach oben: \(-2^{3x + 6} + 1\)<br>Die Verschiebung betrifft nur \(x\), nicht \(3x\). Darum steht im Exponenten \(+6\) und nicht \(+2\).',
     '-(2**(3*(x + 2))) + 1', f='2**x', y='-2**(3*x + 6) + 1', bedingung='x < 3'),
   t(r'Umgekehrt: Mit welchen Schritten entsteht der Graph von \(y = \log_2(8 - 4x)\) aus dem Graphen der Grundfunktion \(\log_2(x)\)?', r'An der \(y\)-Achse spiegeln, in \(x\)-Richtung mit dem Faktor \(\frac{1}{4}\) stauchen, um \(2\) nach rechts verschieben',
-    r'Zuerst den Faktor bei \(x\) ausklammern:\[ 8 - 4x = -4(x - 2) \]Das Minus spiegelt an der \(y\)-Achse: \(\log_2(-x)\)<br>Der Faktor \(4\) staucht: \(\log_2(-4x)\)<br>\(x - 2\) schiebt um \(2\) nach rechts: \(\log_2(-4(x - 2)) = \log_2(8 - 4x)\)<br>Kontrolle: Die senkrechte Asymptote liegt bei \(2\).<br>'
+    r'Zuerst den Faktor bei \(x\) ausklammern:\[ 8 - 4x = -4(x - 2) \]Das Minus spiegelt an der \(y\)-Achse: \(\log_2(-x)\)<br>Der Faktor \(4\) staucht: \(\log_2(-4x)\)<br>\(x - 2\) schiebt um \(2\) nach rechts: \(\log_2(-4(x - 2)) = \log_2(8 - 4x)\)<br>Kontrolle: Die vertikale Asymptote liegt bei \(2\).<br>'
     r'Auch richtig: statt zu stauchen um \(2\) nach oben verschieben, denn \(\log_2(4) = 2\).',
     '(None, None, 1/4, 2, gleich(log(2, -4*(x - 2)), log(2, 8 - 4*x)), gleich(log(2, -(x - 2)) + 2, log(2, 8 - 4*x)))', y='log(2, 8 - 4*x)', bedingung='x < -0.5'),
  ]),
 
  dict(id='v7', kompetenz='3.1-5', stufe='vertiefung', titel='Andere Spiegelachsen', rechner=False, lernen='p7', lang=True, terme=False,
   auftrag=r'Der Graph von \(f(x) = x^2 - 6x\) wird gespiegelt. Gib die Gleichung des Spiegelbilds an und multipliziere aus.', teile=[
-  t(r'an der waagrechten Geraden \(y = 3\)', r'\(y = -x^2 + 6x + 6\)', r'Die Spiegelgerade liegt immer in der Mitte zwischen Punkt und Bildpunkt. Ist die neue Höhe \(h\), so gilt:\[ \frac{f(x) + h}{2} = 3 \]\[ h = 6 - f(x) = -x^2 + 6x + 6 \]Kontrolle: Der Scheitel \((3 \mid -9)\) liegt \(12\) unter der Geraden, sein Bild \((3 \mid 15)\) liegt \(12\) darüber.', '2*3 - (x**2 - 6*x)', f='x**2 - 6*x', werte=dict(h='6 - x**2 + 6*x', y=['-x**2 + 6*x + 6', '3'])),
-  t(r'an der senkrechten Geraden \(x = 1\)', r'\(y = x^2 + 2x - 8\)', r'Gleich hoch wie an der Stelle \(x\) war der Graph vorher an der Stelle \(2 - x\), denn \(1\) ist die Mitte von \(x\) und \(2 - x\).\[ f(2 - x) = (2 - x)^2 - 6(2 - x) \]\[ = 4 - 4x + x^2 - 12 + 6x \]\[ = x^2 + 2x - 8 \]Kontrolle: Der Scheitel wandert von der Stelle \(3\) nach \(-1\).', '(2 - x)**2 - 6*(2 - x)', f='x**2 - 6*x', werte=dict(y='x**2 + 2*x - 8', x=['x', '1'])),
+  t(r'an der horizontalen Geraden \(y = 3\)', r'\(y = -x^2 + 6x + 6\)', r'Die Spiegelgerade liegt immer in der Mitte zwischen Punkt und Bildpunkt. Ist die neue Höhe \(h\), so gilt:\[ \frac{f(x) + h}{2} = 3 \]\[ h = 6 - f(x) = -x^2 + 6x + 6 \]Kontrolle: Der Scheitel \((3 \mid -9)\) liegt \(12\) unter der Geraden, sein Bild \((3 \mid 15)\) liegt \(12\) darüber.', '2*3 - (x**2 - 6*x)', f='x**2 - 6*x', werte=dict(h='6 - x**2 + 6*x', y=['-x**2 + 6*x + 6', '3'])),
+  t(r'an der vertikalen Geraden \(x = 1\)', r'\(y = x^2 + 2x - 8\)', r'Gleich hoch wie an der Stelle \(x\) war der Graph vorher an der Stelle \(2 - x\), denn \(1\) ist die Mitte von \(x\) und \(2 - x\).\[ f(2 - x) = (2 - x)^2 - 6(2 - x) \]\[ = 4 - 4x + x^2 - 12 + 6x \]\[ = x^2 + 2x - 8 \]Kontrolle: Der Scheitel wandert von der Stelle \(3\) nach \(-1\).', '(2 - x)**2 - 6*(2 - x)', f='x**2 - 6*x', werte=dict(y='x**2 + 2*x - 8', x=['x', '1'])),
   t(r'am Punkt \(P(5 \mid 0)\)', r'\(y = -x^2 + 14x - 40\)', r'Bei der Punktspiegelung wechselt die Höhe das Vorzeichen, und die Stelle wird zu \(10 - x\), denn \(5\) ist die Mitte von \(x\) und \(10 - x\).\[ -f(10 - x) = -\left((10 - x)^2 - 6(10 - x)\right) \]\[ = -(100 - 20x + x^2 - 60 + 6x) \]\[ = -x^2 + 14x - 40 \]Kontrolle: Der Scheitel wandert von \((3 \mid -9)\) nach \((7 \mid 9)\).', '-((10 - x)**2 - 6*(10 - x))', f='x**2 - 6*x', werte=dict(y='-x**2 + 14*x - 40', P='punkt(5, 0)')),
  ]),
 
@@ -585,7 +585,7 @@ AUFGABEN = [
  # ══ Anwendungen ═══════════════════════════════════════════════════════════════════════════════════
  dict(id='a1', kompetenz='3.1-1, 3.1-3', stufe='anwendung', niveau='einfach', titel='Lieferzeit', rechner=False, lernen='p10', lang=True, terme=False,
   auftrag=r'Eine Velokurierin fährt \(12\,\text{km}\) mit der mittleren Geschwindigkeit \(v\) (in km/h). Für das Abholen und Übergeben braucht sie zusätzlich \(0.2\) Stunden.', teile=[
-  t(r'Gib die gesamte Zeit \(t(v)\) in Stunden an. Was bedeutet die waagrechte Asymptote des Graphen?', r'\(t(v) = \frac{12}{v} + 0.2\). Unter \(0.2\) Stunden (\(12\) Minuten) kommt sie nie, auch wenn sie noch so schnell fährt.', r'Fahrzeit ist Weg durch Geschwindigkeit, dazu kommen \(0.2\) Stunden:\[ t(v) = \frac{12}{v} + 0.2 \]Für grosse \(v\) wird \(\frac{12}{v}\) beinahe \(0\). Der Graph nähert sich der Höhe \(0.2\), das sind \(0.2 \cdot 60 = 12\) Minuten.', '(12/v + 0.2, 0.2, 0.2*60)', werte=dict(t='lambda v: 12/v + 0.2')),
+  t(r'Gib die gesamte Zeit \(t(v)\) in Stunden an. Was bedeutet die horizontale Asymptote des Graphen?', r'\(t(v) = \frac{12}{v} + 0.2\). Unter \(0.2\) Stunden (\(12\) Minuten) kommt sie nie, auch wenn sie noch so schnell fährt.', r'Fahrzeit ist Weg durch Geschwindigkeit, dazu kommen \(0.2\) Stunden:\[ t(v) = \frac{12}{v} + 0.2 \]Für grosse \(v\) wird \(\frac{12}{v}\) beinahe \(0\). Der Graph nähert sich der Höhe \(0.2\), das sind \(0.2 \cdot 60 = 12\) Minuten.', '(12/v + 0.2, 0.2, 0.2*60)', werte=dict(t='lambda v: 12/v + 0.2')),
   t(r'Die Lieferung soll höchstens \(48\) Minuten dauern. Wie schnell muss sie mindestens fahren?', r'Mindestens \(20\,\frac{\text{km}}{\text{h}}\)', r'\(48\) Minuten sind \(0.8\) Stunden.\[ \frac{12}{v} + 0.2 \leq 0.8 \]\[ \frac{12}{v} \leq 0.6 \]\(v\) ist positiv, darum darf man mit \(v\) multiplizieren:\[ 12 \leq 0.6v \]\[ v \geq 20 \]Der Graph fällt: Wer schneller fährt, bleibt unter der Grenze.', '12/(48/60 - 0.2)', werte=dict(v='20')),
  ]),
 

@@ -224,7 +224,7 @@ def lotfuss(p, n):
 
 
 def spitzen(a, b, c, h):
-    """Die beiden Punkte senkrecht über und unter a in der Entfernung h von der Ebene abc, das kleinere x zuletzt."""
+    """Die beiden Punkte vertikal über und unter a in der Entfernung h von der Ebene abc, das kleinere x zuletzt."""
     n = np.linalg.svd(np.array([b - a, c - a]))[2][-1]
     n = n if n[0] > 0 else -n
     return _p(a + h * n), _p(a - h * n)
@@ -483,7 +483,7 @@ def bild_platte():
     b.punkt(_n(3, 4, 3), 'T', GRUEN, 3.8)
     for P, n, weg in ((A, 'A', (-1, -0.6)), (B, 'B', (-1, 0)), (C, 'C', (1, 0))):
         b.punkt(P, n, weg=weg)
-    return b.fertig('Die dreieckige Platte ABC im Raum. Eine senkrechte Stange durchstösst sie im Punkt T, die zweite verläuft neben der Platte.')
+    return b.fertig('Die dreieckige Platte ABC im Raum. Eine vertikale Stange durchstösst sie im Punkt T, die zweite verläuft neben der Platte.')
 
 
 def bild_wuerfel(geloest=False):
@@ -770,7 +770,7 @@ AUFGABEN = [
     r'Gleichung der Geraden:\[ \vec{r} = \v{3; 1; 7} + r\v{2; -1; 6} \]Gleichsetzen mit \(E\):\[ s + 3t = 3 + 2r \]\[ 2s = 1 - r \]\[ 1 - t = 7 + 6r \]Aus der zweiten Zeile folgt \(r = 1 - 2s\), aus der dritten \(t = -6 - 6r = 12s - 12\). In die erste einsetzen:\[ s + 36s - 36 = 3 + 2 - 4s \]\[ 41s = 41 \]\[ s = 1 \]'
     r'Also \(r = -1\) und \(t = 0\). Einsetzen in die Geradengleichung: \(F(3 - 2 \mid 1 + 1 \mid 7 - 6)\), also \(F(1 \mid 2 \mid 1)\).',
     "punkt(*lotfuss(v(3, 1, 7), 'lot'))", werte=dict(r='-1', s='1', t='0', F='punkt(1, 2, 1)', vec_r='v(1, 2, 1)')),
-  t(r'Eine Pyramide hat die Grundfläche \(ABC\) mit \(A(4 \mid 1 \mid -2)\), \(B(6 \mid 0 \mid -2)\) und \(C(4 \mid 4 \mid -5)\). Die Spitze \(S\) liegt senkrecht über oder unter \(A\), die Höhe ist \(9\). Bestimme alle möglichen Punkte \(S\).', r'\(S_1(7 \mid 7 \mid 4)\) und \(S_2(1 \mid -5 \mid -8)\)',
+  t(r'Eine Pyramide hat die Grundfläche \(ABC\) mit \(A(4 \mid 1 \mid -2)\), \(B(6 \mid 0 \mid -2)\) und \(C(4 \mid 4 \mid -5)\). Die Spitze \(S\) liegt vertikal über oder unter \(A\), die Höhe ist \(9\). Bestimme alle möglichen Punkte \(S\).', r'\(S_1(7 \mid 7 \mid 4)\) und \(S_2(1 \mid -5 \mid -8)\)',
     r'Schritt 1, Richtung der Höhe: \(\vec{n} = \v{1; b; c}\) muss senkrecht zu zwei Kanten der Grundfläche sein. Die Länge ist noch frei, darum darf die erste Komponente \(1\) sein.\[ \vec{AB} = \v{2; -1; 0}, \quad \vec{AC} = \v{0; 3; -3} \]\[ 2 - b = 0 \]\[ b = 2 \]\[ 3b - 3c = 0 \]\[ c = 2 \]Schritt 2, Länge:\[ |\vec{n}| = \sqrt{1 + 4 + 4} = 3 \]Für die Höhe \(9\) brauchst du das Dreifache:\[ 3 \cdot \v{1; 2; 2} = \v{3; 6; 6} \]'
     r'Schritt 3, von \(A\) aus in beide Richtungen: \(S_1(4 + 3 \mid 1 + 6 \mid -2 + 6)\) und \(S_2(4 - 3 \mid 1 - 6 \mid -2 - 6)\).',
     '(punkt(*spitzen(v(4, 1, -2), v(6, 0, -2), v(4, 4, -5), 9)[0]), punkt(*spitzen(v(4, 1, -2), v(6, 0, -2), v(4, 4, -5), 9)[1]))',
@@ -791,7 +791,7 @@ AUFGABEN = [
  dict(id='k16', kompetenz='4.3d-5', stufe='kern', titel='Dach mit zwei Neigungen', rechner=True, lernen='m18', bild=bild_haus(), lang=True, terme=False,
   auftrag=r'Das Haus ist in Metern vermessen: \(E(6 \mid 0 \mid 4)\), \(F(6 \mid 9 \mid 4)\), \(I(2 \mid 0 \mid 6)\), \(J(2 \mid 9 \mid 6)\) und \(G(0 \mid 9 \mid 4)\). Die \(z\)-Achse zeigt nach oben.', teile=[
   t(r'Beschreibe die rechteckige Dachfläche \(EFJI\) mit dem Stützpunkt \(E\) und zwei Dachkanten als Spannvektoren. Gib auch an, welche Werte \(s\) und \(t\) annehmen.', r'\(\vec{r} = \v{6; 0; 4} + s\v{0; 9; 0} + t\v{-4; 0; 2}\) mit \(0 \leq s \leq 1\) und \(0 \leq t \leq 1\)',
-    r'Von \(E\) führt eine Kante waagrecht zu \(F\), die andere die Schräge hinauf zu \(I\):\[ \vec{EF} = \v{0; 9; 0}, \quad \vec{EI} = \v{-4; 0; 2} \]\[ \vec{r} = \v{6; 0; 4} + s\v{0; 9; 0} + t\v{-4; 0; 2} \]Das Dach endet bei \(F\) und bei \(I\). Darum laufen beide Parameter nur von \(0\) bis \(1\). Hast du \(s\) und \(t\) vertauscht, ist das auch richtig.',
+    r'Von \(E\) führt eine Kante horizontal zu \(F\), die andere die Schräge hinauf zu \(I\):\[ \vec{EF} = \v{0; 9; 0}, \quad \vec{EI} = \v{-4; 0; 2} \]\[ \vec{r} = \v{6; 0; 4} + s\v{0; 9; 0} + t\v{-4; 0; 2} \]Das Dach endet bei \(F\) und bei \(I\). Darum laufen beide Parameter nur von \(0\) bis \(1\). Hast du \(s\) und \(t\) vertauscht, ist das auch richtig.',
     '(ebene(v(6, 0, 4), v(6, 9, 4), v(2, 0, 6), s, t), None, None)', bedingung='s <= 1 and t <= 1',
     werte={**pkt(E=(6, 0, 4), F=(6, 9, 4), I=(2, 0, 6)), 'vec_r': 'v(6, 0, 4) + s*v(0, 9, 0) + t*v(-4, 0, 2)'}, platz=15),
   t(r'Wie hoch liegt das Dach über dem Grundrisspunkt \((3 \mid 5)\)?', r'\(5.5\,\text{m}\)',
@@ -856,7 +856,7 @@ AUFGABEN = [
  ]),
 
  dict(id='v5', kompetenz='4.3d-5', stufe='vertiefung', titel='Stange und dreieckige Platte', rechner=False, lernen='m18', lang=True, terme=False,
-  auftrag=r'Eine dünne dreieckige Platte hat die Ecken \(A(1 \mid 0 \mid 5)\), \(B(7 \mid 0 \mid 2)\) und \(C(1 \mid 8 \mid 3)\). Eine senkrechte Stange steht über dem angegebenen Punkt der \(xy\)-Ebene. Durchstösst sie die Platte? Wenn ja, auf welcher Höhe?', teile=[
+  auftrag=r'Eine dünne dreieckige Platte hat die Ecken \(A(1 \mid 0 \mid 5)\), \(B(7 \mid 0 \mid 2)\) und \(C(1 \mid 8 \mid 3)\). Eine vertikale Stange steht über dem angegebenen Punkt der \(xy\)-Ebene. Durchstösst sie die Platte? Wenn ja, auf welcher Höhe?', teile=[
   t(r'Stange über \((3 \mid 4)\)', r'Ja, auf der Höhe \(3\)',
     r'Ebene der Platte:\[ \vec{r} = \v{1; 0; 5} + s\v{6; 0; -3} + t\v{0; 8; -2} \]Die ersten beiden Zeilen legen die Parameter fest:\[ 1 + 6s = 3 \]\[ s = \frac{1}{3} \]\[ 8t = 4 \]\[ t = \frac{1}{2} \]Mit \(0 \leq s \leq 1\) und \(0 \leq t \leq 1\) wäre die Platte ein Parallelogramm. Beim Dreieck \(ABC\) kommt eine Bedingung dazu: Auf der Seite \(BC\) ist \(s + t = 1\), im Dreieck gilt \(s + t \leq 1\). '
     r'Hier ist \(\frac{1}{3} + \frac{1}{2} = \frac{5}{6} \leq 1\), die Stange trifft die Platte. Höhe:\[ z = 5 - 3 \cdot \frac{1}{3} - 2 \cdot \frac{1}{2} = 3 \]',
@@ -882,7 +882,7 @@ AUFGABEN = [
 
  # ══ Anwendungen ═══════════════════════════════════════════════════════════════════════════════════
  dict(id='a1', kompetenz='4.3d-1, 4.3d-5', stufe='anwendung', niveau='einfach', titel='Tonschicht im Untergrund', rechner=True, lernen='m18', bild=bild_schicht(), lang=True, terme=False,
-  auftrag=r'Eine Baugrunduntersuchung sucht die Oberkante einer Tonschicht. Sie wird als eben angenommen, das Gelände ist waagrecht. Drei Bohrungen treffen sie: bei \(A(0 \mid 0)\) in 12 m Tiefe, bei \(B(40 \mid 0)\) in 18 m und bei \(C(0 \mid 50)\) in 9 m. Koordinaten in Metern, \(z\) zeigt nach oben, das Gelände liegt bei \(z = 0\). Im Bild ist die Tiefe vergrössert.', teile=[
+  auftrag=r'Eine Baugrunduntersuchung sucht die Oberkante einer Tonschicht. Sie wird als eben angenommen, das Gelände ist horizontal. Drei Bohrungen treffen sie: bei \(A(0 \mid 0)\) in 12 m Tiefe, bei \(B(40 \mid 0)\) in 18 m und bei \(C(0 \mid 50)\) in 9 m. Koordinaten in Metern, \(z\) zeigt nach oben, das Gelände liegt bei \(z = 0\). Im Bild ist die Tiefe vergrössert.', teile=[
   t(r'In welcher Tiefe erwartest du die Schicht bei \(D(60 \mid 25)\)?', r'\(19.5\,\text{m}\)',
     r'Tiefen sind negative Höhen. Ebene durch die drei Bohrpunkte:\[ \vec{r} = \v{0; 0; -12} + s\v{40; 0; -6} + t\v{0; 50; 3} \]Bei \(D\) ist\[ 40s = 60 \]\[ s = 1.5 \]\[ 50t = 25 \]\[ t = 0.5 \]\[ z = -12 - 6 \cdot 1.5 + 3 \cdot 0.5 = -19.5 \]Die Schicht liegt \(19.5\,\text{m}\) unter dem Gelände. \(s\) darf grösser als \(1\) sein, weil die Schicht über die Bohrstellen hinausreicht.',
     "-rst('schicht', ((60, 25, 0), (0, 0, 1)))[0]", werte=dict(s=['1.5', '1', 's'], t=['0.5', 't'], z='-19.5', vec_r='v(0, 0, -12) + s*v(40, 0, -6) + t*v(0, 50, 3)')),

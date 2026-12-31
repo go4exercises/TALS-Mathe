@@ -406,7 +406,7 @@ function yWerte(k,x){const Y=[];REL1[k].zw.forEach(f=>{const y=f(x)+0;if(Number.
 const GAL=[
   {n:'x',tex:'x',f:x=>x,D:GANZ(),W:GANZ(),Dt:'\\mathbb{R}',Wt:'\\mathbb{R}',P:[[0,0,'(0 | 0)'],[1,1,'(1 | 1)']],bes:'Gerade durch den Ursprung, punktsymmetrisch'},
   {n:'x²',tex:'x^2',f:x=>x*x,D:GANZ(),W:[iv(0,null,true)],Dt:'\\mathbb{R}',Wt:'\\mathbb{R}_0^+',P:[[0,0,'(0 | 0)'],[1,1,'(1 | 1)'],[-1,1,'(−1 | 1)']],bes:'Normalparabel, achsensymmetrisch zur \\(y\\)-Achse'},
-  {n:'x³',tex:'x^3',f:x=>x*x*x,D:GANZ(),W:GANZ(),Dt:'\\mathbb{R}',Wt:'\\mathbb{R}',P:[[0,0,'(0 | 0)'],[1,1,'(1 | 1)'],[-1,-1,'(−1 | −1)']],bes:'punktsymmetrisch, im Ursprung waagrecht'},
+  {n:'x³',tex:'x^3',f:x=>x*x*x,D:GANZ(),W:GANZ(),Dt:'\\mathbb{R}',Wt:'\\mathbb{R}',P:[[0,0,'(0 | 0)'],[1,1,'(1 | 1)'],[-1,-1,'(−1 | −1)']],bes:'punktsymmetrisch, im Ursprung horizontal'},
   {n:'√x',tex:'\\sqrt{x}',f:x=>x<0?NaN:Math.sqrt(x),D:[iv(0,null,true)],W:[iv(0,null,true)],Dt:'\\mathbb{R}_0^+',Wt:'\\mathbb{R}_0^+',P:[[0,0,'(0 | 0)'],[1,1,'(1 | 1)'],[4,2,'(4 | 2)']],bes:'beginnt im Ursprung; Umkehrfunktion von \\(x^2\\) für \\(x \\geq 0\\)'},
   {n:'1/x',tex:'\\tfrac{1}{x}',f:x=>x===0?NaN:1/x,D:[iv(null,0),iv(0,null)],W:[iv(null,0),iv(0,null)],Dt:'\\mathbb{R} \\setminus \\{0\\}',Wt:'\\mathbb{R} \\setminus \\{0\\}',P:[[1,1,'(1 | 1)'],[-1,-1,'(−1 | −1)']],bes:'Hyperbel, Asymptoten \\(x = 0\\) und \\(y = 0\\)'},
   {n:'2ˣ',tex:'2^x',f:x=>2**x,D:GANZ(),W:[iv(0,null)],Dt:'\\mathbb{R}',Wt:'\\mathbb{R}^+',P:[[0,1,'(0 | 1)'],[1,2,'(1 | 2)']],bes:'Exponentialkurve, Asymptote \\(y = 0\\), überall steigend'},
@@ -547,7 +547,7 @@ class Fig{
   flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
     P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
     this.svg.append(e);return e}
-  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  // Vertikales Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
   band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
     const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
   // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
@@ -639,16 +639,16 @@ function legende(fig,m,T){fig.text([-6,5],'y = '+trafoTxt(m,T),'lb li kl',34,18)
 const mutterWahl=id=>wahl(id,MUTTER.map(q=>q.n),'kl w4');
 const TH='Funktionen';
 
-/* 1 Funktion: eindeutige Zuordnung, Senkrechtentest, D und W */
+/* 1 Funktion: eindeutige Zuordnung, Vertikaltest, D und W */
 folie(TH,'Funktion: zu jedem \\(x\\) genau ein \\(y\\)',eng(figtxt('q1',
  wahl('w1',REL1.map(q=>q.n),'kl w4')+
  live('l1')+
  st(1,'Eine <b>Funktion</b> ordnet jedem \\(x\\) aus der Definitionsmenge \\(D\\) <b>genau einen</b> Wert \\(y = f(x)\\) zu.')+
- st(2,'<b>Senkrechtentest:</b> Eine senkrechte Gerade wandert über die Kurve. Trifft sie überall <b>höchstens einmal</b>, ist die Kurve der Graph einer Funktion.')+
+ st(2,'<b>Vertikaltest:</b> Eine vertikale Gerade wandert über die Kurve. Trifft sie überall <b>höchstens einmal</b>, ist die Kurve der Graph einer Funktion.')+
  st(3,'<b class="ca">Definitionsmenge \\(D\\)</b>: alle erlaubten \\(x\\), auf der \\(x\\)-Achse. <b class="cb">Wertemenge \\(W\\)</b>: alle Werte, die vorkommen, auf der \\(y\\)-Achse.')+
  formel(3,'<span>\\(f\\colon\\ x \\mapsto y = f(x)\\), eindeutig</span>','k2 k3')+
- st(4,'<b class="cr">Achtung:</b> Umgekehrt darf ein \\(y\\) zu mehreren \\(x\\) gehören. Eine <b>waagrechte</b> Gerade darf den Graphen mehrmals treffen.'),
- ctl(regler('r1','Senkrechte bei \\(x\\)',-5,5,-4,.25)))),4,r=>{
+ st(4,'<b class="cr">Achtung:</b> Umgekehrt darf ein \\(y\\) zu mehreren \\(x\\) gehören. Eine <b>horizontale</b> Gerade darf den Graphen mehrmals treffen.'),
+ ctl(regler('r1','Vertikale bei \\(x\\)',-5,5,-4,.25)))),4,r=>{
   const svg=r.querySelector('#q1'),fig=new Fig(svg),S={v:0,x:-4,k:0},e=r.querySelector('#r1');
   const wert=y=>`\\(y ${gl(y)} ${z(y)}\\)`;
   const draw=()=>{const R=REL1[S.v],k=S.k,x=S.x,Y=yWerte(S.v,x),fkt=!!R.D;
@@ -660,7 +660,7 @@ folie(TH,'Funktion: zu jedem \\(x\\) genau ein \\(y\\)',eng(figtxt('q1',
     if(k>=2)t+=`<br>\\(x = ${z(x)}\\): `+(Y.length===0?(fkt?'kein \\(y\\)-Wert, \\(x\\) liegt nicht in \\(D\\)':'kein Punkt der Kurve'):
       Y.length===1?'genau ein \\(y\\)-Wert, '+wert(Y[0]):'zwei \\(y\\)-Werte, '+wert(Y[0])+' und '+wert(Y[1]));
     if(k>=3&&fkt)t+=`<br>\\(\\ca{D = ${ivTeX(R.D)}}\\), \\(\\cb{W = ${ivTeX(R.W)}}\\)`;
-    else if(k>=2)t+='<br>'+(fkt?'Jede Senkrechte trifft höchstens einmal: <b class="ch">Funktion</b>':'Manche Senkrechte trifft zweimal: <b class="cr">keine Funktion</b>');
+    else if(k>=2)t+='<br>'+(fkt?'Jede Vertikale trifft höchstens einmal: <b class="ch">Funktion</b>':'Manche Vertikale trifft zweimal: <b class="cr">keine Funktion</b>');
     mjHTML(r.querySelector('#l1'),t);e.value=S.x};
   sl(r,'r1',v=>{halt(S,'x');S.x=v;draw()});wahlAn(r,'w1',v=>{S.v=v;draw()});
   zieh(svg,fig,[{get:()=>[S.x,0],set:P=>{if(S.k>=2){halt(S,'x');S.x=kl(Math.round(P[0]*4)/4,-5,5)}}}],draw);draw();
@@ -699,7 +699,7 @@ folie(TH,'Verschieben in \\(y\\)-Richtung: \\(f(x) + v\\)',eng(figtxt('q3',
  live('l3')+
  st(1,'Gestrichelt: der Graph der Grundfunktion \\(f\\). Was geschieht, wenn zu jedem Funktionswert \\(\\ch{2}\\) addiert wird?')+
  st(2,'Jeder Punkt wandert um \\(\\ch{2}\\) nach <b>oben</b>. Der ganze Graph wird verschoben, seine Form bleibt.')+
- st(3,'Mit \\(\\ch{v} \\lt 0\\) geht es nach <b>unten</b>. Wertemenge, Nullstellen und waagrechte Asymptoten ändern sich mit.')+
+ st(3,'Mit \\(\\ch{v} \\lt 0\\) geht es nach <b>unten</b>. Wertemenge, Nullstellen und horizontale Asymptoten ändern sich mit.')+
  formel(3,'\\(y = f(x) + \\ch{v}\\)','kl')+
  st(4,'<b>Merke:</b> Der Summand steht <b>aussen</b>. Er wirkt auf \\(y\\), und zwar <b>gleichsinnig</b>: plus heisst nach oben.'),
  ctl(regler('r3','Verschiebung \\(v\\)',-4,4,0,.5,'h')))),4,r=>{
@@ -952,7 +952,7 @@ folie(TH,'Extremwert ohne Scheitel: die Tabelle kreist ein',eng(figtxt('q12',
 const AUF=["Wähle «liegende Parabel». Für welche \\(x\\) gibt es zwei \\(y\\)-Werte, für welche genau einen, für welche keinen?",
   "Ein Graph existiert nur für \\(x \\gt 0\\), geht durch \\((1 \\mid 0)\\) und schmiegt sich an die \\(y\\)-Achse. Welche Grundfunktion ist es? Gib \\(D\\) und \\(W\\) an.",
   "Der Graph von \\(y = \\sqrt{x}\\) wird um \\(3\\) nach unten verschoben. Gib die Gleichung, die Wertemenge und die Nullstelle an.",
-  "Wo liegt der Scheitel von \\(y = (x + 2.5)^2\\)? Wo liegt die senkrechte Asymptote von \\(y = \\dfrac{1}{x - 4}\\)?",
+  "Wo liegt der Scheitel von \\(y = (x + 2.5)^2\\)? Wo liegt die vertikale Asymptote von \\(y = \\dfrac{1}{x - 4}\\)?",
   "Der Punkt \\((4 \\mid 2)\\) liegt auf dem Graphen von \\(y = \\sqrt{x}\\). Wo liegt er bei \\(y = -1.5 \\cdot \\sqrt{x}\\)? Was geschieht mit \\((0 \\mid 0)\\)?",
   "\\(y = \\sin x\\) hat die Periode \\(2\\pi\\). Welche Periode hat \\(y = \\sin(4x)\\), welche \\(y = \\sin(0.5x)\\)?",
   "Wie entsteht der Graph von \\(y = -2 \\cdot \\sqrt{x + 1} + 3\\) aus dem von \\(y = \\sqrt{x}\\)? Wohin wandert der Punkt \\((4 \\mid 2)\\)?",

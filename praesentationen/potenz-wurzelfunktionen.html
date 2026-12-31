@@ -409,7 +409,7 @@ const PROP=[{n:2,c:.5,y:[0,45],dy:10,txt:'z. B. Bremsweg und Geschwindigkeit'},
 // n-te Wurzel nach der Vereinbarung der Themenseite 3.2b: für alle n nur für x ≥ 0 erklärt
 const wurz=(x,n=2)=>x<0?NaN:n===2?Math.sqrt(x):n===3?Math.cbrt(x):x**(1/n);
 const wurzTeX=(n,rad='x')=>n===2?`\\sqrt{${rad}}`:`\\sqrt[${n}]{${rad}}`;
-// Waagrechtentest: Stellen, an denen y = c den Graphen trifft. v = 0: x² auf ℝ, 1: x² für x ≥ 0, 2: x³
+// Horizontaltest: Stellen, an denen y = c den Graphen trifft. v = 0: x² auf ℝ, 1: x² für x ≥ 0, 2: x³
 function treffer(v,c){if(v===2)return [Math.cbrt(c)];if(c<0)return [];if(c===0)return [0];
   const w=Math.sqrt(c);return v===0?[-w,w]:[w]}
 // Intervalle in der Schreibweise der Themenseite: [u; +∞[ und ]−∞; v]; null steht für unendlich
@@ -505,7 +505,7 @@ class Fig{
   flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
     P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
     this.svg.append(e);return e}
-  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  // Vertikales Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
   band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
     const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
   // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
@@ -776,11 +776,11 @@ folie(TB,'Umkehrfunktion: Koordinaten tauschen',eng(figtxt('q7',
 folie(TB,'Wann ist eine Funktion umkehrbar?',eng(figtxt('q8',
  wahl('w8',['x² auf ℝ','x² für x ≥ 0','x³'])+
  live('l8')+
- st(1,'<b>Waagrechtentest:</b> \\(y = c\\) trifft den Graphen von \\(x^2\\) für \\(c \\gt 0\\) <b>zweimal</b>: Zu einem \\(y\\) gehören zwei \\(x\\).')+
+ st(1,'<b>Horizontaltest:</b> \\(y = c\\) trifft den Graphen von \\(x^2\\) für \\(c \\gt 0\\) <b>zweimal</b>: Zu einem \\(y\\) gehören zwei \\(x\\).')+
  st(2,'Gespiegelt an \\(y = x\\) entsteht eine liegende Parabel: Zu einem \\(x\\) gehören zwei \\(y\\). Das ist <b>keine Funktion</b>.')+
  st(3,'<b>Einschränken</b> auf \\(x \\geq 0\\): Der linke Ast fällt weg. Jetzt ist \\(f\\) umkehrbar, mit \\(f^{-1}(x) = \\sqrt{x}\\). Darum ist \\(\\sqrt{4} = 2\\) und nicht \\(\\pm 2\\).')+
- formel(3,'<span>Umkehrbar: Jede Waagrechte trifft höchstens einmal.</span>','k2 k3')+
- st(4,'<b>Ungerader</b> Exponent, etwa \\(x^3\\): Jede Waagrechte trifft genau einmal. Umkehrbar auf ganz \\(\\mathbb{R}\\).'),
+ formel(3,'<span>Umkehrbar: Jede Horizontale trifft höchstens einmal.</span>','k2 k3')+
+ st(4,'<b>Ungerader</b> Exponent, etwa \\(x^3\\): Jede Horizontale trifft genau einmal. Umkehrbar auf ganz \\(\\mathbb{R}\\).'),
  ctl(regler('r8','Höhe \\(c\\)',-1.5,3.5,2,.25)))),4,r=>{
   const svg=r.querySelector('#q8'),fig=new Fig(svg),S={v:0,c:2,li:0,k:0},e=r.querySelector('#r8'),BOX=[56,16,808,580];
   const draw=()=>{const v=S.v,c=S.c,k=S.k,li=v===0?1:v===1?S.li:0,f=v===2?x=>x**3:x=>x*x,lo=v===2?-3.5:0,T=treffer(v,c),cls=T.length>1?'pt drag':'pt gn';
@@ -792,9 +792,9 @@ folie(TB,'Wann ist eine Funktion umkehrbar?',eng(figtxt('q8',
     fig.line([-3.5,c],[4.5,c],'rail');fig.text([-3,c],'y = '+zk(c),'lb kl fr',0,-18);
     T.forEach(x=>{if(fig.drin([x,c]))fig.dot([x,c],cls,9)});
     if(k>=2){fig.line([c,-2],[c,4],'rail');T.forEach(y=>{if(fig.drin([c,y]))fig.dot([c,y],cls,7)})}
-    mjHTML(r.querySelector('#l8'),`\\(f(x) = ${v===2?'x^3':'x^2'}\\)${v===1?' mit \\(x \\geq 0\\)':''}: Die Waagrechte \\(y = ${z(c)}\\) trifft `+
+    mjHTML(r.querySelector('#l8'),`\\(f(x) = ${v===2?'x^3':'x^2'}\\)${v===1?' mit \\(x \\geq 0\\)':''}: Die Horizontale \\(y = ${z(c)}\\) trifft `+
       (T.length===0?'den Graphen nicht.':T.length===1?`einmal, bei \\(x ${gl(T[0])}\\).`:`<span class="cr">zweimal</span>, bei \\(x ${gl(T[0])}\\) und \\(x ${gl(T[1])}\\).`)+'<br>'+
-      (v===0?'<span class="cr">Nicht umkehrbar:</span> Es gibt Waagrechte mit zwei Treffern.':'Umkehrbar: Keine Waagrechte trifft zweimal.'));
+      (v===0?'<span class="cr">Nicht umkehrbar:</span> Es gibt Horizontale mit zwei Treffern.':'Umkehrbar: Keine Horizontale trifft zweimal.'));
     e.value=c};
   const zu=(v,lauf)=>{S.v=v;setWahl(r,'w8',v);halt(S,'li');if(lauf&&v===1){S.li=1;tween(S,'li',0,2600,draw)}else{S.li=0;draw()}};
   sl(r,'r8',v=>{S.c=v;draw()});wahlAn(r,'w8',v=>zu(v,false));draw();
@@ -808,7 +808,7 @@ folie(TB,'Wurzelfunktionen: immer steigend, immer langsamer',eng(figtxt('q9',
  st(2,'Der Graph <b>steigt immer</b>, aber <b>immer langsamer</b>: Von \\(0\\) bis \\(1\\) gewinnt er \\(1\\), von \\(8\\) bis \\(9\\) nur noch \\(0.17\\).')+
  st(3,'Die <b>\\(n\\)-te Wurzel</b> \\(\\sqrt[n]{x} = x^{\\frac{1}{n}}\\) kehrt \\(x^n\\) um. Alle Graphen gehen durch \\((0 \\mid 0)\\) und \\((1 \\mid 1)\\). Bis \\(1\\) liegt das grössere \\(n\\) oben, danach unten.')+
  formel(3,'\\(y = \\sqrt[n]{x} \\iff y^n = x \\quad (x, y \\geq 0)\\)','k2 k3')+
- st(4,'<b class="cr">Achtung:</b> Flacher heisst nicht begrenzt. Es gibt keine waagrechte Asymptote: \\(\\sqrt{10\\,000} = 100\\).'),
+ st(4,'<b class="cr">Achtung:</b> Flacher heisst nicht begrenzt. Es gibt keine horizontale Asymptote: \\(\\sqrt{10\\,000} = 100\\).'),
  ctl(regler('r9n','Wurzelexponent \\(n\\)',2,5,2,1)+regler('r9x','Stelle \\(x\\)',0,9,4,.25)))),4,r=>{
   const svg=r.querySelector('#q9'),fig=new Fig(svg),S={n:2,x:4,k:0},en=r.querySelector('#r9n'),ex=r.querySelector('#r9x');
   const draw=()=>{const n=S.n,x=S.x,k=S.k,f=t=>wurz(t,n),P=[x,f(x)],Q=[x+1,f(x+1)],dy=Q[1]-P[1];
@@ -932,7 +932,7 @@ const LOE=["\\((-2)^5 = -32\\), also \\(n = 5\\). Der Exponent ist ungerade: Der
   "\\(y = \\dfrac{1}{(x + 3)^2} - 2\\). Polgerade \\(x = -3\\), Asymptote \\(y = -2\\). Nullstellen: \\((x + 3)^2 = 0.5\\), also \\(x_1 \\approx -3.71\\) und \\(x_2 \\approx -2.29\\).",
   "Der Abstand wird mit \\(3\\) multipliziert, die Beleuchtungsstärke also mit \\(3^{-2} = \\dfrac{1}{9}\\): \\(180\\text{ lx} : 9 = 20\\text{ lx}\\).",
   "\\((8 \\mid 2)\\): Zum Volumen \\(8\\) gehört die Kante \\(2\\). \\(f^{-1}(27) = 3\\), denn \\(3^3 = 27\\).",
-  "\\(f\\) nicht: \\(f(-2) = f(2) = 16\\). Eingeschränkt auf \\(x \\geq 0\\) ist \\(f\\) umkehrbar. \\(g\\) ist umkehrbar: Jede Waagrechte trifft höchstens einmal. \\(g\\) ist sogar ihre eigene Umkehrfunktion.",
+  "\\(f\\) nicht: \\(f(-2) = f(2) = 16\\). Eingeschränkt auf \\(x \\geq 0\\) ist \\(f\\) umkehrbar. \\(g\\) ist umkehrbar: Jede Horizontale trifft höchstens einmal. \\(g\\) ist sogar ihre eigene Umkehrfunktion.",
   "\\(\\sqrt{0.3} \\approx 0.55\\) ist kleiner als \\(\\sqrt[4]{0.3} \\approx 0.74\\): Bis \\(1\\) liegt das grössere \\(n\\) oben. \\(\\sqrt{16} = 4\\) ist grösser als \\(\\sqrt[4]{16} = 2\\).",
   "\\((x + 1)^2 = \\dfrac{y + 3}{2}\\), also \\(f^{-1}(x) = \\sqrt{\\dfrac{x + 3}{2}} - 1\\) mit \\(D = [-3;\\, +\\infty[\\) und \\(W = [-1;\\, +\\infty[\\). Probe: \\(f(1) = 5\\), \\(f^{-1}(5) = 1\\).",
   "Startpunkt \\((-1 \\mid 4)\\), \\(D = [-1;\\, +\\infty[\\), \\(W = ]{-\\infty};\\, 4]\\). Nullstelle: \\(\\sqrt{x + 1} = 2\\), also \\(x_0 = 3\\).",

@@ -60,7 +60,7 @@ def _rampe():
     P = schraeg(20, 128, 68)
     A, B, C = P(0, 0, 0), P(3, 0, 0), P(3, 0, 0.8)
     A2, B2, C2 = P(0, 1.2, 0), P(3, 1.2, 0), P(3, 1.2, 0.8)
-    return figur('Keil im Schrägbild, 3 m lang, 1.2 m breit, 0.8 m hoch; der Weg führt von der Ecke A schräg zur oberen Ecke S, F liegt senkrecht darunter', 306, 150,
+    return figur('Keil im Schrägbild, 3 m lang, 1.2 m breit, 0.8 m hoch; der Weg führt von der Ecke A schräg zur oberen Ecke S, F liegt vertikal darunter', 306, 150,
                  vieleck([A, C, C2, A2], fuellung=HELL), vieleck([A, B, C]), linie(B, B2), linie(B2, C2),
                  linie(A2, B2, dicke=1.4, art='5 4'), linie(A, B2, farbe=PUNKT, art='5 4'), linie(A, C2, farbe=PUNKT, dicke=2.6), linie(B2, C2, farbe=PUNKT, dicke=2.6),
                  schrift(A[0] - 9, A[1] + 5, 'A'), schrift(C2[0], C2[1] - 7, 'S'), schrift(B2[0] + 10, B2[1] + 7, 'F'),
@@ -88,7 +88,7 @@ def _drehfiguren():
           vieleck([(162, u), (162 + 3 * e, u), (162 + 1.6 * e, u - 4 * e), (162, u - 4 * e)], fuellung=HELL),
           f'<path d="M232 {u}A{2 * e} {2 * e} 0 0 0 232 {u - 4 * e}Z" fill="{HELL}" stroke="{KURVE}" stroke-width="2"/>']
     t += [schrift(x + 20, u + 28, f'({i})') for i, x in enumerate((22, 92, 162, 232), 1)]
-    return figur('Vier Figuren, je mit einer Seite auf einer senkrechten Achse: rechtwinkliges Dreieck, Rechteck, rechtwinkliges Trapez, Halbkreis', 285, 116, *t)
+    return figur('Vier Figuren, je mit einer Seite auf einer vertikalen Achse: rechtwinkliges Dreieck, Rechteck, rechtwinkliges Trapez, Halbkreis', 285, 116, *t)
 
 
 def _topf():
@@ -141,9 +141,9 @@ TEIL = [
      + _wuerfel_dreieck()
      + r'\[ d = \sqrt{e^2 + 6^2} = \sqrt{108} \approx 10.39 \]<p>Die Raumdiagonale ist 10.39 cm lang.</p><p>Schranken aus dem Dreieck: länger als 8.49 cm und kürzer als \(8.49 + 6 = 14.49\;\text{cm}\) ✓</p>'),
     (r'Ich kann eine räumliche Situation skizzieren, darin rechnen und das Resultat beurteilen.',
-     r'Eine Laderampe ist ein Keil: waagrecht 3 m lang, 1.2 m breit und am hohen Ende 0.8 m hoch. Eine Karre wird schräg über die Rampe geschoben, von einer unteren Ecke zur gegenüberliegenden oberen Ecke. Zeichne ein Schrägbild mit dem passenden rechtwinkligen Dreieck. Berechne die Länge des Weges und seinen Winkel gegen den Boden. Beurteile beides im Vergleich mit dem geraden Weg.',
+     r'Eine Laderampe ist ein Keil: horizontal 3 m lang, 1.2 m breit und am hohen Ende 0.8 m hoch. Eine Karre wird schräg über die Rampe geschoben, von einer unteren Ecke zur gegenüberliegenden oberen Ecke. Zeichne ein Schrägbild mit dem passenden rechtwinkligen Dreieck. Berechne die Länge des Weges und seinen Winkel gegen den Boden. Beurteile beides im Vergleich mit dem geraden Weg.',
      _rampe()
-     + r'<p><strong>Ansatz:</strong> \(F\) liegt senkrecht unter \(S\). Im Dreieck \(AFS\) liegt der rechte Winkel bei \(F\). Zuerst die Strecke \(\overline{AF}\) am Boden.</p>\[ \overline{AF} = \sqrt{3^2 + 1.2^2} \approx 3.23 \]\[ \overline{AS} = \sqrt{3^2 + 1.2^2 + 0.8^2} \approx 3.33 \]\[ \tan(\varphi) = \frac{0.8}{3.23} \]\[ \varphi \approx 13.9° \]<p>Der Weg ist 3.33 m lang und steigt mit \(13.9°\) an.</p><p>Der gerade Weg ist \(\sqrt{3^2 + 0.8^2} \approx 3.10\;\text{m}\) lang, mit \(\tan(\varphi) = \frac{0.8}{3}\) also \(\varphi \approx 14.9°\). Der schräge Weg ist etwas länger und bei gleicher Höhe etwas flacher, das ist plausibel.</p>'),
+     + r'<p><strong>Ansatz:</strong> \(F\) liegt vertikal unter \(S\). Im Dreieck \(AFS\) liegt der rechte Winkel bei \(F\). Zuerst die Strecke \(\overline{AF}\) am Boden.</p>\[ \overline{AF} = \sqrt{3^2 + 1.2^2} \approx 3.23 \]\[ \overline{AS} = \sqrt{3^2 + 1.2^2 + 0.8^2} \approx 3.33 \]\[ \tan(\varphi) = \frac{0.8}{3.23} \]\[ \varphi \approx 13.9° \]<p>Der Weg ist 3.33 m lang und steigt mit \(13.9°\) an.</p><p>Der gerade Weg ist \(\sqrt{3^2 + 0.8^2} \approx 3.10\;\text{m}\) lang, mit \(\tan(\varphi) = \frac{0.8}{3}\) also \(\varphi \approx 14.9°\). Der schräge Weg ist etwas länger und bei gleicher Höhe etwas flacher, das ist plausibel.</p>'),
     (r'Ich kann ein fremdes Resultat mit einer Skizze und Schranken prüfen.',
      r'Ein Kirchturmdach ist eine gerade Pyramide mit quadratischer Grundfläche: Seite 5 m, Höhe 12 m. In einer Offerte steht für die Dachfläche \(240\;\text{m}^2\). Skizziere das Dach und finde ohne genaue Rechnung zwei Schranken, zwischen denen die Dachfläche liegen muss. Wie ist die falsche Zahl wohl entstanden? Berechne die Dachfläche.',
      _turm()
@@ -169,7 +169,7 @@ TEIL = [
    stufen=[
     (r'Ich kann Körper an ihren Eigenschaften unterscheiden.',
      r'Ein Körper hat genau sechs ebene Flächen. Zwei davon sind parallele Quadrate. Nora sagt: «Das ist ein Quader.» Paul sagt: «Das muss nicht sein.» Wer hat recht? Nenne zwei andere Körper, auf die die Beschreibung passt, und sag, woran man sie vom Quader unterscheidet. Was haben alle drei gemeinsam?',
-     r'<p>Paul hat recht. Die Beschreibung passt auch auf diese Körper:</p><p><strong>Pyramidenstumpf</strong> mit quadratischer Grundfläche: Die beiden Quadrate sind verschieden gross, die vier Seitenflächen sind Trapeze.</p><p><strong>Schiefes Prisma</strong> mit quadratischer Grundfläche: Die Quadrate sind gleich gross, liegen aber nicht senkrecht übereinander. Die Seitenflächen sind Parallelogramme, nicht alle sind Rechtecke.</p><p>Beim Quader sind die Quadrate gleich gross, und alle vier Seitenflächen sind Rechtecke.</p><p>Gemeinsam haben alle drei acht Ecken, zwölf Kanten, vier Seitenflächen und zwei parallele Quadrate als Grund- und Deckfläche.</p>'),
+     r'<p>Paul hat recht. Die Beschreibung passt auch auf diese Körper:</p><p><strong>Pyramidenstumpf</strong> mit quadratischer Grundfläche: Die beiden Quadrate sind verschieden gross, die vier Seitenflächen sind Trapeze.</p><p><strong>Schiefes Prisma</strong> mit quadratischer Grundfläche: Die Quadrate sind gleich gross, liegen aber nicht vertikal übereinander. Die Seitenflächen sind Parallelogramme, nicht alle sind Rechtecke.</p><p>Beim Quader sind die Quadrate gleich gross, und alle vier Seitenflächen sind Rechtecke.</p><p>Gemeinsam haben alle drei acht Ecken, zwölf Kanten, vier Seitenflächen und zwei parallele Quadrate als Grund- und Deckfläche.</p>'),
     (r'Ich kann runde Körper benennen und ihre Flächen und Schnitte beschreiben.',
      r'Die vier Figuren drehen sich je einmal ganz um die gestrichelte Achse. Welche Körper entstehen? Beschreibe für jeden, welche Flächen ihn begrenzen und welche Figur ein Schnitt durch die Achse zeigt.'
      + _drehfiguren(),

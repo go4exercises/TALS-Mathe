@@ -1153,7 +1153,7 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 <ul class="mc-optionen"><li data-opt="A">zwei Lösungen</li><li data-opt="B">genau eine Lösung</li><li data-opt="C">keine reelle Lösung</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">1 B: \(D = 16 - 16 = 0\).<br>2 A: \(D = 4 + 4 \cdot (k^2 + 1) = 8 + 4k^2 &gt; 0\) für jedes \(k\).<br>3 B: für \(m = 0\) linear, \(x = -\tfrac{3}{4}\).<br>4 C: \(D = 16 - 20 = -4\).<br>5 A: \(D = 36 - 24 = 12\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(m \cdot x^2 + 2x + 1 = 0\) ist für \(m =\) <span class="mc-luecke"></span> keine quadratische, sondern eine lineare Gleichung.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(0\). Dann bleibt \(2x + 1 = 0\) mit \(x = -\tfrac{1}{2}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Für welche \(k\) hat \(k \cdot x^2 - 6x + 3 = 0\) genau eine Lösung?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Fall \(k = 0\): \(-6x + 3 = 0\), \(x = \tfrac{1}{2}\), eine Lösung. Fall \(k \neq 0\): \(D = 36 - 12k = 0 \iff k = 3\), doppelte Lösung \(x = 1\). Also \(k \in \{0;\, 3\}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum tritt bei \(x^2 - 2t \cdot x + t^2 - 9 = 0\) für kein \(t\) der Fall \(D = 0\) ein? Begründe geometrisch.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Parabel ist \(y = (x - t)^2 - 9\) mit dem Scheitel \(S(t \mid -9)\). Der Parameter verschiebt sie nur waagrecht, der Scheitel bleibt immer 9 Einheiten unter der \(x\)-Achse. Sie schneidet die Achse darum stets zweimal, passend zu \(D = 36\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum tritt bei \(x^2 - 2t \cdot x + t^2 - 9 = 0\) für kein \(t\) der Fall \(D = 0\) ein? Begründe geometrisch.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Parabel ist \(y = (x - t)^2 - 9\) mit dem Scheitel \(S(t \mid -9)\). Der Parameter verschiebt sie nur horizontal, der Scheitel bleibt immer 9 Einheiten unter der \(x\)-Achse. Sie schneidet die Achse darum stets zweimal, passend zu \(D = 36\).</div></details></div>
 </details>
 
 <h2 id="aufgaben">Aufgaben</h2>
@@ -2430,7 +2430,7 @@ function drawVZ() {
     ctx.fillRect(l, yL - 13, r - l, 26);
   });
 
-  // 2. Senkrechte Hilfslinien an den Nullstellen (Farbe des Reglers)
+  // 2. Vertikale Hilfslinien an den Nullstellen (Farbe des Reglers)
   ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
   R.forEach(r => {
     ctx.strokeStyle = farbeVon(r);
@@ -2892,7 +2892,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function geo(L, p, x, st) {
     const s = L.s, X = x * s, h = p * s / 2, k = p / 2;
     const wbox = L.lay === 'h' ? X + L.G1 + h + L.G2 + h + 14 : X + h;
-    // senkrecht mittig; die Höhe hängt nur von der Phase ab (1–2 bzw. 3–5), damit innerhalb einer Phase nichts springt
+    // vertikal mittig; die Höhe hängt nur von der Phase ab (1–2 bzw. 3–5), damit innerhalb einer Phase nichts springt
     const Hc = st >= 3 ? X + h + 30 : (L.lay === 'h' ? X : X + L.G1 + p * s + L.G2 + 19);
     const ox = Math.floor((L.W - (ML + wbox)) / 2) + ML, oy = Math.floor((L.H - (18 + Hc)) / 2) + 18;
     const R = { SQ: [ox, oy, X, X] }, lab = [];

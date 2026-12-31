@@ -1224,18 +1224,18 @@ MathJax = {
   <p>Ein symmetrischer Dachgiebel ist ein gleichschenkliges Dreieck. Der Hausfirst liegt \(h = 3.5\,\text{m}\) über dem oberen Mauerrand; die Mauer ist \(b = 8\,\text{m}\) breit. Bestimme:</p>
   <ol class="aufg-liste">
     <li>die Länge eines Dachschenkels (von der Mauerecke bis zum First)</li>
-    <li>den Neigungswinkel des Daches gegenüber der Waagrechten <em>(Teilaufgabe braucht den Arkustangens — wird formal in <a class="quer" href="g5-3-trigonometrische-berechnungen.html">5.3</a> eingeführt)</em></li>
+    <li>den Neigungswinkel des Daches gegenüber der Horizontalen <em>(Teilaufgabe braucht den Arkustangens — wird formal in <a class="quer" href="g5-3-trigonometrische-berechnungen.html">5.3</a> eingeführt)</em></li>
     <li>die Dachfläche, wenn das Haus \(L = 12\,\text{m}\) lang ist (zwei Dachflächen, jede ein Rechteck Schenkel × Hauslänge)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA6')">▶ Lösung</button>
   <div class="loesung-body" id="lA6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>Halbieren wir den Giebel entlang der Höhe: rechtwinkliges Dreieck mit Kathete \(b/2 = 4\,\text{m}\) (waagrecht) und Kathete \(h = 3.5\,\text{m}\) (senkrecht).</p>
+      <p>Halbieren wir den Giebel entlang der Höhe: rechtwinkliges Dreieck mit Kathete \(b/2 = 4\,\text{m}\) (horizontal) und Kathete \(h = 3.5\,\text{m}\) (vertikal).</p>
       
       <ol class="aufg-liste">
         <li>Pythagoras: \(s = \sqrt{(b/2)^2 + h^2} = \sqrt{16 + 12.25} = \sqrt{28.25} \approx \mathbf{5.32\,\text{m}}\).</li>
-        <li>Neigungswinkel \(\varphi\) gegen die Waagrechte: \(\tan\varphi = \dfrac{h}{b/2} = \dfrac{3.5}{4} = 0.875\). Daraus \(\varphi = \arctan(0.875) \approx \mathbf{41.2°}\).</li>
+        <li>Neigungswinkel \(\varphi\) gegen die Horizontale: \(\tan\varphi = \dfrac{h}{b/2} = \dfrac{3.5}{4} = 0.875\). Daraus \(\varphi = \arctan(0.875) \approx \mathbf{41.2°}\).</li>
         <li>Eine Dachfläche (mit ungerundetem \(s\)): \(A_1 = s \cdot L = \sqrt{28.25} \cdot 12 \approx 63.8\,\text{m}^2\). Gesamtdachfläche: \(2 \cdot A_1 \approx \mathbf{127.6\,\text{m}^2}\).</li>
       </ol>
 
@@ -2077,7 +2077,7 @@ sldBeweis.addEventListener('input', drawBeweis);
 // beschriftungen bei A, B und die drei bei C aufeinander. Oben bleibt Platz für
 // «α + γ + β = 180°» über dem C.
 // Grundkoordinaten: AB von 130 bis 430 (Mitte 280). drawBeweis verschiebt die
-// ganze Figur waagrecht, damit AB mittig in der Zeichenfläche liegt (beweisDx).
+// ganze Figur horizontal, damit AB mittig in der Zeichenfläche liegt (beweisDx).
 const BEWEIS_A = [130, 320], BEWEIS_B = [430, 320];
 const beweisPts = [[290, 150]];   // C
 let beweisDx = 0;
@@ -2115,7 +2115,7 @@ function drawBeweis() {
   updateSchritte(beweisSchritte, t, [0.05, 0.35, 0.70]);
 
   const { ctx, W, H } = initCvSkaliert('cv-beweis', 490, 380);
-  // Figur waagrecht zentrieren; bei neuer Breite A, B und C mitverschieben
+  // Figur horizontal zentrieren; bei neuer Breite A, B und C mitverschieben
   const dx = W / 2 - 280, ddx = dx - beweisDx;
   if (ddx !== 0) {
     BEWEIS_A[0] += ddx; BEWEIS_B[0] += ddx;
@@ -2351,12 +2351,12 @@ function drawSpez() {
     //   a = gegenüber A (zwischen B und C)
     //   b = gegenüber B (zwischen A und C)
     // Wir platzieren C unten links (rechter Winkel), B unten rechts, A oben links.
-    // Dann ist:  Kathete a (B→C) waagrecht  (Strecke unten)
-    //            Kathete b (A→C) senkrecht   (Strecke links)
+    // Dann ist:  Kathete a (B→C) horizontal  (Strecke unten)
+    //            Kathete b (A→C) vertikal   (Strecke links)
     //            Hypotenuse c diagonal       (oben rechts)
-    // Schieber 1 = Kathete a (waagrecht), Schieber 2 = Kathete b (senkrecht)
-    const aLen = +spezSld1.value;    // waagrechte Kathete
-    const bLen = +spezSld2.value;    // senkrechte Kathete
+    // Schieber 1 = Kathete a (horizontal), Schieber 2 = Kathete b (vertikal)
+    const aLen = +spezSld1.value;    // horizontale Kathete
+    const bLen = +spezSld2.value;    // vertikale Kathete
     const C0_  = [cx - aLen / 2,  cy + bLen / 2];     // rechter Winkel
     const B_   = [C0_[0] + aLen,  C0_[1]];             // unten rechts
     const A_   = [C0_[0],         C0_[1] - bLen];      // oben links
@@ -3175,7 +3175,7 @@ function drawKong() {
     }
     if (t > 0.30) {
       // Schritt 2: Hilfsstrahl bei A mit Winkel α (zwischen AC und AB)
-      // α ist Winkel CAB — wir kennen alpha. Strahl AB liegt waagrecht nach rechts.
+      // α ist Winkel CAB — wir kennen alpha. Strahl AB liegt horizontal nach rechts.
       // Wir lassen den Strahl bis weit nach rechts wachsen
       const tStrahl = clamp((t - 0.30) / 0.20, 0, 1);
       const reach = 360 * tStrahl;
@@ -3223,7 +3223,7 @@ function drawKong() {
     const a_small = 110;
     const b_large = 200;
     const alpha2 = 25 * Math.PI / 180;   // 25° — sorgt für b·sin(α)=84.5 < a=110 < b=200 ⇒ 2 Schnittpunkte
-    // C liegt auf Strahl AC mit Winkel α gegen die Waagrechte, Abstand b_large
+    // C liegt auf Strahl AC mit Winkel α gegen die Horizontale, Abstand b_large
     const C2 = [A[0] + Math.cos(-alpha2) * b_large, A[1] + Math.sin(-alpha2) * b_large];
     const dy2 = A[1] - C2[1];
     const disc = a_small*a_small - dy2*dy2;
@@ -3238,7 +3238,7 @@ function drawKong() {
         const lb = [(A[0]+C2[0])/2 - 18, (A[1]+C2[1])/2];
         txt(ctx, lb[0], lb[1], 'b', C.gruen, 14, 'center', 'middle', '700');
       }
-      // Phase 2 (t > 0.30): Hilfsstrahl bei A mit Winkel α (waagrecht nach rechts)
+      // Phase 2 (t > 0.30): Hilfsstrahl bei A mit Winkel α (horizontal nach rechts)
       if (t > 0.30) {
         const tStrahl = clamp((t - 0.30) / 0.20, 0, 1);
         const ende = [A[0] + 380 * tStrahl, A[1]];
@@ -4526,7 +4526,7 @@ function drawDreiUngl() {
     ctx.beginPath(); ctx.arc(C[0], C[1], 4, 0, Math.PI * 2); ctx.fill();
     ctx.fillText('C', C[0], C[1] - 10);
   } else {
-    // b und a von A bzw. B aus waagrecht aneinandergelegt — sie erreichen sich nicht
+    // b und a von A bzw. B aus horizontal aneinandergelegt — sie erreichen sich nicht
     const gap = ox + b * sk, gap2 = ox + c * sk - a * sk;
     ctx.strokeStyle = '#1a4f8a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(A[0], A[1] - 34); ctx.lineTo(gap, A[1] - 34); ctx.stroke();

@@ -480,7 +480,7 @@ const flaeche2=P=>Math.abs(P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s
 const netzFlaeche=F=>F.reduce((s,f)=>s+flaeche2(f.P),0);
 // Quader: Flächendiagonale des Bodens, Raumdiagonale, Winkel der Raumdiagonale gegen den Boden (Stützdreieck ACG)
 const quader=(a,b,c)=>({dab:Math.hypot(a,b),d:Math.hypot(a,b,c),phi:grd(Math.atan2(c,Math.hypot(a,b))),V:a*b*c,O:2*(a*b+a*c+b*c)});
-// Herausklappen: Drehung um eine senkrechte Achse durch C (drehZ) und um eine Achse durch A parallel zu x, die +y nach unten dreht (drehX)
+// Herausklappen: Drehung um eine vertikale Achse durch C (drehZ) und um eine Achse durch A parallel zu x, die +y nach unten dreht (drehX)
 const drehZ=(P,C,w)=>{const x=P[0]-C[0],y=P[1]-C[1];return [C[0]+x*Math.cos(w)-y*Math.sin(w),C[1]+x*Math.sin(w)+y*Math.cos(w),P[2]]};
 const drehX=(P,A,w)=>{const y=P[1]-A[1],h=P[2]-A[2];return [P[0],A[1]+y*Math.cos(w)+h*Math.sin(w),A[2]-y*Math.sin(w)+h*Math.cos(w)]};
 // Drehwinkel, der das Stützdreieck ACG um die Kante CG parallel zur Bildebene dreht (A kommt rechts neben den Quader, vorn herum)
@@ -565,7 +565,7 @@ class Fig{
   flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
     P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
     this.svg.append(e);return e}
-  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  // Vertikales Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
   band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
     const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
   // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide

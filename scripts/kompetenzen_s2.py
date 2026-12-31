@@ -279,7 +279,7 @@ TEIL = [
    uebergang=[('Aufgaben 1a bis 1d im Leitprogramm', LC + '#k1')],
    automatisieren=[('Zufallsübungen zu Kapitel 1', LC + '#k1')],
    verknuepfen=[('Toleranzband in der Fertigung', TC + '#anim-toleranzband'),
-                ('Die Waagrechte am W', F6 + '#anim-waagrechte')],
+                ('Die Horizontale am W', F6 + '#anim-waagrechte')],
    stufen=[
     (r'Ich kann eine Betragsgleichung als Abstand deuten und damit Lösungen beurteilen.',
      r'Mara löst \(|x - 5| = 8\) so: «\(x - 5 = 8\), also \(x = 13\). Beim Betrag kommt noch das Negative dazu, also \(L = \{-13;\ 13\}\).» Prüfe ihr Ergebnis und erkläre mit dem Abstand auf dem Zahlenstrahl, was richtig ist. Warum hat \(|x + 6| = -2\) keine Lösung?',
@@ -292,7 +292,7 @@ TEIL = [
      r'<p>Fall 1:</p>\[ 4x - 6 = 10 \]\[ x = 4 \]<p>Fall 2:</p>\[ 4x - 6 = -10 \]\[ x = -1 \]'
      r'<p>Probe: \(2 \cdot |10| - 5 = 15\) und \(2 \cdot |{-10}| - 5 = 15\). Also \(L = \{-1;\ 4\}\).</p>'),
     (r'Ich kann eine Situation mit einem Betrag beschreiben und entscheiden, welche Lösungen sinnvoll sind.',
-     r'Eine Drohne startet am Boden und steigt senkrecht mit 2 m/s. Eine Kamera hängt in 30 m Höhe an einem Mast.<br>'
+     r'Eine Drohne startet am Boden und steigt vertikal mit 2 m/s. Eine Kamera hängt in 30 m Höhe an einem Mast.<br>'
      r'a) Stelle eine Betragsgleichung auf: Wann beträgt der Höhenunterschied zwischen Drohne und Kamera 12 m?<br>'
      r'b) Wann beträgt er 36 m? Warum gibt es hier nur einen Zeitpunkt?',
      r'<p><strong>Ansatz:</strong> Nach \(t\) Sekunden ist die Drohne \(2t\) Meter hoch. Der Höhenunterschied ist \(|2t - 30|\), denn sie kann unter oder über der Kamera sein.</p>'

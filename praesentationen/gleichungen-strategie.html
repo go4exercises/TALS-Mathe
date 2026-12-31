@@ -581,7 +581,7 @@ class Fig{
   flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
     P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
     this.svg.append(e);return e}
-  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  // Vertikales Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
   band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
     const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
   // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
@@ -679,7 +679,7 @@ folie(TH,'Eine Gleichung ist wahr oder falsch',eng(figtxt('f1',
  wahl('w1',['\\(2x + 3 = 9\\)','\\(x^2 = x + 6\\)','\\(\\frac{12}{x - 2} = 4\\)'])+
  live('l1')+
  st(1,'Eine <b>Gleichung</b> setzt zwei Terme gleich. Sie ist eine <b>Aussageform</b>: Erst mit einer Zahl für \\(x\\) wird sie wahr oder falsch.')+
- st(2,'Nur wenn beide Seiten gleich viel wiegen, steht die Waage waagrecht. Diese \\(x\\) sind die <b>Lösungen</b>, zusammen die <b>Lösungsmenge</b> \\(L\\).')+
+ st(2,'Nur wenn beide Seiten gleich viel wiegen, steht die Waage horizontal. Diese \\(x\\) sind die <b>Lösungen</b>, zusammen die <b>Lösungsmenge</b> \\(L\\).')+
  st(3,'<b>Grundmenge</b> \\(G\\): alle Zahlen, die in Frage kommen. <b>Definitionsmenge</b> \\(D\\): alle \\(x\\) aus \\(G\\), für die beide Seiten definiert sind.')+
  formel(3,'\\(L \\subseteq D \\subseteq G\\)','k2 k3')+
  st(4,'<b class="cr">Achtung:</b> Das Gleichheitszeichen heisst nicht «ergibt»: Links und rechts steht <b>derselbe Wert</b>.'),
@@ -929,7 +929,7 @@ folie(TH,'Gleichungen mit Parameter: Fälle unterscheiden',eng(figtxt('f9',
     else draw()}}});
 
 /* ---------- Aufbau und Steuerung: Themenwahl statt Folienfolge ---------- */
-const AUF=["Wähle \\(x^2 = x + 6\\) und suche alle \\(x\\), für die die Waage waagrecht steht. Was zeigt sie bei \\(x = -3\\)?",
+const AUF=["Wähle \\(x^2 = x + 6\\) und suche alle \\(x\\), für die die Waage horizontal steht. Was zeigt sie bei \\(x = -3\\)?",
   "Löse \\(4x - 5 = 7\\) mit zwei Äquivalenzumformungen. Was geschieht dabei mit den Graphen beider Seiten?",
   "Löse \\(\\sqrt{x} = x - 6\\). Welcher Kandidat ist eine Scheinlösung? Kontrolliere mit \\(c = 6\\).",
   "Jemand teilt \\(x^2 = 3x\\) durch \\(x\\) und erhält \\(x = 3\\). Was fehlt? Löse auch \\(\\dfrac{x^2}{x - 2} = \\dfrac{4}{x - 2}\\).",

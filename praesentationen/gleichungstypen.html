@@ -527,7 +527,7 @@ class Fig{
   flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
     P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
     this.svg.append(e);return e}
-  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  // Vertikales Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
   band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
     const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
   // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
@@ -635,7 +635,7 @@ const TH=['Potenz-, Wurzel- und Bruchgleichungen','Exponential- und Logarithmusg
 folie(TH[0],'Potenzgleichungen: zwei, eine oder keine Lösung',eng(figtxt('p1',
  wahl('w1',['n = 2','n = 3','n = 4','n = 5'],'kl w4')+
  live('l1')+
- st(1,'Links der Graph von \\(\\ca{y = x^n}\\), rechts die Waagrechte \\(\\cb{y = a}\\). Jeder <b>Schnittpunkt</b> liefert eine Lösung.')+
+ st(1,'Links der Graph von \\(\\ca{y = x^n}\\), rechts die Horizontale \\(\\cb{y = a}\\). Jeder <b>Schnittpunkt</b> liefert eine Lösung.')+
  st(2,'<b>\\(n\\) ungerade:</b> Der Graph steigt durch alle Höhen. Für jedes \\(a\\) gibt es genau eine Lösung, auch für \\(a \\lt 0\\).')+
  st(3,'<b>\\(n\\) gerade:</b> Der Graph liegt nie unter der \\(x\\)-Achse. Für \\(a \\gt 0\\) zwei Lösungen \\(\\pm\\sqrt[n]{a}\\), für \\(a = 0\\) eine, für \\(a \\lt 0\\) keine.')+
  formel(3,'<span>\\(n\\) gerade: 2, 1 oder 0 Lösungen · \\(n\\) ungerade: genau 1</span>','k2 k3')+
@@ -777,7 +777,7 @@ folie(TH[1],'Exponentialgleichungen: Substitution',eng(figtxt('p7',
  live('l7')+
  st(1,'\\(2^{2x} = (2^x)^2\\): Die Gleichung ist <b>quadratisch in \\(2^x\\)</b>. Substitution \\(u = 2^x\\).')+
  st(2,'Die quadratische Gleichung in \\(u\\) lösen: faktorisieren oder Lösungsformel.')+
- st(3,'<b>Rücksubstitution:</b> Zu jedem \\(u\\) gehört die Gleichung \\(2^x = u\\). Im Graphen von \\(\\ca{u = 2^x}\\): die Waagrechte in der Höhe \\(u\\).')+
+ st(3,'<b>Rücksubstitution:</b> Zu jedem \\(u\\) gehört die Gleichung \\(2^x = u\\). Im Graphen von \\(\\ca{u = 2^x}\\): die Horizontale in der Höhe \\(u\\).')+
  formel(4,'<span>Nur \\(u \\gt 0\\) liefert eine Lösung: \\(x = \\log_2 u\\).</span>','k2 k3')+
  st(4,'<b class="cr">Achtung:</b> \\(2^x\\) ist nie null oder negativ. Ein solches \\(u\\) fällt weg, auch wenn es die quadratische Gleichung löst.',false),
  ctl(regler('r7','zweite Lösung \\(u = q\\)',-4,8,2,1,'b')))),4,r=>{
@@ -964,7 +964,7 @@ folie(TH[2],'Die Vorzeichentabelle',eng(figtxt('p13',
 folie(TH[2],'Bruchungleichungen: Vorsicht mit dem Nenner',eng(figtxt('p14',
  wahl('w14',['Bruch &lt; c','Bruch ≥ c'])+
  live('l14')+
- st(1,'Am Graphen: Wo liegt die Hyperbel unter (über) der Waagrechten \\(\\cb{y = c}\\)?')+
+ st(1,'Am Graphen: Wo liegt die Hyperbel unter (über) der Horizontalen \\(\\cb{y = c}\\)?')+
  st(2,'<b class="cr">Falle:</b> mit \\((x - 2)\\) multiplizieren. Links der Polstelle ist der Nenner negativ: Das Zeichen müsste drehen.')+
  st(3,'Sicherer Weg: alles auf <b>eine Seite</b>, auf einen Bruch. Dann zählen nur die Vorzeichen von Zähler und Nenner.')+
  formel(3,'<span>Vorzeichentabelle mit Zähler und Nenner</span>','k2 k3')+

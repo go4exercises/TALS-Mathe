@@ -933,7 +933,7 @@ function latticeZ(sp, zm, z0, z1){
   return best.z;
 }
 function solveDepth(E2, VP, tolDeg, pinned){
-  // 1. Kandidaten je Kante: waagrecht (x), senkrecht (y), Tiefe (z), schräg in der Front (f) oder frei schräg (o)
+  // 1. Kandidaten je Kante: horizontal (x), vertikal (y), Tiefe (z), schräg in der Front (f) oder frei schräg (o)
   const tol = tolDeg * Math.PI / 180, aRad = alphaDeg * Math.PI / 180;
   const adiff = (a, b) => { let d = Math.abs(a - b) % (2 * Math.PI); return d > Math.PI ? 2 * Math.PI - d : d; };
   const opts = E2.map(e => {
@@ -1425,7 +1425,7 @@ const TASKS = [
     text: "Zeichne einen <b>Quader</b> mit Breite 5, Höhe 3 und Tiefe 4.",
     build: () => prism([[0,0],[5,0],[5,3],[0,3]], 4) },
   { id: "keil", name: "2 · Dreiecksprisma", a: 60, q: 0.5, ziel: "Eine schräge Kante in der Vorderfläche von einer Tiefenkante unterscheiden.",
-    text: "Zeichne ein <b>Dreiecksprisma</b>: rechtwinkliges Dreieck mit Katheten 4 (waagrecht) und 3 (senkrecht), Tiefe 3. Liest die Seite die schräge Kante der Vorderfläche als Tiefenkante, zeichne sie mit der Einstellung <b>Front</b>.",
+    text: "Zeichne ein <b>Dreiecksprisma</b>: rechtwinkliges Dreieck mit Katheten 4 (horizontal) und 3 (vertikal), Tiefe 3. Liest die Seite die schräge Kante der Vorderfläche als Tiefenkante, zeichne sie mit der Einstellung <b>Front</b>.",
     build: () => prism([[0,0],[4,0],[0,3]], 3) },
   { id: "haus", name: "3 · Hausprisma", a: 30, q: 0.5, ziel: "Ein Prisma mit fünfeckiger Grundfläche; anderer Winkel α.",
     text: "Zeichne ein <b>Hausprisma</b>: Vorderfläche 4 breit, Wand 3 hoch, Giebelspitze 5 hoch in der Mitte, Tiefe 6.",
@@ -1569,7 +1569,7 @@ function cornerWords(P, M){
   pick(0, "links", "rechts"); pick(1, "unten", "oben"); pick(2, "vorne", "hinten");
   return w.length ? w.join(" ") : "in der Mitte";
 }
-const AXISWORD = { x: "waagrechte Kante", y: "senkrechte Kante", z: "Tiefenkante", f: "schräge Kante in der Vorderebene", o: "schräge Raumkante" };
+const AXISWORD = { x: "horizontale Kante", y: "vertikale Kante", z: "Tiefenkante", f: "schräge Kante in der Vorderebene", o: "schräge Raumkante" };
 function checkSchraeg(){
   const U = userModel, T = targetModel, R = $("result");
   if (!U || !U.V.length){ R.className = "bad"; R.textContent = "Zeichne zuerst den Körper."; return; }
@@ -2299,7 +2299,7 @@ function rectStrips(P){
   }
   return rects;
 }
-// Streifenzerlegung eines beliebigen Vielecks in der Ebene in Trapeze (senkrechte Streifen zwischen den x-Werten der Ecken)
+// Streifenzerlegung eines beliebigen Vielecks in der Ebene in Trapeze (vertikale Streifen zwischen den x-Werten der Ecken)
 function stripTrapezoids(P){
   const n = P.length, us = [...new Set(P.map(p => p[0]))].sort((a, b) => a - b), out = [];
   const cutsAt = x => { const ys = []; for (let k = 0; k < n; k++){ const a = P[k], b = P[(k+1) % n]; if (Math.abs(a[0] - b[0]) < 1e-9) continue; if (Math.min(a[0], b[0]) < x && Math.max(a[0], b[0]) > x) ys.push(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); } return ys.sort((p, q2) => p - q2); };

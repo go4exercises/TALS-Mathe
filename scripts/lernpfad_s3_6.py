@@ -174,13 +174,13 @@ BILD18 = ruecke(bild('Graph von f mit zwei geraden Ästen und der Spitze (−1 |
 BILD20 = ruecke(bild('W-förmiger Graph mit Knicken bei (−5 | 0) und (0 | 0), dazwischen ein Bogen, der bei −2.5 am höchsten ist.', (-8, 3, -1, 10), lambda x: abs(x * x + 5 * x), punkte=[(-5, 0), (0, 0)], einheit=(26, 20)), y1=None, y2=None)
 ZWEI = lambda alt, fenster, f, g, punkte, **rest: bild(alt, fenster, dict(f=f), dict(f=g), punkte=punkte, **rest)
 KENN = zug((-3, 3), (1, 3), (4, -3), (8, -3))
-BILDZ2 = ruecke(bild('Waagrecht auf der Höhe 3 bis (1 | 3), dann gerade hinunter bis (4 | −3), danach waagrecht auf der Höhe −3.', (-3, 8, -5, 5), dict(f=KENN, von=-3, bis=8), punkte=[(1, 3), (4, -3)], einheit=(24, 20)), y3=(0, -8), y4=None)
-BILDA2 = bild('Querschnitt des Grabens: Boden waagrecht bis (0 | 0), dann gerade hinunter bis (1.2 | −0.9) und gerade hinauf bis (2.4 | 0), danach waagrecht.', (-0.4, 2.8, -1.2, 0.6),
+BILDZ2 = ruecke(bild('Horizontal auf der Höhe 3 bis (1 | 3), dann gerade hinunter bis (4 | −3), danach horizontal auf der Höhe −3.', (-3, 8, -5, 5), dict(f=KENN, von=-3, bis=8), punkte=[(1, 3), (4, -3)], einheit=(24, 20)), y3=(0, -8), y4=None)
+BILDA2 = bild('Querschnitt des Grabens: Boden horizontal bis (0 | 0), dann gerade hinunter bis (1.2 | −0.9) und gerade hinauf bis (2.4 | 0), danach horizontal.', (-0.4, 2.8, -1.2, 0.6),
               dict(f=zug((-0.4, 0), (0, 0), (1.2, -0.9), (2.4, 0), (2.8, 0)), von=-0.4, bis=2.8), schritt=(0.4, 0.3), einheit=(95, 95))
-BILDA3 = bild('Ein Lichtstrahl startet bei (0 | 30), trifft die x-Achse bei (40 | 0), steigt danach wieder und endet an einer senkrechten Wand bei 100.', (0, 110, 0, 60),
+BILDA3 = bild('Ein Lichtstrahl startet bei (0 | 30), trifft die x-Achse bei (40 | 0), steigt danach wieder und endet an einer vertikalen Wand bei 100.', (0, 110, 0, 60),
               dict(f=zug((0, 30), (40, 0), (100, 45)), von=0, bis=100, farbe=ORANGE), punkte=[P(0, 30), P(40, 0)], schritt=(10, 10), einheit=(2.7, 2.7), text=(2, 2), senk=[(100, '')],
               achsen=('x', 'y'))
-BILDA4 = bild('Temperatur T über der Zeit t: gerade von (0 | 20) nach (5 | 970), waagrecht bis (7 | 970), gerade hinunter bis (12 | 470).', (0, 13, 0, 1100),
+BILDA4 = bild('Temperatur T über der Zeit t: gerade von (0 | 20) nach (5 | 970), horizontal bis (7 | 970), gerade hinunter bis (12 | 470).', (0, 13, 0, 1100),
               dict(f=zug((0, 20), (5, 970), (7, 970), (12, 470)), von=0, bis=12), punkte=[(0, 20), (5, 970), (7, 970), (12, 470)], schritt=(1, 100), einheit=(22, 0.18), text=(1, 2), achsen=('t', 'T'))
 
 RAUTE = lambda alt, u, a, b, fenster: bild(alt, fenster, *[dict(f=lambda x, s=s: s * b * (1 - abs(x - u) / a), von=u - a, bis=u + a, farbe=BLAU) for s in (1, -1)],
@@ -198,7 +198,7 @@ AUFGABEN = [
     'all(gleich(abs(-4*z), -4*abs(z)) for z in (-2, 1, 5))'),
   t(r'An der Stelle \(0\) hat der Graph von \(y = |x|\) die Steigung \(0\), weil dort sein tiefster Punkt liegt.', 'Falsch',
     r'Das gilt für den Scheitel der Parabel \(y = x^2\). Der Graph von \(y = |x|\) hat bei \(0\) einen Knick: Links davon ist die Steigung \(-1\), rechts \(1\). Im Knick selbst gibt es keine Steigung.', 'steig(abs, -1) == 0 or steig(abs, 0) == 0', werte=dict(y=['x**2', 'abs(x)'])),
-  t(r'Jede waagrechte Gerade \(y = c\) mit \(c \neq 0\) schneidet den Graphen von \(y = |x|\) in genau zwei Punkten.', 'Falsch',
+  t(r'Jede horizontale Gerade \(y = c\) mit \(c \neq 0\) schneidet den Graphen von \(y = |x|\) in genau zwei Punkten.', 'Falsch',
     r'Das gilt nur für \(c \gt 0\). Gegenbeispiel: Die Gerade \(y = -1\) verläuft unter der \(x\)-Achse und trifft den Graphen nie.', 'all(len(null(lambda z: abs(z) - c)) == 2 for c in (-1, 2, 5))', werte=dict(c=['-1', '1'], y='-1')),
  ]),
 
@@ -342,7 +342,7 @@ AUFGABEN = [
   auftrag=r'Gegeben ist \(f(x) = |x| + |x - 3|\).', teile=[
   t(r'Schreib \(f(x)\) abschnittsweise, ohne Betragsstriche.', faelle('f(x)', ('-2x + 3', r'x \lt 0'), ('3', r'0 \leq x \leq 3'), ('2x - 3', r'x \gt 3')), r'\(x\) wechselt das Vorzeichen bei \(0\), \(x - 3\) bei \(3\). Das gibt drei Abschnitte.<br>\(x \lt 0\), beide Terme sind negativ:\[ -x - (x - 3) = -2x + 3 \]\(0 \leq x \leq 3\), nur der zweite Term ist negativ (oder null):\[ x - (x - 3) = 3 \]\(x \gt 3\), beide Terme sind positiv:\[ x + x - 3 = 2x - 3 \]',
     "stuecke(lambda z: abs(z) + abs(z - 3), x, bereich('x < 0'), bereich('0 <= x <= 3'), bereich('x > 3'))", f='abs(x) + abs(x - 3)', x=[-2, 1, 5]),
-  t(r'Zeichne den Graphen. Welches ist der kleinste Funktionswert, und für welche \(x\) wird er angenommen?', r'\(3\), für \(0 \leq x \leq 3\)' + bild('Graph mit fallendem Ast bis (0 | 3), waagrechtem Stück bis (3 | 3) und steigendem Ast.', (-3, 6, -1, 8), lambda x: abs(x) + abs(x - 3), punkte=[(0, 3), (3, 3)]),
+  t(r'Zeichne den Graphen. Welches ist der kleinste Funktionswert, und für welche \(x\) wird er angenommen?', r'\(3\), für \(0 \leq x \leq 3\)' + bild('Graph mit fallendem Ast bis (0 | 3), horizontalem Stück bis (3 | 3) und steigendem Ast.', (-3, 6, -1, 8), lambda x: abs(x) + abs(x - 3), punkte=[(0, 3), (3, 3)]),
     r'Im mittleren Abschnitt ist der Wert überall \(3\). Links davon fällt der Graph mit der Steigung \(-2\), rechts steigt er mit \(2\). Kleiner als \(3\) wird \(f(x)\) also nirgends.<br>Anschaulich: \(f(x)\) ist die Summe der Abstände von \(x\) zu \(0\) und zu \(3\). Zwischen den beiden Stellen ist diese Summe immer \(3\).',
     "(min(abs(z/8) + abs(z/8 - 3) for z in range(-80, 80)), bereich('abs(x) + abs(x - 3) < 3 + 1e-9'))", x=[1], platz=8),
  ]),
@@ -352,7 +352,7 @@ AUFGABEN = [
   auftrag=r'Das Bild zeigt die Graphen von \(f\) und \(g\). Lies die Lösungsmenge ab.', teile=[
   t(r'\(f(x) = g(x)\)', r'\(\mathbb{L} = \{-2; 2\}\)', r'Gesucht sind die Stellen, an denen sich die Graphen schneiden. Die Schnittpunkte sind \(A(-2 \mid -1)\) und \(B(2 \mid 3)\). Lösungen sind nur die \(x\)-Werte.', 'menge(*null(lambda z: 2*abs(z + 1) - 3 - (z + 1)))', f='2*abs(x + 1) - 3', g='x + 1', werte=dict(A='punkt(-2, -1)', B='punkt(2, 3)')),
   t(r'\(f(x) \lt g(x)\)', r'\(\mathbb{L} = \left]-2; 2\right[\)', r'Zwischen den Schnittpunkten verläuft der Graph von \(f\) unter der Geraden. An den Schnittstellen sind die Werte gleich, darum gehören die Grenzen nicht dazu.', "bereich('2*abs(x + 1) - 3 < x + 1 - 1e-9')", f='2*abs(x + 1) - 3', g='x + 1'),
-  t(r'\(f(x) \geq 3\)', r'\(\mathbb{L} = \left]-\infty; -4\right] \cup \left[2; \infty\right[\)', r'Denk dir die Waagrechte auf der Höhe \(3\). Sie schneidet den Graphen von \(f\) bei \(-4\) und bei \(2\). Aussen liegt der Graph darüber. An den Grenzen ist der Wert genau \(3\), auch sie gehören dazu.', "bereich('2*abs(x + 1) - 3 >= 3 - 1e-9')", f='2*abs(x + 1) - 3'),
+  t(r'\(f(x) \geq 3\)', r'\(\mathbb{L} = \left]-\infty; -4\right] \cup \left[2; \infty\right[\)', r'Denk dir die Horizontale auf der Höhe \(3\). Sie schneidet den Graphen von \(f\) bei \(-4\) und bei \(2\). Aussen liegt der Graph darüber. An den Grenzen ist der Wert genau \(3\), auch sie gehören dazu.', "bereich('2*abs(x + 1) - 3 >= 3 - 1e-9')", f='2*abs(x + 1) - 3'),
  ]),
 
  dict(id='k19', kompetenz='3.6-5', stufe='kern', titel='Zeichnen, lösen, vergleichen', rechner=False, lernen='p7', karo=120, lang=True, terme=False,
@@ -367,9 +367,9 @@ AUFGABEN = [
 
  dict(id='k20', kompetenz='3.6-5', stufe='kern', titel='Zählen und rechnen', rechner=False, lernen='p8', bild=BILD20, lang=True, terme=False,
   auftrag=r'Das Bild zeigt den Graphen von \(y = |x^2 + 5x|\). Gegeben ist die Gleichung \(|x^2 + 5x| = c\) mit einer Zahl \(c\).', teile=[
-  t(r'Für welche \(c\) hat die Gleichung genau drei Lösungen? Gib \(c\) exakt an.', r'\(c = 6.25\)', r'Die Lösungen sind die Schnittstellen mit der Waagrechten \(y = c\). Drei sind es nur, wenn sie den Bogen in seinem höchsten Punkt berührt und dazu die beiden äusseren Äste schneidet.<br>Der höchste Punkt liegt in der Mitte zwischen den Knicken \(-5\) und \(0\), also bei \(x = -2.5\):\[ |6.25 - 12.5| = 6.25 \]',
+  t(r'Für welche \(c\) hat die Gleichung genau drei Lösungen? Gib \(c\) exakt an.', r'\(c = 6.25\)', r'Die Lösungen sind die Schnittstellen mit der Horizontalen \(y = c\). Drei sind es nur, wenn sie den Bogen in seinem höchsten Punkt berührt und dazu die beiden äusseren Äste schneidet.<br>Der höchste Punkt liegt in der Mitte zwischen den Knicken \(-5\) und \(0\), also bei \(x = -2.5\):\[ |6.25 - 12.5| = 6.25 \]',
     '[c/8 for c in range(-9, 99) if len(null(lambda z: abs(z*z + 5*z) - c/8)) == 3][0]', werte=dict(y='6.25', c='6.25'), x=['-2.5']),
-  t(r'Für welche \(c\) hat sie genau zwei Lösungen?', r'\(c = 0\) oder \(c \gt 6.25\)', r'\(c = 0\): Die Waagrechte liegt auf der \(x\)-Achse und trifft nur die beiden Knicke.<br>\(c \gt 6.25\): Sie verläuft über dem Bogen und schneidet nur die äusseren Äste.<br>Dazwischen, für \(0 \lt c \lt 6.25\), sind es vier Lösungen, für \(c \lt 0\) keine.', "(0, bereich('c > 6.25', 'c'), len(null(lambda z: abs(z*z + 5*z))) == 2, all(len(null(lambda z: abs(z*z + 5*z) - k)) == (2 if k > 6.25 else 4) for k in (0.5, 2, 3.5, 5, 6.2, 6.3, 8, 11)))",
+  t(r'Für welche \(c\) hat sie genau zwei Lösungen?', r'\(c = 0\) oder \(c \gt 6.25\)', r'\(c = 0\): Die Horizontale liegt auf der \(x\)-Achse und trifft nur die beiden Knicke.<br>\(c \gt 6.25\): Sie verläuft über dem Bogen und schneidet nur die äusseren Äste.<br>Dazwischen, für \(0 \lt c \lt 6.25\), sind es vier Lösungen, für \(c \lt 0\) keine.', "(0, bereich('c > 6.25', 'c'), len(null(lambda z: abs(z*z + 5*z))) == 2, all(len(null(lambda z: abs(z*z + 5*z) - k)) == (2 if k > 6.25 else 4) for k in (0.5, 2, 3.5, 5, 6.2, 6.3, 8, 11)))",
     werte=dict(c=['0', '7', '2', '-1'])),
   t(r'Löse die Gleichung für \(c = 4\) rechnerisch und exakt.', r'\(\mathbb{L} = \left\{\frac{-5 - \sqrt{41}}{2}; -4; -1; \frac{-5 + \sqrt{41}}{2}\right\}\)', r'Der Term im Betrag ist \(4\) oder \(-4\).<br>Fall 1:\[ x^2 + 5x = 4 \]\[ x^2 + 5x - 4 = 0 \]\[ x = \frac{-5 \pm \sqrt{41}}{2} \]Fall 2:\[ x^2 + 5x = -4 \]\[ x^2 + 5x + 4 = 0 \]\[ (x + 1)(x + 4) = 0 \]Es sind vier Lösungen, wie das Bild für \(0 \lt c \lt 6.25\) erwarten lässt.', 'menge(*null(lambda z: abs(z*z + 5*z) - 4))', werte=dict(c='4'), x=[-1, '(-5 + sqrt(41))/2', '(-5 - sqrt(41))/2']),
  ]),
@@ -416,8 +416,8 @@ AUFGABEN = [
   auftrag='Bestimme die Lösungsmenge exakt. Eine Skizze zeigt, wie viele Grenzen es gibt.', teile=[
   t(r'\(2|x + 1| = |x - 2| + 3\)', r'\(\mathbb{L} = \{-7; 1\}\)' + ruecke(ZWEI('Steiler Graph mit Knick (−1 | 0) und Graph mit Knick (2 | 3), gemeinsame Punkte (−7 | 12) und (1 | 4).', (-9, 5, -1, 14), lambda x: 2 * abs(x + 1), lambda x: abs(x - 2) + 3, [(-7, 12), (1, 4)], einheit=(22, 14), text=(1, 2)), y2=None),
     r'Blau ist die linke Seite der Gleichung, orange die rechte. Links steht ein V mit dem Knick \(K_1(-1 \mid 0)\) und den Steigungen \(-2\) und \(2\), rechts eines mit dem Knick \(K_2(2 \mid 3)\) und den Steigungen \(-1\) und \(1\). Das linke V beginnt tiefer und ist steiler, es gibt zwei Schnittpunkte.<br>\(x \lt -1\): \(-2x - 2 = -x + 2 + 3\) gibt \(x = -7\), das passt.<br>\(-1 \leq x \lt 2\): \(2x + 2 = -x + 2 + 3\) gibt \(3x = 3\), also \(x = 1\), das passt.<br>\(x \geq 2\): \(2x + 2 = x - 2 + 3\) gibt \(x = -1\). Das liegt nicht im Abschnitt.', 'menge(*null(lambda z: 2*abs(z + 1) - abs(z - 2) - 3))', werte=dict(K_1='punkt(-1, 0)', K_2='punkt(2, 3)'), schein=[-1, 3]),
-  t(r'\(|x^2 + 2x - 5| \leq 3\)', r'\(\mathbb{L} = \left[-4; -1 - \sqrt{3}\right] \cup \left[-1 + \sqrt{3}; 2\right]\)' + bild('W-förmiger Graph mit Knicken nahe bei −3.4 und 1.4 und Bogen bis (−1 | 6), dazu die Waagrechte auf der Höhe 3 mit vier gemeinsamen Punkten.', (-6, 4, -1, 8), lambda x: abs(x * x + 2 * x - 5), lambda x: 3, punkte=[(-4, 3), (-1 - 3 ** 0.5, 3), (-1 + 3 ** 0.5, 3), (2, 3)], einheit=(26, 22)),
-    r'Quadratisch ergänzt: \(x^2 + 2x - 5 = (x + 1)^2 - 6\). Der Scheitel liegt bei \(-1\) auf der Höhe \(-6\). Der Bogen von \(|x^2 + 2x - 5|\) ist also \(6\) hoch, die Waagrechte auf der Höhe \(3\) schneidet viermal.<br>Grenzen aussen:\[ x^2 + 2x - 5 = 3 \]\[ (x + 4)(x - 2) = 0 \]\(x = -4\) oder \(x = 2\).<br>Grenzen innen:\[ x^2 + 2x - 5 = -3 \]\[ x^2 + 2x - 2 = 0 \]\[ x = \frac{-2 \pm \sqrt{12}}{2} = -1 \pm \sqrt{3} \]Unter der Waagrechten liegt der Graph zwischen \(-4\) und \(-1 - \sqrt{3}\) und nochmals zwischen \(-1 + \sqrt{3}\) und \(2\).', "bereich('abs(x**2 + 2*x - 5) <= 3 + 1e-9')", x=[-4, 2, '-1 - sqrt(3)', '-1 + sqrt(3)'], schein=[-4, 2]),
+  t(r'\(|x^2 + 2x - 5| \leq 3\)', r'\(\mathbb{L} = \left[-4; -1 - \sqrt{3}\right] \cup \left[-1 + \sqrt{3}; 2\right]\)' + bild('W-förmiger Graph mit Knicken nahe bei −3.4 und 1.4 und Bogen bis (−1 | 6), dazu die Horizontale auf der Höhe 3 mit vier gemeinsamen Punkten.', (-6, 4, -1, 8), lambda x: abs(x * x + 2 * x - 5), lambda x: 3, punkte=[(-4, 3), (-1 - 3 ** 0.5, 3), (-1 + 3 ** 0.5, 3), (2, 3)], einheit=(26, 22)),
+    r'Quadratisch ergänzt: \(x^2 + 2x - 5 = (x + 1)^2 - 6\). Der Scheitel liegt bei \(-1\) auf der Höhe \(-6\). Der Bogen von \(|x^2 + 2x - 5|\) ist also \(6\) hoch, die Horizontale auf der Höhe \(3\) schneidet viermal.<br>Grenzen aussen:\[ x^2 + 2x - 5 = 3 \]\[ (x + 4)(x - 2) = 0 \]\(x = -4\) oder \(x = 2\).<br>Grenzen innen:\[ x^2 + 2x - 5 = -3 \]\[ x^2 + 2x - 2 = 0 \]\[ x = \frac{-2 \pm \sqrt{12}}{2} = -1 \pm \sqrt{3} \]Unter der Horizontalen liegt der Graph zwischen \(-4\) und \(-1 - \sqrt{3}\) und nochmals zwischen \(-1 + \sqrt{3}\) und \(2\).', "bereich('abs(x**2 + 2*x - 5) <= 3 + 1e-9')", x=[-4, 2, '-1 - sqrt(3)', '-1 + sqrt(3)'], schein=[-4, 2]),
  ]),
 
  # ══ Zusatz (2 Aufgaben, 3 Teile) ══════════════════════════════════════════════════════════════════
@@ -430,7 +430,7 @@ AUFGABEN = [
  ]),
 
  dict(id='z2', kompetenz='3.6-4', stufe='zusatz', titel='Eine Gleichung für den Zickzack', rechner=False, lernen='p11', bild=BILDZ2, lang=True, terme=False,
-  auftrag=r'Das Bild zeigt den Graphen von \(f\). Links und rechts geht er waagrecht weiter.', teile=[
+  auftrag=r'Das Bild zeigt den Graphen von \(f\). Links und rechts geht er horizontal weiter.', teile=[
   t(r'Bestimme \(a\) und \(b\) so, dass \(f(x) = |x - a| - |x - b|\) gilt. Weise nach, dass die Gleichung in allen drei Abschnitten stimmt.', r'\(a = 4\), \(b = 1\)', r'Knicke entstehen nur, wo ein Betrag null wird, also bei \(1\) und bei \(4\). Ganz links sind beide Terme negativ:\[ -(x - a) + (x - b) = a - b \]Dort ist der Wert \(3\), also \(a = 4\) und \(b = 1\).<br>Nachweis für \(|x - 4| - |x - 1|\):<br>\(x \lt 1\):\[ -(x - 4) + (x - 1) = 3 \]\(1 \leq x \leq 4\):\[ -(x - 4) - (x - 1) = -2x + 5 \]Das ist die Gerade durch \(A(1 \mid 3)\) und \(B(4 \mid -3)\).<br>\(x \gt 4\):\[ x - 4 - (x - 1) = -3 \]',
     '(4, 1, all(abs(abs(z/8 - 4) - abs(z/8 - 1) - zug((-9, 3), (1, 3), (4, -3), (12, -3))(z/8)) < 1e-9 for z in range(-70, 90)))', f='abs(x - 4) - abs(x - 1)', x=[-2, 2, 6], werte=dict(A='punkt(1, 3)', B='punkt(4, -3)')),
  ]),
@@ -449,7 +449,7 @@ AUFGABEN = [
  ]),
 
  dict(id='a3', kompetenz='3.6-3', stufe='anwendung', niveau='mittel', titel='Laser und Spiegel', rechner=False, lernen='p6', bild=BILDA3, lang=True,
-  auftrag=r'Ein Laser steht \(30\,\text{cm}\) über einem waagrechten Spiegel. Sein Strahl trifft den Spiegel \(40\,\text{cm}\) weiter rechts und wird unter demselben Winkel zurückgeworfen. Eine Wand steht \(100\,\text{cm}\) rechts vom Laser. Im Bild liegt der Spiegel auf der \(x\)-Achse, eine Einheit ist \(1\,\text{cm}\).', teile=[
+  auftrag=r'Ein Laser steht \(30\,\text{cm}\) über einem horizontalen Spiegel. Sein Strahl trifft den Spiegel \(40\,\text{cm}\) weiter rechts und wird unter demselben Winkel zurückgeworfen. Eine Wand steht \(100\,\text{cm}\) rechts vom Laser. Im Bild liegt der Spiegel auf der \(x\)-Achse, eine Einheit ist \(1\,\text{cm}\).', teile=[
   t(r'Beschreibe den ganzen Strahl für \(0 \leq x \leq 100\) mit einer einzigen Gleichung. Auf welcher Höhe trifft er die Wand?', r'\(y = \left|30 - \frac{3}{4}x\right|\), Höhe \(45\,\text{cm}\)', r'Bis zum Spiegel folgt der Strahl der Geraden durch \(A(0 \mid 30)\) und \(B(40 \mid 0)\):\[ y = 30 - \frac{3}{4}x \]Ohne Spiegel ginge es unter der \(x\)-Achse geradeaus weiter. Der Spiegel klappt diesen Teil nach oben, das beschreibt der Betrag.<br>An der Wand ist \(x = 100\):\[ |30 - 75| = 45 \]',
     '(abs(linie(lambda z: 30 if z == 0 else 0, 0, 40)(x)), 45 if gleich((100 - 40)/40*30, 45) else 0)', werte=dict(A='punkt(0, 30)', B='punkt(40, 0)', y='30 - 0.75*x'), bedingung='0 < x < 40', x=['100']),
   t(r'An welchen Stellen verläuft der Strahl \(12\,\text{cm}\) über dem Spiegel? Gib an, wie weit rechts vom Laser sie liegen.', r'\(24\,\text{cm}\) und \(56\,\text{cm}\)', r'\[ \left|30 - \frac{3}{4}x\right| = 12 \]\(30 - \frac{3}{4}x = 12\) gibt \(\frac{3}{4}x = 18\), also \(x = 24\).<br>\(30 - \frac{3}{4}x = -12\) gibt \(\frac{3}{4}x = 42\), also \(x = 56\).<br>Die Stellen liegen symmetrisch zum Auftreffpunkt bei \(40\).', '(40 - 12*40/30, 40 + 12*40/30)', x=[24, 56]),

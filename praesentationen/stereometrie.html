@@ -510,7 +510,7 @@ class Fig{
   flaeche(f,x0,x1,cls,n=200){const P=[this.X([x0,0])];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n,y=f(x);if(Number.isFinite(y))P.push(this.X([x,y]))}
     P.push(this.X([x1,0]));const e=sv('path',{d:'M'+P.map(p=>p[0].toFixed(1)+' '+gr(p[1],-1e5,1e5).toFixed(1)).join('L')+'Z',class:cls,'clip-path':`url(#${this.cid})`});
     this.svg.append(e);return e}
-  // Senkrechtes Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
+  // Vertikales Band über die ganze Höhe des Zeichenbereichs, z. B. für den Vorzeichenverlauf
   band(x0,x1,cls){const [,t,,b]=this.box,a=this.X([x0,0])[0],c=this.X([x1,0])[0];
     const e=sv('rect',{x:Math.min(a,c).toFixed(1),y:t,width:Math.abs(c-a).toFixed(1),height:b-t,class:cls,'clip-path':`url(#${this.cid})`});this.svg.append(e);return e}
   // Hilfslinien von einem Punkt zu den Achsen (gestrichelt): zur x-Achse, zur y-Achse oder beide
@@ -604,10 +604,10 @@ class Raum{
     if(verdeckt)K.kanten.forEach(e=>{if(!e.vis)this.seg(V[e.a],V[e.b],kante+' d')});
     if(fl)F.forEach((f,i)=>{if(K.vis[i])this.fl(f.map(k=>V[k]),fl)});
     K.kanten.forEach(e=>{if(e.vis)this.seg(V[e.a],V[e.b],kante)});return K}
-  // Punkt eines waagrechten Kreises (Mitte auf der z-Achse, Höhe h, Radius rho) zum Winkel t im gedrehten System, in px
+  // Punkt eines horizontalen Kreises (Mitte auf der z-Achse, Höhe h, Radius rho) zum Winkel t im gedrehten System, in px
   kp(h,rho,t){return this.X(this.B.w(rho*Math.cos(t),rho*Math.sin(t),h))}
   bogen(h,rho,t0,t1,n=48){return Array.from({length:n+1},(_,i)=>this.kp(h,rho,t0+(t1-t0)*i/n))}
-  // Waagrechter Kreis als Ellipse. Verdeckt (gestrichelt) ist der Teil mit sin t > c: c = 0 hintere Hälfte, c ≥ 1 nichts, c ≤ −1 alles.
+  // Horizontaler Kreis als Ellipse. Verdeckt (gestrichelt) ist der Teil mit sin t > c: c = 0 hintere Hälfte, c ≥ 1 nichts, c ≤ −1 alles.
   kreis(h,rho,{c=0,cls='ln',fl=null}={}){if(rho<1e-6)return;if(fl)this.px(this.bogen(h,rho,0,2*PI,96),fl,true);
     if(c>=1)return this.px(this.bogen(h,rho,0,2*PI,96),cls,true);
     if(c<=-1)return this.px(this.bogen(h,rho,0,2*PI,96),cls+' d',true);
@@ -708,7 +708,7 @@ folie(TH[0],'Zylinder: der Mantel wird ein Rechteck',eng(figtxt('s3',
  st(4,'<b class="cr">Achtung:</b> Oft ist der <b>Durchmesser</b> gegeben. Wer ihn statt des Radius einsetzt, erhält das vierfache Volumen.'),
  ctl(regler('r3r','\\(r\\)',1,3,2,.25,'a')+regler('r3h','\\(h\\)',2,6,5,.25,'h')+regler('r3t','abrollen',0,1,0,.01,'b')))),4,r=>{
   const svg=r.querySelector('#s3'),R3=new Raum(svg,430,410,28,0),S={r:2,h:5,t:0,k:0},e=r.querySelector('#r3t');
-  // Deckel: Kreis, der um die vordere Tangente (oben bzw. unten) um den Winkel be aus der Waagrechten in die Ebene des Mantels klappt
+  // Deckel: Kreis, der um die vordere Tangente (oben bzw. unten) um den Winkel be aus der Horizontalen in die Ebene des Mantels klappt
   const deckel=(ra,h,be,oben)=>{const c=Math.cos(be),si=Math.sin(be)*(oben?1:-1),M=[0,-ra+ra*c,h+ra*si];
     return {M,P:Array.from({length:97},(_,i)=>{const w=2*PI*i/96;return R3.X(R3.S(ra*Math.cos(w),M[1]+ra*Math.sin(w)*c,M[2]+ra*Math.sin(w)*si))})}};
   const draw=()=>{const {h,t,k}=S,ra=S.r,Z=zylinder(ra,h),be=t*PI/2;svg.replaceChildren();R3.sicht(0,TH0);R3.oy=295+h/2*R3.u*R3.B.ct;

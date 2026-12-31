@@ -188,7 +188,7 @@ def lauf(x, y, a, b, n=120):
 
 A16 = dict(A=('Zu manchen x gibt es zwei Punkte des Graphen', [lauf(lambda s: 0.7 * s * s - 2.2, lambda s: s, -2.6, 2.6)]),
            B=('Der Graph fällt überall', [lauf(lambda s: s, lambda s: -0.18 * s ** 3 - 0.25 * s, -2.4, 2.4)]),
-           C=('Der Graph steigt und verläuft dann waagrecht', [lauf(lambda s: s, lambda s: 1.3 - 0.35 * (s - 0.6) ** 2 if s < 0.6 else 1.3, -2.6, 2.6)]))
+           C=('Der Graph steigt und verläuft dann horizontal', [lauf(lambda s: s, lambda s: 1.3 - 0.35 * (s - 0.6) ** 2 if s < 0.6 else 1.3, -2.6, 2.6)]))
 
 
 def bild2():
@@ -398,7 +398,7 @@ AUFGABEN = [
  ]),
 
  dict(id='k8', kompetenz=K, stufe='kern', titel='Wohin der Graph strebt', rechner=False, lernen='p5', lang=True,
-  auftrag='Bestimme die senkrechte (vertikale) Asymptote, die waagrechte (horizontale) Asymptote und alle Nullstellen.', teile=[
+  auftrag='Bestimme die vertikale Asymptote, die horizontale Asymptote und alle Nullstellen.', teile=[
   t(r'\(f(x) = \frac{3}{x + 4} - 1\)', r'\(x = -4\) und \(y = -1\), Nullstelle \(-1\)', r'Der Nenner ist null für \(x = -4\). Weit aussen strebt \(\frac{3}{x + 4}\) gegen \(0\), es bleibt \(y = -1\).<br>Nullstelle:\[ \frac{3}{x + 4} = 1 \]\[ x + 4 = 3 \]\[ x = -1 \]',
     '(-4, -1, *null(lambda x: 3/(x+4)-1), undefiniert("3/(-4+4)"))', werte=dict(f='lambda x: 3/(x+4)-1', x=['-1', '-4'], y='-1')),
   t(r'\(f(x) = 2 - \frac{18}{(x - 5)^2}\)', r'\(x = 5\) und \(y = 2\), Nullstellen \(2\) und \(8\)', r'Der Nenner ist null für \(x = 5\). Weit aussen strebt der Bruch gegen \(0\), es bleibt \(y = 2\).<br>Nullstellen:\[ \frac{18}{(x - 5)^2} = 2 \]\[ (x - 5)^2 = 9 \]\[ x - 5 = \pm 3 \]Also \(x = 2\) oder \(x = 8\).',
@@ -410,8 +410,8 @@ AUFGABEN = [
  dict(id='k9', kompetenz=K, stufe='kern', titel='Vom Bild zur Gleichung', rechner=False, lernen='p5', bild=bild8(), lang=True,
   auftrag=r'Der Graph gehört zu einer Funktion \(f(x) = a(x - u)^n + v\), wobei \(n\) eine der Zahlen \(-2\), \(-1\), \(3\) und \(4\) ist. Bestimme die Gleichung.', teile=[
   t('Bild A', r'\(f(x) = -\frac{1}{2}(x + 1)^3 + 2\)', r'Der Graph hat keine Lücke, fällt überall und hat eine flache Stelle: \(n = 3\). Die flache Stelle liegt bei \((-1 \mid 2)\), also \(u = -1\) und \(v = 2\).<br>Der Punkt \((1 \mid -2)\) liefert \(a\):\[ a(1 + 1)^3 + 2 = -2 \]\[ 8a = -4 \]\[ a = -\frac{1}{2} \]', 'A8A(x)', werte=dict(f='lambda x: -(x+1)**3/2+2', a='-1/2', u='-1', v='2', n='3')),
-  t('Bild B', r'\(f(x) = \frac{4}{(x - 2)^2} - 1\)', r'Zwei Äste, beide über der waagrechten Asymptote: \(n = -2\). Die Asymptoten \(x = 2\) und \(y = -1\) geben \(u = 2\) und \(v = -1\).<br>Der Punkt \((4 \mid 0)\) liefert \(a\):\[ \frac{a}{(4 - 2)^2} - 1 = 0 \]\[ a = 4 \]', 'A8B(x)', werte=dict(f='lambda x: 4/(x-2)**2-1', a='4', u='2', v='-1', n='-2', x=['x', '2'], y='-1')),
-  t('Bild C', r'\(f(x) = \frac{1}{4}(x + 2)^4 - 3\)', r'Symmetrisch zu einer senkrechten Geraden, ohne Lücke: \(n = 4\). Der tiefste Punkt \((-2 \mid -3)\) gibt \(u = -2\) und \(v = -3\).<br>Der Punkt \((0 \mid 1)\) liefert \(a\):\[ a(0 + 2)^4 - 3 = 1 \]\[ 16a = 4 \]\[ a = \frac{1}{4} \]', 'A8C(x)', werte=dict(f='lambda x: (x+2)**4/4-3', a='1/4', u='-2', v='-3', n='4')),
+  t('Bild B', r'\(f(x) = \frac{4}{(x - 2)^2} - 1\)', r'Zwei Äste, beide über der horizontalen Asymptote: \(n = -2\). Die Asymptoten \(x = 2\) und \(y = -1\) geben \(u = 2\) und \(v = -1\).<br>Der Punkt \((4 \mid 0)\) liefert \(a\):\[ \frac{a}{(4 - 2)^2} - 1 = 0 \]\[ a = 4 \]', 'A8B(x)', werte=dict(f='lambda x: 4/(x-2)**2-1', a='4', u='2', v='-1', n='-2', x=['x', '2'], y='-1')),
+  t('Bild C', r'\(f(x) = \frac{1}{4}(x + 2)^4 - 3\)', r'Symmetrisch zu einer vertikalen Geraden, ohne Lücke: \(n = 4\). Der tiefste Punkt \((-2 \mid -3)\) gibt \(u = -2\) und \(v = -3\).<br>Der Punkt \((0 \mid 1)\) liefert \(a\):\[ a(0 + 2)^4 - 3 = 1 \]\[ 16a = 4 \]\[ a = \frac{1}{4} \]', 'A8C(x)', werte=dict(f='lambda x: (x+2)**4/4-3', a='1/4', u='-2', v='-3', n='4')),
  ]),
 
  dict(id='k10', kompetenz=K, stufe='kern', titel='Selber zeichnen', rechner=False, lernen='p5', karo=70, lang=True,
@@ -449,16 +449,16 @@ AUFGABEN = [
  ]),
 
  dict(id='k15', kompetenz=K, stufe='kern', titel='Lässt sich das rückgängig machen?', rechner=False, lernen='p8', auftrag=r'Richtig oder falsch: Die Funktion \(f\) mit der Definitionsmenge \(D\) ist umkehrbar.', teile=[
-  t(r'\(f(x) = x^{-3}\), \(D = \mathbb{R} \setminus \{0\}\)', 'Richtig', r'Rechts sind alle Werte positiv, links alle negativ, und auf jedem Ast kommt jeder Wert nur einmal vor. Jede Waagrechte trifft den Graphen höchstens einmal.', 'einmal(lambda x: x**-3, lambda x: x != 0)'),
+  t(r'\(f(x) = x^{-3}\), \(D = \mathbb{R} \setminus \{0\}\)', 'Richtig', r'Rechts sind alle Werte positiv, links alle negativ, und auf jedem Ast kommt jeder Wert nur einmal vor. Jede Horizontale trifft den Graphen höchstens einmal.', 'einmal(lambda x: x**-3, lambda x: x != 0)'),
   t(r'\(f(x) = x^4\), \(D = \left]-\infty; -1\right]\)', 'Richtig', r'\(D\) liegt ganz links von \(0\). Dort fällt der Graph überall, jeder Wert kommt höchstens einmal vor.', 'einmal(lambda x: x**4, lambda x: x <= -1)'),
   t(r'\(f(x) = (x - 1)^2\), \(D = \left[0; 5\right]\)', 'Falsch', r'Der Scheitel liegt bei \(x = 1\), also mitten in \(D\). Darum gibt es doppelte Werte: \(f(0) = 1\) und \(f(2) = 1\).', 'einmal(lambda x: (x-1)**2, lambda x: 0 <= x <= 5)', werte=dict(f='lambda x: (x-1)**2', x='1')),
  ]),
 
  dict(id='k16', kompetenz=K, stufe='kern', titel='Zuordnen: Graph, Funktion, umkehrbar?', rechner=False, lernen='p8', bild=bild16(),
   auftrag='Was zeigt das Bild? Eine Antwort darf mehrmals vorkommen.', auswahl=['kein Graph einer Funktion', 'Funktion, aber nicht umkehrbar', 'umkehrbare Funktion'], teile=[
-  t('Bild A', 'kein Graph einer Funktion', r'Senkrechte Geraden treffen die Kurve zweimal: Zu einem \(x\) gehören zwei Werte.', "graphart('A')"),
-  t('Bild B', 'umkehrbare Funktion', r'Jede Senkrechte und jede Waagrechte trifft die Kurve höchstens einmal.', "graphart('B')"),
-  t('Bild C', 'Funktion, aber nicht umkehrbar', r'Im waagrechten Teil haben alle Stellen denselben Wert. Aus diesem Wert lässt sich \(x\) nicht mehr bestimmen.', "graphart('C')"),
+  t('Bild A', 'kein Graph einer Funktion', r'Vertikale Geraden treffen die Kurve zweimal: Zu einem \(x\) gehören zwei Werte.', "graphart('A')"),
+  t('Bild B', 'umkehrbare Funktion', r'Jede Vertikale und jede Horizontale trifft die Kurve höchstens einmal.', "graphart('B')"),
+  t('Bild C', 'Funktion, aber nicht umkehrbar', r'Im horizontalen Teil haben alle Stellen denselben Wert. Aus diesem Wert lässt sich \(x\) nicht mehr bestimmen.', "graphart('C')"),
  ]),
 
  dict(id='k17', kompetenz=K, stufe='kern', titel='Aussagen über Wurzelfunktionen', rechner=False, lernen='p9', auftrag=r'Richtig oder falsch? Begründe. Es gilt \(x \geq 0\).', teile=[
@@ -564,7 +564,7 @@ AUFGABEN = [
  ]),
 
  dict(id='v4', kompetenz=K, stufe='vertiefung', titel='Fehlende Zahlen', rechner=False, lernen='p5', unbekannte='u', lang=True, auftrag='Bestimme die unbekannten Zahlen.', teile=[
-  t(r'Der Graph von \(f(x) = \frac{a}{(x + b)^2} + c\) hat die Asymptoten \(x = 3\) und \(y = -2\) und geht durch \((1 \mid 1)\).', r'\(a = 12\), \(b = -3\), \(c = -2\)', r'An der senkrechten Asymptote ist der Nenner null: \(3 + b = 0\), also \(b = -3\). Die waagrechte Asymptote gibt \(c = -2\).<br>Der Punkt liefert \(a\):\[ \frac{a}{(1 - 3)^2} - 2 = 1 \]\[ \frac{a}{4} = 3 \]\[ a = 12 \]', '((1 + 2)*(1 - 3)**2, -3, -2)', terme=False, werte=dict(f='lambda x: 12/(x-3)**2-2', x=['1', '3'], y='-2')),
+  t(r'Der Graph von \(f(x) = \frac{a}{(x + b)^2} + c\) hat die Asymptoten \(x = 3\) und \(y = -2\) und geht durch \((1 \mid 1)\).', r'\(a = 12\), \(b = -3\), \(c = -2\)', r'An der vertikalen Asymptote ist der Nenner null: \(3 + b = 0\), also \(b = -3\). Die horizontale Asymptote gibt \(c = -2\).<br>Der Punkt liefert \(a\):\[ \frac{a}{(1 - 3)^2} - 2 = 1 \]\[ \frac{a}{4} = 3 \]\[ a = 12 \]', '((1 + 2)*(1 - 3)**2, -3, -2)', terme=False, werte=dict(f='lambda x: 12/(x-3)**2-2', x=['1', '3'], y='-2')),
   t(r'Der Graph von \(f(x) = a\sqrt{x + b}\) geht durch \((1 \mid 6)\) und \((13 \mid 12)\).', r'\(a = 3\), \(b = 3\)', r'Einsetzen:\[ a\sqrt{1 + b} = 6 \]\[ a\sqrt{13 + b} = 12 \]Die zweite Gleichung durch die erste teilen, dann fällt \(a\) weg:\[ \frac{\sqrt{13 + b}}{\sqrt{1 + b}} = 2 \]\[ 13 + b = 4(1 + b) \]\[ 3b = 9 \]\[ b = 3 \]Aus der ersten Gleichung: \(2a = 6\), also \(a = 3\).', '(6/sqrt(1 + null(lambda x: 6*sqrt(13+x)-12*sqrt(1+x), 0, 40)[0]), null(lambda x: 6*sqrt(13+x)-12*sqrt(1+x), 0, 40)[0])', terme=False, werte=dict(f='lambda x: 3*sqrt(x+3)')),
   t(r'Der Graph von \(f(x) = (x - u)^4\) geht durch \((1 \mid 81)\). Gib alle Möglichkeiten für \(u\) an.', r'\(\mathbb{L} = \{-2; 4\}\)', r'\[ (1 - u)^4 = 81 \]Gerader Exponent, also zwei Fälle:\[ 1 - u = \pm 3 \]\(1 - u = 3\) gibt \(u = -2\), und \(1 - u = -3\) gibt \(u = 4\). Der Punkt liegt einmal auf dem rechten und einmal auf dem linken Ast.', 'menge(*null(lambda x: (1-x)**4-81))', terme=False, werte=dict(f='lambda x: (x+2)**4', x='1')),
  ]),

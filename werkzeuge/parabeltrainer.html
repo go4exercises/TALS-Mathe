@@ -397,7 +397,7 @@ function drawSteps(){
       hintX:'Der y-Achsenabschnitt liegt immer auf der y-Achse, also bei x = 0.',
       els:()=>[el('pt',{x:0,y:q.v,lab:PS(Q0,q),c:'--pt'})]});
     S.push({lab:'m',sub:'Dreieck',t:'Steigungsdreieck',kind:'point',target:P2(n,q.add(p)),c:'--tri',
-      how:m.isZero()?`Die Steigung ist 0: Die Gerade verläuft waagrecht. Geh von ${T(PT(Q0,q))} 1 nach rechts, ohne nach oben oder unten zu gehen.`
+      how:m.isZero()?`Die Steigung ist 0: Die Gerade verläuft horizontal. Geh von ${T(PT(Q0,q))} 1 nach rechts, ohne nach oben oder unten zu gehen.`
         :`${T('m = '+m.tex())} bedeutet: ${n} nach rechts, dann ${Math.abs(p)} nach ${p>0?'oben':'unten'}${n>1?' (Nenner nach rechts, Zähler nach oben)':''}. Starte bei ${T(PT(Q0,q))} und setze den Endpunkt.`,
       sol:()=>D(`m = ${m.tex()} = \\frac{\\Delta y}{\\Delta x} = \\frac{${p}}{${n}} \\quad\\Rightarrow\\quad (0 + ${n} \\mid ${q.tex()} ${p<0?'-':'+'} ${Math.abs(p)}) = ${PT(new Q(n),q.add(p))}`),
       yHint:p>0?'Positive Steigung: nach oben gehen.':'Negative Steigung: nach unten gehen.',
@@ -405,7 +405,7 @@ function drawSteps(){
       els:()=>[el('tri',{x:0,y:q.v,dx:n,dy:p,c:'--tri'}),el('pt',{x:n,y:q.v+p,lab:PS(new Q(n),q.add(p)),c:'--tri'})]});
     S.push({lab:'✎',sub:'zeichnen',t:'Gerade zeichnen',kind:'show',c:'--cur',
       how:'Lege das Lineal an beide Punkte und zeichne die Gerade über die ganze Breite.',
-      sol:()=>m.isZero()?`<p class="r">Waagrechte Gerade, keine Nullstelle${q.isZero()?' (sie liegt auf der x-Achse)':''}.</p>`:`<p class="r">Kontrolle: Die Gerade schneidet die x-Achse bei ${T('x_0 = -\\frac{q}{m} = '+q.neg().div(m).tex())}.</p>`,
+      sol:()=>m.isZero()?`<p class="r">Horizontale Gerade, keine Nullstelle${q.isZero()?' (sie liegt auf der x-Achse)':''}.</p>`:`<p class="r">Kontrolle: Die Gerade schneidet die x-Achse bei ${T('x_0 = -\\frac{q}{m} = '+q.neg().div(m).tex())}.</p>`,
       els:()=>[el('curve',{})]});
     return S;
   }
@@ -680,7 +680,7 @@ function renderForms(){
   $('formsbtn').textContent=show?'Verdecken':'Aufdecken';
   body.classList.toggle('covered',!show);
   if(F.type==='lin'){const m=F.m,q=F.q;
-    const props=[`Steigung ${T('m = '+m.tex())}: ${m.isZero()?'waagrecht':m.isNeg()?'fallend':'steigend'}`,`y-Achsenabschnitt ${T(PT(Q0,q))}`,
+    const props=[`Steigung ${T('m = '+m.tex())}: ${m.isZero()?'horizontal':m.isNeg()?'fallend':'steigend'}`,`y-Achsenabschnitt ${T(PT(Q0,q))}`,
       m.isZero()?(q.isZero()?'Die Gerade ist die x-Achse.':'Keine Nullstelle'):`Nullstelle ${T('x_0 = -\\frac{q}{m} = '+q.neg().div(m).tex())}`,
       m.isZero()?'':`Pro Einheit nach rechts ändert sich y um ${T(m.tex())}.`].filter(Boolean);
     body.innerHTML=`<div class="cols"><div><div class="ftab"><span class="k">Gleichung</span><span class="v given">${T(linTeX(m,q))}</span></div></div><div><h3 class="lbl">Eigenschaften</h3><ul>${props.map(p=>`<li>${p}</li>`).join('')}</ul></div></div>`;

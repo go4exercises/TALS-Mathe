@@ -440,7 +440,7 @@ if any(betrag(x + 4) == -2 for x in GITTER): F('Lösung 7: zweite Gleichung', ''
 # 8
 drei = [o['c'] for o in d['w'] if len(o['x']) == 3]
 l8 = [x for x in GITTER if betrag(x * x - 4) == 5]
-steht('Nur für \\\\(c = %s\\\\): Die Waagrechte berührt den Buckel in \\\\((0 \\\\mid %s)\\\\). Für \\\\(c = 5\\\\): \\\\(x^2 = %d\\\\) gibt \\\\(x = \\\\pm %d\\\\), \\\\(x^2 = %d\\\\) hat keine Lösung. \\\\(L = \\\\{%d;\\\\ %d\\\\}\\\\)'
+steht('Nur für \\\\(c = %s\\\\): Die Horizontale berührt den Buckel in \\\\((0 \\\\mid %s)\\\\). Für \\\\(c = 5\\\\): \\\\(x^2 = %d\\\\) gibt \\\\(x = \\\\pm %d\\\\), \\\\(x^2 = %d\\\\) hat keine Lösung. \\\\(L = \\\\{%d;\\\\ %d\\\\}\\\\)'
       % (g(drei[0]) if len(drei) == 1 else '?', g(betrag(Fr(0) - 4)), 4 + 5, l8[1], 4 - 5, l8[0], l8[1]), 'Lösung 8')
 spr = [d['w'][i]['c'] for i in range(1, len(d['w']) - 1) if not (len(d['w'][i - 1]['x']) == len(d['w'][i]['x']) == len(d['w'][i + 1]['x']))]
 steht('Ihre Anzahl springt bei \\\\(c = %s\\\\) und bei \\\\(c = %s\\\\)' % (g(spr[0]), g(spr[-1])) if len(spr) == 2 else '?', 'Folie 8')

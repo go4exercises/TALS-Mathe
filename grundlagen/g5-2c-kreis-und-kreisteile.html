@@ -2122,7 +2122,7 @@ function drawStrecken() {
     const ux = Math.cos(-Math.PI/4), uy = Math.sin(-Math.PI/4);   // Lotrichtung von M (nach rechts oben)
     const dirX = -uy, dirY = ux;                                   // Richtung der Geraden
     const F = [cx + ux * apx, cy + uy * apx];                      // Lotfusspunkt
-    // Radius zum Vergleich, waagrecht nach links (weg von Gerade und Lot)
+    // Radius zum Vergleich, horizontal nach links (weg von Gerade und Lot)
     seg(ctx, [cx, cy], [cx - R, cy], C.lila, 1.8);
     txt(ctx, cx - R / 2, cy - 12, 'r', C.lila, 14);
     // Die Gerade
@@ -2981,7 +2981,7 @@ function drawSegment() {
   // Vollkreis (Referenz, gestrichelt)
   dashedCircle(ctx, cxK, cyK, rpx, C.linie, 1, [3,3]);
 
-  // Symmetrische Anordnung: Sektor symmetrisch nach unten, Sehne waagrecht
+  // Symmetrische Anordnung: Sektor symmetrisch nach unten, Sehne horizontal
   // a1 = -π/2 - phi/2 (oben links), a2 = -π/2 + phi/2 (oben rechts)
   // → Segmenthöhe h zeigt nach oben (M unten, Segment oben)
   // Anders: Wir wählen die untere Hälfte: M oben, Segment ragt nach unten.
@@ -3051,7 +3051,7 @@ function drawSegment() {
   const ASG = ASek - ADre;
 
   if (togSegMass.checked) {
-    // Senkrechte Linie M - Mse - bogenMittel
+    // Vertikale Linie M - Mse - bogenMittel
     ctx.save();
     ctx.strokeStyle = C.tinte2;
     ctx.lineWidth = 1;

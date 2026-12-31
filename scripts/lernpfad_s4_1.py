@@ -335,7 +335,7 @@ def pyramidenbild(fig, massstab, seiten='ABCD', namen='ABCDS', **blick):
 
 
 def wahr(fig, boden, fuss_, oben, masse=(), winkel=(), gross=150):
-    """Stützdreieck in wahrer Form: rechter Winkel bei fuss_, boden links, oben senkrecht darüber. Längen aus FIG."""
+    """Stützdreieck in wahrer Form: rechter Winkel bei fuss_, boden links, oben vertikal darüber. Längen aus FIG."""
     d, h = abst(fig, boden + fuss_), abst(fig, fuss_ + oben)
     return flach(f'Dreieck {boden}{fuss_}{oben} in wahrer Form, rechter Winkel bei {fuss_}', {boden: (0, 0), fuss_: (d, 0), oben: (d, h)}, fuss_, gross / max(d, h), masse, winkel)
 
@@ -588,8 +588,8 @@ def _skizze(art, a, b_):
     k.strecke((ziel, oben), ORANGE, 2.4)
     k.recht(unten, ziel, oben, 0.5)
     k.punkt(oben, farbe=ORANGE)
-    text = {'nachbar': 'Rechteck, ein Punkt senkrecht über einer Ecke, verbunden mit der Nachbarecke', 'mitte': 'Rechteck, ein Punkt senkrecht über der Mitte, verbunden mit einer Ecke', 'ecke': 'Rechteck, ein Punkt senkrecht über einer Ecke, verbunden mit der Ecke gegenüber',
-            'kante': 'Rechteck, ein Punkt senkrecht über der Mitte einer Kante, verbunden mit einer Ecke der Kante gegenüber',
+    text = {'nachbar': 'Rechteck, ein Punkt vertikal über einer Ecke, verbunden mit der Nachbarecke', 'mitte': 'Rechteck, ein Punkt vertikal über der Mitte, verbunden mit einer Ecke', 'ecke': 'Rechteck, ein Punkt vertikal über einer Ecke, verbunden mit der Ecke gegenüber',
+            'kante': 'Rechteck, ein Punkt vertikal über der Mitte einer Kante, verbunden mit einer Ecke der Kante gegenüber',
             'seite': 'Pyramide mit der Verbindung von der Spitze zur Mitte einer Grundkante'}[art]
     return k.fertig(text, breite=212)
 
@@ -611,7 +611,7 @@ def loesung_randpyramide(weg=False):
         k.recht('M', 'B', 'S', 0.7)
         k.winkel('B', 'M', 'S', 'φ', 2)
     k.punkt('M', 'M')
-    return k.fertig('Pyramide ABCDS im Schrägbild, S senkrecht über der Mitte M von AD' + (', mit dem Dreieck MBS' if weg else ''))
+    return k.fertig('Pyramide ABCDS im Schrägbild, S vertikal über der Mitte M von AD' + (', mit dem Dreieck MBS' if weg else ''))
 
 
 def _fehlerskizze(k_):
@@ -809,7 +809,7 @@ def loesung_faden():
 
 
 def bild_seilbahn():
-    return flach('Rechtwinkliges Dreieck: waagrecht 2100 m, senkrecht 860 m, das Seil ist die Hypotenuse', dict(T=(0, 0), F=(8.4, 0), B=(8.4, 3.44)), 'F', 25,
+    return flach('Rechtwinkliges Dreieck: horizontal 2100 m, vertikal 860 m, das Seil ist die Hypotenuse', dict(T=(0, 0), F=(8.4, 0), B=(8.4, 3.44)), 'F', 25,
                  masse=[('TF', '2100 m'), ('FB', '860 m'), ('TB', 's', 'name')], winkel=[('T', 'φ')])
 
 
@@ -905,7 +905,7 @@ AUFGABEN = [
      r'<p>\(AF\) liegt in der Front. Die Front ist parallel zur Bildebene und erscheint in wahrer Grösse. Auch \(AF\) ist im Bild so lang wie am Quader.</p>'
      r'\[\overline{AF} = \sqrt{7.5^2 + 4^2} = \sqrt{72.25} = 8.5\]', "abst('zeichnen', 'AF')", w('zeichnen', 'AF')),
    t(r'Wie gross ist der Winkel \(ABC\) im Bild, wie gross am Quader?', r'\(135^\circ\) im Bild, \(90^\circ\) am Quader',
-     r'<p>Im Bild läuft \(BC\) unter \(45^\circ\) von der waagrechten Richtung weg nach hinten. \(AB\) zeigt von \(B\) aus nach links.</p>\[180^\circ - 45^\circ = 135^\circ\]'
+     r'<p>Im Bild läuft \(BC\) unter \(45^\circ\) von der horizontalen Richtung weg nach hinten. \(AB\) zeigt von \(B\) aus nach links.</p>\[180^\circ - 45^\circ = 135^\circ\]'
      r'<p>Am Quader ist jede Ecke rechtwinklig, der Winkel misst \(90^\circ\). Nur in Flächen parallel zur Front stimmen die Winkel im Schrägbild.</p>', "(180 - 45, winkel_bei('zeichnen', 'ABC'))"),
    t(r'In einem Schrägbild mit \(\alpha = 30^\circ\) und \(q = \frac{1}{3}\) misst eine Tiefenkante 1.6 cm. Wie lang ist sie am Körper?', r'\(4.8\,\text{cm}\)',
      r'<p>Die wahre Länge \(l\) wurde mit \(q\) multipliziert. Rückwärts teilst du durch \(q\).</p>\[l \cdot \frac{1}{3} = 1.6\]\[l = 1.6 \cdot 3 = 4.8\]', '1.6 * 3', dict(alpha='pi/6', q='1/3', l='4.8')),
@@ -920,10 +920,10 @@ AUFGABEN = [
      r'<ol><li>Zeichne zuerst den Boden: \(AB\) 4 cm lang, \(BC\) und \(AD\) unter \(45^\circ\) mit \(4 \cdot \frac{1}{2} = 2\) cm.</li><li>Zeichne die Diagonalen des Bodens. Ihr Schnittpunkt '
      r'ist die Mitte \(M\), auch im Bild.</li><li>Die Höhe steht senkrecht und ist parallel zur Bildebene. Zeichne sie von \(M\) aus unverkürzt 5 cm nach oben.</li><li>Verbinde \(S\) mit den vier Ecken. '
      r'Verdeckt sind die drei Kanten, die in \(D\) zusammenlaufen.</li></ol><p>Häufiger Fehler: die Spitze über die Mitte der vorderen Kante \(AB\) setzen.</p>', '(4 * 0.5, 5)', platz=0),
-   t(r'stehender Zylinder mit dem Radius 1.5 cm und der Höhe 4 cm. Zeichne ihn genau von vorn: Die Tiefe läuft im Bild senkrecht nach oben (\(\alpha = 90^\circ\)), \(q\) bleibt \(\frac{1}{2}\).',
+   t(r'stehender Zylinder mit dem Radius 1.5 cm und der Höhe 4 cm. Zeichne ihn genau von vorn: Die Tiefe läuft im Bild vertikal nach oben (\(\alpha = 90^\circ\)), \(q\) bleibt \(\frac{1}{2}\).',
      r'Ellipsen, \(3\,\text{cm}\) breit und \(1.5\,\text{cm}\) hoch' + _zeichne('zylinder'),
      r'<ol><li>Grund- und Deckkreis erscheinen als Ellipsen. In der Breite bleibt der Durchmesser \(2 \cdot 1.5 = 3\) cm, in der Tiefe wird er halbiert: \(3 \cdot \frac{1}{2} = 1.5\) cm.</li>'
-     r'<li>Zeichne die Mitte der Deckfläche 4 cm senkrecht über der Mitte der Grundfläche. Beide Ellipsen sind gleich gross.</li><li>Verbinde sie links und rechts mit zwei senkrechten Mantellinien.</li>'
+     r'<li>Zeichne die Mitte der Deckfläche 4 cm vertikal über der Mitte der Grundfläche. Beide Ellipsen sind gleich gross.</li><li>Verbinde sie links und rechts mit zwei vertikalen Mantellinien.</li>'
      r'<li>Die hintere Hälfte der unteren Ellipse ist verdeckt und wird gestrichelt.</li></ol>', '(2 * 1.5, 2 * 1.5 * 0.5)', dict(alpha='pi/2', q='0.5'), platz=0),
   ]),
  dict(id='k3', kompetenz=K, stufe='kern', titel='Was das Bild vom Würfel verrät', rechner=False, lernen='p2', terme=False,
@@ -985,7 +985,7 @@ AUFGABEN = [
  dict(id='k8', kompetenz=K, stufe='kern', titel='Zwei Geraden am Quader', rechner=False, lernen='p4', terme=False,
   auftrag=r'\(M\) ist die Mitte der Kante \(BF\), \(N\) die Mitte der Kante \(DH\). Wie liegen die beiden Geraden zueinander? Geraden sind unbegrenzt, sie laufen über die Ecken hinaus.', bild=bild_lage(),
   auswahl=['schneidend', 'parallel', 'windschief'], teile=[
-   t(r'\(BC\) und \(DH\)', 'windschief', r'<p>\(BC\) läuft waagrecht nach hinten, \(DH\) senkrecht nach oben: Die Richtungen sind verschieden. \(BC\) liegt in der rechten Seitenfläche, \(DH\) in der Ebene der linken. '
+   t(r'\(BC\) und \(DH\)', 'windschief', r'<p>\(BC\) läuft horizontal nach hinten, \(DH\) vertikal nach oben: Die Richtungen sind verschieden. \(BC\) liegt in der rechten Seitenfläche, \(DH\) in der Ebene der linken. '
      r'Diese Ebenen sind parallel, es gibt keinen gemeinsamen Punkt.</p>', "lage('lage', 'BC', 'DH')"),
    t(r'\(AM\) und \(EF\)', 'schneidend', r'<p>Beide Geraden liegen in der Ebene der Front und sind nicht parallel. Zwei solche Geraden schneiden sich immer. Der Schnittpunkt \(S\) liegt ausserhalb des Quaders.</p>' + loesung_lage(),
      "lage('lage', 'AM', 'EF')"),
@@ -1008,7 +1008,7 @@ AUFGABEN = [
    t(r'Ebene \(ABG\) und Ebene \(ABH\)', 'identisch', r'<p>\(GH\) ist parallel zu \(AB\). Darum liegt \(H\) in der Ebene \(ABG\). Beide Namen bezeichnen dieselbe Ebene, sie enthält \(A\), \(B\), \(G\) und \(H\).</p>', "lage_ee('lage', 'ABG', 'ABH')"),
    t(r'Ebene \(ACG\) und Ebene \(BDH\)', r'Schnittgerade durch die Mitten von Boden und Deckfläche, parallel zu \(AE\)',
      r'<p>\(ACG\) ist die Diagonalebene mit den Ecken \(A\), \(C\), \(G\), \(E\). \(BDH\) enthält auch \(F\). Im Boden schneiden sich \(AC\) und \(BD\) in der Mitte \(P\), in der Deckfläche schneiden sich \(EG\) und \(FH\) in der Mitte '
-     r'\(Q\). Beide Punkte liegen in beiden Ebenen. Die Schnittgerade ist \(PQ\), sie ist parallel zu den senkrechten Kanten.</p>' + loesung_ebenen(),
+     r'\(Q\). Beide Punkte liegen in beiden Ebenen. Die Schnittgerade ist \(PQ\), sie ist parallel zu den vertikalen Kanten.</p>' + loesung_ebenen(),
      "'Schnittgerade durch die Mitten von Boden und Deckfläche, parallel zu \\\\(AE\\\\)' if schnitt_ee('lage', 'ACG', 'BDH') == ('AE', True) else 'nein'"),
   ]),
  dict(id='k10', kompetenz=K, stufe='kern', titel='Ebene Schnitte durch den Würfel', rechner=False, lernen='p5', terme=False,
@@ -1046,8 +1046,8 @@ AUFGABEN = [
   auftrag=r'Eine gerade quadratische Pyramide hat die Grundkante 14 cm und die Höhe 11 cm. Runde auf zwei Dezimalen.', bild=bild_pyramide(),
   werte=dict(w('pyramide', 'MB', 'MN'), alpha="grad(winkel_ee('pyramide', 'BCS', 'ABC'))", beta="grad(winkel_ge('pyramide', 'BS', 'ABC'))", gamma="grad(winkel_ee('pyramide', 'BCS', 'ADS'))"), teile=[
    t('Welcher Winkel gegen die Grundfläche ist grösser, der einer Seitenfläche oder der einer Seitenkante? Begründe mit einer Skizze, ohne zu rechnen.', 'der Winkel der Seitenfläche',
-     r'<p>Beide Stützdreiecke haben dieselbe senkrechte Kathete, die Höhe der Pyramide. Bei der Seitenfläche führt die waagrechte Kathete von der Mitte zur Mitte einer Grundkante, bei der Seitenkante zur Ecke. Der Weg zur Ecke ist länger. '
-     r'Bei gleicher Höhe ist das Dreieck mit der kürzeren waagrechten Kathete steiler.</p>',
+     r'<p>Beide Stützdreiecke haben dieselbe vertikale Kathete, die Höhe der Pyramide. Bei der Seitenfläche führt die horizontale Kathete von der Mitte zur Mitte einer Grundkante, bei der Seitenkante zur Ecke. Der Weg zur Ecke ist länger. '
+     r'Bei gleicher Höhe ist das Dreieck mit der kürzeren horizontalen Kathete steiler.</p>',
      "'der Winkel der Seitenfläche' if winkel_ee('pyramide', 'BCS', 'ABC') > winkel_ge('pyramide', 'BS', 'ABC') else 'der Winkel der Seitenkante'"),
    t(r'Unter welchem Winkel \(\alpha\) ist eine Seitenfläche gegen die Grundfläche geneigt?', r'\(\alpha \approx 57.53^\circ\)',
      r'<p>Die Ebenen \(BCS\) und \(ABCD\) schneiden sich in \(BC\). Gemessen wird senkrecht zu \(BC\), in der Mitte \(N\): In der Grundfläche ist das \(NM\), in der Seitenfläche \(NS\).</p>' + nebeneinander(bild_pyramide('flaeche'), wahr('pyramide', 'N', 'M', 'S', [('NM', '7 cm'), ('MS', '11 cm')], [('N', 'α')]))
@@ -1063,7 +1063,7 @@ AUFGABEN = [
   auftrag=r'Der Quader ist 12 cm breit, 6 cm tief und 7 cm hoch. \(M\) ist die Mitte der Kante \(GH\). Runde Winkel auf zwei Dezimalen.', bild=bild_mitte(),
   werte=dict(w('mitte', 'AM', 'BM'), str_AP='sqrt(72)', delta="grad(winkel_bei('mitte', 'AMB'))"), teile=[
    t(r'Berechne \(\overline{AM}\).', r'\(\overline{AM} = 11\,\text{cm}\)',
-     r'<p>Senkrecht unter \(M\) liegt \(P\), die Mitte von \(CD\). Von \(A\) nach \(P\) geht es 6 cm nach rechts und 6 cm nach hinten.</p>' + bild_mitte(True)
+     r'<p>Vertikal unter \(M\) liegt \(P\), die Mitte von \(CD\). Von \(A\) nach \(P\) geht es 6 cm nach rechts und 6 cm nach hinten.</p>' + bild_mitte(True)
      + r'\[\overline{AP} = \sqrt{6^2 + 6^2} = \sqrt{72}\]\[\overline{AM} = \sqrt{72 + 7^2} = \sqrt{121} = 11\]<p>Rechne mit \(\sqrt{72}\) weiter, nicht mit einem gerundeten Wert.</p>', "abst('mitte', 'AM')"),
    t(r'Welchen Winkel \(\delta\) schliessen \(AM\) und \(BM\) ein?', r'\(\delta \approx 66.11^\circ\)',
      r'<p>\(M\) ist von \(A\) und \(B\) gleich weit entfernt, das Dreieck \(ABM\) ist gleichschenklig mit der Grundseite 12 cm und den Schenkeln 11 cm. Die Höhe von \(M\) halbiert die Grundseite und den Winkel.</p>'
@@ -1072,19 +1072,19 @@ AUFGABEN = [
  dict(id='k15', kompetenz=K, stufe='kern', titel='Welche Skizze passt?', rechner=False, lernen='p9', terme=False,
   auftrag='Welche Skizze passt zur Situation? Die gesuchte Länge oder der gesuchte Winkel liegt im orangen Dreieck. Eine Skizze bleibt übrig.', bild=BILD_SKIZZEN, auswahl=[f'Skizze {k}' for k in 'ABCDE'], teile=[
    t('Eine Lampe hängt über der Mitte eines rechteckigen Tisches. Wie weit ist sie von einer Tischecke entfernt?', 'Skizze C',
-     '<p>Der Fusspunkt des Lots von der Lampe ist die Tischmitte. Die gesuchte Strecke endet in einer Ecke. Die waagrechte Kathete ist die halbe Diagonale des Tisches.</p>', "skizze((0.5, 0.5), (1, 1))"),
+     '<p>Der Fusspunkt des Lots von der Lampe ist die Tischmitte. Die gesuchte Strecke endet in einer Ecke. Die horizontale Kathete ist die halbe Diagonale des Tisches.</p>', "skizze((0.5, 0.5), (1, 1))"),
    t('Ein Zelt ist eine gerade Pyramide mit rechteckigem Boden. Wie stark ist eine Zeltwand gegen den Boden geneigt?', 'Skizze B',
      '<p>Gesucht ist ein Winkel zwischen zwei Ebenen. Man misst senkrecht zur Bodenkante, also von der Mitte des Bodens zur Mitte der Kante. In Skizze C läge der Winkel einer Zeltstange, die zur Ecke führt.</p>', "skizze((0.5, 0.5), (0.5, 1))"),
    t('Ein Mast steht in einer Ecke eines rechteckigen Platzes. Ein Seil führt von seiner Spitze zur Ecke gegenüber. Wie lang ist das Seil?', 'Skizze E',
-     '<p>Der Fusspunkt des Mastes ist eine Ecke. Die waagrechte Kathete ist die ganze Diagonale des Platzes. In Skizze C wäre es nur die halbe.</p>', "skizze((0, 0), (1, 1))"),
+     '<p>Der Fusspunkt des Mastes ist eine Ecke. Die horizontale Kathete ist die ganze Diagonale des Platzes. In Skizze C wäre es nur die halbe.</p>', "skizze((0, 0), (1, 1))"),
    t('Eine Kamera hängt in einem Saal in der Mitte der Rückwand. Wie weit ist sie von einer vorderen Bodenecke entfernt?', 'Skizze D',
-     '<p>Senkrecht unter der Kamera liegt die Mitte der hinteren Bodenkante. Die waagrechte Kathete führt von dort zur vorderen Ecke. Man berechnet sie aus der halben Breite und der ganzen Tiefe.</p>', "skizze((0, 0.5), (1, 1))"),
+     '<p>Vertikal unter der Kamera liegt die Mitte der hinteren Bodenkante. Die horizontale Kathete führt von dort zur vorderen Ecke. Man berechnet sie aus der halben Breite und der ganzen Tiefe.</p>', "skizze((0, 0.5), (1, 1))"),
   ]),
  dict(id='k16', kompetenz=K, stufe='kern', titel='Zuerst zeichnen, dann rechnen', rechner=True, lernen='p9', karo=65, lang=True, terme=False,
-  auftrag=r'Die Pyramide \(ABCDS\) steht auf dem Rechteck \(ABCD\) mit \(\overline{AB} = 8\) cm und \(\overline{BC} = 6\) cm. Die Spitze \(S\) liegt 6 cm senkrecht über der Mitte \(M\) der Kante \(AD\). Runde auf zwei Dezimalen.',
+  auftrag=r'Die Pyramide \(ABCDS\) steht auf dem Rechteck \(ABCD\) mit \(\overline{AB} = 8\) cm und \(\overline{BC} = 6\) cm. Die Spitze \(S\) liegt 6 cm vertikal über der Mitte \(M\) der Kante \(AD\). Runde auf zwei Dezimalen.',
   werte=dict(w('randpyr', 'AB', 'BC', 'MB', 'BS', 'CS'), varphi="grad(winkel_ge('randpyr', 'BS', 'ABC'))", beta="grad(winkel_bei('randpyr', 'CBS'))", q='0.5'), teile=[
    t(r'Zeichne das Schrägbild (\(45^\circ\), \(q = \frac{1}{2}\)) mit \(AB\) vorn. Wie lang sind die Tiefenkanten im Bild?', r'\(3\,\text{cm}\)' + loesung_randpyramide(),
-     r'<p>\(BC\) und \(AD\) laufen in die Tiefe: \(6 \cdot \frac{1}{2} = 3\) cm unter \(45^\circ\). \(M\) halbiert \(AD\) auch im Bild. Zeichne \(MS\) von dort aus senkrecht nach oben, 6 cm und unverkürzt. Verdeckt sind \(AD\), \(CD\) und \(DS\).</p>', '6 * 0.5', platz=0),
+     r'<p>\(BC\) und \(AD\) laufen in die Tiefe: \(6 \cdot \frac{1}{2} = 3\) cm unter \(45^\circ\). \(M\) halbiert \(AD\) auch im Bild. Zeichne \(MS\) von dort aus vertikal nach oben, 6 cm und unverkürzt. Verdeckt sind \(AD\), \(CD\) und \(DS\).</p>', '6 * 0.5', platz=0),
    t(r'Berechne die Kante \(\overline{BS}\) und ihren Winkel \(\varphi\) gegen die Grundfläche.', r'\(\overline{BS} \approx 10.44\,\text{cm}\), \(\varphi \approx 35.08^\circ\)',
      r'<p>\(MS\) steht senkrecht auf der Grundfläche. Das Dreieck \(MBS\) hat den rechten Winkel bei \(M\), und \(MB\) ist die Projektion von \(BS\). Zuerst \(MB\) im Dreieck \(ABM\) mit \(\overline{AM} = 3\) cm:</p>' + loesung_randpyramide(True)
      + r'\[\overline{MB} = \sqrt{8^2 + 3^2} = \sqrt{73}\]\[\overline{BS} = \sqrt{73 + 6^2} = \sqrt{109} \approx 10.44\]\[\tan(\varphi) = \frac{6}{\sqrt{73}}\][[tan⁻¹(6÷√(73))|35.07832965]]\[\varphi \approx 35.08^\circ\]',
@@ -1100,7 +1100,7 @@ AUFGABEN = [
    t('Skizze B', FEHLER_LISTE[1], '<p>Die beiden rechten Tiefenkanten haben eine andere Richtung als die linken. Am Quader sind alle vier parallel und gleich lang, das muss auch im Schrägbild so sein.</p>', "fehler('B')"),
    t('Skizze C', FEHLER_LISTE[2], '<p>Die Höhe der Pyramide steht senkrecht auf der Grundfläche. Der rechte Winkel gehört an den Fusspunkt der Höhe, nicht an die Mitte der Grundkante. Mit dieser Skizze würde man Hypotenuse und Kathete verwechseln.</p>',
      "fehler('C')"),
-   t('Skizze D', FEHLER_LISTE[3], '<p>Bei der geraden Pyramide liegt die Spitze senkrecht über dem Schnittpunkt der Diagonalen. Gezeichnet ist ein anderer Fusspunkt, darum steht die Strecke auch nicht senkrecht.</p>', "fehler('D')"),
+   t('Skizze D', FEHLER_LISTE[3], '<p>Bei der geraden Pyramide liegt die Spitze vertikal über dem Schnittpunkt der Diagonalen. Gezeichnet ist ein anderer Fusspunkt, darum steht die Strecke auch nicht senkrecht.</p>', "fehler('D')"),
   ]),
  dict(id='k18', kompetenz=K, stufe='kern', titel='Säule im Kegel', rechner=False, lernen='p9', lang=True, karo=55, terme=False,
   auftrag=r'In einem Kegel mit dem Radius \(r\) und der Höhe \(2r\) steht eine Säule: ein Quader mit quadratischer Grundfläche (Kante \(x\)) und der Höhe \(2x\). Ihre vier oberen Ecken berühren den Kegelmantel.', teile=[
@@ -1119,7 +1119,7 @@ AUFGABEN = [
      r'<p>Die Raumdiagonale ist länger als die längste Kante, also länger als 15 cm. Und sie ist kürzer als der Weg über drei Kanten: \(15 + 10 + 6 = 31\) cm. Das zweite falsche Resultat ist genau dieser Umweg. Es bleibt 19 cm.</p>'
      r'<p>Kontrolle:</p>\[\sqrt{15^2 + 10^2 + 6^2} = \sqrt{361} = 19\]', 'sqrt(15**2 + 10**2 + 6**2)'),
    t(r'Winkel \(\varphi\) der Raumdiagonale gegen den Boden in einer flachen Schachtel, 30 cm lang, 20 cm breit und 3 cm hoch:<br>\(4.8^\circ\), \(45^\circ\) oder \(85.2^\circ\)', r'\(\varphi \approx 4.8^\circ\)',
-     r'<p>Die Bodendiagonale ist länger als 30 cm, die Höhe nur 3 cm. Das Dreieck ist sehr flach. Für \(45^\circ\) müsste die Schachtel so hoch sein wie die Bodendiagonale. Und \(85.2^\circ\) ist der andere spitze Winkel, der gegen die Senkrechte.</p>'
+     r'<p>Die Bodendiagonale ist länger als 30 cm, die Höhe nur 3 cm. Das Dreieck ist sehr flach. Für \(45^\circ\) müsste die Schachtel so hoch sein wie die Bodendiagonale. Und \(85.2^\circ\) ist der andere spitze Winkel, der gegen die Vertikale.</p>'
      r'<p>Kontrolle mit dem Rechner:</p>\[\tan(\varphi) = \frac{3}{\sqrt{1300}}\]\[\varphi \approx 4.8^\circ\]', 'atand(3 / sqrt(30**2 + 20**2))', dict(varphi='atan(3 / sqrt(1300))')),
    t(r'Kürzester Weg \(w\) auf der Oberfläche eines Würfels mit der Kante 12 cm, von einer Ecke zu der am weitesten entfernten Ecke:<br>20.8 cm, 26.8 cm oder 29.0 cm', r'\(w \approx 26.8\,\text{cm}\)',
      r'<p>Quer durch den Würfel wären es \(12\sqrt{3} \approx 20.8\) cm. Auf der Oberfläche ist jeder Weg länger. Über eine Kante und eine Flächendiagonale sind es \(12 + 12\sqrt{2} \approx 29.0\) cm. Dieser Weg hat einen Knick, wenn man zwei Flächen aufklappt. '
@@ -1132,7 +1132,7 @@ AUFGABEN = [
   auftrag=r'Eine gerade quadratische Pyramide hat die Grundkante 16 cm und die Höhe 21 cm.', teile=[
    t(r'Skizziere das rechtwinklige Dreieck aus der Höhe, der halben Bodendiagonale und der Seitenkante \(s\). Zwischen welchen zwei Längen muss \(s\) also liegen? Begründe, ohne \(s\) zu berechnen. Runde auf eine Dezimale.', r'länger als \(21\,\text{cm}\), kürzer als \(32.3\,\text{cm}\)',
      r'<p>Die halbe Bodendiagonale misst rund 11.3 cm:</p>'
-     + flach('Rechtwinkliges Dreieck: waagrecht die halbe Bodendiagonale 11.3 cm, senkrecht die Höhe 21 cm, die Seitenkante s ist die Hypotenuse', dict(A=(0, 0), M=(8 * math.sqrt(2), 0), S=(8 * math.sqrt(2), 21)), 'M', 8,
+     + flach('Rechtwinkliges Dreieck: horizontal die halbe Bodendiagonale 11.3 cm, vertikal die Höhe 21 cm, die Seitenkante s ist die Hypotenuse', dict(A=(0, 0), M=(8 * math.sqrt(2), 0), S=(8 * math.sqrt(2), 21)), 'M', 8,
              masse=[('AM', '11.3 cm'), ('MS', '21 cm'), ('AS', 's', 'name')])
      + r'<p>Die Seitenkante ist die Hypotenuse, also länger als die Höhe 21 cm. Sie ist auch kürzer als der Umweg über die Mitte \(M\), das sind beide Katheten zusammen:</p>\[21 + \frac{16\sqrt{2}}{2} \approx 32.3\]', '(21, 21 + 16 * sqrt(2) / 2)'),
    t('Lea erhält für die Seitenkante 17.7 cm, Tim 37 cm. Was sagst du dazu?', 'Beide Resultate sind unmöglich.',
@@ -1176,7 +1176,7 @@ AUFGABEN = [
      r'\[\overline{BF} = \sqrt{6^2 + 9^2} = \sqrt{117}\]\[\sin\left(\frac{\varphi}{2}\right) = \frac{3}{\sqrt{117}}\][[2×sin⁻¹(3÷√(117))|32.2042275]]\[\varphi \approx 32.20^\circ\]',
      "winkel_bei('prisma', 'AFB')", dict(varphi="grad(winkel_bei('prisma', 'AFB'))")),
    t(r'Winkel \(\varphi\) zwischen der Geraden \(CE\) und der Seitenfläche \(ABED\)', r'\(\varphi \approx 28.71^\circ\)',
-     r'<p>Das Lot von \(C\) auf die Seitenfläche ist \(CM\): Es steht senkrecht auf \(AB\) und auf den senkrechten Kanten. \(E\) liegt in der Fläche, der rechte Winkel im Dreieck \(CME\) liegt bei \(M\).</p>'
+     r'<p>Das Lot von \(C\) auf die Seitenfläche ist \(CM\): Es steht senkrecht auf \(AB\) und auf den vertikalen Kanten. \(E\) liegt in der Fläche, der rechte Winkel im Dreieck \(CME\) liegt bei \(M\).</p>'
      r'\[\overline{CM} = \sqrt{6^2 - 3^2} = \sqrt{27}\]\[\overline{CE} = \sqrt{6^2 + 9^2} = \sqrt{117}\]\[\sin(\varphi) = \frac{\sqrt{27}}{\sqrt{117}}\][[sin⁻¹(√(27÷117))|28.7105148]]\[\varphi \approx 28.71^\circ\]',
      "winkel_ge('prisma', 'CE', 'ABD')", dict(varphi="grad(winkel_ge('prisma', 'CE', 'ABD'))")),
    t(r'Winkel \(\varphi\) zwischen den Ebenen \(ABF\) und \(ABC\)', r'\(\varphi = 60^\circ\)',
@@ -1197,7 +1197,7 @@ AUFGABEN = [
  dict(id='v4', kompetenz=K, stufe='vertiefung', titel='Formeln am Extremfall testen', rechner=False, lernen='p10', lang=True, terme=False,
   auftrag=r'Eine gerade quadratische Pyramide hat die Grundkante \(a\), die Höhe \(h\) und die Seitenkante \(s\).', bild=bild_grenzfall(), teile=[
    t(r'Denk dir zuerst \(a\) fest und die Pyramide ganz flach, \(h = 0\). Danach \(h\) fest und die Grundfläche winzig, \(a = 0\). Welchen Wert muss eine Formel für \(s\) jeweils liefern?', r'\(\frac{a\sqrt{2}}{2}\) für \(h = 0\), \(h\) für \(a = 0\)',
-     r'<p>Ist \(h = 0\), liegt die Spitze in der Mitte des Quadrats. Die Seitenkante ist dann die halbe Diagonale \(\frac{a\sqrt{2}}{2}\).</p><p>Ist \(a = 0\), bleibt nur eine senkrechte Strecke. Die Seitenkante ist so lang wie die Höhe \(h\).</p>',
+     r'<p>Ist \(h = 0\), liegt die Spitze in der Mitte des Quadrats. Die Seitenkante ist dann die halbe Diagonale \(\frac{a\sqrt{2}}{2}\).</p><p>Ist \(a = 0\), bleibt nur eine vertikale Strecke. Die Seitenkante ist so lang wie die Höhe \(h\).</p>',
      '(sqrt(a**2 + a**2) / 2, None, h)'),
    t(r'Welche Formel ist richtig? Schliesse die drei anderen mit den Extremfällen und einer Skizze aus.<br>'
      r'(1) \(s = \sqrt{h^2 + a^2}\)<br>(2) \(s = \sqrt{h^2 + \frac{a^2}{2}}\)<br>(3) \(s = \sqrt{h^2 + \frac{a^2}{4}}\)<br>(4) \(s = h + \frac{a\sqrt{2}}{2}\)', r'Formel (2): \(s = \sqrt{h^2 + \frac{a^2}{2}}\)',
@@ -1236,7 +1236,7 @@ AUFGABEN = [
   auftrag=r'Auf einer Karte im Massstab \(1 : 25\,000\) liegen Tal- und Bergstation einer Seilbahn 8.4 cm auseinander. Die Talstation liegt auf 815 m, die Bergstation auf 1675 m über Meer. Nimm an, dass das Seil gerade gespannt ist.',
   werte=dict(s='sqrt(2100**2 + 860**2)', varphi='atan(860 / 2100)'), teile=[
    t(r'Skizziere die Situation von der Seite. Wie lang ist das Seil \(s\)? Runde auf ganze Meter.', r'\(s \approx 2269\,\text{m}\)' + bild_seilbahn(),
-     r'<p>Die Karte zeigt die Situation senkrecht von oben. Die Strecke auf der Karte ist die waagrechte Projektion des Seils, nicht seine Länge.</p>\[8.4 \cdot 25\,000 = 210\,000\]<p>Das sind 210 000 cm, also 2100 m. Dazu kommt der Höhenunterschied:</p>'
+     r'<p>Die Karte zeigt die Situation vertikal von oben. Die Strecke auf der Karte ist die horizontale Projektion des Seils, nicht seine Länge.</p>\[8.4 \cdot 25\,000 = 210\,000\]<p>Das sind 210 000 cm, also 2100 m. Dazu kommt der Höhenunterschied:</p>'
      r'\[1675 - 815 = 860\]\[s = \sqrt{2100^2 + 860^2} \approx 2269\]<p>Plausibel: etwas länger als 2100 m.</p>', 'sqrt((8.4 * 25000 / 100)**2 + (1675 - 815)**2)'),
    t(r'Welchen Winkel \(\varphi\) schliesst das Seil mit der Horizontalebene ein? Runde auf eine Dezimale.', r'\(\varphi \approx 22.3^\circ\)',
      r'<p>Der Winkel zwischen dem Seil und seiner Projektion:</p>\[\tan(\varphi) = \frac{860}{2100}\][[tan⁻¹(860÷2100)|22.27026792]]\[\varphi \approx 22.3^\circ\]', 'atand((1675 - 815) / 2100)'),

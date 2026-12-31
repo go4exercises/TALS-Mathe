@@ -956,7 +956,7 @@ SEITEN = {
    tg='3.4 Exponential- und Logarithmusfunktionen'),
  'schwerpunkt/s3-4b-logarithmusfunktionen.html': dict(
    ort='Schwerpunktfach · 3.4b Logarithmusfunktionen',
-   beschreibung='Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), senkrechte Asymptote und die ln-Funktion.',
+   beschreibung='Logarithmusfunktionen als Umkehrung der Exponentialfunktion: Spiegelung an y = x, Nullstelle (1|0), vertikale Asymptote und die ln-Funktion.',
    themen=['Logarithmusfunktion', 'Umkehrfunktion', 'ln-Funktion', 'Asymptote', 'Basiswechsel'],
    tg='3.4 Exponential- und Logarithmusfunktionen'),
  'schwerpunkt/s3-5-trigonometrische-funktionen.html': dict(

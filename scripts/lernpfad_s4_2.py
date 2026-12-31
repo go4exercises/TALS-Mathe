@@ -301,7 +301,7 @@ def b_kugelteil():
     t = [kreis(112, 122, r, BLAU, 2), kugelkreis(A, 0, r, 0, BLAU, 1.2), kappe(A, z, rs, r - z, ORANGE, 2, 0.2),
          strecke(*M, *Z, GRAU, 1.4, '5 4'), strecke(*M, *P, BLAU, 2), strecke(*Z, *P, ORANGE, 1.8), strecke(*Z, *O, GRUEN, 2.2), rechterwinkel(*Z, (1, 0), (0, 1), 8),
          kreis(*M, 3, SCHWARZ, 1, SCHWARZ), name(M[0] - 13, M[1] + 5, 'M'), name(M[0] + 54, M[1] - 28, 'r', BLAU), name((Z[0] + P[0]) / 2 + 4, Z[1] - 8, 'r', ORANGE, index='s'), name(Z[0] - 10, (Z[1] + O[1]) / 2 + 3, 'h', GRUEN)]
-    return figur('Kugel mit Mittelpunkt M und Radius r. Eine waagrechte Ebene schneidet oben ein Kugelsegment ab, seine Höhe ist h, der Schnittkreis hat den Radius r_s.', 224, 230, *t)
+    return figur('Kugel mit Mittelpunkt M und Radius r. Eine horizontale Ebene schneidet oben ein Kugelsegment ab, seine Höhe ist h, der Schnittkreis hat den Radius r_s.', 224, 230, *t)
 
 
 def b_wuerfelkuppel():
@@ -527,7 +527,7 @@ def b_walm(zerlegt=False):
     keil = lambda y0, y1, g: koerper(A, [(4, y0, 0), (-4, y0, 0), (-4, y1, 0), (4, y1, 0), (0, g, 3)], [[0, 1, 2, 3], [0, 1, 4], [1, 2, 4], [2, 3, 4], [3, 0, 4]], ORANGE, 0.14, 1.6)
     prisma = koerper(A, [(4, -3, 0), (-4, -3, 0), (0, -3, 3), (4, 3, 0), (-4, 3, 0), (0, 3, 3)], [[0, 1, 2], [3, 4, 5], [0, 3, 5, 2], [1, 4, 5, 2], [0, 1, 4, 3]], BLAU, 0.14, 1.6)
     u = lambda y, t, f: schrift(P(4, y, 0)[0] - 6, P(4, y, 0)[1] + 18, t, f)
-    return figur('Der Körper ist durch zwei senkrechte Schnitte zerlegt: in der Mitte ein liegendes Dreiecksprisma, aussen zwei halbe Pyramiden.', 285, 128, keil(-7, -3, -3), prisma, keil(3, 7, 3), u(-5, '4 m', ORANGE), u(0, '6 m', BLAU), u(5, '4 m', ORANGE))
+    return figur('Der Körper ist durch zwei vertikale Schnitte zerlegt: in der Mitte ein liegendes Dreiecksprisma, aussen zwei halbe Pyramiden.', 285, 128, keil(-7, -3, -3), prisma, keil(3, 7, 3), u(-5, '4 m', ORANGE), u(0, '6 m', BLAU), u(5, '4 m', ORANGE))
 
 
 def b_schnittpyramide():
@@ -671,7 +671,7 @@ def b_zweikugeln():
     H = 3 * math.sqrt(3)
     P = lambda a, b: (x + m * a, y - m * b)
     M, N = P(0, r), P(0, 2 * r + r / 3)
-    # Berührpunkte auf dem rechten Schenkel: Richtung senkrecht zum Schenkel, 30° über der Waagrechten
+    # Berührpunkte auf dem rechten Schenkel: Richtung senkrecht zum Schenkel, 30° über der Horizontalen
     c, s = math.cos(math.radians(30)), math.sin(math.radians(30))
     B, C = (M[0] + m * r * c, M[1] - m * r * s), (N[0] + m * r / 3 * c, N[1] - m * r / 3 * s)
     return figur('Schnitt durch die Achse eines Kegels: gleichseitiges Dreieck. Der grosse Kreis berührt alle drei Seiten, der kleine liegt darüber und berührt den grossen Kreis und beide Schenkel.', 240, 206, flach([P(-3, 0), P(3, 0), P(0, H)]),
@@ -932,7 +932,7 @@ AUFGABEN = [
   auftrag=r'Der Würfel hat die Kante \(a\). Bestimme Volumen und Oberfläche des farbigen Körpers in Abhängigkeit von \(a\). Lass Wurzeln stehen.', teile=[
   t('Körper A: Ein ebener Schnitt durch drei Ecken trennt eine Würfelecke ab.', r'\(\displaystyle V = \frac{5a^3}{6}\), \(\displaystyle O = \frac{(9 + \sqrt{3})a^2}{2}\)', r'Der abgeschnittene Teil ist eine Pyramide. Ihre Grundfläche ist ein halbes Quadrat, ihre Höhe eine Würfelkante:\[ \frac{1}{3} \cdot \frac{a^2}{2} \cdot a = \frac{a^3}{6} \]\[ V = a^3 - \frac{a^3}{6} = \frac{5a^3}{6} \]Von sechs Quadraten bleiben drei ganz und drei halb. Dazu kommt ein gleichseitiges Dreieck, seine Seite ist die Diagonale \(a\sqrt{2}\):\[ \frac{(a\sqrt{2})^2\sqrt{3}}{4} = \frac{a^2\sqrt{3}}{2} \]\[ O = 3a^2 + 3 \cdot \frac{a^2}{2} + \frac{a^2\sqrt{3}}{2} \]\[ O = \frac{(9 + \sqrt{3})a^2}{2} \]', '(a**3 - 1/3*a**2/2*a, 3*a**2 + 3*a**2/2 + 1/2*2*a**2*sind(60))', dict(V='5*a**3/6', O='(9 + sqrt(3))*a**2/2')),
   t('Körper B: Aus dem Würfel ist eine Pyramide ausgehoben. Ihre Grundfläche ist die ganze Deckfläche, ihre Spitze ist die Mitte des Bodens.', r'\(\displaystyle V = \frac{2a^3}{3}\), \(O = (5 + \sqrt{5})a^2\)', r'Weg fällt eine Pyramide mit der Grundfläche \(a^2\) und der Höhe \(a\):\[ V = a^3 - \frac{1}{3}a^2 \cdot a = \frac{2a^3}{3} \]Aussen bleiben der Boden und vier Seitenflächen, die Deckfläche fehlt. Innen kommen die vier Dreiecke der Pyramide dazu. Ihre Höhe ist\[ h_s = \sqrt{a^2 + \left(\frac{a}{2}\right)^2} = \frac{a\sqrt{5}}{2} \]\[ O = 5a^2 + 4 \cdot \frac{1}{2} \cdot a \cdot \frac{a\sqrt{5}}{2} \]\[ O = (5 + \sqrt{5})a^2 \]', '(a**3 - 1/3*a**2*a, 5*a**2 + 4*1/2*a*sqrt(a**2 + a**2/4))', dict(h_s='a*sqrt(5)/2', V='2*a**3/3', O='(5 + sqrt(5))*a**2')),
-  t('Körper C: Eine Pyramide hat den Würfelboden als Grundfläche. Ihre Spitze ist die Mitte einer Kante der Deckfläche.', r'\(\displaystyle V = \frac{a^3}{3}\), \(\displaystyle O = \frac{(3 + \sqrt{2} + \sqrt{5})a^2}{2}\)', r'Die Spitze liegt in der Höhe \(a\) über dem Boden:\[ V = \frac{1}{3}a^2 \cdot a = \frac{a^3}{3} \]Alle vier Dreiecke haben die Grundlinie \(a\), aber verschiedene Höhen. Hinten steht das Dreieck senkrecht, seine Höhe ist \(a\). Vorn ist sie die Diagonale einer Würfelfläche:\[ \sqrt{a^2 + a^2} = a\sqrt{2} \]Links und rechts liegt die Spitze waagrecht um \(\frac{a}{2}\) neben der Grundlinie:\[ \sqrt{a^2 + \left(\frac{a}{2}\right)^2} = \frac{a\sqrt{5}}{2} \]Boden, hinten, vorn, zwei Seiten:\[ O = a^2 + \frac{a^2}{2} + \frac{a^2\sqrt{2}}{2} + 2 \cdot \frac{a^2\sqrt{5}}{4} \]\[ O = \frac{(3 + \sqrt{2} + \sqrt{5})a^2}{2} \]', '(1/3*a**2*a, a**2 + a*a/2 + a*sqrt(2*a**2)/2 + 2*a*sqrt(a**2 + a**2/4)/2)', dict(V='a**3/3', O='(3 + sqrt(2) + sqrt(5))*a**2/2')),
+  t('Körper C: Eine Pyramide hat den Würfelboden als Grundfläche. Ihre Spitze ist die Mitte einer Kante der Deckfläche.', r'\(\displaystyle V = \frac{a^3}{3}\), \(\displaystyle O = \frac{(3 + \sqrt{2} + \sqrt{5})a^2}{2}\)', r'Die Spitze liegt in der Höhe \(a\) über dem Boden:\[ V = \frac{1}{3}a^2 \cdot a = \frac{a^3}{3} \]Alle vier Dreiecke haben die Grundlinie \(a\), aber verschiedene Höhen. Hinten steht das Dreieck senkrecht, seine Höhe ist \(a\). Vorn ist sie die Diagonale einer Würfelfläche:\[ \sqrt{a^2 + a^2} = a\sqrt{2} \]Links und rechts liegt die Spitze horizontal um \(\frac{a}{2}\) neben der Grundlinie:\[ \sqrt{a^2 + \left(\frac{a}{2}\right)^2} = \frac{a\sqrt{5}}{2} \]Boden, hinten, vorn, zwei Seiten:\[ O = a^2 + \frac{a^2}{2} + \frac{a^2\sqrt{2}}{2} + 2 \cdot \frac{a^2\sqrt{5}}{4} \]\[ O = \frac{(3 + \sqrt{2} + \sqrt{5})a^2}{2} \]', '(1/3*a**2*a, a**2 + a*a/2 + a*sqrt(2*a**2)/2 + 2*a*sqrt(a**2 + a**2/4)/2)', dict(V='a**3/3', O='(3 + sqrt(2) + sqrt(5))*a**2/2')),
  ]),
 
  dict(id='k20', kompetenz='4.2-2', stufe='kern', titel='Wände mit Dicke', rechner=True, lernen='p3', lang=True,
@@ -969,7 +969,7 @@ AUFGABEN = [
 
  dict(id='k25', kompetenz='4.2-2', stufe='kern', titel='Rechteck unten, Kante oben', rechner=False, lernen='p13', bild=b_walm(), lang=True,
   auftrag='Die Grundfläche ist ein Rechteck, die obere Kante liegt parallel dazu genau über der Mitte. Rechne exakt.', teile=[
-  t('Volumen des Körpers', r'\(V = 136\,\text{m}^3\)', r'Zwei senkrechte Schnitte durch die Enden der oberen Kante zerlegen den Körper:' + b_walm(True) + r'In der Mitte liegt ein Prisma. Seine Grundfläche ist ein Dreieck mit \(8\,\text{m}\) und \(3\,\text{m}\), seine Länge \(6\,\text{m}\):\[ \frac{8 \cdot 3}{2} \cdot 6 = 72 \]Die beiden äusseren Teile geben zusammen eine Pyramide. Ihre Grundfläche ist \(8\,\text{m}\) breit und \(14 - 6 = 8\,\text{m}\) lang:\[ \frac{1}{3} \cdot 8 \cdot 8 \cdot 3 = 64 \]\[ V = 72 + 64 = 136 \]', '1/2*8*3*6 + 1/3*8*(14 - 6)*3', dict(V='136')),
+  t('Volumen des Körpers', r'\(V = 136\,\text{m}^3\)', r'Zwei vertikale Schnitte durch die Enden der oberen Kante zerlegen den Körper:' + b_walm(True) + r'In der Mitte liegt ein Prisma. Seine Grundfläche ist ein Dreieck mit \(8\,\text{m}\) und \(3\,\text{m}\), seine Länge \(6\,\text{m}\):\[ \frac{8 \cdot 3}{2} \cdot 6 = 72 \]Die beiden äusseren Teile geben zusammen eine Pyramide. Ihre Grundfläche ist \(8\,\text{m}\) breit und \(14 - 6 = 8\,\text{m}\) lang:\[ \frac{1}{3} \cdot 8 \cdot 8 \cdot 3 = 64 \]\[ V = 72 + 64 = 136 \]', '1/2*8*3*6 + 1/3*8*(14 - 6)*3', dict(V='136')),
   t('Gesamte Fläche der vier geneigten Flächen', r'\(M = 140\,\text{m}^2\)', r'Trapeze: Stützdreieck aus der Höhe \(3\,\text{m}\) und der halben Breite \(4\,\text{m}\).\[ \sqrt{3^2 + 4^2} = 5 \]\[ 2 \cdot \frac{14 + 6}{2} \cdot 5 = 100 \]Dreiecke: Die obere Kante ist an jedem Ende um \(\frac{14 - 6}{2} = 4\,\text{m}\) zurückversetzt, auch hier ist die Seitenhöhe \(5\,\text{m}\).\[ 2 \cdot \frac{8 \cdot 5}{2} = 40 \]\[ M = 100 + 40 = 140 \]', '(14 + 6)*sqrt(9 + 16) + 8*sqrt(9 + 16)', dict(M='140')),
  ]),
  # ══ 4.2-2 Vertiefung und Zusatz ═══════════════════════════════════════════════════════════════════
@@ -1084,7 +1084,7 @@ AUFGABEN = [
  ]),
 
  dict(id='a5', kompetenz='4.2-3', stufe='anwendung', niveau='anspruchsvoll', titel='Kerze als Kegel', rechner=True, lernen='p9', bild=b_kerze(), lang=True,
-  auftrag=r'Eine kegelförmige Kerze ist \(30\,\text{cm}\) hoch und brennt insgesamt \(54\) Stunden. Sie brennt von der Spitze her waagrecht ab und verbraucht in jeder Stunde gleich viel Wachs.', teile=[
+  auftrag=r'Eine kegelförmige Kerze ist \(30\,\text{cm}\) hoch und brennt insgesamt \(54\) Stunden. Sie brennt von der Spitze her horizontal ab und verbraucht in jeder Stunde gleich viel Wachs.', teile=[
   t('Wie hoch ist die Kerze nach zwei Stunden noch?', r'\(20\,\text{cm}\)', r'Weg ist die Spitze. Sie ist ein Kegel, der dem ganzen ähnlich ist, und ihr Anteil am Volumen ist gleich dem Anteil an der Brenndauer:\[ k^3 = \frac{2}{54} = \frac{1}{27} \]\[ k = \frac{1}{3} \]Von der Höhe fehlt ein Drittel, also \(10\,\text{cm}\):\[ 30 - 10 = 20 \]', '30 - 30*(2/54)**(1/3)', dict(k='1/3')),
   t('Wie viele Stunden brennen die untersten sechs Zentimeter? Runde auf eine Dezimale.', r'\(26.4\,\text{h}\)', r'Bis dahin ist die Spitze mit der Höhe \(30 - 6 = 24\,\text{cm}\) weggebrannt:\[ k = \frac{24}{30} = 0.8 \]\[ k^3 = 0.512 \]Das dauert\[ 54 \cdot 0.512 = 27.648 \]Stunden. Für den Rest bleiben\[ 54 - 27.648 \approx 26.4 \]Ein Fünftel der Höhe brennt also fast die halbe Zeit.', '54 - 54*((30 - 6)/30)**3', dict(k='0.8')),
  ]),

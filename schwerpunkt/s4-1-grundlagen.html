@@ -367,7 +367,7 @@ MathJax = {
       <tr><td style="text-align:left;font-family:var(--sans)">Ebene – Ebene</td><td style="text-align:left;font-family:var(--sans)">identisch · parallel · <strong>Schnittgerade</strong></td></tr>
     </tbody>
   </table>
-  <p style="margin-top:6px">Rechnerisch wirst du diese Lagen in <a class="quer" href="s4-3c-geraden.html">↗ 4.3c</a> und <a class="quer" href="s4-3d-ebenen.html">↗ 4.3d</a> behandeln — hier geht es ums <strong>Sehen</strong> am Körper: Am Quader sind z.B. eine Bodenkante und eine versetzte senkrechte Kante windschief.</p>
+  <p style="margin-top:6px">Rechnerisch wirst du diese Lagen in <a class="quer" href="s4-3c-geraden.html">↗ 4.3c</a> und <a class="quer" href="s4-3d-ebenen.html">↗ 4.3d</a> behandeln — hier geht es ums <strong>Sehen</strong> am Körper: Am Quader sind z.B. eine Bodenkante und eine versetzte vertikale Kante windschief.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
@@ -375,7 +375,7 @@ MathJax = {
   <p>Im Dreiecksprisma \(ABCDEF\) (Grundfläche \(ABC\) unten, Deckfläche \(DEF\) oben):</p>
   <ul style="margin-top:6px">
     <li>\(AB\) und \(EF\) sind <strong>windschief</strong> — sie schneiden sich nicht und sind nicht parallel.</li>
-    <li>\(CF\) und \(AD\) sind <strong>parallel</strong> (beides senkrechte Kanten).</li>
+    <li>\(CF\) und \(AD\) sind <strong>parallel</strong> (beides vertikale Kanten).</li>
     <li>\(AB\) und \(BC\) <strong>schneiden</strong> sich in \(B\).</li>
     <li>Die Ebenen \(ABC\) und \(DEF\) sind <strong>parallel</strong>; zwei Seitenflächen-Ebenen schneiden sich in einer Kanten-<strong>Geraden</strong>.</li>
   </ul>
@@ -447,7 +447,7 @@ MathJax = {
   </div>
   <div class="formel-live"><div class="fl-label">Winkel der Raumdiagonale zur Grundfläche</div><div class="fl-eq" id="rw-eq">tan φ ≈ 4.00 / 5.66 → φ ≈ 35.26°</div></div>
   <div class="cv-wrap" style="max-width:520px"><canvas id="cv-raumwinkel" height="300"></canvas></div>
-  <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">Blau: Flächendiagonale \(a\sqrt2\) (die Projektion); Grün: Raumdiagonale \(d\); Orange: die senkrechte Kante \(h\). Das rechtwinklige Dreieck steht aufrecht im Raum.</div>
+  <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">Blau: Flächendiagonale \(a\sqrt2\) (die Projektion); Grün: Raumdiagonale \(d\); Orange: die vertikale Kante \(h\). Das rechtwinklige Dreieck steht aufrecht im Raum.</div>
   </div>
 </div>
 
@@ -552,7 +552,7 @@ MathJax = {
       <ol class="aufg-liste">
         <li>Front \(4 \times 4\) cm in wahrer Grösse; Tiefenkanten \(4 \cdot \tfrac{1}{2} = 2\) cm unter \(45°\).</li>
         <li>Sechs Quadrate \(4 \times 4\), z.B. als Kreuz: vier in einer Reihe, je eines oben und unten am zweiten Quadrat.</li>
-        <li>Grund- und Deckkreis erscheinen als <strong>Ellipsen</strong> (verzerrte Kreise); der Umriss sind zwei senkrechte Mantellinien.</li>
+        <li>Grund- und Deckkreis erscheinen als <strong>Ellipsen</strong> (verzerrte Kreise); der Umriss sind zwei vertikale Mantellinien.</li>
       </ol>
     </div>
   </div>
@@ -912,7 +912,7 @@ function updateSB(){
 /* ══ A1: Lagen am Würfel ══ */
 const a1G = [
   {label:'Paar 1', desc:'Bodenkante AB und Deckenkante EF (E über A, F über B)', sol:'parallel',   g1:['A','B'], g2:['E','F']},
-  {label:'Paar 2', desc:'Bodenkante AB und senkrechte Kante CG', sol:'windschief',                 g1:['A','B'], g2:['C','G']},
+  {label:'Paar 2', desc:'Bodenkante AB und vertikale Kante CG', sol:'windschief',                 g1:['A','B'], g2:['C','G']},
   {label:'Paar 3', desc:'Bodenkante AB und Bodenkante BC', sol:'schneidend',                       g1:['A','B'], g2:['B','C']},
   {label:'Paar 4', desc:'Bodenkante AB und Deckenkante GH (über DC)', sol:'parallel',              g1:['A','B'], g2:['G','H']},
   {label:'Paar 5', desc:'Flächendiagonale AC (Boden) und Deckenkante FG', sol:'windschief',        g1:['A','C'], g2:['F','G']},
@@ -999,7 +999,7 @@ function drawRaumwinkel() {
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   const dep = 0.62, ca = Math.cos(Math.PI / 6), sa = Math.sin(Math.PI / 6);
   // Massstab fest an der maximalen Höhe (h = 8) ausrichten, damit das Bild beim
-  // Slidern nicht mitskaliert; danach den Körper waagrecht zentrieren.
+  // Slidern nicht mitskaliert; danach den Körper horizontal zentrieren.
   const bw = a + a * dep * ca;                    // Breite des Quaders in Einheiten
   // oben 50 px frei für die Kopfzeile (φ und tan-Formel), sonst kreuzt der hohe Quader sie
   const sc = Math.min(30, (W - 150) / bw, (H - 84) / (8 + a * dep * sa));
@@ -1021,7 +1021,7 @@ function drawRaumwinkel() {
   [Ae, Ce, Ge].forEach((P, i) => { const p = proj(P); i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); });
   ctx.closePath(); ctx.fill();
   line(Ae, Ce, '#1a4f8a', 3);      // Projektion (Flächendiagonale)
-  line(Ce, Ge, '#b85c00', 3);      // senkrechte Kante h
+  line(Ce, Ge, '#b85c00', 3);      // vertikale Kante h
   line(Ae, Ge, '#1f6b3a', 3);      // Raumdiagonale
   // rechter Winkel bei C
   const pc = proj(Ce), pa = proj(Ae), pg = proj(Ge);

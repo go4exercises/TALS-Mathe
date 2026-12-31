@@ -134,8 +134,8 @@ TEIL = [
      + r'<p>Schnittstellen:</p>\[ \sqrt{x} = \tfrac{1}{2}x \]\[ x = \tfrac{1}{4}x^2 \]\[ x \cdot \left(\tfrac{1}{4}x - 1\right) = 0 \]<p>\(x = 0\) oder \(x = 4\), beide erfüllen die Gleichung ✓</p><p>Testwert \(1\): \(1 \geq 0.5\) stimmt. Testwert \(9\): \(3 \geq 4.5\) stimmt nicht. Links von \(0\) ist \(\sqrt{x}\) nicht definiert.</p>\[ L = [0;\, 4] \]'),
     (r'Ich kann eine Ungleichung aus einer Situation am Graphen deuten.',
      r'Für bedruckte T-Shirts verlangt ein Betrieb \(240\) CHF Einrichtung und \(6\) CHF pro Stück. Bei \(x\) Stück kostet ein T-Shirt also \(p(x) = \dfrac{240}{x} + 6\) CHF. Skizziere den Graphen. Was fragt die Ungleichung \(p(x) \leq 10\), und wie heisst die Antwort? Erkläre am Graphen, warum \(p(x) \leq 6\) keine Lösung hat.',
-     r'<p>\(p(x) \leq 10\) fragt: Ab welcher Stückzahl kostet ein T-Shirt höchstens \(10\) CHF? Im Bild: Wo liegt die Kurve auf oder unter der Waagrechten \(y = 10\)?</p>'
-     + graf('Fallende Hyperbel durch (30 | 14), (60 | 10) und (120 | 8), waagrechte Gerade bei 10 und Asymptote bei 6', (-20, 140, -2, 20), [(lambda x: 240 / x + 6, 17, 140)], [(30, 14), (60, 10), (120, 8)], schritt=(20, 2), einheit=(1.65, 9), text=(1, 2), achsen=('x', 'p'), strich=[(0, 10, 140, 10), (0, 6, 140, 6)], namen=[(128, 10.6, 'y = 10', GRAU), (128, 4.4, 'y = 6', GRAU)])
+     r'<p>\(p(x) \leq 10\) fragt: Ab welcher Stückzahl kostet ein T-Shirt höchstens \(10\) CHF? Im Bild: Wo liegt die Kurve auf oder unter der Horizontalen \(y = 10\)?</p>'
+     + graf('Fallende Hyperbel durch (30 | 14), (60 | 10) und (120 | 8), horizontale Gerade bei 10 und Asymptote bei 6', (-20, 140, -2, 20), [(lambda x: 240 / x + 6, 17, 140)], [(30, 14), (60, 10), (120, 8)], schritt=(20, 2), einheit=(1.65, 9), text=(1, 2), achsen=('x', 'p'), strich=[(0, 10, 140, 10), (0, 6, 140, 6)], namen=[(128, 10.6, 'y = 10', GRAU), (128, 4.4, 'y = 6', GRAU)])
      + r'<p>Schnittstelle:</p>\[ \frac{240}{x} + 6 = 10 \]\[ \frac{240}{x} = 4 \]\[ x = 60 \]<p>Rechts davon liegt die Kurve tiefer, zum Beispiel ist \(p(120) = 8\). Ab \(60\) Stück kostet ein T-Shirt höchstens \(10\) CHF.</p><p>Die Gerade \(y = 6\) ist Asymptote. Der Anteil \(\frac{240}{x}\) wird immer kleiner, bleibt aber positiv. Die Kurve liegt darum immer über \(6\), und \(p(x) \leq 6\) hat keine Lösung: \(L = \{\,\}\).</p>'),
    ]),
 
@@ -160,7 +160,7 @@ TEIL = [
      r'<p><strong>Ansatz:</strong> Zielgrösse ist die Oberfläche. Der Quader hat \(8\) Kanten der Länge \(a\) und \(4\) der Länge \(h\).</p>\[ O = 2a^2 + 4ah \]\[ 8a + 4h = 120 \]\[ h = 30 - 2a \]<p>Einsetzen:</p>\[ O(a) = 2a^2 + 4a(30 - 2a) \]\[ O(a) = -6a^2 + 120a \]<p>\(h\) muss positiv sein, also \(D = \,]0;\, 15[\). Scheitelform:</p>\[ O(a) = -6(a - 10)^2 + 600 \]<p>Der Scheitel bei \(a = 10\) liegt in \(D\), die Parabel ist nach unten geöffnet. Dazu gehört \(h = 30 - 20 = 10\).</p><p>Am grössten ist die Oberfläche beim Würfel mit \(10\;\text{cm}\) Kantenlänge, sie misst \(600\;\text{cm}^2\). Kontrolle: \(O(9) = O(11) = 594\) ✓</p>'),
     (r'Ich kann einen Extremwert finden, wenn die Zielfunktion nicht quadratisch ist.',
      r'Ein Haus \(H\) steht \(120\;\text{m}\) neben einer geraden Strasse, der Stromanschluss \(P\) liegt an der Strasse. \(F\) ist der Punkt der Strasse, der dem Haus am nächsten liegt. Das Kabel folgt der Strasse bis \(Q\) und führt dann gerade durchs Feld zum Haus. Annahme: Ein Meter kostet an der Strasse \(50\) CHF, im Feld \(130\) CHF. Für welches \(x\) wird das Kabel am billigsten, und was kostet es dann?'
-     + figur('Strasse von P über Q nach F, zusammen 300 m. Das Haus H liegt 120 m senkrecht über F. Die Strecke von Q bis F heisst x', 320, 164,
+     + figur('Strasse von P über Q nach F, zusammen 300 m. Das Haus H liegt 120 m vertikal über F. Die Strecke von Q bis F heisst x', 320, 164,
              strecke(12, 134, 312, 134, farbe=GITTER, dicke=9), strecke(20, 134, 290, 134, farbe='#444', dicke=1),
              strecke(290, 134, 290, 26, farbe=GRAU, dicke=1.4, art='5 4'), strecke(20, 134, 186, 134, dicke=3), strecke(186, 134, 290, 26, dicke=3),
              strecke(286, 126, 282, 126, farbe=GRAU, dicke=1) + strecke(282, 126, 282, 134, farbe=GRAU, dicke=1) + strecke(282, 126, 290, 126, farbe=GRAU, dicke=1),
@@ -446,7 +446,7 @@ TEIL = [
    stufen=[
     (r'Ich kann Eigenschaften der Winkelfunktionen am Einheitskreis begründen.',
      r'Richtig oder falsch? Begründe am Einheitskreis, ohne Rechner (\(x\) im Bogenmass).<br>(1) \(\sin 4\) ist negativ.<br>(2) \(\cos(-2)\) und \(\cos 2\) sind gleich gross.<br>(3) Der Tangens hat wie Sinus und Cosinus die Periodenlänge \(2\pi\).<br>(4) Es gibt ein \(x\) mit \(\sin x = 1.2\).',
-     r'<p>(1) Richtig. \(4\) liegt zwischen \(\pi \approx 3.14\) und \(\frac{3\pi}{2} \approx 4.71\), also im dritten Quadranten. Der Punkt \(P\) liegt unter der waagrechten Achse.</p><p>(2) Richtig. Die Punkte zu \(2\) und \(-2\) sind Spiegelbilder an der waagrechten Achse. Ihre \(x\)-Koordinate ist gleich.</p><p>(3) Falsch. Nach einer halben Umdrehung wechseln Sinus und Cosinus beide das Vorzeichen, der Quotient bleibt gleich. Die Periodenlänge ist \(\pi\).</p><p>(4) Falsch. \(\sin x\) ist die Höhe eines Punktes auf einem Kreis mit Radius \(1\), sie liegt zwischen \(-1\) und \(1\).</p>'),
+     r'<p>(1) Richtig. \(4\) liegt zwischen \(\pi \approx 3.14\) und \(\frac{3\pi}{2} \approx 4.71\), also im dritten Quadranten. Der Punkt \(P\) liegt unter der horizontalen Achse.</p><p>(2) Richtig. Die Punkte zu \(2\) und \(-2\) sind Spiegelbilder an der horizontalen Achse. Ihre \(x\)-Koordinate ist gleich.</p><p>(3) Falsch. Nach einer halben Umdrehung wechseln Sinus und Cosinus beide das Vorzeichen, der Quotient bleibt gleich. Die Periodenlänge ist \(\pi\).</p><p>(4) Falsch. \(\sin x\) ist die Höhe eines Punktes auf einem Kreis mit Radius \(1\), sie liegt zwischen \(-1\) und \(1\).</p>'),
     (r'Ich kann die drei Graphen skizzieren und ihre Eigenschaften angeben.',
      r'Skizziere \(y = \sin x\), \(y = \cos x\) und \(y = \tan x\) für \(-\pi \leq x \leq \pi\). Gib zu jeder Kurve die Nullstellen in diesem Bereich und die Symmetrie an. An welchen Stellen ist \(\sin x = \cos x\), und welchen Wert hat dort der Tangens?',
      r'<p><strong>Sinus:</strong> Nullstellen \(-\pi\), \(0\), \(\pi\), punktsymmetrisch zum Ursprung. <strong>Cosinus:</strong> Nullstellen \(-\frac{\pi}{2}\) und \(\frac{\pi}{2}\), achsensymmetrisch zur \(y\)-Achse.</p>'
@@ -530,7 +530,7 @@ TEIL = [
    lernpfad=[('Lernpfad', 'lernpfade/betragsfunktionen.html#k3'), ('Anwendungen', 'lernpfade/betragsfunktionen.html#anwendungen')],
    uebergang=[('Aufgaben 3a bis 3e im Leitprogramm', L6 + '#k3')],
    automatisieren=[('Zufallsübungen zu Kapitel 3', L6 + '#k3')],
-   verknuepfen=[('Umklapp-Labor', T6 + '#anim-umklappen'), ('Die Waagrechte am W', T6 + '#anim-waagrechte')],
+   verknuepfen=[('Umklapp-Labor', T6 + '#anim-umklappen'), ('Die Horizontale am W', T6 + '#anim-waagrechte')],
    verbindet=[('g3.3-3', 'Quadratische Funktion aufstellen')],
    stufen=[
     (r'Ich kann begründen, wo beim Umklappen ein Knick entsteht.',
@@ -571,7 +571,7 @@ TEIL = [
     (r'Ich kann eine Kennlinie mit zwei Beträgen abschnittsweise schreiben und deuten.',
      r'Ein Verstärker verdoppelt die Eingangsspannung \(x\), grosse Werte schneidet er ab. Seine Kennlinie ist \(y = |x + 2| - |x - 2|\) (beide in Volt). Schreibe \(y\) abschnittsweise ohne Betragsstriche und skizziere den Graphen. Ab welchen Eingangsspannungen wird abgeschnitten, und welche Ausgangsspannungen sind möglich?',
      r'<p><strong>Ansatz:</strong> Die Terme wechseln das Vorzeichen bei \(-2\) und bei \(2\). Das gibt drei Abschnitte.</p><p>\(x \lt -2\), beide Terme negativ:</p>\[ y = -(x + 2) + (x - 2) = -4 \]<p>\(-2 \leq x \leq 2\), \(x + 2\) ist nicht negativ, \(x - 2\) nicht positiv:</p>\[ y = (x + 2) + (x - 2) = 2x \]<p>\(x \gt 2\), beide Terme positiv:</p>\[ y = (x + 2) - (x - 2) = 4 \]'
-     + bild('Waagrecht bei −4 bis (−2 | −4), dann Gerade durch (0 | 0) bis (2 | 4), danach waagrecht bei 4', (-5, 5, -5, 5), [lambda x: abs(x + 2) - abs(x - 2)], [(-2, -4), (0, 0), (2, 4)], einheit=(22, 22))
+     + bild('Horizontal bei −4 bis (−2 | −4), dann Gerade durch (0 | 0) bis (2 | 4), danach horizontal bei 4', (-5, 5, -5, 5), [lambda x: abs(x + 2) - abs(x - 2)], [(-2, -4), (0, 0), (2, 4)], einheit=(22, 22))
      + r'<p>Zwischen \(-2\;\text{V}\) und \(2\;\text{V}\) wird verdoppelt. Unter \(-2\;\text{V}\) und über \(2\;\text{V}\) wird abgeschnitten. Am Ausgang sind nur Spannungen von \(-4\;\text{V}\) bis \(4\;\text{V}\) möglich.</p>'),
    ]),
 
@@ -585,16 +585,16 @@ TEIL = [
    lernpfad=[('Lernpfad', 'lernpfade/betragsfunktionen.html#k5'), ('Anwendungen', 'lernpfade/betragsfunktionen.html#anwendungen')],
    uebergang=[('Aufgaben 5a bis 5e im Leitprogramm', L6 + '#k5')],
    automatisieren=[('Zufallsübungen zu Kapitel 5', L6 + '#k5')],
-   verknuepfen=[('Die Waagrechte am W', T6 + '#anim-waagrechte'), ('Toleranzband', S22C + '#anim-toleranzband')],
+   verknuepfen=[('Die Horizontale am W', T6 + '#anim-waagrechte'), ('Toleranzband', S22C + '#anim-toleranzband')],
    stufen=[
     (r'Ich kann mit einer Skizze prüfen, ob eine Rechnung vollständig ist.',
      r'Lina löst \(|2x - 4| = 6\) so: «\(2x - 4 = 6\), also \(x = 5\).» Wie viele Lösungen zeigt eine Skizze von \(y = |2x - 4|\) und \(y = 6\)? Welchen Fall hat Lina vergessen, und wo liegt er im Bild? Wie wäre es bei \(|2x - 4| = -6\)?',
-     r'<p>Der Graph ist ein V mit dem Knick bei \((2 \mid 0)\). Die Waagrechte \(y = 6\) schneidet beide Äste, es gibt also zwei Lösungen.</p><p>Lina hat nur den rechten Ast. Auf dem linken Ast ist \(2x - 4\) negativ:</p>\[ 2x - 4 = -6 \]\[ x = -1 \]\[ L = \{-1;\, 5\} \]<p>Beide Stellen sind vom Knick \(2\) gleich weit entfernt, nämlich \(3\) ✓</p><p>Bei \(-6\) verläuft die Waagrechte unter der \(x\)-Achse. Sie trifft das V nicht: \(L = \{\,\}\).</p>'),
+     r'<p>Der Graph ist ein V mit dem Knick bei \((2 \mid 0)\). Die Horizontale \(y = 6\) schneidet beide Äste, es gibt also zwei Lösungen.</p><p>Lina hat nur den rechten Ast. Auf dem linken Ast ist \(2x - 4\) negativ:</p>\[ 2x - 4 = -6 \]\[ x = -1 \]\[ L = \{-1;\, 5\} \]<p>Beide Stellen sind vom Knick \(2\) gleich weit entfernt, nämlich \(3\) ✓</p><p>Bei \(-6\) verläuft die Horizontale unter der \(x\)-Achse. Sie trifft das V nicht: \(L = \{\,\}\).</p>'),
     (r'Ich kann eine Betragsungleichung grafisch und rechnerisch lösen.',
      r'Löse \(\left|\frac{1}{2}x - 1\right| \leq 2\) zuerst mit einer Skizze, dann mit einer Rechnung. Vergleiche die beiden Lösungen.',
-     r'<p><strong>Grafisch:</strong> V mit Knick bei \((2 \mid 0)\) und den Steigungen \(\pm\frac{1}{2}\), dazu die Waagrechte \(y = 2\).</p>'
-     + graf('V mit Knick (2 | 0), die Waagrechte bei 2 schneidet es in (−2 | 2) und (6 | 2)', (-4, 8, -1, 4), [lambda x: abs(0.5 * x - 1)], [(-2, 2), (2, 0), (6, 2)], strich=[(-4, 2, 8, 2)], einheit=(23, 26))
-     + r'<p>Das V liegt zwischen \(-2\) und \(6\) unter der Waagrechten oder auf ihr.</p><p><strong>Rechnerisch:</strong> Der Term liegt zwischen \(-2\) und \(2\).</p>\[ -2 \leq \tfrac{1}{2}x - 1 \leq 2 \]\[ -1 \leq \tfrac{1}{2}x \leq 3 \]\[ -2 \leq x \leq 6 \]\[ L = [-2;\, 6] \]<p>Beide Wege geben dasselbe. Die Skizze zeigt sofort, dass die Lösung ein einziges Intervall ist. Die Rechnung liefert die Grenzen genau, auch wenn sie nicht auf Gitterpunkten liegen.</p>'),
+     r'<p><strong>Grafisch:</strong> V mit Knick bei \((2 \mid 0)\) und den Steigungen \(\pm\frac{1}{2}\), dazu die Horizontale \(y = 2\).</p>'
+     + graf('V mit Knick (2 | 0), die Horizontale bei 2 schneidet es in (−2 | 2) und (6 | 2)', (-4, 8, -1, 4), [lambda x: abs(0.5 * x - 1)], [(-2, 2), (2, 0), (6, 2)], strich=[(-4, 2, 8, 2)], einheit=(23, 26))
+     + r'<p>Das V liegt zwischen \(-2\) und \(6\) unter der Horizontalen oder auf ihr.</p><p><strong>Rechnerisch:</strong> Der Term liegt zwischen \(-2\) und \(2\).</p>\[ -2 \leq \tfrac{1}{2}x - 1 \leq 2 \]\[ -1 \leq \tfrac{1}{2}x \leq 3 \]\[ -2 \leq x \leq 6 \]\[ L = [-2;\, 6] \]<p>Beide Wege geben dasselbe. Die Skizze zeigt sofort, dass die Lösung ein einziges Intervall ist. Die Rechnung liefert die Grenzen genau, auch wenn sie nicht auf Gitterpunkten liegen.</p>'),
     (r'Ich kann Rechnung und Bild vergleichen, wenn auf beiden Seiten ein \(x\) steht.',
      r'Löse \(|x - 1| = 2x - 5\) rechnerisch mit zwei Fällen und danach mit einer Skizze der beiden Graphen. Warum stimmen die Ergebnisse zuerst nicht überein? Für welche \(x\) gilt \(|x - 1| \lt 2x - 5\)?',
      r'<p><strong>Rechnerisch:</strong></p>\[ x - 1 = 2x - 5 \]\[ x = 4 \]<p>oder</p>\[ -(x - 1) = 2x - 5 \]\[ x = 2 \]<p><strong>Grafisch:</strong> Das V mit Knick \((1 \mid 0)\) und die Gerade \(y = 2x - 5\) schneiden sich nur in \((4 \mid 3)\).</p>'
