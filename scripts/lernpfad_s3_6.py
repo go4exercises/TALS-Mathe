@@ -9,9 +9,8 @@ HILFEN    linie(f, a, b) Gerade durch zwei Punkte des Graphen; knick(f) Schnittp
           Bedingung den Term, der aus drei Werten von f entsteht; gemeinsam(a, u, v, m, q) zählt die gemeinsamen Punkte von V und Gerade.
 """
 import math
-import re
 
-from lernpfad_bild import BLAU, GRAU, GRUEN, ORANGE, graph_frei, tafel, zug
+from lernpfad_bild import BLAU, GRAU, GRUEN, ORANGE, graph_frei, ruecke, tafel, zug
 
 SEITE = dict(datei='lernpfade/betragsfunktionen.html', nr='3.6', titel='Betragsfunktionen', matrix='s3', nav='s3-6',
              lead='§A Aufgaben mit §T Teilaufgaben, vom Graphen von |x| über das Umklappen und die abschnittsweise Schreibweise bis zu Gleichungen und '
@@ -141,36 +140,24 @@ def P(x, y, name='', dx=9, dy=-8, **rest):
     return dict(x=x, y=y, name=name, dx=dx, dy=dy, **rest)
 
 
-def ruecke(svg, **zahlen):
-    """Achsenzahlen versetzen, die in einem Knick stehen: Name x1 für 1 und xm3 für −3 auf der x-Achse, y2 auf der y-Achse; Wert (dx, dy) in Pixeln oder None für weglassen."""
-    for name, wohin in zahlen.items():
-        zahl = name[1:].replace('m', '−')
-        anker = 'middle' if name[0] == 'x' else '(?:start|end)'
-        m = [z for z in re.finditer(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*text-anchor="' + anker + '"[^>]*>' + zahl + '</text>', svg)]
-        assert len(m) == 1, (name, len(m))
-        neu = '' if wohin is None else m[0][0].replace(f'x="{m[0][1]}"', f'x="{float(m[0][1]) + wohin[0]:g}"').replace(f'y="{m[0][2]}"', f'y="{float(m[0][2]) + wohin[1]:g}"')
-        svg = svg.replace(m[0][0], neu)
-    return svg
-
-
 def grau(f, von, bis):
     """Weggeklapptes Stück von f: strichliert."""
     return dict(f=f, von=von, bis=bis, farbe=GRAU, art='5 5')
 
 
 V6 = {'Graph A': lambda x: -abs(x - 2) + 3, 'Graph B': lambda x: 0.5 * abs(x) - 2, 'Graph C': lambda x: -2 * abs(x + 1) + 2}
-BILD6 = tafel([(n, bild(alt, (-7, 8, -4, 5), V6[n], punkte=[p], einheit=(12, 12), text=(2, 2))) for n, alt, p in (
+BILD6 = tafel([(n, (lambda s: ruecke(s, xm2=(-9, -20)) if n == 'Graph C' else s)(bild(alt, (-7, 8, -4, 5), V6[n], punkte=[p], einheit=(12, 12), text=(2, 2)))) for n, alt, p in (
     ('Graph A', 'Nach unten geöffneter Graph mit zwei geraden Ästen, Spitze (2 | 3), er geht durch (−1 | 0) und (5 | 0).', (2, 3)),
     ('Graph B', 'Nach oben geöffneter, flacher Graph mit zwei geraden Ästen, Spitze (0 | −2), er geht durch (−4 | 0) und (4 | 0).', (0, -2)),
     ('Graph C', 'Nach unten geöffneter, steiler Graph mit zwei geraden Ästen, Spitze (−1 | 2), er geht durch (−2 | 0) und (0 | 0).', (-1, 2)))], 3, 150)
 BILD10 = tafel([
-    ('Graph A', bild('Nach oben geöffneter Graph mit zwei geraden Ästen, Spitze (−2 | −3), er geht durch (2 | 3).', (-6, 4, -4, 5), lambda x: 1.5 * abs(x + 2) - 3, punkte=[(-2, -3), (2, 3)], einheit=(20, 20))),
+    ('Graph A', ruecke(bild('Nach oben geöffneter Graph mit zwei geraden Ästen, Spitze (−2 | −3), er geht durch (2 | 3).', (-6, 4, -4, 5), lambda x: 1.5 * abs(x + 2) - 3, punkte=[(-2, -3), (2, 3)], einheit=(20, 20), text=(2, 1)), xm4=(9, 0))),
     ('Graph B', bild('Nach unten geöffneter Graph mit zwei geraden Ästen, Spitze (1 | 4), er geht durch (4 | 2).', (-4, 6, -2, 6), lambda x: -2 / 3 * abs(x - 1) + 4, punkte=[(1, 4), (4, 2)], einheit=(20, 20)))], 2, 220)
 F13 = lambda x: 0.5 * (x + 1) * (x - 3)
 V13 = {'Bild A': lambda x: -F13(x), 'Bild B': lambda x: abs(F13(x)) - 2, 'Bild C': lambda x: abs(F13(x) - 2), 'Bild D': lambda x: abs(F13(x)), 'Bild E': lambda x: -abs(F13(x))}
 BILD13 = (bild('Graph von f: nach oben geöffnete Parabel durch (−1 | 0) und (3 | 0) mit dem Scheitel (1 | −2).', (-4, 6, -4, 5), dict(f=F13, farbe=ORANGE, name='f', bei=4.2, dx=10, dy=4),
                punkte=[(-1, 0), (1, -2), (3, 0)], einheit=(17, 17), text=(2, 1))
-          + tafel([(n, bild(alt, (-4, 6, -5, 5), V13[n], einheit=(13, 13), text=(2, 2))) for n, alt in (
+          + tafel([(n, bild(alt, (-4, 6, -5, 5), V13[n], einheit=(13, 13), text=(2, 2)) if n != 'Bild B' else ruecke(bild(alt, (-4, 6, -5, 5), V13[n], einheit=(13, 13), text=(2, 2)), xm2=None)) for n, alt in (
               ('Bild A', 'Nach unten geöffnete Parabel durch (−1 | 0) und (3 | 0) mit dem Scheitel (1 | 2).'),
               ('Bild B', 'W-förmiger Graph mit Knicken bei (−1 | −2) und (3 | −2), dazwischen ein Bogen bis (1 | 0).'),
               ('Bild C', 'W-förmiger Graph mit zwei Knicken auf der x-Achse knapp vor −1.8 und 3.8, dazwischen ein Bogen bis (1 | 4).'),
@@ -180,14 +167,14 @@ HILFEN['b13'] = lambda f: welches(V13, f)
 HILFEN['f13'] = F13
 G15 = [(lambda x: 2 * x + 7, -5, -2), (lambda x: 1 - x, -2, 3), (lambda x: 0.5 * x - 2, 3, 6)]
 HILFEN['g15'] = lambda x: 2 * x + 7 if x < -2 else 1 - x if x <= 3 else x / 2 - 2
-BILD15 = bild('Graph aus drei geraden Stücken: von (−5 | −3) nach (−2 | 3), weiter nach (3 | −2) und nach einem Sprung von (3 | −0.5) nach (6 | 1).', (-6, 7, -4, 4),
-              *[dict(f=f, von=a, bis=b, farbe=BLAU) for f, a, b in G15], punkte=[P(3, -2, farbe=BLAU), P(3, -0.5, farbe=BLAU, offen=True)])
-BILD18 = bild('Graph von f mit zwei geraden Ästen und der Spitze (−1 | −3), dazu eine steigende Gerade g durch (−1 | 0).', (-6, 5, -4, 6),
-              dict(f=lambda x: 2 * abs(x + 1) - 3, name='f', bei=-4.4, dx=-14, dy=2), dict(f=lambda x: x + 1, name='g', bei=3.9, dx=4, dy=20), einheit=(26, 24))
+BILD15 = ruecke(bild('Graph aus drei geraden Stücken: von (−5 | −3) nach (−2 | 3), weiter nach (3 | −2) und nach einem Sprung von (3 | −0.5) nach (6 | 1).', (-6, 7, -4, 4),
+              *[dict(f=f, von=a, bis=b, farbe=BLAU) for f, a, b in G15], punkte=[P(3, -2, farbe=BLAU), P(3, -0.5, farbe=BLAU, offen=True)]), y1=None)
+BILD18 = ruecke(bild('Graph von f mit zwei geraden Ästen und der Spitze (−1 | −3), dazu eine steigende Gerade g durch (−1 | 0).', (-6, 5, -4, 6),
+              dict(f=lambda x: 2 * abs(x + 1) - 3, name='f', bei=-4.4, dx=-14, dy=2), dict(f=lambda x: x + 1, name='g', bei=3.9, dx=4, dy=20), einheit=(26, 24)), y1=None, xm1=(3, 20))
 BILD20 = ruecke(bild('W-förmiger Graph mit Knicken bei (−5 | 0) und (0 | 0), dazwischen ein Bogen, der bei −2.5 am höchsten ist.', (-8, 3, -1, 10), lambda x: abs(x * x + 5 * x), punkte=[(-5, 0), (0, 0)], einheit=(26, 20)), y1=None, y2=None)
 ZWEI = lambda alt, fenster, f, g, punkte, **rest: bild(alt, fenster, dict(f=f), dict(f=g), punkte=punkte, **rest)
 KENN = zug((-3, 3), (1, 3), (4, -3), (8, -3))
-BILDZ2 = bild('Waagrecht auf der Höhe 3 bis (1 | 3), dann gerade hinunter bis (4 | −3), danach waagrecht auf der Höhe −3.', (-3, 8, -5, 5), dict(f=KENN, von=-3, bis=8), punkte=[(1, 3), (4, -3)], einheit=(24, 20))
+BILDZ2 = ruecke(bild('Waagrecht auf der Höhe 3 bis (1 | 3), dann gerade hinunter bis (4 | −3), danach waagrecht auf der Höhe −3.', (-3, 8, -5, 5), dict(f=KENN, von=-3, bis=8), punkte=[(1, 3), (4, -3)], einheit=(24, 20)), y3=(0, -8), y4=None)
 BILDA2 = bild('Querschnitt des Grabens: Boden waagrecht bis (0 | 0), dann gerade hinunter bis (1.2 | −0.9) und gerade hinauf bis (2.4 | 0), danach waagrecht.', (-0.4, 2.8, -1.2, 0.6),
               dict(f=zug((-0.4, 0), (0, 0), (1.2, -0.9), (2.4, 0), (2.8, 0)), von=-0.4, bis=2.8), schritt=(0.4, 0.3), einheit=(95, 95))
 BILDA3 = bild('Ein Lichtstrahl startet bei (0 | 30), trifft die x-Achse bei (40 | 0), steigt danach wieder und endet an einer senkrechten Wand bei 100.', (0, 110, 0, 60),
@@ -197,7 +184,8 @@ BILDA4 = bild('Temperatur T über der Zeit t: gerade von (0 | 20) nach (5 | 970)
               dict(f=zug((0, 20), (5, 970), (7, 970), (12, 470)), von=0, bis=12), punkte=[(0, 20), (5, 970), (7, 970), (12, 470)], schritt=(1, 100), einheit=(22, 0.18), text=(1, 2), achsen=('t', 'T'))
 
 RAUTE = lambda alt, u, a, b, fenster: bild(alt, fenster, *[dict(f=lambda x, s=s: s * b * (1 - abs(x - u) / a), von=u - a, bis=u + a, farbe=BLAU) for s in (1, -1)],
-                                           punkte=[(u - a, 0), (u + a, 0), (u, b), (u, -b)])
+                                           punkte=[P(x, y, f'({x} | {y})'.replace('-', '−'), dx, dy) for x, y, dx, dy in (
+                                               (u - a, 0, -26, -8), (u + a, 0, 26, -8), (u, b, 32 if u == 0 else 4, -9), (u, -b, 34 if u == 0 else 4, 19))], text=(20, 20))
 
 AUFGABEN = [
 
@@ -268,17 +256,17 @@ AUFGABEN = [
   auftrag=r'Zeichne den Graphen ohne Wertetabelle und gib den Knickpunkt \(K\) an.', teile=[
   t(r'\(f(x) = 5 - 2|x - 3|\)', r'\(K(3 \mid 5)\)' + bild('Nach unten geöffneter Graph mit dem Knickpunkt K(3 | 5) durch (0 | −1) und (5 | 1).', (-1, 8, -4, 6), lambda x: 5 - 2 * abs(x - 3), punkte=[P(3, 5, 'K', 12, 2), (2, 3), (4, 3), (0, -1)]),
     r'\(u = 3\), \(v = 5\) und \(a = -2\): Der Graph ist nach unten geöffnet. Von \(K(3 \mid 5)\) aus \(1\) zur Seite und \(2\) hinunter liefert die Punkte \(A(2 \mid 3)\) und \(B(4 \mid 3)\).<br>Kontrolle: \(f(0) = 5 - 2 \cdot 3 = -1\)', 'punkt(*knick(lambda z: 5 - 2*abs(z - 3)))', f='5 - 2*abs(x - 3)', werte=dict(u='3', v='5', a='-2', A='punkt(2, 5 - 2*abs(2 - 3))', B='punkt(4, 5 - 2*abs(4 - 3))'), platz=0),
-  t(r'\(f(x) = \left|2 - \frac{1}{2}x\right| - 1\)', r'\(K(4 \mid -1)\)' + bild('Nach oben geöffneter, flacher Graph mit dem Knickpunkt K(4 | −1) durch (0 | 1), (2 | 0) und (6 | 0).', (-3, 10, -2, 4), lambda x: abs(2 - x / 2) - 1, punkte=[P(4, -1, 'K', 10, 14), (0, 1), (2, 0), (6, 0)]),
+  t(r'\(f(x) = \left|2 - \frac{1}{2}x\right| - 1\)', r'\(K(4 \mid -1)\)' + ruecke(bild('Nach oben geöffneter, flacher Graph mit dem Knickpunkt K(4 | −1) durch (0 | 1), (2 | 0) und (6 | 0).', (-3, 10, -2, 4), lambda x: abs(2 - x / 2) - 1, punkte=[P(4, -1, 'K', 10, 14), (0, 1), (2, 0), (6, 0)]), y1=None),
     r'Der Term im Betrag ist null für \(x = 4\), und \(f(4) = -1\).<br>Mit \(\left|2 - \frac{1}{2}x\right| = \frac{1}{2}|x - 4|\) sind die Steigungen \(-\frac{1}{2}\) und \(\frac{1}{2}\). Auf \(2\) Schritte zur Seite geht es um \(1\) hinauf. Der Graph geht durch \((2 \mid 0)\) und \((6 \mid 0)\).', 'punkt(*knick(lambda z: abs(2 - z/2) - 1))', f='abs(2 - x/2) - 1', x=[4], platz=0),
  ]),
 
  dict(id='k9', kompetenz='3.6-2', stufe='kern', titel='Graph und Achsen', rechner=False, lernen='p4', lang=True, terme=False,
   auftrag='Rechne. Eine Skizze hilft.', teile=[
+  t(r'In welchen Punkten schneidet der Graph von \(f(x) = \frac{1}{4}|x + 2| + 1\) die Achsen?', r'nur in \(P(0 \mid \frac{3}{2})\)', r'\(y\)-Achse: \(f(0) = \frac{1}{4} \cdot 2 + 1 = \frac{3}{2}\)<br>\(x\)-Achse: Der Knickpunkt \(K(-2 \mid 1)\) liegt darüber, und der Graph ist nach oben geöffnet. Er erreicht die \(x\)-Achse nie.<br>Rechnerisch: Für eine Nullstelle müsste der Betrag \(-4\) sein. Das ist unmöglich.',
+    '(punkt(0, abs(0 + 2)/4 + 1), len(null(lambda z: abs(z + 2)/4 + 1)) == 0)', f='abs(x + 2)/4 + 1', werte=dict(K='punkt(-2, 1)')),
   t(r'Der Graph von \(f(x) = 6 - |4x - 2|\) und die \(x\)-Achse begrenzen ein Dreieck. Bestimme seine Ecken und seinen Flächeninhalt \(F\).', r'\(A(-1 \mid 0)\), \(B(2 \mid 0)\), \(C(\frac{1}{2} \mid 6)\); \(F = 9\)',
     r'Zwei Ecken sind die Schnittpunkte mit der \(x\)-Achse, also die Nullstellen:\[ |4x - 2| = 6 \]\(4x - 2 = 6\) gibt \(x = 2\).<br>\(4x - 2 = -6\) gibt \(x = -1\).<br>Die dritte Ecke ist der Knickpunkt. Dort ist \(4x - 2 = 0\), also \(x = \frac{1}{2}\) und \(f(\frac{1}{2}) = 6\).<br>Die Grundseite ist \(2 - (-1) = 3\) lang, die Höhe ist \(6\):\[ F = \frac{3 \cdot 6}{2} = 9 \]',
     '(*[punkt(z, 0) for z in null(lambda z: 6 - abs(4*z - 2))], punkt(*knick(lambda z: 6 - abs(4*z - 2))), sum(max(0, 6 - abs(4*(k + 0.5)/1000 - 2))/1000 for k in range(-2000, 3000)))', f='6 - abs(4*x - 2)', x=[2, -1, '1/2'], platz=30),
-  t(r'In welchen Punkten schneidet der Graph von \(f(x) = \frac{1}{4}|x + 2| + 1\) die Achsen?', r'nur in \(P(0 \mid \frac{3}{2})\)', r'\(y\)-Achse: \(f(0) = \frac{1}{4} \cdot 2 + 1 = \frac{3}{2}\)<br>\(x\)-Achse: Der Knickpunkt \(K(-2 \mid 1)\) liegt darüber, und der Graph ist nach oben geöffnet. Er erreicht die \(x\)-Achse nie.<br>Rechnerisch: Für eine Nullstelle müsste der Betrag \(-4\) sein. Das ist unmöglich.',
-    '(punkt(0, abs(0 + 2)/4 + 1), len(null(lambda z: abs(z + 2)/4 + 1)) == 0)', f='abs(x + 2)/4 + 1', werte=dict(K='punkt(-2, 1)')),
   t(r'Der Graph von \(f(x) = a|x + 3| + v\) schneidet die \(y\)-Achse bei \(2\) und die \(x\)-Achse bei \(6\). Bestimme \(a\) und \(v\).', r'\(a = -\frac{1}{3}\), \(v = 3\)', r'Beide Punkte einsetzen:\[ f(0) = 3a + v = 2 \]\[ f(6) = 9a + v = 0 \]Subtrahieren: \(6a = -2\), also \(a = -\frac{1}{3}\).<br>Einsetzen: \(v = 2 - 3a = 3\)', '((0 - 2)/(abs(6 + 3) - abs(0 + 3)), 2 - 3*(0 - 2)/(abs(6 + 3) - abs(0 + 3)))', werte=dict(a='-1/3', v='3', f='lambda x: 3 - abs(x + 3)/3')),
  ]),
 
@@ -298,10 +286,10 @@ AUFGABEN = [
   auftrag=r'Zeichne den Graphen von \(y = |f(x)|\) im angegebenen Bereich. Gib alle Knickpunkte an, bei b) und c) auch den höchsten Punkt \(S\) des Bogens dazwischen.', teile=[
   t(r'\(f(x) = 3 - \frac{3}{2}x\) für \(-1 \leq x \leq 5\)', r'\(K(2 \mid 0)\)' + ruecke(bild('Gerade von (−1 | 4.5) nach (2 | 0), dort ein Knick, dann steigend bis (5 | 4.5). Strichliert die Fortsetzung der Geraden nach unten.', (-2, 6, -5, 6), dict(f=lambda x: abs(3 - 1.5 * x), von=-1, bis=5), grau(lambda x: 3 - 1.5 * x, 2, 5), punkte=[P(2, 0, 'K', 0, -16)]), x2=None),
     r'Die Gerade hat ihre Nullstelle bei \(x = 2\). Links davon liegt sie über der \(x\)-Achse und bleibt. Rechts davon liegt sie unter der \(x\)-Achse und wird nach oben gespiegelt.<br>Am Rand: \(f(5) = -\frac{9}{2}\), also \(|f(5)| = \frac{9}{2}\).', '(*[punkt(z, 0) for z in null(lambda z: 3 - 1.5*z)],)', f='3 - 1.5*x', x=[2, 3], platz=10),
-  t(r'\(f(x) = x^2 - 5x + 4\) für \(0 \leq x \leq 5\)', r'\(K_1(1 \mid 0)\), \(K_2(4 \mid 0)\), \(S(2.5 \mid 2.25)\)' + bild('Kurve von (0 | 4) fallend nach (1 | 0), dann ein Bogen bis (2.5 | 2.25) und zurück nach (4 | 0), danach steigend bis (5 | 4). Strichliert der Parabelbogen unter der x-Achse.', (-1, 6, -3, 5), dict(f=lambda x: abs(x * x - 5 * x + 4), von=0, bis=5), grau(lambda x: x * x - 5 * x + 4, 1, 4), punkte=[(1, 0), (4, 0), P(2.5, 2.25, 'S')], einheit=(28, 24)),
+  t(r'\(f(x) = x^2 - 5x + 4\) für \(0 \leq x \leq 5\)', r'\(K_1(1 \mid 0)\), \(K_2(4 \mid 0)\), \(S(2.5 \mid 2.25)\)' + ruecke(bild('Kurve von (0 | 4) fallend nach (1 | 0), dann ein Bogen bis (2.5 | 2.25) und zurück nach (4 | 0), danach steigend bis (5 | 4). Strichliert der Parabelbogen unter der x-Achse.', (-1, 6, -3, 5), dict(f=lambda x: abs(x * x - 5 * x + 4), von=0, bis=5), grau(lambda x: x * x - 5 * x + 4, 1, 4), punkte=[(1, 0), (4, 0), P(2.5, 2.25, 'S')], einheit=(28, 24)), x1=(-9, 0), x4=(9, 0)),
     r'Nullstellen: \((x - 1)(x - 4) = 0\), also \(1\) und \(4\). Der Scheitel von \(f\) liegt in der Mitte bei \(2.5\):\[ f(2.5) = 6.25 - 12.5 + 4 = -2.25 \]Die Parabel ist nach oben geöffnet. Unter der \(x\)-Achse liegt nur der Bogen zwischen den Nullstellen. Er wird nach oben gespiegelt, sein tiefster Punkt kommt auf die Höhe \(2.25\).',
     '(*[punkt(z, 0) for z in null(lambda z: z*z - 5*z + 4)], punkt(scheitel(lambda z: z*z - 5*z + 4)[0], abs(scheitel(lambda z: z*z - 5*z + 4)[1])))', f='x**2 - 5*x + 4', x=[1, 4, 3], platz=10),
-  t(r'\(f(x) = 4 - (x + 1)^2\) für \(-4 \leq x \leq 2\)', r'\(K_1(-3 \mid 0)\), \(K_2(1 \mid 0)\), \(S(-1 \mid 4)\)' + ruecke(bild('Kurve von (−4 | 5) fallend nach (−3 | 0), dann ein Bogen bis (−1 | 4) und zurück nach (1 | 0), danach steigend bis (2 | 5). Strichliert die beiden Parabelstücke unter der x-Achse.', (-5, 3, -6, 6), dict(f=lambda x: abs(4 - (x + 1) ** 2), von=-4, bis=2), grau(lambda x: 4 - (x + 1) ** 2, -4, -3), grau(lambda x: 4 - (x + 1) ** 2, 1, 2), punkte=[(-3, 0), (1, 0), P(-1, 4, 'S')], einheit=(28, 18)), xm3=(11, 20), x1=(-8, 20)),
+  t(r'\(f(x) = 4 - (x + 1)^2\) für \(-4 \leq x \leq 2\)', r'\(K_1(-3 \mid 0)\), \(K_2(1 \mid 0)\), \(S(-1 \mid 4)\)' + ruecke(bild('Kurve von (−4 | 5) fallend nach (−3 | 0), dann ein Bogen bis (−1 | 4) und zurück nach (1 | 0), danach steigend bis (2 | 5). Strichliert die beiden Parabelstücke unter der x-Achse.', (-5, 3, -6, 6), dict(f=lambda x: abs(4 - (x + 1) ** 2), von=-4, bis=2), grau(lambda x: 4 - (x + 1) ** 2, -4, -3), grau(lambda x: 4 - (x + 1) ** 2, 1, 2), punkte=[(-3, 0), (1, 0), P(-1, 4, 'S')], einheit=(28, 18)), xm3=(11, 20), xm2=None, x1=(-8, 20)),
     r'Nullstellen: \((x + 1)^2 = 4\), also \(x + 1 = \pm 2\). Das gibt \(-3\) und \(1\).<br>Die Parabel ist nach unten geöffnet. Der Bogen zwischen den Nullstellen liegt oben und bleibt, mit ihm der Scheitel \(S(-1 \mid 4)\). Die äusseren Teile liegen unter der \(x\)-Achse und werden nach oben gespiegelt.<br>Am Rand: \(f(-4) = f(2) = -5\), die Höhe ist dort also \(5\).',
     '(*[punkt(z, 0) for z in null(lambda z: 4 - (z + 1)**2)], punkt(*scheitel(lambda z: 4 - (z + 1)**2)))', f='4 - (x + 1)**2', x=[-3, 1, 0], platz=10),
  ]),
@@ -369,11 +357,11 @@ AUFGABEN = [
 
  dict(id='k19', kompetenz='3.6-5', stufe='kern', titel='Zeichnen, lösen, vergleichen', rechner=False, lernen='p7', karo=120, lang=True, terme=False,
   auftrag='Zeichne beide Seiten der Gleichung als Graphen und lies die Lösungen ab. Kontrolliere sie mit einer Rechnung.', teile=[
-  t(r'\(|x - 2| = \frac{1}{2}x + 2\)', r'\(\mathbb{L} = \{0; 8\}\)' + ZWEI('Graph mit Knick (2 | 0) und Gerade durch (0 | 2) und (8 | 6), gemeinsame Punkte bei 0 und 8.', (-3, 10, -1, 8), lambda x: abs(x - 2), lambda x: x / 2 + 2, [(0, 2), (8, 6)]),
+  t(r'\(|x - 2| = \frac{1}{2}x + 2\)', r'\(\mathbb{L} = \{0; 8\}\)' + ruecke(ZWEI('Graph mit Knick (2 | 0) und Gerade durch (0 | 2) und (8 | 6), gemeinsame Punkte bei 0 und 8.', (-3, 10, -1, 8), lambda x: abs(x - 2), lambda x: x / 2 + 2, [(0, 2), (8, 6)]), y2=None),
     r'Blau ist die linke Seite der Gleichung, orange die rechte. Links steht ein V mit dem Knick bei \(2\), rechts eine Gerade. Sie schneiden sich bei \(0\) und bei \(8\).<br>Rechnung:<br>Fall 1, \(x \geq 2\): \(x - 2 = \frac{1}{2}x + 2\) gibt \(\frac{1}{2}x = 4\), also \(x = 8\).<br>Fall 2, \(x \lt 2\): \(-x + 2 = \frac{1}{2}x + 2\) gibt \(x = 0\).<br>Beide Zahlen liegen in ihrem Fall.', 'menge(*null(lambda z: abs(z - 2) - z/2 - 2))', platz=12),
-  t(r'\(|x - 4| = 1 - \frac{1}{3}x\)', r'\(\mathbb{L} = \{\,\}\)' + ruecke(ZWEI('Graph mit Knick (4 | 0) und fallende Gerade durch (0 | 1) und (3 | 0), ohne gemeinsamen Punkt.', (-3, 9, -2, 6), lambda x: abs(x - 4), lambda x: 1 - x / 3, []), x4=(0, 25)),
+  t(r'\(|x - 4| = 1 - \frac{1}{3}x\)', r'\(\mathbb{L} = \{\,\}\)' + ruecke(ZWEI('Graph mit Knick (4 | 0) und fallende Gerade durch (0 | 1) und (3 | 0), ohne gemeinsamen Punkt.', (-3, 9, -2, 6), lambda x: abs(x - 4), lambda x: 1 - x / 3, []), x4=(0, 25), y1=None, y4=None),
     r'Beim Knick \(K(4 \mid 0)\) liegt die Gerade tiefer, auf der Höhe \(-\frac{1}{3}\). Nach links steigt das V steiler an als die Gerade. Nach rechts steigt es, während die Gerade fällt. Die Graphen haben keinen gemeinsamen Punkt.<br>Rechnung:<br>Fall 1, \(x \geq 4\): \(x - 4 = 1 - \frac{1}{3}x\) gibt \(x = \frac{15}{4}\). Das ist kleiner als \(4\) und fällt weg.<br>Fall 2, \(x \lt 4\): \(-x + 4 = 1 - \frac{1}{3}x\) gibt \(x = \frac{9}{2}\). Das ist grösser als \(4\) und fällt weg.<br>Wer die Fälle nicht prüft, meldet zwei falsche Lösungen.', 'menge(*null(lambda z: abs(z - 4) - 1 + z/3))', schein=[15 / 4, 9 / 2], werte=dict(K='punkt(4, 0)'), platz=12),
-  t(r'\(|x - 1| = -x^2 + 2x + 5\)', r'\(\mathbb{L} = \{-1; 3\}\)' + ZWEI('Graph mit Knick (1 | 0) und nach unten geöffnete Parabel mit Scheitel (1 | 6), gemeinsame Punkte (−1 | 2) und (3 | 2).', (-4, 6, -2, 7), lambda x: abs(x - 1), lambda x: -x * x + 2 * x + 5, [(-1, 2), (3, 2)]),
+  t(r'\(|x - 1| = -x^2 + 2x + 5\)', r'\(\mathbb{L} = \{-1; 3\}\)' + ruecke(ZWEI('Graph mit Knick (1 | 0) und nach unten geöffnete Parabel mit Scheitel (1 | 6), gemeinsame Punkte (−1 | 2) und (3 | 2).', (-4, 6, -2, 7), lambda x: abs(x - 1), lambda x: -x * x + 2 * x + 5, [(-1, 2), (3, 2)]), y1=None),
     r'Rechts steht eine nach unten geöffnete Parabel. Quadratisch ergänzt: \(-(x - 1)^2 + 6\), der Scheitel ist \(S(1 \mid 6)\).<br>Rechnung:<br>Fall 1, \(x \geq 1\):\[ x - 1 = -x^2 + 2x + 5 \]\[ x^2 - x - 6 = 0 \]Das gibt \(3\) und \(-2\). Nur \(3\) passt zum Fall.<br>Fall 2, \(x \lt 1\):\[ -x + 1 = -x^2 + 2x + 5 \]\[ x^2 - 3x - 4 = 0 \]Das gibt \(-1\) und \(4\). Nur \(-1\) passt zum Fall.', 'menge(*null(lambda z: abs(z - 1) + z*z - 2*z - 5))', schein=[-2, 4], werte=dict(S='punkt(1, 6)'), platz=20),
  ]),
 
@@ -388,9 +376,9 @@ AUFGABEN = [
 
  dict(id='k21', kompetenz='3.6-5', stufe='kern', titel='Welcher Graph liegt höher?', rechner=False, lernen='p9', karo=120, lang=True, terme=False,
   auftrag='Zeichne beide Seiten der Ungleichung als Graphen und lies die Lösungsmenge ab. Bestätige die Grenzen durch Einsetzen.', teile=[
-  t(r'\(|x - 4| \lt |x + 2|\)', r'\(\mathbb{L} = \left]1; \infty\right[\)' + ZWEI('Zwei gleich steile Graphen mit den Knicken (4 | 0) und (−2 | 0), gemeinsamer Punkt (1 | 3).', (-6, 7, -1, 7), lambda x: abs(x - 4), lambda x: abs(x + 2), [(1, 3)]),
+  t(r'\(|x - 4| \lt |x + 2|\)', r'\(\mathbb{L} = \left]1; \infty\right[\)' + ruecke(ZWEI('Zwei gleich steile Graphen mit den Knicken (4 | 0) und (−2 | 0), gemeinsamer Punkt (1 | 3).', (-6, 7, -1, 7), lambda x: abs(x - 4), lambda x: abs(x + 2), [(1, 3)]), y2=None, y4=None),
     r'Blau ist die linke Seite der Ungleichung, orange die rechte. Beide Graphen sind gleich steil, die Knicke liegen bei \(4\) und bei \(-2\). Sie schneiden sich in der Mitte bei \(1\): \(|1 - 4| = |1 + 2| = 3\)<br>Rechts davon liegt der Graph von \(|x - 4|\) tiefer. Das sind die Zahlen, die näher bei \(4\) als bei \(-2\) liegen.', "bereich('abs(x - 4) < abs(x + 2) - 1e-9')", platz=10),
-  t(r'\(2|x + 3| \lt 9 - |x|\)<br>Die beiden Graphen schliessen ein Viereck ein. Gib auch seine Ecken an.', r'\(\mathbb{L} = \left]-5; 1\right[\), Ecken \(A(-3 \mid 0)\), \(B(1 \mid 8)\), \(C(0 \mid 9)\), \(D(-5 \mid 4)\)' + ZWEI('Nach oben geöffneter Graph mit Knick (−3 | 0) und nach unten geöffneter Graph mit Knick (0 | 9), gemeinsame Punkte (−5 | 4) und (1 | 8).', (-7, 5, -1, 10), lambda x: 2 * abs(x + 3), lambda x: 9 - abs(x), [(-5, 4), (1, 8), (-3, 0), (0, 9)], einheit=(24, 20)),
+  t(r'\(2|x + 3| \lt 9 - |x|\)<br>Die beiden Graphen schliessen ein Viereck ein. Gib auch seine Ecken an.', r'\(\mathbb{L} = \left]-5; 1\right[\), Ecken \(A(-3 \mid 0)\), \(B(1 \mid 8)\), \(C(0 \mid 9)\), \(D(-5 \mid 4)\)' + ruecke(ZWEI('Nach oben geöffneter Graph mit Knick (−3 | 0) und nach unten geöffneter Graph mit Knick (0 | 9), gemeinsame Punkte (−5 | 4) und (1 | 8).', (-7, 5, -1, 11), lambda x: 2 * abs(x + 3), lambda x: 9 - abs(x), [P(-5, 4, 'D', -14, 4), P(1, 8, 'B', 14, 2), P(-3, 0, 'A', 0, -18), P(0, 9, 'C', 13, -5)], einheit=(24, 20)), y9=None),
     r'Links steht ein V mit dem Knick \(K_1(-3 \mid 0)\) und den Steigungen \(-2\) und \(2\), rechts ein nach unten geöffneter Graph mit dem Knick \(K_2(0 \mid 9)\) und den Steigungen \(1\) und \(-1\).<br>Die Graphen schneiden sich bei \(-5\) und bei \(1\). Einsetzen:<br>\(2 \cdot \left|-5 + 3\right| = 4\) und \(9 - \left|-5\right| = 4\)<br>\(2 \cdot |1 + 3| = 8\) und \(9 - |1| = 8\)<br>Dazwischen liegt das V tiefer. Gleiche Werte sind nicht erlaubt, die Grenzen gehören also nicht dazu.<br>Ecken des Vierecks sind die beiden Knicke und die beiden Schnittpunkte.', "(bereich('2*abs(x + 3) < 9 - abs(x) - 1e-9'), punkt(*knick(lambda z: 2*abs(z + 3))), *[punkt(z, 9 - abs(z)) for z in null(lambda z: 2*abs(z + 3) - 9 + abs(z))][::-1][:1], punkt(*knick(lambda z: 9 - abs(z))), punkt(null(lambda z: 2*abs(z + 3) - 9 + abs(z))[0], 2*abs(null(lambda z: 2*abs(z + 3) - 9 + abs(z))[0] + 3)))", werte=dict(K_1='punkt(-3, 0)', K_2='punkt(0, 9)'), platz=20),
  ]),
 
@@ -408,10 +396,10 @@ AUFGABEN = [
   auftrag='Löse die Aufgaben mit dem Graphen der Funktion im Betrag.', teile=[
   t(r'Für welche \(q\) hat der Graph von \(y = |x^2 - 8x + q|\) keinen Knick?', r'\(q \geq 16\)', r'Knicke entstehen dort, wo \(x^2 - 8x + q\) das Vorzeichen wechselt. Die Parabel ist nach oben geöffnet. Ohne Vorzeichenwechsel darf ihr Scheitel nicht unter der \(x\)-Achse liegen.<br>Quadratisch ergänzen:\[ x^2 - 8x + q = (x - 4)^2 + q - 16 \]Der Scheitel hat die Höhe \(q - 16\). Also muss \(q - 16 \geq 0\) sein. Bei \(q = 16\) berührt die Parabel die \(x\)-Achse nur, auch dann entsteht kein Knick.',
     "bereich('tief(q) >= -1e-9', 'q')", werte=dict(q=['17', '16'], y='abs(x**2 - 8*x + 17)')),
-  t(r'Zeichne den Graphen von \(y = ||x - 1| - 3|\) und gib alle Knickpunkte an.', r'\(K_1(-2 \mid 0)\), \(K_2(1 \mid 3)\), \(K_3(4 \mid 0)\)' + ruecke(bild('Zickzackförmiger Graph: fallend nach (−2 | 0), steigend nach (1 | 3), fallend nach (4 | 0), dann steigend. Strichliert das V unter der x-Achse mit der Spitze (1 | −3).', (-6, 8, -4, 5), dict(f=lambda x: abs(abs(x - 1) - 3)), grau(lambda x: abs(x - 1) - 3, -2, 4), punkte=[(-2, 0), (1, 3), (4, 0)], text=(2, 1)), xm2=(-9, 20), x4=(9, 20)),
+  t(r'Zeichne den Graphen von \(y = ||x - 1| - 3|\) und gib alle Knickpunkte an.', r'\(K_1(-2 \mid 0)\), \(K_2(1 \mid 3)\), \(K_3(4 \mid 0)\)' + ruecke(bild('Zickzackförmiger Graph: fallend nach (−2 | 0), steigend nach (1 | 3), fallend nach (4 | 0), dann steigend. Strichliert das V unter der x-Achse mit der Spitze (1 | −3).', (-6, 8, -4, 5), dict(f=lambda x: abs(abs(x - 1) - 3)), grau(lambda x: abs(x - 1) - 3, -2, 4), punkte=[(-2, 0), (1, 3), (4, 0)], text=(2, 1)), xm2=(-9, 20), x4=(9, 20), y2=None, ym2=None),
     r'Zuerst \(|x - 1| - 3\) zeichnen: ein V mit dem Knick \(S(1 \mid -3)\) und den Nullstellen \(-2\) und \(4\).<br>Der äussere Betrag spiegelt den Teil unter der \(x\)-Achse nach oben. An den Nullstellen entstehen neue Knicke, der alte Knick kommt von \(-3\) auf die Höhe \(3\).',
     '(punkt(null(lambda z: abs(z - 1) - 3)[0], 0), punkt(1, abs(knick(lambda z: abs(z - 1) - 3)[1])), punkt(null(lambda z: abs(z - 1) - 3)[1], 0))', werte=dict(S='punkt(1, -3)', y='abs(abs(x - 1) - 3)'), platz=5),
-  t(r'\(f\) ist eine quadratische Funktion. Der Graph von \(y = |f(x)|\) hat die Knickpunkte \((-2 \mid 0)\) und \((6 \mid 0)\) und geht durch \(P(0 \mid 3)\). Gib alle möglichen Funktionsgleichungen von \(f\) an.', r'\(f(x) = \frac{1}{4}(x + 2)(x - 6)\) oder \(f(x) = -\frac{1}{4}(x + 2)(x - 6)\)' + ruecke(bild('W-förmiger Graph mit Knicken bei (−2 | 0) und (6 | 0) und Bogen durch (0 | 3) bis (2 | 4). Strichliert die nach unten gespiegelten Stücke.', (-5, 9, -5, 6), dict(f=lambda x: abs((x + 2) * (x - 6)) / 4), *[grau(lambda x, v=v: v * (x + 2) * (x - 6) / 4, a, b) for v, a, b in ((-1, -5, -2), (1, -2, 6), (-1, 6, 9))], punkte=[(-2, 0), (6, 0), P(0, 3, 'P', -16, -6)], text=(2, 1)), xm2=None, x6=None),
+  t(r'\(f\) ist eine quadratische Funktion. Der Graph von \(y = |f(x)|\) hat die Knickpunkte \((-2 \mid 0)\) und \((6 \mid 0)\) und geht durch \(P(0 \mid 3)\). Gib alle möglichen Funktionsgleichungen von \(f\) an.', r'\(f(x) = \frac{1}{4}(x + 2)(x - 6)\) oder \(f(x) = -\frac{1}{4}(x + 2)(x - 6)\)' + ruecke(bild('W-förmiger Graph mit Knicken bei (−2 | 0) und (6 | 0) und Bogen durch (0 | 3) bis (2 | 4). Strichliert die nach unten gespiegelten Stücke.', (-5, 9, -5, 6), dict(f=lambda x: abs((x + 2) * (x - 6)) / 4), *[grau(lambda x, v=v: v * (x + 2) * (x - 6) / 4, a, b) for v, a, b in ((-1, -5, -2), (1, -2, 6), (-1, 6, 9))], punkte=[(-2, 0), (6, 0), P(0, 3, 'P', -16, -6)], text=(2, 1)), xm2=None, x6=None, y3=None, ym3=None),
     r'Die Knicke sind die Nullstellen von \(f\), also \(f(x) = a(x + 2)(x - 6)\). Der Punkt \(P\) sagt nur, dass der Betrag von \(f(0)\) gleich \(3\) ist:\[ f(0) = a \cdot 2 \cdot (-6) = -12a \]\[ -12a = 3 \text{ oder } -12a = -3 \]\[ a = -\frac{1}{4} \text{ oder } a = \frac{1}{4} \]Beide Parabeln sind Spiegelbilder an der \(x\)-Achse. Der Betrag macht aus ihnen denselben Graphen.',
     '(3/12*(x + 2)*(x - 6), -3/12*(x + 2)*(x - 6))', werte=dict(f=['lambda x: (x + 2)*(x - 6)/4', 'lambda x: -(x + 2)*(x - 6)/4'], y='abs((x + 2)*(x - 6)/4)', P='punkt(0, 3)', a=['1/4', '-1/4']), platz=30),
  ]),
@@ -426,7 +414,7 @@ AUFGABEN = [
 
  dict(id='v4', kompetenz='3.6-5', stufe='vertiefung', titel='Bild und Rechnung zusammen', rechner=False, lernen='p9', lang=True, terme=False,
   auftrag='Bestimme die Lösungsmenge exakt. Eine Skizze zeigt, wie viele Grenzen es gibt.', teile=[
-  t(r'\(2|x + 1| = |x - 2| + 3\)', r'\(\mathbb{L} = \{-7; 1\}\)' + ZWEI('Steiler Graph mit Knick (−1 | 0) und Graph mit Knick (2 | 3), gemeinsame Punkte (−7 | 12) und (1 | 4).', (-9, 5, -1, 14), lambda x: 2 * abs(x + 1), lambda x: abs(x - 2) + 3, [(-7, 12), (1, 4)], einheit=(22, 14), text=(1, 2)),
+  t(r'\(2|x + 1| = |x - 2| + 3\)', r'\(\mathbb{L} = \{-7; 1\}\)' + ruecke(ZWEI('Steiler Graph mit Knick (−1 | 0) und Graph mit Knick (2 | 3), gemeinsame Punkte (−7 | 12) und (1 | 4).', (-9, 5, -1, 14), lambda x: 2 * abs(x + 1), lambda x: abs(x - 2) + 3, [(-7, 12), (1, 4)], einheit=(22, 14), text=(1, 2)), y2=None),
     r'Blau ist die linke Seite der Gleichung, orange die rechte. Links steht ein V mit dem Knick \(K_1(-1 \mid 0)\) und den Steigungen \(-2\) und \(2\), rechts eines mit dem Knick \(K_2(2 \mid 3)\) und den Steigungen \(-1\) und \(1\). Das linke V beginnt tiefer und ist steiler, es gibt zwei Schnittpunkte.<br>\(x \lt -1\): \(-2x - 2 = -x + 2 + 3\) gibt \(x = -7\), das passt.<br>\(-1 \leq x \lt 2\): \(2x + 2 = -x + 2 + 3\) gibt \(3x = 3\), also \(x = 1\), das passt.<br>\(x \geq 2\): \(2x + 2 = x - 2 + 3\) gibt \(x = -1\). Das liegt nicht im Abschnitt.', 'menge(*null(lambda z: 2*abs(z + 1) - abs(z - 2) - 3))', werte=dict(K_1='punkt(-1, 0)', K_2='punkt(2, 3)'), schein=[-1, 3]),
   t(r'\(|x^2 + 2x - 5| \leq 3\)', r'\(\mathbb{L} = \left[-4; -1 - \sqrt{3}\right] \cup \left[-1 + \sqrt{3}; 2\right]\)' + bild('W-förmiger Graph mit Knicken nahe bei −3.4 und 1.4 und Bogen bis (−1 | 6), dazu die Waagrechte auf der Höhe 3 mit vier gemeinsamen Punkten.', (-6, 4, -1, 8), lambda x: abs(x * x + 2 * x - 5), lambda x: 3, punkte=[(-4, 3), (-1 - 3 ** 0.5, 3), (-1 + 3 ** 0.5, 3), (2, 3)], einheit=(26, 22)),
     r'Quadratisch ergänzt: \(x^2 + 2x - 5 = (x + 1)^2 - 6\). Der Scheitel liegt bei \(-1\) auf der Höhe \(-6\). Der Bogen von \(|x^2 + 2x - 5|\) ist also \(6\) hoch, die Waagrechte auf der Höhe \(3\) schneidet viermal.<br>Grenzen aussen:\[ x^2 + 2x - 5 = 3 \]\[ (x + 4)(x - 2) = 0 \]\(x = -4\) oder \(x = 2\).<br>Grenzen innen:\[ x^2 + 2x - 5 = -3 \]\[ x^2 + 2x - 2 = 0 \]\[ x = \frac{-2 \pm \sqrt{12}}{2} = -1 \pm \sqrt{3} \]Unter der Waagrechten liegt der Graph zwischen \(-4\) und \(-1 - \sqrt{3}\) und nochmals zwischen \(-1 + \sqrt{3}\) und \(2\).', "bereich('abs(x**2 + 2*x - 5) <= 3 + 1e-9')", x=[-4, 2, '-1 - sqrt(3)', '-1 + sqrt(3)'], schein=[-4, 2]),
@@ -435,9 +423,9 @@ AUFGABEN = [
  # ══ Zusatz (2 Aufgaben, 3 Teile) ══════════════════════════════════════════════════════════════════
  dict(id='z1', kompetenz='3.6-2', stufe='zusatz', titel='Beträge auf beiden Achsen', rechner=False, lernen='p4', lang=True, terme=False, karo=60,
   auftrag=r'Alle Punkte \(P(x \mid y)\), welche die Gleichung erfüllen, bilden eine geschlossene Figur. Zeichne sie und berechne ihren Flächeninhalt \(F\).', teile=[
-  t(r'\(|x| + |y| = 3\)', r'\(F = 18\)' + RAUTE('Auf der Spitze stehendes Quadrat mit den Ecken (−3 | 0), (0 | 3), (3 | 0) und (0 | −3).', 0, 3, 3, (-5, 5, -4, 4)), r'Nach \(|y|\) auflösen: \(|y| = 3 - |x|\). Oberhalb der \(x\)-Achse ist \(y = 3 - |x|\), ein nach unten geöffneter Graph mit dem Knick \((0 \mid 3)\). Unterhalb ist \(y = -(3 - |x|)\), sein Spiegelbild.<br>Zusammen entsteht ein Quadrat, dessen Diagonalen auf den Achsen liegen. Sie sind \(6\) lang:\[ F = \frac{6 \cdot 6}{2} = 18 \]',
+  t(r'\(|x| + |y| = 3\)', r'\(F = 18\)' + RAUTE('Auf der Spitze stehendes Quadrat mit den Ecken (−3 | 0), (0 | 3), (3 | 0) und (0 | −3).', 0, 3, 3, (-6, 6, -4, 5)), r'Nach \(|y|\) auflösen: \(|y| = 3 - |x|\). Oberhalb der \(x\)-Achse ist \(y = 3 - |x|\), ein nach unten geöffneter Graph mit dem Knick \((0 \mid 3)\). Unterhalb ist \(y = -(3 - |x|)\), sein Spiegelbild.<br>Zusammen entsteht ein Quadrat, dessen Diagonalen auf den Achsen liegen. Sie sind \(6\) lang:\[ F = \frac{6 \cdot 6}{2} = 18 \]',
     'rhombus(1, 1)(3)', x=[1], werte=dict(y=['2', '-2']), platz=8),
-  t(r'\(|x - 1| + 2|y| = 4\)', r'\(F = 16\)' + RAUTE('Raute mit den Ecken (−3 | 0), (1 | 2), (5 | 0) und (1 | −2).', 1, 4, 2, (-4, 6, -3, 3)), r'Nach \(|y|\) auflösen:\[ |y| = 2 - \frac{1}{2}|x - 1| \]Oben liegt ein nach unten geöffneter Graph mit dem Knick \((1 \mid 2)\) und den Nullstellen \(-3\) und \(5\), unten sein Spiegelbild. Das ist eine Raute mit den Diagonalen \(8\) und \(4\):\[ F = \frac{8 \cdot 4}{2} = 16 \]',
+  t(r'\(|x - 1| + 2|y| = 4\)', r'\(F = 16\)' + RAUTE('Raute mit den Ecken (−3 | 0), (1 | 2), (5 | 0) und (1 | −2).', 1, 4, 2, (-6, 8, -3, 4)), r'Nach \(|y|\) auflösen:\[ |y| = 2 - \frac{1}{2}|x - 1| \]Oben liegt ein nach unten geöffneter Graph mit dem Knick \((1 \mid 2)\) und den Nullstellen \(-3\) und \(5\), unten sein Spiegelbild. Das ist eine Raute mit den Diagonalen \(8\) und \(4\):\[ F = \frac{8 \cdot 4}{2} = 16 \]',
     'rhombus(1, 2)(4)', x=[3], werte=dict(y=['1', '-1']), platz=8),
  ]),
 

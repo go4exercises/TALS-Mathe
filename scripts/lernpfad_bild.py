@@ -33,6 +33,11 @@ def schrift(x, y, text, farbe=SCHWARZ, groesse=13, anker='middle', stil=''):
     return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{groesse}" text-anchor="{anker}" fill="{farbe}" {stil} {HALO}>{text}</text>'
 
 
+def kursiv(term):
+    """Term als Text im Bild: die Variablen x, y, z kursiv wie im Formelsatz."""
+    return re.sub('[xyz]', lambda m: f'<tspan font-family="\'Source Serif 4\', Georgia, serif" font-style="italic" font-size="115%">{m[0]}</tspan>', term)
+
+
 def name(x, y, text, farbe=SCHWARZ, groesse=15, anker='middle', index='', hoch=''):
     """Grösse oder Punkt: kursiv wie im Formelsatz, index tiefgestellt, hoch hochgestellt (f mit hoch='−1'). Punkte sind auch kursiv."""
     i = f'<tspan font-size="{groesse * 0.7:.0f}" dy="{groesse * 0.25:.0f}">{index}</tspan>' if index != '' else ''
@@ -95,7 +100,7 @@ def graph(alt, fenster, kurven=(), punkte=(), schritt=(1, 1), einheit=(24, 24), 
             w, n = w if isinstance(w, tuple) else (w, '')
             t.append(f'<path d="{f"M{X(w):.1f} {Y(y0):.1f}V{Y(y1):.1f}" if senkrecht else f"M{X(x0):.1f} {Y(w):.1f}H{X(x1):.1f}"}" {_strich(GRAU, 1.5, "6 4")}/>')
             if n:
-                schilder.append(schrift(X(w) + 5, Y(y1) + 10, n, GRAU, anker='start') if senkrecht else schrift(X(x1) - 2, Y(w) - 5, n, GRAU, anker='end'))
+                schilder.append(schrift(X(w) + 5, Y(y1) + 10, kursiv(n), GRAU, anker='start') if senkrecht else schrift(X(x1) - 2, Y(w) - 8, kursiv(n), GRAU, anker='end'))
     rand = 0.004 * (y1 - y0)
     for i, k in enumerate(kurven):
         k = k if isinstance(k, dict) else dict(f=k)
@@ -186,6 +191,33 @@ def zug(*ecken):
     return f
 
 
+def schiebe(svg, *zuege):
+    """Achsenzahlen verschieben, damit kein Graph sie berührt: (Zahl, dx, dy, stelle); stelle zählt gleiche Zahlen, zuerst die der x-Achse."""
+    for zahl, dx, dy, stelle in zuege:
+        m = list(re.finditer(rf'<text x="([-\d.]+)" y="([-\d.]+)"(?=[^>]*>{zahl}</text>)', svg))[stelle]
+        svg = f'{svg[:m.start()]}<text x="{float(m[1]) + dx:.1f}" y="{float(m[2]) + dy:.1f}"{svg[m.end():]}'
+    return svg
+
+
+def ruecke(svg, **zahlen):
+    """Achsenzahlen versetzen oder weglassen, die auf einem Graphen lägen: x1 für 1 und xm3 für −3 auf der x-Achse, y2 auf der y-Achse;
+    Wert (dx, dy) in Pixeln oder None für weglassen."""
+    for name_, wohin in zahlen.items():
+        zahl_, anker = name_[1:].replace('m', '−'), 'middle' if name_[0] == 'x' else '(?:start|end)'
+        m = re.findall(r'(<text x="([\d.]+)" y="([\d.]+)"[^>]*text-anchor="' + anker + '"[^>]*>' + zahl_ + '</text>)', svg)
+        assert len(m) == 1, (name_, len(m))
+        ganz, x, y = m[0]
+        svg = svg.replace(ganz, '' if wohin is None else ganz.replace(f'x="{x}" y="{y}"', f'x="{float(x) + wohin[0]:g}" y="{float(y) + wohin[1]:g}"'))
+    return svg
+
+
+def achse(svg, buchstabe, dx, dy=0):
+    """Den Namen einer Achse verschieben, wo sonst der Graph durch ihn liefe."""
+    neu, n = re.subn(rf'<text x="([\d.]+)" y="([\d.]+)"([^>]*font-size="15"[^>]*>{buchstabe}</text>)', lambda m: f'<text x="{float(m[1]) + dx:g}" y="{float(m[2]) + dy:g}"{m[3]}', svg)
+    assert n == 1, (buchstabe, n)
+    return neu
+
+
 def vztabelle(faktoren, stellen, zeichen, luecken=(), streng=False):
     """Vorzeichentabelle: faktoren [(Text, Funktion)], stellen aufsteigend [(Zahl, Text)]; zeichen = gesuchtes Vorzeichen, luecken = nicht definiert.
     streng: Die Nullstellen gehören nicht zur Lösung (< oder >). Die Tönung lässt bei jeder ausgeschlossenen Stelle einen weissen Spalt."""
@@ -209,7 +241,7 @@ def vztabelle(faktoren, stellen, zeichen, luecken=(), streng=False):
     t_.append(schrift(6, 17, 'Stelle', GRAU, 13, 'start'))
     for k, (txt, f) in enumerate(zeilen):
         y = oben + zh * k
-        t_ += [strecke(4, y, rechts, y, SCHWARZ if f is None else GRAU, 1.6 if f is None or k == 0 else 0.7), schrift(6, y + 19, txt, SCHWARZ, 14 if f else 13, 'start')]
+        t_ += [strecke(4, y, rechts, y, SCHWARZ if f is None else GRAU, 1.6 if f is None or k == 0 else 0.7), schrift(6, y + 19, kursiv(txt) if f else txt, SCHWARZ, 14 if f else 13, 'start')]
         for i, m in enumerate(mitten):
             plus = (f(m) if f else ganz[i]) > 0
             t_.append(schrift(links + breite * (i + 0.5), y + 20, '+' if plus else MINUS, BLAU if plus else ORANGE, 18, stil='font-weight="700"'))

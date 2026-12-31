@@ -8,15 +8,15 @@ import ast
 from lernpfad_bild import BLAU, ORANGE, SCHWARZ, figur, kreis, name, rechterwinkel, schrift, strecke, vieleck
 
 SEITE = dict(datei='lernpfade/potenzen.html', nr='1.2', titel='Potenzen', matrix='s1', nav='s1-2',
-             lead='48 Aufgaben mit 168 Teilaufgaben, von der einzelnen Potenz bis zu verschachtelten Wurzeln und Anwendungen. Zu jeder '
+             lead='48 Aufgaben mit 164 Teilaufgaben, von der einzelnen Potenz bis zu verschachtelten Wurzeln und Anwendungen. Zu jeder '
                   'Aufgabe gibt es das Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Rechnen mit Brüchen, Ausklammern und die binomischen Formeln, zum Beispiel \((a + b)(a - b) = a^2 - b^2\).',
              vorlink=[('Präsentation Terme und Strukturen', 'praesentationen/terme-strukturen.html'), ('Themenseite Grundlagen', 'schwerpunkt/s1-1-grundlagen.html')],
              kurz=['Potenzgesetze und Wurzeln', 'Hierarchie der Operationen'],
              anwendung='Hier sind die beiden Kompetenzen gemischt. Entscheide selbst, was gefragt ist.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[130, 25], vertiefung=[35, 7], zusatz=[20, 8], anwendung=55)
-UMFANG = {('kern', '1.2-1'): 104, ('kern', '1.2-2'): 26, ('vertiefung', '1.2-1'): 14, ('vertiefung', '1.2-2'): 3,
+ZEIT = dict(kern=[165, 32], vertiefung=[36, 7], zusatz=[20, 8], anwendung=60)
+UMFANG = {('kern', '1.2-1'): 102, ('kern', '1.2-2'): 25, ('vertiefung', '1.2-1'): 13, ('vertiefung', '1.2-2'): 3,
           ('zusatz', '1.2-1'): 4, ('zusatz', '1.2-2'): 2, ('anwendung', ''): 15}
 OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
 
@@ -160,9 +160,8 @@ AUFGABEN = [
  ]),
 
  dict(id='k8', kompetenz='1.2-1', stufe='kern', titel='Vom Produkt zur Summe und zurück', rechner=False, lernen='p10',
-  auftrag='Schreib a) ohne Klammern und b) und c) als Produkt mit möglichst vielen Faktoren. Alle Variablen sind positiv.', teile=[
+  auftrag='Schreib a) ohne Klammern und b) als Produkt mit möglichst vielen Faktoren. Alle Variablen sind positiv.', teile=[
   t(r'\((u^n - u^{-n})^2\)', r'\(u^{2n} - 2 + u^{-2n}\)', r'Zweite binomische Formel:\[ (u^n)^2 - 2 \cdot u^n \cdot u^{-n} + (u^{-n})^2 \]In der Mitte ist \(u^n \cdot u^{-n} = u^0 = 1\):\[ u^{2n} - 2 + u^{-2n} \]', '(u**n - u**-n)**2', bedingung='n < 4'),
-  t(r'\(16c^7 - c^3\)', r'\(c^3(4c^2 + 1)(2c + 1)(2c - 1)\)', r'Ausklammern, dann zweimal die dritte binomische Formel:\[ c^3(16c^4 - 1) = c^3(4c^2 + 1)(4c^2 - 1) \]\[ = c^3(4c^2 + 1)(2c + 1)(2c - 1) \]', '16*c**7 - c**3'),
   t(r'\(3b^{n + 3} - 12b^{n + 1}\)', r'\(3b^{n + 1}(b + 2)(b - 2)\)', r'\(3b^{n + 1}\) ausklammern, denn \(b^{n + 3} = b^{n + 1} \cdot b^2\):\[ 3b^{n + 1}(b^2 - 4) \]In der Klammer steht eine Differenz zweier Quadrate:\[ 3b^{n + 1}(b + 2)(b - 2) \]', '3*b**(n + 3) - 12*b**(n + 1)'),
  ]),
 
@@ -283,9 +282,8 @@ AUFGABEN = [
  dict(id='k23', kompetenz='1.2-1', stufe='kern', titel='Wurzelterme vereinfachen', rechner=False, lernen='p10',
   auftrag=r'Vereinfache so weit wie möglich. Es gilt \(x \gt 4\).', teile=[
   t(r'\(\displaystyle \sqrt{x \cdot \sqrt{16x^2}} + \frac{x^{\frac{5}{3}}}{\sqrt[3]{x^2}}\)', r'\(3x\)', r'Der erste Summand, von innen nach aussen:\[ \sqrt{x \cdot 4x} = \sqrt{4x^2} = 2x \]Der zweite Summand:\[ x^{\frac{5}{3} - \frac{2}{3}} = x^1 = x \]Zusammen:\[ 2x + x = 3x \]', 'sqrt(x*sqrt(16*x**2)) + x**(5/3)/wurzel(3, x**2)', bedingung='x > 4'),
-  t(r'\(\displaystyle \frac{\sqrt{x^2 - 8x + 16}}{x - 2\sqrt{x}}\)', r'\(\frac{\sqrt{x} + 2}{\sqrt{x}}\)', r'Unter der Wurzel steht ein Binom. Wegen \(x \gt 4\) ist \(x - 4\) positiv:\[ \sqrt{(x - 4)^2} = x - 4 = \left(\sqrt{x} + 2\right)\left(\sqrt{x} - 2\right) \]Unten \(\sqrt{x}\) ausklammern und kürzen:\[ \frac{\left(\sqrt{x} + 2\right)\left(\sqrt{x} - 2\right)}{\sqrt{x}\left(\sqrt{x} - 2\right)} = \frac{\sqrt{x} + 2}{\sqrt{x}} \]Auch \(1 + \frac{2}{\sqrt{x}}\) ist richtig.', 'sqrt(x**2 - 8*x + 16)/(x - 2*sqrt(x))', bedingung='x > 4.1'),
+  t(r'\(\displaystyle \frac{\sqrt{x^2 - 8x + 16}}{x - 2\sqrt{x}}\)', r'\(\frac{\sqrt{x} + 2}{\sqrt{x}}\)', r'Unter der Wurzel steht das Quadrat einer Differenz. Wegen \(x \gt 4\) ist \(x - 4\) positiv:\[ \sqrt{(x - 4)^2} = x - 4 = \left(\sqrt{x} + 2\right)\left(\sqrt{x} - 2\right) \]Unten \(\sqrt{x}\) ausklammern und kürzen:\[ \frac{\left(\sqrt{x} + 2\right)\left(\sqrt{x} - 2\right)}{\sqrt{x}\left(\sqrt{x} - 2\right)} = \frac{\sqrt{x} + 2}{\sqrt{x}} \]Auch \(1 + \frac{2}{\sqrt{x}}\) ist richtig.', 'sqrt(x**2 - 8*x + 16)/(x - 2*sqrt(x))', bedingung='x > 4.1'),
   t(r'\(\displaystyle \frac{\sqrt{x} - \frac{4}{\sqrt{x}}}{1 + \frac{2}{\sqrt{x}}}\)', r'\(\sqrt{x} - 2\)', r'Den Doppelbruch mit \(\sqrt{x}\) erweitern:\[ \frac{\sqrt{x} \cdot \sqrt{x} - 4}{\sqrt{x} + 2} = \frac{x - 4}{\sqrt{x} + 2} \]Der Zähler ist eine Differenz zweier Quadrate:\[ \frac{\left(\sqrt{x} + 2\right)\left(\sqrt{x} - 2\right)}{\sqrt{x} + 2} = \sqrt{x} - 2 \]', '(sqrt(x) - 4/sqrt(x))/(1 + 2/sqrt(x))', bedingung='x > 4'),
-  t(r'\(\sqrt{x + 2\sqrt{x}} \cdot \sqrt{x - 2\sqrt{x}}\)', r'\(\sqrt{x^2 - 4x}\)', r'Beides unter eine Wurzel schreiben. Es entsteht die dritte binomische Formel:\[ \sqrt{\left(x + 2\sqrt{x}\right)\left(x - 2\sqrt{x}\right)} = \sqrt{x^2 - \left(2\sqrt{x}\right)^2} \]\[ = \sqrt{x^2 - 4x} \]', 'sqrt(x + 2*sqrt(x))*sqrt(x - 2*sqrt(x))', bedingung='x > 4'),
  ]),
 
  dict(id='k24', kompetenz='1.2-1', stufe='kern', titel='Aussagen über Summen', rechner=False, lernen='p10',
@@ -293,7 +291,7 @@ AUFGABEN = [
   t(r'\(\sqrt{9a} = 3\sqrt{a}\)', 'Richtig', r'Unter der Wurzel steht ein Produkt: \(\sqrt{9a} = \sqrt{9} \cdot \sqrt{a} = 3\sqrt{a}\)', 'gleich(sqrt(9*a), 3*sqrt(a))'),
   t(r'\(\sqrt{a^2 + 4b^2} = a + 2b\)', 'Falsch', r'Gegenbeispiel \(a = 6\), \(b = 4\): \(\sqrt{36 + 64} = \sqrt{100} = 10\), aber \(6 + 2 \cdot 4 = 14\). Für die Wurzel aus einer Summe gibt es kein Gesetz.', 'gleich(sqrt(6**2 + 4*4**2), 6 + 2*4)'),
   t(r'\(\sqrt{a^2 + 6a + 9} = a + 3\)', 'Richtig', r'Der Term unter der Wurzel ist ein Quadrat: \(\sqrt{(a + 3)^2} = a + 3\). Das stimmt, weil \(a + 3\) positiv ist.', 'gleich(sqrt(a**2 + 6*a + 9), a + 3)'),
-  t(r'\(\left(\sqrt{a} + \sqrt{b}\right)^2 = a + b\)', 'Falsch', r'Es fehlt das mittlere Glied der binomischen Formel: \(\left(\sqrt{a} + \sqrt{b}\right)^2 = a + 2\sqrt{ab} + b\)', 'gleich((sqrt(a) + sqrt(b))**2, a + b)'),
+  t(r'\(\left(\sqrt{a} + \sqrt{b}\right)^2 = a + b\)', 'Falsch', r'Es fehlt das Mittelglied der binomischen Formel: \(\left(\sqrt{a} + \sqrt{b}\right)^2 = a + 2\sqrt{ab} + b\)', 'gleich((sqrt(a) + sqrt(b))**2, a + b)'),
  ]),
 
  dict(id='k25', kompetenz='1.2-1', stufe='kern', titel='Erlaubte Zahlen', rechner=False, lernen='p11',
@@ -330,7 +328,6 @@ AUFGABEN = [
   auftrag='Vereinfache so weit wie möglich. Alle Variablen sind positiv.', teile=[
   t(r'\(\displaystyle \left(x^{\frac{3}{4}} + x^{\frac{1}{4}}\right)\left(x^{\frac{1}{4}} - x^{-\frac{1}{4}}\right)\)', r'\(x - 1\)', r'Ausmultiplizieren, bei jedem Produkt die Exponenten addieren:\[ x^1 - x^{\frac{1}{2}} + x^{\frac{1}{2}} - x^0 = x - 1 \]', '(x**0.75 + x**0.25)*(x**0.25 - x**-0.25)'),
   t(r'\(\displaystyle \frac{a^{\frac{1}{2}} - 4b^{\frac{1}{2}}}{a^{\frac{1}{4}} + 2b^{\frac{1}{4}}}\)', r'\(a^{\frac{1}{4}} - 2b^{\frac{1}{4}}\)', r'\(a^{\frac{1}{2}}\) ist das Quadrat von \(a^{\frac{1}{4}}\), und \(4b^{\frac{1}{2}}\) ist das Quadrat von \(2b^{\frac{1}{4}}\). Der Zähler ist also eine Differenz zweier Quadrate:\[ \frac{\left(a^{\frac{1}{4}} + 2b^{\frac{1}{4}}\right)\left(a^{\frac{1}{4}} - 2b^{\frac{1}{4}}\right)}{a^{\frac{1}{4}} + 2b^{\frac{1}{4}}} = a^{\frac{1}{4}} - 2b^{\frac{1}{4}} \]', '(a**0.5 - 4*b**0.5)/(a**0.25 + 2*b**0.25)'),
-  t(r'\(\displaystyle \sqrt[3]{\frac{x^4}{\sqrt{x \cdot \sqrt[3]{x^2}}}}\)', r'\(x^{\frac{19}{18}}\)', r'Von innen nach aussen:\[ x \cdot \sqrt[3]{x^2} = x^{1 + \frac{2}{3}} = x^{\frac{5}{3}} \]\[ \frac{x^4}{\sqrt{x^{\frac{5}{3}}}} = x^{4 - \frac{5}{6}} = x^{\frac{19}{6}} \]\[ \sqrt[3]{x^{\frac{19}{6}}} = x^{\frac{19}{18}} \]', 'wurzel(3, x**4/sqrt(x*wurzel(3, x**2)))'),
  ]),
 
  dict(id='v4', kompetenz='1.2-1', stufe='vertiefung', titel='Summen im Nenner', rechner=False, lernen='p9',
@@ -359,7 +356,7 @@ AUFGABEN = [
   t(r'Schreib \(\frac{1}{\sqrt[3]{2} - 1}\) ohne Wurzel im Nenner.<br>Hinweis: \((a - 1)(a^2 + a + 1) = a^3 - 1\)', r'\(\sqrt[3]{4} + \sqrt[3]{2} + 1\)',
     r'Im Hinweis \(a = \sqrt[3]{2}\) setzen. Dann ist \(a^2 = \sqrt[3]{4}\) und \(a^3 = 2\). Mit \(a^2 + a + 1\) erweitern:\[ \frac{\sqrt[3]{4} + \sqrt[3]{2} + 1}{\left(\sqrt[3]{2}\right)^3 - 1} = \frac{\sqrt[3]{4} + \sqrt[3]{2} + 1}{2 - 1} \]\[ = \sqrt[3]{4} + \sqrt[3]{2} + 1 \]', '1/(wurzel(3, 2) - 1)', werte=dict(a='wurzel(3, 2)')),
   t(r'Schreib \(\sqrt{7 + 4\sqrt{3}}\) als Summe einer ganzen Zahl und einer Wurzel.', r'\(2 + \sqrt{3}\)',
-    r'Gesucht ist ein Binom \(\left(u + \sqrt{3}\right)^2 = u^2 + 2u\sqrt{3} + 3\), das gleich \(7 + 4\sqrt{3}\) ist. Der Vergleich der Wurzelglieder gibt \(2u = 4\), also \(u = 2\). Probe:\[ \left(2 + \sqrt{3}\right)^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3} \]Beide Summanden sind positiv, darum ist die Wurzel \(2 + \sqrt{3}\).', 'sqrt(7 + 4*sqrt(3))', werte=dict(u='2')),
+    r'Gesucht ist ein Quadrat \(\left(u + \sqrt{3}\right)^2 = u^2 + 2u\sqrt{3} + 3\), das gleich \(7 + 4\sqrt{3}\) ist. Der Vergleich der Wurzelglieder gibt \(2u = 4\), also \(u = 2\). Probe:\[ \left(2 + \sqrt{3}\right)^2 = 4 + 4\sqrt{3} + 3 = 7 + 4\sqrt{3} \]Beide Summanden sind positiv, darum ist die Wurzel \(2 + \sqrt{3}\).', 'sqrt(7 + 4*sqrt(3))', werte=dict(u='2')),
  ]),
 
  # ══ 1.2-2 Hierarchie der Operationen: Kern ════════════════════════════════════════════════════════
@@ -372,10 +369,9 @@ AUFGABEN = [
  ]),
 
  dict(id='k28', kompetenz='1.2-2', stufe='kern', titel='Zuordnen: Was kommt zuletzt?', rechner=False, lernen='p5',
-  auftrag=r'Nach der Operation, die man zuletzt rechnet, heisst der ganze Term. Zum Beispiel ist \(x \cdot y + 2\) eine Summe. Ordne zu. Eine Bezeichnung passt zweimal.',
+  auftrag=r'Nach der Operation, die man zuletzt rechnet, heisst der ganze Term. Zum Beispiel ist \(x \cdot y + 2\) eine Summe. Ordne zu. Eine Bezeichnung darf mehrmals vorkommen.',
   auswahl=['Summe', 'Differenz', 'Produkt', 'Quotient', 'Potenz'], terme=False, teile=[
   t(r'\(3x^2\)', 'Produkt', r'Zuerst wird \(x\) quadriert, dann mal \(3\) gerechnet.', "letzte('3*x**2')"),
-  t(r'\((5x)^3\)', 'Potenz', r'Zuerst die Klammer, zuletzt hoch \(3\).', "letzte('(5*x)**3')"),
   t(r'\(5 + 7(x - 1)^3\)', 'Summe', r'Klammer, Potenz, Produkt, zuletzt plus \(5\).', "letzte('5 + 7*(x - 1)**3')"),
   t(r'\((x + 2)^2 : 5\)', 'Quotient', r'Klammer, Potenz, zuletzt durch \(5\).', "letzte('(x + 2)**2/5')"),
   t(r'\(2^{x + 1}\)', 'Potenz', r'Der Exponent wirkt wie eine Klammer. Zuerst \(x + 1\), zuletzt die Potenz.', "letzte('2**(x + 1)')"),
@@ -405,7 +401,7 @@ AUFGABEN = [
  ]),
 
  dict(id='k32', kompetenz='1.2-2', stufe='kern', titel='Werte einsetzen', rechner=False, lernen='p5',
-  auftrag='Setz ein und berechne.', terme=False, teile=[
+  auftrag='Setze ein und berechne.', terme=False, teile=[
   t(r'\(-x^2 - 5x\) für \(x = -6\)', r'\(-6\)', r'Negative Zahlen in Klammern einsetzen:\[ -(-6)^2 - 5 \cdot (-6) = -36 + 30 = -6 \]', '-((-6)**2) - 5*(-6)', werte=dict(x='-6')),
   t(r'\(x^{-2} - x^{-1}\) für \(x = -\frac{1}{2}\)', r'\(6\)', r'Der Kehrwert von \(-\frac{1}{2}\) ist \(-2\):\[ (-2)^2 - (-2)^1 = 4 + 2 = 6 \]', '(-1/2)**-2 - (-1/2)**-1', werte=dict(x='-1/2')),
   t(r'\((a - b)^2 \cdot a^b\) für \(a = 2\) und \(b = -1\)', r'\(\frac{9}{2}\)', r'\[ (2 - (-1))^2 \cdot 2^{-1} = 3^2 \cdot \frac{1}{2} = \frac{9}{2} \]', '(2 - (-1))**2*2**-1', werte=dict(a='2', b='-1')),
@@ -420,14 +416,14 @@ AUFGABEN = [
 
  # ══ 1.2-2 Vertiefung und Zusatz ═══════════════════════════════════════════════════════════════════
  dict(id='v6', kompetenz='1.2-2', stufe='vertiefung', titel='Klammern setzen', rechner=False, lernen='p5',
-  auftrag='Setz im Term ein einziges Klammerpaar, sodass er den verlangten Wert hat.', terme=False, teile=[
+  auftrag='Setze im Term ein einziges Klammerpaar, sodass er den verlangten Wert hat.', terme=False, teile=[
   t(r'\(2 + 3 \cdot 2^2\) soll \(20\) ergeben.', r'\((2 + 3) \cdot 2^2 = 20\)', r'Ohne Klammer gibt es \(2 + 3 \cdot 4 = 14\). Gesucht ist \(20\), das ist \(5 \cdot 4\), und \(5\) ist \(2 + 3\):\[ (2 + 3) \cdot 2^2 = 5 \cdot 4 = 20 \]', '(20, not gleich(2 + 3*2**2, 20), gleich((2 + 3)*2**2, 20))'),
   t(r'\(5 \cdot 2^2 - 3\) soll \(97\) ergeben.', r'\((5 \cdot 2)^2 - 3 = 97\)', r'Ohne Klammer gibt es \(5 \cdot 4 - 3 = 17\). Gesucht ist \(97\), das ist \(100 - 3\), und \(100\) ist \(10^2\):\[ (5 \cdot 2)^2 - 3 = 10^2 - 3 = 97 \]', '(97, not gleich(5*2**2 - 3, 97), gleich((5*2)**2 - 3, 97))'),
   t(r'\(-1 - 3^2 : 8\) soll \(2\) ergeben.', r'\((-1 - 3)^2 : 8 = 2\)', r'\(2\) ist \(16 : 8\), und \(16\) ist \((-4)^2\):\[ (-1 - 3)^2 : 8 = (-4)^2 : 8 = 16 : 8 = 2 \]', '(2, not gleich(-1 - 3**2/8, 2), gleich((-1 - 3)**2/8, 2))'),
  ]),
 
  dict(id='z3', kompetenz='1.2-2', stufe='zusatz', titel='Riesige Zahlen', rechner=False, lernen='p5',
-  auftrag='Rechne ohne Rechner.', terme=False, teile=[
+  auftrag='Löse ohne Rechner.', terme=False, teile=[
   t(r'Wie viele Stellen hat die Zahl \(4^{15} \cdot 5^{28}\)?', r'\(29\) Stellen', r'Zusammen sollen Zehnerpotenzen entstehen. Dazu \(4\) als \(2^2\) schreiben:\[ 4^{15} \cdot 5^{28} = 2^{30} \cdot 5^{28} \]\[ = 2^2 \cdot 2^{28} \cdot 5^{28} = 4 \cdot 10^{28} \]Das ist eine \(4\) mit \(28\) Nullen, also \(29\) Stellen.', 'len(str(4**15*5**28))'),
   t(r'Wie viele Nullen hat die Zahl \(5^{4^2} \cdot (2^4)^4\)?', r'\(16\) Nullen', r'Der Turm wird von oben gerechnet, \(4^2 = 16\). In der Klammer werden die Exponenten multipliziert, \(4 \cdot 4 = 16\):\[ 5^{16} \cdot 2^{16} = 10^{16} \]Das ist eine \(1\) mit \(16\) Nullen.', 'str(5**(4**2)*(2**4)**4).count("0")'),
  ]),

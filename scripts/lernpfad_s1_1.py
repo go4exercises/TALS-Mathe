@@ -11,7 +11,7 @@ from kompetenzen_bild import kreis, strecke, vieleck
 from lernpfad_bild import BLAU, GRAU, ORANGE, SCHWARZ, Raum, figur, name, schrift
 
 SEITE = dict(datei='lernpfade/terme-strukturen.html', nr='1.1', titel='Grundlagen', matrix='s1', nav='s1-1',
-             lead='33 Aufgaben mit 110 Teilaufgaben, vom Namen eines Terms bis zu Doppelbrüchen und Formeln aus der Technik. Zu jeder '
+             lead='33 Aufgaben mit 108 Teilaufgaben, vom Namen eines Terms bis zu Doppelbrüchen und Formeln aus der Technik. Zu jeder '
                   'Aufgabe gibt es das Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Mit Brüchen rechnen, Potenzen mit natürlichen Exponenten und Quadratwurzeln, zum Beispiel \(\frac{2}{3} : \frac{4}{9} = \frac{3}{2}\) '
                        r'und \(\sqrt{49} = 7\).',
@@ -20,9 +20,9 @@ SEITE = dict(datei='lernpfade/terme-strukturen.html', nr='1.1', titel='Grundlage
              kurz=['Strukturen erkennen und nutzen'],
              anwendung='Hier stecken die Terme in Formeln und Figuren. Die Umformung zeigt jedes Mal etwas, das man der ersten Fassung nicht ansieht.')
 # Richtzeit in Minuten je Stufe (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[120], vertiefung=[35], zusatz=[20], anwendung=45)
+ZEIT = dict(kern=[145], vertiefung=[40], zusatz=[20], anwendung=50)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
-UMFANG = {('kern', '1.1-1'): 81, ('vertiefung', '1.1-1'): 13, ('zusatz', '1.1-1'): 4, ('anwendung', ''): 12}
+UMFANG = {('kern', '1.1-1'): 79, ('vertiefung', '1.1-1'): 13, ('zusatz', '1.1-1'): 4, ('anwendung', ''): 12}
 OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
 
 LERNEN = {f'p{n}': (f'Präsentation, Thema {n}', f'praesentationen/terme-strukturen.html#thema={n}') for n in range(1, 11)}
@@ -87,7 +87,7 @@ def ring():
 
 AUFGABEN = [
 
- # ══ Kern (22 Aufgaben, 81 Teile) ══════════════════════════════════════════════════════════════════
+ # ══ Kern (22 Aufgaben, 79 Teile) ══════════════════════════════════════════════════════════════════
  dict(id='k1', kompetenz=K, stufe='kern', titel='Zuordnen: Wie heisst der Term?', rechner=False, lernen='p1',
   auftrag='Setze in Gedanken Zahlen ein. Der Rechenschritt, den du zuletzt ausführst, gibt dem Term den Namen. Ein Name darf mehrmals vorkommen.',
   auswahl=['Summe', 'Differenz', 'Produkt', 'Quotient', 'Potenz'], teile=[
@@ -109,15 +109,14 @@ AUFGABEN = [
  ]),
 
  dict(id='k3', kompetenz=K, stufe='kern', titel='Was kommt zuerst?', rechner=False, lernen='p2',
-  auftrag='Berechne ohne Taschenrechner.', teile=[
+  auftrag='Berechne ohne Rechner.', teile=[
   t(r'\((5 + 2 \cdot 3)^2\)', r'\(121\)', r'Zuerst die ganze Klammer: \((5 + 6)^2 = 11^2 = 121\)', '(5 + 2*3)**2'),
   t(r'\(48 : 8 \cdot 2\)', r'\(12\)', r'Mal und geteilt sind gleichrangig, gerechnet wird von links nach rechts: \(6 \cdot 2 = 12\)', '48/8*2'),
   t(r'\(-5^2 - (-5)^2\)', r'\(-50\)', r'Ohne Klammer gehört das Quadrat nur zur \(5\): \(-5^2 = -25\). Mit Klammer ist \((-5)^2 = 25\).\[ -25 - 25 = -50 \]', '-(5**2) - (-5)**2'),
-  t(r'Setze in \(2 \cdot 3^2 + 1\) ein einziges Klammerpaar so, dass der Wert \(20\) ist.', r'\(2 \cdot (3^2 + 1)\)', r'Ohne Klammer ist der Wert \(2 \cdot 9 + 1 = 19\). Zuletzt soll mit \(2\) multipliziert werden, der andere Faktor muss \(10\) sein: \(2 \cdot (9 + 1) = 20\)', '(20, 2*(3**2 + 1) == 20)', terme=False),
  ]),
 
  dict(id='k4', kompetenz=K, stufe='kern', titel='Einsetzen', rechner=False, lernen='p2',
-  auftrag='Berechne den Wert ohne Taschenrechner.', teile=[
+  auftrag='Berechne den Wert ohne Rechner.', teile=[
   t(r'\(2x^2 - 7x + 3\) für \(x = -3\)', r'\(42\)', r'Eine negative Zahl kommt beim Einsetzen in Klammern:\[ 2 \cdot (-3)^2 - 7 \cdot (-3) + 3 \]\[ = 18 + 21 + 3 = 42 \]', '2*9 + 21 + 3', werte=dict(x='-3')),
   t(r'\(\displaystyle \frac{ab - b^2}{a + 2b}\) für \(a = 4\) und \(b = -3\)', r'\(\frac{21}{2}\)', r'Zuerst Zähler und Nenner für sich:\[ 4 \cdot (-3) - (-3)^2 = -12 - 9 = -21 \]\[ 4 + 2 \cdot (-3) = -2 \]'
     r'Zuletzt teilen:\[ \frac{-21}{-2} = \frac{21}{2} \]', '(4*-3 - (-3)**2)/(4 + 2*-3)', werte=dict(a='4', b='-3'), terme=False),
@@ -153,7 +152,7 @@ AUFGABEN = [
  ]),
 
  dict(id='k9', kompetenz=K, stufe='kern', titel='Aus der Summe ein Produkt', rechner=False, lernen='p6',
-  auftrag='Klammere so viel wie möglich aus, in b) so, dass in der Klammer nur noch ganze Zahlen vorkommen.', teile=[
+  auftrag='Schreib als Produkt und klammere dabei so viel wie möglich aus. In b) sollen in der Klammer nur ganze Zahlen stehen.', teile=[
   t(r'\(12x^2y - 18xy^2\)', r'\(6xy(2x - 3y)\)', r'Der grösste gemeinsame Faktor ist \(6xy\).', '12*x**2*y - 18*x*y**2'),
   t(r'\(\frac{3}{8}r - \frac{1}{4}s\)', r'\(\frac{1}{8}(3r - 2s)\)', r'\(\frac{1}{8}\) ausklammern, denn \(\frac{1}{4} = \frac{2}{8} = \frac{1}{8} \cdot 2\).', '3*r/8 - s/4'),
   t(r'\(y(m - n) + 5(n - m)\)', r'\((m - n)(y - 5)\)', r'Die Klammern unterscheiden sich nur im Vorzeichen: \(n - m = -(m - n)\)\[ y(m - n) - 5(m - n) \]\[ = (m - n)(y - 5) \]', 'y*(m - n) + 5*(n - m)'),
@@ -179,7 +178,7 @@ AUFGABEN = [
  ]),
 
  dict(id='k12', kompetenz=K, stufe='kern', titel='Geschickt statt lang', rechner=False, lernen='p5',
-  auftrag='Berechne ohne Taschenrechner. Forme zuerst so um, dass die Rechnung einfach wird.', teile=[
+  auftrag='Berechne ohne Rechner. Forme zuerst so um, dass die Rechnung einfach wird.', teile=[
   t(r'\(38 \cdot 42\)', r'\(1596\)', r'Beide Zahlen liegen gleich weit von \(40\) entfernt:\[ (40 - 2)(40 + 2) = 1600 - 4 = 1596 \]', '38*42'),
   t(r'\(62^2 - 38^2\)', r'\(2400\)', r'Differenz zweier Quadrate:\[ (62 + 38)(62 - 38) = 100 \cdot 24 = 2400 \]', '62**2 - 38**2'),
   t(r'\(x^2 - 22x + 121\) für \(x = 61\)', r'\(2500\)', r'Zuerst als Quadrat schreiben, dann einsetzen:\[ (x - 11)^2 = 50^2 = 2500 \]', '61**2 - 22*61 + 121', werte=dict(x='61')),
@@ -246,14 +245,13 @@ AUFGABEN = [
   t(r'\((3x - 2)^2 - 25\)', r'\(3(x + 1)(3x - 7)\)', r'Mit \(u = 3x - 2\) steht da \(u^2 - 5^2 = (u + 5)(u - 5)\). Zurück einsetzen:\[ (3x - 2 + 5)(3x - 2 - 5) \]\[ = (3x + 3)(3x - 7) \]\[ = 3(x + 1)(3x - 7) \]', '(3*x - 2)**2 - 25', werte=dict(u='3*x - 2')),
   t(r'\((a + b)^2 - 4a - 4b\)', r'\((a + b)(a + b - 4)\)', r'In den letzten beiden Gliedern steckt dieselbe Summe: \(-4a - 4b = -4(a + b)\)\[ (a + b)^2 - 4(a + b) \]\[ = (a + b)(a + b - 4) \]', '(a + b)**2 - 4*a - 4*b'),
   t(r'\(x^4 - 29x^2 + 100\)', r'\((x + 2)(x - 2)(x + 5)(x - 5)\)', r'Mit \(u = x^2\) steht da \(u^2 - 29u + 100\). Zweiklammersatz: \((u - 4)(u - 25)\). Zurück einsetzen:\[ (x^2 - 4)(x^2 - 25) \]Beide Klammern mit der dritten binomischen Formel weiter zerlegen:\[ (x + 2)(x - 2)(x + 5)(x - 5) \]', 'x**4 - 29*x**2 + 100', werte=dict(u='x**2')),
-  t(r'\(\displaystyle \frac{1 - \sin^2(\alpha)}{1 - \sin(\alpha)}\) für \(\sin(\alpha) \neq 1\)', r'\(1 + \sin(\alpha)\)', r'Mit \(u = \sin(\alpha)\) steht im Zähler \(1 - u^2 = (1 + u)(1 - u)\):\[ \frac{(1 + u)(1 - u)}{1 - u} = 1 + u \]\[ = 1 + \sin(\alpha) \]', '(1 - sin(0.7)**2)/(1 - sin(0.7))', werte=dict(alpha='0.7', u='sin(0.7)')),
+  t(r'\(\displaystyle \frac{1 - \sin^2(\alpha)}{1 - \sin(\alpha)}\) für \(\sin(\alpha) \neq 1\)', r'\(1 + \sin(\alpha)\)', r'\(\sin^2(\alpha)\) ist das Quadrat von \(\sin(\alpha)\). Mit \(u = \sin(\alpha)\) steht im Zähler \(1 - u^2 = (1 + u)(1 - u)\):\[ \frac{(1 + u)(1 - u)}{1 - u} = 1 + u \]\[ = 1 + \sin(\alpha) \]', '(1 - sin(0.7)**2)/(1 - sin(0.7))', werte=dict(alpha='0.7', u='sin(0.7)')),
  ]),
 
  dict(id='k21', kompetenz=K, stufe='kern', titel='Buchstaben im Exponenten', rechner=False, lernen='p10',
   auftrag=r'Vereinfache so weit wie möglich. \(n\) ist eine natürliche Zahl, alle Basen, Nenner und Divisoren sind ungleich null. Zur Erinnerung: \(a^{2n} = \left(a^n\right)^2\), \(a^{n + 1} = a^n \cdot a\) und \(a^0 = 1\).', teile=[
   t(r'\(\displaystyle \frac{x^{2n} - 5x^n}{x^{2n} - 25}\)', r'\(\displaystyle \frac{x^n}{x^n + 5}\)', r'Mit \(u = x^n\) ist \(x^{2n} = u^2\):\[ \frac{u^2 - 5u}{u^2 - 25} = \frac{u(u - 5)}{(u + 5)(u - 5)} \]\[ = \frac{u}{u + 5} = \frac{x^n}{x^n + 5} \]', '(x**(2*n) - 5*x**n)/(x**(2*n) - 25)', werte=dict(u='x**n')),
   t(r'\(\displaystyle \frac{a^{2n} - 9}{2a^{2n} - 12a^n + 18}\)', r'\(\displaystyle \frac{a^n + 3}{2(a^n - 3)}\)', r'Im Nenner zuerst \(2\) ausklammern, dann ist \(a^{2n} - 6a^n + 9\) ein Quadrat. Im Zähler steht die dritte binomische Formel:\[ \frac{(a^n + 3)(a^n - 3)}{2(a^n - 3)^2} = \frac{a^n + 3}{2(a^n - 3)} \]', '(a**(2*n) - 9)/(2*a**(2*n) - 12*a**n + 18)'),
-  t(r'\(\displaystyle \frac{a^{n + 2} - 9a^n}{a^{n + 1} + 3a^n}\)', r'\(a - 3\)', r'Oben und unten ist \(a^n\) ein gemeinsamer Faktor, denn \(a^{n + 2} = a^n \cdot a^2\):\[ \frac{a^n(a^2 - 9)}{a^n(a + 3)} \]\[ = \frac{(a + 3)(a - 3)}{a + 3} = a - 3 \]', '(a**(n + 2) - 9*a**n)/(a**(n + 1) + 3*a**n)'),
   t(r'\(\displaystyle \frac{4a^n - 4b^n}{b^{2n} - a^{2n}}\)', r'\(\displaystyle - \frac{4}{a^n + b^n}\)', r'\[ \frac{4(a^n - b^n)}{(b^n + a^n)(b^n - a^n)} \]Die Differenzen sind Gegenzahlen, \(b^n - a^n = -(a^n - b^n)\). Beim Kürzen bleibt \(-1\):\[ -\frac{4}{a^n + b^n} \]', '(4*a**n - 4*b**n)/(b**(2*n) - a**(2*n))'),
   t(r'\(\displaystyle \frac{x^{n + 1} - x}{y^2 + 3y} : \frac{x^n - x^0}{y + 3}\)', r'\(\frac{x}{y}\)', r'\(x^0 = 1\) und \(x^{n + 1} = x^n \cdot x\). Mit dem Kehrwert multiplizieren und faktorisieren:\[ \frac{x(x^n - 1)}{y(y + 3)} \cdot \frac{y + 3}{x^n - 1} = \frac{x}{y} \]', '(x**(n + 1) - x)/(y**2 + 3*y)/((x**n - 1)/(y + 3))'),
  ]),
@@ -276,7 +274,7 @@ AUFGABEN = [
   t(r'\(5x^3 - 5x^2 - 45x + 45\)', r'\(5(x - 1)(x + 3)(x - 3)\)', r'Ausklammern, paarweise zusammennehmen, dritte binomische Formel:\[ 5(x^3 - x^2 - 9x + 9) \]\[ = 5\left(x^2(x - 1) - 9(x - 1)\right) \]\[ = 5(x - 1)(x^2 - 9) \]\[ = 5(x - 1)(x + 3)(x - 3) \]', '5*x**3 - 5*x**2 - 45*x + 45'),
  ]),
 
- dict(id='v2', kompetenz=K, stufe='vertiefung', titel='Drei Glieder in der Klammer', rechner=False, lernen='p5',
+ dict(id='v2', kompetenz=K, stufe='vertiefung', titel='Drei Glieder in der Klammer', rechner=False, lang=True, lernen='p5',
   auftrag='Verwandle in eine Summe.', teile=[
   t(r'\((3x - y + 4)(3x + y - 4)\)', r'\(9x^2 - y^2 + 8y - 16\)', r'In der ersten Klammer steht \(-y + 4 = -(y - 4)\). Mit \((y - 4)\) als Ganzem passt die dritte binomische Formel:\[ (3x)^2 - (y - 4)^2 \]\[ = 9x^2 - (y^2 - 8y + 16) \]\[ = 9x^2 - y^2 + 8y - 16 \]', '(3*x - y + 4)*(3*x + y - 4)'),
   t(r'\((2a - b - 1)^2\)', r'\(4a^2 - 4ab + b^2 - 4a + 2b + 1\)', r'\((2a - b)\) als ein Ganzes sehen:\[ (2a - b)^2 - 2(2a - b) + 1 \]\[ = 4a^2 - 4ab + b^2 - 4a + 2b + 1 \]', '(2*a - b - 1)**2'),
@@ -305,7 +303,7 @@ AUFGABEN = [
 
  # ══ Zusatz (2 Aufgaben, 4 Teile) ══════════════════════════════════════════════════════════════════
  dict(id='z1', kompetenz=K, stufe='zusatz', titel='Versteckte Struktur', rechner=False, lernen='p10',
-  auftrag='Rechne ohne Taschenrechner. Alle Nenner sind ungleich null.', teile=[
+  auftrag='Löse ohne Rechner. Alle Nenner sind ungleich null.', teile=[
   t(r'Vereinfache \(\displaystyle \frac{4}{\displaystyle 1 + \frac{3}{\displaystyle 1 - \frac{4}{x}}}\).', r'\(\frac{x - 4}{x - 1}\)', r'Von innen nach aussen:\[ 1 - \frac{4}{x} = \frac{x - 4}{x} \]\(3\) geteilt durch diesen Bruch ist \(\frac{3x}{x - 4}\).\[ 1 + \frac{3x}{x - 4} = \frac{x - 4 + 3x}{x - 4} \]\[ = \frac{4x - 4}{x - 4} = \frac{4(x - 1)}{x - 4} \]\(4\) geteilt durch diesen Bruch:\[ \frac{4(x - 4)}{4(x - 1)} = \frac{x - 4}{x - 1} \]',
     '4/(1 + 3/(1 - 4/x))', terme=False),
   t(r'Für eine Zahl \(x\) gilt \(x + \frac{1}{x} = 3\). Bestimme \(x^2 + \frac{1}{x^2}\), ohne \(x\) zu berechnen.', r'\(7\)', r'Das Quadrat der Summe enthält den gesuchten Term:\[ \left(x + \frac{1}{x}\right)^2 = x^2 + 2 \cdot x \cdot \frac{1}{x} + \frac{1}{x^2} \]\[ = x^2 + \frac{1}{x^2} + 2 \]Links steht \(3^2 = 9\), also\[ x^2 + \frac{1}{x^2} = 9 - 2 = 7 \]',
@@ -350,7 +348,7 @@ AUFGABEN = [
 
  dict(id='a4', kompetenz=K, stufe='anwendung', niveau='mittel', titel='Querschnitt eines Rohrs', rechner=False, lernen='p6',
   auftrag=r'Die Wand eines Rohrs hat die Querschnittsfläche \(A = \pi R^2 - \pi r^2\).', bild=ring(), teile=[
-  t(r'Zerlege \(A\) in Faktoren und berechne damit \(A\) ohne Taschenrechner für \(R = 53\,\text{mm}\) und \(r = 47\,\text{mm}\). Lass \(\pi\) stehen.', r'\(A = \pi(R + r)(R - r)\), das gibt \(600\pi\,\text{mm}^2\).',
+  t(r'Zerlege \(A\) in Faktoren und berechne damit \(A\) ohne Rechner für \(R = 53\,\text{mm}\) und \(r = 47\,\text{mm}\). Lass \(\pi\) stehen.', r'\(A = \pi(R + r)(R - r)\), das gibt \(600\pi\,\text{mm}^2\).',
     r'Zuerst \(\pi\) ausklammern, dann die dritte binomische Formel:\[ A = \pi(R^2 - r^2) \]\[ = \pi(R + r)(R - r) \]Einsetzen:\[ \pi \cdot 100 \cdot 6 = 600\pi \]', '(pi*53**2 - pi*47**2, pi*53**2 - pi*47**2)', werte=dict(R='53', r='47', A='pi*53**2 - pi*47**2')),
   t(r'Bekannt sind jetzt der Innenradius \(r\) und die Wandstärke \(d\). Schreib \(A\) als Produkt mit \(r\) und \(d\).', r'\(A = \pi d(2r + d)\)',
     r'Es ist \(R = r + d\), also \(R - r = d\) und \(R + r = 2r + d\). In die zerlegte Form einsetzen:\[ A = \pi(R + r)(R - r) \]\[ = \pi(2r + d) \cdot d = \pi d(2r + d) \]', 'pi*(r + d)**2 - pi*r**2', werte=dict(R='r + d', A='pi*(r + d)**2 - pi*r**2')),
@@ -359,7 +357,7 @@ AUFGABEN = [
  dict(id='a5', kompetenz=K, stufe='anwendung', niveau='anspruchsvoll', titel='Beim Bremsen', rechner=False, lernen='p6',
   auftrag=r'Ein Auto mit der Masse \(m\) bremst von der Geschwindigkeit \(v\) auf \(w\) ab. Die Bremsen nehmen dabei die Energie \(E = \frac{1}{2}mv^2 - \frac{1}{2}mw^2\) auf.', teile=[
   t(r'Zerlege \(E\) in Faktoren.', r'\(E = \frac{1}{2}m(v + w)(v - w)\)', r'Den gemeinsamen Faktor ausklammern, dann die dritte binomische Formel:\[ E = \frac{1}{2}m(v^2 - w^2) \]\[ = \frac{1}{2}m(v + w)(v - w) \]', 'm*v**2/2 - m*w**2/2', werte=dict(E='m*v**2/2 - m*w**2/2')),
-  t(r'Wobei nehmen die Bremsen mehr Energie auf: beim Bremsen von \(60\,\frac{\text{km}}{\text{h}}\) auf \(50\,\frac{\text{km}}{\text{h}}\) oder von \(30\,\frac{\text{km}}{\text{h}}\) bis zum Stillstand? Entscheide ohne Taschenrechner.', r'Von \(60\) auf \(50\,\frac{\text{km}}{\text{h}}\)',
+  t(r'Wobei nehmen die Bremsen mehr Energie auf: beim Bremsen von \(60\,\frac{\text{km}}{\text{h}}\) auf \(50\,\frac{\text{km}}{\text{h}}\) oder von \(30\,\frac{\text{km}}{\text{h}}\) bis zum Stillstand? Entscheide ohne Rechner.', r'Von \(60\) auf \(50\,\frac{\text{km}}{\text{h}}\)',
     r'Der Faktor \(\frac{1}{2}m\) und die Einheit sind beide Male gleich. Es genügt, die Produkte \((v + w)(v - w)\) zu vergleichen:\[ (60 + 50)(60 - 50) = 110 \cdot 10 = 1100 \]\[ (30 + 0)(30 - 0) = 30 \cdot 30 = 900 \]Das erste Produkt ist grösser, obwohl der Unterschied der Geschwindigkeiten kleiner ist.',
     '(None, None, 60**2 - 50**2 > 30**2)', werte=dict(v=['60', '30'], w=['50', '0'])),
   t(r'Das Auto wird um \(10\,\frac{\text{km}}{\text{h}}\) langsamer. Rechne ohne Einheiten, also mit \(w = v - 10\). Zeige, dass \(E = 10m(v - 5)\) ist. Was heisst das für das Bremsen bei hohem Tempo?', r'\(E = 10m(v - 5)\): Je grösser \(v\), desto mehr Energie nehmen die Bremsen für dieselbe Abnahme auf.',

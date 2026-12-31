@@ -9,6 +9,7 @@ BILDER    Ansicht ist ein Raum in senkrechter Projektion: Kreise werden zu Ellip
           ein Kreis. koerper zeichnet jedes konvexe Vieleck samt verdeckten Kanten, mantel Zylinder, Kegel und Stumpf mit echten
           Tangenten, kugel, halbkugel und kappe Kugelteile, sektor Kreissektoren, pfad3 Wege auf Zylinder und Kegel.
 """
+import itertools
 import math
 
 from kompetenzen_bild import _strich, bogen
@@ -299,8 +300,26 @@ def b_kugelteil():
     M, Z, P, O = A.e(0, 0), A.e(0, z), A.e(rs, z), A.e(0, r)
     t = [kreis(112, 122, r, BLAU, 2), kugelkreis(A, 0, r, 0, BLAU, 1.2), kappe(A, z, rs, r - z, ORANGE, 2, 0.2),
          strecke(*M, *Z, GRAU, 1.4, '5 4'), strecke(*M, *P, BLAU, 2), strecke(*Z, *P, ORANGE, 1.8), strecke(*Z, *O, GRUEN, 2.2), rechterwinkel(*Z, (1, 0), (0, 1), 8),
-         kreis(*M, 3, SCHWARZ, 1, SCHWARZ), name(M[0] - 13, M[1] + 5, 'M'), name((M[0] + P[0]) / 2 + 8, (M[1] + P[1]) / 2 + 14, 'r', BLAU), name((Z[0] + P[0]) / 2 + 4, Z[1] - 8, 'r', ORANGE, index='s'), name(Z[0] - 10, (Z[1] + O[1]) / 2 + 3, 'h', GRUEN)]
+         kreis(*M, 3, SCHWARZ, 1, SCHWARZ), name(M[0] - 13, M[1] + 5, 'M'), name(M[0] + 54, M[1] - 28, 'r', BLAU), name((Z[0] + P[0]) / 2 + 4, Z[1] - 8, 'r', ORANGE, index='s'), name(Z[0] - 10, (Z[1] + O[1]) / 2 + 3, 'h', GRUEN)]
     return figur('Kugel mit Mittelpunkt M und Radius r. Eine waagrechte Ebene schneidet oben ein Kugelsegment ab, seine Höhe ist h, der Schnittkreis hat den Radius r_s.', 224, 230, *t)
+
+
+def b_wuerfelkuppel():
+    """Würfel mit aufgesetzter Halbkugel: Die Kuppel verdeckt ein Stück der hinteren Deckkanten, dieses Stück ist strichliert."""
+    A = Ansicht((78, 140), 11.6, 28, 20)
+    x, y, O, H = A.p(3, -3, 0), A.p(3, 3, 0), A.e(0, 6), A.p(-3, -3, 6)
+    frei = lambda q: min(sum((p + s * b - m) ** 2 for p, b, m in zip(q, A.blick, (0, 0, 6))) for s in (i / 20 for i in range(161))) >= 9 - 1e-6
+    kanten = ''
+    for a, b in (((-3, -3, 6), (-3, 3, 6)), ((-3, -3, 6), (3, -3, 6))):
+        P = [tuple(p + (q - p) * i / 200 for p, q in zip(a, b)) for i in range(201)]
+        zu = [i for i, q in enumerate(P) if not frei(q)]
+        if zu:
+            kanten += A.kanten((P[zu[0]], P[zu[-1]]), verdeckt=True)
+    k = A.m * 3
+    deckweiss = f'<path d="M{O[0] - k:.1f} {O[1]:.1f}A{k:.1f} {k:.1f} 0 0 1 {O[0] + k:.1f} {O[1]:.1f}A{k:.1f} {k * A.q:.1f} 0 0 1 {O[0] - k:.1f} {O[1]:.1f}Z" fill="#fff"/>'
+    return figur('Würfel mit der Kante 6 cm, darauf eine Halbkugel mit Radius 3 cm.', 160, 182, koerper(A, *quaderkoerper(6, 6, 6)), deckweiss, kanten, strecke(*H, H[0], O[1] + k * A.q * math.sqrt(1 - ((H[0] - O[0]) / k) ** 2), BLAU, 1.4, '5 4'),
+                 halbkugel(A, 6, 3, rand='vorn', farbe=ORANGE, fuellung=0.16), strecke(*O, *A.e(3, 6), ORANGE, 1.6), schrift((x[0] + y[0]) / 2 - 6, (x[1] + y[1]) / 2 + 17, '6 cm'),
+                 strecke(A.e(1.9, 0)[0], O[1] - 2, 121, O[1] - 27, GRAU, 1), schrift(123, O[1] - 29, '3 cm', ORANGE, anker='start'))
 
 
 def b_zusammen():
@@ -312,12 +331,7 @@ def b_zusammen():
     b = figur('Zylinder mit Radius 3 cm und Höhe 10 cm. Von oben ist ein 4 cm tiefer Kegel ausgebohrt, der oben so breit ist wie der Zylinder.', 160, 182, mantel(A, 0, 3, 10, 3),
               mantel(A, 6, 0, 10, 3, ORANGE, 1.6, 0.16, unten=False, oben='', art='5 4'), strecke(*A.e(0, 10), *A.e(3, 10), ORANGE, 1.8), schrift(A.e(1.4, 0)[0], A.e(0, 10)[1] - 14, '3 cm', ORANGE),
               mass(*A.e(3.6, 0), *A.e(3.6, 10), '10 cm', 3, 5, anker='start'), mass(*A.e(-3.7, 6), *A.e(-3.7, 10), '4 cm', -4, 5, anker='end'))
-    A = Ansicht((78, 140), 11.6, 28, 20)
-    k = quaderkoerper(6, 6, 6)
-    x, y = A.p(3, -3, 0), A.p(3, 3, 0)
-    c = figur('Würfel mit der Kante 6 cm, darauf eine Halbkugel mit Radius 3 cm.', 160, 182, koerper(A, *k), halbkugel(A, 6, 3, rand='vorn', farbe=ORANGE, fuellung=0.16), strecke(*A.e(0, 6), *A.e(3, 6), ORANGE, 1.6),
-              schrift((x[0] + y[0]) / 2 - 6, (x[1] + y[1]) / 2 + 17, '6 cm'), strecke(A.e(1.9, 0)[0], A.e(0, 6)[1] - 2, 121, A.e(0, 6)[1] - 27, GRAU, 1), schrift(123, A.e(0, 6)[1] - 29, '3 cm', ORANGE, anker='start'))
-    return tafel([('Körper A', a), ('Körper B', b), ('Körper C', c)], 3, 140)
+    return tafel([('Körper A', a), ('Körper B', b), ('Körper C', b_wuerfelkuppel())], 3, 140)
 
 
 TRAPEZ_A, TRAPEZ_B, DREIECK_C = [(0, 0), (11, 0), (5, 8), (0, 8)], [(0, 0), (8, 0), (8, 5), (0, 11)], [(0, 0), (6, 4), (0, 13)]
@@ -346,7 +360,7 @@ def b_gedreht(n):
         A = Ansicht((120, 112), 9, neigung=15)
         P = [A.e(*p) for p in TRAPEZ_A]
         return figur('Kegelstumpf mit den Radien 11 cm und 5 cm und der Höhe 8 cm, die gedrehte Figur ist eingezeichnet.', 250, 148, mantel(A, 0, 11, 8, 5), flach(P, ORANGE, 0.18, 1.4), achse(120, 12, 120, 128),
-                     schrift(P[1][0] - 40, P[1][1] - 6, '11 cm'), schrift(P[2][0] - 22, P[3][1] - 17, '5 cm'), schrift(114, 74, '8 cm', anker='end'), name((P[1][0] + P[2][0]) / 2 + 14, (P[1][1] + P[2][1]) / 2 - 2, 'm'))
+                     schrift(P[1][0] - 58, P[1][1] - 6, '11 cm'), schrift(P[2][0] - 22, P[3][1] - 17, '5 cm'), schrift(114, 74, '8 cm', anker='end'), name((P[1][0] + P[2][0]) / 2 + 14, (P[1][1] + P[2][1]) / 2 - 2, 'm'))
     if n == 'b':
         A = Ansicht((110, 142), 9.6, neigung=15)
         P = [A.e(*p) for p in TRAPEZ_B]
@@ -403,26 +417,32 @@ def schnitt(n):
 SCHRAEG = dict(winkel=30, kurz=0.6)
 
 
-def lochquader(R, a, front=True, seite=False, deckel=False, farbe=BLAU):
+def lochquader(R, a):
     """Würfel mit Kante a, durch die Flächenmitten gehen quadratische Durchbrüche der Breite a/3; gezeichnet ist, was man von aussen sieht."""
     d, e = a / 3, 2 * a / 3
-    P = lambda *p: R.p(*p)
-    t = [koerper(R, *quaderkoerper(a, a, a, (a / 2, a / 2, 0)), farbe=farbe, verdeckt=not seite)]
-    loch = lambda ecken: f'<path d="M{"L".join("{:.1f} {:.1f}".format(*P(*q)) for q in ecken)}Z" fill="#fff" stroke="{farbe}" stroke-width="2" stroke-linejoin="round"/>' + R.flaeche(*ecken, farbe=ORANGE, deckkraft=0.2)
-    if front:
-        t.append(loch([(a, d, d), (a, e, d), (a, e, e), (a, d, e)]))
-        tief = d if seite else d / R.sx                          # bis zur Kammer in der Mitte oder bis zum rechten Rand des Lochs
-        k = (a - tief, d, d)
-        t.append(R.kanten(((a, d, d), k), farbe=farbe, dicke=1.4))
-        if seite:
-            t += [strecke(*P(*k), P(a, e, 0)[0], P(*k)[1], farbe, 1.4), strecke(*P(*k), P(*k)[0], P(a, 0, e)[1], farbe, 1.4)]
-        else:
-            t += [R.kanten((k, (0, d, d)), *(((a, y, z), (0, y, z)) for y, z in ((e, d), (d, e), (e, e))), ((0, d, d), (0, e, d)), ((0, e, d), (0, e, e)), ((0, e, e), (0, d, e)), ((0, d, e), (0, d, d)), farbe=farbe, verdeckt=True)]
-    if seite:
-        t += [loch([(e, a, d), (d, a, d), (d, a, e), (e, a, e)]), strecke(*P(d, a, d), P(e, a, d)[0], P(d, a, d)[1], farbe, 1.4)]
-    if deckel:
-        t += [loch([(e, d, a), (e, e, a), (d, e, a), (d, d, a)]), strecke(*P(d, d, a), P(d, d, a)[0], P(e, d, a)[1], farbe, 1.4)]
-    return ''.join(t)
+    loch = lambda ecken: f'<path d="M{"L".join("{:.1f} {:.1f}".format(*R.p(*q)) for q in ecken)}Z" fill="#fff" stroke="{BLAU}" stroke-width="2" stroke-linejoin="round"/>' + R.flaeche(*ecken, farbe=ORANGE, deckkraft=0.2)
+    return (koerper(R, *quaderkoerper(a, a, a, (a / 2, a / 2, 0)), verdeckt=False) + loch([(a, d, d), (a, e, d), (a, e, e), (a, d, e)])
+            + loch([(e, a, d), (d, a, d), (d, a, e), (e, a, e)]) + loch([(e, d, a), (e, e, a), (d, e, a), (d, d, a)]) + lochkanten(R, a))
+
+
+def lochkanten(R, a):
+    """Innere Kanten des dreifach durchbohrten Würfels, soweit man sie durch die Öffnungen sieht: Sehstrahl gegen die 20 kleinen Würfel."""
+    voll = {z for z in itertools.product(range(3), repeat=3) if sum(k == 1 for k in z) < 2}
+    drin = lambda q: tuple(math.floor(k) for k in q) in voll
+    blick, aus = (1, R.sx, R.sy), ''
+    for achse_ in range(3):
+        u, v = [k for k in range(3) if k != achse_]
+        for n, i, j in itertools.product(range(3), range(4), range(4)):
+            ecke = lambda s, du=0, dv=0: tuple({achse_: n + s, u: i + du, v: j + dv}[k] for k in range(3))
+            um = [drin(ecke(0.5, du, dv)) for du, dv in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5))]
+            if sum(um) in (0, 4) or (sum(um) == 2 and um[0] != um[2]) or 3 in (i, j):
+                continue                                         # keine Kante des Körpers, oder sie liegt schon auf einer sichtbaren Aussenfläche
+            frei = lambda q: not any(drin([k + s * b + 1e-4 * b for k, b in zip(q, blick)]) for s in (m / 60 for m in range(1, 240)))
+            da = [frei(ecke((m + 0.5) / 60)) for m in range(60)]
+            if any(da):
+                von, bis = da.index(True) / 60, (60 - da[::-1].index(True)) / 60
+                aus += R.kanten(*[tuple(tuple(k * a / 3 for k in ecke(s)) for s in (von, bis))], farbe=BLAU, dicke=1.4)
+    return aus
 
 
 def b_rest():
@@ -444,6 +464,8 @@ def b_rest():
               R.kanten((vl, hl), (hl, hr), farbe=BLAU, dicke=2), R.flaeche(vl, hl, c, farbe=ORANGE, deckkraft=0.36), R.flaeche(hl, hr, vr, c, farbe=ORANGE, deckkraft=0.18), R.kanten((c, u), (vl, u), (vr, u), (hr, u), farbe=ORANGE, verdeckt=True), R.kanten((hl, c), farbe=ORANGE, dicke=1.8), R.kanten((vl, vr), (vr, hr), farbe=BLAU, dicke=2),
               kreis(*P(*u), 2.4, ORANGE, 1, ORANGE), name(P(a, 0.5, 0)[0], P(a, 0.5, 0)[1] + 17, 'a'))
     S = (0, a / 2, a)
+    R = Raum((47, 104), 92, 45, 0.5)                             # anderer Winkel: Sonst fällt eine Pyramidenkante auf eine Würfelkante
+    P = R.p
     D = figur('Würfel, darin eine Pyramide über dem Würfelboden. Ihre Spitze ist die Mitte der hinteren Kante der Deckfläche.', B, H, koerper(R, V, alle, farbe=GRAU, fuellung=0, dicke=1.2),
               koerper(R, *stumpfkoerper([(a, 0, 0), (a, a, 0), (0, a, 0), (0, 0, 0)], S), farbe=ORANGE, fuellung=0.14), kreis(*P(*S), 2.8, ORANGE, 1, ORANGE), name(P(a, 0.5, 0)[0], P(a, 0.5, 0)[1] + 17, 'a'))
     return tafel([('Körper A', A), ('Körper B', C), ('Körper C', D)], 3, 140)
@@ -560,7 +582,7 @@ def b_faden():
         t = math.radians(4 * k)
         W.append((s / m * r * math.cos(t), s / m * r * math.sin(t), hk * (1 - s / m)))
     return figur('Kegel mit Radius 3 cm und Mantellinie 12 cm. Ein Faden läuft vom Punkt A am Grundkreis einmal um den Kegel herum zurück zu A.', B, H, mantel(A, 0, r, hk, 0), pfad3(A, W, r / hk), A.punkt(W[0], 'A', 0, 17, ORANGE),
-              strecke(*A.e(0, 0), *A.e(r, 0), GRAU, 1.3, '5 4'), schrift(A.e(r, 0)[0] + 7, A.e(0, 0)[1] + 6, 'r = 3 cm', SCHWARZ, 12, 'start'), schrift(A.e(1.5, 0)[0] + 10, A.e(0, hk / 2)[1] - 8, '12 cm', SCHWARZ, 12, 'start'))
+              strecke(*A.e(0, 0), *A.e(r, 0), GRAU, 1.3, '5 4'), schrift(A.e(r, 0)[0] + 7, A.e(0, 0)[1] + 6, '3 cm', SCHWARZ, 12, 'start'), schrift(A.e(1.5, 0)[0] + 10, A.e(0, hk / 2)[1] - 8, '12 cm', SCHWARZ, 12, 'start'))
 
 
 def pfad3(A, punkte, steigung=0.0, farbe=ORANGE):
@@ -616,7 +638,7 @@ def b_loecher():
     B, H = 200, 184
     R = Raum((62, 112), 104, **SCHRAEG)
     f = lambda alt, inhalt: figur(alt, B, H, inhalt, name(R.p(1, 0.5, 0)[0], R.p(1, 0.5, 0)[1] + 17, 'a'))
-    a = f('Würfel, durch die Mitte jeder Fläche führt ein quadratischer Durchbruch bis zur Gegenfläche. Jedes Loch ist ein Drittel der Kante breit.', lochquader(R, 1, True, True, True))
+    a = f('Würfel, durch die Mitte jeder Fläche führt ein quadratischer Durchbruch bis zur Gegenfläche. Jedes Loch ist ein Drittel der Kante breit.', lochquader(R, 1))
     W = quaderkoerper(1, 1, 1, (0.5, 0.5, 0))
     O = [(1, .5, .5), (0, .5, .5), (.5, 1, .5), (.5, 0, .5), (.5, .5, 1), (.5, .5, 0)]
     o = f('Würfel, darin ein Körper aus acht Dreiecken. Seine sechs Ecken sind die Mittelpunkte der Würfelflächen.', koerper(R, *W, farbe=GRAU, fuellung=0, dicke=1.2) + koerper(R, O, [[i, j, k] for i in (0, 1) for j in (2, 3) for k in (4, 5)], farbe=ORANGE, fuellung=0.16)
@@ -688,7 +710,7 @@ def b_fermenter():
     W = '#7a6a3a'
     oben = A.e(0, 6 + 4.5 - 18.25)[1] - A.m * 18.25               # Scheitel der Kuppel: höchster Punkt des Umrisses
     return figur('Zylindrischer Behälter mit Radius 12 m und 6 m hoher Wand. Darüber wölbt sich eine Kugelkappe, 4.5 m hoch. Die Flüssigkeit steht 5 m hoch.', 326, 146, mantel(A, 0, 12, 5, 12, W, 0, 0.2, unten=False, oben=''), ellipse(*A.e(0, 5), A.m * 12, A.m * A.q * 12, W, 1.2, W + '22'),
-                 mantel(A, 0, 12, 6, 12, fuellung=0.05, oben=''), kappe(A, 6, 12, 4.5, ORANGE, 2, 0.14), strecke(*A.e(0, 0), *A.e(12, 0), BLAU, 1.4, '5 4'), schrift(A.e(6, 0)[0], A.e(0, 0)[1] - 5, '12 m', BLAU), mass(*A.e(13.2, 0), *A.e(13.2, 6), '6 m', 6, 5, anker='start'), mass(*A.e(13.2, 6), A.e(13.2, 0)[0], oben, '4.5 m', 6, 5, anker='start'), strecke(156, oben, A.e(13.2, 0)[0] - 6, oben, GRAU, 1, '2 3'),
+                 mantel(A, 0, 12, 6, 12, fuellung=0.05, oben=''), kappe(A, 6, 12, 4.5, ORANGE, 2, 0.14), strecke(*A.e(0, 0), *A.e(12, 0), BLAU, 1.4, '5 4'), schrift(A.e(2.6, 0)[0], A.e(0, 0)[1] - 3, '12 m', BLAU), mass(*A.e(13.2, 0), *A.e(13.2, 6), '6 m', 6, 5, anker='start'), mass(*A.e(13.2, 6), A.e(13.2, 0)[0], oben, '4.5 m', 6, 5, anker='start'), strecke(156, oben, A.e(13.2, 0)[0] - 6, oben, GRAU, 1, '2 3'),
                  mass(*A.e(-13.2, 0), *A.e(-13.2, 5), '5 m', -6, 5, anker='end'))
 
 
@@ -797,7 +819,7 @@ AUFGABEN = [
  dict(id='k4', kompetenz='4.2-2', stufe='kern', titel='Aussagen über Volumen und Flächen', rechner=False, lernen='p4',
   auftrag='Richtig oder falsch? Begründe.', teile=[
   t('Verschiebt man die Spitze einer Pyramide parallel zur Grundfläche, so bleibt das Volumen gleich.', 'Richtig', r'Die Grundfläche und die Höhe ändern sich nicht. In \(V = \frac{1}{3} G h\) kommt nichts anderes vor. Nach dem Satz von Cavalieri sind auch die Querschnitte auf jeder Höhe gleich gross.', 'gleich(1/3*G*h, G*h/3)', dict(V='G*h/3')),
-  t('Ein schiefes und ein gerades Prisma mit gleicher Grundfläche und gleicher Höhe haben immer die gleiche Mantelfläche.', 'Falsch', 'Nur das Volumen ist gleich. Beim schiefen Prisma sind die Seitenkanten länger als die Höhe, die Seitenflächen werden zu Parallelogrammen. Schiebt man einen hohen Stapel sehr schräg, so wird der Mantel immer grösser.', 'False'),
+  t('Ein schiefes und ein gerades Prisma mit gleicher Grundfläche und gleicher Höhe haben immer die gleiche Mantelfläche.', 'Falsch', 'Nur das Volumen ist gleich. Schiebt man die Deckfläche zur Seite, so stehen Seitenflächen schräg. Ihre Grundkante ändert sich nicht, aber der Weg von der Grundkante schräg hinauf zur Deckfläche ist länger als die Höhe. Der Mantel des schiefen Prismas ist darum grösser.', 'False'),
   t('Ein Kegel ist gleich hoch wie ein Zylinder, sein Radius ist aber doppelt so gross. Dann hat der Kegel mehr Volumen als der Zylinder.', 'Richtig', r'Der Zylinder hat \(\pi r^2 h\). Der doppelte Radius gibt die vierfache Grundfläche. Beim Kegel multipliziert man danach mit \(\frac{1}{3}\):\[ \frac{1}{3} \pi (2r)^2 h = \frac{4}{3} \pi r^2 h \]Das sind \(\frac{4}{3}\) des Zylinders, also mehr.', '1/3*pi*(2*r)**2*h > pi*r**2*h'),
   t('Eine massive Halbkugel hat halb so viel Oberfläche wie die ganze Kugel mit demselben Radius.', 'Falsch', r'Zur gewölbten Hälfte \(2\pi r^2\) kommt der Schnittkreis \(\pi r^2\) dazu:\[ 2\pi r^2 + \pi r^2 = 3\pi r^2 \]Die ganze Kugel hat \(4\pi r^2\). Die Halbkugel hat also drei Viertel davon.', 'gleich(3*pi*r**2, 4*pi*r**2/2)'),
  ]),
@@ -952,7 +974,7 @@ AUFGABEN = [
  ]),
  # ══ 4.2-2 Vertiefung und Zusatz ═══════════════════════════════════════════════════════════════════
  dict(id='v2', kompetenz='4.2-2', stufe='vertiefung', titel='Straff um den Kegel', rechner=True, lernen='p6', bild=b_faden(), lang=True,
-  auftrag=r'Ein Faden läuft vom Punkt \(A\) am Grundkreis einmal um den Mantel und zurück zu \(A\). Er ist straff gespannt. Berechne auf zwei Dezimalen.', teile=[
+  auftrag=r'Ein Kegel hat den Radius \(3\,\text{cm}\) und die Mantellinie \(12\,\text{cm}\). Ein Faden läuft vom Punkt \(A\) am Grundkreis einmal um den Mantel und zurück zu \(A\). Er ist straff gespannt. Berechne auf zwei Dezimalen.', teile=[
   t('Wie lang ist der Faden?', r'\(16.97\,\text{cm}\)', r'Straff heisst: Auf dem abgewickelten Mantel ist der Weg eine gerade Strecke. Der Mantel ist ein Kreissektor mit dem Radius \(12\,\text{cm}\). Sein Zentriwinkel:\[ \alpha = \frac{3}{12} \cdot 360^\circ = 90^\circ \]' + b_abwicklung() + r'Der Faden ist die Sehne, hier die Hypotenuse eines rechtwinkligen Dreiecks:\[ \sqrt{12^2 + 12^2} = 12\sqrt{2} \approx 16.97 \]Rund um den Grundkreis wären es \(6\pi \approx 18.85\,\text{cm}\).', '2*12*sind(3/12*360/2)', dict(alpha='pi/2')),
   t('Wie nahe kommt der Faden der Spitze, auf dem Mantel gemessen?', r'\(8.49\,\text{cm}\)', r'Der kürzeste Abstand ist das Lot von der Spitze auf die Sehne:' + b_abwicklung(True) + r'Es halbiert den rechten Winkel:\[ d = 12 \cdot \cos(45^\circ) \approx 8.49 \]', '12*cosd(3/12*360/2)', dict(d='12/sqrt(2)')),
  ]),

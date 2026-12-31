@@ -25,13 +25,13 @@ Dass ein Trainer oder das Leitprogramm einen Aufgabentyp schon übt, ist kein Gr
 
 | Stufe | Massstab | Vorlage 1.3 |
 |---|---|---|
-| **Kern** | Niveau der Abschlussprüfung und der Schwerpunkt-Kurzserien, auch Aufgaben, die mehrere Regeln verknüpfen | 30 Aufgaben, 146 Teile |
-| **Vertiefung** | geht bewusst über den Kern hinaus, wie eine Prüfung im Schuljahr | 7 / 23 |
+| **Kern** | Niveau der Abschlussprüfung und der Schwerpunkt-Kurzserien, auch Aufgaben, die mehrere Regeln verknüpfen | 30 Aufgaben, 134 Teile |
+| **Vertiefung** | geht bewusst über den Kern hinaus, wie eine Prüfung im Schuljahr | 7 / 22 |
 | **Zusatz** | freiwillig, über dem Testniveau | 4 / 8 |
 | **Anwendung** | Sachkontext, einfach / mittel / anspruchsvoll, mehrere Kompetenzen | 7 / 16 |
 
 - **Kern und Vertiefung sollen alle sicher können.** So steht es auch auf der Seite.
-- **Mengen sind Richtwerte**, keine Vorgabe. Die 15 Lernpfade des Schwerpunktfachs haben 26 bis 57 Aufgaben mit 63 bis 193 Teilen, die meisten
+- **Mengen sind Richtwerte**, keine Vorgabe. Die 15 Lernpfade des Schwerpunktfachs haben 26 bis 57 Aufgaben mit 63 bis 182 Teilen, die meisten
   100 bis 140; bei mehr prüfen, welche entbehrlich sind. Jeder Aufgabentyp des Teilgebiets kommt vor; mit einfachen Aufgaben beginnen.
 - Auch andere Formen als Rechnen: Richtig/Falsch mit Begründung, Zuordnen, Ordnen, Begründen, Ablesen.
 - **Abgrenzen**, was ins nächste Teilgebiet gehört (beim Piloten: Exponentialgleichungen gehören zu 2.2).
@@ -51,7 +51,7 @@ auch nicht in Kommentaren. Lehrmittel dienen nur als Massstab für Menge, Typen 
    Kurzserien. Gleiche Typen sind erwünscht, dieselben Zahlen und Sachkontexte nicht.
 2. **Titel und Auftrag verraten keine Methode.** «Werte verrechnen», nicht «Mit dem Basiswechsel».
 3. **Voraussetzungen stehen im Auftrag** (\(a \gt 0\), \(a \neq 1\)); die Teilaufgaben steigen von leicht zu schwer.
-4. **Der Lösungsweg steht für sich** und nennt die Regel, nicht nur die Umformung. Rechnereingaben wie am TI-30X Pro MathPrint.
+4. **Der Lösungsweg steht für sich** und nennt die Regel, nicht nur die Umformung. Rechnereingaben wie am TI-30X Pro MathPrint, geteilt mit `÷`, gewöhnliches Minus.
 5. **oHm** erscheint von selbst, wenn der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt und `rechner=False` ist.
 6. **Bilder** zeigen nur das Gegebene und werden gross angesehen, bevor sie als fertig gelten.
 
@@ -76,7 +76,7 @@ eigenen Zahlen und eigenem Kontext.
    Was `pruefung` und `werte` können (Lösungsmengen, Intervalle, Punkte, Vektoren, Funktionen), steht im Kopf von `verify_lernpfade.py`.
    Fallen: offene Intervalle als `\left]-2; 3\right[` setzen; eine Zeile «… = 0» muss jede Lösung erfüllen, sonst die Scheinlösung ins Feld
    `schein`; eine Lücke im Auftrag ist `\square`; lange Terme oder Text in jeder Teilaufgabe brauchen `lang=True` bei der Aufgabe.
-   Bilder kommen aus `scripts/lernpfad_bild.py` (`graph_frei`, `tafel`, `zug`, `tabelle`, `vztabelle`, `Raum`; vor dem Selberzeichnen nachsehen), Körper und Netze aus
+   Bilder kommen aus `scripts/lernpfad_bild.py` (`graph_frei`, `tafel`, `zug`, `tabelle`, `vztabelle`, `Raum`; liegt eine Achsenzahl oder ein Achsenname auf der Kurve, helfen `schiebe`, `ruecke` und `achse`; vor dem Selberzeichnen nachsehen), Körper und Netze aus
    `scripts/lernpfad_raum.py` (`Koerperbild`, `Blatt`, `netz`, `flach`), Zeichenaufgaben bekommen mit `karo=60` Karopapier auf dem Aufgabenblatt.
 2. `python3 scripts/verify_lernpfade.py --nur s1_2 --offen --lose` — rechnet alles nach. «Nicht auswertbar» soll 0 sein. «Lose» sind Teilaufgaben,
    deren Wortlaut der Test nicht mit der Rechnung verbinden kann: selber lesen. Dazu nennt `--lose` Zeilen bei Ungleichungen und Polynomen, die nicht dasselbe sagen wie das Resultat: Fallunterscheidung oder

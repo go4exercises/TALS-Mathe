@@ -56,7 +56,7 @@ def sp(a):
 
 
 def eb(n, p='s', q='t'):
-    """Parametergleichung der Ebene n; ein Stützvektor null fällt weg."""
+    """Parametergleichung der Ebene n; ein Stützpunkt im Ursprung fällt weg."""
     a, u, w = EB[n]
     return satz(r'\vec{r} = ' + (sp(a) + ' + ' if any(a) else '') + f'{p}{sp(u)} + {q}{sp(w)}')
 
@@ -364,7 +364,7 @@ def bild_spurpunkt():
     b.flaeche([_n(9, 0, 0), _n(9, 9, 0), _n(0, 9, 0), _n(0, 0, 0)], BLAU, 0.10)
     b.achsen(10, 10, 6)
     b.linie(P - 0.35 * (Q - P), S, ORANGE, 2.4)
-    b.linie(S, S + 0.42 * (Q - P), ORANGE, 2.4)
+    b.linie(S, S + 0.27 * (Q - P), ORANGE, 2.4)
     b.strecke((P, F), GRAU, 1.3, '4 3')
     b.strecke((F, S), GRUEN, 2)
     b.recht(F, P, S, 0.55)
@@ -617,10 +617,10 @@ AUFGABEN = [
  ]),
 
  dict(id='k3', kompetenz='4.3d-1', stufe='kern', titel='Drei Punkte', rechner=False, lernen='p18', lang=True, terme=False,
-  auftrag=r'Prüfe bei a) und b), ob die Spannvektoren brauchbar sind.' + VIELE, teile=[
-  t(r'Gib eine Gleichung der Ebene durch \(A(3 \mid -1 \mid 2)\), \(B(5 \mid 2 \mid 1)\) und \(C(2 \mid 0 \mid 6)\) an.', r'\(\vec{r} = \v{3; -1; 2} + s\v{2; 3; -1} + t\v{-1; 1; 4}\)',
+  auftrag=r'Zu a) gibt es viele richtige Gleichungen. Wie du deine kontrollierst, steht im Lösungsweg.', teile=[
+  t(r'Gib eine Gleichung der Ebene durch \(A(3 \mid -1 \mid 2)\), \(B(5 \mid 2 \mid 1)\) und \(C(2 \mid 0 \mid 6)\) an. Prüfe, dass die Spannvektoren nicht kollinear sind.', r'\(\vec{r} = \v{3; -1; 2} + s\v{2; 3; -1} + t\v{-1; 1; 4}\)',
     r'Stützpunkt \(A\), Spannvektoren von \(A\) zu den beiden anderen Punkten (Spitze minus Fuss):\[ \vec{AB} = \v{5 - 3; 2 - (-1); 1 - 2} = \v{2; 3; -1} \]\[ \vec{AC} = \v{2 - 3; 0 - (-1); 6 - 2} = \v{-1; 1; 4} \]'
-    r'Kein Vektor ist ein Vielfaches des anderen, sie sind also brauchbar:\[ \vec{r} = \v{3; -1; 2} + s\v{2; 3; -1} + t\v{-1; 1; 4} \]Kontrolle: \(s = 1\), \(t = 0\) gibt \(B\), \(s = 0\), \(t = 1\) gibt \(C\).' + PROBE,
+    r'Kein Vektor ist ein Vielfaches des anderen, sie sind also nicht kollinear:\[ \vec{r} = \v{3; -1; 2} + s\v{2; 3; -1} + t\v{-1; 1; 4} \]Kontrolle: \(s = 1\), \(t = 0\) gibt \(B\), \(s = 0\), \(t = 1\) gibt \(C\).' + PROBE,
     'ebene(v(3, -1, 2), v(5, 2, 1), v(2, 0, 6), s, t)', werte={**pkt(A=(3, -1, 2), B=(5, 2, 1), C=(2, 0, 6)), 'vec_r': 'v(3, -1, 2) + s*v(2, 3, -1) + t*v(-1, 1, 4)'}),
   t(r'Lea findet zu a) die Gleichung \(\vec{r} = \v{5; 2; 1} + s\v{-2; -3; 1} + t\v{-3; -2; 5}\). Beschreibt sie dieselbe Ebene? Begründe.', r'Ja, denn \(\vec{BA} = \v{-2; -3; 1}\) und \(\vec{BC} = \v{-3; -2; 5}\).',
     r'Leas Stützpunkt \((5 \mid 2 \mid 1)\) ist \(B\). Von \(B\) aus gerechnet:\[ \vec{BA} = \v{3 - 5; -1 - 2; 2 - 1} = \v{-2; -3; 1} \]\[ \vec{BC} = \v{2 - 5; 0 - 2; 6 - 1} = \v{-3; -2; 5} \]Das sind ihre Spannvektoren, und sie sind nicht kollinear. '
@@ -635,7 +635,7 @@ AUFGABEN = [
  dict(id='k4', kompetenz='4.3d-1', stufe='kern', titel='Zuordnen: Ebenen im Koordinatensystem', rechner=False, lernen='p18', auswahl=BESONDERS,
   auftrag=r'Wie liegt die Ebene im Koordinatensystem? Eine Beschreibung bleibt übrig.', teile=[
   t(rf'\({eb("z1")}\)', BESONDERS[1], r'Beide Spannvektoren haben die \(y\)-Komponente \(0\). Für jeden Punkt ist darum \(y = -2\). Das ist eine Parallele zur \(xz\)-Ebene, in der \(y = 0\) gilt.', "besonders('z1')", werte=dict(y=['-2', '0'], vec_r=vr('z1'))),
-  t(rf'\({eb("z2")}\)', BESONDERS[3], r'Der Stützvektor fehlt, also geht die Ebene durch den Ursprung. Der zweite Spannvektor hat die Richtung der \(y\)-Achse. Mit \(s = 0\) erreichst du alle Punkte dieser Achse.', "besonders('z2')", werte=dict(s=['0', 's'], vec_r=vr('z2'))),
+  t(rf'\({eb("z2")}\)', BESONDERS[3], r'Vor den Spannvektoren steht kein Punkt, der Stützpunkt ist also der Ursprung. Der zweite Spannvektor hat die Richtung der \(y\)-Achse. Mit \(s = 0\) erreichst du alle Punkte dieser Achse.', "besonders('z2')", werte=dict(s=['0', 's'], vec_r=vr('z2'))),
   t(rf'\({eb("z3")}\)', BESONDERS[0], r'Alle drei Vektoren haben die \(y\)-Komponente \(0\). Für jeden Punkt ist \(y = 0\), und \(x\) und \(z\) nehmen alle Werte an.', "besonders('z3')", werte=dict(y='0', vec_r=vr('z3'))),
   t(rf'\({eb("z4")}\)', BESONDERS[4],
     r'Der zweite Spannvektor zeigt in Richtung der \(y\)-Achse. Die Ebene ist also parallel zur \(y\)-Achse oder enthält sie. Probe mit dem Ursprung: Aus \(4 + s = 0\) folgt \(s = -4\), die dritte Zeile gibt dann \(-2 \cdot (-4) = 8 \neq 0\). Der Ursprung liegt nicht in der Ebene, sie ist echt parallel.',
@@ -668,12 +668,12 @@ AUFGABEN = [
 
  # ══ 4.3d-2 Punktprobe: Kern ═══════════════════════════════════════════════════════════════════════
  dict(id='k7', kompetenz='4.3d-2', stufe='kern', titel='Liegt der Punkt in der Ebene?', rechner=False, lernen='p18', lang=True, terme=False,
-  auftrag=rf'Gegeben ist die Ebene \[ E:\ {eb("probe")} \] Bei a) und b): Liegt der Punkt in \(E\)? Gib in diesem Fall \(s\) und \(t\) an.', teile=[
-  t(r'\(P(1 \mid -2 \mid 3)\)', r'Ja, mit \(s = 2\) und \(t = -1\)',
+  auftrag=rf'Gegeben ist die Ebene \[ E:\ {eb("probe")} \] ', teile=[
+  t(r'Liegt \(P(1 \mid -2 \mid 3)\) in \(E\)? Wenn ja, gib \(s\) und \(t\) an.', r'Ja, mit \(s = 2\) und \(t = -1\)',
     r'Einsetzen gibt drei Gleichungen. Die dritte enthält nur \(s\):\[ -1 + 2s = 3 \]\[ s = 2 \]Zweite Gleichung:\[ 1 - s + t = -2 \]\[ t = -1 \]Test in der ersten Gleichung \(2 + s + 3t = 1\):\[ 2 + 2 + 3 \cdot (-1) = 1 \]Sie ist erfüllt, \(P\) liegt in \(E\).',
     "par('probe', v(1, -2, 3))", werte=dict(P='punkt(1, -2, 3)', s='2', t='-1')),
-  t(r'\(Q(7 \mid 5 \mid -3)\)', 'Nein',
-    r'Dritte Gleichung:\[ -1 + 2s = -3 \]\[ s = -1 \]Erste Gleichung:\[ 2 + s + 3t = 7 \]\[ t = 2 \]Test in der zweiten Gleichung, dort müsste \(5\) herauskommen:\[ 1 - (-1) + 2 = 4 \neq 5 \]\(Q\) liegt nicht in \(E\). Wer mit anderen Zeilen beginnt, erhält einen anderen Widerspruch.',
+  t(r'Noah prüft den Punkt \(Q(7 \mid 5 \mid -3)\). Aus der ersten und der dritten Zeile findet er \(s = -1\) und \(t = 2\). Er sagt: «Es gibt Werte für \(s\) und \(t\), also liegt \(Q\) in \(E\).» Stimmt das? Begründe.', r'Nein, die zweite Zeile ist nicht erfüllt.',
+    r'Noahs Werte stimmen:\[ -1 + 2 \cdot (-1) = -3 \]\[ 2 - 1 + 3 \cdot 2 = 7 \]Zwei Zeilen genügen aber nicht, denn aus zwei Gleichungen mit zwei Unbekannten findet man fast immer Werte. Erst die dritte Gleichung ist der Test. Hier ist es die zweite Zeile, dort müsste \(5\) herauskommen:\[ 1 - (-1) + 2 = 4 \neq 5 \]\(Q\) liegt nicht in \(E\).',
     "not inn('probe', v(7, 5, -3))", werte=dict(Q='punkt(7, 5, -3)', s='-1', t='2')),
   t(r'Für welchen Wert von \(k\) liegt \(R(k \mid 0 \mid 5)\) in \(E\)?', r'\(k = 11\)',
     r'Zwei Gleichungen legen \(s\) und \(t\) fest, die dritte liefert \(k\).\[ -1 + 2s = 5 \]\[ s = 3 \]\[ 1 - s + t = 0 \]\[ t = 2 \]Erste Gleichung:\[ k = 2 + s + 3t \]\[ k = 2 + 3 + 6 = 11 \]',
@@ -693,7 +693,7 @@ AUFGABEN = [
     werte={**pkt(P=(4, 1, 6), Q=(5, 3, 4), S=(7, 7, 0)), 'r': '3', 'z': '0', 'vec_r': 'v(7, 7, 0)'}),
   t(r'Unter welchem spitzen Winkel \(\varphi\) trifft \(g\) die \(xy\)-Ebene? Runde auf eine Dezimale.', r'\(\varphi \approx 41.8^\circ\)',
     r'Der Winkel zwischen einer Geraden und einer Ebene liegt zwischen der Geraden und ihrer senkrechten Projektion auf die Ebene, also ihrem Schatten bei senkrechtem Licht.<br>Schritt 1, Projektion: In der \(xy\)-Ebene ist \(z = 0\). Aus der Richtung \(\v{1; 2; -2}\) wird darum \(\v{1; 2; 0}\).' + bild_spurpunkt()
-    + r'Schritt 2, rechtwinkliges Dreieck: Ein Schritt \(\v{1; 2; -2}\) auf \(g\) bringt dich in der Ebene um \(\sqrt{1^2 + 2^2} = \sqrt{5}\) weiter und um \(2\) nach unten. Das sind die beiden Katheten.<br>Schritt 3, Winkel: Die Höhe liegt \(\varphi\) gegenüber.\[ \tan(\varphi) = \frac{2}{\sqrt{5}} \][[tan⁻¹(2÷√(5))|41.8103149]]\[ \varphi \approx 41.8^\circ \]Dasselbe gibt die Winkelformel mit dem Skalarprodukt für \(\v{1; 2; -2}\) und \(\v{1; 2; 0}\).',
+    + r'Schritt 2, rechtwinkliges Dreieck: Ein Schritt \(\v{1; 2; -2}\) auf \(g\) bringt dich in der Ebene um \(\sqrt{1^2 + 2^2} = \sqrt{5}\) weiter und um \(2\) nach unten. Das sind die beiden Katheten.<br>Schritt 3, Winkel: Die Höhe liegt \(\varphi\) gegenüber.\[ \tan\varphi = \frac{2}{\sqrt{5}} \][[tan⁻¹(2÷√(5))|41.8103149]]\[ \varphi \approx 41.8^\circ \]Dasselbe gibt die Winkelformel mit dem Skalarprodukt für \(\v{1; 2; -2}\) und \(\v{1; 2; 0}\).',
     'winkel(v(1, 2, -2), v(1, 2, 0))', werte=dict(varphi='atan(2 / sqrt(5))')),
  ]),
 
@@ -717,7 +717,7 @@ AUFGABEN = [
     "punkt(*ort('achsen', 4, -1))", werte=dict(X='punkt(6, 0, 0)', s='4', t='-1', x='6', y='0', z='0')),
   t(r'\(E\) schneidet die \(xy\)-Ebene in einer Geraden \(g\). Gib eine Gleichung von \(g\) an.', r'\(\vec{r} = \v{-2; 4; 0} + s\v{2; -1; 0}\)',
     r'In der \(xy\)-Ebene ist \(z = 0\):\[ -2 - 2t = 0 \]\[ t = -1 \]\(s\) bleibt frei. Mit \(t = -1\) wird aus der Ebenengleichung eine Geradengleichung:\[ \vec{r} = \v{1; 4; -2} + s\v{2; -1; 0} - \v{3; 0; -2} \]\[ \vec{r} = \v{-2; 4; 0} + s\v{2; -1; 0} \]'
-    + bild_spurdreieck() + r'Die Gerade geht durch \(X\) aus Teilaufgabe a, dort ist \(s = 4\). Die Schnittpunkte mit der \(y\)-Achse bei \(3\) und mit der \(z\)-Achse bei \(4\) findest du wie in a).' + GERADE,
+    + bild_spurdreieck() + r'Die Gerade geht durch \(X\) aus a), dort ist \(s = 4\). Die Schnittpunkte mit der \(y\)-Achse bei \(3\) und mit der \(z\)-Achse bei \(4\) findest du wie in a).' + GERADE,
     "(v(-2, 4, 0) + s*v(2, -1, 0), inn('achsen', v(-2, 4, 0)), inn('achsen', v(0, 3, 0)))", werte=dict(t='-1', z='0', s=['s', '4'], vec_r='v(-2, 4, 0) + s*v(2, -1, 0)')),
  ]),
 
@@ -771,7 +771,7 @@ AUFGABEN = [
     r'Also \(r = -1\) und \(t = 0\). Einsetzen in die Geradengleichung: \(F(3 - 2 \mid 1 + 1 \mid 7 - 6)\), also \(F(1 \mid 2 \mid 1)\).',
     "punkt(*lotfuss(v(3, 1, 7), 'lot'))", werte=dict(r='-1', s='1', t='0', F='punkt(1, 2, 1)', vec_r='v(1, 2, 1)')),
   t(r'Eine Pyramide hat die Grundfläche \(ABC\) mit \(A(4 \mid 1 \mid -2)\), \(B(6 \mid 0 \mid -2)\) und \(C(4 \mid 4 \mid -5)\). Die Spitze \(S\) liegt senkrecht über oder unter \(A\), die Höhe ist \(9\). Bestimme alle möglichen Punkte \(S\).', r'\(S_1(7 \mid 7 \mid 4)\) und \(S_2(1 \mid -5 \mid -8)\)',
-    r'Schritt 1, Richtung der Höhe: \(\vec{n} = \v{1; b; c}\) muss senkrecht zu zwei Kanten der Grundfläche sein.\[ \vec{AB} = \v{2; -1; 0}, \quad \vec{AC} = \v{0; 3; -3} \]\[ 2 - b = 0 \]\[ b = 2 \]\[ 3b - 3c = 0 \]\[ c = 2 \]Schritt 2, Länge:\[ |\vec{n}| = \sqrt{1 + 4 + 4} = 3 \]Für die Höhe \(9\) brauchst du das Dreifache:\[ 3 \cdot \v{1; 2; 2} = \v{3; 6; 6} \]'
+    r'Schritt 1, Richtung der Höhe: \(\vec{n} = \v{1; b; c}\) muss senkrecht zu zwei Kanten der Grundfläche sein. Die Länge ist noch frei, darum darf die erste Komponente \(1\) sein.\[ \vec{AB} = \v{2; -1; 0}, \quad \vec{AC} = \v{0; 3; -3} \]\[ 2 - b = 0 \]\[ b = 2 \]\[ 3b - 3c = 0 \]\[ c = 2 \]Schritt 2, Länge:\[ |\vec{n}| = \sqrt{1 + 4 + 4} = 3 \]Für die Höhe \(9\) brauchst du das Dreifache:\[ 3 \cdot \v{1; 2; 2} = \v{3; 6; 6} \]'
     r'Schritt 3, von \(A\) aus in beide Richtungen: \(S_1(4 + 3 \mid 1 + 6 \mid -2 + 6)\) und \(S_2(4 - 3 \mid 1 - 6 \mid -2 - 6)\).',
     '(punkt(*spitzen(v(4, 1, -2), v(6, 0, -2), v(4, 4, -5), 9)[0]), punkt(*spitzen(v(4, 1, -2), v(6, 0, -2), v(4, 4, -5), 9)[1]))',
     werte={**pkt(A=(4, 1, -2), B=(6, 0, -2), C=(4, 4, -5)), 'b': '2', 'c': '2', 'vec_n': 'v(1, 2, 2)', 'S_1': 'punkt(7, 7, 4)', 'S_2': 'punkt(1, -5, -8)'}),
@@ -799,7 +799,7 @@ AUFGABEN = [
     'rst("dach", ((3, 5, 0), (0, 0, 1)))[0]', werte=dict(x=['3', '2', '6'], t='0.75', z='5.5', s='5/9'), platz=14),
   t(r'Welchen Winkel \(\varphi\) schliessen die beiden Dachflächen am First im Innern des Hauses ein? Gib zwei geeignete Vektoren an und runde auf eine Dezimale.', r'\(\vec{a} = \v{4; 0; -2}\), \(\vec{b} = \v{-2; 0; -2}\), \(\varphi \approx 108.4^\circ\)',
     r'Schritt 1, Schnittgerade: Die beiden Dachflächen treffen sich im First \(IJ\).<br>Schritt 2, Schenkel: Den Winkel zwischen zwei Ebenen misst du senkrecht zur Schnittgeraden. In jeder Fläche brauchst du also einen Vektor senkrecht zum First. \(\vec{IJ} = \v{0; 9; 0}\) hat nur eine \(y\)-Komponente, die Giebelkanten von \(J\) aus haben keine. Sie sind darum senkrecht zum First:' + bild_giebel()
-    + r'\[ \vec{a} = \vec{JF} = \v{4; 0; -2} \]\[ \vec{b} = \vec{JG} = \v{-2; 0; -2} \]Schritt 3, Winkelformel mit dem Skalarprodukt:\[ \cos(\varphi) = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|} = \frac{-8 + 4}{\sqrt{20} \cdot \sqrt{8}} \][[cos⁻¹(−4÷(√(20)×√(8)))|108.4349488]]\[ \varphi \approx 108.4^\circ \]Der Winkel ist stumpf, weil du ihn im Haus misst. Positive Vielfache der beiden Vektoren sind auch richtig.',
+    + r'\[ \vec{a} = \vec{JF} = \v{4; 0; -2} \]\[ \vec{b} = \vec{JG} = \v{-2; 0; -2} \]Schritt 3, Winkelformel mit dem Skalarprodukt:\[ \cos\varphi = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|} = \frac{-8 + 4}{\sqrt{20} \cdot \sqrt{8}} \][[cos⁻¹(-4÷(√(20)×√(8)))|108.4349488]]\[ \varphi \approx 108.4^\circ \]Der Winkel ist stumpf, weil du ihn im Haus misst. Positive Vielfache der beiden Vektoren sind auch richtig.',
     '(v(6, 9, 4) - v(2, 9, 6), v(0, 9, 4) - v(2, 9, 6), winkel(v(4, 0, -2), v(-2, 0, -2)))', werte={**pkt(I=(2, 0, 6), J=(2, 9, 6), F=(6, 9, 4), G=(0, 9, 4)), 'vec_a': 'v(4, 0, -2)', 'vec_b': 'v(-2, 0, -2)', 'varphi': 'acos(-4 / sqrt(160))'}, platz=28),
  ]),
 
@@ -863,7 +863,7 @@ AUFGABEN = [
     "(rst('platte', ((3, 4, 0), (0, 0, 1)))[0], sum(rst('platte', ((3, 4, 0), (0, 0, 1)))[1:]) <= 1)",
     werte={'s': ['1/3', '1/4', 's'], 't': ['1/2', '3/4', 't'], 'z': '3', 'vec_r': 'v(1, 0, 5) + s*v(6, 0, -3) + t*v(0, 8, -2)'}),
   t(r'Stange über \((4 \mid 5)\)', r'Nein, sie verläuft neben der Platte.',
-    r'\[ 1 + 6s = 4 \]\[ s = \frac{1}{2} \]\[ 8t = 5 \]\[ t = \frac{5}{8} \]Beide Werte liegen zwischen \(0\) und \(1\), aber ihre Summe ist zu gross: \(\frac{1}{2} + \frac{5}{8} = \frac{9}{8} \gt 1\). Die Stange durchstösst die Ebene ausserhalb des Dreiecks, jenseits der Seite \(BC\).' + bild_platte() + r'Grün ist die Stange aus Teilaufgabe a, sie trifft die Platte in \(T\). Orange ist die Stange aus Teilaufgabe b, sie geht vor der Platte vorbei.',
+    r'\[ 1 + 6s = 4 \]\[ s = \frac{1}{2} \]\[ 8t = 5 \]\[ t = \frac{5}{8} \]Beide Werte liegen zwischen \(0\) und \(1\), aber ihre Summe ist zu gross: \(\frac{1}{2} + \frac{5}{8} = \frac{9}{8} \gt 1\). Die Stange durchstösst die Ebene ausserhalb des Dreiecks, jenseits der Seite \(BC\).' + bild_platte() + r'Grün ist die Stange aus a), sie trifft die Platte in \(T\). Orange ist die Stange aus b), sie geht vor der Platte vorbei.',
     "sum(rst('platte', ((4, 5, 0), (0, 0, 1)))[1:]) > 1", werte=dict(s='1/2', t='5/8')),
  ]),
 
@@ -875,7 +875,7 @@ AUFGABEN = [
     + r'\[ \vec{MN} = \v{-3; 0; 3} \]\[ \vec{r} = \v{6; 3; 3} + r\v{-3; 0; 3} \]Wer beide Ebenengleichungen gleichsetzt, findet dieselbe Gerade.' + GERADE,
     "(v(6, 3, 3) + r*v(-3, 0, 3), all(zerlegbar(v(6, 3, 3) + k*v(-3, 0, 3) - v(*a), v(*b) - v(*a), v(*c) - v(*a)) for k in (0, 1) for a, b, c in (((6, 6, 0), (6, 0, 6), (0, 6, 6)), ((6, 0, 0), (6, 6, 6), (0, 0, 6)))))",
     werte={**pkt(M=(6, 3, 3), N=(3, 3, 6)), 'vec_r': 'v(6, 3, 3) + r*v(-3, 0, 3)'}),
-  t(r'Wie lang ist das Stück dieser Geraden, das im Würfel liegt? Runde auf eine Dezimale.', r'\(4.2\,\text{cm}\)',
+  t(r'Wie lang ist das Stück dieser Geraden, das im Würfel liegt? Runde auf eine Dezimale.', r'\(\approx 4.2\,\text{cm}\)',
     r'Alle Koordinaten eines Punkts im Würfel liegen zwischen \(0\) und \(6\). Die Koordinaten der Geraden sind\[ x = 6 - 3r, \quad y = 3, \quad z = 3 + 3r \]Aus \(6 - 3r \leq 6\) folgt \(r \geq 0\), aus \(3 + 3r \leq 6\) folgt \(r \leq 1\). Die Gerade tritt also bei \(M\) ein und bei \(N\) aus:\[ |\vec{MN}| = \sqrt{9 + 0 + 9} = \sqrt{18} \approx 4.2 \]',
     'norm(v(-3, 0, 3))', werte={**pkt(M=(6, 3, 3), N=(3, 3, 6)), 'r': ['0', '1'], 'x': ['6', '3'], 'y': '3', 'z': ['3', '6']}),
  ]),
@@ -897,7 +897,7 @@ AUFGABEN = [
     r'Deckfläche mit der vorderen linken Ecke \((60 \mid 0 \mid 20)\) als Stützpunkt. Nach hinten nimmt \(x\) um \(60\) ab und die Höhe um \(30\) zu:\[ \vec{r} = \v{60; 0; 20} + s\v{0; 80; 0} + t\v{-60; 0; 30} \]Mit der Bohrgeraden gleichsetzen:\[ 60 - 60t = 40 - 2r \]\[ 80s = 30 + r \]\[ 20 + 30t = 4r \]'
     r'Die erste Zeile nach \(30t\) auflösen und in die dritte einsetzen:\[ 30t = 10 + r \]\[ 20 + 10 + r = 4r \]\[ r = 10 \]Einsetzen in die Bohrgerade: \(T(40 - 20 \mid 30 + 10 \mid 40)\), also \(T(20 \mid 40 \mid 40)\). Mit \(t = \frac{2}{3}\) und \(s = \frac{1}{2}\) liegt \(T\) auf der Deckfläche.',
     "punkt(*durch('keil', 'kanal'))", werte=dict(T='punkt(20, 40, 40)', r='10', s=['1/2', 's'], t=['2/3', 't'], x='20', vec_r='v(60, 0, 20) + s*v(0, 80, 0) + t*v(-60, 0, 30)')),
-  t(r'Wie lang ist die Bohrung? Runde auf eine Dezimale.', r'\(45.8\,\text{mm}\)',
+  t(r'Wie lang ist die Bohrung? Runde auf eine Dezimale.', r'\(\approx 45.8\,\text{mm}\)',
     r'\[ \vec{QT} = 10 \cdot \v{-2; 1; 4} = \v{-20; 10; 40} \]\[ |\vec{QT}| = \sqrt{400 + 100 + 1600} \]\[ |\vec{QT}| = \sqrt{2100} \approx 45.8 \]Plausibel: Bei \(T\) ist das Werkstück \(40\,\text{mm}\) hoch, die schräge Bohrung ist etwas länger.',
     "norm(xyz(durch('keil', 'kanal')) - v(40, 30, 0))", werte=pkt(Q=(40, 30, 0), T=(20, 40, 40))),
  ]),
@@ -908,7 +908,7 @@ AUFGABEN = [
     r'Gleichsetzen:\[ s = -2 + 1.5r \]\[ 0.6t = 6 - 1.5r \]\[ 0.8t = 2r \]Die dritte Zeile gibt \(t = 2.5r\). In die zweite einsetzen:\[ 1.5r = 6 - 1.5r \]\[ r = 2 \]Einsetzen in die Geradengleichung der Nadel: \(D(-2 + 3 \mid 6 - 3 \mid 4)\), also \(D(1 \mid 3 \mid 4)\).',
     "punkt(*durch('schall', 'nadel'))", werte=dict(D='punkt(1, 3, 4)', r='2', s='1', t='5', vec_r='v(1, 3, 4)'), platz=52),
   t(r'Das Bild zeigt den Punkt so weit neben der Mittellinie und so weit vom Schallkopf entfernt, wie \(s\) und \(t\) angeben. Berechne \(s\) und \(t\) für \(D\). Warum sind das direkt Zentimeter?', r'\(s = 1\), \(t = 5\), weil beide Spannvektoren \(1\,\text{cm}\) lang sind und senkrecht aufeinander stehen',
-    r'Mit \(r = 2\) aus Teilaufgabe a:\[ s = -2 + 1.5 \cdot 2 = 1 \]\[ t = 2.5 \cdot 2 = 5 \]Die Spannvektoren haben die Länge \(\sqrt{1^2} = 1\) und \(\sqrt{0.6^2 + 0.8^2} = 1\), und ihr Skalarprodukt ist \(0\). Sie bilden in der Bildebene ein gewöhnliches Koordinatensystem mit der Einheit \(1\,\text{cm}\). Der Punkt erscheint \(1\,\text{cm}\) neben der Mittellinie, \(5\,\text{cm}\) vom Schallkopf entfernt.',
+    r'Mit \(r = 2\) aus a):\[ s = -2 + 1.5 \cdot 2 = 1 \]\[ t = 2.5 \cdot 2 = 5 \]Die Spannvektoren haben die Länge \(\sqrt{1^2} = 1\) und \(\sqrt{0.6^2 + 0.8^2} = 1\), und ihr Skalarprodukt ist \(0\). Sie bilden in der Bildebene ein gewöhnliches Koordinatensystem mit der Einheit \(1\,\text{cm}\). Der Punkt erscheint \(1\,\text{cm}\) neben der Mittellinie, \(5\,\text{cm}\) vom Schallkopf entfernt.',
     "(*par('schall', v(1, 3, 4)), None, norm(v(0, 0.6, 0.8)) == 1)", werte=dict(r='2', s='1', t='5'), platz=28),
  ]),
 

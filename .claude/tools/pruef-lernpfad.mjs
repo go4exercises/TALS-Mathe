@@ -118,6 +118,7 @@ async function durchspielen(w) {
   melde(w, 'Bilder vollständig', !r.ab.length, r.ab.join(' | '));
   melde(w, 'Laufzeit und Netz', !p.err.length, p.err.join(' | '));
   await p.addStyleTag({ content: '#nav-root { display: none !important; }' });      // die mitlaufende Menüleiste verdeckt sonst Teile
+  await p.setViewportSize({ width: w, height: 3000 });   // sonst sind lange Aufgaben im Bild unten abgeschnitten
   for (const a of await p.$$('.lpf-aufg')) await a.screenshot({ path: `${ziel}/${await a.getAttribute('id')}-${w}.png` });
 }
 

@@ -10,7 +10,7 @@ HILFEN    los('links', 'rechts', a=…) sucht die Lösungen einer Gleichung auf 
 import functools
 import math
 
-from lernpfad_bild import BLAU, GRUEN, MINUS, ORANGE, SCHWARZ, figur, graph, graph_frei, kreis, schrift, strecke, vztabelle
+from lernpfad_bild import BLAU, GRUEN, MINUS, ORANGE, SCHWARZ, figur, graph, graph_frei, kreis, schiebe, schrift, strecke, vztabelle
 
 SEITE = dict(datei='lernpfade/gleichungen.html', nr='2.2', titel='Gleichungstypen', matrix='s2', nav='s2-2a',
              lead='56 Aufgaben mit 182 Teilaufgaben, von der einfachen Ungleichung bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
@@ -24,7 +24,7 @@ SEITE = dict(datei='lernpfade/gleichungen.html', nr='2.2', titel='Gleichungstype
                    'Polynomgleichungen'],
              anwendung='Hier sind die Kompetenzen gemischt. Stell die Gleichung oder Ungleichung auf, löse sie und prüfe, ob das Ergebnis zur Sache passt.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[76, 17, 88, 84, 30, 42], vertiefung=[14, 9, 20, 23, 10, 9], zusatz=[0, 0, 12, 16, 0, 0], anwendung=65)
+ZEIT = dict(kern=[82, 18, 110, 105, 30, 45], vertiefung=[18, 9, 28, 28, 12, 12], zusatz=[0, 0, 12, 16, 0, 0], anwendung=65)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
 UMFANG = {('kern', '2.2-1'): 33, ('kern', '2.2-2'): 9, ('kern', '2.2-3'): 30, ('kern', '2.2-4'): 37, ('kern', '2.2-5'): 12, ('kern', '2.2-6'): 16,
           ('vertiefung', '2.2-1'): 4, ('vertiefung', '2.2-2'): 3, ('vertiefung', '2.2-3'): 5, ('vertiefung', '2.2-4'): 7, ('vertiefung', '2.2-5'): 3,
@@ -140,33 +140,35 @@ def band(y, stuecke, X0, x0, x1):
     return aus
 
 
-def skizze(alt, f, fenster, stuecke, einheit=(21, 15)):
-    """Grober Graph (y-Werte gestaucht) mit der Lösungsmenge auf der x-Achse."""
+def skizze(alt, f, fenster, stuecke, stellen, einheit=(21, 15)):
+    """Grober Graph (y-Werte gestaucht) mit der Lösungsmenge auf der x-Achse. stellen: (x, Text, dx), nur die Nullstellen, neben dem Graphen."""
     x0, x1, y0, y1 = fenster
-    X = lambda x: 14 + (x - x0) * einheit[0]
-    return graph(alt, fenster, [dict(f=f, farbe=BLAU)], schritt=(1, 50), einheit=einheit, extra=band(14 + y1 * einheit[1], stuecke, X, x0, x1))
+    X, achse = (lambda x: 14 + (x - x0) * einheit[0]), 14 + y1 * einheit[1]
+    return graph(alt, fenster, [dict(f=f, farbe=BLAU)], schritt=(1, 50), einheit=einheit, zahlen=False,
+                 extra=band(achse, stuecke, X, x0, x1) + ''.join(schrift(X(x) + dx, achse + 20, text, SCHWARZ, 14) for x, text, dx in stellen))
 
 
 def parabel_gerade():
-    return graph_frei('Graphen von f und g: eine nach unten geöffnete Parabel f und eine steigende Gerade g.', (-4, 6, -4, 6),
+    return schiebe(graph_frei('Graphen von f und g: eine nach unten geöffnete Parabel f und eine steigende Gerade g.', (-4, 6, -4, 6),
                  [dict(f=lambda x: -x * x / 2 + x + 4, name='f', bei=4.6, dx=14, dy=0), dict(f=lambda x: x / 2 + 1, name='g', bei=5.4, dx=2, dy=-10)],
-                 einheit=(28, 28))
+                 einheit=(28, 28)),
+                 ('−2', -12, -20, 0), ('4', 9, 0, 0), ('4', 0, -8, 1), ('1', 0, -8, 1))
 
 
 def betraege():
     ex, ey, x0, x1, y1 = 23, 23, -5, 5, 6
     X = lambda x: 14 + (x - x0) * ex
-    return graph_frei('Ein nach oben geöffnetes V mit der Spitze (1 | 0) und ein nach unten geöffnetes V mit der Spitze (−2 | 5). Sie schneiden sich bei −3 und bei 2.',
+    return schiebe(graph_frei('Ein nach oben geöffnetes V mit der Spitze (1 | 0) und ein nach unten geöffnetes V mit der Spitze (−2 | 5). Sie schneiden sich bei −3 und bei 2.',
                  (x0, x1, -2, y1), [dict(f=lambda x: abs(x - 1), farbe=BLAU), dict(f=lambda x: 5 - abs(x + 2), farbe=ORANGE)], [(-3, 4), (2, 1)],
-                 einheit=(ex, ey), extra=band(14 + y1 * ey, [(-3, '[', 2, ']')], X, x0, x1))
+                 einheit=(ex, ey), extra=band(14 + y1 * ey, [(-3, '[', 2, ']')], X, x0, x1)), ('3', 4, -4, 0), ('3', 3, -5, 1), ('1', 3, -5, 1))
 
 
 def wurzel_gerade():
     ex, ey, x0, x1, y1 = 25, 25, -4, 5, 4
     X = lambda x: 14 + (x - x0) * ex
-    return graph_frei('Wurzelkurve, die bei −3 auf der x-Achse beginnt, und eine steigende Gerade. Sie schneiden sich bei 1.', (x0, x1, -3, y1),
+    return schiebe(graph_frei('Wurzelkurve, die bei −3 auf der x-Achse beginnt, und eine steigende Gerade. Sie schneiden sich bei 1.', (x0, x1, -3, y1),
                  [dict(f=lambda x: math.sqrt(x + 3), von=-3, farbe=BLAU), dict(f=lambda x: x + 1, farbe=ORANGE)], [(1, 2)],
-                 einheit=(ex, ey), extra=band(14 + y1 * ey, [(-3, '[', 1, '[')], X, x0, x1))
+                 einheit=(ex, ey), extra=band(14 + y1 * ey, [(-3, '[', 1, '[')], X, x0, x1)), ('−1', -9, -2, 0), ('1', 0, -7, 1))
 
 
 def zahlengerade():
@@ -246,15 +248,15 @@ AUFGABEN = [
   auftrag='Skizziere grob den Graphen der linken Seite: Nullstellen und Vorzeichen genügen. Gib dann die Lösungsmenge in Intervallschreibweise an.', teile=[
   t(r'\((x + 5)(x - 1)(x - 4) \geq 0\)', r'\(\mathbb{L} = [-5; 1] \cup \left[4; \infty\right[\)', r'Nullstellen: \(-5\), \(1\) und \(4\), alle einfach. In jedem Abschnitt die Vorzeichen der drei Faktoren bestimmen und multiplizieren:'
     + vztabelle([('x + 5', lambda x: x + 5), ('x − 1', lambda x: x - 1), ('x − 4', lambda x: x - 4)], [(-5, '−5'), (1, '1'), (4, '4')], '+')
-    + skizze('Graph, der bei −5, 1 und 4 die x-Achse schneidet', lambda x: 0.07 * (x + 5) * (x - 1) * (x - 4), (-6, 5.5, -4, 5), [(-5, '[', 1, ']'), (4, '[', None, '')])
+    + skizze('Graph, der bei −5, 1 und 4 die x-Achse schneidet', lambda x: 0.07 * (x + 5) * (x - 1) * (x - 4), (-6, 5.5, -4, 5), [(-5, '[', 1, ']'), (4, '[', None, '')], [(-5, '−5', 12), (1, '1', -6), (4, '4', 11)])
     + r'Gesucht ist positiv oder null. Die Nullstellen gehören dazu.', U('(x + 5)*(x - 1)*(x - 4) >= 0'), platz=12),
   t(r'\((3 - x)(x + 4)^2 \gt 0\)', r'\(\mathbb{L} = \left]-\infty; -4\right[ \cup \left]-4; 3\right[\)', r'Bei der doppelten Nullstelle \(-4\) wechselt das Vorzeichen nicht: Das Quadrat ist nie negativ, der Graph berührt die Achse nur. '
     r'Es entscheidet \(3 - x\):' + vztabelle([('3 − x', lambda x: 3 - x), ('(x + 4)²', lambda x: (x + 4) ** 2)], [(-4, '−4'), (3, '3')], '+', streng=True)
-    + skizze('Graph, der die x-Achse bei −4 berührt und bei 3 schneidet', lambda x: 0.07 * (3 - x) * (x + 4) ** 2, (-6, 5.5, -4, 5), [(None, '', -4, '['), (-4, ']', 3, '[')])
+    + skizze('Graph, der die x-Achse bei −4 berührt und bei 3 schneidet', lambda x: 0.07 * (3 - x) * (x + 4) ** 2, (-6, 5.5, -4, 5), [(None, '', -4, '['), (-4, ']', 3, '[')], [(-4, '−4', 0), (3, '3', -9)])
     + r'Bei \(-4\) ist das Produkt null. Diese Zahl erfüllt die Ungleichung nicht und wird ausgenommen.', U('(3 - x)*(x + 4)**2 > 0'), platz=12),
   t(r'\(-(2x - 5)(x + 1)^3 \geq 0\)', r'\(\mathbb{L} = [-1; 2.5]\)', r'Bei der dreifachen Nullstelle \(-1\) wechselt das Vorzeichen, denn \((x + 1)^3\) hat dasselbe Vorzeichen wie \(x + 1\). Das Minus davor zählt als Faktor:'
     + vztabelle([('−(2x − 5)', lambda x: 5 - 2 * x), ('(x + 1)³', lambda x: (x + 1) ** 3)], [(-1, '−1'), (2.5, '2.5')], '+')
-    + skizze('Graph, der die x-Achse bei −1 flach und bei 2.5 steil schneidet und dazwischen darüber liegt', lambda x: -0.12 * (2 * x - 5) * (x + 1) ** 3, (-4, 5, -4, 5), [(-1, '[', 2.5, ']')])
+    + skizze('Graph, der die x-Achse bei −1 flach und bei 2.5 steil schneidet und dazwischen darüber liegt', lambda x: -0.12 * (2 * x - 5) * (x + 1) ** 3, (-4, 5, -4, 5), [(-1, '[', 2.5, ']')], [(-1, '−1', 6), (2.5, '2.5', -14)])
     + 'Positiv oder null ist die linke Seite zwischen den Nullstellen.', U('-(2*x - 5)*(x + 1)**3 >= 0'), platz=12),
  ]),
 
@@ -345,7 +347,7 @@ AUFGABEN = [
   t(r'\(5\sqrt{x - 2} - 4 = 2\sqrt{x - 2} + 5\)', r'\(\mathbb{D} = \left[2; \infty\right[\), \(\mathbb{L} = \{11\}\)', r'\(x - 2 \geq 0\) gibt \(x \geq 2\). Beide Seiten enthalten dieselbe Wurzel, also zusammenfassen:'
     r'\[ 3\sqrt{x - 2} = 9 \]\[ \sqrt{x - 2} = 3 \]\[ x - 2 = 9 \]\[ x = 11 \]Probe: \(5 \cdot 3 - 4 = 11\) und \(2 \cdot 3 + 5 = 11\)', L('5*sqrt(x - 2) - 4', '2*sqrt(x - 2) + 5', 'sqrt(x - 2)')),
   t(r'\(\sqrt{x^2 - 36} = 8\)', r'\(\mathbb{D} = \left]-\infty; -6\right] \cup \left[6; \infty\right[\), \(\mathbb{L} = \{-10; 10\}\)', r'\(x^2 \geq 36\) gilt ausserhalb von \(-6\) und \(6\), die Grenzen eingeschlossen. Quadrieren:\[ x^2 - 36 = 64 \]\[ x^2 = 100 \]\[ x = \pm 10 \]'
-    r'Beide Zahlen liegen in \(\mathbb{D}\). Probe: \(\sqrt{100 - 36} = 8\)', L('sqrt(x**2 - 36)', '8', 'sqrt(x**2 - 36)')),
+    r'Beide Zahlen gehören zu \(\mathbb{D}\). Probe: \(\sqrt{100 - 36} = 8\)', L('sqrt(x**2 - 36)', '8', 'sqrt(x**2 - 36)')),
  ]),
 
  dict(id='k16', kompetenz='2.2-3', stufe='kern', titel='Rechts steht auch x', rechner=False, lernen='p2',
@@ -355,7 +357,7 @@ AUFGABEN = [
     r'Probe mit \(9\): \(9 - \sqrt{25} = 4\), stimmt.<br>Probe mit \(2\): \(2 - \sqrt{4} = 0 \neq 4\), Scheinlösung.', L('x - sqrt(3*x - 2)', '4'), schein=[2]),
   t(r'\(\sqrt{7x - 13} = x - 1\)', r'\(\mathbb{L} = \{2; 7\}\)', r'Quadrieren:\[ 7x - 13 = x^2 - 2x + 1 \]\[ x^2 - 9x + 14 = 0 \]\[ (x - 2)(x - 7) = 0 \]Probe mit \(2\): \(\sqrt{1} = 1\) und \(2 - 1 = 1\), stimmt.<br>'
     r'Probe mit \(7\): \(\sqrt{36} = 6\) und \(7 - 1 = 6\), stimmt.', L('sqrt(7*x - 13)', 'x - 1')),
-  t(r'\(x + \sqrt{4x - 7} = 1\)', r'\(\mathbb{L} = \{\,\}\)', r'\[ \sqrt{4x - 7} = 1 - x \]\[ 4x - 7 = 1 - 2x + x^2 \]\[ x^2 - 6x + 8 = 0 \]\[ (x - 2)(x - 4) = 0 \]Probe mit \(2\): \(2 + \sqrt{1} = 3 \neq 1\)<br>Probe mit \(4\): \(4 + \sqrt{9} = 7 \neq 1\)<br>'
+  t(r'\(x + \sqrt{4x - 7} = 1\)', r'\(\mathbb{L} = \{\,\}\)', r'Die Wurzel allein stellen, dann quadrieren:\[ \sqrt{4x - 7} = 1 - x \]\[ 4x - 7 = 1 - 2x + x^2 \]\[ x^2 - 6x + 8 = 0 \]\[ (x - 2)(x - 4) = 0 \]Probe mit \(2\): \(2 + \sqrt{1} = 3 \neq 1\)<br>Probe mit \(4\): \(4 + \sqrt{9} = 7 \neq 1\)<br>'
     'Beide Kandidaten sind Scheinlösungen.', L('x + sqrt(4*x - 7)', '1'), schein=[2, 4]),
  ]),
 
@@ -366,7 +368,7 @@ AUFGABEN = [
     r'\(-6\) gehört nicht zur Definitionsmenge. Probe mit \(7\): \(\sqrt{9} \cdot \sqrt{4} = 6\)', L('sqrt(x + 2)*sqrt(x - 3)', '6'), schein=[-6]),
   t(r'\(\sqrt{x + 11} - \sqrt{x + 4} = 1\)', r'\(\mathbb{L} = \{5\}\)', r'Auf jede Seite eine Wurzel, dann quadrieren (rechts mit der binomischen Formel):\[ \sqrt{x + 11} = 1 + \sqrt{x + 4} \]\[ x + 11 = 1 + 2\sqrt{x + 4} + x + 4 \]'
     r'Die übrige Wurzel allein stellen und nochmals quadrieren:\[ 2\sqrt{x + 4} = 6 \]\[ x + 4 = 9 \]\[ x = 5 \]Probe: \(\sqrt{16} - \sqrt{9} = 1\)', L('sqrt(x + 11) - sqrt(x + 4)', '1')),
-  t(r'\(\sqrt{3x - 5} - \sqrt{x + 7} = 2\)', r'\(\mathbb{L} = \{18\}\)', r'\[ \sqrt{3x - 5} = 2 + \sqrt{x + 7} \]\[ 3x - 5 = 4 + 4\sqrt{x + 7} + x + 7 \]\[ 2x - 16 = 4\sqrt{x + 7} \]\[ x - 8 = 2\sqrt{x + 7} \]Zum zweiten Mal quadrieren:'
+  t(r'\(\sqrt{3x - 5} - \sqrt{x + 7} = 2\)', r'\(\mathbb{L} = \{18\}\)', r'Auf jede Seite eine Wurzel, dann quadrieren:\[ \sqrt{3x - 5} = 2 + \sqrt{x + 7} \]\[ 3x - 5 = 4 + 4\sqrt{x + 7} + x + 7 \]Die übrige Wurzel allein stellen und durch \(2\) teilen:\[ 2x - 16 = 4\sqrt{x + 7} \]\[ x - 8 = 2\sqrt{x + 7} \]Zum zweiten Mal quadrieren:'
     r'\[ x^2 - 16x + 64 = 4x + 28 \]\[ x^2 - 20x + 36 = 0 \]\[ (x - 2)(x - 18) = 0 \]Probe mit \(18\): \(\sqrt{49} - \sqrt{25} = 2\), stimmt.<br>Probe mit \(2\): \(\sqrt{1} - \sqrt{9} = -2 \neq 2\), Scheinlösung.', L('sqrt(3*x - 5) - sqrt(x + 7)', '2'), schein=[2]),
  ]),
 
@@ -375,11 +377,11 @@ AUFGABEN = [
   t(r'\(\sqrt{2x - 7 - \sqrt{5x + 1}} = 1\)', r'\(\mathbb{L} = \{7\}\)', r'Quadrieren entfernt die äussere Wurzel. Dann die innere allein stellen und wieder quadrieren:\[ 2x - 7 - \sqrt{5x + 1} = 1 \]\[ 2x - 8 = \sqrt{5x + 1} \]\[ 4x^2 - 32x + 64 = 5x + 1 \]\[ 4x^2 - 37x + 63 = 0 \]'
     r'\[ x = \frac{37 \pm \sqrt{361}}{8} = \frac{37 \pm 19}{8} \]Kandidaten: \(7\) und \(\frac{9}{4}\).<br>Probe mit \(7\): \(\sqrt{14 - 7 - \sqrt{36}} = \sqrt{1} = 1\), stimmt.<br>'
     r'Für \(\frac{9}{4}\) ist \(2x - 8\) negativ, das kann keine Wurzel sein: Scheinlösung.', L('sqrt(2*x - 7 - sqrt(5*x + 1))', '1'), schein=[2.25]),
-  t(r'\(\sqrt{2x + \sqrt{x + 5}} = \sqrt{x + 1}\)', r'\(\mathbb{L} = \{-1\}\)', r'\[ 2x + \sqrt{x + 5} = x + 1 \]\[ \sqrt{x + 5} = 1 - x \]\[ x + 5 = 1 - 2x + x^2 \]\[ x^2 - 3x - 4 = 0 \]\[ (x - 4)(x + 1) = 0 \]'
+  t(r'\(\sqrt{2x + \sqrt{x + 5}} = \sqrt{x + 1}\)', r'\(\mathbb{L} = \{-1\}\)', r'Quadrieren entfernt die äusseren Wurzeln:\[ 2x + \sqrt{x + 5} = x + 1 \]Die übrige Wurzel allein stellen und nochmals quadrieren:\[ \sqrt{x + 5} = 1 - x \]\[ x + 5 = 1 - 2x + x^2 \]\[ x^2 - 3x - 4 = 0 \]\[ (x - 4)(x + 1) = 0 \]'
     r'Probe mit \(-1\): links \(\sqrt{-2 + \sqrt{4}} = 0\), rechts \(\sqrt{0} = 0\), stimmt.<br>Probe mit \(4\): links \(\sqrt{8 + \sqrt{9}} = \sqrt{11}\), rechts \(\sqrt{5}\), Scheinlösung.',
     L('sqrt(2*x + sqrt(x + 5))', 'sqrt(x + 1)'), schein=[4]),
   t(r'\(\sqrt{x - 2} + \sqrt{x + 3} = \sqrt{3x + 7}\)', r'\(\mathbb{L} = \{6\}\)', r'Alle Wurzeln sind definiert für \(x \geq 2\). Quadrieren, links mit der binomischen Formel:\[ x - 2 + 2\sqrt{(x - 2)(x + 3)} + x + 3 = 3x + 7 \]\[ 2\sqrt{x^2 + x - 6} = x + 6 \]'
-    r'\[ 4(x^2 + x - 6) = x^2 + 12x + 36 \]\[ 3x^2 - 8x - 60 = 0 \]\[ x = \frac{8 \pm \sqrt{784}}{6} = \frac{8 \pm 28}{6} \]\(x = 6\) oder \(x = -\frac{10}{3}\). Die negative Zahl liegt nicht in der Definitionsmenge.<br>'
+    r'\[ 4(x^2 + x - 6) = x^2 + 12x + 36 \]\[ 3x^2 - 8x - 60 = 0 \]\[ x = \frac{8 \pm \sqrt{784}}{6} = \frac{8 \pm 28}{6} \]\(x = 6\) oder \(x = -\frac{10}{3}\). Die negative Zahl gehört nicht zur Definitionsmenge.<br>'
     r'Probe mit \(6\): \(\sqrt{4} + \sqrt{9} = 5\) und \(\sqrt{25} = 5\)', L('sqrt(x - 2) + sqrt(x + 3)', 'sqrt(3*x + 7)'), schein=[-10 / 3]),
  ]),
 
@@ -420,6 +422,8 @@ AUFGABEN = [
     "len(los('2**x + 2**3', '2**10')) == 1 and gleich(los('2**x + 2**3', '2**10')[0] + 3, 10)"),
   t(r'Die Lösung von \(5^x = 0.04\) ist negativ.', 'Richtig', r'Für \(x \geq 0\) ist \(5^x \geq 1\). Kleine Werte gibt es nur mit negativem Exponenten: \(0.04 = \frac{1}{25} = 5^{-2}\).', "los('5**x', '0.04')[0] < 0", schein=[0]),
   t(r'\(\log_2(x) = -3\) hat keine Lösung.', 'Falsch', r'Negativ darf der Wert des Logarithmus sein, nur das Argument nicht: \(x = 2^{-3} = \frac{1}{8}\).', "len(los('log(2, x)', '-3')) == 0", schein=[0.125]),
+  t(r'\(4^x = -16\) hat die Lösung \(-2\).', 'Falsch', r'Einsetzen von \(-2\): \(4^{-2} = \frac{1}{16}\). Ein negativer Exponent gibt den Kehrwert, kein negatives Vorzeichen. Eine Potenz mit positiver Basis ist immer positiv, darum gibt es keine Lösung.',
+    "los('4**x', '-16') == (-2,)", terme=False),
  ]),
 
  dict(id='k23', kompetenz='2.2-4', stufe='kern', titel='Exponent gesucht', rechner=False, lernen='p5',
@@ -456,13 +460,11 @@ AUFGABEN = [
 
  dict(id='k27', kompetenz='2.2-4', stufe='kern', titel='Kein glatter Exponent', rechner=True, lernen='p6',
   auftrag=r'Bestimme \(x\) exakt mit Logarithmen und auf zwei Dezimalen gerundet.', teile=[
-  t(r'\(12 \cdot 1.08^x = 30\)', r'\(x = \frac{\ln(2.5)}{\ln(1.08)} \approx 11.91\)', r'Zuerst die Potenz allein stellen, dann logarithmieren:\[ 1.08^x = 2.5 \]\[ x \cdot \ln(1.08) = \ln(2.5) \]\[ x = \frac{\ln(2.5)}{\ln(1.08)} \approx 11.91 \][[ln(2.5)/ln(1.08)|11.90590354]]', "los('12*1.08**x', '30')[0]"),
-  t(r'\(5^{2x - 1} = 80\)', r'\(x = \frac{1}{2}\left(\frac{\ln(80)}{\ln(5)} + 1\right) \approx 1.86\)', r'\[ (2x - 1) \cdot \ln(5) = \ln(80) \]\[ 2x - 1 = \frac{\ln(80)}{\ln(5)} \]\[ x = \frac{1}{2}\left(\frac{\ln(80)}{\ln(5)} + 1\right) \approx 1.86 \][[(ln(80)/ln(5)+1)/2|1.861353116]]', "los('5**(2*x - 1)', '80')[0]"),
+  t(r'\(12 \cdot 1.08^x = 30\)', r'\(x = \frac{\ln(2.5)}{\ln(1.08)} \approx 11.91\)', r'Zuerst die Potenz allein stellen, dann logarithmieren:\[ 1.08^x = 2.5 \]\[ x \cdot \ln(1.08) = \ln(2.5) \]\[ x = \frac{\ln(2.5)}{\ln(1.08)} \approx 11.91 \][[ln(2.5)÷ln(1.08)|11.90590354]]', "los('12*1.08**x', '30')[0]"),
+  t(r'\(5^{2x - 1} = 80\)', r'\(x = \frac{1}{2}\left(\frac{\ln(80)}{\ln(5)} + 1\right) \approx 1.86\)', r'Beide Seiten logarithmieren, der Exponent wird zum Faktor:\[ (2x - 1) \cdot \ln(5) = \ln(80) \]\[ 2x - 1 = \frac{\ln(80)}{\ln(5)} \]\[ x = \frac{1}{2}\left(\frac{\ln(80)}{\ln(5)} + 1\right) \approx 1.86 \][[(ln(80)÷ln(5)+1)÷2|1.861353116]]', "los('5**(2*x - 1)', '80')[0]"),
   t(r'\(e^{-0.25x} = 0.6\)', r'\(x = -4\ln(0.6) \approx 2.04\)', r'Zur Basis \(e\) passt der natürliche Logarithmus, denn \(\ln(e) = 1\):\[ -0.25x = \ln(0.6) \]\[ x = -4\ln(0.6) \approx 2.04 \][[-4×ln(0.6)|2.043302495]]', "los('e**(-0.25*x)', '0.6')[0]"),
   t(r'\(3^{x + 2} = 7^x\)', r'\(x = \frac{2\ln(3)}{\ln(7) - \ln(3)} \approx 2.59\)', r'Die Basen \(3\) und \(7\) sind nicht verwandt. Beide Seiten logarithmieren, dann \(x\) ausklammern:\[ (x + 2) \cdot \ln(3) = x \cdot \ln(7) \]\[ 2\ln(3) = x \cdot (\ln(7) - \ln(3)) \]'
-    r'\[ x = \frac{2\ln(3)}{\ln(7) - \ln(3)} \approx 2.59 \][[2×ln(3)/(ln(7)-ln(3))|2.593213886]]', "los('3**(x + 2)', '7**x')[0]"),
-  t(r'\(7^x = 4 \cdot 3^x\)', r'\(x = \frac{\ln(4)}{\ln\left(\frac{7}{3}\right)} \approx 1.64\)', r'Durch \(3^x\) teilen. Gleiche Exponenten, also dürfen die Basen geteilt werden:\[ \left(\frac{7}{3}\right)^x = 4 \]\[ x = \frac{\ln(4)}{\ln\left(\frac{7}{3}\right)} \approx 1.64 \][[ln(4)/ln(7/3)|1.636135798]]<br>'
-    r'\(4 \cdot 3^x\) ist nicht \(12^x\): Der Exponent gehört nur zur \(3\).', "los('7**x', '4*3**x')[0]"),
+    r'\[ x = \frac{2\ln(3)}{\ln(7) - \ln(3)} \approx 2.59 \][[2×ln(3)÷(ln(7)-ln(3))|2.593213886]]', "los('3**(x + 2)', '7**x')[0]"),
  ]),
 
  dict(id='k28', kompetenz='2.2-4', stufe='kern', titel='Kurz gelöst', rechner=False, lernen='p8',
@@ -476,20 +478,20 @@ AUFGABEN = [
  dict(id='k29', kompetenz='2.2-4', stufe='kern', titel='Mehrere Logarithmen', rechner=False, lernen='p8',
   auftrag=r'Bestimme zuerst die Definitionsmenge \(\mathbb{D}\), dann die Lösungsmenge \(\mathbb{L}\).', teile=[
   t(r'\(\log_3(x + 5) + \log_3(x - 3) = 2\)', r'\(\mathbb{D} = \left]3; \infty\right[\), \(\mathbb{L} = \{4\}\)', r'Beide Argumente müssen positiv sein: \(x \gt -5\) und \(x \gt 3\), zusammen \(x \gt 3\).\[ \log_3\left((x + 5)(x - 3)\right) = 2 \]\[ x^2 + 2x - 15 = 3^2 \]\[ x^2 + 2x - 24 = 0 \]\[ (x - 4)(x + 6) = 0 \]'
-    r'\(-6\) liegt nicht in \(\mathbb{D}\). Probe: \(\log_3(9) + \log_3(1) = 2 + 0 = 2\)', L('log(3, x + 5) + log(3, x - 3)', '2', 'log(3, x + 5) + log(3, x - 3)')),
+    r'\(-6\) gehört nicht zu \(\mathbb{D}\). Probe: \(\log_3(9) + \log_3(1) = 2 + 0 = 2\)', L('log(3, x + 5) + log(3, x - 3)', '2', 'log(3, x + 5) + log(3, x - 3)')),
   t(r'\(2\log_3(x) - 1 = \log_3(x + 6)\)', r'\(\mathbb{D} = \left]0; \infty\right[\), \(\mathbb{L} = \{6\}\)', r'\(x \gt 0\) und \(x \gt -6\) geben zusammen \(x \gt 0\). Die \(1\) als \(\log_3(3)\) schreiben und alles zusammenfassen:\[ \log_3\left(\frac{x^2}{3}\right) = \log_3(x + 6) \]\[ x^2 = 3x + 18 \]\[ x^2 - 3x - 18 = 0 \]'
-    r'\[ (x - 6)(x + 3) = 0 \]\(-3\) liegt nicht in \(\mathbb{D}\). Probe: \(\log_3\left(\frac{36}{3}\right) = \log_3(12)\) und \(\log_3(6 + 6) = \log_3(12)\)', L('2*log(3, x) - 1', 'log(3, x + 6)', 'log(3, x) - log(3, x + 6)')),
+    r'\[ (x - 6)(x + 3) = 0 \]\(-3\) gehört nicht zu \(\mathbb{D}\). Probe: \(\log_3\left(\frac{36}{3}\right) = \log_3(12)\) und \(\log_3(6 + 6) = \log_3(12)\)', L('2*log(3, x) - 1', 'log(3, x + 6)', 'log(3, x) - log(3, x + 6)')),
   t(r'\(\log_2(x + 3) + \log_2(x) = 2 + \log_2(x + 5)\)', r'\(\mathbb{D} = \left]0; \infty\right[\), \(\mathbb{L} = \{5\}\)', r'Alle drei Argumente sind positiv für \(x \gt 0\). Die \(2\) als \(\log_2(4)\) schreiben:\[ \log_2(x(x + 3)) = \log_2(4(x + 5)) \]\[ x^2 + 3x = 4x + 20 \]\[ x^2 - x - 20 = 0 \]\[ (x - 5)(x + 4) = 0 \]'
-    r'\(-4\) liegt nicht in \(\mathbb{D}\). Probe: \(\log_2(8 \cdot 5) = \log_2(40)\) und \(\log_2(4 \cdot 10) = \log_2(40)\)', L('log(2, x + 3) + log(2, x)', '2 + log(2, x + 5)', 'log(2, x) + log(2, x + 3) + log(2, x + 5)')),
-  t(r'\(\ln(x - 5) - \ln(x - 2) = \ln(2)\)', r'\(\mathbb{D} = \left]5; \infty\right[\), \(\mathbb{L} = \{\,\}\)', r'Es braucht \(x \gt 5\) und \(x \gt 2\), zusammen \(x \gt 5\).\[ \ln\left(\frac{x - 5}{x - 2}\right) = \ln(2) \]\[ x - 5 = 2(x - 2) \]\[ x = -1 \]\(-1\) liegt nicht in \(\mathbb{D}\), es gibt keine Lösung.',
+    r'\(-4\) gehört nicht zu \(\mathbb{D}\). Probe: \(\log_2(8 \cdot 5) = \log_2(40)\) und \(\log_2(4 \cdot 10) = \log_2(40)\)', L('log(2, x + 3) + log(2, x)', '2 + log(2, x + 5)', 'log(2, x) + log(2, x + 3) + log(2, x + 5)')),
+  t(r'\(\ln(x - 5) - \ln(x - 2) = \ln(2)\)', r'\(\mathbb{D} = \left]5; \infty\right[\), \(\mathbb{L} = \{\,\}\)', r'Es braucht \(x \gt 5\) und \(x \gt 2\), zusammen \(x \gt 5\).\[ \ln\left(\frac{x - 5}{x - 2}\right) = \ln(2) \]\[ x - 5 = 2(x - 2) \]\[ x = -1 \]\(-1\) gehört nicht zu \(\mathbb{D}\), es gibt keine Lösung.',
     L('ln(x - 5) - ln(x - 2)', 'ln(2)', 'ln(x - 5) - ln(x - 2)'), schein=[-1]),
   t(r'\(\frac{1}{2}\lg(x) + \lg\left(\sqrt{x + 21}\right) = 1\)', r'\(\mathbb{D} = \left]0; \infty\right[\), \(\mathbb{L} = \{4\}\)', r'Es braucht \(x \gt 0\) und \(x \gt -21\), zusammen \(x \gt 0\). Es gilt \(\lg\left(\sqrt{x + 21}\right) = \frac{1}{2}\lg(x + 21)\). Mit \(2\) multiplizieren und zusammenfassen:'
-    r'\[ \lg(x) + \lg(x + 21) = 2 \]\[ x(x + 21) = 10^2 \]\[ x^2 + 21x - 100 = 0 \]\[ (x - 4)(x + 25) = 0 \]\(-25\) liegt nicht in \(\mathbb{D}\). Probe: \(\frac{1}{2}\lg(4) + \lg(\sqrt{25}) = \lg(2) + \lg(5) = \lg(10) = 1\)', L('lg(x)/2 + lg(sqrt(x + 21))', '1', 'lg(x) + lg(x + 21)')),
+    r'\[ \lg(x) + \lg(x + 21) = 2 \]\[ x(x + 21) = 10^2 \]\[ x^2 + 21x - 100 = 0 \]\[ (x - 4)(x + 25) = 0 \]\(-25\) gehört nicht zu \(\mathbb{D}\). Probe: \(\frac{1}{2}\lg(4) + \lg(\sqrt{25}) = \lg(2) + \lg(5) = \lg(10) = 1\)', L('lg(x)/2 + lg(sqrt(x + 21))', '1', 'lg(x) + lg(x + 21)')),
  ]),
 
  dict(id='k30', kompetenz='2.2-4', stufe='kern', titel='Noch zwei mit Logarithmen', rechner=False, lang=True, lernen='p8',
   auftrag='Bestimme die Lösungsmenge. Achte auf die Definitionsmenge.', teile=[
-  t(r'\(\log_2(x^2 - 16) - \log_2(x + 4) = 5\)', r'\(\mathbb{L} = \{36\}\)', r'Definiert für \(x \gt 4\). Die Differenz ist der Logarithmus des Quotienten. Den Zähler mit der dritten binomischen Formel zerlegen und kürzen:\[ \log_2\left(\frac{(x + 4)(x - 4)}{x + 4}\right) = 5 \]\[ x - 4 = 2^5 \]\[ x = 36 \]', L('log(2, x**2 - 16) - log(2, x + 4)', '5')),
+  t(r'\(\log_2(x^2 - 16) - \log_2(x + 4) = 5\)', r'\(\mathbb{L} = \{36\}\)', r'\(x + 4 \gt 0\) gibt \(x \gt -4\). Dann ist \(x^2 - 16 = (x + 4)(x - 4)\) nur für \(x \gt 4\) positiv, also ist die Gleichung definiert für \(x \gt 4\).<br>Die Differenz ist der Logarithmus des Quotienten. Mit \(x + 4\) kürzen:\[ \log_2\left(\frac{(x + 4)(x - 4)}{x + 4}\right) = 5 \]\[ x - 4 = 2^5 \]\[ x = 36 \]', L('log(2, x**2 - 16) - log(2, x + 4)', '5')),
   t(r'\(\lg(3x) + \lg\left(\frac{20}{x^2}\right) = 1\)', r'\(\mathbb{L} = \{6\}\)', r'Definiert für \(x \gt 0\). Die Argumente multiplizieren und kürzen:\[ \lg\left(\frac{60x}{x^2}\right) = 1 \]\[ \frac{60}{x} = 10 \]\[ x = 6 \]', L('lg(3*x) + lg(20/x**2)', '1')),
  ]),
 
@@ -619,8 +621,8 @@ AUFGABEN = [
   auftrag=r'Bestimme alle Lösungen. Gib nicht ganzzahlige Lösungen exakt und auf zwei Dezimalen gerundet an.', teile=[
   t(r'\(18^{x - 2} = 2^{2x - 6} \cdot 3^x\)', r'\(x = 4\)', r'Links \(18 = 2 \cdot 3^2\) zerlegen:\[ 2^{x - 2} \cdot 3^{2x - 4} = 2^{2x - 6} \cdot 3^x \]Alle Potenzen von \(3\) nach links, alle Potenzen von \(2\) nach rechts:\[ 3^{x - 4} = 2^{x - 4} \]\[ \left(\frac{3}{2}\right)^{x - 4} = 1 \]Der Exponent ist null, also \(x = 4\). Probe: \(18^2 = 324\) und \(2^2 \cdot 3^4 = 324\)',
     "los('18**(x - 2)', '2**(2*x - 6)*3**x', -20, 30)[0]"),
-  t(r'\(2^{x + 3} - 3^x = 3^{x + 1}\)', r'\(x = \frac{\ln(2)}{\ln(1.5)} \approx 1.71\)', r'Nach Basen ordnen und ausklammern:\[ 2^{x + 3} = 3^{x + 1} + 3^x \]\[ 8 \cdot 2^x = 4 \cdot 3^x \]\[ 2 = \left(\frac{3}{2}\right)^x \]\[ x = \frac{\ln(2)}{\ln(1.5)} \approx 1.71 \][[ln(2)/ln(1.5)|1.709511291]]', "los('2**(x + 3) - 3**x', '3**(x + 1)', -9, 20)[0]"),
-  t(r'\(3^{x^2 - 1} = 5^{x + 1}\)', r'\(x = -1\) oder \(x = 1 + \frac{\ln(5)}{\ln(3)} \approx 2.46\)', r'Logarithmieren:\[ (x^2 - 1) \cdot \ln(3) = (x + 1) \cdot \ln(5) \]\(x^2 - 1 = (x + 1)(x - 1)\). Alles auf eine Seite und ausklammern:\[ (x + 1) \cdot \left((x - 1) \cdot \ln(3) - \ln(5)\right) = 0 \]Erster Faktor: \(x = -1\)<br>Zweiter Faktor: \(x = 1 + \frac{\ln(5)}{\ln(3)} \approx 2.46\)<br>[[1+ln(5)/ln(3)|2.464973521]]',
+  t(r'\(2^{x + 3} - 3^x = 3^{x + 1}\)', r'\(x = \frac{\ln(2)}{\ln(1.5)} \approx 1.71\)', r'Nach Basen ordnen und ausklammern:\[ 2^{x + 3} = 3^{x + 1} + 3^x \]\[ 8 \cdot 2^x = 4 \cdot 3^x \]Durch \(4 \cdot 2^x\) teilen. Gleiche Exponenten, also dürfen die Basen geteilt werden:\[ 2 = \left(\frac{3}{2}\right)^x \]\[ x = \frac{\ln(2)}{\ln(1.5)} \approx 1.71 \][[ln(2)÷ln(1.5)|1.709511291]]', "los('2**(x + 3) - 3**x', '3**(x + 1)', -9, 20)[0]"),
+  t(r'\(3^{x^2 - 1} = 5^{x + 1}\)', r'\(x = -1\) oder \(x = 1 + \frac{\ln(5)}{\ln(3)} \approx 2.46\)', r'Logarithmieren:\[ (x^2 - 1) \cdot \ln(3) = (x + 1) \cdot \ln(5) \]\(x^2 - 1 = (x + 1)(x - 1)\). Alles auf eine Seite und ausklammern:\[ (x + 1) \cdot \left((x - 1) \cdot \ln(3) - \ln(5)\right) = 0 \]Erster Faktor: \(x = -1\)<br>Zweiter Faktor: \(x = 1 + \frac{\ln(5)}{\ln(3)} \approx 2.46\)<br>[[1+ln(5)÷ln(3)|2.464973521]]',
     "los('3**(x**2 - 1)', '5**(x + 1)', -9, 9)"),
  ]),
 
@@ -652,7 +654,7 @@ AUFGABEN = [
  # ══ Zusatz ════════════════════════════════════════════════════════════════════════════════════════
  dict(id='z1', kompetenz='2.2-3', stufe='zusatz', titel='Eine Zahl bleibt offen', rechner=False, lernen='p4',
   auftrag='Bestimme, was gesucht ist.', teile=[
-  t(r'Löse \(\sqrt{x + 8a} - \sqrt{x} = 2\sqrt{a}\) nach \(x\) auf. \(a\) ist positiv.', r'\(x = a\)', r'\[ \sqrt{x + 8a} = 2\sqrt{a} + \sqrt{x} \]\[ x + 8a = 4a + 4\sqrt{ax} + x \]\[ 4a = 4\sqrt{ax} \]\[ a^2 = ax \]Durch \(a\) teilen, das geht wegen \(a \gt 0\): \(x = a\).<br>Probe: \(\sqrt{9a} - \sqrt{a} = 3\sqrt{a} - \sqrt{a} = 2\sqrt{a}\)',
+  t(r'Löse \(\sqrt{x + 8a} - \sqrt{x} = 2\sqrt{a}\) nach \(x\) auf. \(a\) ist positiv.', r'\(x = a\)', r'Auf jede Seite eine Wurzel mit \(x\), dann quadrieren:\[ \sqrt{x + 8a} = 2\sqrt{a} + \sqrt{x} \]\[ x + 8a = 4a + 4\sqrt{ax} + x \]\[ 4a = 4\sqrt{ax} \]\[ a^2 = ax \]Durch \(a\) teilen, das geht wegen \(a \gt 0\): \(x = a\).<br>Probe: \(\sqrt{9a} - \sqrt{a} = 3\sqrt{a} - \sqrt{a} = 2\sqrt{a}\)',
     '[r for r in (a/4, a/2, a, 2*a, 4*a, 8*a) if gleich(sqrt(r + 8*a) - sqrt(r), 2*sqrt(a))][0]', werte=dict(x='a')),
   t(r'Für welche Zahl \(k\) hat \(\frac{x + k}{x - 2} = 3\) keine Lösung?', r'\(k = -2\)', r'Nicht erlaubt ist \(2\). Mit \(x - 2\) multiplizieren:\[ x + k = 3x - 6 \]\[ x = \frac{k + 6}{2} \]Keine Lösung gibt es, wenn dieser Kandidat gerade die verbotene Zahl \(2\) ist:\[ \frac{k + 6}{2} = 2 \]\[ k = -2 \]'
     r'Dann steht links \(\frac{x - 2}{x - 2} = 1\), und \(1\) ist nie \(3\).', "[n for n in range(-9, 10) if los(f'(x + {n})/(x - 2)', '3') == ()][0]", werte=dict(k=['4', '-2'], x=['5', '2'])),
@@ -660,7 +662,7 @@ AUFGABEN = [
 
  dict(id='z2', kompetenz='2.2-4', stufe='zusatz', titel='Exponent im Exponenten', rechner=True, lernen='p6',
   auftrag='Bestimme alle Lösungen. Gib nicht ganzzahlige Lösungen exakt und auf zwei Dezimalen gerundet an.', teile=[
-  t(r'\(2^{3^x} = 100\)', r'\(x = \frac{\ln\left(\log_2(100)\right)}{\ln(3)} \approx 1.72\)', r'Zweimal logarithmieren, von unten nach oben. \(3^x\) ist der Exponent zur Basis \(2\):\[ 3^x = \log_2(100) = \frac{\ln(100)}{\ln(2)} \]\[ x = \frac{\ln\left(\log_2(100)\right)}{\ln(3)} \approx 1.72 \][[ln(ln(100)/ln(2))/ln(3)|1.723713239]]', "los('2**(3**x)', '100', -9, 5)[0]"),
+  t(r'\(2^{3^x} = 100\)', r'\(x = \frac{\ln\left(\log_2(100)\right)}{\ln(3)} \approx 1.72\)', r'Zweimal logarithmieren, von unten nach oben. \(3^x\) ist der Exponent zur Basis \(2\):\[ 3^x = \log_2(100) = \frac{\ln(100)}{\ln(2)} \]\[ x = \frac{\ln\left(\log_2(100)\right)}{\ln(3)} \approx 1.72 \][[ln(ln(100)÷ln(2))÷ln(3)|1.723713239]]', "los('2**(3**x)', '100', -9, 5)[0]"),
   t(r'\(x^{\sqrt{x}} = \sqrt{x^x}\)', r'\(\mathbb{L} = \{1; 4\}\)', r'Definiert für \(x \gt 0\). Logarithmieren:\[ \sqrt{x} \cdot \ln(x) = \frac{x}{2} \cdot \ln(x) \]\[ \ln(x) \cdot \left(\sqrt{x} - \frac{x}{2}\right) = 0 \]\(\ln(x) = 0\) gibt \(x = 1\).<br>\(\sqrt{x} = \frac{x}{2}\) gibt \(x = \frac{x^2}{4}\), also \(x = 4\), denn \(0\) ist nicht erlaubt.<br>'
     r'Probe: \(4^{\sqrt{4}} = 16\) und \(\sqrt{4^4} = 16\)', "menge(*los('x**sqrt(x)', 'sqrt(x**x)', 0.5, 20))"),
   t(r'\(2^{(\log_2(x))^2} + x^{\log_2(x)} = 32\)', r'\(\mathbb{L} = \left\{\frac{1}{4}; 4\right\}\)', r'Die beiden Summanden sind gleich: \(x = 2^{\log_2(x)}\), also ist \(x^{\log_2(x)} = 2^{\log_2(x) \cdot \log_2(x)}\).\[ 2 \cdot 2^{(\log_2(x))^2} = 32 \]\[ 2^{(\log_2(x))^2} = 16 \]\[ (\log_2(x))^2 = 4 \]'
@@ -670,16 +672,16 @@ AUFGABEN = [
  # ══ Anwendungen ═══════════════════════════════════════════════════════════════════════════════════
  dict(id='a1', kompetenz='2.2-1, 2.2-5', stufe='anwendung', niveau='einfach', titel='Bedruckte Shirts', rechner=False, lernen='p11', unbekannte='n',
   auftrag=r'Ein Verein lässt Shirts bedrucken. Druckerei A verlangt \(90\) CHF für die Einrichtung und \(15\) CHF pro Shirt. Druckerei B verlangt \(24\) CHF pro Shirt und nichts für die Einrichtung.', teile=[
-  t(r'Ab wie vielen Shirts \(n\) ist Druckerei A günstiger? Löse mit einer Ungleichung.', r'\(n \gt 10\), also ab \(11\) Shirts', r'\[ 90 + 15n \lt 24n \]\[ 90 \lt 9n \]\[ n \gt 10 \]Bei \(10\) Shirts kosten beide gleich viel, nämlich \(240\) CHF.', "(bereich('90 + 15*n < 24*n', 'n'), next(i for i in range(99) if 90 + 15*i < 24*i))", werte=dict(n='11')),
+  t(r'Ab wie vielen Shirts \(n\) ist Druckerei A günstiger? Löse mit einer Ungleichung.', r'\(n \gt 10\), also ab \(11\) Shirts', r'Der Preis bei A muss kleiner sein als bei B:\[ 90 + 15n \lt 24n \]\[ 90 \lt 9n \]\[ n \gt 10 \]Bei \(10\) Shirts kosten beide gleich viel, nämlich \(240\) CHF.', "(bereich('90 + 15*n < 24*n', 'n'), next(i for i in range(99) if 90 + 15*i < 24*i))", werte=dict(n='11')),
   t(r'Für welche Stückzahlen unterscheiden sich die beiden Preise um höchstens \(27\) CHF?', r'\(7 \leq n \leq 13\)', r'Der Unterschied ist der Betrag der Differenz:\[ |90 + 15n - 24n| \leq 27 \]\[ |90 - 9n| \leq 27 \]Durch \(9\) teilen:\[ |10 - n| \leq 3 \]\(n\) ist höchstens \(3\) von \(10\) entfernt, also \(7\) bis \(13\) Shirts.',
     "bereich('abs(90 + 15*n - 24*n) <= 27', 'n')", werte=dict(n='8')),
  ]),
 
  dict(id='a2', kompetenz='2.2-2', stufe='anwendung', niveau='einfach', titel='Antriebswelle', rechner=True, lernen='p1',
   auftrag=r'Eine Antriebswelle aus Stahl verdreht sich unter Last ein wenig. Bei einem bestimmten Drehmoment beträgt der Verdrehwinkel \(w = \frac{800}{d^4}\) (in Grad, mit dem Durchmesser \(d\) in cm).', bereich=(1, 9), teile=[
-  t(r'Die Welle darf sich um \(1.28\) Grad verdrehen. Wie gross muss der Durchmesser sein?', r'\(d = 5\) cm', r'\[ \frac{800}{d^4} = 1.28 \]\[ d^4 = \frac{800}{1.28} = 625 \]\[ d = \sqrt[4]{625} = 5 \]Die negative Lösung hat keine Bedeutung, denn \(d\) ist eine Länge.', '(800/1.28)**0.25', werte=dict(w='1.28')),
+  t(r'Die Welle darf sich höchstens um \(1.28\) Grad verdrehen. Wie gross muss der Durchmesser mindestens sein?', r'\(d = 5\) cm', r'Je dicker die Welle, desto kleiner der Winkel. Gesucht ist der Durchmesser, bei dem es genau \(1.28\) Grad sind:\[ \frac{800}{d^4} = 1.28 \]\[ d^4 = \frac{800}{1.28} = 625 \]\[ d = \sqrt[4]{625} = 5 \]Die negative Lösung hat keine Bedeutung, denn \(d\) ist eine Länge.', '(800/1.28)**0.25', werte=dict(w='1.28')),
   t(r'Der Winkel soll nur noch halb so gross sein. Mit welchem Faktor \(k\) muss man den Durchmesser multiplizieren? Runde auf zwei Dezimalen.', r'\(k \approx 1.19\)', r'Aus \(d\) wird \(k \cdot d\), der Winkel wird durch \(k^4\) geteilt:\[ \frac{800}{(k \cdot d)^4} = \frac{1}{k^4} \cdot \frac{800}{d^4} \]\[ \frac{1}{k^4} = \frac{1}{2} \]\[ k^4 = 2 \]\[ k = \sqrt[4]{2} \approx 1.19 \]'
-    r'[[2^(1/4)|1.189207115]]<br>Ein um \(19\,\%\) grösserer Durchmesser halbiert den Winkel, unabhängig von \(d\).', 'wurzel(4, 2)', werte=dict(k='2**0.25')),
+    r'[[2^(1÷4)|1.189207115]]<br>Ein um \(19\,\%\) grösserer Durchmesser halbiert den Winkel, unabhängig von \(d\).', 'wurzel(4, 2)', werte=dict(k='2**0.25')),
  ]),
 
  dict(id='a3', kompetenz='2.2-1, 2.2-3', stufe='anwendung', niveau='mittel', titel='Leim bestellen', rechner=False, lernen='p14', bereich=(2, 60),
@@ -703,9 +705,9 @@ AUFGABEN = [
 
  dict(id='a5', kompetenz='2.2-1, 2.2-2, 2.2-4', stufe='anwendung', niveau='mittel', titel='Folien am Bürofenster', rechner=True, lernen='p6',
   auftrag=r'Gegen die Sommerhitze werden mehrere Schichten Folie auf ein Fenster geklebt. Eine Schicht der Sorte A lässt \(78\,\%\) des Lichts durch, die nächste wieder \(78\,\%\) davon, und so weiter.', teile=[
-  t(r'Es soll weniger als \(35\,\%\) des Lichts durchkommen. Stell eine Ungleichung für die Anzahl Schichten \(n\) auf und löse sie.', r'\(n \gt 4.2\), es braucht \(5\) Schichten', r'\[ 0.78^n \lt 0.35 \]Logarithmieren:\[ n \cdot \ln(0.78) \lt \ln(0.35) \]Der Wert \(\ln(0.78)\) ist negativ, darum dreht sich das Zeichen beim Teilen:\[ n \gt \frac{\ln(0.35)}{\ln(0.78)} \approx 4.2 \][[ln(0.35)/ln(0.78)|4.225293331]]<br>'
+  t(r'Es soll weniger als \(35\,\%\) des Lichts durchkommen. Stell eine Ungleichung für die Anzahl Schichten \(n\) auf und löse sie.', r'\(n \gt 4.2\), es braucht \(5\) Schichten', r'\[ 0.78^n \lt 0.35 \]Logarithmieren:\[ n \cdot \ln(0.78) \lt \ln(0.35) \]Der Wert \(\ln(0.78)\) ist negativ, darum dreht sich das Zeichen beim Teilen:\[ n \gt \frac{\ln(0.35)}{\ln(0.78)} \approx 4.2 \][[ln(0.35)÷ln(0.78)|4.225293331]]<br>'
     r'Kontrolle: \(0.78^4 \approx 0.370\) und \(0.78^5 \approx 0.289\)', "(None, next(i for i in range(99) if 0.78**i < 0.35))", werte=dict(n='5')),
-  t(r'Eine andere Sorte B soll mit \(3\) Schichten genau \(35\,\%\) durchlassen. Wie viel Prozent lässt eine Schicht davon durch? Runde auf ganze Prozent.', r'\(70\,\%\)', r'Hier steht die Unbekannte in der Basis:\[ p^3 = 0.35 \]\[ p = \sqrt[3]{0.35} \approx 0.70 \][[0.35^(1/3)|0.7047298732]]', 'wurzel(3, 0.35)', werte=dict(p='wurzel(3, 0.35)')),
+  t(r'Eine andere Sorte B soll mit \(3\) Schichten genau \(35\,\%\) durchlassen. Wie viel Prozent lässt eine Schicht davon durch? Runde auf ganze Prozent.', r'\(70\,\%\)', r'Hier steht die Unbekannte in der Basis:\[ p^3 = 0.35 \]\[ p = \sqrt[3]{0.35} \approx 0.70 \][[0.35^(1÷3)|0.7047298732]]', 'wurzel(3, 0.35)', werte=dict(p='wurzel(3, 0.35)')),
  ]),
 
  dict(id='a6', kompetenz='2.2-3, 2.2-6', stufe='anwendung', niveau='anspruchsvoll', titel='Zwei Dosen aus gleich viel Blech', rechner=True, lernen='p10', unbekannte='r',
@@ -713,9 +715,9 @@ AUFGABEN = [
           r'Es gilt \(V = \pi r^2 h\) und \(S = 2\pi r^2 + 2\pi r h\).', bereich=(2, 8), teile=[
   t(r'Drücke \(h\) durch \(r\) aus und zeige: Für den Radius gilt \(r^3 - 39r + 90 = 0\).', r'\(h = \frac{90}{r^2}\)', r'Volumen: \(\pi r^2 h = 90\pi\) gibt \(h = \frac{90}{r^2}\). In die Oberfläche einsetzen:\[ 2\pi r^2 + 2\pi r \cdot \frac{90}{r^2} = 78\pi \]Durch \(2\pi\) teilen:\[ r^2 + \frac{90}{r} = 39 \]Mit \(r\) multiplizieren und ordnen:\[ r^3 - 39r + 90 = 0 \]',
     '90*pi/(pi*r**2)', werte=dict(r=['3', '-1.5 + sqrt(129)/2'], h=['10', '90/(-1.5 + sqrt(129)/2)**2']), terme=False),
-  t(r'Eine Lösung ist \(r = 3\). Bestimme den zweiten möglichen Radius auf zwei Dezimalen.', r'\(r \approx 4.18\)', r'Durch \(r - 3\) dividieren:\[ (r - 3)(r^2 + 3r - 30) = 0 \]\[ r = \frac{-3 \pm \sqrt{129}}{2} \]Nur die positive Lösung ist ein Radius: \(r \approx 4.18\)<br>[[(-3+√(129))/2|4.178908346]]',
+  t(r'Eine Lösung ist \(r = 3\). Bestimme den zweiten möglichen Radius auf zwei Dezimalen.', r'\(r \approx 4.18\)', r'Durch \(r - 3\) dividieren:\[ (r - 3)(r^2 + 3r - 30) = 0 \]\[ r = \frac{-3 \pm \sqrt{129}}{2} \]Nur die positive Lösung ist ein Radius: \(r \approx 4.18\)<br>[[(-3+√(129))÷2|4.178908346]]',
     "los('x**3 - 39*x + 90', '0', 3.5, 9)[0]", schein=[3], werte=dict(r=['3', '-1.5 + sqrt(129)/2'])),
-  t('Wie hoch sind die beiden Dosen? Runde auf eine Dezimale.', r'\(10\) cm und \(5.2\) cm', r'Für \(r = 3\): \(h = \frac{90}{3^2} = 10\)<br>Für den zweiten Radius: \(h = \frac{90}{4.1789^2} \approx 5.2\)<br>[[90/4.1789^2|5.153693089]]<br>Die schlanke und die breite Dose brauchen gleich viel Blech und fassen gleich viel.',
+  t('Wie hoch sind die beiden Dosen? Runde auf eine Dezimale.', r'\(10\) cm und \(5.2\) cm', r'Für \(r = 3\): \(h = \frac{90}{3^2} = 10\)<br>Für den zweiten Radius: \(h = \frac{90}{4.1789^2} \approx 5.2\)<br>[[90÷4.1789^2|5.153693089]]<br>Die schlanke und die breite Dose brauchen gleich viel Blech und fassen gleich viel.',
     "(90/3**2, 90/los('x**3 - 39*x + 90', '0', 3.5, 9)[0]**2)", werte=dict(r='3', h=['10', '90/4.1789**2'])),
  ]),
 ]

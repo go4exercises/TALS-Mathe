@@ -11,20 +11,21 @@ HILFEN    f1, f2 sind die gezeichneten Streckenzüge. bild_zu(TAFEL, f) nennt da
 import math
 import re
 
-from lernpfad_bild import BLAU, GRAU, GRUEN, ORANGE, SCHWARZ, figur, name, schrift, strecke, tabelle, tafel, vieleck, zug
+from lernpfad_bild import BLAU, GRAU, GRUEN, ORANGE, SCHWARZ, achse, figur, name, schrift, strecke, tabelle, tafel, vieleck, zug
 from lernpfad_bild import graph_frei as graph
 
 SEITE = dict(datei='lernpfade/funktionen-transformationen.html', nr='3.1', titel='Grundlagen', matrix='s3', nav='s3-1',
              lead='§A Aufgaben mit §T Teilaufgaben, vom Ablesen am Graphen bis zu Extremwertaufgaben. Zu jeder Aufgabe gibt es das '
                   'Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Quadratische Gleichungen lösen, zum Beispiel \(x^2 - 2x - 8 = 0\), und die Scheitelform der Parabel, zum Beispiel '
-                       r'\(y = (x - 3)^2 + 1\) mit dem Scheitel \((3 \mid 1)\).',
+                       r'\(y = (x - 3)^2 + 1\) mit dem Scheitel \((3 \mid 1)\). Dazu Logarithmen, zum Beispiel \(\log_2(8) = 3\).',
              vorlink=[('Themenseite Quadratische Funktionen', 'grundlagen/g3-3-quadratische-funktionen.html'),
-                      ('Themenseite Quadratische Gleichungen', 'grundlagen/g2-2b-quadratische-gleichungen.html')],
+                      ('Themenseite Quadratische Gleichungen', 'grundlagen/g2-2b-quadratische-gleichungen.html'),
+                      ('Themenseite Logarithmen', 'schwerpunkt/s1-3-logarithmen.html')],
              kurz=['Graph und Gleichung', 'Schnittpunkte', 'Gleichungen und Ungleichungen am Graphen', 'Extremwertaufgaben', 'Transformationen'],
              anwendung='Hier sind die fünf Kompetenzen gemischt. Entscheide selbst, was gefragt ist und welches Verfahren passt.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[65, 32, 32, 58, 42], vertiefung=[14, 15, 8, 12, 20], zusatz=[0, 0, 0, 14, 10], anwendung=70)
+ZEIT = dict(kern=[67, 36, 38, 58, 44], vertiefung=[14, 15, 8, 12, 20], zusatz=[0, 0, 0, 14, 10], anwendung=70)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
 UMFANG = {('kern', '3.1-1'): 34, ('kern', '3.1-2'): 12, ('kern', '3.1-3'): 13, ('kern', '3.1-4'): 17, ('kern', '3.1-5'): 25,
           ('vertiefung', '3.1-1'): 4, ('vertiefung', '3.1-2'): 3, ('vertiefung', '3.1-3'): 3, ('vertiefung', '3.1-4'): 2, ('vertiefung', '3.1-5'): 6,
@@ -105,7 +106,7 @@ BILD_GRUND = tafel([
     ('Bild A', klein('Steigende Kurve rechts der y-Achse durch (1 | 0) und (2 | 1), nahe der y-Achse fällt sie steil ab.', GRUND['Bild A'])),
     ('Bild B', klein('Fallende Kurve über der x-Achse durch (−2 | 4), (0 | 1) und (1 | 0.5).', GRUND['Bild B'])),
     ('Bild C', klein('Kurve von links unten nach rechts oben durch (−1 | −1), (0 | 0) und (1 | 1), aussen sehr steil.', GRUND['Bild C'])),
-    ('Bild D', klein('Zwei Äste, rechts oben durch (1 | 1) und links unten durch (−1 | −1), beide nähern sich den Achsen.', GRUND['Bild D'])),
+    ('Bild D', achse(klein('Zwei Äste, rechts oben durch (1 | 1) und links unten durch (−1 | −1), beide nähern sich den Achsen.', GRUND['Bild D']), 'y', -22)),
     ('Bild E', klein('Steigende Kurve über der x-Achse durch (−1 | 0.5), (0 | 1) und (2 | 4).', GRUND['Bild E'])),
     ('Bild F', klein('Kurve ab (0 | 0) durch (1 | 1) und (4 | 2), sie steigt immer langsamer.', GRUND['Bild F']))], 3)
 
@@ -142,7 +143,7 @@ BILD_AUSSEN = graph('Nach oben geöffnete Parabel f mit Scheitel (0 | −2) und 
 
 BILD_ABSTAND = graph('Nach unten geöffnete Parabel f und steigende Gerade g. Eine senkrechte Strecke verbindet die Graphen an einer Stelle x zwischen den Schnittpunkten.', (-2, 6, -3, 8),
                      [dict(f=lambda x: -x * x + 4 * x + 3, farbe=BLAU, name='f', bei=1, dx=-12, dy=-4), dict(f=lambda x: x - 1, farbe=GRUEN, name='g', bei=5.2, dx=2, dy=20)],
-                     einheit=(30, 22), text=(1, 1),
+                     einheit=(30, 22), text=(1, 2),
                      extra=strecke(14 + 5 * 30, 14 + 2 * 22, 14 + 5 * 30, 14 + 6 * 22, ORANGE, 3) + name(14 + 5 * 30 - 11, 14 + 4 * 22 + 5, 'd', ORANGE, 16))
 
 BILD_GERADE = graph('Fallende Gerade durch (0 | 6) und (12 | 0). Darunter ein Rechteck mit einer Ecke im Ursprung, die gegenüberliegende Ecke P liegt auf der Geraden.', (0, 13, 0, 7),
@@ -158,7 +159,7 @@ BILD_VIER = graph('Kurve in Form eines W mit den tiefsten Punkten (−2 | −1) 
                   [(-2, -1), (0, 3), (2, -1)], einheit=(28, 24), text=(1, 1))
 
 BILD_WELLE = graph('Wasserstand p in Metern über der Zeit t in Stunden: Streckenzug von (0 | 1) über (4 | 1), (10 | 4) und (18 | 2) nach (24 | 1).', (0, 26, 0, 5),
-                   [dict(f=zug((0, 1), (4, 1), (10, 4), (18, 2), (24, 1)), farbe=BLAU, name='p', bei=13, dx=8, dy=-8)], schritt=(2, 1), einheit=(12, 34), text=(2, 1), achsen=('', ''), extra=schrift(352, 180, '<tspan font-style="italic">t</tspan> in h', SCHWARZ, 14, 'end') + schrift(38, 14, '<tspan font-style="italic">p</tspan> in m', SCHWARZ, 14, 'start'))
+                   [dict(f=zug((0, 1), (4, 1), (10, 4), (18, 2), (24, 1)), farbe=BLAU, name='p', bei=13, dx=8, dy=-8)], schritt=(2, 1), einheit=(12, 34), text=(2, 1), achsen=('', ''), extra=schrift(346, 176, '<tspan font-style="italic">t</tspan> in h', SCHWARZ, 14, 'end') + schrift(38, 14, '<tspan font-style="italic">p</tspan> in m', SCHWARZ, 14, 'start'))
 
 
 def skizze(alt, fenster, f, punkte=(), **rest):
@@ -179,7 +180,7 @@ def vergleich(alt, fenster, links, rechts, einheit, text=(2, 2), f=None, g=None)
 VERGLEICH = dict(
     k14a=vergleich('Parabel f und steigende Gerade g, gemeinsame Punkte (−1 | 0) und (3 | 12).', (-4, 5, -2, 14), lambda x: x * x + x, lambda x: 3 * x + 3, (26, 13), (2, 4), f=dict(bei=-3.5, dx=14, dy=0), g=dict(bei=1.5, dx=-12, dy=-4)),
     k14b=vergleich('Hyperbel f mit zwei Ästen und steigende Gerade g, gemeinsame Punkte (−2 | −4) und (4 | 2).', (-7, 7, -7, 7), lambda x: 8 / x, lambda x: x - 2, (20, 16), (2, 4), f=dict(bei=1.5, dx=10, dy=0), g=dict(bei=6.4, dx=-6, dy=-10)),
-    k14c=vergleich('Wurzelkurve f ab (−6 | 0) und steigende Gerade g durch den Ursprung, gemeinsamer Punkt (3 | 3).', (-7, 6, -4, 6), lambda x: math.sqrt(x + 6), lambda x: x, (22, 22), f=dict(bei=-4, dx=-4, dy=-10), g=dict(bei=4.6, dx=-10, dy=-6)),
+    k14c=vergleich('Wurzelkurve f ab (−6 | 0) und steigende Gerade g durch den Ursprung, gemeinsamer Punkt (3 | 3).', (-7, 6, -4, 6), dict(f=lambda x: math.sqrt(x + 6), von=-6), lambda x: x, (22, 22), f=dict(bei=-4, dx=-4, dy=-10), g=dict(bei=4.6, dx=-10, dy=-6)),
     k16a=vergleich('Steigende Exponentialkurve f und fallende Gerade g, ein gemeinsamer Punkt zwischen 2 und 3.', (-3, 7, -1, 8), lambda x: 1.5 ** x, dict(f=lambda x: 6 - x, bis=6.6), (26, 20), (2, 4), f=dict(bei=4.4, dx=-10, dy=-6), g=dict(bei=0.6, dx=10, dy=-6)),
     k16b=vergleich('Exponentialkurve f und steilere Gerade g, gemeinsame Punkte kurz nach −1 und kurz vor 4.', (-4, 5, -2, 17), lambda x: 2 ** x, lambda x: 3 * x + 3, (28, 12), (2, 4), f=dict(bei=2.5, dx=12, dy=8), g=dict(bei=2, dx=-12, dy=-4)))
 
@@ -271,7 +272,7 @@ AUFGABEN = [
     r'Die Normalparabel ist an der \(x\)-Achse gespiegelt, um \(1\) nach links und um \(4\) nach oben verschoben. Nullstellen:\[ (x + 1)^2 = 4 \]\[ x + 1 = \pm 2 \]\[ x = -3 \text{ oder } x = 1 \]', '(punkt(-1, 4), -3, 1)', y='-(x + 1)**2 + 4', x=[-3, 1], platz=0),
   t(r'\(y = 2\sqrt{x + 3} - 1\) mit dem Startpunkt \(S\) und dem Punkt \(P\) bei \(x = 1\)', r'\(S(-3 \mid -1)\) und \(P(1 \mid 3)\)' + skizze('Wurzelkurve ab (−3 | −1) durch (−2 | 1) und (1 | 3).', (-4, 5, -2, 5), lambda x: 2 * math.sqrt(x + 3) - 1, [dict(x=-3, y=-1, name='S', dx=12, dy=14), dict(x=1, y=3, name='P', dx=2, dy=-10)], text=(2, 1)),
     r'Der Startpunkt der Wurzelkurve wandert um \(3\) nach links und um \(1\) nach unten. Bei \(x = 1\):\[ 2 \cdot \sqrt{1 + 3} - 1 = 2 \cdot 2 - 1 = 3 \]Ein dritter Punkt ist \((-2 \mid 1)\).', '(punkt(-3, 2*sqrt(-3 + 3) - 1), punkt(1, 2*sqrt(1 + 3) - 1))', y='2*sqrt(x + 3) - 1', x=[1, -3], platz=0),
-  t(r'\(y = -\frac{2}{x - 1}\) mit den Punkten \(P\) bei \(x = 0\) und \(Q\) bei \(x = 2\)', r'\(P(0 \mid 2)\) und \(Q(2 \mid -2)\)' + skizze('Hyperbel mit der gestrichelten Asymptote x = 1, linker Ast durch (−1 | 1) und (0 | 2), rechter Ast durch (2 | −2) und (3 | −1).', (-4, 6, -5, 5), lambda x: -2 / (x - 1), [dict(x=0, y=2, name='P', dx=-12, dy=-7), dict(x=2, y=-2, name='Q', dx=13, dy=9)], einheit=(22, 20), text=(1, 2), senk=[1]),
+  t(r'\(y = -\frac{2}{x - 1}\) mit den Punkten \(P\) bei \(x = 0\) und \(Q\) bei \(x = 2\)', r'\(P(0 \mid 2)\) und \(Q(2 \mid -2)\)' + achse(achse(skizze('Hyperbel mit der gestrichelten Asymptote x = 1, linker Ast durch (−1 | 1) und (0 | 2), rechter Ast durch (2 | −2) und (3 | −1).', (-4, 6, -5, 5), lambda x: -2 / (x - 1), [dict(x=0, y=2, name='P', dx=-12, dy=-7), dict(x=2, y=-2, name='Q', dx=13, dy=9)], einheit=(22, 20), text=(1, 2), senk=[1]), 'y', -22), 'x', 0, -27),
     r'Die Hyperbel ist um \(1\) nach rechts verschoben, ihre senkrechte Asymptote liegt bei \(x = 1\). Der negative Faktor spiegelt sie: Der linke Ast liegt oben, der rechte unten.\[ -\frac{2}{0 - 1} = 2 \]\[ -\frac{2}{2 - 1} = -2 \]', '(punkt(0, -2/(0 - 1)), punkt(2, -2/(2 - 1)))', y='-2/(x - 1)', x=[2, 0, 1], platz=0, bedingung='x > 1.2'),
  ]),
 
@@ -360,7 +361,7 @@ AUFGABEN = [
 
  dict(id='k12', kompetenz='3.1-2', stufe='kern', titel='Die Gerade wandert', rechner=False, lernen='p9', lang=True,
   auftrag=r'Gegeben sind die Parabel \(f(x) = x^2 - 2x\) und die Geraden \(g(x) = 2x + q\).', teile=[
-  t(r'Berechne die Schnittpunkte für \(q = 5\).', r'\(S_1(-1 \mid 3)\) und \(S_2(5 \mid 15)\)', r'\[ x^2 - 2x = 2x + 5 \]\[ x^2 - 4x - 5 = 0 \]\[ (x + 1)(x - 5) = 0 \]In \(g\) einsetzen: \(g(-1) = 3\) und \(g(5) = 15\)', '(punkt(-1, 2*-1 + 5), punkt(5, 2*5 + 5), gleich((-1)**2 + 2, 3), gleich(25 - 10, 15))', f='x**2 - 2*x', g='2*x + 5', schein=[-1, 5], werte=dict(q='5')),
+  t(r'Berechne die Schnittpunkte für \(q = 45\).', r'\(S_1(-5 \mid 35)\) und \(S_2(9 \mid 63)\)', r'\[ x^2 - 2x = 2x + 45 \]\[ x^2 - 4x - 45 = 0 \]\[ (x + 5)(x - 9) = 0 \]In \(g\) einsetzen: \(g(-5) = 35\) und \(g(9) = 63\)', '(punkt(-5, 2*-5 + 45), punkt(9, 2*9 + 45), gleich((-5)**2 + 10, 35), gleich(81 - 18, 63))', f='x**2 - 2*x', g='2*x + 45', schein=[-5, 9], werte=dict(q='45')),
   t(r'Für welches \(q\) berührt die Gerade die Parabel? Gib den Berührungspunkt \(B\) an.', r'\(q = -4\), \(B(2 \mid 0)\)', r'\[ x^2 - 2x = 2x + q \]\[ x^2 - 4x - q = 0 \]Eine einzige Lösung gibt es, wenn die Diskriminante \(0\) ist:\[ D = (-4)^2 - 4 \cdot 1 \cdot (-q) = 16 + 4q \]\[ 16 + 4q = 0 \]\[ q = -4 \]Dann ist \(x = \frac{4}{2} = 2\) und \(f(2) = 0\).',
     '(-4, punkt(2, 2**2 - 2*2), gleich(2*2 - 4, 0))', f='x**2 - 2*x', x=[2], werte=dict(q='-4', D='16 + 4*(-4)')),
   t(r'Für welche \(q\) gibt es keinen gemeinsamen Punkt?', r'\(q \lt -4\)', r'Keine Lösung gibt es, wenn die Diskriminante negativ ist:\[ 16 + 4q \lt 0 \]\[ q \lt -4 \]Die Gerade verläuft dann ganz unter der Parabel.', "bereich('16 + 4*q < 0', 'q')", werte=dict(q='-5')),

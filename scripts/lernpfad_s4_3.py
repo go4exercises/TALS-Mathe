@@ -15,7 +15,7 @@ import re
 
 import numpy as np
 
-from lernpfad_bild import (BLAU, GITTER, GRAU, GRUEN, HALO, LILA, ORANGE, SCHWARZ, Raum, bogen, figur, graph_frei, kreis, name, rechterwinkel, schrift,
+from lernpfad_bild import (BLAU, GITTER, GRAU, GRUEN, HALO, LILA, ORANGE, SCHWARZ, Raum, bogen, figur, graph_frei, kreis, kursiv, name, rechterwinkel, schrift,
                            strecke, tafel, vektorname, vieleck, zug)
 
 SEITE = dict(datei='lernpfade/vektorgeometrie.html', nr='4.3', titel='Zwei- und dreidimensionale Vektorgeometrie', matrix='s4b', nav='s4-3a',
@@ -29,9 +29,9 @@ SEITE = dict(datei='lernpfade/vektorgeometrie.html', nr='4.3', titel='Zwei- und 
                    'Geraden', 'Längen, Winkel, Abstände'],
              anwendung='Hier sind die Kompetenzen gemischt. Zeichne zuerst eine Skizze und überlege, welche Vektoren du brauchst.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[30, 25, 38, 32, 38, 58, 95], vertiefung=[8, 10, 14, 0, 20, 14, 22], zusatz=[0, 0, 8, 0, 8, 0, 15], anwendung=65)
+ZEIT = dict(kern=[30, 25, 38, 29, 38, 62, 95], vertiefung=[8, 10, 14, 0, 20, 14, 22], zusatz=[0, 0, 6, 0, 7, 0, 12], anwendung=65)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
-UMFANG = {('kern', '4.3-1'): 11, ('kern', '4.3-2'): 7, ('kern', '4.3-3'): 13, ('kern', '4.3-4'): 14, ('kern', '4.3-5'): 14, ('kern', '4.3-6'): 19,
+UMFANG = {('kern', '4.3-1'): 11, ('kern', '4.3-2'): 7, ('kern', '4.3-3'): 13, ('kern', '4.3-4'): 13, ('kern', '4.3-5'): 14, ('kern', '4.3-6'): 20,
           ('kern', '4.3-7'): 22, ('vertiefung', '4.3-1'): 3, ('vertiefung', '4.3-2'): 2, ('vertiefung', '4.3-3'): 2, ('vertiefung', '4.3-5'): 4,
           ('vertiefung', '4.3-6'): 2, ('vertiefung', '4.3-7'): 3, ('zusatz', '4.3-3'): 1, ('zusatz', '4.3-5'): 1, ('zusatz', '4.3-7'): 1, ('anwendung', ''): 11}
 OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
@@ -386,16 +386,26 @@ def drei_dreiecke():
 TRAPEZ = dict(A=(0, 0), M=(2, 0), B=(4, 0), D=(1, 1.7320508075688772), C=(3, 1.7320508075688772))
 
 
+def achsen_aussen(r, von, bis, hinten=()):
+    """Achsen erst ab dem Körper: Innen liegen sie auf verdeckten Kanten, und nur diese sind gezeichnet. hinten: Stück der z-Achse, das der Körper verdeckt."""
+    ende = [tuple(bis[i] if i == j else 0 for j in range(3)) for i in range(3)]
+    s = [strecke(*r.p(*(von[i] if i == j else 0 for j in range(3))), *r.p(*ende[i]), GRAU, 1.3, pfeil=True) for i in range(3)]
+    if hinten:
+        s.append(strecke(*r.p(0, 0, hinten[0]), *r.p(0, 0, hinten[1]), GRAU, 1.3, '5 4'))
+    s += [name(r.p(*e)[0] + dx, r.p(*e)[1] + dy, n, GRAU) for e, n, dx, dy in zip(ende, 'xyz', (-9, 9, 10), (5, 5, 4))]
+    return ''.join(s)
+
+
 def quader_achsen():
     r = Raum((92, 128), 34)
-    s = [r.achsen(4.3, 7.1, 3.1), r.quader(3, 6, 2)]
+    s = [achsen_aussen(r, (3, 6, 2), (4.3, 7.1, 3.1)), r.quader(3, 6, 2)]
     for q, n, dx, dy in (((3, 0, 0), 'A', -12, 0), ((3, 6, 0), 'B', 7, 15), ((0, 6, 0), 'C', 9, 17), ((0, 0, 0), 'D', 12, -6), ((3, 0, 2), 'E', -11, 0), ((3, 6, 2), 'F', -12, 17), ((0, 6, 2), 'G', 10, -4), ((0, 0, 2), 'H', -12, -4)):
         x, y = r.p(*q)
         s.append(name(x + dx, y + dy, n))
     for q, text, dx, dy in (((3, 0, 0), '3', -1, 17), ((0, 6, 0), '6', -9, -6), ((0, 0, 2), '2', 11, -4)):
         x, y = r.p(*q)
         s.append(schrift(x + dx, y + dy, text, GRAU, 13))
-    s.append(r.punkt((1.5, 3, 2), 'M', 11, 5, ORANGE))
+    s.append(r.punkt((1.5, 3, 2), 'M', 15, 5, ORANGE))
     return figur('Quader im räumlichen Koordinatensystem mit der Ecke D im Ursprung. A liegt auf der x-Achse bei 3, C auf der y-Achse bei 6, H auf der z-Achse bei 2. M ist die Mitte der Deckfläche.', 348, 196, *s)
 
 
@@ -403,16 +413,17 @@ def raumpunkt():
     r = Raum((112, 160), 32)
     s = [r.achsen(5, 6, 4.2)]
     k = lambda a, b: r.kanten((a, b), farbe=GRAU, verdeckt=True)
-    s += [k((2, 0, 0), (2, 4, 0)), k((0, 4, 0), (2, 4, 0)), k((2, 4, 0), (2, 4, 3)), k((0, 0, 0), (2, 4, 0)), k((2, 4, 3), (0, 0, 3))]
-    for e, n in ((0, 4), (1, 5), (2, 3)):
+    s += [k((2, 0, 0), (2, 4, 0)), k((0, 4, 0), (2, 4, 0)), k((2, 4, 0), (2, 4, 3)), k((2, 0, 0), (2, 0, 3)), k((0, 4, 0), (0, 4, 3)),
+          k((0, 0, 3), (2, 0, 3)), k((0, 0, 3), (0, 4, 3)), k((2, 0, 3), (2, 4, 3)), k((0, 4, 3), (2, 4, 3))]
+    for e, n in ((0, 3), (1, 5), (2, 3)):
         for i in range(1, n + 1):
             q = [0, 0, 0]
             q[e] = i
             x, y = r.p(*q)
             s.append(strecke(x - 3, y, x + 3, y, GRAU, 1.2) if e != 1 else strecke(x, y - 3, x, y + 3, GRAU, 1.2))
-            s.append(schrift(x + (-9 if e != 1 else 0), y + (-3 if e == 0 else 4 if e == 2 else -7), str(i), SCHWARZ, 12))
-    s.append(r.punkt((2, 4, 3), 'P', 11, -5, ORANGE))
-    return figur('Räumliches Koordinatensystem mit dem Punkt P. Gestrichelte Hilfslinien führen von P senkrecht hinunter auf den Boden und von dort parallel zu den Achsen, und waagrecht zur z-Achse.', 330, 236, *s)
+            s.append(schrift(x + (-20, 3, -9)[e], y + (4, 17, 4)[e], str(i), SCHWARZ, 12))
+    s.append(r.punkt((2, 4, 3), 'P', -11, 17, ORANGE))
+    return figur('Räumliches Koordinatensystem mit dem Punkt P. Gestrichelte Hilfslinien parallel zu den Achsen bilden einen Quader. Eine Ecke liegt im Ursprung, die gegenüberliegende ist P.', 330, 236, *s)
 
 
 def projektionsbild():
@@ -423,7 +434,7 @@ def projektionsbild():
 
 def haus():
     r = Raum((80, 200), 30)
-    s = [r.achsen(5.6, 8.8, 6)]
+    s = [achsen_aussen(r, (4, 8, 4.29), (5.6, 8.8, 6), (3, 4.29))]
     P = dict(A=(4, 0, 0), B=(4, 8, 0), C=(0, 8, 0), D=(0, 0, 0), E=(4, 0, 3), F=(4, 8, 3), G=(0, 8, 3), H=(0, 0, 3), I=(2, 0, 5), J=(2, 8, 5))
     s.append(r.kanten(*[(P[x], P[y]) for x, y in ('AD', 'DC', 'DH', 'HI', 'HG')], verdeckt=True))
     s.append(r.kanten(*[(P[x], P[y]) for x, y in ('AB', 'BF', 'FE', 'EA', 'EI', 'IJ', 'JF', 'BC', 'CG', 'GJ')]))
@@ -446,7 +457,7 @@ def zwei_geraden():
     return svg.replace('<text x="189.0" y="108"', '<text x="183.0" y="107"')   # die Zahl 3 auf der x-Achse neben die Gerade h rücken
 
 
-def lotbild(spiegel=False):
+def lotbild(spiegel=False, stuetz=False):
     A, u = np.array([20., 128.]), np.array([240., -56.])
     F = A + 0.55 * u
     n = np.array([u[1], -u[0]]) / norm(u) * 66
@@ -458,15 +469,18 @@ def lotbild(spiegel=False):
     if spiegel:
         s.append(strecke(*F, *Q, GRAU, 1.8, '5 4'))
     s += [kreis(*p, 3.8, f, 1, f) for p, f in [(P, ORANGE), (F, GRUEN)] + ([(Q, ORANGE)] if spiegel else [])]
-    s += [name(*(A + u + [6, -6]), 'g', BLAU), name(P[0] + 11, P[1] - 4, 'P', ORANGE), name(F[0] - 10, F[1] + 18 if not spiegel else F[1] - 8, 'F', GRUEN)]
+    s += [name(*(A + u + [6, -6]), 'g', BLAU), name(P[0] + 11, P[1] - 4, 'P', ORANGE), name(F[0] - (16 if spiegel else 10), F[1] + (-5 if spiegel else 18), 'F', GRUEN)]
+    if stuetz:
+        S = A + 0.1 * u
+        s = [strecke(*S, *P, GRAU, 1.8), *s, kreis(*S, 3.8, BLAU, 1, BLAU), name(S[0] - 6, S[1] - 9, 'A', BLAU)]
     if spiegel:
         s.append(name(Q[0] + 13, Q[1] + 6, 'Q', ORANGE))
-    return figur('Schema, nicht massstäblich: Gerade g mit dem Punkt P. Das Lot von P trifft g im Punkt F.' + (' Auf der Verlängerung liegt Q gleich weit von F entfernt.' if spiegel else ''), 290, 182 if spiegel else 140, *s)
+    return figur('Schema, nicht massstäblich: Gerade g mit dem Punkt P. Das Lot von P trifft g im Punkt F.' + (' Auf der Verlängerung liegt Q gleich weit von F entfernt.' if spiegel else ' Auf g liegt auch der Stützpunkt A, mit P und F bildet er ein rechtwinkliges Dreieck.' if stuetz else ''), 290, 182 if spiegel else 140, *s)
 
 
 def pyramide():
     r = Raum((98, 184), 29)
-    s = [r.achsen(7.4, 7.6, 5.8)]
+    s = [achsen_aussen(r, (6, 6, 1.04), (7.4, 7.6, 5.8), (0, 1.04))]
     P = dict(A=(6, 0, 0), B=(6, 6, 0), C=(0, 6, 0), D=(0, 0, 0), S=(3, 3, 5))
     s += [r.kanten(*[(P[x], P[y]) for x, y in ('AD', 'DC', 'DS')], verdeckt=True), r.kanten(*[(P[x], P[y]) for x, y in ('AB', 'BC', 'AS', 'BS', 'CS')])]
     s += [name(r.p(*P[n])[0] + dx, r.p(*P[n])[1] + dy, n) for n, dx, dy in (('A', -11, 0), ('B', 7, 15), ('C', 8, 16), ('D', 12, 17), ('S', 0, -9))]
@@ -490,7 +504,7 @@ def echolot():
     s = [strecke(8, 34, 332, 34, BLAU, 2), strecke(8, 142, 332, 142, '#7a5a2b', 2.4), strecke(60, 34, 160, 142, ORANGE, 2.4, pfeil=True), strecke(160, 142, 260, 34, ORANGE, 2.4, '6 4', pfeil=True),
          strecke(160, 52, 160, 142, GRAU, 1.2, '4 4')]
     s += [kreis(60, 34, 4, SCHWARZ, 1, SCHWARZ), kreis(160, 142, 4, SCHWARZ, 1, SCHWARZ), kreis(260, 34, 4, SCHWARZ, 1, SCHWARZ), name(60, 23, 'S'), name(160, 162, 'B'), name(260, 23, 'E')]
-    s += [schrift(332, 24, 'z = 0', BLAU, 13, 'end'), schrift(332, 162, 'z = −36', '#7a5a2b', 13, 'end')]
+    s += [schrift(332, 24, kursiv('z = 0'), BLAU, 13, 'end'), schrift(332, 162, kursiv('z = −36'), '#7a5a2b', 13, 'end')]
     return figur('Schema von der Seite, nicht massstäblich: Ein Schallstrahl läuft vom Punkt S an der Wasseroberfläche schräg zum Seegrund, wird im Punkt B gespiegelt und erreicht die Oberfläche im Punkt E.', 340, 170, *s)
 
 
@@ -695,22 +709,20 @@ AUFGABEN = [
  ]),
 
  dict(id='k17', kompetenz='4.3-4', stufe='kern', titel='Ablesen und spiegeln', rechner=False, lernen='p8', bild=raumpunkt(), lang=True, terme=False, werte=dict(P='punkt(2, 4, 3)'),
-  auftrag='Die Hilfslinien im Bild führen senkrecht auf den Boden und parallel zu den Achsen.', teile=[
-  t(r'Lies die Koordinaten von \(P\) ab.', r'\(P(2 \mid 4 \mid 3)\)', r'Auf dem Boden sind es \(2\) in \(x\)-Richtung und \(4\) in \(y\)-Richtung. Die Höhe \(3\) liest du an der \(z\)-Achse ab, dorthin führt die waagrechte Hilfslinie.', 'punkt(2, 4, 3)'),
+  auftrag=r'Die gestrichelten Hilfslinien sind parallel zu den Achsen. Sie bilden einen Quader mit \(P\) als Ecke.', teile=[
+  t(r'Lies die Koordinaten von \(P\) ab.', r'\(P(2 \mid 4 \mid 3)\)', r'Der Quader endet auf der \(x\)-Achse bei \(2\), auf der \(y\)-Achse bei \(4\) und auf der \(z\)-Achse bei \(3\). Miss nicht von \(P\) waagrecht zur \(z\)-Achse hinüber: Im Schrägbild liegt \(P\) tiefer, weil es weiter vorne ist.', 'punkt(2, 4, 3)'),
   t(r'Spiegle \(P\) an der \(yz\)-Ebene und gib den Bildpunkt \(Q\) an.', r'\(Q(-2 \mid 4 \mid 3)\)', r'Die \(yz\)-Ebene ist die Ebene, in der \(x = 0\) ist. Beim Spiegeln wechselt nur die \(x\)-Koordinate das Vorzeichen.', 'punkt(-2, 4, 3)', werte=dict(Q='punkt(-2, 4, 3)', x='0')),
   t(r'Spiegle \(P\) an der \(z\)-Achse und gib den Bildpunkt \(R\) an.', r'\(R(-2 \mid -4 \mid 3)\)', r'Von \(P\) geht es senkrecht zur Achse zum Punkt \((0 \mid 0 \mid 3)\) und gleich weit darüber hinaus. Die Höhe bleibt, \(x\) und \(y\) wechseln das Vorzeichen.', 'punkt(-2, -4, 3)', werte=dict(R='punkt(-2, -4, 3)')),
  ]),
 
  dict(id='k18', kompetenz='4.3-4', stufe='kern', titel='Zuordnen: Welches Dreieck?', rechner=False, lernen='p2', auswahl=DREIECK, terme=False,
-  auftrag=r'Rechne mit den Seitenlängen. Was trifft auf das Dreieck \(ABC\) zu?', teile=[
+  auftrag=r'Rechne mit den Seitenlängen. Was trifft auf das Dreieck \(ABC\) zu? Eine Beschreibung bleibt übrig.', teile=[
   t(r'\(A(1 \mid 2 \mid 3)\), \(B(3 \mid 3 \mid 5)\), \(C(2 \mid 4 \mid 1)\)', DREIECK[2], r'Es genügen die Quadrate der Seitenlängen:\[ |\vec{AB}|^2 = 4 + 1 + 4 = 9 \]\[ |\vec{AC}|^2 = 1 + 4 + 4 = 9 \]\[ |\vec{BC}|^2 = 1 + 1 + 16 = 18 \]Zwei Seiten sind gleich lang, und \(9 + 9 = 18\) passt zum Satz des Pythagoras.',
     'dreieck(v(1, 2, 3), v(3, 3, 5), v(2, 4, 1))', werte=pkt(A=(1, 2, 3), B=(3, 3, 5), C=(2, 4, 1))),
   t(r'\(A(0 \mid 1 \mid -2)\), \(B(2 \mid 3 \mid -1)\), \(C(2 \mid 2 \mid 0)\)', DREIECK[0], r'\[ |\vec{AB}|^2 = 4 + 4 + 1 = 9 \]\[ |\vec{AC}|^2 = 4 + 1 + 4 = 9 \]\[ |\vec{BC}|^2 = 0 + 1 + 1 = 2 \]Zwei Seiten sind gleich lang. Der längsten Seite liegt kein rechter Winkel gegenüber, denn \(9 + 2 \neq 9\).',
     'dreieck(v(0, 1, -2), v(2, 3, -1), v(2, 2, 0))', werte=pkt(A=(0, 1, -2), B=(2, 3, -1), C=(2, 2, 0))),
   t(r'\(A(-1 \mid 2 \mid 4)\), \(B(1 \mid 3 \mid 6)\), \(C(1 \mid -2 \mid 4)\)', DREIECK[1], r'\[ |\vec{AB}|^2 = 4 + 1 + 4 = 9 \]\[ |\vec{AC}|^2 = 4 + 16 + 0 = 20 \]\[ |\vec{BC}|^2 = 0 + 25 + 4 = 29 \]Alle Seiten sind verschieden lang. Wegen \(9 + 20 = 29\) liegt bei \(A\) ein rechter Winkel.',
     'dreieck(v(-1, 2, 4), v(1, 3, 6), v(1, -2, 4))', werte=pkt(A=(-1, 2, 4), B=(1, 3, 6), C=(1, -2, 4))),
-  t(r'\(A(3 \mid 0 \mid 1)\), \(B(5 \mid 1 \mid 3)\), \(C(4 \mid 0 \mid 4)\)', DREIECK[3], r'\[ |\vec{AB}|^2 = 4 + 1 + 4 = 9 \]\[ |\vec{AC}|^2 = 1 + 0 + 9 = 10 \]\[ |\vec{BC}|^2 = 1 + 1 + 1 = 3 \]Keine zwei Seiten sind gleich lang, und \(9 + 3 = 12\) ist nicht \(10\).',
-    'dreieck(v(3, 0, 1), v(5, 1, 3), v(4, 0, 4))', werte=pkt(A=(3, 0, 1), B=(5, 1, 3), C=(4, 0, 4))),
  ]),
 
  # ══ 4.3-5 Komponenten und Skalarprodukt: Kern ══════════════════════════════════════════
@@ -819,7 +831,7 @@ AUFGABEN = [
   auftrag='Was trifft auf die Gerade zu?', teile=[
   t(r'\(\vec{r} = \v{3; 0; -2} + t\v{5; 0; 1}\)', BESONDERS[1], r'Die \(y\)-Koordinate ist für jedes \(t\) null. Alle Punkte liegen in der \(xz\)-Ebene.', 'besonders(v(3, 0, -2), v(5, 0, 1))', werte=dict(vec_r='v(3, 0, -2) + t*v(5, 0, 1)')),
   t(r'\(\vec{r} = \v{1; 4; 0} + t\v{0; 0; -3}\)', BESONDERS[2], r'Nur die \(z\)-Koordinate ändert sich, die Gerade steht senkrecht auf der \(xy\)-Ebene.', 'besonders(v(1, 4, 0), v(0, 0, -3))', werte=dict(vec_r='v(1, 4, 0) + t*v(0, 0, -3)')),
-  t(r'\(\vec{r} = \v{-2; 6; 4} + t\v{1; -3; -2}\)', BESONDERS[0], r'Mit \(t = 2\) werden alle drei Koordinaten null.', 'besonders(v(-2, 6, 4), v(1, -3, -2))', werte=dict(vec_r='v(-2, 6, 4) + t*v(1, -3, -2)', t=['2', 't'])),
+  t(r'\(\vec{r} = \v{-2; 6; 4} + t\v{1; -3; -2}\)', BESONDERS[0], r'Aus \(-2 + t = 0\) folgt \(t = 2\). Damit werden auch die beiden anderen Koordinaten null.', 'besonders(v(-2, 6, 4), v(1, -3, -2))', werte=dict(vec_r='v(-2, 6, 4) + t*v(1, -3, -2)', t=['2', 't'])),
   t(r'\(\vec{r} = \v{2; -1; 5} + t\v{3; 7; 0}\)', BESONDERS[3], r'Die \(z\)-Koordinate ist für jedes \(t\) gleich \(5\). Die Gerade verläuft waagrecht in der Höhe \(5\).', 'besonders(v(2, -1, 5), v(3, 7, 0))', werte=dict(vec_r='v(2, -1, 5) + t*v(3, 7, 0)', z='5')),
  ]),
 
@@ -842,11 +854,16 @@ AUFGABEN = [
     'lage(v(2, 1, -1), v(1, -2, 3), v(0, 2, 4), v(1, 1, 2))', werte=dict(vec_r='v(0, 2, 4) + s*v(1, 1, 2)', t='-1', s=['1', 's'])),
  ]),
 
- dict(id='k31', kompetenz='4.3-6', stufe='kern', titel='Fehlende Zahl im Richtungsvektor', rechner=False, lernen='p15', lang=True, terme=False,
-  auftrag='Zwei Geraden im Raum, eine Zahl fehlt.', teile=[
+ dict(id='k31', kompetenz='4.3-6', stufe='kern', titel='Zwei Geraden, ein Punkt', rechner=False, lernen='p15', lang=True, terme=False,
+  auftrag='In a) fehlt eine Zahl, in b) steckt ein Fehler.', teile=[
   t(r'Die Geraden \(g\): \(\vec{r} = \v{4; -1; 2} + t\v{1; 3; -2}\) und \(h\): \(\vec{r} = \v{-3; 0; 2} + s\v{3; k; 1}\) schneiden sich im Punkt \(S\). Bestimme \(k\) und \(S\).', r'\(k = -2\), \(S(3 \mid -4 \mid 4)\)',
     r'\(k\) steht nur in der zweiten Zeile. Die erste und die dritte legen \(t\) und \(s\) fest:\[ 4 + t = -3 + 3s \]\[ 2 - 2t = 2 + s \]Aus der dritten Zeile folgt \(s = -2t\). In die erste:\[ 4 + t = -3 - 6t \]\[ t = -1, \quad s = 2 \]Zweite Zeile:\[ -1 + 3 \cdot (-1) = 0 + 2k \]\[ k = -2 \]\(t = -1\) in \(g\) gibt \(S(3 \mid -4 \mid 4)\).',
-    '(-2, punkt(*schnitt(v(4, -1, 2), v(1, 3, -2), v(-3, 0, 2), v(3, -2, 1))))', werte=dict(k='-2', t=['-1', 't'], s=['2', 's'], S='punkt(3, -4, 4)', vec_r=['v(4, -1, 2) + t*v(1, 3, -2)', 'v(-3, 0, 2) + s*v(3, -2, 1)'])),
+    '[(k, punkt(*schnitt(v(4, -1, 2), v(1, 3, -2), v(-3, 0, 2), v(3, k, 1)))) for k in range(-30, 31) if windschief(v(4, -1, 2), v(1, 3, -2), v(-3, 0, 2), v(3, k, 1)) < 1e-9][0]', werte=dict(k='-2', t=['-1', 't'], s=['2', 's'], S='punkt(3, -4, 4)', vec_r=['v(4, -1, 2) + t*v(1, 3, -2)', 'v(-3, 0, 2) + s*v(3, -2, 1)'])),
+  t(r'Luca sucht den Schnittpunkt von \(g\): \(\vec{r} = \v{1; 4; 0} + t\v{2; -1; 1}\) und \(h\): \(\vec{r} = \v{5; 5; -3} + t\v{1; -2; 3}\). Er setzt gleich. Aus der ersten Zeile \(1 + 2t = 5 + t\) erhält er \(t = 4\), aus der zweiten \(4 - t = 5 - 2t\) erhält er \(t = 1\). '
+    r'«Das ist ein Widerspruch, also schneiden sich die Geraden nicht.» Was macht Luca falsch, und wie liegen die Geraden wirklich?', r'Er verwendet für beide Geraden denselben Parameter. Die Geraden schneiden sich in \(S(7 \mid 1 \mid 3)\).',
+    r'Der Punkt \(S\) liegt auf beiden Geraden, aber nicht unbedingt zum gleichen Parameterwert. Mit demselben \(t\) fragt Luca nur, ob zwei Körper zur gleichen Zeit am selben Ort sind. Für \(h\) braucht es einen eigenen Parameter \(s\):\[ 1 + 2t = 5 + s \]\[ 4 - t = 5 - 2s \]\[ t = -3 + 3s \]'
+    r'Aus der ersten Zeile folgt \(s = 2t - 4\). In die zweite:\[ 4 - t = 13 - 4t \]\[ t = 3, \quad s = 2 \]Kontrolle in der dritten Zeile: \(-3 + 3 \cdot 2 = 3\). \(t = 3\) in \(g\) gibt \(S(7 \mid 1 \mid 3)\).',
+    'punkt(*schnitt(v(1, 4, 0), v(2, -1, 1), v(5, 5, -3), v(1, -2, 3)))', werte=dict(t=['3', '4', '1', 't'], s=['2', 's'], S='punkt(7, 1, 3)', vec_r=['v(1, 4, 0) + t*v(2, -1, 1)', 'v(5, 5, -3) + t*v(1, -2, 3)'])),
  ]),
 
  # ══ 4.3-6 Vertiefung ════════════════════════════════════════════════════════════════════
@@ -861,9 +878,9 @@ AUFGABEN = [
  # ══ 4.3-7 Längen, Winkel, Abstände: Kern ═══════════════════════════════════════════════
  dict(id='k32', kompetenz='4.3-7', stufe='kern', titel='Dreieck im Raum', rechner=True, lernen='p10', terme=False, lang=True, werte={**pkt(A=(1, -2, 4), B=(7, -4, 7), C=(2, 2, -4)), 'alpha': 'acos(-26/63)', 'h': '9*sqrt(1 - (26/63)**2)', 'S': '0.5*7*9*sqrt(1 - (26/63)**2)'},
   auftrag=r'Ein Dreieck hat die Ecken \(A(1 \mid -2 \mid 4)\), \(B(7 \mid -4 \mid 7)\) und \(C(2 \mid 2 \mid -4)\). Runde auf zwei Dezimalen.', teile=[
-  t(r'Welcher Winkel des Dreiecks ist der grösste, und wie gross ist er?', r'der Winkel bei \(A\), \(\alpha \approx 114.37^\circ\)', r'Der grösste Winkel liegt der längsten Seite gegenüber.\[ \vec{AB} = \v{6; -2; 3}, \quad |\vec{AB}| = 7 \]\[ \vec{AC} = \v{1; 4; -8}, \quad |\vec{AC}| = 9 \]\[ |\vec{BC}| = \sqrt{25 + 36 + 121} \approx 13.49 \]\(BC\) ist am längsten, gesucht ist also der Winkel bei \(A\):\[ \vec{AB} \cdot \vec{AC} = 6 - 8 - 24 = -26 \]\[ \cos\alpha = \frac{-26}{7 \cdot 9} \][[cos⁻¹(-26÷63)|114.3744580]]',
+  t(r'Welcher Winkel des Dreiecks ist der grösste, und wie gross ist er?', r'der Winkel bei \(A\), \(\alpha \approx 114.37^\circ\)', r'Der grösste Winkel liegt der längsten Seite gegenüber.\[ \vec{AB} = \v{6; -2; 3}, \quad |\vec{AB}| = 7 \]\[ \vec{AC} = \v{1; 4; -8}, \quad |\vec{AC}| = 9 \]\[ |\vec{BC}| = \sqrt{25 + 36 + 121} \approx 13.49 \]\(BC\) ist am längsten, gesucht ist also der Winkel bei \(A\):\[ \vec{AB} \cdot \vec{AC} = 6 - 8 - 24 = -26 \]\[ \cos\alpha = \frac{-26}{7 \cdot 9} \][[cos⁻¹(-26÷63)|114.374458]]',
     '(None, max(winkel(v(6, -2, 3), v(1, 4, -8)), winkel(v(-6, 2, -3), v(-5, 6, -11)), winkel(v(-1, -4, 8), v(5, -6, 11))))'),
-  t(r'Wie lang ist die Höhe \(h\) von \(C\) auf die Gerade \(AB\), und wie gross ist der Flächeninhalt \(S\)?', r'\(h \approx 8.20\), \(S \approx 28.69\)', r'Die Höhe ist die Gegenkathete zu \(\alpha\), die Seite \(AC\) die Hypotenuse. Beim stumpfen Winkel liegt der Fusspunkt auf der Verlängerung von \(AB\), der Sinus ist derselbe:\[ h = |\vec{AC}| \cdot \sin\alpha \][[9×sin(114.3744580)|8.197809561]]<br>Damit die Fläche:\[ S = \frac{1}{2} \cdot |\vec{AB}| \cdot h \]\[ S \approx \frac{1}{2} \cdot 7 \cdot 8.198 \approx 28.69 \]',
+  t(r'Wie lang ist die Höhe \(h\) von \(C\) auf die Gerade \(AB\), und wie gross ist der Flächeninhalt \(S\)?', r'\(h \approx 8.20\), \(S \approx 28.69\)', r'Die Höhe ist die Gegenkathete zu \(\alpha\), die Seite \(AC\) die Hypotenuse. Beim stumpfen Winkel liegt der Fusspunkt auf der Verlängerung von \(AB\), der Sinus ist derselbe:\[ h = |\vec{AC}| \cdot \sin\alpha \][[9×sin(114.374458)|8.197809561]]<br>Damit die Fläche:\[ S = \frac{1}{2} \cdot |\vec{AB}| \cdot h \]\[ S \approx \frac{1}{2} \cdot 7 \cdot 8.198 \approx 28.69 \]',
     '(abstand(v(2, 2, -4), v(1, -2, 4), v(6, -2, 3)), 0.5*7*abstand(v(2, 2, -4), v(1, -2, 4), v(6, -2, 3)))'),
  ]),
 
@@ -888,7 +905,7 @@ AUFGABEN = [
 
  dict(id='k35', kompetenz='4.3-7', stufe='kern', titel='Schnittwinkel', rechner=True, lernen='p15', lang=True, terme=False,
   auftrag='Runde auf eine Dezimale.', teile=[
-  t(r'Die Geraden mit den Richtungsvektoren \(\vec{u} = \v{2; -1; 3}\) und \(\vec{w} = \v{-4; 1; 1}\) schneiden sich. Wie gross ist der Schnittwinkel \(\varphi\)?', r'\(\varphi \approx 67.8^\circ\)', r'Der Schnittwinkel ist der spitze Winkel, darum steht im Zähler der Betrag:\[ \cos\varphi = \frac{|\vec{u} \cdot \vec{w}|}{|\vec{u}| \cdot |\vec{w}|} \]\[ \vec{u} \cdot \vec{w} = -8 - 1 + 3 = -6 \]\[ \cos\varphi = \frac{6}{\sqrt{14} \cdot \sqrt{18}} \][[cos⁻¹(6÷√(252))|67.79234570]]', '180 - winkel(v(2, -1, 3), v(-4, 1, 1))', werte=dict(varphi='acos(6/sqrt(252))', vec_u='v(2, -1, 3)', vec_w='v(-4, 1, 1)')),
+  t(r'Die Geraden mit den Richtungsvektoren \(\vec{u} = \v{2; -1; 3}\) und \(\vec{w} = \v{-4; 1; 1}\) schneiden sich. Wie gross ist der Schnittwinkel \(\varphi\)?', r'\(\varphi \approx 67.8^\circ\)', r'Der Schnittwinkel ist der spitze Winkel, darum steht im Zähler der Betrag:\[ \cos\varphi = \frac{|\vec{u} \cdot \vec{w}|}{|\vec{u}| \cdot |\vec{w}|} \]\[ \vec{u} \cdot \vec{w} = -8 - 1 + 3 = -6 \]\[ \cos\varphi = \frac{6}{\sqrt{14} \cdot \sqrt{18}} \][[cos⁻¹(6÷√(252))|67.7923457]]', '180 - winkel(v(2, -1, 3), v(-4, 1, 1))', werte=dict(varphi='acos(6/sqrt(252))', vec_u='v(2, -1, 3)', vec_w='v(-4, 1, 1)')),
  ]),
 
  dict(id='k36', kompetenz='4.3-7', stufe='kern', titel='Abstand von einer Geraden', rechner=False, lernen='p16', lang=True, terme=False,
@@ -909,7 +926,7 @@ AUFGABEN = [
 
  dict(id='k38', kompetenz='4.3-7', stufe='kern', titel='Fehlende Koordinate', rechner=False, lernen='p10', lang=True, terme=False,
   auftrag=r'Bestimme alle passenden Werte von \(x\).', teile=[
-  t(r'Der Winkel zwischen \(\v{2; x; -1}\) und \(\v{x; 3; 5}\) ist stumpf.', r'\(x \lt 1\)', r'Stumpf heisst: Das Skalarprodukt ist negativ.\[ 2x + 3x - 5 \lt 0 \]\[ 5x \lt 5 \]\[ x \lt 1 \]Bei einem gestreckten Winkel wäre das Skalarprodukt auch negativ. Dafür müssten die Vektoren kollinear sein, und das sind sie für kein \(x\).', "bereich('x < 1')"),
+  t(r'Der Winkel zwischen \(\v{2; x; -1}\) und \(\v{x; 3; 5}\) ist stumpf.', r'\(x \lt 1\)', r'Stumpf heisst: Das Skalarprodukt ist negativ.\[ 2x + 3x - 5 \lt 0 \]\[ 5x \lt 5 \]\[ x \lt 1 \]Bei einem gestreckten Winkel wäre das Skalarprodukt auch negativ. Dafür müssten die Vektoren kollinear sein. Wegen der dritten Zeile wäre der Faktor \(-5\), und \(x\) wäre \(2 \cdot (-5) = -10\). Die zweite Zeile passt dann nicht, denn \(-5 \cdot (-10) = 50 \neq 3\).', "bereich('x < 1')"),
   t(r'Die Punkte \(A(1 \mid x \mid 2)\), \(B(3 \mid 5 \mid -1)\) und \(C(7 \mid 9 \mid -7)\) liegen auf einer Geraden.', r'\(x = 3\)', r'\(\vec{AB}\) und \(\vec{BC}\) müssen kollinear sein:\[ \vec{AB} = \v{2; 5 - x; -3}, \quad \vec{BC} = \v{4; 4; -6} \]Die erste und die dritte Zeile zeigen \(\vec{BC} = 2 \cdot \vec{AB}\). Die zweite Zeile:\[ 4 = 2(5 - x) \]\[ x = 3 \]', 'nullstellen(lambda x: 4 - 2*(5 - x), -30, 30)[0]', werte={**pkt(A=(1, 3, 2), B=(3, 5, -1), C=(7, 9, -7)), 'x': '3'}),
   t(r'Zwei Geraden mit den Richtungsvektoren \(\vec{u} = \v{1; 2; -2}\) und \(\vec{w} = \v{1; x; 0}\) schneiden sich unter dem Winkel \(45^\circ\).', r'\(x = 7\) oder \(x = 1\)', r'\[ \frac{|\vec{u} \cdot \vec{w}|}{|\vec{u}| \cdot |\vec{w}|} = \cos 45^\circ \]\[ \frac{|1 + 2x|}{3 \cdot \sqrt{1 + x^2}} = \frac{\sqrt{2}}{2} \]Quadrieren, dann mit dem Nenner multiplizieren:\[ \frac{(1 + 2x)^2}{9(1 + x^2)} = \frac{1}{2} \]\[ 2(1 + 4x + 4x^2) = 9 + 9x^2 \]\[ x^2 - 8x + 7 = 0 \]\[ (x - 7)(x - 1) = 0 \]\[ x = 7 \quad \text{oder} \quad x = 1 \]Beide Werte gelten: Beim Schnittwinkel steht im Zähler der Betrag, durch das Quadrieren kommt darum nichts Falsches dazu.',
     'tuple(reversed(nullstellen(lambda x: abs(cosd(winkel(v(1, 2, -2), v(1, x, 0)))) - cosd(45), -40, 40)))', werte=dict(x=['7', '1'], vec_u='v(1, 2, -2)', vec_w=['v(1, 7, 0)', 'v(1, 1, 0)'])),
@@ -938,7 +955,7 @@ AUFGABEN = [
 
  dict(id='v9', kompetenz='4.3-7', stufe='vertiefung', titel='Zylinder um eine Gerade', rechner=False, lernen='p16', lang=True, terme=False,
   auftrag=r'Die Gerade \(g\): \(\vec{r} = \v{-1; 2; -3} + t\v{2; 1; -2}\) ist die Achse eines unbegrenzt langen Zylinders mit dem Radius \(5\).', teile=[
-  t(r'In welchen Punkten \(P\) durchstösst die \(z\)-Achse den Zylinder?', r'\(P_1(0 \mid 0 \mid 3)\) und \(P_2(0 \mid 0 \mid -9)\)', r'Gesucht sind die Punkte \(P(0 \mid 0 \mid z)\), deren Abstand von \(g\) gleich \(5\) ist. Mit dem Stützpunkt \(A(-1 \mid 2 \mid -3)\):\[ \vec{AP} = \v{1; -2; z + 3} \]Im rechtwinkligen Dreieck ist \(AP\) die Hypotenuse und der Abstand eine Kathete. Die andere Kathete ist die Projektion von \(\vec{AP}\) auf \(g\). Ihre Länge ist, bis auf das Vorzeichen,\[ \frac{2 - 2 - 2(z + 3)}{3} = -\frac{2}{3}(z + 3) \]Satz des Pythagoras:\[ 1 + 4 + (z + 3)^2 = 25 + \frac{4}{9}(z + 3)^2 \]\[ \frac{5}{9}(z + 3)^2 = 20 \]\[ (z + 3)^2 = 36 \]\[ z = 3 \quad \text{oder} \quad z = -9 \]',
+  t(r'In welchen Punkten \(P\) durchstösst die \(z\)-Achse den Zylinder?', r'\(P_1(0 \mid 0 \mid 3)\) und \(P_2(0 \mid 0 \mid -9)\)', r'Gesucht sind die Punkte \(P(0 \mid 0 \mid z)\), deren Abstand von \(g\) gleich \(5\) ist. Mit dem Stützpunkt \(A(-1 \mid 2 \mid -3)\):\[ \vec{AP} = \v{1; -2; z + 3} \]' + lotbild(stuetz=True) + r'Im rechtwinkligen Dreieck \(AFP\) ist \(AP\) die Hypotenuse und der Abstand \(5\) von \(P\) zu \(F\) eine Kathete. Die andere Kathete \(AF\) ist die Projektion von \(\vec{AP}\) auf \(g\): Skalarprodukt mit dem Richtungsvektor, geteilt durch dessen Betrag \(3\). Bis auf das Vorzeichen ist das\[ \frac{2 - 2 - 2(z + 3)}{3} = -\frac{2}{3}(z + 3) \]Satz des Pythagoras:\[ 1 + 4 + (z + 3)^2 = 25 + \frac{4}{9}(z + 3)^2 \]\[ \frac{5}{9}(z + 3)^2 = 20 \]\[ (z + 3)^2 = 36 \]\[ z = 3 \quad \text{oder} \quad z = -9 \]',
     'tuple(punkt(0, 0, z) for z in reversed(nullstellen(lambda z: abstand(v(0, 0, z), v(-1, 2, -3), v(2, 1, -2)) - 5, -40, 40)))', werte=dict(z=['3', '-9'], A='punkt(-1, 2, -3)', P=['punkt(0, 0, 3)', 'punkt(0, 0, -9)'], vec_AP=['v(1, -2, 6)', 'v(1, -2, -6)'])),
  ]),
 
@@ -957,7 +974,7 @@ AUFGABEN = [
  dict(id='a2', kompetenz='4.3-5, 4.3-7', stufe='anwendung', niveau='einfach', titel='Solarmodul', rechner=True, lernen='p10', terme=False, lang=True,
   auftrag=r'Der Vektor \(\vec{n} = \v{2; -1; 2}\) steht senkrecht auf einem Solarmodul, \(\vec{s} = \v{2; -6; 9}\) zeigt vom Modul zur Sonne. Die \(z\)-Achse zeigt senkrecht nach oben. Fällt das Licht senkrecht auf das Modul, so liefert es <span class="lpf-nb">\(400\) W</span>. Sonst liefert es davon den Anteil \(\cos\varphi\), wobei \(\varphi\) der Winkel zwischen \(\vec{n}\) und \(\vec{s}\) ist. Runde auf eine Dezimale.',
   werte=dict(vec_n='v(2, -1, 2)', vec_s='v(2, -6, 9)'), teile=[
-  t(r'Wie gross ist \(\varphi\), und welche Leistung liefert das Modul?', r'\(\varphi \approx 32.0^\circ\), \(\approx 339.4\) W', r'\[ \vec{n} \cdot \vec{s} = 4 + 6 + 18 = 28 \]\[ |\vec{n}| = \sqrt{4 + 1 + 4} = 3 \]\[ |\vec{s}| = \sqrt{4 + 36 + 81} = 11 \]\[ \cos\varphi = \frac{28}{3 \cdot 11} = \frac{28}{33} \][[cos⁻¹(28÷33)|31.95274640]]<br>Für die Leistung braucht es nur den Cosinus:\[ 400 \cdot \frac{28}{33} \approx 339.4 \]', '(winkel(v(2, -1, 2), v(2, -6, 9)), 400*cosd(winkel(v(2, -1, 2), v(2, -6, 9))))', werte=dict(varphi='acos(28/33)')),
+  t(r'Wie gross ist \(\varphi\), und welche Leistung liefert das Modul?', r'\(\varphi \approx 32.0^\circ\), \(\approx 339.4\) W', r'\[ \vec{n} \cdot \vec{s} = 4 + 6 + 18 = 28 \]\[ |\vec{n}| = \sqrt{4 + 1 + 4} = 3 \]\[ |\vec{s}| = \sqrt{4 + 36 + 81} = 11 \]\[ \cos\varphi = \frac{28}{3 \cdot 11} = \frac{28}{33} \][[cos⁻¹(28÷33)|31.9527464]]<br>Für die Leistung braucht es nur den Cosinus:\[ 400 \cdot \frac{28}{33} \approx 339.4 \]', '(winkel(v(2, -1, 2), v(2, -6, 9)), 400*cosd(winkel(v(2, -1, 2), v(2, -6, 9))))', werte=dict(varphi='acos(28/33)')),
   t('Welche Leistung liefert ein gleiches Modul zur selben Zeit, wenn es flach auf dem Boden liegt?', r'\(\approx 327.3\) W', r'Senkrecht auf dem flachen Modul steht \(\v{0; 0; 1}\):\[ \cos\varphi = \frac{0 + 0 + 9}{1 \cdot 11} = \frac{9}{11} \]\[ 400 \cdot \frac{9}{11} \approx 327.3 \]', '400*cosd(winkel(v(0, 0, 1), v(2, -6, 9)))', werte=dict(varphi='acos(9/11)')),
  ]),
 
@@ -972,7 +989,7 @@ AUFGABEN = [
 
  dict(id='a4', kompetenz='4.3-6, 4.3-7', stufe='anwendung', niveau='mittel', titel='Stollen und Bohrung', rechner=True, lernen='p16', terme=False, lang=True,
   auftrag=r'Ein gerader Stollen führt von \(A(5 \mid 2 \mid -2)\) nach \(B(41 \mid 14 \mid -11)\). Eine Bohrung endet im Punkt \(P(31 \mid 7 \mid -4)\). Die Koordinaten sind in Metern, die \(z\)-Achse zeigt senkrecht nach oben.', teile=[
-  t('Wie lang ist der Stollen, und um welchen Winkel ist er gegen die Waagrechte geneigt? Runde den Winkel auf eine Dezimale.', r'\(39\) m, \(\approx 13.3^\circ\)', r'\[ \vec{AB} = \v{36; 12; -9} = 3\v{12; 4; -3} \]\[ |\vec{AB}| = 3 \cdot \sqrt{144 + 16 + 9} = 3 \cdot 13 = 39 \]Der Stollen fällt um \(9\) m. Im rechtwinkligen Dreieck ist das die Gegenkathete des Neigungswinkels, der Stollen ist die Hypotenuse:[[sin⁻¹(9÷39)|13.34236380]]', '(norm(v(36, 12, -9)), asind(9/39))', werte=pkt(A=(5, 2, -2), B=(41, 14, -11))),
+  t('Wie lang ist der Stollen, und um welchen Winkel ist er gegen die Waagrechte geneigt? Runde den Winkel auf eine Dezimale.', r'\(39\) m, \(\approx 13.3^\circ\)', r'\[ \vec{AB} = \v{36; 12; -9} = 3\v{12; 4; -3} \]\[ |\vec{AB}| = 3 \cdot \sqrt{144 + 16 + 9} = 3 \cdot 13 = 39 \]Der Stollen fällt um \(9\) m. Im rechtwinkligen Dreieck ist das die Gegenkathete des Neigungswinkels, der Stollen ist die Hypotenuse:[[sin⁻¹(9÷39)|13.3423638]]', '(norm(v(36, 12, -9)), asind(9/39))', werte=pkt(A=(5, 2, -2), B=(41, 14, -11))),
   t(r'Zwischen Stollen und Bohrung sind mindestens \(5\) m Abstand vorgeschrieben. Ist das eingehalten? Runde den Abstand auf zwei Dezimalen.', r'Ja, der Abstand beträgt \(\approx 5.39\) m.', r'Laufender Punkt auf der Stollenachse: \(F(5 + 12t \mid 2 + 4t \mid -2 - 3t)\).\[ \vec{PF} = \v{12t - 26; 4t - 5; 2 - 3t} \]\(\vec{PF}\) steht senkrecht auf der Richtung des Stollens:\[ 12(12t - 26) + 4(4t - 5) - 3(2 - 3t) = 0 \]\[ 169t - 338 = 0 \]\[ t = 2 \]Der Wert liegt zwischen \(0\) (Punkt \(A\)) und \(3\) (Punkt \(B\)), der Lotfusspunkt \(F(29 \mid 10 \mid -8)\) gehört also zum Stollen.\[ \vec{PF} = \v{-2; 3; -4}, \quad |\vec{PF}| = \sqrt{29} \approx 5.39 \]', 'abstand(v(31, 7, -4), v(5, 2, -2), v(12, 4, -3))', werte={**pkt(A=(5, 2, -2), B=(41, 14, -11), P=(31, 7, -4), F=(29, 10, -8)), 't': '2'}),
  ]),
 
@@ -984,7 +1001,7 @@ AUFGABEN = [
 
  dict(id='a6', kompetenz='4.3-7', stufe='anwendung', niveau='anspruchsvoll', titel='Greifer im Lager', rechner=True, lernen='p17', terme=False, lang=True,
   auftrag=r'In einem automatischen Lager fahren zwei Greifer geradlinig. Zur Zeit \(t\) in Sekunden ist der erste am Ort \(\v{2; 8; 1} + t\v{1; 0; 0}\), der zweite am Ort \(\v{18; 2; 3} + t\v{-1; 1; 0}\). Die Koordinaten sind in Metern.', teile=[
-  t('Wie weit sind die Greifer am Anfang voneinander entfernt, und wie schnell fährt jeder? Runde auf zwei Dezimalen.', r'\(17.20\) m, der erste mit <span class="lpf-nb">\(1\) m/s</span>, der zweite mit <span class="lpf-nb">\(1.41\) m/s</span>', r'Für \(t = 0\) führt dieser Vektor vom ersten zum zweiten Greifer:\[ \v{18 - 2; 2 - 8; 3 - 1} = \v{16; -6; 2} \]\[ \sqrt{256 + 36 + 4} \approx 17.20 \]Das Tempo ist der Betrag des Vektors bei \(t\), beim ersten \(1\), beim zweiten\[ \sqrt{1 + 1} \approx 1.41 \]', '(norm(v(18, 2, 3) - v(2, 8, 1)), norm(v(1, 0, 0)), norm(v(-1, 1, 0)))', werte=dict(t='0')),
+  t('Wie weit sind die Greifer am Anfang voneinander entfernt, und wie schnell fährt jeder? Runde auf zwei Dezimalen.', r'\(\approx 17.20\) m, der erste mit <span class="lpf-nb">\(1\) m/s</span>, der zweite mit <span class="lpf-nb">\(\approx 1.41\) m/s</span>', r'Für \(t = 0\) führt dieser Vektor vom ersten zum zweiten Greifer:\[ \v{18 - 2; 2 - 8; 3 - 1} = \v{16; -6; 2} \]\[ \sqrt{256 + 36 + 4} \approx 17.20 \]Das Tempo ist der Betrag des Vektors bei \(t\), beim ersten \(1\), beim zweiten\[ \sqrt{1 + 1} \approx 1.41 \]', '(norm(v(18, 2, 3) - v(2, 8, 1)), norm(v(1, 0, 0)), norm(v(-1, 1, 0)))', werte=dict(t='0')),
   t(r'Beide halten automatisch an, sobald ihr Abstand auf \(3\) m gesunken ist. Nach wie vielen Sekunden ist das, und wo stehen sie dann?', r'nach \(7\) s, bei \(A(9 \mid 8 \mid 1)\) und \(B(11 \mid 9 \mid 3)\)', r'Der Vektor vom ersten zum zweiten Greifer zur Zeit \(t\):\[ \vec{d} = \v{16 - 2t; -6 + t; 2} \]Sein Betrag soll \(3\) sein:\[ (16 - 2t)^2 + (-6 + t)^2 + 4 = 9 \]\[ 5t^2 - 76t + 287 = 0 \]\[ t = \frac{76 \pm \sqrt{36}}{10} \]Das gibt \(t = 7\) und \(t = 8.2\). Die Greifer halten beim ersten Mal an, also nach \(7\) s. In die beiden Ortsformeln eingesetzt:\[ \v{2; 8; 1} + 7\v{1; 0; 0} = \v{9; 8; 1} \]\[ \v{18; 2; 3} + 7\v{-1; 1; 0} = \v{11; 9; 3} \]',
     '(nullstellen(lambda t: norm(v(16 - 2*t, -6 + t, 2)) - 3, 0, 30)[0], punkt(2 + 7, 8, 1), punkt(18 - 7, 2 + 7, 3))', werte=dict(t=['7', '8.2'], vec_d=['v(2, 1, 2)', 'v(-0.4, 2.2, 2)'])),
  ]),

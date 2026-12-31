@@ -1,6 +1,6 @@
 # TODO — Lernpfade und Nachrechnen der Aufgaben
 
-Stand 31.12.2026: Das Schwerpunktfach ist fertig (15 Lernpfade, 625 Aufgaben mit 1870 Teilaufgaben), offen sind Abschnitt 3 und 4.
+Stand 31.12.2026: Das Schwerpunktfach ist fertig (15 Lernpfade, 625 Aufgaben mit 1851 Teilaufgaben), offen sind Abschnitt 3 und 4.
 Vorlage ist `lernpfade/logarithmen.html`; Verfahren: `HOWTO-lernpfade.md`.
 Erledigtes abhaken. Ist die Liste leer, wird die Datei gelöscht (sie steht in der Git-Geschichte).
 

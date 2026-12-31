@@ -11,7 +11,7 @@ import functools
 import math
 import re
 
-from lernpfad_bild import BLAU, GRAU, ORANGE, SCHWARZ, figur, graph, kreis, name, schrift, strecke
+from lernpfad_bild import BLAU, GRAU, ORANGE, SCHWARZ, figur, graph, kreis, name, schiebe, schrift, strecke
 
 SEITE = dict(datei='lernpfade/gleichungen-strategie.html', nr='2.1', titel='Grundlagen', matrix='s2', nav='s2-1',
              lead='§A Aufgaben mit §T Teilaufgaben, vom Erkennen des Typs bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
@@ -23,9 +23,9 @@ SEITE = dict(datei='lernpfade/gleichungen-strategie.html', nr='2.1', titel='Grun
              kurz=['Typ bestimmen', 'Lösen und überprüfen'],
              anwendung='Hier sind die Gleichungstypen gemischt. Entscheide selbst, welcher Weg passt, und prüfe, ob die Lösung zur Sache passt.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[45, 90], vertiefung=[12, 30], zusatz=[10, 12], anwendung=50)
+ZEIT = dict(kern=[50, 110], vertiefung=[12, 35], zusatz=[8, 12], anwendung=50)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
-UMFANG = {('kern', '2.1-1'): 40, ('kern', '2.1-2'): 55, ('vertiefung', '2.1-1'): 3, ('vertiefung', '2.1-2'): 10,
+UMFANG = {('kern', '2.1-1'): 41, ('kern', '2.1-2'): 55, ('vertiefung', '2.1-1'): 3, ('vertiefung', '2.1-2'): 9,
           ('zusatz', '2.1-1'): 2, ('zusatz', '2.1-2'): 2, ('anwendung', ''): 13}
 OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
 
@@ -121,17 +121,11 @@ def t(text, resultat, loesung, pruefung, **mehr):
 
 
 # ── Bilder ────────────────────────────────────────────────────────────────────────────────────────
-def schiebe(svg, zahl, dx, stelle=0, dy=0):
-    """Eine Achsenzahl um (dx, dy) Pixel verschieben, damit sie den Graphen nicht verdeckt; stelle zählt gleiche Zahlen (zuerst die x-Achse)."""
-    m = list(re.finditer(rf'<text x="([-\d.]+)" y="([-\d.]+)"(?=[^>]*>{zahl}</text>)', svg))[stelle]
-    return f'{svg[:m.start()]}<text x="{float(m[1]) + dx:.1f}" y="{float(m[2]) + dy:.1f}"{svg[m.end():]}'
-
-
 def zwei_graphen():
     svg = graph('Koordinatensystem mit zwei Graphen: eine nach oben geöffnete Parabel f mit dem Scheitel (1 | −4) und eine steigende Gerade g.',
                  (-4, 6, -6, 7), [dict(f=lambda x: x * x - 2 * x - 3, name='f', bei=-2, dx=-14, dy=4), dict(f=lambda x: x + 1, name='g', bei=5.2, dx=-4, dy=-10)],
                  einheit=(26, 26), text=(1, 1))
-    return schiebe(schiebe(schiebe(svg, '−1', -14, dy=-20), '3', 8), '−2', -12, 1)
+    return schiebe(svg, ('−1', -14, -20, 0), ('3', 6, 0, 0), ('−1', 23, 0, 1), ('−2', 23, 0, 1), ('1', 0, -8, 1))   # frei von beiden Graphen
 
 
 def kubisch():
@@ -139,7 +133,7 @@ def kubisch():
     svg = graph('Graph von f: Er steigt bis zum Hochpunkt H(−1 | 3), fällt bis zum Tiefpunkt T(1 | −1) und steigt dann ohne Ende.', (-4, 4, -5, 7),
                  [dict(f=lambda x: x ** 3 - 3 * x + 1, name='f', bei=2.2, dx=12, dy=4)],
                  [dict(x=-1, y=3, name='H', dx=-13, dy=-7), dict(x=1, y=-1, name='T', dx=12, dy=15)], einheit=(34, 24))
-    return schiebe(schiebe(svg, '−2', -12), '2', -14, 1)
+    return schiebe(svg, ('−2', -12, 0, 0), ('2', -14, 0, 1))
 
 
 def hoch(basis, exponent):
@@ -176,7 +170,7 @@ def kugeltank():
     return figur('Querschnitt eines Kugeltanks mit dem Radius 1.5 m, bis zur Höhe h mit Wasser gefüllt.', 330, 232,
                  f'<path d="M{mx - b:.1f} {y:.1f}A{r} {r} 0 1 0 {mx + b:.1f} {y:.1f}Z" fill="{BLAU}" fill-opacity="0.16"/>', kreis(mx, my, r, SCHWARZ, 2),
                  strecke(mx - b, y, mx + b, y, BLAU, 2), kreis(mx, my, 3, SCHWARZ, 1, SCHWARZ),
-                 strecke(mx, my, mx - r * math.cos(0.6), my + r * math.sin(0.6), SCHWARZ, 1.4), schrift(mx - 30, my + 42, '1.5 m', SCHWARZ, 14, 'start'),
+                 strecke(mx, my, mx - r * math.cos(0.6), my + r * math.sin(0.6), SCHWARZ, 1.4), schrift(mx - 30, my + 42, '1.5 m', SCHWARZ, 14, 'start').replace('#fff', '#dae3ec'),
                  strecke(mx, my + r, 270, my + r, GRAU, 1.2, '4 3'), strecke(mx + b, y, 270, y, GRAU, 1.2, '4 3'),
                  strecke(258, my + r, 258, y, ORANGE, 1.8), strecke(253, my + r, 263, my + r, ORANGE, 1.8), strecke(253, y, 263, y, ORANGE, 1.8),
                  name(276, (my + r + y) / 2 + 5, 'h', ORANGE, 17))
@@ -216,9 +210,9 @@ AUFGABEN = [
   t(r'\(\sqrt{40 - x} = 6\)', 'Wurzelgleichung', r'\(x\) steht unter der Wurzel.', "typ('sqrt(40 - x) - 6') == 'Wurzelgleichung'", schein=[4]),
   t(r'\(x^6 = 40\)', 'Potenzgleichung', r'\(x\) steht in der Basis, der Exponent ist eine Zahl.', "typ('x**6 - 40') == 'Potenzgleichung'", schein=[40 ** (1 / 6)]),
   t(r'\(\sqrt{6} \cdot x^2 - x = 40\)', 'quadratisch', r'Die höchste Potenz von \(x\) ist \(x^2\). Unter der Wurzel steht nur die Zahl \(6\).', "typ('sqrt(6)*x**2 - x - 40') == 'quadratisch'", schein=[(1 + math.sqrt(1 + 160 * math.sqrt(6))) / 2 / math.sqrt(6)]),
-  t(r'\(\log_6(x + 40) = 2\)', 'logarithmische Gleichung', r'\(x\) steht im Logarithmus.', "typ('log(6, x + 40) - 2') == 'logarithmische Gleichung'", schein=[-4]),
+  t(r'\(\log_6(x + 40) = 2\)', 'logarithmische Gleichung', r'\(x\) steht im Logarithmus. Man sagt auch Logarithmusgleichung.', "typ('log(6, x + 40) - 2') == 'logarithmische Gleichung'", schein=[-4]),
   t(r'\(|6x - 40| = 6\)', 'Betragsgleichung', r'\(x\) steht zwischen Betragsstrichen.', "typ('abs(6*x - 40) - 6') == 'Betragsgleichung'", schein=[46 / 6]),
-  t(r'\(\frac{40}{x - 6} = x\)', 'rationale Gleichung', r'\(x\) steht im Nenner.', "typ('40/(x - 6) - x') == 'rationale Gleichung'", schein=[10]),
+  t(r'\(\frac{40}{x - 6} = x\)', 'rationale Gleichung', r'\(x\) steht im Nenner. Man sagt auch Bruchgleichung.', "typ('40/(x - 6) - x') == 'rationale Gleichung'", schein=[10]),
  ]),
 
  dict(id='k4', kompetenz='2.1-1', stufe='kern', titel='Auf den zweiten Blick', rechner=False, lernen='p5',
@@ -235,11 +229,14 @@ AUFGABEN = [
 
  dict(id='k5', kompetenz='2.1-1', stufe='kern', titel='Zuordnen: Womit beginnst du?', rechner=False, lernen='p6',
   auftrag='Welcher Anfang führt zum Ziel? Lösen musst du nicht. Ein Anfang darf mehrmals vorkommen.',
-  auswahl=['isolieren und umkehren', 'auf null bringen und ausklammern', r'einen Term durch \(u\) ersetzen'], teile=[
+  auswahl=['isolieren und umkehren', 'auf null bringen und ausklammern', r'einen Term durch \(u\) ersetzen', 'mit Graph oder Tabelle annähern'], teile=[
   t(r'\(3(x - 5)^4 = 48\)', 'isolieren und umkehren', r'\(x\) kommt nur einmal vor. Von aussen nach innen: durch \(3\) teilen, vierte Wurzel ziehen (zwei Fälle, \(x - 5 = 2\) oder \(x - 5 = -2\)), \(5\) addieren.', "los('3*(x-5)**4', '48') == (3, 7)", schein=[3, 7]),
   t(r'\(x^3 = 11x\)', 'auf null bringen und ausklammern', r'\[ x^3 - 11x = 0 \]\[ x(x^2 - 11) = 0 \]Dividieren durch \(x\) würde die Lösung \(0\) verlieren.', "0 in los('x**3', '11*x')", schein=[0]),
   t(r'\(9^x - 6 \cdot 3^x = 27\)', r'einen Term durch \(u\) ersetzen', r'\(9^x = (3^x)^2\). Mit \(u = 3^x\) wird die Gleichung quadratisch: \(u^2 - 6u = 27\).', "typ('x**2 - 6*x - 27') == 'quadratisch' and gleich(9**1.7, (3**1.7)**2)", schein=[2], werte=dict(u='9')),
   t(r'\(8 - 2\sqrt{x + 1} = 2\)', 'isolieren und umkehren', r'\(x\) kommt nur einmal vor. Zuerst die Wurzel allein stellen, \(\sqrt{x + 1} = 3\), dann quadrieren.', "los('8 - 2*sqrt(x+1)', '2') == (8,)", schein=[8]),
+  t(r'\(2^x = 9 - x\)', 'mit Graph oder Tabelle annähern', r'\(x\) steht im Exponenten und ausserhalb. Es lässt sich weder isolieren noch ausklammern, und kein Term kommt mehrfach vor. '
+    r'Die Graphen zeigen eine Lösung: \(2^x\) steigt, \(9 - x\) fällt. Bei \(2\) steht links \(4\) und rechts \(7\), bei \(3\) links \(8\) und rechts \(6\). Die Lösung liegt also zwischen \(2\) und \(3\).',
+    "len(los('2**x', '9-x', -20, 20)) == 1 and 2 < los('2**x', '9-x', -20, 20)[0] < 3", schein=[los('2**x', '9-x', -20, 20)[0]]),
  ]),
 
  dict(id='k6', kompetenz='2.1-1', stufe='kern', titel='Eine Formel, vier Gleichungen', rechner=False, lernen='p5',
@@ -281,8 +278,9 @@ AUFGABEN = [
 
  dict(id='z1', kompetenz='2.1-1', stufe='zusatz', titel='Oben und unten', rechner=False, lernen='p5',
   auftrag=r'\(x\) steht in der Basis und im Exponenten. Bestimme die Lösungsmenge.', teile=[
-  t(r'\(x^{\lg(x)} = 1\,000\,000\,x\)', r'\(\mathbb{L} = \{0.01; 1000\}\)', r'Es muss \(x \gt 0\) sein. Beide Seiten sind positiv, man darf logarithmieren:\[ \lg\!\left(x^{\lg(x)}\right) = \lg(1\,000\,000\,x) \]\[ \lg(x) \cdot \lg(x) = 6 + \lg(x) \]Mit \(u = \lg(x)\):\[ u^2 - u - 6 = 0 \]\[ (u - 3)(u + 2) = 0 \]\(u = 3\) gibt \(x = 10^3 = 1000\), \(u = -2\) gibt \(x = 10^{-2} = 0.01\).<br>Probe mit \(1000\): \(1000^3 = 10^9\) und \(10^6 \cdot 1000 = 10^9\). Probe mit \(0.01\): \(0.01^{-2} = 10^4\) und \(10^6 \cdot 0.01 = 10^4\)',
-    "menge(*[10**z for z in los('x*x', '6 + x', -10, 10) if gleich((10**z)**z, 10**6*10**z)])", werte=dict(u=['3', '-2'])),
+  t(r'\(x^{x - 4} = x^2\) mit \(x \gt 0\)', r'\(\mathbb{L} = \{1; 6\}\)', r'Links und rechts steht dieselbe Basis \(x\). Sind die Exponenten gleich, so sind auch die Potenzen gleich: \(x - 4 = 2\) gibt \(x = 6\).<br>'
+    r'Das ist nicht alles. Zur Basis \(1\) ist jede Potenz \(1\), der Exponent spielt keine Rolle. Auch \(1\) ist eine Lösung: \(1^{-3} = 1\) und \(1^2 = 1\).<br>'
+    r'Bei jeder anderen positiven Basis geben verschiedene Exponenten verschiedene Werte. Mehr Lösungen gibt es nicht.', "menge(*los('x**(x-4)', 'x**2', 0, 12))", schein=[1, 6]),
   t(r'\((x - 2)^{x^2 - 9} = 1\)', r'\(\mathbb{L} = \{-3; 1; 3\}\)', r'Bei negativer Basis ist die Potenz nur für ganzzahlige Exponenten definiert. Eine Potenz ist in drei Fällen \(1\):<br>1. Der Exponent ist null und die Basis nicht: \(x^2 - 9 = 0\) gibt \(x = 3\) und \(x = -3\). Die Basis ist dann \(1\) und \(-5\).<br>2. Die Basis ist \(1\): \(x - 2 = 1\) gibt nochmals \(x = 3\).<br>3. Die Basis ist \(-1\) und der Exponent gerade: \(x - 2 = -1\) gibt \(x = 1\), und \((-1)^{-8} = 1\).',
     'menge(*[z for z in range(-10, 11) if z != 2 and gleich((z - 2.0)**(z*z - 9), 1)])'),
  ]),
@@ -303,23 +301,23 @@ AUFGABEN = [
   t(r'\(5(x - 2) = 3 - (x + 1)\)', r'\(\mathbb{L} = \{2\}\)', r'Das Minus gilt für die ganze Klammer:\[ 5x - 10 = 2 - x \]\[ 6x = 12 \]\[ x = 2 \]Probe: links \(5 \cdot 0 = 0\), rechts \(3 - 3 = 0\)', "menge(*los('5*(x-2)', '3-(x+1)'))"),
   t(r'\(2 \cdot 5^x - 3 = 247\)', r'\(\mathbb{L} = \{3\}\)', r'Zuerst die Potenz allein stellen:\[ 2 \cdot 5^x = 250 \]\[ 5^x = 125 = 5^3 \]\[ x = 3 \]Probe: \(2 \cdot 125 - 3 = 247\)', "menge(*los('2*5**x-3', '247', -20, 20))"),
   t(r'\(|2x + 5| = 13\)', r'\(\mathbb{L} = \{-9; 4\}\)', r'Zwei Fälle:\[ 2x + 5 = 13 \text{ oder } 2x + 5 = -13 \]\[ x = 4 \text{ oder } x = -9 \]Probe: \(|8 + 5| = 13\) und \(|-18 + 5| = 13\)', "menge(*los('abs(2*x+5)', '13'))"),
-  t(r'\(\frac{4}{x - 3} = x\)', r'\(\mathbb{L} = \{-1; 4\}\)', r'Es muss \(x \neq 3\) sein. Mit \(x - 3\) multiplizieren:\[ 4 = x^2 - 3x \]\[ x^2 - 3x - 4 = 0 \]\[ (x - 4)(x + 1) = 0 \]Probe: \(\frac{4}{1} = 4\) und \(\frac{4}{-4} = -1\)', "menge(*los('4/(x-3)', 'x'))"),
-  t(r'\(4 - \lg(x + 1) = 2\)', r'\(\mathbb{L} = \{99\}\)', r'Es muss \(x \gt -1\) sein. Den Logarithmus allein stellen und als Potenz schreiben:\[ \lg(x + 1) = 2 \]\[ x + 1 = 10^2 \]\[ x = 99 \]Probe: \(4 - \lg(100) = 4 - 2 = 2\)', "menge(*los('4-lg(x+1)', '2', -10, 200))"),
+  t(r'\(\frac{4}{x - 3} = x\)', r'\(\mathbb{L} = \{-1; 4\}\)', r'Definiert für \(x \neq 3\). Mit \(x - 3\) multiplizieren:\[ 4 = x^2 - 3x \]\[ x^2 - 3x - 4 = 0 \]\[ (x - 4)(x + 1) = 0 \]Probe: \(\frac{4}{1} = 4\) und \(\frac{4}{-4} = -1\)', "menge(*los('4/(x-3)', 'x'))"),
+  t(r'\(4 - \lg(x + 1) = 2\)', r'\(\mathbb{L} = \{99\}\)', r'Definiert für \(x \gt -1\). Den Logarithmus allein stellen und als Potenz schreiben:\[ \lg(x + 1) = 2 \]\[ x + 1 = 10^2 \]\[ x = 99 \]Probe: \(4 - \lg(100) = 4 - 2 = 2\)', "menge(*los('4-lg(x+1)', '2', -10, 200))"),
   t(r'\(\sqrt{x + 12} = x\)', r'\(\mathbb{L} = \{4\}\)', r'Quadrieren, das kann Scheinlösungen bringen:\[ x + 12 = x^2 \]\[ x^2 - x - 12 = 0 \]\[ (x - 4)(x + 3) = 0 \]Probe mit \(4\): \(\sqrt{16} = 4\). Probe mit \(-3\): links \(\sqrt{9} = 3\), rechts \(-3\), das ist eine Scheinlösung.', "menge(*los('sqrt(x+12)', 'x'))", schein=[-3]),
  ]),
 
  dict(id='k11', kompetenz='2.1-2', stufe='kern', titel='Links und rechts dasselbe', rechner=False, lernen='p4',
   auftrag='Bestimme die Lösungsmenge.', teile=[
   t(r'\((x + 2)(x - 5) = 3(x + 2)\)', r'\(\mathbb{L} = \{-2; 8\}\)', r'\(x + 2\) ist ein gemeinsamer Faktor. Alles auf eine Seite, dann ausklammern:\[ (x + 2)(x - 5) - 3(x + 2) = 0 \]\[ (x + 2)(x - 8) = 0 \]\[ x = -2 \text{ oder } x = 8 \]', "menge(*los('(x+2)*(x-5)', '3*(x+2)'))"),
-  t(r'\(x \cdot 2^x = 8x\)', r'\(\mathbb{L} = \{0; 3\}\)', r'\[ x \cdot 2^x - 8x = 0 \]\[ x(2^x - 8) = 0 \]\[ x = 0 \text{ oder } 2^x = 8 \]\(2^x = 2^3\) gibt \(x = 3\).', "menge(*los('x*2**x', '8*x', -20, 20))"),
-  t(r'\((x + 2) \cdot \sqrt{x - 1} = 0\)', r'\(\mathbb{L} = \{1\}\)', r'Es muss \(x \geq 1\) sein. Das Produkt ist null für \(x + 2 = 0\) oder \(\sqrt{x - 1} = 0\), also für \(x = -2\) oder \(x = 1\).<br>\(-2\) gehört nicht zur Definitionsmenge und fällt weg.', "menge(*los('(x+2)*sqrt(x-1)'))", schein=[-2]),
+  t(r'\(x \cdot 2^x = 8x\)', r'\(\mathbb{L} = \{0; 3\}\)', r'Teilen durch \(x\) würde die Lösung \(0\) verlieren. Alles auf eine Seite, dann ausklammern:\[ x \cdot 2^x - 8x = 0 \]\[ x(2^x - 8) = 0 \]\[ x = 0 \text{ oder } 2^x = 8 \]\(2^x = 2^3\) gibt \(x = 3\).', "menge(*los('x*2**x', '8*x', -20, 20))"),
+  t(r'\((x + 2) \cdot \sqrt{x - 1} = 0\)', r'\(\mathbb{L} = \{1\}\)', r'Definiert für \(x \geq 1\). Das Produkt ist null für \(x + 2 = 0\) oder \(\sqrt{x - 1} = 0\), also für \(x = -2\) oder \(x = 1\).<br>\(-2\) gehört nicht zur Definitionsmenge und fällt weg.', "menge(*los('(x+2)*sqrt(x-1)'))", schein=[-2]),
  ]),
 
  dict(id='k12', kompetenz='2.1-2', stufe='kern', titel='Fehler finden', rechner=False, lernen='p4',
   auftrag='In jeder Rechnung steckt ein Fehler. Erkläre ihn und gib die richtige Lösungsmenge an.', teile=[
   t(r'\((x - 1)(x + 4) = 14\), also \(x - 1 = 14\) oder \(x + 4 = 14\)', r'Rechts steht nicht null; \(\mathbb{L} = \{-6; 3\}\)', r'Nur wenn ein Produkt null ist, muss ein Faktor null sein. Zuerst ausmultiplizieren:\[ x^2 + 3x - 4 = 14 \]\[ x^2 + 3x - 18 = 0 \]\[ (x - 3)(x + 6) = 0 \]Probe: \(2 \cdot 7 = 14\) und \((-7) \cdot (-2) = 14\)', "menge(*los('(x-1)*(x+4)', '14'))", schein=[15, 10]),
   t(r'\(2 \cdot 3^x = 54\), also \(6^x = 54\)', r'Der Exponent gehört nur zur \(3\); \(\mathbb{L} = \{3\}\)', r'Zuerst durch \(2\) teilen:\[ 3^x = 27 = 3^3 \]\[ x = 3 \]', "(None, menge(*los('2*3**x', '54', -20, 20)))", schein=[math.log(54, 6)]),
-  t(r'\(\sqrt{2x + 13} = x - 1\), also \(2x + 13 = x^2 + 1\)', r'Die rechte Seite ist falsch quadriert; \(\mathbb{L} = \{6\}\)', r'Rechts steht ein Binom: \((x - 1)^2 = x^2 - 2x + 1\).\[ 2x + 13 = x^2 - 2x + 1 \]\[ x^2 - 4x - 12 = 0 \]\[ (x - 6)(x + 2) = 0 \]Probe mit \(6\): \(\sqrt{25} = 5 = 6 - 1\). Probe mit \(-2\): links \(\sqrt{9} = 3\), rechts \(-3\), also eine Scheinlösung.', "menge(*los('sqrt(2*x+13)', 'x-1'))", schein=[-2, 1 + math.sqrt(13)]),
+  t(r'\(\sqrt{2x + 13} = x - 1\), also \(2x + 13 = x^2 + 1\)', r'Die rechte Seite ist falsch quadriert; \(\mathbb{L} = \{6\}\)', r'Rechts steht das Quadrat einer Differenz: \((x - 1)^2 = x^2 - 2x + 1\).\[ 2x + 13 = x^2 - 2x + 1 \]\[ x^2 - 4x - 12 = 0 \]\[ (x - 6)(x + 2) = 0 \]Probe mit \(6\): \(\sqrt{25} = 5 = 6 - 1\). Probe mit \(-2\): links \(\sqrt{9} = 3\), rechts \(-3\), also eine Scheinlösung.', "menge(*los('sqrt(2*x+13)', 'x-1'))", schein=[-2, 1 + math.sqrt(13)]),
  ]),
 
  dict(id='k13', kompetenz='2.1-2', stufe='kern', titel='Stimmt die Lösungsmenge?', rechner=False, lernen='p3',
@@ -362,7 +360,7 @@ AUFGABEN = [
  ]),
 
  dict(id='k18', kompetenz='2.1-2', stufe='kern', titel='Nur bis zur Grundform', rechner=False, lernen='p6',
-  auftrag=r'Forme um, bis eine quadratische Gleichung in der Grundform dasteht, mit möglichst kleinen ganzen Zahlen und positivem \(a\). Lösen musst du sie nicht.', teile=[
+  auftrag=r'Forme um, bis eine quadratische Gleichung in der Grundform dasteht: rechts null, links möglichst kleine ganze Zahlen, vor dem Quadrat eine positive Zahl. Lösen musst du sie nicht.', teile=[
   t(r'\(\frac{x + 2}{x - 1} = \frac{3x}{x + 4}\)', r'\(2x^2 - 9x - 8 = 0\)', r'Mit beiden Nennern multiplizieren:\[ (x + 2)(x + 4) = 3x(x - 1) \]\[ x^2 + 6x + 8 = 3x^2 - 3x \]Alles auf eine Seite:\[ 2x^2 - 9x - 8 = 0 \]', "gleich_null('2*x**2 - 9*x - 8', los('(x+2)/(x-1)', '3*x/(x+4)'), 2)", schein=[(9 + math.sqrt(145)) / 4]),
   t(r'\(3 \cdot 2^{2x + 1} - 2^{x + 2} = 10\), mit \(z = 2^x\)', r'\(3z^2 - 2z - 5 = 0\)', r'Die Exponenten zerlegen: \(2^{2x + 1} = 2 \cdot (2^x)^2 = 2z^2\) und \(2^{x + 2} = 4 \cdot 2^x = 4z\).\[ 6z^2 - 4z = 10 \]\[ 6z^2 - 4z - 10 = 0 \]Durch \(2\) teilen.', "gleich_null('3*x**2 - 2*x - 5', [2**k for k in los('3*2**(2*x+1) - 2**(x+2)', '10', -10, 10)], 1)", schein=[math.log2(5 / 3)], werte=dict(z='5/3')),
   t(r'\(\sqrt{5x - 1} - \sqrt{x + 2} = 1\)', r'\(4x^2 - 9x + 2 = 0\)', r'Eine Wurzel auf die andere Seite bringen, dann zum ersten Mal quadrieren:\[ \sqrt{5x - 1} = 1 + \sqrt{x + 2} \]\[ 5x - 1 = 1 + 2\sqrt{x + 2} + x + 2 \]Die übrige Wurzel allein stellen und durch \(2\) teilen:\[ 2x - 2 = \sqrt{x + 2} \]Zum zweiten Mal quadrieren:\[ 4x^2 - 8x + 4 = x + 2 \]\[ 4x^2 - 9x + 2 = 0 \]', "gleich_null('4*x**2 - 9*x + 2', los('sqrt(5*x-1) - sqrt(x+2)', '1'), 1)", schein=[2]),
@@ -377,7 +375,7 @@ AUFGABEN = [
 
  dict(id='k20', kompetenz='2.1-2', stufe='kern', titel='Buchstaben in der Gleichung', rechner=False, lernen='p9',
   auftrag=r'Löse nach \(x\) auf. \(a\) ist eine positive Zahl.', teile=[
-  t(r'\(ax + 4 = 2x + a^2\), \(a \neq 2\)', r'\(x = a + 2\)', r'\[ ax - 2x = a^2 - 4 \]\[ x(a - 2) = (a + 2)(a - 2) \]Weil \(a \neq 2\) ist, darf man durch \(a - 2\) teilen:\[ x = a + 2 \]', "los('a*x+4', '2*x+a**2', a=a)[0]", werte=dict(x="los('a*x+4', '2*x+a**2', a=a)[0]"), bedingung='abs(a-2) > 0.2'),
+  t(r'\(ax + 4 = 2x + a^2\), \(a \neq 2\)', r'\(x = a + 2\)', r'Alle Summanden mit \(x\) auf eine Seite, dann ausklammern:\[ ax - 2x = a^2 - 4 \]\[ x(a - 2) = (a + 2)(a - 2) \]Weil \(a \neq 2\) ist, darf man durch \(a - 2\) teilen:\[ x = a + 2 \]', "los('a*x+4', '2*x+a**2', a=a)[0]", werte=dict(x="los('a*x+4', '2*x+a**2', a=a)[0]"), bedingung='abs(a-2) > 0.2'),
   t(r'\(x^2 - 2ax = 3a^2\)', r'\(\mathbb{L} = \{-a; 3a\}\)', r'\[ x^2 - 2ax - 3a^2 = 0 \]Zwei Zahlen mit dem Produkt \(-3a^2\) und der Summe \(-2a\) sind \(a\) und \(-3a\):\[ (x + a)(x - 3a) = 0 \]\[ x = -a \text{ oder } x = 3a \]', "menge(*los('x**2-2*a*x', '3*a**2', a=a))", werte=dict(x=['-a', '3*a']), terme=False),
   t(r'\(\sqrt{x + a^2} = x - a\)', r'\(x = 2a + 1\)', r'Quadrieren:\[ x + a^2 = x^2 - 2ax + a^2 \]\[ x^2 - 2ax - x = 0 \]\[ x(x - 2a - 1) = 0 \]Kandidaten sind \(0\) und \(2a + 1\). Probe mit \(0\): links \(\sqrt{a^2} = a\), rechts \(-a\), also eine Scheinlösung.<br>Probe mit \(2a + 1\): links \(\sqrt{a^2 + 2a + 1} = a + 1\), rechts \(2a + 1 - a = a + 1\)', "los('sqrt(x+a**2)', 'x-a', a=a)[0]", werte=dict(x="los('sqrt(x+a**2)', 'x-a', a=a)[0]")),
  ]),
@@ -412,15 +410,14 @@ AUFGABEN = [
  # ══ 2.1-2 Vertiefung und Zusatz ═══════════════════════════════════════════════════════════════════
  dict(id='v2', kompetenz='2.1-2', stufe='vertiefung', titel='Mehrfach dasselbe', rechner=False, lernen='p6',
   auftrag='Bestimme die Lösungsmenge.', teile=[
-  t(r'\(\left(\frac{x + 6}{x}\right)^2 - \frac{x + 6}{x} = 6\)', r'\(\mathbb{L} = \{-2; 3\}\)', r'Es muss \(x \neq 0\) sein. Mit \(u = \frac{x + 6}{x}\):\[ u^2 - u - 6 = 0 \]\[ (u - 3)(u + 2) = 0 \]Zurück zu \(x\), jeweils mit \(x\) multiplizieren:<br>\(x + 6 = 3x\) gibt \(x = 3\), \(x + 6 = -2x\) gibt \(x = -2\).', "menge(*los('((x+6)/x)**2-(x+6)/x', '6'))", werte=dict(u=['3', '-2'])),
+  t(r'\(\left(\frac{x + 6}{x}\right)^2 - \frac{x + 6}{x} = 6\)', r'\(\mathbb{L} = \{-2; 3\}\)', r'Definiert für \(x \neq 0\). Mit \(u = \frac{x + 6}{x}\):\[ u^2 - u - 6 = 0 \]\[ (u - 3)(u + 2) = 0 \]Zurück zu \(x\), jeweils mit \(x\) multiplizieren:<br>\(x + 6 = 3x\) gibt \(x = 3\), \(x + 6 = -2x\) gibt \(x = -2\).', "menge(*los('((x+6)/x)**2-(x+6)/x', '6'))", werte=dict(u=['3', '-2'])),
   t(r'\(x^2 - \sqrt{x^2 - 5} = 7\)', r'\(\mathbb{L} = \{-3; 3\}\)', r'Mit \(u = \sqrt{x^2 - 5}\) ist \(x^2 = u^2 + 5\):\[ u^2 + 5 - u = 7 \]\[ u^2 - u - 2 = 0 \]\[ (u - 2)(u + 1) = 0 \]Eine Wurzel ist nie negativ, darum fällt \(-1\) weg. Aus \(\sqrt{x^2 - 5} = 2\) folgt \(x^2 = 9\).<br>Probe für beide Zahlen: \(9 - \sqrt{4} = 7\)', "menge(*los('x**2-sqrt(x**2-5)', '7'))", werte=dict(u=['2', '-1'])),
-  t(r'\(2 \cdot 3^x - 9 \cdot 3^{-x} = 3\)', r'\(\mathbb{L} = \{1\}\)', r'\(3^{-x} = \frac{1}{3^x}\). Mit \(u = 3^x\):\[ 2u - \frac{9}{u} = 3 \]Mit \(u\) multiplizieren:\[ 2u^2 - 3u - 9 = 0 \]\[ (u - 3)(2u + 3) = 0 \]\(u = -\frac{3}{2}\) fällt weg, eine Potenz von \(3\) ist positiv. \(3^x = 3\) gibt \(x = 1\).', "menge(*los('2*3**x-9*3**(-x)', '3', -10, 10))", werte=dict(u=['3', '-3/2'])),
  ]),
 
  dict(id='v3', kompetenz='2.1-2', stufe='vertiefung', titel='Für jeden Wert von k', rechner=False, lernen='p9',
   auftrag=r'Bestimme die Lösungen in Abhängigkeit von \(k\). Unterscheide alle Fälle, die für \(k \in \mathbb{R}\) möglich sind.', teile=[
-  t(r'\(kx + 20 = 5x + 4k\)', r'\(k \neq 5\): \(x = 4\); \(k = 5\): jede Zahl ist Lösung', r'\[ kx - 5x = 4k - 20 \]\[ (k - 5)x = 4(k - 5) \]Durch \(k - 5\) darf man nur teilen, wenn \(k \neq 5\) ist: \(x = 4\).<br>Für \(k = 5\) steht da \(0 \cdot x = 0\). Das ist für jede Zahl wahr.', "(None, los('k*x+20', '5*x+4*k', k=k)[0], None)", werte=dict(x='4'), bedingung='abs(k-5) > 0.2'),
-  t(r'\(k^2 x - k = 4x + 2\)', r'\(k \neq \pm 2\): \(x = \frac{1}{k - 2}\); \(k = -2\): jede Zahl ist Lösung; \(k = 2\): keine Lösung', r'\[ (k^2 - 4)x = k + 2 \]\[ (k + 2)(k - 2)x = k + 2 \]Für \(k \neq 2\) und \(k \neq -2\) darf man teilen und kürzen:\[ x = \frac{1}{k - 2} \]Für \(k = -2\) steht da \(0 \cdot x = 0\), jede Zahl ist Lösung.<br>Für \(k = 2\) steht links \(0 \cdot x\), also null, und rechts \(4\). Das ist für keine Zahl wahr.', "(None, los('k**2*x-k', '4*x+2', k=k)[0], None, None)", werte=dict(x='1/(k-2)'), bedingung='k > 2.5'),
+  t(r'\(kx + 20 = 5x + 4k\)', r'\(k \neq 5\): \(x = 4\); \(k = 5\): jede Zahl ist Lösung', r'Alle Summanden mit \(x\) auf eine Seite, dann ausklammern:\[ kx - 5x = 4k - 20 \]\[ (k - 5)x = 4(k - 5) \]Durch \(k - 5\) darf man nur teilen, wenn \(k \neq 5\) ist: \(x = 4\).<br>Für \(k = 5\) steht da \(0 \cdot x = 0\). Das ist für jede Zahl wahr.', "(None, los('k*x+20', '5*x+4*k', k=k)[0], None)", werte=dict(x='4'), bedingung='abs(k-5) > 0.2'),
+  t(r'\(k^2 x - k = 4x + 2\)', r'\(k \neq \pm 2\): \(x = \frac{1}{k - 2}\); \(k = -2\): jede Zahl ist Lösung; \(k = 2\): keine Lösung', r'Ordnen und ausklammern:\[ (k^2 - 4)x = k + 2 \]\[ (k + 2)(k - 2)x = k + 2 \]Für \(k \neq 2\) und \(k \neq -2\) darf man teilen und kürzen:\[ x = \frac{1}{k - 2} \]Für \(k = -2\) steht da \(0 \cdot x = 0\), jede Zahl ist Lösung.<br>Für \(k = 2\) steht links \(0 \cdot x\), also null, und rechts \(4\). Das ist für keine Zahl wahr.', "(None, los('k**2*x-k', '4*x+2', k=k)[0], None, None)", werte=dict(x='1/(k-2)'), bedingung='k > 2.5'),
   t(r'\(x^2 + 6x + k = 0\)', r'\(k \lt 9\): \(x = -3 - \sqrt{9 - k}\) oder \(x = -3 + \sqrt{9 - k}\); \(k = 9\): nur \(-3\); sonst keine Lösung', r'Quadratisch ergänzen:\[ x^2 + 6x + 9 = 9 - k \]\[ (x + 3)^2 = 9 - k \]Die rechte Seite entscheidet: positiv gibt zwei Lösungen, null gibt eine, negativ gibt keine.<br>Für \(k \lt 9\) ist \(x + 3 = \pm\sqrt{9 - k}\).', "(None, *los('x**2+6*x+k', k=k), None, None)", werte=dict(x=['-3-sqrt(9-k)', '-3+sqrt(9-k)']), bedingung='k < 8.8'),
   t(r'Für welche \(k\) hat \(9^x - 8 \cdot 3^x = k\) mindestens eine Lösung?', r'\(k \geq -16\)', r'Mit \(u = 3^x\), also \(u \gt 0\):\[ u^2 - 8u = k \]\[ (u - 4)^2 = k + 16 \]Ein Quadrat ist nie negativ, darum gibt es für kleineres \(k\) als \(-16\) keine Lösung.<br>Für \(k \geq -16\) ist \(u = 4 + \sqrt{k + 16}\) positiv, und dazu gehört immer ein \(x\).', "(bereich('k >= -16', 'k'), all((len(los('9**x-8*3**x', 'k', -12, 12, k=z)) > 0) == (z >= -16) for z in (-20, -16.5, -16, -8, -1, 0, 5)))", werte=dict(u='4+sqrt(k+16)', x='log(3, 4+sqrt(k+16))'), bedingung='k > 0', terme=False),
  ]),
@@ -429,12 +426,12 @@ AUFGABEN = [
   auftrag='Begründe ohne Umformen, warum die Gleichung keine Lösung hat.', teile=[
   t(r'\(x^4 + 2^x = 0\)', r'\(\mathbb{L} = \{\,\}\): Die linke Seite ist immer positiv.', r'\(x^4\) ist nie negativ und \(2^x\) ist immer positiv. Die Summe ist also grösser als null.', "menge(*los('x**4+2**x'))", terme=False),
   t(r'\(\sqrt{x - 5} + \sqrt{3 - x} = 1\)', r'\(\mathbb{L} = \{\,\}\): Die Definitionsmenge ist leer.', r'Die erste Wurzel verlangt \(x \geq 5\), die zweite \(x \leq 3\). Beides zugleich geht nicht, man kann keine Zahl einsetzen.', "menge(*los('sqrt(x-5)+sqrt(3-x)', '1'))"),
-  t(r'\(\sqrt{x + 4} + \sqrt{x + 9} = 2\)', r'\(\mathbb{L} = \{\,\}\): Die linke Seite ist immer grösser als \(2\).', r'Es muss \(x \geq -4\) sein. Dann ist \(x + 9 \geq 5\), also ist schon die zweite Wurzel mindestens \(\sqrt{5}\), und \(\sqrt{5} \gt 2\). Die erste Wurzel ist nie negativ.', "menge(*los('sqrt(x+4)+sqrt(x+9)', '2'))"),
+  t(r'\(\sqrt{x + 4} + \sqrt{x + 9} = 2\)', r'\(\mathbb{L} = \{\,\}\): Die linke Seite ist immer grösser als \(2\).', r'Definiert für \(x \geq -4\). Dann ist \(x + 9 \geq 5\), also ist schon die zweite Wurzel mindestens \(\sqrt{5}\), und \(\sqrt{5} \gt 2\). Die erste Wurzel ist nie negativ.', "menge(*los('sqrt(x+4)+sqrt(x+9)', '2'))"),
  ]),
 
  dict(id='z2', kompetenz='2.1-2', stufe='zusatz', titel='Anzahl nach Mass', rechner=False, lernen='p9', bereich=(-3, 3),
   auftrag=r'Gegeben ist die Gleichung \(\sqrt{x + c} = x\) mit einer Zahl \(c\).', teile=[
-  t(r'Für welche \(c\) hat sie zwei Lösungen?', r'\(-\frac{1}{4} \lt c \leq 0\)', r'Es muss \(x \geq 0\) sein, dann ist Quadrieren unbedenklich:\[ x^2 - x - c = 0 \]\[ x = \frac{1 \pm \sqrt{1 + 4c}}{2} \]Zwei verschiedene Zahlen gibt es für \(1 + 4c \gt 0\), also \(c \gt -\frac{1}{4}\). Beide dürfen nicht negativ sein. Die kleinere ist nicht negativ, wenn \(\sqrt{1 + 4c} \leq 1\) ist, also für \(c \leq 0\).',
+  t(r'Für welche \(c\) hat sie zwei Lösungen?', r'\(-\frac{1}{4} \lt c \leq 0\)', r'Eine Wurzel ist nie negativ, darum muss \(x \geq 0\) sein. Für diese Zahlen bringt Quadrieren keine Scheinlösung:\[ x^2 - x - c = 0 \]\[ x = \frac{1 \pm \sqrt{1 + 4c}}{2} \]Zwei verschiedene Zahlen gibt es für \(1 + 4c \gt 0\), also \(c \gt -\frac{1}{4}\). Beide dürfen nicht negativ sein. Die kleinere ist nicht negativ, wenn \(\sqrt{1 + 4c} \leq 1\) ist, also für \(c \leq 0\).',
     "(bereich('-1/4 < c <= 0', 'c'), all((len(los('sqrt(x+c)', 'x', -5, 10, c=z)) == 2) == (-1/4 < z <= 0) for z in (-0.4, -0.3, -0.24, -0.15, 0, 0.1, 2)))", bedingung='-0.25 < c < 0', werte=dict(x=['(1+sqrt(1+4*c))/2', '(1-sqrt(1+4*c))/2'])),
   t(r'Für welche \(c\) hat sie keine Lösung?', r'\(c \lt -\frac{1}{4}\)', r'Für \(1 + 4c \lt 0\) hat schon die quadrierte Gleichung keine Lösung: \(c \lt -\frac{1}{4}\).<br>In allen anderen Fällen ist \(\frac{1 + \sqrt{1 + 4c}}{2}\) positiv und damit eine Lösung.',
     "(bereich('c < -1/4', 'c'), all((len(los('sqrt(x+c)', 'x', -5, 10, c=z)) == 0) == (z < -1/4) for z in (-2, -0.4, -0.3, -0.24, -0.15, 0, 0.1, 2)))", bedingung='c < -0.25', werte=dict(x='1')),
@@ -461,7 +458,7 @@ AUFGABEN = [
 
  dict(id='a4', kompetenz='2.1-2', stufe='anwendung', niveau='mittel', titel='Boot für eine Gruppe', rechner=False, lernen='p7',
   auftrag=r'Eine Gruppe mietet für einen Tag ein Boot. Es kostet \(240\) CHF, alle zahlen gleich viel. Zwei Personen fallen aus, darum zahlt jede übrige Person \(10\) CHF mehr. \(x\) ist die ursprüngliche Anzahl Personen.', teile=[
-  t(r'Stelle eine Gleichung für \(x\) auf und bestimme alle Lösungen.', r'\(\frac{240}{x - 2} = \frac{240}{x} + 10\), \(\mathbb{L} = \{-6; 8\}\)', r'Geplant waren \(\frac{240}{x}\) CHF pro Person. Mit zwei Personen weniger sind es \(\frac{240}{x - 2}\) CHF, das sind \(10\) CHF mehr:\[ \frac{240}{x - 2} = \frac{240}{x} + 10 \]Es muss \(x \neq 0\) und \(x \neq 2\) sein. Mit \(x(x - 2)\) multiplizieren:\[ 240x = 240(x - 2) + 10x(x - 2) \]\[ 0 = 10x^2 - 20x - 480 \]Durch \(10\) teilen:\[ x^2 - 2x - 48 = 0 \]\[ (x - 8)(x + 6) = 0 \]', "(None, menge(*los('240/(x-2)', '240/x + 10')))"),
+  t(r'Stelle eine Gleichung für \(x\) auf und bestimme alle Lösungen.', r'\(\frac{240}{x - 2} = \frac{240}{x} + 10\), \(\mathbb{L} = \{-6; 8\}\)', r'Geplant waren \(\frac{240}{x}\) CHF pro Person. Mit zwei Personen weniger sind es \(\frac{240}{x - 2}\) CHF, das sind \(10\) CHF mehr:\[ \frac{240}{x - 2} = \frac{240}{x} + 10 \]Definiert für \(x \neq 0\) und \(x \neq 2\). Mit \(x(x - 2)\) multiplizieren:\[ 240x = 240(x - 2) + 10x(x - 2) \]\[ 0 = 10x^2 - 20x - 480 \]Durch \(10\) teilen:\[ x^2 - 2x - 48 = 0 \]\[ (x - 8)(x + 6) = 0 \]', "(None, menge(*los('240/(x-2)', '240/x + 10')))"),
   t(r'Wie viele Personen fahren mit, und was zahlt jede?', r'\(6\) Personen, je \(40\) CHF', r'Eine Anzahl ist nicht negativ, \(-6\) passt nicht zur Sache. Geplant waren \(8\) Personen, es fahren \(8 - 2 = 6\) mit.<br>Kontrolle: \(\frac{240}{8} = 30\) und \(\frac{240}{6} = 40\), das sind \(10\) CHF mehr.', "(los('240/(x-2)', '240/x + 10')[1] - 2, 240/(los('240/(x-2)', '240/x + 10')[1] - 2))"),
  ]),
 

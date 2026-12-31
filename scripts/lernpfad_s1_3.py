@@ -22,8 +22,10 @@ Anklicken Aufgaben mit auswahl und Aufgaben, deren Resultate alle «Richtig» od
 """
 from math import log10
 
+from lernpfad_bild import ORANGE, SCHWARZ, figur, kreis, name, schrift, strecke
+
 SEITE = dict(datei='lernpfade/logarithmen.html', nr='1.3', titel='Logarithmen', matrix='s1', nav='s1-3',
-             lead='48 Aufgaben mit 193 Teilaufgaben, von der ersten Umformung bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
+             lead='48 Aufgaben mit 180 Teilaufgaben, von der ersten Umformung bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
                   'Resultat und den ganzen Lösungsweg.',
              vorwissen='Potenzen mit negativen Exponenten und mit Brüchen im Exponenten, zum Beispiel '
                        r'\(2^{-3} = \frac{1}{8}\) und \(9^{\frac{1}{2}} = 3\).',
@@ -31,10 +33,10 @@ SEITE = dict(datei='lernpfade/logarithmen.html', nr='1.3', titel='Logarithmen', 
              kurz=['Begriff und Werte', 'Logarithmengesetze', 'Verschiedene Basen'],
              anwendung='Hier sind die drei Kompetenzen gemischt. Entscheide selbst, was gefragt ist.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[75, 70, 23], vertiefung=[20, 26, 12], zusatz=[10, 20, 10], anwendung=62)
+ZEIT = dict(kern=[65, 80, 30], vertiefung=[20, 26, 12], zusatz=[10, 20, 10], anwendung=62)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
-UMFANG = {('kern', '1.3-1'): 73, ('kern', '1.3-2'): 53, ('kern', '1.3-3'): 20,
-          ('vertiefung', '1.3-1'): 8, ('vertiefung', '1.3-2'): 10, ('vertiefung', '1.3-3'): 5,
+UMFANG = {('kern', '1.3-1'): 62, ('kern', '1.3-2'): 52, ('kern', '1.3-3'): 20,
+          ('vertiefung', '1.3-1'): 7, ('vertiefung', '1.3-2'): 10, ('vertiefung', '1.3-3'): 5,
           ('zusatz', '1.3-1'): 2, ('zusatz', '1.3-2'): 4, ('zusatz', '1.3-3'): 2, ('anwendung', ''): 16}
 OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
 
@@ -49,26 +51,22 @@ def t(text, resultat, loesung, pruefung, **mehr):
 
 def frequenzachse():
     """Logarithmisch geteilte Achse 10 Hz bis 100 kHz: P in der Mitte zwischen 100 Hz und 1 kHz, Q auf dem Teilstrich 4 kHz."""
-    x = lambda f: 22 + 78 * (log10(f) - 1)
-    s = ['<svg class="lpf-bild" viewBox="0 0 360 74" role="img" aria-label="Logarithmisch geteilte Achse von 10 Hz bis 100 kHz. '
-         'Der Punkt P liegt genau in der Mitte zwischen 100 Hz und 1 kHz. Der Punkt Q liegt auf dem dritten Teilstrich nach 1 kHz.">',
-         f'<line x1="{x(10):.1f}" y1="40" x2="{x(1e5):.1f}" y2="40" stroke="#1c1a17" stroke-width="1.4"/>']
+    x = lambda f: 30 + 75 * (log10(f) - 1)
+    teile = [strecke(x(10), 42, x(1e5), 42, SCHWARZ, 1.4)]
     for d in range(1, 6):
         for n in range(1, 10 if d < 5 else 2):
-            f = n * 10 ** d
-            s.append(f'<line x1="{x(f):.1f}" y1="{33 if n == 1 else 36}" x2="{x(f):.1f}" y2="{47 if n == 1 else 44}" '
-                     f'stroke="#1c1a17" stroke-width="{1.4 if n == 1 else 0.8}"/>')
-        s.append(f'<text x="{x(10 ** d):.1f}" y="62" text-anchor="middle" font-size="14" fill="#1c1a17">'
-                 f'{["10 Hz", "100 Hz", "1 kHz", "10 kHz", "100 kHz"][d - 1]}</text>')
-    for name, f in (('P', 10 ** 2.5), ('Q', 4000)):
-        s.append(f'<circle cx="{x(f):.1f}" cy="40" r="4" fill="#b85c00"/>'
-                 f'<text x="{x(f):.1f}" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#b85c00">{name}</text>')
-    return ''.join(s) + '</svg>'
+            f, h = n * 10 ** d, 10 if n == 1 else 6
+            teile.append(strecke(x(f), 42 - h, x(f), 42 + h, SCHWARZ, 1.4 if n == 1 else 0.8))
+        teile.append(schrift(x(10 ** d), 70, ['10 Hz', '100 Hz', '1 kHz', '10 kHz', '100 kHz'][d - 1], SCHWARZ, 16))
+    for p, f in (('P', 10 ** 2.5), ('Q', 4000)):
+        teile += [kreis(x(f), 42, 3.4, ORANGE, 1, ORANGE), name(x(f), 26, p, ORANGE, 18)]
+    return figur('Logarithmisch geteilte Achse von 10 Hz bis 100 kHz. Der Punkt P liegt genau in der Mitte zwischen 100 Hz und 1 kHz. '
+                 'Der Punkt Q liegt auf dem dritten Teilstrich nach 1 kHz.', 360, 80, *teile)
 
 
 AUFGABEN = [
 
- # ══ 1.3-1 Begriff und Werte: Kern (14 Aufgaben, 73 Teile) ═════════════════════════════════════════
+ # ══ 1.3-1 Begriff und Werte: Kern (14 Aufgaben, 62 Teile) ═════════════════════════════════════════
  dict(id='k1', kompetenz='1.3-1', stufe='kern', titel='Aussagen prüfen', rechner=False, lernen='p3',
   auftrag='Richtig oder falsch? Begründe oder nenne ein Gegenbeispiel.', teile=[
   t(r'\(\log_7(12)\) ist der Exponent, mit dem man \(7\) potenzieren muss, um \(12\) zu erhalten.', 'Richtig',
@@ -98,7 +96,6 @@ AUFGABEN = [
  dict(id='k3', kompetenz='1.3-1', stufe='kern', titel='Zurück übersetzen', rechner=False, lernen='p2',
   auftrag='Schreib als Potenzgleichung.', teile=[
   t(r'\(\log_7(49) = 2\)', r'\(7^2 = 49\)', r'Die Basis \(7\) bleibt Basis, der Wert \(2\) ist der Exponent.', 'gleich(log(7, 49), 2)'),
-  t(r'\(\log_3\!\left(\frac{1}{243}\right) = -5\)', r'\(3^{-5} = \frac{1}{243}\)', r'Basis \(3\), Exponent \(-5\).', 'gleich(log(3, 1/243), -5)'),
   t(r'\(\log_{49}(7) = \frac{1}{2}\)', r'\(49^{\frac{1}{2}} = 7\)', r'Basis \(49\), Exponent \(\frac{1}{2}\). Das ist die Wurzel: \(\sqrt{49} = 7\).', 'gleich(log(49, 7), 1/2)'),
   t(r'\(\log_{0.5}(0.125) = 3\)', r'\(0.5^3 = 0.125\)', r'Auch eine Basis zwischen \(0\) und \(1\) bleibt Basis.', 'gleich(log(0.5, 0.125), 3)'),
   t(r'\(\ln(x) = 2.5\)', r'\(x = e^{2.5}\)', r'\(\ln\) hat die Basis \(e\), der Exponent ist \(2.5\).', 'e**2.5'),
@@ -110,13 +107,11 @@ AUFGABEN = [
   t(r'\(\log_2(256)\)', r'\(8\)', r'\(2^8 = 256\)', 'log(2, 256)'),
   t(r'\(\log_{17}(17)\)', r'\(1\)', r'\(17^1 = 17\)', 'log(17, 17)'),
   t(r'\(\log_{12}(1)\)', r'\(0\)', r'\(12^0 = 1\)', 'log(12, 1)'),
-  t(r'\(\log_{20}(8000)\)', r'\(3\)', r'\(20^3 = 2^3 \cdot 10^3 = 8000\)', 'log(20, 8000)'),
  ]),
 
  dict(id='k5', kompetenz='1.3-1', stufe='kern', titel='Brüche im Logarithmus', rechner=False, lernen='p1',
   auftrag='Bestimme den Wert.', teile=[
   t(r'\(\log_6\!\left(\frac{1}{36}\right)\)', r'\(-2\)', r'\(6^{-2} = \frac{1}{6^2} = \frac{1}{36}\)', 'log(6, 1/36)'),
-  t(r'\(\log_4\!\left(\frac{1}{256}\right)\)', r'\(-4\)', r'\(4^{-4} = \frac{1}{4^4} = \frac{1}{256}\)', 'log(4, 1/256)'),
   t(r'\(\log_{20}(0.05)\)', r'\(-1\)', r'\(0.05 = \frac{5}{100} = \frac{1}{20} = 20^{-1}\)', 'log(20, 0.05)'),
   t(r'\(\log_{\frac{1}{2}}\!\left(\frac{1}{32}\right)\)', r'\(5\)', r'\(\left(\frac{1}{2}\right)^5 = \frac{1}{32}\)', 'log(1/2, 1/32)'),
   t(r'\(\log_{\frac{1}{3}}(81)\)', r'\(-4\)', r'Der negative Exponent kehrt den Bruch um: \(\left(\frac{1}{3}\right)^{-4} = 3^4 = 81\)', 'log(1/3, 81)'),
@@ -126,7 +121,6 @@ AUFGABEN = [
   auftrag='Bestimme den Wert.', teile=[
   t(r'\(\lg(10^{12})\)', r'\(12\)', r'Gefragt ist der Exponent zur Basis \(10\), und der steht schon da.', 'lg(10**12)'),
   t(r'\(\lg(0.0000001)\)', r'\(-7\)', r'Die \(1\) steht an der siebten Stelle nach dem Punkt: \(0.0000001 = 10^{-7}\).', 'lg(0.0000001)'),
-  t(r'\(\lg\!\left(\frac{1}{10\,000}\right)\)', r'\(-4\)', r'\(\frac{1}{10\,000} = \frac{1}{10^4} = 10^{-4}\)', 'lg(1/10000)'),
   t(r'\(\lg\!\left(\sqrt[3]{10}\right)\)', r'\(\frac{1}{3}\)', r'\(\sqrt[3]{10} = 10^{\frac{1}{3}}\)', 'lg(wurzel(3, 10))'),
   t(r'\(\lg(0.1^6)\)', r'\(-6\)', r'\(0.1^6 = (10^{-1})^6 = 10^{-6}\)', 'lg(0.1**6)'),
  ]),
@@ -135,7 +129,6 @@ AUFGABEN = [
   auftrag='Bestimme den Wert.', teile=[
   t(r'\(\ln(e^8)\)', r'\(8\)', r'\(\ln\) fragt nach dem Exponenten zur Basis \(e\).', 'ln(e**8)'),
   t(r'\(\ln\!\left(\frac{1}{e}\right)\)', r'\(-1\)', r'\(\frac{1}{e} = e^{-1}\)', 'ln(1/e)'),
-  t(r'\(\ln(e^{-0.4})\)', r'\(-0.4\)', r'Der Exponent zur Basis \(e\) steht schon da.', 'ln(e**-0.4)'),
   t(r'\(\ln\!\left(\sqrt[3]{e}\right)\)', r'\(\frac{1}{3}\)', r'\(\sqrt[3]{e} = e^{\frac{1}{3}}\)', 'ln(wurzel(3, e))'),
   t(r'\(\ln\!\left(\frac{1}{\sqrt[4]{e}}\right)\)', r'\(-\frac{1}{4}\)', r'\(\frac{1}{\sqrt[4]{e}} = \frac{1}{e^{\frac{1}{4}}} = e^{-\frac{1}{4}}\)', 'ln(1/wurzel(4, e))'),
  ]),
@@ -144,7 +137,6 @@ AUFGABEN = [
   auftrag='Bestimme den Wert als Bruch.', teile=[
   t(r'\(\log_{25}(5)\)', r'\(\frac{1}{2}\)', r'\(25^{\frac{1}{2}} = \sqrt{25} = 5\)', 'log(25, 5)'),
   t(r'\(\log_{125}(5)\)', r'\(\frac{1}{3}\)', r'\(125^{\frac{1}{3}} = \sqrt[3]{125} = 5\)', 'log(125, 5)'),
-  t(r'\(\log_{64}(2)\)', r'\(\frac{1}{6}\)', r'\(2^6 = 64\), also \(64^{\frac{1}{6}} = \sqrt[6]{64} = 2\)', 'log(64, 2)'),
   t(r'\(\log_{1\,000\,000}(10)\)', r'\(\frac{1}{6}\)', r'\(1\,000\,000 = 10^6\), also \(1\,000\,000^{\frac{1}{6}} = 10\)', 'log(1000000, 10)'),
  ]),
 
@@ -153,7 +145,6 @@ AUFGABEN = [
   t(r'\(\log_{16}(32)\)', r'\(\frac{5}{4}\)',
     r'Ansatz: \(16^x = 32\). Beide Zahlen sind Potenzen von \(2\):\[ 2^{4x} = 2^5 \]\[ 4x = 5 \]\[ x = \frac{5}{4} \]', 'log(16, 32)', werte=dict(x='log(16, 32)')),
   t(r'\(\log_{81}\!\left(\frac{1}{9}\right)\)', r'\(-\frac{1}{2}\)', r'\(81^{\frac{1}{2}} = 9\), der Kehrwert braucht den negativen Exponenten: \(81^{-\frac{1}{2}} = \frac{1}{9}\)', 'log(81, 1/9)'),
-  t(r'\(\log_{32}\!\left(\frac{1}{2}\right)\)', r'\(-\frac{1}{5}\)', r'\(32^{\frac{1}{5}} = 2\), der Kehrwert braucht den negativen Exponenten: \(32^{-\frac{1}{5}} = \frac{1}{2}\)', 'log(32, 1/2)'),
   t(r'\(\log_{\frac{1}{9}}(27)\)', r'\(-\frac{3}{2}\)',
     r'Ansatz: \(\left(\frac{1}{9}\right)^x = 27\). Beide Zahlen sind Potenzen von \(3\):\[ 3^{-2x} = 3^3 \]\[ -2x = 3 \]\[ x = -\frac{3}{2} \]', 'log(1/9, 27)', werte=dict(x='log(1/9, 27)')),
  ]),
@@ -161,7 +152,6 @@ AUFGABEN = [
  dict(id='k9', kompetenz='1.3-1', stufe='kern', titel='Buchstaben als Basis', rechner=False, lernen='p3',
   auftrag=r'Bestimme den Wert. Es gilt \(a \gt 0\) und \(a \neq 1\).', teile=[
   t(r'\(\log_a(a^6)\)', r'\(6\)', r'Gefragt ist der Exponent, der aus \(a\) die Zahl \(a^6\) macht.', 'log(a, a**6)'),
-  t(r'\(\log_a\!\left(\frac{1}{a^4}\right)\)', r'\(-4\)', r'\(\frac{1}{a^4} = a^{-4}\)', 'log(a, 1/a**4)'),
   t(r'\(\log_a\!\left(\sqrt[3]{a^2}\right)\)', r'\(\frac{2}{3}\)', r'\(\sqrt[3]{a^2} = a^{\frac{2}{3}}\)', 'log(a, wurzel(3, a**2))'),
   t(r'\(\log_a\!\left(a^2 \cdot \sqrt{a}\right)\)', r'\(\frac{5}{2}\)', r'Als eine einzige Potenz schreiben: \(a^2 \cdot a^{\frac{1}{2}} = a^{\frac{5}{2}}\)', 'log(a, a**2*sqrt(a))'),
   t(r'\(\log_a\!\left(\frac{1}{a^{-7}}\right)\)', r'\(7\)', r'\(\frac{1}{a^{-7}} = a^7\)', 'log(a, 1/a**-7)'),
@@ -184,7 +174,6 @@ AUFGABEN = [
   auftrag=r'Bestimme \(x\).', teile=[
   t(r'\(\log_{15}(x) = 2\)', r'\(x = 225\)', r'\(x = 15^2 = 225\)', '15**2'),
   t(r'\(\lg(x) = -9\)', r'\(x = 0.000000001\)', r'\(x = 10^{-9} = 0.000000001\)', '10**-9'),
-  t(r'\(\log_8(x) = -2\)', r'\(x = \frac{1}{64}\)', r'\(x = 8^{-2} = \frac{1}{8^2} = \frac{1}{64}\)', '8**-2'),
   t(r'\(\log_{144}(x) = \frac{1}{2}\)', r'\(x = 12\)', r'\(x = 144^{\frac{1}{2}} = \sqrt{144} = 12\)', '144**0.5'),
   t(r'\(\log_{\frac{1}{2}}(x) = -6\)', r'\(x = 64\)', r'\(x = \left(\frac{1}{2}\right)^{-6} = 2^6 = 64\)', '(1/2)**-6'),
  ]),
@@ -192,11 +181,10 @@ AUFGABEN = [
  dict(id='k12', kompetenz='1.3-1', stufe='kern', titel='Unbekannte als Basis', rechner=False, lernen='p2',
   auftrag=r'Bestimme \(x\).', teile=[
   t(r'\(\log_x(400) = 2\)', r'\(x = 20\)', r'\(x^2 = 400\), also \(x = 20\). Die Lösung \(-20\) fällt weg, eine Basis ist positiv.', 'wurzel(2, 400)'),
-  t(r'\(\log_x(11) = 1\)', r'\(x = 11\)', r'\(x^1 = 11\)', '11'),
   t(r'\(\log_x(216) = 3\)', r'\(x = 6\)', r'\(x^3 = 216\), also \(x = \sqrt[3]{216} = 6\)', 'wurzel(3, 216)'),
   t(r'\(\log_x(6) = \frac{1}{2}\)', r'\(x = 36\)', r'\(x^{\frac{1}{2}} = \sqrt{x} = 6\), also \(x = 6^2 = 36\)', '6**2'),
   t(r'\(\log_x\!\left(\frac{1}{16}\right) = -2\)', r'\(x = 4\)', r'\(x^{-2} = \frac{1}{x^2} = \frac{1}{16}\), also \(x^2 = 16\) und \(x = 4\). Die Basis ist positiv.', '(1/16)**(-1/2)'),
-  t(r'\(\log_x\!\left(\frac{1}{1000}\right) = 3\)', r'\(x = \frac{1}{10}\)', r'\(x^3 = \frac{1}{1000} = \left(\frac{1}{10}\right)^3\)', 'wurzel(3, 1/1000)'),
+  t(r'\(\log_x(1000) = \frac{3}{2}\)', r'\(x = 100\)', r'\(x^{\frac{3}{2}} = 1000\). Beide Seiten mit \(\frac{2}{3}\) potenzieren, dann hat \(x\) den Exponenten \(1\):\[ x = 1000^{\frac{2}{3}} = \left(\sqrt[3]{1000}\right)^2 \]\[ = 10^2 = 100 \]', '1000**(2/3)'),
  ]),
 
  dict(id='k13', kompetenz='1.3-1', stufe='kern', titel='Mit dem Rechner', rechner=True, lernen='p4',
@@ -204,12 +192,11 @@ AUFGABEN = [
   t(r'\(\lg(75)\)', r'\(1.875\)', r'Der Zehnerlogarithmus \(\lg\) heisst auf dem Rechner log.<br>[[log(75)|1.875061263]]', 'lg(75)'),
   t(r'\(\ln(75)\)', r'\(4.317\)', r'[[ln(75)|4.317488114]]', 'ln(75)'),
   t(r'\(\lg(0.036)\)', r'\(-1.444\)', r'[[log(0.036)|-1.443697499]]<br>Negativ, weil \(0.036 \lt 1\) ist.', 'lg(0.036)'),
-  t(r'\(\ln(0.6)\)', r'\(-0.511\)', r'[[ln(0.6)|-0.5108256238]]', 'ln(0.6)'),
   t(r'\(\lg(4.2 \cdot 10^{15})\)', r'\(15.623\)', r'[[log(4.2×10^15)|15.62324929]]<br>Die Zahl liegt zwischen \(10^{15}\) und \(10^{16}\), der Wert zwischen \(15\) und \(16\).', 'lg(4.2e15)'),
   t(r'\(\ln(-8)\)', 'nicht definiert', r'Der Rechner meldet einen Fehler: \(e^x\) ist immer positiv und wird nie \(-8\).', "undefiniert('ln(-8)')"),
  ]),
 
- # ══ 1.3-1 Vertiefung (3 Aufgaben, 8 Teile) ════════════════════════════════════════════════════════
+ # ══ 1.3-1 Vertiefung (3 Aufgaben, 7 Teile) ════════════════════════════════════════════════════════
  dict(id='v2', kompetenz='1.3-1', stufe='vertiefung', titel='Der Grösse nach', rechner=False, lernen='p4',
   auftrag='Ordne die Zahlen aufsteigend.', teile=[
   t(r'\(4\); \(\log_2(30)\); \(2\); \(\log_5(90)\); \(\lg(4000)\); \(3\)',
@@ -235,9 +222,6 @@ AUFGABEN = [
   t(r'\(5^{2 + \log_5(4)}\)', r'\(100\)',
     r'Eine Summe im Exponenten gehört zu einem Produkt:\[ 5^{2 + \log_5(4)} = 5^2 \cdot 5^{\log_5(4)} \]\(\log_5(4)\) ist der Exponent, der aus \(5\) die Zahl \(4\) macht:\[ 25 \cdot 4 = 100 \]',
     '5**(2 + log(5, 4))'),
-  t(r'\(9^{\log_3(4)}\)', r'\(16\)',
-    r'Die Basis zuerst als Potenz von \(3\) schreiben:\[ 9^{\log_3(4)} = \left(3^2\right)^{\log_3(4)} \]Die Reihenfolge der Exponenten darf man tauschen:\[ \left(3^{\log_3(4)}\right)^2 = 4^2 = 16 \]',
-    '9**log(3, 4)'),
  ]),
 
  dict(id='v4', kompetenz='1.3-1', stufe='vertiefung', titel='Erlaubte Zahlen', rechner=False, lernen='p3',
@@ -263,7 +247,7 @@ AUFGABEN = [
     r'\[ a^{2x} = a^{1 + \frac{1}{n}} \]\[ 2x = 1 + \frac{1}{n} = \frac{n + 1}{n} \]\[ x = \frac{n + 1}{2n} \]', 'log(a**2, a*wurzel(n, a))', werte=dict(x='log(a**2, a*wurzel(n, a))')),
  ]),
 
- # ══ 1.3-2 Logarithmengesetze: Kern (11 Aufgaben, 53 Teile) ═════════════════════════════════════════
+ # ══ 1.3-2 Logarithmengesetze: Kern (11 Aufgaben, 52 Teile) ═════════════════════════════════════════
  dict(id='k14', kompetenz='1.3-2', stufe='kern', titel='Aussagen prüfen', rechner=False, lernen='p7',
   auftrag=r'Gilt die Aussage für alle \(u, v \gt 0\) mit \(u \gt v\)? Begründe oder nenne ein Gegenbeispiel.', teile=[
   t(r'\(\lg(u) \cdot \lg(v) = \lg(u \cdot v)\)', 'Falsch',
@@ -292,6 +276,7 @@ AUFGABEN = [
     r'\(\sqrt{e^7} = e^{\frac{7}{2}}\) und \(\frac{1}{e} = e^{-1}\):\[ \frac{7}{2} - 1 = \frac{5}{2} \]', 'ln(sqrt(e**7)) + ln(1/e)'),
   t(r'\(\log_2\!\left(\sqrt[3]{32}\right) \cdot \log_{12}(1728)\)', r'\(5\)',
     r'\(\sqrt[3]{32} = 2^{\frac{5}{3}}\) und \(1728 = 12^3\):\[ \frac{5}{3} \cdot 3 = 5 \]Für ein Produkt von zwei Logarithmen gibt es kein Gesetz. Darum zuerst die Werte bestimmen.', 'log(2, wurzel(3, 32))*log(12, 1728)'),
+  t(r'\(4^{\log_2(7)}\)', r'\(49\)', r'\(4\) ist \(2^2\), und die Reihenfolge der Exponenten darf man tauschen:\[ \left(2^2\right)^{\log_2(7)} = \left(2^{\log_2(7)}\right)^2 \]\(\log_2(7)\) ist der Exponent, der aus \(2\) die Zahl \(7\) macht:\[ 7^2 = 49 \]', '4**log(2, 7)'),
  ]),
 
  dict(id='k17', kompetenz='1.3-2', stufe='kern', titel='Zuordnen: Was ist gleich gross?', rechner=False, lernen='p7',
@@ -309,21 +294,22 @@ AUFGABEN = [
   t(r'\(\lg\!\left(\frac{x}{8}\right)\)', r'\(\lg(x) - \lg(8)\)', r'Der Logarithmus eines Quotienten ist die Differenz: Zähler minus Nenner. Auch \(\lg(x) - 3\lg(2)\) ist richtig.', 'lg(x/8)'),
   t(r'\(\ln(y^4)\)', r'\(4\ln(y)\)', r'Der Exponent kommt als Faktor nach vorne.', 'ln(y**4)'),
   t(r'\(\log_2(8xy)\)', r'\(3 + \log_2(x) + \log_2(y)\)', r'Aus dem Produkt wird eine Summe:\[ \log_2(8) + \log_2(x) + \log_2(y) \]Darin ist \(\log_2(8) = 3\).', 'log(2, 8*x*y)'),
-  t(r'\(\lg(x^2 z^5)\)', r'\(2\lg(x) + 5\lg(z)\)', r'Zuerst das Produkt, dann die Exponenten: \(\lg(x^2) + \lg(z^5) = 2\lg(x) + 5\lg(z)\)', 'lg(x**2*z**5)'),
-  t(r'\(\ln\!\left(\frac{x^3}{2y}\right)\)', r'\(3\ln(x) - \ln(2) - \ln(y)\)',
+  t(r'\(\displaystyle \ln\!\left(\frac{x^3}{2y}\right)\)', r'\(3\ln(x) - \ln(2) - \ln(y)\)',
     r'Der ganze Nenner wird abgezogen, darum die Klammer:\[ \ln(x^3) - \left(\ln(2) + \ln(y)\right) \]\[ = 3\ln(x) - \ln(2) - \ln(y) \]', 'ln(x**3/(2*y))'),
   t(r'\(\lg\!\left(\sqrt{x^3 y}\right)\)', r'\(\frac{3}{2}\lg(x) + \frac{1}{2}\lg(y)\)',
     r'Die Wurzel als Potenz schreiben, der Exponent gilt für das ganze Produkt:\[ \lg\!\left(\left(x^3 y\right)^{\frac{1}{2}}\right) = \frac{1}{2}\lg(x^3 y) \]'
     r'\[ = \frac{1}{2}\left(3\lg(x) + \lg(y)\right) \]\[ = \frac{3}{2}\lg(x) + \frac{1}{2}\lg(y) \]', 'lg(sqrt(x**3*y))'),
+  t(r'\(\displaystyle \ln\!\left(\frac{\sqrt{x + 2}}{x^3}\right)\)', r'\(\frac{1}{2}\ln(x + 2) - 3\ln(x)\)',
+    r'Der Quotient wird zur Differenz, die Exponenten kommen nach vorne:\[ \ln\!\left((x + 2)^{\frac{1}{2}}\right) - \ln(x^3) \]\[ = \frac{1}{2}\ln(x + 2) - 3\ln(x) \]In \(\ln(x + 2)\) steht eine Summe. Dafür gibt es kein Gesetz, hier ist Schluss.', 'ln(sqrt(x + 2)/x**3)'),
  ]),
 
  dict(id='k19', kompetenz='1.3-2', stufe='kern', titel='Zusammenfassen', rechner=False, lernen='p8',
   auftrag='Schreib als einen einzigen Logarithmus. Alle Variablen sind positiv.', teile=[
   t(r'\(\lg(3) + \lg(x)\)', r'\(\lg(3x)\)', r'Aus der Summe wird ein Produkt in der Klammer.', 'lg(3) + lg(x)'),
   t(r'\(\ln(20) - \ln(4)\)', r'\(\ln(5)\)', r'Aus der Differenz wird ein Quotient: \(\ln\!\left(\frac{20}{4}\right) = \ln(5)\)', 'ln(20) - ln(4)'),
-  t(r'\(6\log_2(x)\)', r'\(\log_2(x^6)\)', r'Der Faktor wird zum Exponenten in der Klammer.', '6*log(2, x)'),
   t(r'\(\lg(x) + \lg(y) - \lg(6)\)', r'\(\lg\!\left(\frac{xy}{6}\right)\)', r'Was addiert wird, kommt in den Zähler; was abgezogen wird, in den Nenner.', 'lg(x) + lg(y) - lg(6)'),
-  t(r'\(2\ln(x) + 3\ln(y)\)', r'\(\ln(x^2 y^3)\)', r'Zuerst die Faktoren in die Exponenten, dann das Produkt: \(\ln(x^2) + \ln(y^3) = \ln(x^2 y^3)\)', '2*ln(x) + 3*ln(y)'),
+  t(r'\(2\ln(x) + 3\ln(y)\)', r'\(\ln(x^2 y^3)\)', r'Zuerst wird jeder Faktor zum Exponenten in der Klammer, dann das Produkt bilden: \(\ln(x^2) + \ln(y^3) = \ln(x^2 y^3)\)', '2*ln(x) + 3*ln(y)'),
+  t(r'\(\log_2(x + y) + \log_2(x - y)\) für \(x \gt y\)', r'\(\log_2(x^2 - y^2)\)', r'Die Klammern werden multipliziert, nicht addiert. Es entsteht die dritte binomische Formel:\[ \log_2\!\left((x + y)(x - y)\right) = \log_2(x^2 - y^2) \]', 'log(2, x + y) + log(2, x - y)', bedingung='x > y'),
   t(r'\(4\log_3(a) - \log_3(b) - \log_3(c)\)', r'\(\log_3\!\left(\frac{a^4}{bc}\right)\)', r'Beide abgezogenen Logarithmen kommen in den Nenner:\[ \log_3(a^4) - \left(\log_3(b) + \log_3(c)\right) \]\[ = \log_3(a^4) - \log_3(bc) = \log_3\!\left(\frac{a^4}{bc}\right) \]', '4*log(3, a) - log(3, b) - log(3, c)'),
   t(r'\(\frac{3}{4}\lg(x) - \frac{1}{2}\lg(y)\)', r'\(\lg\!\left(\frac{\sqrt[4]{x^3}}{\sqrt{y}}\right)\)',
     r'Zuerst die Faktoren in die Exponenten:\[ \lg\!\left(x^{\frac{3}{4}}\right) - \lg\!\left(y^{\frac{1}{2}}\right) \]Dann den Quotienten bilden, gebrochene Exponenten sind Wurzeln:\[ \lg\!\left(\frac{x^{\frac{3}{4}}}{y^{\frac{1}{2}}}\right) = \lg\!\left(\frac{\sqrt[4]{x^3}}{\sqrt{y}}\right) \]', '3/4*lg(x) - 1/2*lg(y)'),
@@ -338,21 +324,19 @@ AUFGABEN = [
     r'Zuerst ausmultiplizieren, dann gleiche Logarithmen zusammenzählen:\[ 2\lg(x) - 6\lg(y) + 7\lg(y) \]\[ = 2\lg(x) + \lg(y) = \lg(x^2 y) \]', '2*(lg(x) - 3*lg(y)) + 7*lg(y)'),
   t(r'\(\log_a(x^2 y) - 2\left(\log_a(x) - 1\right)\)', r'\(\log_a(a^2 y)\)',
     r'Zerlegen und ausmultiplizieren. Das Minus gilt für die ganze Klammer:\[ 2\log_a(x) + \log_a(y) - 2\log_a(x) + 2 \]\[ = \log_a(y) + 2 \]Die Zahl \(2\) als Logarithmus zur Basis \(a\) schreiben, \(2 = \log_a(a^2)\):\[ \log_a(y) + \log_a(a^2) = \log_a(a^2 y) \]', 'log(a, x**2*y) - 2*(log(a, x) - 1)'),
-  t(r'\(\log_{11}(121) \cdot \left(\lg(x) + 4\lg(y) - 2\lg(xy)\right) + 3\lg(xy)\)', r'\(\lg(x y^7)\)',
-    r'Mit \(\lg(xy) = \lg(x) + \lg(y)\) wird die Klammer zu \(-\lg(x) + 2\lg(y)\). Dazu ist \(\log_{11}(121) = 2\):\[ 2\left(-\lg(x) + 2\lg(y)\right) + 3\left(\lg(x) + \lg(y)\right) \]\[ = \lg(x) + 7\lg(y) = \lg(x y^7) \]', 'log(11, 121)*(lg(x) + 4*lg(y) - 2*lg(x*y)) + 3*lg(x*y)'),
   t(r'\(\frac{1}{2}\left(\log_a(x^4 y) - 3\right) - \left(\log_a\!\left(\sqrt{y}\right) - \frac{1}{2}\right)\)', r'\(\log_a\!\left(\frac{x^2}{a}\right)\)',
     r'Die Logarithmen zerlegen und ausmultiplizieren:\[ 2\log_a(x) + \frac{1}{2}\log_a(y) - \frac{3}{2} - \frac{1}{2}\log_a(y) + \frac{1}{2} \]\[ = 2\log_a(x) - 1 \]'
     r'Mit \(1 = \log_a(a)\) folgt:\[ \log_a(x^2) - \log_a(a) = \log_a\!\left(\frac{x^2}{a}\right) \]', '(log(a, x**4*y) - 3)/2 - (log(a, sqrt(y)) - 1/2)'),
  ]),
 
  dict(id='k20b', kompetenz='1.3-2', stufe='kern', titel='Zwei Werte sind bekannt', rechner=False, lernen='p8',
-  auftrag=r'Es gilt \(\log_a(x) = 4\) und \(\log_a(y) = -3\). Bestimme den Wert.', teile=[
+  auftrag=r'In a) bis d) gilt \(\log_a(x) = 4\) und \(\log_a(y) = -3\). Bestimme den Wert.', teile=[
   t(r'\(\log_a(xy)\)', r'\(1\)', r'\(\log_a(xy) = \log_a(x) + \log_a(y) = 4 + (-3) = 1\)', 'log(a, a**4*a**-3)', werte=dict(x='a**4', y='a**-3')),
   t(r'\(\log_a\!\left(\frac{x^2}{y}\right)\)', r'\(11\)', r'\[ 2\log_a(x) - \log_a(y) = 2 \cdot 4 - (-3) = 11 \]', 'log(a, (a**4)**2/a**-3)', werte=dict(x='a**4', y='a**-3')),
-  t(r'\(\log_a\!\left(\sqrt{x} \cdot y\right)\)', r'\(-1\)', r'\[ \frac{1}{2}\log_a(x) + \log_a(y) = 2 - 3 = -1 \]', 'log(a, sqrt(a**4)*a**-3)', werte=dict(x='a**4', y='a**-3')),
   t(r'\(\log_a\!\left(\frac{a}{x y^2}\right)\)', r'\(3\)', r'Im Zähler steht die Basis, \(\log_a(a) = 1\):\[ 1 - \log_a(x) - 2\log_a(y) = 1 - 4 + 6 = 3 \]', 'log(a, a/(a**4*(a**-3)**2))', werte=dict(x='a**4', y='a**-3')),
-  t(r'\(\frac{\log_a(x)}{\log_a(y)}\)', r'\(-\frac{4}{3}\)', r'Hier steht ein Quotient von zwei Logarithmen, kein Logarithmus eines Quotienten. Die Werte direkt einsetzen:\[ \frac{4}{-3} = -\frac{4}{3} \]'
+  t(r'\(\displaystyle \frac{\log_a(x)}{\log_a(y)}\)', r'\(-\frac{4}{3}\)', r'Hier steht ein Quotient von zwei Logarithmen, kein Logarithmus eines Quotienten. Die Werte direkt einsetzen:\[ \frac{4}{-3} = -\frac{4}{3} \]'
     r'\(\log_a\!\left(\frac{x}{y}\right)\) wäre dagegen \(4 - (-3) = 7\).', 'log(a, a**4)/log(a, a**-3)', werte=dict(x='a**4', y='a**-3')),
+  t(r'\(\log_2(u - v)\) für \(\log_2(u) = 6\) und \(\log_2(v) = 5\)', r'\(5\)', r'Für den Logarithmus einer Differenz gibt es kein Gesetz. Darum zuerst \(u\) und \(v\) bestimmen: \(u = 2^6 = 64\) und \(v = 2^5 = 32\).\[ \log_2(64 - 32) = \log_2(32) = 5 \]', 'log(2, 2**6 - 2**5)', werte=dict(u='2**6', v='2**5')),
  ]),
 
  dict(id='k20c', kompetenz='1.3-2', stufe='kern', titel='Ohne Logarithmustaste', rechner=False, lernen='p8',
@@ -368,7 +352,7 @@ AUFGABEN = [
   t(r'\(\lg(\square) + \lg(5x) = \lg(20x^3)\)', r'\(4x^2\)', r'Die Summe gehört zum Produkt, also \(\square \cdot 5x = 20x^3\). Teilen durch \(5x\):\[ \frac{20x^3}{5x} = 4x^2 \]', '20*x**3/(5*x)'),
   t(r'\(3\log_7(\square) = \log_7(8y^6)\)', r'\(2y^2\)', r'Der Faktor \(3\) gehört in den Exponenten: \(\square^3 = 8y^6\). Dritte Wurzel ziehen:\[ \sqrt[3]{8y^6} = 2y^2 \]', 'wurzel(3, 8*y**6)'),
   t(r'\(\ln(x^4 y) - \ln(\square) = \ln(x y^3)\)', r'\(\frac{x^3}{y^2}\)', r'Die Differenz gehört zum Quotienten: \(x^4 y\) geteilt durch \(\square\) gibt \(x y^3\). Also:\[ \frac{x^4 y}{x y^3} = \frac{x^3}{y^2} \]', 'x**4*y/(x*y**3)'),
-  t(r'\(2\log_5(\square) + \log_5(y) = \log_5(49x^6 y^5)\)', r'\(7x^3 y^2\)', r'Es gilt \(\square^2 \cdot y = 49x^6 y^5\), also \(\square^2 = 49x^6 y^4\). Das Argument ist positiv:\[ \sqrt{49x^6 y^4} = 7x^3 y^2 \]', 'sqrt(49*x**6*y**5/y)'),
+  t(r'\(2\log_5(\square) + \log_5(y) = \log_5(49x^6 y^5)\)', r'\(7x^3 y^2\)', r'Es gilt \(\square^2 \cdot y = 49x^6 y^5\), also \(\square^2 = 49x^6 y^4\). Der Term in der Lücke ist positiv:\[ \sqrt{49x^6 y^4} = 7x^3 y^2 \]', 'sqrt(49*x**6*y**5/y)'),
  ]),
 
  dict(id='k20e', kompetenz='1.3-2', stufe='kern', titel='Immer gleich gross?', rechner=False, lernen='p7',
@@ -378,7 +362,6 @@ AUFGABEN = [
   t(r'\(2\log_5(3) + 4\log_5(x)\)', 'Richtig', r'\[ \log_5(9x^4) = \log_5(3^2) + \log_5(x^4) \]\[ = 2\log_5(3) + 4\log_5(x) \]', 'gleich(log(5, 9*x**4), 2*log(5, 3) + 4*log(5, x))'),
   t(r'\(\log_5(9) \cdot \log_5(x^4)\)', 'Falsch', r'Aus dem Produkt in der Klammer wird eine Summe:\[ \log_5(9x^4) = \log_5(9) + \log_5(x^4) \]Für \(x = 1\) ist der angegebene Term \(0\), \(\log_5(9)\) aber nicht.', 'gleich(log(5, 9*x**4), log(5, 9)*log(5, x**4))'),
   t(r'\(\log_5(45x^4) - 1\)', 'Richtig', r'Mit \(1 = \log_5(5)\):\[ \log_5(45x^4) - \log_5(5) \]\[ = \log_5\!\left(\frac{45x^4}{5}\right) = \log_5(9x^4) \]', 'gleich(log(5, 9*x**4), log(5, 45*x**4) - 1)'),
-  t(r'\(\frac{\lg(9x^4)}{\lg(5)}\)', 'Richtig', r'Das ist die Formel für den Wechsel zur Basis \(10\):\[ \log_5(9x^4) = \frac{\lg(9x^4)}{\lg(5)} \]', 'gleich(log(5, 9*x**4), lg(9*x**4)/lg(5))'),
  ]),
 
  # ══ 1.3-2 Vertiefung (3 Aufgaben, 10 Teile) ═══════════════════════════════════════════════════════
@@ -392,7 +375,7 @@ AUFGABEN = [
     r'\[ \frac{1}{4}\log_a\!\left(\frac{a^3}{b}\right) = \frac{1}{4}\left(\log_a(a^3) - \log_a(b)\right) \]Mit \(\log_a(a^3) = 3\):\[ \frac{1}{4}\left(3 - \log_a(b)\right) = \frac{3}{4} - \frac{1}{4}\log_a(b) \]', 'log(a, wurzel(4, a**3/b))'),
  ]),
 
- dict(id='v6', kompetenz='1.3-2', stufe='vertiefung', titel='Geht es noch weiter?', rechner=False, lernen='p7',
+ dict(id='v6', kompetenz='1.3-2', stufe='vertiefung', titel='Geht es noch weiter?', rechner=False, lang=True, lernen='p7',
   auftrag=r'Zerlege so weit wie möglich. Geht es nicht, begründe. Es gilt \(x \gt 4\) und \(y \gt 0\).', bedingung='x > 4', teile=[
   t(r'\(\lg(5x + 5y)\)', r'\(\lg(5) + \lg(x + y)\)',
     r'Ausklammern macht aus der Summe ein Produkt:\[ \lg\!\left(5(x + y)\right) = \lg(5) + \lg(x + y) \]\(\lg(x + y)\) lässt sich nicht weiter zerlegen.', 'lg(5*x + 5*y)'),
@@ -402,12 +385,12 @@ AUFGABEN = [
   t(r'\(\log_2(x^2 - 16)\)', r'\(\log_2(x + 4) + \log_2(x - 4)\)',
     r'Differenz zweier Quadrate:\[ \log_2\!\left((x + 4)(x - 4)\right) \]\[ = \log_2(x + 4) + \log_2(x - 4) \]Wegen \(x \gt 4\) sind beide Klammern positiv.', 'log(2, x**2 - 16)'),
   t(r'\(\lg(x^2 + 6x + 9)\)', r'\(2\lg(x + 3)\)',
-    r'In der Klammer steht ein Binom:\[ \lg\!\left((x + 3)^2\right) = 2\lg(x + 3) \]Wegen \(x \gt 4\) ist \(x + 3\) positiv.', 'lg(x**2 + 6*x + 9)'),
+    r'In der Klammer steht das Quadrat einer Summe:\[ \lg\!\left((x + 3)^2\right) = 2\lg(x + 3) \]Wegen \(x \gt 4\) ist \(x + 3\) positiv.', 'lg(x**2 + 6*x + 9)'),
   t(r'\(\ln\!\left(\frac{x^2 - x}{x^2 + 1}\right)\)', r'\(\ln(x) + \ln(x - 1) - \ln(x^2 + 1)\)',
     r'Der Zähler lässt sich faktorisieren, der Nenner nicht:\[ \ln\!\left(\frac{x(x - 1)}{x^2 + 1}\right) \]\[ = \ln(x) + \ln(x - 1) - \ln(x^2 + 1) \]', 'ln((x**2 - x)/(x**2 + 1))'),
  ]),
 
- dict(id='v7', kompetenz='1.3-2', stufe='vertiefung', titel='Ein einziger Logarithmus', rechner=False, lernen='p8', bedingung='x > 3',
+ dict(id='v7', kompetenz='1.3-2', stufe='vertiefung', titel='Ein einziger Logarithmus', rechner=False, lang=True, lernen='p8', bedingung='x > 3',
   auftrag=r'Schreib als einen einzigen Logarithmus und vereinfache. Es gilt \(x \gt 3\).', teile=[
   t(r'\(\lg(x^2 - 9) - \lg(x - 3)\)', r'\(\lg(x + 3)\)',
     r'Als Quotient schreiben, dann den Zähler faktorisieren und kürzen:\[ \lg\!\left(\frac{(x + 3)(x - 3)}{x - 3}\right) = \lg(x + 3) \]', 'lg(x**2 - 9) - lg(x - 3)'),
@@ -443,7 +426,7 @@ AUFGABEN = [
  # ══ 1.3-3 Basiswechsel: Kern (5 Aufgaben, 20 Teile) ═══════════════════════════════════════════════
  dict(id='k21', kompetenz='1.3-3', stufe='kern', titel='Nur lg oder ln', rechner=False, lernen='p9',
   auftrag=r'Schreib in a) und b) nur mit \(\lg\), in c) nur mit \(\ln\). Alle Variablen sind positiv, \(a \neq 1\).', teile=[
-  t(r'\(\log_5(18)\)', r'\(\frac{\lg(18)}{\lg(5)}\)', r'Die Zahl aus der Klammer steht oben, die alte Basis unten.', 'log(5, 18)'),
+  t(r'\(\log_5(18)\)', r'\(\displaystyle \frac{\lg(18)}{\lg(5)}\)', r'Die Zahl aus der Klammer steht oben, die alte Basis unten.', 'log(5, 18)'),
   t(r'\(\log_8(x)\)', r'\(\frac{\lg(x)}{\lg(8)}\)', r'Die Variable steht oben, die alte Basis \(8\) unten.', 'log(8, x)'),
   t(r'\(\log_a(3)\)', r'\(\frac{\ln(3)}{\ln(a)}\)', r'Auch eine Variable als Basis kommt in den Nenner. Ihr Logarithmus ist nicht \(0\), weil \(a \neq 1\) ist.', 'log(a, 3)'),
  ]),
@@ -451,7 +434,6 @@ AUFGABEN = [
  dict(id='k22', kompetenz='1.3-3', stufe='kern', titel='Verschiedene Basen', rechner=True, lernen='p9',
   auftrag='Berechne auf drei Dezimalen.', teile=[
   t(r'\(\log_2(9)\)', r'\(3.170\)', r'\(\log_2(9) = \frac{\lg(9)}{\lg(2)}\)<br>[[log(9)÷log(2)|3.169925001]]<br>Nicht log(9÷2) eingeben: Das wäre \(\lg(9) - \lg(2)\).', 'log(2, 9)'),
-  t(r'\(\log_4(50)\)', r'\(2.822\)', r'\(\log_4(50) = \frac{\lg(50)}{\lg(4)}\)<br>[[log(50)÷log(4)|2.821928095]]', 'log(4, 50)'),
   t(r'\(\log_7(2)\)', r'\(0.356\)', r'\(\log_7(2) = \frac{\lg(2)}{\lg(7)}\)<br>[[log(2)÷log(7)|0.3562071871]]', 'log(7, 2)'),
   t(r'\(\log_6(0.3)\)', r'\(-0.672\)', r'\(\log_6(0.3) = \frac{\lg(0.3)}{\lg(6)}\)<br>[[log(0.3)÷log(6)|-0.6719500162]]<br>Negativ, weil \(0.3 \lt 1\) und die Basis grösser als \(1\) ist.', 'log(6, 0.3)'),
   t(r'\(\log_{1.02}(1.5)\)', r'\(20.475\)', r'\(\log_{1.02}(1.5) = \frac{\lg(1.5)}{\lg(1.02)}\)<br>[[log(1.5)÷log(1.02)|20.47531886]]', 'log(1.02, 1.5)'),
@@ -478,6 +460,8 @@ AUFGABEN = [
     r'Zur Basis \(2\) wechseln:\[ \log_4(9) = \frac{\log_2(9)}{\log_2(4)} = \frac{2\log_2(3)}{2} = \log_2(3) \]', 'gleich(log(4, 9), log(2, 3))'),
   t(r'\(\log_6(11) \cdot \log_{11}(6) = 1\)', 'Richtig',
     r'\[ \frac{\lg(11)}{\lg(6)} \cdot \frac{\lg(6)}{\lg(11)} = 1 \]Basis und Zahl zu tauschen gibt den Kehrwert.', 'gleich(log(6, 11)*log(11, 6), 1)'),
+  t(r'\(\displaystyle \log_7(2x^3) = \frac{\ln(2) + 3\ln(x)}{\ln(7)}\) für alle \(x \gt 0\)', 'Richtig',
+    r'Zur Basis \(e\) wechseln, dann den Zähler zerlegen:\[ \log_7(2x^3) = \frac{\ln(2x^3)}{\ln(7)} \]\[ = \frac{\ln(2) + 3\ln(x)}{\ln(7)} \]', 'gleich(log(7, 2*x**3), (ln(2) + 3*ln(x))/ln(7))'),
  ]),
 
  dict(id='k24b', kompetenz='1.3-3', stufe='kern', titel='Verwandte Basen', rechner=False, lernen='p9',

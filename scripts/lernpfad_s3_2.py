@@ -12,7 +12,7 @@ import re
 from math import sqrt
 
 from kompetenzen_bild import strecke
-from lernpfad_bild import BLAU, GRAU, GRUEN, ORANGE, SCHWARZ, figur, graph_frei, name, schrift, tafel, zug
+from lernpfad_bild import BLAU, GRAU, GRUEN, ORANGE, SCHWARZ, achse, figur, graph_frei, name, schrift, tafel, zug
 
 SEITE = dict(datei='lernpfade/potenz-wurzelfunktionen.html', nr='3.2', titel='Potenz- und Wurzelfunktionen', matrix='s3', nav='s3-2a',
              lead='39 Aufgaben mit 121 Teilaufgaben, von den Graphen der Potenzfunktionen über das Umkehren bis zu verschobenen Wurzelkurven. Zu jeder '
@@ -23,7 +23,7 @@ SEITE = dict(datei='lernpfade/potenz-wurzelfunktionen.html', nr='3.2', titel='Po
              kurz=['Potenzfunktionen, Umkehrfunktionen, Wurzelfunktionen'],
              anwendung='Hier beschreiben die Funktionen etwas aus Technik, Natur oder Alltag. Oft ist die umgekehrte Frage die interessante.')
 # Richtzeit in Minuten je Stufe (Annahmen, nicht erprobt)
-ZEIT = dict(kern=[165], vertiefung=[45], zusatz=[10], anwendung=55)
+ZEIT = dict(kern=[185], vertiefung=[45], zusatz=[10], anwendung=55)
 # Teilaufgaben je Stufe und Kompetenz: Richtwerte, der Selbsttest erlaubt 10 % Abweichung
 UMFANG = {('kern', '3.2-1'): 90, ('vertiefung', '3.2-1'): 13, ('zusatz', '3.2-1'): 2, ('anwendung', ''): 16}
 OFFEN_MAX = 0                # Formeln, die der Selbsttest nicht auswerten kann
@@ -199,14 +199,15 @@ def bild2():
 
 def bild4():
     def paar(k1, b1, d1, k2, b2, d2, alt, pk):
-        return '', graph_frei(alt, (-4, 4, -4, 4), [dict(f=A4[k1], name=k1, bei=b1, dx=d1[0], dy=d1[1], farbe=BLAU), dict(f=A4[k2], name=k2, bei=b2, dx=d2[0], dy=d2[1], farbe=ORANGE)],
+        g = graph_frei(alt, (-4, 4, -4, 4), [dict(f=A4[k1], name=k1, bei=b1, dx=d1[0], dy=d1[1], farbe=BLAU), dict(f=A4[k2], name=k2, bei=b2, dx=d2[0], dy=d2[1], farbe=ORANGE)],
                               einheit=(24, 24), text=(2, 2), punkte=[dict(x=x, y=y, farbe=c) for x, y, c in pk])
+        return '', achse(g, 'y', -22) if k1 == 'A' else g
     return tafel([paar('A', 3.4, (0, -8), 'B', 2, (12, 15), 'Zwei Hyperbeln. A geht durch (1 | 2) und (2 | 1). Beide Äste von B liegen unter der x-Achse, B geht durch (1 | -3).', [(1, 2, BLAU), (2, 1, BLAU), (1, -3, ORANGE), (-1, -3, ORANGE)]),
                   paar('C', 3, (4, -8), 'D', 2, (6, 17), 'Zwei Hyperbeln. Beide Äste von C liegen über der x-Achse, C geht durch (2 | 1). D geht durch (1 | -2) und (-1 | 2).', [(2, 1, BLAU), (-2, 1, BLAU), (1, -2, ORANGE), (-1, 2, ORANGE)])], 2, 220)
 
 
 def bild8():
-    g = lambda k, alt, f, pk, **m: (f'Bild {k}', graph_fein(alt, f, [dict(f=A8[k], von=-4.2, bis=0.2) if k == 'C' else A8[k]], einheit=(20, 20), text=(2, 2), punkte=pk, **m))
+    g = lambda k, alt, f, pk, **m: (f'Bild {k}', graph_fein(alt, f, [dict(f=A8[k], von=-4.2, bis=0.2) if k == 'C' else A8[k]], einheit=(20, 20), text=(2, 2), punkte=pk, **m) if k != 'B' else achse(graph_fein(alt, f, [A8[k]], einheit=(20, 20), text=(2, 2), punkte=pk, **m), 'x', 0, -27))
     return tafel([g('A', 'Fallender Graph mit einer flachen Stelle in (-1 | 2), er geht durch (1 | -2).', (-5, 3, -4, 5), [(-1, 2), (1, -2)]),
                   g('B', 'Zwei Äste oberhalb der Asymptote y = -1, dazwischen die Asymptote x = 2, ein Ast geht durch (4 | 0).', (-2, 6, -3, 6), [(4, 0), (1, 3)], waag=[-1], senk=[2]),
                   g('C', 'Nach oben geöffneter Graph mit dem tiefsten Punkt (-2 | -3), er geht durch (0 | 1).', (-6, 2, -4, 5), [(-2, -3), (0, 1)], weg='x-4')], 3, 180)
@@ -215,8 +216,8 @@ def bild8():
 def bild14():
     alt = dict(A='Kurve durch (1 | 2), fällt rasch gegen die x-Achse.', B='Wurzelkurve ab dem Ursprung nach rechts oben durch (2 | 2).', C='Kurve durch (1 | 2) und (4 | 1), fällt langsam.',
                D='Halbe Parabel ab dem Ursprung nach rechts unten durch (2 | -2), wird immer steiler.', E='Kurve ab dem Ursprung nach rechts unten durch (2 | -2), wird immer flacher.', F='Kurve durch (-2 | -2), den Ursprung und (2 | 2).')
-    return tafel([(f'Bild {k}', graph_frei(alt[k], (-1, 5, -3, 5) if k in 'ABC' else (-1, 5, -5, 3) if k in 'DE' else (-4, 4, -4, 4), [dict(f=g, von=von, bis=bis)],
-                                           einheit=(20, 18) if k != 'F' else (15, 18), text=(2, 2))) for k, (g, von, bis) in A14.items()], 3, 130)
+    return tafel([(f'Bild {k}', (lambda s: achse(s, 'y', -22) if k in 'AC' else s)(graph_frei(alt[k], (-1, 5, -3, 5) if k in 'ABC' else (-1, 5, -5, 3) if k in 'DE' else (-4, 4, -4, 4), [dict(f=g, von=von, bis=bis)],
+                                           einheit=(20, 18) if k != 'F' else (15, 18), text=(2, 2)))) for k, (g, von, bis) in A14.items()], 3, 130)
 
 
 def bild16():
@@ -397,7 +398,7 @@ AUFGABEN = [
  ]),
 
  dict(id='k8', kompetenz=K, stufe='kern', titel='Wohin der Graph strebt', rechner=False, lernen='p5', lang=True,
-  auftrag='Bestimme die vertikale Asymptote, die horizontale Asymptote und alle Nullstellen.', teile=[
+  auftrag='Bestimme die senkrechte (vertikale) Asymptote, die waagrechte (horizontale) Asymptote und alle Nullstellen.', teile=[
   t(r'\(f(x) = \frac{3}{x + 4} - 1\)', r'\(x = -4\) und \(y = -1\), Nullstelle \(-1\)', r'Der Nenner ist null für \(x = -4\). Weit aussen strebt \(\frac{3}{x + 4}\) gegen \(0\), es bleibt \(y = -1\).<br>Nullstelle:\[ \frac{3}{x + 4} = 1 \]\[ x + 4 = 3 \]\[ x = -1 \]',
     '(-4, -1, *null(lambda x: 3/(x+4)-1), undefiniert("3/(-4+4)"))', werte=dict(f='lambda x: 3/(x+4)-1', x=['-1', '-4'], y='-1')),
   t(r'\(f(x) = 2 - \frac{18}{(x - 5)^2}\)', r'\(x = 5\) und \(y = 2\), Nullstellen \(2\) und \(8\)', r'Der Nenner ist null für \(x = 5\). Weit aussen strebt der Bruch gegen \(0\), es bleibt \(y = 2\).<br>Nullstellen:\[ \frac{18}{(x - 5)^2} = 2 \]\[ (x - 5)^2 = 9 \]\[ x - 5 = \pm 3 \]Also \(x = 2\) oder \(x = 8\).',
@@ -409,7 +410,7 @@ AUFGABEN = [
  dict(id='k9', kompetenz=K, stufe='kern', titel='Vom Bild zur Gleichung', rechner=False, lernen='p5', bild=bild8(), lang=True,
   auftrag=r'Der Graph gehört zu einer Funktion \(f(x) = a(x - u)^n + v\), wobei \(n\) eine der Zahlen \(-2\), \(-1\), \(3\) und \(4\) ist. Bestimme die Gleichung.', teile=[
   t('Bild A', r'\(f(x) = -\frac{1}{2}(x + 1)^3 + 2\)', r'Der Graph hat keine Lücke, fällt überall und hat eine flache Stelle: \(n = 3\). Die flache Stelle liegt bei \((-1 \mid 2)\), also \(u = -1\) und \(v = 2\).<br>Der Punkt \((1 \mid -2)\) liefert \(a\):\[ a(1 + 1)^3 + 2 = -2 \]\[ 8a = -4 \]\[ a = -\frac{1}{2} \]', 'A8A(x)', werte=dict(f='lambda x: -(x+1)**3/2+2', a='-1/2', u='-1', v='2', n='3')),
-  t('Bild B', r'\(f(x) = \frac{4}{(x - 2)^2} - 1\)', r'Zwei Äste auf derselben Seite der Asymptote: \(n = -2\). Die Asymptoten \(x = 2\) und \(y = -1\) geben \(u = 2\) und \(v = -1\).<br>Der Punkt \((4 \mid 0)\) liefert \(a\):\[ \frac{a}{(4 - 2)^2} - 1 = 0 \]\[ a = 4 \]', 'A8B(x)', werte=dict(f='lambda x: 4/(x-2)**2-1', a='4', u='2', v='-1', n='-2', x=['x', '2'], y='-1')),
+  t('Bild B', r'\(f(x) = \frac{4}{(x - 2)^2} - 1\)', r'Zwei Äste, beide über der waagrechten Asymptote: \(n = -2\). Die Asymptoten \(x = 2\) und \(y = -1\) geben \(u = 2\) und \(v = -1\).<br>Der Punkt \((4 \mid 0)\) liefert \(a\):\[ \frac{a}{(4 - 2)^2} - 1 = 0 \]\[ a = 4 \]', 'A8B(x)', werte=dict(f='lambda x: 4/(x-2)**2-1', a='4', u='2', v='-1', n='-2', x=['x', '2'], y='-1')),
   t('Bild C', r'\(f(x) = \frac{1}{4}(x + 2)^4 - 3\)', r'Symmetrisch zu einer senkrechten Geraden, ohne Lücke: \(n = 4\). Der tiefste Punkt \((-2 \mid -3)\) gibt \(u = -2\) und \(v = -3\).<br>Der Punkt \((0 \mid 1)\) liefert \(a\):\[ a(0 + 2)^4 - 3 = 1 \]\[ 16a = 4 \]\[ a = \frac{1}{4} \]', 'A8C(x)', werte=dict(f='lambda x: (x+2)**4/4-3', a='1/4', u='-2', v='-3', n='4')),
  ]),
 
@@ -494,7 +495,7 @@ AUFGABEN = [
   t(r'\(f(x) = \frac{1}{x^2 + 1}\) mit \(x \geq 0\)', r'\(f^{-1}(x) = \sqrt{\frac{1}{x} - 1}\)', r'Den Kehrwert auf beiden Seiten nehmen:\[ x^2 + 1 = \frac{1}{y} \]\[ x^2 = \frac{1}{y} - 1 \]Wegen \(x \geq 0\) steht kein Minus vor der Wurzel:\[ x = \sqrt{\frac{1}{y} - 1} \]Dann \(x\) und \(y\) tauschen.', pr('1/(x**2+1)', 0, 1e4), bedingung='x < 0.95', werte=um('1/(x**2+1)', 0, 1e4)),
  ]),
 
- dict(id='k22', kompetenz=K, stufe='kern', titel='Nur ein Ast', rechner=False, lernen='p10', unbekannte='z', lang=True, auftrag=r'Bestimme \(f^{-1}\) und ihre Definitionsmenge \(D\). In c) und d) schränkst du zuerst die Definitionsmenge \(D_f\) von \(f\) ein: so, dass \(f\) umkehrbar ist, die genannte Zahl dazugehört und \(D_f\) möglichst gross ist.', teile=[
+ dict(id='k22', kompetenz=K, stufe='kern', titel='Nur ein Ast', rechner=False, lernen='p10', unbekannte='z', lang=True, auftrag=r'Bestimme \(f^{-1}\) und ihre Definitionsmenge \(D\). In c) und d) ist \(f\) noch nicht umkehrbar. Gib dort zuerst die grösstmögliche Definitionsmenge \(D_f\) an, auf der \(f\) umkehrbar ist und zu der die genannte Zahl gehört.', teile=[
   t(r'\(f(x) = x^2 + 10x + 25\) mit \(x \geq -5\)', r'\(f^{-1}(x) = \sqrt{x} - 5\), \(D = \left[0; \infty\right[\)', r'Der Term ist ein vollständiges Quadrat:\[ y = (x + 5)^2 \]Wegen \(x \geq -5\) ist \(x + 5\) nicht negativ, darum steht kein Minus vor der Wurzel:\[ x + 5 = \sqrt{y} \]\[ x = \sqrt{y} - 5 \]Dann \(x\) und \(y\) tauschen. Die Werte von \(f\) beginnen bei \(0\).', "(inv(lambda x: x**2+10*x+25, -5, 1e4, x), bereich('trifft(lambda t: t**2+10*t+25, -5, inf, x)'))", werte=um('x**2+10*x+25', -5, 1e4)),
   t(r'\(f(x) = x^2 - 12x + 30\) mit \(x \leq 6\)', r'\(f^{-1}(x) = 6 - \sqrt{x + 6}\), \(D = \left[-6; \infty\right[\)', r'Stehen \(x^2\) und \(x\) da, hilft das quadratische Ergänzen: Danach kommt \(x\) nur noch einmal vor. Hier ist \(x^2 - 12x + 36 = (x - 6)^2\):\[ y = (x - 6)^2 - 6 \]\[ (x - 6)^2 = y + 6 \]Wegen \(x \leq 6\) ist \(x - 6\) nicht positiv. Eine Wurzel ist nie negativ, darum steht ein Minus davor:\[ x - 6 = -\sqrt{y + 6} \]\[ x = 6 - \sqrt{y + 6} \]Dann \(x\) und \(y\) tauschen. Der kleinste Wert von \(f\) ist \(-6\).', "(inv(lambda x: x**2-12*x+30, -1e4, 6, x), bereich('trifft(lambda t: t**2-12*t+30, -inf, 6, x)'))", bedingung='x < 6', werte=um('x**2-12*x+30', -1e4, 6)),
   t(r'\(f(x) = -2(x + 1)^2 + 8\), die Zahl \(0\) gehört zu \(D_f\)', r'\(D_f = \left[-1; \infty\right[\), \(f^{-1}(x) = \sqrt{\frac{8 - x}{2}} - 1\), \(D = \left]-\infty; 8\right]\)', r'Der Scheitel liegt bei \(x = -1\). Die Zahl \(0\) liegt rechts davon, also zählt der rechte Ast: \(x \geq -1\).\[ 2(x + 1)^2 = 8 - y \]\[ (x + 1)^2 = \frac{8 - y}{2} \]Rechts vom Scheitel ist \(x + 1\) nicht negativ, darum steht kein Minus vor der Wurzel:\[ x = \sqrt{\frac{8 - y}{2}} - 1 \]Dann \(x\) und \(y\) tauschen. Der grösste Wert von \(f\) ist \(8\).', "(bereich('x >= -1'), inv(lambda x: -2*(x+1)**2+8, -1, 1e4, x), bereich('trifft(lambda t: -2*(t+1)**2+8, -1, inf, x)'), einmal(lambda x: -2*(x+1)**2+8, lambda x: x >= -1) and not einmal(lambda x: -2*(x+1)**2+8, lambda x: x >= -1.5))", bedingung='x < 7.9', werte=um('-2*(x+1)**2+8', -1, 1e4)),
@@ -563,7 +564,7 @@ AUFGABEN = [
  ]),
 
  dict(id='v4', kompetenz=K, stufe='vertiefung', titel='Fehlende Zahlen', rechner=False, lernen='p5', unbekannte='u', lang=True, auftrag='Bestimme die unbekannten Zahlen.', teile=[
-  t(r'Der Graph von \(f(x) = \frac{a}{(x + b)^2} + c\) hat die Asymptoten \(x = 3\) und \(y = -2\) und geht durch \((1 \mid 1)\).', r'\(a = 12\), \(b = -3\), \(c = -2\)', r'An der vertikalen Asymptote ist der Nenner null: \(3 + b = 0\), also \(b = -3\). Die horizontale Asymptote gibt \(c = -2\).<br>Der Punkt liefert \(a\):\[ \frac{a}{(1 - 3)^2} - 2 = 1 \]\[ \frac{a}{4} = 3 \]\[ a = 12 \]', '((1 + 2)*(1 - 3)**2, -3, -2)', terme=False, werte=dict(f='lambda x: 12/(x-3)**2-2', x=['1', '3'], y='-2')),
+  t(r'Der Graph von \(f(x) = \frac{a}{(x + b)^2} + c\) hat die Asymptoten \(x = 3\) und \(y = -2\) und geht durch \((1 \mid 1)\).', r'\(a = 12\), \(b = -3\), \(c = -2\)', r'An der senkrechten Asymptote ist der Nenner null: \(3 + b = 0\), also \(b = -3\). Die waagrechte Asymptote gibt \(c = -2\).<br>Der Punkt liefert \(a\):\[ \frac{a}{(1 - 3)^2} - 2 = 1 \]\[ \frac{a}{4} = 3 \]\[ a = 12 \]', '((1 + 2)*(1 - 3)**2, -3, -2)', terme=False, werte=dict(f='lambda x: 12/(x-3)**2-2', x=['1', '3'], y='-2')),
   t(r'Der Graph von \(f(x) = a\sqrt{x + b}\) geht durch \((1 \mid 6)\) und \((13 \mid 12)\).', r'\(a = 3\), \(b = 3\)', r'Einsetzen:\[ a\sqrt{1 + b} = 6 \]\[ a\sqrt{13 + b} = 12 \]Die zweite Gleichung durch die erste teilen, dann fällt \(a\) weg:\[ \frac{\sqrt{13 + b}}{\sqrt{1 + b}} = 2 \]\[ 13 + b = 4(1 + b) \]\[ 3b = 9 \]\[ b = 3 \]Aus der ersten Gleichung: \(2a = 6\), also \(a = 3\).', '(6/sqrt(1 + null(lambda x: 6*sqrt(13+x)-12*sqrt(1+x), 0, 40)[0]), null(lambda x: 6*sqrt(13+x)-12*sqrt(1+x), 0, 40)[0])', terme=False, werte=dict(f='lambda x: 3*sqrt(x+3)')),
   t(r'Der Graph von \(f(x) = (x - u)^4\) geht durch \((1 \mid 81)\). Gib alle Möglichkeiten für \(u\) an.', r'\(\mathbb{L} = \{-2; 4\}\)', r'\[ (1 - u)^4 = 81 \]Gerader Exponent, also zwei Fälle:\[ 1 - u = \pm 3 \]\(1 - u = 3\) gibt \(u = -2\), und \(1 - u = -3\) gibt \(u = 4\). Der Punkt liegt einmal auf dem rechten und einmal auf dem linken Ast.', 'menge(*null(lambda x: (1-x)**4-81))', terme=False, werte=dict(f='lambda x: (x+2)**4', x='1')),
  ]),

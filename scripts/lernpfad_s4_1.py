@@ -65,7 +65,7 @@ FIG = dict(                                                      # alle Figuren 
     randpyr={**pyramide_ecken([(6, 0), (6, 8), (0, 8), (0, 0)], (3, 0, 6))[0], 'M': (3, 0, 0)},
     ebene={**quader_ecken(20, 15, 8), 'L': (15 - 0.64 * 15, 0.64 * 20, 0)},             # L teilt AC im Verhältnis 20² : 15²
     prisma=_mitte(prisma_ecken([(3 * math.sqrt(3), 0), (3 * math.sqrt(3), 6), (0, 3)], 9)[0], ('M', 'AB')),
-    pavillon=_mitte({**pyramide_ecken([(2.5 * math.sin(math.radians(60 * i - 15)), 2.5 * math.cos(math.radians(60 * i - 15))) for i in range(6)], (0, 0, 1.8))[0],
+    pavillon=_mitte({**pyramide_ecken([(2.5 * math.sin(math.radians(60 * i + 9)), 2.5 * math.cos(math.radians(60 * i + 9))) for i in range(6)], (0, 0, 1.8))[0],
                      'M': (0, 0, 0)}, ('N', 'AB')),
     rahmen=_mitte(quader_ecken(160, 110, 80), ('S', 'AG')),
 )
@@ -393,9 +393,9 @@ def _zeichne(form):
 
 def bild_wuerfel():
     k = quaderbild('wuerfel', 84, **Q30)
-    for s, f in (('AF', ORANGE), ('BG', GRUEN), ('AG', SCHWARZ)):
+    for s, f in (('CF', ORANGE), ('BG', GRUEN), ('AG', SCHWARZ)):
         k.strecke(s, f, 2.2)
-    return k.fertig('Schrägbild eines Würfels ABCDEFGH mit den Strecken AF, BG und AG')
+    return k.fertig('Schrägbild eines Würfels ABCDEFGH mit den Strecken AG, BG und CF')
 
 
 def _anordnung(k):
@@ -549,7 +549,7 @@ def bild_pyramide(voll=False):
         k.punkt('R', 'R')
     else:
         k.mass('MS', '11 cm', GRUEN)
-    return k.fertig('Gerade quadratische Pyramide ABCDS mit der Höhe MS' + (' und eingezeichnetem Hilfsdreieck' if voll else ', Grundkante 14 cm, Höhe 11 cm'))
+    return k.fertig('Gerade quadratische Pyramide ABCDS mit der Höhe MS' + (' und eingezeichnetem Stützdreieck' if voll else ', Grundkante 14 cm, Höhe 11 cm'))
 
 
 def bild_mitte(voll=False):
@@ -672,12 +672,12 @@ def bild_schief():
     k.polyeder(e, f)
     e, f = prisma_ecken([(a, b + 8.5) for a, b in boden], 6, schub=(0, 3.4))
     k.polyeder({c.lower(): p for c, p in e.items()}, [q.lower() for q in f])
-    for y0, y1 in ((1.7, 1.7), (10.2, 13.6)):  # Höhe von der vordersten Ecke der Deckfläche senkrecht auf den Boden
-        k.strecke(((4, y1, 0), (4, y1, 6)), GRUEN, 2.2)
-        k.mass(((4, y1, 0), (4, y1, 6)), 'h', GRUEN, art='name', bei=(0.5,))
+    for y0, y1 in ((4.9, 4.9), (13.4, 16.8)):                    # Höhe von der rechten Ecke der Deckfläche senkrecht auf den Boden, beim schiefen Prisma ausserhalb
+        k.strecke(((0.8, y1, 0), (0.8, y1, 6)), GRUEN, 2.2)
+        k.mass(((0.8, y1, 0), (0.8, y1, 6)), 'h', GRUEN, art='name', bei=(0.5,), seite=1)
         if y0 != y1:
-            k.strecke(((4, y0, 0), (4, y1, 0)), GRUEN, 1.4, '5 4')
-            k.recht((4, y1, 0), (4, y0, 0), (4, y1, 6))
+            k.strecke(((0.8, y0, 0), (0.8, y1, 0)), GRUEN, 1.4, '5 4')
+            k.recht((0.8, y1, 0), (0.8, y0, 0), (0.8, y1, 6))
     return k.fertig('Ein gerades und ein schiefes Prisma mit derselben Grundfläche und derselben Höhe auf derselben Ebene')
 
 
@@ -787,7 +787,7 @@ def bild_faden():
     k.zug(vorn1, ORANGE, 2.6)
     k.zug(vorn2, ORANGE, 2.6)
     k.punkt(schraube[0], 'P', ORANGE)
-    k.punkt(schraube[-1], 'Q', ORANGE)
+    k.punkt(schraube[-1], 'Q', ORANGE, d=(16, 18))
     k.mass(((0, 5, 0), (0, 5, 24)), '24 cm')
     k.strecke(((0, -5, 26.6), (0, 5, 26.6)), GRAU, 1.3)
     for y in (-5, 5):
@@ -851,7 +851,7 @@ def loesung_wuerfelweg():
 
 
 def bild_pavillon(voll=False):
-    k = Koerperbild(46, 70, 0.5)
+    k = Koerperbild(46, 60, 0.45)
     e = FIG['pavillon']
     k.polyeder({c: e[c] for c in 'ABCDEFS'}, ['ABCDEF', 'ABS', 'BCS', 'CDS', 'DES', 'EFS', 'FAS'])
     k.ecken['M'] = np.zeros(3)
@@ -927,14 +927,14 @@ AUFGABEN = [
      r'<li>Die hintere Hälfte der unteren Ellipse ist verdeckt und wird gestrichelt.</li></ol>', '(2 * 1.5, 2 * 1.5 * 0.5)', dict(alpha='pi/2', q='0.5'), platz=0),
   ]),
  dict(id='k3', kompetenz=K, stufe='kern', titel='Was das Bild vom Würfel verrät', rechner=False, lernen='p2', terme=False,
-  auftrag=r'Das Schrägbild zeigt einen Würfel mit den Strecken \(AF\), \(BG\) und \(AG\). Richtig oder falsch? Begründe am Würfel, nicht am Bild.', bild=bild_wuerfel(),
-  werte=w('wuerfel', 'AF', 'BG', 'AG', 'AB', a='2'), teile=[
+  auftrag=r'Das Schrägbild zeigt einen Würfel mit den Strecken \(AG\), \(BG\) und \(CF\). Richtig oder falsch? Begründe am Würfel, nicht am Bild.', bild=bild_wuerfel(),
+  werte=w('wuerfel', 'BG', 'CF', a='2'), teile=[
    t(r'Das Dreieck \(ABG\) ist am Würfel rechtwinklig, mit dem rechten Winkel bei \(B\).', 'Richtig',
      r'<p>\(AB\) steht senkrecht auf der rechten Seitenfläche \(BCGF\). Eine Gerade, die senkrecht auf einer Ebene steht, ist senkrecht zu jeder Geraden dieser Ebene. \(BG\) liegt in der Seitenfläche, also ist der '
      r'Winkel bei \(B\) ein rechter. Im Bild sieht man das nicht.</p>', "abs(winkel_bei('wuerfel', 'ABG') - 90) < 1e-9"),
-   t(r'Die Strecken \(AG\) und \(AF\) sind am Würfel etwa gleich lang, denn im Bild unterscheiden sie sich kaum.', 'Falsch',
-     r'<p>\(AF\) ist eine Flächendiagonale, \(AG\) eine Raumdiagonale. Im rechtwinkligen Dreieck \(AFG\) ist \(AG\) die Hypotenuse.</p>\[\overline{AF} = a\sqrt{2} \approx 1.41a\]\[\overline{AG} = a\sqrt{3} \approx 1.73a\]'
-     r'<p>Die Raumdiagonale ist mehr als 20 % länger. Längen darf man im Bild nur vergleichen, wenn beide Strecken parallel zur Front sind.</p>', "abst('wuerfel', 'AG') / abst('wuerfel', 'AF') < 1.1"),
+   t(r'\(CF\) ist am Würfel kürzer als \(BG\), denn im Bild ist die Strecke \(CF\) deutlich kürzer.', 'Falsch',
+     r'<p>\(BG\) und \(CF\) sind die beiden Diagonalen der rechten Seitenfläche \(BCGF\). Diese Fläche ist ein Quadrat mit der Kante \(a\), seine Diagonalen sind gleich lang.</p>\[\overline{BG} = \overline{CF} = a\sqrt{2}\]'
+     r'<p>Das Bild verzerrt die Seitenfläche zu einem Parallelogramm, darum erscheint eine Diagonale kürzer. Längen darf man im Bild nur vergleichen, wenn beide Strecken parallel zur Front sind oder dieselbe Richtung haben.</p>', "abst('wuerfel', 'CF') < abst('wuerfel', 'BG') - 1e-9"),
   ]),
  dict(id='k4', kompetenz=K, stufe='kern', titel='Geht das Netz auf?', rechner=False, lernen='p3', terme=False,
   auftrag='Aus A bis D soll ein Würfel entstehen, aus E ein gerades dreiseitiges Prisma. Entscheide zuerst im Kopf. Richtig oder falsch?', bild=BILD_ANORDNUNG, teile=[
@@ -965,22 +965,22 @@ AUFGABEN = [
      r'<p>Alle vier Flächen sind gleichseitige Dreiecke mit der Seite 3 cm. Die Höhe halbiert die Grundseite.</p>\[h = \sqrt{3^2 - 1.5^2} = \sqrt{6.75} \approx 2.60\]'
      r'<p>Zeichne ein Dreieck und setze an jede Seite ein gleiches Dreieck. So entsteht ein grosses gleichseitiges Dreieck mit der Seite 6 cm. Auch ein Streifen aus vier Dreiecken ist ein richtiges Netz. '
      r'Mit dem Zirkel geht es ohne Rechnung.</p>', 'sqrt(3**2 - (3 / 2)**2)', platz=8),
-   t(r'gerade Pyramide mit der Höhe 2 cm über einem Rechteck, 4 cm auf 3 cm. Gesucht ist die Höhe \(h_1\) der Dreiecke an den langen Seiten und die Höhe \(h_2\) der Dreiecke an den kurzen Seiten.',
+   t(r'gerade Pyramide mit der Höhe 2 cm über einem Rechteck, 4 cm auf 3 cm. Gesucht sind die beiden Seitenhöhen, das sind die Höhen der Seitendreiecke: \(h_1\) an den langen Seiten, \(h_2\) an den kurzen.',
      r'\(h_1 = 2.5\,\text{cm}\), \(h_2 \approx 2.83\,\text{cm}\)' + loesung_pyramidennetz(),
      r'<p>Die Pyramidenhöhe steht in der Mitte der Grundfläche. Von dort sind es 1.5 cm bis zur Mitte einer langen Seite und 2 cm bis zur Mitte einer kurzen Seite. Mit der Höhe 2 cm entsteht je ein rechtwinkliges '
-     r'Dreieck, seine Hypotenuse ist die gesuchte Dreieckshöhe.</p>\[h_1 = \sqrt{1.5^2 + 2^2} = \sqrt{6.25} = 2.5\]\[h_2 = \sqrt{2^2 + 2^2} = \sqrt{8} \approx 2.83\]'
-     r'<p>Häufiger Fehler: die Dreiecke 2 cm hoch zeichnen. Beide Dreieckshöhen sind länger als die Pyramidenhöhe. Kontrolle: Alle acht Seitenkanten im Netz sind gleich lang.</p>',
+     r'Dreieck, seine Hypotenuse ist die gesuchte Seitenhöhe.</p>\[h_1 = \sqrt{1.5^2 + 2^2} = \sqrt{6.25} = 2.5\]\[h_2 = \sqrt{2^2 + 2^2} = \sqrt{8} \approx 2.83\]'
+     r'<p>Häufiger Fehler: die Dreiecke 2 cm hoch zeichnen. Beide Seitenhöhen sind länger als die Pyramidenhöhe. Kontrolle: Alle acht Seitenkanten im Netz sind gleich lang.</p>',
      '(sqrt((3/2)**2 + 2**2), sqrt((4/2)**2 + 2**2))', dict(h_1='2.5', h_2='sqrt(8)'), platz=8),
   ]),
  dict(id='k7', kompetenz=K, stufe='kern', titel='Vom Netz zurück zum Körper', rechner=True, lernen='p3', terme=False,
-  auftrag='Das Netz gehört zu einer geraden quadratischen Pyramide mit der Grundkante 6 cm. Die Seitendreiecke sind 5 cm hoch.', bild=bild_pyramidennetz(), werte=dict(s='sqrt(34)', h='4'), teile=[
+  auftrag='Das Netz gehört zu einer geraden quadratischen Pyramide mit der Grundkante 6 cm. Die Seitenhöhe, also die Höhe der Seitendreiecke, misst 5 cm.', bild=bild_pyramidennetz(), werte=dict(s='sqrt(34)', h='4'), teile=[
    t(r'Wie gross ist die Höhe \(h\) der Pyramide, wie lang sind ihre Seitenkanten \(s\)? Runde \(s\) auf zwei Dezimalen.', r'\(h = 4\,\text{cm}\), \(s \approx 5.83\,\text{cm}\)',
-     r'<p>Nach dem Falten bilden die Pyramidenhöhe \(h\), die halbe Grundkante und die Dreieckshöhe ein rechtwinkliges Dreieck. Die Dreieckshöhe 5 cm ist die Hypotenuse.</p>\[h = \sqrt{5^2 - 3^2} = \sqrt{16} = 4\]'
-     r'<p>Die Seitenkante liegt im Netz als Rand eines Dreiecks. Dort ist sie die Hypotenuse über der Dreieckshöhe und der halben Grundkante.</p>\[s = \sqrt{5^2 + 3^2} = \sqrt{34} \approx 5.83\]'
-     r'<p>Plausibel: Höhe, Dreieckshöhe, Seitenkante werden in dieser Reihenfolge länger.</p>', "(abst('netzpyr', 'MS'), abst('netzpyr', 'BS'))"),
-   t(r'Mia zeichnet ein Netz mit derselben Grundkante, aber 2.8 cm hohen Seitendreiecken. Was geschieht beim Falten?', r'Es entsteht keine Pyramide, denn \(2.8 \lt 3\).',
+     r'<p>Nach dem Falten bilden die Pyramidenhöhe \(h\), die halbe Grundkante und die Seitenhöhe ein rechtwinkliges Dreieck. Die Seitenhöhe 5 cm ist die Hypotenuse.</p>\[h = \sqrt{5^2 - 3^2} = \sqrt{16} = 4\]'
+     r'<p>Die Seitenkante liegt im Netz als Rand eines Dreiecks. Dort ist sie die Hypotenuse über der Seitenhöhe und der halben Grundkante.</p>\[s = \sqrt{5^2 + 3^2} = \sqrt{34} \approx 5.83\]'
+     r'<p>Plausibel: Höhe, Seitenhöhe, Seitenkante werden in dieser Reihenfolge länger.</p>', "(abst('netzpyr', 'MS'), abst('netzpyr', 'BS'))"),
+   t(r'Mia zeichnet ein Netz mit derselben Grundkante, aber mit der Seitenhöhe 2.8 cm. Was geschieht beim Falten?', r'Es entsteht keine Pyramide, denn \(2.8 \lt 3\).',
      r'<p>Von der Mitte der Grundfläche bis zur Mitte einer Grundkante sind es \(6 : 2 = 3\) cm. Die Dreiecke sind nur 2.8 cm hoch und erreichen die Mitte nicht einmal, wenn man sie ganz flach nach innen klappt. '
-     r'Ihre Spitzen treffen sich nie.</p><p>Die Dreieckshöhe muss länger sein als die halbe Grundkante.</p>', '(2.8 < 6 / 2,)'),
+     r'Ihre Spitzen treffen sich nie.</p><p>Die Seitenhöhe muss länger sein als die halbe Grundkante.</p>', '(2.8 < 6 / 2,)'),
   ]),
  dict(id='k8', kompetenz=K, stufe='kern', titel='Zwei Geraden am Quader', rechner=False, lernen='p4', terme=False,
   auftrag=r'\(M\) ist die Mitte der Kante \(BF\), \(N\) die Mitte der Kante \(DH\). Wie liegen die beiden Geraden zueinander? Geraden sind unbegrenzt, sie laufen über die Ecken hinaus.', bild=bild_lage(),
@@ -1057,7 +1057,7 @@ AUFGABEN = [
      r'<p>Die Kante steigt flacher an als die Seitenfläche, wie in a begründet. Häufiger Fehler: die beiden Dreiecke verwechseln.</p>', "winkel_ge('pyramide', 'BS', 'ABC')"),
    t(r'Welchen Winkel \(\gamma\) schliessen zwei gegenüberliegende Seitenflächen an der Spitze ein?', r'\(\gamma \approx 64.94^\circ\)',
      r'<p>Die Ebenen \(BCS\) und \(ADS\) schneiden sich in einer Geraden durch \(S\), die parallel zu \(BC\) ist. Senkrecht dazu stehen \(SN\) und \(SR\). Im gleichschenkligen Dreieck \(RNS\) sind die beiden Basiswinkel \(\alpha\).</p>'
-     + bild_pyramide(True) + r'\[\gamma = 180^\circ - 2\alpha\][[180−2×tan⁻¹(11÷7)|64.94238458]]\[\gamma \approx 64.94^\circ\]', "winkel_ee('pyramide', 'BCS', 'ADS')"),
+     + bild_pyramide(True) + r'\[\gamma = 180^\circ - 2\alpha\][[180-2×tan⁻¹(11÷7)|64.94238458]]\[\gamma \approx 64.94^\circ\]', "winkel_ee('pyramide', 'BCS', 'ADS')"),
   ]),
  dict(id='k14', kompetenz=K, stufe='kern', titel='Von einer Kantenmitte aus', rechner=True, lernen='p8', terme=False,
   auftrag=r'Der Quader ist 12 cm breit, 6 cm tief und 7 cm hoch. \(M\) ist die Mitte der Kante \(GH\). Runde Winkel auf zwei Dezimalen.', bild=bild_mitte(),
@@ -1130,8 +1130,8 @@ AUFGABEN = [
   ]),
  dict(id='k20', kompetenz=K, stufe='kern', titel='Zwischen zwei Längen', rechner=True, lernen='p10', lang=True, terme=False,
   auftrag=r'Eine gerade quadratische Pyramide hat die Grundkante 16 cm und die Höhe 21 cm.', teile=[
-   t(r'Zwischen welchen zwei Längen muss die Seitenkante \(s\) liegen? Begründe an einer Skizze, ohne \(s\) zu berechnen. Runde auf eine Dezimale.', r'länger als \(21\,\text{cm}\), kürzer als \(32.3\,\text{cm}\)',
-     r'<p>Zeichne das Dreieck aus der Höhe, der halben Bodendiagonale und der Seitenkante.</p>'
+   t(r'Skizziere das rechtwinklige Dreieck aus der Höhe, der halben Bodendiagonale und der Seitenkante \(s\). Zwischen welchen zwei Längen muss \(s\) also liegen? Begründe, ohne \(s\) zu berechnen. Runde auf eine Dezimale.', r'länger als \(21\,\text{cm}\), kürzer als \(32.3\,\text{cm}\)',
+     r'<p>Die halbe Bodendiagonale misst rund 11.3 cm:</p>'
      + flach('Rechtwinkliges Dreieck: waagrecht die halbe Bodendiagonale 11.3 cm, senkrecht die Höhe 21 cm, die Seitenkante s ist die Hypotenuse', dict(A=(0, 0), M=(8 * math.sqrt(2), 0), S=(8 * math.sqrt(2), 21)), 'M', 8,
              masse=[('AM', '11.3 cm'), ('MS', '21 cm'), ('AS', 's', 'name')])
      + r'<p>Die Seitenkante ist die Hypotenuse, also länger als die Höhe 21 cm. Sie ist auch kürzer als der Umweg über die Mitte \(M\), das sind beide Katheten zusammen:</p>\[21 + \frac{16\sqrt{2}}{2} \approx 32.3\]', '(21, 21 + 16 * sqrt(2) / 2)'),
@@ -1192,7 +1192,7 @@ AUFGABEN = [
    t(r'Welchen Winkel \(\delta\) schliessen die Ebenen \(BDG\) und \(BDE\) ein?', r'\(\delta \approx 70.53^\circ\)',
      r'<p>Die beiden Ebenen schneiden sich in \(BD\). Gemessen wird in \(M\) zwischen \(MG\) und \(ME\).</p>' + bild_wuerfelebenen(True)
      + r'<p>Bei \(M\) liegen in der Ebene \(ACGE\) drei Winkel nebeneinander, zusammen \(180^\circ\): links zwischen \(MA\) und \(ME\) der Winkel \(\varphi\) aus Teilaufgabe a, rechts zwischen \(MC\) und \(MG\) nochmals \(\varphi\), dazwischen \(\delta\).</p>'
-     r'\[\delta = 180^\circ - 2\varphi\][[180−2×tan⁻¹(√(2))|70.52877937]]\[\delta \approx 70.53^\circ\]', "winkel_ee('wuerfel', 'BDG', 'BDE')"),
+     r'\[\delta = 180^\circ - 2\varphi\][[180-2×tan⁻¹(√(2))|70.52877937]]\[\delta \approx 70.53^\circ\]', "winkel_ee('wuerfel', 'BDG', 'BDE')"),
   ]),
  dict(id='v4', kompetenz=K, stufe='vertiefung', titel='Formeln am Extremfall testen', rechner=False, lernen='p10', lang=True, terme=False,
   auftrag=r'Eine gerade quadratische Pyramide hat die Grundkante \(a\), die Höhe \(h\) und die Seitenkante \(s\).', bild=bild_grenzfall(), teile=[
@@ -1202,7 +1202,7 @@ AUFGABEN = [
    t(r'Welche Formel ist richtig? Schliesse die drei anderen mit den Extremfällen und einer Skizze aus.<br>'
      r'(1) \(s = \sqrt{h^2 + a^2}\)<br>(2) \(s = \sqrt{h^2 + \frac{a^2}{2}}\)<br>(3) \(s = \sqrt{h^2 + \frac{a^2}{4}}\)<br>(4) \(s = h + \frac{a\sqrt{2}}{2}\)', r'Formel (2): \(s = \sqrt{h^2 + \frac{a^2}{2}}\)',
      r'<p>Der Fall \(a = 0\) gibt bei allen vier Formeln \(h\) und entscheidet nichts. Setze \(h = 0\) ein:</p><ul><li>(1) gibt \(a\), das ist zu lang.</li><li>(2) gibt \(\sqrt{\frac{a^2}{2}} = \frac{a\sqrt{2}}{2}\), das passt.</li>'
-     r'<li>(3) gibt \(\frac{a}{2}\), das ist zu kurz. Die Formel gehört zur Höhe der Seitendreiecke.</li><li>(4) gibt \(\frac{a\sqrt{2}}{2}\), das passt auch.</li></ul><p>(4) ist aber der Umweg über die Mitte der Grundfläche. Die Hypotenuse ist immer kürzer als beide Katheten zusammen. '
+     r'<li>(3) gibt \(\frac{a}{2}\), das ist zu kurz. Die Formel gehört zur Seitenhöhe.</li><li>(4) gibt \(\frac{a\sqrt{2}}{2}\), das passt auch.</li></ul><p>(4) ist aber der Umweg über die Mitte der Grundfläche. Die Hypotenuse ist immer kürzer als beide Katheten zusammen. '
      r'Also ist (2) richtig. Extremfälle entlarven falsche Formeln, sie beweisen keine.</p>\[s^2 = h^2 + \left(\frac{a\sqrt{2}}{2}\right)^2 = h^2 + \frac{a^2}{2}\]', 'sqrt(h**2 + (sqrt(2 * a**2) / 2)**2)',
      dict(s=['sqrt(h**2 + a**2 / 2)', 'sqrt(h**2 + a**2)', 'sqrt(h**2 + a**2 / 4)', 'h + a * sqrt(2) / 2'])),
   ]),
@@ -1255,7 +1255,7 @@ AUFGABEN = [
      r'<p>Ein regelmässiges Sechseck besteht aus sechs gleichseitigen Dreiecken. Von der Mitte bis zu einer Ecke sind es darum auch 2.5 m. Mit der Höhe entsteht ein rechtwinkliges Dreieck, der Balken ist die Hypotenuse.</p>\[\sqrt{2.5^2 + 1.8^2} = \sqrt{9.49} \approx 3.08\]', "abst('pavillon', 'AS')"),
    t(r'Unter welchem Winkel \(\varphi\) ist eine Dachfläche gegen die Horizontale geneigt?', r'\(\varphi \approx 39.74^\circ\)',
      r'<p>Gemessen wird senkrecht zur Traufe \(AB\), in ihrer Mitte \(N\). \(\overline{MN}\) ist die Höhe eines gleichseitigen Dreiecks mit der Seite 2.5 m.</p>' + nebeneinander(bild_pavillon(True), wahr('pavillon', 'N', 'M', 'S', [('NM', '2.165 m'), ('MS', '1.8 m')], [('N', 'φ')]))
-     + r'\[\overline{MN} = \sqrt{2.5^2 - 1.25^2} \approx 2.165\]\[\tan(\varphi) = \frac{1.8}{\sqrt{2.5^2 - 1.25^2}}\][[tan⁻¹(1.8÷√(2.5²−1.25²))|39.73960643]]\[\varphi \approx 39.74^\circ\]<p>Plausibel: Der Balken in Teilaufgabe a steigt flacher an, denn die Ecke liegt weiter von der Mitte weg.</p>',
+     + r'\[\overline{MN} = \sqrt{2.5^2 - 1.25^2} \approx 2.165\]\[\tan(\varphi) = \frac{1.8}{\sqrt{2.5^2 - 1.25^2}}\][[tan⁻¹(1.8÷√(2.5²-1.25²))|39.73960643]]\[\varphi \approx 39.74^\circ\]<p>Plausibel: Der Balken in Teilaufgabe a steigt flacher an, denn die Ecke liegt weiter von der Mitte weg.</p>',
      "winkel_ee('pavillon', 'ABS', 'ABC')", dict(str_MN='sqrt(2.5**2 - 1.25**2)', varphi="grad(winkel_ee('pavillon', 'ABS', 'ABC'))")),
   ]),
  dict(id='a5', kompetenz=K, stufe='anwendung', niveau='anspruchsvoll', titel='Sensor im Messrahmen', rechner=True, lernen='p8', lang=True, terme=False,
