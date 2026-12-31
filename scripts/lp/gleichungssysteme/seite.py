@@ -537,6 +537,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1 (Bestätigung 2 oder 3); G2 → 4; G3 → 1 und 4; G4 → 2 und 3; G5, G6 → 3; G7 → 4; G8 → 5 (b auch 4)</p>
           <p>🎯 <a href="../kompetenzen.html#tg-g2-3">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/gleichungssysteme.html">Lernpfad 2.3 Lineare Gleichungssysteme</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>

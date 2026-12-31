@@ -524,6 +524,18 @@ SEITEN = {
    titel='Lernpfad Lineare und quadratische Gleichungen (GF 2.2): Aufgaben mit Lösungsweg',
    beschreibung='52 Übungsaufgaben mit Lösungsweg zu linearen und quadratischen Gleichungen: Parameter, Diskriminante, Bruchgleichungen, Ungleichungen, Textaufgaben.',
    themen=['lineare Gleichung', 'quadratische Gleichung', 'Diskriminante', 'Parameter', 'Bruchgleichung', 'Satz von Vieta', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/gleichungssysteme.html': dict(
+   ort='Lernpfad · 2.3 Lineare Gleichungssysteme',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Lineare Gleichungssysteme (GF 2.3): Aufgaben mit Lösungsweg',
+   beschreibung='38 Übungsaufgaben mit Lösungsweg zu linearen Gleichungssystemen: rechnerisch und grafisch lösen, Sonderfälle, Parameter, drei Variablen, Textaufgaben.',
+   themen=['lineares Gleichungssystem', 'Einsetzverfahren', 'Additionsverfahren', 'Lösungsmenge', 'Parameter', 'drei Unbekannte', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/gleichungen-grundlagen.html': dict(
+   ort='Lernpfad · 2.1 Grundlagen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Grundlagen (GF 2.1): Aufgaben mit Lösungsweg',
+   beschreibung='35 Übungsaufgaben mit Lösungsweg zu den Grundlagen der Gleichungen: Ansatz aufstellen, Äquivalenz, Typ und Lösungsmenge, Probe, Formeln umstellen.',
+   themen=['Gleichung aufstellen', 'Äquivalenzumformung', 'Lösungsmenge', 'Definitionsmenge', 'Formel umstellen', 'Ungleichung', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',

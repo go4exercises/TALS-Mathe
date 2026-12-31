@@ -300,7 +300,7 @@ def laenge(tex):
     """Grobe Breite in Zeichen: Befehle zählen wie ein Zeichen, Klammern der Schreibweise gar nicht. Beim Gleichungssystem zählt die längste Zeile."""
     if 'display:inline-grid' in tex:
         zeilen = re.findall(r'<span style="white-space:nowrap">(.*?)</span>', tex)
-        return max(map(laenge, zeilen)) + 7
+        return max(map(laenge, zeilen), default=0) + 7
     tex = re.sub(r'<[^>]*>', '', tex)
     s = re.sub(r'\\(?:left|right|[,;!()\[\]])', '', tex)
     return len(re.sub(r'[{}^_]', '', re.sub(r'\\[a-zA-Z]+', 'x', s)))

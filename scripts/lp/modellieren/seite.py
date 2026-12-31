@@ -488,6 +488,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2 → 3; G3 → 3; G4 → 2; G5 → 2; G6 → 4; G7 → 4</p>
           <p>🎯 <a href="../kompetenzen.html#tg-g2-1">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
+          <p>✏️ <a href="../lernpfade/gleichungen-grundlagen.html">Lernpfad 2.1 Grundlagen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''
