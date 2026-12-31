@@ -556,7 +556,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2 → 2 und 3; G3 → 3; G4 → 4; G5 → 3 und 4; G6 → 5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s1-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/potenzen.html">Lernpfad Potenzen und Wurzeln</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/potenzen.html">Lernpfad 1.2 Potenzen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

@@ -594,7 +594,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2, G9 → 2; G3, G4 → 3; G5, G6 → 4; G7 → 1 und 4; G8, G10 → 5.</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s2-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/gleichungen.html">Lernpfad Gleichungen und Ungleichungen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/gleichungen.html">Lernpfad 2.2 Gleichungstypen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

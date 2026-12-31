@@ -536,7 +536,7 @@ MathJax = {{
 
 <div class="page-titel">
   <div class="pt-bereich">{fachname} · Teilgebiet {S['nr']} · Üben</div>
-  <h1 class="pt-h1">Lernpfad {S['titel']}</h1>
+  <h1 class="pt-h1">Lernpfad {S['nr']} {S['titel']}</h1>
 </div>
 
 <p class="lead">{S['lead']}</p>
@@ -555,7 +555,7 @@ MathJax = {{
   <select id="lpf-ordnung" aria-label="Aufgaben ordnen" autocomplete="off"><option value="komp" data-name="Kompetenz">Nach Kompetenz</option><option value="teil" data-name="Teilkapitel">Nach Teilkapitel</option></select>
   <button type="button" class="lpf-druck" aria-label="Aufgabenblatt drucken"><span>Aufgabenblatt drucken</span><b>Drucken</b></button>
 </div>
-<div class="lpf-druckkopf"><strong>Lernpfad {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span>{' · oHm: ohne Hilfsmittel lösen' if ohm else ''} · Lösungen: mathe.begreifbar.ch/{datei}</div></div>{koerper}
+<div class="lpf-druckkopf"><strong>Lernpfad {S['nr']} {S['titel']}</strong><span>Name: ______________________ &nbsp; Datum: ____________</span><div><span class="lpf-ansicht"></span>{' · oHm: ohne Hilfsmittel lösen' if ohm else ''} · Lösungen: mathe.begreifbar.ch/{datei}</div></div>{koerper}
 
 <div class="lpf-abschnitt">
 <h2 id="anwendungen" data-anker="anwendungen">Anwendungsaufgaben</h2>
@@ -603,8 +603,8 @@ STIL_UEBERSICHT = '''
 .lp-gl .ts-link:hover, .lp-gl .ts-link:focus-visible { background: var(--blau); color: var(--weiss); }
 .lp-sp .ts-link:hover, .lp-sp .ts-link:focus-visible { background: var(--lila); color: var(--weiss); }
 '''
-BEREICHE = {'g': {'1': 'Arithmetik und Algebra', '2': 'Gleichungen, Ungleichungen und Gleichungssysteme', '3': 'Funktionen', '4': 'Datenanalyse', '5': 'Geometrie'},
-            's': {'1': 'Arithmetik und Algebra', '2': 'Gleichungen und Ungleichungen', '3': 'Funktionen', '4': 'Geometrie'}}
+BEREICHE = {'g': {'1': 'Arithmetik/Algebra', '2': 'Gleichungen, Ungleichungen und Gleichungssysteme', '3': 'Funktionen', '4': 'Datenanalyse', '5': 'Geometrie'},
+            's': {'1': 'Arithmetik/Algebra', '2': 'Gleichungen', '3': 'Funktionen', '4': 'Geometrie'}}
 
 
 def uebersicht():
@@ -624,8 +624,8 @@ def uebersicht():
                 S, teile = m.SEITE, sum(len(a['teile']) for a in m.AUFGABEN)
                 tg = next(t for t in importlib.import_module('kompetenzen_' + S['matrix']).TEIL if t['nr'] == S['nr'])
                 ts = tg['seite'] if isinstance(tg['seite'], str) else tg['seite'][0]
-                bloecke += (f'\n  <div class="karte-lp">\n    <a href="{S["datei"]}" class="karte" aria-label="Lernpfad {S["titel"]}"></a>'
-                            f'\n    <div class="lp-zeile"><span class="k-tit">{S["titel"]}</span><a href="{ts}" class="ts-link" title="Themenseite {S["nr"]} {tg["titel"]}">{fach}{S["nr"]}</a></div>'
+                bloecke += (f'\n  <div class="karte-lp">\n    <a href="{S["datei"]}" class="karte" aria-label="Lernpfad {S["nr"]} {S["titel"]}"></a>'
+                            f'\n    <div class="lp-zeile"><span class="k-tit">{S["nr"]} {S["titel"]}</span><a href="{ts}" class="ts-link" title="Themenseite {S["nr"]} {S["titel"]}">{fach}{S["nr"]}</a></div>'
                             f'\n    <div class="lp-menge">{len(m.AUFGABEN)} Aufgaben mit {teile} Teilaufgaben</div>\n  </div>')
             bloecke += '\n</div>'
         bloecke += '\n</div>'

@@ -517,7 +517,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1, G2 → 1; G3 → 2; G4 → 3 (Nullstellen und Asymptoten); G5, G6 → 4; G7 → 5 (beide Paritäten); G8 → 5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s3-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/potenz-wurzelfunktionen.html">Lernpfad Potenz- und Wurzelfunktionen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/potenz-wurzelfunktionen.html">Lernpfad 3.2 Potenz- und Wurzelfunktionen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

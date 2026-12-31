@@ -481,7 +481,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1; G2, G3 → 2; G4 → 3; G5 → 4; G6 → 5; G7 → 3, 5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s3-6">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/betragsfunktionen.html">Lernpfad Betragsfunktionen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/betragsfunktionen.html">Lernpfad 3.6 Betragsfunktionen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

@@ -571,7 +571,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1 (Teil d: 2); G2 → 2; G3 → 3 (Teil d: 4); G4 → 4; G5 → 5; G6 → 5; G7 → 2 (Teil b: 4).</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s4-2">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/stereometrie.html">Lernpfad Stereometrie</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/stereometrie.html">Lernpfad 4.2 Stereometrie</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

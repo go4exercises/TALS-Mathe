@@ -14,20 +14,20 @@ Der Reihe nach (Auftraggeber, 30.12.2026). Massstab sind die Aufgaben des Buchka
 Je Lernpfad ein Bau-Agent und ein frischer Prüfer, höchstens drei nebeneinander, ein Commit je Lernpfad. Auch die kleinen
 Grundlagen-Teilgebiete bekommen einen eigenen, weil jedes eine eigene Präsentation mit rund zehn Themen hat.
 
-- [x] 1.1 Grundlagen (Terme und ihre Struktur)
+- [x] 1.1 Grundlagen
 - [x] 1.2 Potenzen
 - [x] 1.3 Logarithmen
-- [x] 2.1 Grundlagen (Gleichungstyp und Strategie)
-- [x] 2.2 Gleichungen und Ungleichungen
-- [x] 3.1 Grundlagen (Funktionen und Transformationen)
+- [x] 2.1 Grundlagen
+- [x] 2.2 Gleichungstypen
+- [x] 3.1 Grundlagen
 - [x] 3.2 Potenz- und Wurzelfunktionen
 - [x] 3.3 Polynomfunktionen
 - [x] 3.4 Exponential- und Logarithmusfunktionen
 - [x] 3.5 Trigonometrische Funktionen
 - [x] 3.6 Betragsfunktionen
-- [x] 4.1 Grundlagen (Raumgeometrie)
+- [x] 4.1 Grundlagen
 - [x] 4.2 Stereometrie
-- [x] 4.3 Vektorgeometrie
+- [x] 4.3 Zwei- und dreidimensionale Vektorgeometrie
 - [x] 4.3d Ebenen
 - [x] **1.3 Logarithmen nochmals gegen die Abschlussprüfungen gehalten** (31.12.2026): fünf Kernaufgaben ergänzt.
 

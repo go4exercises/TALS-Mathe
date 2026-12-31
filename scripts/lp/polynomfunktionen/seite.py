@@ -492,7 +492,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1 → 1, 2; G2 → 2; G3, G4 → 3; G5 → 4; G6, G7, G8 → 5</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s3-3">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/polynomfunktionen.html">Lernpfad Polynomfunktionen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/polynomfunktionen.html">Lernpfad 3.3 Polynomfunktionen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

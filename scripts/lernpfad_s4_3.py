@@ -18,7 +18,7 @@ import numpy as np
 from lernpfad_bild import (BLAU, GITTER, GRAU, GRUEN, HALO, LILA, ORANGE, SCHWARZ, Raum, bogen, figur, graph_frei, kreis, name, rechterwinkel, schrift,
                            strecke, tafel, vektorname, vieleck, zug)
 
-SEITE = dict(datei='lernpfade/vektorgeometrie.html', nr='4.3', titel='Vektorgeometrie', matrix='s4b', nav='s4-3a',
+SEITE = dict(datei='lernpfade/vektorgeometrie.html', nr='4.3', titel='Zwei- und dreidimensionale Vektorgeometrie', matrix='s4b', nav='s4-3a',
              lead='§A Aufgaben mit §T Teilaufgaben, vom ersten Pfeil über Polarform, Linearkombination und Skalarprodukt bis zu Geraden, Winkeln und '
                   'Abständen im Raum. Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Satz des Pythagoras, Sinus und Cosinus mit exakten Werten, zum Beispiel \(\cos 60^\circ = \frac{1}{2}\), '

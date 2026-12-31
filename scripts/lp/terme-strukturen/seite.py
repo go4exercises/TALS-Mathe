@@ -487,7 +487,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1, G2 → 1; G3, G4 → 2; G5, G6 → 3; G7, G8 → 4 (fehlt in G7 die Faktorisierung: 2).</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s1-1">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/terme-strukturen.html">Lernpfad Terme und ihre Struktur</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/terme-strukturen.html">Lernpfad 1.1 Grundlagen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

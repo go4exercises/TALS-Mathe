@@ -10,7 +10,7 @@ from math import cos, pi, sin
 from kompetenzen_bild import kreis, strecke, vieleck
 from lernpfad_bild import BLAU, GRAU, ORANGE, SCHWARZ, Raum, figur, name, schrift
 
-SEITE = dict(datei='lernpfade/terme-strukturen.html', nr='1.1', titel='Terme und ihre Struktur', matrix='s1', nav='s1-1',
+SEITE = dict(datei='lernpfade/terme-strukturen.html', nr='1.1', titel='Grundlagen', matrix='s1', nav='s1-1',
              lead='33 Aufgaben mit 110 Teilaufgaben, vom Namen eines Terms bis zu Doppelbrüchen und Formeln aus der Technik. Zu jeder '
                   'Aufgabe gibt es das Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Mit Brüchen rechnen, Potenzen mit natürlichen Exponenten und Quadratwurzeln, zum Beispiel \(\frac{2}{3} : \frac{4}{9} = \frac{3}{2}\) '

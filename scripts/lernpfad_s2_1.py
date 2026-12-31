@@ -13,13 +13,13 @@ import re
 
 from lernpfad_bild import BLAU, GRAU, ORANGE, SCHWARZ, figur, graph, kreis, name, schrift, strecke
 
-SEITE = dict(datei='lernpfade/gleichungen-strategie.html', nr='2.1', titel='Gleichungen: Typ und Strategie', matrix='s2', nav='s2-1',
+SEITE = dict(datei='lernpfade/gleichungen-strategie.html', nr='2.1', titel='Grundlagen', matrix='s2', nav='s2-1',
              lead='§A Aufgaben mit §T Teilaufgaben, vom Erkennen des Typs bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
                   'Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Lineare und quadratische Gleichungen lösen, zum Beispiel \(x^2 - 2x - 8 = 0\), Potenzen und Logarithmen '
                        r'wie \(2^5 = 32\) und \(\lg(100) = 2\).',
              vorlink=[('Themenseite Quadratische Gleichungen', 'grundlagen/g2-2b-quadratische-gleichungen.html'),
-                      ('Lernpfad Logarithmen', 'lernpfade/logarithmen.html')],
+                      ('Lernpfad 1.3 Logarithmen', 'lernpfade/logarithmen.html')],
              kurz=['Typ bestimmen', 'Lösen und überprüfen'],
              anwendung='Hier sind die Gleichungstypen gemischt. Entscheide selbst, welcher Weg passt, und prüfe, ob die Lösung zur Sache passt.')
 # Richtzeit in Minuten je Stufe, auf die Kompetenzen verteilt (Annahmen, nicht erprobt)

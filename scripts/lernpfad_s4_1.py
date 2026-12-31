@@ -18,7 +18,7 @@ import numpy as np
 from lernpfad_bild import BLAU, GITTER, GRAU, GRUEN, ORANGE, ROT, SCHWARZ, Raum, name, strecke, tafel
 from lernpfad_raum import Blatt, flach, Koerperbild, nebeneinander, netz, prisma_ecken, pyramide_ecken, QUADER, quader_ecken, rechteck
 
-SEITE = dict(datei='lernpfade/raumgeometrie-grundlagen.html', nr='4.1', titel='Grundlagen der Raumgeometrie', matrix='s4a', nav='s4-1',
+SEITE = dict(datei='lernpfade/raumgeometrie-grundlagen.html', nr='4.1', titel='Grundlagen', matrix='s4a', nav='s4-1',
              lead='§A Aufgaben mit §T Teilaufgaben: Schrägbild und Netz, Lage von Geraden und Ebenen, Winkel im Raum, Skizze und Überschlag. '
                   'Zu jeder Aufgabe gibt es das Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Satz des Pythagoras und Winkelfunktionen im rechtwinkligen Dreieck, zum Beispiel \(\tan(\varphi) = \frac{3}{4}\), also \(\varphi \approx 36.87^\circ\).',

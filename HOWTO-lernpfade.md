@@ -54,6 +54,10 @@ auch nicht in Kommentaren. Lehrmittel dienen nur als Massstab für Menge, Typen 
 5. **oHm** erscheint von selbst, wenn der Lehrplan die Kompetenz «auch ohne Hilfsmittel» verlangt und `rechner=False` ist.
 6. **Bilder** zeigen nur das Gegebene und werden gross angesehen, bevor sie als fertig gelten.
 
+**Der Titel des Lernpfads** (`SEITE['titel']`) ist der Name des Teilgebiets im Rahmenlehrplan, wie auf der Startseite («Grundlagen»,
+«Gleichungstypen»), bei Ergänzungen der Name der Themenseite. Keine eigenen Namen (Auftraggeber, 31.12.2026). Wo der Titel steht, geht die
+Nummer voran («Lernpfad 1.1 Grundlagen»), denn «Grundlagen» gibt es mehrmals.
+
 Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_s1_3.py`. Zwei sind leicht zu unterschätzen:
 
 - **`pruefung`** wird aus dem **Auftrag** gebildet, nie aus dem Resultat abgeschrieben. Sonst prüft der Test sich selbst.

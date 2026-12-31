@@ -7,7 +7,7 @@ import ast
 
 from lernpfad_bild import BLAU, ORANGE, SCHWARZ, figur, kreis, name, rechterwinkel, schrift, strecke, vieleck
 
-SEITE = dict(datei='lernpfade/potenzen.html', nr='1.2', titel='Potenzen und Wurzeln', matrix='s1', nav='s1-2',
+SEITE = dict(datei='lernpfade/potenzen.html', nr='1.2', titel='Potenzen', matrix='s1', nav='s1-2',
              lead='48 Aufgaben mit 168 Teilaufgaben, von der einzelnen Potenz bis zu verschachtelten Wurzeln und Anwendungen. Zu jeder '
                   'Aufgabe gibt es das Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Rechnen mit Brüchen, Ausklammern und die binomischen Formeln, zum Beispiel \((a + b)(a - b) = a^2 - b^2\).',

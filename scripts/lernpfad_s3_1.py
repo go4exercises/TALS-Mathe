@@ -14,7 +14,7 @@ import re
 from lernpfad_bild import BLAU, GRAU, GRUEN, ORANGE, SCHWARZ, figur, name, schrift, strecke, tabelle, tafel, vieleck, zug
 from lernpfad_bild import graph_frei as graph
 
-SEITE = dict(datei='lernpfade/funktionen-transformationen.html', nr='3.1', titel='Funktionen und Transformationen', matrix='s3', nav='s3-1',
+SEITE = dict(datei='lernpfade/funktionen-transformationen.html', nr='3.1', titel='Grundlagen', matrix='s3', nav='s3-1',
              lead='§A Aufgaben mit §T Teilaufgaben, vom Ablesen am Graphen bis zu Extremwertaufgaben. Zu jeder Aufgabe gibt es das '
                   'Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Quadratische Gleichungen lösen, zum Beispiel \(x^2 - 2x - 8 = 0\), und die Scheitelform der Parabel, zum Beispiel '

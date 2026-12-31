@@ -552,7 +552,7 @@ gt = f'''
           </table>
           <p>Aufgabe → Kapitel: G1, G2 → 1; G3, G4, G5 → 2; G6, G7, G8 → 3; G9, G10, G11 → 4.</p>
           <p>🎯 <a href="../kompetenzen.html#tg-s2-1">Meinen Stand einschätzen</a>: Halte in der Kompetenzmatrix fest, was du sicher kannst und was noch fehlt.</p>
-          <p>✏️ <a href="../lernpfade/gleichungen-strategie.html">Lernpfad Gleichungen: Typ und Strategie</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
+          <p>✏️ <a href="../lernpfade/gleichungen-strategie.html">Lernpfad 2.1 Grundlagen</a>: weitere Aufgaben in vier Stufen, mit Resultat und Lösungsweg.</p>
         </div>
       </div>
     </section>'''

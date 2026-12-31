@@ -12,13 +12,13 @@ import math
 
 from lernpfad_bild import BLAU, GRUEN, MINUS, ORANGE, SCHWARZ, figur, graph, graph_frei, kreis, schrift, strecke, vztabelle
 
-SEITE = dict(datei='lernpfade/gleichungen.html', nr='2.2', titel='Gleichungen und Ungleichungen', matrix='s2', nav='s2-2a',
+SEITE = dict(datei='lernpfade/gleichungen.html', nr='2.2', titel='Gleichungstypen', matrix='s2', nav='s2-2a',
              lead='56 Aufgaben mit 182 Teilaufgaben, von der einfachen Ungleichung bis zu Anwendungen. Zu jeder Aufgabe gibt es das '
                   'Resultat und den ganzen Lösungsweg.',
              vorwissen=r'Quadratische Gleichungen lösen und faktorisieren, zum Beispiel \(x^2 + 7x - 18 = (x + 9)(x - 2)\), dazu die Potenz- und '
                        'die Logarithmengesetze. Für die Polynomgleichungen auch die Polynomdivision.',
              vorlink=[('Themenseite Quadratische Gleichungen', 'grundlagen/g2-2b-quadratische-gleichungen.html'),
-                      ('Lernpfad Potenzen und Wurzeln', 'lernpfade/potenzen.html'), ('Lernpfad Logarithmen', 'lernpfade/logarithmen.html'),
+                      ('Lernpfad 1.2 Potenzen', 'lernpfade/potenzen.html'), ('Lernpfad 1.3 Logarithmen', 'lernpfade/logarithmen.html'),
                       ('Themenseite Algebraische Terme mit der Polynomdivision', 'grundlagen/g1-3-algebraische-terme.html')],
              kurz=['Ungleichungen', 'Potenzgleichungen', 'Wurzel- und Bruchgleichungen', 'Exponential- und Logarithmusgleichungen', 'Betragsgleichungen',
                    'Polynomgleichungen'],
