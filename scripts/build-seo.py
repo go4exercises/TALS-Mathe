@@ -560,6 +560,12 @@ SEITEN = {
    titel='Lernpfad Grundlagen der Raumgeometrie (SP 4.1): Aufgaben mit Lösungsweg',
    beschreibung='Lernpfad zu den Grundlagen der Raumgeometrie: Aufgaben mit Lösungsweg zu Schrägbild, Netz, Lage, Winkeln im Raum, Plausibilität und Satz von Cavalieri.',
    themen=['Raumgeometrie', 'Schrägbild', 'Netz', 'Stützdreieck', 'Winkel zwischen Gerade und Ebene', 'Satz von Cavalieri', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/ebenen.html': dict(
+   ort='Lernpfad · Ebenen',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Ebenen (SP 4.3d): Aufgaben mit Lösungsweg',
+   beschreibung='Ebenen im Raum üben: 26 Aufgaben zu Parametergleichung, Punktprobe, Durchstosspunkt, Lage und Schnittgerade, je mit Resultat und vollständigem Lösungsweg.',
+   themen=['Ebene', 'Parametergleichung', 'Punktprobe', 'Durchstosspunkt', 'Schnittgerade', 'Spannvektoren', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',

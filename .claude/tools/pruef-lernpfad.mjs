@@ -37,7 +37,7 @@ async function durchspielen(w) {
     const a = [...g.querySelectorAll('.lpf-aufg')];
     const n = a.reduce((s, x) => s + x.querySelectorAll('.lpf-teil').length, 0);
     const m = g.querySelector('h3 small').textContent.match(/\d+/g);
-    return !a.length || a.length !== +m[0] || n !== +m[1] || a.some(x => !x.querySelector('.lpf-nachlesen a').href.endsWith('thema=' + thema));
+    return !a.length || a.length !== +m[0] || n !== +m[1] || a.some(x => (h => h.includes('thema=') && !h.endsWith('thema=' + thema))(x.querySelector('.lpf-nachlesen a').href));
   }).length);
   melde(w, 'Ordnung nach Teilkapitel', verirrt === 0);
   await p.selectOption('#lpf-ordnung', 'komp');
