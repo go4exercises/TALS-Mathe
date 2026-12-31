@@ -64,7 +64,8 @@ Felder je Aufgabe und Teil: im Kopf von `scripts/lernpfad_s1_3.py`. Zwei sind le
 **Ablauf mit Agenten** (bei den ersten Lernpfaden bewährt, höchstens drei bauen gleichzeitig): Einer baut, ein **frischer** prüft und schreibt
 nur einen Bericht, der erste setzt ihn um. Danach selber die Bilder und Aufgabenansichten ansehen und einbinden. Die Prüfer fanden kaum
 falsche Resultate, aber Aufgaben, die dem Buch oder einer Abschlussprüfung zu ähnlich waren, und entbehrliche Teilaufgaben: beides
-ausdrücklich fragen.
+ausdrücklich fragen. Beim Ersetzen darf kein Aufgabentyp der Abschlussprüfungen verloren gehen: Er bleibt in anderer Verknüpfung, mit
+eigenen Zahlen und eigenem Kontext.
 
 
 1. `scripts/lernpfad_<fach><lg>_<nr>.py` anlegen, Aufbau wie `lernpfad_s1_3.py` (dort stehen die Felder), mit `UMFANG` und `OFFEN_MAX`.

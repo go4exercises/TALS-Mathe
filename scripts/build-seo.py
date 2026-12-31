@@ -566,6 +566,12 @@ SEITEN = {
    titel='Lernpfad Ebenen (SP 4.3d): Aufgaben mit Lösungsweg',
    beschreibung='Ebenen im Raum üben: 26 Aufgaben zu Parametergleichung, Punktprobe, Durchstosspunkt, Lage und Schnittgerade, je mit Resultat und vollständigem Lösungsweg.',
    themen=['Ebene', 'Parametergleichung', 'Punktprobe', 'Durchstosspunkt', 'Schnittgerade', 'Spannvektoren', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/vektorgeometrie.html': dict(
+   ort='Lernpfad · Vektorgeometrie',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Vektorgeometrie (SP 4.3): Aufgaben mit Lösungsweg',
+   beschreibung='Aufgaben zur Vektorgeometrie im Schwerpunktfach der BM: Vektoren, Polarform, Linearkombination, Skalarprodukt, Geraden und Abstände, mit ganzem Lösungsweg.',
+   themen=['Vektorgeometrie', 'Skalarprodukt', 'Linearkombination', 'Parametergleichung der Geraden', 'Polarkoordinaten', 'Abstand Punkt Gerade', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/logarithmen.html': dict(
    ort='Lernpfad · Logarithmen',
    typ='article', lrt='Aufgabensammlung',

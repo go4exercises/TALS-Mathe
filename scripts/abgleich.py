@@ -103,7 +103,7 @@ GRUNDLINIE = {
     '.claude/tools/render-check.mjs': 0.968,
     '.claude/tools/build-bilder.mjs': 0.753,
     '.claude/settings.json': 0.509,
-    'scripts/build-lernpfade.py': 0.530,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
+    'scripts/build-lernpfade.py': 0.473,   # seit 30.12.2026; Physik gliedert nach Abschnitten statt Kompetenzen und hat Figuren
 }
 
 # Projektdaten in KERN-Dateien: Diese Python-Zuweisungen auf oberster Ebene
@@ -133,26 +133,15 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Mathe', was='Kompetenzmatrix: Spalte «Üben» mit dem Lernpfad fuellen (30.12.2026)',
-         wie='Erst nach der Freigabe von lernpfade/dynamik.html noetig. scripts/build-kompetenzen.py: freiwilliges Feld lernpfad je '
-             'Kompetenz (Liste von Links) ersetzt «Lernpfad folgt» und im naechsten Schritt den uebergang, zwei Stellen; Physik hat den '
-             'Text heute fest in Z. 168. Beschreibung des Felds in scripts/kompetenzen_daten.py.'),
-    dict(quelle='Mathe', was='Lernpfade: Leiste ueber den Aufgaben in einer Zeile (30.12.2026)',
-         wie='Auftrag des Auftraggebers: Niveau und Ordnung als Auswahlliste (select#lpf-niveau, select#lpf-ordnung), daneben der '
-             'Druckknopf, alles in einer Zeile, auch bei 360 px. lpfDruecke() und die runden Knoepfe entfallen, der Hinweis zum PDF steht '
-             'in der Anleitung. Vorlage scripts/build-lernpfade.py in Mathe: .lpf-leiste, lpfFilter(), lpfOrdne(), .lpf-druck.'),
-    dict(quelle='Mathe', was='Lernpfade: Anleitung, Browser-Pruefer und Gegenprobe (30.12.2026)',
-         wie='Der Auftraggeber hat den Mathe-Lernpfad als Vorlage freigegeben. Neu in Mathe: HOWTO-lernpfade.md (Abgrenzung, Niveau, '
-             'Bauen, Pruefen, Einbinden), .claude/tools/pruef-lernpfad.mjs (Knoepfe, Antippen, Filter, Ordnung, Druck als PDF) und '
-             'verify_lernpfade.py --gegenprobe (verfaelscht jede Ziffer). In Physik je eine eigene Fassung: Folien statt Themen, Einheiten, '
-             'Kraefteskizzen. Die Kachel «Lernpfad folgt» der Startseite erst nach der Freigabe von dynamik.html aendern.'),
     dict(quelle='Mathe', was='Lernpfade: Uebersicht, Liste und Karopapier (31.12.2026)',
          wie='Ab dem zweiten Lernpfad: scripts/lernpfade_liste.py nennt die fertigen, build-lernpfade.py baut daraus auch lernpfade.html '
              '(uebersicht()), --nur prueft und baut einen noch nicht eingetragenen. Feld karo (mm) druckt Karopapier unter Zeichenaufgaben, '
-             'platz im Teil ueberschreibt die Schaetzung. verify_lernpfade.py zaehlt «lose» Teilaufgaben, deren Wortlaut die pruefung nicht erreicht.'),
+             'platz im Teil ueberschreibt die Schaetzung. verify_lernpfade.py zaehlt «lose» Teilaufgaben, deren Wortlaut die pruefung nicht erreicht. '
+             'steht_da(): Eine Zeichnung, die nur im Resultat steht, erscheint auch im Loesungsweg. platz() zaehlt Spaltenvektoren (pmatrix) kurz.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',
+    '.claude/tools/pruef-lernpfad.mjs': 'Mathe prueft Zuordnen und Themenlinks, Physik Antippen und die Leiste; Aufbau gleich.',
     'scripts/verify_lernpfade.py': 'Seit 30.12.2026: Physik rechnet mit Einheiten und misst Kraeftepfeile, Mathe mit Termen und '
         'Rechnereingaben. Aufgaben (lernpfad_*.py) und Figuren (lernpfad_figuren.py) gibt es nur je Fach.',
     '.claude/skills/preflight/preflight.py': 'Seit 30.11.2026 FACH (vorher KERN, Grundlinie 0.880): Ordner, Bibliothek, '
