@@ -414,9 +414,10 @@ def seitenname(modul, ziel):
 
 
 def folienwort(ziel):
-    """«Thema 3», wenn die Präsentation nummerierte Themen hat (Folien mit folie(…,'Titel')), sonst «Folie 3»."""
+    """«Thema 3» oder «Folie 3», so wie die Präsentation ihre Folien selbst zählt (Anzeige «Folie 3 / 18»)."""
     datei, _, n = ziel.partition('#thema=')
-    return ('Thema ' if re.search(r"^folie\([\w\[\]]+,'", km.lesen(datei) or '', re.M) else 'Folie ') + n
+    text = km.lesen(datei) or ''
+    return ('Thema ' if re.search(r"^folie\([\w\[\]']+,'", text, re.M) and 'Folie ${' not in text else 'Folie ') + n
 
 
 def lernen(modul):
@@ -433,7 +434,7 @@ def teilkapitel(modul, praes):
     if 'themen' in modul.SEITE:
         return [(titel, 'Präsentation', folienwort(ziel), ziel) if ziel.startswith('praesentationen/') else (titel, seitenname(modul, ziel), titel, ziel)
                 for titel, ziel in modul.SEITE['themen']]
-    titel = re.findall(r"^folie\([\w\[\]]+,'([^']*)'", km.lesen(praes) or '', re.M)
+    titel = re.findall(r"^folie\([\w\[\]']+,'([^']*)'", km.lesen(praes) or '', re.M)
     return [(t, 'Präsentation', f'Thema {n}', f'{praes}#thema={n}') for n, t in enumerate(titel, 1)]
 
 

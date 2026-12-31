@@ -56,7 +56,7 @@ Der Reihe nach wie im Schwerpunktfach (Auftraggeber, 31.12.2026), gleiches Verfa
 - [x] 5.1 Grundlagen
 - [ ] 5.2 Planimetrie
 - [ ] 5.3 Trigonometrische Berechnungen
-- [ ] 5.4 Einheitskreis
+- [x] 5.4 Einheitskreis
 - [ ] 5.5 Trigonometrische Gleichungen
 
 ## 4 · Aufgaben unabhängig nachrechnen

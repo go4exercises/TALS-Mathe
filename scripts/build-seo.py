@@ -578,6 +578,12 @@ SEITEN = {
    titel='Lernpfad Grundlagen (GF 5.1): Aufgaben mit Lösungsweg',
    beschreibung='Grundlagen der Geometrie üben: 25 Aufgaben mit 80 Teilaufgaben zu Skizze, Plausibilität, Grad, Radiant und Winkelpaaren, mit Resultat und Lösungsweg.',
    themen=['Bogenmass', 'Grad und Radiant umrechnen', 'Winkelarten', 'Winkelpaare', 'geometrische Skizze', 'Plausibilität', 'Aufgaben mit Lösungen', 'Lernpfad']),
+ 'lernpfade/einheitskreis.html': dict(
+   ort='Lernpfad · 5.4 Einheitskreis',
+   typ='article', lrt='Aufgabensammlung',
+   titel='Lernpfad Einheitskreis (GF 5.4): Aufgaben mit Lösungsweg',
+   beschreibung='Lernpfad Einheitskreis: 35 Aufgaben mit 113 Teilaufgaben und Lösungsweg zu Sinus, Cosinus und Tangens, Bogenmass, exakten Werten und Symmetrien.',
+   themen=['Einheitskreis', 'Bogenmass', 'exakte Werte', 'Quadranten', 'Arkusfunktionen', 'trigonometrischer Pythagoras', 'Aufgaben mit Lösungen', 'Lernpfad']),
  'lernpfade/terme-strukturen.html': dict(
    ort='Lernpfad · 1.1 Grundlagen',
    typ='article', lrt='Aufgabensammlung',
