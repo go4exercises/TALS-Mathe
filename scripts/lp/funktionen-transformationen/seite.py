@@ -680,12 +680,12 @@ oben = '''<div id="nav-root"></div>
      mit beliebigem Exponenten und Wurzelfunktionen im Detail (3.2), Polynome und ihre
      Nullstellen (3.3), Exponential- und Logarithmusfunktionen mit Wachstum (3.4),
      trigonometrische Funktionen mit Periode und Amplitude (3.5), Betragsfunktionen (3.6).
-     Streckung in x-Richtung nennt die Themenseite nicht — sie kommt bei den trigonometrischen
+     Streckung in x-Richtung steht auf der Themenseite und kommt im Leitprogramm der trigonometrischen
      Funktionen. Wurzel- und Exponentialgleichungen als Verfahren gehören zum Lerngebiet 2.
 
      Konventionen wie Themenseite SP 3.1: y = a·f(x − u) + v mit a blau, u orange, v grün;
      D, W; S(x | y); Intervalle [a; b] und ]a; b[. Abweichungen von der Themenseite, bewusst:
-     Sie schreibt L, hier steht 𝕃 wie im STYLEGUIDE und in den übrigen Leitprogrammen; sie gibt
+     Sie gibt
      Lösungsmengen von Ungleichungen als {x | …} an, hier als Intervalle (STYLEGUIDE §2.7);
      sie sagt in A6/A7 «lies ab» und in der Extremwert-Strategie «grafisch oder mit
      Wertetabelle» — hier wird nicht exakt Bestimmbares mit der Tabelle des TI-30X Pro

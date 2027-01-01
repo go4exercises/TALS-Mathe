@@ -429,7 +429,7 @@ gt = f'''
           <b>Selbsteinschätzung</b>
           <table>
             <tr><td>19 – 22 P</td><td>Die geprüften Teile sitzen. Wo du Punkte verloren hast: das Kapitel dieser Aufgabe nochmals (Zuordnung unten).</td></tr>
-            <tr><td>15 – 18 P</td><td>Den schwächsten Teil nochmals: Simulation und Übungen des Kapitels, in dem du die meisten Punkte verloren hast.</td></tr>
+            <tr><td>15 – 18 P</td><td>Den schwächsten Teil nochmals: Simulation und Übungen des Kapitels, in dem du den grössten Anteil der Punkte verloren hast. Zähle den Anteil, nicht die Punkte: Kapitel 4 steckt in vier Aufgaben und trägt am meisten.</td></tr>
             <tr><td>10 – 14 P</td><td>Zurück zu den Kapiteln aller Aufgaben, in denen du Punkte verloren hast.</td></tr>
             <tr><td>0 – 9 P</td><td>Zurück zu Kapitel 1 und von dort der Reihe nach weiter.</td></tr>
           </table>

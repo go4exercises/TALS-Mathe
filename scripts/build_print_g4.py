@@ -9,12 +9,12 @@ import os
 
 # ─── Header-Skelett (gleich für alle 4 Druckseiten-Typen) ─────────
 HEAD_FULL = '''<!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{druck_titel} · {thema_titel} — Mathe begreifbar</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../schriften.css">
 <link rel="stylesheet" href="../../print.css">
 {extra_style}<script>
 MathJax = {{
@@ -23,7 +23,7 @@ MathJax = {{
   options: {{ skipHtmlTags: ['script','noscript','style','textarea'] }}
 }};
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="../../../vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
 

@@ -163,4 +163,9 @@ FREMD = [
     ('Leitprogramm Gleichungen: Strategie und Themenseiten-Clip, √(2x + 3) = x', ['wq|2|3|0']),
     ('Gesamttest Gleichungen: Strategie, x⁵ = −50', ['an|5|-50']),
     ('Themenseite 2.2a, √x + 2 = 5 und √(2x + 3) − 4 = 1', ['wl|1|0|2|5', 'wl|2|3|-4|1']),
+    # Themenseite seit der Prüfung vom 01.01.2027
+    ('Themenseite 2.2a, x⁵ = −243, 3x⁵ + 96 = 0, 2x³ + 54 = 0', ['po|5|-243', 'pi|3|5|-32|96', 'pi|2|3|-27|54']),
+    ('Themenseite 2.2a, √(3x − 2) − 4 = 0', ['wl|3|-2|-4|0']),
+    ('Themenseite 2.2a, √(2x + 9) = x − 3, √(x + 1) = x − 1, √(x + 2) = x', ['wq|2|9|-3', 'wq|1|1|-1', 'wq|1|2|0']),
+    ('Themenseite 2.2a, 10/x = x − 3', ['bq|-2|5']),
 ]

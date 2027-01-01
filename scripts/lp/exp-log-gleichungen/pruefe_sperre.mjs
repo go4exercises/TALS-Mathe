@@ -110,7 +110,7 @@ const MUSS = ['4^{x-1} = 64', '8^{x+1} = 4^{x+3}', '2^{x+1} = 2^{3x-5}', '5 \\cd
   // in anderer Schreibweise als gestellt (das ist der Sinn der Normalform):
   '3^{x} = 2^{x+1}', '3^{x+1} = 5^{x}', '25^{x} + 125 = 30 \\cdot 5^{x}', '\\lg(x - 9) = 1 - \\lg(x)', '3^{2x} + 27 = 12 \\cdot 3^{x}',
   // Themenseite und vorausgesetzte Leitprogramme (Messungen der Prüfung):
-  '\\lg(x) + \\lg(x - 3) = 1', '1.2^{x} = 5', '\\lg(x - 4) = 1', '2^{x} = -8', '5^{x} = -25', '3^{x+1} + 3^{x} = 20'];
+  '\\log_2(x - 3) + \\log_2(x + 4) = 3', '1.2^{x} = 5', '\\lg(x - 4) = 1', '2^{x} = -8', '5^{x} = -25', '2^{x+3} - 2^{x} = 63'];
 const GLEICH = [['3^x = 2^{x+1}', '2^{x+1} = 3^{x}'], ['9^x - 12 \\cdot 3^x = -27', '3^{2x} - 12 \\cdot 3^{x} + 27 = 0'], ['\\lg(x - 3) = 1 - \\lg(x)', '\\lg(x) + \\lg(x - 3) = 1'],
   ['\\log_{2}(x - 1) = 3', '\\log_2\\left(x - 1\\right) - 3 = 0'], ['12\\,000 \\cdot 1.03^n = 15\\,000', '15000 = 12000 \\cdot 1.03^{t}']];
 const VERSCHIEDEN = [['2^{x+3} + 2^x = 72', '2^{x+1} - 2^x = 8'], ['2^x = 8', '2^x = 81'], ['2^x = 8', '2^x = -8'], ['\\lg(x) = 1', '\\lg(x) = -1'], ['3^{x+1} = 9', '3^{x-1} = 9'], ['\\lg(x) + \\lg(x - 3) = 1', '\\lg(x) + \\lg(x + 3) = 1']];

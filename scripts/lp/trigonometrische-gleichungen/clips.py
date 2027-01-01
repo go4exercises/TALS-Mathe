@@ -816,7 +816,7 @@ clip('kontrolle-tangens', 'Winkel finden: Kontrollfragen zum Tangens',
      ], art='Kontrollclip')
 
 # ════════════════════════════════════════════════ Kapitel 4 · Einführung
-# Beispiel der Themenseite: sin φ = 1/2 mit Lösungen 30°, 150°, 390°, 510° (Animation «Kurven», Aufgabe A5),
+# Beispiel der Themenseite: sin φ = 1/2 mit Lösungen 30°, 150°, 390°, 510° (Animation «Kurven», Aufgabe A3),
 # allgemeine Lösung im Wortlaut des Abschnitts «Lösungsmenge angeben»; tan φ = 1 (Tabelle «Spezialfälle»).
 P6 = P / 6
 KRE = lambda bahn, spur=True: {'mx': -1.8, 'bahn': bahn, 'spur': spur, 'farbe': 1}

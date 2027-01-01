@@ -334,7 +334,7 @@ k2 = kapitel(2, 'besondere-winkel', 'Besondere Winkel', 40,
              ('g5-4-lp-besondere-winkel', 'Besondere Winkel'),
              sim2, ('g5-4-lp-kontrolle-besondere-winkel', 'Kontrollfragen zu den besonderen Winkeln'),
              fest2, [uebung('exakter-wert', 'Exakte Werte'), uebung('referenzwinkel', 'Quadrant und Referenzwinkel')],
-             auf2, f'<a href="{TS}#umkehr">Themenseite 5.4, Strategie «Werte ohne Taschenrechner ablesen»</a> und <a href="{TS}#aufgaben">Aufgaben A1 und A3</a>',
+             auf2, f'<a href="{TS}#spezielle-winkel">Themenseite 5.4, Strategie «Werte ohne Taschenrechner ablesen»</a> und <a href="{TS}#aufgaben">Aufgaben A1 und A3</a>',
              'K2', 'ohne Hilfsmittel')
 
 # ------------------------------------------------------------------ Kapitel 3
@@ -557,9 +557,9 @@ oben = '''<div id="nav-root"></div>
        Gesamttest 30 — Summe 235 min ≈ fünf Lektionen plus Gesamttest.
 
      Kern: alles oben. Bewusst weggelassen (→ Themenseite 5.4): die Umrechnungstabelle sin ↔ cos ↔ tan mit
-     Wurzeltermen (hier nur der Weg über sin² + cos² = 1), die Merkregel «All Students Take Calculus»,
+     Wurzeltermen (hier nur der Weg über sin² + cos² = 1), die Merkregel für die Vorzeichen («Alle Schweizer trinken Cappuccino»),
      Definitions- und Wertemenge als Mengen (hier nur «zwischen −1 und 1» und «nicht definiert bei 90°, 270°»),
-     die Tagestemperatur als Sinuskurve (A7, Vertiefung, gehört zu den Funktionen SP 3.5). Nicht in diesem
+     die Tagestemperatur als Sinuskurve (A8, Vertiefung, gehört zu den Funktionen SP 3.5). Nicht in diesem
      Leitprogramm, sondern in GF 5.5 (Leitprogramm trigonometrische-gleichungen): alle Lösungen von sin x = c,
      die zweite Lösung als Verfahren, Lösungsmengen. Kapitel 5 zeigt den zweiten Kreispunkt nur, um zu
      erklären, warum der Rechner einen einzigen Winkel liefert.

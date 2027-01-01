@@ -423,7 +423,7 @@ k3 = kapitel(3, 'zwei-wurzeln', 'Gleichungen mit zwei Wurzeln', 60,
              ('s2-2a-lp-zweiwurzeln', 'Zwei Wurzeln: zusammenfassen oder zweimal quadrieren'), umformer(3, 'Umformer: Gleichungen mit zwei Wurzeln'),
              ('s2-2a-lp-kontrolle-zweiwurzeln', 'Kontrollfragen zu Gleichungen mit zwei Wurzeln'),
              fest3, [uebung('gleichewurzeln', 'Gleiche Wurzeln zusammenfassen'), uebung('wurzelgleich', 'Wurzel gleich Wurzel'), uebung('zweiwurzeln', 'Zweimal quadrieren')],
-             auf3, f'<a href="{TS}#theorie">Themenseite 2.2a, Beispiele mit zwei Wurzeln</a> und <a href="{TS}#aufgaben">Aufgaben</a>', komp='K2')
+             auf3, f'<a href="{TS}#typen">Themenseite 2.2a, Beispiele mit zwei Wurzeln</a> und <a href="{TS}#aufgaben">Aufgaben</a>', komp='K2')
 
 # ------------------------------------------------------------------ Kapitel 4
 fest4 = rf'''      <div class="festhalten">
@@ -499,7 +499,7 @@ k5 = kapitel(5, 'bruchgleichungen-quadratisch', 'Bruchgleichungen, die quadratis
              ('s2-2a-lp-bruchquad', 'Bruchgleichungen, die quadratisch werden'), umformer(5, 'Umformer: Bruchgleichungen, die quadratisch werden'),
              ('s2-2a-lp-kontrolle-bruchquad', 'Kontrollfragen zu quadratischen Bruchgleichungen'),
              fest5, [uebung('bruchquad', 'Bruchgleichung mit zwei Lösungen'), uebung('bruchfalle', 'Kandidaten prüfen')],
-             auf5, f'<a href="{TS}#theorie">Themenseite 2.2a, Beispiele</a> und <a href="{TS}#aufgaben">Aufgaben</a>', komp='K2')
+             auf5, f'<a href="{TS}#typen">Themenseite 2.2a, Beispiele</a> und <a href="{TS}#aufgaben">Aufgaben</a>', komp='K2')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/' + LPNAME + '/'

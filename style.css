@@ -1543,6 +1543,9 @@ canvas { display: block; width: 100%; }
    ══════════════════════════════════════════════════════════════════════ */
 mjx-container { max-width: 100%; }
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; }
+/* Klammern, Betragsstriche und Nenner ragen bis 2 px über das SVG hinaus und wurden vom
+   overflow abgeschnitten. Der Innenabstand geht vom Aussenabstand ab, die Zeilenabstände bleiben. */
+body mjx-container[jax="SVG"][display="true"] { padding-block: 3px; margin-block: calc(1em - 3px); }
 /* Lange Inline-Formeln (z.B. Mengenschreibweisen) dürfen ebenfalls scrollen. */
 mjx-container:not([display="true"]) { overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 /* In Tabellen behalten Formeln ihre Grösse. Sonst schrumpfen sie auf dem Handy bis zur

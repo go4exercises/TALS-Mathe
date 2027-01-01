@@ -330,7 +330,7 @@ UFS = 'Jetzt du: sechs Aufgaben im Umformer.'
 
 # ════════════════════════════════════════════════ Kapitel 1 · Einführung
 # Beispiele: 2^x = 64, 5^{2x−1} = 125, 4^x = 8 (typischer Fehler 8 : 4 = 2 gibt ein anderes Resultat als 3/2),
-# 3^x = −9 und 3^x = 1/9. Die Themenseite nimmt 7^{4x−13} = 343.
+# 3^x = −9 und 3^x = 1/9. Die Themenseite nimmt 5^{2x−3} = 625.
 CLIP = 'vergleichen'
 WA = dict(xbereich=[-1.5, 7.5], ybereich=[-8, 76], xteilung=yt(2, 4, 6), yteilung=yt(16, 32, 48, 64))
 WB = dict(xbereich=[-3.5, 3.5], ybereich=[-11, 11], xteilung=yt(-3, -2, -1, 1, 2, 3), yteilung=yt(-9, -6, -3, 3, 6, 9))
@@ -451,7 +451,7 @@ clip('kontrolle-vergleichen', 'Kontrollfragen: Exponenten vergleichen',
 
 # ════════════════════════════════════════════════ Kapitel 2 · Einführung
 # Beispiele: 3^x = 20 (≈ 2.727), 5 · 2^x = 60 (Fehler 10^x = 60 gäbe 1.778 statt 3.585), 2^{x+1} = 3^x (≈ 1.710).
-# Die Themenseite nimmt 3^x = 8.
+# Die Themenseite nimmt 6^x = 50.
 CLIP = 'logarithmieren'
 WC = dict(xbereich=[-1.2, 4.2], ybereich=[-4, 32], xteilung=yt(1, 2, 3, 4), yteilung=yt(9, 20, 27))
 clip('logarithmieren', 'Logarithmieren: wenn die Basen nicht passen',
@@ -565,7 +565,7 @@ clip('kontrolle-logarithmieren', 'Kontrollfragen: Logarithmieren',
 
 # ════════════════════════════════════════════════ Kapitel 3 · Einführung
 # Beispiele: 2^{x+3} + 2^x = 45 (gliedweise logarithmiert: x ≈ 1.246, Probe 21.3 statt 45; richtig log₂(5) ≈ 2.322),
-# 4^x − 2 · 2^x − 8 = 0 (u = 4 oder u = −2, 𝕃 = {2}). Die Themenseite nimmt 3^{x+1} + 3^x = 20 und 3^{2x} + 9 = 10 · 3^x.
+# 4^x − 2 · 2^x − 8 = 0 (u = 4 oder u = −2, 𝕃 = {2}). Die Themenseite nimmt 2^{x+3} − 2^x = 63 und 4^x + 32 = 12 · 2^x.
 CLIP = 'substituieren'
 WD = dict(xbereich=[-3.5, 3.5], ybereich=[-4, 8], xteilung=yt(-3, -2, -1, 1, 2, 3), yteilung=yt(-2, 2, 4, 6))
 clip('substituieren', 'Summen von Potenzen: ausklammern und substituieren',
@@ -685,7 +685,7 @@ clip('kontrolle-substituieren', 'Kontrollfragen: ausklammern und substituieren',
 
 # ════════════════════════════════════════════════ Kapitel 4 · Einführung
 # Beispiele: log₂(x − 1) = 3 (x = 9), log₂(x) + log₂(x − 6) = 4 (Kandidaten 8 und −2, 𝕃 = {8}).
-# Die Themenseite nimmt log₂ x + log₂(x − 2) = 3 und lg(x − 3) = 1 − lg x.
+# Die Themenseite nimmt log₃(5x − 1) = 2 + log₃(x − 1) und log₂(x − 3) + log₂(x + 4) = 3.
 CLIP = 'logarithmusgleichungen'
 WL = dict(xbereich=[-2.5, 11], ybereich=[-3.5, 5], xteilung=yt(2, 4, 6, 8, 10), yteilung=yt(-3, -2, -1, 1, 2, 3, 4))
 WN = dict(xbereich=[-4.5, 11], ybereich=[-4, 4], achsen=False, raster=False)      # Zahlenstrahl, selbst gezeichnet

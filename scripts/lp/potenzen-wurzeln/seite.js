@@ -649,7 +649,7 @@
       // ge|op|a|b|n — gleicher Exponent
       'ge|durch|12|4|3', 'ge|mal|0.5|6|4', 'ge|mal|1.5|4|3', 'ge|mal|4|1.5|3', 'ge|mal|5|2|3', 'ge|mal|2|5|3',
       // wn|n|k — n-te Wurzel
-      'wn|3|4', 'wn|4|3', 'wn|3|3', 'wn|4|2', 'wn|3|5', 'wn|6|2', 'wn|4|4', 'wn|5|3', 'wn|3|0.2', 'wn|6|10', 'wn|4|0.2', 'wn|3|7', 'wn|3|0.3',
+      'wn|3|4', 'wn|4|3', 'wn|3|3', 'wn|4|2', 'wn|3|5', 'wn|6|2', 'wn|4|4', 'wn|4|5', 'wn|5|3', 'wn|3|0.2', 'wn|6|10', 'wn|4|0.2', 'wn|3|7', 'wn|3|0.3',
       // en|n|N — einschachteln
       'en|3|10', 'en|3|20', 'en|3|50', 'en|3|100', 'en|4|50', 'en|3|686', 'en|4|300',
       // rw|B|m|n — rationale Exponenten

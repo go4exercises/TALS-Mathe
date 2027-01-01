@@ -629,13 +629,13 @@ oben = '''<div id="nav-root"></div>
      Leitprogramm exp-log-funktionen) — die Sachaufgaben geben das Modell vor oder nennen den Jahresfaktor, gelöst wird
      nur die Gleichung; Potenz-, Wurzel- und Bruchgleichungen (SP 2.2a); Betrag, Polynome, Ungleichungen (SP 2.2c).
      Feste Aufgaben jener Leitprogramme (3 · 3^t = 243, 100 · 0.5^{t/3} = 12.5, 2^t = 512, 1.04^n = 2) und die Beispiele
-     der Themenseite (7^{4x−13} = 343, 3^x = 8, 3^{x+1} + 3^x = 20, 3^{2x} + 9 = 10 · 3^x, lg(x − 3) = 1 − lg x,
-     3 lg x² + 7 = 13, 4^x − 7 · 2^x = 8, log₂ x + log₂(x − 2) = 3 …) kommen hier nicht vor.
+     der Themenseite (5^{2x−3} = 625, 6^x = 50, 2^{x+3} − 2^x = 63, 4^x + 32 = 12 · 2^x, log₃(5x − 1) = 2 + log₃(x − 1),
+     log₂(x − 3) + log₂(x + 4) = 3, 2 log₃(x²) − 1 = 7 …) kommen hier nicht vor.
 
      Planung (Kapitel | Lernziel | Clips | Tüfteln | Beispiel (Quelle) | Häufiger Fehler | min):
        0 | Vorwissen prüfen | s1-3-logarithmus-begriff (Themenseite SP 1.3) | — | — | — | 10
-       1 | gleiche Basis herstellen, Exponenten vergleichen; b ≤ 0 | s2-2b-lp-vergleichen, -kontrolle-vergleichen | Umformer, 6 Aufgaben | 4^x = 8 (eigenes: «8 : 4» gibt 2 statt 1.5; Themenseite Beispiel 1 nimmt 7^{4x−13} = 343) | Basis als Faktor; Vergleich bei verschiedenen Basen | 40
-       2 | logarithmieren, exakt/genähert, zwei Basen | s2-2b-lp-logarithmieren, -kontrolle-logarithmieren | Umformer, 6 Aufgaben | 3^x = 20, 5 · 2^x = 60, 2^{x+1} = 3^x (eigene; Themenseite Beispiel 2: 3^x = 8) | 5 · 2^x = 10^x; Klammer um den Exponenten | 50
+       1 | gleiche Basis herstellen, Exponenten vergleichen; b ≤ 0 | s2-2b-lp-vergleichen, -kontrolle-vergleichen | Umformer, 6 Aufgaben | 4^x = 8 (eigenes: «8 : 4» gibt 2 statt 1.5; Themenseite Beispiel 1 nimmt 5^{2x−3} = 625) | Basis als Faktor; Vergleich bei verschiedenen Basen | 40
+       2 | logarithmieren, exakt/genähert, zwei Basen | s2-2b-lp-logarithmieren, -kontrolle-logarithmieren | Umformer, 6 Aufgaben | 3^x = 20, 5 · 2^x = 60, 2^{x+1} = 3^x (eigene; Themenseite Beispiel 2: 6^x = 50) | 5 · 2^x = 10^x; Klammer um den Exponenten | 50
        3 | ausklammern, substituieren u = a^x, u > 0, Rücksubstitution | s2-2b-lp-substituieren, -kontrolle-substituieren | Umformer, 6 Aufgaben (die 6. Vertiefung) | 2^{x+3} + 2^x = 45, 4^x − 2 · 2^x − 8 = 0 (eigene; Themenseite Beispiele 3 und 4) | u < 0 weiterrechnen; Rücksubstitution vergessen | 50
        4 | D, zusammenfassen, entlogarithmieren, Scheinlösung | s2-2b-lp-logarithmusgleichungen, -kontrolle-… | Umformer, 6 Aufgaben | log₂(x) + log₂(x − 6) = 4 (eigenes; Themenseite Beispiel 6) | D vergessen; Summe statt Produkt | 50
        5 | Verfahren wählen; Sachaufgabe, Grundmenge | s2-2b-lp-weg, -kontrolle-weg; g3-1-ti30x-wertetabelle (Vertiefung) | Umformer, 6 Aufgaben (Verfahren wählen) | 4000 · 1.025^n = 5000 (eigenes: n ≈ 9.04, Antwort 10 Jahre) | Lösung der Gleichung als Antwort | 45

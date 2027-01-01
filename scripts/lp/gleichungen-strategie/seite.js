@@ -703,7 +703,8 @@
       'po|3|4|48', 'po|1|2|25', 'lb|-5|3|2', 'po|1|2|9', 'pr|4|3', 'pr|3|1', 'pr|4|5', 'pr|3|3',
       'pr|5|3', 'ex|1|4|0|81', 'po|1|6|729', 'po|1|3|-27', 'po|1|3|-8', 'po|1|5|-243', 'po|2|3|54', 'be|3|-2',
       'ex|2|5|4|54', 'dm|l|1|-3', 'dm|w|1|-3', 'dm|w|-1|5', 'dm|w|2|-6', 'dm|w|-2|6', 'dm|l|2|8', 'ws|1|3|3',
-      'ws|1|5|1', 'ws|1|7|5', 'vl|3|-6|2', 'vl|2|4|3|5', 'ra|12|-1|4', 'ra|10|1|2',
+      'ws|1|5|1', 'ws|1|7|5', 'vl|3|-6|2', 'vl|2|4|3|5', 'ra|12|-1|4', 'ra|10|1|2', 'lg|2|-5|4', 'be|2|7',
+      'ra|12|1|4',
       /* SPERRE-AUTO:ENDE */
       // von Hand: Sachaufgaben, Leistenziele und Zwischenzeilen, die das Skript nicht als Aufgabengleichung liest
       // (Prüfung 26.12.2026, M4). Clip «Umkehren» und Festhalten 2: 3 · 2^x + 1 = 25 · Simulation 1, Aufgabe 6:

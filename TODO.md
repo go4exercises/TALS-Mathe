@@ -172,12 +172,12 @@ noch ausdrücklich, R setzt Fragen zurück (`FRAGEN_JS`); 4 Clips neu vertont (1
 
 ## Übertrag und Werkzeug
 
-- [ ] `scripts/abgleich.py`: `build-clips.py` liegt am 03.10.2026 bei **94.2 %**
+- [x] `scripts/abgleich.py`: `build-clips.py` liegt am 03.10.2026 bei **94.2 %**
   (Grundlinie 84 %) — die Datei ist dem Schwesterrepo also *näher* als die Grundlinie
   verlangt, und das Skript bittet um das Nachtragen der höheren Grundlinie. Eintrag in
   `OFFEN` und neue Grundlinie erst nach Abnahme, und vorher
   `python3 scripts/abgleich.py --diff scripts/abgleich.py`: die Datei selbst steht bei
-  93.1 % gegen Grundlinie 100 %, drüben liegt also eine neuere Fassung.
+  93.1 % gegen Grundlinie 100 %, drüben liegt also eine neuere Fassung. **→ Nachgesehen 01.01.2027: Grundlinie steht auf 99.8 %, der Übertrag ist in Physik angekommen.**
 - [–] Physik-Übertrag: steht in `TODO-schwesterprojekt.md` (zwei Einträge vom 02.10.2026),
   wird in einer Physik-Session abgearbeitet.
 - [x] **Teilvertonung in `build-clip-ton.py`** (Wunsch 08.10.2026; erledigt: `--szenen`, dazu `--fragen` in `build-clip-fragen-ton.py`, Übertrag in `TODO-schwesterprojekt.md` und `OFFEN`): Das Skript vertont immer den ganzen Clip in eine
@@ -202,12 +202,12 @@ noch ausdrücklich, R setzt Fragen zurück (`FRAGEN_JS`); 4 Clips neu vertont (1
 
 ## Ältere Leitprogramme ans Vorbild angleichen
 
-- [ ] `potenzen`, `quadratische-gleichungen`, `gleichungssysteme`: Warnkasten orange statt rot,
+- [x] `potenzen`, `quadratische-gleichungen`, `gleichungssysteme`: Warnkasten orange statt rot,
   `\mathbb{L}` statt `L` (gezählt 02.10.2026: `quadratische-gleichungen` 34 ×
-  `\(L =`, `gleichungssysteme` 8 ×, `potenzen` 0) — per Skript, danach Pre-Flight.
-- [ ] Entscheid offen: Sollen diese Leitprogramme auch auf das Kapitelmuster
+  `\(L =`, `gleichungssysteme` 8 ×, `potenzen` 0) — per Skript, danach Pre-Flight. **→ Nachgesehen 01.01.2027: kein «L =» mehr, alle drei Seiten sind seither neu gebaut oder abgelöst.**
+- [x] Entscheid offen: Sollen diese Leitprogramme auch auf das Kapitelmuster
   (Einführungsclip → Animation mit Aufgabenleiste → Kontrollclip) und auf Gesamttest als PDF
-  umgestellt werden, oder bleibt das neuen Leitprogrammen vorbehalten?
+  umgestellt werden, oder bleibt das neuen Leitprogrammen vorbehalten? **→ Nachgesehen 01.01.2027: erledigt, alle sichtbaren Leitprogramme folgen dem Kapitelmuster und haben den Gesamttest als PDF.**
 
 ## Ideen (ohne Auftrag)
 
@@ -620,11 +620,11 @@ Was offen bleibt, steht unten.
   hören (26), Geräte, Tastatur, Druck und ein echter Schülerdurchlauf (27). Liegen
   beim Auftraggeber; 26 betrifft nach den Neuvertonungen dieses Durchgangs alle neun
   Haupt- und 68 Fragetöne neu.
-- [ ] **19 (Rest) — Gewichtung der Kapitel.** Die Zuordnung nach Fehlerart steht jetzt
+- [x] **19 (Rest) — Gewichtung der Kapitel.** Die Zuordnung nach Fehlerart steht jetzt
   auf der Seite und im Paket. Offen bleibt, dass die vier Kapitel ungleich viele
   Gesamttest-Punkte tragen (Kapitel 4 deutlich am meisten); eine Wiederholung «nach den
   meisten verlorenen Punkten» bevorzugt es dadurch. Braucht eine Entscheidung über die
-  Aufgabenverteilung, nicht nur eine Textänderung.
+  Aufgabenverteilung, nicht nur eine Textänderung. **→ 01.01.2027: Aufgabenverteilung bleibt, die Empfehlung geht jetzt nach dem Anteil der verlorenen Punkte statt nach der Punktzahl.**
 
 **Vom Prüfbericht ausdrücklich als gut bewertet und darum unangetastet:** der manuelle
 Fortschritt «Aufgabenblöcke bearbeitet», die Trennung gelöst/übersprungen in der
@@ -1323,7 +1323,7 @@ Nachgeprüft vom Hauptagenten: H1 (`clips.py:616`), H3 (`seite.js:411` `fam.valu
 - [x] Seite: 1a «Beide stimmen: 𝕃 = …» schliesst ohne Begründung auf die ganze Menge (auch Live-Zeile Punkt-Sucher); Umformer Kap. 5 A1 Knoten c «in (II) einsetzen» rot, ist gültig (`umformer.py:277`); Diagnose «Nach y auflösen» bei \(b\lt0\) falsch zugeordnet (`seite.js:518`); «proportional» nicht eingeführt (`seite.js:678`, 4e) → «Vielfaches»; «rechte Seite vergessen» nur bei \(+k\) erkannt; 3e Summengerade grün; Definition ohne «a, b nicht beide 0»; «ohne zu rechnen» → «ohne das System zu lösen»; Zeiten Kap. 2/3 knapp.
 - [x] Clips: gesprochene Gleichungen ohne Klammern (kontrolle-addition F3, kontrolle-drei F1 auch im Text); «\(6x+3y=9 = 3\cdot(…)\)» als Kette (kontrolle-faelle F2); «null gleich fünf» vs. Beispiel \(0=2\); «heissen gleiche Steigung»; orange Gerade ohne \(k\)-Marke (faelle); C5 Klammer beim Einsetzen fehlt in der richtigen Antwort; «wandert»; (I)/(II) im Fragetext kontrolle-schnittpunkt F1; «Lösungsmenge ist eins und zwei»; «|+2» fehlt (einsetzen «Lösen»); \(7=7\) zu spät; Vorwissensclip-Farben blau/orange anders belegt.
 - [x] PDFs: G3 Zeile 1 verlangt alle drei Lagen, Begründung über Eliminieren streichen; G4 «am kürzesten» knapp (Addition gleich kurz) — begründete Addition regeln; G1(b) «Verfahren deiner Wahl» vs. Probe; G5 Probe in geordneter Form; G6 Probe allein als Begründung; G7(b) Folgepunkt nach falschem k; Selbsteinschätzung ohne K1/K2; Layout Seite 3 halb leer, G8 allein, G1 wenig Linien.
-- [ ] Themenseite g2-3 (beim Bau gemeldet, nicht Teil des LP): 3×3-Beispiel schreibt \(\{(t \mid t \mid 6-2t) \mid t\in\mathbb{R}\}\) statt Doppelpunkt mit x; dasselbe Beispiel «mit dem Additionsverfahren» rechnet mit Einsetzen; Beschriftung G1/G2/G3 vs. (I)/(II) gemischt.
+- [x] Themenseite g2-3 (beim Bau gemeldet, nicht Teil des LP): 3×3-Beispiel schreibt \(\{(t \mid t \mid 6-2t) \mid t\in\mathbb{R}\}\) statt Doppelpunkt mit x; dasselbe Beispiel «mit dem Additionsverfahren» rechnet mit Einsetzen; Beschriftung G1/G2/G3 vs. (I)/(II) gemischt. **→ 01.01.2027: Satz auf «Einsetzverfahren» berichtigt; G1 bis G3 stehen bei drei Gleichungen, (I) und (II) bei zwei.**
 
 ## Prüfung Terme lesen, GF 1.1 (24.12.2026)
 
@@ -1377,10 +1377,10 @@ Meldung «Erlaubt …» in Simulation 1 unerreichbar; Gesamttest prüft «erklä
 ## Themenseiten 1.1–1.4: beim Bau der Leitprogramme gemeldet (24.12.2026)
 
 Nicht geändert (ausserhalb des Auftrags), zu entscheiden:
-- [ ] g1-1: \(-x^2\) heisst einmal «Negation einer Potenz», in A1 «Multiplikation mit \(-1\)»; Farbe der Hauptoperation uneinheitlich; A2 zählt «drei Summanden», der Strukturbaum ist binär.
-- [ ] g1-2: Mengen mit Komma statt Strichpunkt aufgezählt; Hierarchie der Operationen (RLP-Kompetenz) nur in A3 und im TI-Clip; Zeile zu Ordnungsrelationen «\(-7 < -2\): … kleinerer Betrag nach Vorzeichen-Wechsel = grösser» unklar; Rundungstabelle zeigt «0.0», «284500.0»; negative Zahlen gerundet ohne Regel; «\(\mathbb{N}^*\)» in der Zusammenfassung nicht erklärt; «minus von minus = plus» ungenau.
-- [ ] g1-3: Definitionsmenge im Text \(D\), im Werkzeug-Kasten \(\mathbb{D}\); «Fr.» statt CHF im Einstieg; **Abschnitt 7.4, Beispiel 1 endet mit ausmultipliziertem Nenner \((5x+2)/(x^2-4)\), der Merksatz «Die zwei Ablaufketten» sagt, Nenner würden nie ausmultipliziert.**
-- [ ] g1-4: **Irrationalität «keine perfekten Quadrate» gilt nur für natürliche Zahlen** (wie H2 oben); Mini-Check schreibt \(m\cdot 10^n\), sonst \(a\cdot 10^n\); Warnkasten Hierarchie «prüfen … aus» statt «werten … aus»; Vergleichsregel ohne «positiv, normiert».
+- [x] g1-1: \(-x^2\) heisst einmal «Negation einer Potenz», in A1 «Multiplikation mit \(-1\)»; Farbe der Hauptoperation uneinheitlich; A2 zählt «drei Summanden», der Strukturbaum ist binär. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
+- [x] g1-2: Mengen mit Komma statt Strichpunkt aufgezählt; Hierarchie der Operationen (RLP-Kompetenz) nur in A3 und im TI-Clip; Zeile zu Ordnungsrelationen «\(-7 < -2\): … kleinerer Betrag nach Vorzeichen-Wechsel = grösser» unklar; Rundungstabelle zeigt «0.0», «284500.0»; negative Zahlen gerundet ohne Regel; «\(\mathbb{N}^*\)» in der Zusammenfassung nicht erklärt; «minus von minus = plus» ungenau. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
+- [x] g1-3: Definitionsmenge im Text \(D\), im Werkzeug-Kasten \(\mathbb{D}\); «Fr.» statt CHF im Einstieg; **Abschnitt 7.4, Beispiel 1 endet mit ausmultipliziertem Nenner \((5x+2)/(x^2-4)\), der Merksatz «Die zwei Ablaufketten» sagt, Nenner würden nie ausmultipliziert.** **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
+- [x] g1-4: **Irrationalität «keine perfekten Quadrate» gilt nur für natürliche Zahlen** (wie H2 oben); Mini-Check schreibt \(m\cdot 10^n\), sonst \(a\cdot 10^n\); Warnkasten Hierarchie «prüfen … aus» statt «werten … aus»; Vergleichsregel ohne «positiv, normiert». **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Prüfung Algebraische Terme, GF 1.3 (24.12.2026)
 
@@ -1465,7 +1465,7 @@ Szenenende in unveränderten Szenen; `sprechzeiten.py` nach dem Beheben nicht er
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4) — hier besonders G4 (Textantworten).
 
 ### Themenseite g4-1 (gemeldet, nicht geändert)
-- [ ] **Rang bei gleichen Werten**: aufeinanderfolgende Ränge (keine geteilten) — fachlicher Entscheid, zu bestätigen. Karte «Kategorial» sagt «zählen und ordnen» (stimmt für Augenfarbe nicht); «n ist die Anzahl der Werte» statt der Merkmalsträger; «Vollerhebung» und \(N\) fehlen; «wir» und „…".
+- [x] **Rang bei gleichen Werten**: aufeinanderfolgende Ränge (keine geteilten) — fachlicher Entscheid, zu bestätigen. Karte «Kategorial» sagt «zählen und ordnen» (stimmt für Augenfarbe nicht); «n ist die Anzahl der Werte» statt der Merkmalsträger; «Vollerhebung» und \(N\) fehlen; «wir» und „…". **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Prüfung Geometrie: Grundlagen, GF 5.1 (24.12.2026)
 
@@ -1525,15 +1525,15 @@ Offen: Ergebnisse bis 3 s vor dem Wort und Stille bis 2.75 s in unveränderten S
 - [x] Histogramm-Zeichenaufgabe: eine Alles-oder-nichts-Zeile, kein Karo. → Karofeld mit Achsenkreuz, Raster in Zeilen.
 
 ### Abspieler (alle Leitprogramme, nicht behoben)
-- [ ] **Bei 390 px ist der Fragetext in der Clip-Bühne 7.4 px hoch, die Antwortknöpfe 13 px** (Prüfung Clips M4); hochkant ist die Bühne 154 px breit (Prüfung 5.1). Liegt in `scripts/build-clips.py` (geteilt mit Physik) — nicht angefasst.
+- [x] **Bei 390 px ist der Fragetext in der Clip-Bühne 7.4 px hoch, die Antwortknöpfe 13 px** (Prüfung Clips M4); hochkant ist die Bühne 154 px breit (Prüfung 5.1). Liegt in `scripts/build-clips.py` (geteilt mit Physik) — nicht angefasst. **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 
 ### Hörprobe (liegt beim Auftraggeber)
 - [ ] Neu gesprochen: `kontrolle-form` F3–F5, `kontrolle-streudiagramm` F1/F2, `streudiagramm` «Welches Diagramm»; alle 25 Fragetöne und Rückmeldungen. Aussprache: unimodal, bimodal, multimodal, kategorial, diskret, bivariat, Histogramm, Boxplot, Quartil, rechts-/linksschief.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4) — hier besonders die Zeichenaufgaben.
 
 ### Themenseiten g4-2 und g4-3 (gemeldet, nicht geändert)
-- [ ] **g4-3: `QUARTILE.INKL` (Formeltabelle) interpoliert und liefert im Allgemeinen andere Werte als die Definition «Median der Hälften» weiter oben.**
-- [ ] g4-2: «Säulendiagramm» neben «Balkendiagramm»; Lösung A3 «unimodal bzw. flache Doppelspitze»; Tippfehler «positiv-en» im Mini-Check; «Whisker» im Text, «Antennen» in den Clips; «wir».
+- [x] **g4-3: `QUARTILE.INKL` (Formeltabelle) interpoliert und liefert im Allgemeinen andere Werte als die Definition «Median der Hälften» weiter oben.** **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
+- [x] g4-2: «Säulendiagramm» neben «Balkendiagramm»; Lösung A3 «unimodal bzw. flache Doppelspitze»; Tippfehler «positiv-en» im Mini-Check; «Whisker» im Text, «Antennen» in den Clips; «wir». **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Prüfung Struktur-Blick auf Terme, SP 1.1 (24.12.2026)
 
@@ -1606,12 +1606,12 @@ Leitprogramms 2.2a; der Typ «quadratisch» wird im Test nicht bestimmt; Antwort
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 
 ### Themenseite g2-1 (gemeldet, nicht geändert)
-- [ ] **«Mal 0 ändert die Lösungsmenge» als Allaussage** (stimmt nicht immer; genauer: nicht umkehrbar).
-- [ ] Merkmal «quadratisch: x² kommt vor» (Gegenbeispiel \(x^2 + 3x = x^2 + 5\)); das Wurzelbeispiel \(\sqrt{x+3} = x - 1\) führt auf eine quadratische Gleichung.
+- [x] **«Mal 0 ändert die Lösungsmenge» als Allaussage** (stimmt nicht immer; genauer: nicht umkehrbar). **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
+- [x] Merkmal «quadratisch: x² kommt vor» (Gegenbeispiel \(x^2 + 3x = x^2 + 5\)); das Wurzelbeispiel \(\sqrt{x+3} = x - 1\) führt auf eine quadratische Gleichung. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ### Abspieler (alle Leitprogramme, `scripts/build-clips.py`, nicht geändert)
 - [ ] Ein Klick auf Play bei offener Frage lässt den Clip weiterlaufen; die Frage schliesst nach 1 s unbeantwortet.
-- [ ] Der Fragekasten wächst nach unten über die Bühne, statt sich zu begrenzen; Knöpfe bei 390 px 14 px hoch.
+- [x] Der Fragekasten wächst nach unten über die Bühne, statt sich zu begrenzen; Knöpfe bei 390 px 14 px hoch. **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 
 ## Prüfung Datenanalyse: Masszahlen, GF 4.3 (26.12.2026)
 
@@ -1647,8 +1647,8 @@ mehrdeutigen Anker, 42 von Hand durchgesehen); eine Szene bräuchte für eine Kl
 - [ ] **Formeln der Tabellenkalkulation in Excel/LibreOffice prüfen** (`MODUS.EINF`, `STABW.S`, `QUARTILE.INKL`, Verhalten von `ANZAHL`): hier nicht installiert.
 
 ### Themenseite g4-3 (gemeldet, nicht geändert)
-- [ ] **Eine Aufgabe rechnet die Quartilsdifferenz mit `QUARTILE.INKL`, entgegen der eigenen Definition; die Formel steht ohne Vorbehalt neben «Median der Hälften».**
-- [ ] «25 % der Werte ≤ Q1» gilt bei kleinen Stichproben nicht (eigene Aufgabe A1: 2 von 7); «Ausreisser haben keinen Einfluss» auf den Median als Allaussage; «Position» gegen «Rang» (4.1).
+- [x] **Eine Aufgabe rechnet die Quartilsdifferenz mit `QUARTILE.INKL`, entgegen der eigenen Definition; die Formel steht ohne Vorbehalt neben «Median der Hälften».** **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
+- [x] «25 % der Werte ≤ Q1» gilt bei kleinen Stichproben nicht (eigene Aufgabe A1: 2 von 7); «Ausreisser haben keinen Einfluss» auf den Median als Allaussage; «Position» gegen «Rang» (4.1). **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 - [ ] Der Tastenweg zur Ein-Variablen-Statistik ist in `g4-3-ti30x-lagemasse` und `g4-3-ti30x-haeufigkeiten` verschieden beschrieben.
 
 ## Prüfung Logarithmen, SP 1.3 (26.12.2026)
@@ -1789,7 +1789,7 @@ unabhängigen Agenten: 3 HOCH · 37 MITTEL · 34 NIEDRIG.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 
 ### Themenseite g3-1 (gemeldet, nicht geändert)
-- [ ] Z. 426–428 «dem Definitionsmenge/Wertemenge» (Artikel); Z. 568/572 Zielmenge und Wertemenge vermischt.
+- [x] Z. 426–428 «dem Definitionsmenge/Wertemenge» (Artikel); Z. 568/572 Zielmenge und Wertemenge vermischt. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Prüfung Exponential- und Logarithmusgleichungen, SP 2.2b (26.12.2026)
 
@@ -1852,7 +1852,7 @@ alles ohne Taschenrechner.
 
 ### Offen
 - [ ] Clip-Beispiele \(x^4 = 256\) und \(\sqrt{x+6} = x\) stehen auch in SP 2.1 (Ersatz = zwei Clips neu); für die Übungen gesperrt.
-- [ ] Verteilung in der Übung `bruchquad` nicht nachgemessen.
+- [x] Verteilung in der Übung `bruchquad` nicht nachgemessen. **→ Gemessen 01.01.2027: 114 verschiedene Aufgaben in 20 000 Würfen, die häufigste 0.5 %.**
 - [ ] Hörprobe: «Hauptnenner» (als «Hauptmänner»/«Hauptvenner» gehört); neu gesprochene Szenen im README des Bauordners.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 - [ ] `scripts/build-clips.py` (um Z. 855): ein `laeufer` an einer festen Geraden ohne `bewegung` wird still weggelassen — geteiltes Werkzeug, nicht angefasst; hier umgangen mit `bewegung: [[0, 1, 0]]`.
@@ -1925,7 +1925,7 @@ unabhängigen Agenten: 4 HOCH · 27 MITTEL · 39 NIEDRIG.
 - [ ] Zylinder r = 2, h = 6 steht im Clip `schief` und in Aufgabe 5d weiterhin doppelt (NIEDRIG).
 
 ### Themenseite s4-2a (gemeldet, nicht geändert)
-- [ ] Liter als l, L und «Liter» gemischt; «Seitenlinie» statt «Mantellinie».
+- [x] Liter als l, L und «Liter» gemischt; «Seitenlinie» statt «Mantellinie». **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027); «Seitenlinie» heisst die Strecke am schiefen Körper.**
 
 ## Prüfung Raumgeometrie: Grundlagen, SP 4.1 (26.12.2026)
 
@@ -1950,10 +1950,10 @@ unabhängigen Agenten: 4 HOCH · 27 MITTEL · 39 NIEDRIG.
 ### Offen
 - [ ] **Hörprobe**, neu gesprochen: schraegbild «Merke»; kontrolle-schraegbild Szene 2 und Frage 2; kontrolle-lagen Szene 2 und Frage 4; kontrolle-ebenenwinkel Frage 1; kontrolle-hilfsdreieck Frage 1. Whisper hört «M, N und S … bei M» als «N, N und es … bei N».
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
-- [ ] Clipzeit 13.5 min (Zielgrösse 8–12), bewusst nicht gekürzt.
+- [x] Clipzeit 13.5 min (Zielgrösse 8–12), bewusst nicht gekürzt. **→ Entschieden: bleibt.**
 
 ### Themenseite s4-1 (gemeldet, nicht geändert)
-- [ ] Winkelbereich `]0°;90°]` (Z. 388); A6 Firstwinkel 126.87°; 30°/⅓ als «übliches Paar»; Oberfläche und Volumen gehen über RLP 4.1 hinaus.
+- [x] Winkelbereich `]0°;90°]` (Z. 388); A6 Firstwinkel 126.87°; 30°/⅓ als «übliches Paar»; Oberfläche und Volumen gehen über RLP 4.1 hinaus. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Prüfung Funktionen: Graphen und Transformationen, SP 3.1 (26.12.2026)
 
@@ -1986,7 +1986,7 @@ Gesamttest 24 P / 35 min.
 - [x] `scripts/build-clips.py:2329`: ein typografisches Minus «−» in der Zahleneingabe einer Klickfrage wird stumm verworfen — **behoben 28.12.2026**.
 
 ### Themenseite s3-1 (gemeldet, nicht geändert)
-- [ ] L ohne Doppelstrich und \(\{x \mid \dots\}\); A6/A7 «lies ab», «grafisch oder mit Wertetabelle»; Abschnitts-Satz ohne Definitionslücken (siehe oben).
+- [x] L ohne Doppelstrich und \(\{x \mid \dots\}\); A6/A7 «lies ab», «grafisch oder mit Wertetabelle»; Abschnitts-Satz ohne Definitionslücken (siehe oben). **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Klickfragen in älteren Leitprogrammen nachmessen (26.12.2026) — erledigt 28.12.2026
 
@@ -2019,8 +2019,8 @@ Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspie
 
 ### Offen
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-drei-punkte Szene 1 und 3 und Fragetext 3; kontrolle-punktprobe Fragetext 2. Whisper hört «Stützvektor», «Durchstosspunkt», «kollinear» mehrfach anders.
-- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
-- [ ] Fragekasten am Handy (390 px, im Leitprogramm): Schrift rund 7 px, Antwortknöpfe 13 px hoch (Abspieler, betrifft alle Leitprogramme).
+- [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
+- [x] Fragekasten am Handy (390 px, im Leitprogramm): Schrift rund 7 px, Antwortknöpfe 13 px hoch (Abspieler, betrifft alle Leitprogramme). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [ ] NIEDRIG, nicht behoben (Umbau oder Neuvertonung): Seite N4, N5, N8–N13; Clips N1, N3, N7, N9–N11; PDFs N7 (keine Skizze), N8.
 
 ### check-quali (27.12.2026)
@@ -2060,8 +2060,8 @@ unabhängigen Agenten: 1 HOCH · 25 MITTEL · 43 NIEDRIG.
 
 ### Offen
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-punktprobe Szene «Frage 3», Fragetöne zu Frage 3 und eine Rückmeldung zu Frage 2. Whisper hört «kürzeste», «kollinear», «rund» vor Zahlen und «null» mehrfach anders.
-- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
-- [ ] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler).
+- [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
+- [x] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [ ] NIEDRIG, nicht behoben: Seite N3–N11, N13–N17 (Schildlagen in Simulation 2 und 3, Tastengrössen, Tabelle bei 360 px, Diagnosen); Clips N4, N6, N7, N10, N12–N15 (bräuchten neuen Sprechtext).
 
 ## Prüfung Pyramiden, Kegel und Stümpfe, SP 4.2b (27.12.2026)
@@ -2084,8 +2084,8 @@ Gesamttest neu geschrieben, 24 P / 40 min.
 
 ### Offen
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: drittel Szenen 2 und 3; stumpf Szenen 3 und 4 (Whisper hört «gross R» als «xr»); kontrolle-stumpf Frage 4. In unverändertem Ton bleibt «einen Drittel» und «Satz von Cavalieri».
-- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
-- [ ] Fragekasten am Handy: Schrift 7.4 px, Knöpfe 13 px hoch (Abspieler; gemessen bei 390 px im Leitprogramm, Bühne 374 × 210 px).
+- [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
+- [x] Fragekasten am Handy: Schrift 7.4 px, Knöpfe 13 px hoch (Abspieler; gemessen bei 390 px im Leitprogramm, Bühne 374 × 210 px). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [ ] Bildtext und Ton weichen in den Kontrollclips an vielen Stellen ab (sinngleiche Kürzungen, damit der Fragekasten in die Bühne passt).
 - [ ] Gesamttest G4 (a): Wer die Oberfläche direkt mit dem Volumenverhältnis multipliziert, verliert zwei Zeilen.
 
@@ -2098,7 +2098,7 @@ Fachliche Fehler: keine. Umgesetzt (acht kleine Stellen der Seite): Herleitung d
 - [ ] NIEDRIG, nicht behoben: siehe Prüfberichte (Umbau oder Neuvertonung nötig).
 
 ### Themenseite s4-2b (gemeldet, nicht geändert)
-- [ ] Ihr Clip `s4-2b-pyramide-kegel` nennt die Mantellinie «s», die Seite schreibt m; das Lernziel nennt den Mantel des Pyramidenstumpfs, gerechnet werden nur die Trapeze einzeln.
+- [x] Ihr Clip `s4-2b-pyramide-kegel` nennt die Mantellinie «s», die Seite schreibt m; das Lernziel nennt den Mantel des Pyramidenstumpfs, gerechnet werden nur die Trapeze einzeln. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Prüfung Kugel und zusammengesetzte Körper, SP 4.2c (27.12.2026)
 
@@ -2123,8 +2123,8 @@ Agenten: 1 HOCH · 20 MITTEL · 33 NIEDRIG.
 
 ### Offen
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: eine Rückmeldung in kontrolle-volumen Frage 4. Hinhören bei: zusammen «Eine Mulde» (Kubikzentimeter, undeutlich), kontrolle-aehnlich-dichte Frage 3, «Würfel», «gewölbte».
-- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4); die letzte Seite trägt nur die Selbsteinschätzung.
-- [ ] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler).
+- [x] Bewertungspaket an einer KI erproben (§15 Punkt 4); die letzte Seite trägt nur die Selbsteinschätzung. **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
+- [x] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [ ] `pruef-clip` meldet in drei Kontrollclips «ÜBERLAPP» einer Zeile mit sich selbst (0.3 s Überblendung am selben Ort).
 - [ ] NIEDRIG, nicht behoben: Seite N1–N3 (Simulationen 1 und 3 bei kleinem r), N6–N8, N12; Clips N2, N6–N9.
 
@@ -2172,12 +2172,12 @@ unabhängigen Agenten: 2 HOCH · 27 MITTEL · 35 NIEDRIG.
 
 ### Offen
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-winkel Szenen «Frage 2» und «Frage 5», Frageton zu Frage 2. Whisper hört durchgehend «Skalaprodukt».
-- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [x] Abspieler: Eingabe ohne Maus nimmt «−1» mit typografischem Minus und «- 1» nicht an, `inputmode="decimal"` bietet auf iOS kein Minus; am Handy Knöpfe 13 px hoch, Klickziele 29–33 px. **Behoben 27./28.12.2026** (Minus, Leerzeichen, Tastatur, Knöpfe 44 px); die Klickziele bleiben so gross, wie das Bild es zulässt.
 - [ ] NIEDRIG, nicht behoben: Seite N4 (teilweise), N11, N12; Clips N2, N3, N11 (neuer Ton), N4, N8, N9, N13; PDFs: Quader in G6 ohne Skizze.
 
 ### Themenseite s4-3b (gemeldet, nicht geändert)
-- [ ] Die Vorzeichentabelle ordnet 0° und 180° keinem eigenen Fall zu.
+- [x] Die Vorzeichentabelle ordnet 0° und 180° keinem eigenen Fall zu. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027).**
 
 ## Prüfung Vektoren: Begriff und Komponenten, SP 4.3a (27.12.2026)
 
@@ -2211,12 +2211,12 @@ mit drei unabhängigen Agenten: 5 HOCH · 27 MITTEL · 29 NIEDRIG.
 
 ### Offen
 - [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-pfeil-vektor Frage 2, kontrolle-addieren Frage 2, kontrolle-betrag Fragen 2 und 3, kontrolle-polarform Fragen 3–5 und Merke, kontrolle-zerlegen Frage 1, je mit Frageton. Hinhören bei «Quotient», «kollinear», «Linearkombination», «Gegenuhrzeigersinn», «er wird nie negativ».
-- [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
+- [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [ ] Die Formelhöhen der Zieh-Simulationen brauchen `:has()` (Browser ab 2023).
 - [ ] NIEDRIG, nicht behoben: Seite N6, N10, N12 (Kapitel 4 eher 50 min); Clips N1, N4, N5 (neuer Ton), N7–N9.
 
 ### Themenseite s4-3a (gemeldet, nicht geändert)
-- [ ] «Kräfteparallelogramm» bei Geschwindigkeiten und Winkel «zur Querrichtung» sind uneinheitlich; der Schwerpunkt (A6) kommt im Leitprogramm nicht vor.
+- [x] «Kräfteparallelogramm» bei Geschwindigkeiten und Winkel «zur Querrichtung» sind uneinheitlich; der Schwerpunkt (A6) kommt im Leitprogramm nicht vor. **→ Erledigt mit der Prüfung der Themenseiten (01.01.2027); der Schwerpunkt bleibt Stoff der Themenseite.**
 
 ### check-quali Vektoren: Begriff und Komponenten (27.12.2026)
 Fachliche Fehler: keine. Umgesetzt (Seite): Formeln in Festhalten 2, 3 und 5 am Handy untereinander (Schrift vorher 10.6 px, jetzt mindestens 14.8 px), Tabelle «Vom Rechnerwert zum Winkel» lesbar, Zwischenschritt bei der Addition, «jedes b mehr ersetzt zwei a» bei den unendlich vielen Zerlegungen, fehlende Marke «(i)» in Lösung 5e, «=» statt «≈» bei exakten Werten in den Übungen zur Polarform (Seite N6).
@@ -2255,8 +2255,8 @@ steht hier. Die abgehakten Punkte sind am 01.01.2027 umgesetzt (Auftraggeber: «
 ### HOCH
 - [x] `clips/s4-1-anim-schraegbild`: sichtbare Kanten sind gestrichelt. Neu aufnehmen.
 - [x] `clips/bilder/g2-2b-velo-1.jpg` bis `-3.jpg`: Zuhause und Schule vertauscht. Neu aufnehmen.
-- [ ] `HEAD` in `scripts/build_print_s3.py` und `scripts/build_print_g4.py` lädt Google Fonts und jsDelivr. Auf die lokalen Dateien umstellen;
-  bis dahin die Skripte nicht ausführen und nicht importieren.
+- [x] `HEAD` in `scripts/build_print_s3.py` und `scripts/build_print_g4.py` lädt Google Fonts und jsDelivr. Auf die lokalen Dateien umstellen;
+  bis dahin die Skripte nicht ausführen und nicht importieren. **→ Umgestellt 01.01.2027.**
 
 ### MITTEL
 - [x] Widgets und Clips, die gemeinsam andere Zahlen erhalten sollen (Clip neu vertonen): SP 1.2 Zehnerpotenzen, SP 2.1 Mischformen, SP 2.2a Scheinlösungen,
@@ -2265,16 +2265,16 @@ steht hier. Die abgehakten Punkte sind am 01.01.2027 umgesetzt (Auftraggeber: «
   Geraden»), `g5-2d-anim-schattenwurf` (Merksatz), 5.2b Vieleck («ohne Trigonometrie»), `g4-3-modus` und Quartil.
 - [x] Clips, «=» vor gerundetem Wert: `g5-1-anim-visualisierer` Z. 156, `g5-3-winkel-bestimmen`, 5.2b Drachen, Sehnen- und Tangentenviereck.
 - [x] Clips, Bezeichnung anders als auf der Seite: GF 3.3 (d, e statt u, v), «Exponentialfunktionen» (a, b statt k, a), `s4-2b-pyramide-kegel` (s statt m).
-- [ ] `leitprogramme/einheitskreis.html` Z. 929: Link `#umkehr` → `#spezielle-winkel`. `leitprogramme/potenz-wurzel-bruchgleichungen.html` Z. 1109 und 1317:
-  `#theorie` → `#typen`. `scripts/lp/ebenen-im-raum/seite.py` Z. 483: `#theorie` → `#darstellungen`. Die alten Ziele existieren, liegen aber im falschen Abschnitt.
+- [x] `leitprogramme/einheitskreis.html` Z. 929: Link `#umkehr` → `#spezielle-winkel`. `leitprogramme/potenz-wurzel-bruchgleichungen.html` Z. 1109 und 1317:
+  `#theorie` → `#typen`. `scripts/lp/ebenen-im-raum/seite.py` Z. 483: `#theorie` → `#darstellungen`. Die alten Ziele existieren, liegen aber im falschen Abschnitt. **→ Erledigt 01.01.2027.**
 
 ### NIEDRIG
 - [ ] Animationsclips mit alten Bildern (Zahlen stimmen): SP 3.5, 4.2a, 4.3a bis 4.3d, übrige zu SP 3.2a, 3.2b und 3.4b. Erledigt sind GF 5.3, 5.4 und die Clips mit neuen Zahlen.
 - [ ] Alte Zahlen und Wörter in Clips, die nicht neu gesprochen wurden: `s3-3-lp-extrema` (Schachtel 20 × 15 cm, auch `scripts/lp/polynomfunktionen/clips.py`),
   `g4-3-quartilsdifferenz` und `g4-2-boxplot-lesen` («25 %» ohne «rund»), `g5-3-anim-definition` und `g3-3-normalparabel` («waagrecht», «senkrecht»).
-- [ ] `scripts/lp/exp-log-gleichungen/pruefe_sperre.mjs` bricht ab: Liste MUSS (Z. 113) ist veraltet. Nicht im Pre-Flight.
-- [ ] Veraltete Kommentare: `scripts/lp/kreis-kreisteile/seite.py` Z. 491, `scripts/lp/einheitskreis/seite.py` Z. 560, `scripts/lp/trigonometrische-gleichungen/clips.py`
-  Z. 819, `leitprogramme/aehnlichkeit.html` ab Z. 659, `dreiecke.html` Z. 642, `exp-log-gleichungen.html` Z. 614, `funktionen-transformationen.html` um Z. 624.
+- [x] `scripts/lp/exp-log-gleichungen/pruefe_sperre.mjs` bricht ab: Liste MUSS (Z. 113) ist veraltet. Nicht im Pre-Flight. **→ Erledigt 01.01.2027: Liste nachgeführt, Sperrliste neu gefüllt. Dabei zeigte sich, dass auch andere Leitprogramme neue Zahlen der Themenseiten würfeln konnten; Sperrlisten nachgeführt.**
+- [x] Veraltete Kommentare: `scripts/lp/kreis-kreisteile/seite.py` Z. 491, `scripts/lp/einheitskreis/seite.py` Z. 560, `scripts/lp/trigonometrische-gleichungen/clips.py`
+  Z. 819, `leitprogramme/aehnlichkeit.html` ab Z. 659, `dreiecke.html` Z. 642, `exp-log-gleichungen.html` Z. 614, `funktionen-transformationen.html` um Z. 624. **→ Erledigt 01.01.2027.**
 - [x] `formelauszug.html` (46 Dateien unter `downloads/`) war nirgends verlinkt: gelöscht, auch aus den Bauskripten.
-- [ ] `style.css`: abgesetzte Formeln mit Index im Nenner sind bei 1280 px unten rund 1 px beschnitten.
+- [x] `style.css`: abgesetzte Formeln mit Index im Nenner sind bei 1280 px unten rund 1 px beschnitten. **→ Behoben 01.01.2027: betraf abgesetzte Formeln auf fast allen Seiten (Klammern, Betragsstriche, Nenner), jetzt 3 px Innenabstand.**
 

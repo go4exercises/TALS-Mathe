@@ -602,7 +602,7 @@ oben = '''<div id="nav-root"></div>
 
      Kern: Kapitel 1–4. Keine Vertiefung.
      Bewusst weggelassen: die Lösungsverfahren im Einzelnen (2.2a–c), Substitution und Mischformen wie
-     4^x − 7 · 2^x = 8, Ungleichungen (GF 2.1 Kapitel 5), x^x = 27 (Themenseite A7), der Satz von Vieta.
+     4^x − 4 · 2^x = 32, Ungleichungen (GF 2.1 Kapitel 5), x^x = 27 (Themenseite A7), der Satz von Vieta.
      Numerische Näherung: nur mit der Wertetabelle (Vorzeichenwechsel einkreisen), nie «am Graphen ablesen»; am
      Rechner belegt ist nur, was die Clips g3-1-ti30x-wertetabelle und g3-3-ti30x-scheitel-tabelle zeigen (Start, Step).
      Das Bild beider Seiten dient zum Zählen der Lösungen und zur Kontrolle, nicht zum Ablesen von Dezimalen.

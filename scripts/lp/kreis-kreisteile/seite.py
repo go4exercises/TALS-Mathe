@@ -488,7 +488,7 @@ oben = '''<div id="nav-root"></div>
                      R = 6, r = 4 (eigen) | über 180° abziehen, 60° rechtwinklig, π(R − r)² | 45
        Gesamttest 30. Summe 215 min ≈ 4.8 Lektionen (vier Kapitel zu je einer Lektion, dazu Vorwissen und Gesamttest).
 
-     c) Kern: alles oben. Bewusst weggelassen (→ Themenseite 5.2c): π-Schranken nach Archimedes (A3), Segmentformel
+     c) Kern: alles oben. Bewusst weggelassen (→ Themenseite 5.2c): π-Schranken nach Archimedes (Animation), Segmentformel
         A_SG = r²πφ/360° − s(r − h)/2 mit s = 2r sin(φ/2) für beliebige Winkel (braucht 5.3), Ring als aufgerolltes Trapez,
         «π ist transzendent». Vertiefung im Festhalten: b = rπφ/180° und b = r·φ im Bogenmass (nicht geübt).
 
