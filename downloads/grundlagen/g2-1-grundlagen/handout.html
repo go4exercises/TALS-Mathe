@@ -31,9 +31,9 @@ MathJax = {
   </header>
 
   <h2>1. Definition</h2>
-  <p>Eine <strong>Gleichung</strong> ist die Aussage, dass zwei Terme den gleichen Wert haben:</p>
+  <p>Eine <strong>Gleichung</strong> ist eine Aussageform: Zwei Terme sind durch ein Gleichheitszeichen verbunden.</p>
   \[ T_1(x) \;=\; T_2(x) \]
-  <p>Die Aussage ist erst dann wahr oder falsch, wenn für die Variable \(x\) (oder mehrere Variablen)
+  <p>Sie ist erst dann wahr oder falsch, wenn für die Variable \(x\) (oder mehrere Variablen)
   ein konkreter Wert eingesetzt wird. Ein Wert, der die Gleichung wahr macht, heisst
   <strong>Lösung</strong>; alle Lösungen zusammen bilden die <strong>Lösungsmenge</strong>&nbsp;\(\mathbb{L}\).</p>
 
@@ -46,6 +46,7 @@ MathJax = {
       <tr><td>Lösung</td>          <td>\(x_0\)</td>            <td class="li">Wert, für den \(T_1(x_0) = T_2(x_0)\)</td></tr>
       <tr><td>Lösungsmenge</td>    <td>\(\mathbb{L}\)</td>    <td class="li">Menge aller Lösungen, z.B. \(\mathbb{L} = \{3\}\)</td></tr>
       <tr><td>Grundmenge</td>      <td>\(\mathbb{G}\)</td>     <td class="li">Menge der zugelassenen Werte für \(x\)</td></tr>
+      <tr><td>Definitionsmenge</td><td>\(\mathbb{D}\)</td>     <td class="li">Werte aus \(\mathbb{G}\), für die alle Terme definiert sind (kein Nenner null, nichts Negatives unter einer Wurzel)</td></tr>
     </tbody>
   </table>
 
@@ -70,16 +71,13 @@ MathJax = {
   </ol>
 
   <h2>5. Algebraische Äquivalenz</h2>
-  <p>Zwei Gleichungen sind <strong>äquivalent</strong> (\(\Longleftrightarrow\)), wenn sie dieselbe
-  Lösungsmenge haben. Eine <strong>Äquivalenzumformung</strong> ist eine Umformung, die die
-  Lösungsmenge nicht verändert:</p>
+  <p><strong>Äquivalente</strong> Gleichungen (\(\Longleftrightarrow\)) haben dieselbe Lösungsmenge. Eine
+  <strong>Äquivalenzumformung</strong> verändert sie nicht:</p>
   <table class="ftb-tabelle">
-    <thead><tr><th>Operation</th><th>Bedingung</th><th>Wirkung</th></tr></thead>
+    <thead><tr><th>Operation</th><th>Schreibweise</th><th>Bedingung</th></tr></thead>
     <tbody>
-      <tr><td>auf beiden Seiten dieselbe Zahl \(c\) addieren</td><td>—</td><td class="li">isoliert die Variable</td></tr>
-      <tr><td>auf beiden Seiten dieselbe Zahl \(c\) subtrahieren</td><td>—</td><td class="li">isoliert die Variable</td></tr>
-      <tr><td>beide Seiten mit \(c\) multiplizieren</td><td>\(c \neq 0\)</td><td class="li">skaliert</td></tr>
-      <tr><td>beide Seiten durch \(c\) dividieren</td><td>\(c \neq 0\)</td><td class="li">skaliert</td></tr>
+      <tr><td class="li">auf beiden Seiten dasselbe addieren oder subtrahieren</td><td>\(\mid +c\) &nbsp; \(\mid -c\)</td><td class="li">\(c\) Zahl oder Vielfaches von \(x\)</td></tr>
+      <tr><td class="li">beide Seiten mit \(c\) multiplizieren oder durch \(c\) dividieren</td><td>\(\mid\, \cdot c\) &nbsp; \(\mid\, :c\)</td><td class="li">\(c\) Zahl, \(c \neq 0\)</td></tr>
     </tbody>
   </table>
   <p style="font-style:italic;color:var(--tinte-2);font-size:9.2pt">
@@ -88,9 +86,9 @@ MathJax = {
 
   <div class="block block-fehler">
     <div class="block-titel">⚠ Keine Äquivalenzumformungen</div>
-    <p>Quadrieren (\(a = b \Rightarrow a^2 = b^2\)) und Multiplizieren mit einem variablen Term, der
-    null werden kann, sind <em>keine</em> Äquivalenzumformungen. Sie können <strong>Scheinlösungen</strong>
-    hinzufügen oder Lösungen verlieren — eine Probe ist Pflicht.</p>
+    <p>Quadrieren oder mit einem Term multiplizieren, der null werden kann: <strong>Scheinlösungen</strong>
+    möglich, Probe ist Pflicht.<br>
+    Durch einen solchen Term dividieren: Lösungen können <strong>verloren gehen</strong>, «Term gleich null» einzeln prüfen.</p>
   </div>
 
   <h2>6. Gleichungstypen erkennen</h2>
@@ -98,29 +96,24 @@ MathJax = {
     <thead><tr><th>Typ</th><th>Form</th><th>Lösungsmethode</th></tr></thead>
     <tbody>
       <tr><td class="li">linear</td>
-          <td>\(a \cdot x + b = 0\)</td>
+          <td>\(a \cdot x + b = 0\;(a \neq 0)\)</td>
           <td class="li">Äquivalenzumformungen</td></tr>
       <tr><td class="li">quadratisch</td>
-          <td>\(a \cdot x^2 + b \cdot x + c = 0\)</td>
+          <td>\(a \cdot x^2 + b \cdot x + c = 0\;(a \neq 0)\)</td>
           <td class="li">Mitternachtsformel, Faktorisierung</td></tr>
       <tr><td class="li">Bruchgleichung</td>
-          <td>\(\dfrac{p(x)}{q(x)} = r(x)\)</td>
-          <td class="li">mit \(q(x)\) multiplizieren, Definitionsbereich beachten</td></tr>
+          <td>\(\dfrac{P(x)}{Q(x)} = R(x)\)</td>
+          <td class="li">mit \(Q(x)\) multiplizieren, Definitionsmenge beachten</td></tr>
       <tr><td class="li">Wurzelgleichung</td>
-          <td>\(\sqrt{p(x)} = r(x)\)</td>
+          <td>\(\sqrt{P(x)} = R(x)\)</td>
           <td class="li">isolieren, quadrieren, Probe Pflicht</td></tr>
     </tbody>
   </table>
   <p style="font-style:italic;color:var(--tinte-2);font-size:9.2pt">
-    Den Typ zu erkennen ist der erste Lösungsschritt — er bestimmt das Verfahren und entscheidet, ob
-    eine Probe zwingend ist.</p>
+    Zuerst Klammern auflösen und zusammenfassen, dann den Typ bestimmen.</p>
 
   <h2>7. Probe</h2>
-  <p>Die <strong>Probe</strong> setzt die berechnete Lösung in die <em>ursprüngliche</em> Gleichung
-  ein und prüft, ob beide Seiten denselben Wert ergeben:</p>
-  \[ T_1(x_0) \stackrel{?}{=} T_2(x_0) \]
-  <p>Bei Wurzel- und Bruchgleichungen ist die Probe Pflicht, weil Quadrieren und Multiplizieren mit
-  variablen Termen Scheinlösungen erzeugen können.</p>
+  <p>Jeden gefundenen Wert in die <em>ursprüngliche</em> Gleichung einsetzen und vergleichen: \(T_1(x_0) \stackrel{?}{=} T_2(x_0)\)</p>
 
   <h2>8. Lösungsmenge</h2>
   <table class="ftb-tabelle">
@@ -136,7 +129,7 @@ MathJax = {
           <td>\(x^2 = 4 \Rightarrow \mathbb{L} = \{-2,\, 2\}\)</td></tr>
       <tr><td class="li">keine Lösung</td>
           <td class="li"><strong>Widerspruch</strong></td>
-          <td>\(\mathbb{L} = \{\,\} = \{\,\}\)</td>
+          <td>\(\mathbb{L} = \{\,\}\)</td>
           <td>\(x = x + 1\)</td></tr>
       <tr><td class="li">unendlich viele Lösungen</td>
           <td class="li"><strong>Identität</strong></td>
@@ -145,26 +138,9 @@ MathJax = {
     </tbody>
   </table>
 
-  <h2>9. Zusammenfassung</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li">Gleichung</td>
-          <td>\(T_1(x) = T_2(x)\) — wahr für \(x \in \mathbb{L}\)</td></tr>
-      <tr><td class="li">Lösung</td>
-          <td>jeder Wert, der die Gleichung wahr macht</td></tr>
-      <tr><td class="li">Äquivalenzumformung</td>
-          <td>verändert die Lösungsmenge nicht (\(+, -, \cdot c\) mit \(c \neq 0\), \(:c\) mit \(c \neq 0\))</td></tr>
-      <tr><td class="li">Typ erkennen</td>
-          <td>linear · quadratisch · Bruch · Wurzel — bestimmt das Verfahren</td></tr>
-      <tr><td class="li">Probe</td>
-          <td>Lösung in die ursprüngliche Gleichung einsetzen</td></tr>
-    </tbody>
-  </table>
-
   <div class="merksatz">
     <strong>Merksatz.</strong> Eine Gleichung ist eine Waage. Was du auf der einen Seite tust, musst
-    du auf der anderen Seite auch tun &mdash; und nur dann bleibt die Lösungsmenge gleich. Bei Wurzel-
-    und Bruchgleichungen ist die Probe Pflicht.
+    du auf der anderen Seite auch tun. Bei Wurzel- und Bruchgleichungen ist die Probe Pflicht.
   </div>
 
   <footer class="doc-fuss">
