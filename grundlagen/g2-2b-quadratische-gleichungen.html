@@ -297,10 +297,10 @@ MathJax = {
   <div class="lz-body">
     <ul>
       <li>Ich kann quadratische Gleichungen erkennen und auf die Normalform \(x^2 + p \cdot x + q = 0\) bringen.</li>
-      <li>Ich kann das passende Lösungsverfahren wählen: Wurzelziehen, Ausklammern, Faktorisieren oder Lösungsformel.</li>
+      <li>Ich kann das passende Lösungsverfahren wählen und die Wahl begründen: Wurzelziehen, Faktorisieren oder Lösungsformel. Ich kann quadratisch ergänzen und damit die pq-Formel erklären.</li>
       <li>Ich kann den Satz von Vieta zum Faktorisieren und zur Kontrolle der Lösungen nutzen.</li>
       <li>Ich kann Bruchgleichungen und Gleichungen wie \(x^4 - 10x^2 + 9 = 0\) auf quadratische zurückführen und dabei Definitionsmenge, Scheinlösungen und Rücksubstitution beachten.</li>
-      <li>Ich kann quadratische Ungleichungen mit dem Vorzeichenmuster lösen und die Lösungsmenge als Intervall notieren.</li>
+      <li>Ich kann quadratische Ungleichungen mit dem Vorzeichenmuster lösen und die Lösungsmenge als Intervall notieren (Ergänzung zu den Ungleichungen in 2.1).</li>
       <li>Ich kann mit der Diskriminante die Anzahl der Lösungen bestimmen, auch in Abhängigkeit eines Parameters und mit dem Sonderfall \(a = 0\).</li>
     </ul>
   </div>
@@ -378,8 +378,8 @@ MathJax = {
 
 <p>Das ist eine <strong>Bruchgleichung</strong> — sie dient hier nur als Lieferantin: Multipliziert man sie mit dem Hauptnenner und vereinfacht, entsteht eine <strong>quadratische Gleichung</strong> in \(v\) — genau die Sorte Gleichung, die dieses Kapitel behandelt. (Wie man Bruchgleichungen systematisch löst, mit Definitionsmenge und Probe, zeigt der Abschnitt <a href="#bruchgleichungen">«Wenn x im Nenner steht»</a>.) Sie hat im Allgemeinen zwei Lösungen; eine davon wird Annas Geschwindigkeit sein, die andere passt zwar zur Gleichung, ergibt aber im Sachzusammenhang keinen Sinn (z. B. negative Rückweg-Geschwindigkeit).</p>
 
-<p>Quadratische Gleichungen tauchen überall auf, wo zwei Faktoren in einem Produkt vorkommen:
-Flächenberechnungen, Bewegungsaufgaben, Wurfbewegungen. In diesem Kapitel lernst du, sie
+<p>Quadratische Gleichungen entstehen oft dort, wo die gesuchte Grösse in beiden Faktoren eines Produkts steckt:
+bei Flächenberechnungen, Bewegungsaufgaben, Wurfbewegungen. In diesem Kapitel lernst du, sie
 systematisch zu lösen — mit Faktorisieren, der pq-Formel und der Mitternachtsformel.</p>
 
 <!-- ════════════════════════════════════════════════════════════════
@@ -401,8 +401,8 @@ systematisch zu lösen — mit Faktorisieren, der pq-Formel und der Mitternachts
   <tbody>
     <tr><td>Grundform</td><td>\(a \cdot x^2 + b \cdot x + c = 0\)</td><td>Mitternachtsformel</td></tr>
     <tr><td>Normalform</td><td>\(x^2 + p \cdot x + q = 0\)</td><td>pq-Formel, Vieta</td></tr>
-    <tr><td>Faktorform</td><td>\((x - x_1) \cdot (x - x_2) = 0\)</td><td>Lösungen direkt ablesbar</td></tr>
-    <tr><td>Reine Form</td><td>\(x^2 = c\)</td><td>Wurzelziehen genügt (für \(c \geq 0\))</td></tr>
+    <tr><td>Produktform</td><td>\((x - x_1) \cdot (x - x_2) = 0\)</td><td>Lösungen direkt ablesbar</td></tr>
+    <tr><td>Reine Form</td><td>\(x^2 = r\)</td><td>Wurzelziehen genügt (für \(r \geq 0\))</td></tr>
   </tbody>
 </table>
 
@@ -491,7 +491,7 @@ schnellsten zum Ziel führt, hängt vom Aussehen der Gleichung ab.</p>
     <tr><td><strong>Wurzelziehen</strong></td><td>\(b = 0\)  (rein quadratisch: \(a \cdot x^2 + c = 0\))</td><td>Nach \(x^2\) auflösen, Wurzel ziehen.</td></tr>
     <tr><td><strong>Faktorisieren</strong></td><td>spezielle Struktur erkennbar</td><td>Drei Sub-Methoden, siehe unten.</td></tr>
     <tr><td><strong>pq-Formel</strong></td><td>Normalform \(x^2 + p \cdot x + q = 0\)</td><td>\(x_{1,2} = -\tfrac{p}{2} \pm \sqrt{\left(\tfrac{p}{2}\right)^2 - q}\)</td></tr>
-    <tr><td><strong>Mitternachtsformel</strong></td><td>Grundform, immer einsetzbar</td><td>\(x_{1,2} = \dfrac{-b \pm \sqrt{b^2 - 4 \cdot a \cdot c}}{2 \cdot a}\)</td></tr>
+    <tr><td><strong>Mitternachtsformel</strong> (Lösungsformel)</td><td>Grundform, immer einsetzbar</td><td>\(x_{1,2} = \dfrac{-b \pm \sqrt{b^2 - 4 \cdot a \cdot c}}{2 \cdot a}\)</td></tr>
   </tbody>
 </table>
 
@@ -501,11 +501,11 @@ schnellsten zum Ziel führt, hängt vom Aussehen der Gleichung ab.</p>
   <p><strong>① Ausgangsgleichung in Normalform:</strong></p>
   \[ x^2 + p \cdot x + q = 0 \;\;\mid\, -q \;\;\Longrightarrow\;\; x^2 + p \cdot x = -q. \]
   <p><strong>② Quadratisch ergänzen:</strong> Auf beiden Seiten \(\left(\tfrac{p}{2}\right)^2\) addieren, damit links die binomische Formel anwendbar wird:</p>
-  \[ x^2 + p \cdot x + \left(\tfrac{p}{2}\right)^2 = \left(\tfrac{p}{2}\right)^2 - q
-     \;\;\Longleftrightarrow\;\; \left(x + \tfrac{p}{2}\right)^2 = \left(\tfrac{p}{2}\right)^2 - q. \]
+  \[ x^2 + p \cdot x + \left(\tfrac{p}{2}\right)^2 = \left(\tfrac{p}{2}\right)^2 - q \]
+  \[ \left(x + \tfrac{p}{2}\right)^2 = \left(\tfrac{p}{2}\right)^2 - q. \]
   <p><strong>③ Wurzelziehen</strong> (mit \(\pm\), weil zu \(u^2 = r\) mit \(r > 0\) zwei Lösungen \(u = \pm\sqrt{r}\) gehören), dann nach \(x\) auflösen:</p>
-  \[ x + \tfrac{p}{2} = \pm\sqrt{\left(\tfrac{p}{2}\right)^2 - q}
-     \;\;\Longleftrightarrow\;\; x_{1,2} = -\tfrac{p}{2} \pm \sqrt{\left(\tfrac{p}{2}\right)^2 - q}. \]
+  \[ x + \tfrac{p}{2} = \pm\sqrt{\left(\tfrac{p}{2}\right)^2 - q} \]
+  \[ x_{1,2} = -\tfrac{p}{2} \pm \sqrt{\left(\tfrac{p}{2}\right)^2 - q}. \]
   <p>Das geht nur, wenn die rechte Seite von ② nicht negativ ist. Ist \(\left(\tfrac{p}{2}\right)^2 - q &lt; 0\), müsste das Quadrat \(\left(x + \tfrac{p}{2}\right)^2\) negativ sein; das ist unmöglich, die Gleichung hat dann keine reelle Lösung. Ist der Wert \(0\), gibt es nur \(x = -\tfrac{p}{2}\).</p>
   <p>Das ist die pq-Formel. Die Mitternachtsformel folgt analog aus \(a \cdot x^2 + b \cdot x + c = 0\) — Division durch \(a\) liefert die Normalform mit \(p = b/a\), \(q = c/a\), und nach Einsetzen und Vereinfachen erhält man \(x_{1,2} = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}\).</p>
 </div>
@@ -561,6 +561,17 @@ schnellsten zum Ziel führt, hängt vom Aussehen der Gleichung ab.</p>
   </div>
 </div>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel: mit quadratischer Ergänzung lösen</div>
+  <p>Löse \(x^2 + 6x - 7 = 0\) ohne Formel.</p>
+  <p><strong>① Konstantes Glied nach rechts:</strong> \(x^2 + 6x = 7\).</p>
+  <p><strong>② Ergänzen:</strong> Die Hälfte von \(6\) ist \(3\), es fehlt also die Ecke \(3^2 = 9\). Sie kommt auf beiden Seiten dazu:</p>
+  \[ x^2 + 6x + 9 = 7 + 9 \]
+  \[ (x + 3)^2 = 16 \]
+  <p><strong>③ Wurzelziehen:</strong> \(x + 3 = 4\) oder \(x + 3 = -4\), also \(x_1 = 1\) und \(x_2 = -7\).</p>
+  <p>\(\mathbb{L} = \{-7;\, 1\}\). Probe: \(1 + 6 - 7 = 0\) ✓ und \(49 - 42 - 7 = 0\) ✓. Steht vor \(x^2\) eine andere Zahl als \(1\), zuerst die ganze Gleichung durch sie teilen.</p>
+</div>
+
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">🛠 Werkzeug: Strategietrainer</div>
   <p>Zufallsgleichungen, bei denen du nur den nächsten Schritt wählst: Wurzel ziehen, ausklammern, faktorisieren oder Mitternachtsformel? Das Werkzeug rechnet ihn aus und sagt, warum ein anderer nicht passt. <a href="../werkzeuge/strategietrainer.html#bereich=quad">Zum Werkzeug →</a></p>
@@ -584,8 +595,8 @@ linearen Faktoren zu schreiben:</p>
 
 \[ a \cdot x^2 + b \cdot x + c \;=\; a \cdot (x - x_1) \cdot (x - x_2). \]
 
-<p>Sobald das gelingt, sieht man die Lösungen direkt: ein Produkt ist null, wenn (mindestens)
-einer der Faktoren null ist. Es gibt drei häufige Wege, das Faktorisieren zu schaffen — wähle
+<p>Das geht nur, wenn die Gleichung \(a \cdot x^2 + b \cdot x + c = 0\) reelle Lösungen hat. Sobald es gelingt, sieht man sie direkt: Ein Produkt ist null, wenn (mindestens)
+einer der Faktoren null ist (<strong>Satz vom Nullprodukt</strong>). Es gibt drei häufige Wege, das Faktorisieren zu schaffen — wähle
 eine Methode und sieh dir das Beispiel Schritt für Schritt an.</p>
 
 <div class="widget">
@@ -697,7 +708,8 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
   \[ x^2 + 2x + 3x - 6 = 8 \quad\Longrightarrow\quad x^2 + 5x - 14 = 0. \]
   <p>Faktorisieren (warum das so geht, zeigt der Satz von Vieta im nächsten Abschnitt): zwei Zahlen mit Produkt \(-14\) und Summe \(-5\) sind \(-7\) und \(2\). Also \((x + 7) \cdot (x - 2) = 0\) mit \(x_1 = -7\) und \(x_2 = 2\).</p>
   <p><strong>④ Probe gegen \(\mathbb{D}\).</strong> \(x_2 = 2\) liegt nicht in \(\mathbb{D}\), denn dort wären zwei Nenner null. \(x_2 = 2\) ist eine <strong>Scheinlösung</strong>. Für \(x_1 = -7\) stimmt die Gleichung:</p>
-  \[ \frac{-7}{-9} + \frac{3}{-5} = \frac{35}{45} - \frac{27}{45} = \frac{8}{45} \qquad \text{und} \qquad \frac{8}{49 - 4} = \frac{8}{45} \;\checkmark \]
+  \[ \frac{-7}{-9} + \frac{3}{-5} = \frac{35}{45} - \frac{27}{45} = \frac{8}{45} \]
+  \[ \frac{8}{49 - 4} = \frac{8}{45} \;\checkmark \]
   <p>\(\mathbb{L} = \{-7\}\).</p>
 </div>
 
@@ -727,6 +739,7 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
   <p>Sind \(x_1\) und \(x_2\) die Lösungen der Gleichung \(x^2 + p \cdot x + q = 0\), so gilt</p>
   \[ x_1 + x_2 \;=\; -p, \qquad x_1 \cdot x_2 \;=\; q. \]
   <p>In Worten: Die <strong>Summe</strong> der Lösungen ist \(-p\), das <strong>Produkt</strong> ist \(q\).</p>
+  <p>Es gilt auch umgekehrt: Haben zwei Zahlen die Summe \(-p\) und das Produkt \(q\), so sind sie die Lösungen. Darum kann man mit Vieta Lösungen finden und prüfen. Für die Grundform teilt man zuerst durch \(a\): \(x_1 + x_2 = -\tfrac{b}{a}\) und \(x_1 \cdot x_2 = \tfrac{c}{a}\).</p>
 </div>
 
 <h3 style="margin-top:18px;font-family:var(--serif);font-size:1.05rem">Wozu kann ich Vieta brauchen?</h3>
@@ -735,7 +748,8 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
   <div class="block-titel">🟢 1. Probekontrolle</div>
   <p>Du hast \(x^2 - 5 \cdot x + 6 = 0\) gelöst und glaubst \(x_1 = 2, x_2 = 3\) zu haben.
   Schnelltest mit Vieta:</p>
-  \[ x_1 + x_2 = 2 + 3 = 5 \stackrel{?}{=} -p = 5 \;\checkmark \qquad x_1 \cdot x_2 = 2 \cdot 3 = 6 \stackrel{?}{=} q = 6 \;\checkmark \]
+  \[ x_1 + x_2 = 2 + 3 = 5 \stackrel{?}{=} -p = 5 \;\checkmark \]
+  \[ x_1 \cdot x_2 = 2 \cdot 3 = 6 \stackrel{?}{=} q = 6 \;\checkmark \]
   <p>Beides stimmt — die Lösungen sind richtig. Vieta ist eine Probekontrolle, die schneller geht
   als Einsetzen in die Originalgleichung.</p>
 </div>
@@ -763,7 +777,7 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
 <summary class="mc-kopf">✏️ Mini-Check — Satz von Vieta</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Für \(x^2 + px + q = 0\) mit Lösungen \(x_1, x_2\) gilt: \(q = \;?\)</p><ul class="mc-optionen"><li data-opt="A">\(x_1 + x_2\)</li><li data-opt="B">\(x_1 \cdot x_2\)</li><li data-opt="C">\(-(x_1 \cdot x_2)\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Produkt der Lösungen ist \(q\), ihre Summe ist \(-p\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Nach Vieta gilt \(x_1 + x_2 =\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(-p\) — Vorzeichen nicht vergessen.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(x^2 - 7x + 12 = 0\) mit Vieta.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Gesucht: Summe \(7\), Produkt \(12\) → \(x_1 = 3\), \(x_2 = 4\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(x^2 - 8x + 15 = 0\) mit Vieta.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Gesucht: Summe \(8\), Produkt \(15\) → \(x_1 = 3\), \(x_2 = 5\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Stelle eine quadratische Gleichung mit den Lösungen \(2\) und \(-5\) auf.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Produktform: \((x - 2)(x + 5) = 0\). Ausmultipliziert: \(x^2 + 3x - 10 = 0\) — Kontrolle mit Vieta: Summe \(-3 = -p\) ✓, Produkt \(-10 = q\) ✓.</div></details></div>
 </details>
 
@@ -804,7 +818,8 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
   <div class="block-titel">🟢 Beispiel 1: biquadratisch mit vier Lösungen</div>
   <p>Löse \(x^4 - 10x^2 + 9 = 0\).</p>
   <p><strong>Substitution</strong> \(u = x^2\), also \(x^4 = u^2\):</p>
-  \[ u^2 - 10u + 9 = 0 \quad\Longrightarrow\quad (u - 1) \cdot (u - 9) = 0 \quad\Longrightarrow\quad u_1 = 1,\; u_2 = 9. \]
+  \[ u^2 - 10u + 9 = 0 \]
+  \[ (u - 1) \cdot (u - 9) = 0 \quad\Longrightarrow\quad u_1 = 1,\; u_2 = 9. \]
   <p><strong>Rücksubstitution:</strong> \(x^2 = 1\) liefert \(x = \pm 1\), \(x^2 = 9\) liefert \(x = \pm 3\).</p>
   <p>\(\mathbb{L} = \{-3;\, -1;\, 1;\, 3\}\). Probe mit \(x = 3\): \(81 - 90 + 9 = 0\) ✓.</p>
 </div>
@@ -813,18 +828,22 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
   <div class="block-titel">🟢 Beispiel 2: Termsubstitution</div>
   <p>Löse \(2 \cdot (x^2 + 4)^2 - 49 \cdot (x^2 + 4) + 300 = 0\).</p>
   <p><strong>Substitution</strong> \(u = x^2 + 4\). Ausmultiplizieren ist nicht nötig:</p>
-  \[ 2u^2 - 49u + 300 = 0, \qquad D = 49^2 - 4 \cdot 2 \cdot 300 = 2401 - 2400 = 1. \]
+  \[ 2u^2 - 49u + 300 = 0 \]
+  \[ D = 49^2 - 4 \cdot 2 \cdot 300 = 2401 - 2400 = 1. \]
   \[ u_{1,2} = \frac{49 \pm 1}{4} \quad\Longrightarrow\quad u_1 = \frac{25}{2},\; u_2 = 12. \]
   <p><strong>Rücksubstitution</strong> \(x^2 + 4 = u\):</p>
-  \[ x^2 + 4 = \tfrac{25}{2} \;\Longrightarrow\; x^2 = \tfrac{17}{2} \;\Longrightarrow\; x = \pm\sqrt{\tfrac{17}{2}} = \pm\tfrac{\sqrt{34}}{2} \approx \pm 2.92 \]
-  \[ x^2 + 4 = 12 \;\Longrightarrow\; x^2 = 8 \;\Longrightarrow\; x = \pm\sqrt{8} = \pm 2\sqrt{2} \approx \pm 2.83 \]
+  \[ x^2 + 4 = \tfrac{25}{2} \;\Longrightarrow\; x^2 = \tfrac{17}{2} \]
+  \[ x = \pm\sqrt{\tfrac{17}{2}} = \pm\tfrac{\sqrt{34}}{2} \approx \pm 2.92 \]
+  \[ x^2 + 4 = 12 \;\Longrightarrow\; x^2 = 8 \]
+  \[ x = \pm\sqrt{8} = \pm 2\sqrt{2} \approx \pm 2.83 \]
   <p>\(\mathbb{L} = \left\{-\tfrac{\sqrt{34}}{2};\, -2\sqrt{2};\, 2\sqrt{2};\, \tfrac{\sqrt{34}}{2}\right\}\).</p>
 </div>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Gegenbeispiel: ein Substitutionswert ist negativ</div>
   <p>Löse \(x^4 - 10x^2 - 9 = 0\). Mit \(u = x^2\):</p>
-  \[ u^2 - 10u - 9 = 0, \qquad u_{1,2} = \frac{10 \pm \sqrt{100 + 36}}{2} = 5 \pm \sqrt{34}. \]
+  \[ u^2 - 10u - 9 = 0 \]
+  \[ u_{1,2} = \frac{10 \pm \sqrt{100 + 36}}{2} = 5 \pm \sqrt{34}. \]
   <p>\(u_1 = 5 + \sqrt{34} \approx 10.83\) ist positiv, \(u_2 = 5 - \sqrt{34} \approx -0.83\) ist negativ. \(x^2 = u_2\) hat keine reelle Lösung, dieser Zweig fällt weg. Es bleibt</p>
   \[ x^2 = 5 + \sqrt{34} \quad\Longrightarrow\quad x = \pm\sqrt{5 + \sqrt{34}} \approx \pm 3.29. \]
   <p>\(\mathbb{L} = \left\{-\sqrt{5 + \sqrt{34}};\, \sqrt{5 + \sqrt{34}}\right\}\): nur zwei reelle Lösungen, obwohl die Gleichung in \(u\) zwei Lösungen hatte.</p>
@@ -851,7 +870,7 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
   <div class="block-titel">📘 Quadratische Ungleichung lösen: halbgrafisch mit dem Vorzeichenmuster</div>
   <ol class="aufg-liste" style="margin-top:4px">
     <li><strong>Eine Seite auf null bringen:</strong> \(a \cdot x^2 + b \cdot x + c &lt; 0\) (bzw. \(\leq\), \(&gt;\), \(\geq\)).</li>
-    <li><strong>In Linearfaktoren zerlegen</strong>, mit den Werkzeugen aus <a class="quer" href="#faktorisieren">↩ Faktorisieren</a> und <a class="quer" href="#vieta">↩ Vieta</a> oder über die Lösungsformel: \((x - x_1) \cdot (x - x_2)\). Ist \(D &lt; 0\), zerfällt der Term nicht; er hat dann überall dasselbe Vorzeichen wie \(a\), und es gilt \(\mathbb{L} = \mathbb{R}\) oder \(\mathbb{L} = \{\,\}\).</li>
+    <li><strong>In Linearfaktoren zerlegen</strong>, mit den Werkzeugen aus <a class="quer" href="#faktorisieren">↩ Faktorisieren</a> und <a class="quer" href="#vieta">↩ Vieta</a> oder über die Lösungsformel: \(a \cdot (x - x_1) \cdot (x - x_2)\). Ist \(a\) negativ, zuerst beide Seiten mit \(-1\) multiplizieren und das Relationszeichen drehen; ein positives \(a\) ändert am Vorzeichen nichts. Ist \(D &lt; 0\), zerfällt der Term nicht; er hat dann überall dasselbe Vorzeichen wie \(a\), und es gilt \(\mathbb{L} = \mathbb{R}\) oder \(\mathbb{L} = \{\,\}\).</li>
     <li><strong>Vorzeichen jedes Linearfaktors</strong> am Zahlenstrahl eintragen: \(x - x_1\) ist links von \(x_1\) negativ, bei \(x_1\) null, rechts davon positiv.</li>
     <li><strong>Vorzeichenregel der Multiplikation</strong> anwenden: gleiche Vorzeichen ergeben \(+\), verschiedene \(-\). So entsteht das Vorzeichenmuster des Produkts.</li>
     <li><strong>Lösungsmenge als Intervall</strong> notieren. Bei \(&lt;\) und \(&gt;\) gehören die Nullstellen nicht dazu (Klammer nach aussen), bei \(\leq\) und \(\geq\) gehören sie dazu (Klammer nach innen).</li>
@@ -965,7 +984,7 @@ Gleichung hat. Klicke die drei Fälle durch und beobachte, was im Wurzelterm pas
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Abgrenzung: Bruchungleichungen gehören ins Schwerpunktfach</div>
-  <p>Im Grundlagenfach stehen links Polynome, die sich in Linearfaktoren zerlegen lassen. Ungleichungen mit \(x\) im Nenner (Bruchungleichungen) sowie Betrags- und weitere Polynomungleichungen gehören ins Schwerpunktfach. Die Vorzeichentabelle ist dort dasselbe Werkzeug wie hier <a class="quer" href="../schwerpunkt/s2-2c-betrag-polynom-ungleichungen.html">↗ SPF 2.2c</a></p>
+  <p>Der Lehrplan nennt in 2.2 nur Gleichungen; die quadratischen Ungleichungen ergänzen das Aufstellen von Ungleichungen aus 2.1. Hier stehen links Polynome, die sich in Linearfaktoren zerlegen lassen. Ungleichungen mit \(x\) im Nenner (Bruchungleichungen) sowie Betrags- und weitere Polynomungleichungen gehören ins Schwerpunktfach. Die Vorzeichentabelle ist dort dasselbe Werkzeug wie hier <a class="quer" href="../schwerpunkt/s2-2c-betrag-polynom-ungleichungen.html">↗ SPF 2.2c</a></p>
 </div>
 
 <details class="minicheck">
@@ -1016,7 +1035,7 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
     <p style="font-size:0.82rem;color:var(--tinte-2);margin:4px 0 0;text-align:center">Parabel \(y = x^2 - 6x + k\): der Scheitel steigt mit \(k\); die grünen Nullstellen rücken zusammen und verschwinden bei \(k = 9\).</p>
     <div class="zs-wrap">
       <div class="zs-info">
-        <div class="zs-formel" id="pk-formel">D(<span class="tx-blau">k</span>) = 36 − 4·<span class="tx-blau">5</span> = 16.0</div>
+        <div class="zs-formel" id="pk-formel">D(<span class="tx-blau">k</span>) = 36 − 4·<span class="tx-blau">5</span> = 16</div>
         <div class="zs-fall" id="pk-fall">D &gt; 0 — zwei Lösungen</div>
       </div>
       <div class="widget-titelzeile">
@@ -1082,6 +1101,7 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel: Fallunterscheidung mit Parameter vor dem quadratischen Glied</div>
+  <p>Für welche \(m \in \mathbb{R}\) hat \(m \cdot x^2 = 4 \cdot x + 3\) zwei, eine oder keine Lösung?</p>
   <p>Auf null gebracht: \(m \cdot x^2 - 4 \cdot x - 3 = 0\), also \(a = m\), \(b = -4\), \(c = -3\).</p>
   <p><strong>Fall \(m = 0\):</strong> Die Gleichung wird linear, \(-4x - 3 = 0\), also \(x = -\tfrac{3}{4}\). Genau eine Lösung.</p>
   <p><strong>Fall \(m \neq 0\):</strong> Die Gleichung ist quadratisch mit</p>
@@ -1129,8 +1149,8 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
   <div class="block-titel">💡 Strategie — das richtige Lösungsverfahren zuerst wählen</div>
   <p>Quadratische Gleichungen lassen sich auf vier Wegen lösen — und der schnellste hängt von der Form ab:</p>
   <ul style="margin:5px 0 5px 20px">
-    <li><strong>Reine quadratische Form</strong> (\(x^2 = c\), kein \(x\)-Term): direkt Wurzel, \(x = \pm \sqrt{c}\) für \(c \geq 0\); für \(c &lt; 0\) ist \(\mathbb{L} = \{\,\}\).</li>
-    <li><strong>Kein Konstantenglied</strong> (\(ax^2 + bx = 0\)): \(x\) ausklammern, Produkt-gleich-Null-Regel.</li>
+    <li><strong>Reine quadratische Form</strong> (\(x^2 = r\), kein \(x\)-Term): direkt Wurzel, \(x = \pm \sqrt{r}\) für \(r \geq 0\); für \(r &lt; 0\) ist \(\mathbb{L} = \{\,\}\).</li>
+    <li><strong>Kein Konstantenglied</strong> (\(ax^2 + bx = 0\)): \(x\) ausklammern, Satz vom Nullprodukt.</li>
     <li><strong>Schöne Koeffizienten</strong>, ganzzahlige Lösungen vermutet: Vieta-Probe — geht im Kopf in 10 Sekunden.</li>
     <li><strong>Sonst</strong>: Mitternachtsformel — funktioniert immer, ist aber rechenaufwendiger.</li>
   </ul>
@@ -1157,7 +1177,7 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 <ul class="mc-optionen"><li data-opt="A">zwei Lösungen</li><li data-opt="B">genau eine Lösung</li><li data-opt="C">keine reelle Lösung</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">1 B: \(D = 16 - 16 = 0\).<br>2 A: \(D = 4 + 4 \cdot (k^2 + 1) = 8 + 4k^2 &gt; 0\) für jedes \(k\).<br>3 B: für \(m = 0\) linear, \(x = -\tfrac{3}{4}\).<br>4 C: \(D = 16 - 20 = -4\).<br>5 A: \(D = 36 - 24 = 12\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(m \cdot x^2 + 2x + 1 = 0\) ist für \(m =\) <span class="mc-luecke"></span> keine quadratische, sondern eine lineare Gleichung.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(0\). Dann bleibt \(2x + 1 = 0\) mit \(x = -\tfrac{1}{2}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Für welche \(k\) hat \(k \cdot x^2 - 6x + 3 = 0\) genau eine Lösung?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Fall \(k = 0\): \(-6x + 3 = 0\), \(x = \tfrac{1}{2}\), eine Lösung. Fall \(k \neq 0\): \(D = 36 - 12k = 0 \iff k = 3\), doppelte Lösung \(x = 1\). Also \(k \in \{0;\, 3\}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum tritt bei \(x^2 - 2t \cdot x + t^2 - 9 = 0\) für kein \(t\) der Fall \(D = 0\) ein? Begründe geometrisch.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Parabel ist \(y = (x - t)^2 - 9\) mit dem Scheitel \(S(t \mid -9)\). Der Parameter verschiebt sie nur horizontal, der Scheitel bleibt immer 9 Einheiten unter der \(x\)-Achse. Sie schneidet die Achse darum stets zweimal, passend zu \(D = 36\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum tritt bei \(x^2 - 2t \cdot x + t^2 - 9 = 0\) für kein \(t\) der Fall \(D = 0\) ein? Begründe geometrisch.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Wegen \(x^2 - 2t \cdot x + t^2 = (x - t)^2\) ist die Parabel \(y = (x - t)^2 - 9\). Ihr tiefster Punkt ist der Scheitel \(S(t \mid -9)\). Der Parameter verschiebt sie nur horizontal, der Scheitel bleibt immer 9 Einheiten unter der \(x\)-Achse. Sie schneidet die Achse darum stets zweimal, passend zu \(D = 36\).</div></details></div>
 </details>
 
 <h2 id="aufgaben">Aufgaben</h2>
@@ -1165,7 +1185,7 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Bestes Verfahren erkennen</span></div>
 
-  <p>Welche Methode wählst du am schnellsten? Ordne den Gleichungen den passenden Weg zu.</p>
+  <p>Welche Methode führt am schnellsten zum Ziel? Ordne jeder Gleichung den passenden Weg zu und begründe deine Wahl in einem Satz.</p>
   <table class="ftb-tabelle">
   <thead><tr><th>Gleichung</th><th>Empfohlenes Verfahren</th></tr></thead>
   <tbody>
@@ -1187,7 +1207,7 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
       <tr><td>\(2 \cdot x^2 - 8 \cdot x = 0\)</td><td>Faktorisieren → x ausklammern (c = 0)</td></tr>
       <tr><td>\(x^2 - 6 \cdot x + 9 = 0\)</td><td>Faktorisieren → Binom \((x - 3)^2\)</td></tr>
       <tr><td>\(x^2 - 5 \cdot x + 6 = 0\)</td><td>Faktorisieren → Vieta (Summe 5, Produkt 6)</td></tr>
-      <tr><td>\(3 \cdot x^2 + 7 \cdot x - 2 = 0\)</td><td>Mitternachtsformel</td></tr>
+      <tr><td>\(3 \cdot x^2 + 7 \cdot x - 2 = 0\)</td><td>Mitternachtsformel (keine Spezialstruktur; \(D = 73\) ist keine Quadratzahl)</td></tr>
       </tbody>
       </table>
       <p>Faustregel:
@@ -1219,22 +1239,27 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 </div>
 
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Mitternachtsformel</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Mitternachtsformel und quadratische Ergänzung</span></div>
 
-  <p>Löse:&nbsp; \( 2 \cdot x^2 + 3 \cdot x - 5 = 0 \).</p>
+  <p><strong>a)</strong> Löse mit der Mitternachtsformel:&nbsp; \( 2 \cdot x^2 + 3 \cdot x - 5 = 0 \).</p>
   <div class="eingabe-row">
-  <label>x₁ =</label><input id="a3-x1" type="text" inputmode="numeric">
-  <label>x₂ =</label><input id="a3-x2" type="text" inputmode="numeric">
+  <label>x₁ =</label><input id="a3-x1" type="text">
+  <label>x₂ =</label><input id="a3-x2" type="text">
   <button class="btn-pruef" onclick="pruefA3()">Prüfen</button>
   </div>
   <div id="a3-cr" class="cr"></div>
+  <p style="margin-top:12px"><strong>b)</strong> Löse \(x^2 + 12 \cdot x + 20 = 0\) mit quadratischer Ergänzung. Erkläre, welche Zahl du auf beiden Seiten addierst und warum gerade diese.</p>
   <button class="loesung-toggle" onclick="toggleL('a3-l')">▶ Lösung</button>
   <div class="loesung-body" id="a3-l">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>\(D = 9 + 40 = 49\), \(\sqrt{D} = 7\). Mit \(a = 2\):</p>
+      <p><strong>a)</strong> \(D = 9 + 40 = 49\), \(\sqrt{D} = 7\). Mit \(a = 2\):</p>
       \[ x_{1,2} = \frac{-3 \pm 7}{4} \;\;\Longrightarrow\;\; x_1 = 1,\; x_2 = -\tfrac{5}{2}. \]
-      <p>\(\mathbb{L} = \left\{1;\, -\tfrac{5}{2}\right\}\). Brüche kannst du als 5/2 oder 2.5 eingeben.</p>
+      <p>\(\mathbb{L} = \left\{1;\, -\tfrac{5}{2}\right\}\). Brüche kannst du als −5/2 oder −2.5 eingeben.</p>
+      <p><strong>b)</strong> \(x^2 + 12x = -20\). Die Hälfte von \(12\) ist \(6\), darum kommt auf beiden Seiten \(6^2 = 36\) dazu. Nur mit dieser Zahl steht links ein vollständiges Quadrat, denn \((x + 6)^2 = x^2 + 12x + 36\).</p>
+      \[ (x + 6)^2 = 16 \]
+      \[ x + 6 = \pm 4 \]
+      <p>\(x_1 = -2\), \(x_2 = -10\), also \(\mathbb{L} = \{-10;\, -2\}\). Probe mit \(x = -2\): \(4 - 24 + 20 = 0\) ✓.</p>
     </div>
   </div>
 </div>
@@ -1244,12 +1269,13 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 
   <p><strong>a)</strong> Wie viele reelle Lösungen hat die Gleichung \(x^2 - 4 \cdot x + 5 = 0\)?</p>
   <div class="eingabe-row">
-  <label>D =</label><input id="a4-d" type="text" inputmode="numeric">
+  <label>D =</label><input id="a4-d" type="text">
   <label>Anzahl Lösungen:</label><input id="a4-n" type="text" inputmode="numeric">
   <button class="btn-pruef" onclick="pruefA4()">Prüfen</button>
   </div>
   <div id="a4-cr" class="cr"></div>
   <p style="margin-top:12px"><strong>b) Fallunterscheidung.</strong> Untersuche \(k \cdot x^2 + 4 \cdot x + 2 = 0\) für alle reellen \(k\): Für welche \(k\) gibt es zwei, eine oder keine Lösung? Gib für die Fälle mit genau einer Lösung auch \(x\) an.</p>
+  <p><strong>c) Zuerst auf Grundform.</strong> Für welche \(k\) hat \(k \cdot x^2 + 2 \cdot x = 3 \cdot x^2 - 1\) genau eine Lösung? Bestimme sie.</p>
   <button class="loesung-toggle" onclick="toggleL('a4-l')">▶ Lösung</button>
   <div class="loesung-body" id="a4-l">
     <div class="block block-bsp" style="margin:6px 0 0">
@@ -1264,6 +1290,12 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
         <li>\(D &lt; 0 \iff k &gt; 2\): keine reelle Lösung.</li>
       </ul>
       <p><strong>Ergebnis:</strong> zwei Lösungen für \(k &lt; 0\) und für \(0 &lt; k &lt; 2\); genau eine Lösung für \(k = 0\) (\(x = -\tfrac{1}{2}\), linear) und für \(k = 2\) (\(x = -1\), doppelt); keine Lösung für \(k &gt; 2\).</p>
+      <p><strong>c)</strong> Alles auf eine Seite, \(x^2\) ausklammern: \((k - 3) \cdot x^2 + 2x + 1 = 0\), also \(a = k - 3\).</p>
+      <ul style="margin:5px 0 5px 20px">
+        <li>Fall \(k = 3\): linear, \(2x + 1 = 0\), eine Lösung \(x = -\tfrac{1}{2}\).</li>
+        <li>Fall \(k \neq 3\): \(D = 4 - 4 \cdot (k - 3) = 16 - 4k\). \(D = 0\) gilt für \(k = 4\). Dann ist \(x^2 + 2x + 1 = (x + 1)^2 = 0\), eine doppelte Lösung \(x = -1\).</li>
+      </ul>
+      <p>Der Sonderfall liegt nicht bei \(k = 0\), sondern dort, wo der <em>ganze</em> Koeffizient von \(x^2\) null ist.</p>
     </div>
   </div>
 </div>
@@ -1307,8 +1339,10 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
       \[ \tfrac{12}{v} \cdot 2v(v-4) + \tfrac{12}{v-4} \cdot 2v(v-4) = \tfrac{3}{2} \cdot 2v(v-4) \]
       \[ 24 \cdot (v-4) + 24 \cdot v = 3 \cdot v \cdot (v-4) \]
       <p>Klammern auflösen und sortieren:</p>
-      \[ 24v - 96 + 24v = 3v^2 - 12v \quad\Longrightarrow\quad 48v - 96 = 3v^2 - 12v \]
-      \[ 3v^2 - 60v + 96 = 0 \quad\Big|:3 \quad\Longrightarrow\quad v^2 - 20 \cdot v + 32 = 0 \]
+      \[ 24v - 96 + 24v = 3v^2 - 12v \]
+      \[ 48v - 96 = 3v^2 - 12v \]
+      \[ 3v^2 - 60v + 96 = 0 \quad\Big|:3 \]
+      \[ v^2 - 20 \cdot v + 32 = 0 \]
       <p>Mit der Mitternachtsformel:
       \(D = 400 - 128 = 272\), \(\sqrt{D} \approx 16.49\). Wir nennen die beiden Lösungen \(v_a\) und \(v_b\):</p>
       \[ v_{a,b} = \tfrac{20 \pm 16.49}{2} \;\;\Longrightarrow\;\; v_a \approx 18.25,\; v_b \approx 1.75. \]
@@ -1338,13 +1372,21 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
         <li>\(\mathbb{D} = \mathbb{R} \setminus \{0;\, 2\}\). Hauptnenner \(x \cdot (x - 2)\):
-          \[ (x + 2) \cdot (x - 2) = 3x \;\Longrightarrow\; x^2 - 4 = 3x \;\Longrightarrow\; x^2 - 3x - 4 = 0 \;\Longrightarrow\; (x - 4) \cdot (x + 1) = 0. \]
+          \[ (x + 2) \cdot (x - 2) = 3x \]
+        \[ x^2 - 4 = 3x \]
+        \[ x^2 - 3x - 4 = 0 \]
+        \[ (x - 4) \cdot (x + 1) = 0. \]
           \(x_1 = 4\) und \(x_2 = -1\) liegen beide in \(\mathbb{D}\). Probe: \(\frac{6}{4} = \frac{3}{2}\) ✓ und \(\frac{1}{-1} = \frac{3}{-3}\) ✓. \(\mathbb{L} = \{-1;\, 4\}\), keine Lösung fällt weg.</li>
         <li>\(x^2 - 9 = (x - 3) \cdot (x + 3)\), also \(\mathbb{D} = \mathbb{R} \setminus \{-3;\, 3\}\). Hauptnenner \((x - 3) \cdot (x + 3)\):
-          \[ x \cdot (x - 3) + (x + 3) = 6 \;\Longrightarrow\; x^2 - 2x - 3 = 0 \;\Longrightarrow\; (x - 3) \cdot (x + 1) = 0. \]
+          \[ x \cdot (x - 3) + (x + 3) = 6 \]
+        \[ x^2 - 2x - 3 = 0 \]
+        \[ (x - 3) \cdot (x + 1) = 0. \]
           \(x = 3\) liegt nicht in \(\mathbb{D}\): Dort wären die Nenner \(x - 3\) und \(x^2 - 9\) null, \(x = 3\) ist eine Scheinlösung. Probe mit \(x = -1\): \(\frac{-1}{2} + \frac{1}{-4} = -\frac{3}{4}\) und \(\frac{6}{-8} = -\frac{3}{4}\) ✓. \(\mathbb{L} = \{-1\}\).</li>
         <li>\(x^2 - 2x = x \cdot (x - 2)\), also \(\mathbb{D} = \mathbb{R} \setminus \{0;\, 2\}\). Hauptnenner \(x \cdot (x - 2)\):
-          \[ x \cdot (x + 3) + 2 \cdot (x - 2) = -4 \;\Longrightarrow\; x^2 + 5x - 4 = -4 \;\Longrightarrow\; x^2 + 5x = 0 \;\Longrightarrow\; x \cdot (x + 5) = 0. \]
+          \[ x \cdot (x + 3) + 2 \cdot (x - 2) = -4 \]
+        \[ x^2 + 5x - 4 = -4 \]
+        \[ x^2 + 5x = 0 \]
+        \[ x \cdot (x + 5) = 0. \]
           \(x = 0\) liegt nicht in \(\mathbb{D}\), weil die Nenner \(x\) und \(x^2 - 2x\) dort null sind. Es erfüllt zwar die Gleichung nach dem Multiplizieren, nicht aber die ursprüngliche: Scheinlösung. Probe mit \(x = -5\): \(\frac{-2}{-7} + \frac{2}{-5} = \frac{10}{35} - \frac{14}{35} = -\frac{4}{35}\) und \(\frac{-4}{35}\) ✓. \(\mathbb{L} = \{-5\}\).</li>
       </ol>
     </div>
@@ -1371,8 +1413,12 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
         <li>\(u = x^2\): \(u^2 + 6u + 8 = (u + 2) \cdot (u + 4) = 0\), \(u_1 = -2\), \(u_2 = -4\). Beide negativ, also keine reelle Lösung. \(\mathbb{L} = \{\,\}\).</li>
         <li>\(u = x^2\): \(u^2 - 9u = u \cdot (u - 9) = 0\), \(u_1 = 0\), \(u_2 = 9\). \(u_1 = 0\) liefert nur \(x = 0\), also drei Lösungen: \(x = 0\) und \(x = \pm 3\). \(\mathbb{L} = \{-3;\, 0;\, 3\}\). (Hier geht es auch ohne Substitution: \(x^2 \cdot (x^2 - 9) = 0\).)</li>
         <li>\(u = x^2 - 2x\): \(u^2 - 11u + 24 = (u - 3) \cdot (u - 8) = 0\), \(u_1 = 3\), \(u_2 = 8\). Die Rücksubstitution führt diesmal auf zwei <em>quadratische</em> Gleichungen:
-          \[ x^2 - 2x = 3 \;\Longrightarrow\; x^2 - 2x - 3 = (x - 3) \cdot (x + 1) = 0 \;\Longrightarrow\; x = 3 \text{ oder } x = -1 \]
-          \[ x^2 - 2x = 8 \;\Longrightarrow\; x^2 - 2x - 8 = (x - 4) \cdot (x + 2) = 0 \;\Longrightarrow\; x = 4 \text{ oder } x = -2 \]
+          \[ x^2 - 2x - 3 = 0 \]
+        \[ (x - 3) \cdot (x + 1) = 0 \]
+        \[ x = 3 \text{ oder } x = -1 \]
+          \[ x^2 - 2x - 8 = 0 \]
+        \[ (x - 4) \cdot (x + 2) = 0 \]
+        \[ x = 4 \text{ oder } x = -2 \]
           \(\mathbb{L} = \{-2;\, -1;\, 3;\, 4\}\). Die Vorhersage «vier» ist hier erst nach den Diskriminanten der beiden Gleichungen (\(16\) und \(36\)) sicher.</li>
       </ol>
     </div>
@@ -1422,8 +1468,8 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
         <li>Die Nenner \(1 - x\) und \(x\) dürfen nicht null sein: \(\mathbb{D} = \mathbb{R} \setminus \{0;\, 1\}\). Über Kreuz multiplizieren: \(x^2 = 1 - x\), also \(x^2 + x - 1 = 0\).</li>
-        <li>Mit der pq-Formel (\(p = 1\), \(q = -1\)): \(x_{1,2} = -\tfrac{1}{2} \pm \sqrt{\tfrac{1}{4} + 1} = -\tfrac{1}{2} \pm \tfrac{\sqrt{5}}{2} = \dfrac{-1 \pm \sqrt{5}}{2}\).</li>
-        <li>Mit \(\sqrt{5} \approx 2.236\) gilt \(x_1 \approx 0.618\) (positiv, im Intervall, in \(\mathbb{D}\)) und \(x_2 \approx -1.618\) (negativ, raus). Die im Kontext sinnvolle Lösung ist also \(x = \dfrac{-1 + \sqrt{5}}{2} \approx 0.618\). Das Verhältnis der ganzen Strecke zum grösseren Teil ist ihr Kehrwert \(\tfrac{1}{x} = \tfrac{1 + \sqrt{5}}{2} \approx 1.618\) — bekannt als <strong>Goldener Schnitt</strong> \(\Phi\) (auch „Goldene Zahl"). Er taucht in Architektur, Kunst und Natur (Blattstellung, Schneckenhaus-Spiralen) immer wieder auf.</li>
+        <li>Mit der pq-Formel (\(p = 1\), \(q = -1\)): \(x_{1,2} = -\tfrac{1}{2} \pm \sqrt{\tfrac{1}{4} + 1}\), also \(x_{1,2} = \dfrac{-1 \pm \sqrt{5}}{2}\).</li>
+        <li>Mit \(\sqrt{5} \approx 2.236\) gilt \(x_1 \approx 0.618\) (positiv, im Intervall, in \(\mathbb{D}\)) und \(x_2 \approx -1.618\) (negativ, raus). Die im Kontext sinnvolle Lösung ist also \(x = \dfrac{-1 + \sqrt{5}}{2} \approx 0.618\). Das Verhältnis der ganzen Strecke zum grösseren Teil ist ihr Kehrwert \(\tfrac{1}{x} = \tfrac{1 + \sqrt{5}}{2} \approx 1.618\) — bekannt als <strong>Goldener Schnitt</strong> \(\Phi\) (auch „Goldene Zahl"). Er kommt zum Beispiel im regelmässigen Fünfeck vor: Die Diagonale ist \(\Phi\)-mal so lang wie die Seite.</li>
       </ol>
     </div>
     <div class="block block-tipp" style="margin:6px 0 0">
@@ -1438,7 +1484,7 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
   <p>Vor der Mitternachtsformel: <em>schau hin</em>. Ist \(b = 0\)? Ist \(c = 0\)?
-  Sieht es nach einem Binom aus? Hat \(q\) zwei Teiler, deren Summe \(-p\) ist?
+  Sieht es nach einem Binom aus? Gibt es zwei ganze Zahlen mit dem Produkt \(q\) und der Summe \(-p\)?
   Spezialstrukturen sparen viel Rechnerei — die Mitternachtsformel ist der Allzweck-Hammer für den Rest.</p>
 </div>
 
@@ -1832,8 +1878,8 @@ beantwortet die Frage — sie wird selbst zu einer Funktion von <em>k</em>.</p>
 <div class="ressourcen-subtitel" style="margin-top:18px">📝 Aufgabensammlungen</div>
 <div class="links-grid">
   <a href="https://www.sos-mathe.ch/g/g3/g31/aufg_g31.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — Quadratische Gleichungen (G31)</div><div class="lk-s">Faktorzerlegung, Lösungsformel, Textaufgaben, Parameter- und Ungleichungs-Aufgaben — mit Lösungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/terme-gleichungen/quadratische-gleichungen-loesen" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Quadratische Gleichungen lösen</div><div class="lk-s">Aufgaben mit Musterlösungen, alle Lösungsmethoden</div></div></a>
-  <a href="https://de.serlo.org/mathe/terme-gleichungen/satz-von-vieta" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Satz von Vieta</div><div class="lk-s">Vertiefung Lösungen ablesen und prüfen</div></div></a>
+  <a href="https://de.serlo.org/mathe/26259/aufgaben-zu-quadratischen-gleichungen" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Aufgaben zu quadratischen Gleichungen</div><div class="lk-s">Erkennen und Lösen, mit Lösungsvorschlägen</div></div></a>
+  <a href="https://de.serlo.org/mathe/1607/satz-von-vieta" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Satz von Vieta</div><div class="lk-s">Vertiefung Lösungen ablesen und prüfen</div></div></a>
 </div>
 
 </main>
@@ -2073,7 +2119,7 @@ function drawPK() {
   const sign = D >= 0 ? '+' : '−';
   // k ist der Regler → k-Variable und eingesetzter k-Wert blau; D-Resultat neutral (abgeleitet).
   const Tk = s => `<span class="tx-blau">${s}</span>`;
-  document.getElementById('pk-formel').innerHTML = `D(${Tk('k')}) = 36 − 4·${Tk(k < 0 ? '(' + zahlM(k) + ')' : zahlM(k))} = ${zahlM(D, 1)}`;
+  document.getElementById('pk-formel').innerHTML = `D(${Tk('k')}) = 36 − 4·${Tk(k < 0 ? '(' + zahlM(k) + ')' : zahlM(k))} = ${zahlM(D)}`;
   const fallEl = document.getElementById('pk-fall');
   fallEl.classList.remove('eindeutig','doppelt','keine');
   if (D > 0.001)       { fallEl.classList.add('eindeutig'); fallEl.textContent = 'D > 0 — zwei Lösungen'; }
@@ -2084,7 +2130,8 @@ function drawPK() {
   if (D > 0.001) {
     const w = Math.sqrt(D);
     const x1 = (6 + w) / 2, x2 = (6 - w) / 2;
-    lEl.textContent = `x₁ = ${zahlM(x1, 2)};  x₂ = ${zahlM(x2, 2)}`;
+    // k in Halbschritten: √D ganz → beide Lösungen ganz und exakt, sonst gerundet
+    lEl.textContent = Number.isInteger(w) ? `x₁ = ${zahlM(x1)};  x₂ = ${zahlM(x2)}` : `x₁ ≈ ${zahlM(x1, 2)};  x₂ ≈ ${zahlM(x2, 2)}`;
   } else if (D < -0.001) {
     lEl.textContent = '𝕃 = { }  (D < 0)';
   } else {
@@ -2386,7 +2433,7 @@ function drawVZ() {
   // Live-Formel: nur die Reglerwerte gefärbt (STYLEGUIDE §10.4)
   document.getElementById('vz-eq').innerHTML = nst.map((r, i) => {
     const [t, w] = vzFaktorTeile(r);
-    return '(' + t + (w ? `<span class="tx-${VZ_TX[i]}">${w}</span>` : '') + ')';
+    return w ? '(' + t + `<span class="tx-${VZ_TX[i]}">${w}</span>` + ')' : t;
   }).join('·') + ' ' + z + ' 0';
   document.getElementById('vz-eq2').textContent = 'ausmultipliziert: ' + vzPolyText(vzKoeff(nst)) + ' ' + z + ' 0';
 
@@ -2395,9 +2442,12 @@ function drawVZ() {
   const laeufe = vzLaeufe(R, vzAt);
   document.getElementById('vz-l').textContent = '𝕃 = ' + vzIntervallText(R, laeufe);
   const streng = vzRel === 'lt' || vzRel === 'gt';
+  // Klammersatz nur, wenn es eine Intervallgrenze an einer Nullstelle gibt (nicht bei { }, ℝ oder {4})
+  const grenze = laeufe.some(([s, e]) => s !== e ? s > 0 || e < 2 * R.length : s % 2 === 0);
+  const klammer = grenze ? ` An den Nullstellen zeigen die Klammern nach ${streng ? 'aussen' : 'innen'}.` : '';
   document.getElementById('vz-hinweis').textContent = streng
-    ? `Bei ${z} gehören die Nullstellen nicht zur Lösungsmenge, denn dort ist f(x) = 0, und 0 ${z} 0 ist falsch. Die Klammern zeigen nach aussen.`
-    : `Bei ${z} gehören die Nullstellen zur Lösungsmenge, denn dort ist f(x) = 0, und 0 ${z} 0 ist wahr. Die Klammern zeigen nach innen.`;
+    ? `Bei ${z} gehören die Nullstellen nicht zur Lösungsmenge, denn dort ist f(x) = 0, und 0 ${z} 0 ist falsch.${klammer}`
+    : `Bei ${z} gehören die Nullstellen zur Lösungsmenge, denn dort ist f(x) = 0, und 0 ${z} 0 ist wahr.${klammer}`;
 
   // ── Canvas ──
   // Breit: Zeilenbeschriftung links neben der Zeile. Schmal (< 420 px): Beschriftung klein über
@@ -2702,16 +2752,16 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.beginPath(); ctx.moveTo(padL, yRueck); ctx.lineTo(padL + plotW, yRueck); ctx.stroke();
     ctx.setLineDash([]);
 
-    // Markierungen Anfang und Ende (Haus links, Schule rechts; bei Rückweg umgekehrt)
+    // Markierungen Anfang und Ende (Haus links, Schule rechts, auf beiden Strassen: Der Rückweg läuft von rechts nach links)
     ctx.fillStyle = '#374151'; ctx.font = '13px JetBrains Mono, monospace';
     ctx.textAlign = 'left';
     ctx.fillText('🏠 Zuhause', padL - 8, yHin - 22);
     ctx.textAlign = 'right';
     ctx.fillText('Schule 🏫', padL + plotW + 8, yHin - 22);
     ctx.textAlign = 'left';
-    ctx.fillText('🏫 Schule', padL - 8, yRueck + 28);
+    ctx.fillText('🏠 Zuhause', padL - 8, yRueck + 28);
     ctx.textAlign = 'right';
-    ctx.fillText('Zuhause 🏠', padL + plotW + 8, yRueck + 28);
+    ctx.fillText('Schule 🏫', padL + plotW + 8, yRueck + 28);
     ctx.textAlign = 'left';
 
     // km-Ticks (alle 2 km)
