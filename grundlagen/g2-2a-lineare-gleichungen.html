@@ -186,6 +186,9 @@ MathJax = {
 .cr.ok { background:var(--gruen-hell); color:var(--gruen); border:1px solid var(--gruen-rand); display:block; }
 .cr.err { background:var(--rot-hell); color:var(--rot); border:1px solid var(--rot-rand); display:block; }
 
+.btn-pruef { font-family:var(--sans); font-size:0.78rem; font-weight:600; padding:6px 14px; border-radius:7px; border:none; background:var(--blau); color:#fff; cursor:pointer; }
+.btn-pruef:hover { background:#15406d; }
+
 /* Umform-Animation Stack */
 .umform-stack { background:var(--papier-2); border:1px solid var(--linie); border-radius:9px; padding:14px 18px; margin:12px 0; min-height:170px; }
 .umform-zeile { display:flex; align-items:center; gap:14px; padding:5px 0; opacity:0; transform:translateY(-6px); transition:opacity 0.35s, transform 0.35s; }
@@ -225,7 +228,7 @@ MathJax = {
   <div class="pt-untertitel">RLP 2.2 · Teil 1 von 2</div>
 </div>
 
-<p class="lead">Eine <strong>lineare Gleichung</strong> wie \(2x - 5 = 11\) lässt sich mit wenigen Äquivalenzumformungen lösen — sauber, eindeutig und nachprüfbar. Hier lernst du die Standard-Lösungsmethoden, übst den Umgang mit <strong>Parametern</strong> (wann hat die Gleichung keine, eine oder unendlich viele Lösungen?).</p>
+<p class="lead">Eine <strong>lineare Gleichung</strong> wie \(2x - 5 = 11\) lässt sich mit wenigen Äquivalenzumformungen lösen — sauber, eindeutig und nachprüfbar. Hier lernst du die Standard-Lösungsmethoden und übst den Umgang mit <strong>Parametern</strong> (wann hat die Gleichung keine, eine oder unendlich viele Lösungen?).</p>
 
 <div class="rlp-kompetenzen">
   <div class="rlp-titel">📋 Kompetenzen nach RLP 2030 — Teilgebiet 2.2</div>
@@ -242,9 +245,10 @@ MathJax = {
   <div class="lz-body">
     <ul>
       <li>Ich kann lineare Gleichungen mit Äquivalenzumformungen sicher lösen und die Schritte begründen.</li>
+      <li>Ich kann dieselbe Gleichung algebraisch, mit einer Wertetabelle und grafisch lösen und erklären, wann welcher Weg günstig ist.</li>
       <li>Ich kann die Normalform \(a \cdot x + b = 0\) herstellen und die Lösung \(x = -\tfrac{b}{a}\) deuten.</li>
       <li>Ich kann die drei Lösungsfälle (genau eine Lösung, keine, unendlich viele) erkennen und unterscheiden.</li>
-      <li>Ich kann eine Parameterdiskussion führen: die Lösung in Abhängigkeit von \(k\) formulieren und Sonderfälle benennen.</li>
+      <li>Ich kann eine Gleichung mit Parametern nach \(x\) auflösen und eine Parameterdiskussion führen: die Lösung in Abhängigkeit vom Parameter formulieren und Sonderfälle benennen.</li>
       <li>Ich kann lineare Ungleichungen lösen — inklusive Vorzeichenkipp bei Multiplikation mit negativen Zahlen.</li>
     </ul>
   </div>
@@ -285,7 +289,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Die <strong>Lösung der Gleichung</strong> ist genau der Kipppunkt: dort sind linke und rechte Seite wertgleich. Links davon gilt \(<\), rechts davon \(>\) — die Gleichung trennt die beiden Ungleichungs-Bereiche.</div>
+          <div class="ah-text">Die <strong>Lösung der Gleichung</strong> ist genau der Kipppunkt: dort sind linke und rechte Seite wertgleich. Links davon gilt \(<\), rechts davon \(>\). Die Gleichung trennt die beiden Ungleichungs-Bereiche.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -322,7 +326,8 @@ Linie <em>K = 117</em> schneidet. Das ergibt <em>x</em> = 6 Stunden. Algebraisch
   <div class="block-titel">📘 Definition · Lineare Gleichung</div>
   <p>Eine <strong>lineare Gleichung</strong> in einer Variablen ist eine Gleichung, die sich durch Äquivalenzumformungen auf die Form</p>
   \[ a \cdot x + b \;=\; 0 \qquad \text{mit } a \neq 0,\; b \in \mathbb{R} \]
-  <p>bringen lässt. Diese Form heisst <strong>Normalform</strong>. Die Variable <em>x</em> kommt dabei nur in der ersten Potenz vor — keine Quadrate, keine Wurzeln, kein <em>x</em> im Nenner.</p>
+  <p>bringen lässt. Diese Form heisst <strong>Normalform</strong>. In ihr kommt die Variable <em>x</em> nur in der ersten Potenz vor: keine Quadrate, keine Wurzeln, kein <em>x</em> im Nenner.</p>
+  <p>Ob eine Gleichung linear ist, siehst du manchmal erst nach dem Umformen. In \((x + 3)^2 = x^2 + 21\) fällt \(x^2\) weg, es bleibt \(6 \cdot x - 12 = 0\). Steht <em>x</em> in einem Nenner, brauchst du zuerst die Definitionsmenge, siehe <a href="g2-2b-quadratische-gleichungen.html#bruchgleichungen">2.2b, Bruchgleichungen</a>.</p>
 </div>
 
 <table class="ftb-tabelle">
@@ -349,8 +354,8 @@ Linie <em>K = 117</em> schneidet. Das ergibt <em>x</em> = 6 Stunden. Algebraisch
 <summary class="mc-kopf">✏️ Mini-Check — Normalform</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Normalform der linearen Gleichung lautet …</p><ul class="mc-optionen"><li data-opt="A">\(a x^2 + b = 0\)</li><li data-opt="B">\(a \cdot x + b = 0\) mit \(a \neq 0\)</li><li data-opt="C">\(a \cdot x + b\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Ohne Gleichheitszeichen (C) ist es nur ein Term; mit \(x^2\) (A) wäre die Gleichung quadratisch.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(2x - 3 = 5\) hat die Lösung \(x =\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(4\): \(2x = 8\), also \(x = 4\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Bringe \(2x - 3 = 5\) auf Normalform.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Beidseitig \(-5\): \(2x - 8 = 0\) — Form \(ax + b = 0\) mit \(a = 2\), \(b = -8\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum verlangt die Definition \(a \neq 0\)?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nur mit \(a \neq 0\) darf man durch \(a\) teilen und erhält genau eine Lösung \(x = -\tfrac{b}{a}\). Mit \(a = 0\) fällt \(x\) weg: Aus \(0 \cdot x + b = 0\) bleibt nur die Aussage \(b = 0\) — je nach \(b\) für jedes \(x\) wahr oder für kein \(x\). Solche Gleichungen sind keine linearen Gleichungen im Sinne der Definition; sie werden als Sonderfälle der Form \(a \cdot x = c\) behandelt (Abschnitt «Drei Lösungsfälle»).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Bringe \(2x - 3 = 5\) auf Normalform.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Beidseitig \(-5\): \(2x - 8 = 0\), die Form \(ax + b = 0\) mit \(a = 2\), \(b = -8\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum verlangt die Definition \(a \neq 0\)?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nur mit \(a \neq 0\) darf man durch \(a\) teilen und erhält genau eine Lösung \(x = -\tfrac{b}{a}\). Mit \(a = 0\) fällt \(x\) weg: Aus \(0 \cdot x + b = 0\) bleibt nur die Aussage \(b = 0\), je nach \(b\) für jedes \(x\) wahr oder für kein \(x\). Solche Gleichungen sind keine linearen Gleichungen im Sinne der Definition; sie werden als Sonderfälle der Form \(a \cdot x = c\) behandelt (Abschnitt «Drei Lösungsfälle»).</div></details></div>
 </details>
 
 <h2 id="darstellungen">Drei Sichten auf dieselbe Gleichung</h2>
@@ -361,7 +366,7 @@ Alle drei Darstellungen enthalten dieselbe Information, machen aber unterschiedl
 <div class="widget">
   <div class="widget-header">
     <h3>Drei Darstellungen: \( 2 \cdot x - 3 = 5 \)</h3>
-    <p>Schiebe <em>x</em>. Die Wertetabelle zeigt linke und rechte Seite, der Graph zeigt die Geraden \(y = 2x - 3\) und \(y = 5\). Die Lösung ist der Schnittpunkt.</p>
+    <p>Schiebe <em>x</em>. Die Wertetabelle zeigt linke und rechte Seite, der Graph zeigt die Geraden \(y = 2x - 3\) und \(y = 5\). Die Lösung ist der <em>x</em>-Wert des Schnittpunkts.</p>
   </div>
   <div class="widget-body">
     <div class="sl-row akz-blau">
@@ -402,6 +407,10 @@ Werte aus. Die <strong>grafische Sicht</strong> zeichnet beide Seiten als Funkti
 Schnittpunkts ist die Lösung. Letzteres heisst <em>Funktionen-Methode</em> und wird im Kapitel
 <a href="g3-2-lineare-funktionen.html">3.2 Lineare Funktionen</a> systematisch ausgebaut.</p>
 
+<p><strong>Wann welcher Weg?</strong> Die Rechnung liefert die Lösung exakt. Tabelle und Graph treffen sie nur, wenn sie auf einen
+Tabellenwert oder eine Gitterlinie fällt, sonst nähern sie sie bloss an. Dafür siehst du dort auf einen Blick, ob es eine Lösung gibt und wo sie ungefähr liegt.
+Darum rechnet man meist und benutzt Tabelle oder Graph zur Kontrolle.</p>
+
 <!-- ════════════════════════════════════════════════════════════════
      5. LÖSUNGSVERFAHREN
      ════════════════════════════════════════════════════════════════ -->
@@ -417,7 +426,7 @@ dann alle Konstanten auf die andere, schliesslich durch den Koeffizienten teilen
     <li>Klammern auflösen, Brüche durch Multiplikation eliminieren.</li>
     <li>Alle <em>x</em>-Terme auf <strong>eine</strong> Seite, alle Konstanten auf die <strong>andere</strong> Seite.</li>
     <li>Zusammenfassen.</li>
-    <li>Durch den Koeffizienten von <em>x</em> dividieren.</li>
+    <li>Durch den Koeffizienten von <em>x</em> dividieren, falls er nicht null ist (sonst: <a href="#spezialfaelle">Drei Lösungsfälle</a>).</li>
     <li>Probe in der ursprünglichen Gleichung.</li>
   </ol>
 </div>
@@ -429,7 +438,7 @@ dann alle Konstanten auf die andere, schliesslich durch den Koeffizienten teilen
   </div>
   <div class="widget-body">
     <div class="umform-stack" id="uf-lin"></div>
-    <div style="display:flex;gap:8px;margin-top:10px">
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
       <button class="umform-btn" id="uf-zurueck">◀ Zurück</button>
       <button class="umform-btn" id="uf-vor">Nächster Schritt ▶</button>
       <button class="umform-btn" id="uf-reset">Zurücksetzen</button>
@@ -451,7 +460,7 @@ dann alle Konstanten auf die andere, schliesslich durch den Koeffizienten teilen
   <div class="block-titel">⚠ Häufige Fehler</div>
   <ul style="margin:6px 0 0 22px">
     <li><strong>Vorzeichen vergessen</strong> beim Hinüberbringen: Aus \(2x = 3x - 6\) wird durch Subtraktion von <em>3x</em> die Gleichung \(-x = -6\), nicht \(x = -6\).</li>
-    <li><strong>Klammer falsch verteilt</strong>: Aus \(2(x - 3) = 4\) wird \(2x - 6 = 4\) — der Faktor 2 muss auf <em>beide</em> Glieder.</li>
+    <li><strong>Klammer falsch verteilt</strong>: Aus \(2(x - 3) = 4\) wird nicht \(2x - 3 = 4\), sondern \(2x - 6 = 4\). Der Faktor 2 gehört zu <em>beiden</em> Gliedern.</li>
     <li><strong>Mit 0 multipliziert</strong>: Multiplikation oder Division mit 0 ist <em>keine</em> Äquivalenzumformung.</li>
   </ul>
 </div>
@@ -466,7 +475,7 @@ dann alle Konstanten auf die andere, schliesslich durch den Koeffizienten teilen
      ════════════════════════════════════════════════════════════════ -->
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Lösungsverfahren</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(5x - 7 = 2x + 8\): Welcher erste Schritt sammelt die Variablen links?</p><ul class="mc-optionen"><li data-opt="A">beidseitig \(: 5\)</li><li data-opt="B">beidseitig \(- 2x\)</li><li data-opt="C">beidseitig \(\cdot\, 2\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(- 2x\) ergibt \(3x - 7 = 8\) — alle \(x\)-Glieder auf einer Seite.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(5x - 7 = 2x + 8\): Welcher erste Schritt sammelt die Variablen links?</p><ul class="mc-optionen"><li data-opt="A">beidseitig \(: 5\)</li><li data-opt="B">beidseitig \(- 2x\)</li><li data-opt="C">beidseitig \(\cdot\, 2\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(- 2x\) ergibt \(3x - 7 = 8\), alle \(x\)-Glieder auf einer Seite.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Ziel der Äquivalenzumformungen ist, die Variable zu <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">isolieren — am Ende steht \(x = \ldots\) allein.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(5x - 7 = 2x + 8\) fertig.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(3x - 7 = 8\) → \(3x = 15\) → \(x = 5\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Löse \(4 \cdot (x - 2) = 2x + 6\).</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Klammer auflösen: \(4x - 8 = 2x + 6\). Dann \(2x = 14\), also \(x = 7\). Probe: \(4 \cdot 5 = 20 = 14 + 6\) ✓.</div></details></div>
@@ -607,7 +616,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
   <div class="block-titel">📘 Vorgehen bei Parameterdiskussion</div>
   <ol style="margin:6px 0 0 22px">
     <li>Gleichung auf die Form \(a(k) \cdot x = c(k)\) sortieren.</li>
-    <li>Den kritischen Parameterwert finden, bei dem \(a(k) = 0\) wird.</li>
+    <li>Den kritischen Parameterwert finden, bei dem \(a(k) = 0\) wird. Es können auch mehrere sein.</li>
     <li>Drei Fälle unterscheiden:
       <ul style="margin-top:4px">
         <li>\(a(k) \neq 0\): eindeutig lösbar, \(x = \tfrac{c(k)}{a(k)}\).</li>
@@ -620,7 +629,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel · Lösung in Abhängigkeit von \(k\)</div>
+  <div class="block-titel">🟢 Beispiel · Lösung in Abhängigkeit vom Parameter</div>
   <p>Für die obige Gleichung \((k-2) \cdot x = 3 \cdot (k - 2)\) gilt:</p>
   <ul style="margin:6px 0 0 22px">
     <li><em>k</em> = 2: beide Seiten werden 0, also \(\mathbb{L} = \mathbb{R}\) (Identität).</li>
@@ -635,13 +644,24 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
   \[ k \cdot x + 1 \;=\; 2 \cdot x + 3 \qquad (k \in \mathbb{R}). \]
   <p>Sortieren auf \(a(k) \cdot x = c(k)\):</p>
   \[ (k - 2) \cdot x \;=\; 2. \]
-  <p>Hier ist \(a(k) = k - 2\) und \(c(k) = 2\) — eine <em>Konstante</em>, die unabhängig von <em>k</em> ungleich 0 ist. Darum gibt es hier nur zwei Fälle — eine Identität ist ausgeschlossen, weil \(c(k)\) nie null wird:</p>
+  <p>Hier ist \(a(k) = k - 2\) und \(c(k) = 2\), also eine <em>Konstante</em>, die unabhängig von <em>k</em> ungleich 0 ist. Darum gibt es hier nur zwei Fälle — eine Identität ist ausgeschlossen, weil \(c(k)\) nie null wird:</p>
   <ul style="margin:6px 0 0 22px">
     <li><em>k</em> ≠ 2: \(a(k) \neq 0\), eindeutig lösbar mit \(x = \tfrac{2}{k - 2}\).</li>
-    <li><em>k</em> = 2: \(a(k) = 0\) und \(c(k) = 2 \neq 0\), also \(0 \cdot x = 2\) — das ist <strong>für kein <em>x</em> erfüllbar</strong>. \(\mathbb{L} = \{\,\}\).</li>
+    <li><em>k</em> = 2: \(a(k) = 0\) und \(c(k) = 2 \neq 0\), also \(0 \cdot x = 2\). Das ist <strong>für kein <em>x</em> erfüllbar</strong>. \(\mathbb{L} = \{\,\}\).</li>
   </ul>
   <p>Probe für \(k = 3\): Gleichung \(3x + 1 = 2x + 3 \Rightarrow x = 2\). Formel: \(x = \tfrac{2}{3-2} = 2\) ✓. Für \(k = 4\): \(4x + 1 = 2x + 3 \Rightarrow 2x = 2 \Rightarrow x = 1\). Formel: \(x = \tfrac{2}{4-2} = 1\) ✓.</p>
   <p><strong>Vergleich der beiden Beispiele:</strong> Was Fall 2 von Fall 3 unterscheidet, ist allein \(c(k)\): verschwindet \(c\) am kritischen Wert mit, gibt's eine Identität (Fall 3); verschwindet \(c\) nicht mit, gibt's einen Widerspruch (Fall 2).</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:14px">
+  <div class="block-titel">🟢 Drittes Beispiel · mehrere Parameter</div>
+  <p>Enthält eine Gleichung mehrere Buchstaben, behandelst du alle ausser der Unbekannten \(x\) wie Zahlen. Löse nach \(x\) auf:</p>
+  \[ a \cdot x + b \;=\; c - d \cdot x. \]
+  <p>Alle Glieder mit \(x\) nach links, alle anderen nach rechts, dann \(x\) ausklammern:</p>
+  \[ a \cdot x + d \cdot x \;=\; c - b \]
+  \[ (a + d) \cdot x \;=\; c - b \]
+  \[ x \;=\; \dfrac{c - b}{a + d} \qquad \text{für } a \neq -d. \]
+  <p>Ohne das Ausklammern kommst du nicht weiter, denn \(x\) steht in zwei Gliedern. Die Bedingung \(a \neq -d\) gehört zur Antwort, weil du sonst durch null teilst.</p>
 </div>
 
 <!-- ════════════════════════════════════════════════════════════════
@@ -650,9 +670,9 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Lösungsfälle und Parameter</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(2x + 3 = 2x + 3\) hat …</p><ul class="mc-optionen"><li data-opt="A">keine Lösung</li><li data-opt="B">genau eine Lösung</li><li data-opt="C">unendlich viele Lösungen</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> Die Gleichung ist allgemeingültig: \(\mathbb{L} = \mathbb{R}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(0 \cdot x = 5\) hat <span class="mc-luecke"></span> Lösung.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">keine — \(\mathbb{L} = \{\,\}\), die Aussage \(0 = 5\) ist für jedes \(x\) falsch.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(k \cdot x = 6\) — für \(k \neq 0\) und für \(k = 0\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(k \neq 0\): genau eine Lösung \(x = \tfrac{6}{k}\). \(k = 0\): \(0 = 6\) ist falsch, \(\mathbb{L} = \{\,\}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Für welchen Wert von \(k\) hat \(kx - 2x = 4\) keine Lösung?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Zusammenfassen: \((k - 2) \cdot x = 4\). Für \(k = 2\) wird daraus \(0 = 4\) — Widerspruch, \(\mathbb{L} = \{\,\}\). Für alle \(k \neq 2\) gibt es genau eine Lösung \(x = \tfrac{4}{k-2}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(0 \cdot x = 5\) hat <span class="mc-luecke"></span> Lösung.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">keine, also \(\mathbb{L} = \{\,\}\). Die Aussage \(0 = 5\) ist für jedes \(x\) falsch.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(k \cdot x = 6\) für \(k \neq 0\) und für \(k = 0\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(k \neq 0\): genau eine Lösung \(x = \tfrac{6}{k}\). \(k = 0\): \(0 = 6\) ist falsch, \(\mathbb{L} = \{\,\}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Für welchen Wert von \(k\) hat \(kx - 2x = 4\) keine Lösung?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Zusammenfassen: \((k - 2) \cdot x = 4\). Für \(k = 2\) wird daraus \(0 = 4\), ein Widerspruch, \(\mathbb{L} = \{\,\}\). Für alle \(k \neq 2\) gibt es genau eine Lösung \(x = \tfrac{4}{k-2}\).</div></details></div>
 </details>
 
 <h2 id="ungleichungen">Lineare Ungleichungen</h2>
@@ -676,7 +696,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
     <div class="anim-hinweis links">
       <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
       <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-        <div class="ah-text">Fahre \(k\) von \(+3\) langsam nach \(-3\). Die beiden Bildpunkte rücken zusammen, treffen sich bei \(k = 0\) — und tauschen danach die Plätze. Was heisst das für das Zeichen?</div>
+        <div class="ah-text">Fahre \(k\) von \(+3\) langsam nach \(-3\). Die beiden Bildpunkte rücken zusammen, treffen sich bei \(k = 0\) und tauschen danach die Plätze. Was heisst das für das Zeichen?</div>
       </div>
     </div>
     <div class="anim-hinweis rechts">
@@ -709,13 +729,21 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
   <p>Ab welcher gefahrenen Strecke übersteigen die Kosten \(K(x) = 30 + 0.45 \cdot x\) das Budget von 75 CHF? (\(x\) in km, \(K\) in CHF)</p>
   <p>\(30 + 0.45 \cdot x > 75 \;\;\mid\, -30\)</p>
   <p>\(0.45 \cdot x > 45 \;\;\mid\, : 0.45\)</p>
-  <p>\(x > 100\). Lösungsmenge: \(\mathbb{L} = \{x \in \mathbb{R} \mid x > 100\}\) — also ab mehr als 100 km.</p>
+  <p>\(x > 100\). Lösungsmenge: \(\mathbb{L} = \{x \in \mathbb{R} \mid x > 100\} = \;]100;\, \infty[\), also bei mehr als 100 km.</p>
 </div>
 
-<p style="font-size:0.92rem;color:var(--tinte-2);margin-top:6px"><em>Vertiefung:</em> Zwei Ungleichungs-Aufgaben (Vorzeichen-Umkehr und doppelte Ungleichung) findest du in der Druckseite <em>„Teste dich selbst"</em>.</p>
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Doppelte Ungleichung</div>
+  <p>In \(1 \le 3 \cdot x - 2 < 10\) gelten zwei Ungleichungen gleichzeitig. Forme alle drei Teile auf einmal um:</p>
+  <p>\(1 \le 3 \cdot x - 2 < 10 \;\;\mid\, +2\)</p>
+  <p>\(3 \le 3 \cdot x < 12 \;\;\mid\, : 3\)</p>
+  <p>\(1 \le x < 4\). Lösungsmenge: \(\mathbb{L} = [1;\, 4[\). Teilst du durch eine negative Zahl, kippen beide Zeichen.</p>
+</div>
+
+<p style="font-size:0.92rem;color:var(--tinte-2);margin-top:6px"><em>Zum Üben:</em> Zwei weitere Ungleichungen (Vorzeichen-Umkehr und doppelte Ungleichung) findest du in der Druckseite <em>„Teste dich selbst"</em>.</p>
 
 <div class="block block-tipp">
-  <div class="block-titel">💡 Strategie — bei linearen Gleichungen <em>vor</em> dem Rechnen sortieren</div>
+  <div class="block-titel">💡 Strategie — bei linearen Gleichungen vor dem Rechnen den Weg überlegen</div>
   <p>Bevor du eine lineare Gleichung Schritt für Schritt umformst, lohnt sich ein kurzer Überblick:</p>
   <ol style="margin:5px 0 5px 20px">
     <li><strong>Klammern auflösen</strong> (Distributivgesetz) — danach sind alle \(x\)-Terme einzeln sichtbar.</li>
@@ -736,10 +764,10 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Lineare Ungleichungen</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(-2x < 6\) — nach \(x\) aufgelöst ergibt sich …</p><ul class="mc-optionen"><li data-opt="A">\(x < -3\)</li><li data-opt="B">\(x > -3\)</li><li data-opt="C">\(x < 3\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Division durch \(-2\) kippt das Zeichen: \(x > -3\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(-2x < 6\) nach \(x\) aufgelöst ergibt …</p><ul class="mc-optionen"><li data-opt="A">\(x < -3\)</li><li data-opt="B">\(x > -3\)</li><li data-opt="C">\(x < 3\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Division durch \(-2\) kippt das Zeichen: \(x > -3\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei Multiplikation oder Division mit einer negativen Zahl <span class="mc-luecke"></span> das Ungleichheitszeichen.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">kippt (dreht sich um).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(3x - 5 \leq 7\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(3x \leq 12\), also \(x \leq 4\) — kein Kipp, da durch \(+3\) geteilt wird.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Schreibe die Lösungsmenge von \(x > -3\) als Intervall.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(\mathbb{L} = \;]{-3};\, \infty[\) — links offen (die \(-3\) gehört nicht dazu), rechts offen gegen unendlich.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(3x - 5 \leq 7\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(3x \leq 12\), also \(x \leq 4\). Kein Kipp, da durch \(+3\) geteilt wird.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Schreibe die Lösungsmenge von \(x > -3\) als Intervall.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(\mathbb{L} = \;]{-3};\, \infty[\), links offen (die \(-3\) gehört nicht dazu), rechts offen gegen unendlich.</div></details></div>
 </details>
 
 <h2 id="aufgaben">Aufgaben</h2>
@@ -760,6 +788,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
   <li>\(7 \cdot x - 4 = 3 \cdot x + 12\)</li>
   <li>\(5 - 2 \cdot (x + 1) = x\)</li>
   <li>\(\dfrac{x}{4} + 3 = \dfrac{x}{2} - 1\)</li>
+  <li>\((x - 1) \cdot (x + 4) = x^2 + 5\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a2')">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
@@ -769,6 +798,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
         <li>\(4 \cdot x - 16 = 0\), also \(a = 4,\; b = -16\).</li>
         <li>\(5 - 2x - 2 - x = 0 \Rightarrow -3x + 3 = 0\), also \(a = -3,\; b = 3\) (oder gleichwertig \(3x - 3 = 0\)).</li>
         <li>Mit 4 multiplizieren: \(x + 12 = 2x - 4 \Rightarrow -x + 16 = 0\), also \(a = -1,\; b = 16\).</li>
+        <li>Ausmultiplizieren: \(x^2 + 3x - 4 = x^2 + 5\). Das Quadrat fällt weg: \(3x - 9 = 0\), also \(a = 3,\; b = -9\).</li>
       </ol>
       </div>
   </div>
@@ -790,8 +820,8 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
         <li>\(3x - 6 = 2x + 1 \Rightarrow x = 7\). Probe: \(3(7-2) = 15\), \(2 \cdot 7 + 1 = 15\) ✓. \(\mathbb{L} = \{7\}\).</li>
-        <li>Mit 15 multiplizieren: \(5(2x-1) = 3(x+4) \Rightarrow 10x - 5 = 3x + 12 \Rightarrow 7x = 17 \Rightarrow x = \tfrac{17}{7}\). Probe einsetzen ✓.</li>
-        <li>Mit 4 multiplizieren: \(2x - (x-3) = 4 \Rightarrow x + 3 = 4 \Rightarrow x = 1\). Probe: \(\tfrac{1}{2} - \tfrac{-2}{4} = \tfrac{1}{2} + \tfrac{1}{2} = 1\) ✓.</li>
+        <li>Mit 15 multiplizieren: \(5(2x-1) = 3(x+4)\), also \(10x - 5 = 3x + 12\), \(7x = 17\) und \(x = \tfrac{17}{7}\). Probe: links \(\left(\tfrac{34}{7} - \tfrac{7}{7}\right) : 3 = \tfrac{27}{7} : 3 = \tfrac{9}{7}\), rechts \(\left(\tfrac{17}{7} + \tfrac{28}{7}\right) : 5 = \tfrac{45}{7} : 5 = \tfrac{9}{7}\) ✓. \(\mathbb{L} = \left\{\tfrac{17}{7}\right\}\).</li>
+        <li>Mit 4 multiplizieren: \(2x - (x-3) = 4\), also \(x + 3 = 4\) und \(x = 1\). Probe: \(\tfrac{1}{2} - \tfrac{-2}{4} = \tfrac{1}{2} + \tfrac{1}{2} = 1\) ✓. \(\mathbb{L} = \{1\}\).</li>
       </ol>
       </div>
   </div>
@@ -803,7 +833,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
   <p>Löse \(\;4 \cdot x + 11 \;=\; 9 \cdot x - 4\) und gib <em>x</em> ein.</p>
   <div class="eingabe-row">
   <label for="ea4">x =</label>
-  <input type="text" id="ea4" placeholder="z.B. 3 oder 1.5">
+  <input type="text" id="ea4" placeholder="z.B. −1.5">
   <button class="btn-pruef" onclick="checkA4()">Prüfen</button>
   </div>
   <div class="cr" id="cra4"></div>
@@ -826,7 +856,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
       <li><strong><em>m</em> = 2</strong> → linke Seite wird 0, rechte Seite wird \(2 \cdot 4 = 8 \neq 0\). Widerspruch, also \(\mathbb{L} = \{\,\}\).</li>
       <li><strong><em>m</em> ≠ 2</strong> → eindeutig lösbar mit \(x = \dfrac{2(m+2)}{m-2}\).</li>
       </ul>
-      <p><em>Bemerkung:</em> Für \(m = -2\) wird \(x = \tfrac{2 \cdot 0}{-4} = 0\) — die Standardformel funktioniert hier problemlos, anders als bei \(m = 2\). Kritisch ist also nur \(m = 2\), wo der Faktor \((m-2)\) vor dem \(x\) null wird.</p>
+      <p><em>Bemerkung:</em> Für \(m = -2\) wird \(x = \tfrac{2 \cdot 0}{-4} = 0\). Die Standardformel funktioniert hier problemlos, anders als bei \(m = 2\). Kritisch ist also nur \(m = 2\), wo der Faktor \((m-2)\) vor dem \(x\) null wird.</p>
       <p>Eine <em>Identität</em> (Lösungsmenge ganz \(\mathbb{R}\)) tritt für kein \(m\) auf: dafür müssten beide Seiten gleichzeitig null werden — also \((m-2) = 0\) <em>und</em> \(2(m+2) = 0\). Das widerspricht sich (\(m = 2\) bzw. \(m = -2\)).</p>
       </div>
   </div>
@@ -859,7 +889,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
   <p>Eine Schülerin überlegt sich zwei Nebenjobs:</p>
   <ul>
     <li>(A) Café-Job: 25 CHF pro Stunde, sonst nichts.</li>
-    <li>(B) Stadtführungen: 18 CHF pro Stunde plus eine pauschale Antrittsgebühr von 70 CHF pro Tag (auch wenn nur eine Stunde geleistet wird).</li>
+    <li>(B) Stadtführungen: 18 CHF pro Stunde, dazu erhält sie pro Arbeitstag eine Pauschale von 70 CHF (auch wenn sie nur eine Stunde arbeitet).</li>
   </ul>
 <ol class="aufg-liste">
   <li>Stelle für beide Jobs eine lineare Funktion auf, die den Tagesverdienst \(L(t)\) in Abhängigkeit von der Arbeitszeit \(t\) (in Stunden) beschreibt.</li>
@@ -896,12 +926,56 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
   </div>
 </div>
 
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A9</span><span class="aufg-titel-text">Mehrere Parameter, mehrere kritische Werte</span></div>
+<ol class="aufg-liste">
+  <li>Löse \(a \cdot (x - b) = c \cdot x + b\) nach \(x\) auf. Welche Bedingung brauchst du?</li>
+  <li>Bestimme die Lösungsmenge von \(k^2 \cdot x - 4 = 16 \cdot x + k\) für jedes \(k \in \mathbb{R}\).</li>
+</ol>
+  <button class="loesung-toggle" onclick="toggleL('l-g2-2a-a9')">▶ Lösung</button>
+  <div class="loesung-body" id="l-g2-2a-a9">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>Ausmultiplizieren: \(a \cdot x - a \cdot b = c \cdot x + b\). Sortieren und ausklammern: \((a - c) \cdot x = a \cdot b + b\). Für \(a \neq c\) ist \(x = \dfrac{b \cdot (a + 1)}{a - c}\).</li>
+        <li>Sortieren: \((k^2 - 16) \cdot x = k + 4\), faktorisiert \((k - 4) \cdot (k + 4) \cdot x = k + 4\). Es gibt zwei kritische Werte:
+          <ul style="margin:6px 0 0 22px">
+            <li>\(k = 4\): \(0 \cdot x = 8\), ein Widerspruch. \(\mathbb{L} = \{\,\}\).</li>
+            <li>\(k = -4\): \(0 \cdot x = 0\), eine Identität. \(\mathbb{L} = \mathbb{R}\).</li>
+            <li>Sonst: durch \((k - 4) \cdot (k + 4)\) teilen und kürzen. \(\mathbb{L} = \left\{\tfrac{1}{k - 4}\right\}\).</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A10</span><span class="aufg-titel-text">Lösungswege vergleichen und begründen</span></div>
+<ol class="aufg-liste">
+  <li>Löse \(5 \cdot (x - 2) = 15\) auf zwei Wegen: einmal zuerst ausmultiplizieren, einmal zuerst durch 5 teilen. Warum sind beide Wege richtig?</li>
+  <li>Löse dieselbe Gleichung grafisch. Welche zwei Geraden zeichnest du, und was liest du ab?</li>
+  <li>Die Gleichung in A3, Teil 2, hat die Lösung \(\tfrac{17}{7}\). Warum findest du diesen Wert am Graphen nicht genau?</li>
+</ol>
+  <button class="loesung-toggle" onclick="toggleL('l-g2-2a-a10')">▶ Lösung</button>
+  <div class="loesung-body" id="l-g2-2a-a10">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>Weg 1: \(5x - 10 = 15\), also \(5x = 25\) und \(x = 5\). Weg 2: \(x - 2 = 3 \Rightarrow x = 5\). Ausmultiplizieren ändert den Wert der linken Seite nicht, und beidseitig durch \(5 \neq 0\) teilen ist eine Äquivalenzumformung. Die Lösungsmenge bleibt auf beiden Wegen gleich: \(\mathbb{L} = \{5\}\).</li>
+        <li>Die Geraden \(y = 5x - 10\) und \(y = 15\). Sie schneiden sich in \(S(5 \mid 15)\). Die Lösung ist der <em>x</em>-Wert \(5\), nicht der ganze Punkt.</li>
+        <li>\(\tfrac{17}{7} = 2.428\ldots\) hat unendlich viele Dezimalstellen und liegt auf keiner Gitterlinie. Am Graphen liest du nur \(x \approx 2.4\) ab. Genau wird es erst mit der Rechnung.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
 <h2 id="zusammenfassung">Zusammenfassung</h2>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Eine lineare Gleichung beschreibt einen Schnittpunkt zweier Geraden.
-  Sortiere <em>x</em>-Terme und Konstanten getrennt; bei einem Parameter trenne auf \(a(k) \cdot x = c(k)\) und prüfe drei Fälle.</p>
+  <p>Die Lösung einer linearen Gleichung ist der <em>x</em>-Wert, bei dem sich zwei Geraden schneiden.
+  Sortiere <em>x</em>-Terme und Konstanten getrennt; bei einem Parameter bringe die Gleichung auf die Form \(a(k) \cdot x = c(k)\) und prüfe drei Fälle.</p>
 </div>
 
 <table class="ftb-tabelle">
@@ -912,6 +986,7 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
     <tr><td class="li">Lösungsstrategie</td>           <td>Klammern → Brüche → <em>x</em> sortieren → dividieren → Probe</td></tr>
     <tr><td class="li">Geometrie</td>                  <td>Lösung = <em>x</em>-Wert des Schnittpunkts der beiden Seitengeraden</td></tr>
     <tr><td class="li">Parameterdiskussion</td>        <td>auf \(a(k) \cdot x = c(k)\) bringen, dann drei Fälle in <em>k</em></td></tr>
+    <tr><td class="li">Lineare Ungleichung</td>        <td>Zeichen kehrt um: bei \(\cdot\) oder \(:\) mit einer negativen Zahl und beim Seitentausch</td></tr>
   </tbody>
 </table>
 
@@ -1152,8 +1227,8 @@ neben der Unbekannten \(x\), von dem man wissen will, wie die Lösung von ihm ab
 <div class="ressourcen-subtitel" style="margin-top:18px">📝 Aufgabensammlungen</div>
 <div class="links-grid">
   <a href="https://www.sos-mathe.ch/g/g0/g05/aufg_g05.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — Gleichungen (G05)</div><div class="lk-s">Aufgaben 27–33: Lineare Gleichungen ohne und mit Klammern, mit Brüchen — Lösungen vorhanden</div></div></a>
-  <a href="https://de.serlo.org/mathe/terme-gleichungen/lineare-gleichungen-loesen" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Lineare Gleichungen lösen</div><div class="lk-s">Aufgaben mit Musterlösungen, Klammergleichungen, Bruchgleichungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/terme-gleichungen/gleichungen-mit-parametern" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Gleichungen mit Parametern</div><div class="lk-s">Vertiefung Parameterdiskussion (RLP-relevant)</div></div></a>
+  <a href="https://de.serlo.org/mathe/26258/aufgaben-zu-linearen-gleichungen" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Aufgaben zu linearen Gleichungen</div><div class="lk-s">Lösungsmengen zuordnen, Gleichungen lösen, eine Aufgabe mit Parameter, mit Lösungen</div></div></a>
+  <a href="https://de.serlo.org/mathe/257708/fallunterscheidung-mit-parameter" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Fallunterscheidung mit Parameter</div><div class="lk-s">Erklärung mit Beispielen, auch zu quadratischen Gleichungen</div></div></a>
 </div>
 
 </main>
@@ -1236,7 +1311,7 @@ function drawBudget() {
 
   // Achsen-Beschriftung mit Einheit
   ctx.fillStyle = '#374151'; ctx.font = 'bold 13px monospace';
-  ctx.textAlign = 'right'; ctx.fillText('x [h]', cx(xMax) + 8, cy(0) + 22);
+  ctx.textAlign = 'right'; ctx.fillText('x [h]', cx(xMax) + 8, cy(0) + 28);
   ctx.textAlign = 'left';  ctx.fillText('K [CHF]', cx(0) - 38, cy(yMax) - 4);
 
   // Gerade K(x) = 12x + 45 (blau)
@@ -1448,19 +1523,19 @@ function renderUf() {
 const FAELLE = [
   {
     glg: '3·x + 2 = 11',
-    text: 'Fall 1: Eindeutiger Lösungsfall. Die Gleichung wird durch Äquivalenzumformungen auf x = 3 reduziert. Geometrisch sind das zwei sich schneidende Geraden y = 3x + 2 und y = 11.',
+    text: 'Fall 1: Eindeutiger Lösungsfall. Die Gleichung wird durch Äquivalenzumformungen auf \\(x = 3\\) reduziert. Geometrisch sind das zwei sich schneidende Geraden \\(y = 3x + 2\\) und \\(y = 11\\).',
     geraden: [{ m: 3, b: 2, color: '#1a4f8a', label: 'y = 3x + 2' }, { m: 0, b: 11, color: '#2d6a3e', label: 'y = 11' }],
     schnitt: { x: 3, y: 11 }
   },
   {
     glg: '2·x + 5 = 2·x + 1',
-    text: 'Fall 2: Keine Lösung. Subtraktion von 2·x liefert 5 = 1 — falsch. Geometrisch sind das zwei parallele Geraden, die sich nie schneiden.',
+    text: 'Fall 2: Keine Lösung. Subtraktion von \\(2x\\) liefert die falsche Aussage \\(5 = 1\\). Geometrisch sind das zwei parallele Geraden, die sich nie schneiden.',
     geraden: [{ m: 2, b: 5, color: '#1a4f8a', label: 'y = 2x + 5' }, { m: 2, b: 1, color: '#2d6a3e', label: 'y = 2x + 1' }],
     schnitt: null
   },
   {
     glg: '4·x + 8 = 4·(x + 2)',
-    text: 'Fall 3: Identität. Beide Seiten ergeben 4x + 8. Geometrisch sind das zwei identische Geraden, die jeden Punkt teilen — also unendlich viele Lösungen.',
+    text: 'Fall 3: Identität. Beide Seiten ergeben \\(4x + 8\\). Geometrisch sind das zwei identische Geraden, die jeden Punkt teilen, also unendlich viele Lösungen.',
     geraden: [{ m: 4, b: 8, color: '#1a4f8a', label: 'y = 4x + 8 (beide Seiten)' }],
     schnitt: 'alle'
   }
@@ -1472,7 +1547,8 @@ function setFall(i) {
   document.querySelectorAll('.lf-card').forEach((el, j) => el.classList.toggle('aktiv', j === i));
   const f = FAELLE[i];
   document.getElementById('lf-glg').textContent = f.glg;
-  document.getElementById('lf-text').textContent = f.text;
+  const txt = document.getElementById('lf-text');
+  txt.innerHTML = f.text; mjTypeset([txt]);
   drawFaelle();
 }
 
@@ -1631,12 +1707,12 @@ function updateParam() {
    8 · AUFGABEN
    ════════════════════════════════════════════════════════════════ */
 const A1 = [
-  { glg: '4·x − 5 = 2·x + 7',     correct: 'eindeutig',  hint: 'Auflösen: 2·x = 12, also x = 6.' },
-  { glg: '3·(x + 1) = 3·x + 5',    correct: 'leer',       hint: 'Ausmultiplizieren: 3x + 3 = 3x + 5 → 3 = 5, falsch.' },
-  { glg: '5·x − 10 = 5·(x − 2)',   correct: 'identitaet', hint: 'Beide Seiten = 5x − 10. Identität.' },
-  { glg: '7·x + 1 = 3·x + 9',      correct: 'eindeutig',  hint: 'Auflösen: 4·x = 8, also x = 2.' },
-  { glg: '2·x + 6 = 2·(x + 4)',    correct: 'leer',       hint: 'Ausmultiplizieren: 2x + 6 = 2x + 8 → 6 = 8, falsch.' },
-  { glg: 'x − 4 = (2·x − 8) : 2',  correct: 'identitaet', hint: 'Rechte Seite: x − 4. Identität.' }
+  { glg: '4·x − 5 = 2·x + 7',     correct: 'eindeutig',  hint: 'Auflösen: \\(2x = 12\\), also \\(x = 6\\).' },
+  { glg: '3·(x + 1) = 3·x + 5',    correct: 'leer',       hint: 'Ausmultiplizieren: \\(3x + 3 = 3x + 5\\), also \\(3 = 5\\), falsch.' },
+  { glg: '5·x − 10 = 5·(x − 2)',   correct: 'identitaet', hint: 'Beide Seiten ergeben \\(5x - 10\\). Identität.' },
+  { glg: '7·x + 1 = 3·x + 9',      correct: 'eindeutig',  hint: 'Auflösen: \\(4x = 8\\), also \\(x = 2\\).' },
+  { glg: '2·x + 6 = 2·(x + 4)',    correct: 'leer',       hint: 'Ausmultiplizieren: \\(2x + 6 = 2x + 8\\), also \\(6 = 8\\), falsch.' },
+  { glg: 'x − 4 = (2·x − 8) : 2',  correct: 'identitaet', hint: 'Die rechte Seite ergibt \\(x - 4\\). Identität.' }
 ];
 const LABEL = { eindeutig: 'eindeutig', leer: 'keine Lösung', identitaet: 'Identität' };
 
@@ -1661,22 +1737,22 @@ function setA1(i, v) {
   r.style.display = 'block';
   if (v === a.correct) {
     r.className = 'cr ok';
-    r.textContent = `✓ Richtig — ${a.hint}`;
+    r.innerHTML = `✓ Richtig. ${a.hint}`; mjTypeset([r]);
   } else {
     r.className = 'cr err';
-    r.textContent = `✗ Nicht ganz. Versuche es nochmal.`;
+    r.textContent = '✗ Nicht ganz. Forme um, bis x nur noch links steht oder wegfällt. Was bleibt übrig?';
   }
 }
 
 function checkA4() {
-  const v = document.getElementById('ea4').value.replace(',', '.').trim();
+  const v = document.getElementById('ea4').value.replace(',', '.').replace('−', '-').trim();
   const x = parseFloat(v);
   const r = document.getElementById('cra4');
   r.style.display = 'block';
   if (isNaN(x)) { r.className = 'cr err'; r.textContent = '✗ Bitte eine Zahl eingeben.'; return; }
   if (Math.abs(x - 3) < 0.001) {
     r.className = 'cr ok';
-    r.textContent = '✓ Richtig. Auflösung: 4·x + 11 = 9·x − 4 → 15 = 5·x → x = 3.';
+    r.innerHTML = '✓ Richtig. Auflösung: \\(4x + 11 = 9x - 4\\), also \\(15 = 5x\\) und \\(x = 3\\).'; mjTypeset([r]);
   } else {
     r.className = 'cr err';
     r.textContent = '✗ Nicht ganz. Sortiere die x-Terme auf eine Seite und die Konstanten auf die andere, dann dividieren.';
@@ -1702,12 +1778,12 @@ function drawVkipp() {
   const rel = k > 0 ? '<' : (k < 0 ? '>' : '=');
   document.getElementById('vk-eq').innerHTML =
     `2 &lt; 5 &nbsp;|&nbsp; · ${k < 0 ? '(' + nz(k) + ')' : nz(k)} &nbsp; → &nbsp; ` +
-    `<strong>${nz(ak)} ${rel === '<' ? '&lt;' : rel} ${nz(bk)}</strong>`;
+    `<strong style="white-space:nowrap">${nz(ak)} ${rel === '<' ? '&lt;' : rel} ${nz(bk)}</strong>`;
 
   const hEl = document.getElementById('vk-hinw');
-  if (k > 0)      { hEl.innerHTML = 'Positives \\(k\\): Beide Seiten werden gleichsinnig gestreckt — das Zeichen <strong>bleibt</strong> \\(<\\).'; hEl.style.color = 'var(--gruen)'; }
+  if (k > 0)      { hEl.innerHTML = 'Positives \\(k\\): Die Zahlengerade wird gestreckt oder gestaucht, die Reihenfolge bleibt. Das Zeichen <strong>bleibt</strong> \\(<\\).'; hEl.style.color = 'var(--gruen)'; }
   else if (k < 0) { hEl.innerHTML = 'Negatives \\(k\\): Die Zahlengerade wird am Nullpunkt gespiegelt (und gestreckt oder gestaucht) — das Zeichen <strong>kippt</strong> zu \\(>\\).'; hEl.style.color = 'var(--orange)'; }
-  else            { hEl.innerHTML = '\\(k = 0\\): Beide Seiten werden null. Aus einer wahren Ungleichung wird \\(0 = 0\\) — die Multiplikation mit \\(0\\) ist <strong>keine Äquivalenzumformung</strong>.'; hEl.style.color = 'var(--rot)'; }
+  else            { hEl.innerHTML = '\\(k = 0\\): Beide Seiten werden null. Aus einer wahren Ungleichung wird \\(0 = 0\\). Die Multiplikation mit \\(0\\) ist <strong>keine Äquivalenzumformung</strong>.'; hEl.style.color = 'var(--rot)'; }
   mjTypeset([hEl]);
 
   const { ctx, W, H } = initCanvas('cv-vkipp', 210, false);
@@ -1729,7 +1805,7 @@ function drawVkipp() {
   ctx.font = '11px JetBrains Mono, monospace'; ctx.textAlign = 'left';
   ctx.fillStyle = '#6b7280';
   ctx.fillText('vorher', 6, yO - 22);
-  ctx.fillText('nach · k', 6, yU - 30);
+  ctx.fillText('nach · k', 6, yU + 38);
 
   const punkt = (x, y, col, lab, lx) => {
     ctx.fillStyle = col;
