@@ -225,12 +225,12 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann Körper im Schrägbild darstellen: Frontflächen in wahrer Grösse, Tiefenkanten mit Verzerrungswinkel \(\alpha\) und Verkürzungsfaktor \(q\).</li>
-      <li>Ich kann das Netz (die Abwicklung) eines Körpers zeichnen und als Grundlage für Oberflächenberechnungen nutzen.</li>
-      <li>Ich kann die gegenseitigen Lagen von Geraden und Ebenen im Raum benennen — inklusive windschief.</li>
-      <li>Ich kann Winkel zwischen Gerade und Ebene (über die Projektion) sowie zwischen zwei Ebenen (senkrecht zur Schnittgeraden) bestimmen.</li>
-      <li>Ich kann die Begriffe Oberfläche und Volumen erklären und den Satz von Cavalieri anschaulich begründen.</li>
-      <li>Ich kann Resultate mit Skizze, Überschlag und Grenzfall-Denken auf Plausibilität prüfen.</li>
+      <li>Ich kann Körper im Schrägbild darstellen: Front in wahrer Grösse, Tiefenkanten mit Verzerrungswinkel \(\alpha\) und Verkürzungsfaktor \(q\), verdeckte Kanten gestrichelt.</li>
+      <li>Ich kann das Netz (die Abwicklung) eines Körpers zeichnen und für Oberflächen und kürzeste Wege nutzen.</li>
+      <li>Ich kann die gegenseitigen Lagen von Geraden und Ebenen im Raum bestimmen und benennen, auch windschief.</li>
+      <li>Ich kann Winkel zwischen Gerade und Ebene (über die Projektion) sowie zwischen zwei Ebenen (senkrecht zur Schnittgeraden) berechnen.</li>
+      <li>Ich kann erklären, was Oberfläche und Volumen bedeuten, und den Satz von Cavalieri anschaulich begründen.</li>
+      <li>Ich kann zu einer Aufgabe die passende Skizze zeichnen (Schrägbild, Querschnitt, Achsenschnitt) und damit beurteilen, ob ein Resultat plausibel ist.</li>
     </ul>
   </div>
 </details>
@@ -247,7 +247,7 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — drei Dimensionen auf zwei bringen</h2>
 
-<p>Papier ist flach, Körper sind es nicht. Das <strong>Schrägbild</strong> löst das Problem mit zwei Stellschrauben: Die nach hinten laufenden Kanten werden unter dem <strong>Verzerrungswinkel</strong> \(\alpha\) gezeichnet und um den <strong>Faktor</strong> \(q\) verkürzt. Üblich sind \(\alpha = 45°\) mit \(q = \tfrac{1}{2}\) — oder \(\alpha = 30°\) mit \(q = \tfrac{1}{3}\).</p>
+<p>Papier ist flach, Körper sind es nicht. Das <strong>Schrägbild</strong> löst das Problem mit zwei Stellschrauben: Kanten, die gerade nach hinten laufen (<strong>Tiefenkanten</strong>), werden unter dem <strong>Verzerrungswinkel</strong> \(\alpha\) gezeichnet, und ihre Länge wird mit dem <strong>Faktor</strong> \(q\) multipliziert. Üblich sind \(\alpha = 45°\) mit \(q = \tfrac{1}{2}\) oder \(\alpha = 30°\) mit \(q = \tfrac{1}{3}\).</p>
 
 <div class="widget">
   <div class="widget-header">
@@ -262,7 +262,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Die <strong>Frontfläche</strong> bleibt immer in wahrer Grösse — nur die Tiefenkanten werden verzerrt. Parallele Kanten bleiben parallel. Ohne Verkürzung (\(q = 1\)) wirkt der Körper zu tief: Das Auge erwartet die Verkürzung.</div>
+          <div class="ah-text">Die <strong>Front</strong> bleibt immer in wahrer Grösse, ebenso die Rückseite: Beide liegen parallel zur Bildebene. Nur die Tiefenkanten werden schräg und verkürzt gezeichnet. Parallele Kanten bleiben parallel. Ohne Verkürzung (\(q = 1\)) wirkt der Körper zu tief: Das Auge erwartet die Verkürzung.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -271,7 +271,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Quader 5 × 4 × 3 cm · Frontfläche blau in wahrer Grösse · Tiefenkanten orange verzerrt</p>
+    <p>Quader 5 × 4 × 3 cm · blau: wahre Grösse · orange: Tiefenkanten, verkürzt · gestrichelt: verdeckte Kanten</p>
   </div>
   <div class="widget-body">
     <div class="sl-row">
@@ -291,16 +291,18 @@ MathJax = {
   <p>Das Schrägbild ist eine <strong>schiefe Parallelprojektion</strong> mit klaren Regeln:</p>
   <ul style="margin-top:6px">
     <li>Zur Bildebene parallele Strecken und Flächen erscheinen in <strong>wahrer Grösse</strong>.</li>
-    <li>Tiefenkanten: Winkel \(\alpha\), Länge mal \(q\) — am Original parallele Strecken bleiben parallel.</li>
+    <li>Tiefenkanten erscheinen unter dem Winkel \(\alpha\), ihre Bildlänge ist \(q\) mal die wahre Länge.</li>
+    <li>Was am Körper parallel ist, ist auch im Bild parallel.</li>
+    <li>Rechte Winkel, die in die Tiefe gehen, sehen im Bild nicht mehr nach \(90°\) aus.</li>
   </ul>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Flächen erscheinen im Schrägbild in wahrer Grösse?</p><ul class="mc-optionen"><li data-opt="A">alle</li><li data-opt="B">die zur Bildebene parallelen</li><li data-opt="C">keine</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Nur Frontflächen — alles andere wird verzerrt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Flächen erscheinen im Schrägbild in wahrer Grösse?</p><ul class="mc-optionen"><li data-opt="A">alle</li><li data-opt="B">die zur Bildebene parallelen</li><li data-opt="C">keine</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Am Quader sind das die Front und die Rückseite. Alle Flächen, die in die Tiefe laufen, werden verzerrt.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die üblichen Wertepaare sind \(\alpha = 45°\) mit \(q = \tfrac{1}{2}\) oder \(\alpha = 30°\) mit \(q =\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\tfrac{1}{3}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Eine Tiefenkante ist 6 cm lang. Wie lang erscheint sie im Schrägbild mit \(q = \tfrac{1}{2}\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(6 \cdot 0.5 = 3\) cm.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Im Schrägbild (\(q = \tfrac{1}{3}\)) misst du eine Tiefenkante von 2 cm. Wie lang ist sie am Körper wirklich?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Rückwärts: \(2 : \tfrac{1}{3} = 6\) cm — beim Ablesen aus Schrägbildern immer zuerst fragen, ob die Strecke verzerrt ist!</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Im Schrägbild (\(q = \tfrac{1}{3}\)) misst du eine Tiefenkante von 2 cm. Wie lang ist sie am Körper wirklich?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Rückwärts: \(2 : \tfrac{1}{3} = 6\) cm. Frage beim Ablesen aus Schrägbildern immer zuerst, ob die Strecke verkürzt gezeichnet ist.</div></details></div>
 </details>
 
 
@@ -314,25 +316,35 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Schrägbild (schiefe Parallelprojektion)</div>
-  <p>Projektionsvorschrift: Senkrecht zur Bildebene nach hinten laufende Strecken werden unter dem <strong>Verzerrungswinkel \(\alpha\)</strong> und um den <strong>Faktor \(q\)</strong> verkürzt abgetragen.</p>
+  <p>Man schaut den Körper von vorn an und zeichnet die Front so, wie sie ist. Eine Kante, die senkrecht zur Bildebene in die Tiefe läuft, heisst <strong>Tiefenkante</strong>. Sie erscheint schräg, unter dem <strong>Verzerrungswinkel \(\alpha\)</strong> gegen die Horizontale, und mit dem <strong>Faktor \(q\)</strong> verkürzt:</p>
+  \[ \text{Bildlänge} = q \cdot \text{wahre Länge} \]
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <tbody>
-      <tr><td style="font-family:var(--sans);text-align:left;width:40%">Frontflächen</td><td style="text-align:left;font-family:var(--sans)">wahre Grösse</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Tiefenkanten</td><td style="text-align:left;font-family:var(--sans)">Winkel \(\alpha\), Länge \(\times\, q\)</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left;width:40%">Flächen parallel zur Bildebene</td><td style="text-align:left;font-family:var(--sans)">wahre Grösse</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">Tiefenkanten</td><td style="text-align:left;font-family:var(--sans)">Winkel \(\alpha\), Länge mal \(q\)</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">verdeckte Kanten</td><td style="text-align:left;font-family:var(--sans)">gestrichelt</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Parallelität</td><td style="text-align:left;font-family:var(--sans)">bleibt erhalten</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">übliche Paare</td><td>\(\alpha = 45°,\ q = \tfrac{1}{2}\) oder \(\alpha = 30°,\ q = \tfrac{1}{3}\)</td></tr>
     </tbody>
   </table>
+  <p style="margin-top:10px"><strong>So zeichnest du einen Quader:</strong></p>
+  <ol class="aufg-liste" style="margin-top:4px">
+    <li>Front in wahrer Grösse zeichnen.</li>
+    <li>Von jeder Ecke der Front eine Tiefenkante zeichnen: alle unter dem Winkel \(\alpha\), alle gleich stark verkürzt.</li>
+    <li>Die Enden zur Rückseite verbinden.</li>
+    <li>Verdeckte Kanten stricheln: Beim Blick von rechts oben sind es die drei Kanten an der Ecke unten links hinten.</li>
+  </ol>
+  <p style="margin-top:8px">Ein Kreis, der in die Tiefe geht, wird im Schrägbild zur <strong>Ellipse</strong>. Für einen stehenden Zylinder oder Kegel genügt der Blick genau von vorn (\(\alpha = 90°\), \(q = \tfrac{1}{2}\)): Die Ellipse ist so breit wie der Durchmesser und halb so hoch.</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Netz (Abwicklung)</div>
-  <p>Das <strong>Netz</strong> entsteht, wenn man den Körper gedanklich aufschneidet und alle Begrenzungsflächen in eine Ebene klappt oder abrollt. Es zeigt jede Fläche <strong>unverzerrt</strong> — deshalb ist es die Grundlage jeder Oberflächenberechnung (und jeder Bastelvorlage).</p>
+  <p>Das <strong>Netz</strong> ist die Oberfläche des Körpers, an einigen Kanten aufgeschnitten und flach ausgebreitet. Den Mantel eines Zylinders oder Kegels rollt man ab. Jede Fläche erscheint in <strong>wahrer Grösse</strong>. Darum zeigt das Netz, aus welchen Teilen sich die Oberfläche zusammensetzt. Auch ein <strong>kürzester Weg</strong> über die Oberfläche lässt sich hier messen: In einem passenden Netz ist er eine gerade Strecke. Nur die Kugel hat kein Netz, ihre Oberfläche lässt sich nicht flach ausbreiten, ohne sie zu verzerren.</p>
 </div>
 
 <div class="block block-tipp">
-  <div class="block-titel">💡 Schrägbild oder Netz?</div>
-  <p><strong>Schrägbild</strong> für den Überblick und für Strecken/Winkel <em>im</em> Körper — <strong>Netz</strong> für Flächen. Wer die Oberfläche berechnet, zählt am Netz ab, welche Teilflächen es braucht; wer eine Diagonale sucht, zeichnet das Schrägbild und legt das rechtwinklige Dreieck hinein.</p>
+  <div class="block-titel">💡 Welche Skizze wofür?</div>
+  <p><strong>Schrägbild</strong> für den Überblick und um im Körper das rechtwinklige Dreieck mit der gesuchten Strecke oder dem gesuchten Winkel zu finden. <strong>Netz</strong> für Oberflächen und Wege auf der Oberfläche. <strong>Querschnitt</strong>, wenn ein Winkel zwischen zwei Ebenen gesucht ist, zum Beispiel beim Dach. <strong>Achsenschnitt</strong> für runde Körper: Der Schnitt durch die Drehachse zeigt Radius und Höhe in wahrer Grösse.</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:10px">
@@ -343,9 +355,9 @@ MathJax = {
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Darstellungen</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wofür ist das Netz das richtige Werkzeug?</p><ul class="mc-optionen"><li data-opt="A">für Oberflächenberechnungen</li><li data-opt="B">für Volumenberechnungen</li><li data-opt="C">für Schnittwinkel im Raum</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Das Netz zeigt alle Begrenzungsflächen unverzerrt.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Im Netz erscheint jede Fläche <span class="mc-luecke"></span>, im Schrägbild nur die Frontflächen.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">unverzerrt (in wahrer Grösse).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Aus wie vielen Flächen besteht das Netz eines Quaders — und wie viele Rechteck-Formate sind es höchstens?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Sechs Flächen, paarweise kongruent — höchstens drei Formate.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum kann man am Schrägbild keine Flächeninhalte «ausmessen»?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Alle nicht frontparallelen Flächen sind verzerrt: Winkel und Längen stimmen nicht (Tiefenkanten sind um \(q\) verkürzt). Messen darf man nur am Netz — oder rechnen.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Im Netz erscheint jede Fläche <span class="mc-luecke"></span>, im Schrägbild nur die Flächen parallel zur Bildebene.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">unverzerrt (in wahrer Grösse).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Aus wie vielen Flächen besteht das Netz eines Quaders — und wie viele Rechteck-Formate sind es höchstens?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Sechs Flächen. Gegenüberliegende sind kongruent, also höchstens drei Formate.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum darfst du im Schrägbild eines Quaders den Inhalt der Deckfläche nicht ausmessen?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Deckfläche läuft in die Tiefe. Im Bild stimmen weder ihre Winkel noch die Länge der Tiefenkanten. Messen kannst du sie im Netz, oder du rechnest mit den wahren Massen.</div></details></div>
 </details>
 
 
@@ -354,7 +366,7 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Die Grundobjekte</div>
-  <p><strong>Punkte</strong> \(A, B, C, \dots\) — <strong>Geraden</strong> \(g = AB\) (durch zwei Punkte bestimmt) — <strong>Ebenen</strong> \(E = ABC\) (durch drei Punkte bestimmt, die nicht auf einer Geraden liegen).</p>
+  <p>Durch zwei verschiedene Punkte \(A\) und \(B\) geht genau eine <strong>Gerade</strong>, kurz \(AB\). Eine <strong>Ebene</strong> liegt fest, sobald man drei Punkte \(A\), \(B\), \(C\) kennt, durch die keine gemeinsame Gerade geht. Sie heisst dann kurz \(ABC\). Gleichwertig sind: eine Gerade und ein Punkt daneben, zwei sich schneidende Geraden oder zwei verschiedene parallele Geraden. Gemeint ist immer die ganze Gerade und die ganze Ebene, nicht nur das Stück am Körper.</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
@@ -367,17 +379,20 @@ MathJax = {
       <tr><td style="text-align:left;font-family:var(--sans)">Ebene – Ebene</td><td style="text-align:left;font-family:var(--sans)">identisch · parallel · <strong>Schnittgerade</strong></td></tr>
     </tbody>
   </table>
-  <p style="margin-top:6px">Rechnerisch wirst du diese Lagen in <a class="quer" href="s4-3c-geraden.html">↗ 4.3c</a> und <a class="quer" href="s4-3d-ebenen.html">↗ 4.3d</a> behandeln — hier geht es ums <strong>Sehen</strong> am Körper: Am Quader sind z.B. eine Bodenkante und eine versetzte vertikale Kante windschief.</p>
+  <p style="margin-top:6px"><strong>So prüfst du zwei verschiedene Geraden:</strong> Haben sie einen gemeinsamen Punkt, dann schneiden sie sich. Sonst vergleichst du die Richtung: Ist sie gleich, sind die Geraden parallel, sonst windschief.</p>
+  <p style="margin-top:6px">Rechnerisch wirst du diese Lagen in <a class="quer" href="s4-3c-geraden.html">↗ 4.3c</a> und <a class="quer" href="s4-3d-ebenen.html">↗ 4.3d</a> behandeln. Hier geht es ums <strong>Sehen</strong> am Körper: Am Quader sind z.B. eine Bodenkante und eine versetzte vertikale Kante windschief.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 1 — Lagen am geraden Prisma (FTB)</div>
-  <p>Im Dreiecksprisma \(ABCDEF\) (Grundfläche \(ABC\) unten, Deckfläche \(DEF\) oben):</p>
+  <div class="block-titel">🟢 Beispiel 1 — Lagen an der Pyramide</div>
+  <p>\(ABCDS\) ist eine gerade quadratische Pyramide: Die Grundfläche \(ABCD\) ist ein Quadrat, die Spitze \(S\) liegt vertikal über seiner Mitte.</p>
+  <svg viewBox="0 0 290 205" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Schrägbild einer geraden quadratischen Pyramide ABCDS; die drei Kanten bei D sind verdeckt und gestrichelt"><line x1="88.4" y1="123.6" x2="34" y2="178" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="88.4" y1="123.6" x2="242.4" y2="123.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="88.4" y1="123.6" x2="138.2" y2="18.8" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="34" y1="178" x2="188" y2="178" stroke="#1c1a17" stroke-width="1.6"/><line x1="188" y1="178" x2="242.4" y2="123.6" stroke="#1c1a17" stroke-width="1.6"/><line x1="34" y1="178" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="188" y1="178" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="242.4" y1="123.6" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><text x="25" y="186" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="192" y="194" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">B</text><text x="252.4" y="129.6" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text><text x="101.4" y="137.6" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">D</text><text x="138.2" y="11.8" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">S</text></svg>
   <ul style="margin-top:6px">
-    <li>\(AB\) und \(EF\) sind <strong>windschief</strong> — sie schneiden sich nicht und sind nicht parallel.</li>
-    <li>\(CF\) und \(AD\) sind <strong>parallel</strong> (beides vertikale Kanten).</li>
-    <li>\(AB\) und \(BC\) <strong>schneiden</strong> sich in \(B\).</li>
-    <li>Die Ebenen \(ABC\) und \(DEF\) sind <strong>parallel</strong>; zwei Seitenflächen-Ebenen schneiden sich in einer Kanten-<strong>Geraden</strong>.</li>
+    <li>\(AB\) und \(CD\) sind <strong>parallel</strong>: gegenüberliegende Seiten des Quadrats.</li>
+    <li>\(AS\) und \(BS\) <strong>schneiden</strong> sich in \(S\).</li>
+    <li>\(AB\) und \(CS\) sind <strong>windschief</strong>: kein gemeinsamer Punkt und verschiedene Richtungen.</li>
+    <li>Die Ebenen \(ABS\) und \(BCS\) haben die <strong>Schnittgerade</strong> \(BS\).</li>
+    <li>Die Gerade \(AB\) ist <strong>parallel</strong> zur Ebene \(CDS\): Sie hat die gleiche Richtung wie \(CD\), liegt aber nicht in dieser Ebene.</li>
   </ul>
 </div>
 
@@ -385,8 +400,8 @@ MathJax = {
 <summary class="mc-kopf">✏️ Mini-Check — Lagen</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wodurch ist eine Ebene eindeutig bestimmt?</p><ul class="mc-optionen"><li data-opt="A">durch zwei Punkte</li><li data-opt="B">durch drei Punkte, die nicht auf einer Geraden liegen</li><li data-opt="C">durch eine Gerade</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Drei Punkte auf einer Geraden lassen unendlich viele Ebenen zu.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Zwei Ebenen, die nicht parallel und nicht identisch sind, schneiden sich in einer <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Schnittgeraden.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie viele Kanten eines Würfels sind zu einer gegebenen Kante windschief?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Vier — von den 11 übrigen Kanten sind 3 parallel und 4 schneidend.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum gibt es «windschief» in der Ebene nicht?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">In der Ebene müssen sich zwei nicht parallele Geraden schneiden — es fehlt die dritte Dimension zum «Aneinander-Vorbeilaufen» in verschiedenen Höhen.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie viele Kanten eines Würfels sind zu einer gegebenen Kante windschief?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Vier. Von den 11 übrigen Kanten sind 3 parallel und 4 schneidend.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum gibt es «windschief» in der Ebene nicht?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">In der Ebene müssen sich zwei nicht parallele Geraden schneiden. Es fehlt die dritte Dimension, um in verschiedener Höhe aneinander vorbeizulaufen.</div></details></div>
 </details>
 
 
@@ -395,12 +410,14 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Winkel zwischen Gerade und Ebene</div>
-  <p>Der Winkel \(\varphi \in \left]0°;\ 90°\right]\) zwischen einer Geraden \(g\) und einer Ebene \(E\) ist der Winkel zwischen \(g\) und ihrer <strong>senkrechten Projektion</strong> \(g'\) in die Ebene — dem «Schatten» von \(g\) bei senkrechtem Licht. Eine <strong>Lotgerade</strong> steht senkrecht auf der ganzen Ebene (\(\varphi = 90°\)).</p>
+  <p>Die Gerade \(g\) durchstösst die Ebene \(E\) im Punkt \(P\). Fälle von einem anderen Punkt auf \(g\) das Lot auf \(E\). Die Gerade durch \(P\) und den Fusspunkt des Lots ist die <strong>senkrechte Projektion</strong> \(g'\), der «Schatten» von \(g\) bei Licht senkrecht zur Ebene. Gesucht ist der spitze Winkel \(\varphi\) zwischen \(g\) und \(g'\).</p>
+  <svg viewBox="0 0 270 134" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Die Gerade g durchstösst die Ebene E in P; ihr Schatten g Strich liegt in E; der Winkel φ liegt zwischen g und g Strich"><polygon points="14,120 190,120 256,62 80,62" fill="#1a4f8a" stroke="#1a4f8a" stroke-width="1.4" fill-opacity="0.10" stroke-linejoin="round"/><line x1="92" y1="98" x2="197.6" y2="10" stroke="#1f6b3a" stroke-width="2.4"/><line x1="92" y1="98" x2="65.1" y2="120.4" stroke="#1f6b3a" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="58.4" y1="101.5" x2="216.8" y2="85" stroke="#1a4f8a" stroke-width="2.4"/><line x1="188" y1="18" x2="188" y2="88" stroke="#b85c00" stroke-width="2" stroke-dasharray="4 3"/><path d="M179 88.9L179 79.9L188 79" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M125.8 94.5A34 34 0 0 0 118.1 76.2" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><circle cx="92" cy="98" r="2.6" fill="#1c1a17"/><circle cx="188" cy="88" r="2.6" fill="#1a4f8a"/><circle cx="188" cy="18" r="2.6" fill="#1f6b3a"/><text x="137" y="84" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">φ</text><text x="90" y="89" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">P</text><text x="206" y="14" text-anchor="start" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">g</text><text x="222" y="80" text-anchor="start" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">g′</text><text x="28" y="114" text-anchor="middle" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">E</text><text x="195" y="54" text-anchor="start" font-size="11" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">Lot</text></svg>
+  <p>Steht \(g\) selbst senkrecht auf der Ebene, heisst sie <strong>Lotgerade</strong>, und es gilt \(\varphi = 90°\). Der Winkel liegt also immer im Intervall \(\left]0°;\ 90°\right]\). Eine Gerade ist schon dann Lotgerade, wenn sie zu zwei nicht parallelen Geraden der Ebene senkrecht steht.</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Winkel zwischen zwei Ebenen</div>
-  <p>Der Winkel zwischen \(E_1\) und \(E_2\) mit Schnittgerade \(s\): In einem Punkt \(P \in s\) errichtet man in <em>jeder</em> Ebene die Senkrechte zu \(s\) — der Winkel zwischen diesen beiden Geraden ist der Ebenenwinkel. Bei \(\varphi = 90°\) stehen die Ebenen <strong>normal</strong> (senkrecht) zueinander.</p>
+  <p>Zwei Ebenen schneiden sich in der Geraden \(s\). Wähle auf \(s\) einen Punkt und zeichne durch ihn in <em>jeder</em> der beiden Ebenen die Gerade, die senkrecht zu \(s\) steht. Zwischen diesen zwei Geraden entstehen die Winkel \(\varphi\) und \(180° - \varphi\). Als Winkel zwischen den Ebenen gilt der kleinere, er misst höchstens \(90°\). Bei \(\varphi = 90°\) stehen die Ebenen <strong>senkrecht</strong> aufeinander.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
@@ -408,7 +425,7 @@ MathJax = {
   <p>Wie steil steigt die Raumdiagonale eines Würfels (Kante \(a\)) gegen die Grundfläche an?</p>
   <p><strong>Lösung:</strong> Die Projektion der Raumdiagonale in die Grundfläche ist die Flächendiagonale \(a\sqrt{2}\); die Gegenkathete ist die Kante \(a\):</p>
   \[ \tan\varphi = \frac{a}{a\sqrt{2}} = \frac{1}{\sqrt{2}} \;\Rightarrow\; \varphi \approx 35.26° \]
-  <p>Skizze zuerst: Das rechtwinklige Dreieck aus Flächendiagonale, Kante und Raumdiagonale <em>sehen</em> — dann ist die Rechnung zweizeilig.</p>
+  <p>Skizze zuerst: Das rechtwinklige Dreieck aus Flächendiagonale, Kante und Raumdiagonale <em>sehen</em>. Dann ist die Rechnung kurz.</p>
 </div>
 
 <div class="widget">
@@ -451,17 +468,26 @@ MathJax = {
   </div>
 </div>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 3 — Seitenfläche gegen Grundfläche</div>
+  <p>Eine gerade quadratische Pyramide hat die Grundkante \(7\) cm und die Höhe \(6\) cm. Wie stark ist eine Seitenfläche gegen die Grundfläche geneigt?</p>
+  <svg viewBox="0 0 290 205" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Schrägbild der Pyramide mit dem rechtwinkligen Dreieck MNS: M ist die Mitte der Grundfläche, N die Mitte der Kante BC, der Winkel φ liegt bei N"><polygon points="138.2,150.8 215.2,150.8 138.2,18.8" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.10"/><line x1="88.4" y1="123.6" x2="34" y2="178" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="88.4" y1="123.6" x2="242.4" y2="123.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="88.4" y1="123.6" x2="138.2" y2="18.8" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="34" y1="178" x2="188" y2="178" stroke="#1c1a17" stroke-width="1.6"/><line x1="34" y1="178" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="188" y1="178" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="242.4" y1="123.6" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="188" y1="178" x2="242.4" y2="123.6" stroke="#1a4f8a" stroke-width="3"/><line x1="138.2" y1="18.8" x2="138.2" y2="150.8" stroke="#b85c00" stroke-width="2.2"/><line x1="138.2" y1="150.8" x2="215.2" y2="150.8" stroke="#b85c00" stroke-width="2.2"/><line x1="138.2" y1="18.8" x2="215.2" y2="150.8" stroke="#1f6b3a" stroke-width="2.4"/><path d="M147.2 150.8L147.2 141.8L138.2 141.8" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M205.1 133.5A20 20 0 0 0 195.2 150.8" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><text x="188.2" y="142.8" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">φ</text><text x="25" y="186" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="192" y="194" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">B</text><text x="252.4" y="129.6" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text><text x="101.4" y="137.6" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">D</text><text x="138.2" y="11.8" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">S</text><text x="128.2" y="156.8" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">M</text><text x="227.2" y="156.8" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">N</text><text x="131.2" y="88.8" text-anchor="end" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">6</text><text x="176.7" y="165.8" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">3.5</text></svg>
+  <p><strong>Lösung:</strong> Die Ebenen \(BCS\) und \(ABCD\) schneiden sich in \(BC\) (blau). \(N\) ist die Mitte von \(BC\), \(M\) die Mitte der Grundfläche. \(NM\) und \(NS\) stehen beide senkrecht auf \(BC\). Im Dreieck \(MNS\) liegt der rechte Winkel bei \(M\):</p>
+  \[ \tan\varphi = \frac{6}{3.5} \;\Rightarrow\; \varphi \approx 59.74° \]
+  <p>Nicht verwechseln: Die Seitenkante \(BS\) steht nicht senkrecht auf \(BC\). Ihr Winkel \(\psi\) gegen die Grundfläche liegt im Dreieck \(MBS\) und ist kleiner, denn \(MB\) ist länger als \(MN\): \(\tan\psi = \tfrac{6}{3.5\sqrt{2}}\), also \(\psi \approx 50.48°\).</p>
+</div>
+
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — irgendeinen Winkel statt des definierten nehmen</div>
-  <p>Beim Winkel Gerade–Ebene zählt der Winkel zur <strong>Projektion</strong> (der kleinste mögliche), beim Ebenenwinkel die Senkrechten zur <strong>Schnittgeraden</strong>. Wer stattdessen beliebige Hilfslinien verwendet, misst irgendetwas — die Skizze mit eingezeichnetem Lot schützt davor.</p>
+  <p>Beim Winkel Gerade–Ebene zählt der Winkel zur <strong>Projektion</strong> (der kleinste mögliche), beim Ebenenwinkel die Senkrechten zur <strong>Schnittgeraden</strong>. Wer stattdessen beliebige Hilfslinien verwendet, misst irgendetwas. Die Skizze mit eingezeichnetem Lot schützt davor.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Winkel im Raum</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie ist der Winkel zwischen Gerade und Ebene definiert?</p><ul class="mc-optionen"><li data-opt="A">zwischen der Geraden und ihrer senkrechten Projektion in die Ebene</li><li data-opt="B">zwischen der Geraden und einer beliebigen Ebenen-Geraden</li><li data-opt="C">immer 90°</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Die Projektion ist der «Schatten» — der Winkel dazu ist der kleinste mögliche.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Beim Winkel zwischen zwei Ebenen stehen beide Schenkel senkrecht auf der <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Schnittgeraden \(s\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Welchen Winkel bildet die Flächendiagonale einer Würfelseite mit der Kante?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(45°\) — das Quadrat halbiert seine Ecke.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine Leiter lehnt an der Wand: Welcher «Winkel im Raum» ist der Anstellwinkel — und wo liegt die Projektion?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Der Winkel Gerade–Ebene zwischen Leiter und Boden: Die Projektion der Leiter auf den Boden ist die Strecke vom Fusspunkt zur Wand — Skizze als rechtwinkliges Dreieck, dann Trigonometrie.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Welchen Winkel bildet die Flächendiagonale einer Würfelseite mit der Kante?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(45°\): Die Diagonale halbiert den rechten Winkel des Quadrats.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine Leiter lehnt gerade an der Wand. Der Anstellwinkel ist ein Winkel im Raum: Zwischen welchen Objekten wird er gemessen, und wo liegt die Projektion?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Zwischen einer Geraden (Leiter) und einer Ebene (Boden). Die Projektion der Leiter ist die Strecke am Boden vom Leiterfuss zur Wand. Skizze: rechtwinkliges Dreieck mit der Leiter als Hypotenuse.</div></details></div>
 </details>
 
 
@@ -470,31 +496,44 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Oberfläche und Volumen</div>
-  <p>Der <strong>Oberflächeninhalt</strong> \(O\) ist die Summe der Flächeninhalte aller Begrenzungsflächen; das <strong>Volumen</strong> \(V\) ist die Grösse des eingeschlossenen Raumes. <strong>Satz von Cavalieri:</strong> Stehen zwei Körper auf derselben Ebene und schneidet jede Parallelebene beide in flächengleichen Figuren, so haben sie dasselbe Volumen (Kartenstapel-Bild: verschobene Karten, gleicher Inhalt). Die Formeln für alle Körper folgen in <a class="quer" href="s4-2a-prismen-zylinder.html">↗ 4.2a</a>–<a class="quer" href="s4-2c-kugel.html">c</a>.</p>
+  <p>Der <strong>Oberflächeninhalt</strong> \(O\) ist die ganze Fläche, die den Körper aussen begrenzt. Das <strong>Volumen</strong> \(V\) gibt an, wie viel Raum der Körper einnimmt.</p>
+  <p><strong>Satz von Cavalieri:</strong> Zwei Körper stehen auf derselben Ebene. Sind auf jeder Höhe ihre beiden Schnittflächen parallel zum Boden gleich gross, dann haben die Körper das gleiche Volumen.</p>
+  <p><strong>Warum?</strong> Zerlege beide Körper in viele dünne, gleich dicke Scheiben. Auf jeder Höhe sind die zwei Scheiben gleich gross, also ist auch die Summe gleich. Ein Papierstapel zeigt es: Schiebst du ihn schief, bleibt das Volumen gleich. Die Oberfläche kann sich dabei ändern.</p>
+  <p>Die Formeln für alle Körper folgen in <a class="quer" href="s4-2a-prismen-zylinder.html">↗ 4.2a</a>–<a class="quer" href="s4-2c-kugel.html">c</a>.</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:14px">
   <div class="block-titel">💡 Die Skizzen-Strategie (RLP-Kernkompetenz)</div>
   <ol class="aufg-liste" style="margin-top:4px">
-    <li><strong>Skizzieren:</strong> Schrägbild oder Querschnitt — gesuchte Grösse einzeichnen und das rechtwinklige Hilfsdreieck suchen.</li>
-    <li><strong>Schätzen:</strong> Vor dem Rechnen einen Überschlag notieren («Diagonale ist länger als jede Kante, aber kürzer als ihre Summe»).</li>
-    <li><strong>Rechnen</strong> — und das Resultat gegen Skizze und Schätzung halten: Vorzeichen, Grössenordnung, Einheiten.</li>
-    <li><strong>Grenzfälle denken:</strong> Was müsste bei \(h \to 0\) oder \(r = h\) herauskommen? Formeln, die den Grenzfall verfehlen, sind falsch.</li>
+    <li><strong>Skizzieren:</strong> Schrägbild, Querschnitt oder Achsenschnitt zeichnen, die gesuchte Grösse markieren und das rechtwinklige Hilfsdreieck suchen.</li>
+    <li><strong>Schätzen:</strong> Vor dem Rechnen an der Skizze zwei Schranken oder einen Überschlag notieren («Diagonale ist länger als jede Kante, aber kürzer als ihre Summe»).</li>
+    <li><strong>Rechnen</strong> und das Resultat mit Skizze und Schätzung vergleichen: Grössenordnung, Einheit, Schranken.</li>
+    <li><strong>Grenzfälle denken:</strong> Was müsste bei \(h \to 0\) herauskommen, was beim Würfel? Eine Formel, die hier versagt, ist falsch.</li>
   </ol>
+  <p style="margin-top:8px">Ein Resultat ausserhalb der Schranken ist sicher falsch. Eines innerhalb der Schranken ist plausibel, aber noch nicht bewiesen.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 3 — Plausibilität rettet die Note</div>
-  <p>Jemand berechnet für die Raumdiagonale eines Quaders \(4 \times 3 \times 2\) den Wert \(d = 29\).</p>
-  <p><strong>Skizzen-Check:</strong> Die Diagonale ist länger als die längste Kante (\(4\)), aber sicher kürzer als der Kantenweg \(4 + 3 + 2 = 9\). Also ist \(29\) unmöglich — vergessene Wurzel: \(d = \sqrt{29} \approx 5.39\) ✓ passt ins Fenster \(\left]4;\ 9\right[\).</p>
+  <div class="block-titel">🟢 Beispiel 4 — Plausibilität rettet die Note</div>
+  <p>Jemand berechnet für die Raumdiagonale eines Quaders \(4 \times 3 \times 2\) cm den Wert \(d = 29\) cm.</p>
+  <p><strong>Skizzen-Check:</strong> Die Diagonale ist länger als die längste Kante (\(4\) cm), aber kürzer als der Weg über drei Kanten, \(4 + 3 + 2 = 9\) cm. Der Wert \(29\) cm ist unmöglich, die Wurzel ging vergessen: \(d = \sqrt{29} \approx 5.39\) cm. Das liegt zwischen den beiden Schranken ✓</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 5 — Zylinder in der Kugel: der Achsenschnitt</div>
+  <p>In einer Kugel mit dem Radius \(6.5\) cm steckt ein \(5\) cm hoher Zylinder. Seine beiden Randkreise liegen auf der Kugel. Wie gross ist sein Radius \(r\)?</p>
+  <svg viewBox="0 0 240 216" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Achsenschnitt: Kreis mit Radius 6.5, darin ein Rechteck mit der Höhe 5; das rechtwinklige Dreieck hat die Katheten r und 2.5"><circle cx="120" cy="108" r="91" fill="none" stroke="#1c1a17" stroke-width="1.6"/><polygon points="36,73 204,73 204,143 36,143" fill="#1a4f8a" stroke="#1a4f8a" stroke-width="2" fill-opacity="0.08" stroke-linejoin="round"/><line x1="120" y1="8" x2="120" y2="208" stroke="#8a93a0" stroke-width="1.2" stroke-dasharray="8 3 2 3"/><line x1="120" y1="108" x2="204" y2="108" stroke="#b85c00" stroke-width="2.4"/><line x1="204" y1="108" x2="204" y2="73" stroke="#b85c00" stroke-width="2.4"/><line x1="120" y1="108" x2="204" y2="73" stroke="#1f6b3a" stroke-width="2.4"/><path d="M195 108L195 99L204 99" fill="none" stroke="#8a93a0" stroke-width="1.3"/><circle cx="120" cy="108" r="2.6" fill="#1c1a17"/><text x="111" y="122" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">M</text><text x="172" y="123" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">r</text><text x="196" y="96" text-anchor="end" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">2.5</text><text x="154" y="86" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">6.5</text></svg>
+  <p><strong>Lösung:</strong> Der Schnitt durch die Achse macht aus der Kugel einen Kreis und aus dem Zylinder ein Rechteck. Vom Mittelpunkt \(M\) bis zur Deckfläche sind es \(5 : 2 = 2.5\) cm. Die Strecke von \(M\) zur Ecke des Rechtecks ist der Kugelradius:</p>
+  \[ r = \sqrt{6.5^2 - 2.5^2} = \sqrt{36} = 6\ \text{cm} \]
+  <p>Plausibel: \(r\) ist eine Kathete und darum kürzer als der Kugelradius ✓</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Plausibilität</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Was besagt der Satz von Cavalieri?</p><ul class="mc-optionen"><li data-opt="A">Alle Körper gleicher Höhe haben gleiches Volumen.</li><li data-opt="B">Flächengleiche Schnitte in jeder Höhe → gleiches Volumen.</li><li data-opt="C">Volumen ist immer Grundfläche mal Höhe.</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Das Kartenstapel-Argument: verschieben ändert nichts am Inhalt.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Raumdiagonale eines Quaders ist länger als jede Kante, aber kürzer als die <span class="mc-luecke"></span> der drei Kanten.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Summe — das gibt das Plausibilitäts-Fenster.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Resultat behauptet: Würfel mit \(a = 2\) hat Volumen \(4\ \text{cm}^2\). Finde <em>zwei</em> Fehler.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(V = a^3 = 8\), nicht 4 — und Volumen misst sich in \(\text{cm}^3\), nicht \(\text{cm}^2\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Wie prüfst du die Kegelformel \(V = \tfrac{1}{3}\pi r^2 h\) mit einem Grenzfall?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Z.B. \(h \to 0\): Der Kegel wird flach, \(V \to 0\) ✓. Oder Vergleich: Der Kegel muss <em>weniger</em> fassen als der Zylinder \(\pi r^2 h\) — Faktor \(\tfrac{1}{3} &lt; 1\) ✓.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Was besagt der Satz von Cavalieri?</p><ul class="mc-optionen"><li data-opt="A">Alle Körper gleicher Höhe haben gleiches Volumen.</li><li data-opt="B">Auf jeder Höhe gleich grosse Schnittflächen → gleiches Volumen.</li><li data-opt="C">Volumen ist immer Grundfläche mal Höhe.</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Gleich grosse, gleich dünne Scheiben auf jeder Höhe geben zusammen das gleiche Volumen.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Raumdiagonale eines Quaders ist länger als jede Kante, aber kürzer als die <span class="mc-luecke"></span> der drei Kanten.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Summe. Längste Kante und Kantensumme sind die beiden Schranken.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Jemand behauptet: Ein Würfel mit \(a = 2\) cm hat das Volumen \(4\ \text{cm}^2\). Finde <em>zwei</em> Fehler.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(V = a^3 = 8\ \text{cm}^3\). Der Zahlenwert ist falsch (8 statt 4), und die Einheit ist \(\text{cm}^3\), nicht \(\text{cm}^2\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Wie prüfst du die Kegelformel \(V = \tfrac{1}{3}\pi r^2 h\) mit einem Grenzfall?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Z.B. \(h \to 0\): Der Kegel wird flach, \(V \to 0\) ✓. Oder Vergleich: Der Kegel muss <em>weniger</em> fassen als der Zylinder mit \(\pi r^2 h\), der Faktor \(\tfrac{1}{3}\) ist kleiner als 1 ✓.</div></details></div>
 </details>
 
 
@@ -517,7 +556,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Im Raum gibt es drei Lagen statt zwei. Gemeinsamer Punkt heisst schneidend. Kein gemeinsamer Punkt, aber gleiche Richtung heisst parallel. Kein gemeinsamer Punkt <em>und</em> verschiedene Richtungen heisst windschief — dieser Fall existiert in der Ebene nicht. Bei zwei Würfelkanten ist ein gemeinsamer Punkt immer eine gemeinsame Ecke. Entscheidend ist nie der Schnitt im Bild, sondern ob ein Punkt wirklich auf beiden Geraden liegt.</div>
+        <div class="ah-text">Zwei verschiedene Geraden haben im Raum drei mögliche Lagen, in der Ebene nur zwei. Gemeinsamer Punkt heisst schneidend. Kein gemeinsamer Punkt, aber gleiche Richtung heisst parallel. Kein gemeinsamer Punkt <em>und</em> verschiedene Richtungen heisst windschief — dieser Fall existiert in der Ebene nicht. Bei zwei Würfelkanten ist ein gemeinsamer Punkt immer eine gemeinsame Ecke. Entscheidend ist nie der Schnitt im Bild, sondern ob ein Punkt wirklich auf beiden Geraden liegt.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -541,18 +580,20 @@ MathJax = {
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Schrägbild und Netz zeichnen</span></div>
   <p>Zeichne auf Papier:</p>
   <ol class="aufg-liste">
-    <li>das Schrägbild eines Würfels mit \(a = 4\) cm (\(\alpha = 45°\), \(q = \tfrac{1}{2}\)) — wie lang zeichnest du die Tiefenkanten?</li>
-    <li>das Netz desselben Würfels (eine von mehreren möglichen Anordnungen),</li>
-    <li>das Schrägbild eines Zylinders (\(r = 2\), \(h = 5\) cm) — welche Form haben Grund- und Deckfläche im Bild?</li>
+    <li>das Schrägbild eines Würfels mit \(a = 4\) cm (\(\alpha = 45°\), \(q = \tfrac{1}{2}\)). Wie lang sind die Tiefenkanten im Bild? Welche Kanten strichelst du?</li>
+    <li>das Netz desselben Würfels (eine von mehreren möglichen Anordnungen).</li>
+    <li>einen stehenden Zylinder mit \(r = 2\) cm und \(h = 5\) cm, genau von vorn (\(\alpha = 90°\), \(q = \tfrac{1}{2}\)). Welche Form haben Grund- und Deckfläche im Bild?</li>
+    <li>Der Mantel des Zylinders wird abgewickelt. Welche Figur entsteht, und welche Masse hat sie?</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a2')">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Front \(4 \times 4\) cm in wahrer Grösse; Tiefenkanten \(4 \cdot \tfrac{1}{2} = 2\) cm unter \(45°\).</li>
-        <li>Sechs Quadrate \(4 \times 4\), z.B. als Kreuz: vier in einer Reihe, je eines oben und unten am zweiten Quadrat.</li>
-        <li>Grund- und Deckkreis erscheinen als <strong>Ellipsen</strong> (verzerrte Kreise); der Umriss sind zwei vertikale Mantellinien.</li>
+        <li>Front \(4 \times 4\) cm in wahrer Grösse, Tiefenkanten \(4 \cdot \tfrac{1}{2} = 2\) cm unter \(45°\). Gestrichelt sind die drei Kanten an der Ecke unten links hinten.<svg viewBox="0 0 212 186" style="display:block;width:200px;max-width:100%;margin:8px auto;background:#fff" role="img" aria-label="Schrägbild des Würfels: Front 4 cm auf 4 cm, Tiefenkanten 2 cm unter 45 Grad, drei Kanten gestrichelt"><line x1="56.8" y1="125.2" x2="20" y2="162" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="56.8" y1="125.2" x2="160.8" y2="125.2" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="56.8" y1="125.2" x2="56.8" y2="21.2" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="20" y1="162" x2="124" y2="162" stroke="#1c1a17" stroke-width="1.6"/><line x1="124" y1="162" x2="160.8" y2="125.2" stroke="#1c1a17" stroke-width="1.6"/><line x1="160.8" y1="125.2" x2="160.8" y2="21.2" stroke="#1c1a17" stroke-width="1.6"/><line x1="160.8" y1="21.2" x2="124" y2="58" stroke="#1c1a17" stroke-width="1.6"/><line x1="124" y1="58" x2="124" y2="162" stroke="#1c1a17" stroke-width="1.6"/><line x1="124" y1="58" x2="20" y2="58" stroke="#1c1a17" stroke-width="1.6"/><line x1="20" y1="58" x2="20" y2="162" stroke="#1c1a17" stroke-width="1.6"/><line x1="20" y1="58" x2="56.8" y2="21.2" stroke="#1c1a17" stroke-width="1.6"/><line x1="56.8" y1="21.2" x2="160.8" y2="21.2" stroke="#1c1a17" stroke-width="1.6"/><line x1="124" y1="162" x2="158" y2="162" stroke="#8a93a0" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M149 162A25 25 0 0 0 141.7 144.3" fill="none" stroke="#b85c00" stroke-width="1.6"/><text x="171" y="158" text-anchor="middle" font-size="11" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">45°</text><text x="72" y="178" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">4 cm</text><text x="165.8" y="129.2" text-anchor="start" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">2 cm</text></svg></li>
+        <li>Sechs Quadrate \(4 \times 4\) cm, zum Beispiel als Kreuz. Insgesamt gibt es elf verschiedene Würfelnetze.<svg viewBox="0 0 160 130" style="display:block;width:180px;max-width:100%;margin:8px auto;background:#fff" role="img" aria-label="Netz des Würfels: vier Quadrate in einer Reihe, je eines über und unter dem zweiten"><rect x="8" y="44" width="36" height="36" fill="#1a4f8a" fill-opacity="0.08" stroke="#1c1a17" stroke-width="1.6"/><rect x="44" y="44" width="36" height="36" fill="#1a4f8a" fill-opacity="0.08" stroke="#1c1a17" stroke-width="1.6"/><rect x="80" y="44" width="36" height="36" fill="#1a4f8a" fill-opacity="0.08" stroke="#1c1a17" stroke-width="1.6"/><rect x="116" y="44" width="36" height="36" fill="#1a4f8a" fill-opacity="0.08" stroke="#1c1a17" stroke-width="1.6"/><rect x="44" y="8" width="36" height="36" fill="#1a4f8a" fill-opacity="0.08" stroke="#1c1a17" stroke-width="1.6"/><rect x="44" y="80" width="36" height="36" fill="#1a4f8a" fill-opacity="0.08" stroke="#1c1a17" stroke-width="1.6"/></svg></li>
+        <li>Die Kreise erscheinen als <strong>Ellipsen</strong>, \(4\) cm breit und \(4 \cdot \tfrac{1}{2} = 2\) cm hoch. Zwei vertikale Strecken verbinden sie. Die hintere Hälfte der unteren Ellipse ist verdeckt.<span style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0"><svg viewBox="0 0 154 174" style="width:154px;max-width:100%;background:#fff" role="img" aria-label="Zylinder von vorn: zwei Ellipsen, 4 cm breit und 2 cm hoch, Abstand 5 cm"><path d="M18 146A44 22 0 0 1 106 146" fill="none" stroke="#8a93a0" stroke-width="1.6" stroke-dasharray="5 4"/><path d="M18 146A44 22 0 0 0 106 146" fill="none" stroke="#1c1a17" stroke-width="1.6"/><path d="M18 36A44 22 0 0 1 106 36" fill="none" stroke="#1c1a17" stroke-width="1.6"/><path d="M18 36A44 22 0 0 0 106 36" fill="none" stroke="#1c1a17" stroke-width="1.6"/><line x1="18" y1="146" x2="18" y2="36" stroke="#1c1a17" stroke-width="1.6"/><line x1="106" y1="146" x2="106" y2="36" stroke="#1c1a17" stroke-width="1.6"/><text x="113" y="95" text-anchor="start" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">5 cm</text><line x1="18" y1="36" x2="106" y2="36" stroke="#b85c00" stroke-width="1.6"/><text x="62" y="33" text-anchor="middle" font-size="11" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">4 cm</text></svg><svg viewBox="156 0 156 174" style="width:156px;max-width:100%;background:#fff" role="img" aria-label="Abgewickelter Mantel: Rechteck 12.57 cm auf 5 cm, im halben Massstab"><rect x="166" y="66" width="138.3" height="55" fill="#1a4f8a" fill-opacity="0.08" stroke="#1c1a17" stroke-width="1.6"/><text x="235" y="98" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">Mantel</text><text x="235" y="138" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">12.57 cm</text><text x="235" y="58" text-anchor="middle" font-size="10" fill="#8a93a0" font-weight="700" font-family="JetBrains Mono">halber Massstab</text></svg></span></li>
+        <li>Ein Rechteck. Seine Höhe ist \(5\) cm, seine Länge ist der Umfang des Kreises: \(2\pi \cdot 2 \approx 12.57\) cm.</li>
       </ol>
     </div>
   </div>
@@ -560,74 +601,80 @@ MathJax = {
 
 <!-- A3 -->
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Rechnen mit Schrägbild und Raumwinkeln</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Rechnen mit Schrägbild und Winkeln im Raum</span></div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Bildlänge</div>
-    <p>Eine Tiefenkante von \(6\) cm wird mit \(q = \tfrac{1}{2}\) gezeichnet. Wie lang ist sie im Bild?</p>
-    <div class="eingabe-row"><label>Bild =&nbsp;</label><input type="text" id="a3a1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a3a1', 3, 0.01, 'cm')">Prüfen</button></div>
+    <p>Eine Tiefenkante von \(10.5\) cm wird mit \(q = \tfrac{1}{3}\) gezeichnet. Wie lang ist sie im Bild?</p>
+    <div class="eingabe-row"><label>Bild =&nbsp;</label><input type="text" id="a3a1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a3a1', 3.5, 0.01, 'cm')">Prüfen</button></div>
     <div class="cr" id="a3a1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ 6 \cdot \tfrac{1}{2} = 3\ \text{cm} \]
+        \[ 10.5 \cdot \tfrac{1}{3} = 3.5\ \text{cm} \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Wahre Länge</div>
-    <p>Im Schrägbild (\(q = \tfrac{1}{3}\)) misst eine Tiefenkante \(2\) cm. Wie lang ist sie wirklich?</p>
-    <div class="eingabe-row"><label>wahr =&nbsp;</label><input type="text" id="a3b1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a3b1', 6, 0.01, 'cm')">Prüfen</button></div>
+    <p>Im Schrägbild (\(q = \tfrac{1}{2}\)) misst eine Tiefenkante \(1.7\) cm. Wie lang ist sie wirklich?</p>
+    <div class="eingabe-row"><label>wahr =&nbsp;</label><input type="text" id="a3b1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a3b1', 3.4, 0.01, 'cm')">Prüfen</button></div>
     <div class="cr" id="a3b1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3b">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ 2 : \tfrac{1}{3} = 6\ \text{cm} \]
+        \[ 1.7 : \tfrac{1}{2} = 3.4\ \text{cm} \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 c) Raumdiagonale gegen Grundfläche</div>
-    <p>Berechne den Winkel zwischen der Raumdiagonale eines Würfels und seiner Grundfläche (zwei Dezimalen).</p>
-    <div class="eingabe-row"><label>φ ≈&nbsp;</label><input type="text" id="a3c1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3c1', 35.26, 0.05, '°')">Prüfen</button></div>
+    <div class="block-titel">🟠 c) Raumdiagonale gegen Seitenfläche</div>
+    <p>Der Quader \(ABCDEFGH\) (Boden \(ABCD\), \(E\) über \(A\)) ist \(8\) cm breit (\(AB\)), \(4\) cm tief (\(BC\)) und \(1\) cm hoch. Welchen Winkel bildet die Raumdiagonale \(AG\) mit der rechten Seitenfläche \(BCGF\) (zwei Dezimalen)?</p>
+    <div class="eingabe-row"><label>φ ≈&nbsp;</label><input type="text" id="a3c1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3c1', 62.73, 0.05, '°')">Prüfen</button></div>
     <div class="cr" id="a3c1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ \tan\varphi = \frac{a}{a\sqrt{2}} \;\Rightarrow\; \varphi = \arctan\tfrac{1}{\sqrt{2}} \approx 35.26° \]
+        <p>\(AB\) steht senkrecht auf der Seitenfläche, \(B\) ist der Fusspunkt des Lots von \(A\). Die Projektion von \(AG\) ist \(BG\).</p>
+        \[ \overline{BG} = \sqrt{4^2 + 1^2} = \sqrt{17} \]
+        \[ \tan\varphi = \frac{8}{\sqrt{17}} \;\Rightarrow\; \varphi \approx 62.73° \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 d) Flächendiagonale gegen Kante</div>
-    <p>Welchen Winkel bildet die Flächendiagonale eines Würfels mit der anliegenden Kante?</p>
-    <div class="eingabe-row"><label>φ =&nbsp;</label><input type="text" id="a3d1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3d1', 45, 0.01, '°')">Prüfen</button></div>
+    <div class="block-titel">🟠 d) Zwei Ebenen im Quader</div>
+    <p>Ein Quader \(ABCDEFGH\) ist \(8\) cm breit (\(AB\)), \(5\) cm tief (\(BC\)) und \(3\) cm hoch. Wie stark ist die Ebene \(ABGH\) gegen den Boden \(ABCD\) geneigt (zwei Dezimalen)?</p>
+    <div class="eingabe-row"><label>φ ≈&nbsp;</label><input type="text" id="a3d1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3d1', 30.96, 0.05, '°')">Prüfen</button></div>
     <div class="cr" id="a3d1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3d">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ \tan\varphi = \tfrac{a}{a} = 1 \;\Rightarrow\; \varphi = 45° \]
+        <p>Die Schnittgerade ist \(AB\). In \(B\) stehen \(BC\) (im Boden) und \(BG\) (in der Ebene \(ABGH\)) senkrecht auf \(AB\). Rechter Winkel bei \(C\):</p>
+        \[ \tan\varphi = \frac{3}{5} \;\Rightarrow\; \varphi \approx 30.96° \]
+        <p>Die Breite \(8\) cm braucht es nicht.</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 e) Plausibilitäts-Fenster</div>
-    <p>Quader \(4 \times 3 \times 2\): Zwischen welchen Zahlen muss die Raumdiagonale liegen (längste Kante und Kantensumme)? Berechne sie dann exakt (zwei Dezimalen).</p>
-    <div class="eingabe-row"><label>d ≈&nbsp;</label><input type="text" id="a3e1" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a3e1', 5.39, 0.01, '')">Prüfen</button></div>
+    <div class="block-titel">🟠 e) Schranken und Rechnung</div>
+    <p>Quader \(9 \times 6 \times 2\) cm: Zwischen welchen zwei Längen muss die Raumdiagonale \(d\) liegen? Berechne sie danach.</p>
+    <div class="eingabe-row"><label>d =&nbsp;</label><input type="text" id="a3e1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a3e1', 11, 0.01, 'cm')">Prüfen</button></div>
     <div class="cr" id="a3e1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3e">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Fenster: \(4 &lt; d &lt; 4 + 3 + 2 = 9\). Exakt: \(d = \sqrt{29} \approx 5.39\) ✓ im Fenster.</p>
+        <p>Länger als die längste Kante, kürzer als der Weg über drei Kanten: \(9 \lt d \lt 9 + 6 + 2 = 17\).</p>
+        \[ d = \sqrt{9^2 + 6^2 + 2^2} = \sqrt{121} = 11\ \text{cm} \]
+        <p>\(11\) cm liegt zwischen den Schranken ✓</p>
       </div>
     </div>
   </div>
@@ -640,20 +687,24 @@ MathJax = {
   <ol class="aufg-liste">
     <li>Schätze zuerst ohne Rechnung: eher 50, 150 oder 500 m³ Luft?</li>
     <li>Berechne das Volumen.</li>
-    <li>Als Faustregel braucht eine Person \(30\ \text{m}^3\) Luftraum (unbelüftet). Für wie viele Personen reicht der Raum (abrunden)?</li>
+    <li>Angenommen, jede Person soll \(30\ \text{m}^3\) Luft haben: Für wie viele Personen reicht der Raum?</li>
+    <li>Alle Wände und die Decke werden gestrichen. In der Offerte steht: «Fläche ohne Abzug für Fenster und Türen: \(56\ \text{m}^2\)». Zeige ohne genaue Rechnung, dass das nicht stimmen kann, und berechne die Fläche.</li>
   </ol>
   <div class="eingabe-row"><label>V =&nbsp;</label><input type="text" id="a4-1" placeholder="m³"><button class="btn-pruef" onclick="chkNum('a4-1', 168, 0.1, 'm³')">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
   <div class="eingabe-row" style="margin-top:6px"><label>Personen =&nbsp;</label><input type="text" id="a4-2" placeholder="Anzahl"><button class="btn-pruef" onclick="chkNum('a4-2', 5, 0.01, '')">Prüfen</button></div>
   <div class="cr" id="a4-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Fläche =&nbsp;</label><input type="text" id="a4-3" placeholder="m²"><button class="btn-pruef" onclick="chkNum('a4-3', 146, 0.1, 'm²')">Prüfen</button></div>
+  <div class="cr" id="a4-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Überschlag \(8 \cdot 7 \approx 56\), mal 3 → um 150 m³.</li>
-        <li>\(V = 168\ \text{m}^3\) — nahe an der Schätzung ✓</li>
-        <li>\(168 / 30 = 5.6\) → \(5\) Personen. (Real hilft die Lüftung — die Zahl zeigt die Denkweise, nicht die Baunorm.)</li>
+        <li>Überschlag: \(8 \cdot 7 = 56 \approx 50\), mal \(3\) gibt rund \(150\ \text{m}^3\).</li>
+        <li>\(V = 8 \cdot 7 \cdot 3 = 168\ \text{m}^3\), nahe an der Schätzung ✓</li>
+        <li>\(168 : 30 = 5.6\), also für \(5\) Personen.</li>
+        <li>Die Decke allein misst schon \(8 \cdot 7 = 56\ \text{m}^2\), die vier Wände fehlen. Im Netz liegen sie als ein Rechteck nebeneinander, \(2 \cdot (8 + 7) = 30\) m lang und \(3\) m hoch: \(56 + 30 \cdot 3 = 146\ \text{m}^2\).</li>
       </ol>
     </div>
   </div>
@@ -662,24 +713,24 @@ MathJax = {
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Raumdiagonale im Quader — mit Skizze</span></div>
-  <p>Quader \(4 \times 3 \times 2\) cm. Gesucht: der Winkel zwischen der Raumdiagonale und der Grundfläche.</p>
+  <p>Ein Quader ist \(24\) cm breit, \(10\) cm tief und \(14\) cm hoch. Gesucht ist der Winkel \(\varphi\) zwischen der Raumdiagonale und der Grundfläche.</p>
   <ol class="aufg-liste">
     <li>Skizziere das Schrägbild und zeichne das rechtwinklige Hilfsdreieck ein (Bodendiagonale, Höhe, Raumdiagonale).</li>
-    <li>Berechne die Bodendiagonale.</li>
+    <li>Berechne die Bodendiagonale. Ist \(\varphi\) also grösser oder kleiner als \(45°\)?</li>
     <li>Berechne den Winkel (zwei Dezimalen).</li>
   </ol>
-  <div class="eingabe-row"><label>Bodendiagonale =&nbsp;</label><input type="text" id="a5-1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a5-1', 5, 0.01, 'cm')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Bodendiagonale =&nbsp;</label><input type="text" id="a5-1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a5-1', 26, 0.01, 'cm')">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>φ ≈&nbsp;</label><input type="text" id="a5-2" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a5-2', 21.8, 0.05, '°')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>φ ≈&nbsp;</label><input type="text" id="a5-2" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a5-2', 28.3, 0.05, '°')">Prüfen</button></div>
   <div class="cr" id="a5-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Hilfsdreieck: Bodendiagonale (Ankathete), Höhe 2 (Gegenkathete), Raumdiagonale (Hypotenuse).</li>
-        <li>\(\sqrt{16 + 9} = 5\) cm.</li>
-        <li>\(\tan\varphi = \tfrac{2}{5} \Rightarrow \varphi \approx 21.80°\) — flacher als beim Würfel (\(35.26°\)), plausibel: Der Quader ist niedrig und lang.</li>
+        <li>Hilfsdreieck \(ACG\): Bodendiagonale (Ankathete), Höhe \(14\) cm (Gegenkathete), Raumdiagonale (Hypotenuse). Zeichne es auch flach heraus, dort stimmen Längen und Winkel.<span style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0"><svg viewBox="0 0 216 160" style="width:216px;max-width:100%;background:#fff" role="img" aria-label="Quader im Schrägbild mit dem Dreieck ACG"><polygon points="22,132 192.7,110.1 192.7,23.3" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.10"/><line x1="43.9" y1="110.1" x2="22" y2="132" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="43.9" y1="110.1" x2="192.7" y2="110.1" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="43.9" y1="110.1" x2="43.9" y2="23.3" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="22" y1="132" x2="170.8" y2="132" stroke="#1c1a17" stroke-width="1.6"/><line x1="170.8" y1="132" x2="192.7" y2="110.1" stroke="#1c1a17" stroke-width="1.6"/><line x1="192.7" y1="110.1" x2="192.7" y2="23.3" stroke="#1c1a17" stroke-width="1.6"/><line x1="192.7" y1="23.3" x2="170.8" y2="45.2" stroke="#1c1a17" stroke-width="1.6"/><line x1="170.8" y1="45.2" x2="170.8" y2="132" stroke="#1c1a17" stroke-width="1.6"/><line x1="170.8" y1="45.2" x2="22" y2="45.2" stroke="#1c1a17" stroke-width="1.6"/><line x1="22" y1="45.2" x2="22" y2="132" stroke="#1c1a17" stroke-width="1.6"/><line x1="22" y1="45.2" x2="43.9" y2="23.3" stroke="#1c1a17" stroke-width="1.6"/><line x1="43.9" y1="23.3" x2="192.7" y2="23.3" stroke="#1c1a17" stroke-width="1.6"/><line x1="22" y1="132" x2="192.7" y2="110.1" stroke="#1a4f8a" stroke-width="2.4"/><line x1="192.7" y1="110.1" x2="192.7" y2="23.3" stroke="#b85c00" stroke-width="2.4"/><line x1="22" y1="132" x2="192.7" y2="23.3" stroke="#1f6b3a" stroke-width="2.4"/><text x="13" y="144" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="174.8" y="147" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">B</text><text x="202.7" y="120.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text><text x="52.9" y="106.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">D</text><text x="12" y="47.2" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">E</text><text x="161.8" y="39.2" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">F</text><text x="201.7" y="20.3" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">G</text><text x="37.9" y="17.3" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">H</text></svg><svg viewBox="226 0 204 160" style="width:204px;max-width:100%;background:#fff" role="img" aria-label="Dasselbe Dreieck in wahrer Form: Katheten 26 cm und 14 cm, Winkel φ bei A"><polygon points="246,132 407.2,132 407.2,45.2" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.10"/><line x1="246" y1="132" x2="407.2" y2="132" stroke="#1a4f8a" stroke-width="2.4"/><line x1="407.2" y1="132" x2="407.2" y2="45.2" stroke="#b85c00" stroke-width="2.4"/><line x1="246" y1="132" x2="407.2" y2="45.2" stroke="#1f6b3a" stroke-width="2.4"/><path d="M398.2 132L398.2 123L407.2 123" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M280 132A34 34 0 0 0 275.9 115.9" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><text x="292" y="124" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">φ</text><text x="326.6" y="148" text-anchor="middle" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">26</text><text x="400.2" y="92" text-anchor="end" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">14</text><text x="320.6" y="82.6" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">d</text><text x="238" y="138" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="415.2" y="142" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text><text x="415.2" y="45.2" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">G</text></svg></span></li>
+        <li>\(\sqrt{24^2 + 10^2} = \sqrt{676} = 26\) cm. Die Höhe ist kleiner als die Bodendiagonale, also ist \(\varphi \lt 45°\).</li>
+        <li>\(\tan\varphi = \tfrac{14}{26}\), also \(\varphi \approx 28.30°\). Kleiner als \(45°\) ✓</li>
       </ol>
     </div>
   </div>
@@ -688,10 +739,11 @@ MathJax = {
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Ebenenwinkel am Satteldach</span></div>
-  <p>Ein Satteldach: Grundriss-Breite \(6\) m, First mittig \(1.5\) m über der Traufhöhe. Gesucht sind zwei Ebenenwinkel — beide über den Querschnitt (Skizze!).</p>
+  <p>Ein Satteldach: Grundriss-Breite \(6\) m, First mittig \(1.5\) m über der Traufhöhe. Zeichne zuerst den Querschnitt senkrecht zum First.</p>
   <ol class="aufg-liste">
-    <li>Neigungswinkel einer Dachfläche gegen die Horizontalebene (zwei Dezimalen).</li>
-    <li>Firstwinkel zwischen den beiden Dachflächen (zwei Dezimalen).</li>
+    <li>Berechne den Neigungswinkel \(\varphi\) einer Dachfläche gegen die Horizontalebene (zwei Dezimalen).</li>
+    <li>Berechne den Firstwinkel \(\delta\), also den Winkel im Querschnitt oben am First (zwei Dezimalen).</li>
+    <li>Welchen Winkel bilden die beiden Dachebenen nach der Definition auf dieser Seite?</li>
   </ol>
   <div class="eingabe-row"><label>Neigung ≈&nbsp;</label><input type="text" id="a6-1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a6-1', 26.57, 0.05, '°')">Prüfen</button></div>
   <div class="cr" id="a6-1-cr"></div>
@@ -702,32 +754,61 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Im Querschnitt: \(\tan\varphi = \tfrac{1.5}{3} = 0.5 \Rightarrow \varphi \approx 26.57°\). (Beide Schenkel stehen senkrecht zur First-Schnittgeraden — genau die Ebenenwinkel-Definition.)</li>
-        <li>\(180° - 2 \cdot 26.57° \approx 126.87°\). Plausibel: stumpfer Winkel, flaches Dach.</li>
+        <li>Traufe und First sind parallel, der Querschnitt steht senkrecht zu beiden. Darum zeigt er die gesuchten Winkel.<svg viewBox="0 0 282 108" style="display:block;max-width:320px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Querschnitt des Dachs: Breite 6 m, Höhe 1.5 m, Neigungswinkel φ unten, Firstwinkel δ oben"><polygon points="26,82 254,82 140,25" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.08"/><line x1="26" y1="82" x2="254" y2="82" stroke="#1c1a17" stroke-width="1.6"/><line x1="26" y1="82" x2="140" y2="25" stroke="#1f6b3a" stroke-width="2.4"/><line x1="254" y1="82" x2="140" y2="25" stroke="#1f6b3a" stroke-width="2.4"/><line x1="140" y1="82" x2="140" y2="25" stroke="#b85c00" stroke-width="2.2"/><path d="M149 82L149 73L140 73" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M66 82A40 40 0 0 0 61.8 64.1" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><path d="M127.5 31.3A14 14 0 0 0 152.5 31.3" fill="none" stroke="#b85c00" stroke-width="1.6"/><text x="79" y="73" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">φ</text><text x="129" y="52" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">δ</text><text x="146" y="68" text-anchor="start" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">1.5</text><text x="83" y="98" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">3</text><text x="197" y="98" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">3</text></svg>\(\tan\varphi = \tfrac{1.5}{3} = 0.5\), also \(\varphi \approx 26.57°\).</li>
+        <li>\(\delta = 180° - 2\varphi \approx 126.87°\). Plausibel: Ein flaches Dach hat einen stumpfen Firstwinkel.</li>
+        <li>Der Winkel zwischen zwei Ebenen misst höchstens \(90°\): \(180° - \delta \approx 53.13°\).</li>
       </ol>
     </div>
   </div>
 </div>
 
 <!-- A7 (Vertiefung) -->
-<div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Der 30°-Würfel (FTB) <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Im Würfel \(ABCDEFGH\) (Boden \(ABCD\), \(E\) über \(A\)) sei die Diagonalebene \(ACE\) aufgespannt. Gesucht ist der Winkel \(\varphi\) zwischen dieser Ebene und der Flächendiagonale \(AF\) — das Beispiel aus dem FTB, ganz ohne Zahlen lösbar.</p>
+<div class="block block-aufg" style="margin-bottom:10px">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Eine Ecke vom Würfel abschneiden <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Ein Würfel \(ABCDEFGH\) (Boden \(ABCD\), \(E\) über \(A\)) hat die Kante \(6\) cm. In der Ecke \(G\) treffen sich die Kanten \(FG\), \(GH\) und \(CG\). Ihre Mitten heissen \(P\), \(Q\) und \(R\). Die Ebene \(PQR\) schneidet die Ecke ab.</p>
   <ol class="aufg-liste">
-    <li>Skizziere den Würfel; das Lot von \(F\) auf die Ebene trifft den Mittelpunkt \(M\) der Flächendiagonale \(FH\).</li>
-    <li>Begründe: \(FM = \tfrac{1}{2} FH = \tfrac{1}{2} AF\) (beide sind Flächendiagonalen, also gleich lang).</li>
-    <li>Berechne \(\varphi\) im rechtwinkligen Dreieck \(AFM\) mit \(\sin\varphi = \tfrac{FM}{AF}\).</li>
+    <li>Zeichne das Schrägbild mit der Schnittfigur. Welche Form hat sie am Würfel? Begründe.</li>
+    <li>Berechne ihre Seitenlänge (zwei Dezimalen).</li>
+    <li>Welchen Winkel \(\varphi\) bildet die Schnittebene mit der Deckfläche \(EFGH\) (zwei Dezimalen)?</li>
+    <li>Wie ändert sich \(\varphi\), wenn der Würfel doppelt so gross ist?</li>
   </ol>
-  <div class="eingabe-row"><label>φ =&nbsp;</label><input type="text" id="a7-1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a7-1', 30, 0.01, '°')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Seite ≈&nbsp;</label><input type="text" id="a7-1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a7-1', 4.24, 0.01, 'cm')">Prüfen</button></div>
   <div class="cr" id="a7-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>φ ≈&nbsp;</label><input type="text" id="a7-2" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a7-2', 54.74, 0.05, '°')">Prüfen</button></div>
+  <div class="cr" id="a7-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Skizze: Würfel mit Diagonalebene und eingezeichnetem Lot \(FM\) — der Winkel liegt zwischen \(AF\) und der Projektion \(AM\).</li>
-        <li>\(AF\) und \(FH\) sind beide Flächendiagonalen (\(a\sqrt{2}\)); \(M\) halbiert \(FH\), also \(FM = \tfrac{1}{2} AF\).</li>
-        <li>\(\sin\varphi = \dfrac{FM}{AF} = \dfrac{1}{2} \Rightarrow \varphi = 30°\) — exakt, ohne einen einzigen Zahlenwert: Die Skizze trägt den ganzen Beweis.</li>
+        <li>Ein gleichseitiges Dreieck. Jede Seite ist die Hypotenuse in einem rechtwinkligen Dreieck mit zwei halben Kanten als Katheten, also sind alle drei gleich lang. Im Schrägbild sieht man das nicht.<svg viewBox="0 0 245 240" style="display:block;max-width:270px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Schrägbild des Würfels; die Ebene durch die Kantenmitten P, Q und R schneidet bei G eine Ecke ab. N ist die Mitte von PQ"><line x1="76.9" y1="163.1" x2="26" y2="214" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="76.9" y1="163.1" x2="220.9" y2="163.1" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="76.9" y1="163.1" x2="76.9" y2="19.1" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="26" y1="214" x2="170" y2="214" stroke="#1c1a17" stroke-width="1.6"/><line x1="170" y1="214" x2="220.9" y2="163.1" stroke="#1c1a17" stroke-width="1.6"/><line x1="220.9" y1="163.1" x2="220.9" y2="19.1" stroke="#1c1a17" stroke-width="1.6"/><line x1="220.9" y1="19.1" x2="170" y2="70" stroke="#1c1a17" stroke-width="1.6"/><line x1="170" y1="70" x2="170" y2="214" stroke="#1c1a17" stroke-width="1.6"/><line x1="170" y1="70" x2="26" y2="70" stroke="#1c1a17" stroke-width="1.6"/><line x1="26" y1="70" x2="26" y2="214" stroke="#1c1a17" stroke-width="1.6"/><line x1="26" y1="70" x2="76.9" y2="19.1" stroke="#1c1a17" stroke-width="1.6"/><line x1="76.9" y1="19.1" x2="220.9" y2="19.1" stroke="#1c1a17" stroke-width="1.6"/><polygon points="195.5,44.5 148.9,19.1 220.9,91.1" fill="#b85c00" stroke="#b85c00" stroke-width="2" fill-opacity="0.16" stroke-linejoin="round"/><line x1="220.9" y1="19.1" x2="172.2" y2="31.8" stroke="#1a4f8a" stroke-width="2.2"/><line x1="172.2" y1="31.8" x2="220.9" y2="91.1" stroke="#1f6b3a" stroke-width="2.2"/><text x="17" y="226" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="174" y="229" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">B</text><text x="230.9" y="173.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text><text x="85.9" y="158.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">D</text><text x="16" y="72" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">E</text><text x="161" y="64" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">F</text><text x="229.9" y="16.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">G</text><text x="70.9" y="13.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">H</text><circle cx="195.5" cy="44.5" r="2.6" fill="#1c1a17"/><circle cx="148.9" cy="19.1" r="2.6" fill="#1c1a17"/><circle cx="220.9" cy="91.1" r="2.6" fill="#1c1a17"/><circle cx="172.2" cy="31.8" r="2.6" fill="#1f6b3a"/><text x="206.5" y="47.5" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">P</text><text x="148.9" y="11.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">Q</text><text x="230.9" y="96.1" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">R</text><text x="161.2" y="33.8" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">N</text></svg></li>
+        <li>\(\overline{PQ} = \sqrt{3^2 + 3^2} = 3\sqrt{2} \approx 4.24\) cm.</li>
+        <li>Die Schnittgerade ist \(PQ\), \(N\) ihre Mitte. \(NG\) und \(NR\) stehen senkrecht auf \(PQ\), denn die Dreiecke \(PGQ\) und \(PRQ\) sind gleichschenklig. \(\overline{NG}\) ist die halbe Diagonale eines Quadrats mit der Seite \(3\) cm, also \(\tfrac{3\sqrt{2}}{2}\) cm. Im Dreieck \(NGR\) liegt der rechte Winkel bei \(G\): \(\tan\varphi = 3 : \tfrac{3\sqrt{2}}{2} = \sqrt{2}\), also \(\varphi \approx 54.74°\).</li>
+        <li>Gar nicht. Alle Strecken werden doppelt so lang, ihr Verhältnis bleibt \(\sqrt{2}\).</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- A8 (Vertiefung) -->
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A8</span><span class="aufg-titel-text">Zylinder im Kegel <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Ein Kegel hat den Radius \(6\) cm und die Höhe \(9\) cm. Auf seiner Grundfläche steht in der Mitte ein Zylinder mit dem Radius \(2\) cm. Der obere Rand des Zylinders berührt den Kegelmantel.</p>
+  <ol class="aufg-liste">
+    <li>Zeichne den Achsenschnitt und beschrifte ihn.</li>
+    <li>Ist der Zylinder höher oder niedriger als \(4.5\) cm, die halbe Kegelhöhe? Entscheide an der Skizze, ohne zu rechnen.</li>
+    <li>Berechne die Höhe \(x\) des Zylinders. (Ähnliche Dreiecke: <a class="quer" href="../grundlagen/g5-2d-zentrische-streckung-aehnlichkeit.html">↗ 5.2d</a>)</li>
+  </ol>
+  <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a8-1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a8-1', 6, 0.01, 'cm')">Prüfen</button></div>
+  <div class="cr" id="a8-1-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a8')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a8">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>Der Kegel wird zum gleichschenkligen Dreieck, der Zylinder zum Rechteck.<svg viewBox="0 0 248 212" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Achsenschnitt: gleichschenkliges Dreieck mit Radius 6 und Höhe 9, darin das Rechteck des Zylinders mit Radius 2 und Höhe x"><line x1="16" y1="184" x2="232" y2="184" stroke="#1c1a17" stroke-width="1.6"/><line x1="16" y1="184" x2="124" y2="22" stroke="#1c1a17" stroke-width="1.6"/><line x1="232" y1="184" x2="124" y2="22" stroke="#1c1a17" stroke-width="1.6"/><polygon points="88,184 160,184 160,76 88,76" fill="#1a4f8a" stroke="#1a4f8a" stroke-width="2" fill-opacity="0.08" stroke-linejoin="round"/><polygon points="124,76 160,76 124,22" fill="#1f6b3a" stroke="none" stroke-width="0" fill-opacity="0.18"/><line x1="124" y1="8" x2="124" y2="192" stroke="#8a93a0" stroke-width="1.2" stroke-dasharray="8 3 2 3"/><line x1="124" y1="76" x2="160" y2="76" stroke="#b85c00" stroke-width="2.4"/><line x1="124" y1="184" x2="232" y2="184" stroke="#b85c00" stroke-width="2.4"/><path d="M131 76L131 69L124 69" fill="none" stroke="#8a93a0" stroke-width="1.3"/><text x="143" y="91" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">2</text><text x="196" y="200" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">6</text><text x="168" y="134" text-anchor="start" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">x</text><line x1="16" y1="184" x2="16" y2="22" stroke="#8a93a0" stroke-width="1.2"/><line x1="11" y1="184" x2="21" y2="184" stroke="#8a93a0" stroke-width="1.2"/><line x1="11" y1="22" x2="21" y2="22" stroke="#8a93a0" stroke-width="1.2"/><line x1="21" y1="22" x2="119" y2="22" stroke="#8a93a0" stroke-width="0.8" stroke-dasharray="2 3"/><text x="22" y="103" text-anchor="start" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">9</text><text x="133" y="24" text-anchor="start" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">S</text></svg></li>
+        <li>Auf halber Höhe ist der Kegel noch halb so breit, sein Radius also \(3\) cm. Der Zylinder ist schmaler und reicht darum höher: \(x \gt 4.5\) cm.</li>
+        <li>Das kleine Dreieck über dem Zylinder und das halbe grosse Dreieck sind ähnlich: \(\dfrac{9 - x}{2} = \dfrac{9}{6}\). Daraus folgt \(9 - x = 3\), also \(x = 6\) cm. Das passt zur Schätzung ✓</li>
       </ol>
     </div>
   </div>
@@ -739,17 +820,18 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Erst die <strong>Skizze</strong>, dann die Rechnung: Das <strong>Schrägbild</strong> (Front wahr, Tiefenkanten mit \(\alpha\) und \(q\)) zeigt Strecken und Winkel im Körper, das <strong>Netz</strong> zeigt die Flächen unverzerrt. Im Raum gibt es neue Lagen (<strong>windschief</strong>, Durchstosspunkt, Schnittgerade) und definierte <strong>Raumwinkel</strong>: Gerade–Ebene über die Projektion, Ebene–Ebene senkrecht zur Schnittgeraden. Und jedes Resultat durchläuft den <strong>Plausibilitäts-Check</strong>: Überschlag, Grössenordnung, Einheiten, Grenzfälle — die Skizze liefert die Schranken.</p>
+  <p>Erst die <strong>Skizze</strong>, dann die Rechnung: Im <strong>Schrägbild</strong> (Front wahr, Tiefenkanten mit \(\alpha\) und \(q\), verdeckte Kanten gestrichelt) findest du das rechtwinklige Dreieck im Körper. Das <strong>Netz</strong> zeigt alle Flächen in wahrer Grösse. Im Raum gibt es neue Lagen (<strong>windschief</strong>, Durchstosspunkt, Schnittgerade). <strong>Winkel</strong> misst du zwischen Gerade und Ebene zur Projektion, zwischen zwei Ebenen senkrecht zur Schnittgeraden. Am Schluss prüfst du jedes Resultat auf <strong>Plausibilität</strong>: Schranken aus der Skizze, Grössenordnung, Einheit, Grenzfälle.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
   <thead><tr><th>Werkzeug</th><th>Kernregel</th></tr></thead>
   <tbody>
-    <tr><td style="font-family:var(--sans);text-align:left">Schrägbild</td><td style="text-align:left;font-family:var(--sans)">Front wahr; Tiefenkanten \(\times\, q\) unter \(\alpha\) (\(45°/\tfrac{1}{2}\) oder \(30°/\tfrac{1}{3}\))</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Netz</td><td style="text-align:left;font-family:var(--sans)">alle Flächen unverzerrt — Basis der Oberflächenrechnung</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Schrägbild</td><td style="text-align:left;font-family:var(--sans)">Front wahr; Tiefenkanten mal \(q\) unter \(\alpha\) (\(45°\) mit \(\tfrac{1}{2}\) oder \(30°\) mit \(\tfrac{1}{3}\)); Verdecktes gestrichelt</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Netz</td><td style="text-align:left;font-family:var(--sans)">alle Flächen in wahrer Grösse; für Oberfläche und kürzeste Wege</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Achsenschnitt</td><td style="text-align:left;font-family:var(--sans)">runde Körper: Radius und Höhe in wahrer Grösse</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Lagen im Raum</td><td style="text-align:left;font-family:var(--sans)">Geraden: auch windschief · Ebenen: Schnittgerade</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Winkel Gerade–Ebene</td><td style="text-align:left;font-family:var(--sans)">zur senkrechten Projektion («Schatten»)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Winkel Ebene–Ebene</td><td style="text-align:left;font-family:var(--sans)">Senkrechte zur Schnittgeraden in beiden Ebenen</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Winkel Gerade–Ebene</td><td style="text-align:left;font-family:var(--sans)">zur senkrechten Projektion («Schatten»); Lotgerade \(90°\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Winkel Ebene–Ebene</td><td style="text-align:left;font-family:var(--sans)">Senkrechte zur Schnittgeraden in beiden Ebenen; höchstens \(90°\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Plausibilität</td><td style="text-align:left;font-family:var(--sans)">Überschlag · Schranken aus der Skizze · Einheiten · Grenzfälle</td></tr>
   </tbody>
 </table>
@@ -883,15 +965,19 @@ function updateSB(){
   const dx = 4 * q * sk * Math.cos(rad), dy = 4 * q * sk * Math.sin(rad);
   const x0 = 46, y0 = H - 40;
   const bw = 5 * sk, bh = 3 * sk;
-  // hintere Fläche gestrichelt
-  ctx.strokeStyle = '#b85c00'; ctx.lineWidth = 1.6; ctx.setLineDash([5, 4]);
-  ctx.strokeRect(x0 + dx, y0 - bh - dy, bw, bh);
-  ctx.setLineDash([]);
-  // Tiefenkanten
-  ctx.strokeStyle = '#b85c00'; ctx.lineWidth = 2;
-  [[x0, y0], [x0 + bw, y0], [x0, y0 - bh], [x0 + bw, y0 - bh]].forEach(([x, y]) => {
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx, y - dy); ctx.stroke();
-  });
+  const kante = (x1, y1, x2, y2, farbe, dicke, verdeckt) => {
+    ctx.strokeStyle = farbe; ctx.lineWidth = dicke; ctx.setLineDash(verdeckt ? [5, 4] : []);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+  };
+  // Rückseite: parallel zur Bildebene, also blau wie die Front; verdeckt sind unten und links
+  const hx = x0 + dx, hy = y0 - dy;
+  kante(hx, hy, hx + bw, hy, '#1a4f8a', 1.4, true);
+  kante(hx, hy, hx, hy - bh, '#1a4f8a', 1.4, true);
+  kante(hx, hy - bh, hx + bw, hy - bh, '#1a4f8a', 1.8, false);
+  kante(hx + bw, hy, hx + bw, hy - bh, '#1a4f8a', 1.8, false);
+  // Tiefenkanten, die hinter der Front liegende gestrichelt
+  [[x0, y0, true], [x0 + bw, y0, false], [x0, y0 - bh, false], [x0 + bw, y0 - bh, false]].forEach(([x, y, v]) =>
+    kante(x, y, x + dx, y - dy, '#b85c00', 2, v));
   // Frontfläche (wahre Grösse, blau)
   ctx.strokeStyle = '#1a4f8a'; ctx.lineWidth = 2.6; ctx.fillStyle = 'rgba(26,79,138,0.08)';
   ctx.fillRect(x0, y0 - bh, bw, bh);
@@ -899,12 +985,13 @@ function updateSB(){
   // Winkel-Bogen an der rechten unteren Ecke
   ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.arc(x0 + bw, y0, 24, -rad, 0); ctx.stroke();
+  kante(x0 + bw, y0, x0 + bw + 34, y0, '#9ca3af', 1, true);
   ctx.fillStyle = '#374151'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
-  ctx.fillText('α', x0 + bw + 27, y0 - 6);
+  ctx.fillText('α', x0 + bw + 38, y0 + 4);
   ctx.fillStyle = '#1a4f8a'; ctx.textAlign = 'center';
   ctx.fillText('Front: wahre Grösse', x0 + bw / 2, y0 + 22);
   ctx.fillStyle = '#b85c00';
-  beschriftung(ctx, 'Tiefe × q', x0 + bw + dx + 12, y0 - bh - dy / 2,
+  beschriftung(ctx, 'Tiefe · q', x0 + bw + dx + 12, y0 - bh - dy / 2,
                {align:'left', halo:true, W, H});
 }
 ['sb-a', 'sb-q'].forEach(id => document.getElementById(id).addEventListener('input', updateSB));
@@ -972,7 +1059,9 @@ function drawA1(){
     // Label nach aussen versetzen: von der Bildmitte weg
     const m = proj([0.5, 0.5, 0.5]);
     const dx = p[0] - m[0], dy = p[1] - m[1], L = Math.hypot(dx, dy) || 1;
-    ctx.fillText(n, p[0] + dx / L * 13, p[1] + dy / L * 13 + 4);
+    // F und D liegen im Bild innen: dort frei neben die Kanten setzen
+    const ab = { F: [-9, -8], D: [11, -6] }[n] || [dx / L * 13, dy / L * 13 + 4];
+    beschriftung(ctx, n, p[0] + ab[0], p[1] + ab[1], {align:'center', halo:true, W, H});
   });
   ctx.textAlign = 'left'; ctx.font = '11px JetBrains Mono, monospace';
   ctx.fillStyle = '#1a4f8a'; ctx.fillText(g.g1.join(''), 10, 18);
@@ -1047,12 +1136,12 @@ function drawRaumwinkel() {
   const mid = (P, Q) => [(proj(P)[0]+proj(Q)[0])/2, (proj(P)[1]+proj(Q)[1])/2];
   ctx.fillStyle = '#1a4f8a'; ctx.textAlign = 'center';
   const mAC = mid(Ae, Ce);
-  beschriftung(ctx, 'a√2 ≈ ' + d.toFixed(2), mAC[0], mAC[1] + 16, {align:'center', halo:true, W, H});
+  beschriftung(ctx, 'a√2 ≈ ' + d.toFixed(2), mAC[0], proj(Ae)[1] + 18, {align:'center', halo:true, W, H});
   ctx.fillStyle = '#b85c00'; ctx.textAlign = 'left';
   const mCG = mid(Ce, Ge); ctx.fillText('h = ' + h.toFixed(2), mCG[0] + 8, mCG[1] + 4);
   ctx.fillStyle = '#1f6b3a'; ctx.textAlign = 'right';
   const mAG = mid(Ae, Ge);
-  // Raumdiagonale klein d wie im Beispiel 3 — «D» ist auf dieser Seite eine Würfelecke
+  // Raumdiagonale klein d wie im Beispiel 4 — «D» ist auf dieser Seite eine Würfelecke
   beschriftung(ctx, 'd ' + gl(D) + ' ' + D.toFixed(2), mAG[0] - 6, mAG[1] - 6, {align:'right', halo:true, W, H});
   ctx.fillStyle = '#374151'; ctx.font = '11px JetBrains Mono, monospace'; ctx.textAlign = 'left';
   ctx.fillText('A', proj(Ae)[0] - 14, proj(Ae)[1] + 6);
@@ -1070,7 +1159,7 @@ function checkA1(ans){
   if(ans === g.sol){
     r.className = 'cr ok'; r.textContent = `✓ Richtig! Die Geraden sind ${g.sol}.`;
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Skizziere den Würfel: Schneiden sich die Geraden? Sind sie parallel? Wenn beides nein — windschief.';
+    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Gibt es einen gemeinsamen Punkt? Falls nicht: Zeigen die Geraden in die gleiche Richtung?';
   }
 }
 
@@ -1082,7 +1171,7 @@ function chkNum(id, target, tol, einheit){
   if(!isNaN(v) && Math.abs(v - target) <= tol){
     r.className = 'cr ok'; r.textContent = `✓ Richtig: ${target} ${einheit || ''}`.trim();
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. Skizze gemacht? Das rechtwinklige Hilfsdreieck liefert Katheten und Hypotenuse.';
+    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. Vergleiche mit deiner Skizze: Was ist gegeben, was gesucht? Stimmt die Rundung?';
   }
 }
 
