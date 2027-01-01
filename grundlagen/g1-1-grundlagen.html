@@ -207,7 +207,7 @@ MathJax = {
   font-family:var(--mono); font-size:0.78rem;
   padding:8px 12px; border-radius:7px;
   /* nowrap sprengte auf schmalen Viewports die Seitenbreite */
-  max-width:min(280px, calc(100vw - 32px)); box-shadow:var(--s);
+  width:max-content; max-width:min(280px, calc(100vw - 32px)); box-shadow:var(--s);
   opacity:0; pointer-events:none; transition:opacity 0.15s;
   z-index:50;
 }
@@ -219,6 +219,11 @@ MathJax = {
 .hi-stufe .hi-bsp ul { margin:0; padding:0; list-style:none; text-align:left; }
 .hi-stufe .hi-bsp li { padding:2px 0; }
 .hi-stufe:hover .hi-bsp { opacity:1; }
+/* Schmal: Stufen untereinander, damit die Beispiele nicht über den Rand laufen */
+@media (max-width:760px) {
+  .hierarchie { flex-direction:column; }
+  .hi-pfeil { transform:rotate(90deg); line-height:1; }
+}
 
 /* Term-Tabelle mit farbig markierter Hauptoperation */
 .hop-add { color:var(--gruen); font-weight:700; background:var(--gruen-hell); padding:0 4px; border-radius:3px; }
@@ -453,7 +458,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Die drei Werte bleiben für jedes \(x\) identisch — die Terme sind <strong>äquivalent</strong>. Die Form \(7 \cdot x + 5\) zeigt die Struktur direkt: zuletzt wird addiert, die Hauptoperation ist eine Summe.</div>
+        <div class="ah-text">Die drei Werte bleiben für jedes \(x\) identisch — die Terme sind <strong>äquivalent</strong>. Die Form \(7 \cdot x + 5\) zeigt die Struktur direkt: zuletzt wird addiert, die Hauptoperation ist die Addition und der Term eine Summe.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -487,7 +492,7 @@ MathJax = {
 
 <p>Diese Beobachtung ist der Kern des Kapitels: <strong>Bevor man rechnet, schaut man auf die Struktur</strong>. Eine Strukturanalyse beantwortet drei Fragen:</p>
 <ol style="margin:6px 0 12px 22px">
-  <li><strong>Was ist die Hauptoperation</strong> — eine Summe, ein Produkt, eine Potenz, ein Bruch?</li>
+  <li><strong>Was ist die Hauptoperation</strong> — ist der Term also eine Summe, ein Produkt, eine Potenz, ein Bruch?</li>
   <li><strong>Aus welchen Bausteinen</strong> ist der Term zusammengesetzt — Summanden, Faktoren, Basis und Exponent?</li>
   <li><strong>Welches Rechen- oder Umformgesetz</strong> passt zu dieser Struktur?</li>
 </ol>
@@ -501,8 +506,9 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Definition · Algebraischer Term</div>
-  <p>Ein <strong>algebraischer Term</strong> ist ein sinnvoll geschriebener Rechenausdruck aus <em>Zahlen</em>, <em>Variablen</em> und <em>Operationen</em>. Er liefert für jede Belegung der Variablen mit erlaubten Werten einen Zahlenwert.</p>
+  <p>Ein <strong>algebraischer Term</strong> ist ein sinnvoll geschriebener Rechenausdruck aus <em>Zahlen</em>, <em>Variablen</em>, <em>Operationen</em> und Klammern. Auch eine einzelne Zahl oder Variable ist ein Term. Er liefert für jede Belegung der Variablen mit erlaubten Werten einen Zahlenwert.</p>
   <p>Die <strong>Hauptoperation</strong> eines Terms ist diejenige Operation, die zuletzt ausgeführt wird, wenn man den Term Schritt für Schritt nach den Vorrangregeln auswertet.</p>
+  <p>Nach ihr heisst der ganze Term (<strong>Termart</strong>): Addition → Summe, Subtraktion → Differenz, Multiplikation → Produkt, Division → Quotient, Potenzieren → Potenz, Wurzelziehen → Wurzel.</p>
 </div>
 
 <table class="ftb-tabelle">
@@ -646,6 +652,15 @@ MathJax = {
   <p>Bevor du losrechnest, frage dich: <em>welche Operation wird zuletzt ausgeführt?</em> Das ist die <strong>Hauptoperation</strong> — sie bestimmt, mit welcher Regel du den Term umformen darfst. Beispiel: \(\,3 \cdot (x + 5) - x^2\) hat als Hauptoperation die <em>Subtraktion</em> (Strichrechnung bindet am schwächsten, Klammer und Potenz sind „weiter innen"). Eine Klammer-Auflösung in einem Summanden lässt den anderen unberührt.</p>
 </div>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel · Termwert berechnen, erlaubte Werte erkennen</div>
+  <p>Gegeben ist \(T(x) = \dfrac{x^2 - 3 \cdot x}{x + 2}\). Berechne \(T(-4)\) und \(T(-2)\).</p>
+  <p>Negative Zahlen in Klammern einsetzen, dann Zähler und Nenner für sich auswerten:</p>
+  \[ T(-4) = \dfrac{(-4)^2 - 3 \cdot (-4)}{-4 + 2} = \dfrac{16 + 12}{-2} = -14 \]
+  <p>Für \(x = -2\) ist der Nenner \(-2 + 2 = 0\). Durch null kann man nicht teilen: \(T(-2)\) ist <strong>nicht definiert</strong>. Erlaubt sind alle reellen Zahlen ausser \(-2\), kurz \(D = \mathbb{R} \setminus \{-2\}\).</p>
+  <p>Ob es Einschränkungen gibt, zeigt die Struktur: Ein Nenner darf nicht null sein, unter einer Quadratwurzel darf keine negative Zahl stehen. In \(\sqrt{x - 1}\) ist darum nur \(x \geq 1\) erlaubt, in \((x - 1) \cdot (x + 2)\) jede Zahl. Mehr dazu in <a class="quer" href="g1-3-algebraische-terme.html">1.3</a> und <a class="quer" href="g3-1-grundlagen.html#bereiche">3.1</a>.</p>
+</div>
+
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufige Fehler bei der Hierarchie</div>
   <p><strong>Punkt vor Strich vergessen:</strong> \(2 + 3 \cdot 4\) ist <em>nicht</em> \((2 + 3) \cdot 4\). Richtig: erst \(3 \cdot 4 = 12\), dann \(2 + 12 = 14\). Wer Klammer setzt, wo keine steht, ändert das Resultat (hier von 14 auf 20).</p>
@@ -747,7 +762,7 @@ MathJax = {
 
 <h2 id="theorie">Rechengesetze für Umformungen</h2>
 
-<p>Die Strukturanalyse zeigt, <em>welches</em> Rechengesetz auf einen Term passt. Drei Gesetze stehen im Zentrum. Probiere die Gesetze mit konkreten Zahlen aus — würfle neue Werte für \(a, b, c \in \{-10, \dots, 10\}\) und beobachte, dass linke und rechte Seite tatsächlich denselben Wert liefern.</p>
+<p>Die Strukturanalyse zeigt, <em>welches</em> Rechengesetz auf einen Term passt. Drei Gesetze stehen im Zentrum. Probiere die Gesetze mit konkreten Zahlen aus — würfle neue ganze Zahlen zwischen \(-10\) und \(10\) (ohne \(0\)) und beobachte, dass linke und rechte Seite tatsächlich denselben Wert liefern.</p>
 
 <div class="wuerfel-box" id="wb-kommutativ">
   <div class="wuerfel-row">
@@ -809,7 +824,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Das Distributivgesetz ist die Flächenformel für ein zerschnittenes Rechteck: \(a \cdot (b + c)\) ist derselbe Inhalt wie \(a \cdot b + a \cdot c\). Bei <strong>zwei</strong> Klammern entstehen \(2 \cdot 2 = 4\) Teilflächen — jeder Summand der einen Klammer trifft jeden der anderen. Genau daraus werden später die binomischen Formeln.</div>
+        <div class="ah-text">Das Distributivgesetz ist die Flächenformel für ein zerschnittenes Rechteck: \(a \cdot (b + c)\) ist derselbe Inhalt wie \(a \cdot b + a \cdot c\). Bei <strong>zwei</strong> Klammern entstehen \(2 \cdot 2 = 4\) Teilflächen — jeder Summand der einen Klammer trifft jeden der anderen. Das Bild zeigt es für positive Zahlen, das Gesetz gilt für alle reellen Zahlen. Genau daraus werden später die binomischen Formeln.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -850,15 +865,15 @@ MathJax = {
         <div class="legende-zeile"><span class="lab">grosses Rechteck</span><span class="val" id="leg-dmGanz">18</span></div>
         <div class="legende-zeile"><span class="lab">Summe der Teile</span><span class="val" id="leg-dmTeile">18</span></div>
       </div>
-      <div class="erklaerung" id="dm-erkl">Ein Rechteck, zwei Schnitte — der Inhalt bleibt gleich. Das ist das Distributivgesetz.</div>
+      <div class="erklaerung" id="dm-erkl">Ein Rechteck, ein Schnitt — der Inhalt bleibt gleich. Das ist das Distributivgesetz.</div>
     </div>
   </div>
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Wichtig — Kommutativ und Assoziativ nur für Addition und Multiplikation</div>
-  <p>Diese beiden Gesetze gelten <em>nur</em> für Addition und Multiplikation, <em>nicht</em> für Subtraktion und Division. Die Subtraktion ist nicht kommutativ (\(5 - 2 = 3\), aber \(2 - 5 = -3\)) und nicht assoziativ.</p>
-  <p><strong>Trick:</strong> Schreibe die Subtraktion als Addition einer negativen Zahl — danach gelten die Gesetze wieder. Beispiel: \(5 - 2 = 5 + (-2)\). Auf <em>diese</em> Addition darf das Kommutativgesetz angewandt werden:</p>
+  <p>Diese beiden Gesetze gelten <em>nur</em> für Addition und Multiplikation, <em>nicht</em> für Subtraktion und Division. Die Subtraktion ist nicht kommutativ (\(5 - 2 = 3\), aber \(2 - 5 = -3\)) und nicht assoziativ (\((8 - 3) - 2 = 3\), aber \(8 - (3 - 2) = 7\)). Für die Division gilt dasselbe: \(6 : 2 = 3\), aber \(2 : 6 = \tfrac{1}{3}\).</p>
+  <p><strong>Trick:</strong> Schreibe die Subtraktion als Addition der Gegenzahl — danach gelten die Gesetze wieder. Beispiel: \(5 - 2 = 5 + (-2)\). Auf <em>diese</em> Addition darf das Kommutativgesetz angewandt werden:</p>
   \[ 5 + (-2) \;=\; (-2) + 5 \;=\; 3. \]
   <p>So lassen sich Summanden in beliebiger Reihenfolge zusammenfassen, sobald die Differenz in eine Summe (mit Vorzeichen) umgeschrieben ist.</p>
 </div>
@@ -866,7 +881,7 @@ MathJax = {
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel · Distributivgesetz nach Struktur einsetzen</div>
   <p>Vereinfache \(4 \cdot (3 + x) - 2 \cdot (5 - x)\).</p>
-  <p>Strukturanalyse: Hauptoperation ist <em>Differenz</em>. Minuend und Subtrahend sind beide <em>Produkte</em> mit Klammer. Auf jedes Produkt das Distributivgesetz anwenden:</p>
+  <p>Strukturanalyse: Hauptoperation ist die <em>Subtraktion</em>, der Term ist eine Differenz. Minuend und Subtrahend sind beide <em>Produkte</em> mit Klammer. Auf jedes Produkt das Distributivgesetz anwenden. Es gilt auch für Differenzen: \(a \cdot (b - c) = a \cdot b - a \cdot c\).</p>
   \[ 4 \cdot 3 + 4 \cdot x - (2 \cdot 5 - 2 \cdot x) = 12 + 4x - 10 + 2x = 2 + 6x. \]
   <p>Beachte das Vorzeichen: das Minus vor der zweiten Klammer kehrt jedes Vorzeichen darin um.</p>
 </div>
@@ -907,8 +922,8 @@ MathJax = {
         <li><em>Multiplikation</em> der beiden Klammerfaktoren</li>
         <li><em>Division</em> (Bruch)</li>
         <li><em>Addition</em> (Summanden \(2x^3\) und 1)</li>
-        <li><em>Wurzel</em> (Stufe 2 vor allem darunter)</li>
-        <li><em>Negation einer Potenz</em>: erst quadrieren, dann Vorzeichen-Wechsel — also Multiplikation mit \(-1\)</li>
+        <li><em>Wurzel</em>: Der Wurzelstrich wirkt wie eine Klammer, zuerst wird \(x + 4\) gerechnet</li>
+        <li><em>Negation einer Potenz</em>: erst die Klammer, dann quadrieren, zuletzt das Vorzeichen wechseln — also Multiplikation mit \(-1\)</li>
       </ol>
     </div>
   </div>
@@ -918,7 +933,7 @@ MathJax = {
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Bausteine benennen</span></div>
 
-  <p>Schreibe Hauptoperation, Summanden bzw. Faktoren auf. Achte besonders auf Vorzeichen.</p>
+  <p>Schreibe zu jedem Term die Hauptoperation und die Bausteine auf (Summanden, Faktoren, Zähler und Nenner). Achte besonders auf Vorzeichen. Zeichne zu \(T_1\) auch den Strukturbaum und gib an, für welche \(x\) der Term \(T_3\) nicht definiert ist.</p>
   <ol class="aufg-liste">
   <li>\(T_1 = 5 \cdot x^2 - 3 \cdot x + 7\)</li>
   <li>\(T_2 = (a + b) \cdot (a - b)\)</li>
@@ -929,9 +944,9 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>Hauptoperation = <em>Addition / Subtraktion</em>; drei Summanden: \(+5x^2,\;-3x,\;+7\).</li>
-        <li>Hauptoperation = <em>Multiplikation</em>; zwei Faktoren \(a+b\) und \(a-b\). (Beide Faktoren sind selber Summen.)</li>
-        <li>Hauptoperation = <em>Division</em>; Zähler \(2x+3\) ist eine Summe, Nenner \(x^2-1\) ist eine Differenz aus Quadrat und 1.</li>
+        <li>Hauptoperation = <em>Addition</em>: Von links nach rechts gerechnet kommt \(+\,7\) zuletzt. Als Summe gelesen hat der Term drei Summanden: \(5x^2\), \(-3x\) und \(7\).<br>Strukturbaum: zuoberst \(+\), darunter links \(-\) und rechts \(7\). Unter dem \(-\) stehen die Produkte \(5 \cdot x^2\) und \(3 \cdot x\). Zur Kontrolle oben im <a href="#anim-strukturbaum">Strukturbaum</a> <code>5*x^2-3*x+7</code> eingeben.</li>
+        <li>Hauptoperation = <em>Multiplikation</em>; zwei Faktoren \(a+b\) und \(a-b\). (Der erste Faktor ist eine Summe, der zweite eine Differenz.)</li>
+        <li>Hauptoperation = <em>Division</em>; Zähler \(2x+3\) ist eine Summe, Nenner \(x^2-1\) ist eine Differenz aus \(x^2\) und \(1\). Der Nenner ist null für \(x = 1\) und für \(x = -1\), dort ist \(T_3\) nicht definiert.</li>
       </ol>
     </div>
   </div>
@@ -983,6 +998,9 @@ MathJax = {
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
+      <p><strong>Ausklammern:</strong> Der grösste gemeinsame Faktor von \(6x^2\) und \(9x\) ist \(3x\).</p>
+      \[ 6x^2 + 9x = 3x \cdot 2x + 3x \cdot 3 = 3x \cdot (2x + 3) \]
+      <p>Vorher ist die Hauptoperation die <em>Addition</em> (Summe), nachher die <em>Multiplikation</em> (Produkt).</p>
       <p><strong>Wozu ausklammern?</strong> Ein Strukturwechsel von Summe zu Produkt eröffnet neue Werkzeuge. Zwei wichtige Anwendungen:</p>
       <ul style="margin:5px 0 10px 22px">
         <li><em>Gleichung lösen:</em> Aus dem Produkt \(3x \cdot (2x+3) = 0\) liest man direkt zwei Lösungen ab (Satz vom Nullprodukt).</li>
@@ -1012,7 +1030,7 @@ MathJax = {
 
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Fehler in fremden Rechnungen finden <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Drei Lernende berechnen denselben Term \(T = -3^2 + 2 \cdot (5 - 1)^2\) für sich — höchstens eine der drei Rechnungen kann stimmen. Lies jede Rechnung sorgfältig — finde den Fehler, benenne die verletzte Regel und korrigiere.</p>
+  <p>Drei Lernende berechnen denselben Term \(T = -3^2 + 2 \cdot (5 - 1)^2\) für sich. Die Resultate sind nicht alle gleich, also steckt mindestens ein Fehler darin. Lies jede Rechnung Schritt für Schritt.</p>
   <ul>
     <li><strong>Anna:</strong> \(-3^2 + 2 \cdot (5-1)^2 = 9 + 2 \cdot 4^2 = 9 + 2 \cdot 16 = 9 + 32 = 41\)</li>
     <li><strong>Bruno:</strong> \(-3^2 + 2 \cdot (5-1)^2 = -9 + (2 \cdot 4)^2 = -9 + 64 = 55\)</li>
@@ -1020,7 +1038,7 @@ MathJax = {
   </ul>
 <ol class="aufg-liste">
   <li>Wer hat richtig gerechnet?</li>
-  <li>Identifiziere bei den falschen Rechnungen den ersten Fehler-Schritt und benenne die verletzte Regel.</li>
+  <li>Identifiziere bei den falschen Rechnungen den ersten Fehler-Schritt und benenne die verletzte Regel. Wie lautet das richtige Resultat?</li>
   <li>Welcher Term wäre statt \(-3^2\) gemeint, wenn man tatsächlich \(+9\) als Resultat erhalten wollte?</li>
 </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g1-1-a7')">▶ Lösung</button>
@@ -1203,7 +1221,7 @@ const KL_AUFG = [
   { term:'\\( 5 + 2 \\cdot x \\)',         opt:['Addition','Multiplikation','Subtraktion','Potenz'], ok:0, hint:'Punkt vor Strich \u2192 erst \\(2 \\cdot x\\), dann + 5. Hauptop. = Addition.' },
   { term:'\\( (x - 3)^2 \\)',              opt:['Subtraktion','Multiplikation','Potenz','Wurzel'],   ok:2, hint:'Klammer wird zur Basis, dann hoch 2. Hauptop. = Potenz.' },
   { term:'\\( \\dfrac{a + b}{a - b} \\)',  opt:['Addition','Subtraktion','Division','Multiplikation'], ok:2, hint:'Bruch = Division. Z\u00e4hler und Nenner sind je eine Summe bzw. Differenz, aber zuletzt wird dividiert.' },
-  { term:'\\( -2 \\cdot x^3 \\)',          opt:['Negation','Multiplikation','Potenz','Subtraktion'], ok:1, hint:'Erst \\(x^3\\), dann mal \\(-2\\). Hauptop. = Multiplikation.' },
+  { term:'\\( -2 \\cdot x^3 \\)',          opt:['Negation','Multiplikation','Potenz','Subtraktion'], ok:1, hint:'Erst \\(x^3\\), dann mal \\(-2\\). Das Minus gehört zum Faktor \\(-2\\). Hauptop. = Multiplikation.' },
   { term:'\\( \\sqrt{x^2 + 9} \\)',         opt:['Addition','Potenz','Wurzel','Multiplikation'],     ok:2, hint:'Wurzel ist die letzte Operation. Argument ist eine Summe.' },
   { term:'\\( 7 - 4 \\cdot (x + 1) \\)',   opt:['Subtraktion','Multiplikation','Addition','Klammer'],ok:0, hint:'Erst Klammer, dann mal 4, zuletzt 7 minus alles. Hauptop. = Subtraktion.' }
 ];
@@ -1236,6 +1254,7 @@ function checkKl(i, j) {
     fb.className = 'kl-feedback err';
     fb.textContent = `\u2717 Nicht ganz. ${a.hint}`;
   }
+  mjTypeset([fb]).catch(()=>{});
 }
 
 function checkA4() {
@@ -1690,13 +1709,13 @@ function sbToTex(ast) {
 /* Beschreibung der Hauptoperation eines AST-Knotens */
 function sbHauptop(ast) {
   switch (ast.typ) {
-    case 'sum':  return { name:'Summe',         klasse:'haupt',   bauteile:[['Summand 1', ast.links], ['Summand 2', ast.rechts]] };
-    case 'sub':  return { name:'Differenz',     klasse:'haupt',   bauteile:[['Minuend',   ast.links], ['Subtrahend', ast.rechts]] };
-    case 'mul':  return { name:'Produkt',       klasse:'haupt',   bauteile:[['Faktor 1',  ast.links], ['Faktor 2',   ast.rechts]] };
-    case 'div':  return { name:'Quotient',      klasse:'haupt',   bauteile:[['Zähler',    ast.links], ['Nenner',     ast.rechts]] };
-    case 'pow':  return { name:'Potenz',        klasse:'haupt',   bauteile:[['Basis',     ast.links], ['Exponent',   ast.rechts]] };
+    case 'sum':  return { name:'Addition',      klasse:'haupt',   bauteile:[['Summand 1', ast.links], ['Summand 2', ast.rechts]] };
+    case 'sub':  return { name:'Subtraktion',   klasse:'haupt',   bauteile:[['Minuend',   ast.links], ['Subtrahend', ast.rechts]] };
+    case 'mul':  return { name:'Multiplikation', klasse:'haupt',   bauteile:[['Faktor 1',  ast.links], ['Faktor 2',   ast.rechts]] };
+    case 'div':  return { name:'Division',      klasse:'haupt',   bauteile:[['Zähler',    ast.links], ['Nenner',     ast.rechts]] };
+    case 'pow':  return { name:'Potenzieren',   klasse:'haupt',   bauteile:[['Basis',     ast.links], ['Exponent',   ast.rechts]] };
     case 'neg':  return { name:'Negation',      klasse:'haupt',   bauteile:[['Argument',  ast.kind]] };
-    case 'sqrt': return { name:'Wurzel',        klasse:'haupt',   bauteile:[['Radikand',  ast.kind]] };
+    case 'sqrt': return { name:'Wurzelziehen',  klasse:'haupt',   bauteile:[['Radikand',  ast.kind]] };
     case 'num':  return null;
     case 'var':  return null;
   }
@@ -1760,6 +1779,7 @@ function sbBaumHtml(ast) {
     html += `<span class="term-tag">Hauptoperation</span>`;
     html += `<span class="baum-pfeil">→</span>`;
     html += `<span class="term-box haupt">${hop.name}</span>`;
+    html += `<span class="term-tag">${ast.typ === 'neg' ? '— Vorzeichenwechsel' : sbBeschreibung(ast)}</span>`;
     html += `</div>`;
     for (const [unterRolle, unterAst] of hop.bauteile) {
       html += sbRender(unterAst, unterRolle, 1, 4);
