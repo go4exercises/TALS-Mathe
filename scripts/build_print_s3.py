@@ -5465,50 +5465,141 @@ O_SERIE = (
 #  s4-3d  EBENEN (ERGÄNZUNG TALS)
 # ═══════════════════════════════════════════════════════════════════
 
-P_HANDOUT = r'''
+P_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (2, 3, 4, 5, 6, 7, 8, 10, 12)}
+P_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
+
+def p_v(s):
+    r"""v{a; b; c} → Spaltenvektor in den Texten dieses Abschnitts."""
+    while (i := s.find('v{')) >= 0:
+        j = s.index('}', i)
+        s = s[:i] + r'\begin{pmatrix} ' + r' \\ '.join(x.strip() for x in s[i + 2:j].split(';')) + r' \end{pmatrix}' + s[j + 1:]
+    return s
+
+
+def p_aufspannen(breite):
+    """Ebene im Schrägbild mit Stützvektor, beiden Spannvektoren und dem Punkt P zu s = 2, t = 1.5."""
+    A, U, V, O = (88, 112), (46, 13), (40, -33), (26, 176)
+    Q = lambda s, t: (A[0] + s * U[0] + t * V[0], A[1] + s * U[1] + t * V[1])
+    ecken = [Q(-0.5, -0.55), Q(2.45, -0.55), Q(2.45, 1.95), Q(-0.5, 1.95)]
+    o = ['<polygon points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in ecken) + f'" fill="{M_BLAU}" fill-opacity="0.09" stroke="{M_BLAU}" stroke-width="1.2"/>']
+    P = Q(2, 1.5)
+    o += [m_linie(*Q(1, 0), *Q(2, 0), M_BLAU, 1.4, '5 4'), m_linie(*Q(2, 0), *P, M_ORANGE, 1.4, '5 4'),
+          m_linie(*Q(0, 1), *Q(0, 1.5), M_ORANGE, 1.4, '5 4'), m_linie(*Q(0, 1.5), *P, M_BLAU, 1.4, '5 4')]
+    o += [m_pfeil(*O, *A, M_GRAU, 1.8), m_pfeil(*O, *P, M_LILA, 1.8), m_pfeil(*A, *Q(1, 0), M_BLAU), m_pfeil(*A, *Q(0, 1), M_ORANGE)]
+    for (x, y), t, dx, dy, f in ((O, 'O', -9, 10, '#374151'), (A, 'A', -9, 2, '#374151'), (P, 'P', 10, -4, M_LILA)):
+        o += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" fill="{f}"/>', m_text(x + dx, y + dy, t, f, stil=' font-weight="700"')]
+    o += [m_name(A[0] + 34, A[1] + 1, 'u', M_BLAU), m_name(A[0] + 10, A[1] - 21, 'v', M_ORANGE),
+          m_text(ecken[1][0] - 13, ecken[1][1] - 9, 'E', M_BLAU, stil=' font-weight="700"')]
+    return m_svg(286, 190, o, 'Ausschnitt der Ebene E mit dem Stützpunkt A und den Spannvektoren u und v. Zum Punkt P führen von A aus zwei Schritte u und anderthalb Schritte v. '
+                 'Zwei weitere Pfeile führen vom Ursprung O zu A und zu P', breite)
+
+
+def p_auftreffen(breite):
+    """Gerade durch P(2|1|9) in Richtung (2; 3; -6): Treffpunkt S(5|5.5|0), Fusspunkt F(2|1|0), Winkel bei S."""
+    e, ox, oy = 21, 40, 224
+    X = lambda p: (ox + e * (p[0] + 0.42 * p[1]), oy - e * (p[2] + 0.34 * p[1]))
+    P, S, F = (2, 1, 9), (5, 5.5, 0), (2, 1, 0)
+    boden = [X(c) for c in ((0, 0, 0), (8, 0, 0), (8, 8, 0), (0, 8, 0))]
+    o = ['<polygon points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in boden) + f'" fill="{M_BLAU}" fill-opacity="0.09" stroke="none"/>']
+    for ende, n, dx, dy in (((8.6, 0, 0), 'x', 4, 14), ((0, 8.6, 0), 'y', -2, -6), ((0, 0, 9.6), 'z', -10, 5)):
+        b = X(ende)
+        o += [m_pfeil(*X((0, 0, 0)), *b, M_GRAU, 1.2), m_text(b[0] + dx, b[1] + dy, n, M_GRAU)]
+    p, s, f = X(P), X(S), X(F)
+    o += [m_linie(*p, *f, M_GRAU, 1.5, '5 4'), m_linie(*f, *s, M_GRUEN, 2)]
+    oben = X(tuple(a - 0.1 * b for a, b in zip(P, (3, 4.5, -9))))
+    o += [m_linie(*oben, *s, M_ORANGE, 2.4)]
+    # Winkel bei S: Bogen zwischen den Richtungen zu F und zu P
+    w1, w2 = math.atan2(f[1] - s[1], f[0] - s[0]), math.atan2(p[1] - s[1], p[0] - s[0])
+    w1, w2 = w1 % (2 * math.pi), w2 % (2 * math.pi)
+    r = 27
+    o += [f'<path d="M{s[0] + r * math.cos(w1):.1f} {s[1] + r * math.sin(w1):.1f}A{r} {r} 0 0 1 {s[0] + r * math.cos(w2):.1f} {s[1] + r * math.sin(w2):.1f}" fill="none" stroke="{M_LILA}" stroke-width="1.6"/>',
+          m_text(s[0] + 38 * math.cos((w1 + w2) / 2), s[1] + 38 * math.sin((w1 + w2) / 2) + 5, 'φ', M_LILA, stil=' font-weight="700"')]
+    # rechter Winkel bei F
+    a = X((2 + 0.33, 1 + 0.5, 0)); b = X((2 + 0.33, 1 + 0.5, 0.6)); c = X((2, 1, 0.6))
+    o += [f'<path d="M{a[0]:.1f} {a[1]:.1f}L{b[0]:.1f} {b[1]:.1f}L{c[0]:.1f} {c[1]:.1f}" fill="none" stroke="{M_GRAU}" stroke-width="1.2"/>']
+    for (x, y), t, dx, dy in ((p, 'P', 11, 1), (s, 'S', 11, 5), (f, 'F', -11, 1)):
+        o += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.2" fill="#374151"/>', m_text(x + dx, y + dy, t, stil=' font-weight="700"')]
+    o += [m_text(oben[0] + 9, oben[1] + 2, 'g', M_ORANGE, stil=' font-weight="700" font-style="italic"')]
+    return m_svg(296, 242, o, 'Die Gerade g durch P trifft die getönte x-y-Ebene in S. F liegt vertikal unter P in der Ebene. Im Dreieck PFS ist der Winkel bei F ein rechter, '
+                 'der Winkel φ liegt bei S zwischen g und der Strecke FS', breite)
+
+
+P_HANDOUT = p_v(r'''
   <h2>1. Parametergleichung der Ebene</h2>
-  <div class="block block-def">
-    <div class="block-titel">📘 Ebene</div>
-    <p>\( E:\ \vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \), \( s, t \in \mathbb{R} \) —
-    Stützpunkt \(A\), zwei <strong>nicht kollineare</strong> Spannvektoren. Aus drei Punkten
-    (echtes Dreieck): \( \vec{u} = \vec{AB} \), \( \vec{v} = \vec{AC} \).</p>
+  <div style="display:flex;gap:5mm;align-items:center;break-inside:avoid">
+    <div class="block block-def" style="flex:1">
+      <div class="block-titel">📘 Ebene</div>
+      <p style="text-align:center">\( E:\ \vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v}, \quad s, t \in \mathbb{R} \)</p>
+      <p>\(\vec{r}_A\) heisst Stützvektor, \(\vec{u}\) und \(\vec{v}\) heissen Spannvektoren. Sie dürfen <strong>nicht kollinear</strong>
+      sein, sonst entsteht nur eine Gerade. Zu einer Ebene gehören unendlich viele Gleichungen.</p>
+    </div>
+    <div>''' + p_aufspannen('66mm').strip() + r'''</div>
   </div>
-  <p><em>Hinweis: Teilgebiet 4.3d ist eine Ergänzung des TALS-Lehrmittels und kein
-  RLP-2030-Teilgebiet.</em></p>
-
-  <h2>2. Punktprobe</h2>
-  <p>Ansatz \( \vec{r}_P = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \): <strong>drei</strong>
-  Gleichungen, <strong>zwei</strong> Unbekannte — zwei bestimmen \(s\), \(t\), die dritte
-  <strong>testet</strong>.</p>
-
-  <h2>3. Gerade und Ebene</h2>
-  <p>Gleichsetzen gibt ein \( 3 \times 3 \)-System in \(r\) (Geraden-Parameter), \(s\), \(t\):</p>
   <table class="ftb-tabelle">
+    <thead><tr><th>Das legt genau eine Ebene fest</th><th>Spannvektoren</th></tr></thead>
     <tbody>
-      <tr><td class="li" style="width:35%">genau eine Lösung</td><td class="li"><strong>Durchstosspunkt</strong></td></tr>
-      <tr><td class="li">keine Lösung</td><td class="li">Gerade <strong>echt parallel</strong></td></tr>
-      <tr><td class="li">unendlich viele</td><td class="li">Gerade <strong>liegt in</strong> der Ebene</td></tr>
+      <tr><td class="li">drei Punkte \(A\), \(B\), \(C\), nicht auf einer Geraden</td><td class="li">\( \vec{u} = \vec{AB} \), \( \vec{v} = \vec{AC} \)</td></tr>
+      <tr><td class="li">eine Gerade und ein Punkt \(P\) neben ihr</td><td class="li">Richtung der Geraden und \( \vec{AP} \)</td></tr>
+      <tr><td class="li">zwei Geraden, die sich schneiden</td><td class="li">ihre beiden Richtungen</td></tr>
+      <tr><td class="li">zwei echt parallele Geraden</td><td class="li">eine Richtung und der Vektor von einem Stützpunkt zum anderen</td></tr>
+      <tr><td class="li">ein Punkt und eine parallele Ebene</td><td class="li">dieselben Spannvektoren</td></tr>
     </tbody>
   </table>
 
-  <h2>4. Zwei Ebenen</h2>
-  <p><strong>Identisch</strong>, <strong>echt parallel</strong> oder Schnitt in einer
-  <strong>Geraden</strong> — nie in nur einem Punkt. Test: Spannvektoren vergleichen, dann
-  Punktprobe.</p>
+  <h2>2. Punktprobe</h2>
+  <p>Liegt \(P\) in \(E\)? Der Ansatz \( \vec{r}_P = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \) gibt <strong>drei</strong> Gleichungen für
+  <strong>zwei</strong> Unbekannte. Zwei Gleichungen, aus denen \(s\) und \(t\) eindeutig folgen, bestimmen die Parameter. Die dritte ist der
+  <strong>Test</strong>.</p>
 
-  <h2>5. Flächen modellieren</h2>
-  <p>Dächer und Rampen sind Ebenen: Die Grundriss-Koordinaten legen \(s\), \(t\) fest; die
-  \(z\)-Gleichung liefert die Höhe. Beispiel Pultdach
-  \( \vec{r} = (0, 0, 4) + s\,(6, 0, 0) + t\,(0, 5, 2) \): Höhe \( z = 4 + 2t \) — die Neigung
-  steckt im Verhältnis der \(v\)-Komponenten.</p>
+  <h2>3. Gerade und Ebene</h2>
+  <p>Gleichsetzen gibt drei Gleichungen für \(r\) (Gerade), \(s\) und \(t\) (Ebene):</p>
+  <table class="ftb-tabelle">
+    <thead><tr><th>Lösungen</th><th>Lage</th><th>Richtung \(\vec{w}\) der Geraden</th></tr></thead>
+    <tbody>
+      <tr><td class="li">genau eine</td><td class="li">schneidend: <strong>Durchstosspunkt</strong></td><td class="li">nicht aus \(\vec{u}\), \(\vec{v}\) kombinierbar</td></tr>
+      <tr><td class="li">keine</td><td class="li"><strong>echt parallel</strong></td><td class="li">kombinierbar, Stützpunkt ausserhalb</td></tr>
+      <tr><td class="li">unendlich viele</td><td class="li">Gerade <strong>liegt in</strong> der Ebene</td><td class="li">kombinierbar, Stützpunkt in der Ebene</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Gerade und Koordinatenebene</h2>
+  <div style="display:flex;gap:5mm;align-items:center;break-inside:avoid">
+    <div style="flex:1">
+      <p>Ohne Gleichungssystem: In der \(x\)-\(y\)-Ebene ist \( z = 0 \), in der \(x\)-\(z\)-Ebene \( y = 0 \), in der \(y\)-\(z\)-Ebene
+      \( x = 0 \). Diese Zeile der Geradengleichung gibt den Parameter.</p>
+      <p><strong>Winkel zur \(x\)-\(y\)-Ebene</strong> zwischen der Geraden und ihrer senkrechten Projektion, mit dem Richtungsvektor \( \vec{w} \):</p>
+      <p style="text-align:center">\( \displaystyle \sin\varphi = \frac{|w_3|}{|\vec{w}|} \)</p>
+    </div>
+    <div>''' + p_auftreffen('58mm').strip() + r'''</div>
+  </div>
+
+  <h2>5. Zwei Ebenen</h2>
+  <p><strong>Identisch</strong>, <strong>echt parallel</strong> oder sie schneiden sich in einer <strong>Geraden</strong>, nie in nur einem Punkt.
+  Lassen sich beide Spannvektoren der einen Ebene aus denen der anderen kombinieren, sind die Ebenen parallel oder identisch, und die
+  Punktprobe entscheidet. Sonst gibt Gleichsetzen eine Beziehung zwischen zwei Parametern und damit die Gleichung der Schnittgeraden.</p>
+
+  <h2>6. Flächen modellieren</h2>
+  <p>Dächer, Rampen und Hänge sind Ausschnitte von Ebenen. Die Grundriss-Koordinaten \(x\) und \(y\) legen \(s\) und \(t\) fest, die dritte Zeile gibt
+  die Höhe \(z\). Der Bereich für \(s\) und \(t\), zum Beispiel \( 0 \leq s, t \leq 1 \), begrenzt die Fläche.</p>
+
+  <h2>7. Senkrecht zur Ebene</h2>
+  <p>Ein <strong>Normalenvektor</strong> \( \vec{n} \) steht senkrecht auf beiden Spannvektoren: \( \vec{n} \cdot \vec{u} = 0 \) und \( \vec{n} \cdot \vec{v} = 0 \). Seine Länge ist frei.</p>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:42%">Punkt im Abstand \(h\) senkrecht über oder unter \(A\)</td><td class="li">\( \vec{r}_S = \vec{r}_A \pm \dfrac{h}{|\vec{n}|} \cdot \vec{n} \), zwei Lösungen</td></tr>
+      <tr><td class="li">Winkel zwischen Gerade (Richtung \( \vec{w} \)) und Ebene</td><td class="li">\( \sin\varphi = \dfrac{|\vec{w} \cdot \vec{n}|}{|\vec{w}| \cdot |\vec{n}|} \)</td></tr>
+      <tr><td class="li">Winkel zwischen zwei Ebenen, höchstens \(90°\)</td><td class="li">\( \cos\varphi = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1| \cdot |\vec{n}_2|} \)</td></tr>
+    </tbody>
+  </table>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Ebene = Gerade mit zweitem Parameter. Punktprobe: zwei bestimmen, eine testet.
-    Durchstosspunkt: \( 3 \times 3 \)-System — 1/0/∞ Lösungen entscheiden die Lage.
-    Zwei Ebenen schneiden sich, wenn überhaupt, in einer Geraden.</p>
+    <p>Die Ebene hat zwei Parameter. Punktprobe: zwei Gleichungen bestimmen, eine testet. Gerade und Ebene: gleichsetzen,
+    die Anzahl Lösungen entscheidet über die Lage. Zwei Ebenen schneiden sich, wenn überhaupt, in einer Geraden.</p>
   </div>
-'''
+  <p><em>Hinweis: Das Teilgebiet 4.3d ist eine Ergänzung des TALS-Lehrmittels. Der RLP 2030 nennt in 4.3 keine Ebenengleichungen.</em></p>
+''')
 
 P_FORMELAUSZUG = r'''
   <h2>1. Parametergleichung</h2>
@@ -5516,168 +5607,233 @@ P_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Ebene</td><td>\( \vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \) (\( \vec{u}, \vec{v} \) nicht kollinear)</td></tr>
       <tr><td class="li">aus drei Punkten</td><td>\( \vec{u} = \vec{AB}, \quad \vec{v} = \vec{AC} \)</td></tr>
-      <tr><td class="li">Freiheitsgrade</td><td class="li">zwei Parameter — eine Fläche</td></tr>
+      <tr><td class="li">Koordinatenebenen</td><td class="li">\(x\)-\(y\)-Ebene: \( z = 0 \); \(x\)-\(z\)-Ebene: \( y = 0 \); \(y\)-\(z\)-Ebene: \( x = 0 \)</td></tr>
     </tbody>
   </table>
 
   <h2>2. Punktprobe</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Ansatz</td><td>\( \vec{r}_P = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \) — 3 Gleichungen, 2 Unbekannte</td></tr>
-      <tr><td class="li">Verfahren</td><td class="li">zwei Gleichungen bestimmen \(s\), \(t\) — die dritte testet</td></tr>
+      <tr><td class="li" style="width:35%">Ansatz</td><td>\( \vec{r}_P = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \): 3 Gleichungen, 2 Unbekannte</td></tr>
+      <tr><td class="li">Verfahren</td><td class="li">zwei Gleichungen bestimmen \(s\) und \(t\), die dritte testet</td></tr>
     </tbody>
   </table>
 
   <h2>3. Lagebeziehungen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Gerade–Ebene</td><td class="li">gleichsetzen (\(r\), \(s\), \(t\)): 1 Lösung = Durchstosspunkt · 0 = parallel · ∞ = enthalten</td></tr>
-      <tr><td class="li">Ebene–Ebene</td><td class="li">Schnittgerade · echt parallel · identisch</td></tr>
-      <tr><td class="li">Punkt–Ebene</td><td class="li">Punktprobe</td></tr>
+      <tr><td class="li" style="width:35%">Gerade und Ebene</td><td class="li">gleichsetzen (\(r\), \(s\), \(t\)): genau eine Lösung: Durchstosspunkt; keine: echt parallel; unendlich viele: Gerade liegt in der Ebene</td></tr>
+      <tr><td class="li">zwei Ebenen</td><td class="li">Schnittgerade, echt parallel oder identisch</td></tr>
+      <tr><td class="li">Punkt und Ebene</td><td class="li">Punktprobe</td></tr>
     </tbody>
   </table>
 
   <h2>4. Höhen über dem Grundriss</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Vorgehen</td><td class="li">\(x\)-, \(y\)-Gleichung → \(s\), \(t\) → in \(z\)-Gleichung einsetzen</td></tr>
-      <tr><td class="li">Neigung</td><td class="li">Verhältnis der Spannvektor-Komponenten (z.B. \( 2 : 5 \))</td></tr>
+      <tr><td class="li" style="width:35%">Vorgehen</td><td class="li">\(x\)- und \(y\)-Gleichung geben \(s\) und \(t\), die \(z\)-Gleichung gibt die Höhe</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Senkrecht zur Ebene</h2>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:35%">Normalenvektor</td><td>\( \vec{n} \cdot \vec{u} = 0, \quad \vec{n} \cdot \vec{v} = 0 \)</td></tr>
+      <tr><td class="li">Winkel Gerade und Ebene</td><td>\( \sin\varphi = \dfrac{|\vec{w} \cdot \vec{n}|}{|\vec{w}| \cdot |\vec{n}|} \), zur \(x\)-\(y\)-Ebene \( \sin\varphi = \dfrac{|w_3|}{|\vec{w}|} \)</td></tr>
+      <tr><td class="li">Winkel zwischen zwei Ebenen</td><td>\( \cos\varphi = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1| \cdot |\vec{n}_2|} \)</td></tr>
     </tbody>
   </table>
 '''
 
-P_TDS = (
-    A_TDS_INTRO
-    + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
-    <div class="lueckentext">
-      Eine Ebene braucht <span class="lueck"></span> Parameter und zwei nicht<br>
-      <span class="lueck"></span> Spannvektoren. Zwei Ebenen schneiden sich —<br>
-      wenn überhaupt — in einer <span class="lueck"></span>.
+P_TDS = p_v(
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>13 Aufgaben. Bearbeite alle in einem Zug, ohne in die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am
+    Ende. <strong>Hilfsmittel:</strong> Formelsammlung Promath, Taschenrechner nur für die Aufgaben 10 (b) und 13 (c).
+    <strong>Zeitvorgabe:</strong> ca. 80 Minuten.</p>
+  </div>
+'''
+    + '  <div class="gruppe-titel">Die Gleichung der Ebene</div>\n'
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <div class="lueckentext">
+      Die Gleichung einer Ebene hat <span class="lueck"></span> Parameter.<br>
+      Ihre Spannvektoren dürfen nicht <span class="lueck"></span> sein.<br>
+      Hier trifft eine Gerade die Ebene: <span class="lueck"></span>.<br>
+      Zwei Ebenen, die sich schneiden, haben eine <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Ebenenpunkte erzeugen', 1, r'''    <p>\( E:\ \vec{r} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + s\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix} \).
-    Berechne die Punkte für \( (s, t) = (0, 0) \), \( (1, 0) \) und \( (2, 1) \).</p>
-''' + LINS)
-    + aufg(3, 'Ebene aus drei Punkten', 2, r'''    <p>Stelle die Ebene durch \( A(0 \mid 0 \mid 1) \), \( B(2 \mid 0 \mid 1) \),
-    \( C(0 \mid 3 \mid 4) \) auf.</p>
-''' + LINS)
+    + aufg(2, 'Punkte berechnen', 1, r'''    <p>\( E:\ \vec{r} = v{0; 1; 2} + sv{2; 1; 0} + tv{-1; 0; 1} \)</p>
+    <p>Berechne die Punkte zu (a) \( s = 1,\ t = 2 \) &nbsp; (b) \( s = -1,\ t = 1 \) &nbsp; (c) \( s = \tfrac{1}{2},\ t = -2 \).</p>
+''' + P_LINS[3])
+    + aufg(3, 'Ebene aus drei Punkten', 2, r'''    <p>(a) Gib eine Gleichung der Ebene durch \( A(4 \mid 1 \mid -1) \), \( B(6 \mid 1 \mid 2) \) und \( C(4 \mid -2 \mid 0) \) an.</p>
+    <p>(b) Warum legen \(A\), \(B\) und \( D(8 \mid 1 \mid 5) \) keine eindeutige Ebene fest?</p>
+''' + P_LINS[5])
+    + aufg(4, 'Besondere Ebenen', 2, r'''    <p>(a) Gib eine Gleichung der \(x\)-\(y\)-Ebene an.</p>
+    <p>(b) Gib eine Gleichung der Ebene an, die durch \( P(5 \mid -2 \mid 4) \) geht und parallel zur \(x\)-\(z\)-Ebene ist.</p>
+    <p>(c) Beschreibe in Worten, wie diese Ebene liegt: \( \vec{r} = v{0; 0; 7} + sv{1; 1; 0} + tv{1; -1; 0} \)</p>
+''' + P_LINS[4])
+    + aufg(5, 'Wahr oder falsch?', 2, r'''    <p>Begründe jede Antwort.</p>
+    <p>(a) Liegen zwei Punkte einer Geraden in der Ebene, so liegt die ganze Gerade darin.<br>
+    (b) Eine Gerade und eine Ebene können windschief sein.<br>
+    (c) Mit einem anderen Stützpunkt beschreibt die Gleichung immer eine andere Ebene.<br>
+    (d) Zwei Ebenen, die zur gleichen Geraden parallel sind, sind auch zueinander parallel.</p>
+''' + P_LINS[6])
     + '  <div class="gruppe-titel">Punktprobe</div>\n'
-    + aufg(4, 'Punktprobe positiv', 2, r'''    <p>Liegt \( P(2 \mid 3 \mid 3) \) in \(E\) aus Aufgabe 2?</p>
-''' + LINS)
-    + aufg(5, 'Punktprobe negativ', 2, r'''    <p>Liegt \( Q(2 \mid 3 \mid 4) \) in \(E\) aus Aufgabe 2?</p>
-''' + LINS)
-    + aufg(6, 'Koordinatenebenen', 1, r'''    <p>Gib Parametergleichungen der \(x\)-\(y\)-Ebene und der \(x\)-\(z\)-Ebene an.</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Gerade und Ebene</div>\n'
-    + aufg(7, 'Durchstosspunkt', 3, r'''    <p>\( g:\ \vec{r} = \begin{pmatrix} 0 \\ 5 \\ 3 \end{pmatrix} + r\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} \).
-    Berechne den Durchstosspunkt durch \(E\) aus Aufgabe 2.</p>
-''' + LINS)
-    + aufg(8, 'Lage deuten', 2, r'''    <p>Das System Gerade–Ebene hat keine Lösung. Was bedeutet das — und was bei unendlich
-    vielen Lösungen?</p>
-''' + LINS)
-    + aufg(9, 'Anzahl Unbekannte', 1, r'''    <p>Wie viele Gleichungen und Unbekannte hat das System beim Schnitt Gerade–Ebene?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Anwendung</div>\n'
-    + aufg(10, 'Dachhöhe', 2, r'''    <p>Pultdach \( \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 4 \end{pmatrix} + s\begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix} \).
-    Wie hoch liegt das Dach über dem Grundriss-Punkt \( (3 \mid 2.5) \)?</p>
-''' + LINS)
-    + aufg(11, 'Kamin', 3, r'''    <p>Ein senkrechtes Rohr steht über \( (2 \mid 3) \). In welcher Höhe durchstösst es
-    das Pultdach?</p>
-''' + LINS)
-    + aufg(12, 'Parallel oder enthalten?', 3, r'''    <p>\( h:\ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 9 \end{pmatrix} + r\begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix} \)
-    und das Pultdach: Bestimme die Lage.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>zwei</strong> · <strong>kollineare(n)</strong> · <strong>Geraden</strong>.</p>''')
-    + loes(2, r'''    <p>\( (1 \mid 0 \mid 0) \), \( (2 \mid 2 \mid 0) \), \( (3 \mid 5 \mid 3) \).</p>''')
-    + loes(3, r'''    <p>\( \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} + s\begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 3 \\ 3 \end{pmatrix} \).</p>''')
-    + loes(4, r'''    <p>\( s = 1 \) (x), \( t = 1 \) (z); Test y: \( 2 + 1 = 3 \) ✓ — ja.</p>''')
-    + loes(5, r'''    <p>\( s = 1 \), \( z \): \( 3t = 4 \Rightarrow t = \tfrac{4}{3} \); Test y:
-    \( 2 + \tfrac{4}{3} = \tfrac{10}{3} \neq 3 \) — nein.</p>''')
-    + loes(6, r'''    <p>\( \vec{r} = s\,\vec{e}_1 + t\,\vec{e}_2 \) bzw. \( \vec{r} = s\,\vec{e}_1 + t\,\vec{e}_3 \).</p>''')
-    + loes(7, r'''    <p>\( 3t = 3 \Rightarrow t = 1 \); \( 2s + t = 5 \Rightarrow s = 2 \);
-    \( r = 1 + s = 3 \): Durchstosspunkt \( (3 \mid 5 \mid 3) \).</p>''')
-    + loes(8, r'''    <p>Keine Lösung: Gerade <strong>echt parallel</strong> zur Ebene. Unendlich viele:
-    Gerade <strong>liegt in</strong> der Ebene.</p>''')
-    + loes(9, r'''    <p>Drei Gleichungen (je Komponente), drei Unbekannte (\(r\), \(s\), \(t\)).</p>''')
-    + loes(10, r'''    <p>\( s = 0.5 \), \( t = 0.5 \): \( z = 4 + 1 = 5 \) m.</p>''')
-    + loes(11, r'''    <p>\( s = \tfrac{1}{3} \), \( t = 0.6 \): Höhe \( 4 + 1.2 = 5.2 \) m.</p>''')
-    + loes(12, r'''    <p>Richtung von \(h\) ist Spannvektor von \(E\); über \( (0 \mid 0) \) liegt \(E\) auf
-    \(4\) m, \(h\) auf \(9\) m — <strong>echt parallel</strong>.</p>''')
+    + aufg(6, 'In der Ebene oder nicht?', 2, r'''    <p>Liegen \( P(4 \mid 4 \mid 4) \) und \( Q(5 \mid 3 \mid 2) \) in der Ebene \(E\) aus Aufgabe 2?</p>
+''' + P_LINS[5])
+    + aufg(7, 'Vier Punkte', 3, r'''    <p>Liegen \( A(0 \mid 4 \mid 1) \), \( B(2 \mid 3 \mid 2) \), \( C(1 \mid 7 \mid 1) \) und \( D(3 \mid -1 \mid 3) \) in einer gemeinsamen Ebene?</p>
+''' + P_LINS[6])
+    + '  <div class="gruppe-titel">Gerade und Ebene, zwei Ebenen</div>\n'
+    + aufg(8, 'Durchstosspunkt', 3, r'''    <p>\( g:\ \vec{r} = v{1; -2; -3} + rv{1; 2; 2} \).
+    In welchem Punkt durchstösst \(g\) die Ebene \(E\) aus Aufgabe 2?</p>
+''' + P_LINS[7])
+    + aufg(9, 'Zwei Geraden, zwei Lagen', 3, r'''    <p>\( g_1:\ \vec{r} = v{1; 1; 1} + rv{1; 1; 1} \) und
+    \( g_2:\ \vec{r} = v{2; 0; 3} + rv{0; 1; 2} \).
+    Zeige, dass keine der beiden Geraden die Ebene \(E\) aus Aufgabe 2 in nur einem Punkt schneidet. Wie liegen sie?</p>
+''' + P_LINS[7])
+    + aufg(10, 'Gerade und Koordinatenebenen', 2, r'''    <p>Eine Gerade geht durch \( P(2 \mid -1 \mid 9) \) und \( Q(4 \mid 2 \mid 6) \).</p>
+    <p>(a) In welchen Punkten schneidet sie die \(x\)-\(y\)-Ebene und die \(x\)-\(z\)-Ebene?</p>
+    <p>(b) Wie gross ist ihr Winkel zur \(x\)-\(y\)-Ebene?</p>
+''' + P_LINS[6])
+    + aufg(11, 'Schnittgerade', 3, r'''    <p>Die Ebene \(E\) aus Aufgabe 2 wird von der horizontalen Ebene auf der Höhe \( z = 5 \) geschnitten. Bestimme eine Gleichung der
+    Schnittgeraden.</p>
+''' + P_LINS[4])
+    + '  <div class="gruppe-titel">Senkrecht zur Ebene, Flächen</div>\n'
+    + aufg(12, 'Senkrecht über einem Punkt', 3, r'''    <p>Eine Ebene geht durch \( A(4 \mid 1 \mid 0) \) und hat die Spannvektoren \( \vec{u} = v{1; 0; 2} \) und \( \vec{v} = v{0; 1; -2} \).</p>
+    <p>(a) Bestimme einen Vektor \( \vec{n} \), der senkrecht auf der Ebene steht.</p>
+    <p>(b) Die Strecke \(AS\) steht senkrecht auf der Ebene und ist 6 Einheiten lang. Bestimme alle möglichen Punkte \(S\).</p>
+''' + P_LINS[7])
+    + aufg(13, 'Vordach', 2, r'''    <p>Ein Vordach hat die Gleichung \( \vec{r} = v{0; 0; 3} + sv{8; 0; 0} + tv{0; 4; 1.2} \)
+    mit \( 0 \leq s, t \leq 1 \) (in Metern, \(z\) ist die Höhe).</p>
+    <p>(a) Wie hoch liegt es über dem Grundriss-Punkt \( (5 \mid 3) \)?</p>
+    <p>(b) Eine Lampe hängt im Punkt \( L(5 \mid 3 \mid 3.5) \). Wie weit ist sie vertikal unter dem Dach?</p>
+    <p>(c) Berechne den Neigungswinkel des Dachs.</p>
+''' + P_LINS[6])
+    + P_LOES_TITEL.format('Lösungen')
+    + '  <p><em>Bei Gleichungen von Ebenen und Geraden sind auch andere Stützpunkte und Richtungsvektoren richtig.</em></p>\n'
+    + loes(1, r'''    <p><strong>zwei</strong>; <strong>kollinear</strong>; <strong>Durchstosspunkt</strong>; <strong>Schnittgerade</strong></p>''')
+    + loes(2, r'''    <p>(a) \( (0 \mid 2 \mid 4) \) &nbsp; (b) \( (-3 \mid 0 \mid 3) \) &nbsp; (c) \( (3 \mid 1.5 \mid 0) \)</p>''')
+    + loes(3, r'''    <p>(a) \( \vec{AB} = v{2; 0; 3} \), \( \vec{AC} = v{0; -3; 1} \), also
+    \( \vec{r} = v{4; 1; -1} + sv{2; 0; 3} + tv{0; -3; 1} \).</p>
+    <p>(b) \( \vec{AD} = 2 \cdot \vec{AB} \). Die drei Punkte liegen auf einer Geraden, und durch eine Gerade gehen unendlich viele Ebenen.</p>''')
+    + loes(4, r'''    <p>(a) \( \vec{r} = sv{1; 0; 0} + tv{0; 1; 0} \) &nbsp;
+    (b) \( \vec{r} = v{5; -2; 4} + sv{1; 0; 0} + tv{0; 0; 1} \)</p>
+    <p>(c) Beide Spannvektoren haben die dritte Komponente null: Die Ebene ist horizontal, also parallel zur \(x\)-\(y\)-Ebene, auf der Höhe \( z = 7 \).</p>''')
+    + loes(5, r'''    <p>(a) Wahr: Der Vektor von einem Punkt zum anderen ist eine Richtung der Ebene, und der Stützpunkt liegt darin.<br>
+    (b) Falsch: Haben sie keinen gemeinsamen Punkt, sind sie echt parallel. Windschief gibt es nur bei zwei Geraden.<br>
+    (c) Falsch: Jeder Punkt der Ebene taugt als Stützpunkt.<br>
+    (d) Falsch: Die zwei Dachflächen eines Satteldachs sind parallel zu einer horizontalen Geraden über dem First, schneiden sich aber.</p>''')
+    + loes(6, r'''    <p>\(P\): Zweite Zeile \( 1 + s = 4 \), also \( s = 3 \). Dritte Zeile \( 2 + t = 4 \), also \( t = 2 \). Test in der ersten:
+    \( 2 \cdot 3 - 2 = 4 \) ✓. Also liegt \(P\) in der Ebene.</p>
+    <p>\(Q\): \( s = 2 \), \( t = 0 \). Test: \( 2 \cdot 2 - 0 = 4 \neq 5 \). \(Q\) liegt nicht in \(E\).</p>''')
+    + loes(7, r'''    <p>Ansatz: \( \vec{AD} = s \cdot \vec{AB} + t \cdot \vec{AC} \), also \( v{3; -5; 2} = sv{2; -1; 1} + tv{1; 3; 0} \).</p>
+    <p>Dritte Zeile: \( s = 2 \). Erste Zeile: \( 4 + t = 3 \), also \( t = -1 \). Test in der zweiten: \( -2 - 3 = -5 \) ✓. Ja, alle vier Punkte liegen in einer Ebene.</p>''')
+    + loes(8, r'''    <p>\[ \begin{aligned} 2s - t &= 1 + r \\ 1 + s &= -2 + 2r \\ 2 + t &= -3 + 2r \end{aligned} \]</p>
+    <p>Aus der zweiten und der dritten Zeile folgt \( s = 2r - 3 \) und \( t = 2r - 5 \). In die erste: \( 2(2r - 3) - (2r - 5) = 1 + r \), also
+    \( 2r - 1 = 1 + r \) und \( r = 2 \). Durchstosspunkt: \( D(3 \mid 2 \mid 1) \). Kontrolle in \(E\) mit \( s = 1 \), \( t = -1 \): \( (3 \mid 2 \mid 1) \) ✓</p>''')
+    + loes(9, r'''    <p>\( v{1; 1; 1} = \vec{u} + \vec{v} \) und \( v{0; 1; 2} = \vec{u} + 2\vec{v} \).
+    Beide Richtungen lassen sich aus den Spannvektoren kombinieren. Jetzt entscheidet die Punktprobe mit dem Stützpunkt.</p>
+    <p>\( g_1 \): \( s = 0 \), \( t = -1 \), Test \( 0 + 1 = 1 \) ✓. \( g_1 \) <strong>liegt in</strong> \(E\).</p>
+    <p>\( g_2 \): \( s = -1 \), \( t = 1 \), Test \( -2 - 1 = -3 \neq 2 \). \( g_2 \) ist <strong>echt parallel</strong> zu \(E\).</p>''')
+    + loes(10, r'''    <p>\( \vec{r} = v{2; -1; 9} + rv{2; 3; -3} \)</p>
+    <p>(a) \( z = 0 \): \( 9 - 3r = 0 \), also \( r = 3 \) und \( (8 \mid 8 \mid 0) \). &nbsp; \( y = 0 \): \( -1 + 3r = 0 \), also \( r = \tfrac{1}{3} \) und
+    \( \left(\tfrac{8}{3} \mid 0 \mid 8\right) \).</p>
+    <p>(b) \( |\vec{w}| = \sqrt{4 + 9 + 9} = \sqrt{22} \), also \( \sin\varphi = \dfrac{3}{\sqrt{22}} \) und \( \varphi \approx 39.8° \).</p>''')
+    + loes(11, r'''    <p>Dritte Zeile von \(E\): \( 2 + t = 5 \), also \( t = 3 \). \(s\) bleibt frei:</p>
+    <p>\( \vec{r} = v{0; 1; 2} + 3v{-1; 0; 1} + sv{2; 1; 0} = v{-3; 1; 5} + sv{2; 1; 0} \)</p>''')
+    + loes(12, r'''    <p>(a) \( n_1 + 2n_3 = 0 \) und \( n_2 - 2n_3 = 0 \). Mit der freien Wahl \( n_3 = 1 \) ist \( \vec{n} = v{-2; 2; 1} \). Jedes Vielfache davon ist auch richtig.</p>
+    <p>(b) \( |\vec{n}| = \sqrt{4 + 4 + 1} = 3 \). Die Länge 6 braucht das Doppelte, in beide Richtungen:
+    \( S_1(0 \mid 5 \mid 2) \) und \( S_2(8 \mid -3 \mid -2) \).</p>''')
+    + loes(13, r'''    <p>(a) \( 4t = 3 \), also \( t = 0.75 \) und \( z = 3 + 1.2 \cdot 0.75 = 3.9 \) m.</p>
+    <p>(b) \( 3.9 - 3.5 = 0.4 \) m.</p>
+    <p>(c) Auf 4 m in \(y\)-Richtung steigt das Dach um 1.2 m: \( \tan\alpha = \dfrac{1.2}{4} = 0.3 \), also \( \alpha \approx 16.7° \).</p>''')
 )
 
-P_SERIE = (
+P_SERIE = p_v(
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Alle Aufgaben nutzen das Pultdach
-    \( E:\ \vec{r} = (0, 0, 4) + s\,(6, 0, 0) + t\,(0, 5, 2) \), \( 0 \leq s, t \leq 1 \)
-    (Koordinaten in m), sofern nichts anderes steht.</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Alle Koordinaten sind in Metern, wenn nichts anderes steht.
+    \(z\) ist die Höhe. Der Taschenrechner ist erlaubt. Die Musterlösungen beginnen auf einer neuen Seite.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Architektur</td><td>Dachhöhen und Neigung</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Haustechnik</td><td>Kaminrohr</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Solartechnik</td><td>Panelfläche als Ebene</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Elektroinstallation</td><td>Leitung parallel zum Dach</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Aviatik</td><td>Drohne über dem Dach</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Geometrie</td><td>Rampe durch drei Punkte</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Architektur</td><td>Velounterstand</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">2</td><td>Solartechnik</td><td>Solarfeld auf dem Hallendach</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Vermessung</td><td>Hang mit Höhenlinie</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Haustechnik</td><td>Lüftungsrohr unter dem Dach</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Lichttechnik</td><td>Scheinwerfer</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">6</td><td>Metallbau</td><td>Stift senkrecht auf der Platte</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Dachhöhen und Neigung', 2, r'''    <p>(a) Berechne die Dachhöhe über den Grundriss-Punkten \( (3 \mid 2.5) \) und
-    \( (1 \mid 5) \).</p>
-    <p>(b) Welche Neigung hat das Dach (Steigung in \(y\)-Richtung)?</p>
-    <p>(c) Warum ist die Höhe unabhängig von \(x\)?</p>
-''' + LINS4, tag='Architektur')
-    + aufg(2, 'Kaminrohr', 2, r'''    <p>Ein senkrechtes Kaminrohr steht über dem Grundriss-Punkt \( (2 \mid 3) \):
-    \( k:\ \vec{r} = (2, 3, 0) + r\,(0, 0, 1) \).</p>
-    <p>(a) Stelle das Gleichungssystem für den Durchstosspunkt auf.</p>
-    <p>(b) In welcher Höhe tritt das Rohr durch die Dachfläche?</p>
-''' + LINS4, tag='Haustechnik')
-    + aufg(3, 'Panelfläche als Ebene', 2, r'''    <p>Ein Solarpanel liegt auf dem Dach: Es belegt den Bereich \( 0.2 \leq s \leq 0.8 \),
-    \( 0.4 \leq t \leq 0.9 \).</p>
-    <p>(a) Berechne die vier Eckpunkte des Panels (nur \(x\), \(y\)).</p>
-    <p>(b) Zwischen welchen Höhen liegt das Panel?</p>
-''' + LINS4, tag='Solartechnik')
-    + aufg(4, 'Leitung parallel zum Dach', 3, r'''    <p>Eine Leitung folgt \( h:\ \vec{r} = (0, 0, 9) + r\,(6, 0, 0) \).</p>
-    <p>(a) Zeige, dass die Leitung parallel zur Dachebene verläuft.</p>
-    <p>(b) Wie gross ist der Höhenunterschied zur Vorderkante des Dachs?</p>
-''' + LINS4, tag='Elektroinstallation')
-    + aufg(5, 'Drohne über dem Dach', 3, r'''    <p>Eine Drohne sinkt auf \( g:\ \vec{r} = (0, 0, 7) + r\,(2, 2, -1) \) (m; \(r\) in s).</p>
-    <p>(a) Stelle das Gleichungssystem für den Durchstosspunkt durch die Dachebene auf
-    und löse es.</p>
-    <p>(b) Liegt der Treffpunkt auf dem realen Dach (\( 0 \leq s, t \leq 1 \))?</p>
-''' + LINS4, tag='Aviatik')
-    + aufg(6, 'Rampe durch drei Punkte', 3, r'''    <p>Eine Rollstuhlrampe geht durch \( A(0 \mid 0 \mid 0) \), \( B(4 \mid 0 \mid 0) \)
-    und \( C(0 \mid 6 \mid 0.5) \) (Meter).</p>
-    <p>(a) Stelle die Parametergleichung der Rampenebene auf.</p>
-    <p>(b) Wie hoch liegt die Rampe nach \(3\) m in \(y\)-Richtung?</p>
-    <p>(c) Erfüllt die Rampe die Norm von höchstens \(6\) % Steigung?</p>
-''' + LINS4, tag='Geometrie')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( 5 \) m bzw. \( 6 \) m.</p>
-    <p>(b) \( 2 \) m auf \( 5 \) m — Steigung \( 40\ \% \).</p>
-    <p>(c) Der Spannvektor in \(x\)-Richtung hat \(z\)-Komponente null.</p>''')
-    + loes(2, r'''    <p>(a) \( 6s = 2 \), \( 5t = 3 \), \( r = 4 + 2t \).</p>
-    <p>(b) \( s = \tfrac{1}{3} \), \( t = 0.6 \): Höhe \( 5.2 \) m.</p>''')
-    + loes(3, r'''    <p>(a) \( x = 6s \in \{1.2, 4.8\} \), \( y = 5t \in \{2, 4.5\} \) — Ecken
-    \( (1.2 \mid 2) \), \( (4.8 \mid 2) \), \( (1.2 \mid 4.5) \), \( (4.8 \mid 4.5) \).</p>
-    <p>(b) \( z = 4 + 2t \): zwischen \( 4.8 \) m und \( 5.8 \) m.</p>''')
-    + loes(4, r'''    <p>(a) Die Richtung \( (6, 0, 0) \) ist Spannvektor der Dachebene — parallel;
-    Stützpunkt \( (0, 0, 9) \) liegt nicht in der Ebene (dort \( z = 4 \)).</p>
-    <p>(b) \( 9 - 4 = 5 \) m über der Vorderkante.</p>''')
-    + loes(5, r'''    <p>(a) \( 6s = 2r \), \( 5t = 2r \), \( 4 + 2t = 7 - r \Rightarrow r = \tfrac{5}{3} \approx 1.67 \) s.</p>
-    <p>(b) \( s = \tfrac{5}{9} \approx 0.56 \), \( t = \tfrac{2}{3} \approx 0.67 \) —
-    beide in \([0; 1]\): Treffer auf dem realen Dach.</p>''')
-    + loes(6, r'''    <p>(a) \( \vec{r} = s\,(4, 0, 0) + t\,(0, 6, 0.5) \).</p>
-    <p>(b) \( t = 0.5 \): \( z = 0.25 \) m.</p>
-    <p>(c) Steigung \( \tfrac{0.5}{6} \approx 8.3\ \% > 6\ \% \) — Norm nicht erfüllt,
-    die Rampe müsste länger werden.</p>''')
+    + aufg(1, 'Velounterstand', 1, r'''    <p>Das Dach eines Velounterstands ist \( \vec{r} = v{0; 0; 2.2} + sv{5; 0; 0} + tv{0; 3; 0.6} \)
+    mit \( 0 \leq s, t \leq 1 \).</p>
+    <p>(a) Wie hoch liegt das Dach über dem Grundriss-Punkt \( (2 \mid 1) \)?</p>
+    <p>(b) Warum hängt die Höhe nicht von \(x\) ab?</p>
+    <p>(c) Berechne die Steigung in Prozent und den Neigungswinkel.</p>
+    <p>(d) Wie viele Quadratmeter Blech braucht die Dachfläche?</p>
+''' + P_LINS[6], tag='Architektur')
+    + aufg(2, 'Solarfeld auf dem Hallendach', 2, r'''    <p>Das Dach einer Halle ist \( \vec{r} = v{0; 0; 6} + sv{20; 0; 0} + tv{0; 12; 5} \)
+    mit \( 0 \leq s, t \leq 1 \). Ein Solarfeld belegt den Teil mit \( 0.1 \leq s \leq 0.4 \) und \( 0.2 \leq t \leq 0.6 \).</p>
+    <p>(a) Berechne die vier Eckpunkte des Solarfelds.</p>
+    <p>(b) Wie gross ist seine Fläche?</p>
+''' + P_LINS[7], tag='Solartechnik')
+    + aufg(3, 'Hang mit Höhenlinie', 2, r'''    <p>Ein ebener Hang ist durch drei Messpunkte bestimmt: \( A(0 \mid 0 \mid 612) \), \( B(30 \mid 0 \mid 618) \) und
+    \( C(0 \mid 40 \mid 608) \).</p>
+    <p>(a) Stelle eine Gleichung der Hangebene auf.</p>
+    <p>(b) Auf welcher Höhe liegt der Hang im Grundriss-Punkt \( (20 \mid 30) \)?</p>
+    <p>(c) Ein Weg soll auf der Höhe 615 m bleiben. Bestimme eine Gleichung der Geraden, auf der er verläuft.</p>
+''' + P_LINS[8], tag='Vermessung')
+    + aufg(4, 'Lüftungsrohr unter dem Dach', 3, r'''    <p>Ein Dach liegt in der Ebene \( E:\ \vec{r} = v{0; 0; 3} + sv{9; 0; 0} + tv{0; 6; 4} \).
+    Ein gerades Lüftungsrohr führt von \( L_1(1 \mid 1.5 \mid 2) \) nach \( L_2(7 \mid 4.5 \mid 4) \).</p>
+    <p>(a) Zeige, dass das Rohr parallel zum Dach verläuft und nicht darin liegt.</p>
+    <p>(b) Wie weit liegt das Rohr vertikal unter dem Dach?</p>
+    <p>(c) Wie gross ist der kürzeste Abstand zwischen Rohr und Dach?</p>
+''' + P_LINS[10], tag='Haustechnik')
+    + aufg(5, 'Scheinwerfer', 2, r'''    <p>Ein Scheinwerfer hängt im Punkt \( P(1 \mid 2 \mid 6) \) und strahlt in die Richtung \( v{2; 1.5; -3} \). Der Boden ist die
+    \(x\)-\(y\)-Ebene.</p>
+    <p>(a) Wo trifft der Strahl den Boden, und unter welchem Winkel?</p>
+    <p>(b) In der Ebene \( y = 4 \) wird eine hohe Wand aufgestellt. Wo trifft der Strahl jetzt auf?</p>
+''' + P_LINS[7], tag='Lichttechnik')
+    + aufg(6, 'Stift senkrecht auf der Platte', 3, r'''    <p>Eine ebene Platte \(ABCD\) ist ein Parallelogramm mit \( A(1 \mid 2 \mid 1) \), \( B(5 \mid 4 \mid 1) \) und \( D(3 \mid 1 \mid 3) \), in Dezimetern.
+    In ihrer Mitte \(M\) wird ein 6 dm langer Stift angeschweisst. Er steht senkrecht auf der Platte und zeigt nach oben.</p>
+    <p>(a) Bestimme \(C\) und \(M\).</p>
+    <p>(b) Wo liegt das obere Ende des Stifts?</p>
+    <p>(c) Ist die Platte ein Rechteck?</p>
+''' + P_LINS[10], tag='Metallbau')
+    + P_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( 3t = 1 \), also \( t = \tfrac{1}{3} \) und \( z = 2.2 + 0.6 \cdot \tfrac{1}{3} = 2.4 \) m.</p>
+    <p>(b) Der Spannvektor in \(x\)-Richtung hat die dritte Komponente null.</p>
+    <p>(c) \( \tfrac{0.6}{3} = 0.2 = 20\,\% \), Neigungswinkel \( \arctan(0.2) \approx 11.3° \).</p>
+    <p>(d) Die Spannvektoren stehen senkrecht zueinander. Das Dach ist ein Rechteck mit den Seiten 5 m und
+    \( \sqrt{3^2 + 0.6^2} = \sqrt{9.36} \) m. Fläche: \( 5 \cdot \sqrt{9.36} \approx 15.3\,\text{m}^2 \).</p>''')
+    + loes(2, r'''    <p>(a) \( x = 20s \), \( y = 12t \), \( z = 6 + 5t \):
+    \( (2 \mid 2.4 \mid 7) \), \( (8 \mid 2.4 \mid 7) \), \( (8 \mid 7.2 \mid 9) \), \( (2 \mid 7.2 \mid 9) \).</p>
+    <p>(b) Breite \( 0.3 \cdot 20 = 6 \) m. Der zweite Spannvektor hat die Länge \( \sqrt{12^2 + 5^2} = 13 \) m, das Feld ist also
+    \( 0.4 \cdot 13 = 5.2 \) m hoch. Die Seiten stehen senkrecht zueinander: \( 6 \cdot 5.2 = 31.2\,\text{m}^2 \).</p>''')
+    + loes(3, r'''    <p>(a) \( \vec{r} = v{0; 0; 612} + sv{30; 0; 6} + tv{0; 40; -4} \)</p>
+    <p>(b) \( s = \tfrac{2}{3} \), \( t = \tfrac{3}{4} \): \( z = 612 + 6 \cdot \tfrac{2}{3} - 4 \cdot \tfrac{3}{4} = 613 \) m.</p>
+    <p>(c) \( 612 + 6s - 4t = 615 \), also \( s = \tfrac{1}{2} + \tfrac{2}{3}t \). Einsetzen:
+    \( x = 30s = 15 + 20t \), \( y = 40t \), \( z = 615 \).</p>
+    <p>\( \vec{r} = v{15; 0; 615} + tv{20; 40; 0} \). Die Richtung \( v{1; 2; 0} \) ist auch richtig.</p>''')
+    + loes(4, r'''    <p>(a) \( \vec{L_1L_2} = v{6; 3; 2} = \tfrac{2}{3}v{9; 0; 0} + \tfrac{1}{2}v{0; 6; 4} \).
+    Die Richtung lässt sich kombinieren. Bei \(L_1\) ist \( 6t = 1.5 \), also \( t = \tfrac{1}{4} \), und das Dach liegt auf \( 3 + 4 \cdot \tfrac{1}{4} = 4 \) m.
+    \(L_1\) liegt auf 2 m, also nicht im Dach. Das Rohr ist echt parallel.</p>
+    <p>(b) \( 4 - 2 = 2 \) m, überall gleich.</p>
+    <p>(c) Senkrecht zum Dach steht \( \vec{n} = v{0; -2; 3} \), denn beide Skalarprodukte mit den Spannvektoren sind null. Von \(L_1\) aus:
+    \( v{1; 1.5; 2} + kv{0; -2; 3} \) soll im Dach liegen. Mit \( 6t = 1.5 - 2k \) und \( 3 + 4t = 2 + 3k \) folgt
+    \( 4 - \tfrac{4}{3}k = 2 + 3k \), also \( k = \tfrac{6}{13} \). Abstand: \( \tfrac{6}{13} \cdot \sqrt{13} \approx 1.66 \) m.</p>''')
+    + loes(5, r'''    <p>(a) \( z = 0 \): \( 6 - 3r = 0 \), also \( r = 2 \). Treffpunkt \( (5 \mid 5 \mid 0) \).
+    \( |\vec{w}| = \sqrt{4 + 2.25 + 9} = \sqrt{15.25} \), \( \sin\varphi = \dfrac{3}{\sqrt{15.25}} \), \( \varphi \approx 50.2° \).</p>
+    <p>(b) \( y = 4 \): \( 2 + 1.5r = 4 \), also \( r = \tfrac{4}{3} \). Das ist kleiner als 2, der Strahl trifft zuerst die Wand, im Punkt
+    \( \left(\tfrac{11}{3} \mid 4 \mid 2\right) \), also 2 m über dem Boden.</p>''')
+    + loes(6, r'''    <p>(a) \( \vec{AB} = v{4; 2; 0} \), \( \vec{AD} = v{2; -1; 2} \). \( \vec{r}_C = \vec{r}_B + \vec{AD} \) gibt \( C(7 \mid 3 \mid 3) \).
+    \(M\) ist die Mitte von \(AC\): \( M(4 \mid 2.5 \mid 2) \).</p>
+    <p>(b) \( 4n_1 + 2n_2 = 0 \) und \( 2n_1 - n_2 + 2n_3 = 0 \). Mit \( n_1 = -1 \) ist \( n_2 = 2 \) und \( n_3 = 2 \):
+    \( \vec{n} = v{-1; 2; 2} \), Länge 3. Nach oben heisst dritte Komponente positiv, und 6 dm sind \( 2\vec{n} \): \( (2 \mid 6.5 \mid 6) \).</p>
+    <p>(c) \( \vec{AB} \cdot \vec{AD} = 8 - 2 + 0 = 6 \neq 0 \). Die Platte ist kein Rechteck.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -7005,9 +7161,11 @@ U_HANDOUT = r'''
     <div class="block-titel">📘 Potenz</div>
     <p>\( a^n = a \cdot a \cdot \ldots \cdot a \) (\(n\) Faktoren) — Basis \(a\), Exponent \(n\).
     Fortsetzung nach unten (für \( a \neq 0 \)): <strong>\( a^0 = 1 \)</strong>,
-    <strong>\( a^{-n} = \tfrac{1}{a^n} \)</strong> (Divisions-Treppe: jeder Schritt teilt durch
-    die Basis). Rationale Exponenten (für \( a > 0 \), \( m \in \mathbb{Z} \), \( n \in \mathbb{N}^* \)):
-    <strong>\( a^{1/n} = \sqrt[n]{a} \)</strong>, \( a^{m/n} = \sqrt[n]{a^m} \) —
+    <strong>\( a^{-n} = \tfrac{1}{a^n} \)</strong> (Kehrwert; Divisions-Treppe: jeder Schritt teilt durch
+    die Basis). Für Brüche: \( \left(\tfrac{a}{b}\right)^{-n} = \left(\tfrac{b}{a}\right)^{n} \).</p>
+    <p><strong>n-te Wurzel</strong> (für \( a \geq 0 \)): \( \sqrt[n]{a} \) ist die Zahl \( c \geq 0 \) mit \( c^n = a \).
+    Rationale Exponenten (für \( a > 0 \), \( m \in \mathbb{Z} \), \( n \in \mathbb{N}^* \)):
+    <strong>\( a^{1/n} = \sqrt[n]{a} \)</strong>, \( a^{m/n} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^m \).
     Wurzeln sind Potenzen.</p>
   </div>
 
@@ -7021,24 +7179,28 @@ U_HANDOUT = r'''
       <tr><td class="li">gleicher Exponent, Geteilt</td><td>\( a^n : b^n = (a : b)^n \)</td></tr>
     </tbody>
   </table>
-  <p>Voraussetzung: Basen nicht null, bei rationalen Exponenten positiv.</p>
-  <p><strong>Kein Gesetz für Summen:</strong> \( a^2 + a^3 \) ist im Allgemeinen nicht \( a^5 \) (Probe \( a = 2 \):
-  \( 12 \neq 32 \)) — Summen höchstens ausklammern.</p>
+  <p>Voraussetzung: Basen nicht null, bei rationalen Exponenten positiv. <strong>Kein Gesetz für Summen:</strong> \( a^2 + a^3 \) ist im Allgemeinen nicht \( a^5 \) (Probe \( a = 2 \):
+  \( 12 \neq 32 \)), und \( \sqrt{9 + 16} = 5 \), nicht \( 3 + 4 \). Summen höchstens ausklammern:
+  \( 2^{n+3} - 3 \cdot 2^{n+1} = (8 - 6) \cdot 2^n = 2^{n+1} \).</p>
+  <p><strong>Lange Terme:</strong> Wurzeln von innen nach aussen als Potenzen schreiben, Zahlen in Primfaktoren zerlegen,
+  Klammern auflösen, dann für jede Basis einzeln die Exponenten verrechnen.</p>
 
   <h2>3. Hierarchie der Operationen</h2>
-  <p><strong>Klammern → Potenzen → Punkt → Strich.</strong> Potenztürme von oben:
+  <p><strong>Klammern → Potenzen und Wurzeln → Punkt → Strich</strong>, bei gleichem Rang von links nach rechts.
+  Bruchstrich und Wurzelzeichen wirken wie eine Klammer. Potenztürme von oben:
   \( 2^{3^2} = 2^9 = 512 \neq (2^3)^2 = 64 \). Vorzeichen nach der Potenz:
   \( -3^2 = -9 \), aber \( (-3)^2 = 9 \).</p>
 
   <h2>4. Exponentenschreibweise</h2>
   <p>Jede positive Zahl als \( m \cdot 10^k \) mit Mantisse \( 1 \leq m < 10 \):
-  \( 5\,420\,000 = 5.42 \cdot 10^6 \). Beim Rechnen: Mantissen und Zehnerpotenzen getrennt
-  verarbeiten — die Potenzgesetze erledigen die Grössenordnung.</p>
+  \( 73\,600 = 7.36 \cdot 10^4 \). Mal: Mantissen und Zehnerpotenzen getrennt.
+  Plus: zuerst dieselbe Zehnerpotenz,
+  \( 3 \cdot 10^5 + 4 \cdot 10^4 = 34 \cdot 10^4 = 3.4 \cdot 10^5 \).</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
     <p>Mal bei gleicher Basis: addieren. Klammer-Potenz: multiplizieren. Bruchexponent:
-    Wurzel. Kein Gesetz für Summen — und Türme von oben.</p>
+    Wurzel. Minus im Exponenten: Kehrwert.</p>
   </div>
 '''
 
@@ -7047,6 +7209,7 @@ U_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Nullexponent / negativ</td><td>\( a^0 = 1; \quad a^{-n} = \tfrac{1}{a^n} \) (\( a \neq 0 \))</td></tr>
+      <tr><td class="li">Bruch, negativer Exponent</td><td>\( \left(\tfrac{a}{b}\right)^{-n} = \left(\tfrac{b}{a}\right)^{n} \) (\( a, b \neq 0 \))</td></tr>
       <tr><td class="li">rationale Exponenten</td><td>\( a^{1/n} = \sqrt[n]{a}; \quad a^{m/n} = \sqrt[n]{a^m} \) (\( a > 0 \), \( m \in \mathbb{Z} \), \( n \in \mathbb{N}^* \))</td></tr>
     </tbody>
   </table>
@@ -7064,7 +7227,7 @@ U_FORMELAUSZUG = r'''
   <h2>3. Hierarchie</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Rangordnung</td><td class="li">Klammern → Potenzen → Punkt → Strich</td></tr>
+      <tr><td class="li" style="width:35%">Rangordnung</td><td class="li">Klammern → Potenzen und Wurzeln → Punkt → Strich</td></tr>
       <tr><td class="li">Potenztürme</td><td>von oben: \( a^{b^c} = a^{(b^c)} \)</td></tr>
       <tr><td class="li">Vorzeichen</td><td>\( -3^2 = -9; \quad (-3)^2 = 9 \)</td></tr>
     </tbody>
@@ -7080,133 +7243,170 @@ U_FORMELAUSZUG = r'''
 '''
 
 U_TDS = (
-    A_TDS_INTRO
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>14 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende. Alle Aufgaben löst du <strong>ohne Taschenrechner
+    und ohne Formelsammlung</strong>. <strong>Zeitvorgabe:</strong> ca. 60 Minuten.</p>
+  </div>
+'''
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussagen:</p>
     <div class="lueckentext">
       Bei \( a^m \cdot a^n \) werden die Exponenten <span class="lueck"></span>,<br>
       bei \( (a^m)^n \) werden sie <span class="lueck"></span>.<br>
+      \( a^{-n} \) ist der <span class="lueck"></span> von \( a^n \).<br>
       Für Summen von Potenzen gibt es <span class="lueck"></span> Gesetz.
     </div>''')
-    + aufg(2, 'Treppe hinunter', 1, r'''    <p>Berechne \( 2^3, 2^2, 2^1, 2^0, 2^{-1}, 2^{-2} \) — was passiert bei jedem Schritt?</p>
+    + aufg(2, 'Treppe hinunter', 1, r'''    <p>Berechne der Reihe nach \( 3^3,\ 3^2,\ 3^1,\ 3^0,\ 3^{-1},\ 3^{-2} \). Was geschieht bei jedem Schritt?
+    Erkläre damit, warum \( 3^0 = 1 \) sein muss.</p>
 ''' + LINS)
-    + aufg(3, 'Vorzeichen-Falle', 1, r'''    <p>Berechne \( -3^2 \), \( (-3)^2 \) und \( (-2)^3 \).</p>
+    + aufg(3, 'Vorzeichen-Falle', 1, r'''    <p>Berechne: (a) \( -6^2 \) &nbsp;&nbsp; (b) \( (-6)^2 \) &nbsp;&nbsp; (c) \( (-2)^{-3} \) &nbsp;&nbsp; (d) \( -(-1)^7 \)</p>
 ''' + LINS)
+    + aufg(4, 'Richtig oder falsch?', 2, r'''    <p>Entscheide und berichtige, was falsch ist (\( x, a > 0 \)).</p>
+    <p>(a) \( x^3 + x^3 = x^6 \) &nbsp;&nbsp;&nbsp; (b) \( 2^5 \cdot 3^5 = 6^5 \) &nbsp;&nbsp;&nbsp;
+    (c) \( (2a)^3 = 2a^3 \) &nbsp;&nbsp;&nbsp; (d) \( 9^{-\frac{1}{2}} = -3 \)</p>
+''' + k_linien(4))
     + '  <div class="gruppe-titel">Potenzgesetze</div>\n'
-    + aufg(4, 'Vereinfachen', 2, r'''    <p>Vereinfache (\( a, b, x \neq 0 \)): (a) \( x^4 \cdot x^{-7} \cdot x^5 \) &nbsp; (b) \( \dfrac{(a^3)^2 b}{a^4 b^{-2}} \)</p>
+    + aufg(5, 'Vereinfachen', 2, r'''    <p>Vereinfache und schreibe ohne negative Exponenten (\( y, m, n \neq 0 \)):</p>
+    <p>(a) \( y^{-3} \cdot y^8 : y^6 \) &nbsp;&nbsp;&nbsp; (b) \( \dfrac{(m^2 \cdot n^{-3})^4}{m^5 \cdot n^{-10}} \)</p>
+''' + k_linien(4))
+    + aufg(6, 'Gleicher Exponent', 1, r'''    <p>Berechne: (a) \( \dfrac{21^3}{7^3} \) &nbsp;&nbsp;&nbsp; (b) \( 25^3 \cdot 4^3 \)</p>
 ''' + LINS)
-    + aufg(5, 'Gleicher Exponent', 2, r'''    <p>Berechne ohne Rechner: \( \dfrac{15^4}{5^4} \) und \( 5^3 \cdot 2^3 \).</p>
-''' + LINS)
-    + aufg(6, 'Falsch oder richtig?', 2, r'''    <p>Prüfe mit einer Probe: Gilt \( a^2 + a^2 = a^4 \)? Korrigiere gegebenenfalls.</p>
-''' + LINS)
+    + aufg(7, 'Verschiedene Basen, Summen', 3, r'''    <p>(a) Berechne mit Primfaktoren: \( \dfrac{14^5}{4^2 \cdot 7^4} \) &nbsp;&nbsp;&nbsp;
+    (b) Fasse zusammen: \( 5^{n+1} - 2 \cdot 5^n \)</p>
+''' + k_linien(4))
     + '  <div class="gruppe-titel">Rationale Exponenten</div>\n'
-    + aufg(7, 'Auswerten', 2, r'''    <p>Berechne: (a) \( 8^{2/3} \) &nbsp; (b) \( 16^{-1/2} \) &nbsp; (c) \( 4^{3/2} \)</p>
+    + aufg(8, 'Auswerten', 2, r'''    <p>Berechne: (a) \( 64^{\frac{2}{3}} \) &nbsp;&nbsp;&nbsp; (b) \( 49^{-\frac{1}{2}} \) &nbsp;&nbsp;&nbsp;
+    (c) \( \left(\dfrac{8}{27}\right)^{-\frac{2}{3}} \) &nbsp;&nbsp;&nbsp; (d) \( 0.25^{1.5} \)</p>
+''' + k_linien(4))
+    + aufg(9, 'Mehrere Wurzeln', 3, r'''    <p>Schreibe als eine einzige Wurzel (\( x > 0 \)):</p>
+    <p>(a) \( \sqrt[3]{x} \cdot \sqrt[6]{x} \) &nbsp;&nbsp;&nbsp; (b) \( \sqrt[5]{x^2 \cdot \sqrt{x}} : x \)</p>
+''' + k_linien(5))
+    + aufg(10, 'Exponent gesucht', 3, r'''    <p>Für welche Zahl \(x\) gilt (a) \( 8^x = 32 \), &nbsp; (b) \( 4^x = \tfrac{1}{2} \)?</p>
 ''' + LINS)
-    + aufg(8, 'Wurzeln als Potenzen', 2, r'''    <p>Schreibe \( \sqrt{x} \cdot \sqrt[4]{x} \) (\( x > 0 \)) als eine Potenz und als eine Wurzel.</p>
+    + '  <div class="gruppe-titel">Hierarchie, Zehnerpotenzen, Wachstum</div>\n'
+    + aufg(11, 'Hierarchie', 2, r'''    <p>Berechne Schritt für Schritt: (a) \( 20 - 2 \cdot (-3)^2 + 4 \cdot 2^{-1} \) &nbsp;&nbsp;&nbsp;
+    (b) \( -2^2 \cdot (5 - 3^2) \)</p>
+''' + k_linien(4))
+    + aufg(12, 'Potenzturm', 2, r'''    <p>Schreibe \( 10^{3^2} \) und \( (10^3)^2 \) als je eine Zehnerpotenz. Wie viel Mal grösser ist die eine Zahl?</p>
 ''' + LINS)
-    + aufg(9, 'Rückwärts', 3, r'''    <p>Für welchen Exponenten \(x\) gilt \( 27^x = 9 \)? (Beide Seiten als Dreierpotenzen!)</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Hierarchie und Zehnerpotenzen</div>\n'
-    + aufg(10, 'Hierarchie', 2, r'''    <p>Berechne \( 5 + 3 \cdot 2^4 - (4 - 6)^2 \) Schritt für Schritt.</p>
-''' + LINS)
-    + aufg(11, 'Potenzturm', 3, r'''    <p>Berechne \( 2^{3^2} \) und \( (2^3)^2 \) — und erkläre den Unterschied.</p>
-''' + LINS)
-    + aufg(12, 'Exponentenschreibweise', 2, r'''    <p>Schreibe \( 0.00047 \) und \( 5\,420\,000 \) in Exponentenschreibweise und
-    überschlage ihr Produkt.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>addiert</strong> · <strong>multipliziert</strong> · <strong>kein</strong>.</p>''')
-    + loes(2, r'''    <p>\( 8, 4, 2, 1, \tfrac{1}{2}, \tfrac{1}{4} \) — jeder Schritt teilt durch die
-    Basis 2; darum \( 2^0 = 1 \).</p>''')
-    + loes(3, r'''    <p>\( -9 \) (Potenz vor Vorzeichen), \( +9 \), \( -8 \) (ungerader Exponent erhält
-    das Minus).</p>''')
-    + loes(4, r'''    <p>(a) \( x^{4-7+5} = x^2 \). (b) \( a^{6-4} b^{1+2} = a^2 b^3 \).</p>''')
-    + loes(5, r'''    <p>\( 3^4 = 81 \) und \( 10^3 = 1000 \) — Gesetz 5 bzw. 4.</p>''')
-    + loes(6, r'''    <p>\( a = 3 \): \( 9 + 9 = 18 \neq 81 \). Richtig: \( a^2 + a^2 = 2a^2 \).</p>''')
-    + loes(7, r'''    <p>(a) \( (\sqrt[3]{8})^2 = 4 \). (b) \( \tfrac{1}{\sqrt{16}} = 0.25 \).
-    (c) \( (\sqrt{4})^3 = 8 \).</p>''')
-    + loes(8, r'''    <p>\( x^{1/2+1/4} = x^{3/4} = \sqrt[4]{x^3} \).</p>''')
-    + loes(9, r'''    <p>\( (3^3)^x = 3^2 \Rightarrow 3x = 2 \Rightarrow x = \tfrac{2}{3} \).</p>''')
-    + loes(10, r'''    <p>\( 5 + 3 \cdot 16 - (-2)^2 = 5 + 48 - 4 = 49 \).</p>''')
-    + loes(11, r'''    <p>\( 2^9 = 512 \) vs. \( 8^2 = 64 \) — ohne Klammer von oben (Konvention);
-    Gesetz 3 gilt nur mit Klammer.</p>''')
-    + loes(12, r'''    <p>\( 4.7 \cdot 10^{-4} \) und \( 5.42 \cdot 10^6 \); Produkt
-    \( \approx 25 \cdot 10^2 = 2.5 \cdot 10^3 \).</p>''')
+    + aufg(13, 'Exponentenschreibweise', 2, r'''    <p>(a) Schreibe \( 0.0036 \) und \( 720\,000 \) in Exponentenschreibweise und überschlage ihr Produkt.</p>
+    <p>(b) Berechne \( 6.5 \cdot 10^5 + 4 \cdot 10^4 \).</p>
+''' + k_linien(4))
+    + aufg(14, 'Zwei Algenteppiche', 2, r'''    <p>Zwei Algenteppiche bedecken heute je 40 m². Teppich A wächst jede Woche um 20 m², Teppich B jede Woche auf das 1.5-Fache.</p>
+    <p>(a) Welcher wächst linear, welcher exponentiell? Begründe.</p>
+    <p>(b) Wie gross sind beide nach 1 Woche und nach 3 Wochen?</p>
+''' + k_linien(4))
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p><strong>addiert</strong> · <strong>multipliziert</strong> · <strong>Kehrwert</strong> · <strong>kein</strong>.</p>''')
+    + loes(2, r'''    <p>\( 27,\ 9,\ 3,\ 1,\ \tfrac{1}{3},\ \tfrac{1}{9} \). Jeder Schritt teilt durch die
+    Basis 3. Nach \( 3^1 = 3 \) kommt darum \( 3 : 3 = 1 \).</p>''')
+    + loes(3, r'''    <p>(a) \( -36 \) (zuerst die Potenz, dann das Minus). (b) \( 36 \). (c) \( \tfrac{1}{(-2)^3} = -\tfrac{1}{8} \).
+    (d) \( -(-1) = 1 \).</p>''')
+    + loes(4, r'''    <p>(a) Falsch: \( 2x^3 \). (b) Richtig. (c) Falsch: \( 8a^3 \). (d) Falsch: \( \tfrac{1}{\sqrt{9}} = \tfrac{1}{3} \).</p>''')
+    + loes(5, r'''    <p>(a) \( y^{-3+8-6} = y^{-1} = \tfrac{1}{y} \).
+    (b) \( \dfrac{m^8 \cdot n^{-12}}{m^5 \cdot n^{-10}} = m^3 \cdot n^{-2} = \dfrac{m^3}{n^2} \).</p>''')
+    + loes(6, r'''    <p>(a) \( 3^3 = 27 \). (b) \( 100^3 = 1\,000\,000 \).</p>''')
+    + loes(7, r'''    <p>(a) \( \dfrac{2^5 \cdot 7^5}{2^4 \cdot 7^4} = 2 \cdot 7 = 14 \).
+    (b) \( 5 \cdot 5^n - 2 \cdot 5^n = 3 \cdot 5^n \).</p>''')
+    + loes(8, r'''    <p>(a) \( (\sqrt[3]{64})^2 = 16 \). (b) \( \tfrac{1}{\sqrt{49}} = \tfrac{1}{7} \).
+    (c) \( \left(\tfrac{27}{8}\right)^{\frac{2}{3}} = \left(\tfrac{3}{2}\right)^2 = \tfrac{9}{4} \).
+    (d) \( \left(\sqrt{0.25}\right)^3 = 0.5^3 = 0.125 \).</p>''')
+    + loes(9, r'''    <p>(a) \( x^{\frac{1}{3} + \frac{1}{6}} = x^{\frac{1}{2}} = \sqrt{x} \).</p>
+    <p>(b) \( \left(x^{\frac{5}{2}}\right)^{\frac{1}{5}} : x = x^{\frac{1}{2} - 1} = x^{-\frac{1}{2}} = \dfrac{1}{\sqrt{x}} \).</p>''')
+    + loes(10, r'''    <p>Beide Seiten als Zweierpotenz schreiben. (a) \( 2^{3x} = 2^5 \), also \( x = \tfrac{5}{3} \).
+    (b) \( 2^{2x} = 2^{-1} \), also \( x = -\tfrac{1}{2} \).</p>''')
+    + loes(11, r'''    <p>(a) \( 20 - 2 \cdot 9 + 4 \cdot \tfrac{1}{2} = 20 - 18 + 2 = 4 \).
+    (b) \( -4 \cdot (5 - 9) = -4 \cdot (-4) = 16 \).</p>''')
+    + loes(12, r'''    <p>\( 10^{3^2} = 10^9 \), ohne Klammer von oben. \( (10^3)^2 = 10^6 \), mit Klammer nach Gesetz 3. Der Turm ist
+    \( 10^9 : 10^6 = 1000 \)-mal so gross.</p>''')
+    + loes(13, r'''    <p>(a) \( 3.6 \cdot 10^{-3} \) und \( 7.2 \cdot 10^5 \). Produkt rund \( 4 \cdot 7 \cdot 10^2 = 2800 \) (genau 2592).</p>
+    <p>(b) \( 65 \cdot 10^4 + 4 \cdot 10^4 = 69 \cdot 10^4 = 6.9 \cdot 10^5 \).</p>''')
+    + loes(14, r'''    <p>(a) A linear: jede Woche derselbe Betrag dazu. B exponentiell: jede Woche derselbe Faktor.</p>
+    <p>(b) Nach 1 Woche beide 60 m². Nach 3 Wochen A: \( 40 + 3 \cdot 20 = 100 \) m², B: \( 40 \cdot 1.5^3 = 40 \cdot \tfrac{27}{8} = 135 \) m².</p>''')
 )
 
 U_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Erst Potenzgesetze, dann Zahlen — nie umgekehrt!</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Der Taschenrechner ist erlaubt.
+    Erst die Potenzgesetze anwenden, dann Zahlen einsetzen. Die Musterlösungen beginnen auf einer neuen Seite am Ende.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Klassiker</td><td>Papier bis zum Mond</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Finanzen</td><td>Zinseszins</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Informatik</td><td>Kilo oder Kibi?</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">1</td><td>Medien</td><td>Kettennachricht</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Wirtschaft</td><td>Teuerung vorwärts und rückwärts</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Informatik</td><td>Farben und Festplatten</td><td class="s">●●○</td></tr>
       <tr><td class="nr">4</td><td>Biologie</td><td>Bakterien-Verdopplung</td><td class="s">●●●</td></tr>
       <tr><td class="nr">5</td><td>Physik</td><td>Grössenordnungen im Universum</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Knobelei</td><td>Potenztürme im Vergleich</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Fotografie</td><td>Blendenreihe</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Papier bis zum Mond', 2, r'''    <p>Ein Blatt (0.1 mm) wird wiederholt gefaltet; jede Faltung verdoppelt die Dicke.</p>
-    <p>(a) Wie dick ist der Stapel nach 10 Faltungen?</p>
-    <p>(b) Wie dick nach 42 Faltungen (in km)? Vergleiche mit der Monddistanz (384 400 km).</p>
-    <p>(c) Warum scheitert das reale Falten schon bei etwa 7–8 Faltungen?</p>
-''' + LINS4, tag='Klassiker')
-    + aufg(2, 'Zinseszins', 2, r'''    <p>5000 Fr. werden mit 2 % pro Jahr verzinst: \( K = 5000 \cdot 1.02^n \).</p>
-    <p>(a) Kontostand nach 10 Jahren?</p>
-    <p>(b) Zuwachs im 1. Jahr und im 10. Jahr — warum sind sie verschieden?</p>
-''' + LINS4, tag='Finanzen')
-    + aufg(3, 'Kilo oder Kibi?', 2, r'''    <p>1 KiB \( = 2^{10} \) Byte, 1 kB \( = 10^3 \) Byte.</p>
-    <p>(a) Berechne \( 2^{10} \). Um wie viel Prozent ist 1 KiB grösser als 1 kB?</p>
-    <p>(b) Schätze \( 2^{30} \) mit der Faustregel \( 2^{10} \approx 10^3 \).</p>
-    <p>(c) Ein «500-GB»-Datenträger (\( 500 \cdot 10^9 \) Byte): Wie viele GiB
-    (\( 2^{30} \) Byte) zeigt das Betriebssystem an?</p>
-''' + LINS4, tag='Informatik')
+    + aufg(1, 'Kettennachricht', 2, r'''    <p>Jemand schickt eine Nachricht an 4 Personen (Runde 1). In jeder Runde leitet jede Person, die sie eben erhalten hat,
+    sie an 4 neue Personen weiter.</p>
+    <p>(a) Wie viele Personen erhalten die Nachricht in Runde 5?</p>
+    <p>(b) In welcher Runde erhalten erstmals mehr als 9 Millionen Personen die Nachricht? Schätze zuerst mit
+    \( 4^n = 2^{2n} \) und \( 2^{10} \approx 10^3 \).</p>
+    <p>(c) Warum ist das Modell bei so vielen Runden nicht mehr realistisch?</p>
+''' + k_linien(6), tag='Medien')
+    + aufg(2, 'Teuerung vorwärts und rückwärts', 2, r'''    <p>Ein Mittagsmenü kostet heute CHF 18. Nimm an, dass der Preis jedes Jahr um 1.5 % steigt, auch in der Vergangenheit:
+    \( P(n) = 18 \cdot 1.015^n \).</p>
+    <p>(a) Wie viel kostet das Menü in 20 Jahren?</p>
+    <p>(b) Berechne \( P(-10) \). Was bedeutet das Resultat?</p>
+    <p>(c) Jemand rechnet: «20 mal 1.5 % sind 30 %.» Um wie viel Prozent steigt der Preis wirklich, und warum ist es mehr?</p>
+''' + k_linien(6), tag='Wirtschaft')
+    + aufg(3, 'Farben und Festplatten', 2, r'''    <p>Ein Bit hat zwei mögliche Werte. Mit \(n\) Bit lassen sich \( 2^n \) Zustände unterscheiden.</p>
+    <p>(a) Ein Bildpunkt speichert seine Farbe mit 24 Bit. Schätze die Anzahl Farben mit \( 2^{10} \approx 10^3 \), rechne dann genau.</p>
+    <p>(b) Eine Festplatte ist mit 2 TB angeschrieben (\( 2 \cdot 10^{12} \) Byte). Das Betriebssystem rechnet in TiB
+    (\( 2^{40} \) Byte). Welche Zahl zeigt es an?</p>
+    <p>(c) 1 KiB ist 2.4 % grösser als 1 kB. Um wie viel Prozent ist 1 TiB grösser als 1 TB? Begründe mit einem Potenzgesetz.</p>
+''' + k_linien(6), tag='Informatik')
     + aufg(4, 'Bakterien-Verdopplung', 3, r'''    <p>Eine Kultur startet mit 100 Zellen und verdoppelt sich alle 20 Minuten.</p>
-    <p>(a) Wie viele Zellen nach 2 Stunden?</p>
-    <p>(b) Nach wie vielen Verdopplungen sind es über eine Million?
-    (Nutze \( 2^{10} \approx 10^3 \).)</p>
-''' + LINS4, tag='Biologie')
+    <p>(a) Wie viele Zellen sind es nach 2 Stunden?</p>
+    <p>(b) Nach wie vielen Verdopplungen sind es erstmals über eine Million? Nutze \( 2^{10} \approx 10^3 \) und prüfe nach.</p>
+    <p>(c) Schreibe die Anzahl Zellen nach \(t\) Stunden als Potenzterm. Welcher Exponent gehört zu \( t = \tfrac{1}{2} \)?</p>
+''' + k_linien(6), tag='Biologie')
     + aufg(5, 'Grössenordnungen im Universum', 3, r'''    <p>Wasserstoffatom \( \approx 10^{-10} \) m, Mensch \( \approx 2 \cdot 10^0 \) m,
     beobachtbares Universum \( \approx 8.8 \cdot 10^{26} \) m.</p>
     <p>(a) Wie viele Zehnerpotenzen liegen zwischen Atom und Mensch?</p>
     <p>(b) Wie viele zwischen Mensch und Universum? Steht der Mensch in der Mitte?</p>
-''' + LINS4, tag='Physik')
-    + aufg(6, 'Potenztürme im Vergleich', 3, r'''    <p>(a) Berechne \( 2^{3^2} \) und \( (2^3)^2 \).</p>
-    <p>(b) Welcher Turm ist grösser: \( 3^{2^3} \) oder \( 2^{3^3} \)? Erst schätzen,
-    dann rechnen.</p>
-    <p>(c) Formuliere die Turm-Regel und grenze sie vom Potenzgesetz \( (a^m)^n \) ab.</p>
-''' + LINS4, tag='Knobelei')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( 0.1 \cdot 2^{10} = 102.4 \) mm.</p>
-    <p>(b) \( \approx 439\,805 \) km — am Mond vorbei.</p>
-    <p>(c) Die Fläche halbiert sich pro Faltung; nach 8 Faltungen wäre ein A4-Blatt
-    25.6 mm dick, aber nur noch rund 13 mm × 19 mm gross.</p>''')
-    + loes(2, r'''    <p>(a) \( \approx 6094.97 \) CHF.</p>
-    <p>(b) 1. Jahr: 100 CHF; 10. Jahr: \( 5000 \cdot 1.02^9 \cdot 0.02 \approx 119.51 \) CHF
-    — der Zins wirkt auf den gewachsenen Betrag.</p>''')
-    + loes(3, r'''    <p>(a) 1024; 1 KiB ist 2.4 % grösser als 1 kB.</p>
-    <p>(b) \( 2^{30} = (2^{10})^3 \approx 10^9 \).</p>
-    <p>(c) \( 500 \cdot 10^9 / 2^{30} \approx 465.7 \) GiB — daher die «fehlenden» GB.</p>''')
+''' + k_linien(6), tag='Physik')
+    + aufg(6, 'Blendenreihe', 3, r'''    <p>Die Blende steuert, wie viel Licht in eine Kamera fällt. Zur Blendenstufe \(n\) gehört die Blendenzahl
+    \( k = 2^{\frac{n}{2}} \). Die Lichtmenge ist proportional zu \( k^{-2} \).</p>
+    <p>(a) Schreibe die Blendenzahlen der Stufen 3, 4 und 7 mit Wurzeln und runde auf eine Dezimale.</p>
+    <p>(b) Auf einem Objektiv steht die Blendenzahl 16. Welche Stufe ist das?</p>
+    <p>(c) Zeige mit einem Potenzgesetz: Jede Stufe mehr halbiert die Lichtmenge.</p>
+    <p>(d) Wie viel Mal weniger Licht gibt Blendenzahl 16 als Blendenzahl 2?</p>
+''' + k_linien(7), tag='Fotografie')
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) \( 4^5 = 1024 \).</p>
+    <p>(b) Gesucht ist \( 2^{2n} > 9 \cdot 10^6 \). Es ist \( 2^{20} \approx 10^6 \), dazu kommt etwas mehr als \( 2^3 = 8 \), also \( 2n \) rund 23 bis 24.
+    Nachrechnen: \( 4^{11} = 4\,194\,304 \) reicht nicht, \( 4^{12} = 16\,777\,216 \) reicht. In Runde 12.</p>
+    <p>(c) Es gibt nicht mehr genug neue Personen: Viele erhalten die Nachricht mehrmals, und nicht alle leiten sie weiter.</p>''')
+    + loes(2, r'''    <p>(a) \( 18 \cdot 1.015^{20} \approx 24.24 \), also rund CHF 24.25.</p>
+    <p>(b) \( 18 \cdot 1.015^{-10} = \dfrac{18}{1.015^{10}} \approx 15.51 \). So viel kostete das Menü nach diesem Modell vor 10 Jahren.</p>
+    <p>(c) \( 1.015^{20} \approx 1.347 \), also rund 34.7 %. Die 1.5 % werden jedes Jahr vom schon gestiegenen Preis gerechnet.</p>''')
+    + loes(3, r'''    <p>(a) \( 2^{24} = 2^4 \cdot (2^{10})^2 \approx 16 \cdot 10^6 \), genau 16 777 216 Farben.</p>
+    <p>(b) \( 2 \cdot 10^{12} : 2^{40} \approx 1.82 \) TiB.</p>
+    <p>(c) \( \dfrac{2^{40}}{10^{12}} = \left(\dfrac{2^{10}}{10^3}\right)^4 = 1.024^4 \approx 1.0995 \), also rund 10.0 %. Der Faktor 1.024 kommt viermal vor.</p>''')
     + loes(4, r'''    <p>(a) 2 h = 6 Verdopplungen: \( 100 \cdot 2^6 = 6400 \).</p>
-    <p>(b) \( 100 \cdot 2^n > 10^6 \Rightarrow 2^n > 10^4 = 10 \cdot 10^3 \approx 10 \cdot 2^{10} \).
-    Wegen \( 2^3 < 10 < 2^4 \) braucht es 14 Verdopplungen (\( 2^{13} = 8192 \), \( 2^{14} = 16\,384 \)), also rund 4.7 h.</p>''')
-    + loes(5, r'''    <p>(a) \( \dfrac{2 \cdot 10^0}{10^{-10}} = 2 \cdot 10^{10} \): gut 10 Zehnerpotenzen.</p>
-    <p>(b) \( \dfrac{8.8 \cdot 10^{26}}{2 \cdot 10^0} = 4.4 \cdot 10^{26} \): gut 26 Zehnerpotenzen. Nein, der Mensch
-    steht viel näher beim Atom. Die Mitte läge bei rund \( 3 \cdot 10^8 \) m, etwa der Distanz Erde–Mond.</p>''')
-    + loes(6, r'''    <p>(a) \( 512 \) und \( 64 \).</p>
-    <p>(b) \( 3^8 = 6561 \) vs. \( 2^{27} = 134\,217\,728 \) — hier schlägt der viel höhere
-    Exponent die grössere Basis.</p>
-    <p>(c) Türme ohne Klammer von oben auswerten (Konvention); \( (a^m)^n = a^{mn} \)
-    gilt nur mit Klammer.</p>''')
+    <p>(b) \( 100 \cdot 2^n > 10^6 \), also \( 2^n > 10^4 = 10 \cdot 10^3 \approx 10 \cdot 2^{10} \).
+    Wegen \( 2^3 < 10 < 2^4 \) braucht es 14 Verdopplungen. Probe: \( 2^{13} = 8192 \) reicht nicht, \( 2^{14} = 16\,384 \) reicht. Das dauert rund 4.7 h.</p>
+    <p>(c) In einer Stunde gibt es 3 Verdopplungen: \( 100 \cdot 2^{3t} \). Für \( t = \tfrac{1}{2} \) ist der Exponent \( \tfrac{3}{2} \),
+    das sind \( 100 \cdot \sqrt{2^3} \approx 283 \) Zellen.</p>''')
+    + loes(5, r'''    <p>(a) \( 2 \cdot 10^0 : 10^{-10} = 2 \cdot 10^{10} \): gut 10 Zehnerpotenzen.</p>
+    <p>(b) \( 8.8 \cdot 10^{26} : (2 \cdot 10^0) = 4.4 \cdot 10^{26} \): gut 26 Zehnerpotenzen. Nein, der Mensch
+    steht viel näher beim Atom. Die Mitte läge bei \( \sqrt{10^{-10} \cdot 8.8 \cdot 10^{26}} \approx 3 \cdot 10^8 \) m, etwa der Distanz Erde–Mond.</p>''')
+    + loes(6, r'''    <p>(a) Stufe 3: \( 2^{\frac{3}{2}} = \sqrt{8} \approx 2.8 \). Stufe 4: \( 2^2 = \sqrt{16} = 4 \). Stufe 7: \( 2^{\frac{7}{2}} = \sqrt{128} \approx 11.3 \).</p>
+    <p>(b) \( 2^{\frac{n}{2}} = 16 = 2^4 \), also \( n = 8 \).</p>
+    <p>(c) \( k^{-2} = \left(2^{\frac{n}{2}}\right)^{-2} = 2^{-n} \). Für \( n + 1 \) ist \( 2^{-(n+1)} = 2^{-n} \cdot 2^{-1} \), also die Hälfte.</p>
+    <p>(d) \( \dfrac{2^{-2}}{16^{-2}} = \left(\dfrac{16}{2}\right)^2 = 8^2 = 64 \)-mal weniger.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -7432,6 +7632,17 @@ V_SERIE = (
 #  s1-1  GRUNDLAGEN ARITHMETIK/ALGEBRA (STRUKTUR-BLICK)
 # ═══════════════════════════════════════════════════════════════════
 
+W_STYLE_HANDOUT = r'''<style>
+  .druck-wrapper h2 { font-size: 12.5pt; margin: 2.5mm 0 1.5mm; padding-bottom: 1mm; }
+  .druck-wrapper .doc-header { margin-bottom: 3mm; }
+  .druck-wrapper p { margin: 0 0 1mm; }
+  .druck-wrapper table.ftb-tabelle { margin: 1.5mm 0; }
+  .druck-wrapper table.ftb-tabelle td { padding: 0.9mm 2mm; }
+  .druck-wrapper .block { margin: 1.5mm 0; padding: 2mm 3.5mm; }
+  .druck-wrapper .doc-fuss { margin-top: 3mm; }
+</style>
+'''
+
 W_HANDOUT = r'''
   <h2>1. Die Struktur eines Terms</h2>
   <div class="block block-def">
@@ -7446,32 +7657,36 @@ W_HANDOUT = r'''
   <h2>2. Umform-Werkzeuge (beide Richtungen)</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Summe → Produkt</td><td class="li">Ausklammern (\( 6x^2 + 9x = 3x(2x+3) \)), Binome rückwärts</td></tr>
-      <tr><td class="li">Produkt → Summe</td><td class="li">Ausmultiplizieren, Binome vorwärts</td></tr>
+      <tr><td class="li" style="width:35%">Summe/Differenz → Produkt</td><td class="li">Ausklammern (\( 6x^2 + 9x = 3x(2x+3) \)), Binome rückwärts</td></tr>
+      <tr><td class="li">Produkt → Summe/Differenz</td><td class="li">Ausmultiplizieren, Binome vorwärts</td></tr>
       <tr><td class="li">binomische Formeln</td><td>\( (a \pm b)^2 = a^2 \pm 2ab + b^2; \quad (a+b)(a-b) = a^2 - b^2 \)</td></tr>
+      <tr><td class="li">Minus ausklammern</td><td>\( b - a = -(a - b) \)</td></tr>
+      <tr><td class="li">Bausteine</td><td class="li">Für \(a\) und \(b\) darf ein ganzer Term stehen: \( (x+3)^2 - 7^2 = (x-4)(x+10) \)</td></tr>
     </tbody>
   </table>
+  <p>Vollständig faktorisieren: zuerst ausklammern, dann nach einer binomischen Formel suchen.</p>
 
   <h2>3. Struktur-Regeln — Produkt ✓, Summe ✗</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Kürzen</td><td>\( \tfrac{ac}{bc} = \tfrac{a}{b} \), aber \( \tfrac{a+c}{b+c} \neq \tfrac{a}{b} \)</td></tr>
-      <tr><td class="li">Wurzel</td><td>\( \sqrt{ab} = \sqrt{a}\sqrt{b} \), aber \( \sqrt{a+b} \neq \sqrt{a} + \sqrt{b} \)</td></tr>
+      <tr><td class="li" style="width:35%">Kürzen (\( b, c \neq 0 \))</td><td>\( \tfrac{ac}{bc} = \tfrac{a}{b} \), aber \( \tfrac{a+c}{b+c} \neq \tfrac{a}{b} \)</td></tr>
+      <tr><td class="li">Wurzel (\( a, b \geq 0 \))</td><td>\( \sqrt{ab} = \sqrt{a}\sqrt{b} \), aber \( \sqrt{a+b} \neq \sqrt{a} + \sqrt{b} \)</td></tr>
       <tr><td class="li">Potenz</td><td>\( (ab)^2 = a^2 b^2 \), aber \( (a+b)^2 \neq a^2 + b^2 \)</td></tr>
-      <tr><td class="li">Logarithmus</td><td>\( \log(ab) = \log a + \log b \), aber nicht für Summen</td></tr>
+      <tr><td class="li">Logarithmus (\( a, b > 0 \))</td><td>\( \log(ab) = \log a + \log b \), aber nicht für Summen</td></tr>
     </tbody>
   </table>
-  <p>\( \neq \) heisst: im Allgemeinen nicht gleich. <strong>Merksatz:</strong> Wurzel und Potenz verteilen sich auf
-  Produkte und Quotienten, nicht auf Summen und Differenzen.</p>
+  <p>\( \neq \) heisst: im Allgemeinen nicht gleich.</p>
 
   <h2>4. Strukturgerecht berechnen</h2>
   <p>Hierarchie: Klammern → Potenzen → Punkt → Strich. Negative Zahlen beim Einsetzen
   <strong>in Klammern</strong>: \( 3(-2)^2 - 2(-2) + 1 = 17 \). Struktur als Rechenvorteil:
   \( 17 \cdot 23 = (20-3)(20+3) = 391 \); \( 99^2 = (100-1)^2 = 9801 \).</p>
+  <p><strong>Doppelbruch:</strong> innen vor aussen. Zähler und Nenner je zu einem Bruch machen, mit dem Kehrwert
+  des Nenners multiplizieren, faktorisieren, kürzen. Werte, die einen Nenner null machen, sind auch nach dem Kürzen nicht erlaubt.</p>
 
   <h2>5. Die Zahlenprobe</h2>
   <p>Einen einfachen Wert (nicht 0 oder 1) in Original und Ergebnis einsetzen: Verschiedene Resultate
-  <strong>widerlegen</strong> die Umformung (z.B. \( (3+4)^2 = 49 \neq 25 \)). Gleiche Resultate beweisen
+  <strong>widerlegen</strong> die Umformung (z.B. \( (3+4)^2 = 49 \), aber \( 3^2 + 4^2 = 25 \)). Gleiche Resultate beweisen
   nichts — beweisen kann nur die Algebra.</p>
 
   <div class="block block-merksatz">
@@ -7487,7 +7702,7 @@ W_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Grundregel</td><td class="li">zuletzt ausgeführter Rechenschritt = Struktur</td></tr>
-      <tr><td class="li">Beispiele</td><td class="li">\( (a+b)^2 \) Potenz · \( a^2 - b^2 \) Differenz · \( 3x(x-2) \) Produkt</td></tr>
+      <tr><td class="li">Beispiele</td><td class="li">\( (a+b)^2 \) Potenz; \( a^2 - b^2 \) Differenz; \( 3x(x-2) \) Produkt</td></tr>
     </tbody>
   </table>
 
@@ -7505,7 +7720,8 @@ W_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Kürzen</td><td class="li">nur gemeinsame <strong>Faktoren</strong> — vorher faktorisieren</td></tr>
-      <tr><td class="li">Verteilen (√, Potenz, log)</td><td class="li">nur über Produkte/Quotienten, nie über Summen</td></tr>
+      <tr><td class="li">Verteilen (Wurzel, Potenz)</td><td class="li">nur über Produkte/Quotienten, nie über Summen</td></tr>
+      <tr><td class="li">Logarithmus</td><td>\( \log(ab) = \log a + \log b \)</td></tr>
       <tr><td class="li">typische Fehler (im Allgemeinen \( \neq \))</td><td>\( \tfrac{x+6}{6} \neq x; \quad \sqrt{a^2+b^2} \neq a+b; \quad (2x)^3 = 8x^3 \)</td></tr>
     </tbody>
   </table>
@@ -7520,60 +7736,105 @@ W_FORMELAUSZUG = r'''
   </table>
 '''
 
+W_LIN = lambda n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>\n'
+W_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
 W_TDS = (
-    A_TDS_INTRO
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>12 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen — diese stehen am Ende. <strong>Hilfsmittel:</strong> nur Formelsammlung
+    Promath, kein Taschenrechner. <strong>Zeitvorgabe:</strong> ca. 60 Minuten.</p>
+  </div>
+'''
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Schreibe in die Lücken:</p>
     <div class="lueckentext">
-      Der <span class="lueck"></span> ausgeführte Rechenschritt bestimmt die Struktur.<br>
-      Kürzen streicht gemeinsame <span class="lueck"></span>, nie Summanden.<br>
-      Ein <span class="lueck"></span> widerlegt eine falsche Umformung.
+      \( 7 + (x-1)^2 \) ist eine <span class="lueck"></span>, weil man zuletzt addiert.<br>
+      Zähler und Nenner kürzt man mit einem gemeinsamen <span class="lueck"></span>.<br>
+      Eine falsche Regel widerlegt man mit einem <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Struktur bestimmen', 1, r'''    <p>Bestimme die Struktur: (a) \( (a+b)^2 \) &nbsp; (b) \( 3x(x-2) \) &nbsp;
-    (c) \( a^2 - b^2 \) &nbsp; (d) \( \tfrac{x}{x+1} \)</p>
-''' + LINS)
-    + aufg(3, 'Termwert', 1, r'''    <p>Berechne \( 3x^2 - 2x + 1 \) für \( x = -2 \) (negative Werte in Klammern!).</p>
-''' + LINS)
+    + aufg(2, 'Struktur bestimmen', 1, r'''    <p>Summe, Differenz, Produkt, Quotient oder Potenz?</p>
+    <p>(a) \( 4 - (x+3)^2 \) &nbsp;&nbsp; (b) \( (4-x)^3 \) &nbsp;&nbsp; (c) \( (x+1)(x-6) \) &nbsp;&nbsp;
+    (d) \( \dfrac{2x-7}{x^2} \) &nbsp;&nbsp; (e) \( 9x^4 \)</p>
+''' + W_LIN(3))
+    + aufg(3, 'Termwert', 1, r'''    <p>Berechne: (a) \( -x^2 + 4x - 1 \) für \( x = -3 \) &nbsp;&nbsp;
+    (b) \( \dfrac{(a-b)^2}{ab} \) für \( a = -2 \) und \( b = 4 \)</p>
+''' + W_LIN(4))
     + '  <div class="gruppe-titel">Umformen</div>\n'
-    + aufg(4, 'Ausklammern', 2, r'''    <p>Faktorisiere: (a) \( 8x^2 - 12x \) &nbsp; (b) \( 25 \cdot 16 + 25 \cdot 4 \)
-    (Rechenvorteil nutzen!)</p>
-''' + LINS)
-    + aufg(5, 'Binome vorwärts', 2, r'''    <p>Multipliziere aus: (a) \( (2x+5)^2 \) &nbsp; (b) \( (x-3)(x+3) \)</p>
-''' + LINS)
-    + aufg(6, 'Binome rückwärts', 2, r'''    <p>Faktorisiere: (a) \( x^2 - 49 \) &nbsp; (b) \( 9a^2 - 12ab + 4b^2 \)</p>
-''' + LINS)
+    + aufg(4, 'Ausklammern', 2, r'''    <p>Schreibe als Produkt: (a) \( 15x^2 - 20x \) &nbsp;&nbsp; (b) \( x(a-4) + 3(4-a) \)</p>
+    <p>(c) Berechne geschickt: \( 37 \cdot 18 + 37 \cdot 82 \)</p>
+''' + W_LIN(4))
+    + aufg(5, 'Binome vorwärts', 2, r'''    <p>Multipliziere aus: (a) \( (3x-8)^2 \) &nbsp;&nbsp; (b) \( (6-5a)(6+5a) \)</p>
+''' + W_LIN(3))
+    + aufg(6, 'Vollständig faktorisieren', 2, r'''    <p>(a) \( 64 - y^2 \) &nbsp;&nbsp; (b) \( 49a^2 + 28ab + 4b^2 \) &nbsp;&nbsp;
+    (c) \( 7x^3 - 28x \)</p>
+''' + W_LIN(4))
     + '  <div class="gruppe-titel">Struktur-Regeln</div>\n'
-    + aufg(7, 'Kürzen', 2, r'''    <p>Vereinfache: (a) \( \dfrac{6x+9}{3} \) &nbsp; (b) \( \dfrac{x^2-9}{x+3} \)</p>
-''' + LINS)
-    + aufg(8, 'Fehler entlarven', 2, r'''    <p>Widerlege mit Zahlenproben: (a) \( \tfrac{x+6}{6} = x \) &nbsp;
-    (b) \( \sqrt{a^2+b^2} = a+b \)</p>
-''' + LINS)
-    + aufg(9, 'Doppelbruch', 3, r'''    <p>Berechne \( \dfrac{1/2 + 1/3}{1/6} \) — innen vor aussen!</p>
-''' + LINS)
+    + aufg(7, 'Kürzen', 2, r'''    <p>Vereinfache. Welche \(x\) sind bei (b) und (c) nicht erlaubt?</p>
+    <p>(a) \( \dfrac{12x-18}{6} \) &nbsp;&nbsp; (b) \( \dfrac{x^2-81}{x+9} \) &nbsp;&nbsp;
+    (c) \( \dfrac{3-x}{x^2-3x} \)</p>
+''' + W_LIN(5))
+    + aufg(8, 'Fehler entlarven', 2, r'''    <p>Widerlege mit einer Zahlenprobe. Forme bei (a) und (c) die linke Seite richtig um.</p>
+    <p>(a) \( \dfrac{8x+5}{8} = x + 5 \) &nbsp;&nbsp; (b) \( \sqrt{x^2 + 49} = x + 7 \) &nbsp;&nbsp;
+    (c) \( (5x)^2 = 5x^2 \)</p>
+''' + W_LIN(5))
+    + aufg(9, 'Doppelbruch', 3, r'''    <p>(a) Berechne \( \dfrac{\tfrac{3}{4} - \tfrac{1}{6}}{\tfrac{7}{24}} \). &nbsp;&nbsp;
+    (b) Vereinfache \( \dfrac{\tfrac{1}{2} + \tfrac{1}{x}}{x + 2} \) für \( x \neq 0 \) und \( x \neq -2 \).</p>
+''' + W_LIN(6))
     + '  <div class="gruppe-titel">Struktur als Rechenvorteil</div>\n'
-    + aufg(10, 'Kopfrechnen', 2, r'''    <p>Berechne mit dem 3. Binom: (a) \( 17 \cdot 23 \) &nbsp; (b) \( 51 \cdot 49 \)</p>
-''' + LINS)
-    + aufg(11, 'Quadrat-Trick', 2, r'''    <p>Berechne \( 99^2 \) mit dem 2. Binom.</p>
-''' + LINS)
-    + aufg(12, 'Nachbarzahlen', 3, r'''    <p>Beweise: \( (n-1)(n+1) = n^2 - 1 \) — und berechne damit \( 29 \cdot 31 \).</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>zuletzt</strong> · <strong>Faktoren</strong> · <strong>Gegenbeispiel</strong>
+    + aufg(10, 'Kopfrechnen', 2, r'''    <p>Berechne mit einer binomischen Formel: (a) \( 34 \cdot 46 \) &nbsp;&nbsp; (b) \( 71^2 \) &nbsp;&nbsp;
+    (c) \( 85^2 - 15^2 \)</p>
+''' + W_LIN(4))
+    + aufg(11, 'Bausteine sehen', 3, r'''    <p>Schreibe als Produkt: (a) \( (x-1)^2 - 25 \) &nbsp;&nbsp; (b) \( 36 - (y+1)^2 \)</p>
+''' + W_LIN(4))
+    + aufg(12, 'Zwei Quadrate nebeneinander', 3, r'''    <p>Behauptung: Die Differenz der Quadrate zweier aufeinanderfolgender natürlicher Zahlen ist gleich ihrer Summe.</p>
+    <p>(a) Prüfe die Behauptung mit \( 8 \) und \( 7 \). &nbsp;&nbsp; (b) Beweise sie mit \( n + 1 \) und \( n \).</p>
+    <p>(c) Berechne damit \( 1001^2 - 1000^2 \).</p>
+''' + W_LIN(5))
+    + W_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p><strong>Summe</strong>; <strong>Faktor</strong>; <strong>Gegenbeispiel</strong>
     (Zahlenprobe mit verschiedenen Werten).</p>''')
-    + loes(2, r'''    <p>(a) Potenz · (b) Produkt · (c) Differenz · (d) Quotient.</p>''')
-    + loes(3, r'''    <p>\( 3 \cdot 4 + 4 + 1 = 17 \).</p>''')
-    + loes(4, r'''    <p>(a) \( 4x(2x-3) \). (b) \( 25(16+4) = 500 \).</p>''')
-    + loes(5, r'''    <p>(a) \( 4x^2 + 20x + 25 \). (b) \( x^2 - 9 \).</p>''')
-    + loes(6, r'''    <p>(a) \( (x-7)(x+7) \). (b) \( (3a-2b)^2 \) — Mittelglied-Kontrolle
-    \( 2 \cdot 3a \cdot 2b = 12ab \) ✓.</p>''')
-    + loes(7, r'''    <p>(a) \( \tfrac{3(2x+3)}{3} = 2x+3 \). (b) \( \tfrac{(x-3)(x+3)}{x+3} = x-3 \)
-    (\( x \neq -3 \)).</p>''')
-    + loes(8, r'''    <p>(a) \( x=6 \): \( 2 \neq 6 \). (b) \( a = 3, b = 4 \): \( 5 \neq 7 \).</p>''')
-    + loes(9, r'''    <p>\( \tfrac{5/6}{1/6} = 5 \).</p>''')
-    + loes(10, r'''    <p>(a) \( 400 - 9 = 391 \). (b) \( 2500 - 1 = 2499 \).</p>''')
-    + loes(11, r'''    <p>\( (100-1)^2 = 10000 - 200 + 1 = 9801 \).</p>''')
-    + loes(12, r'''    <p>3. Binom mit \( a = n, b = 1 \); \( 29 \cdot 31 = 900 - 1 = 899 \).</p>''')
+    + loes(2, r'''    <p>(a) Differenz; (b) Potenz; (c) Produkt; (d) Quotient; (e) Produkt, denn der Exponent gehört nur zu \(x\).</p>''')
+    + loes(3, r'''    <p>(a) \( -(-3)^2 + 4 \cdot (-3) - 1 = -9 - 12 - 1 = -22 \)</p>
+    <p>(b) \( \dfrac{(-6)^2}{-8} = \dfrac{36}{-8} = -4.5 \)</p>''')
+    + loes(4, r'''    <p>(a) \( 5x(3x-4) \)</p>
+    <p>(b) \( x(a-4) - 3(a-4) = (a-4)(x-3) \), denn \( 4 - a = -(a-4) \).</p>
+    <p>(c) \( 37 \cdot (18 + 82) = 37 \cdot 100 = 3700 \)</p>''')
+    + loes(5, r'''    <p>(a) \( 9x^2 - 48x + 64 \) &nbsp;&nbsp; (b) \( 36 - 25a^2 \)</p>''')
+    + loes(6, r'''    <p>(a) \( (8-y)(8+y) \)</p>
+    <p>(b) \( (7a+2b)^2 \), das Mittelglied passt: \( 2 \cdot 7a \cdot 2b = 28ab \).</p>
+    <p>(c) \( 7x(x^2-4) = 7x(x-2)(x+2) \)</p>''')
+    + loes(7, r'''    <p>(a) \( \dfrac{6(2x-3)}{6} = 2x - 3 \)</p>
+    <p>(b) \( \dfrac{(x-9)(x+9)}{x+9} = x - 9 \), nicht erlaubt ist \( x = -9 \).</p>
+    <p>(c) \( \dfrac{-(x-3)}{x(x-3)} = -\dfrac{1}{x} \), nicht erlaubt sind \( x = 0 \) und \( x = 3 \).</p>''')
+    + loes(8, r'''    <p>Andere Zahlen sind auch richtig, wenn die beiden Seiten verschieden sind.</p>
+    <p>(a) \( x = 2 \): \( \tfrac{21}{8} = 2.625 \), aber \( 2 + 5 = 7 \). Richtig ist \( x + \tfrac{5}{8} \).</p>
+    <p>(b) \( x = 24 \): \( \sqrt{625} = 25 \), aber \( 24 + 7 = 31 \).</p>
+    <p>(c) \( x = 2 \): \( 10^2 = 100 \), aber \( 5 \cdot 4 = 20 \). Richtig ist \( 25x^2 \).</p>''')
+    + loes(9, r'''    <p>(a) Zähler: \( \tfrac{9}{12} - \tfrac{2}{12} = \tfrac{7}{12} \). Dann \( \tfrac{7}{12} \cdot \tfrac{24}{7} = 2 \).</p>
+    <p>(b) Zähler: \( \tfrac{x+2}{2x} \). Dann \( \tfrac{x+2}{2x} \cdot \tfrac{1}{x+2} = \tfrac{1}{2x} \).</p>''')
+    + loes(10, r'''    <p>(a) \( (40-6)(40+6) = 1600 - 36 = 1564 \)</p>
+    <p>(b) \( (70+1)^2 = 4900 + 140 + 1 = 5041 \)</p>
+    <p>(c) \( (85-15)(85+15) = 70 \cdot 100 = 7000 \)</p>''')
+    + loes(11, r'''    <p>(a) \( (x-1-5)(x-1+5) = (x-6)(x+4) \)</p>
+    <p>(b) \( (6-(y+1))(6+(y+1)) = (5-y)(7+y) \)</p>''')
+    + loes(12, r'''    <p>(a) \( 64 - 49 = 15 \) und \( 8 + 7 = 15 \) ✓</p>
+    <p>(b) \( (n+1)^2 - n^2 = n^2 + 2n + 1 - n^2 = 2n + 1 \), und die Summe ist \( (n+1) + n = 2n + 1 \).</p>
+    <p>(c) \( 1001 + 1000 = 2001 \)</p>''')
 )
+
+W_FIGUR = r'''    <div style="text-align:center;margin:2mm 0"><svg viewBox="-16 -6 120 104" style="width:46mm;height:auto" role="img" aria-label="Vier gleiche Rechtecke mit Länge a und Breite b liegen wie ein Windrad um ein kleines Quadrat und bilden ein grosses Quadrat.">
+      <g fill="#e6eef8" stroke="#1a4f8a" stroke-width="1">
+        <rect x="0" y="0" width="24" height="60"/><rect x="24" y="0" width="60" height="24"/>
+        <rect x="60" y="24" width="24" height="60"/><rect x="0" y="60" width="60" height="24"/>
+      </g>
+      <rect x="24" y="24" width="36" height="36" fill="#fff" stroke="#1a4f8a" stroke-width="1"/>
+      <g font-family="serif" font-style="italic" font-size="9" text-anchor="middle" fill="#1a1a1a">
+        <text x="30" y="94">a</text><text x="72" y="94">b</text><text x="-7" y="33">a</text><text x="-7" y="75">b</text>
+      </g>
+    </svg></div>
+'''
 
 W_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
@@ -7586,67 +7847,78 @@ W_SERIE = (
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Kopfrechnen</td><td>Binom-Tricks an der Kasse</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Handwerk</td><td>Der quadratische Rahmen</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Fehleranalyse</td><td>Vier Fehlumformungen</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Geometrie</td><td>Flächenbeweis der Binome</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Technik</td><td>Formel strukturgerecht auswerten</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Zahlentheorie</td><td>Nachbarzahlen und Quadrate</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Handwerk</td><td>Plattenflächen im Kopf</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">2</td><td>Metallbau</td><td>Unterlagscheibe</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Fehleranalyse</td><td>Richtiges Resultat, falscher Weg</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Geometrie</td><td>Vier Rechtecke im Quadrat</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Optik</td><td>Brennweite einer Linse</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Zahlen</td><td>Quadrate von Zahlen mit Endziffer 5</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Binom-Tricks an der Kasse', 2, r'''    <p>Berechne im Kopf — mit der passenden binomischen Formel:</p>
-    <p>(a) \( 17 \cdot 23 \) &nbsp;&nbsp; (b) \( 96 \cdot 104 \) &nbsp;&nbsp;
-    (c) \( 99^2 \)</p>
-''' + LINS4, tag='Kopfrechnen')
-    + aufg(2, 'Der quadratische Rahmen', 2, r'''    <p>Ein quadratischer Spiegel (\( b = 0.8 \) m) sitzt in einem quadratischen Rahmen
-    (Aussenseite \( a = 1.2 \) m).</p>
-    <p>(a) Berechne die Rahmenfläche \( a^2 - b^2 \) direkt.</p>
-    <p>(b) Berechne sie über \( (a+b)(a-b) \) — welche Variante ist
-    kopfrechenfreundlicher?</p>
-''' + LINS4, tag='Handwerk')
-    + aufg(3, 'Vier Fehlumformungen', 2, r'''    <p>Widerlege jede Umformung mit einer Zahlenprobe und benenne den Struktur-Fehler:</p>
-    <p>(a) \( \tfrac{x+6}{6} = x \) &nbsp; (b) \( \sqrt{a^2+b^2} = a+b \) &nbsp;
-    (c) \( (2x)^3 = 2x^3 \) &nbsp; (d) \( \tfrac{a+c}{b+c} = \tfrac{a}{b} \)</p>
-''' + LINS4, tag='Fehleranalyse')
-    + aufg(4, 'Flächenbeweis der Binome', 3, r'''    <p>Ein Quadrat mit Seite \( a + b \) wird durch einen horizontalen und einen vertikalen
-    Schnitt so in vier Teilflächen zerlegt, dass ein Quadrat \( a^2 \) und ein Quadrat \( b^2 \) entstehen.</p>
-    <p>(a) Skizziere die Zerlegung und beschrifte die vier Teilflächen.</p>
-    <p>(b) Lies daraus die erste binomische Formel ab.</p>
-    <p>(c) Warum «fehlt» im falschen \( a^2 + b^2 \) genau \( 2ab \)?</p>
-''' + LINS4, tag='Geometrie')
-    + aufg(5, 'Formel strukturgerecht auswerten', 3, r'''    <p>Die Brennweite einer Linse erfüllt \( \tfrac{1}{f} = \tfrac{1}{g} + \tfrac{1}{b} \)
-    mit \( g = 30 \) cm und \( b = 20 \) cm.</p>
-    <p>(a) Bestimme die Struktur der rechten Seite und fasse sie zusammen.</p>
-    <p>(b) Berechne \( f \) — warum wäre «\( f = g + b = 50 \) cm» ein Struktur-Fehler?</p>
-''' + LINS4, tag='Technik')
-    + aufg(6, 'Nachbarzahlen und Quadrate', 3, r'''    <p>(a) Beweise mit einer binomischen Formel: \( (n-1)(n+1) = n^2 - 1 \).</p>
-    <p>(b) Berechne damit \( 199 \cdot 201 \).</p>
-    <p>(c) Zeige umgekehrt: \( n^2 = (n-1)(n+1) + 1 \) — und nutze das für \( 41^2 \)
-    (über \( 40 \cdot 42 \)).</p>
-''' + LINS4, tag='Zahlentheorie')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( (20-3)(20+3) = 391 \). (b) \( (100-4)(100+4) = 9984 \).
-    (c) \( (100-1)^2 = 9801 \).</p>''')
-    + loes(2, r'''    <p>(a) \( 1.44 - 0.64 = 0.8\ \text{m}^2 \).</p>
-    <p>(b) \( 2 \cdot 0.4 = 0.8\ \text{m}^2 \) — die faktorisierte Form ist reine
-    Kopfrechnung.</p>''')
-    + loes(3, r'''    <p>(a) \( x=6 \): \( 2 \neq 6 \) — aus Summe gekürzt. (b) \( a = 3, b = 4 \): \( 5 \neq 7 \)
-    — Wurzel verteilt. (c) \( x=1 \): \( 8 \neq 2 \) — Faktor nicht mitpotenziert.
-    (d) \( a = 1, b = 2, c = 2 \): \( \tfrac{3}{4} \neq \tfrac{1}{2} \) — Summanden «gekürzt».</p>''')
-    + loes(4, r'''    <p>(a) Teilflächen: \( a^2 \), \( b^2 \) und zwei Rechtecke \( ab \).</p>
-    <p>(b) Gesamtfläche \( (a+b)^2 = a^2 + 2ab + b^2 \).</p>
-    <p>(c) \( a^2 + b^2 \) zählt nur die zwei Quadrate — die beiden Rechtecke
-    \( 2ab \) fehlen.</p>''')
-    + loes(5, r'''    <p>(a) Summe von Quotienten: \( \tfrac{1}{30} + \tfrac{1}{20} = \tfrac{2+3}{60}
-    = \tfrac{5}{60} = \tfrac{1}{12} \).</p>
-    <p>(b) \( \tfrac{1}{f} = \tfrac{1}{12} \), also \( f = 12 \) cm. Bei \( f = g + b \) würde der Kehrwert
-    einzeln auf die Summanden verteilt; der Kehrwert einer Summe ist aber nicht die Summe der Kehrwerte.</p>''')
-    + loes(6, r'''    <p>(a) 3. Binom mit \( b = 1 \).</p>
-    <p>(b) \( 200^2 - 1 = 39\,999 \).</p>
-    <p>(c) Aus (a): \( (n-1)(n+1) + 1 = n^2 - 1 + 1 = n^2 \). Mit \( n = 41 \):
-    \( 41^2 = 40 \cdot 42 + 1 = 1680 + 1 = 1681 \).</p>''')
+    + aufg(1, 'Plattenflächen im Kopf', 1, r'''    <p>Berechne den Flächeninhalt im Kopf, mit der passenden binomischen Formel.</p>
+    <p>(a) Platte \( 47\;\text{cm} \) mal \( 53\;\text{cm} \) &nbsp;&nbsp;
+    (b) Platte \( 2.9\;\text{m} \) mal \( 3.1\;\text{m} \)</p>
+    <p>(c) Quadratisches Blech mit der Seite \( 103\;\text{mm} \)</p>
+''' + W_LIN(4), tag='Handwerk')
+    + aufg(2, 'Unterlagscheibe', 2, r'''    <p>Eine Unterlagscheibe hat den Aussenradius \( R = 13\;\text{mm} \) und den Lochradius \( r = 7\;\text{mm} \).
+    Ihre Fläche ist \( A = \pi R^2 - \pi r^2 \).</p>
+    <p>(a) Welche Struktur hat der Term? Schreibe ihn als Produkt mit möglichst vielen Faktoren.</p>
+    <p>(b) Berechne \(A\) zuerst als Vielfaches von \( \pi \), dann gerundet.</p>
+    <p>(c) Nils rechnet \( \pi (R - r)^2 \). Was erhält er, und welchen Struktur-Fehler hat er gemacht?</p>
+''' + W_LIN(5), tag='Metallbau')
+    + aufg(3, 'Richtiges Resultat, falscher Weg', 2, r'''    <p>Lea kürzt \( \dfrac{x^2 - 36}{x - 6} \) so: «\( x^2 : x = x \) und \( -36 : (-6) = 6 \), also \( x + 6 \).»</p>
+    <p>(a) Zeige mit einem erlaubten Weg, dass ihr Resultat stimmt. Für welches \(x\) gilt es nicht?</p>
+    <p>(b) Wende Leas Methode auf \( \dfrac{x^2 + 36}{x + 6} \) an und widerlege das Resultat mit einer Zahlenprobe.</p>
+    <p>(c) Erkläre, warum die Methode nicht erlaubt ist.</p>
+''' + W_LIN(6), tag='Fehleranalyse')
+    + aufg(4, 'Vier Rechtecke im Quadrat', 3, r'''    <p>Vier gleiche Rechtecke mit der Länge \(a\) und der Breite \(b\) (\( a > b \)) liegen um ein kleines Quadrat.
+    Zusammen bilden sie ein grosses Quadrat.</p>
+''' + W_FIGUR + r'''    <p>(a) Gib die Seiten des grossen und des kleinen Quadrats als Term an.</p>
+    <p>(b) Lies aus der Figur ab, was \( (a+b)^2 - (a-b)^2 \) ist.</p>
+    <p>(c) Beweise das Resultat durch Umformen. &nbsp;&nbsp; (d) Berechne damit \( 52^2 - 48^2 \).</p>
+''' + W_LIN(7), tag='Geometrie')
+    + aufg(5, 'Brennweite einer Linse', 3, r'''    <p>Für die Brennweite \(f\) einer Linse gilt \( \dfrac{1}{f} = \dfrac{1}{g} + \dfrac{1}{b} \). Dabei ist
+    \(g\) der Abstand des Gegenstands und \(b\) der Abstand des Bildes von der Linse.</p>
+    <p>(a) Welche Struktur hat die rechte Seite? Schreibe sie als einen Bruch.</p>
+    <p>(b) Gib \(f\) als Term ohne Doppelbruch an.</p>
+    <p>(c) Berechne \(f\) für \( g = 60\;\text{cm} \) und \( b = 12\;\text{cm} \).</p>
+    <p>(d) Jemand rechnet \( f = g + b \). Erkläre den Struktur-Fehler.</p>
+''' + W_LIN(7), tag='Optik')
+    + aufg(6, 'Quadrate von Zahlen mit Endziffer 5', 3, r'''    <p>Trick für \( 35^2 \): \( 3 \cdot 4 = 12 \), dahinter \( 25 \) schreiben, also \( 1225 \).</p>
+    <p>(a) Berechne mit dem Trick \( 85^2 \) und \( 115^2 \).</p>
+    <p>(b) Eine Zahl mit der Endziffer \(5\) hat die Form \( 10z + 5 \). Forme \( (10z+5)^2 \) so um, dass man
+    den Trick sieht.</p>
+    <p>(c) Erkläre, was eine Rechnung mit Buchstaben mehr leistet als das Nachrechnen von Beispielen.</p>
+''' + W_LIN(7), tag='Zahlen')
+    + W_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( (50-3)(50+3) = 2500 - 9 = 2491 \), also \( 2491\;\text{cm}^2 \)</p>
+    <p>(b) \( (3-0.1)(3+0.1) = 9 - 0.01 = 8.99 \), also \( 8.99\;\text{m}^2 \)</p>
+    <p>(c) \( (100+3)^2 = 10000 + 600 + 9 = 10609 \), also \( 10609\;\text{mm}^2 \)</p>''')
+    + loes(2, r'''    <p>(a) Differenz. \( \pi(R^2 - r^2) = \pi(R-r)(R+r) \)</p>
+    <p>(b) \( \pi \cdot 6 \cdot 20 = 120\pi \approx 377 \), also rund \( 377\;\text{mm}^2 \)</p>
+    <p>(c) \( \pi \cdot 6^2 = 36\pi \approx 113 \), also rund \( 113\;\text{mm}^2 \), viel zu wenig. \( R^2 - r^2 \) ist eine Differenz von Quadraten,
+    \( (R-r)^2 \) das Quadrat einer Differenz. Das Quadrat verteilt sich nicht auf die Differenz.</p>''')
+    + loes(3, r'''    <p>(a) \( \dfrac{(x-6)(x+6)}{x-6} = x + 6 \). Für \( x = 6 \) ist der ursprüngliche Term nicht definiert.</p>
+    <p>(b) Leas Methode gibt wieder \( x + 6 \). Mit \( x = 2 \): \( \tfrac{40}{8} = 5 \), aber \( 2 + 6 = 8 \). Die Umformung ist falsch.</p>
+    <p>(c) Sie teilt Summand durch Summand. Kürzen darf man nur gemeinsame Faktoren von Zähler und Nenner.
+    Bei (a) stimmt das Resultat zufällig, \( x^2 + 36 \) lässt sich nicht mit dem Faktor \( x + 6 \) schreiben.</p>''')
+    + loes(4, r'''    <p>(a) Grosses Quadrat: \( a + b \). Kleines Quadrat: \( a - b \).</p>
+    <p>(b) Zwischen den Quadraten liegen die vier Rechtecke: \( (a+b)^2 - (a-b)^2 = 4ab \)</p>
+    <p>(c) \( a^2 + 2ab + b^2 - (a^2 - 2ab + b^2) = 4ab \). Oder mit der 3. binomischen Formel:
+    \( (a+b-a+b)(a+b+a-b) = 2b \cdot 2a = 4ab \)</p>
+    <p>(d) \( a + b = 52 \) und \( a - b = 48 \), also \( a = 50 \) und \( b = 2 \): \( 4 \cdot 50 \cdot 2 = 400 \)</p>''')
+    + loes(5, r'''    <p>(a) Summe (von zwei Quotienten). Hauptnenner \( gb \): \( \dfrac{1}{g} + \dfrac{1}{b} = \dfrac{b + g}{gb} \)</p>
+    <p>(b) Auf beiden Seiten den Kehrwert nehmen: \( f = \dfrac{gb}{g + b} \)</p>
+    <p>(c) \( f = \dfrac{60 \cdot 12}{72} = 10 \), die Brennweite beträgt \( 10\;\text{cm} \).</p>
+    <p>(d) Hier wurde von jedem Summanden einzeln der Kehrwert genommen. Der Kehrwert einer Summe ist aber nicht die Summe
+    der Kehrwerte. \( 60 + 12 = 72 \) ist weit weg von \( 10 \).</p>''')
+    + loes(6, r'''    <p>(a) \( 8 \cdot 9 = 72 \), also \( 85^2 = 7225 \). \( 11 \cdot 12 = 132 \), also \( 115^2 = 13225 \).</p>
+    <p>(b) \( (10z+5)^2 = 100z^2 + 100z + 25 = 100 \cdot z(z+1) + 25 \). Mal \( 100 \) schiebt das Produkt \( z(z+1) \) um zwei Stellen
+    nach links, dort steht dann \( 25 \).</p>
+    <p>(c) Beispiele zeigen den Trick nur für einzelne Zahlen. Die Umformung gilt für jedes \(z\) und beweist ihn für alle
+    Zahlen mit der Endziffer \(5\).</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -7833,7 +8105,7 @@ SEITEN = [
     ('s1-3-logarithmen', 'Logarithmen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Logarithmen', STYLE_SERIE, '1.0', '', V_SERIE),
     ('s1-1-grundlagen', 'Grundlagen Arithmetik/Algebra', 'Handout', 'handout.html',
-     'Handout — Theorie', '', '1.0', '', W_HANDOUT),
+     'Handout — Theorie', W_STYLE_HANDOUT, '1.0', '', W_HANDOUT),
     ('s1-1-grundlagen', 'Grundlagen Arithmetik/Algebra', 'Formelauszug', 'formelauszug.html',
      'Grundlagen Arithmetik/Algebra — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, W_FORMELAUSZUG),
     ('s1-1-grundlagen', 'Grundlagen Arithmetik/Algebra', 'Teste dich selbst', 'teste-dich-selbst.html',

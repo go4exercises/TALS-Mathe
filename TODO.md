@@ -1570,8 +1570,8 @@ interpolierte Anker der neu gesprochenen Szenen nicht nachgemessen.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 
 ### Themenseite s1-1 (gemeldet, nicht geändert)
-- [ ] **Beispiel 1, \((x^2-9)/(x+3)\): Auch falsches gliedweises Kürzen gibt \(x-3\); die Zahlenprobe bestätigt den Fehler.**
-- [ ] \(\sqrt{a+b} \neq \sqrt{a}+\sqrt{b}\) als Allaussage (Gleichheit bei \(b = 0\)); Tabelle führt \(\sqrt{a\cdot b} = \sqrt{a}\cdot\sqrt{b}\) ohne \(a, b \geq 0\).
+- [x] **Beispiel 1, \((x^2-9)/(x+3)\): Auch falsches gliedweises Kürzen gibt \(x-3\); die Zahlenprobe bestätigt den Fehler.** **Behoben 01.01.2027.**
+- [x] \(\sqrt{a+b} \neq \sqrt{a}+\sqrt{b}\) als Allaussage (Gleichheit bei \(b = 0\)); Tabelle führt \(\sqrt{a\cdot b} = \sqrt{a}\cdot\sqrt{b}\) ohne \(a, b \geq 0\). **Behoben 01.01.2027.**
 
 ## Prüfung Gleichungen: Grundlagen, GF 2.1 (25.12.2026)
 
