@@ -6,6 +6,13 @@
 <title>Handout · Algebraische Terme — Mathe begreifbar</title>
 <link rel="stylesheet" href="../../../schriften.css">
 <link rel="stylesheet" href="../../print.css">
+<style>
+  .druck-wrapper h2 { margin-top: 3mm; }
+  .druck-wrapper table.ftb-tabelle { margin: 1.5mm 0; }
+  .druck-wrapper table.ftb-tabelle th,
+  .druck-wrapper table.ftb-tabelle td { padding: 0.9mm 2mm; }
+  .doc-fuss { margin-top: 2mm; }
+</style>
 <script>
 MathJax = {
   tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
@@ -38,7 +45,7 @@ MathJax = {
       <tr><td class="li">Monom</td><td class="li">\(3x^2y\)</td><td class="li">ein Glied, nur Produkt</td></tr>
       <tr><td class="li">Polynom</td><td class="li">\(5x^3 - 2x^2 + 7x - 4\)</td><td class="li">Summe von Monomen</td></tr>
       <tr><td class="li">rationaler Term</td><td class="li">\(\dfrac{x+1}{x-2}\)</td><td class="li">Variable im Nenner</td></tr>
-      <tr><td class="li">Wurzelterm</td><td class="li">\(\sqrt{x+3}\)</td><td class="li">Variable unter Wurzel</td></tr>
+      <tr><td class="li">Wurzelterm</td><td class="li">\(\sqrt{x+3}\)</td><td class="li">Variable unter der Wurzel</td></tr>
     </tbody>
   </table>
 
@@ -80,25 +87,40 @@ MathJax = {
   </table>
 
   <h2>6. Faktorisieren (ohne Polynomdivision)</h2>
-  <p><strong>Faktorisieren</strong> ist das Umgekehrte von Klammern auflösen: aus einer Summe ein Produkt machen. Drei Werkzeuge:</p>
+  <p><strong>Faktorisieren</strong> ist die Umkehrung des Ausmultiplizierens: Aus einer Summe wird ein Produkt. Vier Werkzeuge:</p>
   <ol>
     <li><strong>Ausklammern:</strong> gemeinsamer Faktor → \(6x^2 - 9x = 3x(2x - 3)\)</li>
     <li><strong>Binomische Formel rückwärts:</strong> Muster erkennen → \(x^2 - 16 = (x+4)(x-4)\)</li>
-    <li><strong>Kombiniert:</strong> erst ausklammern, dann binomisch → \(2x^2 - 18 = 2(x^2 - 9) = 2(x+3)(x-3)\)</li>
+    <li><strong>Zweiklammersatz:</strong> zwei Zahlen mit Summe \(p\) und Produkt \(q\) → \(x^2 + 5x + 6 = (x+2)(x+3)\)</li>
+    <li><strong>Gruppieren</strong> bei vier Gliedern → \(ax + ay + 2x + 2y = a(x+y) + 2(x+y) = (a+2)(x+y)\)</li>
   </ol>
-  <p><strong>Strategie-Reihenfolge</strong>: (1) <em>Immer zuerst</em> nach einem gemeinsamen Faktor suchen (Zahl, Variable, oder beides). (2) Dann auf eine binomische Formel prüfen (drei Glieder mit \(\pm 2ab\)-Mittelterm? Differenz zweier Quadrate?). (3) Wenn nichts davon passt: einsetzen und Vereinfachen ist meist ohne Faktorisierung lösbar.</p>
+  <p><strong>Strategie-Reihenfolge</strong>: (1) <em>Immer zuerst</em> den gemeinsamen Faktor ausklammern (Zahl, Variable oder beides). (2) Dann auf eine binomische Formel prüfen: \(2x^2 - 18 = 2(x^2 - 9) = 2(x+3)(x-3)\). (3) Passt keine: bei drei Gliedern Zweiklammersatz, bei vier Gliedern gruppieren. (4) Zur Probe ausmultiplizieren.</p>
 
-  <h2>7. Häufige Fallen</h2>
+  <h2>7. Bruchterme</h2>
+  <ul>
+    <li><strong>Definitionsmenge</strong> \(D\): am Anfang bestimmen, vor dem Kürzen. Alle Werte ausschliessen, für die ein Nenner \(0\) wird.
+        \(\dfrac{x+2}{x^2-9}\) hat \(D = \mathbb{R} \setminus \{-3;\, 3\}\).</li>
+    <li><strong>Kürzen:</strong> zuerst faktorisieren, nur gemeinsame <em>Faktoren</em> kürzen: \(\dfrac{x^2-9}{x^2+3x} = \dfrac{(x+3)(x-3)}{x(x+3)} = \dfrac{x-3}{x}\)</li>
+    <li><strong>Mal und geteilt:</strong> \(\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{ac}{bd}\) und \(\dfrac{a}{b} : \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}\) (Kehrwert)</li>
+    <li><strong>Plus und minus:</strong> Nenner faktorisieren, auf den Hauptnenner erweitern, Zähler in Klammern setzen:
+        \(\dfrac{4}{x^2-4} + \dfrac{1}{x+2} = \dfrac{4 + (x-2)}{(x+2)(x-2)} = \dfrac{1}{x-2}\)</li>
+    <li><strong>Vertauschte Differenz:</strong> \(5 - x = -(x-5)\), also \(\dfrac{1}{5-x} = -\dfrac{1}{x-5}\)</li>
+    <li><strong>Doppelbruch:</strong> Zähler und Nenner je auf einen Bruchstrich, dann Kehrwert:
+        \(\dfrac{x - \frac{9}{x}}{1 + \frac{3}{x}} = \dfrac{x^2-9}{x} \cdot \dfrac{x}{x+3} = x-3\)</li>
+  </ul>
+
+  <h2>8. Häufige Fallen</h2>
   <ul>
     <li>\(-(a-b) = -a+b\), nicht \(-a-b\). <em>Beispiel zur Selbstkontrolle</em> mit \(a=5, b=3\):
         \(-(5-3) = -(2) = -2\). Falsche Auflösung \(-5-3 = -8\) ergibt ein deutlich anderes Resultat;
         richtig ist \(-5+3 = -2\) ✓.</li>
-    <li>\((a+b)^2 \ne a^2 + b^2\) — der Mittelterm \(2ab\) fehlt sonst!</li>
-    <li>\(\sqrt{a^2+b^2} \ne a+b\) — Wurzel und Quadrat gleichen sich nur als Gesamtoperation aus</li>
+    <li>\((a+b)^2 \ne a^2 + b^2\): Der Mittelterm \(2ab\) fehlt.</li>
+    <li>\(\sqrt{a^2+b^2} \ne a+b\), ausser eine der Zahlen ist \(0\). Beispiel: \(\sqrt{3^2+4^2} = 5\), aber \(3+4 = 7\)</li>
+    <li>\(\dfrac{x+3}{3}\) lässt sich nicht kürzen: \(3\) ist im Zähler ein Summand, kein Faktor</li>
   </ul>
 
-  <h2>8. Zusammenfassung</h2>
-  <p class="merksatz">Algebraische Terme werden umgeformt durch Zusammenfassen gleichartiger Glieder, Klammern auflösen (vier Regeln), Anwenden der binomischen Formeln und Faktorisieren — alles <em>auch ohne Hilfsmittel</em>. Ohne Polynomdivision.</p>
+  <h2>9. Zusammenfassung</h2>
+  <p class="merksatz">Terme formst du um, indem du gleichartige Glieder zusammenfasst, Klammern auflöst, binomische Formeln anwendest, faktorisierst und Bruchterme kürzt oder gleichnamig machst. Alles auch ohne Hilfsmittel, ohne Polynomdivision.</p>
 
   <footer class="doc-fuss">
     <span>Mathe begreifbar · Grundlagen Algebraische Terme</span>

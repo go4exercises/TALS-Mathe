@@ -6,6 +6,17 @@
 <title>Anwendungsaufgaben · Algebraische Terme — Mathe begreifbar</title>
 <link rel="stylesheet" href="../../../schriften.css">
 <link rel="stylesheet" href="../../print.css">
+<style>
+  .aufg-rahmen { border: 1pt solid var(--linie); border-radius: 4px; padding: 4mm; margin: 3mm 0; page-break-inside: avoid; break-inside: avoid; }
+  .aufg-rahmen .aufg-kopf { margin-bottom: 2mm; }
+  .schwierig { font-family: var(--mono); font-size: 8pt; color: var(--tinte-2); margin-left: auto; letter-spacing: 0.5px; }
+  .schwierig .punkt { color: var(--blau); font-size: 9pt; }
+  .schwierig .punkt-leer { color: var(--linie); font-size: 9pt; }
+  .gruppe-titel { font-family: var(--serif); font-size: 11pt; font-weight: 700; color: var(--tinte); margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 0.6pt solid var(--linie); page-break-after: avoid; break-after: avoid; }
+  .lin-mehr { margin-bottom: 2mm; }
+  .lin-mehr .lin { height: 7mm; }
+  .aufg-nr + .aufg-titel { margin-left: 2mm; }
+</style>
 <script>
 MathJax = {
   tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
@@ -19,7 +30,7 @@ MathJax = {
 
 <div class="druck-bar no-print">
   <a class="db-back" href="../../../grundlagen/g1-3-algebraische-terme.html#downloads">← zurück zur Themenseite</a>
-  <span class="db-info">Aufgabenserie · A4 · 3 Seiten</span>
+  <span class="db-info">Aufgabenserie · A4 · 5 Seiten</span>
   <button class="db-print" onclick="window.print()">Seite drucken</button>
 </div>
 
@@ -34,7 +45,7 @@ MathJax = {
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th>Schwierigkeit</th></tr></thead>
     <tbody>
       <tr><td>1</td><td>Bauwesen</td><td>Quadratische Bodenplatten</td><td><span style="color:var(--orange)">●●○</span></td></tr>
-      <tr><td>2</td><td>Mobilität</td><td>Bremsweg-Faustformel</td><td><span style="color:var(--orange)">●●○</span></td></tr>
+      <tr><td>2</td><td>Mobilität</td><td>Anhalteweg-Faustformel</td><td><span style="color:var(--orange)">●●○</span></td></tr>
       <tr><td>3</td><td>Elektrotechnik</td><td>Leistungsformel umformen</td><td><span style="color:var(--orange)">●●●</span></td></tr>
       <tr><td>4</td><td>Logistik</td><td>Verpackung mit gleichem Rand</td><td><span style="color:var(--orange)">●●●</span></td></tr>
       <tr><td>5</td><td>Architektur</td><td>Differenz zweier Quadrate</td><td><span style="color:var(--orange)">●●●</span></td></tr>
@@ -47,13 +58,13 @@ MathJax = {
     <h3>1. Quadratische Bodenplatten <span class="punkte" style="color:var(--orange)">●●○</span></h3>
     <p>Eine quadratische Bodenplatte hat die Seitenlänge \(a\). Auf jeder Seite wird ein Streifen der Breite \(b\) abgeschnitten.</p>
     <div style="float:right;margin:0 0 6px 12px">
-      <svg viewBox="0 0 140 140" width="110" height="110" style="border:1px solid #c8c2b0;border-radius:5px;background:#f8f5ee" role="img" aria-label="Quadrat mit Seitenlänge a und ringsum abgeschnittenem Streifen der Breite b">
+      <svg viewBox="0 -8 140 148" width="110" height="116" style="border:1px solid #c8c2b0;border-radius:5px;background:#f8f5ee" role="img" aria-label="Quadrat mit Seitenlänge a und ringsum abgeschnittenem Streifen der Breite b">
         <!-- Aussenquadrat a×a -->
         <rect x="10" y="10" width="120" height="120" fill="#e8d8b8" stroke="#6b5530" stroke-width="1.5"/>
         <!-- Innenquadrat (a-2b)×(a-2b), Rand-b auf allen Seiten -->
         <rect x="30" y="30" width="80" height="80" fill="#3a6da0" fill-opacity="0.18" stroke="#1a4f8a" stroke-width="1.5"/>
         <!-- Beschriftung a -->
-        <text x="70" y="8" font-size="10" text-anchor="middle" fill="#6b5530" font-family="JetBrains Mono, monospace">a</text>
+        <text x="70" y="5" font-size="10" text-anchor="middle" fill="#6b5530" font-family="JetBrains Mono, monospace">a</text>
         <!-- Beschriftung b für oberen Streifen -->
         <line x1="118" y1="10" x2="118" y2="30" stroke="#6b5530" stroke-width="0.5"/>
         <text x="125" y="22" font-size="9" fill="#6b5530" font-family="JetBrains Mono, monospace">b</text>
@@ -72,18 +83,15 @@ MathJax = {
 
   <div class="aufg-rahmen">
     <span class="bereich-tag">Mobilität</span>
-    <h3>2. Bremsweg-Faustformel <span class="punkte" style="color:var(--orange)">●●○</span></h3>
-    <p>Eine vereinfachte Bremsweg-Formel ist \(s = \dfrac{v^2}{100} + \dfrac{v}{10}\) (mit \(v\) in km/h, \(s\) in m).</p>
+    <h3>2. Anhalteweg-Faustformel <span class="punkte" style="color:var(--orange)">●●○</span></h3>
+    <p>Den Anhalteweg eines Autos schätzt man mit \(s = \dfrac{v^2}{100} + \dfrac{3v}{10}\) (mit \(v\) in km/h, \(s\) in m).</p>
     <div class="block block-fehler" style="margin:6px 0">
-      <div class="block-titel">⚠ Modell-Disclaimer</div>
-      <p style="margin:0">Dies ist eine vereinfachte Modellformel zur Übung der Ausklammerns —
-      <em>nicht</em> die offizielle Schweizer Verkehrs-Faustformel. Die Schweizer Fahrschul-Konvention
-      lautet: Bremsweg \(= (v/10)^2\) m und Reaktionsweg \(= (v/10) \cdot 3\) m bei einer Sekunde
-      Reaktionszeit. Beispiel \(v = 50\) km/h: Bremsweg \(25\) m, Reaktionsweg \(15\) m,
-      Anhalteweg \(40\) m. Im echten Strassenverkehr daher die offizielle Formel verwenden.</p>
+      <div class="block-titel">⚠ Nur eine Faustformel</div>
+      <p style="margin:0">Der erste Summand ist der Bremsweg auf trockener Strasse, der zweite der Reaktionsweg
+      bei einer Sekunde Reaktionszeit. Bei Nässe oder Schnee ist der Bremsweg deutlich länger.</p>
     </div>
     <p>(a) Klammere den Faktor \(\dfrac{v}{10}\) aus.<br>
-    (b) Berechne mit der vereinfachten Form den Bremsweg für \(v = 50\,\text{km/h}\).<br>
+    (b) Berechne mit der ausgeklammerten Form den Anhalteweg für \(v = 50\,\text{km/h}\).<br>
     (c) Warum ist die ausgeklammerte Form für die Berechnung praktischer?</p>
     <div class="lin-mehr">
       <div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div>
@@ -108,8 +116,8 @@ MathJax = {
     <h3>4. Verpackung mit gleichem Rand <span class="punkte" style="color:var(--orange)">●●●</span></h3>
     <p>Ein quadratisches Etikett der Seitenlänge \(x\) wird mit einem Rand der Breite \(r\) auf eine Schachtel geklebt. Die Schachtelfläche ist also \((x + 2r)^2\).</p>
     <p>(a) Multipliziere \((x+2r)^2\) aus.<br>
-    (b) Wie gross ist der Anteil <em>nur</em> des Randes (ohne Etikett)? Stelle einen Term auf und vereinfache.<br>
-    (c) Berechne für \(x = 12\,\text{cm}\), \(r = 1{.}5\,\text{cm}\) den Randflächenanteil.</p>
+    (b) Wie gross ist die Fläche <em>nur</em> des Randes (ohne Etikett)? Stelle einen Term auf und vereinfache.<br>
+    (c) Berechne für \(x = 12\,\text{cm}\), \(r = 1{.}5\,\text{cm}\) die Randfläche. Wie viel Prozent der Schachtelfläche sind das?</p>
     <div class="lin-mehr">
       <div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div>
     </div>
@@ -132,8 +140,8 @@ MathJax = {
     <h3>6. Bakterienkultur — Modell vereinfachen <span class="punkte" style="color:var(--orange)">●●●</span></h3>
     <p>Die Anzahl Bakterien in zwei Schalen wird modelliert durch \(A(t) = 100 + 5t^2\) und \(B(t) = 60 + 3t^2\) (mit \(t\) in Stunden).</p>
     <div class="block block-fehler" style="margin:6px 0">
-      <div class="block-titel">⚠ Modell-Disclaimer</div>
-      <p style="margin:0">Reales Bakterienwachstum ist <em>exponentiell</em> (\(N(t) = N_0 \cdot 2^{t/T}\) mit Verdopplungszeit \(T\)), nicht polynomial. Hier verwenden wir bewusst eine vereinfachte Polynom-Form, um das Vereinfachen und Ausklammern von Termen zu üben — das realistischere Exponentialmodell folgt in <em>3.4 Exponentialfunktionen</em>.</p>
+      <div class="block-titel">⚠ Vereinfachtes Modell</div>
+      <p style="margin:0">Reales Bakterienwachstum ist <em>exponentiell</em> (\(N(t) = N_0 \cdot 2^{t/T}\) mit Verdopplungszeit \(T\)), nicht polynomial. Hier verwenden wir bewusst eine vereinfachte Polynom-Form, um das Vereinfachen und Ausklammern von Termen zu üben — das realistischere Exponentialmodell folgt im Schwerpunktfach (3.4 Exponentialfunktionen).</p>
     </div>
     <p>(a) Stelle den Term für die <em>Differenz</em> \(A(t) - B(t)\) auf und fasse zusammen.<br>
     (b) Stelle den Term für die <em>Summe</em> auf und klammere den grössten gemeinsamen Faktor aus.<br>
@@ -149,11 +157,11 @@ MathJax = {
 
   <p><strong>1.</strong> (a) Restseite \(=a-2b\), Restfläche \(=(a-2b)^2\). (b) \((a-2b)^2 = a^2 - 4ab + 4b^2\). (c) \(80^2 - 4\cdot 80 \cdot 5 + 4 \cdot 25 = 6400 - 1600 + 100 = 4900\,\text{cm}^2\) (kontrolliere: \((80-10)^2 = 70^2 = 4900\) ✓).</p>
 
-  <p><strong>2.</strong> (a) \(s = \dfrac{v}{10}\left(\dfrac{v}{10} + 1\right)\). (b) \(s = \dfrac{50}{10}(\dfrac{50}{10}+1) = 5 \cdot 6 = 30\,\text{m}\). (c) Faktorisierte Form ist eine einfache Multiplikation zweier kleiner Werte; ohne Klammer wären zwei Brüche zu addieren.</p>
+  <p><strong>2.</strong> (a) \(s = \dfrac{v}{10}\left(\dfrac{v}{10} + 3\right)\). (b) \(s = \dfrac{50}{10}\left(\dfrac{50}{10}+3\right) = 5 \cdot 8 = 40\,\text{m}\) (Kontrolle: \(25\,\text{m}\) Bremsweg und \(15\,\text{m}\) Reaktionsweg). (c) Faktorisierte Form ist eine einfache Multiplikation zweier kleiner Werte; ohne Klammer wären zwei Brüche zu addieren.</p>
 
-  <p><strong>3.</strong> (a) \(P_\text{ges} = U(I_1 + I_2)\) — die Gesamtspannung wirkt auf den Gesamtstrom (Summe paralleler Ströme). (b) \(P_\text{ges} = 230 \cdot (2+3) = 230 \cdot 5 = 1150\,\text{W}\). (c) \(P_\text{ges} = U(I_1 + I_2 + I_3)\).</p>
+  <p><strong>3.</strong> (a) \(P_\text{ges} = U(I_1 + I_2)\) — die gemeinsame Spannung mal den Gesamtstrom (Summe der parallelen Ströme). (b) \(P_\text{ges} = 230 \cdot (2+3) = 230 \cdot 5 = 1150\,\text{W}\). (c) \(P_\text{ges} = U(I_1 + I_2 + I_3)\).</p>
 
-  <p><strong>4.</strong> (a) \((x+2r)^2 = x^2 + 4rx + 4r^2\). (b) Randfläche \(= (x+2r)^2 - x^2 = 4rx + 4r^2 = 4r(x + r)\) — der letzte Schritt ist das <em>Distributivgesetz rückwärts</em>: aus \(4rx + 4r^2\) wird \(4r\) ausgeklammert. (c) \(4 \cdot 1{.}5 \cdot (12 + 1{.}5) = 6 \cdot 13{.}5 = 81\,\text{cm}^2\).</p>
+  <p><strong>4.</strong> (a) \((x+2r)^2 = x^2 + 4rx + 4r^2\). (b) Randfläche \(= (x+2r)^2 - x^2 = 4rx + 4r^2 = 4r(x + r)\) — der letzte Schritt ist das <em>Distributivgesetz rückwärts</em>: aus \(4rx + 4r^2\) wird \(4r\) ausgeklammert. (c) \(4 \cdot 1{.}5 \cdot (12 + 1{.}5) = 6 \cdot 13{.}5 = 81\,\text{cm}^2\). Die Schachtelfläche ist \(15^2 = 225\,\text{cm}^2\), der Rand macht also \(81 : 225 = 0{.}36 = 36\,\%\) aus.</p>
 
   <p><strong>5.</strong> (a) Differenz: \(a^2 - b^2\); faktorisiert: \((a+b)(a-b)\). (b) Die 3. binomische Formel. (c) Differenz: \(2500 - 900 = 1600\,\text{cm}^2\); faktorisiert: \((50+30)(50-30) = 80 \cdot 20 = 1600\,\text{cm}^2\). Die faktorisierte Form ist im Kopf rechenbar.</p>
 
