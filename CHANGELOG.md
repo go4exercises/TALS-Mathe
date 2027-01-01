@@ -112,6 +112,26 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 1. Januar 2027 · Animationen und Clips berichtigt, drei Ergänzungen
+
+### Hinzugefügt
+
+- **SP 4.3c Abstand windschiefer Geraden** (Ergänzung, vom Lehrplan nicht ausdrücklich genannt): Theorie, Beispiel 9, Aufgabe A9, je eine Aufgabe und
+  ein Abschnitt in «Teste dich selbst» und Handout, zwei Karten.
+- **GF 1.2 Vierfeldertafel:** Strategie, Beispiel, Aufgabe A8 mit prüfbarer Tabelle, Aufgabe 7 der Serie, eine Karte; der Lernpfad 1.2 verweist darauf.
+- **GF 2.M Textaufgaben:** «Teste dich selbst» (13 Aufgaben) und Aufgabenserie (6 Aufgaben), beide mit Lösungen.
+
+### Geändert
+
+- **Eigene Zahlen in Animation und Clip:** SP 1.2, 2.1, 2.2a, 2.2b, 3.2a, 3.2b, 3.3, 3.4a und 3.4b, jeweils zusammen umgestellt und neu vertont.
+- **Clips berichtigt:** sichtbare Kanten im Schrägbild (SP 4.1), Zuhause und Schule (GF 2.2b), Merksätze, Bezeichnungen wie auf der Themenseite,
+  «≈» vor gerundeten Werten (GF 1.4 bis 5.4, SP 3.4b, 4.2b).
+- **«Winkel im Raum»** statt «Raumwinkel» (SP 4.1). Beim Drachen ist e überall die Symmetrieachse (GF 5.2b).
+
+### Entfernt
+
+- `formelauszug.html` (46 Dateien, nirgends verlinkt) und der Teil der Bauskripte, der sie erzeugte.
+
 ## [2.0] — 1. Januar 2027 · Alle 47 Themenseiten geprüft
 
 Jede Themenseite wurde blind gelöst, mit Lehrplan und Prüfungsanforderungen verglichen, nachgerechnet und überarbeitet.

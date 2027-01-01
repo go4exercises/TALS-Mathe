@@ -349,7 +349,7 @@ TEIL = [
     praesentation=[('Anfangswert und Wachstumsfaktor', P4 + '3'), ('Verdopplungszeit und Halbwertszeit', P4 + '4'), ('Beschränktes Wachstum', P4 + '8')],
     leitprogramm=[('Kapitel 2', L4 + '#k2'), ('Kapitel 4', L4 + '#k4')],
     clips=[('Wachstum und Zerfall', CL + 's3-4-lp-wachstum-zerfall'), ('Sättigung', CL + 's3-4-lp-saettigung')],
-    themenseite=[('Bakterienkultur', T4A + '#einstieg'), ('Sättigungsprozesse', T4A + '#saettigung'), ('Zerfall und Alter', T4B + '#anim-radiokarbon')]),
+    themenseite=[('Ein Video geht viral', T4A + '#einstieg'), ('Sättigungsprozesse', T4A + '#saettigung'), ('Zerfall und Alter', T4B + '#anim-radiokarbon')]),
    lernpfad=[('Lernpfad', 'lernpfade/exponential-logarithmusfunktionen.html#k2'), ('Anwendungen', 'lernpfade/exponential-logarithmusfunktionen.html#anwendungen')],
    uebergang=[('Aufgaben 2a bis 2e', L4 + '#k2'), ('Aufgaben 4a bis 4d im Leitprogramm', L4 + '#k4')],
    automatisieren=[('Zufallsübungen zu Kapitel 2', L4 + '#k2'), ('Zufallsübungen zu Kapitel 4', L4 + '#k4')],
@@ -410,7 +410,7 @@ TEIL = [
    uebergang=[('Aufgaben 5a bis 5e im Leitprogramm', L4 + '#k5')],
    automatisieren=[('Zufallsübungen zu Kapitel 5', L4 + '#k5'),
                    ('Gesetzetrainer: Logarithmen', WZ + 'gesetzetrainer.html#bereich=logarithmen')],
-   verknuepfen=[('Wartezeit bis zur Zielmenge', T4B + '#anim-wartezeit'), ('Die log-Leiter', T4B + '#anim-log-leiter')],
+   verknuepfen=[('Oktaven zählen', T4B + '#anim-wartezeit'), ('Die log-Leiter', T4B + '#anim-log-leiter')],
    stufen=[
     (r'Ich kann begründen, warum der Logarithmus die Exponentialfunktion umkehrt.',
      r'Sven behauptet: «Die Umkehrfunktion von \(2^x\) ist \(\sqrt{x}\). Ich habe es getestet: \(2^4 = 16\) und \(\sqrt{16} = 4\).» Widerlege ihn mit \(x = 3\). Welche Funktion kehrt \(2^x\) wirklich um, und welche Funktion kehrt \(\sqrt{x}\) um?',

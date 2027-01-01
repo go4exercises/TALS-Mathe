@@ -50,7 +50,7 @@ TEIL = [
    automatisieren=[('Gesetzetrainer: Potenzen, rationale Exponenten', WZ + 'gesetzetrainer.html#bereich=potenzen,rational'),
                    ('Zufallsübungen zu Kapitel 4', L2 + '#k4')],
    verknuepfen=[('Exponenten-Treppe', T2 + '#anim-exponenten-treppe'),
-                ('Bakterienkultur: Zeit im Exponenten', 'schwerpunkt/s3-4a-exponentialfunktionen.html#anim-bakterien')],
+                ('Virales Video: Zeit im Exponenten', 'schwerpunkt/s3-4a-exponentialfunktionen.html#anim-bakterien')],
    stufen=[
     (r'Ich kann mit den Potenzgesetzen begründen, was ein rationaler oder negativer Exponent bedeutet.',
      r'(a) Begründe mit einem Potenzgesetz, warum \(5^{\frac{2}{3}}\) die dritte Wurzel aus \(25\) sein muss.<br>(b) Lena rechnet \(25^{-\frac{1}{2}} = -5\) und \(x^{\frac{1}{2}} \cdot x^{\frac{1}{5}} = x^{\frac{1}{10}}\) für \(x \gt 0\). Erkläre beide Fehler und berichtige sie.',

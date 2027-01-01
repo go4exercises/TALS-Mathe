@@ -389,9 +389,9 @@ MathJax = {
   </div>
   <canvas id="bm-canvas" aria-label="Baum mit Abstand und Sehwinkel"></canvas>
   <div class="bb-readout">
-    <div><span class="bb-h-lab">Gemessene Höhe</span><span class="bb-h" id="bm-h">19.20 m</span></div>
+    <div><span class="bb-h-lab">Gemessene Höhe</span><span class="bb-h" id="bm-h">≈ 19.20 m</span></div>
     <div style="color:var(--tinte-2);font-style:italic">— direkt am Bild abgelesen</div>
-    <div><span class="bb-h-lab">Verhältnis \(h/d\)</span><span class="bb-h" id="bm-hd" style="color:var(--blau)">1.28</span></div>
+    <div><span class="bb-h-lab">Verhältnis \(h/d\)</span><span class="bb-h" id="bm-hd" style="color:var(--blau)">≈ 1.28</span></div>
   </div>
   <div class="bb-cap">Verschiebe die Person (Abstand \(d\)) und kippe ihre Blickrichtung (Sehwinkel \(\alpha\)). Die rote Linie zeigt die tatsächliche Baumhöhe, die zum gewählten Sichtstrahl und Standort passt. Die Augenhöhe der Person vernachlässigen wir: Der Sichtstrahl beginnt am Boden.</div>
 </div>
@@ -1804,9 +1804,9 @@ MathJax = {
 <ol>
 <li><span class="tk-zeit">0:00</span><span>Bisher war der Winkel bekannt und die Seite gesucht. Jetzt umgekehrt: Das Verhältnis ist bekannt, der Winkel gesucht.</span></li>
 <li><span class="tk-zeit">0:08</span><span>Sie heissen Arkussinus, Arkuscosinus und Arkustangens — auf dem Rechner die zweite Belegung der drei Tasten. Sie machen die Winkelfunktion rückgängig.</span></li>
-<li><span class="tk-zeit">0:18</span><span>Und hier die Falle: Die hochgestellte minus eins bedeutet Umkehrfunktion, nicht Kehrwert. Sinus hoch minus eins von null Komma sechs ist nicht eins durch null Komma sechs.</span></li>
+<li><span class="tk-zeit">0:18</span><span>Und hier die Falle: Die hochgestellte minus eins bedeutet Umkehrfunktion, nicht Kehrwert. Sinus hoch minus eins von null Komma sechs ist nicht eins durch Sinus von null Komma sechs.</span></li>
 <li><span class="tk-zeit">0:28</span><span>Ein Beispiel: Gegenkathete vier, Ankathete sieben. Ohne Hypotenuse also Tangens — Tangens hoch minus eins von vier Siebteln ergibt rund neunundzwanzig Komma sieben Grad.</span></li>
-<li><span class="tk-zeit">0:40</span><span>Und eine Grenze: Der Rechner gibt immer nur einen Winkel zurück. Bei Sinus null Komma sechs gibt es aber auch hundertdreiundvierzig Komma eins Grad — im Dreieck ist das die stumpfe Möglichkeit.</span></li>
+<li><span class="tk-zeit">0:40</span><span>Und eine Grenze: Der Rechner gibt immer nur einen Winkel zurück. Bei Sinus null Komma sechs gibt es aber auch rund hundertdreiundvierzig Komma eins Grad — im Dreieck ist das die stumpfe Möglichkeit.</span></li>
 <li><span class="tk-zeit">0:51</span><span>Zum Mitnehmen: hoch minus eins heisst Umkehrung. Der Rechner liefert einen Winkel — ob es der gesuchte ist, prüft man an der Figur.</span></li>
 </ol>
 <h3 id="clip-g5-3-sinussatz" class="clip-h">Trigonometrie: der Sinussatz</h3>
@@ -3247,9 +3247,9 @@ window.addEventListener('resize', () => {
 
     document.getElementById('bm-vd').textContent = d.toFixed(1);
     document.getElementById('bm-va').textContent = aDeg.toFixed(0);
-    document.getElementById('bm-h').textContent = h.toFixed(2) + ' m';
+    document.getElementById('bm-h').textContent = (gl(h) === '≈' ? '≈ ' : '') + h.toFixed(2) + ' m';
     // h/d = tan α: hängt nur vom Sehwinkel ab, nicht vom Abstand
-    document.getElementById('bm-hd').textContent = (h / d).toFixed(2);
+    document.getElementById('bm-hd').textContent = (gl(h / d) === '≈' ? '≈ ' : '') + (h / d).toFixed(2);
 
     // Skalen — gleicher Massstab in x und y (1:1), damit der Sehwinkel im Bild
     // wirklich α ist. Fester Bereich für alle Reglerstellungen: 24 m breit
@@ -3433,7 +3433,7 @@ window.addEventListener('resize', () => {
 
     // h: rechts neben der Krone (bisherige Lage); passt das nicht (schmaler
     // Bildschirm, grosser Abstand), über der Baumspitze, ins Bild geklemmt
-    const hLabel = 'h = ' + h.toFixed(2) + ' m';
+    const hLabel = 'h ' + gl(h) + ' ' + h.toFixed(2) + ' m';
     const andere = aBox ? [aBox] : [];
     const hKand = [
       [xT_px + kronen_rx + 6, (kronen_yTop + ground_y) / 2, 'left', 'middle'],

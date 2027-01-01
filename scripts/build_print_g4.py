@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generator für die HTML-Druckseiten der g4-Themen (Datenanalyse).
-Erzeugt 12 Dateien: g4-1, g4-2, g4-3 × {handout, formelauszug, teste-dich-selbst, aufgabenserie}.
+Erzeugt 9 Dateien: g4-1, g4-2, g4-3 × {handout, teste-dich-selbst, aufgabenserie}.
 
 Pattern-Vorlage: downloads/grundlagen/g5-1-grundlagen/*.html (schlanker Stil).
 """
@@ -46,16 +46,6 @@ MathJax = {{
 
 </body>
 </html>
-'''
-
-FORMELAUSZUG_EXTRA_STYLE = '''<style>
-  body { font-size: 10pt; }
-  .druck-wrapper h2 { font-size: 12pt; margin-top: 4mm; }
-  .druck-wrapper p { margin: 0 0 1.5mm; font-size: 9.5pt; }
-  .druck-wrapper table.ftb-tabelle { font-size: 9.2pt; margin: 2mm 0; }
-  .druck-wrapper table.ftb-tabelle th,
-  .druck-wrapper table.ftb-tabelle td { padding: 1.2mm 2mm; }
-</style>
 '''
 
 
@@ -184,56 +174,6 @@ G4_1_HANDOUT = '''  <h2>1. Grundbegriffe</h2>
       <tr><td class="li">Fälschung</td><td class="li">Daten werden absichtlich verändert oder entfernt.</td></tr>
     </tbody>
   </table>
-'''
-
-G4_1_FORMELAUSZUG = '''  <h2>Grundbegriffe</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Grundgesamtheit</td><td>alle Objekte, über die eine Aussage gemacht werden soll</td></tr>
-      <tr><td class="li">Stichprobe</td><td>tatsächlich untersuchte Teilmenge der Grundgesamtheit</td></tr>
-      <tr><td class="li">Stichprobenumfang \\(n\\)</td><td>Anzahl Elemente der Stichprobe</td></tr>
-      <tr><td class="li">Merkmal / Ausprägung</td><td>untersuchte Eigenschaft / ihr Wert</td></tr>
-      <tr><td class="li">Urliste</td><td>Werte in Erhebungsreihenfolge</td></tr>
-      <tr><td class="li">Sortierte Liste</td><td>aufsteigend sortierte Urliste</td></tr>
-      <tr><td class="li">Rang</td><td>Position in der sortierten Liste, gleiche Werte belegen mehrere Ränge</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Merkmalstypen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Typ</th><th>Beschreibung</th><th>Beispiele</th></tr></thead>
-    <tbody>
-      <tr><td class="li">kategorial: nominal</td><td>Namen ohne Reihenfolge</td><td class="li">Lieblingsfach, Augenfarbe</td></tr>
-      <tr><td class="li">kategorial: ordinal</td><td>Stufen mit Reihenfolge</td><td class="li">T-Shirt-Grösse, Zufriedenheit</td></tr>
-      <tr><td class="li">diskret</td><td>Zahlen, nur einzelne Werte möglich</td><td class="li">Kinderzahl, Würfelaugen</td></tr>
-      <tr><td class="li">stetig</td><td>Zahlen, beliebig fein abstufbar</td><td class="li">Körpergrösse, Wartezeit</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Tabellenkalkulation — Funktionsnamen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Aufgabe</th><th>deutsch</th><th>englisch</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Anzahl</td><td>=ANZAHL(A1:A100)</td><td>=COUNT(A1:A100)</td></tr>
-      <tr><td class="li">Häufigkeit</td><td>=ZÄHLENWENN(A:A;"x")</td><td>=COUNTIF(A:A;"x")</td></tr>
-      <tr><td class="li">Maximum</td><td>=MAX(A:A)</td><td>=MAX(A:A)</td></tr>
-      <tr><td class="li">Minimum</td><td>=MIN(A:A)</td><td>=MIN(A:A)</td></tr>
-      <tr><td class="li">k-kleinster Wert</td><td>=KKLEINSTE(A:A;k)</td><td>=SMALL(A:A;k)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Qualitätsmerkmale einer Datenerhebung</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Merkmal</th><th>Frage</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Repräsentativität</td><td>Bildet die Stichprobe die Grundgesamtheit treu ab?</td></tr>
-      <tr><td class="li">Objektivität</td><td>Würde eine andere Person dieselben Werte messen?</td></tr>
-      <tr><td class="li">Genauigkeit</td><td>Passt die Messpräzision zum Zweck?</td></tr>
-    </tbody>
-  </table>
-
-  <p style="font-size:8.5pt;color:var(--tinte-2);font-style:italic;margin-top:5mm">Quelle: Anlehnung an „Formeln, Tabellen, Begriffe", Orell Füssli Lehrmittel.</p>
 '''
 
 G4_1_TESTE = '''  <h2>Aufgaben</h2>
@@ -538,64 +478,6 @@ G4_2_HANDOUT = '''  <h2>1. Klassieren — der Schritt vor dem Diagramm</h2>
     <div class="block-titel">💡 Korrelation ≠ Kausalität</div>
     <p>Ein erkennbarer Zusammenhang im Streudiagramm beweist nicht, dass das eine das andere <em>verursacht</em>. Beispiel: Eisverkauf und Sonnenbrand korrelieren — beide hängen aber an der Sonne, nicht aneinander.</p>
   </div>
-'''
-
-G4_2_FORMELAUSZUG = '''  <h2>Klassieren bei stetigen Daten</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Grösse</th><th>Formel / Faustregel</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Anzahl Klassen \\(k\\)</td><td>\\(\\approx \\sqrt{n}\\), gerundet</td></tr>
-      <tr><td class="li">Klassenbreite \\(b\\)</td><td>\\(b \\approx (\\text{max} - \\text{min}) / k\\), aufgerundet</td></tr>
-      <tr><td class="li">Klassenmitte</td><td>\\(\\text{Untergrenze} + b/2\\)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Diagrammwahl nach Datentyp</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Datentyp</th><th>Standarddiagramm</th><th>auch möglich</th></tr></thead>
-    <tbody>
-      <tr><td class="li">kategorial</td><td>Balken- oder Kuchendiagramm</td><td>Tabelle</td></tr>
-      <tr><td class="li">diskret</td><td>Balkendiagramm (mit Lücken)</td><td>Boxplot</td></tr>
-      <tr><td class="li">stetig</td><td>Histogramm (ohne Lücken)</td><td>Boxplot</td></tr>
-      <tr><td class="li">bivariat</td><td>Streudiagramm</td><td>—</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Verteilungsformen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Form</th><th>Erkennen</th><th>typisch bei</th></tr></thead>
-    <tbody>
-      <tr><td class="li">symmetrisch</td><td>spiegelbildlich um den Gipfel</td><td>Körpergrössen, Messfehler</td></tr>
-      <tr><td class="li">rechtsschief</td><td>langer Schwanz rechts</td><td>Einkommen, Wartezeiten</td></tr>
-      <tr><td class="li">linksschief</td><td>langer Schwanz links</td><td>Punktzahlen einer leichten Prüfung</td></tr>
-      <tr><td class="li">bimodal</td><td>zwei Gipfel</td><td>Körpergrössen von Kindern und Erwachsenen</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Boxplot — die fünf Zahlen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Element</th><th>Bedeutung</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Whisker links</td><td>Minimum (ohne einzeln gezeichnete Ausreisser)</td></tr>
-      <tr><td class="li">Box-links</td><td>Q1 (unteres Quartil)</td></tr>
-      <tr><td class="li">Mittellinie</td><td>Median</td></tr>
-      <tr><td class="li">Box-rechts</td><td>Q3 (oberes Quartil)</td></tr>
-      <tr><td class="li">Whisker rechts</td><td>Maximum (ohne einzeln gezeichnete Ausreisser)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Streudiagramm — Zusammenhangs-Typen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Typ</th><th>Punktwolke</th></tr></thead>
-    <tbody>
-      <tr><td class="li">positiv</td><td>steigend von links unten nach rechts oben</td></tr>
-      <tr><td class="li">negativ</td><td>fallend von links oben nach rechts unten</td></tr>
-      <tr><td class="li">kein Zusammenhang</td><td>ohne erkennbares Muster</td></tr>
-      <tr><td class="li">nichtlinear</td><td>klar erkennbarer Bogen oder Kurve</td></tr>
-    </tbody>
-  </table>
-
-  <p style="font-size:8.5pt;color:var(--tinte-2);font-style:italic;margin-top:5mm">Quelle: Anlehnung an „Formeln, Tabellen, Begriffe", Orell Füssli Lehrmittel.</p>
 '''
 
 G4_2_TESTE = '''  <h2>Aufgaben</h2>
@@ -1149,56 +1031,6 @@ G4_3_HANDOUT = '''  <h2>1. Lagemasse — wo liegt die Mitte?</h2>
   </div>
 '''
 
-G4_3_FORMELAUSZUG = '''  <h2>Lagemasse</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Mass</th><th>Symbol</th><th>Berechnung</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Mittelwert</td><td>\\(\\bar{x}\\)</td><td>\\(\\bar{x} = \\dfrac{1}{n}\\sum x_i\\)</td></tr>
-      <tr><td class="li">Median (n ungerade)</td><td>\\(\\tilde{x}\\)</td><td>Wert an Position \\(\\frac{n+1}{2}\\) der sortierten Liste</td></tr>
-      <tr><td class="li">Median (n gerade)</td><td>\\(\\tilde{x}\\)</td><td>Mittelwert der Werte an Positionen \\(\\frac{n}{2}\\) und \\(\\frac{n}{2}+1\\)</td></tr>
-      <tr><td class="li">Modus</td><td>\\(\\hat{x}\\)</td><td>häufigster Wert (mehrere Modi: <em>multimodal</em>)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Streumasse</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Mass</th><th>Symbol</th><th>Formel</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Spannweite</td><td>\\(R\\)</td><td>\\(R = x_{\\max} - x_{\\min}\\)</td></tr>
-      <tr><td class="li">Varianz</td><td>\\(s^2\\)</td><td>\\(s^2 = \\dfrac{1}{n-1}\\sum (x_i - \\bar{x})^2\\)</td></tr>
-      <tr><td class="li">Standardabweichung</td><td>\\(s\\)</td><td>\\(s = \\sqrt{s^2}\\)</td></tr>
-      <tr><td class="li">Quartilsdifferenz (IQR)</td><td>QD</td><td>\\(\\text{QD} = Q_3 - Q_1\\)</td></tr>
-      <tr><td class="li">Ausreisser (Faustregel)</td><td></td><td>unter \\(Q_1 - 1.5 \\cdot \\text{QD}\\) oder über \\(Q_3 + 1.5 \\cdot \\text{QD}\\)</td></tr>
-      <tr><td class="li">Boxplot, fünf Zahlen</td><td></td><td>\\(x_{\\min}\\), \\(Q_1\\), \\(\\tilde{x}\\), \\(Q_3\\), \\(x_{\\max}\\)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Tabellenkalkulation</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Mass</th><th>deutsch</th><th>englisch</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Mittelwert</td><td>=MITTELWERT(A:A)</td><td>=AVERAGE(A:A)</td></tr>
-      <tr><td class="li">Median</td><td>=MEDIAN(A:A)</td><td>=MEDIAN(A:A)</td></tr>
-      <tr><td class="li">Modus</td><td>=MODUS.EINF(A:A)</td><td>=MODE(A:A)</td></tr>
-      <tr><td class="li">Standardabw. (Stichprobe)</td><td>=STABW.S(A:A)</td><td>=STDEV.S(A:A)</td></tr>
-      <tr><td class="li">1. Quartil</td><td>=QUARTILE.INKL(A:A;1)</td><td>=QUARTILE.INC(A:A;1)</td></tr>
-      <tr><td class="li">3. Quartil</td><td>=QUARTILE.INKL(A:A;3)</td><td>=QUARTILE.INC(A:A;3)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>Faustregel zur Lagemass-Wahl</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Verteilung</th><th>Lagemass</th><th>passendes Streumass</th></tr></thead>
-    <tbody>
-      <tr><td class="li">symmetrisch, ohne Ausreisser</td><td>Mittelwert \\(\\bar{x}\\)</td><td>Standardabweichung \\(s\\)</td></tr>
-      <tr><td class="li">schief oder mit Ausreissern</td><td>Median \\(\\tilde{x}\\)</td><td>Quartilsdifferenz QD</td></tr>
-      <tr><td class="li">Kategorien ohne Reihenfolge (nominal)</td><td>Modus \\(\\hat{x}\\)</td><td>—</td></tr>
-    </tbody>
-  </table>
-
-  <p style="font-size:8.5pt;color:var(--tinte-2);font-style:italic;margin-top:2mm">Quelle: Anlehnung an „Formeln, Tabellen, Begriffe", Orell Füssli Lehrmittel.</p>
-'''
-
 G4_3_TESTE = '''  <h2>Aufgaben</h2>
 
   <ol style="margin:2mm 0 0 6mm;line-height:1.5">
@@ -1468,19 +1300,16 @@ G4_3_AUFGABEN = '''  <h2>Aufgaben</h2>
 SPECS = [
     # G4-1
     (G4_1, 'handout',           'Handout',           'Handout — Theorie',           '',                                                                              G4_1_HANDOUT, ''),
-    (G4_1, 'formelauszug',      'Formelauszug',      'Formelauszug',                '',                                                                              G4_1_FORMELAUSZUG, FORMELAUSZUG_EXTRA_STYLE),
     (G4_1, 'teste-dich-selbst', 'Teste dich selbst', 'Teste dich selbst',           '15 Grundlagenaufgaben mit Lösungen. Erst rechnen, dann nachschauen.',           G4_1_TESTE, ''),
     (G4_1, 'aufgabenserie',     'Aufgabenserie',     'Aufgabenserie — Anwendungen', 'Sechs Anwendungsaufgaben aus Statistik-Praxis und Empirie. Mit Lösungen.',     G4_1_AUFGABEN, ''),
 
     # G4-2
     (G4_2, 'handout',           'Handout',           'Handout — Theorie',           '',                                                                              G4_2_HANDOUT, ''),
-    (G4_2, 'formelauszug',      'Formelauszug',      'Formelauszug',                '',                                                                              G4_2_FORMELAUSZUG, FORMELAUSZUG_EXTRA_STYLE),
     (G4_2, 'teste-dich-selbst', 'Teste dich selbst', 'Teste dich selbst',           '15 Grundlagenaufgaben mit Lösungen. Löse sie auf einem separaten Blatt und schau erst dann nach.',           G4_2_TESTE, ''),
     (G4_2, 'aufgabenserie',     'Aufgabenserie',     'Aufgabenserie — Anwendungen', 'Sechs Anwendungsaufgaben zu Diagrammen. Löse sie auf einem separaten Blatt (Häuschenpapier). Die Lösungen stehen nach den Aufgaben.', G4_2_AUFGABEN, ''),
 
     # G4-3
     (G4_3, 'handout',           'Handout',           'Handout — Theorie',           '',                                                                              G4_3_HANDOUT, ''),
-    (G4_3, 'formelauszug',      'Formelauszug',      'Formelauszug',                '',                                                                              G4_3_FORMELAUSZUG, FORMELAUSZUG_EXTRA_STYLE),
     (G4_3, 'teste-dich-selbst', 'Teste dich selbst', 'Teste dich selbst',           '15 Grundlagenaufgaben mit Lösungen. Erst rechnen, dann nachschauen.',           G4_3_TESTE, ''),
     (G4_3, 'aufgabenserie',     'Aufgabenserie',     'Anwendungsaufgaben — Masszahlen', 'Sechs Anwendungsaufgaben aus Praxis und Tabellenkalkulation. Mit Lösungen.',   G4_3_AUFGABEN, ''),
 ]
@@ -1499,8 +1328,6 @@ if __name__ == '__main__':
         out_dir = os.path.join(base, THEMA_DIR[thema['themenseite']])
         os.makedirs(out_dir, exist_ok=True)
         out_path = os.path.join(out_dir, f'{slug}.html')
-        # Formelauszug nutzt scale 0.95 wie in g5-1, sonst 1.0
-        mj_scale = 0.95 if slug == 'formelauszug' else 1.0
         html = render(
             druck_titel=druck_titel,
             druck_titel_h1=druck_titel_h1,
@@ -1510,7 +1337,6 @@ if __name__ == '__main__':
             body=body,
             subtitle=subtitle,
             extra_style=extra_style,
-            mj_scale=mj_scale,
         )
         with open(out_path, 'w', encoding='utf-8') as f:
             f.write(html)

@@ -440,7 +440,7 @@ TEIL = [
    lernpfad=[('Lernpfad', 'lernpfade/ebenen.html#k5'), ('Anwendungen', 'lernpfade/ebenen.html#anwendungen')],
    uebergang=[('Aufgaben 5a bis 5e im Leitprogramm Ebenen', LE + '#k5')],
    automatisieren=[('Zufallsübungen zu Kapitel 5', LE + '#k5')],
-   verknuepfen=[('Pultdach im Schrägbild', TD + '#anim-pultdach-schraegbild'), ('Raumwinkel am Würfel', S41 + '#anim-raumwinkel')],
+   verknuepfen=[('Pultdach im Schrägbild', TD + '#anim-pultdach-schraegbild'), ('Winkel im Raum am Würfel', S41 + '#anim-raumwinkel')],
    verbindet=[('s4.3-7', 'Winkelprobleme lösen')],
    stufen=[
     (r'Ich kann die Gleichung einer Dachfläche lesen und ihre Teile deuten.',

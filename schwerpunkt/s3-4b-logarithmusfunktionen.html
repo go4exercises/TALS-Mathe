@@ -255,47 +255,47 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — die Umkehrfrage</h2>
 
-<p>In <a href="s3-4a-exponentialfunktionen.html">Teil 1</a> wuchs eine Bakterienkultur nach \(N(t) = 2^t\) (in Tausend). Dort war die Frage: <em>Wie viele Bakterien sind es nach \(t\) Stunden?</em> Jetzt drehen wir die Frage um:</p>
+<p>Der tiefste Ton eines Klaviers ist ein A mit der Frequenz \(27.5\) Hz. Beim nächsten A, eine <strong>Oktave</strong> höher, ist die Frequenz doppelt so gross, beim übernächsten viermal so gross. Ein Ton, der \(z\) Oktaven höher liegt, hat die \(2^z\)-fache Frequenz. Jetzt drehen wir die Frage um:</p>
 
-<p style="text-align:center"><strong>Nach wie vielen Stunden leben \(y\) Tausend Bakterien in der Kultur?</strong></p>
+<p style="text-align:center"><strong>Ein Ton hat die \(y\)-fache Frequenz. Um wie viele Oktaven liegt er höher?</strong></p>
 
-<p>Gesucht ist also der <strong>Exponent</strong> \(t\) mit \(2^t = y\) — und genau diese Frage beantwortet der Logarithmus:</p>
+<p>Gesucht ist also der <strong>Exponent</strong> \(z\) mit \(2^z = y\). Genau diese Frage beantwortet der Logarithmus:</p>
 
-\[ t = \log_2 y \]
+\[ z = \log_2 y \]
 
 <div class="widget">
   <div class="widget-header">
     <div class="widget-titelzeile">
-      <h3 id="anim-wartezeit">⏱ Wartezeit bis zur Zielmenge: \(t = \log_2 y\)</h3>
+      <h3 id="anim-wartezeit">🎹 Oktaven zählen: \(z = \log_2 y\)</h3>
       <div class="anim-hinweis links">
         <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
         <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-          <div class="ah-text">Verdopple die Zielmenge, z.B. von \(16\) auf \(32\) auf \(64\) Tausend: Um wie viel wächst die Wartezeit jeweils? Und wie stark ändert sich die Wartezeit zwischen \(512\) und \(1000\) Tausend?</div>
+          <div class="ah-text">Verdopple die Frequenz, z.B. von der \(8\)-fachen auf die \(16\)-fache, dann von der \(20\)-fachen auf die \(40\)-fache: Um wie viel wächst \(z\) jeweils? Und was passiert ganz oben, von \(76\) auf \(152\)?</div>
         </div>
       </div>
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Jede <strong>Verdopplung</strong> des Ziels kostet nur <strong>+1 Stunde</strong> — typisch Logarithmus: Er macht aus Faktoren Summanden. Die Kurve steigt darum immer langsamer, wächst aber trotzdem über alle Grenzen.</div>
+          <div class="ah-text">Jede <strong>Verdopplung</strong> der Frequenz bringt genau <strong>eine Oktave</strong> mehr, egal wo man startet. Das ist typisch für den Logarithmus: Er macht aus Faktoren Summanden. Die Kurve steigt darum immer langsamer, wächst aber trotzdem über alle Grenzen. Nur das Klavier hört auf: Sein höchster Ton hat rund die \(152\)-fache Frequenz des tiefsten.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
-  <div class="clip" data-clip="../clips/s3-4b-anim-wartezeit.html" data-titel="Wartezeit: jede Verdopplung kostet eine Stunde" data-modus="gross">
-    <button class="ah-clip-knopf" type="button" onclick="clipStart(this)" aria-label="Clip zu dieser Animation abspielen (0:52): Wartezeit: jede Verdopplung kostet eine Stunde">▶ Clip</button>
+  <div class="clip" data-clip="../clips/s3-4b-anim-wartezeit.html" data-titel="Oktaven zählen: doppelte Frequenz, eine Oktave mehr" data-modus="gross">
+    <button class="ah-clip-knopf" type="button" onclick="clipStart(this)" aria-label="Clip zu dieser Animation abspielen (0:56): Oktaven zählen: doppelte Frequenz, eine Oktave mehr">▶ Clip</button>
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Zielmenge \(y\) in Tausend · Wartezeit \(t = \log_2 y\) in Stunden</p>
+    <p>\(y\)-fache Frequenz · Anzahl Oktaven \(z = \log_2 y\)</p>
   </div>
   <div class="widget-body">
     <div class="sl-row akz-blau">
-      <label>Zielmenge <span class="var">\(y\)</span></label>
-      <input type="range" id="ek-y" min="0" max="10" step="1" value="6">
-      <span class="sl-val"><span id="ek-yv">64</span></span>
+      <label>Frequenz, <span class="var">\(y\)</span>-fach</label>
+      <input type="range" id="ek-y" min="0" max="11" step="1" value="6">
+      <span class="sl-val"><span id="ek-yv">32</span></span>
     </div>
     <div class="formel-live">
       <div class="fl-label">Umkehrfrage und Antwort</div>
-      <div class="fl-eq" id="ek-eq">\(2^t = \textcolor{#1a4f8a}{y} \;\Rightarrow\; t = \log_2(\textcolor{#1a4f8a}{y}) = \log_2(\textcolor{#1a4f8a}{64}) = 6\;\text{h}\)</div>
+      <div class="fl-eq" id="ek-eq">\(2^z = \textcolor{#1a4f8a}{y} \;\Rightarrow\; z = \log_2(\textcolor{#1a4f8a}{y}) = \log_2(\textcolor{#1a4f8a}{32}) = 5\)</div>
     </div>
     <div class="cv-wrap" style="max-width:520px"><canvas id="ek-canvas" height="240"></canvas></div>
   </div>
@@ -303,19 +303,19 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Was sehen wir?</div>
-  <p>Die Wartezeit \(t\) als Funktion der Zielmenge \(y\) ist die <strong>Umkehrung</strong> des exponentiellen Wachstums:</p>
+  <p>Die Zuordnung \(y \mapsto z\) ist die <strong>Umkehrung</strong> der Exponentialfunktion \(z \mapsto 2^z\):</p>
   <ul style="margin-top:6px">
-    <li>Verdopplung der Zielmenge → immer <strong>+1 Stunde</strong>: Der Logarithmus verwandelt den Faktor \(2\) in den Summanden \(1\).</li>
+    <li>Doppelte Frequenz → immer <strong>+1 Oktave</strong>: Der Logarithmus verwandelt den Faktor \(2\) in den Summanden \(1\).</li>
     <li>Die Kurve steigt anfangs steil und wird immer flacher. Sie ist das Spiegelbild der Exponentialkurve.</li>
   </ul>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Zielmenge wird verachtfacht. Um wie viele Stunden wächst die Wartezeit \(t = \log_2 y\)?</p><ul class="mc-optionen"><li data-opt="A">um 8 Stunden</li><li data-opt="B">um 3 Stunden</li><li data-opt="C">um den Faktor 8</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(\log_2(8y) = \log_2 8 + \log_2 y = 3 + \log_2 y\) — der Faktor \(8 = 2^3\) wird zum Summanden \(3\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Frequenz eines Tons wird verachtfacht. Wie verändert sich \(z = \log_2 y\)?</p><ul class="mc-optionen"><li data-opt="A">\(z\) wächst um \(8\)</li><li data-opt="B">\(z\) wächst um \(3\)</li><li data-opt="C">\(z\) wird \(8\)-mal so gross</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(\log_2(8y) = \log_2 8 + \log_2 y = 3 + \log_2 y\) — der Faktor \(8 = 2^3\) wird zum Summanden \(3\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Logarithmus \(\log_2 y\) beantwortet die Frage: Mit welchem <span class="mc-luecke"></span> wird aus der Basis \(2\) der Wert \(y\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Exponenten — \(\log_2 64 = 6\), denn \(2^6 = 64\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(\log_2 256\) ohne Taschenrechner.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(2^8 = 256\), also \(\log_2 256 = 8\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum ist \(\log_2 y\) für \(y = 0\) oder negative \(y\) nicht definiert?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Gesucht wäre ein Exponent \(t\) mit \(2^t = 0\) bzw. \(2^t &lt; 0\). Beides ist unmöglich, denn \(2^t &gt; 0\) für alle \(t\) (Teil 1: Wertemenge \(\mathbb{R}^+\)). Darum ist die Definitionsmenge der Logarithmusfunktion \(\mathbb{R}^+\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum ist \(\log_2 y\) für \(y = 0\) oder negative \(y\) nicht definiert?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Gesucht wäre ein Exponent \(z\) mit \(2^z = 0\) bzw. \(2^z &lt; 0\). Beides ist unmöglich, denn \(2^z &gt; 0\) für alle \(z\) (Teil 1: Wertemenge \(\mathbb{R}^+\)). Darum ist die Definitionsmenge der Logarithmusfunktion \(\mathbb{R}^+\).</div></details></div>
 </details>
 
 
@@ -1052,12 +1052,12 @@ MathJax = {
 </div>
 <p class="cl-animkopf">Clips zu den Animationen — was jede Animation zeigt</p>
 <div class="cl-body clip-auswahl" style="grid-template-rows: repeat(4, auto)">
-  <div class="clip cl-r1 cl-anim" data-clip="../clips/s3-4b-anim-wartezeit.html" data-titel="Wartezeit: jede Verdopplung kostet eine Stunde" data-modus="gross">
-    <a class="cl-animlink" href="#anim-wartezeit" aria-label="Zur Animation: Wartezeit: jede Verdopplung kostet eine Stunde">Anim</a>
-    <button class="clip-start cl-clip" type="button" onclick="clipStart(this)" aria-label="Clip abspielen: Wartezeit: jede Verdopplung kostet eine Stunde">
+  <div class="clip cl-r1 cl-anim" data-clip="../clips/s3-4b-anim-wartezeit.html" data-titel="Oktaven zählen: doppelte Frequenz, eine Oktave mehr" data-modus="gross">
+    <a class="cl-animlink" href="#anim-wartezeit" aria-label="Zur Animation: Oktaven zählen: doppelte Frequenz, eine Oktave mehr">Anim</a>
+    <button class="clip-start cl-clip" type="button" onclick="clipStart(this)" aria-label="Clip abspielen: Oktaven zählen: doppelte Frequenz, eine Oktave mehr">
       <span class="cl-folge">1</span>
-      <span class="cl-titel">Wartezeit: jede Verdopplung kostet eine Stunde</span>
-      <span class="cl-zeit">0:52</span>
+      <span class="cl-titel">Oktaven zählen: doppelte Frequenz, eine Oktave mehr</span>
+      <span class="cl-zeit">0:56</span>
     </button>
   </div>
   <div class="clip cl-r1 cl-anim" data-clip="../clips/s3-4b-anim-spiegelung.html" data-titel="Spiegelung an y = x: aus (0 | 1) wird (1 | 0)" data-modus="gross">
@@ -1111,13 +1111,13 @@ MathJax = {
 </div>
 <details class="clip-transkripte">
 <summary>Transkripte — der gesprochene Text zum Mitlesen</summary>
-<h3 id="clip-s3-4b-anim-wartezeit" class="clip-h">Wartezeit: jede Verdopplung kostet eine Stunde</h3>
+<h3 id="clip-s3-4b-anim-wartezeit" class="clip-h">Oktaven zählen: doppelte Frequenz, eine Oktave mehr</h3>
 <ol>
-<li><span class="tk-zeit">0:00</span><span>Eine Bakterienkultur wächst nach zwei hoch t. Wie lange dauert es, bis eine Zielmenge y erreicht ist? Die Antwort ist der Logarithmus zur Basis zwei von y.</span></li>
-<li><span class="tk-zeit">0:11</span><span>Von sechzehn auf zweiunddreissig Tausend steigt die Wartezeit von vier auf fünf Stunden. Denn zwei hoch fünf ist zweiunddreissig.</span></li>
-<li><span class="tk-zeit">0:20</span><span>Von zweiunddreissig auf vierundsechzig: wieder genau eine Stunde mehr, jetzt sechs. Der Logarithmus macht aus dem Faktor zwei den Summanden eins.</span></li>
-<li><span class="tk-zeit">0:30</span><span>Von fünfhundertzwölf auf tausend Tausend ist knapp eine Verdopplung, und die Wartezeit wächst um knapp eine Stunde, auf neun Komma neun sieben. Die Kurve wird flacher, doch jede weitere Verdopplung bringt wieder eine Stunde.</span></li>
-<li><span class="tk-zeit">0:43</span><span>Merke: Der Logarithmus macht aus Faktoren Summanden. Jede Verdopplung kostet eine Stunde. Die Kurve wird flacher, wächst aber über alle Grenzen.</span></li>
+<li><span class="tk-zeit">0:00</span><span>Liegt ein Ton eine Oktave höher, ist seine Frequenz doppelt so gross. Wird die Frequenz mit y multipliziert, um wie viele Oktaven steigt der Ton? Die Antwort ist der Logarithmus zur Basis zwei von y.</span></li>
+<li><span class="tk-zeit">0:13</span><span>Bei der achtfachen Frequenz liegt der Ton drei Oktaven höher, bei der sechzehnfachen vier. Denn zwei hoch vier ist sechzehn.</span></li>
+<li><span class="tk-zeit">0:23</span><span>Von zwanzig auf vierzig: keine Zweierpotenzen, und trotzdem kommt genau eine Oktave dazu. Der Logarithmus macht aus dem Faktor zwei den Summanden eins.</span></li>
+<li><span class="tk-zeit">0:33</span><span>Der höchste Ton des Klaviers hat rund die hundertzweiundfünfzigfache Frequenz des tiefsten. Das sind rund sieben Komma zwei fünf Oktaven. Die letzte davon reicht von sechsundsiebzig bis hundertzweiundfünfzig: Die Kurve wird flacher.</span></li>
+<li><span class="tk-zeit">0:46</span><span>Merke: Der Logarithmus macht aus Faktoren Summanden. Jede Verdopplung der Frequenz bringt eine Oktave. Die Kurve wird flacher, wächst aber über alle Grenzen.</span></li>
 </ol>
 <h3 id="clip-s3-4b-anim-spiegelung" class="clip-h">Spiegelung an y = x: aus (0 | 1) wird (1 | 0)</h3>
 <ol>
@@ -1171,7 +1171,7 @@ MathJax = {
 <ol>
 <li><span class="tk-zeit">0:00</span><span>Die Logarithmusfunktion ist die Umkehrung der Exponentialfunktion. Ihr Graph entsteht durch Spiegelung an der Winkelhalbierenden — und damit vertauscht sich alles.</span></li>
 <li><span class="tk-zeit">0:09</span><span>Konkret: Was bei der Exponentialfunktion die Definitionsmenge war, ist hier die Wertemenge — und umgekehrt. Der Logarithmus ist nur für positive Zahlen definiert, liefert dafür jede reelle Zahl.</span></li>
-<li><span class="tk-zeit">0:21</span><span>Auch die Asymptote kippt mit: Bei der Exponentialfunktion war es die waagrechte x-Achse, hier ist es die senkrechte y-Achse.</span></li>
+<li><span class="tk-zeit">0:21</span><span>Auch die Asymptote kippt mit: Bei der Exponentialfunktion war es die horizontale x-Achse, hier ist es die vertikale y-Achse.</span></li>
 <li><span class="tk-zeit">0:30</span><span>Ein Punkt liegt fest: Jede Logarithmusfunktion geht durch eins und null. Denn log von eins ist null, bei jeder Basis.</span></li>
 <li><span class="tk-zeit">0:38</span><span>Zum Mitnehmen: Umkehrfunktion heisst gespiegelt, und gespiegelt heisst vertauscht — Definitions- und Wertemenge, Achse und Asymptote, und die Koordinaten der festen Punkte.</span></li>
 </ol>
@@ -1287,31 +1287,31 @@ function gridApp(id, H, xMin, xMax, yMin, yMax, stepX, stepY, labX, labY){
 }
 
 /* ══ EINSTIEG: Umkehrfrage ══ */
-const EK_Y = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1000];
+const EK_Y = [1, 2, 4, 8, 16, 20, 32, 40, 64, 76, 128, 152];   // 152: höchster Ton des Klaviers (4186 Hz : 27.5 Hz)
 function updateEK(){
   const y = EK_Y[parseInt(document.getElementById('ek-y').value)];
   document.getElementById('ek-yv').textContent = y;
-  const t = Math.log2(y);
-  // Eine Rechnung, eine Zeile (STYLEGUIDE §2.12): t = log₂(y) = log₂(Zahl) = Ergebnis
+  const z = Math.log2(y);
+  // Eine Rechnung, eine Zeile (STYLEGUIDE §2.12): z = log₂(y) = log₂(Zahl) = Ergebnis
   const yB = `\\textcolor{#1a4f8a}{${y}}`, yV = '\\textcolor{#1a4f8a}{y}';
-  flTex('ek-eq', [`2^t = ${yV} \\;\\Rightarrow\\; t = \\log_2(${yV})`, `= \\log_2(${yB})`, Number.isInteger(t) ? `= ${texE(t, 'h')}` : `\\approx ${texE(t.toFixed(2), 'h')}`]);
-  const {ctx, W, H, cx, cy} = gridApp('ek-canvas', 240, 0, 1050, 0, 11, innerWidth < 600 ? 250 : 100, 1, 'y [Tausend]', 't [h]');
-  // Kurve t = log2(y) ab y = 1
-  plotFx(ctx, cx, cy, x => Math.log2(x), 1, 1050, '#5b2d8e', 2.5, 1e6);
+  flTex('ek-eq', [`2^z = ${yV} \\;\\Rightarrow\\; z = \\log_2(${yV})`, `= \\log_2(${yB})`, Number.isInteger(z) ? `= ${z}` : `\\approx ${z.toFixed(2)}`]);
+  const {ctx, W, H, cx, cy} = gridApp('ek-canvas', 240, 0, 160, 0, 8, innerWidth < 600 ? 40 : 20, 1, 'Frequenz, y-fach', 'z Oktaven');
+  // Kurve z = log2(y) ab y = 1
+  plotFx(ctx, cx, cy, x => Math.log2(x), 1, 160, '#5b2d8e', 2.5, 1e6);
   // Punkt mit Hilfslinien
-  drawDot(ctx, cx, cy, y, t, '#5b2d8e', 7);
+  drawDot(ctx, cx, cy, y, z, '#5b2d8e', 7);
   ctx.strokeStyle = '#5b2d8e55'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
-  ctx.beginPath(); ctx.moveTo(cx(y), cy(t)); ctx.lineTo(cx(y), cy(0)); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx(y), cy(t)); ctx.lineTo(cx(0), cy(t)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx(y), cy(z)); ctx.lineTo(cx(y), cy(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx(y), cy(z)); ctx.lineTo(cx(0), cy(z)); ctx.stroke();
   ctx.setLineDash([]);
   // Funktionsterm zur Kurve — im Bild, nicht nur in der Reglerzeile; im freien Feld unter der Kurve
   ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.fillStyle = '#5b2d8e';
-  beschriftung(ctx, 't(y) = log₂(y)', cx(950), cy(4), {align:'right', halo:true, W: W, H: H});
+  beschriftung(ctx, 'z(y) = log₂(y)', cx(122), cy(2), {align:'right', halo:true, W: W, H: H});
   // Punktlabel rechts unterhalb (dort verläuft die steigende Kurve nicht), bei
-  // t < 2 darüber (sonst auf den Achsenzahlen), am rechten Rand links oberhalb; zwei Stellen wie die Live-Formel
+  // z < 2 darüber (sonst auf den Achsenzahlen), am rechten Rand links oberhalb; zwei Stellen wie die Live-Formel
   ctx.fillStyle = '#5b2d8e'; ctx.font = 'bold 13px monospace';
-  ctx.textAlign = y > 700 ? 'right' : 'left';
-  ctx.fillText(`(${y}|${Number.isInteger(t) ? t : t.toFixed(2)})`, cx(y) + (y > 700 ? -8 : 8), cy(t) + (y > 700 || t < 2 ? -8 : 18));
+  ctx.textAlign = y > 100 ? 'right' : 'left';
+  ctx.fillText(`(${y}|${Number.isInteger(z) ? z : z.toFixed(2)})`, cx(y) + (y > 100 ? -8 : 8), cy(z) + (y > 100 || z < 2 ? -8 : 18));
 }
 document.getElementById('ek-y').addEventListener('input', updateEK);
 

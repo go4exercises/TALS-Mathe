@@ -124,7 +124,7 @@ TEIL = [
     praesentation=[('Schrägbild', RAUM + '1'), ('Stützdreiecke im Körper', RAUM + '8'), ('Plausibilität', RAUM + '10')],
     leitprogramm=[('Kapitel 1', L1 + '#k1'), ('Kapitel 3', L1 + '#k3'), ('Kapitel 5', L1 + '#k5')],
     clips=[('Schrägbild: die Front bleibt', CL + 's4-1-anim-schraegbild'),
-           ('Raumwinkel: der Schatten am Boden', CL + 's4-1-anim-raumwinkel')],
+           ('Winkel im Raum: der Schatten am Boden', CL + 's4-1-anim-raumwinkel')],
     themenseite=[('Schrägbild und Netz', T1 + '#definition'), ('Winkel im Raum', T1 + '#typen'), ('Plausibilität', T1 + '#theorie')]),
    lernpfad=[('Lernpfad', 'lernpfade/raumgeometrie-grundlagen.html#k1'), ('Anwendungen', 'lernpfade/raumgeometrie-grundlagen.html#anwendungen')],
    uebergang=[('Aufgaben 1a bis 1d im Leitprogramm', L1 + '#k1'), ('Aufgaben 3a bis 3d im Leitprogramm', L1 + '#k3'),

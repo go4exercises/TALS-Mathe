@@ -90,7 +90,7 @@ dessen §5.11, Umbruch unter 1100 px einspaltig.
 - **604 px** · Polarform in allen vier Quadranten  
    https://mathe.begreifbar.ch/schwerpunkt/s4-3a-vektorbegriff-komponenten.html#anim-polarform  
    Zeichnung 300 px · 2 Regler · Form: eine Zeichnung
-- **592 px** · Raumwinkel am Würfel  
+- **592 px** · Winkel im Raum am Würfel  
    https://mathe.begreifbar.ch/schwerpunkt/s4-1-grundlagen.html#anim-raumwinkel  
    Zeichnung 300 px · 1 Regler · Form: eine Zeichnung
 - **591 px** · Einheitskreis-Abrollung: x↦sin⁡x, cos⁡x, tan⁡x  

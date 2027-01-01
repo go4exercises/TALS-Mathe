@@ -613,9 +613,9 @@ oben = '''<div id="nav-root"></div>
      Kern: Kapitel 1–5. Vertiefung: Bewegung mit Tempo (Kapitel 1, Übung «Bewegung», 1d), Bahnschnitt
      ohne Zusammenstoss (3d), Fehlersuche (4d), Begründung des kürzesten Wegs (5d).
      Weggelassen, weil im Leitprogramm Ebenen im Raum (SP 4.3d): Ebenen, Durchstosspunkt, Lage
-     Gerade–Ebene. Weggelassen, weil die Themenseite es nicht verlangt: Abstand windschiefer Geraden
-     (in der Simulation von Kapitel 3 nur als Bild der Lücke), Abstand paralleler Geraden als eigenes
-     Verfahren, Normalen- und Koordinatenform, Vektorprodukt.
+     Gerade–Ebene. Weggelassen, weil der Lehrplan es nicht verlangt: Abstand windschiefer Geraden
+     (auf der Themenseite als Ergänzung, in der Simulation von Kapitel 3 nur als Bild der Lücke),
+     Abstand paralleler Geraden als eigenes Verfahren, Normalen- und Koordinatenform, Vektorprodukt.
 
      Konventionen wie Themenseite SP 4.3c: g: r = r_A + t·u mit Stützvektor r_A, Richtungsvektor u,
      Parameter t ∈ ℝ; zweite Gerade mit Parameter s; Spalten in der Ebene als \\binom, im Raum als

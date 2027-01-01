@@ -20,6 +20,7 @@ SEITE = dict(datei='lernpfade/zahlen-grundoperationen.html', nr='1.2', titel='Za
              themen=[('Zahlenmengen', TS + '#definition'),
                      ('Bruch, Dezimalzahl, Prozent', TS + '#darstellungen'),
                      ('Rechnen mit Prozent', TS + '#clip-g1-2-prozent-faktor'),
+                     ('Vierfeldertafel', TS + '#vierfeldertafel'),
                      ('Periodische Dezimalzahlen', TS + '#clip-g1-2-periode-in-bruch'),
                      ('Zahlen ordnen', TS + '#ordnen'),
                      ('Runden', TS + '#runden'),
@@ -242,7 +243,7 @@ AUFGABEN = [
     r'Die beiden Änderungen beziehen sich auf verschiedene Beträge. Mit Faktoren: \(1.2 \cdot 0.8 = 0.96 = 96\,\%\). Es fehlen \(4\,\%\).', '1 - 1.2*0.8'),
  ]),
 
- dict(id='k7', kompetenz='1.2-1', stufe='kern', titel='Gesperrt und trotzdem echt', rechner=True, lernen='p3', bild=tafel4(), lang=True,
+ dict(id='k7', kompetenz='1.2-1', stufe='kern', titel='Gesperrt und trotzdem echt', rechner=True, lernen='p4', bild=tafel4(), lang=True,
   auftrag=r'Ein Filter kontrolliert \(20\,000\) Mails. \(2.5\,\%\) davon sind Betrugsversuche. Der Filter sperrt \(90\,\%\) der Betrugsversuche, irrtümlich aber auch \(4\,\%\) der echten Mails.', teile=[
   t(r'Welche Zahlen gehören in die Felder \(P\), \(Q\), \(R\) und \(S\)?', r'\(P = 450\), \(Q = 50\), \(R = 780\), \(S = 18\,720\)',
     r'Betrugsversuche: \(0.025 \cdot 20\,000 = 500\). Echt sind \(20\,000 - 500 = 19\,500\).<br>Die \(90\,\%\) beziehen sich auf die Betrugsversuche: \(P = 0.9 \cdot 500 = 450\) und \(Q = 500 - 450 = 50\).<br>Die \(4\,\%\) beziehen sich auf die echten Mails: \(R = 0.04 \cdot 19\,500 = 780\) und \(S = 19\,500 - 780 = 18\,720\).',
@@ -253,7 +254,7 @@ AUFGABEN = [
     r'Nicht gesperrt sind \(50 + 18\,720 = 18\,770\) Mails.\[ \frac{50}{18\,770} \approx 0.0027 = 0.27\,\% \][[50÷18770|0.002663825253]]', '0.1*0.025/(0.1*0.025 + 0.96*0.975)'),
  ]),
 
- dict(id='k8', kompetenz='1.2-1', stufe='kern', titel='Bruch durchdividieren', rechner=False, lernen='p4',
+ dict(id='k8', kompetenz='1.2-1', stufe='kern', titel='Bruch durchdividieren', rechner=False, lernen='p5',
   auftrag='Entscheide zuerst am Nenner, ob die Dezimalzahl abbricht. Schreib sie dann auf, eine Periode mit dem Strich. Rechne ohne Rechner.', teile=[
   t(r'\(\frac{14}{9}\)', r'\(1.\overline{5}\)', r'\(9 = 3 \cdot 3\) enthält den Primfaktor \(3\), die Dezimalzahl ist periodisch. \(14 : 9\) gibt \(1\) Rest \(5\). Von da an bleibt immer der Rest \(5\), darum kommt immer die Ziffer \(5\).', 'dezimal(14, 9)'),
   t(r'\(\frac{33}{60}\)', r'\(0.55\)', r'Zuerst kürzen: \(\frac{33}{60} = \frac{11}{20}\). Der Primfaktor \(3\) fällt weg. Der gekürzte Nenner \(20 = 2 \cdot 2 \cdot 5\) hat nur die Primfaktoren \(2\) und \(5\), die Dezimalzahl bricht ab: \(\frac{11}{20} = \frac{55}{100} = 0.55\)', 'dezimal(33, 60)'),
@@ -261,14 +262,14 @@ AUFGABEN = [
   t(r'\(\frac{5}{22}\)', r'\(0.2\overline{27}\)', r'\(22 = 2 \cdot 11\), also periodisch. Schriftlich: \(50 : 22\) gibt \(2\) Rest \(6\), dann \(60 : 22\) gibt \(2\) Rest \(16\), dann \(160 : 22\) gibt \(7\) Rest \(6\). Der Rest \(6\) wiederholt sich, die erste \(2\) gehört nicht zur Periode.', 'dezimal(5, 22)'),
  ]),
 
- dict(id='k9', kompetenz='1.2-1', stufe='kern', titel='Zurück zum Bruch', rechner=False, lernen='p4',
+ dict(id='k9', kompetenz='1.2-1', stufe='kern', titel='Zurück zum Bruch', rechner=False, lernen='p5',
   auftrag='Schreib als gekürzten Bruch. Rechne ohne Rechner.', teile=[
   t(r'\(0.\overline{8}\)', r'\(\frac{8}{9}\)', r'Mit \(z = 0.\overline{8}\) ist \(10z = 8.\overline{8}\). Subtrahieren, dann fällt die Periode weg:\[ 10z - z = 8 \]\[ 9z = 8 \]\[ z = \frac{8}{9} \]', '8/9', werte=dict(z='8/9')),
   t(r'\(0.\overline{45}\)', r'\(\frac{5}{11}\)', r'Die Periode hat zwei Stellen, darum mal \(100\). Mit \(z = 0.\overline{45}\):\[ 100z - z = 45 \]\[ 99z = 45 \]\[ z = \frac{45}{99} = \frac{5}{11} \]', '45/99', werte=dict(z='45/99')),
   t(r'\(0.5\overline{6}\)', r'\(\frac{17}{30}\)', r'Vor der Periode steht noch eine Ziffer. Darum zweimal multiplizieren, damit hinter dem Punkt beide Male dasselbe steht. Mit \(z = 0.5\overline{6}\):\[ 100z = 56.\overline{6} \]\[ 10z = 5.\overline{6} \]\[ 100z - 10z = 51 \]\[ z = \frac{51}{90} = \frac{17}{30} \]', '0.5 + 6/90', werte=dict(z='0.5 + 6/90')),
  ]),
 
- dict(id='k10', kompetenz='1.2-1', stufe='kern', titel='Von klein nach gross', rechner=False, lernen='p5',
+ dict(id='k10', kompetenz='1.2-1', stufe='kern', titel='Von klein nach gross', rechner=False, lernen='p6',
   auftrag='Ordne die Zahlen, die kleinste zuerst. Rechne ohne Rechner.', teile=[
   t(r'\(0.6\), \(\frac{5}{9}\), \(0.5\overline{6}\), \(57\,\%\)', r'\(\frac{5}{9}\), \(0.5\overline{6}\), \(57\,\%\), \(0.6\)', r'Alle als Dezimalzahl mit drei Stellen: \(\frac{5}{9} = 0.\overline{5} \approx 0.556\), \(0.5\overline{6} \approx 0.567\), \(57\,\% = 0.570\) und \(0.6 = 0.600\).', '(5/9, 0.5 + 6/90, 0.57, 0.6)'),
   t(r'\(-1.3\), \(-\frac{4}{3}\), \(-1.\overline{32}\), \(-1.32\)', r'\(-\frac{4}{3}\), \(-1.\overline{32}\), \(-1.32\), \(-1.3\)',
@@ -279,21 +280,21 @@ AUFGABEN = [
     r'Die negative Zahl ist die kleinste. Positive Zahlen darf man über ihre Quadrate vergleichen:\[ 3.31^2 = 10.9561 \lt 11 \]\[ \left(\frac{10}{3}\right)^2 = \frac{100}{9} = 11.\overline{1} \gt 11 \]Also liegt \(\sqrt{11}\) zwischen \(3.31\) und \(\frac{10}{3}\).', '(-3.4, 3.31, sqrt(11), 10/3)'),
  ]),
 
- dict(id='k11', kompetenz='1.2-1', stufe='kern', titel='Genau genug', rechner=False, lernen='p6', terme=False,
+ dict(id='k11', kompetenz='1.2-1', stufe='kern', titel='Genau genug', rechner=False, lernen='p7', terme=False,
   auftrag='Runde.', teile=[
   t(r'\(3.9962\) auf zwei Dezimalen', r'\(4.00\)', r'Die dritte Dezimale ist \(6\), also aufrunden: Aus \(3.99\) wird \(4.00\). Die Nullen bleiben stehen, sie zeigen die Genauigkeit.', 'round(3.9962, 2)'),
   t(r'\(-6.0451\) auf eine Dezimale', r'\(-6.0\)', r'Es entscheidet nur die zweite Dezimale, die \(4\): abrunden. Wer zuerst auf \(-6.05\) und dann auf \(-6.1\) rundet, macht einen Fehler.', 'round(-6.0451, 1)'),
   t(r'\(48\,371\) auf drei signifikante Stellen', r'\(48\,400\)', r'Die ersten drei Ziffern \(4\), \(8\) und \(3\) zählen. Danach steht \(7\), also wird aus \(483\) Hundertern \(484\) Hunderter.', 'round(48371, -2)'),
  ]),
 
- dict(id='k12', kompetenz='1.2-1', stufe='kern', titel='Betragsstriche', rechner=False, lernen='p7',
+ dict(id='k12', kompetenz='1.2-1', stufe='kern', titel='Betragsstriche', rechner=False, lernen='p8',
   auftrag='Berechne ohne Rechner.', teile=[
   t(r'\(\left|-7\right| - 2 \cdot \left|-6\right|\)', r'\(-5\)', r'\(7 - 2 \cdot 6 = 7 - 12 = -5\). Ein einzelner Betrag ist nie negativ, eine Differenz von Beträgen kann es sein.', 'abs(-7) - 2*abs(-6)'),
   t(r'\(-\left|-4.5\right| \cdot |2 - 8|\)', r'\(-27\)', r'Die Beträge sind \(\left|-4.5\right| = 4.5\) und \(\left|-6\right| = 6\). Das Minus vor dem ersten Betrag bleibt: \(-4.5 \cdot 6 = -27\)', '-abs(-4.5)*abs(2 - 8)'),
   t(r'\(\left|4 \cdot \left|-2\right| - 11\right|\)', r'\(3\)', r'Betragsstriche wirken wie eine Klammer. Von innen nach aussen:\[ 4 \cdot \left|-2\right| = 4 \cdot 2 = 8 \]\[ |8 - 11| = \left|-3\right| = 3 \]', 'abs(4*abs(-2) - 11)'),
  ]),
 
- dict(id='k13', kompetenz='1.2-1', stufe='kern', titel='Wie weit auseinander?', rechner=False, lernen='p7', terme=False,
+ dict(id='k13', kompetenz='1.2-1', stufe='kern', titel='Wie weit auseinander?', rechner=False, lernen='p8', terme=False,
   auftrag='Es geht um Abstände auf der Zahlengeraden. Rechne ohne Rechner.', teile=[
   t(r'Wie gross ist der Abstand von \(-6\) und \(11\)?', r'\(17\)', r'Der Abstand ist der Betrag der Differenz: \(\left|-6 - 11\right| = \left|-17\right| = 17\). In der anderen Reihenfolge kommt dasselbe heraus: \(|11 - (-6)| = 17\).', 'abs(-6 - 11)'),
   t(r'Wie gross ist der Abstand von \(-2.4\) und \(-9\)?', r'\(6.6\)', r'\(\left|-2.4 - (-9)\right| = \left|-2.4 + 9\right| = 6.6\)', 'abs(-2.4 + 9)'),
@@ -301,7 +302,7 @@ AUFGABEN = [
  ]),
 
  # ══ 1.2-2 Mengen und Intervalle: Kern (7 Aufgaben, 25 Teile) ══════════════════════════════════════
- dict(id='k14', kompetenz='1.2-2', stufe='kern', titel='Zuordnen: Das passende Zeichen', rechner=False, lernen='p8',
+ dict(id='k14', kompetenz='1.2-2', stufe='kern', titel='Zuordnen: Das passende Zeichen', rechner=False, lernen='p9',
   auftrag=r'Welches Zeichen gehört in die Lücke? Steht links eine Zahl, wähle \(\in\) (ist Element) oder \(\notin\) (ist nicht Element). Steht links eine Menge, wähle \(\subset\) (ist Teilmenge) oder \(\not\subset\) (ist nicht Teilmenge).',
   auswahl=[r'\(\in\)', r'\(\notin\)', r'\(\subset\)', r'\(\not\subset\)'], teile=[
   t(r'\(-7 \;\square\; \mathbb{N}\)', r'\(\notin\)', r'\(-7\) ist eine Zahl, also geht es um \(\in\) oder \(\notin\). Negative Zahlen sind nicht natürlich.', 'zeichen(-7 >= 0)'),
@@ -311,7 +312,7 @@ AUFGABEN = [
   t(r'\(3 \;\square\; \left]3; 8\right]\)', r'\(\notin\)', r'Die Klammer bei \(3\) öffnet sich vom Intervall weg. Die Grenze \(3\) gehört nicht dazu.', 'zeichen(3 < 3 <= 8)'),
  ]),
 
- dict(id='k15', kompetenz='1.2-2', stufe='kern', titel='Grenzen lesen', rechner=False, lernen='p9',
+ dict(id='k15', kompetenz='1.2-2', stufe='kern', titel='Grenzen lesen', rechner=False, lernen='p10',
   auftrag=r'Schreib die Menge aller dieser reellen Zahlen als Intervall oder mit \(\setminus\).', teile=[
   t(r'\(-7 \leq x \lt 2\)', r'\(\left[-7; 2\right[\)', r'\(x\) darf gleich \(-7\) sein, diese Grenze gehört dazu. \(x\) muss kleiner als \(2\) sein, diese Grenze gehört nicht dazu.', "bereich('-7 <= x < 2')", werte=dict(x='0')),
   t(r'\(x\) ist mindestens \(1.5\)', r'\(\left[1.5; +\infty\right[\)', r'«Mindestens» schliesst die Grenze ein: \(x \geq 1.5\). Nach oben gibt es kein Ende. Bei \(+\infty\) und \(-\infty\) öffnet sich die Klammer immer nach aussen.', "bereich('x >= 1.5')", werte=dict(x='2')),
@@ -319,7 +320,7 @@ AUFGABEN = [
   t(r'Der Abstand von \(x\) zu \(0\) ist kleiner als \(6\).', r'\(\left]-6; 6\right[\)', r'Die Zahlen liegen links und rechts der Null, weniger als \(6\) weit weg. Es gilt also \(-6 \lt x \lt 6\). Kürzer geschrieben ist das \(|x| \lt 6\).', "bereich('abs(x) < 6')", werte=dict(x='1')),
  ]),
 
- dict(id='k16', kompetenz='1.2-2', stufe='kern', titel='Vom Bild zur Schreibweise', rechner=False, lernen='p9',
+ dict(id='k16', kompetenz='1.2-2', stufe='kern', titel='Vom Bild zur Schreibweise', rechner=False, lernen='p10',
   bild=gerade('Zwei Zahlengeraden von −5 bis 5, fein geteilt in halbe Einheiten. A: markiert zwischen −4.5 und −2, beide Klammern öffnen sich nach rechts. '
               'B: markiert von 0.5 bis über den rechten Rand hinaus, die Klammer öffnet sich nach links.', -5, 5, [('A', [(-4.5, -2, '[[')]), ('B', [(0.5, None, '] ')])], fein=0.5),
   auftrag=r'Schreib die markierte Menge als Intervall und in der Form \(\{x \in \mathbb{R} \mid \ldots\}\).', teile=[
@@ -327,7 +328,7 @@ AUFGABEN = [
   t('Menge B', r'\(\left]0.5; +\infty\right[\) und \(\{x \in \mathbb{R} \mid x \gt 0.5\}\)', r'\(0.5\) gehört nicht dazu. Nach rechts gibt es kein Ende, darum genügt in der Menge eine einzige Bedingung.', "(bereich('x > 0.5'), bereich('x > 0.5'))"),
  ]),
 
- dict(id='k17', kompetenz='1.2-2', stufe='kern', titel='Auf der Zahlengeraden', rechner=False, lernen='p9', karo=50, lang=True,
+ dict(id='k17', kompetenz='1.2-2', stufe='kern', titel='Auf der Zahlengeraden', rechner=False, lernen='p10', karo=50, lang=True,
   auftrag=r'Zeichne die Menge auf einer Zahlengeraden von \(-5\) bis \(5\).', teile=[
   t(r'\(\left[-3.5; 1\right[\)', ZEICHNEN[0], r'Auf der Zahlengeraden steht dieselbe Klammer wie in der Schreibweise. \(-3.5\) gehört dazu, \(1\) gehört nicht dazu.',
     "gerade('Zahlengerade von −5 bis 5, markiert von −3.5 bis 1. Beide Klammern öffnen sich nach rechts.', -5, 5, [('', [(-3.5, 1, '[[')])], fein=0.5)", platz=0),
@@ -337,14 +338,14 @@ AUFGABEN = [
     "gerade('Zahlengerade von −5 bis 5 mit fünf einzelnen Punkten bei −2, −1, 0, 1 und 2.', -5, 5, [('', [x for x in range(-5, 6) if -3 < x <= 2])], fein=0.5)", platz=0),
  ]),
 
- dict(id='k18', kompetenz='1.2-2', stufe='kern', titel='Alle Elemente aufschreiben', rechner=False, lernen='p8',
+ dict(id='k18', kompetenz='1.2-2', stufe='kern', titel='Alle Elemente aufschreiben', rechner=False, lernen='p9',
   auftrag=r'Zähle die Elemente auf. Bei unendlich vielen genügen die vier kleinsten und Pünktchen. In c) steht links vom Strich ein Term. Setze dort für \(n\) der Reihe nach \(1, 2, 3, \ldots\) ein, denn \(\mathbb{N}^*\) sind die natürlichen Zahlen ohne \(0\).', teile=[
   t(r'\(\{n \in \mathbb{N} \mid 3n \leq 20\}\)', r'\(\{0; 1; 2; 3; 4; 5; 6\}\)', r'\(3 \cdot 6 = 18 \leq 20\), aber \(3 \cdot 7 = 21 \gt 20\). Die \(0\) gehört zu \(\mathbb{N}\).', 'aufzaehlen(n for n in range(50) if 3*n <= 20)'),
   t(r'Alle ganzen Zahlen im Intervall \(\left[-1.5; 3\right[\)', r'\(\{-1; 0; 1; 2\}\)', r'Die kleinste ganze Zahl ab \(-1.5\) ist \(-1\). Die Grenze \(3\) gehört nicht zum Intervall.', 'aufzaehlen(x for x in range(-20, 20) if -1.5 <= x < 3)'),
   t(r'\(\{3n - 1 \mid n \in \mathbb{N}^*\}\)', r'\(\{2; 5; 8; 11; \ldots\}\)', r'Der Reihe nach \(n = 1\), \(n = 2\), \(n = 3\), \(n = 4\) einsetzen: \(3 \cdot 1 - 1 = 2\), \(3 \cdot 2 - 1 = 5\) und so weiter. Es geht immer um \(3\) weiter.', 'aufzaehlen([3*n - 1 for n in range(1, 5)], True)'),
  ]),
 
- dict(id='k19', kompetenz='1.2-2', stufe='kern', titel='Zwei Mengen verbinden', rechner=False, lernen='p10',
+ dict(id='k19', kompetenz='1.2-2', stufe='kern', titel='Zwei Mengen verbinden', rechner=False, lernen='p11',
   auftrag=r'Gegeben sind \(A = \{-4; -1; 0; 3; 7\}\) und \(B = \{-2; 0; 3; 5\}\). Zähle die Elemente auf.', teile=[
   t(r'\(A \cap B\)', r'\(\{0; 3\}\)', 'Der Schnitt (auch Durchschnitt) enthält, was in beiden Mengen steht.', 'aufzaehlen({-4, -1, 0, 3, 7} & {-2, 0, 3, 5})'),
   t(r'\(A \cup B\)', r'\(\{-4; -2; -1; 0; 3; 5; 7\}\)', 'Die Vereinigung enthält, was in mindestens einer der beiden Mengen steht. Jedes Element schreibt man nur einmal.', 'aufzaehlen({-4, -1, 0, 3, 7} | {-2, 0, 3, 5})'),
@@ -352,7 +353,7 @@ AUFGABEN = [
   t(r'\((B \setminus A) \cup \{-1; 0\}\)', r'\(\{-2; -1; 0; 5\}\)', r'Zuerst die Klammer: In \(B\), aber nicht in \(A\) stehen \(-2\) und \(5\). Dazu kommen \(-1\) und \(0\).', 'aufzaehlen(({-2, 0, 3, 5} - {-4, -1, 0, 3, 7}) | {-1, 0})'),
  ]),
 
- dict(id='k20', kompetenz='1.2-2', stufe='kern', titel='Zwei Stücke der Zahlengeraden', rechner=False, lernen='p10',
+ dict(id='k20', kompetenz='1.2-2', stufe='kern', titel='Zwei Stücke der Zahlengeraden', rechner=False, lernen='p11',
   bild=gerade('Zwei Zahlengeraden von −4 bis 7. M: markiert von −3 bis 4, beide Klammern öffnen sich nach rechts. N: markiert von 1 bis 6, beide Klammern öffnen sich nach links.',
               -4, 7, [('M', [(-3, 4, '[[')]), ('N', [(1, 6, ']]')])], 27),
   auftrag=r'Gegeben sind \(M = \left[-3; 4\right[\) und \(N = \left]1; 6\right]\). Schreib das Resultat als Intervall oder als leere Menge.', teile=[
@@ -363,7 +364,7 @@ AUFGABEN = [
  ]),
 
  # ══ 1.2-3 Grundoperationen: Kern (8 Aufgaben, 31 Teile) ═══════════════════════════════════════════
- dict(id='k21', kompetenz='1.2-3', stufe='kern', titel='Plus und Minus', rechner=False, lernen='p11',
+ dict(id='k21', kompetenz='1.2-3', stufe='kern', titel='Plus und Minus', rechner=False, lernen='p12',
   auftrag='Berechne.', teile=[
   t(r'\(-17 + 9\)', r'\(-8\)', r'Von \(-17\) aus \(9\) nach rechts. Die Beträge subtrahieren, \(17 - 9 = 8\), das Vorzeichen kommt von der Zahl mit dem grösseren Betrag.', '-17 + 9'),
   t(r'\(-6 - 15\)', r'\(-21\)', r'Von \(-6\) aus \(15\) weiter nach links: \(-(6 + 15) = -21\). «Minus und minus gibt plus» gilt hier nicht.', '-6 - 15'),
@@ -371,14 +372,14 @@ AUFGABEN = [
   t(r'\(4 - 11 - (-3) + (-6)\)', r'\(-10\)', r'Zuerst die doppelten Zeichen auflösen, dann von links nach rechts:\[ 4 - 11 + 3 - 6 \]\[ = -7 + 3 - 6 \]\[ = -4 - 6 = -10 \]', '4 - 11 + 3 - 6'),
  ]),
 
- dict(id='k22', kompetenz='1.2-3', stufe='kern', titel='Mal und Geteilt', rechner=False, lernen='p11',
+ dict(id='k22', kompetenz='1.2-3', stufe='kern', titel='Mal und Geteilt', rechner=False, lernen='p12',
   auftrag='Berechne.', teile=[
   t(r'\((-0.4) \cdot (-15)\)', r'\(6\)', r'Gleiche Vorzeichen geben ein positives Produkt: \(0.4 \cdot 15 = 6\)', '0.4*15'),
   t(r'\((-2) \cdot 4 \cdot (-1) \cdot (-5)\)', r'\(-40\)', r'Drei negative Faktoren, eine ungerade Anzahl: Das Produkt ist negativ. Beträge: \(2 \cdot 4 \cdot 1 \cdot 5 = 40\)', '-2*4*-1*-5'),
   t(r'\(5.6 : (-0.7)\)', r'\(-8\)', r'Verschiedene Vorzeichen, also negativ. Beide Beträge mal \(10\), dann verschwinden die Dezimalen: \(5.6 : 0.7 = 56 : 7 = 8\)', '-5.6/0.7'),
  ]),
 
- dict(id='k23', kompetenz='1.2-3', stufe='kern', titel='Stimmt die Regel?', rechner=False, lernen='p11',
+ dict(id='k23', kompetenz='1.2-3', stufe='kern', titel='Stimmt die Regel?', rechner=False, lernen='p12',
   auftrag='Richtig oder falsch? Begründe oder nenne ein Gegenbeispiel.', teile=[
   t(r'Ist \(a\) eine negative Zahl, so ist \(-a\) positiv.', 'Richtig', r'\(-a\) ist die Gegenzahl von \(a\). Beispiel: Für \(a = -4\) ist \(-a = -(-4) = 4\).', 'all(-a > 0 for a in (-4, -0.1, -90))', werte=dict(a='-4')),
   t('Die Summe aus einer negativen und einer positiven Zahl ist negativ.', 'Falsch', r'Es kommt auf die Beträge an. Gegenbeispiel: \(-3 + 10 = 7\)', '-3 + 10 < 0'),
@@ -386,7 +387,7 @@ AUFGABEN = [
   t(r'\(0 : 9\) und \(9 : 0\) geben beide \(0\).', 'Falsch', r'\(0 : 9 = 0\), denn \(0 \cdot 9 = 0\). Dagegen ist \(9 : 0\) nicht definiert: Keine Zahl mal \(0\) gibt \(9\).', "not undefiniert('9/0')"),
  ]),
 
- dict(id='k24', kompetenz='1.2-3', stufe='kern', titel='Der Reihe nach', rechner=False, lernen='p12',
+ dict(id='k24', kompetenz='1.2-3', stufe='kern', titel='Der Reihe nach', rechner=False, lernen='p13',
   auftrag='Berechne.', teile=[
   t(r'\(6 - 4 \cdot (2 - 7)\)', r'\(26\)', r'Klammer vor Punkt vor Strich:\[ 6 - 4 \cdot (-5) \]\[ = 6 + 20 = 26 \]', '6 - 4*(2 - 7)'),
   t(r'\(-60 : 12 \cdot 5\)', r'\(-25\)', r'Mal und geteilt sind gleichrangig, gerechnet wird von links nach rechts. Zuerst \(-60 : 12 = -5\), dann \(-5 \cdot 5 = -25\).', '-60/12*5'),
@@ -395,14 +396,14 @@ AUFGABEN = [
   t(r'\(\displaystyle \frac{4 - 3 \cdot 6}{-5 + 3}\)', r'\(7\)', r'Der Bruchstrich wirkt wie eine Klammer. Zähler und Nenner zuerst für sich:\[ 4 - 3 \cdot 6 = 4 - 18 = -14 \]\[ -5 + 3 = -2 \]\[ \frac{-14}{-2} = 7 \]', '(4 - 18)/(-5 + 3)', terme=False),
  ]),
 
- dict(id='k25', kompetenz='1.2-3', stufe='kern', titel='Gleicher Wert, andere Zahlen', rechner=False, lernen='p13', terme=False,
+ dict(id='k25', kompetenz='1.2-3', stufe='kern', titel='Gleicher Wert, andere Zahlen', rechner=False, lernen='p14', terme=False,
   auftrag='Kürze vollständig oder ergänze die Lücke.', teile=[
   t(r'\(\displaystyle \frac{84}{132}\)', r'\(\frac{7}{11}\)', r'Schrittweise mit gemeinsamen Teilern: \(\frac{84}{132} = \frac{42}{66} = \frac{21}{33} = \frac{7}{11}\). In einem Schritt geht es mit dem grössten gemeinsamen Teiler \(12\).', '84/132'),
   t(r'\(\displaystyle \frac{-14 \cdot 9}{45 \cdot 21}\)', r'\(-\frac{2}{15}\)', r'Vor dem Ausmultiplizieren kürzen, das hält die Zahlen klein: einmal mit \(9\) (bei \(9\) und \(45\)) und einmal mit \(7\) (bei \(14\) und \(21\)).\[ \frac{-2 \cdot 1}{5 \cdot 3} = -\frac{2}{15} \]', '-14*9/(45*21)'),
   t(r'\(\displaystyle \frac{5}{12} = \frac{\square}{84}\)', r'\(35\)', r'\(84 : 12 = 7\), also wird mit \(7\) erweitert: \(5 \cdot 7 = 35\)', '5*84/12'),
  ]),
 
- dict(id='k26', kompetenz='1.2-3', stufe='kern', titel='Zwei oder drei Brüche', rechner=False, lernen='p13',
+ dict(id='k26', kompetenz='1.2-3', stufe='kern', titel='Zwei oder drei Brüche', rechner=False, lernen='p14',
   auftrag='Berechne und kürze vollständig.', teile=[
   t(r'\(\displaystyle \frac{3}{10} + \frac{4}{15}\)', r'\(\frac{17}{30}\)', r'Der Hauptnenner von \(10\) und \(15\) ist \(30\):\[ \frac{9}{30} + \frac{8}{30} = \frac{17}{30} \]', '3/10 + 4/15'),
   t(r'\(\displaystyle \frac{5}{6} - \frac{9}{14}\)', r'\(\frac{4}{21}\)', r'\(6 = 2 \cdot 3\) und \(14 = 2 \cdot 7\), der Hauptnenner ist \(2 \cdot 3 \cdot 7 = 42\):\[ \frac{35}{42} - \frac{27}{42} = \frac{8}{42} = \frac{4}{21} \]', '5/6 - 9/14'),
@@ -411,7 +412,7 @@ AUFGABEN = [
   t(r'\(\displaystyle \frac{6}{7} : (-3)\)', r'\(-\frac{2}{7}\)', r'Dividieren heisst mit dem Kehrwert multiplizieren. Der Kehrwert von \(-3\) ist \(-\frac{1}{3}\):\[ -\frac{6 \cdot 1}{7 \cdot 3} = -\frac{2}{7} \]', '-6/7/3'),
  ]),
 
- dict(id='k27', kompetenz='1.2-3', stufe='kern', titel='Alles in einem Term', rechner=False, lernen='p12',
+ dict(id='k27', kompetenz='1.2-3', stufe='kern', titel='Alles in einem Term', rechner=False, lernen='p13',
   auftrag='Berechne. Schreib das Resultat als gekürzten Bruch oder als ganze Zahl.', teile=[
   t(r'\(\displaystyle \frac{4}{5} - \frac{2}{5} \cdot \frac{3}{4}\)', r'\(\frac{1}{2}\)', r'Punkt vor Strich, zuerst das Produkt:\[ \frac{2}{5} \cdot \frac{3}{4} = \frac{6}{20} = \frac{3}{10} \]\[ \frac{8}{10} - \frac{3}{10} = \frac{5}{10} = \frac{1}{2} \]', '4/5 - 2/5*3/4'),
   t(r'\(\displaystyle \left(\frac{1}{4} - \frac{2}{3}\right) : \frac{5}{36}\)', r'\(-3\)', r'Zuerst die Klammer:\[ \frac{3}{12} - \frac{8}{12} = -\frac{5}{12} \]Dann mit dem Kehrwert multiplizieren:\[ -\frac{5}{12} \cdot \frac{36}{5} = -3 \]', '(1/4 - 2/3)/(5/36)'),
@@ -419,7 +420,7 @@ AUFGABEN = [
   t(r'\(\displaystyle 0.6 : \frac{3}{4} - 1.2\)', r'\(-\frac{2}{5}\)', r'Alles als Bruch schreiben: \(0.6 = \frac{3}{5}\) und \(1.2 = \frac{6}{5}\).\[ \frac{3}{5} \cdot \frac{4}{3} = \frac{4}{5} \]\[ \frac{4}{5} - \frac{6}{5} = -\frac{2}{5} \]', '0.6/0.75 - 1.2'),
  ]),
 
- dict(id='k28', kompetenz='1.2-3', stufe='kern', titel='Bruch über Bruch', rechner=False, lernen='p13', terme=False,
+ dict(id='k28', kompetenz='1.2-3', stufe='kern', titel='Bruch über Bruch', rechner=False, lernen='p14', terme=False,
   auftrag='Berechne. Schreib das Resultat als gekürzten Bruch oder als ganze Zahl.', teile=[
   t(r'\(\displaystyle \frac{\;\frac{5}{8}\;}{\;\frac{15}{4}\;}\)', r'\(\frac{1}{6}\)', r'Der grosse Bruchstrich heisst «geteilt durch»:\[ \frac{5}{8} : \frac{15}{4} = \frac{5}{8} \cdot \frac{4}{15} \]\[ = \frac{5 \cdot 4}{8 \cdot 15} = \frac{1}{6} \]', '5/8/(15/4)'),
   t(r'\(\displaystyle \frac{2 - \frac{1}{3}}{\frac{1}{2} + \frac{1}{3}}\)', r'\(2\)', r'Zähler und Nenner zuerst für sich:\[ 2 - \frac{1}{3} = \frac{5}{3} \]\[ \frac{1}{2} + \frac{1}{3} = \frac{5}{6} \]Dann teilen:\[ \frac{5}{3} : \frac{5}{6} = \frac{5}{3} \cdot \frac{6}{5} = 2 \]', '(2 - 1/3)/(1/2 + 1/3)'),
@@ -427,35 +428,35 @@ AUFGABEN = [
  ]),
 
  # ══ Vertiefung (5 Aufgaben, 16 Teile) ═════════════════════════════════════════════════════════════
- dict(id='v1', kompetenz='1.2-1', stufe='vertiefung', titel='Vom gerundeten Wert zurück', rechner=False, lernen='p6',
+ dict(id='v1', kompetenz='1.2-1', stufe='vertiefung', titel='Vom gerundeten Wert zurück', rechner=False, lernen='p7',
   auftrag='Ein Wert ist gerundet angegeben. Welche genauen Werte sind möglich?', teile=[
   t(r'Eine reelle Zahl, auf zwei Dezimalen gerundet: \(5.30\). Antworte mit einem Intervall.', r'\(\left[5.295; 5.305\right[\)', r'Ab \(5.295\) wird auf \(5.30\) aufgerundet, diese Grenze gehört dazu. Ab \(5.305\) wird schon auf \(5.31\) gerundet, diese Grenze gehört nicht dazu.', 'intervall(round(5.30 - 0.005, 3), round(5.30 + 0.005, 3), True, False)'),
   t(r'Eine ganze Zahl, auf Zehner gerundet: \(340\). Nenne die kleinste und die grösste Möglichkeit.', r'\(335\) und \(344\)', r'Bei \(335\) wird aufgerundet, bei \(344\) abgerundet. Die nächste Zahl \(345\) gäbe schon \(350\).', '(min(n for n in range(300, 400) if (n + 5)//10*10 == 340), max(n for n in range(300, 400) if (n + 5)//10*10 == 340))', terme=False),
   t(r'Eine reelle Zahl, auf eine Dezimale gerundet: \(-0.8\). Antworte mit einem Intervall.', r'\(\left]-0.85; -0.75\right]\)', r'Bei negativen Zahlen wird der Betrag gerundet. Er liegt ab \(0.75\) und unter \(0.85\). Mit dem Vorzeichen tauschen die Grenzen die Seite: \(-0.75\) gehört dazu, \(-0.85\) nicht.', 'intervall(round(-0.8 - 0.05, 2), round(-0.8 + 0.05, 2), False, True)'),
  ]),
 
- dict(id='v2', kompetenz='1.2-1', stufe='vertiefung', titel='Aussagen über Beträge', rechner=False, lernen='p7',
+ dict(id='v2', kompetenz='1.2-1', stufe='vertiefung', titel='Aussagen über Beträge', rechner=False, lernen='p8',
   auftrag=r'Gilt die Aussage für alle reellen Zahlen \(a\) und \(b\)? Begründe oder nenne ein Gegenbeispiel.', teile=[
   t(r'\(|a - b| = |b - a|\)', 'Richtig', r'Beide Seiten geben den Abstand von \(a\) und \(b\) an. Ein Abstand hängt nicht von der Reihenfolge ab.', 'all(abs(a - b) == abs(b - a) for a in range(-5, 6) for b in range(-5, 6))'),
   t(r'Aus \(|a| = |b|\) folgt \(a = b\).', 'Falsch', r'Gegenbeispiel: \(\left|-4\right| = |4|\), aber \(-4 \neq 4\). Bei gleichem Betrag sind die Zahlen gleich, oder die eine ist die Gegenzahl der anderen.', 'all(a == b for a in range(-5, 6) for b in range(-5, 6) if abs(a) == abs(b))'),
   t(r'Aus \(a \lt b\) folgt \(|a| \lt |b|\).', 'Falsch', r'Gegenbeispiel: \(-10 \lt 1\), aber \(\left|-10\right| \gt |1|\). Links der Null hat die kleinere Zahl den grösseren Betrag.', 'all(abs(a) < abs(b) for a in range(-5, 6) for b in range(-5, 6) if a < b)'),
  ]),
 
- dict(id='v3', kompetenz='1.2-1', stufe='vertiefung', titel='Gesucht sind alle Stellen', rechner=False, lernen='p7', terme=False,
+ dict(id='v3', kompetenz='1.2-1', stufe='vertiefung', titel='Gesucht sind alle Stellen', rechner=False, lernen='p8', terme=False,
   auftrag=r'Bestimme alle reellen Zahlen \(x\). Lies den Betrag als Abstand auf der Zahlengeraden. Schreib die Lösungsmenge \(\mathbb{L}\) auf.', teile=[
   t(r'\(|x - 9| = 5\)', r'\(\mathbb{L} = \{4; 14\}\)', r'\(|x - 9|\) ist der Abstand von \(x\) zu \(9\). Von \(9\) aus \(5\) nach links und nach rechts: \(9 - 5 = 4\) und \(9 + 5 = 14\).', 'menge(9 - 5, 9 + 5)'),
   t(r'\(|x + 3| = 7\)', r'\(\mathbb{L} = \{-10; 4\}\)', r'\(x + 3 = x - (-3)\): Es ist der Abstand zu \(-3\), nicht zu \(3\). Von dort \(7\) nach links und nach rechts: \(-3 - 7 = -10\) und \(-3 + 7 = 4\).', 'menge(-3 - 7, -3 + 7)'),
   t(r'\(3 - |x| = 8\)', r'\(\mathbb{L} = \{\,\}\)', r'Umgestellt: \(|x| = -5\). Ein Abstand ist nie negativ, keine Zahl erfüllt die Gleichung.', 'menge()'),
  ]),
 
- dict(id='v4', kompetenz='1.2-2', stufe='vertiefung', titel='Muster beschreiben', rechner=False, lernen='p8',
+ dict(id='v4', kompetenz='1.2-2', stufe='vertiefung', titel='Muster beschreiben', rechner=False, lernen='p9',
   auftrag=r'Schreib die Menge in beschreibender Form: a) und b) mit \(x \in \mathbb{Z}\) und einer Bedingung für \(x\), c) mit einem Term in \(n\) und \(n \in \mathbb{N}\).', teile=[
   t(r'\(\{-5; -4; -3; \ldots; 8; 9\}\)', r'\(\{x \in \mathbb{Z} \mid -5 \leq x \leq 9\}\)', r'Alle ganzen Zahlen von \(-5\) bis \(9\), beide eingeschlossen. Ebenso richtig sind andere Bedingungen mit denselben Zahlen, zum Beispiel \(\{x \in \mathbb{Z} \mid -6 \lt x \lt 10\}\).', "bereich('x in range(-5, 10)')"),
   t(r'\(\{\ldots; -4; -3; -2\}\)', r'\(\{x \in \mathbb{Z} \mid x \leq -2\}\)', r'Nach links geht die Aufzählung ohne Ende weiter, die grösste Zahl ist \(-2\). Mit \(x \lt -2\) würde sie fehlen.', "bereich('x == round(x) and x <= -2')"),
   t(r'\(\{1; 5; 9; 13; \ldots\}\)', r'\(\{4n + 1 \mid n \in \mathbb{N}\}\)', r'Es geht immer um \(4\) weiter, also steckt \(4n\) darin. Für \(n = 0\) soll \(1\) herauskommen, darum \(4n + 1\). Kontrolle mit \(n = 3\): \(4 \cdot 3 + 1 = 13\)', 'muster(1, 5, 9, 13)'),
  ]),
 
- dict(id='v5', kompetenz='1.2-3', stufe='vertiefung', titel='Genau rechnen', rechner=False, lernen='p13',
+ dict(id='v5', kompetenz='1.2-3', stufe='vertiefung', titel='Genau rechnen', rechner=False, lernen='p14',
   auftrag='Berechne genau. Schreib das Resultat als gekürzten Bruch oder als ganze Zahl.', teile=[
   t(r'\(0.\overline{6} : 0.\overline{2}\)', r'\(3\)', r'Periodische Dezimalzahlen zuerst als Bruch schreiben, dann ist die Rechnung genau: \(0.\overline{6} = \frac{2}{3}\) und \(0.\overline{2} = \frac{2}{9}\).\[ \frac{2}{3} \cdot \frac{9}{2} = 3 \]', '(6/9)/(2/9)'),
   t(r'\(1.5 \cdot 0.\overline{4} - 0.1\overline{6}\)', r'\(\frac{1}{2}\)', r'\(1.5 = \frac{3}{2}\), \(0.\overline{4} = \frac{4}{9}\) und \(0.1\overline{6} = \frac{15}{90} = \frac{1}{6}\).\[ \frac{3}{2} \cdot \frac{4}{9} = \frac{2}{3} \]\[ \frac{2}{3} - \frac{1}{6} = \frac{4}{6} - \frac{1}{6} = \frac{1}{2} \]', '1.5*4/9 - 1/6'),
@@ -464,7 +465,7 @@ AUFGABEN = [
  ]),
 
  # ══ Zusatz (1 Aufgabe, 2 Teile) ══════════════════════════════════════════════════════════════════
- dict(id='z1', kompetenz='1.2-3', stufe='zusatz', titel='Lange Rechnung, kurzer Weg', rechner=False, lernen='p13', terme=False,
+ dict(id='z1', kompetenz='1.2-3', stufe='zusatz', titel='Lange Rechnung, kurzer Weg', rechner=False, lernen='p14', terme=False,
   auftrag='Berechne. Suche ein Muster, bevor du losrechnest.', teile=[
   t(r'\(\displaystyle \left(1 - \frac{1}{2}\right) \cdot \left(1 - \frac{1}{3}\right) \cdot \left(1 - \frac{1}{4}\right) \cdot \ldots \cdot \left(1 - \frac{1}{40}\right)\)', r'\(\frac{1}{40}\)',
     r'Jede Klammer ausrechnen:\[ \frac{1}{2} \cdot \frac{2}{3} \cdot \frac{3}{4} \cdot \ldots \cdot \frac{39}{40} \]Jeder Zähler kürzt sich mit dem Nenner davor. Übrig bleiben der erste Zähler \(1\) und der letzte Nenner \(40\).', '1/40 if gleich(eval_produkt(40), 1/40) else 0'),
@@ -473,7 +474,7 @@ AUFGABEN = [
  ]),
 
  # ══ Anwendungen (6 Aufgaben, 16 Teile) ════════════════════════════════════════════════════════════
- dict(id='a1', kompetenz='1.2-1, 1.2-3', stufe='anwendung', niveau='einfach', titel='Höhen auf der Baustelle', rechner=False, lernen='p11',
+ dict(id='a1', kompetenz='1.2-1, 1.2-3', stufe='anwendung', niveau='einfach', titel='Höhen auf der Baustelle', rechner=False, lernen='p12',
   auftrag=r'Auf einer Baustelle werden Höhen von einem Nullpunkt aus gemessen. Punkt \(A\) liegt auf \(+1.85\text{ m}\), Punkt \(B\) auf \(-0.40\text{ m}\), Punkt \(C\) auf \(-2.15\text{ m}\).', teile=[
   t(r'Wie gross ist der Höhenunterschied zwischen \(A\) und \(C\)?', r'\(4\text{ m}\)', r'Gesucht ist der Abstand der beiden Zahlen, also der Betrag der Differenz \(1.85 - (-2.15)\). Das gibt \(1.85 + 2.15 = 4\). Der Unterschied beträgt \(4\text{ m}\).', '1.85 + 2.15'),
   t(r'Wie gross ist der Höhenunterschied zwischen \(B\) und \(C\)?', r'\(1.75\text{ m}\)', r'Gesucht ist der Betrag der Differenz \(-0.40 - (-2.15)\). Das gibt \(-0.40 + 2.15 = 1.75\). Der Unterschied beträgt \(1.75\text{ m}\).', '2.15 - 0.4'),
@@ -487,7 +488,7 @@ AUFGABEN = [
   t(r'Auf einer anderen Rechnung steht CHF \(248.63\), darin sind \(8.1\,\%\) Mehrwertsteuer enthalten. Wie hoch ist der Betrag ohne Steuer?', r'CHF \(230\)', r'Der Endbetrag ist das \(1.081\)-Fache des Betrags ohne Steuer. Zurück wird dividiert: \(248.63 : 1.081 = 230\).<br>[[248.63÷1.081|230]]', '248.63/1.081'),
  ]),
 
- dict(id='a3', kompetenz='1.2-1, 1.2-2', stufe='anwendung', niveau='mittel', titel='Zwei Fischarten im Aquarium', rechner=False, lernen='p10',
+ dict(id='a3', kompetenz='1.2-1, 1.2-2', stufe='anwendung', niveau='mittel', titel='Zwei Fischarten im Aquarium', rechner=False, lernen='p11',
   auftrag=r'Für ein Aquarium gelten folgende Annahmen: Fischart A verträgt einen pH-Wert von mindestens \(6\) und höchstens \(7.5\). Fischart B braucht einen pH-Wert, der grösser als \(6.8\) und höchstens \(8\) ist.', teile=[
   t('Bei welchen pH-Werten kann man beide Arten zusammen halten? Antworte mit einem Intervall.', r'\(\left]6.8; 7.5\right]\)',
     r'A: \(\left[6; 7.5\right]\), B: \(\left]6.8; 8\right]\). Gesucht ist der Schnitt der beiden Intervalle. Er beginnt bei der grösseren unteren Grenze \(6.8\), die nicht dazugehört, und endet bei der kleineren oberen Grenze \(7.5\).'
@@ -497,20 +498,20 @@ AUFGABEN = [
     r'Der wahre Wert liegt zwischen \(7.45 - 0.1 = 7.35\) und \(7.45 + 0.1 = 7.55\). Dieser Bereich reicht über \(7.5\) hinaus. Für Fischart A könnte der pH-Wert also zu hoch sein, zum Beispiel bei \(7.52\). Für Fischart B passt jeder Wert in diesem Bereich.', "intervall(round(7.45 - 0.1, 2), round(7.45 + 0.1, 2)) + ('. Nein, nicht sicher.' if 7.45 + 0.1 > 7.5 else '')"),
  ]),
 
- dict(id='a4', kompetenz='1.2-1, 1.2-2', stufe='anwendung', niveau='mittel', titel='Geschirrspüler in der Nische', rechner=False, lernen='p9',
+ dict(id='a4', kompetenz='1.2-1, 1.2-2', stufe='anwendung', niveau='mittel', titel='Geschirrspüler in der Nische', rechner=False, lernen='p10',
   auftrag=r'Eine Küchennische ist \(600\text{ mm}\) breit geplant. Beim Einbau sind Abweichungen bis \(1.5\text{ mm}\) nach oben und unten erlaubt. Der Geschirrspüler ist \(596\text{ mm}\) breit, mit Abweichungen bis \(1\text{ mm}\).', teile=[
   t('Schreib die möglichen Breiten der Nische und jene des Geräts als Intervall (in mm).', r'Nische \(\left[598.5; 601.5\right]\), Gerät \(\left[595; 597\right]\)', r'Nische: \(600 - 1.5 = 598.5\) und \(600 + 1.5 = 601.5\). Gerät: \(596 - 1 = 595\) und \(596 + 1 = 597\). Die Grenzen sind erlaubt und gehören dazu.', "'Nische ' + intervall(600 - 1.5, 600 + 1.5) + ', Gerät ' + intervall(596 - 1, 596 + 1)"),
   t('Wie viel Platz bleibt neben dem Gerät mindestens, wie viel höchstens (links und rechts zusammen)?', r'mindestens \(1.5\text{ mm}\), höchstens \(6.5\text{ mm}\)', r'Am wenigsten Platz bleibt, wenn die Nische möglichst schmal und das Gerät möglichst breit ist: \(598.5 - 597 = 1.5\). Am meisten bleibt im umgekehrten Fall: \(601.5 - 595 = 6.5\).', '(600 - 1.5 - (596 + 1), 600 + 1.5 - (596 - 1))'),
   t(r'Es sollen immer mindestens \(2\text{ mm}\) Platz bleiben. Welche Abweichung der Nische darf man höchstens erlauben?', r'\(1\text{ mm}\)', r'Das breiteste Gerät misst \(597\text{ mm}\), die Nische muss also mindestens \(597 + 2 = 599\) breit sein. Von \(600\) aus sind das \(600 - 599 = 1\), also \(1\text{ mm}\).', '600 - (596 + 1 + 2)'),
  ]),
 
- dict(id='a5', kompetenz='1.2-1, 1.2-3', stufe='anwendung', niveau='mittel', titel='Strom vom Dach', rechner=False, lernen='p13',
+ dict(id='a5', kompetenz='1.2-1, 1.2-3', stufe='anwendung', niveau='mittel', titel='Strom vom Dach', rechner=False, lernen='p14',
   auftrag=r'Von der Jahresproduktion einer Solaranlage braucht ein Haushalt \(\frac{3}{8}\) selbst. Vom Rest fliessen \(\frac{4}{5}\) ins Netz. Was dann noch übrig ist, lädt das Elektroauto.', teile=[
   t('Welcher Bruchteil der Jahresproduktion fliesst ins Netz, welcher ins Elektroauto?', r'Netz \(\frac{1}{2}\), Elektroauto \(\frac{1}{8}\)', r'Rest nach dem Haushalt: \(1 - \frac{3}{8} = \frac{5}{8}\). Ein Bruchteil vom Rest ist ein Produkt:\[ \frac{4}{5} \cdot \frac{5}{8} = \frac{4}{8} = \frac{1}{2} \]Für das Auto bleiben:\[ \frac{5}{8} - \frac{1}{2} = \frac{5}{8} - \frac{4}{8} = \frac{1}{8} \]', '(4/5*(1 - 3/8), 1/5*(1 - 3/8))'),
   t(r'Das Elektroauto lädt im Jahr \(900\text{ kWh}\) von dieser Anlage. Wie viel produziert sie im Jahr?', r'\(7200\text{ kWh}\)', r'\(\frac{1}{8}\) der Produktion sind \(900\text{ kWh}\), das Ganze ist achtmal so viel: \(8 \cdot 900 = 7200\)', '900/(1/5*(1 - 3/8))'),
  ]),
 
- dict(id='a6', kompetenz='1.2-1, 1.2-3', stufe='anwendung', niveau='anspruchsvoll', titel='Siebzehn gleiche Stufen', rechner=True, lernen='p6',
+ dict(id='a6', kompetenz='1.2-1, 1.2-3', stufe='anwendung', niveau='anspruchsvoll', titel='Siebzehn gleiche Stufen', rechner=True, lernen='p7',
   auftrag=r'Eine Treppe überwindet \(290\text{ cm}\) Höhe mit \(17\) gleich hohen Stufen.', teile=[
   t('Wie hoch ist eine Stufe? Gib den genauen Wert als Bruch an und runde ihn auf eine Dezimale (in cm).', r'\(\frac{290}{17}\text{ cm}\), gerundet \(17.1\text{ cm}\)', r'Der Bruch \(\frac{290}{17}\) lässt sich nicht kürzen. Der Rechner gibt ungefähr \(17.06\), auf eine Dezimale sind es \(17.1\text{ cm}\).<br>[[290÷17|17.05882353]]', '(290/17, 290/17)'),
   t(r'Der Schreiner baut alle Stufen mit \(17.1\text{ cm}\). Um wie viele Millimeter wird die Treppe zu hoch?', r'\(7\text{ mm}\)', r'\(17 \cdot 17.1 = 290.7\). Das sind \(290.7 - 290 = 0.7\) Zentimeter zu viel, also \(7\text{ mm}\). Der kleine Rundungsfehler steckt in jeder der \(17\) Stufen.', '10*(17*17.1 - 290)'),

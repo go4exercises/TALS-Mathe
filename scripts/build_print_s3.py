@@ -6,7 +6,7 @@ Analog zu build_print_g4.py: HTML-Skelett als Template, Inhalte als
 Triple-Quoted-Strings, Generation in einer Schleife.
 
 Erzeugt je Themenseite vier Druckseiten unter
-downloads/schwerpunkt/<slug>/{handout,formelauszug,teste-dich-selbst,aufgabenserie}.html
+downloads/schwerpunkt/<slug>/{handout,teste-dich-selbst,aufgabenserie}.html
 
 Aufruf vom Repo-Root:  python3 scripts/build_print_s3.py
 """
@@ -59,17 +59,6 @@ FOOT = r'''
 </div>
 </body>
 </html>
-'''
-
-STYLE_FORMELAUSZUG = r'''<style>
-  body { font-size: 10pt; }
-  .druck-wrapper h2 { font-size: 12pt; margin-top: 4mm; }
-  .druck-wrapper p { margin: 0 0 1.5mm; font-size: 9.5pt; }
-  .druck-wrapper table.ftb-tabelle { font-size: 9.2pt; margin: 2mm 0; }
-  .druck-wrapper table.ftb-tabelle th,
-  .druck-wrapper table.ftb-tabelle td { padding: 1.2mm 2mm; }
-  .quelle { font-size: 8.8pt; color: var(--tinte-2); font-style: italic; margin-top: 1mm; }
-</style>
 '''
 
 STYLE_TDS = r'''<style>
@@ -231,72 +220,6 @@ A_HANDOUT = r'''
     \(n < 0\)), gerade oder ungerade bestimmt die Symmetrie. Die Parameter \(a\), \(u\), \(v\)
     strecken, spiegeln und verschieben den Graphen.</p>
   </div>
-'''
-
-A_FORMELAUSZUG = r'''
-  <h2>1. Definition</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Potenzfunktion</td>
-          <td>\( y = f(x) = a \cdot x^n, \quad n \in \mathbb{Z} \setminus \{0\},\; a \in \mathbb{R} \setminus \{0\} \)</td></tr>
-      <tr><td class="li">Bruch-Schreibweise</td>
-          <td>\( x^{-p} = \dfrac{1}{x^p} \quad (p \in \mathbb{N}^*) \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Die vier Grundtypen (\(a = 1\), \(k \in \mathbb{N}^*\))</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th></th><th>\( x^{2k} \)</th><th>\( x^{2k-1} \)</th><th>\( x^{-2k} \)</th><th>\( x^{-(2k-1)} \)</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Graph</td><td class="li">Parabel</td><td class="li">Parabel</td><td class="li">Hyperbel</td><td class="li">Hyperbel</td></tr>
-      <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td></tr>
-      <tr><td class="li">\(W\)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td class="li">Achse</td><td class="li">Punkt</td><td class="li">Achse</td><td class="li">Punkt</td></tr>
-      <tr><td class="li">Nullstelle</td><td>\( x_0 = 0 \)</td><td>\( x_0 = 0 \)</td><td class="li">keine</td><td class="li">keine</td></tr>
-      <tr><td class="li">Asymptoten</td><td class="li">keine</td><td class="li">keine</td><td>\( x = 0,\; y = 0 \)</td><td>\( x = 0,\; y = 0 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Symmetrie</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">gerade Funktion</td><td>\( f(-x) = f(x) \): Achsensymmetrie zur \(y\)-Achse</td></tr>
-      <tr><td class="li">ungerade Funktion</td><td>\( f(-x) = -f(x) \): Punktsymmetrie zum Ursprung</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Transformationen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot (x-u)^n + v \)</td></tr>
-      <tr><td class="li">Streckung / Spiegelung</td><td>\(|a|\) in \(y\)-Richtung; \(a < 0\): Spiegelung an \(x\)-Achse</td></tr>
-      <tr><td class="li">Verschiebung (danach)</td><td>\(u\) in \(x\)-, \(v\) in \(y\)-Richtung</td></tr>
-      <tr><td class="li">Asymptoten (Hyperbel)</td><td>Polgerade \( x = u \), horizontale Asymptote \( y = v \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Nullstellen von \( y = a(x-u)^n + v \) für \(n > 0\)</h2>
-  \[ (x-u)^n = -\frac{v}{a} \]
-  <table class="ftb-tabelle">
-    <thead><tr><th>Exponent</th><th>rechte Seite</th><th>Lösungen</th></tr></thead>
-    <tbody>
-      <tr><td class="li">\(n\) gerade</td><td>\( > 0 \)</td><td>\( x = u \pm \sqrt[n]{-v/a} \) (zwei)</td></tr>
-      <tr><td class="li">\(n\) gerade</td><td>\( = 0 \)</td><td>\( x = u \) (eine)</td></tr>
-      <tr><td class="li">\(n\) gerade</td><td>\( < 0 \)</td><td class="li">keine Lösung</td></tr>
-      <tr><td class="li">\(n\) ungerade</td><td class="li">beliebig</td><td class="li">genau eine; bei negativer rechter Seite Wurzel aus dem Betrag mit Minus</td></tr>
-    </tbody>
-  </table>
-
-  <h2>6. Parameter aus Punkten bestimmen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Gegeben</th><th>Vorgehen</th></tr></thead>
-    <tbody>
-      <tr><td class="li">\( y = x^n \) durch \( P(x_1 \mid y_1) \)</td>
-          <td class="li">\(n\) aus \( x_1^n = y_1 \) bestimmen (bei negativem \(x_1\) zeigt das Vorzeichen von \(y_1\), ob \(n\) gerade ist)</td></tr>
-      <tr><td class="li">\( y = a \cdot x^n \) durch \(P\) und \(Q\)</td>
-          <td class="li">beide Punkte einsetzen, Gleichungen dividieren → \(n\), dann \(a\)</td></tr>
-    </tbody>
-  </table>
 '''
 
 # Mehr Schreibplatz für Aufgaben mit Rechenweg
@@ -668,81 +591,6 @@ B_HANDOUT = r'''
   </div>
 '''
 
-B_FORMELAUSZUG = r'''
-  <h2>1. Definition</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Wurzelfunktion</td>
-          <td>\( y = f(x) = \sqrt[n]{x} = x^{1/n}, \quad n \in \mathbb{N}^* \)</td></tr>
-      <tr><td class="li">Definitions- und Zielmenge</td>
-          <td>\( f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+ \) (Vereinbarung auch für ungerade \(n\))</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Umkehrbeziehung</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Umkehrfunktion</td>
-          <td>\( f: y = x^n \;\Longleftrightarrow\; f^{-1}: y = \sqrt[n]{x} \) (auf \( \mathbb{R}_0^+ \))</td></tr>
-      <tr><td class="li">grafisch</td>
-          <td class="li">Spiegelung an der Winkelhalbierenden \( y = x \): \( (a \mid b) \to (b \mid a) \)</td></tr>
-      <tr><td class="li">Mengen</td>
-          <td>\( D_{f^{-1}} = W_f \), \( W_{f^{-1}} = D_f \)</td></tr>
-      <tr><td class="li">berechnen</td>
-          <td class="li">nach \(x\) auflösen (\(D_f\) entscheidet über das Vorzeichen), \(x\) und \(y\) tauschen</td></tr>
-      <tr><td class="li">gerader Exponent</td>
-          <td class="li">nur auf einem Ast umkehrbar</td></tr>
-      <tr><td class="li">ungerader Exponent</td>
-          <td class="li">auf der ganzen Definitionsmenge umkehrbar</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Eigenschaften</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definitions-/Wertemenge</td><td>\( D = W = \mathbb{R}_0^+ \)</td></tr>
-      <tr><td class="li">Gemeinsame Punkte</td><td>\( (0 \mid 0) \), \( (1 \mid 1) \)</td></tr>
-      <tr><td class="li">Nullstelle / Ordinatenabschnitt</td><td>\( x_0 = 0 \), \( y_0 = 0 \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td class="li">keine (\(D\) ist nicht symmetrisch zu \(0\))</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Transformationen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot \sqrt[n]{x-u} + v \)</td></tr>
-      <tr><td class="li">Definitionsmenge</td><td>\( x - u \geq 0 \;\Longrightarrow\; D = [u;\, +\infty[ \)</td></tr>
-      <tr><td class="li">Wertemenge</td><td>\( a &gt; 0 \): \( W = [v;\, +\infty[ \), \( a &lt; 0 \): \( W = \,]{-\infty};\, v] \)</td></tr>
-      <tr><td class="li">Startpunkt</td><td>\( (u \mid v) \)</td></tr>
-      <tr><td class="li">\( a &lt; 0 \)</td><td class="li">Spiegelung an der \(x\)-Achse, Kurve fällt</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Wurzelgleichungen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Schritt</th><th>Vorgehen</th></tr></thead>
-    <tbody>
-      <tr><td class="li">1. Definitionsmenge</td><td class="li">Radikand \( \geq 0 \) setzen und auflösen</td></tr>
-      <tr><td class="li">2. Isolieren</td><td class="li">Wurzel allein auf eine Seite bringen</td></tr>
-      <tr><td class="li">3. Potenzieren</td><td class="li">beide Seiten hoch \(n\), im Allgemeinen keine Äquivalenzumformung</td></tr>
-      <tr><td class="li">4. Probe</td><td class="li">jeden Kandidaten in die Ausgangsgleichung einsetzen</td></tr>
-    </tbody>
-  </table>
-  <p>Grafisch: linke und rechte Seite als Funktionen zeichnen, die \(x\)-Koordinate eines Schnittpunkts ist
-  eine Lösung. Steht die Wurzel allein und ist \( \sqrt{\dots} = c \) mit \( c &lt; 0 \), gibt es keine Lösung.</p>
-
-  <h2>6. Wichtige Umkehr-Paare</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Funktion</th><th>Umkehrfunktion</th></tr></thead>
-    <tbody>
-      <tr><td>\( y = x^2 \) (\( x \geq 0 \))</td><td>\( y = \sqrt{x} \)</td></tr>
-      <tr><td>\( y = x^2 \) (\( x \leq 0 \))</td><td>\( y = -\sqrt{x} \)</td></tr>
-      <tr><td>\( y = x^n \) (\( x \geq 0 \))</td><td>\( y = \sqrt[n]{x} \)</td></tr>
-      <tr><td>\( y = x^{-p} \) (\( x &gt; 0 \), \( p \in \mathbb{N}^* \))</td><td>\( y = x^{-1/p} = \tfrac{1}{\sqrt[p]{x}} \)</td></tr>
-    </tbody>
-  </table>
-'''
-
 
 def b_raster(x0, x1, dx, y0, y1, dy, label, ex=5, ey=5, xl='x', yl='y', jx=1, jy=1, kurven=(), diag=False, breite=80):
     """Raster als SVG (ex, ey: Kästchen in Einheiten des viewBox, jx, jy: jede wievielte Linie eine Zahl trägt)."""
@@ -1078,67 +926,6 @@ C_HANDOUT = r'''
   </div>
 '''
 
-C_FORMELAUSZUG = r'''
-  <h2>1. Definition</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Polynomfunktion</td>
-          <td>\( f(x) = a_n x^n + \dots + a_1 x + a_0, \quad a_n \neq 0 \)</td></tr>
-      <tr><td class="li">Grad / Leitkoeffizient</td>
-          <td class="li">\(n\) bzw. \(a_n\)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Linearfaktoren</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Produktform</td>
-          <td>\( f(x) = a_n (x-x_1)(x-x_2)\cdots(x-x_n) \)<br>bei \(n\) reellen Nullstellen, mehrfache mehrfach gezählt</td></tr>
-      <tr><td class="li">Nullstellen</td>
-          <td class="li">stehen direkt in den Faktoren (Satz vom Nullprodukt)</td></tr>
-      <tr><td class="li">aus Nullstellen + Punkt</td>
-          <td class="li">Ansatz mit Faktoren, Punkt einsetzen, nach \(a\) auflösen</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Vielfachheit</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Faktor</th><th>Verhalten an der Nullstelle</th></tr></thead>
-    <tbody>
-      <tr><td>\( (x-x_1)^1 \)</td><td class="li">schneidet (Vorzeichenwechsel)</td></tr>
-      <tr><td>\( (x-x_1)^2 \)</td><td class="li">berührt (kein Vorzeichenwechsel)</td></tr>
-      <tr><td>\( (x-x_1)^3 \)</td><td class="li">schneidet in einem Terrassenpunkt (Vorzeichenwechsel)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Globalverlauf</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Grad</th><th>\( a_n > 0 \)</th><th>\( a_n < 0 \)</th></tr></thead>
-    <tbody>
-      <tr><td class="li">ungerade</td><td class="li">↗ (unten → oben)</td><td class="li">↘ (oben → unten)</td></tr>
-      <tr><td class="li">gerade</td><td class="li">∪ (beide oben)</td><td class="li">∩ (beide unten)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Anzahlen und Begriffe</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:45%">Nullstellen</td><td class="li">höchstens \(n\); ungerader Grad: mindestens 1</td></tr>
-      <tr><td class="li">lokale Extremstellen</td><td class="li">höchstens \(n-1\)</td></tr>
-      <tr><td class="li">Hochpunkt / Tiefpunkt</td><td class="li">lokal höchster / tiefster Punkt (lokales Max./Min.)</td></tr>
-      <tr><td class="li">absolutes Max./Min.</td><td class="li">grösster/kleinster Funktionswert überhaupt; gerader Grad: genau eines; ungerader Grad: keines; auf einem Intervall: Ränder prüfen</td></tr>
-    </tbody>
-  </table>
-
-  <h2>6. Symmetrie-Schnellcheck</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:45%">nur gerade Exponenten</td><td class="li">gerade Funktion (\( f(-x) = f(x) \))</td></tr>
-      <tr><td class="li">nur ungerade Exponenten</td><td class="li">ungerade Funktion (\( f(-x) = -f(x) \))</td></tr>
-    </tbody>
-  </table>
-'''
-
 C_LINS5 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 5 + '</div>'
 C_LINS8 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 8 + '</div>'
 C_LINS12 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 12 + '</div>'
@@ -1463,82 +1250,6 @@ D_HANDOUT = r'''
   </div>
 '''
 
-D_FORMELAUSZUG = r'''
-  <h2>1. Definition</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Exponentialfunktion</td>
-          <td>\( f(x) = a^x, \quad a > 0,\; a \neq 1 \)</td></tr>
-      <tr><td class="li">Spiegelung an \(y\)-Achse</td>
-          <td>\( a^{-x} = \dfrac{1}{a^x} = \left(\dfrac{1}{a}\right)^{x} \)</td></tr>
-      <tr><td class="li">e-Funktion</td>
-          <td>\( y = e^x, \quad e \approx 2.71828 \)</td></tr>
-      <tr><td class="li">Basiswechsel zu \(e\) und zurück</td>
-          <td>\( a^x = e^{b \cdot x} \quad \text{mit } b = \ln a, \quad a = e^b \)</td></tr>
-      <tr><td class="li">Basiswechsel zu \(c\)</td>
-          <td>\( a^x = c^{\,b \cdot x} \quad \text{mit } b = \log_c a \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Eigenschaften</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th></th><th>\( a > 1 \)</th><th>\( 0 < a < 1 \)</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Prozesstyp</td><td class="li">Wachstum</td><td class="li">Zerfall</td></tr>
-      <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td></tr>
-      <tr><td class="li">\(W\)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R}^+ \)</td></tr>
-      <tr><td class="li">Gemeinsamer Punkt</td><td>\( (0 \mid 1) \)</td><td>\( (0 \mid 1) \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>keine</td><td>keine</td></tr>
-      <tr><td class="li">Asymptote</td><td>\( y = 0 \) (links)</td><td>\( y = 0 \) (rechts)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Transformationen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = k \cdot a^{x-u} + v \)</td></tr>
-      <tr><td class="li">Asymptote</td><td>\( y = v \)</td></tr>
-      <tr><td class="li">Ordinatenabschnitt</td><td>\( y_0 = k \cdot a^{-u} + v \)</td></tr>
-      <tr><td class="li">Streckung in \(x\)-Richtung als Basiswechsel</td><td>\( a^{b x} = (a^b)^x = c^x \)</td></tr>
-      <tr><td class="li">Streckung in \(y\)-Richtung und Verschiebung in \(x\)-Richtung: gleicher Graph</td><td>\( k \cdot a^x = a^{x-u}, \quad u = -\log_a k \quad (k > 0) \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Nullstellen von \( y = k \cdot a^x + v \)</h2>
-  \[ a^x = -\frac{v}{k} \]
-  <table class="ftb-tabelle">
-    <thead><tr><th>rechte Seite</th><th>Nullstellen</th></tr></thead>
-    <tbody>
-      <tr><td>\( > 0 \)</td><td>genau eine: \( x_0 = \log_a\left(-\tfrac{v}{k}\right) \)</td></tr>
-      <tr><td>\( \leq 0 \)</td><td class="li">keine, denn \( a^x > 0 \) für alle \(x\)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Wachstum, Zerfall, Sättigung</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Startwert \(N_0\), Faktor \(a\)</td><td>\( N(t) = N_0 \cdot a^t \)</td></tr>
-      <tr><td class="li">Änderung um \(p\,\%\) pro Zeiteinheit</td><td>\( a = 1 \pm \dfrac{p}{100} \)</td></tr>
-      <tr><td class="li">Verdopplungszeit \(T\)</td><td>\( N(t) = N_0 \cdot 2^{t/T}, \quad T = \dfrac{\ln 2}{\ln a} \)</td></tr>
-      <tr><td class="li">Halbwertszeit \(T\)</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T}, \quad T = \dfrac{\ln 0.5}{\ln a} \)</td></tr>
-      <tr><td class="li">Sättigung (Startwert \(A\), Sättigungswert \(S\))</td><td>\( f(t) = S - (S - A)\,e^{-kt}, \quad k > 0 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>6. Parameter aus Punkten bestimmen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Gegeben</th><th>Vorgehen</th></tr></thead>
-    <tbody>
-      <tr><td class="li">\( y = a^x \) durch \( P(x_1 \mid y_1) \), \( x_1 \neq 0 \)</td>
-          <td>\( a = y_1^{\,1/x_1} \)</td></tr>
-      <tr><td class="li">\( y = k \cdot a^x \) durch \(P\) und \(Q\)</td>
-          <td class="li">beide Punkte einsetzen, Gleichungen dividieren → \(a\), dann \(k\)</td></tr>
-      <tr><td class="li">Graph von \( y = k \cdot a^x + v \)</td>
-          <td class="li">Asymptote → \(v\), Punkt bei \( x = 0 \) → \(k\), zweiter Punkt → \(a\)</td></tr>
-    </tbody>
-  </table>
-'''
-
 D_LINS6 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 6 + '</div>'
 D_LINS8 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 8 + '</div>'
 D_LINS12 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 12 + '</div>'
@@ -1820,68 +1531,6 @@ E_HANDOUT = r'''
     und vertikale Asymptote sowie \(D\) und \(W\). Der Logarithmus macht aus Faktoren
     Summanden. Darum eignet er sich für Skalen über viele Grössenordnungen (Dezibel, pH, Magnitude).</p>
   </div>
-'''
-
-E_FORMELAUSZUG = r'''
-  <h2>1. Definition</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Logarithmusfunktion</td>
-          <td>\( y = f(x) = \log_a x, \quad a \in \mathbb{R}^+,\; a \neq 1 \)</td></tr>
-      <tr><td class="li">Umkehrfunktion von</td>
-          <td>\( y = a^x \), Spiegelung an \( y = x \)</td></tr>
-      <tr><td class="li">ln-Funktion</td>
-          <td>\( y = \ln x = \log_e x, \quad e \approx 2.71828 \)</td></tr>
-      <tr><td class="li">Basiswechsel</td>
-          <td>\( \log_a x = \dfrac{\ln x}{\ln a} = \dfrac{\lg x}{\lg a} \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Exponential- und Logarithmusfunktion im Vergleich</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th></th><th>\( y = a^x \)</th><th>\( y = \log_a x \)</th></tr></thead>
-    <tbody>
-      <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}^+ \)</td></tr>
-      <tr><td class="li">\(W\)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R} \)</td></tr>
-      <tr><td class="li">Gemeinsamer Punkt</td><td>\( (0 \mid 1) \)</td><td>\( (1 \mid 0) \)</td></tr>
-      <tr><td class="li">Nullstelle</td><td>—</td><td>\( x_0 = 1 \)</td></tr>
-      <tr><td class="li">Asymptote</td><td>\( y = 0 \)</td><td>\( x = 0 \)</td></tr>
-      <tr><td class="li">Spezialfall Basis \(e\)</td><td>\( e^x \)</td><td>\( \ln x \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Transformationen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = k \cdot \log_a(x-u) + v \)</td></tr>
-      <tr><td class="li">Vertikale Asymptote</td><td>\( x = u \)</td></tr>
-      <tr><td class="li">Definitionsmenge</td><td>\( D = \,]u;\, +\infty[ \)</td></tr>
-      <tr><td class="li">Nullstelle</td><td>\( x_0 = u + a^{-v/k} \)</td></tr>
-      <tr><td class="li">Streckung in \(y\) = Basiswechsel</td><td>\( k \cdot \log_a x = \log_c x, \quad c = a^{1/k} \quad (k \neq 0) \)</td></tr>
-      <tr><td class="li">Streckung in \(x\) = Verschiebung in \(y\)</td><td>\( \log_a(b x) = \log_a x + \log_a b \quad (b > 0) \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Umkehrfunktionen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Funktion</th><th>Umkehrfunktion</th></tr></thead>
-    <tbody>
-      <tr><td>\( y = a^x \)</td><td>\( y = \log_a x \)</td></tr>
-      <tr><td>\( y = e^x \)</td><td>\( y = \ln x \)</td></tr>
-      <tr><td>\( y = k \cdot a^x \)</td><td>\( y = \log_a \dfrac{x}{k} \)</td></tr>
-      <tr><td>\( y = a^x + v \)</td><td>\( y = \log_a(x - v) \)</td></tr>
-    </tbody>
-  </table>
-  <p class="li">Vorgehen: nach \(x\) auflösen (logarithmieren bzw. exponenzieren), dann Variablen tauschen.</p>
-
-  <h2>5. Logarithmische Skalen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Schallpegel in Dezibel</td><td>\( L = 10 \cdot \lg\dfrac{J}{J_0} \)</td></tr>
-      <tr><td class="li">pH-Wert</td><td>\( \text{pH} = -\lg c \) (\(c\) in mol/L)</td></tr>
-      <tr><td class="li">Zerfallsdauer aus Restanteil</td><td>\( \dfrac{N}{N_0} = 0.5^{\,t/T} \;\Rightarrow\; t = T \cdot \dfrac{\ln(N/N_0)}{\ln 0.5} \)</td></tr>
-    </tbody>
-  </table>
 '''
 
 E_LINS5 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 5 + '</div>'
@@ -2169,71 +1818,6 @@ F_HANDOUT = r'''
     Amplitude und \(b\) die Periode \( \tfrac{2\pi}{b} \). Mit der Zeit als Variable wird daraus die
     harmonische Schwingung \( A\sin(\omega t + \varphi) \).</p>
   </div>
-'''
-
-F_FORMELAUSZUG = r'''
-  <h2>1. Die drei Winkelfunktionen</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th></th><th>\( \sin x \)</th><th>\( \cos x \)</th><th>\( \tan x \)</th></tr></thead>
-    <tbody>
-      <tr><td class="li">am Einheitskreis</td><td class="li">\(y\)-Koordinate von \(P\)</td><td class="li">\(x\)-Koordinate von \(P\)</td><td class="li">Tangentenabschnitt</td></tr>
-      <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \setminus \{\tfrac{\pi}{2} + k\pi\} \)</td></tr>
-      <tr><td class="li">\(W\)</td><td>\( [-1;\,1] \)</td><td>\( [-1;\,1] \)</td><td>\( \mathbb{R} \)</td></tr>
-      <tr><td class="li">Periode</td><td>\( 2\pi \)</td><td>\( 2\pi \)</td><td>\( \pi \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>\( k\pi \)</td><td>\( \tfrac{\pi}{2} + k\pi \)</td><td>\( k\pi \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td class="li">ungerade (Punkt)</td><td class="li">gerade (Achse)</td><td class="li">ungerade (Punkt)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Kongruenz und Beziehungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Kongruenz</td><td>\( \cos x = \sin(x + \tfrac{\pi}{2}), \quad \sin x = \cos(x - \tfrac{\pi}{2}) \)</td></tr>
-      <tr><td class="li">Ergänzung auf \(\pi\)</td><td>\( \sin(\pi - x) = \sin x, \quad \cos(\pi - x) = -\cos x \)</td></tr>
-      <tr><td class="li">Verschiebung um \(\pi\)</td><td>\( \sin(\pi + x) = -\sin x, \quad \cos(\pi + x) = -\cos x, \quad \tan(\pi + x) = \tan x \)</td></tr>
-      <tr><td class="li">negatives Argument</td><td>\( \sin(-x) = -\sin x, \quad \cos(-x) = \cos x, \quad \tan(-x) = -\tan x \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Transformationen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot \sin\bigl(b(x-u)\bigr) + v, \quad a, b > 0 \)</td></tr>
-      <tr><td class="li">Amplitude</td><td>\( a = \tfrac{1}{2}(y_H - y_T) \)</td></tr>
-      <tr><td class="li">Mittellinie</td><td>\( y = v \) mit \( v = \tfrac{1}{2}(y_H + y_T) \)</td></tr>
-      <tr><td class="li">Periodenlänge</td><td>\( p = \dfrac{2\pi}{b} \), beim Tangens \( p = \dfrac{\pi}{b} \)</td></tr>
-      <tr><td class="li">Wertemenge</td><td>\( [v - a;\, v + a] \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Allgemeine Sinusfunktion</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Form</td><td>\( y = a \sin(bx + c), \quad a, b \in \mathbb{R}^+ \)</td></tr>
-      <tr><td class="li">Verschiebung («Startpunkt»)</td><td>\( x_0 = -\dfrac{c}{b} \)</td></tr>
-      <tr><td class="li">Umrechnung</td><td>\( a\sin(bx + c) = a\sin\bigl(b(x + \tfrac{c}{b})\bigr) \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Harmonische Schwingungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Form</td><td>\( y = A \sin(\omega t + \varphi) \)</td></tr>
-      <tr><td class="li">Periodendauer</td><td>\( T = \dfrac{2\pi}{\omega} \)</td></tr>
-      <tr><td class="li">Frequenz</td><td>\( f = \dfrac{1}{T} = \dfrac{\omega}{2\pi} \) [Hz], \( 1\ \text{Hz} = 1\ \text{s}^{-1} \)</td></tr>
-      <tr><td class="li">Kreisfrequenz</td><td>\( \omega = 2\pi f = \dfrac{2\pi}{T} \) [rad/s]</td></tr>
-      <tr><td class="li">Phasenverschiebung</td><td>\( t_0 = -\dfrac{\varphi}{\omega} \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>6. Hoch- und Tiefpunkte finden</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Funktion</th><th>Hochpunkt: Argument =</th><th>Tiefpunkt: Argument =</th></tr></thead>
-    <tbody>
-      <tr><td class="li">Sinus</td><td>\( \tfrac{\pi}{2} + 2k\pi \)</td><td>\( \tfrac{3\pi}{2} + 2k\pi \)</td></tr>
-      <tr><td class="li">Cosinus</td><td>\( 2k\pi \)</td><td>\( \pi + 2k\pi \)</td></tr>
-    </tbody>
-  </table>
 '''
 
 
@@ -2565,58 +2149,6 @@ G_HANDOUT = r'''
   </div>
 '''
 
-G_FORMELAUSZUG = r'''
-  <h2>1. Transformationen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot f(x-u) + v \)</td></tr>
-      <tr><td class="li">Verschiebung</td><td>\(u\) in \(x\)-Richtung (rechts für \(u > 0\)), \(v\) in \(y\)-Richtung</td></tr>
-      <tr><td class="li">Streckung / Spiegelung</td><td>\(|a|\) in \(y\)-Richtung; \(a < 0\): Spiegelung an der \(x\)-Achse</td></tr>
-      <tr><td class="li">In \(x\)-Richtung</td><td>\( y = f(b \cdot x) \): Faktor \( \tfrac{1}{b} \); \( y = f(-x) \): Spiegelung an der \(y\)-Achse</td></tr>
-      <tr><td class="li">Punkt \( (x_0 \mid y_0) \)</td><td>wird bei \( y = a \cdot f(x-u) + v \) zu \( (x_0 + u \mid a \cdot y_0 + v) \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Grundgraphen-Kenndaten</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th></th><th>\( x^2 \)</th><th>\( \sqrt{x} \)</th><th>\( \tfrac{1}{x} \)</th><th>\( a^x \)</th><th>\( \log_a x \)</th><th>\( \sin x \)</th></tr></thead>
-    <tbody>
-      <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R} \)</td></tr>
-      <tr><td class="li">\(W\)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R} \)</td><td>\( [-1;\,1] \)</td></tr>
-      <tr><td class="li">Punkt</td><td>\( (0 \mid 0) \)</td><td>\( (0 \mid 0) \)</td><td>\( (1 \mid 1) \)</td><td>\( (0 \mid 1) \)</td><td>\( (1 \mid 0) \)</td><td>\( (0 \mid 0) \)</td></tr>
-      <tr><td class="li">Asymptoten</td><td>—</td><td>—</td><td>\( x = 0,\ y = 0 \)</td><td>\( y = 0 \)</td><td>\( x = 0 \)</td><td>—</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Schnittpunkte</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Verfahren</td><td class="li">gleichsetzen → lösen → einsetzen</td></tr>
-      <tr><td class="li">Schnittstellen</td><td>Lösungen von \( f(x) = g(x) \)</td></tr>
-      <tr><td class="li">Schnittpunkte</td><td>\( S_i = \bigl(x_i \mid f(x_i)\bigr) \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Un-/Gleichungen grafisch</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">\( f(x) = g(x) \)</td><td class="li">Schnittstellen der Kurven</td></tr>
-      <tr><td class="li">\( f(x) > g(x) \)</td><td class="li">Kurve von \(f\) oberhalb, die Lösungsmenge besteht aus Intervallen</td></tr>
-      <tr><td class="li">Testwert-Methode</td><td class="li">Schnittstellen und Definitionslücken zerlegen die Achse; ein Testwert pro Abschnitt</td></tr>
-      <tr><td class="li">Monotonie-Argument</td><td class="li">streng steigend gegen streng fallend → höchstens ein Schnitt</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Extremwertaufgaben</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Schritte</td><td class="li">Zielgrösse → Nebenbedingung → einsetzen → Extremum</td></tr>
-      <tr><td class="li">Scheitelform</td><td>\( y = a(x-u)^2 + v \) mit dem Scheitel \( S = (u \mid v) \)</td></tr>
-      <tr><td class="li">Maximum / Minimum</td><td>\( a < 0 \): Maximum \(v\); \( a > 0 \): Minimum \(v\)</td></tr>
-    </tbody>
-  </table>
-'''
-
 G_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (3, 4, 5, 6, 7)}
 
 # Graphen und leere Koordinatensysteme (fertige SVG)
@@ -2876,47 +2408,6 @@ H_HANDOUT = r'''
     Nach dem Quadrieren braucht es die <strong>Probe</strong>, nach der Multiplikation mit dem Hauptnenner den
     <strong>Vergleich mit \(D\)</strong>. Gerade Exponenten: an den \(\pm\)-Fall denken.</p>
   </div>
-'''
-
-H_FORMELAUSZUG = r'''
-  <h2>1. Potenzgleichungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">\( x^n = c \), \(n\) ungerade</td><td>genau eine Lösung: \( \sqrt[n]{c} \) für \( c \geq 0 \), \( -\sqrt[n]{|c|} \) für \( c < 0 \)</td></tr>
-      <tr><td class="li">\( x^n = c \), \(n\) gerade, \( c > 0 \)</td><td>\( x = \pm\sqrt[n]{c} \)</td></tr>
-      <tr><td class="li">\( x^n = c \), \(n\) gerade, \( c < 0 \)</td><td class="li">keine Lösung</td></tr>
-      <tr><td class="li">\( x^n = 0 \)</td><td>\( x = 0 \)</td></tr>
-      <tr><td class="li">\( x^{\frac{m}{n}} = c \), \( c > 0 \)</td><td>\( x = c^{\frac{n}{m}} \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Wurzelgleichungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definitionsmenge</td><td>Radikand \( \geq 0 \)</td></tr>
-      <tr><td class="li">Verfahren</td><td class="li">separieren → quadrieren → (wiederholen) → lösen → Probe</td></tr>
-      <tr><td class="li">Scheinlösung</td><td class="li">erfüllt die quadrierte, nicht aber die ursprüngliche Gleichung</td></tr>
-      <tr><td class="li">Substitution</td><td>\( u = \sqrt{T(x)} \) bei mehrfachem Wurzelterm; nur \( u \geq 0 \)</td></tr>
-      <tr><td class="li">unlösbar</td><td>\( \sqrt{T(x)} = c \) mit \( c < 0 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Rationale Gleichungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definitionsmenge</td><td>Nenner \( \neq 0 \)</td></tr>
-      <tr><td class="li">Verfahren</td><td class="li">\(D\) → mit Hauptnenner multiplizieren → lösen → mit \(D\) vergleichen</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Anwendungsformeln (Beispiele)</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Sichtweite</td><td>\( s \approx 3.57\sqrt{h} \) (\(s\) in km, \(h\) in m)</td></tr>
-      <tr><td class="li">Fadenpendel</td><td>\( T = 2\pi\sqrt{l/g} \;\Rightarrow\; l = g\,(T/2\pi)^2 \)</td></tr>
-      <tr><td class="li">Freier Fall</td><td>\( t = \sqrt{2h/g} \;\Rightarrow\; h = g\,t^2/2 \)</td></tr>
-    </tbody>
-  </table>
 '''
 
 H_TDS = r'''  <div class="block block-def" style="margin-bottom:5mm">
@@ -3328,38 +2819,6 @@ I_HANDOUT = r'''
   </div>
 '''
 
-I_FORMELAUSZUG = r'''
-  <h2>1. Exponentialgleichungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Exponentenvergleich</td><td>\( a^m = a^n \Leftrightarrow m = n \) (für \( a > 0,\ a \neq 1 \))</td></tr>
-      <tr><td class="li">Logarithmieren</td><td>\( a^x = c \Leftrightarrow x = \log_a(c) = \dfrac{\ln(c)}{\ln(a)} \) (für \( c > 0 \))</td></tr>
-      <tr><td class="li">Summe gleicher Basen</td><td>\( a^{x+1} + a^x = a^x \cdot (a + 1) \), also zuerst ausklammern</td></tr>
-      <tr><td class="li">Substitution</td><td>\( a^{2x} = (a^x)^2 \Rightarrow u = a^x \), nur \( u > 0 \) brauchbar</td></tr>
-      <tr><td class="li">keine Lösung</td><td>\( a^x = c \) mit \( c \leq 0 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Logarithmische Gleichungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definitionsmenge</td><td class="li">alle Logarithmus-Argumente positiv</td></tr>
-      <tr><td class="li">Entlogarithmieren</td><td>\( \log_a(T) = c \Leftrightarrow T = a^c \)</td></tr>
-      <tr><td class="li">Zusammenfassen</td><td>\( \log_a(u) + \log_a(v) = \log_a(u \cdot v) \), \( \log_a(u) - \log_a(v) = \log_a\left(\tfrac{u}{v}\right) \) (für \( u, v > 0 \)); danach Kandidaten mit \(D\) vergleichen</td></tr>
-      <tr><td class="li">Betrags-Falle</td><td>\( \lg(x^2) = 2\lg(|x|) \), sonst geht eine Lösung verloren</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Wachstums- und Zerfallsgleichungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Verdopplungszeit</td><td>\( q^n = 2 \Rightarrow n = \dfrac{\ln(2)}{\ln(q)} \)</td></tr>
-      <tr><td class="li">Halbwertszeit-Modell</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T} \Rightarrow t = T \cdot \dfrac{\ln(N/N_0)}{\ln(0.5)} \)</td></tr>
-      <tr><td class="li">Zielwert erreichen</td><td>\( N_0 \cdot q^t = Z \Rightarrow t = \dfrac{\ln(Z/N_0)}{\ln(q)} \)</td></tr>
-    </tbody>
-  </table>
-'''
-
 I_TDS = (
     A_TDS_INTRO.replace('12 Aufgaben', '13 Aufgaben').replace('ca. 45 Minuten', 'ca. 60 Minuten')
     .replace('Promath. <strong>', 'Promath. Kein Taschenrechner. Lösungen exakt angeben. <strong>')
@@ -3581,48 +3040,6 @@ J_HANDOUT = r'''
     Produkte grösser/kleiner null die <strong>Vorzeichentabelle</strong>. Und beim Multiplizieren mit
     Negativem: Relationszeichen <strong>drehen</strong>.</p>
   </div>
-'''
-
-J_FORMELAUSZUG = r'''
-  <h2>1. Betrag</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definition</td><td>\( |x| = \begin{cases} x & x \geq 0 \\ -x & x < 0 \end{cases} \)</td></tr>
-      <tr><td class="li">geometrisch</td><td class="li">Abstand zum Nullpunkt; \( |x-m| \): Abstand zu \(m\)</td></tr>
-      <tr><td class="li">\( |T(x)| = c > 0 \)</td><td>\( T(x) = c \ \vee\ T(x) = -c \)</td></tr>
-      <tr><td class="li">\( |T(x)| = 0 \)</td><td>\( T(x) = 0 \)</td></tr>
-      <tr><td class="li">\( |T(x)| = c < 0 \)</td><td>\( \mathbb{L} = \{\,\} \)</td></tr>
-      <tr><td class="li">\( |A| = |B| \)</td><td>\( A = B \ \vee\ A = -B \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Betragsungleichungen (\( r > 0 \))</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">\( |x-m| \leq r \)</td><td>\( [m-r;\ m+r] \)</td></tr>
-      <tr><td class="li">\( |x-m| < r \)</td><td>\( ]m-r;\ m+r[ \)</td></tr>
-      <tr><td class="li">\( |x-m| > r \)</td><td>\( x < m-r \ \vee\ x > m+r \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Nullprodukt</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Satz</td><td>\( A \cdot B = 0 \Leftrightarrow A = 0 \ \vee\ B = 0 \)</td></tr>
-      <tr><td class="li">Vorbereitung</td><td class="li">alles auf eine Seite, gemeinsame Faktoren ausklammern</td></tr>
-      <tr><td class="li">Verboten</td><td class="li">Division durch \(x\) (vernichtet \( x = 0 \))</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Ungleichungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Zeichen dreht bei</td><td class="li">Multiplikation/Division mit negativer Zahl</td></tr>
-      <tr><td class="li">Vorzeichentabelle</td><td class="li">Nullstellen → Abschnitte → Faktor-Vorzeichen → Produkt</td></tr>
-      <tr><td class="li">Randpunkte</td><td class="li">nur bei \( \geq \) / \( \leq \) in der Lösungsmenge; Nullstellen des Nenners nie</td></tr>
-      <tr><td class="li">Kontrolle</td><td class="li">ein Testwert pro Abschnitt</td></tr>
-    </tbody>
-  </table>
 '''
 
 J_TDS = (
@@ -3894,50 +3311,6 @@ K_HANDOUT = r'''
   </div>
 '''
 
-K_FORMELAUSZUG = r'''
-  <h2>1. Mengen-Begriffe</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definitionsmenge \(D\)</td><td class="li">Nenner \( \neq 0 \); Radikand \( \geq 0 \); Log-Argument \( > 0 \)</td></tr>
-      <tr><td class="li">Lösungsmenge \(\mathbb{L}\)</td><td class="li">leer \( \{\,\} \), endlich \( \{x_1;\ \dots\} \) oder ganz \(D\) (allgemeingültig)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Umformungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">äquivalent</td><td class="li">beidseitig \( \pm \) Term, mal oder durch Zahl \( \neq 0 \)</td></tr>
-      <tr><td class="li">Scheinlösungs-Gefahr</td><td class="li">quadrieren, mit Term multiplizieren, Logarithmen zusammenfassen</td></tr>
-      <tr><td class="li">Verlust-Gefahr</td><td class="li">durch Term dividieren, \( \lg x^2 = 2\lg x \) statt \( 2\lg|x| \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Typ-Erkennung und Methode</h2>
-  <table class="ftb-tabelle">
-    <thead><tr><th>\(x\) steht …</th><th>Typ</th><th>Methode</th></tr></thead>
-    <tbody>
-      <tr><td class="li">in 1. Potenz</td><td class="li">linear</td><td class="li">umformen</td></tr>
-      <tr><td class="li">in 2. Potenz</td><td class="li">quadratisch</td><td class="li">faktorisieren · Formel</td></tr>
-      <tr><td class="li">in der Basis (\(x^n = c\))</td><td class="li">Potenzgleichung</td><td class="li">\(n\)-te Wurzel, Parität</td></tr>
-      <tr><td class="li">im Radikanden</td><td class="li">Wurzelgleichung</td><td class="li">separieren + quadrieren</td></tr>
-      <tr><td class="li">im Nenner</td><td class="li">rational</td><td class="li">Hauptnenner</td></tr>
-      <tr><td class="li">im Exponenten</td><td class="li">exponentiell</td><td class="li">logarithmieren</td></tr>
-      <tr><td class="li">im Log-Argument</td><td class="li">logarithmisch</td><td class="li">entlogarithmieren</td></tr>
-      <tr><td class="li">im Betrag</td><td class="li">Betragsgleichung</td><td class="li">zwei Fälle</td></tr>
-      <tr><td class="li">in Faktoren (\( \cdot = 0 \))</td><td class="li">Produktform</td><td class="li">Nullprodukt</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Kontrolle</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Probe</td><td class="li">in die <strong>Ausgangs</strong>gleichung einsetzen</td></tr>
-      <tr><td class="li">Skizze</td><td class="li">Schnittpunkte beider Seiten = erwartete Lösungsanzahl</td></tr>
-      <tr><td class="li">Plausibilität</td><td class="li">Vorzeichen, Grössenordnung, Einheit zur Anwendung passend?</td></tr>
-    </tbody>
-  </table>
-'''
-
 def k_linien(n):
     return '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>'
 
@@ -4173,60 +3546,6 @@ L_HANDOUT = r'''
     Betragsstriche verschwinden mit einer Fallunterscheidung, und die Skizze zeigt die Anzahl der Lösungen,
     bevor gerechnet wird.</p>
   </div>
-'''
-
-L_FORMELAUSZUG = r'''
-  <h2>1. Betragsfunktion</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definition</td><td>\( |x| = \begin{cases} x & \text{für } x \geq 0 \\ -x & \text{für } x < 0 \end{cases} \)</td></tr>
-      <tr><td class="li">\(D\) und \(W\)</td><td>\( D = \mathbb{R} \), \( W = \mathbb{R}_0^+ \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td class="li">gerade Funktion, achsensymmetrisch zur \(y\)-Achse</td></tr>
-      <tr><td class="li">Knick</td><td>\( (0 \mid 0) \), Steigungen \( \pm 1 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Transformierte Form</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Gleichung</td><td>\( y = a \cdot |x - u| + v \), \( a \neq 0 \)</td></tr>
-      <tr><td class="li">Knickpunkt</td><td>\( (u \mid v) \), Symmetrieachse \( x = u \)</td></tr>
-      <tr><td class="li">Ast-Steigungen</td><td>\( \pm a \); \( a < 0 \): Öffnung nach unten</td></tr>
-      <tr><td class="li">Nullstellen (falls \( \tfrac{v}{a} \leq 0 \))</td><td>\( a|x-u| + v = 0 \Rightarrow x = u \pm \left|\tfrac{v}{a}\right| \)</td></tr>
-      <tr><td class="li">\(y\)-Achsenabschnitt</td><td>\( a \cdot |u| + v \)</td></tr>
-      <tr><td class="li">Betrag einer Geraden (\( m \neq 0 \))</td><td>\( |mx + b| \): Knick bei \( x = -\tfrac{b}{m} \), Steigungen \( \pm|m| \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Umklapp-Prinzip</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">\( y = |f(x)| \)</td><td class="li">negative Teile von \(f\) an der \(x\)-Achse hochspiegeln</td></tr>
-      <tr><td class="li">Knicke (Gerade, Parabel)</td><td class="li">an den Nullstellen von \(f\) mit Vorzeichenwechsel</td></tr>
-      <tr><td class="li">Parabel mit 2 Nullstellen</td><td class="li">W-Form; der Scheitel wird lokaler Hochpunkt</td></tr>
-      <tr><td class="li">\( f(x) \geq 0 \) überall</td><td>\( |f| = f \), nichts zu klappen</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Abschnittsweise Form</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Grenze</td><td class="li">Nullstelle des Arguments</td></tr>
-      <tr><td class="li">Beispiel</td><td>\( |2x-6| = \begin{cases} 2x-6 & \text{für } x \geq 3 \\ -2x+6 & \text{für } x < 3 \end{cases} \)</td></tr>
-      <tr><td class="li">Faktor herausziehen</td><td>\( |2x - 6| = 2\,|x - 3| \)</td></tr>
-      <tr><td class="li">Summe zweier Beträge</td><td>\( |x - a| + |x - b| = |a - b| \) zwischen \(a\) und \(b\)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Gleichungen / Ungleichungen (vgl. 2.2c)</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">\( |T(x)| = c \) mit \( c > 0 \)</td><td>\( T(x) = \pm c \); grafisch: Schnitt mit \( y = c \)</td></tr>
-      <tr><td class="li">\( |x - m| \leq r \) (\( r \geq 0 \))</td><td>\( [m - r;\ m + r] \)</td></tr>
-      <tr><td class="li">\( |x - m| > r \) (\( r \geq 0 \))</td><td>\( x < m-r \ \vee\ x > m+r \)</td></tr>
-      <tr><td class="li">V und Gerade</td><td class="li">je Ast eine Gleichung, Ergebnis am Bereich des Astes prüfen</td></tr>
-    </tbody>
-  </table>
 '''
 
 L_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
@@ -4619,48 +3938,6 @@ M_HANDOUT = r'''
   </div>
 '''
 
-M_FORMELAUSZUG = r'''
-  <h2>1. Grundformeln</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Verbindungsvektor</td><td class="li">\( \vec{AB} = \vec{r}_B - \vec{r}_A \)</td></tr>
-      <tr><td class="li">Betrag (Ebene)</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2} \)</td></tr>
-      <tr><td class="li">Betrag (Raum)</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2} \)</td></tr>
-      <tr><td class="li">Einheitsvektor</td><td class="li">\( \vec{e}_a = \dfrac{1}{|\vec{a}|}\,\vec{a} \quad (\vec{a} \neq \vec{0}) \)</td></tr>
-      <tr><td class="li">Länge \( \ell \) in Richtung \( \vec{a} \)</td><td class="li">\( \ell \cdot \vec{e}_a \), Gegenrichtung \( -\ell \cdot \vec{e}_a \)</td></tr>
-      <tr><td class="li">Kollinearität (beide nicht \( \vec{0} \))</td><td class="li">\( \vec{b} = s\,\vec{a} \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Operationen (komponentenweise)</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Addition / Subtraktion</td><td class="li">\( \binom{a_1}{a_2} \pm \binom{b_1}{b_2} = \binom{a_1 \pm b_1}{a_2 \pm b_2} \)</td></tr>
-      <tr><td class="li">skalare Multiplikation</td><td class="li">\( s\binom{a_1}{a_2} = \binom{s a_1}{s a_2} \); \( s < 0 \) dreht die Richtung um</td></tr>
-      <tr><td class="li">Linearkombination</td><td class="li">\( \vec{c} = s\,\vec{a} + t\,\vec{b} \), Gleichungssystem für \(s\) und \(t\)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Polarform (Ebene, \( 0° \leq \varphi < 360° \))</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">polar → kartesisch</td><td class="li">\( a_1 = r\cos\varphi, \quad a_2 = r\sin\varphi \)</td></tr>
-      <tr><td class="li">kartesisch → polar</td><td class="li">\( r = \sqrt{a_1^2+a_2^2}, \quad \tan\varphi = \tfrac{a_2}{a_1} \quad (a_1 \neq 0) \)</td></tr>
-      <tr><td class="li">Korrektur zu \( \arctan\tfrac{a_2}{a_1} \)</td><td class="li">1. Quadrant: keine; 2. und 3. Quadrant: \( +180° \); 4. Quadrant: \( +360° \)</td></tr>
-      <tr><td class="li">auf der \(y\)-Achse (\( a_1 = 0 \))</td><td class="li">\( \varphi = 90° \) oder \( \varphi = 270° \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Punkte aus Vektoren</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Mittelpunkt \(AB\)</td><td class="li">\( \vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \)</td></tr>
-      <tr><td class="li">Schwerpunkt \(ABC\)</td><td class="li">\( \vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \)</td></tr>
-      <tr><td class="li">Parallelogramm \(ABCD\)</td><td class="li">\( \vec{r}_D = \vec{r}_A + \vec{BC} \)</td></tr>
-    </tbody>
-  </table>
-'''
-
 M_TDS = (
     r'''  <div class="block block-def" style="margin-bottom:5mm">
     <div class="block-titel">📘 Anleitung</div>
@@ -4930,48 +4207,6 @@ N_HANDOUT = r'''
   </div>
 '''
 
-N_FORMELAUSZUG = r'''
-  <h2>1. Skalarprodukt</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">geometrisch</td><td>\( \vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\varphi, \quad 0° \leq \varphi \leq 180° \)</td></tr>
-      <tr><td class="li">komponentenweise</td><td>\( a_1b_1 + a_2b_2\ (+\,a_3b_3) \)</td></tr>
-      <tr><td class="li">mit sich selbst</td><td>\( \vec{a} \cdot \vec{a} = |\vec{a}|^2 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Winkel (\( \vec{a}, \vec{b} \neq \vec{0} \))</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Winkelformel</td><td>\( \cos\varphi = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}|\,|\vec{b}|} \)</td></tr>
-      <tr><td class="li">Orthogonalität</td><td>\( \vec{a} \perp \vec{b} \Leftrightarrow \vec{a} \cdot \vec{b} = 0 \)</td></tr>
-      <tr><td class="li">Vorzeichen</td><td class="li">\( > 0 \) spitz (oder \(0°\)) · \( = 0 \) recht · \( < 0 \) stumpf (oder \(180°\))</td></tr>
-      <tr><td class="li">orthogonal in der Ebene</td><td>\( \binom{a_1}{a_2} \perp \binom{-a_2}{a_1} \)</td></tr>
-      <tr><td class="li">\(P\) mit rechtem Winkel über \(AB\)</td><td>\( \vec{PA} \cdot \vec{PB} = 0 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Projektion und Arbeit</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Projektion von \( \vec{a} \) auf \( \vec{b} \)</td><td>\( \vec{a}_b = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2}\,\vec{b} \)</td></tr>
-      <tr><td class="li">Betrag der Projektion</td><td>\( |\vec{a}_b| = \dfrac{|\vec{a} \cdot \vec{b}|}{|\vec{b}|} \)</td></tr>
-      <tr><td class="li">Anteil quer zu \( \vec{b} \)</td><td>\( \vec{q} = \vec{a} - \vec{a}_b \)</td></tr>
-      <tr><td class="li">Arbeit (Physik)</td><td>\( W = \vec{F} \cdot \vec{s} = |\vec{F}|\,|\vec{s}|\cos\varphi \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Rechenregeln</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">kommutativ / distributiv</td><td>\( \vec{a} \cdot \vec{b} = \vec{b} \cdot \vec{a} \); \( \vec{a} \cdot (\vec{b}+\vec{c}) = \vec{a}\cdot\vec{b} + \vec{a}\cdot\vec{c} \)</td></tr>
-      <tr><td class="li">Skalar herausziehen</td><td>\( (s\vec{a}) \cdot \vec{b} = s(\vec{a} \cdot \vec{b}) \)</td></tr>
-      <tr><td class="li">Quadrat einer Summe</td><td>\( |\vec{a} + \vec{b}|^2 = |\vec{a}|^2 + 2\,\vec{a} \cdot \vec{b} + |\vec{b}|^2 \)</td></tr>
-      <tr><td class="li">kein Assoziativgesetz</td><td class="li">\( (\vec{a} \cdot \vec{b})\,\vec{c} \) ist ein Vektor!</td></tr>
-    </tbody>
-  </table>
-'''
-
 N_TDS = (
     r'''  <div class="block block-def" style="margin-bottom:5mm">
     <div class="block-titel">📘 Anleitung</div>
@@ -5213,7 +4448,18 @@ O_HANDOUT = r'''
     Durch \( |\vec{u}| \) geteilt gibt das die Änderung von \(t\).</p>
   </div>
 
-  <h2>5. Bewegungen</h2>
+  <h2>5. Abstand windschiefer Geraden (Ergänzung)</h2>
+  <p>Die kürzeste Strecke \(PQ\) von \(g\) nach \(h\) steht auf beiden Geraden senkrecht. Diesen Fall nennt der Lehrplan
+  nicht ausdrücklich.</p>
+  <div class="block block-def">
+    <div class="block-titel">📘 Rezept</div>
+    <p>(1) Laufende Punkte: \(P\) auf \(g\) mit Parameter \(t\), \(Q\) auf \(h\) mit Parameter \(s\)<br>
+    (2) \( \vec{PQ} \cdot \vec{u} = 0 \) und \( \vec{PQ} \cdot \vec{v} = 0 \), daraus \(t\) und \(s\)<br>
+    (3) \(t\) und \(s\) einsetzen: Abstand \( d = |\vec{PQ}| \)</p>
+    <p>Bei parallelen Geraden genügt der Abstand eines Punktes der einen Geraden von der anderen.</p>
+  </div>
+
+  <h2>6. Bewegungen</h2>
   <p>\( \vec{r}(t) = \vec{r}_0 + t\,\vec{v} \) mit \(t\) = Zeit; Tempo \( = |\vec{v}| \).
   <strong>Kollision</strong> braucht gleichen Ort bei <strong>gleichem</strong> \(t\) —
   Bahnschnitt erlaubt \( t \neq s \).</p>
@@ -5227,55 +4473,16 @@ O_HANDOUT = r'''
   </div>
 '''
 
-O_FORMELAUSZUG = r'''
-  <h2>1. Parametergleichung</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Gerade</td><td>\( \vec{r} = \vec{r}_A + t\,\vec{u} \)</td></tr>
-      <tr><td class="li">aus zwei Punkten</td><td>\( \vec{u} = \vec{AB} = \vec{r}_B - \vec{r}_A \)</td></tr>
-      <tr><td class="li">Punktprobe</td><td class="li">alle Komponenten → dasselbe \(t\); wo \( u_i = 0 \) ist, Koordinate direkt vergleichen</td></tr>
-      <tr><td class="li">Ebene: Umrechnung</td><td>\( m = \tfrac{u_2}{u_1} \) für \( u_1 \neq 0 \), dann \( y = mx + b \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Lage zweier Geraden</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">identisch / echt parallel</td><td class="li">Richtungen kollinear; Punktprobe entscheidet</td></tr>
-      <tr><td class="li">schneidend</td><td class="li">gleichsetzen (\(t\), \(s\)!) — System lösbar</td></tr>
-      <tr><td class="li">windschief (nur im Raum)</td><td class="li">nicht kollinear + System unlösbar</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Winkel und Abstand</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Schnittwinkel</td><td>\( \cos\varphi = \dfrac{|\vec{u} \cdot \vec{v}|}{|\vec{u}|\,|\vec{v}|} \) (höchstens \( 90° \))</td></tr>
-      <tr><td class="li">senkrecht</td><td>\( \vec{u} \cdot \vec{v} = 0 \)</td></tr>
-      <tr><td class="li">Abstand Punkt–Gerade</td><td>\( \vec{PF} \cdot \vec{u} = 0 \) → \(t\) → \( d = |\vec{PF}| \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Bewegung</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Bahn</td><td>\( \vec{r}(t) = \vec{r}_0 + t\,\vec{v} \), \(t\) = Zeit</td></tr>
-      <tr><td class="li">Tempo</td><td>\( |\vec{v}| \)</td></tr>
-      <tr><td class="li">Kollision</td><td class="li">gleicher Ort bei gleichem \(t\) (Bahnschnitt: \(t\), \(s\) frei)</td></tr>
-    </tbody>
-  </table>
-'''
-
 O_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (4, 5, 6, 7, 8, 10, 12)}
 
 O_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
 
 O_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
     <div class="block-titel">📘 Anleitung</div>
-    <p>14 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    <p>15 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
     die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende.
     <strong>Hilfsmittel:</strong> Formelsammlung Promath und Taschenrechner. Runde Näherungen auf zwei
-    Dezimalen. <strong>Zeitvorgabe:</strong> ca. 80 Minuten.</p>
+    Dezimalen. <strong>Zeitvorgabe:</strong> ca. 90 Minuten.</p>
   </div>
 '''
 
@@ -5331,6 +4538,9 @@ O_TDS = (
     + aufg(14, 'Punkte mit gegebenem Abstand', 3, r'''    <p>Welche Punkte der Geraden \(g\) sind vom Punkt \( P(7 \mid 9 \mid 8) \) genau \(15\) entfernt?</p>
     \[ g:\ \vec{r} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ 1 \\ -2 \end{pmatrix} \]
 ''' + O_LINS[12])
+    + aufg(15, 'Abstand windschiefer Geraden', 3, r'''    <p>Ergänzung, im Lehrplan nicht ausdrücklich genannt: Berechne den Abstand der windschiefen Geraden \(g\) und \(h\).</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 0 \\ -1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 0 \\ 1 \\ -1 \end{pmatrix}, \qquad h:\ \vec{r} = \begin{pmatrix} 5 \\ 7 \\ 5 \end{pmatrix} + s\begin{pmatrix} -2 \\ 1 \\ 0 \end{pmatrix} \]
+''' + O_LINS[10])
     + O_LOES_TITEL.format('Lösungen')
     + loes(1, r'''    <p><strong>Stützvektor</strong>; <strong>windschief</strong>; <strong>\( 90° \)</strong>.</p>''')
     + loes(2, r'''    <p>\( (4 \mid -1) \), \( (2 \mid 2) \), \( (8 \mid -7) \). Aus \( 4 - 2t = 0 \) folgt \( t = 2 \), der Punkt ist \( (0 \mid 5) \).</p>''')
@@ -5367,6 +4577,11 @@ O_TDS = (
     <p>\( F(3 \mid 1 \mid 0) \), \( d = \sqrt{16 + 64 + 64} = 12 \). Auf \(g\) sind es von \(F\) aus \( \sqrt{15^2 - 12^2} = 9 \), bei
     \( |\vec{u}| = 3 \) also \(3\) Schritte: \( t = 4 \) und \( t = -2 \).</p>
     <p>Die Punkte sind \( (9 \mid 4 \mid -6) \) und \( (-3 \mid -2 \mid 6) \).</p>''')
+    + loes(15, r'''    <p>\( P(0 \mid -1 + t \mid 2 - t) \) und \( Q(5 - 2s \mid 7 + s \mid 5) \) geben \( \vec{PQ} = \begin{pmatrix} 5 - 2s \\ 8 + s - t \\ 3 + t \end{pmatrix} \).</p>
+    <p>\( \vec{PQ} \cdot \vec{u} = 0 \): \( (8 + s - t) - (3 + t) = 0 \), also \( 5 + s - 2t = 0 \).</p>
+    <p>\( \vec{PQ} \cdot \vec{v} = 0 \): \( -2(5 - 2s) + (8 + s - t) = 0 \), also \( -2 + 5s - t = 0 \).</p>
+    <p>Aus der zweiten Gleichung folgt \( t = 5s - 2 \). In die erste: \( 9 - 9s = 0 \), also \( s = 1 \), \( t = 3 \).</p>
+    <p>\( P(0 \mid 2 \mid -1) \), \( Q(3 \mid 8 \mid 5) \), \( d = \sqrt{3^2 + 6^2 + 6^2} = \sqrt{81} = 9 \).</p>''')
 )
 
 O_SERIE = (
@@ -5600,50 +4815,6 @@ P_HANDOUT = p_v(r'''
   </div>
   <p><em>Hinweis: Das Teilgebiet 4.3d ist eine Ergänzung des TALS-Lehrmittels. Der RLP 2030 nennt in 4.3 keine Ebenengleichungen.</em></p>
 ''')
-
-P_FORMELAUSZUG = r'''
-  <h2>1. Parametergleichung</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Ebene</td><td>\( \vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \) (\( \vec{u}, \vec{v} \) nicht kollinear)</td></tr>
-      <tr><td class="li">aus drei Punkten</td><td>\( \vec{u} = \vec{AB}, \quad \vec{v} = \vec{AC} \)</td></tr>
-      <tr><td class="li">Koordinatenebenen</td><td class="li">\(x\)-\(y\)-Ebene: \( z = 0 \); \(x\)-\(z\)-Ebene: \( y = 0 \); \(y\)-\(z\)-Ebene: \( x = 0 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Punktprobe</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Ansatz</td><td>\( \vec{r}_P = \vec{r}_A + s\,\vec{u} + t\,\vec{v} \): 3 Gleichungen, 2 Unbekannte</td></tr>
-      <tr><td class="li">Verfahren</td><td class="li">zwei Gleichungen bestimmen \(s\) und \(t\), die dritte testet</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Lagebeziehungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Gerade und Ebene</td><td class="li">gleichsetzen (\(r\), \(s\), \(t\)): genau eine Lösung: Durchstosspunkt; keine: echt parallel; unendlich viele: Gerade liegt in der Ebene</td></tr>
-      <tr><td class="li">zwei Ebenen</td><td class="li">Schnittgerade, echt parallel oder identisch</td></tr>
-      <tr><td class="li">Punkt und Ebene</td><td class="li">Punktprobe</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Höhen über dem Grundriss</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Vorgehen</td><td class="li">\(x\)- und \(y\)-Gleichung geben \(s\) und \(t\), die \(z\)-Gleichung gibt die Höhe</td></tr>
-    </tbody>
-  </table>
-
-  <h2>5. Senkrecht zur Ebene</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Normalenvektor</td><td>\( \vec{n} \cdot \vec{u} = 0, \quad \vec{n} \cdot \vec{v} = 0 \)</td></tr>
-      <tr><td class="li">Winkel Gerade und Ebene</td><td>\( \sin\varphi = \dfrac{|\vec{w} \cdot \vec{n}|}{|\vec{w}| \cdot |\vec{n}|} \), zur \(x\)-\(y\)-Ebene \( \sin\varphi = \dfrac{|w_3|}{|\vec{w}|} \)</td></tr>
-      <tr><td class="li">Winkel zwischen zwei Ebenen</td><td>\( \cos\varphi = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1| \cdot |\vec{n}_2|} \)</td></tr>
-    </tbody>
-  </table>
-'''
 
 P_TDS = p_v(
     r'''  <div class="block block-def" style="margin-bottom:5mm">
@@ -5907,46 +5078,6 @@ Q_HANDOUT = r'''
     Diagonalen mit zweimal Pythagoras, der Zylindermantel ist ein abgerolltes Rechteck. Zuerst den
     Durchmesser halbieren: In allen Formeln steht \(r\).</p>
   </div>
-'''
-
-Q_FORMELAUSZUG = r'''
-  <h2>1. Prisma und Zylinder</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">gerades Prisma</td><td>\( V = G h; \quad M = U h; \quad O = 2G + M \)</td></tr>
-      <tr><td class="li">gerader Kreiszylinder</td><td>\( V = \pi r^2 h; \quad M = 2\pi r h; \quad O = 2\pi r(r + h) \)</td></tr>
-      <tr><td class="li">schiefer Körper (Cavalieri)</td><td>\( V = G h \) mit \( h = \sqrt{m^2 - s^2} \) (Seitenlinie \(m\), Verschiebung \(s\))</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Quader und Würfel</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Quader</td><td>\( V = abc; \quad O = 2(ab + ac + bc) \)</td></tr>
-      <tr><td class="li">Raumdiagonale</td><td>\( d = \sqrt{a^2 + b^2 + c^2} \)</td></tr>
-      <tr><td class="li">Würfel</td><td>\( V = a^3; \quad O = 6a^2; \quad d = a\sqrt{3} \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Umstellen (Beispiele)</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Radius aus \(V\), \(h\)</td><td>\( r = \sqrt{V / (\pi h)} \)</td></tr>
-      <tr><td class="li">Radius aus \(O\), \(h\)</td><td>\( r^2 + hr - O / (2\pi) = 0 \), \( r > 0 \)</td></tr>
-      <tr><td class="li">Kante aus \(O\) (Würfel)</td><td>\( a = \sqrt{O / 6} \)</td></tr>
-      <tr><td class="li">Höhe aus \(V\), \(G\)</td><td>\( h = V / G \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Praxis</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Einheiten</td><td>\( 1\ \text{L} = 1000\ \text{cm}^3; \quad 1\ \text{m}^3 = 1000\ \text{L} \)</td></tr>
-      <tr><td class="li">Durchmesser</td><td>\( r = d/2 \): in allen Formeln steht \(r\)!</td></tr>
-      <tr><td class="li">zusammengesetzt</td><td class="li">Volumen addieren/subtrahieren; Berührungsflächen fallen bei beiden Teilen weg</td></tr>
-      <tr><td class="li">durchgehende Bohrung</td><td class="li">Oberfläche: zwei Kreise weg, Innenwand \( 2\pi r h \) dazu</td></tr>
-    </tbody>
-  </table>
 '''
 
 Q_TDS = (
@@ -6282,50 +5413,6 @@ R_HANDOUT = r'''
   </div>
 '''
 
-R_FORMELAUSZUG = r'''
-  <h2>1. Pyramide</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Volumen</td><td>\( V = \tfrac{1}{3} G h \), quadratisch \( V = \tfrac{1}{3} a^2 h \)</td></tr>
-      <tr><td class="li">Seitenhöhe (gerade, quadratisch)</td><td>\( h_s = \sqrt{h^2 + \left(\tfrac{a}{2}\right)^2} \)</td></tr>
-      <tr><td class="li">Seitenkante (gerade, quadratisch)</td><td>\( s = \sqrt{h^2 + \left(\tfrac{a\sqrt{2}}{2}\right)^2} \)</td></tr>
-      <tr><td class="li">Mantel, Oberfläche</td><td>\( M = 2 a h_s \), \( \; O = a^2 + M \)</td></tr>
-      <tr><td class="li">Neigungswinkel</td><td>Fläche: \( \tan(\beta) = \tfrac{h}{a/2} \), Kante: \( \tan(\gamma) = \tfrac{h}{a\sqrt{2}/2} \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Gerader Kreiskegel</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Volumen</td><td>\( V = \tfrac{1}{3} \pi r^2 h \)</td></tr>
-      <tr><td class="li">Mantellinie</td><td>\( m = \sqrt{r^2 + h^2} \)</td></tr>
-      <tr><td class="li">Mantel, Oberfläche</td><td>\( M = \pi r m \), \( \; O = \pi r (r + m) \)</td></tr>
-      <tr><td class="li">Öffnungswinkel</td><td>\( \sin\left(\tfrac{w}{2}\right) = \tfrac{r}{m} \), \( \; \tan\left(\tfrac{w}{2}\right) = \tfrac{r}{h} \)</td></tr>
-      <tr><td class="li">Abgerollter Mantel</td><td>Sektor mit Radius \(m\) und \( \alpha = \tfrac{r}{m} \cdot 360° \), rückwärts \( r = m \cdot \tfrac{\alpha}{360°} \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Stümpfe</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Pyramidenstumpf</td><td>\( V = \tfrac{h}{3}\left(G_1 + \sqrt{G_1 G_2} + G_2\right) \)</td></tr>
-      <tr><td class="li">Mantel (gerade, quadratisch)</td><td>\( M = 2(a_1 + a_2)\,h_s \), \( \; h_s = \sqrt{h^2 + \left(\tfrac{a_1 - a_2}{2}\right)^2} \)</td></tr>
-      <tr><td class="li">Kegelstumpf</td><td>\( V = \tfrac{\pi h}{3}(R^2 + Rr + r^2) \)</td></tr>
-      <tr><td class="li">Mantel Kegelstumpf</td><td>\( M = \pi (R + r)\,m \), \( \; m = \sqrt{h^2 + (R - r)^2} \)</td></tr>
-      <tr><td class="li">Oberfläche</td><td>\( O = G_1 + G_2 + M \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Ähnlichkeit im Raum</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Streckfaktor \(k\)</td><td>Längen \( \sim k \), Flächen \( \sim k^2 \), Volumen \( \sim k^3 \)</td></tr>
-      <tr><td class="li">rückwärts</td><td>\( k = \sqrt{\tfrac{A_1}{A_2}} = \sqrt[3]{\tfrac{V_1}{V_2}} \)</td></tr>
-      <tr><td class="li">Kegel, halbe Höhe</td><td class="li">Oberer Kegel \( \tfrac{1}{8} \), Stumpf \( \tfrac{7}{8} \) des ganzen Volumens</td></tr>
-    </tbody>
-  </table>
-'''
-
 R_TDS = (
     r'''  <div class="block block-def" style="margin-bottom:5mm">
     <div class="block-titel">📘 Anleitung</div>
@@ -6578,47 +5665,6 @@ S_HANDOUT = r'''
     <p>\( r^3 \) beim Volumen, \( r^2 \) bei der Oberfläche. Den Schnittkreis liefert Pythagoras. Formeln für Kugelteile mit
     Grenzfällen prüfen. Nahtstellen zählen nicht zur Oberfläche.</p>
   </div>
-'''
-
-S_FORMELAUSZUG = r'''
-  <h2>1. Kugel</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Volumen</td><td>\( V = \tfrac{4}{3} \pi r^3; \qquad r = \sqrt[3]{3V/(4\pi)} \)</td></tr>
-      <tr><td class="li">Oberfläche</td><td>\( O = 4 \pi r^2; \qquad r = \sqrt{O/(4\pi)} \)</td></tr>
-      <tr><td class="li">Zusammenhang</td><td>\( V = \tfrac{1}{3} O r \)</td></tr>
-      <tr><td class="li">Archimedes</td><td>\( V_{\text{Kugel}} : V_{\text{Zylinder}} = 2 : 3 \) (engster Zylinder)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Kugelteile (Höhe \(h\), Schnittkreis \(a\))</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Schnittkreis</td><td>\( a = \sqrt{h(2r - h)} \)</td></tr>
-      <tr><td class="li">Kugelkappe, Kugelzone (Fläche)</td><td>\( A = 2 \pi r h \)</td></tr>
-      <tr><td class="li">Kugelsegment</td><td>\( V = \tfrac{\pi h^2}{3}(3r - h); \quad O = 2\pi r h + \pi a^2 \)</td></tr>
-      <tr><td class="li">Kugelsektor</td><td>\( V = \tfrac{2 \pi r^2 h}{3}; \quad O = 2\pi r h + \pi a r \)</td></tr>
-      <tr><td class="li">massive Halbkugel</td><td>\( V = \tfrac{2}{3}\pi r^3; \quad O = 3\pi r^2 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Zusammengesetzte Körper</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Volumen</td><td class="li">Teilvolumen addieren, Hohlräume subtrahieren</td></tr>
-      <tr><td class="li">Oberfläche</td><td class="li">Berührungsflächen fallen bei beiden Teilen weg</td></tr>
-      <tr><td class="li">Würfel in der Kugel</td><td>\( 2r = a\sqrt{3} \)</td></tr>
-      <tr><td class="li">Masse</td><td>\( m = \rho \cdot V \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Ähnlichkeit</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Radien im Verhältnis \(k\)</td><td>\( O_1 : O_2 = k^2; \quad V_1 : V_2 = k^3 \)</td></tr>
-      <tr><td class="li">Kegel mit gleichem \(r\) und \(V\)</td><td>\( h_{\text{Kegel}} = 4r \)</td></tr>
-    </tbody>
-  </table>
 '''
 
 S_BILD_TEIL = r'''    <svg viewBox="0 0 200 176" style="display:block;width:37mm;height:auto;margin:2mm auto" role="img" aria-label="Kreis mit Radius 4 cm, oben ein Segment mit der Höhe 1.5 cm. Zwei Linien vom Rand der Schnittlinie zum Mittelpunkt begrenzen den Sektor.">
@@ -6898,50 +5944,6 @@ T_HANDOUT = r'''
   </div>
 '''
 
-T_FORMELAUSZUG = r'''
-  <h2>1. Schrägbild und Netz</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Tiefenkanten</td><td class="li">Bildlänge \( = q\ \cdot \) wahre Länge, unter dem Winkel \( \alpha \)</td></tr>
-      <tr><td class="li">übliche Paare</td><td class="li">\( \alpha = 45°,\ q = \tfrac{1}{2} \) oder \( \alpha = 30°,\ q = \tfrac{1}{3} \)</td></tr>
-      <tr><td class="li">rückwärts</td><td class="li">wahre Länge = Bildlänge \( : q \)</td></tr>
-      <tr><td class="li">wahre Grösse</td><td class="li">alles parallel zur Bildebene (Front, Rückseite); Parallelität bleibt</td></tr>
-      <tr><td class="li">verdeckte Kanten</td><td class="li">gestrichelt</td></tr>
-      <tr><td class="li">Netz</td><td class="li">alle Flächen in wahrer Grösse; kürzester Weg = gerade Strecke in einem passenden Netz</td></tr>
-      <tr><td class="li">Achsenschnitt</td><td class="li">Schnitt durch die Drehachse: Radius und Höhe in wahrer Grösse</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Lagen im Raum</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Gerade – Gerade</td><td class="li">identisch, parallel, schneidend, windschief</td></tr>
-      <tr><td class="li">Gerade – Ebene</td><td class="li">in der Ebene, parallel, Durchstosspunkt</td></tr>
-      <tr><td class="li">Ebene – Ebene</td><td class="li">identisch, parallel, Schnittgerade</td></tr>
-      <tr><td class="li">Ebene festgelegt durch</td><td class="li">3 Punkte, die nicht auf einer Geraden liegen</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Winkel im Raum</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Gerade – Ebene</td><td class="li">Winkel zur senkrechten Projektion, \( \varphi \in \left]0°;\ 90°\right] \)</td></tr>
-      <tr><td class="li">Ebene – Ebene</td><td class="li">Senkrechte zur Schnittgeraden in beiden Ebenen, \( \varphi \in \left]0°;\ 90°\right] \)</td></tr>
-      <tr><td class="li">Raumdiagonale – Boden (Würfel)</td><td class="li">\( \tan\varphi = \tfrac{1}{\sqrt{2}} \), also \( \varphi \approx 35.26° \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Grundbegriffe und Plausibilität</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Oberfläche / Volumen</td><td class="li">ganze Begrenzungsfläche / eingenommener Raum</td></tr>
-      <tr><td class="li">Cavalieri</td><td class="li">auf jeder Höhe gleich grosse Schnittflächen, also gleiches Volumen</td></tr>
-      <tr><td class="li">Raumdiagonale \( d \) im Quader</td><td class="li">längste Kante \( \lt d \lt \) Länge + Breite + Höhe</td></tr>
-      <tr><td class="li">Prüfen</td><td class="li">Schranken, Grössenordnung, Einheit, Grenzfälle</td></tr>
-    </tbody>
-  </table>
-'''
-
 T_TDS = (
     r'''  <div class="block block-def" style="margin-bottom:5mm">
     <div class="block-titel">📘 Anleitung</div>
@@ -7204,44 +6206,6 @@ U_HANDOUT = r'''
   </div>
 '''
 
-U_FORMELAUSZUG = r'''
-  <h2>1. Definitionen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Nullexponent / negativ</td><td>\( a^0 = 1; \quad a^{-n} = \tfrac{1}{a^n} \) (\( a \neq 0 \))</td></tr>
-      <tr><td class="li">Bruch, negativer Exponent</td><td>\( \left(\tfrac{a}{b}\right)^{-n} = \left(\tfrac{b}{a}\right)^{n} \) (\( a, b \neq 0 \))</td></tr>
-      <tr><td class="li">rationale Exponenten</td><td>\( a^{1/n} = \sqrt[n]{a}; \quad a^{m/n} = \sqrt[n]{a^m} \) (\( a > 0 \), \( m \in \mathbb{Z} \), \( n \in \mathbb{N}^* \))</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Potenzgesetze (Basen ≠ 0, bei rationalen Exponenten > 0)</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">gleiche Basis</td><td>\( a^m a^n = a^{m+n}; \quad a^m : a^n = a^{m-n} \)</td></tr>
-      <tr><td class="li">Potenz der Potenz</td><td>\( (a^m)^n = a^{mn} \)</td></tr>
-      <tr><td class="li">gleicher Exponent</td><td>\( a^n b^n = (ab)^n; \quad a^n : b^n = (a:b)^n \)</td></tr>
-      <tr><td class="li">Summen</td><td class="li">kein Gesetz — nur ausklammern!</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Hierarchie</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Rangordnung</td><td class="li">Klammern → Potenzen und Wurzeln → Punkt → Strich</td></tr>
-      <tr><td class="li">Potenztürme</td><td>von oben: \( a^{b^c} = a^{(b^c)} \)</td></tr>
-      <tr><td class="li">Vorzeichen</td><td>\( -3^2 = -9; \quad (-3)^2 = 9 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Zehnerpotenzen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Exponentenschreibweise</td><td>\( m \cdot 10^k \) mit \( 1 \leq m < 10 \)</td></tr>
-      <tr><td class="li">Faustregel Informatik</td><td>\( 2^{10} = 1024 \approx 10^3 \) (+2.4 %)</td></tr>
-    </tbody>
-  </table>
-'''
-
 U_TDS = (
     r'''  <div class="block block-def" style="margin-bottom:5mm">
     <div class="block-titel">📘 Anleitung</div>
@@ -7472,46 +6436,6 @@ V_HANDOUT = r'''
     <div class="block-titel">⭐ Merksatz</div>
     <p>Der Logarithmus liefert den Exponenten. Produkt → Summe, Potenz → Faktor. Basiswechsel: Basis in den Nenner.</p>
   </div>
-'''
-
-V_FORMELAUSZUG = r'''
-  <h2>1. Definition und Sofortwerte</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Definition</td><td>\( a^x = b \Leftrightarrow x = \log_a(b) \) (\( a, b > 0, a \neq 1 \))</td></tr>
-      <tr><td class="li">Sofortwerte</td><td>\( \log_a 1 = 0; \quad \log_a a = 1; \quad \log_a a^k = k \)</td></tr>
-      <tr><td class="li">Umkehrung</td><td>\( a^{\log_a b} = b \)</td></tr>
-      <tr><td class="li">Spezialbasen</td><td>\( \lg = \log_{10}; \quad \ln = \log_e; \quad \log_2 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Logarithmengesetze</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Produkt</td><td>\( \log_a(uv) = \log_a u + \log_a v \)</td></tr>
-      <tr><td class="li">Quotient</td><td>\( \log_a(u/v) = \log_a u - \log_a v \)</td></tr>
-      <tr><td class="li">Potenz</td><td>\( \log_a(u^k) = k \log_a u \)</td></tr>
-      <tr><td class="li">Summen</td><td class="li">kein Gesetz!</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Basiswechsel</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Formel</td><td>\( \log_a b = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a} \)</td></tr>
-      <tr><td class="li">Kehrwert-Beziehung</td><td>\( \log_a b \cdot \log_b a = 1 \) (\( a, b \neq 1 \))</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Anwendungen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Exponentialgleichung</td><td>\( a^x = b \Rightarrow x = \lg b / \lg a \) (\( a, b > 0, a \neq 1 \))</td></tr>
-      <tr><td class="li">Verdopplungszeit</td><td>\( q^n = 2 \Rightarrow n = \lg 2 / \lg q \)</td></tr>
-      <tr><td class="li">pH-Wert</td><td>\( \text{pH} = -\lg[\text{H}^+] \)</td></tr>
-      <tr><td class="li">Stellenzahl von \( N \geq 1 \)</td><td>\( \lfloor \lg N \rfloor + 1 \)</td></tr>
-    </tbody>
-  </table>
 '''
 
 V_LIN = lambda n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>\n'
@@ -7747,45 +6671,6 @@ W_HANDOUT = r'''
   </div>
 '''
 
-W_FORMELAUSZUG = r'''
-  <h2>1. Struktur bestimmen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Grundregel</td><td class="li">zuletzt ausgeführter Rechenschritt = Struktur</td></tr>
-      <tr><td class="li">Beispiele</td><td class="li">\( (a+b)^2 \) Potenz; \( a^2 - b^2 \) Differenz; \( 3x(x-2) \) Produkt</td></tr>
-    </tbody>
-  </table>
-
-  <h2>2. Binomische Formeln</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">1. Binom</td><td>\( (a+b)^2 = a^2 + 2ab + b^2 \)</td></tr>
-      <tr><td class="li">2. Binom</td><td>\( (a-b)^2 = a^2 - 2ab + b^2 \)</td></tr>
-      <tr><td class="li">3. Binom</td><td>\( (a+b)(a-b) = a^2 - b^2 \)</td></tr>
-      <tr><td class="li">Kopfrechnen</td><td>\( 17 \cdot 23 = 400 - 9; \quad 99^2 = 10000 - 200 + 1 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>3. Erlaubt / verboten</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Kürzen</td><td class="li">nur gemeinsame <strong>Faktoren</strong> — vorher faktorisieren</td></tr>
-      <tr><td class="li">Verteilen (Wurzel, Potenz)</td><td class="li">nur über Produkte/Quotienten, nie über Summen</td></tr>
-      <tr><td class="li">Logarithmus</td><td>\( \log(ab) = \log a + \log b \)</td></tr>
-      <tr><td class="li">typische Fehler (im Allgemeinen \( \neq \))</td><td>\( \tfrac{x+6}{6} \neq x; \quad \sqrt{a^2+b^2} \neq a+b; \quad (2x)^3 = 8x^3 \)</td></tr>
-    </tbody>
-  </table>
-
-  <h2>4. Berechnen und prüfen</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Hierarchie</td><td class="li">Klammern → Potenzen → Punkt → Strich</td></tr>
-      <tr><td class="li">negative Werte</td><td>immer in Klammern einsetzen: \( (-2)^2 = 4 \)</td></tr>
-      <tr><td class="li">Zahlenprobe</td><td class="li">widerlegt falsche Umformungen — beweist nie</td></tr>
-    </tbody>
-  </table>
-'''
-
 W_LIN = lambda n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>\n'
 W_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
 
@@ -7973,191 +6858,142 @@ W_SERIE = (
 
 # ═══════════════════════════════════════════════════════════════════
 
-QUELLE_FA = ('    <div class="quelle">Ergänzung zur Formelsammlung Promath (SBFI). '
-             'Notation gemäss <em>Formeln, Tabellen, Begriffe</em> (FTB).</div>\n')
-
 SEITEN = [
     # (slug, thema, rolle, dateiname, h1, extra_style, scale, quelle, body)
     ('s3-2a-potenzfunktionen', 'Potenzfunktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', A_HANDOUT),
-    ('s3-2a-potenzfunktionen', 'Potenzfunktionen', 'Formelauszug', 'formelauszug.html',
-     'Potenzfunktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, A_FORMELAUSZUG),
     ('s3-2a-potenzfunktionen', 'Potenzfunktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', A_TDS),
     ('s3-2a-potenzfunktionen', 'Potenzfunktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Potenzfunktionen', STYLE_SERIE, '1.0', '', A_SERIE),
     ('s3-2b-wurzelfunktionen', 'Wurzelfunktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', B_HANDOUT),
-    ('s3-2b-wurzelfunktionen', 'Wurzelfunktionen', 'Formelauszug', 'formelauszug.html',
-     'Wurzelfunktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, B_FORMELAUSZUG),
     ('s3-2b-wurzelfunktionen', 'Wurzelfunktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', B_TDS),
     ('s3-2b-wurzelfunktionen', 'Wurzelfunktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Wurzelfunktionen', STYLE_SERIE, '1.0', '', B_SERIE),
     ('s3-3-polynomfunktionen', 'Polynomfunktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', C_HANDOUT),
-    ('s3-3-polynomfunktionen', 'Polynomfunktionen', 'Formelauszug', 'formelauszug.html',
-     'Polynomfunktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, C_FORMELAUSZUG),
     ('s3-3-polynomfunktionen', 'Polynomfunktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', C_TDS),
     ('s3-3-polynomfunktionen', 'Polynomfunktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Polynomfunktionen', STYLE_SERIE, '1.0', '', C_SERIE),
     ('s3-4a-exponentialfunktionen', 'Exponentialfunktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', D_HANDOUT),
-    ('s3-4a-exponentialfunktionen', 'Exponentialfunktionen', 'Formelauszug', 'formelauszug.html',
-     'Exponentialfunktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, D_FORMELAUSZUG),
     ('s3-4a-exponentialfunktionen', 'Exponentialfunktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', D_TDS),
     ('s3-4a-exponentialfunktionen', 'Exponentialfunktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Exponentialfunktionen', STYLE_SERIE, '1.0', '', D_SERIE),
     ('s3-4b-logarithmusfunktionen', 'Logarithmusfunktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', E_HANDOUT),
-    ('s3-4b-logarithmusfunktionen', 'Logarithmusfunktionen', 'Formelauszug', 'formelauszug.html',
-     'Logarithmusfunktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, E_FORMELAUSZUG),
     ('s3-4b-logarithmusfunktionen', 'Logarithmusfunktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', E_TDS),
     ('s3-4b-logarithmusfunktionen', 'Logarithmusfunktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Logarithmusfunktionen', STYLE_SERIE, '1.0', '', E_SERIE),
     ('s3-5-trigonometrische-funktionen', 'Trigonometrische Funktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', F_HANDOUT),
-    ('s3-5-trigonometrische-funktionen', 'Trigonometrische Funktionen', 'Formelauszug', 'formelauszug.html',
-     'Trigonometrische Funktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, F_FORMELAUSZUG),
     ('s3-5-trigonometrische-funktionen', 'Trigonometrische Funktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', F_TDS),
     ('s3-5-trigonometrische-funktionen', 'Trigonometrische Funktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Trigonometrische Funktionen', STYLE_SERIE, '1.0', '', F_SERIE),
     ('s3-1-grundlagen', 'Grundlagen Funktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', G_HANDOUT),
-    ('s3-1-grundlagen', 'Grundlagen Funktionen', 'Formelauszug', 'formelauszug.html',
-     'Grundlagen Funktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, G_FORMELAUSZUG),
     ('s3-1-grundlagen', 'Grundlagen Funktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', G_TDS),
     ('s3-1-grundlagen', 'Grundlagen Funktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Grundlagen Funktionen', STYLE_SERIE, '1.0', '', G_SERIE),
     ('s2-2a-potenz-wurzel-rationale-gleichungen', 'Potenz-, Wurzel- und rationale Gleichungen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', H_HANDOUT),
-    ('s2-2a-potenz-wurzel-rationale-gleichungen', 'Potenz-, Wurzel- und rationale Gleichungen', 'Formelauszug', 'formelauszug.html',
-     'Potenz-, Wurzel- und rationale Gleichungen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, H_FORMELAUSZUG),
     ('s2-2a-potenz-wurzel-rationale-gleichungen', 'Potenz-, Wurzel- und rationale Gleichungen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', H_TDS),
     ('s2-2a-potenz-wurzel-rationale-gleichungen', 'Potenz-, Wurzel- und rationale Gleichungen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Potenz-, Wurzel- und rationale Gleichungen', STYLE_SERIE, '1.0', '', H_SERIE),
     ('s2-2b-exponential-logarithmische-gleichungen', 'Exponential- und logarithmische Gleichungen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', I_HANDOUT),
-    ('s2-2b-exponential-logarithmische-gleichungen', 'Exponential- und logarithmische Gleichungen', 'Formelauszug', 'formelauszug.html',
-     'Exponential- und logarithmische Gleichungen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, I_FORMELAUSZUG),
     ('s2-2b-exponential-logarithmische-gleichungen', 'Exponential- und logarithmische Gleichungen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', I_TDS),
     ('s2-2b-exponential-logarithmische-gleichungen', 'Exponential- und logarithmische Gleichungen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Exponential- und logarithmische Gleichungen', STYLE_SERIE, '1.0', '', I_SERIE),
     ('s2-2c-betrag-polynom-ungleichungen', 'Betrags- und Polynomgleichungen, Ungleichungen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', J_HANDOUT),
-    ('s2-2c-betrag-polynom-ungleichungen', 'Betrags- und Polynomgleichungen, Ungleichungen', 'Formelauszug', 'formelauszug.html',
-     'Betrag, Nullprodukt, Ungleichungen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, J_FORMELAUSZUG),
     ('s2-2c-betrag-polynom-ungleichungen', 'Betrags- und Polynomgleichungen, Ungleichungen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', J_TDS),
     ('s2-2c-betrag-polynom-ungleichungen', 'Betrags- und Polynomgleichungen, Ungleichungen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Betrag, Nullprodukt, Ungleichungen', STYLE_SERIE, '1.0', '', J_SERIE),
     ('s2-1-grundlagen', 'Grundlagen Gleichungen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', K_HANDOUT),
-    ('s2-1-grundlagen', 'Grundlagen Gleichungen', 'Formelauszug', 'formelauszug.html',
-     'Grundlagen Gleichungen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, K_FORMELAUSZUG),
     ('s2-1-grundlagen', 'Grundlagen Gleichungen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', K_TDS),
     ('s2-1-grundlagen', 'Grundlagen Gleichungen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Grundlagen Gleichungen', STYLE_SERIE, '1.0', '', K_SERIE),
     ('s3-6-betragsfunktionen', 'Betragsfunktionen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', L_HANDOUT),
-    ('s3-6-betragsfunktionen', 'Betragsfunktionen', 'Formelauszug', 'formelauszug.html',
-     'Betragsfunktionen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, L_FORMELAUSZUG),
     ('s3-6-betragsfunktionen', 'Betragsfunktionen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', L_TDS),
     ('s3-6-betragsfunktionen', 'Betragsfunktionen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Betragsfunktionen', STYLE_SERIE, '1.0', '', L_SERIE),
     ('s4-3a-vektorbegriff-komponenten', 'Vektorbegriff und Komponenten', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', M_HANDOUT),
-    ('s4-3a-vektorbegriff-komponenten', 'Vektorbegriff und Komponenten', 'Formelauszug', 'formelauszug.html',
-     'Vektorbegriff und Komponenten — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, M_FORMELAUSZUG),
     ('s4-3a-vektorbegriff-komponenten', 'Vektorbegriff und Komponenten', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', M_TDS),
     ('s4-3a-vektorbegriff-komponenten', 'Vektorbegriff und Komponenten', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Vektorbegriff und Komponenten', STYLE_SERIE, '1.0', '', M_SERIE),
     ('s4-3b-skalarprodukt', 'Skalarprodukt', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', N_HANDOUT),
-    ('s4-3b-skalarprodukt', 'Skalarprodukt', 'Formelauszug', 'formelauszug.html',
-     'Skalarprodukt — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, N_FORMELAUSZUG),
     ('s4-3b-skalarprodukt', 'Skalarprodukt', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', N_TDS),
     ('s4-3b-skalarprodukt', 'Skalarprodukt', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Skalarprodukt', STYLE_SERIE, '1.0', '', N_SERIE),
     ('s4-3c-geraden', 'Geraden', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', O_HANDOUT),
-    ('s4-3c-geraden', 'Geraden', 'Formelauszug', 'formelauszug.html',
-     'Geraden — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, O_FORMELAUSZUG),
     ('s4-3c-geraden', 'Geraden', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', O_TDS),
     ('s4-3c-geraden', 'Geraden', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Geraden', STYLE_SERIE, '1.0', '', O_SERIE),
     ('s4-3d-ebenen', 'Ebenen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', P_HANDOUT),
-    ('s4-3d-ebenen', 'Ebenen', 'Formelauszug', 'formelauszug.html',
-     'Ebenen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, P_FORMELAUSZUG),
     ('s4-3d-ebenen', 'Ebenen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', P_TDS),
     ('s4-3d-ebenen', 'Ebenen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Ebenen', STYLE_SERIE, '1.0', '', P_SERIE),
     ('s4-2a-prismen-zylinder', 'Prismen und Zylinder', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', Q_HANDOUT),
-    ('s4-2a-prismen-zylinder', 'Prismen und Zylinder', 'Formelauszug', 'formelauszug.html',
-     'Prismen und Zylinder — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, Q_FORMELAUSZUG),
     ('s4-2a-prismen-zylinder', 'Prismen und Zylinder', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', Q_TDS),
     ('s4-2a-prismen-zylinder', 'Prismen und Zylinder', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Prismen und Zylinder', STYLE_SERIE, '1.0', '', Q_SERIE),
     ('s4-2b-pyramiden-kegel-stuempfe', 'Pyramiden, Kegel und Stümpfe', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', R_HANDOUT),
-    ('s4-2b-pyramiden-kegel-stuempfe', 'Pyramiden, Kegel und Stümpfe', 'Formelauszug', 'formelauszug.html',
-     'Pyramiden, Kegel und Stümpfe — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, R_FORMELAUSZUG),
     ('s4-2b-pyramiden-kegel-stuempfe', 'Pyramiden, Kegel und Stümpfe', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', R_TDS),
     ('s4-2b-pyramiden-kegel-stuempfe', 'Pyramiden, Kegel und Stümpfe', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Pyramiden, Kegel und Stümpfe', STYLE_SERIE, '1.0', '', R_SERIE),
     ('s4-2c-kugel', 'Kugel und zusammengesetzte Körper', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', S_HANDOUT),
-    ('s4-2c-kugel', 'Kugel und zusammengesetzte Körper', 'Formelauszug', 'formelauszug.html',
-     'Kugel — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, S_FORMELAUSZUG),
     ('s4-2c-kugel', 'Kugel und zusammengesetzte Körper', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', S_TDS),
     ('s4-2c-kugel', 'Kugel und zusammengesetzte Körper', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Kugel und zusammengesetzte Körper', STYLE_SERIE, '1.0', '', S_SERIE),
     ('s4-1-grundlagen', 'Grundlagen Geometrie', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', T_HANDOUT),
-    ('s4-1-grundlagen', 'Grundlagen Geometrie', 'Formelauszug', 'formelauszug.html',
-     'Grundlagen Geometrie — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, T_FORMELAUSZUG),
     ('s4-1-grundlagen', 'Grundlagen Geometrie', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', T_TDS),
     ('s4-1-grundlagen', 'Grundlagen Geometrie', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Grundlagen Geometrie', STYLE_SERIE, '1.0', '', T_SERIE),
     ('s1-2-potenzen', 'Potenzen', 'Handout', 'handout.html',
      'Handout — Theorie', '', '1.0', '', U_HANDOUT),
-    ('s1-2-potenzen', 'Potenzen', 'Formelauszug', 'formelauszug.html',
-     'Potenzen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, U_FORMELAUSZUG),
     ('s1-2-potenzen', 'Potenzen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', U_TDS),
     ('s1-2-potenzen', 'Potenzen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Potenzen', STYLE_SERIE, '1.0', '', U_SERIE),
     ('s1-3-logarithmen', 'Logarithmen', 'Handout', 'handout.html',
      'Handout — Theorie', V_STYLE_HANDOUT, '1.0', '', V_HANDOUT),
-    ('s1-3-logarithmen', 'Logarithmen', 'Formelauszug', 'formelauszug.html',
-     'Logarithmen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, V_FORMELAUSZUG),
     ('s1-3-logarithmen', 'Logarithmen', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', V_TDS),
     ('s1-3-logarithmen', 'Logarithmen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Logarithmen', STYLE_SERIE, '1.0', '', V_SERIE),
     ('s1-1-grundlagen', 'Grundlagen Arithmetik/Algebra', 'Handout', 'handout.html',
      'Handout — Theorie', W_STYLE_HANDOUT, '1.0', '', W_HANDOUT),
-    ('s1-1-grundlagen', 'Grundlagen Arithmetik/Algebra', 'Formelauszug', 'formelauszug.html',
-     'Grundlagen Arithmetik/Algebra — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, W_FORMELAUSZUG),
     ('s1-1-grundlagen', 'Grundlagen Arithmetik/Algebra', 'Teste dich selbst', 'teste-dich-selbst.html',
      'Teste dich selbst', STYLE_TDS, '1.0', '', W_TDS),
     ('s1-1-grundlagen', 'Grundlagen Arithmetik/Algebra', 'Aufgabenserie', 'aufgabenserie.html',

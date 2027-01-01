@@ -590,6 +590,8 @@ g12_cards = [
      "<b>ℝ \\ {0}</b> oder <b>ℝ*</b>"),
     ("Was bedeutet ℕ*?",
      "<b>Natürliche Zahlen ohne Null</b>: 1, 2, 3, …"),
+    ("Vierfeldertafel: Was fragst du bei jeder Prozentangabe zuerst?",
+     "<b>Prozent wovon?</b> Das ist der Grundwert. Dann den Anteil in eine Anzahl umrechnen, den Rest durch Addieren und Subtrahieren ergänzen.<br><i>Beispiel</i>: 500 Bauteile, 150 davon aus Stahl. 10 % aller Bauteile sind 50, 10 % der Stahlteile sind nur 15."),
 ]
 
 
@@ -1831,6 +1833,10 @@ s43c_cards = [
      'Komponenten vertauschen, ein Vorzeichen wechseln: <b>(−u₂|u₁)</b>. Probe: Skalarprodukt null.'),
     ('Punkte einer Geraden mit Abstand e von P (e &gt; d)?',
      'Vom Lotfusspunkt F aus auf beiden Seiten <b>√(e² − d²)</b> weit. Durch |u&#8407;| geteilt gibt das die Änderung von t.'),
+    ('Abstand windschiefer Geraden: das Vorgehen? (Ergänzung)',
+     '1. Laufende Punkte: P auf g mit t, Q auf h mit s<br>2. <b>PQ&#8407; · u&#8407; = 0 und PQ&#8407; · v&#8407; = 0</b> → t und s<br>3. t und s einsetzen, d = |PQ&#8407;|'),
+    ('Warum steht die kürzeste Strecke PQ zwischen zwei windschiefen Geraden auf beiden senkrecht?',
+     'Stünde sie schräg zu g, wäre das <b>Lot von Q auf g</b> noch kürzer. Für h gilt dasselbe mit dem Lot von P auf h.'),
 ]
 
 # ─── s4-3d Ebenen (Schwerpunkt, Ergänzung TALS) ───

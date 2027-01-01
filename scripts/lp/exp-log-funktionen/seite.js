@@ -213,8 +213,8 @@
   })();
 
   /* ---------- Kapitel 2: Wachstum und Zerfall ----------
-     Unterschied zur Animation «Bakterienkultur» auf Themenseite 3.4a: dort ist der Faktor
-     fest (Verdopplung). Hier stellt man Startwert und Prozentsatz ein, die Anzeige übersetzt
+     Unterschied zur Animation «Ein Video geht viral» auf Themenseite 3.4a: dort ist der Faktor
+     fest (Verdreifachung). Hier stellt man Startwert und Prozentsatz ein, die Anzeige übersetzt
      den Prozentsatz in den Faktor, und ein Läufer liest N(t) ab. */
   (function(){
     var fig = document.getElementById('sim2'); if (!fig) return;

@@ -1081,7 +1081,7 @@ SEITEN = {
    ort='Schwerpunktfach · 4.1 Grundlagen',
    titel='4.1 Grundlagen der Raumgeometrie — Schwerpunktfach — Mathe begreifbar',
    beschreibung='Raumgeometrie in zwei Dimensionen darstellen: Schrägbild und Netz, Lage von Punkt, Gerade und Ebene, Winkel im Raum und die Plausibilitäts-Strategie.',
-   themen=['Raumgeometrie', 'Schrägbild', 'Körpernetz', 'Windschief', 'Raumwinkel'],
+   themen=['Raumgeometrie', 'Schrägbild', 'Körpernetz', 'Windschief', 'Winkel im Raum'],
    tg='4.1 Grundlagen'),
  'schwerpunkt/s4-2a-prismen-zylinder.html': dict(
    ort='Schwerpunktfach · 4.2a Prismen und Zylinder',
@@ -1110,7 +1110,7 @@ SEITEN = {
    tg='4.3 Zwei- und dreidimensionale Vektorgeometrie'),
  'schwerpunkt/s4-3c-geraden.html': dict(
    ort='Schwerpunktfach · 4.3c Geraden',
-   beschreibung='Geraden in Parameterform: Punktprobe, gegenseitige Lage von zwei Geraden inklusive windschief, Schnittwinkel und der Abstand Punkt–Gerade über das Lot.',
+   beschreibung='Geraden in Parameterform: Punktprobe, gegenseitige Lage von zwei Geraden inklusive windschief, Schnittwinkel und Abstände über das Lot, als Ergänzung auch zwischen windschiefen Geraden.',
    themen=['Parametergleichung', 'Gerade', 'Windschief', 'Schnittwinkel', 'Lotfusspunkt', 'Abstand'],
    tg='4.3 Zwei- und dreidimensionale Vektorgeometrie'),
  'schwerpunkt/s4-3d-ebenen.html': dict(
