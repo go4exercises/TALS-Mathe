@@ -1760,7 +1760,7 @@ unabhängigen Agenten: 2 HOCH · 29 MITTEL · 38 NIEDRIG.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 
 ### Themenseite s2-1 (gemeldet, nicht geändert)
-- [ ] Sie nennt das Entlogarithmieren «keine Äquivalenzumformung»; genauer: \(\log_a(T) = c \Leftrightarrow T = a^c\) ist äquivalent, Scheinlösungen entstehen beim Zusammenfassen und bei \(\log_a(T_1) = \log_a(T_2)\) (so geklärt in der Prüfung von SP 2.2b).
+- [x] Sie nennt das Entlogarithmieren «keine Äquivalenzumformung»; genauer: \(\log_a(T) = c \Leftrightarrow T = a^c\) ist äquivalent, Scheinlösungen entstehen beim Zusammenfassen und bei \(\log_a(T_1) = \log_a(T_2)\) (so geklärt in der Prüfung von SP 2.2b). **Behoben 01.01.2027** (Prüfung der Themenseite).
 
 ## Prüfung Funktionen: Grundlagen, GF 3.1 (26.12.2026)
 
@@ -1821,7 +1821,7 @@ Werkzeuge grün (`pruef-uebungen` 13 × 1000, `pruef-leiste` 5, `pruef-umformer`
 - [x] `scripts/build-lp-pdf.py` bricht nach erfolgreichem Bau mit `UnicodeDecodeError` ab, wenn latexmk eine Warnung mit Umlaut ausgibt (`text=True` ohne `errors=`). **Behoben 28.12.2026** (`errors="replace"`).
 
 ### Themenseite s2-2b (gemeldet, nicht geändert)
-- [ ] «Entlogarithmieren ist keine Äquivalenzumformung» (siehe oben); `lg x` ohne Klammern.
+- [x] «Entlogarithmieren ist keine Äquivalenzumformung» (siehe oben); `lg x` ohne Klammern. **Behoben 01.01.2027** (Prüfung der Themenseite).
 
 ## Prüfung Potenz-, Wurzel- und Bruchgleichungen, SP 2.2a (26.12.2026)
 
@@ -1858,7 +1858,7 @@ alles ohne Taschenrechner.
 - [ ] `scripts/build-clips.py` (um Z. 855): ein `laeufer` an einer festen Geraden ohne `bewegung` wird still weggelassen — geteiltes Werkzeug, nicht angefasst; hier umgangen mit `bewegung: [[0, 1, 0]]`.
 
 ### Themenseite s2-2a (gemeldet, nicht geändert)
-- [ ] Tabelle \(x = -\sqrt[n]{|c|}\) gegen Mini-Check und Lösung A3 mit \(\sqrt[3]{-27} = -3\).
+- [x] Tabelle \(x = -\sqrt[n]{|c|}\) gegen Mini-Check und Lösung A3 mit \(\sqrt[3]{-27} = -3\). **Behoben 01.01.2027** (Prüfung der Themenseite).
 
 ## Prüfung Betragsgleichungen, Polynomgleichungen, Ungleichungen, SP 2.2c (26.12.2026)
 
@@ -1891,7 +1891,7 @@ in zehn Aufgaben, alles ohne Taschenrechner.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 
 ### Themenseite s2-2c (gemeldet, nicht geändert)
-- [ ] Lösungsmengen als \(\{x \mid x < a \lor x > b\}\) und L ohne Doppelstrich (Leitprogramm: Intervalle mit \(\cup\), \(\mathbb{L}\)).
+- [x] Lösungsmengen als \(\{x \mid x < a \lor x > b\}\) und L ohne Doppelstrich (Leitprogramm: Intervalle mit \(\cup\), \(\mathbb{L}\)). **Behoben 01.01.2027** (Intervalle stehen dabei, \(\mathbb{L}\) auf allen Seiten von SP 2, 3.1 und 3.6).
 
 ## Prüfung Prismen und Zylinder, SP 4.2a (26.12.2026)
 
