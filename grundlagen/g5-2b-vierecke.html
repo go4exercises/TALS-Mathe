@@ -378,9 +378,10 @@ MathJax = {
     <ul>
       <li>Ich kann die Vierecks-Familie (Quadrat, Rechteck, Raute, Parallelogramm, Trapez, Drachen) und ihre Hierarchie erklären.</li>
       <li>Ich kann die Innenwinkelsumme eines \(n\)-Ecks über die Zerlegung in Dreiecke herleiten.</li>
-      <li>Ich kann Umfang und Flächeninhalt der Standard-Vierecke berechnen.</li>
-      <li>Ich kann Flächenformeln durch Umformung zum Rechteck begründen.</li>
-      <li>Ich kann Sehnen-, Tangentenvierecke und regelmässige Vielecke charakterisieren.</li>
+      <li>Ich kann die Flächenformeln mit dem Rechteck begründen.</li>
+      <li>Ich kann Umfang, Flächeninhalt und die Mittellinie im Trapez berechnen, auch wenn zuerst eine Höhe, Seite oder Diagonale mit Pythagoras zu bestimmen ist.</li>
+      <li>Ich kann entscheiden, ob ein Viereck ein Sehnen- oder Tangentenviereck ist, und damit fehlende Winkel und Seiten berechnen.</li>
+      <li>Ich kann Winkel, Umfang und Flächeninhalt regelmässiger Vielecke berechnen.</li>
     </ul>
   </div>
 </details>
@@ -397,9 +398,9 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — die Vierecks-Familie</h2>
 
-<p>Vierecke sind allgegenwärtig: Fensterrahmen, Bauteile, Grundstückspläne, Verpackungen. Anders als beim Dreieck (das durch drei Stücke immer eindeutig festgelegt ist), gibt es bei Vierecken eine <strong>ganze Familie</strong> von Spezialfällen — vom unscheinbaren allgemeinen Viereck bis zum streng symmetrischen Quadrat. Jede Spezialisierung fügt eine zusätzliche Bedingung hinzu (zum Beispiel „zwei Seiten parallel" beim Trapez, „alle Winkel rechtwinklig" beim Rechteck) und macht die Figur dadurch berechenbarer.</p>
+<p>Vierecke sind allgegenwärtig: Fensterrahmen, Bauteile, Grundstückspläne, Verpackungen. Drei Seitenlängen legen ein Dreieck eindeutig fest. Beim Viereck genügen vier Seitenlängen dafür nicht: Ein Rahmen aus vier Stäben lässt sich verschieben. Darum gibt es eine <strong>ganze Familie</strong> von Vierecken, vom allgemeinen Viereck bis zum streng symmetrischen Quadrat. Jede Spezialisierung fügt eine zusätzliche Bedingung hinzu (zum Beispiel „zwei Seiten parallel" beim Trapez, „alle Winkel rechtwinklig" beim Rechteck) und macht die Figur dadurch berechenbarer.</p>
 
-<p>Eine zweite Art von Spezialisierung ergibt sich, wenn man ein Viereck in einen Kreis einschreibt oder um einen Kreis herumlegt: das führt zum <strong>Sehnenviereck</strong> und zum <strong>Tangentenviereck</strong>. Werden alle Seiten gleich lang und alle Winkel gleich gross, erhält man das <strong>regelmässige Vieleck</strong> — der natürliche Übergang vom Viereck zum Kreis.</p>
+<p>Eine zweite Art von Spezialisierung ergibt sich, wenn man ein Viereck in einen Kreis einschreibt oder um einen Kreis herumlegt: das führt zum <strong>Sehnenviereck</strong> und zum <strong>Tangentenviereck</strong>. Vielecke, bei denen alle Seiten gleich lang und alle Winkel gleich gross sind, heissen <strong>regelmässige Vielecke</strong>. Das Quadrat ist das regelmässige Viereck. Je mehr Ecken dazukommen, desto ähnlicher wird die Figur einem Kreis.</p>
 
 <p>Verschiebe die vier Eckpunkte des Vierecks unten und beobachte, welcher Typ dabei entsteht:</p>
 
@@ -446,7 +447,7 @@ MathJax = {
         <button data-fam="allg">allgemein</button>
       </div>
     </div>
-    <div class="fb-cap">Greif einen der vier Eckpunkte (A, B, C, D) und zieh ihn — die Klassifikation rechts aktualisiert sich. Oder klick eine der Voreinstellungen unten.</div>
+    <div class="fb-cap">Greif einen der vier Eckpunkte (A, B, C, D) und zieh ihn — die Klassifikation rechts aktualisiert sich. Oder wähle eine der Voreinstellungen. Kleine Abweichungen (rund 3° und 6 %) gelten noch als gleich.</div>
   </div>
 </div>
 
@@ -459,21 +460,22 @@ MathJax = {
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Viereck</div>
   <p>Ein <strong>Viereck</strong> ist eine geschlossene Figur in der Ebene aus vier Eckpunkten \(A, B, C, D\) und vier Seiten \(a = AB,\; b = BC,\; c = CD,\; d = DA\). Die Innenwinkel werden mit \(\alpha, \beta, \gamma, \delta\) bezeichnet, die beiden Diagonalen mit \(e = AC\) und \(f = BD\).</p>
+  <p>Auf dieser Seite sind die Vierecke und Vielecke <strong>konvex</strong>: Jeder Innenwinkel ist kleiner als \(180°\), und alle Diagonalen liegen im Innern.</p>
 </div>
 
-<p>Wie aus der Animation oben erkennbar, gilt für jedes einfache Viereck (ohne sich kreuzende Seiten) als Spezialfall \(n = 4\):</p>
+<p>Die Form des Vierecks spielt für die Summe seiner Innenwinkel keine Rolle:</p>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Innenwinkelsumme im Viereck</div>
   <p>\[\alpha + \beta + \gamma + \delta = 360°\]</p>
-  <p>Beweis: Jede Diagonale zerlegt das Viereck in zwei Dreiecke. Beide Dreiecke haben Innenwinkelsumme \(180°\); die vier Innenwinkel des Vierecks setzen sich genau aus den sechs Dreieckswinkeln zusammen.</p>
+  <p>Beweis: Eine Diagonale zerlegt das Viereck in zwei Dreiecke. Beide Dreiecke haben die Innenwinkelsumme \(180°\); die vier Innenwinkel des Vierecks setzen sich genau aus den sechs Dreieckswinkeln zusammen.</p>
 </div>
 
 
 <!-- ══ 4. DARSTELLUNGEN ══ -->
 <h2 id="darstellungen">Darstellungen — n-Eck in Dreiecke zerlegen</h2>
 
-<p>Bevor wir Vierecke im Detail klassifizieren, ein didaktischer Umweg über das <strong>allgemeine n-Eck</strong>: Jedes n-Eck lässt sich durch Diagonalen von einem Eckpunkt aus in Dreiecke zerlegen — und weil jedes Dreieck Innenwinkelsumme \(180°\) hat, folgt die Innenwinkelsumme jedes n-Ecks direkt aus der Anzahl der Dreiecke. Wähle \(n\) zwischen 3 und 8.</p>
+<p>Bevor wir die Vierecke ordnen, ein Blick auf das <strong>allgemeine n-Eck</strong>: Jedes konvexe n-Eck lässt sich durch Diagonalen von einem Eckpunkt aus in Dreiecke zerlegen — und weil jedes Dreieck Innenwinkelsumme \(180°\) hat, folgt die Innenwinkelsumme jedes n-Ecks direkt aus der Anzahl der Dreiecke. Wähle \(n\) zwischen 3 und 8.</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -547,7 +549,9 @@ MathJax = {
   </div>
 </div>
 
-<p>Stelle den Schieber auf \(n = 4\): zwei Dreiecke, Summe \(360°\). Damit wissen wir, was uns beim Viereck erwartet. Jetzt zur formalen Definition.</p>
+<p>Stelle den Schieber auf \(n = 4\): zwei Dreiecke, Summe \(360°\). Das ist die Winkelsumme im Viereck.</p>
+
+<p>Von jeder Ecke gehen \(n-3\) Diagonalen aus, denn zu sich selbst und zu den zwei Nachbarecken gibt es keine. Jede Diagonale verbindet zwei Ecken und wird so doppelt gezählt. Das \(n\)-Eck hat darum insgesamt \(\tfrac{1}{2}\,n(n-3)\) Diagonalen, das Sechseck zum Beispiel \(\tfrac{1}{2} \cdot 6 \cdot 3 = 9\).</p>
 
 
 <!-- ══ 5. TYPEN / SPEZIALFÄLLE ══ -->
@@ -567,7 +571,7 @@ MathJax = {
   <thead><tr><th>Typ</th><th>Zusätzliche Bedingung</th><th>Folgerungen</th></tr></thead>
   <tbody>
     <tr><td><strong>allgemeines Viereck</strong></td><td>—</td><td>Innenwinkelsumme \(360°\)</td></tr>
-    <tr><td><strong>Trapez</strong></td><td>ein Paar paralleler Seiten</td><td>Mittellinie \(m = \tfrac{1}{2}(a + c)\)</td></tr>
+    <tr><td><strong>Trapez</strong></td><td>mindestens ein Paar paralleler Seiten</td><td>Mittellinie (verbindet die Mitten der Schenkel) \(m = \tfrac{1}{2}(a + c)\)</td></tr>
     <tr><td><strong>Parallelogramm</strong></td><td>beide Seitenpaare parallel</td><td>Gegenseiten gleich lang, Diagonalen halbieren sich</td></tr>
     <tr><td><strong>Rechteck</strong></td><td>Parallelogramm mit einem rechten Winkel</td><td>alle vier Winkel \(90°\), Diagonalen gleich lang</td></tr>
     <tr><td><strong>Rhombus (Raute)</strong></td><td>Parallelogramm mit allen Seiten gleich</td><td>Diagonalen senkrecht, halbieren die Winkel</td></tr>
@@ -578,7 +582,7 @@ MathJax = {
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Drachen und Rhombus</div>
-  <p>Ein <strong>Rhombus</strong> ist ein Spezialfall des Drachens, bei dem zusätzlich die <em>beiden</em> Seitenpaare gleich lang sind (statt nur benachbarte). Jeder Rhombus ist also ein Drachen, aber nicht jeder Drachen ist ein Rhombus.</p>
+  <p>Ein <strong>Rhombus</strong> ist ein Spezialfall des Drachens, bei dem zusätzlich <em>alle vier</em> Seiten gleich lang sind (nicht nur je zwei benachbarte). Jeder Rhombus ist also ein Drachen, aber nicht jeder Drachen ist ein Rhombus.</p>
 </div>
 
 <h3 id="sehnen-tangenten">Sonderformen — Sehnen- und Tangentenviereck <a class="quer" href="g5-2c-kreis-und-kreisteile.html">↩ 5.2c</a></h3>
@@ -591,11 +595,17 @@ MathJax = {
   <p><strong>Tangentenviereck</strong>: \(\;a + c = b + d\) (Summen gegenüberliegender Seiten gleich).</p>
 </div>
 
+<p><strong>Warum beim Sehnenviereck?</strong> Liegt der Mittelpunkt im Viereck, teilen die vier Radien zu den Ecken es in vier gleichschenklige Dreiecke. An jeder Seite liegen zwei gleich grosse Basiswinkel, einer an jedem Ende. Zwei gegenüberliegende Ecken enthalten zusammen von jeder Seite genau einen davon. Darum sind \(\alpha + \gamma\) und \(\beta + \delta\) gleich gross, je die Hälfte von \(360°\). Die Aussage gilt auch, wenn der Mittelpunkt ausserhalb liegt.</p>
+
+<p><strong>Warum beim Tangentenviereck?</strong> Von jeder Ecke aus sind die beiden Abschnitte bis zu den Berührungspunkten gleich lang. In \(a + c\) und in \(b + d\) kommt von jeder Ecke genau ein Abschnitt vor. Darum sind die Summen gleich.</p>
+
+<p>Beide Aussagen gelten auch umgekehrt: Ist die Bedingung erfüllt, hat das Viereck einen Umkreis bzw. einen Inkreis.</p>
+
 <p>Ein Viereck kann gleichzeitig Sehnen- und Tangentenviereck sein (ein <em>bizentrisches</em> Viereck). Das Quadrat ist das einfachste Beispiel. Die nachfolgende Anim 6 zeigt beide Sonderformen mit ziehbaren Ecken bzw. Berührungspunkten.</p>
 
 <h3 id="regelmaessige-vielecke">Regelmässige Vielecke</h3>
 
-<p>Ein <strong>regelmässiges n-Eck</strong> hat alle \(n\) Seiten gleich lang <em>und</em> alle \(n\) Innenwinkel gleich gross. Es ist gleichzeitig Sehnen- und Tangentenviereck (für \(n=4\)) bzw. allgemeiner Sehnen- und Tangenten-n-Eck: es passt in einen Umkreis und um einen Inkreis.</p>
+<p>Ein <strong>regelmässiges n-Eck</strong> hat alle \(n\) Seiten gleich lang <em>und</em> alle \(n\) Innenwinkel gleich gross. Es hat immer einen Umkreis durch alle Ecken und einen Inkreis, der alle Seiten berührt. Beide haben denselben Mittelpunkt.</p>
 
 <div class="block block-def">
   <div class="block-titel">📘 Kenngrössen am regelmässigen \(n\)-Eck</div>
@@ -605,10 +615,11 @@ MathJax = {
     <li><strong>Innenwinkel</strong>: \(\;\alpha_n = \dfrac{(n-2) \cdot 180°}{n} = 180° - \zeta_n\)</li>
     <li><strong>Seitenlänge</strong> aus Umkreisradius: \(\;s = 2R \cdot \sin(\zeta_n/2)\)</li>
     <li><strong>Inkreisradius</strong> aus Umkreisradius: \(\;r = R \cdot \cos(\zeta_n/2)\)</li>
+    <li><strong>Umfang und Flächeninhalt</strong>: \(\;U = n \cdot s\) und \(\;A = \tfrac{1}{2}\,U \cdot r\) (\(n\) Dreiecke mit Grundseite \(s\) und Höhe \(r\))</li>
   </ul>
 </div>
 
-<p>Für die drei Werte \(n = 3, 4, 6\) sind \(R\), \(r\) und \(s\) ohne Trigonometrie aus dem halben gleichseitigen Dreieck bzw. halben Quadrat ableitbar (siehe Anim 7 unten). Für andere Werte benötigt man die Winkelfunktionen aus Kapitel 5.3.</p>
+<p>Für die drei Werte \(n = 3, 4, 6\) sind \(R\), \(r\) und \(s\) ohne Trigonometrie aus dem halben gleichseitigen Dreieck bzw. halben Quadrat ableitbar (siehe Anim 7 unten). Für die übrigen Werte verwenden wir Sinus und Cosinus, sie kommen in <a href="g5-3-trigonometrische-berechnungen.html">5.3</a>.</p>
 
 
 <div class="block block-tipp" style="margin-top:10px">
@@ -627,7 +638,7 @@ MathJax = {
 
 <h2 id="theorie">Umfang und Flächeninhalt</h2>
 
-<p>Alle Flächenformeln der Vierecke leiten sich vom <strong>Rechteck</strong> \(A = a \cdot b\) ab. Die Strategie ist immer dieselbe: das Viereck wird durch <strong>Schneiden und Anbauen</strong> oder durch <strong>Drehspiegelung</strong> in ein flächengleiches Rechteck überführt. Die <strong>Anim 2</strong> unten festigt die Basis-Formel \(A = a \cdot b\); die <strong>Anim 3</strong> zeigt anschliessend die fünf Konstruktionen für Parallelogramm, Dreieck (zum Vergleich), Trapez, Raute und Drachen.</p>
+<p>Alle Flächenformeln der Vierecke leiten sich vom <strong>Rechteck</strong> \(A = a \cdot b\) ab. Dazu wird die Figur <strong>zerschnitten und neu zusammengesetzt</strong>, mit einer <strong>um 180° gedrehten Kopie</strong> ergänzt oder mit einem Rechteck <strong>umrahmt</strong>. Bei der Kopie und beim Rahmen ist die Figur die Hälfte des Rechtecks. Die <strong>Anim 2</strong> unten festigt die Basis-Formel \(A = a \cdot b\); die <strong>Anim 3</strong> zeigt anschliessend die fünf Konstruktionen für Parallelogramm, Dreieck (zum Vergleich), Trapez, Raute und Drachen.</p>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
   <thead><tr><th>Form</th><th>Umfang</th><th>Flächeninhalt</th></tr></thead>
@@ -782,6 +793,13 @@ MathJax = {
 
 <h3 id="scherung">Scherung — dieselbe Fläche, andere Form</h3>
 
+<div class="block block-merksatz">
+  <div class="block-titel">⭐ Mittellinie im Trapez</div>
+  <p>Die <strong>Mittellinie</strong> \(m\) verbindet die Mitten der beiden Schenkel \(b\) und \(d\). Sie ist parallel zu \(a\) und \(c\) und liegt auf halber Höhe.</p>
+  <p>\[m = \tfrac{1}{2}(a + c) \qquad A = m \cdot h\]</p>
+  <p>Begründung: Trapez und gedrehte Kopie bilden in Anim 3 ein Parallelogramm mit der Grundseite \(a + c\). Auf halber Höhe ist es ebenso breit, und dort liegt die Mittellinie zweimal hintereinander: \(2m = a + c\).</p>
+</div>
+
 <p>In der Flächenformel \(A = \tfrac{1}{2}(a+c) \cdot h\) kommen <em>nur</em> die Höhe und die beiden Parallelseiten vor. Die obere Parallelseite darf also beliebig weit seitlich verschoben werden — man nennt das eine <strong>Scherung</strong> — ohne dass sich die Fläche ändert. Der Umfang ändert sich dabei sehr wohl.</p>
 
 <div class="anim">
@@ -796,7 +814,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Die Scherung lässt \(a\), \(c\) und \(h\) unverändert, also bleibt \(A = \tfrac{1}{2}(a+c)\,h\) konstant — ganz gleich, wie schief das Trapez wird. Der Umfang \(U = a + b + c + d\) dagegen wächst, sobald die Schenkel \(b\) und \(d\) länger werden; am kürzesten sind sie in der symmetrischen Lage \(v = \tfrac{a-c}{2}\), also beim gleichschenkligen Trapez. Auch die Mittellinie \(m = \tfrac{1}{2}(a+c)\) ist scherungsinvariant: Sie verbindet die Seitenmitten der Schenkel, liegt immer auf halber Höhe und behält ihre Länge — darum gilt \(A = m \cdot h\).</div>
+        <div class="ah-text">Die Scherung lässt \(a\), \(c\) und \(h\) unverändert, also bleibt \(A = \tfrac{1}{2}(a+c)\,h\) konstant — ganz gleich, wie schief das Trapez wird. Der Umfang \(U = a + b + c + d\) dagegen wächst, sobald die Schenkel \(b\) und \(d\) länger werden; zusammen am kürzesten sind sie in der symmetrischen Lage \(v = \tfrac{a-c}{2}\), also beim gleichschenkligen Trapez. Auch die Mittellinie \(m = \tfrac{1}{2}(a+c)\) ist scherungsinvariant: Sie verbindet die Seitenmitten der Schenkel, liegt immer auf halber Höhe und behält ihre Länge — darum gilt \(A = m \cdot h\).</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -855,6 +873,30 @@ MathJax = {
       </div>
     </div>
   </div>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — gleichschenkliges Trapez mit unbekannter Höhe</div>
+  <p>Ein gleichschenkliges Trapez hat die Parallelseiten \(a = 22\,\text{cm}\) und \(c = 12\,\text{cm}\), die Schenkel sind \(13\,\text{cm}\) lang. Gesucht sind Umfang und Flächeninhalt.</p>
+  <div style="text-align:center;margin:10px 0">
+    <svg viewBox="0 0 216 138" width="270" style="max-width:100%;height:auto" role="img" aria-label="Gleichschenkliges Trapez mit a = 22 cm, c = 12 cm, Schenkel 13 cm, eingezeichneter Höhe h und Teilstrecke x">
+      <polygon points="20,112 196,112 156,16 60,16" fill="rgba(26,79,138,0.10)" stroke="#1a4f8a" stroke-width="2"/>
+      <line x1="60" y1="16" x2="60" y2="112" stroke="#9b1c1c" stroke-width="1.6" stroke-dasharray="4,3"/>
+      <rect x="60" y="103" width="9" height="9" fill="none" stroke="#1f6b3a" stroke-width="1.3"/>
+      <text x="108" y="11" font-size="11" text-anchor="middle" fill="#1c1a17">c = 12</text>
+      <text x="120" y="129" font-size="11" text-anchor="middle" fill="#1c1a17">a = 22</text>
+      <text x="40" y="129" font-size="11" text-anchor="middle" fill="#b85c00">x</text>
+      <text x="33" y="62" font-size="11" text-anchor="end" fill="#1c1a17">13</text>
+      <text x="183" y="62" font-size="11" fill="#1c1a17">13</text>
+      <text x="66" y="68" font-size="11" fill="#9b1c1c">h</text>
+    </svg>
+  </div>
+  <p>Die Höhe schneidet links ein rechtwinkliges Dreieck ab. Wegen der Symmetrie steht \(a\) auf beiden Seiten gleich weit vor:</p>
+  <p>\[x = \frac{a - c}{2} = \frac{22 - 12}{2} = 5\,\text{cm}\]</p>
+  <p>Pythagoras liefert die Höhe, danach folgen Flächeninhalt und Umfang:</p>
+  <p>\[h = \sqrt{13^2 - 5^2} = \sqrt{144} = 12\,\text{cm}\]</p>
+  <p>\[A = \tfrac{1}{2}(22 + 12) \cdot 12 = 204\,\text{cm}^2\]</p>
+  <p>\[U = 22 + 13 + 12 + 13 = 60\,\text{cm}\]</p>
 </div>
 
 <h3 id="drachen-widget">Drachen — warum die Diagonalen-Teilung egal ist</h3>
@@ -917,13 +959,13 @@ MathJax = {
       <div class="legende">
         <div class="legende-titel">Fläche, Seiten, Umfang</div>
         <div class="legende-zeile"><span class="lab">A = ½·e·f</span><span class="val" id="dr-legA">24.00</span></div>
-        <div class="legende-zeile"><span class="lab">obere Seiten a</span><span class="val" id="dr-legA2">3.61</span></div>
-        <div class="legende-zeile"><span class="lab">untere Seiten b</span><span class="val" id="dr-legB">6.71</span></div>
-        <div class="legende-zeile"><span class="lab">U = 2(a+b)</span><span class="val" id="dr-legU">20.63</span></div>
+        <div class="legende-zeile"><span class="lab">obere Seiten a</span><span class="val" id="dr-legA2">≈ 3.61</span></div>
+        <div class="legende-zeile"><span class="lab">untere Seiten b</span><span class="val" id="dr-legB">≈ 6.71</span></div>
+        <div class="legende-zeile"><span class="lab">U = 2(a+b)</span><span class="val" id="dr-legU">≈ 20.63</span></div>
       </div>
 
       <div class="erklaerung" id="dr-erkl">
-        Teilverhältnis \(1:3\) — genau der Drachen aus Aufgabe A7.
+        Teilverhältnis \(1:3\), Diagonalen im Verhältnis \(8:6\): Diese Form hat der Drachen aus Aufgabe A7.
       </div>
     </div>
   </div>
@@ -988,7 +1030,7 @@ MathJax = {
 
 <h3 id="regelmaessige-vielecke-anim">Regelmässiges Vieleck</h3>
 
-<p>Wähle \(n\) zwischen 3 und 20. Das Vieleck wird mit Umkreis (Radius \(R = 1\)) und Inkreis (Apothem \(r\)) gezeichnet. Die Tabelle daneben zeigt für jeden Wert \(n\) den Zentriwinkel, den Innenwinkel sowie \(R\) und \(r\). Die <strong>grün</strong> markierten Zeilen sind die Fälle (\(n = 3, 4, 6\)), in denen sich alle Werte ohne Trigonometrie aus dem halben gleichseitigen Dreieck oder dem halben Quadrat ableiten lassen.</p>
+<p>Wähle \(n\) zwischen 3 und 20. Das Vieleck wird mit Umkreis (Radius \(R = 1\)) und Inkreis (Apothem \(r\)) gezeichnet. Die Tabelle daneben zeigt für jeden Wert \(n\) den Zentriwinkel, den Innenwinkel, den Inkreisradius \(r\) und die Seitenlänge \(s\). Die <strong>grün</strong> markierten Zeilen sind die Fälle (\(n = 3, 4, 6\)), in denen sich alle Werte ohne Trigonometrie aus dem halben gleichseitigen Dreieck oder dem halben Quadrat ableiten lassen.</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -1083,11 +1125,11 @@ MathJax = {
 <!-- A1 -->
 <div class="block block-aufg" style="margin-bottom:14px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Innenwinkelsumme im \(n\)-Eck</span></div>
-  <p>Bestimme die Innenwinkelsumme:</p>
   <ol class="aufg-liste">
-    <li>im Zwölfeck</li>
-    <li>im 100-Eck</li>
-    <li>Ein regelmässiges n-Eck hat Innenwinkel \(150°\). Wie viele Ecken hat es?</li>
+    <li>Bestimme die Innenwinkelsumme im Zwölfeck.</li>
+    <li>Bestimme die Innenwinkelsumme im 100-Eck.</li>
+    <li>In einem regelmässigen \(n\)-Eck misst jeder Innenwinkel \(150°\). Wie viele Ecken hat es?</li>
+    <li>Erkläre an einem Siebeneck mit einer Skizze, warum in der Formel \(n-2\) steht und nicht \(n\).</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA1')">▶ Lösung</button>
   <div class="loesung-body" id="lA1">
@@ -1095,10 +1137,12 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       
       <ol class="aufg-liste">
-        <li>\(\sigma_{12} = (12 - 2) \cdot 180° = 10 \cdot 180° = \mathbf{1800°}\).</li>
-        <li>\(\sigma_{100} = (100 - 2) \cdot 180° = 98 \cdot 180° = \mathbf{17\,640°}\).</li>
+        <li>\(\sigma_{12} = (12 - 2) \cdot 180°\) \({}= 10 \cdot 180° = \mathbf{1800°}\).</li>
+        <li>\(\sigma_{100} = (100 - 2) \cdot 180°\) \({}= 98 \cdot 180° = \mathbf{17\,640°}\).</li>
         <li>Innenwinkel im regelmässigen n-Eck: \(\alpha_n = \dfrac{(n-2) \cdot 180°}{n} = 150°\). Auflösen:<br>
-         \((n-2) \cdot 180° = 150° \cdot n \;\Rightarrow\; 180n - 360 = 150n \;\Rightarrow\; 30n = 360 \;\Rightarrow\; \mathbf{n = 12}\). Ein regelmässiges Zwölfeck.</li>
+         \((n-2) \cdot 180° = 150° \cdot n\)<br>\(180n - 360 = 150n\)<br>\(30n = 360\)<br>\(\mathbf{n = 12}\). Ein regelmässiges Zwölfeck.<br>
+         Schneller über den Zentriwinkel: \(\zeta_n = 180° - 150° = 30°\) und \(n = 360° : 30° = 12\).</li>
+        <li>Von einer Ecke aus gehen \(7 - 3 = 4\) Diagonalen. Sie zerlegen das Siebeneck in \(5\) Dreiecke, und deren Winkel bilden zusammen genau die sieben Innenwinkel: \(5 \cdot 180° = 900°\). Die zwei Seiten an der gewählten Ecke gehören zum ersten und zum letzten Dreieck, jede der übrigen \(7 - 2 = 5\) Seiten gehört zu einem eigenen Dreieck. Darum sind es immer \(n-2\) Dreiecke.</li>
       </ol>
 
     </div>
@@ -1125,20 +1169,18 @@ MathJax = {
         <li><strong>Wahr.</strong> Ein Rechteck hat per Definition zwei Paar paralleler Seiten.</li>
         <li><strong>Falsch.</strong> Ein Rhombus hat alle Seiten gleich, aber nicht zwangsläufig rechte Winkel. Erst <em>mit</em> rechten Winkeln wird er zum Quadrat.</li>
         <li><strong>Wahr.</strong> Ein Parallelogramm hat sogar zwei Paare paralleler Seiten — also erst recht <em>ein</em> Paar (Definition Trapez).</li>
-        <li><strong>Falsch.</strong> Ein Drachen hat zwei <em>Paare benachbarter</em> gleich langer Seiten — die beiden Paare müssen aber nicht gleich lang sein. Beim Rhombus sind <em>alle vier</em> Seiten gleich. Jeder Rhombus ist Drachen, aber nicht umgekehrt.</li>
+        <li><strong>Falsch.</strong> Ein Drachen hat zwei <em>Paare</em> benachbarter, gleich langer Seiten — die beiden Paare müssen aber nicht gleich lang sein. Beim Rhombus sind <em>alle vier</em> Seiten gleich. Jeder Rhombus ist Drachen, aber nicht umgekehrt.</li>
       </ol>
 
       <div class="block block-tipp" style="margin:6px 0">
         <div class="block-titel">💡 Inklusive vs. exklusive Trapez-Definition</div>
         <p>Die Aussage „Jedes Parallelogramm ist ein Trapez" gilt in der <strong>inklusiven</strong>
-        Definition (Trapez = Viereck mit <em>mindestens</em> einem Paar paralleler Seiten) — so wird
-        Trapez in diesem Lehrmittel, in der Schweizer Schul-Geometrie sowie im englischsprachigen
-        Raum verstanden. In manchen älteren DACH-Lehrbüchern findet sich die <em>exklusive</em>
-        Definition (Trapez = Viereck mit <em>genau</em> einem Paar paralleler Seiten); nach dieser
-        wäre ein Parallelogramm <em>kein</em> Trapez. Die Hierarchie-Tabelle oben (Quadrat →
-        Rechteck → Parallelogramm → Trapez → Viereck) funktioniert nur mit der inklusiven
-        Definition — und liefert dafür den klaren Vorteil, dass jede Spezialform <em>alle</em>
-        Eigenschaften ihrer Oberklassen erbt.</p>
+        Definition: Ein Trapez hat <em>mindestens</em> ein Paar paralleler Seiten. So verwenden wir den
+        Begriff in diesem Lehrmittel. In manchen Büchern findest du die <em>exklusive</em>
+        Definition mit <em>genau</em> einem Paar paralleler Seiten; dort ist ein Parallelogramm
+        <em>kein</em> Trapez. Die Hierarchie-Tabelle oben (Quadrat → Rechteck → Parallelogramm →
+        Trapez → Viereck) funktioniert nur mit der inklusiven Definition. Ihr Vorteil: Jede
+        Spezialform erbt <em>alle</em> Eigenschaften ihrer Oberklassen.</p>
       </div>
     </div>
   </div>
@@ -1147,13 +1189,17 @@ MathJax = {
 <!-- A3 -->
 <div class="block block-aufg" style="margin-bottom:14px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Flächen vergleichen</span></div>
-  <p>Drei Vierecke haben dieselbe Grundseite \(g = 12\,\text{cm}\) und Höhe \(h = 5\,\text{cm}\):</p>
+  <p>Berechne den Flächeninhalt der drei Vierecke. Alle haben die Höhe \(h = 5\,\text{cm}\). Was fällt dir auf?</p>
   <ol class="aufg-liste">
     <li>Ein Rechteck \(12\,\text{cm} \times 5\,\text{cm}\).</li>
     <li>Ein Parallelogramm mit Grundseite \(12\,\text{cm}\) und Höhe \(5\,\text{cm}\) (Schenkel \(6\,\text{cm}\)).</li>
     <li>Ein Trapez mit Parallelseiten \(15\,\text{cm}\) und \(9\,\text{cm}\) und Höhe \(5\,\text{cm}\).</li>
   </ol>
-  <p>Berechne jeweils die Fläche. Was beobachtest Du?</p>
+  <p>Löse danach:</p>
+  <ol class="aufg-liste" start="4" style="counter-reset:aufgliste 3">
+    <li>Ein Trapez hat den Flächeninhalt \(78\,\text{cm}^2\), die Höhe \(6\,\text{cm}\) und die Parallelseite \(a = 16\,\text{cm}\). Wie lang ist \(c\)?</li>
+    <li>Begründe die Flächenformel für das Trapez mit einer Skizze: Lege an das Trapez eine um \(180°\) gedrehte Kopie an.</li>
+  </ol>
   <button class="loesung-toggle" onclick="toggleL('lA3')">▶ Lösung</button>
   <div class="loesung-body" id="lA3">
     <div class="block block-bsp" style="margin:6px 0 0">
@@ -1162,10 +1208,14 @@ MathJax = {
       <ol class="aufg-liste">
         <li>\(A = 12 \cdot 5 = \mathbf{60\,\text{cm}^2}\).</li>
         <li>\(A = g \cdot h = 12 \cdot 5 = \mathbf{60\,\text{cm}^2}\). (Der Schenkel taucht nicht in der Flächenformel auf!)</li>
-        <li>\(A = \tfrac{1}{2}(a+c) \cdot h = \tfrac{1}{2}(15 + 9) \cdot 5 = \tfrac{1}{2} \cdot 24 \cdot 5 = \mathbf{60\,\text{cm}^2}\).</li>
+        <li>\(A = \tfrac{1}{2}(a+c) \cdot h\) \({}= \tfrac{1}{2}(15 + 9) \cdot 5 = \mathbf{60\,\text{cm}^2}\).</li>
       </ol>
 
-      <p><strong>Beobachtung:</strong> Alle drei Flächen sind gleich gross. Das Trapez hat in Aufgabe 3) die Mittellinie \(m = \tfrac{1}{2}(15+9) = 12\,\text{cm}\) — genau die Grundseite der ersten beiden Figuren. Die Mittellinie eines Trapezes spielt also die Rolle einer „effektiven Grundseite".</p>
+      <p><strong>Beobachtung:</strong> Alle drei Flächen sind gleich gross. Das Trapez hat die Mittellinie \(m = \tfrac{1}{2}(15+9) = 12\,\text{cm}\), und das ist genau die Grundseite der ersten beiden Figuren. Ein Trapez ist also so gross wie ein Rechteck mit der Mittellinie als Grundseite und gleicher Höhe.</p>
+      <ol class="aufg-liste" start="4" style="counter-reset:aufgliste 3">
+        <li>Zuerst die Mittellinie: \(m = A : h = 78 : 6 = 13\,\text{cm}\). Aus \(13 = \tfrac{1}{2}(16 + c)\) folgt \(16 + c = 26\), also \(c = \mathbf{10\,\text{cm}}\). Probe: \(\tfrac{1}{2}(16 + 10) \cdot 6 = 78\) ✓</li>
+        <li>Die Kopie wird um die Mitte eines Schenkels gedreht. Dann liegt neben \(a\) die Seite \(c\) und umgekehrt. Es entsteht ein Parallelogramm mit der Grundseite \(a + c\) und der Höhe \(h\), also mit dem Flächeninhalt \((a + c) \cdot h\). Das Trapez ist die Hälfte davon: \(A = \tfrac{1}{2}(a + c) \cdot h\).</li>
+      </ol>
     </div>
   </div>
 </div>
@@ -1173,11 +1223,10 @@ MathJax = {
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:14px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Sehnen- und Tangentenviereck</span></div>
-  <p>Beantworte:</p>
-  <ol class="aufg-liste">
-    <li>Ein Sehnenviereck hat die Winkel \(\alpha = 78°\), \(\beta = 95°\), \(\gamma = 102°\). Bestimme \(\delta\). Prüfe Konsistenz.</li>
+    <ol class="aufg-liste">
+    <li>Ein Sehnenviereck hat die Winkel \(\alpha = 78°\), \(\beta = 95°\), \(\gamma = 102°\). Bestimme \(\delta\) und prüfe, ob die drei Angaben zueinander passen.</li>
     <li>Ein Tangentenviereck hat Seiten \(a = 7\,\text{cm}\), \(b = 4\,\text{cm}\), \(c = 5\,\text{cm}\). Bestimme \(d\).</li>
-    <li>Welcher der folgenden ist <em>kein</em> Sehnenviereck: Quadrat, Rechteck, allgemeines Parallelogramm, gleichschenkliges Trapez?</li>
+    <li>Welches dieser Vierecke ist <em>kein</em> Sehnenviereck? Begründe: Quadrat, Rechteck, Parallelogramm ohne rechte Winkel, gleichschenkliges Trapez.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA4')">▶ Lösung</button>
   <div class="loesung-body" id="lA4">
@@ -1186,8 +1235,9 @@ MathJax = {
       
       <ol class="aufg-liste">
         <li>Bedingung Sehnenviereck: \(\alpha + \gamma = 180°\). Probe: \(78° + 102° = 180°\). ✓ Also auch \(\beta + \delta = 180°\), daraus \(\delta = 180° - 95° = \mathbf{85°}\). Kontrolle Winkelsumme: \(78 + 95 + 102 + 85 = 360°\). ✓</li>
-        <li>Bedingung Tangentenviereck: \(a + c = b + d\). Auflösen: \(d = a + c - b = 7 + 5 - 4 = \mathbf{8\,\text{cm}}\).</li>
-        <li><strong>Allgemeines Parallelogramm</strong>. Begründung: Im Parallelogramm gilt \(\alpha + \beta = 180°\) (zusammenliegende Winkel an parallelen Seiten). Sehnenviereck-Bedingung \(\alpha + \gamma = 180°\) zusätzlich erforderlich; im Parallelogramm ist aber \(\gamma = \alpha\) (Gegenwinkel gleich). Aus beidem würde \(2\alpha = 180°\), also \(\alpha = 90°\) folgen — das wäre dann ein Rechteck. Daher: Rechteck (und damit auch Quadrat) ist Sehnenviereck; gleichschenkliges Trapez ist Sehnenviereck (Symmetrieargument); ein <em>allgemeines</em> Parallelogramm aber nicht.</li>
+        <li>Bedingung Tangentenviereck: \(a + c = b + d\). Auflösen: \(d = a + c - b\) \({}= 7 + 5 - 4 = \mathbf{8\,\text{cm}}\).</li>
+        <li><strong>Das Parallelogramm ohne rechte Winkel.</strong> Im Parallelogramm sind gegenüberliegende Winkel gleich gross: \(\gamma = \alpha\). Im Sehnenviereck ist \(\alpha + \gamma = 180°\). Beides zusammen gibt \(2\alpha = 180°\), also \(\alpha = 90°\), und das ist ausgeschlossen.<br>
+         Rechteck und Quadrat sind Sehnenvierecke: \(90° + 90° = 180°\). Im gleichschenkligen Trapez sind die Winkel an der Seite \(a\) gleich gross, \(\alpha = \beta\), und an jedem Schenkel ergänzen sie sich zu \(180°\), \(\beta + \gamma = 180°\). Daraus folgt \(\alpha + \gamma = 180°\).</li>
       </ol>
 
     </div>
@@ -1203,6 +1253,7 @@ MathJax = {
     <li>die Seitenlänge \(s\) (begründe, warum hier keine Trigonometrie nötig ist)</li>
     <li>den Inkreisradius \(r\) (Apothem)</li>
     <li>den Umfang \(U\) und die Fläche \(A\)</li>
+    <li>die Fläche \(A\) eines regelmässigen Sechsecks allgemein, ausgedrückt mit \(R\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA5')">▶ Lösung</button>
   <div class="loesung-body" id="lA5">
@@ -1211,9 +1262,10 @@ MathJax = {
       
       <ol class="aufg-liste">
         <li>\(\zeta_6 = 360°/6 = \mathbf{60°}\). \(\alpha_6 = 180° - 60° = \mathbf{120°}\).</li>
-        <li>Das Sechseck zerfällt in sechs gleichseitige Dreiecke mit Seite \(R\) (das Bestimmungsdreieck ist gleichschenklig mit Spitzwinkel \(60°\) — also gleichseitig). Daher \(s = R = \mathbf{4\,\text{cm}}\). Keine Trigonometrie nötig.</li>
-        <li>Der Inkreisradius ist die Höhe eines dieser gleichseitigen Dreiecke: \(r = \dfrac{s \sqrt{3}}{2} = \dfrac{4\sqrt{3}}{2} = \mathbf{2\sqrt{3} \approx 3.46\,\text{cm}}\).</li>
-        <li>Umfang: \(U = 6s = \mathbf{24\,\text{cm}}\). Fläche: Sechs gleichseitige Dreiecke, jedes mit Fläche \(\tfrac{s^2\sqrt{3}}{4} = 4\sqrt{3}\). Also \(A = 6 \cdot 4\sqrt{3} = \mathbf{24\sqrt{3} \approx 41.57\,\text{cm}^2}\).</li>
+        <li>Das Sechseck zerfällt in sechs gleichseitige Dreiecke mit Seite \(R\) (zwei Radien und eine Seite bilden ein gleichschenkliges Dreieck mit \(60°\) an der Spitze, also ein gleichseitiges). Daher \(s = R = \mathbf{4\,\text{cm}}\). Keine Trigonometrie nötig.</li>
+        <li>Der Inkreisradius ist die Höhe eines dieser gleichseitigen Dreiecke: \(r = \dfrac{s \sqrt{3}}{2} = \dfrac{4\sqrt{3}}{2}\) \({}= \mathbf{2\sqrt{3}\,\text{cm} \approx 3.46\,\text{cm}}\).</li>
+        <li>Umfang: \(U = 6s = \mathbf{24\,\text{cm}}\). Fläche: Sechs gleichseitige Dreiecke, jedes mit Fläche \(\tfrac{s^2\sqrt{3}}{4} = 4\sqrt{3}\,\text{cm}^2\). Also \(A = 6 \cdot 4\sqrt{3}\) \({}= \mathbf{24\sqrt{3}\,\text{cm}^2 \approx 41.57\,\text{cm}^2}\).</li>
+        <li>Mit \(s = R\): \(A = 6 \cdot \dfrac{R^2\sqrt{3}}{4}\) \({}= \mathbf{\dfrac{3\sqrt{3}}{2}\,R^2}\). Probe mit \(R = 4\): \(\dfrac{3\sqrt{3}}{2} \cdot 16 = 24\sqrt{3}\) ✓</li>
       </ol>
 
     </div>
@@ -1226,8 +1278,9 @@ MathJax = {
   <p>Ein Grundstück hat die Form eines Trapezes. Die strassenseitige Grundseite ist \(28\,\text{m}\) lang, die parallele Rückseite \(20\,\text{m}\), die Tiefe (senkrecht zur Strasse) beträgt \(35\,\text{m}\). Berechne:</p>
   <ol class="aufg-liste">
     <li>die Grundstücksfläche</li>
-    <li>die Länge der Mittellinie (= Tiefe in der „mittleren Breite")</li>
+    <li>die Länge der Mittellinie (die Breite des Grundstücks auf halber Tiefe)</li>
     <li>den Preis bei einem Bodenpreis von \(420\,\text{CHF/m}^2\)</li>
+    <li>die Länge des Zauns rundherum, wenn die beiden seitlichen Grenzen gleich lang sind</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA6')">▶ Lösung</button>
   <div class="loesung-body" id="lA6">
@@ -1235,9 +1288,10 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       
       <ol class="aufg-liste">
-        <li>\(A = \tfrac{1}{2}(a + c) \cdot h = \tfrac{1}{2}(28 + 20) \cdot 35 = \tfrac{1}{2} \cdot 48 \cdot 35 = \mathbf{840\,\text{m}^2}\).</li>
-        <li>Mittellinie: \(m = \tfrac{1}{2}(a + c) = \tfrac{1}{2}(28 + 20) = \mathbf{24\,\text{m}}\). Probe über die Fläche: \(A = m \cdot h = 24 \cdot 35 = 840\,\text{m}^2\). ✓</li>
+        <li>\(A = \tfrac{1}{2}(a + c) \cdot h\) \({}= \tfrac{1}{2}(28 + 20) \cdot 35 = \mathbf{840\,\text{m}^2}\).</li>
+        <li>Mittellinie: \(m = \tfrac{1}{2}(a + c)\) \({}= \tfrac{1}{2}(28 + 20) = \mathbf{24\,\text{m}}\). Probe über die Fläche: \(A = m \cdot h = 24 \cdot 35 = 840\,\text{m}^2\). ✓</li>
         <li>Preis: \(840 \cdot 420 = \mathbf{352\,800\,\text{CHF}}\).</li>
+        <li>Die Strassenseite steht auf beiden Seiten um \(\tfrac{1}{2}(28 - 20) = 4\,\text{m}\) vor. Seitliche Grenze: \(\sqrt{35^2 + 4^2}\) \({}= \sqrt{1241} \approx 35.23\,\text{m}\). Zaun: \(U \approx 28 + 20 + 2 \cdot 35.23\) \({}\approx \mathbf{118.5\,\text{m}}\).</li>
       </ol>
 
     </div>
@@ -1248,9 +1302,9 @@ MathJax = {
 <!-- ══ 8. ZUSAMMENFASSUNG ══ -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Drachenkonstruktion aus Diagonalen</span></div>
-  <p>Ein Drachen (Viereck mit zwei Paaren gleicher benachbarter Seiten) wird durch zwei senkrechte Diagonalen aufgebaut. Die horizontale Diagonale ist 60 cm lang, die vertikale 80 cm lang. Der Schnittpunkt der Diagonalen teilt die vertikale Diagonale im Verhältnis \(1:3\) (von oben).</p>
+  <p>Ein Drachen (Viereck mit zwei Paaren gleicher benachbarter Seiten) hat zwei zueinander senkrechte Diagonalen. Die horizontale Diagonale ist 60 cm lang, die vertikale 80 cm lang. Der Schnittpunkt der Diagonalen teilt die vertikale Diagonale im Verhältnis \(1:3\) (von oben).</p>
   <div style="text-align:center;margin:10px 0">
-    <svg viewBox="0 0 200 240" width="160" height="190" style="border:1px solid var(--linie);border-radius:6px;background:var(--papier-2)" role="img" aria-label="Drachen mit senkrechten Diagonalen, vertikale Diagonale im Verhältnis 1:3 geteilt">
+    <svg viewBox="0 0 200 240" width="230" height="276" style="border:1px solid var(--linie);border-radius:6px;background:var(--papier-2)" role="img" aria-label="Drachen mit senkrechten Diagonalen, vertikale Diagonale im Verhältnis 1:3 geteilt">
       <!-- Diagonalen (Hilfslinien) -->
       <line x1="100" y1="40" x2="100" y2="200" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>
       <line x1="40" y1="80" x2="160" y2="80" stroke="#888" stroke-width="1" stroke-dasharray="3,3"/>
@@ -1277,18 +1331,18 @@ MathJax = {
     <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:4px">Schnittpunkt \(M\) teilt \(\overline{AC}\) im Verhältnis \(20:60\), \(\overline{BD}\) ist halbiert (je 30 cm).</div>
   </div>
       <ol class="aufg-liste">
-        <li>Berechne die Längen der vier Drachenseiten</li>
+        <li>Berechne die Längen der vier Drachenseiten.</li>
         <li>Welche Symmetrie hat das Viereck?</li>
-        <li>Berechne die Fläche</li>
+        <li>Berechne die Fläche.</li>
       </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g5-2b-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-g5-2b-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>Vertikale Diagonale 80 cm im Verhältnis \(1:3\) → oberer Teil \(20\,\text{cm}\), unterer Teil \(60\,\text{cm}\). Horizontale Diagonale halbiert (Drachen-Eigenschaft): je \(30\,\text{cm}\) links und rechts. Die zwei oberen Seiten: \(\sqrt{30^2 + 20^2} = \sqrt{1300} \approx 36.06\,\text{cm}\). Die zwei unteren Seiten: \(\sqrt{30^2 + 60^2} = \sqrt{4500} \approx 67.08\,\text{cm}\).</li>
-        <li>Achsensymmetrisch zur vertikalen Diagonale. Die horizontale Diagonale ist <em>keine</em> Symmetrieachse, weil sie das Viereck in asymmetrische Hälften teilt.</li>
-        <li>Drachenflächen-Formel mit der Symmetrieachse \(e = 80\,\text{cm}\) und der Querdiagonale \(f = 60\,\text{cm}\): \(A = \tfrac{1}{2} \cdot e \cdot f = \tfrac{1}{2} \cdot 80 \cdot 60 = 2400\,\text{cm}^2\). Die Aufteilung der Diagonalen spielt für die Fläche keine Rolle.</li>
+        <li>Vertikale Diagonale 80 cm im Verhältnis \(1:3\) → oberer Teil \(20\,\text{cm}\), unterer Teil \(60\,\text{cm}\). Horizontale Diagonale halbiert (Drachen-Eigenschaft): je \(30\,\text{cm}\) links und rechts. Die zwei oberen Seiten: \(\sqrt{30^2 + 20^2}\) \({}= \sqrt{1300} \approx 36.06\,\text{cm}\). Die zwei unteren Seiten: \(\sqrt{30^2 + 60^2}\) \({}= \sqrt{4500} \approx 67.08\,\text{cm}\).</li>
+        <li>Achsensymmetrisch zur vertikalen Diagonale. Die horizontale Diagonale ist <em>keine</em> Symmetrieachse, weil die beiden Teildreiecke verschieden hoch sind (20 cm und 60 cm).</li>
+        <li>Drachenflächen-Formel mit der Symmetrieachse \(e = 80\,\text{cm}\) und der Querdiagonale \(f = 60\,\text{cm}\): \(A = \tfrac{1}{2} \cdot e \cdot f\) \({}= \tfrac{1}{2} \cdot 80 \cdot 60 = \mathbf{2400\,\text{cm}^2}\). Die Aufteilung der Diagonalen spielt für die Fläche keine Rolle.</li>
       </ol>
     </div>
   </div>
@@ -1298,7 +1352,7 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Im <strong>n-Eck</strong> beträgt die Innenwinkelsumme \((n-2) \cdot 180°\) — das gilt universell, weil sich jedes n-Eck in \(n-2\) Dreiecke zerlegen lässt. Bei den speziellen Vierecken (Quadrat, Rechteck, Parallelogramm, Rhombus, Trapez) hilft die <strong>Hierarchie</strong> beim Beweisen: ein Quadrat ist immer auch Rechteck, Rhombus, Parallelogramm und Trapez — was für die obere Klasse gilt, gilt auch für die unteren.</p>
+  <p>Im <strong>n-Eck</strong> beträgt die Innenwinkelsumme \((n-2) \cdot 180°\) — denn es lässt sich in \(n-2\) Dreiecke zerlegen. Bei den speziellen Vierecken (Quadrat, Rechteck, Parallelogramm, Rhombus, Trapez) hilft die <strong>Hierarchie</strong> beim Beweisen: ein Quadrat ist immer auch Rechteck, Rhombus, Parallelogramm und Trapez — was für die allgemeinere Form gilt, gilt auch für jede speziellere.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-top:14px;margin-bottom:14px">
@@ -1316,6 +1370,7 @@ MathJax = {
     <tr><td>Regelmässiges n-Eck — Innenwinkel</td><td>\( \alpha_n = 180° - \zeta_n \)</td></tr>
     <tr><td>Regelmässiges n-Eck — Seitenlänge</td><td>\( s = 2R \sin(\zeta_n/2) \)</td></tr>
     <tr><td>Regelmässiges n-Eck — Inkreisradius</td><td>\( r = R \cos(\zeta_n/2) \)</td></tr>
+    <tr><td>Regelmässiges n-Eck — Fläche</td><td>\( A = \tfrac{1}{2}\, U \cdot r = \tfrac{1}{2}\, n \cdot s \cdot r \)</td></tr>
   </tbody>
 </table>
 
@@ -1473,14 +1528,14 @@ MathJax = {
 <h2 id="ressourcen">Externe Videos &amp; Aufgabensammlungen</h2>
 <div class="ressourcen-subtitel">🎬 Erklärvideos (Playlists)</div>
 <div class="links-grid" id="g52b-videos">
-  <a href="https://www.youtube.com/playlist?list=PLF29x0idI4lVRLFql-2N3u5-2ZgWp9A7-" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">GEOMETRIE — Dreieck, Prisma, Kreis, Trapez — Playlist</div><div class="lk-s">MathemaTrick · 60 Videos · Trapez und Viereck-Anteile decken 5.2b ab</div></div></a>
+  <a href="https://www.youtube.com/playlist?list=PLF29x0idI4lVRLFql-2N3u5-2ZgWp9A7-" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">GEOMETRIE — Dreieck, Prisma, Kreis, Trapez — Playlist</div><div class="lk-s">MathemaTrick · 60 Videos · für diese Seite: die Videos zu Trapez und Vierecken</div></div></a>
   <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAzmX2iRZzdG8KuHJZA6sayy0" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Vierecke — Geometrie — Playlist</div><div class="lk-s">Lehrerschmidt · 30 Videos · Quadrat, Rechteck, Raute, Parallelogramm, Trapez, Drachen — komplette Cluster-Übersicht</div></div></a>
   <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAzk7Iw3l2Uxe7ftYXHmZ0Jhw" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Geometrie — Vierecke — Kurzversion — Playlist</div><div class="lk-s">Lehrerschmidt · 12 Videos · kompakter Schnelldurchgang</div></div></a>
   <a class="lk" style="opacity:0.6;cursor:default;" aria-disabled="true">
     <span class="lk-ic">⏳</span>
     <div>
       <div class="lk-t">In Vorbereitung</div>
-      <div class="lk-s">Eine vierte Quelle wird beim nächsten Recherche-Lauf ergänzt — Mathe SMI, Mathehoch13 und Magda decken Vierecks-Grundlagen kein passendes BM-Niveau ab.</div>
+      <div class="lk-s">Eine weitere Playlist wird ergänzt, sobald eine passende gefunden ist.</div>
     </div>
   </a>
 </div>
@@ -1661,6 +1716,8 @@ function arrow(ctx, x, y, dx, dy) {
   ctx.lineTo(x + s * dx - s * dy * 0.4, y + s * dy - s * dx * 0.4);
   ctx.stroke();
 }
+// Schriftgrösse der Masse; Anim 3 verkleinert ihre Zeichnung und gleicht das hier aus.
+let massSchrift = 14;
 function drawMass(ctx, x1, y1, x2, y2, text, lage) {
   ctx.save();
   ctx.strokeStyle = C.tinte2;
@@ -1672,7 +1729,7 @@ function drawMass(ctx, x1, y1, x2, y2, text, lage) {
   arrow(ctx, x1, y1, x2 < x1 ? +1 : (x2 > x1 ? -1 : 0), y2 < y1 ? +1 : (y2 > y1 ? -1 : 0));
   arrow(ctx, x2, y2, x1 < x2 ? +1 : (x1 > x2 ? -1 : 0), y1 < y2 ? +1 : (y1 > y2 ? -1 : 0));
   ctx.fillStyle = C.tinte;
-  ctx.font = '600 14px "Source Sans 3", sans-serif';
+  ctx.font = `600 ${massSchrift}px "Source Sans 3", sans-serif`;
   if (lage === 'unten') {
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillText(text, (x1 + x2) / 2, y1 + 6);
@@ -1736,7 +1793,7 @@ function drawRechteck() {
   flR_lblF.textContent  = a * b;
   flR_lblE2.textContent = flR_einheit + '²';
   const flR_erklE = document.getElementById('flR-erklEinheit');
-  const flR_eTxt = `Die Einheit legt fest, wie gross ein Einheitsquadrat ist (\\(1\\,\\text{${flR_einheit}} \\cdot 1\\,\\text{${flR_einheit}} = 1\\,\\text{${flR_einheit}}^2\\)) — gezählt wird gleich: ${a * b} Quadrate ergeben \\(${a * b}\\,\\text{${flR_einheit}}^2\\).`;
+  const flR_eTxt = `Die Einheit legt fest, wie gross ein Einheitsquadrat ist (\\(1\\,\\text{${flR_einheit}} \\cdot 1\\,\\text{${flR_einheit}} = 1\\,\\text{${flR_einheit}}^2\\)) — gezählt wird gleich: ${a * b === 1 ? "1 Quadrat ergibt" : a * b + " Quadrate ergeben"} \\(${a * b}\\,\\text{${flR_einheit}}^2\\).`;
   if (flR_erklE.dataset.txt !== flR_eTxt) {
     flR_erklE.dataset.txt = flR_eTxt;
     flR_erklE.innerHTML = flR_eTxt;
@@ -1746,7 +1803,7 @@ function drawRechteck() {
   const { ctx, W, H } = initCv('cv-rect');
 
   // Zeichenfläche
-  const padL = 60, padR = 50, padT = 40, padB = 50;
+  const padL = 84, padR = 40, padT = 40, padB = 50;   // links Platz für «b = 3 cm»
   const usableW = W - padL - padR;
   const usableH = H - padT - padB;
   // Quadratische Einheitsquadrate: Skalierungsfaktor anhand max(a, b)
@@ -1814,7 +1871,10 @@ function drawRechteck() {
     ctx.font = '700 22px "Source Serif 4", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`A = ${a * b} ${flR_einheit}²`, x0 + rectW / 2, y0 + rectH / 2);
+    // Passt die Angabe nicht ins Rechteck, steht sie darüber statt auf den Massen.
+    const flR_aTxt = `A = ${a * b} ${flR_einheit}²`;
+    const flR_passt = ctx.measureText(flR_aTxt).width + 10 < rectW && rectH > 28;
+    ctx.fillText(flR_aTxt, x0 + rectW / 2, flR_passt ? y0 + rectH / 2 : y0 - 18);
   }
 }
 
@@ -2015,6 +2075,7 @@ function drawUmformung() {
   const sk = Math.min(1, W / 520, H / 440);
   ctx.save();
   ctx.scale(sk, sk);
+  massSchrift = 13 / sk;
   const cx = W / sk / 2, cy = H / sk / 2 + 10;
   const G = 240, Hh = 130;
 
@@ -2023,9 +2084,10 @@ function drawUmformung() {
     case 'dreieck':        drawDreF (ctx, cx, cy, G, Hh, 60, t); break;
     case 'trapez':         drawTrpF (ctx, cx, cy, 230, Hh, 120, 40, t); break;
     case 'raute':          drawRauF (ctx, cx, cy, 210, 150, t); break;
-    case 'drachen':        drawDraF (ctx, cx, cy, 180, 90, 160, t); break;
+    case 'drachen':        drawDraF (ctx, cx, cy - 30, 180, 90, 160, t); break;
   }
   ctx.restore();
+  massSchrift = 14;
 }
 
 /* PARALLELOGRAMM — Schnitt rechts, Anbau links aussen */
@@ -2063,19 +2125,19 @@ function drawParaF(ctx, cx, cy, g, h, vers, t) {
 
   if (togFM.checked) {
     drawMass(ctx, A[0], A[1] + 22, B[0], B[1] + 22, 'g', 'unten');
-    drawMass(ctx, B[0] + 18, yU, B[0] + 18, yO, 'h', 'rechts');
+    drawMass(ctx, C0[0] + 18, yU, C0[0] + 18, yO, 'h', 'rechts');
   }
 
   setFormelF(t, tFill, 'Parallelogramm', 'g \\cdot h');
   setErklF(t, [
     [0.05, 'Ausgangsfigur: ein Parallelogramm mit Grundseite g und Höhe h.'],
     [0.40, 'Vertikaler Schnitt am rechten Rand — das rechte rechtwinklige Dreieck wird hervorgehoben.'],
-    [0.85, 'Das orange Dreieck wandert ganz nach links und wird AUSSEN an die linke Schenkelseite angefügt.'],
+    [0.85, 'Das orange Dreieck wandert ganz nach links und wird dort aussen an die linke Seite angefügt.'],
     [1.01, 'Parallelogramm und Anbau zusammen bilden ein Rechteck mit Breite g und Höhe h. Daher A = g · h.']
   ]);
 }
 
-/* DREIECK — Drehspiegelung um Mittelpunkt der schrägen Seite */
+/* DREIECK — Drehung um 180° um den Mittelpunkt der schrägen Seite */
 function drawDreF(ctx, cx, cy, g, h, schraeg, t) {
   const yU = cy + h / 2, yO = cy - h / 2;
   const A  = [cx - g/2,           yU];
@@ -2183,8 +2245,9 @@ function drawTrpF(ctx, cx, cy, a, h, c, vers, t) {
     drawMass(ctx, D[0], D[1] - 14, C0[0], C0[1] - 14, 'c', 'oben');
     drawMass(ctx, B[0] + 16, yU, B[0] + 16, yO, 'h', 'rechts');
     if (t > 0.85) {
-      // 50 statt 38 px unter der Grundseite: sonst lief die Masslinie durch das a-Label.
-      drawMass(ctx, A[0], yU + 50, A[0] + (a + c), yU + 50, 'a + c', 'unten');
+      // unter dem a-Label, sonst liefe die Masslinie hindurch
+      const yS = yU + 36 + massSchrift;
+      drawMass(ctx, A[0], yS, A[0] + (a + c), yS, 'a + c', 'unten');
     }
   }
 
@@ -2240,7 +2303,7 @@ function drawRauF(ctx, cx, cy, e, f, t) {
       ctx.save();
       ctx.globalAlpha = (tHalb - 0.5) * 2;
       ctx.fillStyle = C.rot;
-      ctx.font = 'bold 18px "Source Serif 4", Georgia, serif';
+      ctx.font = `bold ${massSchrift + 5}px "Source Serif 4", Georgia, serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('½', RUL[0] + e * 0.15, RUL[1] + f * 0.30);
       ctx.fillText('½', RUR[0] - e * 0.15, RUR[1] + f * 0.30);
@@ -2307,7 +2370,7 @@ function drawDraF(ctx, cx, cy, e, fOben, fUnten, t) {
       ctx.save();
       ctx.globalAlpha = (tHalb - 0.5) * 2;
       ctx.fillStyle = C.rot;
-      ctx.font = 'bold 18px "Source Serif 4", Georgia, serif';
+      ctx.font = `bold ${massSchrift + 5}px "Source Serif 4", Georgia, serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText('½', RUL[0] + e * 0.15, RUL[1] + fOben * 0.30);
       ctx.fillText('½', RUR[0] - e * 0.15, RUR[1] + fOben * 0.30);
@@ -2521,7 +2584,7 @@ function drawSehnenviereck(ctx, cx, cy, R) {
         const lx = pts[i][0] + bx/blen * 38;
         const ly = pts[i][1] + by/blen * 38;
         const aDeg = (innen[i] * 180 / Math.PI).toFixed(1);
-        txt(ctx, lx, ly, `${labels[i]}=${aDeg}°`, C.blau, 12);
+        txt(ctx, lx, ly, `${labels[i]} ≈ ${aDeg}°`, C.blau, 12);
       }
     }
   }
@@ -2539,7 +2602,7 @@ function drawSehnenviereck(ctx, cx, cy, R) {
     <div class="legende-zeile"><span class="lab" style="color:var(--tinte-2)">Erwartet</span><span class="val" style="color:var(--gruen)">180°</span></div>
   `;
 
-  erklSTV.innerHTML = `Im Sehnenviereck liegen alle vier Eckpunkte auf einem gemeinsamen Kreis. Gegenüberliegende Innenwinkel ergänzen sich zu \\(180°\\) (Umfangswinkelsatz). Ziehe die Ecken über den Kreis.`;
+  erklSTV.innerHTML = `Im Sehnenviereck liegen alle vier Eckpunkte auf einem gemeinsamen Kreis. Gegenüberliegende Innenwinkel ergänzen sich zu \\(180°\\). Ziehe die Ecken über den Kreis.`;
   mjTypeset([fBoxSTV, erklSTV]);
 }
 
@@ -2638,7 +2701,7 @@ function drawTangentenviereck(ctx, cx, cy, R) {
       const len = Math.hypot(...v);
       // Abstand nach der Textbreite: Ein seitlich stehendes Label reicht sonst
       // mit seiner halben Breite über den Berührungspunkt auf der Seite.
-      const sTxt = `${sLabels[i]}=${(seiten[i]/30).toFixed(2)}`;
+      const sTxt = `${sLabels[i]} ≈ ${(seiten[i]/30).toFixed(2)}`;
       ctx.save();
       ctx.font = '600 11px "Source Sans 3", sans-serif';
       const halbB = ctx.measureText(sTxt).width / 2;
@@ -2653,8 +2716,8 @@ function drawTangentenviereck(ctx, cx, cy, R) {
   fBoxSTV.innerHTML = `\\( a + c = b + d \\)`;
   legSTV.innerHTML = `
     <div class="legende-titel">Tangentenviereck — Seitensummen</div>
-    <div class="legende-zeile"><span class="lab">a + c</span><span class="val">${(sum_ac/30).toFixed(2)}</span></div>
-    <div class="legende-zeile"><span class="lab">b + d</span><span class="val">${(sum_bd/30).toFixed(2)}</span></div>
+    <div class="legende-zeile"><span class="lab">a + c</span><span class="val">≈ ${(sum_ac/30).toFixed(2)}</span></div>
+    <div class="legende-zeile"><span class="lab">b + d</span><span class="val">≈ ${(sum_bd/30).toFixed(2)}</span></div>
     <div class="legende-zeile"><span class="lab" style="color:var(--tinte-2)">Differenz</span><span class="val" style="color:${Math.abs(sum_ac-sum_bd) < 1 ? 'var(--gruen)' : 'var(--orange)'}">${Math.abs(sum_ac-sum_bd).toFixed(3)}</span></div>
   `;
 
@@ -2832,7 +2895,10 @@ function drawReg() {
     txt(ctx, mR0[0] - 12, mR0[1] - 6, 'R', C.lila, 13);
     // Beschriftung r (Apothem)
     const mRa = [(cx + Mid[0])/2, (cy + Mid[1])/2];
-    txt(ctx, mRa[0] + 12, mRa[1] - 4, 'r', C.gruen, 13);
+    if (n === 3) {   // kurzes Apothem: r weiter aussen, sonst liegt es auf «120°»
+      mRa[0] = cx + 0.72 * (Mid[0] - cx); mRa[1] = cy + 0.72 * (Mid[1] - cy);
+    }
+    txt(ctx, mRa[0] + 12, mRa[1] - 4 + (n === 3 ? 14 : 0), 'r', C.gruen, 13);
     // Beschriftung s (Seite)
     txt(ctx, Mid[0] + (Mid[0]-cx)/R * 20, Mid[1] + (Mid[1]-cy)/R * 20, 's', C.blau, 13);
   }
@@ -2846,9 +2912,11 @@ function drawReg() {
   }
 
   // M zuletzt: davor wurde es von Radiuslinie und Eckpunkten angeschnitten.
-  txt(ctx, cx + 14, cy - 10, 'M', C.tinte2, 12);
+  // Links unten, weg vom Zentriwinkel.
+  txt(ctx, cx - 14, cy + 10, 'M', C.tinte2, 12);
 
-  // Erklärung
+  // Erklärung («≈» nur bei gerundeten Winkeln)
+  const gradTex = w => (Math.abs(w * 10 - Math.round(w * 10)) < 1e-9 ? '= ' + (+w.toFixed(1)) : '\\approx ' + w.toFixed(1)) + '°';
   const erklMap = {
     3: 'Gleichseitiges Dreieck: Zentriwinkel \\(\\zeta_3 = 120°\\), Innenwinkel \\(60°\\). \\(r = R/2\\), \\(s = R\\sqrt{3}\\) — folgt aus dem 30°-60°-90°-Halbdreieck.',
     4: 'Quadrat: Zentriwinkel \\(\\zeta_4 = 90°\\). Mit Hilfe des halben Quadrats: \\(r = R\\sqrt{2}/2\\), \\(s = R\\sqrt{2}\\).',
@@ -2857,7 +2925,7 @@ function drawReg() {
     8: 'Achteck: Zentriwinkel \\(45°\\). Berechnung mit Trigonometrie.',
     12: 'Zwölfeck: Zentriwinkel \\(30°\\). Wird oft als Annäherung an den Kreis benutzt.',
   };
-  erklReg.innerHTML = erklMap[n] || `Regelmässiges ${n}-Eck: Zentriwinkel \\(\\zeta_{${n}} = ${k.zeta.toFixed(1)}°\\), Innenwinkel \\(\\alpha_{${n}} = ${k.alpha.toFixed(1)}°\\). Berechnung von \\(r\\) und \\(s\\) mit Trigonometrie.`;
+  erklReg.innerHTML = erklMap[n] || `Regelmässiges ${n}-Eck: Zentriwinkel \\(\\zeta_{${n}} ${gradTex(k.zeta)}\\), Innenwinkel \\(\\alpha_{${n}} ${gradTex(k.alpha)}\\). Berechnung von \\(r\\) und \\(s\\) mit Trigonometrie.`;
   mjTypeset([erklReg]);
 }
 
@@ -2934,6 +3002,17 @@ window.addEventListener('resize', () => {
     const [A, B, C, D] = pts;
     const AB = vec(A, B), BC = vec(B, C), CD = vec(C, D), DA = vec(D, A);
     const lAB = laenge(AB), lBC = laenge(BC), lCD = laenge(CD), lDA = laenge(DA);
+
+    // Kein Viereck: zwei Seiten kreuzen sich, oder drei Ecken liegen auf einer Geraden.
+    // Ohne diese Prüfung hiesse eine überkreuzte Figur «Trapez».
+    const seite = (P, Q, R) => cross(vec(P, Q), vec(P, R));
+    const kreuzt = (P, Q, R, S) => seite(P, Q, R) * seite(P, Q, S) < 0 && seite(R, S, P) * seite(R, S, Q) < 0;
+    const flach = [[DA, AB], [AB, BC], [BC, CD], [CD, DA]].some(([u, v]) =>
+      Math.abs(cross(u, v)) < 0.03 * laenge(u) * laenge(v) + 1e-9);
+    if (flach || kreuzt(A, B, C, D) || kreuzt(B, C, D, A)) {
+      return {typ: flach ? 'kein Viereck: drei Ecken auf einer Geraden' : 'kein Viereck: Seiten kreuzen sich',
+              par1: false, par2: false, alleGleich: false, alleRecht: false, drache: false, lAB, lBC, lCD, lDA};
+    }
 
     // Parallel: cross/laenge ~ 0
     const TOL_PAR = 0.06;
@@ -3394,7 +3473,7 @@ window.addEventListener('resize', () => {
     } else if (Math.abs(A_GRUND - c - d) < 0.06) {
       erkl = 'Der rechte Schenkel steht senkrecht — wieder ein rechtwinkliges Trapez, wieder dieselbe Fläche.';
     } else if (d < 0 || d + c > A_GRUND) {
-      erkl = 'Die obere Seite ragt über die Grundseite hinaus. Auch das ist ein gültiges Trapez — Fläche unverändert, Umfang deutlich grösser.';
+      erkl = 'Die obere Seite ragt über die Grundseite hinaus. Auch das ist ein Trapez. Die Fläche bleibt gleich, der Umfang ist grösser als in der symmetrischen Lage.';
     } else {
       erkl = 'Geschertes Trapez: \\(a\\), \\(c\\) und \\(h\\) sind unverändert, also auch die Fläche. Nur die Schenkel und damit der Umfang ändern sich.';
     }
@@ -3425,6 +3504,10 @@ window.addEventListener('resize', () => {
   const sldF = document.getElementById('dr-sldF');
   const togDrei = document.getElementById('dr-togDrei');
   if (!sldP || !sldE || !sldF) return;
+
+  // «≈» nur, wenn die Anzeige gerundet ist
+  const zeichen = v => (Math.abs(v - parseFloat(v.toFixed(2))) < 1e-9 ? '= ' : '≈ ');
+  const wert = v => zeichen(v).replace('= ', '') + v.toFixed(2);
 
   function render() {
     const p = parseFloat(sldP.value);
@@ -3477,23 +3560,28 @@ window.addEventListener('resize', () => {
     // bei sehr kleinem e1 oder e2 nicht miteinander.
     const eOffen = Math.max(14 * k, (mitte[1] - oben[1]) / 2);
     const eUnten = Math.max(14 * k, (unten[1] - mitte[1]) / 2);
-    txt(ctx, mitte[0] - 8 * k, mitte[1] - eOffen, 'e₁ = ' + e1.toFixed(2), C.blau, FS, 'right', 'middle', '700');
-    txt(ctx, mitte[0] + 8 * k, mitte[1] + eUnten, 'e₂ = ' + e2.toFixed(2), C.orange, FS, 'left', 'middle', '700');
+    txt(ctx, mitte[0] - 8 * k, mitte[1] - eOffen, 'e₁ ' + zeichen(e1) + e1.toFixed(2), C.blau, FS, 'right', 'middle', '700');
+    txt(ctx, mitte[0] + 8 * k, mitte[1] + eUnten, 'e₂ ' + zeichen(e2) + e2.toFixed(2), C.orange, FS, 'left', 'middle', '700');
     // f/2 in der linken unteren Haelfte — dort steht sonst nichts
     txt(ctx, (mitte[0] + links[0]) / 2, mitte[1] + 14 * k, 'f/2 = ' + (f / 2).toFixed(2), C.tinte2, 11 * k, 'center', 'middle', '600');
 
     // Seitenlaengen, jeweils rechts ausserhalb der Figur
     const a = Math.hypot(f / 2, e1);   // die zwei oberen Seiten
     const b = Math.hypot(f / 2, e2);   // die zwei unteren Seiten
-    txt(ctx, (oben[0] + rechts[0]) / 2 + 12 * k, (oben[1] + rechts[1]) / 2 - 8 * k, 'a = ' + a.toFixed(2), C.blau, FS, 'left', 'middle', '700');
-    txt(ctx, (unten[0] + rechts[0]) / 2 + 12 * k, (unten[1] + rechts[1]) / 2 + 8 * k, 'b = ' + b.toFixed(2), C.orange, FS, 'left', 'middle', '700');
+    txt(ctx, (oben[0] + rechts[0]) / 2 + 12 * k, (oben[1] + rechts[1]) / 2 - 8 * k, 'a ' + zeichen(a) + a.toFixed(2), C.blau, FS, 'left', 'middle', '700');
+    // Bei schmalem Drachen ragt «e₂ = …» über die Seite hinaus: b dann weiter rechts
+    ctx.save();
+    ctx.font = `700 ${FS}px "Source Sans 3", sans-serif`;
+    const xE2 = mitte[0] + 8 * k + ctx.measureText('e₂ = ' + e2.toFixed(2)).width + 10 * k;
+    ctx.restore();
+    txt(ctx, Math.max((unten[0] + rechts[0]) / 2 + 12 * k, xE2), (unten[1] + rechts[1]) / 2 + 8 * k, 'b ' + zeichen(b) + b.toFixed(2), C.orange, FS, 'left', 'middle', '700');
 
     const A = 0.5 * e * f;
     const U = 2 * (a + b);
     document.getElementById('dr-legA').textContent = A.toFixed(2);
-    document.getElementById('dr-legA2').textContent = a.toFixed(2);
-    document.getElementById('dr-legB').textContent = b.toFixed(2);
-    document.getElementById('dr-legU').textContent = U.toFixed(2);
+    document.getElementById('dr-legA2').textContent = wert(a);
+    document.getElementById('dr-legB').textContent = wert(b);
+    document.getElementById('dr-legU').textContent = wert(U);
 
     const istRhombus = Math.abs(p - 0.5) < 0.005;
     txt(ctx, W / 2, 16 * k, istRhombus ? 'Rhombus — alle vier Seiten gleich lang' : 'Drachen — A = ' + A.toFixed(2) + ' unabhängig von p',
@@ -3502,8 +3590,8 @@ window.addEventListener('resize', () => {
     let erkl;
     if (istRhombus) {
       erkl = 'Der Schnittpunkt halbiert beide Diagonalen: alle vier Seiten sind gleich lang, aus dem Drachen ist ein <strong>Rhombus</strong> geworden. Unter allen Drachen mit diesen Diagonalen hat er den kleinsten Umfang.';
-    } else if (Math.abs(p - 0.25) < 0.005) {
-      erkl = 'Teilverhältnis \\(1:3\\) — genau der Drachen aus Aufgabe A7.';
+    } else if (Math.abs(p - 0.25) < 0.005 && Math.abs(6 * e - 8 * f) < 1e-6) {
+      erkl = 'Teilverhältnis \\(1:3\\), Diagonalen im Verhältnis \\(8:6\\): Diese Form hat der Drachen aus Aufgabe A7.';
     } else {
       erkl = 'Die Fläche \\(A = \\tfrac{1}{2}ef\\) hängt nicht von \\(p\\) ab; die Seitenlängen und der Umfang schon.';
     }

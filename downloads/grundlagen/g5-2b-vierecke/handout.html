@@ -34,7 +34,7 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Ein <strong>Viereck</strong> hat vier Eckpunkte \(A, B, C, D\), vier Seiten \(a = AB,\; b = BC,\; c = CD,\; d = DA\), vier Innenwinkel \(\alpha, \beta, \gamma, \delta\) und zwei Diagonalen \(e = AC,\; f = BD\).</p>
+    <p>Ein <strong>Viereck</strong> hat vier Eckpunkte \(A, B, C, D\), vier Seiten \(a = AB,\; b = BC,\; c = CD,\; d = DA\), vier Innenwinkel \(\alpha, \beta, \gamma, \delta\) und zwei Diagonalen \(e = AC,\; f = BD\). Alle Vierecke und Vielecke hier sind konvex: Jeder Innenwinkel ist kleiner als \(180°\).</p>
   </div>
 
   <div class="block block-merksatz">
@@ -43,7 +43,7 @@ MathJax = {
     <p>Beweis: Eine Diagonale zerlegt das Viereck in zwei Dreiecke, die zusammen \(2 \cdot 180° = 360°\) ergeben.</p>
   </div>
 
-  <p>Allgemein für das n-Eck (ab Dreieck): \(\sigma_n = (n-2) \cdot 180°\). Diagonalen vom Eckpunkt \(A\) aus zerlegen es in \(n - 2\) Dreiecke.</p>
+  <p>Allgemein für das n-Eck (ab Dreieck): \(\sigma_n = (n-2) \cdot 180°\). Die \(n-3\) Diagonalen vom Eckpunkt \(A\) aus zerlegen es in \(n - 2\) Dreiecke. Insgesamt hat es \(\tfrac{1}{2}\,n(n-3)\) Diagonalen.</p>
 
   <h2>2. Vierecks-Hierarchie</h2>
 
@@ -51,7 +51,7 @@ MathJax = {
     <thead><tr><th>Typ</th><th>Zusätzliche Bedingung</th><th>Eigenschaften</th></tr></thead>
     <tbody>
       <tr><td>allgemeines Viereck</td><td>—</td><td>\(\alpha+\beta+\gamma+\delta = 360°\)</td></tr>
-      <tr><td>Trapez</td><td>ein Paar paralleler Seiten</td><td>Mittellinie \(m = \tfrac{1}{2}(a+c)\)</td></tr>
+      <tr><td>Trapez</td><td>mindestens ein Paar paralleler Seiten</td><td>Mittellinie \(m = \tfrac{1}{2}(a+c)\)</td></tr>
       <tr><td>Parallelogramm</td><td>beide Seitenpaare parallel</td><td>Gegenseiten gleich; Diagonalen halbieren sich</td></tr>
       <tr><td>Rechteck</td><td>Parallelogramm mit einem 90°-Winkel</td><td>alle Winkel 90°; Diagonalen gleich lang</td></tr>
       <tr><td>Rhombus</td><td>Parallelogramm mit allen Seiten gleich</td><td>Diagonalen senkrecht, halbieren die Winkel</td></tr>
@@ -67,7 +67,7 @@ MathJax = {
     <tbody>
       <tr><td>Quadrat (\(a\))</td><td>\(4a\)</td><td>\(a^2\)</td></tr>
       <tr><td>Rechteck (\(a, b\))</td><td>\(2(a+b)\)</td><td>\(a \cdot b\)</td></tr>
-      <tr><td>Parallelogramm (\(a\) = Seite, \(g\) = Grundseite, \(h\) = Höhe)</td><td>\(2(a+b)\)</td><td>\(g \cdot h\)</td></tr>
+      <tr><td>Parallelogramm (Seiten \(a, b\); Grundseite \(g\), Höhe \(h\) zu \(g\))</td><td>\(2(a+b)\)</td><td>\(g \cdot h\)</td></tr>
       <tr><td>Trapez (\(a, c\) parallel, \(h\) Höhe)</td><td>\(a+b+c+d\)</td><td>\(\tfrac{1}{2}(a+c)\cdot h\)</td></tr>
       <tr><td>Rhombus (Seite \(a\), Diagonalen \(e, f\))</td><td>\(4a\)</td><td>\(\tfrac{1}{2}\,e \cdot f\)</td></tr>
       <tr><td>Drachen (Seitenpaare \(a, b\); Diagonalen \(e, f\))</td><td>\(2(a+b)\)</td><td>\(\tfrac{1}{2}\,e \cdot f\)</td></tr>
@@ -76,8 +76,9 @@ MathJax = {
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Mittellinie im Trapez</div>
-    <p>Die Mittellinie ist die Strecke, die die Mittelpunkte der nicht-parallelen Schenkel verbindet:</p>
-    <p>\[m = \tfrac{1}{2}(a + c),\qquad A_{\text{Trapez}} = m \cdot h.\]</p>
+    <p>Die Mittellinie ist die Strecke, die die Mitten der beiden Schenkel verbindet. Sie ist parallel zu \(a\) und \(c\):</p>
+    <p>\[m = \tfrac{1}{2}(a + c),\qquad A_{\text{Trapez}} = m \cdot h\]</p>
+    <p>Gleichschenkliges Trapez mit den Schenkeln \(b\): \(\;h = \sqrt{b^2 - \left(\tfrac{a-c}{2}\right)^2}\).</p>
   </div>
 
   <h2>4. Sehnen- und Tangentenviereck</h2>
@@ -94,9 +95,11 @@ MathJax = {
     <p>Charakterisierung: \[a + c = b + d\] (Summen gegenüberliegender Seiten gleich).</p>
   </div>
 
+  <p>Beide Aussagen gelten auch umgekehrt: Ist die Bedingung erfüllt, gibt es den Umkreis bzw. den Inkreis.</p>
+
   <p>Ein Viereck kann <em>gleichzeitig</em> Sehnen- und Tangentenviereck sein (bizentrisch). Das Quadrat ist das einfachste Beispiel.</p>
 
-  <h2>5. Regelmässige Vielecke</h2>
+  <h2 style="break-before:page">5. Regelmässige Vielecke</h2>
 
   <p>Ein regelmässiges n-Eck hat alle \(n\) Seiten gleich lang und alle \(n\) Innenwinkel gleich gross. Es hat einen Umkreis (Radius \(R\)) und einen Inkreis (Radius \(r\), auch Apothem genannt).</p>
 
@@ -120,11 +123,11 @@ MathJax = {
     <p>Alle drei folgen aus dem halben gleichseitigen Dreieck (Verhältnis \(1 : \sqrt{3} : 2\)) oder dem halben Quadrat (Verhältnis \(1 : 1 : \sqrt{2}\)).</p>
   </div>
 
-  <h2>6. Plausibilitäts-Tipps</h2>
+  <h2>6. Tipps</h2>
 
   <ol style="margin:2mm 0 0 6mm;line-height:1.6">
-    <li><strong>Hierarchie nutzen.</strong> Aus „Rechteck" folgt automatisch alles, was ein Parallelogramm kann.</li>
-    <li><strong>Mittellinie als „effektive Grundseite" beim Trapez.</strong> \(A = m \cdot h\) ist die kompakteste Form.</li>
+    <li><strong>Hierarchie nutzen.</strong> Ein Rechteck hat alle Eigenschaften eines Parallelogramms.</li>
+    <li><strong>Mittellinie nutzen.</strong> Ein Trapez ist so gross wie ein Rechteck mit der Grundseite \(m\) und der Höhe \(h\).</li>
     <li><strong>Diagonalen-Fläche.</strong> Wenn die Diagonalen senkrecht stehen (Rhombus, Drachen, Quadrat), gilt \(A = \tfrac{1}{2}\,e \cdot f\).</li>
     <li><strong>Sechseck ↔ Kreis.</strong> Bei \(n = 6\) ist \(s = R\) — daraus folgt sofort \(U_6 = 6R\) (Vergleich zum Kreisumfang \(2\pi R \approx 6.28 R\)).</li>
   </ol>
