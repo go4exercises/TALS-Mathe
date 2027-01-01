@@ -2088,11 +2088,11 @@ G_HANDOUT = r'''
   <table class="ftb-tabelle">
     <thead><tr><th>Funktion</th><th>\(D\)</th><th>\(W\)</th><th>markante Punkte</th><th>Besonderes</th></tr></thead>
     <tbody>
-      <tr><td>\( x \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0) \)</td><td class="li">Gerade, ungerade Funktion</td></tr>
+      <tr><td>\( x \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0),\ (1 \mid 1) \)</td><td class="li">Gerade, ungerade Funktion</td></tr>
       <tr><td>\( x^2 \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( (0 \mid 0),\ (\pm 1 \mid 1) \)</td><td class="li">Normalparabel, gerade Funktion</td></tr>
-      <tr><td>\( x^3 \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0),\ (\pm 1 \mid \pm 1) \)</td><td class="li">ungerade, Terrassenpunkt</td></tr>
-      <tr><td>\( \sqrt{x} \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( (0 \mid 0),\ (1 \mid 1) \)</td><td class="li">Umkehrfunktion von \(x^2\)</td></tr>
-      <tr><td>\( \tfrac{1}{x} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( (\pm 1 \mid \pm 1) \)</td><td class="li">Hyperbel, Asymptoten \(x = 0\), \(y = 0\)</td></tr>
+      <tr><td>\( x^3 \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0),\ (1 \mid 1),\ (-1 \mid -1) \)</td><td class="li">ungerade, Terrassenpunkt</td></tr>
+      <tr><td>\( \sqrt{x} \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( (0 \mid 0),\ (1 \mid 1) \)</td><td class="li">Umkehrfunktion von \(x^2\) für \(x \geq 0\)</td></tr>
+      <tr><td>\( \tfrac{1}{x} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( (1 \mid 1),\ (-1 \mid -1) \)</td><td class="li">Hyperbel, Asymptoten \(x = 0\), \(y = 0\)</td></tr>
       <tr><td>\( a^x \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}^+ \)</td><td>\( (0 \mid 1),\ (1 \mid a) \)</td><td class="li">Asymptote \(y = 0\)</td></tr>
       <tr><td>\( \log_a x \)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R} \)</td><td>\( (1 \mid 0) \)</td><td class="li">Asymptote \(x = 0\)</td></tr>
       <tr><td>\( \sin x \)</td><td>\( \mathbb{R} \)</td><td>\( [-1;\,1] \)</td><td>\( (0 \mid 0),\ (\tfrac{\pi}{2} \mid 1) \)</td><td class="li">periodisch (\(2\pi\)), ungerade</td></tr>
@@ -2110,27 +2110,31 @@ G_HANDOUT = r'''
       <tr><td>\(a < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
     </tbody>
   </table>
-  <p>Die Ersetzung \( x \to -x \) spiegelt an der \(y\)-Achse. Markante Punkte und Asymptoten
-  wandern mit; \((x-3)\) verschiebt nach <strong>rechts</strong>, nicht nach links!</p>
+  <p><strong>Reihenfolge:</strong> zuerst strecken und spiegeln, dann verschieben. Ein Punkt \( (x_0 \mid y_0) \) landet bei
+  \( (x_0 + u \mid a \cdot y_0 + v) \), Asymptoten wandern mit. \((x-3)\) verschiebt nach <strong>rechts</strong>, nicht nach links!</p>
+  <p><strong>In \(x\)-Richtung:</strong> Bei \( y = f(b \cdot x) \) wird jede \(x\)-Koordinate mit \( \tfrac{1}{b} \) multipliziert.
+  Für \( b > 1 \) ist das eine Stauchung, für \( 0 < b < 1 \) eine Streckung, für \( b = -1 \) die Spiegelung an der \(y\)-Achse.</p>
+  <p><strong>Vom Graphen zur Gleichung:</strong> Grundfunktion erkennen, \(u\) und \(v\) aus Scheitel, Startpunkt oder Asymptoten ablesen,
+  \(a\) durch Einsetzen eines weiteren Punktes berechnen.</p>
 
   <h2>3. Schnittpunkte zweier Graphen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Verfahren</div>
     <p><strong>Gleichsetzen → lösen → einsetzen:</strong> \( f(x) = g(x) \) liefert die
     Schnittstellen \(x_i\); Einsetzen in \(f\) oder \(g\) die Schnittpunkte
-    \( S_i = (x_i \mid f(x_i)) \). Grafisch: die Kreuzungspunkte der Kurven.</p>
+    \( S_i = (x_i \mid f(x_i)) \). Grafisch: die gemeinsamen Punkte der Kurven.</p>
   </div>
 
   <h2>4. Gleichungen und Ungleichungen am Graphen</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Algebra</th><th>Bild am Graphen</th><th>Lösungsmenge</th></tr></thead>
     <tbody>
-      <tr><td>\( f(x) = g(x) \)</td><td class="li">Kurven kreuzen sich</td><td class="li">einzelne Schnittstellen</td></tr>
+      <tr><td>\( f(x) = g(x) \)</td><td class="li">Kurven treffen sich (kreuzen oder berühren)</td><td class="li">einzelne Schnittstellen</td></tr>
       <tr><td>\( f(x) > g(x) \)</td><td class="li">Kurve von \(f\) liegt oberhalb</td><td class="li">Intervalle</td></tr>
-      <tr><td>\( f(x) = 0 \)</td><td class="li">Kurve schneidet die \(x\)-Achse</td><td class="li">Nullstellen</td></tr>
+      <tr><td>\( f(x) = 0 \)</td><td class="li">Kurve trifft die \(x\)-Achse</td><td class="li">Nullstellen</td></tr>
     </tbody>
   </table>
-  <p>Die Schnittstellen zerlegen die \(x\)-Achse in Abschnitte — ein <strong>Testwert pro
+  <p>Die Schnittstellen und allfällige <strong>Definitionslücken</strong> zerlegen die \(x\)-Achse in Abschnitte. Ein <strong>Testwert pro
   Abschnitt</strong> entscheidet, wo die Ungleichung gilt. Randpunkte gehören nur bei
   \(\geq\)/\(\leq\) dazu.</p>
 
@@ -2138,9 +2142,9 @@ G_HANDOUT = r'''
   <div class="block block-def">
     <div class="block-titel">📘 Strategie</div>
     <p>(1) <strong>Zielgrösse</strong> festlegen · (2) <strong>Nebenbedingung</strong> aufschreiben ·
-    (3) einsetzen → Zielfunktion mit einer Variablen (Definitionsbereich!) ·
-    (4) Extremum über die <strong>Scheitelform</strong> \( a(x-u)^2 + v \) (Scheitel \((u \mid v)\))
-    oder grafisch bestimmen.</p>
+    (3) einsetzen → Zielfunktion mit einer Variablen (Definitionsmenge!) ·
+    (4) Extremum über die <strong>Scheitelform</strong> \( a(x-u)^2 + v \) (Scheitel \((u \mid v)\)),
+    sonst mit der Tabellenfunktion des Rechners eingrenzen. Liegt der Scheitel ausserhalb der Definitionsmenge, sitzt das Extremum am Rand.</p>
   </div>
 
   <div class="block block-merksatz">
@@ -2158,7 +2162,8 @@ G_FORMELAUSZUG = r'''
       <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot f(x-u) + v \)</td></tr>
       <tr><td class="li">Verschiebung</td><td>\(u\) in \(x\)-Richtung (rechts für \(u > 0\)), \(v\) in \(y\)-Richtung</td></tr>
       <tr><td class="li">Streckung / Spiegelung</td><td>\(|a|\) in \(y\)-Richtung; \(a < 0\): Spiegelung an der \(x\)-Achse</td></tr>
-      <tr><td class="li">Spiegelung an der \(y\)-Achse</td><td>\( y = f(-x) \)</td></tr>
+      <tr><td class="li">In \(x\)-Richtung</td><td>\( y = f(b \cdot x) \): Faktor \( \tfrac{1}{b} \); \( y = f(-x) \): Spiegelung an der \(y\)-Achse</td></tr>
+      <tr><td class="li">Punkt \( (x_0 \mid y_0) \)</td><td>wird bei \( y = a \cdot f(x-u) + v \) zu \( (x_0 + u \mid a \cdot y_0 + v) \)</td></tr>
     </tbody>
   </table>
 
@@ -2186,8 +2191,8 @@ G_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">\( f(x) = g(x) \)</td><td class="li">Schnittstellen der Kurven</td></tr>
-      <tr><td class="li">\( f(x) > g(x) \)</td><td class="li">Kurve von \(f\) oberhalb — Lösungsmenge sind Intervalle</td></tr>
-      <tr><td class="li">Testwert-Methode</td><td class="li">Schnittstellen zerlegen die Achse; ein Testwert pro Abschnitt</td></tr>
+      <tr><td class="li">\( f(x) > g(x) \)</td><td class="li">Kurve von \(f\) oberhalb, die Lösungsmenge besteht aus Intervallen</td></tr>
+      <tr><td class="li">Testwert-Methode</td><td class="li">Schnittstellen und Definitionslücken zerlegen die Achse; ein Testwert pro Abschnitt</td></tr>
       <tr><td class="li">Monotonie-Argument</td><td class="li">streng steigend gegen streng fallend → höchstens ein Schnitt</td></tr>
     </tbody>
   </table>
@@ -2196,79 +2201,124 @@ G_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Schritte</td><td class="li">Zielgrösse → Nebenbedingung → einsetzen → Extremum</td></tr>
-      <tr><td class="li">Scheitelform</td><td>\( y = a(x-u)^2 + v \) — Scheitel \( S = (u \mid v) \)</td></tr>
-      <tr><td class="li">Maximum / Minimum</td><td>\( a < 0 \): Maximum \(v\) · \( a > 0 \): Minimum \(v\)</td></tr>
+      <tr><td class="li">Scheitelform</td><td>\( y = a(x-u)^2 + v \) mit dem Scheitel \( S = (u \mid v) \)</td></tr>
+      <tr><td class="li">Maximum / Minimum</td><td>\( a < 0 \): Maximum \(v\); \( a > 0 \): Minimum \(v\)</td></tr>
     </tbody>
   </table>
 '''
 
+G_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (3, 4, 5, 6, 7)}
+
+# Graphen und leere Koordinatensysteme (fertige SVG)
+G_BILD_TEST = r'''    <div style="display:flex;justify-content:space-around;margin:2mm 0">
+      <div><strong>(a)</strong><br>
+      <svg viewBox="0 0 178 176" style="width:62mm;height:auto" role="img" aria-label="Graph a: Hyperbel mit den Asymptoten x = −2 und y = 1 durch die Punkte (0 | −1) und (2 | 0)"><path d="M14 164V10M28 164V10M42 164V10M56 164V10M70 164V10M84 164V10M98 164V10M112 164V10M126 164V10M140 164V10M154 164V10M168 164V10M14 164H168M14 150H168M14 136H168M14 122H168M14 108H168M14 94H168M14 80H168M14 66H168M14 52H168M14 38H168M14 24H168M14 10H168" stroke="#d0d5dd" stroke-width="0.5" fill="none"/><path d="M14 94H175m-4 -2l4 2l-4 2M112 164V3m-2 4l2 -4l2 4" stroke="#374151" stroke-width="0.9" fill="none"/><path d="M14 80H168" stroke="#374151" stroke-width="0.8" stroke-dasharray="4 2.5" fill="none"/><path d="M84 164V10" stroke="#374151" stroke-width="0.8" stroke-dasharray="4 2.5" fill="none"/><path d="M14 68.8L15.3 68.6L16.6 68.4L17.9 68.1L19.1 67.9L20.4 67.7L21.7 67.4L23 67.2L24.3 66.9L25.6 66.6L26.8 66.3L28.1 66L29.4 65.6L30.7 65.3L32 64.9L33.2 64.6L34.5 64.2L35.8 63.7L37.1 63.3L38.4 62.8L39.7 62.3L40.9 61.8L42.2 61.2L43.5 60.6L44.8 60L46.1 59.3L47.4 58.6L48.6 57.8L49.9 57L51.2 56.1L52.5 55.1L53.8 54.1L55.1 52.9L56.4 51.6L57.6 50.3L58.9 48.7L60.2 47.1L61.5 45.2L62.8 43.1L64.1 40.7L65.3 38L66.6 34.9L67.9 31.3L69.2 27.1L70.5 22.1L71.8 16M93.6 162L94.9 152.3L96.1 144.6L97.4 138.4L98.7 133.3L100 129.1L101.3 125.4L102.5 122.3L103.8 119.5L105.1 117.1L106.4 115L107.7 113.1L109 111.4L110.2 109.9L111.5 108.5L112.8 107.2L114.1 106L115.4 105L116.7 104L118 103.1L119.2 102.3L120.5 101.5L121.8 100.7L123.1 100.1L124.4 99.4L125.6 98.8L126.9 98.3L128.2 97.7L129.5 97.2L130.8 96.8L132.1 96.3L133.4 95.9L134.6 95.5L135.9 95.1L137.2 94.7L138.5 94.4L139.8 94.1L141 93.7L142.3 93.4L143.6 93.2L144.9 92.9L146.2 92.6L147.5 92.4L148.8 92.1L150 91.9L151.3 91.6L152.6 91.4L153.9 91.2L155.2 91L156.5 90.8L157.7 90.6L159 90.5L160.3 90.3L161.6 90.1L162.9 89.9L164.2 89.8L165.4 89.6L166.7 89.5L168 89.3" stroke="#5b2d8e" stroke-width="1.3" fill="none" stroke-linejoin="round"/><circle cx="112" cy="108" r="2.2" fill="#1c1a17"/><circle cx="140" cy="94" r="2.2" fill="#1c1a17"/><g font-family="sans-serif" font-size="7" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="1.6"><text x="28" y="102.5" text-anchor="middle">−6</text><text x="56" y="102.5" text-anchor="middle">−4</text><text x="84" y="102.5" text-anchor="middle">−2</text><text x="140" y="102.5" text-anchor="middle">2</text><text x="109" y="152.5" text-anchor="end">−4</text><text x="109" y="124.5" text-anchor="end">−2</text><text x="109" y="68.5" text-anchor="end">2</text><text x="109" y="40.5" text-anchor="end">4</text><text x="109" y="12.5" text-anchor="end">6</text><text x="174" y="90" text-anchor="end">x</text><text x="117" y="7">y</text></g></svg>
+      </div>
+      <div><strong>(b)</strong><br>
+      <svg viewBox="0 0 178 176" style="width:62mm;height:auto" role="img" aria-label="Graph b: Exponentialkurve mit der Asymptote y = −3 durch die Punkte (0 | −1) und (1 | 1)"><path d="M14 164V10M28 164V10M42 164V10M56 164V10M70 164V10M84 164V10M98 164V10M112 164V10M126 164V10M140 164V10M154 164V10M168 164V10M14 164H168M14 150H168M14 136H168M14 122H168M14 108H168M14 94H168M14 80H168M14 66H168M14 52H168M14 38H168M14 24H168M14 10H168" stroke="#d0d5dd" stroke-width="0.5" fill="none"/><path d="M14 94H175m-4 -2l4 2l-4 2M98 164V3m-2 4l2 -4l2 4" stroke="#374151" stroke-width="0.9" fill="none"/><path d="M14 136H168" stroke="#374151" stroke-width="0.8" stroke-dasharray="4 2.5" fill="none"/><path d="M14 135.6L15.3 135.5L16.6 135.5L17.9 135.5L19.1 135.4L20.4 135.4L21.7 135.4L23 135.3L24.3 135.3L25.6 135.2L26.8 135.2L28.1 135.1L29.4 135.1L30.7 135L32 134.9L33.2 134.9L34.5 134.8L35.8 134.7L37.1 134.6L38.4 134.5L39.7 134.4L40.9 134.3L42.2 134.2L43.5 134.1L44.8 134L46.1 133.9L47.4 133.7L48.6 133.6L49.9 133.4L51.2 133.2L52.5 133.1L53.8 132.9L55.1 132.7L56.4 132.4L57.6 132.2L58.9 132L60.2 131.7L61.5 131.4L62.8 131.1L64.1 130.8L65.3 130.4L66.6 130.1L67.9 129.7L69.2 129.3L70.5 128.8L71.8 128.4L73 127.9L74.3 127.3L75.6 126.8L76.9 126.2L78.2 125.5L79.5 124.8L80.7 124.1L82 123.3L83.3 122.5L84.6 121.6L85.9 120.6L87.1 119.6L88.4 118.6L89.7 117.4L91 116.2L92.3 114.9L93.6 113.5L94.9 112L96.1 110.5L97.4 108.8L98.7 107L100 105.1L101.3 103.1L102.5 100.9L103.8 98.6L105.1 96.2L106.4 93.6L107.7 90.8L109 87.8L110.2 84.6L111.5 81.3L112.8 77.7L114.1 73.9L115.4 69.8L116.7 65.4L118 60.8L119.2 55.9L120.5 50.6L121.8 45L123.1 39.1L124.4 32.7L125.6 25.9L126.9 18.7L128.2 11" stroke="#5b2d8e" stroke-width="1.3" fill="none" stroke-linejoin="round"/><circle cx="98" cy="108" r="2.2" fill="#1c1a17"/><circle cx="112" cy="80" r="2.2" fill="#1c1a17"/><g font-family="sans-serif" font-size="7" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="1.6"><text x="14" y="102.5" text-anchor="middle">−6</text><text x="42" y="102.5" text-anchor="middle">−4</text><text x="70" y="102.5" text-anchor="middle">−2</text><text x="126" y="102.5" text-anchor="middle">2</text><text x="154" y="102.5" text-anchor="middle">4</text><text x="95" y="152.5" text-anchor="end">−4</text><text x="95" y="124.5" text-anchor="end">−2</text><text x="95" y="68.5" text-anchor="end">2</text><text x="95" y="40.5" text-anchor="end">4</text><text x="95" y="12.5" text-anchor="end">6</text><text x="174" y="90" text-anchor="end">x</text><text x="103" y="7">y</text></g></svg>
+      </div>
+    </div>
+'''
+
+G_RASTER_TEST = r'''    <div style="text-align:center;margin:2mm 0">
+      <svg viewBox="0 0 168 148" style="width:62mm;height:auto" role="img" aria-label="Leeres Koordinatensystem, x von −4 bis 4, y von −1 bis 6"><path d="M14 136V10M32 136V10M50 136V10M68 136V10M86 136V10M104 136V10M122 136V10M140 136V10M158 136V10M14 136H158M14 118H158M14 100H158M14 82H158M14 64H158M14 46H158M14 28H158M14 10H158" stroke="#d0d5dd" stroke-width="0.5" fill="none"/><path d="M14 118H165m-4 -2l4 2l-4 2M86 136V3m-2 4l2 -4l2 4" stroke="#374151" stroke-width="0.9" fill="none"/><g font-family="sans-serif" font-size="7" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="1.6"><text x="14" y="126.5" text-anchor="middle">−4</text><text x="32" y="126.5" text-anchor="middle">−3</text><text x="50" y="126.5" text-anchor="middle">−2</text><text x="68" y="126.5" text-anchor="middle">−1</text><text x="104" y="126.5" text-anchor="middle">1</text><text x="122" y="126.5" text-anchor="middle">2</text><text x="140" y="126.5" text-anchor="middle">3</text><text x="83" y="138.5" text-anchor="end">−1</text><text x="83" y="102.5" text-anchor="end">1</text><text x="83" y="84.5" text-anchor="end">2</text><text x="83" y="66.5" text-anchor="end">3</text><text x="83" y="48.5" text-anchor="end">4</text><text x="83" y="30.5" text-anchor="end">5</text><text x="83" y="12.5" text-anchor="end">6</text><text x="164" y="114" text-anchor="end">x</text><text x="91" y="7">y</text></g></svg>
+    </div>
+'''
+
+G_RASTER_KOSTEN = r'''    <div style="text-align:center;margin:2mm 0">
+      <svg viewBox="0 0 332 154" style="width:110mm;height:auto" role="img" aria-label="Leeres Koordinatensystem, x von 0 bis 150 Stück, y von 0 bis 6000 CHF"><path d="M22 142V10M42 142V10M62 142V10M82 142V10M102 142V10M122 142V10M142 142V10M162 142V10M182 142V10M202 142V10M222 142V10M242 142V10M262 142V10M282 142V10M302 142V10M322 142V10M22 142H322M22 131H322M22 120H322M22 109H322M22 98H322M22 87H322M22 76H322M22 65H322M22 54H322M22 43H322M22 32H322M22 21H322M22 10H322" stroke="#d0d5dd" stroke-width="0.5" fill="none"/><path d="M22 142H329m-4 -2l4 2l-4 2M22 142V3m-2 4l2 -4l2 4" stroke="#374151" stroke-width="0.9" fill="none"/><g font-family="sans-serif" font-size="7" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="1.6"><text x="62" y="150.5" text-anchor="middle">20</text><text x="102" y="150.5" text-anchor="middle">40</text><text x="142" y="150.5" text-anchor="middle">60</text><text x="182" y="150.5" text-anchor="middle">80</text><text x="222" y="150.5" text-anchor="middle">100</text><text x="262" y="150.5" text-anchor="middle">120</text><text x="302" y="150.5" text-anchor="middle">140</text><text x="19" y="122.5" text-anchor="end">1000</text><text x="19" y="100.5" text-anchor="end">2000</text><text x="19" y="78.5" text-anchor="end">3000</text><text x="19" y="56.5" text-anchor="end">4000</text><text x="19" y="34.5" text-anchor="end">5000</text><text x="19" y="12.5" text-anchor="end">6000</text><text x="328" y="138" text-anchor="end">x [Stück]</text><text x="27" y="7">[CHF]</text></g></svg>
+    </div>
+'''
+
+G_LOES_KOSTEN = r'''    <div style="text-align:center;margin:2mm 0">
+      <svg viewBox="0 0 332 154" style="width:110mm;height:auto" role="img" aria-label="Erlösgerade E und Kostengerade K schneiden sich bei (80 | 3200)"><path d="M22 142V10M42 142V10M62 142V10M82 142V10M102 142V10M122 142V10M142 142V10M162 142V10M182 142V10M202 142V10M222 142V10M242 142V10M262 142V10M282 142V10M302 142V10M322 142V10M22 142H322M22 131H322M22 120H322M22 109H322M22 98H322M22 87H322M22 76H322M22 65H322M22 54H322M22 43H322M22 32H322M22 21H322M22 10H322" stroke="#d0d5dd" stroke-width="0.5" fill="none"/><path d="M22 142H329m-4 -2l4 2l-4 2M22 142V3m-2 4l2 -4l2 4" stroke="#374151" stroke-width="0.9" fill="none"/><path d="M22 142L24.5 140.9L27 139.8L29.5 138.7L32 137.6L34.5 136.5L37 135.4L39.5 134.3L42 133.2L44.5 132.1L47 131L49.5 129.9L52 128.8L54.5 127.7L57 126.6L59.5 125.5L62 124.4L64.5 123.3L67 122.2L69.5 121.1L72 120L74.5 118.9L77 117.8L79.5 116.7L82 115.6L84.5 114.5L87 113.4L89.5 112.3L92 111.2L94.5 110.1L97 109L99.5 107.9L102 106.8L104.5 105.7L107 104.6L109.5 103.5L112 102.4L114.5 101.3L117 100.2L119.5 99.1L122 98L124.5 96.9L127 95.8L129.5 94.7L132 93.6L134.5 92.5L137 91.4L139.5 90.3L142 89.2L144.5 88.1L147 87L149.5 85.9L152 84.8L154.5 83.7L157 82.6L159.5 81.5L162 80.4L164.5 79.3L167 78.2L169.5 77.1L172 76L174.5 74.9L177 73.8L179.5 72.7L182 71.6L184.5 70.5L187 69.4L189.5 68.3L192 67.2L194.5 66.1L197 65L199.5 63.9L202 62.8L204.5 61.7L207 60.6L209.5 59.5L212 58.4L214.5 57.3L217 56.2L219.5 55.1L222 54L224.5 52.9L227 51.8L229.5 50.7L232 49.6L234.5 48.5L237 47.4L239.5 46.3L242 45.2L244.5 44.1L247 43L249.5 41.9L252 40.8L254.5 39.7L257 38.6L259.5 37.5L262 36.4L264.5 35.3L267 34.2L269.5 33.1L272 32L274.5 30.9L277 29.8L279.5 28.7L282 27.6L284.5 26.5L287 25.4L289.5 24.3L292 23.2L294.5 22.1L297 21L299.5 19.9L302 18.8L304.5 17.7L307 16.6L309.5 15.5L312 14.4L314.5 13.3L317 12.2L319.5 11.1L322 10" stroke="#1f6b3a" stroke-width="1.3" fill="none" stroke-linejoin="round"/><path d="M22 98L24.5 97.6L27 97.2L29.5 96.8L32 96.3L34.5 95.9L37 95.5L39.5 95.1L42 94.7L44.5 94.3L47 93.9L49.5 93.5L52 93L54.5 92.6L57 92.2L59.5 91.8L62 91.4L64.5 91L67 90.6L69.5 90.2L72 89.8L74.5 89.3L77 88.9L79.5 88.5L82 88.1L84.5 87.7L87 87.3L89.5 86.9L92 86.4L94.5 86L97 85.6L99.5 85.2L102 84.8L104.5 84.4L107 84L109.5 83.6L112 83.1L114.5 82.7L117 82.3L119.5 81.9L122 81.5L124.5 81.1L127 80.7L129.5 80.3L132 79.8L134.5 79.4L137 79L139.5 78.6L142 78.2L144.5 77.8L147 77.4L149.5 77L152 76.5L154.5 76.1L157 75.7L159.5 75.3L162 74.9L164.5 74.5L167 74.1L169.5 73.7L172 73.2L174.5 72.8L177 72.4L179.5 72L182 71.6L184.5 71.2L187 70.8L189.5 70.4L192 69.9L194.5 69.5L197 69.1L199.5 68.7L202 68.3L204.5 67.9L207 67.5L209.5 67.1L212 66.7L214.5 66.2L217 65.8L219.5 65.4L222 65L224.5 64.6L227 64.2L229.5 63.8L232 63.3L234.5 62.9L237 62.5L239.5 62.1L242 61.7L244.5 61.3L247 60.9L249.5 60.5L252 60L254.5 59.6L257 59.2L259.5 58.8L262 58.4L264.5 58L267 57.6L269.5 57.2L272 56.8L274.5 56.3L277 55.9L279.5 55.5L282 55.1L284.5 54.7L287 54.3L289.5 53.9L292 53.4L294.5 53L297 52.6L299.5 52.2L302 51.8L304.5 51.4L307 51L309.5 50.6L312 50.1L314.5 49.7L317 49.3L319.5 48.9L322 48.5" stroke="#1a4f8a" stroke-width="1.3" fill="none" stroke-linejoin="round"/><circle cx="182" cy="71.6" r="2.2" fill="#1c1a17"/><g font-family="sans-serif" font-size="7" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="1.6"><text x="62" y="150.5" text-anchor="middle">20</text><text x="102" y="150.5" text-anchor="middle">40</text><text x="142" y="150.5" text-anchor="middle">60</text><text x="182" y="150.5" text-anchor="middle">80</text><text x="222" y="150.5" text-anchor="middle">100</text><text x="262" y="150.5" text-anchor="middle">120</text><text x="302" y="150.5" text-anchor="middle">140</text><text x="19" y="122.5" text-anchor="end">1000</text><text x="19" y="100.5" text-anchor="end">2000</text><text x="19" y="78.5" text-anchor="end">3000</text><text x="19" y="56.5" text-anchor="end">4000</text><text x="19" y="34.5" text-anchor="end">5000</text><text x="19" y="12.5" text-anchor="end">6000</text><text x="328" y="138" text-anchor="end">x [Stück]</text><text x="27" y="7">[CHF]</text></g><text x="266" y="26" font-family="sans-serif" font-size="8" font-weight="700" fill="#1f6b3a">E</text><text x="294" y="65" font-family="sans-serif" font-size="8" font-weight="700" fill="#1a4f8a">K</text><text x="188" y="80" font-family="sans-serif" font-size="8" font-weight="700" fill="#1c1a17">(80 | 3200)</text></svg>
+    </div>
+'''
+
+G_RASTER_EXP = r'''    <div style="text-align:center;margin:2mm 0">
+      <svg viewBox="0 0 206 166" style="width:80mm;height:auto" role="img" aria-label="Leeres Koordinatensystem, x von −2 bis 5, y von 0 bis 32"><path d="M14 154V10M40 154V10M66 154V10M92 154V10M118 154V10M144 154V10M170 154V10M196 154V10M14 154H196M14 136H196M14 118H196M14 100H196M14 82H196M14 64H196M14 46H196M14 28H196M14 10H196" stroke="#d0d5dd" stroke-width="0.5" fill="none"/><path d="M14 154H203m-4 -2l4 2l-4 2M66 154V3m-2 4l2 -4l2 4" stroke="#374151" stroke-width="0.9" fill="none"/><g font-family="sans-serif" font-size="7" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="1.6"><text x="14" y="162.5" text-anchor="middle">−2</text><text x="40" y="162.5" text-anchor="middle">−1</text><text x="92" y="162.5" text-anchor="middle">1</text><text x="118" y="162.5" text-anchor="middle">2</text><text x="144" y="162.5" text-anchor="middle">3</text><text x="170" y="162.5" text-anchor="middle">4</text><text x="63" y="120.5" text-anchor="end">8</text><text x="63" y="84.5" text-anchor="end">16</text><text x="63" y="48.5" text-anchor="end">24</text><text x="63" y="12.5" text-anchor="end">32</text><text x="202" y="150" text-anchor="end">x</text><text x="71" y="7">y</text></g></svg>
+    </div>
+'''
+
+G_LOES_EXP = r'''    <div style="text-align:center;margin:2mm 0">
+      <svg viewBox="0 0 206 166" style="width:80mm;height:auto" role="img" aria-label="Parabel und Exponentialkurve schneiden sich bei etwa −0.77, bei 2 und bei 4"><path d="M14 154V10M40 154V10M66 154V10M92 154V10M118 154V10M144 154V10M170 154V10M196 154V10M14 154H196M14 136H196M14 118H196M14 100H196M14 82H196M14 64H196M14 46H196M14 28H196M14 10H196" stroke="#d0d5dd" stroke-width="0.5" fill="none"/><path d="M14 154H203m-4 -2l4 2l-4 2M66 154V3m-2 4l2 -4l2 4" stroke="#374151" stroke-width="0.9" fill="none"/><path d="M14 136L15.5 137L17 138L18.6 139L20.1 140L21.6 140.9L23.1 141.7L24.6 142.6L26.1 143.4L27.6 144.2L29.2 145L30.7 145.7L32.2 146.4L33.7 147.1L35.2 147.7L36.8 148.3L38.3 148.9L39.8 149.4L41.3 149.9L42.8 150.4L44.3 150.9L45.9 151.3L47.4 151.7L48.9 152L50.4 152.4L51.9 152.7L53.4 152.9L54.9 153.2L56.5 153.4L58 153.6L59.5 153.7L61 153.8L62.5 153.9L64.1 154L65.6 154L67.1 154L68.6 154L70.1 153.9L71.6 153.8L73.2 153.7L74.7 153.5L76.2 153.3L77.7 153.1L79.2 152.8L80.7 152.6L82.2 152.2L83.8 151.9L85.3 151.5L86.8 151.1L88.3 150.7L89.8 150.2L91.4 149.7L92.9 149.2L94.4 148.6L95.9 148L97.4 147.4L98.9 146.8L100.5 146.1L102 145.4L103.5 144.6L105 143.9L106.5 143.1L108 142.2L109.5 141.4L111.1 140.5L112.6 139.6L114.1 138.6L115.6 137.6L117.1 136.6L118.7 135.5L120.2 134.5L121.7 133.4L123.2 132.2L124.7 131L126.2 129.8L127.8 128.6L129.3 127.4L130.8 126.1L132.3 124.7L133.8 123.4L135.3 122L136.8 120.6L138.4 119.1L139.9 117.7L141.4 116.2L142.9 114.6L144.4 113L146 111.4L147.5 109.8L149 108.2L150.5 106.5L152 104.7L153.5 103L155 101.2L156.6 99.4L158.1 97.6L159.6 95.7L161.1 93.8L162.6 91.8L164.2 89.9L165.7 87.9L167.2 85.8L168.7 83.8L170.2 81.7L171.7 79.6L173.2 77.4L174.8 75.2L176.3 73L177.8 70.8L179.3 68.5L180.8 66.2L182.3 63.9L183.9 61.5L185.4 59.1L186.9 56.7L188.4 54.2L189.9 51.8L191.5 49.2L193 46.7L194.5 44.1L196 41.5" stroke="#1a4f8a" stroke-width="1.3" fill="none" stroke-linejoin="round"/><path d="M14 152.9L15.5 152.8L17 152.8L18.6 152.7L20.1 152.7L21.6 152.6L23.1 152.6L24.6 152.5L26.1 152.4L27.6 152.4L29.2 152.3L30.7 152.2L32.2 152.2L33.7 152.1L35.2 152L36.8 151.9L38.3 151.9L39.8 151.8L41.3 151.7L42.8 151.6L44.3 151.5L45.9 151.4L47.4 151.3L48.9 151.1L50.4 151L51.9 150.9L53.4 150.8L54.9 150.6L56.5 150.5L58 150.4L59.5 150.2L61 150.1L62.5 149.9L64.1 149.7L65.6 149.6L67.1 149.4L68.6 149.2L70.1 149L71.6 148.8L73.2 148.6L74.7 148.3L76.2 148.1L77.7 147.9L79.2 147.6L80.7 147.3L82.2 147.1L83.8 146.8L85.3 146.5L86.8 146.2L88.3 145.8L89.8 145.5L91.4 145.2L92.9 144.8L94.4 144.4L95.9 144L97.4 143.6L98.9 143.2L100.5 142.7L102 142.3L103.5 141.8L105 141.3L106.5 140.7L108 140.2L109.5 139.6L111.1 139L112.6 138.4L114.1 137.8L115.6 137.1L117.1 136.4L118.7 135.7L120.2 134.9L121.7 134.1L123.2 133.3L124.7 132.5L126.2 131.6L127.8 130.7L129.3 129.7L130.8 128.7L132.3 127.6L133.8 126.6L135.3 125.4L136.8 124.2L138.4 123L139.9 121.7L141.4 120.4L142.9 119L144.4 117.6L146 116.1L147.5 114.5L149 112.9L150.5 111.2L152 109.4L153.5 107.6L155 105.7L156.6 103.7L158.1 101.6L159.6 99.4L161.1 97.2L162.6 94.8L164.2 92.4L165.7 89.9L167.2 87.2L168.7 84.5L170.2 81.6L171.7 78.6L173.2 75.5L174.8 72.2L176.3 68.9L177.8 65.4L179.3 61.7L180.8 57.9L182.3 53.9L183.9 49.8L185.4 45.5L186.9 41L188.4 36.4L189.9 31.5L191.5 26.4L193 21.2L194.5 15.7L196 10" stroke="#1f6b3a" stroke-width="1.3" fill="none" stroke-linejoin="round"/><circle cx="46.1" cy="151.4" r="2.2" fill="#1c1a17"/><circle cx="118" cy="136" r="2.2" fill="#1c1a17"/><circle cx="170" cy="82" r="2.2" fill="#1c1a17"/><g font-family="sans-serif" font-size="7" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="1.6"><text x="14" y="162.5" text-anchor="middle">−2</text><text x="40" y="162.5" text-anchor="middle">−1</text><text x="92" y="162.5" text-anchor="middle">1</text><text x="118" y="162.5" text-anchor="middle">2</text><text x="144" y="162.5" text-anchor="middle">3</text><text x="170" y="162.5" text-anchor="middle">4</text><text x="63" y="120.5" text-anchor="end">8</text><text x="63" y="84.5" text-anchor="end">16</text><text x="63" y="48.5" text-anchor="end">24</text><text x="63" y="12.5" text-anchor="end">32</text><text x="202" y="150" text-anchor="end">x</text><text x="71" y="7">y</text></g><text x="158" y="64" font-family="sans-serif" font-size="8" font-weight="700" fill="#1f6b3a">2ˣ</text><text x="190" y="62" font-family="sans-serif" font-size="8" font-weight="700" fill="#1a4f8a">x²</text></svg>
+    </div>
+'''
+
 G_TDS = (
-    A_TDS_INTRO
+    A_TDS_INTRO.replace('Promath.', 'Promath, kein Taschenrechner.').replace('ca. 45 Minuten', 'ca. 50 Minuten')
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
     + aufg(1, 'Transformationsschema vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
     <div class="lueckentext">
       In \( y = a \cdot f(x-u) + v \) verschiebt \(u\) den Graphen in <span class="lueck"></span>-Richtung,<br>
-      \(v\) in <span class="lueck"></span>-Richtung, \(|a|\) <span class="lueck"></span> in \(y\)-Richtung,<br>
-      und \( a < 0 \) spiegelt an der <span class="lueck"></span>.
+      \(v\) in <span class="lueck"></span>-Richtung, \(|a| > 1\) <span class="lueck"></span> in \(y\)-Richtung,<br>
+      und \( a < 0 \) spiegelt an der <span class="lueck"></span>. In \( y = f(2x) \) wird der Graph<br>
+      in \(x\)-Richtung auf die <span class="lueck"></span> gestaucht.
     </div>''')
     + aufg(2, 'Definitionsmengen der Grundfunktionen', 1, r'''    <p>Gib die Definitionsmenge an:</p>
     <p>(a) \( y = \sqrt{x} \) &nbsp;&nbsp; (b) \( y = \dfrac{1}{x} \) &nbsp;&nbsp; (c) \( y = \ln x \)</p>
 ''' + LINS)
-    + aufg(3, 'Markante Punkte', 1, r'''    <p>Durch welchen Punkt laufen <em>alle</em> Kurven der Familie?</p>
-    <p>(a) \( y = a^x \) &nbsp;&nbsp; (b) \( y = \log_a x \) &nbsp;&nbsp; (c) \( y = x^n \) (\(n\) ungerade)</p>
+    + aufg(3, 'Markante Punkte', 1, r'''    <p>Durch welche Punkte laufen <em>alle</em> Kurven der Familie?</p>
+    <p>(a) \( y = a^x \) &nbsp;&nbsp; (b) \( y = \log_a x \) &nbsp;&nbsp; (c) \( y = x^n \) mit \( n = 1, 3, 5, \ldots \)</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Transformationen</div>\n'
     + aufg(4, 'Scheitel ablesen', 1, r'''    <p>Gib den Scheitelpunkt von \( y = 3(x+2)^2 - 7 \) an.</p>
 ''' + LINS)
-    + aufg(5, 'Gleichung aus Beschreibung', 2, r'''    <p>Die Normalparabel wird um \(1\) nach rechts und \(4\) nach unten verschoben.
+    + aufg(5, 'Gleichung aus Beschreibung', 2, r'''    <p>Die Normalparabel wird um \(3\) nach rechts und um \(1\) nach unten verschoben.
     Gib die Funktionsgleichung an und berechne die Nullstellen.</p>
-''' + LINS)
-    + aufg(6, 'Spiegelungen unterscheiden', 2, r'''    <p>Was bewirkt jeweils die Umformung am Graphen von \( y = f(x) \)?</p>
-    <p>(a) \( y = -f(x) \) &nbsp;&nbsp;&nbsp; (b) \( y = f(-x) \)</p>
-''' + LINS)
+''' + G_LINS[5])
+    + aufg(6, 'Transformationen in der Gleichung', 2, r'''    <p>Gegeben ist \( f(x) = x^2 + 2x \). Beschreibe, was mit dem Graphen geschieht, und gib die Gleichung
+    ausmultipliziert an.</p>
+    <p>(a) \( y = -f(x) \) &nbsp;&nbsp;&nbsp; (b) \( y = f(-x) \) &nbsp;&nbsp;&nbsp; (c) \( y = f(x-1) \)</p>
+''' + G_LINS[6])
+    + aufg(7, 'Gleichung aus dem Graphen', 2, r'''    <p>Bestimme die Funktionsgleichungen. Die markierten Punkte liegen auf Gitterpunkten, die Asymptoten sind gestrichelt.</p>
+    <p>(a) \( y = \dfrac{a}{x-u} + v \) &nbsp;&nbsp;&nbsp; (b) \( y = 2^{\,x-u} + v \)</p>
+''' + G_BILD_TEST + G_LINS[5])
     + '  <div class="gruppe-titel">Schnittpunkte und Ungleichungen</div>\n'
-    + aufg(7, 'Schnittpunkt zweier Geraden', 2, r'''    <p>Berechne den Schnittpunkt von \( y = x + 2 \) und \( y = 3x - 4 \).</p>
-''' + LINS)
-    + aufg(8, 'Gerade schneidet Parabel', 2, r'''    <p>Berechne die Schnittstellen von \( f(x) = x^2 \) und \( g(x) = 2x + 3 \).</p>
-''' + LINS)
-    + aufg(9, 'Ungleichung grafisch', 2, r'''    <p>Für welche \(x\) gilt \( x^2 < 4 \)? Argumentiere am Graphen der Normalparabel
-    und der Geraden \( y = 4 \).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Nullstellen und Extremwerte</div>\n'
-    + aufg(10, 'Nullstellen einer verschobenen Parabel', 2, r'''    <p>Berechne die Nullstellen von \( y = (x+2)^2 - 9 \).</p>
-''' + LINS)
-    + aufg(11, 'Extremwertaufgabe', 3, r'''    <p>Ein Rechteck hat den Umfang \(40\) cm. Welche Seitenlängen maximieren den
-    Flächeninhalt? Stelle die Zielfunktion auf und nutze die Scheitelform.</p>
-''' + LINS)
-    + aufg(12, 'Monotonie-Argument', 3, r'''    <p>Begründe ohne Rechnung, dass die Gleichung \( 3^x = -1 \) keine Lösung hat —
-    und dass \( 3^x = 5 - x \) genau eine hat.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p>\(u\): <strong>\(x\)</strong>-Richtung · \(v\): <strong>\(y\)</strong>-Richtung ·
-    \(|a|\): <strong>streckt/staucht</strong> · \(a < 0\): Spiegelung an der <strong>\(x\)-Achse</strong>.</p>''')
-    + loes(2, r'''    <p>(a) \( D = \mathbb{R}_0^+ \) · (b) \( D = \mathbb{R} \setminus \{0\} \) ·
-    (c) \( D = \mathbb{R}^+ \).</p>''')
-    + loes(3, r'''    <p>(a) \( (0 \mid 1) \), denn \( a^0 = 1 \) · (b) \( (1 \mid 0) \), denn \( \log_a 1 = 0 \) ·
-    (c) \( (0 \mid 0) \), \( (1 \mid 1) \) und \( (-1 \mid -1) \).</p>''')
+    + aufg(8, 'Schnittpunkt zweier Geraden', 2, r'''    <p>Berechne den Schnittpunkt von \( y = x + 2 \) und \( y = 3x - 4 \).</p>
+''' + G_LINS[4])
+    + aufg(9, 'Gerade schneidet Parabel', 2, r'''    <p>Berechne die Schnittpunkte von \( f(x) = x^2 \) und \( g(x) = 2x + 3 \).</p>
+''' + G_LINS[6])
+    + aufg(10, 'Ungleichung grafisch', 2, r'''    <p>Für welche \(x\) gilt \( x^2 < 4 \)? Zeichne die Normalparabel und die Gerade \( y = 4 \) ein
+    und lies die Lösungsmenge ab.</p>
+''' + G_RASTER_TEST + LINS)
+    + '  <div class="gruppe-titel">Extremwerte und Anzahl Lösungen</div>\n'
+    + aufg(11, 'Extremwertaufgabe', 3, r'''    <p>In einem rechtwinkligen Dreieck sind die beiden Katheten zusammen \(14\) cm lang. Wie lang müssen sie
+    sein, damit der Flächeninhalt möglichst gross wird? Stelle die Zielfunktion auf und nutze die Scheitelform.</p>
+''' + G_LINS[7])
+    + aufg(12, 'Monotonie-Argument', 3, r'''    <p>Begründe am Verlauf der Graphen, dass die Gleichung \( 3^x = -1 \) keine Lösung hat und dass
+    \( 3^x = 5 - x \) genau eine hat.</p>
+''' + G_LINS[5])
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p>\(u\): <strong>\(x\)</strong>-Richtung, \(v\): <strong>\(y\)</strong>-Richtung, \(|a| > 1\)
+    <strong>streckt</strong>, \(a < 0\): Spiegelung an der <strong>\(x\)-Achse</strong>, \( f(2x) \): auf die <strong>Hälfte</strong>.</p>''')
+    + loes(2, r'''    <p>(a) \( D = \mathbb{R}_0^+ \) &nbsp; (b) \( D = \mathbb{R} \setminus \{0\} \) &nbsp;
+    (c) \( D = \mathbb{R}^+ \)</p>''')
+    + loes(3, r'''    <p>(a) \( (0 \mid 1) \), denn \( a^0 = 1 \) &nbsp; (b) \( (1 \mid 0) \), denn \( \log_a 1 = 0 \) &nbsp;
+    (c) \( (0 \mid 0) \), \( (1 \mid 1) \) und \( (-1 \mid -1) \)</p>''')
     + loes(4, r'''    <p>\( x + 2 = x - (-2) \), also \( S = (-2 \mid -7) \).</p>''')
-    + loes(5, r'''    <p>\( y = (x-1)^2 - 4 \). Nullstellen: \( (x-1)^2 = 4 \Rightarrow x - 1 = \pm 2
-    \Rightarrow x_1 = -1,\ x_2 = 3 \).</p>''')
-    + loes(6, r'''    <p>(a) Spiegelung an der <strong>\(x\)-Achse</strong> (alle Funktionswerte wechseln das
-    Vorzeichen) · (b) Spiegelung an der <strong>\(y\)-Achse</strong> (der Graph wird seitenverkehrt).</p>''')
-    + loes(7, r'''    <p>\( x + 2 = 3x - 4 \Rightarrow 2x = 6 \Rightarrow x = 3 \); \( y = 5 \):
+    + loes(5, r'''    <p>\( y = (x-3)^2 - 1 \). Nullstellen: \( (x-3)^2 = 1 \), also \( x - 3 = \pm 1 \) und
+    \( x_1 = 2,\ x_2 = 4 \).</p>''')
+    + loes(6, r'''    <p>(a) Spiegelung an der \(x\)-Achse: \( y = -x^2 - 2x \)</p>
+    <p>(b) Spiegelung an der \(y\)-Achse: \( y = (-x)^2 + 2(-x) = x^2 - 2x \)</p>
+    <p>(c) Verschiebung um \(1\) nach rechts: \( y = (x-1)^2 + 2(x-1) = x^2 - 1 \)</p>''')
+    + loes(7, r'''    <p>(a) Asymptoten \( x = -2 \) und \( y = 1 \), also \( u = -2 \) und \( v = 1 \). Der Punkt \( (0 \mid -1) \)
+    gibt \( -1 = \tfrac{a}{2} + 1 \), also \( a = -4 \): \( y = -\dfrac{4}{x+2} + 1 \).</p>
+    <p>(b) Asymptote \( y = -3 \), also \( v = -3 \). Der Punkt \( (0 \mid -1) \) gibt \( -1 = 2^{-u} - 3 \), also \( 2^{-u} = 2 \) und
+    \( u = -1 \): \( y = 2^{\,x+1} - 3 \). Kontrolle: \( x = 1 \) gibt \( 4 - 3 = 1 \) ✓</p>''')
+    + loes(8, r'''    <p>\( x + 2 = 3x - 4 \), also \( 2x = 6 \) und \( x = 3 \). Einsetzen gibt \( y = 5 \):
     \( S = (3 \mid 5) \).</p>''')
-    + loes(8, r'''    <p>\( x^2 = 2x + 3 \Rightarrow x^2 - 2x - 3 = 0 \Rightarrow (x+1)(x-3) = 0
-    \Rightarrow x_1 = -1,\ x_2 = 3 \).</p>''')
-    + loes(9, r'''    <p>Die Parabel liegt zwischen den Schnittstellen \( \pm 2 \) unterhalb der Geraden:
-    \( L = \{x \mid -2 < x < 2\} \) — Randpunkte ausgeschlossen (striktes «kleiner»).</p>''')
-    + loes(10, r'''    <p>\( (x+2)^2 = 9 \Rightarrow x + 2 = \pm 3 \Rightarrow x_1 = -5,\ x_2 = 1 \).</p>''')
-    + loes(11, r'''    <p>Nebenbedingung \( 2x + 2y = 40 \Rightarrow y = 20 - x \). Zielfunktion
-    \( A(x) = x(20-x) = -(x-10)^2 + 100 \) — Maximum bei \( x = y = 10 \) cm, \( A = 100\ \text{cm}^2 \):
-    Das Quadrat ist das flächengrösste Rechteck bei festem Umfang.</p>''')
-    + loes(12, r'''    <p>\( 3^x > 0 \) für alle \(x\) — die Kurve erreicht \(-1\) nie. Bei \( 3^x = 5 - x \)
-    ist die linke Seite streng steigend, die rechte streng fallend: höchstens ein Schnitt; da
-    für \( x = 0 \) die Gerade oben liegt (\(1 < 5\)) und für \( x = 2 \) die Exponentialkurve
-    (\(9 > 3\)), gibt es genau eine Lösung dazwischen.</p>''')
+    + loes(9, r'''    <p>\( x^2 = 2x + 3 \), also \( x^2 - 2x - 3 = 0 \) und \( (x+1)(x-3) = 0 \). Die Schnittstellen sind
+    \( x_1 = -1 \) und \( x_2 = 3 \), die Schnittpunkte \( S_1 = (-1 \mid 1) \) und \( S_2 = (3 \mid 9) \).</p>''')
+    + loes(10, r'''    <p>Die Parabel trifft die Gerade bei \( x = -2 \) und \( x = 2 \). Dazwischen liegt sie unterhalb:
+    \( L = \{x \mid -2 < x < 2\} = \, ]{-2};\, 2[ \). Die Randpunkte gehören nicht dazu, weil «kleiner» verlangt ist.</p>''')
+    + loes(11, r'''    <p>Katheten \(x\) und \( 14 - x \) mit \( 0 < x < 14 \). Zielfunktion:
+    \( A(x) = \tfrac{1}{2}x(14 - x) = -\tfrac{1}{2}x^2 + 7x = -\tfrac{1}{2}(x-7)^2 + 24.5 \).</p>
+    <p>Das Maximum liegt bei \( x = 7 \): Beide Katheten sind \(7\) cm lang, der Flächeninhalt ist \( 24.5\ \text{cm}^2 \).</p>''')
+    + loes(12, r'''    <p>\( 3^x > 0 \) für alle \(x\), die Kurve erreicht \(-1\) nie. Bei \( 3^x = 5 - x \)
+    ist die linke Seite streng steigend, die rechte streng fallend: höchstens ein Schnittpunkt. Bei
+    \( x = 0 \) liegt die Gerade oben (\(5 > 1\)), bei \( x = 2 \) die Exponentialkurve
+    (\(9 > 3\)). Dazwischen liegt also genau eine Lösung.</p>''')
 )
 
 G_SERIE = (
@@ -2276,7 +2326,7 @@ G_SERIE = (
     <div class="block-titel">📘 Hinweise</div>
     <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
     geordnet. Die Musterlösungen folgen am Ende des Dokuments. Alle Graphen mit beschrifteten Achsen
-    (Grösse und Einheit) skizzieren.</p>
+    (Grösse und Einheit) skizzieren. Taschenrechner erlaubt.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
@@ -2286,8 +2336,8 @@ G_SERIE = (
       <tr><td class="nr">1</td><td>Architektur</td><td>Brückenbogen</td><td class="s">●●○</td></tr>
       <tr><td class="nr">2</td><td>Sport / Physik</td><td>Ballwurf</td><td class="s">●●○</td></tr>
       <tr><td class="nr">3</td><td>Betriebswirtschaft</td><td>Break-even-Analyse</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Bauplanung</td><td>Fensterrahmen</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Energie</td><td>Stromtarife vergleichen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">4</td><td>Verpackung</td><td>Offene Kiste</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Umwelt</td><td>Pegelstand am Bach</td><td class="s">●●●</td></tr>
       <tr><td class="nr">6</td><td>Mathematik</td><td>Parabel trifft Exponentialkurve</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
@@ -2298,73 +2348,76 @@ G_SERIE = (
     <p>(a) Wie hoch ist der Bogen in der Mitte, und wie breit ist er am Boden (\(y = 0\))?</p>
     <p>(b) Ein Lastwagen ist \(3\) m hoch. Wie breit ist die Durchfahrt auf dieser Höhe?</p>
     <p>(c) Formuliere Teilaufgabe (b) als Gleichung und als Ungleichung.</p>
-''' + LINS4, tag='Architektur')
-    + aufg(2, 'Ballwurf', 2, r'''    <p>Die Flugbahn eines Balls: \( h(x) = -0.05\,x^2 + x + 2 \) (\(h\): Höhe in m,
+''' + G_LINS[7], tag='Architektur')
+    + aufg(2, 'Ballwurf', 2, r'''    <p>Die Flugbahn eines Balls ist näherungsweise \( h(x) = -0.05\,x^2 + x + 2 \) (\(h\): Höhe in m,
     \(x\): horizontale Entfernung in m).</p>
     <p>(a) Aus welcher Höhe wird der Ball abgeworfen?</p>
-    <p>(b) Bestimme den höchsten Punkt der Flugbahn (Scheitelform!).</p>
+    <p>(b) Bestimme den höchsten Punkt der Flugbahn mit der Scheitelform.</p>
     <p>(c) In welcher Entfernung landet der Ball (\(h = 0\))?</p>
-''' + LINS4, tag='Sport / Physik')
+''' + G_LINS[7], tag='Sport / Physik')
     + aufg(3, 'Break-even-Analyse', 2, r'''    <p>Ein Kleinbetrieb produziert Werkstücke: Fixkosten \(2000\) CHF, variable Kosten
     \(15\) CHF/Stück, Verkaufspreis \(40\) CHF/Stück. Also \( K(x) = 2000 + 15x \) und
     \( E(x) = 40x \).</p>
-    <p>(a) Zeichne beide Graphen in ein Koordinatensystem (bis \(x = 150\)).</p>
+    <p>(a) Zeichne beide Graphen in das Koordinatensystem.</p>
     <p>(b) Berechne den Break-even-Punkt (\(E = K\)).</p>
     <p>(c) Interpretiere die Bereiche links und rechts davon als Ungleichung.</p>
-''' + LINS4, tag='Betriebswirtschaft')
-    + aufg(4, 'Fensterrahmen', 3, r'''    <p>Für ein rechteckiges Fenster stehen \(6\) m Rahmenprofil zur Verfügung (alle vier
-    Seiten).</p>
-    <p>(a) Stelle die Zielfunktion \( A(x) \) für die Glasfläche auf (\(x\): Breite).</p>
-    <p>(b) Bestimme die Masse mit maximaler Fläche über die Scheitelform.</p>
-    <p>(c) Welche geometrische Form ergibt sich — und wäre das Ergebnis anders, wenn eine
-    Seite (z.B. an einer Mauer) kein Profil bräuchte?</p>
-''' + LINS4, tag='Bauplanung')
-    + aufg(5, 'Stromtarife vergleichen', 3, r'''    <p>Zwei Stromtarife: Grundtarif \( G(x) = 120 + 0.18x \) (Grundgebühr plus
-    18 Rp./kWh) und Pauschaltarif \( P(x) = 0.30x \) (30 Rp./kWh, keine Grundgebühr);
-    \(x\) in kWh pro Jahr, Kosten in CHF.</p>
-    <p>(a) Bei welchem Jahresverbrauch kosten beide gleich viel?</p>
-    <p>(b) Formuliere als Ungleichung: Für wen lohnt sich der Pauschaltarif?</p>
-    <p>(c) Ein Haushalt verbraucht \(3500\) kWh. Welcher Tarif ist günstiger, und um wie viel?</p>
-''' + LINS4, tag='Energie')
+''' + G_RASTER_KOSTEN + G_LINS[6], tag='Betriebswirtschaft')
+    + aufg(4, 'Offene Kiste', 3, r'''    <p>Eine oben offene Kiste mit quadratischem Boden soll \(50\ \text{dm}^3\) fassen. Die Seitenlänge
+    des Bodens ist \(x\), die Höhe \(h\) (beide in dm). Gesucht ist die Kiste mit der kleinsten Materialfläche.</p>
+    <p>(a) Stelle die Nebenbedingung auf und zeige, dass für die Materialfläche \( O(x) = x^2 + \dfrac{200}{x} \) gilt.</p>
+    <p>(b) Warum hilft die Scheitelform nicht? Berechne \( O(x) \) mit der Tabellenfunktion des Rechners für
+    \( x = 3, 4, 5, 6 \) und grenze die Stelle mit der Schrittweite \(0.1\) weiter ein.</p>
+    <p>(c) Gib die Masse der Kiste und die Materialfläche an, auf \(0.1\) gerundet.</p>
+''' + G_LINS[7], tag='Verpackung')
+    + aufg(5, 'Pegelstand am Bach', 3, r'''    <p>Nach einem Gewitter steigt der Pegel eines Bachs und sinkt danach wieder. Bei der Messstation A
+    beschreibt ihn die Funktion \( p(t) \) (\(t\) in h, \(p\) in m). Vor und lange nach dem Gewitter liegt der Pegel bei
+    \(0.6\) m, der Höchstpunkt des Graphen ist \( (4 \mid 1.8) \). Weiter unten, bei Station B, gilt
+    \( q(t) = 0.5 \cdot p(t-3) + 0.4 \).</p>
+    <p>(a) Wann wird bei B der Höchststand erreicht, und wie hoch ist er?</p>
+    <p>(b) Welcher Pegel stellt sich bei B lange nach dem Gewitter ein?</p>
+    <p>(c) Was bedeuten die Zahlen \(3\), \(0.5\) und \(0.4\) für den Pegel bei B im Vergleich zu A?</p>
+    <p>(d) Bei Station C verläuft alles wie bei A, aber \(1\) Stunde früher und \(0.2\) m höher. Gib die Gleichung
+    von \( r(t) \) und den Höchstpunkt an.</p>
+''' + G_LINS[7], tag='Umwelt')
     + aufg(6, 'Parabel trifft Exponentialkurve', 3, r'''    <p>Betrachte die Gleichung \( x^2 = 2^x \).</p>
     <p>(a) Skizziere beide Graphen im Intervall \( -2 \leq x \leq 5 \).</p>
     <p>(b) Finde durch Probieren zwei ganzzahlige Lösungen.</p>
     <p>(c) Der Skizze nach gibt es noch eine dritte Lösung. Wo ungefähr liegt sie, und
     warum kann sie nicht ganzzahlig sein?</p>
-''' + LINS4, tag='Mathematik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) Mitte: \( y(0) = 4 \) m. Boden: \( 4 - 0.1x^2 = 0 \Rightarrow x = \pm\sqrt{40}
-    \approx \pm 6.32 \) — Breite \( \approx 12.6 \) m.</p>
-    <p>(b) \( 4 - 0.1x^2 = 3 \Rightarrow x^2 = 10 \Rightarrow x = \pm\sqrt{10} \approx \pm 3.16 \) —
-    Durchfahrtsbreite \( \approx 6.3 \) m.</p>
-    <p>(c) Gleichung: \( 4 - 0.1x^2 = 3 \) (Grenzfall). Ungleichung: \( 4 - 0.1x^2 > 3 \) —
-    dort ist der Bogen höher als der Lastwagen: \( -\sqrt{10} < x < \sqrt{10} \).</p>''')
+''' + G_RASTER_EXP + G_LINS[6], tag='Mathematik')
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) Mitte: \( y(0) = 4 \) m. Boden: \( 4 - 0.1x^2 = 0 \) gibt \( x = \pm\sqrt{40}
+    \approx \pm 6.32 \). Die Breite ist \( 2\sqrt{40} \approx 12.6 \) m.</p>
+    <p>(b) \( 4 - 0.1x^2 = 3 \) gibt \( x^2 = 10 \) und \( x = \pm\sqrt{10} \approx \pm 3.16 \).
+    Die Durchfahrtsbreite ist \( 2\sqrt{10} \approx 6.3 \) m.</p>
+    <p>(c) Gleichung: \( 4 - 0.1x^2 = 3 \) (Grenzfall). Ungleichung: \( 4 - 0.1x^2 \geq 3 \), dort ist der Bogen
+    mindestens so hoch wie der Lastwagen: \( -\sqrt{10} \leq x \leq \sqrt{10} \).</p>''')
     + loes(2, r'''    <p>(a) \( h(0) = 2 \) m.</p>
-    <p>(b) \( h(x) = -0.05(x^2 - 20x) + 2 = -0.05(x-10)^2 + 7 \) — Hochpunkt \( (10 \mid 7) \):
-    nach \(10\) m Distanz, \(7\) m Höhe.</p>
-    <p>(c) \( -0.05x^2 + x + 2 = 0 \Rightarrow x^2 - 20x - 40 = 0 \Rightarrow
-    x = 10 + \sqrt{140} \approx 21.8 \) m (negative Lösung entfällt).</p>''')
-    + loes(3, r'''    <p>(b) \( 40x = 2000 + 15x \Rightarrow 25x = 2000 \Rightarrow x = 80 \) Stück
-    (Kosten = Erlös = \(3200\) CHF).</p>
-    <p>(c) Für \( x < 80 \) gilt \( E(x) < K(x) \) — Verlustzone (Erlösgerade unterhalb);
-    für \( x > 80 \) gilt \( E(x) > K(x) \) — Gewinnzone.</p>''')
-    + loes(4, r'''    <p>(a) Nebenbedingung \( 2x + 2y = 6 \Rightarrow y = 3 - x \);
-    \( A(x) = x(3-x) \) mit \( 0 < x < 3 \).</p>
-    <p>(b) \( A(x) = -(x-1.5)^2 + 2.25 \) — Maximum bei \( x = y = 1.5 \) m,
-    \( A = 2.25\ \text{m}^2 \).</p>
-    <p>(c) Ein <strong>Quadrat</strong>. Mit einer profillosen Seite (Nebenbedingung
-    \( 2x + y = 6 \)) wäre das Optimum ein Rechteck mit \( y = 2x \) — wie beim Weide-Beispiel
-    auf der Themenseite.</p>''')
-    + loes(5, r'''    <p>(a) \( 120 + 0.18x = 0.30x \Rightarrow 0.12x = 120 \Rightarrow x = 1000 \) kWh
-    (beide \(300\) CHF).</p>
-    <p>(b) \( P(x) < G(x) \Leftrightarrow x < 1000 \) — der Pauschaltarif lohnt sich für
-    <em>Wenigverbraucher</em>.</p>
-    <p>(c) \( G(3500) = 120 + 630 = 750 \) CHF, \( P(3500) = 1050 \) CHF — der Grundtarif ist
-    \(300\) CHF günstiger.</p>''')
-    + loes(6, r'''    <p>(b) \( x = 2 \): \( 4 = 4 \) ✓ und \( x = 4 \): \( 16 = 16 \) ✓.</p>
-    <p>(c) Links der \(y\)-Achse: Die Parabel steigt (nach links), die Exponentialkurve fällt
-    gegen \(0\) — ein Schnitt bei \( x \approx -0.77 \). Für ganzzahlige negative \(x\) ist
-    \( x^2 \geq 1 \), aber \( 2^x \leq \tfrac{1}{2} \) — Gleichheit unmöglich, die Lösung liegt
+    <p>(b) \( h(x) = -0.05(x^2 - 20x) + 2 = -0.05(x-10)^2 + 7 \). Der Hochpunkt ist \( (10 \mid 7) \):
+    nach \(10\) m Entfernung, auf \(7\) m Höhe.</p>
+    <p>(c) \( -0.05x^2 + x + 2 = 0 \), mit \(-20\) multipliziert \( x^2 - 20x - 40 = 0 \), also
+    \( x = 10 + \sqrt{140} \approx 21.8 \) m (die negative Lösung entfällt).</p>''')
+    + loes(3, r'''    <p>(a)</p>
+''' + G_LOES_KOSTEN + r'''    <p>(b) \( 40x = 2000 + 15x \), also \( 25x = 2000 \) und \( x = 80 \) Stück. Kosten und Erlös
+    betragen dann je \(3200\) CHF.</p>
+    <p>(c) Für \( x < 80 \) gilt \( E(x) < K(x) \): Verlust, die Erlösgerade liegt unterhalb.
+    Für \( x > 80 \) gilt \( E(x) > K(x) \): Gewinn.</p>''')
+    + loes(4, r'''    <p>(a) Nebenbedingung: \( x^2 \cdot h = 50 \), also \( h = \tfrac{50}{x^2} \). Boden und vier Seitenwände:</p>
+    <p>\( O = x^2 + 4xh = x^2 + 4x \cdot \dfrac{50}{x^2} = x^2 + \dfrac{200}{x} \) mit \( x > 0 \).</p>
+    <p>(b) \( O(x) \) ist keine quadratische Funktion, der Graph ist keine Parabel. \( O(3) \approx 75.7 \), \( O(4) = 66 \),
+    \( O(5) = 65 \), \( O(6) \approx 69.3 \): Das Minimum liegt zwischen \(4\) und \(6\). Mit der Schrittweite \(0.1\):
+    \( O(4.5) \approx 64.69 \), \( O(4.6) \approx 64.638 \), \( O(4.7) \approx 64.643 \). Der kleinste Wert steht bei \( x = 4.6 \).</p>
+    <p>(c) \( x \approx 4.6 \) dm, \( h = \dfrac{50}{4.6^2} \approx 2.4 \) dm, \( O \approx 64.6\ \text{dm}^2 \).</p>''')
+    + loes(5, r'''    <p>(a) Der Höchstpunkt \( (4 \mid 1.8) \) wandert zu \( (4 + 3 \mid 0.5 \cdot 1.8 + 0.4) = (7 \mid 1.3) \):
+    nach \(7\) Stunden, \(1.3\) m.</p>
+    <p>(b) \( 0.5 \cdot 0.6 + 0.4 = 0.7 \) m.</p>
+    <p>(c) \(3\): Bei B geschieht alles \(3\) Stunden später. \(0.5\): Die Schwankung ist halb so gross, der Pegel steigt um
+    \( 1.3 - 0.7 = 0.6 \) m statt um \( 1.8 - 0.6 = 1.2 \) m. \(0.4\): Die halbierten Werte liegen alle um \(0.4\) m höher.</p>
+    <p>(d) \( r(t) = p(t+1) + 0.2 \) mit dem Höchstpunkt \( (3 \mid 2.0) \).</p>''')
+    + loes(6, r'''    <p>(a)</p>
+''' + G_LOES_EXP + r'''    <p>(b) \( x = 2 \): \( 4 = 4 \) ✓ und \( x = 4 \): \( 16 = 16 \) ✓</p>
+    <p>(c) Sie liegt links der \(y\)-Achse bei \( x \approx -0.77 \). Für ganzzahlige negative \(x\) ist
+    \( x^2 \geq 1 \), aber \( 2^x \leq \tfrac{1}{2} \), Gleichheit ist also unmöglich. Die Lösung liegt
     zwischen \(-1\) und \(0\).</p>''')
 )
 

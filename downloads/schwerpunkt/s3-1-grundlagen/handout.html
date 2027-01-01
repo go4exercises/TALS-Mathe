@@ -35,11 +35,11 @@ MathJax = {
   <table class="ftb-tabelle">
     <thead><tr><th>Funktion</th><th>\(D\)</th><th>\(W\)</th><th>markante Punkte</th><th>Besonderes</th></tr></thead>
     <tbody>
-      <tr><td>\( x \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0) \)</td><td class="li">Gerade, ungerade Funktion</td></tr>
+      <tr><td>\( x \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0),\ (1 \mid 1) \)</td><td class="li">Gerade, ungerade Funktion</td></tr>
       <tr><td>\( x^2 \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( (0 \mid 0),\ (\pm 1 \mid 1) \)</td><td class="li">Normalparabel, gerade Funktion</td></tr>
-      <tr><td>\( x^3 \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0),\ (\pm 1 \mid \pm 1) \)</td><td class="li">ungerade, Terrassenpunkt</td></tr>
-      <tr><td>\( \sqrt{x} \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( (0 \mid 0),\ (1 \mid 1) \)</td><td class="li">Umkehrfunktion von \(x^2\)</td></tr>
-      <tr><td>\( \tfrac{1}{x} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( (\pm 1 \mid \pm 1) \)</td><td class="li">Hyperbel, Asymptoten \(x = 0\), \(y = 0\)</td></tr>
+      <tr><td>\( x^3 \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( (0 \mid 0),\ (1 \mid 1),\ (-1 \mid -1) \)</td><td class="li">ungerade, Terrassenpunkt</td></tr>
+      <tr><td>\( \sqrt{x} \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( (0 \mid 0),\ (1 \mid 1) \)</td><td class="li">Umkehrfunktion von \(x^2\) für \(x \geq 0\)</td></tr>
+      <tr><td>\( \tfrac{1}{x} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( (1 \mid 1),\ (-1 \mid -1) \)</td><td class="li">Hyperbel, Asymptoten \(x = 0\), \(y = 0\)</td></tr>
       <tr><td>\( a^x \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}^+ \)</td><td>\( (0 \mid 1),\ (1 \mid a) \)</td><td class="li">Asymptote \(y = 0\)</td></tr>
       <tr><td>\( \log_a x \)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R} \)</td><td>\( (1 \mid 0) \)</td><td class="li">Asymptote \(x = 0\)</td></tr>
       <tr><td>\( \sin x \)</td><td>\( \mathbb{R} \)</td><td>\( [-1;\,1] \)</td><td>\( (0 \mid 0),\ (\tfrac{\pi}{2} \mid 1) \)</td><td class="li">periodisch (\(2\pi\)), ungerade</td></tr>
@@ -57,27 +57,31 @@ MathJax = {
       <tr><td>\(a < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
     </tbody>
   </table>
-  <p>Die Ersetzung \( x \to -x \) spiegelt an der \(y\)-Achse. Markante Punkte und Asymptoten
-  wandern mit; \((x-3)\) verschiebt nach <strong>rechts</strong>, nicht nach links!</p>
+  <p><strong>Reihenfolge:</strong> zuerst strecken und spiegeln, dann verschieben. Ein Punkt \( (x_0 \mid y_0) \) landet bei
+  \( (x_0 + u \mid a \cdot y_0 + v) \), Asymptoten wandern mit. \((x-3)\) verschiebt nach <strong>rechts</strong>, nicht nach links!</p>
+  <p><strong>In \(x\)-Richtung:</strong> Bei \( y = f(b \cdot x) \) wird jede \(x\)-Koordinate mit \( \tfrac{1}{b} \) multipliziert.
+  Für \( b > 1 \) ist das eine Stauchung, für \( 0 < b < 1 \) eine Streckung, für \( b = -1 \) die Spiegelung an der \(y\)-Achse.</p>
+  <p><strong>Vom Graphen zur Gleichung:</strong> Grundfunktion erkennen, \(u\) und \(v\) aus Scheitel, Startpunkt oder Asymptoten ablesen,
+  \(a\) durch Einsetzen eines weiteren Punktes berechnen.</p>
 
   <h2>3. Schnittpunkte zweier Graphen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Verfahren</div>
     <p><strong>Gleichsetzen → lösen → einsetzen:</strong> \( f(x) = g(x) \) liefert die
     Schnittstellen \(x_i\); Einsetzen in \(f\) oder \(g\) die Schnittpunkte
-    \( S_i = (x_i \mid f(x_i)) \). Grafisch: die Kreuzungspunkte der Kurven.</p>
+    \( S_i = (x_i \mid f(x_i)) \). Grafisch: die gemeinsamen Punkte der Kurven.</p>
   </div>
 
   <h2>4. Gleichungen und Ungleichungen am Graphen</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Algebra</th><th>Bild am Graphen</th><th>Lösungsmenge</th></tr></thead>
     <tbody>
-      <tr><td>\( f(x) = g(x) \)</td><td class="li">Kurven kreuzen sich</td><td class="li">einzelne Schnittstellen</td></tr>
+      <tr><td>\( f(x) = g(x) \)</td><td class="li">Kurven treffen sich (kreuzen oder berühren)</td><td class="li">einzelne Schnittstellen</td></tr>
       <tr><td>\( f(x) > g(x) \)</td><td class="li">Kurve von \(f\) liegt oberhalb</td><td class="li">Intervalle</td></tr>
-      <tr><td>\( f(x) = 0 \)</td><td class="li">Kurve schneidet die \(x\)-Achse</td><td class="li">Nullstellen</td></tr>
+      <tr><td>\( f(x) = 0 \)</td><td class="li">Kurve trifft die \(x\)-Achse</td><td class="li">Nullstellen</td></tr>
     </tbody>
   </table>
-  <p>Die Schnittstellen zerlegen die \(x\)-Achse in Abschnitte — ein <strong>Testwert pro
+  <p>Die Schnittstellen und allfällige <strong>Definitionslücken</strong> zerlegen die \(x\)-Achse in Abschnitte. Ein <strong>Testwert pro
   Abschnitt</strong> entscheidet, wo die Ungleichung gilt. Randpunkte gehören nur bei
   \(\geq\)/\(\leq\) dazu.</p>
 
@@ -85,9 +89,9 @@ MathJax = {
   <div class="block block-def">
     <div class="block-titel">📘 Strategie</div>
     <p>(1) <strong>Zielgrösse</strong> festlegen · (2) <strong>Nebenbedingung</strong> aufschreiben ·
-    (3) einsetzen → Zielfunktion mit einer Variablen (Definitionsbereich!) ·
-    (4) Extremum über die <strong>Scheitelform</strong> \( a(x-u)^2 + v \) (Scheitel \((u \mid v)\))
-    oder grafisch bestimmen.</p>
+    (3) einsetzen → Zielfunktion mit einer Variablen (Definitionsmenge!) ·
+    (4) Extremum über die <strong>Scheitelform</strong> \( a(x-u)^2 + v \) (Scheitel \((u \mid v)\)),
+    sonst mit der Tabellenfunktion des Rechners eingrenzen. Liegt der Scheitel ausserhalb der Definitionsmenge, sitzt das Extremum am Rand.</p>
   </div>
 
   <div class="block block-merksatz">
