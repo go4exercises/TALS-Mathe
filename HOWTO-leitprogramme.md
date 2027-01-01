@@ -860,7 +860,7 @@ Leitprogramm trotzdem 15–20 mittlere und bis zu drei schwere Befunde:
 - **Jedes Kapitelziel hat eine Aufgabe im Gesamttest**, und der Test enthält mindestens eine Begründung oder
   Fehlersuche, nicht nur Rechenaufträge.
 
-**Nachtrag 26.12.2026 — aus den Prüfungen von zwanzig weiteren Leitprogrammen** (Einzelheiten je Leitprogramm in `TODO.md`):
+**Nachtrag 26.12.2026 — aus den Prüfungen von zwanzig weiteren Leitprogrammen** (Einzelheiten je Leitprogramm in der Git-Geschichte, `git show b5cf9b2b:TODO.md`):
 
 - **Klickfragen: Liegt ein Tipp in Ziel und Falle, entscheidet seit 28.12.2026 der kleinere Abstand** (vorher galt er
   immer als «Getroffen», gemessen auf 9 bis 49 % der falschen Strecke). An der gemeinsamen Ecke selbst bleibt der Tipp

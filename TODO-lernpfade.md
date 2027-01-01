@@ -78,7 +78,7 @@ Begründungen, unklare Aufträge), dazu 13 Verständnisfragen im falschen Abschn
   (`git log --grep "geprüft:"`). **Falsche Resultate waren selten.** Behoben: falsche oder unvollständige Begründungen und Voraussetzungen, fehlende
   Aufgabentypen, Aufgaben, die nur ein Beispiel wiederholten, eigene Zahlen auf Seite und Druckblättern, Eingabefelder (Einheiten, Brüche, Komma), Anzeigen am Handy. In «Teste dich
   selbst» und Aufgabenserie beginnen die Lösungen überall auf einer neuen Seite, Platz zum Schreiben haben alle ausser GF 4.2 (dort steht «auf einem separaten Blatt»). Berichte je Seite in `_intern/` (nicht im Repo).
-  **Offen:** Entscheide und Befunde ausserhalb der Themenseiten, siehe `TODO.md`, «Prüfung der Themenseiten».
+  Entscheide und Befunde ausserhalb der Themenseiten sind am 01.01.2027 umgesetzt.
 - [ ] **Prüfaufgaben der Matrix dauerhaft absichern** (291): je Aufgabe ein Feld `pruefung` wie im Lernpfad, nachgerechnet im Pre-Flight.
   Begründungs- und Zeichenaufgaben gehen so nicht; sie werden gezählt und bleiben beim unabhängigen Prüfer.
   Vorlage in Physik (nur lesen): `verify_kompetenzen.py` und `kompetenzen_pruefung.py`. Dort stehen die Rechnungen in einer eigenen Datei, nur aus
