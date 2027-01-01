@@ -179,6 +179,8 @@ table.zm-def-tabelle tbody tr.zm-row-Q td:first-child { border-left:3px solid #f
 table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #dc2626; }
 .menge-bsp { font-family:var(--mono); font-size:0.85rem; color:var(--tinte); margin-top:4px; }
 
+@media (max-width: 640px) { .ftb-tabelle thead th, .ftb-tabelle tbody td { padding-left:7px; padding-right:7px; } }
+
 /* Zahlengeraden-Slider für Intervall */
 .zg-canvas-wrap { background:var(--weiss); border:1px solid var(--linie); border-radius:9px; padding:14px; margin:10px 0; }
 
@@ -294,7 +296,7 @@ table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #d
     <ul>
       <li>Ich kann Zahlen nach \(\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}\) klassieren und die Inklusionskette \(\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}\) begründen.</li>
       <li>Ich kann Zahlen zwischen Bruch-, Dezimal- und Prozentdarstellung umwandeln und rationale von irrationalen Zahlen unterscheiden.</li>
-      <li>Ich kann die Vorzeichenregeln bei den Grundoperationen sicher anwenden.</li>
+      <li>Ich kann ganze Zahlen, Dezimalzahlen und Brüche auch ohne Hilfsmittel addieren, subtrahieren, multiplizieren und dividieren und dabei die Vorzeichenregeln und die Hierarchie der Operationen einhalten.</li>
       <li>Ich kann Betrag, Rundung und Ordnungsrelationen erklären und verwenden.</li>
       <li>Ich kann Zahlenmengen und Intervalle symbolisch und auf der Zahlengeraden darstellen.</li>
     </ul>
@@ -322,12 +324,17 @@ table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #d
     <tr><td>Anzahl Werkstücke im Lager</td>          <td>\(5\)</td>                     <td class="li">natürliche Zahl \((\mathbb{N})\)</td></tr>
     <tr><td>Lager-Veränderung über Nacht</td>        <td>\(-2\)</td>                     <td class="li">ganze Zahl \((\mathbb{Z})\)</td></tr>
     <tr><td>Anteil Ausschuss</td>                    <td>\(\tfrac{3}{40} = 7.5\%\)</td>  <td class="li">rationale Zahl \((\mathbb{Q})\)</td></tr>
-    <tr><td>Aussentemperatur am Montagmorgen</td>    <td>\(-3.5\,°C\)</td>               <td class="li">rationale Zahl \((\mathbb{Q})\)</td></tr>
+    <tr><td>Aussentemperatur am Montagmorgen</td>    <td>\(-3.5\,°\text{C}\)</td>               <td class="li">rationale Zahl \((\mathbb{Q})\)</td></tr>
     <tr><td>Diagonale eines 1×1-Quadrats (Werkbank)</td><td>\(\sqrt{2} \approx 1.414\)</td>   <td class="li">irrationale Zahl, in \(\mathbb{R}\)</td></tr>
   </tbody>
 </table>
 
-<p>Damit Rechnungen in unterschiedlichen Situationen funktionieren, hat die Mathematik die Zahlen in <strong>Zahlenmengen</strong> geordnet. Jede Erweiterung — von \(\mathbb{N}\) zu \(\mathbb{Z}\), zu \(\mathbb{Q}\), zu \(\mathbb{R}\) — löst genau ein Problem, das in der kleineren Menge nicht lösbar war.</p>
+<p>Damit Rechnungen in unterschiedlichen Situationen funktionieren, hat die Mathematik die Zahlen in <strong>Zahlenmengen</strong> geordnet. Jede Erweiterung löst ein Problem, das in der kleineren Menge nicht lösbar war:</p>
+<ul>
+  <li>\(3 - 5\) hat in \(\mathbb{N}\) kein Ergebnis. In \(\mathbb{Z}\) lässt sich jede Subtraktion ausführen.</li>
+  <li>\(3 : 4\) hat in \(\mathbb{Z}\) kein Ergebnis. In \(\mathbb{Q}\) lässt sich jede Division ausführen, ausser durch null.</li>
+  <li>In \(\mathbb{Q}\) gibt es keine Zahl, deren Quadrat \(2\) ist. In \(\mathbb{R}\) gibt es sie: \(\sqrt{2}\).</li>
+</ul>
 
 <p>Klick auf eine Messung in der Animation und schau, in welche Zahlenmengen der Wert gehört — und in welche nicht.</p>
 
@@ -435,6 +442,7 @@ table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #d
       <tr class="zm-row-R"><td>\(\mathbb{R}\)</td>     <td>reelle Zahlen</td>              <td class="li">alle Punkte der Zahlengeraden</td>       <td class="li">\(\sqrt{2},\;\pi,\;-1.5\)</td></tr>
     </tbody>
   </table>
+  <p style="margin-top:10px">Gehört die Null nicht dazu, steht ein Stern: \(\mathbb{N}^* = \{1, 2, 3, \ldots\}\).</p>
   <p style="margin-top:10px"><strong>Inklusionskette:</strong></p>
   \[ \mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R} \]
   <p>Jede natürliche Zahl ist auch eine ganze, jede ganze auch eine rationale, jede rationale auch eine reelle Zahl. Die Erweiterungen sind <em>echt</em> — z.B. ist \(-1 \in \mathbb{Z}\), aber \(-1 \notin \mathbb{N}\); und \(\sqrt{2} \in \mathbb{R}\), aber \(\sqrt{2} \notin \mathbb{Q}\).</p>
@@ -476,8 +484,8 @@ table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #d
   <tbody>
     <tr><td>\(\dfrac{1}{2}\)</td>     <td>\(0.5\)</td>       <td>\(50\%\)</td>     <td class="li">abbrechende Dezimaldarstellung</td></tr>
     <tr><td>\(\dfrac{3}{4}\)</td>     <td>\(0.75\)</td>      <td>\(75\%\)</td>     <td class="li">abbrechend</td></tr>
-    <tr><td>\(\dfrac{1}{3}\)</td>     <td>\(0.\overline{3}\)</td><td>\(33.\overline{3}\%\)</td><td class="li">periodisch (Periode 3)</td></tr>
-    <tr><td>\(\dfrac{2}{7}\)</td>     <td>\(0.\overline{285714}\)</td><td>\(\approx 28.57\%\)</td><td class="li">periodisch (Periode 6)</td></tr>
+    <tr><td>\(\dfrac{1}{3}\)</td>     <td>\(0.\overline{3}\)</td><td>\(33.\overline{3}\%\)</td><td class="li">periodisch, Periode 3 (eine Ziffer)</td></tr>
+    <tr><td>\(\dfrac{2}{7}\)</td>     <td>\(0.\overline{285714}\)</td><td>\(\approx 28.57\%\)</td><td class="li">periodisch, Periode 285714 (sechs Ziffern)</td></tr>
     <tr><td>\(-\dfrac{7}{4}\)</td>    <td>\(-1.75\)</td>     <td>\(-175\%\)</td>   <td class="li">negativ; Vorzeichen vor dem Bruch</td></tr>
   </tbody>
 </table>
@@ -510,7 +518,7 @@ table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #d
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Verschiebe den Schieber für Zähler und Nenner und beobachte alle drei Darstellungen.</p>
+    <p>Verschiebe die Schieber für Zähler und Nenner und beobachte alle drei Darstellungen.</p>
   </div>
   <div class="widget-body">
     <div class="sl-row">
@@ -532,6 +540,15 @@ table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #d
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">🛠 Werkzeug: Rechentrainer</div>
   <p>Brüche rechnen, zwischen Bruch, Dezimalzahl und Prozent wechseln und Perioden in Brüche verwandeln — ohne Taschenrechner, mit Lösungsweg und Diagnose typischer Fehler. <a href="../werkzeuge/rechentrainer.html#thema=brueche,umwandeln,periodisch">Zum Werkzeug →</a></p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel · Mit Prozenten rechnen</div>
+  <p>Prozent heisst Hundertstel: \(15\,\% = 0.15\). Zuerst klären, was \(100\,\%\) sind (der <strong>Grundwert</strong>).</p>
+  <p>(a) Wie viel sind \(15\,\%\) von \(240\) CHF? Mit dem Prozentsatz multiplizieren: \(0.15 \cdot 240 = 36\), also \(36\) CHF.</p>
+  <p>(b) Wie viel Prozent sind \(18\) von \(72\) Teilen? Anteil durch Grundwert: \(\tfrac{18}{72} = \tfrac{1}{4} = 25\,\%\).</p>
+  <p>(c) \(60\) Teile sind \(30\,\%\) der Lieferung. Wie gross ist sie? Durch den Prozentsatz dividieren: \(60 : 0.3 = 200\) Teile.</p>
+  <p>(d) Ein Preis von \(250\) CHF steigt um \(8\,\%\). Neu sind es \(108\,\%\) des alten Preises: \(250 \cdot 1.08 = 270\), also \(270\) CHF. Sinkt er um \(8\,\%\), ist der Faktor \(0.92\).</p>
 </div>
 
 <!-- ════════════════════════════════════════════════════════════════
@@ -633,9 +650,9 @@ table.zm-def-tabelle tbody tr.zm-row-R td:first-child { border-left:3px solid #d
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel · Rechnen mit Vorzeichen</div>
-  <p>\((-3) \cdot (-4) = +12\) — minus mal minus = plus.</p>
-  <p>\((-3) + (-4) = -7\) — beide negativ, Beträge addieren, Vorzeichen behalten.</p>
-  <p>\(7 - (-2) = 7 + 2 = 9\) — minus von minus = plus.</p>
+  <p>\((-3) \cdot (-4) = +12\): Minus mal minus gibt plus.</p>
+  <p>\((-3) + (-4) = -7\): Beide Zahlen sind negativ. Beträge addieren, Vorzeichen behalten.</p>
+  <p>\(7 - (-2) = 7 + 2 = 9\): Eine negative Zahl subtrahieren heisst addieren.</p>
   <p>\(\dfrac{-15}{3} = -5\) und \(\dfrac{-15}{-3} = +5\).</p>
 </div>
 
@@ -648,7 +665,7 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
   <thead><tr><th>Form</th><th>Regel</th><th>Sprechweise</th></tr></thead>
   <tbody>
     <tr><td>Subtraktion einer negativen Zahl</td>  <td class="li" style="text-align:center">\(a - (-b) = a + b\)</td>  <td class="li">„minus minus = plus"</td></tr>
-    <tr><td>Negative Zahl multipliziert</td>      <td class="li" style="text-align:center">\((-a) \cdot (-b) = +ab\)</td>  <td class="li">„minus mal minus = plus"</td></tr>
+    <tr><td>Produkt zweier negativer Zahlen</td>      <td class="li" style="text-align:center">\((-a) \cdot (-b) = +ab\)</td>  <td class="li">„minus mal minus = plus"</td></tr>
   </tbody>
 </table>
 
@@ -656,7 +673,7 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
   <div class="block-titel">🟢 Beispiel · Doppelminus in drei Situationen</div>
   <p>(a) \(5 - (-3) = 5 + 3 = 8\) (Subtraktion einer negativen Zahl).</p>
   <p>(b) \((-6) \cdot (-2) = +12\) (Produkt zweier negativer Zahlen).</p>
-  <p>(c) \(-(-(-4)) = -(4) = -4\) (drei Minuszeichen: das erste Paar hebt sich auf, das einzelne bleibt).</p>
+  <p>(c) \(-(-(-4)) = -(4) = -4\) (drei Minuszeichen: das innere Paar hebt sich auf, das äussere bleibt).</p>
 </div>
 
 <div class="block block-tipp">
@@ -664,6 +681,30 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
   <p>Bei einer Kette aus Minuszeichen kannst du sie einfach zählen: eine <em>gerade</em> Anzahl
   ergibt am Schluss ein Plus, eine <em>ungerade</em> Anzahl ein Minus. Beispiel:
   \(-(-(-(-5))) = +5\) (vier Minuszeichen → gerade → plus).</p>
+</div>
+
+<span id="hierarchie"></span>
+<h3 style="font-family:var(--serif);font-size:1.05rem;margin:14px 0 6px">Hierarchie der Operationen <a class="quer" href="g1-1-grundlagen.html#hierarchie">↗ 1.1</a></h3>
+
+<div class="block block-def">
+  <div class="block-titel">📘 Reihenfolge beim Rechnen</div>
+  <ol style="margin:5px 0 5px 20px">
+    <li><strong>Klammern</strong>, die innerste zuerst</li>
+    <li><strong>Potenzen und Wurzeln</strong></li>
+    <li><strong>Punktrechnung</strong>: \(\cdot\) und \(:\)</li>
+    <li><strong>Strichrechnung</strong>: \(+\) und \(-\)</li>
+  </ol>
+  <p>Auf derselben Stufe wird von links nach rechts gerechnet: \(24 : 4 \cdot 2 = 6 \cdot 2 = 12\).</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel · Stufe um Stufe</div>
+  <p>Berechne \(18 - 2 \cdot (3 - 7)^2 : 4\).</p>
+  <p>Klammer: \(18 - 2 \cdot (-4)^2 : 4\)</p>
+  <p>Potenz: \(18 - 2 \cdot 16 : 4\)</p>
+  <p>Punkt, von links nach rechts: \(18 - 32 : 4 = 18 - 8\)</p>
+  <p>Strich: \(18 - 8 = 10\)</p>
+  <p>Achtung beim Minus vor einer Potenz: \(-5^2 = -25\), denn die Potenz kommt zuerst. Mit Klammer ist \((-5)^2 = 25\).</p>
 </div>
 
 <span id="betrag"></span>
@@ -727,7 +768,7 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
   <tbody>
     <tr><td class="li">\(-5 < 3\)</td>       <td>−5 liegt links von 3</td></tr>
     <tr><td class="li">\(\tfrac{2}{3} < \tfrac{3}{4}\)</td>  <td>weil \(\tfrac{2}{3} \approx 0.667 < 0.750\)</td></tr>
-    <tr><td class="li">\(-7 < -2\)</td>      <td>bei negativen Zahlen: kleinerer <em>Betrag</em> nach Vorzeichen-Wechsel = grösser</td></tr>
+    <tr><td class="li">\(-7 < -2\)</td>      <td>−7 liegt links von −2: von zwei negativen Zahlen ist die mit dem grösseren Betrag die kleinere</td></tr>
   </tbody>
 </table>
 
@@ -736,7 +777,7 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
   <p>Für den Vergleich zweier Brüche \(\tfrac{a}{b}\) und \(\tfrac{c}{d}\) gibt es zwei zuverlässige Wege:</p>
   <ul style="margin:5px 0 5px 20px">
     <li><strong>Dezimal-Vergleich:</strong> beide Brüche in Dezimaldarstellung umrechnen (\(\tfrac{2}{3} \approx 0.667\), \(\tfrac{3}{4} = 0.750\)) — danach ist der Vergleich offensichtlich.</li>
-    <li><strong>Hauptnenner:</strong> beide auf den gemeinsamen Nenner \(b \cdot d\) bringen, dann nur die Zähler vergleichen (\(\tfrac{2}{3} = \tfrac{8}{12},\; \tfrac{3}{4} = \tfrac{9}{12} \Rightarrow \tfrac{8}{12} < \tfrac{9}{12}\)).</li>
+    <li><strong>Hauptnenner:</strong> beide auf einen gemeinsamen Nenner bringen, zum Beispiel \(b \cdot d\), dann nur die Zähler vergleichen (\(\tfrac{2}{3} = \tfrac{8}{12},\; \tfrac{3}{4} = \tfrac{9}{12} \Rightarrow \tfrac{8}{12} < \tfrac{9}{12}\)).</li>
   </ul>
   <p>Die Dezimal-Variante ist auf dem Taschenrechner schneller, die Hauptnenner-Variante zeigt das Ergebnis exakt — beide Wege müssen dasselbe Ergebnis liefern.</p>
 </div>
@@ -757,7 +798,7 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
 <span id="runden"></span>
 <h3 style="font-family:var(--serif);font-size:1.05rem;margin:14px 0 6px">Runden</h3>
 
-<p>Beim Runden auf <em>n</em> Nachkommastellen gilt die Regel: <em>„5 oder grösser → aufrunden"</em>. Die letzte Spalte zeigt das Runden auf <em>3 signifikante Stellen</em> in wissenschaftlicher Notation (Mantisse mit 3 Stellen mal 10er-Potenz).</p>
+<p>Beim Runden auf <em>n</em> Nachkommastellen entscheidet die erste Ziffer, die wegfällt: <em>„0 bis 4 → abrunden, 5 bis 9 → aufrunden"</em>. Bei negativen Zahlen wird der Betrag gerundet und das Vorzeichen behalten. Die letzte Spalte zeigt das Runden auf <em>3 signifikante Stellen</em> in wissenschaftlicher Notation <a class="quer" href="g1-4-zehnerpotenzen-quadratwurzeln.html">↗ 1.4</a>, also als Zahl zwischen 1 und 10 mal eine Zehnerpotenz.</p>
 
 <table class="ftb-tabelle">
   <thead><tr><th>Zahl</th><th>auf 0 Stellen</th><th>auf 1 Stelle</th><th>auf 2 Stellen</th><th>auf 3 signifikante Stellen</th></tr></thead>
@@ -855,6 +896,8 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
   </div>
 </div>
 
+<p><strong>Auf die Grundmenge achten:</strong> Ein Intervall enthält alle reellen Zahlen zwischen den Grenzen. Steht in der Mengenschreibweise \(\mathbb{Z}\) statt \(\mathbb{R}\), sind es nur einzelne Punkte auf der Zahlengeraden. Dann lassen sich die Elemente aufzählen: \(\{x \in \mathbb{Z} \mid -2 \leq x < 3\} = \{-2, -1, 0, 1, 2\}\).</p>
+
 <div class="block block-fehler">
   <div class="block-titel">⚠ Bei \(\infty\) immer nach aussen geöffnete Klammer</div>
   <p>Unendlich ist keine Zahl, sondern ein Symbol für „beliebig gross". Es kann nie als Intervall-Endpunkt „dabei" sein. Daher gilt stets <em>…; \(\infty\)[</em> bzw. <em>]\(-\infty\); …</em> — niemals <em>…; \(\infty\)]</em>.</p>
@@ -893,8 +936,8 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
         <li>\(\tfrac{5}{8} = 0.625 \in \mathbb{Q}\)</li>
         <li>\(0.\overline{6} = \tfrac{2}{3} \in \mathbb{Q}\)</li>
         <li>\(\sqrt{9} = 3 \in \mathbb{N}\)</li>
-        <li>\(\sqrt{5} \approx 2.236\ldots\) — irrational, also \(\in \mathbb{R}\)</li>
-        <li>\(\pi\) — irrational, also \(\in \mathbb{R}\)</li>
+        <li>\(\sqrt{5} \approx 2.236\), irrational, also \(\in \mathbb{R}\)</li>
+        <li>\(\pi\) ist irrational, also \(\in \mathbb{R}\)</li>
       </ol>
     </div>
   </div>
@@ -904,12 +947,13 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Darstellungen umrechnen</span></div>
 
-  <p>Schreibe jede Zahl in den anderen beiden Darstellungen (Bruch · Dezimal · Prozent). Brüche möglichst gekürzt.</p>
+  <p>Schreibe jede Zahl in den anderen beiden Darstellungen (Bruch, Dezimalzahl, Prozent). Brüche vollständig gekürzt, Prozent wo nötig auf eine Nachkommastelle gerundet.</p>
   <ol class="aufg-liste">
   <li>\(\dfrac{3}{8}\)</li>
   <li>\(0.45\)</li>
   <li>\(120\%\)</li>
   <li>\(\dfrac{7}{20}\)</li>
+  <li>\(\dfrac{5}{6}\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a2')">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
@@ -920,6 +964,7 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
         <li>\(0.45 = \tfrac{45}{100} = \tfrac{9}{20} = 45\%\).</li>
         <li>\(120\% = 1.20 = \tfrac{6}{5}\).</li>
         <li>\(\tfrac{7}{20} = 0.35 = 35\%\).</li>
+        <li>\(\tfrac{5}{6} = 0.8\overline{3} \approx 83.3\%\).</li>
       </ol>
     </div>
   </div>
@@ -960,22 +1005,33 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
   <p>Berechne \(\;|{-3} - 7| - |2 - 5|\;\) und gib das Ergebnis ein.</p>
   <div class="eingabe-row">
   <label>Wert =</label>
-  <input type="text" id="ea4" placeholder="z.B. 7">
+  <input type="text" id="ea4" placeholder="z.B. 12">
   <button class="btn-pruef" onclick="checkA4()">Prüfen</button>
   </div>
   <div class="cr" id="cra4"></div>
+  <p>Jemand behauptet: «\(-12\) ist kleiner als \(-9\). Darum ist auch der Betrag von \(-12\) kleiner als der Betrag von \(-9\).» Erkläre mit der Zahlengeraden, was daran stimmt und was nicht.</p>
+  <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a4">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <p>Der erste Satz stimmt: \(-12\) liegt auf der Zahlengeraden links von \(-9\), also ist \(-12 < -9\).</p>
+      <p>Der zweite Satz ist falsch. Der Betrag ist der Abstand zur Null, und \(-12\) liegt weiter von der Null weg: \(|{-12}| = 12 > 9 = |{-9}|\).</p>
+    </div>
+  </div>
 </div>
 
 <!-- A5: Intervall -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Intervalle übersetzen</span></div>
 
-  <p>Schreibe jede Beschreibung als Intervall.</p>
+  <p>Schreibe 1 bis 4 als Intervall. Zähle bei 5 alle Elemente auf.</p>
   <ol class="aufg-liste">
   <li>Alle reellen Zahlen, die mindestens \(-2\) und höchstens 5 sind</li>
   <li>Alle reellen Zahlen kleiner als 3</li>
   <li>Alle reellen Zahlen mit \(-1 < x \leq 4\)</li>
   <li>\(\{x \in \mathbb{R} \mid x \geq 0\}\)</li>
+  <li>\(\{x \in \mathbb{Z} \mid -3 < x \leq 2\}\)</li>
+  <li>Zeichne das Intervall aus 3 auf einer Zahlengeraden.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
@@ -987,6 +1043,8 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
         <li>\(]{-\infty};\,3[\)</li>
         <li>\(]{-1};\,4]\)</li>
         <li>\([0;\,+\infty[\)</li>
+        <li>\(\{-2, -1, 0, 1, 2\}\). \(-3\) gehört nicht dazu, \(2\) gehört dazu.</li>
+        <li>\(-1\) gehört nicht dazu, \(4\) gehört dazu. Beide Klammern öffnen nach links:<svg viewBox="0 0 250 58" role="img" aria-label="Zahlengerade von −3 bis 5: markiert ist das Stück von −1 bis 4. Beide Klammern öffnen sich nach links." style="display:block;width:100%;max-width:330px;height:auto;margin:6px 0"><line x1="8" y1="22" x2="234" y2="22" stroke="#5a5040" stroke-width="1.3"/><path d="M241 22l-8 -4v8z" fill="#5a5040"/><rect x="68" y="16" width="130" height="12" fill="#fef3c7" stroke="#f59e0b"/><line x1="68" y1="22" x2="198" y2="22" stroke="#5a5040" stroke-width="1.3"/><line x1="16" y1="18" x2="16" y2="26" stroke="#5a5040"/><text x="16" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">−3</text><line x1="42" y1="18" x2="42" y2="26" stroke="#5a5040"/><text x="42" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">−2</text><line x1="68" y1="18" x2="68" y2="26" stroke="#5a5040"/><text x="68" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">−1</text><line x1="94" y1="18" x2="94" y2="26" stroke="#5a5040"/><text x="94" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">0</text><line x1="120" y1="18" x2="120" y2="26" stroke="#5a5040"/><text x="120" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">1</text><line x1="146" y1="18" x2="146" y2="26" stroke="#5a5040"/><text x="146" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">2</text><line x1="172" y1="18" x2="172" y2="26" stroke="#5a5040"/><text x="172" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">3</text><line x1="198" y1="18" x2="198" y2="26" stroke="#5a5040"/><text x="198" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">4</text><line x1="224" y1="18" x2="224" y2="26" stroke="#5a5040"/><text x="224" y="48" text-anchor="middle" font-size="12" font-family="monospace" fill="#5a5040">5</text><path d="M63 12H68V32H63" fill="none" stroke="#b85c00" stroke-width="2.4"/><path d="M193 12H198V32H193" fill="none" stroke="#b85c00" stroke-width="2.4"/></svg></li>
       </ol>
     </div>
   </div>
@@ -994,15 +1052,17 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
 
 <!-- A6: Anwendung -->
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Anwendung — Mischtemperatur</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Anwendung — Durchschnittstemperatur</span></div>
 
-  <p>An einem Wintertag werden drei Temperaturen gemessen (morgens, mittags, abends): \(-3.5\,°C\), \(+1.2\,°C\) und \(-0.8\,°C\). Berechne den Tagesdurchschnitt aus diesen drei Messungen auf eine Nachkommastelle. Stelle das Ergebnis als Bruch und als Dezimalzahl dar. In welcher Zahlenmenge liegt der Wert?</p>
+  <p>An einem Wintertag werden drei Temperaturen gemessen (morgens, mittags, abends): \(-3.5\,°\text{C}\), \(+1.2\,°\text{C}\) und \(-0.8\,°\text{C}\). Berechne den Durchschnitt der drei Messungen. Gib das genaue Ergebnis als Bruch und als Dezimalzahl an und runde es dann auf eine Nachkommastelle. In welcher kleinsten Zahlenmenge liegt der genaue Wert?</p>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>Summe: \(-3.5 + 1.2 + (-0.8) = -3.1\). Durchschnitt: \(-3.1 / 3 = -\tfrac{31}{30} = -1.0\overline{3}\,°C\).</p>
-      <p>Auf eine Nachkommastelle gerundet: \(-1.0\,°C\). Als Bruch: \(-\tfrac{31}{30}\). Als Dezimalzahl periodisch: \(-1.0\overline{3}\). Die Zahl ist eine rationale Zahl, liegt also in \(\mathbb{Q}\) (und in \(\mathbb{R}\)).</p>
+      <p>Summe: \(-3.5 + 1.2 + (-0.8) = -3.1\).</p>
+      <p>Durchschnitt: \(-3.1 : 3 = -\tfrac{31}{30} = -1.0\overline{3}\), also \(-1.0\overline{3}\,°\text{C}\).</p>
+      <p>Auf eine Nachkommastelle gerundet: rund \(-1.0\,°\text{C}\).</p>
+      <p>Der genaue Wert ist ein Bruch und keine ganze Zahl. Die kleinste Zahlenmenge ist \(\mathbb{Q}\).</p>
     </div>
   </div>
 </div>
@@ -1018,7 +1078,8 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
     <li>(B) 8 % Rabatt</li>
     <li>(C) 1/12 günstiger (Bruch-Angabe auf der Tafel)</li>
   </ul>
-  <p>Welche Variante ist am günstigsten? Vergleiche durch Umrechnen in die gleiche Darstellung (Dezimal).</p>
+  <p>Vergleiche die drei Endpreise: Rechne alle Angaben in Dezimalzahlen um und ordne die Varianten, die günstigste zuerst.</p>
+  <p>Im Shop kostet ein Werkzeugkoffer nach einem Rabatt von 15 % noch 136 CHF. Wie viel kostete er vorher?</p>
   <button class="loesung-toggle" onclick="toggleL('l-g1-2-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-g1-2-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
@@ -1026,7 +1087,8 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
       <p>(A) Endpreis = \(1.80 - 0.15 = 1.65\,\text{CHF}\).</p>
       <p>(B) Rabatt \(8\,\% = 0.08\), Abzug \(= 1.80 \cdot 0.08 = 0.144\,\text{CHF}\). Endpreis \(= 1.80 - 0.144 = 1.656\,\text{CHF}\).</p>
       <p>(C) Rabatt \(= \tfrac{1}{12} \cdot 1.80 = 0.15\,\text{CHF}\). Endpreis \(= 1.80 - 0.15 = 1.65\,\text{CHF}\).</p>
-      <p><strong>Ranking:</strong> (A) und (C) gleich gut bei 1.65 CHF, (B) leicht teurer bei 1.656 CHF. Dass (A) und (C) gleich sind, ist kein Zufall: \(\tfrac{1}{12} \cdot 1.80 = 0.15\) — die Bruch-Angabe wurde gerade so gewählt.</p>
+      <p><strong>Reihenfolge:</strong> (A) und (C) sind mit 1.65 CHF gleich günstig, (B) ist mit 1.656 CHF etwas teurer.</p>
+      <p><strong>Werkzeugkoffer:</strong> 136 CHF sind \(100\,\% - 15\,\% = 85\,\%\) des alten Preises. \(136 : 0.85 = 160\), er kostete also 160 CHF. Wer zu 136 CHF einfach 15 % addiert, erhält 156.40 CHF und liegt falsch, weil der Grundwert der alte Preis ist.</p>
     </div>
   </div>
 </div>
@@ -1035,7 +1097,7 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Jede neue Zahlenmenge entsteht, weil die alte ein Problem nicht lösen kann: \(\mathbb{Z}\) erlaubt Subtraktion, \(\mathbb{Q}\) erlaubt Division, \(\mathbb{R}\) erlaubt Wurzeln und Grenzwerte. \(\sqrt{2}\) ist <em>der</em> Beweis dafür, dass \(\mathbb{Q}\) nicht ausreicht.</p>
+  <p>Jede neue Zahlenmenge entsteht, weil die alte ein Problem nicht lösen kann: \(\mathbb{Z}\) erlaubt jede Subtraktion, \(\mathbb{Q}\) jede Division ausser durch null, \(\mathbb{R}\) die Wurzel aus jeder Zahl, die nicht negativ ist. \(\sqrt{2}\) zeigt, dass \(\mathbb{Q}\) nicht ausreicht.</p>
 </div>
 
 <table class="ftb-tabelle">
@@ -1045,9 +1107,10 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
     <tr><td class="li">Irrationale Zahl</td>  <td>nicht-abbrechend, nicht-periodisch (z.B. \(\sqrt{2},\;\pi\))</td></tr>
     <tr><td class="li">Drei Darstellungen</td><td>Bruch ↔ Dezimal ↔ Prozent</td></tr>
     <tr><td class="li">Vorzeichen-Tabelle</td><td>+·+ = +, +·− = −, −·− = +</td></tr>
+    <tr><td class="li">Hierarchie</td>        <td>Klammern, dann Potenzen und Wurzeln, dann Punkt, dann Strich; auf gleicher Stufe von links nach rechts</td></tr>
     <tr><td class="li">Betrag</td>            <td>\(|a| \geq 0\) — Distanz zur Null</td></tr>
     <tr><td class="li">Intervalle</td>        <td>\([\ldots]\) geschlossen, \(]\ldots[\) offen, \(\infty\) immer mit Klammer nach aussen</td></tr>
-    <tr><td class="li">Rundung</td>           <td>5 oder grösser → aufrunden; erst am Ende runden</td></tr>
+    <tr><td class="li">Rundung</td>           <td>erste wegfallende Ziffer 0 bis 4 → abrunden, 5 bis 9 → aufrunden; erst am Ende runden</td></tr>
   </tbody>
 </table>
 
@@ -1405,8 +1468,8 @@ Erscheinungsformen, die im Folgenden ständig verwendet werden — auch in <a cl
 <div class="links-grid">
   <a href="https://www.sos-mathe.ch/g/g0/g01/aufg_g01.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — Arithmetik (G01)</div><div class="lk-s">Aufgaben mit Lösungen zu Grundrechenarten und Zahlenmengen</div></div></a>
   <a href="https://www.sos-mathe.ch/g/g0/g03/aufg_g03.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — Bruchrechnen (G03)</div><div class="lk-s">Brüche addieren, multiplizieren, kürzen, erweitern — mit Lösungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/zahlen-groessen/zahlen/zahlenmengen" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Zahlenmengen</div><div class="lk-s">Theorie ℕ, ℤ, ℚ, ℝ und Übungsaufgaben mit Lösungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/zahlen-groessen/bruche-dezimalzahlen-prozente" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Brüche, Dezimalzahlen, Prozente</div><div class="lk-s">Drei Darstellungen üben und ineinander umrechnen</div></div></a>
+  <a href="https://de.serlo.org/mathe/25113/aufgaben-zum-umwandeln-von-bruechen-und-dezimalbruechen" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Brüche und Dezimalbrüche umwandeln</div><div class="lk-s">In beide Richtungen umrechnen, auch periodisch — mit Lösungen</div></div></a>
+  <a href="https://de.serlo.org/mathe/23869/aufgaben-zur-prozentrechnung" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Prozentrechnung</div><div class="lk-s">Aufgaben zu Prozentwert, Grundwert und Prozentsatz — mit Lösungen</div></div></a>
 </div>
 
 </main>
@@ -1469,7 +1532,7 @@ function updateConv() {
   const g = gcd(p, q) || 1;
   const pk = p / g, qk = q / g;
   const dec = fmtPeriode(p, q);
-  const pct = (p / q * 100);
+  const pct = p * 100 / q;
   const pctStr = (Number.isInteger(pct) ? pct.toString() : pct.toFixed(2));
 
   // LaTeX-Bruch mit horizontalem Strich. Wenn ungekürzter und gekürzter Bruch
@@ -1525,12 +1588,12 @@ const KL_AUFG = [
   { z:'\\(-9\\)',                  opt:['\u2115','\u2124','\u211a','\u211d'], ok:1, hint:'Negative ganze Zahl \u2192 kleinste enthaltende Menge ist \\(\\mathbb{Z}\\).' },
   { z:'\\(0.5\\)',                 opt:['\u2115','\u2124','\u211a','\u211d'], ok:2, hint:'Endliche Dezimalzahl \\(= \\tfrac{1}{2}\\) \u2192 \\(\\mathbb{Q}\\).' },
   // Reihe 2 — Brüche und Vorzeichen
-  { z:'\\(\\dfrac{5}{8}\\)',        opt:['\u2115','\u2124','\u211a','\u211d'], ok:2, hint:'Bruch mit teilerfremdem Z\u00e4hler und Nenner \u2192 \\(\\mathbb{Q}\\).' },
+  { z:'\\(\\dfrac{5}{8}\\)',        opt:['\u2115','\u2124','\u211a','\u211d'], ok:2, hint:'Gek\u00fcrzter Bruch mit Nenner gr\u00f6sser als 1, also keine ganze Zahl \u2192 \\(\\mathbb{Q}\\).' },
   { z:'\\(-3\\)',                  opt:['\u2115','\u2124','\u211a','\u211d'], ok:1, hint:'Negative ganze Zahl \u2192 \\(\\mathbb{Z}\\), aber nicht \\(\\mathbb{N}\\).' },
   { z:'\\(0\\)',                   opt:['\u2115','\u2124','\u211a','\u211d'], ok:0, hint:'Null geh\u00f6rt zu allen vier Mengen \u2014 kleinste ist \\(\\mathbb{N}\\) (in der schweizerischen Konvention \\(0 \\in \\mathbb{N}\\)).' },
   // Reihe 3 — Wurzeln, irrational
   { z:'\\(\\sqrt{25}\\)',           opt:['\u2115','\u2124','\u211a','\u211d'], ok:0, hint:'\\(\\sqrt{25} = 5\\) \u2192 doch eine nat\u00fcrliche Zahl. Die Wurzel macht eine Zahl nicht automatisch irrational.' },
-  { z:'\\(\\sqrt{7}\\)',            opt:['\u2115','\u2124','\u211a','\u211d'], ok:3, hint:'\\(\\sqrt{7} \\approx 2.6458\\ldots\\) ist irrational \u2192 nur in \\(\\mathbb{R}\\).' },
+  { z:'\\(\\sqrt{7}\\)',            opt:['\u2115','\u2124','\u211a','\u211d'], ok:3, hint:'\\(\\sqrt{7} \\approx 2.6458\\) ist irrational \u2192 nur in \\(\\mathbb{R}\\).' },
   { z:'\\(\\pi\\)',                 opt:['\u2115','\u2124','\u211a','\u211d'], ok:3, hint:'\\(\\pi\\) ist irrational \u2192 nur in \\(\\mathbb{R}\\).' },
   // Reihe 4 — subtil
   { z:'\\(-2^4\\)',                opt:['\u2115','\u2124','\u211a','\u211d'], ok:1, hint:'Potenz vor Vorzeichen: \\(-2^4 = -(2^4) = -16\\) \u2192 \\(\\mathbb{Z}\\).' },
@@ -1564,7 +1627,7 @@ function checkKl(i, j) {
   } else {
     btn.classList.add('falsch');
     fb.className = 'kl-feedback err';
-    fb.innerHTML = `\u2717 Nicht ganz. ${a.hint}`;
+    fb.innerHTML = `\u2717 Noch nicht. ${a.hint}`;
   }
   mjTypeset([fb]);
 }
