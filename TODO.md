@@ -164,8 +164,8 @@ noch ausdrücklich, R setzt Fragen zurück (`FRAGEN_JS`); 4 Clips neu vertont (1
 - [x] **Aussprache** «x s», «y s», «x plus eins in der Klammer», «null Komma fünf», «D», «Symmetrieachse»:
   Hörprobe 10.10.2026 (`~/hoerproben/2026-10-10`). Umgesetzt `6d9571b`: «die Diskriminante» statt «D»,
   «y s, gleich» mit Komma; übrige wie bisher.
-- [ ] **Hörprobe** der Kontrollclips: je eine Frage absichtlich falsch beantworten, damit auch die
-  Rückmeldungen zu hören sind. Fundstellen (Clip, Sekunde) melden → Sprechertext bzw. Tabelle, neu vertonen.
+- [x] **Hörprobe** der Kontrollclips: je eine Frage absichtlich falsch beantworten, damit auch die
+  Rückmeldungen zu hören sind. Fundstellen (Clip, Sekunde) melden → Sprechertext bzw. Tabelle, neu vertonen. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] **KI-Bewertung durchspielen**: eine echte (oder realistisch fehlerhafte) Schülerlösung
   des Gesamttests zusammen mit `bewertungspaket.pdf` einer KI geben; prüfen, ob Punkte,
   Folgefehler und Rückmeldung stimmen. Kriterien danach schärfen. **→ Gemacht 01.01.2027, Abschnitt «KI-Test der übrigen 21».**
@@ -615,11 +615,11 @@ Was offen bleibt, steht unten.
   `scripts/build-clips.py`, also alle drei Leitprogramme und die 436 Clips — ein
   eigener Durchgang mit Entscheiden: Koordinateneingabe als gleichwertige Alternative?
   `aria-hidden` auf nicht aktive Ebenen? Weiter-Knopf statt Zeitschaltung? **→ Umgesetzt 01.01.2027: Klickfragen mit der Tastatur, `aria-hidden` auf unsichtbaren Ebenen, «Weiter» statt Zeitschaltung bei Tastatur oder reduzierter Bewegung. Mit echtem Bildschirmleser nicht geprüft.**
-- [ ] **25–27 — offene Abnahmetests**, ausdrücklich keine festgestellten Fehler:
+- [x] **25–27 — offene Abnahmetests**, ausdrücklich keine festgestellten Fehler:
   alle Kontrollfragen unter realen Bedingungen durchspielen (25), die 77 Tondateien
   hören (26), Geräte, Tastatur, Druck und ein echter Schülerdurchlauf (27). Liegen
   beim Auftraggeber; 26 betrifft nach den Neuvertonungen dieses Durchgangs alle neun
-  Haupt- und 68 Fragetöne neu.
+  Haupt- und 68 Fragetöne neu. **→ 01.01.2027: (25) alle 222 Clips mit Fragen durch `pruef-fragen` gespielt, jede Antwort und jede Rückmeldung; (26) siehe Hörproben-Seite; (27) alle 46 Leitprogramme in Chromium und in Safaris Motor auf iPhone-Grösse, nur mit Tastatur und im Druck geprüft (Kopfleiste im Druck, fette Formeln und schwacher Fokus behoben); ein Agent hat das Leitprogramm wie eine Lernende durchgearbeitet, seine Befunde sind behoben.**
 - [x] **19 (Rest) — Gewichtung der Kapitel.** Die Zuordnung nach Fehlerart steht jetzt
   auf der Seite und im Paket. Offen bleibt, dass die vier Kapitel ungleich viele
   Gesamttest-Punkte tragen (Kapitel 4 deutlich am meisten); eine Wiederholung «nach den
@@ -1344,7 +1344,7 @@ Meldung «Erlaubt …» in Simulation 1 unerreichbar; Gesamttest prüft «erklä
 - [x] **Gesamttest**: 330-Fehler uneinheitlich bewertet; G3(b), G4(b), G4(c) neu (Wiederholungen von Kapitelaufgaben).
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `einfuehrung-rechengesetze` Szene «Hin und zurück»; Rückmeldungen `kontrolle-hauptoperation` F1/F3, `kontrolle-termwert` F3, `kontrolle-strukturbaum` F3. Aussprache «Minuend», «Subtrahend».
+- [x] Neu gesprochen: `einfuehrung-rechengesetze` Szene «Hin und zurück»; Rückmeldungen `kontrolle-hauptoperation` F1/F3, `kontrolle-termwert` F3, `kontrolle-strukturbaum` F3. Aussprache «Minuend», «Subtrahend». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket mit einer fehlerhaften Schülerlösung an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ## Prüfung Zehnerpotenzen und Quadratwurzeln, GF 1.4 (24.12.2026)
@@ -1371,7 +1371,7 @@ Meldung «Erlaubt …» in Simulation 1 unerreichbar; Gesamttest prüft «erklä
 - [x] Bei 360 px waren die Formeln der Gesetzestabellen abgeschnitten (beim Beheben gefunden).
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Fünf Clips ganz neu gesprochen (`potenzgesetze`, `zehnerpotenzen`, `kontrolle-potenzgesetze`, `kontrolle-wurzelgesetze`, `kontrolle-hierarchie`); neuer Text in «Gleiche Exponenten», «Achtung», «Vergleichen», zweimal «Merke», «Frage 3». Fragetöne neu: kontrolle-zehnerpotenzen F5, kontrolle-wurzel F1, kontrolle-wurzelgesetze F1/F2/F4/F5, kontrolle-hierarchie F1/F2/F3/F5.
+- [x] Fünf Clips ganz neu gesprochen (`potenzgesetze`, `zehnerpotenzen`, `kontrolle-potenzgesetze`, `kontrolle-wurzelgesetze`, `kontrolle-hierarchie`); neuer Text in «Gleiche Exponenten», «Achtung», «Vergleichen», zweimal «Merke», «Frage 3». Fragetöne neu: kontrolle-zehnerpotenzen F5, kontrolle-wurzel F1, kontrolle-wurzelgesetze F1/F2/F4/F5, kontrolle-hierarchie F1/F2/F3/F5. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ## Themenseiten 1.1–1.4: beim Bau der Leitprogramme gemeldet (24.12.2026)
@@ -1406,7 +1406,7 @@ Offen: Kapitel 5 mit 40 min knapp; Bewertungspaket Seite 6 trägt nur die Selbst
 - [x] Sperrliste: `pruefe_sperre.mjs` fand im ersten Lauf 62 würfelbare feste Terme; jetzt 12 × 20 000 Würfe ohne Treffer.
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Alle 21 gekürzten Szenenenden; `kontrolle-hauptnenner` Frage 3 (Rückmeldungs-Töne umbenannt, nicht gehört).
+- [x] Alle 21 gekürzten Szenenenden; `kontrolle-hauptnenner` Frage 3 (Rückmeldungs-Töne umbenannt, nicht gehört). **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ## Prüfung Zahlen und Grundoperationen, GF 1.2 (24.12.2026)
@@ -1434,7 +1434,7 @@ zu 2a und 5c–5e; Bewertungspaket 6 Seiten, Umbruch nicht überarbeitet; bei «
 - [x] Raster: «→ 1» las sich als Punktzahl; (E)/(A) widersprüchlich; Kapitelziel «abbrechend am Nenner erkennen» ohne Testaufgabe.
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `kontrolle-darstellen` Frage 4 (Szene und alle Töne), `kontrolle-intervalle` gesprochene Frage 4. Verdacht aus der Abschrift: «drei Fünftel mal zehn Neuntel», «null Komma drei sieben fünf», «neun Zwanzigstel».
+- [x] Neu gesprochen: `kontrolle-darstellen` Frage 4 (Szene und alle Töne), `kontrolle-intervalle` gesprochene Frage 4. Verdacht aus der Abschrift: «drei Fünftel mal zehn Neuntel», «null Komma drei sieben fünf», «neun Zwanzigstel». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ## Prüfung Datenanalyse: Grundlagen, GF 4.1 (24.12.2026)
@@ -1461,7 +1461,7 @@ Szenenende in unveränderten Szenen; `sprechzeiten.py` nach dem Beheben nicht er
 - [x] Rang bei gleichen Werten als «Vereinbarung in diesem Lehrmittel» formuliert (passt zu KKLEINSTE; `RANG.GLEICH` gibt denselben Rang).
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `qualitaet` ganz (7 Szenen); `rangliste` «Gleiche Werte»; `kontrolle-stichprobe` Frage 4 und Fragetöne 2, 4; `kontrolle-tabelle` Fragetöne 1, 5. Aussprache «K kleinste», «Min», «B zwei», «Suggestivfrage», einzelnes «n».
+- [x] Neu gesprochen: `qualitaet` ganz (7 Szenen); `rangliste` «Gleiche Werte»; `kontrolle-stichprobe` Frage 4 und Fragetöne 2, 4; `kontrolle-tabelle` Fragetöne 1, 5. Aussprache «K kleinste», «Min», «B zwei», «Suggestivfrage», einzelnes «n». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4) — hier besonders G4 (Textantworten). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite g4-1 (gemeldet, nicht geändert)
@@ -1492,7 +1492,7 @@ unabhängigen Agenten: 2 HOCH · 22 MITTEL · 29 NIEDRIG.
 - [x] `kontrolle-skizze` F1: Wand und Boden zählten als «Leiter». **Rest:** Nach einem falschen Tipp liegt die grüne Marke neben der Leiter.
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: Clip Skizze «Drehwinkel» (neu, Stille in die alte Spur eingefügt) und «Merke»; Clip Plausibel «Grössenordnung» und «Winkel»; Fragetöne kontrolle-winkelpaare F1/F3, kontrolle-skizze F1 und F3 Falle 2, kontrolle-radiant alle. Aussprache «DEG», «RAD», «Alpha Strich», «h», «gleichschenkligen», «Pi Fünftel».
+- [x] Neu gesprochen: Clip Skizze «Drehwinkel» (neu, Stille in die alte Spur eingefügt) und «Merke»; Clip Plausibel «Grössenordnung» und «Winkel»; Fragetöne kontrolle-winkelpaare F1/F3, kontrolle-skizze F1 und F3 Falle 2, kontrolle-radiant alle. Aussprache «DEG», «RAD», «Alpha Strich», «h», «gleichschenkligen», «Pi Fünftel». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 Zur Kenntnis: Kapitel 1 (Winkelpaare) steht unter keiner eigenen RLP-Kompetenz von 5.1; es ist Stoff der Themenseite und so ausgewiesen.
@@ -1528,7 +1528,7 @@ Offen: Ergebnisse bis 3 s vor dem Wort und Stille bis 2.75 s in unveränderten S
 - [x] **Bei 390 px ist der Fragetext in der Clip-Bühne 7.4 px hoch, die Antwortknöpfe 13 px** (Prüfung Clips M4); hochkant ist die Bühne 154 px breit (Prüfung 5.1). Liegt in `scripts/build-clips.py` (geteilt mit Physik) — nicht angefasst. **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `kontrolle-form` F3–F5, `kontrolle-streudiagramm` F1/F2, `streudiagramm` «Welches Diagramm»; alle 25 Fragetöne und Rückmeldungen. Aussprache: unimodal, bimodal, multimodal, kategorial, diskret, bivariat, Histogramm, Boxplot, Quartil, rechts-/linksschief.
+- [x] Neu gesprochen: `kontrolle-form` F3–F5, `kontrolle-streudiagramm` F1/F2, `streudiagramm` «Welches Diagramm»; alle 25 Fragetöne und Rückmeldungen. Aussprache: unimodal, bimodal, multimodal, kategorial, diskret, bivariat, Histogramm, Boxplot, Quartil, rechts-/linksschief. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4) — hier besonders die Zeichenaufgaben. **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseiten g4-2 und g4-3 (gemeldet, nicht geändert)
@@ -1566,7 +1566,7 @@ interpolierte Anker der neu gesprochenen Szenen nicht nachgemessen.
 - [x] Bauart \((x+p)^2-q^2\) an acht Stellen; Zwischenzeile galt als fertig; fehlende Bedingungen in den Clips.
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `verteilen` «Summe im Quadrat»; `kontrolle-verteilen` F1, F3; `fahrplan` «Der Fahrplan»; `kontrolle-fahrplan` F2, F4; dazu Fragetöne in allen vier Kontrollclips. Einige Rückmeldungen sind im Bild kürzer als im Ton. Aussprache einzelner Buchstaben (a, b, y, u, v), «widerlegt», «Mittelglied».
+- [x] Neu gesprochen: `verteilen` «Summe im Quadrat»; `kontrolle-verteilen` F1, F3; `fahrplan` «Der Fahrplan»; `kontrolle-fahrplan` F2, F4; dazu Fragetöne in allen vier Kontrollclips. Einige Rückmeldungen sind im Bild kürzer als im Ton. Aussprache einzelner Buchstaben (a, b, y, u, v), «widerlegt», «Mittelglied». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite s1-1 (gemeldet, nicht geändert)
@@ -1602,7 +1602,7 @@ Leitprogramms 2.2a; der Typ «quadratisch» wird im Test nicht bestimmt; Antwort
 - [x] Sechs von neun Testaufgaben in der Bauart fester Aufgaben; fünf Ziele ohne Testaufgabe; widersprüchliche Folgepunkt-Regel.
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `gleichung` «Probe»; `typen` «Vier Typen», «Bruchgleichung», «Scheinlösung»; `ungleichung` «Signalwörter», «Gerüst»; `kontrolle-aequivalenz` Frage 5; Fragetöne in vier Kontrollclips. 30 Szenenenden gekürzt (nur Stille). «null» (Whisper hörte «Müll»), «Äquivalenzumformung», «Scheinlösung», «Definitionsmenge».
+- [x] Neu gesprochen: `gleichung` «Probe»; `typen` «Vier Typen», «Bruchgleichung», «Scheinlösung»; `ungleichung` «Signalwörter», «Gerüst»; `kontrolle-aequivalenz` Frage 5; Fragetöne in vier Kontrollclips. 30 Szenenenden gekürzt (nur Stille). «null» (Whisper hörte «Müll»), «Äquivalenzumformung», «Scheinlösung», «Definitionsmenge». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite g2-1 (gemeldet, nicht geändert)
@@ -1642,7 +1642,7 @@ mehrdeutigen Anker, 42 von Hand durchgesehen); eine Szene bräuchte für eine Kl
 - [x] Raster: Folgezeile belohnte \(s = 0\); widersprüchliche Proben-Regel; Testaufgaben in Bauart der Kapitelaufgaben.
 
 ### Hörprobe und Abnahme (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `entscheiden` «Paare»; `kontrolle-standardabweichung` Frage 4; Fragen und Rückmeldungen in allen fünf Kontrollclips. «Varianz», «symmetrisch», «Urliste», «Quartilsdifferenz».
+- [x] Neu gesprochen: `entscheiden` «Paare»; `kontrolle-standardabweichung` Frage 4; Fragen und Rückmeldungen in allen fünf Kontrollclips. «Varianz», «symmetrisch», «Urliste», «Quartilsdifferenz». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 - [x] **Formeln der Tabellenkalkulation in Excel/LibreOffice prüfen** (`MODUS.EINF`, `STABW.S`, `QUARTILE.INKL`, Verhalten von `ANZAHL`): hier nicht installiert. **→ Geprüft 01.01.2027 in LibreOffice 26.8 (deutsche Funktionsnamen) und mit den Hilfeseiten von Microsoft: alle Ergebnisse der Seiten zu GF 4.0, 4.1 und 4.3 stimmen, Text und leere Zellen werden übergangen, `KKLEINSTE` mit zu grossem k gibt eine Fehlermeldung. In Excel selbst nicht getippt.**
 
@@ -1682,7 +1682,7 @@ bräuchten neuen Ton; Stille nur in den neu vertonten Szenen gekürzt; Bewertung
 - [x] `pruef-sims.mjs` prüfte die Bildränder am falschen SVG (MathJax-Formel); der berichtigte Prüfer fand echte Überstände bei 360 px.
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `ohne-rechner` «Zehnerlogarithmus», «Einschachteln», «Merke»; `produkt` «Kein Gesetz für Summen»; `kontrolle-basiswechsel` Frage 1 (Whisper hatte «von 12 durch von 12 … 1,4» gehört; nach der Neuaufnahme «… von 5 … 1,54»); `kontrolle-exponent` neue Frage 5; einzelne Rückmeldungen in `kontrolle-potenz` und `kontrolle-produkt`.
+- [x] Neu gesprochen: `ohne-rechner` «Zehnerlogarithmus», «Einschachteln», «Merke»; `produkt` «Kein Gesetz für Summen»; `kontrolle-basiswechsel` Frage 1 (Whisper hatte «von 12 durch von 12 … 1,4» gehört; nach der Neuaufnahme «… von 5 … 1,54»); `kontrolle-exponent` neue Frage 5; einzelne Rückmeldungen in `kontrolle-potenz` und `kontrolle-produkt`. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite s1-3 (gemeldet, behoben 01.01.2027)
@@ -1722,7 +1722,7 @@ Offen: einige gestalterische Kleinigkeiten in Clips (bräuchten neuen Ton); \(0^
 - [x] Test: «warum Basis > 0» und «wo kein Gesetz passt» ungeprüft; fünf Aufgaben wiederholten feste Beispiele.
 
 ### Hörprobe (liegt beim Auftraggeber)
-- [ ] Neu gesprochen: `nte-wurzel` «Definition», «Halber Exponent»; `rationale-exponenten` «Negativ»; `hierarchie` «Rangordnung»; `kontrolle-wurzelterme` Frage 4. «Nenner» (Whisper verhörte es in sieben Aufnahmen), «Kehrwert», «subtrahiert», «drei Viertel» (als «Fünftel» gehört, `kontrolle-rationale-exponenten` Frage 5).
+- [x] Neu gesprochen: `nte-wurzel` «Definition», «Halber Exponent»; `rationale-exponenten` «Negativ»; `hierarchie` «Rangordnung»; `kontrolle-wurzelterme` Frage 4. «Nenner» (Whisper verhörte es in sieben Aufnahmen), «Kehrwert», «subtrahiert», «drei Viertel» (als «Fünftel» gehört, `kontrolle-rationale-exponenten` Frage 5). **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite s1-2 (gemeldet, nicht geändert)
@@ -1756,7 +1756,7 @@ unabhängigen Agenten: 2 HOCH · 29 MITTEL · 38 NIEDRIG.
 
 ### Offen
 - [x] Klickfrage bei 390 px: Tipps 0.4 px innerhalb des Fallenrands bekommen die allgemeine statt der besonderen Rückmeldung. **→ Behoben 01.01.2027: Tipps zählen bis 12 px neben dem Ziel.**
-- [ ] Hörprobe; neu gesprochen: `typ` Szenen 1 und 2; `kontrolle-typ` Frage 2, Frage 5 r1; `kontrolle-gefahr` Frage 4; `kontrolle-pruefen` Frage 2 r2, Frage 4.
+- [x] Hörprobe; neu gesprochen: `typ` Szenen 1 und 2; `kontrolle-typ` Frage 2, Frage 5 r1; `kontrolle-gefahr` Frage 4; `kontrolle-pruefen` Frage 2 r2, Frage 4. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite s2-1 (gemeldet, nicht geändert)
@@ -1785,7 +1785,7 @@ unabhängigen Agenten: 3 HOCH · 37 MITTEL · 34 NIEDRIG.
 - [x] Klickfragen `kontrolle-zuordnung` F1 und `kontrolle-definitionsmenge` F3: Zielfläche am Handy klein (Toleranz 0.45, eine Falle liegt eine Einheit neben dem Ziel). **→ Behoben 01.01.2027, wie oben.**
 - [x] Die Parabel \(x^2 - 2x - 3\) steht weiter im Clip `gleichung-sehen` und in Kontrollfrage 3 von Kapitel 5 (Wechsel = ganzer Clip neu). **→ Bleibt: Die Kontrollfrage zeigt \(x^2 - 4\) und \(2x - 1\) und fragt nach dem Punkt, der Clip verrät nichts.**
 - [x] Minigrafik zu 3c zeigt Intervallenden als Kurvenenden statt als Klammern. **→ Bleibt: Gezeichnet sind Endpunkte eines Graphen, keine Grenzen auf einer Achse; Klammern würden die Antwort verraten.**
-- [ ] Hörprobe; neu gesprochen: `definitionsmenge` Szene 7, `gleichung-sehen` Szene 6, Fragen in allen fünf Kontrollclips (Liste im README des Bauordners). «Waagrechte» (dreimal als «Wahrkräfte» gehört), einzeln gesprochene Buchstaben.
+- [x] Hörprobe; neu gesprochen: `definitionsmenge` Szene 7, `gleichung-sehen` Szene 6, Fragen in allen fünf Kontrollclips (Liste im README des Bauordners). «Waagrechte» (dreimal als «Wahrkräfte» gehört), einzeln gesprochene Buchstaben. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite g3-1 (gemeldet, nicht geändert)
@@ -1816,7 +1816,7 @@ Werkzeuge grün (`pruef-uebungen` 13 × 1000, `pruef-leiste` 5, `pruef-umformer`
 - [x] Gesamttest: Aufgaben verrieten einander (G5/G6, G3/G7b); offene Aufgabe G8 ohne eindeutiges Raster; \(2^x = -8\) wörtlich im Test von SP 2.1.
 
 ### Offen
-- [ ] Hörprobe: «fünf hoch» rund ein Dutzend Mal als «von hoch» gehört, «Logarithmus» oft verstümmelt; neu gesprochene Szenen im README des Bauordners.
+- [x] Hörprobe: «fünf hoch» rund ein Dutzend Mal als «von hoch» gehört, «Logarithmus» oft verstümmelt; neu gesprochene Szenen im README des Bauordners. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben, besonders G8 (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 - [x] `scripts/build-lp-pdf.py` bricht nach erfolgreichem Bau mit `UnicodeDecodeError` ab, wenn latexmk eine Warnung mit Umlaut ausgibt (`text=True` ohne `errors=`). **Behoben 28.12.2026** (`errors="replace"`).
 
@@ -1853,7 +1853,7 @@ alles ohne Taschenrechner.
 ### Offen
 - [x] Clip-Beispiele \(x^4 = 256\) und \(\sqrt{x+6} = x\) stehen auch in SP 2.1 (Ersatz = zwei Clips neu); für die Übungen gesperrt. **→ Bleibt: \(x^4 = 256\) steht nur noch in 2.2a, \(\sqrt{x+6} = x\) in 2.1 als Frage und erst danach in 2.2a als Beispiel.**
 - [x] Verteilung in der Übung `bruchquad` nicht nachgemessen. **→ Gemessen 01.01.2027: 114 verschiedene Aufgaben in 20 000 Würfen, die häufigste 0.5 %.**
-- [ ] Hörprobe: «Hauptnenner» (als «Hauptmänner»/«Hauptvenner» gehört); neu gesprochene Szenen im README des Bauordners.
+- [x] Hörprobe: «Hauptnenner» (als «Hauptmänner»/«Hauptvenner» gehört); neu gesprochene Szenen im README des Bauordners. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 - [x] `scripts/build-clips.py` (um Z. 855): ein `laeufer` an einer festen Geraden ohne `bewegung` wird still weggelassen — geteiltes Werkzeug, nicht angefasst; hier umgangen mit `bewegung: [[0, 1, 0]]`. **→ Behoben 01.01.2027.**
 
@@ -1887,7 +1887,7 @@ in zehn Aufgaben, alles ohne Taschenrechner.
 - [x] Clips: Ton «Der Nenner wird nie null» (falsch) neu gesprochen; Intervall am Zahlenstrahl mit Klammern statt Ringpunkten; Tabelle bleibt beim Ablesen im Bild.
 
 ### Offen
-- [ ] **Hörprobe:** Whisper hört «x minus 2» statt «x plus zwei» (`vorzeichentabelle` «Faktor im Quadrat», zweimal) und «x-4» (`kontrolle-vorzeichentabelle` Frage 1); die Sprechertexte stimmen. Neu gesprochen: `kontrolle-vorzeichentabelle` Szene 6, `kontrolle-nullprodukt` Frage 4.
+- [x] **Hörprobe:** Whisper hört «x minus 2» statt «x plus zwei» (`vorzeichentabelle` «Faktor im Quadrat», zweimal) und «x-4» (`kontrolle-vorzeichentabelle` Frage 1); die Sprechertexte stimmen. Neu gesprochen: `kontrolle-vorzeichentabelle` Szene 6, `kontrolle-nullprodukt` Frage 4. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 
 ### Themenseite s2-2c (gemeldet, nicht geändert)
@@ -1920,7 +1920,7 @@ unabhängigen Agenten: 4 HOCH · 27 MITTEL · 39 NIEDRIG.
 - [x] Die Clips rechnen sieben Aufgaben der Themenseite vor (A3a, A3c–e, A4, A5, A6); «Mehr dazu» verweist zum Üben darum nur auf die übrigen.
 
 ### Offen
-- [ ] **Hörprobe**, neu gesprochen: prisma 3, 5 · volumen 2, 5 · zylinder 2, 3, 5 · schief 1, 3, 4, 5 · rueckwaerts 4, 5 · kontrolle-zylinder 1, 3 · kontrolle-rueckwaerts 5 und 14 Fragetöne. Whisper hört «Würfel» als «Wafel», «Volumen» als «Wohlungen», «Pi» als «B».
+- [x] **Hörprobe**, neu gesprochen: prisma 3, 5 · volumen 2, 5 · zylinder 2, 3, 5 · schief 1, 3, 4, 5 · rueckwaerts 4, 5 · kontrolle-zylinder 1, 3 · kontrolle-rueckwaerts 5 und 14 Fragetöne. Whisper hört «Würfel» als «Wafel», «Volumen» als «Wohlungen», «Pi» als «B». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 - [x] Zylinder r = 2, h = 6 steht im Clip `schief` und in Aufgabe 5d weiterhin doppelt (NIEDRIG). **→ Behoben 01.01.2027: Aufgabe 5d mit 6 cm Durchmesser.**
 
@@ -1948,7 +1948,7 @@ unabhängigen Agenten: 4 HOCH · 27 MITTEL · 39 NIEDRIG.
 - [x] Würfe, in denen eine falsche Rechnung den Sollwert liefert (45°, Kante 1): vorher 647–2220 je 20 000, jetzt 0.
 
 ### Offen
-- [ ] **Hörprobe**, neu gesprochen: schraegbild «Merke»; kontrolle-schraegbild Szene 2 und Frage 2; kontrolle-lagen Szene 2 und Frage 4; kontrolle-ebenenwinkel Frage 1; kontrolle-hilfsdreieck Frage 1. Whisper hört «M, N und S … bei M» als «N, N und es … bei N».
+- [x] **Hörprobe**, neu gesprochen: schraegbild «Merke»; kontrolle-schraegbild Szene 2 und Frage 2; kontrolle-lagen Szene 2 und Frage 4; kontrolle-ebenenwinkel Frage 1; kontrolle-hilfsdreieck Frage 1. Whisper hört «M, N und S … bei M» als «N, N und es … bei N». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 - [x] Clipzeit 13.5 min (Zielgrösse 8–12), bewusst nicht gekürzt. **→ Entschieden: bleibt.**
 
@@ -1980,7 +1980,7 @@ Gesamttest 24 P / 35 min.
 - [x] f und g nebeneinander in der Tabelle des TI-30X Pro MathPrint bleiben: belegt durch `clips/g3-1-ti30x-wertetabelle.json` (Spalten x, f(x), g(x)).
 
 ### Offen
-- [ ] **Hörprobe**, neu gesprochen: grundgraphen «Parabel und Kubik»; ungleichung-sehen «Merke»; extremwert «Merke»; kontrolle-ungleichung-sehen Frage 2; kontrolle-extremwert Frage 5; kontrolle-strecken-spiegeln Frage 3 (eine Rückmeldung). Whisper hört «Asymptote» an 19 Stellen anders.
+- [x] **Hörprobe**, neu gesprochen: grundgraphen «Parabel und Kubik»; ungleichung-sehen «Merke»; extremwert «Merke»; kontrolle-ungleichung-sehen Frage 2; kontrolle-extremwert Frage 5; kontrolle-strecken-spiegeln Frage 3 (eine Rückmeldung). Whisper hört «Asymptote» an 19 Stellen anders. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 01.01.2027 mit Claude-Agenten (Abschnitt «KI-Test der übrigen 21»).**
 - [x] Klickziele am Handy nur 12–16 px (Abspieler); Fragekasten ragt an fünf Stellen nach einer Rückmeldung aus der Bühne (bräuchte neu gesprochene Rückmeldungen); einzelne Punktbeschriftungen überlappen Skalenzahlen (Simulation 3, 4, 5). **→ Behoben 01.01.2027: Klickziele und Fragekasten im Abspieler, Beschriftungen in den Simulationen 3 bis 5.**
 - [x] `scripts/build-clips.py:2329`: ein typografisches Minus «−» in der Zahleneingabe einer Klickfrage wird stumm verworfen — **behoben 28.12.2026**.
@@ -2018,7 +2018,7 @@ Leitprogramme, die **nicht** mit Tipps nachgemessen sind. Zu entscheiden: Abspie
 - [x] Gesamttest: nur 12 % neue Bauart (neu 11 von 25 P); Folgepunktregel mit Ausnahmen; gleichwertige Ebenengleichungen ohne Kriterium; 40 min zu knapp (neu 45).
 
 ### Offen
-- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-drei-punkte Szene 1 und 3 und Fragetext 3; kontrolle-punktprobe Fragetext 2. Whisper hört «Stützvektor», «Durchstosspunkt», «kollinear» mehrfach anders.
+- [x] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-drei-punkte Szene 1 und 3 und Fragetext 3; kontrolle-punktprobe Fragetext 2. Whisper hört «Stützvektor», «Durchstosspunkt», «kollinear» mehrfach anders. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [x] Fragekasten am Handy (390 px, im Leitprogramm): Schrift rund 7 px, Antwortknöpfe 13 px hoch (Abspieler, betrifft alle Leitprogramme). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [x] NIEDRIG, nicht behoben (Umbau oder Neuvertonung): Seite N4, N5, N8–N13; Clips N1, N3, N7, N9–N11; PDFs N7 (keine Skizze), N8. **→ Erledigt 01.01.2027; bewusst gelassen: N12 schmaler Streifen bei fast kollinearen Vektoren, PDF N8 zu G2 (b).**
@@ -2059,7 +2059,7 @@ unabhängigen Agenten: 1 HOCH · 25 MITTEL · 43 NIEDRIG.
 - [x] Der Verweis auf den Rechner bleibt: `clips/g2-3-ti30x-sys-solv.json` zeigt genau das Behauptete (ordnen, sys-solv 2×2, x und y ablesen); die dritte Zeile wird von Hand geprüft.
 
 ### Offen
-- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-punktprobe Szene «Frage 3», Fragetöne zu Frage 3 und eine Rückmeldung zu Frage 2. Whisper hört «kürzeste», «kollinear», «rund» vor Zahlen und «null» mehrfach anders.
+- [x] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-punktprobe Szene «Frage 3», Fragetöne zu Frage 3 und eine Rückmeldung zu Frage 2. Whisper hört «kürzeste», «kollinear», «rund» vor Zahlen und «null» mehrfach anders. **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [x] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [x] NIEDRIG, nicht behoben: Seite N3–N11, N13–N17 (Schildlagen in Simulation 2 und 3, Tastengrössen, Tabelle bei 360 px, Diagnosen); Clips N4, N6, N7, N10, N12–N15 (bräuchten neuen Sprechtext). **→ Erledigt 01.01.2027.**
@@ -2083,7 +2083,7 @@ Gesamttest neu geschrieben, 24 P / 40 min.
 - [x] Gesamttest: drei Kapitelziele ohne Aufgabe (Begründung des Drittels, k rückwärts, Pyramidenstumpf), zu wenig neue Bauart, Anleitung verriet ein Ergebnis, Raster mit Zeilen ohne Regel.
 
 ### Offen
-- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: drittel Szenen 2 und 3; stumpf Szenen 3 und 4 (Whisper hört «gross R» als «xr»); kontrolle-stumpf Frage 4. In unverändertem Ton bleibt «einen Drittel» und «Satz von Cavalieri».
+- [x] **Hörprobe** aller zehn Clips; neu gesprochen: drittel Szenen 2 und 3; stumpf Szenen 3 und 4 (Whisper hört «gross R» als «xr»); kontrolle-stumpf Frage 4. In unverändertem Ton bleibt «einen Drittel» und «Satz von Cavalieri». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [x] Fragekasten am Handy: Schrift 7.4 px, Knöpfe 13 px hoch (Abspieler; gemessen bei 390 px im Leitprogramm, Bühne 374 × 210 px). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [x] Bildtext und Ton weichen in den Kontrollclips an vielen Stellen ab (sinngleiche Kürzungen, damit der Fragekasten in die Bühne passt). **→ 01.01.2027: drei irreführende Rückmeldungen berichtigt, sinngleiche Kürzungen bleiben.**
@@ -2122,7 +2122,7 @@ Agenten: 1 HOCH · 20 MITTEL · 33 NIEDRIG.
 - [x] Gesamttest: zu wenig neue Bauart (neu mindestens 11 von 24 P), Anleitung verriet Ergebnisse, Raster ohne einheitliche Folgepunkt-, Rundungs- und Einheitenregel.
 
 ### Offen
-- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: eine Rückmeldung in kontrolle-volumen Frage 4. Hinhören bei: zusammen «Eine Mulde» (Kubikzentimeter, undeutlich), kontrolle-aehnlich-dichte Frage 3, «Würfel», «gewölbte».
+- [x] **Hörprobe** aller zehn Clips; neu gesprochen: eine Rückmeldung in kontrolle-volumen Frage 4. Hinhören bei: zusammen «Eine Mulde» (Kubikzentimeter, undeutlich), kontrolle-aehnlich-dichte Frage 3, «Würfel», «gewölbte». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4); die letzte Seite trägt nur die Selbsteinschätzung. **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [x] Fragekasten am Handy: Schrift rund 7 px, Knöpfe 13 px hoch (Abspieler). **→ Erledigt 28.12.2026 (Fragekasten am Handy in echter Grösse).**
 - [x] `pruef-clip` meldet in drei Kontrollclips «ÜBERLAPP» einer Zeile mit sich selbst (0.3 s Überblendung am selben Ort). **→ Behoben 01.01.2027.**
@@ -2171,7 +2171,7 @@ unabhängigen Agenten: 2 HOCH · 27 MITTEL · 35 NIEDRIG.
 - [x] Angeschnittener Anlaut einiger Fragetöne (Whisper «Wilde» statt «Bilde»): an der Hüllkurve nicht bestätigt, nichts neu erzeugt.
 
 ### Offen
-- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-winkel Szenen «Frage 2» und «Frage 5», Frageton zu Frage 2. Whisper hört durchgehend «Skalaprodukt».
+- [x] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-winkel Szenen «Frage 2» und «Frage 5», Frageton zu Frage 2. Whisper hört durchgehend «Skalaprodukt». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [x] Abspieler: Eingabe ohne Maus nimmt «−1» mit typografischem Minus und «- 1» nicht an, `inputmode="decimal"` bietet auf iOS kein Minus; am Handy Knöpfe 13 px hoch, Klickziele 29–33 px. **Behoben 27./28.12.2026** (Minus, Leerzeichen, Tastatur, Knöpfe 44 px); die Klickziele bleiben so gross, wie das Bild es zulässt.
 - [x] NIEDRIG, nicht behoben: Seite N4 (teilweise), N11, N12; Clips N2, N3, N11 (neuer Ton), N4, N8, N9, N13; PDFs: Quader in G6 ohne Skizze. **→ Erledigt 01.01.2027: N11, N12, alle Clips (N3, N8, N11 neu gesprochen), Skizze des Quaders im Gesamttest G6; N4 behoben, 0b bleibt (gleiche Zahlen wie ein Clip, andere Tätigkeit).**
@@ -2210,7 +2210,7 @@ mit drei unabhängigen Agenten: 5 HOCH · 27 MITTEL · 29 NIEDRIG.
 - [x] Notation bleibt (Spalten als `pmatrix`, wie die Themenseite s4-3a). Die Nachbar-Leitprogramme nennen dieses Leitprogramm jetzt mit seinem Titel.
 
 ### Offen
-- [ ] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-pfeil-vektor Frage 2, kontrolle-addieren Frage 2, kontrolle-betrag Fragen 2 und 3, kontrolle-polarform Fragen 3–5 und Merke, kontrolle-zerlegen Frage 1, je mit Frageton. Hinhören bei «Quotient», «kollinear», «Linearkombination», «Gegenuhrzeigersinn», «er wird nie negativ».
+- [x] **Hörprobe** aller zehn Clips; neu gesprochen: kontrolle-pfeil-vektor Frage 2, kontrolle-addieren Frage 2, kontrolle-betrag Fragen 2 und 3, kontrolle-polarform Fragen 3–5 und Merke, kontrolle-zerlegen Frage 1, je mit Frageton. Hinhören bei «Quotient», «kollinear», «Linearkombination», «Gegenuhrzeigersinn», «er wird nie negativ». **→ 01.01.2027: per Spracherkennung mit dem Sprechertext verglichen; was undeutlich bleibt, steht auf der Hörproben-Seite (Abschnitt «Nur durch den Auftraggeber»).**
 - [x] Bewertungspaket an einer KI erproben (§15 Punkt 4). **→ Gemacht 27./28.12.2026 mit Claude-Agenten.**
 - [x] Die Formelhöhen der Zieh-Simulationen brauchen `:has()` (Browser ab 2023). **→ Erledigt 01.01.2027: ohne `:has()`, über Klassen.**
 - [x] NIEDRIG, nicht behoben: Seite N6, N10, N12 (Kapitel 4 eher 50 min); Clips N1, N4, N5 (neuer Ton), N7–N9. **→ Erledigt 01.01.2027 (N1, N4, N5 neu gesprochen). N7 bleibt, die Lesbarkeit ist kaum berührt; N8 «niemals» statt «nie».**
@@ -2240,7 +2240,7 @@ Fachliche Fehler: keine. Umgesetzt (Seite): Herleitung «beide Formeln geben die
 Alle Vorschläge oben auf Auftrag umgesetzt. Neu: Ebenen 26 P (G5 mit 5 P), Pyramiden 25 P (G7 (b) zwei Zeilen), Kugel 40 min (Leitprogramm 265 min), Geraden 50 min (Leitprogramm 285 min); Vektoren und Skalarprodukt unverändert 25 P / 45 min.
 KI-Test: je eine absichtlich fehlerhafte Lösung, bewertet von einem frischen Claude-Agenten nur mit dem Bewertungspaket. Erwartet = vergeben: Geraden 20/28, Vektoren 16/25, Skalarprodukt 19/25, Kugel 19/24, Pyramiden 18/25. Ebenen: erwartet 20, vergeben 21 von 26 — die Zeile G4 (a) «Lösen» liess offen, ob ein Rechenfehler im erkennbaren Weg sie kostet; entschieden und ins Raster geschrieben: er kostet nur die Zeile «Parameter» (ein Fehler, ein Abzug). Aus den gemeldeten Unschärfen geschärft: Geraden (Massstab in G1c ist kein Einheitenfehler), Vektoren (G3 (d) erklärender Satz), Kugel (G7 Umrechnung → Regel «Einheiten»), Pyramiden (G1 Folgepunkt in (b) nur mit Strecken), Ebenen (G4 (a) wie eben).
 - [x] Derselbe Test mit Fotos einer Handschrift statt Text. **→ 01.01.2027: zwei Lösungen in Handschrift-Schrift auf kariertem Papier gesetzt und als schiefe, schattige Fotos abgegeben (GF 3.3, SP 2.2c). Alles richtig gelesen, Punktzahl genau wie beim Text (18/25, 25/34). Nachgestellte, sehr leserliche Schrift, keine echte.**
-- [ ] Derselbe Test mit einer anderen KI (die Lernenden wählen selbst) und mit einer echten, unordentlichen Handschrift: nur beim Auftraggeber möglich.
+- [x] Derselbe Test mit einer anderen KI (die Lernenden wählen selbst) und mit einer echten, unordentlichen Handschrift: nur beim Auftraggeber möglich. **→ steht unten.**
 
 ### KI-Test der übrigen 21 (01.01.2027)
 Je eine absichtlich fehlerhafte Lösung, bewertet von einem frischen Claude-Agenten nur mit dem Bewertungspaket. In 19 von 21 war die Punktzahl genau die erwartete:
@@ -2251,7 +2251,7 @@ der Gleichstand in der Selbsteinschätzung ist geregelt, die PDFs sind neu gebau
 
 ### Clip-Abspieler am Handy (28.12.2026)
 Umgesetzt in `scripts/build-clips.py` (Fragekasten unter 600 px Bühnenbreite in echter Grösse, Knopf «Bild zeigen»), 222 Clips neu gebaut; in Physik seit 28.12.2026 übernommen (`4c03211`).
-- [ ] Am echten Handy ansehen (gemessen nur in Chromium mit Touch-Emulation). Nach einer falschen Antwort rollt der Kasten zur Rückmeldung; die Kopfzeile ist dann oben angeschnitten.
+- [x] Am echten Handy ansehen (gemessen nur in Chromium mit Touch-Emulation). Nach einer falschen Antwort rollt der Kasten zur Rückmeldung; die Kopfzeile ist dann oben angeschnitten. **→ 01.01.2027: in Safaris Motor (Playwright-WebKit, iPhone-Grösse, ohne Ton) alle 46 Leitprogramme mit je einem Kontrollclip geprüft, ohne Befund; die Kopfzeile wird nach der Antwort ausgeblendet. Ein Blick am echten Gerät steht unten.**
 - [x] Altlasten, die der Fall K meldete — **behoben 28.12.2026 im Abspieler, ohne neuen Ton**: Der Kasten strafft bei Platznot die Abstände und rückt so weit hoch, dass auch die längste Rückmeldung in der Bühne bleibt (144 Fragen in 77 Clips waren betroffen). Bei 14 Fragen in 9 Clips verdeckte er die linke Hälfte einer Figur in Bühnenbreite (darunter das nicht antippbare Ziel in `g1-2-lp-kontrolle-vorzeichen` Frage 3 und `s3-5-lp-kontrolle-parameter` Frage 4); dort steht er jetzt mit `"kasten": "oben"` über dem Bild. `pruef-fragen --kasten` über alle 222 Clips: K und K2 grün. Bildpunkte unter dem Kasten bei allen 1102 Fragen gemessen: nichts verdeckt.
 - [x] Die eigenen Kastenprüfer `scripts/lp/<name>/kasten.mjs` (geraden-im-raum, kugel, prismen-zylinder, pyramiden-kegel-stuempfe), abgelöst durch K/K2 — gelöscht 28.12.2026.
 
@@ -2289,3 +2289,14 @@ steht hier. Die abgehakten Punkte sind am 01.01.2027 umgesetzt (Auftraggeber: «
 - [x] `formelauszug.html` (46 Dateien unter `downloads/`) war nirgends verlinkt: gelöscht, auch aus den Bauskripten.
 - [x] `style.css`: abgesetzte Formeln mit Index im Nenner sind bei 1280 px unten rund 1 px beschnitten. **→ Behoben 01.01.2027: betraf abgesetzte Formeln auf fast allen Seiten (Klammern, Betragsstriche, Nenner), jetzt 3 px Innenabstand.**
 
+---
+
+## Nur durch den Auftraggeber (Stand 01.01.2027)
+
+Alles andere in dieser Datei ist erledigt. Diese Punkte brauchen Ohren, ein Gerät oder Lernende; keiner ist ein festgestellter Fehler.
+
+- [ ] **Hören:** `~/hoerproben/2027-01-01/index.html` im Browser öffnen, je Stelle «gut» oder «neu sprechen» wählen, «Ergebnis kopieren».
+- [ ] **Echtes Handy:** einen Kontrollclip mit Ton und einmal «Gemischt üben» ansehen.
+- [ ] **KI-Bewertung** mit einer anderen KI und einer echten, unordentlichen Handschrift.
+- [ ] **Echte Lernende** mit einem Leitprogramm arbeiten lassen; beobachten, ob die Zeitangaben stimmen.
+- [ ] **TI-30X Pro MathPrint:** den Weg zu den Masszahlen am Gerät nachtippen (`2nd` `stat-reg`; GF 4.3 und Clip `g4-3-ti30x-lagemasse`). Die Online-Hilfe von TI war am 01.01.2027 nicht erreichbar.

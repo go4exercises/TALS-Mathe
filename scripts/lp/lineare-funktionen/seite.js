@@ -194,14 +194,15 @@
        sonst so weit verschoben, dass sie es tun. Bei m = 3, b = −5, Δx = 6 lag die Ecke
        früher bei (−3 | −14) — ausserhalb, während die Zahlenzeile trotzdem 18 : 6 zeigte. */
     function startX(m, b, dx){
-      var X = -3, rand = 0.4;
-      if (m === 0) return X;
-      var lo = Math.min(m * X + b, m * (X + dx) + b), hi = Math.max(m * X + b, m * (X + dx) + b);
-      var d = 0;
-      if (hi > FENSTER.y1 - rand) d = (FENSTER.y1 - rand - hi) / m;
-      else if (lo < FENSTER.y0 + rand) d = (FENSTER.y0 + rand - lo) / m;
-      X = Math.round((X + d) * 2) / 2;
-      return Math.max(FENSTER.x0 + 0.5, Math.min(FENSTER.x1 - 0.5 - dx, X));
+      if (m === 0) return -3;
+      // Auf der Seite der waagrechten Kathete 1.4 Einheiten Rand für «Δx = …», sonst 0.4; auf halbe Stellen nach innen gerundet
+      for (var rand = 1.4; rand > 0; rand -= 1){
+        var lo = Math.ceil(2 * ((m > 0 ? FENSTER.y0 + rand : FENSTER.y1 - rand) - b) / m) / 2,
+            hi = Math.floor(2 * (((m > 0 ? FENSTER.y1 - 0.4 : FENSTER.y0 + 0.4) - b) / m - dx)) / 2;
+        lo = Math.max(lo, FENSTER.x0 + 0.5); hi = Math.min(hi, FENSTER.x1 - 0.5 - dx);
+        if (lo <= hi) return Math.max(lo, Math.min(hi, -3));
+      }
+      return Math.max(FENSTER.x0 + 0.5, Math.min(FENSTER.x1 - 0.5 - dx, lo));
     }
     var r = regler(fig, zeichnen);
     for (var k in r) (function(k){ r[k].addEventListener('input', function(){ bewegt[k] = true; pruefen(); }); })(k);
@@ -211,7 +212,7 @@
     function zeichnen(){
       var w = werte(r), m = w.m, b = w.b, dx = w.dx;
       // Δx so begrenzen, dass die Höhe des Dreiecks ins Fenster passt (|m|·Δx ≤ Höhe).
-      var dxMax = m === 0 ? 6 : Math.max(1, Math.floor(Math.min(6, (FENSTER.y1 - FENSTER.y0 - 1) / Math.abs(m)) * 2) / 2);
+      var dxMax = m === 0 ? 6 : Math.max(1, Math.floor(Math.min(6, (FENSTER.y1 - FENSTER.y0 - 1.8) / Math.abs(m)) * 2) / 2);
       if (+r.dx.max !== dxMax){ r.dx.max = dxMax; if (dx > dxMax){ r.dx.value = dxMax; dx = dxMax;
         r.dx.parentNode.querySelector('.sl-val').textContent = z(dx); } }
       var X1 = startX(m, b, dx);
@@ -220,8 +221,9 @@
       K.kurve(function(x){ return m * x + b; }, 'kurve');
       K.strecke(X1, ya, X1 + dx, ya, 'dreieck hilfslinie');
       K.strecke(X1 + dx, ya, X1 + dx, yb, 'dreieck hilfslinie');
-      K.text(X1 + dx / 2, ya - 0.75, 'Δx = ' + z(dx), 'p-m hilfslinie');
-      K.text(X1 + dx + 0.3, (ya + yb) / 2, 'Δy = ' + z(dy), 'p-m hilfslinie', 'start');
+      K.text(X1 + dx / 2, m < 0 ? ya + 0.45 : ya - 0.75, 'Δx = ' + z(dx), 'p-m hilfslinie');
+      var links = X1 + dx >= FENSTER.x1 - 3;      // am rechten Rand steht die Beschriftung links der Kathete
+      K.text(X1 + dx + (links ? -0.3 : 0.3), (ya + yb) / 2, 'Δy = ' + z(dy), 'p-m hilfslinie', links ? 'end' : 'start');
       K.punkt(X1, ya, 'p-pkt'); K.punkt(X1 + dx, yb, 'p-pkt');
       K.punkt(0, b, 'p-b');
       if (m !== 0){
@@ -411,6 +413,9 @@
       return FEST.some(function(p){ return gl(p[0], m) && gl(p[1], b); });
     }
 
+    /* Klammer um negative Faktoren; gerundete Eingabe statt des genauen Bruchs (1.67 statt 5/3) */
+    function kl(x){ return x < 0 ? '(' + tz(x) + ')' : tz(x); }
+    function gerundet(e, x){ return !gl(e, x) && Math.abs(e - x) < 0.006 && Math.abs(x * 4 - Math.round(x * 4)) > 1e-9; }
     var TYPEN = {
       /* ── Kapitel 1 ───────────────────────────────────────────── */
       'mb-lesen': { felder: ['m', 'b'], muster: 'm = {m}   b = {b}',
@@ -428,6 +433,7 @@
           if (gl(e.m, A.b) && gl(e.b, A.m)) return 'Vertauscht: \\(m\\) steht <em>vor</em> dem \\(x\\), \\(b\\) allein dahinter.';
           if (gl(e.m, -A.m) && gl(e.b, A.b)) return 'Vorzeichen von \\(m\\): Vor dem \\(x\\) steht \\(' + tz(A.m) + '\\).';
           if (gl(e.m, A.m) && gl(e.b, -A.b)) return 'Vorzeichen von \\(b\\): Hinten steht \\(' + tz(A.b) + '\\).';
+          if (A.m === 0 && !gl(e.m, 0)) return 'Hier steht kein \\(x\\): \\(f(x) = 0 \\cdot x' + plus(A.b) + '\\), also \\(m = 0\\).';
           if (!gl(e.m, A.m)) return '\\(m\\) ist der Faktor vor \\(x\\) — mit Vorzeichen.';
           return '\\(b = f(0)\\): die Zahl ohne \\(x\\), mit Vorzeichen.'; },
         loesung: function(A){ return 'm = ' + tz(A.m) + ',\\quad b = ' + tz(A.b); } },
@@ -473,6 +479,7 @@
           if (A.m === 0 && !gl(e.m, 0)) r.push('Die Gerade verläuft waagrecht: Ein Schritt nach rechts ändert die Höhe nicht, also ist \\(m = 0\\).');
           else if (gl(e.m, -A.m)) r.push('Steigt die Gerade oder fällt sie? Hier ist \\(m ' + (A.m > 0 ? '\\gt' : '\\lt') + ' 0\\).');
           else if (gl(e.m, 1 / A.m)) r.push('Der Bruch ist verkehrt: hinauf geteilt durch nach rechts, also \\(\\dfrac{\\Delta y}{\\Delta x}\\).');
+          else if (gerundet(e.m, A.m)) r.push('\\(m\\) ist gerundet. Gib den genauen Wert als Bruch ein, zum Beispiel <code>1/3</code>.');
           else if (!gl(e.m, A.m)) r.push('\\(m\\): ' + A.s + ' nach rechts — wie weit hinauf oder hinunter?');
           if (!gl(e.b, A.b)) r.push('\\(b\\): Dort schneidet die Gerade die \\(y\\)-Achse.');
           return r.join(' '); },
@@ -509,8 +516,8 @@
         eingabe: function(A){ return { art: A.art, x_0: A.art === 'genau eine' ? String(A.x0) : '' }; },
         neu: function(){
           var w = Math.random();
-          if (w < 0.12) return { m: 0, b: zufall(bereich(-6, 6, [0])), x0: null, art: 'keine',
-            text: 'Nullstelle von \\(f(x) = ' + lin(0, zufall(bereich(-6, 6, [0]))) + '\\)?' };
+          if (w < 0.12){ var hoehe = zufall(bereich(-6, 6, [0])); return { m: 0, b: hoehe, x0: null, art: 'keine',
+            text: 'Nullstelle von \\(f(x) = ' + lin(0, hoehe) + '\\)?' }; }
           if (w < 0.2) return { m: 0, b: 0, x0: null, art: 'alle reellen Zahlen',
             text: 'Nullstelle von \\(f(x) = 0\\) mit \\(D = \\mathbb{R}\\)?' };
           var m = zufall([-4, -3, -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2, 3, 4]),
@@ -536,6 +543,7 @@
               : 'Eine waagrechte Gerade auf der Höhe \\(' + tz(A.b) + '\\) erreicht die \\(x\\)-Achse nie.'; }
           if (A.art !== 'genau eine') return null;
           if (gl(e.x_0, A.x0)) return null;
+          if (gerundet(e.x_0, A.x0)) return 'Richtig gelöst, aber gerundet. Gib den genauen Wert als Bruch ein, zum Beispiel <code>-5/3</code>.';
           if (gl(e.x_0, -A.x0)) return 'Vorzeichen: \\(x_0 = -\\dfrac{b}{m} = -\\dfrac{' + tz(A.b) + '}{' + tz(A.m) + '} = ' + tz(A.x0) + '\\).';
           if (gl(e.x_0, A.b)) return '\\(' + tz(A.b) + '\\) ist \\(b\\), der Schnitt mit der \\(y\\)-Achse. Gesucht ist die Stelle mit \\(f(x) = 0\\).';
           if (gl(e.x_0, A.m)) return 'Das ist \\(m\\). Setz \\(f(x) = 0\\) und löse nach \\(x\\) auf.';
@@ -557,9 +565,9 @@
           var richtigLage = A.drauf ? 'auf g' : 'nicht auf g';
           if (gl(e.y, A.y) && e.lage === richtigLage) return null;
           if (!gl(e.y, A.y)){
-            if (gl(e.y, A.m * A.xp - A.b)) return 'Vorzeichen von \\(b\\): \\(f(' + tz(A.xp) + ') = ' + tz(A.m) + ' \\cdot ' + tz(A.xp) + plus(A.b) + '\\).';
+            if (gl(e.y, A.m * A.xp - A.b)) return 'Vorzeichen von \\(b\\): \\(f(' + tz(A.xp) + ') = ' + tz(A.m) + ' \\cdot ' + kl(A.xp) + plus(A.b) + '\\).';
             if (gl(e.y, A.yp)) return 'Nicht ganz: Gefragt ist \\(f(' + tz(A.xp) + ')\\), nicht die \\(y\\)-Koordinate von \\(P\\).';
-            return 'Nicht ganz: \\(f(' + tz(A.xp) + ') = ' + tz(A.m) + ' \\cdot ' + tz(A.xp) + plus(A.b) + '\\) — Klammer um die negative Zahl nicht vergessen.';
+            return 'Nicht ganz: \\(f(' + tz(A.xp) + ') = ' + tz(A.m) + ' \\cdot ' + kl(A.xp) + plus(A.b) + '\\)' + (A.xp < 0 ? ' — Klammer um die negative Zahl nicht vergessen.' : '. Zuerst das Produkt, dann \\(b\\).');
           }
           return 'Der Wert stimmt. Jetzt der Vergleich: \\(f(' + tz(A.xp) + ') = ' + tz(A.y) + '\\), und \\(P\\) hat die Höhe \\(' + tz(A.yp) + '\\).'; },
         loesung: function(A){ return 'f(' + tz(A.xp) + ') = ' + tz(A.y) + ' \\Rightarrow P \\text{ liegt ' + (A.drauf ? '' : 'nicht ') + 'auf } g'; } },
@@ -567,7 +575,7 @@
       /* ── Kapitel 3 ───────────────────────────────────────────── */
       // «am genauesten», weil die Typen ineinander liegen: die Identität ist auch
       // proportional, eine proportionale Funktion mit m ≠ 0 auch eine lineare.
-      'typ-erkennen': { felder: ['typ'], muster: '{typ:allgemeine lineare Funktion|proportionale Funktion|konstante Funktion|Identität|senkrechte Gerade (keine Funktion)}',
+      'typ-erkennen': { felder: ['typ'], muster: '{typ:nicht konstante lineare Funktion mit b ≠ 0|proportionale Funktion|konstante Funktion|Identität|senkrechte Gerade (keine Funktion)}',
         eingabe: function(A){ return { typ: A.typ }; },
         neu: function(){
           var art = zufall(['allg', 'prop', 'konst', 'id', 'keine']), m, b, text, typ;
@@ -575,10 +583,10 @@
           else if (art === 'konst'){ b = zufall(bereich(-5, 5, [0])); text = 'f(x) = ' + tz(b); typ = 'konstante Funktion'; }
           else if (art === 'id'){ text = 'f(x) = x'; typ = 'Identität'; }
           else if (art === 'keine'){ b = zufall(bereich(-5, 5, [0])); text = 'x = ' + tz(b); typ = 'senkrechte Gerade (keine Funktion)'; }
-          else { m = zufall([-3, -2, -1.5, 1.5, 2, 3]); b = zufall(bereich(-5, 5, [0])); text = 'f(x) = ' + lin(m, b); typ = 'allgemeine lineare Funktion'; }
+          else { m = zufall([-3, -2, -1.5, 1.5, 2, 3]); b = zufall(bereich(-5, 5, [0])); text = 'f(x) = ' + lin(m, b); typ = 'nicht konstante lineare Funktion mit b ≠ 0'; }
           return { art: art, typ: typ, gl: text, text: 'Welcher Typ passt am genauesten zu \\(' + text + '\\)?' }; },
         fehler: function(A){
-          var andere = ['allgemeine lineare Funktion', 'proportionale Funktion', 'konstante Funktion', 'Identität', 'senkrechte Gerade (keine Funktion)']
+          var andere = ['nicht konstante lineare Funktion mit b ≠ 0', 'proportionale Funktion', 'konstante Funktion', 'Identität', 'senkrechte Gerade (keine Funktion)']
             .filter(function(t){ return t !== A.typ; });
           return andere.slice(0, 2).map(function(t){ return [{ typ: t }, null]; }); },
         pruefen: function(A, e){

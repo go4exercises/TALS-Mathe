@@ -193,12 +193,13 @@ fest1 = r'''      <div class="festhalten">
           <p>\[ f(x) = m \cdot x + b, \qquad m,\, b \in \mathbb{R} \]</p>
           <p>\(b\) ist der \(y\)-Achsenabschnitt: \(f(0) = b\). Die Gerade schneidet die \(y\)-Achse im Punkt \((0 \mid b)\); \(b\) schiebt sie nur senkrecht — plus hinauf, minus hinunter.</p>
           <p>\(m\) ist die Steigung: ein Schritt nach rechts, \(m\) Schritte hinauf. \(m\) kippt die Gerade um den Punkt \((0 \mid b)\). \(m \gt 0\): steigt; \(m \lt 0\): fällt; \(m = 0\): waagrecht.</p>
+          <p><b>Ablesen und Zeichnen mit dem Steigungsdreieck:</b> Von einem Gitterpunkt der Geraden nach rechts bis zum nächsten, dann hinauf oder hinunter. \(m\) ist <em>hinauf geteilt durch nach rechts</em>: zwei nach rechts und drei hinauf gibt \(m = \tfrac{3}{2}\); drei nach rechts und eins hinunter gibt \(m = -\tfrac{1}{3}\).</p>
           <p><b>Punktprobe:</b> Ob \(P(x_1 \mid y_1)\) auf dem Graphen liegt, entscheidet das Einsetzen: \(f(x_1)\) ausrechnen und mit \(y_1\) vergleichen.</p>
-          <p>Definitionsmenge: \(D = \mathbb{R}\), wenn nichts anderes dasteht. In Anwendungen schränkt der Sachverhalt sie ein (etwa \(t \geq 0\)) — dann gehört sie in die Antwort.</p>
+          <p>Definitionsmenge: \(D = \mathbb{R}\), wenn nichts anderes dasteht. In Anwendungen schränkt der Sachverhalt sie ein (etwa \(t \geq 0\)) — dann gehört sie in die Antwort. Hört der Vorgang auf, hat sie auch ein Ende: Ein Tank mit \(V(t) = 90 - 6t\) Litern ist nach \(15\) Minuten leer, also \(D = [0;\, 15]\).</p>
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
-          <p>\(b\) ist nicht die Nullstelle. Bei \(f(x) = 2x - 6\) ist \(b = -6\) der \(y\)-Achsenabschnitt, die Gerade schneidet die \(y\)-Achse also in \((0 \mid -6)\); die Nullstelle liegt bei \(x_0 = 3\) auf der \(x\)-Achse.</p>
+          <p>\(b\) ist nicht die Nullstelle (die Stelle, an der die Gerade die \(x\)-Achse schneidet; mehr dazu in Kapitel 2). Bei \(f(x) = 2x - 6\) ist \(b = -6\) der \(y\)-Achsenabschnitt, die Gerade schneidet die \(y\)-Achse also in \((0 \mid -6)\); die Nullstelle liegt bei \(x_0 = 3\) auf der \(x\)-Achse.</p>
         </div>
       </div>'''
 auf1 = test('t1', 'Aufgaben · Kapitel 1', 13, [
@@ -213,8 +214,7 @@ auf1 = test('t1', 'Aufgaben · Kapitel 1', 13, [
     ('1d', 2, r'Warum gehen alle Geraden \(f(x) = m \cdot x + 3\) — unabhängig von \(m\) — durch denselben Punkt?',
      r'<p>Bei \(x = 0\) fällt der ganze \(x\)-Teil weg: \(f(0) = 3\) für jedes \(m\). Alle gehen durch \((0 \mid 3)\); \(m\) kippt sie nur um diesen Punkt.</p>', ''),
     ('1e', 2, r'Zeichne die Graphen von \(f(x) = 1.5x - 2\) und \(g(x) = -x - 1\) in <em>ein</em> Koordinatensystem (Bereich \(-4\) bis \(5\)). Vorgehen: \(b\) auf der \(y\)-Achse eintragen, dann mit einem Steigungsdreieck einen zweiten Punkt suchen.',
-     r'<p>\(f\): \((0 \mid -2)\), dann zwei nach rechts und drei hinauf zu \((2 \mid 1)\).</p><p>\(g\): \((0 \mid -1)\), dann einen nach rechts und einen hinunter zu \((1 \mid -2)\).</p><p class="komm">Zwei Punkte genügen — die Gerade durch sie über das ganze Fenster ziehen.</p>',
-     '\n            <div class="mini-reihe"><svg class="mini gross" data-g="1.5,-2;-1,-1" data-fenster="-4,5,-4,5" data-punkte="0,-2;2,1;0,-1;1,-2"></svg></div>'),
+     r'<p>\(f\): \((0 \mid -2)\), dann zwei nach rechts und drei hinauf zu \((2 \mid 1)\).</p><p>\(g\): \((0 \mid -1)\), dann einen nach rechts und einen hinunter zu \((1 \mid -2)\).</p><p class="komm">Zwei Punkte genügen — die Gerade durch sie über das ganze Fenster ziehen.</p><div class="mini-reihe"><svg class="mini gross" data-g="1.5,-2;-1,-1" data-fenster="-4,5,-4,5" data-punkte="0,-2;2,1;0,-1;1,-2"></svg></div>', ''),
 ], zwei=False)
 k1 = kapitel(1, 'm-kippt-b-schiebt', 'Die Gerade bewegen: \\(m\\) und \\(b\\)', 'K1; K2', 40,
              r'Du liest aus \(f(x) = m \cdot x + b\) Steigung und Achsenabschnitt ab, zeichnest damit die Gerade — und liest umgekehrt die Gleichung aus dem Graphen.',
@@ -382,7 +382,7 @@ k4 = kapitel(4, 'gleichung-aufstellen', 'Die Geradengleichung aufstellen', 'K3',
 # ------------------------------------------------------------------ Vorwissen
 k0 = '''
     <section class="kap" id="k0">
-      <div class="kap-meta"><span class="marker">Kapitel 0</span><span class="abz abz-gf">Vorwissen · GF 1.3 · 2.2 · 3.1</span><span class="zeit">≈ 10 min</span></div>
+      <div class="kap-meta"><span class="marker">Kapitel 0</span><span class="abz abz-gf">Vorwissen · GF 1.3 · 2.2 · 3.1</span><span class="zeit">≈ 15 min</span></div>
       <h2 id="vorwissen">Vorwissen</h2>
       <p class="ziel">Einsetzen, eine lineare Gleichung lösen, Punkte im Koordinatensystem. Wenn das wackelt: <a href="../grundlagen/g3-1-grundlagen.html">Themenseite 3.1, Grundlagen der Funktionen</a>.</p>
       ''' + clipkarte('g3-1-tabelle-term-graph', 'Funktionen: Tabelle, Term und Graph sind dasselbe', '1:17') + '''
@@ -470,7 +470,7 @@ oben = '''<div id="nav-root"></div>
     <div>
       <p class="marke">begreifbar.ch · Leitprogramm</p>
       <h1>Lineare Funktionen</h1>
-      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Vier Kapitel zu je einer Lektion, dazu Vorwissen und Gesamttest — zusammen rund 195 Minuten.</p>
+      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Vier Kapitel zu je einer Lektion, dazu Vorwissen und Gesamttest — zusammen rund 200 Minuten.</p>
     </div>
     <div class="kopf-rechts">
       <button class="themenschalter" type="button" id="themenschalter">Dunkel / Hell</button>
@@ -543,7 +543,7 @@ unten = '''
 '''
 # Kapitel = Lektion: keine Lektionsbänder mehr (Abnahme 06.10.2026).
 band = lambda n, t: f'\n    <div class="band"><span>{n if isinstance(n, str) else "Lektion " + str(n)}</span><span class="strich"></span><span>{t}</span></div>\n'
-# Zeiten (03.10.2026): Vorwissen 10 (vorab) · K1 40 · K2 40 · K3 35 · K4 45 · Gesamttest 25 = 195 min
+# Zeiten (01.01.2027): Vorwissen 15 (vorab) · K1 40 · K2 40 · K3 35 · K4 45 · Gesamttest 25 = 200 min
 # Die vier Kapitel sind die vier Lektionen; Vorwissen und Gesamttest kommen davor und danach.
 body = (oben + k0 + k1 + k2
         + k3 + k4

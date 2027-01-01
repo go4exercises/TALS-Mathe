@@ -22,6 +22,7 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 - **Leitprogramme: «Gemischt üben»** (01.01.2027): vor dem Gesamttest alle Übungen des Leitprogramms durcheinander, Misslungenes kommt nochmals, am Schluss die
   Auswertung je Kapitel mit Verweis (`leitprogramme/gemischt.js`).
 - **Druck und Tastatur** (01.01.2027): Beim Drucken überdeckt die Kopfleiste keinen Text mehr, Formeln erscheinen nicht mehr fett. Knöpfe in den Umform-Übungen zeigen den Tastaturfokus.
+- **Leitprogramm Lineare Funktionen** (01.01.2027) nach einem Probedurchlauf: Ablesen von \(m\) als Bruch schon in Kapitel 1 erklärt, Lösungsbild zu 1e erst mit der Lösung, falsche Zahl in der Rückmeldung zur Nullstelle, Hinweis bei gerundeter Eingabe, Definitionsmenge mit Ende.
 - **Offene Punkte abgearbeitet** (01.01.2027): Übungen der Leitprogramme würfeln keine Aufgaben der Themenseiten mehr (Sperrlisten an die neuen Zahlen angepasst), drei Aufgaben
   der Themenseiten, die wörtlich in einem Gesamttest standen, sind ersetzt. Alle Clips neu gebaut: Klickfragen gehen auch mit der Tastatur, Tipps am Handy treffen leichter, Play hält bei offener
   Frage. Einzelne Clips neu gesprochen. Alle 21 noch ungeprüften Bewertungspakete an einer KI erprobt und geschärft. Leitprogramme zu Raum und Vektoren: Skizzen, Beschriftungen und Simulationen nachgebessert.

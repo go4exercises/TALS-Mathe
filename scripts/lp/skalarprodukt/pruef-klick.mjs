@@ -53,7 +53,7 @@ async function oeffne(clip, vw, vh, touch) {
 async function messeKasten(fr) {
   return fr.evaluate(() => {
     const k = document.getElementById('frage'), st = document.getElementById('stage').getBoundingClientRect(), r = k.getBoundingClientRect(), aus = [];
-    if (r.left < st.left - 1 || r.right > st.right + 1 || r.top < st.top - 1 || r.bottom > st.bottom + 1)
+    if (!k.classList.contains('fr-schmal') && (r.left < st.left - 1 || r.right > st.right + 1 || r.top < st.top - 1 || r.bottom > st.bottom + 1))   // schmal: ausserhalb der Bühne, misst pruef-fragen K2
       aus.push(`Kasten ${Math.round(r.left - st.left)},${Math.round(r.top - st.top)} bis ${Math.round(r.right - st.left)},${Math.round(r.bottom - st.top)} ragt aus der Bühne ${Math.round(st.width)}×${Math.round(st.height)}`);
     if (k.scrollHeight > k.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1) aus.push(`Kasten schneidet ab (${k.scrollWidth}×${k.scrollHeight} in ${k.clientWidth}×${k.clientHeight})`);
     k.querySelectorAll('button, .fr-text, .fr-rueck').forEach(e => { const q = e.getBoundingClientRect(); if (!q.width) return;
@@ -70,7 +70,10 @@ const bildDa = L => L.fr.waitForFunction(() => [...document.querySelectorAll('.l
 const ort = (L, k, wo) => L.fr.evaluate(([k, wo]) => { const F = FRAGEN[k];
       const Lg = [...document.querySelectorAll('.l')].find(l => +l.style.opacity > 0.5 && l.querySelector('[data-fenster]'));
       const svg = Lg.querySelector('svg'), [x0, x1, y0, y1, bb, h, rd] = Lg.querySelector('[data-fenster]').dataset.fenster.split(',').map(Number), r = svg.getBoundingClientRect();
-      const tol = F.toleranz || 0.5, z = wo.falle != null ? F.fallen[wo.falle].bei : wo.punkt || F.ziel;
+      let tol = F.toleranz || 0.5; const pxE = (bb - 2 * rd) / (x1 - x0) * r.width / bb;
+      // Schmale Bühne: Das Ziel reicht 12 px weit, höchstens das 1.6-Fache (build-clips.py, fingerbreit; seit 01.01.2027)
+      if (document.getElementById('frage').classList.contains('fr-schmal')) tol = Math.max(tol, Math.min(12, 1.6 * tol * pxE) / pxE);
+      const z = wo.falle != null ? F.fallen[wo.falle].bei : wo.punkt || F.ziel;
       const x = z[0] + (wo.dx || 0) * tol, y = z[1] + (wo.dy || 0) * tol;
       const sx = rd + (x - x0) / (x1 - x0) * (bb - 2 * rd), sy = h - rd - (y - y0) / (y1 - y0) * (h - 2 * rd);
       return { cx: r.left + sx / bb * r.width, cy: r.top + sy / h * r.height, pxJeE: (bb - 2 * rd) / (x1 - x0) * r.width / bb, tol,
@@ -111,6 +114,9 @@ for (const name of NAMEN) for (const [vw, vh, touch] of [[1600, 1000, false], [3
     if (k < 0) { console.log(`FALSCH ${name}: keine Klickfrage`); falsch++; await L.ctx.close(); return null; }
     await L.zu(k); await L.sichtbar(); await L.p.waitForTimeout(250);
     await bildDa(L);
+    // Schmale Bühne: Der Kasten liegt über dem Bild, zuerst «Bild zeigen» (seit 28.12.2026)
+    await L.fr.evaluate(() => { if (document.getElementById('frage').classList.contains('fr-schmal')) document.querySelector('#frage .fr-bild').click(); });
+    await L.p.waitForTimeout(150);
     const o = await ort(L, k, wo);
     const r0 = await L.el.boundingBox();
     if (touch) await L.p.touchscreen.tap(r0.x + o.cx, r0.y + o.cy); else await L.p.mouse.click(r0.x + o.cx, r0.y + o.cy);

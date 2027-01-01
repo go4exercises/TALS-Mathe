@@ -2,8 +2,9 @@
    Steht im Abschnitt «Gesamttest» als <div id="gemischt"></div><script src="gemischt.js"></script>.
    Kopiert jede Zufallsübung (.uebung[data-typ]) der Kapitel einmal; die Kopien übernimmt das Grundskript der Seite,
    das danach läuft und jede .uebung einrichtet. Gezeigt wird eine Aufgabe auf einmal, in zufälliger Reihenfolge und
-   möglichst nie zweimal nacheinander aus demselben Kapitel. Was nicht beim ersten Versuch gelingt, kommt am Schluss
-   der Runde nochmals. Danach steht je Kapitel, wie viel beim ersten Versuch gelungen ist, mit Verweis zum Kapitel. */
+   möglichst nie zweimal nacheinander aus demselben Kapitel. Was nicht beim ersten Versuch gelingt oder übersprungen wird,
+   kommt am Schluss der Runde nochmals. Danach steht je Kapitel, wie viel beim ersten Versuch gelungen ist und welche
+   Übungen nicht, mit Verweis zum Kapitel. Zweimal Übersprungenes zählt nicht. */
 (function(){
   'use strict';
   var platz = document.getElementById('gemischt'); if (!platz) return;
@@ -29,16 +30,17 @@
   var kopf = neu('h3', '', '🔀 Gemischt üben'), wort = neu('p'), stand = neu('p', 'gem-stand'), feld = neu('div'), ende = neu('div'), leiste = neu('div');
   kopf.id = 'gemischt-titel'; platz.setAttribute('role', 'group'); platz.setAttribute('aria-labelledby', kopf.id);
   wort.textContent = 'Freiwillig, vor dem Gesamttest: Aufgaben aus allen Kapiteln durcheinander, wie im Test. ' +
-    'Was nicht beim ersten Versuch gelingt, kommt am Schluss nochmals.';
+    'Was nicht beim ersten Versuch gelingt oder du überspringst, kommt am Schluss nochmals. ' +
+    'Rund 15 bis 25 Minuten, zusätzlich zur Zeit oben auf der Seite.';
   ende.setAttribute('aria-live', 'polite'); stand.setAttribute('aria-live', 'polite');
   [kopf, wort, leiste, stand, feld, ende].forEach(function(e){ platz.appendChild(e); });
 
   var karten = vorlagen.map(function(v){
     var box = v.cloneNode(true), kap = v.closest('section.kap'), h = kap.querySelector('h2'), m = kap.querySelector('.marker');
     box.hidden = true; box.setAttribute('data-gemischt', ''); feld.appendChild(box);
-    return { box: box, kap: kap.id, name: (m ? m.textContent.trim() + ' · ' : '') + (h ? h.textContent.trim() : ''), erst: null };
+    return { box: box, titel: box.querySelector('.ue-titel').textContent.replace(/^[^A-Za-zÄÖÜäöü0-9]+/, '').trim(), kap: kap.id, name: (m ? m.textContent.trim() + ' · ' : '') + (h ? h.textContent.trim() : ''), erst: null };
   });
-  var reihe = [], jetzt = null, offen = false, nr = 0, gesamt = 0;
+  var reihe = [], jetzt = null, offen = false, nr = 0, gesamt = 0, mehr = [], vorher = null, sprung = knopf('Überspringen', true, weiter);
 
   function mischen(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* Gemischt heisst: Nachbarn aus verschiedenen Kapiteln. Genommen wird immer aus dem Kapitel mit den meisten übrigen Aufgaben, nie zweimal dasselbe. */
@@ -54,24 +56,27 @@
     return aus;
   }
   function start(wahl){
-    wahl.forEach(function(k){ k.erst = null; }); karten.forEach(function(k){ k.box.hidden = true; k.dabei = wahl.indexOf(k) >= 0; });
-    reihe = ordnen(wahl); nr = 0; gesamt = reihe.length; ende.textContent = ''; leiste.textContent = '';
-    leiste.appendChild(knopf('Überspringen', true, function(){ if (jetzt && offen && jetzt.erst === null) jetzt.erst = false; weiter(); }));
+    vorher = karten.map(function(k){ return [k.erst, k.dabei]; }); wahl.forEach(function(k){ k.erst = null; }); karten.forEach(function(k){ k.box.hidden = true; k.dabei = wahl.indexOf(k) >= 0; });
+    reihe = ordnen(wahl); nr = 0; gesamt = reihe.length; mehr = []; ende.textContent = ''; leiste.textContent = '';
+    leiste.appendChild(sprung);
     leiste.appendChild(knopf('Runde beenden', true, schluss));
     weiter();
   }
   function weiter(){
     if (jetzt){ jetzt.box.hidden = true;
-      if (jetzt.erst === false && !jetzt.zweit){ jetzt.zweit = true; reihe.push(jetzt); gesamt++; } }
+      if (jetzt.erst !== true && !jetzt.zweit){ jetzt.zweit = true; mehr.push(jetzt); } }
+    if (!reihe.length && mehr.length){ reihe = mehr; mehr = []; nr = 0; gesamt = reihe.length; }
     jetzt = reihe.shift() || null;
     if (!jetzt){ schluss(); return; }
-    nr++; offen = true; jetzt.box.hidden = false; jetzt.box.querySelector('.ue-neu').click();
-    stand.textContent = 'Aufgabe ' + nr + ' von ' + gesamt + (jetzt.zweit ? ' · nochmals, mit neuen Zahlen' : '');
+    nr++; offen = true; sprung.textContent = 'Überspringen'; jetzt.box.hidden = false; jetzt.box.querySelector('.ue-neu').click();
+    stand.textContent = (jetzt.zweit ? 'Nochmals, mit neuen Zahlen: ' : 'Aufgabe ') + nr + ' von ' + gesamt;
   }
   function schluss(){
     if (jetzt) jetzt.box.hidden = true;
-    jetzt = null; reihe = []; stand.textContent = ''; leiste.textContent = ''; ende.textContent = '';
-    var gemacht = karten.filter(function(k){ return k.dabei && k.erst !== null; }), kaps = [];
+    jetzt = null; reihe = []; mehr = []; stand.textContent = ''; leiste.textContent = ''; ende.textContent = '';
+    function getan(){ return karten.filter(function(k){ return k.dabei && k.erst !== null; }); }
+    if (!getan().length && vorher) karten.forEach(function(k, i){ k.erst = vorher[i][0]; k.dabei = vorher[i][1]; });   // nichts gelöst: letzte Auswertung bleibt
+    var gemacht = getan(), kaps = [];
     karten.forEach(function(k){ k.zweit = false; });
     if (gemacht.length){
       ende.appendChild(neu('p', '', 'Beim ersten Versuch richtig:'));
@@ -81,7 +86,7 @@
         var da = gemacht.filter(function(x){ return x.kap === k.kap; }), gut = da.filter(function(x){ return x.erst; }).length, li = neu('li');
         li.appendChild(document.createTextNode(gut === da.length ? '✓ ' : '→ '));
         var a = neu('a', '', k.name); a.href = '#' + k.kap; li.appendChild(a);
-        li.appendChild(document.createTextNode(': ' + gut + ' von ' + da.length + (gut < da.length ? ', nochmals ansehen' : '')));
+        li.appendChild(document.createTextNode(': ' + gut + ' von ' + da.length + (gut < da.length ? ', nochmals ansehen: ' + da.filter(function(x){ return !x.erst; }).map(function(x){ return '«' + x.titel + '»'; }).join(', ') : '')));
         liste.appendChild(li); });
       ende.appendChild(liste);
       if (schwach.length) ende.appendChild(knopf('Nur das Schwierige nochmals (' + schwach.length + ')', false, function(){ start(schwach); }));
@@ -99,11 +104,18 @@
     new MutationObserver(function(){
       var r = k.box.querySelector('.ue-rueck');
       if (k !== jetzt || !offen) return;
-      if (r.classList.contains('falsch')){ if (k.erst === null) k.erst = false; }
+      if (r.classList.contains('falsch')){ if (k.erst === null) k.erst = false; sprung.textContent = 'Weiter'; }
       else if (r.classList.contains('richtig')){ if (k.erst === null) k.erst = true; offen = false; }
     }).observe(k.box.querySelector('.ue-rueck'), { attributes: true, attributeFilter: ['class'] });
   });
   /* Nach dem Einrichten: data-typ weg, damit Prüfskripte jede Übung nur einmal zählen. */
   document.addEventListener('DOMContentLoaded', function(){ karten.forEach(function(k){ k.box.removeAttribute('data-typ'); }); });
+  /* Eintrag in der Kapitelliste, vor dem Gesamttest */
+  var ziel = document.querySelector('.schiene a[href="#gesamttest"]');
+  if (ziel && ziel.parentNode.tagName === 'LI'){
+    var li = ziel.parentNode.cloneNode(true), a = li.querySelector('a'), sp = a.querySelectorAll('span');
+    a.href = '#gemischt'; if (sp.length === 2){ sp[0].textContent = '↻'; sp[1].textContent = 'Gemischt üben'; }
+    ziel.parentNode.parentNode.insertBefore(li, ziel.parentNode);
+  }
   schluss();
 })();
