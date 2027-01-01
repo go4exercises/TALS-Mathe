@@ -320,14 +320,16 @@ MathJax = {
 <!-- ══ 3. DEFINITION ══ -->
 <h2 id="definition">Definition — vom Einheitskreis zur Funktion</h2>
 
-<p>Am <a class="quer" href="../grundlagen/g5-4-einheitskreis.html">↩ Einheitskreis (5.4)</a> gehört zu jedem Winkel \(x\) (im Bogenmass) ein Punkt \(P\) — seine \(y\)-Koordinate ist \(\sin x\), seine \(x\)-Koordinate ist \(\cos x\). Lässt man \(x\) alle reellen Zahlen durchlaufen, entsteht aus dieser Zuordnung eine <strong>Funktion</strong>:</p>
+<p>Am <a class="quer" href="../grundlagen/g5-4-einheitskreis.html">↩ Einheitskreis (5.4)</a> legt jeder Winkel \(x\) (im Bogenmass) einen Punkt \(P\) fest. Seine Höhe ist \(\sin x\), seine horizontale Koordinate ist \(\cos x\). Achtung: \(x\) bezeichnet hier den <strong>Winkel</strong>, nicht die Koordinate von \(P\). Ordnet man jedem Winkel diesen Wert zu, entsteht eine <strong>Funktion</strong>:</p>
 
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Trigonometrische Funktionen</div>
-  <p>Die Zuordnungen</p>
+  <p><strong>Sinusfunktion</strong> und <strong>Cosinusfunktion</strong>:</p>
   \[ f(x) = \sin x, \qquad f(x) = \cos x \qquad (x \in \mathbb{R}) \]
-  \[ f(x) = \tan x \qquad \left(x \in \mathbb{R} \setminus \left\{\tfrac{\pi}{2} + k\pi\right\},\ k \in \mathbb{Z}\right) \]
-  <p>heissen <strong>Sinus-, Cosinus- und Tangensfunktion</strong> (Winkelfunktionen). Das Argument \(x\) ist der Winkel im <strong>Bogenmass</strong>; da der Punkt \(P\) beliebig viele Umdrehungen in beide Richtungen machen kann, sind Sinus und Cosinus für alle reellen \(x\) definiert.</p>
+  <p><strong>Tangensfunktion</strong>, der Quotient der beiden:</p>
+  \[ f(x) = \tan x = \frac{\sin x}{\cos x} \]
+  \[ x \in \mathbb{R} \setminus \left\{\tfrac{\pi}{2} + k\pi\right\}, \quad k \in \mathbb{Z} \]
+  <p>Das Argument \(x\) ist ein Winkel im <strong>Bogenmass</strong>. Er darf grösser als \(2\pi\) oder negativ sein: \(P\) dreht dann weiter oder im Uhrzeigersinn. Darum sind Sinus und Cosinus für jede reelle Zahl definiert. Der Tangens fehlt dort, wo \(\cos x = 0\) ist.</p>
 </div>
 
 
@@ -349,7 +351,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Sinus und Cosinus pendeln zwischen \(-1\) und \(1\) und wiederholen sich nach \(2\pi\). Der Tangens (Tangentenabschnitt bei \(x = 1\)) wächst bei \(\tfrac{\pi}{2}\) über alle Grenzen — dort hat die Funktion einen <strong>Pol</strong>, und seine Periode ist nur \(\pi\).</div>
+          <div class="ah-text">Sinus und Cosinus pendeln zwischen \(-1\) und \(1\) und wiederholen sich nach \(2\pi\). Der Tangens (Abschnitt auf der Tangente rechts am Kreis) wächst vor \(\tfrac{\pi}{2}\) über alle Grenzen. Dort hat die Funktion einen <strong>Pol</strong>, und ihre Periode ist nur \(\pi\).</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -385,9 +387,9 @@ MathJax = {
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Definition und Herleitung</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Was ist \(\sin x\) am Einheitskreis?</p><ul class="mc-optionen"><li data-opt="A">die \(x\)-Koordinate des Punktes \(P\)</li><li data-opt="B">die \(y\)-Koordinate des Punktes \(P\)</li><li data-opt="C">die Länge des Kreisbogens</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Die \(y\)-Koordinate von \(P\) ist \(\sin x\), die \(x\)-Koordinate ist \(\cos x\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Tangensfunktion ist bei \(x = \tfrac{\pi}{2} + k\pi\) nicht definiert — dort hat sie einen <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Pol (Definitionslücke) — von links gehen die Werte gegen \(+\infty\), von rechts gegen \(-\infty\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Tangensfunktion ist bei \(x = \tfrac{\pi}{2} + k\pi\) nicht definiert — dort hat sie einen <span class="mc-luecke"></span>. (\(k \in \mathbb{Z}\))</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Pol. Links davon steigt die Kurve über alle Grenzen (gegen \(+\infty\)), rechts davon kommt sie von ganz unten (aus \(-\infty\)).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Gib \(\sin\!\left(\tfrac{\pi}{2}\right)\), \(\cos(\pi)\) und \(\tan(0)\) ohne Taschenrechner an.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\sin\!\left(\tfrac{\pi}{2}\right) = 1\), \(\cos(\pi) = -1\), \(\tan(0) = 0\) — direkt am Einheitskreis ablesbar.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum ist die Sinusfunktion für <em>alle</em> reellen Zahlen definiert, obwohl ein Winkel doch nur bis \(360°\) geht?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Der Punkt \(P\) kann beliebig viele Umdrehungen machen — im Gegenuhrzeigersinn (positive Winkel) und im Uhrzeigersinn (negative Winkel). Jedes \(x \in \mathbb{R}\) landet auf einer eindeutigen Position: \(\sin(x + 2k\pi) = \sin x\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum ist die Sinusfunktion für <em>alle</em> reellen Zahlen definiert, obwohl ein Winkel doch nur bis \(360°\) geht?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Der Winkel misst, wie weit sich \(P\) gedreht hat. Nach einer vollen Umdrehung zählt man weiter, rückwärts zählt man negativ. Zu jeder reellen Zahl \(x\) gehört so genau eine Lage von \(P\), also genau eine Höhe. Dieselbe Lage kommt immer wieder: \(\sin(x + 2k\pi) = \sin x\) für \(k \in \mathbb{Z}\).</div></details></div>
 </details>
 
 
@@ -411,8 +413,8 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">Pole</td><td>—</td><td>—</td><td>\(x = \tfrac{\pi}{2} + k\pi\)</td></tr>
   </tbody>
 </table>
-<p style="margin-top:8px">Die <strong>Symmetrieachsen</strong> sind die vertikalen Geraden durch die Hoch- und Tiefpunkte — dort spiegelt sich die Kurve an sich selbst (Achsensymmetrie). Die <strong>Symmetriezentren</strong> liegen auf den Nullstellen: Um diese Punkte ist der Graph punktsymmetrisch.</p>
-<p style="font-size:0.82rem;color:var(--tinte-2);margin-top:6px">(jeweils \(k \in \mathbb{Z}\); alle Angaben gelten analog in Altgrad)</p>
+<p style="margin-top:8px">Die <strong>Symmetrieachsen</strong> sind die vertikalen Geraden durch die Hoch- und Tiefpunkte. Spiegelt man die Kurve daran, fällt sie auf sich selbst (Achsensymmetrie). Die <strong>Symmetriezentren</strong> von Sinus und Cosinus sind die Nullstellen: Um diese Punkte ist der Graph punktsymmetrisch. Beim Tangens kommen die Stellen der Pole auf der \(x\)-Achse dazu.</p>
+<p style="font-size:0.82rem;color:var(--tinte-2);margin-top:6px">Überall ist \(k \in \mathbb{Z}\). Im Gradmass steht \(180°\) statt \(\pi\).</p>
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Kongruenz von Sinus und Cosinus</div>
@@ -425,11 +427,13 @@ MathJax = {
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <thead><tr><th>Sinus</th><th>Cosinus</th><th>Tangens</th></tr></thead>
     <tbody>
+      <tr><td>\(\sin(-x) = -\sin x\)</td><td>\(\cos(-x) = \cos x\)</td><td>\(\tan(-x) = -\tan x\)</td></tr>
       <tr><td>\(\sin(\pi - x) = \sin x\)</td><td>\(\cos(\pi - x) = -\cos x\)</td><td>\(\tan(\pi - x) = -\tan x\)</td></tr>
       <tr><td>\(\sin(\pi + x) = -\sin x\)</td><td>\(\cos(\pi + x) = -\cos x\)</td><td>\(\tan(\pi + x) = \tan x\)</td></tr>
       <tr><td>\(\sin(2\pi - x) = -\sin x\)</td><td>\(\cos(2\pi - x) = \cos x\)</td><td>\(\tan(2\pi - x) = -\tan x\)</td></tr>
     </tbody>
   </table>
+  <p style="margin-top:6px">Die erste Zeile beschreibt die Symmetrie: Gilt \(f(-x) = f(x)\), heisst die Funktion <strong>gerade</strong>, ihr Graph ist achsensymmetrisch zur \(y\)-Achse (Cosinus). Gilt \(f(-x) = -f(x)\), heisst sie <strong>ungerade</strong>, ihr Graph ist punktsymmetrisch zum Ursprung (Sinus, Tangens).</p>
 </div>
 
 <div class="widget">
@@ -445,7 +449,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">\(\sin\) hat Nullstellen bei \(k\pi\), \(\cos\) bei \(\tfrac{\pi}{2} + k\pi\) — genau versetzt. Der Tangens springt an jedem Pol von \(+\infty\) nach \(-\infty\) und wiederholt sich schon nach \(\pi\). Die Cosinuskurve ist die um \(\tfrac{\pi}{2}\) nach links verschobene Sinuskurve.</div>
+        <div class="ah-text">\(\sin\) hat Nullstellen bei \(k\pi\), \(\cos\) bei \(\tfrac{\pi}{2} + k\pi\) — genau versetzt. Der Tangens steigt links von jedem Pol über alle Grenzen, rechts davon beginnt er ganz unten. Er wiederholt sich schon nach \(\pi\). Die Cosinuskurve ist die um \(\tfrac{\pi}{2}\) nach links verschobene Sinuskurve.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -468,8 +472,8 @@ MathJax = {
 <summary class="mc-kopf">✏️ Mini-Check — Eigenschaften</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Periodenlänge hat die Tangensfunktion?</p><ul class="mc-optionen"><li data-opt="A">\(2\pi\)</li><li data-opt="B">\(\pi\)</li><li data-opt="C">\(\tfrac{\pi}{2}\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(\tan(x + \pi) = \tan x\) — halb so lang wie bei Sinus und Cosinus.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Wertemenge von Sinus und Cosinus ist das Intervall <span class="mc-luecke"></span> — die des Tangens dagegen ganz \(\mathbb{R}\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\([-1;\, 1]\) — die Koordinaten eines Punktes auf dem Einheitskreis liegen nie ausserhalb.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(\sin 150°\) exakt ohne Taschenrechner.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\sin(180° - x) = \sin x\), also \(\sin 150° = \sin 30° = \tfrac{1}{2}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Bestimme alle Lösungen von \(\sin x = \tfrac{1}{2}\) mit \(\cos x &lt; 0\) im Intervall \([0;\, 2\pi]\).</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(\sin x = \tfrac{1}{2}\) hat die Lösungen \(x_1 = \tfrac{\pi}{6}\) und \(x_2 = \pi - \tfrac{\pi}{6} = \tfrac{5\pi}{6}\). Wegen \(\cos\tfrac{\pi}{6} &gt; 0\) und \(\cos\tfrac{5\pi}{6} &lt; 0\) bleibt nur \(L = \left\{\tfrac{5\pi}{6}\right\}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(\sin\tfrac{2\pi}{3}\) exakt ohne Taschenrechner.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\tfrac{2\pi}{3} = \pi - \tfrac{\pi}{3}\), und \(\sin(\pi - x) = \sin x\). Also \(\sin\tfrac{2\pi}{3} = \sin\tfrac{\pi}{3} = \tfrac{\sqrt{3}}{2}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Der Graph von \(y = \cos x\) hat im Intervall \([0;\, 2\pi]\) zweimal die Höhe \(-\tfrac{\sqrt{3}}{2}\). An welcher dieser Stellen ist der Sinus negativ?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Stellen liegen symmetrisch zu \(x = \pi\), je \(\tfrac{\pi}{6}\) davon entfernt: \(x_1 = \tfrac{5\pi}{6}\) und \(x_2 = \tfrac{7\pi}{6}\). Die Sinuskurve liegt erst nach \(\pi\) unter der \(x\)-Achse, also bei \(x_2 = \tfrac{7\pi}{6}\).</div></details></div>
 </details>
 
 
@@ -477,17 +481,18 @@ MathJax = {
 <h2 id="theorie">Transformationen, allgemeine Sinusfunktion und Schwingungen</h2>
 
 <div class="block block-def">
-  <div class="block-titel">📘 Schieben und Strecken: \(y = a \cdot \sin\bigl(b(x-u)\bigr) + v\)</div>
+  <div class="block-titel"><span>📘 Schieben und Strecken: \(y = a \cdot \sin\bigl(b(x-u)\bigr) + v\)</span></div>
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <thead><tr><th>Parameter</th><th>Wirkung auf den Graphen von \(y = \sin x\)</th></tr></thead>
     <tbody>
-      <tr><td>\(a\)</td><td style="text-align:left;font-family:var(--sans)">Streckung (\(a &gt; 1\)) bzw. Stauchung (\(a &lt; 1\)) mit Faktor \(a\) in \(y\)-Richtung — die <strong>Amplitude</strong></td></tr>
-      <tr><td>\(b\)</td><td style="text-align:left;font-family:var(--sans)">Streckung bzw. Stauchung mit Faktor \(\tfrac{1}{b}\) in \(x\)-Richtung — ändert die Periodenlänge</td></tr>
+      <tr><td>\(a\)</td><td style="text-align:left;font-family:var(--sans)">in \(y\)-Richtung: Streckung für \(a &gt; 1\), Stauchung für \(0 &lt; a &lt; 1\); \(a\) ist die <strong>Amplitude</strong></td></tr>
+      <tr><td>\(b\)</td><td style="text-align:left;font-family:var(--sans)">in \(x\)-Richtung mit dem Faktor \(\tfrac{1}{b}\): Stauchung für \(b &gt; 1\), Streckung für \(0 &lt; b &lt; 1\); die Periodenlänge wird \(p = \tfrac{2\pi}{b}\)</td></tr>
       <tr><td>\(u\)</td><td style="text-align:left;font-family:var(--sans)">Verschiebung um \(u\) in \(x\)-Richtung (nach rechts für \(u &gt; 0\))</td></tr>
       <tr><td>\(v\)</td><td style="text-align:left;font-family:var(--sans)">Verschiebung um \(v\) in \(y\)-Richtung — die <strong>Mittellinie</strong> liegt bei \(y = v\)</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:6px">Für \(a\) und \(b\) genügen positive Werte: Negative lassen sich durch eine Verschiebung um \(\pi\) darstellen, denn \(\sin(-x) = -\sin x = \sin(x - \pi)\). Die Regeln gelten analog für Cosinus und Tangens.</p>
+  <p style="margin-top:6px"><strong>Minus vor dem Sinus:</strong> Der Graph wird zusätzlich an der \(x\)-Achse gespiegelt. Die Amplitude bleibt positiv, sie ist \(|a|\). Dasselbe Bild erhält man, wenn man die Welle um eine halbe Periode schiebt: \(-\sin x = \sin(x - \pi)\). Darum kommt man mit positiven \(a\) und \(b\) aus.</p>
+  <p style="margin-top:6px"><strong>Andere Winkelfunktionen:</strong> Beim Cosinus gilt alles gleich. Auch den Tangens streckt und schiebt man so, aber er hat keine Amplitude, und seine Periodenlänge ist \(p = \tfrac{\pi}{b}\).</p>
 </div>
 
 <div class="widget">
@@ -528,20 +533,24 @@ MathJax = {
       <div class="fl-eq" id="tr-eq">y = sin(x)</div>
       <div class="fl-eq" id="tr-info" style="font-size:0.95rem;margin-top:4px">Amplitude 1;  Periode p = 2π;  Mittellinie y = 0</div>
     </div>
-    <div class="cv-wrap" style="max-width:520px"><canvas id="tr-canvas" height="240"></canvas></div>
+    <div class="cv-wrap" style="max-width:520px"><canvas id="tr-canvas" height="290"></canvas></div>
   </div>
 </div>
 
 <div class="block block-bsp" style="margin-top:14px">
   <div class="block-titel">🟢 Beispiel 1 — Graph schrittweise entwickeln</div>
-  <p>Skizziere den Graphen von \(y = 3\sin(2x - 4) + 1\).</p>
-  <p><strong>Lösung:</strong> Zuerst in die Form \(y = a\sin\bigl(b(x-u)\bigr) + v\) bringen: \(3\sin(2x-4)+1 = 3\sin\bigl(2(x-2)\bigr)+1\). Dann in vier Schritten aus \(g(x) = \sin x\) entwickeln:</p>
+  <p>Skizziere eine Periode von \(y = \tfrac{5}{2}\sin\!\left(\tfrac{1}{2}x - \tfrac{\pi}{6}\right) - 1\).</p>
+  <p><strong>Lösung:</strong> Zuerst \(b = \tfrac{1}{2}\) ausklammern, damit man die Verschiebung ablesen kann:</p>
+  \[ y = \tfrac{5}{2}\sin\!\left(\tfrac{1}{2}\left(x - \tfrac{\pi}{3}\right)\right) - 1 \]
+  <p>Dann den Graphen von \(y = \sin x\) Schritt für Schritt verändern:</p>
   <ol class="aufg-liste">
-    <li>Stauchen mit Faktor \(\tfrac{1}{2}\) in \(x\)-Richtung: \(y_1 = \sin 2x\) (Periode \(\pi\))</li>
-    <li>Strecken mit Faktor \(3\) in \(y\)-Richtung: \(y_2 = 3\sin 2x\) (Amplitude \(3\))</li>
-    <li>Schieben um \(2\) nach rechts: \(y_3 = 3\sin\bigl(2(x-2)\bigr)\)</li>
-    <li>Schieben um \(1\) nach oben: \(y_4 = 3\sin\bigl(2(x-2)\bigr) + 1\) (Mittellinie \(y = 1\))</li>
+    <li>In \(x\)-Richtung auf das Doppelte strecken: \(y = \sin\!\left(\tfrac{1}{2}x\right)\), Periode \(4\pi\)</li>
+    <li>In \(y\)-Richtung auf das \(2.5\)-Fache strecken: \(y = \tfrac{5}{2}\sin\!\left(\tfrac{1}{2}x\right)\), Amplitude \(2.5\)</li>
+    <li>Um \(\tfrac{\pi}{3}\) nach rechts schieben: Der Startpunkt liegt jetzt bei \(x = \tfrac{\pi}{3}\)</li>
+    <li>Um \(1\) nach unten schieben: Die Mittellinie ist \(y = -1\)</li>
   </ol>
+  <svg viewBox="0 0 346 188" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:346px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="Graph von y = 2.5·sin(x/2 − π/6) − 1 mit Mittellinie y = −1. Steigender Durchgang bei π/3, Hochpunkt (4π/3 | 1.5), Tiefpunkt (10π/3 | −3.5). Grau gestrichelt die Sinuskurve."><path d="M26 168V18M51 168V18M76 168V18M101 168V18M126 168V18M151 168V18M176 168V18M201 168V18M226 168V18M251 168V18M276 168V18M301 168V18M326 168V18M26 168H326M26 143H326M26 118H326M26 93H326M26 68H326M26 43H326M26 18H326" stroke="#dfe3ea" stroke-width="1" fill="none"/><path d="M26 68H339m-6 -3l6 3l-6 3M26 168V5m-3 6l3 -6l3 6" stroke="#374151" stroke-width="1.4" fill="none"/><path d="M26 93H326" stroke="#b85c00" stroke-width="1.3" stroke-dasharray="6 4" fill="none"/><path d="M26 68L29 64.9L32 61.8L35 58.8L38 56L41 53.3L44 50.9L47 48.7L50 46.9L53 45.4L56 44.2L59 43.4L62 43L65 43L68 43.4L71 44.2L74 45.4L77 46.9L80 48.7L83 50.9L86 53.3L89 56L92 58.8L95 61.8L98 64.9L101 68L104 71.1L107 74.2L110 77.2L113 80L116 82.7L119 85.1L122 87.3L125 89.1L128 90.6L131 91.8L134 92.6L137 93L140 93L143 92.6L146 91.8L149 90.6L152 89.1L155 87.3L158 85.1L161 82.7L164 80L167 77.2L170 74.2L173 71.1L176 68L179 64.9L182 61.8L185 58.8L188 56L191 53.3L194 50.9L197 48.7L200 46.9L203 45.4L206 44.2L209 43.4L212 43L215 43L218 43.4L221 44.2L224 45.4L227 46.9L230 48.7L233 50.9L236 53.3L239 56L242 58.8L245 61.8L248 64.9L251 68L254 71.1L257 74.2L260 77.2L263 80L266 82.7L269 85.1L272 87.3L275 89.1L278 90.6L281 91.8L284 92.6L287 93L290 93L293 92.6L296 91.8L299 90.6L302 89.1L305 87.3L308 85.1L311 82.7L314 80L317 77.2L320 74.2L323 71.1L326 68" stroke="#6b7280" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/><path d="M26 124.2L29 120.8L32 117.2L35 113.6L38 109.8L41 106L44 102.1L47 98.2L50 94.3L53 90.4L56 86.5L59 82.6L62 78.7L65 74.9L68 71.2L71 67.6L74 64L77 60.6L80 57.3L83 54.2L86 51.2L89 48.3L92 45.7L95 43.2L98 40.9L101 38.9L104 37L107 35.4L110 34L113 32.8L116 31.9L119 31.2L122 30.7L125 30.5L128 30.6L131 30.8L134 31.4L137 32.2L140 33.2L143 34.4L146 35.9L149 37.6L152 39.5L155 41.7L158 44L161 46.6L164 49.3L167 52.2L170 55.2L173 58.4L176 61.8L179 65.2L182 68.8L185 72.4L188 76.2L191 80L194 83.9L197 87.8L200 91.7L203 95.6L206 99.5L209 103.4L212 107.3L215 111.1L218 114.8L221 118.4L224 122L227 125.4L230 128.7L233 131.8L236 134.8L239 137.7L242 140.3L245 142.8L248 145.1L251 147.1L254 149L257 150.6L260 152L263 153.2L266 154.1L269 154.8L272 155.3L275 155.5L278 155.4L281 155.2L284 154.6L287 153.8L290 152.8L293 151.6L296 150.1L299 148.4L302 146.5L305 144.3L308 142L311 139.4L314 136.7L317 133.8L320 130.8L323 127.6L326 124.3" stroke="#5b2d8e" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="51" cy="93" r="4" fill="#5b2d8e"/><circle cx="126" cy="30.5" r="4" fill="#5b2d8e"/><circle cx="276" cy="155.5" r="4" fill="#5b2d8e"/><g font-family="sans-serif" font-size="12" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="76" y="82" text-anchor="middle">2π/3</text><text x="126" y="82" text-anchor="middle">4π/3</text><text x="176" y="82" text-anchor="middle">2π</text><text x="226" y="82" text-anchor="middle">8π/3</text><text x="276" y="82" text-anchor="middle">10π/3</text><text x="326" y="82" text-anchor="middle">4π</text><text x="21" y="172" text-anchor="end">−4</text><text x="21" y="147" text-anchor="end">−3</text><text x="21" y="122" text-anchor="end">−2</text><text x="21" y="97" text-anchor="end">−1</text><text x="21" y="47" text-anchor="end">1</text><text x="21" y="22" text-anchor="end">2</text><text x="338" y="61" text-anchor="end">x</text><text x="34" y="14">y</text></g><text x="133.2" y="28" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="700" fill="#5b2d8e" paint-order="stroke" stroke="#fff" stroke-width="3">H</text><text x="283.2" y="164.2" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="700" fill="#5b2d8e" paint-order="stroke" stroke="#fff" stroke-width="3">T</text></svg>
+  <p>Vom Startpunkt bis zum Hochpunkt ist es eine Viertelperiode, also \(\pi\): \(H = \left(\tfrac{4\pi}{3} \,\middle|\, \tfrac{3}{2}\right)\). Der Tiefpunkt folgt eine halbe Periode später: \(T = \left(\tfrac{10\pi}{3} \,\middle|\, -\tfrac{7}{2}\right)\).</p>
 </div>
 
 <div class="block block-def" style="margin-top:14px">
@@ -551,7 +560,7 @@ MathJax = {
     <tbody>
       <tr><td style="font-family:var(--sans);text-align:left;width:40%">Amplitude (maximale Auslenkung)</td><td>\(a\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Periodenlänge</td><td>\(p = \dfrac{2\pi}{b}\)</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Wertemenge</td><td>\(-a \leq y \leq a\)</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">Wertemenge</td><td>\([-a;\, a]\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Verschiebung auf der \(x\)-Achse («Startpunkt»)</td><td>\(x_0 = -\dfrac{c}{b}\)</td></tr>
     </tbody>
   </table>
@@ -560,37 +569,44 @@ MathJax = {
 
 <div class="block block-bsp" style="margin-top:14px">
   <div class="block-titel">🟢 Beispiel 2 — Kenngrössen ablesen</div>
-  <p>Gegeben ist \(y = \tfrac{1}{2}\cos\!\left(\tfrac{3}{4}x - \tfrac{\pi}{4}\right)\). Berechne (a) den Schnittpunkt \(Q\) mit der \(y\)-Achse, (b) die Periodenlänge \(p\), (c) die kleinste positive Nullstelle \(x_N\).</p>
+  <p>Untersuche den Graphen von \(y = 4\cos\!\left(\tfrac{1}{3}x + \tfrac{\pi}{6}\right)\): (a) Wo schneidet er die \(y\)-Achse? (b) Wie lang ist eine Periode? (c) Wo liegen rechts der \(y\)-Achse die erste Nullstelle und der erste Tiefpunkt?</p>
   <p><strong>Lösung:</strong></p>
-  <p>(a) \(x = 0\) einsetzen: \(y = \tfrac{1}{2}\cos\!\left(-\tfrac{\pi}{4}\right) = \tfrac{1}{2} \cdot \tfrac{\sqrt{2}}{2} = \tfrac{\sqrt{2}}{4} \approx 0.354\), also \(Q = \left(0 \,\middle|\, \tfrac{\sqrt{2}}{4}\right)\).</p>
-  <p>(b) \(b = \tfrac{3}{4}\): \(p = \dfrac{2\pi}{3/4} = \dfrac{8\pi}{3} \approx 8.38\).</p>
-  <p>(c) Die erste positive Nullstelle von \(\cos\) liegt bei \(\tfrac{\pi}{2}\) — Argument gleichsetzen: \(\tfrac{3}{4}x_N - \tfrac{\pi}{4} = \tfrac{\pi}{2} \Rightarrow x_N = \pi\).</p>
+  <p>(a) Auf der \(y\)-Achse ist \(x = 0\): \(y = 4\cos\tfrac{\pi}{6} = 4 \cdot \tfrac{\sqrt{3}}{2} = 2\sqrt{3} \approx 3.46\). Der Punkt ist \(\left(0 \,\middle|\, 2\sqrt{3}\right)\).</p>
+  <p>(b) \(b = \tfrac{1}{3}\), also \(p = 2\pi : \tfrac{1}{3} = 6\pi \approx 18.85\).</p>
+  <p>(c) Bei \(x = 0\) hat das Argument den Wert \(\tfrac{\pi}{6}\) und wächst dann. Der Cosinus wird zuerst bei \(\tfrac{\pi}{2}\) null, seinen kleinsten Wert hat er bei \(\pi\). Diese Werte muss das Argument annehmen:</p>
+  \[ \tfrac{1}{3}x + \tfrac{\pi}{6} = \tfrac{\pi}{2} \ \Rightarrow\ x = \pi \]
+  \[ \tfrac{1}{3}x + \tfrac{\pi}{6} = \pi \ \Rightarrow\ x = \tfrac{5\pi}{2} \]
+  <p>Die Nullstelle ist \(x = \pi\), der Tiefpunkt \(T = \left(\tfrac{5\pi}{2} \,\middle|\, -4\right)\).</p>
 </div>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel 3 — Funktionsgleichung aus dem Graphen</div>
-  <p>Von \(y = a\sin(bx + c)\) kennt man den ersten Hochpunkt \(H = \left(\tfrac{1}{5} \,\middle|\, \tfrac{6}{5}\right)\) und die Nullstelle \(x_N = \tfrac{4}{5}\) (fallend). Bestimme die Gleichung.</p>
-  <p><strong>Lösung:</strong> Die Amplitude \(a = \tfrac{6}{5}\) liest man am Hochpunkt ab. \(\sin x\) hat den ersten Hochpunkt bei \(\tfrac{\pi}{2}\) und die anschliessende Nullstelle bei \(\pi\) — das gibt ein Gleichungssystem:</p>
-  \[ \tfrac{1}{5}b + c = \tfrac{\pi}{2}, \qquad \tfrac{4}{5}b + c = \pi \]
-  <p>Subtrahieren: \(\tfrac{3}{5}b = \tfrac{\pi}{2} \Rightarrow b = \tfrac{5\pi}{6}\), dann \(c = \tfrac{\pi}{2} - \tfrac{1}{5} \cdot \tfrac{5\pi}{6} = \tfrac{\pi}{3}\):</p>
-  \[ y = \tfrac{6}{5}\sin\!\left(\tfrac{5\pi}{6}x + \tfrac{\pi}{3}\right) \]
+  <p>Der Graph einer Sinusfunktion hat den Hochpunkt \(H = (1 \mid 5)\), der nächste Tiefpunkt ist \(T = (4 \mid -1)\). Bestimme die Gleichung in der Form \(y = a\sin\bigl(b(x-u)\bigr) + v\).</p>
+  <svg viewBox="0 0 346 246" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:346px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="Sinuskurve mit Hochpunkt (1 | 5), Tiefpunkt (4 | −1) und Mittellinie y = 2, steigender Durchgang bei x = −0.5"><path d="M26 226V18M56 226V18M86 226V18M116 226V18M146 226V18M176 226V18M206 226V18M236 226V18M266 226V18M296 226V18M326 226V18M26 226H326M26 200H326M26 174H326M26 148H326M26 122H326M26 96H326M26 70H326M26 44H326M26 18H326" stroke="#dfe3ea" stroke-width="1" fill="none"/><path d="M26 174H339m-6 -3l6 3l-6 3M86 226V5m-3 6l3 -6l3 6" stroke="#374151" stroke-width="1.4" fill="none"/><path d="M26 122H326" stroke="#b85c00" stroke-width="1.3" stroke-dasharray="6 4" fill="none"/><path d="M26 200L29 199.6L32 198.3L35 196.2L38 193.3L41 189.5L44 185.1L47 180L50 174.2L53 167.8L56 161L59 153.7L62 146.1L65 138.2L68 130.2L71 122L74 113.8L77 105.8L80 97.9L83 90.3L86 83L89 76.2L92 69.8L95 64L98 58.9L101 54.5L104 50.7L107 47.8L110 45.7L113 44.4L116 44L119 44.4L122 45.7L125 47.8L128 50.7L131 54.5L134 58.9L137 64L140 69.8L143 76.2L146 83L149 90.3L152 97.9L155 105.8L158 113.8L161 122L164 130.2L167 138.2L170 146.1L173 153.7L176 161L179 167.8L182 174.2L185 180L188 185.1L191 189.5L194 193.3L197 196.2L200 198.3L203 199.6L206 200L209 199.6L212 198.3L215 196.2L218 193.3L221 189.5L224 185.1L227 180L230 174.2L233 167.8L236 161L239 153.7L242 146.1L245 138.2L248 130.2L251 122L254 113.8L257 105.8L260 97.9L263 90.3L266 83L269 76.2L272 69.8L275 64L278 58.9L281 54.5L284 50.7L287 47.8L290 45.7L293 44.4L296 44L299 44.4L302 45.7L305 47.8L308 50.7L311 54.5L314 58.9L317 64L320 69.8L323 76.2L326 83" stroke="#5b2d8e" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="116" cy="44" r="4" fill="#5b2d8e"/><circle cx="206" cy="200" r="4" fill="#5b2d8e"/><circle cx="71" cy="122" r="4" fill="#b85c00"/><g font-family="sans-serif" font-size="12" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="26" y="188" text-anchor="middle">−2</text><text x="56" y="188" text-anchor="middle">−1</text><text x="116" y="188" text-anchor="middle">1</text><text x="146" y="188" text-anchor="middle">2</text><text x="176" y="188" text-anchor="middle">3</text><text x="206" y="188" text-anchor="middle">4</text><text x="236" y="188" text-anchor="middle">5</text><text x="266" y="188" text-anchor="middle">6</text><text x="296" y="188" text-anchor="middle">7</text><text x="326" y="188" text-anchor="middle">8</text><text x="81" y="230" text-anchor="end">−2</text><text x="81" y="204" text-anchor="end">−1</text><text x="81" y="152" text-anchor="end">1</text><text x="81" y="126" text-anchor="end">2</text><text x="81" y="100" text-anchor="end">3</text><text x="81" y="74" text-anchor="end">4</text><text x="81" y="48" text-anchor="end">5</text><text x="81" y="22" text-anchor="end">6</text><text x="338" y="167" text-anchor="end">x</text><text x="94" y="14">y</text></g><text x="123.5" y="36.2" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="700" fill="#5b2d8e" paint-order="stroke" stroke="#fff" stroke-width="3">H</text><text x="213.5" y="214.3" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="700" fill="#5b2d8e" paint-order="stroke" stroke="#fff" stroke-width="3">T</text><text x="323" y="115.5" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="700" fill="#b85c00" paint-order="stroke" stroke="#fff" stroke-width="3">y = 2</text></svg>
+  <p><strong>Lösung:</strong></p>
+  <p><strong>Mittellinie</strong> in der Mitte zwischen Hoch- und Tiefpunkt: \(v = \dfrac{5 + (-1)}{2} = 2\)</p>
+  <p><strong>Amplitude</strong> ist der halbe Höhenunterschied: \(a = \dfrac{5 - (-1)}{2} = 3\)</p>
+  <p><strong>Periode:</strong> Von \(H\) zum nächsten \(T\) ist es eine halbe Periode, \(4 - 1 = 3\). Also \(p = 6\) und \(b = \dfrac{2\pi}{6} = \dfrac{\pi}{3}\).</p>
+  <p><strong>Verschiebung:</strong> Der Startpunkt (steigend durch die Mittellinie) liegt eine Viertelperiode vor \(H\): \(u = 1 - 1.5 = -0.5\).</p>
+  \[ y = 3\sin\!\left(\tfrac{\pi}{3}(x + 0.5)\right) + 2 \]
+  <p>Kontrolle mit \(T\): \(3\sin\!\left(\tfrac{\pi}{3} \cdot 4.5\right) + 2 = 3\sin\tfrac{3\pi}{2} + 2 = -1\) ✓ Ausmultipliziert lautet das Argument \(\tfrac{\pi}{3}x + \tfrac{\pi}{6}\).</p>
 </div>
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Definition — Harmonische Schwingung</div>
-  <p>Ändert sich eine Grösse sinusförmig mit der Zeit \(t\), spricht man von einer <strong>harmonischen Schwingung</strong>:</p>
+  <p>Eine <strong>harmonische Schwingung</strong> ist eine allgemeine Sinusfunktion der Zeit \(t\). So schwingen zum Beispiel ein Federpendel oder die Netzspannung:</p>
   \[ y = f(t) = A \cdot \sin(\omega t + \varphi) \]
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <tbody>
       <tr><td style="font-family:var(--sans);text-align:left;width:40%">Amplitude (maximale Auslenkung)</td><td>\(A\)</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Kreisfrequenz (Winkelgeschwindigkeit)</td><td>\(\omega = 2\pi f = \dfrac{2\pi}{T}\) \([\text{rad/s}]\)</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">Kreisfrequenz (Winkelgeschwindigkeit)</td><td>\(\omega = 2\pi f\)<br>\(\omega = \dfrac{2\pi}{T}\) \([\text{rad/s}]\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Phasenwinkel (Bogenmass)</td><td>\(\varphi\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Periodendauer (Zeit für eine Schwingung)</td><td>\(T = \dfrac{2\pi}{\omega}\)</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Frequenz (Wiederholungen pro Sekunde)</td><td>\(f = \dfrac{1}{T} = \dfrac{\omega}{2\pi}\) \([\text{Hz}]\)</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">Frequenz (Wiederholungen pro Sekunde)</td><td>\(f = \dfrac{1}{T}\) \([\text{Hz}]\)<br>\(f = \dfrac{\omega}{2\pi}\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Phasenverschiebung («Startpunkt»)</td><td>\(t_0 = -\dfrac{\varphi}{\omega}\)</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:6px">Die Einheit der Frequenz ist Hertz: \(1\ \text{Hz} = 1\ \text{s}^{-1}\). Da \(\omega\) und \(f\) dieselbe Einheit tragen, muss stets klar sein, mit welcher Grösse gerechnet wird.</p>
+  <p style="margin-top:6px">\(1\ \text{Hz}\) bedeutet eine Schwingung pro Sekunde. Verwechsle \(f\) und \(\omega\) nicht: \(f\) zählt Umdrehungen pro Sekunde, \(\omega\) den Winkel pro Sekunde. Weil eine Umdrehung \(2\pi\) misst, ist \(\omega\) immer \(2\pi\)-mal so gross wie \(f\). Als Einheit schreibt man für \(\omega\) auch \(\text{s}^{-1}\).</p>
 </div>
 
 <div class="widget">
@@ -620,23 +636,35 @@ MathJax = {
   <div class="widget-body">
     <div class="sl-row">
       <div class="sl-grp akz-blau"><label>Amplitude <span class="var">\(A\)</span></label><input type="range" id="ph-a" min="1" max="3" step="0.5" value="2"><span class="sl-val" id="ph-av">2</span></div>
-      <div class="sl-grp akz-orange"><label>Zeit / Winkel <span class="var">\(\omega t\)</span></label><input type="range" id="ph-t" min="0" max="720" step="5" value="200"><span class="sl-val" id="ph-tv">200°</span></div>
+      <div class="sl-grp akz-orange"><label>Winkel <span class="var">\(\omega t\)</span></label><input type="range" id="ph-t" min="0" max="720" step="5" value="200"><span class="sl-val" id="ph-tv">200°</span></div>
     </div>
     <div class="formel-live">
       <div class="fl-label">Momentanwert</div>
-      <div class="fl-eq" id="ph-eq">y = 2·sin(200°) ≈ −0.68</div>
+      <div class="fl-eq" id="ph-eq">y = 2.0·sin(200°) ≈ −0.68</div>
+      <div class="fl-eq" id="ph-rad" style="font-size:0.95rem;margin-top:4px">im Bogenmass: ωt = 10π/9 ≈ 3.49</div>
     </div>
     <div class="cv-wrap" style="max-width:540px"><canvas id="cv-phasor" height="250"></canvas></div>
   </div>
 </div>
 
-<div class="block block-fehler">
-  <div class="block-titel">⚠ Häufiger Fehler — Taschenrechner im falschen Winkelmodus</div>
-  <p>\(\sin 30\) ergibt im <strong>DEG</strong>-Modus \(0.5\), im <strong>RAD</strong>-Modus aber \(-0.988\). Bei Funktionsgraphen und Schwingungen wird <strong>immer im Bogenmass</strong> gerechnet — vor jeder Rechnung den Modus prüfen und Gradwerte zuerst umrechnen (\(x_{\text{rad}} = x° \cdot \tfrac{\pi}{180}\)).</p>
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 4 — Wie lange liegt eine Schwingung über einem Wert?</div>
+  <p>Die Temperatur in einem Kühlraum schwankt: \(y = 4 + 1.5\sin\!\left(\tfrac{\pi}{10}t\right)\), mit \(t\) in Minuten und \(y\) in °C. Wie lange ist es in jeder Periode wärmer als \(5\) °C? Wann sind zum dritten Mal genau \(5\) °C erreicht?</p>
+  <svg viewBox="0 0 322 182" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:322px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="Temperaturkurve von 0 bis 30 Minuten, Mittellinie 4 °C. Die Linie 5 °C wird bei 2.32, 7.68, 22.32 und 27.68 Minuten geschnitten."><path d="M26 162V18M49 162V18M72 162V18M95 162V18M118 162V18M141 162V18M164 162V18M187 162V18M210 162V18M233 162V18M256 162V18M279 162V18M302 162V18M26 162H302M26 138H302M26 114H302M26 90H302M26 66H302M26 42H302M26 18H302" stroke="#dfe3ea" stroke-width="1" fill="none"/><path d="M26 162H315m-6 -3l6 3l-6 3M26 162V5m-3 6l3 -6l3 6" stroke="#374151" stroke-width="1.4" fill="none"/><path d="M26 42H302" stroke="#b85c00" stroke-width="1.3" stroke-dasharray="6 4" fill="none"/><path d="M26 66L29 62.3L32 58.7L35 55.1L38 51.7L41 48.4L44 45.2L47 42.3L50 39.7L53 37.3L56 35.2L59 33.5L62 32.1L65 31L68 30.3L71 30L74 30.1L77 30.5L80 31.3L83 32.5L86 34L89 35.9L92 38.1L95 40.5L98 43.3L101 46.3L104 49.4L107 52.8L110 56.3L113 59.9L116 63.5L119 67.2L122 70.9L125 74.5L128 78.1L131 81.5L134 84.7L137 87.8L140 90.6L143 93.1L146 95.4L149 97.4L152 99L155 100.3L158 101.2L161 101.8L164 102L167 101.8L170 101.2L173 100.3L176 99L179 97.4L182 95.4L185 93.1L188 90.6L191 87.8L194 84.7L197 81.5L200 78.1L203 74.5L206 70.9L209 67.2L212 63.5L215 59.9L218 56.3L221 52.8L224 49.4L227 46.3L230 43.3L233 40.5L236 38.1L239 35.9L242 34L245 32.5L248 31.3L251 30.5L254 30.1L257 30L260 30.3L263 31L266 32.1L269 33.5L272 35.2L275 37.3L278 39.7L281 42.3L284 45.2L287 48.4L290 51.7L293 55.1L296 58.7L299 62.3L302 66" stroke="#5b2d8e" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="47.4" cy="42" r="4" fill="#b85c00"/><circle cx="96.6" cy="42" r="4" fill="#b85c00"/><circle cx="231.4" cy="42" r="4" fill="#b85c00"/><circle cx="280.6" cy="42" r="4" fill="#b85c00"/><g font-family="sans-serif" font-size="12" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="72" y="176" text-anchor="middle">5</text><text x="118" y="176" text-anchor="middle">10</text><text x="164" y="176" text-anchor="middle">15</text><text x="210" y="176" text-anchor="middle">20</text><text x="256" y="176" text-anchor="middle">25</text><text x="302" y="176" text-anchor="middle">30</text><text x="21" y="142" text-anchor="end">1</text><text x="21" y="118" text-anchor="end">2</text><text x="21" y="94" text-anchor="end">3</text><text x="21" y="70" text-anchor="end">4</text><text x="21" y="46" text-anchor="end">5</text><text x="21" y="22" text-anchor="end">6</text><text x="314" y="155" text-anchor="end">t [min]</text><text x="34" y="14">y [°C]</text></g><text x="43.5" y="33.6" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="700" fill="#b85c00" paint-order="stroke" stroke="#fff" stroke-width="3">t₁</text><text x="100.5" y="33.6" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="700" fill="#b85c00" paint-order="stroke" stroke="#fff" stroke-width="3">t₂</text><text x="227.5" y="33.6" text-anchor="end" font-family="sans-serif" font-size="13" font-weight="700" fill="#b85c00" paint-order="stroke" stroke="#fff" stroke-width="3">t₃</text></svg>
+  <p><strong>Lösung:</strong> Die Periode ist \(2\pi : \tfrac{\pi}{10} = 20\) min. Zuerst den Grenzfall \(y = 5\) lösen, Rechner im Bogenmass:</p>
+  \[ \sin\!\left(\tfrac{\pi}{10}t\right) = \tfrac{1}{1.5} = \tfrac{2}{3} \]
+  \[ \tfrac{\pi}{10}t_1 = \arcsin\tfrac{2}{3} \approx 0.7297 \ \Rightarrow\ t_1 \approx 2.32 \]
+  <p>Der Hochpunkt liegt bei \(t = 5\). Die zweite Stelle liegt symmetrisch dazu: \(t_2 = 10 - t_1 \approx 7.68\). Dazwischen ist es wärmer als \(5\) °C, das dauert \(t_2 - t_1 \approx 5.35\) min.</p>
+  <p>Das dritte Mal ist eine Periode nach dem ersten Mal: \(t_3 = t_1 + 20 \approx 22.32\) min.</p>
 </div>
 
 <div class="block block-fehler">
-  <div class="block-titel">⚠ Häufiger Fehler — «grosses \(b\) heisst lange Periode»</div>
+  <div class="block-titel">⚠ Häufiger Fehler — Taschenrechner im falschen Winkelmodus</div>
+  <p>\(\sin 30\) ergibt im <strong>DEG</strong>-Modus \(0.5\), im <strong>RAD</strong>-Modus aber rund \(-0.988\). Bei Funktionsgraphen und Schwingungen wird <strong>immer im Bogenmass</strong> gerechnet — vor jeder Rechnung den Modus prüfen und Gradwerte zuerst umrechnen (\(x_{\text{rad}} = x° \cdot \tfrac{\pi}{180}\)).</p>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel"><span>⚠ Häufiger Fehler — «grosses \(b\) heisst lange Periode»</span></div>
   <p>Genau umgekehrt: \(p = \tfrac{2\pi}{b}\). Der Faktor \(b = 2\) <strong>halbiert</strong> die Periode (\(\sin 2x\) schwingt doppelt so schnell), \(b = \tfrac{1}{2}\) verdoppelt sie. Kontrolle: Wellen im Intervall \([0;\, 2\pi]\) zählen — es sind genau \(b\) Stück.</p>
 </div>
 
@@ -650,7 +678,7 @@ MathJax = {
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Periodenlänge hat \(y = \sin(4x)\)?</p><ul class="mc-optionen"><li data-opt="A">\(8\pi\)</li><li data-opt="B">\(4\pi\)</li><li data-opt="C">\(\tfrac{\pi}{2}\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> \(p = \tfrac{2\pi}{b} = \tfrac{2\pi}{4} = \tfrac{\pi}{2}\) — grosses \(b\), kurze Periode.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei \(y = 5\sin(2x) - 3\) beträgt die Amplitude <span class="mc-luecke"></span> und die Mittellinie liegt bei \(y = -3\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(5\) — die Kurve pendelt zwischen \(-8\) und \(2\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Eine Schwingung hat die Periodendauer \(T = 0.02\) s. Berechne Frequenz und Kreisfrequenz.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(f = \tfrac{1}{T} = 50\) Hz und \(\omega = 2\pi f = 100\pi \approx 314.2\ \text{s}^{-1}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Bestimme die Verschiebung \(x_0\) der Funktion \(y = \sin\!\left(\pi x - \tfrac{\pi}{2}\right)\) und deute sie am Graphen.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(x_0 = -\tfrac{c}{b} = -\tfrac{-\pi/2}{\pi} = \tfrac{1}{2}\) — die Sinuswelle «startet» (steigender Nulldurchgang) bei \(x = 0.5\) statt bei \(0\); die Periode beträgt \(p = \tfrac{2\pi}{\pi} = 2\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Bestimme die Verschiebung \(x_0\) der Funktion \(y = \sin\!\left(\pi x + \tfrac{\pi}{4}\right)\) und deute sie am Graphen.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(x_0 = -\tfrac{c}{b} = -\tfrac{\pi}{4} : \pi = -\tfrac{1}{4}\). Die Sinuswelle «startet» (steigender Nulldurchgang) bei \(x = -0.25\) statt bei \(0\), sie ist nach links verschoben. Eine Periode ist \(p = \tfrac{2\pi}{\pi} = 2\) lang.</div></details></div>
 </details>
 
 
@@ -693,19 +721,22 @@ MathJax = {
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Graphen skizzieren</span></div>
   <p>Skizziere die folgenden Graphen <strong>von Hand</strong> im Intervall \(-\pi \leq x \leq 2\pi\). Gehe von der Grundfunktion aus und wende die Transformationsschritte der Reihe nach an. Vergleiche danach mit der Lösung.</p>
   <ol class="aufg-liste">
-    <li>\(y = 2\sin\!\left(x - \tfrac{\pi}{6}\right) - 1\)</li>
-    <li>\(y = \cos x + 1\)</li>
-    <li>\(y = -\sin\!\left(\tfrac{1}{2}x\right)\)</li>
+    <li>\(y = 1.5\sin\!\left(x + \tfrac{\pi}{4}\right) + 1\)</li>
+    <li>\(y = 2\cos(2x) - 1\)</li>
+    <li>\(y = -\cos\!\left(\tfrac{1}{2}x\right)\)</li>
+    <li>\(y = \tan x + 1\), mit den Polen</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a2'); drawA2Sol();">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <div class="cv-wrap" style="margin-bottom:8px;max-width:520px"><canvas id="a2-canvas" height="240"></canvas></div>
+      <div class="cv-wrap" style="margin-bottom:8px;max-width:520px"><canvas id="a2-tan" height="240"></canvas></div>
       <ol class="aufg-liste">
-        <li><span style="color:#1a4f8a;font-weight:700">Blau:</span> Amplitude \(2\), um \(\tfrac{\pi}{6}\) nach rechts und \(1\) nach unten verschoben; Mittellinie \(y = -1\), pendelt zwischen \(-3\) und \(1\).</li>
-        <li><span style="color:#1f6b3a;font-weight:700">Grün:</span> Cosinuskurve, um \(1\) nach oben; pendelt zwischen \(0\) und \(2\), berührt die \(x\)-Achse bei \(x = \pi + 2k\pi\).</li>
-        <li><span style="color:#5b2d8e;font-weight:700">Violett:</span> Periode verdoppelt (\(p = 4\pi\)) und an der \(x\)-Achse gespiegelt — startet fallend.</li>
+        <li><span style="color:#1a4f8a;font-weight:700">Blau:</span> Amplitude \(1.5\), um \(\tfrac{\pi}{4}\) nach links und \(1\) nach oben verschoben. Die Mittellinie ist \(y = 1\), die Kurve pendelt zwischen \(-0.5\) und \(2.5\).</li>
+        <li><span style="color:#1f6b3a;font-weight:700">Grün:</span> Amplitude \(2\), Periode \(\pi\), um \(1\) nach unten verschoben. Die Kurve pendelt zwischen \(-3\) und \(1\), Hochpunkte liegen bei \(x = k\pi\).</li>
+        <li><span style="color:#5b2d8e;font-weight:700">Violett:</span> Periode \(4\pi\), an der \(x\)-Achse gespiegelt. Tiefpunkt bei \((0 \mid -1)\), Hochpunkt bei \((2\pi \mid 1)\).</li>
+        <li><span style="color:#b85c00;font-weight:700">Orange (zweites Bild):</span> Tangenskurve, um \(1\) nach oben verschoben. Die Pole bleiben bei \(-\tfrac{\pi}{2}\), \(\tfrac{\pi}{2}\) und \(\tfrac{3\pi}{2}\). Durch \((0 \mid 1)\), \((\pi \mid 1)\) und \((2\pi \mid 1)\) steigt die Kurve. Nullstellen: \(-\tfrac{\pi}{4}\), \(\tfrac{3\pi}{4}\) und \(\tfrac{7\pi}{4}\).</li>
       </ol>
     </div>
   </div>
@@ -717,21 +748,21 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Exakte Werte ohne Taschenrechner</div>
-    <p>Berechne exakt (spezielle Dreiecke und Symmetriebeziehungen nutzen) und gib den Wert als Dezimalzahl an:</p>
-    <div class="eingabe-row"><label>sin 150° =&nbsp;</label><input type="text" id="a3a1" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a3a1', 0.5, 0.01, '')">Prüfen</button></div>
+    <p>Bestimme den exakten Wert mit den speziellen Winkeln und den Symmetrien. Gib ihn zur Kontrolle als Dezimalzahl ein (zwei Dezimalen genügen).</p>
+    <div class="eingabe-row"><label>cos(4π/3) =&nbsp;</label><input type="text" id="a3a1" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a3a1', -0.5, 0.005, '')">Prüfen</button></div>
     <div class="cr" id="a3a1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>cos 135° ≈&nbsp;</label><input type="text" id="a3a2" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a3a2', -0.7071, 0.001, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>sin(7π/4) ≈&nbsp;</label><input type="text" id="a3a2" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a3a2', -0.7071, 0.005, '')">Prüfen</button></div>
     <div class="cr" id="a3a2-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>tan 225° =&nbsp;</label><input type="text" id="a3a3" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a3a3', 1, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>tan(5π/3) ≈&nbsp;</label><input type="text" id="a3a3" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a3a3', -1.7321, 0.005, '')">Prüfen</button></div>
     <div class="cr" id="a3a3-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
         <ol class="aufg-liste">
-          <li>\(\sin 150° = \sin(180° - 150°) = \sin 30° = \tfrac{1}{2} = 0.5\)</li>
-          <li>\(\cos 135° = -\cos 45° = -\tfrac{\sqrt{2}}{2} \approx -0.707\)</li>
-          <li>\(\tan 225° = \tan(180° + 45°) = \tan 45° = 1\)</li>
+          <li>\(\tfrac{4\pi}{3} = \pi + \tfrac{\pi}{3}\) und \(\cos(\pi + x) = -\cos x\):<br>\(\cos\tfrac{4\pi}{3} = -\cos\tfrac{\pi}{3} = -\tfrac{1}{2}\)</li>
+          <li>\(\tfrac{7\pi}{4} = 2\pi - \tfrac{\pi}{4}\) und \(\sin(2\pi - x) = -\sin x\):<br>\(\sin\tfrac{7\pi}{4} = -\sin\tfrac{\pi}{4}\) \({} = -\tfrac{\sqrt{2}}{2} \approx -0.707\)</li>
+          <li>\(\tfrac{5\pi}{3} = 2\pi - \tfrac{\pi}{3}\) und \(\tan(2\pi - x) = -\tan x\):<br>\(\tan\tfrac{5\pi}{3} = -\tan\tfrac{\pi}{3}\) \({} = -\sqrt{3} \approx -1.732\)</li>
         </ol>
       </div>
     </div>
@@ -739,62 +770,89 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Kenngrössen der allgemeinen Sinusfunktion</div>
-    <p>Gegeben ist \(y = 3\sin\!\left(\tfrac{\pi}{3}x + \pi\right)\). Bestimme Periodenlänge \(p\) und Verschiebung \(x_0\).</p>
-    <div class="eingabe-row"><label>p =&nbsp;</label><input type="text" id="a3b1" placeholder="p"><button class="btn-pruef" onclick="chkNum('a3b1', 6, 0.01, '')">Prüfen</button></div>
+    <p>Gegeben ist \(y = 4\sin\!\left(\tfrac{\pi}{5}x - \tfrac{\pi}{2}\right)\). Bestimme Periodenlänge \(p\) und Verschiebung \(x_0\).</p>
+    <div class="eingabe-row"><label>p =&nbsp;</label><input type="text" id="a3b1" placeholder="p"><button class="btn-pruef" onclick="chkNum('a3b1', 10, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3b1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>x₀ =&nbsp;</label><input type="text" id="a3b2" placeholder="x₀"><button class="btn-pruef" onclick="chkNum('a3b2', -3, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>x₀ =&nbsp;</label><input type="text" id="a3b2" placeholder="x₀"><button class="btn-pruef" onclick="chkNum('a3b2', 2.5, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3b2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3b">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(b = \tfrac{\pi}{3}\), also \(p = \dfrac{2\pi}{\pi/3} = 6\). Verschiebung: \(x_0 = -\dfrac{c}{b} = -\dfrac{\pi}{\pi/3} = -3\) (nach links). Amplitude \(a = 3\); Schnittpunkt mit der \(y\)-Achse: \(y(0) = 3\sin\pi = 0\).</p>
+        <p>Mit \(b = \tfrac{\pi}{5}\) ist \(p = 2\pi : \tfrac{\pi}{5} = 10\).</p>
+        <p>Verschiebung: \(x_0 = -\tfrac{c}{b} = \tfrac{\pi}{2} : \tfrac{\pi}{5} = 2.5\), also nach rechts.</p>
+        <p>Das ist eine Viertelperiode. Darum beginnt der Graph auf der \(y\)-Achse gerade im Tiefpunkt: \(y(0) = 4\sin\!\left(-\tfrac{\pi}{2}\right) = -4\).</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 c) Hochpunkt und Periode</div>
-    <p>Gegeben ist \(y = \tfrac{1}{2}\cos\!\left(\tfrac{3}{4}x - \tfrac{\pi}{4}\right)\). Bestimme die \(x\)-Koordinate des ersten Hochpunktes und die Periodenlänge.</p>
-    <div class="eingabe-row"><label>x_H ≈&nbsp;</label><input type="text" id="a3c1" placeholder="x_H"><button class="btn-pruef" onclick="chkNum('a3c1', 1.047, 0.01, '')">Prüfen</button></div>
+    <p>Gegeben ist \(y = \tfrac{5}{2}\cos\!\left(\tfrac{2}{5}x - \tfrac{\pi}{5}\right)\). Bestimme die \(x\)-Koordinate des ersten Hochpunktes rechts der \(y\)-Achse und die Periodenlänge.</p>
+    <div class="eingabe-row"><label>x_H ≈&nbsp;</label><input type="text" id="a3c1" placeholder="x_H"><button class="btn-pruef" onclick="chkNum('a3c1', 1.571, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3c1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>p ≈&nbsp;</label><input type="text" id="a3c2" placeholder="p"><button class="btn-pruef" onclick="chkNum('a3c2', 8.378, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>p ≈&nbsp;</label><input type="text" id="a3c2" placeholder="p"><button class="btn-pruef" onclick="chkNum('a3c2', 15.708, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3c2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(\cos x\) hat den ersten Hochpunkt bei Argument \(0\): \(\tfrac{3}{4}x_H - \tfrac{\pi}{4} = 0 \Rightarrow x_H = \tfrac{\pi}{3} \approx 1.047\); Höhe \(y_H = \tfrac{1}{2}\). Periode: \(p = \dfrac{2\pi}{3/4} = \dfrac{8\pi}{3} \approx 8.38\).</p>
+        <p>Der Cosinus ist am grössten, wenn sein Argument \(0\) ist:</p>
+        <p>\(\tfrac{2}{5}x_H - \tfrac{\pi}{5} = 0\), also \(x_H = \tfrac{\pi}{2} \approx 1.571\)</p>
+        <p>Die Höhe ist die Amplitude: \(H = \left(\tfrac{\pi}{2} \,\middle|\, \tfrac{5}{2}\right)\).</p>
+        <p>Periode: \(p = 2\pi : \tfrac{2}{5} = 5\pi \approx 15.71\)</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 d) Funktionsgleichung aus Graphendaten</div>
-    <p>Von \(y = a\sin(bx + c)\) sind der erste Hochpunkt \(H = \left(\tfrac{1}{5} \,\middle|\, \tfrac{6}{5}\right)\) und die folgende Nullstelle \(x_N = \tfrac{4}{5}\) bekannt. Bestimme \(b\) und \(c\).</p>
-    <div class="eingabe-row"><label>b ≈&nbsp;</label><input type="text" id="a3d1" placeholder="b"><button class="btn-pruef" onclick="chkNum('a3d1', 2.618, 0.01, '')">Prüfen</button></div>
+    <p>Von \(y = a\sin(bx + c)\) kennt man den ersten Hochpunkt \(H = (0.6 \mid 2.4)\) rechts der \(y\)-Achse und die Nullstelle \(x_N = 2.6\), die als nächste folgt. Bestimme \(a\), \(b\) und \(c\).</p>
+    <div class="eingabe-row"><label>b ≈&nbsp;</label><input type="text" id="a3d1" placeholder="b"><button class="btn-pruef" onclick="chkNum('a3d1', 0.7854, 0.005, '')">Prüfen</button></div>
     <div class="cr" id="a3d1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>c ≈&nbsp;</label><input type="text" id="a3d2" placeholder="c"><button class="btn-pruef" onclick="chkNum('a3d2', 1.047, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>c ≈&nbsp;</label><input type="text" id="a3d2" placeholder="c"><button class="btn-pruef" onclick="chkNum('a3d2', 1.0996, 0.006, '')">Prüfen</button></div>
     <div class="cr" id="a3d2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3d">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Hochpunkt: \(\tfrac{1}{5}b + c = \tfrac{\pi}{2}\); Nullstelle: \(\tfrac{4}{5}b + c = \pi\). Subtrahieren: \(\tfrac{3}{5}b = \tfrac{\pi}{2} \Rightarrow b = \tfrac{5\pi}{6} \approx 2.618\), dann \(c = \tfrac{\pi}{3} \approx 1.047\). (Amplitude \(a = \tfrac{6}{5}\) direkt aus \(H\).)</p>
+        <p>Die Amplitude ist die Höhe von \(H\): \(a = 2.4\).</p>
+        <p>Vom Hochpunkt zur nächsten Nullstelle ist es eine Viertelperiode: \(2.6 - 0.6 = 2\). Also \(p = 8\) und \(b = \tfrac{2\pi}{8} = \tfrac{\pi}{4} \approx 0.785\).</p>
+        <p>Im Hochpunkt ist das Argument \(\tfrac{\pi}{2}\): \(0.6 \cdot \tfrac{\pi}{4} + c = \tfrac{\pi}{2}\). Daraus folgt \(c = \tfrac{7\pi}{20} \approx 1.100\).</p>
+        <p>Kontrolle bei \(x_N\): \(2.6 \cdot \tfrac{\pi}{4} + \tfrac{7\pi}{20} = \pi\) ✓</p>
       </div>
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 e) Gleichung mit Bedingung</div>
-    <p>Bestimme die Lösung von \(\sin x = \tfrac{1}{2}\) mit \(\cos x &lt; 0\) im Intervall \([0;\, 2\pi]\) (Bogenmass, drei Dezimalen).</p>
-    <div class="eingabe-row"><label>x ≈&nbsp;</label><input type="text" id="a3e1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3e1', 2.618, 0.01, '')">Prüfen</button></div>
+    <p>An welcher Stelle im Intervall \([0;\, 2\pi]\) ist \(\tan x = -1\) und zugleich \(\cos x &gt; 0\)? Gib \(x\) im Bogenmass an.</p>
+    <div class="eingabe-row"><label>x ≈&nbsp;</label><input type="text" id="a3e1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3e1', 5.498, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3e1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3e">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(x_1 = \arcsin\tfrac{1}{2} = \tfrac{\pi}{6}\) und \(x_2 = \pi - \tfrac{\pi}{6} = \tfrac{5\pi}{6}\). Nur bei \(x_2\) ist der Cosinus negativ: \(x = \tfrac{5\pi}{6} \approx 2.618\).</p>
+        <p>Der Rechner liefert \(\arctan(-1) = -\tfrac{\pi}{4}\). Die Periode des Tangens ist \(\pi\), im Intervall liegen also \(x_1 = \tfrac{3\pi}{4}\) und \(x_2 = \tfrac{7\pi}{4}\).</p>
+        <p>Der Cosinus ist nur bei \(x_2\) positiv: \(x = \tfrac{7\pi}{4} \approx 5.498\).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 f) Anzahl Lösungen am Graphen</div>
+    <p>Wie viele Lösungen hat die Gleichung? Skizziere beide Seiten als Graphen und begründe, ohne zu rechnen.</p>
+    <p>(1) \(\cos x = \tfrac{1}{5}x\)</p>
+    <p>(2) \(\sin(2x) + 3 = 1\)</p>
+    <p>(3) \(\tan x = 4\)</p>
+    <button class="loesung-toggle" onclick="toggleL('l-a3f')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3f">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <svg viewBox="0 0 262 194" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:262px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="Cosinuskurve und Gerade y = x/5 von −6 bis 6. Sie schneiden sich bei etwa −3.84, −1.98 und 1.31."><path d="M26 174V18M44 174V18M62 174V18M80 174V18M98 174V18M116 174V18M134 174V18M152 174V18M170 174V18M188 174V18M206 174V18M224 174V18M242 174V18M26 174H242M26 148H242M26 122H242M26 96H242M26 70H242M26 44H242M26 18H242" stroke="#dfe3ea" stroke-width="1" fill="none"/><path d="M26 96H255m-6 -3l6 3l-6 3M134 174V5m-3 6l3 -6l3 6" stroke="#374151" stroke-width="1.4" fill="none"/><path d="M26 46.1L29 49.2L32 53.6L35 59.1L38 65.7L41 73.2L44 81.2L47 89.7L50 98.4L53 107L56 115.2L59 123L62 130L65 136L68 141L71 144.7L74 147L77 148L80 147.5L83 145.5L86 142.2L89 137.7L92 131.9L95 125.2L98 117.6L101 109.5L104 101L107 92.3L110 83.8L113 75.6L116 67.9L119 61L122 55.1L125 50.4L128 46.9L131 44.7L134 44L137 44.7L140 46.9L143 50.4L146 55.1L149 61L152 67.9L155 75.6L158 83.8L161 92.3L164 101L167 109.5L170 117.6L173 125.2L176 131.9L179 137.7L182 142.2L185 145.5L188 147.5L191 148L194 147L197 144.7L200 141L203 136L206 130L209 123L212 115.2L215 107L218 98.4L221 89.7L224 81.2L227 73.2L230 65.7L233 59.1L236 53.6L239 49.2L242 46.1" stroke="#1f6b3a" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M26 158.4L29 156.7L32 154.9L35 153.2L38 151.5L41 149.7L44 148L47 146.3L50 144.5L53 142.8L56 141.1L59 139.3L62 137.6L65 135.9L68 134.1L71 132.4L74 130.7L77 128.9L80 127.2L83 125.5L86 123.7L89 122L92 120.3L95 118.5L98 116.8L101 115.1L104 113.3L107 111.6L110 109.9L113 108.1L116 106.4L119 104.7L122 102.9L125 101.2L128 99.5L131 97.7L134 96L137 94.3L140 92.5L143 90.8L146 89.1L149 87.3L152 85.6L155 83.9L158 82.1L161 80.4L164 78.7L167 76.9L170 75.2L173 73.5L176 71.7L179 70L182 68.3L185 66.5L188 64.8L191 63.1L194 61.3L197 59.6L200 57.9L203 56.1L206 54.4L209 52.7L212 50.9L215 49.2L218 47.5L221 45.7L224 44L227 42.3L230 40.5L233 38.8L236 37.1L239 35.3L242 33.6" stroke="#1a4f8a" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="64.9" cy="135.9" r="4" fill="#9b1c1c"/><circle cx="98.4" cy="116.6" r="4" fill="#9b1c1c"/><circle cx="157.5" cy="82.4" r="4" fill="#9b1c1c"/><g font-family="sans-serif" font-size="12" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3"><text x="26" y="110" text-anchor="middle">−6</text><text x="62" y="110" text-anchor="middle">−4</text><text x="98" y="110" text-anchor="middle">−2</text><text x="170" y="110" text-anchor="middle">2</text><text x="206" y="110" text-anchor="middle">4</text><text x="242" y="110" text-anchor="middle">6</text><text x="129" y="152" text-anchor="end">−1</text><text x="129" y="48" text-anchor="end">1</text><text x="254" y="89" text-anchor="end">x</text><text x="142" y="14">y</text></g><text x="27.8" y="31" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="700" fill="#1f6b3a" paint-order="stroke" stroke="#fff" stroke-width="3">y = cos x</text><text x="173.6" y="33.6" text-anchor="start" font-family="sans-serif" font-size="13" font-weight="700" fill="#1a4f8a" paint-order="stroke" stroke="#fff" stroke-width="3">y = x/5</text></svg>
+        <p>(1) <strong>Drei Lösungen.</strong> Die Gerade verlässt den Streifen zwischen \(-1\) und \(1\) bei \(x = -5\) und \(x = 5\). Ausserhalb kann sie die Cosinuskurve nicht mehr treffen. Dazwischen schneidet sie die Kurve dreimal.</p>
+        <p>(2) <strong>Keine Lösung.</strong> Die Gleichung verlangt \(\sin(2x) = -2\), aber der Sinus wird nie kleiner als \(-1\).</p>
+        <p>(3) <strong>Unendlich viele Lösungen.</strong> Der Tangens nimmt zwischen zwei Polen jeden Wert genau einmal an, und es gibt unendlich viele solche Äste.</p>
       </div>
     </div>
   </div>
@@ -803,25 +861,28 @@ MathJax = {
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Wechselspannung</span></div>
-  <p>Die Spannung eines Wechselstroms wird beschrieben durch</p>
-  \[ U(t) = 200 \cdot \sin(50\pi\, t - 0.683) \qquad [U \text{ in V},\ t \text{ in s}] \]
+  <p>Ein Generator im Labor liefert die Spannung</p>
+  \[ U(t) = 48\sin(80\pi\, t - 0.9) \]
+  <p>mit \(U\) in Volt und \(t\) in Sekunden.</p>
   <ol class="aufg-liste">
     <li>Gib Amplitude, Periodendauer, Frequenz und Phasenverschiebung an.</li>
-    <li>Berechne \(U\) zum Zeitpunkt \(t = 0\).</li>
-    <li>Wann ist \(U\) erstmals maximal?</li>
+    <li>Wie gross ist die Spannung beim Einschalten der Messung (\(t = 0\))?</li>
+    <li>Wann erreicht \(U\) zum ersten Mal den grössten Wert?</li>
+    <li>Wie lange liegt \(U\) in jeder Periode über \(30\) V?</li>
   </ol>
-  <div class="eingabe-row"><label>f =&nbsp;</label><input type="text" id="a4-1" placeholder="Hz"><button class="btn-pruef" onclick="chkNum('a4-1', 25, 0.1, 'Hz')">Prüfen</button></div>
+  <div class="eingabe-row"><label>f =&nbsp;</label><input type="text" id="a4-1" placeholder="Hz"><button class="btn-pruef" onclick="chkNum('a4-1', 40, 0.1, 'Hz')">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>U(0) ≈&nbsp;</label><input type="text" id="a4-2" placeholder="V"><button class="btn-pruef" onclick="chkNum('a4-2', -126.2, 0.5, 'V')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>U(0) ≈&nbsp;</label><input type="text" id="a4-2" placeholder="V"><button class="btn-pruef" onclick="chkNum('a4-2', -37.6, 0.2, 'V')">Prüfen</button></div>
   <div class="cr" id="a4-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Amplitude \(A = 200\) V; \(\omega = 50\pi \Rightarrow T = \tfrac{2\pi}{50\pi} = 0.04\) s; \(f = \tfrac{1}{T} = 25\) Hz; Phasenverschiebung \(t_0 = -\tfrac{\varphi}{\omega} = \tfrac{0.683}{50\pi} \approx 0.0043\) s.</li>
-        <li>\(U(0) = 200\sin(-0.683) \approx -126.2\) V (Taschenrechner im RAD-Modus!).</li>
-        <li>Maximal, wenn das Argument \(\tfrac{\pi}{2}\) beträgt: \(50\pi t - 0.683 = \tfrac{\pi}{2} \Rightarrow t = \tfrac{\pi/2 + 0.683}{50\pi} \approx 0.0143\) s.</li>
+        <li>Amplitude \(48\) V. Mit \(\omega = 80\pi\) ist \(T = \tfrac{2\pi}{80\pi} = 0.025\) s und \(f = \tfrac{1}{T} = 40\) Hz.<br>Phasenverschiebung: \(t_0 = -\tfrac{\varphi}{\omega} = \tfrac{0.9}{80\pi} \approx 0.00358\) s</li>
+        <li>Rechner im RAD-Modus: \(U(0) = 48\sin(-0.9)\) \({} \approx -37.6\) V</li>
+        <li>Das Argument muss \(\tfrac{\pi}{2}\) sein: \(80\pi t - 0.9 = \tfrac{\pi}{2}\).<br>\(t = \left(\tfrac{\pi}{2} + 0.9\right) : 80\pi\) \({} \approx 0.00983\) s</li>
+        <li>Grenzfall: \(\sin(\ldots) = \tfrac{30}{48} = 0.625\). Das gilt beim Argument \(\arcsin 0.625 \approx 0.675\) und wieder bei \(\pi - 0.675 \approx 2.466\).<br>Dazwischen wächst das Argument um rund \(1.791\). Das dauert \(1.791 : 80\pi \approx 0.0071\) s, also rund \(7.1\) ms.</li>
       </ol>
     </div>
   </div>
@@ -830,15 +891,23 @@ MathJax = {
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Wechselstrom aufstellen</span></div>
-  <p>Die Stromstärke \(I\) eines Wechselstroms hat den Maximalwert \(30\) A und die Frequenz \(50\) Hz; zum Zeitpunkt \(t = 0\) beträgt sie \(0\) A (steigend). Drücke \(I\) in der Form \(I = B\sin(\omega t)\) aus.</p>
-  <div class="eingabe-row"><label>ω ≈&nbsp;</label><input type="text" id="a5-1" placeholder="rad/s"><button class="btn-pruef" onclick="chkNum('a5-1', 314.16, 0.2, 'rad/s')">Prüfen</button></div>
+  <p>Die Bahn fährt in der Schweiz mit Wechselstrom von \(16.7\) Hz. In einer Lokomotive erreicht die Stromstärke höchstens \(400\) A. Zur Zeit \(t = 0\) ist sie null und nimmt zu.</p>
+  <ol class="aufg-liste">
+    <li>Stelle die Gleichung \(I(t) = A\sin(\omega t)\) auf.</li>
+    <li>Wann beträgt die Stromstärke zum ersten Mal \(300\) A?</li>
+  </ol>
+  <div class="eingabe-row"><label>ω ≈&nbsp;</label><input type="text" id="a5-1" placeholder="rad/s"><button class="btn-pruef" onclick="chkNum('a5-1', 104.9, 0.2, 'rad/s')">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>t ≈&nbsp;</label><input type="text" id="a5-2" placeholder="s"><button class="btn-pruef" onclick="chkNum('a5-2', 0.0081, 0.0001, 's')">Prüfen</button></div>
+  <div class="cr" id="a5-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>\(\omega = 2\pi f = 2\pi \cdot 50 = 100\pi \approx 314.16\ \text{rad/s}\). Da \(I(0) = 0\) und steigend, braucht es keinen Phasenwinkel:</p>
-      \[ I(t) = 30 \cdot \sin(100\pi\, t) \quad [\text{A}] \]
+      <ol class="aufg-liste">
+        <li>\(\omega = 2\pi f = 2\pi \cdot 16.7 = 33.4\pi\) \({} \approx 104.9\ \text{rad/s}\)<br>Die Kurve startet steigend bei null, es braucht keinen Phasenwinkel:<br>\(I(t) = 400\sin(33.4\pi\, t)\), mit \(I\) in Ampere und \(t\) in Sekunden</li>
+        <li>\(\sin(33.4\pi\, t) = \tfrac{300}{400} = 0.75\)<br>\(33.4\pi\, t = \arcsin 0.75 \approx 0.848\)<br>\(t \approx 0.0081\) s, also rund \(8.1\) ms</li>
+      </ol>
     </div>
   </div>
 </div>
@@ -846,24 +915,24 @@ MathJax = {
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Federpendel</span></div>
-  <p>Eine Punktmasse an einer Feder wird um \(\hat{y} = 5.3\) cm ausgelenkt und schwingt harmonisch mit Periodendauer \(T = 5\) s. Zum Zeitpunkt \(t = 0\) befindet sie sich bei \(y = 2.65\) cm und bewegt sich nach oben.</p>
+  <p>Ein Gewicht an einer Feder schwingt harmonisch auf und ab, höchstens \(6\) cm aus der Ruhelage. Für eine Schwingung braucht es \(0.8\) s. Die Messung beginnt (\(t = 0\)), als es \(3\) cm <strong>unter</strong> der Ruhelage ist und steigt.</p>
   <ol class="aufg-liste">
-    <li>Bestimme die Kreisfrequenz \(\omega\).</li>
-    <li>Bestimme den Phasenwinkel \(\varphi\) und die Funktionsgleichung \(y = A\sin(\omega t + \varphi)\).</li>
-    <li>Wo befindet sich die Masse zum Zeitpunkt \(t_1 = 1.3\) s?</li>
+    <li>Berechne die Kreisfrequenz \(\omega\).</li>
+    <li>Bestimme den Phasenwinkel \(\varphi\) und die Gleichung \(y = A\sin(\omega t + \varphi)\).</li>
+    <li>Wo ist das Gewicht nach \(0.3\) s?</li>
   </ol>
-  <div class="eingabe-row"><label>ω ≈&nbsp;</label><input type="text" id="a6-1" placeholder="rad/s"><button class="btn-pruef" onclick="chkNum('a6-1', 1.257, 0.005, 'rad/s')">Prüfen</button></div>
+  <div class="eingabe-row"><label>ω ≈&nbsp;</label><input type="text" id="a6-1" placeholder="rad/s"><button class="btn-pruef" onclick="chkNum('a6-1', 7.854, 0.01, 'rad/s')">Prüfen</button></div>
   <div class="cr" id="a6-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>y(1.3) ≈&nbsp;</label><input type="text" id="a6-2" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a6-2', 4.41, 0.02, 'cm')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>y(0.3) ≈&nbsp;</label><input type="text" id="a6-2" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a6-2', 5.80, 0.03, 'cm')">Prüfen</button></div>
   <div class="cr" id="a6-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(\omega = \tfrac{2\pi}{T} = \tfrac{2\pi}{5} \approx 1.257\ \text{s}^{-1}\).</li>
-        <li>\(y(0) = 2.65 = \tfrac{A}{2}\), also \(\sin\varphi = 0.5 \Rightarrow \varphi = \tfrac{\pi}{6} \approx 0.524\) (steigend!). Gleichung: \(y = 5.3\sin(1.257\,t + 0.524)\).</li>
-        <li>\(y(1.3) = 5.3\sin(1.257 \cdot 1.3 + 0.524) \approx 4.41\) cm.</li>
+        <li>\(\omega = \tfrac{2\pi}{T} = \tfrac{2\pi}{0.8} = \tfrac{5\pi}{2}\) \({} \approx 7.854\ \text{s}^{-1}\)</li>
+        <li>\(t = 0\) einsetzen: \(-3 = 6\sin\varphi\), also \(\sin\varphi = -\tfrac{1}{2}\).<br>Möglich wären \(-\tfrac{\pi}{6}\) und \(-\tfrac{5\pi}{6}\). Nur bei \(-\tfrac{\pi}{6}\) steigt die Sinuskurve, also \(\varphi = -\tfrac{\pi}{6}\):<br>\(y = 6\sin\!\left(\tfrac{5\pi}{2}t - \tfrac{\pi}{6}\right)\), mit \(y\) in cm und \(t\) in s</li>
+        <li>\(y(0.3) = 6\sin\!\left(\tfrac{3\pi}{4} - \tfrac{\pi}{6}\right)\) \({} = 6\sin\tfrac{7\pi}{12} \approx 5.80\)<br>Es ist rund \(5.8\) cm über der Ruhelage, also kurz nach dem höchsten Punkt.</li>
       </ol>
     </div>
   </div>
@@ -872,20 +941,20 @@ MathJax = {
 <!-- A7 (Vertiefung) -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Pendel mit Start am Maximum <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Ein Pendel schwingt harmonisch mit maximaler seitlicher Auslenkung \(30\) cm und Frequenz \(0.5\) Hz. Zum Startzeitpunkt wird es <strong>bei maximaler Auslenkung</strong> losgelassen.</p>
+  <p>Eine Schaukel schwingt \(15\)-mal pro Minute hin und her, seitlich höchstens \(90\) cm weit. Man hält sie ganz aussen fest und lässt sie bei \(t = 0\) los. Die Schwingung gilt als harmonisch und ungedämpft.</p>
   <ol class="aufg-liste">
-    <li>Drücke die Position in der Form \(P(t) = A\sin(\omega t + \varphi)\) aus.</li>
-    <li>Zeige, dass sich dieselbe Schwingung auch als reine Cosinusfunktion schreiben lässt.</li>
-    <li>Begründe mit der Kongruenzbeziehung, warum das immer geht.</li>
+    <li>Gib die seitliche Position in der Form \(s(t) = A\sin(\omega t + \varphi)\) an.</li>
+    <li>Zeige, dass man die Schwingung auch als Cosinusfunktion ohne Phasenwinkel schreiben kann. Prüfe beide Formen bei \(t = 2\) s.</li>
+    <li>Jemand behauptet: «Jede harmonische Schwingung lässt sich mit dem Cosinus schreiben.» Stimmt das? Begründe.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(\omega = 2\pi f = \pi\ \text{s}^{-1}\). Start am Maximum heisst \(\sin\varphi = 1\), also \(\varphi = \tfrac{\pi}{2}\): \(P(t) = 30\sin\!\left(\pi t + \tfrac{\pi}{2}\right)\) [cm].</li>
-        <li>Mit \(\sin\!\left(x + \tfrac{\pi}{2}\right) = \cos x\) folgt \(P(t) = 30\cos(\pi t)\) — Kontrolle: \(P(0) = 30\) ✓, \(P(1) = -30\) ✓ (nach einer halben Periode auf der Gegenseite).</li>
-        <li>Sinus- und Cosinuskurve sind kongruent; jede Sinusschwingung mit Phasenwinkel ist eine verschobene Cosinusschwingung und umgekehrt. Welche Form man wählt, ist nur eine Frage des bequemsten «Startpunkts».</li>
+        <li>Eine Schwingung dauert \(60 : 15 = 4\) s, also \(\omega = \tfrac{2\pi}{4} = \tfrac{\pi}{2}\ \text{s}^{-1}\).<br>Am Anfang ist die Auslenkung am grössten: \(\sin\varphi = 1\), also \(\varphi = \tfrac{\pi}{2}\).<br>\(s(t) = 90\sin\!\left(\tfrac{\pi}{2}t + \tfrac{\pi}{2}\right)\), mit \(s\) in cm und \(t\) in s</li>
+        <li>Wegen \(\sin\!\left(x + \tfrac{\pi}{2}\right) = \cos x\) ist \(s(t) = 90\cos\!\left(\tfrac{\pi}{2}t\right)\).<br>Kontrolle bei \(t = 2\): \(90\sin\tfrac{3\pi}{2} = -90\) und \(90\cos\pi = -90\) ✓ Nach einer halben Periode ist die Schaukel auf der anderen Seite ganz aussen.</li>
+        <li>Ja. Die Cosinuskurve ist eine verschobene Sinuskurve, allgemein gilt \(A\sin(\omega t + \varphi)\) \({} = A\cos\!\left(\omega t + \varphi - \tfrac{\pi}{2}\right)\). Ohne Phasenwinkel kommt der Cosinus aber nur aus, wenn die Schwingung ganz aussen beginnt.</li>
       </ol>
     </div>
   </div>
@@ -897,7 +966,7 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Sinus, Cosinus und Tangens entstehen am <strong>Einheitskreis</strong> und sind <strong>periodisch</strong>: \(\sin\) und \(\cos\) pendeln mit Periode \(2\pi\) zwischen \(-1\) und \(1\) und sind kongruent (\(\cos x = \sin(x + \tfrac{\pi}{2})\)); \(\tan\) hat Periode \(\pi\) und Pole bei \(\tfrac{\pi}{2} + k\pi\). In \(y = a\sin\bigl(b(x-u)\bigr) + v\) bestimmt \(a\) die Amplitude, \(b\) die Periode \(p = \tfrac{2\pi}{b}\), \(u\) und \(v\) die Verschiebung. Zeitabhängig als \(y = A\sin(\omega t + \varphi)\) beschreibt dieselbe Mathematik jede harmonische Schwingung — mit \(T = \tfrac{2\pi}{\omega}\) und \(f = \tfrac{1}{T}\).</p>
+  <p>Sinus, Cosinus und Tangens entstehen am <strong>Einheitskreis</strong> und sind <strong>periodisch</strong>: \(\sin\) und \(\cos\) pendeln mit Periode \(2\pi\) zwischen \(-1\) und \(1\) und sind kongruent (\(\cos x = \sin(x + \tfrac{\pi}{2})\)); \(\tan\) hat Periode \(\pi\) und Pole bei \(\tfrac{\pi}{2} + k\pi\). In \(y = a\sin\bigl(b(x-u)\bigr) + v\) bestimmt \(a\) die Amplitude, \(b\) die Periode \(p = \tfrac{2\pi}{b}\), \(u\) und \(v\) die Verschiebung. Mit der Zeit \(t\) als Variable wird daraus die harmonische Schwingung \(y = A\sin(\omega t + \varphi)\), mit \(T = \tfrac{2\pi}{\omega}\) und \(f = \tfrac{1}{T}\).</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
@@ -907,7 +976,7 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">\(W\)</td><td>\([-1;\,1]\)</td><td>\([-1;\,1]\)</td><td>\(\mathbb{R}\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Periode</td><td>\(2\pi\)</td><td>\(2\pi\)</td><td>\(\pi\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Nullstellen</td><td>\(k\pi\)</td><td>\(\tfrac{\pi}{2} + k\pi\)</td><td>\(k\pi\)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Besonderes</td><td style="font-family:var(--sans)">ungerade (punktsym.)</td><td style="font-family:var(--sans)">gerade (achsensym.)</td><td style="font-family:var(--sans)">Pole, \(W = \mathbb{R}\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Besonderes</td><td style="font-family:var(--sans)">ungerade (punktsym.)</td><td style="font-family:var(--sans)">gerade (achsensym.)</td><td style="font-family:var(--sans)">ungerade (punktsym.), Pole bei \(\tfrac{\pi}{2} + k\pi\)</td></tr>
   </tbody>
 </table>
 
@@ -1142,7 +1211,7 @@ MathJax = {
 <div class="ressourcen-subtitel">🎬 Erklärvideos (Playlists)</div>
 <div class="links-grid">
   <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAzlIHjv0J_R8sIj-xn8cVs0J" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Trigonometrie (Sinus, Cosinus, Tangens) — Playlist</div><div class="lk-s">Lehrerschmidt · 20 Videos · trigonometrische Grundlagen als Auffrischung</div></div></a>
-  <a href="https://www.youtube.com/playlist?list=PLLTAHuUj-zHgXgsj5jy-qDE41UePZveqr" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Trigonometrie — Playlist</div><div class="lk-s">Mathe by Daniel Jung · sin/cos/tan, Einheitskreis, Anwendungen</div></div></a>
+  <a href="https://www.youtube.com/playlist?list=PLLTAHuUj-zHjt6ti6M4jIqwdppbsU88Xu" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Trigonometrische Funktionen — Playlist</div><div class="lk-s">Mathe by Daniel Jung · vom Einheitskreis zu den Graphen, Nullstellen, Gleichungen</div></div></a>
 </div>
 <div class="ressourcen-subtitel" style="margin-top:18px">📝 Aufgabensammlungen</div>
 <div class="links-grid">
@@ -1199,8 +1268,8 @@ function piFrac(k, den){
 }
 
 // Kurven-Plot mit Segmenttrennung bei Polen/Ausreissern (wie s3-2a)
-function plotFx(ctx, cx, cy, f, xMin, xMax, color, lw, yCap){
-  ctx.strokeStyle = color; ctx.lineWidth = lw || 2.5; ctx.setLineDash([]);
+function plotFx(ctx, cx, cy, f, xMin, xMax, color, lw, yCap, strich){
+  ctx.strokeStyle = color; ctx.lineWidth = lw || 2.5; ctx.setLineDash(strich || []);
   const N = 400;
   let started = false, prevY = null;
   ctx.beginPath();
@@ -1213,7 +1282,19 @@ function plotFx(ctx, cx, cy, f, xMin, xMax, color, lw, yCap){
     else ctx.lineTo(cx(x), cy(y));
     prevY = y;
   }
-  ctx.stroke();
+  ctx.stroke(); ctx.setLineDash([]);
+}
+
+// Gerundet oder genau: «= 0.5», aber «≈ 0.97»
+const gl2 = n => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6 ? `= ${zahlM(Math.round(n * 100) / 100)}` : `≈ ${zahlM(n, 2)}`;
+
+// Polgeraden des Tangens (π/2 + kπ), gestrichelt
+function pole(g, xMin, xMax){
+  g.ctx.strokeStyle = '#9ca3af'; g.ctx.lineWidth = 1.2; g.ctx.setLineDash([5, 4]);
+  for(let k = Math.ceil((xMin - PI/2) / PI); PI/2 + k * PI <= xMax; k++){
+    g.ctx.beginPath(); g.ctx.moveTo(g.cx(PI/2 + k * PI), 0); g.ctx.lineTo(g.cx(PI/2 + k * PI), g.H); g.ctx.stroke();
+  }
+  g.ctx.setLineDash([]);
 }
 
 // Anwendungs-Raster mit frei wählbaren Schritten und Einheiten-Labels (wie s3-4a)
@@ -1241,11 +1322,11 @@ function gridApp(id, H, xMin, xMax, yMin, yMax, stepX, stepY, labX, labY){
   ctx.beginPath(); ctx.moveTo(padL, HH - padB); ctx.lineTo(W - padR, HH - padB); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, HH - padB); ctx.stroke();
   // Labels mit Einheit — als Funktion, damit die Seite sie nach der Kurve
-  // noch einmal obenauf setzen kann (labelsOben(), wie s3-1): Die Kurve
-  // endet bei t = 24 in der rechten unteren Ecke und kreuzt sonst «t [min]».
+  // noch einmal obenauf setzen kann (labelsOben(), wie s3-1).
   function labels(){
     ctx.fillStyle = '#374151'; ctx.font = 'bold 13px monospace';
-    beschriftung(ctx, labX, W - padR, HH - padB - 6, {align:'right', halo:true, W, H: HH});
+    // «t [min]» steht unter dem zweiten Hochpunkt, dort ist das Bild frei
+    beschriftung(ctx, labX, cx(21.3), HH - padB - 6, {align:'right', halo:true, W, H: HH});
     beschriftung(ctx, labY, padL + 5, padT + 4, {align:'left', halo:true, W, H: HH});
   }
   labels();
@@ -1273,22 +1354,23 @@ function gridTrig(id, H, xMin, xMax, yMin, yMax){
   ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(0, cy(0)); ctx.lineTo(W, cy(0)); ctx.stroke();
   if(xMin <= 0 && xMax >= 0){ ctx.beginPath(); ctx.moveTo(cx(0), 0); ctx.lineTo(cx(0), HH); ctx.stroke(); }
-  // x-Labels bei Vielfachen von π (und π/2, wenn Platz)
-  ctx.font = '12px JetBrains Mono,monospace'; ctx.fillStyle = '#9ca3af'; ctx.textAlign = 'center';
+  // Zahlen bei Vielfachen von π (und π/2, wenn Platz) und an der y-Achse.
+  // Als Funktion: nach den Kurven noch einmal obenauf gesetzt (zahlenOben), sonst kreuzt die Kurve sie.
   const halfStep = (xMax - xMin) > 4 * PI ? 2 : 1;   // bei breitem Bereich nur ganze π
-  for(let k = Math.ceil(xMin / (PI/2)); k * PI/2 <= xMax; k += halfStep){
-    if(k === 0) continue;
-    ctx.fillText(piFrac(k, 2), cx(k * PI/2), cy(0) + 15);
+  function zahlen(){
+    ctx.font = '12px JetBrains Mono,monospace'; ctx.fillStyle = '#6b7280';
+    for(let k = Math.ceil(xMin / (PI/2)); k * PI/2 <= xMax; k += halfStep){
+      if(k !== 0) beschriftung(ctx, piFrac(k, 2), cx(k * PI/2), cy(0) + 15, {align:'center', halo:true, W, H: HH});
+    }
+    for(let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++){
+      if(gy !== 0) beschriftung(ctx, zahlM(gy), (xMin <= 0 ? cx(0) : 30) - 5, cy(gy) + 4, {align:'right', halo:true, W, H: HH});
+    }
   }
-  // y-Labels
-  ctx.textAlign = 'right';
-  for(let gy = Math.ceil(yMin); gy <= Math.floor(yMax); gy++){
-    if(gy !== 0) ctx.fillText(zahlM(gy), (xMin <= 0 ? cx(0) : 30) - 5, cy(gy) + 4);
-  }
+  zahlen();
   // Achsen-Labels
   ctx.fillStyle = '#374151'; ctx.font = 'bold 13px monospace';
   ctx.textAlign = 'left'; ctx.fillText('x', W - 14, cy(0) - 7);
-  return {ctx, W, H: HH, cx, cy};
+  return {ctx, W, H: HH, cx, cy, zahlenOben: zahlen};
 }
 
 /* ══ EINSTIEG: Riesenrad ══ */
@@ -1299,7 +1381,7 @@ function updateRR(){
   const th = 2 * PI * t / RR.T;                    // Drehwinkel ab Tiefpunkt
   const h = RR.m - RR.r * Math.cos(th);
   const tB = `<span class="tx-blau">${t.toFixed(1)}</span>`;
-  document.getElementById('rr-eq').innerHTML = `h(${tB}) = ${h.toFixed(2)} m`;
+  document.getElementById('rr-eq').innerHTML = `h(${tB}) ${gl2(h)} m`;
   // Rad-Ansicht
   const {ctx, W, H} = initCanvas('rr-rad', 220, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
@@ -1359,7 +1441,7 @@ function updateEK(){
   const xLab = piFrac(k, 12);
   document.getElementById('ek-xv').textContent = xLab;
   const grad = k * 15;
-  const yTxt = Math.abs(y) > 100 ? 'nicht definiert (Pol!)' : `≈ ${zahlM(y, 2)}`;
+  const yTxt = Math.abs(y) > 100 ? 'nicht definiert (Pol!)' : gl2(y);
   document.getElementById('ek-eq').innerHTML =
     `${F.lab}(<span class="tx-blau">${xLab}</span>) ${yTxt};  x = ${grad}°`;
   // Einheitskreis (1:1)
@@ -1401,8 +1483,10 @@ function updateEK(){
   ctx.fillStyle = '#9b1c1c';
   beschriftung(ctx, `${F.lab} ${xLab} ${yTxt}`, 8, H - 8, {align:'left', halo:true, W, H});
   // Graph rechts
-  const g = gridTrig('ek-canvas', 220, -0.4, 2 * PI + 0.4, -2.4, 2.4);
+  const g = gridTrig('ek-canvas', 220, -0.8, 2 * PI + 0.4, -2.4, 2.4);
+  if(ekActive === 2) pole(g, 0, 2 * PI);
   plotFx(g.ctx, g.cx, g.cy, F.f, 0, 2 * PI, '#5b2d8e', 2.5, 10);
+  g.zahlenOben();
   if(Math.abs(y) <= 2.4) drawDot(g.ctx, g.cx, g.cy, x, y, '#9b1c1c', 6);
   // Sinus- und Kosinuskurve sehen gleich aus — welche gezeigt wird, muss dastehen
   g.ctx.font = 'bold 12px JetBrains Mono, monospace'; g.ctx.fillStyle = '#5b2d8e';
@@ -1414,7 +1498,7 @@ document.getElementById('ek-x').addEventListener('input', updateEK);
 const typen = [
   {label:'sin x',     lab:[['y = sin x', '#1a4f8a']], desc:'y = sin x;  Periode 2π;  Nullstellen bei kπ;  ungerade (punktsymmetrisch)', draw: g => plotFx(g.ctx, g.cx, g.cy, Math.sin, -2*PI, 2*PI, '#1a4f8a', 3, 10)},
   {label:'cos x',     lab:[['y = cos x', '#1f6b3a']], desc:'y = cos x;  Periode 2π;  Nullstellen bei π/2 + kπ;  gerade (achsensymmetrisch)', draw: g => plotFx(g.ctx, g.cx, g.cy, Math.cos, -2*PI, 2*PI, '#1f6b3a', 3, 10)},
-  {label:'tan x',     lab:[['y = tan x', '#b85c00']], desc:'y = tan x;  Periode π;  Pole bei π/2 + kπ;  Wertemenge ℝ', draw: g => plotFx(g.ctx, g.cx, g.cy, Math.tan, -2*PI, 2*PI, '#b85c00', 3, 8)},
+  {label:'tan x',     lab:[['y = tan x', '#b85c00']], desc:'y = tan x;  Periode π;  Nullstellen bei kπ;  Pole bei π/2 + kπ (gestrichelt);  ungerade (punktsymmetrisch)', draw: g => { pole(g, -2*PI, 2*PI); plotFx(g.ctx, g.cx, g.cy, Math.tan, -2*PI, 2*PI, '#b85c00', 3, 8); }},
   {label:'sin & cos', lab:[['y = sin x', '#1a4f8a'], ['y = cos x', '#1f6b3a']], desc:'cos x (grün) ist die um π/2 nach links verschobene Sinuskurve (blau) — kongruent!', draw: g => { plotFx(g.ctx, g.cx, g.cy, Math.sin, -2*PI, 2*PI, '#1a4f8a', 2.5, 10); plotFx(g.ctx, g.cx, g.cy, Math.cos, -2*PI, 2*PI, '#1f6b3a', 2.5, 10); }},
 ];
 let tyActive = 0;
@@ -1431,6 +1515,7 @@ function setTy(i){
 function drawTy(){
   const g = gridTrig('ty-canvas', 220, -2 * PI - 0.4, 2 * PI + 0.4, -2.6, 2.6);
   typen[tyActive].draw(g);
+  g.zahlenOben();
   // Kurvennamen im Bild — in der Farbe der jeweiligen Kurve
   g.ctx.font = 'bold 12px JetBrains Mono, monospace';
   typen[tyActive].lab.forEach(([txt, col], i) => {
@@ -1466,16 +1551,15 @@ function updateTR(){
   const pStr = {0.5:'4π', 1:'2π', 2:'π', 3:'2π/3'}[b];
   document.getElementById('tr-info').innerHTML =
     `Amplitude ${T('blau', fmt(a))};  Periode p = ${T('orange', pStr)};  Mittellinie y = ${T('orange', String(v).replace('-', '−'))}`;
-  const g = gridTrig('tr-canvas', 240, -2 * PI - 0.4, 2 * PI + 0.4, -4.4, 4.4);
+  const g = gridTrig('tr-canvas', 290, -2 * PI - 0.4, 2 * PI + 0.4, -5.6, 7.4);   // a = 3, v = ±2 reicht bis ±5, oben Platz für die Gleichung
   // Grundfunktion gestrichelt grau
-  g.ctx.setLineDash([5, 4]);
-  plotFx(g.ctx, g.cx, g.cy, Math.sin, -2*PI, 2*PI, '#9ca3af', 1.5, 10);
-  g.ctx.setLineDash([]);
+  plotFx(g.ctx, g.cx, g.cy, Math.sin, -2*PI, 2*PI, '#6b7280', 1.5, 10, [5, 4]);
   // Mittellinie orange gestrichelt
   g.ctx.setLineDash([6, 4]); g.ctx.strokeStyle = '#b85c00'; g.ctx.lineWidth = 1.5;
   g.ctx.beginPath(); g.ctx.moveTo(0, g.cy(v)); g.ctx.lineTo(g.W, g.cy(v)); g.ctx.stroke();
   g.ctx.setLineDash([]);
   plotFx(g.ctx, g.cx, g.cy, x => a * Math.sin(b * (x - u)) + v, -2*PI, 2*PI, '#5b2d8e', 2.5, 20);
+  g.zahlenOben();
   // Grundkurve und transformierte Kurve im Bild benennen
   const aP = a === 1 ? '' : `${fmt(a)}·`;
   const bP = b === 1 ? '' : `${fmt(b)}·`;
@@ -1485,7 +1569,7 @@ function updateTR(){
   g.ctx.font = 'bold 12px JetBrains Mono, monospace';
   g.ctx.fillStyle = '#5b2d8e';
   beschriftung(g.ctx, `y = ${aP}sin(${argP})${vP}`, 8, 18, {align:'left', halo:true, W: g.W, H: g.H});
-  g.ctx.fillStyle = '#9ca3af'; g.ctx.font = 'bold 11px JetBrains Mono, monospace';
+  g.ctx.fillStyle = '#6b7280'; g.ctx.font = 'bold 11px JetBrains Mono, monospace';
   beschriftung(g.ctx, 'gestrichelt: y = sin x', 8, 34, {align:'left', halo:true, W: g.W, H: g.H});
 }
 ['tr-a', 'tr-b', 'tr-u', 'tr-v'].forEach(id => document.getElementById(id).addEventListener('input', updateTR));
@@ -1514,8 +1598,9 @@ function setA1(i){
   drawA1();
 }
 function drawA1(){
-  const g = gridTrig('a1-canvas', 220, -0.4, 2 * PI + 0.4, -2.6, 2.6);
+  const g = gridTrig('a1-canvas', 220, -0.8, 2 * PI + 0.4, -2.6, 2.6);
   plotFx(g.ctx, g.cx, g.cy, a1G[a1Act].f, 0, 2 * PI, '#1a4f8a', 2.5, 10);
+  g.zahlenOben();
 }
 function checkA1(ans){
   const g = a1G[a1Act];
@@ -1532,15 +1617,24 @@ function drawA2Sol(){
   const body = document.getElementById('l-a2');
   if(!body.classList.contains('sichtbar')) return;
   const g = gridTrig('a2-canvas', 240, -PI - 0.3, 2 * PI + 0.3, -3.6, 3.6);
-  plotFx(g.ctx, g.cx, g.cy, x => 2 * Math.sin(x - PI/6) - 1, -PI, 2*PI, '#1a4f8a', 2.5, 10);  // a
-  plotFx(g.ctx, g.cx, g.cy, x => Math.cos(x) + 1, -PI, 2*PI, '#1f6b3a', 2.5, 10);             // b
-  plotFx(g.ctx, g.cx, g.cy, x => -Math.sin(0.5 * x), -PI, 2*PI, '#5b2d8e', 2.5, 10);          // c
+  plotFx(g.ctx, g.cx, g.cy, x => 1.5 * Math.sin(x + PI/4) + 1, -PI, 2*PI, '#1a4f8a', 2.5, 10);   // 1
+  plotFx(g.ctx, g.cx, g.cy, x => 2 * Math.cos(2 * x) - 1, -PI, 2*PI, '#1f6b3a', 2.5, 10);        // 2
+  plotFx(g.ctx, g.cx, g.cy, x => -Math.cos(0.5 * x), -PI, 2*PI, '#5b2d8e', 2.5, 10);             // 3
+  g.zahlenOben();
+  const h = gridTrig('a2-tan', 240, -PI - 0.3, 2 * PI + 0.3, -3.6, 3.6);
+  pole(h, -PI, 2 * PI);
+  plotFx(h.ctx, h.cx, h.cy, x => Math.tan(x) + 1, -PI, 2*PI, '#b85c00', 2.5, 8);                 // 4
+  h.zahlenOben();
 }
 
 /* ══ Zahlenwert-Prüfung (A3–A6) ══ */
 function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+  // «5π/6», «5pi/6», «−√3», «-1/2», «x = 2.5», «25 Hz» und «0,5» gelten
+  const roh = document.getElementById(id).value.replace(/−/g, '-').replace(/\s/g, '').replace(',', '.').replace(/pi/gi, 'π');
+  const m = roh.slice(Math.max(roh.lastIndexOf('='), roh.lastIndexOf('≈')) + 1)
+    .match(/^([+-]?)(\d*\.?\d*)[·*]?(?:√\(?(\d+)\)?)?[·*]?(π?)(?:\/(\d+\.?\d*)(π?))?(?:rad\/s|1\/s|s\^-1|s⁻¹|hz|cm|v|s)?$/i);
+  const v = m && (m[2] || m[3] || m[4]) ? (m[1] === '-' ? -1 : 1) * (m[2] ? parseFloat(m[2]) : 1) * (m[3] ? Math.sqrt(m[3]) : 1)
+    * (m[4] ? PI : 1) / (m[5] ? parseFloat(m[5]) * (m[6] ? PI : 1) : 1) : NaN;
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
   if(!isNaN(v) && Math.abs(v - target) <= tol){
     r.className = 'cr ok'; r.textContent = `✓ Richtig: ${zahlM(target)} ${einheit || ''}`.trim();
@@ -1559,11 +1653,14 @@ function drawPhasor() {
   document.getElementById('ph-tv').textContent = tDeg + '°';
   const yv = A * Math.sin(th);
   document.getElementById('ph-eq').textContent =
-    'y = ' + A.toFixed(1) + '·sin(' + tDeg + '°) ≈ ' + zahlM(yv, 2);
+    'y = ' + A.toFixed(1) + '·sin(' + tDeg + '°) ' + gl2(yv);
+  document.getElementById('ph-rad').textContent =
+    'im Bogenmass: ωt = ' + (tDeg % 15 === 0 ? piFrac(tDeg / 15, 12) + (tDeg ? ' ≈ ' + th.toFixed(2) : '') : piFrac(tDeg / 5, 36) + ' ≈ ' + th.toFixed(2));
   const { ctx, W, H } = initCanvas('cv-phasor', 250, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-  const cy = 118, cxL = 100, ampPx = A * 32, R = ampPx;
-  const xW0 = 210, xW1 = W - 18;
+  // Auf schmalen Bildschirmen kleiner zeichnen, damit die Welle Platz hat
+  const e = Math.min(32, W / 15), cy = 118, cxL = 3 * e + 6, ampPx = A * e, R = ampPx;
+  const xW0 = 6 * e + 24, xW1 = W - 18;
   const xOf = deg => xW0 + deg / 720 * (xW1 - xW0);
   const waveY = deg => cy - ampPx * Math.sin(deg * Math.PI / 180);
   // Zeit-/Nulllinie
@@ -1578,7 +1675,6 @@ function drawPhasor() {
   for (const d of [180, 360, 540, 720]) {
     ctx.strokeStyle = '#e5e7eb';
     ctx.beginPath(); ctx.moveTo(xOf(d), cy - 4); ctx.lineTo(xOf(d), cy + 4); ctx.stroke();
-    ctx.fillText(piLbl[d], xOf(d), cy + 16);
   }
   // volle Kurve (blass) + getracete Kurve 0..tDeg (blau)
   ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.2; ctx.beginPath();
@@ -1596,6 +1692,11 @@ function drawPhasor() {
   ctx.strokeStyle = '#1a4f8a'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(cxL, cy); ctx.lineTo(tipX, tipY); ctx.stroke();
   ctx.fillStyle = '#1a4f8a'; ctx.beginPath(); ctx.arc(tipX, tipY, 5, 0, 2 * Math.PI); ctx.fill();
+  // Zahlen obenauf, sonst kreuzt die Welle sie
+  ctx.font = '11px JetBrains Mono, monospace'; ctx.fillStyle = '#6b7280';
+  for (const d of [180, 360, 540, 720]) beschriftung(ctx, piLbl[d], xOf(d), cy + 16, {align:'center', halo:true, W, H});
+  ctx.fillStyle = '#374151'; ctx.font = 'bold 12px JetBrains Mono, monospace';
+  beschriftung(ctx, 'Winkel ωt', W - 8, H - 12, {align:'right', halo:true, W, H});
   // Höhen-Verbindung Zeigerspitze → aktueller Kurvenpunkt
   const curX = xOf(tDeg);
   ctx.strokeStyle = '#b85c00'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]);

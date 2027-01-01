@@ -10,7 +10,9 @@ downloads/schwerpunkt/<slug>/{handout,formelauszug,teste-dich-selbst,aufgabenser
 
 Aufruf vom Repo-Root:  python3 scripts/build_print_s3.py
 """
+import math
 import os
+from fractions import Fraction
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -1746,19 +1748,20 @@ D_SERIE = (
 E_HANDOUT = r'''
   <h2>1. Definition</h2>
 
-  <p>Die Umkehrfunktion der Exponentialfunktion \( y = a^x \) entsteht durch Auflösen nach \(x\)
-  (Logarithmieren) und Variablentausch:</p>
+  <p>Auf die Frage «Welcher Exponent gehört zu \(y\)?» antwortet der Logarithmus. Werden danach die Variablen
+  vertauscht, steht die Umkehrfunktion von \( y = a^x \) da:</p>
   \[ y = a^x \;\Longrightarrow\; x = \log_a y \qquad \Longrightarrow \qquad f^{-1}:\ y = \log_a x \]
 
   <div class="block block-def">
     <div class="block-titel">📘 Logarithmusfunktion</div>
-    <p>Eine Funktion \( f : \mathbb{R}^+ \longrightarrow \mathbb{R} \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = \log_a x, \qquad a \in \mathbb{R}^+,\quad a \neq 1 \]
-    <p>heisst <strong>Logarithmusfunktion</strong> mit der Basis \(a\).</p>
+    <p>Ist \(a\) eine positive Zahl und \( a \neq 1 \), dann heisst
+    \( f : \mathbb{R}^+ \longrightarrow \mathbb{R},\; f(x) = \log_a x \) <strong>Logarithmusfunktion</strong> zur
+    Basis \(a\). Sie kehrt die Exponentialfunktion \( y = a^x \) um:</p>
+    \[ \log_a\left(a^x\right) = x \qquad\text{und}\qquad a^{\log_a x} = x \quad (x > 0) \]
   </div>
 
   <p>Der Graph ist die an der <strong>Winkelhalbierenden</strong> \( y = x \) gespiegelte
-  Exponentialkurve — alle Eigenschaften folgen aus dieser Spiegelung.</p>
+  Exponentialkurve. Alle Eigenschaften folgen aus dieser Spiegelung.</p>
 
   <h2>2. Eigenschaften</h2>
   <table class="ftb-tabelle">
@@ -1768,7 +1771,7 @@ E_HANDOUT = r'''
       <tr><td class="li">Wertemenge</td><td colspan="2">\( W = \mathbb{R} \)</td></tr>
       <tr><td class="li">Gemeinsamer Punkt</td><td colspan="2">\( (1 \mid 0) \), denn \( \log_a 1 = 0 \)</td></tr>
       <tr><td class="li">Nullstelle</td><td colspan="2">\( x_0 = 1 \)</td></tr>
-      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): steigend, immer flacher</td><td class="li">\( a < 1 \): fallend</td></tr>
+      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): steigend, immer flacher</td><td class="li">\( 0 < a < 1 \): fallend, immer flacher</td></tr>
       <tr><td class="li">Asymptote</td><td colspan="2">\(y\)-Achse (\( x = 0 \))</td></tr>
     </tbody>
   </table>
@@ -1778,39 +1781,44 @@ E_HANDOUT = r'''
   <table class="ftb-tabelle">
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
-      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung — die vertikale Asymptote wandert mit zu \( x = u \)</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung</td></tr>
-      <tr><td>\(|k|\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(|k| < 1\)) in \(y\)-Richtung</td></tr>
+      <tr><td>\(u\)</td><td class="li">Verschiebung um \(u\) in \(x\)-Richtung (nach rechts für \( u > 0 \))</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung um \(v\) in \(y\)-Richtung (nach oben für \( v > 0 \))</td></tr>
+      <tr><td>\(k\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(0 < |k| < 1\)) in \(y\)-Richtung mit dem Faktor \(|k|\)</td></tr>
       <tr><td>\(k < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
     </tbody>
   </table>
 
+  <p>Zuerst strecken und spiegeln, dann verschieben. Asymptote: \( x = u \). Definitionsmenge:
+  \( D = \,]u;\, +\infty[ \). Nullstelle: \( x_0 = u + a^{-v/k} \) (aus \( k \cdot \log_a(x-u) + v = 0 \)).</p>
+
   <h2>4. Zwei Besonderheiten</h2>
   <p><strong>Streckung in \(y\) = Basiswechsel:</strong>
-  \( k \cdot \log_a x = \log_c x \), wenn \( k \cdot \log_a c = 1 \). Alle Logarithmuskurven
-  sind vertikal gestreckte Kopien voneinander.</p>
+  \( k \cdot \log_a x = \log_c x \) mit \( c = a^{1/k} \) (\( k \neq 0 \)). Alle Logarithmuskurven sind in
+  \(y\)-Richtung gestreckte Kopien voneinander; ist \(k\) negativ, kommt die Spiegelung an der \(x\)-Achse dazu.</p>
   <p><strong>Streckung in \(x\) = Verschiebung in \(y\):</strong>
-  \( \log_a(b \cdot x) = \log_a x + \log_a b = \log_a x + v \) mit \( v = \log_a b \).</p>
+  \( \log_a(b \cdot x) = \log_a x + v \) mit \( v = \log_a b \) (\( b > 0 \)). Der Streckfaktor in
+  \(x\)-Richtung ist \( \tfrac{1}{b} \).</p>
 
   <h2>5. Die natürliche Logarithmusfunktion</h2>
   <div class="block block-def">
     <div class="block-titel">📘 ln-Funktion</div>
-    <p>Logarithmusfunktion mit der irrationalen Basis \( e \approx 2.71828 \):
-    \( y = \log_e x = \ln x \). Basiswechsel:</p>
+    <p>Die Umkehrfunktion der e-Funktion ist \( y = \ln x = \log_e x \) mit \( e \approx 2.71828 \).
+    Jede andere Logarithmusfunktion lässt sich damit schreiben:</p>
     \[ \log_a x = \frac{\ln x}{\ln a} = k \cdot \ln x \qquad \text{mit } k = \frac{1}{\ln a} \]
   </div>
 
   <h2>6. Umkehrfunktionen bestimmen</h2>
-  <p>Vorgehen: (1) Funktionsgleichung nach \(x\) auflösen — bei \(x\) im Exponenten durch
-  <strong>Logarithmieren</strong>, bei \(x\) im Logarithmus durch <strong>Exponenzieren</strong>.
-  (2) Variablen vertauschen. Kontrolle: \(D\) und \(W\) tauschen die Rollen.</p>
+  <p>(1) Nach \(x\) auflösen: Steht \(x\) im Exponenten, durch <strong>Logarithmieren</strong>, steht \(x\) im
+  Logarithmus, durch <strong>Exponenzieren</strong>. (2) Variablen vertauschen. Zur Überprüfung: \(D\) und \(W\)
+  tauschen die Rollen, ebenso die Asymptoten.</p>
+  <p>Beispiel: \( y = 2 \cdot 3^x - 4 \) gibt \( 3^x = \dfrac{y+4}{2} \), also
+  \( f^{-1}:\ y = \log_3 \dfrac{x+4}{2} \) mit \( D = \,]{-4};\, +\infty[ \) und der Asymptote \( x = -4 \).</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Die Logarithmusfunktion ist die <strong>Umkehrfunktion</strong> der Exponentialfunktion:
-    Spiegelung an \( y = x \) vertauscht \( (0 \mid 1) \leftrightarrow (1 \mid 0) \), horizontale
+    <p>Logarithmieren <strong>kehrt das Potenzieren um</strong>. Die Spiegelung an \( y = x \) vertauscht \( (0 \mid 1) \leftrightarrow (1 \mid 0) \), horizontale
     und vertikale Asymptote sowie \(D\) und \(W\). Der Logarithmus macht aus Faktoren
-    Summanden — darum eignet er sich für Skalen über viele Grössenordnungen (Phon, pH, Magnitude).</p>
+    Summanden. Darum eignet er sich für Skalen über viele Grössenordnungen (Dezibel, pH, Magnitude).</p>
   </div>
 '''
 
@@ -1821,7 +1829,7 @@ E_FORMELAUSZUG = r'''
       <tr><td class="li" style="width:35%">Logarithmusfunktion</td>
           <td>\( y = f(x) = \log_a x, \quad a \in \mathbb{R}^+,\; a \neq 1 \)</td></tr>
       <tr><td class="li">Umkehrfunktion von</td>
-          <td>\( y = a^x \) — Spiegelung an \( y = x \)</td></tr>
+          <td>\( y = a^x \), Spiegelung an \( y = x \)</td></tr>
       <tr><td class="li">ln-Funktion</td>
           <td>\( y = \ln x = \log_e x, \quad e \approx 2.71828 \)</td></tr>
       <tr><td class="li">Basiswechsel</td>
@@ -1847,10 +1855,10 @@ E_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = k \cdot \log_a(x-u) + v \)</td></tr>
       <tr><td class="li">Vertikale Asymptote</td><td>\( x = u \)</td></tr>
-      <tr><td class="li">Definitionsmenge</td><td>\( D = \{ x \mid x > u \} \)</td></tr>
+      <tr><td class="li">Definitionsmenge</td><td>\( D = \,]u;\, +\infty[ \)</td></tr>
       <tr><td class="li">Nullstelle</td><td>\( x_0 = u + a^{-v/k} \)</td></tr>
-      <tr><td class="li">Streckung in \(y\) = Basiswechsel</td><td>\( k \cdot \log_a x = \log_c x, \quad k \cdot \log_a c = 1 \)</td></tr>
-      <tr><td class="li">Streckung in \(x\) = Verschiebung in \(y\)</td><td>\( \log_a(b x) = \log_a x + \log_a b \)</td></tr>
+      <tr><td class="li">Streckung in \(y\) = Basiswechsel</td><td>\( k \cdot \log_a x = \log_c x, \quad c = a^{1/k} \quad (k \neq 0) \)</td></tr>
+      <tr><td class="li">Streckung in \(x\) = Verschiebung in \(y\)</td><td>\( \log_a(b x) = \log_a x + \log_a b \quad (b > 0) \)</td></tr>
     </tbody>
   </table>
 
@@ -1869,17 +1877,30 @@ E_FORMELAUSZUG = r'''
   <h2>5. Logarithmische Skalen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Lautstärke (Weber-Fechner)</td><td>\( L = 10 \cdot \lg\dfrac{J}{J_0} \) [Phon]</td></tr>
-      <tr><td class="li">pH-Wert</td><td>\( \text{pH} = -\lg c \)</td></tr>
+      <tr><td class="li" style="width:35%">Schallpegel in Dezibel</td><td>\( L = 10 \cdot \lg\dfrac{J}{J_0} \)</td></tr>
+      <tr><td class="li">pH-Wert</td><td>\( \text{pH} = -\lg c \) (\(c\) in mol/L)</td></tr>
       <tr><td class="li">Zerfallsdauer aus Restanteil</td><td>\( \dfrac{N}{N_0} = 0.5^{\,t/T} \;\Rightarrow\; t = T \cdot \dfrac{\ln(N/N_0)}{\ln 0.5} \)</td></tr>
     </tbody>
   </table>
 '''
 
+E_LINS5 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 5 + '</div>'
+E_LINS8 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 8 + '</div>'
+
+E_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
+E_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>13 Aufgaben, in jeder Gruppe ansteigend. Bearbeite alle in einem Zug, ohne in die Lösungen zu schauen. Diese
+    beginnen auf einer neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung, kein Taschenrechner.
+    <strong>Zeitvorgabe:</strong> ca. 50 Minuten.</p>
+  </div>
+'''
+
 E_TDS = (
-    A_TDS_INTRO
+    E_TDS_INTRO
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Ergänze die Lücken:</p>
     <div class="lueckentext">
       Die Logarithmusfunktion \( f(x) = \) <span class="lueck"></span> ist die
       <span class="lueck"></span> der Exponentialfunktion \( y = a^x \).<br>
@@ -1890,146 +1911,166 @@ E_TDS = (
     <p>(a) \( \log_2 32 \) &nbsp;&nbsp; (b) \( \log_3 \dfrac{1}{9} \) &nbsp;&nbsp;
        (c) \( \lg 10\,000 \) &nbsp;&nbsp; (d) \( \ln e \)</p>
 ''' + LINS)
-    + aufg(3, 'Umkehrfunktionen angeben', 1, r'''    <p>Gib die Umkehrfunktion an:</p>
-    <p>(a) \( y = 4^x \) &nbsp;&nbsp;&nbsp; (b) \( y = \lg x \)</p>
-''' + LINS)
+    + aufg(3, 'Umkehrfunktionen angeben', 2, r'''    <p>Gib die Umkehrfunktion an:</p>
+    <p>(a) \( y = 4^x \) &nbsp;&nbsp;&nbsp; (b) \( y = \lg x \) &nbsp;&nbsp;&nbsp; (c) \( y = 2^x + 5 \)</p>
+''' + E_LINS5)
     + '  <div class="gruppe-titel">Eigenschaften</div>\n'
-    + aufg(4, 'Definitions- und Wertemenge', 2, r'''    <p>Gib \(D\) und \(W\) an:</p>
-    <p>(a) \( y = \log_5 x \) &nbsp;&nbsp;&nbsp; (b) \( y = \ln(x - 2) \)</p>
+    + aufg(4, 'Gemeinsamer Punkt', 1, r'''    <p>Durch welchen Punkt verlaufen <em>alle</em> Logarithmuskurven \( y = \log_a x \)? Begründe.</p>
 ''' + LINS)
-    + aufg(5, 'Gemeinsamer Punkt', 1, r'''    <p>Durch welchen Punkt verlaufen <em>alle</em> Logarithmuskurven \( y = \log_a x \)? Begründe.</p>
-''' + LINS)
-    + aufg(6, 'Steigend oder fallend?', 1, r'''    <p>Entscheide ohne zu zeichnen, ob die Kurve steigt oder fällt:</p>
+    + aufg(5, 'Steigend oder fallend?', 1, r'''    <p>Entscheide ohne zu zeichnen, ob die Kurve steigt oder fällt:</p>
     <p>(a) \( y = \log_3 x \) &nbsp;&nbsp; (b) \( y = \log_{1/3} x \) &nbsp;&nbsp;
        (c) \( y = -\ln x \)</p>
 ''' + LINS)
+    + aufg(6, 'Definitions- und Wertemenge', 2, r'''    <p>Gib \(D\) und \(W\) an:</p>
+    <p>(a) \( y = \log_5 x \) &nbsp;&nbsp;&nbsp; (b) \( y = \ln(x - 2) \) &nbsp;&nbsp;&nbsp; (c) \( y = \lg(6 - 2x) \)</p>
+''' + E_LINS5)
     + '  <div class="gruppe-titel">Transformationen</div>\n'
-    + aufg(7, 'Verschiebung', 2, r'''    <p>Der Graph von \( y = \ln x \) wird um \(2\) Einheiten nach rechts und \(1\) Einheit nach
+    + aufg(7, 'Verschiebung', 1, r'''    <p>Der Graph von \( y = \ln x \) wird um \(2\) Einheiten nach rechts und \(1\) Einheit nach
     oben verschoben. Gib die Gleichung der Bildfunktion und ihre vertikale Asymptote an.</p>
 ''' + LINS)
-    + aufg(8, 'Nullstelle', 2, r'''    <p>Bestimme die Nullstelle von \( f(x) = \log_2 x - 3 \).</p>
-''' + LINS)
-    + aufg(9, 'Basiswechsel', 2, r'''    <p>Schreibe \( y = \log_4 x \) in der Form \( y = k \cdot \ln x \). Bestimme \(k\) auf drei
-    Dezimalen.</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Parameter bestimmen</div>\n'
-    + aufg(10, 'Streckfaktor aus Punkt', 2, r'''    <p>Die Kurve \( y = k \cdot \log_2 x \) geht durch \( P(8 \mid 6) \). Bestimme \(k\).</p>
-''' + LINS)
-    + aufg(11, 'Punkte spiegeln', 3, r'''    <p>Der Punkt \( P(3 \mid 8) \) liegt auf dem Graphen von \( y = 2^x \). Gib ohne Rechnung
+    + aufg(8, 'Nullstelle und Ordinatenabschnitt', 2, r'''    <p>(a) Bestimme die Nullstelle von \( f(x) = \log_2 x - 3 \).</p>
+    <p>(b) Bestimme die Nullstelle und den Ordinatenabschnitt von \( g(x) = -2 \cdot \log_3(x + 1) + 4 \).</p>
+''' + E_LINS8)
+    + aufg(9, 'Basiswechsel', 2, r'''    <p>Schreibe \( y = \log_4 x \) (a) in der Form \( y = k \cdot \log_2 x \) und (b) in der Form
+    \( y = k \cdot \ln x \). Gib \(k\) jeweils exakt an.</p>
+''' + E_LINS5)
+    + '  <div class="gruppe-titel">Gleichungen und Graphen</div>\n'
+    + aufg(10, 'Parameter aus einem Punkt', 2, r'''    <p>(a) Die Kurve \( y = k \cdot \log_2 x \) geht durch \( P(8 \mid 6) \). Bestimme \(k\).</p>
+    <p>(b) Die Kurve \( y = \log_a x \) geht durch \( Q\left(27 \,\middle|\, \tfrac{3}{2}\right) \). Bestimme \(a\).</p>
+''' + E_LINS5)
+    + aufg(11, 'Punkte spiegeln', 2, r'''    <p>Der Punkt \( P(3 \mid 8) \) liegt auf dem Graphen von \( y = 2^x \). Gib ohne Rechnung
     einen Punkt des Graphen von \( y = \log_2 x \) an und begründe.</p>
 ''' + LINS)
     + aufg(12, 'Identische Funktionen', 3, r'''    <p>Zeige durch Basiswechsel, dass \( f(x) = 2 \cdot \log_9 x \) und \( g(x) = \log_3 x \)
     identisch sind.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
+''' + E_LINS5)
+    + aufg(13, 'Funktion und Umkehrfunktion skizzieren', 3, r'''    <p>Gegeben ist \( f(x) = \log_2 x + 1 \).</p>
+    <p>(a) Berechne die Umkehrfunktion \( f^{-1} \).</p>
+    <p>(b) Skizziere beide Graphen. Die gestrichelte Gerade ist \( y = x \).</p>
+    <p>(c) Lies die gemeinsamen Punkte der beiden Graphen ab und überprüfe sie durch Einsetzen.</p>
+''' + b_raster(-4, 6, 1, -4, 6, 1, 'Leeres Raster, x und y von −4 bis 6, mit der Geraden y = x', diag=True, breite=75) + E_LINS5)
+    + E_LOES_TITEL.format('Lösungen')
     + loes(1, r'''    <p>\( f(x) = \log_a x \) ist die <strong>Umkehrfunktion</strong> von \( y = a^x \);
     \( D = \mathbb{R}^+ \), Nullstelle \( x_0 = 1 \).</p>''')
-    + loes(2, r'''    <p>(a) \( 2^5 = 32 \Rightarrow 5 \) · (b) \( 3^{-2} = \tfrac{1}{9} \Rightarrow -2 \) ·
-    (c) \( 10^4 \Rightarrow 4 \) · (d) \( e^1 = e \Rightarrow 1 \).</p>''')
-    + loes(3, r'''    <p>(a) \( y = \log_4 x \) · (b) \( y = 10^x \) — die Umkehrfunktion der Logarithmusfunktion
-    ist eine Exponentialfunktion.</p>''')
-    + loes(4, r'''    <p>(a) \( D = \mathbb{R}^+ \), \( W = \mathbb{R} \) ·
-    (b) \( x - 2 > 0 \Rightarrow D = \{ x \mid x > 2 \} \), \( W = \mathbb{R} \).</p>''')
-    + loes(5, r'''    <p>\( (1 \mid 0) \) — denn \( \log_a 1 = 0 \) für jede zulässige Basis (\( a^0 = 1 \)).</p>''')
-    + loes(6, r'''    <p>(a) steigend (\( a = 3 > 1 \)) · (b) fallend (\( a < 1 \)) ·
-    (c) fallend — \( \ln x \) an der \(x\)-Achse gespiegelt.</p>''')
+    + loes(2, r'''    <p>(a) \( 5 \), denn \( 2^5 = 32 \) · (b) \( -2 \), denn \( 3^{-2} = \tfrac{1}{9} \) ·
+    (c) \( 4 \), denn \( 10^4 = 10\,000 \) · (d) \( 1 \), denn \( e^1 = e \).</p>''')
+    + loes(3, r'''    <p>(a) \( y = \log_4 x \) · (b) \( y = 10^x \) ·
+    (c) \( 2^x = y - 5 \), also \( x = \log_2(y - 5) \) und \( f^{-1}:\ y = \log_2(x - 5) \).</p>''')
+    + loes(4, r'''    <p>\( (1 \mid 0) \), denn \( a^0 = 1 \) gilt für jede Basis und darum \( \log_a 1 = 0 \).</p>''')
+    + loes(5, r'''    <p>(a) steigend (\( a = 3 > 1 \)) · (b) fallend (\( 0 < a < 1 \)) ·
+    (c) fallend (\( \ln x \), an der \(x\)-Achse gespiegelt).</p>''')
+    + loes(6, r'''    <p>\( W = \mathbb{R} \) in allen drei Fällen. (a) \( D = \mathbb{R}^+ \) ·
+    (b) \( x - 2 > 0 \), also \( D = \,]2;\, +\infty[ \) · (c) \( 6 - 2x > 0 \), also \( x < 3 \) und
+    \( D = \,]{-\infty};\, 3[ \).</p>''')
     + loes(7, r'''    <p>\( y = \ln(x-2) + 1 \); vertikale Asymptote \( x = 2 \).</p>''')
-    + loes(8, r'''    <p>\( \log_2 x = 3 \Rightarrow x_0 = 2^3 = 8 \).</p>''')
-    + loes(9, r'''    <p>\( \log_4 x = \dfrac{\ln x}{\ln 4} \approx 0.721 \cdot \ln x \) — also \( k = \dfrac{1}{\ln 4} \approx 0.721 \).</p>''')
-    + loes(10, r'''    <p>\( \log_2 8 = 3 \), also \( 6 = k \cdot 3 \Rightarrow k = 2 \).</p>''')
-    + loes(11, r'''    <p>\( P'(8 \mid 3) \) — die Spiegelung an \( y = x \) vertauscht die Koordinaten.
-    Kontrolle: \( \log_2 8 = 3 \) ✓</p>''')
+    + loes(8, r'''    <p>(a) \( \log_2 x = 3 \), also \( x_0 = 2^3 = 8 \).</p>
+    <p>(b) \( -2 \cdot \log_3(x + 1) + 4 = 0 \), also \( \log_3(x + 1) = 2 \), \( x + 1 = 9 \) und \( x_0 = 8 \).
+    Ordinatenabschnitt: \( g(0) = -2 \cdot \log_3 1 + 4 = 4 \).</p>''')
+    + loes(9, r'''    <p>(a) \( \log_4 x = \dfrac{\log_2 x}{\log_2 4} = \tfrac{1}{2} \cdot \log_2 x \), also \( k = \tfrac{1}{2} \).</p>
+    <p>(b) \( \log_4 x = \dfrac{\ln x}{\ln 4} \), also \( k = \dfrac{1}{\ln 4} \).</p>''')
+    + loes(10, r'''    <p>(a) \( \log_2 8 = 3 \), also \( 6 = k \cdot 3 \) und \( k = 2 \).</p>
+    <p>(b) \( a^{3/2} = 27 \), also \( a = 27^{2/3} = \left(\sqrt[3]{27}\right)^2 = 3^2 = 9 \).
+    Probe: \( 9^{3/2} = 3^3 = 27 \) ✓</p>''')
+    + loes(11, r'''    <p>\( P'(8 \mid 3) \): Die Spiegelung an \( y = x \) vertauscht die Koordinaten.
+    Probe: \( \log_2 8 = 3 \) ✓</p>''')
     + loes(12, r'''    <p>\( f(x) = 2 \cdot \log_9 x = 2 \cdot \dfrac{\log_3 x}{\log_3 9} = 2 \cdot
     \dfrac{\log_3 x}{2} = \log_3 x = g(x) \) ✓</p>''')
+    + loes(13, r'''    <p>(a) \( \log_2 x = y - 1 \), also \( x = 2^{y-1} \) und \( f^{-1}(x) = 2^{x-1} \).</p>
+    <p>(b) \(f\) (violett) durch \( \left(\tfrac{1}{2} \,\middle|\, 0\right) \), \( (1 \mid 1) \), \( (2 \mid 2) \), \( (4 \mid 3) \);
+    \( f^{-1} \) (blau) durch die gespiegelten Punkte.</p>
+''' + b_raster(-4, 6, 1, -4, 6, 1, 'Graph von f und gespiegelt an y = x der Graph der Umkehrfunktion', diag=True, breite=75,
+               kurven=(('#5b2d8e', lambda x: math.log2(x) + 1, 2 ** -5, 6, (0.5, 1, 2, 4)),
+                       ('#1a4f8a', lambda x: 2 ** (x - 1), -4, math.log2(6) + 1, (0, 1, 2, 3))))
+      + r'''    <p>(c) \( (1 \mid 1) \) und \( (2 \mid 2) \), beide auf \( y = x \).
+    Probe: \( f(1) = 0 + 1 = 1 \) und \( f^{-1}(1) = 2^0 = 1 \) ✓, \( f(2) = 1 + 1 = 2 \) und \( f^{-1}(2) = 2^1 = 2 \) ✓</p>''')
 )
 
 E_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Alle Graphen mit beschrifteten Achsen
-    (Grösse und Einheit) skizzieren.</p>
+    <p>Sechs Anwendungsaufgaben, nach Schwierigkeit geordnet. Der Taschenrechner ist erlaubt. Rechne mit genauen
+    Zwischenwerten weiter und runde erst das Resultat. Die Musterlösungen beginnen auf einer neuen Seite am Ende.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Akustik</td><td>Schallpegel</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Chemie</td><td>pH-Wert</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Geologie</td><td>Erdbeben-Magnitude</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Archäologie</td><td>C-14-Datierung</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Finanzmathematik</td><td>Verdopplungszeit</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Elektrotechnik</td><td>Entladezeit eines Kondensators</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Geologie</td><td>Erdbeben-Magnitude</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">2</td><td>Astronomie</td><td>Helligkeit von Sternen</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Bevölkerung</td><td>Verdopplungszeit</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Hydrologie</td><td>Alter von Grundwasser</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">5</td><td>Akustik</td><td>Lärm in der Werkhalle</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Elektrotechnik</td><td>Kondensator laden</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Schallpegel', 2, r'''    <p>Das Lautstärkeempfinden folgt dem Weber-Fechner-Gesetz \( L = 10 \cdot \lg\dfrac{J}{J_0} \)
-    (\(L\) in Phon, \(J_0\): Hörschwelle).</p>
-    <p>(a) Ein Düsentriebwerk erreicht \( J = 10^{12} \cdot J_0 \). Berechne \(L\).</p>
-    <p>(b) Zwei gleich laute Schallquellen verdoppeln die Intensität. Um wie viele Phon steigt
-    der Pegel?</p>
-    <p>(c) Warum ist eine logarithmische Skala hier sinnvoll?</p>
-''' + LINS4, tag='Akustik')
-    + aufg(2, 'pH-Wert', 2, r'''    <p>Der pH-Wert ist definiert als \( \text{pH} = -\lg c \) (\(c\): Wasserstoffionen-Konzentration
-    in mol/l).</p>
-    <p>(a) Berechne den pH-Wert einer Lösung mit \( c = 2 \cdot 10^{-5} \) mol/l.</p>
-    <p>(b) Um wie viel ändert sich der pH-Wert, wenn die Konzentration verzehnfacht wird?</p>
-    <p>(c) Welche Konzentration hat eine Lösung mit pH \(9\)?</p>
-''' + LINS4, tag='Chemie')
-    + aufg(3, 'Erdbeben-Magnitude', 2, r'''    <p>Die Magnitude eines Erdbebens ist näherungsweise \( M = \lg\dfrac{A}{A_0} \)
-    (\(A\): Amplitude im Seismogramm, \(A_0\): Referenzamplitude).</p>
-    <p>(a) Ein Beben hat die tausendfache Referenzamplitude. Berechne \(M\).</p>
-    <p>(b) Beben B hat Magnitude \(6\), Beben C Magnitude \(4\). Um welchen Faktor unterscheiden
-    sich die Amplituden?</p>
-    <p>(c) Was bedeutet ein Magnitudenschritt von \(+1\) für die Amplitude?</p>
-''' + LINS4, tag='Geologie')
-    + aufg(4, 'C-14-Datierung', 3, r'''    <p>C-14 zerfällt mit Halbwertszeit \( T = 5730 \) Jahren:
-    \( \dfrac{N(t)}{N_0} = 0.5^{\,t/T} \).</p>
-    <p>(a) Löse die Gleichung allgemein nach \(t\) auf.</p>
-    <p>(b) In einem Fund werden noch \(60\) % des ursprünglichen C-14 gemessen. Wie alt ist er?</p>
-    <p>(c) Warum ist die Methode für sehr junge Funde (unter 100 Jahren) ungenau? Argumentiere
-    mit der Flachheit der Kurve.</p>
-''' + LINS4, tag='Archäologie')
-    + aufg(5, 'Verdopplungszeit', 3, r'''    <p>Ein Kapital wird zu \(2.5\) % Jahreszins mit Zinseszins angelegt: \( K(n) = K_0 \cdot 1.025^n \).</p>
-    <p>(a) Leite mit dem Logarithmus eine Formel für die Verdopplungszeit her.</p>
-    <p>(b) Berechne die Verdopplungszeit.</p>
-    <p>(c) Faustregel: „Verdopplungszeit \( \approx 70 / p \)" (\(p\) in %). Prüfe die Regel an
-    diesem Beispiel.</p>
-''' + LINS4, tag='Finanzmathematik')
-    + aufg(6, 'Entladezeit eines Kondensators', 3, r'''    <p>Ein Kondensator entlädt sich nach \( U(t) = 9 \cdot e^{-t/3} \) (\(U\) in Volt,
-    \(t\) in Sekunden).</p>
-    <p>(a) Löse die Gleichung allgemein nach \(t\) auf (Umkehrfunktion).</p>
-    <p>(b) Nach welcher Zeit ist die Spannung auf \( 0.5 \) V gesunken?</p>
-    <p>(c) Skizziere \(U(t)\) und die Umkehrfunktion \(t(U)\) — welche Kurventypen entstehen?</p>
-''' + LINS4, tag='Elektrotechnik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( L = 10 \cdot \lg 10^{12} = 120 \) Phon.</p>
-    <p>(b) \( \Delta L = 10 \cdot \lg 2 \approx 3 \) Phon — Verdopplung der Intensität gibt immer
-    \(+3\) Phon.</p>
-    <p>(c) Das Ohr verarbeitet Intensitäten über \(12\) Grössenordnungen; der Logarithmus bildet
-    diese auf eine handliche Skala von \(0\) bis \(120\) ab (Faktoren werden Summanden).</p>''')
-    + loes(2, r'''    <p>(a) \( \text{pH} = -\lg(2 \cdot 10^{-5}) \approx 4.7 \).</p>
-    <p>(b) \( -\lg(10 c) = -\lg c - 1 \) — der pH-Wert sinkt um \(1\).</p>
-    <p>(c) \( c = 10^{-9} \) mol/l (Exponenzieren als Umkehrung).</p>''')
-    + loes(3, r'''    <p>(a) \( M = \lg 1000 = 3 \).</p>
-    <p>(b) \( \Delta M = 2 \Rightarrow \) Faktor \( 10^2 = 100 \).</p>
-    <p>(c) Ein Schritt \(+1\) bedeutet <strong>zehnfache</strong> Amplitude — die Skala ist
-    logarithmisch.</p>''')
-    + loes(4, r'''    <p>(a) Logarithmieren: \( t = T \cdot \dfrac{\ln(N/N_0)}{\ln 0.5} \).</p>
-    <p>(b) \( t = 5730 \cdot \dfrac{\ln 0.6}{\ln 0.5} \approx 4223 \) Jahre.</p>
-    <p>(c) Nach \(100\) Jahren sind noch \( 0.5^{100/5730} \approx 98.8 \) % vorhanden — die
-    Kurve ist dort fast flach. Kleine Messfehler im Anteil ergeben grosse Fehler in \(t\).</p>''')
-    + loes(5, r'''    <p>(a) \( 1.025^n = 2 \Rightarrow n = \dfrac{\ln 2}{\ln 1.025} \).</p>
-    <p>(b) \( n \approx 28.1 \) Jahre.</p>
-    <p>(c) Faustregel: \( 70 / 2.5 = 28 \) — sehr nahe am exakten Wert \(28.1\); die Regel
-    nutzt \( \ln 2 \approx 0.7 \) und \( \ln(1+p/100) \approx p/100 \) für kleine \(p\).</p>''')
-    + loes(6, r'''    <p>(a) \( \dfrac{U}{9} = e^{-t/3} \Rightarrow t = -3 \ln\dfrac{U}{9} = 3 \ln\dfrac{9}{U} \).</p>
-    <p>(b) \( t = 3 \ln\dfrac{9}{0.5} = 3 \ln 18 \approx 8.67 \) s.</p>
-    <p>(c) \( U(t) \) ist eine fallende Exponentialkurve mit Asymptote \( U = 0 \); die
-    Umkehrfunktion \( t(U) \) ist eine Logarithmuskurve mit vertikaler Asymptote \( U = 0 \) —
-    gespiegelt an der Winkelhalbierenden.</p>''')
+    + aufg(1, 'Erdbeben-Magnitude', 1, r'''    <p>Für die Magnitude eines Erdbebens gilt näherungsweise \( M = \lg\dfrac{A}{A_0} \)
+    (\(A\): Ausschlag im Seismogramm, \(A_0\): Vergleichswert).</p>
+    <p>(a) Der Ausschlag ist \(400\)-mal so gross wie \(A_0\). Berechne \(M\).</p>
+    <p>(b) Ein Beben hat die Magnitude \(6.3\), ein anderes \(4.8\). Wie viel Mal grösser ist der Ausschlag beim stärkeren Beben?</p>
+    <p>(c) Um wie viel nimmt \(M\) zu, wenn sich der Ausschlag verdoppelt?</p>
+''' + E_LINS8, tag='Geologie')
+    + aufg(2, 'Helligkeit von Sternen', 2, r'''    <p>Die Helligkeit eines Sterns wird in Grössenklassen \(m\) angegeben: \( m = -2.5 \cdot \lg\dfrac{F}{F_0} \).
+    \(F\) ist die Strahlung, die bei uns ankommt, \(F_0\) ein fester Vergleichswert.</p>
+    <p>(a) Von einem Stern kommt ein Hundertstel von \(F_0\) an. Berechne \(m\).</p>
+    <p>(b) Haben helle Sterne ein grosses oder ein kleines \(m\)? Begründe.</p>
+    <p>(c) Löse die Formel nach \(F\) auf.</p>
+    <p>(d) Sirius hat \( m = -1.46 \). Wie viel Mal grösser als \(F_0\) ist \(F\)?</p>
+''' + E_LINS8, tag='Astronomie')
+    + aufg(3, 'Verdopplungszeit', 2, r'''    <p>Die Einwohnerzahl einer Stadt wächst jedes Jahr um \(1.8\,\%\).</p>
+    <p>(a) Wie lange dauert es, bis sie sich verdoppelt hat? Stelle eine Gleichung auf und löse sie.</p>
+    <p>(b) Eine Faustregel sagt: Die Verdopplungszeit in Jahren ist ungefähr \( \dfrac{70}{p} \), wenn die Zunahme
+    \(p\,\%\) pro Jahr beträgt. Prüfe die Regel an diesem Beispiel.</p>
+    <p>(c) Prüfe sie auch für \( p = 12 \). Was fällt auf?</p>
+''' + E_LINS8, tag='Bevölkerung')
+    + aufg(4, 'Alter von Grundwasser', 2, r'''    <p>Regenwasser enthält radioaktives Tritium. Versickert es, kommt kein neues Tritium dazu, und der Anteil \(p\)
+    nimmt mit der Halbwertszeit \( T = 12.3 \) Jahre ab: \( p(t) = 0.5^{\,t/T} \).</p>
+    <p>(a) Löse die Gleichung nach \(t\) auf.</p>
+    <p>(b) Eine Probe enthält noch \(35\,\%\) des ursprünglichen Tritiums. Wie alt ist das Wasser?</p>
+    <p>(c) Wie viel Prozent sind nach \(200\) Jahren noch übrig? Warum eignet sich die Methode nicht für so altes Wasser?</p>
+''' + E_LINS8, tag='Hydrologie')
+    + aufg(5, 'Lärm in der Werkhalle', 3, r'''    <p>Für den Schallpegel in Dezibel gilt \( L = 10 \cdot \lg\dfrac{J}{J_0} \). Laufen mehrere Maschinen, addieren sich
+    die Intensitäten \(J\), nicht die Pegel.</p>
+    <p>(a) Eine Fräse erzeugt \(85\) dB. Wie viel Mal grösser als \(J_0\) ist die Intensität?</p>
+    <p>(b) Dazu kommt eine Säge mit \(88\) dB. Berechne den Pegel, wenn beide laufen.</p>
+    <p>(c) In einer anderen Halle stehen gleiche Maschinen mit je \(82\) dB. Der Pegel soll \(90\) dB nicht übersteigen.
+    Wie viele dürfen höchstens gleichzeitig laufen?</p>
+''' + E_LINS8 + E_LINS5, tag='Akustik')
+    + aufg(6, 'Kondensator laden', 3, r'''    <p>Beim Laden gilt \( U(t) = 12 \cdot \left(1 - e^{-t/5}\right) \) (\(U\) in Volt, \(t \geq 0\) in Sekunden).</p>
+    <p>(a) Berechne die Umkehrfunktion \( t(U) \).</p>
+    <p>(b) Gib ihre Definitionsmenge und ihre Asymptote an. Was bedeutet die Asymptote für den Kondensator?</p>
+    <p>(c) Zeige: Von \(6\) V auf \(9\) V dauert es gleich lang wie von \(9\) V auf \(10.5\) V.</p>
+    <p>(d) Skizziere den Graphen von \( t(U) \).</p>
+''' + b_raster(0, 13, 1, 0, 20, 2, 'Leeres Raster, U von 0 bis 13 V, t von 0 bis 20 s', xl='U [V]', yl='t [s]', jx=2, jy=2, breite=85) + E_LINS8 + E_LINS5, tag='Elektrotechnik')
+    + E_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( M = \lg 400 \approx 2.60 \).</p>
+    <p>(b) \( 10^{6.3 - 4.8} = 10^{1.5} \approx 31.6 \), also rund \(32\)-mal.</p>
+    <p>(c) \( \lg\dfrac{2A}{A_0} = \lg\dfrac{A}{A_0} + \lg 2 \), also um \( \lg 2 \approx 0.30 \), unabhängig von \(A\).</p>''')
+    + loes(2, r'''    <p>(a) \( m = -2.5 \cdot \lg 0.01 = -2.5 \cdot (-2) = 5 \).</p>
+    <p>(b) Ein kleines: Je grösser \(F\), desto grösser ist \( \lg\dfrac{F}{F_0} \), und wegen des Faktors \(-2.5\) desto kleiner ist \(m\).</p>
+    <p>(c) \( \lg\dfrac{F}{F_0} = -0.4\,m \), also \( F = F_0 \cdot 10^{-0.4\,m} \).</p>
+    <p>(d) \( \dfrac{F}{F_0} = 10^{0.4 \cdot 1.46} = 10^{0.584} \approx 3.84 \).</p>''')
+    + loes(3, r'''    <p>(a) \( 1.018^n = 2 \), also \( n = \dfrac{\ln 2}{\ln 1.018} \approx 38.9 \) Jahre.</p>
+    <p>(b) \( \dfrac{70}{1.8} \approx 38.9 \). Die Regel stimmt hier auf eine Dezimale.</p>
+    <p>(c) Genau: \( \dfrac{\ln 2}{\ln 1.12} \approx 6.12 \) Jahre, Faustregel: \( \dfrac{70}{12} \approx 5.83 \) Jahre.
+    Bei grossen Prozentsätzen wird die Regel ungenauer, hier ist das Resultat zu klein.</p>''')
+    + loes(4, r'''    <p>(a) \( \dfrac{t}{T} = \log_{0.5} p \), also \( t = T \cdot \log_{0.5} p = T \cdot \dfrac{\ln p}{\ln 0.5} \).</p>
+    <p>(b) \( t = 12.3 \cdot \dfrac{\ln 0.35}{\ln 0.5} \approx 18.6 \) Jahre.</p>
+    <p>(c) \( 0.5^{200/12.3} \approx 0.0000127 \), das sind rund \(0.0013\,\%\). So wenig Tritium lässt sich kaum mehr messen.</p>''')
+    + loes(5, r'''    <p>(a) \( \lg\dfrac{J}{J_0} = 8.5 \), also \( \dfrac{J}{J_0} = 10^{8.5} \approx 3.16 \cdot 10^8 \).</p>
+    <p>(b) \( L = 10 \cdot \lg\left(10^{8.5} + 10^{8.8}\right) \approx 89.8 \) dB.</p>
+    <p>(c) \( 82 + 10 \cdot \lg n \leq 90 \), also \( \lg n \leq 0.8 \) und \( n \leq 10^{0.8} \approx 6.3 \). Höchstens \(6\) Maschinen.</p>''')
+    + loes(6, r'''    <p>(a) \( \dfrac{U}{12} = 1 - e^{-t/5} \), also \( e^{-t/5} = 1 - \dfrac{U}{12} \) und
+    \( t(U) = -5 \cdot \ln\left(1 - \dfrac{U}{12}\right) \).</p>
+    <p>(b) \( D = [0;\, 12[ \), vertikale Asymptote \( U = 12 \). Der Kondensator kommt \(12\) V beliebig nahe, erreicht
+    diese Spannung im Modell aber nie.</p>
+    <p>(c) \( t(6) = 5 \cdot \ln 2 \), \( t(9) = 5 \cdot \ln 4 \), \( t(10.5) = 5 \cdot \ln 8 \). Beide Differenzen sind
+    \( 5 \cdot \ln 2 \approx 3.47 \) s. In dieser Zeit halbiert sich jeweils, was noch bis \(12\) V fehlt.</p>
+    <p>(d) Der Graph beginnt in \( (0 \mid 0) \) und steigt immer steiler bis zur Asymptote. Markiert sind \(6\) V, \(9\) V und \(10.5\) V:</p>
+''' + b_raster(0, 13, 1, 0, 20, 2, 'Graph von t(U) mit den Punkten bei 6 V, 9 V und 10.5 V', xl='U [V]', yl='t [s]', jx=2, jy=2, breite=85,
+               kurven=(('#5b2d8e', lambda u: -5 * math.log(1 - u / 12), 0, 12 * (1 - math.exp(-4)), (6, 9, 10.5)),)))
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -2041,11 +2082,11 @@ F_HANDOUT = r'''
 
   <div class="block block-def">
     <div class="block-titel">📘 Trigonometrische Funktionen</div>
-    <p>Am Einheitskreis gehört zu jedem Winkel \(x\) (Bogenmass) ein Punkt \(P\): seine
-    \(y\)-Koordinate ist \(\sin x\), seine \(x\)-Koordinate \(\cos x\), der Tangentenabschnitt
-    bei \(x = 1\) ist \(\tan x\). Als Funktionen von \(x\) heissen</p>
-    \[ f(x) = \sin x, \qquad f(x) = \cos x, \qquad f(x) = \tan x \]
-    <p><strong>Sinus-, Cosinus- und Tangensfunktion</strong> (Winkelfunktionen).</p>
+    <p>Jeder Winkel \(x\) (im Bogenmass) legt am Einheitskreis einen Punkt \(P\) fest. Ordnet man dem
+    Winkel die Höhe von \(P\) zu, erhält man die <strong>Sinusfunktion</strong>, mit der horizontalen
+    Koordinate von \(P\) die <strong>Cosinusfunktion</strong>. Ihr Quotient ist die <strong>Tangensfunktion</strong>:</p>
+    \[ f(x) = \sin x, \qquad f(x) = \cos x, \qquad f(x) = \tan x = \frac{\sin x}{\cos x} \]
+    <p>Winkel über \(2\pi\) und negative Winkel sind erlaubt: \(P\) dreht weiter oder im Uhrzeigersinn.</p>
   </div>
 
   <h2>2. Eigenschaften</h2>
@@ -2056,47 +2097,59 @@ F_HANDOUT = r'''
       <tr><td class="li">Wertemenge</td><td>\( [-1;\,1] \)</td><td>\( [-1;\,1] \)</td><td>\( \mathbb{R} \)</td></tr>
       <tr><td class="li">Periodenlänge</td><td>\( 2\pi \)</td><td>\( 2\pi \)</td><td>\( \pi \)</td></tr>
       <tr><td class="li">Nullstellen</td><td>\( k\pi \)</td><td>\( \tfrac{\pi}{2} + k\pi \)</td><td>\( k\pi \)</td></tr>
-      <tr><td class="li">Symmetrieachsen</td><td>\( x = \tfrac{\pi}{2} + k\pi \)</td><td>\( x = k\pi \)</td><td>—</td></tr>
+      <tr><td class="li">Symmetrieachsen</td><td>\( x = \tfrac{\pi}{2} + k\pi \)</td><td>\( x = k\pi \)</td><td>keine</td></tr>
       <tr><td class="li">Symmetriezentren</td><td>\( (k\pi \mid 0) \)</td><td>\( (\tfrac{\pi}{2} + k\pi \mid 0) \)</td><td>\( (\tfrac{k\pi}{2} \mid 0) \)</td></tr>
-      <tr><td class="li">Pole</td><td>—</td><td>—</td><td>\( x = \tfrac{\pi}{2} + k\pi \)</td></tr>
+      <tr><td class="li">Pole</td><td>keine</td><td>keine</td><td>\( x = \tfrac{\pi}{2} + k\pi \)</td></tr>
     </tbody>
   </table>
-  <p>(jeweils \( k \in \mathbb{Z} \)) Die Tangensfunktion springt an jedem Pol von \(+\infty\)
-  nach \(-\infty\); ihre Periode ist nur halb so lang.</p>
+  <p>Überall ist \( k \in \mathbb{Z} \). Die Tangenskurve steigt links von jedem Pol über alle Grenzen,
+  rechts davon beginnt sie ganz unten.</p>
 
   <h2>3. Kongruenz und Beziehungen</h2>
-  <p>Sinus- und Cosinuskurve sind <strong>kongruent</strong> — horizontale Verschiebung um \(\tfrac{\pi}{2}\):</p>
+  <p>Sinus- und Cosinuskurve sind <strong>kongruent</strong>, sie sind nur um \(\tfrac{\pi}{2}\) horizontal verschoben:</p>
   \[ \cos x = \sin\left(x + \tfrac{\pi}{2}\right), \qquad \sin x = \cos\left(x - \tfrac{\pi}{2}\right) \]
   <table class="ftb-tabelle">
     <thead><tr><th>Sinus</th><th>Cosinus</th><th>Tangens</th></tr></thead>
     <tbody>
+      <tr><td>\( \sin(-x) = -\sin x \)</td><td>\( \cos(-x) = \cos x \)</td><td>\( \tan(-x) = -\tan x \)</td></tr>
       <tr><td>\( \sin(\pi - x) = \sin x \)</td><td>\( \cos(\pi - x) = -\cos x \)</td><td>\( \tan(\pi - x) = -\tan x \)</td></tr>
       <tr><td>\( \sin(\pi + x) = -\sin x \)</td><td>\( \cos(\pi + x) = -\cos x \)</td><td>\( \tan(\pi + x) = \tan x \)</td></tr>
       <tr><td>\( \sin(2\pi - x) = -\sin x \)</td><td>\( \cos(2\pi - x) = \cos x \)</td><td>\( \tan(2\pi - x) = -\tan x \)</td></tr>
     </tbody>
   </table>
+  <p>Erste Zeile: Sinus und Tangens sind <strong>ungerade</strong> (punktsymmetrisch zum Ursprung), der
+  Cosinus ist <strong>gerade</strong> (achsensymmetrisch zur \(y\)-Achse).</p>
 
   <h2>4. Transformationen</h2>
-  <p>Ausgangsfunktion \( y = \sin x \), Bildfunktion \( y = a \cdot \sin\bigl(b(x-u)\bigr) + v \)
-  (analog für Cosinus und Tangens):</p>
+  <p>Aus \( y = \sin x \) wird \( y = a \cdot \sin\bigl(b(x-u)\bigr) + v \) mit \( a, b > 0 \):</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
-      <tr><td>\(a\)</td><td class="li">Streckung/Stauchung in \(y\)-Richtung — die <strong>Amplitude</strong></td></tr>
-      <tr><td>\(b\)</td><td class="li">Streckung/Stauchung mit Faktor \(\tfrac{1}{b}\) in \(x\)-Richtung — neue Periode \( p = \tfrac{2\pi}{b} \)</td></tr>
+      <tr><td>\(a\)</td><td class="li">Streckung (\(a > 1\)) oder Stauchung (\(a < 1\)) in \(y\)-Richtung; \(a\) ist die <strong>Amplitude</strong></td></tr>
+      <tr><td>\(b\)</td><td class="li">Faktor \(\tfrac{1}{b}\) in \(x\)-Richtung; neue Periodenlänge \( p = \tfrac{2\pi}{b} \)</td></tr>
       <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung (nach rechts für \(u > 0\))</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung — Mittellinie \( y = v \)</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung; Mittellinie \( y = v \), Wertemenge \( [v-a;\, v+a] \)</td></tr>
     </tbody>
   </table>
-  <p>Negative \(a\), \(b\) sind entbehrlich: \( \sin(-x) = -\sin x = \sin(x - \pi) \).</p>
+  <p>Ein Minus vor dem Sinus spiegelt die Kurve an der Mittellinie. Das entspricht einer Verschiebung um eine
+  halbe Periode: \( -\sin x = \sin(x - \pi) \). Beim <strong>Cosinus</strong> gilt alles gleich. Der
+  <strong>Tangens</strong> hat keine Amplitude, und seine Periodenlänge ist \( \tfrac{\pi}{b} \).</p>
 
   <h2>5. Allgemeine Sinusfunktion</h2>
   <div class="block block-def">
     <div class="block-titel">📘 \( y = a \sin(bx + c) \), \( a, b \in \mathbb{R}^+ \), \( c \in \mathbb{R} \)</div>
-    <p>Amplitude \(a\), Periodenlänge \( p = \tfrac{2\pi}{b} \), Wertebereich \( -a \leq y \leq a \),
+    <p>Amplitude \(a\), Periodenlänge \( p = \tfrac{2\pi}{b} \), Wertemenge \( [-a;\, a] \),
     Verschiebung («Startpunkt») \( x_0 = -\tfrac{c}{b} \). Ausklammern verbindet beide Formen:
     \( a\sin(bx + c) = a\sin\bigl(b(x + \tfrac{c}{b})\bigr) \).</p>
   </div>
+
+  <h3>Gleichung aus einem Hochpunkt und dem nächsten Tiefpunkt</h3>
+  <ol>
+    <li>Mittellinie: \( v = \tfrac{1}{2}(y_H + y_T) \)</li>
+    <li>Amplitude: \( a = \tfrac{1}{2}(y_H - y_T) \)</li>
+    <li>Periode: \( p = 2 \cdot (x_T - x_H) \), daraus \( b = \tfrac{2\pi}{p} \)</li>
+    <li>Verschiebung: Der Startpunkt liegt eine Viertelperiode vor \(H\), also \( u = x_H - \tfrac{p}{4} \)</li>
+  </ol>
 
   <h2>6. Harmonische Schwingungen</h2>
   <div class="block block-def">
@@ -2105,13 +2158,16 @@ F_HANDOUT = r'''
     Periodendauer \( T = \tfrac{2\pi}{\omega} \), Frequenz \( f = \tfrac{1}{T} = \tfrac{\omega}{2\pi} \)
     [Hz], Phasenverschiebung \( t_0 = -\tfrac{\varphi}{\omega} \). Es gilt \( \omega = 2\pi f \).</p>
   </div>
+  <p><strong>Wie lange liegt die Schwingung über einem Wert?</strong> Zuerst die Gleichung «Funktion = Wert»
+  lösen (Rechner im Bogenmass). Die zweite Lösung liegt symmetrisch zum Hochpunkt. Die Dauer ist die
+  Differenz der beiden Zeiten.</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Sinus und Cosinus pendeln mit Periode \(2\pi\) zwischen \(-1\) und \(1\) und sind kongruent;
-    der Tangens hat Periode \(\pi\) und Pole. In \( a\sin\bigl(b(x-u)\bigr) + v \) bestimmt \(a\) die
-    Amplitude und \(b\) die Periode \( \tfrac{2\pi}{b} \) — zeitabhängig beschreibt dieselbe Form
-    als \( A\sin(\omega t + \varphi) \) jede harmonische Schwingung.</p>
+    <p>Sinus und Cosinus pendeln mit der Periode \(2\pi\) zwischen \(-1\) und \(1\), ihre Kurven sind kongruent.
+    Der Tangens hat die Periode \(\pi\) und Pole. In \( a\sin\bigl(b(x-u)\bigr) + v \) bestimmt \(a\) die
+    Amplitude und \(b\) die Periode \( \tfrac{2\pi}{b} \). Mit der Zeit als Variable wird daraus die
+    harmonische Schwingung \( A\sin(\omega t + \varphi) \).</p>
   </div>
 '''
 
@@ -2134,19 +2190,19 @@ F_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Kongruenz</td><td>\( \cos x = \sin(x + \tfrac{\pi}{2}), \quad \sin x = \cos(x - \tfrac{\pi}{2}) \)</td></tr>
       <tr><td class="li">Ergänzung auf \(\pi\)</td><td>\( \sin(\pi - x) = \sin x, \quad \cos(\pi - x) = -\cos x \)</td></tr>
-      <tr><td class="li">Verschiebung um \(\pi\)</td><td>\( \sin(\pi + x) = -\sin x, \quad \tan(\pi + x) = \tan x \)</td></tr>
-      <tr><td class="li">negatives Argument</td><td>\( \sin(-x) = -\sin x, \quad \cos(-x) = \cos x \)</td></tr>
+      <tr><td class="li">Verschiebung um \(\pi\)</td><td>\( \sin(\pi + x) = -\sin x, \quad \cos(\pi + x) = -\cos x, \quad \tan(\pi + x) = \tan x \)</td></tr>
+      <tr><td class="li">negatives Argument</td><td>\( \sin(-x) = -\sin x, \quad \cos(-x) = \cos x, \quad \tan(-x) = -\tan x \)</td></tr>
     </tbody>
   </table>
 
   <h2>3. Transformationen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot \sin\bigl(b(x-u)\bigr) + v \)</td></tr>
-      <tr><td class="li">Amplitude</td><td>\( a \)</td></tr>
-      <tr><td class="li">Periodenlänge</td><td>\( p = \dfrac{2\pi}{b} \)</td></tr>
-      <tr><td class="li">Mittellinie</td><td>\( y = v \)</td></tr>
-      <tr><td class="li">Wertebereich</td><td>\( v - a \leq y \leq v + a \)</td></tr>
+      <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot \sin\bigl(b(x-u)\bigr) + v, \quad a, b > 0 \)</td></tr>
+      <tr><td class="li">Amplitude</td><td>\( a = \tfrac{1}{2}(y_H - y_T) \)</td></tr>
+      <tr><td class="li">Mittellinie</td><td>\( y = v \) mit \( v = \tfrac{1}{2}(y_H + y_T) \)</td></tr>
+      <tr><td class="li">Periodenlänge</td><td>\( p = \dfrac{2\pi}{b} \), beim Tangens \( p = \dfrac{\pi}{b} \)</td></tr>
+      <tr><td class="li">Wertemenge</td><td>\( [v - a;\, v + a] \)</td></tr>
     </tbody>
   </table>
 
@@ -2180,10 +2236,59 @@ F_FORMELAUSZUG = r'''
   </table>
 '''
 
+
+def f_bild(x0, x1, dx, y0, y1, dy, label, kurven=(), punkte=(), hl=(), vl=(), jx=1, pi_x=False, ex=30, ey=26, xl='x', yl='y', breite=90):
+    """Koordinatensystem als SVG, Zahlen der x-Achse auf Wunsch als Vielfache von π.
+    kurven: (Farbe, Funktion, von, bis); punkte: (x, y); hl, vl: gestrichelte Geraden."""
+    sx, sy = ex / dx, ey / dy
+    w, h = round(46 + (x1 - x0) * sx), round(38 + (y1 - y0) * sy)
+    X = lambda x: round(26 + (x - x0) * sx, 1)
+    Y = lambda y: round(18 + (y1 - y) * sy, 1)
+
+    def zahl(v, als_pi=False):
+        if not als_pi:
+            return f'{v:.10g}'.replace('-', '−')
+        b = Fraction(v / math.pi).limit_denominator(12)
+        n, d = abs(b.numerator), b.denominator
+        return ('−' if b < 0 else '') + ('' if n == 1 else str(n)) + 'π' + ('' if d == 1 else f'/{d}')
+
+    nx, ny = round((x1 - x0) / dx), round((y1 - y0) / dy)
+    ax, ay = X(max(0, x0)), Y(max(0, y0))
+    gitter = ''.join(f'M{X(x0 + i * dx)} {Y(y0)}V{Y(y1)}' for i in range(nx + 1)) + ''.join(
+        f'M{X(x0)} {Y(y0 + i * dy)}H{X(x1)}' for i in range(ny + 1))
+    o = [f'    <svg viewBox="0 0 {w} {h}" style="display:block;width:{breite}mm;height:auto;margin:2mm auto" role="img" aria-label="{label}">',
+         f'      <path d="{gitter}" stroke="#cfd4dc" fill="none"/>',
+         f'      <path d="M{X(x0)} {ay}H{X(x1) + 12}M{ax} {Y(y0)}V6" stroke="#374151" stroke-width="1.5" fill="none"/>']
+    strich = ''.join(f'M{X(x0)} {Y(y)}H{X(x1)}' for y in hl) + ''.join(f'M{X(x)} {Y(y0)}V{Y(y1)}' for x in vl)
+    if strich:
+        o.append(f'      <path d="{strich}" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="6 4" fill="none"/>')
+    for farbe, f, a, b in kurven:
+        n = max(30, int((b - a) * sx / 4))
+        d = 'L'.join(f'{X(a + (b - a) * i / n)} {Y(f(a + (b - a) * i / n))}' for i in range(n + 1))
+        o.append(f'      <path d="M{d}" stroke="{farbe}" stroke-width="2" fill="none"/>')
+    o += [f'      <circle cx="{X(x)}" cy="{Y(y)}" r="3.5" fill="#374151"/>' for x, y in punkte]
+    t = [f'<text x="{X(x0 + i * dx)}" y="{ay + 14:.1f}" text-anchor="middle">{zahl(x0 + i * dx, pi_x)}</text>'
+         for i in range(nx + 1) if abs(x0 + i * dx) > 1e-9 and round((x0 + i * dx) / dx) % jx == 0]
+    t += [f'<text x="{ax - 5:.1f}" y="{Y(y0 + i * dy) + 4:.1f}" text-anchor="end">{zahl(y0 + i * dy)}</text>'
+          for i in range(ny + 1) if abs(y0 + i * dy) > 1e-9]
+    t.append(f'<text x="{X(x1) + 14:.1f}" y="{ay - 6:.1f}" text-anchor="end">{xl}</text><text x="{ax + 7:.1f}" y="13">{yl}</text>')
+    o.append(f'      <g font-family="sans-serif" font-size="12" fill="#374151" paint-order="stroke" stroke="#fff" stroke-width="3">{"".join(t)}</g>')
+    return '\n'.join(o) + '\n    </svg>\n'
+
+
+F_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>12 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende. Alle Winkel sind im Bogenmass.
+    <strong>Hilfsmittel:</strong> Formelsammlung Promath, kein Taschenrechner.
+    <strong>Zeitvorgabe:</strong> ca. 50 Minuten.</p>
+  </div>
+'''
+
 F_TDS = (
-    A_TDS_INTRO
+    F_TDS_INTRO
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussagen und schreibe in die Lücken:</p>
     <div class="lueckentext">
       Am Einheitskreis ist \( \sin x \) die <span class="lueck"></span>-Koordinate des Punktes \(P\).<br>
       Sinus und Cosinus haben die Periodenlänge <span class="lueck"></span>,<br>
@@ -2191,75 +2296,98 @@ F_TDS = (
       und Pole bei \( x = \) <span class="lueck"></span>.
     </div>''')
     + aufg(2, 'Werte ohne Taschenrechner', 1, r'''    <p>Gib exakt an:</p>
-    <p>(a) \( \sin\tfrac{\pi}{2} \) &nbsp;&nbsp; (b) \( \cos \pi \) &nbsp;&nbsp;
-       (c) \( \tan 0 \) &nbsp;&nbsp; (d) \( \sin\tfrac{\pi}{6} \)</p>
+    <p>(a) \( \sin\tfrac{3\pi}{2} \) &nbsp;&nbsp;&nbsp; (b) \( \cos\tfrac{2\pi}{3} \) &nbsp;&nbsp;&nbsp;
+       (c) \( \tan\tfrac{3\pi}{4} \) &nbsp;&nbsp;&nbsp; (d) \( \sin\left(-\tfrac{\pi}{3}\right) \)</p>
 ''' + LINS)
-    + aufg(3, 'Steckbrief ausfüllen', 1, r'''    <p>Gib Definitionsmenge, Wertemenge und Periodenlänge an:</p>
-    <p>(a) \( y = \sin x \) &nbsp;&nbsp;&nbsp; (b) \( y = \tan x \)</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Eigenschaften</div>\n'
-    + aufg(4, 'Nullstellen', 2, r'''    <p>Gib alle Nullstellen der Cosinusfunktion an (mit \( k \in \mathbb{Z} \)).</p>
-''' + LINS)
-    + aufg(5, 'Symmetrie', 2, r'''    <p>Zeige mit der Bedingung \( f(-x) = \pm f(x) \): Die Sinusfunktion ist ungerade,
-    die Cosinusfunktion gerade.</p>
-''' + LINS)
-    + aufg(6, 'Terme vereinfachen', 2, r'''    <p>Vereinfache mithilfe der Symmetrie-Beziehungen:</p>
-    <p>(a) \( \sin(\pi - x) \) &nbsp;&nbsp;&nbsp; (b) \( \cos(\pi + x) + \cos x \)</p>
-''' + LINS)
+    + aufg(3, 'Steckbrief ausfüllen', 1, r'''    <p>Gib Definitionsmenge, Wertemenge, Periodenlänge und Nullstellen an:</p>
+    <p>(a) \( y = \cos x \) &nbsp;&nbsp;&nbsp; (b) \( y = \tan x \)</p>
+''' + LINS4)
+    + '  <div class="gruppe-titel">Graphen und Eigenschaften</div>\n'
+    + aufg(4, 'Graphen skizzieren', 2, r'''    <p>Skizziere \( y = \cos x \) und \( y = \tan x \) im Intervall \( [-\pi;\, \pi] \) in dasselbe
+    Koordinatensystem. Zeichne auch die Pole des Tangens als gestrichelte Geraden ein.</p>
+''' + f_bild(-math.pi, math.pi, math.pi / 4, -3, 3, 1, 'Leeres Koordinatensystem von −π bis π und von −3 bis 3', jx=2, pi_x=True, ex=42, breite=115))
+    + aufg(5, 'Am Einheitskreis begründen', 2, r'''    <p>Begründe mit einer Skizze am Einheitskreis:</p>
+    <p>(a) \( \cos(-x) = \cos x \) &nbsp;&nbsp;&nbsp; (b) \( \cos x = \sin\left(x + \tfrac{\pi}{2}\right) \)</p>
+''' + B_LINS7)
+    + aufg(6, 'Terme vereinfachen', 2, r'''    <p>Vereinfache so weit wie möglich:</p>
+    <p>(a) \( \sin(\pi + x) + \sin(\pi - x) \) &nbsp;&nbsp;&nbsp; (b) \( \tan(\pi - x) \cdot \cos x \)</p>
+''' + LINS4)
     + '  <div class="gruppe-titel">Transformationen</div>\n'
-    + aufg(7, 'Kenngrössen ablesen', 2, r'''    <p>Gib Amplitude, Periodenlänge und Mittellinie von \( y = 4\sin(2x) - 1 \) an.</p>
+    + aufg(7, 'Kenngrössen ablesen', 2, r'''    <p>Gib Amplitude, Periodenlänge, Mittellinie und Wertemenge von \( y = 1.5\cos(3x) + 4 \) an.</p>
 ''' + LINS)
-    + aufg(8, 'Periode berechnen', 1, r'''    <p>Welche Periodenlänge hat \( y = \cos\left(\tfrac{1}{2}x\right) \)?</p>
+    + aufg(8, 'Transformierte Kurve skizzieren', 2, r'''    <p>Skizziere \( y = 2\cos\left(\tfrac{1}{2}x\right) - 1 \) im Intervall \( [0;\, 4\pi] \).
+    Zeichne zuerst die Mittellinie ein.</p>
+''' + f_bild(0, 4 * math.pi, math.pi / 2, -4, 2, 1, 'Leeres Koordinatensystem von 0 bis 4π und von −4 bis 2', jx=2, pi_x=True, ex=42, breite=115))
+    + aufg(9, 'Verschiebung erkennen', 2, r'''    <p>Wie geht der Graph von \( y = \cos\left(x + \tfrac{\pi}{5}\right) \) aus dem Graphen
+    von \( y = \cos x \) hervor? Wo liegt seine erste positive Nullstelle?</p>
 ''' + LINS)
-    + aufg(9, 'Verschiebung erkennen', 2, r'''    <p>Wie geht der Graph von \( y = \sin\left(x - \tfrac{\pi}{3}\right) \) aus dem Graphen
-    von \( y = \sin x \) hervor? Wo liegt seine erste positive Nullstelle?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Parameter bestimmen</div>\n'
+    + '  <div class="gruppe-titel">Parameter bestimmen und Gleichungen</div>\n'
     + aufg(10, 'Allgemeine Sinusfunktion', 2, r'''    <p>Gegeben ist \( y = 2\sin\left(\tfrac{\pi}{4}x - \tfrac{\pi}{2}\right) \). Bestimme die
     Periodenlänge \(p\) und die Verschiebung \(x_0\).</p>
 ''' + LINS)
-    + aufg(11, 'Gleichung aus Kenngrössen', 3, r'''    <p>Eine Sinuskurve durch den Ursprung (steigend) hat die Amplitude \(3\) und die
-    Periodenlänge \(\pi\). Gib die Funktionsgleichung an.</p>
-''' + LINS)
-    + aufg(12, 'Kongruenz anwenden', 3, r'''    <p>Schreibe \( y = \cos x \) als verschobene Sinusfunktion und begründe mit dem
-    Einheitskreis oder den Graphen.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
+    + aufg(11, 'Gleichung aus dem Graphen', 3, r'''    <p>Die Sinuskurve hat den Hochpunkt \( H = (2 \mid 3) \), der nächste Tiefpunkt ist
+    \( T = (6 \mid -1) \). Bestimme die Gleichung in der Form \( y = a\sin\bigl(b(x - u)\bigr) + v \).</p>
+''' + f_bild(-1, 9, 1, -2, 4, 1, 'Sinuskurve mit Hochpunkt (2 | 3) und Tiefpunkt (6 | −1)', ey=22,
+             kurven=(('#5b2d8e', lambda x: 2 * math.sin(math.pi / 4 * x) + 1, -1, 9),), punkte=((2, 3), (6, -1)), breite=85) + LINS4)
+    + aufg(12, 'Anzahl Lösungen', 3, r'''    <p>Wie viele Lösungen hat die Gleichung in \( \mathbb{R} \)? Begründe mit einer Skizze.</p>
+    <p>(a) \( \sin x = \tfrac{1}{4}x \) &nbsp;&nbsp;&nbsp; (b) \( \cos x = -1.2 \)</p>
+''' + B_LINS7)
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Lösungen</h2>\n\n'
     + loes(1, r'''    <p>\( \sin x \) ist die <strong>\(y\)</strong>-Koordinate von \(P\). Periode von Sinus und
     Cosinus: <strong>\(2\pi\)</strong>; Tangens: <strong>\(\pi\)</strong>, Pole bei
-    \( x = \tfrac{\pi}{2} + k\pi \).</p>''')
-    + loes(2, r'''    <p>(a) \(1\) · (b) \(-1\) · (c) \(0\) · (d) \(\tfrac{1}{2}\).</p>''')
-    + loes(3, r'''    <p>(a) \( D = \mathbb{R} \), \( W = [-1;\,1] \), \( p = 2\pi \) ·
-    (b) \( D = \mathbb{R} \setminus \{\tfrac{\pi}{2} + k\pi\} \), \( W = \mathbb{R} \), \( p = \pi \).</p>''')
-    + loes(4, r'''    <p>\( x_0 = \tfrac{\pi}{2} + k\pi \), \( k \in \mathbb{Z} \) — versetzt zu den
-    Sinus-Nullstellen \( k\pi \).</p>''')
-    + loes(5, r'''    <p>\( \sin(-x) = -\sin x \) (Punktsymmetrie zum Ursprung → ungerade);
-    \( \cos(-x) = \cos x \) (Achsensymmetrie zur \(y\)-Achse → gerade) — am Einheitskreis:
-    Spiegeln von \(P\) an der \(x\)-Achse wechselt das Vorzeichen der \(y\)-Koordinate,
-    nicht aber das der \(x\)-Koordinate.</p>''')
-    + loes(6, r'''    <p>(a) \( \sin(\pi - x) = \sin x \) ·
-    (b) \( \cos(\pi + x) + \cos x = -\cos x + \cos x = 0 \).</p>''')
-    + loes(7, r'''    <p>Amplitude \(4\); Periode \( p = \tfrac{2\pi}{2} = \pi \); Mittellinie \( y = -1 \)
-    (Kurve pendelt zwischen \(-5\) und \(3\)).</p>''')
-    + loes(8, r'''    <p>\( p = \dfrac{2\pi}{1/2} = 4\pi \) — kleines \(b\) heisst lange Periode.</p>''')
-    + loes(9, r'''    <p>Verschiebung um \( \tfrac{\pi}{3} \) <strong>nach rechts</strong>; die Nullstelle wandert
-    von \(0\) zu \( x = \tfrac{\pi}{3} \).</p>''')
-    + loes(10, r'''    <p>\( b = \tfrac{\pi}{4} \Rightarrow p = \tfrac{2\pi}{\pi/4} = 8 \);
-    \( x_0 = -\tfrac{c}{b} = \tfrac{\pi/2}{\pi/4} = 2 \) (nach rechts).</p>''')
-    + loes(11, r'''    <p>Amplitude \( a = 3 \); \( p = \pi \Rightarrow b = \tfrac{2\pi}{p} = 2 \):
-    \( y = 3\sin(2x) \).</p>''')
-    + loes(12, r'''    <p>\( \cos x = \sin\left(x + \tfrac{\pi}{2}\right) \) — die Cosinuskurve ist die um
-    \( \tfrac{\pi}{2} \) nach links verschobene Sinuskurve. Am Einheitskreis: Die \(x\)-Koordinate
-    von \(P(x)\) ist gleich der \(y\)-Koordinate des um \( \tfrac{\pi}{2} \) weitergedrehten
-    Punktes.</p>''')
+    \( x = \tfrac{\pi}{2} + k\pi \) mit \( k \in \mathbb{Z} \).</p>''')
+    + loes(2, r'''    <p>(a) \(-1\)</p>
+    <p>(b) \( \cos\tfrac{2\pi}{3} = -\cos\tfrac{\pi}{3} = -\tfrac{1}{2} \)</p>
+    <p>(c) \( \tan\tfrac{3\pi}{4} = -\tan\tfrac{\pi}{4} = -1 \)</p>
+    <p>(d) \( \sin\left(-\tfrac{\pi}{3}\right) = -\sin\tfrac{\pi}{3} = -\tfrac{\sqrt{3}}{2} \)</p>''')
+    + loes(3, r'''    <p>(a) \( D = \mathbb{R} \), \( W = [-1;\,1] \), \( p = 2\pi \), Nullstellen \( \tfrac{\pi}{2} + k\pi \)</p>
+    <p>(b) \( D = \mathbb{R} \setminus \{\tfrac{\pi}{2} + k\pi\} \), \( W = \mathbb{R} \), \( p = \pi \),
+    Nullstellen \( k\pi \)</p>
+    <p>Überall ist \( k \in \mathbb{Z} \).</p>''')
+    + loes(4, f_bild(-math.pi, math.pi, math.pi / 4, -3, 3, 1, 'Cosinuskurve (grün) und Tangenskurve (orange) von −π bis π, Pole bei −π/2 und π/2', jx=2, pi_x=True, ex=42, breite=90,
+                    vl=(-math.pi / 2, math.pi / 2),
+                    kurven=(('#1f6b3a', math.cos, -math.pi, math.pi),
+                            ('#b85c00', math.tan, -math.pi, -math.pi / 2 - math.atan(1 / 3)),
+                            ('#b85c00', math.tan, -math.atan(3), math.atan(3)),
+                            ('#b85c00', math.tan, math.pi / 2 + math.atan(1 / 3), math.pi)))
+           + r'''    <p>Cosinus (grün): \( (0 \mid 1) \), Nullstellen \( \pm\tfrac{\pi}{2} \), am Rand \(-1\).
+    Tangens (orange): Nullstellen \( -\pi \), \(0\), \( \pi \); Pole bei \( \pm\tfrac{\pi}{2} \);
+    \( \tan\tfrac{\pi}{4} = 1 \).</p>''')
+    + loes(5, r'''    <p>(a) Zu \(x\) und \(-x\) gehören zwei Punkte, die symmetrisch zur \(x\)-Achse liegen. Ihre
+    \(x\)-Koordinaten sind gleich, also auch der Cosinus.</p>
+    <p>(b) Dreht man \( P = (\cos x \mid \sin x) \) um \( \tfrac{\pi}{2} \) weiter, entsteht der Punkt
+    \( (-\sin x \mid \cos x) \). Seine Höhe ist \( \cos x \) und zugleich \( \sin\left(x + \tfrac{\pi}{2}\right) \).</p>''')
+    + loes(6, r'''    <p>(a) \( -\sin x + \sin x = 0 \)</p>
+    <p>(b) \( -\tan x \cdot \cos x = -\dfrac{\sin x}{\cos x} \cdot \cos x = -\sin x \) (für \( \cos x \neq 0 \))</p>''')
+    + loes(7, r'''    <p>Amplitude \(1.5\); Periodenlänge \( p = \tfrac{2\pi}{3} \); Mittellinie \( y = 4 \);
+    Wertemenge \( [2.5;\, 5.5] \)</p>''')
+    + loes(8, f_bild(0, 4 * math.pi, math.pi / 2, -4, 2, 1, 'Kurve von y = 2cos(x/2) − 1 mit Mittellinie y = −1', jx=2, pi_x=True, ex=42, breite=90, hl=(-1,),
+                    kurven=(('#5b2d8e', lambda x: 2 * math.cos(x / 2) - 1, 0, 4 * math.pi),),
+                    punkte=((0, 1), (math.pi, -1), (2 * math.pi, -3), (3 * math.pi, -1), (4 * math.pi, 1)))
+           + r'''    <p>Amplitude \(2\), Periode \(4\pi\), Mittellinie \( y = -1 \). Punkte: \( (0 \mid 1) \),
+    \( (\pi \mid -1) \), \( (2\pi \mid -3) \), \( (3\pi \mid -1) \), \( (4\pi \mid 1) \)</p>''')
+    + loes(9, r'''    <p>Verschiebung um \( \tfrac{\pi}{5} \) <strong>nach links</strong>. Die Nullstelle
+    \( \tfrac{\pi}{2} \) wandert mit: \( x = \tfrac{\pi}{2} - \tfrac{\pi}{5} = \tfrac{3\pi}{10} \).</p>''')
+    + loes(10, r'''    <p>\( b = \tfrac{\pi}{4} \), also \( p = 2\pi : \tfrac{\pi}{4} = 8 \)</p>
+    <p>\( x_0 = -\tfrac{c}{b} = \tfrac{\pi}{2} : \tfrac{\pi}{4} = 2 \), nach rechts</p>''')
+    + loes(11, r'''    <p>\( v = \tfrac{3 + (-1)}{2} = 1 \) und \( a = \tfrac{3 - (-1)}{2} = 2 \)</p>
+    <p>Halbe Periode: \( 6 - 2 = 4 \), also \( p = 8 \) und \( b = \tfrac{2\pi}{8} = \tfrac{\pi}{4} \)</p>
+    <p>Startpunkt eine Viertelperiode vor \(H\): \( u = 2 - 2 = 0 \)</p>
+    <p>\( y = 2\sin\left(\tfrac{\pi}{4}x\right) + 1 \)</p>''')
+    + loes(12, f_bild(-6, 6, 1, -2, 2, 1, 'Sinuskurve und Gerade y = x/4 mit drei Schnittpunkten', jx=2, ex=26, breite=85,
+                     kurven=(('#1a4f8a', math.sin, -6, 6), ('#b85c00', lambda x: x / 4, -6, 6)),
+                     punkte=((-2.4746, -0.6186), (0, 0), (2.4746, 0.6186)))
+           + r'''    <p>(a) <strong>Drei</strong> Lösungen: Die Gerade schneidet die Kurve im Ursprung und je einmal links und
+    rechts davon. Für \( |x| > 4 \) liegt sie ausserhalb des Streifens von \(-1\) bis \(1\).</p>
+    <p>(b) <strong>Keine</strong> Lösung: Der Cosinus wird nie kleiner als \(-1\).</p>''')
 )
 
 F_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
     <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Taschenrechner im RAD-Modus!
-    Alle Graphen mit beschrifteten Achsen (Grösse und Einheit) skizzieren.</p>
+    geordnet. Die Musterlösungen beginnen auf einer neuen Seite. Taschenrechner im RAD-Modus!
+    Achsen mit Grösse und Einheit beschriften.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
@@ -2267,11 +2395,11 @@ F_SERIE = (
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
       <tr><td class="nr">1</td><td>Elektrotechnik</td><td>Netzspannung</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Geografie</td><td>Gezeiten</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Mechanik</td><td>Federpendel</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Akustik</td><td>Kammerton a</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">2</td><td>Mechanik</td><td>Federpendel</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Akustik</td><td>Kammerton a</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Geografie</td><td>Gezeiten</td><td class="s">●●●</td></tr>
       <tr><td class="nr">5</td><td>Astronomie</td><td>Tageslänge im Jahresverlauf</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Mechanik</td><td>Sekundenpendel</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Motorentechnik</td><td>Kolben im Motor</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
@@ -2280,72 +2408,85 @@ F_SERIE = (
     (\(U\) in Volt, \(t\) in Sekunden).</p>
     <p>(a) Gib Amplitude, Periodendauer und Frequenz an.</p>
     <p>(b) Berechne die Spannung zum Zeitpunkt \( t = 0.002 \) s.</p>
-    <p>(c) Die Netzspannung wird mit «230 V» angegeben, die Amplitude beträgt aber 325 V.
-    Woran könnte das liegen? (Stichwort: Effektivwert — keine Rechnung verlangt.)</p>
-''' + LINS4, tag='Elektrotechnik')
-    + aufg(2, 'Gezeiten', 2, r'''    <p>In einem Hafen schwankt der Wasserstand näherungsweise sinusförmig:
-    \( h(t) = 5 + 3 \cdot \sin\left(\tfrac{2\pi}{12.4}\, t\right) \) (\(h\) in m, \(t\) in Stunden
-    seit Mittelwasser bei steigender Flut).</p>
-    <p>(a) Gib mittleren Wasserstand, Tidenhub (Differenz Hoch-/Niedrigwasser) und Periode an.</p>
-    <p>(b) Berechne den Wasserstand nach \( 3.1 \) Stunden.</p>
-    <p>(c) Wie viele Stunden nach \( t = 0 \) tritt das erste Niedrigwasser ein?</p>
-''' + LINS4, tag='Geografie')
-    + aufg(3, 'Federpendel', 2, r'''    <p>Eine Masse an einer Feder schwingt harmonisch: \( y(t) = 8 \cdot \sin(4\pi\, t) \)
+    <p>(c) Auf Geräten steht «230 V». Das ist der <em>Effektivwert</em>: die Gleichspannung, die in einem
+    Heizdraht gleich viel Wärme erzeugt. Bei einer Sinusspannung ist er die Amplitude geteilt durch
+    \( \sqrt{2} \). Prüfe die Angabe.</p>
+''' + B_LINS7, tag='Elektrotechnik')
+    + aufg(2, 'Federpendel', 2, r'''    <p>Eine Masse an einer Feder schwingt harmonisch: \( y(t) = 8 \cdot \sin(4\pi\, t) \)
     (\(y\) in cm, \(t\) in s).</p>
     <p>(a) Gib Amplitude, Kreisfrequenz, Periodendauer und Frequenz an.</p>
     <p>(b) Berechne die Auslenkung nach \( 0.1 \) s.</p>
-    <p>(c) Zu welchen Zeitpunkten ist die Auslenkung maximal?</p>
-''' + LINS4, tag='Mechanik')
-    + aufg(4, 'Kammerton a', 3, r'''    <p>Der Kammerton a ist eine Schallschwingung mit der Frequenz \( f = 440 \) Hz.</p>
+    <p>(c) Zu welchen Zeitpunkten ist die Masse ganz oben?</p>
+''' + B_LINS7, tag='Mechanik')
+    + aufg(3, 'Kammerton a', 2, r'''    <p>Der Kammerton a ist eine Schallschwingung mit der Frequenz \( f = 440 \) Hz.</p>
     <p>(a) Berechne Periodendauer und Kreisfrequenz.</p>
-    <p>(b) Gib die Funktionsgleichung \( p(t) = A \sin(\omega t) \) für die Amplitude
+    <p>(b) Gib die Gleichung des Schalldrucks in der Form \( p(t) = A \sin(\omega t) \) für die Amplitude
     \( A = 0.2 \) Pa an.</p>
     <p>(c) Die Oktave darüber hat die doppelte Frequenz. Wie ändern sich \(T\) und \(\omega\)?</p>
-''' + LINS4, tag='Akustik')
-    + aufg(5, 'Tageslänge im Jahresverlauf', 3, r'''    <p>Die Tageslänge (Sonnenaufgang bis -untergang) lässt sich näherungsweise beschreiben durch
-    \( L(d) = 12.2 + 4.3 \cdot \sin\left(\tfrac{2\pi}{365}(d - 80)\right) \)
-    (\(L\) in Stunden, \(d\): Tag des Jahres).</p>
-    <p>(a) Gib den kürzesten und den längsten Tag (Stundenzahl) sowie die Periode an.</p>
+''' + B_LINS7, tag='Akustik')
+    + aufg(4, 'Gezeiten', 3, r'''    <p>In einem Hafen schwankt der Wasserstand näherungsweise sinusförmig:
+    \( h(t) = 5 + 3 \cdot \sin\left(\tfrac{2\pi}{12.4}\, t\right) \) (\(h\) in m, \(t\) in Stunden,
+    Start bei mittlerem Wasserstand und steigendem Wasser).</p>
+    <p>(a) Gib den mittleren Wasserstand, den Unterschied zwischen Hoch- und Niedrigwasser und die Periode an.</p>
+    <p>(b) Wann ist zum ersten Mal Hochwasser, wann zum ersten Mal Niedrigwasser?</p>
+    <p>(c) Skizziere den Wasserstand für die ersten \(13\) Stunden.</p>
+    <p>(d) Ein Frachtschiff braucht \(6.5\) m Wasser. In welcher Zeitspanne kann es einlaufen, und wie lange dauert sie?</p>
+''' + f_bild(0, 13, 1, 0, 9, 1, 'Leeres Koordinatensystem, t von 0 bis 13 Stunden, h von 0 bis 9 Metern', ey=17, xl='t [h]', yl='h [m]', breite=105) + B_LINS5, tag='Geografie')
+    + aufg(5, 'Tageslänge im Jahresverlauf', 3, r'''    <p>Die Zeit zwischen Sonnenaufgang und Sonnenuntergang beträgt in Bern ungefähr
+    \( L(d) = 12.2 + 3.7 \cdot \sin\left(\tfrac{2\pi}{365}(d - 80)\right) \)
+    (\(L\) in Stunden, \(d\): Nummer des Tages im Jahr).</p>
+    <p>(a) Wie lang sind der kürzeste und der längste Tag? Gib auch die Periode an.</p>
     <p>(b) An welchem Tag \(d\) ist der Tag am längsten?</p>
-    <p>(c) Berechne die Tageslänge am Tag \( d = 355 \) (21. Dezember).</p>
-''' + LINS4, tag='Astronomie')
-    + aufg(6, 'Sekundenpendel', 3, r'''    <p>Ein Uhrenpendel schwingt mit Periodendauer \( T = 2 \) s und maximaler Auslenkung
-    \( 3 \) cm. Beim Start (\( t = 0 \)) ist die Auslenkung maximal.</p>
-    <p>(a) Bestimme \(\omega\) und den Phasenwinkel \(\varphi\) in \( x(t) = A\sin(\omega t + \varphi) \).</p>
-    <p>(b) Zeige, dass sich die Schwingung auch als \( x(t) = 3\cos(\pi t) \) schreiben lässt.</p>
-    <p>(c) Wo befindet sich das Pendel bei \( t = 0.5 \) s und bei \( t = 1 \) s?</p>
-''' + LINS4, tag='Mechanik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) Amplitude \( 325 \) V; \( \omega = 100\pi \Rightarrow T = \tfrac{2\pi}{100\pi} = 0.02 \) s;
-    \( f = \tfrac{1}{T} = 50 \) Hz.</p>
-    <p>(b) \( U(0.002) = 325\sin(0.2\pi) \approx 191 \) V.</p>
-    <p>(c) 230 V ist der <em>Effektivwert</em> — ein zeitlicher Mittelwert der Leistung; die
-    Spitzenspannung (Amplitude) ist um den Faktor \( \sqrt{2} \) grösser: \( 230 \cdot \sqrt{2} \approx 325 \) V.</p>''')
-    + loes(2, r'''    <p>(a) Mittelwasser \( 5 \) m; Tidenhub \( 2 \cdot 3 = 6 \) m; Periode \( 12.4 \) h.</p>
-    <p>(b) \( t = 3.1 = \tfrac{12.4}{4} \): Argument \( = \tfrac{\pi}{2} \), also
-    \( h = 5 + 3 = 8 \) m — Hochwasser.</p>
-    <p>(c) Niedrigwasser beim Argument \( \tfrac{3\pi}{2} \): \( t = \tfrac{3}{4} \cdot 12.4 = 9.3 \) h.</p>''')
-    + loes(3, r'''    <p>(a) \( A = 8 \) cm; \( \omega = 4\pi \approx 12.57\ \text{s}^{-1} \);
-    \( T = \tfrac{2\pi}{4\pi} = 0.5 \) s; \( f = 2 \) Hz.</p>
-    <p>(b) \( y(0.1) = 8\sin(0.4\pi) \approx 7.61 \) cm.</p>
-    <p>(c) Beim Argument \( \tfrac{\pi}{2} + 2k\pi \): \( t = 0.125 + 0.5k \) s (\( k \in \mathbb{N}_0 \)).</p>''')
-    + loes(4, r'''    <p>(a) \( T = \tfrac{1}{440} \approx 0.00227 \) s; \( \omega = 2\pi \cdot 440 \approx 2765\ \text{rad/s} \).</p>
-    <p>(b) \( p(t) = 0.2 \cdot \sin(2765\, t) \) [Pa].</p>
-    <p>(c) Doppelte Frequenz (880 Hz): \(T\) halbiert sich, \(\omega\) verdoppelt sich
-    (\( \omega \approx 5529\ \text{rad/s} \)).</p>''')
-    + loes(5, r'''    <p>(a) Kürzester Tag \( 12.2 - 4.3 = 7.9 \) h, längster \( 12.2 + 4.3 = 16.5 \) h;
-    Periode \( 365 \) Tage.</p>
-    <p>(b) Maximum beim Argument \( \tfrac{\pi}{2} \): \( d = 80 + \tfrac{365}{4} \approx 171 \)
-    (etwa 20. Juni — Sommersonnenwende).</p>
-    <p>(c) \( L(355) = 12.2 + 4.3\sin\left(\tfrac{2\pi \cdot 275}{365}\right) \approx 7.9 \) h —
-    der kürzeste Tag.</p>''')
-    + loes(6, r'''    <p>(a) \( \omega = \tfrac{2\pi}{T} = \pi\ \text{s}^{-1} \); Start am Maximum:
-    \( \sin\varphi = 1 \Rightarrow \varphi = \tfrac{\pi}{2} \); also
-    \( x(t) = 3\sin\left(\pi t + \tfrac{\pi}{2}\right) \).</p>
-    <p>(b) Kongruenz: \( \sin\left(x + \tfrac{\pi}{2}\right) = \cos x \), also
-    \( x(t) = 3\cos(\pi t) \).</p>
-    <p>(c) \( x(0.5) = 3\cos\tfrac{\pi}{2} = 0 \) (Nulldurchgang);
-    \( x(1) = 3\cos\pi = -3 \) cm (Gegenseite, maximal ausgelenkt).</p>''')
+    <p>(c) Berechne die Tageslänge am 21. Dezember (\( d = 355 \)).</p>
+    <p>(d) Erkläre die Bedeutung der Zahl \(80\).</p>
+''' + B_LINS7, tag='Astronomie')
+    + aufg(6, 'Kolben im Motor', 3, r'''    <p>Ein Kolben bewegt sich in einem Motor auf und ab, näherungsweise als Sinusschwingung. Bei
+    \( t = 0.01 \) s ist er mit \(14\) cm in der höchsten Lage, bei \( t = 0.035 \) s mit \(5\) cm zum ersten
+    Mal danach in der tiefsten.</p>
+    <p>(a) Bestimme Mittellage, Amplitude und Periodendauer.</p>
+    <p>(b) Stelle die Gleichung in der Form \( y(t) = v + A\sin(\omega t + \varphi) \) auf.</p>
+    <p>(c) In welcher Höhe ist der Kolben bei \( t = 0 \)?</p>
+    <p>(d) Zu jeder Schwingung gehört eine Umdrehung der Kurbelwelle. Wie viele Umdrehungen pro Minute sind das?</p>
+''' + B_LINS10, tag='Motorentechnik')
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) Amplitude \( 325 \) V; \( T = \tfrac{2\pi}{100\pi} = 0.02 \) s;
+    \( f = \tfrac{1}{T} = 50 \) Hz</p>
+    <p>(b) \( U(0.002) = 325\sin(0.2\pi) \approx 191 \) V</p>
+    <p>(c) \( 325 : \sqrt{2} \approx 230 \) V. Die Angabe stimmt.</p>''')
+    + loes(2, r'''    <p>(a) \( A = 8 \) cm; \( \omega = 4\pi \approx 12.57\ \text{s}^{-1} \);
+    \( T = \tfrac{2\pi}{4\pi} = 0.5 \) s; \( f = 2 \) Hz</p>
+    <p>(b) \( y(0.1) = 8\sin(0.4\pi) \approx 7.61 \) cm</p>
+    <p>(c) Zum ersten Mal beim Argument \( \tfrac{\pi}{2} \), also nach einer Viertelperiode, dann in jeder Periode
+    wieder: \( t = 0.125 + 0.5k \) in Sekunden, mit \( k \in \mathbb{N}_0 \)</p>''')
+    + loes(3, r'''    <p>(a) \( T = \tfrac{1}{440} \approx 0.00227 \) s;
+    \( \omega = 2\pi \cdot 440 = 880\pi \approx 2765\ \text{rad/s} \)</p>
+    <p>(b) \( p(t) = 0.2 \cdot \sin(880\pi\, t) \), mit \(p\) in Pa und \(t\) in s</p>
+    <p>(c) Bei \(880\) Hz ist \(T\) halb so gross, \(\omega\) doppelt so gross: \( \omega = 1760\pi \approx 5529\ \text{rad/s} \)</p>''')
+    + loes(4, r'''    <p>(a) Mittlerer Wasserstand \( 5 \) m; Unterschied \( 2 \cdot 3 = 6 \) m; Periode \( 12.4 \) h</p>
+    <p>(b) Hochwasser nach einer Viertelperiode: \( t = 12.4 : 4 = 3.1 \) h. Niedrigwasser nach drei Viertelperioden:
+    \( t = 9.3 \) h</p>
+    <p>(c) Die Kurve pendelt zwischen \(2\) m und \(8\) m. Gestrichelt ist die Höhe \(6.5\) m aus (d).</p>
+''' + f_bild(0, 13, 1, 0, 9, 1, 'Wasserstand von 0 bis 13 Stunden, Hochwasser 8 m bei 3.1 h, Niedrigwasser 2 m bei 9.3 h', ey=17, xl='t [h]', yl='h [m]', breite=90, hl=(6.5,),
+                 kurven=(('#1a4f8a', lambda t: 5 + 3 * math.sin(2 * math.pi / 12.4 * t), 0, 13),),
+                 punkte=((3.1, 8), (9.3, 2), (1.0333, 6.5), (5.1667, 6.5))) + r'''    <p>(d) \( 5 + 3\sin(\ldots) = 6.5 \) gibt \( \sin(\ldots) = 0.5 \), das Argument ist zuerst \( \tfrac{\pi}{6} \), dann
+    \( \tfrac{5\pi}{6} \). Das sind \( \tfrac{1}{12} \) und \( \tfrac{5}{12} \) der Periode:
+    \( t_1 \approx 1.03 \) h und \( t_2 \approx 5.17 \) h. Dazwischen liegen rund \( 4.13 \) h
+    (rund \(4\) h \(8\) min), ein Drittel der Periode.</p>''')
+    + loes(5, r'''    <p>(a) Kürzester Tag \( 12.2 - 3.7 = 8.5 \) h, längster Tag \( 12.2 + 3.7 = 15.9 \) h;
+    Periode \( 365 \) Tage</p>
+    <p>(b) Maximum beim Argument \( \tfrac{\pi}{2} \), eine Viertelperiode nach \( d = 80 \):
+    \( d = 80 + \tfrac{365}{4} \approx 171 \), um den 20. Juni</p>
+    <p>(c) \( L(355) = 12.2 + 3.7\sin\left(\tfrac{2\pi}{365} \cdot 275\right) \approx 8.5 \) h. Das ist praktisch der
+    kürzeste Tag.</p>
+    <p>(d) Am Tag \(80\) (um den 21. März) geht die Kurve steigend durch die Mittellinie. Es ist der Startpunkt der
+    Sinuskurve, der Frühlingsanfang.</p>''')
+    + loes(6, r'''    <p>(a) Mittellage \( v = \tfrac{14 + 5}{2} = 9.5 \) cm; Amplitude \( A = \tfrac{14 - 5}{2} = 4.5 \) cm;
+    halbe Periode \( 0.035 - 0.01 = 0.025 \) s, also \( T = 0.05 \) s</p>
+    <p>(b) \( \omega = \tfrac{2\pi}{0.05} = 40\pi\ \text{s}^{-1} \). In der höchsten Lage ist das Argument \( \tfrac{\pi}{2} \):
+    \( 40\pi \cdot 0.01 + \varphi = \tfrac{\pi}{2} \), also \( \varphi = \tfrac{\pi}{10} \).</p>
+    <p>\( y(t) = 9.5 + 4.5\sin\left(40\pi t + \tfrac{\pi}{10}\right) \), mit \(y\) in cm und \(t\) in s</p>
+    <p>(c) \( y(0) = 9.5 + 4.5\sin\tfrac{\pi}{10} \approx 10.9 \) cm</p>
+    <p>(d) \( f = \tfrac{1}{0.05} = 20 \) Hz, das sind \( 20 \cdot 60 = 1200 \) Umdrehungen pro Minute.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
