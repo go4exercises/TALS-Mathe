@@ -6004,41 +6004,63 @@ R_SERIE = (
 #  s4-2c  KUGEL UND ZUSAMMENGESETZTE KÖRPER
 # ═══════════════════════════════════════════════════════════════════
 
+S_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (2, 3, 4, 5, 6, 7, 8)}
+S_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
 S_HANDOUT = r'''
   <h2>1. Die Kugel</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Kugel</div>
     <p style="text-align:center">\( V = \tfrac{4}{3} \pi r^3, \qquad O = 4 \pi r^2 \)</p>
-    <p>Merkhilfe: Oberfläche = <strong>viermal der Grosskreis</strong>. Rückwärts:
-    \( r = \sqrt[3]{3V/(4\pi)} \) bzw. \( r = \sqrt{O/(4\pi)} \).</p>
+    <p>Die Oberfläche ist <strong>viermal</strong> so gross wie der Grosskreis (Schnitt durch den Mittelpunkt \(M\)).
+    Rückwärts: \( r = \sqrt[3]{\dfrac{3V}{4\pi}} \) und \( r = \sqrt{\dfrac{O}{4\pi}} \). Ist der Durchmesser gegeben, zuerst halbieren.</p>
   </div>
-  <p><strong>Archimedes:</strong> Kugel im engsten Zylinder (\( h = 2r \)):
-  \( V_K : V_Z = 2 : 3 \) — konstant für jede Grösse.</p>
+  <p><strong>Archimedes:</strong> Die Kugel füllt zwei Drittel des engsten Zylinders (Höhe \(2r\)), bei jeder Grösse.</p>
+  <p><strong>Woher das Volumen kommt:</strong> Die Halbkugel und ein Zylinder (Radius \(r\), Höhe \(r\)), aus dem ein
+  Kegel mit der Spitze nach unten entfernt ist, haben in jeder Höhe \(y\) die gleiche Schnittfläche \( \pi(r^2 - y^2) \). Nach
+  Cavalieri ist \( V_{\text{Halbkugel}} = \pi r^3 - \tfrac{1}{3}\pi r^3 = \tfrac{2}{3}\pi r^3 \).</p>
+  <p><strong>Woher die Oberfläche kommt:</strong> Die Kugel besteht aus dünnen Pyramiden mit der Spitze in \(M\). Darum ist
+  \( V = \tfrac{1}{3} \cdot O \cdot r \).</p>
 
   <h2>2. Kugelteile</h2>
+  <p>\(h\) ist die Höhe des abgeschnittenen Teils, \( r - h \) der Abstand der Ebene von \(M\).</p>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Kugelkappe (Fläche)</td><td>\( A = 2\pi r h \) — nur \(r\) und Schichthöhe \(h\)</td></tr>
-      <tr><td class="li">Kugelsegment («Deckel»)</td><td>\( V = \tfrac{\pi h^2}{3}(3r - h) \)</td></tr>
-      <tr><td class="li">Kugelsektor («Glace-Kegel»)</td><td>\( V = \tfrac{2\pi r^2 h}{3} \)</td></tr>
+      <tr><td class="li" style="width:35%">Radius des Schnittkreises</td><td>\( a = \sqrt{r^2 - (r - h)^2} = \sqrt{h(2r - h)} \)</td></tr>
+      <tr><td class="li">Kugelkappe (Fläche)</td><td>\( A = 2\pi r h \)</td></tr>
+      <tr><td class="li">Kugelsegment («Deckel»)</td><td>\( V = \tfrac{\pi h^2}{3}(3r - h); \quad O = 2\pi r h + \pi a^2 \)</td></tr>
+      <tr><td class="li">Kugelsektor («Glace-Kegel»)</td><td>\( V = \tfrac{2\pi r^2 h}{3}; \quad O = 2\pi r h + \pi a r \)</td></tr>
+      <tr><td class="li">Kugelschicht (zwei Schnitte)</td><td class="li">\(V\): grosses minus kleines Segment; gewölbte Fläche \( 2\pi r \cdot \text{Dicke} \)</td></tr>
     </tbody>
   </table>
-  <p><strong>Grenzfall-Kontrolle:</strong> \( h = r \) → Halbkugel \( \tfrac{2}{3}\pi r^3 \);
-  \( h = 2r \) → ganze Kugel ✓</p>
+  <p><strong>Grenzfälle zur Kontrolle:</strong> \( h = r \) gibt die Halbkugel \( \tfrac{2}{3}\pi r^3 \), \( h = 2r \) die ganze
+  Kugel. <strong>Öffnungswinkel</strong> \(w\) des Sektors: \( h = r - r\cos\tfrac{w}{2} \).</p>
 
   <h2>3. Zusammengesetzte Körper</h2>
-  <p>Zerlegen (Silo = Zylinder + Halbkugel, Eistüte = Kegel + Halbkugel), Volumina
-  addieren/subtrahieren — bei Oberflächen die <strong>Nahtstellen weglassen</strong>. Freistehende
-  Halbkugel: \( O = 3\pi r^2 \) (gewölbt + Schnittkreis).</p>
+  <p>Zerlegen (Silo = Zylinder + Halbkugel, Eistüte = Kegel + Halbkugel), Volumen addieren oder subtrahieren. Bei der
+  Oberfläche fallen die <strong>Berührungsflächen bei beiden Teilen weg</strong>. Massive Halbkugel: \( O = 3\pi r^2 \)
+  (gewölbter Teil und Schnittkreis). Hohlkugel: äussere minus innere Kugel.</p>
 
-  <h2>4. Ähnlichkeit und Dichte</h2>
-  <p>Alle Kugeln sind ähnlich: \( O \sim r^2 \), \( V \sim r^3 \). Grosse Körper haben relativ wenig
-  Oberfläche (Auskühlung!). Masse: \( m = \rho \cdot V \) — Einheiten konsequent führen.</p>
+  <h2 style="break-before:page">4. Körper in Körpern</h2>
+  <p><strong>Achsenschnitt</strong> zeichnen und das rechtwinklige Dreieck mit dem Kugelradius suchen.</p>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:35%">Kugel im Würfel (Kante \(a\))</td><td class="li">Durchmesser \( = a \)</td></tr>
+      <tr><td class="li">Würfel oder Quader in der Kugel</td><td class="li">Durchmesser = Raumdiagonale, beim Würfel \( a\sqrt{3} \)</td></tr>
+      <tr><td class="li">Zylinder in der Kugel</td><td class="li">\( r_{\text{Kugel}}^2 = r_{\text{Zylinder}}^2 + \left(\tfrac{h}{2}\right)^2 \)</td></tr>
+      <tr><td class="li">Kugel (Radius \(\rho\)) im Kegel</td><td class="li">ähnliche Dreiecke: \( \dfrac{\rho}{h - \rho} = \dfrac{r}{m} \) mit der Mantellinie \(m\)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Ähnlichkeit und Dichte</h2>
+  <p>Alle Kugeln sind ähnlich. Mit \( k = r_1 : r_2 \) gilt \( O_1 : O_2 = k^2 \) und \( V_1 : V_2 = k^3 \). Grosse Körper
+  haben im Verhältnis zum Volumen wenig Oberfläche und kühlen langsamer aus. Masse: \( m = \rho \cdot V \), hier ist \(\rho\)
+  die Dichte.</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>\( r^3 \) beim Volumen, \( r^2 \) bei der Oberfläche. Kugelteile mit Grenzfällen prüfen.
-    Zusammengesetzt: Nahtstellen zählen nicht zur Oberfläche.</p>
+    <p>\( r^3 \) beim Volumen, \( r^2 \) bei der Oberfläche. Den Schnittkreis liefert Pythagoras. Formeln für Kugelteile mit
+    Grenzfällen prüfen. Nahtstellen zählen nicht zur Oberfläche.</p>
   </div>
 '''
 
@@ -6048,25 +6070,28 @@ S_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Volumen</td><td>\( V = \tfrac{4}{3} \pi r^3; \qquad r = \sqrt[3]{3V/(4\pi)} \)</td></tr>
       <tr><td class="li">Oberfläche</td><td>\( O = 4 \pi r^2; \qquad r = \sqrt{O/(4\pi)} \)</td></tr>
+      <tr><td class="li">Zusammenhang</td><td>\( V = \tfrac{1}{3} O r \)</td></tr>
       <tr><td class="li">Archimedes</td><td>\( V_{\text{Kugel}} : V_{\text{Zylinder}} = 2 : 3 \) (engster Zylinder)</td></tr>
     </tbody>
   </table>
 
-  <h2>2. Kugelteile (Schichthöhe \(h\))</h2>
+  <h2>2. Kugelteile (Höhe \(h\), Schnittkreis \(a\))</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Kugelkappe (Fläche)</td><td>\( A = 2 \pi r h \)</td></tr>
-      <tr><td class="li">Kugelsegment</td><td>\( V = \tfrac{\pi h^2}{3}(3r - h) \)</td></tr>
-      <tr><td class="li">Kugelsektor</td><td>\( V = \tfrac{2 \pi r^2 h}{3} \)</td></tr>
-      <tr><td class="li">Halbkugel</td><td>\( V = \tfrac{2}{3}\pi r^3; \quad O_{\text{frei}} = 3\pi r^2 \)</td></tr>
+      <tr><td class="li" style="width:35%">Schnittkreis</td><td>\( a = \sqrt{h(2r - h)} \)</td></tr>
+      <tr><td class="li">Kugelkappe, Kugelzone (Fläche)</td><td>\( A = 2 \pi r h \)</td></tr>
+      <tr><td class="li">Kugelsegment</td><td>\( V = \tfrac{\pi h^2}{3}(3r - h); \quad O = 2\pi r h + \pi a^2 \)</td></tr>
+      <tr><td class="li">Kugelsektor</td><td>\( V = \tfrac{2 \pi r^2 h}{3}; \quad O = 2\pi r h + \pi a r \)</td></tr>
+      <tr><td class="li">massive Halbkugel</td><td>\( V = \tfrac{2}{3}\pi r^3; \quad O = 3\pi r^2 \)</td></tr>
     </tbody>
   </table>
 
   <h2>3. Zusammengesetzte Körper</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Volumen</td><td class="li">Teilvolumina addieren; Bohrungen subtrahieren</td></tr>
-      <tr><td class="li">Oberfläche</td><td class="li">nur sichtbare Flächen; Nahtstellen weglassen</td></tr>
+      <tr><td class="li" style="width:35%">Volumen</td><td class="li">Teilvolumen addieren, Hohlräume subtrahieren</td></tr>
+      <tr><td class="li">Oberfläche</td><td class="li">Berührungsflächen fallen bei beiden Teilen weg</td></tr>
+      <tr><td class="li">Würfel in der Kugel</td><td>\( 2r = a\sqrt{3} \)</td></tr>
       <tr><td class="li">Masse</td><td>\( m = \rho \cdot V \)</td></tr>
     </tbody>
   </table>
@@ -6074,136 +6099,213 @@ S_FORMELAUSZUG = r'''
   <h2>4. Ähnlichkeit</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Skalierung \(k\)</td><td>\( O \sim k^2; \quad V \sim k^3 \)</td></tr>
-      <tr><td class="li">Kugel in Waffel (\(r\) gleich)</td><td>\( h_{\text{Kegel}} = 4r \) fasst die geschmolzene Kugel</td></tr>
+      <tr><td class="li" style="width:35%">Radien im Verhältnis \(k\)</td><td>\( O_1 : O_2 = k^2; \quad V_1 : V_2 = k^3 \)</td></tr>
+      <tr><td class="li">Kegel mit gleichem \(r\) und \(V\)</td><td>\( h_{\text{Kegel}} = 4r \)</td></tr>
     </tbody>
   </table>
 '''
 
+S_BILD_TEIL = r'''    <svg viewBox="0 0 200 176" style="display:block;width:37mm;height:auto;margin:2mm auto" role="img" aria-label="Kreis mit Radius 4 cm, oben ein Segment mit der Höhe 1.5 cm. Zwei Linien vom Rand der Schnittlinie zum Mittelpunkt begrenzen den Sektor.">
+      <circle cx="100" cy="88" r="80" fill="none" stroke="#374151" stroke-width="1.6"/>
+      <path d="M37.55 38A80 80 0 0 1 162.45 38Z" fill="#fde9c7" stroke="#b85c00" stroke-width="2"/>
+      <path d="M37.55 38L100 88L162.45 38" fill="none" stroke="#1f6b3a" stroke-width="2"/>
+      <circle cx="100" cy="88" r="2.5" fill="#374151"/>
+      <g font-family="sans-serif" font-size="12" fill="#374151"><text x="100" y="106" text-anchor="middle">M</text><text x="100" y="28" text-anchor="middle">Segment</text></g>
+    </svg>
+'''
+
 S_TDS = (
-    A_TDS_INTRO
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>15 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende.
+    <strong>Hilfsmittel:</strong> Formelsammlung Promath und Taschenrechner. Steht «exakt», bleiben
+    Wurzeln und \( \pi \) im Resultat stehen. Sonst rundest du auf zwei Dezimalen.
+    <strong>Zeitvorgabe:</strong> ca. 70 Minuten.</p>
+  </div>
+'''
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussagen und schreibe in die Lücken:</p>
     <div class="lueckentext">
-      Die Kugeloberfläche ist <span class="lueck"></span>-mal die Grosskreisfläche.<br>
-      Die Kugel füllt <span class="lueck"></span> Drittel des engsten Zylinders.<br>
-      Beim Volumen steht \( r \) hoch <span class="lueck"></span>.
+      Ein Schnitt durch den Mittelpunkt der Kugel heisst <span class="lueck"></span>.<br>
+      Die Oberfläche der Kugel ist <span class="lueck"></span>-mal so gross wie diese Schnittfläche.<br>
+      Die gewölbte Fläche eines Kugelsegments heisst <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Kugel komplett', 1, r'''    <p>Kugel mit \( r = 6 \) cm: Berechne \(V\) und \(O\).</p>
-''' + LINS)
-    + aufg(3, 'Segment oder Sektor?', 1, r'''    <p>Erkläre den Unterschied zwischen Kugelsegment und Kugelsektor.</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Rückwärts rechnen</div>\n'
-    + aufg(4, 'Radius aus Volumen', 2, r'''    <p>Eine Kugel fasst 1 Liter. Berechne den Radius.</p>
-''' + LINS)
-    + aufg(5, 'Radius aus Oberfläche', 2, r'''    <p>Eine Kugel hat \( O = 100\ \text{cm}^2 \). Berechne den Radius.</p>
-''' + LINS)
-    + aufg(6, 'Grenzfall-Test', 2, r'''    <p>Setze \( h = 2r \) in die Segmentformel \( V = \tfrac{\pi h^2}{3}(3r - h) \) ein.
-    Was ergibt sich?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Kugelteile</div>\n'
-    + aufg(7, 'Segment und Kappe', 2, r'''    <p>Kugel \( r = 5 \) cm, Kappenhöhe \( h = 2 \) cm: Berechne Segment-Volumen und
-    Kappenfläche.</p>
-''' + LINS)
-    + aufg(8, 'Halbkugel', 2, r'''    <p>Halbkugel mit \( r = 4 \) cm: Berechne \(V\) und die vollständige Oberfläche.</p>
-''' + LINS)
-    + aufg(9, 'Skalieren', 2, r'''    <p>Aus einer Bleikugel (\( r = 6 \) cm) werden Kugeln mit \( r = 2 \) cm gegossen.
-    Wie viele?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Anwendungen</div>\n'
-    + aufg(10, 'Silo', 3, r'''    <p>Zylinder (\( r = 3 \) m, \( h = 8 \) m) mit aufgesetzter Halbkugel: Gesamtvolumen
-    und Aussenfläche ohne Boden?</p>
-''' + LINS)
-    + aufg(11, 'Eiskugel', 3, r'''    <p>Eine Eiskugel (\( r = 3 \) cm) schmilzt in eine Waffel (Kegel, \( r = 3 \) cm).
-    Wie hoch muss der Kegel mindestens sein?</p>
-''' + LINS)
-    + aufg(12, 'Stahlkugel', 3, r'''    <p>Stahlkugel mit \( r = 1 \) cm, Dichte \( 7.85\ \text{g/cm}^3 \): Berechne die Masse.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>vier</strong> · <strong>zwei</strong> · <strong>drei</strong>.</p>''')
-    + loes(2, r'''    <p>\( V = \tfrac{4}{3}\pi \cdot 216 \approx 904.78\ \text{cm}^3 \);
-    \( O = 4\pi \cdot 36 \approx 452.39\ \text{cm}^2 \).</p>''')
-    + loes(3, r'''    <p>Segment: eben abgeschnittener «Deckel». Sektor: Segment plus Kegel bis zum
-    Kugelzentrum («Glace-Kegel»).</p>''')
-    + loes(4, r'''    <p>\( r = \sqrt[3]{3000/(4\pi)} \approx 6.20 \) cm.</p>''')
-    + loes(5, r'''    <p>\( r = \sqrt{100/(4\pi)} \approx 2.82 \) cm.</p>''')
-    + loes(6, r'''    <p>\( \tfrac{\pi \cdot 4r^2}{3}(3r - 2r) = \tfrac{4}{3}\pi r^3 \) — die ganze Kugel;
-    die Formel besteht den Grenzfall-Test.</p>''')
-    + loes(7, r'''    <p>\( V = \tfrac{4\pi}{3} \cdot 13 \approx 54.45\ \text{cm}^3 \);
-    \( A = 20\pi \approx 62.83\ \text{cm}^2 \).</p>''')
-    + loes(8, r'''    <p>\( V = \tfrac{2}{3}\pi \cdot 64 \approx 134.04\ \text{cm}^3 \);
-    \( O = 3\pi \cdot 16 \approx 150.80\ \text{cm}^2 \).</p>''')
-    + loes(9, r'''    <p>\( k = 3 \Rightarrow k^3 = 27 \) Kugeln.</p>''')
-    + loes(10, r'''    <p>\( V = 90\pi \approx 282.74\ \text{m}^3 \);
-    \( A = 66\pi \approx 207.35\ \text{m}^2 \).</p>''')
-    + loes(11, r'''    <p>\( h = 4r = 12 \) cm.</p>''')
-    + loes(12, r'''    <p>\( V = \tfrac{4}{3}\pi \approx 4.19\ \text{cm}^3 \); \( m \approx 32.9 \) g.</p>''')
+    + aufg(2, 'Kugel', 1, r'''    <p>Eine Kugel hat den Durchmesser 30 cm. Berechne Volumen und Oberfläche, zuerst exakt und dann gerundet.</p>
+''' + S_LINS[4])
+    + aufg(3, 'Segment und Sektor zeichnen', 1, r'''    <p>Zeichne den Querschnitt einer Kugel mit dem Radius 4 cm. Trage oben einen Schnitt mit \( h = 1.5 \) cm ein,
+    färbe das Segment und zeichne die zwei Linien, die den zugehörigen Sektor begrenzen. Wie gross ist der
+    Radius des Schnittkreises? Miss und rechne.</p>
+    <div style="height:86mm"></div>
+''' + S_LINS[2])
+    + aufg(4, 'Richtig oder falsch?', 2, r'''    <p>Entscheide und begründe.</p>
+    <p>(a) Jede Kugel hat eine kleinere Oberfläche als jeder Würfel.</p>
+    <p>(b) Schneidet man aus einer Kugel zwei gleich dicke Scheiben, so sind ihre gewölbten Flächen gleich gross.</p>
+''' + S_LINS[5])
+    + '  <div class="gruppe-titel">Kugel und Kugelteile</div>\n'
+    + aufg(5, 'Radius aus der Oberfläche', 1, r'''    <p>Eine Kugel hat die Oberfläche \( 196\pi\ \text{cm}^2 \). Bestimme den Radius ohne Taschenrechner und
+    gib das Volumen exakt an.</p>
+''' + S_LINS[3])
+    + aufg(6, 'Radius aus dem Volumen', 2, r'''    <p>Eine kugelförmige Glasflasche fasst 0.75 Liter. Berechne ihren inneren Radius.</p>
+''' + S_LINS[3])
+    + aufg(7, 'Grenzfälle', 2, r'''    <p>Setze in die Formel \( A = 2\pi r h \) für die Kugelkappe zuerst \( h = r \) und dann \( h = 2r \) ein.
+    Was bedeuten die Resultate?</p>
+''' + S_LINS[4])
+    + aufg(8, 'Segment', 2, r'''    <p>Eine Kugel mit dem Radius 8.5 cm wird im Abstand 4 cm vom Mittelpunkt geschnitten. Berechne für das
+    kleinere Segment die Höhe, den Radius des Schnittkreises, das Volumen und die Fläche der Kappe.</p>
+''' + S_LINS[6])
+    + aufg(9, 'Sektor mit Öffnungswinkel', 3, r'''    <p>Ein Kugelsektor hat den Radius 6 cm und den Öffnungswinkel 90°. Berechne sein Volumen.</p>
+''' + S_LINS[5])
+    + '  <div class="gruppe-titel">Vergleichen und zusammensetzen</div>\n'
+    + aufg(10, 'Ähnliche Kugeln', 2, r'''    <p>Die Volumen zweier Kugeln verhalten sich wie \( 8 : 125 \). Die kleinere hat die Oberfläche
+    \( 48\ \text{cm}^2 \). Wie gross ist die Oberfläche der grösseren?</p>
+''' + S_LINS[4])
+    + aufg(11, 'Kugel und Zylinder', 3, r'''    <p>Eine Kugel und ein Zylinder haben den gleichen Radius \(r\) und die gleiche Oberfläche. Wie hoch ist der
+    Zylinder? In welchem Verhältnis stehen die Volumen \( V_{\text{Kugel}} : V_{\text{Zylinder}} \)?</p>
+''' + S_LINS[6])
+    + aufg(12, 'Boje', 2, r'''    <p>Eine Boje besteht aus einer Halbkugel mit dem Radius 6 dm und einem aufgesetzten Kegel mit dem gleichen Radius
+    und der Höhe 8 dm. Berechne Volumen und Oberfläche.</p>
+''' + S_LINS[6])
+    + aufg(13, 'Mulde im Würfel', 3, r'''    <p>In die obere Fläche eines Würfels mit der Kante \(2a\) wird eine Halbkugel mit dem Radius \(a\) gefräst. Drücke
+    Volumen und Oberfläche des Restkörpers exakt durch \(a\) aus.</p>
+''' + S_LINS[6])
+    + '  <div class="gruppe-titel">Körper in Körpern</div>\n'
+    + aufg(14, 'Zylinder in der Halbkugel', 3, r'''    <p>In einer Halbkugel mit dem Radius 7.5 cm steht ein Zylinder mit dem Radius 4.5 cm auf der Kreisfläche. Sein
+    oberer Rand berührt die Kugelfläche. Zeichne den Achsenschnitt. Wie viel Prozent der Halbkugel füllt der Zylinder?</p>
+    <div style="height:42mm"></div>
+''' + S_LINS[5])
+    + aufg(15, 'Würfel in der Kugel', 3, r'''    <p>Die acht Ecken eines Würfels liegen auf einer Kugel mit der Oberfläche \( 75\pi\ \text{cm}^2 \). Berechne die Kante
+    des Würfels ohne Taschenrechner.</p>
+''' + S_LINS[5])
+    + S_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p><strong>Grosskreis</strong>, <strong>vier</strong>-mal, <strong>Kugelkappe</strong></p>''')
+    + loes(2, r'''    <p>\( r = 15 \) cm</p>
+    <p>\( V = \tfrac{4}{3}\pi \cdot 15^3 = 4500\pi \approx 14\,137.17\ \text{cm}^3 \)</p>
+    <p>\( O = 4\pi \cdot 15^2 = 900\pi \approx 2827.43\ \text{cm}^2 \)</p>''')
+    + loes(3, S_BILD_TEIL + r'''    <p>Der Schnitt liegt \( 4 - 1.5 = 2.5 \) cm über \(M\): \( a = \sqrt{4^2 - 2.5^2} = \sqrt{9.75} \approx 3.12 \) cm</p>''')
+    + loes(4, r'''    <p>(a) Falsch. Das gilt nur bei gleichem Volumen. Eine Kugel mit \( r = 10 \) cm hat rund \( 1257\ \text{cm}^2 \),
+    ein Würfel mit der Kante 1 cm nur \( 6\ \text{cm}^2 \).</p>
+    <p>(b) Richtig. Die gewölbte Fläche ist \( 2\pi r h \) mit der Dicke \(h\). Sie hängt nicht vom Ort des Schnitts ab.</p>''')
+    + loes(5, r'''    <p>\( 4\pi r^2 = 196\pi \), also \( r^2 = 49 \) und \( r = 7 \) cm</p>
+    <p>\( V = \tfrac{4}{3}\pi \cdot 343 = \tfrac{1372}{3}\pi\ \text{cm}^3 \) (rund \( 1436.76\ \text{cm}^3 \))</p>''')
+    + loes(6, r'''    <p>\( 0.75\ \text{L} = 750\ \text{cm}^3 \), \( r = \sqrt[3]{\tfrac{3 \cdot 750}{4\pi}} \approx 5.64 \) cm</p>''')
+    + loes(7, r'''    <p>\( h = r \): \( A = 2\pi r^2 \), die halbe Kugeloberfläche (Schnitt durch den Mittelpunkt).</p>
+    <p>\( h = 2r \): \( A = 4\pi r^2 \), die ganze Kugeloberfläche.</p>''')
+    + loes(8, r'''    <p>\( h = 8.5 - 4 = 4.5 \) cm, \( a = \sqrt{8.5^2 - 4^2} = \sqrt{56.25} = 7.5 \) cm</p>
+    <p>\( V = \tfrac{\pi \cdot 4.5^2}{3}(25.5 - 4.5) = 141.75\pi \approx 445.32\ \text{cm}^3 \)</p>
+    <p>\( A = 2\pi \cdot 8.5 \cdot 4.5 = 76.5\pi \approx 240.33\ \text{cm}^2 \)</p>''')
+    + loes(9, r'''    <p>Der Schnittkreis ist \( 6\cos 45° \) vom Mittelpunkt entfernt: \( h = 6 - 6\cos 45° \approx 1.757 \) cm</p>
+    <p>\( V = \tfrac{2\pi \cdot 6^2}{3} \cdot h \approx 132.50\ \text{cm}^3 \)</p>''')
+    + loes(10, r'''    <p>\( k^3 = \tfrac{125}{8} \), also \( k = \tfrac{5}{2} \) und \( k^2 = \tfrac{25}{4} \)</p>
+    <p>\( O = 48 \cdot \tfrac{25}{4} = 300\ \text{cm}^2 \)</p>''')
+    + loes(11, r'''    <p>\( 2\pi r(r + h) = 4\pi r^2 \), also \( r + h = 2r \) und \( h = r \)</p>
+    <p>\( V_{\text{Kugel}} : V_{\text{Zylinder}} = \tfrac{4}{3}\pi r^3 : \pi r^3 = 4 : 3 \)</p>''')
+    + loes(12, r'''    <p>\( V = \tfrac{2}{3}\pi \cdot 6^3 + \tfrac{1}{3}\pi \cdot 6^2 \cdot 8 = 144\pi + 96\pi = 240\pi \approx 753.98\ \text{dm}^3 \)</p>
+    <p>Mantellinie: \( m = \sqrt{6^2 + 8^2} = 10 \) dm</p>
+    <p>\( O = 2\pi \cdot 6^2 + \pi \cdot 6 \cdot 10 = 132\pi \approx 414.69\ \text{dm}^2 \)</p>''')
+    + loes(13, r'''    <p>\( V = (2a)^3 - \tfrac{2}{3}\pi a^3 = \left(8 - \tfrac{2}{3}\pi\right)a^3 \)</p>
+    <p>Oben fällt ein Kreis weg, dafür kommt die gewölbte Fläche der Mulde dazu:</p>
+    <p>\( O = 6 \cdot (2a)^2 - \pi a^2 + 2\pi a^2 = (24 + \pi)\,a^2 \)</p>''')
+    + loes(14, r'''    <p>Achsenschnitt: Halbkreis mit Radius 7.5 cm, darin ein Rechteck, 9 cm breit. Vom Mittelpunkt der Kreisfläche zur oberen
+    Ecke des Rechtecks sind es 7.5 cm.</p>
+    <p>\( h = \sqrt{7.5^2 - 4.5^2} = \sqrt{36} = 6 \) cm</p>
+    <p>\( \dfrac{V_{\text{Zylinder}}}{V_{\text{Halbkugel}}} = \dfrac{\pi \cdot 4.5^2 \cdot 6}{\tfrac{2}{3}\pi \cdot 7.5^3} = \dfrac{121.5}{281.25} = 43.2\ \% \)</p>''')
+    + loes(15, r'''    <p>\( 4\pi r^2 = 75\pi \), also \( (2r)^2 = 75 \)</p>
+    <p>Der Durchmesser \(2r\) ist die Raumdiagonale \( a\sqrt{3} \): \( 3a^2 = 75 \), also \( a^2 = 25 \) und \( a = 5 \) cm</p>''')
 )
 
 S_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Bei zusammengesetzten Körpern: erst zerlegen, dann bilanzieren.</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet, zusammen rund 75 Minuten.
+    Hilfsmittel: Formelsammlung und Taschenrechner. Mache zuerst eine Skizze und notiere \( r = d/2 \). Rechne mit
+    ungerundeten Zwischenresultaten weiter. Die Musterlösungen beginnen auf einer neuen Seite.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Aviatik</td><td>Heissluftballon</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Landwirtschaft</td><td>Futtersilo</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Gastronomie</td><td>Eiskugel in der Waffel</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Astronomie</td><td>Erde und Mond</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Fertigung</td><td>Kugellager aus Stahl</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Architektur</td><td>Kuppel als Kugelsegment</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Meteorologie</td><td>Wetterballon</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Labor</td><td>Glasmurmeln im Messzylinder</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Energietechnik</td><td>Gastank</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Astronomie</td><td>Mars und Erde</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Architektur</td><td>Kuppel aus Kupferblech</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Verpackung</td><td>Kugel in der Kegelschachtel</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Heissluftballon', 2, r'''    <p>Kugelförmiger Ballon, Durchmesser 16 m; Tragkraft \( 0.3\ \text{kg} \) pro m³.</p>
-    <p>(a) Berechne das Volumen.</p>
-    <p>(b) Welche Last trägt der Ballon maximal?</p>
-    <p>(c) Wie ändert sich die Tragkraft bei doppeltem Durchmesser?</p>
-''' + LINS4, tag='Aviatik')
-    + aufg(2, 'Futtersilo', 2, r'''    <p>Zylinder (\( r = 3 \) m, \( h = 8 \) m) mit aufgesetzter Halbkugel.</p>
-    <p>(a) Gesamtvolumen?</p>
-    <p>(b) Aussenfläche ohne Boden (Anstrich)?</p>
-    <p>(c) Ein Liter Farbe deckt \( 8\ \text{m}^2 \). Wie viele Liter braucht ein Anstrich?</p>
-''' + LINS4, tag='Landwirtschaft')
-    + aufg(3, 'Eiskugel in der Waffel', 2, r'''    <p>Eiskugel (\( r = 3 \) cm) schmilzt in eine kegelförmige Waffel mit gleichem Radius.</p>
-    <p>(a) Wie hoch muss die Waffel mindestens sein?</p>
-    <p>(b) Zeige allgemein \( h = 4r \).</p>
-''' + LINS4, tag='Gastronomie')
-    + aufg(4, 'Erde und Mond', 3, r'''    <p>Erdradius \( \approx 6371 \) km, Mondradius \( \approx 1737 \) km.</p>
-    <p>(a) Berechne die Erdoberfläche in Mio. km².</p>
-    <p>(b) Wie oft passt das Mondvolumen in die Erde (Ähnlichkeit nutzen!)?</p>
-''' + LINS4, tag='Astronomie')
-    + aufg(5, 'Kugellager aus Stahl', 3, r'''    <p>Ein Kugellager enthält 12 Stahlkugeln mit \( d = 8 \) mm
-    (\( \rho = 7.85\ \text{g/cm}^3 \)).</p>
-    <p>(a) Berechne das Volumen einer Kugel in cm³.</p>
-    <p>(b) Berechne die Gesamtmasse der 12 Kugeln.</p>
-''' + LINS4, tag='Fertigung')
-    + aufg(6, 'Kuppel als Kugelsegment', 3, r'''    <p>Eine Kuppel ist ein Kugelsegment: Kugelradius \( r = 10 \) m, Kappenhöhe \( h = 4 \) m.</p>
-    <p>(a) Berechne das umbaute Volumen des Segments.</p>
-    <p>(b) Berechne die gewölbte Dachfläche (Kugelkappe).</p>
-''' + LINS4, tag='Architektur')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( r = 8 \): \( V \approx 2144.66\ \text{m}^3 \).</p>
-    <p>(b) \( \approx 643 \) kg.</p>
-    <p>(c) \( k = 2 \Rightarrow V \times 8 \): rund 5147 kg — Volumen wächst kubisch.</p>''')
-    + loes(2, r'''    <p>(a) \( 90\pi \approx 282.74\ \text{m}^3 \).</p>
-    <p>(b) \( 66\pi \approx 207.35\ \text{m}^2 \).</p>
-    <p>(c) \( 207.35 / 8 \approx 26 \) Liter.</p>''')
-    + loes(3, r'''    <p>(a) \( h = 12 \) cm.</p>
-    <p>(b) \( \tfrac{4}{3}\pi r^3 = \tfrac{1}{3}\pi r^2 h \Rightarrow h = 4r \) —
-    \( r^2 \) kürzt sich.</p>''')
-    + loes(4, r'''    <p>(a) \( O = 4\pi \cdot 6371^2 \approx 510 \) Mio. km².</p>
-    <p>(b) \( k = 6371/1737 \approx 3.668 \); \( k^3 \approx 49 \) — rund 49 Monde.</p>''')
-    + loes(5, r'''    <p>(a) \( r = 0.4 \) cm: \( V = \tfrac{4}{3}\pi \cdot 0.064 \approx 0.268\ \text{cm}^3 \).</p>
-    <p>(b) \( 12 \cdot 0.268 \cdot 7.85 \approx 25.3 \) g.</p>''')
-    + loes(6, r'''    <p>(a) \( V = \tfrac{\pi \cdot 16}{3}(30 - 4) = \tfrac{416\pi}{3} \approx 435.63\ \text{m}^3 \).</p>
-    <p>(b) \( A = 2\pi \cdot 10 \cdot 4 = 80\pi \approx 251.33\ \text{m}^2 \).</p>''')
+    + aufg(1, 'Wetterballon', 2, r'''    <p>Ein kugelförmiger Wetterballon hat beim Start den Durchmesser 2 m. Weil der Luftdruck mit der Höhe abnimmt, dehnt er
+    sich aus. Er platzt, wenn sein Durchmesser 8 m ist.</p>
+    <p>(a) Berechne das Volumen beim Start.</p>
+    <p>(b) Auf das Wievielfache wachsen Oberfläche und Volumen bis zum Platzen?</p>
+    <p>(c) Beim Start ist die Gummihülle 0.08 mm dick. Wie dick ist sie kurz vor dem Platzen? Begründe.</p>
+''' + S_LINS[8], tag='Meteorologie')
+    + aufg(2, 'Glasmurmeln im Messzylinder', 2, r'''    <p>In einem Messzylinder stehen 120 ml Wasser. Nachdem acht gleiche Glasmurmeln hineingelegt worden sind, zeigt die Skala
+    137 ml. Alle Murmeln liegen unter Wasser.</p>
+    <p>(a) Welchen Durchmesser hat eine Murmel? Gib ihn in Millimetern an.</p>
+    <p>(b) Glas hat die Dichte 2.5 g/cm³. Wie schwer sind die acht Murmeln zusammen?</p>
+    <p>(c) Der Unterschied der beiden Ablesungen ist nur auf 1 ml genau. Zwischen welchen Werten liegt der Durchmesser?</p>
+''' + S_LINS[8], tag='Labor')
+    + aufg(3, 'Gastank', 2, r'''    <p>Ein liegender Tank für Flüssiggas ist ein Zylinder mit einer Halbkugel an jedem Ende. Er ist insgesamt 4.5 m lang und hat
+    den Durchmesser 1.25 m. Die Wandstärke vernachlässigst du.</p>
+    <p>(a) Berechne das Volumen in Kubikmetern.</p>
+    <p>(b) Der Tank darf höchstens zu 85 % gefüllt werden. Wie viele Liter sind das?</p>
+    <p>(c) Er wird zweimal gestrichen. Ein Liter Farbe reicht für \( 8\ \text{m}^2 \). Wie viele Liter Farbe braucht es?</p>
+''' + S_LINS[8], tag='Energietechnik')
+    + aufg(4, 'Mars und Erde', 3, r'''    <p>Der Mars hat den Radius 3390 km und die mittlere Dichte 3.93 g/cm³, die Erde den Radius 6371 km und die mittlere Dichte
+    5.51 g/cm³.</p>
+    <p>(a) Wievielmal so gross wie das Volumen des Mars ist das Volumen der Erde? Rechne nur mit dem Verhältnis der Radien.</p>
+    <p>(b) Wievielmal so schwer wie der Mars ist die Erde?</p>
+    <p>(c) Die Landfläche der Erde misst rund 149 Mio. km². Vergleiche sie mit der ganzen Oberfläche des Mars.</p>
+''' + S_LINS[7], tag='Astronomie')
+    + aufg(5, 'Kuppel aus Kupferblech', 3, r'''    <p>Eine Kuppel hat die Form eines Kugelsegments. Ihr Grundkreis hat den Durchmesser 30 m, in der Mitte ist sie 9 m hoch.</p>
+    <p>(a) Zeichne den Querschnitt und berechne den Radius der Kugel, zu der die Kuppel gehört.</p>
+    <p>(b) Wie viele Kubikmeter Luft sind unter der Kuppel?</p>
+    <p>(c) Das Dach wird mit Kupferblech gedeckt, das 6 kg pro Quadratmeter wiegt. Wie viele Tonnen Blech sind es ohne Verschnitt?</p>
+    <div style="height:36mm"></div>
+''' + S_LINS[6], tag='Architektur')
+    + aufg(6, 'Kugel in der Kegelschachtel', 3, r'''    <p>Eine kegelförmige Schachtel hat innen den Radius 8 cm und die Höhe 15 cm. Darin liegt die grösste Schokoladenkugel, die
+    hineinpasst.</p>
+    <p>(a) Zeichne den Achsenschnitt und berechne den Radius \(\rho\) der Kugel.</p>
+    <p>(b) Wie viel Prozent der Schachtel bleiben leer?</p>
+    <p>(c) Begründe mit einer Zerlegung in dünne Pyramiden: Für die Schachtel gilt \( V = \tfrac{1}{3} \cdot O \cdot \rho \), wobei
+    \(O\) ihre ganze Oberfläche ist. Kontrolliere damit das Resultat aus (a).</p>
+    <div style="height:44mm"></div>
+''' + S_LINS[8], tag='Verpackung')
+    + S_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( r = 1 \) m: \( V = \tfrac{4}{3}\pi \approx 4.19\ \text{m}^3 \)</p>
+    <p>(b) \( k = 8 : 2 = 4 \). Oberfläche: \( k^2 = 16 \)-fach. Volumen: \( k^3 = 64 \)-fach.</p>
+    <p>(c) Die Menge Gummi bleibt gleich. Sie verteilt sich auf die 16-fache Fläche, also ist die Hülle noch
+    \( 0.08 : 16 = 0.005 \) mm dick.</p>''')
+    + loes(2, r'''    <p>(a) Acht Murmeln verdrängen \( 137 - 120 = 17\ \text{ml} = 17\ \text{cm}^3 \), eine also \( 2.125\ \text{cm}^3 \).</p>
+    <p>\( r = \sqrt[3]{\tfrac{3 \cdot 2.125}{4\pi}} \approx 0.798 \) cm. Der Durchmesser ist rund 16.0 mm.</p>
+    <p>(b) \( m = 2.5 \cdot 17 = 42.5 \) g</p>
+    <p>(c) Mit 16 ml: \( 2\ \text{cm}^3 \) pro Murmel, \( d \approx 15.6 \) mm. Mit 18 ml: \( 2.25\ \text{cm}^3 \), \( d \approx 16.3 \) mm.
+    Der Durchmesser liegt zwischen 15.6 mm und 16.3 mm.</p>''')
+    + loes(3, r'''    <p>(a) \( r = 0.625 \) m, Länge des Zylinders: \( 4.5 - 1.25 = 3.25 \) m. Die zwei Halbkugeln geben eine ganze Kugel.</p>
+    <p>\( V = \pi \cdot 0.625^2 \cdot 3.25 + \tfrac{4}{3}\pi \cdot 0.625^3 \approx 3.988 + 1.023 \approx 5.01\ \text{m}^3 \)</p>
+    <p>(b) \( 0.85 \cdot V \approx 4.259\ \text{m}^3 \), das sind rund 4260 Liter.</p>
+    <p>(c) \( O = 2\pi \cdot 0.625 \cdot 3.25 + 4\pi \cdot 0.625^2 \approx 17.67\ \text{m}^2 \)</p>
+    <p>\( 2 \cdot 17.67 : 8 \approx 4.4 \) Liter</p>''')
+    + loes(4, r'''    <p>(a) \( k = \tfrac{6371}{3390} \approx 1.879 \), \( k^3 \approx 6.64 \)</p>
+    <p>(b) Masse = Dichte mal Volumen: \( 6.64 \cdot \tfrac{5.51}{3.93} \approx 9.31 \). Die Erde ist gut neunmal so schwer.</p>
+    <p>(c) \( O = 4\pi \cdot 3390^2 \approx 144\ \text{Mio. km}^2 \). Der Mars hat fast gleich viel Oberfläche wie die Erde Land.</p>''')
+    + loes(5, r'''    <p>(a) Der Schnittkreis hat den Radius \( a = 15 \) m, und der Mittelpunkt der Kugel liegt \( r - 9 \) unter ihm:</p>
+    <p>\( r^2 = 15^2 + (r - 9)^2 \)</p>
+    <p>\( 0 = 225 - 18r + 81 \), also \( r = \tfrac{306}{18} = 17 \) m</p>
+    <p>(b) \( V = \tfrac{\pi \cdot 9^2}{3}(3 \cdot 17 - 9) = 1134\pi \approx 3563\ \text{m}^3 \)</p>
+    <p>(c) \( A = 2\pi \cdot 17 \cdot 9 = 306\pi \approx 961.3\ \text{m}^2 \); \( 961.3 \cdot 6 \approx 5768\ \text{kg} \approx 5.8 \) Tonnen</p>''')
+    + loes(6, r'''    <p>(a) Mantellinie: \( m = \sqrt{8^2 + 15^2} = 17 \) cm. Der Radius zum Berührungspunkt steht senkrecht auf der Mantellinie. Das
+    Dreieck aus Spitze, Kugelmittelpunkt und Berührungspunkt ist ähnlich zum halben Achsenschnitt:</p>
+    <p>\( \dfrac{\rho}{15 - \rho} = \dfrac{8}{17} \)</p>
+    <p>\( 17\rho = 120 - 8\rho \), also \( \rho = \tfrac{120}{25} = 4.8 \) cm</p>
+    <p>(b) Schachtel: \( \tfrac{1}{3}\pi \cdot 8^2 \cdot 15 = 320\pi \). Kugel: \( \tfrac{4}{3}\pi \cdot 4.8^3 = 147.456\pi \).
+    Leer bleiben \( 1 - \tfrac{147.456}{320} \approx 53.9\ \% \).</p>
+    <p>(c) Zerlege die Schachtel in dünne Pyramiden mit der Spitze im Kugelmittelpunkt und den Grundflächen auf Boden und Mantel.
+    Alle haben die Höhe \(\rho\), weil die Kugel Boden und Mantel berührt. Zusammen ist \( V = \tfrac{1}{3} \cdot O \cdot \rho \).</p>
+    <p>\( O = \pi \cdot 8 \cdot (8 + 17) = 200\pi \), also \( \rho = \dfrac{3 \cdot 320\pi}{200\pi} = 4.8 \) cm ✓</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
