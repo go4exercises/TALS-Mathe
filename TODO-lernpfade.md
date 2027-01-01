@@ -73,8 +73,12 @@ Begründungen, unklare Aufträge), dazu 13 Verständnisfragen im falschen Abschn
   **Für die übrigen Seiten merken:** auch Merksätze, Fehlermeldungen, Druckseiten und die Transkripte der Clips lesen lassen; nach Aussagen mit «jede», «immer», «nie»
   suchen; prüfen, ob eine Aufgabe nur ein Beispiel der Seite wiederholt.
   **Falle:** `build_print_s3.py` und `build_print_g4.py` nicht laufen lassen, sie bauen noch fremde Hosts ein. Druckseite und Skript gleich ändern.
-- [ ] **Übrige Themenseiten** (insgesamt 47 Seiten mit rund 330 nummerierten Aufgaben und 205 Mini-Checks), kapitelweise. **Zurückgestellt**
-  (Auftraggeber, 31.12.2026): erst wieder aufnehmen, wenn er es sagt.
+- [x] **Alle Themenseiten geprüft** (47, 01.01.2027, Auftraggeber hob die Zurückstellung auf; Auftrag `../todo-pruefauftrag-themenseite.md`): je Seite ein
+  frischer Agent, Aufgaben blind gelöst, Vergleich mit Lehrplan und Prüfungsanforderungen, Kontrolle und voller Pre-Flight, ein Commit je Seite
+  (`git log --grep "geprüft:"`). **Falsche Resultate waren selten.** Behoben: falsche oder unvollständige Begründungen und Voraussetzungen, fehlende
+  Aufgabentypen, Aufgaben, die nur ein Beispiel wiederholten, eigene Zahlen auf Seite und Druckblättern, Eingabefelder (Einheiten, Brüche, Komma), Anzeigen am Handy. In «Teste dich
+  selbst» und Aufgabenserie beginnen die Lösungen überall auf einer neuen Seite, Platz zum Schreiben haben alle ausser GF 4.2 (dort steht «auf einem separaten Blatt»). Berichte je Seite in `_intern/` (nicht im Repo).
+  **Offen:** Entscheide und Befunde ausserhalb der Themenseiten, siehe `TODO.md`, «Prüfung der Themenseiten».
 - [ ] **Prüfaufgaben der Matrix dauerhaft absichern** (291): je Aufgabe ein Feld `pruefung` wie im Lernpfad, nachgerechnet im Pre-Flight.
   Begründungs- und Zeichenaufgaben gehen so nicht; sie werden gezählt und bleiben beim unabhängigen Prüfer.
   Vorlage in Physik (nur lesen): `verify_kompetenzen.py` und `kompetenzen_pruefung.py`. Dort stehen die Rechnungen in einer eigenen Datei, nur aus

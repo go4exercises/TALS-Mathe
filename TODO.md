@@ -1685,9 +1685,9 @@ bräuchten neuen Ton; Stille nur in den neu vertonten Szenen gekürzt; Bewertung
 - [ ] Neu gesprochen: `ohne-rechner` «Zehnerlogarithmus», «Einschachteln», «Merke»; `produkt` «Kein Gesetz für Summen»; `kontrolle-basiswechsel` Frage 1 (Whisper hatte «von 12 durch von 12 … 1,4» gehört; nach der Neuaufnahme «… von 5 … 1,54»); `kontrolle-exponent` neue Frage 5; einzelne Rückmeldungen in `kontrolle-potenz` und `kontrolle-produkt`.
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 
-### Themenseite s1-3 (gemeldet, nicht geändert)
-- [ ] Die Logarithmengesetze stehen «für \(a, u, v \in \mathbb{R}^+\)» ohne \(a \neq 1\).
-- [ ] Der Themenseiten-Clip verwendet «Argument» ohne Einführung.
+### Themenseite s1-3 (gemeldet, behoben 01.01.2027)
+- [x] Die Logarithmengesetze stehen «für \(a, u, v \in \mathbb{R}^+\)» ohne \(a \neq 1\).
+- [x] Der Themenseiten-Clip verwendet «Argument» ohne Einführung.
 
 ## Notation der Definitionsmenge in Leitprogrammen (26.12.2026) — zu bestätigen
 
@@ -2246,3 +2246,32 @@ Umgesetzt in `scripts/build-clips.py` (Fragekasten unter 600 px Bühnenbreite in
 - [ ] Am echten Handy ansehen (gemessen nur in Chromium mit Touch-Emulation). Nach einer falschen Antwort rollt der Kasten zur Rückmeldung; die Kopfzeile ist dann oben angeschnitten.
 - [x] Altlasten, die der Fall K meldete — **behoben 28.12.2026 im Abspieler, ohne neuen Ton**: Der Kasten strafft bei Platznot die Abstände und rückt so weit hoch, dass auch die längste Rückmeldung in der Bühne bleibt (144 Fragen in 77 Clips waren betroffen). Bei 14 Fragen in 9 Clips verdeckte er die linke Hälfte einer Figur in Bühnenbreite (darunter das nicht antippbare Ziel in `g1-2-lp-kontrolle-vorzeichen` Frage 3 und `s3-5-lp-kontrolle-parameter` Frage 4); dort steht er jetzt mit `"kasten": "oben"` über dem Bild. `pruef-fragen --kasten` über alle 222 Clips: K und K2 grün. Bildpunkte unter dem Kasten bei allen 1102 Fragen gemessen: nichts verdeckt.
 - [x] Die eigenen Kastenprüfer `scripts/lp/<name>/kasten.mjs` (geraden-im-raum, kugel, prismen-zylinder, pyramiden-kegel-stuempfe), abgelöst durch K/K2 — gelöscht 28.12.2026.
+
+## Prüfung der Themenseiten (01.01.2027): Befunde ausserhalb der Themenseiten
+
+Alle 47 Themenseiten sind geprüft und behoben (`git log --grep "geprüft:"`). Was dabei an Clips, Leitprogrammen und Skripten auffiel,
+steht hier; geändert ist davon nichts. Entscheide des Auftraggebers stehen im Schlussbericht.
+
+### HOCH
+- [ ] `clips/s4-1-anim-schraegbild`: sichtbare Kanten sind gestrichelt. Neu aufnehmen.
+- [ ] `clips/bilder/g2-2b-velo-1.jpg` bis `-3.jpg`: Zuhause und Schule vertauscht. Neu aufnehmen.
+- [ ] `HEAD` in `scripts/build_print_s3.py` und `scripts/build_print_g4.py` lädt Google Fonts und jsDelivr. Auf die lokalen Dateien umstellen;
+  bis dahin die Skripte nicht ausführen und nicht importieren.
+
+### MITTEL
+- [ ] Widgets und Clips, die gemeinsam andere Zahlen erhalten sollen (Clip neu vertonen): SP 1.2 Zehnerpotenzen, SP 2.1 Mischformen, SP 2.2a Scheinlösungen,
+  SP 2.2b (Einstieg, drei Gleichungen, A1), SP 3.2a Ballon, SP 3.2b Wurzelgleichung, SP 3.3 Schachtel und Nullstellen, SP 3.4a und 3.4b Bakterienkultur.
+- [ ] Clips, ungenaue Aussage: `g2-3-anim-bueschel` (Büschel für Parallelen), Merkmalstyp (Notenabstände), `g5-2a-anim-stativ` (drei Punkte ohne «nicht auf einer
+  Geraden»), `g5-2d-anim-schattenwurf` (Merksatz), 5.2b Vieleck («ohne Trigonometrie»), `g4-3-modus` und Quartil.
+- [ ] Clips, «=» vor gerundetem Wert: `g5-1-anim-visualisierer` Z. 156, `g5-3-winkel-bestimmen`, 5.2b Drachen, Sehnen- und Tangentenviereck.
+- [ ] Clips, Bezeichnung anders als auf der Seite: GF 3.3 (d, e statt u, v), «Exponentialfunktionen» (a, b statt k, a), `s4-2b-pyramide-kegel` (s statt m).
+- [ ] `leitprogramme/einheitskreis.html` Z. 929: Link `#umkehr` → `#spezielle-winkel`. `leitprogramme/potenz-wurzel-bruchgleichungen.html` Z. 1109 und 1317:
+  `#theorie` → `#typen`. `scripts/lp/ebenen-im-raum/seite.py` Z. 483: `#theorie` → `#darstellungen`. Die alten Ziele existieren, liegen aber im falschen Abschnitt.
+
+### NIEDRIG
+- [ ] Animationsclips mit alten Bildern (Zahlen stimmen): `g5-3-anim-aehnlichkeit`, GF 5.4 Animation 3, `s3-2a-anim-*`, `s3-2b-anim-*`, SP 3.4b, 3.5, 4.2a, 4.3a bis 4.3d.
+- [ ] Veraltete Kommentare: `scripts/lp/kreis-kreisteile/seite.py` Z. 491, `scripts/lp/einheitskreis/seite.py` Z. 560, `scripts/lp/trigonometrische-gleichungen/clips.py`
+  Z. 819, `leitprogramme/aehnlichkeit.html` ab Z. 659, `dreiecke.html` Z. 642, `exp-log-gleichungen.html` Z. 614, `funktionen-transformationen.html` um Z. 624.
+- [ ] `formelauszug.html` (rund 45 Dateien unter `downloads/`) ist nirgends verlinkt: entfernen oder verlinken.
+- [ ] `style.css`: abgesetzte Formeln mit Index im Nenner sind bei 1280 px unten rund 1 px beschnitten.
+

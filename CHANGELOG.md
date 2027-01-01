@@ -112,6 +112,23 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ---
 
+## [2.0] — 1. Januar 2027 · Alle 47 Themenseiten geprüft
+
+Jede Themenseite wurde blind gelöst, mit Lehrplan und Prüfungsanforderungen verglichen, nachgerechnet und überarbeitet.
+
+### Behoben
+
+- **Fachinhalt:** ungenaue oder fehlende Begründungen und Voraussetzungen, einzelne falsche Aussagen und Auswahlantworten, Massstab und
+  verdeckte Kanten in Animationen. Die Einzelheiten stehen in der Git-Geschichte (`git log --grep "geprüft:"`).
+- **Eingabefelder:** Viele lesen jetzt auch Komma, Brüche und Einheiten und geben einen Hinweis zur Aufgabe statt nur «falsch».
+- **Notation:** Lösungsmengen im Schwerpunktfach einheitlich mit \(\mathbb{L}\).
+
+### Hinzugefügt
+
+- **Fehlende Aufgabentypen** als Beispiele und Aufgaben, auf vielen Seiten mit einer Vertiefungsaufgabe.
+- **Druckseiten:** «Teste dich selbst» und Aufgabenserie überarbeitet, mit Platz zum Schreiben (ausser GF 4.2) und Lösungen auf einer neuen Seite;
+  Handout und Karteikarten nachgeführt.
+
 ## [2.0] — 28. Dezember 2026 · Clip-Bibliothek nachgeführt, zwei Korrekturen
 
 ### Behoben
