@@ -35,20 +35,19 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Wurzelfunktion</div>
-    <p>Eine Funktion \( f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+ \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = \sqrt[n]{x} = x^{\frac{1}{n}}, \qquad n \in \mathbb{N}^* \]
-    <p>heisst <strong>Wurzelfunktion</strong> mit Wurzelexponent \(n\).</p>
+    <p><strong>Wurzelfunktionen</strong> sind die Funktionen \( f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+ \) mit</p>
+    \[ f(x) = \sqrt[n]{x} = x^{\frac{1}{n}}, \qquad n \in \mathbb{N}^* \]
+    <p>Die Zahl \(n\) heisst Wurzelexponent. Für alle \( x \geq 0 \) gilt \( \sqrt[n]{x^n} = x \) und
+    \( (\sqrt[n]{x})^n = x \).</p>
   </div>
-
-  <p>Wegen \( a^{1/n} = \sqrt[n]{a} \) sind Wurzelfunktionen Potenzfunktionen mit rationalen
-  Exponenten der Form \( \tfrac{1}{n} \).</p>
 
   <h2>2. Wurzelfunktion als Umkehrfunktion</h2>
   <div class="block block-def">
-    <div class="block-titel">📘 Umkehrbeziehung</div>
-    \[ f:\; y = x^n \;\Longrightarrow\; x = \sqrt[n]{y} \;\Longrightarrow\; f^{-1}:\; y = \sqrt[n]{x} \]
+    <div class="block-titel">📘 Umkehrbeziehung auf \( \mathbb{R}_0^+ \)</div>
+    \[ f(x) = x^n \;\Longrightarrow\; f^{-1}(x) = \sqrt[n]{x} \]
     <p>Der Graph von \( f^{-1} \) entsteht durch <strong>Spiegelung an der Winkelhalbierenden</strong>
-    \( y = x \): Jeder Punkt \( (a \mid b) \) wird zu \( (b \mid a) \).</p>
+    \( y = x \): Jeder Punkt \( (a \mid b) \) wird zu \( (b \mid a) \). Achtung: \( f^{-1} \) ist nicht
+    der Kehrwert \( \tfrac{1}{f} \).</p>
   </div>
 
   <h3>Umkehrbarkeit der Potenzfunktionen</h3>
@@ -56,63 +55,72 @@ MathJax = {
     <thead><tr><th>Exponent</th><th>Umkehrbarkeit</th><th>Umkehrfunktion</th></tr></thead>
     <tbody>
       <tr><td class="li">gerade (z.B. \( x^2 \))</td>
-          <td class="li">nur nach Einschränkung auf \( \mathbb{R}_0^+ \) (rechter Ast)</td>
-          <td>\( y = \sqrt{x} \); linker Ast: \( y = -\sqrt{x} \)</td></tr>
+          <td class="li">nur auf einem Ast</td>
+          <td>rechter Ast: \( y = \sqrt{x} \), linker Ast: \( y = -\sqrt{x} \)</td></tr>
       <tr><td class="li">ungerade (z.B. \( x^3 \))</td>
-          <td class="li">auf ganz \( \mathbb{R} \) umkehrbar</td>
+          <td class="li">auf ganz \( \mathbb{R} \)</td>
           <td>\( y = \sqrt[3]{x} \)</td></tr>
+      <tr><td class="li">negativ (z.B. \( x^{-2} \))</td>
+          <td class="li">auf \( \mathbb{R}^+ \) immer</td>
+          <td>\( y = x^{-1/2} = \tfrac{1}{\sqrt{x}} \)</td></tr>
     </tbody>
   </table>
-  <p>Es ist sinnvoll, die Umkehrbarkeit aller Potenzfunktionen einheitlich auf
-  \( D = \mathbb{R}_0^+ \) zu beschränken.</p>
+  <p><strong>Vereinbarung:</strong> Wir verwenden auch die ungeraden Wurzeln nur für Radikanden
+  \( \geq 0 \). Mathematisch wäre zum Beispiel \( \sqrt[3]{-8} = -2 \) möglich.</p>
+
+  <h3>Umkehrfunktion berechnen</h3>
+  <p><strong>1.</strong> \(D\) und \(W\) von \(f\) bestimmen, wenn nötig \(D\) auf einen Ast einschränken.
+  <strong>2.</strong> Nach \(x\) auflösen, \(D\) entscheidet über das Vorzeichen der Wurzel.
+  <strong>3.</strong> \(x\) und \(y\) tauschen. Auch die Mengen tauschen:
+  \( D_{f^{-1}} = W_f \) und \( W_{f^{-1}} = D_f \).</p>
+  <div class="block block-bsp">
+    <div class="block-titel">🟢 Beispiel</div>
+    <p>\( f(x) = (x-3)^2 - 2 \) mit \( D_f = \,]{-\infty};\, 3] \), also linker Ast und \( W_f = [-2;\, +\infty[ \).
+    Auflösen: \( (x-3)^2 = y + 2 \), wegen \( x \leq 3 \) ist \( x - 3 = -\sqrt{y+2} \).</p>
+    \[ f^{-1}(x) = 3 - \sqrt{x+2}, \qquad D_{f^{-1}} = [-2;\, +\infty[\,, \qquad W_{f^{-1}} = \,]{-\infty};\, 3] \]
+  </div>
 
   <h2>3. Eigenschaften</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Eigenschaften</th><th>\( y = \sqrt[n]{x} = x^{1/n} \), \( n \in \mathbb{N}^* \)</th></tr></thead>
     <tbody>
-      <tr><td class="li">Definitionsmenge</td><td>\( D = \mathbb{R}_0^+ \)</td></tr>
-      <tr><td class="li">Wertemenge</td><td>\( W = \mathbb{R}_0^+ \)</td></tr>
+      <tr><td class="li">Definitions- und Wertemenge</td><td>\( D = W = \mathbb{R}_0^+ \)</td></tr>
       <tr><td class="li">Gemeinsame Punkte</td><td>\( (0 \mid 0) \) und \( (1 \mid 1) \)</td></tr>
-      <tr><td class="li">Ordinatenabschnitt</td><td>\( y_0 = 0 \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>\( x_0 = 0 \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td>—</td></tr>
+      <tr><td class="li">Ordinatenabschnitt, Nullstelle</td><td>\( y_0 = 0 \), \( x_0 = 0 \)</td></tr>
+      <tr><td class="li">Symmetrie</td><td class="li">keine, denn \(D\) enthält nur \( x \geq 0 \)</td></tr>
     </tbody>
   </table>
-  <p>Zwischen \(0\) und \(1\) liegt die höhere Wurzel über der niedrigeren; rechts von \(1\) ist es
-  umgekehrt. Alle Kurven steigen — je grösser \(x\), desto flacher.</p>
+  <p>Zwischen \(0\) und \(1\) liegt die Kurve mit dem grösseren \(n\) oben, rechts von \(1\) unten.
+  Alle Kurven steigen und werden für \( n \geq 2 \) immer flacher.</p>
 
   <h2>4. Transformationen</h2>
-  <p>Ausgangsfunktion \( y = \sqrt[n]{x} \), Bildfunktion \( y = a \cdot \sqrt[n]{x-u} + v \):</p>
+  <p>Aus \( y = \sqrt[n]{x} \) wird \( y = a \cdot \sqrt[n]{x-u} + v \). Zuerst wirkt \(a\), danach wird verschoben:</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
-      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung; neuer Definitionsbereich \( D = [u;\, +\infty[ \)</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung</td></tr>
-      <tr><td>\(|a|\)</td><td class="li">Streckung/Stauchung in \(y\)-Richtung</td></tr>
-      <tr><td>\(a < 0\)</td><td class="li">Spiegelung an der \(x\)-Achse (Kurve fällt)</td></tr>
+      <tr><td>\(|a|\)</td><td class="li">Streckung oder Stauchung in \(y\)-Richtung</td></tr>
+      <tr><td>\(a &lt; 0\)</td><td class="li">Spiegelung an der \(x\)-Achse: Kurve fällt, \( W = \,]{-\infty};\, v] \)</td></tr>
+      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung, neue Definitionsmenge \( D = [u;\, +\infty[ \)</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung, für \( a &gt; 0 \) ist \( W = [v;\, +\infty[ \)</td></tr>
     </tbody>
   </table>
-  <p>Der <strong>Startpunkt</strong> der Kurve liegt bei \( (u \mid v) \).</p>
+  <p>Der <strong>Startpunkt</strong> der Kurve liegt bei \( (u \mid v) \). Bei einem anderen Radikanden
+  die Ungleichung lösen: \( y = \sqrt{6-2x} \) verlangt \( 6 - 2x \geq 0 \), also \( x \leq 3 \). Die Kurve läuft
+  von \( (3 \mid 0) \) nach links.</p>
 
   <h2>5. Wurzelgleichungen</h2>
   <div class="block block-def">
-    <div class="block-titel">📘 Grafische Lösung</div>
-    <p>Beide Seiten der Gleichung als Funktionsterme auffassen und die Graphen zeichnen. Die
-    \(x\)-Koordinate des Schnittpunkts liefert die Lösung (näherungsweise ablesen, algebraisch
-    kontrollieren).</p>
+    <div class="block-titel">📘 Grafisch und algebraisch</div>
+    <p><strong>Grafisch:</strong> Zu jeder Seite der Gleichung den Graphen zeichnen. Die \(x\)-Koordinate
+    eines Schnittpunkts ist eine Lösung. <strong>Algebraisch:</strong> Wurzel allein stellen, beide Seiten
+    hoch \(n\), auflösen, Probe.</p>
   </div>
   <div class="block block-fehler">
     <div class="block-titel">⚠ Zwei Stolpersteine</div>
-    <p><strong>1.</strong> Wurzelwerte sind nie negativ: \( \sqrt{\dots} = c \) mit \( c < 0 \) hat
-    keine Lösung. <strong>2.</strong> Quadrieren ist keine Äquivalenzumformung — Scheinlösungen sind
-    möglich. Nach dem Lösen immer die <strong>Probe</strong> in der Ausgangsgleichung machen.</p>
-  </div>
-
-  <div class="block block-merksatz">
-    <div class="block-titel">⭐ Merksatz</div>
-    <p>Die Wurzelfunktion \( y = \sqrt[n]{x} \) ist die <strong>Umkehrfunktion</strong> der
-    Potenzfunktion \( y = x^n \) auf \( \mathbb{R}_0^+ \) — ihr Graph ist deren Spiegelbild an der
-    Winkelhalbierenden \( y = x \).</p>
+    <p><strong>1.</strong> Wurzelwerte sind nie negativ: Steht die Wurzel allein und auf der anderen Seite
+    eine negative Zahl, gibt es keine Lösung. <strong>2.</strong> Quadrieren ist im Allgemeinen keine
+    Äquivalenzumformung, es können Scheinlösungen entstehen. Darum immer die <strong>Probe</strong> in der
+    Ausgangsgleichung machen. Die Definitionsmenge allein genügt nicht.</p>
   </div>
 
   <footer class="doc-fuss">

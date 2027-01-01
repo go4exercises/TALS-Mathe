@@ -1380,14 +1380,14 @@ D_HANDOUT = r'''
 
   <div class="block block-def">
     <div class="block-titel">📘 Exponentialfunktion</div>
-    <p>Eine Funktion \( f : \mathbb{R} \longrightarrow \mathbb{R}^+ \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = a^x, \qquad a \in \mathbb{R}^+,\quad a \neq 1 \]
-    <p>heisst <strong>Exponentialfunktion</strong> mit der Basis \(a\). Die Variable steht im
-    <strong>Exponenten</strong>.</p>
+    <p>Ist \(a\) eine positive Zahl und \( a \neq 1 \), dann heisst</p>
+    \[ f : \mathbb{R} \longrightarrow \mathbb{R}^+, \qquad f(x) = a^x \]
+    <p><strong>Exponentialfunktion</strong> zur Basis \(a\). Die Variable steht im <strong>Exponenten</strong>.
+    Auch \( y = k \cdot a^x \) mit \( k \neq 0 \) nennt man Exponentialfunktion, \(k\) ist der Startwert (Wert bei \( x = 0 \)).</p>
   </div>
 
-  <p><strong>Ausgeschlossene Basen:</strong> \(a = 1\) ergäbe die konstante Funktion \(y = 1\);
-  Basen \(a \leq 0\) sind nicht für alle reellen Exponenten definiert.</p>
+  <p><strong>Ausgeschlossene Basen:</strong> Für \(a = 1\) ergäbe sich die konstante Funktion \(y = 1\). Für
+  \(a \leq 0\) wäre \(a^x\) nicht für jedes reelle \(x\) definiert, zum Beispiel \( (-2)^{1/2} \) oder \( 0^{-1} \).</p>
 
   <h2>2. Eigenschaften</h2>
   <table class="ftb-tabelle">
@@ -1396,12 +1396,12 @@ D_HANDOUT = r'''
       <tr><td class="li">Definitionsmenge</td><td colspan="2">\( D = \mathbb{R} \)</td></tr>
       <tr><td class="li">Wertemenge</td><td colspan="2">\( W = \mathbb{R}^+ \)</td></tr>
       <tr><td class="li">Gemeinsamer Punkt</td><td colspan="2">\( (0 \mid 1) \), denn \( a^0 = 1 \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td colspan="2">—</td></tr>
-      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): steigend (Wachstum)</td><td class="li">\( a < 1 \): fallend (Zerfall)</td></tr>
-      <tr><td class="li">Asymptote</td><td colspan="2">\(x\)-Achse (\( y = 0 \))</td></tr>
+      <tr><td class="li">Nullstellen</td><td colspan="2">keine, denn \( a^x > 0 \)</td></tr>
+      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): streng steigend (Wachstum)</td><td class="li">\( 0 < a < 1 \): streng fallend (Zerfall)</td></tr>
+      <tr><td class="li">Asymptote</td><td class="li">\(x\)-Achse (\( y = 0 \)), links</td><td class="li">\(x\)-Achse (\( y = 0 \)), rechts</td></tr>
     </tbody>
   </table>
-  <p>Spiegelung an der \(y\)-Achse wechselt zwischen Wachstum und Zerfall:
+  <p>Ersetzt man \(x\) durch \(-x\), wird der Graph an der \(y\)-Achse gespiegelt, aus Wachstum wird Zerfall:
   \( a^{-x} = \left(\tfrac{1}{a}\right)^{x} \).</p>
 
   <h2>3. Transformationen</h2>
@@ -1410,37 +1410,54 @@ D_HANDOUT = r'''
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
       <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung (nach rechts für \(u > 0\))</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung — die Asymptote wandert mit zu \( y = v \)</td></tr>
-      <tr><td>\(|k|\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(|k| < 1\)) in \(y\)-Richtung</td></tr>
-      <tr><td>\(k < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung, die Asymptote wandert mit zu \( y = v \)</td></tr>
+      <tr><td>\(k\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(0 < |k| < 1\)) in \(y\)-Richtung mit dem Faktor \(|k|\)</td></tr>
+      <tr><td>\(k < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse, der Graph liegt unter der Asymptote</td></tr>
     </tbody>
   </table>
 
   <h2>4. Zwei Besonderheiten</h2>
-  <p><strong>Streckung in \(x\) = Basiswechsel:</strong>
+  <p><strong>Streckung in \(x\)-Richtung ist ein Basiswechsel:</strong>
   \( a^{b \cdot x} = \left(a^b\right)^x = c^x \) mit \( c = a^b \).</p>
-  <p><strong>Streckung in \(y\) = Verschiebung in \(x\):</strong>
-  \( a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x \). Die Graphen von \( k \cdot a^x \) und
-  \( a^{x-u} \) sind identisch, wenn \( k \cdot a^u = 1 \), d.h. \( u = -\log_a k \).</p>
+  <p><strong>Streckung in \(y\)-Richtung und Verschiebung in \(x\)-Richtung führen zum selben Graphen</strong>, wenn der
+  Faktor \(k\) positiv ist: \( a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x \) mit \( k \cdot a^u = 1 \), also \( u = -\log_a k \).</p>
 
   <h2>5. Die natürliche Exponentialfunktion</h2>
   <div class="block block-def">
     <div class="block-titel">📘 e-Funktion</div>
-    <p>Exponentialfunktion mit der irrationalen Basis \( e \approx 2.71828 \) (Eulersche Zahl):
-    \( y = e^x \). Jede Exponentialfunktion lässt sich mit Basis \(e\) schreiben:</p>
-    \[ a^x = e^{b \cdot x} \qquad \text{mit } b = \ln a \]
+    <p>Die Eulersche Zahl \( e \approx 2.71828 \) ist irrational. Die Funktion \( y = e^x \) heisst natürliche
+    Exponentialfunktion. Jede andere Basis lässt sich in \(e\) umrechnen und umgekehrt:</p>
+    \[ a^x = e^{b \cdot x} \quad \text{mit } b = \ln a \qquad\qquad e^{b \cdot x} = a^x \quad \text{mit } a = e^b \]
+    <p>Mit einer beliebigen Basis \(c\): \( a^x = c^{\,b \cdot x} \) mit \( b = \log_c a \).</p>
   </div>
 
-  <h2>6. Modellieren von Wachstum und Zerfall</h2>
-  <p>Startwert \(N_0\), pro Schritt Faktor \(a\): \( N(t) = N_0 \cdot a^t \). Prozentuale Änderung
-  um \(p\,\%\) pro Schritt: \( a = 1 \pm \tfrac{p}{100} \). Verdopplung alle \(T\) Schritte:
-  \( N(t) = N_0 \cdot 2^{t/T} \); Halbierung alle \(T\) Schritte: \( N(t) = N_0 \cdot 0.5^{\,t/T} \).</p>
+  <h2>6. Wachstum und Zerfall</h2>
+  <p>Startwert \(N_0\), Faktor \(a\) pro Zeiteinheit: \( N(t) = N_0 \cdot a^t \).</p>
+  <table class="ftb-tabelle">
+    <thead><tr><th>Bekannt ist …</th><th>Faktor oder Funktion</th></tr></thead>
+    <tbody>
+      <tr><td class="li">Zunahme bzw. Abnahme um \(p\,\%\) pro Zeiteinheit</td><td>\( a = 1 + \tfrac{p}{100} \) bzw. \( a = 1 - \tfrac{p}{100} \)</td></tr>
+      <tr><td class="li">Verdopplungszeit \(T\)</td><td>\( N(t) = N_0 \cdot 2^{t/T} \)</td></tr>
+      <tr><td class="li">Halbwertszeit \(T\)</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T} \)</td></tr>
+      <tr><td class="li">Faktor \(q\) in der Zeit \(T\)</td><td>\( N(t) = N_0 \cdot q^{\,t/T} \)</td></tr>
+    </tbody>
+  </table>
+  <p>Halbwertszeit aus dem Faktor: \( T = \dfrac{\ln 0.5}{\ln a} \), Verdopplungszeit: \( T = \dfrac{\ln 2}{\ln a} \).
+  Beide hängen nicht vom Startwert ab.</p>
+
+  <h2>7. Sättigung</h2>
+  <div class="block block-def">
+    <div class="block-titel">📘 Beschränktes Wachstum</div>
+    <p>Der <strong>Abstand</strong> zum Sättigungswert \(S\) nimmt exponentiell ab (\(A = f(0)\) ist der Startwert):</p>
+    \[ f(t) = S - (S - A)\,e^{-kt}, \qquad k > 0 \]
+    <p>Die Gerade \( y = S \) ist horizontale Asymptote. Für \( A < S \) steigt die Kurve, für \( A > S \) fällt sie.</p>
+  </div>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Exponentialfunktionen wachsen mit konstantem <strong>Faktor</strong> pro Schritt — nicht mit
-    konstantem Summand. Alle Kurven laufen durch \( (0 \mid 1) \), bleiben positiv und haben die
-    \(x\)-Achse als Asymptote. Die Basis entscheidet: \( a > 1 \) Wachstum, \( a < 1 \) Zerfall.</p>
+    <p>Bei Exponentialfunktionen ist der <strong>Faktor</strong> pro Schritt konstant, nicht der Zuwachs. Alle Kurven
+    \( y = a^x \) laufen durch \( (0 \mid 1) \), bleiben positiv und haben die \(x\)-Achse als Asymptote. Die Basis
+    entscheidet: \( a > 1 \) Wachstum, \( 0 < a < 1 \) Zerfall.</p>
   </div>
 '''
 
@@ -1449,13 +1466,15 @@ D_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Exponentialfunktion</td>
-          <td>\( y = f(x) = a^x, \quad a \in \mathbb{R}^+,\; a \neq 1 \)</td></tr>
+          <td>\( f(x) = a^x, \quad a > 0,\; a \neq 1 \)</td></tr>
       <tr><td class="li">Spiegelung an \(y\)-Achse</td>
           <td>\( a^{-x} = \dfrac{1}{a^x} = \left(\dfrac{1}{a}\right)^{x} \)</td></tr>
       <tr><td class="li">e-Funktion</td>
           <td>\( y = e^x, \quad e \approx 2.71828 \)</td></tr>
-      <tr><td class="li">Basiswechsel zu \(e\)</td>
-          <td>\( a^x = e^{b \cdot x} \quad \text{mit } b = \ln a \)</td></tr>
+      <tr><td class="li">Basiswechsel zu \(e\) und zurück</td>
+          <td>\( a^x = e^{b \cdot x} \quad \text{mit } b = \ln a, \quad a = e^b \)</td></tr>
+      <tr><td class="li">Basiswechsel zu \(c\)</td>
+          <td>\( a^x = c^{\,b \cdot x} \quad \text{mit } b = \log_c a \)</td></tr>
     </tbody>
   </table>
 
@@ -1467,7 +1486,7 @@ D_FORMELAUSZUG = r'''
       <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td></tr>
       <tr><td class="li">\(W\)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R}^+ \)</td></tr>
       <tr><td class="li">Gemeinsamer Punkt</td><td>\( (0 \mid 1) \)</td><td>\( (0 \mid 1) \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>—</td><td>—</td></tr>
+      <tr><td class="li">Nullstellen</td><td>keine</td><td>keine</td></tr>
       <tr><td class="li">Asymptote</td><td>\( y = 0 \) (links)</td><td>\( y = 0 \) (rechts)</td></tr>
     </tbody>
   </table>
@@ -1478,28 +1497,29 @@ D_FORMELAUSZUG = r'''
       <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = k \cdot a^{x-u} + v \)</td></tr>
       <tr><td class="li">Asymptote</td><td>\( y = v \)</td></tr>
       <tr><td class="li">Ordinatenabschnitt</td><td>\( y_0 = k \cdot a^{-u} + v \)</td></tr>
-      <tr><td class="li">Streckung in \(x\) = Basiswechsel</td><td>\( a^{b x} = (a^b)^x = c^x \)</td></tr>
-      <tr><td class="li">Streckung in \(y\) = Verschiebung in \(x\)</td><td>\( a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x, \quad k \cdot a^u = 1 \)</td></tr>
+      <tr><td class="li">Streckung in \(x\)-Richtung als Basiswechsel</td><td>\( a^{b x} = (a^b)^x = c^x \)</td></tr>
+      <tr><td class="li">Streckung in \(y\)-Richtung und Verschiebung in \(x\)-Richtung: gleicher Graph</td><td>\( k \cdot a^x = a^{x-u}, \quad u = -\log_a k \quad (k > 0) \)</td></tr>
     </tbody>
   </table>
 
-  <h2>4. Nullstellen von \( k \cdot a^x + v = 0 \)</h2>
+  <h2>4. Nullstellen von \( y = k \cdot a^x + v \)</h2>
   \[ a^x = -\frac{v}{k} \]
   <table class="ftb-tabelle">
-    <thead><tr><th>rechte Seite</th><th>Lösungen</th></tr></thead>
+    <thead><tr><th>rechte Seite</th><th>Nullstellen</th></tr></thead>
     <tbody>
       <tr><td>\( > 0 \)</td><td>genau eine: \( x_0 = \log_a\left(-\tfrac{v}{k}\right) \)</td></tr>
-      <tr><td>\( \leq 0 \)</td><td class="li">keine — denn \( a^x > 0 \) für alle \(x\)</td></tr>
+      <tr><td>\( \leq 0 \)</td><td class="li">keine, denn \( a^x > 0 \) für alle \(x\)</td></tr>
     </tbody>
   </table>
 
-  <h2>5. Wachstums- und Zerfallsprozesse</h2>
+  <h2>5. Wachstum, Zerfall, Sättigung</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Grundform</td><td>\( N(t) = N_0 \cdot a^t \) (Startwert \(N_0\), Faktor \(a\) pro Schritt)</td></tr>
-      <tr><td class="li">Änderung um \(p\,\%\) pro Schritt</td><td>\( a = 1 \pm \dfrac{p}{100} \)</td></tr>
-      <tr><td class="li">Verdopplung alle \(T\) Schritte</td><td>\( N(t) = N_0 \cdot 2^{t/T} \)</td></tr>
-      <tr><td class="li">Halbierung alle \(T\) Schritte</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T} \)</td></tr>
+      <tr><td class="li" style="width:35%">Startwert \(N_0\), Faktor \(a\)</td><td>\( N(t) = N_0 \cdot a^t \)</td></tr>
+      <tr><td class="li">Änderung um \(p\,\%\) pro Zeiteinheit</td><td>\( a = 1 \pm \dfrac{p}{100} \)</td></tr>
+      <tr><td class="li">Verdopplungszeit \(T\)</td><td>\( N(t) = N_0 \cdot 2^{t/T}, \quad T = \dfrac{\ln 2}{\ln a} \)</td></tr>
+      <tr><td class="li">Halbwertszeit \(T\)</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T}, \quad T = \dfrac{\ln 0.5}{\ln a} \)</td></tr>
+      <tr><td class="li">Sättigung (Startwert \(A\), Sättigungswert \(S\))</td><td>\( f(t) = S - (S - A)\,e^{-kt}, \quad k > 0 \)</td></tr>
     </tbody>
   </table>
 
@@ -1507,167 +1527,216 @@ D_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <thead><tr><th>Gegeben</th><th>Vorgehen</th></tr></thead>
     <tbody>
-      <tr><td class="li">\( y = a^x \) durch \( P(x_1 \mid y_1) \)</td>
+      <tr><td class="li">\( y = a^x \) durch \( P(x_1 \mid y_1) \), \( x_1 \neq 0 \)</td>
           <td>\( a = y_1^{\,1/x_1} \)</td></tr>
       <tr><td class="li">\( y = k \cdot a^x \) durch \(P\) und \(Q\)</td>
           <td class="li">beide Punkte einsetzen, Gleichungen dividieren → \(a\), dann \(k\)</td></tr>
+      <tr><td class="li">Graph von \( y = k \cdot a^x + v \)</td>
+          <td class="li">Asymptote → \(v\), Punkt bei \( x = 0 \) → \(k\), zweiter Punkt → \(a\)</td></tr>
     </tbody>
   </table>
 '''
 
+D_LINS6 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 6 + '</div>'
+D_LINS8 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 8 + '</div>'
+D_LINS12 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 12 + '</div>'
+
+D_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
+D_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>17 Aufgaben, in jeder Gruppe ansteigend. Bearbeite alle in einem Zug, ohne in die Lösungen zu schauen. Diese
+    beginnen auf einer neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung, kein Taschenrechner.
+    <strong>Zeitvorgabe:</strong> ca. 65 Minuten.</p>
+  </div>
+'''
+
 D_TDS = (
-    A_TDS_INTRO
+    D_TDS_INTRO
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Ergänze die Lücken:</p>
     <div class="lueckentext">
-      Eine Exponentialfunktion hat die Form \( f(x) = \) <span class="lueck"></span>
-      &nbsp;mit&nbsp; \( a \in \) <span class="lueck"></span>.<br>
-      Für \( a > 1 \) beschreibt sie einen <span class="lueck"></span>sprozess,<br>
-      für \( 0 < a < 1 \) einen <span class="lueck"></span>sprozess.
+      Bei \( f(x) = a^x \) steht die Variable im <span class="lueck"></span>.<br>
+      Die Basis \(a\) ist positiv und nicht gleich <span class="lueck"></span>.<br>
+      \( a > 1 \) bedeutet <span class="lueck"></span>, \( 0 < a < 1 \) bedeutet <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Exponentialfunktionen erkennen', 1, r'''    <p>Welche der folgenden Funktionen sind Exponentialfunktionen? Kreuze an und begründe kurz:</p>
-    <p>(a) \( f(x) = 3 \cdot x^4 \) &nbsp;&nbsp; (b) \( g(x) = 2^x \) &nbsp;&nbsp;
-       (c) \( h(x) = 5^{1-x} \) &nbsp;&nbsp; (d) \( k(x) = x^2 + 2^x \)</p>
+    + aufg(2, 'Exponentialfunktionen erkennen', 2, r'''    <p>Welche Terme lassen sich in der Form \( k \cdot a^x \) schreiben? Kreuze an und gib \(k\) und \(a\) an.</p>
+    <p>☐ (a) \( 6 \cdot x^4 \) &nbsp;&nbsp; ☐ (b) \( 6 \cdot 4^x \) &nbsp;&nbsp; ☐ (c) \( 3^{-x} \) &nbsp;&nbsp;
+       ☐ (d) \( 7^{x+1} \) &nbsp;&nbsp; ☐ (e) \( 2^x + x \)</p>
+''' + LINS4)
+    + aufg(3, 'Steigend oder fallend?', 1, r'''    <p>Entscheide ohne zu zeichnen:</p>
+    <p>(a) \( y = 1.7^x \) &nbsp;&nbsp;&nbsp; (b) \( y = \left(\tfrac{3}{5}\right)^{x} \) &nbsp;&nbsp;&nbsp;
+       (c) \( y = 6^{-x} \) &nbsp;&nbsp;&nbsp; (d) \( y = -2^x \)</p>
 ''' + LINS)
-    + aufg(3, 'Steigend oder fallend?', 1, r'''    <p>Entscheide ohne zu zeichnen, ob die Kurve steigt oder fällt:</p>
-    <p>(a) \( y = 3^x \) &nbsp;&nbsp; (b) \( y = \left(\tfrac{1}{4}\right)^{x} \) &nbsp;&nbsp;
-       (c) \( y = 0.9^x \) &nbsp;&nbsp; (d) \( y = \left(\tfrac{5}{2}\right)^{x} \)</p>
+    + aufg(4, 'Gemeinsamer Punkt', 1, r'''    <p>(a) Warum gehen alle Graphen \( y = a^x \) durch denselben Punkt? &nbsp; (b) Durch welchen Punkt gehen alle
+    Graphen \( y = 7 \cdot a^x \)?</p>
 ''' + LINS)
-    + '  <div class="gruppe-titel">Eigenschaften</div>\n'
-    + aufg(4, 'Definitions- und Wertemenge', 2, r'''    <p>Gib \(D\) und \(W\) an:</p>
-    <p>(a) \( y = 2^x \) &nbsp;&nbsp;&nbsp; (b) \( y = 2^x - 4 \)</p>
+    + aufg(5, 'Funktionswerte', 2, r'''    <p>Berechne:</p>
+    <p>(a) \( 5 \cdot 2^x \) für \( x = 3 \) &nbsp;&nbsp;&nbsp; (b) \( \left(\tfrac{2}{3}\right)^{x} \) für \( x = -2 \)
+       &nbsp;&nbsp;&nbsp; (c) \( 16^x \) für \( x = -0.25 \)</p>
+''' + LINS4)
+    + '  <div class="gruppe-titel">Graphen und Transformationen</div>\n'
+    + aufg(6, 'Wertemenge und Asymptote', 2, r'''    <p>Gib die Asymptote und die Wertemenge an:</p>
+    <p>(a) \( y = 3^x + 2 \) &nbsp;&nbsp;&nbsp; (b) \( y = -4^x \) &nbsp;&nbsp;&nbsp; (c) \( y = 6 - 0.5^x \)</p>
+''' + LINS4)
+    + aufg(7, 'Gleichung der Bildfunktion', 2, r'''    <p>Gib die Gleichung an. Der Graph von \( y = 3^x \) wird</p>
+    <p>(a) um \(4\) nach rechts und um \(2\) nach oben verschoben,<br>
+       (b) an der \(x\)-Achse gespiegelt und danach um \(5\) nach unten verschoben.</p>
 ''' + LINS)
-    + aufg(5, 'Gemeinsamer Punkt', 1, r'''    <p>Durch welchen Punkt verlaufen <em>alle</em> Exponentialkurven \( y = a^x \)? Begründe.</p>
+    + aufg(8, 'Achsenschnittpunkte', 2, r'''    <p>Bestimme Asymptote, Ordinatenabschnitt und Nullstelle von \( y = 2 \cdot 5^x - 50 \).</p>
+''' + LINS4)
+    + aufg(9, 'Graph skizzieren', 2, r'''    <p>Skizziere \( y = 4 \cdot 0.5^x - 2 \) mit Asymptote und mindestens vier Punkten.</p>
+''' + b_raster(-3, 5, 1, -3, 7, 1, 'Leeres Raster, x von −3 bis 5, y von −3 bis 7', breite=62))
+    + aufg(10, 'Gleichung aus dem Graphen', 3, r'''    <p>Bestimme die Gleichung der Form \( y = k \cdot a^x + v \). Die markierten Punkte liegen auf Gitterpunkten, die
+    orange Linie ist die Asymptote.</p>
+''' + b_raster(-4, 3, 1, -4, 6, 1, 'Steigende Exponentialkurve mit Asymptote y = −3 durch die Punkte (0 | −1), (1 | 1) und (2 | 5)', breite=58,
+                 kurven=(('#b85c00', lambda x: -3, -4, 3, ()), ('#1a4f8a', lambda x: 2 * 2 ** x - 3, -4, 2.16, (0, 1, 2)))) + LINS4)
+    + '  <div class="gruppe-titel">Umformen und Parameter bestimmen</div>\n'
+    + aufg(11, 'Die Basis wechseln', 2, r'''    <p>Schreibe (a) und (b) in der Form \( a^x \), (c) mit der Basis \(e\) (exakt):</p>
+    <p>(a) \( 2^{-3x} \) &nbsp;&nbsp;&nbsp; (b) \( 25^{1.5x} \) &nbsp;&nbsp;&nbsp; (c) \( 6^x \)</p>
+''' + LINS4)
+    + aufg(12, 'Streckung durch Verschiebung ersetzen', 2, r'''    <p>Der Graph von \( g(x) = \tfrac{1}{16} \cdot 2^x \) entsteht aus dem Graphen von \( f(x) = 2^x \) auch durch eine
+    Verschiebung. Um wie viel und in welche Richtung?</p>
 ''' + LINS)
-    + aufg(6, 'Funktionswerte', 1, r'''    <p>Berechne ohne Taschenrechner:</p>
-    <p>(a) \( f(x) = 3 \cdot 2^x \): \( f(4) = \,? \) &nbsp;&nbsp;&nbsp;
-       (b) \( g(x) = \left(\tfrac{1}{3}\right)^{x} \): \( g(-2) = \,? \)</p>
+    + aufg(13, 'Basis aus einem Punkt', 2, r'''    <p>Der Graph von \( y = a^x \) geht durch \( P\left(-\tfrac{1}{2} \,\middle|\, \tfrac{3}{4}\right) \). Bestimme \(a\).</p>
 ''' + LINS)
-    + '  <div class="gruppe-titel">Transformationen</div>\n'
-    + aufg(7, 'Verschiebung', 2, r'''    <p>Der Graph von \( y = 2^x \) wird um \(3\) Einheiten nach links und \(1\) Einheit nach unten
-    verschoben. Gib die Gleichung der Bildfunktion an.</p>
+    + aufg(14, 'Faktor und Basis', 3, r'''    <p>Der Graph von \( y = k \cdot a^x \) geht durch \( P(1 \mid 10) \) und \( Q(4 \mid 1.25) \).
+    Bestimme \(a\) und \(k\).</p>
+''' + LINS4)
+    + '  <div class="gruppe-titel">Wachstum, Zerfall, Sättigung</div>\n'
+    + aufg(15, 'Faktor und Prozent', 1, r'''    <p>Gib den Faktor \(a\) an: &nbsp; (a) Zunahme um \(4.5\,\%\) &nbsp;&nbsp;&nbsp; (b) Abnahme um \(0.8\,\%\)</p>
+    <p>Gib die Änderung in Prozent an: &nbsp; (c) \( a = 1.3 \) &nbsp;&nbsp;&nbsp; (d) \( a = 0.65 \)</p>
 ''' + LINS)
-    + aufg(8, 'Asymptote und Nullstelle', 2, r'''    <p>Bestimme die horizontale Asymptote und die Nullstelle von \( y = 2^x - 8 \).</p>
-''' + LINS)
-    + aufg(9, 'In die Form \\( a^x \\) bringen', 2, r'''    <p>Schreibe \( f(x) = 5^{2x} \) in der Form \( f(x) = a^x \).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Parameter bestimmen</div>\n'
-    + aufg(10, 'Basis aus Punkt', 2, r'''    <p>Die Exponentialkurve \( y = a^x \) geht durch \( P(3 \mid 125) \). Bestimme \(a\).</p>
-''' + LINS)
-    + aufg(11, 'Faktor und Basis', 3, r'''    <p>Die Kurve \( y = k \cdot a^x \) geht durch \( P(0 \mid 4) \) und \( Q(3 \mid 32) \).
-    Bestimme \(k\) und \(a\).</p>
-''' + LINS)
-    + aufg(12, 'Streckung durch Verschiebung ersetzen', 3, r'''    <p>Zeige, dass \( g(x) = \tfrac{1}{9} \cdot 3^x \) eine verschobene Kopie von \( f(x) = 3^x \)
-    ist. Um wie viele Einheiten und in welche Richtung?</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p>\( f(x) = a^x \) mit \( a \in \mathbb{R}^+ \setminus \{1\} \). Für \( a > 1 \):
-    <strong>Wachstums</strong>prozess, für \( 0 < a < 1 \): <strong>Zerfalls</strong>prozess.</p>''')
-    + loes(2, r'''    <p>(a) nein — \(x\) steht in der Basis (Potenzfunktion) · (b) ja ·
-    (c) ja — \( 5^{1-x} = 5 \cdot \left(\tfrac{1}{5}\right)^{x} \) · (d) nein — Summe aus Potenz-
-    und Exponentialterm.</p>''')
-    + loes(3, r'''    <p>(a) steigend (\( a = 3 > 1 \)) · (b) fallend (\( a = \tfrac{1}{4} < 1 \)) ·
-    (c) fallend (\( a = 0.9 < 1 \)) · (d) steigend (\( a = \tfrac{5}{2} > 1 \)).</p>''')
-    + loes(4, r'''    <p>(a) \( D = \mathbb{R} \), \( W = \mathbb{R}^+ \) ·
-    (b) \( D = \mathbb{R} \), \( W = \{ y \mid y > -4 \} \) — die Verschiebung nimmt die
-    Wertemenge mit.</p>''')
-    + loes(5, r'''    <p>\( (0 \mid 1) \) — denn \( a^0 = 1 \) für jede zulässige Basis \(a\).</p>''')
-    + loes(6, r'''    <p>(a) \( f(4) = 3 \cdot 2^4 = 3 \cdot 16 = 48 \) ·
-    (b) \( g(-2) = \left(\tfrac{1}{3}\right)^{-2} = 3^2 = 9 \).</p>''')
-    + loes(7, r'''    \[ y = 2^{x+3} - 1 \]''')
-    + loes(8, r'''    <p>Asymptote \( y = -8 \) (Verschiebung um \(-8\)); Nullstelle: \( 2^x = 8 \Rightarrow x_0 = 3 \).</p>''')
-    + loes(9, r'''    <p>\( 5^{2x} = \left(5^2\right)^x = 25^x \) — also \( a = 25 \).</p>''')
-    + loes(10, r'''    <p>\( a^3 = 125 = 5^3 \;\Longrightarrow\; a = 5 \).</p>''')
-    + loes(11, r'''    <p>Aus \(P\): \( k \cdot a^0 = k = 4 \). Aus \(Q\): \( 4 \cdot a^3 = 32 \Rightarrow a^3 = 8
-    \Rightarrow a = 2 \). Also \( y = 4 \cdot 2^x \).</p>''')
-    + loes(12, r'''    <p>\( \tfrac{1}{9} = 3^{-2} \), also \( g(x) = 3^{-2} \cdot 3^x = 3^{x-2} \) —
-    Verschiebung um \(2\) Einheiten <strong>nach rechts</strong>.</p>''')
+    + aufg(16, 'Verdopplungszeit', 2, r'''    <p>Eine Grösse hat den Startwert \(80\) und verdoppelt sich alle \(3\) Tage.</p>
+    <p>(a) Gib \( N(t) \) an (\(t\) in Tagen). &nbsp; (b) Berechne \( N(12) \). &nbsp; (c) Wann ist der Wert \(640\)?</p>
+''' + LINS4)
+    + aufg(17, 'Sättigung ablesen', 3, r'''    <p>Eine Flüssigkeit kühlt ab: \( T(t) = 18 + 64 \cdot \left(\tfrac{1}{2}\right)^{t/10} \) (\(t\) in Minuten, \(T\) in °C).</p>
+    <p>(a) Wie gross sind Anfangstemperatur und Raumtemperatur? &nbsp; (b) Wie warm ist sie nach \(30\) Minuten?<br>
+       (c) Nach welcher Zeit sind es \(22\,°\text{C}\)?</p>
+''' + D_LINS6)
+    + D_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p>Exponenten; \(1\); Wachstum; Zerfall.</p>''')
+    + loes(2, r'''    <p>(a) nein, \(x\) steht in der Basis · (b) ja, \( k = 6 \), \( a = 4 \) ·
+    (c) ja, \( 3^{-x} = \left(\tfrac{1}{3}\right)^x \), also \( k = 1 \), \( a = \tfrac{1}{3} \) ·
+    (d) ja, \( 7^{x+1} = 7 \cdot 7^x \), also \( k = 7 \), \( a = 7 \) · (e) nein, der Summand \(x\) passt nicht.</p>''')
+    + loes(3, r'''    <p>(a) steigend, \( 1.7 > 1 \) · (b) fallend, \( \tfrac{3}{5} < 1 \) ·
+    (c) fallend, \( 6^{-x} = \left(\tfrac{1}{6}\right)^x \) · (d) fallend, \( 2^x \) steigt und wird an der \(x\)-Achse gespiegelt.</p>''')
+    + loes(4, r'''    <p>(a) Für jede Basis gilt \( a^0 = 1 \), also gehen alle durch \( (0 \mid 1) \). &nbsp; (b) \( (0 \mid 7) \), denn \( 7 \cdot a^0 = 7 \).</p>''')
+    + loes(5, r'''    <p>(a) \( 5 \cdot 2^3 = 40 \) · (b) \( \left(\tfrac{2}{3}\right)^{-2} = \left(\tfrac{3}{2}\right)^2 = \tfrac{9}{4} = 2.25 \) ·
+    (c) \( 16^{-1/4} = \dfrac{1}{\sqrt[4]{16}} = \tfrac{1}{2} \)</p>''')
+    + loes(6, r'''    <p>(a) \( y = 2 \), \( W = \,]2;\, +\infty[ \) · (b) \( y = 0 \), \( W = \,]-\infty;\, 0[ \) ·
+    (c) \( y = 6 \), \( W = \,]-\infty;\, 6[ \)</p>''')
+    + loes(7, r'''    <p>(a) \( y = 3^{x-4} + 2 \) &nbsp;&nbsp;&nbsp; (b) \( y = -3^x - 5 \)</p>''')
+    + loes(8, r'''    <p>Asymptote \( y = -50 \); \( y_0 = 2 \cdot 5^0 - 50 = -48 \); Nullstelle: \( 2 \cdot 5^x = 50 \), also \( 5^x = 25 \) und \( x_0 = 2 \).</p>''')
+    + loes(9, r'''    <p>Asymptote \( y = -2 \), fallende Kurve durch \( (-1 \mid 6) \), \( (0 \mid 2) \), \( (1 \mid 0) \), \( (2 \mid -1) \) und \( (3 \mid -1.5) \).</p>
+''' + b_raster(-3, 5, 1, -3, 7, 1, 'Lösung: fallende Kurve durch (−1 | 6), (0 | 2), (1 | 0), (2 | −1) und (3 | −1.5) mit Asymptote y = −2', breite=50,
+               kurven=(('#b85c00', lambda x: -2, -3, 5, ()), ('#1a4f8a', lambda x: 4 * 0.5 ** x - 2, -1.16, 5, (-1, 0, 1, 2, 3)))))
+    + loes(10, r'''    <p>Asymptote \( y = -3 \), also \( v = -3 \). Punkt \( (0 \mid -1) \): \( -1 = k - 3 \), also \( k = 2 \).
+    Punkt \( (1 \mid 1) \): \( 1 = 2a - 3 \), also \( a = 2 \). Damit ist \( y = 2 \cdot 2^x - 3 \).
+    Probe mit \( (2 \mid 5) \): \( 2 \cdot 4 - 3 = 5 \) ✓</p>''')
+    + loes(11, r'''    <p>(a) \( \left(2^{-3}\right)^x = \left(\tfrac{1}{8}\right)^x \) · (b) \( \left(25^{1.5}\right)^x = \left(5^3\right)^x = 125^x \) ·
+    (c) \( 6^x = e^{x \cdot \ln 6} \)</p>''')
+    + loes(12, r'''    <p>\( \tfrac{1}{16} = 2^{-4} \), also \( g(x) = 2^{-4} \cdot 2^x = 2^{x-4} \): um \(4\) nach rechts.</p>''')
+    + loes(13, r'''    <p>\( a^{-1/2} = \tfrac{3}{4} \). Beide Seiten hoch \(-2\): \( a = \left(\tfrac{3}{4}\right)^{-2} = \left(\tfrac{4}{3}\right)^2 = \tfrac{16}{9} \).</p>''')
+    + loes(14, r'''    <p>Dividieren: \( a^3 = \dfrac{1.25}{10} = \dfrac{1}{8} \), also \( a = \tfrac{1}{2} \). Aus \(P\): \( k = \dfrac{10}{0.5} = 20 \).
+    Probe mit \(Q\): \( 20 \cdot \left(\tfrac{1}{2}\right)^4 = 1.25 \) ✓</p>''')
+    + loes(15, r'''    <p>(a) \( a = 1.045 \) · (b) \( a = 0.992 \) · (c) Zunahme um \(30\,\%\) · (d) Abnahme um \(35\,\%\)</p>''')
+    + loes(16, r'''    <p>(a) \( N(t) = 80 \cdot 2^{t/3} \) · (b) \( N(12) = 80 \cdot 2^4 = 1280 \) ·
+    (c) \( 2^{t/3} = 8 = 2^3 \), also \( t = 9 \) Tage</p>''')
+    + loes(17, r'''    <p>(a) \( T(0) = 18 + 64 = 82\,°\text{C} \); die Asymptote \( T = 18 \) ist die Raumtemperatur, \( 18\,°\text{C} \).</p>
+    <p>(b) \( T(30) = 18 + 64 \cdot \left(\tfrac{1}{2}\right)^3 = 18 + 8 = 26\,°\text{C} \)</p>
+    <p>(c) \( 64 \cdot \left(\tfrac{1}{2}\right)^{t/10} = 4 \), also \( \left(\tfrac{1}{2}\right)^{t/10} = \tfrac{1}{16} = \left(\tfrac{1}{2}\right)^4 \) und \( t = 40 \) Minuten</p>''')
 )
 
 D_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Alle Graphen mit beschrifteten Achsen
-    (Grösse und Einheit) skizzieren.</p>
+    <p>Sechs Anwendungsaufgaben, nach Schwierigkeit geordnet. Der Taschenrechner ist erlaubt. Rechne mit genauen
+    Zwischenwerten weiter und runde erst das Resultat. Die Musterlösungen beginnen auf einer neuen Seite am Ende.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Biologie</td><td>Zellkultur</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Finanzmathematik</td><td>Degressive Abschreibung</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Physik</td><td>Luftdruck und Höhe</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">4</td><td>Elektrotechnik</td><td>Kondensator-Entladung</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Finanzmathematik</td><td>Zinseszins und Verdopplung</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Life Sciences</td><td>Medikamentenabbau</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Biologie</td><td>Wasserlinsen im Teich</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Wirtschaft</td><td>Wertverlust eines Lieferwagens</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Elektrotechnik</td><td>Kondensator entladen</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Finanzmathematik</td><td>Rendite einer Anlage</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Physik</td><td>Luftdruck aus zwei Messungen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Physik</td><td>Tee kühlt ab</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Zellkultur', 2, r'''    <p>Eine Zellkultur startet mit \( N_0 = 500 \) Zellen; die Zellzahl verdoppelt sich alle
-    \(2\) Stunden.</p>
-    <p>(a) Gib die Funktionsgleichung \( N(t) \) an (\(t\) in Stunden).</p>
-    <p>(b) Berechne die Zellzahl nach \(6\) Stunden.</p>
-    <p>(c) Nach wie vielen Stunden sind \( 64\,000 \) Zellen erreicht? (Ohne Logarithmus lösbar!)</p>
-''' + LINS4, tag='Biologie')
-    + aufg(2, 'Degressive Abschreibung', 2, r'''    <p>Eine Maschine kostet neu \( 24\,000 \) CHF und verliert pro Jahr \(20\) % ihres
-    Buchwerts.</p>
-    <p>(a) Gib die Funktionsgleichung \( W(n) \) für den Buchwert nach \(n\) Jahren an.</p>
-    <p>(b) Berechne den Buchwert nach \(3\) Jahren.</p>
-    <p>(c) Ab welchem Jahr liegt der Buchwert erstmals unter einem Drittel des Neuwerts?</p>
-''' + LINS4, tag='Finanzmathematik')
-    + aufg(3, 'Luftdruck und Höhe', 3, r'''    <p>Näherungsweise nimmt der Luftdruck pro Kilometer Höhe um \(12\) % ab; auf Meereshöhe
-    beträgt er \( 1013 \) hPa: \( p(h) = 1013 \cdot 0.88^h \) (\(h\) in km).</p>
-    <p>(a) Berechne den Luftdruck auf \( 3000 \) m Höhe.</p>
-    <p>(b) In welcher Höhe hat sich der Druck halbiert?</p>
-    <p>(c) Warum ist ein exponentielles Modell hier plausibler als ein lineares?</p>
-''' + LINS4, tag='Physik')
-    + aufg(4, 'Kondensator-Entladung', 3, r'''    <p>Ein Kondensator entlädt sich über einen Widerstand nach \( U(t) = 12 \cdot e^{-t/2} \)
-    (\(U\) in Volt, \(t\) in Sekunden).</p>
-    <p>(a) Gib Startspannung und Asymptote an.</p>
-    <p>(b) Berechne die Spannung nach \(1\) Sekunde.</p>
+    + aufg(1, 'Wasserlinsen im Teich', 2, r'''    <p>In einem Teich schwimmen \(300\) Wasserlinsen. Ihre Zahl verdreifacht sich alle \(8\) Tage.</p>
+    <p>(a) Gib die Funktionsgleichung \( N(t) \) an (\(t\) in Tagen).</p>
+    <p>(b) Wie viele sind es nach \(24\) Tagen?</p>
+    <p>(c) Nach wie vielen Tagen sind es \( 72\,900 \)? Löse ohne Logarithmus.</p>
+    <p>(d) Um wie viel Prozent nimmt die Zahl pro Tag zu?</p>
+''' + D_LINS8, tag='Biologie')
+    + aufg(2, 'Wertverlust eines Lieferwagens', 2, r'''    <p>Ein Lieferwagen kostet \( 18\,500 \) CHF. Er verliert jedes Jahr \(22\,\%\) des Werts, den er zu Beginn des Jahres hatte.</p>
+    <p>(a) Gib die Funktionsgleichung \( W(t) \) an (\(t\) in Jahren).</p>
+    <p>(b) Wie viel ist er nach \(3\) Jahren wert?</p>
+    <p>(c) Der Wert wird jeweils am Jahresende bestimmt. Nach wie vielen Jahren liegt er zum ersten Mal unter \(5000\) CHF?</p>
+''' + D_LINS8, tag='Wirtschaft')
+    + aufg(3, 'Kondensator entladen', 2, r'''    <p>Beim Entladen gilt \( U(t) = 9 \cdot e^{-t/4} \) (\(U\) in Volt, \(t\) in Sekunden).</p>
+    <p>(a) Wie gross ist die Spannung am Anfang, und welcher Spannung nähert sie sich?</p>
+    <p>(b) Berechne die Spannung nach \(2\) Sekunden.</p>
     <p>(c) Nach welcher Zeit ist die Spannung auf \(1\) V gesunken?</p>
-''' + LINS4, tag='Elektrotechnik')
-    + aufg(5, 'Zinseszins und Verdopplung', 3, r'''    <p>Ein Kapital von \( 2000 \) CHF wird zu \(3\) % Jahreszins mit Zinseszins angelegt.</p>
-    <p>(a) Gib die Funktionsgleichung \( K(n) \) an.</p>
-    <p>(b) Berechne das Kapital nach \(10\) Jahren.</p>
-    <p>(c) Nach wie vielen Jahren hat sich das Kapital verdoppelt? Zeige, dass die Antwort
-    nicht vom Startkapital abhängt.</p>
-''' + LINS4, tag='Finanzmathematik')
-    + aufg(6, 'Medikamentenabbau', 3, r'''    <p>Nach der Einnahme baut der Körper ein Medikament exponentiell ab: pro Stunde um \(15\) %.
-    Die Anfangsdosis beträgt \( 100 \) mg.</p>
-    <p>(a) Gib die Funktionsgleichung \( C(t) \) an (\(t\) in Stunden, \(C\) in mg).</p>
-    <p>(b) Welche Menge ist nach \(6\) Stunden noch im Körper?</p>
-    <p>(c) Bestimme die Halbwertszeit des Medikaments.</p>
-''' + LINS4, tag='Life Sciences')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) Verdopplung alle \(2\) h: \( N(t) = 500 \cdot 2^{t/2} \).</p>
-    <p>(b) \( N(6) = 500 \cdot 2^3 = 4000 \) Zellen.</p>
-    <p>(c) \( 2^{t/2} = \dfrac{64\,000}{500} = 128 = 2^7 \Rightarrow \dfrac{t}{2} = 7
-    \Rightarrow t = 14 \) h.</p>''')
-    + loes(2, r'''    <p>(a) Pro Jahr bleiben \(80\) %: \( W(n) = 24\,000 \cdot 0.8^n \).</p>
-    <p>(b) \( W(3) = 24\,000 \cdot 0.512 = 12\,288 \) CHF.</p>
-    <p>(c) Ansatz \( 0.8^n < \tfrac{1}{3} \): \( n = \log_{0.8} \tfrac{1}{3} \approx 4.92 \) —
-    ab dem \(5\). Jahr (\( W(5) \approx 7864 \) CHF \( < 8000 \) CHF).</p>''')
-    + loes(3, r'''    <p>(a) \( p(3) = 1013 \cdot 0.88^3 \approx 690 \) hPa.</p>
-    <p>(b) \( 0.88^h = 0.5 \Rightarrow h = \log_{0.88} 0.5 = \dfrac{\ln 0.5}{\ln 0.88}
-    \approx 5.4 \) km.</p>
-    <p>(c) Die Abnahme ist proportional zum aktuellen Druck (gleiche Höhendifferenz → gleicher
-    Faktor). Ein lineares Modell würde ab ca. \(8.4\) km negativen Druck liefern — physikalisch
-    unmöglich; die Exponentialkurve bleibt positiv.</p>''')
-    + loes(4, r'''    <p>(a) Startspannung \( U(0) = 12 \) V; Asymptote \( U = 0 \) (vollständige Entladung).</p>
-    <p>(b) \( U(1) = 12 \cdot e^{-0.5} \approx 7.28 \) V.</p>
-    <p>(c) \( 12 \cdot e^{-t/2} = 1 \Rightarrow e^{-t/2} = \tfrac{1}{12} \Rightarrow
-    t = 2 \ln 12 \approx 4.97 \) s.</p>''')
-    + loes(5, r'''    <p>(a) \( K(n) = 2000 \cdot 1.03^n \).</p>
-    <p>(b) \( K(10) = 2000 \cdot 1.03^{10} \approx 2687.83 \) CHF.</p>
-    <p>(c) \( K_0 \cdot 1.03^n = 2 K_0 \Rightarrow 1.03^n = 2 \Rightarrow n = \log_{1.03} 2
-    \approx 23.4 \) Jahre — \(K_0\) kürzt sich weg, die Verdopplungszeit hängt nur vom Zinssatz ab.</p>''')
-    + loes(6, r'''    <p>(a) Pro Stunde bleiben \(85\) %: \( C(t) = 100 \cdot 0.85^t \).</p>
-    <p>(b) \( C(6) = 100 \cdot 0.85^6 \approx 37.7 \) mg.</p>
-    <p>(c) \( 0.85^t = 0.5 \Rightarrow t = \dfrac{\ln 0.5}{\ln 0.85} \approx 4.3 \) h.</p>''')
+    <p>(d) Um wie viel Prozent sinkt die Spannung pro Sekunde?</p>
+    <p>(e) Skizziere den Graphen für die ersten \(16\) Sekunden.</p>
+''' + b_raster(0, 16, 1, 0, 10, 1, 'Leeres Raster, t von 0 bis 16 s, U von 0 bis 10 V', xl='t [s]', yl='U [V]', jx=2, jy=2, breite=95) + D_LINS8, tag='Elektrotechnik')
+    + aufg(4, 'Rendite einer Anlage', 3, r'''    <p>Eine Anlage von \( 8000 \) CHF ist in \(9\) Jahren auf \( 10\,500 \) CHF gewachsen. Rechne mit jährlich gleichem Zinssatz.</p>
+    <p>(a) Wie gross ist der Zinssatz?</p>
+    <p>(b) Wie gross ist das Kapital nach weiteren \(9\) Jahren?</p>
+    <p>(c) Bestimme die Verdopplungszeit.</p>
+''' + D_LINS8, tag='Finanzmathematik')
+    + aufg(5, 'Luftdruck aus zwei Messungen', 3, r'''    <p>Der Luftdruck nimmt mit der Höhe ungefähr exponentiell ab. Auf \(900\) m ü. M. misst man \(908\) hPa, auf \(2400\) m ü. M.
+    \(756\) hPa.</p>
+    <p>(a) Bestimme \( p(h) = p_0 \cdot a^h \) (\(h\) in km, \(p\) in hPa).</p>
+    <p>(b) Was bedeuten \( p_0 \) und \(a\) in der Situation?</p>
+    <p>(c) In welcher Höhe beträgt der Luftdruck \(500\) hPa?</p>
+''' + D_LINS12, tag='Physik')
+    + aufg(6, 'Tee kühlt ab', 3, r'''    <p>Ein Tee hat \( 92\,°\text{C} \), im Raum sind es \( 22\,°\text{C} \). Alle \(10\) Minuten sinkt der Abstand zur Raumtemperatur auf
+    \(60\,\%\).</p>
+    <p>(a) Gib die Funktionsgleichung \( T(t) \) an (\(t\) in Minuten).</p>
+    <p>(b) Wie warm ist der Tee nach \(20\) Minuten?</p>
+    <p>(c) Nach welcher Zeit sind es noch \( 25\,°\text{C} \)?</p>
+    <p>(d) Schreibe \( T(t) \) in der Form \( S - (S - A) \cdot e^{-kt} \).</p>
+    <p>(e) Skizziere den Graphen mit Asymptote.</p>
+''' + b_raster(0, 80, 5, 0, 100, 10, 'Leeres Raster, t von 0 bis 80 min, T von 0 bis 100 °C', xl='t [min]', yl='T [°C]', jx=2, jy=2, breite=95) + D_LINS8, tag='Physik')
+    + D_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( N(t) = 300 \cdot 3^{t/8} \)</p>
+    <p>(b) \( N(24) = 300 \cdot 3^3 = 8100 \)</p>
+    <p>(c) \( 3^{t/8} = \dfrac{72\,900}{300} = 243 = 3^5 \), also \( \dfrac{t}{8} = 5 \) und \( t = 40 \) Tage.</p>
+    <p>(d) \( 3^{1/8} \approx 1.147 \), die Zunahme beträgt rund \(14.7\,\%\) pro Tag.</p>''')
+    + loes(2, r'''    <p>(a) Pro Jahr bleiben \(78\,\%\): \( W(t) = 18\,500 \cdot 0.78^t \).</p>
+    <p>(b) \( W(3) = 18\,500 \cdot 0.78^3 \approx 8779 \) CHF</p>
+    <p>(c) \( 0.78^t = \dfrac{5000}{18\,500} \), also \( t = \dfrac{\ln \frac{5000}{18\,500}}{\ln 0.78} \approx 5.27 \). Am Jahresende heisst das:
+    nach \(6\) Jahren. Probe: \( W(5) \approx 5341 \) CHF, \( W(6) \approx 4166 \) CHF.</p>''')
+    + loes(3, r'''    <p>(a) \( U(0) = 9 \) V. Die Asymptote ist \( U = 0 \): Die Spannung nähert sich \(0\) V.</p>
+    <p>(b) \( U(2) = 9 \cdot e^{-0.5} \approx 5.46 \) V</p>
+    <p>(c) \( e^{-t/4} = \tfrac{1}{9} \), also \( t = 4 \cdot \ln 9 \approx 8.79 \) s</p>
+    <p>(d) \( e^{-1/4} \approx 0.779 \), die Spannung sinkt um rund \(22.1\,\%\) pro Sekunde.</p>
+    <p>(e) Punkte: \( U(4) \approx 3.3 \) V, \( U(8) \approx 1.2 \) V, \( U(12) \approx 0.4 \) V, \( U(16) \approx 0.2 \) V</p>
+''' + b_raster(0, 16, 1, 0, 10, 1, 'Lösung: fallende Kurve ab 9 V, nach 4 s rund 3.3 V, nach 8 s rund 1.2 V', xl='t [s]', yl='U [V]', jx=2, jy=2, breite=70,
+               kurven=(('#1a4f8a', lambda t: 9 * 2.718281828459045 ** (-t / 4), 0, 16, (0, 4, 8, 12, 16)),)))
+    + loes(4, r'''    <p>(a) \( 8000 \cdot a^9 = 10\,500 \), also \( a = \sqrt[9]{1.3125} \approx 1.0307 \). Der Zinssatz beträgt rund \(3.07\,\%\).</p>
+    <p>(b) In \(9\) Jahren kommt wieder der Faktor \(1.3125\) dazu: \( 10\,500 \cdot 1.3125 = 13\,781.25 \) CHF</p>
+    <p>(c) \( a^T = 2 \), also \( T = \dfrac{\ln 2}{\ln a} \approx 22.9 \) Jahre</p>''')
+    + loes(5, r'''    <p>(a) Zwischen den Messungen liegen \( 2.4 - 0.9 = 1.5 \) km: \( a^{1.5} = \dfrac{756}{908} \), also
+    \( a = \left(\dfrac{756}{908}\right)^{1/1.5} \approx 0.885 \).</p>
+    <p>\( p_0 = \dfrac{908}{a^{0.9}} \approx 1014 \), also \( p(h) \approx 1014 \cdot 0.885^h \).</p>
+    <p>(b) \( p_0 \) ist der Luftdruck auf Meereshöhe. \( a \approx 0.885 \) heisst: Pro Kilometer Höhe nimmt der Druck um rund \(11.5\,\%\) ab.</p>
+    <p>(c) \( p_0 \cdot a^h = 500 \), also \( h = \dfrac{\ln \frac{500}{p_0}}{\ln a} \approx 5.79 \) km, rund \(5800\) m ü. M.</p>''')
+    + loes(6, r'''    <p>(a) Der Abstand beträgt am Anfang \(70\,°\text{C}\): \( T(t) = 22 + 70 \cdot 0.6^{t/10} \).</p>
+    <p>(b) \( T(20) = 22 + 70 \cdot 0.6^2 = 47.2\,°\text{C} \)</p>
+    <p>(c) \( 70 \cdot 0.6^{t/10} = 3 \), also \( t = 10 \cdot \dfrac{\ln \frac{3}{70}}{\ln 0.6} \approx 61.7 \) Minuten</p>
+    <p>(d) \( k = -\dfrac{\ln 0.6}{10} \approx 0.0511 \), also \( T(t) \approx 22 - (22 - 92) \cdot e^{-0.0511\,t} = 22 + 70 \cdot e^{-0.0511\,t} \)</p>
+    <p>(e) Fallende Kurve durch \( (0 \mid 92) \), \( (10 \mid 64) \), \( (20 \mid 47.2) \) mit der Asymptote \( T = 22 \).</p>
+''' + b_raster(0, 80, 5, 0, 100, 10, 'Lösung: fallende Kurve durch (0 | 92), (10 | 64) und (20 | 47.2) mit Asymptote T = 22', xl='t [min]', yl='T [°C]', jx=2, jy=2, breite=70,
+               kurven=(('#b85c00', lambda t: 22, 0, 80, ()), ('#1a4f8a', lambda t: 22 + 70 * 0.6 ** (t / 10), 0, 80, (0, 10, 20)))))
 )
 
 # ═══════════════════════════════════════════════════════════════════

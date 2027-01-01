@@ -224,10 +224,10 @@ MathJax = {
   <div class="lz-body">
     <ul>
       <li>Ich kann die Wurzelfunktion \(f(x) = \sqrt[n]{x} = x^{1/n}\) definieren und ihre Definitions- und Wertemenge angeben.</li>
-      <li>Ich kann erklären, warum Potenzfunktionen mit geradem Exponenten nur auf \(\mathbb{R}_0^+\) umkehrbar sind — und die Umkehrung grafisch als Spiegelung an der Winkelhalbierenden \(y = x\) deuten.</li>
+      <li>Ich kann erklären, warum man Potenzfunktionen mit geradem Exponenten vor dem Umkehren einschränken muss, und die Umkehrung grafisch als Spiegelung an der Winkelhalbierenden \(y = x\) deuten.</li>
       <li>Ich kann Graphen von Wurzelfunktionen skizzieren und die Wirkung der Parameter in \(a \cdot \sqrt[n]{x-u} + v\) beschreiben.</li>
-      <li>Ich kann die maximale Definitionsmenge eines Wurzelterms bestimmen.</li>
-      <li>Ich kann Ordinatenabschnitt und Nullstellen von Wurzelfunktionen berechnen.</li>
+      <li>Ich kann die Umkehrfunktion einer Potenz- oder Wurzelfunktion berechnen, ihre Definitions- und Wertemenge angeben und beide Graphen zeichnen.</li>
+      <li>Ich kann maximale Definitionsmenge, Wertemenge, Ordinatenabschnitt und Nullstelle bestimmen und die Gleichung aus zwei Punkten oder aus dem Graphen aufstellen.</li>
       <li>Ich kann Wurzelgleichungen grafisch lösen und die Lösung algebraisch überprüfen.</li>
     </ul>
   </div>
@@ -245,11 +245,11 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — das Fadenpendel</h2>
 
-<p>Die Schwingungsdauer \(T\) eines Fadenpendels hängt nur von der Fadenlänge \(l\) und der Erdbeschleunigung \(g = 9.81\ \text{m/s}^2\) ab:</p>
+<p>Solange ein Fadenpendel nur wenig ausschlägt, hängt seine Schwingungsdauer \(T\) nur von der Fadenlänge \(l\) und der Erdbeschleunigung \(g = 9.81\ \text{m/s}^2\) ab:</p>
 
 \[ T = 2\pi \cdot \sqrt{\frac{l}{g}} \approx 2 \cdot \sqrt{l} \qquad (T \text{ in s},\ l \text{ in m}) \]
 
-<p>Die Schwingungsdauer wächst mit der <strong>Wurzel</strong> der Länge — nicht proportional. Ein viermal so langes Pendel schwingt nur doppelt so langsam.</p>
+<p>Die Schwingungsdauer wächst mit der <strong>Wurzel</strong> der Länge — nicht proportional. Ein viermal so langes Pendel braucht für eine Schwingung nur doppelt so viel Zeit.</p>
 
 <div class="widget">
   <div class="widget-header">
@@ -284,7 +284,7 @@ MathJax = {
     <div class="formel-live">
       <div class="fl-label">Funktion und Auswertung</div>
       <div class="fl-eq">\(T(\textcolor{#1a4f8a}{l}) = 2\pi \cdot \sqrt{\frac{\textcolor{#1a4f8a}{l}}{9.81}}\)</div>
-      <div class="fl-eq" id="pe-eq" style="font-size:0.95rem;margin-top:4px">\(T(\textcolor{#1a4f8a}{1.0}) = 2\pi \cdot \sqrt{\frac{\textcolor{#1a4f8a}{1.0}}{9.81}} = 2.01\;\text{s}\)</div>
+      <div class="fl-eq" id="pe-eq" style="font-size:0.95rem;margin-top:4px">\(T(\textcolor{#1a4f8a}{1.0}) = 2\pi \cdot \sqrt{\frac{\textcolor{#1a4f8a}{1.0}}{9.81}} \approx 2.01\;\text{s}\)</div>
     </div>
     <div class="cv-wrap" style="max-width:520px"><canvas id="pe-canvas" height="240"></canvas></div>
   </div>
@@ -301,10 +301,10 @@ MathJax = {
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Pendellänge wird verdoppelt. Was passiert mit der Schwingungsdauer \(T \approx 2\sqrt{l}\)?</p><ul class="mc-optionen"><li data-opt="A">Sie wird verdoppelt.</li><li data-opt="B">Sie wächst um den Faktor \(\sqrt{2} \approx 1.41\) — weniger als verdoppelt.</li><li data-opt="C">Sie wird vervierfacht.</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(T(2l) = 2\sqrt{2l} = \sqrt{2} \cdot 2\sqrt{l} = \sqrt{2} \cdot T(l) \approx 1.41 \cdot T(l)\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Schwingungsdauer hängt von der <span class="mc-luecke"></span> der Fadenlänge ab — darum wächst \(T\) langsamer als \(l\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">(Quadrat-)Wurzel — \(T \approx 2\sqrt{l}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(T\) für \(l = 0.25\) m mit der Näherung \(T \approx 2\sqrt{l}\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(T \approx 2 \cdot \sqrt{0.25} = 2 \cdot 0.5 = 1\) s.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Welche Fadenlänge braucht ein Pendel mit Schwingungsdauer \(T = 1\) s? Löse die Formel nach \(l\) auf.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Auflösen (= Umkehrfunktion bilden!): \(T = 2\pi\sqrt{l/g} \Rightarrow l = \dfrac{g \cdot T^2}{4\pi^2} \approx 0.248 \cdot T^2\). Für \(T = 1\) s: \(l \approx 0.25\) m, also etwa \(25\) cm. Die Umkehrfunktion einer Wurzelfunktion ist wieder eine Potenzfunktion.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Ein Pendel soll für eine Schwingung doppelt so viel Zeit brauchen wie bisher. Wie lang muss der Faden sein?</p><ul class="mc-optionen"><li data-opt="A">rund \(1.41\)-mal so lang</li><li data-opt="B">doppelt so lang</li><li data-opt="C">viermal so lang</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> \(2\sqrt{4l} = 2 \cdot 2\sqrt{l}\). Erst die vierfache Länge verdoppelt die Wurzel.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Schwingungsdauer hängt von der <span class="mc-luecke"></span> der Fadenlänge ab, darum wächst \(T\) langsamer als \(l\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">(Quadrat-)Wurzel: \(T \approx 2\sqrt{l}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(T\) für \(l = 0.36\) m mit der Näherung \(T \approx 2\sqrt{l}\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(T \approx 2 \cdot \sqrt{0.36} = 2 \cdot 0.6 = 1.2\) s.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Welche Fadenlänge braucht ein Pendel mit der Schwingungsdauer \(T = 3\) s? Löse die Formel \(T = 2\pi\sqrt{l/g}\) nach \(l\) auf.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(T^2 = 4\pi^2 \cdot \dfrac{l}{g}\), also \(l = \dfrac{g \cdot T^2}{4\pi^2}\). Für \(T = 3\) s: \(l = \dfrac{9.81 \cdot 9}{4\pi^2} \approx 2.24\) m. Auflösen nach der anderen Grösse heisst umkehren: Aus der Wurzelfunktion \(T(l)\) wird eine quadratische Funktion \(l(T)\).</div></details></div>
 </details>
 
 
@@ -313,16 +313,17 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Wurzelfunktion</div>
-  <p>Eine Funktion \(f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+\) (zur Einschränkung auf \(\mathbb{R}_0^+\) siehe die Konvention weiter unten) mit einer Gleichung der Form</p>
+  <p><strong>Wurzelfunktionen</strong> sind die Funktionen \(f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+\) mit</p>
   \[ y = f(x) = \sqrt[n]{x} = x^{\frac{1}{n}}, \qquad n \in \mathbb{N}^* \]
-  <p>heisst <strong>Wurzelfunktion</strong> mit Wurzelexponent \(n\).</p>
+  <p>Die Zahl \(n\) heisst Wurzelexponent. Warum die Definitionsmenge immer \(\mathbb{R}_0^+\) ist, steht weiter unten im Kasten «Konvention».</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Wurzelfunktion als Umkehrfunktion</div>
-  <p>Die Wurzelfunktion ist die <strong>Umkehrfunktion</strong> der Potenzfunktion — und umgekehrt:</p>
-  \[ f:\; y = x^n \;\Longrightarrow\; \sqrt[n]{y} = \sqrt[n]{x^n} \;\Longrightarrow\; x = \sqrt[n]{y} \;\Longrightarrow\; f^{-1}:\; y = \sqrt[n]{x} \]
-  <p>Grafisch entsteht der Graph von \(f^{-1}\) durch <strong>Spiegelung an der Winkelhalbierenden</strong> \(y = x\): Jeder Punkt \((a \mid b)\) wird zu \((b \mid a)\).</p>
+  <p>Potenzieren und Wurzelziehen heben sich auf \(\mathbb{R}_0^+\) gegenseitig auf: \(\sqrt[n]{x^n} = x\) und \((\sqrt[n]{x})^n = x\). Darum ist \(y = \sqrt[n]{x}\) die <strong>Umkehrfunktion</strong> von \(y = x^n\), und \(y = x^n\) jene von \(y = \sqrt[n]{x}\). Man schreibt dafür \(f^{-1}\).</p>
+  \[ f(x) = x^n \;\Longrightarrow\; f^{-1}(x) = \sqrt[n]{x} \]
+  <p>Achtung: \(f^{-1}\) ist nicht der Kehrwert \(\dfrac{1}{f}\).</p>
+  <p>Der Graph von \(f^{-1}\) entsteht durch <strong>Spiegelung an der Winkelhalbierenden</strong> \(y = x\): Jeder Punkt \((a \mid b)\) wird zu \((b \mid a)\).</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:8px">
@@ -334,22 +335,22 @@ MathJax = {
 <!-- ══ 4. UMKEHRFUNKTION / DARSTELLUNGEN ══ -->
 <h2 id="darstellungen">Umkehrbarkeit — wann darf man spiegeln?</h2>
 
-<p>Nicht jede Potenzfunktion ist auf ihrem ganzen Definitionsmenge umkehrbar. Es kommt auf die Parität des Exponenten an:</p>
+<p>Eine Funktion ist <strong>umkehrbar</strong>, wenn jeder Funktionswert nur an einer einzigen Stelle vorkommt. Am Graphen sieht man das mit dem <strong>Horizontaltest</strong>: Keine horizontale Gerade schneidet ihn mehr als einmal. Bei den Potenzfunktionen \(y = x^n\) kommt es auf den Exponenten an.</p>
 
 <div class="block block-def">
   <div class="block-titel">📘 Umkehrbarkeit der Potenzfunktionen</div>
   <ul style="margin-top:4px">
-    <li><strong>Gerader Exponent</strong> (z.B. \(y = x^2\)): Auf ganz \(\mathbb{R}\) <em>nicht</em> umkehrbar — zu jedem \(y &gt; 0\) gehören zwei \(x\)-Werte (\(\pm\)). Beschränkt man sich auf den rechten Ast (\(x \in \mathbb{R}_0^+\)), wird die Funktion umkehrbar: \(f^{-1}: y = \sqrt{x}\). (Der linke Ast hätte die Umkehrfunktion \(y = -\sqrt{x}\).)</li>
-    <li><strong>Ungerader Exponent</strong> (z.B. \(y = x^3\)): Auf ganz \(\mathbb{R}\) umkehrbar, denn jede Höhe wird genau einmal erreicht — die Umkehrfunktion ist \(f^{-1}: y = \sqrt[3]{x}\). Welche Definitionsmenge wir ihr hier geben, sagt die Konvention unten.</li>
-    <li><strong>Negativer Exponent</strong> (z.B. \(y = x^{-2}\), eine Hyperbel): Auf \(\mathbb{R}^+\) ist auch sie umkehrbar. Löst man \(y = x^{-n}\) nach \(x\) auf, entsteht wieder eine <strong>Potenzfunktion</strong> — mit negativem Stammbruch als Exponent: \(f^{-1}: y = x^{-1/n}\). Für \(y = x^{-2}\) also \(f^{-1}: y = x^{-1/2} = \tfrac{1}{\sqrt{x}}\).</li>
+    <li><strong>Gerader Exponent</strong> (z.B. \(y = x^2\)): auf ganz \(\mathbb{R}\) <em>nicht</em> umkehrbar, denn zu jedem \(y &gt; 0\) gehören zwei \(x\)-Werte (\(\pm\)). Beschränkt man sich auf den rechten Ast (\(x \in \mathbb{R}_0^+\)), ist die Funktion umkehrbar: \(f^{-1}: y = \sqrt{x}\). Der linke Ast (\(x \in \mathbb{R}_0^-\)) hat die Umkehrfunktion \(y = -\sqrt{x}\).</li>
+    <li><strong>Ungerader Exponent</strong> (z.B. \(y = x^3\)): auf ganz \(\mathbb{R}\) umkehrbar, denn jede Höhe wird genau einmal erreicht. Die Umkehrfunktion ist \(f^{-1}: y = \sqrt[3]{x}\). Welche Definitionsmenge wir ihr hier geben, sagt die Konvention unten.</li>
+    <li><strong>Negativer Exponent</strong> (z.B. \(y = x^{-2}\), der Graph ist eine Hyperbel): auf \(\mathbb{R}^+\) immer umkehrbar. Aus \(y = x^{-p}\) mit \(p \in \mathbb{N}^*\) wird \(f^{-1}: y = x^{-1/p} = \tfrac{1}{\sqrt[p]{x}}\), für \(y = x^{-2}\) also \(y = \tfrac{1}{\sqrt{x}}\).</li>
   </ul>
-  <p style="margin-top:6px">In allen drei Fällen entsteht der Graph der Umkehrfunktion durch Spiegelung an \(y = x\). Nur beim geraden Exponenten ist die Einschränkung <em>nötig</em> — bei den anderen ist sie eine Vereinbarung, siehe den Kasten darunter.</p>
+  <p style="margin-top:6px"><em>Nötig</em> ist die Einschränkung auf einen Ast bei jedem geraden Exponenten, auch bei einem negativen wie \(-2\). Bei ungeraden Exponenten ist sie eine Vereinbarung, siehe den Kasten darunter.</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:8px">
-  <div class="block-titel">💡 Konvention — die dritte Wurzel und der Definitionsbereich</div>
+  <div class="block-titel">💡 Konvention — die dritte Wurzel und die Definitionsmenge</div>
   <p>Ungerade Wurzeln wie \(\sqrt[3]{\ }\) sind mathematisch auch für <em>negative</em> Radikanden erklärt: \(\sqrt[3]{-8} = -2\), denn \((-2)^3 = -8\). Gerade Wurzeln (\(\sqrt{\ }\), \(\sqrt[4]{\ }\)) dagegen nur für Radikand \(\geq 0\).</p>
-  <p>Damit aber <strong>alle</strong> Wurzelfunktionen dieselbe Definitionsmenge haben und die Potenzschreibweise \(x^{1/n}\) einheitlich gilt, beschränken wir sie <strong>auf dieser Seite durchgehend</strong> auf \(D = \mathbb{R}_0^+\) — bei \(\sqrt[n]{x-u}\) also auf \([u;\, +\infty[\). Das ist eine <em>Vereinbarung</em>, keine mathematische Notwendigkeit: Sie gilt überall dort, wo auf dieser Seite \(D\) steht, auch bei ungeradem \(n\).</p>
+  <p>Damit aber <strong>alle</strong> Wurzelfunktionen dieselbe Definitionsmenge haben und die Potenzschreibweise \(x^{1/n}\) einheitlich gilt, beschränken wir sie <strong>auf dieser Seite durchgehend</strong> auf \(D = \mathbb{R}_0^+\). Der Radikand ist also nie negativ, bei \(\sqrt[n]{x-u}\) heisst das \(D = [u;\, +\infty[\). Das ist eine <em>Vereinbarung</em>, keine mathematische Notwendigkeit: Sie gilt überall dort, wo auf dieser Seite \(D\) steht, auch bei ungeradem \(n\).</p>
   <p><strong>Anderswo wird es anders gehalten</strong> — und das ist kein Widerspruch, sondern eine andere Vereinbarung. Mit der vollen Definitionsmenge hat \(\sqrt[3]{x}\) keinen Startpunkt: Die Kurve läuft dann nach links weiter, und ihre Definitionsmenge ist \(\mathbb{R}\). In einer Prüfung sagt die Aufgabe, welche Lesart gilt; im Zweifel die Definitionsmenge dazuschreiben.</p>
 </div>
 
@@ -366,7 +367,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Die Koordinaten sind vertauscht: \(P(a \mid a^n)\) wird zu \(P'(a^n \mid a)\). Beide Kurven schneiden sich auf der Winkelhalbierenden in \((0 \mid 0)\) und \((1 \mid 1)\) — dort ist Spiegeln wirkungslos.</div>
+          <div class="ah-text">Die Koordinaten sind vertauscht: \(P(a \mid a^n)\) wird zu \(P'(a^n \mid a)\). Beide Kurven schneiden sich auf der Winkelhalbierenden in \((0 \mid 0)\) und \((1 \mid 1)\), dort ist Spiegeln wirkungslos.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -395,6 +396,63 @@ MathJax = {
   </div>
 </div>
 
+<div class="block block-def" style="margin-top:14px">
+  <div class="block-titel">📘 Umkehrfunktion berechnen</div>
+  <ol style="margin:6px 0 8px 20px">
+    <li>\(D\) und \(W\) von \(f\) bestimmen. Ist \(f\) nicht umkehrbar, \(D\) auf einen Ast einschränken.</li>
+    <li>\(y = f(x)\) nach \(x\) auflösen. Entsteht beim Wurzelziehen ein \(\pm\), entscheidet \(D\) über das Vorzeichen.</li>
+    <li>\(x\) und \(y\) tauschen. In Anwendungen tauscht man nicht, dort behält jede Grösse ihren Buchstaben.</li>
+  </ol>
+  <p>Mit den Variablen tauschen auch die Mengen ihre Rollen:</p>
+  \[ D_{f^{-1}} = W_f \qquad \text{und} \qquad W_{f^{-1}} = D_f \]
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 1 — Potenzfunktion umkehren</div>
+  <p>Gegeben ist \(f(x) = \tfrac{1}{4}x^4 - 1\) mit \(D_f = \mathbb{R}_0^+\). Bestimme \(f^{-1}\) mit Definitions- und Wertemenge.</p>
+  <p><strong>Lösung:</strong> Auf dem rechten Ast ist \(f\) umkehrbar, und \(W_f = [-1;\, +\infty[\). Nach \(x\) auflösen:</p>
+  \[ y + 1 = \tfrac{1}{4}x^4 \]
+  \[ x^4 = 4y + 4 \]
+  \[ x = \sqrt[4]{4y + 4} \]
+  <p>Es gilt das Pluszeichen, weil \(x \geq 0\) ist. Tauschen:</p>
+  \[ f^{-1}(x) = \sqrt[4]{4x + 4} \]
+  <p>\(D_{f^{-1}} = [-1;\, +\infty[\) und \(W_{f^{-1}} = \mathbb{R}_0^+\). Probe: \(f(2) = 3\) und \(f^{-1}(3) = \sqrt[4]{16} = 2\) ✓</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 2 — linker Ast einer Parabel</div>
+  <p>Gegeben ist \(f(x) = x^2 - 4x + 7\) mit \(D_f = \,]{-\infty};\, 2]\). Bestimme \(f^{-1}\) mit Definitions- und Wertemenge.</p>
+  <p><strong>Lösung:</strong> \(x\) kommt zweimal vor. Quadratisches Ergänzen gibt die Scheitelform:</p>
+  \[ f(x) = (x-2)^2 + 3 \]
+  <p>Der Scheitel ist \((2 \mid 3)\), \(D_f\) ist genau der linke Ast und \(W_f = [3;\, +\infty[\).</p>
+  \[ (x-2)^2 = y - 3 \]
+  \[ x - 2 = -\sqrt{y-3} \]
+  <p>Es gilt das Minuszeichen, denn für \(x \leq 2\) ist \(x - 2\) nicht positiv. Also:</p>
+  \[ f^{-1}(x) = 2 - \sqrt{x-3} \]
+  <p>\(D_{f^{-1}} = [3;\, +\infty[\) und \(W_{f^{-1}} = \,]{-\infty};\, 2]\). Probe: \(f(0) = 7\) und \(f^{-1}(7) = 2 - \sqrt{4} = 0\) ✓</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 3 — Wurzelfunktion umkehren und zeichnen</div>
+  <p>Gegeben ist \(f(x) = 5 - 2\sqrt{x+1}\). Bestimme \(f^{-1}\) und zeichne beide Graphen.</p>
+  <p><strong>Lösung:</strong> Der Graph beginnt bei \((-1 \mid 5)\) und fällt: \(D_f = [-1;\, +\infty[\), \(W_f = \,]{-\infty};\, 5]\).</p>
+  \[ \sqrt{x+1} = \frac{5-y}{2} \]
+  \[ x = \frac{(5-y)^2}{4} - 1 \]
+  <p>Tauschen, mit \((5-x)^2 = (x-5)^2\):</p>
+  \[ f^{-1}(x) = \tfrac{1}{4}(x-5)^2 - 1, \qquad D_{f^{-1}} = \,]{-\infty};\, 5] \]
+  <p>Die Definitionsmenge gehört dazu: Ohne sie wäre es die ganze Parabel. Zum Zeichnen die Gitterpunkte von \(f\) tauschen: Aus \((-1 \mid 5)\), \((0 \mid 3)\), \((3 \mid 1)\) werden \((5 \mid -1)\), \((3 \mid 0)\), \((1 \mid 3)\).</p>
+  <div class="cv-wrap" style="margin-bottom:8px"><canvas id="b3-canvas" height="220"></canvas></div>
+  <p>\(f\) blau, \(f^{-1}\) grün, Gerade \(y = x\) gestrichelt.</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 4 — negativer Exponent</div>
+  <p>Gegeben ist \(f(x) = \dfrac{9}{x^2} = 9x^{-2}\) mit \(D_f = \mathbb{R}^+\). Bestimme \(f^{-1}\).</p>
+  <p><strong>Lösung:</strong> \(x^2 = \dfrac{9}{y}\), und wegen \(x &gt; 0\) ist \(x = \dfrac{3}{\sqrt{y}}\). Tauschen:</p>
+  \[ f^{-1}(x) = \frac{3}{\sqrt{x}} = 3x^{-\frac{1}{2}}, \qquad D_{f^{-1}} = W_{f^{-1}} = \mathbb{R}^+ \]
+  <p>Die Null gehört nicht zu \(D_{f^{-1}}\), denn die Wurzel steht im Nenner. Probe: \(f(3) = 1\) und \(f^{-1}(1) = 3\) ✓</p>
+</div>
+
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Umkehrfunktion</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie lautet die Umkehrfunktion von \(f: y = x^3\) (auf \(\mathbb{R}_0^+\))?</p><ul class="mc-optionen"><li data-opt="A">\(y = \dfrac{1}{x^3}\)</li><li data-opt="B">\(y = \sqrt[3]{x}\)</li><li data-opt="C">\(y = 3\sqrt{x}\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Umkehren heisst: nach \(x\) auflösen und Variablen tauschen. \(y = x^3 \Rightarrow x = \sqrt[3]{y}\), also \(f^{-1}: y = \sqrt[3]{x}\). (Achtung: \(\tfrac{1}{x^3} = x^{-3}\) ist der Kehrwert, nicht die Umkehrfunktion!)</div></details></div>
@@ -412,9 +470,8 @@ MathJax = {
 <!-- ══ 5. EIGENSCHAFTEN ══ -->
 <h2 id="typen">Eigenschaften der Wurzelfunktionen</h2>
 
-<p>Der Einfluss des Wurzelexponenten wird sichtbar, wenn man mehrere Wurzelkurven in ein Koordinatensystem zeichnet:</p>
+<p>Was macht der Wurzelexponent \(n\) mit der Kurve? Blende die drei Wurzelkurven einzeln oder zusammen ein:</p>
 
-<div class="typ-btns" id="wz-btns"></div>
 <div class="widget">
   <div class="widget-header">
   <div class="widget-titelzeile">
@@ -428,7 +485,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Alle Wurzelkurven laufen durch \((0\mid 0)\) und \((1\mid 1)\) — dort schneiden sie sich alle. Zwischen \(0\) und \(1\) liegt die Kurve mit dem <em>grössten</em> \(n\) zuoberst, rechts von \(1\) zuunterst. Je grösser \(n\), desto steiler der Anstieg am Anfang und desto flacher der weitere Verlauf. Bei den Potenzfunktionen \(y = x^n\) ist es genau umgekehrt — die Wurzelkurve ist deren Spiegelbild an \(y = x\).</div>
+        <div class="ah-text">Alle Wurzelkurven laufen durch \((0\mid 0)\) und \((1\mid 1)\), dort schneiden sie sich alle. Zwischen \(0\) und \(1\) liegt die Kurve mit dem <em>grössten</em> \(n\) zuoberst, rechts von \(1\) zuunterst. Je grösser \(n\), desto steiler der Anstieg am Anfang und desto flacher der weitere Verlauf. Bei den Potenzfunktionen \(y = x^n\) ist es genau umgekehrt — die Wurzelkurve ist deren Spiegelbild an \(y = x\).</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -439,6 +496,7 @@ MathJax = {
 </div>
   </div>
   <div class="widget-body">
+  <div class="typ-btns" id="wz-btns"></div>
   <div class="cv-wrap"><canvas id="wz-canvas" height="220"></canvas></div>
   <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:8px;font-style:italic" id="wz-desc"></div>
   </div>
@@ -458,15 +516,15 @@ MathJax = {
 
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">💡 Warum keine Symmetrie?</div>
-  <p>Achsen- oder Punktsymmetrie verlangt, dass mit \(x\) auch \(-x\) in der Definitionsmenge liegt. \(D = \mathbb{R}_0^+\) ist aber nicht symmetrisch zum Ursprung — die Frage stellt sich gar nicht.</p>
+  <p>Achsen- oder Punktsymmetrie verlangt, dass mit \(x\) auch \(-x\) in der Definitionsmenge liegt. Bei \(D = \mathbb{R}_0^+\) ist das nicht der Fall, sobald \(x &gt; 0\) ist.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Eigenschaften</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Definitionsmenge hat die Wurzelfunktion \(y = \sqrt[4]{x}\)?</p><ul class="mc-optionen"><li data-opt="A">\(D = \mathbb{R}\)</li><li data-opt="B">\(D = \mathbb{R}_0^+\)</li><li data-opt="C">\(D = \mathbb{R}^+\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Das Argument unter einer geraden Wurzel muss \(\geq 0\) sein; \(x = 0\) ist erlaubt (\(\sqrt[4]{0} = 0\)).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Alle Wurzelfunktionen \(y = \sqrt[n]{x}\) laufen durch die Punkte \((0 \mid 0)\) und <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((1 \mid 1)\) — denn \(\sqrt[n]{1} = 1\) für jedes \(n\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Welcher Wert ist grösser: \(\sqrt{0.5}\) oder \(\sqrt[5]{0.5}\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\sqrt{0.5} \approx 0.71\) und \(\sqrt[5]{0.5} \approx 0.87\) — zwischen \(0\) und \(1\) liegt die höhere Wurzel <strong>über</strong> der niedrigeren (rechts von \(1\) ist es umgekehrt).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Die Wurzelkurven wirken wie „gekippte" Parabeln. Erkläre diesen Eindruck mit der Umkehrbeziehung.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(y = \sqrt[n]{x}\) ist die Spiegelung von \(y = x^n\) (rechter Ast) an der Winkelhalbierenden \(y = x\). Die Spiegelung vertauscht die Rollen der Achsen — darum sieht die Wurzelkurve aus wie eine um 90° gekippte (liegende) Parabel.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Alle Wurzelfunktionen \(y = \sqrt[n]{x}\) laufen durch die Punkte \((0 \mid 0)\) und <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((1 \mid 1)\), denn \(\sqrt[n]{1} = 1\) für jedes \(n\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Welcher Wert ist grösser: \(\sqrt{0.5}\) oder \(\sqrt[5]{0.5}\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\sqrt{0.5} \approx 0.71\) und \(\sqrt[5]{0.5} \approx 0.87\): Zwischen \(0\) und \(1\) liegt die höhere Wurzel <strong>über</strong> der niedrigeren (rechts von \(1\) ist es umgekehrt).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Der Graph von \(y = \sqrt{x}\) sieht aus wie eine halbe, liegende Parabel. Erkläre das mit der Umkehrbeziehung.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Der Graph von \(y = \sqrt{x}\) ist das Spiegelbild des rechten Asts von \(y = x^2\) an der Geraden \(y = x\). Die Spiegelung tauscht die Achsen: Was nach oben offen war, ist nachher nach rechts offen. Halb ist die Parabel, weil nur der rechte Ast gespiegelt wird.</div></details></div>
 </details>
 
 
@@ -475,26 +533,47 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Transformationen: \(y = a \cdot \sqrt[n]{x-u} + v\)</div>
-  <p>Die Parameter wirken wie bei den Potenzfunktionen: \(u\) verschiebt horizontal, \(v\) vertikal, \(|a|\) streckt in \(y\)-Richtung, negatives \(a\) spiegelt an der \(x\)-Achse. Neu ist die Wirkung auf die Definitionsmenge:</p>
+  <p>Die Parameter wirken wie bei den Potenzfunktionen: Zuerst streckt \(|a|\) in \(y\)-Richtung, und ein negatives \(a\) spiegelt an der \(x\)-Achse. Danach verschiebt \(u\) horizontal und \(v\) vertikal. Neu ist die Wirkung auf die Definitionsmenge, denn der Radikand darf nicht negativ sein:</p>
   \[ x - u \geq 0 \;\Longrightarrow\; D = [u;\, +\infty[ \]
-  <p>Der „Startpunkt" der Kurve liegt bei \((u \mid v)\).</p>
+  <p>Der <strong>Startpunkt</strong> der Kurve liegt bei \((u \mid v)\). Für \(a &gt; 0\) steigt sie von dort, also \(W = [v;\, +\infty[\). Für \(a &lt; 0\) fällt sie, also \(W = \,]{-\infty};\, v]\).</p>
+  <p>Sieht der Radikand anders aus, zum Beispiel \(8 - 2x\), löst man die Ungleichung «Radikand \(\geq 0\)» für diesen Term (Beispiel 7).</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 1 — Ordinatenabschnitt und Nullstelle</div>
-  <p>Gegeben ist \(f: y = 2 \cdot \sqrt[3]{x+1} - 4\).</p>
-  <p><strong>Ordinatenabschnitt</strong> (\(x = 0\) einsetzen):</p>
-  \[ y_0 = 2 \cdot \sqrt[3]{0+1} - 4 = 2 \cdot 1 - 4 = -2 \]
-  <p><strong>Nullstelle</strong> (\(y = 0\) setzen):</p>
-  \[ 0 = 2 \cdot \sqrt[3]{x_0+1} - 4 \;\Longrightarrow\; \sqrt[3]{x_0+1} = 2 \;\Longrightarrow\; x_0 + 1 = 2^3 = 8 \;\Longrightarrow\; x_0 = 7 \]
+  <div class="block-titel">🟢 Beispiel 5 — Ordinatenabschnitt und Nullstelle</div>
+  <p>Gegeben ist \(f: y = 3 \cdot \sqrt[3]{x+8} - 9\).</p>
+  <p><strong>Ordinatenabschnitt:</strong> \(x = 0\) einsetzen.</p>
+  \[ y_0 = 3 \cdot \sqrt[3]{8} - 9 = 3 \cdot 2 - 9 = -3 \]
+  <p><strong>Nullstelle:</strong> \(y = 0\) setzen und die Wurzel allein stellen.</p>
+  \[ \sqrt[3]{x_0+8} = 3 \]
+  \[ x_0 + 8 = 3^3 = 27 \]
+  \[ x_0 = 19 \]
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel 2 — Transformation und Definitionsmenge</div>
-  <p>Gegeben sind \(f_1: y = \sqrt[3]{x}\) und \(f_2: y = 2 \cdot \sqrt[3]{x-1}\).</p>
-  <p><strong>(a)</strong> Der Graph von \(f_2\) geht aus dem von \(f_1\) durch Verschiebung um \(1\) Einheit nach rechts und Streckung um den Faktor \(2\) in \(y\)-Richtung hervor.</p>
-  <p><strong>(b)</strong> Das Argument unter der Wurzel muss grösser oder gleich null sein:</p>
-  \[ x - 1 \geq 0 \;\Longrightarrow\; x \geq 1 \;\Longrightarrow\; D = [1;\, +\infty[ , \qquad W = \mathbb{R}_0^+ \]
+  <div class="block-titel">🟢 Beispiel 6 — Transformation, Definitions- und Wertemenge</div>
+  <p>Wie entsteht der Graph von \(f: y = -\tfrac{1}{2}\sqrt{x+4} + 1\) aus dem Graphen von \(y = \sqrt{x}\)? Bestimme \(D\) und \(W\).</p>
+  <p><strong>Lösung:</strong> Mit dem Faktor \(\tfrac{1}{2}\) in \(y\)-Richtung stauchen, an der \(x\)-Achse spiegeln, dann \(4\) Einheiten nach links und \(1\) Einheit nach oben verschieben. Der Startpunkt ist \((-4 \mid 1)\), von dort fällt die Kurve:</p>
+  \[ D = [-4;\, +\infty[\,, \qquad W = \,]{-\infty};\, 1] \]
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 7 — eine Kurve, die nach links läuft</div>
+  <p>Bestimme \(D\), \(W\) und die Nullstelle von \(f: y = \sqrt{10-2x} - 4\).</p>
+  <p><strong>Lösung:</strong> Der Radikand darf nicht negativ sein. Beim Teilen durch \(-2\) kehrt sich das Ungleichheitszeichen um:</p>
+  \[ 10 - 2x \geq 0 \;\Longrightarrow\; -2x \geq -10 \;\Longrightarrow\; x \leq 5 \]
+  <p>\(D = \,]{-\infty};\, 5]\). Der Startpunkt \((5 \mid -4)\) liegt also rechts, die Kurve läuft nach links und steigt dabei: \(W = [-4;\, +\infty[\).</p>
+  <p>Nullstelle: \(\sqrt{10-2x} = 4\), also \(10 - 2x = 16\) und \(x_0 = -3\). Probe: \(\sqrt{16} - 4 = 0\) ✓</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 8 — Gleichung aus zwei Punkten</div>
+  <p>Der Graph von \(y = a \cdot \sqrt[n]{x}\) geht durch \(P(16 \mid 6)\) und \(Q(81 \mid 9)\). Bestimme \(a\) und \(n\).</p>
+  <p><strong>Lösung:</strong> Beide Punkte einsetzen und die Gleichungen dividieren, dann fällt \(a\) weg:</p>
+  \[ \frac{a \cdot \sqrt[n]{81}}{a \cdot \sqrt[n]{16}} = \frac{9}{6} \]
+  \[ \sqrt[n]{\frac{81}{16}} = \frac{3}{2} \]
+  \[ \left(\frac{3}{2}\right)^n = \frac{81}{16} \;\Longrightarrow\; n = 4 \]
+  <p>Mit \(P\): \(a \cdot \sqrt[4]{16} = 6\), also \(a = 3\) und \(y = 3 \cdot \sqrt[4]{x}\). Probe mit \(Q\): \(3 \cdot 3 = 9\) ✓</p>
 </div>
 
 <div class="widget">
@@ -510,7 +589,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Der Startpunkt liegt immer bei \((u \mid v)\): \(u\) schiebt horizontal, \(v\) vertikal. \(|a|\) streckt in \(y\)-Richtung, negatives \(a\) klappt die Kurve an der Horizontalen durch den Startpunkt um. Der Radikand \(x-u\ge 0\) verlangt die Definitionsmenge \([u;\infty[\) — das rote Band links von \(u\) ist verboten. Das gilt nach der Konvention dieses Kapitels auch für die Kubikwurzel (\(n=3\)), obwohl sie mathematisch auch negative Radikanden zuliesse.</div>
+          <div class="ah-text">Der Startpunkt liegt immer bei \((u \mid v)\): \(u\) schiebt horizontal, \(v\) vertikal. \(|a|\) streckt in \(y\)-Richtung, negatives \(a\) klappt die Kurve an der Horizontalen durch den Startpunkt um. Der Radikand \(x-u\ge 0\) verlangt die Definitionsmenge \([u;\, +\infty[\), das rote Band links von \(u\) ist verboten. Das gilt nach der Konvention dieses Kapitels auch für die Kubikwurzel (\(n=3\)), obwohl sie mathematisch auch negative Radikanden zuliesse.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -533,7 +612,7 @@ MathJax = {
     </div>
     <div class="formel-live">
       <div class="fl-label">Funktionsgleichung und Definitionsmenge</div>
-      <div class="fl-eq" id="tf-eq">y = √x;  D = [0; ∞[</div>
+      <div class="fl-eq" id="tf-eq">y = √x;  D = [0; +∞[</div>
     </div>
     <div class="cv-wrap" style="max-width:520px"><canvas id="tf-canvas" height="260"></canvas></div>
   </div>
@@ -541,7 +620,7 @@ MathJax = {
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Grafische Lösung von Wurzelgleichungen</div>
-  <p>Beide Seiten einer Wurzelgleichung werden als Funktionsterme aufgefasst. Die \(x\)-Koordinate des Schnittpunkts \(P\) der beiden Graphen liefert die Lösung — näherungsweise beim Ablesen, exakt nach algebraischer Kontrolle.</p>
+  <p>Zeichne zu jeder Seite der Gleichung den Graphen, links zum Beispiel \(y = \sqrt[3]{x+2}\), rechts \(y = c\). An einem Schnittpunkt haben beide Seiten denselben Wert, seine \(x\)-Koordinate ist also eine Lösung. Schneiden sich die Graphen nicht, gibt es keine. Ablesen ist meist ungenau, darum gehört die Probe durch Einsetzen dazu.</p>
 </div>
 
 <div class="widget">
@@ -557,7 +636,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Die linke Seite ist die Wurzelkurve \(y = \sqrt[3]{x+2}\), die rechte die konstante Funktion \(y = c\). Der Schnittpunkt hat die \(x\)-Koordinate \(c^3 - 2\) — das Auflösen der Gleichung entspricht dem Anwenden der Umkehrfunktion (hoch 3).</div>
+          <div class="ah-text">Die linke Seite ist die Wurzelkurve \(y = \sqrt[3]{x+2}\), die rechte die konstante Funktion \(y = c\). Der Schnittpunkt hat die \(x\)-Koordinate \(c^3 - 2\): Das Auflösen der Gleichung entspricht dem Anwenden der Umkehrfunktion (hoch 3).</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -584,25 +663,25 @@ MathJax = {
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — Wurzelwerte sind nie negativ</div>
-  <p>Die (gerade) Wurzel liefert per Definition Werte \(\geq 0\). Eine Gleichung wie \(\sqrt{3-x} = -1\) hat deshalb <strong>keine Lösung</strong> — egal, was beim formalen Quadrieren herauskommt. Erst denken, dann quadrieren: Ist die rechte Seite negativ, ist die Lösungsmenge leer.</p>
+  <p>Gerade Wurzeln sind nie negativ, mit der Konvention dieser Seite auch die ungeraden nicht. Eine Gleichung wie \(\sqrt{4-x} = -2\) hat deshalb <strong>keine Lösung</strong>, egal was beim Quadrieren herauskommt. Zuerst die Wurzel allein auf eine Seite bringen: Steht dann auf der anderen Seite eine negative Zahl, ist die Lösungsmenge leer.</p>
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — Scheinlösungen nach dem Quadrieren</div>
-  <p>Quadrieren ist <strong>keine Äquivalenzumformung</strong>: Es können Scheinlösungen entstehen, die die Ausgangsgleichung nicht erfüllen. Nach dem algebraischen Lösen einer Wurzelgleichung gehört immer die <strong>Probe</strong> in der ursprünglichen Gleichung dazu.</p>
+  <p>Quadrieren ist im Allgemeinen <strong>keine Äquivalenzumformung</strong>: Es können Scheinlösungen entstehen, die die Ausgangsgleichung nicht erfüllen. Nach dem algebraischen Lösen einer Wurzelgleichung gehört immer die <strong>Probe</strong> in der ursprünglichen Gleichung dazu.</p>
 </div>
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Strategie — Definitionsmenge zuerst</div>
-  <p>Bestimme vor dem Lösen die Definitionsmenge: Radikand \(\geq 0\) setzen und auflösen. Lösungen ausserhalb von \(D\) sind automatisch ungültig — das entlarvt Scheinlösungen oft schon vor der Probe.</p>
+  <p>Bestimme vor dem Lösen die Definitionsmenge: Radikand \(\geq 0\) setzen und auflösen. Kandidaten ausserhalb von \(D\) fallen weg. Das ersetzt die Probe nicht: Auch ein Kandidat in \(D\) kann eine Scheinlösung sein. Bei \(\sqrt{x+2} = -3\) liefert das Quadrieren \(x = 7\), und \(7\) liegt in \(D = [-2;\, +\infty[\).</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Transformationen und Wurzelgleichungen</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche maximale Definitionsmenge hat \(y = \sqrt{x-1}\)?</p><ul class="mc-optionen"><li data-opt="A">\(D = [1;\, +\infty[\)</li><li data-opt="B">\(D = \mathbb{R}_0^+\)</li><li data-opt="C">\(D = ]1;\, +\infty[\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> \(x - 1 \geq 0 \Rightarrow x \geq 1\). Die \(1\) gehört dazu (\(\sqrt{0} = 0\)) — also geschlossene Klammer.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Graph von \(y = \sqrt{x-u} + v\) „startet" im Punkt \((u \mid\) <span class="mc-luecke"></span>\()\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(v\) — an der Stelle \(x = u\) ist die Wurzel null, also \(y = v\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche maximale Definitionsmenge hat \(y = \sqrt{x-1}\)?</p><ul class="mc-optionen"><li data-opt="A">\(D = [1;\, +\infty[\)</li><li data-opt="B">\(D = \mathbb{R}_0^+\)</li><li data-opt="C">\(D = ]1;\, +\infty[\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> \(x - 1 \geq 0 \Rightarrow x \geq 1\). Die \(1\) gehört dazu (\(\sqrt{0} = 0\)), die Klammer ist also geschlossen.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Graph von \(y = \sqrt{x-u} + v\) „startet" im Punkt \((u \mid\) <span class="mc-luecke"></span>\()\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(v\): An der Stelle \(x = u\) ist die Wurzel null, also \(y = v\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Bestimme die Nullstelle von \(y = \sqrt{x-3} - 2\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\sqrt{x-3} = 2 \Rightarrow x - 3 = 4 \Rightarrow x_0 = 7\). Probe: \(\sqrt{4} - 2 = 0\) ✓</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Hat die Gleichung \(\sqrt{x+2} = -3\) eine Lösung? Begründe — ohne zu quadrieren.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nein. Die linke Seite ist ein Wurzelwert und damit \(\geq 0\), die rechte Seite ist \(-3 &lt; 0\). Gleichheit ist unmöglich, \(L = \{\,\}\). (Formales Quadrieren ergäbe die Scheinlösung \(x = 7\) — die Probe \(\sqrt{9} = 3 \neq -3\) entlarvt sie.)</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Hat die Gleichung \(\sqrt{x+6} + 5 = 3\) eine Lösung? Begründe, ohne zu quadrieren.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nein. Die Wurzel allein gestellt: \(\sqrt{x+6} = -2\). Links steht ein Wurzelwert, der nie negativ ist, rechts eine negative Zahl. Also \(\mathbb{L} = \{\,\}\). (Quadrieren ergäbe \(x = -2\). Die Probe entlarvt diese Scheinlösung: \(\sqrt{4} + 5 = 7 \neq 3\).)</div></details></div>
 </details>
 
 
@@ -643,15 +722,15 @@ MathJax = {
 <!-- A2 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Graphen skizzieren, Definitions- und Wertemenge angeben</span></div>
-  <p>Skizziere die folgenden Graphen <strong>von Hand</strong>. Bestimme jeweils zuerst den Startpunkt \((u \mid v)\) und die Definitionsmenge. Vergleiche danach mit der Lösung.</p>
+  <p>Skizziere die folgenden Graphen <strong>von Hand</strong> auf Häuschenpapier. Bestimme jeweils zuerst den Startpunkt und die Definitionsmenge, dann zwei weitere Gitterpunkte und die Wertemenge. Vergleiche danach mit der Lösung.</p>
   <ol class="aufg-liste">
-    <li>\(y = \sqrt{x-2} + 1\)</li>
-    <li>\(y = -2\sqrt{x} + 3\)</li>
-    <li>\(y = \sqrt{x+3} - 2\)</li>
+    <li>\(y = 2\sqrt{x+2} - 4\)</li>
+    <li>\(y = -\sqrt{x-2} + 4\)</li>
+    <li>\(y = \sqrt{1-x} + 1\)</li>
   </ol>
-  <div class="eingabe-row"><label>a) D = [ ? ; ∞[ — untere Grenze:&nbsp;</label><input type="text" id="a2-1" placeholder="u"><button class="btn-pruef" onclick="chkNum('a2-1', 2, 0.01, '')">Prüfen</button></div>
+  <div class="eingabe-row"><label>1. D = [ ? ; +∞[, untere Grenze:&nbsp;</label><input type="text" id="a2-1" placeholder="Grenze"><button class="btn-pruef" onclick="chkNum('a2-1', -2, 0.01, '')">Prüfen</button></div>
   <div class="cr" id="a2-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>c) D = [ ? ; ∞[ — untere Grenze:&nbsp;</label><input type="text" id="a2-2" placeholder="u"><button class="btn-pruef" onclick="chkNum('a2-2', -3, 0.01, '')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>3. D = ]−∞; ? ], obere Grenze:&nbsp;</label><input type="text" id="a2-2" placeholder="Grenze"><button class="btn-pruef" onclick="chkNum('a2-2', 1, 0.01, '')">Prüfen</button></div>
   <div class="cr" id="a2-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a2'); drawA2Sol();">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
@@ -659,9 +738,9 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       <div class="cv-wrap" style="margin-bottom:8px"><canvas id="a2-canvas" height="240"></canvas></div>
       <ol class="aufg-liste">
-        <li><span style="color:#1a4f8a;font-weight:700">Blau:</span> Startpunkt \((2 \mid 1)\), \(D = [2;\, +\infty[\), \(W = [1;\, +\infty[\).</li>
-        <li><span style="color:#1f6b3a;font-weight:700">Grün:</span> Startpunkt \((0 \mid 3)\), an der \(x\)-Achse gespiegelt und gestreckt; \(D = \mathbb{R}_0^+\), \(W = ]{-\infty};\, 3]\).</li>
-        <li><span style="color:#5b2d8e;font-weight:700">Violett:</span> Startpunkt \((-3 \mid -2)\), \(D = [-3;\, +\infty[\), \(W = [-2;\, +\infty[\).</li>
+        <li><span style="color:#1a4f8a;font-weight:700">Blau:</span> Startpunkt \((-2 \mid -4)\), auf das Doppelte gestreckt, weiter durch \((-1 \mid -2)\) und \((2 \mid 0)\). \(D = [-2;\, +\infty[\), \(W = [-4;\, +\infty[\).</li>
+        <li><span style="color:#1f6b3a;font-weight:700">Grün:</span> an der \(x\)-Achse gespiegelt, dann verschoben. Startpunkt \((2 \mid 4)\), weiter durch \((3 \mid 3)\) und \((6 \mid 2)\). \(D = [2;\, +\infty[\), \(W = \,]{-\infty};\, 4]\).</li>
+        <li><span style="color:#5b2d8e;font-weight:700">Violett:</span> \(1 - x \geq 0\) gibt \(x \leq 1\). Startpunkt \((1 \mid 1)\), die Kurve läuft nach links durch \((0 \mid 2)\) und \((-3 \mid 3)\). \(D = \,]{-\infty};\, 1]\), \(W = [1;\, +\infty[\).</li>
       </ol>
     </div>
   </div>
@@ -673,39 +752,42 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Ordinatenabschnitt und Nullstelle</div>
-    <p>Bestimme Ordinatenabschnitt und Nullstelle von \(f(x) = 2\sqrt{x+4} - 6\).</p>
-    <div class="eingabe-row"><label>y₀ =&nbsp;</label><input type="text" id="a3a1" placeholder="y₀"><button class="btn-pruef" onclick="chkNum('a3a1', -2, 0.01, '')">Prüfen</button></div>
+    <p>Bestimme Ordinatenabschnitt und Nullstelle von \(f(x) = 4\sqrt{x+9} - 16\).</p>
+    <div class="eingabe-row"><label>y₀ =&nbsp;</label><input type="text" id="a3a1" placeholder="y₀"><button class="btn-pruef" onclick="chkNum('a3a1', -4, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3a1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>x₀ =&nbsp;</label><input type="text" id="a3a2" placeholder="x₀"><button class="btn-pruef" onclick="chkNum('a3a2', 5, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>x₀ =&nbsp;</label><input type="text" id="a3a2" placeholder="x₀"><button class="btn-pruef" onclick="chkNum('a3a2', 7, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3a2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Ordinatenabschnitt: \(y_0 = 2\sqrt{0+4} - 6 = 2 \cdot 2 - 6 = -2\).</p>
-        <p>Nullstelle: \(2\sqrt{x_0+4} = 6 \Rightarrow \sqrt{x_0+4} = 3 \Rightarrow x_0 + 4 = 9 \Rightarrow x_0 = 5\). Probe: \(2\sqrt{9} - 6 = 0\) ✓</p>
+        <p>Ordinatenabschnitt: \(y_0 = 4\sqrt{9} - 16 = 12 - 16 = -4\).</p>
+        <p>Nullstelle: \(4\sqrt{x_0+9} = 16\), also \(\sqrt{x_0+9} = 4\) und \(x_0 + 9 = 16\). Das gibt \(x_0 = 7\). Probe: \(4\sqrt{16} - 16 = 0\) ✓</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 b) Definitionsmenge</div>
-    <p>Bestimme die maximale Definitionsmenge von \(y = 3\sqrt{x-2}\).</p>
-    <div class="eingabe-row"><label>D = [ ? ; ∞[ — untere Grenze:&nbsp;</label><input type="text" id="a3b1" placeholder="u"><button class="btn-pruef" onclick="chkNum('a3b1', 2, 0.01, '')">Prüfen</button></div>
+    <div class="block-titel">🟠 b) Definitions- und Wertemenge</div>
+    <p>Bestimme die maximale Definitionsmenge und die Wertemenge von \(y = 7 - 2\sqrt{12 - 3x}\).</p>
+    <div class="eingabe-row"><label>D = ]−∞; ? ], obere Grenze:&nbsp;</label><input type="text" id="a3b1" placeholder="Grenze"><button class="btn-pruef" onclick="chkNum('a3b1', 4, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3b1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>W = ]−∞; ? ], obere Grenze:&nbsp;</label><input type="text" id="a3b2" placeholder="Grenze"><button class="btn-pruef" onclick="chkNum('a3b2', 7, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3b2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3b">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(x - 2 \geq 0 \Rightarrow x \geq 2 \Rightarrow D = [2;\, +\infty[\). Wertemenge: \(W = \mathbb{R}_0^+\) (positiver Streckfaktor).</p>
+        <p>\(12 - 3x \geq 0\) gibt \(-3x \geq -12\). Beim Teilen durch \(-3\) kehrt sich das Ungleichheitszeichen um: \(x \leq 4\), also \(D = \,]{-\infty};\, 4]\).</p>
+        <p>Die Wurzel ist \(\geq 0\), von \(7\) wird also nie etwas Negatives abgezogen: \(W = \,]{-\infty};\, 7]\). Den Wert \(7\) erreicht die Funktion am Startpunkt \((4 \mid 7)\).</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 c) Parameter aus zwei Punkten</div>
-    <p>Die Funktion \(f(x) = a \cdot \sqrt[n]{x}\) geht durch \(P = (1 \mid 2)\) und \(Q = (8 \mid 4)\). Bestimme \(a\) und \(n\).</p>
-    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3c1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3c1', 2, 0.01, '')">Prüfen</button></div>
+    <p>Die Funktion \(f(x) = a \cdot \sqrt[n]{x}\) geht durch \(P = (8 \mid -6)\) und \(Q = (216 \mid -18)\). Bestimme \(a\) und \(n\).</p>
+    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3c1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3c1', -3, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3c1-cr"></div>
     <div class="eingabe-row" style="margin-top:6px"><label>n =&nbsp;</label><input type="text" id="a3c2" placeholder="n"><button class="btn-pruef" onclick="chkNum('a3c2', 3, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3c2-cr"></div>
@@ -713,32 +795,59 @@ MathJax = {
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Aus \(P\): \(a \cdot \sqrt[n]{1} = 2 \Rightarrow a = 2\). Aus \(Q\): \(2 \cdot \sqrt[n]{8} = 4 \Rightarrow \sqrt[n]{8} = 2 \Rightarrow 2^n = 8 \Rightarrow n = 3\).</p>
-        <p>Also \(f(x) = 2\sqrt[3]{x}\). Probe: \(2 \cdot \sqrt[3]{8} = 2 \cdot 2 = 4\) ✓</p>
+        <p>Einsetzen: \(a \cdot \sqrt[n]{216} = -18\) und \(a \cdot \sqrt[n]{8} = -6\). Dividieren:</p>
+        \[ \sqrt[n]{\frac{216}{8}} = \frac{-18}{-6} \]
+        \[ \sqrt[n]{27} = 3 \;\Longrightarrow\; 3^n = 27 \;\Longrightarrow\; n = 3 \]
+        <p>Mit \(P\): \(a \cdot \sqrt[3]{8} = -6\), also \(a = -3\) und \(f(x) = -3\sqrt[3]{x}\). Probe mit \(Q\): \(-3 \cdot 6 = -18\) ✓</p>
       </div>
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 d) Wurzelgleichungen — grafisch lösen, algebraisch prüfen</div>
+    <p>Skizziere zu 1, 3 und 4 die Graphen beider Seiten: Wie viele Lösungen gibt es? Berechne sie dann und mache die Probe.</p>
     <ol class="aufg-liste">
-      <li>\(\sqrt{x+2} = 6\)</li>
-      <li>\(\sqrt{2x-1} = 2\)</li>
-      <li>\(2\sqrt{3-x} = -1\)</li>
+      <li>\(\sqrt{x+5} = 3\)</li>
+      <li>\(\sqrt[4]{3x-2} = 2\)</li>
+      <li>\(4 + \sqrt{5-x} = 1\)</li>
+      <li>\(\sqrt{x+4} = x - 2\)</li>
     </ol>
-    <div class="eingabe-row"><label>1. x =&nbsp;</label><input type="text" id="a3d1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3d1', 34, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row"><label>1. x =&nbsp;</label><input type="text" id="a3d1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3d1', 4, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3d1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>2. x =&nbsp;</label><input type="text" id="a3d2" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3d2', 2.5, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>2. x =&nbsp;</label><input type="text" id="a3d2" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3d2', 6, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3d2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>4. x =&nbsp;</label><input type="text" id="a3d4" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3d4', 5, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3d4-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3d">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
         <ol class="aufg-liste">
-          <li>Quadrieren: \(x + 2 = 36 \Rightarrow x = 34\). Probe: \(\sqrt{36} = 6\) ✓</li>
-          <li>Quadrieren: \(2x - 1 = 4 \Rightarrow x = 2.5\). Probe: \(\sqrt{4} = 2\) ✓</li>
-          <li><strong>Keine Lösung:</strong> Die linke Seite ist \(\geq 0\), die rechte \(-1 &lt; 0\). \(L = \{\,\}\) — grafisch: Die Wurzelkurve und die Gerade \(y = -1\) schneiden sich nie.</li>
+          <li>Quadrieren: \(x + 5 = 9\), also \(x = 4\). Probe: \(\sqrt{9} = 3\) ✓</li>
+          <li>Hoch \(4\): \(3x - 2 = 16\), also \(x = 6\). Probe: \(\sqrt[4]{16} = 2\) ✓</li>
+          <li><strong>Keine Lösung:</strong> Die Wurzel allein gestellt ist \(\sqrt{5-x} = -3\), aber Wurzelwerte sind nie negativ. \(\mathbb{L} = \{\,\}\). Grafisch: Die Kurve \(y = 4 + \sqrt{5-x}\) verläuft nie unterhalb von \(4\) und trifft die Gerade \(y = 1\) nicht.</li>
+          <li>Quadrieren:
+            \[ x + 4 = x^2 - 4x + 4 \]
+            \[ x^2 - 5x = 0 \]
+            Kandidaten \(0\) und \(5\). Probe: \(x = 5\) gibt \(\sqrt{9} = 3\) und \(5 - 2 = 3\) ✓, aber \(x = 0\) gibt \(\sqrt{4} = 2\) und \(0 - 2 = -2\) ✗. Nur \(x = 5\) ist eine Lösung. Grafisch: Die Gerade \(y = x - 2\) schneidet die Wurzelkurve einmal. Bei \(x = 0\) schneidet sie den gespiegelten Ast \(y = -\sqrt{x+4}\), daher die Scheinlösung.</li>
         </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 e) Gleichung aus dem Graphen</div>
+    <p>Der Graph gehört zu einer Funktion \(y = a \cdot \sqrt{x-u} + v\), die markierten Punkte sind Gitterpunkte. Bestimme die Gleichung.</p>
+    <div class="cv-wrap" style="margin-bottom:10px"><canvas id="a3e-canvas" height="220"></canvas></div>
+    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3e1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3e1', 1.5, 0.001, '')">Prüfen</button></div>
+    <div class="cr" id="a3e1-cr"></div>
+    <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3e">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <p>Der Startpunkt \((-3 \mid -2)\) gibt \(u = -3\) und \(v = -2\). Der Punkt \((1 \mid 1)\) gibt \(a\):</p>
+        \[ a \cdot \sqrt{1+3} - 2 = 1 \;\Longrightarrow\; 2a = 3 \;\Longrightarrow\; a = 1.5 \]
+        \[ y = 1.5 \cdot \sqrt{x+3} - 2 \]
       </div>
     </div>
   </div>
@@ -746,29 +855,40 @@ MathJax = {
 
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Fadenpendel — hin und zurück</span></div>
-  <p>Für ein Fadenpendel gilt \(T = 2\pi\sqrt{\dfrac{l}{g}}\) mit \(g = 9.81\ \text{m/s}^2\).</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Umkehrfunktionen berechnen und zeichnen</span></div>
+  <p>Bestimme zu jeder Funktion die Umkehrfunktion mit Definitions- und Wertemenge.</p>
   <ol class="aufg-liste">
-    <li>Zeige, dass auf der Erde näherungsweise \(T \approx 2\sqrt{l}\) gilt.</li>
-    <li>Berechne \(T\) für \(l = 1\) m.</li>
-    <li>Bestimme die Umkehrfunktion \(l(T)\) und berechne die Pendellänge für \(T = 1\) s.</li>
-    <li>Welche Schwingungsdauer hätte ein 1-m-Pendel auf dem Mond (\(g = 1.6\ \text{m/s}^2\))?</li>
+    <li>\(f(x) = (x+1)^2 - 4\) mit \(D_f = [-1;\, +\infty[\). Zeichne auch die Graphen von \(f\) und \(f^{-1}\).</li>
+    <li>\(g(x) = (x+1)^2 - 4\) mit \(D_g = \,]{-\infty};\, -1]\). Was ändert sich gegenüber der ersten Funktion?</li>
+    <li>\(h(x) = \sqrt{2x+8} - 1\)</li>
+    <li>\(k(x) = \dfrac{27}{x^3}\) mit \(D_k = \mathbb{R}^+\)</li>
   </ol>
-  <div class="eingabe-row"><label>T(1 m) ≈&nbsp;</label><input type="text" id="a4-1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a4-1', 2.01, 0.02, 's')">Prüfen</button></div>
+  <p>Probe mit je einem Wert:</p>
+  <div class="eingabe-row"><label>1. f⁻¹(5) =&nbsp;</label><input type="text" id="a4-1" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a4-1', 2, 0.01, '')">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>l bei T = 1 s ≈&nbsp;</label><input type="text" id="a4-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a4-2', 0.25, 0.005, 'm')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>2. g⁻¹(0) =&nbsp;</label><input type="text" id="a4-2" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a4-2', -3, 0.01, '')">Prüfen</button></div>
   <div class="cr" id="a4-2-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>T auf dem Mond ≈&nbsp;</label><input type="text" id="a4-3" placeholder="s"><button class="btn-pruef" onclick="chkNum('a4-3', 4.97, 0.05, 's')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>3. h⁻¹(3) =&nbsp;</label><input type="text" id="a4-3" placeholder="Wert"><button class="btn-pruef" onclick="chkNum('a4-3', 4, 0.01, '')">Prüfen</button></div>
   <div class="cr" id="a4-3-cr"></div>
-  <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
+  <button class="loesung-toggle" onclick="toggleL('l-a4'); drawA4Sol();">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(T = \dfrac{2\pi}{\sqrt{g}} \cdot \sqrt{l} = \dfrac{2\pi}{\sqrt{9.81}} \cdot \sqrt{l} \approx 2.006 \cdot \sqrt{l} \approx 2\sqrt{l}\). ✓</li>
-        <li>\(T(1) = 2\pi\sqrt{1/9.81} \approx 2.01\) s.</li>
-        <li>Quadrieren und auflösen: \(T^2 = 4\pi^2 \cdot \dfrac{l}{g} \Rightarrow l(T) = \dfrac{g \cdot T^2}{4\pi^2} \approx 0.248 \cdot T^2\). Für \(T = 1\) s: \(l \approx 0.25\) m — die Umkehrfunktion der Wurzelfunktion ist eine quadratische Funktion.</li>
-        <li>\(T = 2\pi\sqrt{1/1.6} \approx 4.97\) s — auf dem Mond schwingt dasselbe Pendel rund 2.5-mal langsamer.</li>
+        <li>\((x+1)^2 = y + 4\), und wegen \(x \geq -1\) ist \(x + 1 = +\sqrt{y+4}\):
+          \[ f^{-1}(x) = \sqrt{x+4} - 1 \]
+          \(D_{f^{-1}} = W_f = [-4;\, +\infty[\), \(W_{f^{-1}} = D_f = [-1;\, +\infty[\). Gitterpunkte von \(f\): \((-1 \mid -4)\), \((0 \mid -3)\), \((1 \mid 0)\), \((2 \mid 5)\). Getauscht liegen sie auf dem Graphen von \(f^{-1}\).
+          <div class="cv-wrap" style="margin:8px auto"><canvas id="a4-canvas" height="240"></canvas></div>
+          \(f\) blau, \(f^{-1}\) grün, Gerade \(y = x\) gestrichelt.</li>
+        <li>Auf dem linken Ast ist \(x + 1\) nicht positiv, darum gilt das Minuszeichen:
+          \[ g^{-1}(x) = -\sqrt{x+4} - 1 \]
+          \(D_{g^{-1}} = [-4;\, +\infty[\) bleibt gleich, aber \(W_{g^{-1}} = \,]{-\infty};\, -1]\).</li>
+        <li>\(D_h = [-4;\, +\infty[\), \(W_h = [-1;\, +\infty[\). Auflösen: \(2x + 8 = (y+1)^2\).
+          \[ h^{-1}(x) = \tfrac{1}{2}(x+1)^2 - 4 \]
+          \(D_{h^{-1}} = [-1;\, +\infty[\), \(W_{h^{-1}} = [-4;\, +\infty[\). Der Graph ist nur eine halbe Parabel.</li>
+        <li>\(x^3 = \dfrac{27}{y}\), also \(x = \dfrac{3}{\sqrt[3]{y}}\).
+          \[ k^{-1}(x) = \frac{3}{\sqrt[3]{x}} = 3x^{-\frac{1}{3}} \]
+          \(D_{k^{-1}} = W_{k^{-1}} = \mathbb{R}^+\)</li>
       </ol>
     </div>
   </div>
@@ -776,27 +896,26 @@ MathJax = {
 
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Wasserwellen im Ozean</span></div>
-  <p>Die Geschwindigkeit von Oberflächenwellen hängt von der Wellenlänge \(x\) ab (nicht von der Wellenhöhe):</p>
-  \[ v = 1.25 \cdot \sqrt{x} \qquad (v \text{ in m/s},\ x \text{ in m}) \]
-  <p>Die Formel gilt, solange die Wellenlänge höchstens das Sechsfache der Wassertiefe \(h\) beträgt.</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Wie dick muss das Rohr sein?</span></div>
+  <p>Fliesst Wasser mit \(2\) m/s durch ein Rohr, so hängt der nötige Innendurchmesser \(d\) von der Wassermenge \(Q\) ab:</p>
+  \[ d = 3.26 \cdot \sqrt{Q} \qquad (d \text{ in mm},\ Q \text{ in Litern pro Minute}) \]
   <ol class="aufg-liste">
-    <li>Berechne die Geschwindigkeit für Wellenlängen von \(20\) m und \(100\) m.</li>
-    <li>Wie schnell können Wellen in einem Ozean der Tiefe \(4000\) m höchstens werden?</li>
-    <li>Wie lange bräuchte eine solche Welle für eine Erdumrundung (\(40\,000\) km)?</li>
+    <li>Berechne den Durchmesser für einen Gartenschlauch (\(20\) L/min) und für einen Hydranten (\(1500\) L/min).</li>
+    <li>Welche Frage beantwortet die Umkehrfunktion \(Q(d)\)? Gib ihre Gleichung an und berechne, wie viel Wasser durch ein Rohr mit \(25\) mm Durchmesser fliesst.</li>
+    <li>Jemand ersetzt ein Rohr durch zwei Rohre mit je dem halben Durchmesser. Reicht das für die gleiche Wassermenge?</li>
   </ol>
-  <div class="eingabe-row"><label>v(100) =&nbsp;</label><input type="text" id="a5-1" placeholder="m/s"><button class="btn-pruef" onclick="chkNum('a5-1', 12.5, 0.1, 'm/s')">Prüfen</button></div>
+  <div class="eingabe-row"><label>d beim Hydranten ≈&nbsp;</label><input type="text" id="a5-1" placeholder="mm"><button class="btn-pruef" onclick="chkNum('a5-1', 126, 1, 'mm')">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>v_max ≈&nbsp;</label><input type="text" id="a5-2" placeholder="m/s"><button class="btn-pruef" onclick="chkNum('a5-2', 194, 2, 'm/s')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Q bei 25 mm ≈&nbsp;</label><input type="text" id="a5-2" placeholder="L/min"><button class="btn-pruef" onclick="chkNum('a5-2', 58.8, 0.5, 'L/min')">Prüfen</button></div>
   <div class="cr" id="a5-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(v(20) = 1.25\sqrt{20} \approx 5.59\) m/s und \(v(100) = 1.25\sqrt{100} = 12.5\) m/s.</li>
-        <li>Maximale Wellenlänge: \(x_{\max} = 6 \cdot 4000 = 24\,000\) m. Also \(v_{\max} = 1.25 \cdot \sqrt{24\,000} \approx 193.6\) m/s — fast \(700\) km/h (Tsunami-Grössenordnung).</li>
-        <li>\(t = \dfrac{40\,000\,000\ \text{m}}{193.6\ \text{m/s}} \approx 206\,600\ \text{s} \approx 57.4\) h — knapp zweieinhalb Tage.</li>
+        <li>\(d = 3.26 \cdot \sqrt{20} \approx 14.6\) mm und \(d = 3.26 \cdot \sqrt{1500} \approx 126\) mm. Die Wassermenge ist \(75\)-mal so gross, der Durchmesser nur \(\sqrt{75} \approx 8.7\)-mal.</li>
+        <li>Sie beantwortet die Frage: Wie viel Wasser fliesst pro Minute durch ein Rohr mit bekanntem Durchmesser? Auflösen, ohne die Buchstaben zu tauschen: \(Q(d) = \left(\dfrac{d}{3.26}\right)^2 \approx 0.0941 \cdot d^2\) mit \(d \geq 0\). \(Q(25) \approx 58.8\) L/min.</li>
+        <li>Nein. \(Q\) ist proportional zu \(d^2\): Halber Durchmesser gibt \(\left(\tfrac{1}{2}\right)^2 = \tfrac{1}{4}\) der Wassermenge. Zwei solche Rohre liefern zusammen nur die Hälfte, nötig wären vier.</li>
       </ol>
     </div>
   </div>
@@ -804,25 +923,30 @@ MathJax = {
 
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Der Stein im Brunnen</span></div>
-  <p>Für die Fallhöhe gilt \(s(t) = \tfrac{1}{2} g t^2\) mit \(g = 9.81\ \text{m/s}^2\); der Schall läuft mit \(v = 340\) m/s zurück.</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Schallgeschwindigkeit und Temperatur</span></div>
+  <p>Die Schallgeschwindigkeit \(v\) in der Luft hängt von der Temperatur \(\vartheta\) ab:</p>
+  \[ v(\vartheta) = 20.05 \cdot \sqrt{\vartheta + 273.15} \qquad (v \text{ in m/s},\ \vartheta \text{ in °C}) \]
   <ol class="aufg-liste">
-    <li>Löse \(s(t)\) nach \(t\) auf. Welcher Funktionstyp ergibt sich?</li>
-    <li>Ein Stein fällt in einen \(100\) m tiefen Sodbrunnen. Nach welcher Zeit hört man den Aufprall (Fallzeit + Schall-Laufzeit)?</li>
-    <li>In einem anderen Brunnen hört man den Aufprall nach \(1.8\) s. Wie tief ist der Brunnen (mit Berücksichtigung des Schalls)?</li>
+    <li>Berechne \(v\) bei \(20\) °C und bei \(-10\) °C.</li>
+    <li>Gib den Startpunkt des Graphen und die maximale Definitionsmenge an. Was bedeutet der Startpunkt?</li>
+    <li>Ein Messgerät bestimmt die Schallgeschwindigkeit zu \(320\) m/s. Wie lautet die Umkehrfunktion \(\vartheta(v)\), und wie kalt ist es?</li>
+    <li>Eine Faustregel sagt: «Pro Grad wird der Schall rund \(0.6\) m/s schneller.» Prüfe sie zwischen \(0\) °C und \(30\) °C. Warum kann die Regel nicht für alle Temperaturen gelten?</li>
   </ol>
-  <div class="eingabe-row"><label>2. Gesamtzeit ≈&nbsp;</label><input type="text" id="a6-1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a6-1', 4.81, 0.02, 's')">Prüfen</button></div>
+  <div class="eingabe-row"><label>v bei 20 °C ≈&nbsp;</label><input type="text" id="a6-1" placeholder="m/s"><button class="btn-pruef" onclick="chkNum('a6-1', 343.3, 0.5, 'm/s')">Prüfen</button></div>
   <div class="cr" id="a6-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>3. Tiefe ≈&nbsp;</label><input type="text" id="a6-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a6-2', 15.1, 0.2, 'm')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Temperatur bei 320 m/s ≈&nbsp;</label><input type="text" id="a6-2" placeholder="°C"><button class="btn-pruef" onclick="chkNum('a6-2', -18.4, 0.2, '°C')">Prüfen</button></div>
   <div class="cr" id="a6-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(t(s) = \sqrt{\dfrac{2s}{g}}\) — die Umkehrfunktion der quadratischen Fallfunktion ist eine <strong>Wurzelfunktion</strong>.</li>
-        <li>Fallzeit \(t_1 = \sqrt{200/9.81} \approx 4.52\) s, Schall \(t_2 = 100/340 \approx 0.29\) s, zusammen \(\approx 4.81\) s.</li>
-        <li>Ansatz: \(t_1 + t_2 = 1.8\) mit \(s = \tfrac{1}{2} g t_1^2 = 4.905\,t_1^2\) und \(t_2 = \tfrac{s}{340} = \tfrac{4.905\,t_1^2}{340}\). Einsetzen: \(t_1 + \tfrac{4.905\,t_1^2}{340} = 1.8\); mal \(340\) ergibt die quadratische Gleichung \(4.905\,t_1^2 + 340\,t_1 - 612 = 0\) mit der positiven Lösung \(t_1 \approx 1.756\) s. Daraus \(s = \tfrac{1}{2} \cdot 9.81 \cdot 1.756^2 \approx 15.1\) m. (Ohne Schallkorrektur ergäben sich \(15.9\) m — der Schall macht knapp einen Meter aus.)</li>
+        <li>\(v(20) = 20.05 \cdot \sqrt{293.15} \approx 343.3\) m/s und \(v(-10) = 20.05 \cdot \sqrt{263.15} \approx 325.2\) m/s.</li>
+        <li>Startpunkt \((-273.15 \mid 0)\), \(D = [-273.15;\, +\infty[\). Das ist der absolute Nullpunkt, kältere Temperaturen gibt es nicht. (Luft ist dort längst nicht mehr gasförmig, die Formel gilt also nur in einem Teil von \(D\).)</li>
+        <li>Die Buchstaben bleiben, denn sie stehen für bestimmte Grössen:
+          \[ \vartheta(v) = \left(\frac{v}{20.05}\right)^2 - 273.15 \qquad (v \geq 0) \]
+          \(\vartheta(320) \approx -18.4\) °C</li>
+        <li>\(v(0) \approx 331.4\) m/s, \(v(30) \approx 349.1\) m/s. Der Unterschied ist rund \(17.7\) m/s, pro Grad also \(0.59\) m/s ✓. Die Wurzelkurve ist in diesem kurzen Abschnitt fast gerade. Auf der ganzen Definitionsmenge ist sie es nicht: Sie steigt beim Startpunkt steil und wird immer flacher.</li>
       </ol>
     </div>
   </div>
@@ -830,32 +954,27 @@ MathJax = {
 
 <!-- A7 (Vertiefung) -->
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Zehnkampf-Punkteformeln <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Der Leichtathletik-Weltverband vergibt Zehnkampf-Punkte nach Potenzformeln: für Laufdisziplinen \(P(l) = A \cdot (B - l)^C\), für Sprung- und Wurfdisziplinen \(P(l) = A \cdot (l - B)^C\) (Leistung \(l\) in s bzw. cm/m):</p>
-  <table class="ftb-tabelle">
-    <thead><tr><th>Disziplin</th><th>A</th><th>B</th><th>C</th></tr></thead>
-    <tbody>
-      <tr><td style="font-family:var(--sans);text-align:left">100 m [s]</td><td>25.4347</td><td>18</td><td>1.81</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Weitsprung [cm]</td><td>0.14354</td><td>220</td><td>1.40</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Kugelstossen [m]</td><td>51.39</td><td>1.5</td><td>1.05</td></tr>
-    </tbody>
-  </table>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Wie lange dauert ein Jahr auf dem Jupiter? <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Für alle Himmelskörper, die um die Sonne kreisen, gilt das dritte Kepler'sche Gesetz \(T^2 = a^3\). Dabei ist \(T\) die Umlaufzeit in Jahren und \(a\) die mittlere Entfernung von der Sonne in Astronomischen Einheiten (AE). Die Erde hat \(a = 1\) AE und \(T = 1\) Jahr.</p>
   <ol class="aufg-liste">
-    <li>Schreibe den Exponenten \(C = 1.4\) des Weitsprungs als gemeinen Bruch.</li>
-    <li>Bestimme die Umkehrzuordnung „Punkte \(\to\) Leistung": Löse \(P = A(l-B)^C\) nach \(l\) auf. Welche Rolle spielt dabei die Wurzel?</li>
-    <li>Welche Leistung braucht es in jeder der drei Disziplinen für \(1000\) Punkte?</li>
+    <li>Schreibe \(T(a)\) mit einer Wurzel und als Potenz mit rationalem Exponenten. Wie lange braucht Jupiter (\(a = 5.20\) AE) für einen Umlauf?</li>
+    <li>Bestimme die Umkehrfunktion \(a(T)\), ebenfalls in beiden Schreibweisen. Der Halley'sche Komet kommt rund alle \(76\) Jahre wieder. Wie gross ist seine mittlere Entfernung von der Sonne?</li>
+    <li>Ein Himmelskörper ist viermal so weit von der Sonne entfernt wie ein anderer. Wie verhalten sich die Umlaufzeiten?</li>
+    <li>Der Graph von \(T(a)\) wird immer steiler, jener von \(a(T)\) immer flacher. Woran erkennt man das an den Exponenten, und wie hängen die beiden Graphen zusammen?</li>
   </ol>
+  <div class="eingabe-row"><label>T von Jupiter ≈&nbsp;</label><input type="text" id="a7-1" placeholder="Jahre"><button class="btn-pruef" onclick="chkNum('a7-1', 11.9, 0.1, 'Jahre')">Prüfen</button></div>
+  <div class="cr" id="a7-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>a von Halley ≈&nbsp;</label><input type="text" id="a7-2" placeholder="AE"><button class="btn-pruef" onclick="chkNum('a7-2', 17.9, 0.1, 'AE')">Prüfen</button></div>
+  <div class="cr" id="a7-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(1.4 = \dfrac{7}{5}\), also \((l-B)^{7/5} = \sqrt[5]{(l-B)^7}\).</li>
-        <li>\(P = A(l-B)^C \Rightarrow (l-B)^C = \dfrac{P}{A} \Rightarrow l = B + \left(\dfrac{P}{A}\right)^{1/C}\). Der Exponent \(\tfrac{1}{C}\) ist eine <strong>Wurzel</strong> — die Umkehrung des Potenzierens, genau wie bei \(x^n \leftrightarrow \sqrt[n]{x}\). (Laufdisziplinen analog: \(l = B - (P/A)^{1/C}\).)</li>
-        <li>100 m: \(l = 18 - (1000/25.4347)^{1/1.81} \approx 10.40\) s.<br>
-            Weitsprung: \(l = 220 + (1000/0.14354)^{1/1.4} \approx 776\) cm \(\approx 7.76\) m.<br>
-            Kugelstossen: \(l = 1.5 + (1000/51.39)^{1/1.05} \approx 18.4\) m.<br>
-            Alles Weltklasse-Leistungen — 1000 Punkte pro Disziplin entsprechen rund 10 000 Zehnkampf-Punkten.</li>
+        <li>\(T(a) = \sqrt{a^3} = a^{\frac{3}{2}}\), denn \(T\) ist positiv. \(T(5.20) = \sqrt{5.20^3} \approx 11.9\) Jahre.</li>
+        <li>\(a(T) = \sqrt[3]{T^2} = T^{\frac{2}{3}}\). Der neue Exponent ist der Kehrwert des alten, wie bei \(x^n\) und \(x^{1/n}\). \(a(76) = \sqrt[3]{76^2} \approx 17.9\) AE.</li>
+        <li>\(T(4a) = (4a)^{\frac{3}{2}} = 4^{\frac{3}{2}} \cdot a^{\frac{3}{2}} = 8 \cdot T(a)\). Die Umlaufzeit ist achtmal so lang.</li>
+        <li>\(\tfrac{3}{2} &gt; 1\): \(T\) wächst stärker als proportional, der Graph wird steiler. \(\tfrac{2}{3}\) liegt zwischen \(0\) und \(1\): \(a\) wächst schwächer als proportional, der Graph wird flacher wie bei einer Wurzelfunktion. Zeichnet man beide ins gleiche Koordinatensystem, sind sie Spiegelbilder an der Winkelhalbierenden.</li>
       </ol>
     </div>
   </div>
@@ -867,7 +986,7 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Die Wurzelfunktion \(y = \sqrt[n]{x}\) ist die <strong>Umkehrfunktion</strong> der Potenzfunktion \(y = x^n\) (auf \(\mathbb{R}_0^+\)): Ihr Graph entsteht durch <strong>Spiegelung an der Winkelhalbierenden</strong> \(y = x\). Potenzfunktionen mit geradem Exponenten müssen dazu auf \(\mathbb{R}_0^+\) eingeschränkt werden; bei ungeradem Exponenten wäre die Umkehrung auf ganz \(\mathbb{R}\) möglich.</p>
+  <p>Die Wurzelfunktion \(y = \sqrt[n]{x}\) ist die <strong>Umkehrfunktion</strong> der Potenzfunktion \(y = x^n\) (auf \(\mathbb{R}_0^+\)): Ihr Graph entsteht durch <strong>Spiegelung an der Winkelhalbierenden</strong> \(y = x\). Potenzfunktionen mit geradem Exponenten müssen dazu auf \(\mathbb{R}_0^+\) eingeschränkt werden; bei ungeradem Exponenten wäre die Umkehrung auf ganz \(\mathbb{R}\) möglich. Beim Umkehren tauschen auch Definitions- und Wertemenge die Rollen.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
@@ -877,7 +996,8 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">\(D\) und \(W\)</td><td>\(D = W = \mathbb{R}_0^+\)</td><td style="font-family:var(--sans);text-align:left">Radikand und Wurzelwert \(\geq 0\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Gemeinsame Punkte</td><td>\((0 \mid 0)\), \((1 \mid 1)\)</td><td style="font-family:var(--sans);text-align:left">für alle Wurzelexponenten \(n\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Transformation</td><td>\(y = a\sqrt[n]{x-u} + v\)</td><td style="font-family:var(--sans);text-align:left">Startpunkt \((u \mid v)\), \(D = [u;\, +\infty[\)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Wurzelgleichung</td><td>\(\sqrt[n]{\dots} = c\)</td><td style="font-family:var(--sans);text-align:left">grafisch: Schnittpunkt mit \(y = c\) · algebraisch: hoch \(n\), dann Probe!</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Umkehrfunktion</td><td>\(D_{f^{-1}} = W_f\), \(W_{f^{-1}} = D_f\)</td><td style="font-family:var(--sans);text-align:left">nach \(x\) auflösen, \(x\) und \(y\) tauschen; \(D_f\) entscheidet über das Vorzeichen der Wurzel</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Wurzelgleichung</td><td>\(\sqrt[n]{\dots} = c\)</td><td style="font-family:var(--sans);text-align:left">grafisch: Schnittpunkt mit \(y = c\); algebraisch: Wurzel allein stellen, hoch \(n\), dann Probe</td></tr>
   </tbody>
 </table>
 
@@ -1117,7 +1237,7 @@ function updatePE(){
   const T = 2 * Math.PI * Math.sqrt(l / PE.g);
   // Eine Rechnung, eine Zeile (STYLEGUIDE §2.8): T(l) = 2π·√(l/g) = Zahl
   const lB = `\\textcolor{#1a4f8a}{${l.toFixed(1)}}`;
-  flTex('pe-eq', [`T(${lB}) = 2\\pi \\cdot \\sqrt{\\frac{${lB}}{9.81}}`, `= ${texE(T.toFixed(2), 's')}`]);
+  flTex('pe-eq', [`T(${lB}) = 2\\pi \\cdot \\sqrt{\\frac{${lB}}{9.81}}`, `\\approx ${texE(T.toFixed(2), 's')}`]);
   const {ctx, W, H, cx, cy} = gridApp('pe-canvas', 240, 0, 11, 0, 7, 1, 1, 'l [m]', 'T [s]');
   plotFx(ctx, cx, cy, x => 2 * Math.PI * Math.sqrt(x / PE.g), 0, 11, '#1a4f8a', 2.5, 1e6);
   // Der Term, den die Kurve zeigt — unten, unter der Kurve. Oben träfe ihn die
@@ -1153,8 +1273,9 @@ function updateUM(){
   document.getElementById('um-av').textContent = a.toFixed(1);
   const b = Math.pow(a, umN);
   const wSym = umN === 2 ? '√x' : '∛x';
+  const aT = String(a), bT = String(+b.toFixed(3));   // exakt: höchstens drei Dezimalen
   document.getElementById('um-eq').innerHTML =
-    `P(<span class="tx-blau">${a.toFixed(1)}</span> | ${fmt2(b)}) auf y = x${umN === 2 ? '²' : '³'} &nbsp;→&nbsp; P′(${fmt2(b)} | <span class="tx-blau">${a.toFixed(1)}</span>) auf y = ${wSym}`;
+    `P(<span class="tx-blau">${aT}</span> | ${bT}) auf y = x${umN === 2 ? '²' : '³'} &nbsp;→&nbsp; P′(${bT} | <span class="tx-blau">${aT}</span>) auf y = ${wSym}`;
   const {ctx, W, H} = initCanvas('um-canvas', 220, true);
   const xMin = -1, xMax = 4;
   const {cx, cy} = drawGrid(ctx, W, H, xMin, xMax, xMin, xMax);
@@ -1173,17 +1294,21 @@ function updateUM(){
     drawDot(ctx, cx, cy, a, b, '#1a4f8a', 7);
     drawDot(ctx, cx, cy, b, a, '#1f6b3a', 7);
     ctx.font = 'bold 13px monospace';
-    ctx.fillStyle = '#1a4f8a'; ctx.textAlign = 'left';
-    ctx.fillText('P', cx(a) - 14, cy(b) - 8);
-    ctx.fillStyle = '#1f6b3a';
-    ctx.fillText("P'", cx(b) + 8, cy(a) + 14);
+    // Für a > 1 liegt P über der Winkelhalbierenden, für a < 1 darunter; bei 0 und 1 fallen die Punkte zusammen
+    const oben = (txt, x, y) => beschriftung(ctx, txt, cx(x) - 9, cy(y) - 9, {align:'right', halo:true, W, H});
+    const unten = (txt, x, y) => beschriftung(ctx, txt, cx(x) + 9, cy(y) + 15, {align:'left', halo:true, W, H});
+    if(a === b){ ctx.fillStyle = '#1f6b3a'; oben("P = P'", a, b); }
+    else {
+      ctx.fillStyle = '#1a4f8a'; (b > a ? oben : unten)('P', a, b);
+      ctx.fillStyle = '#1f6b3a'; (b > a ? unten : oben)("P'", b, a);
+    }
   }
   // Kurven-Labels
   ctx.font = 'bold 13px monospace';
   ctx.fillStyle = '#1a4f8a'; ctx.textAlign = 'left';
-  ctx.fillText(umN === 2 ? 'y=x²' : 'y=x³', cx(Math.pow(3.4, 1 / umN)) - 48, cy(3.4));
+  beschriftung(ctx, umN === 2 ? 'y = x²' : 'y = x³', cx(Math.pow(3.4, 1 / umN)) - 10, cy(3.4), {align:'right', halo:true, W, H});
   ctx.fillStyle = '#1f6b3a';
-  ctx.fillText(umN === 2 ? 'y=√x' : 'y=∛x', cx(3.0), cy(Math.pow(3.0, 1 / umN)) - 10);
+  beschriftung(ctx, umN === 2 ? 'y = √x' : 'y = ∛x', cx(3.3), cy(Math.pow(3.3, 1 / umN)) - 9, {align:'right', halo:true, W, H});
 }
 document.getElementById('um-a').addEventListener('input', updateUM);
 
@@ -1263,7 +1388,8 @@ function updateWG(){
   // Rechts oberhalb von P läuft die steigende Kurve durch die Beschriftung;
   // darum rechts unterhalb — ausser nahe der x-Achse (c < 1) und am rechten Rand
   const unten = c >= 1 && xP <= 5;
-  beschriftung(ctx, `P(${fmt2(xP)}|${c.toFixed(2)})`, cx(xP) + (xP > 5 ? -8 : 8), cy(c) + (unten ? 20 : -10),
+  // Nahe der x-Achse (c < 1) steht die Beschriftung über der Kurve, sonst durchquert sie die Kurve
+  beschriftung(ctx, `P(${fmt2(xP)}|${c.toFixed(2)})`, cx(xP) + (xP > 5 ? -8 : 8), c < 1 ? cy(1.9) : cy(c) + (unten ? 20 : -10),
                {align: xP > 5 ? 'right' : 'left', halo:true, W, H});
   // Beschriftung der Kurven
   ctx.font = 'bold 13px monospace';
@@ -1282,7 +1408,7 @@ const a1G = [
   {label:'Graph 3', f: x => x < 0 ? NaN : -2 * Math.sqrt(x) + 3,   eq:'y = −2·√x + 3'},
   {label:'Graph 4', f: x => x < 0 ? NaN : Math.pow(x, 1/3),        eq:'y = ∛x'},
 ];
-const a1Opts = ['y = √x', 'y = √(x−2) + 1', 'y = −2·√x + 3', 'y = ∛x'];
+const a1Opts = ['y = −2·√x + 3', 'y = ∛x', 'y = √(x−2) + 1', 'y = √x'];   // andere Reihenfolge als die Graphen
 let a1Act = 0;
 function buildA1(){
   document.getElementById('a1-btns').innerHTML = a1G.map((g, i) =>
@@ -1309,7 +1435,9 @@ function checkA1(i){
   if(a1Opts[i] === g.eq){
     r.className = 'cr ok'; r.textContent = `✓ Richtig! ${g.eq}`;
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Achte auf den Startpunkt (u|v) und darauf, ob die Kurve steigt oder fällt.';
+    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. ' + (['y = √x', 'y = ∛x'].includes(g.eq) && ['y = √x', 'y = ∛x'].includes(a1Opts[i])
+      ? 'Der Startpunkt stimmt. Lies den Wert bei x = 4 ab: √4 = 2, aber ∛4 ≈ 1.59.'
+      : 'Achte auf den Startpunkt (u|v) und darauf, ob die Kurve steigt oder fällt.');
   }
 }
 
@@ -1318,20 +1446,49 @@ function drawA2Sol(){
   const body = document.getElementById('l-a2');
   if(!body.classList.contains('sichtbar')) return;
   const {ctx, W, H} = initCanvas('a2-canvas', 240, true);
-  const {cx, cy} = drawGrid(ctx, W, H, -4, 6, -4, 6);
-  plotFx(ctx, cx, cy, x => x < 2 ? NaN : Math.sqrt(x - 2) + 1,  -4, 6, '#1a4f8a', 2.5, 30);
-  plotFx(ctx, cx, cy, x => x < 0 ? NaN : -2 * Math.sqrt(x) + 3, -4, 6, '#1f6b3a', 2.5, 30);
-  plotFx(ctx, cx, cy, x => x < -3 ? NaN : Math.sqrt(x + 3) - 2, -4, 6, '#5b2d8e', 2.5, 30);
-  // Startpunkte markieren
-  drawDot(ctx, cx, cy, 2, 1, '#1a4f8a', 5);
-  drawDot(ctx, cx, cy, 0, 3, '#1f6b3a', 5);
-  drawDot(ctx, cx, cy, -3, -2, '#5b2d8e', 5);
+  const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, -5, 7, -6, 6);
+  plotFx(ctx, cx, cy, x => x < -2 ? NaN : 2 * Math.sqrt(x + 2) - 4, -2, 7, '#1a4f8a', 2.5, 30);
+  plotFx(ctx, cx, cy, x => x < 2 ? NaN : -Math.sqrt(x - 2) + 4, 2, 7, '#1f6b3a', 2.5, 30);
+  plotFx(ctx, cx, cy, x => x > 1 ? NaN : Math.sqrt(1 - x) + 1, 1, -5, '#5b2d8e', 2.5, 30);
+  // Startpunkte gross, weitere Gitterpunkte klein
+  [[-2, -4, '#1a4f8a'], [2, 4, '#1f6b3a'], [1, 1, '#5b2d8e']].forEach(p => drawDot(ctx, cx, cy, p[0], p[1], p[2], 5));
+  [[-1, -2, '#1a4f8a'], [2, 0, '#1a4f8a'], [3, 3, '#1f6b3a'], [6, 2, '#1f6b3a'], [0, 2, '#5b2d8e'], [-3, 3, '#5b2d8e']]
+    .forEach(p => drawDot(ctx, cx, cy, p[0], p[1], p[2], 3));
+  zahlenOben();
+}
+
+/* ══ Funktion (blau) und Umkehrfunktion (grün), gespiegelt an y = x: Beispiel 3 und A4 (1.) ══ */
+function drawPaar(id, H0, min, max, f, fVon, fBis, g, gVon, gBis, punkte){
+  const {ctx, W, H} = initCanvas(id, H0, true);
+  const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, min, max, min, max);
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, H); ctx.lineTo(W, 0); ctx.stroke(); ctx.setLineDash([]);
+  zahlenOben();
+  plotFx(ctx, cx, cy, f, fVon, fBis, '#1a4f8a', 2.5, 40);
+  plotFx(ctx, cx, cy, g, gVon, gBis, '#1f6b3a', 2.5, 40);
+  punkte.forEach(p => { drawDot(ctx, cx, cy, p[0], p[1], '#1a4f8a', 4); drawDot(ctx, cx, cy, p[1], p[0], '#1f6b3a', 4); });
+}
+function drawB3(){
+  drawPaar('b3-canvas', 220, -3, 7, x => 5 - 2 * Math.sqrt(x + 1), -1, 7, x => (x - 5) * (x - 5) / 4 - 1, -3, 5, [[-1, 5], [0, 3], [3, 1]]);
+}
+function drawA4Sol(){
+  if(!document.getElementById('l-a4').classList.contains('sichtbar')) return;
+  drawPaar('a4-canvas', 240, -5, 6, x => (x + 1) * (x + 1) - 4, -1, 6, x => Math.sqrt(x + 4) - 1, -4, 6, [[-1, -4], [0, -3], [1, 0], [2, 5]]);
+}
+function drawA3e(){
+  const {ctx, W, H} = initCanvas('a3e-canvas', 220, true);
+  const {cx, cy} = drawGrid(ctx, W, H, -5, 5, -5, 5);
+  plotFx(ctx, cx, cy, x => x < -3 ? NaN : 1.5 * Math.sqrt(x + 3) - 2, -3, 5, '#1a4f8a', 2.5, 30);
+  [[-3, -2], [1, 1]].forEach(p => drawDot(ctx, cx, cy, p[0], p[1], '#9b1c1c', 5));
 }
 
 /* ══ Zahlenwert-Prüfung ══ */
 function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+  // «x = −4», «1/4», «126 mm» und «−18.4 °C» gelten; eine zweite Zahl macht die Eingabe ungültig
+  let s = document.getElementById(id).value.replace(/[−–]/g, '-').replace(/[\s'’]/g, '').replace(',', '.');
+  s = s.slice(Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')) + 1);
+  const m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+(?:\.\d+)?))?(?:mm|m\/s|l\/min|°c|ae|jahren?|jahre)?$/i);
+  const v = m ? parseFloat(m[1]) / (m[2] ? parseFloat(m[2]) : 1) : NaN;
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
   if(!isNaN(v) && Math.abs(v - target) <= tol){
     r.className = 'cr ok'; r.textContent = `✓ Richtig: ${String(target).replace('-', '−')} ${einheit || ''}`.trim();
@@ -1365,8 +1522,9 @@ function drawTf(){
   const base = x => wurzel(x);
   const f    = x => { const w = wurzel(x - u); return isNaN(w) ? NaN : a * w + v; };
 
-  const xMin = -4, xMax = 6, yMin = -4, yMax = 4;
-  const {ctx, W, H} = initCanvas('tf-canvas', 260, false);
+  // gleicher Massstab auf beiden Achsen (11 × 11 Einheiten, quadratisch)
+  const xMin = -4, xMax = 7, yMin = -5.5, yMax = 5.5;
+  const {ctx, W, H} = initCanvas('tf-canvas', 260, true);
   const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, xMin, xMax, yMin, yMax, {zahlen:false});
 
   // Verbotenes Definitionsband x < u (Vereinbarung dieser Seite: D = [u; +∞[ für jede Wurzel)
@@ -1391,24 +1549,31 @@ function drawTf(){
   const vP = v === 0 ? '' : (v > 0 ? ` + ${fmt2(v)}` : ` − ${fmt2(-v)}`);
   ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.fillStyle = '#5b2d8e';
   const wP = tfN === 2 ? '√' : '∛';
-  beschriftung(ctx, `y = ${aP}${u === 0 ? wP + 'x' : `${wP}(${uP})`}${vP}`, W - 8, 19,
+  // Die Kurve steigt für a > 0: Dann ist unten rechts Platz, sonst oben rechts
+  const yT = a > 0 ? H - 27 : 19;
+  beschriftung(ctx, a === 0 ? `y = ${fmt2(v)}` : `y = ${aP}${u === 0 ? wP + 'x' : `${wP}(${uP})`}${vP}`, W - 8, yT,
                {align:'right', halo:true, W, H});
-  ctx.fillStyle = '#9ca3af'; ctx.font = 'bold 11px JetBrains Mono, monospace';
-  beschriftung(ctx, `gestrichelt: y = ${tfN === 2 ? '√x' : '∛x'}`, W - 8, 35,
+  ctx.fillStyle = '#6b7280'; ctx.font = 'bold 11px JetBrains Mono, monospace';
+  beschriftung(ctx, `gestrichelt: y = ${tfN === 2 ? '√x' : '∛x'}`, W - 8, yT + 16,
                {align:'right', halo:true, W, H});
   // Startpunkt (u | v)
+  // Achsenzahlen über Kurven und Flächen, aber unter dem Startpunkt
+  zahlenOben();
   drawDot(ctx, cx, cy, u, v, '#1f6b3a', 6);
   ctx.fillStyle = '#1f6b3a'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'left';
-  ctx.fillText(`(${fmt2(u)} | ${fmt2(v)})`, cx(u) + 9, cy(v) - 7);
+  // auf der Seite des Startpunkts, auf der die Kurve nicht verläuft; den Achsenzahlen ausweichen
+  let yS = cy(v) + (a > 0 ? 19 : -9);
+  if(Math.abs(yS - cy(0) - 14) < 16) yS = a > 0 ? cy(0) + 32 : cy(0) - 7;
+  beschriftung(ctx, `(${fmt2(u)} | ${fmt2(v)})`, cx(u) + 9, yS, {align:'left', halo:true, W, H});
 
   const wSym = tfN === 2 ? '√' : '∛';
   const aStr = a === 1 ? '' : (a === -1 ? '−' : fmt2(a) + '·');
   const arg = u === 0 ? 'x' : (u > 0 ? `(x − ${fmt2(u)})` : `(x + ${fmt2(-u)})`);
   const vStr = v === 0 ? '' : (v > 0 ? ` + ${fmt2(v)}` : ` − ${fmt2(-v)}`);
-  const dom = `D = [${fmt2(u)}; ∞[`;
-  document.getElementById('tf-eq').innerHTML = `y = ${aStr}${wSym}${arg}${vStr};  ${dom}`;
-  // Achsenzahlen zuletzt obenauf: Kurven und Flächen überdecken sie sonst.
-  zahlenOben();
+  const dom = `D = [${fmt2(u)}; +∞[`;
+  document.getElementById('tf-eq').innerHTML = a === 0
+    ? `y = ${fmt2(v)};  für a = 0 bleibt nur eine Konstante`
+    : `y = ${aStr}${wSym}${arg}${vStr};  ${dom}`;
 }
 ['tf-a', 'tf-u', 'tf-v'].forEach(id => document.getElementById(id).addEventListener('input', drawTf));
 
@@ -1419,11 +1584,11 @@ document.addEventListener('DOMContentLoaded', () => {
   buildWzBtns(); drawWz();
   updateWG();
   buildA1(); drawA1();
-  drawTf();
+  drawTf(); drawB3(); drawA3e();
 });
 window.addEventListener('resize', () => {
   updatePE(); updateUM(); drawWz(); updateWG(); drawA1(); drawA2Sol();
-  drawTf();
+  drawTf(); drawB3(); drawA3e(); drawA4Sol();
 });
 </script>
 </body>
