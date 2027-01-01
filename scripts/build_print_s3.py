@@ -5324,49 +5324,72 @@ P_SERIE = (
 #  s4-2a  PRISMEN UND ZYLINDER
 # ═══════════════════════════════════════════════════════════════════
 
+Q_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (2, 3, 4, 5, 6, 7, 8)}
+Q_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
 Q_HANDOUT = r'''
   <h2>1. Prisma — konstanter Querschnitt</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Gerades Prisma</div>
-    <p>Vieleck-Grundfläche \(G\), senkrecht um \(h\) verschoben. Grund- und Deckfläche kongruent,
-    Mantel aus Rechtecken:</p>
+    <p>Unten und oben liegt das gleiche Vieleck, parallel und genau übereinander: Grundfläche \(G\) und
+    Deckfläche. Die Seitenflächen sind Rechtecke und bilden den Mantel \(M\). \(U\) ist der Umfang der
+    Grundfläche, \(h\) die Höhe.</p>
     <p style="text-align:center">\( V = G \cdot h, \qquad M = U \cdot h, \qquad O = 2G + M \)</p>
+    <p>Über einem \(n\)-Eck hat das Prisma \(2n\) Ecken, \(3n\) Kanten und \(n + 2\) Flächen. Liegt es
+    (Satteldach, Graben), sind die zwei gleichen Endflächen die Grundflächen, und \(h\) ist die Länge.</p>
   </div>
-  <p><strong>Satz von Cavalieri:</strong> Gleiche Querschnittsflächen in jeder Höhe → gleiches
-  Volumen. Darum gilt \( V = G \cdot h \) auch für <em>schiefe</em> Prismen und Zylinder — mit der
-  senkrechten Höhe (Münzstapel-Experiment).</p>
 
-  <h2>2. Quader und Würfel</h2>
+  <h2>2. Schiefe Körper</h2>
+  <p><strong>Satz von Cavalieri:</strong> Zwei gleich hohe Körper, deren Querschnitte parallel zur
+  Grundfläche auf jeder Höhe gleich gross sind, haben gleiches Volumen. Darum gilt
+  \( V = G \cdot h \) auch für <em>schiefe</em> Prismen und Zylinder, mit der Höhe senkrecht zur
+  Grundfläche. Mit der Seitenlinie \(m\) und der Verschiebung \(s\) der Deckfläche ist
+  \( h = \sqrt{m^2 - s^2} \).</p>
+  <p><strong>Achtung:</strong> \( M = U \cdot h \) gilt nur für gerade Körper.</p>
+
+  <h2>3. Quader und Würfel</h2>
   <table class="ftb-tabelle">
+    <thead><tr><th></th><th>Quader (Kanten \(a\), \(b\), \(c\))</th><th>Würfel (Kante \(a\))</th></tr></thead>
     <tbody>
-      <tr><td class="li" style="width:35%">Quader</td><td>\( V = abc \); \( O = 2(ab + ac + bc) \); \( d = \sqrt{a^2 + b^2 + c^2} \)</td></tr>
-      <tr><td class="li">Würfel</td><td>\( V = a^3 \); \( O = 6a^2 \); \( d = a\sqrt{3} \); Flächendiagonale \( a\sqrt{2} \)</td></tr>
+      <tr><td class="li">Volumen</td><td>\( V = abc \)</td><td>\( V = a^3 \)</td></tr>
+      <tr><td class="li">Oberfläche</td><td>\( O = 2(ab + ac + bc) \)</td><td>\( O = 6a^2 \)</td></tr>
+      <tr><td class="li">Flächendiagonale</td><td>z.B. \( \sqrt{a^2 + b^2} \)</td><td>\( a\sqrt{2} \)</td></tr>
+      <tr><td class="li">Raumdiagonale</td><td>\( d = \sqrt{a^2 + b^2 + c^2} \)</td><td>\( d = a\sqrt{3} \)</td></tr>
     </tbody>
   </table>
   <p>Raumdiagonale = <strong>zweimal Pythagoras</strong>: erst in der Grundfläche, dann senkrecht dazu.</p>
 
-  <h2>3. Gerader Kreiszylinder</h2>
+  <h2>4. Gerader Kreiszylinder</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Zylinder</div>
     <p style="text-align:center">\( V = \pi r^2 h, \qquad M = 2\pi r h, \qquad O = 2\pi r (r + h) \)</p>
-    <p>Netz: zwei Kreise + Mantel-<strong>Rechteck</strong> der Breite \( 2\pi r \) (abgerollter
-    Umfang) und Höhe \(h\).</p>
+    <p><strong>Netz:</strong> zwei Kreise und ein Rechteck der Breite \( 2\pi r \) (abgerollter Umfang) und der
+    Höhe \(h\). <strong>Achsenschnitt:</strong> Rechteck mit den Seiten \(2r\) und \(h\).</p>
   </div>
 
-  <h2>4. Darstellung und Lage</h2>
+  <h2>5. Darstellung und Lage</h2>
   <p><strong>Schrägbild:</strong> Front in wahrer Grösse, Tiefenkanten halbiert unter 45°.
-  <strong>Netz:</strong> alle Flächen aufgeklappt — Grundlage der Oberflächenrechnung.
-  Geraden im Raum können <strong>windschief</strong> sein.</p>
+  <strong>Netz:</strong> alle Flächen aufgeklappt, die Grundlage der Oberflächenrechnung.
+  Geraden im Raum können <strong>windschief</strong> sein: nicht parallel und ohne gemeinsamen Punkt.</p>
 
-  <h2>5. Rechenpraxis</h2>
-  <p>Formeln erst nach der gesuchten Grösse umstellen (\( r = \sqrt{V/(\pi h)} \)); Durchmesser
-  halbieren; \( 1\ \text{l} = 1000\ \text{cm}^3 \); zusammengesetzte Körper in Teilkörper zerlegen —
-  Berührungsflächen zählen nicht zur Oberfläche.</p>
+  <h2>6. Rückwärts rechnen und zusammensetzen</h2>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:35%">Radius aus \(V\) und \(h\)</td><td class="li">\( r = \sqrt{\dfrac{V}{\pi h}} \)</td></tr>
+      <tr><td class="li">Radius aus \(O\) und \(h\)</td><td class="li">quadratische Gleichung \( r^2 + hr - \dfrac{O}{2\pi} = 0 \), nur die positive Lösung zählt</td></tr>
+      <tr><td class="li">Volumen zusammengesetzt</td><td class="li">Teile addieren, Bohrungen und Aussparungen subtrahieren</td></tr>
+      <tr><td class="li">Oberfläche zusammengesetzt</td><td class="li">Berührungsflächen fallen bei beiden Teilen weg</td></tr>
+      <tr><td class="li">durchgehende Bohrung</td><td class="li">zwei Kreise weg, Innenwand \( 2\pi r h \) dazu</td></tr>
+      <tr><td class="li">Masse</td><td class="li">\( m = \rho \cdot V \) (Dichte mal Volumen)</td></tr>
+      <tr><td class="li">Einheiten</td><td class="li">\( 1\ \text{L} = 1\ \text{dm}^3 = 1000\ \text{cm}^3; \quad 1\ \text{m}^3 = 1000\ \text{L} \)</td></tr>
+    </tbody>
+  </table>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Konstanter Querschnitt heisst \( V = G \cdot h \) — gerade oder schief (Cavalieri).
-    Diagonalen mit zweimal Pythagoras, Zylindermantel als abgerolltes Rechteck.</p>
+    <p>Konstanter Querschnitt heisst \( V = G \cdot h \), gerade oder schief (Cavalieri).
+    Diagonalen mit zweimal Pythagoras, der Zylindermantel ist ein abgerolltes Rechteck. Zuerst den
+    Durchmesser halbieren: In allen Formeln steht \(r\).</p>
   </div>
 '''
 
@@ -5375,8 +5398,8 @@ Q_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">gerades Prisma</td><td>\( V = G h; \quad M = U h; \quad O = 2G + M \)</td></tr>
-      <tr><td class="li">Kreiszylinder</td><td>\( V = \pi r^2 h; \quad M = 2\pi r h; \quad O = 2\pi r(r + h) \)</td></tr>
-      <tr><td class="li">Cavalieri</td><td class="li">gleiche Querschnitte in jeder Höhe → gleiches Volumen</td></tr>
+      <tr><td class="li">gerader Kreiszylinder</td><td>\( V = \pi r^2 h; \quad M = 2\pi r h; \quad O = 2\pi r(r + h) \)</td></tr>
+      <tr><td class="li">schiefer Körper (Cavalieri)</td><td>\( V = G h \) mit \( h = \sqrt{m^2 - s^2} \) (Seitenlinie \(m\), Verschiebung \(s\))</td></tr>
     </tbody>
   </table>
 
@@ -5393,6 +5416,7 @@ Q_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Radius aus \(V\), \(h\)</td><td>\( r = \sqrt{V / (\pi h)} \)</td></tr>
+      <tr><td class="li">Radius aus \(O\), \(h\)</td><td>\( r^2 + hr - O / (2\pi) = 0 \), \( r > 0 \)</td></tr>
       <tr><td class="li">Kante aus \(O\) (Würfel)</td><td>\( a = \sqrt{O / 6} \)</td></tr>
       <tr><td class="li">Höhe aus \(V\), \(G\)</td><td>\( h = V / G \)</td></tr>
     </tbody>
@@ -5401,142 +5425,205 @@ Q_FORMELAUSZUG = r'''
   <h2>4. Praxis</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Einheiten</td><td>\( 1\ \text{l} = 1000\ \text{cm}^3; \quad 1\ \text{m}^3 = 1000\ \text{l} \)</td></tr>
-      <tr><td class="li">Durchmesser</td><td>\( r = d/2 \) — in allen Formeln steht \(r\)!</td></tr>
-      <tr><td class="li">zusammengesetzt</td><td class="li">Volumina addieren/subtrahieren; Nahtflächen keine Oberfläche</td></tr>
+      <tr><td class="li" style="width:35%">Einheiten</td><td>\( 1\ \text{L} = 1000\ \text{cm}^3; \quad 1\ \text{m}^3 = 1000\ \text{L} \)</td></tr>
+      <tr><td class="li">Durchmesser</td><td>\( r = d/2 \): in allen Formeln steht \(r\)!</td></tr>
+      <tr><td class="li">zusammengesetzt</td><td class="li">Volumen addieren/subtrahieren; Berührungsflächen fallen bei beiden Teilen weg</td></tr>
+      <tr><td class="li">durchgehende Bohrung</td><td class="li">Oberfläche: zwei Kreise weg, Innenwand \( 2\pi r h \) dazu</td></tr>
     </tbody>
   </table>
 '''
 
 Q_TDS = (
-    A_TDS_INTRO
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>14 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende.
+    <strong>Hilfsmittel:</strong> Formelsammlung Promath und Taschenrechner. Steht «exakt», bleiben
+    Wurzeln und \( \pi \) im Resultat stehen. Sonst rundest du auf zwei Dezimalen.
+    <strong>Zeitvorgabe:</strong> ca. 60 Minuten.</p>
+  </div>
+'''
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussagen und schreibe in die Lücken:</p>
     <div class="lueckentext">
-      Beim geraden Prisma gilt \( V = G \cdot h \) und der Mantel ist<br>
-      \( M = \) <span class="lueck"></span> \( \cdot\ h \). Nach dem Satz von <span class="lueck"></span><br>
-      gilt die Volumenformel auch für schiefe Körper.
+      Beim geraden Prisma ist der Mantel \( M = \) <span class="lueck"></span> \( \cdot\ h \).<br>
+      Nach dem Satz von <span class="lueck"></span> gilt \( V = G \cdot h \) auch für schiefe Körper.<br>
+      Der Achsenschnitt eines Zylinders ist ein <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Netz des Zylinders', 1, r'''    <p>Aus welchen Teilflächen besteht das Netz eines Zylinders — und welche Breite hat
-    das Mantel-Rechteck?</p>
-''' + LINS)
-    + aufg(3, 'Würfel', 1, r'''    <p>Würfel mit \( a = 5 \) cm: Berechne \(V\), \(O\) und die Raumdiagonale.</p>
-''' + LINS)
+    + aufg(2, 'Ecken, Kanten, Flächen', 1, r'''    <p>(a) Die Grundfläche eines Prismas ist ein Siebeneck. Wie viele Ecken, Kanten und Flächen hat es?</p>
+    <p>(b) Ein anderes Prisma hat 36 Kanten. Wie viele Ecken und Flächen hat es?</p>
+''' + Q_LINS[3])
+    + aufg(3, 'Netz des Zylinders', 1, r'''    <p>Ein gerader Zylinder hat den Durchmesser 7 cm und ist 4 cm hoch. Skizziere sein Netz und
+    schreibe alle Masse an.</p>
+    <div style="height:52mm"></div>''')
+    + aufg(4, 'Gerade und schief', 2, r'''    <p>Ein gerades und ein schiefes Prisma stehen auf gleichen Quadraten und sind gleich hoch. Richtig oder
+    falsch? Begründe.</p>
+    <p>(a) Das schiefe Prisma hat das kleinere Volumen. &nbsp;&nbsp; (b) Die Mantelflächen sind gleich gross.</p>
+''' + Q_LINS[4])
     + '  <div class="gruppe-titel">Quader und Prisma</div>\n'
-    + aufg(4, 'Quader komplett', 2, r'''    <p>Quader \( 4 \times 3 \times 2 \) cm: Berechne \(V\), \(O\) und \(d\).</p>
-''' + LINS)
-    + aufg(5, 'Rückwärts', 2, r'''    <p>Ein Würfel hat die Oberfläche \( O = 96\ \text{cm}^2 \). Berechne Kante und Volumen.</p>
-''' + LINS)
-    + aufg(6, 'Dreiecksprisma', 2, r'''    <p>Gerades Prisma, Grundfläche gleichseitiges Dreieck (\( a = 6 \) cm), Höhe 10 cm:
-    Berechne \(V\) und \(O\).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Zylinder</div>\n'
-    + aufg(7, 'Zylinder komplett', 2, r'''    <p>Zylinder mit \( r = 3 \) cm, \( h = 8 \) cm: Berechne \(V\), \(M\) und \(O\).</p>
-''' + LINS)
-    + aufg(8, 'Radius gesucht', 2, r'''    <p>Ein Zylinder soll bei \( h = 10 \) cm genau \( 500\ \text{cm}^3 \) fassen.
-    Berechne \(r\).</p>
-''' + LINS)
-    + aufg(9, 'Durchmesser-Falle', 2, r'''    <p>Eine Tonne hat Durchmesser 80 cm und Höhe 120 cm. Wie viele Liter fasst sie?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Anwendungen</div>\n'
-    + aufg(10, 'Aquarium', 2, r'''    <p>Offener Glasquader \( 80 \times 35 \times 40 \) cm: Volumen in Litern und
-    Glasfläche (Boden + 4 Seiten)?</p>
-''' + LINS)
-    + aufg(11, 'Zusammengesetzt', 3, r'''    <p>Halle: Quader \( 10 \times 6 \times 3 \) m plus Satteldach (Dreiecksprisma, Basis 6 m,
-    Firsthöhe 1.5 m, Länge 10 m). Gesamtvolumen?</p>
-''' + LINS)
-    + aufg(12, 'Bohrung', 3, r'''    <p>Durch einen Würfel (\( a = 6 \) cm) wird senkrecht ein Zylinderloch (\( r = 1 \) cm)
-    gebohrt. Restvolumen?</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p>\( M = U \cdot h \) (<strong>Umfang</strong>) · Satz von <strong>Cavalieri</strong>.</p>''')
-    + loes(2, r'''    <p>Zwei Kreise + Mantel-Rechteck; Breite \( 2\pi r \) (abgerollter Umfang), Höhe \(h\).</p>''')
-    + loes(3, r'''    <p>\( V = 125\ \text{cm}^3 \); \( O = 150\ \text{cm}^2 \);
-    \( d = 5\sqrt{3} \approx 8.66 \) cm.</p>''')
-    + loes(4, r'''    <p>\( V = 24\ \text{cm}^3 \); \( O = 52\ \text{cm}^2 \);
-    \( d = \sqrt{29} \approx 5.39 \) cm.</p>''')
-    + loes(5, r'''    <p>\( a = \sqrt{96/6} = 4 \) cm; \( V = 64\ \text{cm}^3 \).</p>''')
-    + loes(6, r'''    <p>\( G = \tfrac{\sqrt{3}}{4} \cdot 36 \approx 15.59 \);
-    \( V \approx 155.88\ \text{cm}^3 \); \( O = 180 + 2 \cdot 15.59 \approx 211.18\ \text{cm}^2 \).</p>''')
-    + loes(7, r'''    <p>\( V = 72\pi \approx 226.19\ \text{cm}^3 \); \( M = 48\pi \approx 150.80 \);
-    \( O = 66\pi \approx 207.35\ \text{cm}^2 \).</p>''')
-    + loes(8, r'''    <p>\( r = \sqrt{500/(10\pi)} \approx 3.99 \) cm.</p>''')
-    + loes(9, r'''    <p>\( r = 40 \) cm! \( V = \pi \cdot 1600 \cdot 120 \approx 603\,186\ \text{cm}^3
-    \approx 603 \) l.</p>''')
-    + loes(10, r'''    <p>\( V = 112\,000\ \text{cm}^3 = 112 \) l; Glas \( 2800 + 6400 + 2800 = 12\,000\ \text{cm}^2 \).</p>''')
-    + loes(11, r'''    <p>\( 180 + \tfrac{1}{2} \cdot 6 \cdot 1.5 \cdot 10 = 180 + 45 = 225\ \text{m}^3 \).</p>''')
-    + loes(12, r'''    <p>\( 216 - \pi \cdot 1 \cdot 6 = 216 - 6\pi \approx 197.2\ \text{cm}^3 \).</p>''')
+    + aufg(5, 'Quader', 1, r'''    <p>Ein Quader hat die Kanten 12 cm, 4 cm und 3 cm. Berechne Volumen, Oberfläche und Raumdiagonale.</p>
+''' + Q_LINS[3])
+    + aufg(6, 'Würfel rückwärts', 2, r'''    <p>Die Flächendiagonale eines Würfels ist 10 cm lang. Berechne Kante, Volumen und Raumdiagonale, zuerst
+    exakt und dann gerundet.</p>
+''' + Q_LINS[5])
+    + aufg(7, 'Prisma mit Trapez', 2, r'''    <p>Ein gerades Prisma ist 9 cm hoch. Von oben sieht man ein Trapez: Die parallelen Seiten messen 11 cm und
+    5 cm, die zwei anderen je 5 cm. Berechne Volumen und Oberfläche.</p>
+''' + Q_LINS[6])
+    + aufg(8, 'Schiefes Prisma', 2, r'''    <p>Ein schiefes Prisma hat als Grundfläche ein Rechteck von 7 cm auf 4 cm. Die Seitenkanten sind 6.5 cm
+    lang, die Deckfläche ist um 2.5 cm verschoben. Berechne das Volumen.</p>
+''' + Q_LINS[3])
+    + aufg(9, 'Exakt mit Variable', 3, r'''    <p>Ein gerades Prisma steht auf einem rechtwinkligen Dreieck, dessen Katheten beide die Länge \(a\) haben.
+    Es ist \(3a\) hoch. Drücke Volumen und Oberfläche exakt durch \(a\) aus.</p>
+''' + Q_LINS[6])
+    + '  <div class="gruppe-titel">Zylinder und zusammengesetzte Körper</div>\n'
+    + aufg(10, 'Zylinder', 1, r'''    <p>Ein Zylinder hat den Durchmesser 9 cm und die Höhe 14 cm. Berechne Volumen, Mantel und Oberfläche.</p>
+''' + Q_LINS[4])
+    + aufg(11, 'Radius aus dem Mantel', 2, r'''    <p>Die Mantelfläche eines Zylinders misst \( 200\ \text{cm}^2 \), die Höhe 8 cm. Berechne Radius und Volumen.</p>
+''' + Q_LINS[4])
+    + aufg(12, 'Radius aus der Oberfläche', 3, r'''    <p>Ein Zylinder ist 17 cm hoch und hat die Oberfläche \( 168\pi\ \text{cm}^2 \). Berechne den Radius ohne
+    Taschenrechner.</p>
+''' + Q_LINS[5])
+    + aufg(13, 'Quader mit Bohrung', 3, r'''    <p>Ein Quader ist 9 cm lang, 9 cm breit und 5 cm hoch. In der Mitte ist er von oben bis unten durchbohrt,
+    der Bohrer hat den Radius 2 cm. Berechne Volumen und Oberfläche des Werkstücks.</p>
+''' + Q_LINS[6])
+    + aufg(14, 'Zwei Zylinder', 3, r'''    <p>Zylinder B hat den dreifachen Radius von Zylinder A. Beide haben das gleiche Volumen. In welchem
+    Verhältnis stehen die Höhen \( h_A : h_B \), in welchem die Mantelflächen \( M_A : M_B \)?</p>
+''' + Q_LINS[6])
+    + Q_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p>\( M = \) <strong>\(U\)</strong> \( \cdot\ h \) (Umfang der Grundfläche). Satz von <strong>Cavalieri</strong>.
+    Der Achsenschnitt ist ein <strong>Rechteck</strong> mit den Seiten \(2r\) und \(h\).</p>''')
+    + loes(2, r'''    <p>(a) \( 2 \cdot 7 = 14 \) Ecken, \( 3 \cdot 7 = 21 \) Kanten, \( 7 + 2 = 9 \) Flächen</p>
+    <p>(b) \( 3n = 36 \), also \( n = 12 \): 24 Ecken und 14 Flächen</p>''')
+    + loes(3, r'''    <p>Ein Rechteck, oben und unten je ein Kreis. Kreise: \( r = 3.5 \) cm.
+    Rechteck: Breite \( 2\pi \cdot 3.5 = 7\pi \approx 21.99 \) cm, Höhe 4 cm.</p>''')
+    + loes(4, r'''    <p>(a) Falsch. Höhe und Querschnitte sind gleich, also ist nach Cavalieri auch das Volumen gleich.</p>
+    <p>(b) Falsch. Beim geraden Prisma ist \( M = U \cdot h \). Beim schiefen sind die Seitenflächen
+    Parallelogramme. Die schräg stehenden sind höher als \(h\), der Mantel ist grösser.</p>''')
+    + loes(5, r'''    <p>\( V = 12 \cdot 4 \cdot 3 = 144\ \text{cm}^3 \)</p>
+    <p>\( O = 2(48 + 36 + 12) = 192\ \text{cm}^2 \)</p>
+    <p>\( d = \sqrt{144 + 16 + 9} = \sqrt{169} = 13\ \text{cm} \)</p>''')
+    + loes(6, r'''    <p>\( a\sqrt{2} = 10 \), also \( a = \tfrac{10}{\sqrt{2}} = 5\sqrt{2} \approx 7.07\ \text{cm} \)</p>
+    <p>\( V = (5\sqrt{2})^3 = 250\sqrt{2} \approx 353.55\ \text{cm}^3 \)</p>
+    <p>\( d = a\sqrt{3} = 5\sqrt{6} \approx 12.25\ \text{cm} \)</p>''')
+    + loes(7, r'''    <p>Die lange Seite steht links und rechts um \( \tfrac{11 - 5}{2} = 3 \) cm vor. Höhe des Trapezes:
+    \( \sqrt{5^2 - 3^2} = 4 \) cm.</p>
+    <p>\( G = \tfrac{11 + 5}{2} \cdot 4 = 32\ \text{cm}^2 \), \( V = 32 \cdot 9 = 288\ \text{cm}^3 \)</p>
+    <p>\( U = 11 + 5 + 5 + 5 = 26 \) cm, \( M = 26 \cdot 9 = 234\ \text{cm}^2 \)</p>
+    <p>\( O = 2 \cdot 32 + 234 = 298\ \text{cm}^2 \)</p>''')
+    + loes(8, r'''    <p>\( h = \sqrt{6.5^2 - 2.5^2} = \sqrt{36} = 6 \) cm</p>
+    <p>\( V = 7 \cdot 4 \cdot 6 = 168\ \text{cm}^3 \) (nicht mit 6.5 cm rechnen)</p>''')
+    + loes(9, r'''    <p>\( G = \tfrac{1}{2}a^2 \), \( V = \tfrac{1}{2}a^2 \cdot 3a = \tfrac{3}{2}a^3 \)</p>
+    <p>Hypotenuse: \( a\sqrt{2} \), also \( U = 2a + a\sqrt{2} \)</p>
+    <p>\( O = 2G + U \cdot 3a = a^2 + 6a^2 + 3\sqrt{2}\,a^2 = (7 + 3\sqrt{2})\,a^2 \)</p>''')
+    + loes(10, r'''    <p>\( r = 4.5 \) cm</p>
+    <p>\( V = \pi \cdot 4.5^2 \cdot 14 = 283.5\pi \approx 890.64\ \text{cm}^3 \)</p>
+    <p>\( M = 2\pi \cdot 4.5 \cdot 14 = 126\pi \approx 395.84\ \text{cm}^2 \)</p>
+    <p>\( O = 2\pi \cdot 4.5 \cdot (4.5 + 14) = 166.5\pi \approx 523.08\ \text{cm}^2 \)</p>''')
+    + loes(11, r'''    <p>\( r = \tfrac{M}{2\pi h} = \tfrac{200}{16\pi} \approx 3.98 \) cm</p>
+    <p>\( V = \pi r^2 h \approx 397.89\ \text{cm}^3 \) (mit dem ungerundeten Radius gerechnet)</p>''')
+    + loes(12, r'''    <p>\( 2\pi r^2 + 2\pi r \cdot 17 = 168\pi \)</p>
+    <p>\( r^2 + 17r - 84 = 0 \)</p>
+    <p>\( (r - 4)(r + 21) = 0 \), also \( r = 4 \) cm. Die Lösung \(-21\) ist negativ und kein Radius.</p>''')
+    + loes(13, r'''    <p>\( V = 9 \cdot 9 \cdot 5 - \pi \cdot 2^2 \cdot 5 = 405 - 20\pi \approx 342.17\ \text{cm}^3 \)</p>
+    <p>Quader allein: \( 2(81 + 45 + 45) = 342\ \text{cm}^2 \). Zwei Kreise weg, Innenwand dazu:</p>
+    <p>\( O = 342 - 2 \cdot 4\pi + 2\pi \cdot 2 \cdot 5 = 342 + 12\pi \approx 379.70\ \text{cm}^2 \)</p>''')
+    + loes(14, r'''    <p>\( r_B = 3r_A \). Gleiches Volumen: \( \pi r_A^2 h_A = \pi \cdot 9r_A^2 \cdot h_B \), also \( h_A : h_B = 9 : 1 \).</p>
+    <p>\( \dfrac{M_A}{M_B} = \dfrac{2\pi r_A h_A}{2\pi \cdot 3r_A \cdot \frac{1}{9}h_A} = \dfrac{1}{\frac{1}{3}} = 3 \), also \( M_A : M_B = 3 : 1 \).</p>''')
 )
+
+Q_BILD_WINKEL = r'''    <svg viewBox="0 0 230 150" style="display:block;width:62mm;height:auto;margin:2mm auto" role="img" aria-label="L-förmiger Querschnitt: 10 cm breit, 7 cm hoch, beide Schenkel 2 cm dick">
+      <path d="M40 20h30v75h120v30H40z" fill="#dbe7f3" stroke="#1a4f8a" stroke-width="1.8"/>
+      <g font-family="sans-serif" font-size="12" fill="#374151"><text x="115" y="141" text-anchor="middle">10</text><text x="32" y="77" text-anchor="end">7</text><text x="55" y="14" text-anchor="middle">2</text><text x="197" y="114">2</text></g>
+    </svg>
+'''
 
 Q_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Erster Schritt jeder Zylinderaufgabe: \( r = d/2 \) notieren!</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet, zusammen rund 70 Minuten.
+    Hilfsmittel: Formelsammlung und Taschenrechner. Mache zuerst eine Skizze, notiere bei runden Körpern
+    \( r = d/2 \) und bringe alle Längen in die gleiche Einheit. Die Musterlösungen beginnen auf einer neuen Seite.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Haustechnik</td><td>Regentonne</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Aquaristik</td><td>Aquarium</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Bauwesen</td><td>Halle mit Satteldach</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Verpackung</td><td>Die optimale Dose</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Maschinenbau</td><td>Werkstück mit Bohrung</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Logistik</td><td>Beton für ein Fundament</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Logistik</td><td>Passt der Stab ins Paket?</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Tiefbau</td><td>Aushub für einen Graben</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Haustechnik</td><td>Warmwasserspeicher</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Metallbau</td><td>Stahlrohr</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Maschinenbau</td><td>Winkelstück mit zwei Bohrungen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Lichttechnik</td><td>Leuchtband um eine Säule</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Regentonne', 2, r'''    <p>Zylindrische Tonne: Durchmesser 80 cm, Höhe 120 cm.</p>
-    <p>(a) Wie viele Liter fasst sie?</p>
-    <p>(b) Ein Gewitter liefert 35 l. Um wie viele cm steigt der Spiegel?</p>
-    <p>(c) Bei welcher Füllhöhe ist die halbe Tonne voll — und warum ist das trivial?</p>
-''' + LINS4, tag='Haustechnik')
-    + aufg(2, 'Aquarium', 2, r'''    <p>Offener Glasquader, innen \( 80 \times 35 \times 40 \) cm.</p>
-    <p>(a) Volumen in Litern?</p>
-    <p>(b) Verbaute Glasfläche (Boden + 4 Seiten)?</p>
-    <p>(c) Der Wasserstand soll 5 cm unter dem Rand bleiben. Wie viele Liter passen hinein?</p>
-''' + LINS4, tag='Aquaristik')
-    + aufg(3, 'Halle mit Satteldach', 2, r'''    <p>Quader \( 10 \times 6 \times 3 \) m plus Satteldach-Prisma (Basis 6 m, Firsthöhe 1.5 m
-    über Traufe, Länge 10 m).</p>
-    <p>(a) Umbautes Gesamtvolumen?</p>
-    <p>(b) Volumenanteil des Dachs in Prozent?</p>
-''' + LINS4, tag='Bauwesen')
-    + aufg(4, 'Die optimale Dose', 3, r'''    <p>Eine Dose soll \( 330\ \text{cm}^3 \) fassen; materialoptimal ist \( h = 2r \).</p>
-    <p>(a) Setze \( h = 2r \) in \( V = \pi r^2 h \) ein und stelle nach \(r\) um.</p>
-    <p>(b) Berechne \(r\) und \(h\).</p>
-    <p>(c) Reale Dosen sind schlanker. Nenne zwei mögliche Gründe.</p>
-''' + LINS4, tag='Verpackung')
-    + aufg(5, 'Werkstück mit Bohrung', 3, r'''    <p>Stahlquader \( 8 \times 6 \times 4 \) cm mit durchgehender Zylinderbohrung
-    (\( r = 1.5 \) cm) senkrecht zur \( 8 \times 6 \)-Fläche. Dichte Stahl:
-    \( 7.85\ \text{g/cm}^3 \).</p>
-    <p>(a) Berechne das Restvolumen.</p>
-    <p>(b) Berechne die Masse des Werkstücks.</p>
-''' + LINS4, tag='Maschinenbau')
-    + aufg(6, 'Beton für ein Fundament', 3, r'''    <p>Ein Streifenfundament: L-förmiger Querschnitt aus zwei Rechtecken
-    (\( 0.8 \times 0.3 \) m und \( 0.3 \times 0.5 \) m), Länge 12 m. Beton wiegt
-    \( 2.4\ \text{t/m}^3 \).</p>
-    <p>(a) Berechne Querschnittsfläche und Volumen.</p>
-    <p>(b) Wie viele Tonnen Beton werden gebraucht?</p>
-''' + LINS4, tag='Logistik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( r = 40 \): \( V \approx 603 \) l.</p>
-    <p>(b) \( \Delta h = 35000/(\pi \cdot 1600) \approx 6.96 \) cm.</p>
-    <p>(c) Bei 60 cm — das Volumen wächst beim Zylinder linear mit der Füllhöhe.</p>''')
-    + loes(2, r'''    <p>(a) 112 l.</p>
-    <p>(b) \( 12\,000\ \text{cm}^2 = 1.2\ \text{m}^2 \).</p>
-    <p>(c) Füllhöhe 35 cm: \( 80 \cdot 35 \cdot 35 = 98\,000\ \text{cm}^3 = 98 \) l.</p>''')
-    + loes(3, r'''    <p>(a) \( 180 + 45 = 225\ \text{m}^3 \).</p>
-    <p>(b) \( 45/225 = 20\ \% \).</p>''')
-    + loes(4, r'''    <p>(a) \( V = 2\pi r^3 \Rightarrow r = \sqrt[3]{V/(2\pi)} \).</p>
-    <p>(b) \( r \approx 3.74 \) cm, \( h \approx 7.49 \) cm.</p>
-    <p>(c) Z.B. Greifbarkeit/Trinkkomfort, Regalnormen, dickeres Material an Deckel und Boden.</p>''')
-    + loes(5, r'''    <p>(a) \( V = 192 - \pi \cdot 2.25 \cdot 4 \approx 192 - 28.27 \approx 163.73\ \text{cm}^3 \).</p>
-    <p>(b) \( m \approx 163.73 \cdot 7.85 \approx 1285 \) g \( \approx 1.29 \) kg.</p>''')
-    + loes(6, r'''    <p>(a) \( G = 0.24 + 0.15 = 0.39\ \text{m}^2 \); \( V = 0.39 \cdot 12 = 4.68\ \text{m}^3 \).</p>
-    <p>(b) \( 4.68 \cdot 2.4 \approx 11.2 \) t.</p>''')
+    + aufg(1, 'Passt der Stab ins Paket?', 2, r'''    <p>Ein Karton ist innen 80 cm lang, 40 cm breit und 30 cm hoch.</p>
+    <p>(a) Passt ein dünner, 95 cm langer Stab hinein?</p>
+    <p>(b) Wie hoch müsste ein Karton mit gleichem Boden mindestens sein, damit der Stab hineinpasst?</p>
+    <p>(c) Wie viele Quadratmeter Karton braucht das Paket aus (a), wenn für Laschen und Verschnitt 12 % dazukommen?</p>
+''' + Q_LINS[8], tag='Logistik')
+    + aufg(2, 'Aushub für einen Graben', 2, r'''    <p>Ein Graben für eine Leitung ist 85 m lang und 1.1 m tief. Sein Querschnitt ist ein Trapez: Die Sohle
+    ist 0.6 m breit, oben ist der Graben 1.4 m breit.</p>
+    <p>(a) Wie viele Kubikmeter Erde werden ausgehoben?</p>
+    <p>(b) Gelockerte Erde braucht 25 % mehr Platz. Wie oft muss ein Lastwagen fahren, der \( 12\ \text{m}^3 \) lädt?</p>
+''' + Q_LINS[6], tag='Tiefbau')
+    + aufg(3, 'Warmwasserspeicher', 2, r'''    <p>Ein zylindrischer Speicher hat innen den Durchmesser 50 cm und fasst 300 Liter. Rundum, auch oben und
+    unten, umgibt ihn eine 8 cm dicke Isolation. Die dünne Blechwand vernachlässigst du.</p>
+    <p>(a) Wie hoch ist der Innenraum?</p>
+    <p>(b) Wie viele Liter Isolationsmaterial braucht es?</p>
+''' + Q_LINS[8], tag='Haustechnik')
+    + aufg(4, 'Stahlrohr', 3, r'''    <p>Ein Stahlrohr ist 6 m lang. Sein Aussendurchmesser misst 76 mm, die Wand ist 5 mm dick.
+    Stahl hat die Dichte 7.85 g/cm³.</p>
+    <p>(a) Wie schwer ist das Rohr?</p>
+    <p>(b) Die Aussenwand wird gestrichen. Wie viele Quadratmeter sind das?</p>
+    <p>(c) Welchen Durchmesser hat ein massiver Rundstab aus Stahl, der gleich lang und gleich schwer ist?</p>
+''' + Q_LINS[8], tag='Metallbau')
+    + aufg(5, 'Winkelstück mit zwei Bohrungen', 3, r'''    <p>Ein Winkelstück aus Aluminium (2.7 g/cm³) ist ein gerades Prisma von 12 cm Länge. Das Bild zeigt den
+    Querschnitt, Masse in cm.</p>
+''' + Q_BILD_WINKEL + r'''    <p>(a) Berechne Volumen und Oberfläche ohne Bohrungen.</p>
+    <p>(b) Durch den liegenden Schenkel gehen zwei senkrechte Bohrungen mit 12 mm Durchmesser. Berechne die Masse
+    und die Oberfläche des fertigen Stücks.</p>
+''' + Q_LINS[8], tag='Maschinenbau')
+    + aufg(6, 'Leuchtband um eine Säule', 3, r'''    <p>Ein Leuchtband läuft gleichmässig steigend viermal um eine runde Säule, vom Boden bis zur Decke. Die Säule
+    ist 3.2 m hoch und hat den Durchmesser 40 cm.</p>
+    <p>(a) Skizziere den abgerollten Mantel mit dem Band. Warum wird das Band dort gerade?</p>
+    <p>(b) Wie lang ist das Band?</p>
+    <p>(c) Unter welchem Winkel zur Horizontalen steigt es?</p>
+''' + '<div style="height:40mm"></div>' + Q_LINS[6], tag='Lichttechnik')
+    + Q_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) Die längste Strecke ist die Raumdiagonale: \( d = \sqrt{80^2 + 40^2 + 30^2} = \sqrt{8900} \approx 94.34 \) cm.
+    Der Stab ist länger, er passt nicht hinein.</p>
+    <p>(b) \( 80^2 + 40^2 + c^2 = 95^2 \), also \( c = \sqrt{1025} \approx 32.02 \) cm. Der Karton muss gut 32 cm hoch sein.</p>
+    <p>(c) \( O = 2(3200 + 2400 + 1200) = 13\,600\ \text{cm}^2 \); mit Zuschlag
+    \( 13\,600 \cdot 1.12 = 15\,232\ \text{cm}^2 \approx 1.52\ \text{m}^2 \)</p>''')
+    + loes(2, r'''    <p>(a) Liegendes Prisma mit dem Trapez als Grundfläche:</p>
+    <p>\( G = \tfrac{0.6 + 1.4}{2} \cdot 1.1 = 1.1\ \text{m}^2 \), \( V = 1.1 \cdot 85 = 93.5\ \text{m}^3 \)</p>
+    <p>(b) \( 93.5 \cdot 1.25 = 116.875\ \text{m}^3 \); \( 116.875 : 12 \approx 9.74 \). Es braucht 10 Fahrten.</p>''')
+    + loes(3, r'''    <p>(a) \( 300\ \text{L} = 300\,000\ \text{cm}^3 \), \( r = 25 \) cm:
+    \( h = \tfrac{300\,000}{\pi \cdot 25^2} \approx 152.79 \) cm</p>
+    <p>(b) Aussen: \( R = 25 + 8 = 33 \) cm, \( H \approx 152.79 + 2 \cdot 8 = 168.79 \) cm</p>
+    <p>\( V_\text{aussen} = \pi \cdot 33^2 \cdot 168.79 \approx 577\,460\ \text{cm}^3 \approx 577.5\ \text{L} \)</p>
+    <p>Isolation: \( 577.5 - 300 = 277.5 \) Liter</p>''')
+    + loes(4, r'''    <p>(a) In cm: Aussenradius 3.8, Innenradius \( 3.8 - 0.5 = 3.3 \), Länge 600.</p>
+    <p>\( V = \pi(3.8^2 - 3.3^2) \cdot 600 = \pi \cdot 3.55 \cdot 600 \approx 6691.6\ \text{cm}^3 \)</p>
+    <p>\( m = 7.85 \cdot 6691.6 \approx 52\,529\ \text{g} \approx 52.5\ \text{kg} \)</p>
+    <p>(b) \( M = 2\pi \cdot 3.8 \cdot 600 \approx 14\,326\ \text{cm}^2 \approx 1.43\ \text{m}^2 \)</p>
+    <p>(c) Gleiche Länge, gleiche Dichte, gleiche Masse: Die Querschnitte sind gleich gross.
+    \( \pi r^2 = \pi \cdot 3.55 \), also \( r = \sqrt{3.55} \approx 1.884 \) cm. Der Durchmesser ist rund 37.7 mm.</p>''')
+    + loes(5, r'''    <p>(a) Querschnitt in zwei Rechtecke zerlegen: \( G = 10 \cdot 2 + 5 \cdot 2 = 30\ \text{cm}^2 \)</p>
+    <p>\( V = 30 \cdot 12 = 360\ \text{cm}^3 \)</p>
+    <p>\( U = 10 + 2 + 8 + 5 + 2 + 7 = 34 \) cm, \( O = 2 \cdot 30 + 34 \cdot 12 = 468\ \text{cm}^2 \)</p>
+    <p>(b) Bohrung: \( r = 0.6 \) cm, Tiefe 2 cm.</p>
+    <p>\( V = 360 - 2 \cdot \pi \cdot 0.6^2 \cdot 2 \approx 355.48\ \text{cm}^3 \), \( m = 2.7 \cdot V \approx 960\ \text{g} \)</p>
+    <p>Pro Bohrung fallen zwei Kreise weg, und die Innenwand kommt dazu:</p>
+    <p>\( O = 468 + 2 \cdot (2\pi \cdot 0.6 \cdot 2 - 2\pi \cdot 0.6^2) \approx 478.56\ \text{cm}^2 \)</p>''')
+    + loes(6, r'''    <p>(a) Das Band steigt überall gleich stark. Rollt man den Mantel viermal nebeneinander ab, entsteht ein
+    Rechteck, und das Band ist seine Diagonale.</p>
+    <p>(b) Breite: \( 4 \cdot \pi \cdot 0.4 = 1.6\pi \approx 5.03 \) m, Höhe 3.2 m.
+    Länge: \( \sqrt{(1.6\pi)^2 + 3.2^2} \approx 5.96 \) m</p>
+    <p>(c) \( \tan\alpha = \tfrac{3.2}{1.6\pi} \), also \( \alpha \approx 32.5° \)</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -5976,243 +6063,326 @@ S_SERIE = (
 
 T_HANDOUT = r'''
   <h2>1. Schrägbild (schiefe Parallelprojektion)</h2>
-  <div class="block block-def">
-    <div class="block-titel">📘 Projektionsvorschrift</div>
-    <p>Nach hinten laufende Strecken unter dem <strong>Verzerrungswinkel \( \alpha \)</strong> und
-    um den <strong>Faktor \(q\)</strong> verkürzt abtragen. Übliche Paare:
-    \( \alpha = 45°, q = \tfrac{1}{2} \) oder \( \alpha = 30°, q = \tfrac{1}{3} \).</p>
+  <div style="display:flex;gap:6mm;align-items:center">
+    <div style="flex:1">
+      <p>Front zeichnen, wie sie ist. <strong>Tiefenkanten</strong> laufen unter dem
+      <strong>Verzerrungswinkel</strong> \( \alpha \) und werden mit dem <strong>Faktor</strong> \( q \) verkürzt:</p>
+      \[ \text{Bildlänge} = q \cdot \text{wahre Länge} \]
+      <p>Üblich: \( \alpha = 45° \) mit \( q = \tfrac{1}{2} \) oder \( \alpha = 30° \) mit \( q = \tfrac{1}{3} \).</p>
+    </div>
+    <div><svg viewBox="0 0 232 128" style="display:block;width:56mm;margin:2mm auto" role="img" aria-label="Schrägbild eines Quaders: Front in wahrer Grösse, Tiefenkanten unter dem Winkel α und mit q verkürzt, verdeckte Kanten gestrichelt"><polygon points="20,104 120,104 120,44 20,44" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.10"/><line x1="48.3" y1="75.7" x2="20" y2="104" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="48.3" y1="75.7" x2="148.3" y2="75.7" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="48.3" y1="75.7" x2="48.3" y2="15.7" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="20" y1="104" x2="120" y2="104" stroke="#1c1a17" stroke-width="1.6"/><line x1="120" y1="104" x2="148.3" y2="75.7" stroke="#1c1a17" stroke-width="1.6"/><line x1="148.3" y1="75.7" x2="148.3" y2="15.7" stroke="#1c1a17" stroke-width="1.6"/><line x1="148.3" y1="15.7" x2="120" y2="44" stroke="#1c1a17" stroke-width="1.6"/><line x1="120" y1="44" x2="120" y2="104" stroke="#1c1a17" stroke-width="1.6"/><line x1="120" y1="44" x2="20" y2="44" stroke="#1c1a17" stroke-width="1.6"/><line x1="20" y1="44" x2="20" y2="104" stroke="#1c1a17" stroke-width="1.6"/><line x1="20" y1="44" x2="48.3" y2="15.7" stroke="#1c1a17" stroke-width="1.6"/><line x1="48.3" y1="15.7" x2="148.3" y2="15.7" stroke="#1c1a17" stroke-width="1.6"/><line x1="120" y1="104" x2="148.3" y2="75.7" stroke="#b85c00" stroke-width="2"/><line x1="120" y1="44" x2="148.3" y2="15.7" stroke="#b85c00" stroke-width="2"/><line x1="20" y1="44" x2="48.3" y2="15.7" stroke="#b85c00" stroke-width="2"/><line x1="120" y1="104" x2="154" y2="104" stroke="#8a93a0" stroke-width="1.1" stroke-dasharray="3 3"/><path d="M142 104A22 22 0 0 0 135.6 88.4" fill="none" stroke="#b85c00" stroke-width="1.6"/><text x="152" y="99" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">α</text><text x="70" y="95" text-anchor="middle" font-size="11" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">wahr</text><text x="154.3" y="79.7" text-anchor="start" font-size="11" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">Tiefe · q</text></svg></div>
   </div>
-  <p>Frontparallele Strecken und Flächen erscheinen in <strong>wahrer Grösse</strong>; parallele
-  Strecken bleiben parallel. Rückwärts: wahre Länge = Bildlänge \( : q \).</p>
+  <ul>
+    <li>Was parallel zur Bildebene liegt (Front und Rückseite), erscheint in <strong>wahrer Grösse</strong>.</li>
+    <li>Was am Körper parallel ist, bleibt im Bild parallel. <strong>Verdeckte Kanten</strong> werden gestrichelt.</li>
+    <li>Stehender Zylinder oder Kegel von vorn (\( \alpha = 90° \), \( q = \tfrac{1}{2} \)): Der Kreis wird zur Ellipse,
+    so breit wie der Durchmesser und halb so hoch.</li>
+  </ul>
 
-  <h2>2. Netz (Abwicklung)</h2>
-  <p>Alle Begrenzungsflächen in die Ebene geklappt — jede Fläche <strong>unverzerrt</strong>.
-  Grundlage jeder Oberflächenberechnung. Schrägbild für Strecken/Winkel im Körper,
-  Netz für Flächen.</p>
-
-  <h2>3. Punkt, Gerade, Ebene — Lagen im Raum</h2>
+  <h2>2. Welche Skizze wofür?</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Gerade – Gerade</td><td class="li">identisch · parallel · schneidend · <strong>windschief</strong></td></tr>
-      <tr><td class="li">Gerade – Ebene</td><td class="li">in der Ebene · parallel · Durchstosspunkt</td></tr>
-      <tr><td class="li">Ebene – Ebene</td><td class="li">identisch · parallel · Schnittgerade</td></tr>
+      <tr><td class="li" style="width:25%">Schrägbild</td><td class="li">Überblick; rechtwinkliges Hilfsdreieck im Körper finden</td></tr>
+      <tr><td class="li">Netz (Abwicklung)</td><td class="li">jede Fläche in wahrer Grösse; für Oberfläche und kürzeste Wege (in einem passenden Netz eine gerade Strecke)</td></tr>
+      <tr><td class="li">Querschnitt</td><td class="li">Winkel zwischen zwei Ebenen, zum Beispiel beim Dach</td></tr>
+      <tr><td class="li">Achsenschnitt</td><td class="li">runde Körper: Der Schnitt durch die Drehachse zeigt Radius und Höhe in wahrer Grösse</td></tr>
     </tbody>
   </table>
-  <p>Ebene: eindeutig durch <strong>drei Punkte</strong>, die nicht auf einer Geraden liegen.</p>
+
+  <h2>3. Punkt, Gerade, Ebene: Lagen im Raum</h2>
+  <p>Eine Ebene ist festgelegt durch drei Punkte, die nicht auf einer Geraden liegen, durch eine Gerade und einen Punkt daneben,
+  durch zwei sich schneidende oder durch zwei verschiedene parallele Geraden.</p>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:25%">Gerade – Gerade</td><td class="li">identisch, parallel, schneidend oder <strong>windschief</strong> (kein gemeinsamer Punkt und verschiedene Richtungen)</td></tr>
+      <tr><td class="li">Gerade – Ebene</td><td class="li">in der Ebene, parallel oder Durchstosspunkt</td></tr>
+      <tr><td class="li">Ebene – Ebene</td><td class="li">identisch, parallel oder Schnittgerade</td></tr>
+    </tbody>
+  </table>
 
   <h2>4. Winkel im Raum</h2>
-  <table class="ftb-tabelle">
-    <tbody>
-      <tr><td class="li" style="width:35%">Gerade – Ebene</td><td class="li">Winkel zur <strong>senkrechten Projektion</strong> («Schatten»); Lotgerade: 90°</td></tr>
-      <tr><td class="li">Ebene – Ebene</td><td class="li">Senkrechte zur <strong>Schnittgeraden</strong> in beiden Ebenen</td></tr>
-      <tr><td class="li">Standardbeispiele</td><td class="li">Raumdiagonale–Grundfläche (Würfel): \( \approx 35.26° \) · Flächendiagonale–Kante: 45°</td></tr>
-    </tbody>
-  </table>
+  <div style="display:flex;gap:6mm;break-inside:avoid">
+    <div style="flex:1">
+      <p><strong>Gerade – Ebene:</strong> Winkel \( \varphi \) zwischen \( g \) und ihrer senkrechten Projektion \( g' \) («Schatten»).
+      Steht \( g \) senkrecht auf der Ebene, ist sie <strong>Lotgerade</strong> und \( \varphi = 90° \).</p>
+      <svg viewBox="0 0 270 134" style="display:block;width:66mm;margin:2mm auto" role="img" aria-label="Die Gerade g durchstösst die Ebene E in P; ihr Schatten g Strich liegt in E; der Winkel φ liegt zwischen g und g Strich"><polygon points="14,120 190,120 256,62 80,62" fill="#1a4f8a" stroke="#1a4f8a" stroke-width="1.4" fill-opacity="0.10" stroke-linejoin="round"/><line x1="92" y1="98" x2="197.6" y2="10" stroke="#1f6b3a" stroke-width="2.4"/><line x1="92" y1="98" x2="65.1" y2="120.4" stroke="#1f6b3a" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="58.4" y1="101.5" x2="216.8" y2="85" stroke="#1a4f8a" stroke-width="2.4"/><line x1="188" y1="18" x2="188" y2="88" stroke="#b85c00" stroke-width="2" stroke-dasharray="4 3"/><path d="M179 88.9L179 79.9L188 79" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M125.8 94.5A34 34 0 0 0 118.1 76.2" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><circle cx="92" cy="98" r="2.6" fill="#1c1a17"/><circle cx="188" cy="88" r="2.6" fill="#1a4f8a"/><circle cx="188" cy="18" r="2.6" fill="#1f6b3a"/><text x="137" y="84" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">φ</text><text x="90" y="89" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">P</text><text x="206" y="14" text-anchor="start" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">g</text><text x="222" y="80" text-anchor="start" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">g′</text><text x="28" y="114" text-anchor="middle" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">E</text><text x="195" y="54" text-anchor="start" font-size="11" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">Lot</text></svg>
+    </div>
+    <div style="flex:1">
+      <p><strong>Ebene – Ebene:</strong> In jeder Ebene die Senkrechte zur Schnittgeraden \( s \) zeichnen, beide durch denselben Punkt.
+      Ihr Winkel \( \varphi \) misst höchstens \( 90° \).</p>
+      <svg viewBox="0 0 290 205" style="display:block;width:62mm;margin:2mm auto" role="img" aria-label="Schrägbild der Pyramide mit dem rechtwinkligen Dreieck MNS: M ist die Mitte der Grundfläche, N die Mitte der Kante BC, der Winkel φ liegt bei N"><polygon points="138.2,150.8 215.2,150.8 138.2,18.8" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.10"/><line x1="88.4" y1="123.6" x2="34" y2="178" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="88.4" y1="123.6" x2="242.4" y2="123.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="88.4" y1="123.6" x2="138.2" y2="18.8" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="34" y1="178" x2="188" y2="178" stroke="#1c1a17" stroke-width="1.6"/><line x1="34" y1="178" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="188" y1="178" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="242.4" y1="123.6" x2="138.2" y2="18.8" stroke="#1c1a17" stroke-width="1.6"/><line x1="188" y1="178" x2="242.4" y2="123.6" stroke="#1a4f8a" stroke-width="3"/><line x1="138.2" y1="18.8" x2="138.2" y2="150.8" stroke="#b85c00" stroke-width="2.2"/><line x1="138.2" y1="150.8" x2="215.2" y2="150.8" stroke="#b85c00" stroke-width="2.2"/><line x1="138.2" y1="18.8" x2="215.2" y2="150.8" stroke="#1f6b3a" stroke-width="2.4"/><path d="M147.2 150.8L147.2 141.8L138.2 141.8" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M205.1 133.5A20 20 0 0 0 195.2 150.8" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><text x="188.2" y="142.8" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">φ</text><text x="25" y="186" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="192" y="194" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">B</text><text x="252.4" y="129.6" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text><text x="101.4" y="137.6" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">D</text><text x="138.2" y="11.8" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">S</text><text x="128.2" y="156.8" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">M</text><text x="227.2" y="156.8" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">N</text><text x="217.2" y="182.8" text-anchor="middle" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">s</text></svg>
+    </div>
+  </div>
 
-  <h2>5. Plausibilitäts-Strategie (RLP-Kernkompetenz)</h2>
-  <p><strong>Skizzieren</strong> (Hilfsdreieck suchen) → <strong>Schätzen</strong> (Überschlag,
-  Schranken) → <strong>Rechnen</strong> → <strong>Prüfen</strong> (Grössenordnung, Einheiten,
-  Grenzfälle). Beispiel: Raumdiagonale liegt zwischen längster Kante und Kantensumme.</p>
+  <h2>5. Oberfläche, Volumen, Cavalieri</h2>
+  <p>Die <strong>Oberfläche</strong> \( O \) ist die ganze Fläche, die den Körper aussen begrenzt. Das <strong>Volumen</strong> \( V \)
+  gibt an, wie viel Raum er einnimmt. <strong>Cavalieri:</strong> Sind die Schnittflächen zweier Körper auf jeder Höhe gleich gross, dann sind
+  auch ihre Volumen gleich. Denn beide bestehen aus gleich vielen, gleich dünnen und gleich grossen Scheiben.</p>
+
+  <h2>6. Skizzen-Strategie</h2>
+  <p><strong>Skizzieren</strong> (Hilfsdreieck suchen), <strong>schätzen</strong> (zwei Schranken oder Überschlag), <strong>rechnen</strong>,
+  <strong>prüfen</strong> (Grössenordnung, Einheit, Grenzfälle). Ausserhalb der Schranken ist ein Resultat sicher falsch, innerhalb ist es
+  plausibel, aber noch nicht bewiesen.</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Erst die Skizze, dann die Rechnung — und am Schluss der Plausibilitäts-Check.
-    Schrägbild: Front wahr, Tiefe mal \(q\) unter \( \alpha \). Netz: alles unverzerrt.</p>
+    <p>Erst die Skizze, dann die Rechnung. Die Raumdiagonale eines Quaders ist länger als die längste Kante und kürzer als
+    Länge, Breite und Höhe zusammen.</p>
   </div>
 '''
 
 T_FORMELAUSZUG = r'''
-  <h2>1. Schrägbild</h2>
+  <h2>1. Schrägbild und Netz</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Tiefenkanten</td><td>Bildlänge = wahre Länge \( \cdot\ q \), unter Winkel \( \alpha \)</td></tr>
-      <tr><td class="li">übliche Paare</td><td>\( \alpha = 45°, q = \tfrac{1}{2} \) oder \( \alpha = 30°, q = \tfrac{1}{3} \)</td></tr>
-      <tr><td class="li">rückwärts</td><td>wahre Länge = Bildlänge \( : q \)</td></tr>
-      <tr><td class="li">invariant</td><td class="li">Frontflächen wahr; Parallelität bleibt</td></tr>
+      <tr><td class="li" style="width:35%">Tiefenkanten</td><td class="li">Bildlänge \( = q\ \cdot \) wahre Länge, unter dem Winkel \( \alpha \)</td></tr>
+      <tr><td class="li">übliche Paare</td><td class="li">\( \alpha = 45°,\ q = \tfrac{1}{2} \) oder \( \alpha = 30°,\ q = \tfrac{1}{3} \)</td></tr>
+      <tr><td class="li">rückwärts</td><td class="li">wahre Länge = Bildlänge \( : q \)</td></tr>
+      <tr><td class="li">wahre Grösse</td><td class="li">alles parallel zur Bildebene (Front, Rückseite); Parallelität bleibt</td></tr>
+      <tr><td class="li">verdeckte Kanten</td><td class="li">gestrichelt</td></tr>
+      <tr><td class="li">Netz</td><td class="li">alle Flächen in wahrer Grösse; kürzester Weg = gerade Strecke in einem passenden Netz</td></tr>
+      <tr><td class="li">Achsenschnitt</td><td class="li">Schnitt durch die Drehachse: Radius und Höhe in wahrer Grösse</td></tr>
     </tbody>
   </table>
 
   <h2>2. Lagen im Raum</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Gerade – Gerade</td><td class="li">identisch / parallel / schneidend / windschief</td></tr>
-      <tr><td class="li">Gerade – Ebene</td><td class="li">enthalten / parallel / Durchstosspunkt</td></tr>
-      <tr><td class="li">Ebene – Ebene</td><td class="li">identisch / parallel / Schnittgerade</td></tr>
-      <tr><td class="li">Ebene bestimmt durch</td><td class="li">3 Punkte, nicht auf einer Geraden</td></tr>
+      <tr><td class="li" style="width:35%">Gerade – Gerade</td><td class="li">identisch, parallel, schneidend, windschief</td></tr>
+      <tr><td class="li">Gerade – Ebene</td><td class="li">in der Ebene, parallel, Durchstosspunkt</td></tr>
+      <tr><td class="li">Ebene – Ebene</td><td class="li">identisch, parallel, Schnittgerade</td></tr>
+      <tr><td class="li">Ebene festgelegt durch</td><td class="li">3 Punkte, die nicht auf einer Geraden liegen</td></tr>
     </tbody>
   </table>
 
   <h2>3. Winkel im Raum</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Gerade – Ebene</td><td class="li">Winkel zur senkrechten Projektion, \( \varphi \in\ ]0°; 90°] \)</td></tr>
-      <tr><td class="li">Ebene – Ebene</td><td class="li">Senkrechte zur Schnittgeraden in beiden Ebenen</td></tr>
-      <tr><td class="li">Raumdiagonale–Boden (Würfel)</td><td>\( \tan\varphi = \tfrac{1}{\sqrt{2}} \Rightarrow \varphi \approx 35.26° \)</td></tr>
+      <tr><td class="li" style="width:35%">Gerade – Ebene</td><td class="li">Winkel zur senkrechten Projektion, \( \varphi \in \left]0°;\ 90°\right] \)</td></tr>
+      <tr><td class="li">Ebene – Ebene</td><td class="li">Senkrechte zur Schnittgeraden in beiden Ebenen, \( \varphi \in \left]0°;\ 90°\right] \)</td></tr>
+      <tr><td class="li">Raumdiagonale – Boden (Würfel)</td><td class="li">\( \tan\varphi = \tfrac{1}{\sqrt{2}} \), also \( \varphi \approx 35.26° \)</td></tr>
     </tbody>
   </table>
 
   <h2>4. Grundbegriffe und Plausibilität</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Oberfläche / Volumen</td><td class="li">Summe der Begrenzungsflächen / eingeschlossener Raum</td></tr>
-      <tr><td class="li">Cavalieri</td><td class="li">flächengleiche Schnitte in jeder Höhe → gleiches Volumen</td></tr>
-      <tr><td class="li">Diagonalen-Fenster</td><td class="li">längste Kante \( < d < \) Kantensumme</td></tr>
-      <tr><td class="li">Check-Liste</td><td class="li">Überschlag · Einheiten · Grenzfälle</td></tr>
+      <tr><td class="li" style="width:35%">Oberfläche / Volumen</td><td class="li">ganze Begrenzungsfläche / eingenommener Raum</td></tr>
+      <tr><td class="li">Cavalieri</td><td class="li">auf jeder Höhe gleich grosse Schnittflächen, also gleiches Volumen</td></tr>
+      <tr><td class="li">Raumdiagonale \( d \) im Quader</td><td class="li">längste Kante \( \lt d \lt \) Länge + Breite + Höhe</td></tr>
+      <tr><td class="li">Prüfen</td><td class="li">Schranken, Grössenordnung, Einheit, Grenzfälle</td></tr>
     </tbody>
   </table>
 '''
 
 T_TDS = (
-    A_TDS_INTRO
-    + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>14 Aufgaben, in jeder Gruppe ansteigend. Bearbeite alle in einem Zug, ohne in die Lösungen zu schauen. Diese
+    beginnen auf einer neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung, Taschenrechner, Geodreieck.
+    <strong>Zeitvorgabe:</strong> ca. 60 Minuten.</p>
+  </div>
+'''
+    + '  <div class="gruppe-titel">Schrägbild und Netz</div>\n'
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Ergänze die Lücken:</p>
     <div class="lueckentext">
-      Im Schrägbild erscheinen <span class="lueck"></span>flächen in wahrer Grösse;<br>
-      Tiefenkanten werden mit dem Faktor <span class="lueck"></span> verkürzt.<br>
-      Das Netz zeigt alle Flächen <span class="lueck"></span>.
+      Im Schrägbild erscheint alles in wahrer Grösse, was <span class="lueck"></span> zur Bildebene liegt.<br>
+      Tiefenkanten werden unter dem <span class="lueck"></span> \( \alpha \) gezeichnet.<br>
+      Verdeckte Kanten werden <span class="lueck"></span>.<br>
+      Im Netz erscheinen <span class="lueck"></span> Flächen in wahrer Grösse.
     </div>''')
-    + aufg(2, 'Standardpaare', 1, r'''    <p>Nenne die beiden üblichen Wertepaare für Verzerrungswinkel \( \alpha \) und
-    Faktor \(q\).</p>
+    + aufg(2, 'Bildlänge und wahre Länge', 1, r'''    <p>(a) Eine Tiefenkante ist 10 cm lang. Wie lang zeichnest du sie mit \( q = \tfrac{1}{2} \)?</p>
+    <p>(b) In einem Schrägbild mit \( q = \tfrac{1}{3} \) misst eine Tiefenkante 1.5 cm. Wie lang ist sie wirklich?</p>
 ''' + LINS)
-    + aufg(3, 'Bildlänge', 1, r'''    <p>Eine Tiefenkante von 6 cm wird mit \( q = \tfrac{1}{2} \) gezeichnet: Bildlänge?
-    Und wie lang ist eine Kante wirklich, die im Bild (\( q = \tfrac{1}{3} \)) 2 cm misst?</p>
+    + aufg(3, 'Quader zeichnen', 2, r'''    <p>Zeichne das Schrägbild eines Quaders: 4 cm breit, 3 cm tief, 2 cm hoch, mit \( \alpha = 45° \) und \( q = \tfrac{1}{2} \).
+    Strichle die verdeckten Kanten.</p>
+    <svg viewBox="-1 -1 482 182" style="display:block;width:120mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V180M20 0V180M40 0V180M60 0V180M80 0V180M100 0V180M120 0V180M140 0V180M160 0V180M180 0V180M200 0V180M220 0V180M240 0V180M260 0V180M280 0V180M300 0V180M320 0V180M340 0V180M360 0V180M380 0V180M400 0V180M420 0V180M440 0V180M460 0V180M480 0V180M0 0H480M0 20H480M0 40H480M0 60H480M0 80H480M0 100H480M0 120H480M0 140H480M0 160H480M0 180H480" stroke="#c9d3de" stroke-width="0.6"/></svg>''')
+    + aufg(4, 'Würfelnetz oder nicht?', 2, r'''    <p>Welche Anordnungen lassen sich zu einem Würfel falten? Begründe, wo es nicht geht.</p>
+    <svg viewBox="0 0 360 92" style="display:block;width:110mm;margin:2mm auto" role="img" aria-label="Drei Anordnungen aus je sechs Quadraten, A, B und C"><rect x="10" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="30" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="30" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="50" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="50" y="48" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="70" y="48" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><text x="50" y="86" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><rect x="135" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="155" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="175" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="195" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="135" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="155" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><text x="175" y="86" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">B</text><rect x="260" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="280" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="300" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="320" y="28" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="280" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><rect x="320" y="8" width="20" height="20" fill="#f3f3ee" stroke="#1c1a17" stroke-width="1.4"/><text x="300" y="86" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text></svg>
 ''' + LINS)
     + '  <div class="gruppe-titel">Lagen im Raum</div>\n'
-    + aufg(4, 'Lagen benennen', 2, r'''    <p>Welche vier Lagen können zwei Geraden im Raum haben — und welche davon gibt es
-    in der Ebene nicht?</p>
+    + aufg(5, 'Zwei Geraden', 1, r'''    <p>Zwei verschiedene Geraden haben keinen gemeinsamen Punkt. Welche Lagen sind im Raum möglich, welche in der Ebene?
+    Woran erkennst du den Unterschied?</p>
 ''' + LINS)
-    + aufg(5, 'Windschiefe Kanten', 2, r'''    <p>Wie viele Kanten eines Würfels sind zu einer gegebenen Kante windschief?
-    Begründe kurz.</p>
+    + aufg(6, 'Lagen am Quader', 2, r'''    <div style="display:flex;gap:5mm;align-items:center">
+      <div style="flex:1">
+        <p>Bestimme die Lage. Nenne auch den Schnittpunkt, den Durchstosspunkt oder die Schnittgerade, falls es sie gibt.</p>
+        <p>(a) Geraden \( EH \) und \( BC \)</p>
+        <p>(b) Geraden \( AH \) und \( CG \)</p>
+        <p>(c) Geraden \( AH \) und \( DE \)</p>
+        <p>(d) Gerade \( AB \) und Ebene \( DCGH \)</p>
+        <p>(e) Gerade \( BH \) und Ebene \( ABCD \)</p>
+        <p>(f) Ebenen \( ABGH \) und \( EFGH \)</p>
+      </div>
+      <div><svg viewBox="0 0 190 146" style="display:block;width:58mm;margin:2mm auto" role="img" aria-label="Schrägbild des Quaders ABCDEFGH, Boden ABCD, E über A"><line x1="49.5" y1="96.5" x2="24" y2="122" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="49.5" y1="96.5" x2="169.5" y2="96.5" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="49.5" y1="96.5" x2="49.5" y2="24.5" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="24" y1="122" x2="144" y2="122" stroke="#1c1a17" stroke-width="1.6"/><line x1="144" y1="122" x2="169.5" y2="96.5" stroke="#1c1a17" stroke-width="1.6"/><line x1="169.5" y1="96.5" x2="169.5" y2="24.5" stroke="#1c1a17" stroke-width="1.6"/><line x1="169.5" y1="24.5" x2="144" y2="50" stroke="#1c1a17" stroke-width="1.6"/><line x1="144" y1="50" x2="144" y2="122" stroke="#1c1a17" stroke-width="1.6"/><line x1="144" y1="50" x2="24" y2="50" stroke="#1c1a17" stroke-width="1.6"/><line x1="24" y1="50" x2="24" y2="122" stroke="#1c1a17" stroke-width="1.6"/><line x1="24" y1="50" x2="49.5" y2="24.5" stroke="#1c1a17" stroke-width="1.6"/><line x1="49.5" y1="24.5" x2="169.5" y2="24.5" stroke="#1c1a17" stroke-width="1.6"/><text x="15" y="134" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="148" y="137" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">B</text><text x="179.5" y="106.5" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">C</text><text x="59.5" y="91.5" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">D</text><text x="14" y="52" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">E</text><text x="135" y="44" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">F</text><text x="178.5" y="21.5" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">G</text><text x="43.5" y="18.5" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">H</text></svg></div>
+    </div>
+''' + LINS4)
+    + aufg(7, 'Windschiefe Kanten im Tetraeder', 2, r'''    <p>Ein Tetraeder \( ABCD \) wird von vier Dreiecken begrenzt und hat sechs Kanten. Wie viele davon sind zur Kante \( AB \)
+    windschief? Begründe.</p>
 ''' + LINS)
-    + aufg(6, 'Ebene festlegen', 1, r'''    <p>Wodurch ist eine Ebene eindeutig bestimmt — und warum reichen drei Punkte auf
-    einer Geraden nicht?</p>
+    + aufg(8, 'Drei Beine, vier Beine', 2, r'''    <p>Ein Hocker mit drei Beinen wackelt auf einem ebenen Boden nie, einer mit vier Beinen manchmal. Erkläre das mit Punkten
+    und Ebenen.</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Winkel im Raum</div>\n'
-    + aufg(7, 'Definitionen', 2, r'''    <p>Wie ist der Winkel zwischen (a) Gerade und Ebene, (b) zwei Ebenen definiert?</p>
-''' + LINS)
-    + aufg(8, 'Raumdiagonale', 2, r'''    <p>Berechne den Winkel zwischen der Raumdiagonale eines Würfels und der Grundfläche.</p>
-''' + LINS)
-    + aufg(9, 'Quader-Winkel', 3, r'''    <p>Quader \( 4 \times 3 \times 2 \): Winkel zwischen Raumdiagonale und Grundfläche?
-    (Erst Bodendiagonale!)</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Plausibilität</div>\n'
-    + aufg(10, 'Fenster-Check', 2, r'''    <p>Jemand erhält für die Raumdiagonale des Quaders \( 4 \times 3 \times 2 \) den Wert 29.
-    Zeige mit zwei Schranken, dass das unmöglich ist, und korrigiere.</p>
-''' + LINS)
-    + aufg(11, 'Fehler finden', 2, r'''    <p>Behauptung: «Würfel mit \( a = 2 \) hat \( V = 4\ \text{cm}^2 \).»
-    Finde beide Fehler.</p>
-''' + LINS)
-    + aufg(12, 'Grenzfall-Test', 3, r'''    <p>Prüfe die Kegelformel \( V = \tfrac{1}{3}\pi r^2 h \) mit zwei
-    Plausibilitäts-Argumenten.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Front</strong>flächen · Faktor <strong>\(q\)</strong> ·
-    <strong>unverzerrt</strong>.</p>''')
-    + loes(2, r'''    <p>\( \alpha = 45° \) mit \( q = \tfrac{1}{2} \) — oder \( \alpha = 30° \) mit
-    \( q = \tfrac{1}{3} \).</p>''')
-    + loes(3, r'''    <p>\( 6 \cdot \tfrac{1}{2} = 3 \) cm; \( 2 : \tfrac{1}{3} = 6 \) cm.</p>''')
-    + loes(4, r'''    <p>Identisch, parallel, schneidend, <strong>windschief</strong> — Letzteres gibt es
-    nur im Raum.</p>''')
-    + loes(5, r'''    <p>Vier — von den 11 übrigen sind 3 parallel und 4 schneidend.</p>''')
-    + loes(6, r'''    <p>Drei Punkte, die nicht auf einer Geraden liegen — durch eine Gerade gehen
-    unendlich viele Ebenen.</p>''')
-    + loes(7, r'''    <p>(a) Winkel zur senkrechten Projektion der Geraden in die Ebene.
-    (b) Winkel der beiden Senkrechten zur Schnittgeraden (je eine pro Ebene).</p>''')
-    + loes(8, r'''    <p>\( \tan\varphi = \tfrac{a}{a\sqrt{2}} \Rightarrow \varphi \approx 35.26° \).</p>''')
-    + loes(9, r'''    <p>Bodendiagonale \( \sqrt{16+9} = 5 \); \( \tan\varphi = \tfrac{2}{5}
-    \Rightarrow \varphi \approx 21.80° \).</p>''')
-    + loes(10, r'''    <p>\( d \) muss zwischen 4 (längste Kante) und 9 (Kantensumme) liegen — 29 ist
-    unmöglich; vergessene Wurzel: \( d = \sqrt{29} \approx 5.39 \) ✓.</p>''')
-    + loes(11, r'''    <p>\( V = a^3 = 8 \), nicht 4 — und die Einheit ist \( \text{cm}^3 \),
-    nicht \( \text{cm}^2 \).</p>''')
-    + loes(12, r'''    <p>Grenzfall \( h \to 0 \): \( V \to 0 \) ✓; Vergleich: Kegel &lt; Zylinder
-    \( \pi r^2 h \), Faktor \( \tfrac{1}{3} < 1 \) ✓.</p>''')
+    + aufg(9, 'Erklären', 2, r'''    <p>Erkläre in eigenen Worten, wie man (a) den Winkel zwischen einer Geraden und einer Ebene und (b) den Winkel zwischen zwei
+    Ebenen findet. Wie gross können diese Winkel höchstens sein?</p>
+''' + LINS4)
+    + aufg(10, 'Raumdiagonale gegen Boden', 2, r'''    <p>Ein Quader ist 15 cm breit, 8 cm tief und 9 cm hoch. Zeichne das rechtwinklige Hilfsdreieck und berechne den Winkel zwischen
+    der Raumdiagonale und der Grundfläche.</p>
+    <svg viewBox="-1 -1 482 142" style="display:block;width:120mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V140M20 0V140M40 0V140M60 0V140M80 0V140M100 0V140M120 0V140M140 0V140M160 0V140M180 0V140M200 0V140M220 0V140M240 0V140M260 0V140M280 0V140M300 0V140M320 0V140M340 0V140M360 0V140M380 0V140M400 0V140M420 0V140M440 0V140M460 0V140M480 0V140M0 0H480M0 20H480M0 40H480M0 60H480M0 80H480M0 100H480M0 120H480M0 140H480" stroke="#c9d3de" stroke-width="0.6"/></svg>''')
+    + aufg(11, 'Seitenfläche gegen Boden', 3, r'''    <p>Eine gerade quadratische Pyramide hat die Grundkante 9 cm und die Höhe 10 cm. Berechne den Winkel zwischen einer Seitenfläche
+    und der Grundfläche.</p>
+    <svg viewBox="-1 -1 482 142" style="display:block;width:120mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V140M20 0V140M40 0V140M60 0V140M80 0V140M100 0V140M120 0V140M140 0V140M160 0V140M180 0V140M200 0V140M220 0V140M240 0V140M260 0V140M280 0V140M300 0V140M320 0V140M340 0V140M360 0V140M380 0V140M400 0V140M420 0V140M440 0V140M460 0V140M480 0V140M0 0H480M0 20H480M0 40H480M0 60H480M0 80H480M0 100H480M0 120H480M0 140H480" stroke="#c9d3de" stroke-width="0.6"/></svg>''')
+    + '  <div class="gruppe-titel">Schnitte, Volumen, Plausibilität</div>\n'
+    + aufg(12, 'Welches Resultat ist möglich?', 2, r'''    <p>Ein Quader misst \( 10 \times 8 \times 5 \) cm. Für die Raumdiagonale liegen drei Resultate vor: 9.43 cm, 13.75 cm und 189 cm.
+    Entscheide mit zwei Schranken, welche davon unmöglich sind. Kontrolliere das übrige mit einer Rechnung.</p>
+''' + LINS4)
+    + aufg(13, 'Schnitte durch den Würfel', 3, r'''    <p>Ein Würfel \( ABCDEFGH \) (Boden \( ABCD \), \( E \) über \( A \)) hat die Kante \( a \). Welche Form hat die Schnittfigur, und
+    wie lang sind ihre Seiten?</p>
+    <p>(a) Ebene \( ACGE \) &emsp; (b) Ebene \( ACF \) &emsp; (c) Ebene parallel zum Boden auf halber Höhe</p>
+''' + LINS4)
+    + aufg(14, 'Schiefer Scheibenstapel', 3, r'''    <p>Zehn runde Holzscheiben, jede mit dem Radius 3 cm und der Dicke 0.4 cm, liegen genau aufeinander. Dann wird der Stapel
+    schief geschoben.</p>
+    <p>(a) Berechne das Volumen des geraden Stapels.</p>
+    <p>(b) Was ändert sich beim Schieben am Volumen? Begründe.</p>
+    <p>(c) Was ändert sich an der Fläche, die man berühren kann (auch von unten)?</p>
+''' + LINS4)
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p><strong>parallel</strong> zur Bildebene; <strong>Verzerrungswinkel</strong> \( \alpha \); <strong>gestrichelt</strong>;
+    <strong>alle</strong> Flächen.</p>''')
+    + loes(2, r'''    <p>(a) \( 10 \cdot \tfrac{1}{2} = 5 \) cm.</p>
+    <p>(b) \( 1.5 : \tfrac{1}{3} = 4.5 \) cm.</p>''')
+    + loes(3, r'''    <p>Front 4 cm auf 2 cm, Tiefenkanten \( 3 \cdot \tfrac{1}{2} = 1.5 \) cm unter \( 45° \). Die drei Kanten an der Ecke unten links
+    hinten sind gestrichelt. Das Bild ist in Originalgrösse:</p>
+    <svg viewBox="-1 -1 302 162" style="display:block;width:75mm;margin:2mm auto" role="img" aria-label="Lösung in Originalgrösse: Front 4 cm auf 2 cm, Tiefenkanten 1.5 cm unter 45 Grad, drei Kanten gestrichelt"><path d="M0 0V160M20 0V160M40 0V160M60 0V160M80 0V160M100 0V160M120 0V160M140 0V160M160 0V160M180 0V160M200 0V160M220 0V160M240 0V160M260 0V160M280 0V160M300 0V160M0 0H300M0 20H300M0 40H300M0 60H300M0 80H300M0 100H300M0 120H300M0 140H300M0 160H300" stroke="#c9d3de" stroke-width="0.6"/><polygon points="40,140 200,140 200,60 40,60" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.10"/><line x1="82.4" y1="97.6" x2="40" y2="140" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="82.4" y1="97.6" x2="242.4" y2="97.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="82.4" y1="97.6" x2="82.4" y2="17.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="40" y1="140" x2="200" y2="140" stroke="#1c1a17" stroke-width="1.6"/><line x1="200" y1="140" x2="242.4" y2="97.6" stroke="#1c1a17" stroke-width="1.6"/><line x1="242.4" y1="97.6" x2="242.4" y2="17.6" stroke="#1c1a17" stroke-width="1.6"/><line x1="242.4" y1="17.6" x2="200" y2="60" stroke="#1c1a17" stroke-width="1.6"/><line x1="200" y1="60" x2="200" y2="140" stroke="#1c1a17" stroke-width="1.6"/><line x1="200" y1="60" x2="40" y2="60" stroke="#1c1a17" stroke-width="1.6"/><line x1="40" y1="60" x2="40" y2="140" stroke="#1c1a17" stroke-width="1.6"/><line x1="40" y1="60" x2="82.4" y2="17.6" stroke="#1c1a17" stroke-width="1.6"/><line x1="82.4" y1="17.6" x2="242.4" y2="17.6" stroke="#1c1a17" stroke-width="1.6"/></svg>''')
+    + loes(4, r'''    <p><strong>A</strong> ist ein Würfelnetz. <strong>B</strong> nicht: Vier Quadrate bilden den Ring, die zwei übrigen liegen auf der
+    gleichen Seite. Beim Falten fallen sie aufeinander, oder unten fehlt der Boden. <strong>C</strong> nicht: Die zwei oberen Quadrate
+    liegen ebenfalls beide auf der gleichen Seite des Rings und decken sich.</p>''')
+    + loes(5, r'''    <p>Im Raum <strong>parallel</strong> oder <strong>windschief</strong>, in der Ebene nur parallel. Parallele Geraden haben die
+    gleiche Richtung, windschiefe nicht.</p>''')
+    + loes(6, r'''    <p>(a) parallel &emsp; (b) windschief &emsp; (c) schneidend, im Mittelpunkt des Rechtecks \( ADHE \)</p>
+    <p>(d) parallel &emsp; (e) Durchstosspunkt \( B \) &emsp; (f) Schnittgerade \( GH \)</p>''')
+    + loes(7, r'''    <p>Genau eine, nämlich \( CD \). Die vier anderen Kanten \( AC \), \( AD \), \( BC \) und \( BD \) treffen \( AB \) in einer Ecke.</p>''')
+    + loes(8, r'''    <p>Die Enden der drei Beine sind drei Punkte, die nicht auf einer Geraden liegen. Durch sie geht immer genau eine Ebene, also
+    berühren alle drei den Boden. Ein vierter Punkt liegt nur dann auch in dieser Ebene, wenn die Beine genau passen.</p>''')
+    + loes(9, r'''    <p>(a) Man projiziert die Gerade senkrecht in die Ebene («Schatten») und misst zwischen Gerade und Projektion.</p>
+    <p>(b) Man sucht die Schnittgerade und zeichnet durch einen ihrer Punkte in jeder Ebene die Senkrechte dazu. Zwischen diesen zwei Geraden
+    wird gemessen.</p>
+    <p>Beide Winkel sind höchstens \( 90° \).</p>''')
+    + loes(10, r'''    <p>Bodendiagonale \( \sqrt{15^2 + 8^2} = \sqrt{289} = 17 \) cm (Ankathete), Höhe 9 cm (Gegenkathete):</p>
+    <p>\( \tan\varphi = \tfrac{9}{17} \), also \( \varphi \approx 27.90° \).</p>''')
+    + loes(11, r'''    <p>Querschnitt durch die Spitze, senkrecht zur Grundkante: Die Katheten sind die halbe Grundkante (4.5 cm) und die Höhe (10 cm).</p>
+    <p>\( \tan\varphi = \tfrac{10}{4.5} \), also \( \varphi \approx 65.77° \).</p>
+    <p>Wer \( 57.53° \) erhält, hat die halbe Diagonale genommen. Das ist der Winkel der Seitenkante.</p>''')
+    + loes(12, r'''    <p>Die Diagonale ist länger als die längste Kante und kürzer als der Weg über drei Kanten: \( 10 \lt d \lt 23 \).</p>
+    <p>9.43 cm ist zu kurz (das ist \( \sqrt{89} \), die Diagonale der Fläche \( 8 \times 5 \)). 189 cm ist zu lang, die Wurzel fehlt.</p>
+    <p>\( d = \sqrt{10^2 + 8^2 + 5^2} = \sqrt{189} \approx 13.75 \) cm ✓</p>''')
+    + loes(13, r'''    <p>(a) Rechteck mit den Seiten \( a \) und \( a\sqrt{2} \).</p>
+    <p>(b) Gleichseitiges Dreieck mit der Seite \( a\sqrt{2} \), denn alle drei Seiten sind Flächendiagonalen.</p>
+    <p>(c) Quadrat mit der Seite \( a \).</p>''')
+    + loes(14, r'''    <p>(a) Zylinder mit \( h = 10 \cdot 0.4 = 4 \) cm: \( V = \pi \cdot 3^2 \cdot 4 = 36\pi \approx 113.10\ \text{cm}^3 \).</p>
+    <p>(b) Nichts. Auf jeder Höhe bleibt die Schnittfläche ein Kreis mit dem Radius 3 cm (Cavalieri). Es sind auch immer noch
+    dieselben zehn Scheiben.</p>
+    <p>(c) Sie wird grösser. Die Ränder bleiben gleich, aber zwischen den Scheiben werden oben und unten Streifen frei.</p>''')
 )
 
 T_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Zu jeder Aufgabe gehört eine Skizze — sie liefert das
-    rechtwinklige Hilfsdreieck und die Plausibilitäts-Schranken.</p>
+    <p>Sechs Anwendungsaufgaben, ungefähr nach Schwierigkeit geordnet. Zeichne zu jeder zuerst eine Skizze: Sie zeigt das rechtwinklige
+    Hilfsdreieck und hilft dir beim Schätzen. Die Musterlösungen beginnen auf einer neuen Seite am Ende.
+    <strong>Hilfsmittel:</strong> Formelsammlung, Taschenrechner, Geodreieck. Runde Resultate auf zwei Dezimalen.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Technisches Zeichnen</td><td>Werkstück im Schrägbild</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Raumplanung</td><td>Klassenzimmer-Check</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Logistik</td><td>Passt die Stange in die Kiste?</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Bauwesen</td><td>Dachneigung und Firstwinkel</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Montage</td><td>Leiter an der Wand</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Geometrie</td><td>Der 30°-Würfel (FTB)</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Technisches Zeichnen</td><td>Ein L-Profil im Schrägbild</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Logistik</td><td>Passt die Stange in die Kiste?</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Bauwesen</td><td>Ein Pavillondach</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Montage</td><td>Seil an einem Mast</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">5</td><td>Elektroinstallation</td><td>Das kürzeste Kabel</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Labor</td><td>Kugel im Trichter</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Werkstück im Schrägbild', 2, r'''    <p>Ein Quader-Werkstück \( 8 \times 6 \times 4 \) cm soll im Schrägbild
-    (\( \alpha = 45° \), \( q = \tfrac{1}{2} \)) gezeichnet werden; die 6-cm-Kante zeigt
-    nach hinten.</p>
-    <p>(a) Welche Masse hat die Frontfläche im Bild?</p>
-    <p>(b) Wie lang zeichnest du die Tiefenkanten?</p>
-    <p>(c) Ein Kollege misst im Bild eine Tiefenkante von 3 cm ab und notiert «3 cm».
-    Was ist falsch?</p>
-''' + LINS4, tag='Technisches Zeichnen')
-    + aufg(2, 'Klassenzimmer-Check', 2, r'''    <p>Ein Raum misst \( 8 \times 7 \times 3 \) m; Faustregel: \( 30\ \text{m}^3 \)
-    Luftraum pro Person (unbelüftet).</p>
-    <p>(a) Schätze das Volumen zuerst (Überschlag).</p>
-    <p>(b) Berechne exakt und vergleiche.</p>
-    <p>(c) Für wie viele Personen reicht der Raum nach der Faustregel?</p>
-''' + LINS4, tag='Raumplanung')
-    + aufg(3, 'Passt die Stange in die Kiste?', 2, r'''    <p>Eine Transportkiste misst innen \( 1.2 \times 0.8 \times 0.5 \) m. Eine Stange ist
-    1.5 m lang.</p>
-    <p>(a) Gib ohne Rechnung das Plausibilitäts-Fenster für die Raumdiagonale an.</p>
-    <p>(b) Berechne die Raumdiagonale.</p>
-    <p>(c) Passt die Stange hinein?</p>
-''' + LINS4, tag='Logistik')
-    + aufg(4, 'Dachneigung und Firstwinkel', 3, r'''    <p>Satteldach: Grundriss-Breite 6 m, First mittig 1.5 m über der Traufe.</p>
-    <p>(a) Skizziere den Querschnitt und begründe, warum er die Ebenenwinkel zeigt.</p>
-    <p>(b) Berechne den Neigungswinkel der Dachfläche.</p>
-    <p>(c) Berechne den Firstwinkel zwischen den Dachflächen.</p>
-''' + LINS4, tag='Bauwesen')
-    + aufg(5, 'Leiter an der Wand', 3, r'''    <p>Eine 6-m-Leiter lehnt an einer senkrechten Wand; ihr Fusspunkt steht 2 m von
-    der Wand entfernt.</p>
-    <p>(a) Welcher Raumwinkel ist der Anstellwinkel — und wo liegt die Projektion
-    der Leiter?</p>
-    <p>(b) Berechne den Anstellwinkel.</p>
-    <p>(c) Die Norm verlangt etwa 65° bis 75°. Steht die Leiter sicher?</p>
-''' + LINS4, tag='Montage')
-    + aufg(6, 'Der 30°-Würfel (FTB)', 3, r'''    <p>Im Würfel \(ABCDEFGH\) ist der Winkel zwischen der Diagonalebene und der
-    Flächendiagonale \(AF\) gesucht. Das Lot von \(F\) trifft den Mittelpunkt \(M\)
-    der Flächendiagonale \(FH\).</p>
-    <p>(a) Begründe \( FM = \tfrac{1}{2} AF \).</p>
-    <p>(b) Berechne den Winkel im Dreieck \(AFM\).</p>
-    <p>(c) Warum braucht die Rechnung keine Kantenlänge?</p>
-''' + LINS4, tag='Geometrie')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( 8 \times 4 \) cm in wahrer Grösse.</p>
-    <p>(b) \( 6 \cdot \tfrac{1}{2} = 3 \) cm unter 45°.</p>
-    <p>(c) Die Kante ist verzerrt — wahre Länge \( 3 : \tfrac{1}{2} = 6 \) cm.</p>''')
-    + loes(2, r'''    <p>(a) \( \approx 8 \cdot 7 \cdot 3 \approx 170\ \text{m}^3 \).</p>
-    <p>(b) \( 168\ \text{m}^3 \) — Schätzung bestätigt.</p>
-    <p>(c) \( 168/30 = 5.6 \to 5 \) Personen.</p>''')
-    + loes(3, r'''    <p>(a) Zwischen 1.2 (längste Kante) und \( 1.2 + 0.8 + 0.5 = 2.5 \) m.</p>
-    <p>(b) \( d = \sqrt{1.44 + 0.64 + 0.25} = \sqrt{2.33} \approx 1.53 \) m ✓ im Fenster.</p>
-    <p>(c) Ja — knapp: 1.5 m &lt; 1.53 m (diagonal eingelegt).</p>''')
-    + loes(4, r'''    <p>(a) Der Querschnitt steht senkrecht zur First-Schnittgeraden — seine Schenkel
-    sind genau die Ebenenwinkel-Schenkel.</p>
-    <p>(b) \( \tan\varphi = 1.5/3 \Rightarrow \varphi \approx 26.57° \).</p>
-    <p>(c) \( 180° - 2 \cdot 26.57° \approx 126.87° \).</p>''')
-    + loes(5, r'''    <p>(a) Winkel Gerade–Ebene; die Projektion ist die Bodenstrecke Fusspunkt–Wand (2 m).</p>
-    <p>(b) \( \cos\varphi = \tfrac{2}{6} \Rightarrow \varphi \approx 70.53° \).</p>
-    <p>(c) Ja — 70.5° liegt im Normbereich.</p>''')
-    + loes(6, r'''    <p>(a) \(AF\) und \(FH\) sind beide Flächendiagonalen (\( a\sqrt{2} \));
-    \(M\) halbiert \(FH\).</p>
-    <p>(b) \( \sin\varphi = \tfrac{FM}{AF} = \tfrac{1}{2} \Rightarrow \varphi = 30° \).</p>
-    <p>(c) Nur das <em>Verhältnis</em> der Strecken zählt — \(a\) kürzt sich weg
-    (Ähnlichkeit aller Würfel).</p>''')
+    + aufg(1, 'Ein L-Profil im Schrägbild', 2, r'''    <p>Die Front eines Werkstücks hat die Form eines «L»: unten 5 cm breit, links 4 cm hoch, beide Schenkel sind 2 cm dick. Das Werkstück
+    ist 3 cm tief.</p>
+    <p>(a) Zeichne das Schrägbild in Originalgrösse (\( \alpha = 45° \), \( q = \tfrac{1}{2} \)) und strichle die verdeckten Kanten.</p>
+    <p>(b) Der Quader \( 5 \times 4 \times 3 \) cm umschliesst das Werkstück genau. Berechne seine Oberfläche.</p>
+    <p>(c) Ist die Oberfläche des Werkstücks grösser, gleich gross oder kleiner? Entscheide zuerst an der Skizze, dann rechne.</p>
+    <svg viewBox="-1 -1 602 282" style="display:block;width:150mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V280M20 0V280M40 0V280M60 0V280M80 0V280M100 0V280M120 0V280M140 0V280M160 0V280M180 0V280M200 0V280M220 0V280M240 0V280M260 0V280M280 0V280M300 0V280M320 0V280M340 0V280M360 0V280M380 0V280M400 0V280M420 0V280M440 0V280M460 0V280M480 0V280M500 0V280M520 0V280M540 0V280M560 0V280M580 0V280M600 0V280M0 0H600M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600M0 120H600M0 140H600M0 160H600M0 180H600M0 200H600M0 220H600M0 240H600M0 260H600M0 280H600" stroke="#c9d3de" stroke-width="0.6"/></svg>''', tag='Technisches Zeichnen')
+    + aufg(2, 'Passt die Stange in die Kiste?', 2, r'''    <p>Eine Kiste ist innen 1.1 m lang, 0.7 m breit und 0.6 m hoch. Eine dünne Stange ist 1.4 m lang.</p>
+    <p>(a) Zwischen welchen zwei Längen liegt die Raumdiagonale? Kannst du die Frage damit schon entscheiden?</p>
+    <p>(b) Kann die Stange flach auf dem Boden liegen?</p>
+    <p>(c) Passt sie schräg in die Kiste?</p>
+    <svg viewBox="-1 -1 602 182" style="display:block;width:150mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V180M20 0V180M40 0V180M60 0V180M80 0V180M100 0V180M120 0V180M140 0V180M160 0V180M180 0V180M200 0V180M220 0V180M240 0V180M260 0V180M280 0V180M300 0V180M320 0V180M340 0V180M360 0V180M380 0V180M400 0V180M420 0V180M440 0V180M460 0V180M480 0V180M500 0V180M520 0V180M540 0V180M560 0V180M580 0V180M600 0V180M0 0H600M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600M0 120H600M0 140H600M0 160H600M0 180H600" stroke="#c9d3de" stroke-width="0.6"/></svg>''', tag='Logistik')
+    + aufg(3, 'Ein Pavillondach', 2, r'''    <p>Das Dach eines Pavillons ist eine gerade quadratische Pyramide. Die Grundkante misst 3.6 m, die Spitze liegt 1.5 m über
+    der Grundfläche.</p>
+    <p>(a) Wie stark ist eine Dachfläche gegen die Horizontalebene geneigt?</p>
+    <p>(b) Die vier Kanten von den Ecken zur Spitze heissen Grate. Ist ein Grat steiler oder flacher als eine Dachfläche? Entscheide an der
+    Skizze, dann berechne den Winkel und die Länge eines Grats.</p>
+    <p>(c) Skizziere das Netz der vier Dachflächen und berechne die Dachfläche.</p>
+    <svg viewBox="-1 -1 602 262" style="display:block;width:150mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V260M20 0V260M40 0V260M60 0V260M80 0V260M100 0V260M120 0V260M140 0V260M160 0V260M180 0V260M200 0V260M220 0V260M240 0V260M260 0V260M280 0V260M300 0V260M320 0V260M340 0V260M360 0V260M380 0V260M400 0V260M420 0V260M440 0V260M460 0V260M480 0V260M500 0V260M520 0V260M540 0V260M560 0V260M580 0V260M600 0V260M0 0H600M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600M0 120H600M0 140H600M0 160H600M0 180H600M0 200H600M0 220H600M0 240H600M0 260H600" stroke="#c9d3de" stroke-width="0.6"/></svg>''', tag='Bauwesen')
+    + aufg(4, 'Seil an einem Mast', 2, r'''    <p>Ein vertikaler Mast steht auf horizontalem Boden. In 9 m Höhe ist ein Seil befestigt. Es führt gespannt zu einem Anker im Boden,
+    der vom Mastfuss aus 6 m nach Osten und dann 4.5 m nach Norden liegt.</p>
+    <p>(a) Zeichne ein Schrägbild. Wo liegt die senkrechte Projektion des Seils in den Boden, und wie lang ist sie?</p>
+    <p>(b) Ist der Winkel zwischen Seil und Boden grösser als \( 45° \)? Entscheide ohne Winkelfunktion.</p>
+    <p>(c) Berechne diesen Winkel und die Länge des Seils.</p>
+    <svg viewBox="-1 -1 602 222" style="display:block;width:150mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V220M20 0V220M40 0V220M60 0V220M80 0V220M100 0V220M120 0V220M140 0V220M160 0V220M180 0V220M200 0V220M220 0V220M240 0V220M260 0V220M280 0V220M300 0V220M320 0V220M340 0V220M360 0V220M380 0V220M400 0V220M420 0V220M440 0V220M460 0V220M480 0V220M500 0V220M520 0V220M540 0V220M560 0V220M580 0V220M600 0V220M0 0H600M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600M0 120H600M0 140H600M0 160H600M0 180H600M0 200H600M0 220H600" stroke="#c9d3de" stroke-width="0.6"/></svg>''', tag='Montage')
+    + aufg(5, 'Das kürzeste Kabel', 3, r'''    <p>Ein Raum ist 6 m breit, 5 m tief und 2.5 m hoch. Ein Kabel soll von der Ecke \( A \) (am Boden vorne links) zur Ecke \( G \)
+    (an der Decke hinten rechts) führen. Es darf nur auf Wänden, Boden oder Decke liegen.</p>
+    <p>(a) Wie lang ist das Kabel, wenn es den Kanten folgt? Welche Länge unterschreitet es auf keinen Fall?</p>
+    <p>(b) Klappe die Rückwand nach hinten in die Ebene des Bodens. Wie lang ist das kürzeste Kabel über Boden und Rückwand?</p>
+    <p>(c) In welchem Abstand von der linken Wand geht dieses Kabel vom Boden auf die Rückwand über?</p>
+    <p>(d) Ist der Weg über Boden und rechte Wand kürzer?</p>
+    <svg viewBox="-1 -1 602 282" style="display:block;width:150mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V280M20 0V280M40 0V280M60 0V280M80 0V280M100 0V280M120 0V280M140 0V280M160 0V280M180 0V280M200 0V280M220 0V280M240 0V280M260 0V280M280 0V280M300 0V280M320 0V280M340 0V280M360 0V280M380 0V280M400 0V280M420 0V280M440 0V280M460 0V280M480 0V280M500 0V280M520 0V280M540 0V280M560 0V280M580 0V280M600 0V280M0 0H600M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600M0 120H600M0 140H600M0 160H600M0 180H600M0 200H600M0 220H600M0 240H600M0 260H600M0 280H600" stroke="#c9d3de" stroke-width="0.6"/></svg>''', tag='Elektroinstallation')
+    + aufg(6, 'Kugel im Trichter', 3, r'''    <p>Ein Trichter hat die Form eines Kegels mit der Spitze nach unten. Er ist 9 cm tief, zwei gegenüberliegende Mantellinien schliessen
+    an der Spitze den Winkel \( 50° \) ein. Eine Kugel mit dem Radius 3 cm liegt darin.</p>
+    <p>(a) Zeichne den Achsenschnitt. Was gilt für den Radius zum Berührungspunkt und die Mantellinie?</p>
+    <p>(b) Wie weit ist der Kugelmittelpunkt von der Spitze entfernt?</p>
+    <p>(c) Ragt die Kugel über den Rand des Trichters hinaus? Wenn ja, um wie viel?</p>
+    <svg viewBox="-1 -1 602 262" style="display:block;width:150mm;margin:2mm auto" role="img" aria-label="Häuschenraster zum Zeichnen und Rechnen"><path d="M0 0V260M20 0V260M40 0V260M60 0V260M80 0V260M100 0V260M120 0V260M140 0V260M160 0V260M180 0V260M200 0V260M220 0V260M240 0V260M260 0V260M280 0V260M300 0V260M320 0V260M340 0V260M360 0V260M380 0V260M400 0V260M420 0V260M440 0V260M460 0V260M480 0V260M500 0V260M520 0V260M540 0V260M560 0V260M580 0V260M600 0V260M0 0H600M0 20H600M0 40H600M0 60H600M0 80H600M0 100H600M0 120H600M0 140H600M0 160H600M0 180H600M0 200H600M0 220H600M0 240H600M0 260H600" stroke="#c9d3de" stroke-width="0.6"/></svg>''', tag='Labor')
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) Tiefenkanten \( 3 \cdot \tfrac{1}{2} = 1.5 \) cm unter \( 45° \). Verdeckt sind drei Kanten: unten hinten, links hinten und die
+    Tiefenkante unten links.</p>
+    <svg viewBox="-1 -1 302 262" style="display:block;width:75mm;margin:2mm auto" role="img" aria-label="Lösung in Originalgrösse: L-Profil im Schrägbild, drei Kanten gestrichelt"><path d="M0 0V260M20 0V260M40 0V260M60 0V260M80 0V260M100 0V260M120 0V260M140 0V260M160 0V260M180 0V260M200 0V260M220 0V260M240 0V260M260 0V260M280 0V260M300 0V260M0 0H300M0 20H300M0 40H300M0 60H300M0 80H300M0 100H300M0 120H300M0 140H300M0 160H300M0 180H300M0 200H300M0 220H300M0 240H300M0 260H300" stroke="#c9d3de" stroke-width="0.6"/><polygon points="40,220 240,220 240,140 120,140 120,60 40,60" fill="#1a4f8a" stroke="#1a4f8a" stroke-width="2.6" fill-opacity="0.10" stroke-linejoin="round"/><line x1="82.4" y1="177.6" x2="282.4" y2="177.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="282.4" y1="177.6" x2="282.4" y2="97.6" stroke="#1c1a17" stroke-width="1.8"/><line x1="282.4" y1="97.6" x2="162.4" y2="97.6" stroke="#1c1a17" stroke-width="1.8"/><line x1="162.4" y1="97.6" x2="162.4" y2="17.6" stroke="#1c1a17" stroke-width="1.8"/><line x1="162.4" y1="17.6" x2="82.4" y2="17.6" stroke="#1c1a17" stroke-width="1.8"/><line x1="82.4" y1="17.6" x2="82.4" y2="177.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="40" y1="220" x2="82.4" y2="177.6" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="240" y1="220" x2="282.4" y2="177.6" stroke="#b85c00" stroke-width="2.2"/><line x1="240" y1="140" x2="282.4" y2="97.6" stroke="#b85c00" stroke-width="2.2"/><line x1="120" y1="140" x2="162.4" y2="97.6" stroke="#b85c00" stroke-width="2.2"/><line x1="120" y1="60" x2="162.4" y2="17.6" stroke="#b85c00" stroke-width="2.2"/><line x1="40" y1="60" x2="82.4" y2="17.6" stroke="#b85c00" stroke-width="2.2"/></svg>
+    <p>(b) \( 2 \cdot (5 \cdot 4 + 5 \cdot 3 + 4 \cdot 3) = 94\ \text{cm}^2 \).</p>
+    <p>(c) Kleiner. Die Front misst \( 5 \cdot 2 + 2 \cdot 2 = 14\ \text{cm}^2 \) statt \( 20\ \text{cm}^2 \). Der Umfang der Front ist beim
+    «L» und beim Rechteck gleich, 18 cm, also sind auch die Seitenflächen zusammen gleich gross: \( 18 \cdot 3 = 54\ \text{cm}^2 \).
+    Total \( 2 \cdot 14 + 54 = 82\ \text{cm}^2 \).</p>''')
+    + loes(2, r'''    <p>(a) Zwischen 1.1 m (längste Kante) und \( 1.1 + 0.7 + 0.6 = 2.4 \) m. Die Stange ist 1.4 m lang, das liegt dazwischen. Die Schranken
+    entscheiden also nicht, man muss rechnen.</p>
+    <p>(b) Bodendiagonale \( \sqrt{1.1^2 + 0.7^2} = \sqrt{1.70} \approx 1.30 \) m. Nein, zu kurz.</p>
+    <p>(c) Raumdiagonale \( \sqrt{1.1^2 + 0.7^2 + 0.6^2} = \sqrt{2.06} \approx 1.44 \) m. Ja, knapp. Eine dicke Stange könnte
+    anstossen.</p>''')
+    + loes(3, r'''    <p>(a) Querschnitt durch die Spitze, senkrecht zur Grundkante: \( \tan\varphi = \tfrac{1.5}{1.8} \), also \( \varphi \approx 39.81° \).</p>
+    <p>(b) Flacher: Die Höhe ist gleich, aber von der Mitte zur Ecke ist es weiter als zur Kante. Halbe Diagonale
+    \( 1.8\sqrt{2} \approx 2.55 \) m, \( \tan\psi = \tfrac{1.5}{1.8\sqrt{2}} \), also \( \psi \approx 30.51° \). Länge
+    \( \sqrt{1.5^2 + (1.8\sqrt{2})^2} = \sqrt{8.73} \approx 2.95 \) m.</p>
+    <p>(c) Vier gleichschenklige Dreiecke mit der Basis 3.6 m und der Höhe \( \sqrt{1.5^2 + 1.8^2} = \sqrt{5.49} \approx 2.34 \) m:
+    \( 4 \cdot \tfrac{1}{2} \cdot 3.6 \cdot \sqrt{5.49} \approx 16.87\ \text{m}^2 \). Plausibel: etwas mehr als die Grundfläche
+    \( 3.6^2 = 12.96\ \text{m}^2 \).</p>''')
+    + loes(4, r'''    <p>(a) Die Projektion ist die Strecke vom Mastfuss zum Anker: \( \sqrt{6^2 + 4.5^2} = \sqrt{56.25} = 7.5 \) m.</p>
+    <svg viewBox="0 22 200 154" style="display:block;width:62mm;margin:2mm auto" role="img" aria-label="Mast mit Seil: am Boden 6 m nach Osten und 4.5 m nach Norden, das Seil endet 9 m über dem Boden"><line x1="36" y1="150" x2="36" y2="30" stroke="#1c1a17" stroke-width="3"/><line x1="36" y1="150" x2="108" y2="150" stroke="#1c1a17" stroke-width="1.5"/><line x1="108" y1="150" x2="127.1" y2="130.9" stroke="#1c1a17" stroke-width="1.5"/><line x1="36" y1="150" x2="127.1" y2="130.9" stroke="#1a4f8a" stroke-width="2.4"/><line x1="36" y1="42" x2="127.1" y2="130.9" stroke="#1f6b3a" stroke-width="2.4"/><line x1="36" y1="150" x2="36" y2="42" stroke="#b85c00" stroke-width="2.4"/><polygon points="36,150 127.1,130.9 36,42" fill="#1a4f8a" stroke="none" stroke-width="0" fill-opacity="0.10"/><path d="M44.8 148.2L44.8 139.2L36 141" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M101 150L105.9 145.1L112.9 145.1" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M101.6 136.2A26 26 0 0 1 108.5 112.7" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><text x="72" y="165" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">6</text><text x="125.5" y="149.5" text-anchor="start" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">4.5</text><text x="27" y="96" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">9</text><text x="90.5" y="83.5" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono">l</text><text x="90.1" y="121.9" text-anchor="middle" font-size="13" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">φ</text><text x="68" y="134" text-anchor="middle" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">7.5</text></svg>
+    <p>(b) Ja. Die Höhe (9 m) ist grösser als die Projektion (7.5 m). Bei \( 45° \) wären beide gleich.</p>
+    <p>(c) \( \tan\varphi = \tfrac{9}{7.5} \), also \( \varphi \approx 50.19° \). Länge \( \sqrt{7.5^2 + 9^2} = \sqrt{137.25} \approx 11.72 \) m.</p>''')
+    + loes(5, r'''    <p>(a) Den Kanten entlang: \( 6 + 5 + 2.5 = 13.5 \) m. Kürzer als die Raumdiagonale \( \sqrt{6^2 + 5^2 + 2.5^2} = \sqrt{67.25} \approx 8.20 \) m
+    geht es nicht.</p>
+    <p>(b) Boden und Rückwand bilden zusammen ein Rechteck, 6 m auf \( 5 + 2.5 = 7.5 \) m. Der kürzeste Weg ist seine Diagonale:
+    \( \sqrt{6^2 + 7.5^2} = \sqrt{92.25} \approx 9.60 \) m. Das liegt zwischen 8.20 m und 13.5 m ✓</p>
+    <svg viewBox="0 0 220 232" style="display:block;width:60mm;margin:2mm auto" role="img" aria-label="Boden und Rückwand in eine Ebene geklappt: zusammen 6 m breit und 7.5 m hoch, der Weg ist die Diagonale"><polygon points="30,212 186,212 186,82 30,82" fill="#1a4f8a" stroke="#1c1a17" stroke-width="1.6" fill-opacity="0.08" stroke-linejoin="round"/><polygon points="30,82 186,82 186,17 30,17" fill="#b85c00" stroke="#1c1a17" stroke-width="1.6" fill-opacity="0.08" stroke-linejoin="round"/><line x1="30" y1="212" x2="186" y2="17" stroke="#1f6b3a" stroke-width="2.6"/><circle cx="30" cy="212" r="2.6" fill="#1c1a17"/><circle cx="186" cy="17" r="2.6" fill="#1c1a17"/><circle cx="134" cy="82" r="2.6" fill="#1f6b3a"/><text x="152.2" y="180.8" text-anchor="middle" font-size="13" fill="#1a4f8a" font-weight="700" font-family="JetBrains Mono">Boden</text><text x="63.8" y="53.4" text-anchor="middle" font-size="12" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">Rückwand</text><text x="108" y="227" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">6</text><text x="20" y="147" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">5</text><text x="17" y="53.4" text-anchor="middle" font-size="12" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">2.5</text><text x="21" y="217" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">A</text><text x="195" y="20" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">G</text></svg>
+    <p>(c) Ähnliche Dreiecke: \( \tfrac{x}{5} = \tfrac{6}{7.5} \), also \( x = 4 \) m.</p>
+    <p>(d) Nein. Das Rechteck misst dann \( 6 + 2.5 = 8.5 \) m auf 5 m, seine Diagonale \( \sqrt{97.25} \approx 9.86 \) m.</p>''')
+    + loes(6, r'''    <p>(a) Der Berührungsradius \( MT \) steht senkrecht auf der Mantellinie.</p>
+    <svg viewBox="20 56 180 160" style="display:block;width:58mm;margin:2mm auto" role="img" aria-label="Achsenschnitt: Kugel mit Radius 3 cm im Trichter, Öffnungswinkel 50 Grad; der Berührungsradius steht senkrecht auf der Mantellinie"><line x1="110" y1="206" x2="55.4" y2="89" stroke="#1c1a17" stroke-width="1.6"/><line x1="110" y1="206" x2="164.6" y2="89" stroke="#1c1a17" stroke-width="1.6"/><line x1="55.4" y1="89" x2="164.6" y2="89" stroke="#8a93a0" stroke-width="1.2" stroke-dasharray="5 4"/><circle cx="110" cy="113.7" r="39" fill="#1a4f8a" fill-opacity="0.08" stroke="#1a4f8a" stroke-width="2"/><line x1="110" y1="206" x2="110" y2="63" stroke="#8a93a0" stroke-width="1.1" stroke-dasharray="8 3 2 3"/><line x1="110" y1="206" x2="110" y2="113.7" stroke="#1f6b3a" stroke-width="2.4"/><line x1="110" y1="113.7" x2="145.3" y2="130.2" stroke="#b85c00" stroke-width="2.4"/><path d="M137.2 126.4L133.4 134.6L141.5 138.4" fill="none" stroke="#8a93a0" stroke-width="1.3"/><path d="M110 166A40 40 0 0 1 126.9 169.7" fill="none" stroke="#1f6b3a" stroke-width="1.6"/><circle cx="110" cy="113.7" r="2.6" fill="#1c1a17"/><text x="119" y="150" text-anchor="start" font-size="11" fill="#1f6b3a" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">25°</text><text x="127" y="111.7" text-anchor="middle" font-size="13" fill="#b85c00" font-weight="700" font-family="JetBrains Mono">3</text><text x="101" y="115.7" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono" stroke="#fff" stroke-width="4" paint-order="stroke">M</text><text x="155.3" y="138.2" text-anchor="middle" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">T</text><text x="102" y="212" text-anchor="end" font-size="13" fill="#1c1a17" font-weight="700" font-family="JetBrains Mono">S</text></svg>
+    <p>(b) Im Dreieck \( STM \) liegt der rechte Winkel bei \( T \), der Winkel bei \( S \) ist die Hälfte von \( 50° \):
+    \( \overline{SM} = \tfrac{3}{\sin 25°} \approx 7.10 \) cm.</p>
+    <p>(c) Der oberste Punkt der Kugel liegt \( 7.10 + 3 = 10.10 \) cm über der Spitze, der Rand nur 9 cm. Sie ragt etwa 1.10 cm heraus.</p>''')
 )
+
 
 # ═══════════════════════════════════════════════════════════════════
 #  s1-2  POTENZEN
