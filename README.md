@@ -27,7 +27,7 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
   Textaufgaben modellieren; Dreiecke, Vierecke, Kreis und Kreisteile, Ähnlichkeit;
   trigonometrische Berechnungen, Einheitskreis, trigonometrische Gleichungen. Je Kapitel
   ein Einführungs- und ein Kontrollclip mit Fragen, eine Simulation mit Aufgabenleiste,
-  Übungen mit Rückmeldung; Gesamttest und Bewertungspaket als PDF. Die älteren
+  Übungen mit Rückmeldung, «Gemischt üben» vor dem Schluss; Gesamttest und Bewertungspaket als PDF. Die älteren
   Leitprogramme sind seit 30.11.2026 nicht mehr verlinkt.
 - **18 Präsentationen** für den Unterricht am Beamer (*Nachschlagen → Präsentationen*): vier zum Grundlagenfach,
   seit 24.12.2026 je eine zu den 14 Teilgebieten des Schwerpunktfachs.
@@ -44,6 +44,8 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
 - **Simulationen und Werkzeuge** als eigene Rubriken mit Übersicht; der
   **Notationstrainer** ist nach `werkzeuge/` umgezogen (die alte Adresse leitet weiter).
 - **Keine fremden Hosts:** Schriften und MathJax werden lokal ausgeliefert.
+- **Anleitung** zu allen Lehrmitteln und Lernformen auf [begreifbar.ch/anleitung](https://begreifbar.ch/anleitung/) (Menü *Über → Anleitung*);
+  der Knopf oben links führt von jeder Seite zu begreifbar.ch.
 - **Suche** über Themenseiten, Clips, Leitprogramme, Glossar und Formelsammlung.
 - **Eine Version für das ganze Lehrmittel:** Der Footer jeder Seite wird erzeugt und
   trägt dieselbe Versionszeile.
@@ -55,7 +57,7 @@ Alle 31 RLP-Teilgebiete sind ausgearbeitet und verfügbar — dazu kommen die TA
 - **Interaktive Canvas-Animationen** auf jeder Seite, mit Rollover-Hinweisen
   „Worauf achten?" und „Erkenntnis"
 - **391 Clips** — kurze, vertonte Animationen, die einen Gedankengang Zeile für Zeile
-  aufbauen (zusammen 363:05 min, davon 223 zu den Animationen der Seiten); auf der Themenseite und gesammelt unter *Nachschlagen → Clips*.
+  aufbauen (zusammen 363:47 min, davon 223 zu den Animationen der Seiten); auf der Themenseite und gesammelt unter *Nachschlagen → Clips*.
   22 davon führen den Taschenrechner TI-30X Pro MathPrint vor — jeweils dort, wo sein
   Stoff steht, nicht in einem eigenen Kapitel
 - **Volltextsuche** über alle Seiten, Glossar und Formelsammlung (Tastenkürzel `/`)
@@ -205,8 +207,10 @@ suche.js                ← Volltextsuche über die ganze Site
 suchindex.js            ← GENERIERT — `python3 scripts/build-suchindex.py`
 sitemap.xml             ← GENERIERT — `python3 scripts/build-seo.py`
 robots.txt              ← GENERIERT — `python3 scripts/build-seo.py`
-favicon.svg             ← Favicon (blaue Kachel mit M), dazu favicon-32.png,
+favicon.svg             ← Fachzeichen (blaue Kachel mit M), dazu favicon-32.png,
                           apple-touch-icon.png und og-bild.png (Link-Vorschau)
+zeichen/                ← Zeichen im Browser-Tab je Seitenart und Hauptzeichen von begreifbar.ch
+heim.css                ← Home-Knopf für Seiten ohne nav.js
 mathlib.js              ← Canvas-Helper, Beschriftungen, Term-Parser, Zahlen-Formatierer
 rechtliches.html        ← Verantwortlich, Haftung, Datenschutz
 feedback.html           ← Kontakt & Feedback (Formular)

@@ -34,8 +34,9 @@ let nAufgaben = 0, nFelder = 0, nFallen = 0;
 for (const datei of dateien) {
   const html = fs.readFileSync(path.join(ordner, datei), 'utf8');
   const S = serie(html);
-  // 3. Texte und Verweise
-  if (/https?:\/\/(?!creativecommons)/.test(html.replace(/<script type="application\/ld\+json">.*?<\/script>/s, '')
+  // 3. Texte und Verweise; absolut sind nur die Lizenz und der Home-Knopf
+  if (!html.includes('<a class="heim" href="https://begreifbar.ch/"')) melde(datei, 'Home-Knopf fehlt');
+  if (/https?:\/\/(?!creativecommons|begreifbar\.ch\/" aria-label="begreifbar\.ch")/.test(html.replace(/<script type="application\/ld\+json">.*?<\/script>/s, '')
       .replace(/<link rel="canonical"[^>]*>|<meta property="og:[^>]*>/g, ''))) melde(datei, 'absoluter Verweis');
   if (/[Pp]rüfung/.test(html)) melde(datei, '«Prüfung» im Text');
   if (/cdn\.jsdelivr|googleapis/.test(html)) melde(datei, 'fremder Host');

@@ -135,6 +135,11 @@ function buildNav(cfg) {
 
   // ── META-DROPDOWN-INHALTE (Autor, Ausblick, Lizenz) ──
   // Drei kleine Info-Panels rechts im Header, auf jeder Seite identisch.
+  const metaAnleitungHTML = `
+    <div class="meta-titel">So funktioniert begreifbar.ch</div>
+    <p>Welches Lehrmittel passt, womit du lernst und übst und wie sich alles im Unterricht einsetzen lässt:
+       <a href="https://begreifbar.ch/anleitung/#lernen" target="_blank" rel="noopener" class="meta-link">Anleitung ansehen ↗</a></p>`;
+
   const metaAutorHTML = `
     <div class="meta-titel">Autor</div>
     <img class="meta-portrait" src="${prefix}autor.jpg" width="112" height="112" loading="lazy"
@@ -190,7 +195,7 @@ function buildNav(cfg) {
   // ── HEADER ──────────────────────────────────────────────────
   const headerHTML = `
 <header class="site-hdr">
-  <a href="https://begreifbar.ch/" class="logo-hub" aria-label="begreifbar.ch" title="begreifbar.ch"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c1a17"/><rect x="14" y="16" width="14" height="32" rx="4" fill="#5b8fc9"/><rect x="36" y="16" width="14" height="32" rx="4" fill="#c98028"/></svg></a>
+  <a href="https://begreifbar.ch/" class="logo-hub" aria-label="begreifbar.ch" title="begreifbar.ch"><img src="${prefix}zeichen/begreifbar.svg" alt="" width="30" height="30"></a>
   <a href="${indexHref}" class="logo">
     Mathematik
   </a>
@@ -227,23 +232,23 @@ function buildNav(cfg) {
           <a href="${prefix}formelsammlung.html" class="${cfg.id==='formeln'?'dd-aktiv':''}">
             <span class="dd-nr">∑</span><span class="dd-tit">Formelsammlung</span>
           </a>
-          <a href="${prefix}clips.html" class="${cfg.id==='clips'?'dd-aktiv':''}">
-            <span class="dd-nr">▶</span><span class="dd-tit">Clips</span>
+          <a href="${prefix}praesentationen.html" class="${cfg.id==='praesentationen'?'dd-aktiv':''}">
+            <span class="dd-nr">PRÄ</span><span class="dd-tit">Präsentationen</span>
           </a>
           <a href="${prefix}leitprogramme.html" class="${cfg.id==='leitprogramme'?'dd-aktiv':''}">
             <span class="dd-nr">▤</span><span class="dd-tit">Leitprogramme</span>
           </a>
+          <a href="${prefix}clips.html" class="${cfg.id==='clips'?'dd-aktiv':''}">
+            <span class="dd-nr">▶</span><span class="dd-tit">Clips</span>
+          </a>
           <a href="${prefix}lernpfade.html" class="${cfg.id==='lernpfade'?'dd-aktiv':''}">
             <span class="dd-nr">ÜB</span><span class="dd-tit">Lernpfade</span>
-          </a>
-          <a href="${prefix}simulationen.html" class="${cfg.id==='simulationen'?'dd-aktiv':''}">
-            <span class="dd-nr">SIM</span><span class="dd-tit">Simulationen</span>
           </a>
           <a href="${prefix}werkzeuge.html" class="${cfg.id==='werkzeuge'?'dd-aktiv':''}">
             <span class="dd-nr">WZ</span><span class="dd-tit">Werkzeuge</span>
           </a>
-          <a href="${prefix}praesentationen.html" class="${cfg.id==='praesentationen'?'dd-aktiv':''}">
-            <span class="dd-nr">PRÄ</span><span class="dd-tit">Präsentationen</span>
+          <a href="${prefix}simulationen.html" class="${cfg.id==='simulationen'?'dd-aktiv':''}">
+            <span class="dd-nr">SIM</span><span class="dd-tit">Simulationen</span>
           </a>
         </div>
         <div class="dd-gruppe">
@@ -264,12 +269,14 @@ function buildNav(cfg) {
       </button>
       <div class="dd-menu dd-menu-ueber" id="dd-ueber">
         <div class="ueber-tabs" role="tablist">
-          <button class="ueber-tab aktiv" role="tab" data-target="ueber-autor">Autor</button>
+          <button class="ueber-tab aktiv" role="tab" data-target="ueber-anleitung">Anleitung</button>
+          <button class="ueber-tab"        role="tab" data-target="ueber-autor">Autor</button>
           <button class="ueber-tab"        role="tab" data-target="ueber-ausblick">Ausblick</button>
           <button class="ueber-tab"        role="tab" data-target="ueber-lizenz">Lizenz</button>
         </div>
         <div class="ueber-panels">
-          <div class="ueber-panel aktiv" id="ueber-autor"   role="tabpanel">${metaAutorHTML}</div>
+          <div class="ueber-panel aktiv" id="ueber-anleitung" role="tabpanel">${metaAnleitungHTML}</div>
+          <div class="ueber-panel"        id="ueber-autor"   role="tabpanel">${metaAutorHTML}</div>
           <div class="ueber-panel"        id="ueber-ausblick" role="tabpanel">${metaAusblickHTML}</div>
           <div class="ueber-panel"        id="ueber-lizenz"   role="tabpanel">${metaLizenzHTML}</div>
         </div>
@@ -301,12 +308,12 @@ function buildNav(cfg) {
       <a href="${prefix}glossar.html" class="${cfg.id==='glossar'?'mn-aktiv':''}">A–Z · Glossar</a>
       <a href="${prefix}kompetenzen.html" class="${cfg.id==='kompetenzen'?'mn-aktiv':''}">KM · Kompetenzmatrix</a>
       <a href="${prefix}formelsammlung.html" class="${cfg.id==='formeln'?'mn-aktiv':''}">∑ · Formelsammlung</a>
-      <a href="${prefix}clips.html" class="${cfg.id==='clips'?'mn-aktiv':''}">▶ · Clips</a>
-      <a href="${prefix}leitprogramme.html" class="${cfg.id==='leitprogramme'?'mn-aktiv':''}">▤ · Leitprogramme</a>
-      <a href="${prefix}lernpfade.html" class="${cfg.id==='lernpfade'?'mn-aktiv':''}">ÜB · Lernpfade</a>
-      <a href="${prefix}simulationen.html" class="${cfg.id==='simulationen'?'mn-aktiv':''}">SIM · Simulationen</a>
-      <a href="${prefix}werkzeuge.html" class="${cfg.id==='werkzeuge'?'mn-aktiv':''}">WZ · Werkzeuge</a>
       <a href="${prefix}praesentationen.html" class="${cfg.id==='praesentationen'?'mn-aktiv':''}">PRÄ · Präsentationen</a>
+      <a href="${prefix}leitprogramme.html" class="${cfg.id==='leitprogramme'?'mn-aktiv':''}">▤ · Leitprogramme</a>
+      <a href="${prefix}clips.html" class="${cfg.id==='clips'?'mn-aktiv':''}">▶ · Clips</a>
+      <a href="${prefix}lernpfade.html" class="${cfg.id==='lernpfade'?'mn-aktiv':''}">ÜB · Lernpfade</a>
+      <a href="${prefix}werkzeuge.html" class="${cfg.id==='werkzeuge'?'mn-aktiv':''}">WZ · Werkzeuge</a>
+      <a href="${prefix}simulationen.html" class="${cfg.id==='simulationen'?'mn-aktiv':''}">SIM · Simulationen</a>
       <a href="https://www.sbfi.admin.ch/dam/de/sd-web/xCh9wCCwVgrh/formulaire_final_d.pdf" target="_blank" rel="noopener">PDF · SBFI-Formelsammlung</a>
     </div>
   </details>
@@ -314,6 +321,7 @@ function buildNav(cfg) {
   <details class="mn-sektion">
     <summary>Über dieses Lehrmittel</summary>
     <div class="mn-sektion-body">
+      <details class="mn-meta"><summary>Anleitung</summary><div class="mn-meta-body">${metaAnleitungHTML}</div></details>
       <details class="mn-meta"><summary>Autor</summary><div class="mn-meta-body">${metaAutorHTML}</div></details>
       <details class="mn-meta"><summary>Ausblick</summary><div class="mn-meta-body">${metaAusblickHTML}</div></details>
       <details class="mn-meta"><summary>Lizenz</summary><div class="mn-meta-body">${metaLizenzHTML}</div></details>
@@ -340,7 +348,7 @@ function toggleDD(id) {
   if (!wasOpen) el.classList.add('open');
 }
 
-// Tabs innerhalb des "Über"-Dropdowns (Autor / Ausblick / Lizenz)
+// Tabs innerhalb des "Über"-Dropdowns (Anleitung / Autor / Ausblick / Lizenz)
 document.addEventListener('click', e => {
   const tab = e.target.closest('.ueber-tab');
   if (!tab) return;

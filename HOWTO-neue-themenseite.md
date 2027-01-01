@@ -208,6 +208,8 @@ Schlanker Stil: `downloads/grundlagen/g5-1-grundlagen/*.html`. Jede der 4 Drucks
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{Rolle} · {Thema} — Mathe begreifbar</title>
+  <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../favicon-32.png" sizes="32x32" type="image/png">
   <link rel="stylesheet" href="../../../schriften.css">
   <link rel="stylesheet" href="../../print.css">
   <script>MathJax = {…};</script>
@@ -295,6 +297,11 @@ Oder den ganzen String mit `'…'` (Single-Quote) statt `"…"` umschließen.
 cd <repo-root>
 python3 scripts/build_apkg.py
 ```
+
+**Achtung, nur für neue Decks** (01.01.2027): Das Skript bildet die Kennungen der Decks und Karten aus Pythons `hash()`, und der ist bei jedem
+Start anders. Wer ein neu gebautes Deck importiert, hat alle Karten doppelt und verliert den Lernstand. Darum vor dem Commit nur das neue Deck
+behalten und die übrigen `ankideck.apkg` mit `git checkout` zurückholen. Physik ändert bestehende Decks mit `scripts/anki-nachfuehren.py`; der Übertrag
+steht in `OFFEN` (`scripts/abgleich.py`).
 
 Erzeugt automatisch alle Decks neu, inklusive Self-Test am Ende (prüft SQLite-Schema, notes/cards-Konsistenz, Dateigröße).
 

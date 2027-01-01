@@ -1,8 +1,7 @@
 # CLAUDE.md — TALS Mathe
 
 Statisches HTML/CSS/JS-Lehrmittel für die BM (RLP-BM 2030), gehostet via GitHub Pages.
-Schwester-Projekt zu TALS Physik. Diese Datei ist die lokale Claude-Code-Variante der
-COLLABORATION.md — sie ersetzt den alten ZIP-Workflow durch einen Git-Workflow.
+Schwester-Projekt zu TALS Physik.
 
 **Autoritative Detail-Konventionen stehen in `STYLEGUIDE.md` (im Repo). Diese Datei ist
 die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.md.**
@@ -124,6 +123,13 @@ die Kurzfassung + der verbindliche Pre-Flight. Bei Widerspruch gilt STYLEGUIDE.m
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `og-bild.png` — Bild-Assets
   der Auffindbarkeit, erzeugt von `.claude/tools/build-bilder.mjs` (braucht einmalig
   Netz für die Google Fonts). Nur neu bauen, wenn Farben oder Wortlaut ändern.
+- `zeichen/` + `heim.css` — seit 01.01.2027 (Auftraggeber): **Zeichen im Browser-Tab** nach der Seitenart (Tabelle `ZEICHEN` in
+  `scripts/build-seo.py`, nie von Hand in die Seite) und **Home-Knopf** oben links auf jeder Seite zu begreifbar.ch: mit `nav.js` als
+  `.logo-hub`, ohne `nav.js` als `.heim` aus `heim.css`; nicht in Druckblättern und Clips. Gezeichnet werden die Bilder nur im Repo `begreifbar`
+  (`zeichen/bauen.py`), hier liegen Kopien. Einzelheiten: STYLEGUIDE §5.3.2.
+- **Reihenfolge der Lernformen überall gleich** (Auftraggeber, 01.01.2027): Lernen mit Präsentation, Themenseite, Leitprogramm, Clips; dann Üben
+  (Lernpfade), Automatisieren (Werkzeuge), Verknüpfen (Simulationen). Gilt für Startseite, Kompetenzmatrix und Menü «Nachschlagen». Erklärt werden
+  die Lernformen nur auf begreifbar.ch/anleitung/, verlinkt allein im Menü «Über» (Reiter «Anleitung»), nicht auf der Startseite.
 - Skelett-Quelle: `TEMPLATE.html` + `HOWTO-neue-themenseite.md`.
 
 ## Inhaltliche Regeln (STYLEGUIDE §4)
@@ -290,6 +296,6 @@ werden ohne einzelne Diff-Bestätigung übernommen. Das Sicherheitsnetz ist Git 
 ## Was die Sandbox-Werkstatt (Chat) übernimmt
 
 Abgeleitete Artefakte mit Spezial-Werkzeug bleiben besser im Chat, falls lokal nicht
-installiert: **Anki-APKG-Rebuilds** (ZIP+SQLite — lokal ok, wenn Python steht),
+installiert: **Anki-Decks neu anlegen** (ZIP+SQLite — lokal ok; **bestehende Decks nicht neu bauen**, HOWTO-neue-themenseite §3c),
 **xlsx-Recalc** (braucht LibreOffice), **docx-Generierung** (braucht docx-Skill/Libs).
 Inhalts-Edit lokal machen, abgeleitetes Artefakt danach regenerieren.

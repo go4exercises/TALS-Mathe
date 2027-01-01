@@ -54,6 +54,9 @@ Angepasst werden nur die Punkte hier.
   .site-footer p{display:inline;margin:0 .45em}.site-footer a{color:inherit}
   html:fullscreen .site-footer{display:none}
   ```
+- **Home-Knopf** (seit 01.01.2027): nach `schriften.css` auch `<link rel="stylesheet" href="../heim.css">`. Der Link `a.heim` auf
+  begreifbar.ch steht zweimal, sichtbar ist immer nur einer: im leeren linken Feld der Kopfzeile jeder Folie (`.stage>header`) und für
+  kleine Fenster mit `class="heim hell"` als erstes Element in `#buehne`. Beide Zeilen aus `logarithmen.html` kopieren.
 - **Skript sucht Elemente ohne Einschränkung** (`querySelectorAll('svg')`): Dann zählt jedes zusätzliche SVG der
   Folie mit, auch eine Formel oder ein Symbol, und die Zuordnung verrutscht. Auf das Gemeinte einschränken
   (`.karte>svg`); der Selbsttest meldet so etwas als Laufzeitfehler.
@@ -187,7 +190,7 @@ umstellen.
 ## 8 · Checkliste
 
 - [ ] Präsentation, nicht Simulation oder Werkzeug (§1)
-- [ ] `praesentationen/<name>.html`, `lang="de-CH"`, SEO- und FUSS-Marken, Footer-CSS, `../schriften.css`, kein fremder Host
+- [ ] `praesentationen/<name>.html`, `lang="de-CH"`, SEO- und FUSS-Marken, Footer-CSS, `../schriften.css`, Home-Knopf mit `../heim.css`, kein fremder Host
 - [ ] MathJax-Einstellung mit vorgeladenen Erweiterungen, `mjHTML` für Skript-Texte, Start am Skriptende, keine Formel mehr als HTML
 - [ ] CSS-Fallen: `svg`-Regeln eingeschränkt, Formeln in Flex-Leisten in `<span>`; Karoraster entfernt
 - [ ] Rücklink mit Anker auf der Titelfolie, Enter auf Links

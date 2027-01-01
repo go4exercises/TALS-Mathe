@@ -255,7 +255,8 @@ ist sie eine gewöhnliche Seite nach §3 und öffnet sich im selben Tab.
    - Eine fremde Bibliothek nur lokal unter `vendor/` einbinden, mit Lizenz.
 3. **Gerüst:** `<!DOCTYPE html>`, `<html lang="de-CH">`, `charset`, `viewport`. SEO- und
    FUSS-Marken wörtlich aus dem Vorbild kopieren (§3, letzter Punkt). Weil `style.css` fehlt,
-   kommen die zwei Zeilen `.site-footer` aus dem Vorbild ins eigene `<style>`.
+   kommen die zwei Zeilen `.site-footer` aus dem Vorbild ins eigene `<style>`. Ohne `nav.js` braucht die Seite den Home-Knopf oben
+   links: `../heim.css` einbinden und `a.heim` vor den Titel setzen (Vorbild `parabeltrainer.html`, STYLEGUIDE §5.3.2).
 4. **Sprache und Notation** wie überall (CLAUDE.md, STYLEGUIDE §2):
    - Schweizer Hochdeutsch, kein ß.
    - Dezimalpunkt auch in Live-Anzeigen und Schritttexten. Also kein

@@ -144,6 +144,20 @@ OFFEN = [
     dict(quelle='Mathe', was='style.css: Druck ohne Kopfleiste und ohne fette Formeln (01.01.2027)',
          wie='Block @media print am Ende von style.css uebernehmen: #nav-root ausblenden (klebt sonst mitten im Text), '
              'mjx-container svg g ohne Strich (Rand der Breite 0 druckt fett).'),
+    dict(quelle='Mathe', was='Menü «Über»: Reiter «Anleitung»; Reihenfolge Präsentation, Themenseite, Leitprogramm, Clips; Tab-Zeichen und Home-Knopf (01.01.2027)',
+         wie='Anleitung: nur nav.js, Konstante metaAnleitungHTML, Reiter «Anleitung» zuvorderst und aktiv in ueber-tabs (Zeile 210) '
+             'und ueber-panels (215), dazu erste Zeile im Handy-Menü «Über dieses Lehrmittel» (244). Wortlaut aus Mathes nav.js '
+             'übernehmen, Ziel begreifbar.ch/anleitung/#lernen. Keine Erklärtexte auf der Startseite. Reihenfolge beim Lernen in index.html '
+             '(376-387), LERNEN in scripts/build-kompetenzen.py (27-28, danach bauen) und Menü in nav.js (90-100). '
+             'Tab-Zeichen: Ordner zeichen/ aus begreifbar/zeichen/physik kopieren, in scripts/build-seo.py (951-952) die Tabelle ZEICHEN und '
+             'zeichen() aus Mathe übernehmen. Home-Knopf: .logo-hub in nav.js (180) mit dem neuen Zeichen; auf den Seiten ohne nav.js '
+             'Mathes heim.css einbinden (Präsentationen: Knopf in der Kopfzeile der Folie, für kleine Fenster in #buehne). 404.html nicht '
+             'vergessen. Alles Entscheide des Auftraggebers; Einzelheiten in /home/paps/TODO-orientierung.md, Regeln in Mathes STYLEGUIDE §5.3.2.'),
+    dict(quelle='Physik', was='Anki-Decks nachfuehren statt neu bauen (01.01.2027)',
+         wie='Physiks scripts/anki-nachfuehren.py aendert nur den Kartentext und behaelt die Kennungen. Mathes build_apkg.py bildet sie aus '
+             'hash(), der bei jedem Python-Start anders ist: Ein neu gebautes Deck doppelt beim Import alle Karten. Anpassen: Mathe hat EIN '
+             'Bauskript mit NEW_DECKS statt je Thema eines, und 35 von 46 Decks haben dort eine Quelle; fuer die uebrigen elf zuerst die '
+             'Karten aus dem Deck ins Skript holen.'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',

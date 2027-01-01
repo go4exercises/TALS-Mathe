@@ -1,6 +1,6 @@
 # TALS-Mathematik · Styleguide
 
-**Version 1.16 · Stand: 10. Oktober 2026** · (1.16: §7 Footer wird von `scripts/build-seo.py` erzeugt, eine Version für das ganze Lehrmittel; 1.15: §2.1 `·` nur als Multiplikationszeichen, nie als Trennzeichen; 1.14: Zusatzmaterial ohne Formelauszug, Animations-Hinweise ohne Vorlese-Knopf, neuer Beschriftungs-Helfer `beschriftung()` und `drawGrid`-Optionen §2.9; 1.13: §11 Nachschlagen-Seiten Glossar/Formelsammlung; 1.12: §10.4 verbindliche Färbe-Regel präzisiert)
+**Version 1.17 · Stand: 1. Januar 2027** · (1.17: §5.3.2 Zeichen im Browser-Tab und Home-Knopf; 1.16: §7 Footer wird von `scripts/build-seo.py` erzeugt, eine Version für das ganze Lehrmittel; 1.15: §2.1 `·` nur als Multiplikationszeichen, nie als Trennzeichen; 1.14: Zusatzmaterial ohne Formelauszug, Animations-Hinweise ohne Vorlese-Knopf, neuer Beschriftungs-Helfer `beschriftung()` und `drawGrid`-Optionen §2.9; 1.13: §11 Nachschlagen-Seiten Glossar/Formelsammlung; 1.12: §10.4 verbindliche Färbe-Regel präzisiert)
 
 Dieser Styleguide ist die verbindliche Referenz für alle Themenseiten des Lehrmittels „TALS-Mathematik". Er sichert Konsistenz in Notation, Aufbau, Sprache und visuellem Design — kapitelübergreifend und chatübergreifend.
 
@@ -609,6 +609,16 @@ sind nicht erlaubt.
 
 Die Startseite `begreifbar.ch` liegt im eigenen Repo `go4exercises/begreifbar` und
 trägt dort eine eigene, kleinere Schriftkopie.
+
+### 5.3.2 Zeichen im Browser-Tab und Home-Knopf (seit 01.01.2027)
+
+- **Browser-Tab:** Das Bild zeigt die Seitenart (Themenseite, Leitprogramm, Lernpfad …), die Farbe das Fach. Welche Seite welches Zeichen
+  trägt, steht in der Tabelle `ZEICHEN` in `scripts/build-seo.py`; das Skript schreibt die zwei Zeilen in den SEO-Block. Startseite, `404.html`,
+  `feedback.html`, `rechtliches.html` und die Druckblätter in `downloads/` behalten `favicon.svg`. Eingebettete Clips tragen keines.
+- **Home-Knopf:** Oben links steht auf jeder Seite das Hauptzeichen von begreifbar.ch und führt dorthin. Seiten mit `nav.js` haben ihn im Menü
+  (`.logo-hub`). Seiten ohne `nav.js` binden `heim.css` ein und setzen `a.heim` vor den Titel: `.ecke` bei zentriertem Kopf, `.hell` (weisses
+  Plättchen) auf dunklem Grund. Er verdeckt nichts und fehlt im Druck. Druckblätter und Clips haben keinen Knopf.
+- Die Dateien in `zeichen/` sind Kopien aus dem Repo `begreifbar` (dort `zeichen/bauen.py`) und werden hier nicht geändert.
 
 ### 5.4 Aufgaben-Nummerierung (verbindlich)
 

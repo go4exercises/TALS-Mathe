@@ -77,6 +77,9 @@ Aus Physik übernommen: Stern am Merkkasten der Druckseiten (`downloads/print.cs
 
 Auch in `OFFEN` in `scripts/abgleich.py`.
 
+- **01.01.2027 · Menü «Über», Reihenfolge der Lernformen, Tab-Zeichen, Home-Knopf** (Entscheide des Auftraggebers)
+  - In Mathe umgesetzt; Stellen in Physik mit Zeilen im Eintrag in `OFFEN`, Auftrag `/home/paps/TODO-orientierung.md`, Regeln STYLEGUIDE §5.3.2.
+  - In Physik nachgezählt (nur gelesen): siehe Auftrag; `heim.css` ist fachfrei und kann ganz übernommen werden.
 - **01.01.2027 · Clip-Abspieler und Ton-Werkzeuge: Play bei offener Frage, Tastatur, Fingerbreite, Listen, neuer Text**
   - **Was und warum**
     - `scripts/build-clips.py`, Abspieler: Play und Leertaste liessen den Clip an der offenen Frage vorbeilaufen, sie schloss

@@ -35,8 +35,8 @@ SEO = ('<!-- SEO:ANFANG — generiert von scripts/build-seo.py, nicht von Hand �
        '<meta name="robots" content="noindex, nofollow">\n'
        '<meta name="author" content="Raphael Arnold Kohler">\n'
        '<link rel="canonical" href="https://mathe.begreifbar.ch/leitprogramme/einheitskreis.html">\n'
-       '<link rel="icon" href="../favicon.svg" type="image/svg+xml">\n'
-       '<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">\n'
+       '<link rel="icon" href="../zeichen/leitprogramm.svg" type="image/svg+xml">\n'
+       '<link rel="icon" href="../zeichen/leitprogramm-32.png" sizes="32x32" type="image/png">\n'
        '<link rel="apple-touch-icon" href="../apple-touch-icon.png">\n'
        '<!-- SEO:ENDE -->')
 # Nach der Freischaltung steht der volle Block von build-seo.py da (ohne robots, mit JSON-LD): nicht überschreiben.

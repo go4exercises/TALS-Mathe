@@ -1343,7 +1343,7 @@ jedes gesprochenen Textes fest, für Szenen und Fragen; geschrieben wird sie bei
 
 ```sh
 python3 scripts/build-clip-ton.py <clip> --szenen neu          # genau die Szenen mit geändertem Text
-python3 scripts/build-clip-fragen-ton.py <clip> --fragen neu   # genau die Fragetöne mit geändertem Text
+python3 scripts/build-clip-fragen-ton.py <clip> --fragen neu   # genau die Fragetöne mit geändertem Text, dazu fehlende (getauschte Antworten)
 python3 scripts/build-clip-ton.py --pruefen [<clip>]           # spricht nichts: geänderte Texte, lange Stille (Exit 1 bei neuem Text)
 ```
 
@@ -1492,7 +1492,7 @@ Alle vier fielen erst in der Prüfung auf, keiner im Augenschein:
 
 ### Wie geprüft wurde
 
-Nicht durch Ansehen — 28 Clips mit rund 150 Szenen sah damals niemand vollständig durch, und heute sind es 88.
+Nicht durch Ansehen — 28 Clips mit rund 150 Szenen sah damals niemand vollständig durch, und heute sind es 866.
 
 **Textvergleich.** `.claude/tools/clip-text.mjs` liest den sichtbaren Text jeder Zeile.
 Einmal vor dem Umbau, einmal danach, dann Zeile gegen Zeile. Von 719 Zeilen blieben 31
@@ -1519,15 +1519,15 @@ Cache. Wer ihn direkt aufruft, lädt sie — gemessen 2190 statt 531 kB, 191 sta
 
 Mechanik und Inhalt stehen. Was bleibt, ist Feinarbeit und der Übertrag:
 
-- **Der Bestand ist beisammen.** Stand 28.12.2026: **866 Drehbücher**, alle vertont —
-  391 in der Bibliothek (363:05 min, 56 Reihen) und 475 mit `"probe": true`: 440 Clips der Leitprogramme
+- **Der Bestand ist beisammen.** Stand 01.01.2027: **866 Drehbücher**, alle vertont —
+  391 in der Bibliothek (363:47 min, 56 Reihen) und 475 mit `"probe": true`: 440 Clips der Leitprogramme
   nach Thema und 35 Prüfungsclips (dazu `vorlage.json` als Muster). **46 der 47 Themenseiten tragen Clips** und den Marker;
   ohne Clip ist nur `g4-0` (Praxisbeispiel, keine Animation). Seit den Animationsclips
   ist das Schwerpunktfach nicht mehr dünn besetzt: 259 Zuordnungen auf den 23
   GF-Seiten (Median 11 je Seite), 142 auf den 23 SF-Seiten (Median 6).
 
 - **Der Rechner ist ein eigener Strang.** 22 der 391 Clips tragen `werkzeug: true`
-  (31:38 min) und liegen auf 14 Seiten — von `g1-2` (Brüche, ggT und kgV) bis `s4-2a`
+  (31:43 min) und liegen auf 14 Seiten — von `g1-2` (Brüche, ggT und kgV) bis `s4-2a`
   (Formeln mehrfach auswerten). Sie bilden keine eigene Reihe, sondern hängen als
   letzter Clip an der Reihe, deren Stoff sie bedienen. Die Belegquellen stehen oben
   unter «Rechneranzeige». Offene Gerätefragen gibt es seit dem 30.09.2026 keine mehr:

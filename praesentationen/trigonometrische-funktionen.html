@@ -8,8 +8,8 @@
 <meta name="description" content="13 animierte Folien zu Sinus, Cosinus und Tangens: vom Einheitskreis zur Kurve, Amplitude, Periode, Verschiebung, harmonische Schwingung, Gleichung aus dem Graphen.">
 <meta name="author" content="Raphael Arnold Kohler">
 <link rel="canonical" href="https://mathe.begreifbar.ch/praesentationen/trigonometrische-funktionen.html">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../zeichen/praesentation.svg" type="image/svg+xml">
+<link rel="icon" href="../zeichen/praesentation-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mathe begreifbar">
@@ -110,6 +110,7 @@
 </script>
 <!-- SEO:ENDE -->
 <link rel="stylesheet" href="../schriften.css">
+<link rel="stylesheet" href="../heim.css">
 <style>
 :root{
   /* Heft-Look: Papier (ohne Karoraster, 30.11.2026), Tinte, Farbstifte. Eine Folie = eine 1600x900-Buehne, auf den Bildschirm skaliert. */
@@ -341,7 +342,7 @@ window.MathJax={loader:{load:['[tex]/boldsymbol','[tex]/color']},
 <script src="../vendor/mathjax/tex-svg.js"></script>
 </head>
 <body>
-<div id="buehne"><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
+<div id="buehne"><a class="heim hell" href="https://begreifbar.ch/" aria-label="begreifbar.ch" title="begreifbar.ch"><img src="../zeichen/begreifbar.svg" alt=""></a><main id="deck" aria-label="Thema"></main><nav id="index" aria-label="Themenindex"></nav></div>
 <nav id="bar" aria-label="Schritte">
   <button id="prev" type="button" aria-label="Zurück">‹ Zurück</button>
   <span id="pos"></span>
@@ -971,7 +972,7 @@ const stoffHref=i=>'../'+TS[STOFF[i][0]][0]+'.html#'+STOFF[i][1];
 const deck=document.getElementById('deck'),pos=document.getElementById('pos');
 SL.forEach((s,i)=>{
   const sec=document.createElement('section');sec.className='slide';sec.hidden=i!==0;sec.setAttribute('aria-label',s.title);
-  sec.innerHTML=`<div class="fit"><div class="stage"><header><span></span><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
+  sec.innerHTML=`<div class="fit"><div class="stage"><header><a class="heim" href="https://begreifbar.ch/" aria-label="begreifbar.ch" title="begreifbar.ch"><img src="../zeichen/begreifbar.svg" alt=""></a><span>${s.sec} · ${i+1} von ${SL.length}</span></header>
   <h1>${s.title}</h1><div class="body">${s.html}</div>
   <footer><span><a href="https://mathe.begreifbar.ch/">mathe.begreifbar.ch</a></span><span><a href="${stoffHref(i)}">Der Stoff dazu: ${TS[STOFF[i][0]][1]}</a></span></footer></div></div>`;
   deck.append(sec);s.el=sec;s.step=0;s.ctl=s.init(sec)||{};

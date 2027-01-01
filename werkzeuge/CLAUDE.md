@@ -170,3 +170,4 @@ meldet, wenn sie auseinanderlaufen.
   Selbsttest `scripts/verify_kurzserien.js` (python3 liest die Musterzahlen mit `fractions` gegen Sollwert und Fallen;
   jsdom wertet jede Serie mit Musterantworten, leer und mit Fallenwerten aus; Verweise samt Anker und Paralleltaufgabe).
   Neue Aufgabe: Sollwert vorher mit python3 nachrechnen.
+  Home-Knopf seit 01.01.2027 vor dem Rücklink (`.marke`), aus `../heim.css`.

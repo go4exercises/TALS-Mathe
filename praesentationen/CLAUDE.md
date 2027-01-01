@@ -8,7 +8,7 @@ Bühne 1600 × 900, eigene Navigationsleiste) und öffnen sich in einem neuen Fe
 in MathJax; Texte aus dem Skript laufen über `mjHTML`. Beschriftungen in den SVG-Figuren sind Text.
 Das Karoraster des Originals ist entfernt (Wunsch vom 23.11.2026, gilt für jede neue Präsentation).
 Auf den Folien steht seit 30.11.2026 (Wunsch des Auftraggebers) weder Name noch Datum, und im Kopf der Folie kein
-«Mathe begreifbar» mehr, nur das Kapitel rechts. Die Fusszeile jeder Folie trägt links nur noch den Link
+«Mathe begreifbar» mehr, nur das Kapitel rechts; links steht seit 01.01.2027 der Home-Knopf zu begreifbar.ch (`../heim.css`, HOWTO §3). Die Fusszeile jeder Folie trägt links nur noch den Link
 https://mathe.begreifbar.ch/ (absolut, damit er auch in einer heruntergeladenen Datei funktioniert), rechts die Foliennummer,
 wo das Original eine hatte. Neben «Vollbild» führt die Taste «Präsentationen» (`#praes`) zur Übersicht.
 Ist der Index ausgeblendet (Taste «Index», unter 900 px von Anfang an), erscheint rechts daneben eine Auswahlliste der Folien
