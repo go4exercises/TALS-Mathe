@@ -230,10 +230,10 @@ MathJax = {
     <ul>
       <li>Ich kann Potenzen mit natürlichen, ganzzahligen und rationalen Exponenten deuten — inklusive \(a^0 = 1\) und \(a^{-n} = \tfrac{1}{a^n}\).</li>
       <li>Ich kann die fünf Potenzgesetze anwenden: gleiche Basis (multiplizieren, dividieren, potenzieren) und gleicher Exponent (multiplizieren, dividieren).</li>
-      <li>Ich kann Wurzeln als Potenzen schreiben (\(a^{1/n} = \sqrt[n]{a}\), \(a^{m/n} = \sqrt[n]{a^m}\)) und damit rechnen.</li>
+      <li>Ich kann Wurzeln als Potenzen schreiben (\(a^{1/n} = \sqrt[n]{a}\), \(a^{m/n} = \sqrt[n]{a^m}\)) und damit Terme mit mehreren Wurzeln vereinfachen.</li>
       <li>Ich kann die Hierarchie der Operationen anwenden: Klammern → Potenzen → Punkt → Strich, und weiss, dass \(-3^2 \neq (-3)^2\).</li>
       <li>Ich kann Zahlen in der Exponentenschreibweise \(m \cdot 10^k\) darstellen und damit überschlagen.</li>
-      <li>Ich kann exponentielles Wachstum von linearem unterscheiden — und seine Wucht abschätzen.</li>
+      <li>Ich kann exponentielles Wachstum von linearem unterscheiden — und seine Wucht abschätzen (Vorbereitung auf Teilgebiet 3.4).</li>
     </ul>
   </div>
 </details>
@@ -263,7 +263,7 @@ MathJax = {
       <div class="anim-hinweis links">
         <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
         <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-          <div class="ah-text">Schiebe \(n\) langsam hoch: Wann überschreitet der Stapel einen Meter, wann den Eiffelturm (300 m), wann den Mond? Beobachte die logarithmische Leiter: Jede Faltung rückt den Stapel um denselben Schritt weiter, obwohl sich die Dicke jedes Mal verdoppelt.</div>
+          <div class="ah-text">Schiebe \(n\) langsam hoch: Wann überschreitet der Stapel einen Meter, wann den Eiffelturm (330 m), wann den Mond? Beobachte die logarithmische Leiter: Jede Faltung rückt den Stapel um denselben Schritt weiter, obwohl sich die Dicke jedes Mal verdoppelt.</div>
         </div>
       </div>
       <div class="anim-hinweis rechts">
@@ -299,7 +299,8 @@ MathJax = {
   <p>Die Potenz packt wiederholtes Multiplizieren in eine kompakte Schreibweise:</p>
   <ul style="margin-top:6px">
     <li>\(2^{42}\) heisst «42-mal den Faktor 2» — niemand will das ausschreiben. \(2\) ist die <strong>Basis</strong>, \(42\) der <strong>Exponent</strong>.</li>
-    <li>Auf der logarithmischen Leiter wird aus der Explosion eine Gerade: Jede Faltung ein gleicher Schritt.</li>
+    <li>Auf der logarithmischen Leiter rückt jede Faltung den Stapel um denselben Schritt weiter, denn gleiche Schritte bedeuten dort gleiche Faktoren.</li>
+    <li><strong>Exponentiell</strong> wächst, was in jedem Schritt mit demselben <em>Faktor</em> multipliziert wird. <strong>Linear</strong> wächst, was in jedem Schritt denselben <em>Betrag</em> dazubekommt: Mit \(0.1\) mm mehr pro Schritt wäre der Stapel nach \(42\) Schritten erst \(4.3\) mm dick.</li>
   </ul>
 </div>
 
@@ -319,13 +320,16 @@ MathJax = {
   <div class="block-titel">📘 Potenzen mit natürlichen Exponenten</div>
   \[ a^n = \underbrace{a \cdot a \cdot \ldots \cdot a}_{n\ \text{Faktoren}}, \qquad n \in \mathbb{N}^* \]
   <p>\(a\) heisst <strong>Basis</strong>, \(n\) <strong>Exponent</strong>, \(a^n\) die Potenz. Spezialfälle: \(a^1 = a\); \(a^2\) «Quadrat», \(a^3\) «Kubik».</p>
+  <p>Ist die Basis negativ, entscheidet der Exponent über das Vorzeichen: Bei geradem \(n\) ist die Potenz positiv, bei ungeradem \(n\) negativ. Beispiel: \((-2)^4 = 16\), aber \((-2)^5 = -32\).</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Ganzzahlige Exponenten — die Fortsetzung nach unten</div>
   <p>Damit die Potenzgesetze lückenlos gelten, definiert man (für \(a \neq 0\) und \(n \in \mathbb{N}^*\)):</p>
   \[ a^0 = 1, \qquad a^{-n} = \frac{1}{a^n} \]
-  <p>Plausibel über die Divisions-Treppe: \(2^3 = 8 \to 2^2 = 4 \to 2^1 = 2 \to 2^0 = 1 \to 2^{-1} = \tfrac{1}{2}\) — jeder Schritt teilt durch die Basis.</p>
+  <p>Plausibel über die Divisions-Treppe: \(2^3 = 8 \to 2^2 = 4 \to 2^1 = 2 \to 2^0 = 1 \to 2^{-1} = \tfrac{1}{2}\) — jeder Schritt teilt durch die Basis. Für \(a = 0\) ginge das nicht: \(0^0\) und \(0^{-n}\) sind nicht definiert.</p>
+  <p>Ein negativer Exponent bedeutet also den <strong>Kehrwert</strong>, nicht eine negative Zahl. Bei einem Bruch vertauschen Zähler und Nenner die Plätze (\(a, b \neq 0\)):</p>
+  \[ \left(\frac{a}{b}\right)^{-n} = \left(\frac{b}{a}\right)^{n}, \qquad \left(\frac{2}{5}\right)^{-3} = \left(\frac{5}{2}\right)^{3} = \frac{125}{8} \]
 </div>
 
 <div class="block block-fehler">
@@ -335,7 +339,7 @@ MathJax = {
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Definition</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Was ist \(5^0\)?</p><ul class="mc-optionen"><li data-opt="A">\(0\)</li><li data-opt="B">\(1\)</li><li data-opt="C">\(5\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(a^0 = 1\) für jede Basis \(a \neq 0\) — die Divisions-Treppe erzwingt es.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Was ist \(5^0\)?</p><ul class="mc-optionen"><li data-opt="A">\(0\)</li><li data-opt="B">\(5\)</li><li data-opt="C">\(1\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> \(a^0 = 1\) für jede Basis \(a \neq 0\) — die Divisions-Treppe erzwingt es.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(a^{-n}\) ist der <span class="mc-luecke"></span> von \(a^n\): \(a^{-n} = 1/a^n\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Kehrwert.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(10^{-3}\) und \(2^{-4}\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(10^{-3} = 0.001\); \(2^{-4} = \tfrac{1}{16} = 0.0625\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Berechne \(-2^4\) und \((-2)^4\) — und erkläre den Unterschied.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(-2^4 = -16\) (erst potenzieren, dann Vorzeichen), \((-2)^4 = +16\) (die Klammer macht \(-2\) zur Basis; gerader Exponent frisst das Minus).</div></details></div>
@@ -362,8 +366,31 @@ MathJax = {
 
 <div class="block block-bsp" style="margin-top:10px">
   <div class="block-titel">🟢 Beispiel 1 — Gesetze im Einsatz</div>
-  \[ 2^3 \cdot 2^4 = 2^7 = 128, \qquad \frac{x^5}{x^2} = x^3, \qquad (x^2)^3 = x^6 \]
+  \[ 2^3 \cdot 2^4 = 2^7 = 128 \]
+  \[ \frac{x^5}{x^2} = x^3, \qquad (x^2)^3 = x^6 \]
   \[ 5^{3} \cdot 2^{3} = 10^3 = 1000, \qquad \frac{6^4}{3^4} = 2^4 = 16 \]
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 2 — Term mit mehreren Variablen</div>
+  <p>Vereinfache und schreibe ohne negative Exponenten (\(x, y \neq 0\)):</p>
+  \[ \left(\frac{2x^{2}}{y^{-1}}\right)^{-3} \cdot \frac{x^{8}}{y} \]
+  <p><strong>1. In der Klammer aufräumen:</strong> \(y^{-1}\) im Nenner ist \(y\) im Zähler.</p>
+  \[ \left(2x^{2}y\right)^{-3} \cdot \frac{x^{8}}{y} \]
+  <p><strong>2. Klammer auflösen:</strong> Jeder Faktor bekommt den Exponenten \(-3\), auch die \(2\).</p>
+  \[ \frac{1}{8x^{6}y^{3}} \cdot \frac{x^{8}}{y} \]
+  <p><strong>3. Für jede Basis einzeln</strong> die Exponenten verrechnen: \(x^{8-6}\) im Zähler, \(y^{3+1}\) im Nenner.</p>
+  \[ \frac{x^{2}}{8y^{4}} \]
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 3 — verschiedene Zahlen als Basis</div>
+  <p>Haben die Zahlen gemeinsame Primfaktoren, zerlegt man sie. Danach greifen die Gesetze für gleiche Basen (\(n \in \mathbb{N}^*\)):</p>
+  \[ \frac{6^{2n+1}}{4^{n} \cdot 9^{n-1}} = \frac{2^{2n+1} \cdot 3^{2n+1}}{2^{2n} \cdot 3^{2n-2}} \]
+  \[ = 2^{1} \cdot 3^{3} = 54 \]
+  <p>Steht ein Plus oder Minus dazwischen, hilft nur Ausklammern:</p>
+  \[ 2^{n+3} - 3 \cdot 2^{n+1} = 8 \cdot 2^{n} - 6 \cdot 2^{n} \]
+  \[ = 2 \cdot 2^{n} = 2^{n+1} \]
 </div>
 
 <div class="block block-fehler">
@@ -378,7 +405,7 @@ MathJax = {
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Potenzgesetze</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(x^4 \cdot x^5 =\) ?</p><ul class="mc-optionen"><li data-opt="A">\(x^{20}\)</li><li data-opt="B">\(x^9\)</li><li data-opt="C">\(x^{45}\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Gleiche Basis, Multiplikation → Exponenten addieren.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(x^4 \cdot x^5 =\) ?</p><ul class="mc-optionen"><li data-opt="A">\(x^9\)</li><li data-opt="B">\(x^{20}\)</li><li data-opt="C">\(x^{45}\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Gleiche Basis, Multiplikation → Exponenten addieren.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei \((a^m)^n\) werden die Exponenten <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">multipliziert: \(a^{mn}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Vereinfache \(\dfrac{a^3 b^2 \cdot a^{-1}}{b^{-1}}\) für \(a, b \neq 0\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(a^{3-1} \cdot b^{2-(-1)} = a^2 b^3\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Widerlege «\(a^2 + a^2 = a^4\)» mit einer Probe und korrigiere.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(a = 3\): \(9 + 9 = 18 \neq 81\). Richtig ist \(a^2 + a^2 = 2a^2\) — Summen werden ausgeklammert, nicht «exponentenverrechnet».</div></details></div>
@@ -394,16 +421,44 @@ MathJax = {
 <h2 id="rationale-exponenten">Rationale Exponenten — Wurzeln als Potenzen</h2>
 
 <div class="block block-def">
+  <div class="block-titel">📘 Die n-te Wurzel</div>
+  <p>Für \(a \geq 0\) und \(n \in \mathbb{N}^*\) ist \(\sqrt[n]{a}\) die Zahl \(c \geq 0\) mit \(c^n = a\). So ist \(\sqrt[3]{125} = 5\), denn \(5^3 = 125\). Bei der Quadratwurzel lässt man den Wurzelexponenten \(2\) weg: \(\sqrt{a} = \sqrt[2]{a}\).</p>
+</div>
+
+<div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Definition — Potenzen mit rationalen Exponenten</div>
   <p>Für \(a &gt; 0\), \(m \in \mathbb{Z}\) und \(n \in \mathbb{N}^*\) definiert man:</p>
   \[ a^{\frac{1}{n}} = \sqrt[n]{a}, \qquad a^{\frac{m}{n}} = \sqrt[n]{a^m} = \left(\sqrt[n]{a}\right)^{m} \]
   <p>Damit gelten die fünf Potenzgesetze <strong>unverändert</strong> auch für Brüche im Exponenten — Wurzelrechnung wird zur Potenzrechnung. Kontrolle der Definition mit Gesetz 3: \(\left(a^{1/n}\right)^n = a^{n/n} = a\) ✓ — genau die Wurzel-Eigenschaft.</p>
+  <p><strong>Warum \(a &gt; 0\)?</strong> Mit negativer Basis wäre das Resultat nicht eindeutig: \((-8)^{\frac{1}{3}}\) müsste \(-2\) sein, mit dem erweiterten Exponenten aber \((-8)^{\frac{2}{6}} = \sqrt[6]{(-8)^2} = \sqrt[6]{64} = 2\).</p>
+  <p>Aus den Potenzgesetzen folgen die Wurzelgesetze (\(a, b &gt; 0\)):</p>
+  \[ \sqrt[n]{a} \cdot \sqrt[n]{b} = \sqrt[n]{a \cdot b}, \qquad \sqrt[m]{\sqrt[n]{a}} = \sqrt[m \cdot n]{a} \]
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 2 — rationale Exponenten auswerten</div>
-  \[ 8^{\frac{2}{3}} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4, \qquad 16^{-\frac{1}{2}} = \frac{1}{\sqrt{16}} = 0.25, \qquad 27^{\frac{2}{3}} = 3^2 = 9 \]
-  <p><strong>Strategie:</strong> Erst die Wurzel (macht die Zahl klein), dann die Potenz — \(\left(\sqrt[3]{8}\right)^2\) ist leichter als \(\sqrt[3]{64}\).</p>
+  <div class="block-titel">🟢 Beispiel 4 — rationale Exponenten auswerten</div>
+  \[ 8^{\frac{2}{3}} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4 \]
+  \[ 16^{-\frac{1}{2}} = \frac{1}{\sqrt{16}} = \frac{1}{4} = 0.25 \]
+  \[ 81^{\frac{3}{4}} = \left(\sqrt[4]{81}\right)^3 = 3^3 = 27 \]
+  <p><strong>Strategie:</strong> Erst die Wurzel (macht die Zahl klein), dann die Potenz — \(\left(\sqrt[3]{8}\right)^2\) ist leichter als \(\sqrt[3]{8^2} = \sqrt[3]{64}\).</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 5 — Wurzel in der Wurzel</div>
+  <p>Schreibe als eine einzige Wurzel (\(x &gt; 0\)):</p>
+  \[ \frac{\sqrt[3]{x \cdot \sqrt{x}}}{\sqrt[4]{x^{3}}} \]
+  <p><strong>1. Von innen nach aussen</strong> in Potenzen übersetzen. Zuerst der Term unter der dritten Wurzel, dann die Wurzel selbst:</p>
+  \[ x \cdot x^{\frac{1}{2}} = x^{\frac{3}{2}} \]
+  \[ \left(x^{\frac{3}{2}}\right)^{\frac{1}{3}} = x^{\frac{1}{2}} \]
+  <p><strong>2. Dividieren heisst subtrahieren</strong>, dazu die Brüche gleichnamig machen:</p>
+  \[ x^{\frac{1}{2} - \frac{3}{4}} = x^{\frac{2}{4} - \frac{3}{4}} = x^{-\frac{1}{4}} \]
+  <p><strong>3. Zurück zur Wurzel:</strong> Das Minus gibt den Kehrwert.</p>
+  \[ x^{-\frac{1}{4}} = \frac{1}{\sqrt[4]{x}} \]
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Häufiger Fehler — die Wurzel aus einer Summe</div>
+  <p>Auch für Wurzeln gibt es kein Gesetz für Summen: \(\sqrt{9 + 16} = \sqrt{25} = 5\), aber \(\sqrt{9} + \sqrt{16} = 3 + 4 = 7\). Erst ausrechnen oder ausklammern, dann die Wurzel ziehen.</p>
 </div>
 
 <div class="widget">
@@ -469,14 +524,19 @@ MathJax = {
     <li><strong>Punktrechnung</strong> (\(\cdot\), \(:\))</li>
     <li><strong>Strichrechnung</strong> (\(+\), \(-\))</li>
   </ol>
-  <p style="margin-top:6px">Potenztürme werden <strong>von oben</strong> ausgewertet: \(2^{3^2} = 2^{(3^2)} = 2^9 = 512\) — nicht \((2^3)^2 = 64\). Und das Vorzeichen kommt nach der Potenz: \(-3^2 = -9\).</p>
+  <p style="margin-top:6px">Bei gleichem Rang rechnet man von links nach rechts: \(12 : 3 \cdot 2 = 4 \cdot 2 = 8\). Bruchstrich und Wurzelzeichen wirken wie eine Klammer: Zähler, Nenner und Radikand werden zuerst für sich berechnet.</p>
+  <p>Potenztürme werden <strong>von oben</strong> ausgewertet: \(2^{3^2} = 2^{(3^2)} = 2^9 = 512\) — nicht \((2^3)^2 = 64\). Und das Vorzeichen kommt nach der Potenz: \(-3^2 = -9\).</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Exponentenschreibweise (Zehnerpotenzen)</div>
-  <p>Jede positive Zahl lässt sich als \(m \cdot 10^k\) schreiben mit Mantisse \(1 \leq m &lt; 10\) und \(k \in \mathbb{Z}\) (bei negativen Zahlen steht das Minus davor):</p>
-  \[ 5\,420\,000 = 5.42 \cdot 10^6, \qquad 0.000\,000\,000\,125 = 1.25 \cdot 10^{-10} \]
+  <p>Sie heisst auch <strong>wissenschaftliche Schreibweise</strong>. Jede positive Zahl lässt sich als \(m \cdot 10^k\) schreiben mit Mantisse \(1 \leq m &lt; 10\) und \(k \in \mathbb{Z}\) (bei negativen Zahlen steht das Minus davor):</p>
+  \[ 73\,600 = 7.36 \cdot 10^4 \]
+  \[ 0.000\,000\,42 = 4.2 \cdot 10^{-7} \]
   <p>Beim Rechnen trennen sich Mantissen und Zehnerpotenzen — die Potenzgesetze erledigen die Grössenordnung: \(\left(2 \cdot 10^3\right) \cdot \left(3 \cdot 10^5\right) = 6 \cdot 10^8\).</p>
+  <p>Beim Addieren braucht es zuerst dieselbe Zehnerpotenz:</p>
+  \[ 3 \cdot 10^5 + 4 \cdot 10^4 = 30 \cdot 10^4 + 4 \cdot 10^4 \]
+  \[ = 34 \cdot 10^4 = 3.4 \cdot 10^5 \]
 </div>
 
 <div class="widget">
@@ -519,14 +579,15 @@ MathJax = {
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 3 — Hierarchie Schritt für Schritt</div>
-  \[ 5 + 3 \cdot 2^{4} - (4 - 6)^2 = 5 + 3 \cdot 16 - (-2)^2 = 5 + 48 - 4 = 49 \]
+  <div class="block-titel">🟢 Beispiel 6 — Hierarchie Schritt für Schritt</div>
+  \[ 5 + 3 \cdot 2^{4} - (4 - 6)^2 = 5 + 3 \cdot 2^{4} - (-2)^2 \]
+  \[ = 5 + 3 \cdot 16 - 4 = 5 + 48 - 4 = 49 \]
   <p>Reihenfolge: Klammer \(\to\) Potenzen \(\to\) Mal \(\to\) Plus/Minus.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Hierarchie</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(2 \cdot 3^2 =\) ?</p><ul class="mc-optionen"><li data-opt="A">\(36\)</li><li data-opt="B">\(18\)</li><li data-opt="C">\(12\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Potenz vor Punkt: \(2 \cdot 9 = 18\) — nicht \((2 \cdot 3)^2\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(2 \cdot 3^2 =\) ?</p><ul class="mc-optionen"><li data-opt="A">\(36\)</li><li data-opt="B">\(12\)</li><li data-opt="C">\(18\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> Potenz vor Punkt: \(2 \cdot 9 = 18\) — nicht \((2 \cdot 3)^2\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Potenztürme wie \(2^{3^2}\) wertet man von <span class="mc-luecke"></span> aus.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">oben: \(2^{(3^2)} = 2^9 = 512\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Schreibe \(0.00047\) in Exponentenschreibweise.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(4.7 \cdot 10^{-4}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Überschlage \(\left(3.1 \cdot 10^4\right) \cdot \left(2.9 \cdot 10^3\right)\) im Kopf.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Mantissen \(\approx 3 \cdot 3 = 9\), Zehnerpotenzen \(10^{4+3} = 10^7\): rund \(9 \cdot 10^7\) (exakt \(8.99 \cdot 10^7\)).</div></details></div>
@@ -556,7 +617,7 @@ MathJax = {
   <p>Vereinfache ohne Taschenrechner so weit wie möglich (alle Variablen positiv):</p>
   <ol class="aufg-liste">
     <li>\(x^4 \cdot x^{-7} \cdot x^5\)</li>
-    <li>\(\dfrac{(a^3)^2 \cdot b}{a^4 \cdot b^{-2}}\)</li>
+    <li>\(\dfrac{(u^3)^2 \cdot v}{u^8 \cdot v^{-4}}\)</li>
     <li>\(\dfrac{15^4}{5^4}\)</li>
     <li>\(\sqrt{x} \cdot \sqrt[4]{x}\)</li>
   </ol>
@@ -566,7 +627,7 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
         <li>\(x^{4-7+5} = x^2\).</li>
-        <li>\(\dfrac{a^6 b}{a^4 b^{-2}} = a^2 b^3\).</li>
+        <li>Oben steht \(u^6 \cdot v\). Exponent von \(u\): \(6 - 8 = -2\), Exponent von \(v\): \(1 - (-4) = 5\). Also \(u^{-2} \cdot v^5 = \dfrac{v^5}{u^2}\).</li>
         <li>\(\left(\tfrac{15}{5}\right)^4 = 3^4 = 81\) — Gesetz 5 spart alles Ausrechnen.</li>
         <li>\(x^{1/2 + 1/4} = x^{3/4} = \sqrt[4]{x^3}\).</li>
       </ol>
@@ -580,70 +641,72 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Gleiche Basis</div>
-    <p>Berechne \(2^3 \cdot 2^4\).</p>
-    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3a1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3a1', 128, 0.01, '')">Prüfen</button></div>
+    <p>Berechne \(5^{-4} \cdot 5^{6}\).</p>
+    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3a1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3a1', 25, 0.001, '', 'Gleiche Basis: Exponenten addieren, −4 + 6.')">Prüfen</button></div>
     <div class="cr" id="a3a1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ 2^{3+4} = 2^7 = 128 \]
+        \[ 5^{-4+6} = 5^2 = 25 \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Negativer Exponent</div>
-    <p>Berechne \(16^{-1/2}\) (als Dezimalzahl).</p>
-    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3b1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3b1', 0.25, 0.001, '')">Prüfen</button></div>
+    <p>Berechne \(400^{-\frac{1}{2}}\) (als Dezimalzahl oder Bruch).</p>
+    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3b1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3b1', 0.05, 0.0001, '', 'Das Minus gibt den Kehrwert, der Exponent ½ die Quadratwurzel.')">Prüfen</button></div>
     <div class="cr" id="a3b1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3b">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ 16^{-1/2} = \frac{1}{\sqrt{16}} = \frac{1}{4} = 0.25 \]
+        \[ 400^{-\frac{1}{2}} = \frac{1}{\sqrt{400}} = \frac{1}{20} = 0.05 \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 c) Rationaler Exponent</div>
-    <p>Berechne \(27^{2/3}\).</p>
-    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3c1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3c1', 9, 0.01, '')">Prüfen</button></div>
+    <p>Berechne \(32^{\frac{4}{5}}\).</p>
+    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3c1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3c1', 16, 0.001, '', 'Zuerst die fünfte Wurzel, dann hoch 4.')">Prüfen</button></div>
     <div class="cr" id="a3c1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ \left(\sqrt[3]{27}\right)^2 = 3^2 = 9 \]
+        \[ \left(\sqrt[5]{32}\right)^4 = 2^4 = 16 \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 d) Hierarchie</div>
-    <p>Berechne \(5 + 3 \cdot 2^4 - (4 - 6)^2\).</p>
-    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3d1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3d1', 49, 0.01, '')">Prüfen</button></div>
+    <p>Berechne \(7 - 2 \cdot 3^2 + (1 - 4)^3\).</p>
+    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3d1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3d1', -38, 0.001, '', 'Zuerst die Klammer, dann die Potenzen, dann Mal, zuletzt Plus und Minus von links nach rechts.')">Prüfen</button></div>
     <div class="cr" id="a3d1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3d">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ 5 + 3 \cdot 16 - (-2)^2 = 5 + 48 - 4 = 49 \]
+        \[ 7 - 2 \cdot 9 + (-3)^3 \]
+        \[ = 7 - 18 - 27 = -38 \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 e) Vorzeichen-Falle</div>
-    <p>Berechne \(-3^2 + (-3)^2\).</p>
-    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3e1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3e1', 0, 0.01, '')">Prüfen</button></div>
+    <p>Berechne \(-5^2 - (-2)^3\).</p>
+    <div class="eingabe-row"><label>Wert =&nbsp;</label><input type="text" id="a3e1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a3e1', -17, 0.001, '', 'Bei −5² wird nur die 5 quadriert, bei (−2)³ gehört das Minus zur Basis.')">Prüfen</button></div>
     <div class="cr" id="a3e1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3e">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ -9 + 9 = 0 \quad \text{— das Minus gehört ohne Klammer nicht zur Basis.} \]
+        \[ -25 - (-8) = -25 + 8 = -17 \]
+        <p>Bei \(-5^2\) gehört das Minus nicht zur Basis, bei \((-2)^3\) schon.</p>
       </div>
     </div>
   </div>
@@ -652,19 +715,19 @@ MathJax = {
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Zinseszins</span></div>
-  <p>Ein Sparkonto mit \(5000\) Fr. wird mit \(2\ \%\) pro Jahr verzinst — der Kontostand nach \(n\) Jahren ist \(K = 5000 \cdot 1.02^n\).</p>
+  <p>Ein Sparkonto mit CHF \(5000\) wird mit \(2\ \%\) pro Jahr verzinst — der Kontostand nach \(n\) Jahren ist \(K = 5000 \cdot 1.02^n\).</p>
   <ol class="aufg-liste">
     <li>Berechne den Kontostand nach 10 Jahren (auf Rappen, zwei Dezimalen).</li>
     <li>Warum ist der Zuwachs im 10. Jahr grösser als im 1. Jahr?</li>
   </ol>
-  <div class="eingabe-row"><label>K ≈&nbsp;</label><input type="text" id="a4-1" placeholder="Fr."><button class="btn-pruef" onclick="chkNum('a4-1', 6094.97, 0.05, 'Fr.')">Prüfen</button></div>
+  <div class="eingabe-row"><label>K ≈&nbsp;</label><input type="text" id="a4-1" placeholder="CHF"><button class="btn-pruef" onclick="chkNum('a4-1', 6094.97, 0.05, 'CHF', 'Zuerst 1.02 hoch 10, dann mal 5000. Erst am Schluss runden.', true)">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(K = 5000 \cdot 1.02^{10} \approx 6094.97\) Fr.</li>
+        <li>\(K = 5000 \cdot 1.02^{10} \approx 6094.97\) CHF.</li>
         <li>Der Zins wird jedes Jahr auf den <em>gewachsenen</em> Betrag gerechnet — exponentielles statt lineares Wachstum (Zinseszins-Effekt).</li>
       </ol>
     </div>
@@ -678,16 +741,18 @@ MathJax = {
   <ol class="aufg-liste">
     <li>Wie dick ist der Stapel nach 42 Faltungen (in km, gerundet)?</li>
     <li>Reichen 41 Faltungen?</li>
+    <li>Ohne Rechner: Wie viele Faltungen braucht es, wenn du mit \(0.8\) mm dickem Karton beginnst? Schreibe dazu \(0.8\) mm als \(0.1\ \text{mm} \cdot 2^k\).</li>
   </ol>
-  <div class="eingabe-row"><label>Dicke ≈&nbsp;</label><input type="text" id="a5-1" placeholder="km"><button class="btn-pruef" onclick="chkNum('a5-1', 439805, 1500, 'km')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Dicke ≈&nbsp;</label><input type="text" id="a5-1" placeholder="km"><button class="btn-pruef" onclick="chkNum('a5-1', 439805, 1500, 'km', 'Rechne 0.1 mm mal 2 hoch 42 und wandle um: 1 km ist 10 hoch 6 mm.', true)">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(0.1\ \text{mm} \cdot 2^{42} \approx 4.4 \cdot 10^{11}\ \text{mm} \approx 439\,805\ \text{km}\) — am Mond vorbei.</li>
-        <li>Nein: \(2^{41}\) gibt die Hälfte, rund \(219\,902\) km — eine Faltung entscheidet über \(220\,000\) km!</li>
+        <li>In mm: \(0.1 \cdot 2^{42} \approx 4.398 \cdot 10^{11}\). Ein Kilometer hat \(10^6\) mm, das sind also rund \(439\,805\) km: am Mond vorbei.</li>
+        <li>Nein: \(2^{41}\) gibt die Hälfte, rund \(219\,902\) km — eine Faltung macht fast \(220\,000\) km aus!</li>
+        <li>\(0.8\ \text{mm} = 0.1\ \text{mm} \cdot 2^3\). Nach \(n\) Faltungen ist die Dicke \(0.1\ \text{mm} \cdot 2^{n+3}\), denn \(2^3 \cdot 2^n = 2^{n+3}\). Es braucht \(n + 3 = 42\), also \(n = 39\) Faltungen: Der achtfache Anfang spart nur drei.</li>
       </ol>
     </div>
   </div>
@@ -702,9 +767,9 @@ MathJax = {
     <li>Um wie viel Prozent ist das Kibibyte grösser als das Kilobyte (eine Dezimale)?</li>
     <li>Schätze mit der Faustregel \(2^{10} \approx 10^3\): Wie viele Byte sind \(2^{30}\) (1 GiB) ungefähr?</li>
   </ol>
-  <div class="eingabe-row"><label>2¹⁰ =&nbsp;</label><input type="text" id="a6-1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a6-1', 1024, 0.01, '')">Prüfen</button></div>
+  <div class="eingabe-row"><label>\(2^{10}\) =&nbsp;</label><input type="text" id="a6-1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a6-1', 1024, 0.001, '', 'Zehnmal der Faktor 2.')">Prüfen</button></div>
   <div class="cr" id="a6-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>Abweichung =&nbsp;</label><input type="text" id="a6-2" placeholder="%"><button class="btn-pruef" onclick="chkNum('a6-2', 2.4, 0.05, '%')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Abweichung =&nbsp;</label><input type="text" id="a6-2" placeholder="%"><button class="btn-pruef" onclick="chkNum('a6-2', 2.4, 0.04, '%', 'Teile den Unterschied von 24 Byte durch 1000 Byte und schreibe das Resultat in Prozent.')">Prüfen</button></div>
   <div class="cr" id="a6-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
@@ -724,20 +789,53 @@ MathJax = {
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Potenztürme <span class="aufg-vertiefung">Vertiefung</span></span></div>
   <p>Bei Potenztürmen entscheidet die Reihenfolge:</p>
   <ol class="aufg-liste">
-    <li>Berechne \(2^{3^2}\) (von oben!) und \((2^3)^2\).</li>
+    <li>Berechne \(2^{2^3}\) und \((2^2)^3\).</li>
     <li>Formuliere den Unterschied als Regel: Wo greift Potenzgesetz 3, wo nicht?</li>
     <li>Welcher Turm ist grösser: \(3^{2^3}\) oder \(2^{3^3}\)? (Erst überlegen, dann rechnen.)</li>
   </ol>
-  <div class="eingabe-row"><label>2^(3²) =&nbsp;</label><input type="text" id="a7-1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a7-1', 512, 0.01, '')">Prüfen</button></div>
+  <div class="eingabe-row"><label>\(2^{2^3}\) =&nbsp;</label><input type="text" id="a7-1" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a7-1', 256, 0.001, '', 'Von oben auswerten: zuerst 2³, dann 2 hoch dieses Resultat.')">Prüfen</button></div>
   <div class="cr" id="a7-1-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(2^{3^2} = 2^9 = 512\); \((2^3)^2 = 8^2 = 64\).</li>
+        <li>\(2^{2^3} = 2^8 = 256\); \((2^2)^3 = 4^3 = 64\).</li>
         <li>Gesetz 3 gilt nur mit Klammer: \((a^m)^n = a^{mn}\). Ohne Klammer wird der Turm von oben abgearbeitet — das ist Konvention, kein Potenzgesetz.</li>
         <li>\(3^{2^3} = 3^8 = 6561\) und \(2^{3^3} = 2^{27} = 134\,217\,728\) — hier gewinnt der viel höhere Exponent deutlich gegen die grössere Basis.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- A8 -->
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A8</span><span class="aufg-titel-text">Längere Terme</span></div>
+  <p>Löse ohne Taschenrechner. Alle Variablen sind positiv, \(n\) ist eine natürliche Zahl ab \(1\).</p>
+  <ol class="aufg-liste">
+    <li>Vereinfache und schreibe ohne negative Exponenten: \(\left(\dfrac{3s^{-2}}{t^{4}}\right)^{-3} : \left(\dfrac{t^{2}}{s}\right)^{5}\)</li>
+    <li>Schreibe so einfach wie möglich: \(\sqrt{x^{3} \cdot \sqrt[3]{x^{2}}} : \sqrt[6]{x^{5}}\)</li>
+    <li>Schreibe als eine einzige Wurzel: \(\sqrt[4]{\dfrac{a^{5}}{b^{3}}} \cdot \sqrt{a \cdot b}\)</li>
+    <li>Berechne: \(\dfrac{15^{n+2}}{9 \cdot 3^{n-1} \cdot 5^{n}}\)</li>
+    <li>Ordne aufsteigend: \(4^{15}\), \(8^{9}\), \(5^{12}\)</li>
+  </ol>
+  <div class="eingabe-row"><label>4. Wert =&nbsp;</label><input type="text" id="a8-4" placeholder="Zahl"><button class="btn-pruef" onclick="chkNum('a8-4', 75, 0.001, '', 'Zerlege 15 in 3 · 5 und 9 in 3², dann die Exponenten von 3 und von 5 einzeln verrechnen.')">Prüfen</button></div>
+  <div class="cr" id="a8-4-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a8')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a8">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>Beide Klammern auflösen, dann mit dem Kehrwert multiplizieren:
+          \[ \frac{s^{6} t^{12}}{27} : \frac{t^{10}}{s^{5}} = \frac{s^{6} t^{12}}{27} \cdot \frac{s^{5}}{t^{10}} \]
+          \[ = \frac{s^{11} t^{2}}{27} \]</li>
+        <li>Unter der Quadratwurzel steht \(x^{3 + \frac{2}{3}} = x^{\frac{11}{3}}\), die Wurzel daraus ist \(x^{\frac{11}{6}}\).
+          \[ x^{\frac{11}{6} - \frac{5}{6}} = x^{1} = x \]</li>
+        <li>Exponent von \(a\): \(\tfrac{5}{4} + \tfrac{1}{2} = \tfrac{7}{4}\). Exponent von \(b\): \(-\tfrac{3}{4} + \tfrac{1}{2} = -\tfrac{1}{4}\).
+          \[ a^{\frac{7}{4}} \cdot b^{-\frac{1}{4}} = \sqrt[4]{\frac{a^{7}}{b}} \]</li>
+        <li>In Primfaktoren zerlegen, im Nenner ist \(3^{2} \cdot 3^{n-1} = 3^{n+1}\):
+          \[ \frac{3^{n+2} \cdot 5^{n+2}}{3^{n+1} \cdot 5^{n}} = 3^{1} \cdot 5^{2} = 75 \]</li>
+        <li>Alle Exponenten sind durch \(3\) teilbar: \(8^{9} = (8^{3})^{3} = 512^{3}\), \(5^{12} = (5^{4})^{3} = 625^{3}\), \(4^{15} = (4^{5})^{3} = 1024^{3}\). Bei gleichem Exponenten entscheidet die Basis: \(8^{9} &lt; 5^{12} &lt; 4^{15}\).</li>
       </ol>
     </div>
   </div>
@@ -759,6 +857,7 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">gleiche Basis</td><td>\(a^m a^n = a^{m+n}; \quad \tfrac{a^m}{a^n} = a^{m-n}\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Potenz der Potenz</td><td>\((a^m)^n = a^{mn}\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">gleicher Exponent</td><td>\(a^n b^n = (ab)^n; \quad \tfrac{a^n}{b^n} = \left(\tfrac{a}{b}\right)^n\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Bruch, negativer Exponent</td><td>\(\left(\tfrac{a}{b}\right)^{-n} = \left(\tfrac{b}{a}\right)^{n}\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Hierarchie</td><td style="text-align:left;font-family:var(--sans)">Klammern → Potenzen → Punkt → Strich; Türme von oben</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Zehnerpotenzen</td><td>\(m \cdot 10^k\) mit \(1 \leq m &lt; 10\)</td></tr>
   </tbody>
@@ -1025,7 +1124,7 @@ buildNav({
 const MARKEN = [
   {v: 1e-3,     txt: '1 mm'},
   {v: 1,        txt: '1 m'},
-  {v: 300,      txt: 'Eiffelturm'},
+  {v: 330,      txt: 'Eiffelturm'},
   {v: 8849,     txt: 'Everest'},
   {v: 4e5,      txt: 'ISS-Bahn'},
   {v: 3.844e8,  txt: 'Mond'},
@@ -1035,11 +1134,11 @@ function updateFA(){
   document.getElementById('fa-nv').textContent = n;
   const d = 0.1e-3 * Math.pow(2, n);   // Meter
   let txt;
-  if(d < 1) txt = (d * 1000).toFixed(d < 0.01 ? 3 : 1) + ' mm';
+  if(d < 1) txt = (d * 1000).toFixed(1) + ' mm';
   else if(d < 1000) txt = d.toFixed(2) + ' m';
   else if(d < 1e5) txt = (d / 1000).toFixed(2) + ' km';
-  else txt = Math.round(d / 1000).toLocaleString('de-CH') + ' km';
-  document.getElementById('fa-eq').innerHTML = `d = 0.1 mm · 2^${n} ${d < 1 ? '=' : '≈'} ${txt}`;   // unter 1 m ist die Anzeige exakt
+  else txt = String(Math.round(d / 1000)).replace(/\B(?=(\d{3})+$)/g, '\u202f') + ' km';
+  document.getElementById('fa-eq').innerHTML = `d = 0.1 mm · 2<sup>${n}</sup> ${d < 1 ? '=' : '≈'} ${txt}`;   // unter 1 m ist die Anzeige exakt
   const {ctx, W, H} = initCanvas('fa-canvas', 200, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   // log-Leiter: 1e-4 m .. 1e9 m
@@ -1093,7 +1192,7 @@ function updateEX(){
   const stamm = Math.round(1 / v), dez = v.toFixed(4);
   const wert = v >= 1 ? String(Math.round(v))
     : `1/${stamm} ${Math.abs(v - Number(dez)) < 1e-12 ? '=' : '≈'} ${dez.replace(/0+$/, '')}`;
-  document.getElementById('ex-eq').innerHTML = `16^${xTxt} = ${wert}`;
+  document.getElementById('ex-eq').innerHTML = `16<sup>${xTxt}</sup> = ${wert}`;
   const {ctx, W, H} = initCanvas('ex-canvas', 210, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   // Treppe: x-Achse Exponent -2..2, y log-skaliert 1/256..256
@@ -1181,14 +1280,29 @@ function checkA1(ans){
 }
 
 /* ══ Zahlenwert-Prüfung ══ */
-function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').replace(/\s/g, '');
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+function chkNum(id, target, tol, einheit, hinweis, gerundet){
+  // Gilt auch: «K = 6'094,97 CHF», «−38», «1/20», «2.4 %», «439 805 km», «4.398·10^5 km», «√256», «CHF 6094.97»
+  const hoch = {'⁰':0,'¹':1,'²':2,'³':3,'⁴':4,'⁵':5,'⁶':6,'⁷':7,'⁸':8,'⁹':9};
+  let s = document.getElementById(id).value.replace(/[−–⁻]/g, '-').replace(/10(-?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, h) => '10^' + h.replace(/[^-]/g, c => hoch[c]));
+  s = s.replace(/[\s'’]/g, '').replace(/,/g, '.').replace(/sqrt|wurzel/gi, '√').replace(/^(chf|fr\.?)|(chf|fr\.?|km|%|byte|b)$/gi, '');
+  s = s.slice(Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')) + 1).replace(/^(chf|fr\.?)/i, '');
+  const Z = '(\\d+\\.?\\d*|\\.\\d+)';
+  const t = s.match(new RegExp('^([+-]?)(√)?\\(?' + Z + '\\)?(?:/(√)?\\(?' + Z + '\\)?)?(?:[·*x]10\\^\\(?([+-]?\\d+)\\)?|e([+-]?\\d+))?$', 'i'));
+  let v = NaN;
+  if(t){
+    v = t[2] ? Math.sqrt(parseFloat(t[3])) : parseFloat(t[3]);
+    if(t[5]) v /= t[4] ? Math.sqrt(parseFloat(t[5])) : parseFloat(t[5]);
+    if(t[6] || t[7]) v *= Math.pow(10, parseInt(t[6] || t[7], 10));
+    if(t[1] === '-') v = -v;
+  }
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
-  if(!isNaN(v) && Math.abs(v - target) <= tol){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${target} ${einheit || ''}`.trim();
+  if(!isFinite(v)){
+    r.className = 'cr err'; r.textContent = '✗ Gib eine einzige Zahl ein, zum Beispiel −2.5, 1/8 oder 3.2·10^5.';
+  } else if(Math.abs(v - target) <= tol){
+    const wert = String(target).replace('-', '−').replace(/\B(?=(\d{3})+$)/g, target >= 1e4 ? '\u202f' : '');
+    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${gerundet ? '≈ ' : ''}${wert} ${einheit || ''}`.trim();
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. Prüfe Rechnung, Einheit und Rundung: Potenz vor Punkt vor Strich, beim Bruchexponenten zuerst die Wurzel.';
+    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. ' + hinweis;
   }
 }
 
@@ -1246,7 +1360,7 @@ function drawZehnerpot() {
   const { ctx, W, H } = initCanvas('cv-zehnerpot', 170, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#6b7280'; ctx.font = '11px JetBrains Mono, monospace'; ctx.textAlign = 'left';
-  ctx.fillText('Die Ziffernfolge bleibt — nur der Punkt wandert', 10, 20);
+  ctx.fillText(W < 360 ? 'Ziffern bleiben, der Punkt wandert' : 'Die Ziffernfolge bleibt — nur der Punkt wandert', 10, 20);
 
   // Zeile 1: Mantisse · Zeile 2: ausgeschriebene Zahl
   const zeile = (chars, y, zw) => {

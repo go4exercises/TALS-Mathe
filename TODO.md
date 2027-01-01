@@ -1726,8 +1726,8 @@ Offen: einige gestalterische Kleinigkeiten in Clips (bräuchten neuen Ton); \(0^
 - [ ] Bewertungspaket an einer KI erproben (§15 Punkt 4).
 
 ### Themenseite s1-2 (gemeldet, nicht geändert)
-- [ ] Sie definiert \(\sqrt[n]{a}\) nicht selbst und begründet nicht, warum \(a^{m/n}\) eine positive Basis braucht.
-- [ ] Das Lernziel «exponentielles und lineares Wachstum unterscheiden» steht nicht im RLP SP 1.2 (gehört zu 3.4).
+- [x] Sie definiert \(\sqrt[n]{a}\) nicht selbst und begründet nicht, warum \(a^{m/n}\) eine positive Basis braucht. **Behoben 01.01.2027.**
+- [x] Das Lernziel «exponentielles und lineares Wachstum unterscheiden» steht nicht im RLP SP 1.2 (gehört zu 3.4). **Behoben 01.01.2027.**
 
 ## Prüfung Gleichungen: Typ und Strategie, SP 2.1 (26.12.2026)
 
