@@ -2271,18 +2271,19 @@ H_HANDOUT = r'''
       <tr><td class="li">\(n\) ungerade</td><td>\( x = \sqrt[n]{c} \) (eine)</td><td>\( x = 0 \)</td><td>\( x = -\sqrt[n]{|c|} \) (eine)</td></tr>
     </tbody>
   </table>
+  <p>Zuerst die Potenz allein stellen. Rationaler Exponent (Basis positiv, \( c > 0 \)): mit dem Kehrwert des Exponenten
+  potenzieren, aus \( x^{\frac{m}{n}} = c \) folgt \( x = c^{\frac{n}{m}} \).</p>
 
   <h2>2. Wurzelgleichungen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Definition und Lösungsmethode</div>
-    <p>Die Lösungsvariable steht <strong>unter einer Wurzel</strong>. Verfahren:
-    (1) Wurzel <strong>separieren</strong> (bei mehreren Wurzeln: auf beide Seiten verteilen) ·
-    (2) <strong>quadrieren</strong> · (3) nötigenfalls wiederholen · (4) wurzelfreie Gleichung lösen ·
-    (5) <strong>Kontrolle</strong> in der Ausgangsgleichung.</p>
+    <p>Die Lösungsvariable steht <strong>unter einer Wurzel</strong>. Zuerst die Definitionsmenge: Radikand \( \geq 0 \). Dann:</p>
+    <p>(1) Wurzel <strong>separieren</strong>, bei zwei Wurzeln auf jede Seite eine. (2) <strong>Quadrieren</strong>.
+    (3) Nötigenfalls wiederholen. (4) Wurzelfreie Gleichung lösen. (5) <strong>Probe</strong> in der Ausgangsgleichung.</p>
   </div>
-  <p><strong>Quadrieren ist keine Äquivalenzumformung</strong> — es können Scheinlösungen entstehen:
-  \( \sqrt{x-3} = -2 \) hat keine Lösung (Wurzelwerte sind nie negativ), quadriert liefert sie aber
-  \( x = 7 \). Definitionsmenge: Radikand \( \geq 0 \).</p>
+  <p><strong>Quadrieren ist im Allgemeinen keine Äquivalenzumformung</strong>, es können Scheinlösungen entstehen:
+  \( \sqrt{x+5} = -3 \) hat keine Lösung (Wurzelwerte sind nie negativ), quadriert liefert sie aber
+  \( x = 4 \). Eine Scheinlösung kann auch in der Definitionsmenge liegen, darum braucht es die Probe.</p>
 
   <h2>3. Substitution</h2>
   <p>Tritt derselbe Wurzelterm mehrfach auf: \( u = \sqrt{T(x)} \) setzen, Gleichung in \(u\) lösen
@@ -2291,16 +2292,16 @@ H_HANDOUT = r'''
   <h2>4. Rationale Gleichungen (Bruchgleichungen)</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Verfahren</div>
-    <p>Die Lösungsvariable steht <strong>im Nenner</strong>. (1) Definitionsmenge: Nenner-Nullstellen
-    ausschliessen · (2) mit dem <strong>Hauptnenner</strong> multiplizieren · (3) entstehende lineare
-    oder quadratische Gleichung lösen · (4) Lösungen gegen \(D\) prüfen.</p>
+    <p>Die Lösungsvariable steht <strong>im Nenner</strong>. (1) Nenner faktorisieren, Definitionsmenge: Nenner \( \neq 0 \).
+    (2) Mit dem <strong>Hauptnenner</strong> multiplizieren. (3) Die lineare
+    oder quadratische Gleichung lösen. (4) Jeden Kandidaten mit \(D\) vergleichen.</p>
   </div>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Die passende <strong>Umkehroperation</strong> löst den Gleichungstyp — aber Quadrieren und
-    Hauptnenner-Multiplikation können Scheinlösungen erzeugen: <strong>Definitionsmenge notieren,
-    am Schluss kontrollieren.</strong> Gerade Exponenten: an den \(\pm\)-Fall denken.</p>
+    <p>Die passende <strong>Umkehroperation</strong> löst den Gleichungstyp. Zuerst die <strong>Definitionsmenge</strong> notieren.
+    Nach dem Quadrieren braucht es die <strong>Probe</strong>, nach der Multiplikation mit dem Hauptnenner den
+    <strong>Vergleich mit \(D\)</strong>. Gerade Exponenten: an den \(\pm\)-Fall denken.</p>
   </div>
 '''
 
@@ -2308,9 +2309,11 @@ H_FORMELAUSZUG = r'''
   <h2>1. Potenzgleichungen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">\( x^n = c \), \(n\) ungerade</td><td>genau eine Lösung \( x = \sqrt[n]{c} \) (Vorzeichen bleibt)</td></tr>
+      <tr><td class="li" style="width:35%">\( x^n = c \), \(n\) ungerade</td><td>genau eine Lösung: \( \sqrt[n]{c} \) für \( c \geq 0 \), \( -\sqrt[n]{|c|} \) für \( c < 0 \)</td></tr>
       <tr><td class="li">\( x^n = c \), \(n\) gerade, \( c > 0 \)</td><td>\( x = \pm\sqrt[n]{c} \)</td></tr>
       <tr><td class="li">\( x^n = c \), \(n\) gerade, \( c < 0 \)</td><td class="li">keine Lösung</td></tr>
+      <tr><td class="li">\( x^n = 0 \)</td><td>\( x = 0 \)</td></tr>
+      <tr><td class="li">\( x^{\frac{m}{n}} = c \), \( c > 0 \)</td><td>\( x = c^{\frac{n}{m}} \)</td></tr>
     </tbody>
   </table>
 
@@ -2318,7 +2321,7 @@ H_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Definitionsmenge</td><td>Radikand \( \geq 0 \)</td></tr>
-      <tr><td class="li">Verfahren</td><td class="li">separieren → quadrieren → (wiederholen) → lösen → Kontrolle</td></tr>
+      <tr><td class="li">Verfahren</td><td class="li">separieren → quadrieren → (wiederholen) → lösen → Probe</td></tr>
       <tr><td class="li">Scheinlösung</td><td class="li">erfüllt die quadrierte, nicht aber die ursprüngliche Gleichung</td></tr>
       <tr><td class="li">Substitution</td><td>\( u = \sqrt{T(x)} \) bei mehrfachem Wurzelterm; nur \( u \geq 0 \)</td></tr>
       <tr><td class="li">unlösbar</td><td>\( \sqrt{T(x)} = c \) mit \( c < 0 \)</td></tr>
@@ -2329,213 +2332,426 @@ H_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Definitionsmenge</td><td>Nenner \( \neq 0 \)</td></tr>
-      <tr><td class="li">Verfahren</td><td class="li">\(D\) → mit Hauptnenner multiplizieren → lösen → gegen \(D\) prüfen</td></tr>
+      <tr><td class="li">Verfahren</td><td class="li">\(D\) → mit Hauptnenner multiplizieren → lösen → mit \(D\) vergleichen</td></tr>
     </tbody>
   </table>
 
   <h2>4. Anwendungsformeln (Beispiele)</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Sichtweite</td><td>\( s = 3.57\sqrt{h} \) [km; \(h\) in m]</td></tr>
+      <tr><td class="li" style="width:35%">Sichtweite</td><td>\( s \approx 3.57\sqrt{h} \) (\(s\) in km, \(h\) in m)</td></tr>
       <tr><td class="li">Fadenpendel</td><td>\( T = 2\pi\sqrt{l/g} \;\Rightarrow\; l = g\,(T/2\pi)^2 \)</td></tr>
       <tr><td class="li">Freier Fall</td><td>\( t = \sqrt{2h/g} \;\Rightarrow\; h = g\,t^2/2 \)</td></tr>
     </tbody>
   </table>
 '''
 
-H_TDS = (
-    A_TDS_INTRO
-    + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+H_TDS = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>13 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese stehen am Ende. <strong>Hilfsmittel:</strong> nur Formelsammlung
+    Promath, kein Taschenrechner. <strong>Zeitvorgabe:</strong> ca. 60 Minuten.</p>
+  </div>
+  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 1</span>
+      <span class="aufg-titel">Begriffe vervollständigen</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt-leer">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
     <div class="lueckentext">
       Bei einer Wurzelgleichung steht die Lösungsvariable unter einer <span class="lueck"></span>.<br>
-      Quadrieren ist keine <span class="lueck"></span>umformung — es können<br>
+      Quadrieren ist im Allgemeinen keine <span class="lueck"></span>umformung. Es können<br>
       <span class="lueck"></span> entstehen, darum ist die <span class="lueck"></span> Pflicht.
-    </div>''')
-    + aufg(2, 'Potenzgleichungen', 1, r'''    <p>Gib die Lösungsmenge an:</p>
-    <p>(a) \( x^3 = -27 \) &nbsp;&nbsp; (b) \( x^4 = 81 \) &nbsp;&nbsp; (c) \( x^2 = -9 \)</p>
-''' + LINS)
-    + aufg(3, 'Lösbar oder nicht?', 1, r'''    <p>Entscheide ohne grosse Rechnung, ob die Gleichung lösbar ist:</p>
-    <p>(a) \( \sqrt{x} = 11 \) &nbsp;&nbsp; (b) \( \sqrt{x} = -11 \) &nbsp;&nbsp;
-       (c) \( \sqrt{-x} = 11 \)</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Wurzelgleichungen</div>\n'
-    + aufg(4, 'Definitionsmenge', 2, r'''    <p>Bestimme die Definitionsmenge von \( \sqrt{5x+1} = 4 \) und von \( \sqrt{4-2x} = 7 \).</p>
-''' + LINS)
-    + aufg(5, 'Separieren und Quadrieren', 2, r'''    <p>Löse \( \sqrt{6x+7} - 5 = 0 \) inklusive Kontrolle.</p>
-''' + LINS)
-    + aufg(6, 'Scheinlösung entlarven', 2, r'''    <p>Löse \( \sqrt{6x+7} + 5 = 0 \). Was liefert das Quadrieren, und wie lautet die
+    </div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 2</span>
+      <span class="aufg-titel">Potenzgleichungen</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt-leer">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Gib die Lösungsmenge an:</p>
+    <p>(a) \( x^3 = -125 \) &nbsp;&nbsp; (b) \( x^6 = 64 \) &nbsp;&nbsp; (c) \( x^4 = -1 \) &nbsp;&nbsp; (d) \( (x+5)^4 = 1 \)</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 3</span>
+      <span class="aufg-titel">Lösbar oder nicht?</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt-leer">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Entscheide ohne grosse Rechnung, ob die Gleichung lösbar ist. Gib die Lösung an, wenn es eine gibt.</p>
+    <p>(a) \( \sqrt{x} = 7 \) &nbsp;&nbsp; (b) \( \sqrt{x} + 7 = 0 \) &nbsp;&nbsp;
+       (c) \( \sqrt{-x} = 7 \)</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 4</span>
+      <span class="aufg-titel">Definitionsmenge</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Bestimme die Definitionsmenge:</p>
+    <p>(a) \( \sqrt{3x+12} = 5 \) &nbsp;&nbsp; (b) \( \sqrt{10-4x} = 2 \) &nbsp;&nbsp; (c) \( \dfrac{3}{x^2-4x} = 1 \)</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="gruppe-titel">Wurzelgleichungen</div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 5</span>
+      <span class="aufg-titel">Separieren und Quadrieren</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Löse \( \sqrt{7x-3} - 5 = 0 \) mit Probe.</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 6</span>
+      <span class="aufg-titel">Scheinlösung entlarven</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Löse \( \sqrt{2x+5} + 3 = 0 \). Was liefert das Quadrieren, und wie lautet die
     Lösungsmenge wirklich?</p>
-''' + LINS)
-    + aufg(7, 'Wurzeln zusammenfassen', 2, r'''    <p>Löse \( 9\sqrt{5x+1} = 20 + 4\sqrt{5x+1} \).</p>
-''' + LINS)
-    + aufg(8, 'Zweimal quadrieren', 3, r'''    <p>Löse \( \sqrt{a-4} = 1 - \sqrt{a+3} \) inklusive Kontrolle.</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Rationale Gleichungen</div>\n'
-    + aufg(9, 'Bruchgleichung', 2, r'''    <p>Löse \( \dfrac{6}{x-2} = x + 3 \). Notiere zuerst die Definitionsmenge.</p>
-''' + LINS)
-    + aufg(10, 'Bruchgleichung mit zwei Lösungen', 3, r'''    <p>Löse \( \dfrac{2}{x-1} + 1 = x \) (exakte Werte).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Vertiefung</div>\n'
-    + aufg(11, 'Substitution', 3, r'''    <p>Löse \( \sqrt{x^2+9} = 5 \). Welche Rolle spielt der \(\pm\)-Fall?</p>
-''' + LINS)
-    + aufg(12, 'Äquivalenz beurteilen', 3, r'''    <p>Die Gleichung \( (x+2)(x-2) = 0 \) wird durch \( (x+2) \) dividiert. Bestimme die
-    Lösungsmengen vor und nach der Umformung — was ist passiert?</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Wurzel</strong> · <strong>Äquivalenz</strong>umformung · <strong>Scheinlösungen</strong> ·
-    <strong>Kontrolle</strong> (Einsetzen in die Ausgangsgleichung).</p>''')
-    + loes(2, r'''    <p>(a) \( L = \{-3\} \) (ungerader Exponent) · (b) \( L = \{-3;\ 3\} \) ·
-    (c) \( L = \{\,\} \) (gerade Potenz nie negativ).</p>''')
-    + loes(3, r'''    <p>(a) lösbar: \( x = 121 \) · (b) unlösbar (Wurzelwert nie negativ) ·
-    (c) lösbar: \( -x = 121 \Rightarrow x = -121 \).</p>''')
-    + loes(4, r'''    <p>\( 5x+1 \geq 0 \Rightarrow D = \{x \mid x \geq -\tfrac{1}{5}\} \);
-    \( 4-2x \geq 0 \Rightarrow D = \{x \mid x \leq 2\} \).</p>''')
-    + loes(5, r'''    <p>\( \sqrt{6x+7} = 5 \Rightarrow 6x+7 = 25 \Rightarrow x = 3 \).
-    Kontrolle: \( \sqrt{25} - 5 = 0 \) ✓ — \( L = \{3\} \).</p>''')
-    + loes(6, r'''    <p>Quadrieren liefert ebenfalls \( x = 3 \) — aber die Kontrolle scheitert:
-    \( \sqrt{25} + 5 = 10 \neq 0 \). Die linke Seite ist stets \( \geq 5 \):
-    \( L = \{\,\} \).</p>''')
-    + loes(7, r'''    <p>\( 5\sqrt{5x+1} = 20 \Rightarrow \sqrt{5x+1} = 4 \Rightarrow 5x+1 = 16
-    \Rightarrow x = 3 \). Kontrolle: \( 36 = 36 \) ✓</p>''')
-    + loes(8, r'''    <p>Quadrieren: \( a-4 = 1 + a + 3 - 2\sqrt{a+3} \Rightarrow \sqrt{a+3} = 4
-    \Rightarrow a = 13 \). Kontrolle: \( 3 \neq 1 - 4 = -3 \) — Scheinlösung,
-    \( L = \{\,\} \).</p>''')
-    + loes(9, r'''    <p>\( D: x \neq 2 \). \( 6 = (x+3)(x-2) \Rightarrow x^2 + x - 12 = 0
-    \Rightarrow (x+4)(x-3) = 0 \Rightarrow L = \{-4;\ 3\} \) (beide in \(D\)).</p>''')
-    + loes(10, r'''    <p>\( D: x \neq 1 \). \( 2 + x - 1 = x^2 - x \Rightarrow x^2 - 2x - 1 = 0
-    \Rightarrow x = 1 \pm \sqrt{2} \) — beide in \(D\).</p>''')
-    + loes(11, r'''    <p>\( x^2 + 9 = 25 \Rightarrow x^2 = 16 \Rightarrow x = \pm 4 \) — die
-    Potenzgleichung im zweiten Schritt hat den \(\pm\)-Fall: \( L = \{-4;\ 4\} \).</p>''')
-    + loes(12, r'''    <p>Vorher \( L = \{-2;\ 2\} \), nachher \( x - 2 = 0 \Rightarrow L = \{2\} \) —
-    die Division durch \( (x+2) \) ist für \( x = -2 \) eine Division durch null und
-    <strong>vernichtet</strong> diese Lösung.</p>''')
-)
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 7</span>
+      <span class="aufg-titel">Zwei Kandidaten</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Löse \( \sqrt{2x+7} = x - 4 \) mit Probe.</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 8</span>
+      <span class="aufg-titel">Zwei Wurzeln</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Löse \( \sqrt{x+8} + \sqrt{x-7} = 5 \) mit Probe.</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 9</span>
+      <span class="aufg-titel">Wurzel in der Wurzel</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Löse \( \sqrt{5 + \sqrt{2x}} = 3 \) mit Probe.</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="gruppe-titel">Rationale Gleichungen</div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 10</span>
+      <span class="aufg-titel">Bruchgleichung</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Löse \( \dfrac{12}{x-3} = x + 1 \). Notiere zuerst die Definitionsmenge.</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 11</span>
+      <span class="aufg-titel">Hauptnenner suchen</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Löse \( \dfrac{x}{x+2} - \dfrac{1}{x} = \dfrac{4}{x^2+2x} \).</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="gruppe-titel">Vertiefung</div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 12</span>
+      <span class="aufg-titel">Substitution</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Löse \( x + 2\sqrt{x} = 24 \) mit der Substitution \( u = \sqrt{x} \).</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">△ 13</span>
+      <span class="aufg-titel">Äquivalenz beurteilen</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Die Gleichung \( (x-6)(x+1) = 3(x-6) \) wird durch \( (x-6) \) dividiert. Bestimme die
+    Lösungsmengen vor und nach der Umformung. Was ist passiert?</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
 
-H_SERIE = (
-    r'''  <div class="block block-def" style="margin-bottom:4mm">
+  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>
+
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 1</div>
+    <p><strong>Wurzel</strong>; <strong>Äquivalenz</strong>umformung; <strong>Scheinlösungen</strong>;
+    <strong>Probe</strong> (Einsetzen in die Ausgangsgleichung).</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 2</div>
+    <p>(a) \( L = \{-5\} \), ungerader Exponent. (b) \( L = \{-2;\ 2\} \).
+    (c) \( L = \{\,\} \), eine gerade Potenz ist nie negativ.
+    (d) \( x + 5 = \pm 1 \), also \( L = \{-6;\ {-4}\} \).</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 3</div>
+    <p>(a) Lösbar: \( x = 49 \). (b) Nicht lösbar: \( \sqrt{x} = -7 \), ein Wurzelwert ist nie negativ.
+    (c) Lösbar: \( -x = 49 \), also \( x = -49 \).</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 4</div>
+    <p>(a) \( 3x + 12 \geq 0 \), also \( D = [-4;\, +\infty[ \). (b) \( 10 - 4x \geq 0 \), also
+    \( D = \;]{-\infty};\, 2.5] \). (c) \( x(x-4) \neq 0 \), also \( D = \mathbb{R} \setminus \{0;\ 4\} \).</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 5</div>
+    <p>\( \sqrt{7x-3} = 5 \Rightarrow 7x - 3 = 25 \Rightarrow x = 4 \).
+    Probe: \( \sqrt{25} - 5 = 0 \) ✓. \( L = \{4\} \)</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 6</div>
+    <p>\( \sqrt{2x+5} = -3 \), quadriert \( 2x + 5 = 9 \), also \( x = 2 \). Probe:
+    \( \sqrt{9} + 3 = 6 \neq 0 \). Das ist eine Scheinlösung. Die linke Seite ist immer mindestens \(3\):
+    \( L = \{\,\} \).</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 7</div>
+    <p>\( 2x + 7 = x^2 - 8x + 16 \Rightarrow x^2 - 10x + 9 = 0 \Rightarrow (x-9)(x-1) = 0 \).</p>
+    <p>Probe: \( x = 9 \) gibt \( \sqrt{25} = 5 \) und \( 9 - 4 = 5 \) ✓. \( x = 1 \) gibt \( \sqrt{9} = 3 \), aber
+    \( 1 - 4 = -3 \), eine Scheinlösung. \( L = \{9\} \)</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 8</div>
+    <p>\( \sqrt{x+8} = 5 - \sqrt{x-7} \), quadriert \( x + 8 = 25 - 10\sqrt{x-7} + x - 7 \),
+    also \( 10\sqrt{x-7} = 10 \) und \( \sqrt{x-7} = 1 \). Das gibt \( x = 8 \).
+    Probe: \( \sqrt{16} + \sqrt{1} = 5 \) ✓. \( L = \{8\} \)</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 9</div>
+    <p>Quadrieren: \( 5 + \sqrt{2x} = 9 \), also \( \sqrt{2x} = 4 \). Nochmals quadrieren: \( 2x = 16 \), also \( x = 8 \).
+    Probe: \( \sqrt{5 + \sqrt{16}} = \sqrt{9} = 3 \) ✓. \( L = \{8\} \)</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 10</div>
+    <p>\( D = \mathbb{R} \setminus \{3\} \). \( 12 = (x+1)(x-3) \Rightarrow x^2 - 2x - 15 = 0
+    \Rightarrow (x-5)(x+3) = 0 \). Beide Werte liegen in \(D\): \( L = \{-3;\ 5\} \).</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 11</div>
+    <p>\( x^2 + 2x = x(x+2) \), also \( D = \mathbb{R} \setminus \{-2;\ 0\} \) und Hauptnenner \( x(x+2) \):</p>
+    <p>\( x^2 - (x+2) = 4 \Rightarrow x^2 - x - 6 = 0 \Rightarrow (x-3)(x+2) = 0 \).
+    \(-2\) gehört nicht zu \(D\). \( L = \{3\} \). Probe: \( \tfrac{3}{5} - \tfrac{1}{3} = \tfrac{4}{15} \) ✓</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 12</div>
+    <p>\( u^2 + 2u - 24 = 0 \Rightarrow (u-4)(u+6) = 0 \). \( u = -6 \) entfällt, denn ein Wurzelwert ist nie negativ.
+    \( \sqrt{x} = 4 \) gibt \( x = 16 \). Probe: \( 16 + 2 \cdot 4 = 24 \) ✓. \( L = \{16\} \)</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 13</div>
+    <p>Vorher: \( (x-6)(x+1-3) = 0 \), also \( L = \{2;\ 6\} \). Nachher: \( x + 1 = 3 \), also \( L = \{2\} \).
+    Für \( x = 6 \) wurde durch null dividiert, diese Lösung ist <strong>verloren</strong> gegangen.</p>
+  </div>
+'''
+
+H_SERIE = r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Definitionsmenge und Kontrolle gehören
-    zu jeder Wurzel- und Bruchgleichung dazu!</p>
+    <p>Sechs Anwendungsaufgaben aus Technik, Naturwissenschaft und Wirtschaft, nach zunehmendem Schwierigkeitsgrad
+    geordnet. <strong>Hilfsmittel:</strong> Taschenrechner und Formelsammlung. Die Musterlösungen folgen am Ende.
+    Prüfe jedes Resultat: Passt es zur Gleichung, und passt es zur Situation?</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Navigation</td><td>Sichtweite zum Horizont</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Mechanik</td><td>Fadenpendel</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Physik</td><td>Freier Fall</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Konstruktion</td><td>Zylinder-Radius</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Fahrzeugtechnik</td><td>Kurvengeschwindigkeit</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Optik</td><td>Linsengleichung</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Konstruktion</td><td>Dosenradius</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Wirtschaft</td><td>Wertverlust einer Maschine</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Fahrzeugtechnik</td><td>Kurvengeschwindigkeit</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Life Sciences</td><td>Grundumsatz</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Optik</td><td>Linsengleichung</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Verkehr</td><td>Zwei Velofahrten</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
-'''
-    + aufg(1, 'Sichtweite zum Horizont', 2, r'''    <p>Für die Sichtweite gilt \( s = 3.57\sqrt{h} \) (\(s\) in km, \(h\) in m).</p>
-    <p>(a) Wie weit sieht man von einem \(30\) m hohen Leuchtturm?</p>
-    <p>(b) Welche Höhe braucht es für \(50\) km Sichtweite?</p>
-    <p>(c) Warum verdoppelt die vierfache Höhe die Sichtweite nur?</p>
-''' + LINS4, tag='Navigation')
-    + aufg(2, 'Fadenpendel', 2, r'''    <p>Für ein Fadenpendel gilt \( T = 2\pi\sqrt{l/g} \) mit \( g = 9.81\ \text{m/s}^2 \).</p>
-    <p>(a) Löse die Formel nach \(l\) auf.</p>
-    <p>(b) Wie lang ist ein Sekundenpendel (\( T = 2 \) s)?</p>
-    <p>(c) Berechne die Schwingungsdauer eines \(4\) m langen Pendels.</p>
-''' + LINS4, tag='Mechanik')
-    + aufg(3, 'Freier Fall', 2, r'''    <p>Für die Fallzeit gilt \( t = \sqrt{2h/g} \).</p>
-    <p>(a) Wie lange fällt ein Stein von einer \(80\) m hohen Brücke?</p>
-    <p>(b) Aus welcher Höhe fällt ein Körper \(3\) Sekunden lang?</p>
-    <p>(c) Ein Echo-Test misst die doppelte Zeit. Ändert sich die Formel?</p>
-''' + LINS4, tag='Physik')
-    + aufg(4, 'Zylinder-Radius', 3, r'''    <p>Ein zylindrischer Tank soll \( V = 1000\ \text{cm}^3 \) fassen bei Höhe
-    \( h = 10 \) cm; es gilt \( V = \pi r^2 h \).</p>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">1</span>
+      <span class="aufg-titel">Dosenradius</span><span class="bereich-tag">Konstruktion</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Eine zylindrische Dose soll \( V = 1000\ \text{cm}^3 \) fassen und \( h = 10 \) cm hoch sein. Es gilt
+    \( V = \pi r^2 h \).</p>
     <p>(a) Löse die Formel nach \(r\) auf.</p>
     <p>(b) Berechne den nötigen Radius.</p>
-    <p>(c) Warum ist die negative Wurzel hier keine Lösung?</p>
-''' + LINS4, tag='Konstruktion')
-    + aufg(5, 'Kurvengeschwindigkeit', 3, r'''    <p>Die maximale Kurvengeschwindigkeit (trockene Strasse) beträgt näherungsweise
-    \( v = \sqrt{\mu \cdot g \cdot r} \) mit Haftreibungszahl \( \mu = 0.8 \),
-    \( g = 9.81\ \text{m/s}^2 \) und Kurvenradius \(r\).</p>
+    <p>(c) Die Gleichung für \(r\) hat zwei Lösungen. Warum zählt hier nur eine?</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">2</span>
+      <span class="aufg-titel">Wertverlust einer Maschine</span><span class="bereich-tag">Wirtschaft</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Eine Maschine hat neu \( 45\,000 \) CHF gekostet. Nach vier Jahren ist sie noch \( 18\,432 \) CHF wert.
+    Der Wert wird jedes Jahr mit demselben Faktor \(q\) multipliziert.</p>
+    <p>(a) Stelle eine Gleichung für \(q\) auf und löse sie.</p>
+    <p>(b) Wie viele Prozent verliert die Maschine pro Jahr?</p>
+    <p>(c) Jemand rechnet: «\(59.04\,\%\) Verlust in vier Jahren sind \(14.76\,\%\) pro Jahr.» Warum stimmt das nicht?</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">3</span>
+      <span class="aufg-titel">Kurvengeschwindigkeit</span><span class="bereich-tag">Fahrzeugtechnik</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+    </div>
+    <p>Die grösste mögliche Geschwindigkeit in einer flachen Kurve beträgt näherungsweise
+    \( v = \sqrt{\mu \cdot g \cdot r} \) mit der Haftreibungszahl \( \mu = 0.8 \) (trockene Strasse),
+    \( g = 9.81\ \text{m/s}^2 \) und dem Kurvenradius \(r\) in m.</p>
     <p>(a) Berechne \(v\) für \( r = 50 \) m (in m/s und km/h).</p>
-    <p>(b) Welcher Radius erlaubt \(30\) m/s? (Nach \(r\) auflösen.)</p>
+    <p>(b) Welcher Radius ist für \(30\) m/s mindestens nötig? (Nach \(r\) auflösen.)</p>
     <p>(c) Der Radius wird vervierfacht. Um welchen Faktor steigt \(v\)?</p>
-''' + LINS4, tag='Fahrzeugtechnik')
-    + aufg(6, 'Linsengleichung', 3, r'''    <p>Für dünne Linsen gilt \( \dfrac{1}{f} = \dfrac{1}{g} + \dfrac{1}{b} \)
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">4</span>
+      <span class="aufg-titel">Grundumsatz</span><span class="bereich-tag">Life Sciences</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Der Energiebedarf eines Säugetiers in Ruhe beträgt näherungsweise \( P = 3.4 \cdot m^{\frac{3}{4}} \) mit der Leistung
+    \(P\) in Watt und der Masse \(m\) in Kilogramm.</p>
+    <p>(a) Berechne \(P\) für einen Menschen mit \(70\) kg.</p>
+    <p>(b) Ein Hund braucht in Ruhe \(30\) W. Wie schwer ist er ungefähr?</p>
+    <p>(c) Ein Tier ist \(16\)-mal so schwer wie ein anderes. Wievielmal so gross ist sein Energiebedarf?</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">5</span>
+      <span class="aufg-titel">Linsengleichung</span><span class="bereich-tag">Optik</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Für dünne Linsen gilt \( \dfrac{1}{f} = \dfrac{1}{g} + \dfrac{1}{b} \)
     (Brennweite \(f\), Gegenstandsweite \(g\), Bildweite \(b\)).</p>
-    <p>(a) Eine Linse hat \( f = 5 \) cm; der Gegenstand steht bei \( g = 8 \) cm.
-    Berechne die Bildweite \(b\) (rationale Gleichung!).</p>
-    <p>(b) Für welche Gegenstandsweite wäre die Gleichung unlösbar? Deute das optisch.</p>
-''' + LINS4, tag='Optik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( s = 3.57\sqrt{30} \approx 19.6 \) km.</p>
-    <p>(b) \( \sqrt{h} = \tfrac{50}{3.57} \Rightarrow h \approx 196 \) m.</p>
-    <p>(c) \( \sqrt{4h} = 2\sqrt{h} \) — die Wurzel halbiert den Faktor im Exponentensinn.</p>''')
-    + loes(2, r'''    <p>(a) \( l = g \cdot (T/2\pi)^2 \).</p>
-    <p>(b) \( l = 9.81 \cdot (2/2\pi)^2 \approx 0.99 \) m.</p>
-    <p>(c) \( T = 2\pi\sqrt{4/9.81} \approx 4.01 \) s.</p>''')
-    + loes(3, r'''    <p>(a) \( t = \sqrt{160/9.81} \approx 4.04 \) s.</p>
-    <p>(b) Quadrieren: \( h = g t^2/2 = 9.81 \cdot 9/2 \approx 44.1 \) m.</p>
-    <p>(c) Nein — nur die gemessene Zeit muss vorher halbiert werden (Hin- und Rückweg des Schalls).</p>''')
-    + loes(4, r'''    <p>(a) \( r^2 = \dfrac{V}{\pi h} \Rightarrow r = \sqrt{\dfrac{V}{\pi h}} \).</p>
-    <p>(b) \( r = \sqrt{1000/(10\pi)} \approx 5.64 \) cm.</p>
-    <p>(c) Ein Radius ist eine Länge — nur die positive Lösung der Potenzgleichung ist
-    physikalisch sinnvoll.</p>''')
-    + loes(5, r'''    <p>(a) \( v = \sqrt{0.8 \cdot 9.81 \cdot 50} \approx 19.8\ \text{m/s} \approx 71\ \text{km/h} \).</p>
+    <p>(a) Eine Sammellinse hat \( f = 5 \) cm, der Gegenstand steht bei \( g = 8 \) cm.
+    Berechne die Bildweite \(b\).</p>
+    <p>(b) Bei welcher Gegenstandsweite hat die Gleichung für \(b\) keine Lösung? Was bedeutet das für das Bild?</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+  <div class="aufg-rahmen">
+    <div class="aufg-kopf">
+      <span class="aufg-nr">6</span>
+      <span class="aufg-titel">Zwei Velofahrten</span><span class="bereich-tag">Verkehr</span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+    </div>
+    <p>Mia fährt \(36\) km mit dem Velo zur Arbeit. Mit dem E-Bike ist sie im Mittel \(6\) km/h schneller und
+    braucht \(18\) Minuten weniger.</p>
+    <p>(a) Stelle eine Gleichung für die mittlere Geschwindigkeit \(v\) mit dem Velo auf (in km/h).</p>
+    <p>(b) Löse sie. Welche Lösung passt zur Situation?</p>
+    <p>(c) Wie lange dauern die beiden Fahrten?</p>
+<div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+  </div>
+
+  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>
+
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 1</div>
+    <p>(a) \( r^2 = \dfrac{V}{\pi h} \Rightarrow r = \sqrt{\dfrac{V}{\pi h}} \).</p>
+    <p>(b) \( r = \sqrt{\dfrac{1000}{10\pi}} \approx 5.64 \) cm.</p>
+    <p>(c) \( r^2 = c \) mit \( c > 0 \) hat eine positive und eine negative Lösung. Ein Radius ist eine Länge, also zählt nur die positive.</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 2</div>
+    <p>(a) \( 45\,000 \cdot q^4 = 18\,432 \Rightarrow q^4 = 0.4096 \Rightarrow q = \pm\sqrt[4]{0.4096} = \pm 0.8 \).
+    Ein negativer Faktor ist nicht sinnvoll, also \( q = 0.8 \).</p>
+    <p>(b) \( 1 - 0.8 = 0.2 \), also \( 20\,\% \) pro Jahr.</p>
+    <p>(c) Der Verlust bezieht sich jedes Jahr auf den kleineren Restwert, nicht auf den Neupreis. Darum darf man die \(59.04\,\%\) nicht
+    durch \(4\) teilen.</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 3</div>
+    <p>(a) \( v = \sqrt{0.8 \cdot 9.81 \cdot 50} \approx 19.8\ \text{m/s} \approx 71\ \text{km/h} \).</p>
     <p>(b) Quadrieren: \( r = \dfrac{v^2}{\mu g} = \dfrac{900}{0.8 \cdot 9.81} \approx 115 \) m.</p>
-    <p>(c) Faktor \( \sqrt{4} = 2 \).</p>''')
-    + loes(6, r'''    <p>(a) \( \tfrac{1}{b} = \tfrac{1}{5} - \tfrac{1}{8} = \tfrac{3}{40} \Rightarrow
-    b = \tfrac{40}{3} \approx 13.3 \) cm.</p>
-    <p>(b) Für \( g = f = 5 \) cm: \( \tfrac{1}{b} = 0 \) hat keine Lösung — der Gegenstand
-    steht im Brennpunkt, es entsteht kein reelles Bild (Strahlen parallel).</p>''')
-)
+    <p>(c) Faktor \( \sqrt{4} = 2 \).</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 4</div>
+    <p>(a) \( P = 3.4 \cdot 70^{\frac{3}{4}} \approx 82 \) W.</p>
+    <p>(b) \( 3.4 \cdot m^{\frac{3}{4}} = 30 \Rightarrow m^{\frac{3}{4}} = \dfrac{30}{3.4} \Rightarrow
+    m = \left(\dfrac{30}{3.4}\right)^{\frac{4}{3}} \approx 18 \) kg.</p>
+    <p>(c) \( 16^{\frac{3}{4}} = 2^3 = 8 \), also nur \(8\)-mal so gross.</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 5</div>
+    <p>(a) \( \dfrac{1}{b} = \dfrac{1}{5} - \dfrac{1}{8} = \dfrac{3}{40} \Rightarrow
+    b = \dfrac{40}{3} \approx 13.3 \) cm.</p>
+    <p>(b) Für \( g = f = 5 \) cm wird \( \dfrac{1}{b} = 0 \). Diese Gleichung hat keine Lösung. Der Gegenstand
+    steht im Brennpunkt, die Strahlen verlassen die Linse parallel, und es entsteht kein Bild.</p>
+  </div>
+  <div class="loes">
+    <div class="loes-titel">✓ Lösung 6</div>
+    <p>(a) \(18\) Minuten sind \(0.3\) Stunden: \( \dfrac{36}{v} - \dfrac{36}{v+6} = 0.3 \).</p>
+    <p>(b) \( D = \mathbb{R} \setminus \{-6;\ 0\} \), in der Situation \( v > 0 \). Mit \( v(v+6) \) multiplizieren:
+    \( 36(v+6) - 36v = 0.3\,v(v+6) \Rightarrow 216 = 0.3\,v(v+6) \Rightarrow v^2 + 6v - 720 = 0 \Rightarrow (v-24)(v+30) = 0 \).</p>
+    <p>\(-30\) erfüllt zwar die Gleichung, passt aber nicht zur Situation. Es bleibt \( v = 24 \) km/h.</p>
+    <p>(c) Velo: \( \tfrac{36}{24} = 1.5 \) h, also \(90\) min. E-Bike: \( \tfrac{36}{30} = 1.2 \) h, also \(72\) min. Differenz \(18\) min ✓</p>
+  </div>
+'''
 
 # ═══════════════════════════════════════════════════════════════════
 #  s2-2b  EXPONENTIAL- UND LOGARITHMISCHE GLEICHUNGEN
 # ═══════════════════════════════════════════════════════════════════
 
+# Schreiblinien für längere Rechnungen (Test und Serie)
+I_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (5, 6, 7)}
+
 I_HANDOUT = r'''
   <h2>1. Exponentialgleichungen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Definition und Verfahren</div>
-    <p>Die Lösungsvariable steht <strong>im Exponenten</strong>. Werkzeuge:
-    (1) gleiche Basis → <strong>Exponentenvergleich</strong> \( a^m = a^n \Rightarrow m = n \) ·
-    (2) sonst <strong>logarithmieren</strong>: \( \log_a u^x = x \log_a u \) holt die Variable herunter ·
-    (3) Summen gleicher Basen erst <strong>ausklammern</strong> ·
-    (4) \( a^{2x} \) und \( a^x \) gemischt: <strong>Substitution</strong> \( u = a^x \).</p>
+    <p>Die Lösungsvariable steht <strong>im Exponenten</strong>. Werkzeuge:<br>
+    (1) Gleiche Basis möglich: <strong>Exponentenvergleich</strong> \( a^m = a^n \Leftrightarrow m = n \) (\( a > 0,\ a \neq 1 \)).<br>
+    (2) Sonst die Potenz allein stellen und <strong>logarithmieren</strong>: \( \log_a(u^x) = x \cdot \log_a(u) \).<br>
+    (3) Summen von Potenzen zuerst <strong>ausklammern</strong>, zum Beispiel \( a^{x+1} + a^x = a^x \cdot (a + 1) \).<br>
+    (4) \( a^{2x} \) und \( a^x \) gemischt: <strong>Substitution</strong> \( u = a^x \). Nur \( u > 0 \) ist brauchbar.</p>
   </div>
-  <p><strong>Nie logarithmieren, wenn eine Summe dasteht:</strong> \( \log_a(u^x + v) \) lässt sich
-  nicht zerlegen. Und \( a^x = c \) mit \( c \leq 0 \) ist unlösbar (\( a^x > 0 \)).</p>
+  <p><strong>Summen nicht logarithmieren:</strong> \( \ln(2^x + 6) \) ist nicht \( \ln(2^x) + \ln(6) \).</p>
+  <p><strong>Anzahl Lösungen:</strong> \( a^x = c \) hat für \( c > 0 \) genau eine Lösung, \( x = \log_a(c) = \frac{\ln(c)}{\ln(a)} \),
+  für \( c \leq 0 \) keine.</p>
 
   <h2>2. Logarithmische Gleichungen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Definition und Verfahren</div>
-    <p>Die Lösungsvariable steht <strong>im Argument von Logarithmen</strong>. Verfahren:
-    (1) <strong>Definitionsmenge</strong>: alle Argumente positiv ·
-    (2) mit den Logarithmengesetzen zu je einem Term <strong>zusammenfassen</strong> ·
-    (3) <strong>entlogarithmieren</strong> (potenzieren mit der Basis) ·
-    (4) lösen und <strong>kontrollieren</strong> — Scheinlösungen möglich.</p>
+    <p>Die Lösungsvariable steht <strong>im Argument von Logarithmen</strong>. Verfahren:<br>
+    (1) <strong>Definitionsmenge</strong> \(D\): Alle Argumente müssen positiv sein.<br>
+    (2) Jede Seite zu einem Logarithmus <strong>zusammenfassen</strong>. Auch eine Zahl lässt sich so schreiben: \( c = \log_a(a^c) \).<br>
+    (3) <strong>Entlogarithmieren</strong>: Aus \( \log_a(T) = c \) wird \( T = a^c \), aus \( \log_a(T_1) = \log_a(T_2) \) wird \( T_1 = T_2 \).<br>
+    (4) Lösen und jeden Kandidaten mit \(D\) <strong>vergleichen</strong>.</p>
   </div>
-  <p>Vorsicht in beide Richtungen: Entlogarithmieren kann Scheinlösungen erzeugen; die Umformung
-  \( \lg x^2 = 2\lg x \) (statt \( 2\lg|x| \)) kann Lösungen <strong>verlieren</strong>.</p>
+  <p><strong>Scheinlösungen</strong> entstehen beim Zusammenfassen: \( \log_a(T_1 \cdot T_2) \) ist auch dann definiert, wenn \(T_1\) und \(T_2\)
+  beide negativ sind. Steht nur ein einziger Logarithmus da, ist \( \log_a(T) = c \Leftrightarrow T = a^c \) eine Äquivalenzumformung.</p>
+  <p><strong>Lösungen gehen verloren</strong>, wenn man \( \lg(x^2) \) durch \( 2\lg(x) \) ersetzt. Richtig ist \( \lg(x^2) = 2\lg(|x|) \).</p>
 
   <h2>3. Typische Anwendungen</h2>
   <table class="ftb-tabelle">
-    <thead><tr><th>Prozess</th><th>Modell</th><th>«Wann?»-Gleichung</th></tr></thead>
+    <thead><tr><th>Prozess</th><th>Modell (Startwert \(f_0\))</th><th>\(c\) = Ziel : Start</th></tr></thead>
     <tbody>
-      <tr><td class="li">Zinseszins</td><td>\( K_0 \cdot q^n \)</td><td>\( q^n = c \Rightarrow n = \ln c / \ln q \)</td></tr>
-      <tr><td class="li">Verdopplung alle \(T\)</td><td>\( N_0 \cdot 2^{t/T} \)</td><td>\( 2^{t/T} = c \Rightarrow t = T \log_2 c \)</td></tr>
-      <tr><td class="li">Zerfall um \(p\,\%\)</td><td>\( W_0 \cdot (1 - \tfrac{p}{100})^n \)</td><td class="li">logarithmieren</td></tr>
+      <tr><td class="li">Zu- oder Abnahme um \(p\) %</td><td>\( f(n) = f_0 \cdot q^n, \;\; q = 1 \pm \tfrac{p}{100} \)</td><td>\( q^n = c \Rightarrow n = \tfrac{\ln(c)}{\ln(q)} \)</td></tr>
+      <tr><td class="li">Verdopplung in der Zeit \(T\)</td><td>\( f(t) = f_0 \cdot 2^{t/T} \)</td><td>\( 2^{t/T} = c \Rightarrow t = T \cdot \log_2(c) \)</td></tr>
+      <tr><td class="li">Halbierung in der Zeit \(T\)</td><td>\( f(t) = f_0 \cdot 0.5^{t/T} \)</td><td>\( 0.5^{t/T} = c \Rightarrow t = T \cdot \tfrac{\ln(c)}{\ln(0.5)} \)</td></tr>
     </tbody>
   </table>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Variable im Exponenten → <strong>logarithmieren</strong> (nach Basen-Check und Ausklammern);
-    Variable im Logarithmus → <strong>entlogarithmieren</strong> (nach \(D\)-Check und Zusammenfassen).
-    Beide Wege verlangen die <strong>Kontrolle</strong> — und die Substitution \( u = a^x \) macht aus
-    gemischten Termen eine quadratische Gleichung.</p>
+    <p>Unbekannte im Exponenten: gleiche Basis suchen, sonst <strong>logarithmieren</strong>. Summen zuerst umformen.
+    Unbekannte im Logarithmus: \(D\) notieren, zusammenfassen, <strong>entlogarithmieren</strong>, Kandidaten mit \(D\) vergleichen.</p>
   </div>
 '''
 
@@ -2543,11 +2759,11 @@ I_FORMELAUSZUG = r'''
   <h2>1. Exponentialgleichungen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Exponentenvergleich</td><td>\( a^m = a^n \Rightarrow m = n \)</td></tr>
-      <tr><td class="li">Logarithmieren</td><td>\( a^x = c \Rightarrow x = \dfrac{\ln c}{\ln a} = \log_a c \) (für \( c > 0 \))</td></tr>
-      <tr><td class="li">Summe gleicher Basen</td><td>\( a^{x+1} + a^x = a^x (a + 1) \) — erst ausklammern</td></tr>
+      <tr><td class="li" style="width:35%">Exponentenvergleich</td><td>\( a^m = a^n \Leftrightarrow m = n \) (für \( a > 0,\ a \neq 1 \))</td></tr>
+      <tr><td class="li">Logarithmieren</td><td>\( a^x = c \Leftrightarrow x = \log_a(c) = \dfrac{\ln(c)}{\ln(a)} \) (für \( c > 0 \))</td></tr>
+      <tr><td class="li">Summe gleicher Basen</td><td>\( a^{x+1} + a^x = a^x \cdot (a + 1) \), also zuerst ausklammern</td></tr>
       <tr><td class="li">Substitution</td><td>\( a^{2x} = (a^x)^2 \Rightarrow u = a^x \), nur \( u > 0 \) brauchbar</td></tr>
-      <tr><td class="li">unlösbar</td><td>\( a^x = c \) mit \( c \leq 0 \)</td></tr>
+      <tr><td class="li">keine Lösung</td><td>\( a^x = c \) mit \( c \leq 0 \)</td></tr>
     </tbody>
   </table>
 
@@ -2555,164 +2771,179 @@ I_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Definitionsmenge</td><td class="li">alle Logarithmus-Argumente positiv</td></tr>
-      <tr><td class="li">Entlogarithmieren</td><td>\( \log_a T(x) = c \Rightarrow T(x) = a^c \)</td></tr>
-      <tr><td class="li">Zusammenfassen</td><td>\( \log u + \log v = \log(uv), \quad \log u - \log v = \log\tfrac{u}{v} \)</td></tr>
-      <tr><td class="li">Betrags-Falle</td><td>\( \lg x^2 = 2\lg|x| \) — sonst geht eine Lösung verloren</td></tr>
+      <tr><td class="li">Entlogarithmieren</td><td>\( \log_a(T) = c \Leftrightarrow T = a^c \)</td></tr>
+      <tr><td class="li">Zusammenfassen</td><td>\( \log_a(u) + \log_a(v) = \log_a(u \cdot v) \), \( \log_a(u) - \log_a(v) = \log_a\left(\tfrac{u}{v}\right) \) (für \( u, v > 0 \)); danach Kandidaten mit \(D\) vergleichen</td></tr>
+      <tr><td class="li">Betrags-Falle</td><td>\( \lg(x^2) = 2\lg(|x|) \), sonst geht eine Lösung verloren</td></tr>
     </tbody>
   </table>
 
   <h2>3. Wachstums- und Zerfallsgleichungen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Verdopplungszeit</td><td>\( q^n = 2 \Rightarrow n = \dfrac{\ln 2}{\ln q} \)</td></tr>
-      <tr><td class="li">Halbwertszeit-Modell</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T} \Rightarrow t = T \cdot \dfrac{\ln(N/N_0)}{\ln 0.5} \)</td></tr>
-      <tr><td class="li">Zielwert erreichen</td><td>\( N_0 \cdot q^t = Z \Rightarrow t = \dfrac{\ln(Z/N_0)}{\ln q} \)</td></tr>
+      <tr><td class="li" style="width:35%">Verdopplungszeit</td><td>\( q^n = 2 \Rightarrow n = \dfrac{\ln(2)}{\ln(q)} \)</td></tr>
+      <tr><td class="li">Halbwertszeit-Modell</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T} \Rightarrow t = T \cdot \dfrac{\ln(N/N_0)}{\ln(0.5)} \)</td></tr>
+      <tr><td class="li">Zielwert erreichen</td><td>\( N_0 \cdot q^t = Z \Rightarrow t = \dfrac{\ln(Z/N_0)}{\ln(q)} \)</td></tr>
     </tbody>
   </table>
 '''
 
 I_TDS = (
-    A_TDS_INTRO
+    A_TDS_INTRO.replace('12 Aufgaben', '13 Aufgaben').replace('ca. 45 Minuten', 'ca. 60 Minuten')
+    .replace('Promath. <strong>', 'Promath. Kein Taschenrechner. Lösungen exakt angeben. <strong>')
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussagen und schreibe in die Lücken:</p>
     <div class="lueckentext">
-      Steht die Variable im Exponenten, hilft das <span class="lueck"></span>;<br>
-      steht sie im Logarithmus, das <span class="lueck"></span>.<br>
-      Bei Summen zuerst <span class="lueck"></span>; bei \( a^{2x} \) und \( a^x \)
-      die <span class="lueck"></span> \( u = a^x \).
+      Haben beide Seiten dieselbe Basis, vergleicht man die <span class="lueck"></span>.<br>
+      Vor dem Logarithmieren verwandelt man Summen durch <span class="lueck"></span> in Produkte.<br>
+      Bei Logarithmusgleichungen notiert man zuerst die <span class="lueck"></span>menge.<br>
+      Ein Kandidat ausserhalb dieser Menge heisst <span class="lueck"></span>lösung.
     </div>''')
-    + aufg(2, 'Exponentenvergleich', 1, r'''    <p>Löse durch Exponentenvergleich:</p>
-    <p>(a) \( 2^x = 16 \) &nbsp;&nbsp; (b) \( 3^x = \tfrac{1}{27} \) &nbsp;&nbsp;
-       (c) \( 10^x = 0.0001 \)</p>
+    + aufg(2, 'Exponentenvergleich', 1, r'''    <p>Löse: (a) \( 5^x = 625 \) &nbsp;&nbsp; (b) \( 2^x = \tfrac{1}{8} \) &nbsp;&nbsp;
+       (c) \( 10^{x-1} = 0.01 \)</p>
 ''' + LINS)
-    + aufg(3, 'Lösbar oder nicht?', 1, r'''    <p>Wie viele Lösungen haben die Gleichungen?</p>
-    <p>(a) \( 5^x = 30 \) &nbsp;&nbsp; (b) \( 5^x = -30 \) &nbsp;&nbsp; (c) \( 5^x = 0 \)</p>
-''' + LINS)
+    + aufg(3, 'Zuerst die gleiche Basis', 2, r'''    <p>Löse: (a) \( 25^{x+3} = 125^x \) &nbsp;&nbsp; (b) \( \sqrt[3]{7^x} = \tfrac{1}{7} \)</p>
+''' + LINS4)
+    + aufg(4, 'Lösbar oder nicht?', 2, r'''    <p>Wie viele Lösungen hat die Gleichung? Begründe, ohne sie zu lösen.</p>
+    <p>(a) \( 3^x = 20 \) &nbsp;&nbsp; (b) \( 3^x = -9 \) &nbsp;&nbsp; (c) \( 4 \cdot 6^x = 0 \) &nbsp;&nbsp;
+       (d) \( 2^x - 5 = -3 \)</p>
+''' + LINS4)
     + '  <div class="gruppe-titel">Exponentialgleichungen</div>\n'
-    + aufg(4, 'Logarithmieren', 2, r'''    <p>Löse \( 3^x = 8 \) und \( 4^{y-5} = 100 \) (zwei Dezimalen).</p>
-''' + LINS)
-    + aufg(5, 'Ausklammern', 2, r'''    <p>Löse \( 3^{x+1} + 3^x = 20 \).</p>
-''' + LINS)
-    + aufg(6, 'Substitution', 3, r'''    <p>Löse \( 4^x - 7 \cdot 2^x = 8 \).</p>
-''' + LINS)
-    + aufg(7, 'Substitution mit zwei Lösungen', 3, r'''    <p>Löse \( 3^{2x} + 9 = 10 \cdot 3^x \).</p>
-''' + LINS)
+    + aufg(5, 'Logarithmieren', 2, r'''    <p>Gib die Lösung exakt an und nenne die beiden ganzen Zahlen, zwischen denen sie liegt.</p>
+    <p>(a) \( 7^x = 30 \) &nbsp;&nbsp; (b) \( 2 \cdot 5^{x-3} = 12 \)</p>
+''' + LINS4)
+    + aufg(6, 'Differenz von Potenzen', 2, r'''    <p>Löse \( 3^{x+2} - 3^{x-1} = 78 \).</p>
+''' + LINS4)
+    + aufg(7, 'Zwei verwandte Basen', 3, r'''    <p>Löse \( 4^x - 2 \cdot 2^x = 48 \).</p>
+''' + LINS4)
+    + aufg(8, 'Wie viele Lösungen?', 3, r'''    <p>Löse \( 2 \cdot 4^x + 4 = 9 \cdot 2^x \).</p>
+''' + I_LINS[5])
     + '  <div class="gruppe-titel">Logarithmische Gleichungen</div>\n'
-    + aufg(8, 'Entlogarithmieren', 1, r'''    <p>Bestimme \(x\): (a) \( \lg x = 4 \) &nbsp;&nbsp; (b) \( \ln x = -1 \) &nbsp;&nbsp;
-    (c) \( \lg(x+3) = 2 \)</p>
+    + aufg(9, 'Ein einziger Logarithmus', 1, r'''    <p>Bestimme \(x\): (a) \( \log_3(x) = -2 \) &nbsp;&nbsp; (b) \( \ln(x) = 5 \) &nbsp;&nbsp;
+    (c) \( \log_2(x-6) = 4 \)</p>
 ''' + LINS)
-    + aufg(9, 'Zusammenfassen', 2, r'''    <p>Löse \( \ln z + \ln 2 = 3 \).</p>
+    + aufg(10, 'Zusammenfassen', 2, r'''    <p>Löse \( \log_6(x) + \log_6(4) = 2 \).</p>
 ''' + LINS)
-    + aufg(10, 'Mit Scheinlösung', 3, r'''    <p>Löse \( \log_2 u + \log_2(u-2) = 3 \) inklusive Definitionsmenge und Kontrolle.</p>
-''' + LINS)
+    + aufg(11, 'Definitionsmenge und Probe', 3, r'''    <p>Löse \( \log_3(x-2) + \log_3(x+4) = 3 \). Gib \(D\) an und mach die Probe.</p>
+''' + I_LINS[6])
     + '  <div class="gruppe-titel">Vertiefung</div>\n'
-    + aufg(11, 'Scheinlösung bei lg', 3, r'''    <p>Löse \( \lg(x-3) = 1 - \lg x \). Warum ist einer der Kandidaten keine Lösung?</p>
-''' + LINS)
-    + aufg(12, 'Verlorene Lösung', 3, r'''    <p>Löse \( 3\lg x^2 + 7 = 13 \). Warum liefert der Weg über \( 6\lg x = 6 \) nur die
-    halbe Lösungsmenge?</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Logarithmieren</strong> · <strong>Entlogarithmieren</strong> ·
-    <strong>ausklammern</strong> · <strong>Substitution</strong>.</p>''')
-    + loes(2, r'''    <p>(a) \( x = 4 \) · (b) \( 3^x = 3^{-3} \Rightarrow x = -3 \) ·
-    (c) \( x = -4 \).</p>''')
-    + loes(3, r'''    <p>(a) genau eine (\( x = \log_5 30 \)) · (b) keine · (c) keine —
-    \( 5^x > 0 \) für alle \(x\).</p>''')
-    + loes(4, r'''    <p>\( x = \tfrac{\ln 8}{\ln 3} \approx 1.89 \);
-    \( (y-5)\ln 4 = \ln 100 \Rightarrow y = 5 + \tfrac{\ln 100}{\ln 4} \approx 8.32 \).</p>''')
-    + loes(5, r'''    <p>\( 3^x (3+1) = 20 \Rightarrow 3^x = 5 \Rightarrow x = \log_3 5 \approx 1.46 \).</p>''')
-    + loes(6, r'''    <p>\( u = 2^x \): \( u^2 - 7u - 8 = 0 \Rightarrow u = 8 \) (\( u = -1 \) entfällt)
-    \( \Rightarrow x = 3 \).</p>''')
-    + loes(7, r'''    <p>\( u = 3^x \): \( u^2 - 10u + 9 = 0 \Rightarrow u = 1, 9 \Rightarrow
-    L = \{0;\ 2\} \).</p>''')
-    + loes(8, r'''    <p>(a) \( x = 10^4 \) · (b) \( x = e^{-1} \approx 0.37 \) ·
-    (c) \( x = 100 - 3 = 97 \).</p>''')
-    + loes(9, r'''    <p>\( \ln 2z = 3 \Rightarrow 2z = e^3 \Rightarrow z = \tfrac{e^3}{2} \approx 10.04 \).</p>''')
-    + loes(10, r'''    <p>\( D: u > 2 \). \( u(u-2) = 8 \Rightarrow (u-4)(u+2) = 0 \) —
-    \( u = -2 \notin D \) (Scheinlösung), \( u = 4 \): Kontrolle \( 2 + 1 = 3 \) ✓.
-    \( L = \{4\} \).</p>''')
-    + loes(11, r'''    <p>\( D: x > 3 \). \( x(x-3) = 10 \Rightarrow (x-5)(x+2) = 0 \). \( x = -2 \)
-    verletzt \(D\) (\( \lg(-2) \) existiert nicht) — Scheinlösung. \( L = \{5\} \).</p>''')
-    + loes(12, r'''    <p>\( \lg x^2 = 2 \Rightarrow x^2 = 100 \Rightarrow L = \{-10;\ 10\} \).
-    Der Weg \( 6\lg x = 6 \) setzt stillschweigend \( x > 0 \) voraus (korrekt wäre
-    \( 2\lg|x| \)) und verliert \( x = -10 \).</p>''')
+    + aufg(12, 'Logarithmen auf beiden Seiten', 3, r'''    <p>Löse: (a) \( 2\lg(x) = \lg(x+12) \) &nbsp;&nbsp; (b) \( \log_3(x+6) = 1 + \log_3(x-2) \)</p>
+''' + I_LINS[6])
+    + aufg(13, 'Verlorene Lösung', 3, r'''    <p>Löse \( \log_2(x^2) = 6 \). Warum liefert der Weg über \( 2\log_2(x) = 6 \) nur einen Teil der
+    Lösungsmenge?</p>
+''' + LINS4)
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p><strong>Exponenten</strong>; <strong>Ausklammern</strong>; <strong>Definitions</strong>(menge);
+    <strong>Schein</strong>(lösung).</p>''')
+    + loes(2, r'''    <p>(a) \( 625 = 5^4 \), also \( x = 4 \). (b) \( \tfrac{1}{8} = 2^{-3} \), also \( x = -3 \).
+    (c) \( x - 1 = -2 \), also \( x = -1 \).</p>''')
+    + loes(3, r'''    <p>(a) \( 5^{2(x+3)} = 5^{3x} \), also \( 2x + 6 = 3x \) und \( x = 6 \).</p>
+    <p>(b) \( 7^{x/3} = 7^{-1} \), also \( \tfrac{x}{3} = -1 \) und \( x = -3 \).</p>''')
+    + loes(4, r'''    <p>Es ist immer \( a^x > 0 \), und jeder positive Wert kommt genau einmal vor. (a) Genau eine, denn \( 20 > 0 \).
+    (b) Keine, denn \( -9 < 0 \). (c) Keine, denn \( 6^x \) ist nie null. (d) Genau eine, denn umgeformt steht da \( 2^x = 2 \).</p>''')
+    + loes(5, r'''    <p>(a) \( x = \log_7(30) \). Sie liegt zwischen \(1\) und \(2\), denn \( 7^1 = 7 \) und \( 7^2 = 49 \).</p>
+    <p>(b) \( 5^{x-3} = 6 \), also \( x = 3 + \log_5(6) \). Sie liegt zwischen \(4\) und \(5\), denn \( \log_5(6) \) liegt zwischen \(1\) und \(2\).</p>''')
+    + loes(6, r'''    <p>\( 3^{x-1} \) ausklammern: \( 3^{x-1} \cdot (27 - 1) = 78 \), also \( 3^{x-1} = 3 \) und \( x = 2 \).
+    Probe: \( 81 - 3 = 78 \) ✓. \( L = \{2\} \).</p>''')
+    + loes(7, r'''    <p>Mit \( u = 2^x \) ist \( 4^x = u^2 \): \( u^2 - 2u - 48 = 0 \), also \( (u-8)(u+6) = 0 \).
+    \( u = -6 \) fällt weg, denn \( 2^x > 0 \). Aus \( 2^x = 8 \) folgt \( x = 3 \). \( L = \{3\} \).</p>''')
+    + loes(8, r'''    <p>Mit \( u = 2^x \): \( 2u^2 - 9u + 4 = 0 \), also \( (2u - 1)(u - 4) = 0 \).
+    \( 2^x = \tfrac{1}{2} \) gibt \( x = -1 \), \( 2^x = 4 \) gibt \( x = 2 \). \( L = \{-1;\ 2\} \).</p>''')
+    + loes(9, r'''    <p>(a) \( x = 3^{-2} = \tfrac{1}{9} \). (b) \( x = e^5 \). (c) \( x - 6 = 2^4 = 16 \), also \( x = 22 \).</p>''')
+    + loes(10, r'''    <p>\( D = \;]0;\, +\infty[ \). \( \log_6(4x) = 2 \), also \( 4x = 36 \) und \( x = 9 \). \( L = \{9\} \).</p>''')
+    + loes(11, r'''    <p>\( x - 2 > 0 \) und \( x + 4 > 0 \), also \( D = \;]2;\, +\infty[ \). Zusammenfassen: \( (x-2)(x+4) = 3^3 \),
+    also \( x^2 + 2x - 35 = 0 \) und \( (x-5)(x+7) = 0 \).</p>
+    <p>\( -7 \) liegt nicht in \(D\) (Scheinlösung). Probe mit \(5\): \( \log_3(3) + \log_3(9) = 1 + 2 = 3 \) ✓. \( L = \{5\} \).</p>''')
+    + loes(12, r'''    <p>(a) \( D = \;]0;\, +\infty[ \). \( \lg(x^2) = \lg(x+12) \), also \( x^2 - x - 12 = 0 \) und \( (x-4)(x+3) = 0 \).
+    \( -3 \) liegt nicht in \(D\). \( L = \{4\} \).</p>
+    <p>(b) \( D = \;]2;\, +\infty[ \). Mit \( 1 = \log_3(3) \): \( x + 6 = 3(x-2) \), also \( x = 6 \). \( L = \{6\} \).</p>''')
+    + loes(13, r'''    <p>\( x^2 = 2^6 = 64 \), also \( L = \{-8;\ 8\} \). \( 2\log_2(x) \) ist nur für \( x > 0 \) definiert,
+    darum geht \( -8 \) verloren. Richtig ist \( \log_2(x^2) = 2\log_2(|x|) \).</p>''')
 )
 
 I_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Exakt lösen (Logarithmus), dann runden.</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Gleichung aufstellen, exakt lösen
+    (Logarithmus), dann runden und das Ergebnis deuten. Die Musterlösungen folgen am Ende des Dokuments.
+    <strong>Hilfsmittel:</strong> Formelsammlung und Taschenrechner.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Finanzmathematik</td><td>Zinseszins</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Biologie</td><td>Algen im See</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Wirtschaft</td><td>Wertverlust eines Autos</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Physik</td><td>Radioaktiver Zerfall</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Meteorologie</td><td>Barometrische Höhenformel</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Alltag / Physik</td><td>Kaffee-Abkühlung</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Energie</td><td>Stromverbrauch senken</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Optik</td><td>Licht durch Glasscheiben</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Finanzen</td><td>Zwei Konten</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Physik</td><td>Halbwertszeit aus einer Messung</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Raumfahrt</td><td>Raketenstart</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Werkstatt</td><td>Werkstück aus dem Ofen</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Zinseszins', 2, r'''    <p>Ein Kapital von \( 22\,000 \) CHF wird zu \(4.5\) % angelegt: \( K(n) = 22\,000 \cdot 1.045^n \).</p>
-    <p>(a) Auf welchen Betrag wächst es in \(6\) Jahren?</p>
-    <p>(b) Nach wie vielen Jahren erreicht es \( 30\,000 \) CHF?</p>
-    <p>(c) Nach wie vielen Jahren hat es sich verdoppelt?</p>
-''' + LINS4, tag='Finanzmathematik')
-    + aufg(2, 'Algen im See', 2, r'''    <p>Ein See ist zu \(2.5\) % mit Algen bedeckt; die Fläche verdoppelt sich alle \(4\) Tage:
-    \( A(t) = 2.5 \cdot 2^{t/4} \) (in %).</p>
-    <p>(a) Welcher Anteil ist nach \(20\) Tagen bedeckt?</p>
-    <p>(b) Wann ist der See zur Hälfte bedeckt?</p>
-    <p>(c) Wann vollständig?</p>
-''' + LINS4, tag='Biologie')
-    + aufg(3, 'Wertverlust eines Autos', 2, r'''    <p>Neupreis \( 32\,000 \) CHF, Wertverlust \(22\) % pro Jahr: \( W(n) = 32\,000 \cdot 0.78^n \).</p>
-    <p>(a) Wie viel ist das Auto nach \(6\) Jahren wert?</p>
-    <p>(b) Nach wie vielen Jahren ist es noch die Hälfte wert?</p>
-    <p>(c) Skizziere den Verlauf über \(10\) Jahre.</p>
-''' + LINS4, tag='Wirtschaft')
-    + aufg(4, 'Radioaktiver Zerfall', 3, r'''    <p>Ein radioaktiver Stoff hat die Halbwertszeit \(5\) Tage: \( N(t) = N_0 \cdot 0.5^{t/5} \).</p>
-    <p>(a) Welcher Anteil ist nach \(10\) Tagen noch vorhanden?</p>
-    <p>(b) Nach wie vielen Tagen ist noch ein Zehntel vorhanden?</p>
-    <p>(c) Warum genügt «zweimal die Halbwertszeit» nicht für ein Viertel → ein Zehntel?</p>
-''' + LINS4, tag='Physik')
-    + aufg(5, 'Barometrische Höhenformel', 3, r'''    <p>Näherungsweise gilt \( p(h) = 1013 \cdot 0.5^{\,h/5500} \) (Druck in hPa, Höhe in m).</p>
-    <p>(a) Berechne den Luftdruck in Bern (\(542\) m) und auf dem Jungfraujoch (\(3471\) m).</p>
-    <p>(b) In welcher Höhe beträgt der Druck noch \(500\) hPa? (Logarithmieren!)</p>
-''' + LINS4, tag='Meteorologie')
-    + aufg(6, 'Kaffee-Abkühlung', 3, r'''    <p>Ein Kaffee kühlt gegen die Raumtemperatur ab: \( T(t) = 20 + 70 \cdot 0.9^t \)
-    (\(T\) in °C, \(t\) in min).</p>
-    <p>(a) Wie heiss ist der Kaffee zu Beginn und nach \(5\) Minuten?</p>
-    <p>(b) Wann erreicht er trinkbare \(40\) °C? (Erst \(0.9^t\) isolieren!)</p>
-    <p>(c) Warum darf man hier nicht sofort logarithmieren?</p>
-''' + LINS4, tag='Alltag / Physik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( 22\,000 \cdot 1.045^6 \approx 28\,650 \) CHF.</p>
-    <p>(b) \( 1.045^n = \tfrac{30}{22} \Rightarrow n = \tfrac{\ln(30/22)}{\ln 1.045} \approx 7.0 \) Jahre.</p>
-    <p>(c) \( n = \tfrac{\ln 2}{\ln 1.045} \approx 15.7 \) Jahre.</p>''')
-    + loes(2, r'''    <p>(a) \( 2.5 \cdot 2^5 = 80 \) %.</p>
-    <p>(b) \( 2^{t/4} = 20 \Rightarrow t = 4\log_2 20 \approx 17.3 \) Tage.</p>
-    <p>(c) \( 2^{t/4} = 40 \Rightarrow t = 4\log_2 40 \approx 21.3 \) Tage.</p>''')
-    + loes(3, r'''    <p>(a) \( 32\,000 \cdot 0.78^6 \approx 7206 \) CHF.</p>
-    <p>(b) \( 0.78^n = 0.5 \Rightarrow n = \tfrac{\ln 0.5}{\ln 0.78} \approx 2.8 \) Jahre.</p>
-    <p>(c) Fallende Exponentialkurve mit Asymptote \( W = 0 \).</p>''')
-    + loes(4, r'''    <p>(a) \( 0.5^2 = 0.25 \) — ein Viertel.</p>
-    <p>(b) \( 0.5^{t/5} = 0.1 \Rightarrow t = 5 \cdot \tfrac{\ln 0.1}{\ln 0.5} \approx 16.6 \) Tage.</p>
-    <p>(c) Zwei Halbwertszeiten geben den Faktor \( \tfrac{1}{4} \), nicht \( \tfrac{1}{10} \) —
-    exponentieller Zerfall rechnet multiplikativ.</p>''')
-    + loes(5, r'''    <p>(a) Bern: \( 1013 \cdot 0.5^{542/5500} \approx 946 \) hPa; Jungfraujoch:
-    \( \approx 654 \) hPa.</p>
-    <p>(b) \( 0.5^{h/5500} = \tfrac{500}{1013} \Rightarrow h = 5500 \cdot
-    \tfrac{\ln(500/1013)}{\ln 0.5} \approx 5600 \) m.</p>''')
-    + loes(6, r'''    <p>(a) \( T(0) = 90 \) °C; \( T(5) = 20 + 70 \cdot 0.9^5 \approx 61.3 \) °C.</p>
-    <p>(b) \( 70 \cdot 0.9^t = 20 \Rightarrow 0.9^t = \tfrac{2}{7} \Rightarrow
-    t = \tfrac{\ln(2/7)}{\ln 0.9} \approx 11.9 \) min.</p>
-    <p>(c) Links steht die Summe \( 20 + 70 \cdot 0.9^t \) — Logarithmieren einer Summe
-    ist nicht zerlegbar. Erst die Potenz isolieren.</p>''')
+    + aufg(1, 'Stromverbrauch senken', 2, r'''    <p>Ein Betrieb braucht \(480\) MWh Strom pro Jahr. Er will den Verbrauch jedes Jahr um \(6\) % gegenüber dem Vorjahr senken.</p>
+    <p>(a) Schreibe den Verbrauch nach \(n\) Jahren als Term. Wie gross ist er nach \(5\) Jahren?</p>
+    <p>(b) Nach wie vielen ganzen Jahren liegt er zum ersten Mal unter \(300\) MWh?</p>
+    <p>(c) Um wie viele Prozent müsste der Verbrauch jährlich sinken, damit \(300\) MWh schon nach \(5\) Jahren erreicht sind?
+    Warum ist das keine Exponentialgleichung?</p>
+''' + I_LINS[6], tag='Energie')
+    + aufg(2, 'Licht durch Glasscheiben', 2, r'''    <p>Eine getönte Glasscheibe lässt \(80\) % des Lichts durch. Mehrere Scheiben stehen hintereinander.</p>
+    <p>(a) Welcher Anteil des Lichts kommt durch \(3\) Scheiben?</p>
+    <p>(b) Wie viele Scheiben braucht es, damit weniger als \(10\) % durchkommen? Löse zuerst die Gleichung.</p>
+    <p>(c) Kommt bei genügend vielen Scheiben gar kein Licht mehr durch? Antworte für das Modell.</p>
+''' + I_LINS[5], tag='Optik')
+    + aufg(3, 'Zwei Konten', 2, r'''    <p>Auf Konto A liegen \( 12\,000 \) CHF zu \(1.5\) % Jahreszins, auf Konto B \( 10\,000 \) CHF zu \(3\) %. Der Zins wird
+    jeweils am Jahresende gutgeschrieben.</p>
+    <p>(a) Schreibe beide Guthaben nach \(n\) Jahren als Term.</p>
+    <p>(b) Setze sie gleich und löse nach \(n\) auf.</p>
+    <p>(c) Nach wie vielen ganzen Jahren liegt auf Konto B zum ersten Mal mehr? Rechne mit beiden Guthaben nach.</p>
+''' + I_LINS[7], tag='Finanzen')
+    + aufg(4, 'Halbwertszeit aus einer Messung', 3, r'''    <p>Die Aktivität einer radioaktiven Probe sinkt in \(12\) Stunden von \(640\) Bq auf \(150\) Bq. Es gilt
+    \( A(t) = 640 \cdot 0.5^{\,t/T} \) mit der unbekannten Halbwertszeit \(T\) (\(t\) und \(T\) in Stunden).</p>
+    <p>(a) Schätze zuerst: Liegt \(T\) unter oder über \(6\) Stunden? Begründe.</p>
+    <p>(b) Berechne \(T\).</p>
+    <p>(c) Nach welcher Zeit ist noch \(1\) % der anfänglichen Aktivität übrig?</p>
+''' + I_LINS[7], tag='Physik')
+    + aufg(5, 'Raketenstart', 3, r'''    <p>Eine Rakete hat am Start die Masse \(m_0\) (mit Treibstoff) und am Schluss die Masse \(m\) (ohne Treibstoff). Ohne Schwerkraft und
+    Luftwiderstand erreicht sie die Geschwindigkeit \( v = 3.0 \cdot \ln\left(\tfrac{m_0}{m}\right) \), mit \(v\) in km/s.</p>
+    <p>(a) Wie schnell wird sie, wenn \(m_0\) zehnmal so gross ist wie \(m\)?</p>
+    <p>(b) Für eine Umlaufbahn braucht es \(7.8\) km/s. Wie gross muss das Verhältnis \( \tfrac{m_0}{m} \) sein?</p>
+    <p>(c) Die Rakete wiegt am Start \(500\) t. Welche Masse erreicht die Umlaufbahn?</p>
+    <p>(d) Wie viel Geschwindigkeit bringt es, wenn man das Verhältnis \( \tfrac{m_0}{m} \) verdoppelt?</p>
+''' + I_LINS[7], tag='Raumfahrt')
+    + aufg(6, 'Werkstück aus dem Ofen', 3, r'''    <p>Ein Werkstück kühlt in einer Halle ab: \( \vartheta(t) = 20 + 180 \cdot 0.95^t \) (\( \vartheta \) in °C, \(t\) in min).</p>
+    <p>(a) Wie heiss ist es am Anfang und nach \(10\) Minuten? Wie warm ist es in der Halle?</p>
+    <p>(b) Ab \(50\) °C darf man es anfassen. Nach wie vielen Minuten ist es so weit?</p>
+    <p>(c) Tim rechnet bei (b) so: «\( \ln(20) + \ln(180) + t \cdot \ln(0.95) = \ln(50) \)». Was ist falsch?</p>
+    <p>(d) Begründe mit einer Gleichung, warum das Werkstück im Modell nie genau \(20\) °C erreicht.</p>
+''' + I_LINS[7], tag='Werkstatt')
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) \( V(n) = 480 \cdot 0.94^n \) (in MWh), \( V(5) \approx 352 \) MWh.</p>
+    <p>(b) \( 0.94^n = \tfrac{300}{480} = 0.625 \), also \( n = \tfrac{\ln(0.625)}{\ln(0.94)} \approx 7.6 \). Nach \(8\) Jahren
+    (\( V(8) \approx 293 \) MWh).</p>
+    <p>(c) \( 480 \cdot q^5 = 300 \), also \( q = \sqrt[5]{0.625} \approx 0.910 \). Nötig sind jährlich rund \(9\) %.
+    Die Unbekannte steht in der Basis: Potenzgleichung.</p>''')
+    + loes(2, r'''    <p>(a) \( 0.8^3 = 0.512 \), also rund \(51\) %.</p>
+    <p>(b) \( 0.8^n = 0.1 \), also \( n = \tfrac{\ln(0.1)}{\ln(0.8)} \approx 10.3 \). Es braucht \(11\) Scheiben
+    (\( 0.8^{10} \approx 10.7 \) %, \( 0.8^{11} \approx 8.6 \) %).</p>
+    <p>(c) Nein, \( 0.8^n = 0 \) hat keine Lösung. Der Anteil wird beliebig klein, aber nie null.</p>''')
+    + loes(3, r'''    <p>(a) \( A(n) = 12\,000 \cdot 1.015^n \), \( B(n) = 10\,000 \cdot 1.03^n \).</p>
+    <p>(b) Durch \( 10\,000 \) und \( 1.015^n \) teilen: \( \left(\tfrac{1.03}{1.015}\right)^n = 1.2 \), also
+    \( n = \tfrac{\ln(1.2)}{\ln(1.03) - \ln(1.015)} \approx 12.4 \).</p>
+    <p>(c) Nach \(13\) Jahren. In CHF: \( A(12) \approx 14\,347 &gt; B(12) \approx 14\,258 \), \( A(13) \approx 14\,563 &lt; B(13) \approx 14\,685 \).</p>''')
+    + loes(4, r'''    <p>(a) Unter \(6\) Stunden: Bei \( T = 6 \) h wären nach \(12\) h noch \( 640 : 4 = 160 \) Bq da, gemessen sind weniger.</p>
+    <p>(b) \( 0.5^{12/T} = \tfrac{150}{640} \), logarithmieren: \( \tfrac{12}{T} \cdot \ln(0.5) = \ln\left(\tfrac{150}{640}\right) \), also
+    \( T = \tfrac{12 \cdot \ln(0.5)}{\ln(150/640)} \approx 5.73 \) h.</p>
+    <p>(c) \( 0.5^{t/T} = 0.01 \), also \( t = T \cdot \tfrac{\ln(0.01)}{\ln(0.5)} \approx 38.1 \) h.</p>''')
+    + loes(5, r'''    <p>(a) \( v = 3.0 \cdot \ln(10) \approx 6.9 \) km/s.</p>
+    <p>(b) \( \ln\left(\tfrac{m_0}{m}\right) = \tfrac{7.8}{3.0} = 2.6 \), entlogarithmieren: \( \tfrac{m_0}{m} = e^{2.6} \approx 13.5 \).</p>
+    <p>(c) \( m = \tfrac{500}{e^{2.6}} \approx 37 \) t, also nur rund \(7\) % der Startmasse.</p>
+    <p>(d) \( 3.0 \cdot \ln(2) \approx 2.1 \) km/s, unabhängig vom bisherigen Verhältnis.</p>''')
+    + loes(6, r'''    <p>(a) \( \vartheta(0) = 200 \) °C, \( \vartheta(10) \approx 128 \) °C. In der Halle sind es \(20\) °C.</p>
+    <p>(b) \( 180 \cdot 0.95^t = 30 \), also \( 0.95^t = \tfrac{1}{6} \) und \( t = \tfrac{\ln(1/6)}{\ln(0.95)} \approx 34.9 \) min.</p>
+    <p>(c) Der Logarithmus einer Summe ist nicht die Summe der Logarithmen. Zuerst \(20\) subtrahieren.</p>
+    <p>(d) \( 20 + 180 \cdot 0.95^t = 20 \) führt auf \( 0.95^t = 0 \). Das hat keine Lösung, denn eine Potenz mit positiver Basis ist nie null.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════

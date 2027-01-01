@@ -30,47 +30,46 @@ MathJax = {
     <h1>Handout — Theorie</h1>
   </header>
 
-
   <h2>1. Exponentialgleichungen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Definition und Verfahren</div>
-    <p>Die Lösungsvariable steht <strong>im Exponenten</strong>. Werkzeuge:
-    (1) gleiche Basis → <strong>Exponentenvergleich</strong> \( a^m = a^n \Rightarrow m = n \) ·
-    (2) sonst <strong>logarithmieren</strong>: \( \log_a u^x = x \log_a u \) holt die Variable herunter ·
-    (3) Summen gleicher Basen erst <strong>ausklammern</strong> ·
-    (4) \( a^{2x} \) und \( a^x \) gemischt: <strong>Substitution</strong> \( u = a^x \).</p>
+    <p>Die Lösungsvariable steht <strong>im Exponenten</strong>. Werkzeuge:<br>
+    (1) Gleiche Basis möglich: <strong>Exponentenvergleich</strong> \( a^m = a^n \Leftrightarrow m = n \) (\( a > 0,\ a \neq 1 \)).<br>
+    (2) Sonst die Potenz allein stellen und <strong>logarithmieren</strong>: \( \log_a(u^x) = x \cdot \log_a(u) \).<br>
+    (3) Summen von Potenzen zuerst <strong>ausklammern</strong>, zum Beispiel \( a^{x+1} + a^x = a^x \cdot (a + 1) \).<br>
+    (4) \( a^{2x} \) und \( a^x \) gemischt: <strong>Substitution</strong> \( u = a^x \). Nur \( u > 0 \) ist brauchbar.</p>
   </div>
-  <p><strong>Nie logarithmieren, wenn eine Summe dasteht:</strong> \( \log_a(u^x + v) \) lässt sich
-  nicht zerlegen. Und \( a^x = c \) mit \( c \leq 0 \) ist unlösbar (\( a^x > 0 \)).</p>
+  <p><strong>Summen nicht logarithmieren:</strong> \( \ln(2^x + 6) \) ist nicht \( \ln(2^x) + \ln(6) \).</p>
+  <p><strong>Anzahl Lösungen:</strong> \( a^x = c \) hat für \( c > 0 \) genau eine Lösung, \( x = \log_a(c) = \frac{\ln(c)}{\ln(a)} \),
+  für \( c \leq 0 \) keine.</p>
 
   <h2>2. Logarithmische Gleichungen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Definition und Verfahren</div>
-    <p>Die Lösungsvariable steht <strong>im Argument von Logarithmen</strong>. Verfahren:
-    (1) <strong>Definitionsmenge</strong>: alle Argumente positiv ·
-    (2) mit den Logarithmengesetzen zu je einem Term <strong>zusammenfassen</strong> ·
-    (3) <strong>entlogarithmieren</strong> (potenzieren mit der Basis) ·
-    (4) lösen und <strong>kontrollieren</strong> — Scheinlösungen möglich.</p>
+    <p>Die Lösungsvariable steht <strong>im Argument von Logarithmen</strong>. Verfahren:<br>
+    (1) <strong>Definitionsmenge</strong> \(D\): Alle Argumente müssen positiv sein.<br>
+    (2) Jede Seite zu einem Logarithmus <strong>zusammenfassen</strong>. Auch eine Zahl lässt sich so schreiben: \( c = \log_a(a^c) \).<br>
+    (3) <strong>Entlogarithmieren</strong>: Aus \( \log_a(T) = c \) wird \( T = a^c \), aus \( \log_a(T_1) = \log_a(T_2) \) wird \( T_1 = T_2 \).<br>
+    (4) Lösen und jeden Kandidaten mit \(D\) <strong>vergleichen</strong>.</p>
   </div>
-  <p>Vorsicht in beide Richtungen: Entlogarithmieren kann Scheinlösungen erzeugen; die Umformung
-  \( \lg x^2 = 2\lg x \) (statt \( 2\lg|x| \)) kann Lösungen <strong>verlieren</strong>.</p>
+  <p><strong>Scheinlösungen</strong> entstehen beim Zusammenfassen: \( \log_a(T_1 \cdot T_2) \) ist auch dann definiert, wenn \(T_1\) und \(T_2\)
+  beide negativ sind. Steht nur ein einziger Logarithmus da, ist \( \log_a(T) = c \Leftrightarrow T = a^c \) eine Äquivalenzumformung.</p>
+  <p><strong>Lösungen gehen verloren</strong>, wenn man \( \lg(x^2) \) durch \( 2\lg(x) \) ersetzt. Richtig ist \( \lg(x^2) = 2\lg(|x|) \).</p>
 
   <h2>3. Typische Anwendungen</h2>
   <table class="ftb-tabelle">
-    <thead><tr><th>Prozess</th><th>Modell</th><th>«Wann?»-Gleichung</th></tr></thead>
+    <thead><tr><th>Prozess</th><th>Modell (Startwert \(f_0\))</th><th>\(c\) = Ziel : Start</th></tr></thead>
     <tbody>
-      <tr><td class="li">Zinseszins</td><td>\( K_0 \cdot q^n \)</td><td>\( q^n = c \Rightarrow n = \ln c / \ln q \)</td></tr>
-      <tr><td class="li">Verdopplung alle \(T\)</td><td>\( N_0 \cdot 2^{t/T} \)</td><td>\( 2^{t/T} = c \Rightarrow t = T \log_2 c \)</td></tr>
-      <tr><td class="li">Zerfall um \(p\,\%\)</td><td>\( W_0 \cdot (1 - \tfrac{p}{100})^n \)</td><td class="li">logarithmieren</td></tr>
+      <tr><td class="li">Zu- oder Abnahme um \(p\) %</td><td>\( f(n) = f_0 \cdot q^n, \;\; q = 1 \pm \tfrac{p}{100} \)</td><td>\( q^n = c \Rightarrow n = \tfrac{\ln(c)}{\ln(q)} \)</td></tr>
+      <tr><td class="li">Verdopplung in der Zeit \(T\)</td><td>\( f(t) = f_0 \cdot 2^{t/T} \)</td><td>\( 2^{t/T} = c \Rightarrow t = T \cdot \log_2(c) \)</td></tr>
+      <tr><td class="li">Halbierung in der Zeit \(T\)</td><td>\( f(t) = f_0 \cdot 0.5^{t/T} \)</td><td>\( 0.5^{t/T} = c \Rightarrow t = T \cdot \tfrac{\ln(c)}{\ln(0.5)} \)</td></tr>
     </tbody>
   </table>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Variable im Exponenten → <strong>logarithmieren</strong> (nach Basen-Check und Ausklammern);
-    Variable im Logarithmus → <strong>entlogarithmieren</strong> (nach \(D\)-Check und Zusammenfassen).
-    Beide Wege verlangen die <strong>Kontrolle</strong> — und die Substitution \( u = a^x \) macht aus
-    gemischten Termen eine quadratische Gleichung.</p>
+    <p>Unbekannte im Exponenten: gleiche Basis suchen, sonst <strong>logarithmieren</strong>. Summen zuerst umformen.
+    Unbekannte im Logarithmus: \(D\) notieren, zusammenfassen, <strong>entlogarithmieren</strong>, Kandidaten mit \(D\) vergleichen.</p>
   </div>
 
   <footer class="doc-fuss">
