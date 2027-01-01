@@ -26,10 +26,11 @@ async function oeffne(clip, vw, vh, touch) {
   // zur Frage j springen: an der Zeitleiste kurz vor ihren Zeitpunkt
   const zu = async j => {
     // Frage 1 steht gleich am Anfang offen und sperrt die Zeitleiste: erst beantworten (sonst hängt der Sprung vom Zufall ab)
-    if (j > 0 && F.t[0] <= 2.5) {
-      const offen = await fr.waitForFunction(() => document.getElementById('frage').style.display === 'block' && FRAGEN[0].typ !== 'klick'
+    if (F.t[0] <= 2.5) {
+      const offen = await fr.waitForFunction(() => document.getElementById('frage').style.display === 'block'
         && document.querySelector('#frage .fr-text').textContent.startsWith(FRAGEN[0].text.slice(0, 12)), null, { timeout: 2500 }).then(() => true, () => false);
-      if (offen) {
+      if (offen && j === 0) return;                                  // die verlangte Frage ist schon gestellt
+      if (offen && await fr.evaluate(() => FRAGEN[0].typ !== 'klick')) {
         await fr.evaluate(() => document.querySelectorAll('#frage .fr-knoepfe button')[FRAGEN[0].richtig].click());
         await fr.waitForFunction(() => document.getElementById('frage').style.display !== 'block', null, { timeout: 8000 });
       }
@@ -55,7 +56,8 @@ async function messeKasten(fr) {
     const k = document.getElementById('frage'), st = document.getElementById('stage').getBoundingClientRect(), r = k.getBoundingClientRect(), aus = [];
     if (!k.classList.contains('fr-schmal') && (r.left < st.left - 1 || r.right > st.right + 1 || r.top < st.top - 1 || r.bottom > st.bottom + 1))   // schmal: ausserhalb der Bühne, misst pruef-fragen K2
       aus.push(`Kasten ${Math.round(r.left - st.left)},${Math.round(r.top - st.top)} bis ${Math.round(r.right - st.left)},${Math.round(r.bottom - st.top)} ragt aus der Bühne ${Math.round(st.width)}×${Math.round(st.height)}`);
-    if (k.scrollHeight > k.clientHeight + 1 || k.scrollWidth > k.clientWidth + 1) aus.push(`Kasten schneidet ab (${k.scrollWidth}×${k.scrollHeight} in ${k.clientWidth}×${k.clientHeight})`);
+    if (k.scrollHeight > k.clientHeight + 1 && getComputedStyle(k).overflowY !== 'auto' ||   // am Handy ist der Kasten rollbar (wie pruef-fragen K2)
+        k.scrollWidth > k.clientWidth + 1) aus.push(`Kasten schneidet ab (${k.scrollWidth}×${k.scrollHeight} in ${k.clientWidth}×${k.clientHeight})`);
     k.querySelectorAll('button, .fr-text, .fr-rueck').forEach(e => { const q = e.getBoundingClientRect(); if (!q.width) return;
       if (q.left < r.left - 1 || q.right > r.right + 1 || q.top < r.top - 1 || q.bottom > r.bottom + 1) aus.push(`«${e.textContent.slice(0, 30)}» ragt aus dem Kasten`);
       if (e.scrollWidth > e.clientWidth + 1) aus.push(`«${e.textContent.slice(0, 30)}» ist abgeschnitten`); });
@@ -67,6 +69,8 @@ async function messeKasten(fr) {
 const bildDa = L => L.fr.waitForFunction(() => [...document.querySelectorAll('.l')].some(l => +l.style.opacity > 0.5 && l.querySelector('[data-fenster]')), null, { timeout: 8000 });
 
 // Bildschirmort eines Datenpunkts der Klickfrage k (Ziel, Falle oder freier Punkt), dazu Toleranz und Texte
+// Schmale Bühne: Der Kasten liegt über dem Bild, zuerst «Bild zeigen» (seit 28.12.2026)
+const bildFrei = async L => { await L.fr.evaluate(() => { if (document.getElementById('frage').classList.contains('fr-schmal')) document.querySelector('#frage .fr-bild').click(); }); await L.p.waitForTimeout(150); };
 const ort = (L, k, wo) => L.fr.evaluate(([k, wo]) => { const F = FRAGEN[k];
       const Lg = [...document.querySelectorAll('.l')].find(l => +l.style.opacity > 0.5 && l.querySelector('[data-fenster]'));
       const svg = Lg.querySelector('svg'), [x0, x1, y0, y1, bb, h, rd] = Lg.querySelector('[data-fenster]').dataset.fenster.split(',').map(Number), r = svg.getBoundingClientRect();
@@ -92,6 +96,7 @@ for (const name of NAMEN) for (const [vw, vh, touch] of [[1600, 1000, false], [3
       if (j === L.F.klick) {
         // weit daneben tippen: Rückmeldung mit «Weiter» ist der grösste Kasten dieser Frage
         await bildDa(L);
+        await bildFrei(L);
         const o = await ort(L, j, { falle: 0 }), r0 = await L.el.boundingBox();
         if (touch) await L.p.touchscreen.tap(r0.x + o.cx, r0.y + o.cy); else await L.p.mouse.click(r0.x + o.cx, r0.y + o.cy);
       } else {
@@ -114,9 +119,7 @@ for (const name of NAMEN) for (const [vw, vh, touch] of [[1600, 1000, false], [3
     if (k < 0) { console.log(`FALSCH ${name}: keine Klickfrage`); falsch++; await L.ctx.close(); return null; }
     await L.zu(k); await L.sichtbar(); await L.p.waitForTimeout(250);
     await bildDa(L);
-    // Schmale Bühne: Der Kasten liegt über dem Bild, zuerst «Bild zeigen» (seit 28.12.2026)
-    await L.fr.evaluate(() => { if (document.getElementById('frage').classList.contains('fr-schmal')) document.querySelector('#frage .fr-bild').click(); });
-    await L.p.waitForTimeout(150);
+    await bildFrei(L);
     const o = await ort(L, k, wo);
     const r0 = await L.el.boundingBox();
     if (touch) await L.p.touchscreen.tap(r0.x + o.cx, r0.y + o.cy); else await L.p.mouse.click(r0.x + o.cx, r0.y + o.cy);
