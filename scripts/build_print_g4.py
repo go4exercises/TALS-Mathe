@@ -1482,7 +1482,7 @@ SPECS = [
     (G4_3, 'handout',           'Handout',           'Handout — Theorie',           '',                                                                              G4_3_HANDOUT, ''),
     (G4_3, 'formelauszug',      'Formelauszug',      'Formelauszug',                '',                                                                              G4_3_FORMELAUSZUG, FORMELAUSZUG_EXTRA_STYLE),
     (G4_3, 'teste-dich-selbst', 'Teste dich selbst', 'Teste dich selbst',           '15 Grundlagenaufgaben mit Lösungen. Erst rechnen, dann nachschauen.',           G4_3_TESTE, ''),
-    (G4_3, 'aufgabenserie',     'Aufgabenserie',     'Aufgabenserie — Anwendungen', 'Sechs Anwendungsaufgaben aus Praxis und Tabellenkalkulation. Mit Lösungen.',   G4_3_AUFGABEN, ''),
+    (G4_3, 'aufgabenserie',     'Aufgabenserie',     'Anwendungsaufgaben — Masszahlen', 'Sechs Anwendungsaufgaben aus Praxis und Tabellenkalkulation. Mit Lösungen.',   G4_3_AUFGABEN, ''),
 ]
 
 

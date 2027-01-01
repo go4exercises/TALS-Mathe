@@ -36,8 +36,10 @@ MathJax = {
     <div class="block-titel">📘 Definitionen</div>
     <ul style="margin:2mm 0 0 6mm">
       <li><strong>Mittelwert</strong> \(\bar{x}\) = Summe aller Werte geteilt durch ihre Anzahl: \[\bar{x} = \dfrac{1}{n}\sum_{i=1}^{n} x_i\]</li>
-      <li><strong>Median</strong> \(\tilde{x}\) = mittlerer Wert der <em>sortierten</em> Liste. Bei geradem n: Mittelwert der beiden mittleren Werte.</li>
-      <li><strong>Modus</strong> \(\hat{x}\) = häufigster Wert. Funktioniert auch für kategoriale Daten. Treten mehrere Werte mit gleicher Maximalhäufigkeit auf, spricht man von <em>mehrmodalen</em> bzw. <em>multimodalen</em> Verteilungen (bei genau zwei: <em>bimodal</em>).</li>
+      <li><strong>Median</strong> \(\tilde{x}\) = mittlerer Wert der <em>sortierten</em> Liste. Ungerades \(n\): Wert an Position \(\frac{n+1}{2}\). Gerades \(n\): Mittelwert der Werte an den Positionen \(\frac{n}{2}\) und \(\frac{n}{2}+1\).</li>
+      <li><strong>Modus</strong> \(\hat{x}\) = häufigster Wert. Geht auch für Daten ohne Reihenfolge (nominal). Es kann mehrere Modi geben (bei zwei: <em>bimodal</em>, allgemein <em>multimodal</em>). Kommt jeder Wert gleich oft vor, gibt es keinen Modus.</li>
+      <li><strong>Häufigkeitstabelle:</strong> Jeder Wert zählt so oft, wie er vorkommt. Summe = Wert mal Anzahl, geteilt durch die Anzahl aller Werte \(n\).</li>
+      <li><strong>Fehlender Wert:</strong> Mittelwert mal Anzahl = Summe. Davon die bekannten Werte abziehen.</li>
     </ul>
   </div>
 
@@ -47,8 +49,9 @@ MathJax = {
     <tbody>
       <tr><td class="li">Symmetrische Verteilung, keine Ausreisser</td><td>Mittelwert</td></tr>
       <tr><td class="li">Schiefe Verteilung oder Ausreisser</td><td>Median</td></tr>
-      <tr><td class="li">Kategoriale Daten</td><td>Modus</td></tr>
-      <tr><td class="li">Vergleich zweier Stichproben</td><td>Median (robust)</td></tr>
+      <tr><td class="li">Gefragt ist eine Summe (Jahresbedarf, Gesamtkosten)</td><td>Mittelwert</td></tr>
+      <tr><td class="li">Kategorien ohne Reihenfolge; Frage nach dem häufigsten Wert</td><td>Modus</td></tr>
+      <tr><td class="li">Kategorien mit Reihenfolge (schlecht, genügend, gut)</td><td>Median oder Modus</td></tr>
     </tbody>
   </table>
 
@@ -58,15 +61,17 @@ MathJax = {
   <div class="block block-def">
     <div class="block-titel">📘 Definitionen</div>
     <ul style="margin:2mm 0 0 6mm">
-      <li><strong>Standardabweichung</strong> \(s\) = mittlere Abweichung vom Mittelwert: \[s = \sqrt{\dfrac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}\] (Quadratwurzel der <em>Varianz</em> \(s^2\)).</li>
-      <li><strong>Quartile</strong> \(Q_1\), \(Q_2 = \tilde{x}\), \(Q_3\) teilen die sortierte Liste in vier gleich grosse Teile.</li>
+      <li><strong>Spannweite</strong> \(R = x_{\max} - x_{\min}\). Hängt nur von den zwei Randwerten ab.</li>
+      <li><strong>Standardabweichung</strong> \(s\) = typische Abweichung vom Mittelwert: \[s = \sqrt{\dfrac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2}\] (Quadratwurzel der <em>Varianz</em> \(s^2\)).</li>
+      <li><strong>Quartile</strong> \(Q_1\), \(Q_2 = \tilde{x}\), \(Q_3\) teilen die sortierte Liste in vier Teile mit je rund einem Viertel der Werte. \(Q_1\) ist der Median der unteren Hälfte, \(Q_3\) der Median der oberen Hälfte. Bei ungeradem \(n\) gehört der Median zu keiner Hälfte.</li>
       <li><strong>Quartilsdifferenz</strong> \(\text{QD} = Q_3 - Q_1\) — Breite der mittleren 50 % der Daten (= Boxbreite im Boxplot).</li>
+      <li><strong>Faustregel für Ausreisser:</strong> Ein Wert gilt als Ausreisser, wenn er unter \(Q_1 - 1.5 \cdot \text{QD}\) oder über \(Q_3 + 1.5 \cdot \text{QD}\) liegt.</li>
     </ul>
   </div>
 
   <div class="block block-tipp">
-    <div class="block-titel">💡 Warum n − 1 (statt n) bei der Standardabweichung?</div>
-    <p>Bei einer <em>Stichprobe</em> liefert die Division durch \(n-1\) eine bessere Schätzung der wahren Streuung in der Grundgesamtheit. Das ist die in Tabellenkalkulationen übliche Konvention (Funktion <code>STABW.S</code> bzw. <code>STDEV.S</code>).</p>
+    <div class="block-titel"><span>💡 Warum \(n-1\) statt \(n\) bei der Standardabweichung?</span></div>
+    <p>Bei einer <em>Stichprobe</em> liefert die Division durch \(n-1\) eine bessere Schätzung der wahren Streuung in der Grundgesamtheit. So rechnen wir hier immer (Funktion <code>STABW.S</code>). Bei einer Vollerhebung teilt man durch \(n\) (<code>STABW.N</code>).</p>
   </div>
 
 
@@ -93,12 +98,13 @@ MathJax = {
     <ul style="margin:2mm 0 0 6mm">
       <li><strong>Median</strong> — robust. Verschieben einzelner Werte ändert die Mitte der sortierten Liste kaum.</li>
       <li><strong>Mittelwert</strong> — nicht robust. Jeder Wert geht mit voller Stärke in die Summe ein.</li>
+      <li>Streumasse: Die <strong>Quartilsdifferenz</strong> ist robust, <strong>Standardabweichung</strong> und <strong>Spannweite</strong> sind es nicht.</li>
     </ul>
   </div>
 
   <div class="block block-tipp">
     <div class="block-titel">💡 Faustregel zur Lagemass-Wahl</div>
-    <p>Mittelwert und Median <em>nahe beieinander</em> → Verteilung ist annähernd symmetrisch, beide funktionieren. <em>Weit auseinander</em> → schief oder mit Ausreissern, Median bevorzugen.</p>
+    <p>Mittelwert und Median <em>weit auseinander</em>: schief, oft mit Ausreissern, Median bevorzugen. Mittelwert grösser: <strong>rechtsschief</strong>, kleiner: <strong>linksschief</strong>. <em>Nahe beieinander</em> (Unterschied bis etwa \(0.3 \cdot s\)): spricht für eine annähernd symmetrische Verteilung.</p>
   </div>
 
 
@@ -122,8 +128,8 @@ MathJax = {
     <p>In diesem Lehrmittel reichen die Whisker bis zum tatsächlichen Minimum bzw. Maximum.
     In Excel, R, Matplotlib und vielen Statistik-Programmen werden die Whisker dagegen oft
     nur bis zu den <em>Datenpunkten innerhalb 1.5·QD</em> ab Box-Rand gezogen
-    (Tukey-Konvention); alles darüber heisst <strong>Ausreisser</strong> und wird einzeln
-    als Punkt eingezeichnet. Beide Konventionen sind gebräuchlich — beim Vergleichen
+    (Tukey-Konvention); Werte ausserhalb heissen <strong>Ausreisser</strong> und werden einzeln
+    als Punkte eingezeichnet. Beide Konventionen sind gebräuchlich — beim Vergleichen
     von Boxplots immer prüfen, welche verwendet wurde.</p>
   </div>
 
@@ -134,11 +140,11 @@ MathJax = {
   <div class="block block-fehler">
     <div class="block-titel">⚠ Häufige Fehlerquellen</div>
     <ul style="margin:2mm 0 0 6mm">
-      <li><strong>n vs. n − 1 in der Standardabweichung</strong> — STABW.S nutzt n − 1 (Stichprobe, Standard), STABW.N nutzt n (Grundgesamtheit). Im Zweifel: STABW.S.</li>
-      <li><strong>Median ohne Sortierung</strong> — der Median ist der mittlere Wert der <em>sortierten</em> Liste. Vergessenes Sortieren liefert einen Zufallswert.</li>
-      <li><strong>Quartile Tukey vs. Excel</strong> — die Handrechnungsmethode (Median der Hälften) und Excels <code>QUARTILE.INKL</code> (lineare Interpolation) können unterschiedliche Werte liefern, besonders bei kleinen Stichproben.</li>
-      <li><strong>Mittelwert von kategorialen Daten</strong> — bei Postleitzahlen, Sprachgruppen oder Lieblings-Streamingdiensten ist der Mittelwert sinnlos. Modus verwenden.</li>
-      <li><strong>Standardabweichung = 0</strong> bedeutet alle Werte sind identisch — das passiert in echten Stichproben praktisch nie. Wer \(s = 0\) errechnet, hat meist einen Eingabe- oder Formel-Fehler.</li>
+      <li><strong>\(n\) oder \(n-1\) in der Standardabweichung</strong> — <code>STABW.S</code> teilt durch \(n-1\) (Stichprobe), <code>STABW.N</code> durch \(n\) (Vollerhebung).</li>
+      <li><strong>Median ohne Sortierung</strong> — der Median ist der mittlere Wert der <em>sortierten</em> Liste. Ohne Sortieren ist der abgelesene Wert meistens falsch.</li>
+      <li><strong>Quartile von Hand und in Excel</strong> — die Rechnung von Hand (Median der Hälften) und Excels <code>QUARTILE.INKL</code> (lineare Interpolation) können unterschiedliche Werte liefern, besonders bei kleinen Stichproben.</li>
+      <li><strong>Mittelwert von Daten ohne Reihenfolge</strong> — bei Postleitzahlen oder Lieblingsfächern ist der Mittelwert sinnlos. Modus verwenden.</li>
+      <li><strong>Unmögliche Werte</strong> — Mittelwert und Median liegen zwischen dem kleinsten und dem grössten Wert. \(s\) ist nie negativ und nie grösser als die Spannweite. \(s = 0\) heisst: Alle Werte sind gleich.</li>
     </ul>
   </div>
 

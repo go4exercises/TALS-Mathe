@@ -243,10 +243,11 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann die Lagemasse Mittelwert, Median und Modus berechnen und deuten.</li>
+      <li>Ich kann die Lagemasse Mittelwert, Median und Modus berechnen und deuten, auch aus einer Häufigkeitstabelle.</li>
       <li>Ich kann die Streumasse Spannweite, Quartilsdifferenz und Standardabweichung berechnen und deuten.</li>
-      <li>Ich kann begründen, wann der Median und wann der Mittelwert das passendere Lagemass ist (Robustheit).</li>
-      <li>Ich kann Masszahlen grosser Stichproben mit der Tabellenkalkulation bestimmen.</li>
+      <li>Ich kann einen fehlenden Wert bestimmen, wenn der Mittelwert oder der Median gegeben ist.</li>
+      <li>Ich kann begründen, welche Masszahl zu den Daten und zur Frage passt.</li>
+      <li>Ich kann Masszahlen grosser Stichproben mit der Tabellenkalkulation oder dem Rechner bestimmen und prüfen, ob sie plausibel sind.</li>
       <li>Ich kann aus Masszahlen den Boxplot konstruieren und umgekehrt Masszahlen aus ihm ablesen.</li>
     </ul>
   </div>
@@ -299,7 +300,7 @@ MathJax = {
   </div>
 </div>
 
-<p>Was du beobachtest: Der <strong>Mittelwert bleibt fix bei 4.5</strong>, egal wie du den Regler einstellst. Trotzdem sehen die Klassen sehr unterschiedlich aus — bei voller Spreizung liegen einzelne Noten weit ausserhalb, bei null Spreizung sind beide Klassen identisch. Mittelwert alleine erzählt also nicht die ganze Geschichte. Du brauchst eine zweite Zahl, die misst, <em>wie breit</em> die Werte verteilt sind. In diesem Kapitel lernst du beide Arten von Masszahlen — und siehst, wann welche relevant ist.</p>
+<p>Was du beobachtest: Der <strong>Mittelwert bleibt fix bei 4.5</strong>, egal wie du den Regler einstellst. Trotzdem sehen die Klassen sehr unterschiedlich aus — bei voller Spreizung liegen einzelne Noten weit vom Mittelwert weg, bei null Spreizung sind beide Klassen identisch. Mittelwert alleine erzählt also nicht die ganze Geschichte. Du brauchst eine zweite Zahl, die misst, <em>wie breit</em> die Werte verteilt sind. In diesem Kapitel lernst du beide Arten von Masszahlen — und siehst, wann welche relevant ist.</p>
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Wichtiger Bezug zu Kapitel 4.2</div>
@@ -324,22 +325,22 @@ MathJax = {
     Werte: 4.0, 4.3, 4.4, 4.5, 4.5, 4.6, 4.7, 5.0
     <div class="berechnung">\(\bar{x} = \frac{4.0+4.3+4.4+4.5+4.5+4.6+4.7+5.0}{8} = \frac{36.0}{8} = 4.5\)</div>
   </div>
-  <p><strong>Eigenschaft:</strong> Der Mittelwert nutzt <em>jeden</em> Wert. Dadurch reagiert er stark auf Ausreisser (siehe weiter unten „Robustheit").</p>
+  <p><strong>Eigenschaft:</strong> Der Mittelwert nutzt <em>jeden</em> Wert. Dadurch reagiert er stark auf <strong>Ausreisser</strong>, das sind Werte weit weg von den übrigen (siehe weiter unten „Robustheit").</p>
 </div>
 
 <div id="lage-med" class="lage-panel">
   <h3>Median \(\tilde{x}\)</h3>
   <div class="block block-def"><div class="block-titel">📘 Definition</div>
     Der <strong>Median</strong> ist der mittlere Wert der <em>sortierten</em> Liste. Er teilt die Daten in zwei gleich grosse Hälften.
-    <ul style="margin:8px 0 0 0">
+    <ul style="margin:8px 0 0 1.4em">
       <li>Bei <strong>ungeradem</strong> n: der Wert an Position \(\frac{n+1}{2}\).</li>
       <li>Bei <strong>geradem</strong> n: der Mittelwert der beiden Werte an Positionen \(\frac{n}{2}\) und \(\frac{n}{2}+1\).</li>
     </ul>
   </div>
-  <div class="block block-bsp"><div class="block-titel">🟢 Beispiel: \(n\) ungerade (\(n = 7\))</div>
+  <div class="block block-bsp"><div class="block-titel"><span>🟢 Beispiel: \(n\) ungerade (\(n = 7\))</span></div>
     Sortiert: 2, 4, 5, <strong>7</strong>, 8, 9, 10 — Position \(\frac{7+1}{2} = 4\) → Median = <strong>7</strong>.
   </div>
-  <div class="block block-bsp"><div class="block-titel">🟢 Beispiel: \(n\) gerade (\(n = 8\), Klasse A)</div>
+  <div class="block block-bsp"><div class="block-titel"><span>🟢 Beispiel: \(n\) gerade (\(n = 8\), Klasse A)</span></div>
     Sortiert: 4.0, 4.3, 4.4, <strong>4.5, 4.5</strong>, 4.6, 4.7, 5.0 — Positionen 4 und 5.
     <div class="berechnung">\(\tilde{x} = \frac{4.5 + 4.5}{2} = 4.5\)</div>
   </div>
@@ -352,13 +353,24 @@ MathJax = {
 <div id="lage-mod" class="lage-panel">
   <h3>Modus (Modalwert) \(\hat{x}\)</h3>
   <div class="block block-def"><div class="block-titel">📘 Definition</div>
-    Der <strong>Modus</strong> ist der Wert, der <em>am häufigsten</em> vorkommt. Eine Stichprobe kann auch <em>mehrere</em> Modi haben (bimodal, multimodal — siehe Kapitel 4.2) oder gar keinen.
+    Der <strong>Modus</strong> ist der Wert, der <em>am häufigsten</em> vorkommt. Eine Stichprobe kann auch <em>mehrere</em> Modi haben (bimodal, multimodal — siehe Kapitel 4.2). Kommt jeder Wert gleich oft vor, gibt es keinen Modus.
   </div>
   <div class="block block-bsp"><div class="block-titel">🟢 Beispiel</div>
     Schuhgrössen einer Klasse: 38, 39, 39, 40, 40, 40, 41, 42, 43.
     <br>Die Grösse <strong>40</strong> kommt dreimal vor — das ist der Modus.
   </div>
-  <p><strong>Wichtig:</strong> Der Modus ist das <em>einzige</em> Lagemass, das auch für Daten <strong>ohne Reihenfolge</strong> funktioniert. Bei „Lieblingsfach" gibt es keinen Mittelwert und keinen Median — aber sehr wohl ein häufigstes Fach.</p>
+  <p><strong>Wichtig:</strong> Der Modus ist das <em>einzige</em> Lagemass, das auch für Daten <strong>ohne Reihenfolge</strong> funktioniert. Bei „Lieblingsfach" gibt es keinen Mittelwert und keinen Median — aber sehr wohl ein häufigstes Fach. Haben die Kategorien eine Reihenfolge („schlecht", „genügend", „gut"), ist auch der Median möglich.</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel: den fehlenden Wert finden</div>
+  <p>Vier von fünf Paketen wiegen 2.1, 2.4, 2.6 und 3.0 kg.</p>
+  <p><strong>Mittelwert gegeben:</strong> Alle fünf Pakete wiegen im Mittel 2.5 kg. Mittelwert mal Anzahl gibt die Summe:</p>
+  \[5 \cdot 2.5 = 12.5\]
+  \[2.1 + 2.4 + 2.6 + 3.0 = 10.1\]
+  \[12.5 - 10.1 = 2.4\]
+  <p>Das fünfte Paket wiegt 2.4 kg.</p>
+  <p><strong>Median gegeben:</strong> Ein sechstes Paket kommt dazu, der Median soll 2.5 kg sein. Sortiert sind die ersten fünf 2.1, 2.4, 2.4, 2.6, 3.0. Der Median ist jetzt das Mittel der Werte an den Positionen 3 und 4. Das sind 2.4 und 2.6, sobald das sechste Paket mindestens 2.6 kg wiegt. Es gibt also viele Lösungen: jede Masse ab 2.6 kg.</p>
 </div>
 
 <details class="minicheck">
@@ -376,7 +388,7 @@ MathJax = {
 <div class="block block-def"><div class="block-titel">📘 Definition — Spannweite</div>
   Die <strong>Spannweite</strong> \(R\) ist die Differenz zwischen dem grössten und dem kleinsten Wert:
   \[ R = x_{\max} - x_{\min} = Q_4 - Q_0 \]
-  Sie ist das einfachste Streumass. Nachteil: Sie hängt nur von den beiden Extremwerten ab und reagiert darum empfindlich auf einen einzigen <strong>Ausreisser</strong> — die Quartilsdifferenz (unten) ist in solchen Fällen robuster. Beispiel: Werte \(2\) bis \(14\) ergeben \(R = 14 - 2 = 12\).
+  Sie ist das einfachste Streumass. Nachteil: Sie hängt nur von den beiden Extremwerten ab und reagiert darum empfindlich auf einen einzigen Ausreisser. Die Quartilsdifferenz (unten) ändert sich dann kaum. Beispiel: Werte \(2\) bis \(14\) ergeben \(R = 14 - 2 = 12\).
 </div>
 
 <h3 id="standardabweichung">Standardabweichung \(s\)</h3>
@@ -406,8 +418,8 @@ MathJax = {
 </div>
 
 <div class="block block-tipp">
-  <div class="block-titel">💡 Warum geteilt durch \((n-1)\) und nicht durch \(n\)?</div>
-  Bei einer <em>Stichprobe</em> liefert die Division durch \(n-1\) eine bessere Schätzung der „wahren" Streuung in der Grundgesamtheit. Das ist die in der Schule und in Tabellenkalkulationen übliche Konvention (Funktion <code>STABW.S</code>).
+  <div class="block-titel"><span>💡 Warum geteilt durch \(n-1\) und nicht durch \(n\)?</span></div>
+  Bei einer <em>Stichprobe</em> liefert die Division durch \(n-1\) eine bessere Schätzung der „wahren" Streuung in der Grundgesamtheit. So rechnen wir auf dieser Seite immer (Funktion <code>STABW.S</code>). Ist die Liste eine Vollerhebung, teilt man durch \(n\) (Funktion <code>STABW.N</code>). Das Ergebnis ist etwas kleiner: bei den Noten von Klasse A \(0.27\) statt \(0.29\).
 </div>
 
 <div class="block block-tipp" style="margin-top:10px">
@@ -418,14 +430,14 @@ MathJax = {
 <h3 id="quartile">Quartile und Quartilsdifferenz <a class="quer" href="g4-2-diagramme.html">↗ 4.2</a></h3>
 
 <div class="block block-def"><div class="block-titel">📘 Definition — Quartile</div>
-  Die <strong>Quartile</strong> Q<sub>1</sub>, Q<sub>2</sub>, Q<sub>3</sub> teilen die <em>sortierte</em> Stichprobe in vier gleich grosse Teile:
-  <ul style="margin:8px 0 0 0">
-    <li><strong>Q<sub>1</sub></strong> (unteres Quartil): Median der unteren Hälfte — 25 % der Werte sind kleiner oder gleich Q<sub>1</sub>.</li>
-    <li><strong>Q<sub>2</sub></strong> = Median \(\tilde{x}\) — 50 % der Werte sind kleiner oder gleich Q<sub>2</sub>.</li>
-    <li><strong>Q<sub>3</sub></strong> (oberes Quartil): Median der oberen Hälfte — 75 % der Werte sind kleiner oder gleich Q<sub>3</sub>.</li>
+  Die <strong>Quartile</strong> Q<sub>1</sub>, Q<sub>2</sub>, Q<sub>3</sub> teilen die <em>sortierte</em> Stichprobe in vier Teile mit je rund einem Viertel der Werte:
+  <ul style="margin:8px 0 0 1.4em">
+    <li><strong>Q<sub>1</sub></strong> (unteres Quartil): Median der unteren Hälfte — rund 25 % der Werte sind kleiner oder gleich Q<sub>1</sub>.</li>
+    <li><strong>Q<sub>2</sub></strong> = Median \(\tilde{x}\) — rund 50 % der Werte sind kleiner oder gleich Q<sub>2</sub>.</li>
+    <li><strong>Q<sub>3</sub></strong> (oberes Quartil): Median der oberen Hälfte — rund 75 % der Werte sind kleiner oder gleich Q<sub>3</sub>.</li>
   </ul>
   <p style="margin:8px 0 0 0">Die beiden Randwerte tragen dieselbe Systematik: \(Q_0 = x_{\min}\) (kleinster Wert, 0 % der Werte liegen darunter) und \(Q_4 = x_{\max}\) (grösster Wert, 100 % der Werte sind \(\le Q_4\)). Damit heissen die fünf Zahlen des Boxplots \(Q_0,\ Q_1,\ Q_2,\ Q_3,\ Q_4\).</p>
-  <p style="margin:8px 0 0 0"><em>Berechnungsmethode:</em> Q<sub>1</sub> ist der Median der unteren Hälfte der sortierten Liste, Q<sub>3</sub> der Median der oberen Hälfte (Median-der-Hälften-Methode, auch Tukey-Methode). Bei ungeradem \(n\) wird der Median selbst <em>nicht</em> in die Hälften einbezogen.</p>
+  <p style="margin:8px 0 0 0"><em>Berechnungsmethode:</em> Q<sub>1</sub> ist der Median der unteren Hälfte der sortierten Liste, Q<sub>3</sub> der Median der oberen Hälfte (Median-der-Hälften-Methode). Bei ungeradem \(n\) wird der Median selbst <em>nicht</em> in die Hälften einbezogen.</p>
 </div>
 
 <div class="block block-def"><div class="block-titel">📘 Definition — Quartilsdifferenz (IQR)</div>
@@ -434,9 +446,9 @@ MathJax = {
   Sie misst die Breite der mittleren 50 % der Daten — das ist genau die <em>Boxbreite</em> im Boxplot.
 </div>
 
-<div class="block block-bsp"><div class="block-titel">🟢 Beispiel — Klasse B (\(n = 8\))</div>
+<div class="block block-bsp"><div class="block-titel"><span>🟢 Beispiel — Klasse B (\(n = 8\))</span></div>
   Sortiert: 3.0, 3.0, 3.8, 4.5, 4.5, 5.2, 6.0, 6.0
-  <ul style="margin:8px 0 0 0">
+  <ul style="margin:8px 0 0 1.4em">
     <li>Untere Hälfte: 3.0, 3.0, 3.8, 4.5 → \(Q_1 = \frac{3.0+3.8}{2} = 3.4\)</li>
     <li>Median: \(\tilde{x} = \frac{4.5+4.5}{2} = 4.5\)</li>
     <li>Obere Hälfte: 4.5, 5.2, 6.0, 6.0 → \(Q_3 = \frac{5.2+6.0}{2} = 5.6\)</li>
@@ -444,10 +456,16 @@ MathJax = {
   </ul>
 </div>
 
+<div class="block block-def"><div class="block-titel">📘 Faustregel für Ausreisser</div>
+  <p>Ein Wert gilt als <strong>Ausreisser</strong>, wenn er mehr als \(1.5 \cdot \text{QD}\) unter \(Q_1\) oder über \(Q_3\) liegt. Die Grenzen sind also</p>
+  \[Q_1 - 1.5 \cdot \text{QD} \quad \text{und} \quad Q_3 + 1.5 \cdot \text{QD}\]
+  <p>In Klasse B sind das \(3.4 - 3.3 = 0.1\) und \(5.6 + 3.3 = 8.9\). Keine Note ist ein Ausreisser. Ein Ausreisser ist nicht automatisch ein Fehler: Prüfe zuerst, ob er ein Messfehler, ein Tippfehler oder ein echter, seltener Wert ist.</p>
+</div>
+
 <div class="boxplot-bezug">
   <h4>🔗 Verbindung zum Boxplot (Kapitel 4.2)</h4>
   <p>Die fünf Zahlen für jeden Boxplot sind genau:
-  <strong>\(x_{\min} = Q_0\), \(Q_1\), Median \(Q_2\), \(Q_3\), \(x_{\max} = Q_4\)</strong>. Die <em>Box</em> reicht von Q<sub>1</sub> bis Q<sub>3</sub>, ihre Breite ist die Quartilsdifferenz. Die <em>Whisker</em> reichen zum kleinsten und grössten Wert. Wer die Quartile berechnet, kann den Boxplot zeichnen — und umgekehrt.</p>
+  \(x_{\min} = Q_0\), \(Q_1\), Median \(Q_2\), \(Q_3\), \(x_{\max} = Q_4\). Die <em>Box</em> reicht von Q<sub>1</sub> bis Q<sub>3</sub>, ihre Breite ist die Quartilsdifferenz. Die <em>Whisker</em> reichen zum kleinsten und grössten Wert. Wer die Quartile berechnet, kann den Boxplot zeichnen — und umgekehrt.</p>
 </div>
 
 <p>Woher die fünf Zahlen kommen, zeigt das Widget am Datensatz von Klasse B: Wähle eine Kennzahl, und sie wird in der sortierten Liste und im Boxplot gleichzeitig markiert. Zum Vergleich steht das Median-Beispiel mit ungeradem \(n\) bereit.</p>
@@ -546,40 +564,51 @@ MathJax = {
 
 <h2 id="typen">Grosse Stichproben — Tabellenkalkulation</h2>
 
-<p>Bei \(n = 8\) ist Handrechnung noch zumutbar. Bei \(n = 200\) Prüfungsergebnissen oder \(n = 1500\) Verkaufszahlen ist eine Tabellenkalkulation der einzige sinnvolle Weg. Die deutschen Funktionsnamen in Excel und LibreOffice Calc:</p>
+<p>Bei \(n = 8\) ist Handrechnung noch zumutbar. Bei \(n = 200\) Prüfungsergebnissen oder \(n = 1500\) Verkaufszahlen rechnest du mit einer Tabellenkalkulation oder, bei kürzeren Listen, mit dem Taschenrechner. Die deutschen Funktionsnamen in Excel und LibreOffice Calc:</p>
 
 <table class="tk-formeln">
   <tr><th>Masszahl</th><th>Formel</th><th>Hinweis</th></tr>
   <tr><td>Mittelwert</td><td>=MITTELWERT(A1:A200)</td><td>arithmetisches Mittel</td></tr>
   <tr><td>Median</td><td>=MEDIAN(A1:A200)</td><td>auch bei Ausreissern stabil</td></tr>
-  <tr><td>Modus</td><td>=MODUS.EINF(A1:A200)</td><td>häufigster Wert; bei stetigen Daten oft sinnlos</td></tr>
+  <tr><td>Modus</td><td>=MODUS.EINF(A1:A200)</td><td>häufigster Wert, bei mehreren Modi nur einer davon; bei stetigen Daten oft sinnlos</td></tr>
   <tr><td>Standardabweichung</td><td>=STABW.S(A1:A200)</td><td>Stichprobe (mit \(n-1\)) — Standard</td></tr>
   <tr><td>1. Quartil</td><td>=QUARTILE.INKL(A1:A200; 1)</td><td>Q<sub>1</sub></td></tr>
   <tr><td>3. Quartil</td><td>=QUARTILE.INKL(A1:A200; 3)</td><td>Q<sub>3</sub></td></tr>
-  <tr><td>Quartilsdifferenz</td><td>=QUARTILE.INKL(...;3) − QUARTILE.INKL(...;1)</td><td>QD händisch zusammensetzen</td></tr>
+  <tr><td>Quartilsdifferenz</td><td>=QUARTILE.INKL(...;3)-QUARTILE.INKL(...;1)</td><td>QD händisch zusammensetzen</td></tr>
 </table>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Excel-Quartile ≠ Handrechnung — zwei Methoden im Umlauf</div>
   <p>Die Funktion <code>QUARTILE.INKL</code> in Excel verwendet eine andere Methode als die in
-  diesem Kapitel gelernte: sie rechnet mit <strong>linearer Interpolation</strong> zwischen
-  benachbarten Rangwerten (Methode nach Hyndman-Fan, Variante 7), während wir hier nach der
-  <strong>Median-der-Hälften-Methode</strong> (auch Tukey-Methode) arbeiten. Bei kleinen
-  Stichproben können beide Methoden <em>unterschiedliche Werte</em> für \(Q_1\) und \(Q_3\)
-  liefern. Bei \(n \geq 50\) wird die Differenz typischerweise klein, kann aber auch dann
-  noch um eine Datenpunkt-Position abweichen. Für Schul-Rechnungen ist die hier gelernte
-  Methode verbindlich; wer Excel-Ergebnisse vergleicht, sollte die Methodik-Differenz
-  kennen.</p>
+  diesem Kapitel gelernte: Sie rechnet mit <strong>linearer Interpolation</strong> zwischen
+  benachbarten Werten, während wir hier den <strong>Median der Hälften</strong> nehmen.
+  Darum können \(Q_1\) und \(Q_3\) <em>verschieden</em> herauskommen, obwohl beide Rechnungen
+  richtig sind. Die beiden Stellen in der sortierten Liste liegen höchstens eine halbe Position
+  auseinander. Bei vielen, dicht liegenden Werten ist der Unterschied darum klein. In diesem
+  Lehrmittel gilt für Rechnungen von Hand der Median der Hälften.</p>
 </div>
 
 <div class="block block-tipp" style="margin-bottom:10px">
   <div class="block-titel">💡 Kann das stimmen?</div>
-  <p>Mittelwert und Median liegen nie unter dem kleinsten und nie über dem grössten Wert. Die Standardabweichung ist nie negativ und nie grösser als die Spannweite.</p>
+  <p>Mittelwert und Median liegen nie unter dem kleinsten und nie über dem grössten Wert. Die Standardabweichung ist nie negativ und nie grösser als die Spannweite. Sie ist nur dann null, wenn alle Werte gleich sind.</p>
+</div>
+
+<div class="block block-tipp" style="margin-bottom:10px">
+  <div class="block-titel">💡 Mit dem TI-30X Pro MathPrint</div>
+  <p>Werte mit der Taste <code>data</code> in die Liste L1 eingeben (höchstens 50), dann <code>2nd</code> <code>stat-reg</code> und 1-Var Stats wählen. Bei einer Häufigkeitstabelle kommen die Anzahlen in L2, und FRQ wird auf L2 gestellt. Der Rechner zeigt unter anderem:</p>
+  <ul style="margin:8px 0 0 1.4em">
+    <li><strong>n</strong>: die Anzahl. Zuerst prüfen, ob sie stimmt.</li>
+    <li><strong>x̄</strong> und <strong>Med</strong>: Mittelwert und Median</li>
+    <li><strong>Sx</strong>: Standardabweichung mit \(n-1\), also unser \(s\)</li>
+    <li><strong>σx</strong>: Standardabweichung mit \(n\)</li>
+    <li><strong>Q1</strong> und <strong>Q3</strong>: unteres und oberes Quartil</li>
+  </ul>
+  <p style="margin-top:8px">Die Eingabe zeigen zwei <a href="#clips">Clips</a> unten.</p>
 </div>
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Google Sheets / englische Versionen</div>
-  In Google Sheets und in englischen Office-Versionen heissen die Funktionen <code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE</code>, <code>STDEV.S</code>, <code>QUARTILE.INC</code> — gleiche Bedeutung, andere Namen.
+  In englischen Versionen heissen die Funktionen <code>AVERAGE</code>, <code>MEDIAN</code>, <code>MODE</code>, <code>STDEV.S</code>, <code>QUARTILE.INC</code> — gleiche Bedeutung, andere Namen. In Google Sheets gelten je nach Einstellung die deutschen oder die englischen Namen. Je nach Ländereinstellung trennt ein Komma statt eines Strichpunkts die Angaben in der Klammer.
 </div>
 
 <details class="minicheck">
@@ -592,25 +621,31 @@ MathJax = {
 
 <h2 id="theorie">Robustheit — Mittelwert oder Median?</h2>
 
-<p>Die wichtigste Entscheidung in der Datenanalyse: <strong>Welches Lagemass passt zu meinen Daten?</strong> Die Antwort hängt davon ab, ob es <em>Ausreisser</em> gibt.</p>
+<p>Die wichtigste Entscheidung in der Datenanalyse: <strong>Welches Lagemass passt zu meinen Daten?</strong> Drei Fragen helfen:</p>
+<ul style="margin-left:1.4em">
+  <li><strong>Haben die Daten eine Reihenfolge, kann man mit ihnen rechnen?</strong> Ohne Reihenfolge geht nur der Modus. Mit Reihenfolge, aber ohne Zahlen, geht auch der Median.</li>
+  <li><strong>Was will ich wissen?</strong> Für eine Summe („Wie viel brauchen wir im ganzen Jahr?") braucht es den Mittelwert, für „Was kommt am häufigsten vor?" den Modus.</li>
+  <li><strong>Gibt es <em>Ausreisser</em> oder ist die Verteilung schief?</strong> Dann beschreibt der Median einen typischen Wert besser als der Mittelwert.</li>
+</ul>
 
 <div class="block block-bsp"><div class="block-titel">🟢 Beispiel — Löhne in einem kleinen Betrieb</div>
-  Sieben Angestellte verdienen monatlich:
-  <div class="berechnung">3500, 3800, 4000, 4200, 4400, 4600, <strong>25 000</strong> Franken</div>
-  Der letzte Wert ist die Inhaberin.
+  Die sieben Personen eines Betriebs verdienen monatlich:
+  <div class="berechnung">3500, 3800, 4000, 4200, 4400, 4600, <strong>25 000</strong> CHF</div>
+  Der letzte Wert ist der Lohn der Inhaberin.
   <p style="font-size:0.85rem;color:var(--tinte-2);margin:6px 0 0;font-style:italic">📝 Hinweis: Die Werte sind bereits aufsteigend sortiert. Bei realen Daten erst sortieren, dann den mittleren Wert ablesen — siehe die Fehler-Box unten.</p>
   <div class="robust-grid">
     <div class="robust-box mit">
       <h4>Mittelwert</h4>
-      <div class="werte">\(\bar{x} = \frac{3500+3800+\dots+25000}{7} \approx 7\,071\) Fr.</div>
+      <div class="werte">\(\bar{x} = \frac{3500+3800+\dots+25000}{7} \approx 7071\) CHF</div>
       <p class="interpr">→ <em>Niemand</em> verdient ungefähr so viel. Der Wert ist durch den Ausreisser stark verzerrt.</p>
     </div>
     <div class="robust-box ohne">
       <h4>Median</h4>
-      <div class="werte">\(\tilde{x} = 4\,200\) Fr. (mittlerer Wert)</div>
-      <p class="interpr">→ Beschreibt den „typischen" Lohn realistisch. Ausreisser haben keinen Einfluss.</p>
+      <div class="werte">\(\tilde{x} = 4200\) CHF (mittlerer Wert)</div>
+      <p class="interpr">→ Beschreibt den „typischen" Lohn realistisch. Wie hoch der Lohn der Inhaberin genau ist, spielt dafür keine Rolle.</p>
     </div>
   </div>
+  <p style="margin-top:8px">Nach der Faustregel ist der Lohn der Inhaberin ein Ausreisser: \(Q_1 = 3800\), \(Q_3 = 4600\), \(\text{QD} = 800\). Die obere Grenze liegt bei \(4600 + 1.5 \cdot 800 = 5800\) CHF.</p>
 </div>
 
 <div class="widget">
@@ -639,11 +674,11 @@ MathJax = {
   <div class="widget-body">
     <div class="anim streu-box">
   <div class="sl-row akz-orange">
-    <label>Lohn der Inhaberin: <span class="sl-val" id="rb-val">25’000</span> Fr.</label>
+    <label>Lohn der Inhaberin: <span class="sl-val" id="rb-val">25 000</span> CHF</label>
     <input type="range" id="sl-robust" min="4600" max="30000" step="200" value="25000">
   </div>
   <canvas id="cv-robust" style="width:100%;height:170px;display:block" aria-label="Sieben Löhne auf dem Zahlenstrahl mit Mittelwert und Median"></canvas>
-  <div class="sl-cap">Zieh den Lohn der Inhaberin nach oben: Der <strong style="color:var(--rot)">Mittelwert</strong> \(\bar{x}\) (aktuell <span id="rb-mean">7’071</span> Fr.) läuft mit dem Ausreisser mit — der <strong style="color:var(--gruen)">Median</strong> \(\tilde{x} = 4\,200\) Fr. bleibt fest. Genau das heisst <em>robust</em>.</div>
+  <div class="sl-cap">Zieh den Lohn der Inhaberin nach oben: Der <strong style="color:var(--rot)">Mittelwert</strong> \(\bar{x}\) (aktuell <span id="rb-mean">≈ 7071</span> CHF) läuft mit dem Ausreisser mit — der <strong style="color:var(--gruen)">Median</strong> \(\tilde{x} = 4200\) CHF bleibt fest. Genau das heisst <em>robust</em>.</div>
     </div>
   </div>
 </div>
@@ -653,12 +688,12 @@ MathJax = {
   Der <strong>Median</strong> ist <em>robust</em>: einzelne Extremwerte verschieben ihn kaum.
   Der <strong>Mittelwert</strong> ist <em>nicht robust</em>: jeder Wert geht mit voller Stärke ein.
   → Bei <strong>Schiefe oder Ausreissern</strong>: Median bevorzugen.
-  → Bei <strong>symmetrischen Verteilungen ohne Ausreisser</strong>: Mittelwert ist genauso gut und mathematisch oft handlicher.
+  → Bei <strong>symmetrischen Verteilungen ohne Ausreisser</strong>: Beide liegen nahe beieinander, üblich ist der Mittelwert.
 </div>
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Faustregel</div>
-  Wenn Mittelwert und Median <em>nahe beieinander</em> liegen → Verteilung ist annähernd symmetrisch. Wenn sie <em>weit auseinander</em> liegen → Verteilung ist schief, oft mit Ausreissern auf einer Seite. Diese Information liest du sofort aus dem Vergleich der beiden Zahlen ab.
+  Liegen Mittelwert und Median <em>weit auseinander</em>, ist die Verteilung schief, oft mit Ausreissern auf einer Seite: Ist der Mittelwert grösser, ist sie <strong>rechtsschief</strong>, ist er kleiner, <strong>linksschief</strong>. Liegen sie <em>nahe beieinander</em>, spricht das für eine annähernd symmetrische Verteilung. Sicher ist das erst mit einem Diagramm. Was „weit" heisst, hängt von der Streuung ab: Bis etwa \(0.3 \cdot s\) gilt der Unterschied in diesem Lehrmittel als klein.
 </div>
 
 <div class="block block-fehler">
@@ -671,18 +706,15 @@ MathJax = {
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Ausreisser beeinflussen am stärksten …</p><ul class="mc-optionen"><li data-opt="A">den Median</li><li data-opt="B">den Mittelwert</li><li data-opt="C">den Modus</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Jeder Wert geht in die Summe ein — Extremwerte ziehen den Mittelwert mit.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Median ist <span class="mc-luecke"></span> gegenüber Ausreissern.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">robust.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Vergleiche {4, 6, 8} und {4, 6, 80}: Median und Mittelwert?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Median: bleibt \(6\). Mittelwert: springt von \(6\) auf \(\tfrac{4+6+80}{3} = 30\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum wird bei Löhnen meist der Median berichtet?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Lohnverteilungen sind rechtsschief: wenige sehr hohe Löhne ziehen den Mittelwert nach oben, ohne dass die «typische» Person mehr verdient. Der Median beschreibt die Mitte der Bevölkerung unverzerrt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum wird bei Löhnen meist der Median berichtet?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Lohnverteilungen sind rechtsschief: wenige sehr hohe Löhne ziehen den Mittelwert nach oben, ohne dass die «typische» Person mehr verdient. Der Median zeigt die Mitte: Die eine Hälfte verdient höchstens so viel, die andere mindestens so viel.</div></details></div>
 </details>
 
 <h2 id="aufgaben">Aufgaben</h2>
 
 <div class="block block-tipp" style="margin-bottom:10px">
   <div class="block-titel">💡 Klassen-Namen in diesem Kapitel</div>
-  <p>In den Theorie-Beispielen oben begegnen dir <strong>Klasse A</strong> und <strong>Klasse B</strong>
-  — sie illustrieren immer dasselbe Konzept (Streuung bei gleichem Mittelwert) mit denselben acht
-  Notenwerten. In den Aufgaben A5 und A7 unten kommen <strong>Klasse X</strong> und <strong>Klasse Y</strong>
-  hinzu — bewusst andere Buchstaben, weil sie <em>andere</em> Datensätze enthalten und für
-  Vergleichsaufgaben dienen. Die Namen sind nicht austauschbar.</p>
+  <p>In der Theorie oben haben <strong>Klasse A</strong> und <strong>Klasse B</strong> immer dieselben je acht Noten.
+  In den Aufgaben A5 und A7 heissen die Klassen <strong>X</strong> und <strong>Y</strong>. Jede der beiden Aufgaben hat eigene Daten.</p>
 </div>
 
 <h3 id="a1">A1 · Kleine Stichprobe händisch</h3>
@@ -692,23 +724,27 @@ MathJax = {
   <div class="berechnung">14, 18, 12, 20, 15, 17, 12</div>
   <ol class="aufg-liste">
     <li>Sortiere die Werte und berechne Mittelwert, Median und Modus.</li>
-    <li>Bestimme Q<sub>1</sub>, Q<sub>3</sub> und die Quartilsdifferenz.</li>
+    <li>Bestimme Q<sub>1</sub>, Q<sub>3</sub> und die Quartilsdifferenz. Skizziere den Boxplot. Was fällt links auf?</li>
+    <li>Eine achte Person schreibt den Test nach. Danach ist der Mittelwert genau 16. Wie viele Punkte hat sie erreicht?</li>
+    <li>Mit welchen Punktzahlen der achten Person wäre der Median 16? Gib alle Möglichkeiten an.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l1')">Lösung anzeigen</button>
   <div id="l1" class="loesung-body">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>Sortiert: 12, 12, 14, 15, 17, 18, 20 (n = 7). Mittelwert: \(\bar{x} = \dfrac{14+18+12+20+15+17+12}{7} = \dfrac{108}{7} \approx 15.43\). Median (Position 4 der sortierten Liste): \(\tilde{x} = 15\). Modus: \(\hat{x} = 12\) (kommt zweimal vor, alle anderen Werte einmal).</li>
-        <li>Untere Hälfte (ohne Median bei ungeradem n): 12, 12, 14 → \(Q_1 = 12\). Obere Hälfte: 17, 18, 20 → \(Q_3 = 18\). Quartilsdifferenz: \(\text{QD} = 18 - 12 = 6\).</li>
+        <li>Sortiert: 12, 12, 14, 15, 17, 18, 20 (n = 7). Mittelwert: \(\bar{x} = \dfrac{108}{7} \approx 15.43\). Median (Position 4 der sortierten Liste): \(\tilde{x} = 15\). Modus: \(\hat{x} = 12\) (kommt zweimal vor, alle anderen Werte einmal).</li>
+        <li>Untere Hälfte (ohne Median bei ungeradem n): 12, 12, 14 → \(Q_1 = 12\). Obere Hälfte: 17, 18, 20 → \(Q_3 = 18\). Quartilsdifferenz: \(\text{QD} = 18 - 12 = 6\). Boxplot: Minimum 12, Box von 12 bis 18 mit Strich bei 15, Maximum 20. Links gibt es keinen Whisker, weil das Minimum gleich \(Q_1\) ist.</li>
+        <li>Summe aller acht Werte: \(8 \cdot 16 = 128\). Bisherige Summe: 108. Die achte Person hat \(128 - 108 = 20\) Punkte.</li>
+        <li>Bei acht Werten ist der Median das Mittel der Werte an den Positionen 4 und 5. \(\frac{15+17}{2} = 16\) ergibt sich, wenn die neue Zahl nicht vor der 17 steht. Jede Punktzahl ab 17 passt, auch die 20 aus Teilaufgabe 3.</li>
       </ol>
       <div class="block block-tipp" style="margin:8px 0 0">
         <div class="block-titel">💡 Excel rechnet anders</div>
         <p>Wer diese Aufgabe in Excel mit <code>=QUARTILE.INKL(...;1)</code> nachrechnet, erhält
-        \(Q_1 = 13\) (und \(Q_3 = 17.5\)) — Excel interpoliert linear zwischen Rangwerten, statt
-        die untere Hälfte als eigene Stichprobe zu behandeln. Beide Resultate sind korrekt
-        <em>nach ihrer jeweiligen Definition</em>. Für Handrechnungen im Unterricht gilt
-        die hier verwendete Tukey-Methode.</p>
+        \(Q_1 = 13\) (und \(Q_3 = 17.5\)) — Excel interpoliert linear zwischen benachbarten Werten, statt
+        den Median der unteren Hälfte zu nehmen. Beide Resultate sind korrekt
+        <em>nach ihrer jeweiligen Definition</em>. Für Rechnungen von Hand gilt in diesem Lehrmittel
+        der Median der Hälften.</p>
       </div>
     </div>
   </div>
@@ -724,7 +760,7 @@ MathJax = {
   <div id="l2" class="loesung-body">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p><strong>Mittelwert:</strong> \(\bar{x} = \frac{28.4+28.6+28.5+28.9+28.6}{5} = \frac{143.0}{5} = 28.60\)</p>
+      <p><strong>Mittelwert:</strong> \(\bar{x} = \frac{28.4+28.6+28.5+28.9+28.6}{5} = \frac{143.0}{5} = 28.60\) s</p>
       <p><strong>Abweichungen und Quadrate:</strong></p>
       <table class="ftb-tabelle">
       <tr><th>\(x_i\)</th><th>\(x_i - \bar{x}\)</th><th>\((x_i - \bar{x})^2\)</th></tr>
@@ -744,12 +780,14 @@ MathJax = {
 <h3 id="a3">A3 · Mittelwert oder Median?</h3>
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Mittelwert oder Median?</span></div>
-  In welcher der folgenden Situationen ist der <em>Median</em> aussagekräftiger als der Mittelwert? Begründe jeweils kurz.
+  Welches Lagemass passt: Mittelwert, Median oder Modus? Begründe jeweils kurz.
   <ol class="aufg-liste">
-    <li>Durchschnittliche Körpergrösse aller Schülerinnen einer Klasse.</li>
-    <li>Durchschnittliches Vermögen der Bewohnerinnen eines Quartiers, in dem auch eine Milliardärin wohnt.</li>
-    <li>Durchschnittliche Wartezeit am Bankschalter, gemessen über eine Woche.</li>
-    <li>Durchschnittlicher Notendurchschnitt aller Schülerinnen einer Schule.</li>
+    <li>Typische Körpergrösse der Schülerinnen einer Klasse.</li>
+    <li>Typisches Vermögen in einem Quartier, in dem auch eine Milliardärin wohnt.</li>
+    <li>Typische Wartezeit am Bankschalter, gemessen über eine Woche.</li>
+    <li>Typischer Notendurchschnitt der Lernenden einer Schule.</li>
+    <li>Eine Mensa kennt ihren Brotverbrauch an 20 Tagen. An zwei Tagen war er wegen eines Anlasses viel höher. Sie will den Verbrauch eines ganzen Jahres schätzen.</li>
+    <li>Ein Schuhladen will wissen, welche Grösse er am meisten nachbestellen muss.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l3')">Lösung anzeigen</button>
   <div id="l3" class="loesung-body">
@@ -759,7 +797,9 @@ MathJax = {
       <li><strong>Mittelwert genügt</strong> — Körpergrössen sind annähernd symmetrisch verteilt, ohne extreme Ausreisser.</li>
       <li><strong>Median deutlich besser</strong> — die Milliardärin verzerrt den Mittelwert massiv. Der Median beschreibt die typische Bewohnerin realistisch.</li>
       <li><strong>Median oft besser</strong> — Wartezeiten sind meist rechtsschief: viele kurze Wartezeiten, einzelne sehr lange. Der Median sagt, was du „normalerweise" erwarten musst.</li>
-      <li><strong>Mittelwert genügt</strong> — Notendurchschnitte sind in einem festen Bereich (1–6), starke Ausreisser sind nicht möglich.</li>
+      <li><strong>Mittelwert genügt</strong> — Notendurchschnitte sind in einem festen Bereich (1–6), sehr weit entfernte Ausreisser sind nicht möglich.</li>
+      <li><strong>Mittelwert</strong> — gesucht ist eine Summe. Mittelwert mal Anzahl Tage gibt den Verbrauch. Auch die zwei Tage mit Anlass gehören dazu, denn solche Tage gibt es auch im Rest des Jahres.</li>
+      <li><strong>Modus</strong> — gesucht ist die häufigste Grösse. Der Mittelwert könnte eine Grösse sein, die es gar nicht gibt.</li>
       </ol>
     </div>
   </div>
@@ -775,6 +815,7 @@ MathJax = {
     <li>Standardabweichung der Stichprobe</li>
     <li>Quartilsdifferenz (in einer einzigen Formel)</li>
     <li>Anzahl der Werte, die <em>grösser</em> als der Mittelwert sind. (Tipp: Funktion ZÄHLENWENN.)</li>
+    <li>Die Auswertung zeigt: kleinster Wert 12, grösster Wert 95, Mittelwert 48.3, Median 47, Standardabweichung 110. Welche Zahl kann nicht stimmen? Begründe.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l4')">Lösung anzeigen</button>
   <div id="l4" class="loesung-body">
@@ -784,16 +825,17 @@ MathJax = {
       <li><code>=MITTELWERT(A2:A151)</code></li>
       <li><code>=MEDIAN(A2:A151)</code></li>
       <li><code>=STABW.S(A2:A151)</code></li>
-      <li><code>=QUARTILE.INKL(A2:A151;3) − QUARTILE.INKL(A2:A151;1)</code></li>
-      <li><code>=ZÄHLENWENN(A2:A151;">"&amp;MITTELWERT(A2:A151))</code></li>
+      <li><code>=QUARTILE.INKL(A2:A151;3)-<wbr>QUARTILE.INKL(A2:A151;1)</code></li>
+      <li><code>=ZÄHLENWENN(A2:A151;<wbr>">"&amp;<wbr>MITTELWERT(A2:A151))</code></li>
+      <li>Die Standardabweichung. Die Spannweite ist \(95 - 12 = 83\), und die Standardabweichung ist nie grösser als die Spannweite. Vermutlich enthält der Bereich in der Formel falsche Zellen. Mittelwert und Median liegen zwischen 12 und 95, sie sind möglich.</li>
       </ol>
-      <p>Bei e) ist das <code>&amp;</code>-Zeichen wichtig: es verbindet den Vergleichsoperator <code>"&gt;"</code> mit dem Wert des Mittelwerts zu einer einzigen Zeichenkette, die ZÄHLENWENN als Kriterium akzeptiert.</p>
+      <p>Bei 5. ist das <code>&amp;</code>-Zeichen wichtig: es verbindet den Vergleichsoperator <code>"&gt;"</code> mit dem Wert des Mittelwerts zu einer einzigen Zeichenkette, die ZÄHLENWENN als Kriterium akzeptiert.</p>
       <div class="block block-tipp" style="margin-top:8px">
         <div class="block-titel">💡 Alternative Formel-Varianten</div>
         <p>Eine echte <em>Ein-Funktions-IQR</em>-Funktion gibt es in Excel/LibreOffice nicht. Praktikable Alternativen:</p>
         <ul style="margin:4px 0 4px 1.4em">
-          <li><strong>Mit Hilfszellen:</strong> in B1 <code>=QUARTILE.INKL(A2:A151;3)</code>, in B2 <code>=QUARTILE.INKL(A2:A151;1)</code>, dann in B3 <code>=B1−B2</code>. Vorteil: Q1 und Q3 sind auch einzeln sichtbar.</li>
-          <li><strong>Alternative Quartile-Konvention:</strong> <code>=QUARTILE.EXC(A2:A151;3) − QUARTILE.EXC(A2:A151;1)</code> verwendet die Hyndman-Fan-Variante 6 — gibt bei kleinen Stichproben andere Werte (siehe Kasten „Excel-Quartile ≠ Handrechnung").</li>
+          <li><strong>Mit Hilfszellen:</strong> in B1 <code>=QUARTILE.INKL(A2:A151;3)</code>, in B2 <code>=QUARTILE.INKL(A2:A151;1)</code>, dann in B3 <code>=B1-B2</code>. Vorteil: Q1 und Q3 sind auch einzeln sichtbar.</li>
+          <li><strong>Alternative Quartile-Konvention:</strong> <code>=QUARTILE.EXKL(A2:A151;3)-<wbr>QUARTILE.EXKL(A2:A151;1)</code> interpoliert nach einer anderen Regel und gibt bei kleinen Stichproben andere Werte (siehe Kasten „Excel-Quartile ≠ Handrechnung").</li>
         </ul>
       </div>
     </div>
@@ -808,22 +850,22 @@ MathJax = {
     <tr><th></th><th>Klasse X</th><th>Klasse Y</th></tr>
     <tr><td class="td-x">Mittelwert</td><td class="td-y">4.6</td><td class="td-y">4.6</td></tr>
     <tr><td class="td-x">Median</td><td class="td-y">4.7</td><td class="td-y">5.1</td></tr>
-    <tr><td class="td-x">Standardabweichung</td><td class="td-y">0.8</td><td class="td-y">1.5</td></tr>
-    <tr><td class="td-x">Quartilsdifferenz</td><td class="td-y">1.0</td><td class="td-y">2.4</td></tr>
+    <tr><td class="td-x">Standardabweichung</td><td class="td-y">0.8</td><td class="td-y">1.4</td></tr>
+    <tr><td class="td-x">Quartilsdifferenz</td><td class="td-y">0.9</td><td class="td-y">1.1</td></tr>
   </table>
   <ol class="aufg-liste">
     <li>Welche Klasse hat ein homogeneres Ergebnis? Begründe.</li>
     <li>In welcher Klasse ist die Verteilung schief? Wie erkennst du das aus den Masszahlen?</li>
-    <li>In welcher Klasse vermutest du eher Ausreisser? Begründe.</li>
+    <li>In welcher Klasse vermutest du eher Ausreisser? Vergleiche dazu Standardabweichung und Quartilsdifferenz.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l5')">Lösung anzeigen</button>
   <div id="l5" class="loesung-body">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-      <li><strong>Klasse X</strong> ist homogener: kleinere Standardabweichung (0.8 vs. 1.5) und kleinere Quartilsdifferenz (1.0 vs. 2.4). Die Ergebnisse liegen näher beieinander.</li>
-      <li><strong>Klasse Y</strong> ist schief: Mittelwert (4.6) und Median (5.1) liegen 0.5 Punkte auseinander. Da der Median <em>höher</em> ist als der Mittelwert, ist die Verteilung <em>linksschief</em> — der „Schwanz" mit den niedrigen Werten zieht den Mittelwert nach unten. In Klasse X (4.6 vs. 4.7) liegen die beiden fast gleich auf, also nahezu symmetrisch.</li>
-      <li><strong>Klasse Y</strong>: grosse Streumasse <em>plus</em> deutlicher Unterschied zwischen Mittelwert und Median deuten auf einzelne weit nach unten abweichende Werte (Ausreisser) hin.</li>
+      <li><strong>Klasse X</strong> ist homogener: kleinere Standardabweichung (0.8 gegen 1.4) und kleinere Quartilsdifferenz (0.9 gegen 1.1). Die Ergebnisse liegen näher beieinander.</li>
+      <li><strong>Klasse Y</strong> ist schief: Mittelwert (4.6) und Median (5.1) liegen 0.5 Noten auseinander, das ist mehr als \(0.3 \cdot s = 0.42\). Da der Median <em>höher</em> ist als der Mittelwert, ist die Verteilung <em>linksschief</em> — der „Schwanz" mit den niedrigen Werten zieht den Mittelwert nach unten. In Klasse X (4.6 und 4.7) ist der Unterschied klein, sie ist annähernd symmetrisch.</li>
+      <li><strong>Klasse Y</strong>: Die mittlere Hälfte der Noten ist nur 1.1 breit, die Standardabweichung mit 1.4 aber grösser. Sie wird also von wenigen Noten weit weg von der Mitte aufgebläht. Weil der Mittelwert unter dem Median liegt, sind es sehr tiefe Noten. In Klasse X gibt es dieses Zeichen nicht.</li>
       </ol>
     </div>
   </div>
@@ -846,8 +888,8 @@ MathJax = {
       <p>Da diese Aufgabe individuell ist, hier nur ein Kontroll-Schema:</p>
       <ul>
       <li>Stimmt deine Anzahl Werte? Hast du n korrekt gezählt?</li>
-      <li>Liegt der Median <em>zwischen</em> Q<sub>1</sub> und Q<sub>3</sub>? (Sonst hast du dich verrechnet.)</li>
-      <li>Ist die Standardabweichung positiv und in einer plausiblen Grössenordnung verglichen mit dem Mittelwert?</li>
+      <li>Liegt der Median zwischen Q<sub>1</sub> und Q<sub>3</sub> (oder ist er gleich einem davon)? (Sonst hast du dich verrechnet.)</li>
+      <li>Ist die Standardabweichung kleiner als die Spannweite und grösser als null? (Null ist sie nur, wenn alle Werte gleich sind.)</li>
       <li>Wenn Mittelwert und Median weit auseinander liegen → suche im Boxplot oder Histogramm nach Ausreissern. Prüfe, ob der Median das bessere Lagemass ist.</li>
       <li>Tipp: Lass eine zweite Person dieselbe Stichprobe in der Tabellenkalkulation nachrechnen — so findest du Tippfehler.</li>
       </ul>
@@ -863,13 +905,12 @@ MathJax = {
       <li><strong>QD:</strong> \(200 - 110 = 90\) min</li>
       <li><strong>Standardabweichung:</strong> \(s \approx 64.5\) min (Quadratwurzel der Varianz \(s^2 \approx 4159\), berechnet mit \(\tfrac{1}{n-1}\sum (x_i - \bar{x})^2\); händisch mühsam, Tabellenkalkulation empfohlen).</li>
       </ul>
-      <p><strong>Interpretation</strong> (3 Sätze): Die mittlere Bildschirmzeit liegt bei rund
-      161 min/Tag, der Median bei 155 min — die beiden Lagemasse stimmen fast überein, die
-      Verteilung ist also annähernd symmetrisch. Der höchste Wert (320 min) liegt rund
-      2.5 Standardabweichungen über dem Mittelwert und ist auffällig hoch; ein eindeutiger
-      Ausreisser ist er nicht (nach der Faustregel «mehr als 1.5 · QD über \(Q_3\)» läge die
-      Grenze bei \(200 + 1.5 \cdot 90 = 335\) min). Der Median reagiert auf diesen hohen Wert
-      weniger empfindlich und ist darum das etwas robustere Lagemass — der Unterschied zum
+      <p><strong>Interpretation:</strong> Die mittlere Bildschirmzeit liegt bei rund
+      161 min/Tag, der Median bei 155 min — die beiden Lagemasse liegen nahe
+      beieinander, das spricht für eine annähernd symmetrische Verteilung. Der höchste Wert (320 min) liegt rund
+      2.5 Standardabweichungen über dem Mittelwert und ist auffällig hoch. Nach der Faustregel
+      ist er aber kein Ausreisser, die Grenze liegt bei \(200 + 1.5 \cdot 90 = 335\) min. Der Median reagiert auf diesen hohen Wert
+      weniger empfindlich und ist darum etwas robuster — der Unterschied zum
       Mittelwert ist mit 6 min jedoch klein.</p>
     </div>
   </div>
@@ -893,9 +934,9 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li><strong>Klasse X</strong>: \(\bar{x} = \tfrac{37.3}{8} \approx 4.66\), Median \(= \tfrac{4.5 + 4.8}{2} = 4.65\), Spannweite \(= 5.3 - 4.0 = 1.3\). <strong>Klasse Y</strong>: \(\bar{y} = \tfrac{36.5}{8} \approx 4.56\), Median \(= \tfrac{4.5 + 5.0}{2} = 4.75\), Spannweite \(= 6.0 - 2.5 = 3.5\).</li>
-        <li>Klasse X ist homogener — Spannweite \(1.3\) gegenüber \(3.5\) bei Y. Die meisten X-Lernenden liegen knapp um \(4.5\), bei Y reichen die Noten von „ungenügend" bis „sehr gut".</li>
-        <li>Die Mittelwerte sind fast identisch (\(4.66\) vs. \(4.56\)). Die Aussage „X ist besser" stützt sich also auf eine winzige Differenz und ignoriert die deutlich grössere Streuung in Y. Korrekter wäre: „Im Mittel praktisch gleich; X homogener, Y stärker gespreizt." Wer urteilt, sollte beide Aspekte (Lage + Streuung) berücksichtigen.</li>
+        <li><strong>Klasse X</strong>: \(\bar{x} = \tfrac{37.3}{8} \approx 4.66\), Median \(= \tfrac{4.5 + 4.8}{2} = 4.65\), Spannweite \(= 5.3 - 4.0 = 1.3\). <strong>Klasse Y</strong>: \(\bar{x} = \tfrac{36.5}{8} \approx 4.56\), Median \(= \tfrac{4.5 + 5.0}{2} = 4.75\), Spannweite \(= 6.0 - 2.5 = 3.5\).</li>
+        <li>Klasse X ist homogener — Spannweite \(1.3\) gegenüber \(3.5\) bei Y. In X haben alle mindestens eine \(4.0\), in Y reichen die Noten von \(2.5\) bis \(6.0\).</li>
+        <li>Es stimmt, dass der Mittelwert von X höher ist. Der Unterschied von \(0.1\) ist aber winzig, und beim Median ist es umgekehrt: \(4.65\) bei X, \(4.75\) bei Y. Ausgeblendet wird die Streuung: In Y gibt es zwei Sechsen, aber auch zwei ungenügende Noten. Besser wäre: „Im Mittel praktisch gleich, X homogener, Y stärker gestreut."</li>
       </ol>
     </div>
   </div>
@@ -916,12 +957,12 @@ MathJax = {
     <tr><th>Masszahl</th><th>Symbol</th><th>Was sagt sie?</th><th>Wann besonders nützlich</th></tr>
   </thead>
   <tbody>
-    <tr><td>Mittelwert</td><td>\(\bar{x}\)</td><td>Schwerpunkt der Daten</td><td>Symmetrische Verteilung, keine Ausreisser</td></tr>
-    <tr><td>Median</td><td>\(\tilde{x}\)</td><td>Mitte der sortierten Liste (50/50)</td><td>Schiefe Verteilung, Ausreisser, Vergleiche</td></tr>
-    <tr><td>Modus</td><td>\(\hat{x}\)</td><td>Häufigster Wert</td><td>Kategoriale Daten, multimodale Verteilungen</td></tr>
-    <tr><td>Spannweite</td><td>\(R\)</td><td>Abstand grösster − kleinster Wert</td><td>Schneller Überblick; empfindlich für Ausreisser</td></tr>
-    <tr><td>Standardabweichung</td><td>\(s\)</td><td>Streuung um den Mittelwert (quadratisches Mittel)</td><td>Symmetrische Daten, präzise Streuungs­angabe</td></tr>
-    <tr><td>Quartilsdifferenz</td><td>\(Q_3 - Q_1\)</td><td>Breite der mittleren 50 %</td><td>Robust, passt zu Median und Boxplot</td></tr>
+    <tr><td>Mittelwert</td><td>\(\bar{x}\)</td><td>Schwerpunkt der Daten</td><td>Symmetrische Verteilung, keine Ausreisser; immer, wenn eine Summe gefragt ist</td></tr>
+    <tr><td>Median</td><td>\(\tilde{x}\)</td><td>Mitte der sortierten Liste (50/50)</td><td>Schiefe Verteilung, Ausreisser; geht auch bei Kategorien mit Reihenfolge</td></tr>
+    <tr><td>Modus</td><td>\(\hat{x}\)</td><td>Häufigster Wert</td><td>Daten ohne Reihenfolge; Frage nach dem häufigsten Wert</td></tr>
+    <tr><td>Spannweite</td><td>\(R\)</td><td>Abstand vom kleinsten zum grössten Wert</td><td>Schneller Überblick; empfindlich für Ausreisser</td></tr>
+    <tr><td>Standardabweichung</td><td>\(s\)</td><td>Streuung um den Mittelwert (quadratisches Mittel)</td><td>Symmetrische Verteilung, passt zum Mittelwert</td></tr>
+    <tr><td>Quartilsdifferenz</td><td>\(\text{QD}\)</td><td>Breite der mittleren 50 %</td><td>Robust, passt zu Median und Boxplot</td></tr>
   </tbody>
 </table>
 
@@ -1172,7 +1213,7 @@ MathJax = {
 
 <h2 id="downloads">Zusatzmaterial</h2>
 
-<p>Zum Ausdrucken und Mitnehmen — Theorie, Formelsammlung, Karteikarten und Aufgaben mit Lösungen.</p>
+<p>Zum Ausdrucken und Mitnehmen — Theorie, Karteikarten und Aufgaben mit Lösungen.</p>
 
 <div class="dl-grid">
   <a href="../downloads/grundlagen/g4-3-masszahlen/handout.html" target="_blank" rel="noopener" class="dl"><span class="dl-ic">📄</span><div><div class="dl-t">Handout</div><div class="dl-s">Theorie kompakt — alle Definitionen und Formeln</div><div class="dl-fmt">Druckseite</div></div></a>
@@ -1324,11 +1365,11 @@ function showLage(key, btn){
     // Rechtsbuendig am Plotrand statt auf fester Breite: die Zeilen sind je nach
     // Zahlenwert unterschiedlich lang und liefen sonst rechts aus dem Bild.
     // Die B-Zeile liegt tiefer, damit sie nicht auf der Achsenbeschriftung „Note" sitzt.
-    ctx.fillStyle = '#10b981'; ctx.font = '13px JetBrains Mono, monospace';
-    beschriftung(ctx, 'MW = ' + meanA.toFixed(2) + ';  Spannweite = ' + spanA.toFixed(1),
+    ctx.fillStyle = '#1f6b3a'; ctx.font = '13px JetBrains Mono, monospace';
+    beschriftung(ctx, 'Mittelwert ' + meanA.toFixed(1) + ', Spannweite ' + spanA.toFixed(1),
                  W - padR, yA + 22, {align:'right', W, H});
-    ctx.fillStyle = '#f59e0b';
-    beschriftung(ctx, 'MW = ' + meanB.toFixed(2) + ';  Spannweite = ' + spanB.toFixed(1),
+    ctx.fillStyle = '#b85c00';
+    beschriftung(ctx, 'Mittelwert ' + meanB.toFixed(1) + ', Spannweite ' + spanB.toFixed(1),
                  W - padR, yB + 52, {align:'right', W, H});
   }
 
@@ -1341,7 +1382,9 @@ function showLage(key, btn){
 (function(){
   const FIX = [3500, 3800, 4000, 4200, 4400, 4600];   // sechs Angestellte
   const MEDIAN = 4200;                                 // 4. von 7 sortierten Werten (Ausreisser ≥ 4600)
-  const fmtFr = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '’');
+  // wie im Text: vierstellig ohne Trennung (7071), fünfstellig mit Abstand (25 000)
+  const fmtFr = n => { const t = Math.round(n).toString(); return t.length > 4 ? t.slice(0, -3) + '\u00a0' + t.slice(-3) : t; };
+  const ungefaehr = n => (Math.abs(n - Math.round(n)) > 1e-9 ? '≈ ' : '') + fmtFr(n);
   function rbRender(){
     const c = document.getElementById('cv-robust');
     if (!c) return;
@@ -1349,7 +1392,7 @@ function showLage(key, btn){
     document.getElementById('rb-val').textContent = fmtFr(X);
     const werte = FIX.concat([X]);
     const mean = werte.reduce((a, b) => a + b, 0) / werte.length;
-    document.getElementById('rb-mean').textContent = fmtFr(mean);
+    document.getElementById('rb-mean').textContent = ungefaehr(mean);
     const dpr = window.devicePixelRatio || 1;
     const W = c.offsetWidth || 480, H = c.offsetHeight || 170;
     c.width = W * dpr; c.height = H * dpr;
@@ -1357,7 +1400,7 @@ function showLage(key, btn){
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
     const padL = 40, padR = 30, vMin = 3000, vMax = 31000;
     const xPx = v => padL + (v - vMin) / (vMax - vMin) * (W - padL - padR);
-    const cl = x => Math.max(60, Math.min(W - 60, x));
+    const cl = x => Math.max(66, Math.min(W - 66, x));
     const yAxis = H - 46;
     // Achse + Ticks (Beschriftung in Tausend)
     ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.4;
@@ -1368,7 +1411,7 @@ function showLage(key, btn){
       ctx.beginPath(); ctx.moveTo(xPx(v), yAxis - 3); ctx.lineTo(xPx(v), yAxis + 3); ctx.stroke();
       ctx.fillText(v / 1000, xPx(v), yAxis + 16);
     }
-    ctx.textAlign = 'right'; ctx.fillText('Fr. (in Tausend)', W - padR, yAxis + 30);
+    ctx.textAlign = 'right'; ctx.fillText('CHF (in Tausend)', W - padR, yAxis + 30);
     // Löhne als Punkte (sechs grün, Ausreisser orange)
     for (const v of FIX){
       ctx.fillStyle = '#10b981';
@@ -1384,10 +1427,10 @@ function showLage(key, btn){
     ctx.beginPath(); ctx.moveTo(xPx(mean), yAxis - 56); ctx.lineTo(xPx(mean), yAxis + 4); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#dc2626'; ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-    beschriftung(ctx, 'Mittelwert ' + fmtFr(mean), cl(xPx(mean)), yAxis - 62, {align:'center', W, H});
+    beschriftung(ctx, 'Mittelwert ' + ungefaehr(mean), cl(xPx(mean)), yAxis - 62, {align:'center', W, H});
     // Median-Beschriftung nach der Mittelwert-Linie, damit die Linie sie nicht durchkreuzt
     ctx.fillStyle = '#0f7a3a'; ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-    beschriftung(ctx, 'Median 4200', cl(xPx(MEDIAN)), yAxis - 38, {align:'center', W, H});
+    beschriftung(ctx, 'Median 4200', cl(xPx(MEDIAN)), yAxis - 38, {align:'center', bg:'#fff', pad:3, W, H});
   }
   const slR = document.getElementById('sl-robust');
   if (slR){
