@@ -258,7 +258,7 @@ MathJax = {
     <ul>
       <li>Ich kann erklären, was ein lineares Gleichungssystem ist und was eine Lösung (ein Zahlenpaar) erfüllen muss.</li>
       <li>Ich kann 2×2-Systeme mit Einsetz-, Gleichsetz- und Additionsverfahren lösen und das passende Verfahren wählen.</li>
-      <li>Ich kann die Lösungsmenge grafisch deuten: Schnittpunkt, parallele oder identische Geraden.</li>
+      <li>Ich kann die zwei Geraden eines 2×2-Systems zeichnen und die Lösungsmenge daran ablesen und deuten: Schnittpunkt, parallele oder identische Geraden.</li>
       <li>Ich kann die drei Lösungsfälle rechnerisch erkennen (eindeutig, leer, unendlich) und bei einem Parameter \(k\) angeben und geometrisch begründen, für welche Werte welcher Fall eintritt.</li>
       <li>Ich kann Systeme mit Unbekannten im Nenner durch Substitution auf ein lineares System zurückführen und zurücksubstituieren.</li>
       <li>Ich kann 3×3-Systeme durch schrittweises Eliminieren auf 2×2 zurückführen.</li>
@@ -349,12 +349,13 @@ denkbar, ebenso 8 und 12. Erst die zweite Bedingung legt das Paar eindeutig fest
 
   <p>Das allgemeine 2×2-System lautet</p>
   \[ \begin{cases} a \cdot x + b \cdot y = c \\ d \cdot x + e \cdot y = f \end{cases} \]
-  <p>mit Koeffizienten \(a, b, c, d, e, f \in \mathbb{R}\). Eine <strong>Lösung</strong> ist
+  <p>mit den Koeffizienten \(a, b, d, e \in \mathbb{R}\) und den Konstanten \(c, f \in \mathbb{R}\). In jeder Gleichung
+  ist mindestens einer der beiden Koeffizienten nicht null. Eine <strong>Lösung</strong> ist
   ein Zahlenpaar \((x \mid y)\), das beide Gleichungen erfüllt.</p>
 </div>
 
 <div class="block block-def">
-  <div class="block-titel">📘 Lösungsmenge \(\mathbb{L}\)</div>
+  <div class="block-titel"><span>📘 Lösungsmenge \(\mathbb{L}\)</span></div>
   <p>Die Lösungsmenge \(\mathbb{L}\) eines LGS enthält <strong>alle</strong> Tupel, die das System erfüllen. Sie kann</p>
   <ul>
     <li><strong>genau ein</strong> Tupel enthalten — z. B. \(\mathbb{L} = \{(10 \mid 10)\}\) (eindeutige Lösung)</li>
@@ -434,7 +435,7 @@ unterschiedliche Aspekte sichtbar.</p>
      ════════════════════════════════════════════════════════════════ -->
 <h2 id="verfahren">Vier Lösungsverfahren</h2>
 
-<p>Es gibt <strong>vier</strong> Wege zur Lösung eines linearen Gleichungssystems: drei
+<p>Wir lösen ein 2×2-System auf <strong>vier</strong> Wegen: drei
 analytische — Einsetzen, Gleichsetzen, Addition — und das grafische Verfahren.
 Sie führen alle zur selben Lösungsmenge, aber je nach System ist die eine oder die andere
 Methode am bequemsten.</p>
@@ -445,9 +446,25 @@ Methode am bequemsten.</p>
     <tr><td><strong>Grafisch</strong></td><td>Verständnis, schnelle Überschlags-Antwort</td><td>Beide Gleichungen als Gerade zeichnen, Schnittpunkt ablesen.</td></tr>
     <tr><td><strong>Einsetzen</strong></td><td>Eine Variable steht schon allein (z. B. \(y = 2x+1\))</td><td>Ausdruck in die andere Gleichung einsetzen.</td></tr>
     <tr><td><strong>Gleichsetzen</strong></td><td>Beide Gleichungen sind nach derselben Variable aufgelöst</td><td>Die zwei Ausdrücke gleichsetzen.</td></tr>
-    <tr><td><strong>Addition</strong></td><td>Eine Variable hat in beiden Gleichungen passende Koeffizienten</td><td>Eine Gleichung passend multiplizieren, dann beide addieren — eine Variable fällt weg.</td></tr>
+    <tr><td><strong>Addition</strong></td><td>Eine Variable hat in beiden Gleichungen passende Koeffizienten</td><td>Eine oder beide Gleichungen passend multiplizieren, dann addieren — eine Variable fällt weg.</td></tr>
   </tbody>
 </table>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel: grafisch lösen von Hand</div>
+  \[ \begin{cases} 2 \cdot x + 3 \cdot y = 12 & \text{(I)} \\ x - y = 1 & \text{(II)} \end{cases} \]
+  <p><strong>Zeichnen:</strong> Für jede Gerade genügen zwei Punkte. Am schnellsten findet man die Achsenschnittpunkte:
+  einmal \(y = 0\) setzen, einmal \(x = 0\).</p>
+  <ul style="margin:6px 0 0 22px">
+    <li>(I): \(y = 0\) ergibt \(x = 6\), und \(x = 0\) ergibt \(y = 4\). Punkte \((6 \mid 0)\) und \((0 \mid 4)\).</li>
+    <li>(II): \(y = 0\) ergibt \(x = 1\), und \(x = 0\) ergibt \(y = -1\). Punkte \((1 \mid 0)\) und \((0 \mid -1)\).</li>
+  </ul>
+  <div class="cv-wrap" style="max-width:380px;margin-top:10px"><canvas id="cv-hand"></canvas></div>
+  <p style="margin-top:8px"><strong>Ablesen und prüfen:</strong> Der Schnittpunkt ist \((3 \mid 2)\). Probe in (I): \(2 \cdot 3 + 3 \cdot 2 = 12\) ✓,
+  in (II): \(3 - 2 = 1\) ✓. Also \(\mathbb{L} = \{(3 \mid 2)\}\).</p>
+  <p>Oder du löst nach \(y\) auf und zeichnest mit Achsenabschnitt und Steigung <a class="quer" href="g3-2-lineare-funktionen.html">↗ 3.2</a>:
+  \(y = -\frac{2}{3} \cdot x + 4\) und \(y = x - 1\).</p>
+</div>
 
 <p>Wir zeigen die drei <em>analytischen</em> Verfahren am gleichen Beispielsystem aus dem
 vorhergehenden Abschnitt. Wähle ein Verfahren und klicke dich Schritt für Schritt durch:</p>
@@ -498,6 +515,15 @@ vorhergehenden Abschnitt. Wähle ein Verfahren und klicke dich Schritt für Schr
       </div>
     </div>
   </div>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel: Addition, beide Gleichungen multiplizieren</div>
+  \[ \begin{cases} 3 \cdot x + 2 \cdot y = 12 & \text{(I)} \\ 5 \cdot x - 3 \cdot y = 1 & \text{(II)} \end{cases} \]
+  <p>Hier hebt sich beim Addieren noch nichts weg. Damit \(y\) wegfällt, müssen die Koeffizienten von \(y\) entgegengesetzt sein. Das kleinste gemeinsame Vielfache von 2 und 3 ist 6:</p>
+  \[ \begin{array}{rl} 3 \cdot \text{(I):} & 9 \cdot x + 6 \cdot y = 36 \\ 2 \cdot \text{(II):} & 10 \cdot x - 6 \cdot y = 2 \\ \hline \text{Addition:} & 19 \cdot x = 38 \end{array} \]
+  <p>Also \(x = 2\). In (I): \(6 + 2 \cdot y = 12\), also \(y = 3\). Probe in (II): \(5 \cdot 2 - 3 \cdot 3 = 1\) ✓. \(\mathbb{L} = \{(2 \mid 3)\}\).</p>
+  <p>Multipliziert wird immer die <em>ganze</em> Gleichung, auch die rechte Seite.</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:10px">
@@ -585,7 +611,7 @@ löst du mit den drei bekannten Verfahren.</p>
 </div>
 
 <div class="block block-fehler">
-  <div class="block-titel">⚠ Achtung: Rücksubstitution und der Sonderfall \(u = 0\)</div>
+  <div class="block-titel"><span>⚠ Achtung: Rücksubstitution und der Sonderfall \(u = 0\)</span></div>
   <p>Mit \(u = 1\) und \(v = 2\) ist die Aufgabe noch nicht gelöst: Gefragt sind \(x\) und \(y\). Ausserdem hat
   nicht jeder Wert eine Rücksubstitution. Der Kehrwert \(\frac{1}{x}\) ist <strong>nie null</strong>. Ergibt die
   Rechnung \(u = 0\) oder \(v = 0\), gibt es kein passendes \(x\) bzw. \(y\), und das System hat <strong>keine Lösung</strong>.</p>
@@ -644,7 +670,7 @@ das die drei Lagebeziehungen, die zwei Geraden in der Ebene haben können:</p>
           <div class="anim-hinweis rechts">
             <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
             <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-              <div class="ah-text">Die drei Lösungsfälle sind die drei Lagen zweier Geraden: schneidend (genau eine Lösung), parallel (keine), identisch (unendlich viele). Entscheidend ist der Vergleich der Steigungen — verschiedene Steigungen schneiden sich immer, gleiche Steigungen nie, ausser die Geraden fallen ganz zusammen. Hier steht zu jedem Fall ein festes System mit seiner Rechnung; im Geradenbüschel darunter kippst du die zweite Gerade stetig und siehst, wie ein Fall in den anderen übergeht.</div>
+              <div class="ah-text">Die drei Lösungsfälle sind die drei Lagen zweier Geraden: schneidend (genau eine Lösung), parallel (keine), identisch (unendlich viele). Entscheidend ist der Vergleich der Steigungen — Geraden mit verschiedenen Steigungen schneiden sich immer, Geraden mit gleicher Steigung nie, ausser sie fallen ganz zusammen. Hier steht zu jedem Fall ein festes System mit seiner Rechnung; im Geradenbüschel darunter kippst du die zweite Gerade stetig und siehst, wie ein Fall in den anderen übergeht.</div>
             </div>
           </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -674,7 +700,7 @@ das die drei Lagebeziehungen, die zwei Geraden in der Ebene haben können:</p>
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Der Schnittpunkt flieht ins Unendliche, je näher die Steigungen zusammenrücken. Bei \(m = 2\) haben die Geraden dieselbe Steigung: Entweder sind sie identisch (\(c = 4\), unendlich viele Lösungen) oder parallel (\(c \neq 4\), keine). Rechnerisch zeigt es die Subtraktion \(g_2 - g_1\): Es bleibt \((m - 2) \cdot x = c - 4\). Für \(m \neq 2\) lässt sich nach \(x\) auflösen; bei \(m = 2\) fällt \(x\) weg, und erst \(c\) entscheidet: \(0 = c - 4\) ist für \(c \neq 4\) ein Widerspruch (keine Lösung), für \(c = 4\) die wahre Aussage \(0 = 0\) (unendlich viele). Mit einem Parameter \(k\) ist es dasselbe Bild: Bei «\(k\) in der Konstanten» haben beide Geraden für jedes \(k\) die Steigung \(\frac{1}{2}\), sie sind parallel und fallen nur beim kritischen Wert \(k = -3\) zusammen (identisch). Bei «\(k\) im Koeffizienten» kippen beide Geraden mit \(k\): \(g_1\) dreht sich um \((2 \mid 0)\), \(g_2\) um \((0 \mid 1)\). Nur bei \(k = -2\) (parallel) und \(k = 2\) (identisch) sind die Koeffizienten proportional; jeder andere Wert ergibt genau einen Schnittpunkt. Nähert sich \(k\) dem Wert \(-2\), flieht der Schnittpunkt; nähert es sich \(2\), bleibt er in der Nähe von \(\left(1 \mid \tfrac{1}{2}\right)\) — dort drehen sich die beiden Geraden ineinander.</div>
+        <div class="ah-text">Für \(c \neq 4\) flieht der Schnittpunkt ins Unendliche, wenn die Steigungen zusammenrücken. Für \(c = 4\) bleibt er bei \((0 \mid 4)\), weil beide Geraden durch diesen Punkt gehen. Bei \(m = 2\) haben die Geraden dieselbe Steigung: Entweder sind sie identisch (\(c = 4\), unendlich viele Lösungen) oder parallel (\(c \neq 4\), keine). Rechnerisch zeigt es die Subtraktion \(g_2 - g_1\): Es bleibt \((m - 2) \cdot x = c - 4\). Für \(m \neq 2\) lässt sich nach \(x\) auflösen; bei \(m = 2\) fällt \(x\) weg, und erst \(c\) entscheidet: \(0 = c - 4\) ist für \(c \neq 4\) ein Widerspruch (keine Lösung), für \(c = 4\) die wahre Aussage \(0 = 0\) (unendlich viele). Mit einem Parameter \(k\) ist es dasselbe Bild: Bei «\(k\) in der Konstanten» haben beide Geraden für jedes \(k\) die Steigung \(\frac{1}{2}\), sie sind parallel und fallen nur beim kritischen Wert \(k = -3\) zusammen (identisch). Bei «\(k\) im Koeffizienten» kippen beide Geraden mit \(k\): \(g_1\) dreht sich um \((2 \mid 0)\), \(g_2\) um \((0 \mid 1)\). Nur bei \(k = -2\) (parallel) und \(k = 2\) (identisch) sind die Koeffizienten proportional; jeder andere Wert ergibt genau einen Schnittpunkt. Nähert sich \(k\) dem Wert \(-2\), flieht der Schnittpunkt; nähert es sich \(2\), bleibt er in der Nähe von \(\left(1 \mid \tfrac{1}{2}\right)\) — dort drehen sich die beiden Geraden ineinander.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -729,7 +755,7 @@ das die drei Lagebeziehungen, die zwei Geraden in der Ebene haben können:</p>
   <div class="cv-wrap" style="max-width:520px"><canvas id="cv-lbuschel" height="300"></canvas></div>
   <div id="lb-cap-k1" hidden style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">System \(g_1\colon 3 \cdot x - 6 \cdot y = 9\) und \(g_2\colon -x + 2 \cdot y = k\). Nach \(y\) aufgelöst: \(g_1\colon y = \frac{1}{2} \cdot x - \frac{3}{2}\) und \(g_2\colon y = \frac{1}{2} \cdot x + \frac{k}{2}\). Beide Steigungen sind \(\frac{1}{2}\), egal welches \(k\): Blass gezeichnet ist \(g_2\) für andere Werte von \(k\), alle parallel zu \(g_1\). Genau eine Lösung gibt es darum für kein \(k\).</div>
   <div id="lb-cap-k2" hidden style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">System \(g_1\colon x + k \cdot y = 2\) und \(g_2\colon k \cdot x + 4 \cdot y = 4\). Beide Geraden hängen von \(k\) ab. Die Koeffizienten sind proportional, wenn \(1 : k = k : 4\), also \(k^2 = 4\): Nur bei \(k = -2\) und \(k = 2\) haben die Geraden dieselbe Steigung. Bei \(k = 0\) ist \(g_1\) die Vertikale \(x = 2\).</div>
-  <div id="lb-cap-mc" style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">Blass gezeichnet ist das <strong>Geradenbüschel</strong>: dieselbe Gerade \(g_2\) für andere Werte von \(c\). Alle Büschelgeraden sind parallel zueinander — \(c\) verschiebt nur, \(m\) kippt. Nach \(y\) aufgelöst lauten die Geraden \(g_1\colon y = -2 \cdot x + 4\) und \(g_2\colon y = -m \cdot x + c\); ihre Steigungen \(-2\) und \(-m\) stimmen genau bei \(m = 2\) überein.</div>
+  <div id="lb-cap-mc" style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">Blass gezeichnet ist dieselbe Gerade \(g_2\) für andere Werte von \(c\): eine Schar paralleler Geraden. \(c\) verschiebt nur, \(m\) kippt. Verändert man \(m\) bei festem \(c\), entsteht das <strong>Geradenbüschel</strong>: Alle Geraden gehen durch \((0 \mid c)\). Nach \(y\) aufgelöst lauten die Geraden \(g_1\colon y = -2 \cdot x + 4\) und \(g_2\colon y = -m \cdot x + c\); ihre Steigungen \(-2\) und \(-m\) stimmen genau bei \(m = 2\) überein.</div>
   </div>
 </div>
 
@@ -768,17 +794,17 @@ nicht für jedes \(k\) neu rechnen, es genügt ein Vergleich der Koeffizienten.<
     </tbody>
   </table>
   </div>
-  <p style="margin-top:6px"><strong>Warum das die Geometrie ist:</strong> Nach \(y\) aufgelöst hat die Gerade \(a \cdot x + b \cdot y = c\) die Steigung \(-\frac{a}{b}\).
-  Proportionale Koeffizienten bedeuten also <em>gleiche Steigung</em>. Zwei Geraden mit gleicher Steigung schneiden sich nie; sie sind
+  <p style="margin-top:6px"><strong>Warum das die Geometrie ist:</strong> Nach \(y\) aufgelöst hat die Gerade \(a \cdot x + b \cdot y = c\) die Steigung \(-\frac{a}{b}\) (für \(b \neq 0\); bei \(b = 0\) ist sie vertikal).
+  Proportionale Koeffizienten bedeuten also <em>gleiche Steigung</em>. Zwei Geraden mit gleicher Steigung schneiden sich nie in genau einem Punkt: Sie sind
   parallel oder fallen zusammen, und das entscheidet die Konstante. Steht in einem Verhältnis eine Null im Nenner, vergleicht man
   über Kreuz: \(\frac{a_1}{a_2} = \frac{b_1}{b_2}\) heisst dasselbe wie \(a_1 \cdot b_2 = a_2 \cdot b_1\).</p>
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel 1: \(k\) in der Konstanten</div>
+  <div class="block-titel"><span>🟢 Beispiel 1: \(k\) in der Konstanten</span></div>
   \[ \begin{cases} 3 \cdot x - 6 \cdot y = 9 & \text{(I)} \\ -x + 2 \cdot y = k & \text{(II)} \end{cases} \]
   <p><strong>Koeffizienten:</strong> \(\frac{3}{-1} = -3\) und \(\frac{-6}{2} = -3\). Die Koeffizienten sind für <em>jedes</em> \(k\) proportional,
-  genau eine Lösung gibt es also nie. Geometrisch: Beide Geraden haben die Steigung \(\frac{1}{2}\), sie sind immer parallel.</p>
+  genau eine Lösung gibt es also nie. Geometrisch: Beide Geraden haben die Steigung \(\frac{1}{2}\), sie sind immer parallel oder identisch.</p>
   <p><strong>Konstanten:</strong> Auch \(\frac{9}{k} = -3\) gilt genau für \(k = -3\). Rechnerisch: \(\text{(I)} + 3 \cdot \text{(II)}\) ergibt \(0 = 9 + 3 \cdot k\).</p>
   <ul style="margin:6px 0 0 22px">
     <li>\(k = -3\): \(0 = 0\) ist immer wahr. Die Geraden sind identisch, unendlich viele Lösungen: \(\mathbb{L} = \left\{\left(x \mid \tfrac{x - 3}{2}\right) : x \in \mathbb{R}\right\}\).</li>
@@ -787,7 +813,7 @@ nicht für jedes \(k\) neu rechnen, es genügt ein Vergleich der Koeffizienten.<
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel 2: \(k\) im Koeffizienten</div>
+  <div class="block-titel"><span>🟢 Beispiel 2: \(k\) im Koeffizienten</span></div>
   \[ \begin{cases} x + k \cdot y = 2 & \text{(I)} \\ k \cdot x + 4 \cdot y = 4 & \text{(II)} \end{cases} \]
   <p><strong>Koeffizienten proportional</strong>, wenn \(\frac{1}{k} = \frac{k}{4}\), über Kreuz \(k \cdot k = 1 \cdot 4\), also \(k^2 = 4\): \(k = 2\) oder \(k = -2\).
   Für jedes andere \(k\) (auch \(k = 0\)) haben die Geraden verschiedene Steigungen und schneiden sich: genau eine Lösung.</p>
@@ -804,16 +830,16 @@ nicht für jedes \(k\) neu rechnen, es genügt ein Vergleich der Koeffizienten.<
 Heikel wird es nur an einer Stelle: beim <strong>Teilen durch einen Term, der \(k\) enthält</strong>.</p>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Ohne Fallunterscheidung: \(k\) nur in den Konstanten</div>
-  \[ \begin{cases} 2 \cdot x + y = 5 \cdot k & \text{(I)} \\ x - 3 \cdot y = -k & \text{(II)} \end{cases} \]
-  <p>Die Koeffizienten \(\frac{2}{1} \neq \frac{1}{-3}\) sind nicht proportional, das System hat also für jedes \(k\) genau eine Lösung.</p>
-  <p>\(3 \cdot \text{(I)} + \text{(II)}\): \(7 \cdot x = 15 \cdot k - k = 14 \cdot k\), also \(x = 2 \cdot k\). Geteilt wird nur durch die Zahl 7, das ist immer erlaubt.
-  In (I): \(4 \cdot k + y = 5 \cdot k\), also \(y = k\).</p>
-  <p>\(\mathbb{L} = \{(2 \cdot k \mid k)\}\). Probe: \(2 \cdot 2k + k = 5k\) ✓ und \(2k - 3k = -k\) ✓.</p>
+  <div class="block-titel"><span>🟢 Ohne Fallunterscheidung: \(k\) nur in den Konstanten</span></div>
+  \[ \begin{cases} 3 \cdot x + 2 \cdot y = 8 \cdot k & \text{(I)} \\ x - y = k & \text{(II)} \end{cases} \]
+  <p>Wegen \(\frac{3}{1} \neq \frac{2}{-1}\) sind die Koeffizienten nicht proportional, das System hat also für jedes \(k\) genau eine Lösung.</p>
+  <p>\(\text{(I)} + 2 \cdot \text{(II)}\): \(5 \cdot x = 8 \cdot k + 2 \cdot k = 10 \cdot k\), also \(x = 2 \cdot k\). Geteilt wird nur durch die Zahl 5, das ist immer erlaubt.
+  In (II): \(2 \cdot k - y = k\), also \(y = k\).</p>
+  <p>\(\mathbb{L} = \{(2 \cdot k \mid k)\}\). Probe: \(3 \cdot 2k + 2 \cdot k = 8k\) ✓ und \(2k - k = k\) ✓.</p>
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Mit Fallunterscheidung: \(k\) im Koeffizienten</div>
+  <div class="block-titel"><span>🟢 Mit Fallunterscheidung: \(k\) im Koeffizienten</span></div>
   <p>Wir lösen das System aus Beispiel 2, \(x + k \cdot y = 2\) (I) und \(k \cdot x + 4 \cdot y = 4\) (II).</p>
   <p>\(\text{(II)} - k \cdot \text{(I)}\) eliminiert \(x\):</p>
   \[ (4 - k^2) \cdot y = 4 - 2 \cdot k \]
@@ -910,7 +936,7 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
   <p>Die Lösungsmenge ist eine ganze <strong>Gerade</strong> im Raum:</p>
   \[ \mathbb{L} = \{ (t \mid t \mid 6 - 2t) \;|\; t \in \mathbb{R} \}. \]
   <p>Probe für \(t = 1\): \((1 \mid 1 \mid 4)\) — G1: \(1+1+4=6\) ✓, G2: \(1-1=0\) ✓, G3: \(2+4=6\) ✓. Probe für \(t = 2\): \((2 \mid 2 \mid 2)\) — G1: \(6\) ✓, G2: \(0\) ✓, G3: \(6\) ✓.</p>
-  <p><strong>Geometrische Deutung:</strong> Jede der drei Gleichungen beschreibt eine Ebene im Raum. Hier ist die dritte Ebene die <em>Summe</em> der ersten beiden — sie trägt keine eigene Bedingung bei. Die ersten zwei Ebenen schneiden sich in einer Geraden, und die dritte enthält diese Gerade ebenfalls. Das System ist <strong>unterbestimmt</strong>: drei Gleichungen, aber effektiv nur zwei unabhängige.</p>
+  <p><strong>Geometrische Deutung:</strong> Jede der drei Gleichungen beschreibt eine Ebene im Raum. Hier ist die dritte Gleichung die <em>Summe</em> der ersten beiden, sie trägt also keine eigene Bedingung bei. Die ersten zwei Ebenen schneiden sich in einer Geraden, und die dritte enthält diese Gerade ebenfalls. Das System ist <strong>unterbestimmt</strong>: drei Gleichungen, aber effektiv nur zwei unabhängige.</p>
 </div>
 
 <!-- ════════════════════════════════════════════════════════════════
@@ -923,7 +949,7 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — Sonderfälle übersehen</div>
-  <p>Erscheint nach dem Eliminieren \(0 = 0\), ist das System <strong>unterbestimmt</strong> (unendlich viele Lösungen, die Gleichungen beschreiben dieselbe Gerade). Erscheint \(0 = 5\) oder ein anderer Widerspruch, ist das System <strong>unlösbar</strong> (parallele Geraden ohne Schnittpunkt). Wer das Verfahren stur durchzieht und am Ende „keine Lösung gefunden" als Antwort schreibt, verpasst die geometrische Aussage. Immer fragen: liegt einer der beiden Sonderfälle vor?</p>
+  <p>Erscheint bei einem 2×2-System nach dem Eliminieren \(0 = 0\), gibt es <strong>unendlich viele</strong> Lösungen: Die Gleichungen beschreiben dieselbe Gerade. Erscheint \(0 = 5\) oder ein anderer Widerspruch, ist das System <strong>unlösbar</strong>: Die Geraden sind parallel. Beides ist ein Resultat und kein Rechenfehler: Schreib die Lösungsmenge auf und deute sie geometrisch. Bei drei Variablen heisst \(0 = 0\) noch nicht «unendlich viele», prüfe auch die übrigen Gleichungen auf einen Widerspruch.</p>
 </div>
 
 <div class="block block-tipp">
@@ -954,9 +980,9 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
 
 <!-- A1: Grafisch lösen -->
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Lösung grafisch ablesen</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Grafisch lösen: ablesen und zeichnen</span></div>
 
-  <p>Lies die Lösung des Systems aus dem Graph ab:</p>
+  <p><strong>a)</strong> Lies die Lösung des Systems aus dem Graphen ab:</p>
   \[ \begin{cases} y = 2 \cdot x - 1 \\ y = -x + 5 \end{cases} \]
   <div class="widget-titelzeile">
       <div class="anim-titel" id="anim-a1-ablesen">A1 · Lösung aus dem Graphen ablesen und prüfen</div>
@@ -994,6 +1020,20 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
       <p>Schnittpunkt: \((2 \mid 3)\). Probe: \(2 \cdot 2 - 1 = 3\) ✓ und \(-2 + 5 = 3\) ✓. Also \(\mathbb{L} = \{(2 \mid 3)\}\).</p>
     </div>
   </div>
+  <p style="margin-top:14px"><strong>b)</strong> Zeichne beide Geraden von Hand in ein Koordinatensystem und bestimme die Lösungsmenge:</p>
+  \[ \begin{cases} x - 2 \cdot y = -4 \\ x + y = -1 \end{cases} \]
+  <p><strong>c)</strong> Die zweite Gleichung in b) wird durch \(2 \cdot x - 4 \cdot y = 4\) ersetzt. Zeichne auch diese Gerade. Was heisst das Bild für die Lösungsmenge?</p>
+  <button class="loesung-toggle" onclick="toggleL('a1b-l')">▶ Lösung</button>
+  <div class="loesung-body" id="a1b-l">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <p><strong>b)</strong> Achsenschnittpunkte: \(x - 2 \cdot y = -4\) geht durch \((-4 \mid 0)\) und \((0 \mid 2)\), \(x + y = -1\) durch \((-1 \mid 0)\) und \((0 \mid -1)\).
+      Der Schnittpunkt ist \((-2 \mid 1)\). Probe: \(-2 - 2 \cdot 1 = -4\) ✓ und \(-2 + 1 = -1\) ✓. Also \(\mathbb{L} = \{(-2 \mid 1)\}\).</p>
+      <p><strong>c)</strong> \(2 \cdot x - 4 \cdot y = 4\) geht durch \((2 \mid 0)\) und \((0 \mid -1)\). Die Gerade ist parallel zu \(x - 2 \cdot y = -4\), beide haben die Steigung \(\frac{1}{2}\).
+      Es gibt keinen gemeinsamen Punkt, das System hat keine Lösung: \(\mathbb{L} = \{\,\}\).</p>
+      <div class="cv-wrap" style="max-width:380px"><canvas id="cv-a1b"></canvas></div>
+    </div>
+  </div>
 </div>
 
 <!-- A2: Einsetzverfahren -->
@@ -1015,8 +1055,8 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <p>\(y = 4 - x\) in die zweite Gleichung einsetzen:</p>
-      \[ 3 \cdot x + 2 \cdot (4 - x) = 11 \;\Longrightarrow\; x + 8 = 11 \;\Longrightarrow\; x = 3, \quad y = 1. \]
-      <p>\(\mathbb{L} = \{(3 \mid 1)\}\).</p>
+      \[ \begin{aligned} 3 \cdot x + 2 \cdot (4 - x) &= 11 \\ x + 8 &= 11 \\ x &= 3 \end{aligned} \]
+      <p>In die erste Gleichung: \(y = 4 - 3 = 1\). Probe in der zweiten: \(3 \cdot 3 + 2 \cdot 1 = 11\) ✓. \(\mathbb{L} = \{(3 \mid 1)\}\).</p>
     </div>
   </div>
 </div>
@@ -1040,8 +1080,8 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <p>Die zweite Gleichung nach \(y\) auflösen: \(y = 10 - 2 \cdot x\). Beide Ausdrücke für \(y\) gleichsetzen:</p>
-      \[ 3 \cdot x - 5 = 10 - 2 \cdot x \;\Longrightarrow\; 5 \cdot x = 15 \;\Longrightarrow\; x = 3, \quad y = 3 \cdot 3 - 5 = 4. \]
-      <p>Probe in der zweiten Gleichung: \(2 \cdot 3 + 4 = 10\) ✓. \(\mathbb{L} = \{(3 \mid 4)\}\).</p>
+      \[ \begin{aligned} 3 \cdot x - 5 &= 10 - 2 \cdot x \\ 5 \cdot x &= 15 \\ x &= 3 \end{aligned} \]
+      <p>Damit \(y = 3 \cdot 3 - 5 = 4\). Probe in der zweiten Gleichung: \(2 \cdot 3 + 4 = 10\) ✓. \(\mathbb{L} = \{(3 \mid 4)\}\).</p>
     </div>
   </div>
 </div>
@@ -1051,22 +1091,35 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Additionsverfahren anwenden</span></div>
 
   <p>Löse mit dem Additionsverfahren:</p>
+  <p><strong>a)</strong></p>
   \[ \begin{cases} 2 \cdot x + 3 \cdot y = 13 \\ 4 \cdot x - 3 \cdot y = 5 \end{cases} \]
   <div class="eingabe-row">
   <label>x =</label>
-  <input id="a4-x" type="text" inputmode="numeric">
+  <input id="a4-x" type="text">
   <label>y =</label>
-  <input id="a4-y" type="text" inputmode="numeric">
+  <input id="a4-y" type="text">
   <button class="btn-pruef" onclick="pruefA4()">Prüfen</button>
   </div>
   <div id="a4-cr" class="cr"></div>
+  <p><strong>b)</strong></p>
+  \[ \begin{cases} 2 \cdot x + 5 \cdot y = 11 \\ 3 \cdot x + 4 \cdot y = 6 \end{cases} \]
+  <div class="eingabe-row">
+  <label>x =</label>
+  <input id="a4b-x" type="text">
+  <label>y =</label>
+  <input id="a4b-y" type="text">
+  <button class="btn-pruef" onclick="pruefA4b()">Prüfen</button>
+  </div>
+  <div id="a4b-cr" class="cr"></div>
   <button class="loesung-toggle" onclick="toggleL('a4-l')">▶ Lösung</button>
   <div class="loesung-body" id="a4-l">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>Beide Gleichungen addieren — die \(y\)-Terme heben sich weg:</p>
+      <p><strong>a)</strong> Beide Gleichungen addieren — die \(y\)-Terme heben sich weg:</p>
       \[ 6 \cdot x = 18 \;\Longrightarrow\; x = 3. \]
-      <p>Eingesetzt in G1: \(6 + 3 \cdot y = 13 \Rightarrow y = \tfrac{7}{3}\). Also \(\mathbb{L} = \left\{\left(3 \mid \tfrac{7}{3}\right)\right\}\). Du kannst „7/3" oder „2.33" eingeben.</p>
+      <p>Eingesetzt in G1: \(6 + 3 \cdot y = 13 \Rightarrow y = \tfrac{7}{3}\). Also \(\mathbb{L} = \left\{\left(3 \mid \tfrac{7}{3}\right)\right\}\). Gib „7/3" ein, der gerundete Wert „2.33" wird auch angenommen.</p>
+      <p><strong>b)</strong> Damit \(x\) wegfällt, G1 mit 3 und G2 mit 2 multiplizieren: \(6 \cdot x + 15 \cdot y = 33\) und \(6 \cdot x + 8 \cdot y = 12\). Subtrahieren ergibt \(7 \cdot y = 21\), also \(y = 3\).
+      In G1: \(2 \cdot x + 15 = 11\), also \(x = -2\). Probe in G2: \(3 \cdot (-2) + 4 \cdot 3 = 6\) ✓. \(\mathbb{L} = \{(-2 \mid 3)\}\).</p>
     </div>
   </div>
 </div>
@@ -1128,7 +1181,7 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
 
   <p>Aus zwei Lötzinn-Sorten mit 80 % bzw. 30 % Zinngehalt soll eine 200 g schwere Legierung
   mit 60 % Zinngehalt gemischt werden. Wie viele Gramm der jeweiligen Sorte sind nötig?</p>
-  <p>Stelle ein 2×2-System auf und löse es.</p>
+  <p>Sei \(x\) die Masse der 80 %-Sorte und \(y\) die Masse der 30 %-Sorte. Stelle ein 2×2-System auf und löse es.</p>
   <div class="eingabe-row">
   <label>x [g] =</label>
   <input id="a7-x" type="text" inputmode="numeric">
@@ -1143,15 +1196,16 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
       <div class="block-titel">🟢 Lösung</div>
       <p>Sei \(x\) die Masse der 80 %-Sorte und \(y\) die der 30 %-Sorte:</p>
       \[ \begin{cases} x + y = 200 \\ 0.80 \cdot x + 0.30 \cdot y = 0.60 \cdot 200 = 120 \end{cases} \]
-      <p>Aus G1: \(y = 200 - x\). Eingesetzt in G2: \(0.8 \cdot x + 0.3 \cdot (200 - x) = 120 \Rightarrow 0.5 \cdot x = 60 \Rightarrow x = 120\).
-      Daraus \(y = 80\). Antwort: \(\mathbb{L} = \{(120 \mid 80)\}\), also <strong>120 g</strong> der 80 %-Sorte und <strong>80 g</strong> der 30 %-Sorte.</p>
+      <p>Aus G1: \(y = 200 - x\). Eingesetzt in G2:</p>
+      \[ \begin{aligned} 0.8 \cdot x + 0.3 \cdot (200 - x) &= 120 \\ 0.5 \cdot x + 60 &= 120 \\ x &= 120 \end{aligned} \]
+      <p>Daraus \(y = 80\). Antwort: \(\mathbb{L} = \{(120 \mid 80)\}\), also <strong>120 g</strong> der 80 %-Sorte und <strong>80 g</strong> der 30 %-Sorte.</p>
     </div>
     <div class="block block-tipp" style="margin:6px 0 0">
       <div class="block-titel">💡 Tipp — die zweite Gleichung: Stoffbilanz</div>
       <p>Bei Mischungsaufgaben braucht es immer <em>zwei</em> Gleichungen — und sie haben verschiedene Rollen:</p>
       <ul style="margin:5px 0 5px 20px">
         <li><strong>Gesamtbilanz</strong> (G1): die Summe der Teilmengen ergibt die Gesamtmenge — hier die Gesamtmasse. \(x + y = 200\): wir mischen 200 g zusammen.</li>
-        <li><strong>Stoffbilanz</strong> (G2): die Masse des <em>reinen Stoffes</em> (Zinn) bleibt beim Mischen erhalten. Vor dem Mischen: \(0.80 \cdot x\) Gramm Zinn aus Sorte A plus \(0.30 \cdot y\) Gramm Zinn aus Sorte B. Nach dem Mischen: \(0.60 \cdot 200 = 120\) Gramm Zinn in der Legierung. Diese Bilanz ist die zweite Gleichung.</li>
+        <li><strong>Stoffbilanz</strong> (G2): die Masse des <em>reinen Stoffes</em> (Zinn) bleibt beim Mischen erhalten. Vor dem Mischen: \(0.80 \cdot x\) Gramm Zinn aus der 80 %-Sorte plus \(0.30 \cdot y\) Gramm Zinn aus der 30 %-Sorte. Nach dem Mischen: \(0.60 \cdot 200 = 120\) Gramm Zinn in der Legierung. Diese Bilanz ist die zweite Gleichung.</li>
       </ul>
       <p>Dieses Schema („Gesamtbilanz + Stoffbilanz") funktioniert für Lösungen, Legierungen, Treibstoffmischungen, Anlagestrategien (Geld + Zinsen) — im Kern immer dasselbe System.</p>
     </div>
@@ -1193,9 +1247,9 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A9</span><span class="aufg-titel-text">Für welches \(k\)?</span></div>
   <ol class="aufg-liste">
-    <li>\(4 \cdot x - 2 \cdot y = k\) und \(-6 \cdot x + 3 \cdot y = 9\). Für welches \(k\) gibt es unendlich viele Lösungen, für welche keine? Begründe geometrisch, warum es für kein \(k\) genau eine Lösung gibt.</li>
-    <li>\(k \cdot x + 3 \cdot y = 6\) und \(2 \cdot x + y = 1\). Für welches \(k\) hat das System keine Lösung? Gibt es ein \(k\) mit unendlich vielen Lösungen? Löse für die übrigen \(k\) nach \(x\) und \(y\) auf.</li>
-    <li>\(k \cdot x + 9 \cdot y = -6\) und \(x + k \cdot y = 2\). Bestimme, für welche \(k\) welcher Lösungsfall vorliegt, und gib im eindeutigen Fall die Lösung in Abhängigkeit von \(k\) an.</li>
+    <li>\(4 \cdot x - 2 \cdot y = k\) (I) und \(-6 \cdot x + 3 \cdot y = 9\) (II). Für welches \(k\) gibt es unendlich viele Lösungen, für welche keine? Begründe geometrisch, warum es für kein \(k\) genau eine Lösung gibt.</li>
+    <li>\(k \cdot x + 3 \cdot y = 6\) (I) und \(2 \cdot x + y = 1\) (II). Für welches \(k\) hat das System keine Lösung? Gibt es ein \(k\) mit unendlich vielen Lösungen? Löse für die übrigen \(k\) nach \(x\) und \(y\) auf.</li>
+    <li>\(k \cdot x + 9 \cdot y = -6\) (I) und \(x + k \cdot y = 2\) (II). Bestimme, für welche \(k\) welcher Lösungsfall vorliegt, und gib im eindeutigen Fall die Lösung in Abhängigkeit von \(k\) an.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('a9-l')">▶ Lösung</button>
   <div class="loesung-body" id="a9-l">
@@ -1242,8 +1296,12 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <p>System:</p>
-      <p>\[\begin{cases} x + 2y + 3z = 11 \\ 2x + y \phantom{ + 0z} = 7 \\ x + y + 2z = 7 \end{cases}\]</p>
-      <p>Aus (II): \(y = 7 - 2x\). In (III) einsetzen: \(x + (7 - 2x) + 2z = 7 \Rightarrow -x + 2z = 0 \Rightarrow x = 2z\). In (I) einsetzen: \(2z + 2(7 - 4z) + 3z = 11 \Rightarrow 2z + 14 - 8z + 3z = 11 \Rightarrow -3z = -3 \Rightarrow z = 1\). Daraus \(x = 2\), \(y = 7 - 4 = 3\).</p>
+      \[ \begin{cases} x + 2y + 3z = 11 & \text{(I)} \\ 2x + y \phantom{ + 0z} = 7 & \text{(II)} \\ x + y + 2z = 7 & \text{(III)} \end{cases} \]
+      <p>Aus (II): \(y = 7 - 2x\). In (III) einsetzen:</p>
+      \[ \begin{aligned} x + (7 - 2x) + 2z &= 7 \\ -x + 2z &= 0 \\ x &= 2z \end{aligned} \]
+      <p>Damit ist \(y = 7 - 4z\). Beides in (I) einsetzen:</p>
+      \[ \begin{aligned} 2z + 2(7 - 4z) + 3z &= 11 \\ 14 - 3z &= 11 \\ z &= 1 \end{aligned} \]
+      <p>Daraus \(x = 2\), \(y = 7 - 4 = 3\).</p>
       <p><strong>Lösung:</strong> 2 Hocker, 3 Stühle, 1 Tisch. Probe: Bretter \(2 + 6 + 3 = 11\) ✓, Schrauben \(4 + 3 + 0 = 7\) ✓, Leim \(2 + 3 + 2 = 7\) ✓.</p>
     </div>
   </div>
@@ -1258,8 +1316,8 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
   <p>Vier Wege führen zur Lösung — Grafik, Einsetzen, Gleichsetzen, Addition.
-  Welcher Weg am bequemsten ist, hängt vom Aussehen des Systems ab. Zum Schluss immer eine
-  <strong>Probe</strong> in alle Originalgleichungen einsetzen.</p>
+  Welcher Weg am bequemsten ist, hängt vom Aussehen des Systems ab. Zum Schluss immer die
+  <strong>Probe</strong> machen: die Lösung in alle Originalgleichungen einsetzen.</p>
 </div>
 
 <table class="ftb-tabelle">
@@ -1270,7 +1328,7 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
     <tr><td>Grafisch</td><td>beide Geraden zeichnen, Schnittpunkt ablesen</td><td>nur grobe Genauigkeit, schnelle Übersicht</td></tr>
     <tr><td>Einsetzen</td><td>eine Variable isolieren, Term in andere Gleichung einsetzen</td><td>ideal, wenn schon eine Variable allein steht</td></tr>
     <tr><td>Gleichsetzen</td><td>beide Gleichungen nach derselben Variable auflösen, gleichsetzen</td><td>ideal, wenn beide schon nach <em>y</em> aufgelöst sind</td></tr>
-    <tr><td>Addition</td><td>passend multiplizieren, dann beide Gleichungen addieren</td><td>ideal, wenn Koeffizienten direkt passen</td></tr>
+    <tr><td>Addition</td><td>eine oder beide Gleichungen passend multiplizieren, dann addieren</td><td>ideal, wenn Koeffizienten direkt passen</td></tr>
     <tr><td>3 Lösungsfälle</td><td>eine / keine / unendlich viele Lösungen</td><td>erkennbar an Aussagen wie \(x = 2\) / \(0 = 5\) / \(0 = 0\)</td></tr>
     <tr><td>Parameter \(k\)</td><td>Koeffizienten vergleichen: proportional heisst gleiche Steigung</td><td>Konstanten auch proportional: unendlich viele, sonst keine; vor dem Teilen durch einen Term in \(k\) Fälle trennen</td></tr>
     <tr><td>Substitution</td><td>nicht linearen Term ersetzen, z. B. \(u = \frac{1}{x}\), \(v = \frac{1}{y}\)</td><td>Definitionsmenge beachten, zurücksubstituieren; zu \(u = 0\) gibt es kein \(x\)</td></tr>
@@ -1531,7 +1589,7 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
      ════════════════════════════════════════════════════════════════ -->
 <h2 id="downloads">Zusatzmaterial</h2>
 
-<p>Zum Ausdrucken und Mitnehmen — Theorie, Formelsammlung, Karteikarten und Aufgaben mit Lösungen.</p>
+<p>Zum Ausdrucken und Mitnehmen — Theorie, Karteikarten und Aufgaben mit Lösungen.</p>
 
 <div class="dl-grid">
   <a href="../downloads/grundlagen/g2-3-lineare-gleichungssysteme/handout.html" target="_blank" rel="noopener" class="dl"><span class="dl-ic">📄</span><div><div class="dl-t">Handout</div><div class="dl-s">Theorie-Zusammenfassung</div><div class="dl-fmt">Druckseite</div></div></a>
@@ -1556,7 +1614,7 @@ Addition oder Einsetzen, und durch <em>Einsetzen</em> kommen wir auf die dritte 
 <div class="links-grid">
   <a href="https://www.sos-mathe.ch/g/g3/g34a/aufg_g34a.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — LGS mit 2 Unbekannten (G34a)</div><div class="lk-s">Textaufgaben (Bruch, Alter, Geometrie) mit ausführlichen Lösungen</div></div></a>
   <a href="https://www.sos-mathe.ch/g/g3/g34b/aufg_g34b.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — LGS mit 3+ Unbekannten (G34b)</div><div class="lk-s">Rechen-Aufgaben und Textaufgaben (Kapital, Leiter, Bergbahn) mit Lösungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/lineare-gleichungssysteme" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Lineare Gleichungssysteme</div><div class="lk-s">Theorie aller Lösungsverfahren und Aufgaben mit Schritt-für-Schritt-Lösungen</div></div></a>
+  <a href="https://de.serlo.org/mathe/78918/aufgaben-zum-loesen-linearer-gleichungssysteme" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Aufgaben zum Lösen linearer Gleichungssysteme</div><div class="lk-s">Aufgaben zu den Lösungsverfahren mit ausführlichen Lösungen</div></div></a>
 </div>
 
 </main>
@@ -1706,7 +1764,7 @@ function updateThree() {
 const VERF_INFO = {
   einsetz:    '<strong>Einsetzverfahren:</strong> Eine Gleichung nach einer Variable auflösen, den entstandenen Ausdruck in die andere Gleichung einsetzen.',
   gleichsetz: '<strong>Gleichsetzverfahren:</strong> Beide Gleichungen nach derselben Variable auflösen, dann die zwei rechten Seiten gleichsetzen.',
-  addition:   '<strong>Additionsverfahren:</strong> Eine Gleichung passend multiplizieren, sodass eine Variable beim Addieren beider Gleichungen wegfällt.'
+  addition:   '<strong>Additionsverfahren:</strong> Eine oder beide Gleichungen passend multiplizieren, sodass beim Addieren eine Variable wegfällt.'
 };
 // Format pro Zeile:
 //   ['glg', text, op]      — normale Umform-Zeile
@@ -1962,6 +2020,36 @@ function drawA1() {
   });
 }
 
+/* Beispiel «grafisch lösen von Hand»: 2x + 3y = 12 und x − y = 1, S(3 | 2) */
+function drawHand() {
+  const {ctx, W, H} = initCanvas('cv-hand', 280, true);
+  const {cx, cy} = drawGrid(ctx, W, H, -2, 7, -3, 6);
+  drawLine(ctx, cx, cy, -2/3, 4, -2, 7, '#a0392c', 2.5);
+  drawLine(ctx, cx, cy, 1, -1, -2, 7, '#1a4f8a', 2.5);
+  [[6, 0], [0, 4]].forEach(([x, y]) => drawDot(ctx, cx, cy, x, y, '#a0392c', 4));
+  [[1, 0], [0, -1]].forEach(([x, y]) => drawDot(ctx, cx, cy, x, y, '#1a4f8a', 4));
+  drawDot(ctx, cx, cy, 3, 2, '#0f7a3a', 6);
+  ctx.font = 'bold 13px monospace';
+  ctx.fillStyle = '#0f7a3a'; beschriftung(ctx, '(3 | 2)', cx(3) + 13, cy(2) + 5, {align:'left', W, H});
+  ctx.fillStyle = '#a0392c'; beschriftung(ctx, '2x + 3y = 12', cx(0.4), cy(4.5), {align:'left', W, H});
+  ctx.fillStyle = '#1a4f8a'; beschriftung(ctx, 'x − y = 1', cx(4.7), cy(2.9), {align:'left', W, H});
+}
+/* A1 b) und c): x − 2y = −4, x + y = −1, S(−2 | 1); dazu 2x − 4y = 4 (parallel zur ersten) */
+function drawA1b() {
+  if (!document.getElementById('a1b-l').classList.contains('sichtbar')) return;
+  const {ctx, W, H} = initCanvas('cv-a1b', 280, true);
+  const {cx, cy} = drawGrid(ctx, W, H, -5, 5, -5, 5);
+  drawLine(ctx, cx, cy, 0.5, 2, -5, 5, '#a0392c', 2.5);
+  drawLine(ctx, cx, cy, -1, -1, -5, 5, '#1a4f8a', 2.5);
+  drawLine(ctx, cx, cy, 0.5, -1, -5, 5, '#b85c00', 2.5);
+  drawDot(ctx, cx, cy, -2, 1, '#0f7a3a', 6);
+  ctx.font = 'bold 13px monospace';
+  ctx.fillStyle = '#0f7a3a'; beschriftung(ctx, '(−2 | 1)', cx(-2) - 12, cy(1) + 5, {align:'right', W, H});
+  ctx.fillStyle = '#a0392c'; beschriftung(ctx, 'x − 2y = −4', cx(1.5), cy(1.7), {align:'left', W, H});
+  ctx.fillStyle = '#1a4f8a'; beschriftung(ctx, 'x + y = −1', cx(-3.8), cy(4.1), {align:'left', W, H});
+  ctx.fillStyle = '#b85c00'; beschriftung(ctx, '2x − 4y = 4', cx(1.7), cy(-1.5), {align:'left', W, H});
+}
+
 /* ══════════════════════════════════════════════════════════════
    ZAHLEN-PARSER (akzeptiert Brüche wie 7/3 und Dezimalzahlen)
    ══════════════════════════════════════════════════════════════ */
@@ -2019,6 +2107,7 @@ function pruefA1() {
 }
 function pruefA2() { pruefAW('a2-x','a2-y',[3,1],'a2-cr'); }
 function pruefA3() { pruefAW('a3-x','a3-y',[3,4],'a3-cr'); }
+function pruefA4b() { pruefAW('a4b-x','a4b-y',[-2,3],'a4b-cr'); }
 function pruefA4() { pruefAW('a4-x','a4-y',[3,7/3],'a4-cr'); }
 function pruefA6() { pruefAW3('a6-x','a6-y','a6-z',[2,3,4],'a6-cr'); }
 function pruefA7() { pruefAW('a7-x','a7-y',[120,80],'a7-cr'); }
@@ -2064,6 +2153,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Aufgabe 1 Graph — Lösungs-Toggle blendet den Schnittpunkt ein und aus (toggleL läuft vorher)
   document.querySelector('#a1-l').previousElementSibling.addEventListener('click', drawA1);
   drawA1();
+  document.querySelector('#a1b-l').previousElementSibling.addEventListener('click', drawA1b);
+  drawHand();
   // Lösungsfall-Slider
   ['lb-m', 'lb-c'].forEach(id => document.getElementById(id).addEventListener('input', drawBuschel));
   document.querySelectorAll('[data-lb]').forEach(btn => btn.addEventListener('click', () => {
@@ -2143,6 +2234,10 @@ function drawBuschel() {
   const kKl = k < 0 ? `(${kS})` : kS;
   // k-Modi: zusammengehörige Rechenstücke nicht umbrechen (360 px), dazwischen schon
   const nw = t => `<span style="white-space:nowrap">${t}</span>`;
+  // Gerundete Werte mit ≈, exakte mit = (bzw. S(… | …))
+  const gerundet = v => Math.abs(v * 100 - Math.round(v * 100)) > 1e-6;
+  const gl = v => gerundet(v) ? '≈' : '=';
+  const sTxt = (xs, ys, t) => `S${gerundet(xs) || gerundet(ys) ? t + '≈' + t : ''}(${zf(xs, 2)}${t}|${t}${zf(ys, 2)})`;
   let fall, farbe, S = null;
   let xMin = -6, xMax = 6, yMin = -4, yMax = 10;
   let g1, g2, flucht = 'm → 2';
@@ -2162,7 +2257,7 @@ function drawBuschel() {
       S = [xs, ys];
       fall = 'eindeutig';
       eqEl.innerHTML = `2·x + y = 4 ;&nbsp;&nbsp; ${g2links} = ${cS} &nbsp; → &nbsp; Steigungen −2 ≠ ${steig2} → ` +
-        `<strong>genau eine Lösung</strong> S(${zf(xs, 2)}&nbsp;|&nbsp;${zf(ys, 2)})`;
+        `<strong>genau eine Lösung</strong> ${sTxt(xs, ys, '&nbsp;')}`;
       farbe = '#1f6b3a';
     } else if (Math.abs(c - 4) < 1e-9) {
       fall = 'identisch';
@@ -2204,8 +2299,8 @@ function drawBuschel() {
       const xs = 4 / (k + 2), ys = 2 / (k + 2);
       S = [xs, ys];
       fall = 'eindeutig'; farbe = '#1f6b3a';
-      eqEl.innerHTML = kopf + `${nw(`y = ${zf(ys, 2)},`)} ${nw('in (I) eingesetzt:')} ${nw(`x = ${zf(xs, 2)} →`)} ` +
-        `${nw('<strong>genau eine Lösung</strong>')} ${nw(`S(${zf(xs, 2)} | ${zf(ys, 2)})`)}`;
+      eqEl.innerHTML = kopf + `${nw(`y ${gl(ys)} ${zf(ys, 2)},`)} ${nw('in (I) eingesetzt:')} ${nw(`x ${gl(xs)} ${zf(xs, 2)} →`)} ` +
+        `${nw('<strong>genau eine Lösung</strong>')} ${nw(sTxt(xs, ys, ' '))}`;
     } else if (Math.abs(b) < 1e-9) {
       fall = 'identisch'; farbe = '#1a4f8a';
       eqEl.innerHTML = kopf + `wahr für jedes y → ${nw('<strong>unendlich viele Lösungen</strong>:')} ` +
@@ -2273,7 +2368,7 @@ function drawBuschel() {
   let sLabel = null;
   if (drin) {
     ctx.font = 'bold 11px JetBrains Mono, monospace';
-    const st = `S(${zf(S[0], 2)} | ${zf(S[1], 2)})`, sw = ctx.measureText(st).width;
+    const st = sTxt(S[0], S[1], ' '), sw = ctx.measureText(st).width;
     // Kandidaten: rechts neben S, rechts darunter, links neben S, links darunter.
     // Genommen wird der erste, der ins Canvas passt und weder Statuszeile noch
     // Hinweis-Kasten noch Achsen-«x»/«y» trifft (die Zahlenstreifen zählen hier nicht,
@@ -2306,11 +2401,13 @@ function drawBuschel() {
         if (!ueberlappt(cx(g.senkrecht) + 6 - 2, cy(y) - 11, lw + 4, 15)) { setze(cx(g.senkrecht) + 6, cy(y)); return; }
       return;
     }
+    // steigende Gerade: Label darunter, sonst läuft sie hindurch
+    const dy = g.steig > 0 ? 16 : -8;
     for (let x = xMax - 0.8; x > xMin; x -= 0.4) {
       const y = g.steig * x + g.achs;
       if (y > yMin + 0.8 && y < yMax - 0.8 && cx(x) + 4 + lw <= W - 2 &&
-          !ueberlappt(cx(x) + 4 - 2, cy(y) - 8 - 11, lw + 4, 15)) {
-        setze(cx(x) + 4, cy(y) - 8);
+          !ueberlappt(cx(x) + 4 - 2, cy(y) + dy - 11, lw + 4, 15)) {
+        setze(cx(x) + 4, cy(y) + dy);
         return;
       }
     }

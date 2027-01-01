@@ -7,10 +7,10 @@ Reihenfolge und Datei-Naming gemäss STYLEGUIDE.md (Kapitel 4 und 6).
 
 | Reihenfolge | Datei | Typ | Inhalt | Status |
 |---|---|---|---|---|
-| 1 | `handout.html`           | Druckseite (HTML, A4) | Theorie zu Definition, vier Verfahren bei 2×2 (grafisch, Einsetzen, Gleichsetzen, Addition), Lösungsfällen, 3×3 mit Addition und Einsetzen, Probe | ✅ |
+| 1 | `handout.html`           | Druckseite (HTML, A4) | Theorie zu Definition, vier Verfahren bei 2×2 (grafisch, Einsetzen, Gleichsetzen, Addition), Lösungsfällen mit Parameter, 3×3 mit Addition und Einsetzen, Substitution, Probe | ✅ |
 | 3 | `ankideck.apkg`          | Anki-Karteikarten     | Karten zu Definition, vier Verfahren, geometrischer Bedeutung, 3×3-Strategie, Anwendungen | ✅ |
-| 4 | `teste-dich-selbst.html` | Druckseite (HTML, A4) | 10 Aufgaben (Verfahren · Lösungsfälle · 3×3 · Anwendungen) mit Lösungen | ✅ |
-| 5 | `aufgabenserie.html`     | Druckseite (HTML, A4) | 6 technische Anwendungen (Mobilität, Mischung, Elektrotechnik, Architektur, Life Sciences, Logistik) mit Musterlösungen und Skizzen | ✅ |
+| 4 | `teste-dich-selbst.html` | Druckseite (HTML, A4) | 11 Aufgaben (Verfahren · Lösungsfälle · 3×3 · Anwendungen · Parameter) mit Lösungen | ✅ |
+| 5 | `aufgabenserie.html`     | Druckseite (HTML, A4) | 6 technische Anwendungen (Mobilität, Fertigung, Elektrotechnik, Architektur, Life Sciences, Logistik) mit Musterlösungen und Skizzen | ✅ |
 | 6 | `zusatz-gauss-cramer.html` | Druckseite (HTML, A4) — fakultativ | Vertiefung: Gauss-Verfahren (Dreiecksform) und Cramersche Regel mit Sarrus | ✅ |
 
 ## Inhaltlicher Fokus
