@@ -200,7 +200,7 @@
             falsch: { x: [[a * a, 'Das ist \\(a^2\\), die Grundfläche. Ein Schritt fehlt noch.', 'Grundfläche'], [wz(V / h), 'Bei der Pyramide steht der Faktor \\(\\tfrac{1}{3}\\) in der Formel: Er fehlt in deiner Rechnung.', 'fehlt'], [a * a / 2, 'Halbieren ist hier der falsche Schritt: Gesucht ist die Zahl, deren Quadrat die Grundfläche ist.', 'Quadrat']] },
             tipp: { x: 'Löse \\(V = \\tfrac{1}{3} \\cdot a^2 \\cdot h\\) zuerst nach \\(a^2\\) auf.' },
             weg: 'a^2 = \\dfrac{3V}{h} = \\dfrac{' + fzT(3 * V) + '}{' + h + '} = ' + a * a + ',\\quad a = \\sqrt{' + a * a + '} = ' + a + '\\quad (a \\gt 0)' }; }
-        V = 10 * zufallG(5, 150); h = zufallG(3, 20); r = wz(3 * V / (PI * h));
+        do { V = 10 * zufallG(5, 150); h = zufallG(3, 20); r = wz(3 * V / (PI * h)); } while (r > 2 * h);   // kein Kegel flacher als ein Teller
         return { schl: 'kegelV:' + V + ',' + h, namen: { x: 'Radius' },
           text: 'Ein Kegel ist ' + cm(h) + ' hoch und fasst \\(' + fzT(V) + '\\ \\text{cm}^3\\). Wie gross ist sein Radius? Runde auf zwei Dezimalen.',
           muster: '\\(r \\approx\\) {x} \\(\\text{cm}\\)', soll: { x: r }, dez: { x: 2 }, pi: { x: wz(3 * V / (3.14 * h)) },
@@ -292,7 +292,8 @@
       'koepfen': numTyp(['Vk', 'Vs'], { Vk: 'Spitze', Vs: 'Stumpf', k: 'Faktor', L: 'Höhe' }, function(){
         if (Math.random() < 0.65){
           var br = zufall([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5]]), p = br[0], q = br[1];
-          var H = q * zufallG(2, 6), x = H * p / q, V = q * q * q * zufallG(1, q === 2 ? 40 : q === 3 ? 16 : 8), k = p / q;
+          var H, V; do { H = q * zufallG(2, 6); V = q * q * q * zufallG(1, q === 2 ? 40 : q === 3 ? 16 : 8); } while (V < 0.024 * H * H * H);   // keine Nadeln
+          var x = H * p / q, k = p / q;
           var Vk = rund(V * k * k * k, 6), unten = Math.random() < 0.4, wer = zufall(['Ein Kegel', 'Eine Pyramide']);
           return { schl: 'koepf:' + [H, x, V].join(','), genau: true,
             text: wer + ' ist ' + cm(H) + ' hoch und fasst \\(' + fzT(V) + '\\ \\text{cm}^3\\). ' + (wer === 'Ein Kegel' ? 'Er' : 'Sie') + ' wird ' +
@@ -305,7 +306,8 @@
             tipp: { Vk: 'Die Spitze ist eine Kopie des Ganzen mit \\(k\\) = Höhe der Spitze : ganze Höhe.', Vs: 'Ganzes minus Spitze.' },
             weg: 'k = \\dfrac{' + x + '}{' + H + '} = \\dfrac{' + p + '}{' + q + '},\\quad k^3 \\cdot ' + fzT(V) + ' = ' + fzT(Vk, 6) + ',\\quad ' + fzT(V) + ' - ' + fzT(Vk, 6) + ' = ' + fzT(V - Vk, 6) };
         }
-        var kk = zufall([2, 3, 4, 5, 1.5, 2.5]), V1 = zufall([8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 120, 160, 200]), V2 = rund(V1 * kk * kk * kk, 6), L1 = 2 * zufallG(2, 12);
+        var kk = zufall([2, 3, 4, 5, 1.5, 2.5]), V1 = zufall([8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 120, 160, 200]), V2 = rund(V1 * kk * kk * kk, 6), L1;
+        do { L1 = 2 * zufallG(2, 12); } while (V1 < L1 * L1 * L1 / 48);   // keine Nadeln
         return { schl: 'kV:' + V1 + ',' + V2, felder: ['k', 'L'], genau: true,
           text: 'Zwei ähnliche Pyramiden fassen \\(' + V1 + '\\ \\text{cm}^3\\) und \\(' + fzT(V2, 6) + '\\ \\text{cm}^3\\). Die kleine ist ' + cm(L1) + ' hoch. Bestimme den Faktor \\(k\\), der die kleine in die grosse überführt, und die Höhe der grossen.',
           muster: '\\(k =\\) {k} &nbsp; Höhe {L} \\(\\text{cm}\\)', soll: { k: kk, L: rund(L1 * kk, 6) }, dez: {},
@@ -354,7 +356,9 @@
           weg: 'm = \\sqrt{' + h + '^2 + ' + fzT(R - r) + '^2} ' + erg(m) + ',\\quad M = \\pi \\cdot ' + fzT(R + r) + ' \\cdot m \\approx ' + fx(M, 2) };
       }),
       'ergaenzung': numTyp(['x', 'H'], { x: 'Höhe der Spitze', H: 'Höhe des ganzen Kegels' }, function(){
-        var R = zufallG(3, 20), r = zufallG(1, R - 1), h = zufallG(2, 24), x = h * r / (R - r), H = x + h;
+        // nur Stümpfe, die man sich vorstellen kann: nicht fast zylindrisch (Spitze meterhoch), nicht scheibenflach, nicht fast spitz
+        var R, r, h; do { R = zufallG(3, 20); r = zufallG(1, R - 1); h = zufallG(2, 24); } while (r > 0.8 * R || r < 0.15 * R || h < 0.3 * R);
+        var x = h * r / (R - r), H = x + h;
         return { schl: 'kst:' + [R, r, h].join(','),
           text: 'Ein Kegelstumpf hat unten den Radius ' + cm(R) + ', oben den Radius ' + cm(r) + ' und die Höhe ' + cm(h) + '. Er wird zum ganzen Kegel ergänzt. Wie hoch ist die aufgesetzte Spitze, und wie hoch ist der ganze Kegel?' + RUND,
           muster: 'Spitze {x} \\(\\text{cm}\\) &nbsp; ganzer Kegel {H} \\(\\text{cm}\\)', soll: { x: x, H: H }, dez: { x: 2, H: 2 },

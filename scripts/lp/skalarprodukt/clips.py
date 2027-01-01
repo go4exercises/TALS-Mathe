@@ -380,7 +380,7 @@ def clip(name, titel_, kurz, schlag, szenen, fragen=None, art='Einführungsclip'
     d = {'titel': titel_, 'dateiname': PREFIX + name, 'kurzbeschrieb': kurz,
          'schlagworte': schlag, 'themenbereich': 'Vektorgeometrie · Skalarprodukt',
          'fach': 'Schwerpunktfach', 'lerngebiet': '4 · Stereometrie und Vektorgeometrie',
-         'lektion': ['s4-3b'], 'stufe': ['BM1', 'BM2'], 'datum': '2026-12-27',
+         'lektion': ['s4-3b'], 'stufe': ['BM1', 'BM2'], 'datum': '2026-12-27' if name in ('komponenten', 'figuren') else '2027-01-01',
          'theme': 'begreifbar-schlicht', 'latex': True, 'reihe': 'Skalarprodukt sehen', 'folge': FOLGE[name],
          'nachlauf': 2.6, 'probe': True,
          '_probe': '%s des Leitprogramms skalarprodukt; gehoert dorthin, nicht in die Clip-Bibliothek.' % art,
@@ -524,7 +524,7 @@ def drehbild(La, Lb, par, name_b='b', name_a='a', mit_namen=True, winkel=True, e
     i = len(fig)
     fig += drehpfeil(Lb, 2, par)
     if mit_namen:
-        fig += vn_folgt(i + 1, name_b, 2)
+        fig += vn_folgt(i + 1, name_b, 2, versatz=(0.55, 0.25))      # rechts neben der Spitze: darüber läge der Name bei 90° auf der y-Achse und ihren Zahlen
     if ein is not None:
         for t in fig:
             t['ein'] = ein
@@ -603,7 +603,7 @@ clip('komponenten', 'Skalarprodukt sehen: zwei Vektoren, eine Zahl',
 
 # ════════════════════════════════════════════════ Kapitel 1 · Kontrolle
 CLIP = 'kontrolle-komponenten'
-KAND1 = [(1, 2, 'u'), (3, -1, 'v'), (-1, 3, 'w'), (4, 1, 'z')]
+KAND1 = [(1, 2, 'u', [1.75, 2.05]), (3, -1, 'v', [3.45, -1.65]), (-1, 3, 'w', [-1.45, 3.3]), (4, 3, 'z', [4.45, 3.3])]
 clip('kontrolle-komponenten', 'Skalarprodukt sehen: Kontrollfragen zur Komponentenformel',
      'Fünf Fragen zum Skalarprodukt in Komponenten: rechnen, Vorzeichen, den passenden Vektor finden, drei Vektoren, ein Vektor mal sich selbst.',
      ['Skalarprodukt', 'Komponenten', 'Rechenregeln', 'Kontrollfragen'], [
@@ -617,18 +617,17 @@ clip('kontrolle-komponenten', 'Skalarprodukt sehen: Kontrollfragen zur Komponent
             f(r'= -6 + 4 = \fd{-2}', 500, 54, ein='@gibt')),
          sz('Frage 3',
             'Rechne für jeden Kandidaten. Für u: drei mal eins plus eins mal zwei, das gibt fünf. '
-            'Die anderen drei ergeben acht, null und dreizehn.',
+            'Die anderen drei ergeben acht, null und fünfzehn.',
             f(r'\fa{\vec a} = ' + pm(3, 1), 290, 50, ein=0.05, gegeben=True),
             f(pm(3, 1) + r' \cdot ' + pm(1, 2) + r' = 3 + 2 = \fc{5}', 480, 50, ein='@gibt'),
-            n('@\\vec v@: 8  @\\vec w@: 0  @\\vec z@: 13', 640, 'blau', ein='@anderen'),
+            n('@\\vec v@: 8  @\\vec w@: 0  @\\vec z@: 15', 640, 'blau', ein='@anderen'),
             graf(fen(-2.5, 5.5, -2.5, 5.5),
-                 figuren=flach(*[pfeil([0, 0], [x, y], 2, gegeben=True) for x, y, _ in KAND1],
-                               *[txt(x + (0.45 if x > 0 else -0.45), y + (0.3 if y > 0 else -0.6), nm, 2, 34, True, gegeben=True) for x, y, nm in KAND1],
-                               pfeil([0, 0], [3, 1], 1, dicke=8, gegeben=True), vn(2.45, 1.35, 'a', 1, gegeben=True),
+                 figuren=flach(*[pfeil([0, 0], [x, y], 2, gegeben=True) for x, y, _, _ in KAND1],
+                               *[vn(*ort, nm, 2, 34, 0.36, gegeben=True) for _, _, nm, ort in KAND1],
+                               pfeil([0, 0], [3, 1], 1, dicke=8, gegeben=True), vn(3.4, 0.75, 'a', 1, gegeben=True),
                                [dict(art='kreis', m=[1, 2], r=0.5, farbe=3, fuellung=0, dicke=5, ein='@gibt')]))),
          sz('Frage 4',
-            'a mal b ist eine Zahl. Zahl mal Vektor c gibt ein Vielfaches von c: einen Vektor in der Richtung von c, '
-            'gestreckt oder gestaucht.',
+            'a mal b ist eine Zahl. Zahl mal Vektor c gibt wieder einen Vektor: ein Vielfaches von c.',
             f(r'(\vec a \cdot \vec b) \cdot \vec c', 300, 58, ein=0.05, gegeben=True),
             f(r'\underbrace{(\vec a \cdot \vec b)}_{\text{Zahl } k} \cdot \vec c = k \cdot \vec c', 470, 54, ein='@Zahl#2')),
          sz('Frage 5',
@@ -662,8 +661,8 @@ clip('kontrolle-komponenten', 'Skalarprodukt sehen: Kontrollfragen zur Komponent
                  'sprich': 'Mit diesem Pfeil gibt die Rechnung acht.'},
                 {'bei': [-1, 3], 'text': 'Mit diesem Pfeil gibt die Rechnung 0.',
                  'sprich': 'Mit diesem Pfeil gibt die Rechnung null.'},
-                {'bei': [4, 1], 'text': 'Mit diesem Pfeil gibt die Rechnung 13.',
-                 'sprich': 'Mit diesem Pfeil gibt die Rechnung dreizehn.'}],
+                {'bei': [4, 3], 'text': 'Mit diesem Pfeil gibt die Rechnung 15.',
+                 'sprich': 'Mit diesem Pfeil gibt die Rechnung fünfzehn.'}],
                'Nicht getroffen. Tipp auf die Spitze eines orangen Pfeils.',
                sprich='Blau ist der Vektor a. Tipp auf die Spitze des orangen Pfeils, der mit a das Skalarprodukt fünf hat.',
                falsch_sprich='Nicht getroffen. Tipp auf die Spitze eines orangen Pfeils.'),
@@ -731,7 +730,8 @@ clip('schatten', 'Skalarprodukt sehen: Länge mal Schatten',
             f(r'\Rightarrow\;\; |\vec a|\,|\vec b| \cos\varphi = a_1 b_1 + a_2 b_2', 570, 44, ein='@Rest'),
             graf(W_SCH, figuren=[wink([0, 0], 0, 53.13, 5, 78), txt(1.25, 0.5, 'φ', 5, 34, True), *AB2,
                                  *pfeil([3, 4], [5, 0], 5, ein='@Verbindungsvektor'),
-                                 txt(5.05, 2.3, 'a − b', 5, 34, True, ein='@Verbindungsvektor')])),
+                                 *vn(4.75, 2.3, 'a', 5, 34, 0.4, ein='@Verbindungsvektor'), txt(5.2, 2.3, '−', 5, 34, ein='@Verbindungsvektor'),
+                                 *vn(5.65, 2.3, 'b', 5, 34, 0.4, ein='@Verbindungsvektor')])),
          sz('Senkrecht',
             'Besonders nützlich ist der Fall null. Stehen zwei Vektoren senkrecht aufeinander, ist ihr Skalarprodukt null — '
             'und umgekehrt, solange keiner der Nullvektor ist. Ein Beispiel: zwei, vier und minus zwei, eins. Minus vier plus vier gibt null.',
@@ -820,7 +820,7 @@ clip('kontrolle-schatten', 'Skalarprodukt sehen: Kontrollfragen zu Schatten und 
                  'sprich': 'Fast senkrecht, aber das Skalarprodukt ist nicht null. Rechne nach.'}],
                'Nicht getroffen. Tipp auf die Spitze eines orangen Pfeils.',
                falsch_sprich='Nicht getroffen. Tipp auf die Spitze eines orangen Pfeils.'),
-         wahl('Frage 4', 'Du weisst nur: a · b = 0. Was folgt sicher?',
+         wahl('Frage 4', 'Du weisst nur: Das Skalarprodukt von a und b ist null. Was folgt sicher?',
               ['senkrecht oder Nullvektor', 'sicher senkrecht', 'sicher ein Nullvektor'], 0,
               {0: 'Ja.',
                1: 'Welchen Sonderfall vergisst du?',
@@ -957,10 +957,10 @@ clip('kontrolle-winkel', 'Skalarprodukt sehen: Kontrollfragen zur Winkelformel',
          wahl('Frage 2', 'Wie gross ist der Zwischenwinkel der beiden Vektoren?',
               ['90°', '0°', '45°'], 0,
               {0: 'Ja.',
-               1: 'Null ist hier der Cosinus, nicht der Winkel.',
+               1: 'Was ist hier null: der Winkel oder das Skalarprodukt?',
                2: 'Bilde zuerst das Skalarprodukt.'},
               sprich='Wie gross ist der Zwischenwinkel der Vektoren eins, drei und sechs, minus zwei?',
-              rueck_sprich={1: 'Null ist hier der Cosinus, nicht der Winkel.',
+              rueck_sprich={1: 'Was ist hier null: der Winkel oder das Skalarprodukt?',
                             2: 'Bilde zuerst das Skalarprodukt.'}, dreh_um=2),
          wahl('Frage 3', 'Der Cosinus des Zwischenwinkels ist −0.5. Welcher Winkel gehört dazu?',
               ['120°', '60°', '−60°'], 0,
@@ -1063,7 +1063,8 @@ clip('projektion', 'Skalarprodukt sehen: der Schatten als Vektor',
 
 # ════════════════════════════════════════════════ Kapitel 4 · Kontrolle
 CLIP = 'kontrolle-projektion'
-MARK = [(2, 0, 'K', [2.25, -0.85]), (4, 2, 'L', [4.3, 1.25]), (3, 5, 'M', [3.3, 5.2]), (6, 3, 'N', [6.3, 2.3])]
+# K liegt auf a, vertikal unter der Spitze von b: Wer das Lot auf die x-Achse fällt, tippt dorthin (L, N und K liegen auf a, M nicht)
+MARK = [(2, 1, 'K', [2.3, 0.25]), (4, 2, 'L', [4.3, 1.25]), (3, 5, 'M', [3.3, 5.2]), (6, 3, 'N', [6.3, 2.3])]
 clip('kontrolle-projektion', 'Skalarprodukt sehen: Kontrollfragen zu Projektion und Arbeit',
      'Fünf Fragen zur Normalprojektion und zur Arbeit: der Fusspunkt des Lots, die Länge der Projektion, ein negativer Faktor, '
      'Arbeit bei 60° und die bremsende Kraft.',
@@ -1115,7 +1116,7 @@ clip('kontrolle-projektion', 'Skalarprodukt sehen: Kontrollfragen zu Projektion 
      ], [
          klick('Frage 1', 'Vier Punkte sind markiert. Tipp den an, in dem die Normalprojektion von b auf a endet.',
                [4, 2], 'Getroffen: Das Lot trifft a im Punkt L.',
-               [{'bei': [2, 0], 'text': 'Das Lot fällt senkrecht auf a, nicht auf die x-Achse.',
+               [{'bei': [2, 1], 'text': 'Das Lot fällt senkrecht auf a, nicht auf die x-Achse.',
                  'sprich': 'Das Lot fällt senkrecht auf a, nicht auf die x-Achse.'},
                 {'bei': [3, 5], 'text': 'Die Normalprojektion liegt auf der Geraden von a.',
                  'sprich': 'Die Normalprojektion liegt auf der Geraden von a.'},
@@ -1337,12 +1338,12 @@ clip('kontrolle-figuren', 'Skalarprodukt sehen: Kontrollfragen zu Winkeln in Fig
               ['70°', '110°', '20°'], 0,
               {0: 'Ja.',
                1: 'Ein Pfeil zeigt zur Ecke hin. Was hat Tom berechnet?',
-               2: 'Nebenwinkel ergänzen sich zu 180°.'},
+               2: 'Wie gross sind ein Winkel und sein Nebenwinkel zusammen?'},
               sprich='Tom rechnet bei A mit den Vektoren von B nach A und von A nach C. Er erhält hundertzehn Grad. '
                      'Wie gross ist der Winkel im Dreieck?',
               rueck_sprich={1: 'Ein Pfeil zeigt zur Ecke hin. Was hat Tom berechnet?',
-                            2: 'Nebenwinkel ergänzen sich zu hundertachtzig Grad.'}, dreh_um=0),
-         wahl('Frage 5', 'In einem Parallelogramm ABCD gilt AB · AD = 0. Was für ein Viereck ist es sicher?',
+                            2: 'Wie gross sind ein Winkel und sein Nebenwinkel zusammen?'}, dreh_um=0),
+         wahl('Frage 5', 'Parallelogramm ABCD mit dem Skalarprodukt links: Was für ein Viereck ist es sicher?',
               ['ein Rechteck', 'ein Rhombus', 'ein Quadrat'], 0,
               {0: 'Ja.',
                1: 'Beim Rhombus stehen die Diagonalen senkrecht. Hier geht es um zwei Seiten.',

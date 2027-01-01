@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Annas Velofahrt: v im Nenner, Gleichung quadratisch</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Annas Velofahrt: v im Nenner, Gleichung quadratisch</title><style>
 @import url("../schriften.css");
 :root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -138,6 +138,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {
+  if (el.hasAttribute('aria-hidden') !== aus) { if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }
+};
 function seek(t)  {
   for (const L of layers) {
     const pi = ease(cl((t - L.at) / IN));
@@ -148,11 +153,13 @@ function seek(t)  {
     else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }
   for (const Z of zteile) {
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }

@@ -26,6 +26,7 @@
   function zahl(s){
     var komma = /\d,\d/.test(s);
     s = String(s).trim().replace(/−/g, '-').replace(/(\d),(\d)/g, '$1.$2').replace(/\s+/g, '').replace(/^≈/, '').replace(/°$/, '');
+    s = s.replace(/^(-?\d+)\.$/, '$1');      // «3.» gilt als 3
     if (!s) return { wert: NaN, leer: true };
     var m = s.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))\/(\d+(?:\.\d+)?)$/);
     if (m){ var qu = parseFloat(m[1]) / parseFloat(m[2]); return { wert: isFinite(qu) ? qu : NaN, komma: komma }; }   // 1/0 und 0/0 sind keine Zahlen
@@ -243,6 +244,8 @@
       if (!aufgabe || !aufgabe.frage){ ein.hidden = true; return; }
       ein.hidden = false;
       ein.innerHTML = aufgabe.frage.map(function(f){
+        if (f.optionen) return '<label class="g-feld"><span>' + f.label + '</span><select data-n="' + f.name + '" aria-label="' + f.name + '"><option value="">?</option>'
+          + f.optionen.map(function(o){ return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></label>';
         return '<label class="g-feld"><span>' + f.label + '</span><input type="text" inputmode="decimal" autocomplete="off" data-n="' + f.name + '" aria-label="' + f.name + '"><span>' + (f.einheit || '') + '</span></label>';
       }).join('') + '<button type="button" class="g-pruefen">Prüfen</button>';
       ein.querySelector('.g-pruefen').addEventListener('click', eingabePruefen);
@@ -275,7 +278,7 @@
       aufgabe: function(a){ aufgabe = a; gewaehlt = null; richtig = false; gemeldet = false; rueck.className = 'g-rueck'; rueck.innerHTML = ''; eingabeZeigen(); zeichnen(); },
       aufraeumen: function(){ for (var bk in bewegt) delete bewegt[bk]; aufgabe = null; gewaehlt = null; richtig = false; gemeldet = false; F.drehen(0); rueck.className = 'g-rueck'; rueck.innerHTML = ''; eingabeZeigen(); }
     };
-    function malen(w){ F.leeren(); F.__ecken = null; return o.zeichnen(F, w, { aufgabe: aufgabe, wahl: aufgabe && aufgabe.wahl ? wahl : null }); }
+    function malen(w){ F.leeren(); F.__ecken = null; var t = o.zeichnen(F, w, { aufgabe: aufgabe, wahl: aufgabe && aufgabe.wahl ? wahl : null }); entzerren(F, o.fenster.w, o.fenster.h); return t; }
     function zeichnen(){
       var w = werte(); w.gewaehlt = gewaehlt; w.richtig = richtig;
       if (aufgabe && aufgabe.fest) for (var fk in aufgabe.fest) w[fk] = aufgabe.fest[fk];
@@ -335,6 +338,20 @@
       var best = naechste(ev.clientX, ev.clientY);
       if (best && best !== g){ ev.stopPropagation(); best.dispatchEvent(new MouseEvent('click')); }
     }, true);
+    /* Ansicht auch durch horizontales Ziehen im Bild drehen (Maus und Finger); das Bild folgt dem Regler «Ansicht drehen».
+       touch-action: pan-y (seite.css, .drehbar) lässt dem Finger das vertikale Scrollen der Seite. */
+    if (regler.az){
+      svgEl.classList.add('drehbar');
+      var zug = null;
+      svgEl.addEventListener('pointerdown', function(ev){ if (ev.button) return; zug = { x: ev.clientX, az: +regler.az.value, id: ev.pointerId };
+        if (svgEl.setPointerCapture) try { svgEl.setPointerCapture(ev.pointerId); } catch (e){} });
+      svgEl.addEventListener('pointermove', function(ev){ if (!zug || ev.pointerId !== zug.id) return;
+        var a = regler.az, st = +a.step || 1, neu = zug.az - (ev.clientX - zug.x) * 0.3;
+        neu = Math.max(+a.min, Math.min(+a.max, Math.round(neu / st) * st));
+        if (neu === +a.value) return;
+        a.value = neu; a.dispatchEvent(new Event('input', { bubbles: true })); });
+      ['pointerup', 'pointercancel'].forEach(function(n){ svgEl.addEventListener(n, function(){ zug = null; }); });
+    }
     fig.__naechste = naechste;                        // Testhaken (Messung der Tippflächen)
     fig.__sim = sim; fig.__aufgaben = o.aufgaben;     // Testhaken
     fig.__bild = function(){ return bildMass(F, bildPaare(F, 0.2)); };   // Testhaken (Bildregel); echte Inzidenzen (Abstand 0) zählen nicht
@@ -495,6 +512,39 @@
     for (i = Math.ceil(b[2] + 1e-9); i < b[3] - 1e-9; i++) F.strecke(P(b[0], i), P(b[1], i), 'e-gitter');
     return P;
   }
+  /* Schilder entzerren: Zuerst stehen Masse und Vektornamen, dann die Punktnamen, zuletzt x, y, z. Überdeckt ein Schild ein
+     schon gesetztes oder einen fremden Punkt oder ragt es aus dem Bild, rückt es an die nächste freie Stelle (höchstens
+     30 Bildeinheiten). Die Kästen kommen aus getBBox, passen also zur grösseren Schrift am Handy. */
+  function entzerren(F, W, H){
+    var T = [].slice.call(F.ebene.querySelectorAll('text')); if (!T.length || !T[0].getBBox) return;
+    var pkte = [].slice.call(F.ebene.querySelectorAll('circle.g-pkt')).map(function(c){ var x = +c.getAttribute('cx'), y = +c.getAttribute('cy'); return [x - 4, y - 4, x + 4, y + 4]; });
+    function rang(e){ var c = e.getAttribute('class'); return /achsname3/.test(c) ? 3 : /ecke/.test(c) ? (/loes/.test(c) ? 1 : 2) : 0; }
+    function schnitt_(a, b){ return a[0] < b[2] - 0.5 && a[2] > b[0] + 0.5 && a[1] < b[3] - 0.5 && a[3] > b[1] + 0.5; }
+    var wege = [[0, 0]], r, w; for (r = 4; r <= 30; r += 3) for (w = 0; w < 360; w += 30) wege.push([r * cosG(w), r * sinG(w)]);
+    var fest = [];
+    T.map(function(e, i){ return [rang(e), i, e]; }).sort(function(a, b){ return a[0] - b[0] || a[1] - b[1]; }).forEach(function(q){
+      var e = q[2], b; try { b = e.getBBox(); } catch (x){ return; }
+      if (!b.width) return;
+      var y = +e.getAttribute('y'), h = b.height, v = /vname/.test(e.getAttribute('class')), i, k, d, box;
+      var K0 = [b.x, y - h * 0.58 - (v ? 5 : 0), b.x + b.width, y + h * 0.06];      // Buchstabenhöhe statt Zeilenhöhe
+      for (i = 0; i < wege.length; i++){ d = wege[i]; box = [K0[0] + d[0], K0[1] + d[1], K0[2] + d[0], K0[3] + d[1]];
+        if (box[0] < 2 || box[1] < 2 || box[2] > W - 2 || box[3] > H - 2) continue;
+        if (fest.some(function(f){ return schnitt_(box, f); }) || pkte.some(function(f){ return schnitt_(box, f); })) continue;
+        break; }
+      if (i === wege.length){ i = 0; d = wege[0]; box = K0; }
+      fest.push(box);
+      if (i){ k = 'translate(' + d[0].toFixed(1) + ' ' + d[1].toFixed(1) + ')'; e.setAttribute('transform', k);
+        if (v && e.nextSibling && /vpfeil/.test(e.nextSibling.getAttribute('class'))) e.nextSibling.setAttribute('transform', k); }
+    });
+  }
+  /* Liegt der Raumpunkt P vom Betrachter aus hinter dem Ebenenstück A + s·u + t·v (b = [s0, s1, t0, t1])? */
+  function hinterStueck(S, A, u, v, b, P){
+    var n = kreuz(u, v), nd = skal(n, S.d); if (Math.abs(nd) < 1e-9) return false;
+    var l = -skal(n, v3(A, P)) / nd; if (l < 1e-9) return false;      // l > 0: Die Sehlinie trifft die Ebene vor P
+    var w = v3(A, plus(P, S.d, l)), uu = skal(u, u), vv = skal(v, v), uv = skal(u, v), D = uu * vv - uv * uv;
+    var s = (skal(w, u) * vv - skal(w, v) * uv) / D, t = (skal(w, v) * uu - skal(w, u) * uv) / D;
+    return s >= b[0] && s <= b[1] && t >= b[2] && t <= b[3];
+  }
   function kollinear(u, v){ return norm3(kreuz(u, v)) < 1e-9; }
   /* Punkt mit Namen; der Name weicht vom Schwerpunkt m (Bildkoordinaten) weg nach aussen */
   function punktName(F, p, name, cls, dx, dy){ F.punkt(p, 'g-pkt ' + (cls || '')); if (name) F.text(p, name, 'ecke ' + (cls || ''), dx == null ? 10 : dx, dy == null ? -8 : dy); }
@@ -564,7 +614,7 @@
       return text;
     },
     aufgaben: [
-      { text: 'Drei Punkte: \\(A\\) und \\(B\\) sind fest, \\(C\\) fährt am Regler auf und ab. Beobachte, wie die Ebene mitschwenkt, und stell \\(C\\) auf die Höhe \\(5\\).',
+      { text: 'Drei Punkte: \\(A\\) und \\(B\\) sind fest, \\(C\\) fährt am Regler auf und ab. Beobachte, wie die Ebene mitschwenkt, und stell \\(C\\) auf die Höhe \\(5\\).', zeile: false,
         probe: { c: 5 }, ziel: function(w){ return w.c === 5; },
         loesung: 'Die Ebene geht in jeder Stellung durch alle drei Punkte. Aufgespannt wird sie hier von \\(\\overrightarrow{AB}\\) und \\(\\overrightarrow{AC}\\), den Verbindungsvektoren vom Stützpunkt \\(A\\) zu den beiden anderen Punkten.' },
       { text: 'Berechne den Spannvektor \\(\\vec u = \\overrightarrow{AB}\\) aus \\(A(1 \\mid 1 \\mid 1)\\) und \\(B(3 \\mid 2 \\mid 2)\\).', zeile: false,
@@ -613,13 +663,15 @@
         F.strecke(S.p([Pp[0], Pp[1], 0]), S.p(Pp), 'strahl'); F.kreis(S.p([Pp[0], Pp[1], 0]), 2 / F.s, 'tick3');
         if (ueber && !drin) F.strecke(S.p(X), S.p(Pp), 'hoehe');
         punktName(F, S.p(X), 'X', 'loes', -12, -8);
-        punktName(F, S.p(Pp), a.pname || 'P', '', 12, -8);
+        var verd = hinterStueck(S, A, u, v, [-1, 3, -1, 3], Pp);
+        F.punkt(S.p(Pp), 'g-pkt' + (verd ? ' offen' : '')); F.text(S.p(Pp), a.pname || 'P', 'ecke', 12, -8);
       } else punktName(F, S.p(X), 'X', 'loes', -12, -8);
       var text = glE(A, u, v) + '<br>';
-      if (a.zeile) return text + a.zeile;
+      var hinweis = verd ? '<br><span class="klein-zeile">offener Punkt: von der Ebene verdeckt</span>' : '';
+      if (a.zeile) return text + a.zeile + hinweis;
       text += '\\(s = ' + z(w.s) + '\\), \\(t = ' + z(w.t) + '\\): \\(X' + pkt(X) + '\\)';
       text += drin ? ' — <b>\\(P\\) liegt in \\(E\\)</b>' : ueber ? ' — \\(P\\) liegt ' + (Pp[2] > X[2] ? 'über' : 'unter') + ' \\(X\\)' : '';
-      return text;
+      return text + hinweis;
     },
     aufgaben: [
       { text: 'Der dunkle Punkt ist \\(P(5 \\mid 3 \\mid 1)\\). Führe den grünen Ebenenpunkt \\(X\\) mit \\(s\\) und \\(t\\) senkrecht über \\(P\\): gleiche \\(x\\)- und gleiche \\(y\\)-Koordinate.', setup: function(s){ s.sperre('h'); },
@@ -628,15 +680,15 @@
       { text: '\\(X\\) steht über \\(P\\). Heb \\(P\\) mit dem dritten Regler so weit, dass \\(P\\) in der Ebene liegt.', setup: function(s){ s.setze({ s: 2, t: 1 }); s.sperre('s', 't'); },
         probe: { h: 3 }, ziel: function(w){ return w.h === 3; },
         loesung: 'Nur bei \\(z = 3\\) geht auch die dritte Gleichung auf: \\(0 + s + t = 2 + 1 = 3\\). Zwei Gleichungen bestimmen \\(s\\) und \\(t\\), die dritte ist der Test.' },
-      { text: 'Punktprobe für \\(P(7 \\mid 5 \\mid 5)\\): Bestimme \\(s\\) und \\(t\\) aus zwei Gleichungen, teste in der dritten. Liegt \\(P\\) in \\(E\\)? Gib \\(1\\) für ja ein, \\(0\\) für nein.', P: [7, 5, 5], zeile: 'Liegt \\(P(7 \\mid 5 \\mid 5)\\) in \\(E\\)? Die Regler helfen beim Nachsehen.', setup: function(s){ s.sperre('h'); },
+      { text: 'Punktprobe für \\(P(7 \\mid 5 \\mid 5)\\): Bestimme \\(s\\) und \\(t\\) aus zwei Gleichungen, teste in der dritten. Liegt \\(P\\) in \\(E\\)?', P: [7, 5, 5], zeile: 'Liegt \\(P(7 \\mid 5 \\mid 5)\\) in \\(E\\)? Die Regler helfen beim Nachsehen.', setup: function(s){ s.sperre('h'); },
         frage: [{ name: 's', label: '\\(s =\\)', einheit: '', soll: 3, tol: 0.001, fehler: [[3.5, 'Der Stützpunkt gehört in die Gleichung: \\(1 + 2s = 7\\).'], [2, 'Das ist \\(t\\). \\(s\\) folgt aus der \\(x\\)-Gleichung \\(1 + 2s = 7\\).']], tipp: '\\(x\\)-Gleichung: \\(1 + 2s = 7\\).' },
                 { name: 't', label: '\\(t =\\)', einheit: '', soll: 2, tol: 0.001, fehler: [[2.5, 'Der Stützpunkt gehört in die Gleichung: \\(1 + 2t = 5\\).'], [3, 'Das ist \\(s\\). \\(t\\) folgt aus der \\(y\\)-Gleichung \\(1 + 2t = 5\\).']], tipp: '\\(y\\)-Gleichung: \\(1 + 2t = 5\\).' },
-                { name: 'liegt', label: 'in \\(E\\)? (1 = ja, 0 = nein)', einheit: '', soll: 1, tol: 0.001, fehler: [[0, 'Setz \\(s\\) und \\(t\\) in die \\(z\\)-Gleichung ein: \\(0 + s + t\\). Stimmt das mit der \\(z\\)-Koordinate von \\(P\\) überein?']], tipp: 'Gib 1 oder 0 ein.' }],
+                { name: 'liegt', label: '\\(P\\)', optionen: [['1', 'liegt in E'], ['0', 'liegt nicht in E']], einheit: '', soll: 1, tol: 0.001, fehler: [[0, 'Setz \\(s\\) und \\(t\\) in die \\(z\\)-Gleichung ein: \\(0 + s + t\\). Stimmt das mit der \\(z\\)-Koordinate von \\(P\\) überein?']], tipp: 'Prüf die \\(z\\)-Gleichung.' }],
         loesung: '\\(s = 3\\), \\(t = 2\\); Test in der \\(z\\)-Gleichung: \\(0 + 3 + 2 = 5\\). Das ist die \\(z\\)-Koordinate von \\(P\\): \\(P \\in E\\).' },
-      { text: 'Punktprobe für \\(Q(3 \\mid 7 \\mid 5)\\). Liegt \\(Q\\) in \\(E\\)? Gib \\(1\\) für ja ein, \\(0\\) für nein.', P: [3, 7, 5], pname: 'Q', zeile: 'Liegt \\(Q(3 \\mid 7 \\mid 5)\\) in \\(E\\)?', setup: function(s){ s.sperre('h'); },
+      { text: 'Punktprobe für \\(Q(3 \\mid 7 \\mid 5)\\). Liegt \\(Q\\) in \\(E\\)?', P: [3, 7, 5], pname: 'Q', zeile: 'Liegt \\(Q(3 \\mid 7 \\mid 5)\\) in \\(E\\)?', setup: function(s){ s.sperre('h'); },
         frage: [{ name: 's', label: '\\(s =\\)', einheit: '', soll: 1, tol: 0.001, fehler: [[1.5, 'Der Stützpunkt gehört in die Gleichung: \\(1 + 2s = 3\\).'], [3, 'Das ist \\(t\\). \\(s\\) folgt aus der \\(x\\)-Gleichung.']], tipp: '\\(x\\)-Gleichung: \\(1 + 2s = 3\\).' },
                 { name: 't', label: '\\(t =\\)', einheit: '', soll: 3, tol: 0.001, fehler: [[3.5, 'Der Stützpunkt gehört in die Gleichung: \\(1 + 2t = 7\\).'], [1, 'Das ist \\(s\\). \\(t\\) folgt aus der \\(y\\)-Gleichung.']], tipp: '\\(y\\)-Gleichung: \\(1 + 2t = 7\\).' },
-                { name: 'liegt', label: 'in \\(E\\)? (1 = ja, 0 = nein)', einheit: '', soll: 0, tol: 0.001, fehler: [[1, 'Die zwei Gleichungen, aus denen du \\(s\\) und \\(t\\) berechnet hast, gehen natürlich auf. Entscheidend ist die dritte: Was gibt \\(0 + s + t\\)?']], tipp: 'Gib 1 oder 0 ein.' }],
+                { name: 'liegt', label: '\\(Q\\)', optionen: [['1', 'liegt in E'], ['0', 'liegt nicht in E']], einheit: '', soll: 0, tol: 0.001, fehler: [[1, 'Die zwei Gleichungen, aus denen du \\(s\\) und \\(t\\) berechnet hast, gehen natürlich auf. Entscheidend ist die dritte: Was gibt \\(0 + s + t\\)?']], tipp: 'Prüf die \\(z\\)-Gleichung.' }],
         loesung: '\\(s = 1\\), \\(t = 3\\); Test: \\(0 + 1 + 3 = 4 \\neq 5\\). \\(Q \\notin E\\): \\(Q\\) liegt eine Einheit über dem Ebenenpunkt \\((3 \\mid 7 \\mid 4)\\).' },
       { text: 'Der Punkt \\(R(-1 \\mid 3 \\mid z)\\) soll in \\(E\\) liegen. Welche \\(z\\)-Koordinate muss er haben?', ohneP: true, zeile: 'Gesucht: \\(z\\) so, dass \\(R(-1 \\mid 3 \\mid z)\\) in \\(E\\) liegt.', setup: function(s){ s.sperre('h'); },
         frage: [{ name: 'z', label: '\\(z =\\)', einheit: '', soll: 0, tol: 0.001, fehler: [[2, 'Vorzeichen: Die \\(x\\)-Gleichung \\(1 + 2s = -1\\) gibt \\(s = -1\\), nicht \\(1\\).'], [1, 'Aus \\(1 + 2s = -1\\) folgt \\(s = -1\\), aus \\(1 + 2t = 3\\) folgt \\(t = 1\\). Setz beide in \\(z = 0 + s + t\\) ein.'], [3, 'Das ist die \\(y\\)-Koordinate. Gesucht ist \\(z = 0 + s + t\\) mit den Parametern aus der \\(x\\)- und der \\(y\\)-Gleichung.']], tipp: 'Zuerst \\(s\\) und \\(t\\) aus der \\(x\\)- und der \\(y\\)-Gleichung, dann \\(z = 0 + s + t\\).' }],
@@ -695,8 +747,8 @@
       { text: 'Lass \\(c = 0\\) und verschieb \\(g\\) mit dem Regler \\(h\\) in die Ebene hinein.', setup: function(s){ s.setze({ c: 0 }); s.sperre('c'); },
         probe: { h: 1 }, ziel: function(w){ return w.c === 0 && w.h === 1; },
         loesung: 'Bei \\(h = 1\\) liegt der Stützpunkt \\((3 \\mid 0 \\mid 1)\\) in \\(E\\). Die \\(z\\)-Gleichung wird zu \\(1 = 1\\): wahr für jedes \\(r\\). Das System hat unendlich viele Lösungen — \\(g\\) liegt in \\(E\\).' },
-      { text: 'Hellgrau getönt ist eine zweite Ebene \\(F\\!:\\ \\vec r = ' + vek([0, 0, 5]) + ' + s\\,' + vek([1, 0, -1]) + ' + t\\,' + vek([0, 2, 0]) + '\\). Wie liegen \\(E\\) und \\(F\\) zueinander? (1) identisch, (2) echt parallel, (3) sie schneiden sich in einer Geraden', F: [0, 0, 5], ohneG: true, zeile: 'Zweite Ebene \\(F\\) mit denselben Spannvektoren und dem Stützpunkt \\((0 \\mid 0 \\mid 5)\\).', setup: function(s){ s.sperre('h', 'c'); },
-        frage: [{ name: 'Nummer', label: 'Lage Nummer', einheit: '', soll: 2, tol: 0.001, fehler: [[1, 'Gleiche Spannvektoren heisst: parallel <b>oder</b> identisch. Das entscheidet die Punktprobe: Liegt der Stützpunkt \\((0 \\mid 0 \\mid 5)\\) von \\(F\\) in \\(E\\)?'], [3, 'Beide Ebenen haben dieselben Spannvektoren, also dieselbe Stellung im Raum. Können sie sich dann schneiden?']], tipp: 'Gib 1, 2 oder 3 ein.' }],
+      { text: 'Hellgrau getönt ist eine zweite Ebene \\(F\\!:\\ \\vec r = ' + vek([0, 0, 5]) + ' + s\\,' + vek([1, 0, -1]) + ' + t\\,' + vek([0, 2, 0]) + '\\). Wie liegen \\(E\\) und \\(F\\) zueinander?', F: [0, 0, 5], ohneG: true, zeile: 'Zweite Ebene \\(F\\) mit denselben Spannvektoren und dem Stützpunkt \\((0 \\mid 0 \\mid 5)\\).', setup: function(s){ s.sperre('h', 'c'); },
+        frage: [{ name: 'Lage', label: '\\(E\\) und \\(F\\)', optionen: [['1', 'sind identisch'], ['2', 'sind echt parallel'], ['3', 'schneiden sich in einer Geraden']], einheit: '', soll: 2, tol: 0.001, fehler: [[1, 'Gleiche Spannvektoren heisst: parallel <b>oder</b> identisch. Das entscheidet die Punktprobe: Liegt der Stützpunkt \\((0 \\mid 0 \\mid 5)\\) von \\(F\\) in \\(E\\)?'], [3, 'Beide Ebenen haben dieselben Spannvektoren, also dieselbe Stellung im Raum. Können sie sich dann schneiden?']], tipp: 'Vergleich die Spannvektoren, dann mach die Punktprobe.' }],
         loesung: 'Gleiche Spannvektoren: parallel oder identisch. Punktprobe für \\((0 \\mid 0 \\mid 5)\\) in \\(E\\): \\(s = 0\\), \\(t = 0\\), aber \\(z = 4 \\neq 5\\). Der Stützpunkt von \\(F\\) liegt nicht in \\(E\\): echt parallel.' }
     ]
   });
@@ -813,7 +865,7 @@
     var TYPEN = {
       /* K1: Punkt zu gegebenen Parametern. Fehlerbilder: Stützpunkt vergessen, s und t vertauscht, Vorzeichen eines
          negativen Parameters verloren. Würfe, bei denen eine dieser Rechnungen den richtigen Punkt gäbe, fallen weg. */
-      'ebenenpunkt': { felder: ['x', 'y', 'z'], muster: 'P( {x} | {y} | {z} )',
+      'ebenenpunkt': { felder: ['x', 'y', 'z'], muster: '<span class="ue-teil">P( {x} | {y} | {z} )</span>',
         sperr: function(A){ return uvKey(A.u, A.v); }, schl: function(A){ return 'ep|' + vs(A.A) + '|' + vs(A.u) + '|' + vs(A.v) + '|' + A.s + '|' + A.t; },
         eingabe: function(A){ return drei(A.P); },
         neu: function(){
@@ -866,7 +918,7 @@
 
       /* K2: Spannvektoren aus drei Punkten. Fehlerbilder: Richtung (A − B), Ortsvektoren statt Differenzen, BC statt AC,
          Felder vertauscht, addiert. */
-      'spannvektoren': { felder: ['a', 'b', 'c', 'd', 'e', 'f'], muster: 'AB = ( {a} | {b} | {c} ) und AC = ( {d} | {e} | {f} )',
+      'spannvektoren': { felder: ['a', 'b', 'c', 'd', 'e', 'f'], muster: '<span class="ue-teil">AB = ( {a} | {b} | {c} )</span> <span class="ue-teil">AC = ( {d} | {e} | {f} )</span>',
         sperr: function(A){ return p3Key(A.A, A.B, A.C); }, schl: function(A){ return p3Key(A.A, A.B, A.C); },
         eingabe: function(A){ return { a: String(A.AB[0]), b: String(A.AB[1]), c: String(A.AB[2]), d: String(A.AC[0]), e: String(A.AC[1]), f: String(A.AC[2]) }; },
         neu: function(){
@@ -919,7 +971,7 @@
 
       /* K3: Punktprobe. s und t aus der x- und der y-Gleichung, Test in der z-Gleichung (so sind s und t auch dann
          eindeutig, wenn P nicht in E liegt). */
-      'punktprobe': { felder: ['s', 't', 'l'], muster: 's = {s}, t = {t}; P {l:' + LAGE_PP.join('|') + '}',
+      'punktprobe': { felder: ['s', 't', 'l'], muster: '<span class="ue-teil">s = {s},</span> <span class="ue-teil">t = {t};</span> <span class="ue-teil">P {l:' + LAGE_PP.join('|') + '}</span>',
         sperr: function(A){ return uvKey(A.u, A.v); }, schl: function(A){ return 'pp|' + vs(A.A) + '|' + vs(A.u) + '|' + vs(A.v) + '|' + vs(A.P); },
         eingabe: function(A){ return { s: String(A.s), t: String(A.t), l: A.lage }; },
         neu: function(){
@@ -969,7 +1021,7 @@
 
       /* K4: Durchstosspunkt. Die Ebene hat in u und in v je eine Null an verschiedenen Stellen: Zwei Gleichungen enthalten
          nur zwei Parameter, das System lässt sich durch Einsetzen lösen. Alle drei Parameter ganzzahlig, r ≠ 0. */
-      'durchstoss': { felder: ['r', 'x', 'y', 'z'], muster: 'r = {r}; D( {x} | {y} | {z} )',
+      'durchstoss': { felder: ['r', 'x', 'y', 'z'], muster: '<span class="ue-teil">r = {r};</span> <span class="ue-teil">D( {x} | {y} | {z} )</span>',
         sperr: function(A){ return uvKey(A.u, A.v); }, schl: function(A){ return 'ds|' + vs(A.A) + '|' + vs(A.u) + '|' + vs(A.v) + '|' + vs(A.Q) + '|' + vs(A.d); },
         eingabe: function(A){ var e = drei(A.D); e.r = String(A.r); return e; },
         neu: function(){
@@ -1112,7 +1164,7 @@
          beginnt am Boden in Q und läuft in Richtung d. Gleichsetzen gibt drei Gleichungen; x enthält nur s und r, y nur
          t und r, z nur t und r — Einsetzen genügt. Danach entscheidet der Bereich 0 ≤ s, t ≤ 1 (Ränder kommen nicht vor).
          Die Antwort (auf der Fläche oder daneben) wird vor der Wurfschleife gewürfelt. */
-      'schraeg': { felder: ['x', 'y', 'z', 'l'], muster: 'T( {x} | {y} | {z} ); T {l:' + LAGE_SG.join('|') + '}',
+      'schraeg': { felder: ['x', 'y', 'z', 'l'], muster: '<span class="ue-teil">T( {x} | {y} | {z} );</span> <span class="ue-teil">T {l:' + LAGE_SG.join('|') + '}</span>',
         sperr: function(A){ return uvKey(A.u, A.v); }, schl: function(A){ return 'sg|' + vs(A.u) + '|' + vs(A.v) + '|' + A.h0 + '|' + vs(A.Q) + '|' + vs(A.d); },
         eingabe: function(A){ var e = drei(A.T); e.l = A.lage; return e; },
         neu: function(){

@@ -19,6 +19,12 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Geändert
 
+- **Leitprogramme: «Gemischt üben»** (01.01.2027): vor dem Gesamttest alle Übungen des Leitprogramms durcheinander, Misslungenes kommt nochmals, am Schluss die
+  Auswertung je Kapitel mit Verweis (`leitprogramme/gemischt.js`).
+- **Druck und Tastatur** (01.01.2027): Beim Drucken überdeckt die Kopfleiste keinen Text mehr, Formeln erscheinen nicht mehr fett. Knöpfe in den Umform-Übungen zeigen den Tastaturfokus.
+- **Offene Punkte abgearbeitet** (01.01.2027): Übungen der Leitprogramme würfeln keine Aufgaben der Themenseiten mehr (Sperrlisten an die neuen Zahlen angepasst), drei Aufgaben
+  der Themenseiten, die wörtlich in einem Gesamttest standen, sind ersetzt. Alle Clips neu gebaut: Klickfragen gehen auch mit der Tastatur, Tipps am Handy treffen leichter, Play hält bei offener
+  Frage. Einzelne Clips neu gesprochen. Alle 21 noch ungeprüften Bewertungspakete an einer KI erprobt und geschärft. Leitprogramme zu Raum und Vektoren: Skizzen, Beschriftungen und Simulationen nachgebessert.
 - **Lernpfade zum Grundlagenfach** (31.12.2026): alle 18 Teilgebiete, 673 Aufgaben mit 2066 Teilaufgaben, jeder unabhängig geprüft; gleiches Verfahren und gleicher Aufbau wie im Schwerpunktfach, Bereichsfarbe Blau.
   «Nachlesen» führt zur Präsentation oder, wo es keine gibt, zum passenden Abschnitt der Themenseite. Der Selbsttest liest auch periodische Dezimalzahlen und
   beschreibende Mengen. Themenseiten, auf denen etwas fehlte, das der Lernpfad im Kern übt, sind kurz ergänzt (etwa 3.3 Parabel und Gerade, 4.3 Masszahlen aus

@@ -502,7 +502,7 @@ def clip_volumen():
             'In drei Zentimeter Höhe ist der Schnitt durch die Halbkugel ein Kreis. Sein Radius folgt aus dem Satz des '
             'Pythagoras: fünf Quadrat minus drei Quadrat gleich sechzehn. Die Kreisfläche misst sechzehn Pi. Beim '
             'Vergleichskörper ist der Schnitt ein Ring. Aussen hat er den Radius fünf. Innen fehlt der Kegel. Der Kegel '
-            'ist so hoch wie breit, darum ist der innere Radius gleich der Höhe, also drei. Die Ringfläche ist '
+            'ist so hoch wie sein Radius, darum ist der innere Radius gleich der Höhe, also drei. Die Ringfläche ist '
             'fünfundzwanzig Pi minus neun Pi. Das sind wieder sechzehn Pi.',
             f(r'\fb{a}^2 = \fa{5}^2 - \fc{3}^2 = 16', 290, 50, '@Pythagoras'),
             f(r'\text{Kreis: } \pi \cdot \fb{a}^2 = 16\pi', 390, 50, '@Kreisfläche'),
@@ -570,7 +570,7 @@ def clip_kontrolle_volumen():
                                S((o[0] + k * r + 0.35, o[1]), (o[0] + k * r + 0.35, F[1]), 3, dicke=6),
                                T(o[0] + k * r + 0.5, (o[1] + F[1]) / 2, '6 cm', 3, 'start', 28, False)]
     f2 = sz('Frage 2',
-            'Der Kegel ist so hoch wie breit. In sechs Zentimeter Höhe hat das Loch darum den Radius sechs. Die Ringfläche '
+            'Der Kegel ist so hoch wie sein Radius. In sechs Zentimeter Höhe hat das Loch darum den Radius sechs. Die Ringfläche '
             'ist hundert Pi minus sechsunddreissig Pi, also vierundsechzig Pi. Das ist genau die Fläche des Schnittkreises '
             'der Halbkugel in derselben Höhe.',
             f(r'\pi \cdot \fa{10}^2 - \pi \cdot \fc{6}^2', 380, 50, 1.0),
@@ -935,7 +935,7 @@ def clip_zusammen():
             f(r'\tfrac{2}{3}\pi \cdot \fa{5}^3 = \tfrac{250}{3}\pi', 490, 46, '@Halbkugel'),
             f(r'V = \tfrac{1150}{3}\pi \approx 1204.28\ \text{m}^3', 620, 46, '@Zusammen'),
             graf(W, zy + dach + masse))
-    zy2, dach2, od2 = silo(o, k, r, h, 0.9)
+    od2 = silo(o, k, r, h, 0.9)[2]          # Mitte des angehobenen Dachs
     rot_unten = [mit(V(KE(o, k, h, r)[:-1], 4, 0.3, dicke=3), ein='@berühren', aus='@aussen#2')]
     rot_oben = [mit(x, ein='@berühren', aus='@aussen#2') for x in zug(KE(od2, k, 0, r, 180, 360, 24), 4, 5)]
     s3 = sz('Die Oberfläche',
@@ -948,7 +948,7 @@ def clip_zusammen():
             kette(r'\text{Mantel: } 2\pi \cdot \fa{5} \cdot \fc{12}', r' = 120\pi', 450, 42, '@Mantel', '@hundertzwanzig'),
             kette(r'\text{Halbkugel: } 2\pi \cdot \fa{5}^2', r' = 50\pi', 540, 42, '@halbe', '@fünfzig'),
             f(r'170\pi \approx 534.07\ \text{m}^2', 660, 48, '@hundertsiebzig'),
-            graf(W, zy + hoch(dach2, -0.9, '@aussen#2', 1.2) + rot_unten + rot_oben))
+            graf(W, zy + hoch(dach, 0.9, '@zählt', 1.2, '@aussen#2') + rot_unten + rot_oben))
     # Würfel mit Mulde im Querschnitt: Kante 12 cm, Mulde r = 5 cm
     kq, x0, y0 = 0.5, 2.0, 1.9
     a, rm = 12 * kq, 5 * kq
@@ -1020,9 +1020,9 @@ def clip_kontrolle_zusammen():
             'Kreise an den zwei Nähten liegen innen und zählen nicht.',
             f(r'O = 2\pi \fa{r} \fc{h} + 4\pi \fa{r}^2', 400, 52, 1.0),
             n('Kreise an den Nähten: innen', 530, 'rot', 42, ein='@Kreise'),
-            graf(W, kap + [S(top4, (top4[0] + k4 * r4, top4[1]), 1, dicke=5), T(top4[0] + k4 * r4 / 2, top4[1] + 0.25, 'r', 1, 'middle', 32),
-                           S((o4[0] + k4 * r4 + 0.4, o4[1]), (o4[0] + k4 * r4 + 0.4, top4[1]), 3, dicke=6), T(o4[0] + k4 * r4 + 0.6, (o4[1] + top4[1]) / 2, 'h', 3, 'start', 32),
-                           mit(V(KE(o4, k4, h4, r4)[:-1], 4, 0.25, dicke=3), ein='@Kreise'), mit(V(KE(o4, k4, 0, r4)[:-1], 4, 0.25, dicke=3), ein='@Kreise')]))
+            graf(W, kap + [mit(V(KE(o4, k4, h4, r4)[:-1], 4, 0.25, dicke=3), ein='@Kreise'), mit(V(KE(o4, k4, 0, r4)[:-1], 4, 0.25, dicke=3), ein='@Kreise'),
+                           S(top4, (top4[0] + k4 * r4, top4[1]), 1, dicke=5), T(top4[0] + k4 * r4 / 2, top4[1] + 0.25, 'r', 1, 'middle', 32),
+                           S((o4[0] + k4 * r4 + 0.4, o4[1]), (o4[0] + k4 * r4 + 0.4, top4[1]), 3, dicke=6), T(o4[0] + k4 * r4 + 0.6, (o4[1] + top4[1]) / 2, 'h', 3, 'start', 32)]))
     fragen = [
         wahl('Frage 1', 'Anstrich ohne Boden: Was zählt?', ['Mantel + Dach', 'Mantel + Dach + Kreis', 'nur Mantel'], 0,
              {0: 'Ja.', 1: 'Der Kreis liegt innen.', 2: 'Das Dach fehlt.'},
@@ -1062,7 +1062,7 @@ def clip_aehnlich_dichte():
             f(r'\text{Radius: } k = 2', 380, 46, '@Streckfaktor'),
             f(r'\text{Oberfläche: } k^2 = 4', 480, 46, '@viermal'),
             f(r'\text{Volumen: } k^3 = 8', 580, 46, '@achtmal'),
-            graf(W, [boden] + kugel(m1, R1) + [S(m1, (m1[0] + R1, m1[1]), 1, dicke=5), T(m1[0] + R1 / 2, m1[1] + 0.28, 'r', 1, 'middle', 30)]
+            graf(W, [boden] + kugel(m1, R1) + [S(m1, (m1[0] + R1, m1[1]), 1, dicke=5), T(m1[0] + R1 / 2, m1[1] + 0.42, 'r', 1, 'middle', 30)]
                  + kugel(m2, R2, ein='@Verdoppelst') + [mit(S(m2, (m2[0] + R2, m2[1]), 1, dicke=5), ein='@Verdoppelst'),
                                                         mit(T(m2[0] + R2 / 2, m2[1] + 0.28, '2r', 1, 'middle', 30), ein='@Verdoppelst')]))
     s2 = sz('Der Grund',
@@ -1080,7 +1080,7 @@ def clip_aehnlich_dichte():
     s3 = sz('Die Dichte',
             'Wie schwer ist eine Kugel? Das hängt vom Material ab. Die Dichte sagt, wie viel Masse in einem '
             'Kubikzentimeter steckt. Masse gleich Dichte mal Volumen. Stahl hat die Dichte sieben Komma acht fünf Gramm '
-            'pro Kubikzentimeter. Eine Stahlkugel mit zwei Zentimeter Radius hat das Volumen dreiunddreissig Komma fünf '
+            'pro Kubikzentimeter. Eine Stahlkugel mit zwei Zentimeter Radius hat das Volumen rund dreiunddreissig Komma fünf '
             'eins Kubikzentimeter. Mal sieben Komma acht fünf gibt rund zweihundertdreiundsechzig Komma null sechs Gramm.',
             f(r'm = \rho \cdot V', 270, 60, '@Masse#2'),
             f(r'\text{Stahl: } \rho = 7.85\ \text{g/cm}^3', 380, 44, '@Stahl'),
@@ -1093,13 +1093,13 @@ def clip_aehnlich_dichte():
             'Achte auf die Einheiten. Ein Gramm pro Kubikzentimeter ist dasselbe wie ein Kilogramm pro Kubikdezimeter und '
             'wie eine Tonne pro Kubikmeter. In Kilogramm pro Kubikmeter ist die Zahl tausendmal so gross. Beton hat zwei '
             'Komma vier Tonnen pro Kubikmeter. Eine Betonkugel mit einem Meter Durchmesser hat den Radius null Komma fünf '
-            'Meter und das Volumen null Komma fünf zwei drei sechs Kubikmeter. Sie wiegt rund eins Komma zwei sechs '
+            'Meter und das Volumen rund null Komma fünf zwei drei sechs Kubikmeter. Sie wiegt rund eins Komma zwei sechs '
             'Tonnen.',
             f(r'1\ \text{g/cm}^3 = 1\ \text{kg/dm}^3 = 1\ \text{t/m}^3', 270, 42, '@dasselbe'),
             f(r'= 1000\ \text{kg/m}^3', 350, 42, '@tausendmal'),
             f(r'\text{Beton: } \rho = 2.4\ \text{t/m}^3', 460, 42, '@Beton'),
             f(r'V = \tfrac{4}{3}\pi \cdot \fa{0.5}^3 \approx 0.5236\ \text{m}^3', 560, 42, '@Volumen'),
-            f(r'm = 2.4 \cdot V \approx 1.26\ \text{t}', 660, 44, '@rund-0.2'),
+            f(r'm = 2.4 \cdot V \approx 1.26\ \text{t}', 660, 44, '@rund#2-0.2'),
             graf(W, kugel(MB, RB, ein='@Betonkugel') + [mit(S((MB[0] - RB, MB[1]), (MB[0] + RB, MB[1]), 5, True, 2), ein='@Betonkugel'),
                                                        mit(T(MB[0], MB[1] + RB + 0.4, 'd = 1 m', 5, 'middle', 28, False), ein='@Betonkugel'),
                                                        mit(S(MB, (MB[0] + RB, MB[1]), 1, dicke=6), ein='@Radius'),

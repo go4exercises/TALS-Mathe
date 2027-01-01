@@ -283,6 +283,10 @@ Vorbild: `scripts/lp/trigonometrische-funktionen/clips.py`.
 Symmetrieachse \(x = u\), `marken` wie oben. Für \(|f(x)|\) mit krummem \(f\) eine feste `formel`
 mit `abs(…)` nehmen. Vorbild: `scripts/lp/betragsfunktionen/clips.py`.
 
+**Begleiter an einer festen Geraden oder Parabel** (`laeufer`, `marken`, `yachse`, `dreieck` … neben `m`, `q` bzw.
+`a`, `b`, `c`, ohne `bewegung`) werden seit 01.01.2027 gezeichnet; vorher fielen sie still weg. Die Beschriftung der
+Geraden bleibt. An einer festen Kurve (`formel`) geht nur `laeufer`; jeder andere Begleiter bricht den Bau ab.
+
 **Klickfragen brauchen ein Bild mit Fenster.** Der Abspieler sucht für eine Klickfrage das
 sichtbare Bild mit `[data-fenster]` — das tragen nur bewegte Kurven und Geraden. Zeigt die
 Szene nur feste Kurven (`formel`), wird die Frage **stumm übersprungen**; `pruef-fragen` meldet
@@ -379,6 +383,20 @@ Voraussage (predict–observe–explain) wandert in den Clip selbst:
   Hinweis heisst dann «Tipp ins Bild unten.»). Pflicht, wenn die Figur über die ganze Bühnenbreite geht
   (Zahlengerade, Sinuskurve mit Oberkante ab 500 px): Sonst verdeckt der Kasten ihre linke Hälfte. Heute 14 Fragen in
   9 Clips. Am Handy ohne Wirkung.
+- **Nach der Antwort am Handy** (seit 01.01.2027): Die Kopfzeile fällt weg, und die gesperrten Antwortknöpfe werden
+  flach. So passt die Rückmeldung meist ohne Rollen (gemessen an 338 falschen Antworten: 18 statt 117 rollen).
+- **Fingerbreite**: In der schmalen Bühne reichen Ziel und Fallen bei einem Tipp bis 12 px weit, höchstens das 1.6-Fache
+  der Toleranz (0.45 Einheiten sind dort nur rund 7 px). Zahlen und Fadenkreuz behalten die Toleranz des Drehbuchs.
+  Darum Ziel und Falle mindestens eine Einheit auseinander setzen; dazwischen entscheidet der kleinere Abstand.
+- **Klickfrage mit der Tastatur** (seit 01.01.2027, ohne neues Feld): Das Bild ist fokussierbar. Ohne `eingabe` liegt der
+  Fokus gleich dort, sonst erreicht man es mit Tab oder Umschalt+Tab. Pfeiltasten bewegen ein Fadenkreuz im Raster der
+  Achsen (bei zehn Einheiten um halbe), mit Umschalt um ein Fünftel davon; Enter oder Leertaste antwortet dort mit
+  derselben Wertung wie ein Tipp. Bildschirmleser hören Lage und Rückmeldung. Alle 109 Klickfragen sind in groben
+  Schritten erreichbar (höchstens 18 Tasten). Wer so antwortet oder «Bewegung reduzieren» eingestellt hat, bekommt
+  auch nach einer richtigen Antwort «Weiter» statt des Weiterlaufens nach 1.3 s.
+- **Play bei offener Frage** (seit 01.01.2027): Play und Leertaste lassen den Clip stehen und heben den Kasten hervor;
+  nach der Antwort wirken sie wie «Weiter». Spulen schliesst die Frage, und der Clip läuft dort weiter; ein Klick auf die
+  Zeitleiste bis 1 s neben der Frage lässt sie offen.
 - Der Clip hält nur beim **Abspielen** an. Spulen erkennt `FRAGEN_JS` ausdrücklich
   (Klick auf die Zeitleiste, ← →), nicht am Zeitabstand zweier Bilder: Ein Sprung an
   einer Frage vorbei löst sie nicht aus, eine beantwortete Frage kommt beim Zurückspulen
@@ -543,6 +561,8 @@ Schirm, exakt mit Bruch oder Wurzel wie \(2 \pm \sqrt{5}\), komplexe Lösungen m
 `x`, `y`, `z` abgelegt, `INFINITE SOLUTIONS`), das Konstanten-Menü (`1:c Speed Light`,
 `2:g GravityAccel`, `3↓h Planck Const`; UNITS `m/s`, `m/s²`, `J s`), Matrizen `[A]`–`[C]`
 und Vektoren `[u]`–`[w]` bis 3×3. Wurzelform und `i` im Modus REAL hat der Auftraggeber am 30.09.2026 am Gerät bestätigt; die Einzelheiten stehen in der Git-Geschichte von `TODO-ti30x-am-geraet.md` (Commit d8022c3).
+**Statistik** (belegt 01.01.2027, Hilfe und Support von Texas Instruments): Daten in `data`, dann `2nd` `stat-reg` (nicht `stat`) und `2:1-Var Stats`.
+Die Adressen unten antworteten am 01.01.2027 mit 404; gefunden über die Suche nach «TI-30X Pro MathPrint 1-Var Stats stat-reg/distr».
 **Kopfzeilen** wie «EDIT VARIABLE IF NEEDED» stehen am Gerät in kleiner, inverser Schrift
 und passen nicht in die 16 Zeichen des Nachbaus — weglassen, nicht kürzen.
 
@@ -734,6 +754,8 @@ Ausnahme ist die nächstgelegene Falle unten — sie ändert den Abspielcode all
 | `"strich": "4 9"` oder `"voll"`, `"dicke": 2` | `asymptoten` einer bewegten Kurve | eigene Strichart (SVG-Strichmuster) und Dicke; Standard bleibt `"10 8"`, 3 px. Pole und Mittellinie tragen dieselbe. |
 | `"ausweichen": true` | `graf` | Beschriftungen von Punkten — feste und mitfahrende — weichen einander und fremden Punkten aus: Eine Beschriftung bleibt, solange sie frei ist, sonst nimmt sie die erste freie von acht Lagen um ihren Punkt. Kurven und Linien sind kein Hindernis. Ohne das Feld wie bisher (bewusst als Option: Es hätte sonst in allen bewegten Clips Beschriftungen verschoben). |
 | `"ziel": [[0, 0], [4, 3]]` | Klickfrage, auch `fallen[].bei` | **Strecke** statt Punkt: Es zählt der Abstand zur Strecke (bei `toleranz` `[dx, dy]` in Toleranz-Einheiten). Ein Fehltipp zieht die Strecke grün nach. Für «Tipp die Hypotenuse an». |
+
+| `"ziel": {"scheitel": [5, 5], "von": 180, "bis": 255, "radius": 4}` | Klickfrage, auch `fallen[].bei` | **Winkelfeld** (Sektor, seit 01.01.2027): Jeder Tipp im Feld zählt; `von`/`bis` in Grad im Gegenuhrzeigersinn, `toleranz` ohne Wirkung. Überdecken sich die Felder zweier Scheitel, gewinnt der nähere Scheitel. Nur bei gleicher Teilung beider Achsen. Für «Tipp in den Wechselwinkel» (`g5-1-lp-kontrolle-winkelpaare`). |
 
 **Nächste Falle gewinnt** (ohne neues Feld, 08.10.2026): Liegt ein Tipp in mehreren `fallen`, kommt die
 Rückmeldung der nächstgelegenen, nicht mehr die der ersten in der Liste; bei Gleichstand die erste. Betroffen
@@ -1017,10 +1039,12 @@ ohnehin.
    In Mathe brachte die Umstellung **0 zusätzliche Funde über alle 177 Clips**; die
    Zeilen sind hier schmaler gesetzt. Vorsorge also, keine Reparatur — aber wer eine
    lange Formelzeile ohne `|` schreibt, verlässt sich jetzt zu Recht auf den Prüfer.
+   **Eine Ablösung meldet er nicht** (seit 01.01.2027): Blendet eine Zeile aus, während ihre Nachfolgerin an derselben
+   Stelle einblendet, und stehen beide höchstens 0.5 s zusammen, ist das die Überblendung.
    **Deckungsgleiche Kästen meldet er nicht**: Die Rechner-Clips stapeln die
    Display-Zustände absichtlich an derselben Stelle.
    **Clips mit `fragen`: zusätzlich `node .claude/tools/pruef-fragen.mjs <clip> …`** (im Prüfmodus von
-   `pruef-clip` gibt es keine Fragen). Neben dem Ablauf (Fälle A–H) misst er seit dem 27.12.2026 den **Fragekasten
+   `pruef-clip` gibt es keine Fragen). Neben dem Ablauf (Fälle A–H, P: Play bei offener Frage, T: Klickfrage nur mit der Tastatur) misst er seit dem 27.12.2026 den **Fragekasten
    in jedem Zustand** — gestellt, jede Antwort einer Wahlfrage, bei einer Klickfrage Ziel, jede Falle und daneben:
    **K** bei 1600 px (der Kasten liegt ganz in der Bühne, und das Ziel einer Klickfrage liegt nicht unter ihm — sonst
    `"kasten": "oben"`; seit 28.12.2026 muss ein Tipp auf Ziel oder Falle auch genau deren Rückmeldung bringen) und **K2** am Handy (Fenster 374 × 270 px wie im
@@ -1084,10 +1108,9 @@ standen alle offen, ohne dass etwas gemeldet wurde. Es braucht dann ausdrücklic
 `.klasse[hidden] { display: none; }`. Betrifft in diesem Projekt `.cl-body` und
 `.clip-start`.
 
-**`liste` wird nicht zentriert.** Der Typ bekommt die Klassen `l sans`, aber kein `mitte`
-— der Block läuft über die volle Bühnenbreite und beginnt am linken Rand, auch im Layout
-`zentriert`. In einer sonst mittigen Szene wirkt das wie ein Versehen. Für aufgezählte
-Merkpunkte in der Mitte drei `formel`-Zeilen nehmen; die tragen `row` und sitzen zentriert.
+**`liste` steht im Layout `zentriert` als Block in der Mitte**, ihre Zeilen linksbündig (seit 01.01.2027; vorher
+klebte sie am linken Rand, 31 Listen in 31 Clips). Breiter als 1660 px bricht sie um. Mit `"x"` steht sie, wo das
+Drehbuch sie setzt.
 
 **`<` und `>`: in LaTeX-Drehbüchern `\lt` und `\gt` schreiben.** Seit der Umstellung
 auf LaTeX (Standard, `"latex": true`) geht **jede** Formel durch `tex()` — auch die in
@@ -1313,8 +1336,22 @@ Kopfraum 0.95 bekommen nur die neuen Stücke, die alte Spur hat ihn schon — de
 gleich. Die übernommenen Szenen werden ein zweites Mal als MP3 kodiert (gemessen rund 3–4 %
 RMS-Abweichung, nicht hörbar). Passt die Spur nicht mehr zum Drehbuch (Länge weicht über
 0.05 s ab, etwa weil eine Szene dazukam oder eine `dauer` von Hand geändert wurde), bricht
-das Skript ab — dann ganz vertonen. **Wer den Text einer Szene ändert, muss sie nennen:**
-Das Skript merkt nicht, dass eine nicht genannte Szene neuen Text hat.
+das Skript ab — dann ganz vertonen.
+
+**Welcher Text neu ist, merkt das Skript selbst** (seit 01.01.2027). `clips/ton/texte.json` hält je Clip eine Kennung
+jedes gesprochenen Textes fest, für Szenen und Fragen; geschrieben wird sie bei jeder Vertonung.
+
+```sh
+python3 scripts/build-clip-ton.py <clip> --szenen neu          # genau die Szenen mit geändertem Text
+python3 scripts/build-clip-fragen-ton.py <clip> --fragen neu   # genau die Fragetöne mit geändertem Text
+python3 scripts/build-clip-ton.py --pruefen [<clip>]           # spricht nichts: geänderte Texte, lange Stille (Exit 1 bei neuem Text)
+```
+
+Fehlt bei `--szenen 2,5` eine Szene mit neuem Text, bricht das Skript ab; `build-clips.py` meldet beim Bau `[WARN] neuer
+Sprechertext, noch nicht gesprochen`. Wer den Ton auf anderem Weg erzeugt (eigenes Teilton-Skript), hält den Stand danach
+mit `--merken <clip>` fest. Eine Änderung der Aussprache-Tabelle gilt nicht als neuer Text.
+**Stille am Szenenende:** Mehr als 4 s nach dem letzten Wort meldet das Skript als `[HINWEIS]`, mit der Zeit der letzten
+Einblendung, die meist der Grund ist (Stand 01.01.2027: 156 von 5144 Szenen). Ein Hinweis, kein Fehler.
 
 ### Wie es im Clip läuft
 

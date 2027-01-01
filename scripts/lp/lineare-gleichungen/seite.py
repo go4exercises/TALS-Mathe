@@ -96,7 +96,7 @@ svg.mini .kurve.k1{stroke:var(--orange);stroke-dasharray:6 3}   /* rechte Seite 
 .uf-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .uf-knopf{font-family:var(--sans);font-size:.88rem;cursor:pointer;border-radius:8px;padding:6px 12px;border:1.5px solid var(--orange-rand);
   background:var(--orange-hell);color:var(--tinte);text-align:left;max-width:100%}
-.uf-knopf:hover,.uf-knopf:focus-visible{border-color:var(--orange);outline:none}
+.uf-knopf:hover,.uf-knopf:focus-visible{border-color:var(--orange)}
 .uf-feld{font-family:var(--mono);font-size:.95rem;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
 .uf-feld input{width:4.2em;font-family:var(--mono);font-size:.95rem;padding:4px 6px;border:1.5px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte)}
 .uf-feld input.uf-menge{width:9em}
@@ -487,6 +487,7 @@ k0 = '''
 PDF = '../downloads/leitprogramme/lineare-gleichungen/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-gf">GF 2.2a · Kapitel 1–5</span><span class="zeit">≈ 25 min · 23 Punkte</span></div>

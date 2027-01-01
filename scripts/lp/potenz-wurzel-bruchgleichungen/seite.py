@@ -68,7 +68,7 @@ CSS = '''
 #sim1 .sl-grp .sl-val,#sim2 .sl-grp .sl-val{flex:none;width:5ch;min-width:5ch;text-align:right}
 .sl-schritt{flex:none;width:34px;height:34px;padding:0;border-radius:8px;border:1.5px solid var(--linie);background:var(--karte);
   color:var(--tinte);font-family:var(--mono);font-size:1.1rem;line-height:1;cursor:pointer}
-.sl-schritt:hover,.sl-schritt:focus-visible{border-color:var(--orange);outline:none}
+.sl-schritt:hover,.sl-schritt:focus-visible{border-color:var(--orange)}
 #sim1 .sim-formel,#sim2 .sim-formel{min-height:calc(6.4em + 12px)}
 .sim text.skala-hof{stroke:var(--karte);stroke-width:3px;paint-order:stroke}
 .uf-pz,.ue-lz{display:inline-block;max-width:100%;margin-right:1.2em}
@@ -115,7 +115,7 @@ text.p-text{stroke:var(--karte);stroke-width:4px;paint-order:stroke}
 .uf-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .uf-knopf{font-family:var(--sans);font-size:.88rem;cursor:pointer;border-radius:8px;padding:6px 12px;border:1.5px solid var(--orange-rand);
   background:var(--orange-hell);color:var(--tinte);text-align:left;max-width:100%}
-.uf-knopf:hover,.uf-knopf:focus-visible{border-color:var(--orange);outline:none}
+.uf-knopf:hover,.uf-knopf:focus-visible{border-color:var(--orange)}
 .uf-feld{font-family:var(--mono);font-size:.95rem;display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%}
 .uf-feld input{width:4.2em;font-family:var(--mono);font-size:.95rem;padding:4px 6px;border:1.5px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte)}
 .uf-feld input.uf-menge{width:9em}
@@ -506,6 +506,7 @@ PDF = '../downloads/leitprogramme/' + LPNAME + '/'
 GT_MIN, GT_P = 45, 34
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 2.2 · Kapitel 1–5</span><span class="zeit">≈ {GT_MIN} min · {GT_P} Punkte</span></div>

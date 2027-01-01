@@ -10,6 +10,13 @@
     var t = B.text(q, haupt, kl, anker, dx, dy), ts = document.createElementNS(NS, 'tspan');
     ts.setAttribute('dy', '5'); ts.setAttribute('font-size', '70%'); ts.textContent = unten; t.appendChild(ts); return t;
   }
+  /* Massstab für kleine Körper: höchstens k Pixel je Zentimeter, aber so viel, dass der Körper MINB Pixel breit oder hoch
+     wird — sonst liegen die Beschriftungen aufeinander. */
+  var MINB = 170;
+  function gross(punkte, k){
+    var x = punkte.map(function(q){ return q[0]; }), y = punkte.map(function(q){ return q[1]; });
+    return Math.max(k, MINB / Math.max(Math.max.apply(null, x) - Math.min.apply(null, x), Math.max.apply(null, y) - Math.min.apply(null, y)));
+  }
   function mitteP(a, b){ return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
   /* rechter Winkel bei P zwischen den Raumrichtungen u und v (Länge q) */
   function rechterWinkel(B, si, P, u, v, q){
@@ -40,7 +47,7 @@
     function zeichnen(){
       var s = zust(); pr();
       var az = +R.w.value, K = spitz(quadrat(s.a), s.h), si = Sicht(az, 20), v = az >= 0 ? 1 : -1;
-      B.leer(); B.passen(alle(K.E, si), [56, 40], 32);
+      B.leer(); B.passen(alle(K.E, si), [56, 40], gross(alle(K.E, si), 32));
       koerper(B, K, si);
       var M0 = [0, 0, 0], S = [0, 0, s.h], Km = [v * s.a / 2, 0, 0], Ek = [-v * s.a / 2, -s.a / 2, 0];
       var pM = si.p(M0), pS = si.p(S), pK = si.p(Km), pE = si.p(Ek), q = Math.min(s.a, s.h) / 7;
@@ -61,7 +68,9 @@
       B.linie(pM, pS, 'rk-h rk-hg'); B.punkt(pM, 'rk-p');
       B.text(mitteP(pM, pS), 'h', 'rk-gruen rk-var', v > 0 ? 'end' : 'start', -7 * v, -8);
       var P = K.E.map(si.p);
-      B.text(mitteP(P[0], P[1]), 'a', 'rk-blau rk-var', 'middle', 0, 20);
+      // mit dem Dreieck zur Ecke rückt «a» von dieser Ecke weg, sonst liegt es auf «d/2»
+      var ta = s.d2 ? 0.5 + 0.2 * v : 0.5;
+      B.text([P[0][0] + (P[1][0] - P[0][0]) * ta, P[0][1] + (P[1][1] - P[0][1]) * ta], 'a', 'rk-blau rk-var', 'middle', 0, s.d2 ? 24 : 20);
       werte(fig, { a: s.a + ' cm', h: s.h + ' cm', w: az + '°' });
       formel.innerHTML = '<span class="nb"><span class="tx-orange">h<sub>s</sub></span> = √(<span class="tx-gruen">h</span>² + (<span class="tx-blau">a</span>/2)²) ' + lv(sim, 'hs', gz(s.hs) + ' cm') + '</span> &nbsp; ' +
         '<span class="nb">s = √(<span class="tx-gruen">h</span>² + (d/2)²) ' + lv(sim, 's', gz(s.s) + ' cm') + '</span><br>' +
@@ -100,7 +109,7 @@
      (zwölf Stufen: am Handy gut zu treffen). */
   (function(){
     var fig = document.getElementById('sim2'); if (!fig) return;
-    var B = Bild(fig.querySelector('svg'), 440, 330), formel = fig.querySelector('.sim-formel'), R = regler(fig, ['n', 'a', 'h', 'w', 'form']);
+    var svg = fig.querySelector('svg'), B = Bild(svg, 440, 330), formel = fig.querySelector('.sim-formel'), R = regler(fig, ['n', 'a', 'h', 'w', 'form']);
     var STUFEN = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 40], merk = { lo: null, hi: null };
     function zust(){
       var i = +R.n.value, n = STUFEN[i], a = +R.a.value, h = +R.h.value, ke = R.form.value === 'kegel';
@@ -118,11 +127,15 @@
         var f = 1 - i / s.n, Gp = s.kegel ? vieleck(36, s.a / 2 * f) : quadrat(s.a * f);
         koerper(B, prisma(Gp, s.h / s.n, [0, 0], i * s.h / s.n), si, { glatt: s.kegel, ohne: true });
       }
+      // viele Schichten: Kantenstriche so dünn, dass zwischen ihnen die Farbe der Schicht bleibt
+      var strich = Math.min(1.8, 0.16 * B.k * s.h / s.n);
+      svg.querySelectorAll('.rk-k,.rk-m,.rk-g').forEach(function(e){ if (!e.classList.contains('rk-ohne')) e.style.strokeWidth = strich.toFixed(2); });
       // die Pyramide (der Kegel) selbst, gestrichelt: Sie liegt in der äusseren Treppe
       var S = si.p([0, 0, s.h]);
       (s.kegel ? [[-s.a / 2, 0], [s.a / 2, 0]] : quadrat(s.a)).forEach(function(g){ B.linie(si.p([g[0], g[1], 0]), S, 'rk-hilf'); });
-      var u = si.p([s.a / 2, s.kegel ? 0 : -s.a / 2, 0]), o = si.p([s.a / 2, s.kegel ? 0 : -s.a / 2, s.h]), d = 14 / B.k;
-      B.linie([u[0] + d, u[1]], [o[0] + d, o[1]], 'rk-h'); B.text([u[0] + d, (u[1] + o[1]) / 2], 'h', 'rk-gruen rk-var', 'start', 7, 5);
+      // Höhenmarke rechts neben dem Körper, vom Mittelpunkt der Grundfläche bis zur Spitze
+      var ux = Math.max.apply(null, alle(rahmen.E, si).map(function(q){ return q[0]; })) + 14 / B.k, u = si.p([0, 0, 0])[1], o = S[1];
+      B.linie([ux, u], [ux, o], 'rk-h'); B.text([ux, (u + o) / 2], 'h', 'rk-gruen rk-var', 'start', 7, 5);
       werte(fig, { n: s.n, a: s.a + ' cm', h: s.h + ' cm', w: az + '°' });
       var Gt = s.kegel ? 'π · ' + fz(s.a / 2) + '² cm² ' + gz(s.G) : s.a + ' · ' + s.a + ' cm² = ' + fz(s.G);
       formel.innerHTML = '<span class="nb"><span class="tx-blau">G</span> = ' + Gt + ' cm²</span> &nbsp; ' +
@@ -188,7 +201,7 @@
       B.leer();
       var e1 = abroll(s, 1), s1 = Sicht(0, 90);
       B.passen(alle(e1.bogen.concat(e1.kreis, [e1.spitze]), s1), [26, 26], 30); var k1 = B.k;
-      B.passen(alle(K.E, si0), [60, 40], 34); var k0 = B.k;
+      B.passen(alle(K.E, si0), [60, 40], gross(alle(K.E, si0), 34)); var k0 = B.k;
       if (s.t === 0){
         koerper(B, K, si0, { glatt: true });
         var pM = si0.p([0, 0, 0]), pR = si0.p([s.r, 0, 0]), pL = si0.p([-s.r, 0, 0]), pS = si0.p([0, 0, s.h]);
@@ -337,7 +350,8 @@
       ohneGleich();
       var s = zust(); pr();
       var si = Sicht(0, 18), K = spitz(vieleck(48, s.R), s.h, s.r / s.R), HO = Math.min(s.H, 24);
-      B.leer(); B.passen(alle(K.E.concat(s.erg ? [[0, 0, HO]] : []), si), [60, 36], 22);
+      var pk = alle(K.E.concat(s.erg ? [[0, 0, HO]] : []), si);
+      B.leer(); B.passen(pk, [60, 36], gross(pk, 22));
       koerper(B, K, si, { glatt: true });
       var pM = si.p([0, 0, 0]), pR = si.p([s.R, 0, 0]), pm = si.p([0, 0, s.h]), pr_ = si.p([s.r, 0, s.h]), pl = si.p([-s.r, 0, s.h]), pS = null;
       if (s.erg){

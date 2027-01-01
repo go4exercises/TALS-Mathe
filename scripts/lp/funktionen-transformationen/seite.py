@@ -596,6 +596,7 @@ k0 = '''
 PDF = '../downloads/leitprogramme/funktionen-transformationen/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 3.1 · K1–K5</span><span class="zeit">≈ 35 min · 24 Punkte</span></div>

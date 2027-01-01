@@ -126,6 +126,25 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
 .nb{white-space:nowrap}
 .ue-loes .nb{display:inline-block;margin:3px 1.6em 3px 0}
 @media(max-width:400px){.sim-formel{font-size:.86rem}}
+/* g und h in den Übungen: nebeneinander, wo Platz ist, sonst untereinander */
+.ue-paar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 2.2em;margin:12px 0 4px}
+.sim .kurve.g2.deckt{stroke-dasharray:9 7}
+#sim3 > svg.drehbar{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#sim3 > svg.drehbar:active{cursor:grabbing}
+/* Handy: Schrift in den Bildern, Ziele für den Finger, Tabelle der vier Lagen ohne seitliches Schieben */
+@media(max-width:520px){
+  .sim text.p-text{font-size:13.5px}.sim text.p-text.achsname3{font-size:14.5px}.sim .achsname{font-size:13px}.sim .skala{font-size:12.5px}
+  .ue-eingabe input{width:3em}
+  table.lagen th,table.lagen td{padding:6px 5px;font-size:.8rem;line-height:1.35;white-space:normal;min-width:0}
+  table.lagen .wort{min-width:0;white-space:normal}
+  table.gesetze.lagen th{letter-spacing:0;text-transform:none;font-size:.74rem}
+  table.gesetze.lagen th,table.gesetze.lagen td,table.gesetze.lagen td:first-child{white-space:normal;padding:6px 4px;font-size:.78rem}
+}
+@media(pointer:coarse),(max-width:520px){
+  .sl-row input[type=range]{height:34px}
+  .leiste .ls-weiter,.leiste .ls-neu,.ue-zeile button,.ue-weiter{min-height:38px;padding:6px 15px}
+  .ue-eingabe input,.ue-eingabe select{min-height:34px}
+}
 '''
 
 
@@ -296,7 +315,7 @@ k1 = kapitel(1, 'fahrplan', 'Die Gerade als Fahrplan', 'K1', 40,
              sim1, ck('kontrolle-fahrplan', 'Geraden sehen: Kontrollfragen zur Parametergleichung'),
              fest1, [uebung('punkt-bei-t', 'Punkt zum Parameterwert'), uebung('gerade-aus-punkten', 'Richtungsvektor aus zwei Punkten'),
                      uebung('tempo', 'Bewegung: Ort und Tempo')],
-             auf1, f'<a href="{TS}#theorie">Themenseite 4.3c, Parametergleichung</a> mit der Animation <a href="{TS}#anim-drohne">Drohnenflug</a>. Steigung und Achsenabschnitt von Grund auf: Leitprogramm <a href="lineare-funktionen.html">Lineare Funktionen</a>.')
+             auf1, f'<a href="{TS}#definition">Themenseite 4.3c, Parametergleichung</a> mit der Animation <a href="{TS}#anim-drohne">Drohnenflug</a>. Steigung und Achsenabschnitt von Grund auf: Leitprogramm <a href="lineare-funktionen.html">Lineare Funktionen</a>.')
 
 # ------------------------------------------------------------------ Kapitel 2
 sim2 = f'''      <figure class="sim sim-gross" id="sim2">
@@ -347,7 +366,7 @@ k2 = kapitel(2, 'punktprobe', 'Punktprobe — und viele Gleichungen für eine Ge
              sim2, ck('kontrolle-punktprobe', 'Geraden sehen: Kontrollfragen zur Punktprobe'),
              fest2, [uebung('punktprobe', 'Punktprobe'), uebung('fehlende-koordinate', 'Fehlende Koordinaten'),
                      uebung('gleiche-gerade', 'Dieselbe Gerade?')],
-             auf2, f'<a href="{TS}#theorie">Themenseite 4.3c, Parametergleichung</a>. Kollineare Vektoren: Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>.')
+             auf2, f'<a href="{TS}#definition">Themenseite 4.3c, Parametergleichung</a>. Kollineare Vektoren: Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>.')
 
 # ------------------------------------------------------------------ Kapitel 3
 sim3 = f'''      <figure class="sim sim-gross" id="sim3">
@@ -361,13 +380,13 @@ sim3 = f'''      <figure class="sim sim-gross" id="sim3">
         </div>
       </figure>'''
 fest3 = rf'''      <div class="tabhuelle">
-        <table class="gesetze formen">
-          <thead><tr><th>Richtungsvektoren kollinear?</th><th>zweiter Schritt</th><th>Lage</th><th>gemeinsame Punkte</th></tr></thead>
+        <table class="gesetze formen lagen">
+          <thead><tr><th>Richtungs&shy;vektoren kollinear?</th><th>zweiter Schritt</th><th>Lage</th><th>gemein&shy;same Punkte</th></tr></thead>
           <tbody>
             <tr><td rowspan="2">ja</td><td class="wort">Punktprobe: Stützpunkt von \(h\) liegt auf \(g\)</td><td><b>identisch</b></td><td class="wort">alle</td></tr>
             <tr><td class="wort">Punktprobe: liegt nicht auf \(g\)</td><td><b>echt parallel</b></td><td class="wort">keiner</td></tr>
-            <tr><td rowspan="2">nein</td><td class="wort">Gleichsetzen: das System hat eine Lösung \((t;\, s)\)</td><td><b>schneidend</b></td><td class="wort">genau einer, der Schnittpunkt \(S\)</td></tr>
-            <tr><td class="wort">Gleichsetzen: Widerspruch</td><td><b>windschief</b> (nur im Raum)</td><td class="wort">keiner</td></tr>
+            <tr><td rowspan="2">nein</td><td class="wort">Gleich&shy;setzen: das System hat eine Lösung \((t;\, s)\)</td><td><b>schneidend</b></td><td class="wort">genau einer, der Schnitt&shy;punkt \(S\)</td></tr>
+            <tr><td class="wort">Gleich&shy;setzen: Widerspruch</td><td><b>windschief</b> (nur im Raum)</td><td class="wort">keiner</td></tr>
           </tbody>
         </table>
       </div>
@@ -408,7 +427,7 @@ k3 = kapitel(3, 'lage', 'Gegenseitige Lage zweier Geraden', 'K1', 65,
              ck('lage', 'Geraden sehen: vier Lagen, ein Fahrplan'),
              sim3, ck('kontrolle-lage', 'Geraden sehen: Kontrollfragen zur Lage'),
              fest3, [uebung('lage-raum', 'Lage zweier Geraden im Raum'), uebung('schnittpunkt', 'Schnittpunkt berechnen')],
-             auf3, f'<a href="{TS}#theorie">Themenseite 4.3c, Gegenseitige Lage</a> mit der Animation <a href="{TS}#anim-windschief">Windschiefe Geraden im Schrägbild</a>. Gleichungssysteme von Grund auf: Leitprogramm <a href="gleichungssysteme.html">Gleichungssysteme</a>. Die Lagen am Körper, ohne Koordinaten: Leitprogramm <a href="raumgeometrie-grundlagen.html#k2">Raumgeometrie-Grundlagen, Kapitel 2</a>.')
+             auf3, f'<a href="{TS}#darstellungen">Themenseite 4.3c, Gegenseitige Lage</a> mit der Animation <a href="{TS}#anim-windschief">Windschiefe Geraden im Schrägbild</a>. Gleichungssysteme von Grund auf: Leitprogramm <a href="gleichungssysteme.html">Gleichungssysteme</a>. Die Lagen am Körper, ohne Koordinaten: Leitprogramm <a href="raumgeometrie-grundlagen.html#k2">Raumgeometrie-Grundlagen, Kapitel 2</a>.')
 
 # ------------------------------------------------------------------ Kapitel 4
 sim4 = f'''      <figure class="sim sim-gross" id="sim4">
@@ -455,7 +474,7 @@ k4 = kapitel(4, 'schnittwinkel', 'Schnittwinkel', 'K2', 35,
              ck('schnittwinkel', 'Geraden sehen: der Schnittwinkel und der Betrag im Zähler'),
              sim4, ck('kontrolle-schnittwinkel', 'Geraden sehen: Kontrollfragen zum Schnittwinkel'),
              fest4, [uebung('schnittwinkel', 'Schnittwinkel berechnen'), uebung('senkrecht-k', 'Senkrecht: das fehlende k')],
-             auf4, f'<a href="{TS}#theorie">Themenseite 4.3c, Schnittwinkel</a>. Skalarprodukt und Winkel zwischen Vektoren von Grund auf: Leitprogramm <a href="skalarprodukt.html">Skalarprodukt</a>.')
+             auf4, f'<a href="{TS}#typen">Themenseite 4.3c, Schnittwinkel</a>. Skalarprodukt und Winkel zwischen Vektoren von Grund auf: Leitprogramm <a href="skalarprodukt.html">Skalarprodukt</a>.')
 
 # ------------------------------------------------------------------ Kapitel 5
 sim5 = f'''      <figure class="sim sim-gross" id="sim5">
@@ -542,6 +561,7 @@ k0 = '''
 PDF = '../downloads/leitprogramme/geraden-im-raum/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3 · K1–K2</span><span class="zeit">≈ 50 min · 28 Punkte</span></div>

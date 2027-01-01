@@ -252,7 +252,7 @@ def sz(name, spr, *el):
     return s
 
 
-def wahl(szene, text, opt, richtig, rueck, sprich=None, rueck_sprich=None, bei=0.3, dreh_um=None):
+def wahl(szene, text, opt, richtig, rueck, sprich=None, rueck_sprich=None, bei=0.4, dreh_um=None):
     """Die richtige Antwort steht nicht immer zuoberst (deterministisch gedreht, wie im Vorbild).
 
     `dreh_um` legt die Drehung von Hand fest, wo der Zufall der Prüfsumme die richtige Antwort in einem
@@ -270,7 +270,7 @@ def wahl(szene, text, opt, richtig, rueck, sprich=None, rueck_sprich=None, bei=0
 
 
 def klick(szene, text, ziel, richtig_text, fallen, falsch_text, sprich=None, falsch_sprich=None,
-          tol=0.49, bei=0.3, eingabe=('x', 'y')):
+          tol=0.49, bei=0.4, eingabe=('x', 'y')):
     d = {'szene': szene, 'bei': bei, 'typ': 'klick', 'kopf': 'Kontrollfrage', 'text': text, 'ziel': ziel, 'toleranz': tol,
          'richtig_text': richtig_text, 'fallen': fallen, 'falsch_text': falsch_text}
     if sprich:
@@ -316,7 +316,7 @@ def clip(name, titel_, kurz, schlag, szenen, fragen=None, art='Einführungsclip'
     d = {'titel': titel_, 'dateiname': PREFIX + name, 'kurzbeschrieb': kurz,
          'schlagworte': schlag, 'themenbereich': 'Vektorgeometrie · Grundlagen',
          'fach': 'Schwerpunktfach', 'lerngebiet': '4 · Stereometrie und Vektorgeometrie',
-         'lektion': ['s4-3a'], 'stufe': ['BM1', 'BM2'], 'datum': '2026-12-27',
+         'lektion': ['s4-3a'], 'stufe': ['BM1', 'BM2'], 'datum': '2026-12-27' if name in ('pfeil-vektor', 'zerlegen') else '2027-01-01',
          'theme': 'begreifbar-schlicht', 'latex': True, 'reihe': 'Pfeile rechnen', 'folge': FOLGE[name],
          'nachlauf': 2.6, 'probe': True,
          '_probe': '%s des Leitprogramms vektoren-komponenten; gehoert dorthin, nicht in die Clip-Bibliothek.' % art,
@@ -711,9 +711,10 @@ clip('addieren', 'Pfeile rechnen: addieren, subtrahieren, vervielfachen',
             .name(A2, [0, 0], '−a', 5, -1, 74, ein='@Zusammen+1.8').punkt(0, 0, farbe=3, ein='@Nullvektor').g()),
          sz('Differenz',
             'Subtrahieren heisst: den Gegenvektor addieren. a minus b ist a plus minus b. '
-            'Häng also minus b an die Spitze von a. Gerechnet: oben sechs minus minus eins, unten minus eins minus fünf.',
+            'Häng also minus b an die Spitze von a. Gerechnet: oben sechs minus minus eins, unten minus eins minus fünf. '
+            'Das gibt sieben und minus sechs.',
             f(VA + ' - ' + VB + ' = ' + VA + r' + (-' + VB + ')', 260, 52, ein='@Subtrahieren'),
-            *stufen(430, 50, ('= ' + spalte('6 - (-1)', '-1 - 5'), '@Gerechnet'), (r'= \fc{' + spalte(7, -6) + '}', '@fünf>+0.2')),
+            *stufen(430, 50, ('= ' + spalte('6 - (-1)', '-1 - 5'), '@Gerechnet'), (r'= \fc{' + spalte(7, -6) + '}', '@gibt')),
             n('Minus: Gegenvektor anhängen', 640, 'blau', 44, ein='@Häng'),
             Bild(W8).pfeil([0, 0], A2, 1, 'a', 1, 62, 0.62, ein=0.3).pfeil([0, 0], B2, 2, 'b', ein=0.3)
             .pfeil([0, 0], [1, -5], 2, '−b', ein='@Gegenvektor', aus='@Häng')
@@ -721,7 +722,7 @@ clip('addieren', 'Pfeile rechnen: addieren, subtrahieren, vervielfachen',
             .name(A2, [7, -6], '−b', 2, 1, ein='@Häng+1.8')
             .pfeil([0, 0], [7, -6], 3, 'a − b', -1, 78, ein='@Gerechnet').g()),
          sz('Vielfaches',
-            'Eine Zahl mal einen Vektor: Jede Komponente wird multipliziert. '
+            'Jetzt ein neuer Vektor a: minus drei, eins. Eine Zahl mal einen Vektor heisst: Jede Komponente wird multipliziert. '
             'Zwei mal a ist doppelt so lang und zeigt in dieselbe Richtung. '
             'Ein negativer Faktor dreht den Pfeil um: Minus zwei mal a zeigt in die Gegenrichtung.',
             f(VA + ' = ' + spalte(-3, 1), 250, 52, ein=0.4),
@@ -858,10 +859,11 @@ clip('betrag', 'Pfeile rechnen: Betrag und Einheitsvektor',
             .figur(**RECHTER([8, 0], 180, 90, ein='@rechtwinkliges')).g()),
          sz('Negative Komponenten',
             'Auch mit negativen Komponenten klappt das. Setz sie beim Quadrieren in Klammern: '
-            'Minus vier im Quadrat gibt plus sechzehn. Der Betrag ist eine Länge — er wird nie negativ.',
+            'Minus vier im Quadrat gibt plus sechzehn, drei im Quadrat neun. Die Wurzel aus fünfundzwanzig ist fünf. '
+            'Der Betrag ist eine Länge und darum niemals negativ.',
             f(VB + ' = ' + spalte(-4, 3), 250, 54, ein=0.4),
-            *stufen(450, 48, (r'|\vec{b}| = \sqrt{(-4)^2 + 3^2}', '@Klammern-0.6'), (r'= \sqrt{25} = 5', '@Betrag')),
-            n('Klammern setzen|der Betrag ist nie negativ', 600, 'blau', 44, ein='@nie-0.8'),
+            *stufen(450, 48, (r'|\vec{b}| = \sqrt{(-4)^2 + 3^2}', '@Klammern-0.6'), (r'= \sqrt{25} = 5', '@Wurzel')),
+            n('Klammern setzen|der Betrag ist nie negativ', 600, 'blau', 44, ein='@niemals-0.8'),
             Bild(W8).pfeil([0, 0], [-4, 3], 2, 'b', -1, ein=0.3).schritte([0, 0], [-4, 3], ein='@Setz').g()),
          sz('Runden',
             'Meistens geht die Wurzel nicht auf. Für den Vektor fünf, minus drei steht unter der Wurzel vierunddreissig. '
@@ -888,7 +890,7 @@ clip('betrag', 'Pfeile rechnen: Betrag und Einheitsvektor',
             Bild(W8).wander([[0.3, [0, 0], [5, -3]], ['@Betrag', [0, 0], [5, -3]], ['@Betrag+1.6', [0, 0], [0, 0]]], 1, ein=0.3,
                             aus='@Betrag+1.6').punkt(0, 0, farbe=1, ein='@Betrag+1.6').g()),
          sz('Falle',
-            'Achtung, Falle: Der Betrag einer Summe ist nicht die Summe der Beträge. '
+            'Achtung, Falle: Der Betrag einer Summe ist meist kleiner als die Summe der Beträge. '
             'Hier hat a den Betrag zehn und b den Betrag fünf. Die Summe a plus b ist aber nicht fünfzehn lang, '
             'sondern nur rund neun Komma acht fünf. Der direkte Weg ist kürzer als der Umweg.',
             f(VA + ' + ' + VB + ' = ' + spalte(8, 6) + ' + ' + spalte(-4, 3) + r' = \fc{' + spalte(4, 9) + '}', 250, 44, ein=0.5),
@@ -1070,10 +1072,11 @@ clip('polarform', 'Pfeile rechnen: Polarform und Komponenten',
          sz('Falle',
             'Und jetzt die Falle. Der Vektor minus sechs, minus fünf zeigt nach links unten. '
             'Der Quotient ist aber derselbe wie vorher. Der Rechner liefert darum wieder neununddreissig Komma acht eins Grad — '
-            'das ist die Gegenrichtung! Ist a eins negativ, zählst du hundertachtzig Grad dazu.',
+            'das ist die Gegenrichtung! Ist a eins negativ, zählst du hundertachtzig Grad dazu. '
+            'Das gibt rund zweihundertneunzehn Komma acht eins Grad.',
             f(VA + ' = ' + spalte(-6, -5), 240, 52, ein=0.4),
             *stufen(420, 46, (r'\dfrac{a_2}{a_1} = \dfrac{-5}{-6} = \dfrac{5}{6}', '@Quotient'), (r'\ \Rightarrow \ \fd{39.81^\circ}', '@neununddreissig')),
-            f(r'\fb{\varphi} \approx 39.81^\circ + 180^\circ = 219.81^\circ', 600, 46, ein='@zählst'),
+            *stufen(600, 46, (r'\fb{\varphi} \approx 39.81^\circ + 180^\circ', '@zählst'), (r'= 219.81^\circ', '@gibt')),
             n('@a_1@ negativ: @+\\,180^\\circ@', 730, 'blau', 46, ein='@zählst+0.8'),
             Bild(W8).pfeil([0, 0], [-6, -5], 1, 'a', ein=0.3)
             .pfeil([0, 0], [6, 5], 4, gestrichelt=True, dicke=4, ein='@Rechner').text('Rechner', [4.3, 5.4], 4, 28, ein='@Rechner')

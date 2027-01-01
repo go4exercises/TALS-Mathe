@@ -80,6 +80,7 @@
     namen.forEach(function(n){ el(schilder, 'text', { x: n[0], y: n[1], 'text-anchor': n[2], 'class': 'achsname' }, n[3]); });
     var K = {
       X: X, Y: Y, o: o,
+      entzerren: function(){ entzerren(svg, W, H); },
       leeren: function(){ while (ebene.firstChild) ebene.removeChild(ebene.firstChild); },
       strecke: function(xa, ya, xb, yb, cls){
         return el(ebene, 'line', { x1: X(xa), y1: Y(ya), x2: X(xb), y2: Y(yb), 'class': cls, 'clip-path': 'url(#' + id + ')' });
@@ -124,7 +125,7 @@
           if (ty < 11) ty = Y(y) + 16; else if (ty > H - 3) ty = Y(y) - 8;
           var tx = X(x) + (dx == null ? 8 : dx), an = anker || 'start';
           if (an === 'start' && tx > W - 62){ tx = X(x) - 8; an = 'end'; }
-          el(ebene, 'text', { x: tx, y: ty, 'text-anchor': an, 'class': 'p-text ' + cls }, text);
+          el(ebene, 'text', { x: tx, y: ty, 'text-anchor': an, 'class': 'p-text ' + cls, 'data-pt': X(x) + ' ' + Y(y) }, text);
         }
         return true;
       },
@@ -134,6 +135,57 @@
       }
     };
     return K;
+  }
+  /* Schilder entzerren: Achsenzahlen und Achsennamen stehen fest, dann rücken die übrigen Schilder in der Reihenfolge, in der sie
+     gezeichnet sind. Stösst ein Schild an ein anderes, an einen Punkt, an eine Gerade oder an den Bildrand, kommt es an die nächste
+     freie Stelle: bei einem Punkt (data-pt) rechts oder links davon, sonst in der Nähe. Findet sich keine Stelle ohne Gerade
+     dahinter, darf eine Gerade durchlaufen (das Schild hat einen Saum). Die Kästen kommen aus getBBox, passen also zur Schrift am Handy. */
+  function entzerren(svg, W, H){
+    var T = [].slice.call(svg.querySelectorAll('text')).filter(function(e){ return e.textContent; }); if (!T.length || !T[0].getBBox) return;
+    var at = function(e, n){ return +e.getAttribute(n); }, cl = function(e){ return e.getAttribute('class') || ''; };
+    var pkte = [].slice.call(svg.querySelectorAll('circle')).filter(function(c){ return !/p-schritt/.test(cl(c)); }).map(function(c){ var x = at(c, 'cx'), y = at(c, 'cy'), r = at(c, 'r'); return [x - r, y - r, x + r, y + r]; });
+    var linien = [].slice.call(svg.querySelectorAll('line.kurve,line.vek,line.lot,line.lotweg,line.lotgut')).map(function(l){ return [at(l, 'x1'), at(l, 'y1'), at(l, 'x2'), at(l, 'y2')]; });
+    function kreuzt(a, b){ return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; }
+    function quer(l, b){                // läuft die Strecke durch den Kasten? (Liang–Barsky)
+      var p = [l[0] - l[2], l[2] - l[0], l[1] - l[3], l[3] - l[1]], q = [l[0] - b[0], b[2] - l[0], l[1] - b[1], b[3] - l[1]], u = 0, v = 1, i, r;
+      for (i = 0; i < 4; i++){ if (Math.abs(p[i]) < 1e-9){ if (q[i] < 0) return false; continue; }
+        r = q[i] / p[i]; if (p[i] < 0) u = Math.max(u, r); else v = Math.min(v, r); }
+      return u < v; }
+    function kasten(e){ var b = e.getBBox(), y = at(e, 'y'); return [b.x, y - b.height * 0.56, b.x + b.width, y + b.height * 0.06]; }
+    var fest = [], lose = [];
+    T.forEach(function(e){ (/skala|achsname(?!3)/.test(cl(e)) ? fest : lose).push(e); });
+    lose.sort(function(a, b){ return /achsname3/.test(cl(a)) - /achsname3/.test(cl(b)); });
+    fest = fest.map(kasten);
+    lose.forEach(function(e){
+      var K = kasten(e), b = K[2] - K[0], h = K[3] - K[1], wege = [[0, 0]], r, w, i, runde_, k, gut = null;
+      if (e.dataset.pt){ var p = e.dataset.pt.split(' ').map(Number), ys = [];
+        [6, 10, 15].forEach(function(d){ ys.push(p[1] - d - h, p[1] + d); }); ys.splice(2, 0, p[1] - h / 2);
+        ys.forEach(function(y){ [p[0] + 8, p[0] - 8 - b].forEach(function(x){ wege.push([x - K[0], y - K[1]]); }); });
+        [-10, 10].forEach(function(d){ wege.push([p[0] - b / 2 - K[0], d < 0 ? p[1] - 8 - h - K[1] : p[1] + 8 - K[1]]); });
+      } else for (r = 3; r <= 30; r += 3) for (w = 0; w < 360; w += 30) wege.push([r * Math.cos(w * Math.PI / 180), r * Math.sin(w * Math.PI / 180)]);
+      for (runde_ = 0; runde_ < 2 && !gut; runde_++) for (i = 0; i < wege.length && !gut; i++){
+        k = [K[0] + wege[i][0], K[1] + wege[i][1], K[2] + wege[i][0], K[3] + wege[i][1]];
+        if (k[0] < 2 || k[1] < 2 || k[2] > W - 2 || k[3] > H - 2) continue;
+        if (fest.some(function(f){ return kreuzt(k, f); }) || pkte.some(function(f){ return kreuzt(k, f); })) continue;
+        if (!runde_ && linien.some(function(l){ return quer(l, k); })) continue;
+        gut = [wege[i], k]; }
+      if (!gut) gut = [[0, 0], K];
+      fest.push(gut[1]);
+      if (gut[0][0] || gut[0][1]) e.setAttribute('transform', 'translate(' + gut[0][0].toFixed(1) + ' ' + gut[0][1].toFixed(1) + ')');
+    });
+  }
+  /* Ansicht durch horizontales Ziehen im Bild drehen (Maus und Finger); der Regler läuft mit. touch-action: pan-y (.drehbar)
+     lässt dem Finger das vertikale Scrollen der Seite. */
+  function ziehbar(svg, inp){
+    var zug = null; svg.classList.add('drehbar');
+    svg.addEventListener('pointerdown', function(ev){ if (ev.button) return; zug = { x: ev.clientX, w: +inp.value, id: ev.pointerId };
+      if (svg.setPointerCapture) try { svg.setPointerCapture(ev.pointerId); } catch (e){} });
+    svg.addEventListener('pointermove', function(ev){ if (!zug || ev.pointerId !== zug.id) return;
+      var st = +inp.step || 1, neu = zug.w - (ev.clientX - zug.x) * 0.3;
+      neu = Math.max(+inp.min, Math.min(+inp.max, Math.round((neu - inp.min) / st) * st + +inp.min));
+      if (neu === +inp.value) return;
+      inp.value = neu; inp.dispatchEvent(new Event('input', { bubbles: true })); });
+    ['pointerup', 'pointercancel'].forEach(function(n){ svg.addEventListener(n, function(){ zug = null; }); });
   }
   var FENSTER = { w: 300, h: 300, x0: -7.5, x1: 7.5, y0: -7.5, y1: 7.5, xm: [-5, 5], ym: [-5, 5] };
   function imBild(p, F){ F = F || FENSTER; return p[0] >= F.x0 && p[0] <= F.x1 && p[1] >= F.y0 && p[1] <= F.y1; }
@@ -234,7 +286,7 @@
 
   /* Feste Geraden der Simulationen (Startwerte und Ziele der Leisten) — sperre.py liest diese Liste und sperrt
      sie für die Zufallsübungen. Je Eintrag [Stützpunkt, Richtungsvektor]. */
-  var SIMFEST = [[[-2,1],[-4,-4]],[[-2,1],[-4,-3]],[[-2,1],[-4,-2]],[[-2,1],[-4,-1]],[[-2,1],[-4,0]],[[-2,1],[-4,1]],[[-2,1],[-4,2]],[[-2,1],[-4,3]],[[-2,1],[-4,4]],[[-2,1],[-3,-4]],[[-2,1],[-3,-3]],[[-2,1],[-3,-2]],[[-2,1],[-3,-1]],[[-2,1],[-3,0]],[[-2,1],[-3,1]],[[-2,1],[-3,2]],[[-2,1],[-3,3]],[[-2,1],[-3,4]],[[-2,1],[-2,-4]],[[-2,1],[-2,-3]],[[-2,1],[-2,-2]],[[-2,1],[-2,-1]],[[-2,1],[-2,0]],[[-2,1],[-2,1]],[[-2,1],[-2,2]],[[-2,1],[-2,3]],[[-2,1],[-2,4]],[[-2,1],[-1,-4]],[[-2,1],[-1,-3]],[[-2,1],[-1,-2]],[[-2,1],[-1,-1]],[[-2,1],[-1,0]],[[-2,1],[-1,1]],[[-2,1],[-1,2]],[[-2,1],[-1,3]],[[-2,1],[-1,4]],[[-2,1],[0,-4]],[[-2,1],[0,-3]],[[-2,1],[0,-2]],[[-2,1],[0,-1]],[[-2,1],[0,1]],[[-2,1],[0,2]],[[-2,1],[0,3]],[[-2,1],[0,4]],[[-2,1],[1,-4]],[[-2,1],[1,-3]],[[-2,1],[1,-2]],[[-2,1],[1,-1]],[[-2,1],[1,0]],[[-2,1],[1,1]],[[-2,1],[1,2]],[[-2,1],[1,3]],[[-2,1],[1,4]],[[-2,1],[2,-4]],[[-2,1],[2,-3]],[[-2,1],[2,-2]],[[-2,1],[2,-1]],[[-2,1],[2,0]],[[-2,1],[2,1]],[[-2,1],[2,2]],[[-2,1],[2,3]],[[-2,1],[2,4]],[[-2,1],[3,-4]],[[-2,1],[3,-3]],[[-2,1],[3,-2]],[[-2,1],[3,-1]],[[-2,1],[3,0]],[[-2,1],[3,1]],[[-2,1],[3,2]],[[-2,1],[3,3]],[[-2,1],[3,4]],[[-2,1],[4,-4]],[[-2,1],[4,-3]],[[-2,1],[4,-2]],[[-2,1],[4,-1]],[[-2,1],[4,0]],[[-2,1],[4,1]],[[-2,1],[4,2]],[[-2,1],[4,3]],[[-2,1],[4,4]],[[-1,4],[2,-1]],[[1,2,0],[1,1,1]],[[6,1,3],[-1,2,0]],[[6,1,3],[-2,-2,-2]],[[6,1,3],[2,-4,1]],[[6,1,3],[1,0,1]],[[6,1,4],[-1,2,0]],[[6,1,4],[-2,-2,-2]],[[6,1,4],[2,-4,1]],[[6,1,4],[1,0,1]],[[3,4,2],[-1,2,0]],[[3,4,2],[-2,-2,-2]],[[3,4,2],[2,-4,1]],[[3,4,2],[1,0,1]],[[5,3,3],[-1,2,0]],[[5,3,3],[-2,-2,-2]],[[5,3,3],[2,-4,1]],[[5,3,3],[1,0,1]],[[0,0],[1,3]],[[0,0],[1,-2]],[[0,0],[3,-1]],[[0,0],[2,1]],[[0,0],[4,-1]],[[4,4],[4,3]],[[-5,-2],[2,1]],[[-4,3],[4,-2]]];
+  var SIMFEST = [[[-2,1],[-4,-4]],[[-2,1],[-4,-3]],[[-2,1],[-4,-2]],[[-2,1],[-4,-1]],[[-2,1],[-4,0]],[[-2,1],[-4,1]],[[-2,1],[-4,2]],[[-2,1],[-4,3]],[[-2,1],[-4,4]],[[-2,1],[-3,-4]],[[-2,1],[-3,-3]],[[-2,1],[-3,-2]],[[-2,1],[-3,-1]],[[-2,1],[-3,0]],[[-2,1],[-3,1]],[[-2,1],[-3,2]],[[-2,1],[-3,3]],[[-2,1],[-3,4]],[[-2,1],[-2,-4]],[[-2,1],[-2,-3]],[[-2,1],[-2,-2]],[[-2,1],[-2,-1]],[[-2,1],[-2,0]],[[-2,1],[-2,1]],[[-2,1],[-2,2]],[[-2,1],[-2,3]],[[-2,1],[-2,4]],[[-2,1],[-1,-4]],[[-2,1],[-1,-3]],[[-2,1],[-1,-2]],[[-2,1],[-1,-1]],[[-2,1],[-1,0]],[[-2,1],[-1,1]],[[-2,1],[-1,2]],[[-2,1],[-1,3]],[[-2,1],[-1,4]],[[-2,1],[0,-4]],[[-2,1],[0,-3]],[[-2,1],[0,-2]],[[-2,1],[0,-1]],[[-2,1],[0,1]],[[-2,1],[0,2]],[[-2,1],[0,3]],[[-2,1],[0,4]],[[-2,1],[1,-4]],[[-2,1],[1,-3]],[[-2,1],[1,-2]],[[-2,1],[1,-1]],[[-2,1],[1,0]],[[-2,1],[1,1]],[[-2,1],[1,2]],[[-2,1],[1,3]],[[-2,1],[1,4]],[[-2,1],[2,-4]],[[-2,1],[2,-3]],[[-2,1],[2,-2]],[[-2,1],[2,-1]],[[-2,1],[2,0]],[[-2,1],[2,1]],[[-2,1],[2,2]],[[-2,1],[2,3]],[[-2,1],[2,4]],[[-2,1],[3,-4]],[[-2,1],[3,-3]],[[-2,1],[3,-2]],[[-2,1],[3,-1]],[[-2,1],[3,0]],[[-2,1],[3,1]],[[-2,1],[3,2]],[[-2,1],[3,3]],[[-2,1],[3,4]],[[-2,1],[4,-4]],[[-2,1],[4,-3]],[[-2,1],[4,-2]],[[-2,1],[4,-1]],[[-2,1],[4,0]],[[-2,1],[4,1]],[[-2,1],[4,2]],[[-2,1],[4,3]],[[-2,1],[4,4]],[[-1,4],[2,-1]],[[1,2,0],[1,1,1]],[[6,1,3],[-1,2,0]],[[6,1,3],[-2,-2,-2]],[[6,1,3],[2,-4,1]],[[6,1,3],[1,0,1]],[[6,1,4],[-1,2,0]],[[6,1,4],[-2,-2,-2]],[[6,1,4],[2,-4,1]],[[6,1,4],[1,0,1]],[[3,4,2],[-1,2,0]],[[3,4,2],[-2,-2,-2]],[[3,4,2],[2,-4,1]],[[3,4,2],[1,0,1]],[[5,3,3],[-1,2,0]],[[5,3,3],[-2,-2,-2]],[[5,3,3],[2,-4,1]],[[5,3,3],[1,0,1]],[[0,0],[1,3]],[[0,0],[1,-2]],[[0,0],[3,-1]],[[0,0],[2,1]],[[0,0],[4,-1]],[[0,0],[2,-1]],[[4,4],[4,3]],[[-5,-2],[2,1]],[[-4,3],[4,-2]]];
   var SIMWINKEL = [[[1,3],[-4,-4]],[[1,3],[-4,-3]],[[1,3],[-4,-2]],[[1,3],[-4,-1]],[[1,3],[-4,0]],[[1,3],[-4,1]],[[1,3],[-4,2]],[[1,3],[-4,3]],[[1,3],[-4,4]],[[1,3],[-3,-4]],[[1,3],[-3,-3]],[[1,3],[-3,-2]],[[1,3],[-3,-1]],[[1,3],[-3,0]],[[1,3],[-3,1]],[[1,3],[-3,2]],[[1,3],[-3,3]],[[1,3],[-3,4]],[[1,3],[-2,-4]],[[1,3],[-2,-3]],[[1,3],[-2,-2]],[[1,3],[-2,-1]],[[1,3],[-2,0]],[[1,3],[-2,1]],[[1,3],[-2,2]],[[1,3],[-2,3]],[[1,3],[-2,4]],[[1,3],[-1,-4]],[[1,3],[-1,-3]],[[1,3],[-1,-2]],[[1,3],[-1,-1]],[[1,3],[-1,0]],[[1,3],[-1,1]],[[1,3],[-1,2]],[[1,3],[-1,3]],[[1,3],[-1,4]],[[1,3],[0,-4]],[[1,3],[0,-3]],[[1,3],[0,-2]],[[1,3],[0,-1]],[[1,3],[0,1]],[[1,3],[0,2]],[[1,3],[0,3]],[[1,3],[0,4]],[[1,3],[1,-4]],[[1,3],[1,-3]],[[1,3],[1,-2]],[[1,3],[1,-1]],[[1,3],[1,0]],[[1,3],[1,1]],[[1,3],[1,2]],[[1,3],[1,3]],[[1,3],[1,4]],[[1,3],[2,-4]],[[1,3],[2,-3]],[[1,3],[2,-2]],[[1,3],[2,-1]],[[1,3],[2,0]],[[1,3],[2,1]],[[1,3],[2,2]],[[1,3],[2,3]],[[1,3],[2,4]],[[1,3],[3,-4]],[[1,3],[3,-3]],[[1,3],[3,-2]],[[1,3],[3,-1]],[[1,3],[3,0]],[[1,3],[3,1]],[[1,3],[3,2]],[[1,3],[3,3]],[[1,3],[3,4]],[[1,3],[4,-4]],[[1,3],[4,-3]],[[1,3],[4,-2]],[[1,3],[4,-1]],[[1,3],[4,0]],[[1,3],[4,1]],[[1,3],[4,2]],[[1,3],[4,3]],[[1,3],[4,4]]];
 
   /* ---------- Kapitel 1: die Gerade als Fahrplan ----------
@@ -247,6 +299,7 @@
     var A = [-2, 1];
     var r = regler(fig, zeichnen);
     schrittKnoepfe(r.t, 'Parameter t');
+    r.t.addEventListener('input', function(){ if (!+r.a.value && !+r.b.value) bewegt.tNull = true; });      // Aufgabe 5: t ziehen, während u der Nullvektor ist
     bewegtMerker(r, bewegt, function(){ pruefen(); });
     function zustand(){ var w = werte(r), u = [w.a, w.b]; return { t: w.t, u: u, P: vadd(A, u, w.t), tempo: norm(u), bewegt: bewegt }; }
     var sim = { zustand: zustand, zeichnen: zeichnen, aufraeumen: function(){ leeren(bewegt); } };
@@ -260,6 +313,7 @@
       /* Schild auf der Seite, die die Gerade frei lässt: steigt sie, rechts unten (am rechten Rand links oben); fällt sie, rechts oben (links unten). */
       var steigt = u[0] * u[1] > 0, re = P[0] <= 3, unten = steigt === re && u[0] * u[1] !== 0;
       var drin = K.punkt(P[0], P[1], 'p-y', pkt(P), re ? 9 : -9, unten ? 18 : -9, re ? 'start' : 'end');
+      K.entzerren();
       var genau = Number.isInteger(dot(u, u)) && Number.isInteger(Math.sqrt(dot(u, u)));
       rolle(fig, 'formel').innerHTML =
         'r = ' + spalte(A) + ' + ' + malV(sp('tx-orange', s.t < 0 ? '(' + z(s.t) + ')' : z(s.t)), u, 'tx-orange') + ' = ' + sp('tx-gruen', pktH(P)) + (drin ? '' : sp('teil', ' — ausserhalb des Bildes'))
@@ -275,7 +329,7 @@
         aufl: 'Von \\(A\\) nach \\(B\\) sind es \\(3\\) nach rechts und \\(3\\) nach unten. Jedes Vielfache von \\((1 \\mid -1)\\) führt hin — nur mit einem anderen \\(t\\).' },
       { text: 'Die Gerade soll parallel zur \\(y\\)-Achse laufen und der Punkt bei \\((-2 \\mid -5)\\) stehen.', ok: function(s){ return s.u[0] === 0 && gleich(s.P, [-2, -5]); },
         aufl: 'Die erste Komponente des Richtungsvektors ist \\(0\\): Die \\(x\\)-Koordinate bleibt für jedes \\(t\\) gleich.' },
-      { text: 'Stell beide Komponenten des Richtungsvektors auf \\(0\\) und zieh dann an \\(t\\).', ok: function(s){ return null_(s.u) && s.bewegt.t; },
+      { text: 'Stell beide Komponenten des Richtungsvektors auf \\(0\\) und zieh dann an \\(t\\).', ok: function(s){ return null_(s.u) && s.bewegt.tNull; },
         aufl: 'Der Punkt bleibt in \\(A\\) stehen. Darum verlangt die Parametergleichung einen Richtungsvektor, der nicht der Nullvektor ist.' },
       { text: 'Bewegung: \\(t\\) in Sekunden, Längen in Metern. Stell einen Richtungsvektor ein, mit dem der Punkt genau \\(5\\) Meter pro Sekunde zurücklegt.', ok: function(s){ return gl(s.tempo, 5); },
         aufl: 'Zum Beispiel \\((3 \\mid 4)\\): \\(\\sqrt{3^2 + 4^2} = 5\\). Das Tempo ist der Betrag des Richtungsvektors.' }
@@ -313,6 +367,7 @@
         K.ring(Qx[0], Qx[1], 'ring-t'); K.ring(Qy[0], Qy[1], 'ring-t');
       }
       K.punkt(P[0], P[1], s.auf ? 'p-y' : 'p-rot', 'P' + pkt(P), P[0] > 3 ? -9 : 9, P[1] < -5 ? -9 : 17, P[0] > 3 ? 'end' : 'start');
+      K.entzerren();
       rolle(fig, 'formel').innerHTML =
         'g: r = ' + spalte(A) + ' + ' + malV('t', u, 'tx-orange')
         + '<br>' + sp('nb', 'x: ' + z(A[0]) + (u[0] < 0 ? ' − ' : ' + ') + mal(u[0]) + ' = ' + z(P[0]) + ' gibt ' + sp('tx-orange', 't = ' + z(s.tx)) + ';') + ' '
@@ -366,6 +421,7 @@
   (function(){
     var fig = document.getElementById('sim3'); if (!fig) return;
     var svg = fig.querySelector('svg'), pruefen = function(){}, bewegt = {};
+    ziehbar(svg, fig.querySelector('[data-p="az"]'));
     var W = 340, H = 300, MITTE = [3.5, 3.5, 2.1], MASS = 31;
     var r = regler(fig, zeichnen);
     bewegtMerker(r, bewegt, function(){ pruefen(); });
@@ -378,7 +434,7 @@
       var s = zustand(), S = Sicht(s.az, 20), m = S(MITTE);
       function p(P){ var q = S(P); return [W / 2 + (q[0] - m[0]) * MASS, H / 2 + 8 - (q[1] - m[1]) * MASS]; }
       function linie(P, Q, cls){ var a = p(P), b = p(Q); return el(svg, 'line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), 'class': cls }); }
-      function text(P, t, cls, dx, dy, anker){ var a = p(P); el(svg, 'text', { x: a[0] + (dx || 0), y: a[1] + (dy || 0), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, t); }
+      function text(P, t, cls, dx, dy, anker, pt){ var a = p(P), e = el(svg, 'text', { x: a[0] + (dx || 0), y: a[1] + (dy || 0), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, t); if (pt) e.dataset.pt = a[0] + ' ' + a[1]; }
       function punkt(P, cls){ var a = p(P); el(svg, 'circle', { cx: a[0].toFixed(1), cy: a[1].toFixed(1), r: 4.2, 'class': cls }); }
       function pfeil(P, u, cls){
         var a = p(P), b = p(vadd(P, u)), l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1) return;
@@ -386,13 +442,14 @@
         el(svg, 'line', { x1: a[0], y1: a[1], x2: b[0] - ex * k * 0.8, y2: b[1] - ey * k * 0.8, 'class': 'vek ' + cls });
         el(svg, 'polygon', { points: b[0] + ',' + b[1] + ' ' + (b[0] - ex * k - ey * k * 0.45) + ',' + (b[1] - ey * k + ex * k * 0.45) + ' ' + (b[0] - ex * k + ey * k * 0.45) + ',' + (b[1] - ey * k - ex * k * 0.45), 'class': 'vekspitze ' + cls });
       }
-      function gerade(A, u, cls, name){
+      function gerade(A, u, cls, name, unten){
         var I = imKasten(A, u, RAUM.box); if (!I) return;
         var P = vadd(A, u, I[0]), Q = vadd(A, u, I[1]);
         linie([P[0], P[1], 0], [Q[0], Q[1], 0], 'schatten');            // Grundriss auf dem Boden
         linie(P, Q, cls);
         var oben = Q[2] >= P[2] ? Q : P;
-        text(oben, name, cls === 'kurve' ? 'p-f' : 'p-pkt', 9, -5, 'start');
+        if (unten) oben = oben === Q ? P : Q;              // identische Geraden: g am oberen, h am unteren Ende angeschrieben
+        text(oben, name, cls === 'kurve' ? 'p-f' : 'p-pkt', 9, unten ? 14 : -5, 'start');
       }
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -403,17 +460,19 @@
       linie([0, 0, 0], [0, bx[1] + 0.7, 0], 'achse'); text([0, bx[1] + 0.7, 0], 'y', 'achsname3', 8, 0);
       linie([0, 0, 0], [0, 0, bx[2] + 0.5], 'achse'); text([0, 0, bx[2] + 0.5], 'z', 'achsname3', 0, -6);
       gerade(RAUM.A, RAUM.u, 'kurve', 'g');
-      gerade(s.B, s.vv, 'kurve g2', 'h');
+      gerade(s.B, s.vv, 'kurve g2' + (s.lage === 'identisch' ? ' deckt' : ''), 'h', s.lage === 'identisch');
       pfeil(RAUM.A, RAUM.u, 'v-u'); pfeil(s.B, s.vv, 'v-u');
       punkt(RAUM.A, 'p-f'); punkt(s.B, 'p-pkt');
       var zeile;
-      if (s.lage === 'schneidend'){ punkt(s.L.S, 'p-y'); text(s.L.S, 'S' + pkt(s.L.S), 'p-y', 9, 15, 'start');
+      if (s.lage === 'schneidend'){ punkt(s.L.S, 'p-y'); text(s.L.S, 'S' + pkt(s.L.S), 'p-y', 9, 15, 'start', true);
         zeile = sp('tx-gruen', 'schneidend: ' + sp('nb', 'Schnittpunkt S' + pkt(s.L.S))); }
       else if (s.lage === 'windschief'){ var N = naechste(RAUM.A, RAUM.u, s.B, s.vv);
-        if (N[0].concat(N[1]).every(function(x, i){ return x >= -0.01 && x <= RAUM.box[i % 3] + 0.01; })) linie(N[0], N[1], 'luecke');      // nur, wenn die Lücke im gezeichneten Kasten liegt
-        zeile = sp('tx-rot', 'windschief: nicht parallel und kein gemeinsamer Punkt'); }
+        var drin = N[0].concat(N[1]).every(function(x, i){ return x >= -0.01 && x <= RAUM.box[i % 3] + 0.01; });
+        if (drin) linie(N[0], N[1], 'luecke');      // nur, wenn die Lücke im gezeichneten Kasten liegt
+        zeile = sp('tx-rot', 'windschief: nicht parallel und kein gemeinsamer Punkt') + (drin ? '' : sp('teil', ' (die kürzeste Verbindung liegt ausserhalb des Bildes)')); }
       else if (s.lage === 'parallel') zeile = 'echt parallel: Richtungen kollinear, kein gemeinsamer Punkt';
       else zeile = 'identisch: Richtungen kollinear, der Stützpunkt von h liegt auf g';
+      entzerren(svg, W, H);
       anzeige(r, 'b', spalteT(s.B)); anzeige(r, 'v', spalteT(s.vv)); anzeige(r, 'az', z(s.az) + '°');
       rolle(fig, 'formel').innerHTML =
         sp('tx-blau', 'g: r = ' + spalte(RAUM.A) + ' + ') + sp('nb', sp('tx-blau', 't · ') + spalte(RAUM.u, 'tx-orange'))
@@ -421,7 +480,7 @@
       pruefen();
     }
     pruefen = Leiste(fig, [
-      { text: 'Erkunde: Dreh die Ansicht und wähl für \\(h\\) verschiedene Stützpunkte und Richtungsvektoren. Die dünnen grauen Linien sind die Schatten der Geraden auf dem Boden.', ok: function(s){ return s.bewegt.az && s.bewegt.b && s.bewegt.v; } },
+      { text: 'Erkunde: Dreh die Ansicht (im Bild ziehen oder am Regler) und wähl für \\(h\\) verschiedene Stützpunkte und Richtungsvektoren. Die dünnen grauen Linien sind die Schatten der Geraden auf dem Boden.', ok: function(s){ return s.bewegt.az && s.bewegt.b && s.bewegt.v; } },
       { text: 'Stell \\(h\\) so ein, dass \\(g\\) und \\(h\\) <b>echt parallel</b> sind.', ok: function(s){ return s.lage === 'parallel'; },
         aufl: 'Der Richtungsvektor \\((-2 \\mid -2 \\mid -2)\\) ist das \\((-2)\\)-Fache von \\((1 \\mid 1 \\mid 1)\\), und der Stützpunkt von \\(h\\) liegt nicht auf \\(g\\).' },
       { text: 'Stell \\(h\\) so ein, dass beide Gleichungen <b>dieselbe</b> Gerade beschreiben.', ok: function(s){ return s.lage === 'identisch'; },
@@ -470,12 +529,13 @@
         if (!kollinear(U, v)) K.bogen(O, wu, wu + d2, 46, 'bogen-phi');
         var genau = s.sp === 0 || kollinear(U, v) || gl(Math.abs(s.sp) / (norm(U) * norm(v)), Math.SQRT1_2);
         zeile = sp('tx-orange', 'Winkel zwischen den Vektoren ' + sp('nb', grad(s.wv, genau))) + '; '
-              + sp('tx-gruen', 'Schnittwinkel der Geraden ' + sp('nb', grad(s.phi, genau)));
+              + sp('tx-gruen', 'Schnittwinkel der Geraden ' + sp('nb', grad(s.phi, genau)) + (kollinear(U, v) ? ' (h fällt mit g zusammen)' : ''));
         var hl = norm(v), hp = [v[0] / hl * 4.9, v[1] / hl * 4.9];
         if (Math.abs(hp[0]) > 4.6 || Math.abs(hp[1]) > 4.6){ var q = 4.6 / Math.max(Math.abs(hp[0]), Math.abs(hp[1])); hp = [hp[0] * q, hp[1] * q]; }
         K.text(-hp[0], -hp[1], 'h', 'p-pkt', 'middle', 10, -4);
       }
       K.vektor(O, U, 'v-u'); if (!s.nul) K.vektor(O, v, 'v-u');
+      K.entzerren();
       rolle(fig, 'formel').innerHTML =
         'u = ' + spalte(U, 'tx-orange') + ', v = ' + spalte(v, 'tx-orange') + ': ' + sp('nb', 'u · v = ' + z(s.sp)) + '<br>' + zeile;
       pruefen();
@@ -529,6 +589,7 @@
       if (gl(s.sp, 0)) K.rechts(F, L.u, 'rw')(vsub(P, F));
       K.punkt(P[0], P[1], 'p-pkt', 'P' + pkt(P), P[0] > 3 ? -9 : 9, -9, P[0] > 3 ? 'end' : 'start');
       K.punkt(F[0], F[1], 'p-y', 'F', 6, 17);
+      K.entzerren();
       var d2 = runde(s.d, 2), genau = gl(d2 * d2, dot(s.PF, s.PF));      // nur was mit zwei Stellen exakt ist, steht hinter «=»
       rolle(fig, 'formel').innerHTML =
         sp('teil', 'Fall ' + L.name + ': ') + 'g: r = ' + spalte(L.A) + ' + ' + malV('t', L.u, 'tx-orange') + ', ' + sp('nb', 'P' + pkt(P))
@@ -574,6 +635,9 @@
     function sv(v){ return v.length === 2 ? '\\binom{' + tz(v[0]) + '}{' + tz(v[1]) + '}' : '\\begin{pmatrix} ' + v.map(tz).join(' \\\\ ') + ' \\end{pmatrix}'; }
     function pt(v){ return '(' + v.map(tz).join(' \\mid ') + ')'; }
     function ger(name, A, u, par){ return name + '\\colon\\ \\vec{r} = ' + sv(A) + ' + ' + par + sv(u); }
+    /* Zwei Geradengleichungen: nebeneinander, wo Platz ist, sonst untereinander (.ue-paar) — eine einzige Formel würde bei 360 px auf
+       die halbe Schriftgrösse schrumpfen. */
+    function paar(a, b){ return '<span class="ue-paar"><span>\\(\\displaystyle ' + a + '\\)</span><span>\\(\\displaystyle ' + b + '\\)</span></span>'; }
     function zeile(a, u, par){            // a + u·t als Term, z. B. «3 - 2t»
       if (u === 0) return tz(a);
       var k = (Math.abs(u) === 1 ? '' : tz(Math.abs(u))) + par;
@@ -581,7 +645,7 @@
     }
     function lesen(s){
       var komma = /\d,\d/.test(s);
-      s = String(s).trim().replace(/\u2212/g, '-').replace(',', '.').replace(/\s+/g, '').replace(/°$/, '').replace(/^\+(?=[\d.])/, '');
+      s = String(s).trim().replace(/\u2212/g, '-').replace(',', '.').replace(/\s+/g, '').replace(/°$/, '').replace(/^\+(?=[\d.])/, '').replace(/^(-?\d+)\.$/, '$1');      // «3.» gilt als 3
       if (!s) return { wert: NaN, leer: true };
       var m = s.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))\/(\d+(?:\.\d+)?|\.\d+)$/);
       var w = m ? parseFloat(m[1]) / parseFloat(m[2]) : (/^-?(\d+(\.\d+)?|\.\d+)$/.test(s) ? parseFloat(s) : NaN);
@@ -589,7 +653,7 @@
       return { wert: w, komma: komma };
     }
     var KO = ['x', 'y', 'z'], ZL = ['erste', 'zweite', 'dritte'];
-    function felder(vor, n){ return '( ' + KO.slice(0, n).map(function(k){ return '{' + vor + k + '}'; }).join(' | ') + ' )'; }
+    function felder(vor, n, name){ return '<span class="nb">' + (name || '') + '( ' + KO.slice(0, n).map(function(k){ return '{' + vor + k + '}'; }).join(' | ') + ' )</span>'; }
     function lies(e, vor, n){ return KO.slice(0, n).map(function(k){ return e[vor + k]; }); }
     function alsEingabe(vor, v){ var o = {}; v.forEach(function(x, i){ o[vor + KO[i]] = String(runde(x, 4)); }); return o; }
     /* Gültig, aber nicht das Gefragte: grauer Hinweis, zählt nicht als Fehlversuch. */
@@ -690,7 +754,7 @@
             var T = zufall([2, 3, 4, 5, 6]), w = norm(basis), P = vadd(a, v, T), su = v.reduce(function(s, x){ return s + x; }, 0), sb = basis.reduce(function(s, x){ return s + x; }, 0);
             if (gl(su, w) || null_(a)) continue;
             var ding = zufall(n === 2 ? [['Ein Schiff', 'es'], ['Ein Roboter', 'er'], ['Ein Velo', 'es']] : [['Eine Drohne', 'sie'], ['Ein Ballon', 'er'], ['Ein Vogel', 'er']]);
-            return { n: n, a: a, v: v, T: T, w: w, P: P, su: su, sb: sb, schluessel: [gkey(a, v)], muster: 'Ort ' + felder('p', n) + ';   Tempo {w} m/s',
+            return { n: n, a: a, v: v, T: T, w: w, P: P, su: su, sb: sb, schluessel: [gkey(a, v)], muster: 'Ort ' + felder('p', n) + ';   <span class="nb">Tempo {w} m/s</span>',
               text: ding[0] + ' bewegt sich geradlinig: \\(\\vec{r}(t) = ' + sv(a) + ' + t' + sv(v) + '\\) (Längen in m, \\(t\\) in s). Wo ist ' + ding[1] + ' nach \\(' + T + '\\) Sekunden, und wie schnell ist ' + ding[1] + '?' };
           } },
         fehler: function(A){ var f = [[misch(alsEingabe('p', A.P), { w: String(A.sb) }), 'Betrag'], [misch(alsEingabe('p', A.P), { w: String(A.w * A.T) }), 'pro Sekunde']];
@@ -720,7 +784,7 @@
             var P = a.map(function(x, k){ return x + ts[k] * u[k]; });
             if (!klein(P, 15) || null_(a)) continue;
             return { n: n, a: a, u: u, ts: ts, P: P, drauf: drauf, auf: drauf ? 'P liegt auf g' : 'P liegt nicht auf g', schluessel: [gkey(a, u)],
-              muster: KO.slice(0, n).map(function(k, q){ return ZL[q] + ' Zeile: t = {t' + k + '}'; }).join(';   ') + ';   {auf:P liegt auf g|P liegt nicht auf g}',
+              muster: KO.slice(0, n).map(function(k, q){ return '<span class="nb">' + ZL[q] + ' Zeile: t = {t' + k + '}</span>'; }).join(';   ') + ';   {auf:P liegt auf g|P liegt nicht auf g}',
               text: 'Mach die Punktprobe: Liegt \\(P' + pt(P) + '\\) auf \\(' + ger('g', a, u, 't') + '\\)?' };
           } },
         fehler: function(A){ var t2 = A.ts.slice(); t2[0] += 1;
@@ -743,7 +807,7 @@
             if (!klein(P, 15) || null_(a) || P[0] === t) continue;
             if (n === 2 && (u[0] === u[1] || a[0] === a[1])) continue;
             return { n: n, a: a, u: u, t: t, P: P, falsch: falsch, schluessel: [gkey(a, u)],
-              muster: 't = {t};   y = {qy}' + (n === 3 ? ';   z = {qz}' : ''),
+              muster: '<span class="nb">t = {t}</span>;   <span class="nb">y = {qy}</span>' + (n === 3 ? ';   <span class="nb">z = {qz}</span>' : ''),
               text: 'Der Punkt \\(P(' + tz(P[0]) + ' \\mid y' + (n === 3 ? ' \\mid z' : '') + ')\\) liegt auf \\(' + ger('g', a, u, 't') + '\\). Bestimme zuerst \\(t\\), dann ' + (n === 3 ? 'die fehlenden Koordinaten.' : 'die fehlende Koordinate.') };
           } },
         fehler: function(A){ var o = { t: String(A.t + 1), qy: String(A.P[1]) }, p = { t: String(A.t), qy: String(A.P[1] + 1) }, q = { t: String(A.P[0]), qy: String(A.falsch[1]) };
@@ -775,7 +839,7 @@
             if (L !== soll){ STATISTIK.widerspruch++; continue; }
             return { a: a, u: u, b: b, v: v, k: k, fall: fall, koll: fall < 2 ? 'ja' : 'nein', art: ['dieselbe Gerade', 'parallel, aber nicht dieselbe', 'weder noch'][fall],
               aufG: lage(a, u, b, u).art === 'identisch', schluessel: [gkey(a, u), gkey(b, v)],
-              text: 'Beschreiben die beiden Gleichungen dieselbe Gerade? \\[' + ger('g', a, u, 't') + ' \\qquad ' + ger('h', b, v, 's') + '\\]' };
+              text: 'Beschreiben die beiden Gleichungen dieselbe Gerade? ' + paar(ger('g', a, u, 't'), ger('h', b, v, 's')) };
           } },
         fehler: function(A){
           var andere = ['dieselbe Gerade', 'parallel, aber nicht dieselbe', 'weder noch'].filter(function(x){ return x !== A.art; });
@@ -812,7 +876,7 @@
             var L = lage(a, u, b, v), soll = ['identisch', 'parallel', 'schneidend', 'windschief'][fall];
             if (L.art !== soll){ STATISTIK.widerspruch++; continue; }
             return { a: a, u: u, b: b, v: v, fall: fall, t: t, s: s, S: S, kz: kz, koll: fall < 2 ? 'ja' : 'nein', art: LAGEN[fall], schluessel: [gkey(a, u), gkey(b, v)],
-              text: 'Bestimme die gegenseitige Lage. \\[' + ger('g', a, u, 't') + ' \\qquad ' + ger('h', b, v, 's') + '\\]' };
+              text: 'Bestimme die gegenseitige Lage. ' + paar(ger('g', a, u, 't'), ger('h', b, v, 's')) };
           } },
         fehler: function(A){
           var f = [[{ koll: A.koll === 'ja' ? 'nein' : 'ja', art: A.art }, 'Vielfaches']];
@@ -847,8 +911,8 @@
             var tausch = vadd(q.A, q.u, q.s);
             if (gleich(tausch, q.S)) continue;
             return { n: n, a: q.A, u: q.u, b: q.B, v: q.v, t: q.t, s: q.s, S: q.S, schluessel: [gkey(q.A, q.u), gkey(q.B, q.v)],
-              muster: 't = {t};   s = {s};   S' + felder('s', n),
-              text: 'Die Geraden schneiden sich. Berechne die Parameterwerte und den Schnittpunkt \\(S\\). \\[' + ger('g', q.A, q.u, 't') + ' \\qquad ' + ger('h', q.B, q.v, 's') + '\\]' };
+              muster: '<span class="nb">t = {t}</span>;   <span class="nb">s = {s}</span>;   ' + felder('s', n, 'S'),
+              text: 'Die Geraden schneiden sich. Berechne die Parameterwerte und den Schnittpunkt \\(S\\). ' + paar(ger('g', q.A, q.u, 't'), ger('h', q.B, q.v, 's')) };
           } },
         fehler: function(A){ var g = A.S.slice(); g[0] += 1;
           return [[misch({ t: String(A.s), s: String(A.t) }, alsEingabe('s', A.S)), 'vertauscht'], [misch({ t: String(A.t), s: String(A.s) }, alsEingabe('s', g)), 'einsetzen'],
@@ -867,7 +931,7 @@
       /* Die Geraden schneiden sich immer (auch im Raum: aus einem Schnittpunkt gebaut). Verworfen werden Würfe mit
          exaktem Winkel (45°, 60°, 30° — dort stünde «≈» zu Unrecht) und solche, in denen eine der Fehlerrechnungen
          (kein Betrag, Sinus statt Kosinus, Bogenmass, Stützvektoren) auf zwei Dezimalen den Sollwert liefert. */
-      'schnittwinkel': { felder: ['sp', 'phi'], muster: 'u · v = {sp};   φ ≈ {phi}°',
+      'schnittwinkel': { felder: ['sp', 'phi'], muster: '<span class="nb">u · v = {sp}</span>;   <span class="nb">φ ≈ {phi}°</span>',
         eingabe: function(A){ return { sp: String(A.sp), phi: A.phi.toFixed(2) }; },
         neu: function(){
           for (;;){
@@ -882,8 +946,7 @@
             var ca = Math.abs(dot(a, b)) / (norm(a) * norm(b)), stuetz = runde(Math.acos(Math.min(1, ca)) * 180 / Math.PI, 2);
             if (Math.abs(dot(a, b) - s) < 2 || [r2, 180 - r2, 90 - r2].some(function(w){ return Math.abs(stuetz - w) < 0.03; })) continue;
             return { n: n, a: a, b: b, u: u, v: v, sp: s, phi: r2, bog: bog, stuetz: stuetz, spStuetz: dot(a, b), schluessel: [wkey(u, v), gkey(a, u), gkey(b, v)],
-              text: 'Die Geraden \\(g\\) und \\(h\\) schneiden sich. Berechne das Skalarprodukt der Richtungsvektoren und den Schnittwinkel \\(\\varphi\\) (zwei Dezimalen). \\['
-                + ger('g', a, u, 't') + ' \\qquad ' + ger('h', b, v, 's') + '\\]' };
+              text: 'Die Geraden \\(g\\) und \\(h\\) schneiden sich. Berechne das Skalarprodukt der Richtungsvektoren und den Schnittwinkel \\(\\varphi\\) (zwei Dezimalen). ' + paar(ger('g', a, u, 't'), ger('h', b, v, 's')) };
           } },
         fehler: function(A){
           return [[{ sp: String(A.sp), phi: (180 - A.phi).toFixed(2) }, A.sp < 0 ? 'Betrag' : 'kleinere'], [{ sp: String(A.sp), phi: (90 - A.phi).toFixed(2) }, 'Kosinus'],
@@ -899,6 +962,9 @@
             : 'Das Skalarprodukt stimmt. An der Kreuzung entstehen zwei Winkel, die sich zu \\(180°\\) ergänzen — der Schnittwinkel ist der kleinere der beiden.';
           if (Math.abs(e.phi - (90 - A.phi)) < 0.006) return 'Das Skalarprodukt stimmt. Die Formel liefert den Kosinus des Winkels, nicht den Sinus: Prüf die Umkehrfunktion.';
           if (e.phi < 3.2) return 'Das Skalarprodukt stimmt. Dein Winkel sieht nach Bogenmass aus: Die Kopfzeile der Rechneranzeige muss DEG zeigen.';
+          var cosG = Math.abs(A.sp) / (norm(A.u) * norm(A.v));
+          if ([2, 3].some(function(st){ return Math.abs(e.phi - runde(Math.acos(Math.min(1, runde(cosG, st))) * 180 / Math.PI, 2)) < 0.006; }) || Math.abs(e.phi - A.phi) < 0.3)
+            return 'Fast: Der Rechenweg stimmt, aber ein Zwischenwert war gerundet. Rechne mit dem ungerundeten Kosinus weiter und runde erst den Winkel.';
           return 'Das Skalarprodukt stimmt. Jetzt: Betrag davon, geteilt durch das Produkt der beiden Beträge — und davon den Winkel.'; },
         loesung: function(A){ return '\\vec{u} \\cdot \\vec{v} = ' + tz(A.sp) + ' \\qquad |\\vec{u}| = \\sqrt{' + dot(A.u, A.u) + '},\\ |\\vec{v}| = \\sqrt{' + dot(A.v, A.v) + '} \\qquad \\cos\\varphi = \\dfrac{|' + tz(A.sp) + '|}{\\sqrt{' + dot(A.u, A.u) + '} \\cdot \\sqrt{' + dot(A.v, A.v) + '}} \\qquad \\Rightarrow \\varphi \\approx ' + A.phi.toFixed(2) + '^\\circ'; } },
 
@@ -924,7 +990,7 @@
 
       /* ── Kapitel 5 ───────────────────────────────────────────── */
       /* In rund jedem zehnten Wurf ist t = 0: Der Stützpunkt selbst ist der Lotfusspunkt (Sonderfall, eigene Lösungszeile). */
-      'lotfuss': { felder: ['t', 'fx', 'fy'], muster: 't = {t};   F( {fx} | {fy} )',
+      'lotfuss': { felder: ['t', 'fx', 'fy'], muster: '<span class="nb">t = {t}</span>;   <span class="nb">F( {fx} | {fy} )</span>',
         eingabe: function(A){ return misch({ t: String(A.t) }, alsEingabe('f', A.F)); },
         neu: function(){
           for (;;){
@@ -952,7 +1018,7 @@
             + ' \\qquad F' + pt(A.F) + (A.t === 0 ? ' \\qquad \\text{(der Stützpunkt selbst)}' : ''); } },
 
       /* Verworfen werden Würfe, in denen «Abstand zum Stützpunkt» oder «Wurzel vergessen» den Sollwert liefert. */
-      'abstand': { felder: ['t', 'd'], muster: 't = {t};   d ≈ {d}',
+      'abstand': { felder: ['t', 'd'], muster: '<span class="nb">t = {t}</span>;   <span class="nb">d ≈ {d}</span>',
         eingabe: function(A){ return { t: String(A.t), d: A.d.toFixed(2) }; },
         neu: function(){
           for (;;){

@@ -12,6 +12,9 @@
 //   E  Sprung kurz vor Frage 2: Frage 2 erscheint
 //   F  richtig beantwortet, sofort R: Frage 1 bleibt offen (altes Auto-Weiter schliesst sie nicht)
 //   H  ganzer Durchlauf nach R, Start verspätet: jede Frage genau einmal, an ihrer Stelle
+//   P  Play und Leertaste bei offener Frage: Der Clip bleibt stehen, die Frage bleibt offen (seit 01.01.2027)
+//   T  erste Klickfrage nur mit der Tastatur: Das Fadenkreuz erreicht das Ziel in groben Schritten, Enter antwortet
+//      richtig, «Weiter» wartet; ein Pfeil spult dabei nicht
 //   K  Fragekasten bei 1600 px in JEDEM Zustand (gestellt; jede Antwort einer Wahlfrage; bei einer Klickfrage Tipp aufs
 //      Ziel, auf jede Falle und daneben): Er liegt ganz in der Bühne — eine lange Rückmeldung lässt ihn sonst unten
 //      hinauswachsen —, die Bühne ist nicht gerollt, kein Knopf läuft aus dem Kasten
@@ -46,6 +49,10 @@ const port = server.address().port;
 const b = await chromium.launch();
 const VERSPAETET = (ms) => `(() => { const o = window.requestAnimationFrame.bind(window); let n = 0;
   window.requestAnimationFrame = cb => (n++ === 0 ? setTimeout(() => o(cb), ${ms}) : o(cb)); })()`;
+// Mitte eines Ziels oder einer Falle: Punkt, Strecke [[x1, y1], [x2, y2]] oder Winkelfeld {scheitel, von, bis, radius}
+const mitte = z => { const w = z.scheitel && (z.von + z.bis) / 360 * Math.PI;
+  return z.scheitel ? [z.scheitel[0] + z.radius / 2 * Math.cos(w), z.scheitel[1] + z.radius / 2 * Math.sin(w)]
+    : Array.isArray(z[0]) ? [(z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2] : z; };
 let fehlerGesamt = 0;
 
 for (const clip of clips) {
@@ -56,6 +63,7 @@ for (const clip of clips) {
     const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } });
     const p = await ctx.newPage();
     await p.addInitScript(() => { HTMLMediaElement.prototype.play = function () { return Promise.reject(new Error('stumm')); }; });
+    await p.addInitScript(`window.MITTE = ${mitte}`);
     if (init) await p.addInitScript(init);
     await p.goto(URL);
     return p;
@@ -77,8 +85,8 @@ for (const clip of clips) {
     const L = document.querySelector('.fr-tippbar'), svg = L.querySelector('svg');
     const [x0, x1, y0, y1, bb, h, rd] = L.querySelector('[data-fenster]').dataset.fenster.split(',').map(Number);
     const r = svg.getBoundingClientRect();
-    // Ziel als Strecke [[x1, y1], [x2, y2]] (seit 08.10.2026): ihre Mitte antippen
-    const z = Array.isArray(F.ziel[0]) ? [(F.ziel[0][0] + F.ziel[1][0]) / 2, (F.ziel[0][1] + F.ziel[1][1]) / 2] : F.ziel;
+    // Ziel als Strecke oder Winkelfeld: seine Mitte antippen
+    const z = MITTE(F.ziel);
     const sx = rd + (z[0] - x0) / (x1 - x0) * (bb - 2 * rd), sy = h - rd - (z[1] - y0) / (y1 - y0) * (h - 2 * rd);
     document.getElementById('stage').dispatchEvent(new MouseEvent('click', { clientX: r.left + sx / bb * r.width, clientY: r.top + sy / h * r.height, bubbles: true }));
   });
@@ -92,7 +100,8 @@ for (const clip of clips) {
   let p = await neu();
   const ft = await p.evaluate(() => (typeof FRAGEN === 'undefined' ? null : FRAGEN.map(F => F.t)));
   if (!ft || !ft.length) { console.log(`[WARN]   ${clip}: keine Fragen im Clip`); await p.context().close(); continue; }
-  const mitte = ft[0] > 2.5;
+  const spaet = ft[0] > 2.5;
+  const klick1 = await p.evaluate(() => { const i = FRAGEN.findIndex(F => F.typ === 'klick'); return i < 0 ? null : { i, t: FRAGEN[i].t, ziel: FRAGEN[i].ziel }; });
   await p.context().close();
 
   // ── K, K2: der Fragekasten in jedem Zustand ──────────────────────────────────────────────────────────────
@@ -107,7 +116,7 @@ for (const clip of clips) {
     await p.addInitScript(() => { HTMLMediaElement.prototype.play = function () { return Promise.reject(new Error('stumm')); }; });
     await p.goto(URL);
     await p.evaluate(() => window.MathJax?.startup?.promise ?? null);
-    const mi = z => (Array.isArray(z[0]) ? [(z[0][0] + z[1][0]) / 2, (z[0][1] + z[1][1]) / 2] : z);
+    const mi = mitte;
     const F = await p.evaluate(() => FRAGEN.map(F => ({ t: F.t, typ: F.typ, n: (F.optionen || []).length, richtig: F.richtig,
       ziel: F.ziel, fallen: (F.fallen || []).map(f => f.bei),
       texte: [F.richtig_text || 'Getroffen.', ...(F.fallen || []).map(f => f.text)].map(t => { const d = document.createElement('div'); d.innerHTML = t; return d.textContent; }) })));
@@ -150,7 +159,7 @@ for (const clip of clips) {
         if (e && e.textContent && e.getBoundingClientRect().width && gr(e) < 13.95) m.push(sel + ' nur ' + gr(e).toFixed(1) + ' px gross'); });
       sicht.forEach(k => { const q = k.getBoundingClientRect();
         if (gr(k) < 13.95) m.push(name(k) + ' nur ' + gr(k).toFixed(1) + ' px gross');
-        if (q.height < 39.5) m.push(name(k) + ' nur ' + Math.round(q.height) + ' px hoch');
+        if (q.height < 39.5 && !k.disabled) m.push(name(k) + ' nur ' + Math.round(q.height) + ' px hoch');
         if (q.left < r.left - 1 || q.right > r.right + 1) m.push(name(k) + ' läuft seitlich über'); });
       const rk = box.querySelector('.fr-rueck');
       if (nach && rk && rk.textContent) { const q = rk.getBoundingClientRect();
@@ -235,13 +244,13 @@ for (const clip of clips) {
 
   if (!NUR_KASTEN) {
   p = await neu();
-  const vorFrage1 = async p => { if (mitte) { await p.waitForTimeout(300); await zeitleiste(p, ft[0] - 1.5); } };
+  const vorFrage1 = async p => { if (spaet) { await p.waitForTimeout(300); await zeitleiste(p, ft[0] - 1.5); } };
   const nachR = async p => { await p.keyboard.press('r'); await vorFrage1(p); };
   await vorFrage1(p);
-  pruefe(mitte ? 'A  Sprung vor Frage 1: Frage 1' : 'A  normaler Start: Frage 1', await warte(p, 3000), await zustand(p));
+  pruefe(spaet ? 'A  Sprung vor Frage 1: Frage 1' : 'A  normaler Start: Frage 1', await warte(p, 3000), await zustand(p));
   await p.context().close();
 
-  if (!mitte) {
+  if (!spaet) {
   p = await neu(VERSPAETET(1500));
   { const ok = await warte(p, 3000), z = await zustand(p); pruefe('B  Start 1.5 s verspätet: Frage 1 an ihrer Stelle', ok && nah(z.t, ft[0]), z); }
   await p.context().close();
@@ -275,6 +284,37 @@ for (const clip of clips) {
   await warte(p, 2000); await p.waitForTimeout(1800);
   { const z = await zustand(p); pruefe('F  richtig, sofort R: Frage 1 bleibt offen', z.offen, z); }
   await p.context().close();
+
+  p = await neu(); await vorFrage1(p); await warte(p); await p.waitForTimeout(200);
+  const alterBau = !(await p.locator('#fr-sag').count());      // vor dem 01.01.2027 gebaut: P und T gibt es dort nicht
+  if (alterBau) console.log(`[WARN]   ${clip}: vor dem 01.01.2027 gebaut, P und T übersprungen — neu bauen`);
+  else { const vor = await zustand(p); await p.click('#pp'); await p.evaluate(() => document.activeElement.blur()); await p.keyboard.press('Space');
+    await p.waitForTimeout(1400); const z = await zustand(p); pruefe('P  Play bei offener Frage: der Clip hält', z.offen && z.t === vor.t, z); }
+  await p.context().close();
+
+  const kl = klick1;
+  if (kl && !alterBau) {
+    p = await neu(); await p.waitForTimeout(300);
+    if (kl.t > 0.6) await zeitleiste(p, kl.t - 0.6);
+    await p.waitForFunction(i => +document.getElementById('frage').dataset.frage === i, kl.i, { timeout: 9000 }).catch(() => {});
+    await p.locator('.fr-tippbar svg').focus(); await p.keyboard.press('ArrowRight'); await p.keyboard.press('ArrowLeft');
+    const r = await p.evaluate(async z => {           // greedy zum Ziel: eine Taste nur, wenn sie näher bringt
+      const svg = document.querySelector('.fr-tippbar svg'), lage = () => document.getElementById('fr-sag').textContent.replace(/\u2212/g, '-').match(/-?\d+(\.\d+)?(?=,|$)/g).map(Number);
+      const druck = key => svg.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      let n = 0;
+      [['ArrowLeft', 'ArrowRight'], ['ArrowDown', 'ArrowUp']].forEach((paar, k) => { for (const t of paar) for (;;) {
+        const d = Math.abs(lage()[k] - z[k]); druck(t); n++;
+        if (Math.abs(lage()[k] - z[k]) < d - 1e-9) continue;
+        if (Math.abs(lage()[k] - z[k]) > d + 1e-9) druck(paar[1 - paar.indexOf(t)]);   // einen zu weit: zurück
+        break; } });
+      const da = lage(); druck('Enter');
+      return { n, da, z, fertig: document.getElementById('frage').dataset.fertig, sag: document.getElementById('fr-sag').textContent, weiter: !!document.querySelector('.fr-weiter') };
+    }, mitte(kl.ziel));
+    await p.waitForTimeout(250);
+    const z = await zustand(p);
+    pruefe('T  Klickfrage mit der Tastatur', r.fertig === '1' && /^Richtig/.test(r.sag) && r.weiter && nah(z.t, kl.t), { ...r, t: z.t });
+    await p.context().close();
+  }
 
   p = await neu(VERSPAETET(1500)); await p.keyboard.press('r');
   { const gesehen = [];

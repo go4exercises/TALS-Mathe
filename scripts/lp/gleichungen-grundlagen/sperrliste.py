@@ -5,13 +5,15 @@
   python3 scripts/lp/gleichungen-grundlagen/sperrliste.py --schreiben --neu   # dasselbe, alte Schlüssel verwerfen
 
 Liest alle Gleichungen in LaTeX aus Seite (seite.py, seite.js ohne den Übungsblock), Clips (clips.py), Gesamttest
-und Bewertungspaket (*.tex) sowie der Themenseite und bildet dieselben Schlüssel wie die Übungstypen:
+und Bewertungspaket (*.tex) sowie der Themenseite samt ihren Clips und bildet dieselben Schlüssel wie die Übungstypen:
   li|a|b|c|d  a·x + b = c·x + d (Seiten sortiert)      dv|n|b|c  x/n + b = c      qu|p|q  x² + p·x + q = 0
   wu|a|b      √(x + a) = b           br|a|p|b  a/(x − p) = b
 Jeder gefundene Schlüssel muss in SPERRE stehen. Sachaufgaben (re, sw, un, sy) haben keine Formel im Text und
 stehen von Hand in der Liste; das Skript zählt sie nur. Was der Leser nicht erkennt (Klammern, Brüche mit Term),
 kann keine Zufallsübung treffen: Die Typen erzeugen nur die fünf Formen oben.
 """
+import glob
+import json
 import os
 import re
 import sys
@@ -28,6 +30,8 @@ quellen = {
     'gesamttest.tex': open(R + 'downloads/leitprogramme/gleichungen-grundlagen/gesamttest.tex').read(),
     'bewertungspaket.tex': open(R + 'downloads/leitprogramme/gleichungen-grundlagen/bewertungspaket.tex').read(),
     'Themenseite': open(R + 'grundlagen/g2-1-grundlagen.html').read(),
+    'Clips der Themenseite': '\n'.join(json.dumps(json.load(open(f)).get('szenen'), ensure_ascii=False)
+                                      for f in sorted(glob.glob(R + 'clips/g2-1-*.json')) if '-lp-' not in f),
 }
 V = 'xtnb'
 

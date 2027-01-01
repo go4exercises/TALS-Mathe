@@ -42,7 +42,7 @@ for (const t of marken) {
       .map(el => {
         const k = el.children.length ? [...el.children] : [el];
         const rr = [el.getBoundingClientRect(), ...k.map(x => x.getBoundingClientRect())];
-        return { t: el.textContent.trim().slice(0, 42), r: {
+        return { el, t: el.textContent.trim().slice(0, 42), r: {
           left:   Math.min(...rr.map(x => x.left)),
           right:  Math.max(...rr.map(x => x.right)),
           top:    Math.min(...rr.map(x => x.top)),
@@ -51,6 +51,13 @@ for (const t of marken) {
         } };
       });
     const t = [];
+    // Ablösung (seit 01.01.2027): Eine Zeile blendet aus, während ihre Nachfolgerin an genau derselben Stelle
+    // einblendet (meist dieselbe Formel mit neuer Farbe). Bis 0.5 s gemeinsame Zeit ist das die Überblendung,
+    // kein Zusammenstoss; stehen beide länger, wird weiter gemeldet.
+    const abloesung = (a, c) => [[a, c], [c, a]].some(([alt, neu]) => {
+      const gemeinsam = parseFloat(alt.dataset.out) - parseFloat(neu.dataset.at);
+      return gemeinsam > 0 && gemeinsam <= 0.5 && parseFloat(alt.dataset.at) < parseFloat(neu.dataset.at)
+        && alt.style.left === neu.style.left && alt.style.top === neu.style.top; });
     for (let i = 0; i < sichtbar.length; i++)
       for (let j = i + 1; j < sichtbar.length; j++) {
         const a = sichtbar[i].r, c = sichtbar[j].r;
@@ -61,7 +68,7 @@ for (const t of marken) {
         // sich ueber die vorige, die alte bleibt darunter stehen.
         const stapel = Math.abs(a.left - c.left) < 3 && Math.abs(a.top - c.top) < 3
                     && Math.abs(a.width - c.width) < 3;
-        if (ux > 2 && uy > 2 && !stapel) t.push([sichtbar[i].t, sichtbar[j].t, Math.round(uy)]);
+        if (ux > 2 && uy > 2 && !stapel && !abloesung(sichtbar[i].el, sichtbar[j].el)) t.push([sichtbar[i].t, sichtbar[j].t, Math.round(uy)]);
       }
     const raus = sichtbar.filter(s => s.r.bottom > 1080 || s.r.top < 0
                                    || s.r.left < 0 || s.r.right > 1920)

@@ -64,3 +64,11 @@ python3 scripts/lp/geraden-im-raum/seite.py
   mit `#n` das richtige Vorkommen wählen; Zahlwörter nie als Anker nehmen.
 - **Gesamttest:** G4 nennt absichtlich zweimal dieselbe Gerade (Mia und Noah) — `pruefe_zahlen.py` erwartet darum
   fünf verschiedene ausgeschriebene Geraden.
+
+## Nachtrag 01.01.2027 — NIEDRIG-Befunde der Prüfung
+
+- **Schilder** rückt `entzerren()` nach jedem Zeichnen auseinander; ein Punktschild (`data-pt`) weicht auch den Geraden aus.
+- **Ansicht drehen** (Simulation 3) geht auch durch horizontales Ziehen im Bild (`ziehbar()`, `touch-action:pan-y`).
+- **g und h in den Übungen** stehen als zwei Formeln in `.ue-paar` (`paar()`): nebeneinander, wo Platz ist, sonst untereinander.
+- Übung «Schnittwinkel» erkennt einen auf 2 oder 3 Stellen gerundeten Kosinus.
+- Kontrollclip 1, Frage 4: Richtungsvektor `(12∣5)`, 13 m/s. Gleichungen im Clip: g blau, Parameter und Richtungsvektor orange (`GF()`).

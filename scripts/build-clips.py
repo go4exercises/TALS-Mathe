@@ -24,6 +24,7 @@ Drehbuch-Aufbau: siehe clips/vorlage.json und todo.md.
 
 import argparse
 import glob
+import hashlib
 import json
 import math
 import os
@@ -359,6 +360,32 @@ def formel_js(formel):
             return "Math.%s(%s)" % (n.func.id, ",".join(js(a) for a in n.args))
         raise SystemExit("Formel %r: %s geht im Abspieler nicht" % (formel, type(n).__name__))
     return js(ast.parse(formel, mode="eval"))
+
+
+# Begleiter einer bewegten Linie. Gezeichnet werden sie erst im Abspieler, aus "bewegung".
+BEGLEITER = ("scheitel", "nullstelle", "nullstellen", "yachse", "achse", "marken", "laeufer", "schnitte", "dreieck",
+             "startpunkt", "extrema", "asymptoten", "spiegel", "kreis")
+
+
+def begleiter_an_festen(el):
+    """Begleiter an einer festen Geraden oder Parabel (seit 01.01.2027): Ohne "bewegung" fielen sie still weg.
+    Die feste Linie bleibt, wie sie ist; dazu kommt dieselbe Linie unsichtbar ("dicke": 0) mit einem einzigen
+    Stuetzpunkt, und die traegt die Begleiter. An einer festen Formelkurve geht nur "laeufer", sonst bricht der
+    Bau ab."""
+    for art in ("geraden", "parabeln"):
+        neu = []
+        for g in el.get(art, []):
+            b = [] if g.get("bewegung") else [k for k in BEGLEITER if g.get(k)]
+            neu.append({k: v for k, v in g.items() if k not in b})
+            if b:
+                halt = [0, g["m"], g["q"]] if art == "geraden" else [0, g["a"], g.get("b", 0), g.get("c", 0)]
+                neu.append(dict({k: g[k] for k in b + ["ein", "aus"] if k in g}, bewegung=[halt], normalform=True, dicke=0))
+        if len(neu) > len(el.get(art, [])):
+            el[art] = neu
+    for kv in el.get("kurven", []):
+        b = [k for k in BEGLEITER if kv.get(k) and k != "laeufer"]
+        if b and not kv.get("bewegung") and not kv.get("parameter"):
+            raise SystemExit("kurven: %s an der festen Kurve «%s» braucht eine \"bewegung\"." % (", ".join(b), kv.get("formel", "?")))
 
 
 def graf_svg(el, theme):
@@ -2192,7 +2219,9 @@ seek = function (t) { seekOhneAusweichen(t); ausweichen(); };
 # Bedienleiste und unterem Bildteil, mit eigener Bildlaufleiste, wenn er
 # hoeher wird als der Clip. «Bild zeigen» (.fr-bild) klappt ihn auf die
 # Kopfzeile zusammen (.fr-klein, so hoch wie die Bedienleiste), damit das
-# ganze Bild frei ist; eine Antwort klappt ihn wieder auf. Ab SCHMAL ist
+# ganze Bild frei ist; eine Antwort klappt ihn wieder auf. Nach der Antwort
+# faellt die Kopfzeile weg, und die gesperrten Knoepfe werden flach: So
+# passt die Rueckmeldung meist ohne Rollen (seit 01.01.2027). Ab SCHMAL ist
 # alles wie zuvor — der Knopf steht dann unsichtbar im Kasten.
 #
 # Lage in der breiten Buehne (seit 28.12.2026): Der Kasten steht auf 560 px und
@@ -2203,6 +2232,16 @@ seek = function (t) { seekOhneAusweichen(t); ausweichen(); };
 # der Antwort springt nichts. "kasten": "oben" in der Frage (.fr-oben)
 # stellt ihn breit und flach ueber das Bild — fuer Figuren in Buehnenbreite
 # (Zahlengerade, Sinuskurve), deren linke Haelfte er sonst verdeckt.
+#
+# Bei offener Frage steht der Clip (seit 01.01.2027): Play und Leertaste heben
+# den Kasten hervor, statt an der Frage vorbeizulaufen; nach der Antwort wirken
+# sie wie «Weiter». Spulen schliesst die Frage und laesst den Clip laufen.
+#
+# Klickfragen ohne Maus (seit 01.01.2027): Das Bild ist fokussierbar, Pfeile
+# bewegen ein Fadenkreuz (Umschalt: feiner), Enter oder Leertaste antwortet
+# dort mit derselben Wertung wie ein Tipp. #fr-sag sagt Lage und Rueckmeldung
+# fuer Bildschirmleser an. Wer mit der Tastatur oder mit «Bewegung reduzieren»
+# arbeitet, bekommt auch nach einer richtigen Antwort «Weiter» statt 1.3 s.
 FRAGEN_JS = r'''
 (() => {
   if (location.search.includes('render')) return;
@@ -2247,9 +2286,17 @@ FRAGEN_JS = r'''
     #frage.fr-schmal .fr-bild{display:block;float:right;margin:0 0 6px 10px;min-height:40px;font-size:14px;padding:4px 12px;background:#fff}
     #frage.fr-schmal.fr-klein{overflow:hidden;padding-top:8px;padding-bottom:8px}
     #frage.fr-schmal.fr-klein>:not(.fr-kopf):not(.fr-bild){display:none}
-    #frage.fr-schmal.fr-klein .fr-bild{margin-bottom:0}`;
+    #frage.fr-schmal.fr-klein .fr-bild{margin-bottom:0}
+    #frage.fr-schmal[data-fertig]:not(.fr-klein) .fr-kopf{display:none}
+    #frage.fr-schmal[data-fertig] .fr-knoepfe button{min-height:0;padding:3px 14px}
+    #frage.fr-ruf{box-shadow:0 0 0 7px #fff,0 0 0 15px var(--f2)}
+    #frage.fr-schmal.fr-ruf{box-shadow:inset 0 0 0 5px var(--f2)}
+    .fr-tippbar svg:focus{outline:none} .fr-tippbar svg:focus-visible{outline:5px solid var(--f2);outline-offset:4px}
+    #fr-sag{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`;
   document.head.appendChild(css);
   const box = document.createElement('div'); box.id = 'frage'; stage.appendChild(box);
+  box.setAttribute('role', 'group'); box.setAttribute('aria-labelledby', 'fr-kopf fr-text');
+  const sag = document.createElement('div'); sag.id = 'fr-sag'; sag.setAttribute('aria-live', 'polite'); document.body.appendChild(sag);
   // Schmale Buehne: Kasten in echter Groesse ausserhalb der skalierten Buehne (siehe oben)
   const SCHMAL = 600, rahmen = document.getElementById('wrap');
   const bild = document.createElement('button'); bild.type = 'button'; bild.className = 'fr-bild';
@@ -2263,7 +2310,11 @@ FRAGEN_JS = r'''
     if (!s) klein(false);
     platz();
   };
-  let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false;
+  let letzt = 0, offen = null, tippen = null, stimme = null, sprung = false, kreuz = null;
+  // Bedient gerade jemand mit der Tastatur? Nur die Tasten, mit denen man sich durch eine Frage bewegt
+  let tastatur = false;
+  document.addEventListener('pointerdown', () => { tastatur = false; }, true);
+  const warten = () => tastatur || matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Breite Buehne: so weit nach oben, dass auch die laengste Rueckmeldung samt «Weiter» Platz hat (siehe oben)
   const RAND = 24;
   function platz() {
@@ -2275,6 +2326,7 @@ FRAGEN_JS = r'''
     const r = box.querySelector('.fr-rueck'), kn = box.querySelector('.fr-knoepfe');
     const texte = F.typ === 'klick' ? [...(F.fallen || []).map(f => f.text), F.falsch_text || FALSCH]
       : F.optionen.map((o, j) => j === F.richtig ? '' : (F.rueck || {})[j] || SCHAU);
+    if (warten()) texte.push('✓ ' + (F.typ === 'klick' ? F.richtig_text || 'Getroffen.' : (F.rueck || {})[F.richtig] || 'Richtig.'));
     const ueber = () => {          // px, um die der hoechste Zustand unten uebersteht
       let h = box.offsetHeight;
       if (!fertig) {
@@ -2314,8 +2366,32 @@ FRAGEN_JS = r'''
     document.querySelectorAll('.fr-marke').forEach(m => m.remove());
     document.querySelectorAll('.fr-tippbar').forEach(l => l.classList.remove('fr-tippbar'));
     if (tippen) { stage.removeEventListener('click', tippen); tippen = null; }
+    if (kreuz) { kreuz.ab(); kreuz = null; }
+    sag.textContent = '';
     offen = null;
   }
+  // Fokus auf die erste Antwort: Tab, Enter und Leertaste reichen dann. Ohne Knopf und Zahlfeld auf das Bild
+  // (am Handy nicht: Dort liegt es unter dem Kasten, bis «Bild zeigen» es freigibt)
+  function fokus() {
+    const erst = box.querySelector('.fr-knoepfe button, .fr-eingabe input')
+      || (kreuz && !box.classList.contains('fr-schmal') ? kreuz.svg : null);
+    if (erst) erst.focus({ preventScroll: true });
+  }
+  // Play bei offener Frage: nicht daran vorbeilaufen, sondern auf sie zeigen. Nach der Antwort (false) wie «Weiter».
+  function rufen() {
+    if (box.dataset.fertig) { schliessen(); return false; }
+    klein(false); box.classList.add('fr-ruf'); setTimeout(() => box.classList.remove('fr-ruf'), 700);
+    sag.textContent = 'Zuerst die Frage beantworten.';
+    fokus();
+    return true;
+  }
+  pp.addEventListener('click', e => { if (offen && rufen()) e.stopImmediatePropagation(); }, true);
+  document.addEventListener('keydown', e => {
+    if (/^(Tab|Enter| |Arrow.*)$/.test(e.key || '')) tastatur = true;
+    if (!offen || e.code !== 'Space') return;
+    if (e.target.closest && e.target.closest('input, select, textarea, button, a, summary, .fr-tippbar svg')) return;
+    if (rufen()) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
   function antwort(F, ok, text, schl) {
     const o = offen; erledigt.add(o.i);
     box.dataset.fertig = '1';
@@ -2324,13 +2400,15 @@ FRAGEN_JS = r'''
     const r = box.querySelector('.fr-rueck');
     r.innerHTML = (ok ? '✓ ' : '') + text;
     r.style.color = ok ? 'var(--f3)' : '';
+    sag.textContent = (ok ? 'Richtig. ' : 'Nicht richtig. ') + r.textContent.replace('✓ ', '');
+    if (kreuz) kreuz.weg();
     const schmal = box.classList.contains('fr-schmal');
     klein(false);
     // Schmal und hoeher als der Clip: so weit rollen, dass die Rueckmeldung oben steht — reicht der Platz
     // fuer mehr, bleibt mehr stehen (scrollTop endet von selbst am unteren Anschlag, «Weiter» ist dann im Bild)
     const rollen = () => { if (schmal) box.scrollTop = Math.max(0, r.offsetTop - 10); };
     rollen();
-    if (ok) {                      // richtig: kurz bestaetigen, dann von selbst weiter
+    if (ok && !warten()) {         // richtig: kurz bestaetigen, dann von selbst weiter
       setTimeout(() => { if (offen === o) { schliessen(); weiter(); } }, 1300);
       return;
     }
@@ -2339,10 +2417,10 @@ FRAGEN_JS = r'''
     box.appendChild(w); w.focus({ preventScroll: schmal }); rollen();
   }
   function zeigen(i, F) {
-    offen = { i, t: F.t }; pause(); delete box.dataset.fertig;
+    pause(); offen = { i, t: F.t }; delete box.dataset.fertig;      // erst halten: bei offener Frage wirkt Play nicht
     box.classList.toggle('fr-oben', F.kasten === 'oben');
     box.dataset.frage = i;         // Index der offenen Frage — fuer pruef-fragen.mjs (seit 27.12.2026)
-    box.innerHTML = '<div class="fr-kopf"></div><div class="fr-text"></div>'
+    box.innerHTML = '<div class="fr-kopf" id="fr-kopf"></div><div class="fr-text" id="fr-text"></div>'
       + '<div class="fr-knoepfe"></div><div class="fr-rueck"></div>';
     box.insertBefore(bild, box.firstChild); klein(false); lage(); box.scrollTop = 0;
     box.querySelector('.fr-kopf').textContent = F.kopf || 'Deine Vorhersage';  // "kopf": z. B. «Dein Vorgehen»
@@ -2366,7 +2444,18 @@ FRAGEN_JS = r'''
       L.classList.add('fr-tippbar');
       // Toleranz: eine Zahl (Abstand in Dateneinheiten) oder [dx, dy] je Achse —
       // Letzteres, wenn die Achsen verschiedene Grössen tragen (s und C).
-      const tol = F.toleranz || 0.5;
+      let tol = F.toleranz || 0.5;
+      // Schmale Buehne: Ein Tipp mit dem Finger liegt leicht 10 px daneben, 0.45 Einheiten sind dort nur 7 px
+      // (gemessen bei 390 px Fensterbreite), auf einer gedraengten y-Achse 3 px. Ziel und Fallen reichen dann je
+      // Achse 12 px weit, hoechstens aber das 1.6-Fache der groesseren Toleranz — sonst zaehlte der naechste
+      // Gitterpunkt mit. Nur fuer Tipps, nicht fuer Zahlen und Fadenkreuz (seit 01.01.2027).
+      const genau = tol, fingerbreit = r => {
+        if (!box.classList.contains('fr-schmal')) return genau;
+        const q = r.width / b, jeE = [(b - 2 * rd) / (x1 - x0) * q, (h - 2 * rd) / (y1 - y0) * q];     // px je Einheit
+        const t = [].concat(genau, genau).slice(0, 2), breit = Math.min(12, 1.6 * Math.max(t[0] * jeE[0], t[1] * jeE[1]));
+        const neu = t.map((w, k) => Math.max(w, breit / jeE[k]));
+        return !Array.isArray(genau) && Math.abs(jeE[0] / jeE[1] - 1) < 0.05 ? neu[0] : neu;           // gleiche Teilung: Kreis
+      };
       // Ziel und Fallen sind ein Punkt [x, y] oder eine Strecke [[x1, y1], [x2, y2]] (seit 08.10.2026):
       // Bei einer Strecke zaehlt ihr naechster Punkt — gerechnet in Toleranz-Einheiten, wenn die Achsen
       // verschiedene Toleranzen tragen.
@@ -2377,11 +2466,15 @@ FRAGEN_JS = r'''
         const q = l2 ? Math.max(0, Math.min(1, ((x - ax) / tx_ * dx + (y - ay) / ty_ * dy) / l2)) : 0;
         return [ax + (bx - ax) * q, ay + (by - ay) * q];
       };
-      const nah = (x, y, z) => { z = fuss(x, y, z);
+      // Dritte Form: ein Winkelfeld {"scheitel": [x, y], "von": Grad, "bis": Grad, "radius": r} (seit 01.01.2027,
+      // gleiche Teilung beider Achsen): drin ist der Abstand vom Scheitel in Radien, ausserhalb unendlich.
+      const imFeld = (x, y, { scheitel: [a, c], von, bis, radius }) =>
+        ((Math.atan2(y - c, x - a) * 180 / Math.PI - von) % 360 + 360) % 360 <= bis - von ? Math.hypot(x - a, y - c) / radius : Infinity;
+      const nah = (x, y, z) => { if (z.scheitel) return imFeld(x, y, z) <= 1; z = fuss(x, y, z);
         return Array.isArray(tol) ? Math.abs(x - z[0]) <= tol[0] && Math.abs(y - z[1]) <= tol[1]
                                   : Math.hypot(x - z[0], y - z[1]) <= tol; };
       // Wie weit weg, in Toleranzen — liegt ein Tipp in zwei Fallen, gewinnt die naechste (seit 08.10.2026)
-      const weit = (x, y, z) => { z = fuss(x, y, z);
+      const weit = (x, y, z) => { if (z.scheitel) return imFeld(x, y, z); z = fuss(x, y, z);
         return Array.isArray(tol) ? Math.max(Math.abs(x - z[0]) / tol[0], Math.abs(y - z[1]) / tol[1])
                                   : Math.hypot(x - z[0], y - z[1]) / tol; };
       const px = (x, y) => [rd + (x - x0) / (x1 - x0) * (b - 2 * rd), h - rd - (y - y0) / (y1 - y0) * (h - 2 * rd)];
@@ -2395,7 +2488,12 @@ FRAGEN_JS = r'''
         let fk = -1;
         (F.fallen || []).forEach((f, k) => { if (nah(x, y, f.bei) && (fk < 0 || weit(x, y, f.bei) < weit(x, y, F.fallen[fk].bei))) fk = k; });
         if (nah(x, y, F.ziel) && !(fk >= 0 && weit(x, y, F.fallen[fk].bei) < weit(x, y, F.ziel))) return antwort(F, true, F.richtig_text || 'Getroffen.', 'ok');
-        if (Array.isArray(F.ziel[0])) {        // Strecke als Ziel: grün nachgezogen
+        if (F.ziel.scheitel) {                 // Winkelfeld als Ziel: grün gefüllt
+          const { scheitel: [a, c], von, bis, radius } = F.ziel, l = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+          l.setAttribute('points', [[a, c], ...Array.from({ length: 31 }, (_, i) => { const w = (von + (bis - von) * i / 30) * Math.PI / 180;
+            return [a + radius * Math.cos(w), c + radius * Math.sin(w)]; })].map(q => px(...q).join(',')).join(' '));
+          l.setAttribute('class', 'fr-marke'); l.setAttribute('fill', 'var(--f3)'); l.setAttribute('fill-opacity', '.3'); svg.appendChild(l);
+        } else if (Array.isArray(F.ziel[0])) { // Strecke als Ziel: grün nachgezogen
           const [a, e] = [px(...F.ziel[0]), px(...F.ziel[1])], l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
           l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', e[0]); l.setAttribute('y2', e[1]);
           l.setAttribute('class', 'fr-marke'); l.setAttribute('stroke', 'var(--f3)'); l.setAttribute('stroke-width', 14);
@@ -2411,9 +2509,12 @@ FRAGEN_JS = r'''
         const r = svg.getBoundingClientRect();
         if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) return;
         const sx = (ev.clientX - r.left) / r.width * b, sy = (ev.clientY - r.top) / r.height * h;
+        tol = fingerbreit(r);
         pruefePunkt(x0 + (sx - rd) / (b - 2 * rd) * (x1 - x0), y0 + (h - rd - sy) / (h - 2 * rd) * (y1 - y0));
+        tol = genau;
       };
       stage.addEventListener('click', tippen);
+      kreuz = fadenkreuz(svg, fe, F, px, pruefePunkt, (x, y) => nah(x, y, F.ziel));
       kn.innerHTML = '<span style="font-size:30px;color:var(--f2)">👉 Tipp ins Bild' + (box.classList.contains('fr-schmal') ? ': zuerst «Bild zeigen».' : F.kasten === 'oben' ? ' unten.' : ' rechts.') + '</span>';
       // Ohne Zeigegeraet: dieselbe Antwort als zwei Zahlen ("eingabe": [Name x, Name y])
       if (F.eingabe) {
@@ -2433,11 +2534,51 @@ FRAGEN_JS = r'''
         kn.appendChild(f);
       }
     }
-    box.style.display = 'block'; platz();
-    // Fokus auf die erste Antwort: Tab, Enter und Leertaste reichen dann
-    const erst = box.querySelector('.fr-knoepfe button, .fr-eingabe input');
-    if (erst) erst.focus({ preventScroll: true });
+    box.style.display = 'block'; platz(); fokus();
     vorlesen((F.ton || {}).frage);
+  }
+  // Klickfrage ohne Maus: Bild mit Fokus, Pfeiltasten bewegen das Fadenkreuz im Raster der Achsen (rund 20 bis 50
+  // Schritte je Achse, bei zehn Einheiten also halbe), mit Umschalt ein Fuenftel davon, Enter oder Leertaste antwortet.
+  // Gezeigt wird es erst bei Tastaturbedienung — beim Tippen stoert es nur.
+  function fadenkreuz(svg, [x0, x1, y0, y1, b, h, rd], F, px, pruefePunkt, trifft) {
+    const schritt = w => { const z = Math.pow(10, Math.floor(Math.log10(w / 20))), q = w / 20 / z; return z * (q >= 5 ? 5 : q >= 2.5 ? 2.5 : 1); };
+    const s = [schritt(x1 - x0), schritt(y1 - y0)], grenzen = [[x0, x1], [y0, y1]], namen = F.eingabe || ['horizontal', 'vertikal'];
+    const stelle = (...q) => q.map((q, k) => Math.round((grenzen[k][0] + (grenzen[k][1] - grenzen[k][0]) * q) / s[k]) * s[k]);
+    let ort = stelle(0.5, 0.5);                               // Start in der Mitte, ausser dort liegt das Ziel
+    if (trifft(...ort)) ort = stelle(0.3, 0.85);
+    const zahl = w => { const r = String(Math.round(w * 100) / 100); return r === '-0' ? '0' : r.replace('-', '\u2212'); };
+    let g = null;
+    const weg = () => { if (g) g.remove(); g = null; };
+    const zeichnen = () => {
+      const [X, Y] = px(...ort), q = 'M' + X + ' ' + rd + 'V' + (h - rd) + 'M' + rd + ' ' + Y + 'H' + (b - rd);
+      weg(); g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'fr-kreuz'); g.setAttribute('aria-hidden', 'true');
+      g.innerHTML = '<path d="' + q + '" stroke="#fff" stroke-opacity=".8" stroke-width="7"/><path d="' + q + '" stroke="var(--f2)" stroke-width="2.5"/>'
+        + '<circle cx="' + X + '" cy="' + Y + '" r="13" fill="none" stroke="#fff" stroke-width="9"/><circle cx="' + X + '" cy="' + Y + '" r="13" fill="none" stroke="var(--f2)" stroke-width="4"/>';
+      svg.appendChild(g);
+      if (box.classList.contains('fr-schmal')) klein(true);
+      const hinweis = box.querySelector('.fr-knoepfe > span'); if (hinweis) hinweis.textContent = 'Pfeiltasten bewegen das Fadenkreuz, Enter antwortet.';
+      sag.textContent = namen.map((n, k) => n + (F.eingabe ? ' = ' : ' ') + zahl(ort[k])).join(', ');
+    };
+    const taste = e => {
+      if (!offen || box.dataset.fertig || e.ctrlKey || e.altKey || e.metaKey) return;
+      const k = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowDown: [1, -1], ArrowUp: [1, 1] }[e.key];
+      if (!k && e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault(); e.stopPropagation();                 // sonst spult der Pfeil den Clip
+      if (!k) { if (g) pruefePunkt(ort[0], ort[1]); else zeichnen(); return; }
+      if (g) {
+        const w = ort[k[0]] + k[1] * s[k[0]] / (e.shiftKey ? 5 : 1), [a, z] = grenzen[k[0]];
+        ort[k[0]] = Math.max(a, Math.min(z, Math.round(w * 1e9) / 1e9));
+      }
+      zeichnen();
+    };
+    const da = () => { if (tastatur && !box.dataset.fertig) zeichnen(); };
+    svg.setAttribute('tabindex', '0'); svg.setAttribute('role', 'application');
+    svg.setAttribute('aria-label', 'Bild zur Frage. Pfeiltasten bewegen das Fadenkreuz, mit der Umschalttaste feiner, Enter antwortet an dieser Stelle.');
+    svg.addEventListener('keydown', taste); svg.addEventListener('focus', da); svg.addEventListener('blur', weg);
+    return { svg, weg, ab: () => {
+      weg(); ['tabindex', 'role', 'aria-label'].forEach(n => svg.removeAttribute(n));
+      svg.removeEventListener('keydown', taste); svg.removeEventListener('focus', da); svg.removeEventListener('blur', weg);
+    } };
   }
   // Spulen wird ausdruecklich erkannt: Pfeiltasten und ein Klick auf die
   // Zeitleiste setzen ein Zeichen, das das naechste Bild auswertet. Ein
@@ -2463,8 +2604,16 @@ FRAGEN_JS = r'''
     if (sprung) {
       // gespult: eine uebersprungene Frage wird nicht gestellt, eine
       // beantwortete kommt nicht wieder — ausser zurueck an den Anfang
+      // Die offene Frage schliesst, und der Clip laeuft weiter (angehalten hat ihn die Frage); ein Klick dicht
+      // neben ihre Stelle (bis 1 s) laesst sie stehen
       sprung = false;
-      if (FRAGEN.length && t < Math.min(...FRAGEN.map(F => F.t))) { schliessen(); erledigt.clear(); }
+      const vorn = FRAGEN.length && t < Math.min(...FRAGEN.map(F => F.t)), war = offen;
+      if (war && !vorn && Math.abs(t - war.t) <= 1.0) { t = war.t; zurueck(t); vorFragen(t); }
+      else {
+        if (war || vorn) schliessen();
+        if (vorn) erledigt.clear();
+        if (war) weiter();
+      }
     } else if (!offen && pp.textContent === 'Pause') {
       // gewoehnliches Abspielen, auch wenn ein Bild weit springt: die erste
       // ueberschrittene Frage wird gestellt, der Clip geht an ihre Stelle zurueck
@@ -2510,6 +2659,34 @@ def fragen_texte(F):
 
 def fragen_tondatei(dateiname, i, schluessel):
     return "%s-f%d-%s.mp3" % (dateiname, i, schluessel)
+
+
+# Womit wurde zuletzt vertont? (seit 01.01.2027) clips/ton/texte.json haelt je Clip die Kennungen der
+# gesprochenen Texte: "szenen" der Reihe nach, "fragen" nach Dateiteil («f0-r1»). Geschrieben wird sie von den
+# beiden Ton-Skripten, verglichen hier bei jedem Bau. Ein Clip ohne Eintrag gibt keine Meldung.
+def kennung(text):
+    return hashlib.sha1((text or "").strip().encode("utf-8")).hexdigest()[:10]
+
+
+def ton_stand():
+    try:
+        return json.load(open(os.path.join(CLIPS, "ton", "texte.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def ton_geaendert(dreh, stand):
+    """Was seit der letzten Vertonung neuen Text hat: (Szenen ab 1, Fragetoene wie «2:r1»). Steht die Szenenzahl
+    nicht mehr, sind es alle Szenen."""
+    alt = stand.get(dreh["dateiname"], {})
+    neu = [kennung(sz.get("sprecher")) for sz in dreh["szenen"]]
+    szenen = alt.get("szenen", neu)
+    gleich = len(szenen) == len(neu)
+    fragen = alt.get("fragen", {})
+    return ([i + 1 for i, k in enumerate(neu) if not gleich or k != szenen[i]],
+            ["%d:%s" % (i + 1, schl) for i, F in enumerate(dreh.get("fragen", []))
+             for schl, _, text in fragen_texte(F)
+             if "f%d-%s" % (i, schl) in fragen and fragen["f%d-%s" % (i, schl)] != kennung(text)])
 
 
 def element_html(el, theme):
@@ -2662,6 +2839,7 @@ def schriften_einbetten():
 
 def bauen(quelle, eigenstaendig=False):
     dreh = json.load(open(quelle, encoding="utf-8"))
+    sz_neu, fr_neu = ton_geaendert(dreh, ton_stand()) if dreh.get("dateiname") else ([], [])
     global LATEX
     LATEX = bool(dreh.get("latex", True))
     theme_name = dreh.get("theme", STD["theme"])
@@ -2792,6 +2970,8 @@ def bauen(quelle, eigenstaendig=False):
 
         y = sz.get("oben", oben)
         for i, el in enumerate(sz.get("elemente", [])):
+            if el.get("typ") == "graf":
+                begleiter_an_festen(el)
             klassen, stil, inhalt = element_html(el, theme)
             ein = start + p["eintritte"][i]
             h = el.get("halten")
@@ -2818,6 +2998,10 @@ def bauen(quelle, eigenstaendig=False):
                 klassen.append("mitte")
                 rand = (1920 - breite) // 2 if TEXTBREITE_BEGRENZEN else 0
                 stil.insert(0, "left:%dpx;right:%dpx;text-align:center" % (rand, rand))
+                # Eine Liste steht als Block in der Mitte, ihre Zeilen linksbuendig (seit 01.01.2027) — ohne das
+                # klebte sie mit den Nummern am linken Rand. Mit "x" steht sie, wo das Drehbuch sie setzt.
+                if el.get("typ") == "liste":
+                    stil.append("width:fit-content;max-width:%dpx;margin:0 auto;text-align:left" % breite)
             else:
                 stil.insert(0, "left:%dpx" % el.get("x", links))
                 if (TEXTBREITE_BEGRENZEN and "breite" not in el
@@ -2976,6 +3160,13 @@ def bauen(quelle, eigenstaendig=False):
     for i, p in enumerate(plan, 1):
         print(f"  {i:2d}  {p['start']:6.1f}–{p['start']+p['dauer']:6.1f}s  "
               f"{p['sz'].get('name','')}")
+    if os.path.exists(tonpfad):
+        if sz_neu:
+            print("  [WARN] neuer Sprechertext, noch nicht gesprochen: build-clip-ton.py %s --szenen %s"
+                  % (name, ",".join(map(str, sz_neu))))
+        if fr_neu:
+            print("  [WARN] neuer Fragetext, noch nicht gesprochen: build-clip-fragen-ton.py %s --fragen %s"
+                  % (name, ",".join(fr_neu)))
 
     # Sprechertexte als Skript herausschreiben — Grundlage für die Vertonung
     if sprecher:
@@ -2990,7 +3181,7 @@ def bauen(quelle, eigenstaendig=False):
 
 
 VORLAGE = r"""<!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>{titel}</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{titel}</title><style>
 {fonts}
 :root{{--papier:{papier};--tinte:{tinte};--blau:{blau};--rot:{rot};--gruen:{gruen};--gold:{gold};{didaktik}}}
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -3108,6 +3299,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({{
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }}));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {{
+  if (el.hasAttribute('aria-hidden') !== aus) {{ if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }}
+}};
 function seek(t)  {{
   for (const L of layers) {{
     const pi = ease(cl((t - L.at) / IN));
@@ -3118,11 +3314,13 @@ function seek(t)  {{
     else if (L.anim === 'wipe') {{ tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }}
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }}
   for (const Z of zteile) {{
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }}
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }}

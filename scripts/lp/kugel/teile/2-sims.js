@@ -2,6 +2,15 @@
   function regler(fig, namen){ var R = {}; namen.forEach(function(p){ R[p] = fig.querySelector('[data-p=' + p + ']'); }); return R; }
   function werte(fig, o){ for (var p in o){ var e = fig.querySelector('[data-v=' + p + ']'); if (e) e.textContent = o[p]; } }
   var PI = Math.PI;
+  /* Die Live-Zeile wird beim Ziehen nie wieder niedriger: Sonst springen die Regler darunter am Handy bei jedem anderen
+     Umbruch. Neu gemessen wird, wenn sich die Breite ändert und wenn die Schriften geladen sind. */
+  function ruhig(formel){
+    if (formel.__breite !== formel.clientWidth){ formel.__breite = formel.clientWidth; formel.__hoch = 0; formel.style.minHeight = ''; }
+    if (formel.offsetHeight > formel.__hoch){ formel.__hoch = formel.offsetHeight; formel.style.minHeight = formel.__hoch + 'px'; }
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
+    document.querySelectorAll('.sim-formel').forEach(function(f){ f.__breite = null; ruhig(f); });
+  });
   /* Live-Zeile: nb() hält ein Stück zusammen; zwischen zwei Stücken darf die Zeile umbrechen (am Handy fasst der
      Kasten rund 30 Zeichen). */
   function nb(x){ return '<span class="nb">' + x + '</span>'; }
@@ -16,6 +25,9 @@
   /* Rotationskörper in der Ansicht von schräg oben (Blickhöhe EL): Ein waagrechter Kreis mit Radius q in der Höhe z
      wird zur Ellipse mit der Mitte (0 | z · cos EL) und den Halbachsen q und q · sin EL; der Umriss einer Kugel
      bleibt ein Kreis. O(cx, by, k) rechnet (x, v) in cm in Bildpunkte um. */
+  /* Massstab (Bildpunkte je cm) für Kugeln bis 6.5 cm: voll bei r = 6.5, kleinere Kugeln sind vergrössert gezeichnet,
+     bleiben im Bild aber kleiner als grosse. Mit festem Massstab lägen die Beschriftungen bei r = 2 aufeinander. */
+  function massstab(voll, r){ return voll * (0.55 * 6.5 / r + 0.45); }
   function Ort(cx, by, k){ return function(q){ return [cx + k * q[0], by + k * q[1]]; }; }
   function kreisE(z, q, se, ce, w0, w1){ return ell(0, z * ce, q, q * se, w0, w1, 48); }
 
@@ -26,7 +38,7 @@
   (function(){
     var fig = document.getElementById('sim1'); if (!fig) return;
     var W = 560, H = 442, B = flach(fig.querySelector('svg'), W, H), formel = fig.querySelector('.sim-formel'), R = regler(fig, ['r', 'h']);
-    var EL = 20, SE = Math.sin(rad(EL)), CE = Math.cos(rad(EL)), K = 17, KD = 11, merk = { unten: false, oben: false };
+    var EL = 20, SE = Math.sin(rad(EL)), CE = Math.cos(rad(EL)), merk = { unten: false, oben: false };
     function zust(){
       var r = +R.r.value; R.h.max = r; if (+R.h.value > r) R.h.value = r;
       var h = +R.h.value;
@@ -36,7 +48,7 @@
     }
     function zeichnen(){
       var s = zust(); pr();
-      var r = s.r, h = s.h, a = s.a, by = 258, L = Ort(150, by, K), Z = Ort(410, by, K), m = function(O, pts){ return pts.map(O); };
+      var r = s.r, h = s.h, a = s.a, by = 258, K = massstab(17, r), KD = massstab(11, r), L = Ort(150, by, K), Z = Ort(410, by, K), m = function(O, pts){ return pts.map(O); };
       B.leer();
       B.text([150, 420], 'Halbkugel', '', 'middle'); B.text([410, 420], 'Zylinder ohne Kegel', '', 'middle');
       // Halbkugel: Umriss (Halbkreis und vordere Hälfte der Grundellipse), hintere Hälfte gestrichelt
@@ -59,7 +71,7 @@
       var F2 = Z([0, h * CE]), P2 = Z([r, h * CE]), I2 = Z([-h, h * CE]);
       B.linie(F2, P2, 'rk-r'); B.text([(F2[0] + P2[0]) / 2, F2[1]], 'r', 'rk-blau rk-var', 'middle', 0, -7);
       if (h > 0){ B.linie(F2, I2, 'rk-h'); B.text([(F2[0] + I2[0]) / 2, F2[1]], 'h', 'rk-gruen rk-var', 'middle', 0, -7); }
-      var q0 = Z([r + 0.8, 0]), q1 = Z([r + 0.8, h * CE]);
+      var q0 = Z([r + 14 / K, 0]), q1 = Z([r + 14 / K, h * CE]);
       if (h > 0){ B.linie(q0, q1, 'rk-h'); B.text([q0[0], (q0[1] + q1[1]) / 2], 'h', 'rk-gruen rk-var', 'start', 7, 5); }
       // die zwei Schnittflächen von oben gesehen, im selben Massstab
       B.text([280, 194], 'Die Schnittflächen von oben:', '', 'middle');
@@ -72,6 +84,7 @@
         nb('Ring: π · ' + RB + '² − π · ' + HG + '²') + ' ' + nb('= ' + lv(sim, 'A', 'π · ' + fz(s.q, 4) + ' cm²')) + ' ' + nb(lv(sim, 'A', pim(s.q) + ' cm²')) + '<br>' +
         nb('Kugel: V = ' + D43 + ' · π · ' + RB + '³') + ' ' + nb(lv(sim, 'VK', pim(4 / 3 * r * r * r) + ' cm³')) + '<br>' +
         nb('Zylinder um die ganze Kugel:') + ' ' + nb('2 · π · ' + RB + '³ ' + lv(sim, 'VZ', pim(2 * r * r * r) + ' cm³'));
+      ruhig(formel);
     }
     var sim = { zustand: zust, zeichnen: zeichnen, aufraeumen: function(){ merk.unten = merk.oben = false; R.h.max = R.r.value; R.h.value = R.h.defaultValue; }, danach: 'dem Kontrollclip' };
     var pr = function(){};
@@ -135,6 +148,7 @@
         (s.zyl ? nb('Zylinder: Mantel = 2 · π · ' + RB + ' · ' + '<span class="tx-gruen">2r</span>') + ' ' + nb(lv(sim, 'M', pim(4 * r * r) + ' cm²')) + '<br>' +
                  nb('V = π · ' + RB + '² · ' + '<span class="tx-gruen">2r</span>') + ' ' + nb(lv(sim, 'V', pim(2 * r * r * r) + ' cm³'))
                : nb('Zylinder: ausgeblendet'));
+      ruhig(formel);
     }
     var sim = { zustand: zust, zeichnen: zeichnen, aufraeumen: function(){ merk.lo = merk.hi = null; }, danach: 'dem Kontrollclip' };
     var pr = function(){};
@@ -170,7 +184,7 @@
   (function(){
     var fig = document.getElementById('sim3'); if (!fig) return;
     var W = 440, H = 330, B = flach(fig.querySelector('svg'), W, H), formel = fig.querySelector('.sim-formel'), R = regler(fig, ['r', 'h', 'teil', 'dreieck']);
-    var K = 20, merk = { unten: false, oben: false };
+    var merk = { unten: false, oben: false };
     function zust(){
       var r = +R.r.value; R.h.max = 2 * r; if (+R.h.value > 2 * r) R.h.value = 2 * r;
       var h = +R.h.value;
@@ -180,7 +194,7 @@
     }
     function zeichnen(){
       var s = zust(); pr();
-      var r = s.r, h = s.h, a = s.a, O = Ort(230, 165, K), m = function(pts){ return pts.map(O); };
+      var r = s.r, h = s.h, a = s.a, K = massstab(20, r), O = Ort(230, 165, K), m = function(pts){ return pts.map(O); };
       var zs = r - h, phi = Math.acos(Math.max(-1, Math.min(1, zs / r))) * 180 / PI;   // halber Öffnungswinkel am Mittelpunkt
       B.leer();
       B.kreis(O([0, 0]), r * K, 'kg-umriss');
@@ -213,6 +227,7 @@
         nb('Kappe: A = 2 · π · ' + RB + ' · ' + HG) + ' ' + nb(lv(sim, 'A', pim(2 * r * h) + ' cm²')) + '<br>' +
         nb('Segment: V = ' + D13 + ' · π · ' + HG + '² · (3' + RB + ' − ' + HG + ')') + ' ' + nb(lv(sim, 'Vseg', pim(h * h * (3 * r - h) / 3) + ' cm³')) + '<br>' +
         nb('Sektor: V = ' + D23 + ' · π · ' + RB + '² · ' + HG) + ' ' + nb(lv(sim, 'Vsek', pim(2 * r * r * h / 3) + ' cm³'));
+      ruhig(formel);
     }
     var sim = { zustand: zust, zeichnen: zeichnen, aufraeumen: function(){ merk.unten = merk.oben = false; R.h.max = 2 * R.r.value; R.h.value = R.h.defaultValue; }, danach: 'dem Kontrollclip' };
     var pr = function(){};
@@ -297,6 +312,7 @@
         nb('Kegel ' + lv(sim, 'V', pim(r2 * h / 3) + ' cm³')) + ' &nbsp; ' + nb('Halbkugel ' + lv(sim, 'V', pim(2 / 3 * r3) + ' cm³')) + '<br>' +
         nb('O = Kegelmantel + Halbkugelfläche');
       formel.innerHTML = zeile;
+      ruhig(formel);
     }
     var sim = { zustand: zust, zeichnen: zeichnen, aufraeumen: function(){ merk.auf = merk.zu = false; }, danach: 'dem Kontrollclip' };
     var pr = function(){};
@@ -359,6 +375,7 @@
         nb('O ' + lv(sim, 'gr', pim(4 * r2 * r2) + ' cm²')) + ' &nbsp; ' + nb('V ' + lv(sim, 'gr', pim(4 / 3 * r2 * r2 * r2) + ' cm³')) + ' &nbsp; ' + nb('m ' + lv(sim, 'gr', '≈ ' + gramm(s.rho * V2))) + '<br>' +
         nb('Oberflächen: k² = ' + lv(sim, 'f', fz(s.k * s.k, 4))) + ' &nbsp; ' + nb('Volumen, Massen: k³ = ' + lv(sim, 'f', fz(s.k * s.k * s.k, 6))) + '<br>' +
         nb(NAME[s.stoff] + ': ρ = ' + s.rho + ' g/cm³');
+      ruhig(formel);
     }
     var sim = { zustand: zust, zeichnen: zeichnen, aufraeumen: function(){ merk.lo = merk.hi = null; }, danach: 'dem Kontrollclip' };
     var pr = function(){};

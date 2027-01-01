@@ -429,6 +429,7 @@ k4 = kapitel(4, 'plausibel', 'Plausibilität prüfen', 40,
 PDF = '../downloads/leitprogramme/geometrie-grundlagen/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-gf">GF 5.1 · Kapitel 1–4</span><span class="zeit">≈ 30 min · 25 Punkte</span></div>

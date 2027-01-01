@@ -7,11 +7,11 @@
 // 2. Sperrliste: 20 000 Würfe je Übungstyp über «Neue Zahlen», also auf dem Weg der Seite. Geprüft wird NICHT gegen
 //    die Liste FEST der Seite, sondern
 //      a) gegen GESTELLT unten — eine zweite, von Hand nach den Quellen geführte Aufstellung aller festen Aufgaben
-//         (Seite, zehn Clips, Rechnerclip, Leistenziele, Gesamttest) als mathematische Objekte. Verglichen wird, was
+//         (Seite, zehn Clips, Leistenziele, Gesamttest, Themenseite g3-1 samt ihren Clips) als mathematische Objekte. Verglichen wird, was
 //         der Wurf IST (aus seinen rohen Feldern a, u, v, p, q, m, b … hier neu ausgerechnet), nicht sein Schlüssel:
 //         Funktion ausmultipliziert; quadratische Gleichung auf «x² + p·x + q = 0» gebracht.
 //      b) gegen die Texte: Jeder Term, der im Aufgabentext eines Wurfs steht, wird wörtlich in der gebauten Seite
-//         (ohne Skripte), den Drehbüchern clips/g3-1-lp-*.json, dem Rechnerclip und den beiden .tex gesucht.
+//         (ohne Skripte), der Themenseite, den Drehbüchern clips/g3-1-*.json und den beiden .tex gesucht.
 //    Dazu: jeder Wurf trägt einen Schlüssel; je Typ mindestens 20 verschiedene Aufgaben; nie zweimal dieselbe in Folge.
 // Braucht einen laufenden Server im Repo-Root (python3 -m http.server 8946). Exit 1 bei Fehlern.
 import { chromium } from 'playwright';
@@ -55,6 +55,10 @@ const GESTELLT = {
     [0, -0.5, 1], [0, 15, 120], [0, -3, 1800], [0, -2, 7], [0, 3, -5], [0, -1, 7], [0, -2, 0], [0, 0.1, 15], [0, 0.25, 0], [0, 5, -8], [0, 2, 7],
     // Gesamttest
     [2, -3, -4], [0, 4, 20], [1, 0, -6], [0.5, 4, 6], [1, -2, 0], [0, 1, 4], [0, 25, 50], [0, -50, 350],
+    // Themenseite g3-1: Beispiele, Animationen, Mini-Checks, Aufgaben A1 bis A7, Clips der Seite (Stand 01.01.2027)
+    [0, 3, 0], [5, 0, 0], [1, 0, 0], [0, 2, 1], [0, 3, -1], [0, 2, -6], [1, 0, -4], [0, 2, -4], [1, -2, -1], [0, -1, 5], [0, 1, 1], [1, 0, -1],
+    [0, 2, -1], [0, 1, 6], [1, -1, -2], [1, -1, -6], [1, -4, 3],
+    [0, -3, 5], [1, 0, -7], [0, -2, 8], [0, 1, 2], [0, -8, 200], [0, 5, 10], [0, 2, 25],
   ],
   gleichungen: [   // [links, rechts], je [a, b, c]
     [[1, -2, -3], [0, 0, 5]], [[1, 0, 0], [0, 2, 3]], [[1, 0, 0], [0, 2, 8]],                 // Clip 4 und Kontrolle
@@ -67,15 +71,19 @@ const GESTELLT = {
     [[1, 3, 0], [0, 0, 10]], [[1, -4, 3], [0, 0, 3]], [[1, -4, 3], [0, 0, -1]], [[1, -4, 3], [0, 0, -2]],   // Festhalten 4, Aufgabe 4b
     [[1, 1, 0], [0, 0, 6]], [[1, 0, -3], [0, -2, 0]], [[1, 0, 2], [0, 2, 1]],                 // Aufgaben 4c, 5b, 5d
     [[0.5, 4, 6], [0, 0, 6]], [[0.5, 4, 6], [0, 0, -2]], [[1, -2, 0], [0, 1, 4]],             // Gesamttest G5, G6
+    [[1, 0, -4], [0, 0, 5]], [[1, 0, -4], [0, 0, -4]], [[1, 0, -4], [0, 0, -5]], [[1, 0, -1], [0, 1, 1]], [[1, 0, 0], [0, 1, 6]],   // Themenseite
   ],
   paare: [
     [[-4, 60], [6, 10]], [[0.5, 1], [-1, 4]], [[2, -2], [-1, 10]], [[1, 30], [4, 0]],        // Clips
     [[3, -5], [-1, 7]], [[0.1, 15], [0.25, 0]], [[5, -8], [2, 7]],                            // Aufgaben 5a, 5c, 5d-Umfeld
     [[25, 50], [-50, 350]],                                                                   // Gesamttest G7
+    [[2, -4], [-1, 5]], [[1, 2], [-2, 8]], [[5, 10], [2, 25]], [[2, -1], [-1, 5]],            // Themenseite: Beispiel 1, A5, A7, Clip
   ],
-  defmengen: [['wurzel', -2], ['bruch', 1], ['bruch', -2], ['wurzel', 3], ['bruch', 4], ['wurzel', -1], ['bruchwurzel', 5], ['bruch', 3], ['wurzelminus', 4]],
+  defmengen: [['wurzel', -2], ['bruch', 1], ['bruch', -2], ['wurzel', 3], ['bruch', 4], ['wurzel', -1], ['bruchwurzel', 5], ['bruch', 3], ['wurzelminus', 4],
+    ['bruch', 0], ['wurzel', 0], ['bruch', 2], ['wurzel', -5], ['bruchwurzel', 0]],            // Themenseite: Theorie, Mini-Check, A2
   tabellen: [[[1, 2, 2, 3], [4, 5, 7, 8]], [[-2, -1, 1, 2], [4, 1, 1, 4]], [[1, 2, 3, 4], [2, 2, 2, 2]], [[0, 1, 1, 4], [0, 1, -1, 2]],
-             [[-1, 0, 1, 2], [3, 0, 3, 12]], [[-1, 0, 2, 3], [6, 2, 2, 6]]],
+             [[-1, 0, 1, 2], [3, 0, 3, 12]], [[-1, 0, 2, 3], [6, 2, 2, 6]],
+             [[0, 1, 2, 3], [0, 5, 20, 45]], [[0, 1, 2, 3], [0, 1, 4, 9]]],                   // Themenseite
   quadrate: [[1, 2], [2, 3], [1, 3]],
 };
 const rund = n => { const r = Math.round(n * 10000) / 10000; return Object.is(r, -0) ? 0 : r; };
@@ -117,6 +125,7 @@ function treffer(typ, A) {
 function norm(s) {
   s = s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ');
   s = s.replace(/[−–]/g, '-').replace(/·/g, '*').replace(/\\cdot/g, '*').replace(/²/g, '^2');
+  s = s.replace(/(\d)\s*\*\s*(?=[a-z])/g, '$1');                         // «2 · x» der Themenseite = «2x»
   s = s.replace(/\\(left|right|displaystyle|quad|qquad)\b/g, '').replace(/\\[,;!]/g, '');
   let alt;
   do { alt = s; s = s.replace(/\\(f[a-e]|textcolor\{[^{}]*\}|phantom)\s*\{([^{}]*)\}/g, '$2'); } while (s !== alt);
@@ -125,11 +134,12 @@ function norm(s) {
 }
 function festeTexte() {
   const teile = [];
-  const html = fs.readFileSync(path.join(WURZEL, 'leitprogramme/funktionen-grundlagen.html'), 'utf8')
-    .replace(/<script[\s\S]*?<\/script>/g, '\n').replace(/<style[\s\S]*?<\/style>/g, '\n').replace(/<!--[\s\S]*?-->/g, '\n');
-  html.split(/<\/?(?:p|li|div|tr|td|th|section|details|summary|h\d|figure|figcaption|button|table|ul|ol|span)\b[^>]*>/).forEach(t => teile.push(['Seite', t]));
+  for (const [name, datei] of [['Seite', 'leitprogramme/funktionen-grundlagen.html'], ['Themenseite', 'grundlagen/g3-1-grundlagen.html']])
+    fs.readFileSync(path.join(WURZEL, datei), 'utf8')
+    .replace(/<script[\s\S]*?<\/script>/g, '\n').replace(/<style[\s\S]*?<\/style>/g, '\n').replace(/<!--[\s\S]*?-->/g, '\n')
+    .split(/<\/?(?:p|li|div|tr|td|th|section|details|summary|h\d|figure|figcaption|button|table|ul|ol|span)\b[^>]*>/).forEach(t => teile.push([name, t]));
   const sammeln = (q, o) => { if (typeof o === 'string') teile.push([q, o]); else if (o && typeof o === 'object') Object.values(o).forEach(v => sammeln(q, v)); };
-  fs.readdirSync(path.join(WURZEL, 'clips')).filter(f => /^g3-1-lp-.*\.json$/.test(f) || f === 'g3-1-ti30x-wertetabelle.json')
+  fs.readdirSync(path.join(WURZEL, 'clips')).filter(f => /^g3-1-.*\.json$/.test(f))
     .forEach(f => sammeln('Clip ' + f.replace(/^g3-1-(lp-)?|\.json$/g, ''), JSON.parse(fs.readFileSync(path.join(WURZEL, 'clips', f), 'utf8'))));
   for (const f of ['gesamttest.tex', 'bewertungspaket.tex'])
     fs.readFileSync(path.join(WURZEL, 'downloads/leitprogramme/funktionen-grundlagen', f), 'utf8').split('\n').filter(z => !/^\s*%/.test(z)).forEach(t => teile.push([f, t]));

@@ -91,6 +91,12 @@
      Eine Aufgabe nach der anderen; ✓ sobald der Zustand stimmt. «überspringen» geht immer.
      aufl: Antwort auf eine Frage der Aufgabe, erscheint nach dem ✓. verb: Grössen, die die Live-Zeile bis zum ✓
      als «?» zeigt (sim.verb). */
+  /* Satzzeichen nach einer Formel nicht allein auf die nächste Zeile: bei langen Formeln (am Handy ein eigener Block) in
+     die Formel hinein wie in seite.py, bei kurzen mit ihr zusammenhalten. */
+  function satz(t){
+    return t.replace(/\(?\\\(((?:(?!\\\)).)+)\\\)([.,;:]|\)[.,;:]?)/g, function(g, f, z){
+      return f.length >= 38 && g.charAt(1) === '(' && /^[.,;]$/.test(z) ? '\\(' + f + z + '\\)' : '<span class="nb">' + g + '</span>'; });
+  }
   function Leiste(fig, aufgaben, sim){
     var box = fig.querySelector('.leiste'); if (!box) return function(){};
     var n = aufgaben.length, i = 0, erledigt = {};
@@ -100,7 +106,7 @@
     sim.verb = {};
     function anzahl(){ var k = 0; for (var j = 0; j < n; j++) if (erledigt[j]) k++; return k; }
     function offen(ab){ for (var j = ab; j < n; j++) if (!erledigt[j]) return j; return n; }
-    function text(){ tx_.innerHTML = aufgaben[i].text + (erledigt[i] && aufgaben[i].aufl ? ' <span class="ls-aufl">' + aufgaben[i].aufl + '</span>' : ''); setzen(tx_); }
+    function text(){ tx_.innerHTML = satz(aufgaben[i].text) + (erledigt[i] && aufgaben[i].aufl ? ' <span class="ls-aufl">' + satz(aufgaben[i].aufl) + '</span>' : ''); setzen(tx_); }
     function zeigen(){
       if (i >= n){
         var k = anzahl();

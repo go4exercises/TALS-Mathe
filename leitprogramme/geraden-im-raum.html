@@ -40,7 +40,7 @@
     "@type": "Person",
     "name": "Raphael Arnold Kohler"
    },
-   "dateModified": "2026-12-31",
+   "dateModified": "2027-01-01",
    "isPartOf": {
     "@id": "https://mathe.begreifbar.ch/#website"
    },
@@ -566,6 +566,25 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
 .nb{white-space:nowrap}
 .ue-loes .nb{display:inline-block;margin:3px 1.6em 3px 0}
 @media(max-width:400px){.sim-formel{font-size:.86rem}}
+/* g und h in den Übungen: nebeneinander, wo Platz ist, sonst untereinander */
+.ue-paar{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 2.2em;margin:12px 0 4px}
+.sim .kurve.g2.deckt{stroke-dasharray:9 7}
+#sim3 > svg.drehbar{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#sim3 > svg.drehbar:active{cursor:grabbing}
+/* Handy: Schrift in den Bildern, Ziele für den Finger, Tabelle der vier Lagen ohne seitliches Schieben */
+@media(max-width:520px){
+  .sim text.p-text{font-size:13.5px}.sim text.p-text.achsname3{font-size:14.5px}.sim .achsname{font-size:13px}.sim .skala{font-size:12.5px}
+  .ue-eingabe input{width:3em}
+  table.lagen th,table.lagen td{padding:6px 5px;font-size:.8rem;line-height:1.35;white-space:normal;min-width:0}
+  table.lagen .wort{min-width:0;white-space:normal}
+  table.gesetze.lagen th{letter-spacing:0;text-transform:none;font-size:.74rem}
+  table.gesetze.lagen th,table.gesetze.lagen td,table.gesetze.lagen td:first-child{white-space:normal;padding:6px 4px;font-size:.78rem}
+}
+@media(pointer:coarse),(max-width:520px){
+  .sl-row input[type=range]{height:34px}
+  .leiste .ls-weiter,.leiste .ls-neu,.ue-zeile button,.ue-weiter{min-height:38px;padding:6px 15px}
+  .ue-eingabe input,.ue-eingabe select{min-height:34px}
+}
 </style>
 </head>
 <body>
@@ -771,7 +790,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
         <button class="clip-start" type="button">
           <span class="clip-play" aria-hidden="true">▶</span>
           <span class="clip-txt"><span class="clip-titel">Geraden sehen: Kontrollfragen zur Parametergleichung</span></span>
-          <span class="clip-zeit">0:55</span>
+          <span class="clip-zeit">0:57</span>
         </button>
       </div>
 
@@ -843,7 +862,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
           </li>
         </ol>
       </div>
-      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#theorie">Themenseite 4.3c, Parametergleichung</a> mit der Animation <a href="../schwerpunkt/s4-3c-geraden.html#anim-drohne">Drohnenflug</a>. Steigung und Achsenabschnitt von Grund auf: Leitprogramm <a href="lineare-funktionen.html">Lineare Funktionen</a>.</p>
+      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#definition">Themenseite 4.3c, Parametergleichung</a> mit der Animation <a href="../schwerpunkt/s4-3c-geraden.html#anim-drohne">Drohnenflug</a>. Steigung und Achsenabschnitt von Grund auf: Leitprogramm <a href="lineare-funktionen.html">Lineare Funktionen</a>.</p>
     </section>
     <section class="kap" id="k2">
       <div class="kap-meta"><span class="marker">Kapitel 2</span><span class="abz abz-sf">SP 4.3 · K1</span><span class="zeit">≈ 40 min</span></div>
@@ -951,7 +970,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
           </li>
         </ol>
       </div>
-      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#theorie">Themenseite 4.3c, Parametergleichung</a>. Kollineare Vektoren: Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>.</p>
+      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#definition">Themenseite 4.3c, Parametergleichung</a>. Kollineare Vektoren: Leitprogramm <a href="vektoren-komponenten.html">Vektoren: Begriff und Komponenten</a>.</p>
     </section>
     <section class="kap" id="k3">
       <div class="kap-meta"><span class="marker">Kapitel 3</span><span class="abz abz-sf">SP 4.3 · K1</span><span class="zeit">≈ 65 min</span></div>
@@ -963,7 +982,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
         <button class="clip-start" type="button">
           <span class="clip-play" aria-hidden="true">▶</span>
           <span class="clip-txt"><span class="clip-titel">Geraden sehen: vier Lagen, ein Fahrplan</span></span>
-          <span class="clip-zeit">1:53</span>
+          <span class="clip-zeit">1:56</span>
         </button>
       </div>
 
@@ -990,13 +1009,13 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
 
       <h3>Festhalten</h3>
       <div class="tabhuelle">
-        <table class="gesetze formen">
-          <thead><tr><th>Richtungsvektoren kollinear?</th><th>zweiter Schritt</th><th>Lage</th><th>gemeinsame Punkte</th></tr></thead>
+        <table class="gesetze formen lagen">
+          <thead><tr><th>Richtungs&shy;vektoren kollinear?</th><th>zweiter Schritt</th><th>Lage</th><th>gemein&shy;same Punkte</th></tr></thead>
           <tbody>
             <tr><td rowspan="2">ja</td><td class="wort">Punktprobe: Stützpunkt von \(h\) liegt auf \(g\)</td><td><b>identisch</b></td><td class="wort">alle</td></tr>
             <tr><td class="wort">Punktprobe: liegt nicht auf \(g\)</td><td><b>echt parallel</b></td><td class="wort">keiner</td></tr>
-            <tr><td rowspan="2">nein</td><td class="wort">Gleichsetzen: das System hat eine Lösung \((t;\, s)\)</td><td><b>schneidend</b></td><td class="wort">genau einer, der Schnittpunkt \(S\)</td></tr>
-            <tr><td class="wort">Gleichsetzen: Widerspruch</td><td><b>windschief</b> (nur im Raum)</td><td class="wort">keiner</td></tr>
+            <tr><td rowspan="2">nein</td><td class="wort">Gleich&shy;setzen: das System hat eine Lösung \((t;\, s)\)</td><td><b>schneidend</b></td><td class="wort">genau einer, der Schnitt&shy;punkt \(S\)</td></tr>
+            <tr><td class="wort">Gleich&shy;setzen: Widerspruch</td><td><b>windschief</b> (nur im Raum)</td><td class="wort">keiner</td></tr>
           </tbody>
         </table>
       </div>
@@ -1069,7 +1088,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
           </li>
         </ol>
       </div>
-      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#theorie">Themenseite 4.3c, Gegenseitige Lage</a> mit der Animation <a href="../schwerpunkt/s4-3c-geraden.html#anim-windschief">Windschiefe Geraden im Schrägbild</a>. Gleichungssysteme von Grund auf: Leitprogramm <a href="gleichungssysteme.html">Gleichungssysteme</a>. Die Lagen am Körper, ohne Koordinaten: Leitprogramm <a href="raumgeometrie-grundlagen.html#k2">Raumgeometrie-Grundlagen, Kapitel 2</a>.</p>
+      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#darstellungen">Themenseite 4.3c, Gegenseitige Lage</a> mit der Animation <a href="../schwerpunkt/s4-3c-geraden.html#anim-windschief">Windschiefe Geraden im Schrägbild</a>. Gleichungssysteme von Grund auf: Leitprogramm <a href="gleichungssysteme.html">Gleichungssysteme</a>. Die Lagen am Körper, ohne Koordinaten: Leitprogramm <a href="raumgeometrie-grundlagen.html#k2">Raumgeometrie-Grundlagen, Kapitel 2</a>.</p>
     </section>
     <section class="kap" id="k4">
       <div class="kap-meta"><span class="marker">Kapitel 4</span><span class="abz abz-sf">SP 4.3 · K2</span><span class="zeit">≈ 35 min</span></div>
@@ -1081,7 +1100,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
         <button class="clip-start" type="button">
           <span class="clip-play" aria-hidden="true">▶</span>
           <span class="clip-txt"><span class="clip-titel">Geraden sehen: der Schnittwinkel und der Betrag im Zähler</span></span>
-          <span class="clip-zeit">1:35</span>
+          <span class="clip-zeit">1:36</span>
         </button>
       </div>
 
@@ -1168,7 +1187,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
           </li>
         </ol>
       </div>
-      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#theorie">Themenseite 4.3c, Schnittwinkel</a>. Skalarprodukt und Winkel zwischen Vektoren von Grund auf: Leitprogramm <a href="skalarprodukt.html">Skalarprodukt</a>.</p>
+      <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#typen">Themenseite 4.3c, Schnittwinkel</a>. Skalarprodukt und Winkel zwischen Vektoren von Grund auf: Leitprogramm <a href="skalarprodukt.html">Skalarprodukt</a>.</p>
     </section>
     <section class="kap" id="k5">
       <div class="kap-meta"><span class="marker">Kapitel 5</span><span class="abz abz-sf">SP 4.3 · K2</span><span class="zeit">≈ 45 min</span></div>
@@ -1273,6 +1292,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s4-3c-geraden.html#theorie">Themenseite 4.3c, Abstand Punkt–Gerade</a> mit der Animation <a href="../schwerpunkt/s4-3c-geraden.html#anim-lot">Lot vom Punkt auf die Gerade</a>. Wie es mit Ebenen weitergeht: Leitprogramm <a href="ebenen-im-raum.html">Ebenen im Raum</a>.</p>
     </section>
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3 · K1–K2</span><span class="zeit">≈ 50 min · 28 Punkte</span></div>
@@ -1491,6 +1511,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
     namen.forEach(function(n){ el(schilder, 'text', { x: n[0], y: n[1], 'text-anchor': n[2], 'class': 'achsname' }, n[3]); });
     var K = {
       X: X, Y: Y, o: o,
+      entzerren: function(){ entzerren(svg, W, H); },
       leeren: function(){ while (ebene.firstChild) ebene.removeChild(ebene.firstChild); },
       strecke: function(xa, ya, xb, yb, cls){
         return el(ebene, 'line', { x1: X(xa), y1: Y(ya), x2: X(xb), y2: Y(yb), 'class': cls, 'clip-path': 'url(#' + id + ')' });
@@ -1535,7 +1556,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
           if (ty < 11) ty = Y(y) + 16; else if (ty > H - 3) ty = Y(y) - 8;
           var tx = X(x) + (dx == null ? 8 : dx), an = anker || 'start';
           if (an === 'start' && tx > W - 62){ tx = X(x) - 8; an = 'end'; }
-          el(ebene, 'text', { x: tx, y: ty, 'text-anchor': an, 'class': 'p-text ' + cls }, text);
+          el(ebene, 'text', { x: tx, y: ty, 'text-anchor': an, 'class': 'p-text ' + cls, 'data-pt': X(x) + ' ' + Y(y) }, text);
         }
         return true;
       },
@@ -1545,6 +1566,57 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       }
     };
     return K;
+  }
+  /* Schilder entzerren: Achsenzahlen und Achsennamen stehen fest, dann rücken die übrigen Schilder in der Reihenfolge, in der sie
+     gezeichnet sind. Stösst ein Schild an ein anderes, an einen Punkt, an eine Gerade oder an den Bildrand, kommt es an die nächste
+     freie Stelle: bei einem Punkt (data-pt) rechts oder links davon, sonst in der Nähe. Findet sich keine Stelle ohne Gerade
+     dahinter, darf eine Gerade durchlaufen (das Schild hat einen Saum). Die Kästen kommen aus getBBox, passen also zur Schrift am Handy. */
+  function entzerren(svg, W, H){
+    var T = [].slice.call(svg.querySelectorAll('text')).filter(function(e){ return e.textContent; }); if (!T.length || !T[0].getBBox) return;
+    var at = function(e, n){ return +e.getAttribute(n); }, cl = function(e){ return e.getAttribute('class') || ''; };
+    var pkte = [].slice.call(svg.querySelectorAll('circle')).filter(function(c){ return !/p-schritt/.test(cl(c)); }).map(function(c){ var x = at(c, 'cx'), y = at(c, 'cy'), r = at(c, 'r'); return [x - r, y - r, x + r, y + r]; });
+    var linien = [].slice.call(svg.querySelectorAll('line.kurve,line.vek,line.lot,line.lotweg,line.lotgut')).map(function(l){ return [at(l, 'x1'), at(l, 'y1'), at(l, 'x2'), at(l, 'y2')]; });
+    function kreuzt(a, b){ return a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1]; }
+    function quer(l, b){                // läuft die Strecke durch den Kasten? (Liang–Barsky)
+      var p = [l[0] - l[2], l[2] - l[0], l[1] - l[3], l[3] - l[1]], q = [l[0] - b[0], b[2] - l[0], l[1] - b[1], b[3] - l[1]], u = 0, v = 1, i, r;
+      for (i = 0; i < 4; i++){ if (Math.abs(p[i]) < 1e-9){ if (q[i] < 0) return false; continue; }
+        r = q[i] / p[i]; if (p[i] < 0) u = Math.max(u, r); else v = Math.min(v, r); }
+      return u < v; }
+    function kasten(e){ var b = e.getBBox(), y = at(e, 'y'); return [b.x, y - b.height * 0.56, b.x + b.width, y + b.height * 0.06]; }
+    var fest = [], lose = [];
+    T.forEach(function(e){ (/skala|achsname(?!3)/.test(cl(e)) ? fest : lose).push(e); });
+    lose.sort(function(a, b){ return /achsname3/.test(cl(a)) - /achsname3/.test(cl(b)); });
+    fest = fest.map(kasten);
+    lose.forEach(function(e){
+      var K = kasten(e), b = K[2] - K[0], h = K[3] - K[1], wege = [[0, 0]], r, w, i, runde_, k, gut = null;
+      if (e.dataset.pt){ var p = e.dataset.pt.split(' ').map(Number), ys = [];
+        [6, 10, 15].forEach(function(d){ ys.push(p[1] - d - h, p[1] + d); }); ys.splice(2, 0, p[1] - h / 2);
+        ys.forEach(function(y){ [p[0] + 8, p[0] - 8 - b].forEach(function(x){ wege.push([x - K[0], y - K[1]]); }); });
+        [-10, 10].forEach(function(d){ wege.push([p[0] - b / 2 - K[0], d < 0 ? p[1] - 8 - h - K[1] : p[1] + 8 - K[1]]); });
+      } else for (r = 3; r <= 30; r += 3) for (w = 0; w < 360; w += 30) wege.push([r * Math.cos(w * Math.PI / 180), r * Math.sin(w * Math.PI / 180)]);
+      for (runde_ = 0; runde_ < 2 && !gut; runde_++) for (i = 0; i < wege.length && !gut; i++){
+        k = [K[0] + wege[i][0], K[1] + wege[i][1], K[2] + wege[i][0], K[3] + wege[i][1]];
+        if (k[0] < 2 || k[1] < 2 || k[2] > W - 2 || k[3] > H - 2) continue;
+        if (fest.some(function(f){ return kreuzt(k, f); }) || pkte.some(function(f){ return kreuzt(k, f); })) continue;
+        if (!runde_ && linien.some(function(l){ return quer(l, k); })) continue;
+        gut = [wege[i], k]; }
+      if (!gut) gut = [[0, 0], K];
+      fest.push(gut[1]);
+      if (gut[0][0] || gut[0][1]) e.setAttribute('transform', 'translate(' + gut[0][0].toFixed(1) + ' ' + gut[0][1].toFixed(1) + ')');
+    });
+  }
+  /* Ansicht durch horizontales Ziehen im Bild drehen (Maus und Finger); der Regler läuft mit. touch-action: pan-y (.drehbar)
+     lässt dem Finger das vertikale Scrollen der Seite. */
+  function ziehbar(svg, inp){
+    var zug = null; svg.classList.add('drehbar');
+    svg.addEventListener('pointerdown', function(ev){ if (ev.button) return; zug = { x: ev.clientX, w: +inp.value, id: ev.pointerId };
+      if (svg.setPointerCapture) try { svg.setPointerCapture(ev.pointerId); } catch (e){} });
+    svg.addEventListener('pointermove', function(ev){ if (!zug || ev.pointerId !== zug.id) return;
+      var st = +inp.step || 1, neu = zug.w - (ev.clientX - zug.x) * 0.3;
+      neu = Math.max(+inp.min, Math.min(+inp.max, Math.round((neu - inp.min) / st) * st + +inp.min));
+      if (neu === +inp.value) return;
+      inp.value = neu; inp.dispatchEvent(new Event('input', { bubbles: true })); });
+    ['pointerup', 'pointercancel'].forEach(function(n){ svg.addEventListener(n, function(){ zug = null; }); });
   }
   var FENSTER = { w: 300, h: 300, x0: -7.5, x1: 7.5, y0: -7.5, y1: 7.5, xm: [-5, 5], ym: [-5, 5] };
   function imBild(p, F){ F = F || FENSTER; return p[0] >= F.x0 && p[0] <= F.x1 && p[1] >= F.y0 && p[1] <= F.y1; }
@@ -1645,7 +1717,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
 
   /* Feste Geraden der Simulationen (Startwerte und Ziele der Leisten) — sperre.py liest diese Liste und sperrt
      sie für die Zufallsübungen. Je Eintrag [Stützpunkt, Richtungsvektor]. */
-  var SIMFEST = [[[-2,1],[-4,-4]],[[-2,1],[-4,-3]],[[-2,1],[-4,-2]],[[-2,1],[-4,-1]],[[-2,1],[-4,0]],[[-2,1],[-4,1]],[[-2,1],[-4,2]],[[-2,1],[-4,3]],[[-2,1],[-4,4]],[[-2,1],[-3,-4]],[[-2,1],[-3,-3]],[[-2,1],[-3,-2]],[[-2,1],[-3,-1]],[[-2,1],[-3,0]],[[-2,1],[-3,1]],[[-2,1],[-3,2]],[[-2,1],[-3,3]],[[-2,1],[-3,4]],[[-2,1],[-2,-4]],[[-2,1],[-2,-3]],[[-2,1],[-2,-2]],[[-2,1],[-2,-1]],[[-2,1],[-2,0]],[[-2,1],[-2,1]],[[-2,1],[-2,2]],[[-2,1],[-2,3]],[[-2,1],[-2,4]],[[-2,1],[-1,-4]],[[-2,1],[-1,-3]],[[-2,1],[-1,-2]],[[-2,1],[-1,-1]],[[-2,1],[-1,0]],[[-2,1],[-1,1]],[[-2,1],[-1,2]],[[-2,1],[-1,3]],[[-2,1],[-1,4]],[[-2,1],[0,-4]],[[-2,1],[0,-3]],[[-2,1],[0,-2]],[[-2,1],[0,-1]],[[-2,1],[0,1]],[[-2,1],[0,2]],[[-2,1],[0,3]],[[-2,1],[0,4]],[[-2,1],[1,-4]],[[-2,1],[1,-3]],[[-2,1],[1,-2]],[[-2,1],[1,-1]],[[-2,1],[1,0]],[[-2,1],[1,1]],[[-2,1],[1,2]],[[-2,1],[1,3]],[[-2,1],[1,4]],[[-2,1],[2,-4]],[[-2,1],[2,-3]],[[-2,1],[2,-2]],[[-2,1],[2,-1]],[[-2,1],[2,0]],[[-2,1],[2,1]],[[-2,1],[2,2]],[[-2,1],[2,3]],[[-2,1],[2,4]],[[-2,1],[3,-4]],[[-2,1],[3,-3]],[[-2,1],[3,-2]],[[-2,1],[3,-1]],[[-2,1],[3,0]],[[-2,1],[3,1]],[[-2,1],[3,2]],[[-2,1],[3,3]],[[-2,1],[3,4]],[[-2,1],[4,-4]],[[-2,1],[4,-3]],[[-2,1],[4,-2]],[[-2,1],[4,-1]],[[-2,1],[4,0]],[[-2,1],[4,1]],[[-2,1],[4,2]],[[-2,1],[4,3]],[[-2,1],[4,4]],[[-1,4],[2,-1]],[[1,2,0],[1,1,1]],[[6,1,3],[-1,2,0]],[[6,1,3],[-2,-2,-2]],[[6,1,3],[2,-4,1]],[[6,1,3],[1,0,1]],[[6,1,4],[-1,2,0]],[[6,1,4],[-2,-2,-2]],[[6,1,4],[2,-4,1]],[[6,1,4],[1,0,1]],[[3,4,2],[-1,2,0]],[[3,4,2],[-2,-2,-2]],[[3,4,2],[2,-4,1]],[[3,4,2],[1,0,1]],[[5,3,3],[-1,2,0]],[[5,3,3],[-2,-2,-2]],[[5,3,3],[2,-4,1]],[[5,3,3],[1,0,1]],[[0,0],[1,3]],[[0,0],[1,-2]],[[0,0],[3,-1]],[[0,0],[2,1]],[[0,0],[4,-1]],[[4,4],[4,3]],[[-5,-2],[2,1]],[[-4,3],[4,-2]]];
+  var SIMFEST = [[[-2,1],[-4,-4]],[[-2,1],[-4,-3]],[[-2,1],[-4,-2]],[[-2,1],[-4,-1]],[[-2,1],[-4,0]],[[-2,1],[-4,1]],[[-2,1],[-4,2]],[[-2,1],[-4,3]],[[-2,1],[-4,4]],[[-2,1],[-3,-4]],[[-2,1],[-3,-3]],[[-2,1],[-3,-2]],[[-2,1],[-3,-1]],[[-2,1],[-3,0]],[[-2,1],[-3,1]],[[-2,1],[-3,2]],[[-2,1],[-3,3]],[[-2,1],[-3,4]],[[-2,1],[-2,-4]],[[-2,1],[-2,-3]],[[-2,1],[-2,-2]],[[-2,1],[-2,-1]],[[-2,1],[-2,0]],[[-2,1],[-2,1]],[[-2,1],[-2,2]],[[-2,1],[-2,3]],[[-2,1],[-2,4]],[[-2,1],[-1,-4]],[[-2,1],[-1,-3]],[[-2,1],[-1,-2]],[[-2,1],[-1,-1]],[[-2,1],[-1,0]],[[-2,1],[-1,1]],[[-2,1],[-1,2]],[[-2,1],[-1,3]],[[-2,1],[-1,4]],[[-2,1],[0,-4]],[[-2,1],[0,-3]],[[-2,1],[0,-2]],[[-2,1],[0,-1]],[[-2,1],[0,1]],[[-2,1],[0,2]],[[-2,1],[0,3]],[[-2,1],[0,4]],[[-2,1],[1,-4]],[[-2,1],[1,-3]],[[-2,1],[1,-2]],[[-2,1],[1,-1]],[[-2,1],[1,0]],[[-2,1],[1,1]],[[-2,1],[1,2]],[[-2,1],[1,3]],[[-2,1],[1,4]],[[-2,1],[2,-4]],[[-2,1],[2,-3]],[[-2,1],[2,-2]],[[-2,1],[2,-1]],[[-2,1],[2,0]],[[-2,1],[2,1]],[[-2,1],[2,2]],[[-2,1],[2,3]],[[-2,1],[2,4]],[[-2,1],[3,-4]],[[-2,1],[3,-3]],[[-2,1],[3,-2]],[[-2,1],[3,-1]],[[-2,1],[3,0]],[[-2,1],[3,1]],[[-2,1],[3,2]],[[-2,1],[3,3]],[[-2,1],[3,4]],[[-2,1],[4,-4]],[[-2,1],[4,-3]],[[-2,1],[4,-2]],[[-2,1],[4,-1]],[[-2,1],[4,0]],[[-2,1],[4,1]],[[-2,1],[4,2]],[[-2,1],[4,3]],[[-2,1],[4,4]],[[-1,4],[2,-1]],[[1,2,0],[1,1,1]],[[6,1,3],[-1,2,0]],[[6,1,3],[-2,-2,-2]],[[6,1,3],[2,-4,1]],[[6,1,3],[1,0,1]],[[6,1,4],[-1,2,0]],[[6,1,4],[-2,-2,-2]],[[6,1,4],[2,-4,1]],[[6,1,4],[1,0,1]],[[3,4,2],[-1,2,0]],[[3,4,2],[-2,-2,-2]],[[3,4,2],[2,-4,1]],[[3,4,2],[1,0,1]],[[5,3,3],[-1,2,0]],[[5,3,3],[-2,-2,-2]],[[5,3,3],[2,-4,1]],[[5,3,3],[1,0,1]],[[0,0],[1,3]],[[0,0],[1,-2]],[[0,0],[3,-1]],[[0,0],[2,1]],[[0,0],[4,-1]],[[0,0],[2,-1]],[[4,4],[4,3]],[[-5,-2],[2,1]],[[-4,3],[4,-2]]];
   var SIMWINKEL = [[[1,3],[-4,-4]],[[1,3],[-4,-3]],[[1,3],[-4,-2]],[[1,3],[-4,-1]],[[1,3],[-4,0]],[[1,3],[-4,1]],[[1,3],[-4,2]],[[1,3],[-4,3]],[[1,3],[-4,4]],[[1,3],[-3,-4]],[[1,3],[-3,-3]],[[1,3],[-3,-2]],[[1,3],[-3,-1]],[[1,3],[-3,0]],[[1,3],[-3,1]],[[1,3],[-3,2]],[[1,3],[-3,3]],[[1,3],[-3,4]],[[1,3],[-2,-4]],[[1,3],[-2,-3]],[[1,3],[-2,-2]],[[1,3],[-2,-1]],[[1,3],[-2,0]],[[1,3],[-2,1]],[[1,3],[-2,2]],[[1,3],[-2,3]],[[1,3],[-2,4]],[[1,3],[-1,-4]],[[1,3],[-1,-3]],[[1,3],[-1,-2]],[[1,3],[-1,-1]],[[1,3],[-1,0]],[[1,3],[-1,1]],[[1,3],[-1,2]],[[1,3],[-1,3]],[[1,3],[-1,4]],[[1,3],[0,-4]],[[1,3],[0,-3]],[[1,3],[0,-2]],[[1,3],[0,-1]],[[1,3],[0,1]],[[1,3],[0,2]],[[1,3],[0,3]],[[1,3],[0,4]],[[1,3],[1,-4]],[[1,3],[1,-3]],[[1,3],[1,-2]],[[1,3],[1,-1]],[[1,3],[1,0]],[[1,3],[1,1]],[[1,3],[1,2]],[[1,3],[1,3]],[[1,3],[1,4]],[[1,3],[2,-4]],[[1,3],[2,-3]],[[1,3],[2,-2]],[[1,3],[2,-1]],[[1,3],[2,0]],[[1,3],[2,1]],[[1,3],[2,2]],[[1,3],[2,3]],[[1,3],[2,4]],[[1,3],[3,-4]],[[1,3],[3,-3]],[[1,3],[3,-2]],[[1,3],[3,-1]],[[1,3],[3,0]],[[1,3],[3,1]],[[1,3],[3,2]],[[1,3],[3,3]],[[1,3],[3,4]],[[1,3],[4,-4]],[[1,3],[4,-3]],[[1,3],[4,-2]],[[1,3],[4,-1]],[[1,3],[4,0]],[[1,3],[4,1]],[[1,3],[4,2]],[[1,3],[4,3]],[[1,3],[4,4]]];
 
   /* ---------- Kapitel 1: die Gerade als Fahrplan ----------
@@ -1658,6 +1730,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
     var A = [-2, 1];
     var r = regler(fig, zeichnen);
     schrittKnoepfe(r.t, 'Parameter t');
+    r.t.addEventListener('input', function(){ if (!+r.a.value && !+r.b.value) bewegt.tNull = true; });      // Aufgabe 5: t ziehen, während u der Nullvektor ist
     bewegtMerker(r, bewegt, function(){ pruefen(); });
     function zustand(){ var w = werte(r), u = [w.a, w.b]; return { t: w.t, u: u, P: vadd(A, u, w.t), tempo: norm(u), bewegt: bewegt }; }
     var sim = { zustand: zustand, zeichnen: zeichnen, aufraeumen: function(){ leeren(bewegt); } };
@@ -1671,6 +1744,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       /* Schild auf der Seite, die die Gerade frei lässt: steigt sie, rechts unten (am rechten Rand links oben); fällt sie, rechts oben (links unten). */
       var steigt = u[0] * u[1] > 0, re = P[0] <= 3, unten = steigt === re && u[0] * u[1] !== 0;
       var drin = K.punkt(P[0], P[1], 'p-y', pkt(P), re ? 9 : -9, unten ? 18 : -9, re ? 'start' : 'end');
+      K.entzerren();
       var genau = Number.isInteger(dot(u, u)) && Number.isInteger(Math.sqrt(dot(u, u)));
       rolle(fig, 'formel').innerHTML =
         'r = ' + spalte(A) + ' + ' + malV(sp('tx-orange', s.t < 0 ? '(' + z(s.t) + ')' : z(s.t)), u, 'tx-orange') + ' = ' + sp('tx-gruen', pktH(P)) + (drin ? '' : sp('teil', ' — ausserhalb des Bildes'))
@@ -1686,7 +1760,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
         aufl: 'Von \\(A\\) nach \\(B\\) sind es \\(3\\) nach rechts und \\(3\\) nach unten. Jedes Vielfache von \\((1 \\mid -1)\\) führt hin — nur mit einem anderen \\(t\\).' },
       { text: 'Die Gerade soll parallel zur \\(y\\)-Achse laufen und der Punkt bei \\((-2 \\mid -5)\\) stehen.', ok: function(s){ return s.u[0] === 0 && gleich(s.P, [-2, -5]); },
         aufl: 'Die erste Komponente des Richtungsvektors ist \\(0\\): Die \\(x\\)-Koordinate bleibt für jedes \\(t\\) gleich.' },
-      { text: 'Stell beide Komponenten des Richtungsvektors auf \\(0\\) und zieh dann an \\(t\\).', ok: function(s){ return null_(s.u) && s.bewegt.t; },
+      { text: 'Stell beide Komponenten des Richtungsvektors auf \\(0\\) und zieh dann an \\(t\\).', ok: function(s){ return null_(s.u) && s.bewegt.tNull; },
         aufl: 'Der Punkt bleibt in \\(A\\) stehen. Darum verlangt die Parametergleichung einen Richtungsvektor, der nicht der Nullvektor ist.' },
       { text: 'Bewegung: \\(t\\) in Sekunden, Längen in Metern. Stell einen Richtungsvektor ein, mit dem der Punkt genau \\(5\\) Meter pro Sekunde zurücklegt.', ok: function(s){ return gl(s.tempo, 5); },
         aufl: 'Zum Beispiel \\((3 \\mid 4)\\): \\(\\sqrt{3^2 + 4^2} = 5\\). Das Tempo ist der Betrag des Richtungsvektors.' }
@@ -1724,6 +1798,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
         K.ring(Qx[0], Qx[1], 'ring-t'); K.ring(Qy[0], Qy[1], 'ring-t');
       }
       K.punkt(P[0], P[1], s.auf ? 'p-y' : 'p-rot', 'P' + pkt(P), P[0] > 3 ? -9 : 9, P[1] < -5 ? -9 : 17, P[0] > 3 ? 'end' : 'start');
+      K.entzerren();
       rolle(fig, 'formel').innerHTML =
         'g: r = ' + spalte(A) + ' + ' + malV('t', u, 'tx-orange')
         + '<br>' + sp('nb', 'x: ' + z(A[0]) + (u[0] < 0 ? ' − ' : ' + ') + mal(u[0]) + ' = ' + z(P[0]) + ' gibt ' + sp('tx-orange', 't = ' + z(s.tx)) + ';') + ' '
@@ -1777,6 +1852,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
   (function(){
     var fig = document.getElementById('sim3'); if (!fig) return;
     var svg = fig.querySelector('svg'), pruefen = function(){}, bewegt = {};
+    ziehbar(svg, fig.querySelector('[data-p="az"]'));
     var W = 340, H = 300, MITTE = [3.5, 3.5, 2.1], MASS = 31;
     var r = regler(fig, zeichnen);
     bewegtMerker(r, bewegt, function(){ pruefen(); });
@@ -1789,7 +1865,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       var s = zustand(), S = Sicht(s.az, 20), m = S(MITTE);
       function p(P){ var q = S(P); return [W / 2 + (q[0] - m[0]) * MASS, H / 2 + 8 - (q[1] - m[1]) * MASS]; }
       function linie(P, Q, cls){ var a = p(P), b = p(Q); return el(svg, 'line', { x1: a[0].toFixed(1), y1: a[1].toFixed(1), x2: b[0].toFixed(1), y2: b[1].toFixed(1), 'class': cls }); }
-      function text(P, t, cls, dx, dy, anker){ var a = p(P); el(svg, 'text', { x: a[0] + (dx || 0), y: a[1] + (dy || 0), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, t); }
+      function text(P, t, cls, dx, dy, anker, pt){ var a = p(P), e = el(svg, 'text', { x: a[0] + (dx || 0), y: a[1] + (dy || 0), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, t); if (pt) e.dataset.pt = a[0] + ' ' + a[1]; }
       function punkt(P, cls){ var a = p(P); el(svg, 'circle', { cx: a[0].toFixed(1), cy: a[1].toFixed(1), r: 4.2, 'class': cls }); }
       function pfeil(P, u, cls){
         var a = p(P), b = p(vadd(P, u)), l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1) return;
@@ -1797,13 +1873,14 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
         el(svg, 'line', { x1: a[0], y1: a[1], x2: b[0] - ex * k * 0.8, y2: b[1] - ey * k * 0.8, 'class': 'vek ' + cls });
         el(svg, 'polygon', { points: b[0] + ',' + b[1] + ' ' + (b[0] - ex * k - ey * k * 0.45) + ',' + (b[1] - ey * k + ex * k * 0.45) + ' ' + (b[0] - ex * k + ey * k * 0.45) + ',' + (b[1] - ey * k - ex * k * 0.45), 'class': 'vekspitze ' + cls });
       }
-      function gerade(A, u, cls, name){
+      function gerade(A, u, cls, name, unten){
         var I = imKasten(A, u, RAUM.box); if (!I) return;
         var P = vadd(A, u, I[0]), Q = vadd(A, u, I[1]);
         linie([P[0], P[1], 0], [Q[0], Q[1], 0], 'schatten');            // Grundriss auf dem Boden
         linie(P, Q, cls);
         var oben = Q[2] >= P[2] ? Q : P;
-        text(oben, name, cls === 'kurve' ? 'p-f' : 'p-pkt', 9, -5, 'start');
+        if (unten) oben = oben === Q ? P : Q;              // identische Geraden: g am oberen, h am unteren Ende angeschrieben
+        text(oben, name, cls === 'kurve' ? 'p-f' : 'p-pkt', 9, unten ? 14 : -5, 'start');
       }
       while (svg.firstChild) svg.removeChild(svg.firstChild);
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -1814,17 +1891,19 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       linie([0, 0, 0], [0, bx[1] + 0.7, 0], 'achse'); text([0, bx[1] + 0.7, 0], 'y', 'achsname3', 8, 0);
       linie([0, 0, 0], [0, 0, bx[2] + 0.5], 'achse'); text([0, 0, bx[2] + 0.5], 'z', 'achsname3', 0, -6);
       gerade(RAUM.A, RAUM.u, 'kurve', 'g');
-      gerade(s.B, s.vv, 'kurve g2', 'h');
+      gerade(s.B, s.vv, 'kurve g2' + (s.lage === 'identisch' ? ' deckt' : ''), 'h', s.lage === 'identisch');
       pfeil(RAUM.A, RAUM.u, 'v-u'); pfeil(s.B, s.vv, 'v-u');
       punkt(RAUM.A, 'p-f'); punkt(s.B, 'p-pkt');
       var zeile;
-      if (s.lage === 'schneidend'){ punkt(s.L.S, 'p-y'); text(s.L.S, 'S' + pkt(s.L.S), 'p-y', 9, 15, 'start');
+      if (s.lage === 'schneidend'){ punkt(s.L.S, 'p-y'); text(s.L.S, 'S' + pkt(s.L.S), 'p-y', 9, 15, 'start', true);
         zeile = sp('tx-gruen', 'schneidend: ' + sp('nb', 'Schnittpunkt S' + pkt(s.L.S))); }
       else if (s.lage === 'windschief'){ var N = naechste(RAUM.A, RAUM.u, s.B, s.vv);
-        if (N[0].concat(N[1]).every(function(x, i){ return x >= -0.01 && x <= RAUM.box[i % 3] + 0.01; })) linie(N[0], N[1], 'luecke');      // nur, wenn die Lücke im gezeichneten Kasten liegt
-        zeile = sp('tx-rot', 'windschief: nicht parallel und kein gemeinsamer Punkt'); }
+        var drin = N[0].concat(N[1]).every(function(x, i){ return x >= -0.01 && x <= RAUM.box[i % 3] + 0.01; });
+        if (drin) linie(N[0], N[1], 'luecke');      // nur, wenn die Lücke im gezeichneten Kasten liegt
+        zeile = sp('tx-rot', 'windschief: nicht parallel und kein gemeinsamer Punkt') + (drin ? '' : sp('teil', ' (die kürzeste Verbindung liegt ausserhalb des Bildes)')); }
       else if (s.lage === 'parallel') zeile = 'echt parallel: Richtungen kollinear, kein gemeinsamer Punkt';
       else zeile = 'identisch: Richtungen kollinear, der Stützpunkt von h liegt auf g';
+      entzerren(svg, W, H);
       anzeige(r, 'b', spalteT(s.B)); anzeige(r, 'v', spalteT(s.vv)); anzeige(r, 'az', z(s.az) + '°');
       rolle(fig, 'formel').innerHTML =
         sp('tx-blau', 'g: r = ' + spalte(RAUM.A) + ' + ') + sp('nb', sp('tx-blau', 't · ') + spalte(RAUM.u, 'tx-orange'))
@@ -1832,7 +1911,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       pruefen();
     }
     pruefen = Leiste(fig, [
-      { text: 'Erkunde: Dreh die Ansicht und wähl für \\(h\\) verschiedene Stützpunkte und Richtungsvektoren. Die dünnen grauen Linien sind die Schatten der Geraden auf dem Boden.', ok: function(s){ return s.bewegt.az && s.bewegt.b && s.bewegt.v; } },
+      { text: 'Erkunde: Dreh die Ansicht (im Bild ziehen oder am Regler) und wähl für \\(h\\) verschiedene Stützpunkte und Richtungsvektoren. Die dünnen grauen Linien sind die Schatten der Geraden auf dem Boden.', ok: function(s){ return s.bewegt.az && s.bewegt.b && s.bewegt.v; } },
       { text: 'Stell \\(h\\) so ein, dass \\(g\\) und \\(h\\) <b>echt parallel</b> sind.', ok: function(s){ return s.lage === 'parallel'; },
         aufl: 'Der Richtungsvektor \\((-2 \\mid -2 \\mid -2)\\) ist das \\((-2)\\)-Fache von \\((1 \\mid 1 \\mid 1)\\), und der Stützpunkt von \\(h\\) liegt nicht auf \\(g\\).' },
       { text: 'Stell \\(h\\) so ein, dass beide Gleichungen <b>dieselbe</b> Gerade beschreiben.', ok: function(s){ return s.lage === 'identisch'; },
@@ -1881,12 +1960,13 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
         if (!kollinear(U, v)) K.bogen(O, wu, wu + d2, 46, 'bogen-phi');
         var genau = s.sp === 0 || kollinear(U, v) || gl(Math.abs(s.sp) / (norm(U) * norm(v)), Math.SQRT1_2);
         zeile = sp('tx-orange', 'Winkel zwischen den Vektoren ' + sp('nb', grad(s.wv, genau))) + '; '
-              + sp('tx-gruen', 'Schnittwinkel der Geraden ' + sp('nb', grad(s.phi, genau)));
+              + sp('tx-gruen', 'Schnittwinkel der Geraden ' + sp('nb', grad(s.phi, genau)) + (kollinear(U, v) ? ' (h fällt mit g zusammen)' : ''));
         var hl = norm(v), hp = [v[0] / hl * 4.9, v[1] / hl * 4.9];
         if (Math.abs(hp[0]) > 4.6 || Math.abs(hp[1]) > 4.6){ var q = 4.6 / Math.max(Math.abs(hp[0]), Math.abs(hp[1])); hp = [hp[0] * q, hp[1] * q]; }
         K.text(-hp[0], -hp[1], 'h', 'p-pkt', 'middle', 10, -4);
       }
       K.vektor(O, U, 'v-u'); if (!s.nul) K.vektor(O, v, 'v-u');
+      K.entzerren();
       rolle(fig, 'formel').innerHTML =
         'u = ' + spalte(U, 'tx-orange') + ', v = ' + spalte(v, 'tx-orange') + ': ' + sp('nb', 'u · v = ' + z(s.sp)) + '<br>' + zeile;
       pruefen();
@@ -1940,6 +2020,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       if (gl(s.sp, 0)) K.rechts(F, L.u, 'rw')(vsub(P, F));
       K.punkt(P[0], P[1], 'p-pkt', 'P' + pkt(P), P[0] > 3 ? -9 : 9, -9, P[0] > 3 ? 'end' : 'start');
       K.punkt(F[0], F[1], 'p-y', 'F', 6, 17);
+      K.entzerren();
       var d2 = runde(s.d, 2), genau = gl(d2 * d2, dot(s.PF, s.PF));      // nur was mit zwei Stellen exakt ist, steht hinter «=»
       rolle(fig, 'formel').innerHTML =
         sp('teil', 'Fall ' + L.name + ': ') + 'g: r = ' + spalte(L.A) + ' + ' + malV('t', L.u, 'tx-orange') + ', ' + sp('nb', 'P' + pkt(P))
@@ -1985,6 +2066,9 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
     function sv(v){ return v.length === 2 ? '\\binom{' + tz(v[0]) + '}{' + tz(v[1]) + '}' : '\\begin{pmatrix} ' + v.map(tz).join(' \\\\ ') + ' \\end{pmatrix}'; }
     function pt(v){ return '(' + v.map(tz).join(' \\mid ') + ')'; }
     function ger(name, A, u, par){ return name + '\\colon\\ \\vec{r} = ' + sv(A) + ' + ' + par + sv(u); }
+    /* Zwei Geradengleichungen: nebeneinander, wo Platz ist, sonst untereinander (.ue-paar) — eine einzige Formel würde bei 360 px auf
+       die halbe Schriftgrösse schrumpfen. */
+    function paar(a, b){ return '<span class="ue-paar"><span>\\(\\displaystyle ' + a + '\\)</span><span>\\(\\displaystyle ' + b + '\\)</span></span>'; }
     function zeile(a, u, par){            // a + u·t als Term, z. B. «3 - 2t»
       if (u === 0) return tz(a);
       var k = (Math.abs(u) === 1 ? '' : tz(Math.abs(u))) + par;
@@ -1992,7 +2076,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
     }
     function lesen(s){
       var komma = /\d,\d/.test(s);
-      s = String(s).trim().replace(/\u2212/g, '-').replace(',', '.').replace(/\s+/g, '').replace(/°$/, '').replace(/^\+(?=[\d.])/, '');
+      s = String(s).trim().replace(/\u2212/g, '-').replace(',', '.').replace(/\s+/g, '').replace(/°$/, '').replace(/^\+(?=[\d.])/, '').replace(/^(-?\d+)\.$/, '$1');      // «3.» gilt als 3
       if (!s) return { wert: NaN, leer: true };
       var m = s.match(/^(-?(?:\d+(?:\.\d+)?|\.\d+))\/(\d+(?:\.\d+)?|\.\d+)$/);
       var w = m ? parseFloat(m[1]) / parseFloat(m[2]) : (/^-?(\d+(\.\d+)?|\.\d+)$/.test(s) ? parseFloat(s) : NaN);
@@ -2000,7 +2084,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       return { wert: w, komma: komma };
     }
     var KO = ['x', 'y', 'z'], ZL = ['erste', 'zweite', 'dritte'];
-    function felder(vor, n){ return '( ' + KO.slice(0, n).map(function(k){ return '{' + vor + k + '}'; }).join(' | ') + ' )'; }
+    function felder(vor, n, name){ return '<span class="nb">' + (name || '') + '( ' + KO.slice(0, n).map(function(k){ return '{' + vor + k + '}'; }).join(' | ') + ' )</span>'; }
     function lies(e, vor, n){ return KO.slice(0, n).map(function(k){ return e[vor + k]; }); }
     function alsEingabe(vor, v){ var o = {}; v.forEach(function(x, i){ o[vor + KO[i]] = String(runde(x, 4)); }); return o; }
     /* Gültig, aber nicht das Gefragte: grauer Hinweis, zählt nicht als Fehlversuch. */
@@ -2017,7 +2101,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
                    Ebene mit z = 0 gerechnet). Jede Gleichung derselben Geraden gibt denselben Schlüssel.
          W:d1|d2   Paar zweier Richtungen (gekürzt wie oben, sortiert) — Winkelaufgaben
          K:…       Vektorpaar mit Parameter k (Aufgaben «für welches k senkrecht») */
-    var FEST = ['G:0,0,1|-1,-1,0', 'G:0,0,1|0,-1,0', 'G:0,0,1|0,0,0', 'G:0,0,1|1,0,0', 'G:0,0,1|3,-2,0', 'G:0,1,-1|3,1,1', 'G:0,1,0|-1,0,2', 'G:0,1,0|-3,0,0', 'G:0,1,0|0,0,-2', 'G:0,1,0|0,0,1', 'G:0,1,0|0,0,2', 'G:0,1,0|0,0,3', 'G:0,1,0|0,0,4', 'G:0,1,2|-1,-4,2', 'G:0,1,3|0,-3,1', 'G:0,1,6|3,12,-2', 'G:0,1,7|5,14,-2', 'G:0,2,-1|-4,1,2', 'G:0,2,-3|-5,3,2', 'G:0,2,-3|0,0,0', 'G:0,2,3|4,-3,2', 'G:0,3,1|2,-2,6', 'G:0,4,-1|-17,2,8', 'G:0,4,-1|3,2,8', 'G:0,4,-3|-2,3,4', 'G:1,-1,-1|-1,2,-3', 'G:1,-1,-1|1,5,-4', 'G:1,-1,-2|-2,6,-4', 'G:1,-1,-3|0,3,-1', 'G:1,-1,-4|-6,6,-3', 'G:1,-1,0|0,0,-1', 'G:1,-1,0|0,0,-2', 'G:1,-1,0|0,0,-3', 'G:1,-1,0|0,0,-4', 'G:1,-1,0|0,0,-5', 'G:1,-1,0|0,0,-7', 'G:1,-1,0|0,0,-8', 'G:1,-1,0|0,0,1', 'G:1,-1,1|2,1,-1', 'G:1,-1,2|7,1,-3', 'G:1,-1,3|1,1,0', 'G:1,-10,-6|-4,11,-19', 'G:1,-10,-7|-3,13,-19', 'G:1,-10,5|-5,-9,-17', 'G:1,-2,-4|10,13,-4', 'G:1,-2,-5|-8,6,-4', 'G:1,-2,0|0,0,-10', 'G:1,-2,0|0,0,-4', 'G:1,-2,0|0,0,-5', 'G:1,-2,0|0,0,-7', 'G:1,-2,0|0,0,-8', 'G:1,-2,0|0,0,0', 'G:1,-2,0|0,0,3', 'G:1,-2,0|4,2,-10', 'G:1,-2,0|6,3,-13', 'G:1,-2,0|8,4,-13', 'G:1,-2,1|-1,-3,-5', 'G:1,-2,1|2,-2,-6', 'G:1,-2,1|3,-5,-13', 'G:1,-2,2|0,-1,-1', 'G:1,-2,2|2,-3,-4', 'G:1,-2,2|6,-2,-5', 'G:1,-2,3|2,-5,-4', 'G:1,-2,3|4,-7,-6', 'G:1,-3,0|0,0,-14', 'G:1,-3,0|0,0,-30', 'G:1,-3,0|0,0,-5', 'G:1,-3,0|0,0,-7', 'G:1,-3,0|0,0,5', 'G:1,-3,3|0,-1,-1', 'G:1,-3,7|5,-3,-2', 'G:1,-4,-5|13,17,-11', 'G:1,-4,0|0,0,-17', 'G:1,-4,0|0,0,7', 'G:1,-4,1|7,1,-3', 'G:1,-4,5|7,-7,-7', 'G:1,-4,8|4,-15,-8', 'G:1,-5,0|0,0,-9', 'G:1,-6,0|0,0,-5', 'G:1,-6,5|-6,9,12', 'G:1,-6,5|19,-11,-17', 'G:1,-7,3|22,-5,-19', 'G:1,-7,4|15,-7,-16', 'G:1,-8,5|-3,-1,-1', 'G:1,0,-3|-3,5,-1', 'G:1,0,0|0,0,-1', 'G:1,0,0|0,0,-4', 'G:1,0,0|0,0,0', 'G:1,0,0|0,0,1', 'G:1,0,0|0,0,2', 'G:1,0,0|0,1,0', 'G:1,0,0|0,2,0', 'G:1,0,0|0,3,-5', 'G:1,0,0|0,3,0', 'G:1,0,0|0,4,0', 'G:1,0,0|0,5,0', 'G:1,0,0|0,70,0', 'G:1,0,0|0,9,0', 'G:1,0,1|1,-2,-1', 'G:1,0,1|1,-3,-1', 'G:1,0,1|1,2,-1', 'G:1,0,1|3,-2,-3', 'G:1,0,1|4,-1,-4', 'G:1,0,2|-2,-1,1', 'G:1,0,2|2,-4,-1', 'G:1,1,-4|-2,6,1', 'G:1,1,-5|-15,20,1', 'G:1,1,-5|-9,4,-1', 'G:1,1,0|-1,1,-3', 'G:1,1,0|-1,1,3', 'G:1,1,0|0,0,-1', 'G:1,1,0|0,0,-3', 'G:1,1,0|0,0,0', 'G:1,1,0|0,0,1', 'G:1,1,0|0,0,10', 'G:1,1,0|0,0,2', 'G:1,1,0|0,0,3', 'G:1,1,1|-1,-2,3', 'G:1,1,1|-2,-3,5', 'G:1,1,1|-3,-2,5', 'G:1,1,1|0,-2,2', 'G:1,1,1|0,0,0', 'G:1,1,1|2,-1,-1', 'G:1,1,2|0,-6,3', 'G:1,11,-4|-3,5,13', 'G:1,2,-1|-11,6,1', 'G:1,2,-1|-2,3,4', 'G:1,2,-1|-9,4,-1', 'G:1,2,-2|-6,15,12', 'G:1,2,0|0,0,-5', 'G:1,2,0|0,0,1', 'G:1,2,0|0,0,15', 'G:1,2,0|0,0,2', 'G:1,2,0|0,0,4', 'G:1,2,0|0,0,5', 'G:1,2,0|0,0,6', 'G:1,2,0|0,0,7', 'G:1,2,0|0,0,8', 'G:1,2,1|-4,1,2', 'G:1,2,1|1,-2,3', 'G:1,2,1|4,-5,6', 'G:1,2,2|6,-6,3', 'G:1,2,3|1,-2,1', 'G:1,2,9|-20,-26,8', 'G:1,3,-2|-7,7,7', 'G:1,3,-2|1,3,5', 'G:1,3,0|0,0,-7', 'G:1,3,0|0,0,0', 'G:1,3,0|0,0,4', 'G:1,3,4|11,-5,1', 'G:1,4,-4|-4,7,6', 'G:1,4,-7|-4,15,8', 'G:1,4,0|0,0,-9', 'G:1,4,0|0,0,9', 'G:1,5,0|0,0,-7', 'G:1,5,0|0,0,14', 'G:1,5,0|0,0,3', 'G:1,7,0|0,0,25', 'G:1,7,0|0,0,50', 'G:10,-11,0|0,0,-24', 'G:10,1,0|0,0,-36', 'G:10,1,0|0,0,-8', 'G:10,5,2|4,-8,0', 'G:10,7,0|0,0,-2', 'G:11,-3,0|0,0,-30', 'G:14,-39,0|0,0,-204', 'G:14,3,0|0,0,-8', 'G:2,-1,-1|-3,13,-19', 'G:2,-1,-1|-4,11,-19', 'G:2,-1,-1|1,4,-2', 'G:2,-1,-2|5,14,-2', 'G:2,-1,-3|-6,12,-8', 'G:2,-1,-3|3,12,-2', 'G:2,-1,0|0,0,-10', 'G:2,-1,0|0,0,-12', 'G:2,-1,0|0,0,-2', 'G:2,-1,0|0,0,-4', 'G:2,-1,0|0,0,-5', 'G:2,-1,0|0,0,-7', 'G:2,-1,0|0,0,0', 'G:2,-1,2|6,2,-5', 'G:2,-1,3|0,0,0', 'G:2,-1,3|12,-12,-12', 'G:2,-1,3|2,1,-1', 'G:2,-1,3|5,1,-3', 'G:2,-1,3|6,-3,-5', 'G:2,-1,4|8,-4,-5', 'G:2,-11,0|0,0,-14', 'G:2,-2,-3|-4,5,-6', 'G:2,-2,-9|-5,-14,2', 'G:2,-3,0|0,0,-10', 'G:2,-3,0|0,0,-13', 'G:2,-3,0|0,0,-14', 'G:2,-3,0|0,0,-5', 'G:2,-3,0|0,0,-8', 'G:2,-3,0|0,0,0', 'G:2,-3,0|0,0,4', 'G:2,-3,1|-5,-9,-17', 'G:2,-3,1|0,0,0', 'G:2,-3,6|0,-14,-7', 'G:2,-4,-3|-4,7,-12', 'G:2,-4,1|12,1,-20', 'G:2,-4,1|13,0,-26', 'G:2,-4,1|15,1,-26', 'G:2,-4,1|17,2,-26', 'G:2,-5,-9|-6,12,-8', 'G:2,-7,0|0,0,-12', 'G:2,-7,0|0,0,-16', 'G:2,-7,0|0,0,-24', 'G:2,-7,6|17,-2,-8', 'G:2,0,1|1,4,-2', 'G:2,0,1|2,0,-4', 'G:2,0,1|6,-9,-12', 'G:2,1,-1|-3,5,-1', 'G:2,1,-2|-2,6,1', 'G:2,1,0|-1,2,-2', 'G:2,1,0|-1,2,1', 'G:2,1,0|-2,4,0', 'G:2,1,0|-2,4,1', 'G:2,1,0|0,0,-1', 'G:2,1,0|0,0,-2', 'G:2,1,0|0,0,-3', 'G:2,1,0|0,0,-4', 'G:2,1,0|0,0,-7', 'G:2,1,0|0,0,-8', 'G:2,1,0|0,0,0', 'G:2,1,0|0,0,8', 'G:2,1,1|-1,0,2', 'G:2,1,1|-5,8,2', 'G:2,1,1|1,-2,0', 'G:2,1,1|2,-4,0', 'G:2,1,2|-4,8,0', 'G:2,1,2|-6,2,5', 'G:2,1,5|6,-17,1', 'G:2,2,-1|-14,14,0', 'G:2,2,-1|-4,7,6', 'G:2,2,1|-15,7,16', 'G:2,2,1|-2,0,4', 'G:2,3,0|0,0,-8', 'G:2,5,0|0,0,-12', 'G:2,5,0|0,0,24', 'G:2,5,1|-22,5,19', 'G:2,5,3|11,-5,1', 'G:2,5,3|17,-2,-8', 'G:2,9,-3|6,4,16', 'G:2,9,0|0,0,102', 'G:2,9,2|-34,4,16', 'G:2,9,2|17,-2,-8', 'G:3,-1,0|0,0,-1', 'G:3,-1,0|0,0,-5', 'G:3,-1,0|0,0,-7', 'G:3,-1,0|0,0,0', 'G:3,-1,2|0,-14,-7', 'G:3,-1,3|1,-12,-5', 'G:3,-1,4|-6,2,5', 'G:3,-10,9|4,-6,-8', 'G:3,-13,6|-5,-9,-17', 'G:3,-2,0|0,0,-14', 'G:3,-2,0|0,0,-4', 'G:3,-2,0|0,0,-5', 'G:3,-2,0|0,0,-8', 'G:3,-2,0|0,0,1', 'G:3,-4,0|0,0,-15', 'G:3,-4,0|0,0,-25', 'G:3,-4,0|0,0,-5', 'G:3,-4,0|0,0,5', 'G:3,-7,0|0,0,-5', 'G:3,0,-1|-4,7,-12', 'G:3,0,-2|0,6,0', 'G:3,0,1|2,-2,-6', 'G:3,0,5|5,1,-3', 'G:3,1,-1|-6,17,-1', 'G:3,1,0|0,0,-5', 'G:3,1,0|0,0,0', 'G:3,1,0|0,0,8', 'G:3,1,0|1,-3,-6', 'G:3,1,4|6,2,-5', 'G:3,2,0|0,0,-1', 'G:3,2,0|0,0,-7', 'G:3,2,0|0,0,13', 'G:3,4,-3|5,9,17', 'G:3,4,0|0,0,-11', 'G:3,4,0|0,0,0', 'G:3,4,0|0,0,7', 'G:3,5,0|0,0,-11', 'G:3,5,0|0,0,28', 'G:3,6,-5|-8,14,12', 'G:3,7,0|0,0,10', 'G:4,-1,0|0,0,-10', 'G:4,-1,0|0,0,-2', 'G:4,-1,0|0,0,-4', 'G:4,-1,0|0,0,0', 'G:4,-3,0|0,0,-10', 'G:4,-3,0|0,0,2', 'G:4,-4,-3|10,13,-4', 'G:4,-4,-3|30,39,-12', 'G:4,-5,-3|13,17,-11', 'G:4,-7,0|0,0,-30', 'G:4,-7,9|19,-11,-17', 'G:4,0,-3|3,14,4', 'G:4,1,0|0,0,-6', 'G:4,1,0|0,0,14', 'G:4,1,3|12,-12,-12', 'G:4,1,4|-1,-4,2', 'G:4,2,1|1,-2,0', 'G:4,3,0|-30,40,2', 'G:4,3,0|0,0,-1', 'G:4,3,0|0,0,-10', 'G:4,3,0|0,0,-11', 'G:4,3,0|0,0,-4', 'G:4,3,0|0,0,-5', 'G:4,3,0|0,0,0', 'G:4,3,0|0,0,10', 'G:4,3,0|0,0,25', 'G:4,3,0|0,0,5', 'G:4,3,2|-8,6,7', 'G:4,4,1|4,-7,12', 'G:4,5,0|0,0,-2', 'G:4,7,0|0,0,26', 'G:5,-1,0|0,0,-13', 'G:5,-2,0|0,0,-8', 'G:5,-2,4|4,-12,-11', 'G:5,1,0|0,0,-7', 'G:5,1,0|0,0,-9', 'G:5,2,0|0,0,-1', 'G:5,2,0|0,0,-8', 'G:5,2,1|-2,2,6', 'G:5,2,4|-8,6,7', 'G:5,3,0|0,0,-1', 'G:5,3,0|0,0,8', 'G:6,-1,-1|3,14,4', 'G:6,-13,0|0,0,-16', 'G:6,-2,1|5,14,-2', 'G:6,-7,10|18,-6,-15', 'G:6,1,5|-1,-4,2', 'G:6,3,1|-2,4,0', 'G:6,3,2|2,-4,0', 'G:600,0,1|0,43200,0', 'G:7,-1,0|0,0,-50', 'G:7,-1,0|0,0,5', 'G:7,-4,0|0,0,-10', 'G:7,4,0|0,0,5', 'G:7,4,0|4,-7,12', 'G:8,-1,0|0,0,-10', 'G:8,-1,4|2,-24,-10', 'G:8,-1,4|4,-12,-11', 'G:8,-15,0|0,0,-102', 'G:8,-7,0|0,0,-10', 'G:9,-8,0|0,0,-7', 'K:3,k|2,4', 'K:4,k,-2|3,2,5', 'K:k,6|2,3', 'W:0,0,1|0,1,0', 'W:0,0,1|0,1,1', 'W:0,0,1|0,1,2', 'W:0,0,1|0,2,-1', 'W:0,0,1|0,2,-3', 'W:0,0,1|0,2,1', 'W:0,0,1|0,800,-1', 'W:0,0,1|1,-1,4', 'W:0,0,1|1,0,0', 'W:0,0,1|1,0,1', 'W:0,0,1|2,0,1', 'W:0,0,1|2,2,-1', 'W:0,0,1|2,3,0', 'W:0,0,1|3,0,-2', 'W:0,0,1|3,0,1', 'W:0,0,1|600,0,1', 'W:0,0,1|600,0,361', 'W:0,0,1|8,0,3', 'W:0,1,-1|1,-2,2', 'W:0,1,-1|1,-7,4', 'W:0,1,-1|1,0,1', 'W:0,1,-1|1,0,2', 'W:0,1,-1|1,1,0', 'W:0,1,-1|3,2,0', 'W:0,1,-1|4,0,1', 'W:0,1,-1|4,3,2', 'W:0,1,0|0,1,3', 'W:0,1,0|1,-1,0', 'W:0,1,0|1,-2,0', 'W:0,1,0|1,0,0', 'W:0,1,0|1,1,0', 'W:0,1,0|1,3,0', 'W:0,1,0|2,-1,0', 'W:0,1,0|2,1,0', 'W:0,1,0|2,2,5', 'W:0,1,0|2,9,0', 'W:0,1,0|3,-4,0', 'W:0,1,0|3,1,0', 'W:0,1,0|3,2,0', 'W:0,1,0|3,4,0', 'W:0,1,1|1,0,0', 'W:0,1,1|1,0,1', 'W:0,1,1|2,1,0', 'W:0,1,2|0,2,3', 'W:0,1,2|1,0,1', 'W:0,1,2|1,1,0', 'W:0,1,2|2,0,1', 'W:0,1,2|2,1,0', 'W:0,1,2|5,3,3', 'W:0,1,3|0,5,3', 'W:0,1,3|1,0,0', 'W:0,1,3|1,2,0', 'W:0,1,3|2,3,3', 'W:0,1,4|1,2,-1', 'W:0,1,6|2,-2,-9', 'W:0,2,-1|3,0,-2', 'W:0,2,-1|3,1,0', 'W:0,2,-3|1,-1,4', 'W:0,2,1|1,0,0', 'W:0,2,1|2,-1,0', 'W:0,2,1|5,0,1', 'W:0,2,3|1,-1,-2', 'W:0,2,3|1,2,1', 'W:0,2,3|2,-1,-3', 'W:0,20,3|1,0,0', 'W:0,3,1|1,-1,2', 'W:0,3,1|2,1,0', 'W:0,3,1|2,5,1', 'W:0,3,2|1,0,0', 'W:0,3,2|1,0,2', 'W:0,3,2|2,0,1', 'W:0,3,2|5,3,4', 'W:0,3,4|2,0,1', 'W:0,4,-1|2,-3,5', 'W:0,4,-1|2,1,4', 'W:0,4,-1|2,9,2', 'W:0,4,1|1,0,0', 'W:0,4,5|8,0,3', 'W:0,5,1|1,0,0', 'W:0,5,2|1,0,0', 'W:0,5,2|3,1,4', 'W:0,5,3|1,0,0', 'W:0,6,7|2,-1,0', 'W:0,6,7|3,0,1', 'W:0,800,-1|600,0,1', 'W:0,800,719|1200,800,723', 'W:0,800,719|600,0,361', 'W:1,-1,-1|1,0,1', 'W:1,-1,-1|4,0,1', 'W:1,-1,-2|1,1,0', 'W:1,-1,0|1,-9,0', 'W:1,-1,0|1,0,0', 'W:1,-1,0|1,1,0', 'W:1,-1,0|1,3,0', 'W:1,-1,0|2,-1,0', 'W:1,-1,0|2,1,0', 'W:1,-1,0|3,-2,0', 'W:1,-1,0|3,1,0', 'W:1,-1,0|3,5,0', 'W:1,-1,0|470,171,0', 'W:1,-1,0|5,1,0', 'W:1,-1,2|3,1,-1', 'W:1,-1,2|4,0,3', 'W:1,-1,2|5,2,4', 'W:1,-1,3|2,1,0', 'W:1,-1,5|1,0,-2', 'W:1,-10,5|2,-3,1', 'W:1,-11,0|3,-4,0', 'W:1,-2,-1|1,0,2', 'W:1,-2,-4|3,-2,1', 'W:1,-2,0|1,-2,0', 'W:1,-2,0|1,-3,0', 'W:1,-2,0|1,1,0', 'W:1,-2,0|1,2,0', 'W:1,-2,0|1,3,0', 'W:1,-2,0|1,8,0', 'W:1,-2,0|2,1,0', 'W:1,-2,0|2,3,0', 'W:1,-2,0|3,-1,0', 'W:1,-2,0|3,1,0', 'W:1,-2,0|3,4,0', 'W:1,-2,0|3,5,0', 'W:1,-2,0|4,-1,0', 'W:1,-2,0|4,-3,0', 'W:1,-2,0|5,-2,0', 'W:1,-2,0|5,1,0', 'W:1,-2,0|7,6,0', 'W:1,-2,1|2,1,-1', 'W:1,-2,1|2,9,-3', 'W:1,-2,2|1,-2,2', 'W:1,-2,2|1,-6,5', 'W:1,-2,2|1,2,-1', 'W:1,-2,2|3,-1,4', 'W:1,-2,3|1,-2,3', 'W:1,-2,3|2,2,-1', 'W:1,-2,4|3,5,-1', 'W:1,-3,-2|1,2,0', 'W:1,-3,-2|2,-1,4', 'W:1,-3,-2|2,0,1', 'W:1,-3,-2|2,1,1', 'W:1,-3,-2|3,1,4', 'W:1,-3,0|1,0,0', 'W:1,-3,0|1,1,0', 'W:1,-3,0|1,3,0', 'W:1,-3,0|12,-5,0', 'W:1,-3,0|2,-1,0', 'W:1,-3,0|2,1,0', 'W:1,-3,0|3,1,0', 'W:1,-3,0|5,-1,0', 'W:1,-3,0|5,2,0', 'W:1,-3,2|2,-1,-1', 'W:1,-3,4|2,2,1', 'W:1,-3,4|3,-13,15', 'W:1,-4,-5|3,-1,2', 'W:1,-4,0|1,3,0', 'W:1,-4,0|2,-3,0', 'W:1,-4,0|2,3,0', 'W:1,-4,0|2,5,0', 'W:1,-4,0|3,-2,0', 'W:1,-4,0|5,2,0', 'W:1,-4,2|3,2,5', 'W:1,-4,8|2,0,1', 'W:1,-4,8|2,2,1', 'W:1,-5,-6|5,-3,6', 'W:1,-5,0|2,3,0', 'W:1,-5,0|3,-2,0', 'W:1,-5,0|4,1,0', 'W:1,-5,0|5,1,0', 'W:1,-6,5|3,-1,4', 'W:1,-9,0|3,5,0', 'W:1,0,-2|3,1,0', 'W:1,0,0|1,0,0', 'W:1,0,0|1,0,2', 'W:1,0,0|1,1,0', 'W:1,0,0|1,1,1', 'W:1,0,0|1,1,2', 'W:1,0,0|1,2,0', 'W:1,0,0|1,2,3', 'W:1,0,0|1,3,0', 'W:1,0,0|2,1,0', 'W:1,0,0|2,2,5', 'W:1,0,0|2,5,0', 'W:1,0,0|3,-4,0', 'W:1,0,0|3,0,-2', 'W:1,0,0|3,2,0', 'W:1,0,0|3,4,0', 'W:1,0,0|4,-3,0', 'W:1,0,0|4,3,0', 'W:1,0,1|2,1,0', 'W:1,0,2|1,2,1', 'W:1,0,2|2,-1,3', 'W:1,0,2|2,1,-2', 'W:1,0,2|2,1,0', 'W:1,0,2|5,0,2', 'W:1,1,0|1,1,0', 'W:1,1,0|1,2,0', 'W:1,1,0|1,3,0', 'W:1,1,0|10,1,0', 'W:1,1,0|2,-1,3', 'W:1,1,0|2,1,-1', 'W:1,1,0|2,1,0', 'W:1,1,0|3,-2,0', 'W:1,1,0|3,0,1', 'W:1,1,0|3,1,0', 'W:1,1,0|3,2,0', 'W:1,1,0|4,-3,0', 'W:1,1,0|4,0,3', 'W:1,1,0|4,1,0', 'W:1,1,0|4,3,0', 'W:1,1,0|4,5,1', 'W:1,1,0|5,2,0', 'W:1,1,0|7,-1,0', 'W:1,1,0|7,3,0', 'W:1,1,0|7,4,0', 'W:1,1,1|1,1,1', 'W:1,1,1|1,2,3', 'W:1,1,1|2,-1,0', 'W:1,1,1|3,2,2', 'W:1,1,1|4,-1,0', 'W:1,1,1|5,2,3', 'W:1,1,2|1,3,-1', 'W:1,1,2|2,-1,3', 'W:1,1,2|2,1,-1', 'W:1,1,2|2,4,1', 'W:1,1,2|3,0,5', 'W:1,1,5|1,2,-1', 'W:1,2,-1|2,0,1', 'W:1,2,-1|2,5,3', 'W:1,2,-2|4,-4,7', 'W:1,2,-2|6,3,2', 'W:1,2,-4|3,-1,2', 'W:1,2,0|1,2,0', 'W:1,2,0|1,3,0', 'W:1,2,0|1,5,0', 'W:1,2,0|2,-1,-3', 'W:1,2,0|2,-1,0', 'W:1,2,0|2,-1,3', 'W:1,2,0|2,-1,4', 'W:1,2,0|2,-3,0', 'W:1,2,0|2,1,0', 'W:1,2,0|3,-1,0', 'W:1,2,0|3,-2,0', 'W:1,2,0|3,1,0', 'W:1,2,0|3,1,4', 'W:1,2,0|3,2,0', 'W:1,2,0|4,-1,0', 'W:1,2,0|4,3,0', 'W:1,2,0|5,1,0', 'W:1,2,0|5,2,0', 'W:1,2,0|6,1,0', 'W:1,2,1|2,-1,-3', 'W:1,2,1|2,1,0', 'W:1,2,1|3,0,-2', 'W:1,2,2|2,-1,2', 'W:1,2,2|2,-2,1', 'W:1,2,2|2,1,-2', 'W:1,2,3|1,2,3', 'W:1,2,3|2,4,5', 'W:1,2,3|5,0,1', 'W:1,2,9|3,-2,1', 'W:1,2,9|4,-4,-3', 'W:1,3,-1|2,-1,3', 'W:1,3,-2|2,-1,3', 'W:1,3,0|1,3,0', 'W:1,3,0|1,4,0', 'W:1,3,0|2,-1,0', 'W:1,3,0|2,-3,0', 'W:1,3,0|2,1,0', 'W:1,3,0|2,3,0', 'W:1,3,0|3,-1,0', 'W:1,3,0|3,-2,0', 'W:1,3,0|3,-4,0', 'W:1,3,0|3,1,0', 'W:1,3,0|3,2,0', 'W:1,3,0|3,4,0', 'W:1,3,0|3,5,0', 'W:1,3,0|4,-1,0', 'W:1,3,0|4,-3,0', 'W:1,3,0|4,1,0', 'W:1,3,0|4,3,0', 'W:1,3,0|5,1,0', 'W:1,3,1|2,1,0', 'W:1,3,1|6,5,3', 'W:1,3,3|2,1,1', 'W:1,3,3|4,1,2', 'W:1,3,4|5,0,2', 'W:1,4,0|2,-1,0', 'W:1,4,0|2,1,0', 'W:1,4,0|3,-2,0', 'W:1,4,0|3,1,0', 'W:1,4,0|4,1,0', 'W:1,4,2|3,0,-1', 'W:1,5,0|3,-1,0', 'W:1,5,0|3,-2,0', 'W:1,5,0|3,1,0', 'W:1,5,2|4,0,-3', 'W:1,6,0|2,-3,0', 'W:1,7,0|4,3,0', 'W:1,8,0|2,1,0', 'W:1,9,5|2,-1,-1', 'W:1,9,6|2,-1,-1', 'W:10,1,0|2,1,0', 'W:12,-5,0|3,4,0', 'W:13,-8,0|3,-4,0', 'W:15,-8,0|88,-47,0', 'W:15,1,0|3,-1,0', 'W:1549,3607,0|1915,-1607,0', 'W:17,-58,0|2,-7,0', 'W:17,-58,0|347,-1190,0', 'W:1915,-1607,0|433,250,0', 'W:2,-1,-2|2,-2,-9', 'W:2,-1,-2|4,-1,3', 'W:2,-1,0|2,-1,0', 'W:2,-1,0|2,-3,0', 'W:2,-1,0|2,-5,0', 'W:2,-1,0|2,1,0', 'W:2,-1,0|2,3,0', 'W:2,-1,0|2,5,0', 'W:2,-1,0|3,-4,0', 'W:2,-1,0|3,1,0', 'W:2,-1,0|3,2,0', 'W:2,-1,0|4,-7,0', 'W:2,-1,0|4,3,0', 'W:2,-1,0|7,-1,0', 'W:2,-1,2|4,0,-3', 'W:2,-1,3|2,-1,3', 'W:2,-1,3|2,4,1', 'W:2,-1,3|3,-4,6', 'W:2,-1,3|3,0,5', 'W:2,-1,3|4,5,-2', 'W:2,-1,3|5,1,-1', 'W:2,-1,4|5,3,1', 'W:2,-2,-5|2,2,5', 'W:2,-3,-4|2,0,-1', 'W:2,-3,0|2,-3,0', 'W:2,-3,0|2,-7,0', 'W:2,-3,0|2,5,0', 'W:2,-3,0|3,-2,0', 'W:2,-3,0|3,2,0', 'W:2,-3,0|4,-1,0', 'W:2,-3,0|4,1,0', 'W:2,-3,0|7,4,0', 'W:2,-3,0|8,-5,0', 'W:2,-3,1|2,-3,1', 'W:2,-3,1|5,1,-2', 'W:2,-5,0|2,-5,0', 'W:2,-5,0|2,3,0', 'W:2,-5,0|4,-3,0', 'W:2,-5,0|6,1,0', 'W:2,0,-1|2,0,-1', 'W:2,0,-1|2,1,0', 'W:2,0,-1|4,-3,-5', 'W:2,0,1|2,1,1', 'W:2,0,1|2,2,1', 'W:2,0,1|4,1,2', 'W:2,0,1|6,1,5', 'W:2,0,5|2,1,1', 'W:2,1,-1|2,9,-3', 'W:2,1,-2|8,-1,4', 'W:2,1,0|2,1,0', 'W:2,1,0|2,3,0', 'W:2,1,0|2,5,0', 'W:2,1,0|3,-1,0', 'W:2,1,0|3,1,0', 'W:2,1,0|3,2,0', 'W:2,1,0|3,4,0', 'W:2,1,0|4,1,0', 'W:2,1,0|4,2,1', 'W:2,1,0|4,3,0', 'W:2,1,0|5,1,0', 'W:2,1,0|5,3,0', 'W:2,1,0|6,3,2', 'W:2,1,10|4,3,0', 'W:2,1,2|5,3,4', 'W:2,1,2|6,3,2', 'W:2,1,6|5,-3,6', 'W:2,2,1|2,2,1', 'W:2,2,1|3,-5,5', 'W:2,2,1|4,0,3', 'W:2,2,1|5,1,6', 'W:2,3,0|2,3,0', 'W:2,3,0|3,-1,0', 'W:2,3,0|3,-2,0', 'W:2,3,0|3,4,0', 'W:2,3,0|4,-1,0', 'W:2,3,0|4,5,0', 'W:2,3,0|5,-1,0', 'W:2,3,0|5,2,0', 'W:2,3,0|6,1,0', 'W:2,3,0|7,1,0', 'W:2,3,1|2,3,1', 'W:2,4,1|3,0,5', 'W:2,4,1|4,8,3', 'W:2,5,0|3,7,0', 'W:2,5,0|4,-1,0', 'W:2,5,0|5,-1,0', 'W:2,5,1|3,-2,4', 'W:2,7,0|5,3,0', 'W:2,9,0|4,-7,0', 'W:2,9,0|6,-1,0', 'W:2,9,0|8,-15,0', 'W:3,-2,0|3,-4,0', 'W:3,-2,0|5,-2,0', 'W:3,-4,0|3,-4,0', 'W:3,-4,0|3,0,-2', 'W:3,-4,0|4,3,0', 'W:3,-4,0|5,-2,0', 'W:3,-4,0|5,3,0', 'W:3,-4,0|6,1,0', 'W:3,0,-1|7,4,0', 'W:3,0,-2|3,0,-2', 'W:3,0,1|5,2,1', 'W:3,0,5|4,1,7', 'W:3,1,-1|5,2,4', 'W:3,1,0|3,1,0', 'W:3,1,0|4,-1,0', 'W:3,1,0|4,3,0', 'W:3,1,0|5,-2,4', 'W:3,1,0|7,4,0', 'W:3,1,0|8,5,0', 'W:3,2,-4|5,1,-1', 'W:3,2,0|3,2,0', 'W:3,2,0|4,-1,0', 'W:3,2,0|4,3,0', 'W:3,2,0|5,3,0', 'W:3,4,0|3,4,0', 'W:3,4,0|4,-3,0', 'W:3,4,0|4,3,0', 'W:3,4,0|5,-1,0', 'W:3,4,0|5,-2,0', 'W:3,4,0|5,1,0', 'W:3,4,0|6,-1,0', 'W:3,5,-1|4,3,3', 'W:3,5,0|7,3,0', 'W:4,-1,0|4,1,0', 'W:4,-1,0|5,-2,0', 'W:4,-1,0|8,-5,0', 'W:4,-3,-5|8,-3,-7', 'W:4,-3,0|4,3,0', 'W:4,-3,0|5,-2,0', 'W:4,-7,0|7,3,0', 'W:4,1,0|5,3,0', 'W:4,1,0|5,6,0', 'W:4,1,0|8,-5,0', 'W:4,2,1|6,3,1', 'W:4,3,0|4,3,2', 'W:470,171,0|613,514,0', 'W:5,1,0|8,7,0', 'W:5,2,0|5,2,0', 'W:5,2,3|7,2,3', 'W:8,-15,0|8,-15,0'];
+    var FEST = ['G:0,0,1|-1,-1,0', 'G:0,0,1|0,0,0', 'G:0,0,1|1,0,0', 'G:0,0,1|4,-1,0', 'G:0,1,-1|-1,3,3', 'G:0,1,-1|3,1,1', 'G:0,1,0|-1,0,2', 'G:0,1,0|-3,0,0', 'G:0,1,0|-5,0,3', 'G:0,1,0|0,0,-1', 'G:0,1,0|0,0,-2', 'G:0,1,0|0,0,1', 'G:0,1,0|0,0,2', 'G:0,1,0|0,0,3', 'G:0,1,0|0,0,4', 'G:0,1,2|-1,-4,2', 'G:0,1,3|0,-3,1', 'G:0,1,5|2,-5,1', 'G:0,1,6|3,12,-2', 'G:0,1,7|5,14,-2', 'G:0,2,-1|-4,1,2', 'G:0,2,-3|-5,3,2', 'G:0,2,-3|0,0,0', 'G:0,2,3|4,-3,2', 'G:0,3,1|-3,-2,6', 'G:0,3,1|2,-2,6', 'G:0,4,-1|-17,2,8', 'G:0,4,-1|3,2,8', 'G:0,4,-3|-2,3,4', 'G:1,-1,-1|-1,2,-3', 'G:1,-1,-1|1,5,-4', 'G:1,-1,-2|-2,6,-4', 'G:1,-1,-3|0,3,-1', 'G:1,-1,-4|-6,6,-3', 'G:1,-1,0|0,0,-1', 'G:1,-1,0|0,0,-2', 'G:1,-1,0|0,0,-3', 'G:1,-1,0|0,0,-4', 'G:1,-1,0|0,0,-5', 'G:1,-1,0|0,0,-7', 'G:1,-1,0|0,0,-8', 'G:1,-1,0|0,0,1', 'G:1,-1,1|2,1,-1', 'G:1,-1,2|14,0,-7', 'G:1,-1,2|7,1,-3', 'G:1,-1,3|1,1,0', 'G:1,-10,-6|-4,11,-19', 'G:1,-10,-7|-3,13,-19', 'G:1,-10,5|-5,-9,-17', 'G:1,-2,-3|-1,7,-5', 'G:1,-2,-4|10,13,-4', 'G:1,-2,-5|-8,6,-4', 'G:1,-2,0|0,0,-10', 'G:1,-2,0|0,0,-4', 'G:1,-2,0|0,0,-5', 'G:1,-2,0|0,0,-7', 'G:1,-2,0|0,0,-8', 'G:1,-2,0|0,0,0', 'G:1,-2,0|0,0,3', 'G:1,-2,0|4,2,-10', 'G:1,-2,0|6,3,-13', 'G:1,-2,0|8,4,-13', 'G:1,-2,1|-1,-3,-5', 'G:1,-2,1|3,-5,-13', 'G:1,-2,2|0,-1,-1', 'G:1,-2,2|2,-3,-4', 'G:1,-2,2|6,-2,-5', 'G:1,-2,3|2,-5,-4', 'G:1,-2,3|4,-7,-6', 'G:1,-3,0|0,0,-11', 'G:1,-3,0|0,0,-14', 'G:1,-3,0|0,0,-30', 'G:1,-3,0|0,0,-5', 'G:1,-3,0|0,0,-7', 'G:1,-3,0|0,0,0', 'G:1,-3,0|0,0,5', 'G:1,-3,3|0,-1,-1', 'G:1,-3,3|6,-3,-5', 'G:1,-3,4|12,-36,-30', 'G:1,-3,4|2,-6,-5', 'G:1,-3,7|5,-3,-2', 'G:1,-4,-2|24,11,-10', 'G:1,-4,-5|13,17,-11', 'G:1,-4,0|0,0,-17', 'G:1,-4,0|0,0,7', 'G:1,-4,1|7,1,-3', 'G:1,-4,5|7,-7,-7', 'G:1,-4,8|4,-15,-8', 'G:1,-5,-4|-10,2,-5', 'G:1,-5,0|0,0,-9', 'G:1,-5,2|-1,-3,-7', 'G:1,-5,3|-1,-5,-8', 'G:1,-5,5|10,-7,-9', 'G:1,-6,0|0,0,-5', 'G:1,-6,5|-6,9,12', 'G:1,-6,5|19,-11,-17', 'G:1,-7,3|22,-5,-19', 'G:1,-7,4|15,-7,-16', 'G:1,-8,5|-3,-1,-1', 'G:1,0,-2|-10,2,-5', 'G:1,0,-2|-2,5,-1', 'G:1,0,-3|-15,12,-5', 'G:1,0,-3|-3,5,-1', 'G:1,0,0|0,0,-1', 'G:1,0,0|0,0,0', 'G:1,0,0|0,0,1', 'G:1,0,0|0,0,2', 'G:1,0,0|0,2,0', 'G:1,0,0|0,3,0', 'G:1,0,0|0,4,0', 'G:1,0,0|0,5,0', 'G:1,0,0|0,70,0', 'G:1,0,1|1,-2,-1', 'G:1,0,1|1,-3,-1', 'G:1,0,1|1,2,-1', 'G:1,0,1|3,-2,-3', 'G:1,0,1|4,-1,-4', 'G:1,0,2|-2,-1,1', 'G:1,0,2|2,-4,-1', 'G:1,1,-2|-19,1,-9', 'G:1,1,-4|-2,6,1', 'G:1,1,-5|-9,4,-1', 'G:1,1,0|-1,1,-3', 'G:1,1,0|-1,1,10', 'G:1,1,0|-1,1,3', 'G:1,1,0|0,0,-1', 'G:1,1,0|0,0,-3', 'G:1,1,0|0,0,0', 'G:1,1,0|0,0,1', 'G:1,1,0|0,0,10', 'G:1,1,0|0,0,2', 'G:1,1,0|0,0,3', 'G:1,1,1|-1,-2,3', 'G:1,1,1|-2,-3,5', 'G:1,1,1|-3,-2,5', 'G:1,1,1|0,-2,2', 'G:1,1,1|0,0,0', 'G:1,1,1|2,-1,-1', 'G:1,1,2|0,-6,3', 'G:1,1,9|-4,-23,3', 'G:1,11,-4|-3,5,13', 'G:1,2,-1|-11,6,1', 'G:1,2,-1|-2,3,4', 'G:1,2,-1|-9,4,-1', 'G:1,2,-1|1,3,7', 'G:1,2,-2|-4,12,10', 'G:1,2,-2|-6,15,12', 'G:1,2,0|-6,3,4', 'G:1,2,0|0,0,-5', 'G:1,2,0|0,0,1', 'G:1,2,0|0,0,15', 'G:1,2,0|0,0,4', 'G:1,2,0|0,0,5', 'G:1,2,0|0,0,6', 'G:1,2,0|0,0,7', 'G:1,2,0|0,0,8', 'G:1,2,1|-4,1,2', 'G:1,2,1|1,-2,3', 'G:1,2,1|4,-5,6', 'G:1,2,2|-14,-1,8', 'G:1,2,2|6,-6,3', 'G:1,2,3|1,-2,1', 'G:1,2,9|-20,-26,8', 'G:1,3,-2|-7,7,7', 'G:1,3,-2|1,3,5', 'G:1,3,0|0,0,-7', 'G:1,3,0|0,0,0', 'G:1,3,0|0,0,4', 'G:1,3,4|11,-5,1', 'G:1,3,4|3,-9,6', 'G:1,3,4|9,-11,6', 'G:1,4,-4|-4,7,6', 'G:1,4,-7|-4,15,8', 'G:1,4,0|0,0,-9', 'G:1,4,0|0,0,9', 'G:1,5,0|0,0,-7', 'G:1,5,0|0,0,14', 'G:1,5,0|0,0,3', 'G:1,5,1|-11,-1,16', 'G:1,6,25|37,-52,11', 'G:1,7,0|0,0,11', 'G:1,7,0|0,0,25', 'G:1,7,0|0,0,50', 'G:1,8,0|0,0,-11', 'G:1,9,0|0,0,13', 'G:10,-11,0|0,0,-24', 'G:10,1,0|0,0,-36', 'G:10,1,0|0,0,-8', 'G:10,2,-5|-7,50,6', 'G:10,5,2|4,-8,0', 'G:10,7,0|0,0,-2', 'G:11,-3,0|0,0,-30', 'G:11,0,-14|-14,16,-11', 'G:12,5,0|0,0,0', 'G:14,-39,0|0,0,-204', 'G:14,3,0|0,0,-8', 'G:14,9,-16|16,32,32', 'G:16,-12,-3|0,0,0', 'G:16,-12,-3|1560,2880,-3200', 'G:16,-412,-363|1560,2880,-3200', 'G:16,7,0|0,0,5', 'G:16,8,15|1560,2880,-3200', 'G:17,-5,-8|59,415,-134', 'G:19,15,7|-296,416,-88', 'G:19,8,0|0,0,5', 'G:2,-1,-1|-3,13,-19', 'G:2,-1,-1|-4,11,-19', 'G:2,-1,-1|1,4,-2', 'G:2,-1,-2|5,14,-2', 'G:2,-1,-3|-6,12,-8', 'G:2,-1,-3|3,12,-2', 'G:2,-1,-4|-14,16,-11', 'G:2,-1,0|0,0,-12', 'G:2,-1,0|0,0,-2', 'G:2,-1,0|0,0,-4', 'G:2,-1,0|0,0,-5', 'G:2,-1,0|0,0,-7', 'G:2,-1,0|0,0,0', 'G:2,-1,0|15,30,-24', 'G:2,-1,1|1,-1,-3', 'G:2,-1,2|6,2,-5', 'G:2,-1,3|0,0,0', 'G:2,-1,3|10,-7,-9', 'G:2,-1,3|11,-5,-9', 'G:2,-1,3|12,-12,-12', 'G:2,-1,3|12,-3,-9', 'G:2,-1,3|2,1,-1', 'G:2,-1,3|5,1,-3', 'G:2,-1,3|6,-3,-5', 'G:2,-1,4|-1,-10,-2', 'G:2,-1,4|8,-4,-5', 'G:2,-11,0|0,0,-14', 'G:2,-13,-15|15,30,-24', 'G:2,-17,0|0,0,-22', 'G:2,-2,-3|-4,5,-6', 'G:2,-2,-9|-5,-14,2', 'G:2,-2,1|-1,-5,-8', 'G:2,-2,1|2,-6,-16', 'G:2,-2,1|7,4,-6', 'G:2,-3,0|0,0,-10', 'G:2,-3,0|0,0,-13', 'G:2,-3,0|0,0,-14', 'G:2,-3,0|0,0,-5', 'G:2,-3,0|0,0,-8', 'G:2,-3,0|0,0,0', 'G:2,-3,0|0,0,4', 'G:2,-3,1|-5,-9,-17', 'G:2,-3,1|0,0,0', 'G:2,-3,6|0,-14,-7', 'G:2,-4,-3|-4,7,-12', 'G:2,-4,1|12,1,-20', 'G:2,-4,1|13,0,-26', 'G:2,-4,1|15,1,-26', 'G:2,-4,1|17,2,-26', 'G:2,-5,-9|-6,12,-8', 'G:2,-6,1|11,1,-16', 'G:2,-7,-5|-19,1,-9', 'G:2,-7,0|0,0,-12', 'G:2,-7,0|0,0,-16', 'G:2,-7,0|0,0,-24', 'G:2,-7,6|17,-2,-8', 'G:2,0,-1|1,10,2', 'G:2,0,1|1,4,-2', 'G:2,0,1|2,0,-4', 'G:2,0,1|6,-9,-12', 'G:2,1,-1|-3,5,-1', 'G:2,1,-2|-2,6,1', 'G:2,1,-2|-37,52,-11', 'G:2,1,-2|0,0,0', 'G:2,1,-2|2,4,4', 'G:2,1,0|-1,2,-2', 'G:2,1,0|-1,2,1', 'G:2,1,0|-2,4,0', 'G:2,1,0|-2,4,1', 'G:2,1,0|0,0,-1', 'G:2,1,0|0,0,-2', 'G:2,1,0|0,0,-3', 'G:2,1,0|0,0,-4', 'G:2,1,0|0,0,-7', 'G:2,1,0|0,0,-8', 'G:2,1,0|0,0,0', 'G:2,1,0|0,0,8', 'G:2,1,1|-1,0,2', 'G:2,1,1|-5,8,2', 'G:2,1,1|1,-2,0', 'G:2,1,1|2,-1,-3', 'G:2,1,1|2,-4,0', 'G:2,1,2|-4,8,0', 'G:2,1,2|-6,2,5', 'G:2,1,5|6,-17,1', 'G:2,2,-1|-4,7,6', 'G:2,2,-1|-5,7,4', 'G:2,2,1|-15,7,16', 'G:2,2,1|-2,0,4', 'G:2,3,0|0,0,-8', 'G:2,3,0|0,0,11', 'G:2,5,0|0,0,-12', 'G:2,5,0|0,0,13', 'G:2,5,0|0,0,24', 'G:2,5,1|-22,5,19', 'G:2,5,3|11,-5,1', 'G:2,5,3|17,-2,-8', 'G:2,9,-3|6,4,16', 'G:2,9,0|0,0,102', 'G:2,9,2|-34,4,16', 'G:2,9,2|17,-2,-8', 'G:20,2,15|150,300,-240', 'G:3,-1,0|0,0,-1', 'G:3,-1,0|0,0,-5', 'G:3,-1,0|0,0,-7', 'G:3,-1,0|0,0,0', 'G:3,-1,2|0,-14,-7', 'G:3,-1,3|1,-12,-5', 'G:3,-1,4|-6,2,5', 'G:3,-1,5|-2,-11,-1', 'G:3,-10,9|4,-6,-8', 'G:3,-13,6|-5,-9,-17', 'G:3,-2,-6|-2,24,-9', 'G:3,-2,0|0,0,-14', 'G:3,-2,0|0,0,-15', 'G:3,-2,0|0,0,-4', 'G:3,-2,0|0,0,-5', 'G:3,-2,0|0,0,-8', 'G:3,-2,0|0,0,1', 'G:3,-4,0|0,0,-15', 'G:3,-4,0|0,0,-25', 'G:3,-4,0|0,0,-5', 'G:3,-4,0|0,0,5', 'G:3,-5,0|0,0,-19', 'G:3,-6,7|33,-15,-27', 'G:3,-7,0|0,0,-5', 'G:3,-7,4|-8,-40,-64', 'G:3,0,-1|-4,7,-12', 'G:3,0,-2|0,6,0', 'G:3,0,1|1,-1,-3', 'G:3,0,4|-4,-23,3', 'G:3,0,5|5,1,-3', 'G:3,1,-1|-6,17,-1', 'G:3,1,0|-1,3,2', 'G:3,1,0|0,0,-5', 'G:3,1,0|0,0,8', 'G:3,1,0|1,-3,-6', 'G:3,1,2|-2,24,-9', 'G:3,1,4|6,2,-5', 'G:3,2,0|0,0,-1', 'G:3,2,0|0,0,-11', 'G:3,2,0|0,0,-7', 'G:3,2,0|0,0,13', 'G:3,4,-3|5,9,17', 'G:3,4,0|0,0,-11', 'G:3,4,0|0,0,7', 'G:3,5,-5|-5,7,4', 'G:3,5,0|0,0,-11', 'G:3,5,0|0,0,28', 'G:3,5,0|0,0,3', 'G:3,6,-5|-8,14,12', 'G:3,7,0|0,0,10', 'G:3,7,23|-59,-415,134', 'G:4,-1,0|0,0,-10', 'G:4,-1,0|0,0,-2', 'G:4,-1,0|0,0,-4', 'G:4,-1,0|0,0,0', 'G:4,-1,3|-2,-11,-1', 'G:4,-1,3|17,8,-20', 'G:4,-3,0|0,0,2', 'G:4,-4,-3|10,13,-4', 'G:4,-4,-3|30,39,-12', 'G:4,-5,-3|13,17,-11', 'G:4,-6,1|17,8,-20', 'G:4,-6,3|24,11,-10', 'G:4,-7,0|0,0,-30', 'G:4,-7,4|242,-16,-270', 'G:4,-7,9|19,-11,-17', 'G:4,0,-3|3,14,4', 'G:4,1,0|0,0,-6', 'G:4,1,0|0,0,14', 'G:4,1,3|12,-12,-12', 'G:4,1,4|-1,-4,2', 'G:4,2,1|1,-2,0', 'G:4,3,0|0,0,-1', 'G:4,3,0|0,0,-10', 'G:4,3,0|0,0,-11', 'G:4,3,0|0,0,-4', 'G:4,3,0|0,0,-5', 'G:4,3,0|0,0,0', 'G:4,3,0|0,0,25', 'G:4,3,0|0,0,5', 'G:4,3,2|-8,6,7', 'G:4,4,1|4,-7,12', 'G:4,5,0|0,0,-2', 'G:4,7,0|0,0,26', 'G:5,-1,-3|7,11,8', 'G:5,-1,0|0,0,-13', 'G:5,-10,1|24,11,-10', 'G:5,-2,0|0,0,-19', 'G:5,-2,0|0,0,-20', 'G:5,-2,0|0,0,-8', 'G:5,-2,4|4,-12,-11', 'G:5,-6,0|0,0,-20', 'G:5,0,1|0,10,0', 'G:5,1,0|0,0,-7', 'G:5,1,0|0,0,-9', 'G:5,2,0|0,0,-1', 'G:5,2,0|0,0,-8', 'G:5,2,1|-2,2,6', 'G:5,2,4|-8,6,7', 'G:5,3,0|0,0,-1', 'G:5,3,0|0,0,8', 'G:6,-1,-1|3,14,4', 'G:6,-13,0|0,0,-16', 'G:6,-14,-1|24,11,-10', 'G:6,-2,1|5,14,-2', 'G:6,-7,10|18,-6,-15', 'G:6,1,5|-1,-4,2', 'G:6,3,1|-2,4,0', 'G:6,3,2|2,-4,0', 'G:6,57,2|-242,16,270', 'G:600,0,1|0,43200,0', 'G:7,-1,0|0,0,-50', 'G:7,-1,0|0,0,5', 'G:7,-3,-2|7,11,8', 'G:7,-3,1|-2,-10,-16', 'G:7,-3,1|1,-1,-10', 'G:7,1,0|-5,35,-38', 'G:7,4,0|4,-7,12', 'G:8,-1,0|0,0,-10', 'G:8,-1,4|2,-24,-10', 'G:8,-1,4|4,-12,-11', 'G:8,-15,0|0,0,-102', 'G:8,-7,0|0,0,-10', 'G:8,1,1|-7,50,6', 'G:8,12,3|-54,40,-16', 'G:9,-1,0|0,0,-15', 'G:9,-8,0|0,0,-10', 'G:9,-8,0|0,0,-7', 'G:9,0,10|20,-14,-18', 'G:9,10,17|-14,-1,8', 'K:2,-1,k|3,1,2', 'K:3,k|2,4', 'K:4,k,-2|3,2,5', 'K:k,-2,3|4,5,-2', 'K:k,9|4,-6', 'W:0,0,1|0,1,0', 'W:0,0,1|0,1,2', 'W:0,0,1|0,2,-1', 'W:0,0,1|0,2,-3', 'W:0,0,1|0,2,1', 'W:0,0,1|0,800,-1', 'W:0,0,1|1,-1,4', 'W:0,0,1|1,0,0', 'W:0,0,1|1,0,1', 'W:0,0,1|1,2,-1', 'W:0,0,1|1,2,-2', 'W:0,0,1|1,4,0', 'W:0,0,1|10,0,3', 'W:0,0,1|3,0,-2', 'W:0,0,1|3,0,1', 'W:0,0,1|5,0,1', 'W:0,0,1|600,0,1', 'W:0,0,1|600,0,361', 'W:0,0,1|8,0,3', 'W:0,1,-1|1,-2,2', 'W:0,1,-1|1,-7,4', 'W:0,1,-1|1,0,1', 'W:0,1,-1|1,0,2', 'W:0,1,-1|1,1,0', 'W:0,1,-1|2,0,1', 'W:0,1,-1|3,1,0', 'W:0,1,-1|3,2,0', 'W:0,1,-1|4,0,1', 'W:0,1,-1|4,3,2', 'W:0,1,-4|0,4,1', 'W:0,1,-4|1,0,0', 'W:0,1,0|0,1,0', 'W:0,1,0|0,1,3', 'W:0,1,0|1,-1,0', 'W:0,1,0|1,-1,2', 'W:0,1,0|1,-2,0', 'W:0,1,0|1,-3,0', 'W:0,1,0|1,0,0', 'W:0,1,0|1,1,0', 'W:0,1,0|1,3,0', 'W:0,1,0|2,-1,0', 'W:0,1,0|2,1,0', 'W:0,1,0|2,2,5', 'W:0,1,0|2,9,0', 'W:0,1,0|3,-2,5', 'W:0,1,0|3,-4,0', 'W:0,1,0|3,1,0', 'W:0,1,0|3,2,0', 'W:0,1,0|3,4,0', 'W:0,1,0|3,5,0', 'W:0,1,0|4,0,-1', 'W:0,1,0|5,-2,0', 'W:0,1,1|1,0,1', 'W:0,1,1|1,4,0', 'W:0,1,1|2,-1,3', 'W:0,1,1|2,1,0', 'W:0,1,2|0,2,3', 'W:0,1,2|1,0,1', 'W:0,1,2|1,1,0', 'W:0,1,2|2,0,1', 'W:0,1,2|2,1,0', 'W:0,1,2|5,3,3', 'W:0,1,3|1,0,0', 'W:0,1,4|1,2,-1', 'W:0,1,6|2,-2,-9', 'W:0,10,1|5,0,1', 'W:0,10,9|16,-12,-3', 'W:0,10,9|16,8,15', 'W:0,2,-1|3,0,-2', 'W:0,2,-1|3,1,0', 'W:0,2,-3|1,-1,4', 'W:0,2,-5|6,5,10', 'W:0,2,1|1,0,0', 'W:0,2,1|2,-1,0', 'W:0,2,3|1,-1,-2', 'W:0,2,3|1,2,1', 'W:0,2,3|2,-1,-3', 'W:0,2,5|8,12,3', 'W:0,20,3|1,0,0', 'W:0,3,1|1,-1,2', 'W:0,3,1|2,0,1', 'W:0,3,1|2,5,1', 'W:0,3,1|4,0,-1', 'W:0,3,2|1,0,0', 'W:0,3,2|1,0,2', 'W:0,3,2|2,0,1', 'W:0,3,2|5,3,4', 'W:0,3,8|3,-2,-6', 'W:0,4,-1|2,-3,5', 'W:0,4,-1|2,1,4', 'W:0,4,-1|2,9,2', 'W:0,4,1|1,0,0', 'W:0,4,3|3,3,1', 'W:0,4,3|4,6,5', 'W:0,4,5|2,-1,0', 'W:0,4,5|20,2,15', 'W:0,4,5|8,0,3', 'W:0,5,1|1,0,0', 'W:0,5,2|1,0,-2', 'W:0,5,2|1,0,0', 'W:0,5,2|3,1,4', 'W:0,5,2|4,-1,3', 'W:0,6,1|10,0,3', 'W:0,6,7|2,-1,0', 'W:0,6,7|3,0,1', 'W:0,800,-1|600,0,1', 'W:0,800,719|1200,800,723', 'W:0,800,719|600,0,361', 'W:1,-1,-1|1,0,1', 'W:1,-1,-1|4,0,1', 'W:1,-1,-2|1,1,0', 'W:1,-1,-2|2,1,-1', 'W:1,-1,-4|1,1,0', 'W:1,-1,-4|2,-2,1', 'W:1,-1,0|1,-9,0', 'W:1,-1,0|1,0,0', 'W:1,-1,0|1,1,0', 'W:1,-1,0|1,3,0', 'W:1,-1,0|1,5,0', 'W:1,-1,0|2,-1,0', 'W:1,-1,0|2,1,0', 'W:1,-1,0|3,-2,0', 'W:1,-1,0|3,1,0', 'W:1,-1,0|3,5,0', 'W:1,-1,0|470,171,0', 'W:1,-1,0|5,1,0', 'W:1,-1,2|3,1,-1', 'W:1,-1,2|4,0,3', 'W:1,-1,2|5,2,4', 'W:1,-1,3|2,1,0', 'W:1,-1,5|1,0,-2', 'W:1,-10,5|2,-3,1', 'W:1,-11,0|3,-4,0', 'W:1,-2,-1|1,0,2', 'W:1,-2,-2|2,2,1', 'W:1,-2,-3|1,3,4', 'W:1,-2,-3|11,7,5', 'W:1,-2,-3|2,1,1', 'W:1,-2,-3|7,1,0', 'W:1,-2,-4|1,1,0', 'W:1,-2,-4|3,-2,1', 'W:1,-2,-5|3,4,2', 'W:1,-2,0|1,-2,0', 'W:1,-2,0|1,-3,0', 'W:1,-2,0|1,1,0', 'W:1,-2,0|1,2,0', 'W:1,-2,0|1,3,0', 'W:1,-2,0|1,8,0', 'W:1,-2,0|2,1,0', 'W:1,-2,0|2,3,0', 'W:1,-2,0|3,-1,0', 'W:1,-2,0|3,1,0', 'W:1,-2,0|3,4,0', 'W:1,-2,0|3,5,0', 'W:1,-2,0|4,-1,0', 'W:1,-2,0|4,-3,0', 'W:1,-2,0|5,-2,0', 'W:1,-2,0|5,1,0', 'W:1,-2,0|7,6,0', 'W:1,-2,1|2,1,-1', 'W:1,-2,1|2,9,-3', 'W:1,-2,2|1,-2,2', 'W:1,-2,2|1,-6,5', 'W:1,-2,2|1,2,-1', 'W:1,-2,2|3,-1,4', 'W:1,-2,3|1,-2,3', 'W:1,-2,3|1,2,0', 'W:1,-2,3|2,2,-1', 'W:1,-2,4|3,5,-1', 'W:1,-3,-2|1,2,0', 'W:1,-3,-2|2,-1,4', 'W:1,-3,-2|2,0,1', 'W:1,-3,-2|2,1,1', 'W:1,-3,-2|3,1,4', 'W:1,-3,-2|4,0,-1', 'W:1,-3,0|1,-3,0', 'W:1,-3,0|1,0,0', 'W:1,-3,0|1,1,0', 'W:1,-3,0|1,3,0', 'W:1,-3,0|12,-5,0', 'W:1,-3,0|2,-1,0', 'W:1,-3,0|2,1,0', 'W:1,-3,0|2,5,0', 'W:1,-3,0|3,1,0', 'W:1,-3,0|4,3,0', 'W:1,-3,0|5,-1,0', 'W:1,-3,0|5,2,0', 'W:1,-3,2|2,-1,-1', 'W:1,-3,4|2,2,1', 'W:1,-3,4|3,-13,15', 'W:1,-3,4|4,3,-2', 'W:1,-4,-2|3,-2,5', 'W:1,-4,-2|5,-10,1', 'W:1,-4,-5|3,-1,2', 'W:1,-4,0|1,3,0', 'W:1,-4,0|2,-3,0', 'W:1,-4,0|2,3,0', 'W:1,-4,0|2,5,0', 'W:1,-4,0|3,-2,0', 'W:1,-4,0|5,2,0', 'W:1,-4,2|3,2,5', 'W:1,-4,8|2,0,1', 'W:1,-4,8|2,2,1', 'W:1,-5,-6|5,-3,6', 'W:1,-5,0|2,3,0', 'W:1,-5,0|3,-2,0', 'W:1,-5,0|4,1,0', 'W:1,-5,0|5,1,0', 'W:1,-6,0|3,-2,0', 'W:1,-6,5|3,-1,4', 'W:1,-8,-3|1,1,-2', 'W:1,-9,0|3,5,0', 'W:1,0,-2|1,1,3', 'W:1,0,-2|3,1,0', 'W:1,0,-2|4,-1,3', 'W:1,0,-3|2,5,6', 'W:1,0,-3|4,5,0', 'W:1,0,0|1,0,0', 'W:1,0,0|1,0,2', 'W:1,0,0|1,1,0', 'W:1,0,0|1,1,1', 'W:1,0,0|1,1,2', 'W:1,0,0|1,2,0', 'W:1,0,0|1,2,3', 'W:1,0,0|1,3,0', 'W:1,0,0|2,1,0', 'W:1,0,0|2,2,5', 'W:1,0,0|2,5,0', 'W:1,0,0|3,-4,0', 'W:1,0,0|3,0,-2', 'W:1,0,0|3,2,0', 'W:1,0,0|3,4,0', 'W:1,0,0|3,7,0', 'W:1,0,0|4,-3,0', 'W:1,0,0|4,3,0', 'W:1,0,0|8,12,3', 'W:1,0,1|2,1,0', 'W:1,0,2|1,2,1', 'W:1,0,2|2,-1,2', 'W:1,0,2|2,-1,3', 'W:1,0,2|2,1,-2', 'W:1,0,2|2,1,0', 'W:1,0,2|3,4,2', 'W:1,0,2|5,0,2', 'W:1,1,0|1,1,0', 'W:1,1,0|1,2,0', 'W:1,1,0|1,3,0', 'W:1,1,0|10,1,0', 'W:1,1,0|2,-1,3', 'W:1,1,0|2,1,-1', 'W:1,1,0|2,1,0', 'W:1,1,0|3,-1,0', 'W:1,1,0|3,-2,0', 'W:1,1,0|3,0,1', 'W:1,1,0|3,1,0', 'W:1,1,0|3,2,0', 'W:1,1,0|3,7,0', 'W:1,1,0|4,-3,0', 'W:1,1,0|4,0,3', 'W:1,1,0|4,1,0', 'W:1,1,0|4,3,0', 'W:1,1,0|4,5,1', 'W:1,1,0|5,-1,-8', 'W:1,1,0|5,2,0', 'W:1,1,0|7,-1,0', 'W:1,1,0|7,3,0', 'W:1,1,0|8,-2,1', 'W:1,1,1|1,1,1', 'W:1,1,1|1,2,3', 'W:1,1,1|2,-1,0', 'W:1,1,1|3,2,2', 'W:1,1,1|4,-1,0', 'W:1,1,1|5,2,3', 'W:1,1,2|1,3,-1', 'W:1,1,2|2,-1,3', 'W:1,1,2|2,1,-1', 'W:1,1,2|2,4,1', 'W:1,1,2|3,0,5', 'W:1,1,5|1,2,-1', 'W:1,1,5|4,-1,4', 'W:1,1,5|5,3,1', 'W:1,2,-1|2,-3,1', 'W:1,2,-1|2,0,1', 'W:1,2,-1|2,5,3', 'W:1,2,-2|1,4,0', 'W:1,2,-2|2,-1,3', 'W:1,2,-2|3,-4,6', 'W:1,2,-2|4,-4,7', 'W:1,2,-2|6,3,2', 'W:1,2,-4|3,-1,2', 'W:1,2,0|1,2,0', 'W:1,2,0|1,3,0', 'W:1,2,0|1,5,0', 'W:1,2,0|2,-1,-3', 'W:1,2,0|2,-1,0', 'W:1,2,0|2,-1,3', 'W:1,2,0|2,-1,4', 'W:1,2,0|2,-2,-3', 'W:1,2,0|2,-3,0', 'W:1,2,0|2,-5,0', 'W:1,2,0|2,1,0', 'W:1,2,0|2,1,1', 'W:1,2,0|3,-1,0', 'W:1,2,0|3,-2,0', 'W:1,2,0|3,-8,0', 'W:1,2,0|3,0,-1', 'W:1,2,0|3,1,0', 'W:1,2,0|3,1,4', 'W:1,2,0|3,2,0', 'W:1,2,0|3,3,1', 'W:1,2,0|4,-1,0', 'W:1,2,0|4,3,0', 'W:1,2,0|5,1,0', 'W:1,2,0|5,2,0', 'W:1,2,0|6,1,0', 'W:1,2,1|2,-1,-3', 'W:1,2,1|2,1,0', 'W:1,2,1|3,0,-2', 'W:1,2,2|2,-1,2', 'W:1,2,2|2,-2,1', 'W:1,2,2|2,1,-2', 'W:1,2,3|1,2,3', 'W:1,2,8|5,-2,1', 'W:1,2,9|3,-2,1', 'W:1,2,9|4,-4,-3', 'W:1,3,-1|2,-1,3', 'W:1,3,-1|2,-2,1', 'W:1,3,-2|2,-1,3', 'W:1,3,-2|2,-2,1', 'W:1,3,-4|2,2,-1', 'W:1,3,0|1,3,0', 'W:1,3,0|1,4,0', 'W:1,3,0|2,-1,0', 'W:1,3,0|2,-3,0', 'W:1,3,0|2,1,0', 'W:1,3,0|2,3,0', 'W:1,3,0|3,-1,0', 'W:1,3,0|3,-2,0', 'W:1,3,0|3,-4,0', 'W:1,3,0|3,1,0', 'W:1,3,0|3,2,0', 'W:1,3,0|3,4,0', 'W:1,3,0|3,5,0', 'W:1,3,0|4,-1,0', 'W:1,3,0|4,-3,0', 'W:1,3,0|4,1,0', 'W:1,3,0|4,3,0', 'W:1,3,0|5,1,0', 'W:1,3,1|2,1,0', 'W:1,3,1|6,5,3', 'W:1,3,3|2,1,1', 'W:1,3,3|4,1,2', 'W:1,3,4|1,3,4', 'W:1,3,4|4,6,5', 'W:1,3,4|4,6,7', 'W:1,3,4|5,0,2', 'W:1,4,-2|2,-1,3', 'W:1,4,0|2,-1,0', 'W:1,4,0|2,-1,3', 'W:1,4,0|2,1,0', 'W:1,4,0|3,-2,0', 'W:1,4,0|3,1,0', 'W:1,4,0|4,1,0', 'W:1,4,2|3,0,-1', 'W:1,4,2|7,1,2', 'W:1,5,0|2,1,0', 'W:1,5,0|3,-1,0', 'W:1,5,0|3,-2,0', 'W:1,5,0|3,1,0', 'W:1,5,1|3,-1,2', 'W:1,5,2|4,0,-3', 'W:1,6,0|2,-3,0', 'W:1,6,0|7,9,0', 'W:1,7,0|4,3,0', 'W:1,8,0|2,1,0', 'W:1,8,2|6,1,-1', 'W:1,9,5|2,-1,-1', 'W:1,9,6|2,-1,-1', 'W:10,1,0|2,1,0', 'W:10,4,1|7,0,2', 'W:11,7,5|7,1,0', 'W:12,-5,0|3,4,0', 'W:13,-8,0|3,-4,0', 'W:13,-9,4|3,-7,4', 'W:15,-8,0|5,-4,0', 'W:15,-8,0|88,-47,0', 'W:15,1,0|3,-1,0', 'W:1549,3607,0|1915,-1607,0', 'W:16,-12,-3|16,-12,-3', 'W:17,-58,0|2,-7,0', 'W:17,-58,0|347,-1190,0', 'W:19,15,7|3,7,23', 'W:19,8,0|3,1,0', 'W:1915,-1607,0|433,250,0', 'W:2,-1,-2|2,-2,-9', 'W:2,-1,-2|4,-1,3', 'W:2,-1,-3|2,-1,3', 'W:2,-1,-4|2,-1,-4', 'W:2,-1,-4|9,1,-10', 'W:2,-1,-5|3,0,4', 'W:2,-1,0|2,-1,0', 'W:2,-1,0|2,-3,0', 'W:2,-1,0|2,-5,0', 'W:2,-1,0|2,1,-2', 'W:2,-1,0|2,1,0', 'W:2,-1,0|2,3,0', 'W:2,-1,0|2,5,0', 'W:2,-1,0|3,-4,0', 'W:2,-1,0|3,1,0', 'W:2,-1,0|3,2,0', 'W:2,-1,0|4,-7,0', 'W:2,-1,0|4,3,0', 'W:2,-1,0|7,-1,0', 'W:2,-1,2|4,0,-3', 'W:2,-1,3|2,-1,3', 'W:2,-1,3|2,4,1', 'W:2,-1,3|3,-4,6', 'W:2,-1,3|3,0,5', 'W:2,-1,3|3,3,2', 'W:2,-1,3|4,5,-2', 'W:2,-1,3|5,1,-1', 'W:2,-1,3|5,2,4', 'W:2,-1,4|5,3,1', 'W:2,-2,-5|2,2,5', 'W:2,-2,1|2,1,3', 'W:2,-2,1|4,-1,4', 'W:2,-2,1|7,-3,-2', 'W:2,-3,-4|2,0,-1', 'W:2,-3,0|2,-3,0', 'W:2,-3,0|2,-7,0', 'W:2,-3,0|2,5,0', 'W:2,-3,0|3,-2,0', 'W:2,-3,0|3,2,0', 'W:2,-3,0|4,-1,0', 'W:2,-3,0|4,1,0', 'W:2,-3,0|7,4,0', 'W:2,-3,0|8,-5,0', 'W:2,-3,1|2,-3,1', 'W:2,-3,1|5,1,-2', 'W:2,-3,4|5,1,1', 'W:2,-3,5|5,-7,-3', 'W:2,-3,5|6,1,-1', 'W:2,-5,0|2,3,0', 'W:2,-5,0|4,-3,0', 'W:2,-5,0|6,1,0', 'W:2,-5,3|3,1,2', 'W:2,0,-1|2,0,-1', 'W:2,0,-1|2,1,0', 'W:2,0,-1|4,-1,3', 'W:2,0,-1|4,-3,-5', 'W:2,0,1|2,1,1', 'W:2,0,1|2,2,1', 'W:2,0,1|3,1,0', 'W:2,0,1|4,1,2', 'W:2,0,1|5,1,1', 'W:2,0,1|5,3,1', 'W:2,0,1|6,1,5', 'W:2,0,5|2,1,1', 'W:2,1,-1|2,9,-3', 'W:2,1,-2|2,1,-2', 'W:2,1,-2|3,7,23', 'W:2,1,-2|8,-1,4', 'W:2,1,-6|8,1,1', 'W:2,1,0|2,1,0', 'W:2,1,0|2,3,0', 'W:2,1,0|2,5,0', 'W:2,1,0|3,1,0', 'W:2,1,0|3,2,0', 'W:2,1,0|3,4,0', 'W:2,1,0|4,1,0', 'W:2,1,0|4,2,1', 'W:2,1,0|4,3,0', 'W:2,1,0|6,3,2', 'W:2,1,2|5,3,4', 'W:2,1,2|6,3,2', 'W:2,1,3|3,-1,1', 'W:2,1,3|7,3,3', 'W:2,1,6|5,-3,6', 'W:2,1,9|2,3,-6', 'W:2,2,1|2,2,1', 'W:2,2,1|3,-5,5', 'W:2,2,1|4,0,3', 'W:2,2,1|5,1,6', 'W:2,3,0|2,3,0', 'W:2,3,0|3,-1,0', 'W:2,3,0|3,-2,0', 'W:2,3,0|3,4,0', 'W:2,3,0|4,-1,0', 'W:2,3,0|4,5,0', 'W:2,3,0|5,-1,0', 'W:2,3,0|5,-2,0', 'W:2,3,0|5,2,0', 'W:2,3,0|6,1,0', 'W:2,3,0|7,1,0', 'W:2,3,1|2,3,1', 'W:2,4,1|3,0,5', 'W:2,4,1|4,8,3', 'W:2,5,0|3,7,0', 'W:2,5,0|4,-1,0', 'W:2,5,0|5,-1,0', 'W:2,5,1|3,-2,4', 'W:2,6,9|6,-2,3', 'W:2,7,0|5,3,0', 'W:2,9,0|4,-7,0', 'W:2,9,0|6,-1,0', 'W:2,9,0|8,-15,0', 'W:20,2,15|3,7,23', 'W:3,-1,0|3,-8,0', 'W:3,-2,0|3,-4,0', 'W:3,-2,0|5,-2,0', 'W:3,-2,0|6,1,0', 'W:3,-2,2|5,-2,6', 'W:3,-2,5|4,0,-1', 'W:3,-4,-8|3,5,7', 'W:3,-4,-8|5,-7,-3', 'W:3,-4,0|3,-4,0', 'W:3,-4,0|3,0,-2', 'W:3,-4,0|3,1,0', 'W:3,-4,0|4,3,0', 'W:3,-4,0|5,-2,0', 'W:3,-4,0|5,3,0', 'W:3,-4,0|6,1,0', 'W:3,0,-1|7,4,0', 'W:3,0,-2|3,0,-2', 'W:3,0,1|5,2,1', 'W:3,0,5|4,1,7', 'W:3,1,-1|5,2,4', 'W:3,1,-1|7,-3,1', 'W:3,1,0|3,1,0', 'W:3,1,0|4,-1,0', 'W:3,1,0|4,3,0', 'W:3,1,0|5,-2,4', 'W:3,1,0|8,5,0', 'W:3,2,-4|5,1,-1', 'W:3,2,0|3,2,0', 'W:3,2,0|4,-1,0', 'W:3,2,0|4,3,0', 'W:3,2,0|5,-4,0', 'W:3,4,0|3,4,0', 'W:3,4,0|4,-3,0', 'W:3,4,0|4,3,0', 'W:3,4,0|5,-1,0', 'W:3,4,0|5,-2,0', 'W:3,4,0|5,1,0', 'W:3,4,0|6,-1,0', 'W:3,5,-1|4,3,3', 'W:3,5,0|7,3,0', 'W:4,-1,0|4,1,0', 'W:4,-1,0|5,-2,0', 'W:4,-1,0|8,-5,0', 'W:4,-3,-5|8,-3,-7', 'W:4,-3,0|4,3,0', 'W:4,-3,0|5,-2,0', 'W:4,-7,0|7,3,0', 'W:4,-7,4|5,25,3', 'W:4,1,0|5,3,0', 'W:4,1,0|5,6,0', 'W:4,1,0|8,-5,0', 'W:4,2,1|6,3,1', 'W:4,3,0|4,3,0', 'W:4,3,0|4,3,2', 'W:4,6,5|4,6,7', 'W:470,171,0|613,514,0', 'W:5,-12,0|5,-12,0', 'W:5,1,0|8,7,0', 'W:5,2,0|5,2,0', 'W:5,2,3|7,2,3', 'W:7,-24,0|7,-24,0', 'W:7,9,0|8,15,0', 'W:8,-15,0|8,-15,0', 'W:8,8,15|9,10,17'];
     var FESTSATZ = {}; FEST.forEach(function(k){ FESTSATZ[k] = true; });
     function gesperrt(A){ return (A.schluessel || []).some(function(k){ return FESTSATZ[k]; }); }
     function prim(u){
@@ -2101,7 +2185,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             var T = zufall([2, 3, 4, 5, 6]), w = norm(basis), P = vadd(a, v, T), su = v.reduce(function(s, x){ return s + x; }, 0), sb = basis.reduce(function(s, x){ return s + x; }, 0);
             if (gl(su, w) || null_(a)) continue;
             var ding = zufall(n === 2 ? [['Ein Schiff', 'es'], ['Ein Roboter', 'er'], ['Ein Velo', 'es']] : [['Eine Drohne', 'sie'], ['Ein Ballon', 'er'], ['Ein Vogel', 'er']]);
-            return { n: n, a: a, v: v, T: T, w: w, P: P, su: su, sb: sb, schluessel: [gkey(a, v)], muster: 'Ort ' + felder('p', n) + ';   Tempo {w} m/s',
+            return { n: n, a: a, v: v, T: T, w: w, P: P, su: su, sb: sb, schluessel: [gkey(a, v)], muster: 'Ort ' + felder('p', n) + ';   <span class="nb">Tempo {w} m/s</span>',
               text: ding[0] + ' bewegt sich geradlinig: \\(\\vec{r}(t) = ' + sv(a) + ' + t' + sv(v) + '\\) (Längen in m, \\(t\\) in s). Wo ist ' + ding[1] + ' nach \\(' + T + '\\) Sekunden, und wie schnell ist ' + ding[1] + '?' };
           } },
         fehler: function(A){ var f = [[misch(alsEingabe('p', A.P), { w: String(A.sb) }), 'Betrag'], [misch(alsEingabe('p', A.P), { w: String(A.w * A.T) }), 'pro Sekunde']];
@@ -2131,7 +2215,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             var P = a.map(function(x, k){ return x + ts[k] * u[k]; });
             if (!klein(P, 15) || null_(a)) continue;
             return { n: n, a: a, u: u, ts: ts, P: P, drauf: drauf, auf: drauf ? 'P liegt auf g' : 'P liegt nicht auf g', schluessel: [gkey(a, u)],
-              muster: KO.slice(0, n).map(function(k, q){ return ZL[q] + ' Zeile: t = {t' + k + '}'; }).join(';   ') + ';   {auf:P liegt auf g|P liegt nicht auf g}',
+              muster: KO.slice(0, n).map(function(k, q){ return '<span class="nb">' + ZL[q] + ' Zeile: t = {t' + k + '}</span>'; }).join(';   ') + ';   {auf:P liegt auf g|P liegt nicht auf g}',
               text: 'Mach die Punktprobe: Liegt \\(P' + pt(P) + '\\) auf \\(' + ger('g', a, u, 't') + '\\)?' };
           } },
         fehler: function(A){ var t2 = A.ts.slice(); t2[0] += 1;
@@ -2154,7 +2238,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             if (!klein(P, 15) || null_(a) || P[0] === t) continue;
             if (n === 2 && (u[0] === u[1] || a[0] === a[1])) continue;
             return { n: n, a: a, u: u, t: t, P: P, falsch: falsch, schluessel: [gkey(a, u)],
-              muster: 't = {t};   y = {qy}' + (n === 3 ? ';   z = {qz}' : ''),
+              muster: '<span class="nb">t = {t}</span>;   <span class="nb">y = {qy}</span>' + (n === 3 ? ';   <span class="nb">z = {qz}</span>' : ''),
               text: 'Der Punkt \\(P(' + tz(P[0]) + ' \\mid y' + (n === 3 ? ' \\mid z' : '') + ')\\) liegt auf \\(' + ger('g', a, u, 't') + '\\). Bestimme zuerst \\(t\\), dann ' + (n === 3 ? 'die fehlenden Koordinaten.' : 'die fehlende Koordinate.') };
           } },
         fehler: function(A){ var o = { t: String(A.t + 1), qy: String(A.P[1]) }, p = { t: String(A.t), qy: String(A.P[1] + 1) }, q = { t: String(A.P[0]), qy: String(A.falsch[1]) };
@@ -2186,7 +2270,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             if (L !== soll){ STATISTIK.widerspruch++; continue; }
             return { a: a, u: u, b: b, v: v, k: k, fall: fall, koll: fall < 2 ? 'ja' : 'nein', art: ['dieselbe Gerade', 'parallel, aber nicht dieselbe', 'weder noch'][fall],
               aufG: lage(a, u, b, u).art === 'identisch', schluessel: [gkey(a, u), gkey(b, v)],
-              text: 'Beschreiben die beiden Gleichungen dieselbe Gerade? \\[' + ger('g', a, u, 't') + ' \\qquad ' + ger('h', b, v, 's') + '\\]' };
+              text: 'Beschreiben die beiden Gleichungen dieselbe Gerade? ' + paar(ger('g', a, u, 't'), ger('h', b, v, 's')) };
           } },
         fehler: function(A){
           var andere = ['dieselbe Gerade', 'parallel, aber nicht dieselbe', 'weder noch'].filter(function(x){ return x !== A.art; });
@@ -2223,7 +2307,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             var L = lage(a, u, b, v), soll = ['identisch', 'parallel', 'schneidend', 'windschief'][fall];
             if (L.art !== soll){ STATISTIK.widerspruch++; continue; }
             return { a: a, u: u, b: b, v: v, fall: fall, t: t, s: s, S: S, kz: kz, koll: fall < 2 ? 'ja' : 'nein', art: LAGEN[fall], schluessel: [gkey(a, u), gkey(b, v)],
-              text: 'Bestimme die gegenseitige Lage. \\[' + ger('g', a, u, 't') + ' \\qquad ' + ger('h', b, v, 's') + '\\]' };
+              text: 'Bestimme die gegenseitige Lage. ' + paar(ger('g', a, u, 't'), ger('h', b, v, 's')) };
           } },
         fehler: function(A){
           var f = [[{ koll: A.koll === 'ja' ? 'nein' : 'ja', art: A.art }, 'Vielfaches']];
@@ -2258,8 +2342,8 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             var tausch = vadd(q.A, q.u, q.s);
             if (gleich(tausch, q.S)) continue;
             return { n: n, a: q.A, u: q.u, b: q.B, v: q.v, t: q.t, s: q.s, S: q.S, schluessel: [gkey(q.A, q.u), gkey(q.B, q.v)],
-              muster: 't = {t};   s = {s};   S' + felder('s', n),
-              text: 'Die Geraden schneiden sich. Berechne die Parameterwerte und den Schnittpunkt \\(S\\). \\[' + ger('g', q.A, q.u, 't') + ' \\qquad ' + ger('h', q.B, q.v, 's') + '\\]' };
+              muster: '<span class="nb">t = {t}</span>;   <span class="nb">s = {s}</span>;   ' + felder('s', n, 'S'),
+              text: 'Die Geraden schneiden sich. Berechne die Parameterwerte und den Schnittpunkt \\(S\\). ' + paar(ger('g', q.A, q.u, 't'), ger('h', q.B, q.v, 's')) };
           } },
         fehler: function(A){ var g = A.S.slice(); g[0] += 1;
           return [[misch({ t: String(A.s), s: String(A.t) }, alsEingabe('s', A.S)), 'vertauscht'], [misch({ t: String(A.t), s: String(A.s) }, alsEingabe('s', g)), 'einsetzen'],
@@ -2278,7 +2362,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
       /* Die Geraden schneiden sich immer (auch im Raum: aus einem Schnittpunkt gebaut). Verworfen werden Würfe mit
          exaktem Winkel (45°, 60°, 30° — dort stünde «≈» zu Unrecht) und solche, in denen eine der Fehlerrechnungen
          (kein Betrag, Sinus statt Kosinus, Bogenmass, Stützvektoren) auf zwei Dezimalen den Sollwert liefert. */
-      'schnittwinkel': { felder: ['sp', 'phi'], muster: 'u · v = {sp};   φ ≈ {phi}°',
+      'schnittwinkel': { felder: ['sp', 'phi'], muster: '<span class="nb">u · v = {sp}</span>;   <span class="nb">φ ≈ {phi}°</span>',
         eingabe: function(A){ return { sp: String(A.sp), phi: A.phi.toFixed(2) }; },
         neu: function(){
           for (;;){
@@ -2293,8 +2377,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             var ca = Math.abs(dot(a, b)) / (norm(a) * norm(b)), stuetz = runde(Math.acos(Math.min(1, ca)) * 180 / Math.PI, 2);
             if (Math.abs(dot(a, b) - s) < 2 || [r2, 180 - r2, 90 - r2].some(function(w){ return Math.abs(stuetz - w) < 0.03; })) continue;
             return { n: n, a: a, b: b, u: u, v: v, sp: s, phi: r2, bog: bog, stuetz: stuetz, spStuetz: dot(a, b), schluessel: [wkey(u, v), gkey(a, u), gkey(b, v)],
-              text: 'Die Geraden \\(g\\) und \\(h\\) schneiden sich. Berechne das Skalarprodukt der Richtungsvektoren und den Schnittwinkel \\(\\varphi\\) (zwei Dezimalen). \\['
-                + ger('g', a, u, 't') + ' \\qquad ' + ger('h', b, v, 's') + '\\]' };
+              text: 'Die Geraden \\(g\\) und \\(h\\) schneiden sich. Berechne das Skalarprodukt der Richtungsvektoren und den Schnittwinkel \\(\\varphi\\) (zwei Dezimalen). ' + paar(ger('g', a, u, 't'), ger('h', b, v, 's')) };
           } },
         fehler: function(A){
           return [[{ sp: String(A.sp), phi: (180 - A.phi).toFixed(2) }, A.sp < 0 ? 'Betrag' : 'kleinere'], [{ sp: String(A.sp), phi: (90 - A.phi).toFixed(2) }, 'Kosinus'],
@@ -2310,6 +2393,9 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             : 'Das Skalarprodukt stimmt. An der Kreuzung entstehen zwei Winkel, die sich zu \\(180°\\) ergänzen — der Schnittwinkel ist der kleinere der beiden.';
           if (Math.abs(e.phi - (90 - A.phi)) < 0.006) return 'Das Skalarprodukt stimmt. Die Formel liefert den Kosinus des Winkels, nicht den Sinus: Prüf die Umkehrfunktion.';
           if (e.phi < 3.2) return 'Das Skalarprodukt stimmt. Dein Winkel sieht nach Bogenmass aus: Die Kopfzeile der Rechneranzeige muss DEG zeigen.';
+          var cosG = Math.abs(A.sp) / (norm(A.u) * norm(A.v));
+          if ([2, 3].some(function(st){ return Math.abs(e.phi - runde(Math.acos(Math.min(1, runde(cosG, st))) * 180 / Math.PI, 2)) < 0.006; }) || Math.abs(e.phi - A.phi) < 0.3)
+            return 'Fast: Der Rechenweg stimmt, aber ein Zwischenwert war gerundet. Rechne mit dem ungerundeten Kosinus weiter und runde erst den Winkel.';
           return 'Das Skalarprodukt stimmt. Jetzt: Betrag davon, geteilt durch das Produkt der beiden Beträge — und davon den Winkel.'; },
         loesung: function(A){ return '\\vec{u} \\cdot \\vec{v} = ' + tz(A.sp) + ' \\qquad |\\vec{u}| = \\sqrt{' + dot(A.u, A.u) + '},\\ |\\vec{v}| = \\sqrt{' + dot(A.v, A.v) + '} \\qquad \\cos\\varphi = \\dfrac{|' + tz(A.sp) + '|}{\\sqrt{' + dot(A.u, A.u) + '} \\cdot \\sqrt{' + dot(A.v, A.v) + '}} \\qquad \\Rightarrow \\varphi \\approx ' + A.phi.toFixed(2) + '^\\circ'; } },
 
@@ -2335,7 +2421,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
 
       /* ── Kapitel 5 ───────────────────────────────────────────── */
       /* In rund jedem zehnten Wurf ist t = 0: Der Stützpunkt selbst ist der Lotfusspunkt (Sonderfall, eigene Lösungszeile). */
-      'lotfuss': { felder: ['t', 'fx', 'fy'], muster: 't = {t};   F( {fx} | {fy} )',
+      'lotfuss': { felder: ['t', 'fx', 'fy'], muster: '<span class="nb">t = {t}</span>;   <span class="nb">F( {fx} | {fy} )</span>',
         eingabe: function(A){ return misch({ t: String(A.t) }, alsEingabe('f', A.F)); },
         neu: function(){
           for (;;){
@@ -2363,7 +2449,7 @@ svg.mini .p-pkt{fill:var(--tinte)} svg.mini .p-f{fill:var(--blau)} svg.mini .p-y
             + ' \\qquad F' + pt(A.F) + (A.t === 0 ? ' \\qquad \\text{(der Stützpunkt selbst)}' : ''); } },
 
       /* Verworfen werden Würfe, in denen «Abstand zum Stützpunkt» oder «Wurzel vergessen» den Sollwert liefert. */
-      'abstand': { felder: ['t', 'd'], muster: 't = {t};   d ≈ {d}',
+      'abstand': { felder: ['t', 'd'], muster: '<span class="nb">t = {t}</span>;   <span class="nb">d ≈ {d}</span>',
         eingabe: function(A){ return { t: String(A.t), d: A.d.toFixed(2) }; },
         neu: function(){
           for (;;){

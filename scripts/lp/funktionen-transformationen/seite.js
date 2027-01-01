@@ -76,9 +76,20 @@
     var ebene = el(svg, 'g', {});
     var schilder = el(svg, 'g', {});      // Achsennamen über allem, mit Hof
     namen.forEach(function(n){ el(schilder, 'text', { x: n[0], y: n[1], 'text-anchor': n[2], 'class': 'achsname' }, n[3]); });
+    // Eine Skalenzahl verschwindet, solange eine Beschriftung auf ihr liegt
+    function frei(e){
+      var b = e.getBBox();
+      g.querySelectorAll('.skala').forEach(function(s){
+        var c = s.getBBox();
+        if (Math.min(b.x + b.width, c.x + c.width) - Math.max(b.x, c.x) > 0 && Math.min(b.y + b.height, c.y + c.height) - Math.max(b.y, c.y) > 3) s.style.display = 'none';
+      });
+    }
     return {
       X: X, Y: Y, o: o,
-      leeren: function(){ while (ebene.firstChild) ebene.removeChild(ebene.firstChild); },
+      leeren: function(){
+        while (ebene.firstChild) ebene.removeChild(ebene.firstChild);
+        g.querySelectorAll('.skala').forEach(function(s){ s.style.display = ''; });
+      },
       kurve: function(f, cls, a, b){
         var d = '', A = a == null ? x0 : Math.max(a, x0), B = b == null ? x1 : Math.min(b, x1), sp_ = y1 - y0, offen = false, vor = null;
         if (B <= A) return null;
@@ -99,7 +110,7 @@
       },
       text: function(x, y, s, cls, anker){
         if (x < x0 || x > x1 || y < y0 || y > y1) return;
-        el(ebene, 'text', { x: X(x), y: Y(y), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, s);
+        frei(el(ebene, 'text', { x: X(x), y: Y(y), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, s));
       },
       punkt: function(x, y, cls, text, dx, dy, anker){
         if (!isFinite(y) || x < x0 || x > x1 || y < y0 || y > y1) return;
@@ -107,7 +118,7 @@
         if (text){
           var ty = Y(y) + (dy == null ? -8 : dy);
           if (ty < 11) ty = Y(y) + 16; else if (ty > H - 3) ty = Y(y) - 8;      // ragte sonst oben oder unten aus dem Bild
-          el(ebene, 'text', { x: X(x) + (dx == null ? 8 : dx), y: ty, 'text-anchor': anker || 'start', 'class': 'p-text ' + cls }, text);
+          frei(el(ebene, 'text', { x: X(x) + (dx == null ? 8 : dx), y: ty, 'text-anchor': anker || 'start', 'class': 'p-text ' + cls }, text));
         }
       }
     };

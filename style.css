@@ -1655,3 +1655,11 @@ body mjx-assistive-mml[display="block"] {
    sonst jeden Link im Panel zu einer eigenen Zeile und reisst Links mitten
    im Satz aus dem Fliesstext. */
 .ueber-panel .meta-link { display: inline; padding: 0; }
+
+/* Drucken: Die klebende Kopfleiste überdeckte sonst mitten auf einer Seite den Text, und der Rand der Breite 0,
+   den MathJax setzt, druckt die Formeln fett. */
+@media print {
+  #nav-root { display: none !important; }
+  .toc-wrap { position: static; }
+  mjx-container svg g { stroke: none; }
+}

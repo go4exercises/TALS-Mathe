@@ -197,3 +197,13 @@ python3 .claude/tools/sprechzeiten.py clips/s4-3d-lp-*.json
 - **Aufgabe 3d (Tisch)**: realistische Masse. Der Tisch liegt umgedreht auf der Werkbank, Fussenden in Zentimetern
   `A(0∣0∣72)`, `B(120∣0∣72.2)`, `C(0∣80∣71.9)`, `D(120∣80∣72.3)`; `s = 1`, `t = 1`, z-Zeile `72.1 ≠ 72.3` (D liegt 0.2 cm
   über der Ebene). Nachgeführt: `zahlen.py` («3d») und die Handliste in `pruef-sperre.mjs` (`HAND_UV`, `HAND_P3`).
+
+## Nachtrag 01.01.2027 — NIEDRIG-Befunde der Prüfung
+
+- **Schilder** rückt `entzerren()` nach jedem Zeichnen auseinander (Kästen aus `getBBox`, also passend zur Handyschrift).
+- **Ansicht drehen** geht auch durch horizontales Ziehen im Bild (`.drehbar`, `touch-action:pan-y`: die Seite scrollt weiter).
+- **Auswahl statt Zahl:** `frage` kennt `optionen: [[wert, text], …]` (Ja/Nein, Lage zweier Ebenen); `pruef-geo.mjs` füllt auch `select`.
+- **Verdeckter Punkt** im Arbeitsbereich 3 ist offen gezeichnet (`hinterStueck()`), ebenso der Läufer im Clip «durchstoss».
+- Kontrollclip 3 fragt neu nach `P(3∣4∣1)` (`s = 3`, `t = 0`), Kontrollclip 5 nach dem Bodenpunkt `(3∣1)` (`2.75 m`).
+- `seite.py` lässt einen vorhandenen Footer stehen; die Verweise auf die Themenseite zeigen auf deren heutige Anker.
+- Die Handliste in `pruef-sperre.mjs` folgt der Themenseite (Stand 01.01.2027).

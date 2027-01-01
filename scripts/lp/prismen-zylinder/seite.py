@@ -504,8 +504,8 @@ auf5 = test('t5', 'Aufgaben · Kapitel 5', 17, [
      r'<p>\(a = \sqrt[3]{343}\ \text{cm} = 7\ \text{cm}\).</p><p>\(O = 6 \cdot 7^2\ \text{cm}^2 = 294\ \text{cm}^2\).</p><p>\(d = a\sqrt{3} = 7\sqrt{3}\ \text{cm} \approx 12.12\ \text{cm}\).</p>', ''),
     ('5c', 3, r'Ein Rohr ist \(2\ \text{m}\) lang. Sein Aussendurchmesser misst \(10\ \text{cm}\), sein Innendurchmesser \(8\ \text{cm}\). Wie viel Material steckt in der Rohrwand, in \(\text{cm}^3\) und in \(\text{dm}^3\)?',
      r'<p>Aussenradius \(5\ \text{cm}\), Innenradius \(4\ \text{cm}\), Länge \(200\ \text{cm}\).</p><p>\(V = \pi \cdot 5^2 \cdot 200\ \text{cm}^3 - \pi \cdot 4^2 \cdot 200\ \text{cm}^3 = \pi \cdot (25 - 16) \cdot 200\ \text{cm}^3 = 1800\pi\ \text{cm}^3 \approx 5654.87\ \text{cm}^3 \approx 5.65\ \text{dm}^3\).</p>', ''),
-    ('5d', 3, r'Ein Quader aus Aluminium ist \(12\ \text{cm}\) lang, \(8\ \text{cm}\) breit und \(5\ \text{cm}\) hoch. Von oben nach unten wird ein Loch mit dem Durchmesser \(4\ \text{cm}\) gebohrt. Berechne Volumen und Oberfläche des Werkstücks, je auf zwei Dezimalen.',
-     r'<p>Volumen: \(12 \cdot 8 \cdot 5\ \text{cm}^3 - \pi \cdot 2^2 \cdot 5\ \text{cm}^3 = (480 - 20\pi)\ \text{cm}^3 \approx 417.17\ \text{cm}^3\).</p><p>Oberfläche: Der Quader hat \(2 \cdot (12 \cdot 8 + 12 \cdot 5 + 8 \cdot 5)\ \text{cm}^2 = 392\ \text{cm}^2\). Oben und unten fällt je ein Kreis weg: \(2 \cdot \pi \cdot 2^2 = 8\pi\). Die Innenwand kommt dazu: \(2\pi \cdot 2 \cdot 5 = 20\pi\).</p><p>\(O = (392 - 8\pi + 20\pi)\ \text{cm}^2 = (392 + 12\pi)\ \text{cm}^2 \approx 429.70\ \text{cm}^2\).</p>', ''),
+    ('5d', 3, r'Ein Quader aus Aluminium ist \(12\ \text{cm}\) lang, \(8\ \text{cm}\) breit und \(5\ \text{cm}\) hoch. Von oben nach unten wird ein Loch mit dem Durchmesser \(6\ \text{cm}\) gebohrt. Berechne Volumen und Oberfläche des Werkstücks, je auf zwei Dezimalen.',
+     r'<p>Volumen: \(12 \cdot 8 \cdot 5\ \text{cm}^3 - \pi \cdot 3^2 \cdot 5\ \text{cm}^3 = (480 - 45\pi)\ \text{cm}^3 \approx 338.63\ \text{cm}^3\).</p><p>Oberfläche: Der Quader hat \(2 \cdot (12 \cdot 8 + 12 \cdot 5 + 8 \cdot 5)\ \text{cm}^2 = 392\ \text{cm}^2\). Oben und unten fällt je ein Kreis weg: \(2 \cdot \pi \cdot 3^2 = 18\pi\). Die Innenwand kommt dazu: \(2\pi \cdot 3 \cdot 5 = 30\pi\).</p><p>\(O = (392 - 18\pi + 30\pi)\ \text{cm}^2 = (392 + 12\pi)\ \text{cm}^2 \approx 429.70\ \text{cm}^2\).</p>', ''),
     ('5e', 3, r'In eine leere, zylinderförmige Tonne mit dem Innendurchmesser \(60\ \text{cm}\) werden \(40\ \text{L}\) Wasser gegossen. Wie hoch steht das Wasser? Wie viele Liter braucht es für jeden weiteren Zentimeter? Runde je auf zwei Dezimalen.',
      r'<p>\(r = 30\ \text{cm}\), \(V = 40\ \text{L} = 40\,000\ \text{cm}^3\). \(h = \dfrac{V}{\pi r^2} = \dfrac{40\,000}{900\pi}\ \text{cm} \approx 14.15\ \text{cm}\).</p><p>Eine Schicht von \(1\ \text{cm}\) fasst \(\pi \cdot 30^2 \cdot 1\ \text{cm}^3 = 900\pi\ \text{cm}^3 \approx 2827.43\ \text{cm}^3 \approx 2.83\ \text{L}\).</p>', ''),
     ('5f', 3, r'Auf einem Quader (\(10\ \text{cm}\) lang, \(8\ \text{cm}\) breit, \(5\ \text{cm}\) hoch) steht ein Zylinder mit dem Radius \(3\ \text{cm}\) und der Höhe \(4\ \text{cm}\). Berechne Volumen und Oberfläche des ganzen Körpers, je auf zwei Dezimalen.',
@@ -527,6 +527,7 @@ k5 = kapitel(5, 'rueckwaerts', 'Rückwärts rechnen und zusammensetzen', 50,
 PDF = '../downloads/leitprogramme/prismen-zylinder/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.2 · Kapitel 1–5</span><span class="zeit">≈ 35 min · 24 Punkte</span></div>

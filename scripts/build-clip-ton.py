@@ -27,6 +27,13 @@ Lauf etwas anders, so bleibt Gehoertes gehoert. Voraussetzung: Die Spur
 passt noch zum Drehbuch (keine Szene eingefuegt, keine `dauer` von Hand
 geaendert); sonst bricht das Skript ab. Ohne den Schalter alles wie bisher.
 
+Neuer Text (seit 01.01.2027): Jede Vertonung haelt in ton/texte.json fest,
+welcher Text gesprochen wurde. `--szenen neu` spricht genau die Szenen, deren
+Text sich seither geaendert hat; fehlt bei `--szenen 2,5` eine solche Szene,
+bricht das Skript ab. Ohne Piper laufen `--pruefen` (nennt geaenderte Texte
+und lange Stille am Szenenende, ohne Clipnamen fuer alle Clips) und
+`--merken` (haelt den heutigen Text als gesprochen fest).
+
 Voraussetzungen (nicht im Repo, bewusst):
   pip install piper-tts soundfile
   Stimme: rhasspy/piper-voices, de/de_DE/thorsten/high  (Datensatz CC0)
@@ -34,6 +41,8 @@ Lizenzlage in HOWTO-clips.md, Abschnitt «Ton».
 """
 
 import argparse
+import fcntl
+import glob
 import json
 import os
 import subprocess
@@ -231,6 +240,78 @@ def sprich(piper, modell, text, ziel):
         os.unlink(quelle)
 
 
+# ---------------------------------------------------------------- Gesprochener Text
+def texte_merken(bc, name, szenen=None, fragen=None, alle_fragen=False):
+    """Kennungen der eben gesprochenen Texte nach ton/texte.json. Gesperrt, weil zwei Vertonungen
+    gleichzeitig laufen duerfen; je Clip eine Zeile, damit ein Diff lesbar bleibt."""
+    pfad = os.path.join(TON, "texte.json")
+    with open(pfad, "a+", encoding="utf-8") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        stand = bc.ton_stand()
+        e = stand.setdefault(name, {})
+        if szenen is not None:
+            e["szenen"] = [bc.kennung(t) for t in szenen]
+        if fragen is not None:
+            e["fragen"] = dict({} if alle_fragen else e.get("fragen", {}), **{k: bc.kennung(t) for k, t in fragen.items()})
+        f.seek(0)
+        f.truncate()
+        f.write("{\n" + ",\n".join("%s: %s" % (json.dumps(n), json.dumps(stand[n], sort_keys=True))
+                                   for n in sorted(stand)) + "\n}\n")
+
+
+STILLE = 4.0          # s zwischen dem letzten Wort und dem Szenenende, ab denen gemeldet wird
+
+
+def stille(nr, sz, still, letzte):
+    """Lange Stille am Szenenende: meist steht die letzte Einblendung lange nach dem letzten Wort."""
+    return [] if still <= STILLE else [
+        f"  [HINWEIS] Szene {nr} ({sz.get('name', '')}): {still:.1f} s Stille nach dem letzten Wort, "
+        f"letzte Einblendung bei {letzte:.1f} s"]
+
+
+def drehbuecher(name):
+    pfade = [os.path.join(CLIPS, name.removesuffix(".json") + ".json")] if name else sorted(
+        p for p in glob.glob(os.path.join(CLIPS, "*.json")) if os.path.basename(p) not in ("clips.json", "vorlage.json"))
+    for p in pfade:
+        if not os.path.exists(p):
+            sys.exit(f"Drehbuch nicht gefunden: {p}")
+        dreh = json.load(open(p, encoding="utf-8"))
+        if os.path.exists(os.path.join(TON, dreh.get("dateiname", "") + ".mp3")):
+            yield dreh
+
+
+def pruefen(bc, name):
+    """--pruefen: geaenderte Texte und lange Stille, ohne zu sprechen. Exit 1 bei geaendertem Text."""
+    import numpy as np
+    import soundfile as sf
+    stand, offen, ohne, n = bc.ton_stand(), 0, 0, 0
+    for dreh in drehbuecher(name):
+        n += 1
+        szenen, fragen = bc.ton_geaendert(dreh, stand)
+        offen += bool(szenen or fragen)
+        ohne += "szenen" not in stand.get(dreh["dateiname"], {})
+        zeilen = ([f"  [NEUER TEXT] Szenen {','.join(map(str, szenen))}"] if szenen else []) \
+            + ([f"  [NEUER TEXT] Fragen {','.join(fragen)}"] if fragen else [])
+        spur, rate = sf.read(os.path.join(TON, dreh["dateiname"] + ".mp3"), dtype="float32")
+        for i, p in enumerate(bc.szenen_planen(dreh)[0]):
+            a = int(p["start"] * rate)
+            laut = np.nonzero(np.abs(spur[a:a + int(p["dauer"] * rate)]) > 0.01)[0]
+            if len(laut):
+                zeilen += stille(i + 1, p["sz"], p["dauer"] - laut[-1] / rate, max(p["eintritte"] or [0.0]))
+        if zeilen:
+            print("\n".join([dreh["dateiname"]] + zeilen))
+    print(f"\n  {n} vertonte Clips, {offen} mit neuem Text, {ohne} ohne Eintrag in texte.json.")
+    sys.exit(1 if offen else 0)
+
+
+def merken(bc, name):
+    for dreh in drehbuecher(name):
+        fragen = {f"f{i}-{schl}": text for i, F in enumerate(dreh.get("fragen", []))
+                  for schl, _, text in bc.fragen_texte(F)
+                  if os.path.exists(os.path.join(TON, bc.fragen_tondatei(dreh["dateiname"], i, schl)))}
+        texte_merken(bc, dreh["dateiname"], [sz.get("sprecher") for sz in dreh["szenen"]], fragen or None, True)
+
+
 def alte_spur(dreh, bc, angabe, sf):
     """Fuer --szenen: Auswahl pruefen und die bisherige Spur laden, samt dem
     Szenenplan, nach dem sie gebaut wurde (die Dauern im Drehbuch)."""
@@ -259,7 +340,7 @@ def alte_spur(dreh, bc, angabe, sf):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("clip", help="Drehbuch ohne .json")
+    ap.add_argument("clip", nargs="?", help="Drehbuch ohne .json (nur bei --pruefen und --merken weglassbar: alle)")
     ap.add_argument("--modell", default=os.environ.get("PIPER_MODELL", ""),
                     help="Pfad zur .onnx-Stimme (oder Umgebung PIPER_MODELL)")
     ap.add_argument("--piper", default=os.environ.get("PIPER_CMD", "piper"),
@@ -268,9 +349,22 @@ def main():
                     help="MP3-Kompression 0.0 (gross) bis 1.0 (klein)")
     ap.add_argument("--szenen", default="",
                     help="nur diese Szenen neu sprechen, z. B. 2,5 (ab 1); die "
-                         "uebrigen behalten Ton und dauer aus der bisherigen Spur")
+                         "uebrigen behalten Ton und dauer aus der bisherigen Spur; "
+                         "«neu»: alle mit geaendertem Text")
+    ap.add_argument("--pruefen", action="store_true",
+                    help="nichts sprechen: geaenderte Texte und lange Stille melden")
+    ap.add_argument("--merken", action="store_true",
+                    help="nichts sprechen: den heutigen Text als gesprochen festhalten")
     a = ap.parse_args()
 
+    if a.merken:
+        merken(lade_generator(), a.clip)
+    if a.pruefen:
+        pruefen(lade_generator(), a.clip)
+    if a.merken:
+        return
+    if not a.clip:
+        ap.error("clip fehlt")
     if not a.modell or not os.path.exists(a.modell):
         sys.exit("Stimmmodell fehlt — --modell setzen oder PIPER_MODELL exportieren.")
     try:
@@ -285,7 +379,15 @@ def main():
     dreh = json.load(open(pfad, encoding="utf-8"), object_pairs_hook=OrderedDict)
     bc = lade_generator()
     piper = a.piper.split()
+    offen = bc.ton_geaendert(dreh, bc.ton_stand())[0]
+    if a.szenen == "neu":
+        if not offen:
+            sys.exit("--szenen neu: kein Sprechertext geaendert seit der letzten Vertonung.")
+        a.szenen = ",".join(map(str, offen))
     alt = alte_spur(dreh, bc, a.szenen, sf) if a.szenen else None
+    if alt and {i - 1 for i in offen} - alt["neu"]:
+        sys.exit(f"--szenen: auch Szene {[i for i in offen if i - 1 not in alt['neu']]} hat neuen Text seit der "
+                 "letzten Vertonung — mitnennen oder `--szenen neu`.")
 
     # ---- Schritt 1: sprechen und messen ------------------------------
     stuecke = {}
@@ -331,6 +433,9 @@ def main():
                 daten, sr = stuecke[i]
                 noetig = max(noetig, vorlauf + len(daten) / sr + 0.8)
             sz["dauer"] = round(max(noetig, 3.0), 2)
+            if i in stuecke:
+                for z in stille(i + 1, sz, sz["dauer"] - vorlauf - len(daten) / sr, letzte):
+                    print(z)
         json.dump(dreh, open(pfad, "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
 
@@ -362,6 +467,7 @@ def main():
         ziel = os.path.join(TON, dreh["dateiname"] + ".mp3")
         sf.write(ziel, spur[:int(round(gesamt * rate))], rate,
                  format="MP3", compression_level=a.qualitaet)
+        texte_merken(bc, dreh["dateiname"], [sz.get("sprecher") for sz in dreh["szenen"]])
 
     kb = os.path.getsize(ziel) / 1024
     print(f"\n  {os.path.relpath(ziel, WURZEL)}  —  {gesamt:.1f} s, {kb:.0f} kB")

@@ -70,6 +70,48 @@ Prüfaufgaben der Matrix nachgerechnet (`c990fb3`); die Vorlage dazu ist in `TOD
 `481e402`, ein Inhalt zu 0.5). `build-lernpfade.py` steht neu unter `FACH`, weil die beiden Erzeuger verschieden gliedern; Aussehen, Leiste und Druck
 weiterhin per `OFFEN`. «Horizontal und vertikal» wartet noch in Physik.
 
+**Abgeglichen am 01.01.2027:** «Horizontal und vertikal» gestrichen, der Auftraggeber hat für Physik entschieden: Dort bleiben beide Wortpaare.
+Aus Physik übernommen: Stern am Merkkasten der Druckseiten (`downloads/print.css`, `.merksatz`).
+
 ## Offen
 
-Hier nichts; der offene Übertrag an Physik (Wortwahl horizontal/vertikal) steht in `OFFEN` in `scripts/abgleich.py`.
+Auch in `OFFEN` in `scripts/abgleich.py`.
+
+- **01.01.2027 · Clip-Abspieler und Ton-Werkzeuge: Play bei offener Frage, Tastatur, Fingerbreite, Listen, neuer Text**
+  - **Was und warum**
+    - `scripts/build-clips.py`, Abspieler: Play und Leertaste liessen den Clip an der offenen Frage vorbeilaufen, sie schloss
+      nach 1 s unbeantwortet. Jetzt hält er und hebt den Kasten hervor; Spulen schliesst die Frage und läuft weiter.
+    - Klickfragen mit der Tastatur: Fadenkreuz (Pfeile, Umschalt feiner, Enter); Lage und Rückmeldung für Bildschirmleser
+      (`#fr-sag`); nach einer richtigen Antwort «Weiter» statt 1.3 s bei Tastatur oder «Bewegung reduzieren».
+    - Unsichtbare Ebenen tragen `aria-hidden` (in allen Clips, Bild pixelgleich).
+    - Handy: nach der Antwort ohne Kopfzeile und mit flachen Knöpfen (18 statt 117 von 338 Zuständen rollen);
+      Tipps zählen bis 12 px neben dem Ziel; `<meta name="viewport">` für den Clip im eigenen Tab.
+    - Bauer: Begleiter an festen Geraden und Parabeln werden gezeichnet statt still verworfen; Klickziel als Winkelfeld
+      `{"scheitel", "von", "bis", "radius"}`; `liste` im Layout `zentriert` als Block in der Mitte.
+    - `scripts/build-clip-ton.py`, `scripts/build-clip-fragen-ton.py`: `clips/ton/texte.json` hält fest, was gesprochen ist;
+      `--szenen neu`, `--fragen neu`, `--pruefen`, `--merken`; Hinweis bei mehr als 4 s Stille am Szenenende.
+    - `.claude/tools/pruef-clip.mjs`: eine Ablösung am selben Ort (bis 0.5 s) gilt nicht mehr als Überlappung.
+      `.claude/tools/pruef-fragen.mjs`: Fälle P und T, Winkelfeld, gesperrte Knöpfe ohne Mindesthöhe.
+  - **In Physik nachgezählt (01.01.2027, nur gelesen)**
+    - 347 Clips, 346 vertont, 114 mit Fragen (331 Wahlfragen, 6 Klickfragen, alle 6 mit `eingabe`).
+    - `build-clips.py` weicht vom Stand vor dieser Änderung nur in den bekannten vier Stellen ab (zwei Projektwerte, zweimal
+      der Name, das Feld `werkzeug`): Datei übernehmen, diese Stellen behalten, alle 347 Clips neu bauen.
+    - `build-clip-ton.py` und `pruef-fragen.mjs` sind byte-gleich mit Mathes altem Stand: ganze Datei übernehmen.
+      `build-clip-fragen-ton.py` weicht in 7 Zeilen ab, `pruef-clip.mjs` in 18: nur die neuen Stellen einsetzen.
+    - 1 Liste im Layout `zentriert` ohne `x`: `p6-2-anim-multimeter-bedienen`, Szene 6. Nach dem Bau ansehen.
+    - Kein Läufer an einer festen Geraden oder Parabel, kein Winkelfeld nötig. `pruef-umformer.mjs` gibt es dort nicht.
+  - **Ablauf drüben:** zuerst prüfen, ob jeder heutige Text dem gesprochenen entspricht (je Tondatei den letzten Commit suchen und
+    das Drehbuch von damals mit dem heutigen vergleichen; in Mathe 866 Clips und 3479 Fragetöne ohne Abweichung), dann
+    `python3 scripts/build-clip-ton.py --merken` und mit `--pruefen` nachsehen. HOWTO-clips nachführen.
+- **01.01.2027 · Sperrlisten der Leitprogramme nach Änderungen an Themenseiten**
+  - Nach der Prüfung der Themenseiten konnten hier Übungen in zehn Leitprogrammen feste Aufgaben der neuen Themenseiten würfeln, und drei
+    Aufgaben standen wörtlich in einem Gesamttest. Hat Physik Themenseiten geändert, die Sperrlisten-Prüfer der Leitprogramme laufen lassen.
+- **01.01.2027 · Leitprogramme: «Gemischt üben» vor dem Gesamttest**
+  - `leitprogramme/gemischt.js` zeigt alle Zufallsübungen eines Leitprogramms durcheinander, eine auf einmal; Misslungenes kommt am Schluss nochmals,
+    danach die Auswertung je Kapitel mit Verweis. Die Datei ist fachfrei: übernehmen und als erste Zeile in `<section class="kap" id="gesamttest">`
+    `<div id="gemischt"></div><script src="gemischt.js"></script>` setzen (vor dem Grundskript der Seite), auch in den Bauskripten.
+  - In Physik nachgezählt (nur gelesen): 10 von 21 Seiten haben `.uebung`, zusammen 168; alle 10 mit `section.kap`, `#gesamttest` und denselben
+    Klassen. Danach jede Seite im Browser durchspielen (1280 und 360 px).
+- **01.01.2027 · `style.css`: Druck**
+  - Wer mitten aus einer Seite druckt, hat die klebende Kopfleiste (`#nav-root`) über dem Text; Formeln druckt Chrome fett, weil MathJax einen
+    Rand der Breite 0 setzt. Der Block `@media print` am Ende von `style.css` behebt beides. Physiks `style.css` hat dieselbe klebende Leiste und keinen Druckblock.

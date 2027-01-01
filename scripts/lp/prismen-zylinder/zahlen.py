@@ -136,7 +136,7 @@ soll('Sim 5/4', 300 / (8 * pi), 11.94); soll('Sim 5/5', 180 / 15, 12)
 soll('5a', 1000 / (25 * pi), 12.73)
 soll('5b a', 343 ** (1 / 3), 7); soll('5b O', 6 * 49, 294); soll('5b d', 7 * sqrt(3), 12.12)
 soll('5c', pi * (25 - 16) * 200, 5654.87); soll('5c dm³', pi * 9 * 200 / 1000, 5.65)
-soll('5d V', 480 - 20 * pi, 417.17); soll('5d O', 392 + 12 * pi, 429.7, text='429.70')
+soll('5d V', 480 - 45 * pi, 338.63); soll('5d O', 392 - 18 * pi + 30 * pi, 429.7, text='429.70')   # r = 3, nicht 2: mit r = 2 wären Lochvolumen und Innenwand beide 20π
 soll('5d Quader', 2 * (96 + 60 + 40), 392)
 soll('5e h', 40000 / (900 * pi), 14.15); soll('5e Schicht', 900 * pi, 2827.43); soll('5e Liter', 0.9 * pi, 2.83)
 

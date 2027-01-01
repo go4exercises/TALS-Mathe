@@ -132,12 +132,18 @@ BAUSTELLE = {
 # liegt; abgearbeitet wird im jeweils anderen. Wer einen Eintrag erledigt,
 # streicht ihn hier und uebernimmt die Datei ins eigene Repo.
 OFFEN = [
-    dict(quelle='Mathe', was='Horizontal und vertikal statt waagrecht und senkrecht (31.12.2026)',
-         wie='Auftraggeber: «Bevorzuge vertikal und horizontal». «Senkrecht» heisst nur noch «im rechten Winkel zu», Regel in STYLEGUIDE 2.5 '
-             '(Mathe). Nicht blind ersetzen: jede Stelle mit «senkrecht» einzeln einordnen (Lot oder rechter Winkel, z. B. zur Ebene, zum '
-             'Hebel). In Physik waagrecht/senkrecht: themen 115/137, lernpfad_*.py 296/258, kompetenzen_*.py 28/22, praesentationen 68/67, '
-             'simulationen 31/51, werkzeuge 171/109, dazu build-seo.py. Vertonte Clips und Leitprogramme bleiben. Der Wurf heisst dort '
-             'heute beides: «horizontaler» und «waagrechter Wurf». Selbsttests koennen den alten Wortlaut erwarten.'),
+    dict(quelle='Mathe', was='Clip-Abspieler und Ton-Werkzeuge (01.01.2027)',
+         wie='build-clips.py: Play haelt bei offener Frage, Klickfragen mit Fadenkreuz und Tastatur, aria-hidden auf unsichtbaren '
+             'Ebenen, Kasten am Handy flacher, Tipps bis 12 px, Winkelfeld als Ziel, Begleiter an festen Geraden, liste als Block in '
+             'der Mitte. build-clip-ton.py/-fragen-ton.py: clips/ton/texte.json, --szenen neu, --fragen neu, --pruefen, --merken. '
+             'pruef-clip.mjs (Abloesung), pruef-fragen.mjs (Faelle P und T). Danach --merken und alle 347 Clips neu bauen. '
+             'Einzelheiten und Zahlen in Mathes TODO-schwesterprojekt.md.'),
+    dict(quelle='Mathe', was='Leitprogramme: «Gemischt ueben» vor dem Gesamttest (01.01.2027)',
+         wie='leitprogramme/gemischt.js uebernehmen und in den 10 Leitprogrammen mit .uebung als erste Zeile in #gesamttest '
+             'einbinden: <div id="gemischt"></div><script src="gemischt.js"></script>. Einzelheiten in Mathes TODO-schwesterprojekt.md.'),
+    dict(quelle='Mathe', was='style.css: Druck ohne Kopfleiste und ohne fette Formeln (01.01.2027)',
+         wie='Block @media print am Ende von style.css uebernehmen: #nav-root ausblenden (klebt sonst mitten im Text), '
+             'mjx-container svg g ohne Strich (Rand der Breite 0 druckt fett).'),
 ]
 FACH = {
     'HOWTO-lernpfade.md': 'Niveau, Felder und Pruefer je Fach.',
@@ -162,7 +168,8 @@ FACH = {
     'leitprogramme.html': 'Andere Leitprogramme.',
     'rechtliches.html': 'Nennt das jeweilige Angebot.',
     'CLAUDE.md': 'Projektregeln je Repo.',
-    'STYLEGUIDE.md': 'Fachkonventionen.',
+    'STYLEGUIDE.md': 'Fachkonventionen. Wortwahl: Mathe horizontal/vertikal; Physik bleibt bei waagrecht/senkrecht und horizontal/vertikal '
+        'nebeneinander (Entscheid des Auftraggebers fuer Physik, 31.12.2026). Kein offener Uebertrag.',
     'README.md': 'Projektbeschreibung.',
     'SETUP.md': 'Projektbeschreibung.',
     'HOWTO-clips.md': 'Zahlen und Beispiele je Fach.',

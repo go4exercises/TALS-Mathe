@@ -146,7 +146,7 @@ def clip(name, titel_, kurz, schlag, szenen, fragen=None, art='Einfuehrungsclip'
     d = {'titel': titel_, 'dateiname': 's3-3-lp-' + name, 'kurzbeschrieb': kurz,
          'schlagworte': schlag, 'themenbereich': 'Funktionen · Polynomfunktionen',
          'fach': 'Schwerpunktfach', 'lerngebiet': '3 · Funktionen',
-         'lektion': ['s3-3'], 'stufe': ['BM2'], 'datum': '2026-10-04',
+         'lektion': ['s3-3'], 'stufe': ['BM2'], 'datum': '2027-01-01' if name == 'extrema' else '2026-10-04',
          'theme': 'begreifbar-schlicht', 'latex': True, 'reihe': 'Polynom sehen',
          'nachlauf': 2.6, 'probe': True,
          '_probe': '%s des Leitprogramms polynomfunktionen; gehoert dorthin, nicht in die Clip-Bibliothek.' % art,
@@ -815,19 +815,18 @@ B5 = [1, -S3, 0, S3]
 W5 = dict(xbereich=[-3, 3], ybereich=[-4, 6], yteilung=yt(-4, -2, 2, 4, 6), xteilung=yt(-2, -1, 1, 2))
 W5r = dict(xbereich=[-2, 3], ybereich=[-4, 10], yteilung=yt(-4, -2, 2, 4, 6, 8, 10))
 WQ = dict(xbereich=[-1, 5], ybereich=[-4, 4], yteilung=yt(-4, -2, 2, 4))
-WS = dict(xbereich=[-0.8, 8], ybereich=[-45, 450], yteilung=yt(100, 200, 300, 400), xteilung=yt(2, 4, 6),
+WS = dict(xbereich=[-0.9, 9], ybereich=[-70, 700], yteilung=yt(200, 400, 600), xteilung=yt(2, 4, 6, 8),
           xname='x [cm]', yname='V [cm³]')
-XS = 2.83
-NETZ = ([{'art': 'vieleck', 'punkte': q, 'farbe': 5, 'fuellung': 0.22, 'dicke': 2.5} for q in (
-            [[0, 0], [XS, 0], [XS, XS], [0, XS]], [[20 - XS, 0], [20, 0], [20, XS], [20 - XS, XS]],
-            [[0, 15 - XS], [XS, 15 - XS], [XS, 15], [0, 15]], [[20 - XS, 15 - XS], [20, 15 - XS], [20, 15], [20 - XS, 15]])]
-        + [{'art': 'vieleck', 'punkte': [[XS, XS], [20 - XS, XS], [20 - XS, 15 - XS], [XS, 15 - XS]], 'farbe': 1,
+XS, KL, KB = 3.21, 26, 16            # Karton wie im Einstieg der Themenseite; x = Lösung (V' = 0: 3.214, V = 602.12)
+NETZ = ([{'art': 'vieleck', 'punkte': [[a, b], [a + XS, b], [a + XS, b + XS], [a, b + XS]], 'farbe': 5, 'fuellung': 0.22, 'dicke': 2.5}
+         for a, b in ((0, 0), (KL - XS, 0), (0, KB - XS), (KL - XS, KB - XS))]
+        + [{'art': 'vieleck', 'punkte': [[XS, XS], [KL - XS, XS], [KL - XS, KB - XS], [XS, KB - XS]], 'farbe': 1,
             'fuellung': 0.10, 'dicke': 2.5, 'gestrichelt': True},
-           {'art': 'vieleck', 'punkte': [[0, 0], [20, 0], [20, 15], [0, 15]], 'farbe': 5, 'dicke': 3},
-           {'art': 'text', 'bei': [10, -2.2], 'text': '20 cm', 'farbe': 5, 'kursiv': False, 'groesse': 26},
-           {'art': 'text', 'bei': [-0.6, 7.0], 'text': '15 cm', 'farbe': 5, 'kursiv': False, 'groesse': 26,
+           {'art': 'vieleck', 'punkte': [[0, 0], [KL, 0], [KL, KB], [0, KB]], 'farbe': 5, 'dicke': 3},
+           {'art': 'text', 'bei': [KL / 2, -2.4], 'text': '26 cm', 'farbe': 5, 'kursiv': False, 'groesse': 26},
+           {'art': 'text', 'bei': [-0.7, 7.4], 'text': '16 cm', 'farbe': 5, 'kursiv': False, 'groesse': 26,
             'anker': 'end'},
-           {'art': 'text', 'bei': [XS / 2, 15.5], 'text': 'x', 'farbe': 5, 'groesse': 26}])
+           {'art': 'text', 'bei': [XS / 2, 16.6], 'text': 'x', 'farbe': 5, 'groesse': 26}])
 clip('extrema', 'Polynom sehen: Hoch- und Tiefpunkte',
      'Hoch- und Tiefpunkte ablesen, lokal und absolut unterscheiden, beim Grad 2 exakt berechnen.',
      ['Hochpunkt', 'Tiefpunkt', 'lokales Maximum', 'absolutes Maximum', 'Extremwert'], [
@@ -884,18 +883,18 @@ clip('extrema', 'Polynom sehen: Hoch- und Tiefpunkte',
             graf(W5, [poly([[0] + B5], extrema={'farbe': 3})], ein=1.0)),
          sz('Anwendung',
             'Bei Anwendungen schränkt der Sachverhalt die Definitionsmenge ein. Die offene Schachtel aus einem Karton '
-            'von zwanzig mal fünfzehn Zentimetern: Volumen x mal zwanzig minus zwei x mal fünfzehn minus zwei x, sinnvoll '
-            'nur für x zwischen null und sieben Komma fünf. Der Hochpunkt liegt bei rund zwei Komma acht drei, '
-            'mit rund dreihundertneunundsiebzig Kubikzentimetern.',
-            f(r'V(x) = x\,(20 - 2x)(15 - 2x)', 300, 46),
-            n('@D = \\, ]0;\\, 7.5[@|@\\fc{H \\approx (2.83 \\mid 379)}@ — hier auch absolut', 420, 'gruen', 44, ein=14.4),
-            # Das Netz der Schachtel (4.0 s, «Die offene Schachtel aus einem Karton …»): 20 × 15,
-            # Eckquadrate x = 2.83 (die Lösung), gestrichelt die Faltkanten
-            graf(dict(xbereich=[-5.5, 21.5], ybereich=[-3, 16.5], raster=False, achsen=False), ein=4.0,
-                 x=LX, y=580, breite=448, hoehe=328, figuren=NETZ),
-            graf(WS, [poly([[0, 4, 0, 7.5, 10]], von=0, bis=7.5)], ein=1.0),
-            # «Der Hochpunkt liegt bei rund zwei Komma acht drei …» (14.4 s)
-            ueber(WS, [pt(2.83, 379, 3, 'H ≈ (2.83 | 379)', [3.1, 420])], ein=14.4)),
+            'von sechsundzwanzig mal sechzehn Zentimetern: Volumen x mal sechsundzwanzig minus zwei x mal sechzehn minus '
+            'zwei x, sinnvoll nur für x zwischen null und acht. Der Hochpunkt liegt bei rund drei Komma zwei eins, '
+            'mit rund sechshundertzwei Kubikzentimetern.',
+            f(r'V(x) = x\,(26 - 2x)(16 - 2x)', 300, 46),
+            n('@D = \\, ]0;\\, 8[@|@\\fc{H \\approx (3.21 \\mid 602)}@ — hier auch absolut', 420, 'gruen', 44, ein=14.4),
+            # Das Netz der Schachtel (4.0 s, «Die offene Schachtel aus einem Karton …»): 26 × 16,
+            # Eckquadrate x = 3.21 (die Lösung), gestrichelt die Faltkanten
+            graf(dict(xbereich=[-6.5, 27.5], ybereich=[-3.4, 18.1], raster=False, achsen=False), ein=4.0,
+                 x=LX, y=580, breite=544, hoehe=344, figuren=NETZ),
+            graf(WS, [poly([[0, 4, 0, 8, 13]], von=0, bis=8)], ein=1.0),
+            # «Der Hochpunkt liegt bei rund drei Komma zwei eins …» (14.4 s)
+            ueber(WS, [pt(3.21, 602, 3, 'H ≈ (3.21 | 602)', [3.5, 650])], ein=14.4)),
          sz('Merke',
             'Zum Mitnehmen: Hoch- und Tiefpunkte sind lokale Extrema. Absolut grösste und kleinste Werte gibt es oft '
             'nur auf einem Intervall — im Hoch- oder Tiefpunkt oder am Rand. Beim Grad zwei rechnet man exakt, '

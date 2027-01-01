@@ -60,11 +60,9 @@ der falschen Rechnung.
 
 ## Klickfragen der Kontrollclips
 
-Der Abspieler kennt als Ziel nur Punkt oder Strecke mit Toleranz und prüft das Ziel vor den Fallen. Darum:
-- **Winkel antippen** (Kontrolle Winkelpaare, Fragen 1 und 3): Ziel und Fallen sind Strecken auf der Winkelhalbierenden,
-  die beim Scheitel beginnen (`mittel(p, w, r0, r1)`, r0 = Toleranz). Das Fragebild zeigt an jedem wählbaren Winkel einen
-  grauen Bogen (56 px = 0.74 Einheiten): Der ganze Bogen liegt in der Tippfläche. Ein echtes Winkelfeld (Scheitel,
-  Winkelbereich, Radius) bräuchte eine Änderung an `scripts/build-clips.py`.
+- **Winkel antippen** (Kontrolle Winkelpaare, Fragen 1 und 3): Ziel und Fallen sind seit 01.01.2027 Winkelfelder
+  (`feld(p, von, bis, radius)`, HOWTO-clips «Dritte Runde»): Jeder Tipp im Winkel zählt, bis 4 Einheiten vom Scheitel. Wo sich
+  Felder der beiden Schnittpunkte überdecken (Frage 3), gewinnt der nähere. Die grauen Bögen zeigen die wählbaren Winkel.
 - **Beschriftung zuordnen** (Kontrolle Skizze, Frage 1): An jeder Seite steht ein leeres Feld; Ziel und Fallen sind die
   Strecken vom Feld zur Seitenmitte. So liegt kein Punkt einer anderen Seite in der Tippfläche (Linien aus derselben Ecke).
 Nachmessen mit echten Tipps: `tipp.mjs` und `klick.py` der Prüfung (Scratchpad) — `pruef-fragen` tippt nur die Mitte an.

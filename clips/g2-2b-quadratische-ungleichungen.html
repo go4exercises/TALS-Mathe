@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Quadratische Ungleichungen: erst die Nullstellen, dann die Skizze</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quadratische Ungleichungen: erst die Nullstellen, dann die Skizze</title><style>
 @import url("../schriften.css");
 :root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -108,7 +108,7 @@ body.render #ui{display:none}
 <div class="l hand mitte" data-at="44.90" data-out="54.32" data-anim="rise" style="left:0px;right:0px;text-align:center;top:580px;font-size:52px;color:var(--blau)">Drei Einsetzproben ersetzen die Skizze — sie sind nur langsamer.</div>
 <div class="l hand mitte" data-at="46.60" data-out="54.32" data-anim="rise" style="left:0px;right:0px;text-align:center;top:730px;font-size:52px;color:var(--blau)">Das Vorzeichen kann nur an einer Nullstelle wechseln.</div>
 <div class="l m mitte mitte" data-at="54.72" data-out="68.89" data-anim="pop" style="left:0px;right:0px;text-align:center;top:190px;font-size:78px;font-weight:600">Innen und aussen</div>
-<div class="l sans mitte" data-at="56.42" data-out="68.89" data-anim="rise" style="left:0px;right:0px;text-align:center;top:370px;font-size:46px"><div class="lz"><span class="ln">1</span>\(a &gt; 0\): innen negativ, aussen positiv</div><div class="lz"><span class="ln">2</span>\(a &lt; 0\): innen positiv, aussen negativ</div><div class="lz"><span class="ln">3</span>\(\leq\) oder \(\geq\): Nullstellen gehören dazu, Klammer nach innen</div></div>
+<div class="l sans mitte" data-at="56.42" data-out="68.89" data-anim="rise" style="left:0px;right:0px;text-align:center;top:370px;font-size:46px;width:fit-content;max-width:1660px;margin:0 auto;text-align:left"><div class="lz"><span class="ln">1</span>\(a &gt; 0\): innen negativ, aussen positiv</div><div class="lz"><span class="ln">2</span>\(a &lt; 0\): innen positiv, aussen negativ</div><div class="lz"><span class="ln">3</span>\(\leq\) oder \(\geq\): Nullstellen gehören dazu, Klammer nach innen</div></div>
 <div class="l hand mitte" data-at="58.12" data-out="68.89" data-anim="rise" style="left:0px;right:0px;text-align:center;top:660px;font-size:48px;color:var(--blau)">Ohne Nullstellen behält der Term überall dasselbe Vorzeichen — dann ist \(\mathbb{L} = \{\,\}\) oder \(\mathbb{L} = \mathbb{R}\).</div>
 </div></div>
 <audio id="ton" preload="auto" src="ton/g2-2b-quadratische-ungleichungen.mp3"></audio>
@@ -140,6 +140,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {
+  if (el.hasAttribute('aria-hidden') !== aus) { if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }
+};
 function seek(t)  {
   for (const L of layers) {
     const pi = ease(cl((t - L.at) / IN));
@@ -150,11 +155,13 @@ function seek(t)  {
     else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }
   for (const Z of zteile) {
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }

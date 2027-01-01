@@ -317,8 +317,8 @@ auf1 = test('t1', 'Aufgaben · Kapitel 1', 12, [
      r'<p>(i) \(5 \cdot 3 + (-2) \cdot 4 = 15 - 8 = 7\)</p><p>(ii) \((-6) \cdot 2 + 1 \cdot 9 = -12 + 9 = -3\)</p><p>(iii) \(1 \cdot 3 + (-4) \cdot 2 + 2 \cdot 5 = 3 - 8 + 10 = 5\)</p>', ''),
     ('1b', 2, rf'Gegeben sind \(\vec a = {V(2, -3)}\), \(\vec b = {V(4, 1)}\) und \(\vec c = {V(-1, 5)}\). Berechne \(\vec a \cdot (\vec b + \vec c)\) auf zwei Wegen: zuerst die Summe, dann das Produkt — und umgekehrt.',
      rf'<p>Weg 1: \(\vec b + \vec c = {V(3, 6)}\), also \(\vec a \cdot (\vec b + \vec c) = 2 \cdot 3 + (-3) \cdot 6\) \(= 6 - 18 = -12\).</p><p>Weg 2: \(\vec a \cdot \vec b = 8 - 3 = 5\) und \(\vec a \cdot \vec c = -2 - 15 = -17\); zusammen \(5 + (-17) = -12\). Beide Wege stimmen überein (Distributivgesetz).</p>', ''),
-    ('1c', 3, rf'Lena schreibt für \(\vec a = {V(1, 2)}\), \(\vec b = {V(3, 1)}\), \(\vec c = {V(2, 2)}\) den Ausdruck «\(\vec a \cdot \vec b \cdot \vec c\)» hin. (i) Berechne \((\vec a \cdot \vec b)\,\vec c\). (ii) Berechne \(\vec a\,(\vec b \cdot \vec c)\). (iii) Was zeigt der Vergleich?',
-     rf'<p>(i) \(\vec a \cdot \vec b = 3 + 2 = 5\), also \((\vec a \cdot \vec b)\,\vec c = 5 \cdot {V(2, 2)} = {V(10, 10)}\).</p><p>(ii) \(\vec b \cdot \vec c = 6 + 2 = 8\), also \(\vec a\,(\vec b \cdot \vec c) = 8 \cdot {V(1, 2)} = {V(8, 16)}\).</p><p>(iii) Je nach Klammer entsteht ein anderer Vektor. Ohne Klammern ist der Ausdruck nicht festgelegt — ein «Skalarprodukt von drei Vektoren» gibt es nicht.</p>', ''),
+    ('1c', 3, rf'Lena schreibt für \(\vec a = {V(1, 3)}\), \(\vec b = {V(5, 2)}\), \(\vec c = {V(-1, 4)}\) den Ausdruck «\(\vec a \cdot \vec b \cdot \vec c\)» hin. (i) Berechne \((\vec a \cdot \vec b)\,\vec c\). (ii) Berechne \(\vec a\,(\vec b \cdot \vec c)\). (iii) Was zeigt der Vergleich?',
+     rf'<p>(i) \(\vec a \cdot \vec b = 5 + 6 = 11\), also \((\vec a \cdot \vec b)\,\vec c = 11 \cdot {V(-1, 4)} = {V(-11, 44)}\).</p><p>(ii) \(\vec b \cdot \vec c = -5 + 8 = 3\), also \(\vec a\,(\vec b \cdot \vec c) = 3 \cdot {V(1, 3)} = {V(3, 9)}\).</p><p>(iii) Je nach Klammer entsteht ein anderer Vektor. Ohne Klammern ist der Ausdruck nicht festgelegt — ein «Skalarprodukt von drei Vektoren» gibt es nicht.</p>', ''),
     ('1d', 2, rf'Es ist \(\vec a = {V(3, 1)}\) und \(\vec b = {V(2, 2)}\). Gib einen Vektor \(\vec c \neq \vec b\) an, für den \(\vec a \cdot \vec c = \vec a \cdot \vec b\) gilt. Was folgt daraus für das «Kürzen» von \(\vec a\)?',
      rf'<p>\(\vec a \cdot \vec b = 6 + 2 = 8\). Gesucht ist \(\vec c\) mit \(3c_1 + c_2 = 8\), zum Beispiel \(\vec c = {V(1, 5)}\) oder \(\vec c = {V(3, -1)}\).</p><p>Aus \(\vec a \cdot \vec b = \vec a \cdot \vec c\) folgt also nicht \(\vec b = \vec c\): Einen Vektor darf man aus einem Skalarprodukt nicht kürzen.</p>', ''),
     ('1e', 2, rf'Für welche Zahl \(t\) ist \({V('t', 3)} \cdot {V(4, -2)} = 10\)?',
@@ -503,7 +503,7 @@ sim5 = f'''      <figure class="sim sim-gross" id="sim5">
           {regler('s6', 'c', 'Höhe', 1, 6, 1, 2, 'grau')}
           {regler('s6', 'p', 'Pfeile', 1, 3, 1, 1, 'grau')}
         </div>
-        <figcaption>Quader \\(ABCDEFGH\\) mit \\(A\\) im Ursprung: \\(4\\) breit (\\(AB\\)), \\(3\\) tief (\\(AD\\)), Höhe einstellbar (\\(AE\\)).</figcaption>
+        <figcaption>Quader \\(ABCDEFGH\\) mit \\(A\\) im Ursprung: \\(4\\) breit (\\(AB\\)), \\(3\\) tief (\\(AD\\)), Höhe einstellbar (\\(AE\\)). Läuft ein Pfeil im Bild durch eine fremde Ecke, dreh ein Stück weiter.</figcaption>
       </figure>'''
 fest5 = rf'''      <div class="festhalten">
         <div class="merk">
@@ -585,6 +585,7 @@ k0 = '''
 PDF = '../downloads/leitprogramme/skalarprodukt/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3 · K1–K2</span><span class="zeit">≈ 45 min · 25 Punkte</span></div>
@@ -667,11 +668,10 @@ oben = '''<div id="nav-root"></div>
      Themenseite 4.3b (im Bericht an den Hauptagenten genannt):
        · Sie schreibt Spalten in der Ebene mit \\binom, im Raum mit pmatrix; hier überall pmatrix
          (Vorgabe für die Leitprogramme 4.3a–d, einheitlich in Ebene und Raum).
-       · Sie behauptet «Beide Formeln liefern dieselbe Zahl», ohne Begründung; hier begründet mit dem
-         Cosinussatz (Festhalten Kapitel 2, Clip «schatten»).
+       · «Beide Formeln liefern dieselbe Zahl» begründet sie seit 01.01.2027 mit dem Cosinussatz, wie hier
+         (Festhalten Kapitel 2, Clip «schatten»).
        · Ihre Definition projiziert a auf b (Vektor a_b), ihr Winkel-Labor b auf a (b_a); hier
          durchgehend b auf a, die andere Richtung als Warnung «Rollen vertauschen».
-       · In der Lösung zu A3e steht der Betrag der Projektion ohne Betragsstriche im Zähler; hier mit.
        · Ihre Vorzeichentabelle schreibt die Bereiche 0° ≤ φ < 90° und 90° < φ ≤ 180°; hier ebenso, und 0° und 180° heissen
          eigens «gleich gerichtet» und «entgegengesetzt» (Kapitel 2, Tabelle und Simulation).
      Eine vorzeichenbehaftete «skalare Projektion» führt die Themenseite nicht als Begriff; hier steht dafür

@@ -60,7 +60,7 @@ SP=<Ordner> node .claude/tools/pruef-clip.mjs clips/s4-3a-lp-<name>.html <sekund
 
 ## Umfang
 
-- **Zeit:** 10 + 40 + 45 + 40 + 45 + 55 + 45 = 280 min, gut sechs Lektionen (Vorwissen, Kapitel 1 bis 5, Gesamttest).
+- **Zeit:** 10 + 40 + 45 + 40 + 50 + 55 + 45 = 285 min, gut sechs Lektionen (Vorwissen, Kapitel 1 bis 5, Gesamttest).
 - **Punkte:** Vortest 10 (Schwelle 7) · Aufgabenblöcke 11 / 13 / 13 / 13 / 14 · Gesamttest 25, rund 45 min.
 - **Gesamttest:** Teil A ohne Rechner (G1 bis G4, 16 P), Teil B mit Rechner (G5, G6, 9 P), rund 45 min. G1 Vektor aus dem Bild,
   Anfangspunkt, Ortsvektor, Abstand im Raum → Kapitel 1 (Teil d: 3) · G2 Vektorgleichung, Summe und Differenz zeichnen, k für kollinear → 2 ·
@@ -87,10 +87,11 @@ SP=<Ordner> node .claude/tools/pruef-clip.mjs clips/s4-3a-lp-<name>.html <sekund
 - **Leiste:** Solange ein Griff gezogen wird, zählt nichts (`ziehend`); gewertet wird beim Loslassen (`griff-los`), bei Reglern
   und Pfeiltasten sofort. So löst niemand eine Aufgabe im Vorbeifahren, und das Bild springt nicht unter dem Finger.
   Die Livezeile (`formel()`) wächst, schrumpft aber nicht — sonst verschiebt ein Zeilenumbruch das Bild mitten im Zug.
+- **Simulation 5, letzte Aufgabe:** kollineare Richtungen; verlangt sind zwei verschiedene Einstellungen (unendlich viele Zerlegungen), der Fall «keine» steht in der Auflösung.
 - **Griffe:** Fangfläche 19 Einheiten Radius (bei 360 px Breite 37.5 px, bei 390 px 41 px); `touch-action:none` auf dem Griff **und** auf dem `<svg>` der drei Bilder mit Griffen (Simulation 1 bis 3; die Bilder mit Reglern behalten `pan-y`), sonst kann ein Fingerzug abbrechen; mit Tab erreichbar, Pfeiltasten verschieben.
 - **Griffe übereinander:** Der Griff, der eine Aufgabe lösen muss, liegt oben (Simulation 1 die Spitze, Simulation 3 b, Simulation 2 a); der untere bekommt, sobald beide auf demselben Punkt liegen, einen um 22 Bildeinheiten zur Bildmitte versetzten Knopf an einem kurzen Strich (`entdecken()`, `G.versetze()`). Ohne das war der Nullvektor eine Sackgasse (Prüfung Seite H1). `pruef-finger.mjs` stellt den Nullvektor in Simulation 1 und 3 her und löst ihn mit dem Finger wieder auf.
 - **Fehlwege:** Kein Wurf darf so gebaut sein, dass ein diagnostizierter Fehlweg den Sollwert liefert (Faktor nur auf eine Komponente, Komponenten addiert, Beträge der Ortsvektoren subtrahiert, Gleichungen aus den Vektoren statt aus den Zeilen). `pruef-eigen.mjs` rechnet jeden Fehlweg unabhängig nach und verlangt 0 Treffer; es prüft auch die Verteilung (Raumanteil in «Betrag», Grundvektoren in «Vektor mit Länge») und die Rückmeldung «Fast» beim gerundeten Einheitsvektor.
-- **Formelzeile über dem Bild:** feste Mindesthöhe je Simulation und Schalterzustand (CSS mit `:has()`, gemessen bei 320 bis 700 px). Ändert sie ihre Höhe beim Ziehen, springt das Bild unter dem Finger und der Zug landet ein Kästchen daneben (so gefunden bei Simulation 3, Spitze in den Ursprung). Neue oder längere Formelzeile → `pruef-finger.mjs` und die Höhen in `seite.py` nachführen.
+- **Formelzeile über dem Bild:** feste Mindesthöhe je Simulation und Schalterzustand (Klassen `an-ev`, `an-su`, `an-rw` aus `formel()` in `seite.js`, gemessen bei 320 bis 700 px). Ändert sie ihre Höhe beim Ziehen, springt das Bild unter dem Finger und der Zug landet ein Kästchen daneben (so gefunden bei Simulation 3, Spitze in den Ursprung). Neue oder längere Formelzeile → `pruef-finger.mjs` und die Höhen in `seite.py` nachführen.
 - **Clips:** Pfeile als `strecken` mit `"pfeil": true`; wandernde und drehende Pfeile als `figuren` (`Bild.wander`, `Bild.dreh`).
   Der Vektorpfeil über einem Buchstaben ist selbst gezeichnet (`Bild.vname`, Strecken mit `_name`) — das Zeichen U+20D7 kommt
   sonst aus einer Ersatzschrift. Eine zweizeilige Spalte der Grösse g braucht rund 3.2·g Höhe bis zum nächsten Element.

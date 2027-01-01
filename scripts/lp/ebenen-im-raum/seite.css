@@ -197,3 +197,17 @@ table.werte.lagen td,table.werte.lagen th{white-space:normal;text-align:left;lin
 @media(max-width:520px){.geo .sim-formel{min-height:12.2em;font-size:.86rem}#sim4 .sim-formel{min-height:14em}}
 .geo .sl-row{flex-wrap:wrap}
 svg.geo-mini{max-width:320px}
+/* 01.01.2027: Ansicht durch Ziehen im Bild drehen; verdeckter Punkt offen; Auswahlfelder in der Leiste; Ziele für den Finger */
+.geo > svg.drehbar{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.geo > svg.drehbar:active{cursor:grabbing}
+.g-pkt.offen{fill:var(--karte);stroke:var(--tinte);stroke-width:1.6}
+.geo .sim-formel .klein-zeile{font-size:.85em;color:var(--tinte-2)}
+.g-feld select{font-family:var(--sans);font-size:.92rem;padding:4px 6px;border:1.5px solid var(--linie);border-radius:6px;background:var(--papier);color:var(--tinte);max-width:100%}
+.g-feld select:focus{outline:none;border-color:var(--orange-rand)}
+.ue-teil{white-space:nowrap;margin-right:.5em}
+@media(max-width:520px){.ue-eingabe input{width:3.2em}.ue-eingabe{line-height:2.5}}
+@media(pointer:coarse),(max-width:520px){
+  .geo input[type=range]{height:34px}
+  .leiste .ls-weiter,.leiste .ls-neu,.g-pruefen,.ue-zeile button,.ue-weiter{min-height:38px;padding:6px 15px}
+  .g-feld input,.g-feld select,.ue-eingabe input,.ue-eingabe select{min-height:34px}
+}

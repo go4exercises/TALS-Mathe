@@ -549,6 +549,7 @@ k5 = kapitel(5, 'stumpf', 'Stümpfe: gross minus klein', 55,
 PDF = '../downloads/leitprogramme/pyramiden-kegel-stuempfe/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.2 · Kapitel 1–5</span><span class="zeit">≈ 40 min · 25 Punkte</span></div>

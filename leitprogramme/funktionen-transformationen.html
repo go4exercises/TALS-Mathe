@@ -40,7 +40,7 @@
     "@type": "Person",
     "name": "Raphael Arnold Kohler"
    },
-   "dateModified": "2026-12-31",
+   "dateModified": "2027-01-01",
    "isPartOf": {
     "@id": "https://mathe.begreifbar.ch/#website"
    },
@@ -1399,6 +1399,7 @@ table.werttab.eng th,table.werttab.eng td{padding:3px 5px}
       <p class="ausf">Mehr dazu: <a href="../schwerpunkt/s3-1-grundlagen.html#theorie">Themenseite 3.1, Extremwertaufgaben</a> mit der Animation <a href="../schwerpunkt/s3-1-grundlagen.html#anim-weide">Weide am Fluss</a>. Extremwertaufgaben mit quadratischer Zielfunktion von Grund auf: Leitprogramm <a href="quadratische-funktionen.html#k5">Quadratische Funktionen, Kapitel 5</a>.</p>
     </section>
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 3.1 · K1–K5</span><span class="zeit">≈ 35 min · 24 Punkte</span></div>
@@ -1613,9 +1614,20 @@ table.werttab.eng th,table.werttab.eng td{padding:3px 5px}
     var ebene = el(svg, 'g', {});
     var schilder = el(svg, 'g', {});      // Achsennamen über allem, mit Hof
     namen.forEach(function(n){ el(schilder, 'text', { x: n[0], y: n[1], 'text-anchor': n[2], 'class': 'achsname' }, n[3]); });
+    // Eine Skalenzahl verschwindet, solange eine Beschriftung auf ihr liegt
+    function frei(e){
+      var b = e.getBBox();
+      g.querySelectorAll('.skala').forEach(function(s){
+        var c = s.getBBox();
+        if (Math.min(b.x + b.width, c.x + c.width) - Math.max(b.x, c.x) > 0 && Math.min(b.y + b.height, c.y + c.height) - Math.max(b.y, c.y) > 3) s.style.display = 'none';
+      });
+    }
     return {
       X: X, Y: Y, o: o,
-      leeren: function(){ while (ebene.firstChild) ebene.removeChild(ebene.firstChild); },
+      leeren: function(){
+        while (ebene.firstChild) ebene.removeChild(ebene.firstChild);
+        g.querySelectorAll('.skala').forEach(function(s){ s.style.display = ''; });
+      },
       kurve: function(f, cls, a, b){
         var d = '', A = a == null ? x0 : Math.max(a, x0), B = b == null ? x1 : Math.min(b, x1), sp_ = y1 - y0, offen = false, vor = null;
         if (B <= A) return null;
@@ -1636,7 +1648,7 @@ table.werttab.eng th,table.werttab.eng td{padding:3px 5px}
       },
       text: function(x, y, s, cls, anker){
         if (x < x0 || x > x1 || y < y0 || y > y1) return;
-        el(ebene, 'text', { x: X(x), y: Y(y), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, s);
+        frei(el(ebene, 'text', { x: X(x), y: Y(y), 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, s));
       },
       punkt: function(x, y, cls, text, dx, dy, anker){
         if (!isFinite(y) || x < x0 || x > x1 || y < y0 || y > y1) return;
@@ -1644,7 +1656,7 @@ table.werttab.eng th,table.werttab.eng td{padding:3px 5px}
         if (text){
           var ty = Y(y) + (dy == null ? -8 : dy);
           if (ty < 11) ty = Y(y) + 16; else if (ty > H - 3) ty = Y(y) - 8;      // ragte sonst oben oder unten aus dem Bild
-          el(ebene, 'text', { x: X(x) + (dx == null ? 8 : dx), y: ty, 'text-anchor': anker || 'start', 'class': 'p-text ' + cls }, text);
+          frei(el(ebene, 'text', { x: X(x) + (dx == null ? 8 : dx), y: ty, 'text-anchor': anker || 'start', 'class': 'p-text ' + cls }, text));
         }
       }
     };
@@ -2132,7 +2144,7 @@ table.werttab.eng th,table.werttab.eng td{padding:3px 5px}
          W:typ:x         Wert der Grundfunktion an der Stelle x (gerechnet oder am Bild)
          S:id:e          Steckbrief der Grundfunktion id, gefragte Eigenschaft e (d, w, as, n)
          A:p:k           Zielfunktion A(x) = x·(p − k·x)   M:a:b     Karton a auf b (a ≤ b) */
-    var FEST = ['A:100:4', 'A:10:1', 'A:10:1.5', 'A:14:1', 'A:14:1.5', 'A:16:1', 'A:20:1', 'A:20:1.5', 'A:20:2', 'A:20:3', 'A:24:1', 'A:24:1.5', 'A:28:1', 'A:28:2', 'A:28:3', 'A:30:1', 'A:30:1.5', 'A:30:3', 'A:40:2', 'A:40:3', 'A:48:2', 'A:48:3', 'A:60:2', 'A:60:3', 'A:6:0.5', 'A:6:1', 'A:8:2', 'F:exp:-1:0:0', 'F:exp:-1:0:4', 'F:exp:1:-1:-3', 'F:exp:1:-3:0', 'F:exp:1:0:0', 'F:exp:1:1:-2', 'F:exp:1:1:0', 'F:exp:1:2:3', 'F:hyp:-2:-1:1', 'F:hyp:-2:0:1', 'F:hyp:-4:-1:2', 'F:hyp:1:-1:2', 'F:hyp:1:-2:-1', 'F:hyp:1:-3:3', 'F:hyp:1:0:-2', 'F:hyp:1:0:0', 'F:hyp:1:1:-2', 'F:hyp:1:1:2', 'F:hyp:1:2:-1', 'F:hyp:1:2:-3', 'F:hyp:1:2:1', 'F:hyp:2:0:0', 'F:hyp:2:1:-1', 'F:hyp:36:0:0', 'F:hyp:3:1:-2', 'F:hyp:4:0:0', 'F:hyp:4:1:2', 'F:hyp:50:0:0', 'F:kub:1:-1:-2', 'F:kub:1:0:0', 'F:kub:1:2:1', 'F:kub:1:4:1', 'F:log:0.301:0:0', 'F:log:0.6309:0:0', 'F:log:1:-4:-1', 'F:log:1:-4:0', 'F:log:1:0:0', 'F:log:1:3:1', 'F:quad:-0.5:2:3', 'F:quad:-0.5:6:18', 'F:quad:-1:0:10', 'F:quad:-1:0:12', 'F:quad:-1:0:9', 'F:quad:-1:10:100', 'F:quad:-1:2:11', 'F:quad:-1:2:3', 'F:quad:-1:3:9', 'F:quad:-1:8:64', 'F:quad:-2:10:200', 'F:quad:-2:15:450', 'F:quad:-2:2:8', 'F:quad:-3:5:75', 'F:quad:-3:8:192', 'F:quad:-4:12.5:625', 'F:quad:1:-0.5:-0.25', 'F:quad:1:-0.5:-2.25', 'F:quad:1:-2:0', 'F:quad:1:-4:-1', 'F:quad:1:0.5:-12.25', 'F:quad:1:0.5:-2.25', 'F:quad:1:0.5:-6.25', 'F:quad:1:0:-1', 'F:quad:1:0:-3', 'F:quad:1:0:-4', 'F:quad:1:0:-5', 'F:quad:1:0:0', 'F:quad:1:1.5:-2.25', 'F:quad:1:1.5:-6.25', 'F:quad:1:1:-2', 'F:quad:1:1:-4', 'F:quad:1:1:0', 'F:quad:1:2:-3', 'F:quad:1:2:0', 'F:quad:1:2:1', 'F:quad:1:2:5', 'F:quad:1:3:-4', 'F:quad:1:3:0', 'F:quad:2:0.5:-8.5', 'F:quad:2:1.5:-12.5', 'F:quad:2:1:-2', 'F:quad:2:3:-5', 'F:wurzel:-1:-2:1', 'F:wurzel:-1:0:0', 'F:wurzel:-1:0:2', 'F:wurzel:-1:2:-3', 'F:wurzel:-1:2:3', 'F:wurzel:-2:-1:3', 'F:wurzel:-2:0:0', 'F:wurzel:1:-2:3', 'F:wurzel:1:-3:0', 'F:wurzel:1:-3:1', 'F:wurzel:1:0:-2', 'F:wurzel:1:0:0', 'F:wurzel:1:0:2', 'F:wurzel:1:1:-2', 'F:wurzel:1:1:0', 'F:wurzel:1:2:-1', 'F:wurzel:1:2:0', 'F:wurzel:1:3:0', 'F:wurzel:1:3:1', 'F:wurzel:1:5:-2', 'F:wurzel:2:0:0', 'F:wurzel:2:1:-3', 'F:wurzel:3:-2:-1', 'F:wurzel:3:0:2', 'F:wurzel:3:0:6', 'M:18:28', 'M:20:30', 'P:F:exp:1:0:0|F:exp:1:1:-2', 'P:F:exp:1:0:0|F:hyp:1:0:0', 'P:F:exp:1:0:0|F:hyp:4:0:0', 'P:F:exp:1:0:0|F:log:1:0:0', 'P:F:exp:1:0:0|F:wurzel:1:0:0', 'P:F:exp:1:0:0|L:-1:3', 'P:F:exp:1:0:0|L:-1:5', 'P:F:exp:1:0:0|L:-1:6', 'P:F:exp:1:1:0|F:exp:1:1:0', 'P:F:hyp:1:0:0|F:wurzel:1:0:0', 'P:F:hyp:2:0:0|L:1:1', 'P:F:hyp:4:0:0|L:1:-3', 'P:F:kub:1:0:0|L:-1:4', 'P:F:kub:1:0:0|L:-1:5', 'P:F:kub:1:0:0|L:-1:6', 'P:F:kub:1:0:0|L:1:0', 'P:F:kub:1:0:0|Q:1:0:0', 'P:F:wurzel:-1:0:0|F:wurzel:1:0:0', 'P:F:wurzel:-1:0:2|F:wurzel:1:0:0', 'P:F:wurzel:1:-3:1|F:wurzel:1:0:0', 'P:F:wurzel:1:0:0|F:wurzel:3:-2:-1', 'P:F:wurzel:2:0:0|L:1:0', 'P:F:wurzel:3:0:6|F:wurzel:3:0:6', 'P:L:-1:1|Q:1:0:-5', 'P:L:-1:3|Q:1:-2:-3', 'P:L:-1:6|L:2:-3', 'P:L:1:-1|Q:1:0:-3', 'P:L:1:0|Q:1:0:0', 'P:L:1:1|Q:1:-4:5', 'P:L:1:1|Q:1:0:-1', 'P:L:1:2|Q:1:0:-4', 'P:L:1:3|L:1:3', 'P:L:1:4|L:1:4', 'P:L:25:200|L:40:80', 'P:L:2:2|Q:1:0:-1', 'P:Q:-1:4:-1|Q:1:0:-1', 'P:Q:-1:4:7|Q:1:-2:-1', 'P:Q:-2:60:0|Q:-2:60:0', 'P:Q:1:0:0|Q:2:-4:0', 'S:exp2:as', 'S:exp2:d', 'S:exp2:n', 'S:exp2:w', 'S:hyp:as', 'S:hyp:d', 'S:kub:as', 'S:kub:d', 'S:log2:as', 'S:log2:d', 'S:log2:n', 'S:log2:w', 'S:quad:as', 'S:quad:d', 'S:quad:w', 'S:wurzel:as', 'S:wurzel:d', 'W:exp:-1', 'W:exp:-2', 'W:exp:-3', 'W:exp:-4', 'W:exp:0', 'W:exp:1', 'W:exp:2', 'W:exp:3', 'W:hyp:-0.2', 'W:hyp:-4', 'W:hyp:1', 'W:hyp:16', 'W:hyp:9', 'W:kub:-1', 'W:kub:-2', 'W:log:0.0625', 'W:quad:-1', 'W:quad:0.3', 'W:quad:2', 'W:quad:3', 'W:quad:5', 'W:wurzel:0.09', 'W:wurzel:12', 'W:wurzel:4', 'W:wurzel:9'];
+    var FEST = ['A:100:4', 'A:10:1', 'A:10:1.5', 'A:14:1', 'A:14:1.5', 'A:16:1', 'A:20:1', 'A:20:1.5', 'A:20:2', 'A:20:3', 'A:24:1', 'A:24:1.5', 'A:28:1', 'A:28:2', 'A:28:3', 'A:2:1', 'A:30:1', 'A:30:1.5', 'A:30:3', 'A:40:2', 'A:40:3', 'A:48:2', 'A:48:3', 'A:60:2', 'A:60:3', 'A:6:0.5', 'A:6:1', 'A:8:2', 'F:exp:-1:0:0', 'F:exp:-1:0:4', 'F:exp:1:-1:-3', 'F:exp:1:-3:0', 'F:exp:1:0:0', 'F:exp:1:1:-2', 'F:exp:1:1:0', 'F:exp:1:2:3', 'F:hyp:-2:-1:1', 'F:hyp:-2:0:1', 'F:hyp:-2:1:3', 'F:hyp:-4:-1:2', 'F:hyp:1:-1:2', 'F:hyp:1:-2:-1', 'F:hyp:1:-3:3', 'F:hyp:1:0:-2', 'F:hyp:1:0:0', 'F:hyp:1:1:-2', 'F:hyp:1:1:2', 'F:hyp:1:2:-1', 'F:hyp:1:2:-3', 'F:hyp:1:2:1', 'F:hyp:2:0:0', 'F:hyp:2:1:-1', 'F:hyp:36:0:0', 'F:hyp:3:1:-2', 'F:hyp:4:0:0', 'F:hyp:4:1:2', 'F:hyp:50:0:0', 'F:hyp:6:0:0', 'F:hyp:6:1:-2', 'F:hyp:8:0:0', 'F:kub:1:-1:-2', 'F:kub:1:0:0', 'F:kub:1:2:1', 'F:kub:1:4:1', 'F:log:0.301:0:0', 'F:log:0.6309:0:0', 'F:log:1:-4:-1', 'F:log:1:-4:0', 'F:log:1:0:0', 'F:log:1:3:1', 'F:quad:-0.5:2:3', 'F:quad:-0.5:6:18', 'F:quad:-0.75:-3:4', 'F:quad:-1:-2:3', 'F:quad:-1:0:10', 'F:quad:-1:0:12', 'F:quad:-1:0:9', 'F:quad:-1:10:100', 'F:quad:-1:1:1', 'F:quad:-1:2:11', 'F:quad:-1:2:3', 'F:quad:-1:3:9', 'F:quad:-1:8:64', 'F:quad:-2:10:200', 'F:quad:-2:15:450', 'F:quad:-2:2:8', 'F:quad:-3:5:75', 'F:quad:-3:8:192', 'F:quad:-4:12.5:625', 'F:quad:1:-0.5:-0.25', 'F:quad:1:-0.5:-2.25', 'F:quad:1:-0.5:-6.25', 'F:quad:1:-1:-1', 'F:quad:1:-2:-1', 'F:quad:1:-2:-3', 'F:quad:1:-2:0', 'F:quad:1:-4:-1', 'F:quad:1:0.5:-12.25', 'F:quad:1:0.5:-2.25', 'F:quad:1:0.5:-6.25', 'F:quad:1:0:-1', 'F:quad:1:0:-3', 'F:quad:1:0:-4', 'F:quad:1:0:-5', 'F:quad:1:0:-6', 'F:quad:1:0:0', 'F:quad:1:1.5:-2.25', 'F:quad:1:1.5:-6.25', 'F:quad:1:1:-1', 'F:quad:1:1:-2', 'F:quad:1:1:-4', 'F:quad:1:2:-3', 'F:quad:1:2:-4', 'F:quad:1:2:0', 'F:quad:1:2:1', 'F:quad:1:2:5', 'F:quad:1:3:-4', 'F:quad:1:3:0', 'F:quad:2:0.5:-8.5', 'F:quad:2:1.5:-12.5', 'F:quad:2:1:-2', 'F:quad:2:3:-5', 'F:quad:4:-1:-3', 'F:quad:4:0.5:-1', 'F:wurzel:-1:-2:1', 'F:wurzel:-1:0:0', 'F:wurzel:-1:0:2', 'F:wurzel:-1:2:-3', 'F:wurzel:-1:2:3', 'F:wurzel:-2:-1:3', 'F:wurzel:-2:-1:4', 'F:wurzel:-2:0:0', 'F:wurzel:-3:-2:1', 'F:wurzel:1:-1:0', 'F:wurzel:1:-2:3', 'F:wurzel:1:-3:0', 'F:wurzel:1:-3:1', 'F:wurzel:1:0:-2', 'F:wurzel:1:0:0', 'F:wurzel:1:0:2', 'F:wurzel:1:1:-2', 'F:wurzel:1:1:0', 'F:wurzel:1:2:-1', 'F:wurzel:1:2:0', 'F:wurzel:1:3:0', 'F:wurzel:1:3:1', 'F:wurzel:1:5:-2', 'F:wurzel:2:0:0', 'F:wurzel:2:1:-3', 'F:wurzel:3:-1:-4', 'F:wurzel:3:-2:-1', 'F:wurzel:3:0:2', 'F:wurzel:3:0:6', 'M:18:28', 'M:20:30', 'P:F:exp:1:0:0|F:exp:1:1:-2', 'P:F:exp:1:0:0|F:hyp:1:0:0', 'P:F:exp:1:0:0|F:hyp:4:0:0', 'P:F:exp:1:0:0|F:log:1:0:0', 'P:F:exp:1:0:0|F:wurzel:1:0:0', 'P:F:exp:1:0:0|L:-1:3', 'P:F:exp:1:0:0|L:-1:5', 'P:F:exp:1:0:0|L:-1:6', 'P:F:exp:1:0:0|L:1:1', 'P:F:exp:1:1:0|F:exp:1:1:0', 'P:F:hyp:1:0:0|F:wurzel:1:0:0', 'P:F:hyp:2:0:0|L:1:1', 'P:F:hyp:4:0:0|L:1:-3', 'P:F:kub:1:0:0|L:-1:4', 'P:F:kub:1:0:0|L:-1:5', 'P:F:kub:1:0:0|L:-1:6', 'P:F:kub:1:0:0|L:1:0', 'P:F:kub:1:0:0|Q:1:0:0', 'P:F:wurzel:-1:0:0|F:wurzel:1:0:0', 'P:F:wurzel:-1:0:2|F:wurzel:1:0:0', 'P:F:wurzel:1:-3:1|F:wurzel:1:0:0', 'P:F:wurzel:1:0:0|F:wurzel:3:-2:-1', 'P:F:wurzel:2:0:0|L:1:0', 'P:F:wurzel:3:0:6|F:wurzel:3:0:6', 'P:L:-1:1|Q:1:0:-5', 'P:L:-1:3|Q:1:-2:-3', 'P:L:-1:4|Q:1:-4:0', 'P:L:-1:6|L:2:-3', 'P:L:1:-1|Q:1:0:-3', 'P:L:1:0|Q:1:0:0', 'P:L:1:1|Q:1:-4:5', 'P:L:1:1|Q:1:0:-1', 'P:L:1:2|Q:1:0:-4', 'P:L:1:3|L:1:3', 'P:L:1:4|L:1:4', 'P:L:25:200|L:40:80', 'P:L:2:2|Q:1:0:-1', 'P:Q:-1:4:-1|Q:1:0:-1', 'P:Q:-1:4:7|Q:1:-2:-1', 'P:Q:-2:60:0|Q:-2:60:0', 'P:Q:1:0:0|Q:2:-4:0', 'S:exp2:as', 'S:exp2:d', 'S:exp2:n', 'S:exp2:w', 'S:hyp:as', 'S:hyp:d', 'S:kub:as', 'S:kub:d', 'S:log2:as', 'S:log2:d', 'S:log2:n', 'S:log2:w', 'S:quad:as', 'S:quad:d', 'S:quad:w', 'S:wurzel:as', 'S:wurzel:d', 'W:exp:-1', 'W:exp:-2', 'W:exp:-3', 'W:exp:-4', 'W:exp:0', 'W:exp:1', 'W:exp:2', 'W:exp:3', 'W:hyp:-0.2', 'W:hyp:-4', 'W:hyp:1', 'W:hyp:16', 'W:hyp:3', 'W:hyp:9', 'W:kub:-1', 'W:kub:-2', 'W:log:0.0625', 'W:quad:-1', 'W:quad:0.3', 'W:quad:2', 'W:quad:3', 'W:quad:5', 'W:wurzel:0.09', 'W:wurzel:12', 'W:wurzel:4', 'W:wurzel:9'];
     var FESTSATZ = {}; FEST.forEach(function(k){ FESTSATZ[k] = true; });
     function gesperrt(A){ return (A.schluessel || []).some(function(k){ return FESTSATZ[k]; }); }
     function fkey(typ, a, u, v){

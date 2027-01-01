@@ -151,7 +151,8 @@
       for (j = sb.length; j <= n; j++) verd.push(P[(start + j) % n]);
       if (vis[0]) B.flaeche(K.F[0].map(function(q){ return P[q]; }), 'rk-g');
       else if (!opt.ohne && sb.length < n) B.zug(verd, 'rk-v');
-      B.flaeche(K.spitze ? unten.concat([P[n]]) : unten.concat(oben.slice().reverse()), opt.klasse || 'rk-m');
+      // flacher Kegel von oben gesehen: Der ganze Mantel ist sichtbar, es gibt keine Umrisslinien zur Spitze
+      B.flaeche(K.spitze ? (sb.length === n ? unten.slice(0, n) : unten.concat([P[n]])) : unten.concat(oben.slice().reverse()), opt.klasse || 'rk-m');
       if (vis[1]) B.flaeche(K.F[1].map(function(q){ return P[q]; }), opt.offen ? 'rk-offen' : 'rk-g');
       return P;
     }

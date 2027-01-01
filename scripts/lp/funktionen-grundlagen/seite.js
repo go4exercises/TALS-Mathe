@@ -444,7 +444,7 @@
 
     /* Sperrliste: Funktionen und Aufgaben, nach denen das Leitprogramm an fester Stelle fragt
        (Clips, Simulationen mit ihren Leistenzielen, Festhalten, Aufgaben der Kapitel, Vortest, Gesamttest,
-       dazu der eingebettete Rechnerclip). Jeder Typ nennt in A.schluessel, was er gewürfelt hat; trifft ein
+       dazu der eingebettete Rechnerclip und die Themenseite g3-1 samt ihren Clips, Stand 01.01.2027). Jeder Typ nennt in A.schluessel, was er gewürfelt hat; trifft ein
        Schlüssel die Liste, wird neu gewürfelt (HOWTO-leitprogramme §15).
 
        Die Schlüssel sind NORMALFORMEN, keine Schreibweisen:
@@ -468,6 +468,8 @@
       [1, 0, -9], [1, 1, -6], [1, 0, -7], [1, 3, -10], [1, 0, -3], [1, 0, 2],
       // Gesamttest
       [2, -3, -4], [1, 0, -6], [0.5, 4, 6], [1, -2, 0],
+      // Themenseite g3-1: fallender Stein, Beispiel «Gerade und Parabel», Mini-Check x² = x + 6 (übrige oben schon gesperrt)
+      [5, 0, 0], [1, 0, -1], [1, -1, -6],
       // Grundformen, die in Lösungswegen ausgeschrieben stehen (pruef-eigen.mjs findet sie in den Texten)
       [1, -1, -2], [1, -3, -4], [1, -1, -4], [1, 2, -3], [1, -2, 1]
     ];
@@ -477,25 +479,30 @@
       [2, -2], [2, -8], [2, 0], [2, -3], [2, 1], [2, 3],   // Simulation 4, Leistenziele c = 3, 0, 4, 2.5, 4.5, 5.5 (und Aufgabe 5b)
       [0, -4], [-3, 0], [-3, 2], [-1, -2],          // Simulation 5, Leistenziele; Clip 5: x² = x + 2
       [-2, 1],                                      // Aufgabe 5d
-      [8, 0], [8, 16], [-3, -4]                     // Gesamttest G5: f(x) = 6, f(x) = −2; G6
+      [8, 0], [8, 16], [-3, -4],                    // Gesamttest G5: f(x) = 6, f(x) = −2; G6
+      [0, 1]                                        // Themenseite: x² − 4 auf der Höhe −5
     ];
     var FEST_L = [   // [m, b]
       [0.5, -1], [-2, 16], [3, 5], [2, 1], [1, 1], [2, 0], [3, -6], [-4, 60], [6, 10], [1, 2], [0.5, 1], [-1, 4], [2, -2], [-1, 10],
       [2, -1], [-1, 6], [1, 30], [4, 0],                                                    // Clips (2x − 1 auch im Rechnerclip)
       [-0.5, 3], [0, 4], [3, 0], [3, -2],                                                   // Simulationen 2 und 5
       [-0.5, 1], [15, 120], [-3, 1800], [-2, 7], [3, -5], [-1, 7], [-2, 0], [0.1, 15], [0.25, 0], [5, -8], [2, 7],   // Seite
-      [4, 20], [1, 4], [25, 50], [-50, 350]                                                 // Gesamttest
+      [4, 20], [1, 4], [25, 50], [-50, 350],                                                // Gesamttest
+      [3, -1], [2, -6], [2, -4], [-1, 5], [1, 6], [-3, 5], [-2, 8], [-8, 200], [5, 10], [2, 25]   // Themenseite: Beispiele, Mini-Checks, A1, A4 bis A7
     ];
     var FEST = [
       'P:-4,60|6,10', 'P:-1,4|0.5,1', 'P:-1,10|2,-2', 'P:1,30|4,0',                       // Clips
       'P:-1,7|3,-5', 'P:0.1,15|0.25,0', 'P:2,7|5,-8',                                      // Seite
       'P:-50,350|25,50',                                                                    // Gesamttest G7
+      'P:-1,5|2,-4', 'P:-2,8|1,2', 'P:2,25|5,10', 'P:-1,5|2,-1',                           // Themenseite: Beispiel 1, A5, A7, Clip
       'D:wurzel,-2', 'D:bruch,1', 'D:bruch,-2', 'D:wurzel,3',                              // Clips
       'D:bruch,4', 'D:wurzel,-1', 'D:bruchwurzel,5',                                       // Aufgabe 3a
       'D:bruch,3', 'D:wurzelminus,4',                                                      // Gesamttest G4
+      'D:bruch,0', 'D:wurzel,0', 'D:bruch,2', 'D:wurzel,-5', 'D:bruchwurzel,0',             // Themenseite: Theorie, Mini-Check, A2
       'T:1,2,2,3|4,5,7,8', 'T:-2,-1,1,2|4,1,1,4',                                          // Clips
       'T:1,2,3,4|2,2,2,2', 'T:0,1,1,4|0,1,-1,2', 'T:-1,0,1,2|3,0,3,12',                    // Aufgabe 1b
       'T:-1,0,2,3|6,2,2,6',                                                                // Gesamttest G2
+      'T:0,1,2,3|0,5,20,45', 'T:0,1,2,3|0,1,4,9',                                          // Themenseite
       'A:1,2', 'A:2,3', 'A:1,3'                                                            // Clip 2 und Kontrollfrage 4
     ];
     function nk(n){ var r = Math.round(n * 10000) / 10000; return String(Object.is(r, -0) ? 0 : r); }

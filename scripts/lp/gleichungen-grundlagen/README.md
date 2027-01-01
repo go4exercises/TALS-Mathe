@@ -12,7 +12,7 @@ Gebaut am 24.12.2026 nach `HOWTO-leitprogramme.md`; Gerüst und Umformer vom Lei
 | `seite.js` | Seitenskript: Waage (Kapitel 1), Umformer mit Waage (Kapitel 2), Umformer «Typ, Schritt, Probe» (Kapitel 3), Ansatz-Baukasten (Kapitel 4), Zahlenstrahl (Kapitel 5), 12 Übungstypen, Bilder in den Aufgaben |
 | `clips.py` | erzeugt die zehn Drehbücher `clips/g2-1-lp-*.json` |
 | `wortzeiten.py` | misst nach der Vertonung die Wortzeiten (faster-whisper) → `wortzeiten.json` |
-| `sperrliste.py` | liest alle festen Gleichungen aus Seite, Clips, PDFs und Themenseite und gleicht sie mit `SPERRE` in `seite.js` ab; `--schreiben` schreibt den Block `SPERRE-AUTO` neu |
+| `sperrliste.py` | liest alle festen Gleichungen aus Seite, Clips, PDFs und Themenseite (samt ihren Clips) und gleicht sie mit `SPERRE` in `seite.js` ab; `--schreiben` schreibt den Block `SPERRE-AUTO` neu |
 | `pruefe.mjs` | würfelt je Übungstyp 20 000 Aufgaben: Keine darf gesperrt sein, jeder Typ hat einen Schlüssel |
 
 PDFs: `downloads/leitprogramme/gleichungen-grundlagen/gesamttest.tex`, `bewertungspaket.tex`

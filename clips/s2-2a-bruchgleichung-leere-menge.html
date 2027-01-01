@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Bruchgleichungen: wenn nichts übrig bleibt</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bruchgleichungen: wenn nichts übrig bleibt</title><style>
 @import url("../schriften.css");
 :root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -108,7 +108,7 @@ body.render #ui{display:none}
 <div class="l m huelle" data-at="42.56" data-out="49.63" data-anim="pop" style="left:680px;top:560px;font-size:58px;font-weight:600"><span class="box row boxg"><span>\(L = \{\,\}\)</span></span></div>
 <div class="l hand" data-at="44.26" data-out="49.63" data-anim="rise" style="left:680px;top:725px;font-size:52px;color:var(--blau)">Auch das x ist verschwunden — es bleibt gar keine Unbekannte mehr.</div>
 <div class="l m mitte mitte" data-at="50.03" data-out="63.03" data-anim="pop" style="left:0px;right:0px;text-align:center;top:195px;font-size:72px;font-weight:600">Es gibt zwei Wege dorthin</div>
-<div class="l sans mitte" data-at="51.73" data-out="63.03" data-anim="rise" style="left:0px;right:0px;text-align:center;top:375px;font-size:48px"><div class="lz"><span class="ln">1</span>Die Rechnung endet in einer falschen Aussage — \(1 = 0\)</div><div class="lz"><span class="ln">2</span>Die Rechnung liefert eine Zahl, aber sie liegt nicht in \(D\)</div></div>
+<div class="l sans mitte" data-at="51.73" data-out="63.03" data-anim="rise" style="left:0px;right:0px;text-align:center;top:375px;font-size:48px;width:fit-content;max-width:1660px;margin:0 auto;text-align:left"><div class="lz"><span class="ln">1</span>Die Rechnung endet in einer falschen Aussage — \(1 = 0\)</div><div class="lz"><span class="ln">2</span>Die Rechnung liefert eine Zahl, aber sie liegt nicht in \(D\)</div></div>
 <div class="l hand mitte" data-at="53.43" data-out="63.03" data-anim="rise" style="left:0px;right:0px;text-align:center;top:605px;font-size:50px;color:var(--rot)">Der zweite Fall ist die Scheinlösung aus Folge 1 — dort wird sie Schritt für Schritt gezeigt.</div>
 <div class="l hand mitte" data-at="55.13" data-out="63.03" data-anim="rise" style="left:0px;right:0px;text-align:center;top:755px;font-size:52px;color:var(--blau)">Beide Male steht am Schluss dasselbe: L = { }.</div>
 <div class="l m mitte mitte" data-at="63.43" data-out="74.78" data-anim="pop" style="left:0px;right:0px;text-align:center;top:230px;font-size:74px;font-weight:600">Falsche Aussage heisst leer</div>
@@ -144,6 +144,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {
+  if (el.hasAttribute('aria-hidden') !== aus) { if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }
+};
 function seek(t)  {
   for (const L of layers) {
     const pi = ease(cl((t - L.at) / IN));
@@ -154,11 +159,13 @@ function seek(t)  {
     else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }
   for (const Z of zteile) {
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }

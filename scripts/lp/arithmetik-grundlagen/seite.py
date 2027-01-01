@@ -98,7 +98,7 @@ span.t-strich{display:block;align-self:stretch;border-top:1.5px solid currentCol
 .t-rad{border-top:1.5px solid currentColor;padding:0 4px;line-height:1.5}
 button.t-op{font-family:var(--serif);font-size:1em;line-height:1.25;cursor:pointer;min-width:1.7em;padding:1px 6px;margin:0 2px;border-radius:7px;
   border:1.5px solid var(--linie);background:var(--papier-2);color:var(--tinte)}
-button.t-op:hover,button.t-op:focus-visible{border-color:var(--tinte);outline:none}
+button.t-op:hover,button.t-op:focus-visible{border-color:var(--tinte)}
 button.t-strich{display:block;align-self:stretch;min-width:2.4em;height:15px;margin:3px 0;padding:0;
   background:linear-gradient(var(--tinte),var(--tinte)) center/calc(100% - 8px) 1.5px no-repeat var(--papier-2)}
 button.t-hoch{font-size:.95em;min-width:1.5em;padding:0 5px}
@@ -141,7 +141,7 @@ button.t-vz{min-width:1.4em}
 .sb-kopf.f-a,.sb-kasten.f-a{border-color:var(--blau-rand);background:var(--blau-hell)}
 .sb-kopf.f-b,.sb-kasten.f-b{border-color:var(--orange-rand);background:var(--orange-hell)}
 button.sb-wahl{cursor:pointer}
-button.sb-wahl:hover,button.sb-wahl:focus-visible{border-color:var(--tinte);outline:none}
+button.sb-wahl:hover,button.sb-wahl:focus-visible{border-color:var(--tinte)}
 /* Termpaare */
 .pa-zeile{overflow-x:auto;white-space:nowrap}
 .pa-zeile .term{font-size:1.05rem}
@@ -492,6 +492,7 @@ k0 = '''
 PDF = '../downloads/leitprogramme/arithmetik-grundlagen/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-gf">GF 1.1 · Kapitel 1–4</span><span class="zeit">≈ 25 min · 22 Punkte</span></div>

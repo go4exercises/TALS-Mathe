@@ -476,7 +476,7 @@
           return 'Ansatz \\(a(x - x_1)(x - x_2)\\), \\(P\\) einsetzen, nach \\(a\\) auflösen.'; },
         loesung: function(A){ return 'a = ' + tz(A.a); } },
       'zaun': { felder: ['x', 'A'], muster: 'Seite x = {x} m   Fläche A = {A} m²',
-        neu: function(){ var U = zufall(bereich(5, 15)) * 4; return { U: U, x: U / 4, A: U * U / 16, text: 'Mit \\(' + U + '\\) m Zaun ein Rechteck einzäunen. Bei welcher Seite \\(x\\) wird die Fläche am grössten?' }; },
+        neu: function(){ var U = zufall(bereich(5, 15, [10])) * 4; /* ohne 40 m (= Clip und Themenseite) */ return { U: U, x: U / 4, A: U * U / 16, text: 'Mit \\(' + U + '\\) m Zaun ein Rechteck einzäunen. Bei welcher Seite \\(x\\) wird die Fläche am grössten?' }; },
         pruefen: function(A, e){
           if (gl(e.x, A.x) && gl(e.A, A.A)) return null;
           if (gl(e.x, A.U / 2)) return '\\(' + (A.U / 2) + '\\) ist eine Nullstelle von \\(A(x) = x(' + (A.U / 2) + ' - x)\\). Das Maximum liegt in der Mitte.';
@@ -485,7 +485,7 @@
         richtig: function(A){ return 'Zulässig: \\(0 \\lt x \\lt ' + (A.U / 2) + '\\), der Scheitel liegt darin.'; },
         loesung: function(A){ return 'A(x) = x(' + (A.U / 2) + ' - x),\\ 0 \\lt x \\lt ' + (A.U / 2) + ':\\ x = ' + A.x + '\\ \\text{m},\\ A = ' + A.A + '\\ \\text{m}^2'; } },
       'mauer': { felder: ['x', 'A'], muster: 'x = {x} m   A = {A} m²',
-        neu: function(){ var L = zufall(bereich(5, 14)) * 4; return { L: L, x: L / 4, A: L * L / 8,   // ohne 60 m (= Aufgabe 5a)
+        neu: function(){ var L = zufall(bereich(6, 14)) * 4; return { L: L, x: L / 4, A: L * L / 8,   // ohne 60 m (= Aufgabe 5a) und 20 m (= Kontrollfrage)
           text: 'Rechteckiges Beet an einer Mauer, \\(' + L + '\\) m Zaun für die drei anderen Seiten. \\(x\\) = Seite senkrecht zur Mauer. Grösste Fläche?' }; },
         pruefen: function(A, e){
           if (gl(e.x, A.x) && gl(e.A, A.A)) return null;

@@ -17,7 +17,9 @@ build-clips.py, damit Dateinamen und Abspieler immer zusammenpassen.
 Nur einzelne Fragen neu: `--fragen 2,5:r1` spricht alle Toene von Frage 2 und
 nur den Ton r1 von Frage 5 (Fragen ab 1 wie in der Ausgabe; die Datei heisst
 -f1-, -f4-r1). Alle anderen Dateien bleiben, wie sie sind. Ohne den Schalter
-werden alle Fragetoene des Clips geloescht und neu gesprochen.
+werden alle Fragetoene des Clips geloescht und neu gesprochen. `--fragen neu`
+spricht die Toene, deren Text sich seit der letzten Vertonung geaendert hat
+(ton/texte.json, siehe build-clip-ton.py).
 """
 import argparse
 import importlib.util
@@ -44,7 +46,7 @@ def main():
     ap.add_argument("--piper", default=os.environ.get("PIPER_CMD", "piper"))
     ap.add_argument("--qualitaet", type=float, default=0.5)
     ap.add_argument("--fragen", default="",
-                    help="nur diese Fragen neu, z. B. 2,5:r1 (ab 1; :schluessel nur diesen Ton)")
+                    help="nur diese Fragen neu, z. B. 2,5:r1 (ab 1; :schluessel nur diesen Ton); «neu»: alle mit geaendertem Text")
     a = ap.parse_args()
     if not a.modell or not os.path.exists(a.modell):
         sys.exit("Stimmmodell fehlt — --modell setzen oder PIPER_MODELL exportieren.")
@@ -58,6 +60,11 @@ def main():
         sys.exit("Das Drehbuch hat keine «fragen».")
     os.makedirs(TON, exist_ok=True)
     piper = a.piper.split()
+
+    if a.fragen == "neu":
+        a.fragen = ",".join(bc.ton_geaendert(dreh, bc.ton_stand())[1])
+        if not a.fragen:
+            sys.exit("--fragen neu: kein Fragetext geaendert seit der letzten Vertonung.")
 
     # --fragen: {Frage (ab 0): Schluessel oder None fuer alle Toene der Frage}
     wahl = {}
@@ -77,6 +84,7 @@ def main():
                 continue
             os.remove(os.path.join(TON, alt))
 
+    gesprochene = {}
     with tempfile.TemporaryDirectory() as tmp:
         for i, F in enumerate(dreh["fragen"]):
             for schl, _, gesprochen in bc.fragen_texte(F):
@@ -90,7 +98,9 @@ def main():
                     daten *= 0.95 / spitze
                 ziel = os.path.join(TON, bc.fragen_tondatei(dreh["dateiname"], i, schl))
                 sf.write(ziel, daten, rate, format="MP3", compression_level=a.qualitaet)
+                gesprochene[f"f{i}-{schl}"] = gesprochen
                 print(f"  Frage {i + 1} {schl:<7} {len(daten) / rate:5.1f} s  {gesprochen[:60]}")
+    ton.texte_merken(bc, dreh["dateiname"], fragen=gesprochene, alle_fragen=not wahl)
     print(f"\n  Jetzt: python3 scripts/build-clips.py {dreh['dateiname']}")
 
 

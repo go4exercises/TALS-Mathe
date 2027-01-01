@@ -227,6 +227,8 @@ def regler(sid, p, akz, label, lo, hi, start, wert, schritt=1):
 
 def simfig(sid, klasse, label, bild, schalter, reglerzeile, legende):
     sch = ('\n        <div class="sim-schalter">\n          ' + schalter + '\n        </div>') if schalter else ''
+    # Satzzeichen nicht allein auf die nächste Zeile (am Handy)
+    legende = re.sub(r'\\\((?:(?!\\\)).)+\\\)[.,;]', lambda m: '<span class="nb">' + m.group(0) + '</span>', legende)
     return (f'      <figure class="sim sim-gross{klasse}" id="{sid}" aria-label="{label}">\n'
             '        <div class="leiste" aria-live="polite"></div>\n'
             f'        <svg role="img" aria-label="{bild}"></svg>\n'
@@ -237,7 +239,7 @@ def simfig(sid, klasse, label, bild, schalter, reglerzeile, legende):
 
 
 TS = '../schwerpunkt/s4-2c-kugel.html'
-VERB = ' Die Zeile unter dem Bild rechnet mit der π-Taste und zeigt gerundete Werte; wonach eine Aufgabe fragt, zeigt sie erst nach dem ✓.'
+VERB = ' Die Zeile unter dem Bild rechnet mit der π-Taste und zeigt gerundete Werte; wonach eine Aufgabe fragt, zeigt sie erst nach dem ✓.'
 
 # ------------------------------------------------------------------ Kapitel 0
 k0 = '''
@@ -267,7 +269,7 @@ sim1 = simfig('sim1', ' sim-breit', 'Halbkugel und Zylinder ohne Kegel: Ein Schn
               'Links eine Halbkugel, rechts ein Zylinder, aus dem ein Kegel herausgenommen ist; darunter die zwei Schnittflächen von oben', '',
               [regler('s1', 'r', 'akz-blau', 'Radius <span class="var">r</span>', 2, 6.5, 5, '5 cm', 0.5),
                regler('s1', 'h', 'akz-gruen', 'Schnitthöhe <span class="var">h</span>', 0, 5, 2, '2 cm', 0.5)],
-              r'Links die Halbkugel mit dem Radius \(r\). Rechts der Vergleichskörper: ein Zylinder mit dem Radius \(r\) und der Höhe \(r\), aus dem ein Kegel mit der Spitze unten herausgenommen ist. Orange ist die Schnittfläche in der Höhe \(h\), unten nochmals von oben gesehen.' + VERB)
+              r'Links die Halbkugel mit dem Radius \(r\). Rechts der Vergleichskörper: ein Zylinder mit dem Radius \(r\) und der Höhe \(r\), aus dem ein Kegel mit der Spitze unten herausgenommen ist. Orange ist die Schnittfläche in der Höhe \(h\), unten nochmals von oben gesehen. Kleine Kugeln sind vergrössert gezeichnet.' + VERB)
 fest1 = r'''      <div class="festhalten">
         <div class="merk">
           <div class="titel">Das Volumen der Kugel</div>
@@ -368,7 +370,7 @@ sim3 = simfig('sim3', '', 'Kugelteile im Querschnitt: Kappe, Segment und Sektor 
               '\n          <label><input type="checkbox" data-p="dreieck" checked> Hilfsdreieck</label>',
               [regler('s3', 'r', 'akz-blau', 'Radius <span class="var">r</span>', 2, 6.5, 4.5, '4.5 cm', 0.5),
                regler('s3', 'h', 'akz-gruen', 'Höhe <span class="var">h</span>', 0, 9, 2, '2 cm', 0.5)],
-              r'Die Kugel im Querschnitt. Die Höhe \(h\) misst vom Pol bis zur Schnittebene. Dick blau ist die Kugelkappe, hellblau das Kugelsegment, mit dem Kegel bis zum Mittelpunkt wird daraus der Kugelsektor. Orange ist der Radius \(a\) des Schnittkreises.' + VERB)
+              r'Die Kugel im Querschnitt. Die Höhe \(h\) misst vom Pol bis zur Schnittebene. Dick blau ist die Kugelkappe, hellblau das Kugelsegment, mit dem Kegel bis zum Mittelpunkt wird daraus der Kugelsektor. Orange ist der Radius \(a\) des Schnittkreises. Kleine Kugeln sind vergrössert gezeichnet.' + VERB)
 fest3 = r'''      <div class="festhalten">
         <div class="merk">
           <div class="titel">Kugelteile</div>
@@ -466,7 +468,7 @@ sim5 = simfig('sim5', '', 'Zwei ähnliche Kugeln: Streckfaktor, Oberfläche, Vol
               '<label>Material <select data-p="stoff" aria-label="Material wählen"><option value="stahl">Stahl</option><option value="beton">Beton</option><option value="wasser">Wasser</option></select></label>',
               [regler('s5', 'r', 'akz-blau', 'Radius <span class="var">r</span>', 1, 3, 1, '1 cm', 0.5),
                regler('s5', 'k', '', 'Faktor <span class="var">k</span>', 0.5, 3, 1, '1', 0.5)],
-              r'Links die Ausgangskugel, rechts die zweite Kugel mit dem \(k\)-fachen Radius. Die Zeile darunter zeigt Oberfläche, Volumen und Masse beider Kugeln. Dichten wie auf der Themenseite: Stahl \(7.85\ \text{g/cm}^3\), Beton \(2.4\ \text{g/cm}^3\), Wasser \(1\ \text{g/cm}^3\). Wonach eine Aufgabe fragt, zeigt die Zeile erst nach dem ✓.')
+              r'Links die Ausgangskugel, rechts die zweite Kugel mit dem \(k\)-fachen Radius. Die Zeile darunter zeigt Oberfläche, Volumen und Masse beider Kugeln. Dichten wie auf der Themenseite: Stahl \(7.85\ \text{g/cm}^3\), Beton \(2.4\ \text{g/cm}^3\), Wasser \(1\ \text{g/cm}^3\). Wonach eine Aufgabe fragt, zeigt die Zeile erst nach dem ✓.')
 fest5 = r'''      <div class="festhalten">
         <div class="merk">
           <div class="titel">Ähnlichkeit und Dichte</div>
@@ -516,6 +518,7 @@ k5 = kapitel(5, 'aehnlichkeit-dichte', 'Ähnlichkeit und Dichte', 40,
 PDF = '../downloads/leitprogramme/kugel/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.2 · Kapitel 1–5</span><span class="zeit">≈ 40 min · 24 Punkte</span></div>

@@ -81,6 +81,7 @@ PDFs:
   - *Keine Zahlengleichheit im Beispiel:* kein Dreieck 6-8-10 oder 5-12-13 als Grundfläche (U = G), kein Zylinder
     r = 2 neben Mantel und Volumen (M = V), kein Würfel a = 6 (O = V = 216). Die Übungen verwerfen solche Würfe
     (`T.unsauber`, Schalter `SAUBER`); `pruefe_sperre.mjs` zählt nach.
+    Aufgabe 5d bohrt darum mit 6 cm Durchmesser (seit 01.01.2027; mit r = 2 waren Lochvolumen und Innenwand beide 20π).
   - *Klickfragen:* Der Spieler prüft das Ziel **vor** den Fallen und kennt nur Punkt oder Strecke mit Toleranz. Die
     Frage «Höhe des schiefen Prismas» ist darum eine Wahlfrage mit den Strecken p, q, u. Der Trog steht fast frontal:
     Ziel = Mitte des Trapezes mit Toleranz [dx, dy] (ein Rechteck), Falle = Strecke längs der Öffnung. Am Handy ist

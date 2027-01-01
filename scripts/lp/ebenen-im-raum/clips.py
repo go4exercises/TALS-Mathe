@@ -235,6 +235,14 @@ def kette(ansatz, erg, y, g, ein, ein2, aus=None, x=LX):
             dict(typ='formel', text=ansatz + erg, x=x, y=y, groesse=g, ein=ein2, anim='fade')]
 
 
+def kette3(a, b, c, y, g, ein, ein2, ein3, x=LX):
+    """Rechenkette in drei Schritten: wie kette(), mit einem Zwischenstand."""
+    k = kette(a, b + r'\phantom{' + c + '}', y, g, ein, ein2, x=x)
+    k[0]['text'] = a + r'\phantom{' + b + c + '}'
+    k[1]['aus'] = ein3 + '+0.3'
+    return k + [dict(typ='formel', text=a + b + c, x=x, y=y, groesse=g, ein=ein3, anim='fade')]
+
+
 def n(t, y, farbe='blau', g=44, ein=2.4):
     return dict(typ='notiz', text=t, x=LX, y=y, groesse=g, farbe=farbe, ein=ein)
 
@@ -299,7 +307,7 @@ def clip(name, folge, titel_, kurz, schlag, szenen, fragen=None, art='Einfuehrun
     d = {'titel': titel_, 'dateiname': dname, 'kurzbeschrieb': kurz,
          'schlagworte': schlag, 'themenbereich': 'Vektorgeometrie · Ebenen',
          'fach': 'Schwerpunktfach', 'lerngebiet': '4 · Stereometrie und Vektorgeometrie',
-         'lektion': ['s4-3d'], 'stufe': ['BM1', 'BM2'], 'datum': '2026-12-27',
+         'lektion': ['s4-3d'], 'stufe': ['BM1', 'BM2'], 'datum': '2027-01-01' if name in NEU_2027 else '2026-12-27',
          'theme': 'begreifbar-schlicht', 'latex': True, 'reihe': 'Ebenen sehen', 'folge': folge,
          'nachlauf': 2.6, 'probe': True,
          '_probe': '%s des Leitprogramms ebenen-im-raum; gehoert dorthin, nicht in die Clip-Bibliothek.' % art,
@@ -431,6 +439,8 @@ def glG(Q, d, name='g'):
     return r'%s\!:\ \vec r = %s + r\,%s' % (name, pm(*Q), pm(*d))
 
 
+NEU_2027 = ('aufspannen', 'kontrolle-aufspannen', 'drei-punkte', 'kontrolle-drei-punkte', 'punktprobe', 'kontrolle-punktprobe',
+            'durchstoss', 'modellieren', 'kontrolle-modellieren')      # Ton oder Bild am 01.01.2027 geändert
 FALSCH = 'Das trifft es nicht.'
 
 # ================================================================ Clip 1: zwei Vektoren spannen auf
@@ -467,6 +477,17 @@ E1 = ebene(S1, A1, U1, V1, SB1, TB1)
 P1 = plus3(A1, U1, 2, V1, 1)
 P1b = plus3(A1, U1, -1, V1, 0.5)
 V1K = (4, 2, 0)
+
+
+def falten1(ab, bis):
+    """Ebenenstück mit Gitter, das auf die Gerade zusammenfällt, wenn v kollinear zu u wird (t läuft dabei nur noch von −0.25 bis 0.25)."""
+    vor = lambda s, t_: r3(S1.p(plus3(A1, U1, s, V1, t_)))
+    nach = lambda s, t_: r3(S1.p(plus3(A1, U1, s, V1K, t_ / 4 - 0.125)))
+    ecken_ = [(-1, -0.5), (2, -0.5), (2, 1.5), (-1, 1.5)]
+    aus_ = [mit(V([vor(*e) for e in ecken_], 5, 0.10, dicke=2), bewegung=[[ab, {}], [bis, {'punkte': [nach(*e) for e in ecken_]}]])]
+    for p, q in [((s, -0.5), (s, 1.5)) for s in (0, 1)] + [((-1, t_), (2, t_)) for t_ in (0, 0.5, 1)]:
+        aus_.append(mit(S(vor(*p), vor(*q), 5, dicke=1.5, deckkraft=0.45), bewegung=[[ab, {}], [bis, {'von': nach(*p), 'bis': nach(*q)}]]))
+    return aus_
 
 clip('aufspannen', 1, 'Ebenen sehen: zwei Vektoren spannen auf',
      'Von der Geraden zur Ebene: Ein zweiter Vektor spannt mit dem ersten ein Gitter auf. Die Parametergleichung führt mit '
@@ -528,15 +549,13 @@ clip('aufspannen', 1, 'Ebenen sehen: zwei Vektoren spannen auf',
             'Spannvektoren dürfen darum nicht kollinear sein.',
             f(r'\fb{%s} = 2 \cdot \fa{%s}' % (pm(*V1K), pm(*U1)), 290, 46, ein='@Doppelte'),
             n('kollinear: gleiche Richtung', 530, 'rot', 46, ein='@kollinear'),
-            n('nur eine Gerade, keine Ebene', 620, 'rot', 46, ein='@Gitter'),
+            n('nur eine Gerade, keine Ebene', 620, 'rot', 46, ein='@zusammen'),
             n('Spannvektoren: nicht kollinear', 750, 'blau', 46, ein='@Spannvektoren'),
             graf(W, AX1
-                 + [mit(V([S1.p(p) for p in (plus3(A1, U1, -1, V1, -0.5), plus3(A1, U1, 2, V1, -0.5), plus3(A1, U1, 2, V1, 1.5), plus3(A1, U1, -1, V1, 1.5))], 5, 0.10, dicke=2),
-                        bewegung=[['@zweite', {}], ['@Doppelte', {'punkte': [r3(S1.p(p)) for p in (
-                            plus3(A1, U1, -1, V1K, -0.25), plus3(A1, U1, 2, V1K, -0.25), plus3(A1, U1, 2, V1K, 0.25), plus3(A1, U1, -1, V1K, 0.25))]}]])]
+                 + falten1('@Gitter', '@Gitter+1.8')
                  + [mit(S(S1.p(A1), S1.p(plus3(A1, V1)), 2, dicke=6), bewegung=[['@zweite', {}], ['@Doppelte', {'bis': r3(S1.p(plus3(A1, V1K)))}]]),
                     mit(PKT(S1.p(plus3(A1, V1)), 2, 0.13), bewegung=[['@zweite', {}], ['@Doppelte', {'m': r3(S1.p(plus3(A1, V1K)))}]])]
-                 + [mit(lin(S1, plus3(A1, U1, -1.5), plus3(A1, U1, 2.6), 4, dicke=3, gest=True), ein='@Gitter')]
+                 + [mit(lin(S1, plus3(A1, U1, -1.5), plus3(A1, U1, 2.6), 4, dicke=3, gest=True), ein='@Gitter+1.5')]
                  + PA1 + PU1, ein=0.05)),
          sz('Merke',
             'Zum Mitnehmen: Stützvektor plus s Mal u plus t Mal v. Zwei Spannvektoren, die nicht kollinear sind, spannen eine Ebene auf.',
@@ -592,12 +611,12 @@ clip('kontrolle-aufspannen', 2, 'Ebenen sehen: Kontrollfragen zur Parametergleic
               {0: 'Ja.', 1: 'Hier fehlt etwas: Wo startet der Weg?', 2: 'Prüfe, welcher Parameter zu welchem Vektor gehört.'},
               sprich='Welcher Punkt gehört zu s gleich zwei und t gleich eins?',
               rueck_sprich={1: 'Hier fehlt etwas: Wo startet der Weg?', 2: 'Prüfe, welcher Parameter zu welchem Vektor gehört.'}, k=2),
-         wahl('Frage 2', 'Der Parameter t wächst um 1, s bleibt gleich. Um welchen Vektor verschiebt sich der Punkt?',
+         wahl('Frage 2', 'Der Parameter t wächst um 1, s bleibt gleich. Um welchen Vektor (als Zeile geschrieben) verschiebt sich der Punkt?',
               ['(0 | 2 | 1)', '(1 | 0 | 2)', '(2 | 1 | 0)'], 0,
               {0: 'Ja.', 1: 'Das ist u. Zu welchem Vektor gehört t?', 2: 'Das ist der Stützvektor. Er hängt nicht von t ab.'},
               sprich='Der Parameter t wächst um eins, s bleibt gleich. Um welchen Vektor verschiebt sich der Punkt?',
               rueck_sprich={1: 'Das ist u. Zu welchem Vektor gehört t?', 2: 'Das ist der Stützvektor. Er hängt nicht von t ab.'}, k=0),
-         wahl('Frage 3', 'Statt v steht der Vektor (−2 | 0 | −4). Was beschreibt die Gleichung dann?',
+         wahl('Frage 3', 'Statt v steht der Vektor (−2 | 0 | −4), als Zeile geschrieben. Was beschreibt die Gleichung dann?',
               ['eine Gerade', 'eine Ebene', 'einen Punkt'], 0,
               {0: 'Ja.', 1: 'Vergleiche den neuen Vektor mit u.', 2: 's und t laufen weiter durch alle Zahlen.'},
               sprich='Statt v steht der Vektor minus zwei, null, minus vier. Was beschreibt die Gleichung dann?',
@@ -623,7 +642,7 @@ BA2, BC2 = (-2, -1, -1), (-3, 2, 1)
 
 clip('drei-punkte', 3, 'Ebenen sehen: die Ebene durch drei Punkte',
      'Drei Punkte legen eine Ebene fest. Ein Punkt wird Stützpunkt, die Spannvektoren führen von ihm zu den beiden anderen: '
-     'Spitze minus Anfang. Die Gleichung ist nicht eindeutig, und liegen die drei Punkte auf einer Geraden, gibt es keine eindeutige Ebene.',
+     'Spitze minus Fuss. Die Gleichung ist nicht eindeutig, und liegen die drei Punkte auf einer Geraden, gibt es keine eindeutige Ebene.',
      ['Ebene', 'drei Punkte', 'Spannvektoren', 'Parametergleichung', 'kollinear', 'Verbindungsvektor'], [
          sz('Drei Punkte',
             'Ein Tisch mit drei Beinen wackelt nie: Drei Punkte legen eine Ebene fest. Hier sind es A, B und C. '
@@ -635,11 +654,11 @@ clip('drei-punkte', 3, 'Ebenen sehen: die Ebene durch drei Punkte',
             graf(W, AX2 + mitein(PKT2, '@Hier') + [mit(V([S2.p(A2), S2.p(B2), S2.p(C2)], 5, 0.14, dicke=2), ein='@Gesucht')], ein=0.3)),
          sz('Spannvektoren',
             'Einen der Punkte nimmst du als Stützpunkt, zum Beispiel A. Die Spannvektoren führen von A zu den beiden anderen Punkten: '
-            'der Vektor A B und der Vektor A C. Gerechnet wird Spitze minus Anfang: B minus A gibt zwei, eins, eins. '
+            'der Vektor A B und der Vektor A C. Gerechnet wird Spitze minus Fuss: B minus A gibt zwei, eins, eins. '
             'Ebenso C minus A: Das ergibt minus eins, drei, zwei.',
             n('Stützpunkt: A', 240, 'blau', 46, ein='@Stützpunkt'),
-            kette(r'\fa{\overrightarrow{AB}} = %s - %s' % (pm(*B2), pm(*A2)), r' = \fa{%s}' % pm(*AB2), 400, 42, '@Spitze', '@ergibt'),      # Whisper hört «gibt» als «ergibt»: #1 ist B − A, #2 ist C − A
-            kette(r'\fb{\overrightarrow{AC}} = %s - %s' % (pm(*C2), pm(*A2)), r' = \fb{%s}' % pm(*AC2), 600, 42, '@Ebenso', '@ergibt#2'),
+            kette(r'\fa{\overrightarrow{AB}} = %s - %s' % (pm(*B2), pm(*A2)), r' = \fa{%s}' % pm(*AB2), 400, 42, '@Spitze', '@gibt'),
+            kette(r'\fb{\overrightarrow{AC}} = %s - %s' % (pm(*C2), pm(*A2)), r' = \fb{%s}' % pm(*AC2), 600, 42, '@Ebenso', '@ergibt'),
             graf(W, AX2 + [V([S2.p(A2), S2.p(B2), S2.p(C2)], 5, 0.14, dicke=2)] + PKT2
                  + mitein(PAB2, '@führen') + mitein(PAC2, '@führen+0.6'), ein=0.05)),
          sz('Gleichung',
@@ -655,7 +674,7 @@ clip('drei-punkte', 3, 'Ebenen sehen: die Ebene durch drei Punkte',
             'Diese Gleichung ist nicht die einzige. Nimmst du B als Stützpunkt, heissen die Spannvektoren B A und B C, also '
             'minus zwei, minus eins, minus eins und minus drei, zwei, eins. Die Gleichung sieht anders aus, sie beschreibt aber '
             'dieselbe Ebene. Zu einer Ebene gehören viele Parametergleichungen.',
-            f(glE(B2, BA2, BC2), 300, 42, ein='@heissen'),
+            kette3(r'E\!:\ \vec r = %s' % pm(*B2), r' + \fa{s\,%s}' % pm(*BA2), r' + \fb{t\,%s}' % pm(*BC2), 300, 42, '@Nimmst', '@also', '@drei'),
             n('andere Gleichung,|dieselbe Ebene', 530, 'gruen', 46, ein='@beschreibt+0.4'),
             n('viele Parametergleichungen', 720, 'blau', 46, ein='@viele'),
             graf(W, AX2 + E2 + PKT2 + mitein(PAB2 + PAC2, None, '@Nimmst')
@@ -717,7 +736,7 @@ clip('kontrolle-drei-punkte', 4, 'Ebenen sehen: Kontrollfragen zu drei Punkten',
             titel('Zum Mitnehmen', 250, 76),
             n('Spannvektoren: von Punkt zu Punkt|drei Punkte auf einer Geraden:|keine eindeutige Ebene', 400, 'blau', 44, ein=1.0)),
      ], [
-         wahl('Frage 1', 'Welcher Vektor führt von A nach B?', ['(1 | 2 | 1)', '(3 | 4 | 1)', '(−1 | −2 | −1)'], 0,
+         wahl('Frage 1', 'Welcher Vektor (als Zeile geschrieben) führt von A nach B?', ['(1 | 2 | 1)', '(3 | 4 | 1)', '(−1 | −2 | −1)'], 0,
               {0: 'Ja.', 1: 'Das ist die Summe. Gefragt ist der Weg von A nach B.', 2: 'Die Richtung ist verkehrt: Welcher Punkt ist die Spitze?'},
               sprich='Welcher Vektor führt von A nach B?',
               rueck_sprich={1: 'Das ist die Summe. Gefragt ist der Weg von A nach B.', 2: 'Die Richtung ist verkehrt: Welcher Punkt ist die Spitze?'}, k=1),
@@ -779,7 +798,7 @@ clip('punktprobe', 5, 'Ebenen sehen: die Punktprobe',
             't gleich eins. Eingesetzt in die zweite Zeile: s plus drei gleich fünf, also s gleich zwei.',
             *zeilen3(),
             n('zwei Unbekannte: s und t', 500, 'blau', 44, ein='@Unbekannte'),
-            f(r'\text{III:}\quad \fb{t = 1}', 620, 46, ein='@einfachsten'),
+            kette(r'\text{III:}\quad 2 + t = 3', r'\ \ \Rightarrow\ \ \fb{t = 1}', 620, 46, '@einfachsten', '@gleich#3'),
             kette(r'\text{II:}\quad s + 3 \cdot 1 = 5', r'\ \ \Rightarrow\ \ \fa{s = 2}', 720, 46, '@Eingesetzt', '@also'),
             graf(W, AX3 + E3 + PA3 + pf(S3, A3, plus3(A3, U3), 1) + pf(S3, A3, plus3(A3, V3), 2) + PP3, ein=0.05)),
          sz('Die dritte prüft',
@@ -800,7 +819,7 @@ clip('punktprobe', 5, 'Ebenen sehen: die Punktprobe',
             f(r'\text{III:}\quad 2 + t = 4\ \ \Rightarrow\ \ \fb{t = 2}', 370, 44, ein='@dritte'),
             f(r'\text{II:}\quad s + 3 \cdot 2 = 5\ \ \Rightarrow\ \ \fa{s = -1}', 460, 44, ein='@dann-0.4'),
             kette(r'\text{I:}\quad 1 + 2 \cdot (-1) + 2', r' = 1\ \fd{\neq 6}', 570, 44, '@Probe', '@nicht'),
-            n('Q liegt nicht in E', 700, 'rot', 50, ein='@Kein'),
+            n('Q liegt nicht in E', 700, 'rot', 50, ein='@liegt'),
             n('die Probe gehört immer dazu', 800, 'blau', 44, ein='@weglässt'),
             graf(W, AX3 + E3 + PA3 + PP3 + pkt(S3, Q3_, 'Q', 5, 0.36, 0.20, ein=0.5, aus='@Kein') + pkt(S3, Q3_, 'Q', 4, 0.36, 0.20, ein='@Kein')
                  + [mit(lin(S3, P3_, Q3_, 4, gest=True, dicke=3), ein='@Kein')], ein=0.05)),
@@ -808,7 +827,7 @@ clip('punktprobe', 5, 'Ebenen sehen: die Punktprobe',
             'Zum Mitnehmen: Zwei Zeilen bestimmen s und t, die dritte Zeile prüft. Passt sie, liegt der Punkt in der Ebene. '
             'Passt sie nicht, liegt er daneben.',
             titel('Zum Mitnehmen', 250, 76),
-            n('zwei Zeilen: s und t bestimmen', 400, 'blau', 46, ein='@Zwei'),
+            n('zwei Zeilen, die s und t festlegen', 400, 'blau', 46, ein='@Zwei'),
             n('dritte Zeile: prüfen', 500, 'orange', 46, ein='@dritte'),
             n('passt: in E|passt nicht: nicht in E', 620, 'gruen', 46, ein='@liegt')),
          JETZT_DU,
@@ -822,14 +841,14 @@ clip('kontrolle-punktprobe', 6, 'Ebenen sehen: Kontrollfragen zur Punktprobe',
      'neben der Ebene erkennen und eine fehlende Koordinate berechnen.',
      ['Punktprobe', 'Ebene', 'Parameter', 'Probe', 'Kontrollfragen'], [
          sz('Frage 1',
-            'Die x-Zeile heisst s gleich zwei. Die z-Zeile heisst eins plus t gleich zwei, also t gleich eins.',
+            'Die x-Zeile heisst s gleich drei. Die z-Zeile heisst eins plus t gleich eins, also t gleich null.',
             GEG3,
-            f(r'x\!:\ \ \fa{s = 2}', 600, 46, ein=1.0),
-            f(r'z\!:\ \ 1 + t = 2\ \ \Rightarrow\ \ \fb{t = 1}', 700, 46, ein='@heisst#2')),
+            f(r'x\!:\ \ \fa{s = 3}', 600, 46, ein=1.0),
+            kette(r'z\!:\ \ 1 + t = 1', r'\ \ \Rightarrow\ \ \fb{t = 0}', 700, 46, '@heisst#2', '@also')),
          sz('Frage 2',
-            'Die y-Zeile entscheidet: eins plus zwei plus zwei gibt fünf. Das passt. P liegt in E.',
+            'Die y-Zeile entscheidet: eins plus drei plus null gibt vier. Das passt. P liegt in E.',
             GEG3,
-            f(r'y\!:\ \ 1 + \fa{2} + 2 \cdot \fb{1} = 5\ \ \fc{\checkmark}', 620, 46, ein=1.0),
+            f(r'y\!:\ \ 1 + \fa{3} + 2 \cdot \fb{0} = 4\ \ \fc{\checkmark}', 620, 46, ein=1.0),
             n('P liegt in E', 740, 'gruen', 48, ein='@passt')),
          sz('Frage 3',
             'Die x-Zeile gibt s gleich drei, die z-Zeile t gleich zwei. In der y-Zeile steht dann eins plus drei plus vier, '
@@ -848,15 +867,15 @@ clip('kontrolle-punktprobe', 6, 'Ebenen sehen: Kontrollfragen zur Punktprobe',
             'Zum Mitnehmen: Zwei Zeilen bestimmen s und t, die dritte Zeile prüft. Erst wenn alle drei passen, '
             'liegt der Punkt in der Ebene.',
             titel('Zum Mitnehmen', 250, 76),
-            n('zwei Zeilen bestimmen,|die dritte prüft', 400, 'blau', 46, ein=1.0)),
+            n('zwei Zeilen, die s und t festlegen;|die dritte prüft', 400, 'blau', 46, ein=1.0)),
      ], [
-         wahl('Frage 1', 'P(2 | 5 | 2): Welche Werte liefern die x-Zeile und die z-Zeile?', ['s = 2, t = 1', 's = 2, t = 2', 's = 1, t = 2'], 0,
+         wahl('Frage 1', 'P(3 | 4 | 1): Welche Werte liefern die x-Zeile und die z-Zeile?', ['s = 3, t = 0', 's = 3, t = 1', 's = 0, t = 3'], 0,
               {0: 'Ja.', 1: 'Die z-Zeile enthält auch die 1 des Stützvektors.', 2: 'Welcher Parameter steht in der x-Zeile?'},
-              sprich='Der Punkt P hat die Koordinaten zwei, fünf, zwei. Welche Werte liefern die x-Zeile und die z-Zeile?',
+              sprich='Der Punkt P hat die Koordinaten drei, vier, eins. Welche Werte liefern die x-Zeile und die z-Zeile?',
               rueck_sprich={1: 'Die z-Zeile enthält auch die Eins des Stützvektors.', 2: 'Welcher Parameter steht in der x-Zeile?'}, k=0),
-         wahl('Frage 2', 'Mit s = 2 und t = 1: Liegt P(2 | 5 | 2) in E?', ['ja', 'nein', 'nicht entscheidbar'], 0,
+         wahl('Frage 2', 'Mit s = 3 und t = 0: Liegt P(3 | 4 | 1) in E?', ['ja', 'nein', 'nicht entscheidbar'], 0,
               {0: 'Ja.', 1: 'Setz s und t in die y-Zeile ein.', 2: 'Eine Zeile ist noch ungenutzt.'},
-              sprich='Mit s gleich zwei und t gleich eins: Liegt der Punkt P zwei, fünf, zwei in E?',
+              sprich='Mit s gleich drei und t gleich null: Liegt der Punkt P drei, vier, eins in E?',
               rueck_sprich={1: 'Setz s und t in die y-Zeile ein.', 2: 'Eine Zeile ist noch ungenutzt.'}, k=2),
          wahl('Frage 3', 'Liegt Q(3 | 6 | 3) in E?', ['nein, eine Zeile passt nicht', 'ja, mit s = 3 und t = 2', 'nein, es gibt kein s'], 0,
               {0: 'Ja.', 1: 'Zwei Zeilen passen. Und die dritte?', 2: 'Die x-Zeile liefert ein s. Rechne weiter.'},
@@ -908,6 +927,18 @@ def gerade(si, Q, d, r0, r1, A, u, v, sb, tb, farbe=5, dicke=5, ein=None, aus=No
 
 GER4 = gerade(S4, Q4, D4R, -0.2, 3.4, A4, U4, V4, SB4, TB4)
 GN4 = [T(S4.p(G4A)[0] + 0.34, S4.p(G4A)[1] - 0.05, 'g', 5, 'middle', 32), T(S4.p(plus3(A4, U4, SB4[1], V4, TB4[1]))[0] + 0.30, S4.p(plus3(A4, U4, SB4[1], V4, TB4[1]))[1] - 0.1, 'E', 5, 'middle', 32)]
+RH4 = next(k / 1000 for k in range(200, 2000) if hinter(S4, plus3(Q4, D4R, k / 1000), A4, U4, V4, SB4, TB4))      # ab hier läuft der Punkt hinter dem Ebenenstück
+
+
+def lauf4(ab, bis):
+    """Punkt auf g von r = 0.2 bis D; hinter dem Ebenenstück ist er offen gezeichnet."""
+    th = ab + '+1.20'
+    offen = laeufer(S4, [(th, plus3(Q4, D4R, RH4)), (bis, DP4)], 3, 0.15, aus=bis)
+    offen['fuellung'] = 0
+    offen['dicke'] = 3
+    return [laeufer(S4, [(ab, plus3(Q4, D4R, 0.2)), (th, plus3(Q4, D4R, RH4))], 3, 0.15, aus=th), offen, mit(PKT(S4.p(DP4), 3, 0.15), ein=bis)]
+
+
 PD4 = pkt(S4, DP4, 'D', 3, 0.42, 0.22, r=0.15)
 ZL4 = [r'\text{I}\quad\ \ 1 + s = r', r'\text{II}\quad\ s + t = 4 - r', r'\text{III}\quad 2t = 6 - 2r']
 G42, G43 = ((0, 0, 3), (1, 1, 0)), ((2, 1, 0), (1, 1, 0))
@@ -929,7 +960,7 @@ clip('durchstoss', 7, 'Ebenen sehen: Gerade trifft Ebene',
             f(glG(Q4, D4R), 430, 40, ein=0.8),
             n('Durchstosspunkt D:|auf g und zugleich in E', 650, 'gruen', 46, ein='@Durchstosspunkt'),
             graf(W, AX4 + E4 + GER4 + GN4
-                 + [laeufer(S4, [('@Meistens', plus3(Q4, D4R, 0.2)), ('@Durchstosspunkt', DP4)], 3, 0.15)]
+                 + lauf4('@Meistens', '@Durchstosspunkt')
                  + [mit(T(S4.p(DP4)[0] + 0.42, S4.p(DP4)[1] + 0.22, 'D', 3, 'middle', 30, False), ein='@Durchstosspunkt')], ein=0.3)),
          sz('Gleichsetzen',
             'Setz die beiden Gleichungen gleich. Wichtig: Die Gerade hat ihren eigenen Parameter r, die Ebene hat s und t. '
@@ -1061,6 +1092,17 @@ S5 = blick(DACH5 + BOD5 + [(10.2, 0, 0), (0, 5.6, 0), (0, 0, 6.2), (9.6, 5.2, 5.
 AX5 = achsen(S5, 10.2, 5.6, 6.2)
 
 
+HK5 = next(k / 1000 for k in range(1, 1001) if hinter(S5, (6, 3, 4.5 * k / 1000 - 1e-4), A5, U5, V5, (0, 1), (0, 1))) * 4.5      # ab dieser Höhe verdeckt das Dach die Stütze
+
+
+def stuetze5(ab, dauer):
+    """Die Stütze wächst vom Boden zum Dach; das Stück hinter der Dachfläche ist gestrichelt."""
+    tk = '%s+%.2f' % (ab, dauer * HK5 / 4.5)
+    m = S5.p((6, 3, HK5))
+    return [mit(S(S5.p(G5), S5.p(G5), 3, dicke=6), ein=ab, bewegung=[[ab, {}], [tk, {'bis': r3(m)}]]),
+            mit(S(m, m, 3, dicke=4, gest=True), ein=tk, bewegung=[[tk, {}], ['%s+%.2f' % (ab, dauer), {'bis': r3(S5.p(H5))}]])]
+
+
 def haus5(ein=None):
     a = [mit(V([S5.p(p) for p in BOD5], 5, 0.05, dicke=2), ein=ein)]
     for b, d_ in zip(BOD5, DACH5):
@@ -1116,17 +1158,17 @@ clip('modellieren', 9, 'Ebenen sehen: Flächen modellieren',
             'y gleich drei. Die erste Zeile gibt acht s gleich sechs, also s gleich null Komma sieben fünf. Die zweite Zeile gibt '
             'vier t gleich drei, also t gleich null Komma sieben fünf. Die dritte Zeile liefert die Höhe: drei plus zwei mal '
             'null Komma sieben fünf, das sind vier Komma fünf Meter. Beide Parameter liegen zwischen null und eins: Die Stütze trifft das Dach.',
-            f(r'x\!:\ \ 8s = 6\ \ \Rightarrow\ \ \fa{s = 0.75}', 290, 44, ein='@erste'),
-            f(r'y\!:\ \ 4t = 3\ \ \Rightarrow\ \ \fb{t = 0.75}', 390, 44, ein='@Zeile#2-0.3'),
+            kette(r'x\!:\ \ 8s = 6', r'\ \ \Rightarrow\ \ \fa{s = 0.75}', 290, 44, '@erste', '@also'),
+            kette(r'y\!:\ \ 4t = 3', r'\ \ \Rightarrow\ \ \fb{t = 0.75}', 390, 44, '@Zeile#2-0.3', '@also#2'),
             kette(r'z = 3 + 2 \cdot 0.75', r' = \fc{4.5\,\text{m}}', 510, 46, '@dritte', '@sind'),
             n('s und t zwischen 0 und 1:|die Stütze trifft das Dach', 650, 'gruen', 44, ein='@Beide'),
             graf(W, AX5 + haus5() + DF5 + pkt(S5, G5, '(6 | 3)', 5, 0.15, -0.48, ein=0.6)
-                 + [mit(S(S5.p(G5), S5.p(G5), 3, dicke=6), ein='@Senkrecht', bewegung=[['@Senkrecht', {}], ['@Senkrecht+1.5', {'bis': r3(S5.p(H5))}]])]
+                 + stuetze5('@Senkrecht', 1.5)
                  + pkt(S5, H5, '4.5 m', 3, 0.75, 0.05, ein='@sind', r=0.15), ein=0.05)),
          sz('Neben dem Dach',
             'Und der Bodenpunkt neun, zwei? Die erste Zeile gibt acht s gleich neun, also s gleich neun Achtel. Das ist grösser als eins. '
             'Über diesem Punkt liegt zwar die Ebene, aber nicht mehr das Dach: Der Punkt steht einen Meter neben der rechten Kante im Regen.',
-            f(r'x\!:\ \ 8s = 9\ \ \Rightarrow\ \ s = \tfrac{9}{8}\ \fd{> 1}', 300, 46, ein='@erste'),
+            kette3(r'x\!:\ \ 8s = 9', r'\ \ \Rightarrow\ \ s = \tfrac{9}{8}', r'\ \fd{> 1}', 300, 46, '@erste', '@also', '@grösser'),
             n('in der Ebene,|aber neben dem Dach', 450, 'rot', 46, ein='@zwar'),
             graf(W, AX5 + GROSS5 + haus5() + DF5 + pkt(S5, G5B, '(9 | 2)', 5, 0.20, -0.48, ein=0.6)
                  + [mit(S(S5.p(G5B), S5.p(G5B), 4, dicke=4, gest=True), ein='@Über', bewegung=[['@Über', {}], ['@Über+1.2', {'bis': r3(S5.p(H5B))}]])]
@@ -1155,11 +1197,11 @@ clip('kontrolle-modellieren', 10, 'Ebenen sehen: Kontrollfragen zum Modellieren'
             GEG5,
             f(r'\text{Dach:}\quad 0 \leq s \leq 1,\quad 0 \leq t \leq 1', 620, 46, ein=1.0)),
          sz('Frage 2',
-            'Die y-Zeile: vier t gleich drei, also t gleich null Komma sieben fünf. Die z-Zeile: zwei Komma fünf plus '
-            'null Komma sieben fünf gibt drei Komma zwei fünf Meter.',
+            'Die y-Zeile: vier t gleich eins, also t gleich null Komma zwei fünf. Die z-Zeile: zwei Komma fünf plus '
+            'null Komma zwei fünf gibt zwei Komma sieben fünf Meter.',
             GEG5,
-            f(r'y\!:\ \ 4t = 3\ \ \Rightarrow\ \ \fb{t = 0.75}', 600, 46, ein=1.0),
-            f(r'z = 2.5 + 0.75 = \fc{3.25\,\text{m}}', 700, 46, ein='@plus')),
+            f(r'y\!:\ \ 4t = 1\ \ \Rightarrow\ \ \fb{t = 0.25}', 600, 46, ein=1.0),
+            f(r'z = 2.5 + 0.25 = \fc{2.75\,\text{m}}', 700, 46, ein='@plus')),
          sz('Frage 3',
             'Sieben Sechstel ist grösser als eins. Der Punkt liegt in der Ebene, aber neben dem Dach: '
             'einen Meter ausserhalb der rechten Kante.',
@@ -1182,10 +1224,10 @@ clip('kontrolle-modellieren', 10, 'Ebenen sehen: Kontrollfragen zum Modellieren'
               {0: 'Ja.', 1: 'Das ist die ganze Ebene. Das Dach hat Kanten.', 2: 'Dann hätte das Dach hinten und rechts keine Kante.'},
               sprich='Die Gleichung beschreibt ein Flugdach, in Metern. Welche Punkte gehören zur Dachfläche?',
               rueck_sprich={1: 'Das ist die ganze Ebene. Das Dach hat Kanten.', 2: 'Dann hätte das Dach hinten und rechts keine Kante.'}, k=2),
-         wahl('Frage 2', 'Wie hoch liegt das Dach über dem Bodenpunkt (3 | 3)?', ['3.25 m', '3.5 m', '5.5 m'], 0,
-              {0: 'Ja.', 1: 'So hoch liegt die Hinterkante. Welches t gehört zu y = 3?', 2: 'y wird nicht zur Höhe addiert: Bestimme zuerst t.'},
-              sprich='Wie hoch liegt das Dach über dem Bodenpunkt drei, drei?',
-              rueck_sprich={1: 'So hoch liegt die Hinterkante. Welches t gehört zu y gleich drei?', 2: 'y wird nicht zur Höhe addiert: Bestimme zuerst t.'}, k=1),
+         wahl('Frage 2', 'Wie hoch liegt das Dach über dem Bodenpunkt (3 | 1)?', ['2.75 m', '3.5 m', '3 m'], 0,
+              {0: 'Ja.', 1: 'So hoch liegt die Hinterkante. Welches t gehört zu y = 1?', 2: 'Das ist mit s gerechnet. Welcher Parameter steht in der z-Zeile?'},
+              sprich='Wie hoch liegt das Dach über dem Bodenpunkt drei, eins?',
+              rueck_sprich={1: 'So hoch liegt die Hinterkante. Welches t gehört zu y gleich eins?', 2: 'Das ist mit s gerechnet. Welcher Parameter steht in der z-Zeile?'}, k=1),
          wahl('Frage 3', 'Über dem Bodenpunkt (7 | 2) ergibt sich s = 7/6. Was heisst das?',
               ['neben dem Dach', 'an der Kante', 'darunter'], 0,
               {0: 'Ja.', 1: 'An der Kante wäre s genau 1.', 2: 'Vergleiche s mit der Grenze 1.'},

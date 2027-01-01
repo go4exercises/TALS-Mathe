@@ -8,6 +8,9 @@
 // 2. Je Aufgabe zwei Durchgänge (erste bzw. letzte gültige Wahl an jedem Knoten): Jeder Fehlerknopf,
 //    jede falsche Lücke (999) und jede falsche Lösungsmenge ({999}) gibt eine Rückmeldung, der Weg
 //    endet mit ✓ in der Aufgabenleiste. Braucht die Testhaken fig.__aufgaben und fig.__U.
+// Eine Lücke mit eigener Prüffunktion (`pruef`) braucht im Knoten `beispiel: { Feld: richtige Eingabe }`, sonst
+// kennt der Prüfer keine richtige Antwort (Befund statt Abbruch). Lösungen als Paare oder Tripel tippt er nicht:
+// dafür scripts/lp/gleichungssysteme/pruef-lgs-umformer.mjs (Figuren `figure.lgs-umformer`).
 // Exit 1 bei einem Befund.
 import { chromium } from 'playwright';
 import path from 'node:path';
@@ -65,9 +68,12 @@ for (const id of ids){
             const inp = [...fig.querySelectorAll('.uf-wahl input')];
             inp.forEach(i => i.value = '999'); fig.querySelector('.uf-pruefen').click();
             if (!rueck.classList.contains('falsch') || U.knoten() !== kid) log.push(kid + ': falsche Lücke ohne Rückmeldung');
-            const soll = K.feld.soll || K.feld.beispiel;
+            const soll = K.feld.soll || K.feld.beispiel, fehlt = inp.map(i => i.dataset.f).filter(f => !soll || soll[f] == null);
+            if (fehlt.length) return [...log, kid + ': Lücke ' + fehlt.join(', ') + ' ohne «soll» und ohne «beispiel» — richtige Eingabe unbekannt, Aufgabe nicht weiter geprüft'];
             inp.forEach(i => i.value = String(soll[i.dataset.f])); fig.querySelector('.uf-pruefen').click();
             if (U.knoten() === kid) log.push(kid + ': richtige Lücke nicht angenommen ' + rueck.textContent);
+          } else if (Array.isArray(K.L) && K.L.some(Array.isArray)){
+            return [...log, kid + ': Lösung als Paar oder Tripel — mit scripts/lp/gleichungssysteme/pruef-lgs-umformer.mjs prüfen'];
           } else if (K.L != null){
             const i = fig.querySelector('.uf-menge');
             i.value = '{999}'; fig.querySelector('.uf-pruefen').click();

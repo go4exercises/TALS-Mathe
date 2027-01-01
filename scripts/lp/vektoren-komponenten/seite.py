@@ -125,25 +125,25 @@ text.v-name.v-a{fill:var(--blau)} text.v-name.v-b{fill:var(--orange)} text.v-nam
 .sim > svg{touch-action:pan-y}
 /* Bilder mit Griffen: Der Finger zieht, die Seite rollt dort nicht (sonst bricht der Zug ab); daneben rollt sie weiter */
 #sim1 > svg,#sim2 > svg,#sim3 > svg{touch-action:none}
-/* Feste Höhe der Formelzeile je Zustand der Schalter (gemessen bei 320 bis 700 px, pruef-finger.mjs):
+/* Feste Höhe der Formelzeile je Zustand der Schalter (Klassen an-ev, an-su, an-rw aus formel() in seite.js; gemessen bei 320 bis 700 px, pruef-finger.mjs):
    Sonst springt das Bild beim Ziehen unter dem Finger weg und der Zug landet ein Kästchen daneben. */
 #sim1 .sim-formel{min-height:78px}
 #sim2 .sim-formel{min-height:52px}
 #sim3 .sim-formel{min-height:38px}
-#sim3:has(input[data-s="ev"]:checked) .sim-formel{min-height:80px}
-#sim3:has(input[data-s="su"]:checked) .sim-formel{min-height:66px}
-#sim3:has(input[data-s="ev"]:checked):has(input[data-s="su"]:checked) .sim-formel{min-height:108px}
+#sim3.an-ev .sim-formel{min-height:80px}
+#sim3.an-su .sim-formel{min-height:66px}
+#sim3.an-ev.an-su .sim-formel{min-height:108px}
 #sim4 .sim-formel{min-height:52px}
-#sim4:has(input[data-s="rw"]:checked) .sim-formel{min-height:85px}
+#sim4.an-rw .sim-formel{min-height:85px}
 #sim5 .sim-formel{min-height:52px}
-@media(max-width:540px){#sim4:has(input[data-s="rw"]:checked) .sim-formel{min-height:111px}}
+@media(max-width:540px){#sim4.an-rw .sim-formel{min-height:111px}}
 @media(max-width:460px){#sim5 .sim-formel{min-height:92px}}
 @media(max-width:340px){
   #sim2 .sim-formel{min-height:92px}
-  #sim3:has(input[data-s="su"]:checked) .sim-formel{min-height:94px}
-  #sim3:has(input[data-s="ev"]:checked):has(input[data-s="su"]:checked) .sim-formel{min-height:135px}
+  #sim3.an-su .sim-formel{min-height:94px}
+  #sim3.an-ev.an-su .sim-formel{min-height:135px}
   #sim4 .sim-formel{min-height:78px}
-  #sim4:has(input[data-s="rw"]:checked) .sim-formel{min-height:163px}
+  #sim4.an-rw .sim-formel{min-height:163px}
 }
 .einheitskreis{fill:none;stroke:var(--tinte-2);stroke-width:1;stroke-dasharray:3 3}
 .winkelbogen{fill:none;stroke:var(--orange);stroke-width:1.8}
@@ -331,7 +331,7 @@ k1 = kapitel(1, 'vektor-pfeil', 'Vektor, Pfeil und Komponenten', 'K4 · K1', 40,
              sim1, ck('kontrolle-pfeil-vektor', 'Pfeile rechnen: Kontrollfragen zu Vektor und Pfeil'),
              fest1, [uebung('verbindung', 'Verbindungsvektor berechnen'), uebung('endpunkt', 'Wo beginnt, wo endet der Pfeil?'),
                      uebung('pfeil-ablesen', 'Komponenten am Pfeil ablesen', True)],
-             auf1, f'<a href="{TS}#definition">Themenseite 4.3a, Vektor und Komponenten</a> mit der Animation <a href="{TS}#anim-a1-ablesen">Komponenten ablesen</a>.')
+             auf1, f'<a href="{TS}#definition">Themenseite 4.3a, Vektor</a> und <a href="{TS}#darstellungen">Komponenten</a> mit der Animation <a href="{TS}#anim-a1-ablesen">Komponenten ablesen</a>.')
 
 # ------------------------------------------------------------------ Kapitel 2
 sim2 = f'''      <figure class="sim sim-gross" id="sim2">
@@ -385,7 +385,7 @@ k2 = kapitel(2, 'rechnen', 'Addieren, subtrahieren, vervielfachen', 'K1 · K5 ·
              sim2, ck('kontrolle-addieren', 'Pfeile rechnen: Kontrollfragen zum Rechnen mit Vektoren'),
              fest2, [uebung('summe', 'Summe und Differenz'), uebung('kombi', 'Vielfache kombinieren'),
                      uebung('kollinear', 'Kollineare Vektoren')],
-             auf2, f'<a href="{TS}#definition">Themenseite 4.3a, Vektoroperationen</a> mit dem <a href="{TS}#anim-addition">Additions-Labor</a>.')
+             auf2, f'<a href="{TS}#definition">Themenseite 4.3a, Operationen mit Pfeilen</a> und <a href="{TS}#darstellungen">in Komponenten</a> mit dem <a href="{TS}#anim-addition">Additions-Labor</a>.')
 
 # ------------------------------------------------------------------ Kapitel 3
 sim3 = f'''      <figure class="sim sim-gross" id="sim3">
@@ -436,7 +436,7 @@ k3 = kapitel(3, 'betrag', 'Betrag und Einheitsvektor', 'K4 · K1', 40,
              sim3, ck('kontrolle-betrag', 'Pfeile rechnen: Kontrollfragen zu Betrag und Einheitsvektor'),
              fest3, [uebung('betrag', 'Betrag eines Vektors'), uebung('abstand', 'Abstand zweier Punkte'),
                      uebung('laenge', 'Vektor mit vorgegebener Länge')],
-             auf3, f'<a href="{TS}#definition">Themenseite 4.3a, Betrag</a> und <a href="{TS}#theorie">Einheitsvektor und Normieren</a>. Der Satz von Pythagoras von Grund auf: Leitprogramm <a href="dreiecke.html#k4">Dreiecke, Kapitel 4</a>; die Raumdiagonale: <a href="raumgeometrie-grundlagen.html#k3">Raumgeometrie: Grundlagen, Kapitel 3</a>.')
+             auf3, f'<a href="{TS}#darstellungen">Themenseite 4.3a, Betrag in Komponenten</a> und <a href="{TS}#theorie">Einheitsvektor und Normieren</a>. Der Satz von Pythagoras von Grund auf: Leitprogramm <a href="dreiecke.html#k4">Dreiecke, Kapitel 4</a>; die Raumdiagonale: <a href="raumgeometrie-grundlagen.html#k3">Raumgeometrie: Grundlagen, Kapitel 3</a>.')
 
 # ------------------------------------------------------------------ Kapitel 4
 sim4 = f'''      <figure class="sim sim-gross" id="sim4">
@@ -495,13 +495,13 @@ auf4 = test('t4', 'Aufgaben · Kapitel 4', 13, [
     ('4d', 4, r'An einem Punkt greifen zwei Kräfte an, gegeben in Polarform: \(\vec{F}_1 = (40\,\text{N};\ 30^\circ)\) und \(\vec{F}_2 = (25\,\text{N};\ 140^\circ)\). (i) Berechne die Komponenten beider Kräfte. (ii) Kräfte am selben Punkt addieren sich wie Vektoren. Berechne die resultierende Kraft \(\vec{F} = \vec{F}_1 + \vec{F}_2\) in Komponenten. (iii) Gib \(\vec{F}\) in Polarform an. (iv) Warum darfst du nicht einfach \(40\,\text{N} + 25\,\text{N}\) und \(30^\circ + 140^\circ\) rechnen?',
      r'<p>(i) \(\vec{F}_1 \approx \begin{pmatrix} 34.64 \\ 20.00 \end{pmatrix}\text{N}\), \(\vec{F}_2 \approx \begin{pmatrix} -19.15 \\ 16.07 \end{pmatrix}\text{N}\)</p><p>(ii) \(\vec{F} \approx \begin{pmatrix} 34.64 - 19.15 \\ 20.00 + 16.07 \end{pmatrix}\text{N} = \begin{pmatrix} 15.49 \\ 36.07 \end{pmatrix}\text{N}\)</p><p>(iii) \(r \approx \sqrt{15.49^2 + 36.07^2} \approx 39.26\,\text{N}\); \(\varphi^{\prime} = \arctan\dfrac{36.07}{15.49} \approx 66.76^\circ\); 1. Quadrant, also \(\vec{F} \approx (39.26\,\text{N};\ 66.76^\circ)\).</p><p>(iv) Addiert werden Vektoren Zeile für Zeile — das geht nur mit Komponenten. Die Kräfte zeigen in verschiedene Richtungen, darum ist die Resultierende mit \(39.26\,\text{N}\) deutlich kleiner als \(65\,\text{N}\); und die Resultierende muss zwischen den beiden Kräften liegen, also zwischen \(30^\circ\) und \(140^\circ\) — \(170^\circ\) liegt ausserhalb.</p>', ''),
 ])
-k4 = kapitel(4, 'polarform', 'Polarform und Komponenten', 'K2', 45,
+k4 = kapitel(4, 'polarform', 'Polarform und Komponenten', 'K2', 50,
              r'Du rechnest zwischen Polarform \((r;\ \varphi)\) und Komponenten um — in beide Richtungen — und prüfst beim Winkel den Quadranten, statt dem Rechnerwert blind zu trauen.',
              ck('polarform', 'Pfeile rechnen: Polarform und Komponenten'),
              sim4, ck('kontrolle-polarform', 'Pfeile rechnen: Kontrollfragen zur Polarform'),
              fest4, [uebung('polar-komp', 'Von der Polarform zu den Komponenten'), uebung('komp-polar', 'Von den Komponenten zur Polarform'),
                      uebung('quadrant', 'Rechnerwert und Quadrant')],
-             auf4, f'<a href="{TS}#typen">Themenseite 4.3a, Polarform</a> mit der Animation <a href="{TS}#anim-polarform">Polarform und Komponenten</a>. Sinus und Cosinus für Winkel über \\(90^\\circ\\): Leitprogramm <a href="einheitskreis.html#k1">Einheitskreis, Kapitel 1</a>.')
+             auf4, f'<a href="{TS}#typen">Themenseite 4.3a, Polarform</a> mit der Animation <a href="{TS}#anim-polarform">Polarform in allen vier Quadranten</a>. Sinus und Cosinus für Winkel über \\(90^\\circ\\): Leitprogramm <a href="einheitskreis.html#k1">Einheitskreis, Kapitel 1</a>.')
 
 # ------------------------------------------------------------------ Kapitel 5
 sim5 = f'''      <figure class="sim sim-gross" id="sim5">
@@ -536,8 +536,8 @@ fest5 = r'''      <div class="festhalten">
         </div>
       </div>'''
 auf5 = test('t5', 'Aufgaben · Kapitel 5', 14, [
-    ('5a', 3, r'Gegeben sind \(\vec{a} = \begin{pmatrix} 2 \\ -3 \end{pmatrix}\) und \(\vec{b} = \begin{pmatrix} 4 \\ 1 \end{pmatrix}\). (i) Berechne \(2\vec{a} + \vec{b}\). (ii) Berechne \(-\vec{a} + 3\vec{b}\). (iii) Schreib \(\vec{a}\) als Linearkombination der Einheitsvektoren \(\vec{e}_1\) und \(\vec{e}_2\).',
-     r'<p>(i) \(\begin{pmatrix} 4 \\ -6 \end{pmatrix} + \begin{pmatrix} 4 \\ 1 \end{pmatrix} = \begin{pmatrix} 8 \\ -5 \end{pmatrix}\)</p><p>(ii) \(\begin{pmatrix} -2 \\ 3 \end{pmatrix} + \begin{pmatrix} 12 \\ 3 \end{pmatrix} = \begin{pmatrix} 10 \\ 6 \end{pmatrix}\)</p><p>(iii) \(\vec{a} = 2 \cdot \vec{e}_1 - 3 \cdot \vec{e}_2\)</p>', ''),
+    ('5a', 3, r'Gegeben sind \(\vec{a} = \begin{pmatrix} 2 \\ -5 \end{pmatrix}\) und \(\vec{b} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}\). (i) Berechne \(2\vec{a} + \vec{b}\). (ii) Berechne \(-\vec{a} + 3\vec{b}\). (iii) Schreib \(\vec{a}\) als Linearkombination der Einheitsvektoren \(\vec{e}_1\) und \(\vec{e}_2\).',
+     r'<p>(i) \(\begin{pmatrix} 4 \\ -10 \end{pmatrix} + \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ -9 \end{pmatrix}\)</p><p>(ii) \(\begin{pmatrix} -2 \\ 5 \end{pmatrix} + \begin{pmatrix} 9 \\ 3 \end{pmatrix} = \begin{pmatrix} 7 \\ 8 \end{pmatrix}\)</p><p>(iii) \(\vec{a} = 2 \cdot \vec{e}_1 - 5 \cdot \vec{e}_2\)</p>', ''),
     ('5b', 3, r'Zerlege \(\vec{c} = \begin{pmatrix} 1 \\ 8 \end{pmatrix}\) rechnerisch in die Richtungen \(\vec{a} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}\) und \(\vec{b} = \begin{pmatrix} -1 \\ 2 \end{pmatrix}\). Mach die Probe.',
      r'<p>Zeilenweise: \(2s - t = 1\) und \(s + 2t = 8\).</p><p>Aus der ersten Gleichung \(t = 2s - 1\), eingesetzt: \(s + 4s - 2 = 8\), also \(s = 2\) und \(t = 3\).</p><p>Probe: \(2 \cdot \begin{pmatrix} 2 \\ 1 \end{pmatrix} + 3 \cdot \begin{pmatrix} -1 \\ 2 \end{pmatrix} = \begin{pmatrix} 4 - 3 \\ 2 + 6 \end{pmatrix} = \begin{pmatrix} 1 \\ 8 \end{pmatrix}\).</p>', ''),
     ('5c', 2, r'Das Bild zeigt \(\vec{a}\), \(\vec{b}\) und \(\vec{c}\). Übertrag es auf Häuschenpapier und zerlege \(\vec{c}\) zeichnerisch in die Richtungen von \(\vec{a}\) und \(\vec{b}\). Lies \(s\) und \(t\) ab und prüf mit einer Rechnung.',
@@ -595,6 +595,7 @@ k0 = '''
 PDF = '../downloads/leitprogramme/vektoren-komponenten/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3 · K1–K5</span><span class="zeit">≈ 45 min · 25 Punkte</span></div>
@@ -657,10 +658,10 @@ oben = '''<div id="nav-root"></div>
        1  Vektor, Pfeil und Komponenten        K4 K1        40   Clip 2 · Tüfteln 8 · Kontrolle 4 · Festhalten 5 · Üben 9 · Aufgaben 12 (11 P)
        2  Addieren, subtrahieren, vervielfachen K1 K5 K4    45   Tüfteln 9 · Festhalten 6 · Üben 10 · Aufgaben 14 (13 P)
        3  Betrag und Einheitsvektor            K4 K1        40   Tüfteln 8 · Festhalten 5 · Üben 9 · Aufgaben 12 (13 P)
-       4  Polarform und Komponenten            K2           45   Tüfteln 8 · Festhalten 7 · Üben 10 · Aufgaben 14 (13 P), mit Rechner
+       4  Polarform und Komponenten            K2           50   Tüfteln 9 · Festhalten 8 · Üben 12 · Aufgaben 15 (13 P), mit Rechner
        5  Zerlegen und Linearkombination       K3 K5        55   Tüfteln 9 · Festhalten 8 · Üben 13 · Aufgaben 19 (14 P)
        ✓  Gesamttest (25 P)                                 45
-       Summe 280 min — gut sechs Lektionen.
+       Summe 285 min — gut sechs Lektionen.
 
      Abgrenzung. Vorwissen aus den Leitprogrammen Dreiecke (Pythagoras, GF 5.2), Trigonometrische
      Berechnungen (sin, cos, tan im rechtwinkligen Dreieck, GF 5.3), Einheitskreis (Winkel über 90°,
@@ -702,7 +703,7 @@ oben = '''<div id="nav-root"></div>
     <div>
       <p class="marke">begreifbar.ch · Leitprogramm</p>
       <h1>Vektoren: Begriff und Komponenten</h1>
-      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Fünf Kapitel, dazu Vorwissen und Gesamttest — zusammen rund 280 Minuten.</p>
+      <p class="unter">Zuschauen, tüfteln, kontrollieren, üben. Fünf Kapitel, dazu Vorwissen und Gesamttest — zusammen rund 285 Minuten.</p>
     </div>
     <div class="kopf-rechts">
       <button class="themenschalter" type="button" id="themenschalter">Dunkel / Hell</button>
@@ -776,7 +777,7 @@ unten = '''
 </div>
 </div>
 '''
-# Zeiten: Vorwissen 10 · K1 40 · K2 45 · K3 40 · K4 45 · K5 55 · Gesamttest 45 = 280 min
+# Zeiten: Vorwissen 10 · K1 40 · K2 45 · K3 40 · K4 50 · K5 55 · Gesamttest 45 = 285 min
 body = oben + k0 + k1 + k2 + k3 + k4 + k5 + gt + unten
 js = open(SP + 'seite.js').read()
 assert '[/*FEST*/]' in js

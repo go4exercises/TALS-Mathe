@@ -375,6 +375,10 @@ ganzen Grad, Toleranz gegen den ungerundeten Zielwinkel); Aufbau in den README i
   Fehlversuch. Zähler «auf Anhieb richtig in Folge»; nichts wird gespeichert. Neue
   Aufgabentypen stehen als Objekt in `TYPEN` (Felder, Eingabemuster, `neu`, `pruefen`,
   `loesung`). Der Selbsttest mit Papier bleibt danach — er prüft das Aufschreiben.
+- **Gemischt üben** (seit 01.01.2027): erste Zeile im Abschnitt `#gesamttest` ist
+  `<div id="gemischt"></div><script src="gemischt.js"></script>`. `leitprogramme/gemischt.js` zeigt alle Zufallsübungen der
+  Kapitel einzeln und durcheinander, holt Misslungenes am Schluss der Runde nochmals und nennt danach je Kapitel die
+  Trefferzahl mit Verweis. Einzutragen ist nichts; das Skript muss **vor** dem Grundskript stehen, das die Übungen einrichtet.
 - **Clips, die fragen**: Wo ein eigener Clip eine Voraussage zulässt, hält er an und
   fragt (HOWTO-clips, «Fragen im Clip»).
 - **Mindestens eine Aufgabe am Graphen je Kapitel**, wo es einen gibt: zuordnen

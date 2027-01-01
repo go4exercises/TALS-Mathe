@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Potenzen: Wachstum Schritt für Schritt durchdrücken</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Potenzen: Wachstum Schritt für Schritt durchdrücken</title><style>
 @import url("../schriften.css");
 :root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -104,7 +104,7 @@ body.render #ui{display:none}
 <div class="l m row" data-at="47.91" data-out="57.40" data-anim="rise" style="left:680px;top:506px;font-size:46px"><span>\(\begin{array}{c|ccc} \text{Jahr} &amp; 1 &amp; 2 &amp; 3 \\ \hline \cdot 1.05 &amp; 1050 &amp; 1102.50 &amp; 1157.63 \\ +50 &amp; 1050 &amp; 1100 &amp; 1150 \end{array}\)</span></div>
 <div class="l hand" data-at="48.81" data-out="57.40" data-anim="rise" style="left:680px;top:706px;font-size:48px;color:var(--rot)">Der Vorsprung ist zuerst winzig — 2.50 Franken. Er wächst aber selbst wieder mit 5 %.</div>
 <div class="l m mitte mitte" data-at="57.80" data-out="75.50" data-anim="pop" style="left:0px;right:0px;text-align:center;top:185px;font-size:60px;font-weight:600">Beim Mal wächst auch der Zuwachs</div>
-<div class="l sans mitte" data-at="59.50" data-out="75.50" data-anim="rise" style="left:0px;right:0px;text-align:center;top:365px;font-size:44px"><div class="lz"><span class="ln">1</span>linear: Zuwachs immer \(+50\)</div><div class="lz"><span class="ln">2</span>exponentiell: Zuwachs \(50\), dann \(52.50\), dann \(55.13\) …</div><div class="lz"><span class="ln">3</span>darum holt jedes Prozentwachstum jede Gerade ein</div></div>
+<div class="l sans mitte" data-at="59.50" data-out="75.50" data-anim="rise" style="left:0px;right:0px;text-align:center;top:365px;font-size:44px;width:fit-content;max-width:1660px;margin:0 auto;text-align:left"><div class="lz"><span class="ln">1</span>linear: Zuwachs immer \(+50\)</div><div class="lz"><span class="ln">2</span>exponentiell: Zuwachs \(50\), dann \(52.50\), dann \(55.13\) …</div><div class="lz"><span class="ln">3</span>darum holt jedes Prozentwachstum jede Gerade ein</div></div>
 <div class="l hand mitte" data-at="61.20" data-out="75.50" data-anim="rise" style="left:0px;right:0px;text-align:center;top:665px;font-size:48px;color:var(--blau)">Nur: Es kann lange dauern. Genau darum lohnt es sich, die Jahre einmal durchzudrücken.</div>
 <div class="l m mitte mitte" data-at="75.90" data-out="89.60" data-anim="pop" style="left:0px;right:0px;text-align:center;top:200px;font-size:62px;font-weight:600">Zum Sehen, nicht zum Lösen</div>
 <div class="l m row mitte" data-at="77.60" data-out="89.60" data-anim="rise" style="left:0px;right:0px;text-align:center;top:400px;font-size:50px"><span>\(1000 \cdot 1.05^t = 2000 \quad \Longrightarrow \quad t = \log_{1.05} 2 \approx 14.21\)</span></div>
@@ -141,6 +141,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {
+  if (el.hasAttribute('aria-hidden') !== aus) { if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }
+};
 function seek(t)  {
   for (const L of layers) {
     const pi = ease(cl((t - L.at) / IN));
@@ -151,11 +156,13 @@ function seek(t)  {
     else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }
   for (const Z of zteile) {
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }

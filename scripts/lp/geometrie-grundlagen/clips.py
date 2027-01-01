@@ -423,11 +423,9 @@ Q3 = (3.5 + 4 / math.tan(rad(60)), 7)
 KREUZ75 = [S((0.5, 5), (9.5, 5), 1), G(P, 75, 4.5, 4.5)]
 
 
-def mittel(p, w, r0=0.5, r1=2.6):
-    """Klickfläche eines Winkels: Strecke auf der Winkelhalbierenden (Richtung w), die am Scheitel beginnt (r0 = Toleranz):
-    Der Abspieler kennt als Ziel nur Punkt oder Strecke, kein Winkelfeld. Mit r0 = Toleranz = 0.5 (bei 60°: 0.45) liegt
-    der ganze markierte Winkelbogen (Radius 56 px = 0.74 Einheiten) im Ziel; nachgemessen mit echten Tipps (README)."""
-    return [r3(pol(p, r0, w)), r3(pol(p, r1, w))]
+def feld(p, von, bis, radius=4):
+    """Klickfläche eines Winkels: sein Feld (Sektor). Wo sich die Felder zweier Scheitel überdecken, zählt der nähere."""
+    return {'scheitel': r3(p), 'von': von, 'bis': bis, 'radius': radius}
 
 
 def boegen(p, *bereiche):
@@ -472,37 +470,37 @@ clip('kontrolle-winkelpaare', 2, 'Geometrie-Grundlagen sehen: Kontrollfragen zu 
             titel('Zum Mitnehmen', 250, 76),
             n('zuerst die Lage: neben, gegenüber,|gleiche Stelle, andere Seite|dann: Sind die Geraden parallel?', 400, 'blau', 44, ein=1.0)),
      ], [
-         klick('Frage 1', 'Zwei Geraden schneiden sich. Tipp in den Scheitelwinkel von α.', mittel(P, 217.5),
+         klick('Frage 1', 'Zwei Geraden schneiden sich. Tipp in den Scheitelwinkel von α.', feld(P, 180, 255),
                'Getroffen: Er liegt α gegenüber.',
-               [{'bei': mittel(P, 127.5), 'text': 'Das ist ein Nebenwinkel: Er liegt neben α an derselben Geraden.',
+               [{'bei': feld(P, 75, 180), 'text': 'Das ist ein Nebenwinkel: Er liegt neben α an derselben Geraden.',
                  'sprich': 'Das ist ein Nebenwinkel: Er liegt neben Alpha an derselben Geraden.'},
-                {'bei': mittel(P, 307.5), 'text': 'Das ist ein Nebenwinkel: Er liegt neben α an derselben Geraden.',
+                {'bei': feld(P, 255, 360), 'text': 'Das ist ein Nebenwinkel: Er liegt neben α an derselben Geraden.',
                  'sprich': 'Das ist ein Nebenwinkel: Er liegt neben Alpha an derselben Geraden.'},
-                {'bei': mittel(P, 37.5), 'text': 'Das ist α selbst. Sein Scheitelwinkel liegt ihm gegenüber.',
+                {'bei': feld(P, 0, 75), 'text': 'Das ist α selbst. Sein Scheitelwinkel liegt ihm gegenüber.',
                  'sprich': 'Das ist Alpha selbst. Sein Scheitelwinkel liegt ihm gegenüber.'}],
-               'Nicht ganz. Grün siehst du den gesuchten Winkel.', sprich='Zwei Geraden schneiden sich. Tipp in den Scheitelwinkel von Alpha.', tol=0.5),
+               'Nicht ganz. Grün siehst du den gesuchten Winkel.', sprich='Zwei Geraden schneiden sich. Tipp in den Scheitelwinkel von Alpha.'),
          wahl('Frage 2', 'Ein Winkel misst 64°. Wie gross ist sein Nebenwinkel?', ['26°', '116°', '64°'], 1,
               {1: 'Ja.', 0: 'Das ist die Ergänzung auf 90°. Wozu ergänzen sich Nebenwinkel?', 2: 'Gleich gross sind Scheitelwinkel. Nebenwinkel ergänzen sich.'},
               sprich='Ein Winkel misst vierundsechzig Grad. Wie gross ist sein Nebenwinkel?',
               rueck_sprich={0: 'Das ist die Ergänzung auf neunzig Grad. Wozu ergänzen sich Nebenwinkel?',
                             2: 'Gleich gross sind Scheitelwinkel. Nebenwinkel ergänzen sich.'}),
-         klick('Frage 3', 'g und h sind parallel. Tipp in den Wechselwinkel von α.', mittel(Q3, 210, 0.45, 2.0),
+         klick('Frage 3', 'g und h sind parallel. Tipp in den Wechselwinkel von α.', feld(Q3, 180, 240),
                'Getroffen: anderer Schnittpunkt, andere Seite, zwischen den Parallelen.',
-               [{'bei': mittel(Q3, 30, 0.45, 2.0), 'text': 'Das ist der Stufenwinkel: gleiche Lage wie α.',
+               [{'bei': feld(Q3, 0, 60), 'text': 'Das ist der Stufenwinkel: gleiche Lage wie α.',
                  'sprich': 'Das ist der Stufenwinkel: gleiche Lage wie Alpha.'},
-                {'bei': mittel(P1, 210, 0.45, 2.0), 'text': 'Das ist der Scheitelwinkel von α: Er liegt am gleichen Schnittpunkt.',
+                {'bei': feld(P1, 180, 240), 'text': 'Das ist der Scheitelwinkel von α: Er liegt am gleichen Schnittpunkt.',
                  'sprich': 'Das ist der Scheitelwinkel von Alpha: Er liegt am gleichen Schnittpunkt.'},
-                {'bei': mittel(P1, 30, 0.45, 2.0), 'text': 'Das ist α selbst. Der Wechselwinkel liegt am anderen Schnittpunkt.',
+                {'bei': feld(P1, 0, 60), 'text': 'Das ist α selbst. Der Wechselwinkel liegt am anderen Schnittpunkt.',
                  'sprich': 'Das ist Alpha selbst. Der Wechselwinkel liegt am anderen Schnittpunkt.'},
-                {'bei': mittel(P1, 120, 0.45, 2.0), 'text': 'Das ist ein Nebenwinkel von α: gleicher Schnittpunkt. Der Wechselwinkel liegt am anderen.',
+                {'bei': feld(P1, 60, 180), 'text': 'Das ist ein Nebenwinkel von α: gleicher Schnittpunkt. Der Wechselwinkel liegt am anderen.',
                  'sprich': 'Das ist ein Nebenwinkel von Alpha: gleicher Schnittpunkt. Der Wechselwinkel liegt am anderen.'},
-                {'bei': mittel(P1, 300, 0.45, 2.0), 'text': 'Das ist ein Nebenwinkel von α: gleicher Schnittpunkt. Der Wechselwinkel liegt am anderen.',
+                {'bei': feld(P1, 240, 360), 'text': 'Das ist ein Nebenwinkel von α: gleicher Schnittpunkt. Der Wechselwinkel liegt am anderen.',
                  'sprich': 'Das ist ein Nebenwinkel von Alpha: gleicher Schnittpunkt. Der Wechselwinkel liegt am anderen.'},
-                {'bei': mittel(Q3, 300, 0.45, 2.0), 'text': 'Richtiger Schnittpunkt, zwischen den Parallelen — aber auf derselben Seite der schneidenden Geraden wie α.',
+                {'bei': feld(Q3, 240, 360), 'text': 'Richtiger Schnittpunkt, zwischen den Parallelen — aber auf derselben Seite der schneidenden Geraden wie α.',
                  'sprich': 'Richtiger Schnittpunkt, zwischen den Parallelen, aber auf derselben Seite der schneidenden Geraden wie Alpha.'},
-                {'bei': mittel(Q3, 120, 0.45, 2.0), 'text': 'Dieser Winkel liegt ausserhalb der Parallelen. α und sein Wechselwinkel liegen beide dazwischen.',
+                {'bei': feld(Q3, 60, 180), 'text': 'Dieser Winkel liegt ausserhalb der Parallelen. α und sein Wechselwinkel liegen beide dazwischen.',
                  'sprich': 'Dieser Winkel liegt ausserhalb der Parallelen. Alpha und sein Wechselwinkel liegen beide dazwischen.'}],
-               'Nicht ganz. Grün siehst du den gesuchten Winkel.', sprich='g und h sind parallel. Tipp in den Wechselwinkel von Alpha.', tol=0.45),
+               'Nicht ganz. Grün siehst du den gesuchten Winkel.', sprich='g und h sind parallel. Tipp in den Wechselwinkel von Alpha.'),
          wahl('Frage 4', 'Eine Gerade schneidet zwei Geraden, die nicht parallel sind. Sind die Stufenwinkel gleich gross?',
               ['Ja, Stufenwinkel sind immer gleich gross.', 'Nein, gleich gross sind sie nur an Parallelen.', 'Nein, sie ergänzen sich dann zu 180°.'], 1,
               {1: 'Ja.', 0: 'Der Name sagt nur, wo die Winkel liegen. Was braucht es für die Gleichheit?',

@@ -146,8 +146,9 @@ assert lgs(v(2, -1), v(1, 2), v(-3, 4)) == (-2, 1)           # Leiste 2
 assert lgs(v(2, 2), v(-2, 1), v(4, 1)) == (1, -1)            # Leiste 3
 assert lgs(v(4, 2), v(-2, 2), v(3, 6)) == (F(3, 2), F(3, 2))  # Leiste 4
 assert lgs(v(2, -1), v(1, 3), v(-5, F(5, 2))) == (F(-5, 2), 0)   # Leiste 5
-a, b = v(2, -3), v(4, 1)                                     # 5a
-gleich(add(mal(2, a), b), v(8, -5)); gleich(add(mal(-1, a), mal(3, b)), v(10, 6))
+for s, t in ((-1, 0), (1, -1), (-3, 1), (2, F(-3, 2))): gleich(add(mal(s, v(1, 2)), mal(t, v(2, 4))), v(-1, -2))   # Leiste 6
+a, b = v(2, -5), v(3, 1)                                     # 5a
+gleich(add(mal(2, a), b), v(7, -9)); gleich(add(mal(-1, a), mal(3, b)), v(7, 8))
 assert lgs(v(2, 1), v(-1, 2), v(1, 8)) == (2, 3)             # 5b
 assert lgs(v(2, 3), v(1, -2), v(4, -1)) == (1, 2)            # 5c
 gleich(mal(2, v(1, -2)), v(2, -4))                           # 5c: Parallele trifft die Gerade von b in (2|-4)

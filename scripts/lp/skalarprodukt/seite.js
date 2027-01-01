@@ -90,6 +90,9 @@
     var schilder = el(svg, 'g', {});      // Achsennamen über allem, mit Hof
     namen.forEach(function(n){ el(schilder, 'text', { x: n[0], y: n[1], 'text-anchor': n[2], 'class': 'achsname' }, n[3]); });
     var griffe = el(svg, 'g', {});        // Griffe zuoberst
+    /* Belegte Kästen [x0, y0, x1, y1] in Bildpunkten: die Achsennamen fest, dazu in jedem Bild die schon gesetzten Namen. */
+    var festK = namen.map(function(n){ return n[2] === 'end' ? [n[0] - 9, n[1] - 9, n[0], n[1] + 3] : [n[0], n[1] - 9, n[0] + 9, n[1] + 4]; }), belegt = [];
+    function frei(k){ return !festK.concat(belegt).some(function(b){ return k[0] < b[2] && k[2] > b[0] && k[1] < b[3] && k[3] > b[1]; }); }
     function daten(ev){
       var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
       var q = p.matrixTransform(svg.getScreenCTM().inverse());
@@ -97,7 +100,9 @@
     }
     return {
       X: X, Y: Y, o: o,
-      leeren: function(){ while (ebene.firstChild) ebene.removeChild(ebene.firstChild); },
+      leeren: function(){ while (ebene.firstChild) ebene.removeChild(ebene.firstChild); belegt = []; },
+      /* Stelle frei halten: um einen Griff (Kern 5 Punkte), damit kein Name darunter liegt. */
+      meiden: function(x, y){ belegt.push([X(x) - 6, Y(y) - 6, X(x) + 6, Y(y) + 6]); },
       strecke: function(xa, ya, xb, yb, cls){
         return el(ebene, 'line', { x1: X(xa), y1: Y(ya), x2: X(xb), y2: Y(yb), 'class': cls });
       },
@@ -129,11 +134,19 @@
       },
       text: function(x, y, s, cls, anker){
         var px = Math.max(6, Math.min(W - 6, X(x))), py = Math.max(11, Math.min(H - 4, Y(y) + 4));
+        if (!anker || anker === 'middle') belegt.push([px - 2.9 * s.length, py - 9, px + 2.9 * s.length, py + 3]);      // rund 5.8 Punkte je Zeichen
         return el(ebene, 'text', { x: px, y: py, 'text-anchor': anker || 'middle', 'class': 'p-text ' + cls }, s);
       },
-      /* Name eines Vektors: Buchstabe(n) mit Pfeil darüber. */
+      /* Name eines Vektors: Buchstabe(n) mit Pfeil darüber. Liegt an der Stelle schon ein Achsenname, ein Griff oder ein anderer
+         Name, rückt er an die nächste freie Stelle (acht Richtungen, bis 26 Punkte). */
       vname: function(x, y, b, cls){
-        var br = 5 + 3.4 * b.length, px = Math.max(br + 3, Math.min(W - br - 3, X(x))), py = Math.max(19, Math.min(H - 5, Y(y) + 4));
+        var br = 5 + 3.4 * b.length, px, py, k, r, i;
+        function setze(dx, dy){ px = Math.max(br + 3, Math.min(W - br - 3, X(x) + dx)); py = Math.max(19, Math.min(H - 5, Y(y) + 4 + dy)); k = [px - br, py - 15, px + br, py + 2]; return frei(k); }
+        if (!setze(0, 0)){
+          suche: for (r = 6; r <= 26; r += 4) for (i = 0; i < 8; i++) if (setze(r * Math.cos(i * Math.PI / 4), -r * Math.sin(i * Math.PI / 4))) break suche;
+          if (r > 26) setze(0, 0);
+        }
+        belegt.push(k);
         var gr = el(ebene, 'g', { 'class': 'vname ' + cls }), d = 'M' + (px - br).toFixed(1) + ' ' + (py - 12.5).toFixed(1) + ' h' + (2 * br) + ' m-3 -2.2 l3 2.2 l-3 2.2';
         el(gr, 'path', { d: d, 'class': 'hof' });
         el(gr, 'text', { x: px, y: py, 'text-anchor': 'middle' }, b);
@@ -313,6 +326,7 @@
         if (l === 0) return K.vname(0.9 * seite, -0.9, b_, cls);
         K.vname(v[0] + 0.75 * v[0] / l + 0.55 * seite * v[1] / l, v[1] + 0.75 * v[1] / l - 0.55 * seite * v[0] / l, b_, cls);
       }
+      K.meiden(a[0], a[1]); K.meiden(b[0], b[1]);
       name(a, L.la, 'a', 'va', kr); name(b, L.lb, 'b', 'vb', -kr);
       G.a.nach(a[0], a[1]); G.b.nach(b[0], b[1]);
       formel(opt.formel(L));
@@ -423,9 +437,9 @@
       if (L.p === 90) K.rechter(0, 0, 0, 90, 11, 'rw');
       else if (L.p > 0) K.bogen(0, 0, 0, L.p, 24, 'bog ' + vz);
       K.pfeil(0, 0, L.la, 0, 'vek va'); K.pfeil(0, 0, L.b[0], L.b[1], 'vek vb');
+      if (L.p !== 90) K.text(fx / 2, -0.85, arbeit ? 'Kraft in Wegrichtung' : 'Schatten', 'p-s ' + vz);      // zuerst: Die Namen weichen ihm aus
       K.vname(L.la + 0.55, -0.75, arbeit ? 's' : 'a', 'va');
       K.vname(L.b[0] + (L.p < 90 ? 0.7 : -0.7), L.b[1] + 0.75, arbeit ? 'F' : 'b', 'vb');
-      if (L.p !== 90) K.text(fx / 2, -0.85, arbeit ? 'Kraft in Wegrichtung' : 'Schatten', 'p-s ' + vz);
       var A = fb('blau', arbeit ? '\\vec s' : '\\vec a'), B = fb('orange', arbeit ? '\\vec F' : '\\vec b'), cw = '\\cos ' + tz(L.p) + '^\\circ';
       if (arbeit) formel(teil('W = ' + B + ' \\cdot ' + A + ' = |' + B + '| \\cdot |' + A + '| \\cdot \\cos\\varphi') + ' '
         + teil('= ' + fb('orange', tz(L.lb) + '\\,\\text{N}') + ' \\cdot ' + fb('blau', tz(L.la) + '\\,\\text{m}') + ' \\cdot ' + cw + ' ' + gzf(L.s, 2, vzk(L.s), '\\,\\text{J}'))
@@ -685,7 +699,7 @@
       return { a: a, b: b, s: s, w: w, qa: qa, qb: qb, fs: spfehler(a, b, s), f: wfehler(s, qa * qb, w), schluessel: [pkey(a, b)],
         text: 'Berechne den Zwischenwinkel von \\(\\vec a = ' + vek(a) + '\\) und \\(\\vec b = ' + vek(b) + '\\): zuerst das Skalarprodukt, dann den Winkel in Grad auf zwei Dezimalen.' };
     }
-    var WI = { felder: ['s', 'w'], muster: 'Skalarprodukt = {s};   φ ≈ {w} °',
+    var WI = { felder: ['s', 'w'], muster: 'Skalarprodukt = {s};   <span class="nb">φ ≈ {w} °</span>',
       fehler: function(A){ return A.f.map(function(f){ return [{ s: String(A.s), w: String(f[0]) }, f[1]]; }).concat([[{ s: String(A.s + 1000.5), w: String(A.w) }, 'Rechne nach'], [{ s: String(A.s), w: String(A.w + 7.77) }, null]]); },
       pruefen: function(A, e){
         if (!gl(e.s, A.s)) return sppruef(A, e);
@@ -764,7 +778,7 @@
           return 'Beträge multiplizieren, dann mal \\(\\cos\\varphi\\). Den Cosinus dieses Winkels kennst du auswendig.'; },
         loesung: function(A){ return '\\vec a \\cdot \\vec b = |\\vec a| \\cdot |\\vec b| \\cdot \\cos\\varphi \\qquad = ' + A.m + ' \\cdot ' + A.n + ' \\cdot ' + kl(COS[A.w]) + ' = ' + tz(A.s); } },
 
-      'lage': { felder: ['s', 'art'], muster: 'Skalarprodukt = {s};   Winkel: {art:spitz|recht|stumpf}',
+      'lage': { felder: ['s', 'art'], muster: 'Skalarprodukt = {s};   <span class="nb">Winkel: {art:spitz|recht|stumpf}</span>',
         neu: function(){
           var dim = zufall([2, 2, 3]), ziel = zufall(['spitz', 'recht', 'stumpf']), p, s, v = 0;
           do { p = vpaar(dim, dim === 2 ? 7 : 5); s = skp(p[0], p[1]); v++; }
@@ -885,7 +899,7 @@
             : 'W = ' + prod(A.Fv, A.sv) + ' \\qquad = ' + tz(A.W) + '\\,\\text{J}'; } },
 
       /* ── Kapitel 5 ───────────────────────────────────────────── */
-      'eckwinkel': { felder: ['s', 'w'], muster: 'Skalarprodukt = {s};   Winkel ≈ {w} °', fenster: [0, 8, 0, 8], bild: dreieckBild,
+      'eckwinkel': { felder: ['s', 'w'], muster: 'Skalarprodukt = {s};   <span class="nb">Winkel ≈ {w} °</span>', fenster: [0, 8, 0, 8], bild: dreieckBild,
         neu: function(){
           var P, i, s, v = 0;
           do { P = dreieck(); i = ganz(0, 2); s = eckprodukt(P, i); v++; } while (v < 100 && s === 0);
@@ -934,7 +948,7 @@
             + ' \\qquad \\text{' + (A.e === 'nirgends' ? 'kein rechter Winkel' : 'rechter Winkel ' + A.e) + '}'; } },
 
       /* Winkel im Quader: drei Ecken mit Koordinaten, der Winkel an der mittleren. Würfel sind ausgeschlossen (Themenseite A7). */
-      'raumwinkel': { felder: ['s', 'w'], muster: 'Skalarprodukt = {s};   Winkel ≈ {w} °',
+      'raumwinkel': { felder: ['s', 'w'], muster: 'Skalarprodukt = {s};   <span class="nb">Winkel ≈ {w} °</span>',
         neu: function(){
           var a, b, c, v = 0;
           do { a = ganz(1, 8); b = ganz(1, 8); c = ganz(1, 8); v++; } while (v < 100 && (a === b || b === c || a === c));

@@ -553,8 +553,8 @@ def clip_pyramide():
                 mit(S(D[0], D[2], 3, dicke=6), ein='@Dreieck#2+1.6'), mit(S(D[0], D[1], 1, dicke=6), ein='@Dreieck#2+1.6'),
                 mit(S(D[1], D[2], 2, dicke=6), ein='@Dreieck#2+1.6'),
                 mit(RW(D[0], 0, 90), ein='@Dreieck#2+1.6'),
-                mit(T(D[0][0] - 0.2, (D[0][1] + D[2][1]) / 2, 'h = 4 cm', 3, 'end', 28, False), ein='@Seine#2'),
-                mit(T((D[0][0] + D[1][0]) / 2, D[0][1] - 0.5, 'a/2 = 3 cm', 1, 'middle', 28, False), ein='@Seine#2'),
+                mit(T(D[0][0] - 0.2, (D[0][1] + D[2][1]) / 2, 'h = 4 cm', 3, 'end', 28, False), ein='@Dreieck#2+1.6'),
+                mit(T((D[0][0] + D[1][0]) / 2, D[0][1] - 0.5, 'a/2 = 3 cm', 1, 'middle', 28, False), ein='@Dreieck#2+1.6'),
             ] + zeit(hs((D[1][0] + D[2][0]) / 2 + 0.25, (D[1][1] + D[2][1]) / 2 + 0.1, 2, 30, ' = 5 cm'), ein='@fünf')))
     # Szene 3: Seitenkante — das zweite Stützdreieck
     hd = a * math.sqrt(2) / 2
@@ -606,14 +606,21 @@ def clip_pyramide():
          ['Pyramide', 'Seitenhöhe', 'Seitenkante', 'Stützdreieck', 'Mantel', 'Oberfläche'], [s1, s2, s3, s4, JETZT_DU])
 
 
-def pyr_gegeben(a, h, si, E, F, ta, th, flaechen=True):
-    """Pyramide im Fragebild: Körper, Höhe gestrichelt, die zwei gegebenen Masse."""
+def hlinie(si, h, **kw):
+    """«h» an der Mitte der gestrichelten Höhe — die Masszahl steht ausserhalb des Körpers."""
+    return T(si.p((0, 0, h / 2))[0] - 0.18, si.p((0, 0, h / 2))[1], 'h', 3, 'end', 30, **kw)
+
+
+def pyr_gegeben(a, h, si, E, F, ta, th, flaechen=True, flach=False):
+    """Pyramide im Fragebild: Körper, Höhe gestrichelt, die zwei gegebenen Masse. flach: Die Höhe ist zu kurz für ein
+    eigenes «h», ihre Masszahl steht rechts daneben (links der Spitze läge sie auf einer Kante)."""
     P = [si.p(q) for q in E]
     pM, pS = si.p((0, 0, 0)), si.p((0, 0, h))
     return kbild(E, F, si, flaechen=flaechen) + [
         S(pM, pS, 3, True, 5), PKT(pM, 1, 0.08),
         T(mittel(P[0:2])[0] - 0.2, mittel(P[0:2])[1] - 0.55, ta, 1, 'middle', 28, False),
-        T(pS[0] - 0.3, pS[1] + 0.05, th, 3, 'end', 28, False)]
+        T(pS[0] + 0.4, pS[1] - 0.6, th, 3, 'start', 28, False) if flach else T(pS[0] - 0.3, pS[1] + 0.05, th, 3, 'end', 28, False)
+    ] + ([] if flach else [hlinie(si, h)])
 
 
 def clip_kontrolle_pyramide():
@@ -636,7 +643,7 @@ def clip_kontrolle_pyramide():
             'Quadrat der Höhe, vier. Die Seitenkante ist Wurzel aus sechsunddreissig, also sechs Zentimeter.',
             kette(r'\left(\tfrac{d}{2}\right)^2 = \left(4\sqrt{2}\right)^2', r' = 32', 380, 46, 1.0, '@zweiunddreissig'),
             kette(r's = \sqrt{2^2 + 32}\ \text{cm}', r' = 6\ \text{cm}', 500, 48, '@Dazu', '@sechs'),
-            graf(W, pyr_gegeben(8, 2, s2_, E2, F2, 'a = 8 cm', 'h = 2 cm') + [
+            graf(W, pyr_gegeben(8, 2, s2_, E2, F2, 'a = 8 cm', 'h = 2 cm', flach=True) + [
                 mit(V_([rM, rE, rS], 5, 0.22, dicke=0), ein=1.0), mit(S(rE, rS, 5, dicke=7), ein=1.0), mit(S(rM, rE, 5, True, 3), ein=1.0)]))
     # Frage 3: a = 16, h = 6 → M = 320
     E3, F3 = spitz(quad(16), 6)
@@ -700,14 +707,29 @@ def clip_kontrolle_pyramide():
 
 
 # ================================================================ Kapitel 2: Volumen — ein Drittel
-def treppe(a, h, n_, si, ein=None, aus=None, rund_=False):
-    """Äussere Treppe aus n_ gleich dicken Schichten um die Pyramide (den Kegel) mit der Breite a und der Höhe h."""
-    figs = []
+def treppe(a, h, n_, si, ein=None, aus=None):
+    """Äussere Treppe aus n_ gleich dicken Schichten um die Pyramide (Grundkante a, Höhe h), Sicht von rechts vorn
+    (0° < az < 90°). Gezeichnet ist nur, was man sieht: vordere und rechte Fläche jeder Schicht, von ihrer Deckfläche der
+    Rand, den die nächste Schicht frei lässt. Darüber gestrichelt die vorderen Kanten der Pyramide."""
+    figs, dz = [], h / n_
+    def auf(p0, p1, x):                                       # Punkt der Geraden p0–p1 über der Bildstelle x
+        return (x, p0[1] + (p1[1] - p0[1]) * (x - p0[0]) / (p1[0] - p0[0]))
     for i in range(n_):
-        q = 1 - i / n_
-        G = vieleck(36, r=a / 2 * q) if rund_ else quad(a * q)
-        E, F = prisma(G, h / n_, z0=i * h / n_)
-        figs += kbild(E, F, si, glatt=rund_, dick=3, kante=1, mantel=2)
+        U = [si.p((x, y, i * dz)) for x, y in quad(a * (1 - i / n_))]
+        O = [si.p((x, y, (i + 1) * dz)) for x, y in quad(a * (1 - i / n_))]
+        if i < n_ - 1:
+            N = [si.p((x, y, (i + 1) * dz)) for x, y in quad(a * (1 - (i + 1) / n_))]
+            deck = [N[0], auf(O[0], O[3], N[0][0]), O[0], O[1], O[2], auf(O[2], O[3], N[2][0]), N[2], N[1]]
+        else:
+            deck = O
+        figs += [V_([U[0], U[1], O[1], O[0]], 2, 0.16, dicke=0), V_([U[1], U[2], O[2], O[1]], 2, 0.26, dicke=0),
+                 V_(deck, 1, 0.20, dicke=0)]
+        zug = [U[0], U[1], U[2], O[2], O[1], O[0], U[0]]
+        figs += [S(zug[j], zug[j + 1], 5, dicke=2) for j in range(6)] + [S(U[1], O[1], 5, dicke=2)]
+        rand = deck[1:6] if i < n_ - 1 else O + O[:1]
+        figs += [S(rand[j], rand[j + 1], 5, dicke=2) for j in range(len(rand) - 1) if i == n_ - 1 or j in (0, 3)]
+    B, Sp = [si.p((x, y, 0)) for x, y in quad(a)], si.p((0, 0, h))
+    figs += [S(B[j], Sp, 2, True, 3) for j in (0, 1, 2)]
     return zeit(figs, ein, aus)
 
 
@@ -795,7 +817,7 @@ def clip_drittel():
             f(r'V = \tfrac{1}{3} \cdot \fa{G} \cdot \fc{h}', 400, 56, '@Formel'),
             n('Kegel und Pyramide, gleiches G und h:|in jeder Höhe gleich grosse Schnittfläche,|also gleiches Volumen (Cavalieri)', 500, 'blau', 34, ein='@Schnittfläche'),
             f(r'\text{Kegel: } V = \tfrac{1}{3} \cdot \fa{\pi r^2} \cdot \fc{h}', 690, 52, '@Drittel'),
-            graf(W, treppe(a, 3, 6, s3a, aus='@doppelt') + treppe(a, 6, 6, s3a, ein='@doppelt', aus='@Kegel')
+            graf(W, treppe(a, 3, 12, s3a, aus='@doppelt') + treppe(a, 6, 12, s3a, ein='@doppelt', aus='@Kegel')
                  + zeit(zyl_ + kbild(Ek, Fk, s3k, glatt=True), ein='@Kegel')))
     # Szene 4: zwei Beispiele
     Ep, Fp = spitz(quad(6), 4)
@@ -814,11 +836,11 @@ def clip_drittel():
             graf(W, kbild(Ep, Fp, sp) + [
                 S(sp.p((0, 0, 0)), sp.p((0, 0, 4)), 3, True, 5),
                 T(mittel(pp[0:2])[0] - 0.2, mittel(pp[0:2])[1] - 0.5, 'a = 6 cm', 1, 'middle', 26, False),
-                T(sp.p((0, 0, 4))[0] - 0.3, sp.p((0, 0, 4))[1] + 0.05, 'h = 4 cm', 3, 'end', 26, False)]
+                T(sp.p((0, 0, 4))[0] - 0.3, sp.p((0, 0, 4))[1] + 0.05, 'h = 4 cm', 3, 'end', 26, False), hlinie(sp, 4)]
                  + zeit(kbild(Ec, Fc, sc, glatt=True) + [
                      S(sc.p((0, 0, 0)), sc.p((0, 0, 4)), 3, True, 5), S(sc.p((0, 0, 0)), sc.p((3, 0, 0)), 1, dicke=5),
                      T(sc.p((1.5, 0, 0))[0], sc.p((1.5, 0, 0))[1] - 3 * 0.62 * math.sin(rad(20)) - 0.5, 'r = 3 cm', 1, 'middle', 26, False),
-                     T(sc.p((0, 0, 4))[0] - 0.3, sc.p((0, 0, 4))[1] + 0.05, 'h = 4 cm', 3, 'end', 26, False)], ein='@Kegel')))
+                     T(sc.p((0, 0, 4))[0] - 0.3, sc.p((0, 0, 4))[1] + 0.05, 'h = 4 cm', 3, 'end', 26, False), hlinie(sc, 4)], ein='@Kegel')))
     clip('drittel', 3, 'Volumen: warum ein Drittel?',
          'Ein Würfel zerfällt in drei deckungsgleiche Pyramiden mit gemeinsamer Spitze: Jede fasst ein Drittel. Mit dem '
          'Prinzip von Cavalieri und mit Schichten folgt V = ⅓ · G · h für andere Pyramiden und für den Kegel. Zwei Beispiele.',
@@ -852,7 +874,7 @@ def clip_kontrolle_drittel():
     # Frage 4: Spitze verschieben
     a = 5
     G = quad(a)
-    si = mitte_auf(Sicht(25, 20, k=0.7), prisma(G, 5)[0], (5, 4.6))
+    si = mitte_auf(Sicht(35, 20, k=0.7), prisma(G, 5)[0], (5, 4.6))
     B = [si.p((x, y, 0)) for x, y in G]
     S1, S0 = si.p((0, 0, 5)), si.p((2.5, 2.5, 5))
     fest = [V_(B, 1, 0.20, dicke=0), S(B[0], B[1], 1, dicke=4), S(B[1], B[2], 1, dicke=4), S(B[2], B[3], 1, True, 2), S(B[3], B[0], 1, True, 2)]
@@ -861,7 +883,7 @@ def clip_kontrolle_drittel():
                      S(B[0], Sx, 5, dicke=4), S(B[1], Sx, 5, dicke=4), S(B[2], Sx, 5, dicke=4), PKT(Sx, 5, 0.1)], **kw)
     f4 = sz('Frage 4',
             'Das Volumen bleibt gleich. Grundfläche und Höhe ändern nicht, und in jeder Höhe ist die Schnittfläche '
-            'gleich gross wie vorher. Das ist der Satz von Cavalieri.',
+            'gleich gross wie vorher. Das ist das Prinzip von Cavalieri.',
             n('G und h bleiben gleich', 400, 'blau', 46, ein=1.0),
             f(r'V = \tfrac{1}{3} \cdot \fa{G} \cdot \fc{h} \text{ bleibt}', 500, 50, '@Cavalieri'),
             graf(W, fest + pyr_(S1, aus=1.0) + pyr_(S0, ein=1.0) + [
@@ -980,8 +1002,8 @@ def clip_kegel():
             f(r'\dfrac{6\pi}{10\pi} = \dfrac{\fa{r}}{\fb{m}} = \dfrac{3}{5}', 580, 44, '@darum'),
             kette(r'\alpha = \tfrac{3}{5} \cdot 360^\circ', r' = 216^\circ', 710, 46, '@Winkel', '@zweihundertsechzehn'),
             graf(W, kbild(E, F, si0, glatt=True, aus='@rollst') + roll + [
-                mit(S(ap, Er, 2, dicke=7), ein='@Radius'),
-                mit(T((ap[0] + Er[0]) / 2 + 0.25, (ap[1] + Er[1]) / 2 - 0.7, 'm = 5 cm', 2, 'middle', 28, False), ein='@Radius'),
+                mit(S(ap, Er, 2, dicke=7), ein='@rollst+3.60'),
+                mit(T((ap[0] + Er[0]) / 2 + 0.25, (ap[1] + Er[1]) / 2 - 0.7, 'm = 5 cm', 2, 'middle', 28, False), ein='@rollst+3.60'),
                 mit(BOG(ap, m * k1, wr, wl, 2, 8), ein='@Bogen'),
                 mit(T(ap[0], ap[1] + m * k1 - 0.95, 'Bogen = 6π cm', 5, 'middle', 26, False), ein='@Bogen'),
                 mit(S(km, (km[0] + r * k1, km[1]), 1, dicke=5), ein='@Umfang'),
@@ -1104,7 +1126,7 @@ def clip_kontrolle_kegel():
              'Berechne den Mantel dieses Kegels.',
              {1: 'Im Mantel steht die Mantellinie, nicht die Höhe.', 2: 'Der abgerollte Mantel ist ein Sektor, kein Rechteck.'}),
         wahl('Frage 5', 'Öffnungswinkel dieses Kegels?', ['60°', '30°', '120°'], 0,
-             {0: 'Ja.', 1: 'Das ist der halbe Öffnungswinkel.', 2: 'Welche Seite liegt gegenüber?'},
+             {0: 'Ja.', 1: 'Das ist der halbe Öffnungswinkel.', 2: 'Was liegt dem halben Winkel gegenüber?'},
              'Wie gross ist der Öffnungswinkel dieses Kegels?',
              {1: 'Das ist erst der halbe Öffnungswinkel.', 2: 'Überleg, welche Seite dem halben Winkel gegenüberliegt.'}),
     ]
@@ -1180,9 +1202,9 @@ def clip_aehnlichkeit():
             n('Schnitt in halber Höhe,|parallel zur Grundfläche', 380, 'blau', 42, ein='@halber'),
             f(r'\text{Spitze: } \fa{r = 3\ \text{cm}} \quad \fc{h = 6\ \text{cm}}', 540, 44, '@Strahlensatz'),
             f(r'k = \tfrac{1}{2}', 660, 64, '@Faktor'),
-            graf(W, kbild(Est, Fst, si, glatt=True)
+            graf(W, kbild(*kegel(R_, H_), si, glatt=True, aus='@durchgeschnitten') + kbild(Est, Fst, si, glatt=True, ein='@durchgeschnitten')
                  + [S(pM, pR, 1, dicke=5), T((pM[0] + pR[0]) / 2, pM[1] + 0.16, '6 cm', 1, 'middle', 26, False)]
-                 + schieben(spitze + [S(qM, qR, 1, dicke=5), S(qM, (pS[0], pS[1]), 3, True, 5)], 0, hub, '@abgeschnittene', '@abgeschnittene+1.40')
+                 + schieben(zeit(spitze + [S(qM, qR, 1, dicke=5), S(qM, (pS[0], pS[1]), 3, True, 5)], ein='@durchgeschnitten'), 0, hub, '@abgeschnittene', '@abgeschnittene+1.40')
                  + [mit(T(qR[0] + 0.3, qR[1] + hub, '3 cm', 1, 'start', 26, False), ein='@Strahlensatz'),
                     mit(T(pS[0] - 1.5 * si.k - 0.3, (qM[1] + pS[1]) / 2 + hub, '6 cm', 3, 'end', 26, False), ein='@Strahlensatz')]))
     # Szene 3: ein Achtel
@@ -1289,7 +1311,7 @@ def clip_kontrolle_aehnlichkeit():
              'Wie viel fasst die abgeschnittene Spitze?',
              {1: 'Volumen ändern mit k hoch drei, nicht mit k.', 2: 'Volumen ändern mit k hoch drei, nicht mit k Quadrat.'}),
         wahl('Frage 4', 'Zwei ähnliche Kegel fassen 2 cm³ und 54 cm³. Der kleine ist 5 cm hoch, der grosse …', ['15 cm', '135 cm', '45 cm'], 0,
-             {0: 'Ja.', 1: 'Das ist k³, nicht k.', 2: 'Das ist k², nicht k.'},
+             {0: 'Ja.', 1: '27 ist k³, nicht k.', 2: '9 ist k², nicht k.'},
              'Zwei ähnliche Kegel fassen zwei und vierundfünfzig Kubikzentimeter. Der kleine ist fünf Zentimeter hoch. Wie hoch ist der grosse?',
              {1: 'Siebenundzwanzig ist k hoch drei, nicht k.', 2: 'Neun ist k Quadrat, nicht k.'}),
         wahl('Frage 5', 'Der Schnitt liegt einen Drittel der Höhe unter der Spitze. Schnittfläche : Grundfläche = …', ['1 : 9', '1 : 3', '1 : 27'], 0,
@@ -1360,7 +1382,7 @@ def clip_stumpf():
             n('Strahlensatz', 270, 'blau', 50, ein='@Nach'),
             f(r'\dfrac{\fc{x}}{\fc{x} + 6} = \dfrac{\fa{3}}{\fa{5}}', 400, 54, '@verhält'),
             f(r'5\fc{x} = 3\fc{x} + 18', 540, 48, '@Daraus'),
-            kette(r'\fc{x}', r' = 9\ \text{cm}', 630, 54, '@Daraus', '@also'),
+            f(r'\fc{x} = 9\ \text{cm}', 630, 54, '@also'),
             n('ganzer Kegel: 15 cm hoch', 730, 'gruen', 42, ein='@ganze#2'),
             graf(W, [V_([A0, AR, Ar, Am], 2, 0.14, dicke=0), V_([Am, Ar, AS], 5, 0.08, dicke=0),
                      S(A0, AR, 1, dicke=6), S(Am, Ar, 1, dicke=6), S(A0, Am, 3, dicke=6), S(Am, AS, 3, True, 5),
@@ -1414,7 +1436,7 @@ def clip_stumpf():
             f(r'\sqrt{64 \cdot 16} = 32', 440, 44, '@zwei'),
             kette(r'V = \tfrac{6}{3} \cdot (64 + 32 + 16)\ \text{cm}^3', r' = 224\ \text{cm}^3', 560, 42, '@zwei', '@zweihundertvierundzwanzig'),
             graf(W, kbild(Ep, Fp, sp) + [
-                S(sp.p((0, 0, 0)), sp.p((0, 0, 6)), 3, True, 5),
+                S(sp.p((0, 0, 0)), sp.p((0, 0, 6)), 3, True, 5), hlinie(sp, 6),
                 T(mittel(pp[0:2])[0] - 0.5, mittel(pp[0:2])[1] - 0.8, 'G₁ = 64 cm²', 1, 'middle', 28, False),
                 T(mittel(pp[4:8])[0], max(q[1] for q in pp[4:8]) + 0.3, 'G₂ = 16 cm²', 1, 'middle', 28, False),
                 T(max(q[0] for q in pp) + 0.25, (pp[1][1] + pp[5][1]) / 2, 'h = 6 cm', 3, 'start', 28, False)]))
@@ -1458,7 +1480,7 @@ def clip_kontrolle_stumpf():
             kette(r'\sqrt{36 \cdot 9}', r' = 18', 370, 46, 1.0, '@achtzehn'),
             kette(r'V = \tfrac{5}{3} \cdot (36 + 18 + 9)\ \text{cm}^3', r' = 105\ \text{cm}^3', 490, 44, '@Fünf', '@hundertfünf'),
             graf(W, kbild(Ep, Fp, sp) + [
-                S(sp.p((0, 0, 0)), sp.p((0, 0, 5)), 3, True, 5),
+                S(sp.p((0, 0, 0)), sp.p((0, 0, 5)), 3, True, 5), hlinie(sp, 5),
                 T(mittel(pp[0:2])[0] - 0.5, mittel(pp[0:2])[1] - 0.8, 'G₁ = 36 cm²', 1, 'middle', 28, False),
                 T(mittel(pp[4:8])[0], max(q[1] for q in pp[4:8]) + 0.3, 'G₂ = 9 cm²', 1, 'middle', 28, False),
                 T(max(q[0] for q in pp) + 0.25, (pp[1][1] + pp[5][1]) / 2, 'h = 5 cm', 3, 'start', 28, False)]))
@@ -1478,7 +1500,7 @@ def clip_kontrolle_stumpf():
             graf(W, kbild(E5, F5, s5, glatt=True) + stumpfmasse(s5, 8, 2, 8, 'R = 8 cm', 'r = 2 cm', None, 'm = 10 cm', mlinie=True)))
     fragen = [
         wahl('Frage 1', 'Wie hoch ist die Spitze, die diesem Stumpf fehlt?', ['4 cm', '2.67 cm', '24 cm'], 0,
-             {0: 'Ja.', 1: 'Vergleiche mit der ganzen Höhe.', 2: 'Das Verhältnis steht verkehrt.'},
+             {0: 'Ja.', 1: 'Vergleiche mit der ganzen Höhe, nicht mit h.', 2: 'Das Verhältnis steht verkehrt.'},
              'Wie hoch ist die Spitze, die diesem Kegelstumpf fehlt?',
              {1: 'Vergleiche die Höhe der Spitze mit der ganzen Höhe, nicht mit der Höhe des Stumpfs.', 2: 'Das Verhältnis der Radien steht verkehrt herum.'}),
         wahl('Frage 2', 'Bestimme die Mantellinie dieses Kegelstumpfs.', ['5 cm', '8.06 cm', '11.70 cm'], 0,

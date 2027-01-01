@@ -118,7 +118,7 @@ Gegeben sind $\vec a = \vk{3 \\ -2 \\ 6}$ und $\vec b = \vk{4 \\ 4 \\ -2}$.
 \end{lpaufgabe}
 
 \begin{lpaufgabe}{G5}{Parallelogramm}{4 P}
-\begin{minipage}[t]{0.58\linewidth}\vspace{0pt}
+\begin{minipage}[t]{0.58\linewidth}\vspace{-8pt}
 Vom Parallelogramm $ABCD$ kennst du $A(-2 \mid 1)$, $B(4 \mid 2)$ und $D(0 \mid 6)$.
 \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
 \item Berechne die Koordinaten von $C$.
@@ -126,7 +126,7 @@ Vom Parallelogramm $ABCD$ kennst du $A(-2 \mid 1)$, $B(4 \mid 2)$ und $D(0 \mid 
 \item Wie gross ist der Winkel $\beta$ bei der Ecke $B$? Zeig es mit dem Skalarprodukt der beiden Vektoren, die zu diesem Winkel gehören.
 \end{enumerate}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.39\linewidth}\vspace{0pt}\centering
+\begin{minipage}[t]{0.39\linewidth}\vspace{-8pt}\centering
 \begin{tikzpicture}[scale=0.5]
   \draw[lplinie,very thin] (-3,0) grid (7,8);
   \draw[lpgrau,->] (-3,0) -- (7.4,0) node[right] {\scriptsize $x$};
@@ -142,14 +142,32 @@ Vom Parallelogramm $ABCD$ kennst du $A(-2 \mid 1)$, $B(4 \mid 2)$ und $D(0 \mid 
 \end{lpaufgabe}
 
 \begin{lpaufgabe}{G6}{Quader im Koordinatensystem}{4 P}
+\begin{minipage}[t]{0.66\linewidth}\vspace{-8pt}
 Ein Quader $ABCDEFGH$ hat die Ecken $A(0 \mid 0 \mid 0)$, $B(4 \mid 0 \mid 0)$, $D(0 \mid 8 \mid 0)$ und $E(0 \mid 0 \mid 1)$;
 $G$ liegt $A$ räumlich gegenüber.
-\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt]
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=0pt]
 \item Gib $G$ und den Vektor $\vv{AG}$ an und berechne die Länge der Raumdiagonale $AG$.
 \item Berechne mit dem Skalarprodukt den Winkel $\varphi$ zwischen der Raumdiagonale $AG$ und der Kante $AD$.
 \item Zeig mit dem Skalarprodukt, dass das Dreieck $ADG$ bei $D$ einen rechten Winkel hat.
 \item Kontrolliere $\varphi$ auf einem zweiten Weg: im rechtwinkligen Dreieck $ADG$, ohne Skalarprodukt.
 \end{enumerate}
-\lpplatz{9}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\linewidth}\vspace{-8pt}\centering
+% Schrägbild: x nach vorn links, y nach rechts, z nach oben; an A verdeckte Kanten gestrichelt. Kein Dreieck, kein Winkel (das ist die Aufgabe).
+\begin{tikzpicture}[x={(-0.25cm,-0.21cm)},y={(0.4cm,0cm)},z={(0cm,0.62cm)}]
+  \draw[lpgrau,->] (4,0,0) -- (5.8,0,0) node[below left,inner sep=1pt] {\scriptsize $x$};
+  \draw[lpgrau,->] (0,8,0) -- (0,8.9,0) node[right,inner sep=2pt] {\scriptsize $y$};
+  \draw[lpgrau,->] (0,0,1) -- (0,0,2.6) node[above,inner sep=2pt] {\scriptsize $z$};
+  \draw[thin,dashed] (0,0,0) -- (4,0,0) (0,0,0) -- (0,8,0) (0,0,0) -- (0,0,1);
+  \draw[lpblau,thick] (0,0,0) -- (4,8,1);
+  \draw[thin] (4,0,0) -- (4,8,0) -- (4,8,1) -- (4,0,1) -- cycle (4,8,0) -- (0,8,0) -- (0,8,1) -- (4,8,1) (0,8,1) -- (0,0,1) -- (4,0,1);
+  \foreach \p in {(0,0,0),(4,0,0),(4,8,0),(0,8,0),(0,0,1),(4,0,1),(4,8,1),(0,8,1)} \fill \p circle (1.4pt);
+  \node[above right,inner sep=2pt] at (0,0,0) {\small $A$}; \node[below,inner sep=4pt] at (4,0,0) {\small $B$};
+  \node[below,inner sep=4pt] at (4,8,0) {\small $C$}; \node[below right,inner sep=2pt] at (0,8,0) {\small $D$};
+  \node[above left,inner sep=2pt] at (0,0,1) {\small $E$}; \node[left,inner sep=4pt] at (4,0,1) {\small $F$};
+  \node[below right,inner sep=2pt] at (4,8,1) {\small $G$}; \node[above,inner sep=4pt] at (0,8,1) {\small $H$};
+\end{tikzpicture}
+\end{minipage}
+\lpplatz{8}
 \end{lpaufgabe}
 \end{document}

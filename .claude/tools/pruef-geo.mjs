@@ -37,7 +37,7 @@ for (const id of ids){
           if (!rueck.classList.contains('falsch') || ok()) log.push('A' + (i + 1) + ' falsche Linie ' + k + ' ohne Rückmeldung'); });
         fig.querySelector('.kandidat[data-id="' + a.wahl.richtig + '"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
       } else if (a.frage){
-        const inp = [...fig.querySelectorAll('.g-eingabe input')];
+        const inp = [...fig.querySelectorAll('.g-eingabe input, .g-eingabe select')];
         a.frage.forEach((f, j) => (f.fehler || []).forEach(fe => { inp.forEach((x, q) => x.value = q === j ? fe[0] : a.frage[q].soll);
           fig.querySelector('.g-pruefen').click(); if (!rueck.classList.contains('falsch') || ok()) log.push('A' + (i + 1) + ' Fehler ' + fe[0] + ' → ' + rueck.textContent.slice(0, 60)); }));
         inp.forEach((x, q) => x.value = String(a.frage[q].soll)); fig.querySelector('.g-pruefen').click();

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Zahlenbrüche: die Tastenfolge, Taste für Taste</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zahlenbrüche: die Tastenfolge, Taste für Taste</title><style>
 @import url("../schriften.css");
 :root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -116,7 +116,7 @@ body.render #ui{display:none}
 <div class="l graf" data-at="46.50" data-out="55.00" data-anim="fade" style="left:680px;top:190px"><svg width="660" height="258" viewBox="0 0 660 258"><rect x="0" y="0" width="660" height="258" fill="#f8f6f1"/><rect x="0" y="0" width="660" height="185" rx="14" fill="#2b2b2b"/><rect x="18" y="16" width="624" height="153" rx="5" fill="#c9d4c4"/><text x="30.0" y="76.1" font-family="monospace" font-size="63.8" fill="#1c1a17" xml:space="preserve">-8+3</text><text x="555.0" y="145.5" font-family="monospace" font-size="63.8" fill="#1c1a17" xml:space="preserve">-5</text><rect x="300.0" y="196.8" width="60.0" height="54" rx="10" fill="#1c1a17" stroke="#1c1a17" stroke-width="2.5" /><text x="330.0" y="232.8" font-family="monospace" font-size="26" text-anchor="middle" font-weight="600" fill="#f8f6f1" >=</text></svg></div>
 <div class="l hand" data-at="51.00" data-out="55.00" data-anim="rise" style="left:680px;top:520px;font-size:50px;color:var(--rot)">In der Anzeige steht ein Minus — welche Taste es erzeugt hat, sieht man ihm nicht an.</div>
 <div class="l m mitte mitte" data-at="55.40" data-out="66.86" data-anim="pop" style="left:0px;right:0px;text-align:center;top:205px;font-size:72px;font-weight:600">Drei Anschläge, die zählen</div>
-<div class="l sans mitte" data-at="57.10" data-out="66.86" data-anim="rise" style="left:0px;right:0px;text-align:center;top:385px;font-size:48px"><div class="lz"><span class="ln">1</span>\(\times\) und \(\div\) rechnet er zuerst — von selbst</div><div class="lz"><span class="ln">2</span>\((\) und \()\) setzt du, wenn es anders sein soll</div><div class="lz"><span class="ln">3</span>\((-)\) macht negativ, \(-\) rechnet</div></div>
+<div class="l sans mitte" data-at="57.10" data-out="66.86" data-anim="rise" style="left:0px;right:0px;text-align:center;top:385px;font-size:48px;width:fit-content;max-width:1660px;margin:0 auto;text-align:left"><div class="lz"><span class="ln">1</span>\(\times\) und \(\div\) rechnet er zuerst — von selbst</div><div class="lz"><span class="ln">2</span>\((\) und \()\) setzt du, wenn es anders sein soll</div><div class="lz"><span class="ln">3</span>\((-)\) macht negativ, \(-\) rechnet</div></div>
 <div class="l hand mitte" data-at="58.80" data-out="66.86" data-anim="rise" style="left:0px;right:0px;text-align:center;top:675px;font-size:48px;color:var(--rot)">Nachgebaut ist die Anzeige, nicht das Tastenfeld — wo eine Taste liegt, zeigt das Gerät.</div>
 </div></div>
 <audio id="ton" preload="auto" src="ton/g1-2-ti30x-tastenfolge.mp3"></audio>
@@ -148,6 +148,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {
+  if (el.hasAttribute('aria-hidden') !== aus) { if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }
+};
 function seek(t)  {
   for (const L of layers) {
     const pi = ease(cl((t - L.at) / IN));
@@ -158,11 +163,13 @@ function seek(t)  {
     else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }
   for (const Z of zteile) {
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }

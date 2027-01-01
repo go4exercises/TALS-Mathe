@@ -96,6 +96,10 @@ PDFs:
   (`@gleich`, `@also` …), nicht an festen Sekunden. Der Bildtext einer Frage muss ohne Ton verständlich sein und
   dasselbe fragen wie der Ton; eine Rückmeldung greift nie auf Stoff eines späteren Kapitels vor. Fragetext und Antworten kurz halten;
   die Lage des Fragekastens misst `node .claude/tools/pruef-fragen.mjs --kasten <clip>`.
+- **Massstab der Simulationen 1 und 3:** `massstab(voll, r)` zeichnet kleine Kugeln vergrössert (bei r = 2 gut das
+  Doppelte), sonst liegen die Beschriftungen aufeinander. Grosse Kugeln bleiben im Bild grösser. Abstände
+  neben dem Körper darum in Bildpunkten (`14 / K`), nicht in cm. `ruhig(formel)` hält die Live-Zeile auf ihrer grössten
+  Höhe, `satz()` hält Satzzeichen bei der Formel davor.
 - **Farben:** Blau = Kugel und Radius \(r\), Orange = Schnittkreis und sein Radius \(a\), Grün = Höhe \(h\), Rot =
   Fehler und Flächen, die innen liegen. Der Mantel des Zylinders in Simulation 2 ist darum neutral.
 - **Sperrliste:** Die Übungen nennen ihre Aufgabe als Schlüssel (`kugel:r`, `halb:r`, `arch:r`, `schnitt:r,d`,

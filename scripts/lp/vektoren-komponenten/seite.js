@@ -34,7 +34,7 @@
 
   /* ---------- LaTeX-Bausteine ---------- */
   function tz(n){ return isFinite(n) ? String(runde(n, 4)) : String(n); }
-  function t2(n){ return String(runde(n, 2)); }
+  function t2(n){ var r = runde(n, 2); return gl(n, r) ? String(r) : r.toFixed(2); }      // gerundet: zwei Dezimalen mit Endnull («≈ −7.00»)
   function spalte(v, f){ return '\\begin{pmatrix} ' + v.map(f || tz).join(' \\\\ ') + ' \\end{pmatrix}'; }
   function punkt(v){ return '(' + v.map(tz).join(' \\mid ') + ')'; }
   function kl(n){ return n < 0 ? '(' + tz(n) + ')' : tz(n); }
@@ -204,6 +204,8 @@
   function anzeige(r, k, s){ r[k].dataset.eigen = '1'; r[k].parentNode.querySelector('.sl-val').textContent = s; }
   /* Live-Formel: nur neu setzen, wenn sich der Inhalt ändert */
   function formel(fig, html){
+    /* Zustand der Schalter als Klasse an der Figur (an-ev, an-su …): Danach richtet das CSS die Höhe der Formelzeile. */
+    fig.querySelectorAll('input[data-s]').forEach(function(c){ fig.classList.toggle('an-' + c.dataset.s, c.checked); });
     var f = rolle(fig, 'formel'); if (!f || f.__html === html) return;
     f.__html = html; f.innerHTML = html; setzen(f);
     /* Die Anzeige wächst, aber schrumpft nicht: Bricht die Zeile am Handy einmal um, bleibt der Platz stehen —
@@ -581,6 +583,7 @@
       if (pruefen) pruefen();
     }
     function stelle(a_, b_, c_){ a = a_; b = b_; c = c_; }
+    var wege = {};      // Aufgabe 6: die gefundenen Einstellungen «s|t»
     function auf(a_, b_, c_, zusatz, aufl){
       return { text: 'Bau ' + sp('tx-gruen', '\\(' + VC + ' = ' + S(c_[0], c_[1]) + '\\)') + ' aus ' + sp('tx-blau', '\\(' + VA + ' = ' + S(a_[0], a_[1]) + '\\)') + ' und ' + sp('tx-orange', '\\(' + VB + ' = ' + S(b_[0], b_[1]) + '\\)') + ': Stell \\(s\\) und \\(t\\) so ein, dass die Kette \\(s \\cdot ' + VA + ' + t \\cdot ' + VB + '\\) an der Spitze von \\(' + VC + '\\) endet.' + (zusatz || ''),
         setup: function(){ stelle(a_, b_, c_); },
@@ -593,7 +596,12 @@
       auf([2, -1], [1, 2], [-3, 4], ' Schalte die Hilfslinien ein, wenn du nicht weiterkommst.', '\\(s = -2,\\ t = 1\\): Ein negativer Faktor heisst rückwärts gehen. Die Parallelen durch die Spitze von \\(' + VC + '\\) zeigen, wie weit.'),
       auf([2, 2], [-2, 1], [4, 1], '', '\\(s = 1,\\ t = -1\\).'),
       auf([4, 2], [-2, 2], [3, 6], ' Diesmal sind die Faktoren keine ganzen Zahlen.', '\\(s = 1.5,\\ t = 1.5\\). Solche Werte errät man schlecht — gerechnet wird mit zwei Gleichungen: \\(4s - 2t = 3\\) und \\(2s + 2t = 6\\).'),
-      auf([2, -1], [1, 3], [-5, 2.5], '', '\\(s = -2.5,\\ t = 0\\): \\(' + VC + '\\) ist ein Vielfaches von \\(' + VA + '\\) allein, also kollinear zu \\(' + VA + '\\). Die Richtung \\(' + VB + '\\) wird nicht gebraucht.')
+      auf([2, -1], [1, 3], [-5, 2.5], '', '\\(s = -2.5,\\ t = 0\\): \\(' + VC + '\\) ist ein Vielfaches von \\(' + VA + '\\) allein, also kollinear zu \\(' + VA + '\\). Die Richtung \\(' + VB + '\\) wird nicht gebraucht.'),
+      /* kollineare Richtungen: unendlich viele Zerlegungen oder keine */
+      { text: 'Jetzt ist ' + sp('tx-orange', '\\(' + VB + ' = ' + S(2, 4) + '\\)') + ' kollinear zu ' + sp('tx-blau', '\\(' + VA + ' = ' + S(1, 2) + '\\)') + '. Finde <b>zwei verschiedene</b> Einstellungen von \\(s\\) und \\(t\\), bei denen die Kette an der Spitze von ' + sp('tx-gruen', '\\(' + VC + ' = ' + S(-1, -2) + '\\)') + ' endet. Könnte die Kette auch neben der Geraden enden?',
+        setup: function(){ stelle([1, 2], [2, 4], [-1, -2]); Object.keys(wege).forEach(function(k){ delete wege[k]; }); },
+        ok: function(s){ if (vgl(s.e, [-1, -2])) wege[z(s.s) + '|' + z(s.t)] = true; return Object.keys(wege).length >= 2; },
+        aufl: 'Zum Beispiel \\(s = -1,\\ t = 0\\) oder \\(s = 1,\\ t = -1\\): Jedes \\(' + VB + '\\) mehr ersetzt zwei \\(' + VA + '\\), es gibt unendlich viele Zerlegungen. Neben die Gerade kommt die Kette nie. Läge \\(' + VC + '\\) dort, gäbe es keine.' }
     ], sim);
     zeichnen();
   })();

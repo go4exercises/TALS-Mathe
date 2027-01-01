@@ -48,11 +48,11 @@ kopf = kopf.rstrip('\n') + '\n\n'
 i = alt.index('<script>\n  window.MathJax')
 j = min(k for k in (alt.find('<script>\n/* Leitprogramm Raumgeometrie-Grundlagen —'), alt.find(MARKE_JS)) if k > 0)
 basis = alt[i:j]
-# Footer erzeugt scripts/build-seo.py: hier nur leere FUSS-Marken; nach der Freischaltung `python3 scripts/build-seo.py`.
+# Footer erzeugt scripts/build-seo.py: Beim ersten Lauf stehen hier leere FUSS-Marken, ein vorhandener Footer bleibt.
 fuss = alt[alt.index('<!-- FUSS:ANFANG'):] if '<!-- FUSS:ANFANG' in alt else alt[alt.index('<footer class="site-footer">'):]
 fuss = re.sub(r'<!-- FUSS:ANFANG.*?<!-- FUSS:ENDE -->|<footer class="site-footer">.*?</footer>',
               lambda _: '<!-- FUSS:ANFANG — generiert von scripts/build-seo.py, nicht von Hand ändern -->\n<!-- FUSS:ENDE -->',
-              fuss, count=1, flags=re.S)
+              fuss, count=1, flags=re.S) if not os.path.exists(ZIEL) else fuss
 
 CSS = open(SP + 'seite.css').read()
 
@@ -419,7 +419,7 @@ k3 = kapitel(3, 'punktprobe', 'Punktprobe', 45,
              r'Du prüfst mit der Punktprobe, ob ein Punkt in einer Ebene liegt: Zwei Gleichungen bestimmen \(s\) und \(t\), die dritte ist der Test. Du bestimmst eine fehlende Koordinate so, dass ein Punkt in der Ebene liegt.',
              ('s4-3d-lp-punktprobe', 'Punktprobe: liegt der Punkt in der Ebene?'), sim3, ('s4-3d-lp-kontrolle-punktprobe', 'Kontrollfragen zur Punktprobe'),
              fest3, [uebung('punktprobe', 'Punktprobe'), uebung('komponente', 'Fehlende Koordinate')],
-             auf3, f'<a href="{TS}#typen">Themenseite 4.3d, Beispiel 1 (Punktprobe)</a> und <a href="{TS}#aufgaben">Aufgaben A1, A3</a>', komp='K2 Punktprobe')
+             auf3, f'<a href="{TS}#definition">Themenseite 4.3d, Punktprobe und Beispiel 1</a> und <a href="{TS}#aufgaben">Aufgabe A3 a bis c</a>', komp='K2 Punktprobe')
 
 # ------------------------------------------------------------------ Kapitel 4 · Gerade trifft Ebene
 sim4 = bereich(4, 'Ebene im Raumbild und eine dunkle Gerade g, die sich mit zwei Reglern schwenken und heben lässt; der grüne Durchstosspunkt D wandert mit',
@@ -480,7 +480,7 @@ k4 = kapitel(4, 'durchstoss', 'Gerade trifft Ebene', 75,
              r'Du berechnest den Durchstosspunkt einer Geraden durch eine Ebene mit einem Gleichungssystem für \(r\), \(s\) und \(t\), erkennst am Ergebnis die Sonderfälle (echt parallel, Gerade in der Ebene) und beschreibst, wie zwei Ebenen zueinander liegen.',
              ('s4-3d-lp-durchstoss', 'Gerade trifft Ebene'), sim4, ('s4-3d-lp-kontrolle-durchstoss', 'Kontrollfragen zum Durchstosspunkt'),
              fest4, [uebung('durchstoss', 'Durchstosspunkt berechnen'), uebung('lage-ge', 'Lage von Gerade und Ebene'), uebung('lage-ee', 'Lage zweier Ebenen')],
-             auf4, f'<a href="{TS}#typen">Themenseite 4.3d, Beispiel 2 (Durchstosspunkt)</a>, <a href="{TS}#theorie">Lagen im Überblick</a> und die <a href="{TS}#anim-pultdach-schraegbild">Animation «Pultdach im Schrägbild»</a>', komp='K3, K4 Durchstosspunkt und Lagen')
+             auf4, f'<a href="{TS}#darstellungen">Themenseite 4.3d, Beispiel 2 (Durchstosspunkt)</a>, <a href="{TS}#typen">Lagen im Überblick</a> und die <a href="{TS}#anim-pultdach-schraegbild">Animation «Pultdach im Schrägbild»</a>; <a href="{TS}#aufgaben">Aufgaben A3 d und A6</a>', komp='K3, K4 Durchstosspunkt und Lagen')
 
 # ------------------------------------------------------------------ Kapitel 5 · Flächen modellieren
 sim5 = bereich(5, 'Haus mit Pultdach im Raumbild; ein Grundrisspunkt G lässt sich mit zwei Reglern verschieben, eine gestrichelte Senkrechte führt von G zum grünen Dachpunkt P; ein dritter Regler hebt die Hinterkante des Dachs',
@@ -552,12 +552,13 @@ k5 = kapitel(5, 'modellieren', 'Flächen modellieren', 55,
              r'Du beschreibst eine ebene Fläche aus Technik und Architektur — ein Dach, eine Rampe — mit einer Parametergleichung und ihrem Bereich, legst dazu Koordinatensystem und Einheit fest, berechnest die Höhe der Fläche über einem Grundrisspunkt und prüfst, ob eine schräge Gerade die Fläche trifft.',
              ('s4-3d-lp-modellieren', 'Flächen modellieren: das Flugdach'), sim5, ('s4-3d-lp-kontrolle-modellieren', 'Kontrollfragen zum Modellieren'),
              fest5, [uebung('dachhoehe', 'Höhe über dem Grundriss'), uebung('unter-dach', 'Auf dem Dach oder daneben?'), uebung('schraeg', 'Schräge Gerade trifft die Fläche')],
-             auf5, f'<a href="{TS}#einstieg">Themenseite 4.3d, Einstieg (Pultdach)</a>, <a href="{TS}#anim-dachflaeche">Animation «Dachfläche»</a> und <a href="{TS}#aufgaben">Aufgaben A4 bis A6</a>', komp='K5 modellieren')
+             auf5, f'<a href="{TS}#einstieg">Themenseite 4.3d, Einstieg (Pultdach)</a>, <a href="{TS}#anim-dachflaeche">Animation «Dachfläche»</a> und <a href="{TS}#aufgaben">Aufgaben A4 und A5</a>', komp='K5 modellieren')
 
 # ------------------------------------------------------------------ Gesamttest
 PDF = '../downloads/leitprogramme/ebenen-im-raum/'
 gt = f'''
     <section class="kap" id="gesamttest">
+      <div id="gemischt"></div><script src="gemischt.js"></script>
       <div class="gesamt">
         <div class="gesamt-kopf">
           <div class="kap-meta"><span class="marker">Abschluss</span><span class="abz abz-sf">SP 4.3d · Kapitel 1–5</span><span class="zeit">≈ 45 min · 26 Punkte</span></div>
@@ -588,7 +589,7 @@ gt = f'''
     <section class="kap" id="weiter">
       <h2 id="weiter-titel">Weiter</h2>
       <p>Mit den Ebenen endet die Vektorgeometrie dieses Lehrmittels. Zum Wiederholen der ganzen Reihe: <a href="{LP_A}">Vektoren: Begriff und Komponenten</a> (4.3a), <a href="{LP_B}">Skalarprodukt</a> (4.3b), <a href="{LP_C}">Geraden im Raum</a> (4.3c).</p>
-      <p>Nicht in diesem Leitprogramm: die Normalenform und die Koordinatenform der Ebene, das Vektorprodukt, der Abstand eines Punkts von einer Ebene, der Winkel zwischen Gerade und Ebene in Koordinaten und die Berechnung der Schnittgeraden zweier Ebenen. Zum Weiterüben: die Vertiefungsaufgabe <a href="{TS}#aufgaben">A7</a> der Themenseite (eine Drohne durchstösst das Dach schräg) — sie verbindet Kapitel 4 und 5. Die <a href="{TS}#theorie">Themenseite 4.3d</a> nennt die Normalenform als Ausblick, und ihr Clip zeigt sie bereits; verlangt ist sie hier nicht.</p>
+      <p>Nicht in diesem Leitprogramm: die Normalenform und die Koordinatenform der Ebene, das Vektorprodukt, der Abstand eines Punkts von einer Ebene, der Winkel zwischen Gerade und Ebene in Koordinaten und die Berechnung der Schnittgeraden zweier Ebenen. Zum Weiterüben: die Vertiefungsaufgabe <a href="{TS}#aufgaben">A7 a und b</a> der Themenseite (eine Drohne trifft schräg auf das Dach) — sie verbindet Kapitel 4 und 5. Auf der Themenseite 4.3d findest du den <a href="{TS}#normalenvektor">Normalenvektor</a> mit der Normalenform als Ausblick und den Winkel am Boden bei den <a href="{TS}#koordinatenebene">Koordinatenebenen</a>; verlangt ist das hier nicht.</p>
     </section>'''
 
 oben = '''<div id="nav-root"></div>

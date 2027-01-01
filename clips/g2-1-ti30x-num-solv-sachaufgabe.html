@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Gleichungen verstehen: vom Ansatz direkt zur Lösung</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gleichungen verstehen: vom Ansatz direkt zur Lösung</title><style>
 @import url("../schriften.css");
 :root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -108,7 +108,7 @@ body.render #ui{display:none}
 <div class="l graf" data-at="71.86" data-out="89.97" data-anim="fade" style="left:680px;top:340px"><svg width="820" height="295" viewBox="0 0 820 295"><rect x="0" y="0" width="820" height="295" fill="#f8f6f1"/><rect x="0" y="0" width="820" height="222" rx="14" fill="#2b2b2b"/><rect x="18" y="16" width="784" height="190" rx="5" fill="#c9d4c4"/><text x="30.0" y="90.5" font-family="monospace" font-size="80.8" fill="#1c1a17" xml:space="preserve">x=47.64705882</text><text x="30.0" y="178.4" font-family="monospace" font-size="80.8" fill="#1c1a17" xml:space="preserve">LEFT-RIGHT=0</text><rect x="202.0" y="233.8" width="64.0" height="54" rx="10" fill="rgba(255,255,255,.70)" stroke="#1c1a17" stroke-width="2" stroke-opacity=".45"/><text x="234.0" y="269.8" font-family="monospace" font-size="26" text-anchor="middle" font-weight="600" fill="#1c1a17" fill-opacity=".5">15</text><rect x="275.0" y="233.8" width="121.0" height="54" rx="10" fill="rgba(255,255,255,.70)" stroke="#1c1a17" stroke-width="2" stroke-opacity=".45"/><text x="335.5" y="269.8" font-family="monospace" font-size="20" text-anchor="middle" font-weight="600" fill="#1c1a17" fill-opacity=".5">enter</text><rect x="405.0" y="233.8" width="83.0" height="54" rx="10" fill="rgba(255,255,255,.70)" stroke="#1c1a17" stroke-width="2" stroke-opacity=".45"/><text x="446.5" y="269.8" font-family="monospace" font-size="26" text-anchor="middle" font-weight="600" fill="#1c1a17" fill-opacity=".5">200</text><rect x="497.0" y="233.8" width="121.0" height="54" rx="10" fill="#1c1a17" stroke="#1c1a17" stroke-width="2.5" /><text x="557.5" y="269.8" font-family="monospace" font-size="20" text-anchor="middle" font-weight="600" fill="#f8f6f1" >enter</text></svg></div>
 <div class="l hand" data-at="73.26" data-out="89.97" data-anim="rise" style="left:680px;top:760px;font-size:46px;color:var(--gruen)">Probe: \(2.1 \cdot 32.65 = 68.6\) und \(0.45 \cdot 152.35 = 68.6\) — beide Seiten geben dasselbe.</div>
 <div class="l m mitte mitte" data-at="90.37" data-out="104.35" data-anim="pop" style="left:0px;right:0px;text-align:center;top:180px;font-size:58px;font-weight:600">Der Ansatz kommt aus der Sache — der Startwert auch</div>
-<div class="l sans mitte" data-at="92.07" data-out="104.35" data-anim="rise" style="left:0px;right:0px;text-align:center;top:355px;font-size:46px"><div class="lz"><span class="ln">1</span>aufstellen kann nur, wer die Sache versteht</div><div class="lz"><span class="ln">2</span>Startwert und Grenzen kommen aus dem Sachzusammenhang</div><div class="lz"><span class="ln">3</span>am Schluss die Probe: beide Seiten gleich?</div></div>
+<div class="l sans mitte" data-at="92.07" data-out="104.35" data-anim="rise" style="left:0px;right:0px;text-align:center;top:355px;font-size:46px;width:fit-content;max-width:1660px;margin:0 auto;text-align:left"><div class="lz"><span class="ln">1</span>aufstellen kann nur, wer die Sache versteht</div><div class="lz"><span class="ln">2</span>Startwert und Grenzen kommen aus dem Sachzusammenhang</div><div class="lz"><span class="ln">3</span>am Schluss die Probe: beide Seiten gleich?</div></div>
 <div class="l hand mitte" data-at="93.77" data-out="104.35" data-anim="rise" style="left:0px;right:0px;text-align:center;top:645px;font-size:48px;color:var(--rot)">Umgekehrt heisst das: Eine Gleichung, die du nicht aufstellen kannst, löst dir auch der Rechner nicht.</div>
 <div class="l m mitte mitte" data-at="104.75" data-out="110.45" data-anim="pop" style="left:0px;right:0px;text-align:center;top:250px;font-size:56px;font-weight:600">Was gleich ist, schreibst du hin. Auflösen darf der Rechner.</div>
 <div class="l hand mitte" data-at="106.45" data-out="110.45" data-anim="rise" style="left:0px;right:0px;text-align:center;top:490px;font-size:48px;color:var(--gruen)">Startwert immer aus der Sache holen — eine Mischtemperatur liegt zwischen den beiden Anfangstemperaturen.</div>
@@ -142,6 +142,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {
+  if (el.hasAttribute('aria-hidden') !== aus) { if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }
+};
 function seek(t)  {
   for (const L of layers) {
     const pi = ease(cl((t - L.at) / IN));
@@ -152,11 +157,13 @@ function seek(t)  {
     else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }
   for (const Z of zteile) {
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }

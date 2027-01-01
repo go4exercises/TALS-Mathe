@@ -89,6 +89,9 @@ Latin-1 ausgibt («Underfull \hbox … Stützdreieck»). Dann den Absatz umformu
 - **Raumbild:** Parallelprojektion, x nach rechts, y nach hinten, z nach oben. `spitz(G, h, q, z0)` gibt Pyramide
   (q = 0), Stumpf (0 < q < 1) oder Prisma; der Kegel ist eine Pyramide mit vielen Ecken und geglättetem Mantel.
   Dieselbe Rechnung steht in `raum.py` und in `teile/1-kern.js` — wer eine ändert, ändert beide.
+- **Kleine Körper (Simulationen 1, 3, 5):** `gross(punkte, k)` vergrössert den Massstab, bis der Körper mindestens `MINB`
+  Bildpunkte breit oder hoch ist; sonst liegen die Beschriftungen aufeinander. In Simulation 2 werden die Striche der Schichten mit
+  ihrer Zahl dünner. In `clips.py` steht das «h» mit `hlinie()` in der Mitte der Höhenlinie.
 - **Kegelmantel abrollen:** Der Mantel ist ein Fächer aus 48 Dreiecken; jeder Zwischenstand dreht die Dreiecke um
   ihre Mantellinie in die Ebene (Clip: `rollstand`/`abrollen` mit dem Umriss in Polarkoordinaten; Simulation 3:
   Regler «abrollen»). Der Sektorwinkel ist α = r/m · 360°; mit dem Öffnungswinkel w (an der Spitze des Kegels)

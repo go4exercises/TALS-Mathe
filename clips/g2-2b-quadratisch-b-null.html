@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><title>Quadratische Gleichungen: rein quadratisch, wenn b = 0</title><style>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quadratische Gleichungen: rein quadratisch, wenn b = 0</title><style>
 @import url("../schriften.css");
 :root{--papier:#f8f6f1;--tinte:#1c1a17;--blau:#1a4f8a;--rot:#9b1c1c;--gruen:#1f6b3a;--gold:#b85c00;--f1:#1a4f8a;--f1w:#ddeaf8;--f2:#b85c00;--f2w:#fdefd8;--f3:#1f6b3a;--f3w:#d8f0e2;--f4:#9b1c1c;--f4w:#fde8e8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -104,7 +104,7 @@ body.render #ui{display:none}
 <div class="l hand mitte" data-at="30.81" data-out="41.39" data-anim="rise" style="left:0px;right:0px;text-align:center;top:580px;font-size:52px;color:var(--rot)">Der Funktionswert √9 ist 3 — die Gleichung x² = 9 hat trotzdem zwei Lösungen.</div>
 <div class="l hand mitte" data-at="32.51" data-out="41.39" data-anim="rise" style="left:0px;right:0px;text-align:center;top:730px;font-size:52px;color:var(--blau)">Wer das ± vergisst, verliert die halbe Lösungsmenge.</div>
 <div class="l m mitte mitte" data-at="41.79" data-out="56.42" data-anim="pop" style="left:0px;right:0px;text-align:center;top:180px;font-size:70px;font-weight:600">Was rechts steht, entscheidet</div>
-<div class="l sans mitte" data-at="43.49" data-out="56.42" data-anim="rise" style="left:0px;right:0px;text-align:center;top:355px;font-size:48px"><div class="lz"><span class="ln">1</span>\(x^2 = 9\) \(\longrightarrow\) zwei Lösungen \(\pm 3\)</div><div class="lz"><span class="ln">2</span>\(x^2 = 0\) \(\longrightarrow\) eine Lösung \(x = 0\)</div><div class="lz"><span class="ln">3</span>\(x^2 = -9\) \(\longrightarrow\) keine reelle Lösung</div></div>
+<div class="l sans mitte" data-at="43.49" data-out="56.42" data-anim="rise" style="left:0px;right:0px;text-align:center;top:355px;font-size:48px;width:fit-content;max-width:1660px;margin:0 auto;text-align:left"><div class="lz"><span class="ln">1</span>\(x^2 = 9\) \(\longrightarrow\) zwei Lösungen \(\pm 3\)</div><div class="lz"><span class="ln">2</span>\(x^2 = 0\) \(\longrightarrow\) eine Lösung \(x = 0\)</div><div class="lz"><span class="ln">3</span>\(x^2 = -9\) \(\longrightarrow\) keine reelle Lösung</div></div>
 <div class="l hand mitte" data-at="45.19" data-out="56.42" data-anim="rise" style="left:0px;right:0px;text-align:center;top:645px;font-size:52px;color:var(--blau)">Ein Quadrat ist nie negativ — darum bleibt der letzte Fall leer.</div>
 <div class="l m mitte mitte" data-at="56.82" data-out="64.68" data-anim="pop" style="left:0px;right:0px;text-align:center;top:230px;font-size:78px;font-weight:600">Ohne Formel zum Ziel</div>
 <div class="l m huelle mitte" data-at="58.52" data-out="64.68" data-anim="pop" style="left:0px;right:0px;text-align:center;top:420px;font-size:46px;font-weight:600"><span class="box row boxg"><span>\(ax^2 + c = 0 \;\longrightarrow\; x^2 = -\dfrac{c}{a} \;\longrightarrow\; x = \pm\sqrt{-\dfrac{c}{a}}\)</span></span></div>
@@ -139,6 +139,11 @@ const zteile = [...document.querySelectorAll('g.zt')].map(el => ({
   out: el.dataset.aus ? parseFloat(el.dataset.aus) : Infinity }));
 const ease = p => 1 - Math.pow(1 - p, 3);
 const cl = p => p < 0 ? 0 : p > 1 ? 1 : p;
+// Was gerade unsichtbar ist, liest auch ein Bildschirmleser nicht vor (seit 01.01.2027). aria-hidden statt
+// visibility: So bleibt am Bild jeder Pixel, wie er war.
+const stumm = (el, aus) => {
+  if (el.hasAttribute('aria-hidden') !== aus) { if (aus) el.setAttribute('aria-hidden', 'true'); else el.removeAttribute('aria-hidden'); }
+};
 function seek(t)  {
   for (const L of layers) {
     const pi = ease(cl((t - L.at) / IN));
@@ -149,11 +154,13 @@ function seek(t)  {
     else if (L.anim === 'wipe') { tr = 'scaleX(' + pi + ')'; o = (t >= L.at ? 1 : 0) * (1 - po); }
     if (L.dim && !(t >= L.dim[0] && t < L.dim[1])) o *= 0.34;
     L.el.style.transform = tr; L.el.style.opacity = o;
+    stumm(L.el, o <= 0);
   }
   for (const Z of zteile) {
     const pi = Z.at === -Infinity ? 1 : ease(cl((t - Z.at) / IN));
     const po = Z.out === Infinity ? 0 : ease(cl((t - Z.out) / OUT));
     Z.el.style.opacity = pi * (1 - po);
+    stumm(Z.el, pi * (1 - po) <= 0);
   }
   for (const F of fbilder) F.el.style.display = t >= F.von && t < F.bis ? '' : 'none';
 }

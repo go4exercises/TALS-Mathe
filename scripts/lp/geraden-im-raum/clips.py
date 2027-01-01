@@ -372,7 +372,7 @@ def clip(name, folge, titel_, kurz, schlag, szenen, fragen=None, art='Einfuehrun
     d = {'titel': titel_, 'dateiname': dname, 'kurzbeschrieb': kurz,
          'schlagworte': schlag, 'themenbereich': 'Vektorgeometrie · Geraden',
          'fach': 'Schwerpunktfach', 'lerngebiet': '4 · Stereometrie und Vektorgeometrie',
-         'lektion': ['s4-3c'], 'stufe': ['BM1', 'BM2'], 'datum': '2026-12-27',
+         'lektion': ['s4-3c'], 'stufe': ['BM1', 'BM2'], 'datum': '2027-01-01' if name in NEU_2027 else '2026-12-27',
          'theme': 'begreifbar-schlicht', 'latex': True, 'reihe': 'Geraden sehen', 'folge': folge,
          'nachlauf': 2.6, 'probe': True,
          '_probe': '%s des Leitprogramms geraden-im-raum; gehoert dorthin, nicht in die Clip-Bibliothek.' % art,
@@ -399,6 +399,14 @@ def G3(name, A, u, par='t'):
     return r'%s\colon\ \vec{r} = %s + %s%s' % (name, p3(*A), par, p3(*u))
 
 
+def GF(name, A, u, par='t'):
+    """Gleichung in den Farben der Seite: g blau (h Tinte), der Summand mit Parameter und Richtungsvektor orange."""
+    vek = b2 if len(A) == 2 else p3
+    kopf = r'%s\colon\ \vec{r} = %s' % (name, vek(*A))
+    return (r'\fa{%s}' % kopf if name == 'g' else kopf) + r' + \fb{%s%s}' % (par, vek(*u))
+
+
+NEU_2027 = ('kontrolle-fahrplan', 'punktprobe', 'kontrolle-punktprobe', 'lage', 'schnittwinkel', 'lot')      # Ton oder Bild am 01.01.2027 geändert
 FALSCH = 'Nicht ganz. Schau die Auflösung an.'
 
 # ════════════════════════════════════════════════ Kapitel 1 · Einführung: die Gerade als Fahrplan
@@ -501,8 +509,8 @@ clip('kontrolle-fahrplan', 2, 'Geraden sehen: Kontrollfragen zur Parametergleich
             f(G2('g', (2, -1), (-1, 3)), 290, 46, ein=0.05),
             kette(r't = 2\colon\quad ' + b2(r'2 + 2 \cdot (-1)', r'-1 + 2 \cdot 3'), r' = \fc{' + b2(0, 5) + '}', 480, 44, 1.0, '@gibt#2'),
             graf(WK1, GER(WK1, (2, -1), (-1, 3), 1, 5), PKT((2, -1), 5, 0.18), VEK((2, -1), (-1, 3)),
-                 mit(VEK((1, 2), (-1, 3)), ein='@Zweite#2'),
-                 mit(lauf((2, -1), (-1, 3), [[1.0, 0], [1.4, 0], ['@Erste+1.6', 1], ['@Zweite#2', 1], ['@Zweite#2+1.6', 2]]), ein=1.0), ein=1.0)),
+                 mit(VEK((1, 2), (-1, 3)), ein='@Punkt+0.9'),
+                 mit(lauf((2, -1), (-1, 3), [[1.0, 0], ['@Punkt', 0], ['@Punkt+0.8', 1], ['@Punkt+0.9', 1], ['@Punkt+1.7', 2]]), ein=1.0), ein=1.0)),
          sz('Frage 2',
             'Der Richtungsvektor führt von A nach B: Spitze minus Anfang. Drei minus minus eins gibt vier, fünf minus zwei '
             'gibt drei. Der Vektor drei, fünf ist der Ortsvektor von B. Er zeigt vom Ursprung nach B, nicht von A nach B.',
@@ -517,10 +525,10 @@ clip('kontrolle-fahrplan', 2, 'Geraden sehen: Kontrollfragen zur Parametergleich
             f(G2('g', (4, 1), (2, -3)), 290, 46, ein=0.05),
             f(r't = 0\colon\quad ' + b2(4, 1) + r' + 0 \cdot ' + b2(2, -3) + r' = \fc{' + b2(4, 1) + '}', 480, 44, ein=1.0)),
          sz('Frage 4',
-            'In jeder Sekunde kommt ein Richtungsvektor dazu. Seine Länge ist die Strecke pro Sekunde: Wurzel aus sechs im '
-            'Quadrat plus acht im Quadrat, also Wurzel aus hundert. Das Boot fährt mit zehn Metern pro Sekunde.',
-            f(r'\text{Boot:}\quad \vec{r}(t) = ' + b2(0, 0) + ' + t' + b2(6, 8), 290, 46, ein=0.05),
-            kette(r'|\vec{v}| = \sqrt{6^2 + 8^2} = \sqrt{100}', r' = \fc{10}', 480, 46, 1.0, '@fährt')),
+            'In jeder Sekunde kommt ein Richtungsvektor dazu. Seine Länge ist die Strecke pro Sekunde: Wurzel aus zwölf im '
+            'Quadrat plus fünf im Quadrat, also Wurzel aus hundertneunundsechzig. Das Boot fährt mit dreizehn Metern pro Sekunde.',
+            f(r'\text{Boot:}\quad \vec{r}(t) = ' + b2(0, 0) + ' + t' + b2(12, 5), 290, 46, ein=0.05),
+            kette(r'|\vec{v}| = \sqrt{12^2 + 5^2} = \sqrt{169}', r' = \fc{13}', 480, 46, 1.0, '@fährt')),
          sz('Merke',
             'Zum Mitnehmen: t einsetzen heisst, jede Zeile einzeln rechnen. Der Richtungsvektor ist Spitze minus Anfang. '
             'Und bei einer Bewegung ist sein Betrag das Tempo.',
@@ -543,9 +551,9 @@ clip('kontrolle-fahrplan', 2, 'Geraden sehen: Kontrollfragen zur Parametergleich
               sprich='Die Gerade g hat den Stützpunkt vier, eins und den Richtungsvektor zwei, minus drei. Welcher Parameterwert gehört zum Stützpunkt?',
               rueck_sprich={1: 'Mit t gleich eins gehst du schon einen Schritt weg vom Stützpunkt.', 2: 'Die Vier ist eine Koordinate, kein Parameterwert.'}, k=1),
          wahl('Frage 4', 'Längen in Metern, t in Sekunden. Wie schnell fährt das Boot?',
-              ['10 m/s', '14 m/s', '48 m/s'], 0,
+              ['13 m/s', '17 m/s', '60 m/s'], 0,
               {0: 'Ja.', 1: 'Die Länge eines Vektors ist nicht die Summe seiner Komponenten.', 2: 'Gesucht ist die Länge des Vektors, kein Produkt.'},
-              sprich='Ein Boot startet im Ursprung und fährt mit dem Richtungsvektor sechs, acht. Längen in Metern, t in Sekunden. Wie schnell ist es?',
+              sprich='Ein Boot startet im Ursprung und fährt mit dem Richtungsvektor zwölf, fünf. Längen in Metern, t in Sekunden. Wie schnell ist es?',
               rueck_sprich={1: 'Die Länge eines Vektors ist nicht die Summe seiner Komponenten.', 2: 'Gesucht ist die Länge des Vektors, kein Produkt.'}, k=2),
      ], art='Kontrollclip')
 
@@ -566,9 +574,9 @@ clip('punktprobe', 3, 'Geraden sehen: Punktprobe mit einem einzigen t',
      'liegt der Punkt auf der Geraden. Dazu: eine Gerade, viele Gleichungen.',
      ['Punktprobe', 'Parameter', 'Parametergleichung', 'Gerade im Raum', 'Stützpunkt'], [
          sz('Die Frage',
-            'Liegt ein Punkt auf einer Geraden? Am Bild lässt sich das nur ungefähr ablesen. Die Rechnung dazu heisst '
+            'Liegt ein Punkt auf einer Geraden? Am Bild lässt sich das nicht immer sicher ablesen. Die Rechnung dazu heisst '
             'Punktprobe. Hier ist die Gerade g, und gefragt ist nach dem Punkt P vier, drei.',
-            f(r'\fa{' + G2('g', A2, U2) + '}', 300, 48, ein='@Gerade#2'),
+            f(GF('g', A2, U2), 300, 48, ein='@Gerade#2'),
             n('Liegt @P(4 \\mid 3)@ auf @g@?', 480, 'blau', 48, ein='@gefragt'),
             graf(W2, BILD2, mit(PKT((4, 3), 5, 0.18), ein='@gefragt'), mit(T(4.5, 2.3, 'P', 5, 'middle', 34), ein='@gefragt'), ein=0.3)),
          sz('Zeile für Zeile',
@@ -596,7 +604,7 @@ clip('punktprobe', 3, 'Geraden sehen: Punktprobe mit einem einzigen t',
             'Im Raum gibt es drei Zeilen, und alle drei müssen dasselbe t liefern. Bei dieser Geraden und dem Punkt R fünf, '
             'sechs, minus eins geben die ersten zwei Zeilen t gleich drei. Die dritte Zeile aber gibt t gleich zwei. '
             'R liegt nicht auf g. Wer nach zwei Zeilen aufhört, übersieht das.',
-            f(r'\fa{' + G3('g', (2, 0, 1), (1, 2, -1)) + '}', 265, 42, ein=0.4),
+            f(GF('g', (2, 0, 1), (1, 2, -1)), 265, 42, ein=0.4),
             n('@R(5 \\mid 6 \\mid -1)@', 468, 'blau', 44, ein='@Punkt'),
             f(r'2 + t = 5 \quad\Rightarrow\quad \fb{t = 3}', 550, 44, ein='@ersten'),
             f(r'2t = 6 \quad\Rightarrow\quad \fb{t = 3}', 625, 44, ein='@ersten+0.5'),
@@ -610,10 +618,10 @@ clip('punktprobe', 3, 'Geraden sehen: Punktprobe mit einem einzigen t',
             'Eine Gerade hat viele Gleichungen. Nimm einen anderen Punkt der Geraden als Stützpunkt, hier vier, drei, und '
             'ein Vielfaches des Richtungsvektors, hier minus sechs, minus vier. Die Gleichung sieht anders aus, die Gerade '
             'ist dieselbe. Nur die Parameterwerte sind andere.',
-            f(r'\fa{' + G2('g', A2, U2) + '}', 290, 46, ein=0.4),
-            f(G2('h', (4, 3), (-6, -4), 's'), 450, 46, ein='@Vielfaches'),
+            f(GF('g', A2, U2), 290, 46, ein=0.4),
+            f(GF('h', (4, 3), (-6, -4), 's'), 450, 46, ein='@Vielfaches'),
             n('dieselbe Gerade', 610, 'gruen', 50, ein='@dieselbe'),
-            graf(W2, BILD2, mit(PKT((4, 3), 5, 0.2), ein='@anderen'), mit(VEK((4, 3.35), (-6, -4), 5, 5), ein='@Vielfaches'), ein=0.05)),
+            graf(W2, BILD2, mit(PKT((4, 3), 5, 0.2), ein='@anderen'), mit(VEK((4, 3.35), (-6, -4), 2, 5), ein='@Vielfaches'), ein=0.05)),
          sz('Merke',
             'Zum Mitnehmen: Jede Zeile liefert ein t. Nur wenn alle Zeilen dasselbe t liefern, liegt der Punkt auf der '
             'Geraden. Eine einzelne Zeile beweist nichts.',
@@ -685,7 +693,7 @@ clip('kontrolle-punktprobe', 4, 'Geraden sehen: Kontrollfragen zur Punktprobe',
          wahl('Frage 4', 'Welcher Punkt kann nicht auf g liegen?',
               ['(3 | 8 | 2)', '(2 | 8 | 2)', '(2 | −1 | −1)'], 0,
               {0: 'Ja.', 1: 'Setz t = 1 ein.', 2: 'Setz t = −2 ein.'},
-              sprich='Der Richtungsvektor von g ist null, drei, eins. Welcher der drei Punkte kann nicht auf g liegen?',
+              sprich='Die Gleichung der Geraden g steht im Bild. Welcher der drei Punkte kann nicht auf g liegen?',
               rueck_sprich={1: 'Setz t gleich eins ein.', 2: 'Setz t gleich minus zwei ein.'}, k=1),
      ], art='Kontrollclip')
 
@@ -743,8 +751,8 @@ clip('lage', 5, 'Geraden sehen: vier Lagen, ein Fahrplan',
          sz('Gleichsetzen',
             'Sind die Richtungsvektoren nicht kollinear, setz die Geraden gleich. Wichtig: Jede Gerade bekommt ihren eigenen '
             'Parameter, t für g und s für h. Das gibt drei Gleichungen für zwei Unbekannte.',
-            f(r'\fa{' + G3('g', A3, U3) + '}', 290, 38, ein='@setz'),
-            f(G3('h', B3, V3, r'\fb{s}'), 290, 38, ein='@setz', x=620),
+            f(GF('g', A3, U3), 290, 38, ein='@setz'),
+            f(GF('h', B3, V3, 's'), 290, 38, ein='@setz', x=620),
             *GL3),
          sz('Lösen und prüfen',
             'Lös zwei der Gleichungen, hier die erste und die dritte: s gleich zwei, t gleich drei. Dann die Probe in der '
@@ -762,7 +770,7 @@ clip('lage', 5, 'Geraden sehen: vier Lagen, ein Fahrplan',
             'und t gleich drei. Aber die dritte verlangt drei gleich vier. Ein Widerspruch: kein gemeinsamer Punkt. '
             'Die Geraden sind windschief. Wo sich die Schatten kreuzen, liegt h jetzt eine Einheit über g. Dreht sich die Ansicht, '
             'siehst du die Lücke.',
-            f(G3('h', (1, 9, r'\fd{6}'), V3, 's'), 280, 42, ein='@angehoben'),
+            f(GF('h', (1, 9, r'\fd{6}'), V3, 's'), 280, 42, ein='@angehoben'),
             f(r'\text{(I), (II)}\colon\quad \fb{s = 2},\ \fb{t = 3}', 530, 42, ein='@also'),
             f(r'\text{(III)}\colon\quad t = 6 - s\colon\ \ \fd{3 = 4}', 610, 44, ein='@dritte'),
             n('Widerspruch: windschief', 730, 'rot', 48, ein='@windschief'),
@@ -771,12 +779,13 @@ clip('lage', 5, 'Geraden sehen: vier Lagen, ein Fahrplan',
                  dict(art='text', bei=R3.pf((-0.5, 9.6, 6.1), 1.0), text='h', farbe=5, anker='middle', groesse=34, kursiv=True, parameter=DREH3), ein=0.05)),
          sz('Derselbe Buchstabe',
             'Ein häufiger Fehler: für beide Geraden denselben Buchstaben nehmen. Dann verlangt man, dass beide den '
-            'Schnittpunkt mit demselben Parameterwert erreichen. Bei den schneidenden Geraden von vorhin gäbe die erste '
+            'Schnittpunkt mit demselben Parameterwert erreichen, bei zwei Bewegungen also zur selben Zeit. Bei den schneidenden Geraden von vorhin gäbe die erste '
             'Zeile t gleich eins, und die zweite Zeile wäre falsch: drei ist nicht acht. Man hielte die Geraden für '
             'windschief, obwohl sie sich schneiden.',
             n('Fehler: zweimal @t@', 290, 'rot', 48, ein='@Fehler'),
+            n('hiesse: derselbe Parameterwert in @S@', 350, 'blau', 38, ein='@demselben'),
             f(r'2 + t = 1 + 2t \quad\Rightarrow\quad t = 1', 420, 44, ein='@erste'),
-            f(r'1 + 2t = 9 - t\colon\quad \fd{3 \neq 8}', 510, 44, ein='@zweite#2'),
+            f(r'1 + 2t = 9 - t\colon\quad \fd{3 \neq 8}', 510, 44, ein='@falsch-1.3'),
             n('falscher Schluss: «windschief»', 650, 'rot', 44, ein='@hielte')),
          sz('In der Ebene',
             'In der Ebene gibt es nur zwei Zeilen. Sind die Richtungen nicht kollinear, hat das System immer eine Lösung: '
@@ -870,7 +879,7 @@ clip('schnittwinkel', 7, 'Geraden sehen: der Schnittwinkel und der Betrag im Zä
      'Richtungsvektoren kann stumpf sein — ein Vektor dreht sich um, die Gerade bleibt. Der Betrag im Zähler löst das.',
      ['Schnittwinkel', 'Skalarprodukt', 'Richtungsvektor', 'senkrecht', 'Betrag'], [
          sz('Zwei Winkel',
-            'Schneiden sich zwei Geraden, entstehen an der Kreuzung zwei verschiedene Winkel. Zusammen geben sie '
+            'Schneiden sich zwei Geraden, entstehen an der Kreuzung im Allgemeinen zwei verschiedene Winkel. Zusammen geben sie '
             'hundertachtzig Grad. Als Schnittwinkel gilt der kleinere der beiden. Er ist höchstens neunzig Grad.',
             n('zwei Winkel, zusammen @180^\\circ@', 300, 'blau', 46, ein='@Zusammen'),
             n('Schnittwinkel @\\varphi@: der kleinere', 420, 'gruen', 46, ein='@Schnittwinkel'),
@@ -903,7 +912,7 @@ clip('schnittwinkel', 7, 'Geraden sehen: der Schnittwinkel und der Betrag im Zä
             'Wurzel aus dreizehn, also rund siebzig Komma drei fünf Grad.',
             f(r'\cos\fc{\varphi} = \dfrac{\fd{|}\vec{u} \cdot \vec{v}\fd{|}}{|\vec{u}| \cdot |\vec{v}|}', 310, 50, ein='@Betrag'),
             kette(r'\cos\varphi = \dfrac{5}{\sqrt{17} \cdot \sqrt{13}}', r'\quad\Rightarrow\quad \fc{\varphi \approx 70.35^\circ}', 530, 42, '@Hier', '@rund'),
-            graf(W4, LIN4, VEK(O, U4), VEK(O, V4), WI(O, WV, WU + 180, 3, 70), ein=0.05)),
+            graf(W4, LIN4, VEK(O, U4), VEK(O, (-V4[0], -V4[1])), WI(O, WV + 180, WU + 360, 3, 70), ein=0.05)),
          sz('Senkrecht',
             'Ein Sonderfall braucht keinen Rechner: Ist das Skalarprodukt der Richtungsvektoren null, stehen die Geraden '
             'senkrecht aufeinander. Zum Beispiel bei drei, zwei und minus zwei, drei.',
@@ -1004,7 +1013,7 @@ clip('lot', 9, 'Geraden sehen: der kürzeste Weg zur Geraden',
          sz('Kürzester Weg',
             'Wie weit ist der Punkt P von der Geraden g entfernt? Gemeint ist der kürzeste Weg. Probier Punkte auf der '
             'Geraden durch: Die Verbindung wird kürzer und dann wieder länger.',
-            f(r'\fa{' + G2('g', A5, U5) + r'},\qquad P(6 \mid 3)', 300, 44, ein=0.6),
+            f(GF('g', A5, U5) + r',\qquad P(6 \mid 3)', 300, 44, ein=0.6),
             n('Abstand: der kürzeste Weg', 480, 'blau', 46, ein='@kürzeste'),
             graf(W5, BILD5, such5(), ein=0.3)),
          sz('Senkrecht',

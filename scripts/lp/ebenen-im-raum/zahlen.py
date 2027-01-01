@@ -135,7 +135,7 @@ A, u, v = V(2, 1, 0), V(1, 0, 2), V(0, 2, 1)                       # Kontrolle 1
 ok(punkt(A, u, v, 2, 1) == V(4, 3, 5) and add(mal(2, u), v) == V(2, 2, 5) and punkt(A, u, v, 1, 2) == V(3, 5, 4), 'Kontrolle 1: Punkt und Fallen')
 ok(V(-2, 0, -4) == mal(-2, u) and not kollinear(u, V(2, 0, 1)) and not kollinear(u, V(1, 2, 0)), 'Kontrolle 1: kollinear')
 A, u, v = V(0, 1, 1), V(1, 1, 0), V(0, 2, 1)                       # Kontrolle 3
-ok(probe(A, u, v, V(2, 5, 2)) == (2, 1), 'Kontrolle 3: P(2|5|2) in E')
+ok(probe(A, u, v, V(3, 4, 1)) == (3, 0), 'Kontrolle 3: P(3|4|1) in E')
 ok(probe(A, u, v, V(3, 6, 3)) is None and punkt(A, u, v, 3, 2) == V(3, 8, 3), 'Kontrolle 3: Q(3|6|3) nicht in E')
 ok(punkt(A, u, v, 1, 2) == V(1, 6, 3), 'Kontrolle 3: R(1|y|3) → y = 6')
 A, u, v = V(0, 0, 1), V(1, 0, 1), V(0, 1, 1)                       # Kontrolle 4
@@ -270,7 +270,7 @@ ok(sub(V(4, 2, 3), V(2, 3, 1)) == V(2, -1, 2) and sub(V(1, 1, 0), V(2, 3, 1)) ==
 # Clip 7 «Zwei Ebenen»: E trifft die z-Achse in (0|0|2) (s = -1, t = 1), F hat dort den Stützpunkt (0|0|3)
 ok(punkt(V(1, 0, 0), V(1, 1, 0), V(0, 1, 2), -1, 1) == V(0, 0, 2) and probe(V(1, 0, 0), V(1, 1, 0), V(0, 1, 2), V(0, 0, 3)) is None, 'Clip 7 Zwei Ebenen: Punktprobe im Bild')
 ok(punkt(V(0, 0, 3), V(8, 0, 0), V(0, 4, 2), Fr(9, 8), Fr(1, 2)) == V(9, 2, 4), 'Clip 5 neben dem Dach')
-ok(punkt(V(0, 0, 2.5), V(6, 0, 0), V(0, 4, 1), 0.5, 0.75) == V(3, 3, 3.25) and punkt(V(0, 0, 2.5), V(6, 0, 0), V(0, 4, 1), Fr(7, 6), 0.5)[:2] == V(7, 2), 'Kontrollclip 5')
+ok(punkt(V(0, 0, 2.5), V(6, 0, 0), V(0, 4, 1), 0.5, 0.25) == V(3, 1, 2.75) and punkt(V(0, 0, 2.5), V(6, 0, 0), V(0, 4, 1), Fr(7, 6), 0.5)[:2] == V(7, 2), 'Kontrollclip 5')
 
 # ------------------------------------------------------------------ Bildregel der Arbeitsbereiche
 # Senkrechte Parallelprojektion, Aufsicht 30°: Breite des getönten Ebenenstücks im Bild (Fläche : längste Diagonale), in

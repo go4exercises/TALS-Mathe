@@ -66,7 +66,7 @@ PAARE = [
     ('3,6', '-2,1', 'Leiste 2'), ('3,6', '2,-1', 'Leiste 2'),
     ('3,1', '2,4', 'Leiste 3'), ('2,2', '-3,0', 'Leiste 3'), ('3,2', '4,-1', 'Leiste 1'), ('3,1', '-3,-1', 'Leiste 1'),
     ('2,3', '6,0', 'Leiste 1'), ('2,3', '3,2', 'Leiste 1'), ('2,3', '0,4', 'Leiste 1'),
-    ('3,1', '4,1', 'Kontrollclip Komponenten'), ('3,1', '1,2', 'Kontrollclip Komponenten'), ('3,1', '-1,3', 'Kontrollclip Komponenten'),
+    ('3,1', '4,3', 'Kontrollclip Komponenten'), ('3,1', '1,2', 'Kontrollclip Komponenten'), ('3,1', '-1,3', 'Kontrollclip Komponenten'),
     ('3,1', '-3,1', 'Kontrollclip Schatten'), ('3,1', '2,3', 'Kontrollclip Schatten'), ('3,1', '1,-2', 'Kontrollclip Schatten'),
     ('6,0', '-2,3', 'Kontrollclip Schatten'), ('3,0', '-2,2', 'Kontrollclip Winkel'), ('3,0', '0,3', 'Kontrollclip Winkel'),
     ('3,0', '-3,0', 'Kontrollclip Winkel'), ('3,0', '2,2', 'Kontrollclip Winkel'), ('1,3', '6,-2', 'Kontrollclip Winkel'),

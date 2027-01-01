@@ -106,6 +106,7 @@ SP=<Ordner> node .claude/tools/pruef-clip.mjs clips/s4-3b-lp-<name>.html $(pytho
   das Minus verliert und Bens Wert erhält, bekommt (c) nur, wenn der Vorzeichenfehler trotzdem benannt ist.
 - **«Über Kreuz»:** `vpaar` verwirft in der Ebene Würfe mit \(a_1 = a_2\) oder \(b_1 = b_2\), weil dort «über Kreuz
   multipliziert» zufällig stimmt; `pruef-eigen.mjs` zählt solche Würfe (muss 0 sein).
+- **Namen der Vektoren in den Bildern:** `vname()` rückt einen Namen weg, wenn dort ein Achsenname, ein Griff oder eine andere Beschriftung steht.
 - **Zieh-Simulationen:** `touch-action:none` liegt auf dem `<svg>` (Chromium beachtet es auf inneren Elementen nicht). Das ✓
   fällt erst beim Loslassen, und die Formelzeile behält ihre grösste Höhe, damit das Bild beim Ziehen nicht springt.
   `pruef-sims.mjs` löst jede Leistenaufgabe auch mit echtem Finger (CDP, 360 px); `GEGENPROBE=1` nimmt die Regel weg.
