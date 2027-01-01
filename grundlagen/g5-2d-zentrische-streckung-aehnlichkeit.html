@@ -357,10 +357,11 @@ MathJax = {
   <div class="lz-body">
     <ul>
       <li>Ich kann eine zentrische Streckung mit Zentrum und Streckfaktor \(k\) ausführen und ihre Eigenschaften nennen.</li>
-      <li>Ich kann die Strahlensätze an Geraden durch ein Zentrum anwenden.</li>
+      <li>Ich kann mit den Strahlensätzen unbekannte Strecken berechnen, auch wenn das Zentrum zwischen den Parallelen liegt.</li>
       <li>Ich kann Ähnlichkeit erklären: gleiche Form, gleiche Winkel, proportionale Längen.</li>
-      <li>Ich kann die Ähnlichkeitssätze für Dreiecke anwenden.</li>
-      <li>Ich kann Längen-, Flächen- und Streckenverhältnisse bei Ähnlichkeit unterscheiden (\(k\) bzw. \(k^2\)).</li>
+      <li>Ich kann ähnliche Dreiecke in einer Figur finden, die Ähnlichkeit begründen und damit Strecken berechnen.</li>
+      <li>Ich kann Längen- und Flächenverhältnisse ineinander umrechnen (\(k\) und \(k^2\)), auch bei Massstäben.</li>
+      <li>Ich kann den Höhensatz und den Kathetensatz aus ähnlichen Dreiecken herleiten und anwenden.</li>
     </ul>
   </div>
 </details>
@@ -377,7 +378,7 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — vom Schattenwurf zur Mathematik</h2>
 
-<p>Stell dir vor, eine Strassenlaterne wirft den Schatten eines Velofahrers auf die Strasse. Wie verändert sich der Schatten, wenn die Person näher zur Lampe geht oder weiter weg?</p>
+<p>Eine Person geht nachts an einer Strassenlaterne vorbei und wirft einen Schatten auf die Strasse. Wie verändert sich der Schatten, wenn die Person näher zur Lampe geht oder weiter weg?</p>
 
 <div class="schatten-box">
   <div class="widget-titelzeile">
@@ -391,7 +392,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Vom Lichtpunkt aus wandert jeder Punkt um denselben Streckfaktor \(k\) weiter. Das konstante Verhältnis ist genau die zentrische Streckung mit dem Zentrum \(Z\) am Lichtpunkt.</div>
+        <div class="ah-text">Vom Lichtpunkt aus wird der Kopf immer mit demselben Faktor \(k\) auf das Schattenende gestreckt, egal wo die Person steht. Das ist eine zentrische Streckung mit dem Zentrum \(Z\) am Lichtpunkt.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -404,7 +405,7 @@ MathJax = {
     <label>Abstand Mast → Person \(d\): <span class="sb-val" id="sch-vd">6</span> m</label>
     <input type="range" id="sch-d" min="1.5" max="10" step="0.1" value="6">
   </div>
-  <canvas id="sch-canvas" aria-label="Strassenlaterne mit Schatten eines Velofahrers"></canvas>
+  <canvas id="sch-canvas" aria-label="Strassenlaterne mit dem Schatten einer Person"></canvas>
   <div class="sb-readout">
     <div class="rb-item"><span class="rb-lab">Person-Höhe \(h\)</span><span class="rb-val">1.8 m</span></div>
     <div class="rb-item"><span class="rb-lab">Lampenhöhe \(H\)</span><span class="rb-val">6.0 m</span></div>
@@ -415,9 +416,9 @@ MathJax = {
   <div class="sb-cap">Verschiebe die Person mit dem Regler. Beobachte: Was bleibt gleich, was verändert sich?</div>
 </div>
 
-<p>Vom Lichtpunkt der Lampe aus werden alle Punkte der Person auf den Boden projiziert. Wenn du die Werte oben vergleichst, fällt auf: das <em>Verhältnis</em> «Mast→Schattenende geteilt durch Mast→Person» bleibt immer gleich, egal wo die Person steht. Dieses konstante Verhältnis ist die mathematische Kernidee dieses Kapitels — der <strong>Streckfaktor</strong> \(k\). Vom Lichtpunkt (dem <em>Streckungszentrum</em> \(Z\)) aus wandert jeder Punkt der Person um denselben Faktor weiter.</p>
+<p>Ein Lichtstrahl geht von der Lampe über den Kopf der Person bis zum Boden. Wenn du die Werte oben vergleichst, fällt auf: Das <em>Verhältnis</em> «Mast→Schattenende geteilt durch Mast→Person» bleibt immer gleich, egal wo die Person steht. Der Grund: Die Lampe ist 6.0 m über dem Boden und 4.2 m über dem Kopf. Das Schattenende liegt darum immer \(6.0 : 4.2 \approx 1.43\)-mal so weit vom Lichtpunkt entfernt wie der Kopf. Dieses konstante Verhältnis ist die Kernidee dieses Kapitels: der <strong>Streckfaktor</strong> \(k\). Der Lichtpunkt ist das <em>Streckungszentrum</em> \(Z\).</p>
 
-<p>Die entstehende Figur hat dieselbe <em>Form</em> wie das Original — sie ist <strong>ähnlich</strong>. Diese Idee ist eine der mächtigsten Werkzeuge der Geometrie: Höhen aus Schattenlängen, Massstäbe auf Karten, Verkleinern beim Drucken oder Photographieren, sogar Höhensatz und Kathetensatz im rechtwinkligen Dreieck sind direkte Anwendungen der Ähnlichkeit.</p>
+<p>Hält man ein Stück Karton horizontal unter die Lampe, so hat sein Schatten am Boden dieselbe <em>Form</em> wie der Karton, nur grösser: Er ist <strong>ähnlich</strong>. Diese Idee ist eines der mächtigsten Werkzeuge der Geometrie: Höhen aus Schattenlängen, Massstäbe auf Karten, Verkleinern beim Drucken oder Fotografieren, sogar Höhensatz und Kathetensatz im rechtwinkligen Dreieck sind direkte Anwendungen der Ähnlichkeit.</p>
 
 
 <!-- ══ 3. DARSTELLUNGEN — ANIM 1 ZENTRISCHE STRECKUNG ══ -->
@@ -425,7 +426,7 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Zentrische Streckung</div>
-  <p>Wähle ein <strong>Streckungszentrum</strong> \(Z\) und einen <strong>Streckfaktor</strong> \(k\). Jeder Punkt \(P\) wird auf einen Bildpunkt \(P'\) abgebildet, der auf der Geraden durch \(Z\) und \(P\) liegt; sein Abstand zu \(Z\) ist \(|k|\)-mal so gross wie der von \(P\) zu \(Z\). Bei \(k > 0\) liegt \(P'\) auf derselben Seite von \(Z\) wie \(P\), bei \(k < 0\) auf der gegenüberliegenden.</p>
+  <p>Wähle ein <strong>Streckungszentrum</strong> \(Z\) und einen <strong>Streckfaktor</strong> \(k \neq 0\). Jeder Punkt \(P\) wird auf einen Bildpunkt \(P'\) abgebildet, der auf der Geraden durch \(Z\) und \(P\) liegt; sein Abstand zu \(Z\) ist \(|k|\)-mal so gross wie der von \(P\) zu \(Z\). Bei \(k > 0\) liegt \(P'\) auf derselben Seite von \(Z\) wie \(P\), bei \(k < 0\) auf der gegenüberliegenden.</p>
 </div>
 
 <div class="anim">
@@ -484,16 +485,16 @@ MathJax = {
   </div>
 </div>
 
-<p>Die zentrische Streckung hat vier prägende <strong>Eigenschaften</strong> — sie definieren letztlich, was wir unter „ähnlichen Figuren" verstehen:</p>
+<p>Die zentrische Streckung hat vier prägende <strong>Eigenschaften</strong>. Aus ihnen folgen die Eigenschaften ähnlicher Figuren:</p>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Eigenschaften der zentrischen Streckung</div>
   <table class="ftb-tabelle" style="margin-top:6px">
     <tbody>
-      <tr><td style="white-space:nowrap"><strong>Gleichsinnigkeit</strong></td><td>Die zentrische Streckung ist gleichsinnig: die Orientierung der Figur bleibt erhalten. Das gilt auch bei \(k < 0\): Dann ist sie eine Streckung mit \(|k|\), gefolgt von einer Drehung um \(180°\) um \(Z\) (Punktspiegelung an \(Z\)) — und auch eine Drehung ändert die Orientierung nicht.</td></tr>
-      <tr><td style="white-space:nowrap"><strong>Parallelentreue</strong></td><td>Parallele Geraden bleiben parallel.</td></tr>
+      <tr><td style="white-space:nowrap"><strong>Gleichsinnigkeit</strong></td><td>Die Orientierung der Figur bleibt erhalten: Läuft \(A \to B \to C\) im Gegenuhrzeigersinn, dann auch \(A' \to B' \to C'\). Das gilt auch bei \(k < 0\): Dann ist sie eine Streckung mit \(|k|\), gefolgt von einer Drehung um \(180°\) um \(Z\) (Punktspiegelung an \(Z\)) — und auch eine Drehung ändert die Orientierung nicht.</td></tr>
+      <tr><td style="white-space:nowrap"><strong>Parallelentreue</strong></td><td>Parallele Geraden bleiben parallel. Jede Gerade ist zudem parallel zu ihrer Bildgeraden, zum Beispiel \(AB \parallel A'B'\). Nur Geraden durch \(Z\) werden auf sich selbst abgebildet.</td></tr>
       <tr><td style="white-space:nowrap"><strong>Winkeltreue</strong></td><td>Das Bild eines Winkels ist stets ein Winkel gleicher Grösse.</td></tr>
-      <tr><td style="white-space:nowrap"><strong>Verhältnistreue</strong></td><td>Das Verhältnis der Längen sich entsprechender Seiten bleibt erhalten. Der Quotient aus Bildstrecke und Originalstrecke ist konstant und gleich dem Betrag \(|k|\) des Streckfaktors.</td></tr>
+      <tr><td style="white-space:nowrap"><strong>Verhältnistreue</strong></td><td>Jede Bildstrecke ist \(|k|\)-mal so lang wie ihre Originalstrecke. Darum bleiben auch die Seitenverhältnisse innerhalb der Figur gleich: \(a' : b' = a : b\).</td></tr>
     </tbody>
   </table>
   <p style="margin-top:8px">Daraus folgt: <strong>Strecken \(\times |k|\)</strong>, <strong>Flächen \(\times k^2\)</strong>, Volumina im Raum \(\times |k|^3\).</p>
@@ -592,7 +593,24 @@ MathJax = {
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Umkehrung des 1. Strahlensatzes</div>
-  <p>Gilt \(\overline{SA} : \overline{SA'} = \overline{SB} : \overline{SB'}\), dann sind die Geraden \(AB\) und \(A'B'\) zueinander <strong>parallel</strong>. Das ist die übliche Konstruktion einer Parallelen durch einen vorgegebenen Punkt.</p>
+  <p>Gilt \(\overline{SA} : \overline{SA'} = \overline{SB} : \overline{SB'}\), dann sind die Geraden \(AB\) und \(A'B'\) zueinander <strong>parallel</strong>. So weist man nach, dass zwei Geraden parallel sind. Für den 2. Strahlensatz gibt es keine solche Umkehrung: Aus \(\overline{SA} : \overline{SA'} = \overline{AB} : \overline{A'B'}\) folgt die Parallelität nicht.</p>
+  <p>Beide Strahlensätze gelten auch, wenn \(S\) <strong>zwischen</strong> den Parallelen liegt. Die beiden Geraden durch \(S\) bilden dann ein X.</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — der Abschnitt ab S ist unbekannt</div>
+  <p>Zwei Strahlen ab \(S\) werden von den Parallelen \(AB\) und \(A'B'\) geschnitten. Gegeben sind \(\overline{AA'} = 4\,\text{cm}\), \(\overline{AB} = 6\,\text{cm}\) und \(\overline{A'B'} = 9\,\text{cm}\). Gesucht ist \(x = \overline{SA}\).</p>
+  <ol style="margin:5px 0 5px 20px">
+    <li>Beide Abschnitte ab \(S\) ausdrücken: \(\overline{SA} = x\) und \(\overline{SA'} = x + 4\).</li>
+    <li>Ansatz mit dem 2. Strahlensatz: \(\dfrac{x}{x + 4} = \dfrac{6}{9}\).</li>
+    <li>Über Kreuz multiplizieren: \(9x = 6 \cdot (x + 4)\), also \(3x = 24\) und \(x = 8\,\text{cm}\).</li>
+    <li>Probe: \(8 : 12 = 6 : 9\), beides ist \(2 : 3\). ✓</li>
+  </ol>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Häufiger Fehler — beim 2. Strahlensatz das falsche Stück</div>
+  <p>Beim 2. Strahlensatz zählen nur Abschnitte, die <strong>bei \(S\) beginnen</strong>: \(\overline{SA}\) und \(\overline{SA'}\), nicht das Stück \(\overline{AA'}\). Anim 2 zeigt es in Situation A: \(\overline{AB} : \overline{A'B'} = 2 : 4\) und \(\overline{SA} : \overline{SA'} = 2 : 4\), aber \(\overline{SA} : \overline{AA'} = 2 : 2\).</p>
 </div>
 
 <h3 id="strahlensatz-labor">Strahlensatz-Labor — selber ziehen</h3>
@@ -611,7 +629,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Die drei Streckenverhältnisse sind immer \(|k|\) — unabhängig von der Lage der Punkte. Bei \(k < 0\) liegt die Parallele in der Scheitel-Lage («X-Figur») auf der anderen Seite von \(S\); die Sätze gelten unverändert. Die Flächen dagegen wachsen mit \(k^2\): doppelte Länge, vierfache Fläche.</div>
+        <div class="ah-text">Die drei Streckenverhältnisse sind immer \(|k|\), unabhängig von der Lage der Punkte. Bei \(k < 0\) liegt die Parallele in der Scheitel-Lage («X-Figur») auf der anderen Seite von \(S\); die Sätze gelten unverändert. Die Flächen dagegen wachsen mit \(k^2\): doppelte Länge, vierfache Fläche.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -653,7 +671,7 @@ MathJax = {
       </div>
 
       <div class="erklaerung" id="sl-erkl">
-        Ziehe \(S\), \(A\) oder \(B\) — die Parallelität von \(AB\) und \(A'B'\) bleibt in jeder Lage erhalten.
+        Ziehe \(S\), \(A\) oder \(B\): Die Parallelität von \(AB\) und \(A'B'\) bleibt in jeder Lage erhalten.
       </div>
     </div>
   </div>
@@ -748,7 +766,7 @@ MathJax = {
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Ähnliche Figuren</div>
   <p>Zwei Figuren \(F_1\) und \(F_2\) heissen <strong>ähnlich</strong>, wenn sie durch eine <strong>Ähnlichkeitsabbildung</strong> ineinander überführt werden können. Notation: \(F_1 \sim F_2\).</p>
-  <p style="margin-top:6px">Eine Ähnlichkeitsabbildung ist eine zentrische Streckung, eventuell kombiniert mit einer Kongruenzabbildung (Verschiebung, Drehung, Spiegelung). Gleichwertig: Figuren sind ähnlich, wenn sie durch eine zentrische Streckung in zueinander kongruente Figuren übergeführt werden können.</p>
+  <p style="margin-top:6px">Eine Ähnlichkeitsabbildung ist eine zentrische Streckung, eventuell kombiniert mit einer Kongruenzabbildung (Verschiebung, Drehung, Spiegelung). Gleichwertig: Zwei Figuren sind ähnlich, wenn sich die eine so strecken lässt, dass sie zur anderen kongruent ist.</p>
 </div>
 
 <div class="block block-merksatz">
@@ -759,6 +777,13 @@ MathJax = {
   <p>\[\frac{a'}{a} = \frac{b'}{b} = \ldots = k\]</p>
   <p>Die <strong>Flächeninhalte verhalten sich wie die Quadrate</strong> der Streckenverhältnisse:</p>
   <p>\[\frac{A'}{A} = \left(\frac{a'}{a}\right)^2 = \left(\frac{b'}{b}\right)^2 = \ldots = k^2\]</p>
+  <p>Umgekehrt folgt der Streckfaktor aus den Flächen: \(k = \sqrt{\dfrac{A'}{A}}\). Bei \(6.25\)-facher Fläche sind die Längen also nur \(\sqrt{6.25} = 2.5\)-mal so gross.</p>
+</div>
+
+<div class="block block-merksatz">
+  <div class="block-titel">⭐ Massstab</div>
+  <p>Ein Plan im <strong>Massstab \(1{:}n\)</strong> ist ähnlich zur Wirklichkeit. Vom Plan zur Wirklichkeit ist der Streckfaktor \(n\): Längen werden mit \(n\) multipliziert, Flächen mit \(n^2\).</p>
+  <p>Beispiel \(1{:}500\): Aus \(3\,\text{cm}\) werden \(3 \cdot 500 = 1500\,\text{cm} = 15\,\text{m}\). Aus \(2\,\text{cm}^2\) werden \(2 \cdot 500^2 = 500\,000\,\text{cm}^2 = 50\,\text{m}^2\).</p>
 </div>
 
 
@@ -839,18 +864,43 @@ MathJax = {
   <div class="block-titel">⭐ Hauptähnlichkeitssatz am Dreieck</div>
   <p><strong>Zwei Dreiecke sind ähnlich, wenn sie in zwei Winkeln übereinstimmen.</strong></p>
   <p style="margin-top:6px">Kommentar: Wenn zwei Winkel gleich gross sind, ist wegen der Innenwinkelsumme \(180°\) auch der dritte Winkel gleich gross — also stimmen alle Winkel überein.</p>
+  <p style="margin-top:6px">Nur beim <strong>Dreieck</strong> genügen die Winkel. Ein Quadrat und ein Rechteck mit den Seiten 2 und 5 haben beide vier rechte Winkel und sind trotzdem nicht ähnlich.</p>
 </div>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Weitere Ähnlichkeitssätze am Dreieck</div>
-  <p>Zwei Dreiecke sind ähnlich, wenn sie übereinstimmen in:</p>
+  <p>Zwei Dreiecke sind auch ähnlich, wenn sie übereinstimmen</p>
   <ul style="margin-left:1.4em;margin-top:6px;line-height:1.7">
-    <li>im <strong>Verhältnis entsprechender Seiten</strong> (sss),</li>
-    <li>im <strong>Verhältnis zweier entsprechender Seiten und dem eingeschlossenen Winkel</strong> (sWs),</li>
-    <li>im <strong>Verhältnis zweier entsprechender Seiten und im Gegenwinkel der jeweils grösseren Seite</strong> (SsW).</li>
+    <li>im <strong>Verhältnis aller drei Paare entsprechender Seiten</strong> (sss),</li>
+    <li>im <strong>Verhältnis zweier Paare entsprechender Seiten und im eingeschlossenen Winkel</strong> (sWs),</li>
+    <li>im <strong>Verhältnis zweier Paare entsprechender Seiten und im Gegenwinkel der jeweils grösseren Seite</strong> (SsW).</li>
   </ul>
   <p style="margin-top:6px">Vergleich zu den Kongruenzsätzen (5.2a): Statt <em>gleicher Seitenlängen</em> werden <em>gleiche Seitenverhältnisse</em> verlangt — die Form ist dieselbe.</p>
   <p style="margin-top:6px"><strong>Schreibweise:</strong> Bei den Kongruenzsätzen (SSS, SWS, WSW, SsW) steht <em>grosses S</em> für eine konkrete Seitenlänge. Bei den Ähnlichkeitssätzen (sss, sWs, SsW) steht <em>kleines s</em> für ein Seitenverhältnis. Beim SsW-Satz markiert das <em>grosse S</em> ausnahmsweise die <strong>grössere</strong> der beiden Seiten — diese Konvention ist von der Kongruenz übernommen.</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — ähnliche Dreiecke finden, ohne Parallelen</div>
+  <p>Das Dreieck \(ABC\) hat bei \(C\) einen rechten Winkel, \(\overline{AC} = 8\,\text{cm}\), \(\overline{BC} = 6\,\text{cm}\) und \(\overline{AB} = 10\,\text{cm}\). Auf \(AB\) liegt \(D\) mit \(\overline{AD} = 4\,\text{cm}\). Dort steht \(DE\) senkrecht auf \(AB\). Wie lang sind \(\overline{DE}\) und \(\overline{AE}\)?</p>
+  <svg viewBox="0 0 300 200" role="img" aria-label="Dreieck ABC mit rechtem Winkel bei C. D liegt auf AB, E auf AC, DE steht senkrecht auf AB." style="width:100%;max-width:340px;display:block;margin:8px auto;background:var(--weiss);border:1px solid var(--linie);border-radius:9px">
+    <polygon points="20,165 280,165 186.4,40.2" fill="var(--blau-hell)" stroke="var(--blau)" stroke-width="2"/>
+    <polygon points="20,165 124,165 124,87" fill="var(--gruen-hell)" stroke="var(--gruen)" stroke-width="2"/>
+    <path d="M114,165 v-10 h10" fill="none" stroke="var(--tinte-2)" stroke-width="1.3"/>
+    <path d="M178.4,46.2 l6,8 l8,-6" fill="none" stroke="var(--tinte-2)" stroke-width="1.3"/>
+    <path d="M52,165 A32,32 0 0 0 45.6,145.8" fill="none" stroke="var(--tinte)" stroke-width="1.5"/>
+    <g font-family="'Source Sans 3',sans-serif" font-size="14" font-weight="600" fill="var(--tinte)" text-anchor="middle">
+      <text x="10" y="182">A</text><text x="290" y="182">B</text><text x="188" y="32">C</text><text x="124" y="182">D</text><text x="116" y="78">E</text><text x="60" y="158">α</text>
+      <text x="72" y="182" fill="var(--tinte-2)" font-weight="400">4</text>
+      <text x="246" y="98" fill="var(--tinte-2)" font-weight="400">6</text>
+    </g>
+  </svg>
+  <ol style="margin:5px 0 5px 20px">
+    <li><strong>Gleiche Winkel suchen:</strong> Der Winkel \(\alpha\) bei \(A\) gehört zu beiden Dreiecken. Bei \(D\) und bei \(C\) ist je ein rechter Winkel. Nach WW sind die Dreiecke \(ADE\) und \(ACB\) ähnlich.</li>
+    <li><strong>Seiten zuordnen:</strong> Entsprechende Seiten liegen gleichen Winkeln gegenüber. \(AD\) entspricht \(AC\), \(DE\) entspricht \(CB\), \(AE\) entspricht \(AB\).</li>
+    <li><strong>Streckfaktor:</strong> \(k = \dfrac{\overline{AD}}{\overline{AC}} = \dfrac{4}{8} = 0.5\).</li>
+    <li><strong>Rechnen:</strong> \(\overline{DE} = 0.5 \cdot 6 = 3\,\text{cm}\) und \(\overline{AE} = 0.5 \cdot 10 = 5\,\text{cm}\). Probe: \(3^2 + 4^2 = 5^2\). ✓</li>
+  </ol>
+  <p>\(DE\) ist nicht parallel zu \(CB\). Ein Strahlensatz hilft hier nicht, die Ähnlichkeit schon.</p>
 </div>
 
 
@@ -930,12 +980,13 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Hauptähnlichkeitssatz im rechtwinkligen Dreieck</div>
-  <p>Im rechtwinkligen Dreieck \(ABC\) mit rechtem Winkel bei \(C\) und Höhe \(h\) auf der Hypotenuse \(c\) (Fusspunkt \(H\)) gilt:</p>
+  <p>Im rechtwinkligen Dreieck \(ABC\) mit rechtem Winkel bei \(C\) und Höhe \(h\) auf der Hypotenuse \(c\) (Fusspunkt \(H\)) heissen die Hypotenusenabschnitte \(p = \overline{HB}\) (an \(a\)) und \(q = \overline{AH}\) (an \(b\)). Es gilt:</p>
   <p>\[\triangle ABC \,\sim\, \triangle AHC \,\sim\, \triangle CHB\]</p>
+  <p>Begründung mit WW: Jedes Teildreieck hat bei \(H\) einen rechten Winkel und teilt mit \(ABC\) einen weiteren Winkel, \(AHC\) den Winkel \(\alpha\) und \(CHB\) den Winkel \(\beta\).</p>
   <p>Daraus folgen direkt:</p>
   <ul style="margin-left:1.4em;margin-top:6px;line-height:1.7">
-    <li><strong>Kathetensatz:</strong> \(a^2 = p \cdot c\) und \(b^2 = q \cdot c\) (Kathete \(\times\) Kathete = Hypotenusen-Abschnitt \(\times\) Hypotenuse)</li>
-    <li><strong>Höhensatz:</strong> \(h^2 = p \cdot q\) (Höhe-Quadrat = Produkt der Hypotenusen-Abschnitte)</li>
+    <li><strong>Kathetensatz:</strong> \(a^2 = p \cdot c\) und \(b^2 = q \cdot c\) (Kathete im Quadrat = anliegender Hypotenusenabschnitt mal Hypotenuse)</li>
+    <li><strong>Höhensatz:</strong> \(h^2 = p \cdot q\) (Höhe im Quadrat = Produkt der Hypotenusenabschnitte)</li>
     <li><strong>Pythagoras</strong> folgt durch Addition: \(a^2 + b^2 = pc + qc = (p+q)c = c^2\).</li>
   </ul>
 </div>
@@ -948,7 +999,7 @@ MathJax = {
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — Strahlensatz ohne Parallelen</div>
-  <p>Der Strahlensatz \(\overline{SA} : \overline{SA'} = \overline{SB} : \overline{SB'}\) gilt nur, wenn die Schnittgeraden \(AB\) und \(A'B'\) <strong>parallel</strong> zueinander sind. Bei beliebigen Schnittlinien stimmt die Verhältnisaussage nicht. Bevor du den Strahlensatz ansetzt: zwei Parallelen im Bild erkennen können. Sonst ist es eine andere Konstellation (z. B. allgemeines Dreieck) und du brauchst Sinus- oder Cosinussatz <a class="quer" href="g5-3-trigonometrische-berechnungen.html">↗ 5.3</a>.</p>
+  <p>Der Strahlensatz \(\overline{SA} : \overline{SA'} = \overline{SB} : \overline{SB'}\) gilt nur, wenn die Schnittgeraden \(AB\) und \(A'B'\) <strong>parallel</strong> zueinander sind. Sind sie nicht parallel, stimmt die Verhältnisaussage nicht. Suche darum zuerst die zwei Parallelen in der Figur. Fehlen sie, prüfe, ob zwei Dreiecke in zwei Winkeln übereinstimmen: Dann hilft die Ähnlichkeit. Sonst brauchst du den Sinus- oder den Cosinussatz <a class="quer" href="g5-3-trigonometrische-berechnungen.html">↗ 5.3</a>.</p>
 </div>
 
 <details class="minicheck">
@@ -994,22 +1045,31 @@ MathJax = {
 <!-- A3 -->
 <div class="block block-aufg" style="margin-bottom:14px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">2. Strahlensatz</span></div>
-  <p>Mit \(\overline{SA} = 5\), \(\overline{SA'} = 12\) und \(\overline{AB} = 4\) (auf der ersten Parallelen). Berechne die Länge \(\overline{A'B'}\) der zweiten Parallelen, wenn \(AB \parallel A'B'\).</p>
+  <ol class="aufg-liste">
+  <li>Gegeben sind \(\overline{SA} = 5\), \(\overline{SA'} = 12\) und \(\overline{AB} = 4\) (auf der ersten Parallelen). Berechne die Länge \(\overline{A'B'}\) der zweiten Parallelen, wenn \(AB \parallel A'B'\).</li>
+  <li>Im Trapez \(ABCD\) sind die Seiten \(\overline{AB} = 12\,\text{cm}\) und \(\overline{CD} = 8\,\text{cm}\) parallel. Die Diagonalen schneiden sich in \(S\), die Diagonale \(AC\) ist \(15\,\text{cm}\) lang. Zeichne eine Skizze, begründe, dass die Dreiecke \(ABS\) und \(CDS\) ähnlich sind, und berechne \(\overline{AS}\) und \(\overline{SC}\). In welchem Verhältnis stehen die Flächen der beiden Dreiecke?</li>
+  </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g5-2d-a3')">▶ Lösung</button>
   <div class="loesung-body" id="l-g5-2d-a3">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>\(\dfrac{\overline{SA}}{\overline{SA'}} = \dfrac{\overline{AB}}{\overline{A'B'}}\), also \(\dfrac{5}{12} = \dfrac{4}{\overline{A'B'}}\), und \(\overline{A'B'} = \dfrac{12\cdot 4}{5} = 9.6\).</p>
+      <ol class="aufg-liste">
+        <li>\(\dfrac{\overline{SA}}{\overline{SA'}} = \dfrac{\overline{AB}}{\overline{A'B'}}\), also \(\dfrac{5}{12} = \dfrac{4}{\overline{A'B'}}\), und \(\overline{A'B'} = \dfrac{12\cdot 4}{5} = 9.6\).</li>
+        <li>Die Winkel bei \(S\) sind Scheitelwinkel, die Winkel bei \(A\) und \(C\) sind Wechselwinkel an den Parallelen \(AB\) und \(CD\). Nach WW sind die Dreiecke ähnlich (X-Figur mit Zentrum \(S\)).<br>
+        \(\overline{SC} : \overline{AS} = \overline{CD} : \overline{AB} = 8 : 12 = 2 : 3\). Die \(15\,\text{cm}\) bestehen also aus \(5\) gleichen Teilen zu \(3\,\text{cm}\): \(\overline{AS} = 3 \cdot 3 = 9\,\text{cm}\) und \(\overline{SC} = 2 \cdot 3 = 6\,\text{cm}\).<br>
+        Flächen: \(k = \tfrac{2}{3}\), also \(A_{CDS} : A_{ABS} = k^2 = 4 : 9\).</li>
+      </ol>
     </div>
   </div>
 </div>
 
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:14px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Ähnlichkeit über WW und sss</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Ähnlichkeit prüfen und nutzen</span></div>
     <ol class="aufg-liste">
     <li>Zwei Dreiecke haben jeweils einen Winkel \(40°\) und einen Winkel \(75°\). Sind sie ähnlich? Begründe.</li>
     <li>Dreieck \(D_1\) hat die Seiten \(3,\;4,\;5\), Dreieck \(D_2\) hat die Seiten \(6,\;8,\;10\). Sind sie ähnlich? Wenn ja, mit welchem Streckfaktor? Was, wenn \(D_2\) die Seiten \(6,\;8,\;9\) hätte?</li>
+    <li>Zwei ähnliche Dreiecke haben die Flächen \(18\,\text{cm}^2\) und \(50\,\text{cm}^2\). Die kürzeste Seite des kleineren Dreiecks ist \(6\,\text{cm}\) lang. Wie lang ist die kürzeste Seite des grösseren?</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g5-2d-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-g5-2d-a4">
@@ -1017,9 +1077,10 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
         <li>Ja, die Dreiecke sind ähnlich (Hauptähnlichkeitssatz WW). Aus \(40° + 75° = 115°\) folgt für den dritten Winkel \(180° - 115° = 65°\). Da alle drei Winkel übereinstimmen, sind die Dreiecke ähnlich.</li>
-        <li><strong>3-4-5 vs. 6-8-10:</strong> Verhältnisse \( \tfrac{6}{3} = \tfrac{8}{4} = \tfrac{10}{5} = 2 \) — alle drei Seitenverhältnisse stimmen überein. Nach <strong>sss</strong> sind die Dreiecke ähnlich mit Streckfaktor \(k = 2\). Beide sind übrigens rechtwinklig (pythagoräisches Tripel).</li>
+        <li><strong>3-4-5 vs. 6-8-10:</strong> Verhältnisse \( \tfrac{6}{3} = \tfrac{8}{4} = \tfrac{10}{5} = 2 \). Alle drei Seitenverhältnisse stimmen überein. Nach <strong>sss</strong> sind die Dreiecke ähnlich mit Streckfaktor \(k = 2\).</li>
       </ol>
-      <p><strong>Kontrast 3-4-5 vs. 6-8-9:</strong> Verhältnisse \( \tfrac{6}{3} = 2,\;\tfrac{8}{4} = 2,\;\tfrac{9}{5} = 1.8 \) — die drei Verhältnisse sind <em>nicht</em> gleich. Die Dreiecke sind <strong>nicht ähnlich</strong>. Sehr wichtig: <em>zwei</em> übereinstimmende Verhältnisse genügen nicht, alle <em>drei</em> müssen passen.</p>
+      <p><strong>Zu 2, Kontrast 3-4-5 vs. 6-8-9:</strong> Verhältnisse \( \tfrac{6}{3} = 2,\;\tfrac{8}{4} = 2,\;\tfrac{9}{5} = 1.8 \). Die drei Verhältnisse sind <em>nicht</em> gleich. Die Dreiecke sind <strong>nicht ähnlich</strong>. Sehr wichtig: <em>zwei</em> übereinstimmende Verhältnisse genügen nicht, alle <em>drei</em> müssen passen.</p>
+      <p><strong>Zu 3:</strong> \(k^2 = \dfrac{50}{18} = \dfrac{25}{9}\), also \(k = \dfrac{5}{3}\). Die gesuchte Seite ist \(\dfrac{5}{3} \cdot 6 = 10\,\text{cm}\) lang.</p>
     </div>
   </div>
 </div>
@@ -1027,7 +1088,7 @@ MathJax = {
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:14px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Kathetensatz und Höhensatz</span></div>
-  <p>Im rechtwinkligen Dreieck \(ABC\) (rechter Winkel bei \(C\)) mit Hypotenuse \(c = 25\) und Hypotenusenabschnitt \(p = 16\) (von \(B\) aus). Berechne \(q\), \(a\), \(b\) und die Höhe \(h\).</p>
+  <p>Im rechtwinkligen Dreieck \(ABC\) (rechter Winkel bei \(C\)) mit Hypotenuse \(c = 25\) und Hypotenusenabschnitt \(p = 16\) (von \(B\) aus). Berechne \(q\), \(a\), \(b\) und die Höhe \(h\). Leite danach den Höhensatz \(h^2 = p \cdot q\) aus den ähnlichen Dreiecken \(AHC\) und \(CHB\) her.</p>
   <button class="loesung-toggle" onclick="toggleL('l-g5-2d-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-g5-2d-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
@@ -1036,6 +1097,7 @@ MathJax = {
       <p>Kathetensatz: \(a^2 = p \cdot c = 16 \cdot 25 = 400\), also \(a = 20\). Und \(b^2 = q \cdot c = 9 \cdot 25 = 225\), also \(b = 15\).</p>
       <p>Höhensatz: \(h^2 = p \cdot q = 16 \cdot 9 = 144\), also \(h = 12\).</p>
       <p>Probe: \(a^2 + b^2 = 400 + 225 = 625 = c^2\). ✓</p>
+      <p>Herleitung: Beide Teildreiecke haben bei \(H\) einen rechten Winkel. \(AHC\) hat bei \(A\) den Winkel \(\alpha\), \(CHB\) hat bei \(C\) den Winkel \(90° - \beta = \alpha\). Nach WW sind sie ähnlich. Im Dreieck \(AHC\) liegt \(h\) gegenüber \(\alpha\) und \(q\) daran, im Dreieck \(CHB\) liegt \(p\) gegenüber \(\alpha\) und \(h\) daran. Also \(\dfrac{h}{q} = \dfrac{p}{h}\), das heisst \(h^2 = p \cdot q\).</p>
     </div>
   </div>
 </div>
@@ -1058,10 +1120,10 @@ MathJax = {
 <!-- ══ 9. ZUSAMMENFASSUNG ══ -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Bauplan im Massstab vergrössern</span></div>
-  <p>Ein Architekt hat einen Bauplan im Massstab \(1{:}200\) gezeichnet. Auf dem Plan ist ein quadratischer Raum mit Seitenlänge \(2.5\,\text{cm}\) eingezeichnet, dessen Wandbild mit \(0.8\,\text{cm}\) Höhe markiert ist. Der Plan soll auf das Doppelte vergrössert werden (neuer Massstab \(1{:}100\)).</p>
+  <p>Ein Architekt hat einen Bauplan im Massstab \(1{:}200\) gezeichnet. Auf dem Plan ist ein quadratischer Raum mit Seitenlänge \(2.5\,\text{cm}\) eingezeichnet, mit einem Fenster von \(0.8\,\text{cm}\) Breite. Der Plan soll auf das Doppelte vergrössert werden (neuer Massstab \(1{:}100\)).</p>
 <ol class="aufg-liste">
-  <li>Welche reale Seitenlänge hat der Raum, und welche Wandbildhöhe in der Realität?</li>
-  <li>Welche Seitenlänge und welche Wandbildhöhe haben die Elemente auf dem neuen, vergrösserten Plan?</li>
+  <li>Wie lang ist der Raum in Wirklichkeit, und wie breit ist das Fenster?</li>
+  <li>Wie lang ist der Raum und wie breit das Fenster auf dem neuen, vergrösserten Plan?</li>
   <li>Wie verhält sich die Fläche des Raumquadrats auf dem neuen Plan zum alten?</li>
 </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g5-2d-a7')">▶ Lösung</button>
@@ -1069,9 +1131,9 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>Massstab \(1{:}200\) heisst: 1 cm auf dem Plan entspricht 200 cm = 2 m in der Realität. Raum: \(2.5\,\text{cm} \cdot 200 = 500\,\text{cm} = 5\,\text{m}\) Seitenlänge. Wandbild: \(0.8\,\text{cm} \cdot 200 = 160\,\text{cm} = 1.60\,\text{m}\) hoch.</li>
-        <li>Plan-Vergrösserung um Faktor \(k = 2\) (\(1{:}200 \to 1{:}100\)): Raum \(5\,\text{cm}\), Wandbild \(1.6\,\text{cm}\) — alle Längen doppelt so gross auf dem Papier.</li>
-        <li>Fläche des Raumquadrats alt: \(2.5^2 = 6.25\,\text{cm}^2\); neu: \(5^2 = 25\,\text{cm}^2\). Verhältnis \(25 : 6.25 = 4 : 1\). Bestätigt: Flächen-Verhältnis = \(k^2\) — die Fläche wird viermal so gross, wenn die Längen doppelt so gross werden. Klassischer Fall der zentrischen Streckung.</li>
+        <li>Massstab \(1{:}200\) heisst: 1 cm auf dem Plan entspricht 200 cm = 2 m in der Realität. Raum: \(2.5\,\text{cm} \cdot 200 = 500\,\text{cm} = 5\,\text{m}\) Seitenlänge. Fenster: \(0.8\,\text{cm} \cdot 200 = 160\,\text{cm} = 1.60\,\text{m}\) breit.</li>
+        <li>Plan-Vergrösserung um Faktor \(k = 2\) (\(1{:}200 \to 1{:}100\)): Raum \(5\,\text{cm}\), Fenster \(1.6\,\text{cm}\): alle Längen doppelt so gross auf dem Papier.</li>
+        <li>Fläche des Raumquadrats alt: \(2.5^2 = 6.25\,\text{cm}^2\); neu: \(5^2 = 25\,\text{cm}^2\). Verhältnis \(25 : 6.25 = 4 : 1\). Bestätigt: Flächen-Verhältnis = \(k^2\) — die Fläche wird viermal so gross, wenn die Längen doppelt so gross werden.</li>
       </ol>
     </div>
   </div>
@@ -1081,18 +1143,19 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Zentrische Streckung mit Faktor \(k\) verändert <strong>Längen um \(|k|\)</strong>, aber <strong>Winkel und Verhältnisse bleiben gleich</strong> — daraus folgt direkt Ähnlichkeit. Die <strong>Strahlensätze</strong> sind die rechnerische Form dieser Beobachtung: gleiche Verhältnisse auf beiden Strahlen, gleiche Verhältnisse zwischen Strahl und Parallele. <strong>Flächen skalieren mit \(k^2\)</strong>, Volumen mit \(|k|^3\) — das ist der Grund, warum eine doppelt so grosse Pizza viermal mehr Belag braucht.</p>
+  <p>Zentrische Streckung mit Faktor \(k\) multipliziert <strong>Längen mit \(|k|\)</strong>, aber <strong>Winkel und Verhältnisse bleiben gleich</strong> — daraus folgt direkt Ähnlichkeit. Die <strong>Strahlensätze</strong> sind die rechnerische Form dieser Beobachtung: gleiche Verhältnisse auf beiden Strahlen, gleiche Verhältnisse auf Strahl und Parallelen, immer ab \(S\) gemessen. <strong>Flächen skalieren mit \(k^2\)</strong>, Volumen mit \(|k|^3\) — das ist der Grund, warum eine Pizza mit doppeltem Radius viermal so viel Belag braucht.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-top:14px">
   <thead><tr><th>Begriff / Satz</th><th>Aussage</th></tr></thead>
   <tbody>
     <tr><td>Zentrische Streckung</td><td>\(\overrightarrow{ZP'} = k \cdot \overrightarrow{ZP}\); Strecken \(\times|k|\), Flächen \(\times k^2\)</td></tr>
-    <tr><td>Eigenschaften</td><td>Gleichsinnig (bei \(k>0\)), parallelentreu, winkeltreu, verhältnistreu</td></tr>
+    <tr><td>Eigenschaften</td><td>Gleichsinnig (auch bei \(k&lt;0\)), parallelentreu, winkeltreu, verhältnistreu</td></tr>
     <tr><td>1. Strahlensatz</td><td>\(\overline{SA} : \overline{SA'} = \overline{SB} : \overline{SB'}\)</td></tr>
     <tr><td>2. Strahlensatz</td><td>\(\overline{SA} : \overline{SA'} = \overline{AB} : \overline{A'B'}\)</td></tr>
     <tr><td>Umkehrung 1. Strahlensatz</td><td>Gleiche Strahlenverhältnisse \(\Rightarrow\) Geraden parallel</td></tr>
-    <tr><td>Ähnliche Figuren</td><td>Gleiche Winkel; \(a'/a = b'/b = \ldots = k\); \(A'/A = k^2\)</td></tr>
+    <tr><td>Ähnliche Figuren</td><td>Gleiche Winkel; \(a'/a = b'/b = \ldots = k\); \(A'/A = k^2\), umgekehrt \(k = \sqrt{A'/A}\)</td></tr>
+    <tr><td>Massstab \(1{:}n\)</td><td>Vom Plan zur Wirklichkeit: Längen \(\times n\), Flächen \(\times n^2\)</td></tr>
     <tr><td>Hauptähnlichkeitssatz</td><td>Dreiecke mit zwei gleichen Winkeln sind ähnlich (WW)</td></tr>
     <tr><td>Weitere Sätze</td><td>sss, sWs, SsW (mit Seitenverhältnissen statt Seitenlängen)</td></tr>
     <tr><td>Rechtwinkliges Dreieck</td><td>\(\triangle ABC \sim \triangle AHC \sim \triangle CHB\); daraus Höhensatz \(h^2 = pq\) und Kathetensatz \(a^2 = pc\), \(b^2 = qc\)</td></tr>
@@ -1261,7 +1324,7 @@ MathJax = {
     <span class="dl-ic">📄</span><div><div class="dl-t">Handout — Theorie</div><div class="dl-s">A4, druckbar · alle Definitionen, Sätze, Plausibilitäts-Tipps</div></div>
   </a>
   <a class="dl" href="../downloads/grundlagen/g5-2d-zentrische-streckung-aehnlichkeit/teste-dich-selbst.html" target="_blank">
-    <span class="dl-ic">✏️</span><div><div class="dl-t">Teste dich selbst</div><div class="dl-s">Multiple-Choice und Kurzfragen mit Lösungen</div></div>
+    <span class="dl-ic">✏️</span><div><div class="dl-t">Teste dich selbst</div><div class="dl-s">15 kurze Aufgaben mit Schreibplatz und Lösungen</div></div>
   </a>
   <a class="dl" href="../downloads/grundlagen/g5-2d-zentrische-streckung-aehnlichkeit/aufgabenserie.html" target="_blank">
     <span class="dl-ic">📝</span><div><div class="dl-t">Aufgabenserie</div><div class="dl-s">Anwendungsaufgaben mit ausführlichen Lösungen</div></div>
@@ -1276,8 +1339,7 @@ MathJax = {
 <h2 id="ressourcen">Externe Videos &amp; Aufgabensammlungen</h2>
 <div class="ressourcen-subtitel">🎬 Erklärvideos (Playlists)</div>
 <div class="links-grid" id="g52d-videos">
-  <a href="https://www.youtube.com/playlist?list=PLF29x0idI4lUNbU0fVhEzAxQAuQAj5SJU" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Strahlensatz, Zentrische Streckung, Ähnlichkeit — Playlist</div><div class="lk-s">MathemaTrick · Videos zu Strahlensatz und ähnlichen Dreiecken</div></div></a>
-  <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAzlpb6FOXyZSlpiNbYI4eqM2" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Strahlensätze und ähnliche Dreiecke — Playlist</div><div class="lk-s">Lehrerschmidt · 1. und 2. Strahlensatz, viele Anwendungsaufgaben</div></div></a>
+  <a href="https://www.youtube.com/playlist?list=PLLTAHuUj-zHhkKGanyg82HTT-fiK7xxun" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Strahlensätze, Ähnlichkeit, zentrische Streckung — Playlist</div><div class="lk-s">Mathe by Daniel Jung · 18 kurze Videos mit Beispielen und Anwendungen</div></div></a>
   <a class="lk" style="opacity:0.6;cursor:default;" aria-disabled="true">
     <span class="lk-ic">⏳</span>
     <div>
@@ -1295,10 +1357,9 @@ MathJax = {
 </div>
 <div class="ressourcen-subtitel" style="margin-top:18px">📝 Aufgabensammlungen</div>
 <div class="links-grid" id="g52d-aufgaben">
-  <a href="https://www.sos-mathe.ch/g/g6/g65/aufg_g65.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — G65 Strahlensätze</div><div class="lk-s">Schweizer Aufgabensammlung · klassische Strahlensatz-Aufgaben mit Lösungen</div></div></a>
-  <a href="https://www.sos-mathe.ch/g/g6/g66/aufg_g66.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — G66 Ähnliche Dreiecke</div><div class="lk-s">Schweizer Aufgabensammlung · Ähnlichkeit, Höhensatz, Kathetensatz · mit Lösungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/27059/strahlensatz" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Strahlensatz</div><div class="lk-s">Lernpfad mit Erklärung, Beispielen und Aufgaben mit Lösungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/1640/zentrische-streckung" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Zentrische Streckung</div><div class="lk-s">Theorie und Aufgaben · interaktive Lösungen</div></div></a>
+  <a href="https://www.sos-mathe.ch/g/g6/g65/aufg_65.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — G65 Ähnlichkeit</div><div class="lk-s">Schweizer Aufgabensammlung · Strahlensätze, ähnliche Figuren, Höhensatz und Kathetensatz · mit Lösungen</div></div></a>
+  <a href="https://de.serlo.org/mathe/69539/aufgaben-zum-strahlensatz-oder-vierstreckensatz" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Aufgaben zum Strahlensatz</div><div class="lk-s">Fehlende Strecken berechnen · mit Lösungsweg (dort auch «Vierstreckensatz» genannt)</div></div></a>
+  <a href="https://de.serlo.org/mathe/150094/aufgaben-zur-zentrischen-streckung-durch-messen" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Zentrische Streckung zeichnen</div><div class="lk-s">Figuren durch Messen strecken · mit Lösungen</div></div></a>
 </div>
 
 
@@ -1361,6 +1422,9 @@ const BLAU_FILL   = 'rgba(30, 58, 138, 0.15)';
 const GRUEN_FILL  = 'rgba(22, 101, 52, 0.25)';
 const LILA_FILL   = 'rgba(107, 33, 168, 0.20)';
 
+// Auf schmalem Bildschirm wird die 560er-Zeichenfläche stark verkleinert: Die
+// Beschriftungen wachsen dort um den Faktor TS, damit sie lesbar bleiben.
+let TS = 1;
 function initCv(id) {
   const cv = document.getElementById(id);
   if (!cv) return null;
@@ -1381,6 +1445,7 @@ function initCv(id) {
   const rect = cv.getBoundingClientRect();
   const cssW = rect.width  || W;
   const cssH = rect.height || H;
+  TS = cssW < 400 ? 1.5 : 1;
   const bufW = Math.max(1, Math.round(cssW * dpr));
   const bufH = Math.max(1, Math.round(cssH * dpr));
   // Buffer nur dann setzen, wenn sich was geändert hat (vermeidet Flackern und
@@ -1401,7 +1466,7 @@ function initCv(id) {
 function txt(ctx, x, y, s, color = C.tinte, size = 14, align='center', base='middle', weight='600') {
   ctx.save();
   ctx.fillStyle = color;
-  ctx.font = `${weight} ${size}px "Source Sans 3", sans-serif`;
+  ctx.font = `${weight} ${size*TS}px "Source Sans 3", sans-serif`;
   // Halo in der lokalen Hintergrundfarbe (beschriftung() aus mathlib.js): die
   // Beschriftungen liegen hier auf Figurenkanten und Fuellungen und waeren
   // sonst schlecht zu lesen. Zusaetzlich in den Canvas geklemmt, damit keine
@@ -1629,15 +1694,15 @@ function drawStreck() {
   legStrK.textContent = zahlFix(k, 2);
   legStrAbs.textContent = Math.abs(k).toFixed(2);
   legStrFla.textContent = (k*k).toFixed(2);
-  legStrOri.textContent = 'erhalten';   // auch bei k < 0: Drehung um 180°, gleichsinnig
+  legStrOri.textContent = Math.abs(k) < 0.05 ? '–' : 'erhalten';   // auch bei k < 0: Drehung um 180°, gleichsinnig
 
   // Erklärungstext dynamisch
   let erkl;
-  if (Math.abs(k) < 0.05) erkl = 'Bei \\(k \\approx 0\\) schrumpft das Bild auf das Zentrum \\(Z\\).';
+  if (Math.abs(k) < 0.05) erkl = 'Bei \\(k = 0\\) schrumpft das Bild auf das Zentrum \\(Z\\). Das ist keine zentrische Streckung mehr, darum gilt \\(k \\neq 0\\).';
   else if (Math.abs(k - 1) < 0.05) erkl = 'Bei \\(k = 1\\) liegen Original und Bild übereinander (Identität).';
   else if (Math.abs(k + 1) < 0.05) erkl = 'Bei \\(k = -1\\) ist die Streckung eine Punktspiegelung am Zentrum \\(Z\\).';
-  else if (k > 1) erkl = `Vergrösserung: Bild ist um Faktor ${k.toFixed(1)} grösser als Original, Fläche um Faktor ${(k*k).toFixed(2)}.`;
-  else if (k > 0 && k < 1) erkl = `Verkleinerung: Bild ist um Faktor ${k.toFixed(1)} kleiner als Original.`;
+  else if (k > 1) erkl = `Vergrösserung: Jede Strecke ist ${k.toFixed(1)}-mal so lang wie im Original, die Fläche ${(k*k).toFixed(2)}-mal so gross.`;
+  else if (k > 0 && k < 1) erkl = `Verkleinerung: Jede Strecke ist ${k.toFixed(1)}-mal so lang wie im Original, die Fläche ${(k*k).toFixed(2)}-mal so gross.`;
   else erkl = `Negativer Streckfaktor: Bild liegt auf der anderen Seite von \\(Z\\) und ist um \\(180°\\) um \\(Z\\) gedreht; die Orientierung bleibt erhalten. \\(|k| = ${Math.abs(k).toFixed(1)}\\).`;
   erkl += ' <em>Tipp: ziehe Z, A, B oder C — Bild folgt der Streckung von Z aus.</em>';
   erklStr.innerHTML = erkl;
@@ -2226,7 +2291,7 @@ function drawFig() {
   // Zusatztext bei k = ±2 (nur für Polygon-Figuren): die vierfache Fläche wird gezeigt
   if (pts && Math.abs(Math.abs(k) - 2) < 0.05) {
     const figLabel = figForm === 'dreieck' ? 'Dreiecke' : 'Rechtecke';
-    erkl += ` Die hellen blauen ${figLabel} zeigen: vier original-grosse Kopien decken das Bild exakt ab — also Fläche \\(\\times 4 = k^2\\).`;
+    erkl += ` Die hellen blauen ${figLabel} zeigen: vier original-grosse Kopien decken das Bild exakt ab. Der Flächenfaktor ist also \\(4 = k^2\\).`;
   } else if (!pts && Math.abs(Math.abs(k) - 2) < 0.05) {
     erkl += ' Den Beweis mit vier Kopien gibt es nur beim Dreieck und beim Rechteck: Ein Kreis lässt sich nicht lückenlos aus kleineren Kreisen zusammensetzen.';
   }
@@ -2480,7 +2545,7 @@ function midLabelArr(ctx, p1, p2, label, color, sidesign=1) {
   // Bei steilen Strecken ragt der horizontale Text seitlich in die Linie: Abstand so
   // vergrössern, dass die Textbox (halbe Breite w, halbe Höhe 7) die Strecke nicht berührt.
   ctx.save();
-  ctx.font = '600 12px "Source Sans 3", sans-serif';
+  ctx.font = `600 ${12*TS}px "Source Sans 3", sans-serif`;
   const w = ctx.measureText(label).width / 2 + 3;
   ctx.restore();
   const ux = -dy/len, uy = dx/len;
@@ -2565,7 +2630,7 @@ function drawRecht() {
   const belegt = [];
   function kasten(s, x, y, size, align, weight) {
     ctx.save();
-    ctx.font = `${weight || '600'} ${size}px "Source Sans 3", sans-serif`;
+    ctx.font = `${weight || '600'} ${size*TS}px "Source Sans 3", sans-serif`;
     ctx.textAlign = align || 'center';
     ctx.textBaseline = 'middle';
     const m = ctx.measureText(s);
@@ -2674,12 +2739,12 @@ function drawRecht() {
     // q: A bis H, p: H bis B. Ist der Abschnitt zu kurz (α nahe 20° bzw. 70°), stiesse
     // die Beschriftung in «H» (bzw. «A»/«B») — dann eine Zeile tiefer, unter den Abschnitt.
     ctx.save();
-    ctx.font = '600 12px "Source Sans 3", sans-serif';
+    ctx.font = `600 ${12*TS}px "Source Sans 3", sans-serif`;
     const halbQ = ctx.measureText(`q = ${q.toFixed(2)}`).width / 2;
     const halbP = ctx.measureText(`p = ${p.toFixed(2)}`).width / 2;
-    ctx.font = '600 13px "Source Sans 3", sans-serif';
+    ctx.font = `600 ${13*TS}px "Source Sans 3", sans-serif`;
     const halbH = ctx.measureText('H').width / 2;
-    ctx.font = '600 14px "Source Sans 3", sans-serif';
+    ctx.font = `600 ${14*TS}px "Source Sans 3", sans-serif`;
     const breiteA = ctx.measureText('A').width, breiteB = ctx.measureText('B').width;
     ctx.restore();
     const LUECKE = 4;
@@ -2713,10 +2778,13 @@ function drawRecht() {
     // oder weiter unten bzw. oben an der Höhe
     const hTxt = `h = ${h.toFixed(2)}`;
     const yM = (yC+yH)/2;
-    txtFrei(hTxt, [[xH + 12, yM, 'left'], [xH - 12, yM, 'right'],
+    const hKand = [[xH + 12, yM, 'left'], [xH - 12, yM, 'right'],
                    [xH + 12, lerp(yC, yH, 0.7), 'left'], [xH - 12, lerp(yC, yH, 0.7), 'right'],
-                   [xH + 12, lerp(yC, yH, 0.3), 'left'], [xH - 12, lerp(yC, yH, 0.3), 'right']],
-            C.tinte2, 12);
+                   [xH + 12, lerp(yC, yH, 0.3), 'left'], [xH - 12, lerp(yC, yH, 0.3), 'right']];
+    // Zuerst die Stellen, an denen die Beschriftung nicht über die Dreiecksseite ragt
+    const hK = kasten(hTxt, 0, 0, 12, 'left');
+    const ragtNicht = c => hK.x1 - hK.x0 + 13 < (c[2] === 'left' ? p : q) * px * (c[1] - yC) / (yH - yC);
+    txtFrei(hTxt, [...hKand.filter(ragtNicht), ...hKand.filter(c => !ragtNicht(c))], C.tinte2, 12);
   }
 
   // Eckpunkt-Beschriftungen der Drehkopie: fällt eine Ecke genau auf eine Ecke des
@@ -2752,20 +2820,20 @@ function drawRecht() {
   // Erklärungstext je nach Teildreieck
   let erkl;
   if (rechtTri === 'ABC') {
-    erkl = `Das ganze Dreieck ABC: rechter Winkel bei C, Hypotenuse \\(c = ${cVal}\\) auf AB, Katheten \\(a = ${a.toFixed(2)}\\) und \\(b = ${b.toFixed(2)}\\).`;
+    erkl = `Das ganze Dreieck ABC: rechter Winkel bei C, Hypotenuse \\(c = ${cVal}\\) auf AB, Katheten \\(a \\approx ${a.toFixed(2)}\\) und \\(b \\approx ${b.toFixed(2)}\\).`;
   } else if (rechtTri === 'AHC') {
-    erkl = `Teildreieck AHC (links): rechter Winkel bei H, Winkel α bei A bleibt erhalten. Es ist <strong>ähnlich</strong> zu ABC (gemeinsame Winkel α und 90°). Daraus: \\(b/c = q/b\\), also \\(b^2 = q \\cdot c = ${q.toFixed(2)} \\cdot ${cVal} = ${(q*cVal).toFixed(2)}\\) (Kathetensatz).`;
+    erkl = `Teildreieck AHC (links): rechter Winkel bei H, Winkel α bei A bleibt erhalten. Es ist <strong>ähnlich</strong> zu ABC (gemeinsame Winkel α und 90°). Daraus: \\(b/c = q/b\\), also \\(b^2 = q \\cdot c \\approx ${q.toFixed(2)} \\cdot ${cVal} = ${(q.toFixed(2)*cVal).toFixed(1)}\\) (Kathetensatz).`;
     if (alphaD >= 44.5 && alphaD <= 70.5) {
-      erkl += ` Die gestrichelte Kopie zeigt AHC, um H um 90° im Uhrzeigersinn gedreht: ${alphaD === 45 ? 'sie fällt genau auf CHB (bei α = 45° sind beide Teildreiecke kongruent)' : 'so wird die Ähnlichkeit zu CHB direkt sichtbar — gleiche Form, anderes Format'}.`;
+      erkl += ` Die gestrichelte Kopie zeigt AHC, um H um 90° im Uhrzeigersinn gedreht: ${alphaD === 45 ? 'sie fällt genau auf CHB (bei α = 45° sind beide Teildreiecke kongruent)' : 'so wird die Ähnlichkeit zu CHB direkt sichtbar — gleiche Form, andere Grösse'}.`;
     } else {
       erkl += ' Stelle \\(\\alpha\\) auf \\(45°\\) bis \\(70°\\): Dann ist AHC das kleinere Teildreieck, und seine gestrichelte Drehkopie passt in CHB hinein.';
     }
   } else if (rechtTri === 'HS') {
     erkl = `<strong>Höhensatz:</strong> Die Teildreiecke AHC und CHB sind ähnlich (beide rechtwinklig, Winkel α bei A bzw. bei C). Die Höhe \\(h\\) ist Kathete in beiden: \\(h/q = p/h\\), also \\(h^2 = p \\cdot q \\approx ${p.toFixed(2)} \\cdot ${q.toFixed(2)} \\approx ${(p*q).toFixed(2)}\\) und \\(h \\approx ${h.toFixed(2)}\\).`;
   } else {
-    erkl = `Teildreieck CHB (rechts): rechter Winkel bei H, Winkel β bei B bleibt erhalten. <strong>Ähnlich</strong> zu ABC. Daraus: \\(a/c = p/a\\), also \\(a^2 = p \\cdot c = ${p.toFixed(2)} \\cdot ${cVal} = ${(p*cVal).toFixed(2)}\\) (Kathetensatz).`;
+    erkl = `Teildreieck CHB (rechts): rechter Winkel bei H, Winkel β bei B bleibt erhalten. <strong>Ähnlich</strong> zu ABC. Daraus: \\(a/c = p/a\\), also \\(a^2 = p \\cdot c \\approx ${p.toFixed(2)} \\cdot ${cVal} = ${(p.toFixed(2)*cVal).toFixed(1)}\\) (Kathetensatz).`;
     if (alphaD >= 19.5 && alphaD <= 45.5) {
-      erkl += ` Die gestrichelte Kopie zeigt CHB, um H um 90° im Gegen-Uhrzeigersinn gedreht: ${alphaD === 45 ? 'sie fällt genau auf AHC (bei α = 45° sind beide Teildreiecke kongruent)' : 'so wird die Ähnlichkeit zu AHC direkt sichtbar — gleiche Form, anderes Format'}.`;
+      erkl += ` Die gestrichelte Kopie zeigt CHB, um H um 90° im Gegen-Uhrzeigersinn gedreht: ${alphaD === 45 ? 'sie fällt genau auf AHC (bei α = 45° sind beide Teildreiecke kongruent)' : 'so wird die Ähnlichkeit zu AHC direkt sichtbar — gleiche Form, andere Grösse'}.`;
     } else {
       erkl += ' Stelle \\(\\alpha\\) auf \\(20°\\) bis \\(45°\\): Dann ist CHB das kleinere Teildreieck, und seine gestrichelte Drehkopie passt in AHC hinein.';
     }
@@ -3068,7 +3136,7 @@ window.addEventListener('resize', () => {
       const bw = (Math.max(...xs) - Math.min(...xs)) / 2, bh = (Math.max(...ys) - Math.min(...ys)) / 2;
       // Zielmitte so, dass die Kopie ganz im Bild bleibt
       const mx = Math.min(Math.max(ziel[0], RAND + bw), W - RAND - bw);
-      const my = Math.min(Math.max(ziel[1], RAND + bh), H - RAND - bh);
+      const my = Math.min(Math.max(ziel[1], 30 + 22 * TS + bh), H - RAND - bh);   // oben Platz für die Überschrift
       const d = [(mx - bx) * sep, (my - by) * sep];
       const Sk = add(S, d), Ak = add(A, d), Bk = add(B, d);
 
@@ -3088,22 +3156,25 @@ window.addEventListener('resize', () => {
       txt(ctx, Bk[0] + 11, Bk[1] - 4, 'B', C.blau, 12, 'left', 'middle', '700');
       ctx.restore();
 
-      // Seitenlaengen des grossen Dreiecks, jeweils nach aussen versetzt
+      // Seitenlaengen des Bilddreiecks, jeweils nach aussen versetzt; zu kurze Seiten
+      // (kleines |k|) bleiben ohne Zahl, sonst liegt sie auf den Eckpunkten
       ctx.save();
       ctx.globalAlpha = sep;
       const zg = [(S[0] + A2[0] + B2[0]) / 3, (S[1] + A2[1] + B2[1]) / 3];
-      const gL = (p, q) => {
-        const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+      const gL = (p, q, a = 0.5) => {
+        const mx = p[0] + (q[0] - p[0]) * a, my = p[1] + (q[1] - p[1]) * a;
         const dx = q[0] - p[0], dy = q[1] - p[1];
         const L = Math.hypot(dx, dy) || 1;
         let nx = -dy / L, ny = dx / L;
         if ((mx + nx - zg[0]) ** 2 + (my + ny - zg[1]) ** 2 < (mx - nx - zg[0]) ** 2 + (my - ny - zg[1]) ** 2) { nx = -nx; ny = -ny; }
-        return [mx + nx * 16, my + ny * 16];
+        return [mx + nx * 16 * TS, my + ny * 16 * TS];
       };
-      const lSA = gL(S, A2), lSB = gL(S, B2), lAB = gL(A2, B2);
-      txt(ctx, lSA[0], lSA[1], (laenge(S, A2) / EINHEIT).toFixed(2), C.orange, 12, 'center', 'middle', '700');
-      txt(ctx, lSB[0], lSB[1], (laenge(S, B2) / EINHEIT).toFixed(2), C.orange, 12, 'center', 'middle', '700');
-      txt(ctx, lAB[0], lAB[1], (laenge(A2, B2) / EINHEIT).toFixed(2), C.orange, 12, 'center', 'middle', '700');
+      // Bei k um 2 liegt A bzw. B in der Mitte der Bildstrecke: Zahl dann näher an A' bzw. B'
+      const anteil = k > 1.6 ? 0.78 : 0.5;
+      const lSA = gL(S, A2, anteil), lSB = gL(S, B2, anteil), lAB = gL(A2, B2);
+      if (laenge(S, A2) > 70) txt(ctx, lSA[0], lSA[1], (laenge(S, A2) / EINHEIT).toFixed(2), C.orange, 12, 'center', 'middle', '700');
+      if (laenge(S, B2) > 70) txt(ctx, lSB[0], lSB[1], (laenge(S, B2) / EINHEIT).toFixed(2), C.orange, 12, 'center', 'middle', '700');
+      if (laenge(A2, B2) > 70) txt(ctx, lAB[0], lAB[1], (laenge(A2, B2) / EINHEIT).toFixed(2), C.orange, 12, 'center', 'middle', '700');
       ctx.restore();
     }
 
@@ -3128,7 +3199,7 @@ window.addEventListener('resize', () => {
 
     let erkl;
     if (Math.abs(k) < 0.06) {
-      erkl = 'Für \\(k \\to 0\\) fällt die Bildgerade in das Zentrum \\(S\\) — die Figur entartet, Verhältnisse sind nicht mehr definiert.';
+      erkl = 'Nahe bei \\(k = 0\\) schrumpft die Bildstrecke auf das Zentrum \\(S\\). Für \\(k = 0\\) gibt es keine Bildgerade mehr, darum gilt \\(k \\neq 0\\).';
     } else if (Math.abs(k - 1) < 0.03) {
       erkl = '\\(k = 1\\): Bild und Original fallen zusammen, die beiden Parallelen liegen aufeinander.';
     } else if (k < 0) {
@@ -3136,7 +3207,7 @@ window.addEventListener('resize', () => {
     } else if (k < 1) {
       erkl = 'Verkleinerung: das Bilddreieck liegt innerhalb des Originals. Alle drei Streckenverhältnisse sind \\(k\\), das Flächenverhältnis \\(k^2\\).';
     } else {
-      erkl = 'Vergrösserung: alle drei Streckenverhältnisse sind \\(k\\), das Flächenverhältnis \\(k^2\\). Ziehe \\(S\\), \\(A\\) oder \\(B\\) — daran ändert sich nichts.';
+      erkl = 'Vergrösserung: alle drei Streckenverhältnisse sind \\(k\\), das Flächenverhältnis \\(k^2\\). Ziehe \\(S\\), \\(A\\) oder \\(B\\): Daran ändert sich nichts.';
     }
     const box = document.getElementById('sl-erkl');
     box.innerHTML = erkl;
@@ -3179,6 +3250,7 @@ window.addEventListener('resize', () => {
   togF.addEventListener('change', zeichne);
   window.addEventListener('resize', zeichne);
   zeichne();
+  if (document.fonts) document.fonts.ready.then(zeichne);
 })();
 </script>
 
