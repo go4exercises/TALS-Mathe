@@ -335,9 +335,10 @@ MathJax = {
     <ul>
       <li>Ich kann Sinus, Cosinus und Tangens als Seitenverhältnisse am rechtwinkligen Dreieck definieren.</li>
       <li>Ich kann fehlende Seiten und Winkel im rechtwinkligen Dreieck berechnen.</li>
-      <li>Ich kann die Spezialwinkel \(30°\), \(45°\), \(60°\) aus halbem Quadrat und halbem gleichseitigem Dreieck herleiten.</li>
-      <li>Ich kann Sinus- und Cosinussatz am schiefwinkligen Dreieck anwenden.</li>
-      <li>Ich kann Vermessungsaufgaben (Höhen, Distanzen) trigonometrisch lösen.</li>
+      <li>Ich kann die Werte für \(30°\), \(45°\), \(60°\) aus halbem Quadrat und halbem gleichseitigem Dreieck herleiten und damit exakt rechnen.</li>
+      <li>Ich kann im allgemeinen Dreieck begründet zwischen Sinus- und Cosinussatz wählen, damit rechnen und im Fall SSW alle Lösungen angeben.</li>
+      <li>Ich kann den Flächeninhalt eines Dreiecks aus zwei Seiten und dem Zwischenwinkel berechnen.</li>
+      <li>Ich kann Vermessungsaufgaben mit Höhen- und Tiefenwinkeln und Figuren aus mehreren Dreiecken lösen.</li>
     </ul>
   </div>
 </details>
@@ -353,7 +354,7 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — wie hoch ist der Baum?</h2>
 
-<p>Du stehst vor einem grossen Baum und möchtest seine Höhe wissen — ohne hinaufzuklettern und ohne Massband. Du gehst ein Stück vom Stamm weg, peilst die Baumspitze an und misst mit einem einfachen Winkelmesser den <strong>Sehwinkel</strong> nach oben. Mehr brauchst du nicht. Aber wie wird daraus die Höhe?</p>
+<p>Du stehst vor einem grossen Baum und möchtest seine Höhe wissen — ohne hinaufzuklettern. Du gehst ein Stück vom Stamm weg, misst deinen <strong>Abstand</strong> zum Stamm, peilst die Baumspitze an und misst mit einem einfachen Winkelmesser den <strong>Sehwinkel</strong> nach oben. Mehr als diese zwei Messungen brauchst du nicht. Aber wie wird daraus die Höhe?</p>
 
 <div class="baum-box">
   <div class="widget-titelzeile">
@@ -395,7 +396,7 @@ MathJax = {
   <div class="bb-cap">Verschiebe die Person (Abstand \(d\)) und kippe ihre Blickrichtung (Sehwinkel \(\alpha\)). Die rote Linie zeigt die tatsächliche Baumhöhe, die zum gewählten Sichtstrahl und Standort passt. Die Augenhöhe der Person vernachlässigen wir: Der Sichtstrahl beginnt am Boden.</div>
 </div>
 
-<p>Was du bemerkst: Die beiden Messgrössen \(d\) und \(\alpha\) reichen aus, um die Höhe eindeutig festzulegen. Verändere nur den Abstand, und der Sehwinkel zur Spitze ändert sich mit. Verändere nur den Winkel, und die berechnete Höhe ändert sich. <strong>Wie</strong> aus \(d\) und \(\alpha\) genau die Höhe wird — das ist die zentrale Frage dieses Kapitels.</p>
+<p>Was du bemerkst: Die beiden Messgrössen \(d\) und \(\alpha\) reichen aus, um die Höhe eindeutig festzulegen. Verändere nur den Abstand: Die Höhe ändert sich im gleichen Verhältnis. Verändere nur den Winkel: Die Höhe ändert sich auch, aber nicht im gleichen Verhältnis. <strong>Wie</strong> aus \(d\) und \(\alpha\) genau die Höhe wird — das ist die zentrale Frage dieses Kapitels.</p>
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Was kann Trigonometrie?</div>
@@ -438,10 +439,10 @@ MathJax = {
     <div class="bedien">
       <div class="regler">
         <div class="regler-label">
-          <span>Streckfaktor \(k\) für 2. und 3. Dreieck</span>
+          <span>Streckfaktor \(k\) von Dreieck zu Dreieck</span>
           <span class="wert" id="lbl-aehnK1">1.6</span>
         </div>
-        <input type="range" id="sld-aehnK1" min="1.1" max="2.0" step="0.1" value="1.6">
+        <input type="range" id="sld-aehnK1" min="1.4" max="2.0" step="0.1" value="1.6">
       </div>
 
       <div class="regler">
@@ -484,7 +485,7 @@ MathJax = {
       </div>
 
       <div class="erklaerung">
-        Drei rechtwinklige Dreiecke mit demselben Winkel \(\alpha\), aber unterschiedlicher Grösse. Strecke \(c\) entlang einer Achse, die Hypotenusen liegen aufeinander. Egal wie gross das Dreieck ist — das Verhältnis \(a/c\) hängt nur von \(\alpha\) ab. Das ist der Sinus.
+        Drei rechtwinklige Dreiecke mit demselben Winkel \(\alpha\), aber unterschiedlicher Grösse. Das zweite ist \(k\)-mal so gross wie das erste, das dritte \(k\)-mal so gross wie das zweite. Egal wie gross das Dreieck ist — das Verhältnis \(a/c\) hängt nur von \(\alpha\) ab. Das ist der Sinus.
       </div>
     </div>
   </div>
@@ -496,7 +497,7 @@ MathJax = {
   <p>\[\frac{a}{c} = \frac{a'}{c'} = \frac{a''}{c''} = \ldots = \text{const.}\]</p>
   <p>\[\frac{b}{c} = \frac{b'}{c'} = \frac{b''}{c''} = \ldots = \text{const.}\]</p>
   <p>\[\frac{a}{b} = \frac{a'}{b'} = \frac{a''}{b''} = \ldots = \text{const.}\]</p>
-  <p style="margin-top:6px">Diese drei Konstanten hängen nur vom Winkel \(\alpha\) ab — und genau das nennen wir die <em>Winkelfunktionen</em> \(\sin\alpha\), \(\cos\alpha\) und \(\tan\alpha\).</p>
+  <p style="margin-top:6px">Dabei ist \(c\) die Hypotenuse, \(a\) liegt dem Winkel \(\alpha\) gegenüber, \(b\) liegt an ihm an. Die drei Konstanten hängen nur vom Winkel \(\alpha\) ab — und genau das nennen wir die <em>Winkelfunktionen</em> \(\sin\alpha\), \(\cos\alpha\) und \(\tan\alpha\).</p>
 </div>
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">📽 Präsentation: Das rechtwinklige Dreieck</div>
@@ -507,7 +508,7 @@ MathJax = {
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Rechtwinkliges Dreieck</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Hypotenuse liegt …</p><ul class="mc-optionen"><li data-opt="A">am rechten Winkel an</li><li data-opt="B">dem rechten Winkel gegenüber</li><li data-opt="C">beliebig</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Sie ist die längste Seite; die beiden anderen heissen Katheten.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die dem Winkel \(\alpha\) gegenüberliegende Kathete heisst <span class="mc-luecke"></span>kathete.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Gegen- — die anliegende heisst Ankathete.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die beiden Seiten, die den rechten Winkel einschliessen, heissen <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Katheten. Die dritte Seite ist die Hypotenuse.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Katheten \(6\) und \(8\): Hypotenuse?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(c = \sqrt{36 + 64} = \sqrt{100} = 10\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum hängen die Seitenverhältnisse nur vom Winkel ab, nicht von der Dreiecksgrösse?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Alle rechtwinkligen Dreiecke mit demselben spitzen Winkel sind ähnlich (WW) — ihre Seiten sind proportional, die Verhältnisse also identisch. Genau das macht \(\sin\), \(\cos\), \(\tan\) zu Funktionen des Winkels.</div></details></div>
 </details>
@@ -518,7 +519,7 @@ MathJax = {
 
 <ul>
   <li><strong>Gegenkathete GK</strong> — die Seite gegenüber dem betrachteten Winkel \(x\)</li>
-  <li><strong>Ankathete AK</strong> — die Seite, die am Winkel \(x\) anliegt (und kein rechter Winkel daran)</li>
+  <li><strong>Ankathete AK</strong> — die Seite, die am Winkel \(x\) anliegt und nicht die Hypotenuse ist</li>
   <li><strong>Hypotenuse H</strong> — die Seite gegenüber dem rechten Winkel (die längste)</li>
 </ul>
 
@@ -585,7 +586,7 @@ MathJax = {
       </div>
 
       <div class="erklaerung" id="erkl-defwf">
-        <strong>Sinus:</strong> Verhältnis von Gegenkathete zu Hypotenuse. \(\sin 35° = \dfrac{GK}{H} = \dfrac{5.74}{10.00} = 0.574\).
+        <strong>Sinus:</strong> Verhältnis von Gegenkathete zu Hypotenuse. \(\sin 35° = \dfrac{GK}{H} \approx \dfrac{5.74}{10.00} \approx 0.574\).
       </div>
     </div>
   </div>
@@ -625,13 +626,13 @@ MathJax = {
       </tr>
     </tbody>
   </table>
-  <p style="margin-top:6px">Merkregel: <em>Sinus eines Winkels = Cosinus seines Komplements</em>. Daher der Name „<strong>co</strong>sinus" (Komplement-Sinus). Tangens ist immer der Quotient — und der Tangens des Komplementwinkels ist sein Kehrwert.</p>
+  <p style="margin-top:6px">Merkregel: <em>Sinus eines Winkels = Cosinus seines Komplements</em>. Daher der Name „<strong>co</strong>sinus" (Komplement-Sinus). Der Tangens ist der Quotient der beiden: \(\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}\), denn \(\dfrac{a}{c} : \dfrac{b}{c} = \dfrac{a}{b}\). Der Tangens des Komplementwinkels ist sein Kehrwert.</p>
 </div>
 
 <!-- ══ 6. SPEZIALWINKEL ══ -->
 <h3 id="spezialwinkel">Spezialwinkel 30°, 45°, 60° <a class="quer" href="g5-2a-dreiecke.html#halbes-dreieck">↩ 5.2a</a></h3>
 
-<p>Für drei besonders einfache Winkel lassen sich Sinus, Cosinus und Tangens <em>exakt</em> angeben — als einfache Brüche mit \(\sqrt{2}\) oder \(\sqrt{3}\). Diese Werte sollte man auswendig kennen.</p>
+<p>Für drei besonders einfache Winkel lassen sich Sinus, Cosinus und Tangens <em>exakt</em> angeben — als einfache Brüche mit \(\sqrt{2}\) oder \(\sqrt{3}\). Diese Werte solltest du auswendig kennen.</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -715,7 +716,7 @@ MathJax = {
   <p>\[\alpha = \arcsin\frac{GK}{H} = \arcsin\frac{a}{c}\]</p>
   <p>\[\alpha = \arccos\frac{AK}{H} = \arccos\frac{b}{c}\]</p>
   <p>\[\alpha = \arctan\frac{GK}{AK} = \arctan\frac{a}{b}\]</p>
-  <p style="margin-top:6px"><em>Eingabe am Taschenrechner</em>: Modus auf DEG (oder RAD je nach Aufgabe), dann <code>sin⁻¹</code>, <code>cos⁻¹</code>, <code>tan⁻¹</code> drücken. Probe: \(\sin(\arcsin x) = x\).</p>
+  <p style="margin-top:6px"><em>Eingabe am Taschenrechner</em>: Modus auf DEG (oder RAD je nach Aufgabe), dann <code>sin⁻¹</code>, <code>cos⁻¹</code>, <code>tan⁻¹</code> drücken. Probe: \(\sin(\arcsin x) = x\). Achtung: Die Taste <code>sin⁻¹</code> steht für die Umkehrung, nicht für den Kehrwert \(\dfrac{1}{\sin x}\).</p>
 </div>
 
 <h3 id="hoehenwinkel">Höhenwinkel, Tiefenwinkel und Steigung in Prozent</h3>
@@ -724,7 +725,7 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Höhenwinkel, Tiefenwinkel, Steigung</div>
-  <p><strong>Höhenwinkel:</strong> Winkel zwischen der Horizontalen durch das Auge und dem Blick nach oben.</p>
+  <p><strong>Höhenwinkel:</strong> Winkel zwischen der Horizontalen durch das Auge und dem Blick nach oben. Im Einstieg hiess er Sehwinkel.</p>
   <p><strong>Tiefenwinkel:</strong> Winkel zwischen der Horizontalen durch das Auge und dem Blick nach unten.</p>
   <p><strong>Steigung:</strong> Höhenunterschied geteilt durch die <em>horizontale</em> Strecke. Mit dem Steigungswinkel \(\alpha\) gilt:</p>
   <p>\[\text{Steigung} = \frac{\text{Höhenunterschied}}{\text{horizontale Strecke}} = \tan\alpha\]</p>
@@ -750,7 +751,7 @@ MathJax = {
 
 <h2 id="schief-dreieck">Berechnungen am schiefwinkligen Dreieck</h2>
 
-<p>Was, wenn das Dreieck <strong>keinen rechten Winkel</strong> hat? Dann hilft sin/cos/tan im Dreieck nicht direkt. Die Lösung sind zwei Sätze, die in <strong>jedem</strong> Dreieck gelten: der <strong>Sinussatz</strong> und der <strong>Cosinussatz</strong>.</p>
+<p>Was, wenn das Dreieck <strong>keinen rechten Winkel</strong> hat? Dann gibt es keine Hypotenuse, und «Gegenkathete durch Hypotenuse» gilt nicht. Die Lösung sind zwei Sätze, die in <strong>jedem</strong> Dreieck gelten: der <strong>Sinussatz</strong> und der <strong>Cosinussatz</strong>.</p>
 
 <div class="block block-def">
   <div class="block-titel">📘 Bezeichnungs-Konvention</div>
@@ -840,11 +841,13 @@ MathJax = {
   <div class="block-titel">⭐ Sinussatz</div>
   <p>In jedem beliebigen Dreieck \(\triangle ABC\) ist das Verhältnis der Länge einer Seite zum Sinus des gegenüberliegenden Winkels gleich dem Durchmesser des Umkreises:</p>
   <p>\[\frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} = 2r\]</p>
+  <p style="margin-top:6px"><strong>Warum?</strong> Die Höhe \(h_c\) gehört zu zwei rechtwinkligen Dreiecken: \(h_c = b\cdot\sin\alpha\) und \(h_c = a\cdot\sin\beta\). Gleichsetzen und umformen ergibt \(\dfrac{a}{\sin\alpha} = \dfrac{b}{\sin\beta}\).</p>
 </div>
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Wann anwenden?</div>
   <p>Den Sinussatz können wir verwenden, wenn wir <strong>zwei Winkel und eine Seite</strong> kennen (Fälle WSW und WWS) — oder wenn <strong>zwei Seiten und der einer Seite gegenüberliegende Winkel</strong> gegeben sind (Fall SSW).</p>
+  <p>SSW umfasst zwei Fälle. Liegt der Winkel der <em>grösseren</em> der beiden Seiten gegenüber (SsW), gibt es genau ein Dreieck. Liegt er der <em>kleineren</em> gegenüber (sSW), sind zwei, ein oder kein Dreieck möglich.</p>
 </div>
 
 <div class="anim">
@@ -897,6 +900,19 @@ MathJax = {
   </div>
 </div>
 
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel — zwei Dreiecke aus denselben Angaben</div>
+  <p>Gegeben sind \(a = 6\) cm, \(c = 9\) cm und \(\alpha = 32°\). Der Winkel liegt der kleineren Seite gegenüber, also prüfen wir zuerst die Höhe: \(h = 9 \cdot \sin(32°) \approx 4.77\) cm. Wegen \(h < a < c\) gibt es zwei Dreiecke.</p>
+  <p>\[\sin\gamma = \frac{9 \cdot \sin(32°)}{6} \approx 0.7949\]</p>
+  <p>Der Rechner liefert den spitzen Winkel. Ein Winkel und sein Nebenwinkel haben denselben Sinus, darum passt auch der stumpfe:</p>
+  <p>\[\gamma_1 \approx 52.6° \qquad \gamma_2 \approx 180° - 52.6° = 127.4°\]</p>
+  <p>Beide Winkel sind möglich, denn \(\alpha + \gamma_2 \approx 159.4° < 180°\). Die Winkelsumme gibt \(\beta\), der Sinussatz die dritte Seite \(b\):</p>
+  <ul>
+    <li>Dreieck 1: \(\beta_1 \approx 95.4°\), \(b_1 \approx 11.3\) cm</li>
+    <li>Dreieck 2: \(\beta_2 \approx 20.6°\), \(b_2 \approx 3.99\) cm</li>
+  </ul>
+</div>
+
 <!-- ══ 9. COSINUSSATZ ══ -->
 <h3 id="cosinussatz">Cosinussatz <a class="quer" href="g5-2a-dreiecke.html#pythagoras">↩ 5.2a</a></h3>
 
@@ -942,7 +958,7 @@ MathJax = {
       </div>
       <div class="regler">
         <div class="regler-label">
-          <span>Winkel \(\alpha\) (zwischen b und c)</span>
+          <span>Winkel \(\alpha\) (zwischen \(b\) und \(c\))</span>
           <span class="wert" id="lbl-cosAlpha">60°</span>
         </div>
         <input type="range" id="sld-cosAlpha" min="20" max="160" step="5" value="60">
@@ -983,6 +999,7 @@ MathJax = {
     <li>Wenn <strong>drei Seiten</strong> gegeben sind (Fall SSS) und ein Winkel gesucht wird (auflösen nach \(\cos\alpha\)).</li>
     <li>Bei <em>SSW</em> ist der Cosinussatz auch möglich, aber der Sinussatz ist einfacher.</li>
   </ul>
+  <p style="margin-top:6px"><strong>Weitere Winkel:</strong> Kennst du nach dem Cosinussatz alle drei Seiten, rechne den nächsten Winkel nochmals mit dem Cosinussatz, dann ist er eindeutig. Mit dem Sinussatz zeigt der Rechner immer den spitzen Winkel, auch wenn der stumpfe richtig wäre. Nimm ihn darum nur für den Winkel gegenüber der <em>kürzeren</em> der beiden anderen Seiten: Dieser ist sicher spitz.</p>
   <p style="margin-top:6px"><strong>Vorzeichen-Hinweis:</strong> Für <em>stumpfe</em> Winkel (\(\alpha > 90°\)) ist \(\cos\alpha < 0\), und der Term \(-2bc\cos\alpha\) wird <em>positiv</em> — die gegenüberliegende Seite \(a\) wird also <em>länger</em> als bei \(\alpha = 90°\) (Pythagoras-Fall \(\cos\alpha = 0\)). Beim Auflösen nach \(\cos\alpha\) im SSS-Fall: ein <em>negatives</em> Resultat zeigt direkt einen stumpfen Winkel an — also nicht etwa als Vorzeichen-Fehler missdeuten. Warum der Cosinus eines stumpfen Winkels negativ ist, zeigt erst der Einheitskreis <a class="quer" href="g5-4-einheitskreis.html#quadranten">↗ 5.4</a>. Der Taschenrechner rechnet aber schon jetzt richtig: \(\cos 110° \approx -0.342\) und \(\arccos(-0.05) \approx 92.87°\).</p>
 </div>
 
@@ -1041,7 +1058,7 @@ MathJax = {
     <rect x="14" y="266" width="222" height="68" rx="6" ry="6" fill="#e6eef7" stroke="#1a4f8a" stroke-width="1.6"/>
     <text x="125" y="288" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1a4f8a">Sinussatz</text>
     <text x="125" y="307" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1a1a1a">a / sin α  =  b / sin β  =  c / sin γ</text>
-    <text x="125" y="325" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1a1a1a">(zwei der drei Seite-Winkel-Paare)</text>
+    <text x="125" y="325" font-family="sans-serif" font-size="11" text-anchor="middle" fill="#1a1a1a">(Fälle WSW, WWS, SSW)</text>
 
     <!-- Pfeil rechts: SWS / SSS -->
     <line x1="530" y1="300" x2="595" y2="300" stroke="#1a1a1a" stroke-width="1.4" marker-end="url(#g53-arrow)"/>
@@ -1078,10 +1095,10 @@ MathJax = {
   </svg>
 
   <ul style="margin-left:1.4em;margin-top:4px;line-height:1.8">
-    <li>Wir können in einem beliebigen Dreieck <em>alle</em> Teile berechnen, wenn drei Teile gegeben sind, die den Kongruenzsätzen entsprechen.</li>
+    <li>Wir können in einem beliebigen Dreieck <em>alle</em> Teile berechnen, wenn drei Teile gegeben sind, darunter mindestens eine Seite. Im Fall SSW kann es zwei Dreiecke geben.</li>
     <li>Für die Fälle <strong>WSW, WWS und SSW</strong> verwenden wir den <em>Sinussatz</em>.</li>
     <li>Für <strong>SWS und SSS</strong> verwenden wir den <em>Cosinussatz</em>.</li>
-    <li>Beim Berechnen <strong>stumpfer Winkel</strong> mit dem Sinussatz muss der Winkel allenfalls als \(180° - \arcsin(\ldots)\) bestimmt werden — sonst entgeht uns die zweite Lösung im SSW-Fall.</li>
+    <li>Beim Berechnen <strong>stumpfer Winkel</strong> mit dem Sinussatz muss der Winkel allenfalls als \(180° - \arcsin(\ldots)\) bestimmt werden — sonst entgeht uns die zweite Lösung im Fall SSW oder ein stumpfer Winkel.</li>
   </ul>
 </div>
 <div class="block block-tipp" style="margin-top:10px">
@@ -1177,23 +1194,43 @@ MathJax = {
   <p style="margin-top:6px">Rechtwinkliger Fall (\(\varphi = 90°\), also \(\sin\varphi = 1\)): \(A = \tfrac{p\cdot q}{2}\) — die übliche Formel für rechtwinklige Dreiecke mit den Katheten \(p\) und \(q\).</p>
 </div>
 
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel — Grundstück aus zwei Dreiecken</div>
+  <p>Von einem viereckigen Grundstück \(ABCD\) sind \(a = \overline{AB} = 50\) m, \(b = \overline{BC} = 36\) m, \(c = \overline{CD} = 44\) m, \(\beta = 105°\) und \(\gamma = 98°\) gemessen. Gesucht sind die Seite \(d = \overline{AD}\) und der Flächeninhalt.</p>
+  <svg viewBox="0 0 228 202" style="width:100%;max-width:280px;height:auto;display:block;margin:8px 0" role="img" aria-label="Viereck ABCD mit Diagonale AC: AB = 50 m, BC = 36 m, CD = 44 m, Winkel bei B 105 Grad, bei C 98 Grad"><polygon points="26.0,175.9 176.0,175.9 204.0,71.6" fill="rgba(26,79,138,0.10)"/><polygon points="26.0,175.9 204.0,71.6 82.4,20.0" fill="rgba(31,107,58,0.10)"/><line x1="26.0" y1="175.9" x2="176.0" y2="175.9" stroke="#1a4f8a" stroke-width="1.8"/><line x1="176.0" y1="175.9" x2="204.0" y2="71.6" stroke="#1a4f8a" stroke-width="1.8"/><line x1="204.0" y1="71.6" x2="82.4" y2="20.0" stroke="#1a4f8a" stroke-width="1.8"/><line x1="82.4" y1="20.0" x2="26.0" y2="175.9" stroke="#a83a3a" stroke-width="1.8"/><line x1="26.0" y1="175.9" x2="204.0" y2="71.6" stroke="#1c1a17" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M180.7 158.5 A18 18 0 0 0 158.0 175.9" fill="none" stroke="#1a4f8a" stroke-width="1.4"/><text x="159.0" y="154.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">105°</text><path d="M186.7 81.7 A20 20 0 0 0 198.8 90.9" fill="none" stroke="#1c1a17" stroke-width="1.4"/><path d="M180.0 61.4 A26 26 0 0 0 181.5 84.7" fill="none" stroke="#1c1a17" stroke-width="1.4"/><text x="184.6" y="101.0" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">γ₁</text><text x="166.0" y="78.0" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">γ₂</text><text x="101.0" y="192.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">50 m</text><text x="197.0" y="131.7" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#1a4f8a">36 m</text><text x="151.2" y="37.8" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#1a4f8a">44 m</text><text x="48.2" y="95.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#a83a3a">d = ?</text><text x="94.7" y="127.1" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">e</text><text x="16.0" y="187.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">A</text><text x="182.0" y="192.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">B</text><text x="216.0" y="75.6" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">C</text><text x="78.4" y="12.0" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">D</text><circle cx="26.0" cy="175.9" r="2.6" fill="#1c1a17"/><circle cx="176.0" cy="175.9" r="2.6" fill="#1c1a17"/><circle cx="204.0" cy="71.6" r="2.6" fill="#1c1a17"/><circle cx="82.4" cy="20.0" r="2.6" fill="#1c1a17"/></svg>
+  <p><strong>Plan:</strong> Die Diagonale \(e = \overline{AC}\) teilt das Viereck in zwei Dreiecke. Im ersten kennen wir genug, das zweite braucht \(e\) und den Winkel \(\gamma_2\).</p>
+  <p>Dreieck \(ABC\), Cosinussatz (SWS):</p>
+  <p>\[e = \sqrt{50^2 + 36^2 - 2 \cdot 50 \cdot 36 \cdot \cos(105°)}\]</p>
+  <p>\[e \approx 68.76 \text{ m}\]</p>
+  <p>Dreieck \(ABC\), Sinussatz. \(\gamma_1\) ist spitz, weil \(\beta\) schon stumpf ist:</p>
+  <p>\[\sin\gamma_1 = \frac{50 \cdot \sin(105°)}{e} \approx 0.7024\]</p>
+  <p>\[\gamma_1 \approx 44.62° \qquad \gamma_2 = 98° - \gamma_1 \approx 53.38°\]</p>
+  <p>Dreieck \(ACD\), Cosinussatz (SWS):</p>
+  <p>\[d = \sqrt{e^2 + 44^2 - 2 \cdot e \cdot 44 \cdot \cos\gamma_2}\]</p>
+  <p>\[d \approx 55.3 \text{ m}\]</p>
+  <p>Flächeninhalt aus beiden Dreiecken:</p>
+  <p>\[A = \frac{50 \cdot 36}{2}\sin(105°) + \frac{e \cdot 44}{2}\sin\gamma_2\]</p>
+  <p>\[A \approx 869 + 1214 \approx 2083 \text{ m}^2\]</p>
+  <p>Rechne mit den ungerundeten Zwischenresultaten weiter und runde erst am Schluss.</p>
+</div>
+
 <!-- ══ 9. AUFGABEN ══ -->
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — Sinus mit Winkel verwechseln</div>
-  <p>\(\sin(\alpha)\) ist eine <strong>Zahl zwischen \(0\) und \(1\)</strong> (im rechtwinkligen Dreieck) — das Verhältnis von Gegenkathete zu Hypotenuse. Es ist nicht der Winkel selbst. Aus \(\sin(\alpha) = 0.5\) folgt \(\alpha = 30°\) (nach Anwendung von \(\arcsin\) bzw. \(\sin^{-1}\)). Wer „\(\sin(\alpha) = 30\)" oder „\(\alpha = 0.5\)" hinschreibt, vermischt zwei verschiedene Grössen.</p>
+  <p>\(\sin(\alpha)\) ist eine <strong>Zahl zwischen \(0\) und \(1\)</strong> (im rechtwinkligen Dreieck) — das Verhältnis von Gegenkathete zu Hypotenuse. Es ist nicht der Winkel selbst. Aus \(\sin(\alpha) = 0.5\) folgt im rechtwinkligen Dreieck \(\alpha = 30°\) (nach Anwendung von \(\arcsin\) bzw. \(\sin^{-1}\)). Wer „\(\sin(\alpha) = 30\)" oder „\(\alpha = 0.5\)" hinschreibt, vermischt zwei verschiedene Grössen.</p>
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — SSW-Mehrdeutigkeit übersehen</div>
-  <p>Beim Sinussatz mit gegebener Seite, gegenüberliegendem Winkel und einer zweiten Seite (SSW-Fall) gibt es manchmal <strong>zwei</strong> Lösungen — den spitzen Winkel \(\arcsin(\ldots)\) und den stumpfen Winkel \(180° - \arcsin(\ldots)\). Beide musst du prüfen: passt der zweite Winkel mit \(\alpha + \beta < 180°\), ist er eine echte zweite Lösung. Wer nur den Taschenrechner-Wert nimmt, übersieht die zweite Konfiguration.</p>
+  <p>Beim Sinussatz mit gegebener Seite, gegenüberliegendem Winkel und einer zweiten Seite (SSW-Fall) gibt es manchmal <strong>zwei</strong> Lösungen — den spitzen Winkel \(\arcsin(\ldots)\) und den stumpfen Winkel \(180° - \arcsin(\ldots)\). Beide musst du prüfen: Ist die Summe aus dem gegebenen und dem stumpfen Winkel kleiner als \(180°\), gibt es ein zweites Dreieck. Wer nur den Taschenrechner-Wert nimmt, übersieht die zweite Konfiguration.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Schiefwinkliges Dreieck</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Der Sinussatz lautet …</p><ul class="mc-optionen"><li data-opt="A">\(\tfrac{a}{\sin\alpha} = \tfrac{b}{\sin\beta} = \tfrac{c}{\sin\gamma}\)</li><li data-opt="B">\(a^2 = b^2 + c^2\)</li><li data-opt="C">\(\sin\alpha + \sin\beta = \sin\gamma\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Seite zu Sinus des Gegenwinkels — in jedem Dreieck konstant (Umkreisdurchmesser).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Cosinussatz \(c^2 = a^2 + b^2 - 2ab\cos\gamma\) wird für \(\gamma = 90°\) zum Satz des <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Pythagoras — denn \(\cos(90°) = 0\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wann brauchst du den Cosinussatz statt des Sinussatzes?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Bei SWS (zwei Seiten + eingeschlossener Winkel) und SSS (drei Seiten) — dort fehlt jedes Seite-Gegenwinkel-Paar.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Gegeben \(a = 7\), \(\alpha = 40°\), \(\beta = 60°\): Skizziere den Lösungsweg für \(b\).</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Sinussatz: \(\tfrac{b}{\sin 60°} = \tfrac{7}{\sin 40°}\) → \(b = 7 \cdot \tfrac{\sin 60°}{\sin 40°} \approx 9.4\). Danach \(\gamma = 80°\) und \(c\) analog.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">\(a = 7\), \(b = 15\), \(\gamma = 60°\): Wie lang ist \(c\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Cosinussatz (SWS), denn kein Paar aus Seite und Gegenwinkel ist bekannt: \(c^2 = 49 + 225 - 210 \cdot \tfrac{1}{2} = 169\), also \(c = 13\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Gegeben \(a = 7\), \(\alpha = 40°\), \(\beta = 60°\): Beschreibe den Lösungsweg für \(b\).</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Sinussatz: \(\tfrac{b}{\sin 60°} = \tfrac{7}{\sin 40°}\) → \(b = 7 \cdot \tfrac{\sin 60°}{\sin 40°} \approx 9.4\). Danach \(\gamma = 80°\) und \(c\) analog.</div></details></div>
 </details>
 
 <h2 id="aufgaben">Aufgaben</h2>
@@ -1202,12 +1239,12 @@ MathJax = {
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Welches Werkzeug? \(\sin/\cos/\tan\), Sinussatz oder Cosinussatz?</span></div>
 
-  <p>Welche Methode löst die Aufgabe am direktesten?</p>
+  <p>Womit löst du die Aufgabe am schnellsten: Satz des Pythagoras, \(\sin/\cos/\tan\), Sinussatz oder Cosinussatz? Begründe und rechne dann.</p>
   <ol class="aufg-liste">
     <li>Im Dreieck gilt \(\gamma = 90°\), \(a = 5\), \(b = 12\) — gesucht ist \(c\).</li>
     <li>Im Dreieck sind \(\alpha = 40°\), \(\beta = 70°\), \(c = 10\) bekannt — gesucht ist \(a\).</li>
     <li>Im Dreieck sind \(a = 8\), \(b = 6\) und der eingeschlossene Winkel \(\gamma = 50°\) bekannt — gesucht ist \(c\).</li>
-    <li>Im Dreieck sind alle drei Seiten \(a = 5\), \(b = 7\), \(c = 9\) bekannt — gesucht sind die Winkel.</li>
+    <li>Im Dreieck sind alle drei Seiten \(a = 5\), \(b = 7\), \(c = 9\) bekannt — gesucht ist der grösste Winkel.</li>
     <li>Rampe: Höhe 30 cm, Länge horizontal 4.50 m — gesucht ist der Steigungswinkel.</li>
     <li>Im Dreieck sind \(a = 12\), \(\alpha = 35°\) und \(b = 9\) bekannt — gesucht ist \(\beta\).</li>
   </ol>
@@ -1217,11 +1254,11 @@ MathJax = {
     <div class="block-titel">🟢 Lösung</div>
     <ol class="aufg-liste">
     <li><strong>Pythagoras</strong> (rechtwinkliges Dreieck, zwei Katheten gegeben): \(c = \sqrt{5^2+12^2} = 13\).</li>
-    <li><strong>Sinussatz</strong> (WSW: zwei Winkel und die von ihnen eingeschlossene Seite \(c\)). Erst \(\gamma = 180° - 110° = 70°\), dann \(a = c\cdot\sin(\alpha)/\sin(\gamma) = 10\cdot\sin(40°)/\sin(70°) \approx 6.84\).</li>
-    <li><strong>Cosinussatz</strong> (SWS: zwei Seiten + eingeschlossener Winkel): \(c = \sqrt{8^2 + 6^2 - 2\cdot 8\cdot 6\cdot\cos(50°)} \approx 6.19\).</li>
-    <li><strong>Cosinussatz</strong> (SSS: drei Seiten gegeben), z.B. für \(\gamma\): \(\cos(\gamma) = (a^2 + b^2 - c^2)/(2ab)\).</li>
-    <li><strong>tan im rechtwinkligen Dreieck</strong>: \(\tan(\alpha) = 0.30/4.50 = 0.0667\), \(\alpha = \arctan(0.0667) \approx 3.81°\).</li>
-    <li><strong>Sinussatz</strong> (SSW: Seite \(a\) und ihr Gegenwinkel \(\alpha\) plus zweite Seite \(b\)): \(\sin(\beta) = b\cdot\sin(\alpha)/a = 9\cdot\sin(35°)/12 \approx 0.4302\), also \(\beta \approx 25.5°\) (zweite Lösung \(\beta \approx 154.5°\) prüfen — hier nicht möglich, da \(\alpha + \beta\) sonst > 180° wäre).</li>
+    <li><strong>Sinussatz</strong> (WSW: zwei Winkel und die von ihnen eingeschlossene Seite \(c\)). Erst \(\gamma = 180° - 110° = 70°\), dann \(a = \dfrac{10\cdot\sin(40°)}{\sin(70°)} \approx 6.84\).</li>
+    <li><strong>Cosinussatz</strong> (SWS: zwei Seiten + eingeschlossener Winkel): \(c^2 = 8^2 + 6^2\) \({}- 2\cdot 8\cdot 6\cdot\cos(50°)\), also \(c \approx 6.19\).</li>
+    <li><strong>Cosinussatz</strong> (SSS). Der grösste Winkel liegt der längsten Seite gegenüber: \(\cos(\gamma) = \dfrac{a^2 + b^2 - c^2}{2ab}\) \({} = \dfrac{-7}{70} = -0.1\), also \(\gamma \approx 95.7°\).</li>
+    <li><strong>tan im rechtwinkligen Dreieck</strong>: \(\tan(\alpha) = \dfrac{0.30}{4.50}\), \(\alpha = \arctan\left(\dfrac{0.30}{4.50}\right) \approx 3.81°\).</li>
+    <li><strong>Sinussatz</strong> (SSW: Seite \(a\) und ihr Gegenwinkel \(\alpha\) plus zweite Seite \(b\)): \(\sin(\beta) = \dfrac{9\cdot\sin(35°)}{12} \approx 0.4302\), also \(\beta \approx 25.5°\). Der zweite Wert \(154.5°\) ist nicht möglich: Mit \(\alpha = 35°\) wären es schon \(189.5°\).</li>
     </ol>
   </div>
     </div>
@@ -1234,18 +1271,23 @@ MathJax = {
 
   <p>Erstelle für jede Situation eine beschriftete Skizze (Eckpunkte, Seiten, Winkel) und markiere die <em>gegebenen</em> sowie die <em>gesuchten</em> Grössen farblich (z. B. blau und rot).</p>
   <ol class="aufg-liste">
-    <li>Ein Schiff fährt 12 km nach Norden, dann 8 km in Richtung 70° (Ostnordost). Wie weit ist es vom Startpunkt entfernt?</li>
+    <li>Ein Schiff fährt 12 km nach Norden, dann 8 km mit Kurs 70° (Kurse misst man von Norden aus im Uhrzeigersinn). Wie weit ist es vom Startpunkt entfernt?</li>
     <li>Vom Boden aus peilst du eine Bergspitze unter 28°. Du gehst 200 m näher heran und peilst nun unter 41°. Wie hoch ist der Berg?</li>
     <li>Ein Dachsparren ist 4.20 m lang und steht im Winkel von 35° zur Horizontalen. Wie hoch reicht er, wie weit ragt er horizontal?</li>
   </ol>
-  <button class="loesung-toggle" onclick="toggleL('l2')">▶ Lösungs-Skizzen</button>
+  <button class="loesung-toggle" onclick="toggleL('l2')">▶ Lösung</button>
   <div class="loesung-body" id="l2">
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
-    
+    <p>Gegebenes blau, Gesuchtes rot:</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end;margin-bottom:10px">
+      <div><strong>1.</strong><svg viewBox="0 0 161 222" style="width:100%;max-width:170px;height:auto;display:block;margin:8px 0" role="img" aria-label="Skizze: Start A, 12 km nach Norden zu B, dann 8 km mit Kurs 70 Grad zu C, gesucht ist die Strecke AC"><polygon points="52.0,199.5 52.0,67.5 134.7,37.4" fill="rgba(26,79,138,0.08)"/><line x1="52.0" y1="199.5" x2="52.0" y2="67.5" stroke="#1a4f8a" stroke-width="1.8"/><line x1="52.0" y1="67.5" x2="134.7" y2="37.4" stroke="#1a4f8a" stroke-width="1.8"/><line x1="52.0" y1="199.5" x2="134.7" y2="37.4" stroke="#a83a3a" stroke-width="1.8"/><line x1="52.0" y1="67.5" x2="52.0" y2="18.0" stroke="#8b7e6c" stroke-width="1.2" stroke-dasharray="4 3"/><path d="M70.8 60.7 A20 20 0 0 0 52.0 47.5" fill="none" stroke="#1a4f8a" stroke-width="1.4"/><text x="77.0" y="49.5" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">70°</text><path d="M52.0 83.5 A16 16 0 0 0 67.0 62.0" fill="none" stroke="#1c1a17" stroke-width="1.4"/><text x="79.0" y="88.5" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">110°</text><text x="52.0" y="12.0" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#8b7e6c">N</text><text x="44.0" y="137.5" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="end" fill="#1a4f8a">12 km</text><text x="111.5" y="34.8" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">8 km</text><text x="101.3" y="126.5" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#a83a3a">b = ?</text><text x="48.0" y="217.5" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">A</text><text x="40.0" y="71.5" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">B</text><text x="146.7" y="37.4" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">C</text><circle cx="52.0" cy="199.5" r="2.6" fill="#1c1a17"/><circle cx="52.0" cy="67.5" r="2.6" fill="#1c1a17"/><circle cx="134.7" cy="37.4" r="2.6" fill="#1c1a17"/></svg></div>
+      <div><strong>2.</strong><svg viewBox="0 0 220 138" style="width:100%;max-width:250px;height:auto;display:block;margin:8px 0" role="img" aria-label="Skizze: zwei Standorte A und B im Abstand 200 m, Höhenwinkel 28 und 41 Grad zur Bergspitze S, gesucht ist die Höhe h"><polygon points="20.0,104.2 174.5,104.2 174.5,22.0" fill="rgba(26,79,138,0.08)"/><line x1="20.0" y1="104.2" x2="174.5" y2="104.2" stroke="#1c1a17" stroke-width="1.8"/><line x1="20.0" y1="104.2" x2="174.5" y2="22.0" stroke="#1c1a17" stroke-width="1.8"/><line x1="80.0" y1="104.2" x2="174.5" y2="22.0" stroke="#1c1a17" stroke-width="1.8"/><line x1="174.5" y1="104.2" x2="174.5" y2="22.0" stroke="#a83a3a" stroke-width="1.8"/><path d="M165.5 104.2 V95.2 H174.5" fill="none" stroke="#1c1a17" stroke-width="1.2"/><path d="M46.0 104.2 A26 26 0 0 0 43.0 91.9" fill="none" stroke="#1a4f8a" stroke-width="1.4"/><text x="59.0" y="101.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">28°</text><path d="M98.0 104.2 A18 18 0 0 0 93.6 92.3" fill="none" stroke="#1a4f8a" stroke-width="1.4"/><text x="111.0" y="99.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">41°</text><text x="50.0" y="120.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">200 m</text><text x="127.2" y="120.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">d</text><text x="181.5" y="67.1" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#a83a3a">h = ?</text><text x="14.0" y="120.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">A</text><text x="80.0" y="122.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">B</text><text x="180.5" y="121.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">F</text><text x="174.5" y="14.0" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">S</text><circle cx="20.0" cy="104.2" r="2.6" fill="#1c1a17"/><circle cx="80.0" cy="104.2" r="2.6" fill="#1c1a17"/><circle cx="174.5" cy="104.2" r="2.6" fill="#1c1a17"/><circle cx="174.5" cy="22.0" r="2.6" fill="#1c1a17"/></svg></div>
+      <div><strong>3.</strong><svg viewBox="0 0 226 157" style="width:100%;max-width:230px;height:auto;display:block;margin:8px 0" role="img" aria-label="Skizze: rechtwinkliges Dreieck mit Hypotenuse 4.20 m und Winkel 35 Grad an der Traufe, gesucht sind beide Katheten"><polygon points="18.0,130.9 176.2,130.9 176.2,20.0" fill="rgba(26,79,138,0.08)"/><line x1="18.0" y1="130.9" x2="176.2" y2="130.9" stroke="#a83a3a" stroke-width="1.8"/><line x1="176.2" y1="130.9" x2="176.2" y2="20.0" stroke="#a83a3a" stroke-width="1.8"/><line x1="18.0" y1="130.9" x2="176.2" y2="20.0" stroke="#1a4f8a" stroke-width="1.8"/><path d="M167.2 130.9 V121.9 H176.2" fill="none" stroke="#1c1a17" stroke-width="1.2"/><path d="M50.0 130.9 A32 32 0 0 0 44.2 112.5" fill="none" stroke="#1a4f8a" stroke-width="1.4"/><text x="63.0" y="123.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">35°</text><text x="81.1" y="66.4" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">4.20 m</text><text x="183.2" y="79.4" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="start" fill="#a83a3a">h = ?</text><text x="97.1" y="148.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#a83a3a">w = ?</text><circle cx="18.0" cy="130.9" r="2.6" fill="#1c1a17"/><circle cx="176.2" cy="130.9" r="2.6" fill="#1c1a17"/><circle cx="176.2" cy="20.0" r="2.6" fill="#1c1a17"/></svg></div>
+    </div>
     <ol class="aufg-liste">
-      <li>Allgemeines Dreieck. \(A\) = Start, \(B\) = nach 12 km Nord, \(C\) = nach weiteren 8 km. Beide Wegabschnitte als Dreiecksseiten zeichnen, der Winkel bei \(B\) ist <em>nicht</em> 70°, sondern \(180° - 70° = 110°\) (Aussenwinkelregel: man dreht um \(180°\) minus 70° aus der Geradlinie ab). Gesucht: Seite \(b\) (zwischen \(A\) und \(C\)). → <strong>Cosinussatz</strong>: \(b = \sqrt{12^2 + 8^2 - 2\cdot 12\cdot 8\cdot\cos(110°)} \approx 16.5\) km. Dabei ist \(\cos(110°) \approx -0.342\) negativ, weil \(110°\) stumpf ist; der Taschenrechner liefert das direkt, begründet wird es am Einheitskreis <a class="quer" href="g5-4-einheitskreis.html#quadranten">↗ 5.4</a>.</li>
-      <li>Zwei rechtwinklige Dreiecke mit gemeinsamer Höhe \(h\). Sei \(d\) die ursprüngliche Distanz zum Berg-Fuss. Zwei Gleichungen: \(\tan(28°) = h/(d + 200)\), \(\tan(41°) = h/d\). Auflösen → \(d \approx 315\) m, \(h \approx 274\) m.</li>
+      <li>Allgemeines Dreieck. \(A\) = Start, \(B\) = nach 12 km Nord, \(C\) = nach weiteren 8 km. Beide Wegabschnitte als Dreiecksseiten zeichnen, der Winkel bei \(B\) ist <em>nicht</em> 70°, sondern \(180° - 70° = 110°\) (das Schiff dreht um \(70°\) ab, der Innenwinkel ist der Nebenwinkel dazu). Gesucht: Seite \(b\) (zwischen \(A\) und \(C\)). Mit dem <strong>Cosinussatz</strong>: \(b^2 = 12^2 + 8^2\) \({}- 2\cdot 12\cdot 8\cdot\cos(110°)\), also \(b \approx 16.5\) km. Dabei ist \(\cos(110°) \approx -0.342\) negativ, weil \(110°\) stumpf ist; der Taschenrechner liefert das direkt, begründet wird es am Einheitskreis <a class="quer" href="g5-4-einheitskreis.html#quadranten">↗ 5.4</a>.</li>
+      <li>Zwei rechtwinklige Dreiecke mit gemeinsamer Höhe \(h\). Sei \(d\) die horizontale Distanz vom näheren Standort \(B\) bis unter die Spitze. Zwei Gleichungen: \(\tan(28°) = h/(d + 200)\), \(\tan(41°) = h/d\). Auflösen ergibt \(d \approx 315\) m und \(h \approx 274\) m.</li>
       <li>Rechtwinkliges Dreieck mit Hypotenuse 4.20 m und Winkel 35° unten. Gegenkathete (Höhe) \(= 4.20 \cdot \sin(35°) \approx 2.41\) m. Ankathete (horizontaler Auslauf) \(= 4.20 \cdot \cos(35°) \approx 3.44\) m.</li>
     </ol>
 
@@ -1272,10 +1314,10 @@ MathJax = {
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
     <ol class="aufg-liste">
-    <li>\(a = c \cdot \sin(\alpha) = 12 \cdot \sin(35°) \approx 6.88\) cm. \(b = c \cdot \cos(\alpha) = 12 \cdot \cos(35°) \approx 9.83\) cm. Probe: \(a^2 + b^2 = 47.3 + 96.6 \approx 144 = c^2\) ✓</li>
-    <li>Ankathete zu \(\beta\) \(=\) Gegenkathete zu \(\alpha\). Mit \(\cos(\beta) = b/c\): \(c = 8/\cos(22°) \approx 8.63\) cm. Gegenkathete zu \(\beta\): \(8 \cdot \tan(22°) \approx 3.23\) cm.</li>
-    <li>Pythagoras: \(c = \sqrt{25 + 144} = 13\). \(\tan(\alpha) = 5/12 \approx 0.4167\), \(\alpha = \arctan(0.4167) \approx 22.6°\). \(\beta = 90° - \alpha \approx 67.4°\).</li>
-    <li>\(\sin(\alpha) = 7/25 = 0.28\), \(\alpha = \arcsin(0.28) \approx 16.3°\). \(\beta = 90° - 16.3° \approx 73.7°\). \(b = \sqrt{25^2 - 7^2} = \sqrt{576} = 24\).</li>
+    <li>\(a = 12 \cdot \sin(35°) \approx 6.88\) cm, \(b = 12 \cdot \cos(35°) \approx 9.83\) cm. Probe: \(a^2 + b^2 \approx 144 = c^2\) ✓</li>
+    <li>Die Ankathete von \(\beta\) ist \(a = 8\) cm, die Gegenkathete ist \(b\). Aus \(\cos(\beta) = \dfrac{a}{c}\) folgt \(c = \dfrac{8}{\cos(22°)} \approx 8.63\) cm. Aus \(\tan(\beta) = \dfrac{b}{a}\) folgt \(b = 8 \cdot \tan(22°) \approx 3.23\) cm.</li>
+    <li>Pythagoras: \(c = \sqrt{25 + 144} = 13\). \(\tan(\alpha) = \dfrac{5}{12}\), \(\alpha = \arctan\left(\dfrac{5}{12}\right) \approx 22.6°\). \(\beta = 90° - \alpha \approx 67.4°\).</li>
+    <li>\(\sin(\alpha) = 7/25 = 0.28\), \(\alpha = \arcsin(0.28) \approx 16.3°\). \(\beta = 90° - \alpha \approx 73.7°\). \(b = \sqrt{25^2 - 7^2}\) \({}= \sqrt{576} = 24\).</li>
     </ol>
   </div>
     </div>
@@ -1288,6 +1330,8 @@ MathJax = {
       <li>Vereinfache: \(\sin^2(45°) + \cos^2(45°)\).</li>
       <li>Berechne \(\tan(60°) \cdot \tan(30°)\).</li>
       <li>Im rechtwinkligen Dreieck mit \(\alpha = 30°\) ist die Hypotenuse 10 cm. Berechne beide Katheten exakt.</li>
+      <li>Leite \(\cos(30°)\) her: Zeichne ein gleichseitiges Dreieck mit der Seite 2 und teile es mit einer Höhe.</li>
+      <li>Gib den Winkel \(\alpha\) als Ausdruck mit einer Arkusfunktion an (rechter Winkel bei \(C\)): (i) \(a = 2\), \(b = 5\); (ii) die Hypotenuse ist dreimal so lang wie \(a\).</li>
     </ol>
     <button class="loesung-toggle" onclick="toggleL('l3b')">▶ Lösung</button>
     <div class="loesung-body" id="l3b">
@@ -1295,9 +1339,11 @@ MathJax = {
     <div class="block-titel">🟢 Lösung</div>
     <ol class="aufg-liste">
     <li>\(\sin(60°) = \cos(30°) = \frac{\sqrt{3}}{2}\), Summe \(= \sqrt{3}\).</li>
-    <li>\(\sin^2(45°) + \cos^2(45°) = \frac{1}{2} + \frac{1}{2} = 1\) (gilt für jeden Winkel; hier konkret).</li>
-    <li>\(\tan(60°) \cdot \tan(30°) = \sqrt{3} \cdot \frac{1}{\sqrt{3}} = 1\).</li>
-    <li>Gegenkathete zu \(\alpha = 30°\): \(10 \cdot \sin(30°) = 10 \cdot \frac{1}{2} = 5\) cm. Ankathete: \(10 \cdot \cos(30°) = 10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3}\) cm \(\approx 8.66\) cm.</li>
+    <li>Mit \(\sin(45°) = \cos(45°) = \frac{\sqrt{2}}{2}\): \(\frac{1}{2} + \frac{1}{2} = 1\). Das Resultat 1 gilt für jeden Winkel, siehe <a class="quer" href="g5-4-einheitskreis.html">↗ 5.4</a>.</li>
+    <li>\(\sqrt{3} \cdot \frac{1}{\sqrt{3}} = 1\).</li>
+    <li>Gegenkathete zu \(\alpha = 30°\): \(10 \cdot \frac{1}{2} = 5\) cm. Ankathete: \(10 \cdot \frac{\sqrt{3}}{2} = 5\sqrt{3}\) cm \(\approx 8.66\) cm.</li>
+    <li>Die Höhe halbiert Grundseite und Winkel an der Spitze. Im halben Dreieck ist die Hypotenuse 2, die kurze Kathete 1, die Höhe \(h = \sqrt{2^2 - 1^2} = \sqrt{3}\). Beim \(30°\)-Winkel an der Spitze ist \(h\) die Ankathete: \(\cos(30°) = \frac{\sqrt{3}}{2}\).</li>
+    <li>(i) \(a\) ist die Gegenkathete, \(b\) die Ankathete: \(\alpha = \arctan\left(\frac{2}{5}\right)\). (ii) \(\sin(\alpha) = \frac{a}{3a} = \frac{1}{3}\), also \(\alpha = \arcsin\left(\frac{1}{3}\right)\).</li>
     </ol>
   </div>
     </div>
@@ -1322,8 +1368,8 @@ MathJax = {
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
     <ol class="aufg-liste">
-    <li>\(\gamma = 180° - 42° - 71° = 67°\). \(a = c \cdot \sin(\alpha)/\sin(\gamma) = 9 \cdot \sin(42°)/\sin(67°) \approx 9 \cdot 0.6691 / 0.9205 \approx 6.54\) cm. \(b = c \cdot \sin(\beta)/\sin(\gamma) \approx 9 \cdot 0.9455 / 0.9205 \approx 9.24\) cm.</li>
-    <li>Sinussatz: \(\sin(\beta) = b \cdot \sin(\alpha)/a = 11 \cdot \sin(65°)/14 \approx 0.7122\), \(\beta \approx 45.4°\). Da \(\alpha + \beta < 180°\) ✓ und der zweite Wert \(180° - 45.4° = 134.6°\) ergäbe mit \(\alpha = 65°\) bereits \(199.6° > 180°\), gibt es nur eine Lösung. \(\gamma = 180° - 65° - 45.4° = 69.6°\).</li>
+    <li>\(\gamma = 180° - 113° = 67°\). Dann \(a = \dfrac{9 \cdot \sin(42°)}{\sin(67°)} \approx 6.54\) cm und \(b = \dfrac{9 \cdot \sin(71°)}{\sin(67°)} \approx 9.24\) cm.</li>
+    <li>\(\sin(\beta) = \dfrac{11 \cdot \sin(65°)}{14} \approx 0.7121\), also \(\beta \approx 45.4°\). Der zweite Wert \(180° - 45.4° = 134.6°\) ergäbe mit \(\alpha = 65°\) schon \(199.6° > 180°\). Es gibt nur eine Lösung: \(\gamma \approx 180° - 110.4° = 69.6°\).</li>
     </ol>
   </div>
     </div>
@@ -1341,14 +1387,35 @@ MathJax = {
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
     <ol class="aufg-liste">
-    <li>\(a^2 = 49 + 100 - 140 \cdot \cos(55°) = 149 - 140 \cdot 0.5736 \approx 149 - 80.3 \approx 68.7\). \(a \approx 8.29\).</li>
-    <li>\(\cos(\gamma) = (81 + 144 - 225)/(2 \cdot 9 \cdot 12) = 0/216 = 0\), also \(\gamma = 90°\). Das ist das berühmte 9-12-15-Dreieck (skaliertes 3-4-5-Dreieck) — pythagoreisch!</li>
-    <li>Der grösste Winkel liegt der längsten Seite gegenüber, hier \(b = 8\), also \(\beta\). \(\cos(\beta) = (a^2 + c^2 - b^2)/(2ac) = (36 + 25 - 64)/(2\cdot 6\cdot 5) = -3/60 = -0.05\), \(\beta = \arccos(-0.05) \approx 92.87°\). Der negative Cosinus zeigt den stumpfen Winkel an; \(\arccos\) liefert ihn direkt, weil sein Bereich bis \(180°\) reicht <a class="quer" href="g5-4-einheitskreis.html#umkehr">↗ 5.4</a>.</li>
+    <li>\(a^2 = 7^2 + 10^2\) \({}- 2 \cdot 7 \cdot 10 \cdot \cos(55°)\) \({}\approx 149 - 80.3 = 68.7\), also \(a \approx 8.29\).</li>
+    <li>\(\cos(\gamma) = \dfrac{9^2 + 12^2 - 15^2}{2 \cdot 9 \cdot 12} = 0\), also \(\gamma = 90°\). Die Seiten sind das Dreifache von 3, 4, 5, das Dreieck ist rechtwinklig.</li>
+    <li>Der grösste Winkel liegt der längsten Seite gegenüber, hier \(b = 8\), also \(\beta\). \(\cos(\beta) = \dfrac{6^2 + 5^2 - 8^2}{2\cdot 6\cdot 5}\) \({}= \dfrac{-3}{60} = -0.05\), also \(\beta = \arccos(-0.05) \approx 92.87°\). Der negative Cosinus zeigt den stumpfen Winkel an; \(\arccos\) liefert ihn direkt, weil sein Bereich bis \(180°\) reicht <a class="quer" href="g5-4-einheitskreis.html#umkehr">↗ 5.4</a>.</li>
     </ol>
   </div>
     </div>
   </div>
 
+  <div class="block block-aufg" style="margin-bottom:10px">
+    <div class="block-titel">🟠 c) Zwei Lösungen, Fläche und exakte Werte</div>
+    <ol class="aufg-liste">
+      <li>Im Dreieck gilt \(b = 5\) cm, \(c = 7\) cm, \(\beta = 38°\). Berechne alle möglichen Werte von \(\gamma\) und \(a\).</li>
+      <li>Wie in 1., aber \(b\) ist noch frei. Für welche Längen \(b\) gibt es zwei Dreiecke?</li>
+      <li>Im Dreieck gilt \(a = 12\) cm, \(b = 9.5\) cm, \(\gamma = 74°\). Berechne den Flächeninhalt.</li>
+      <li>Ohne Hilfsmittel: \(b = 3\sqrt{2}\), \(c = 7\), \(\alpha = 45°\). Berechne \(a\) und den Flächeninhalt exakt.</li>
+    </ol>
+    <button class="loesung-toggle" onclick="toggleL('l4c')">▶ Lösung</button>
+    <div class="loesung-body" id="l4c">
+  <div class="block block-bsp" style="margin:6px 0 0">
+    <div class="block-titel">🟢 Lösung</div>
+    <ol class="aufg-liste">
+    <li>\(\sin(\gamma) = \dfrac{7 \cdot \sin(38°)}{5} \approx 0.8619\), also \(\gamma_1 \approx 59.5°\) und \(\gamma_2 \approx 120.5°\). Beide passen, denn \(38° + 120.5° < 180°\). Aus der Winkelsumme folgt \(\alpha_1 \approx 82.5°\), \(\alpha_2 \approx 21.5°\). Mit \(a = \dfrac{5 \cdot \sin(\alpha)}{\sin(38°)}\) ist \(a_1 \approx 8.05\) cm und \(a_2 \approx 2.98\) cm.</li>
+    <li>Die Höhe von \(A\) auf die Gerade \(BC\) ist \(h = 7 \cdot \sin(38°) \approx 4.31\) cm. Zwei Dreiecke gibt es, wenn \(b\) länger als \(h\) und kürzer als \(c\) ist: \(4.31 \text{ cm} < b < 7 \text{ cm}\) (untere Grenze gerundet).</li>
+    <li>\(A = \dfrac{12 \cdot 9.5}{2} \cdot \sin(74°) \approx 54.8\) cm².</li>
+    <li>Cosinussatz mit \(\cos(45°) = \frac{\sqrt{2}}{2}\): \(a^2 = 18 + 49\) \({}- 2 \cdot 3\sqrt{2} \cdot 7 \cdot \frac{\sqrt{2}}{2}\) \({}= 67 - 42 = 25\), also \(a = 5\). Fläche: \(A = \dfrac{3\sqrt{2} \cdot 7}{2} \cdot \dfrac{\sqrt{2}}{2}\) \({}= \dfrac{21}{2} = 10.5\).</li>
+    </ol>
+  </div>
+    </div>
+  </div>
 
 </div>
 
@@ -1359,13 +1426,16 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Kirchturm</div>
-    <p>Aus 35 m Distanz peilt man die Spitze eines Kirchturms unter 47° und die Turmunterkante (gleiche Höhe wie der Beobachter) unter 0°. Wie hoch ist der Turm?</p>
+    <p>Aus einem Fenster siehst du die Spitze eines Kirchturms unter dem Höhenwinkel 41° und seinen Fuss unter dem Tiefenwinkel 12°. Der Turm ist horizontal 35 m entfernt. Wie hoch ist er?</p>
     <button class="loesung-toggle" onclick="toggleL('l5a')">▶ Lösung</button>
     <div class="loesung-body" id="l5a">
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
-    <p>Rechtwinkliges Dreieck, Ankathete = 35 m, Gegenkathete = Höhe h:</p>
-    \[ h = 35 \cdot \tan(47°) \approx 35 \cdot 1.0724 \approx 37.5 \text{ m} \]
+    <p>Die Horizontale durch das Auge teilt den Turm in zwei Strecken. Beide sind Gegenkathete zu einem bekannten Winkel, die Ankathete ist je 35 m:</p>
+    \[ h_1 = 35 \cdot \tan(41°) \approx 30.4 \text{ m} \]
+    \[ h_2 = 35 \cdot \tan(12°) \approx 7.4 \text{ m} \]
+    \[ h = h_1 + h_2 \approx 37.9 \text{ m} \]
+    <p>Der Turm ist rund <strong>37.9 m</strong> hoch.</p>
   </div>
     </div>
   </div>
@@ -1377,13 +1447,13 @@ MathJax = {
     <div class="loesung-body" id="l5b">
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
-    <p>Sei \(d\) die horizontale Distanz von \(B\) zum Bergfuss. Dann:</p>
+    <p>Sei \(d\) die horizontale Distanz von \(B\) bis unter die Spitze. Dann:</p>
     \[ \tan(51°) = \frac{h}{d}, \qquad \tan(32°) = \frac{h}{d + 250} \]
     <p>Aus der ersten Gleichung: \(h = d \cdot \tan(51°)\). Einsetzen in die zweite:</p>
     \[ d \cdot \tan(51°) = (d + 250) \cdot \tan(32°) \]
-    \[ d \cdot (\tan(51°) - \tan(32°)) = 250 \cdot \tan(32°) \]
-    \[ d = \frac{250 \cdot 0.6249}{1.2349 - 0.6249} = \frac{156.2}{0.6100} \approx 256.1 \text{ m} \]
-    \[ h = 256.1 \cdot \tan(51°) \approx 256.1 \cdot 1.2349 \approx 316.3 \text{ m} \]
+    \[ d\,(\tan 51° - \tan 32°) = 250 \cdot \tan 32° \]
+    \[ d = \frac{250 \cdot \tan(32°)}{\tan(51°) - \tan(32°)} \approx 256.1 \text{ m} \]
+    \[ h = d \cdot \tan(51°) \approx 316.2 \text{ m} \]
     <p>Die Bergspitze liegt rund <strong>316 m</strong> über der Beobachterebene.</p>
   </div>
     </div>
@@ -1399,8 +1469,8 @@ MathJax = {
     <p>Im Dreieck \(APB\): \(\alpha = 67°\) (bei \(A\)), \(\beta = 72°\) (bei \(B\)), Seite \(c = AB = 80\) m gegenüber \(P\). Erst der Winkel bei \(P\):</p>
     \[ \gamma = 180° - 67° - 72° = 41° \]
     <p>Sinussatz für \(AP\) (= Seite \(b\), gegenüber \(B\)) und \(BP\) (= Seite \(a\), gegenüber \(A\)):</p>
-    \[ AP = \frac{c \cdot \sin(\beta)}{\sin(\gamma)} = \frac{80 \cdot \sin(72°)}{\sin(41°)} \approx \frac{80 \cdot 0.9511}{0.6561} \approx 116.0 \text{ m} \]
-    \[ BP = \frac{c \cdot \sin(\alpha)}{\sin(\gamma)} = \frac{80 \cdot \sin(67°)}{\sin(41°)} \approx \frac{80 \cdot 0.9205}{0.6561} \approx 112.3 \text{ m} \]
+    \[ AP = \frac{80 \cdot \sin(72°)}{\sin(41°)} \approx 116.0 \text{ m} \]
+    \[ BP = \frac{80 \cdot \sin(67°)}{\sin(41°)} \approx 112.2 \text{ m} \]
   </div>
     </div>
   </div>
@@ -1426,24 +1496,24 @@ MathJax = {
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
     <p>Halbiere den Querschnitt: rechtwinkliges Dreieck mit Ankathete \(9.60/2 = 4.80\) m und Winkel 38° an der Traufe.</p>
-    <p><strong>i)</strong> Sparrenlänge = Hypotenuse: \(\ell = 4.80 / \cos(38°) \approx 4.80 / 0.7880 \approx 6.09\) m.</p>
-    <p><strong>ii)</strong> Firsthöhe = Gegenkathete: \(h = 4.80 \cdot \tan(38°) \approx 4.80 \cdot 0.7813 \approx 3.75\) m.</p>
-    <p><strong>iii)</strong> Eine Dachfläche ist Sparrenlänge × Dachlänge = \(6.09 \cdot 12 \approx 73.1\) m². Beide Seiten zusammen: \(2 \cdot 73.1 \approx 146.2\) m².</p>
+    <p><strong>1.</strong> Sparrenlänge = Hypotenuse: \(\ell = \dfrac{4.80}{\cos(38°)} \approx 6.09\) m.</p>
+    <p><strong>2.</strong> Firsthöhe = Gegenkathete: \(h = 4.80 \cdot \tan(38°) \approx 3.75\) m.</p>
+    <p><strong>3.</strong> Eine Dachfläche ist Sparrenlänge × Dachlänge  \(\approx 73.1\) m². Beide Seiten zusammen: rund \(146.2\) m².</p>
   </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Kursänderung Schiff</div>
-    <p>Ein Schiff fährt 18 km in nordwestlicher Richtung (315°). Dann ändert es den Kurs auf 030° (Nord-Nord-Ost) und fährt weitere 25 km. Wie weit ist es jetzt vom Startpunkt entfernt?</p>
+    <p>Ein Schiff fährt 18 km in nordwestlicher Richtung (315°). Dann ändert es den Kurs auf 030° (zwischen Nord und Nordost) und fährt weitere 25 km. Wie weit ist es jetzt vom Startpunkt entfernt?</p>
     <button class="loesung-toggle" onclick="toggleL('l6b')">▶ Lösung</button>
     <div class="loesung-body" id="l6b">
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
-    <p>Der Knickwinkel beim Kurswechsel: Aussenwinkel zwischen Kurs 315° (kommend) und Kurs 030° (gehend). Der Winkel <em>im</em> Dreieck am Knickpunkt ist \(180° - (030° - 315° + 360°) = 180° - 75° = 105°\).</p>
+    <p>Von Kurs 315° bis Norden (360°) sind es \(45°\), von dort bis 030° nochmals \(30°\). Das Schiff dreht also um \(75°\) ab. Der Winkel <em>im</em> Dreieck am Knickpunkt ist der Nebenwinkel: \(180° - 75° = 105°\).</p>
     <p>Im Dreieck: \(b = 18\) km, \(c = 25\) km (die zwei zurückgelegten Strecken), eingeschlossener Winkel \(\alpha = 105°\). Gesucht: dritte Seite \(a\) (direkte Distanz Start–Ende).</p>
     \[ a^2 = 18^2 + 25^2 - 2 \cdot 18 \cdot 25 \cdot \cos(105°) \]
-    \[ a^2 = 324 + 625 - 900 \cdot (-0.2588) \approx 949 + 232.9 \approx 1181.9 \]
+    \[ a^2 \approx 949 + 232.9 = 1181.9 \]
     \[ a \approx \sqrt{1181.9} \approx 34.4 \text{ km} \]
   </div>
     </div>
@@ -1461,10 +1531,10 @@ MathJax = {
     <div class="loesung-body" id="l6c">
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
-    <p><strong>i)</strong> Basiswinkel: \((180° - 36°)/2 = 72°\) je Seite.</p>
-    <p><strong>ii)</strong> Mit Sinussatz, oder einfacher: zerlege in zwei rechtwinklige Dreiecke an der Höhe. Halbe Basis = \(10 \cdot \sin(18°) \approx 3.090\) cm, also Basis \(\approx 6.18\) cm. (Alternativ: Cosinussatz mit \(c^2 = 10^2 + 10^2 - 2\cdot 100\cdot \cos(36°) \approx 200 - 161.8 = 38.2\), \(c \approx 6.18\) cm.)</p>
-    <p><strong>iii)</strong> Höhe \(h = 10 \cdot \cos(18°) \approx 9.51\) cm.</p>
-    <p style="font-size:0.88rem;color:var(--tinte-2);margin-top:6px"><em>Marginalie — Goldener Schnitt:</em> Das Verhältnis Schenkel zu Basis ist \(\tfrac{10}{6.18} \approx 1.618\) — genau der goldene Schnitt \(\varphi = \tfrac{1+\sqrt{5}}{2} \approx 1.618\,034\). Daher der Name „goldenes Dreieck". Es taucht im regelmässigen Fünfeck und Pentagramm an mehreren Stellen auf.</p>
+    <p><strong>1.</strong> Beide Basiswinkel: \((180° - 36°) : 2 = 72°\).</p>
+    <p><strong>2.</strong> Mit Sinussatz, oder einfacher: zerlege in zwei rechtwinklige Dreiecke an der Höhe. Halbe Basis = \(10 \cdot \sin(18°) \approx 3.090\) cm, also Basis \(\approx 6.18\) cm. (Alternativ mit dem Cosinussatz: \(c^2 = 200 - 200\cdot \cos(36°) \approx 38.2\), \(c \approx 6.18\) cm.)</p>
+    <p><strong>3.</strong> Höhe \(h = 10 \cdot \cos(18°) \approx 9.51\) cm.</p>
+    <p style="font-size:0.88rem;color:var(--tinte-2);margin-top:6px"><em>Marginalie — Goldener Schnitt:</em> Das Verhältnis Schenkel zu Basis ist \(\tfrac{10}{6.18} \approx 1.618\) — das ist der goldene Schnitt \(\tfrac{1+\sqrt{5}}{2} \approx 1.618\). Daher der Name „goldenes Dreieck". Es taucht im regelmässigen Fünfeck und Pentagramm an mehreren Stellen auf.</p>
   </div>
     </div>
   </div>
@@ -1474,12 +1544,13 @@ MathJax = {
 
 <!-- ══ 10. ZUSAMMENFASSUNG ══ -->
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Triangulation einer Insel</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Triangulation einer Insel <span class="aufg-vertiefung">Vertiefung</span></span></div>
   <p>Von einem Seeufer aus soll die Entfernung zu einer Insel bestimmt werden, ohne aufs Wasser zu fahren. Du markierst am Ufer zwei Standpunkte \(A\) und \(B\), die \(50\,\text{m}\) auseinander liegen. Vom Punkt \(A\) aus misst du den Winkel zur Insel-Spitze: \(\alpha = 70°\) (gegen die Verbindungslinie \(AB\)). Vom Punkt \(B\) aus misst du den entsprechenden Winkel: \(\beta = 80°\).</p>
 <ol class="aufg-liste">
   <li>Berechne den dritten Winkel des Dreiecks (an der Insel-Spitze \(I\)).</li>
   <li>Berechne mit dem Sinussatz die Strecken \(\overline{AI}\) und \(\overline{BI}\).</li>
   <li>Bestimme die senkrechte Entfernung der Insel vom Ufer (= Höhe des Dreiecks auf die Seite \(AB\)).</li>
+  <li>Auf der Insel steht ein Steg \(T\). Von \(A\) aus liegt er im Winkel \(48°\) zur Linie \(AB\), von \(B\) aus im Winkel \(105°\). Wie weit ist \(T\) von \(I\) entfernt? Beginne mit einer Skizze.</li>
 </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g5-3-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-g5-3-a7">
@@ -1487,8 +1558,9 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
         <li>Winkelsumme: \(\gamma = 180° - 70° - 80° = 30°\).</li>
-        <li>Sinussatz \(\tfrac{c}{\sin\gamma} = \tfrac{a}{\sin\alpha} = \tfrac{b}{\sin\beta}\), wobei \(c = \overline{AB} = 50\), \(a = \overline{BI}\), \(b = \overline{AI}\).<br>\(\overline{BI} = a = \tfrac{50 \cdot \sin 70°}{\sin 30°} = \tfrac{50 \cdot 0.9397}{0.5} \approx 93.97\,\text{m}\).<br>\(\overline{AI} = b = \tfrac{50 \cdot \sin 80°}{\sin 30°} = \tfrac{50 \cdot 0.9848}{0.5} \approx 98.48\,\text{m}\).</li>
-        <li>Senkrechte Höhe vom Insel-Punkt auf die Verbindungslinie \(AB\): \(h = \overline{BI} \cdot \sin\beta = 93.97 \cdot \sin 80° \approx 92.54\,\text{m}\) (oder gleichwertig \(h = \overline{AI} \cdot \sin\alpha = 98.48 \cdot \sin 70° \approx 92.54\,\text{m}\) — die Übereinstimmung dient als Probe). Die Insel ist also rund \(92.5\,\text{m}\) vom Ufer entfernt.</li>
+        <li>Sinussatz \(\tfrac{c}{\sin\gamma} = \tfrac{a}{\sin\alpha} = \tfrac{b}{\sin\beta}\), wobei \(c = \overline{AB} = 50\), \(a = \overline{BI}\), \(b = \overline{AI}\).<br>\(\overline{BI} = \dfrac{50 \cdot \sin 70°}{\sin 30°} \approx 93.97\,\text{m}\).<br>\(\overline{AI} = \dfrac{50 \cdot \sin 80°}{\sin 30°} \approx 98.48\,\text{m}\).</li>
+        <li>Senkrechte Höhe vom Insel-Punkt auf die Verbindungslinie \(AB\): \(h = \overline{BI} \cdot \sin 80° \approx 92.54\,\text{m}\). Probe: \(\overline{AI} \cdot \sin 70° \approx 92.54\,\text{m}\) ✓ Die Insel ist also rund \(92.5\,\text{m}\) vom Ufer entfernt.</li>
+        <li>Im Dreieck \(AIT\) fehlen zwei Seiten und der Winkel dazwischen. \(\overline{AI}\) ist bekannt. Im Dreieck \(ABT\) ist der Winkel bei \(T\) gleich \(180° - 48° - 105° = 27°\), also<br>\(\overline{AT} = \dfrac{50 \cdot \sin 105°}{\sin 27°} \approx 106.38\,\text{m}\).<br>Der Winkel bei \(A\) zwischen \(AI\) und \(AT\) ist \(70° - 48° = 22°\). Cosinussatz:<br>\(\overline{IT}^2 = \overline{AI}^2 + \overline{AT}^2\) \({}- 2 \cdot \overline{AI} \cdot \overline{AT} \cdot \cos 22°\)<br>\({}\approx 1588\,\text{m}^2\), also \(\overline{IT} \approx 39.9\,\text{m}\).<svg viewBox="0 0 201 240" style="width:100%;max-width:230px;height:auto;display:block;margin:8px 0" role="img" aria-label="Standlinie AB von 50 m, Insel-Spitze I und Steg T, gesucht ist die Strecke IT"><polygon points="26.0,216.3 96.7,22.0 175.5,50.3" fill="rgba(26,79,138,0.08)"/><line x1="26.0" y1="216.3" x2="131.0" y2="216.3" stroke="#1a4f8a" stroke-width="1.8"/><line x1="26.0" y1="216.3" x2="96.7" y2="22.0" stroke="#1c1a17" stroke-width="1.4"/><line x1="26.0" y1="216.3" x2="175.5" y2="50.3" stroke="#1c1a17" stroke-width="1.4"/><line x1="131.0" y1="216.3" x2="96.7" y2="22.0" stroke="#1c1a17" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="131.0" y1="216.3" x2="175.5" y2="50.3" stroke="#1c1a17" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="96.7" y1="22.0" x2="175.5" y2="50.3" stroke="#a83a3a" stroke-width="2"/><path d="M52.8 186.6 A40 40 0 0 0 39.7 178.7" fill="none" stroke="#1c1a17" stroke-width="1.4"/><text x="53.3" y="174.9" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">22°</text><text x="78.5" y="233.3" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1a4f8a">50 m</text><text x="18.0" y="230.3" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">A</text><text x="139.0" y="230.3" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">B</text><text x="92.7" y="14.0" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">I</text><text x="187.5" y="52.3" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#1c1a17">T</text><text x="144.1" y="28.2" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#a83a3a">?</text><circle cx="26.0" cy="216.3" r="2.6" fill="#1c1a17"/><circle cx="131.0" cy="216.3" r="2.6" fill="#1c1a17"/><circle cx="96.7" cy="22.0" r="2.6" fill="#1c1a17"/><circle cx="175.5" cy="50.3" r="2.6" fill="#1c1a17"/></svg></li>
       </ol>
     </div>
   </div>
@@ -1508,8 +1580,10 @@ MathJax = {
   <tbody>
     <tr><td><strong>sin/cos/tan</strong></td><td>Rechtwinkliges Dreieck</td><td>\(\sin x = \frac{GK}{H}\), \(\cos x = \frac{AK}{H}\), \(\tan x = \frac{GK}{AK}\)</td></tr>
     <tr><td><strong>arcsin/arccos/arctan</strong></td><td>Winkel aus Verhältnis</td><td>\(\alpha = \arctan(w)\), wenn \(\tan(\alpha) = w\) und \(\alpha\) spitz</td></tr>
-    <tr><td><strong>Sinussatz</strong></td><td>WSW, WWS oder SSW</td><td>\(\frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma}\)</td></tr>
+    <tr><td><strong>Sinussatz</strong></td><td>WSW, WWS oder SSW (dort zweite Lösung prüfen)</td><td>\(\frac{a}{\sin \alpha} = \frac{b}{\sin \beta} = \frac{c}{\sin \gamma}\)</td></tr>
     <tr><td><strong>Cosinussatz</strong></td><td>SWS oder SSS</td><td>\(c^2 = a^2 + b^2 - 2ab \cos \gamma\)</td></tr>
+    <tr><td><strong>Dreiecksfläche</strong></td><td>Zwei Seiten und Zwischenwinkel</td><td>\(A = \frac{p \cdot q}{2} \sin \varphi\)</td></tr>
+    <tr><td><strong>Steigung</strong></td><td>Höhenunterschied und horizontale Strecke</td><td>\(\text{Steigung} = \tan\alpha\), in Prozent mal 100</td></tr>
     <tr><td><strong>Spezialwinkel</strong></td><td>Ohne Hilfsmittel</td><td>30°, 45°, 60° → Werte als Wurzelausdrücke</td></tr>
     <tr><td><strong>Pythagoras</strong></td><td>Spezialfall Cosinussatz bei 90°</td><td>\(a^2 + b^2 = c^2\)</td></tr>
   </tbody>
@@ -1804,8 +1878,8 @@ MathJax = {
 <div class="links-grid">
   <a href="https://www.sos-mathe.ch/g/g4/g41/aufg_g41.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — Rechtwinkliges Dreieck</div><div class="lk-s">G41 · sin, cos, tan · Aufgaben mit Lösungen</div></div></a>
   <a href="https://www.sos-mathe.ch/g/g4/g42/aufg_g42.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — Beliebiges Dreieck</div><div class="lk-s">G42 · Sinussatz, Cosinussatz, Anwendungsaufgaben</div></div></a>
-  <a href="https://de.serlo.org/mathe/24369/aufgaben-zu-sinus-kosinus-und-tangens-im-rechtwinkligen-dreieck" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — sin/cos/tan im rechtwinkligen Dreieck</div><div class="lk-s">Aufgaben mit ausführlichen Lösungen</div></div></a>
-  <a href="https://de.serlo.org/mathe/24373/aufgaben-zum-sinussatz-und-kosinussatz" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Sinussatz und Cosinussatz</div><div class="lk-s">Aufgaben mit Lösungen</div></div></a>
+  <a href="https://de.serlo.org/mathe/30680/aufgaben-zum-sinus-kosinus-und-tangens-im-rechtwinkligen-dreieck" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — sin/cos/tan im rechtwinkligen Dreieck</div><div class="lk-s">Aufgaben mit ausführlichen Lösungen</div></div></a>
+  <a href="https://de.serlo.org/mathe/78053/aufgaben-zu-sinussatz-und-kosinussatz" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Sinussatz und Cosinussatz</div><div class="lk-s">Aufgaben mit Lösungen</div></div></a>
 </div>
 
 </main>
@@ -1892,10 +1966,22 @@ function initCv(id) {
   ctx.clearRect(0, 0, W, H);
   return { ctx, W, H, cv };
 }
+// Schriftgrösse in logischen Pixeln (Muster aus g5-2a): auf verkleinertem Canvas
+// (schmaler Bildschirm) nicht unter min(size, 11) Bildschirm-Pixel.
+// mass() streckt Abstände von Beschriftungen im gleichen Verhältnis.
+function schriftPx(ctx, size) {
+  const lw = ctx.canvas && ctx.canvas.dataset && +ctx.canvas.dataset.logicalW;
+  const k = lw && ctx.canvas.clientWidth ? ctx.canvas.clientWidth / lw : 1;
+  return k < 1 ? Math.max(size * k, Math.min(size, 11)) / k : size;
+}
+// «=» nur, wenn die gerundete Zahl exakt stimmt, sonst «≈»
+function gl(x, n = 2) { return Math.abs(x - +x.toFixed(n)) < 1e-9 ? '=' : '≈'; }
+function glTex(x, n = 2) { return gl(x, n) === '=' ? '=' : '\\approx'; }
+function mass(ctx, px) { return px * schriftPx(ctx, 12) / 12; }
 function txt(ctx, x, y, s, color = C.tinte, size = 14, align='center', base='middle', weight='600') {
   ctx.save();
   ctx.fillStyle = color;
-  ctx.font = `${weight} ${size}px "Source Sans 3", sans-serif`;
+  ctx.font = `${weight} ${schriftPx(ctx, size)}px "Source Sans 3", sans-serif`;
   // Halo in der lokalen Hintergrundfarbe (beschriftung() aus mathlib.js): die
   // Beschriftungen liegen hier auf Figurenkanten und Fuellungen und waeren
   // sonst schlecht zu lesen. Zusaetzlich in den Canvas geklemmt, damit keine
@@ -1999,8 +2085,9 @@ function drawAngleArc(ctx, vert, p1, p2, radius, color, label, size = 13, abstan
   const bl = Math.hypot(bx, by);
   if (bl < 1e-9) { bx = -e1y/l1; by = e1x/l1; }   // gestreckter Winkel
   else { bx /= bl; by /= bl; }
-  const lx = vert[0] + bx*(radius+abstand);
-  const ly = vert[1] + by*(radius+abstand);
+  const mehr = label ? (schriftPx(ctx, size) - size) * 0.6 : 0;   // grössere Schrift weiter hinaus
+  const lx = vert[0] + bx*(radius+abstand+mehr);
+  const ly = vert[1] + by*(radius+abstand+mehr);
   if (label) txt(ctx, lx, ly, label, color, size);
   return [lx, ly];
 }
@@ -2010,14 +2097,14 @@ function drawAngleArc(ctx, vert, p1, p2, radius, color, label, size = 13, abstan
 // tAussen/tInnen: Stelle entlang der Seite (0 = P1, 1 = P2). Rückgabe: Mittelpunkt
 function seitenLabel(ctx, W, P1, P2, Pg, s, color, size = 12, weight = '600', tInnen = 0.5, tAussen = 0.5) {
   ctx.save();
-  ctx.font = `${weight} ${size}px "Source Sans 3", sans-serif`;
+  ctx.font = `${weight} ${schriftPx(ctx, size)}px "Source Sans 3", sans-serif`;
   const w = ctx.measureText(s).width;
   ctx.restore();
   const dx = P2[0]-P1[0], dy = P2[1]-P1[1], l = Math.hypot(dx, dy) || 1;
   let nx = -dy/l, ny = dx/l;
   const mx = P1[0] + dx*tAussen, my = P1[1] + dy*tAussen;
   if ((Pg[0]-mx)*nx + (Pg[1]-my)*ny > 0) { nx = -nx; ny = -ny; }
-  const off = Math.abs(nx)*w/2 + Math.abs(ny)*size/2 + 6;
+  const off = Math.abs(nx)*w/2 + Math.abs(ny)*schriftPx(ctx, size)/2 + 6;
   let x = mx + nx*off, y = my + ny*off;
   if (x - w/2 < 4 || x + w/2 > W - 4) {
     x = P1[0] + dx*tInnen - nx*off;
@@ -2063,10 +2150,9 @@ function drawAehnl() {
   // Drei rechtwinklige Dreiecke nebeneinander; alle mit gemeinsamer Spitze A links,
   // gleiche Richtung der Basis (horizontal nach rechts), Höhe = Basis·tan(α).
   // Basis-Längen: b0, b'=k·b0, b''=k²·b0 — alle ähnlich, gleiche Form.
-  // Worst case: b''_max = k²·b0 = 4·b0. Mit Canvas 560 und Rand 50 → b0 = 75 (max b'' = 300 px).
-  // α auf 20..45° begrenzt, damit auch die Höhe (b·tan α) in den Canvas passt.
-
-  const b0 = 75;  // Original-Basislänge in px; max b'' = b0·k_max² = 75·4 = 300, max a'' = 300·tan(45°) = 300
+  // Worst case: b''_max = k²·b0 = 4·65 = 260 px, bei α = 45° gleich hoch. Darunter und
+  // links oberhalb bleibt Platz für je drei gestaffelte Masslinien.
+  const b0 = 65;  // Original-Basislänge in px
   const tanA = Math.tan(a);
   const cosA = Math.cos(a);
   const sinA = Math.sin(a);
@@ -2079,7 +2165,7 @@ function drawAehnl() {
 
   // Strahlen zeichnen: gestrichelt nach rechts, lang
   // Position: A im linken unteren Bereich, yA tief genug, dass auch grosse Dreiecke nach oben passen
-  const Ax = 50, Ay = 0.92 * H;
+  const Ax = 130, Ay = 0.79 * H;
 
   const maxX = Ax + b0 * k * k;
   dashedSeg(ctx, [Ax, Ay], [maxX + 30, Ay], C.tinte2, 1.2, [4,3]);   // Basis-Strahl
@@ -2111,23 +2197,31 @@ function drawAehnl() {
     // α nur am kleinsten Dreieck (zur Klarheit)
     if (i === 0) drawAngleArc(ctx, PA, PB, PC, 24, C.lila, 'α');
 
-    // Beschriftungen
-    txt(ctx, (PA[0]+PB[0])/2, PB[1] + 14, lbls[i][1], colors[i], 12); // b
-    txt(ctx, PB[0] + 14, (PB[1]+PC[1])/2, lbls[i][0], colors[i], 12, 'left'); // a
-    // c-Beschriftung etwas links der Hypotenuse
-    const midH = [(PA[0]+PC[0])/2 - 14, (PA[1]+PC[1])/2 - 8];
-    txt(ctx, midH[0], midH[1], lbls[i][2], colors[i], 12);
+    // a neben der vertikalen Seite; b und c auf gestaffelten Masslinien, damit sie
+    // bei jedem k getrennt stehen und die ganze Seite ab A bezeichnen
+    txt(ctx, PB[0] + 5, PB[1] - aLen * 0.45, lbls[i][0], colors[i], 12, 'left');
+    const ab = mass(ctx, 14) * (i + 1);
+    const masslinie = (P, Q, nx, ny, lab) => {
+      const p = [P[0] + nx*ab, P[1] + ny*ab], q = [Q[0] + nx*ab, Q[1] + ny*ab];
+      const t = 4;
+      seg(ctx, p, q, colors[i], 1);
+      seg(ctx, [p[0] - nx*t, p[1] - ny*t], [p[0] + nx*t, p[1] + ny*t], colors[i], 1);
+      seg(ctx, [q[0] - nx*t, q[1] - ny*t], [q[0] + nx*t, q[1] + ny*t], colors[i], 1);
+      txt(ctx, (p[0]+q[0])/2, (p[1]+q[1])/2, lab, colors[i], 12);
+    };
+    masslinie(PA, PB, 0, 1, lbls[i][1]);
+    masslinie(PA, PC, -sinA, -cosA, lbls[i][2]);
   }
 
   // Beschriftungen A und Punkt
   dot(ctx, [Ax, Ay], C.tinte, 4);
-  txt(ctx, Ax - 12, Ay + 12, 'A', C.tinte, 14);
+  txt(ctx, Ax - mass(ctx, 12), Ay + mass(ctx, 4), 'A', C.tinte, 14);
 
-  // Legende: Seitenlängen aus der Zeichnung messen (1 Einheit = 15 px, also b = 5)
+  // Legende: Seitenlängen aus der Zeichnung messen (1 Einheit = b0/5, also b = 5)
   // und die Quotienten aus den UNgerundeten Längen bilden, erst dann runden.
   // Längen und Quotienten mit 2 Dezimalen: so ergibt auch das Nachrechnen aus den
   // angezeigten Längen denselben gerundeten Quotienten.
-  const EINHEIT = 15;
+  const EINHEIT = b0 / 5;
   for (let i = 0; i < 3; i++) {
     const b = b0 * factors[i];
     const aLen = b * tanA;
@@ -2200,7 +2294,9 @@ function drawDefWF() {
   // Skala dynamisch: max-Seite (b oder a) ≤ verfügbare Pixel-Strecke
   // Verfügbar: Breite W-140=420, Höhe H·0.7=294. Wir nehmen das kleinere → konservativ
   const scale = Math.min(420 / Math.max(b_len, 1), 280 / Math.max(a_len, 1));
-  const xC = 70, yC = 0.78 * H;        // rechter Winkel
+  // rechter Winkel; schmales Dreieck nach rechts rücken, damit links Platz für die Beschriftung ist
+  const xC = Math.max(70, Math.min(mass(ctx, 80), W - b_len * scale - mass(ctx, 30)));
+  const yC = 0.78 * H;
   const xA = xC + b_len * scale;       // unten rechts
   const yA = yC;
   const xB = xC;                       // oben
@@ -2249,28 +2345,29 @@ function drawDefWF() {
   dot(ctx, [xA,yA], C.tinte, 4);
   dot(ctx, [xB,yB], C.tinte, 4);
   dot(ctx, [xC,yC], C.tinte, 4);
-  txt(ctx, xA + 12, yA + 14, 'A', C.tinte, 14);
-  txt(ctx, xB - 14, yB - 12, 'B', C.tinte, 14);
-  txt(ctx, xC - 14, yC + 14, 'C', C.tinte, 14);
+  txt(ctx, xA + mass(ctx, 12), yA + mass(ctx, 14), 'A', C.tinte, 14);
+  txt(ctx, xB - mass(ctx, 14), yB - mass(ctx, 12), 'B', C.tinte, 14);
+  txt(ctx, xC - mass(ctx, 14), yC + mass(ctx, 14), 'C', C.tinte, 14);
 
   // Seitenbeschriftungen mit GK/AK/H-Markierung
   // c (Hypotenuse) — schräg
-  const mc = [(xA+xB)/2 + 16, (yA+yB)/2 - 8];
-  txt(ctx, mc[0], mc[1], `H = ${cVal}`, C.gruen, 12);
+  const mc = [(xA+xB)/2 + 8, (yA+yB)/2 - mass(ctx, 8)];
+  txt(ctx, mc[0], mc[1], `H = ${cVal}`, C.gruen, 12, 'left');
   // b (unten) — horizontal
-  const mb = [(xA+xC)/2, yA + 16];
+  const mb = [(xA+xC)/2, yA + mass(ctx, 16)];
   const lab_b = (defwfPosWahl === 'A')
-    ? `AK = ${b_len.toFixed(2)}`
-    : `GK = ${b_len.toFixed(2)}`;
+    ? `AK ${gl(b_len)} ${b_len.toFixed(2)}`
+    : `GK ${gl(b_len)} ${b_len.toFixed(2)}`;
   const col_b = (defwfPosWahl === 'A') ? C.orange : C.rot;
   txt(ctx, mb[0], mb[1], lab_b, col_b, 12);
-  // a (rechts) — senkrecht
-  const ma = [xC - 14, (yC+yB)/2];
+  // a (links) — vertikal; auf schmalem Bildschirm reicht der Platz links nicht, dann innen
+  const innen = xC < mass(ctx, 70) - 1;
+  const ma = [innen ? xC + 10 : xC - 14, yC - (yC-yB)*0.5];
   const lab_a = (defwfPosWahl === 'A')
-    ? `GK = ${a_len.toFixed(2)}`
-    : `AK = ${a_len.toFixed(2)}`;
+    ? `GK ${gl(a_len)} ${a_len.toFixed(2)}`
+    : `AK ${gl(a_len)} ${a_len.toFixed(2)}`;
   const col_a = (defwfPosWahl === 'A') ? C.rot : C.orange;
-  txt(ctx, ma[0], ma[1], lab_a, col_a, 12, 'right');
+  txt(ctx, ma[0], ma[1], lab_a, col_a, 12, innen ? 'left' : 'right');
 
   // Werte
   legDefwfX.textContent  = xD + '°';
@@ -2290,13 +2387,13 @@ function drawDefWF() {
   let formel, erkl;
   if (defwfFkt === 'sin') {
     formel = '\\(\\sin x = \\dfrac{GK}{H}\\)';
-    erkl = `<strong>Sinus:</strong> Verhältnis von Gegenkathete zu Hypotenuse. \\(\\sin ${xD}° = \\dfrac{${gkVal.toFixed(2)}}{${cVal.toFixed(2)}} = ${fktVal.toFixed(3)}\\).`;
+    erkl = `<strong>Sinus:</strong> Verhältnis von Gegenkathete zu Hypotenuse. \\(\\sin ${xD}° ${glTex(gkVal)} \\dfrac{${gkVal.toFixed(2)}}{${cVal.toFixed(2)}} ${glTex(fktVal, 3)} ${fktVal.toFixed(3)}\\).`;
   } else if (defwfFkt === 'cos') {
     formel = '\\(\\cos x = \\dfrac{AK}{H}\\)';
-    erkl = `<strong>Cosinus:</strong> Verhältnis von Ankathete zu Hypotenuse. \\(\\cos ${xD}° = \\dfrac{${akVal.toFixed(2)}}{${cVal.toFixed(2)}} = ${fktVal.toFixed(3)}\\).`;
+    erkl = `<strong>Cosinus:</strong> Verhältnis von Ankathete zu Hypotenuse. \\(\\cos ${xD}° ${glTex(akVal)} \\dfrac{${akVal.toFixed(2)}}{${cVal.toFixed(2)}} ${glTex(fktVal, 3)} ${fktVal.toFixed(3)}\\).`;
   } else {
     formel = '\\(\\tan x = \\dfrac{GK}{AK}\\)';
-    erkl = `<strong>Tangens:</strong> Verhältnis von Gegenkathete zu Ankathete. \\(\\tan ${xD}° = \\dfrac{${gkVal.toFixed(2)}}{${akVal.toFixed(2)}} = ${fktVal.toFixed(3)}\\).`;
+    erkl = `<strong>Tangens:</strong> Verhältnis von Gegenkathete zu Ankathete. \\(\\tan ${xD}° \\approx \\dfrac{${gkVal.toFixed(2)}}{${akVal.toFixed(2)}} \\approx ${fktVal.toFixed(3)}\\).`;
   }
   formelDefwf.innerHTML = formel;
   erklDefwf.innerHTML = erkl;
@@ -2367,7 +2464,7 @@ function drawSpez() {
     txt(ctx, (x0+x0+s)/2, y0+s+18, 'b = 1', C.tinte2, 13);
     txt(ctx, x0+s+18, (y0+y0+s)/2, 'a = 1', C.tinte2, 13, 'left');
     // quer zur Hypotenuse nach aussen (links oben), nicht entlang der Linie
-    txt(ctx, (x0+x0+s)/2 - 16, (y0+y0+s)/2 - 16, 'c = √2', C.tinte2, 13);
+    txt(ctx, (x0+x0+s)/2 - 8, (y0+y0+s)/2 - mass(ctx, 12), 'c = √2', C.tinte2, 13, 'right');
     // Beschriftungen Ecken
     txt(ctx, x0-12, y0+s+12, 'A', C.tinte, 13);
     txt(ctx, x0+s+12, y0-12, 'B', C.tinte, 13);
@@ -2415,7 +2512,7 @@ function drawSpez() {
     // Seiten
     txt(ctx, (xSpitze+xRight)/2, yBase+18, 'b = 1/2', C.tinte2, 13);
     txt(ctx, xSpitze-12, (yBase+ySpitze)/2, 'a = √3/2', C.tinte2, 13, 'right');
-    txt(ctx, (xRight+xSpitze)/2 + 18, (yBase+ySpitze)/2 - 6, 'c = 1', C.tinte2, 13);
+    txt(ctx, xSpitze + (xRight-xSpitze)*0.6 + 10, ySpitze + (yBase-ySpitze)*0.6 - 6, 'c = 1', C.tinte2, 13, 'left');
     // Ecken
     txt(ctx, xRight+12, yBase+12, 'A', C.tinte, 13);
     txt(ctx, xSpitze, ySpitze-14, 'B', C.tinte, 13);
@@ -2858,15 +2955,17 @@ function drawCosSatz() {
   dot(ctx, [xA,yA], C.tinte, 4);
   dot(ctx, [xB,yB], C.tinte, 4);
   dot(ctx, [xC,yC], C.tinte, 4);
-  txt(ctx, xA-12, yA+14, 'A', C.tinte, 14);
-  txt(ctx, xB+12, yB+14, 'B', C.tinte, 14);
-  txt(ctx, xC, yC-14, 'C', C.tinte, 14);
+  txt(ctx, xA-12, yA+mass(ctx, 14), 'A', C.tinte, 14);
+  txt(ctx, xB+12, yB+mass(ctx, 14), 'B', C.tinte, 14);
+  txt(ctx, xC, yC-mass(ctx, 14), 'C', C.tinte, 14);
 
   // Seiten (Werte)
-  txt(ctx, (xA+xB)/2, yA+16, `c = ${cVal.toFixed(1)}`, C.gruen, 12);
+  txt(ctx, (xA+xB)/2, yA+mass(ctx, 16), `c = ${cVal.toFixed(1)}`, C.gruen, 12);
   seitenLabel(ctx, W, [xA,yA], [xC,yC], [xB,yB], `b = ${bVal.toFixed(1)}`, C.gruen, 12);
-  const ma = [(xB+xC)/2, (yB+yC)/2];
-  txt(ctx, ma[0]+16, ma[1]-6, `a = ${aVal.toFixed(2)}`, C.rot, 13, 'left', 'middle', '700');
+  // bei flachem Dreieck näher bei B, damit α und a nicht aneinanderstossen
+  const tA = alphaD > 130 ? 0.3 : 0.5;
+  const ma = [xB + (xC-xB)*tA, yB + (yC-yB)*tA];
+  txt(ctx, ma[0]+8, ma[1]-mass(ctx, 10), `a ${gl(aVal)} ${aVal.toFixed(2)}`, C.rot, 13, 'left', 'middle', '700');
 
   // Live-Werte
   legCosB2.textContent  = (bVal*bVal).toFixed(2);
@@ -2882,9 +2981,9 @@ function drawCosSatz() {
   if (Math.abs(alphaD - 90) < 3) {
     erklCos.innerHTML = `<strong>α = 90°:</strong> \\(\\cos 90° = 0\\), Cosinussatz reduziert sich auf Pythagoras: \\(a^2 = b^2 + c^2 = ${(bVal*bVal+cVal*cVal).toFixed(2)}\\).`;
   } else if (alphaD < 90) {
-    erklCos.innerHTML = `<strong>Spitzer Winkel α=${alphaD}°:</strong> \\(\\cos\\alpha > 0\\), der Term \\(2bc\\cos\\alpha = ${mix.toFixed(2)}\\) wird abgezogen. Daher \\(a\\) kleiner als bei 90°.`;
+    erklCos.innerHTML = `<strong>Spitzer Winkel α=${alphaD}°:</strong> \\(\\cos\\alpha > 0\\), der Term \\(2bc\\cos\\alpha ${glTex(mix)} ${mix.toFixed(2)}\\) wird abgezogen. Daher \\(a\\) kleiner als bei 90°.`;
   } else {
-    erklCos.innerHTML = `<strong>Stumpfer Winkel α=${alphaD}°:</strong> \\(\\cos\\alpha < 0\\), der Term \\(-2bc\\cos\\alpha = ${(-mix).toFixed(2)}\\) wird positiv addiert. Daher \\(a\\) grösser als bei 90°.`;
+    erklCos.innerHTML = `<strong>Stumpfer Winkel α=${alphaD}°:</strong> \\(\\cos\\alpha < 0\\), der Term \\(-2bc\\cos\\alpha ${glTex(mix)} ${(-mix).toFixed(2)}\\) wird positiv addiert. Daher \\(a\\) grösser als bei 90°.`;
   }
   mjTypeset([erklCos]);
 }
@@ -2960,8 +3059,8 @@ function drawFlaeche() {
     const xs = [(xA+xC)/2, (xB+xC)/2];
     const lueckeL = xC - Math.max(0, ...xs.filter(x => x < xC - 0.5));
     const lueckeR = Math.min(W, ...xs.filter(x => x > xC + 0.5)) - xC;
-    if (lueckeL > lueckeR) txt(ctx, xH-10, (yC+yH)/2, `h = ${h.toFixed(2)}`, C.orange, 12, 'right');
-    else txt(ctx, xH+10, (yC+yH)/2, `h = ${h.toFixed(2)}`, C.orange, 12, 'left');
+    if (lueckeL > lueckeR) txt(ctx, xH-10, (yC+yH)/2, `h ${gl(h)} ${h.toFixed(2)}`, C.orange, 12, 'right');
+    else txt(ctx, xH+10, (yC+yH)/2, `h ${gl(h)} ${h.toFixed(2)}`, C.orange, 12, 'left');
     // Bei φ > 90° liegt H links von A → verlängerte Grundseite gestrichelt
     if (xH < xA) {
       dashedSeg(ctx, [xH, yH], [xA, yA], C.linie, 1.2, [4,3]);
@@ -2979,7 +3078,7 @@ function drawFlaeche() {
   dot(ctx, [xC,yC], C.tinte, 4);
 
   // Beschriftungen
-  txt(ctx, (xA+xB)/2, yA+16, `q = ${qVal.toFixed(1)}`, C.gruen, 12);
+  txt(ctx, (xA+xB)/2, yA+mass(ctx, 16), `q = ${qVal.toFixed(1)}`, C.gruen, 12);
   // nicht auf halber Höhe, wo die Beschriftung von h steht: aussen näher bei A
   // (t = 0.35), innen (bei φ ≈ 90°, wenn links kein Platz ist) weiter oben (t = 0.75)
   seitenLabel(ctx, W, [xA,yA], [xC,yC], [xB,yB], `p = ${pVal.toFixed(1)}`, C.gruen, 12, '600', 0.75, 0.35);
@@ -3068,12 +3167,12 @@ function drawSSW() {
     fillTriangle(ctx, A, B, Cpt, GRUEN_FILL, C.gruen, 2);
     dot(ctx, Cpt, C.gruen, 5);
     // links oberhalb des Punkts: dort liegt weder der Schenkel noch eine Dreiecksseite
-    txt(ctx, Cpt[0] - 8, Cpt[1] - 10, labels[i] || 'C', C.gruen, 13, 'right');
+    txt(ctx, Cpt[0] - 8, Cpt[1] - mass(ctx, 10), ts.length === 1 ? 'C' : labels[i], C.gruen, 13, 'right');
   });
   dot(ctx, A, C.tinte, 4); dot(ctx, B, C.tinte, 4);
-  txt(ctx, A[0] - 6, A[1] + 17, 'A', C.tinte, 14);
-  txt(ctx, B[0] + 4, B[1] + 17, 'B', C.tinte, 14);
-  txt(ctx, (A[0] + B[0]) / 2, A[1] + 17, 'c', C.blau, 12);
+  txt(ctx, A[0] - 6, A[1] + mass(ctx, 17), 'A', C.tinte, 14);
+  txt(ctx, B[0] + 4, B[1] + mass(ctx, 17), 'B', C.tinte, 14);
+  txt(ctx, (A[0] + B[0]) / 2, A[1] + mass(ctx, 17), 'c', C.blau, 12);
   // Legende / Erklärung
   const n = ts.length;
   const nEl = document.getElementById('leg-ssw-n');

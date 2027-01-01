@@ -33,32 +33,34 @@ MathJax = {
   <h2>1. Rechtwinkliges Dreieck</h2>
 
   <div class="block block-def">
-    <div class="block-titel">📘 Bezeichnungen (bezogen auf einen spitzen Winkel α)</div>
+    <div class="block-titel">📘 Seiten vom spitzen Winkel aus benannt</div>
     <ul>
       <li><strong>Hypotenuse</strong> \(c\) — längste Seite, gegenüber dem rechten Winkel</li>
       <li><strong>Gegenkathete</strong> \(a\) — gegenüber von α</li>
-      <li><strong>Ankathete</strong> \(b\) — am Winkel α anliegend (≠ Hypotenuse)</li>
+      <li><strong>Ankathete</strong> \(b\) — am Winkel α anliegend, nicht die Hypotenuse</li>
     </ul>
   </div>
 
   <div class="block block-def">
     <div class="block-titel">📘 Sinus, Cosinus, Tangens</div>
     \[ \sin(\alpha) = \frac{a}{c}, \qquad \cos(\alpha) = \frac{b}{c}, \qquad \tan(\alpha) = \frac{a}{b} = \frac{\sin(\alpha)}{\cos(\alpha)} \]
-    <p><strong>SOH-CAH-TOA</strong> — Sinus = Opposite/Hypotenuse; Cosinus = Adjacent/Hypotenuse; Tangens = Opposite/Adjacent.</p>
-    <p>Diese Verhältnisse hängen <em>nur vom Winkel</em> ab, nicht von der Grösse des Dreiecks (Ähnlichkeit).</p>
+    <p>Merkhilfe aus dem Englischen: <strong>SOH-CAH-TOA</strong> (Sine = Opposite/Hypotenuse, Cosine = Adjacent/Hypotenuse, Tangent = Opposite/Adjacent).</p>
+    <p>Diese Verhältnisse hängen <em>nur vom Winkel</em> ab, nicht von der Grösse des Dreiecks (Ähnlichkeit). Mit \(\beta = 90° - \alpha\) gilt: \(\sin(\alpha) = \cos(\beta)\) und \(\cos(\alpha) = \sin(\beta)\).</p>
   </div>
 
   <div class="block block-def">
-    <div class="block-titel">📘 Umkehrfunktionen (Arcusfunktionen)</div>
+    <div class="block-titel">📘 Umkehrfunktionen (Arkusfunktionen)</div>
     \[ \alpha = \arcsin(w), \quad \alpha = \arccos(w), \quad \alpha = \arctan(w) \]
-    <p>Auf dem Taschenrechner: Tasten <code>sin⁻¹</code>, <code>cos⁻¹</code>, <code>tan⁻¹</code> (meist über SHIFT/2nd).</p>
+    <p>Auf dem Taschenrechner: Tasten <code>sin⁻¹</code>, <code>cos⁻¹</code>, <code>tan⁻¹</code> (zweite Belegung der Tasten sin, cos, tan). \(\sin^{-1}\) ist die Umkehrung, nicht der Kehrwert.</p>
   </div>
 
   <div class="block block-def">
-    <div class="block-titel">📘 Trigonometrischer Pythagoras</div>
-    <p>Für jeden Winkel α gilt:</p>
-    \[ \sin^2(\alpha) + \cos^2(\alpha) = 1 \]
+    <div class="block-titel">📘 Höhenwinkel, Tiefenwinkel, Steigung</div>
+    <p>Beide Winkel misst man von der <strong>Horizontalen</strong> durch das Auge aus, nach oben oder nach unten.</p>
+    <p>\(\text{Steigung} = \dfrac{\text{Höhenunterschied}}{\text{horizontale Strecke}} = \tan(\alpha)\), in Prozent mal 100. \(100\,\%\) gehört zu \(45°\).</p>
   </div>
+
+  <p>Für jeden Winkel gilt \(\sin^2(\alpha) + \cos^2(\alpha) = 1\) (trigonometrischer Pythagoras, Begründung in 5.4).</p>
 
 
   <h2>2. Spezialwinkel — exakte Werte</h2>
@@ -72,7 +74,7 @@ MathJax = {
     </tbody>
   </table>
 
-  <p>Herleitung: 45° aus dem Halbquadrat (Diagonale \(\sqrt{2}\)), 30° und 60° aus dem halbierten gleichseitigen Dreieck (Höhe \(\sqrt{3}\)).</p>
+  <p>Herleitung: 45° aus dem halben Quadrat mit Seite 1 (Diagonale \(\sqrt{2}\)), 30° und 60° aus dem halben gleichseitigen Dreieck mit Seite 2 (Höhe \(\sqrt{3}\)). Die Werte zu 0° und 90° folgen am Einheitskreis (5.4).</p>
 
 
   <h2>3. Allgemeines Dreieck</h2>
@@ -81,22 +83,20 @@ MathJax = {
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Sinussatz</div>
-    \[ \frac{a}{\sin(\alpha)} = \frac{b}{\sin(\beta)} = \frac{c}{\sin(\gamma)} \]
-    <p>Anwendung: <strong>WSW</strong> (zwei Winkel und eine Seite) oder <strong>SSW</strong> (zwei Seiten und ein Gegenwinkel).</p>
+    \[ \frac{a}{\sin(\alpha)} = \frac{b}{\sin(\beta)} = \frac{c}{\sin(\gamma)} = 2r \qquad (r: \text{Umkreisradius}) \]
+    <p>Anwendung: <strong>WSW, WWS</strong> (zwei Winkel und eine Seite) oder <strong>SSW</strong> (zwei Seiten und ein Gegenwinkel).</p>
   </div>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Cosinussatz</div>
-    \[ a^2 = b^2 + c^2 - 2 b c \cos(\alpha) \]
-    \[ b^2 = a^2 + c^2 - 2 a c \cos(\beta) \]
-    \[ c^2 = a^2 + b^2 - 2 a b \cos(\gamma) \]
-    <p>Anwendung: <strong>SWS</strong> (zwei Seiten und der eingeschlossene Winkel) oder <strong>SSS</strong> (alle drei Seiten).</p>
-    <p>Spezialfall: \(\gamma = 90°\) ⇒ \(\cos(\gamma) = 0\) ⇒ Pythagoras \(c^2 = a^2 + b^2\).</p>
+    \[ a^2 = b^2 + c^2 - 2 b c \cos(\alpha), \quad b^2 = a^2 + c^2 - 2 a c \cos(\beta), \quad c^2 = a^2 + b^2 - 2 a b \cos(\gamma) \]
+    <p>Anwendung: <strong>SWS</strong> (zwei Seiten und der eingeschlossene Winkel) oder <strong>SSS</strong> (alle drei Seiten). Spezialfall: \(\gamma = 90°\) ⇒ \(\cos(\gamma) = 0\) ⇒ Pythagoras \(c^2 = a^2 + b^2\).</p>
+    <p>Nach dem Winkel aufgelöst: \(\cos(\alpha) = \dfrac{b^2 + c^2 - a^2}{2 b c}\), \(\cos(\gamma) = \dfrac{a^2 + b^2 - c^2}{2 a b}\)</p>
   </div>
 
   <div class="block block-merksatz">
-    <div class="block-titel">⭐ Cosinussatz nach Winkel</div>
-    \[ \cos(\alpha) = \frac{b^2 + c^2 - a^2}{2 b c}, \quad \cos(\gamma) = \frac{a^2 + b^2 - c^2}{2 a b} \]
+    <div class="block-titel">⭐ Dreiecksfläche</div>
+    <p>Aus zwei Seiten \(p\), \(q\) und dem Zwischenwinkel \(\varphi\): \(A = \dfrac{p \cdot q}{2} \cdot \sin(\varphi)\)</p>
   </div>
 
 
@@ -106,10 +106,11 @@ MathJax = {
     <thead><tr><th>Gegeben</th><th>Werkzeug</th><th>Bemerkung</th></tr></thead>
     <tbody>
       <tr><td class="li">90°-Winkel + 2 Seiten oder 1 Seite + 1 Winkel</td><td class="li">sin/cos/tan + Pythagoras</td><td class="li">Direktes Verhältnis</td></tr>
-      <tr><td class="li">WSW (2 Winkel + 1 Seite)</td><td class="li">Sinussatz</td><td class="li">Eindeutige Lösung</td></tr>
-      <tr><td class="li">SSW (2 Seiten + Gegenwinkel)</td><td class="li">Sinussatz</td><td class="li">u. U. zwei Lösungen prüfen</td></tr>
+      <tr><td class="li">WSW, WWS (2 Winkel + 1 Seite)</td><td class="li">Sinussatz</td><td class="li">Eindeutige Lösung</td></tr>
+      <tr><td class="li">SSW (2 Seiten + Gegenwinkel)</td><td class="li">Sinussatz</td><td class="li">Zweite Lösung prüfen</td></tr>
       <tr><td class="li">SWS (2 Seiten + Zwischenwinkel)</td><td class="li">Cosinussatz</td><td class="li">Dritte Seite direkt</td></tr>
       <tr><td class="li">SSS (3 Seiten)</td><td class="li">Cosinussatz</td><td class="li">Winkel berechnen</td></tr>
+      <tr><td class="li">Viereck</td><td class="li">Diagonale einzeichnen</td><td class="li">Zwei Dreiecke nacheinander lösen</td></tr>
     </tbody>
   </table>
 
@@ -121,7 +122,7 @@ MathJax = {
     <ul>
       <li><strong>Modus DEG vs. RAD</strong> — sin(30°) im DEG-Modus ergibt 0.5, im RAD-Modus −0.988.</li>
       <li><strong>Seite \(a\) liegt der Ecke \(A\) gegenüber</strong> (nicht an ihr) — gleiches für b, c.</li>
-      <li><strong>SSW-Mehrdeutigkeit:</strong> bei \(\sin(\beta) = w\) gibt es im Bereich 0°–180° zwei Lösungen \(\beta\) und \(180° - \beta\) — beide auf geometrische Verträglichkeit prüfen.</li>
+      <li><strong>SSW-Mehrdeutigkeit:</strong> bei \(\sin(\beta) = w\) gibt es im Bereich 0°–180° zwei Winkel, \(\beta\) und \(180° - \beta\). Der stumpfe passt, wenn die Winkelsumme \(180°\) nicht überschritten wird.</li>
       <li><strong>Vorzeichen im Cosinussatz:</strong> bei \(\alpha > 90°\) wird \(\cos(\alpha)\) negativ; \(-2bc\cos(\alpha)\) wird positiv und vergrössert \(a^2\).</li>
     </ul>
   </div>
