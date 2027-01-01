@@ -33,19 +33,20 @@ MathJax = {
 
   <h2>1. Definition</h2>
 
-  <p>Die Umkehrfunktion der Exponentialfunktion \( y = a^x \) entsteht durch Auflösen nach \(x\)
-  (Logarithmieren) und Variablentausch:</p>
+  <p>Auf die Frage «Welcher Exponent gehört zu \(y\)?» antwortet der Logarithmus. Werden danach die Variablen
+  vertauscht, steht die Umkehrfunktion von \( y = a^x \) da:</p>
   \[ y = a^x \;\Longrightarrow\; x = \log_a y \qquad \Longrightarrow \qquad f^{-1}:\ y = \log_a x \]
 
   <div class="block block-def">
     <div class="block-titel">📘 Logarithmusfunktion</div>
-    <p>Eine Funktion \( f : \mathbb{R}^+ \longrightarrow \mathbb{R} \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = \log_a x, \qquad a \in \mathbb{R}^+,\quad a \neq 1 \]
-    <p>heisst <strong>Logarithmusfunktion</strong> mit der Basis \(a\).</p>
+    <p>Ist \(a\) eine positive Zahl und \( a \neq 1 \), dann heisst
+    \( f : \mathbb{R}^+ \longrightarrow \mathbb{R},\; f(x) = \log_a x \) <strong>Logarithmusfunktion</strong> zur
+    Basis \(a\). Sie kehrt die Exponentialfunktion \( y = a^x \) um:</p>
+    \[ \log_a\left(a^x\right) = x \qquad\text{und}\qquad a^{\log_a x} = x \quad (x > 0) \]
   </div>
 
   <p>Der Graph ist die an der <strong>Winkelhalbierenden</strong> \( y = x \) gespiegelte
-  Exponentialkurve — alle Eigenschaften folgen aus dieser Spiegelung.</p>
+  Exponentialkurve. Alle Eigenschaften folgen aus dieser Spiegelung.</p>
 
   <h2>2. Eigenschaften</h2>
   <table class="ftb-tabelle">
@@ -55,7 +56,7 @@ MathJax = {
       <tr><td class="li">Wertemenge</td><td colspan="2">\( W = \mathbb{R} \)</td></tr>
       <tr><td class="li">Gemeinsamer Punkt</td><td colspan="2">\( (1 \mid 0) \), denn \( \log_a 1 = 0 \)</td></tr>
       <tr><td class="li">Nullstelle</td><td colspan="2">\( x_0 = 1 \)</td></tr>
-      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): steigend, immer flacher</td><td class="li">\( a < 1 \): fallend</td></tr>
+      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): steigend, immer flacher</td><td class="li">\( 0 < a < 1 \): fallend, immer flacher</td></tr>
       <tr><td class="li">Asymptote</td><td colspan="2">\(y\)-Achse (\( x = 0 \))</td></tr>
     </tbody>
   </table>
@@ -65,39 +66,44 @@ MathJax = {
   <table class="ftb-tabelle">
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
-      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung — die vertikale Asymptote wandert mit zu \( x = u \)</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung</td></tr>
-      <tr><td>\(|k|\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(|k| < 1\)) in \(y\)-Richtung</td></tr>
+      <tr><td>\(u\)</td><td class="li">Verschiebung um \(u\) in \(x\)-Richtung (nach rechts für \( u > 0 \))</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung um \(v\) in \(y\)-Richtung (nach oben für \( v > 0 \))</td></tr>
+      <tr><td>\(k\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(0 < |k| < 1\)) in \(y\)-Richtung mit dem Faktor \(|k|\)</td></tr>
       <tr><td>\(k < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
     </tbody>
   </table>
 
+  <p>Zuerst strecken und spiegeln, dann verschieben. Asymptote: \( x = u \). Definitionsmenge:
+  \( D = \,]u;\, +\infty[ \). Nullstelle: \( x_0 = u + a^{-v/k} \) (aus \( k \cdot \log_a(x-u) + v = 0 \)).</p>
+
   <h2>4. Zwei Besonderheiten</h2>
   <p><strong>Streckung in \(y\) = Basiswechsel:</strong>
-  \( k \cdot \log_a x = \log_c x \), wenn \( k \cdot \log_a c = 1 \). Alle Logarithmuskurven
-  sind vertikal gestreckte Kopien voneinander.</p>
+  \( k \cdot \log_a x = \log_c x \) mit \( c = a^{1/k} \) (\( k \neq 0 \)). Alle Logarithmuskurven sind in
+  \(y\)-Richtung gestreckte Kopien voneinander; ist \(k\) negativ, kommt die Spiegelung an der \(x\)-Achse dazu.</p>
   <p><strong>Streckung in \(x\) = Verschiebung in \(y\):</strong>
-  \( \log_a(b \cdot x) = \log_a x + \log_a b = \log_a x + v \) mit \( v = \log_a b \).</p>
+  \( \log_a(b \cdot x) = \log_a x + v \) mit \( v = \log_a b \) (\( b > 0 \)). Der Streckfaktor in
+  \(x\)-Richtung ist \( \tfrac{1}{b} \).</p>
 
   <h2>5. Die natürliche Logarithmusfunktion</h2>
   <div class="block block-def">
     <div class="block-titel">📘 ln-Funktion</div>
-    <p>Logarithmusfunktion mit der irrationalen Basis \( e \approx 2.71828 \):
-    \( y = \log_e x = \ln x \). Basiswechsel:</p>
+    <p>Die Umkehrfunktion der e-Funktion ist \( y = \ln x = \log_e x \) mit \( e \approx 2.71828 \).
+    Jede andere Logarithmusfunktion lässt sich damit schreiben:</p>
     \[ \log_a x = \frac{\ln x}{\ln a} = k \cdot \ln x \qquad \text{mit } k = \frac{1}{\ln a} \]
   </div>
 
   <h2>6. Umkehrfunktionen bestimmen</h2>
-  <p>Vorgehen: (1) Funktionsgleichung nach \(x\) auflösen — bei \(x\) im Exponenten durch
-  <strong>Logarithmieren</strong>, bei \(x\) im Logarithmus durch <strong>Exponenzieren</strong>.
-  (2) Variablen vertauschen. Kontrolle: \(D\) und \(W\) tauschen die Rollen.</p>
+  <p>(1) Nach \(x\) auflösen: Steht \(x\) im Exponenten, durch <strong>Logarithmieren</strong>, steht \(x\) im
+  Logarithmus, durch <strong>Exponenzieren</strong>. (2) Variablen vertauschen. Zur Überprüfung: \(D\) und \(W\)
+  tauschen die Rollen, ebenso die Asymptoten.</p>
+  <p>Beispiel: \( y = 2 \cdot 3^x - 4 \) gibt \( 3^x = \dfrac{y+4}{2} \), also
+  \( f^{-1}:\ y = \log_3 \dfrac{x+4}{2} \) mit \( D = \,]{-4};\, +\infty[ \) und der Asymptote \( x = -4 \).</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Die Logarithmusfunktion ist die <strong>Umkehrfunktion</strong> der Exponentialfunktion:
-    Spiegelung an \( y = x \) vertauscht \( (0 \mid 1) \leftrightarrow (1 \mid 0) \), horizontale
+    <p>Logarithmieren <strong>kehrt das Potenzieren um</strong>. Die Spiegelung an \( y = x \) vertauscht \( (0 \mid 1) \leftrightarrow (1 \mid 0) \), horizontale
     und vertikale Asymptote sowie \(D\) und \(W\). Der Logarithmus macht aus Faktoren
-    Summanden — darum eignet er sich für Skalen über viele Grössenordnungen (Phon, pH, Magnitude).</p>
+    Summanden. Darum eignet er sich für Skalen über viele Grössenordnungen (Dezibel, pH, Magnitude).</p>
   </div>
 
   <footer class="doc-fuss">
