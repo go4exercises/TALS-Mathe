@@ -79,17 +79,20 @@ G4_1_HANDOUT = '''  <h2>1. Grundbegriffe</h2>
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Die <strong>Grundgesamtheit</strong> ist die Menge <em>aller</em> Objekte, über die eine Aussage getroffen werden soll. Eine <strong>Stichprobe</strong> ist eine Teilmenge der Grundgesamtheit, die tatsächlich untersucht wird. Der <strong>Stichprobenumfang</strong> \\(n\\) ist die Anzahl ihrer Elemente.</p>
+    <p>Die <strong>Grundgesamtheit</strong> ist die Menge <em>aller</em> Objekte, über die eine Aussage getroffen werden soll. Eine <strong>Stichprobe</strong> ist eine Teilmenge der Grundgesamtheit, die tatsächlich untersucht wird. Der <strong>Stichprobenumfang</strong> \\(n\\) ist die Anzahl ihrer Elemente. Werden alle Objekte der Grundgesamtheit untersucht, heisst das <strong>Vollerhebung</strong>.</p>
+    <p>Jedes untersuchte Objekt ist ein <strong>Merkmalsträger</strong> (Anna), die untersuchte Eigenschaft ist das <strong>Merkmal</strong> (Lernzeit), der Wert dazu ist die <strong>Ausprägung</strong> (3 h).</p>
   </div>
 
   <h3>Urliste, sortierte Liste, Rang</h3>
-  <p>Die <strong>Urliste</strong> enthält alle erhobenen Werte in der Reihenfolge der Erhebung. Wird sie aufsteigend sortiert, entsteht die <strong>sortierte Liste</strong>. Der <strong>Rang</strong> eines Wertes ist seine Position in der sortierten Liste.</p>
+  <p>Die <strong>Urliste</strong> enthält alle erhobenen Werte in der Reihenfolge der Erhebung. Wird sie aufsteigend sortiert, entsteht die <strong>sortierte Liste</strong>. Der <strong>Rang</strong> eines Wertes ist seine Position in der sortierten Liste. Gleiche Werte belegen mehrere Ränge.</p>
+  <p>Beispiel: Aus der Urliste 7, 3, 9, 3, 5 wird die sortierte Liste 3, 3, 5, 7, 9 mit \\(n = 5\\). Der Wert 3 belegt die Ränge 1 und 2, der Wert 9 hat den Rang 5.</p>
 
   <table class="ftb-tabelle">
     <thead><tr><th>Begriff</th><th>Bedeutung</th></tr></thead>
     <tbody>
       <tr><td class="li">Grundgesamtheit</td><td>alle Objekte, über die eine Aussage gemacht werden soll</td></tr>
       <tr><td class="li">Stichprobe</td><td>tatsächlich untersuchte Teilmenge</td></tr>
+      <tr><td class="li">Merkmal / Ausprägung</td><td>untersuchte Eigenschaft / ihr Wert</td></tr>
       <tr><td class="li">Stichprobenumfang \\(n\\)</td><td>Anzahl Elemente der Stichprobe</td></tr>
       <tr><td class="li">Urliste</td><td>Werte in Erhebungsreihenfolge</td></tr>
       <tr><td class="li">Sortierte Liste</td><td>aufsteigend sortierte Urliste</td></tr>
@@ -102,21 +105,22 @@ G4_1_HANDOUT = '''  <h2>1. Grundbegriffe</h2>
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Jedes erhobene Merkmal ist von einem dieser drei Typen — die Wahl des Diagramms hängt davon ab.</p>
+    <p>Der Typ hängt von der Bedeutung der Werte ab, nicht von der Schreibweise: Eine Postleitzahl ist eine Zahl und trotzdem kategorial. Vom Typ hängt ab, welches Diagramm und welche Masszahl passen.</p>
   </div>
 
   <table class="ftb-tabelle">
     <thead><tr><th>Typ</th><th>Bedeutung</th><th>Beispiele</th></tr></thead>
     <tbody>
-      <tr><td class="li"><strong>kategorial</strong></td><td>Werte sind Namen / Kategorien, keine Reihenfolge</td><td class="li">Lieblingsfach, Augenfarbe, Wohnort</td></tr>
-      <tr><td class="li"><strong>diskret</strong></td><td>Zahlen, nur abzählbar viele Werte möglich</td><td class="li">Kinderzahl, Würfelaugen, Anzahl Fehler</td></tr>
+      <tr><td class="li"><strong>kategorial: nominal</strong></td><td>Namen ohne Reihenfolge</td><td class="li">Lieblingsfach, Augenfarbe, Postleitzahl</td></tr>
+      <tr><td class="li"><strong>kategorial: ordinal</strong></td><td>Stufen mit Reihenfolge</td><td class="li">T-Shirt-Grösse, Zufriedenheit, Schulnote</td></tr>
+      <tr><td class="li"><strong>diskret</strong></td><td>Zahlen, nur einzelne Werte möglich</td><td class="li">Kinderzahl, Würfelaugen, Anzahl Fehler</td></tr>
       <tr><td class="li"><strong>stetig</strong></td><td>Zahlen, beliebig fein abstufbar</td><td class="li">Körpergrösse, Wartezeit, Temperatur</td></tr>
     </tbody>
   </table>
 
   <div class="block block-tipp">
     <div class="block-titel">💡 Faustregel</div>
-    <p>Bei diskreten Daten passt das <em>Balkendiagramm</em>, bei stetigen das <em>Histogramm</em>, bei kategorialen das <em>Kuchen- oder Balkendiagramm</em> ohne Achsen-Reihenfolge.</p>
+    <p>Bei diskreten Daten passt das <em>Balkendiagramm</em>, bei stetigen das <em>Histogramm</em>, bei kategorialen das <em>Kuchen- oder Balkendiagramm</em>. Einen Mittelwert bildet man nur bei diskreten und stetigen Daten. Notendurchschnitte sind üblich, obwohl Noten ordinal sind.</p>
   </div>
 
 
@@ -125,22 +129,34 @@ G4_1_HANDOUT = '''  <h2>1. Grundbegriffe</h2>
   <p>Bei mehr als ca. 20 Werten ist Handrechnung ineffizient. Standard-Werkzeuge: <strong>Microsoft Excel</strong>, <strong>LibreOffice Calc</strong>, <strong>Google Sheets</strong>. Die Funktionsnamen unterscheiden sich (deutsch / englisch), die Logik ist identisch.</p>
 
   <table class="ftb-tabelle">
-    <thead><tr><th>Aufgabe</th><th>Excel/Calc (deutsch)</th><th>Google Sheets / Excel (englisch)</th></tr></thead>
+    <thead><tr><th>Aufgabe</th><th>deutsch</th><th>englisch</th></tr></thead>
     <tbody>
       <tr><td class="li">Anzahl Werte</td><td>=ANZAHL(A1:A100)</td><td>=COUNT(A1:A100)</td></tr>
-      <tr><td class="li">Sortieren (Hilfsspalte)</td><td>=KKLEINSTE(A:A;ZEILE())</td><td>=SMALL(A:A;ROW())</td></tr>
+      <tr><td class="li">k-kleinster Wert (Rang k)</td><td>=KKLEINSTE(A:A;k)</td><td>=SMALL(A:A;k)</td></tr>
       <tr><td class="li">Häufigkeiten</td><td>=ZÄHLENWENN(A:A;"Wert")</td><td>=COUNTIF(A:A;"Wert")</td></tr>
+      <tr><td class="li">Anteil</td><td>=ZÄHLENWENN(A:A;3)/ANZAHL(A:A)</td><td>=COUNTIF(A:A;3)/COUNT(A:A)</td></tr>
       <tr><td class="li">Maximum / Minimum</td><td>=MAX(A:A) / =MIN(A:A)</td><td>=MAX(A:A) / =MIN(A:A)</td></tr>
     </tbody>
   </table>
+
+  <div class="block block-tipp">
+    <div class="block-titel">💡 Sortier-Trick mit KKLEINSTE und ZEILE()</div>
+    <p>Eine ganze Liste sortiert in eine Hilfsspalte schreiben? Statt manuell <code>=KKLEINSTE(A:A;1)</code>,
+    <code>=KKLEINSTE(A:A;2)</code>, … einzutippen, in die Hilfsspalte (z.B. Spalte B ab Zeile 1) eintragen:</p>
+    <pre style="font-family:var(--mono);font-size:9pt;background:#f5f5f5;padding:2mm;margin:1mm 0">=KKLEINSTE($A$1:$A$100; ZEILE())</pre>
+    <p>und nach unten ziehen. <code>ZEILE()</code> liefert in Zeile 1 die Zahl 1, in Zeile 2 die 2 usw. —
+    so wird automatisch der 1., 2., 3., … kleinste Wert berechnet. Steht in Zeile 1 eine Überschrift und
+    beginnen die Werte in Zeile 2, braucht es <code>ZEILE()-1</code>.</p>
+  </div>
 
 
   <h2>4. Datengewinnung und Datenqualität</h2>
 
   <div class="block block-def">
-    <div class="block-titel">📘 Drei Qualitätsmerkmale</div>
+    <div class="block-titel">📘 Qualitätsmerkmale</div>
     <ul style="margin:2mm 0 0 6mm">
-      <li><strong>Repräsentativität</strong> — bildet die Stichprobe die Grundgesamtheit treu ab? (Beispiel: Online-Umfrage erreicht keine Senioren ohne Internet.)</li>
+      <li><strong>Repräsentativität</strong> — bildet die Stichprobe die Grundgesamtheit treu ab? Am besten gelingt das, wenn das Los entscheidet (<strong>Zufallsstichprobe</strong>).</li>
+      <li><strong>Stichprobenumfang</strong> — je grösser \\(n\\), desto kleiner die zufälligen Schwankungen. Gegen eine einseitige Auswahl hilft ein grosses \\(n\\) nicht.</li>
       <li><strong>Objektivität</strong> — würde eine andere Person dieselben Werte messen?</li>
       <li><strong>Genauigkeit</strong> — passt die Messpräzision zum Zweck? (Körpergrösse auf cm, nicht auf 0.001 mm.)</li>
     </ul>
@@ -149,12 +165,25 @@ G4_1_HANDOUT = '''  <h2>1. Grundbegriffe</h2>
   <div class="block block-fehler">
     <div class="block-titel">⚠ Häufige Fehlerquellen</div>
     <ul style="margin:2mm 0 0 6mm">
-      <li><strong>Selbstselektions-Bias</strong> — wer freiwillig antwortet, ist nicht zufällig.</li>
+      <li><strong>Auswahl-Bias</strong> — ein Teil der Grundgesamtheit fehlt, zum Beispiel Personen ohne Internet bei einer Online-Umfrage.</li>
+      <li><strong>Selbstselektion</strong> — wer freiwillig antwortet, ist nicht zufällig ausgewählt.</li>
+      <li><strong>Antwort-Bias</strong> — viele antworten so, wie es erwünscht scheint.</li>
       <li><strong>Suggestive Frageformulierung</strong> — „Bist du auch gegen Tierquälerei?" liefert kein neutrales Bild.</li>
-      <li><strong>Zu kleine Stichproben</strong> — \\(n = 5\\) liefert für eine Schule mit 800 Lernenden keine belastbare Aussage.</li>
+      <li><strong>Zu kleine Stichproben</strong> — \\(n = 5\\) liefert für eine ganze Schule keine belastbare Aussage.</li>
       <li><strong>Falsche Erhebungszeit</strong> — Wartezeit am Bankschalter um 11:00 ≠ Wartezeit um 16:30.</li>
     </ul>
   </div>
+
+  <h3>Vier Arten von Fehlern</h3>
+  <table class="ftb-tabelle">
+    <thead><tr><th>Fehlerart</th><th>Was geschieht</th></tr></thead>
+    <tbody>
+      <tr><td class="li">zufällig</td><td class="li">Die Werte schwanken nach oben und nach unten. Viele Messungen gleichen das weitgehend aus.</td></tr>
+      <tr><td class="li">systematisch</td><td class="li">Alle Werte sind in dieselbe Richtung verschoben. Viele Messungen helfen nicht.</td></tr>
+      <tr><td class="li">Übertragungsfehler</td><td class="li">Ein Wert wird falsch notiert oder abgetippt.</td></tr>
+      <tr><td class="li">Fälschung</td><td class="li">Daten werden absichtlich verändert oder entfernt.</td></tr>
+    </tbody>
+  </table>
 '''
 
 G4_1_FORMELAUSZUG = '''  <h2>Grundbegriffe</h2>
@@ -164,9 +193,10 @@ G4_1_FORMELAUSZUG = '''  <h2>Grundbegriffe</h2>
       <tr><td class="li">Grundgesamtheit</td><td>alle Objekte, über die eine Aussage gemacht werden soll</td></tr>
       <tr><td class="li">Stichprobe</td><td>tatsächlich untersuchte Teilmenge der Grundgesamtheit</td></tr>
       <tr><td class="li">Stichprobenumfang \\(n\\)</td><td>Anzahl Elemente der Stichprobe</td></tr>
+      <tr><td class="li">Merkmal / Ausprägung</td><td>untersuchte Eigenschaft / ihr Wert</td></tr>
       <tr><td class="li">Urliste</td><td>Werte in Erhebungsreihenfolge</td></tr>
       <tr><td class="li">Sortierte Liste</td><td>aufsteigend sortierte Urliste</td></tr>
-      <tr><td class="li">Rang</td><td>Position eines Wertes in der sortierten Liste</td></tr>
+      <tr><td class="li">Rang</td><td>Position in der sortierten Liste, gleiche Werte belegen mehrere Ränge</td></tr>
     </tbody>
   </table>
 
@@ -174,8 +204,9 @@ G4_1_FORMELAUSZUG = '''  <h2>Grundbegriffe</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Typ</th><th>Beschreibung</th><th>Beispiele</th></tr></thead>
     <tbody>
-      <tr><td class="li">kategorial</td><td>Namen / Kategorien, keine Reihenfolge</td><td class="li">Lieblingsfach, Augenfarbe</td></tr>
-      <tr><td class="li">diskret</td><td>Zahlen, abzählbar viele Werte</td><td class="li">Kinderzahl, Würfelaugen</td></tr>
+      <tr><td class="li">kategorial: nominal</td><td>Namen ohne Reihenfolge</td><td class="li">Lieblingsfach, Augenfarbe</td></tr>
+      <tr><td class="li">kategorial: ordinal</td><td>Stufen mit Reihenfolge</td><td class="li">T-Shirt-Grösse, Zufriedenheit</td></tr>
+      <tr><td class="li">diskret</td><td>Zahlen, nur einzelne Werte möglich</td><td class="li">Kinderzahl, Würfelaugen</td></tr>
       <tr><td class="li">stetig</td><td>Zahlen, beliebig fein abstufbar</td><td class="li">Körpergrösse, Wartezeit</td></tr>
     </tbody>
   </table>
@@ -192,7 +223,7 @@ G4_1_FORMELAUSZUG = '''  <h2>Grundbegriffe</h2>
     </tbody>
   </table>
 
-  <h2>Drei Qualitätsmerkmale einer Datenerhebung</h2>
+  <h2>Qualitätsmerkmale einer Datenerhebung</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Merkmal</th><th>Frage</th></tr></thead>
     <tbody>
@@ -207,42 +238,72 @@ G4_1_FORMELAUSZUG = '''  <h2>Grundbegriffe</h2>
 
 G4_1_TESTE = '''  <h2>Aufgaben</h2>
 
-  <ol style="margin:2mm 0 0 6mm;line-height:1.7">
-    <li>Erkläre den Unterschied zwischen <em>Grundgesamtheit</em> und <em>Stichprobe</em> in eigenen Worten.</li>
-    <li>Eine Lehrperson erhebt die Schuhgrössen aller 22 Lernenden ihrer Klasse. Welcher Stichprobenumfang? Was ist die Grundgesamtheit, wenn eine Aussage über die ganze Schule (n = 800) gemacht werden soll?</li>
-    <li>Wandle die Urliste 14, 9, 12, 14, 17, 9, 11 in eine sortierte Liste um. Welchen Rang hat der Wert <em>14</em>? (Es gibt zwei Vorkommen — nenne beide Ränge.)</li>
-    <li>Klassiere als kategorial / diskret / stetig: a) Anzahl Geschwister, b) Lieblingssportart, c) Schuhgrösse, d) Körpergrösse in cm, e) Postleitzahl.</li>
-    <li>Welcher Diagrammtyp passt zu Lieblingssportart in einer Klasse? Begründe.</li>
-    <li>Welcher Diagrammtyp passt zu Körpergrösse in einer Klasse? Begründe.</li>
-    <li>Schreibe die Excel-/Calc-Formel, die in Spalte A die Anzahl Vorkommen des Wertes „blau" zählt.</li>
-    <li>Schreibe die Formel für den drittkleinsten Wert in A1 bis A50.</li>
-    <li>Eine Online-Umfrage zur Lebenszufriedenheit von Senioren wird per Mail-Newsletter verschickt. Welches Qualitätsproblem entsteht?</li>
-    <li>Beim Erheben der Wartezeit am Bahnschalter werden alle Kunden zwischen 11:00 und 12:00 erfasst. Welches Problem hat das?</li>
-    <li>Eine Lehrperson misst die Körpergrösse der Klasse mit einem 1-cm-Massstab. Eine andere mit Lasermessung auf 0.1 mm. Welches Qualitätsmerkmal wird hier verglichen?</li>
-    <li>Die Frage „Bist du auch dafür, dass die Pause länger sein sollte?" — was ist daran problematisch?</li>
-    <li>Eine Stichprobe von n = 4 soll für eine Schule mit 800 Lernenden eine Aussage liefern. Beurteile.</li>
-    <li>Postleitzahl: ist das Merkmal kategorial oder diskret? Begründe.</li>
-    <li>Plausibilität: in einer Stichprobe vom Umfang n = 100 hat ein Wert den Rang 0. Kann das stimmen?</li>
+  <ol style="margin:2mm 0 0 6mm;line-height:1.5">
+    <li class="kein-umbruch">Erkläre den Unterschied zwischen <em>Grundgesamtheit</em> und <em>Stichprobe</em> in eigenen Worten und an einem eigenen Beispiel.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Eine Lehrperson erhebt die Schuhgrössen aller 22 Lernenden ihrer Klasse.<br>a) Sie will etwas über alle 800 Lernenden der Schule aussagen. Nenne Grundgesamtheit und Stichprobenumfang.<br>b) Sie interessiert sich nur für ihre eigene Klasse. Wie heisst eine solche Erhebung?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Wandle die Urliste 14, 9, 12, 14, 17, 9, 11 in eine sortierte Liste um. Welche Ränge belegt der Wert 14?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Bestimme den Merkmalstyp (nominal, ordinal, diskret oder stetig): a) Anzahl Geschwister, b) Lieblingssportart, c) Hotelkategorie (1 bis 5 Sterne), d) Körpergrösse in cm, e) Postleitzahl.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">In einer Umfrage werden 50 Personen nach ihrem Velotyp und nach den gefahrenen Kilometern pro Woche gefragt. Nenne den Merkmalsträger, die beiden Merkmale und zu jedem Merkmal zwei mögliche Ausprägungen.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Bei einem Massband fehlt der erste Zentimeter, die Skala beginnt bei 1. Eine Gruppe misst damit viele Körpergrössen und merkt es nicht. Welche Fehlerart liegt vor? Hilft es, mehr Personen zu messen?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Schreibe die Formel, die in Spalte A zählt, wie oft der Wert „blau" vorkommt.
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Schreibe die Formel für den drittkleinsten Wert in A1 bis A50.
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Eine Umfrage zur Lebenszufriedenheit von Seniorinnen und Senioren wird per E-Mail verschickt. Welches Qualitätsproblem entsteht?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Beim Erheben der Wartezeit am Bahnschalter werden alle Kundinnen und Kunden zwischen 11:00 und 12:00 erfasst. Welches Problem hat das?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Eine Lehrperson misst die Körpergrössen der Klasse auf 1 cm genau, eine andere mit dem Laser auf 0.1 mm genau. Welches Qualitätsmerkmal wird hier verglichen? Was genügt?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">„Bist du auch dafür, dass die Pause länger sein sollte?" Was ist an dieser Frage problematisch? Formuliere sie neutral.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Eine Stichprobe von 4 Personen soll eine Aussage über eine Schule mit 800 Lernenden liefern. Beurteile.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Richtig oder falsch? „Wenn eine Stichprobe gross genug ist, ist sie auch repräsentativ." Begründe.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">In einer Stichprobe vom Umfang \\(n = 100\\) hat ein Wert angeblich den Rang 0. Kann das stimmen?
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
   </ol>
 
-  <h2 style="margin-top:6mm">Lösungen</h2>
+  <h2 class="neue-seite" style="margin-top:0">Lösungen</h2>
 
-  <ol style="margin:2mm 0 0 6mm;line-height:1.7">
-    <li>Grundgesamtheit = <em>alle</em> Objekte (z.B. alle Lernenden einer Schule). Stichprobe = die <em>tatsächlich untersuchte</em> Teilmenge (z.B. eine Klasse von 22).</li>
-    <li>Stichprobenumfang n = 22. Grundgesamtheit = 800 Lernende der Schule. Die Stichprobe ist eine Klasse — möglicherweise nicht repräsentativ für die ganze Schule.</li>
-    <li>Sortiert: 9, 9, 11, 12, 14, 14, 17. Die beiden 14er haben Rang 5 und Rang 6.</li>
-    <li>a) diskret  b) kategorial  c) diskret (Schuhgrössen sind in halben Schritten abzählbar)  d) stetig  e) kategorial (PLZ ist ein Code, kein Zahlenwert für Rechnungen)</li>
-    <li>Kuchen- oder Balkendiagramm — kategoriale Daten ohne natürliche Reihenfolge.</li>
-    <li>Histogramm — stetige Daten in Klassen einteilen und als zusammenhängende Säulen darstellen.</li>
-    <li><code>=ZÄHLENWENN(A:A;"blau")</code> bzw. englisch <code>=COUNTIF(A:A;"blau")</code>.</li>
-    <li><code>=KKLEINSTE(A1:A50;3)</code> bzw. englisch <code>=SMALL(A1:A50;3)</code>.</li>
-    <li><strong>Repräsentativität</strong> — Senioren ohne Internet werden nicht erreicht; die Stichprobe bildet die Grundgesamtheit nicht treu ab (Selbstselektions-Bias).</li>
-    <li>Falsche <strong>Erhebungszeit</strong>. Die Wartezeit zur Mittagsspitze ist nicht repräsentativ für den ganzen Tag.</li>
-    <li><strong>Genauigkeit</strong> (bzw. Messpräzision). Für Körpergrössen genügt 1 cm; 0.1 mm ist unverhältnismässig genau.</li>
-    <li>Suggestive Frageformulierung — das Wort „auch" und die positive Folge („länger") drängen zur Zustimmung. Neutral wäre: „Wie sollte die Pause angelegt sein?"</li>
-    <li>Zu kleine Stichprobe — n = 4 von 800 ist 0.5 % der Grundgesamtheit, viel zu wenig für belastbare Aussagen.</li>
-    <li>Kategorial. Die Zahl 8000 (Zürich) ist nicht „grösser" oder „besser" als 1200 (Genf) — sie steht für ein Gebiet, nicht für eine Anzahl.</li>
-    <li>Nein. Ränge in der sortierten Liste beginnen bei 1 und gehen bis n. Rang 0 ist nicht definiert.</li>
+  <ol style="margin:2mm 0 0 6mm;line-height:1.6">
+    <li>Grundgesamtheit = <em>alle</em> Objekte, über die man etwas aussagen will. Stichprobe = der Teil davon, den man <em>tatsächlich untersucht</em>. Beispiel: Eine Bäckerei bäckt 400 Brote (Grundgesamtheit) und wiegt 12 davon (Stichprobe).</li>
+    <li>a) Grundgesamtheit: die 800 Lernenden der Schule. Stichprobenumfang: \\(n = 22\\). Eine einzelne Klasse ist möglicherweise nicht repräsentativ für die ganze Schule.<br>b) Vollerhebung: Die Klasse ist dann die Grundgesamtheit, und alle werden befragt.</li>
+    <li>Sortiert: 9, 9, 11, 12, 14, 14, 17. Der Wert 14 belegt die Ränge 5 und 6.</li>
+    <li>a) diskret  b) nominal  c) ordinal (Stufen mit Reihenfolge, die Abstände sind nicht unbedingt gleich)  d) stetig  e) nominal (ein Code, keine Zahl zum Rechnen)</li>
+    <li>Merkmalsträger: jede einzelne befragte Person. Merkmal 1: Velotyp, Ausprägungen zum Beispiel „Rennvelo" und „E-Bike". Merkmal 2: Kilometer pro Woche, Ausprägungen zum Beispiel 12 km und 40 km.</li>
+    <li>Systematischer Fehler: Alle Werte sind 1 cm zu gross. Mehr Messungen helfen nicht, denn der Fehler ist jedes Mal derselbe.</li>
+    <li><code>=ZÄHLENWENN(A:A;"blau")</code>, englisch <code>COUNTIF</code>.</li>
+    <li><code>=KKLEINSTE(A1:A50;3)</code>, englisch <code>SMALL</code>.</li>
+    <li>Fehlende <strong>Repräsentativität</strong> durch einen <strong>Auswahl-Bias</strong>: Wer kein Internet nutzt, wird nicht erreicht.</li>
+    <li>Die <strong>Erhebungszeit</strong> ist einseitig. Eine einzige Stunde vor Mittag ist nicht repräsentativ für den ganzen Tag.</li>
+    <li>Die <strong>Genauigkeit</strong>. Für Körpergrössen genügt 1 cm. Die Grösse schwankt im Lauf eines Tages um mehr als 0.1 mm.</li>
+    <li>Sie ist suggestiv: Das Wort „auch" drängt zur Zustimmung. Neutral: „Soll die Pause kürzer werden, gleich bleiben oder länger werden?"</li>
+    <li>Die Stichprobe ist zu klein. Bei \\(n = 4\\) macht jede Person \\(25\\,\\%\\) des Ergebnisses aus, der Zufall ist viel zu gross. Entscheidend ist die Zahl 4 selbst, nicht ihr Anteil an den 800.</li>
+    <li>Falsch. Ein grosses \\(n\\) verkleinert nur die zufälligen Schwankungen. Ist die Auswahl einseitig, bleibt sie es auch mit vielen Antworten.</li>
+    <li>Nein. Die Ränge beginnen bei 1 und gehen bis \\(n\\), hier also von 1 bis 100.</li>
   </ol>
 '''
 
@@ -250,91 +311,134 @@ G4_1_AUFGABEN = '''  <h2>Aufgaben</h2>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 1 — Klassenumfrage planen</div>
-    <p>Du sollst die Lieblings-Streamingplattform deiner Klasse erheben.</p>
+    <p>Du willst wissen, welche Streamingplattform in deiner Klasse am beliebtesten ist.</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Was ist die Grundgesamtheit, was die Stichprobe?</li>
-      <li>Welcher Merkmalstyp liegt vor?</li>
-      <li>Welches Diagramm würdest du wählen?</li>
-      <li>Welche zwei Qualitätsprobleme könnten auftreten?</li>
+      <li>Alle 24 Lernenden der Klasse sind da und antworten. Was ist die Grundgesamtheit? Wie heisst eine solche Erhebung?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Nenne das Merkmal, drei mögliche Ausprägungen und den Merkmalstyp.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Formuliere die Frage so, dass jede Person genau eine Antwort geben kann.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Nenne zwei Probleme, welche die Datenqualität gefährden können.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 2 — Wartezeiten in der Praxis</div>
-    <p>Eine Hausärztin will die Wartezeit ihrer Patientinnen verbessern. Sie misst über einen Monat alle Wartezeiten zwischen Termin-Beginn und Aufruf — insgesamt 312 Werte.</p>
+    <p>Eine Hausärztin will die Wartezeiten verkürzen. Sie erfasst im Februar bei jedem Besuch die Zeit zwischen dem vereinbarten Termin und dem Aufruf, insgesamt 312 Werte in Minuten. Sie stehen in A1 bis A312.</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Was ist Stichprobe, was Grundgesamtheit?</li>
-      <li>Welcher Merkmalstyp?</li>
-      <li>Welche zwei Excel-Formeln sind sofort nützlich?</li>
+      <li>Sie will etwas über das ganze Jahr aussagen. Was ist die Stichprobe, was die Grundgesamtheit?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Welcher Merkmalstyp liegt vor?
+      <div class="lin-mehr"><div class="lin"></div></div>
+      </li>
+      <li>Welche Formeln liefern die längste Wartezeit und den Anteil der Wartezeiten über 15 Minuten?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Im Februar war eine Grippewelle. Was bedeutet das für die Aussage?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 3 — Sortieren mit Excel</div>
-    <p>In Spalte A (A2 bis A21) stehen 20 Prüfungspunkte. Schreibe Formeln in Spalte B, sodass B2 den kleinsten, B3 den zweitkleinsten Wert usw. liefert. (Tipp: Funktion KKLEINSTE und ZEILE.)</p>
+    <p>In Spalte A (A2 bis A21) stehen die Punktzahlen von 20 Prüfungen.</p>
+    <ol type="a" style="margin:2mm 0 0 6mm">
+      <li>Welche Formel gehört in B2, damit beim Kopieren nach unten in Spalte B die sortierte Liste entsteht? (Tipp: KKLEINSTE und ZEILE)
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>In B9 und B10 steht danach beide Male 34. Welche Ränge belegt die Punktzahl 34?
+      <div class="lin-mehr"><div class="lin"></div></div>
+      </li>
+      <li>In A22 kommt eine weitere Punktzahl dazu. Was musst du an der Formel und in Spalte B ändern?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+    </ol>
   </div>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 4 — Bias erkennen</div>
-    <p>Eine Tageszeitung schreibt: „76 % unserer Online-Leserinnen finden den neuen Tarif gut!" Diskutiere zwei Gründe, warum dieser Befund nicht repräsentativ für die ganze Bevölkerung ist.</p>
+    <p>Eine Tageszeitung schreibt: „76&nbsp;% unserer Online-Leserinnen und Online-Leser finden den neuen Tarif gut!"</p>
+    <ol type="a" style="margin:2mm 0 0 6mm">
+      <li>Nenne zwei Gründe, warum dieses Ergebnis nicht für die ganze Bevölkerung gilt.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Würde es helfen, zehnmal so viele Online-Leserinnen und Online-Leser zu befragen? Begründe.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+    </ol>
   </div>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 5 — Frageformulierung</div>
-    <p>Formuliere für die folgende Erhebungsabsicht zwei Versionen einer Frage: eine <em>suggestive</em> und eine <em>neutrale</em>. Absicht: Erhebung der Meinung zur Verlängerung der Schulpausen um 5 Minuten.</p>
+    <p>Eine Schule will wissen, was die Lernenden von 5 Minuten längeren Pausen halten. Formuliere zwei Versionen der Frage: eine <em>suggestive</em> und eine <em>neutrale</em>. Begründe, was an der ersten suggestiv ist.</p>
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
   </div>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 6 — Stichprobenumfang abschätzen</div>
-    <p>Eine Studie soll Aussagen über die durchschnittliche tägliche Bildschirmzeit von Schweizer Jugendlichen (Grundgesamtheit ca. 800 000) machen. Welcher Stichprobenumfang ist plausibel: 50, 500, 5 000 oder 50 000? Begründe — auch ohne exakte Statistik-Theorie kannst du eine sinnvolle Grössenordnung nennen.</p>
+    <p>Eine Studie soll die durchschnittliche tägliche Bildschirmzeit der Jugendlichen in der Schweiz schätzen (Annahme: 800 000 Personen). Zur Wahl stehen die Stichprobenumfänge 50, 500, 5 000 und 50 000. Welche Grössenordnung ist sinnvoll, wenn zufällig ausgelost wird? Begründe ohne Rechnung.</p>
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
   </div>
 
-
-  <h2 style="margin-top:6mm">Lösungen</h2>
+  <h2 class="neue-seite" style="margin-top:0">Lösungen</h2>
 
   <div class="block block-bsp">
     <div class="block-titel">🟢 Lösung 1 — Klassenumfrage planen</div>
     <ol type="a">
-      <li>Grundgesamtheit = alle Lernenden deiner Klasse. Stichprobe = die anwesenden, die antworten — meist eine echte Teilmenge der Klasse.</li>
-      <li><strong>Kategorial</strong> (Plattform-Namen, keine natürliche Reihenfolge).</li>
-      <li><strong>Kuchendiagramm</strong> oder <strong>Balkendiagramm</strong>. Kuchen funktioniert gut, wenn es 3–6 Kategorien sind.</li>
-      <li>Mögliche Probleme: (1) Mehrfachnutzung — viele haben zwei Plattformen, dann muss die Frage genau formuliert werden („Hauptplattform"). (2) Selbstselektions-Bias, wenn nicht alle antworten.</li>
+      <li>Grundgesamtheit: die 24 Lernenden der Klasse. Weil alle antworten, ist es eine <strong>Vollerhebung</strong>. Fehlt jemand oder antwortet nicht, hat man nur noch eine Stichprobe.</li>
+      <li>Merkmal: meistgenutzte Streamingplattform. Ausprägungen: drei Namen von Plattformen. Typ: kategorial, genauer <strong>nominal</strong>.</li>
+      <li>Zum Beispiel: „Auf welcher Streamingplattform hast du in den letzten sieben Tagen am meisten Zeit verbracht? Nenne genau eine."</li>
+      <li>Zum Beispiel: (1) Viele nutzen mehrere Plattformen und zählen verschieden. (2) Bei einer offenen Umfrage im Klassenzimmer richten sich einige nach den anderen. (3) Wer nichts streamt, findet keine passende Antwort.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 2 — Wartezeiten</div>
+    <div class="block-titel">🟢 Lösung 2 — Wartezeiten in der Praxis</div>
     <ol type="a">
-      <li>Stichprobe: die 312 Wartezeiten dieses Monats. Grundgesamtheit: alle Wartezeiten in der Praxis (theoretisch unendlich, praktisch alle Wartezeiten über die Lebensdauer der Praxis hinweg).</li>
-      <li><strong>Stetig</strong> — Wartezeit kann auf beliebige Sekunde fallen.</li>
-      <li><code>=MITTELWERT(A1:A312)</code> für den Durchschnitt, <code>=MAX(A1:A312)</code> für die längste Wartezeit. Auch nützlich: <code>=MEDIAN(...)</code> als robusteres Lagemass.</li>
+      <li>Stichprobe: die 312 Wartezeiten vom Februar. Grundgesamtheit: alle Wartezeiten des Jahres in dieser Praxis.</li>
+      <li><strong>Stetig</strong>, denn eine Zeit lässt sich beliebig genau messen.</li>
+      <li>Längste Wartezeit: <code>=MAX(A1:A312)</code>. Anteil über 15 Minuten: <code>=ZÄHLENWENN(A1:A312;"&gt;15")/ANZAHL(A1:A312)</code>.</li>
+      <li>Im Februar kamen wohl mehr Kranke als sonst, die Wartezeiten sind eher zu lang. Die Stichprobe ist nicht repräsentativ für das Jahr. Besser: Tage auslosen, die über das ganze Jahr verteilt sind.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
     <div class="block-titel">🟢 Lösung 3 — Sortieren mit Excel</div>
-    <p>In Zelle B2: <code>=KKLEINSTE($A$2:$A$21; ZEILE()-1)</code></p>
-    <p>Erklärung: <code>ZEILE()</code> gibt die aktuelle Zeilennummer (in B2 also 2). <code>ZEILE()-1</code> wird so zu 1 in B2, zu 2 in B3 usw. Beim Kopieren der Formel bis B21 entsteht automatisch die sortierte Liste. Die <code>$</code>-Zeichen halten den Bezugsbereich fest.</p>
+    <ol type="a">
+      <li><code>=KKLEINSTE($A$2:$A$21; ZEILE()-1)</code>, kopiert bis B21. <code>ZEILE()</code> gibt die Nummer der eigenen Zeile, in B2 also 2. <code>ZEILE()-1</code> wird so zu 1 in B2, zu 2 in B3 und so weiter. Die <code>$</code>-Zeichen halten den Bereich fest.</li>
+      <li>In Zeile 2 steht Rang 1, also ist der Rang die Zeilennummer minus 1: Ränge 8 und 9.</li>
+      <li>Der Bereich muss bis A22 reichen: <code>=KKLEINSTE($A$2:$A$22; ZEILE()-1)</code>. Diese Formel kopiert man bis B22, sonst fehlt der grösste Wert.</li>
+    </ol>
   </div>
 
   <div class="block block-bsp">
     <div class="block-titel">🟢 Lösung 4 — Bias erkennen</div>
-    <ul style="margin:2mm 0 0 6mm">
-      <li><strong>Coverage-Bias:</strong> Nur Online-Leserinnen werden erreicht. Wer die Zeitung in Papier liest oder gar nicht — wird nicht erfasst.</li>
-      <li><strong>Selbstselektions-Bias:</strong> Wer auf eine Online-Umfrage klickt, ist meist motivierter (positiv oder negativ) als der Durchschnitt — nicht zufällig ausgewählt.</li>
-    </ul>
+    <ol type="a">
+      <li><strong>Auswahl-Bias:</strong> Nur Personen, welche die Zeitung online lesen, können mitmachen. Alle anderen fehlen.<br><strong>Selbstselektion:</strong> Wer freiwillig mitmacht, ist vom Thema meist stärker betroffen als der Durchschnitt. Die Antwortenden sind nicht zufällig ausgewählt.</li>
+      <li>Nein. Mehr Antworten verkleinern nur die zufälligen Schwankungen. Es fehlen weiterhin dieselben Personen, die Verzerrung bleibt.</li>
+    </ol>
   </div>
 
   <div class="block block-bsp">
     <div class="block-titel">🟢 Lösung 5 — Frageformulierung</div>
     <p><strong>Suggestiv:</strong> „Wärst du auch dafür, dass die Pausen verlängert werden, damit man sich besser erholen kann?"</p>
-    <p><strong>Neutral:</strong> „Sollten die Pausen um 5 Minuten verlängert werden? Antwort: Ja / Nein / Unentschieden."</p>
-    <p>Die suggestive Version enthält das Wort „auch" (impliziert Konsens) und nennt einen positiven Grund — beides drängt zur Zustimmung.</p>
+    <p><strong>Neutral:</strong> „Sollen die Pausen 5 Minuten länger werden? Ja / Nein / Weiss nicht"</p>
+    <p>Die suggestive Version enthält das Wort „auch" (als wären alle anderen dafür) und nennt nur einen Vorteil. Beides drängt zur Zustimmung. Neutral wäre auch, den Nachteil zu nennen: Der Unterricht endet dann später.</p>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 6 — Stichprobenumfang</div>
-    <p>Sinnvolle Grössenordnung: <strong>500 bis 5 000</strong>. Mit n = 50 wäre der Stichprobenumfang viel zu klein für eine 800 000-Grundgesamtheit. Mit n = 50 000 wäre der Aufwand unverhältnismässig hoch — die Genauigkeit nimmt ab n ≈ 1000 nur noch wenig zu (das ist ein Resultat aus der Stichprobentheorie). Repräsentative Studien zur Schweizer Jugend arbeiten typischerweise mit n ≈ 1000 bis 2000.</p>
+    <div class="block-titel">🟢 Lösung 6 — Stichprobenumfang abschätzen</div>
+    <p>Sinnvoll sind <strong>500 bis 5 000</strong>.</p>
+    <p>Bei 50 Personen schwankt das Ergebnis von Stichprobe zu Stichprobe noch stark. Bei 50 000 ist der Aufwand sehr gross, der Gewinn aber klein: Um die zufällige Schwankung zu halbieren, braucht es viermal so viele Personen.</p>
+    <p>Wichtig ist die Zahl der Befragten, nicht ihr Anteil an den 800 000. Und die Auslosung ist wichtiger als der Umfang: 500 ausgeloste Jugendliche sagen in der Regel mehr aus als 50 000, die sich freiwillig melden.</p>
   </div>
 '''
 
