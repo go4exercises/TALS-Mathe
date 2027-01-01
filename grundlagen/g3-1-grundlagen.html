@@ -314,7 +314,7 @@ MathJax = {
   .bsp-panel { display: none; }
   .bsp-panel.aktiv { display: block; }
   .bsp-panel canvas { width: 100%; height: auto; max-width: 480px; display: block; margin: 8px auto; }
-  #lin-canvas, #par-canvas, #schn-canvas { width: 100%; height: auto; max-width: 480px; display: block; margin: 8px auto; }
+  #lin-canvas, #par-canvas, #schn-canvas, #gl-canvas { width: 100%; height: auto; max-width: 480px; display: block; margin: 8px auto; }
   #cv-vertikal { width: 100%; height: auto; max-width: 460px; display: block; margin: 8px auto; }
   #wt-canvas { width: 100%; height: auto; max-width: 480px; display: block; margin: 10px auto 4px; }
   .vt-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; justify-content: center; }
@@ -354,10 +354,11 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann eine Funktion als eindeutige Zuordnung zwischen Definitionsmenge \(D\) und Wertemenge \(W\) erklären.</li>
-      <li>Ich kann Funktionen verbal, tabellarisch, grafisch und analytisch lesen, schreiben und ineinander übersetzen.</li>
+      <li>Ich kann eine Funktion als eindeutige Zuordnung zwischen Definitionsmenge \(D\) und Wertemenge \(W\) erklären und entscheiden, ob eine Zuordnung oder ein Graph eine Funktion ist.</li>
+      <li>Ich kann Definitionsmenge und Wertemenge bestimmen, auch in einer Sachsituation.</li>
+      <li>Ich kann Funktionen verbal, tabellarisch, grafisch und analytisch lesen, schreiben und ineinander übersetzen und damit beschreiben, wie sich eine Grösse ändert, wenn sich die andere ändert.</li>
       <li>Ich kann die drei Notationen (Zuordnungsvorschrift, Funktionsgleichung, Funktionsterm) unterscheiden und verwenden.</li>
-      <li>Ich kann entscheiden, ob eine Zuordnung oder ein Graph eine Funktion ist.</li>
+      <li>Ich kann eine Gleichung mit Funktionsgraphen veranschaulichen und ihre Lösungen im Bild deuten.</li>
       <li>Ich kann Achsenschnittpunkte und Schnittpunkte zweier Graphen grafisch und rechnerisch bestimmen.</li>
     </ul>
   </div>
@@ -390,7 +391,7 @@ Genau diese Eindeutigkeit ist das Kernstück des Funktionsbegriffs.</p>
           <div class="anim-hinweis links">
             <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
             <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-              <div class="ah-text">Ziehe den Zeit-Regler und beobachte Becher und Graph gleichzeitig. Gehört zu jedem Zeitpunkt \(t\) genau ein Füllstand \(V\) — und könnte umgekehrt zu einem \(V\) mehr als ein \(t\) gehören?</div>
+              <div class="ah-text">Ziehe den Zeit-Regler und beobachte Becher und Graph gleichzeitig. Gehört zu jedem Zeitpunkt \(t\) genau eine Wassermenge \(V\)? Und könnte umgekehrt zu einem \(V\) mehr als ein \(t\) gehören?</div>
             </div>
           </div>
           <div class="anim-hinweis rechts">
@@ -411,7 +412,7 @@ Genau diese Eindeutigkeit ist das Kernstück des Funktionsbegriffs.</p>
   <div class="slider-box">
     <label>Zeit \(t\) [s]: <span class="slider-val" id="einstieg-t-val">3</span></label>
     <input type="range" id="einstieg-t" min="0" max="10" step="0.5" value="3">
-    <div style="margin-top:8px">Wassermenge: \(V(\)<span class="slider-val" id="einstieg-t-out">3</span>\() = 3 \cdot \)<span class="slider-val" id="einstieg-t-out2">3</span>\( = \)<span class="slider-val" id="einstieg-v-out">9</span> dl — <strong>genau ein</strong> Wert</div>
+    <div style="margin-top:8px">Wassermenge: \(V(\)<span class="slider-val" id="einstieg-t-out">3</span>\() = 3 \cdot {}\)<span class="slider-val" id="einstieg-t-out2">3</span>&nbsp;\(=\)&nbsp;<span class="slider-val" id="einstieg-v-out">9</span> dl — <strong>genau ein</strong> Wert</div>
   </div>
     <div class="einstieg-grid">
     <canvas id="einstieg-glas" aria-label="Glas mit Füllstand"></canvas>
@@ -450,10 +451,10 @@ Der dazugehörige Wert \(y = f(x)\) heisst <strong>Funktionswert</strong> oder
   <tbody>
     <tr><td>Argument</td>            <td>\(x\)</td>     <td class="li">Eingangswert, unabhängig wählbar aus \(D\)</td></tr>
     <tr><td>Funktionswert</td>       <td>\(f(x), y\)</td><td class="li">Resultat der Zuordnung, abhängig von \(x\)</td></tr>
-    <tr><td>Definitionsmenge</td>  <td>\(D\)</td>     <td class="li">Menge aller erlaubten \(x\)</td></tr>
-    <tr><td>Wertemenge</td>        <td>\(W\)</td>     <td class="li">Menge aller tatsächlich auftretenden \(y\)</td></tr>
+    <tr><td>Definitionsmenge</td>  <td>\(D\)</td>     <td class="li">Menge aller erlaubten \(x\), auch <em>Definitionsbereich</em> genannt</td></tr>
+    <tr><td>Wertemenge</td>        <td>\(W\)</td>     <td class="li">Menge aller tatsächlich auftretenden \(y\), auch <em>Wertebereich</em> genannt</td></tr>
     <tr><td>Funktionsterm</td>       <td>\(f(x)\)</td>  <td class="li">Rechenvorschrift, z.B. \(2 \cdot x + 1\)</td></tr>
-    <tr><td>Funktionsgleichung</td>  <td>\(y = f(x)\)</td><td class="li">vollständige Schreibweise inkl. Variable</td></tr>
+    <tr><td>Funktionsgleichung</td>  <td>\(y = f(x)\)</td><td class="li">Gleichung zwischen \(x\) und \(y\), z.B. \(y = 2 \cdot x + 1\)</td></tr>
   </tbody>
 </table>
 
@@ -496,7 +497,7 @@ genügt das im Allgemeinen <em>nicht</em> — sie zeigt nur einzelne Punkte).</p
   <div class="anim-hinweis rechts">
     <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
     <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-      <div class="ah-text">Verbale Vorschrift, Graph und Term beschreiben dieselbe Funktion für <em>jedes</em> \(t\) — die Wertetabelle dagegen nur an ihren fünf Stellen. Deshalb legt eine Tabelle allein die Funktion nicht fest; sie ist eine Stichprobe, keine Vorschrift.</div>
+      <div class="ah-text">Verbale Vorschrift, Graph und Term beschreiben dieselbe Funktion für <em>jedes</em> \(t\), die Wertetabelle dagegen nur an ihren fünf Stellen. Deshalb legt eine Tabelle allein die Funktion nicht fest; sie ist eine Stichprobe, keine Vorschrift.</div>
     </div>
   </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -539,25 +540,37 @@ genügt das im Allgemeinen <em>nicht</em> — sie zeigt nur einzelne Punkte).</p
   <strong>Term:</strong> ist die kompakteste Form und ermöglicht exaktes Rechnen für beliebige \(x\).</p>
 </div>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel: Änderungen beschreiben</div>
+  <p>Eine Funktion zeigt auch, wie sich die abhängige Grösse <em>ändert</em>, wenn die andere um 1 wächst.</p>
+  <p><strong>Becher</strong>, \(V(t) = 3 \cdot t\) in dl: In jeder Sekunde kommen \(3\) dl dazu, am Anfang gleich viel wie später. Der Graph ist eine Gerade.</p>
+  <p><strong>Fallender Stein</strong>, näherungsweise \(s(t) = 5 \cdot t^2\) in m:</p>
+  <table style="margin:6px auto;border-collapse:collapse;font-family:var(--mono);font-size:0.9rem">
+    <tr><td style="border:1pt solid var(--linie);padding:3px 10px">\(t\) [s]</td><td style="border:1pt solid var(--linie);padding:3px 10px">0</td><td style="border:1pt solid var(--linie);padding:3px 10px">1</td><td style="border:1pt solid var(--linie);padding:3px 10px">2</td><td style="border:1pt solid var(--linie);padding:3px 10px">3</td></tr>
+    <tr><td style="border:1pt solid var(--linie);padding:3px 10px">\(s(t)\) [m]</td><td style="border:1pt solid var(--linie);padding:3px 10px">0</td><td style="border:1pt solid var(--linie);padding:3px 10px">5</td><td style="border:1pt solid var(--linie);padding:3px 10px">20</td><td style="border:1pt solid var(--linie);padding:3px 10px">45</td></tr>
+  </table>
+  <p>In der ersten Sekunde fällt der Stein \(5\) m, in der zweiten \(15\) m, in der dritten \(25\) m. Der Zuwachs wird immer grösser, der Graph immer steiler.</p>
+</div>
+
 <div class="block block-fehler" style="margin-top:10px">
-  <div class="block-titel">⚠ Wertetabelle legt eine Funktion <em>nicht</em> eindeutig fest</div>
+  <div class="block-titel"><span>⚠ Wertetabelle legt eine Funktion <em>nicht</em> eindeutig fest</span></div>
   <p>Eine Wertetabelle zeigt nur die Werte an den eingetragenen Stellen — was <em>zwischen</em> und <em>ausserhalb</em> dieser Stellen passiert, bleibt offen. Betrachte die Wertetabelle</p>
   <table style="margin:6px auto;border-collapse:collapse;font-family:var(--mono);font-size:0.9rem">
     <tr><td style="border:1pt solid var(--linie);padding:3px 10px">\(x\)</td><td style="border:1pt solid var(--linie);padding:3px 10px">0</td><td style="border:1pt solid var(--linie);padding:3px 10px">1</td><td style="border:1pt solid var(--linie);padding:3px 10px">2</td><td style="border:1pt solid var(--linie);padding:3px 10px">3</td></tr>
     <tr><td style="border:1pt solid var(--linie);padding:3px 10px">\(f(x)\)</td><td style="border:1pt solid var(--linie);padding:3px 10px">0</td><td style="border:1pt solid var(--linie);padding:3px 10px">1</td><td style="border:1pt solid var(--linie);padding:3px 10px">4</td><td style="border:1pt solid var(--linie);padding:3px 10px">9</td></tr>
   </table>
-  <p>Die Werte passen zu \(f(x) = x^2\). Sie passen aber auch zu \(h(x) = x^2 + x \cdot (x-1) \cdot (x-2) \cdot (x-3)\) — denn der zusätzliche Term verschwindet an genau \(x = 0, 1, 2, 3\). Probe: \(h(0)=0\), \(h(1)=1\), \(h(2)=4\), \(h(3)=9\) ✓. Trotzdem ist \(h\) keineswegs \(f\): an \(x = 4\) liefert \(f\) den Wert 16, \(h\) hingegen 40. Es gibt <em>unendlich viele</em> Funktionen mit derselben Wertetabelle — man kann beliebige Terme hinzufügen, die an den Tabellenstellen verschwinden.</p>
+  <p>Die Werte passen zu \(f(x) = x^2\). Sie passen aber auch zu \(h(x) = x^2 + x \cdot (x-1) \cdot (x-2) \cdot (x-3)\), denn der zusätzliche Term verschwindet an genau \(x = 0, 1, 2, 3\). Probe: \(h(0)=0\), \(h(1)=1\), \(h(2)=4\), \(h(3)=9\) ✓. Trotzdem ist \(h\) keineswegs \(f\): an \(x = 4\) liefert \(f\) den Wert 16, \(h\) hingegen 40. Es gibt <em>unendlich viele</em> Funktionen mit derselben Wertetabelle — man kann beliebige Terme hinzufügen, die an den Tabellenstellen verschwinden.</p>
   <canvas id="wt-canvas" aria-label="Graphen von f und h durch dieselben vier Tabellenpunkte"></canvas>
   <p style="font-size:0.85rem;color:var(--tinte-2);text-align:center;margin-top:0">Beide Graphen gehen durch die vier Tabellenpunkte (rot). Dazwischen weicht \(h\) um bis zu 1 von \(f\) ab, ausserhalb der Tabelle immer stärker.</p>
-  <p><strong>Konsequenz:</strong> Eine Wertetabelle allein bestimmt eine Funktion nur, wenn der Funktionstyp (z.B. „lineare Funktion") vorgegeben ist. Verbale Vorschrift, Graph und Funktionsterm sind in dem Sinn vollständiger — sie legen den Wert für <em>jedes</em> \(x\) in der Definitionsmenge fest.</p>
+  <p><strong>Konsequenz:</strong> Eine Wertetabelle allein bestimmt eine Funktion nur, wenn der Funktionstyp (z.B. „lineare Funktion") vorgegeben ist und die Tabelle dafür genügend Punkte enthält. Verbale Vorschrift, Graph und Funktionsterm sind in dem Sinn vollständiger — sie legen den Wert für <em>jedes</em> \(x\) in der Definitionsmenge fest.</p>
 </div>
 
 
 <!-- ══ 5. NOTATIONEN ══ -->
 <h2 id="notationen">Drei Schreibweisen für dieselbe Funktion</h2>
 
-<p>In Lehrmitteln und Aufgaben begegnen drei gleichwertige Schreibweisen. Bei der Berufsmaturität
-muss die Vollform-Schreibweise mit Definitions- und Wertemenge beherrscht werden.</p>
+<p>In Lehrmitteln und Aufgaben begegnen dir drei Schreibweisen. Fehlt die Angabe der Definitionsmenge,
+ist die grösstmögliche gemeint.</p>
 
 <table class="ftb-tabelle">
   <thead><tr><th>Form</th><th>Schreibweise</th><th>Bemerkung</th></tr></thead>
@@ -569,8 +582,8 @@ muss die Vollform-Schreibweise mit Definitions- und Wertemenge beherrscht werden
     </tr>
     <tr>
       <td class="li">Funktionsgleichung</td>
-      <td>\(y = 2 \cdot x + 1\)</td>
-      <td class="li">übliche Form für Schule und Anwendung</td>
+      <td>\(f : \mathbb{R} \longrightarrow \mathbb{R}\) mit \(y = 2 \cdot x + 1\)</td>
+      <td class="li">oft kurz: \(y = 2 \cdot x + 1\) oder \(f(x) = 2 \cdot x + 1\)</td>
     </tr>
     <tr>
       <td class="li">Vollform mit \(D, W\)</td>
@@ -579,7 +592,8 @@ muss die Vollform-Schreibweise mit Definitions- und Wertemenge beherrscht werden
     </tr>
   </tbody>
 </table>
-<p style="font-size:0.85rem;color:var(--tinte-2);margin-top:6px">* Die Menge <em>hinter</em> dem Pfeil (\(\mathbb{R}\)) ist die <strong>Zielmenge</strong> — der Vorrat an \(y\)-Werten, aus dem die Funktion schöpfen <em>darf</em>. Die <strong>Wertemenge</strong> \(W\) ist die Teilmenge davon, die tatsächlich angenommen wird. Für \(f(x)=2x+1\) fallen beide zusammen (\(W = \mathbb{R}\)); im Allgemeinen ist \(W\) echt kleiner als die Zielmenge.</p>
+<p>Der <strong>Funktionsterm</strong> \(f(x)\) ist nur die Rechenvorschrift, hier \(2 \cdot x + 1\), ohne «\(y =\)» und ohne Pfeil. Die Buchstaben sind frei wählbar: \(t \longmapsto 2 \cdot t + 1\) ist dieselbe Funktion.</p>
+<p style="font-size:0.85rem;color:var(--tinte-2);margin-top:6px">* Die Menge <em>hinter</em> dem Pfeil (\(\mathbb{R}\)) ist die <strong>Zielmenge</strong> — der Vorrat an \(y\)-Werten, aus dem die Funktion schöpfen <em>darf</em>. Die <strong>Wertemenge</strong> \(W\) ist die Teilmenge davon, die tatsächlich angenommen wird. Für \(f(x)=2x+1\) fallen beide zusammen (\(W = \mathbb{R}\)); oft ist \(W\) aber kleiner, zum Beispiel \(W = [0;\, \infty[\) bei \(f(x) = x^2\).</p>
 
 
 <!-- ══ 6. DEFINITIONS- UND WERTEBEREICH ══ -->
@@ -799,7 +813,8 @@ und die Schnitte mit der \(x\)-Achse. Wir betrachten zwei Beispiele unterschiedl
     <p>Punkt: \((0 \mid -6)\).</p>
 
     <p><strong>Nullstelle</strong> (Schnitt mit \(x\)-Achse, dort gilt \(y = 0\)):</p>
-    \[ f(x) = 0 \;\Longrightarrow\; 2 \cdot x - 6 = 0 \;\Longrightarrow\; 2 \cdot x = 6 \;\Longrightarrow\; x = 3 \]
+    \[ f(x) = 0 \;\Longrightarrow\; 2 \cdot x - 6 = 0 \]
+    \[ 2 \cdot x = 6 \;\Longrightarrow\; x = 3 \]
     <p>Punkt: \((3 \mid 0)\).</p>
   </div>
   <canvas id="ach1-canvas"></canvas>
@@ -849,7 +864,7 @@ und die Schnitte mit der \(x\)-Achse. Wir betrachten zwei Beispiele unterschiedl
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Der y-Achsenabschnitt ist immer \(b\) — unabhängig von der Steigung \(a\). Die Nullstelle liegt bei \(x_0 = -\tfrac{b}{a}\). Wird \(a = 0\), ist die Gerade horizontal und hat keine gewöhnliche Nullstelle.</div>
+        <div class="ah-text">Der y-Achsenabschnitt ist immer \(b\), unabhängig von der Steigung \(a\). Für \(a \neq 0\) liegt die Nullstelle bei \(x_0 = -\tfrac{b}{a}\). Wird \(a = 0\), ist die Gerade horizontal und hat keine Nullstelle. Ausnahme: Ist auch \(b = 0\), liegt sie auf der \(x\)-Achse, und jedes \(x\) ist Nullstelle.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -869,7 +884,7 @@ und die Schnitte mit der \(x\)-Achse. Wir betrachten zwei Beispiele unterschiedl
       <input type="range" id="lin-b" min="-6" max="6" step="0.5" value="-4"></div>
       </div>
     <div style="margin-top:8px">
-      \(f(x) = \)<span class="fx-live" id="lin-fx"><span class="tx-blau">2</span>·x − <span class="tx-orange">4</span></span>
+      \(f(x) =\)&nbsp;<span class="fx-live" id="lin-fx"><span class="tx-blau">2</span>·x − <span class="tx-orange">4</span></span>
       ;&nbsp;&nbsp; y-Achsenabschnitt: <span id="lin-y0"><span class="tx-orange">−4</span></span>
       ;&nbsp;&nbsp; Nullstelle \(x_0\): <span class="slider-val" id="lin-x0" style="color:var(--tinte)">2</span> <span id="lin-x0-aus" style="color:var(--tinte-2);font-weight:400"></span>
     </div>
@@ -913,7 +928,7 @@ und die Schnitte mit der \(x\)-Achse. Wir betrachten zwei Beispiele unterschiedl
       <input type="range" id="par-v" min="-5" max="5" step="0.5" value="-2"></div>
       </div>
     <div style="margin-top:8px">
-      \(g(x) = \)<span class="fx-live" id="par-fx">(x − <span class="tx-blau">1</span>)² − <span class="tx-orange">2</span></span>
+      \(g(x) =\)&nbsp;<span class="fx-live" id="par-fx">(x − <span class="tx-blau">1</span>)² − <span class="tx-orange">2</span></span>
       ;&nbsp;&nbsp; Scheitel: <span class="slider-val" id="par-S" style="color:var(--tinte)">S(<span class="tx-blau">1</span> | <span class="tx-orange">−2</span>)</span>
       ;&nbsp;&nbsp; <span class="slider-val" id="par-anzahl" style="color:var(--tinte)">2 Nullstellen</span> <span id="par-nst" style="color:var(--tinte-2);font-weight:400">(x ≈ −0.41 und x ≈ 2.41)</span>
     </div>
@@ -933,6 +948,14 @@ Einsetzen in eine der beiden Funktionen.</p>
 
 <p>Steht rechts eine feste Zahl, also \(f(x) = c\), so schneidet man den Graphen von \(f\) mit der Horizontalen \(y = c\). Die \(x\)-Werte der Schnittpunkte sind die Lösungen.</p>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel: Gleichung im Bild lösen</div>
+  <p>Die Gleichung \(x^2 - 4 = 5\) hat auf jeder Seite eine Funktion: links \(g(x) = x^2 - 4\) (Parabel), rechts \(y = 5\) (Horizontale). Die Graphen treffen sich bei \(x = -3\) und \(x = 3\):</p>
+  <p>\(\mathbb{L} = \{-3;\, 3\}\). &nbsp; Kontrolle: \((\pm 3)^2 - 4 = 5\) ✓</p>
+  <p>Lösungen sind die \(x\)-Werte, nicht die Punkte. Auf der Höhe \(-4\) gäbe es nur eine Lösung (\(x = 0\)), auf der Höhe \(-5\) keine: So tief reicht die Parabel nicht.</p>
+  <canvas id="gl-canvas" aria-label="Parabel y = x² − 4 und Horizontale y = 5 mit den Schnittpunkten (−3 | 5) und (3 | 5)"></canvas>
+</div>
+
 <!-- Titelzeile über den Umschalter, nicht in ein Panel — siehe oben bei den Achsenschnitten. -->
 <div class="widget-titelzeile" style="margin:16px 0 8px">
   <div class="anim-titel" id="anim-schnittbeispiele">Beispiele · Schnittpunkte zweier Graphen</div>
@@ -945,7 +968,7 @@ Einsetzen in eine der beiden Funktionen.</p>
   <div class="anim-hinweis rechts">
     <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
     <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-      <div class="ah-text">Ein Schnittpunkt ist eine Stelle, an der <em>beide</em> Funktionen denselben Wert haben. Das führt immer auf \(f(x) = g(x)\) — die Anzahl der Lösungen dieser Gleichung ist die Anzahl der Schnittpunkte. Zwei Geraden liefern höchstens einen, Gerade und Parabel bis zu zwei.</div>
+      <div class="ah-text">Ein Schnittpunkt ist eine Stelle, an der <em>beide</em> Funktionen denselben Wert haben. Das führt immer auf \(f(x) = g(x)\). Die Anzahl der Lösungen dieser Gleichung ist die Anzahl der Schnittpunkte. Zwei verschiedene Geraden liefern höchstens einen, Gerade und Parabel bis zu zwei.</div>
     </div>
   </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -989,8 +1012,8 @@ Einsetzen in eine der beiden Funktionen.</p>
     Probe: \(g(2) = 3\) ✓, \(g(-1) = 0\) ✓.</p>
     <p>Zwei Schnittpunkte: \(S_1(2 \mid 3)\) und \(S_2(-1 \mid 0)\).</p>
 
-    <p style="font-style:italic;color:var(--tinte-2)">Bemerkung: Beim Schnitt zweier Funktionen
-    unterschiedlichen Grades können mehrere Schnittpunkte auftreten.</p>
+    <p style="font-style:italic;color:var(--tinte-2)">Bemerkung: Ist mindestens ein Graph keine Gerade,
+    können mehrere Schnittpunkte auftreten, zum Beispiel auch bei zwei Parabeln.</p>
   </div>
   <canvas id="schn2-canvas"></canvas>
 </div>
@@ -1040,10 +1063,9 @@ Einsetzen in eine der beiden Funktionen.</p>
       <input type="range" id="schn-b" min="-3" max="4" step="0.25" value="-1"></div>
       </div>
     <div style="margin-top:8px">
-      \(f(x) = \)<span class="fx-live" id="schn-fx"><span class="tx-blau">2</span>·x − <span class="tx-orange">1</span></span>
-      ;&nbsp;&nbsp; Diskriminante \(D = m^2 + 4b = \)<span class="slider-val" id="schn-D" style="color:var(--tinte)">0</span>
-      ;&nbsp;&nbsp; <span class="slider-val" id="schn-anzahl" style="color:var(--tinte)">1 Schnittpunkt</span>
-      <span id="schn-pts" style="color:var(--tinte-2);font-weight:400"> &nbsp;<span style="white-space:nowrap">S(1 | 1)</span></span>
+      \(f(x) =\)&nbsp;<span class="fx-live" id="schn-fx"><span class="tx-blau">2</span>·x − <span class="tx-orange">1</span></span>
+      ;&nbsp;&nbsp; Diskriminante \(D = m^2 + 4 \cdot b =\)&nbsp;<span class="slider-val" id="schn-D" style="color:var(--tinte)">0</span>
+      ;&nbsp;&nbsp; <span class="slider-val" id="schn-anzahl" style="color:var(--tinte)">1 Schnittpunkt</span><span id="schn-pts" style="color:var(--tinte-2);font-weight:400">: <span style="white-space:nowrap">S(1 | 1)</span> (Tangente)</span>
     </div>
   </div>
   <canvas id="schn-canvas"></canvas>
@@ -1054,7 +1076,7 @@ Einsetzen in eine der beiden Funktionen.</p>
 <!-- ══ 10. AUFGABEN ══ -->
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler: Argument und Funktionswert vertauschen</div>
-  <p>Die Notation \(f(3) = 5\) bedeutet: das Argument ist \(x = 3\), der Funktionswert ist \(y = 5\). Im Punkt \((3 \mid 5)\) auf dem Graphen. Wer das vertauscht (\(x = 5\), \(y = 3\)), liest den Punkt falsch ab und kommt bei jeder Folgeaufgabe auf falsche Resultate. Eselsbrücke: was <em>in</em> der Klammer steht, geht <em>in</em> die Funktion hinein.</p>
+  <p>Die Notation \(f(3) = 5\) bedeutet: das Argument ist \(x = 3\), der Funktionswert ist \(y = 5\). Auf dem Graphen liegt dort der Punkt \((3 \mid 5)\). Wer das vertauscht (\(x = 5\), \(y = 3\)), liest den Punkt falsch ab und kommt bei jeder Folgeaufgabe auf falsche Resultate. Eselsbrücke: was <em>in</em> der Klammer steht, geht <em>in</em> die Funktion hinein.</p>
 </div>
 
 <div class="block block-tipp">
@@ -1067,7 +1089,7 @@ Einsetzen in eine der beiden Funktionen.</p>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Den Schnittpunkt mit der \(y\)-Achse findet man über …</p><ul class="mc-optionen"><li data-opt="A">\(f(0)\)</li><li data-opt="B">\(f(x) = 0\)</li><li data-opt="C">\(x = y\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Auf der \(y\)-Achse ist \(x = 0\) — also \(f(0)\) berechnen. \(f(x) = 0\) liefert die Nullstellen.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Nullstellen bestimmt man mit dem Ansatz \(f(x) =\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(0\) — der Graph schneidet dort die \(x\)-Achse.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Bestimme Nullstelle und \(y\)-Achsenabschnitt von \(f(x) = 2x - 4\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Nullstelle: \(2x - 4 = 0\) → \(x = 2\). \(y\)-Abschnitt: \(f(0) = -4\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Berechne den Schnittpunkt von \(f(x) = 2x - 4\) und \(g(x) = -x + 5\).</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Gleichsetzen: \(2x - 4 = -x + 5\) → \(3x = 9\) → \(x = 3\), \(y = f(3) = 2\). Schnittpunkt \((3 \mid 2)\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Welche zwei Graphen veranschaulichen die Gleichung \(x^2 = x + 6\)? Wo sieht man die Lösungen? Berechne sie.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Parabel \(y = x^2\) und die Gerade \(y = x + 6\). Die Lösungen sind die \(x\)-Werte der Schnittpunkte. Rechnung: \(x^2 - x - 6 = 0\) → \((x - 3)(x + 2) = 0\) → \(x_1 = 3\), \(x_2 = -2\).</div></details></div>
 </details>
 
 <h2 id="aufgaben">Aufgaben</h2>
@@ -1079,7 +1101,9 @@ Einsetzen in eine der beiden Funktionen.</p>
   <div class="check-row">\(f(0) = \) <input id="a1-0" type="text" placeholder="?"> &nbsp;</div>
   <div class="check-row">\(f(2) = \) <input id="a1-2" type="text" placeholder="?"> &nbsp;</div>
   <div class="check-row">\(f(-1) = \) <input id="a1-n1" type="text" placeholder="?"> &nbsp;</div>
-  <div class="check-row">\(f(\tfrac{5}{3}) = \) <input id="a1-53" type="text" placeholder="?"> &nbsp;
+  <div class="check-row">\(f(\tfrac{5}{3}) = \) <input id="a1-53" type="text" placeholder="?"> &nbsp;</div>
+  <p style="margin:8px 0 0">Jetzt ist der Funktionswert gegeben. Für welches \(x\) gilt \(f(x) = -4\)?</p>
+  <div class="check-row">\(x = \) <input id="a1-x" type="text" placeholder="?"> &nbsp;
     <button onclick="checkA1()">Prüfen</button>
     <span class="feedback" id="a1-fb"></span>
   </div>
@@ -1089,7 +1113,8 @@ Einsetzen in eine der beiden Funktionen.</p>
       <div class="block-titel">🟢 Lösung</div>
       <p>\(f(0) = -3 \cdot 0 + 5 = 5\), \(f(2) = -3 \cdot 2 + 5 = -1\),<br>
       \(f(-1) = -3 \cdot (-1) + 5 = 8\), \(f(\tfrac{5}{3}) = -3 \cdot \tfrac{5}{3} + 5 = -5 + 5 = 0\).</p>
-      <p>Beobachtung: \(f(\tfrac{5}{3}) = 0\) — die Stelle \(x = \tfrac{5}{3}\) ist also die Nullstelle.</p>
+      <p>Beobachtung: \(f(\tfrac{5}{3}) = 0\). Die Stelle \(x = \tfrac{5}{3}\) ist also die Nullstelle.</p>
+      <p>\(f(x) = -4\): \(-3 \cdot x + 5 = -4\) \(\Longrightarrow -3 \cdot x = -9\) \(\Longrightarrow x = 3\)</p>
     </div>
   </div>
 </div>
@@ -1103,7 +1128,7 @@ Einsetzen in eine der beiden Funktionen.</p>
     <li>\(f(x) = \dfrac{4}{x - 3}\)</li>
     <li>\(g(x) = \sqrt{x + 5}\)</li>
     <li>\(h(x) = \dfrac{1}{\sqrt{x}}\) <span class="aufg-vertiefung">Vertiefung</span></li>
-    <li>\(k(x) = x^2 - 7\)</li>
+    <li>\(k(x) = x^2 - 7\). Gib hier auch die Wertemenge \(W\) an.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('A2L')">▶ Lösung</button>
   <div class="loesung-body" id="A2L">
@@ -1112,8 +1137,8 @@ Einsetzen in eine der beiden Funktionen.</p>
             <ol class="aufg-liste">
         <li>Nenner \(\neq 0\): \(x \neq 3\). \(D = \mathbb{R} \setminus \{3\}\).</li>
         <li>Radikand \(\geq 0\): \(x + 5 \geq 0 \Longrightarrow x \geq -5\). \(D = [-5; \infty[\).</li>
-        <li>Wurzel-Radikand \(\geq 0\) <em>und</em> Nenner \(\neq 0\): \(x > 0\). \(D = ]0; \infty[\).</li>
-        <li>Keine Einschränkung. \(D = \mathbb{R}\).</li>
+        <li>Wurzel-Radikand \(\geq 0\) <em>und</em> Nenner \(\neq 0\): \(x > 0\). \(D = {]0; \infty[}\).</li>
+        <li>Keine Einschränkung: \(D = \mathbb{R}\). Weil \(x^2 \geq 0\) ist, ist \(-7\) der kleinste Wert: \(W = [-7; \infty[\).</li>
       </ol>
     </div>
   </div>
@@ -1192,7 +1217,7 @@ Einsetzen in eine der beiden Funktionen.</p>
   <div class="loesung-body" id="A5L">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>Gleichsetzen: \(x + 2 = -2 \cdot x + 8 \Longrightarrow 3 \cdot x = 6 \Longrightarrow x_S = 2\).</p>
+      <p>Gleichsetzen: \(x + 2 = -2 \cdot x + 8\) \(\Longrightarrow 3 \cdot x = 6\) \(\Longrightarrow x_S = 2\).</p>
       <p>\(y_S = f(2) = 2 + 2 = 4\). Probe: \(g(2) = -4 + 8 = 4\) ✓. \(S(2 \mid 4)\).</p>
     </div>
   </div>
@@ -1207,6 +1232,8 @@ Einsetzen in eine der beiden Funktionen.</p>
     <li>Stelle die Funktion \(V(t)\) (Wassermenge in L, \(t\) in min) auf.</li>
     <li>Was bedeuten die Achsenschnittpunkte in der Sachsituation?</li>
     <li>Wie lange ist die Funktion sinnvoll definiert?</li>
+    <li>Um wie viel ändert sich \(V\), wenn \(t\) um 5 min wächst? Kommt es darauf an, wann die 5 min beginnen?</li>
+    <li>Wann sind noch 80 L im Tank? Wie sieht man das am Graphen?</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('A6L')">▶ Lösung</button>
   <div class="loesung-body" id="A6L">
@@ -1217,10 +1244,12 @@ Einsetzen in eine der beiden Funktionen.</p>
         <li>y-Achsenabschnitt \(V(0) = 200\): Anfangsfüllung. Nullstelle \(V(t) = 0 \Longrightarrow t = 25\): nach 25 min ist der Tank leer.</li>
         <li>Sachlich: \(D = [0\,\text{min};\, 25\,\text{min}]\). Mathematisch wäre \(D = \mathbb{R}\),
       aber für \(t < 0\) und \(t > 25\) macht das Modell physikalisch keinen Sinn (negative Zeit, negative Wassermenge).</li>
+        <li>\(5 \cdot 8 = 40\): \(V\) nimmt um 40 L ab, egal wann die 5 min beginnen. Zum Beispiel \(V(0) - V(5) = 40\) und \(V(15) - V(20) = 40\).</li>
+        <li>\(200 - 8 \cdot t = 80\) \(\Longrightarrow 8 \cdot t = 120\) \(\Longrightarrow t = 15\): nach 15 min. Am Graphen ist das die Stelle, an der er die Horizontale \(V = 80\) schneidet.</li>
       </ol>
       <div class="block block-tipp" style="margin:8px 0 0">
         <div class="block-titel">💡 \([0;25]\) oder \([0;25[\)?</div>
-        <p>Bei \(t = 25\) ist \(V(25) = 0\) — der Tank ist gerade leer. Mathematisch ist \(0\) ein
+        <p>Bei \(t = 25\) ist \(V(25) = 0\): Der Tank ist gerade leer. Mathematisch ist \(0\) ein
         zulässiger Wassermengen-Wert; deshalb wird \(t = 25\) typischerweise <em>eingeschlossen</em>:
         \(D = [0;25]\). Wer das Modell streng als „Wasser fliesst ab" liest, könnte \(t = 25\)
         ausschliessen (\(D = [0;25[\)), weil nach diesem Zeitpunkt nichts mehr abfliesst. Beide
@@ -1243,16 +1272,18 @@ Einsetzen in eine der beiden Funktionen.</p>
   <li>Bestimme den Schnittpunkt der beiden Funktionen rechnerisch und interpretiere ihn im Sachzusammenhang.</li>
   <li>Welcher Anbieter ist bei einem Verbrauch von 3 GB günstiger? Welcher bei 10 GB?</li>
   <li>Beschreibe in einem Satz, in welchem Verbrauchsbereich welcher Anbieter günstiger ist.</li>
+  <li>Zeichne beide Graphen für \(0 \leq g \leq 10\) in ein Koordinatensystem. Beschrifte die Achsen und kontrolliere damit deine Antworten.</li>
 </ol>
   <button class="loesung-toggle" onclick="toggleL('A7L')">▶ Lösung</button>
   <div class="loesung-body" id="A7L">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>Schnittpunkt: \(P_A(g) = P_B(g) \Rightarrow 5g + 10 = 2g + 25 \Rightarrow 3g = 15 \Rightarrow g = 5\). Preis bei diesem Verbrauch: \(P_A(5) = 35 = P_B(5)\). Interpretation: bei \(5\,\text{GB}\) kosten beide Anbieter gleich viel (35 CHF).</li>
+        <li>Schnittpunkt: \(P_A(g) = P_B(g)\) \(\Longrightarrow 5g + 10 = 2g + 25\) \(\Longrightarrow 3g = 15\) \(\Longrightarrow g = 5\). Preis bei diesem Verbrauch: \(P_A(5) = 35 = P_B(5)\). Interpretation: bei \(5\,\text{GB}\) kosten beide Anbieter gleich viel (35 CHF).</li>
         <li>Bei \(3\,\text{GB}\): \(P_A = 25\), \(P_B = 31\) → A ist günstiger. Bei \(10\,\text{GB}\): \(P_A = 60\), \(P_B = 45\) → B ist günstiger.</li>
         <li>Bei einem Datenverbrauch <strong>unter 5 GB</strong> ist A günstiger, <strong>über 5 GB</strong>
       ist B günstiger; bei <strong>genau 5 GB</strong> sind beide gleich teuer. <a class="quer" href="g3-2-lineare-funktionen.html">↗ 3.2</a></li>
+        <li>Horizontal \(g\) [GB] von 0 bis 10, vertikal \(P\) [CHF] von 0 bis 60. Anbieter A: Gerade durch \((0 \mid 10)\) und \((10 \mid 60)\). Anbieter B: Gerade durch \((0 \mid 25)\) und \((10 \mid 45)\). Sie schneiden sich bei \((5 \mid 35)\). Links davon liegt A tiefer, rechts davon B.</li>
       </ol>
     </div>
   </div>
@@ -1739,14 +1770,14 @@ function glasRender() {
   const Vmax = 30;          // 30 dl = volles Glas (entspricht t = 10 s)
   const fill = Math.min(V / Vmax, 1);
 
-  // Glas-Geometrie (leicht konisch, oben offen)
+  // Glas-Geometrie (gerade Wand: nur dann liegen die dl-Striche gleichmaessig)
   // Rechts bleibt Platz fuer die Skalenzahlen (zweistellig, ~20 px).
   const glasMargin = 10;
   const skalaBreite = 24;
   const topY = 14;
   const botY = H - 18;
   const topHalfW = (W - 2 * glasMargin - skalaBreite) / 2;   // halbe Breite oben
-  const botHalfW = topHalfW * 0.78;                   // halbe Breite unten (konisch)
+  const botHalfW = topHalfW;                          // halbe Breite unten
   const cxG = W / 2;
 
   // Wasserfüllung (von unten)
@@ -1963,7 +1994,7 @@ document.querySelectorAll('#fq .fq-karte').forEach(karte => {
         const erkl = {
           A: 'Eine schiefe Gerade ist immer Funktionsgraph.',
           B: 'Jede vertikale Gerade trifft die Parabel h\u00F6chstens einmal.',
-          C: 'Bei einem Kreis hat fast jedes x zwei y-Werte.',
+          C: 'Im Innern des Kreises geh\u00F6ren zu jedem x zwei y-Werte.',
           D: 'Liegende Parabel: bei x = 0 zwei y-Werte (\u00B12).'
         }[kind];
         fb.textContent = '\u2717 Nochmal \u00FCberlegen \u2014 ' + erkl + ' ';
@@ -2169,7 +2200,7 @@ function plotChart(cfg) {
       || Math.hypot(cx(q.x) - px, cy(q.y) - py) < 1);   // deckungsgleiche Punkte (Ursprung)
     // Ist es rund um den Punkt zu eng (schmales Canvas, Punkte dicht beisammen), steht
     // nur der Wert («4.22» statt «x = 4.22»).
-    const kurz = p.label.split(' = ').pop();
+    const kurz = p.label.split(/ [=\u2248] /).pop();
     const rasterStreng = raster.map(r => r.slice(1));
     const stufen = [[p.label, kandidaten], [kurz, kandidaten], [p.label, rasterStreng], [kurz, rasterStreng],
                     [p.label, raster.map(r => [r[1], r[2], r[3], true])]].filter(([t], j) => j % 2 === 0 || t !== p.label);
@@ -2249,7 +2280,7 @@ function plotChart(cfg) {
 
 }
 
-/* Konfigurationen für die vier Beispiel-Diagramme */
+/* Konfigurationen für die fünf Beispiel-Diagramme */
 const PLOTS = {
   'ach1-canvas': {
     canvasId: 'ach1-canvas',
@@ -2268,6 +2299,18 @@ const PLOTS = {
       { x: 0,  y: -4, label: '(0 | \u22124)', color: '#b85c00', labelPos: 'l' },
       { x: -2, y: 0,  label: '(\u22122 | 0)', color: '#5b2d8e', labelPos: 'b' },
       { x: 2,  y: 0,  label: '(2 | 0)',       color: '#5b2d8e', labelPos: 'b' }
+    ]
+  },
+  'gl-canvas': {
+    canvasId: 'gl-canvas',
+    xMin: -5, xMax: 5, yMin: -6, yMax: 8,
+    curves: [
+      { fn: x => x*x - 4, color: '#1a4f8a', label: 'g(x) = x\u00B2 \u2212 4', labelX: -1 },
+      { fn: x => 5,       color: '#5b2d8e', label: 'y = 5', labelX: 4.3 }
+    ],
+    points: [
+      { x: -3, y: 5, label: '(\u22123 | 5)', color: '#a02828', labelPos: 'l' },
+      { x: 3,  y: 5, label: '(3 | 5)',       color: '#a02828', labelPos: 'b' }
     ]
   },
   'schn1-canvas': {
@@ -2309,6 +2352,8 @@ function fmtNum(x, dp) {
   if (/^-0?$/.test(s) || s === '') s = '0';
   return s.replace(/^-/, '\u2212');
 }
+/* «=» nur vor exakten Werten, sonst «≈» (Anzeige mit 2 Nachkommastellen) */
+function istGleich(x) { return Math.abs(x * 100 - Math.round(x * 100)) < 1e-6 ? ' = ' : ' \u2248 '; }
 /* Term der Form "a·x + b" mit Vorzeichen-Logik */
 function fmtLin(a, b) {
   // Sonderfälle wie fmtAffine (mathlib.js): a = 0 -> nur b, a = ±1 -> «x»/«−x», b = 0 -> ohne «+ 0»
@@ -2354,7 +2399,7 @@ function linRender() {
   if (Math.abs(a) < 1e-9) {
     x0el.textContent = (Math.abs(b) < 1e-9) ? 'jede Zahl (Konstante 0)' : 'keine (Konstante \u2260 0)';
   } else {
-    x0el.textContent = fmtNum(-b / a);
+    x0el.textContent = (istGleich(-b / a) === ' = ' ? '' : '\u2248 ') + fmtNum(-b / a);
   }
   // Nullstelle ausserhalb des Fensters [−7, 7]: im Bild nicht markiert, darum Hinweis
   const x0aus = Math.abs(a) > 1e-9 && Math.abs(-b / a) > 7;
@@ -2370,7 +2415,7 @@ function linRender() {
   if (Math.abs(a) > 1e-9) {
     const x0 = -b / a;
     if (x0 >= cfg.xMin && x0 <= cfg.xMax) {
-      cfg.points.push({ x: x0, y: 0, label: 'x\u2080 = ' + fmtNum(x0), color: '#5b2d8e', labelPos: 'b' });
+      cfg.points.push({ x: x0, y: 0, label: 'x\u2080' + istGleich(x0) + fmtNum(x0), color: '#5b2d8e', labelPos: 'b' });
     }
   }
   plotChart(cfg);
@@ -2400,7 +2445,7 @@ function parRender() {
     const r = Math.sqrt(-v);
     const x1 = u - r, x2 = u + r;
     anzEl.textContent = '2 Nullstellen';
-    nstEl.textContent = '(x \u2248 ' + fmtNum(x1) + ' und x \u2248 ' + fmtNum(x2) + ')';
+    nstEl.textContent = '(x' + istGleich(x1) + fmtNum(x1) + ' und x' + istGleich(x2) + fmtNum(x2) + ')';
     nstPoints.push({ x: x1, y: 0 }, { x: x2, y: 0 });
   }
   // Plot-Konfig
@@ -2412,7 +2457,7 @@ function parRender() {
   };
   nstPoints.forEach(p => {
     // Violett statt orange: orange gehoert dem v-Regler
-    cfg.points.push({ x: p.x, y: p.y, label: 'x = ' + fmtNum(p.x), color: '#5b2d8e', labelPos: 'b' });
+    cfg.points.push({ x: p.x, y: p.y, label: 'x' + istGleich(p.x) + fmtNum(p.x), color: '#5b2d8e', labelPos: 'b' });
   });
   plotChart(cfg);
 }
@@ -2436,7 +2481,7 @@ function schnRender() {
   } else if (Math.abs(D) <= 1e-9) {
     const x = m / 2, y = x * x;
     anzEl.textContent = '1 Schnittpunkt';
-    ptsEl.innerHTML = ' \u00B7 <span style="white-space:nowrap">S(' + fmtNum(x) + ' | ' + fmtNum(y) + ')</span>  (Tangente)';
+    ptsEl.innerHTML = ': <span style="white-space:nowrap">S(' + fmtNum(x) + ' | ' + fmtNum(y) + ')</span> (Tangente)';
     schnPoints.push({ x, y });
   } else {
     const sq = Math.sqrt(D);
@@ -2444,7 +2489,9 @@ function schnRender() {
     const y1 = x1 * x1, y2 = x2 * x2;
     anzEl.textContent = '2 Schnittpunkte';
     // Punkte nicht umbrechen: «S₂(1 |» / «1)» ist unlesbar
-    ptsEl.innerHTML = ' \u00B7 <span style="white-space:nowrap">S\u2081(' + fmtNum(x1) + ' | ' + fmtNum(y1) + '),</span> <span style="white-space:nowrap">S\u2082(' + fmtNum(x2) + ' | ' + fmtNum(y2) + ')</span>';
+    ptsEl.innerHTML = ': <span style="white-space:nowrap">S\u2081(' + fmtNum(x1) + ' | ' + fmtNum(y1) + '),</span> <span style="white-space:nowrap">S\u2082(' + fmtNum(x2) + ' | ' + fmtNum(y2) + ')</span>'
+      + (istGleich(x1) === ' = ' && istGleich(x2) === ' = ' && istGleich(y1) === ' = ' && istGleich(y2) === ' = ' ? '' : ' (gerundet)')
+      + (Math.max(y1, y2) > 12.5 ? '; oberster Punkt ausserhalb des Bildes' : '');
     schnPoints.push({ x: x1, y: y1 }, { x: x2, y: y2 });
   }
   const cfg = {
@@ -2509,13 +2556,13 @@ function readNum(id) {
 }
 
 function checkA1() {
-  const a = readNum('a1-0'), b = readNum('a1-2'), c = readNum('a1-n1'), d = readNum('a1-53');
-  const okA = close(a, 5), okB = close(b, -1), okC = close(c, 8), okD = close(d, 0, 0.05);
+  const a = readNum('a1-0'), b = readNum('a1-2'), c = readNum('a1-n1'), d = readNum('a1-53'), e = readNum('a1-x');
+  const okA = close(a, 5), okB = close(b, -1), okC = close(c, 8), okD = close(d, 0, 0.05), okE = close(e, 3);
   const fb = document.getElementById('a1-fb');
-  if (okA && okB && okC && okD) {
-    fb.textContent = '\u2713 Alle vier richtig.'; fb.className = 'feedback ok';
+  if (okA && okB && okC && okD && okE) {
+    fb.textContent = '\u2713 Alle f\u00FCnf richtig.'; fb.className = 'feedback ok';
   } else {
-    const mw = []; if (!okA) mw.push('f(0)'); if (!okB) mw.push('f(2)'); if (!okC) mw.push('f(\u22121)'); if (!okD) mw.push('f(5/3)');
+    const mw = []; if (!okA) mw.push('f(0)'); if (!okB) mw.push('f(2)'); if (!okC) mw.push('f(\u22121)'); if (!okD) mw.push('f(5/3)'); if (!okE) mw.push('x');
     fb.textContent = '\u2717 Nochmal: ' + mw.join(', '); fb.className = 'feedback fehler';
   }
 }
@@ -2606,7 +2653,7 @@ function vtRender() {
              : (treffer.length === 1 ? 'genau ein Schnittpunkt' : treffer.length + ' Schnittpunkte');
   document.getElementById('vt-eq').innerHTML =
     `<strong>${K.term}</strong>;&nbsp;&nbsp; Testgerade und Kurve: <span class="slider-val" style="color:var(--tinte)">${wort}</span>` +
-    (treffer.length ? ` (y = ${treffer.map(v => v.toFixed(2).replace('-', '−')).join(', ')})` : '');
+    (treffer.length ? ` (${treffer.map(v => 'y' + istGleich(v) + fmtNum(v)).join('; ')})` : '');
 
   const fz = document.getElementById('vt-fazit');
   if (treffer.length > 1) {
@@ -2657,8 +2704,11 @@ function vtRender() {
   zahlenOben();
   treffer.forEach(y => drawDot(ctx, cx, cy, x, y, rot ? '#c8412c' : '#1f6b3a', 6));
   ctx.fillStyle = rot ? '#c8412c' : '#1f6b3a';
-  ctx.font = 'bold 13px JetBrains Mono, monospace'; ctx.textAlign = 'left';
-  ctx.fillText(treffer.length + '×', cx(x) + 8, 22);
+  ctx.font = 'bold 13px JetBrains Mono, monospace';
+  // links der Testgeraden, wo rechts der Rand oder das «y» der Achse im Weg ist
+  const links = x > 4.5 || (x > -1 && x < 0.25);
+  ctx.textAlign = links ? 'right' : 'left';
+  ctx.fillText(treffer.length + '×', cx(x) + (links ? -8 : 8), 22);
 }
 </script>
 </body>

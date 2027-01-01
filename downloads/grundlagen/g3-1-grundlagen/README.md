@@ -6,10 +6,10 @@ Begleitmaterial zum Kapitel **3.1 Grundlagen** des TALS-Mathematik-Lehrmittels f
 
 | Datei | Beschreibung | Format |
 |---|---|---|
-| `handout.html` | Theorie-Zusammenfassung (Definition, Begriffe, vier Darstellungen, Definitions-/Wertebereich, Vertikaltest, Achsen- und Graphenschnittpunkte) | Druckseite |
-| `teste-dich-selbst.html` | 12 Aufgaben in 5 Themengruppen (Definition, Bereiche, Vertikaltest, Achsenschnitte, Graphenschnitte) mit Lösungen | Druckseite |
-| `aufgabenserie.html` | 6 ausführliche Anwendungsaufgaben (Hydraulik, Wärmelehre, Mechanik, Telekommunikation, Mobilität, Wirtschaft) mit Diagrammen und Musterlösungen | Druckseite |
-| `ankideck.apkg` | Anki-Karteikarten zum Auswendiglernen (25 Karten zu Funktionsbegriff, Argument/Wert, Definitionsbereich, Vertikaltest, Achsenschnittpunkten, Schnittpunkten zweier Graphen) | Anki |
+| `handout.html` | Theorie-Zusammenfassung (Definition, Begriffe, vier Darstellungen, Definitions-/Wertemenge, Vertikaltest, Achsen- und Graphenschnittpunkte) | Druckseite |
+| `teste-dich-selbst.html` | 12 Aufgaben in 6 Themengruppen (Definition, Definitions- und Wertemenge, Vertikaltest, Achsenschnitte, Schnittpunkte zweier Graphen, Graphen zuordnen) mit Lösungen | Druckseite |
+| `aufgabenserie.html` | 6 ausführliche Anwendungsaufgaben (Logistik, Wärmelehre, Mechanik, Telekommunikation, Mobilität, Messtechnik) mit Diagrammen und Musterlösungen | Druckseite |
+| `ankideck.apkg` | Anki-Karteikarten zum Auswendiglernen (26 Karten zu Funktionsbegriff, Argument/Wert, Definitions- und Wertemenge, Vertikaltest, Achsenschnittpunkten, Schnittpunkten zweier Graphen) | Anki |
 
 ## Verwendung
 
