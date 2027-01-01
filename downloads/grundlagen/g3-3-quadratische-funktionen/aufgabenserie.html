@@ -80,6 +80,9 @@
   .uebersicht td.nr { text-align: center; font-family: var(--mono); width: 10mm; }
   .uebersicht td.s  { text-align: center; font-family: var(--mono); width: 18mm; color: var(--orange); letter-spacing: 1px; }
   .inline-skizze svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  /* Diagramme: Achsenname mit Einheit rechts nicht abschneiden, Beschriftungen auf Geraden freistellen */
+  [data-diagram] svg { overflow: visible; }
+  [data-diagram] svg text[font-weight="700"] { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 </style>
 <script>
 MathJax = {
@@ -109,8 +112,8 @@ MathJax = {
   <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
     <p>Die Aufgaben stammen aus verschiedenen technischen Bereichen und sind nach zunehmendem
-    Schwierigkeitsgrad geordnet. Pro Aufgabe ist eine Seite mit Skizze und Lösungsfläche
-    reserviert. Die Musterlösungen folgen am Ende des Dokuments.</p>
+    Schwierigkeitsgrad geordnet. Jede Aufgabe hat eine Skizze und etwas Platz; für den
+    vollständigen Lösungsweg brauchst du ein separates Blatt. Die Musterlösungen folgen am Ende des Dokuments.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
@@ -119,9 +122,9 @@ MathJax = {
       <tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr>
     </thead>
     <tbody>
-      <tr><td class="nr">1</td>  <td>Mechanik</td>          <td>Freier Fall</td>                 <td class="s">●●●</td></tr>
-      <tr><td class="nr">2</td>  <td>Mechanik</td>          <td>Wurfparabel</td>                 <td class="s">●●●</td></tr>
-      <tr><td class="nr">3</td>  <td>Fahrdynamik</td>       <td>Bremsweg</td>                    <td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td>  <td>Mechanik</td>          <td>Freier Fall</td>                 <td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td>  <td>Mechanik</td>          <td>Wurfparabel</td>                 <td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td>  <td>Fahrdynamik</td>       <td>Bremsweg</td>                    <td class="s">●●○</td></tr>
       <tr><td class="nr">4</td>  <td>Bauwesen</td>          <td>Bogenbrücke</td>                 <td class="s">●●●</td></tr>
       <tr><td class="nr">5</td>  <td>Wirtschaft</td>        <td>Umsatzmaximierung</td>           <td class="s">●●●</td></tr>
       <tr><td class="nr">6</td>  <td>Pharmakologie</td>     <td>Optimum Wirkstoff-Konzentration</td>  <td class="s">●●●</td></tr>
@@ -138,7 +141,7 @@ MathJax = {
       <span class="aufg-nr">1</span>
       <span class="aufg-titel">Freier Fall</span>
       <span class="bereich-tag">Mechanik</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
     <div class="skizze-wrap">
       <div>
@@ -156,7 +159,7 @@ MathJax = {
           <svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg" style="font-family:var(--mono);font-size:8pt">
             <line x1="20" y1="10" x2="20" y2="100" stroke="#1a1a1a" stroke-width="0.8"/>
             <line x1="15" y1="100" x2="125" y2="100" stroke="#1a1a1a" stroke-width="1"/>
-            <text x="130" y="103" font-size="7.5">Boden</text>
+            <text x="70" y="108" text-anchor="middle" font-size="7.5">Boden</text>
             <line x1="18" y1="15" x2="22" y2="15" stroke="#1a4f8a" stroke-width="1.5"/>
             <text x="28" y="18" font-size="8" fill="#1a4f8a">h₀ = 45 m</text>
             <circle cx="40" cy="28" r="3" fill="#b85a00" stroke="#1a1a1a" stroke-width="0.6"/>
@@ -179,11 +182,11 @@ MathJax = {
       <span class="aufg-nr">2</span>
       <span class="aufg-titel">Wurfparabel</span>
       <span class="bereich-tag">Mechanik</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
     <div class="skizze-wrap">
       <div>
-        <p>Ein Ball wird von einer Klippe waagerecht geworfen. Seine Flugbahn lässt sich modellieren durch</p>
+        <p>Ein Ball wird von einer Klippe horizontal geworfen. Seine Flugbahn lässt sich modellieren durch</p>
         \[ h(x) = -0.05 \cdot x^2 + 20 \]
         <p>wobei \(x\) die horizontale Distanz und \(h\) die Höhe (beide in m) bezeichnen.</p>
         <p>(a) Aus welcher Höhe wurde der Ball geworfen?</p>
@@ -217,7 +220,7 @@ MathJax = {
       <span class="aufg-nr">3</span>
       <span class="aufg-titel">Bremsweg</span>
       <span class="bereich-tag">Fahrdynamik</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
     <div class="skizze-wrap">
       <div>
@@ -264,11 +267,11 @@ MathJax = {
     <div class="skizze-wrap">
       <div>
         <p>Eine Bogenbrücke überspannt einen Fluss. Der Bogen lässt sich durch eine Parabel beschreiben.
-        Der Bogen ist 20 m breit (Spannweite) und in der Mitte 5 m hoch.</p>
+        Der Bogen ist 24 m breit (Spannweite) und in der Mitte 6 m hoch.</p>
         <p>(a) Lege ein Koordinatensystem so, dass die \(x\)-Achse durch die beiden Auflager und der
         Scheitel auf der \(y\)-Achse liegt. Stelle die Funktionsgleichung in Scheitelform auf.</p>
-        <p>(b) Welche Durchfahrtshöhe hat ein Schiff, das in einem Abstand von 5 m von der Brückenmitte fährt?</p>
-        <p>(c) Bei welchem horizontalen Abstand zur Brückenmitte beträgt die Höhe nur noch 3 m?</p>
+        <p>(b) Wie hoch ist der Bogen in einem horizontalen Abstand von 6 m zur Brückenmitte?</p>
+        <p>(c) Bei welchem horizontalen Abstand zur Brückenmitte beträgt die Höhe nur noch 4 m?</p>
       </div>
       <div class="skizze">
         <div class="skizze-titel">Situationsskizze</div>
@@ -279,9 +282,9 @@ MathJax = {
             <line x1="25" y1="83" x2="25" y2="87" stroke="#1a1a1a" stroke-width="1"/>
             <line x1="115" y1="83" x2="115" y2="87" stroke="#1a1a1a" stroke-width="1"/>
             <line x1="25" y1="92" x2="115" y2="92" stroke="#1a1a1a" stroke-width="0.6"/>
-            <text x="70" y="100" text-anchor="middle" font-size="8" fill="#1a1a1a">20 m</text>
-            <line x1="70" y1="40" x2="70" y2="85" stroke="#a02828" stroke-width="0.8" stroke-dasharray="2 2"/>
-            <text x="56" y="65" text-anchor="end" font-size="8" fill="#a02828">5 m</text>
+            <text x="70" y="100" text-anchor="middle" font-size="8" fill="#1a1a1a">24 m</text>
+            <line x1="70" y1="50" x2="70" y2="85" stroke="#a02828" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <text x="74" y="77" font-size="8" fill="#a02828">6 m</text>
           </svg>
         </div>
       </div>
@@ -392,6 +395,7 @@ MathJax = {
         <p>(a) Bezeichne mit \(x\) die Breite (senkrecht zur Hauswand). Drücke die Länge und die Fläche
         \(A(x)\) als Funktion von \(x\) aus.</p>
         <p>(b) Für welche Breite \(x\) wird die Fläche maximal? Wie gross ist die Maximalfläche?</p>
+        <p>(c) Für welche Breiten \(x\) beträgt die Fläche genau \(150\;\text{m}^2\)?</p>
       </div>
       <div class="skizze">
         <div class="skizze-titel">Situationsskizze</div>
@@ -435,8 +439,8 @@ MathJax = {
         <p>(a) Lege das Koordinatensystem so, dass der Scheitelpunkt der Parabel im Ursprung liegt
         und die Parabel nach oben offen ist. Stelle die Funktionsgleichung auf.</p>
         <p>(b) Bestimme die Höhe der Parabel \(h\) bei einem Abstand von 0.30 m vom Scheitel.</p>
-        <p>(c) Wie tief müsste die Antenne sein, damit ein 1 m breiter Querschnitt eine Tiefe von
-        20 cm hätte (gleicher Streckungsfaktor \(a\))?</p>
+        <p>(c) Wie tief ist eine Antenne mit 1 m Durchmesser und demselben Streckungsfaktor \(a\)?
+        Welchen Wert hätte \(a\), wenn sie 20 cm tief wäre?</p>
       </div>
       <div class="skizze">
         <div class="skizze-titel">Querschnitt</div>
@@ -447,9 +451,9 @@ MathJax = {
             <line x1="20" y1="22" x2="20" y2="28" stroke="#1a1a1a" stroke-width="1"/>
             <line x1="120" y1="22" x2="120" y2="28" stroke="#1a1a1a" stroke-width="1"/>
             <text x="70" y="20" text-anchor="middle" font-size="8">1.20 m</text>
-            <line x1="70" y1="60" x2="70" y2="25" stroke="#a02828" stroke-width="0.8" stroke-dasharray="2 2"/>
-            <text x="74" y="48" font-size="8" fill="#a02828">15 cm</text>
-            <circle cx="70" cy="60" r="1.6" fill="#a02828"/>
+            <line x1="70" y1="57.5" x2="70" y2="25" stroke="#a02828" stroke-width="0.8" stroke-dasharray="2 2"/>
+            <text x="74" y="37" font-size="8" fill="#a02828">15 cm</text>
+            <circle cx="70" cy="57.5" r="1.6" fill="#a02828"/>
           </svg>
         </div>
       </div>
@@ -500,13 +504,13 @@ MathJax = {
   <!-- LÖSUNG 4 -->
   <div class="loes">
     <div class="loes-titel">✓ Lösung 4 — Bogenbrücke</div>
-    <p>(a) Scheitel \( S(0 \mid 5) \), nach unten offen, Auflager bei \( x = \pm 10 \).
-    Ansatz Scheitelform: \( h(x) = a \cdot x^2 + 5 \).</p>
-    <p>Punkt \( (10 \mid 0) \) einsetzen: \( 0 = a \cdot 100 + 5 \;\Longrightarrow\; a = -\tfrac{5}{100} = -\tfrac{1}{20} \).</p>
-    \[ h(x) = -\tfrac{1}{20} \cdot x^2 + 5 \]
-    <p>(b) \( h(5) = -\tfrac{1}{20} \cdot 25 + 5 = -1.25 + 5 = 3.75\;\text{m} \).</p>
-    <p>(c) \( 3 = -\tfrac{1}{20} \cdot x^2 + 5 \;\Longrightarrow\; x^2 = 20 \cdot 2 = 40 \).</p>
-    <p>\( x = \pm\sqrt{40} \approx \pm 6.32\;\text{m} \). Abstand zur Mitte ca. <strong>6.3 m</strong>.</p>
+    <p>(a) Scheitel \( S(0 \mid 6) \), nach unten offen, Auflager bei \( x = \pm 12 \).
+    Ansatz Scheitelform: \( h(x) = a \cdot x^2 + 6 \).</p>
+    <p>Punkt \( (12 \mid 0) \) einsetzen: \( 0 = a \cdot 144 + 6 \;\Longrightarrow\; a = -\tfrac{6}{144} = -\tfrac{1}{24} \).</p>
+    \[ h(x) = -\tfrac{1}{24} \cdot x^2 + 6 \]
+    <p>(b) \( h(6) = -\tfrac{1}{24} \cdot 36 + 6 = -1.5 + 6 = 4.5\;\text{m} \).</p>
+    <p>(c) \( 4 = -\tfrac{1}{24} \cdot x^2 + 6 \;\Longrightarrow\; x^2 = 24 \cdot 2 = 48 \).</p>
+    <p>\( x = \pm\sqrt{48} \approx \pm 6.93 \). Abstand zur Mitte ca. <strong>6.9 m</strong>.</p>
     <div data-diagram="l4" style="margin:2mm auto;max-width:130mm"></div>
   </div>
 
@@ -546,6 +550,8 @@ MathJax = {
     <p>(b) Scheitel: \( x^* = -\dfrac{40}{2 \cdot (-2)} = 10 \).</p>
     <p>\( A(10) = -2 \cdot 100 + 400 = 200\;\text{m}^2 \), \( L = 40 - 20 = 20\;\text{m} \).</p>
     <p><strong>Optimum:</strong> Breite 10 m, Länge 20 m, Fläche \( 200\;\text{m}^2 \).</p>
+    <p>(c) \( -2 \cdot x^2 + 40 \cdot x = 150 \;\Longrightarrow\; x^2 - 20 \cdot x + 75 = 0 \;\Longrightarrow\; (x - 5)(x - 15) = 0 \).</p>
+    <p>Beide Lösungen liegen im sinnvollen Bereich: <strong>5 m</strong> (Länge 30 m) oder <strong>15 m</strong> (Länge 10 m).</p>
     <div data-diagram="l7" style="margin:2mm auto;max-width:130mm"></div>
   </div>
 
@@ -559,9 +565,8 @@ MathJax = {
     <p>(b) \( y(0.30) = \tfrac{5}{12} \cdot 0.09 = 0.0375\;\text{m} = 3.75\;\text{cm} \).</p>
     <p>(c) Mit gleichem \(a = \tfrac{5}{12}\) und Breite 1 m, also Rand bei \( x = 0.5\;\text{m} \):</p>
     \[ y(0.5) = \tfrac{5}{12} \cdot 0.25 \approx 0.1042\;\text{m} \approx 10.4\;\text{cm} \]
-    <p>Eine 20 cm tiefe, 1 m breite Antenne hätte einen <strong>anderen</strong> Streckungsfaktor —
-    die Bedingung „gleiches \(a\)" und „20 cm Tiefe bei 1 m Breite" widersprechen sich. Mit \(a = \tfrac{5}{12}\)
-    ergibt sich nur 10.4 cm Tiefe. Die geforderten 20 cm wären nur mit \( a = 0.8 \) möglich (steilere Schale).</p>
+    <p>Die Antenne ist etwa <strong>10.4 cm</strong> tief. Für 20 cm Tiefe muss \( 0.20 = a \cdot 0.25 \) gelten, also
+    <strong>\( a = 0.8 \)</strong>: Die Parabel wäre stärker gestreckt.</p>
     <div data-diagram="l8" style="margin:2mm auto;max-width:130mm"></div>
   </div>
 
@@ -569,11 +574,11 @@ MathJax = {
   <div class="block block-fehler" style="margin-top:5mm">
     <div class="block-titel">⚠ Häufige Schülerfehler</div>
     <ul style="margin-top:1mm">
-      <li>Vorzeichen von \(g\) im freien Fall (A1): \(h\) wird kleiner, also Minuszeichen vor \(\tfrac{1}{2}gt^2\)</li>
-      <li>Negative Lösung der quadratischen Gleichung physikalisch verworfen (A1, A2, A4)</li>
-      <li>Verdopplung der Geschwindigkeit verlängert Bremsweg um Faktor 4 — nicht 2 (A3)</li>
-      <li>Bei Optimierung Zielfunktion immer als quadratische Funktion einer einzigen Variablen schreiben (A5–A7)</li>
-      <li>Bei Definitionsbereich-Einschränkungen aufpassen: in A6 muss \(x \geq 0\) sein, in A7 zusätzlich \(L &gt; 0\) ⇒ \(x &lt; 20\)</li>
+      <li>Vorzeichen von \(g\) im freien Fall (Aufgabe 1): \(h\) wird kleiner, also Minuszeichen vor \(\tfrac{1}{2}gt^2\)</li>
+      <li>Negative Lösung der quadratischen Gleichung nicht geprüft: Bei Zeit und Wurfweite entfällt sie (Aufgaben 1 und 2), bei der Brücke gehört sie zur anderen Bogenseite (Aufgabe 4)</li>
+      <li>Verdopplung der Geschwindigkeit verlängert Bremsweg um Faktor 4 — nicht 2 (Aufgabe 3)</li>
+      <li>Bei Optimierung Zielfunktion immer als quadratische Funktion einer einzigen Variablen schreiben (Aufgaben 5 und 7)</li>
+      <li>Bei Definitionsbereich-Einschränkungen aufpassen: in Aufgabe 6 muss \(c \geq 0\) sein, in Aufgabe 7 gilt \(x &gt; 0\) und \(L &gt; 0\), also \(0 &lt; x &lt; 20\)</li>
     </ul>
   </div>
 
@@ -589,7 +594,7 @@ MathJax = {
 window.TalsDiagrams = {
   // Lösung 1 — Freier Fall: t[s] vs h[m]
   l1: {
-    xRange: [0, 3.5], yRange: [0, 50], xTick: 0.5, yTick: 10,
+    xRange: [0, 4], yRange: [0, 50], xTick: 0.5, yTick: 10,
     xLabel: 't [s]', yLabel: 'h [m]',
     width: 460, height: 280,
     curves: [{ fn: t => 45 - 4.905 * t * t, xFrom: 0, xTo: Math.sqrt(45/4.905), color: '#1a4f8a', label: 'h(t)' }],
@@ -600,7 +605,7 @@ window.TalsDiagrams = {
   },
   // Lösung 2 — Wurfparabel: x[m] vs h[m]
   l2: {
-    xRange: [0, 22], yRange: [0, 22], xTick: 4, yTick: 4,
+    xRange: [0, 24], yRange: [0, 22], xTick: 4, yTick: 4,
     xLabel: 'x [m]', yLabel: 'h [m]',
     width: 460, height: 290,
     curves: [{ fn: x => -0.05 * x * x + 20, xFrom: 0, xTo: 20, color: '#1a4f8a', label: 'h(x)' }],
@@ -617,21 +622,21 @@ window.TalsDiagrams = {
     width: 460, height: 280,
     curves: [{ fn: v => v * v / 100, xFrom: 0, xTo: 130, color: '#1a4f8a', label: 's(v)' }],
     markers: [
-      { x: 50,  y: 25,  label: '50 → 25',   color: '#2d6a3e' },
       { x: 100, y: 100, label: '100 → 100', color: '#b85a00' },
-      { x: 60,  y: 36,  label: '(c) 60', color: '#a02828' }
+      { x: 60,  y: 36,  label: '(c) 60', color: '#a02828' },
+      { x: 50,  y: 25,  label: '50 → 25',   color: '#2d6a3e' }
     ]
   },
   // Lösung 4 — Bogenbrücke: x[m] vs h[m] — symmetrisch um 0
   l4: {
-    xRange: [-12, 12], yRange: [0, 6.5], xTick: 2, yTick: 1,
+    xRange: [-14, 14], yRange: [0, 7.5], xTick: 2, yTick: 1,
     xLabel: 'x [m]', yLabel: 'h [m]',
     width: 480, height: 250,
-    curves: [{ fn: x => -1/20 * x * x + 5, xFrom: -10, xTo: 10, color: '#1a4f8a', label: 'h(x)' }],
+    curves: [{ fn: x => -1/24 * x * x + 6, xFrom: -12, xTo: 12, color: '#1a4f8a', label: 'h(x)' }],
     markers: [
-      { x: 0,  y: 5,    label: 'S(0 | 5)',     color: '#a02828' },
-      { x: 5,  y: 3.75, label: '(b) 3.75 m',   color: '#b85a00' },
-      { x: 6.32, y: 3,  label: '(c) ±6.32 m',  color: '#2d6a3e' }
+      { x: 0,  y: 6,    label: 'S(0 | 6)',     color: '#a02828' },
+      { x: 6,  y: 4.5,  label: '(b) 4.5 m',   color: '#b85a00' },
+      { x: 6.93, y: 4,  label: '(c) ±6.93 m',  color: '#2d6a3e' }
     ]
   },
   // Lösung 5 — Umsatz: p[CHF] vs U[CHF]
@@ -648,7 +653,7 @@ window.TalsDiagrams = {
   },
   // Lösung 6 — Wirkstoff-Wirksamkeit: c[mg/L] vs W
   l6: {
-    xRange: [0, 85], yRange: [-250, 700], xTick: 10, yTick: 200,
+    xRange: [0, 95], yRange: [-250, 700], xTick: 10, yTick: 200,
     xLabel: 'c [mg/L]', yLabel: 'W',
     width: 460, height: 290,
     curves: [{ fn: x => -0.5 * x * x + 40 * x - 200, xFrom: 0, xTo: 80, color: '#2d6a3e', label: 'W(c)' }],

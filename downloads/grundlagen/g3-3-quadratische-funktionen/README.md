@@ -8,7 +8,7 @@ Reihenfolge und Datei-Naming gemäss STYLEGUIDE.md (Kapitel 4 und 6).
 | Reihenfolge | Datei | Typ | Inhalt | Status |
 |---|---|---|---|---|
 | 1 | `handout.html`           | Druckseite (HTML, A4) | Theorie ohne Beispiele/Aufgaben, 9 Abschnitte | ✅ |
-| 3 | `ankideck.apkg`          | Anki-Karteikarten     | 25 Karteikarten zum Auswendiglernen | ✅ |
+| 3 | `ankideck.apkg`          | Anki-Karteikarten     | 27 Karteikarten zum Auswendiglernen | ✅ |
 | 4 | `teste-dich-selbst.html` | Druckseite (HTML, A4) | 12 Grundlagenaufgaben mit Lösungen | ✅ |
 | 5 | `aufgabenserie.html`     | Druckseite (HTML, A4) | 8 technische Anwendungen mit Lösungen | ✅ |
 
@@ -18,7 +18,7 @@ Seitenwechsel.
 
 ## Anki-Deck
 
-Das Deck `ankideck.apkg` enthält 25 Karten zu Definition, drei Darstellungsformen, Mitternachtsformel
+Das Deck `ankideck.apkg` enthält 27 Karten zu Definition, drei Darstellungsformen, Mitternachtsformel
 und Diskriminante, Umwandlungen, Aufstellen der Funktionsgleichung, Spezialfälle und typischen
 Anwendungen. Es importiert sauber als Unter-Deck unter
 `Mathe begreifbar :: Grundlagen :: 3.3 Quadratische Funktionen` und folgt dem gleichen Karten-Modell
@@ -46,6 +46,6 @@ Alle vier HTML-Druckseiten teilen sich das Stylesheet `../../print.css` (im Verz
 ## Inhaltsquellen
 
 Die Druckseiten basieren auf den Lehrmittel-Vorlagen für die Berufsmaturität. Die Lehrer-PDF-Vorlage
-mit den sechs Anwendungen der drei Darstellungsformen (Allgemeine Form, Scheitelform,
+mit den sechs Anwendungen der drei Darstellungsformen (Grundform, Scheitelform,
 Linearfaktorform — je 2 Anwendungen) ist als kompakte Tabelle in das Handout und in die Themenseite
 integriert.

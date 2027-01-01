@@ -53,6 +53,9 @@
   }
   .lin-mehr { margin-bottom: 2mm; }
   .lin-mehr .lin { height: 7mm; }
+  /* Diagramme: Achsenname mit Einheit rechts nicht abschneiden, Beschriftungen auf Geraden freistellen */
+  [data-diagram] svg { overflow: visible; }
+  [data-diagram] svg text[font-weight="700"] { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 </style>
 <script>
 MathJax = {
@@ -147,7 +150,7 @@ MathJax = {
       <span class="aufg-titel">Nullstellen berechnen</span>
       <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
-    <p>Berechne mit der Mitternachtsformel die Nullstellen von \( f(x) = x^2 - 5 \cdot x + 6 \).</p>
+    <p>Berechne mit der Mitternachtsformel die Nullstellen von \( f(x) = x^2 + 3 \cdot x - 18 \).</p>
     <div class="lin-mehr">
       <div class="lin"></div><div class="lin"></div><div class="lin"></div>
     </div>
@@ -222,7 +225,7 @@ MathJax = {
       <span class="aufg-titel">Aus Scheitel und einem Punkt</span>
       <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
-    <p>Eine Parabel hat den Scheitelpunkt \( S(2 \mid -3) \) und verläuft durch \( P(0 \mid 1) \).
+    <p>Eine Parabel hat den Scheitelpunkt \( S(-1 \mid 4) \) und verläuft durch \( P(1 \mid -2) \).
     Bestimme die Funktionsgleichung.</p>
     <div class="lin-mehr">
       <div class="lin"></div><div class="lin"></div><div class="lin"></div>
@@ -236,7 +239,7 @@ MathJax = {
       <span class="aufg-titel">Aus zwei Nullstellen und einem Punkt</span>
       <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
     </div>
-    <p>Eine Parabel hat die Nullstellen \( x_1 = -1 \), \( x_2 = 3 \) und verläuft durch \( P(1 \mid -8) \).
+    <p>Eine Parabel hat die Nullstellen \( x_1 = -4 \), \( x_2 = 2 \) und verläuft durch \( P(1 \mid 15) \).
     Bestimme die Funktionsgleichung in Grundform.</p>
     <div class="lin-mehr">
       <div class="lin"></div><div class="lin"></div><div class="lin"></div>
@@ -306,9 +309,9 @@ MathJax = {
 
   <div class="loes">
     <div class="loes-titel">✓ Lösung 4</div>
-    <p>\( a = 1,\; b = -5,\; c = 6 \).</p>
-    \[ x_{1,2} = \frac{5 \pm \sqrt{25 - 24}}{2} = \frac{5 \pm 1}{2} \]
-    <p>\( x_1 = 3 \), \( x_2 = 2 \)</p>
+    <p>\( a = 1,\; b = 3,\; c = -18 \).</p>
+    \[ x_{1,2} = \frac{-3 \pm \sqrt{9 + 72}}{2} = \frac{-3 \pm 9}{2} \]
+    <p>\( x_1 = 3 \), \( x_2 = -6 \)</p>
   </div>
 
   <div class="loes">
@@ -342,17 +345,17 @@ MathJax = {
 
   <div class="loes">
     <div class="loes-titel">✓ Lösung 9</div>
-    <p>Ansatz Scheitelform: \( f(x) = a \cdot (x - 2)^2 - 3 \).</p>
-    <p>Punkt \( P(0 \mid 1) \) einsetzen: \( 1 = a \cdot 4 - 3 \;\Longrightarrow\; a = 1 \).</p>
-    \[ f(x) = (x - 2)^2 - 3 \]
+    <p>Ansatz Scheitelform: \( f(x) = a \cdot (x + 1)^2 + 4 \).</p>
+    <p>Punkt \( P(1 \mid -2) \) einsetzen: \( -2 = a \cdot 4 + 4 \;\Longrightarrow\; a = -1.5 \).</p>
+    \[ f(x) = -1.5 \cdot (x + 1)^2 + 4 \]
   </div>
 
   <div class="loes">
     <div class="loes-titel">✓ Lösung 10</div>
-    <p>Ansatz Linearfaktorform: \( f(x) = a \cdot (x + 1)(x - 3) \).</p>
-    <p>Punkt \( P(1 \mid -8) \): \( -8 = a \cdot 2 \cdot (-2) = -4 \cdot a \;\Longrightarrow\; a = 2 \).</p>
-    <p>\( f(x) = 2 \cdot (x + 1)(x - 3) = 2 \cdot (x^2 - 2 \cdot x - 3) \)</p>
-    \[ f(x) = 2 \cdot x^2 - 4 \cdot x - 6 \]
+    <p>Ansatz Linearfaktorform: \( f(x) = a \cdot (x + 4)(x - 2) \).</p>
+    <p>Punkt \( P(1 \mid 15) \): \( 15 = a \cdot 5 \cdot (-1) = -5 \cdot a \;\Longrightarrow\; a = -3 \).</p>
+    <p>\( f(x) = -3 \cdot (x + 4)(x - 2) = -3 \cdot (x^2 + 2 \cdot x - 8) \)</p>
+    \[ f(x) = -3 \cdot x^2 - 6 \cdot x + 24 \]
   </div>
 
   <div class="loes">
@@ -405,8 +408,8 @@ window.TalsDiagrams = {
     ],
     points: [
       { x: 1,  y: 2,   label: 'S(1 | 2)',  color: '#1a4f8a', labelPos: 't' },
-      { x: -1, y: 0,   label: 'x₂ = −1',   color: '#b85a00', labelPos: 'l' },
-      { x: 3,  y: 0,   label: 'x₁ = 3',    color: '#b85a00', labelPos: 'r' },
+      { x: -1, y: 0,   label: 'x₂ = −1',   color: '#b85a00', labelPos: 't' },
+      { x: 3,  y: 0,   label: 'x₁ = 3',    color: '#b85a00', labelPos: 't' },
       { x: 0,  y: 1.5, label: 'y₀ = 1.5',  color: '#2d6a3e', labelPos: 'l' }
     ]
   },
@@ -427,7 +430,7 @@ window.TalsDiagrams = {
     points: [
       { x: 5,  y: 1.25, label: 'S(5 | 1.25)', color: '#a02828', labelPos: 't' },
       { x: 0,  y: 0,    label: '',            color: '#1a1a1a' },
-      { x: 10, y: 0,    label: '10 m',        color: '#1a1a1a', labelPos: 'r' }
+      { x: 10, y: 0,    label: '10 m',        color: '#1a1a1a', labelPos: 't' }
     ]
   }
 };

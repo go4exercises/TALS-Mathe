@@ -46,7 +46,7 @@ MathJax = {
   <!-- ─────────────────── 2. DREI DARSTELLUNGSFORMEN ─────────────────── -->
   <h2>2. Die drei Darstellungsformen</h2>
 
-  <p>Jede quadratische Funktion lässt sich in drei äquivalenten Formen schreiben — alle enthalten dieselbe Information, machen aber je eine andere geometrische Eigenschaft direkt sichtbar:</p>
+  <p>Jede quadratische Funktion lässt sich in der Grundform und in der Scheitelform schreiben, in der Linearfaktorform nur, wenn sie reelle Nullstellen hat. Alle Formen enthalten dieselbe Information, machen aber je eine andere Eigenschaft direkt sichtbar:</p>
 
   <table class="ftb-tabelle">
     <thead><tr><th>Form</th><th>Gleichung</th><th>Direkt ablesbar</th></tr></thead>
@@ -56,7 +56,7 @@ MathJax = {
           <td class="li">\(y\)-Achsenabschnitt: \( f(0) = c \)<br>Öffnung: Vorzeichen von \(a\)</td></tr>
       <tr><td class="li">Scheitelform</td>
           <td>\( f(x) = a (x - u)^2 + v \)</td>
-          <td class="li">Scheitelpunkt: \( S(u \mid v) \)<br>Streckung und Öffnung: \(a\)</td></tr>
+          <td class="li">Scheitelpunkt: \( S(u \mid v) \)<br>Symmetrieachse: \( x = u \)<br>Streckung und Öffnung: \(a\)</td></tr>
       <tr><td class="li">Linearfaktorform<br>(Produktform)</td>
           <td>\( f(x) = a (x - x_1)(x - x_2) \)</td>
           <td class="li">Nullstellen: \(x_1\) und \(x_2\)<br>(falls reelle Nullstellen existieren)</td></tr>
@@ -70,7 +70,7 @@ MathJax = {
       <tr><td>\( a &gt; 0 \)</td>           <td class="li">nach oben geöffnet</td></tr>
       <tr><td>\( a &lt; 0 \)</td>           <td class="li">nach unten geöffnet</td></tr>
       <tr><td>\( |a| &gt; 1 \)</td>         <td class="li">enger als die Normalparabel (gestreckt)</td></tr>
-      <tr><td>\( |a| &lt; 1 \)</td>         <td class="li">breiter als die Normalparabel (gestaucht)</td></tr>
+      <tr><td>\( 0 &lt; |a| &lt; 1 \)</td>   <td class="li">breiter als die Normalparabel (gestaucht)</td></tr>
       <tr><td>\( a = 1,\; b = c = 0 \)</td> <td class="li">Normalparabel \( y = x^2 \)</td></tr>
     </tbody>
   </table>
@@ -87,7 +87,7 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Symmetrieachse</div>
-    <p>Die Parabel ist symmetrisch zur senkrechten Geraden durch den Scheitelpunkt:</p>
+    <p>Die Parabel ist symmetrisch zur vertikalen Geraden durch den Scheitelpunkt:</p>
     \[ x = u = -\frac{b}{2a} \]
   </div>
 
@@ -112,9 +112,17 @@ MathJax = {
     <tbody>
       <tr><td>\( D &gt; 0 \)</td><td class="li">zwei verschiedene Nullstellen \(x_1, x_2\)</td><td class="li">Parabel schneidet die \(x\)-Achse</td><td>\( a (x - x_1)(x - x_2) \)</td></tr>
       <tr><td>\( D = 0 \)</td>   <td class="li">eine doppelte Nullstelle \(x_1\)</td>      <td class="li">Parabel berührt die \(x\)-Achse (Scheitel auf der Achse)</td><td>\( a (x - x_1)^2 \)</td></tr>
-      <tr><td>\( D &lt; 0 \)</td><td class="li">keine reelle Nullstelle</td>               <td class="li">Parabel berührt die \(x\)-Achse nicht</td><td class="li">existiert nicht in \( \mathbb{R} \)</td></tr>
+      <tr><td>\( D &lt; 0 \)</td><td class="li">keine reelle Nullstelle</td>               <td class="li">kein gemeinsamer Punkt mit der \(x\)-Achse</td><td class="li">existiert nicht in \( \mathbb{R} \)</td></tr>
     </tbody>
   </table>
+
+  <div class="block block-def">
+    <div class="block-titel">📘 Parabel und Gerade</div>
+    <p>Schnittpunkte von \( f(x) = a x^2 + b x + c \) und \( g(x) = m x + q \): gleichsetzen und alles auf eine Seite nehmen.</p>
+    \[ a x^2 + (b - m)\,x + (c - q) = 0 \]
+    <p>Die Diskriminante dieser Gleichung entscheidet: \( D &gt; 0 \) zwei Schnittpunkte, \( D = 0 \) die Gerade berührt die Parabel,
+    \( D &lt; 0 \) kein gemeinsamer Punkt. Ist eine Zahl so gesucht, dass die Gerade <strong>berührt</strong>: \( D = 0 \) setzen und nach dieser Zahl auflösen.</p>
+  </div>
 
   <!-- ─────────────────── 5. UMWANDELN ─────────────────── -->
   <h2>5. Umwandeln zwischen den Formen</h2>
@@ -123,20 +131,24 @@ MathJax = {
     <thead><tr><th>Von</th><th>Nach</th><th>Vorgehen</th></tr></thead>
     <tbody>
       <tr><td class="li">Grundform</td>  <td class="li">Scheitelform</td>
-          <td class="li">\( u = -\dfrac{b}{2a} \), \( v = c - \dfrac{b^2}{4a} \), \(a\) übernehmen</td></tr>
+          <td class="li">\( u = -\dfrac{b}{2a} \), \( v = f(u) = c - \dfrac{b^2}{4a} \), \(a\) übernehmen; oder \(a\) ausklammern und quadratisch ergänzen</td></tr>
       <tr><td class="li">Scheitelform</td>     <td class="li">Grundform</td>
           <td class="li">Klammer ausmultiplizieren</td></tr>
       <tr><td class="li">Grundform</td>  <td class="li">Linearfaktorform</td>
           <td class="li">Nullstellen \( x_{1,2} \) berechnen, \(a\) übernehmen</td></tr>
       <tr><td class="li">Linearfaktorform</td> <td class="li">Grundform</td>
           <td class="li">Klammern ausmultiplizieren</td></tr>
+      <tr><td class="li">Linearfaktorform</td> <td class="li">Scheitelform</td>
+          <td class="li">\( u = \dfrac{x_1 + x_2}{2} \), \( v = f(u) \), \(a\) übernehmen</td></tr>
+      <tr><td class="li">Scheitelform</td> <td class="li">Linearfaktorform</td>
+          <td class="li">\( a(x - u)^2 + v = 0 \) nach \(x\) auflösen, \(a\) übernehmen</td></tr>
     </tbody>
   </table>
 
   <!-- ─────────────────── 6. ANWENDUNGEN DER FORMEN ─────────────────── -->
   <h2>6. Anwendungen der Formen — Übersicht</h2>
 
-  <p>Jede Form hat zwei typische Einsatzgebiete: einmal zum <em>Zeichnen</em> einer gegebenen Funktion, einmal zum <em>Aufstellen</em> der Funktionsgleichung aus gegebenen Bedingungen.</p>
+  <p>Jede Form hat zwei typische Einsatzgebiete: einmal, um Eigenschaften der Parabel zu finden und sie zu <em>zeichnen</em>, einmal, um die Funktionsgleichung aus gegebenen Bedingungen <em>aufzustellen</em>.</p>
 
   <table class="ftb-tabelle">
     <thead>
@@ -151,7 +163,7 @@ MathJax = {
 
       <tr><td rowspan="2">Scheitelform<br>\( a(x-u)^2 + v \)</td>
           <td class="li">Parabel zeichnen / Transformation</td>
-          <td class="li">Ausgehend von der Normalparabel \( y = x^2 \) verschieben in \( S(u\mid v) \) und mit \(a\) strecken (\(|a|&gt;1\)) bzw. stauchen (\(|a|&lt;1\)); bei \(a&lt;0\) zusätzlich an der waagerechten Achse spiegeln.</td></tr>
+          <td class="li">Ausgehend von der Normalparabel \( y = x^2 \) zuerst mit \(|a|\) strecken (\(|a|&gt;1\)) bzw. stauchen (\(|a|&lt;1\)) und bei \(a&lt;0\) an der \(x\)-Achse spiegeln, danach den Scheitel nach \( S(u\mid v) \) verschieben.</td></tr>
       <tr><td class="li">Funktionsgleichung aus Scheitel und einem Punkt</td>
           <td class="li">Setze \(u\), \(v\) und die Koordinaten des zweiten Punktes in \( y = a(x-u)^2 + v \) ein und löse nach \(a\) auf.</td></tr>
 
@@ -172,7 +184,7 @@ MathJax = {
       <tr><td class="li">Normalparabel</td>           <td>\( f(x) = x^2 \)</td>            <td>\(a=1,\,b=0,\,c=0\)</td><td class="li">Scheitel im Ursprung</td></tr>
       <tr><td class="li">reine quadratische Fkt.</td> <td>\( f(x) = a x^2 + c \)</td>      <td>\(b = 0\)</td>           <td class="li">Symmetrieachse ist \(y\)-Achse, \( S(0 \mid c) \)</td></tr>
       <tr><td class="li">Scheitel auf \(x\)-Achse</td><td>\( f(x) = a(x-u)^2 \)</td>       <td>\(v = 0\)</td>           <td class="li">doppelte Nullstelle bei \(x_1 = u\)</td></tr>
-      <tr><td class="li">Scheitel im Ursprung</td>    <td>\( f(x) = a x^2 \)</td>          <td>\(b = c = 0\)</td>       <td class="li">verlängerte / gestauchte Normalparabel</td></tr>
+      <tr><td class="li">Scheitel im Ursprung</td>    <td>\( f(x) = a x^2 \)</td>          <td>\(b = c = 0\)</td>       <td class="li">gestreckte oder gestauchte Normalparabel, für \(a&lt;0\) gespiegelt</td></tr>
     </tbody>
   </table>
 
@@ -184,13 +196,25 @@ MathJax = {
   <table class="ftb-tabelle">
     <thead><tr><th>Sachverhalt</th><th>Modell</th><th>Bedeutung der Parameter</th></tr></thead>
     <tbody>
-      <tr><td class="li">Wurfparabel</td>            <td>\( h(x) = a(x-u)^2 + v \)</td>          <td class="li">\(S(u\mid v)\): höchster Punkt; Nullstellen: Auftreffpunkte</td></tr>
-      <tr><td class="li">freier Fall (s-t)</td>      <td>\( s(t) = \tfrac{1}{2} g\, t^2 + s_0 \)</td><td class="li">\(g\): Erdbeschleunigung, \(s_0\): Starthöhe</td></tr>
+      <tr><td class="li">Wurfparabel</td>            <td>\( h(x) = a(x-u)^2 + v \)</td>          <td class="li">\(S(u\mid v)\): höchster Punkt; Auftreffpunkt: Nullstelle nach dem Abwurf</td></tr>
+      <tr><td class="li">freier Fall</td>      <td>\( h(t) = h_0 - \tfrac{1}{2} g\, t^2 \)</td><td class="li">\(g\): Erdbeschleunigung, \(h_0\): Starthöhe</td></tr>
       <tr><td class="li">Bremsweg</td>               <td>\( s_B(v) = \dfrac{v^2}{2 a_B} \)</td>  <td class="li">\(a_B\): Bremsverzögerung; Faustformel: \(s_B \approx v^2/100\) (\(v\) in km/h)</td></tr>
-      <tr><td class="li">Brückenbogen / Kabel</td>   <td>\( h(x) = a x (x - L) \)</td>           <td class="li">\(L\): Spannweite, \(a&lt;0\) bei nach unten hängendem Bogen</td></tr>
-      <tr><td class="li">Umsatz / Gewinn</td>        <td>\( U(x) = (p_0 + x)(n_0 - k\, x) \)</td><td class="li">Preis\(\cdot\)Menge — Maximum am Scheitelpunkt</td></tr>
+      <tr><td class="li">Brückenbogen / Kabel</td>   <td>\( h(x) = a x (x - L) \)</td>           <td class="li">\(L\): Spannweite; Bogen: \(a&lt;0\), durchhängendes Kabel: \(a&gt;0\)</td></tr>
+      <tr><td class="li">Umsatz / Gewinn</td>        <td>\( U(x) = (p_0 + x)(n_0 - k\, x) \)</td><td class="li">Preis mal Menge, \(x\): Preiserhöhung; Maximum am Scheitelpunkt</td></tr>
     </tbody>
   </table>
+
+  <div class="block block-def">
+    <div class="block-titel">📘 Extremwertaufgaben in fünf Schritten</div>
+    <ol style="margin:1mm 0 1mm 6mm">
+      <li><strong>Zielgrösse:</strong> Was soll am grössten oder am kleinsten werden? Formel aufschreiben.</li>
+      <li><strong>Nebenbedingung:</strong> Was ist fest vorgegeben? Nach einer Variablen auflösen.</li>
+      <li><strong>Zielfunktion:</strong> einsetzen, bis nur noch eine Variable vorkommt; Definitionsmenge angeben.</li>
+      <li><strong>Scheitel</strong> bestimmen: für \( a &lt; 0 \) ein Maximum, für \( a &gt; 0 \) ein Minimum.</li>
+      <li><strong>Kontrolle:</strong> Liegt \(u\) in der Definitionsmenge? Wenn nicht, liegt der gesuchte Wert am Rand. Antwort mit Einheit.</li>
+    </ol>
+    <p>Grösster vertikaler Abstand zweier Graphen: Zielfunktion ist die Differenz \( d(x) = g(x) - f(x) \), der obere Graph zuerst.</p>
+  </div>
 
   <div class="block block-fehler">
     <div class="block-titel">⚠ Achsen mit Einheit beschriften</div>
@@ -213,7 +237,8 @@ MathJax = {
 
   <div class="merksatz">
     Der Graph einer quadratischen Funktion \( f(x) = a x^2 + b x + c \) ist stets eine <strong>Parabel</strong>.
-    Drei Punkte (oder Scheitelpunkt + ein Punkt, oder beide Nullstellen + ein Punkt) genügen, um sie eindeutig zu bestimmen.
+    Eindeutig bestimmt ist sie durch drei Punkte mit verschiedenen \(x\)-Werten, die nicht auf einer Geraden liegen,
+    durch den Scheitelpunkt und einen weiteren Punkt oder durch zwei Nullstellen und einen Punkt ausserhalb der \(x\)-Achse.
   </div>
 
   <footer class="doc-fuss">
