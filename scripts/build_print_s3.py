@@ -144,14 +144,14 @@ A_HANDOUT = r'''
 
   <div class="block block-def">
     <div class="block-titel">📘 Potenzfunktion</div>
-    <p>Eine Funktion \( f : \mathbb{R} \longrightarrow \mathbb{R} \) mit einer Gleichung der Form</p>
+    <p>Eine <strong>Potenzfunktion</strong> hat eine Gleichung der Form</p>
     \[ y = f(x) = a \cdot x^n, \qquad n \in \mathbb{Z} \setminus \{0\},\quad a \in \mathbb{R} \setminus \{0\} \]
-    <p>heisst <strong>Potenzfunktion</strong>.</p>
+    <p>Definitionsmenge: \(D = \mathbb{R}\) für \(n > 0\), \(D = \mathbb{R} \setminus \{0\}\) für \(n < 0\).</p>
   </div>
 
-  <p><strong>Spezialfälle des Exponenten:</strong> \(n = 0\) ergäbe die konstante Funktion \(y = 1\) —
-  sie zählt <strong>nicht</strong> zu den Potenzfunktionen. \(n = 1\) ergibt die lineare Funktion
-  \(y = x\) — sie zählt dazu.</p>
+  <p><strong>Spezialfälle:</strong> \(n = 0\) gäbe die konstante Funktion \(y = a\). Sie zählt
+  <strong>nicht</strong> zu den Potenzfunktionen. \(n = 1\) gibt die lineare Funktion \(y = a \cdot x\). Sie zählt dazu.</p>
+  <p><strong>Vervielfachen:</strong> Wird \(x\) mit \(k \neq 0\) multipliziert, so wird \(y\) mit \(k^n\) multipliziert.</p>
 
   <h2>2. Gerade und ungerade Funktionen</h2>
   <table class="ftb-tabelle">
@@ -161,68 +161,73 @@ A_HANDOUT = r'''
       <tr><td class="li">ungerade Funktion</td><td>\( f(-x) = -f(x) \)</td><td class="li">Punktsymmetrie zum Ursprung</td></tr>
     </tbody>
   </table>
-  <p>Bei Potenzfunktionen entscheidet die <strong>Parität des Exponenten</strong>: gerades \(n\) →
-  gerade Funktion, ungerades \(n\) → ungerade Funktion.</p>
+  <p>Bei Potenzfunktionen entscheidet der Exponent: \(n\) gerade → gerade Funktion,
+  \(n\) ungerade → ungerade Funktion.</p>
 
-  <h2>3. Parabeln n-ter Ordnung (\(n \in \mathbb{N}^*\))</h2>
+  <h2>3. Parabeln n-ter Ordnung (\(n > 0\))</h2>
+  <p>Die Tabelle gilt für \(a = 1\), mit \(k \in \mathbb{N}^*\).</p>
   <table class="ftb-tabelle">
-    <thead><tr><th>Eigenschaften</th><th>\( y = x^{2n-1} \) (ungerade)</th><th>\( y = x^{2n} \) (gerade)</th></tr></thead>
+    <thead><tr><th>Eigenschaften</th><th>\( y = x^{2k-1} \) (Exponent ungerade)</th><th>\( y = x^{2k} \) (Exponent gerade)</th></tr></thead>
     <tbody>
       <tr><td class="li">Definitionsmenge</td><td>\( D = \mathbb{R} \)</td><td>\( D = \mathbb{R} \)</td></tr>
       <tr><td class="li">Wertemenge</td><td>\( W = \mathbb{R} \)</td><td>\( W = \mathbb{R}_0^+ \)</td></tr>
       <tr><td class="li">Gemeinsame Punkte</td><td>\( (0 \mid 0),\, (1 \mid 1),\, (-1 \mid -1) \)</td><td>\( (0 \mid 0),\, (1 \mid 1),\, (-1 \mid 1) \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>\( x_0 = 0 \)</td><td>\( x_0 = 0 \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td class="li">punktsymmetrisch (ungerade)</td><td class="li">achsensymmetrisch (gerade)</td></tr>
+      <tr><td class="li">Nullstelle</td><td>\( x_0 = 0 \)</td><td>\( x_0 = 0 \)</td></tr>
+      <tr><td class="li">Symmetrie</td><td class="li">punktsymmetrisch zum Ursprung</td><td class="li">achsensymmetrisch zur \(y\)-Achse</td></tr>
     </tbody>
   </table>
-  <p>Der Punkt \( S = (0 \mid 0) \) heisst bei ungeraden Exponenten (\(n \geq 3\)) <strong>Terrassenpunkt</strong>,
-  bei geraden Exponenten <strong>Flachpunkt</strong>.</p>
+  <p>Ab \(n = 3\) verläuft die Kurve beim Ursprung besonders flach: <strong>Terrassenpunkt</strong> bei ungeradem
+  \(n\), <strong>Flachpunkt</strong> bei geradem \(n\).</p>
 
-  <h2>4. Hyperbeln n-ter Ordnung (\(n \in \mathbb{Z}^-\))</h2>
-  <p>Schreibweise als Bruch: \( y = x^{-n} = \dfrac{1}{x^n} \) mit \( n \in \mathbb{N}^* \).</p>
+  <h2>4. Hyperbeln (\(n < 0\))</h2>
+  <p>Die Ordnung ist \(p = |n|\). Schreibweise als Bruch: \( y = x^{-p} = \dfrac{1}{x^p} \) mit \( p \in \mathbb{N}^* \).</p>
   <table class="ftb-tabelle">
-    <thead><tr><th>Eigenschaften</th><th>\( y = \dfrac{1}{x^{2n-1}} \) (ungerade)</th><th>\( y = \dfrac{1}{x^{2n}} \) (gerade)</th></tr></thead>
+    <thead><tr><th>Eigenschaften</th><th>\( y = \dfrac{1}{x^{2k-1}} \) (Exponent ungerade)</th><th>\( y = \dfrac{1}{x^{2k}} \) (Exponent gerade)</th></tr></thead>
     <tbody>
       <tr><td class="li">Definitionsmenge</td><td>\( D = \mathbb{R} \setminus \{0\} \)</td><td>\( D = \mathbb{R} \setminus \{0\} \)</td></tr>
       <tr><td class="li">Wertemenge</td><td>\( W = \mathbb{R} \setminus \{0\} \)</td><td>\( W = \mathbb{R}^+ \)</td></tr>
       <tr><td class="li">Gemeinsame Punkte</td><td>\( (1 \mid 1),\, (-1 \mid -1) \)</td><td>\( (1 \mid 1),\, (-1 \mid 1) \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>—</td><td>—</td></tr>
-      <tr><td class="li">Asymptoten</td><td>\( x = 0;\; y = 0 \)</td><td>\( x = 0;\; y = 0 \)</td></tr>
+      <tr><td class="li">Nullstellen</td><td class="li">keine</td><td class="li">keine</td></tr>
+      <tr><td class="li">Symmetrie</td><td class="li">punktsymmetrisch zum Ursprung</td><td class="li">achsensymmetrisch zur \(y\)-Achse</td></tr>
+      <tr><td class="li">Asymptoten</td><td>\( x = 0 \) und \( y = 0 \)</td><td>\( x = 0 \) und \( y = 0 \)</td></tr>
     </tbody>
   </table>
 
   <h2>5. Asymptoten</h2>
   <div class="block block-def">
-    <div class="block-titel">📘 Horizontale Asymptote</div>
-    <p>Eine Gerade, an die sich der Graph mit wachsender Entfernung vom Ursprung <strong>in
-    \(x\)-Richtung</strong> immer mehr annähert, ohne sie zu schneiden.</p>
-  </div>
-  <div class="block block-def">
-    <div class="block-titel">📘 Vertikale Asymptote</div>
-    <p>Eine Gerade, an die sich der Graph mit wachsender Entfernung vom Ursprung <strong>in
-    \(y\)-Richtung</strong> immer mehr annähert, ohne sie zu schneiden. Die Definitionslücke \(x_0\)
-    heisst <strong>Polstelle</strong> (Pol), die Gerade \( x = x_0 \) <strong>Polgerade</strong>.</p>
+    <div class="block-titel">📘 Asymptoten</div>
+    <p><strong>Horizontale Asymptote</strong> \(y = v\): Der Abstand zwischen Graph und Gerade geht gegen null, wenn man weit
+    nach rechts oder weit nach links geht. In der Mitte dürfen manche Graphen die Gerade schneiden.</p>
+    <p><strong>Vertikale Asymptote</strong> \(x = u\): \(|f(x)|\) wächst über alle Grenzen, wenn sich \(x\) der Stelle \(u\) nähert.
+    Die Definitionslücke \(u\) heisst <strong>Polstelle</strong>, die Gerade <strong>Polgerade</strong>. Der Graph schneidet sie nie.</p>
   </div>
 
   <h2>6. Transformationen</h2>
-  <p>Ausgangsfunktion \( y = x^n \), Bildfunktion \( y = a \cdot (x-u)^n + v \):</p>
+  <p>Ausgangsfunktion \( y = x^n \), Bildfunktion \( y = a \cdot (x-u)^n + v \). Zuerst wirkt \(a\), dann verschieben \(u\) und \(v\):</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
-      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung (nach rechts für \(u > 0\))</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung (nach oben für \(v > 0\))</td></tr>
       <tr><td>\(|a|\)</td><td class="li">Streckung (\(|a| > 1\)) bzw. Stauchung (\(|a| < 1\)) in \(y\)-Richtung</td></tr>
       <tr><td>\(a < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
+      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung (nach rechts für \(u > 0\))</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung (nach oben für \(v > 0\))</td></tr>
     </tbody>
   </table>
-  <p>Bei verschobenen Hyperbeln wandern die Asymptoten mit: Polgerade \( x = u \), horizontale
-  Asymptote \( y = v \).</p>
+  <p>Bei Hyperbeln wandern die Asymptoten mit: Polgerade \( x = u \), horizontale Asymptote \( y = v \).</p>
+
+  <h2>7. Gleichung bestimmen</h2>
+  <ul>
+    <li><strong>Aus zwei Punkten</strong> (\(y = a \cdot x^n\)): beide Punkte einsetzen, die Gleichungen dividieren,
+    \(n\) bestimmen, dann \(a\).</li>
+    <li><strong>Aus dem Graphen</strong> (\(y = a \cdot (x-u)^n + v\)): \(u\) und \(v\) an den Asymptoten bzw. am Scheitel, Flach- oder
+    Terrassenpunkt ablesen, dann Punkte einsetzen. Bei \(x = u + 1\) ist \(y = a + v\).</li>
+  </ul>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Der Exponent \(n\) bestimmt die <strong>Grundform</strong> (Parabel für \(n > 0\), Hyperbel für
-    \(n < 0\)), seine <strong>Parität</strong> die Symmetrie. Die Parameter \(a\), \(u\), \(v\)
-    strecken, spiegeln und verschieben die Grundform.</p>
+    <p>Das Vorzeichen von \(n\) bestimmt den <strong>Typ</strong> (Parabel für \(n > 0\), Hyperbel für
+    \(n < 0\)), gerade oder ungerade bestimmt die Symmetrie. Die Parameter \(a\), \(u\), \(v\)
+    strecken, spiegeln und verschieben den Graphen.</p>
   </div>
 '''
 
@@ -233,28 +238,28 @@ A_FORMELAUSZUG = r'''
       <tr><td class="li" style="width:35%">Potenzfunktion</td>
           <td>\( y = f(x) = a \cdot x^n, \quad n \in \mathbb{Z} \setminus \{0\},\; a \in \mathbb{R} \setminus \{0\} \)</td></tr>
       <tr><td class="li">Bruch-Schreibweise</td>
-          <td>\( x^{-n} = \dfrac{1}{x^n} \quad (n \in \mathbb{N}^*) \)</td></tr>
+          <td>\( x^{-p} = \dfrac{1}{x^p} \quad (p \in \mathbb{N}^*) \)</td></tr>
     </tbody>
   </table>
 
-  <h2>2. Die vier Grundtypen</h2>
+  <h2>2. Die vier Grundtypen (\(a = 1\), \(k \in \mathbb{N}^*\))</h2>
   <table class="ftb-tabelle">
-    <thead><tr><th></th><th>\( x^{2n} \)</th><th>\( x^{2n-1} \)</th><th>\( x^{-2n} \)</th><th>\( x^{-(2n-1)} \)</th></tr></thead>
+    <thead><tr><th></th><th>\( x^{2k} \)</th><th>\( x^{2k-1} \)</th><th>\( x^{-2k} \)</th><th>\( x^{-(2k-1)} \)</th></tr></thead>
     <tbody>
       <tr><td class="li">Graph</td><td class="li">Parabel</td><td class="li">Parabel</td><td class="li">Hyperbel</td><td class="li">Hyperbel</td></tr>
       <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td></tr>
       <tr><td class="li">\(W\)</td><td>\( \mathbb{R}_0^+ \)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R} \setminus \{0\} \)</td></tr>
       <tr><td class="li">Symmetrie</td><td class="li">Achse</td><td class="li">Punkt</td><td class="li">Achse</td><td class="li">Punkt</td></tr>
-      <tr><td class="li">Nullstelle</td><td>\( x_0 = 0 \)</td><td>\( x_0 = 0 \)</td><td>—</td><td>—</td></tr>
-      <tr><td class="li">Asymptoten</td><td>—</td><td>—</td><td>\( x = 0,\; y = 0 \)</td><td>\( x = 0,\; y = 0 \)</td></tr>
+      <tr><td class="li">Nullstelle</td><td>\( x_0 = 0 \)</td><td>\( x_0 = 0 \)</td><td class="li">keine</td><td class="li">keine</td></tr>
+      <tr><td class="li">Asymptoten</td><td class="li">keine</td><td class="li">keine</td><td>\( x = 0,\; y = 0 \)</td><td>\( x = 0,\; y = 0 \)</td></tr>
     </tbody>
   </table>
 
   <h2>3. Symmetrie</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">gerade Funktion</td><td>\( f(-x) = f(x) \) — Achsensymmetrie zur \(y\)-Achse</td></tr>
-      <tr><td class="li">ungerade Funktion</td><td>\( f(-x) = -f(x) \) — Punktsymmetrie zum Ursprung</td></tr>
+      <tr><td class="li" style="width:35%">gerade Funktion</td><td>\( f(-x) = f(x) \): Achsensymmetrie zur \(y\)-Achse</td></tr>
+      <tr><td class="li">ungerade Funktion</td><td>\( f(-x) = -f(x) \): Punktsymmetrie zum Ursprung</td></tr>
     </tbody>
   </table>
 
@@ -262,20 +267,21 @@ A_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot (x-u)^n + v \)</td></tr>
-      <tr><td class="li">Verschiebung</td><td>\(u\) in \(x\)-, \(v\) in \(y\)-Richtung</td></tr>
       <tr><td class="li">Streckung / Spiegelung</td><td>\(|a|\) in \(y\)-Richtung; \(a < 0\): Spiegelung an \(x\)-Achse</td></tr>
+      <tr><td class="li">Verschiebung (danach)</td><td>\(u\) in \(x\)-, \(v\) in \(y\)-Richtung</td></tr>
       <tr><td class="li">Asymptoten (Hyperbel)</td><td>Polgerade \( x = u \), horizontale Asymptote \( y = v \)</td></tr>
     </tbody>
   </table>
 
-  <h2>5. Nullstellen von \( a(x-u)^n + v = 0 \)</h2>
+  <h2>5. Nullstellen von \( y = a(x-u)^n + v \) für \(n > 0\)</h2>
   \[ (x-u)^n = -\frac{v}{a} \]
   <table class="ftb-tabelle">
     <thead><tr><th>Exponent</th><th>rechte Seite</th><th>Lösungen</th></tr></thead>
     <tbody>
       <tr><td class="li">\(n\) gerade</td><td>\( > 0 \)</td><td>\( x = u \pm \sqrt[n]{-v/a} \) (zwei)</td></tr>
+      <tr><td class="li">\(n\) gerade</td><td>\( = 0 \)</td><td>\( x = u \) (eine)</td></tr>
       <tr><td class="li">\(n\) gerade</td><td>\( < 0 \)</td><td class="li">keine Lösung</td></tr>
-      <tr><td class="li">\(n\) ungerade</td><td class="li">beliebig</td><td>\( x = u + \sqrt[n]{-v/a} \) (genau eine)</td></tr>
+      <tr><td class="li">\(n\) ungerade</td><td class="li">beliebig</td><td class="li">genau eine; bei negativer rechter Seite Wurzel aus dem Betrag mit Minus</td></tr>
     </tbody>
   </table>
 
@@ -284,13 +290,100 @@ A_FORMELAUSZUG = r'''
     <thead><tr><th>Gegeben</th><th>Vorgehen</th></tr></thead>
     <tbody>
       <tr><td class="li">\( y = x^n \) durch \( P(x_1 \mid y_1) \)</td>
-          <td class="li">\(n\) aus \( x_1^n = y_1 \) ablesen (Vorzeichen beachtet die Parität)</td></tr>
+          <td class="li">\(n\) aus \( x_1^n = y_1 \) bestimmen (bei negativem \(x_1\) zeigt das Vorzeichen von \(y_1\), ob \(n\) gerade ist)</td></tr>
       <tr><td class="li">\( y = a \cdot x^n \) durch \(P\) und \(Q\)</td>
           <td class="li">beide Punkte einsetzen, Gleichungen dividieren → \(n\), dann \(a\)</td></tr>
     </tbody>
   </table>
 '''
 
+# Mehr Schreibplatz für Aufgaben mit Rechenweg
+A_LINS6 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 6 + '</div>'
+A_LINS9 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 9 + '</div>'
+
+# Graph zu Aufgabe 13 (y = -2/(x-1) + 1) und leeres Raster zur Serie 2 (d)
+A_BILD_13 = r'''    <svg viewBox="0 0 118 118" style="display:block;width:62mm;margin:2mm auto" role="img" aria-label="Graph einer verschobenen Hyperbel mit gestrichelten Asymptoten">
+      <line x1="4" y1="114" x2="4" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="114" x2="114" y2="114" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="15" y1="114" x2="15" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="103" x2="114" y2="103" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="26" y1="114" x2="26" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="92" x2="114" y2="92" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="37" y1="114" x2="37" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="81" x2="114" y2="81" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="48" y1="114" x2="48" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="70" x2="114" y2="70" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="59" y1="114" x2="59" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="59" x2="114" y2="59" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="70" y1="114" x2="70" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="48" x2="114" y2="48" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="81" y1="114" x2="81" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="37" x2="114" y2="37" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="92" y1="114" x2="92" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="26" x2="114" y2="26" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="103" y1="114" x2="103" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="15" x2="114" y2="15" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="114" y1="114" x2="114" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="4" x2="114" y2="4" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="4" y1="59" x2="114" y2="59" stroke="#374151" stroke-width="0.8"/>
+      <line x1="59" y1="114" x2="59" y2="4" stroke="#374151" stroke-width="0.8"/>
+      <line x1="70" y1="114" x2="70" y2="4" stroke="#5b2d8e" stroke-width="0.7" stroke-dasharray="3 2"/>
+      <line x1="4" y1="48" x2="114" y2="48" stroke="#5b2d8e" stroke-width="0.7" stroke-dasharray="3 2"/>
+      <polyline points="4.0,44.3 18.2,43.3 27.4,42.3 33.8,41.3 38.6,40.3 42.2,39.3 45.1,38.3 47.4,37.3 49.4,36.3 51.0,35.3 52.4,34.2 53.6,33.2 54.7,32.2 55.6,31.2 56.4,30.2 57.1,29.2 57.8,28.2 58.4,27.2 58.9,26.2 59.4,25.2 59.8,24.2 60.3,23.2 60.6,22.1 61.0,21.1 61.3,20.1 61.6,19.1 61.9,18.1 62.2,17.1 62.4,16.1 62.6,15.1 62.9,14.1 63.1,13.1 63.3,12.1 63.4,11.1 63.6,10.1 63.8,9.0 63.9,8.0 64.1,7.0 64.2,6.0 64.4,5.0 64.5,4.0" fill="none" stroke="#1a4f8a" stroke-width="1.3"/>
+      <polyline points="73.7,114.0 73.8,112.5 73.8,111.0 73.9,109.5 74.0,108.0 74.1,106.4 74.3,104.9 74.4,103.4 74.5,101.9 74.6,100.4 74.8,98.9 74.9,97.4 75.1,95.9 75.2,94.3 75.4,92.8 75.6,91.3 75.8,89.8 76.0,88.3 76.2,86.8 76.5,85.3 76.8,83.8 77.1,82.2 77.4,80.7 77.8,79.2 78.1,77.7 78.6,76.2 79.1,74.7 79.6,73.2 80.2,71.7 80.9,70.1 81.7,68.6 82.7,67.1 83.8,65.6 85.0,64.1 86.6,62.6 88.5,61.1 91.0,59.6 94.1,58.0 98.4,56.5 104.5,55.0 114.0,53.5" fill="none" stroke="#1a4f8a" stroke-width="1.3"/>
+      <text x="15" y="66" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#374151">−4</text>
+      <text x="56" y="105" text-anchor="end" font-family="sans-serif" font-size="6" fill="#374151">−4</text>
+      <text x="37" y="66" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#374151">−2</text>
+      <text x="56" y="83" text-anchor="end" font-family="sans-serif" font-size="6" fill="#374151">−2</text>
+      <text x="81" y="66" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#374151">2</text>
+      <text x="56" y="39" text-anchor="end" font-family="sans-serif" font-size="6" fill="#374151">2</text>
+      <text x="103" y="66" text-anchor="middle" font-family="sans-serif" font-size="6" fill="#374151">4</text>
+      <text x="56" y="17" text-anchor="end" font-family="sans-serif" font-size="6" fill="#374151">4</text>
+      <text x="112" y="66" text-anchor="end" font-family="sans-serif" font-size="6" fill="#374151">x</text>
+      <text x="56" y="10" text-anchor="end" font-family="sans-serif" font-size="6" fill="#374151">y</text>
+    </svg>
+'''
+
+A_RASTER = r'''    <svg viewBox="0 0 160 104" style="display:block;width:82mm;margin:2mm auto" role="img" aria-label="Leeres Raster, d von 0 bis 0.8 m, F von 0 bis 1200 N">
+      <line x1="24" y1="94" x2="24" y2="10" stroke="#374151" stroke-width="0.8"/>
+      <line x1="38" y1="94" x2="38" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="52" y1="94" x2="52" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="66" y1="94" x2="66" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="80" y1="94" x2="80" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="94" y1="94" x2="94" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="108" y1="94" x2="108" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="122" y1="94" x2="122" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="136" y1="94" x2="136" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="94" x2="136" y2="94" stroke="#374151" stroke-width="0.8"/>
+      <line x1="24" y1="87" x2="136" y2="87" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="80" x2="136" y2="80" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="73" x2="136" y2="73" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="66" x2="136" y2="66" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="59" x2="136" y2="59" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="52" x2="136" y2="52" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="45" x2="136" y2="45" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="38" x2="136" y2="38" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="31" x2="136" y2="31" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="24" x2="136" y2="24" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="17" x2="136" y2="17" stroke="#d8dce3" stroke-width="0.4"/>
+      <line x1="24" y1="10" x2="136" y2="10" stroke="#d8dce3" stroke-width="0.4"/>
+      <text x="24" y="101" text-anchor="middle" font-family="sans-serif" font-size="5" fill="#374151">0</text>
+      <text x="52" y="101" text-anchor="middle" font-family="sans-serif" font-size="5" fill="#374151">0.2</text>
+      <text x="80" y="101" text-anchor="middle" font-family="sans-serif" font-size="5" fill="#374151">0.4</text>
+      <text x="108" y="101" text-anchor="middle" font-family="sans-serif" font-size="5" fill="#374151">0.6</text>
+      <text x="136" y="101" text-anchor="middle" font-family="sans-serif" font-size="5" fill="#374151">0.8</text>
+      <text x="21" y="82" text-anchor="end" font-family="sans-serif" font-size="5" fill="#374151">200</text>
+      <text x="21" y="68" text-anchor="end" font-family="sans-serif" font-size="5" fill="#374151">400</text>
+      <text x="21" y="54" text-anchor="end" font-family="sans-serif" font-size="5" fill="#374151">600</text>
+      <text x="21" y="40" text-anchor="end" font-family="sans-serif" font-size="5" fill="#374151">800</text>
+      <text x="21" y="26" text-anchor="end" font-family="sans-serif" font-size="5" fill="#374151">1000</text>
+      <text x="21" y="12" text-anchor="end" font-family="sans-serif" font-size="5" fill="#374151">1200</text>
+      <text x="140" y="96" font-family="sans-serif" font-size="5" fill="#374151">d [m]</text>
+      <text x="24" y="6" text-anchor="middle" font-family="sans-serif" font-size="5" fill="#374151">F [N]</text>
+    </svg>
+'''
+
+# gemeinsame Anleitung, nicht für eine einzelne Seite ändern (dafür eine eigene Konstante)
 A_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
     <div class="block-titel">📘 Anleitung</div>
     <p>12 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
@@ -299,32 +392,38 @@ A_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
   </div>
 '''
 
+A_TDS_INTRO_32A = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>13 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung
+    Promath, kein Taschenrechner. <strong>Zeitvorgabe:</strong> ca. 50 Minuten.</p>
+  </div>
+'''
+
 A_TDS = (
-    A_TDS_INTRO
+    A_TDS_INTRO_32A
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
     + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
     <div class="lueckentext">
       Eine Potenzfunktion hat die Form \( f(x) = \) <span class="lueck"></span>
       &nbsp;mit&nbsp; \( n \in \) <span class="lueck"></span> &nbsp;und&nbsp; \( a \in \mathbb{R} \setminus \{0\} \).<br>
-      Für \( n > 0 \) heisst der Graph <span class="lueck"></span> n-ter Ordnung,<br>
-      für \( n < 0 \) <span class="lueck"></span> n-ter Ordnung.
+      Für \( n > 0 \) heisst der Graph <span class="lueck"></span>, für \( n < 0 \) <span class="lueck"></span>.
     </div>''')
     + aufg(2, 'Potenzfunktionen erkennen', 1, r'''    <p>Welche der folgenden Funktionen sind Potenzfunktionen? Kreuze an und begründe kurz:</p>
-    <p>(a) \( f(x) = 3 \cdot x^4 \) &nbsp;&nbsp; (b) \( g(x) = 2^x \) &nbsp;&nbsp;
-       (c) \( h(x) = \dfrac{5}{x^2} \) &nbsp;&nbsp; (d) \( k(x) = x^2 + x \)</p>
-''' + LINS)
+    <p>☐ (a) \( f(x) = 3 \cdot x^4 \) &nbsp;&nbsp; ☐ (b) \( g(x) = 2^x \) &nbsp;&nbsp;
+       ☐ (c) \( h(x) = \dfrac{5}{x^2} \) &nbsp;&nbsp; ☐ (d) \( k(x) = x^2 + x \)</p>
+''' + LINS4)
     + aufg(3, 'Symmetrie bestimmen', 1, r'''    <p>Gerade oder ungerade? Gib jeweils die Symmetrie des Graphen an:</p>
     <p>(a) \( y = x^6 \) &nbsp;&nbsp; (b) \( y = x^7 \) &nbsp;&nbsp;
        (c) \( y = \dfrac{2}{x^3} \) &nbsp;&nbsp; (d) \( y = \dfrac{1}{2 x^4} \)</p>
-''' + LINS)
+''' + LINS4)
     + '  <div class="gruppe-titel">Eigenschaften</div>\n'
     + aufg(4, 'Definitions- und Wertemenge', 2, r'''    <p>Gib \(D\) und \(W\) an:</p>
-    <p>(a) \( y = x^4 \) &nbsp;&nbsp;&nbsp; (b) \( y = \dfrac{1}{x^2} \)</p>
+    <p>(a) \( y = x^4 \) &nbsp;&nbsp;&nbsp; (b) \( y = \dfrac{1}{x^2} \) &nbsp;&nbsp;&nbsp; (c) \( y = -x^6 + 2 \)</p>
 ''' + LINS)
-    + aufg(5, 'Gemeinsame Punkte', 1, r'''    <p>Durch welche drei Punkte verlaufen <em>alle</em> Parabeln mit geradem Exponenten
-    \( y = x^{2n} \)?</p>
+    + aufg(5, 'Gemeinsame Punkte', 1, r'''    <p>Durch welche drei Punkte verlaufen <em>alle</em> Graphen von \( y = x^n \) mit geradem \( n > 0 \)?</p>
 ''' + LINS)
-    + aufg(6, 'Funktionswerte', 1, r'''    <p>Berechne ohne Taschenrechner:</p>
+    + aufg(6, 'Funktionswerte', 1, r'''    <p>Berechne:</p>
     <p>(a) \( f(x) = 2 x^3 \): \( f(-2) = \,? \) &nbsp;&nbsp;&nbsp;
        (b) \( g(x) = x^{-2} \): \( g(0.5) = \,? \)</p>
 ''' + LINS)
@@ -332,130 +431,141 @@ A_TDS = (
     + aufg(7, 'Verschiebung', 2, r'''    <p>Der Graph von \( y = x^3 \) wird um \(2\) Einheiten nach links und \(5\) Einheiten nach oben
     verschoben. Gib die Gleichung der Bildfunktion an.</p>
 ''' + LINS)
-    + aufg(8, 'Asymptoten', 2, r'''    <p>Bestimme Polgerade und horizontale Asymptote von \( y = \dfrac{2}{x-3} + 1 \).</p>
+    + aufg(8, 'Asymptoten', 2, r'''    <p>Bestimme Polgerade, horizontale Asymptote und Nullstelle von \( y = \dfrac{2}{x-3} + 1 \).</p>
+''' + LINS4)
+    + aufg(9, 'Nullstellen', 2, r'''    <p>Bestimme alle Nullstellen:</p>
+    <p>(a) \( f(x) = 2(x+1)^4 - 32 \) &nbsp;&nbsp;&nbsp; (b) \( g(x) = (x-2)^3 + 27 \)</p>
+''' + A_LINS6)
+    + '  <div class="gruppe-titel">Gleichung bestimmen und nachweisen</div>\n'
+    + aufg(10, 'Exponent aus Punkt', 2, r'''    <p>Die Potenzfunktion \( y = x^n \) geht durch \( P(3 \mid \tfrac{1}{81}) \). Bestimme \(n\).</p>
 ''' + LINS)
-    + aufg(9, 'Nullstelle', 2, r'''    <p>Bestimme die Nullstelle von \( f(x) = (x-2)^3 + 8 \).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Parameter bestimmen</div>\n'
-    + aufg(10, 'Exponent aus Punkt', 2, r'''    <p>Die Potenzfunktion \( y = x^n \) geht durch \( P(2 \mid 32) \). Bestimme \(n\).</p>
-''' + LINS)
-    + aufg(11, 'Koeffizient und Exponent', 3, r'''    <p>Die Potenzfunktion \( y = a \cdot x^n \) geht durch \( P(1 \mid 3) \) und \( Q(2 \mid 48) \).
+    + aufg(11, 'Koeffizient und Exponent', 3, r'''    <p>Die Potenzfunktion \( y = a \cdot x^n \) geht durch \( P(2 \mid 3) \) und \( Q(6 \mid \tfrac{1}{9}) \).
     Bestimme \(a\) und \(n\).</p>
-''' + LINS)
-    + aufg(12, 'Symmetrienachweis', 3, r'''    <p>Zeige rechnerisch, dass \( f(x) = \tfrac{1}{4} x^6 - 2 \) eine gerade Funktion ist.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
+''' + A_LINS6)
+    + aufg(12, 'Symmetrienachweis', 3, r'''    <p>(a) Zeige rechnerisch, dass \( f(x) = \tfrac{1}{4} x^6 - 2 \) eine gerade Funktion ist.</p>
+    <p>(b) Ist \( g(x) = x^5 + 1 \) eine ungerade Funktion? Begründe.</p>
+''' + A_LINS6)
+    + aufg(13, 'Gleichung aus dem Graphen', 3, r'''    <p>Der Graph ist eine verschobene Hyperbel 1. Ordnung, die Asymptoten sind gestrichelt.
+    Bestimme die Gleichung der Form \( y = \dfrac{a}{x-u} + v \) und mache mit einem zweiten Punkt die Probe.</p>
+''' + A_BILD_13 + LINS4)
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
     + loes(1, r'''    <p>\( f(x) = a \cdot x^n \) mit \( n \in \mathbb{Z} \setminus \{0\} \). Für \( n > 0 \):
-    <strong>Parabel</strong> n-ter Ordnung, für \( n < 0 \): <strong>Hyperbel</strong> n-ter Ordnung.</p>''')
-    + loes(2, r'''    <p>(a) ja (\( a = 3 \), \( n = 4 \)) · (b) nein — \(x\) steht im Exponenten (Exponentialfunktion) ·
-    (c) ja — \( h(x) = 5 \cdot x^{-2} \) · (d) nein — Summe zweier Potenzen, keine reine Potenzfunktion.</p>''')
-    + loes(3, r'''    <p>(a) gerade → achsensymmetrisch zur \(y\)-Achse · (b) ungerade → punktsymmetrisch zum Ursprung ·
-    (c) ungerade (Exponent \(-3\)) → punktsymmetrisch · (d) gerade (Exponent \(-4\)) → achsensymmetrisch.</p>''')
-    + loes(4, r'''    <p>(a) \( D = \mathbb{R} \), \( W = \mathbb{R}_0^+ \) ·
-    (b) \( D = \mathbb{R} \setminus \{0\} \), \( W = \mathbb{R}^+ \).</p>''')
-    + loes(5, r'''    <p>\( (0 \mid 0) \), \( (1 \mid 1) \) und \( (-1 \mid 1) \) — denn \( 0^{2n} = 0 \),
-    \( (\pm 1)^{2n} = 1 \).</p>''')
-    + loes(6, r'''    <p>(a) \( f(-2) = 2 \cdot (-2)^3 = 2 \cdot (-8) = -16 \) ·
+    <strong>Parabel</strong> (n-ter Ordnung), für \( n < 0 \): <strong>Hyperbel</strong>.</p>''')
+    + loes(2, r'''    <p>(a) ja, \( a = 3 \) und \( n = 4 \); (b) nein, \(x\) steht im Exponenten (Exponentialfunktion);
+    (c) ja, \( h(x) = 5 \cdot x^{-2} \); (d) nein, eine Summe aus zwei Potenzfunktionen lässt sich nicht als \(a \cdot x^n\) schreiben.</p>''')
+    + loes(3, r'''    <p>(a) gerade, achsensymmetrisch zur \(y\)-Achse; (b) ungerade, punktsymmetrisch zum Ursprung;
+    (c) ungerade (Exponent \(-3\)), punktsymmetrisch zum Ursprung; (d) gerade (Exponent \(-4\)), achsensymmetrisch zur \(y\)-Achse.</p>''')
+    + loes(4, r'''    <p>(a) \( D = \mathbb{R} \), \( W = \mathbb{R}_0^+ \);
+    (b) \( D = \mathbb{R} \setminus \{0\} \), \( W = \mathbb{R}^+ \);
+    (c) \( D = \mathbb{R} \), \( W = \,]-\infty;\, 2] \), denn \( -x^6 \) ist nie positiv.</p>''')
+    + loes(5, r'''    <p>\( (0 \mid 0) \), \( (1 \mid 1) \) und \( (-1 \mid 1) \), denn für gerades \( n > 0 \) gilt \( 0^n = 0 \) und
+    \( 1^n = (-1)^n = 1 \).</p>''')
+    + loes(6, r'''    <p>(a) \( f(-2) = 2 \cdot (-2)^3 = 2 \cdot (-8) = -16 \);
     (b) \( g(0.5) = 0.5^{-2} = \dfrac{1}{0.25} = 4 \).</p>''')
     + loes(7, r'''    \[ y = (x+2)^3 + 5 \]''')
-    + loes(8, r'''    <p>Definitionslücke bei \( x = 3 \) → Polgerade \( x = 3 \); Verschiebung um \(+1\) in
-    \(y\)-Richtung → horizontale Asymptote \( y = 1 \).</p>''')
-    + loes(9, r'''    <p>\( (x-2)^3 = -8 \;\Longrightarrow\; x - 2 = \sqrt[3]{-8} = -2 \;\Longrightarrow\; x_0 = 0 \).
-    Probe: \( (0-2)^3 + 8 = -8 + 8 = 0 \) ✓</p>''')
-    + loes(10, r'''    <p>\( 2^n = 32 = 2^5 \;\Longrightarrow\; n = 5 \).</p>''')
-    + loes(11, r'''    <p>Aus \(P\): \( a \cdot 1^n = 3 \Rightarrow a = 3 \). Aus \(Q\): \( 3 \cdot 2^n = 48
-    \Rightarrow 2^n = 16 \Rightarrow n = 4 \). Also \( y = 3 x^4 \).</p>''')
-    + loes(12, r'''    <p>\( f(-x) = \tfrac{1}{4} (-x)^6 - 2 = \tfrac{1}{4} x^6 - 2 = f(x) \) — die Bedingung
-    \( f(-x) = f(x) \) ist erfüllt, \(f\) ist gerade. ✓</p>''')
+    + loes(8, r'''    <p>Definitionslücke bei \( x = 3 \), also Polgerade \( x = 3 \). Verschiebung um \(1\) nach oben,
+    also horizontale Asymptote \( y = 1 \).</p>
+    <p>Nullstelle: \( \dfrac{2}{x-3} = -1 \), also \( x - 3 = -2 \) und \( x_0 = 1 \).</p>''')
+    + loes(9, r'''    <p>(a) \( (x+1)^4 = 16 \), also \( x + 1 = \pm 2 \): \( x_1 = 1 \), \( x_2 = -3 \).</p>
+    <p>(b) \( (x-2)^3 = -27 \), also \( x - 2 = -3 \): \( x_0 = -1 \).</p>''')
+    + loes(10, r'''    <p>\( 3^n = \dfrac{1}{81} = \dfrac{1}{3^4} = 3^{-4} \), also \( n = -4 \).</p>''')
+    + loes(11, r'''    <p>Einsetzen: \( a \cdot 6^n = \tfrac{1}{9} \) und \( a \cdot 2^n = 3 \). Dividieren: \( 3^n = \tfrac{1}{27} = 3^{-3} \),
+    also \( n = -3 \).</p>
+    <p>Aus \(P\): \( a \cdot \tfrac{1}{8} = 3 \), also \( a = 24 \) und \( y = \dfrac{24}{x^3} \). Probe mit \(Q\): \( \dfrac{24}{216} = \dfrac{1}{9} \) ✓</p>''')
+    + loes(12, r'''    <p>(a) \( f(-x) = \tfrac{1}{4} (-x)^6 - 2 = \tfrac{1}{4} x^6 - 2 = f(x) \) für alle \(x\), also ist \(f\) gerade. ✓</p>
+    <p>(b) Nein. \( g(-x) = -x^5 + 1 \), aber \( -g(x) = -x^5 - 1 \). Ein Gegenbeispiel genügt: \( g(1) = 2 \), \( g(-1) = 0 \).</p>''')
+    + loes(13, r'''    <p>Asymptoten \( x = 1 \) und \( y = 1 \), also \( u = 1 \), \( v = 1 \). Der Punkt \( (2 \mid -1) \) gibt
+    \( a + 1 = -1 \), also \( a = -2 \).</p>
+    \[ y = -\dfrac{2}{x-1} + 1 \]
+    <p>Probe mit \( (0 \mid 3) \): \( -\dfrac{2}{-1} + 1 = 3 \) ✓</p>''')
 )
 
 A_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
     <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Alle Graphen mit beschrifteten Achsen
-    (Grösse und Einheit) skizzieren.</p>
+    geordnet. Der Taschenrechner ist erlaubt. Die Musterlösungen beginnen auf einer neuen Seite am Ende.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Pneumatik</td><td>Boyle-Mariotte an der Velopumpe</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Ballonfahrt</td><td>Volumen eines Heissluftballons</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Lichttechnik</td><td>Beleuchtungsstärke und Abstand</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">4</td><td>Statik</td><td>Durchbiegung eines Balkens</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Elektrotechnik</td><td>Parallelschaltung</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Energietechnik</td><td>Windleistung</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Statik</td><td>Durchbiegung eines Balkens</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">2</td><td>Mechanik</td><td>Kraft am Radschlüssel</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">3</td><td>Lichttechnik</td><td>Beleuchtungsstärke und Abstand</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Ballonfahrt</td><td>Volumen eines Heissluftballons</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">5</td><td>Energietechnik</td><td>Windleistung</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">6</td><td>Wärmelehre</td><td>Wärmestrahlung</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Boyle-Mariotte an der Velopumpe', 2, r'''    <p>In einer verschlossenen Velopumpe gilt bei konstanter Temperatur \( p \cdot V = 240 \)
-    (Druck \(p\) in kPa, Volumen \(V\) in dm³).</p>
-    <p>(a) Gib die Funktionsgleichung \( p(V) \) an und benenne den Funktionstyp.</p>
-    <p>(b) Berechne den Druck bei \( V = 2\ \text{dm}^3 \).</p>
-    <p>(c) Auf welches Volumen muss komprimiert werden, damit \( p = 300 \) kPa erreicht wird?</p>
-    <p>(d) Skizziere den Graphen für \( 0.5 \leq V \leq 4 \) und deute das asymptotische Verhalten.</p>
-''' + LINS4, tag='Pneumatik')
-    + aufg(2, 'Volumen eines Heissluftballons', 2, r'''    <p>Ein Heissluftballon sei näherungsweise kugelförmig: \( V(r) = \tfrac{4}{3} \pi r^3 \).</p>
-    <p>(a) Berechne das Volumen für \( r = 8.5 \) m.</p>
-    <p>(b) Welchen Radius braucht ein Ballon mit \( V = 3000\ \text{m}^3 \)?</p>
-    <p>(c) Der Radius wird um 10 % vergrössert. Um wie viel Prozent wächst das Volumen?</p>
-''' + LINS4, tag='Ballonfahrt')
-    + aufg(3, 'Beleuchtungsstärke und Abstand', 3, r'''    <p>Für eine punktförmige Lichtquelle gilt das Abstandsgesetz \( E(r) = \dfrac{k}{r^2} \)
-    mit \( k = 800\ \text{lx} \cdot \text{m}^2 \) (Beleuchtungsstärke \(E\) in Lux, Abstand \(r\) in m).</p>
-    <p>(a) Welcher Potenzfunktions-Typ liegt vor? Gib den Exponenten an.</p>
-    <p>(b) Berechne \( E \) im Abstand \( r = 2 \) m.</p>
-    <p>(c) In welchem Abstand beträgt die Beleuchtungsstärke noch \( 50 \) lx?</p>
-    <p>(d) Der Abstand wird verdoppelt — auf welchen Bruchteil sinkt \(E\)?</p>
-''' + LINS4, tag='Lichttechnik')
-    + aufg(4, 'Durchbiegung eines Balkens', 3, r'''    <p>Die Durchbiegung eines einseitig eingespannten Balkens unter fester Last wächst mit der
+    + aufg(1, 'Durchbiegung eines Balkens', 1, r'''    <p>Die Durchbiegung eines einseitig eingespannten Balkens unter fester Last am freien Ende wächst mit der
     dritten Potenz der freien Länge: \( f(L) = 0.2 \cdot L^3 \) (\(f\) in mm, \(L\) in m).</p>
     <p>(a) Berechne die Durchbiegung bei \( L = 3 \) m.</p>
     <p>(b) Bei welcher Länge erreicht die Durchbiegung \( 10 \) mm?</p>
     <p>(c) Die Länge wird verdoppelt. Um welchen Faktor wächst die Durchbiegung?</p>
-''' + LINS4, tag='Statik')
-    + aufg(5, 'Parallelschaltung', 3, r'''    <p>Zu einem festen Widerstand \( R_2 = 1000\ \Omega \) wird \(R_1\) parallel geschaltet:
-    \( R(R_1) = \dfrac{1000 \cdot R_1}{R_1 + 1000} \).</p>
-    <p>(a) Berechne \( R(1000) \).</p>
-    <p>(b) Wie gross muss \( R_1 \) sein, damit \( R = 800\ \Omega \) beträgt?</p>
-    <p>(c) Welchem Wert nähert sich \(R\) für sehr grosse \(R_1\)? Deute die Asymptote physikalisch.</p>
-''' + LINS4, tag='Elektrotechnik')
-    + aufg(6, 'Windleistung', 3, r'''    <p>Die Leistung einer kleinen Windturbine wächst mit der dritten Potenz der Windgeschwindigkeit:
+''' + A_LINS6, tag='Statik')
+    + aufg(2, 'Kraft am Radschlüssel', 1, r'''    <p>Eine Radmutter wird mit dem Drehmoment \(116\) N·m angezogen. Die nötige Kraft \(F\) (in N) hängt von der
+    Hebellänge \(d\) (in m) ab: \( F \cdot d = 116 \).</p>
+    <p>(a) Gib die Funktionsgleichung \( F(d) \) an und benenne den Funktionstyp.</p>
+    <p>(b) Berechne die Kraft bei einer Hebellänge von \( 0.2 \) m.</p>
+    <p>(c) Wie lang muss der Hebel sein, damit \( 145 \) N genügen?</p>
+    <p>(d) Skizziere den Graphen für \( 0.1 \leq d \leq 0.8 \) und deute die beiden Asymptoten.</p>
+''' + A_RASTER + A_LINS6, tag='Mechanik')
+    + aufg(3, 'Beleuchtungsstärke und Abstand', 2, r'''    <p>Für eine punktförmige Lichtquelle gilt \( E(r) = \dfrac{k}{r^2} \)
+    mit \( k = 720\ \text{lx} \cdot \text{m}^2 \) (Beleuchtungsstärke \(E\) in Lux, Abstand \(r\) in m).</p>
+    <p>(a) Schreibe \(E(r)\) als Potenzfunktion der Form \(a \cdot r^n\) und benenne den Graphen.</p>
+    <p>(b) Berechne \( E \) im Abstand \( r = 1.5 \) m.</p>
+    <p>(c) Ein Arbeitsplatz braucht \( 500 \) lx. Wie weit darf die Lampe höchstens entfernt sein?</p>
+    <p>(d) Der Abstand wird verdoppelt. Auf welchen Bruchteil sinkt \(E\)?</p>
+''' + A_LINS6, tag='Lichttechnik')
+    + aufg(4, 'Volumen eines Heissluftballons', 2, r'''    <p>Ein Heissluftballon ist näherungsweise eine Kugel: \( V(r) = \tfrac{4}{3} \pi r^3 \).</p>
+    <p>(a) Berechne das Volumen für \( r = 8.5 \) m.</p>
+    <p>(b) Welchen Radius braucht ein Ballon mit \( V = 3000\ \text{m}^3 \)?</p>
+    <p>(c) Der Radius wird um \(10\,\%\) vergrössert. Um wie viel Prozent wächst das Volumen?</p>
+''' + A_LINS6, tag='Ballonfahrt')
+    + aufg(5, 'Windleistung', 2, r'''    <p>Die Leistung einer Windturbine wächst im Betriebsbereich mit der dritten Potenz der Windgeschwindigkeit:
     \( P(v) = 0.6 \cdot v^3 \) (\(P\) in kW, \(v\) in m/s).</p>
     <p>(a) Berechne die Leistung bei \( v = 5 \) m/s.</p>
     <p>(b) Ab welcher Windgeschwindigkeit liefert die Anlage \( 300 \) kW?</p>
-    <p>(c) Die Windgeschwindigkeit verdoppelt sich. Um welchen Faktor steigt die Leistung?
-    Was bedeutet das für die Standortwahl?</p>
-''' + LINS4, tag='Energietechnik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( p(V) = \dfrac{240}{V} = 240 \cdot V^{-1} \) — Potenzfunktion mit \( n = -1 \),
-    Graph ist eine Hyperbel (physikalisch sinnvoll nur der Ast mit \( V > 0 \)).</p>
-    <p>(b) \( p(2) = 120 \) kPa.</p>
-    <p>(c) \( V = \dfrac{240}{300} = 0.8\ \text{dm}^3 \).</p>
-    <p>(d) Für \( V \to 0 \) wächst \(p\) über alle Grenzen (Polgerade \( V = 0 \));
-    für \( V \to \infty \) geht \( p \to 0 \) (horizontale Asymptote).</p>''')
-    + loes(2, r'''    <p>(a) \( V(8.5) = \tfrac{4}{3} \pi \cdot 8.5^3 \approx 2572\ \text{m}^3 \).</p>
+    <p>(c) An einem anderen Standort ist die Windgeschwindigkeit um \(20\,\%\) höher. Um wie viel Prozent steigt
+    die Leistung? Was bedeutet das für die Standortwahl?</p>
+''' + A_LINS6, tag='Energietechnik')
+    + aufg(6, 'Wärmestrahlung', 3, r'''    <p>Eine schwarze Fläche strahlt pro Quadratmeter die Leistung \( P(T) = 5.67 \cdot 10^{-8} \cdot T^4 \) ab
+    (\(P\) in W/m², Temperatur \(T\) in Kelvin; \( 0\ °\text{C} \) entspricht \( 273.15 \) K).</p>
+    <p>(a) Berechne die abgestrahlte Leistung pro Quadratmeter bei \( T = 300 \) K.</p>
+    <p>(b) Bei welcher Temperatur in °C sind es \( 1000\ \text{W/m}^2 \)?</p>
+    <p>(c) Die Fläche erwärmt sich von \(20\ °\text{C}\) auf \(40\ °\text{C}\). Jemand sagt: «Doppelte Temperatur, also
+    \(2^4 = 16\)-mal so viel Leistung.» Wo liegt der Fehler, und wie gross ist der Faktor wirklich?</p>
+''' + A_LINS9, tag='Wärmelehre')
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) \( f(3) = 0.2 \cdot 27 = 5.4 \) mm.</p>
+    <p>(b) \( L^3 = \dfrac{10}{0.2} = 50 \), also \( L = \sqrt[3]{50} \approx 3.68 \) m.</p>
+    <p>(c) Faktor \( 2^3 = 8 \): doppelte Länge, achtfache Durchbiegung.</p>''')
+    + loes(2, r'''    <p>(a) \( F(d) = \dfrac{116}{d} = 116 \cdot d^{-1} \): Potenzfunktion mit \( n = -1 \), der Graph ist eine
+    Hyperbel (sinnvoll ist nur \( d > 0 \)).</p>
+    <p>(b) \( F(0.2) = \dfrac{116}{0.2} = 580 \) N.</p>
+    <p>(c) \( d = \dfrac{116}{145} = 0.8 \) m.</p>
+    <p>(d) Punkte für die Skizze: \( (0.1 \mid 1160) \), \( (0.2 \mid 580) \), \( (0.4 \mid 290) \), \( (0.8 \mid 145) \).
+    Vertikale Asymptote \( d = 0 \): Je kürzer der Hebel, desto grösser die Kraft, ohne obere Grenze. Horizontale Asymptote \( F = 0 \):
+    Mit längerem Hebel wird die Kraft beliebig klein, aber nie null.</p>''')
+    + loes(3, r'''    <p>(a) \( E(r) = 720 \cdot r^{-2} \), also \( n = -2 \): Hyperbel 2. Ordnung.</p>
+    <p>(b) \( E(1.5) = \dfrac{720}{2.25} = 320 \) lx.</p>
+    <p>(c) \( r^2 = \dfrac{720}{500} = 1.44 \), also \( r = 1.2 \) m. Die negative Lösung fällt weg, weil \(r\) ein Abstand ist.</p>
+    <p>(d) \( E(2r) = \dfrac{k}{4r^2} = \tfrac{1}{4} \cdot E(r) \): auf einen Viertel.</p>''')
+    + loes(4, r'''    <p>(a) \( V(8.5) = \tfrac{4}{3} \pi \cdot 8.5^3 \approx 2572\ \text{m}^3 \).</p>
     <p>(b) \( r = \sqrt[3]{\dfrac{3V}{4\pi}} = \sqrt[3]{\dfrac{3 \cdot 3000}{4\pi}} \approx 8.95 \) m.</p>
-    <p>(c) Faktor \( 1.1^3 = 1.331 \) — das Volumen wächst um gut 33 %.</p>''')
-    + loes(3, r'''    <p>(a) Hyperbel 2. Ordnung: \( E = 800 \cdot r^{-2} \), Exponent \( n = -2 \).</p>
-    <p>(b) \( E(2) = \dfrac{800}{4} = 200 \) lx.</p>
-    <p>(c) \( r^2 = \dfrac{800}{50} = 16 \Rightarrow r = 4 \) m.</p>
-    <p>(d) \( E(2r) = \dfrac{k}{4r^2} \) — auf einen Viertel.</p>''')
-    + loes(4, r'''    <p>(a) \( f(3) = 0.2 \cdot 27 = 5.4 \) mm.</p>
-    <p>(b) \( L^3 = \dfrac{10}{0.2} = 50 \Rightarrow L = \sqrt[3]{50} \approx 3.68 \) m.</p>
-    <p>(c) Faktor \( 2^3 = 8 \) — doppelte Länge, achtfache Durchbiegung.</p>''')
-    + loes(5, r'''    <p>(a) \( R(1000) = \dfrac{10^6}{2000} = 500\ \Omega \) — zwei gleiche Widerstände parallel halbieren.</p>
-    <p>(b) \( \dfrac{1}{R_1} = \dfrac{1}{800} - \dfrac{1}{1000} = \dfrac{200}{800\,000}
-    \Rightarrow R_1 = 4000\ \Omega \).</p>
-    <p>(c) \( R \to 1000\ \Omega \) (horizontale Asymptote \( R = R_2 \)): Ein riesiger
-    Parallelwiderstand trägt fast nichts bei — der Gesamtwiderstand bleibt stets unter dem
-    kleinsten Einzelwiderstand.</p>''')
-    + loes(6, r'''    <p>(a) \( P(5) = 0.6 \cdot 125 = 75 \) kW.</p>
-    <p>(b) \( v^3 = \dfrac{300}{0.6} = 500 \Rightarrow v = \sqrt[3]{500} \approx 7.94 \) m/s.</p>
-    <p>(c) Faktor \( 2^3 = 8 \). Schon geringfügig windigere Standorte liefern massiv mehr
-    Energie — darum lohnt sich die sorgfältige Standortwahl (und Nabenhöhe) überproportional.</p>''')
+    <p>(c) Faktor \( 1.1^3 = 1.331 \): Das Volumen wächst um rund \(33\,\%\).</p>''')
+    + loes(5, r'''    <p>(a) \( P(5) = 0.6 \cdot 125 = 75 \) kW.</p>
+    <p>(b) \( v^3 = \dfrac{300}{0.6} = 500 \), also \( v = \sqrt[3]{500} \approx 7.94 \) m/s.</p>
+    <p>(c) Faktor \( 1.2^3 = 1.728 \): Die Leistung steigt um rund \(73\,\%\). Schon etwas mehr Wind bringt viel mehr
+    Leistung, darum lohnt sich die Suche nach einem windigen Standort.</p>''')
+    + loes(6, r'''    <p>(a) \( P(300) = 5.67 \cdot 10^{-8} \cdot 300^4 \approx 459\ \text{W/m}^2 \).</p>
+    <p>(b) \( T^4 = \dfrac{1000}{5.67 \cdot 10^{-8}} \), also \( T = \sqrt[4]{\dfrac{1000}{5.67 \cdot 10^{-8}}} \approx 364.4 \) K. Das sind rund \(91\ °\text{C}\).</p>
+    <p>(c) Die Formel verlangt die Temperatur in Kelvin: \(293.15\) K und \(313.15\) K. Das ist keine Verdoppelung.
+    Faktor \( \left(\dfrac{313.15}{293.15}\right)^4 \approx 1.30 \), also rund \(30\,\%\) mehr.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -2954,7 +3064,7 @@ J_HANDOUT = r'''
   <h2>1. Betrag und Betragsgleichungen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Betrag</div>
-    <p>\( |x| = x \) für \( x \geq 0 \), \( |x| = -x \) für \( x < 0 \) — geometrisch der
+    <p>\( |x| = x \) für \( x \geq 0 \), \( |x| = -x \) für \( x < 0 \). Geometrisch ist er der
     <strong>Abstand</strong> zum Nullpunkt; \( |x - m| \) ist der Abstand zu \(m\).</p>
   </div>
   <table class="ftb-tabelle">
@@ -2965,13 +3075,15 @@ J_HANDOUT = r'''
       <tr><td>\( c < 0 \)</td><td class="li">keine Lösung (Beträge nie negativ)</td></tr>
     </tbody>
   </table>
+  <p>Den Betrag zuerst <strong>isolieren</strong>. Steht rechts ein Term mit \(x\), gelten dieselben zwei Fälle, und die
+  <strong>Probe</strong> scheidet Scheinlösungen aus: \( |x-7| = 3x+3 \) gibt \(-5\) (Scheinlösung, rechts steht \(-12\)) und \(1\), also \( L = \{1\} \).</p>
 
   <h2>2. Polynomgleichungen in Produktform</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Satz vom Nullprodukt</div>
-    <p>\( A \cdot B = 0 \Leftrightarrow A = 0 \vee B = 0 \) — jeden Faktor einzeln null setzen.
-    Gemeinsame Faktoren zuerst <strong>ausklammern</strong> (\( x^3 = 9x \Rightarrow x(x-3)(x+3) = 0 \));
-    <strong>nie durch \(x\) dividieren</strong> — das vernichtet die Lösung \( x = 0 \).</p>
+    <p>\( A \cdot B = 0 \Leftrightarrow A = 0 \vee B = 0 \): jeden Faktor einzeln null setzen. Der Satz gilt nur für null.
+    Zuerst alles auf eine Seite bringen und <strong>ausklammern</strong>: \( x^3 = 2x^2 + 15x \Rightarrow x(x-5)(x+3) = 0 \).
+    <strong>Nie durch \(x\) dividieren</strong>, sonst geht die Lösung \( x = 0 \) verloren.</p>
   </div>
 
   <h2>3. Ungleichungen</h2>
@@ -2981,18 +3093,21 @@ J_HANDOUT = r'''
       <tr><td class="li">addieren / subtrahieren</td><td class="li">bleibt</td></tr>
       <tr><td class="li">mal / durch positive Zahl</td><td class="li">bleibt</td></tr>
       <tr><td class="li">mal / durch <strong>negative</strong> Zahl</td><td class="li"><strong>dreht</strong> (\(<\) wird \(>\))</td></tr>
+      <tr><td class="li">mal / durch Term mit \(x\)</td><td class="li">offen: alles auf eine Seite bringen</td></tr>
     </tbody>
   </table>
-  <p><strong>Vorzeichentabelle</strong> für Produkte: Nullstellen aller Faktoren zerlegen die
-  Zahlengerade in Abschnitte; je Abschnitt das Vorzeichen jedes Faktors notieren, Produktvorzeichen
-  ablesen. Randpunkte gehören nur bei \( \geq/\leq \) zur Lösungsmenge. Alternative: grafisch
-  (Kurve oberhalb/unterhalb).</p>
+  <p><strong>Vorzeichentabelle:</strong> Die Nullstellen aller Faktoren zerlegen die Zahlengerade in Abschnitte. Je Abschnitt das
+  Vorzeichen jedes Faktors notieren, dann das Vorzeichen des Produkts ablesen. Nullstellen gehören nur bei \( \geq \) und \( \leq \) zur Lösungsmenge.</p>
+  <p><strong>Doppelte Nullstelle:</strong> \( (x-3)^2 \) ist nie negativ, das Vorzeichen wechselt dort nicht.
+  <strong>Bruch:</strong> gleiche Tabelle, aber Nullstellen des Nenners gehören nie dazu.
+  <strong>Grafisch:</strong> beide Seiten zeichnen, Schnittstellen bestimmen, oberhalb oder unterhalb ablesen.</p>
 
   <h2>4. Betragsungleichungen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">\( |x - m| \leq r \)</td><td>Intervall \( [m-r;\ m+r] \) — «Toleranzband» um \(m\)</td></tr>
-      <tr><td class="li">\( |x - m| > r \)</td><td>\( x < m-r \ \vee\ x > m+r \) — Aussenbereiche</td></tr>
+      <tr><td class="li" style="width:35%">\( |x - m| \leq r \)</td><td>Intervall \( [m-r;\ m+r] \), «Toleranzband» um \(m\)</td></tr>
+      <tr><td class="li">\( |x - m| > r \)</td><td>\( x < m-r \ \vee\ x > m+r \), Aussenbereiche</td></tr>
+      <tr><td class="li">\( |T(x)| \leq r \)</td><td>\( -r \leq T(x) \leq r \)</td></tr>
     </tbody>
   </table>
 
@@ -3012,6 +3127,7 @@ J_FORMELAUSZUG = r'''
       <tr><td class="li" style="width:35%">Definition</td><td>\( |x| = \begin{cases} x & x \geq 0 \\ -x & x < 0 \end{cases} \)</td></tr>
       <tr><td class="li">geometrisch</td><td class="li">Abstand zum Nullpunkt; \( |x-m| \): Abstand zu \(m\)</td></tr>
       <tr><td class="li">\( |T(x)| = c > 0 \)</td><td>\( T(x) = c \ \vee\ T(x) = -c \)</td></tr>
+      <tr><td class="li">\( |T(x)| = 0 \)</td><td>\( T(x) = 0 \)</td></tr>
       <tr><td class="li">\( |T(x)| = c < 0 \)</td><td>\( L = \{\,\} \)</td></tr>
       <tr><td class="li">\( |A| = |B| \)</td><td>\( A = B \ \vee\ A = -B \)</td></tr>
     </tbody>
@@ -3040,141 +3156,214 @@ J_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Zeichen dreht bei</td><td class="li">Multiplikation/Division mit negativer Zahl</td></tr>
       <tr><td class="li">Vorzeichentabelle</td><td class="li">Nullstellen → Abschnitte → Faktor-Vorzeichen → Produkt</td></tr>
-      <tr><td class="li">Randpunkte</td><td class="li">nur bei \( \geq \) / \( \leq \) in der Lösungsmenge</td></tr>
+      <tr><td class="li">Randpunkte</td><td class="li">nur bei \( \geq \) / \( \leq \) in der Lösungsmenge; Nullstellen des Nenners nie</td></tr>
       <tr><td class="li">Kontrolle</td><td class="li">ein Testwert pro Abschnitt</td></tr>
     </tbody>
   </table>
 '''
 
 J_TDS = (
-    A_TDS_INTRO
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>15 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese stehen am Ende. <strong>Hilfsmittel:</strong> nur Formelsammlung
+    Promath, kein Taschenrechner. Lösungen exakt angeben. <strong>Zeitvorgabe:</strong> ca. 70 Minuten.</p>
+  </div>
+'''
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussagen und schreibe in die Lücken:</p>
     <div class="lueckentext">
       Der Betrag \( |x - m| \) misst den <span class="lueck"></span> von \(x\) zu \(m\).<br>
       Ein Produkt ist null, wenn mindestens ein <span class="lueck"></span> null ist.<br>
-      Multiplizieren mit einer negativen Zahl <span class="lueck"></span> das Relationszeichen.
+      Multiplizieren mit einer negativen Zahl <span class="lueck"></span> das Relationszeichen.<br>
+      Die Nullstellen des <span class="lueck"></span> gehören bei Brüchen nie zur Lösungsmenge.
     </div>''')
-    + aufg(2, 'Beträge berechnen', 1, r'''    <p>Berechne: (a) \( |{-7}| \) &nbsp;&nbsp; (b) \( |4 - 9| \) &nbsp;&nbsp;
+    + aufg(2, 'Beträge berechnen', 1, r'''    <p>Schreibe ohne Betragsstriche: (a) \( |{-11}| \) &nbsp;&nbsp; (b) \( |6 - 15| \) &nbsp;&nbsp;
     (c) \( |3 - \pi| \)</p>
 ''' + LINS)
-    + aufg(3, 'Lösbar oder nicht?', 1, r'''    <p>Wie viele Lösungen haben die Gleichungen?</p>
-    <p>(a) \( |x| = 6 \) &nbsp;&nbsp; (b) \( |x| = 0 \) &nbsp;&nbsp; (c) \( |x| = -6 \)</p>
+    + aufg(3, 'Lösbar oder nicht?', 1, r'''    <p>Wie viele Lösungen hat die Gleichung? Begründe ohne Rechnung.</p>
+    <p>(a) \( |x - 8| = 2 \) &nbsp;&nbsp; (b) \( |x - 8| = 0 \) &nbsp;&nbsp; (c) \( |x - 8| = -2 \)</p>
 ''' + LINS)
-    + '  <div class="gruppe-titel">Betragsgleichungen</div>\n'
-    + aufg(4, 'Zwei Fälle', 2, r'''    <p>Löse \( |x - 3| = 5 \) und deute die Lösungen als Abstände.</p>
+    + '  <div class="gruppe-titel">Betragsgleichungen und Betragsungleichungen</div>\n'
+    + aufg(4, 'Zwei Fälle', 1, r'''    <p>Löse \( |x + 6| = 4 \) und deute die Lösungen als Abstände.</p>
 ''' + LINS)
-    + aufg(5, 'Linearer Term im Betrag', 2, r'''    <p>Löse \( |2x + 1| = 7 \).</p>
+    + aufg(5, 'Linearer Term im Betrag', 2, r'''    <p>Löse \( |3x - 2| = 10 \).</p>
 ''' + LINS)
-    + aufg(6, 'Betragsungleichung', 2, r'''    <p>Löse \( |x - 2| \leq 3 \) und gib die Lösungsmenge als Intervall an.</p>
+    + aufg(6, 'Betrag und Term mit x', 3, r'''    <p>Löse \( |x - 4| = 3x + 8 \) und mach die Probe.</p>
+''' + I_LINS[5])
+    + aufg(7, 'Betragsungleichung', 2, r'''    <p>Löse \( |x + 3| < 5 \) und gib die Lösungsmenge als Intervall an.</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Polynomgleichungen</div>\n'
-    + aufg(7, 'Nullprodukt ablesen', 1, r'''    <p>Löse \( (x+1)(x-2)(x-5) = 0 \).</p>
-''' + LINS)
-    + aufg(8, 'Erst ausklammern', 2, r'''    <p>Löse \( x^3 = 9x \). Warum darf nicht durch \(x\) dividiert werden?</p>
-''' + LINS)
-    + aufg(9, 'Quadratischer Faktor', 2, r'''    <p>Löse \( (x-4)(x^2+1) = 0 \). Wie viele reelle Lösungen gibt es?</p>
+    + aufg(8, 'Nullprodukt', 2, r'''    <p>Löse \( (x+6)(2x-1)(x^2-x-20) = 0 \).</p>
+''' + LINS4)
+    + aufg(9, 'Erst ausklammern', 2, r'''    <p>Löse \( x^3 = 6x^2 - 8x \). Welche Lösung geht verloren, wenn man durch \(x\) dividiert?</p>
+''' + LINS4)
+    + aufg(10, 'Quadratische Faktoren', 2, r'''    <p>Löse \( (x^2-7)(x^2+3) = 0 \). Wie viele reelle Lösungen gibt es?</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Ungleichungen</div>\n'
-    + aufg(10, 'Zeichen drehen', 2, r'''    <p>Löse \( 5 - 2x < 11 \) und prüfe mit einem Testwert.</p>
+    + aufg(11, 'Zeichen drehen', 2, r'''    <p>Löse \( 3 - 5x \leq 18 \) und prüfe mit einem Testwert.</p>
 ''' + LINS)
-    + aufg(11, 'Vorzeichentabelle', 3, r'''    <p>Löse \( (x-1)(x+3) < 0 \) mit der Vorzeichentabelle.</p>
+    + aufg(12, 'Zuerst faktorisieren', 2, r'''    <p>Löse \( x^2 + x < 12 \) mit der Vorzeichentabelle.</p>
+''' + I_LINS[5])
+    + aufg(13, 'Doppelte Nullstelle', 3, r'''    <p>Löse \( x(x+4)(x-2)^2 > 0 \).</p>
+''' + I_LINS[6])
+    + aufg(14, 'Grafisch lösen', 3, r'''    <p>Zeichne \( y = |x| \) und \( y = \tfrac{1}{2}x + 3 \) in ein Koordinatensystem und löse damit
+    \( |x| \leq \tfrac{1}{2}x + 3 \).</p>
+    <div style="height:62mm"></div>
 ''' + LINS)
-    + aufg(12, 'Drei Faktoren', 3, r'''    <p>Löse \( (x+2)(x-1)(x-4) > 0 \).</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Abstand</strong> · <strong>Faktor</strong> · <strong>dreht</strong>.</p>''')
-    + loes(2, r'''    <p>(a) \(7\) · (b) \( |-5| = 5 \) · (c) \( \pi > 3 \), also \( \pi - 3 \approx 0.14 \).</p>''')
-    + loes(3, r'''    <p>(a) zwei (\( \pm 6 \)) · (b) eine (\( x = 0 \)) · (c) keine.</p>''')
-    + loes(4, r'''    <p>\( x - 3 = \pm 5 \Rightarrow L = \{-2;\ 8\} \) — die beiden Zahlen mit Abstand \(5\)
-    von der \(3\).</p>''')
-    + loes(5, r'''    <p>\( 2x+1 = 7 \Rightarrow x = 3 \); \( 2x+1 = -7 \Rightarrow x = -4 \):
-    \( L = \{-4;\ 3\} \).</p>''')
-    + loes(6, r'''    <p>Abstand von \(2\) höchstens \(3\): \( L = [-1;\ 5] \).</p>''')
-    + loes(7, r'''    <p>\( L = \{-1;\ 2;\ 5\} \).</p>''')
-    + loes(8, r'''    <p>\( x(x-3)(x+3) = 0 \Rightarrow L = \{-3;\ 0;\ 3\} \). Division durch \(x\) ist für
-    \( x = 0 \) verboten und würde genau diese Lösung vernichten.</p>''')
-    + loes(9, r'''    <p>Nur \( x = 4 \) — der Faktor \( x^2 + 1 \geq 1 \) wird nie null: eine reelle Lösung.</p>''')
-    + loes(10, r'''    <p>\( -2x < 6 \Rightarrow x > -3 \) (Zeichen gedreht). Testwert \( x = 0 \):
-    \( 5 < 11 \) ✓</p>''')
-    + loes(11, r'''    <p>Nullstellen \( -3, 1 \); dazwischen ist genau ein Faktor negativ → Produkt negativ:
-    \( L = \{x \mid -3 < x < 1\} \).</p>''')
-    + loes(12, r'''    <p>Nullstellen \( -2, 1, 4 \); Tabelle gibt \(+\) in \( ]-2;\,1[ \) und \( ]4;\,\infty[ \):
-    \( L = \{x \mid -2 < x < 1 \ \vee\ x > 4\} \).</p>''')
+    + aufg(15, 'Bruch', 3, r'''    <p>Löse \( \dfrac{x+1}{x-6} < 0 \).</p>
+''' + I_LINS[5])
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p><strong>Abstand</strong>; <strong>Faktor</strong>; <strong>dreht</strong>; <strong>Nenners</strong>.</p>''')
+    + loes(2, r'''    <p>(a) \( 11 \). (b) \( |-9| = 9 \). (c) \( \pi > 3 \), also ist \( 3 - \pi \) negativ und \( |3 - \pi| = \pi - 3 \).</p>''')
+    + loes(3, r'''    <p>(a) Zwei: Es gibt zwei Zahlen mit Abstand \(2\) von \(8\). (b) Eine: Nur \(8\) hat Abstand \(0\).
+    (c) Keine: Ein Abstand ist nie negativ.</p>''')
+    + loes(4, r'''    <p>\( x + 6 = 4 \) gibt \( x = -2 \), \( x + 6 = -4 \) gibt \( x = -10 \): \( L = \{-10;\ -2\} \).
+    Das sind die beiden Zahlen mit Abstand \(4\) von \(-6\).</p>''')
+    + loes(5, r'''    <p>\( 3x - 2 = 10 \) gibt \( x = 4 \), \( 3x - 2 = -10 \) gibt \( x = -\tfrac{8}{3} \):
+    \( L = \left\{-\tfrac{8}{3};\ 4\right\} \).</p>''')
+    + loes(6, r'''    <p>Fall 1: \( x - 4 = 3x + 8 \), also \( x = -6 \). Fall 2: \( x - 4 = -(3x + 8) \), also \( 4x = -4 \) und \( x = -1 \).</p>
+    <p>Probe: \( x = -6 \) gibt links \(10\), rechts \(-10\) (Scheinlösung). \( x = -1 \) gibt \( 5 = 5 \) ✓. \( L = \{-1\} \).</p>''')
+    + loes(7, r'''    <p>Der Abstand von \(-3\) ist kleiner als \(5\): \( L = \;]{-8};\ 2[ \).</p>''')
+    + loes(8, r'''    <p>\( x^2 - x - 20 = (x-5)(x+4) \). Jeden Faktor null setzen: \( L = \left\{-6;\ -4;\ \tfrac{1}{2};\ 5\right\} \).</p>''')
+    + loes(9, r'''    <p>\( x^3 - 6x^2 + 8x = 0 \), also \( x(x-2)(x-4) = 0 \) und \( L = \{0;\ 2;\ 4\} \).
+    Beim Dividieren durch \(x\) geht \( x = 0 \) verloren, denn durch null darf man nicht dividieren.</p>''')
+    + loes(10, r'''    <p>\( x^2 = 7 \) gibt \( x = \pm\sqrt{7} \). \( x^2 + 3 \) ist mindestens \(3\), also nie null.
+    Zwei reelle Lösungen: \( L = \{-\sqrt{7};\ \sqrt{7}\} \).</p>''')
+    + loes(11, r'''    <p>\( -5x \leq 15 \), also \( x \geq -3 \) (Zeichen gedreht) und \( L = [-3;\ +\infty[ \).
+    Testwert \( x = 0 \): \( 3 \leq 18 \) ✓</p>''')
+    + loes(12, r'''    <p>\( x^2 + x - 12 < 0 \), also \( (x+4)(x-3) < 0 \). Vorzeichen des Produkts: \(+\) links von \(-4\), \(-\) zwischen \(-4\) und \(3\),
+    \(+\) rechts von \(3\). \( L = \;]{-4};\ 3[ \).</p>''')
+    + loes(13, r'''    <p>\( (x-2)^2 \) ist nie negativ, das Vorzeichen bestimmt \( x(x+4) \): positiv für \( x < -4 \) und für \( x > 0 \).
+    Bei \( x = 2 \) ist das Produkt null, die \(2\) gehört nicht dazu.</p>
+    <p>\( L = \;]{-\infty};\ {-4}[ \;\cup\; ]0;\ 2[ \;\cup\; ]2;\ +\infty[ \).</p>''')
+    + loes(14, r'''    <p>Schnittstellen \( x = -2 \) (\( 2 = 2 \) ✓) und \( x = 6 \) (\( 6 = 6 \) ✓). Dazwischen liegt die V-Kurve unter der Geraden,
+    wegen \( \leq \) gehören die Grenzen dazu: \( L = [-2;\ 6] \).</p>
+<svg viewBox="0 0 328 224" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:330px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="V-Kurve y = |x| und Gerade y = 0.5x + 3 mit den Schnittpunkten (−2 | 2) und (6 | 6). Dazwischen liegt die V-Kurve unter der Geraden.">
+  <path d="M8 8V216M34 8V216M60 8V216M86 8V216M112 8V216M138 8V216M164 8V216M190 8V216M216 8V216M242 8V216M268 8V216M294 8V216M320 8V216M8 216H320M8 190H320M8 164H320M8 138H320M8 112H320M8 86H320M8 60H320M8 34H320M8 8H320" stroke="#e5e7ec" stroke-width="1" fill="none"/>
+  <path d="M8 190H320M112 216V8" stroke="#374151" stroke-width="1.5" fill="none"/>
+  <path d="M312 186L320 190L312 194ZM108 16L112 8L116 16Z" fill="#374151"/>
+  <path d="M60 190H268" stroke="#1f6b3a" stroke-width="5"/>
+  <path d="M60 138V190" stroke="#1f6b3a" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M268 34V190" stroke="#1f6b3a" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <polyline points="8,86 112,190 294,8" fill="none" stroke="#1a4f8a" stroke-width="2.5" stroke-linejoin="round"/>
+  <polyline points="8,164 320,8" fill="none" stroke="#b85c00" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="60" cy="138" r="5" fill="#1f6b3a"/>
+  <circle cx="268" cy="34" r="5" fill="#1f6b3a"/>
+  <path d="M66 179H60V201H66M262 179H268V201H262" fill="none" stroke="#1f6b3a" stroke-width="2.6"/>
+  <g font-family="JetBrains Mono, monospace" font-size="12" fill="#6b7280" text-anchor="middle">
+    <text x="34" y="214">−3</text>
+    <text x="60" y="214">−2</text>
+    <text x="86" y="214">−1</text>
+    <text x="138" y="214">1</text>
+    <text x="164" y="214">2</text>
+    <text x="190" y="214">3</text>
+    <text x="216" y="214">4</text>
+    <text x="242" y="214">5</text>
+    <text x="268" y="214">6</text>
+    <text x="294" y="214">7</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="12" fill="#6b7280" text-anchor="end">
+    <text x="105" y="168">1</text>
+    <text x="105" y="142">2</text>
+    <text x="105" y="116">3</text>
+    <text x="105" y="90">4</text>
+    <text x="105" y="64">5</text>
+    <text x="105" y="38">6</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#374151"><text x="308" y="181">x</text><text x="121" y="21">y</text></g>
+  <text x="10.6" y="75.6" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#1a4f8a" stroke="#fff" stroke-width="4" paint-order="stroke">y = |x|</text>
+  <text x="122.4" y="52.2" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#b85c00" stroke="#fff" stroke-width="4" paint-order="stroke">y = ½x + 3</text>
+</svg>''')
+    + loes(15, r'''    <p>Nullstelle des Zählers \(-1\), Nullstelle des Nenners \(6\). Der Bruch ist negativ, wenn Zähler und Nenner verschiedene
+    Vorzeichen haben, also zwischen \(-1\) und \(6\): \( L = \;]{-1};\ 6[ \).</p>''')
 )
 
 J_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben aus Technik und Wirtschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Lösungsmengen als Intervalle angeben.</p>
+    <p>Sieben Anwendungsaufgaben aus Technik und Wirtschaft, nach zunehmendem Schwierigkeitsgrad
+    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Lösungsmengen als Intervalle angeben.
+    <strong>Hilfsmittel:</strong> Formelsammlung und Taschenrechner.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Fertigung</td><td>Toleranzprüfung</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">1</td><td>Fertigung</td><td>Buchse mit Grenzmassen</td><td class="s">●●○</td></tr>
       <tr><td class="nr">2</td><td>Elektrotechnik</td><td>Widerstands-Toleranz</td><td class="s">●●○</td></tr>
       <tr><td class="nr">3</td><td>Medizin</td><td>Fieber-Grenzen</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Betriebswirtschaft</td><td>Gewinnzone</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Wirtschaft</td><td>Break-even als Ungleichung</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Verkehr</td><td>Bremsweg-Limite</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">4</td><td>Wirtschaft</td><td>Break-even als Ungleichung</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">5</td><td>Verkehr</td><td>Bremsweg-Limite</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">6</td><td>Kultur</td><td>Eintrittspreis</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">7</td><td>Strassenbau</td><td>Gelände und Strasse</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Toleranzprüfung', 2, r'''    <p>Eine Welle hat das Sollmass \(25\) mm mit Toleranz \( \pm 0.02 \) mm:
-    brauchbar, wenn \( |d - 25| \leq 0.02 \).</p>
-    <p>(a) Gib das Toleranzband als Intervall an.</p>
-    <p>(b) Beurteile drei Werkstücke: \( 25.01 \), \( 24.97 \) und \( 25.02 \) mm.</p>
-''' + LINS4, tag='Fertigung')
-    + aufg(2, 'Widerstands-Toleranz', 2, r'''    <p>Ein Widerstand hat den Nennwert \( 470\ \Omega \) mit \(5\) % Toleranz.</p>
+    + aufg(1, 'Buchse mit Grenzmassen', 2, r'''    <p>Der Durchmesser \(d\) einer Buchse darf zwischen \(59.94\) mm und \(60.02\) mm liegen (Grenzen inbegriffen).</p>
+    <p>(a) Bestimme die Mitte und die grösste erlaubte Abweichung.</p>
+    <p>(b) Schreibe die Bedingung als Betragsungleichung.</p>
+    <p>(c) Beurteile drei Buchsen mit der Betragsungleichung: \(59.93\), \(59.97\) und \(60.02\) mm.</p>
+''' + I_LINS[5], tag='Fertigung')
+    + aufg(2, 'Widerstands-Toleranz', 2, r'''    <p>Ein Widerstand hat den Nennwert \( 220\ \Omega \) mit \(10\) % Toleranz.</p>
     <p>(a) Schreibe den zulässigen Bereich als Betragsungleichung.</p>
     <p>(b) Gib das Intervall an.</p>
-    <p>(c) Ist ein gemessener Wert von \( 495\ \Omega \) innerhalb der Toleranz?</p>
+    <p>(c) Ist ein gemessener Wert von \( 195\ \Omega \) innerhalb der Toleranz?</p>
 ''' + LINS4, tag='Elektrotechnik')
-    + aufg(3, 'Fieber-Grenzen', 2, r'''    <p>Als auffällig gilt eine Körpertemperatur, die um mehr als \(1.2\) °C von \(36.8\) °C
-    abweicht: \( |T - 36.8| > 1.2 \).</p>
-    <p>(a) Gib die auffälligen Temperaturbereiche an.</p>
-    <p>(b) Formuliere den unauffälligen Bereich als Intervall.</p>
+    + aufg(3, 'Fieber-Grenzen', 2, r'''    <p>Ein Messgerät meldet eine Körpertemperatur als auffällig, wenn sie um mehr als \(1.2\) °C von \(36.8\) °C abweicht.</p>
+    <p>(a) Schreibe die Bedingung als Betragsungleichung.</p>
+    <p>(b) Gib die auffälligen Temperaturbereiche an.</p>
+    <p>(c) Schreibe den unauffälligen Bereich als Intervall. Gehören die Grenzen dazu?</p>
 ''' + LINS4, tag='Medizin')
-    + aufg(4, 'Gewinnzone', 3, r'''    <p>Der Tagesgewinn beträgt \( G(x) = -(x-30)^2 + 400 \) (CHF, Stückzahl \(x\)).</p>
-    <p>(a) Forme \( G(x) > 0 \) in eine Betragsungleichung um.</p>
-    <p>(b) Bestimme die Gewinnzone.</p>
-    <p>(c) Bei welcher Stückzahl ist der Gewinn maximal?</p>
-''' + LINS4, tag='Betriebswirtschaft')
-    + aufg(5, 'Break-even als Ungleichung', 3, r'''    <p>Kosten \( K(x) = 2000 + 15x \), Erlös \( E(x) = 40x \).</p>
+    + aufg(4, 'Break-even als Ungleichung', 2, r'''    <p>Eine Produktion von \(x\) Stück kostet \( K(x) = 2000 + 15x \) und bringt den Erlös \( E(x) = 40x \) (beide in CHF).</p>
     <p>(a) Formuliere «Gewinn» als Ungleichung.</p>
     <p>(b) Löse sie und interpretiere die Grenze.</p>
-    <p>(c) Was ändert sich, wenn die Fixkosten auf \(2500\) steigen?</p>
+    <p>(c) Was ändert sich, wenn die Fixkosten auf \(2500\) CHF steigen?</p>
 ''' + LINS4, tag='Wirtschaft')
-    + aufg(6, 'Bremsweg-Limite', 3, r'''    <p>Faustregel für den Bremsweg: \( s = \dfrac{v^2}{100} \) (\(s\) in m, \(v\) in km/h).</p>
+    + aufg(5, 'Bremsweg-Limite', 2, r'''    <p>Faustregel für den Bremsweg: \( s = \dfrac{v^2}{100} \) (\(s\) in m, \(v\) in km/h).</p>
     <p>(a) Vor einem Hindernis stehen höchstens \(40\) m zur Verfügung. Formuliere die
     Bedingung als Ungleichung.</p>
-    <p>(b) Löse sie nach \(v\) auf — welche Höchstgeschwindigkeit ist zulässig?</p>
-    <p>(c) Warum ist die negative Lösung der Potenzgleichung hier bedeutungslos?</p>
+    <p>(b) Löse die Ungleichung zuerst für alle \( v \in \mathbb{R} \). Gib \(L\) als Intervall an.</p>
+    <p>(c) Welcher Teil von \(L\) passt zur Situation? Wie schnell darf man höchstens fahren?</p>
 ''' + LINS4, tag='Verkehr')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( [24.98;\ 25.02] \) mm.</p>
-    <p>(b) \( |25.01-25| = 0.01 \) ✓ brauchbar; \( |24.97-25| = 0.03 \) ✗ Ausschuss;
-    \( |25.02-25| = 0.02 \) ✓ gerade noch brauchbar (Randpunkt, \( \leq \)).</p>''')
-    + loes(2, r'''    <p>(a) \(5\) % von \(470\) sind \(23.5\): \( |R - 470| \leq 23.5 \).</p>
-    <p>(b) \( [446.5;\ 493.5]\ \Omega \).</p>
-    <p>(c) \( |495 - 470| = 25 > 23.5 \) — ausserhalb der Toleranz.</p>''')
-    + loes(3, r'''    <p>(a) \( T < 35.6 \) °C oder \( T > 38 \) °C.</p>
-    <p>(b) \( [35.6;\ 38] \) °C (mit \( \leq \): Randwerte gelten als unauffällig).</p>''')
-    + loes(4, r'''    <p>(a) \( (x-30)^2 < 400 \Leftrightarrow |x - 30| < 20 \).</p>
-    <p>(b) \( 10 < x < 50 \) Stück.</p>
-    <p>(c) Scheitel der Parabel: \( x = 30 \), Maximalgewinn \(400\) CHF.</p>''')
-    + loes(5, r'''    <p>(a) \( E(x) > K(x) \): \( 40x > 2000 + 15x \).</p>
-    <p>(b) \( 25x > 2000 \Rightarrow x > 80 \) — ab dem \(81\). Stück Gewinn.</p>
-    <p>(c) \( 25x > 2500 \Rightarrow x > 100 \) — die Gewinnzone beginnt später.</p>''')
-    + loes(6, r'''    <p>(a) \( \dfrac{v^2}{100} \leq 40 \).</p>
-    <p>(b) \( v^2 \leq 4000 \Rightarrow v \leq \sqrt{4000} \approx 63 \) km/h
-    (für \( v \geq 0 \)).</p>
-    <p>(c) Geschwindigkeiten sind hier nicht negativ — nur der Ast \( v \geq 0 \)
-    der Potenzgleichung ist physikalisch sinnvoll.</p>''')
+    + aufg(6, 'Eintrittspreis', 3, r'''    <p>Ein Kleintheater rechnet so: Kostet der Eintritt \(p\) CHF, kommen \( 120 - 4p \) Personen.</p>
+    <p>(a) Schreibe die Einnahmen \(E(p)\) als Produkt. Für welche Preise ist das Modell sinnvoll?</p>
+    <p>(b) Bei welchen Preisen betragen die Einnahmen mindestens \(800\) CHF? Löse mit der Vorzeichentabelle.</p>
+    <p>(c) Bei welchem Preis sind die Einnahmen am grössten, und wie gross sind sie dann?</p>
+''' + I_LINS[7], tag='Kultur')
+    + aufg(7, 'Gelände und Strasse', 3, r'''    <p>Eine Strasse wird horizontal durch ein Gelände gebaut. Das Gelände liegt um \( h(x) = 0.5x(x-4)(x-6) \) höher als die Strasse
+    (\(h\) in m, \(x\) in \(100\) m, \( 0 \leq x \leq 7 \)). Bei negativem \(h\) liegt es tiefer.</p>
+    <p>(a) An welchen Stellen liegen Gelände und Strasse gleich hoch? Gib die Entfernung vom Anfang in Metern an.</p>
+    <p>(b) Wo muss man Erde auffüllen, wo abtragen? Löse mit der Vorzeichentabelle.</p>
+    <p>(c) Berechne \( h(3) \) und \( h(5) \) und deute die Werte.</p>
+''' + I_LINS[7], tag='Strassenbau')
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) Mitte \( \tfrac{59.94 + 60.02}{2} = 59.98 \) mm, Abweichung höchstens \( 60.02 - 59.98 = 0.04 \) mm.</p>
+    <p>(b) \( |d - 59.98| \leq 0.04 \).</p>
+    <p>(c) \( |59.93 - 59.98| = 0.05 > 0.04 \): Ausschuss. \( |59.97 - 59.98| = 0.01 \): brauchbar.
+    \( |60.02 - 59.98| = 0.04 \): gerade noch brauchbar, denn die Grenze gehört dazu (\( \leq \)).</p>''')
+    + loes(2, r'''    <p>(a) \(10\) % von \(220\) sind \(22\): \( |R - 220| \leq 22 \) (in \( \Omega \)).</p>
+    <p>(b) \( [198;\ 242]\ \Omega \).</p>
+    <p>(c) Nein: \( |195 - 220| = 25 > 22 \).</p>''')
+    + loes(3, r'''    <p>(a) \( |T - 36.8| > 1.2 \) (\(T\) in °C).</p>
+    <p>(b) \( T < 35.6 \) °C oder \( T > 38.0 \) °C.</p>
+    <p>(c) \( [35.6;\ 38.0] \) °C. Die Grenzen gehören dazu, denn «um mehr als» schliesst sie beim auffälligen Bereich aus.</p>''')
+    + loes(4, r'''    <p>(a) \( E(x) > K(x) \), also \( 40x > 2000 + 15x \).</p>
+    <p>(b) \( 25x > 2000 \), also \( x > 80 \): Gewinn ab dem \(81.\) Stück. Bei \(80\) Stück sind Erlös und Kosten gleich.</p>
+    <p>(c) \( 25x > 2500 \), also \( x > 100 \): Gewinn erst ab dem \(101.\) Stück.</p>''')
+    + loes(5, r'''    <p>(a) \( \dfrac{v^2}{100} \leq 40 \).</p>
+    <p>(b) \( v^2 \leq 4000 \), also \( |v| \leq \sqrt{4000} \) und \( L = [-\sqrt{4000};\ \sqrt{4000}] \approx [-63.2;\ 63.2] \).</p>
+    <p>(c) Hier ist \( v \geq 0 \). Es bleibt \( 0 \leq v \leq 63.2 \), man darf also höchstens rund \(63\) km/h fahren.</p>''')
+    + loes(6, r'''    <p>(a) \( E(p) = p \cdot (120 - 4p) \), sinnvoll für \( 0 \leq p \leq 30 \) (sonst negative Besucherzahl).</p>
+    <p>(b) \( 120p - 4p^2 \geq 800 \), also \( -4p^2 + 120p - 800 \geq 0 \). Division durch \(-4\) dreht das Zeichen:
+    \( p^2 - 30p + 200 \leq 0 \), also \( (p-10)(p-20) \leq 0 \). Das Produkt ist zwischen den Nullstellen negativ: \( 10 \leq p \leq 20 \) (in CHF).</p>
+    <p>(c) In der Mitte der Nullstellen \(0\) und \(30\), bei \( p = 15 \) CHF: \( E(15) = 15 \cdot 60 = 900 \) CHF.</p>''')
+    + loes(7, r'''    <p>(a) \( h(x) = 0 \) für \( x = 0 \), \( x = 4 \), \( x = 6 \), also am Anfang, nach \(400\) m und nach \(600\) m.</p>
+    <p>(b) Vorzeichen von \(h\): \(+\) für \( 0 < x < 4 \), \(-\) für \( 4 < x < 6 \), \(+\) für \( 6 < x \leq 7 \).
+    Auffüllen zwischen \(400\) m und \(600\) m, abtragen zwischen \(0\) und \(400\) m sowie zwischen \(600\) m und \(700\) m.</p>
+    <p>(c) \( h(3) = 4.5 \): Nach \(300\) m müssen \(4.5\) m abgetragen werden. \( h(5) = -2.5 \): Nach \(500\) m müssen \(2.5\) m aufgefüllt werden.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
