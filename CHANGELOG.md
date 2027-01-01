@@ -123,7 +123,8 @@ Version 1.0 (2. August bis 10. Oktober 2026, unten mit ihrem Datum), vor allem:
 
 ### Geändert
 
-- **Eigene Zahlen in Animation und Clip:** SP 1.2, 2.1, 2.2a, 2.2b, 3.2a, 3.2b, 3.3, 3.4a und 3.4b, jeweils zusammen umgestellt und neu vertont.
+- **Eigene Zahlen in Animation und Clip:** SP 1.2, 2.2a, 2.2b, 3.2a, 3.2b, 3.3, 3.4a und 3.4b, jeweils zusammen umgestellt und
+  neu vertont; in SP 2.1 ein Beispiel im Text.
 - **Clips berichtigt:** sichtbare Kanten im Schrägbild (SP 4.1), Zuhause und Schule (GF 2.2b), Merksätze, Bezeichnungen wie auf der Themenseite,
   «≈» vor gerundeten Werten (GF 1.4 bis 5.4, SP 3.4b, 4.2b).
 - **«Winkel im Raum»** statt «Raumwinkel» (SP 4.1). Beim Drachen ist e überall die Symmetrieachse (GF 5.2b).
