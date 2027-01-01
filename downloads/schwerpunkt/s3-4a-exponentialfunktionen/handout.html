@@ -30,19 +30,18 @@ MathJax = {
     <h1>Handout — Theorie</h1>
   </header>
 
-
   <h2>1. Definition</h2>
 
   <div class="block block-def">
     <div class="block-titel">📘 Exponentialfunktion</div>
-    <p>Eine Funktion \( f : \mathbb{R} \longrightarrow \mathbb{R}^+ \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = a^x, \qquad a \in \mathbb{R}^+,\quad a \neq 1 \]
-    <p>heisst <strong>Exponentialfunktion</strong> mit der Basis \(a\). Die Variable steht im
-    <strong>Exponenten</strong>.</p>
+    <p>Ist \(a\) eine positive Zahl und \( a \neq 1 \), dann heisst</p>
+    \[ f : \mathbb{R} \longrightarrow \mathbb{R}^+, \qquad f(x) = a^x \]
+    <p><strong>Exponentialfunktion</strong> zur Basis \(a\). Die Variable steht im <strong>Exponenten</strong>.
+    Auch \( y = k \cdot a^x \) mit \( k \neq 0 \) nennt man Exponentialfunktion, \(k\) ist der Startwert (Wert bei \( x = 0 \)).</p>
   </div>
 
-  <p><strong>Ausgeschlossene Basen:</strong> \(a = 1\) ergäbe die konstante Funktion \(y = 1\);
-  Basen \(a \leq 0\) sind nicht für alle reellen Exponenten definiert.</p>
+  <p><strong>Ausgeschlossene Basen:</strong> Für \(a = 1\) ergäbe sich die konstante Funktion \(y = 1\). Für
+  \(a \leq 0\) wäre \(a^x\) nicht für jedes reelle \(x\) definiert, zum Beispiel \( (-2)^{1/2} \) oder \( 0^{-1} \).</p>
 
   <h2>2. Eigenschaften</h2>
   <table class="ftb-tabelle">
@@ -51,12 +50,12 @@ MathJax = {
       <tr><td class="li">Definitionsmenge</td><td colspan="2">\( D = \mathbb{R} \)</td></tr>
       <tr><td class="li">Wertemenge</td><td colspan="2">\( W = \mathbb{R}^+ \)</td></tr>
       <tr><td class="li">Gemeinsamer Punkt</td><td colspan="2">\( (0 \mid 1) \), denn \( a^0 = 1 \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td colspan="2">—</td></tr>
-      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): steigend (Wachstum)</td><td class="li">\( a < 1 \): fallend (Zerfall)</td></tr>
-      <tr><td class="li">Asymptote</td><td colspan="2">\(x\)-Achse (\( y = 0 \))</td></tr>
+      <tr><td class="li">Nullstellen</td><td colspan="2">keine, denn \( a^x > 0 \)</td></tr>
+      <tr><td class="li">Verlauf</td><td class="li">\( a > 1 \): streng steigend (Wachstum)</td><td class="li">\( 0 < a < 1 \): streng fallend (Zerfall)</td></tr>
+      <tr><td class="li">Asymptote</td><td class="li">\(x\)-Achse (\( y = 0 \)), links</td><td class="li">\(x\)-Achse (\( y = 0 \)), rechts</td></tr>
     </tbody>
   </table>
-  <p>Spiegelung an der \(y\)-Achse wechselt zwischen Wachstum und Zerfall:
+  <p>Ersetzt man \(x\) durch \(-x\), wird der Graph an der \(y\)-Achse gespiegelt, aus Wachstum wird Zerfall:
   \( a^{-x} = \left(\tfrac{1}{a}\right)^{x} \).</p>
 
   <h2>3. Transformationen</h2>
@@ -65,37 +64,54 @@ MathJax = {
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
       <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung (nach rechts für \(u > 0\))</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung — die Asymptote wandert mit zu \( y = v \)</td></tr>
-      <tr><td>\(|k|\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(|k| < 1\)) in \(y\)-Richtung</td></tr>
-      <tr><td>\(k < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung, die Asymptote wandert mit zu \( y = v \)</td></tr>
+      <tr><td>\(k\)</td><td class="li">Streckung (\(|k| > 1\)) bzw. Stauchung (\(0 < |k| < 1\)) in \(y\)-Richtung mit dem Faktor \(|k|\)</td></tr>
+      <tr><td>\(k < 0\)</td><td class="li">zusätzlich Spiegelung an der \(x\)-Achse, der Graph liegt unter der Asymptote</td></tr>
     </tbody>
   </table>
 
   <h2>4. Zwei Besonderheiten</h2>
-  <p><strong>Streckung in \(x\) = Basiswechsel:</strong>
+  <p><strong>Streckung in \(x\)-Richtung ist ein Basiswechsel:</strong>
   \( a^{b \cdot x} = \left(a^b\right)^x = c^x \) mit \( c = a^b \).</p>
-  <p><strong>Streckung in \(y\) = Verschiebung in \(x\):</strong>
-  \( a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x \). Die Graphen von \( k \cdot a^x \) und
-  \( a^{x-u} \) sind identisch, wenn \( k \cdot a^u = 1 \), d.h. \( u = -\log_a k \).</p>
+  <p><strong>Streckung in \(y\)-Richtung und Verschiebung in \(x\)-Richtung führen zum selben Graphen</strong>, wenn der
+  Faktor \(k\) positiv ist: \( a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x \) mit \( k \cdot a^u = 1 \), also \( u = -\log_a k \).</p>
 
   <h2>5. Die natürliche Exponentialfunktion</h2>
   <div class="block block-def">
     <div class="block-titel">📘 e-Funktion</div>
-    <p>Exponentialfunktion mit der irrationalen Basis \( e \approx 2.71828 \) (Eulersche Zahl):
-    \( y = e^x \). Jede Exponentialfunktion lässt sich mit Basis \(e\) schreiben:</p>
-    \[ a^x = e^{b \cdot x} \qquad \text{mit } b = \ln a \]
+    <p>Die Eulersche Zahl \( e \approx 2.71828 \) ist irrational. Die Funktion \( y = e^x \) heisst natürliche
+    Exponentialfunktion. Jede andere Basis lässt sich in \(e\) umrechnen und umgekehrt:</p>
+    \[ a^x = e^{b \cdot x} \quad \text{mit } b = \ln a \qquad\qquad e^{b \cdot x} = a^x \quad \text{mit } a = e^b \]
+    <p>Mit einer beliebigen Basis \(c\): \( a^x = c^{\,b \cdot x} \) mit \( b = \log_c a \).</p>
   </div>
 
-  <h2>6. Modellieren von Wachstum und Zerfall</h2>
-  <p>Startwert \(N_0\), pro Schritt Faktor \(a\): \( N(t) = N_0 \cdot a^t \). Prozentuale Änderung
-  um \(p\,\%\) pro Schritt: \( a = 1 \pm \tfrac{p}{100} \). Verdopplung alle \(T\) Schritte:
-  \( N(t) = N_0 \cdot 2^{t/T} \); Halbierung alle \(T\) Schritte: \( N(t) = N_0 \cdot 0.5^{\,t/T} \).</p>
+  <h2>6. Wachstum und Zerfall</h2>
+  <p>Startwert \(N_0\), Faktor \(a\) pro Zeiteinheit: \( N(t) = N_0 \cdot a^t \).</p>
+  <table class="ftb-tabelle">
+    <thead><tr><th>Bekannt ist …</th><th>Faktor oder Funktion</th></tr></thead>
+    <tbody>
+      <tr><td class="li">Zunahme bzw. Abnahme um \(p\,\%\) pro Zeiteinheit</td><td>\( a = 1 + \tfrac{p}{100} \) bzw. \( a = 1 - \tfrac{p}{100} \)</td></tr>
+      <tr><td class="li">Verdopplungszeit \(T\)</td><td>\( N(t) = N_0 \cdot 2^{t/T} \)</td></tr>
+      <tr><td class="li">Halbwertszeit \(T\)</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T} \)</td></tr>
+      <tr><td class="li">Faktor \(q\) in der Zeit \(T\)</td><td>\( N(t) = N_0 \cdot q^{\,t/T} \)</td></tr>
+    </tbody>
+  </table>
+  <p>Halbwertszeit aus dem Faktor: \( T = \dfrac{\ln 0.5}{\ln a} \), Verdopplungszeit: \( T = \dfrac{\ln 2}{\ln a} \).
+  Beide hängen nicht vom Startwert ab.</p>
+
+  <h2>7. Sättigung</h2>
+  <div class="block block-def">
+    <div class="block-titel">📘 Beschränktes Wachstum</div>
+    <p>Der <strong>Abstand</strong> zum Sättigungswert \(S\) nimmt exponentiell ab (\(A = f(0)\) ist der Startwert):</p>
+    \[ f(t) = S - (S - A)\,e^{-kt}, \qquad k > 0 \]
+    <p>Die Gerade \( y = S \) ist horizontale Asymptote. Für \( A < S \) steigt die Kurve, für \( A > S \) fällt sie.</p>
+  </div>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Exponentialfunktionen wachsen mit konstantem <strong>Faktor</strong> pro Schritt — nicht mit
-    konstantem Summand. Alle Kurven laufen durch \( (0 \mid 1) \), bleiben positiv und haben die
-    \(x\)-Achse als Asymptote. Die Basis entscheidet: \( a > 1 \) Wachstum, \( a < 1 \) Zerfall.</p>
+    <p>Bei Exponentialfunktionen ist der <strong>Faktor</strong> pro Schritt konstant, nicht der Zuwachs. Alle Kurven
+    \( y = a^x \) laufen durch \( (0 \mid 1) \), bleiben positiv und haben die \(x\)-Achse als Asymptote. Die Basis
+    entscheidet: \( a > 1 \) Wachstum, \( 0 < a < 1 \) Zerfall.</p>
   </div>
 
   <footer class="doc-fuss">

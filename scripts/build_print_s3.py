@@ -1664,7 +1664,7 @@ D_SERIE = (
       <tr><td class="nr">3</td><td>Elektrotechnik</td><td>Kondensator entladen</td><td class="s">●●○</td></tr>
       <tr><td class="nr">4</td><td>Finanzmathematik</td><td>Rendite einer Anlage</td><td class="s">●●●</td></tr>
       <tr><td class="nr">5</td><td>Physik</td><td>Luftdruck aus zwei Messungen</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Physik</td><td>Tee kühlt ab</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Physik</td><td>Suppe kühlt ab</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
@@ -1698,10 +1698,10 @@ D_SERIE = (
     <p>(b) Was bedeuten \( p_0 \) und \(a\) in der Situation?</p>
     <p>(c) In welcher Höhe beträgt der Luftdruck \(500\) hPa?</p>
 ''' + D_LINS12, tag='Physik')
-    + aufg(6, 'Tee kühlt ab', 3, r'''    <p>Ein Tee hat \( 92\,°\text{C} \), im Raum sind es \( 22\,°\text{C} \). Alle \(10\) Minuten sinkt der Abstand zur Raumtemperatur auf
+    + aufg(6, 'Suppe kühlt ab', 3, r'''    <p>Eine Suppe hat \( 92\,°\text{C} \), im Raum sind es \( 22\,°\text{C} \). Alle \(10\) Minuten sinkt der Abstand zur Raumtemperatur auf
     \(60\,\%\).</p>
     <p>(a) Gib die Funktionsgleichung \( T(t) \) an (\(t\) in Minuten).</p>
-    <p>(b) Wie warm ist der Tee nach \(20\) Minuten?</p>
+    <p>(b) Wie warm ist die Suppe nach \(20\) Minuten?</p>
     <p>(c) Nach welcher Zeit sind es noch \( 25\,°\text{C} \)?</p>
     <p>(d) Schreibe \( T(t) \) in der Form \( S - (S - A) \cdot e^{-kt} \).</p>
     <p>(e) Skizziere den Graphen mit Asymptote.</p>

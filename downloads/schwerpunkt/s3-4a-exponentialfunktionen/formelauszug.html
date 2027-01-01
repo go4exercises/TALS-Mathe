@@ -40,18 +40,19 @@ MathJax = {
     <div class="quelle">Ergänzung zur Formelsammlung Promath (SBFI). Notation gemäss <em>Formeln, Tabellen, Begriffe</em> (FTB).</div>
   </header>
 
-
   <h2>1. Definition</h2>
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Exponentialfunktion</td>
-          <td>\( y = f(x) = a^x, \quad a \in \mathbb{R}^+,\; a \neq 1 \)</td></tr>
+          <td>\( f(x) = a^x, \quad a > 0,\; a \neq 1 \)</td></tr>
       <tr><td class="li">Spiegelung an \(y\)-Achse</td>
           <td>\( a^{-x} = \dfrac{1}{a^x} = \left(\dfrac{1}{a}\right)^{x} \)</td></tr>
       <tr><td class="li">e-Funktion</td>
           <td>\( y = e^x, \quad e \approx 2.71828 \)</td></tr>
-      <tr><td class="li">Basiswechsel zu \(e\)</td>
-          <td>\( a^x = e^{b \cdot x} \quad \text{mit } b = \ln a \)</td></tr>
+      <tr><td class="li">Basiswechsel zu \(e\) und zurück</td>
+          <td>\( a^x = e^{b \cdot x} \quad \text{mit } b = \ln a, \quad a = e^b \)</td></tr>
+      <tr><td class="li">Basiswechsel zu \(c\)</td>
+          <td>\( a^x = c^{\,b \cdot x} \quad \text{mit } b = \log_c a \)</td></tr>
     </tbody>
   </table>
 
@@ -63,7 +64,7 @@ MathJax = {
       <tr><td class="li">\(D\)</td><td>\( \mathbb{R} \)</td><td>\( \mathbb{R} \)</td></tr>
       <tr><td class="li">\(W\)</td><td>\( \mathbb{R}^+ \)</td><td>\( \mathbb{R}^+ \)</td></tr>
       <tr><td class="li">Gemeinsamer Punkt</td><td>\( (0 \mid 1) \)</td><td>\( (0 \mid 1) \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>—</td><td>—</td></tr>
+      <tr><td class="li">Nullstellen</td><td>keine</td><td>keine</td></tr>
       <tr><td class="li">Asymptote</td><td>\( y = 0 \) (links)</td><td>\( y = 0 \) (rechts)</td></tr>
     </tbody>
   </table>
@@ -74,28 +75,29 @@ MathJax = {
       <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = k \cdot a^{x-u} + v \)</td></tr>
       <tr><td class="li">Asymptote</td><td>\( y = v \)</td></tr>
       <tr><td class="li">Ordinatenabschnitt</td><td>\( y_0 = k \cdot a^{-u} + v \)</td></tr>
-      <tr><td class="li">Streckung in \(x\) = Basiswechsel</td><td>\( a^{b x} = (a^b)^x = c^x \)</td></tr>
-      <tr><td class="li">Streckung in \(y\) = Verschiebung in \(x\)</td><td>\( a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x, \quad k \cdot a^u = 1 \)</td></tr>
+      <tr><td class="li">Streckung in \(x\)-Richtung als Basiswechsel</td><td>\( a^{b x} = (a^b)^x = c^x \)</td></tr>
+      <tr><td class="li">Streckung in \(y\)-Richtung und Verschiebung in \(x\)-Richtung: gleicher Graph</td><td>\( k \cdot a^x = a^{x-u}, \quad u = -\log_a k \quad (k > 0) \)</td></tr>
     </tbody>
   </table>
 
-  <h2>4. Nullstellen von \( k \cdot a^x + v = 0 \)</h2>
+  <h2>4. Nullstellen von \( y = k \cdot a^x + v \)</h2>
   \[ a^x = -\frac{v}{k} \]
   <table class="ftb-tabelle">
-    <thead><tr><th>rechte Seite</th><th>Lösungen</th></tr></thead>
+    <thead><tr><th>rechte Seite</th><th>Nullstellen</th></tr></thead>
     <tbody>
       <tr><td>\( > 0 \)</td><td>genau eine: \( x_0 = \log_a\left(-\tfrac{v}{k}\right) \)</td></tr>
-      <tr><td>\( \leq 0 \)</td><td class="li">keine — denn \( a^x > 0 \) für alle \(x\)</td></tr>
+      <tr><td>\( \leq 0 \)</td><td class="li">keine, denn \( a^x > 0 \) für alle \(x\)</td></tr>
     </tbody>
   </table>
 
-  <h2>5. Wachstums- und Zerfallsprozesse</h2>
+  <h2>5. Wachstum, Zerfall, Sättigung</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Grundform</td><td>\( N(t) = N_0 \cdot a^t \) (Startwert \(N_0\), Faktor \(a\) pro Schritt)</td></tr>
-      <tr><td class="li">Änderung um \(p\,\%\) pro Schritt</td><td>\( a = 1 \pm \dfrac{p}{100} \)</td></tr>
-      <tr><td class="li">Verdopplung alle \(T\) Schritte</td><td>\( N(t) = N_0 \cdot 2^{t/T} \)</td></tr>
-      <tr><td class="li">Halbierung alle \(T\) Schritte</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T} \)</td></tr>
+      <tr><td class="li" style="width:35%">Startwert \(N_0\), Faktor \(a\)</td><td>\( N(t) = N_0 \cdot a^t \)</td></tr>
+      <tr><td class="li">Änderung um \(p\,\%\) pro Zeiteinheit</td><td>\( a = 1 \pm \dfrac{p}{100} \)</td></tr>
+      <tr><td class="li">Verdopplungszeit \(T\)</td><td>\( N(t) = N_0 \cdot 2^{t/T}, \quad T = \dfrac{\ln 2}{\ln a} \)</td></tr>
+      <tr><td class="li">Halbwertszeit \(T\)</td><td>\( N(t) = N_0 \cdot 0.5^{\,t/T}, \quad T = \dfrac{\ln 0.5}{\ln a} \)</td></tr>
+      <tr><td class="li">Sättigung (Startwert \(A\), Sättigungswert \(S\))</td><td>\( f(t) = S - (S - A)\,e^{-kt}, \quad k > 0 \)</td></tr>
     </tbody>
   </table>
 
@@ -103,10 +105,12 @@ MathJax = {
   <table class="ftb-tabelle">
     <thead><tr><th>Gegeben</th><th>Vorgehen</th></tr></thead>
     <tbody>
-      <tr><td class="li">\( y = a^x \) durch \( P(x_1 \mid y_1) \)</td>
+      <tr><td class="li">\( y = a^x \) durch \( P(x_1 \mid y_1) \), \( x_1 \neq 0 \)</td>
           <td>\( a = y_1^{\,1/x_1} \)</td></tr>
       <tr><td class="li">\( y = k \cdot a^x \) durch \(P\) und \(Q\)</td>
           <td class="li">beide Punkte einsetzen, Gleichungen dividieren → \(a\), dann \(k\)</td></tr>
+      <tr><td class="li">Graph von \( y = k \cdot a^x + v \)</td>
+          <td class="li">Asymptote → \(v\), Punkt bei \( x = 0 \) → \(k\), zweiter Punkt → \(a\)</td></tr>
     </tbody>
   </table>
 

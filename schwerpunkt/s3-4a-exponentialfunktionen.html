@@ -217,7 +217,7 @@ MathJax = {
   <div class="pt-untertitel">RLP 3.4 · Teil 1 von 2</div>
 </div>
 
-<p class="lead"><strong>Exponentialfunktionen</strong> \(f(x) = a^x\) beschreiben Vorgänge mit konstantem <strong>Wachstumsfaktor</strong>: Bakterienkulturen, Zinseszins, radioaktiven Zerfall. Nicht der Zuwachs ist konstant wie bei linearen Funktionen, sondern der <strong>Faktor</strong> pro Schritt — darum wachsen diese Funktionen schneller als jede Potenzfunktion. Hier untersuchst du ihren Verlauf, die Wirkung der Basis \(a\), Streckungen und Verschiebungen sowie die natürliche Exponentialfunktion \(e^x\).</p>
+<p class="lead"><strong>Exponentialfunktionen</strong> \(f(x) = a^x\) beschreiben Vorgänge mit konstantem <strong>Wachstumsfaktor</strong>: Bakterienkulturen, Zinseszins, radioaktiven Zerfall. Nicht der Zuwachs ist konstant wie bei linearen Funktionen, sondern der <strong>Faktor</strong> pro Schritt. Für \(a &gt; 1\) wächst \(a^x\) darum auf lange Sicht schneller als jede Potenzfunktion. Hier untersuchst du den Verlauf, die Wirkung der Basis \(a\), Streckungen und Verschiebungen und die natürliche Exponentialfunktion \(e^x\). Damit beschreibst du Wachstum, Zerfall und Sättigung.</p>
 
 <div class="rlp-kompetenzen">
   <div class="rlp-titel">📋 Kompetenzen nach RLP 2030 — Teilgebiet 3.4</div>
@@ -237,11 +237,11 @@ MathJax = {
   <div class="lz-body">
     <ul>
       <li>Ich kann eine Exponentialfunktion \(f(x) = a^x\) erkennen und von Potenzfunktionen unterscheiden: Bei ihr steht die Variable im <strong>Exponenten</strong>.</li>
-      <li>Ich kann die Graphen für \(a &gt; 1\) (Wachstum) und \(0 &lt; a &lt; 1\) (Zerfall) ohne Hilfsmittel skizzieren.</li>
-      <li>Ich kann Definitions- und Wertemenge, den gemeinsamen Punkt \((0 \mid 1)\) und die Asymptote aller Exponentialkurven angeben.</li>
-      <li>Ich kann die Wirkung der Parameter in \(k \cdot a^{x-u} + v\) beschreiben und weiss, dass sich Streckung in \(y\)-Richtung und Verschiebung in \(x\)-Richtung gegenseitig ersetzen können.</li>
-      <li>Ich kann aus vorgegebenen Punkten die Basis \(a\) und den Faktor \(k\) einer Exponentialfunktion bestimmen.</li>
-      <li>Ich kann jede Exponentialfunktion mit der Basis \(e\) schreiben (Basiswechsel zur e-Funktion) und Wachstums- und Zerfallsprozesse damit modellieren.</li>
+      <li>Ich kann die Graphen für \(a &gt; 1\) (Wachstum) und \(0 &lt; a &lt; 1\) (Zerfall) ohne Hilfsmittel skizzieren und Definitionsmenge, Wertemenge, den gemeinsamen Punkt \((0 \mid 1)\) und die Asymptote angeben.</li>
+      <li>Ich kann die Wirkung der Parameter in \(k \cdot a^{x-u} + v\) beschreiben und zeigen, dass sich eine Streckung in \(y\)-Richtung (\(k &gt; 0\)) durch eine Verschiebung in \(x\)-Richtung ersetzen lässt.</li>
+      <li>Ich kann die Gleichung einer Exponentialfunktion aus zwei Punkten oder aus dem Graphen bestimmen.</li>
+      <li>Ich kann die Basis wechseln, insbesondere jede Exponentialfunktion mit der Basis \(e\) schreiben und umgekehrt.</li>
+      <li>Ich kann Wachstum, Zerfall und Sättigung mit einer Funktion beschreiben, Raten, Halbwerts- und Verdopplungszeiten berechnen und den Graphen deuten.</li>
     </ul>
   </div>
 </details>
@@ -258,11 +258,11 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — eine Bakterienkultur wächst</h2>
 
-<p>Eine Kultur aus <strong>1000 Bakterien</strong> wird in eine Petrischale mit Nährlösung gegeben. Unter diesen Bedingungen <strong>verdoppelt</strong> sich die Bakterienzahl jede Stunde. Nach \(t\) Stunden sind es also \(1000 \cdot 2^t\) Bakterien — in Tausend gezählt:</p>
+<p>In einer Kultur leben zu Beginn <strong>1000 Bakterien</strong>. Jede Stunde <strong>verdoppelt</strong> sich ihre Zahl: Nach einer Stunde sind es 2000, nach zwei Stunden 4000, nach \(t\) Stunden also \(1000 \cdot 2^t\). In Tausend gezählt heisst das:</p>
 
 \[ N(t) = 2^t \quad [\text{Tausend}] \]
 
-<p>Die Variable \(t\) steht im <strong>Exponenten</strong> — das ist das Kennzeichen jeder Exponentialfunktion. Wann überschreitet die Kultur die <strong>Million</strong>?</p>
+<p>Die Variable \(t\) steht im <strong>Exponenten</strong>. Daran erkennst du eine Exponentialfunktion. Wann überschreitet die Kultur die <strong>Million</strong>?</p>
 
 <div class="widget">
   <div class="widget-header">
@@ -277,7 +277,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Pro Stunde immer <strong>Faktor 2</strong> — egal wo man startet. Der absolute Zuwachs explodiert dadurch: Von Stunde 9 auf 10 kommen über 500&nbsp;000 Bakterien dazu. Die Million fällt nach knapp \(10\) Stunden (\(2^{10} = 1024\)).</div>
+          <div class="ah-text">Pro Stunde immer <strong>Faktor 2</strong> — egal wo man startet. Der absolute Zuwachs wird dadurch immer grösser: Von Stunde 9 auf 10 kommen über 500&nbsp;000 Bakterien dazu. Die Million fällt nach knapp \(10\) Stunden (\(2^{10} = 1024\)).</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -297,7 +297,7 @@ MathJax = {
     <div class="formel-live">
       <div class="fl-label">Funktion und Auswertung</div>
       <div class="fl-eq">N(<span class="tx-blau">t</span>) = 1000·2<sup class="tx-blau">t</sup></div>
-      <div class="fl-eq" id="bk-eq" style="font-size:0.95rem;margin-top:4px">N(<span class="tx-blau">5.0</span>) = 1000·2<sup class="tx-blau">5.0</sup> = 32000 Bakterien</div>
+      <div class="fl-eq" id="bk-eq" style="font-size:0.95rem;margin-top:4px">N(<span class="tx-blau">5.0</span>) = 1000·2<sup class="tx-blau">5.0</sup> = 32&#8239;000 Bakterien</div>
     </div>
     <div class="cv-wrap" style="max-width:520px"><canvas id="bk-canvas" height="240"></canvas></div>
   </div>
@@ -305,19 +305,19 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Was sehen wir?</div>
-  <p>Der Zusammenhang \(t \mapsto N\) ist weder linear noch eine Potenzfunktion — pro Zeitschritt wird mit einem <strong>konstanten Faktor</strong> multipliziert:</p>
+  <p>Der Zusammenhang \(t \mapsto N\) ist weder linear noch eine Potenzfunktion. Pro Zeitschritt wird mit einem <strong>konstanten Faktor</strong> multipliziert:</p>
   <ul style="margin-top:6px">
     <li>Jede Stunde: Faktor \(2\). Drei Stunden: Faktor \(2^3 = 8\). Der Zuwachs ist <strong>prozentual konstant</strong> (+100 % pro Stunde), nicht absolut konstant.</li>
-    <li>Der Graph startet scheinbar flach und wird immer steiler — links schmiegt er sich an die \(t\)-Achse an.</li>
+    <li>Der Graph wird immer steiler. Am Anfang sieht er fast flach aus, weil die \(N\)-Achse bis über eine Million reicht. Er beginnt aber bei \(1000\) und nicht bei null.</li>
   </ul>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Zeit wird um \(3\) Stunden erhöht. Um welchen Faktor wächst die Bakterienzahl \(N(t) = 1000 \cdot 2^t\)?</p><ul class="mc-optionen"><li data-opt="A">Faktor 3</li><li data-opt="B">Faktor 6</li><li data-opt="C">Faktor 8</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> \(N(t+3) = 1000 \cdot 2^{t+3} = 2^3 \cdot 1000 \cdot 2^t = 8 \cdot N(t)\) — unabhängig von \(t\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Die Zeit wird um \(3\) Stunden erhöht. Um welchen Faktor wächst die Bakterienzahl \(N(t) = 1000 \cdot 2^t\)?</p><ul class="mc-optionen"><li data-opt="A">Faktor 3</li><li data-opt="B">Faktor 6</li><li data-opt="C">Faktor 8</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> \(N(t+3) = 1000 \cdot 2^{t+3} = 2^3 \cdot 1000 \cdot 2^t = 8 \cdot N(t)\). Das gilt für jeden Zeitpunkt \(t\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei einer Exponentialfunktion steht die Variable im <span class="mc-luecke"></span> — bei einer Potenzfunktion dagegen in der Basis.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Exponenten — vergleiche \(2^x\) (Exponentialfunktion) mit \(x^2\) (Potenzfunktion).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne die Bakterienzahl nach \(4\) Stunden.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(N(4) = 1000 \cdot 2^4 = 1000 \cdot 16 = 16\,000\) Bakterien.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Stelle die Gleichung für den Zeitpunkt auf, an dem die Kultur \(1\) Million Bakterien erreicht. Woran scheitert das Auflösen mit den bisherigen Mitteln?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Ansatz: \(1000 \cdot 2^t = 1\,000\,000\), also \(2^t = 1000\). Die Unbekannte steht im <strong>Exponenten</strong> — zum Auflösen braucht es den Logarithmus: \(t = \log_2 1000 \approx 9.97\) h. Genau darum geht es in <a href="s3-4b-logarithmusfunktionen.html">Teil 2</a>.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Stelle die Gleichung für den Zeitpunkt auf, an dem die Kultur \(1\) Million Bakterien erreicht. Mit welchem Werkzeug löst du sie?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(1000 \cdot 2^t = 1\,000\,000\), also \(2^t = 1000\). Die Unbekannte steht im <strong>Exponenten</strong>, darum braucht es den Logarithmus aus <a href="s1-3-logarithmen.html">1.3</a>: \(t = \log_2 1000 = \dfrac{\ln 1000}{\ln 2} \approx 9.97\) h.</div></details></div>
 </details>
 
 
@@ -331,32 +331,33 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Exponentialfunktion</div>
-  <p>Eine Funktion \(f : \mathbb{R} \longrightarrow \mathbb{R}^+\) mit einer Gleichung der Form</p>
-  \[ y = f(x) = a^x, \qquad a \in \mathbb{R}^+,\quad a \neq 1 \]
-  <p>heisst <strong>Exponentialfunktion</strong> mit der Basis \(a\). Die unabhängige Variable \(x\) steht im <strong>Exponenten</strong>.</p>
+  <p>Ist \(a\) eine positive Zahl und \(a \neq 1\), dann heisst</p>
+  \[ f : \mathbb{R} \longrightarrow \mathbb{R}^+, \qquad f(x) = a^x \]
+  <p><strong>Exponentialfunktion</strong> zur Basis \(a\). Die Variable \(x\) steht im <strong>Exponenten</strong>, die Basis ist eine feste Zahl.</p>
+  <p style="margin-top:6px">Auch gestreckte Funktionen \(y = k \cdot a^x\) mit \(k \neq 0\) nennt man Exponentialfunktionen. Der Faktor \(k\) ist dann der Wert bei \(x = 0\), der <strong>Startwert</strong>.</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:8px">
   <div class="block-titel">💡 Warum \(a \neq 1\) und \(a &gt; 0\)?</div>
   <ul style="margin-top:4px">
-    <li>\(a = 1\): Es ergäbe sich die <strong>konstante Funktion</strong> \(y = 1^x = 1\) — kein Wachstum, kein Zerfall.</li>
-    <li>\(a \leq 0\): Potenzen wie \((-2)^{1/2}\) sind nicht für alle reellen Exponenten definiert — darum werden nur positive Basen zugelassen.</li>
+    <li>\(a = 1\): Wegen \(1^x = 1\) ergäbe sich die <strong>konstante Funktion</strong> \(y = 1\), also weder Wachstum noch Zerfall.</li>
+    <li>\(a \leq 0\): Dann wäre \(a^x\) nicht für jedes reelle \(x\) definiert. Beispiele: \((-2)^{1/2} = \sqrt{-2}\) und \(0^{-1} = \tfrac{1}{0}\).</li>
   </ul>
-  <p style="margin-top:6px">Für den Umgang mit Exponentialfunktionen sind die Potenzgesetze zentral — sie werden auf der Seite <a class="quer" href="s1-2-potenzen.html">↩ 1.2 Potenzen</a> behandelt.</p>
+  <p style="margin-top:6px">Wer mit Exponentialfunktionen rechnet, rechnet mit Potenzen. Die Regeln dazu findest du auf der Seite <a class="quer" href="s1-2-potenzen.html">↩ 1.2 Potenzen</a>.</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Spiegelung an der \(y\)-Achse — Wachstum wird Zerfall</div>
-  <p>Wird die Kurve \(k:\ y = a^x\) an der \(y\)-Achse gespiegelt (Ersetzung \(x \to -x\)), entsteht die Kurve</p>
-  \[ k':\ y = a^{-x} = \frac{1}{a^x} = \left(\frac{1}{a}\right)^{x} \]
-  <p>Aus einer steigenden Kurve (Wachstum) wird eine fallende Kurve (Zerfall) — und umgekehrt. Die Basen \(a\) und \(\tfrac{1}{a}\) gehören zu spiegelbildlichen Graphen.</p>
+  <p>Ersetzt man \(x\) durch \(-x\), wird der Graph von \(y = a^x\) an der \(y\)-Achse gespiegelt. Der neue Funktionsterm ist</p>
+  \[ a^{-x} = \frac{1}{a^x} = \left(\frac{1}{a}\right)^{x} \]
+  <p>Zu den Basen \(a\) und \(\tfrac{1}{a}\) gehören also spiegelbildliche Graphen: Der eine steigt, der andere fällt. Ein Beispiel sind \(2.5^x\) und \(0.4^x\), denn \(\tfrac{1}{2.5} = 0.4\).</p>
 </div>
 
 
 <!-- ══ 4. DARSTELLUNGEN ══ -->
 <h2 id="darstellungen">Die drei Darstellungen</h2>
 
-<p>Verändere die Basis \(a\) und den Eingabewert \(x\) — Gleichung, Wertetabelle und Graph aktualisieren sich gleichzeitig.</p>
+<p>Verändere die Basis \(a\) und den Eingabewert \(x\). Gleichung, Wertetabelle und Graph ändern sich gleichzeitig.</p>
 
 <div class="widget">
   <div class="widget-header">
@@ -371,7 +372,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Alle Graphen laufen durch \((0 \mid 1)\), denn \(a^0 = 1\). Grössere Basis heisst steilerer Anstieg rechts und schnelleres Abklingen links. \(a = \tfrac{1}{2}\) ist das Spiegelbild von \(a = 2\) — und die Funktionswerte sind <strong>immer positiv</strong>, nie null.</div>
+          <div class="ah-text">Alle Graphen laufen durch \((0 \mid 1)\), denn \(a^0 = 1\). Für \(a &gt; 1\) gilt: Je grösser die Basis, desto steiler der Anstieg rechts und desto schneller das Abklingen links. Der Graph zu \(a = \tfrac{1}{2}\) ist das Spiegelbild des Graphen zu \(a = 2\), und die Funktionswerte sind <strong>immer positiv</strong>, nie null.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -412,10 +413,10 @@ MathJax = {
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Definition und Darstellungen</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche der folgenden Funktionen ist eine Exponentialfunktion im Sinn der Definition?</p><ul class="mc-optionen"><li data-opt="A">\(f(x) = x^3\)</li><li data-opt="B">\(f(x) = 3^x\)</li><li data-opt="C">\(f(x) = 3 \cdot x\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Bei \(3^x\) steht die Variable im Exponenten. \(x^3\) ist eine Potenzfunktion, \(3x\) eine lineare Funktion.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Alle Graphen von Exponentialfunktionen \(y = a^x\) gehen durch den Punkt <span class="mc-luecke"></span>, denn \(a^0 = 1\) für jede zulässige Basis.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((0 \mid 1)\) — der Ordinatenabschnitt ist immer \(y_0 = 1\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Der Graph von \(f(x) = \left(\tfrac{2}{5}\right)^x\) wird an der \(y\)-Achse gespiegelt. Wie lautet die Gleichung der Bildfunktion \(g\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(g(x) = f(-x) = \left(\tfrac{2}{5}\right)^{-x} = \left(\tfrac{5}{2}\right)^{x}\) — aus Zerfall wird Wachstum.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Begründe, warum die Wertemenge von \(y = a^x\) nur aus positiven Zahlen besteht — und warum die \(0\) nicht dazugehört.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Eine positive Basis \(a\), beliebig oft multipliziert oder als Wurzel/Kehrwert genommen, bleibt positiv: \(a^x &gt; 0\) für alle \(x\). Der Wert \(0\) wird nie erreicht — \(a^x = 0\) hat keine Lösung, die Kurve nähert sich der \(x\)-Achse nur asymptotisch. Also \(W = \mathbb{R}^+\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche der folgenden Funktionen ist eine Exponentialfunktion im Sinn der Definition?</p><ul class="mc-optionen"><li data-opt="A">\(f(x) = x^5\)</li><li data-opt="B">\(f(x) = 5^x\)</li><li data-opt="C">\(f(x) = 5 \cdot x\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Bei \(5^x\) steht die Variable im Exponenten. \(x^5\) ist eine Potenzfunktion, \(5x\) eine lineare Funktion.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Alle Graphen von Exponentialfunktionen \(y = a^x\) gehen durch den Punkt <span class="mc-luecke"></span>, denn \(a^0 = 1\) für jede zulässige Basis.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((0 \mid 1)\). Der Ordinatenabschnitt ist immer \(y_0 = 1\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Spiegle den Graphen von \(f(x) = 0.8^x\) an der \(y\)-Achse. Welche Gleichung hat die Bildfunktion \(g\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(g(x) = f(-x) = 0.8^{-x} = \left(\tfrac{1}{0.8}\right)^{x} = 1.25^{x}\). Aus Zerfall wird Wachstum.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum besteht die Wertemenge von \(y = a^x\) nur aus positiven Zahlen, und warum gehört die \(0\) nicht dazu?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Eine positive Basis \(a\), beliebig oft multipliziert oder als Wurzel/Kehrwert genommen, bleibt positiv: \(a^x &gt; 0\) für alle \(x\). Die Gleichung \(a^x = 0\) hat keine Lösung, die Kurve kommt der \(x\)-Achse nur beliebig nahe. Also \(W = \mathbb{R}^+\).</div></details></div>
 </details>
 
 
@@ -431,8 +432,8 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">Ordinatenabschnitt</td><td colspan="2">\(y_0 = 1\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Nullstellen</td><td colspan="2">—</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Symmetrien</td><td colspan="2">—</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Verlauf</td><td style="text-align:left;font-family:var(--sans)">\(a &gt; 1\): Kurve steigt von links nach rechts</td><td style="text-align:left;font-family:var(--sans)">\(a &lt; 1\): Kurve fällt von links nach rechts</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Asymptote</td><td colspan="2">\(x\)-Achse (\(y = 0\))</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Verlauf</td><td style="text-align:left;font-family:var(--sans)">\(a &gt; 1\): streng steigend (Wachstum)</td><td style="text-align:left;font-family:var(--sans)">\(0 &lt; a &lt; 1\): streng fallend (Zerfall)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Asymptote</td><td style="text-align:left;font-family:var(--sans)">\(x\)-Achse (\(y = 0\)), links</td><td style="text-align:left;font-family:var(--sans)">\(x\)-Achse (\(y = 0\)), rechts</td></tr>
   </tbody>
 </table>
 
@@ -449,7 +450,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Alle Kurven laufen durch \((0 \mid 1)\) und bleiben oberhalb der \(x\)-Achse. Je grösser die Basis, desto steiler rechts von der \(y\)-Achse. \(\left(\tfrac{1}{2}\right)^x\) ist das Spiegelbild von \(2^x\), und \(e^x\) liegt zwischen \(2^x\) und \(3^x\), denn \(e \approx 2.718\).</div>
+        <div class="ah-text">Alle Kurven laufen durch \((0 \mid 1)\) und bleiben oberhalb der \(x\)-Achse. Für \(a &gt; 1\) gilt: Je grösser die Basis, desto steiler rechts von der \(y\)-Achse. \(\left(\tfrac{1}{2}\right)^x\) ist das Spiegelbild von \(2^x\), und \(e^x\) liegt zwischen \(2^x\) und \(3^x\), denn \(e \approx 2.718\).</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -458,7 +459,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Klicke auf eine Funktion — ihr Graph mit dem gemeinsamen Punkt wird angezeigt:</p>
+    <p>Klicke auf eine Funktion, dann erscheint ihr Graph mit dem gemeinsamen Punkt:</p>
   </div>
   <div class="widget-body">
   
@@ -470,10 +471,10 @@ MathJax = {
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Eigenschaften</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Aussage trifft auf <em>alle</em> Exponentialfunktionen \(y = a^x\) zu?</p><ul class="mc-optionen"><li data-opt="A">Sie haben genau eine Nullstelle.</li><li data-opt="B">Die \(x\)-Achse ist horizontale Asymptote.</li><li data-opt="C">Die Wertemenge ist \(\mathbb{R}\).</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Für \(a &gt; 1\) schmiegt sich die Kurve links an die \(x\)-Achse an, für \(a &lt; 1\) rechts. Nullstellen gibt es keine, und die Wertemenge ist \(\mathbb{R}^+\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Für Basen \(0 &lt; a &lt; 1\) <span class="mc-luecke"></span> die Exponentialkurve von links nach rechts — sie beschreibt einen Zerfallsprozess.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">fällt — z.B. \(y = \left(\tfrac{1}{2}\right)^x\): halbieren statt verdoppeln.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Bestimme die Basis \(a\) so, dass der Graph von \(y = a^x\) durch den Punkt \(Q = (1 \mid 0.25)\) geht.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(a^1 = 0.25\), also \(a = 0.25 = \tfrac{1}{4}\) — eine fallende Exponentialkurve.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Der Graph von \(y = a^x\) geht durch \(P = \left(\tfrac{3}{2} \mid 8\right)\). Bestimme die Basis \(a\).</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(a^{3/2} = 8 \;\Rightarrow\; a = 8^{2/3} = \left(\sqrt[3]{8}\right)^2 = 2^2 = 4\). Kontrolle: \(4^{3/2} = \left(\sqrt{4}\right)^3 = 2^3 = 8\) ✓</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Aussage trifft auf <em>alle</em> Exponentialfunktionen \(y = a^x\) zu?</p><ul class="mc-optionen"><li data-opt="A">Sie haben genau eine Nullstelle.</li><li data-opt="B">Die \(x\)-Achse ist horizontale Asymptote.</li><li data-opt="C">Die Wertemenge ist \(\mathbb{R}\).</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Für \(a &gt; 1\) schmiegt sich die Kurve links an die \(x\)-Achse an, für \(0 &lt; a &lt; 1\) rechts. Nullstellen gibt es keine, und die Wertemenge ist \(\mathbb{R}^+\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Für Basen \(0 &lt; a &lt; 1\) <span class="mc-luecke"></span> die Exponentialkurve von links nach rechts. Sie beschreibt einen Zerfall.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">fällt. Zum Beispiel \(y = \left(\tfrac{1}{2}\right)^x\): halbieren statt verdoppeln.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Der Punkt \(Q = (2 \mid 0.49)\) liegt auf dem Graphen von \(y = a^x\). Wie gross ist \(a\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(a^2 = 0.49\), also \(a = 0.7\). Die negative Lösung fällt weg, weil eine Basis positiv ist. Die Kurve fällt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Der Graph von \(y = a^x\) geht durch \(P = \left(-\tfrac{1}{2} \,\middle|\, 3\right)\). Bestimme die Basis \(a\). Steigt oder fällt der Graph?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(a^{-1/2} = 3\). Beide Seiten hoch \(-2\): \(a = 3^{-2} = \tfrac{1}{9}\). Der Graph fällt. Probe: \(\left(\tfrac{1}{9}\right)^{-1/2} = 9^{1/2} = 3\) ✓</div></details></div>
 </details>
 
 
@@ -487,26 +488,27 @@ MathJax = {
     <tbody>
       <tr><td>\(u\)</td><td style="text-align:left;font-family:var(--sans)">Verschiebung um \(u\) in \(x\)-Richtung (nach rechts für \(u &gt; 0\))</td></tr>
       <tr><td>\(v\)</td><td style="text-align:left;font-family:var(--sans)">Verschiebung um \(v\) in \(y\)-Richtung (nach oben für \(v &gt; 0\))</td></tr>
-      <tr><td>\(|k|\)</td><td style="text-align:left;font-family:var(--sans)">Streckung (\(|k| &gt; 1\)) bzw. Stauchung (\(|k| &lt; 1\)) in \(y\)-Richtung</td></tr>
+      <tr><td>\(k\)</td><td style="text-align:left;font-family:var(--sans)">Streckung (\(|k| &gt; 1\)) bzw. Stauchung (\(0 &lt; |k| &lt; 1\)) in \(y\)-Richtung mit dem Faktor \(|k|\)</td></tr>
       <tr><td>\(k &lt; 0\)</td><td style="text-align:left;font-family:var(--sans)">zusätzlich Spiegelung an der \(x\)-Achse</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:6px">Die horizontale Asymptote wandert bei der Verschiebung mit: Sie liegt bei \(y = v\). Der Ordinatenabschnitt ist \(y_0 = k \cdot a^{-u} + v\).</p>
+  <p style="margin-top:6px">Die horizontale Asymptote wandert mit: Sie liegt bei \(y = v\). Für \(k &gt; 0\) verläuft der Graph ganz über ihr, für \(k &lt; 0\) ganz unter ihr. Der Ordinatenabschnitt ist \(y_0 = k \cdot a^{-u} + v\).</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Besonderheit 1 — Streckung in \(x\)-Richtung = Basiswechsel</div>
-  <p>Eine Streckung des Graphen von \(f(x) = a^x\) mit Faktor \(\tfrac{1}{b}\) in \(x\)-Richtung lässt sich als neue Exponentialfunktion schreiben:</p>
-  \[ h(x) = f(b \cdot x) = a^{b \cdot x} = \left(a^{b}\right)^{x} = c^x \quad \text{mit } c = a^b \]
-  <p>Beispiel: \(4^{x} = 2^{2x}\) — die Kurve von \(2^x\), in \(x\)-Richtung auf die Hälfte gestaucht, ist die Kurve von \(4^x\).</p>
+  <p>Ersetzt man \(x\) durch \(b \cdot x\) mit \(b &gt; 0\), wird der Graph von \(a^x\) in \(x\)-Richtung mit dem Faktor \(\tfrac{1}{b}\) gestreckt. Nach den Potenzgesetzen ist das nur eine andere Basis:</p>
+  \[ a^{b \cdot x} = \left(a^{b}\right)^{x} = c^x \quad \text{mit } c = a^b \]
+  <p>Beispiel: \(2^{3x} = 8^x\). Staucht man die Kurve von \(2^x\) in \(x\)-Richtung auf ein Drittel, entsteht die Kurve von \(8^x\). Ist \(b\) negativ, kommt eine Spiegelung an der \(y\)-Achse dazu.</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Besonderheit 2 — Streckung in \(y\) = Verschiebung in \(x\)</div>
-  <p>Wird der Graph von \(f(x) = a^x\) um \(u\) Einheiten horizontal verschoben, liefern die Potenzgesetze:</p>
-  \[ l(x) = f(x-u) = a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x \quad \text{mit } k = \frac{1}{a^u} \]
-  <p>Horizontale Verschiebung und vertikale Streckung sind bei Exponentialfunktionen <strong>dieselbe</strong> Abbildung! Die Graphen von \(k \cdot a^x\) und \(a^{x-u}\) sind identisch, wenn gilt:</p>
-  \[ k \cdot a^u = 1 \qquad\Longleftrightarrow\qquad u = -\log_a k \]
+  <p>Verschiebt man den Graphen von \(a^x\) um \(u\) nach rechts, wird aus dem Term</p>
+  \[ a^{x-u} = a^{-u} \cdot a^x = k \cdot a^x \quad \text{mit } k = a^{-u} \]
+  <p>Bei Exponentialfunktionen führen eine Verschiebung in \(x\)-Richtung und eine Streckung in \(y\)-Richtung mit positivem Faktor also zum <strong>selben Graphen</strong>. Die Graphen von \(k \cdot a^x\) und \(a^{x-u}\) stimmen überein, wenn gilt:</p>
+  \[ k \cdot a^u = 1 \qquad\Longleftrightarrow\qquad u = -\log_a k \qquad (k &gt; 0) \]
+  <p>Für \(k &lt; 0\) geht das nicht: Der Graph liegt dann unter der \(x\)-Achse, und keine Verschiebung in \(x\)-Richtung bringt ihn dorthin.</p>
 </div>
 
 <div class="widget">
@@ -522,7 +524,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Die Asymptote folgt \(v\): Sie liegt bei \(y = v\). Für \(v &lt; 0\) schneidet die Kurve die \(x\)-Achse — erst dann gibt es eine Nullstelle. Die \(u\)-Verschiebung wirkt wie eine Streckung: \(a^{x-u} = a^{-u} \cdot a^x\).</div>
+          <div class="ah-text">Die Asymptote folgt \(v\): Sie liegt bei \(y = v\). Für \(v &lt; 0\) schneidet die Kurve die \(x\)-Achse, sonst gibt es hier keine Nullstelle. Die \(u\)-Verschiebung wirkt wie eine Streckung: \(a^{x-u} = a^{-u} \cdot a^x\).</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -554,11 +556,11 @@ MathJax = {
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Definition — Natürliche Exponentialfunktion (e-Funktion)</div>
-  <p>Die Exponentialfunktion mit der irrationalen Basis \(e \approx 2.71828\) (Eulersche Zahl):</p>
-  \[ y = f(x) = e^x \]
-  <p>Jede Exponentialfunktion lässt sich mit der Basis \(e\) schreiben (<strong>Basiswechsel</strong>): Setzt man \(a = e^b\), so gilt</p>
-  \[ y = a^x = \left(e^{b}\right)^{x} = e^{b \cdot x} \qquad \text{mit } b = \ln a \]
-  <p>Darum beschränkt man sich in Anwendungen häufig auf die e-Funktion.</p>
+  <p>Die <strong>Eulersche Zahl</strong> \(e \approx 2.71828\) ist irrational wie \(\pi\). Die Exponentialfunktion zu dieser Basis heisst <strong>natürliche Exponentialfunktion</strong> oder e-Funktion:</p>
+  \[ f(x) = e^x \]
+  <p>In Technik und Naturwissenschaft steht meist die e-Funktion, denn jede andere Basis lässt sich in \(e\) umrechnen (<strong>Basiswechsel</strong>):</p>
+  \[ a^x = \left(e^{\ln a}\right)^{x} = e^{b \cdot x} \qquad \text{mit } b = \ln a \]
+  <p>Zurück geht es mit \(e^{b \cdot x} = \left(e^b\right)^x\), also \(a = e^b\). Für \(b &gt; 0\) ist es Wachstum, für \(b &lt; 0\) Zerfall. Mit jeder anderen Basis \(c\) geht es genauso: \(a^x = c^{\,b \cdot x}\) mit \(b = \log_c a\).</p>
 </div>
 
 <div class="widget">
@@ -568,13 +570,13 @@ MathJax = {
     <div class="anim-hinweis links">
       <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
       <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-        <div class="ah-text">Ein Kapital von 1 wird mit 100 % Zins verzinst, aber in \(n\) Teilschritten zu je \(\tfrac{100}{n}\,\%\). Wächst das Endkapital unbegrenzt, wenn man \(n\) immer weiter erhöht?</div>
+        <div class="ah-text">Ein Kapital von 1 wird ein Jahr lang mit 100 % verzinst, aber in \(n\) Teilschritten zu je \(\tfrac{100}{n}\,\%\). Wächst das Endkapital unbegrenzt, wenn man \(n\) immer weiter erhöht?</div>
       </div>
     </div>
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Nein — die Folge \(\left(1 + \tfrac{1}{n}\right)^n\) wächst zwar monoton, bleibt aber unter \(3\) und strebt gegen die <strong>Eulersche Zahl</strong> \(e = 2.71828\ldots\). Auch bei stetiger (unendlich feiner) Verzinsung wächst das Kapital also nicht einmal auf das Dreifache. Die Annäherung ist langsam: Zehnmal mehr Schritte gewinnen nur eine Dezimalstelle.</div>
+        <div class="ah-text">Nein. Die Folge \(\left(1 + \tfrac{1}{n}\right)^n\) wächst zwar immer weiter, bleibt aber unter \(3\) und strebt gegen die <strong>Eulersche Zahl</strong> \(e = 2.71828\ldots\). Auch bei stetiger (unendlich feiner) Verzinsung wächst das Kapital in diesem Jahr also nicht einmal auf das Dreifache. Die Annäherung ist langsam: Zehnmal mehr Schritte bringen nur etwa eine Dezimalstelle mehr.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -598,45 +600,66 @@ MathJax = {
 
 <div class="block block-bsp" style="margin-top:14px">
   <div class="block-titel">🟢 Beispiel 1 — Streckung durch Verschiebung ersetzen</div>
-  <p>Der Graph \(G_g\) geht durch Streckung mit \(k = \tfrac{1}{8}\) in \(y\)-Richtung aus dem Graphen von \(f(x) = 2^x\) hervor. (a) Wie lautet \(g(x)\)? (b) Welche Verschiebung führt \(G_f\) ebenfalls in \(G_g\) über?</p>
-  <p><strong>Lösung:</strong></p>
-  <p>(a) \(g(x) = \tfrac{1}{8} \cdot 2^x\)</p>
-  <p>(b) Mit \(k \cdot a^u = 1\): \(u = -\log_2 \tfrac{1}{8} = -\log_2 2^{-3} = 3\). Den Graphen um \(\tfrac{1}{8}\) stauchen hat dieselbe Wirkung, wie ihn um \(3\) Einheiten <strong>nach rechts</strong> zu schieben:</p>
-  \[ g(x) = \tfrac{1}{8} \cdot 2^x = 2^{-3} \cdot 2^x = 2^{x-3} \]
+  <p>Streckt man den Graphen von \(f(x) = 5^x\) in \(y\)-Richtung mit dem Faktor \(25\), entsteht der Graph von \(g\). Mit welcher Verschiebung erhält man ihn auch?</p>
+  <p><strong>Lösung:</strong> Den Faktor als Potenz der Basis \(5\) schreiben:</p>
+  \[ g(x) = 25 \cdot 5^x = 5^2 \cdot 5^x = 5^{x+2} \]
+  <p>Im Exponenten steht \(x - u\) mit \(u = -2\): Der Graph von \(f\) wird um \(2\) <strong>nach links</strong> verschoben. Dasselbe liefert die Formel: \(u = -\log_5 25 = -2\).</p>
 </div>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel 2 — Basis und Faktor aus zwei Punkten</div>
-  <p>Bestimme \(a\) und \(k\) der Funktion \(f(x) = k \cdot a^x\) so, dass der Graph durch \(P = (2 \mid 24)\) und \(Q = \left(\tfrac{5}{2} \,\middle|\, 48\right)\) geht.</p>
-  <p><strong>Lösung:</strong> Einsetzen liefert das Gleichungssystem \(24 = k \cdot a^2\) und \(48 = k \cdot a^{5/2}\). Division der zweiten durch die erste Gleichung eliminiert \(k\):</p>
-  \[ \frac{k \cdot a^{5/2}}{k \cdot a^{2}} = \frac{48}{24} \;\Longrightarrow\; a^{1/2} = 2 \;\Longrightarrow\; a = 4 \]
-  \[ k = \frac{24}{a^2} = \frac{24}{16} = \frac{3}{2} \qquad\Longrightarrow\qquad y = \tfrac{3}{2} \cdot 4^x \]
+  <p>Der Graph von \(f(x) = k \cdot a^x\) geht durch \(P = (1 \mid 10)\) und \(Q = (3 \mid 1.6)\). Bestimme \(a\) und \(k\).</p>
+  <p><strong>Lösung:</strong> Die Punkte geben \(k \cdot a^3 = 1.6\) und \(k \cdot a = 10\). Dividiert man die Gleichungen, fällt \(k\) weg:</p>
+  \[ \frac{k \cdot a^3}{k \cdot a} = \frac{1.6}{10} \]
+  \[ a^2 = 0.16 \]
+  \[ a = 0.4 \]
+  <p>Die Lösung \(-0.4\) fällt weg, weil eine Basis positiv ist. Aus \(P\) folgt \(k = \dfrac{10}{0.4} = 25\), also \(f(x) = 25 \cdot 0.4^x\). Probe mit \(Q\): \(25 \cdot 0.4^3 = 25 \cdot 0.064 = 1.6\) ✓</p>
 </div>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel 3 — Ordinatenabschnitt und Nullstelle</div>
-  <p>Gegeben ist \(f:\ y = 3^x - 6\). Berechne den Ordinatenabschnitt und die Nullstelle.</p>
-  <p><strong>Lösung:</strong> Ordinatenabschnitt (\(x = 0\)): \(y_0 = 3^0 - 6 = 1 - 6 = -5\).</p>
-  <p>Nullstelle (\(y = 0\)): \(3^x = 6\). Die Unbekannte steht im Exponenten — Logarithmieren liefert</p>
-  \[ x_0 = \log_3 6 \approx 1.631 \]
-  <p>(Das Werkzeug dafür ist der Logarithmus — die Rechenregeln kennst du aus <a href="s1-3-logarithmen.html">1.3</a>, die Logarithmusfunktion als Umkehrung folgt in <a href="s3-4b-logarithmusfunktionen.html">Teil 2</a>.)</p>
+  <p>Wo schneidet der Graph von \(f(x) = 4 \cdot 0.5^x - 3\) die Achsen?</p>
+  <p><strong>Lösung:</strong> Ordinatenabschnitt (\(x = 0\)): \(y_0 = 4 \cdot 0.5^0 - 3 = 4 - 3 = 1\).</p>
+  <p>Nullstelle (\(y = 0\)): zuerst nach der Potenz auflösen, dann logarithmieren.</p>
+  \[ 4 \cdot 0.5^x = 3 \]
+  \[ 0.5^x = 0.75 \]
+  \[ x_0 = \log_{0.5} 0.75 = \frac{\ln 0.75}{\ln 0.5} \approx 0.415 \]
+  <p>Taschenrechner: <code>ln(0.75)÷ln(0.5)</code>. Die Regeln für Logarithmen kennst du aus <a href="s1-3-logarithmen.html">1.3</a>, die Logarithmusfunktion als Umkehrfunktion folgt in <a href="s3-4b-logarithmusfunktionen.html">Teil 2</a>.</p>
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel 4 — Basiswechsel zur e-Funktion</div>
-  <p>Schreibe \(f(x) = 2^x\) als natürliche Exponentialfunktion.</p>
-  <p><strong>Lösung:</strong> Ansatz \(2 = e^b\). Logarithmieren: \(b = \ln 2 \approx 0.693\). Also:</p>
-  \[ f(x) = e^{\ln 2 \cdot x} \approx e^{0.693 \cdot x} \]
+  <div class="block-titel">🟢 Beispiel 4 — Die Basis wechseln</div>
+  <ol class="aufg-liste">
+    <li>Schreibe \(f(x) = 1.08^x\) mit der Basis \(e\).</li>
+    <li>Schreibe \(g(t) = e^{-0.15 t}\) in der Form \(a^t\). Um wie viel Prozent nimmt \(g\) pro Zeiteinheit ab?</li>
+    <li>Schreibe \(h(x) = 8^x\) mit der Basis \(4\), ohne Hilfsmittel.</li>
+  </ol>
+  <p><strong>Lösung:</strong></p>
+  <ol class="aufg-liste">
+    <li>\(b = \ln 1.08 \approx 0.0770\), also \(f(x) \approx e^{0.0770 x}\).</li>
+    <li>\(a = e^{-0.15} \approx 0.861\), also \(g(t) \approx 0.861^t\). Es bleiben rund \(86.1\,\%\), die Abnahme beträgt rund \(13.9\,\%\) (nicht \(15\,\%\)).</li>
+    <li>\(8 = 2^3\) und \(2 = 4^{1/2}\), also \(8 = 4^{3/2}\). Damit ist \(h(x) = 4^{1.5x}\).</li>
+  </ol>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 5 — Gleichung aus dem Graphen</div>
+  <p>Bestimme die Gleichung der Form \(y = k \cdot a^x + v\). Eine Gitterbreite entspricht \(1\), die markierten Punkte liegen auf Gitterpunkten, die Asymptote ist gestrichelt.</p>
+  <div class="cv-wrap" style="max-width:340px;margin-bottom:10px"><canvas id="b5-canvas" height="340"></canvas></div>
+  <p><strong>Lösung:</strong> Zuerst die Asymptote ablesen: \(y = -4\), also \(v = -4\).</p>
+  <p>Der Punkt \((0 \mid 2)\) gibt \(k\), weil \(a^0 = 1\) ist: \(2 = k - 4\), also \(k = 6\).</p>
+  <p>Der Punkt \((1 \mid -1)\) gibt \(a\): \(-1 = 6a - 4\), also \(a = \tfrac{1}{2}\).</p>
+  \[ y = 6 \cdot \left(\tfrac{1}{2}\right)^x - 4 \]
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler: \(2^x\) und \(x^2\) verwechseln</div>
-  <p>\(x^2\) ist eine <strong>Potenzfunktion</strong> (Variable in der Basis), \(2^x\) eine <strong>Exponentialfunktion</strong> (Variable im Exponenten). Für kleine \(x\) liegen die Werte nah beieinander (\(3^2 = 9\) vs. \(2^3 = 8\)) — aber für grosse \(x\) gewinnt die Exponentialfunktion haushoch: \(10^2 = 100\), aber \(2^{10} = 1024\).</p>
+  <p>\(x^2\) ist eine <strong>Potenzfunktion</strong> (Variable in der Basis), \(2^x\) eine <strong>Exponentialfunktion</strong> (Variable im Exponenten). Für kleine \(x\) liegen die Werte nah beieinander (\(3^2 = 9\) und \(2^3 = 8\)), für grosse \(x\) wächst die Exponentialfunktion viel schneller: \(10^2 = 100\), aber \(2^{10} = 1024\).</p>
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — „Die Kurve erreicht die \(x\)-Achse irgendwann"</div>
-  <p>\(a^x = 0\) hat <strong>keine</strong> Lösung: Die Exponentialkurve kommt der \(x\)-Achse beliebig nahe, berührt sie aber nie. Wer die Kurve auf der Achse „aufliegen" lässt, zeichnet falsch. Eine Nullstelle entsteht erst durch Verschiebung nach unten (\(v &lt; 0\)).</p>
+  <p>\(a^x = 0\) hat <strong>keine</strong> Lösung: Die Exponentialkurve kommt der \(x\)-Achse beliebig nahe, berührt sie aber nie. Wer die Kurve auf der Achse „aufliegen" lässt, zeichnet falsch. Eine Nullstelle hat erst der verschobene Graph von \(k \cdot a^x + v\), und nur wenn \(k\) und \(v\) verschiedene Vorzeichen haben.</p>
 </div>
 
 <div class="block block-tipp">
@@ -646,27 +669,74 @@ MathJax = {
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Transformationen und e-Funktion</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie geht der Graph von \(y = 2^x + 3\) aus dem Graphen von \(y = 2^x\) hervor?</p><ul class="mc-optionen"><li data-opt="A">Verschiebung um 3 nach rechts</li><li data-opt="B">Verschiebung um 3 nach oben</li><li data-opt="C">Streckung mit Faktor 3</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Der Summand \(+3\) verschiebt nach oben — die Asymptote wandert mit zu \(y = 3\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Funktion \(y = e^x - 4\) hat die horizontale Asymptote \(y = \) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(-4\) — die Asymptote folgt der vertikalen Verschiebung \(v\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Schreibe \(g(x) = \tfrac{1}{4} \cdot 2^x\) als verschobene Funktion \(2^{x-u}\). Bestimme \(u\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\tfrac{1}{4} = 2^{-2}\), also \(g(x) = 2^{-2} \cdot 2^x = 2^{x-2}\) — Verschiebung um \(u = 2\) nach rechts.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie geht der Graph von \(y = 2^x + 3\) aus dem Graphen von \(y = 2^x\) hervor?</p><ul class="mc-optionen"><li data-opt="A">Verschiebung um 3 nach rechts</li><li data-opt="B">Verschiebung um 3 nach oben</li><li data-opt="C">Streckung mit Faktor 3</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Der Summand \(+3\) verschiebt nach oben, und die Asymptote wandert mit zu \(y = 3\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Funktion \(y = e^x - 4\) hat die horizontale Asymptote \(y = \) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(-4\), denn die Asymptote folgt der vertikalen Verschiebung \(v\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Schreibe \(g(x) = \tfrac{1}{4} \cdot 2^x\) als verschobene Funktion \(2^{x-u}\). Bestimme \(u\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\tfrac{1}{4} = 2^{-2}\), also \(g(x) = 2^{-2} \cdot 2^x = 2^{x-2}\). Das ist eine Verschiebung um \(u = 2\) nach rechts.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Hat die Funktion \(y = 2 \cdot 3^x + 1\) Nullstellen? Begründe ohne zu rechnen.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nein: Der Ansatz \(3^x = -\tfrac{1}{2}\) hat keine Lösung, weil \(3^x &gt; 0\) für alle \(x\). Die Kurve liegt vollständig oberhalb ihrer Asymptote \(y = 1\).</div></details></div>
 </details>
+
+<h3 id="wachstum">Wachstum und Zerfall modellieren</h3>
+
+<div class="block block-def">
+  <div class="block-titel">📘 Startwert und Faktor</div>
+  <p>Ändert sich eine Grösse in jeder Zeiteinheit um denselben Faktor \(a\), gilt</p>
+  \[ N(t) = N_0 \cdot a^t \]
+  <p>mit dem Startwert \(N_0 = N(0)\). So findest du den Faktor:</p>
+  <table class="ftb-tabelle" style="margin:6px 0 0">
+    <thead><tr><th>Bekannt ist …</th><th>Faktor oder Funktion</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">Zunahme um \(p\,\%\) pro Zeiteinheit</td><td>\(a = 1 + \tfrac{p}{100}\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Abnahme um \(p\,\%\) pro Zeiteinheit</td><td>\(a = 1 - \tfrac{p}{100}\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Verdopplungszeit \(T\)</td><td>\(N(t) = N_0 \cdot 2^{t/T}\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Halbwertszeit \(T\)</td><td>\(N(t) = N_0 \cdot 0.5^{t/T}\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Faktor \(q\) in der Zeit \(T\)</td><td>\(N(t) = N_0 \cdot q^{\,t/T}\)</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:6px">In der <strong>Halbwertszeit</strong> sinkt die Grösse auf die Hälfte, egal wann man zu zählen beginnt. Sie hängt nur vom Faktor ab, nicht vom Startwert: Aus \(a^T = \tfrac{1}{2}\) folgt \(T = \dfrac{\ln 0.5}{\ln a}\). Für die <strong>Verdopplungszeit</strong> steht \(2\) statt \(0.5\).</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 6 — Zerfall aus zwei Messwerten</div>
+  <p>Ein Lack trocknet, das Lösungsmittel verdunstet exponentiell. Nach \(2\) Stunden sind noch \(54\) g da, nach \(5\) Stunden noch \(16\) g.</p>
+  <ol class="aufg-liste">
+    <li>Bestimme \(m(t) = m_0 \cdot a^t\) (\(t\) in Stunden, \(m\) in g).</li>
+    <li>Um wie viel Prozent nimmt die Masse pro Stunde ab, um wie viel pro Viertelstunde?</li>
+    <li>Wie gross ist die Halbwertszeit, und wann ist noch \(1\) g übrig?</li>
+  </ol>
+  <p><strong>Lösung:</strong></p>
+  <ol class="aufg-liste">
+    <li>In \(3\) Stunden kommt dreimal der Faktor \(a\) dazu: \(a^3 = \dfrac{16}{54} = \dfrac{8}{27}\), also \(a = \dfrac{2}{3}\).<br>
+      Startwert: \(m_0 = \dfrac{54}{a^2} = 54 \cdot \dfrac{9}{4} = 121.5\), also \(m(t) = 121.5 \cdot \left(\tfrac{2}{3}\right)^t\).</li>
+    <li>Pro Stunde bleiben rund \(66.7\,\%\), die Abnahme ist rund \(33.3\,\%\).<br>
+      Eine Viertelstunde ist \(t = 0.25\): \(\left(\tfrac{2}{3}\right)^{0.25} \approx 0.904\), die Abnahme ist rund \(9.6\,\%\).</li>
+    <li>\(T = \dfrac{\ln 0.5}{\ln \tfrac{2}{3}} \approx 1.71\) h.<br>
+      \(121.5 \cdot \left(\tfrac{2}{3}\right)^t = 1\) gibt \(t = \dfrac{\ln \tfrac{1}{121.5}}{\ln \tfrac{2}{3}} \approx 11.8\) h.</li>
+  </ol>
+</div>
+
+<div class="block block-fehler">
+  <div class="block-titel">⚠ Häufiger Fehler — Prozente zusammenzählen</div>
+  <p>Nimmt etwas pro Tag um \(5\,\%\) ab, fehlen nach \(10\) Tagen <strong>nicht</strong> \(50\,\%\). Die \(5\,\%\) beziehen sich jeden Tag auf den kleineren Rest. Multipliziert werden die Faktoren: \(0.95^{10} \approx 0.599\). Es sind also noch rund \(60\,\%\) da.</p>
+</div>
 
 <h3 id="saettigung">Sättigungsprozesse — beschränktes Wachstum</h3>
 
 <div class="block block-def">
   <div class="block-titel">📘 Beschränktes Wachstum</div>
-  <p>Viele Vorgänge streben nicht ins Unendliche, sondern auf einen <strong>Sättigungswert</strong> \(S\) zu: eine Tasse Kaffee kühlt auf Raumtemperatur ab, ein Akku lädt bis \(100\,\%\), eine Population stösst an eine Kapazitätsgrenze. Der <em>Abstand</em> zum Grenzwert nimmt dabei exponentiell ab:</p>
-  \[ f(t) = S - (S - A)\, e^{-k t}, \qquad k > 0 \]
-  <p>mit Startwert \(A = f(0)\) und Sättigungswert \(S\). Für \(t \to \infty\) geht \(e^{-kt} \to 0\), also \(f(t) \to S\) — die horizontale Asymptote. Der Abstand zum Sättigungswert, \(|S - f(t)| = |S - A|\,e^{-kt}\), nimmt exponentiell ab — wie bei einem Zerfall, ob die Kurve steigt (\(A \lt S\)) oder fällt (\(A \gt S\)).</p>
+  <p>Viele Vorgänge nähern sich einem <strong>Sättigungswert</strong> \(S\): Eine Tasse Kaffee kühlt auf die Raumtemperatur ab, ein Kondensator lädt sich auf die Spannung der Quelle auf. Exponentiell nimmt dabei der <em>Abstand</em> zum Sättigungswert ab:</p>
+  \[ f(t) = S - (S - A)\, e^{-k t}, \qquad k &gt; 0 \]
+  <p>\(A = f(0)\) ist der Startwert, \(S\) der Sättigungswert. Die Konstante \(k\) sagt, wie schnell der Abstand kleiner wird (sie ist hier kein Streckfaktor). Für \(t \to \infty\) geht \(e^{-kt} \to 0\), also \(f(t) \to S\): Die Gerade \(y = S\) ist horizontale Asymptote. Der Abstand \(|S - f(t)| = |S - A|\,e^{-kt}\) verhält sich wie ein Zerfall, ob die Kurve steigt (\(A \lt S\)) oder fällt (\(A \gt S\)).</p>
+  <p style="margin-top:6px">Statt \(e^{-kt}\) kann auch \(a^t\) mit \(a = e^{-k}\) stehen, also \(0 &lt; a &lt; 1\).</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
   <div class="block-titel">🟢 Beispiel — Abkühlung</div>
-  <p>Ein Kaffee (\(80\,°\text{C}\)) steht in einem \(20\,°\text{C}\) warmen Raum; nach \(10\) min misst man \(50\,°\text{C}\). Wie lautet das Modell?</p>
-  <p><strong>Lösung:</strong> \(S = 20\), \(A = 80\), also \(f(t) = 20 + 60\,e^{-kt}\). Aus \(f(10) = 50\):</p>
-  \[ 50 = 20 + 60\,e^{-10k} \;\Rightarrow\; e^{-10k} = 0.5 \;\Rightarrow\; k = \tfrac{\ln 2}{10} \approx 0.069 \]
-  <p>Also \(f(t) = 20 + 60\,e^{-0.069\,t}\). Der Kaffee nähert sich langfristig der Raumtemperatur \(20\,°\text{C}\). <em>Wann</em> eine bestimmte Temperatur erreicht ist, löst man mit dem Logarithmus — siehe <a class="quer" href="s3-4b-logarithmusfunktionen.html">Teil 2 (3.4b)</a>.</p>
+  <p>Ein Kaffee (\(80\,°\text{C}\)) steht in einem \(20\,°\text{C}\) warmen Raum; nach \(10\) min misst man \(50\,°\text{C}\). Wie lautet das Modell? Wie warm ist der Kaffee nach \(30\) min?</p>
+  <p><strong>Lösung:</strong> \(S = 20\), \(A = 80\), also \(f(t) = 20 + 60\,e^{-kt}\) (\(t\) in Minuten). Aus \(f(10) = 50\):</p>
+  \[ 20 + 60\,e^{-10k} = 50 \]
+  \[ e^{-10k} = 0.5 \]
+  \[ k = \tfrac{\ln 2}{10} \approx 0.0693 \]
+  <p>Also \(f(t) \approx 20 + 60\,e^{-0.0693\,t}\). Der Abstand zur Raumtemperatur halbiert sich alle \(10\) min: \(60 \to 30 \to 15 \to 7.5\). Nach \(30\) min hat der Kaffee \(27.5\,°\text{C}\). <em>Wann</em> er eine bestimmte Temperatur erreicht, rechnet <a class="quer" href="s3-4b-logarithmusfunktionen.html">Teil 2 (3.4b)</a> vor.</p>
 </div>
 
 
@@ -689,7 +759,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Jede Kurve \(y = a^x\) geht durch \((0\mid 1)\), denn \(a^0 = 1\). Für \(a > 1\) steigt sie, für \(0 < a < 1\) fällt sie, und je grösser \(a\), desto steiler. Ein Minus <em>vor</em> der Potenz spiegelt an der \(x\)-Achse: \(y = -2^x\) geht durch \((0\mid -1)\) und liegt ganz unterhalb — die Basis bleibt dabei \(2\). Die \(x\)-Achse ist in allen vier Fällen Asymptote.</div>
+        <div class="ah-text">Jede Kurve \(y = a^x\) geht durch \((0\mid 1)\), denn \(a^0 = 1\). Für \(a > 1\) steigt sie, für \(0 < a < 1\) fällt sie, und bei \(a > 1\) gilt: je grösser \(a\), desto steiler. Ein Minus <em>vor</em> der Potenz spiegelt an der \(x\)-Achse: \(y = -2^x\) geht durch \((0\mid -1)\) und liegt ganz unter der \(x\)-Achse, die Basis bleibt dabei \(2\). Die \(x\)-Achse ist in allen vier Fällen Asymptote.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -707,11 +777,11 @@ MathJax = {
 <!-- A2 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Graphen skizzieren</span></div>
-  <p>Skizziere die folgenden Graphen <strong>von Hand</strong> auf Häuschenpapier. Nutze den Punkt \((0 \mid 1)\) der Grundfunktion, die Asymptote und je einen weiteren Stützpunkt. Vergleiche danach mit der Lösung.</p>
+  <p>Skizziere die Graphen <strong>von Hand</strong> auf Häuschenpapier. Zeichne zuerst die Asymptote, dann zwei bis drei berechnete Punkte. Gib auch die Wertemenge und die Schnittpunkte mit den Achsen an, falls es sie gibt.</p>
   <ol class="aufg-liste">
-    <li>\(y = 2^x - 3\) (mit Asymptote!)</li>
-    <li>\(y = -3^x\)</li>
-    <li>\(y = \left(\tfrac{1}{2}\right)^{x-2}\)</li>
+    <li>\(y = -2^x + 4\)</li>
+    <li>\(y = \left(\tfrac{1}{3}\right)^x - 3\)</li>
+    <li>\(y = 2^{x-2} + 1\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a2'); drawA2Sol();">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
@@ -719,9 +789,9 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       <div class="cv-wrap" style="margin-bottom:8px"><canvas id="a2-canvas" height="240"></canvas></div>
       <ol class="aufg-liste">
-        <li><span style="color:#1a4f8a;font-weight:700">Blau:</span> \(2^x\), um \(3\) nach unten verschoben; Asymptote \(y = -3\) (gestrichelt), Ordinatenabschnitt \(y_0 = -2\), Nullstelle bei \(x_0 = \log_2 3 \approx 1.58\).</li>
-        <li><span style="color:#1f6b3a;font-weight:700">Grün:</span> \(3^x\), an der \(x\)-Achse gespiegelt; fällt steil, Wertemenge \(\mathbb{R}^-\), Asymptote \(y = 0\).</li>
-        <li><span style="color:#5b2d8e;font-weight:700">Violett:</span> fallende Kurve \(\left(\tfrac{1}{2}\right)^x\), um \(2\) nach rechts verschoben; geht durch \((2 \mid 1)\), Asymptote \(y = 0\).</li>
+        <li><span style="color:#1a4f8a;font-weight:700">Blau:</span> \(2^x\), an der \(x\)-Achse gespiegelt und um \(4\) nach oben verschoben. Asymptote \(y = 4\), \(W = \,]-\infty;\, 4[\), Achsenschnittpunkte \((0 \mid 3)\) und \((2 \mid 0)\), weil \(2^2 = 4\).</li>
+        <li><span style="color:#1f6b3a;font-weight:700">Grün:</span> fallende Kurve \(\left(\tfrac{1}{3}\right)^x\), um \(3\) nach unten verschoben. Asymptote \(y = -3\), \(W = \,]-3;\, +\infty[\), Achsenschnittpunkte \((0 \mid -2)\) und \((-1 \mid 0)\), weil \(\left(\tfrac{1}{3}\right)^{-1} = 3\).</li>
+        <li><span style="color:#5b2d8e;font-weight:700">Violett:</span> \(2^x\), um \(2\) nach rechts und um \(1\) nach oben verschoben. Der Punkt \((0 \mid 1)\) wandert nach \((2 \mid 2)\). Asymptote \(y = 1\), \(W = \,]1;\, +\infty[\), \(y_0 = 2^{-2} + 1 = 1.25\), keine Nullstelle.</li>
       </ol>
     </div>
   </div>
@@ -733,18 +803,18 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Basis aus einem Punkt bestimmen</div>
-    <p>Bestimme die Basis \(a\) so, dass der Graph von \(y = a^x\) durch den Punkt geht:</p>
-    <div class="eingabe-row"><label>\(P = \left(\tfrac{3}{2} \,\middle|\, 8\right)\): a =&nbsp;</label><input type="text" id="a3a1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3a1', 4, 0.01, '')">Prüfen</button></div>
+    <p>Der Punkt liegt auf dem Graphen von \(y = a^x\). Wie gross ist die Basis \(a\)?</p>
+    <div class="eingabe-row"><label>\(P = \left(\tfrac{3}{4} \,\middle|\, 27\right)\): a =&nbsp;</label><input type="text" id="a3a1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3a1', 81, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3a1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>\(R = (-1 \mid 5)\): a =&nbsp;</label><input type="text" id="a3a2" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3a2', 0.2, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>\(R = (-2 \mid 6.25)\): a =&nbsp;</label><input type="text" id="a3a2" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3a2', 0.4, 0.001, '')">Prüfen</button></div>
     <div class="cr" id="a3a2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
         <ol class="aufg-liste">
-          <li>\(a^{3/2} = 8 \Rightarrow a = 8^{2/3} = \left(\sqrt[3]{8}\right)^2 = 4\). Probe: \(4^{3/2} = 8\) ✓</li>
-          <li>\(a^{-1} = 5 \Rightarrow \dfrac{1}{a} = 5 \Rightarrow a = \dfrac{1}{5} = 0.2\). Probe: \(0.2^{-1} = 5\) ✓</li>
+          <li>\(a^{3/4} = 27\), also \(a = 27^{4/3} = \left(\sqrt[3]{27}\right)^4\) \({}= 3^4 = 81\). Probe: \(81^{3/4} = 3^3 = 27\) ✓</li>
+          <li>\(a^{-2} = 6.25\), also \(a^2 = \dfrac{1}{6.25} = 0.16\) und \(a = 0.4\) (die negative Lösung fällt weg). Probe: \(0.4^{-2} = \dfrac{1}{0.16} = 6.25\) ✓</li>
         </ol>
       </div>
     </div>
@@ -752,69 +822,116 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Basis und Faktor aus zwei Punkten</div>
-    <p>Die Kurve \(y = k \cdot a^x\) geht durch \(P = (1 \mid 6)\) und \(Q = (4 \mid 48)\). Bestimme \(a\) und \(k\).</p>
-    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3b1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3b1', 2, 0.01, '')">Prüfen</button></div>
+    <p>Auf dem Graphen von \(y = k \cdot a^x\) liegen \(P = (1 \mid 12)\) und \(Q = (4 \mid 40.5)\). Bestimme \(a\) und \(k\).</p>
+    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3b1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3b1', 1.5, 0.001, '')">Prüfen</button></div>
     <div class="cr" id="a3b1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>k =&nbsp;</label><input type="text" id="a3b2" placeholder="k"><button class="btn-pruef" onclick="chkNum('a3b2', 3, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>k =&nbsp;</label><input type="text" id="a3b2" placeholder="k"><button class="btn-pruef" onclick="chkNum('a3b2', 8, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3b2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3b">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Division der beiden Gleichungen \(48 = k \cdot a^4\) und \(6 = k \cdot a^1\):</p>
-        \[ \frac{k \cdot a^4}{k \cdot a} = \frac{48}{6} \;\Longrightarrow\; a^3 = 8 \;\Longrightarrow\; a = 2, \qquad k = \frac{6}{a} = 3 \]
-        <p>Probe: \(y = 3 \cdot 2^x\) liefert \(3 \cdot 2^4 = 48\) ✓</p>
+        <p>Die Punkte geben \(k \cdot a^4 = 40.5\) und \(k \cdot a = 12\). Dividieren:</p>
+        \[ a^3 = \frac{40.5}{12} = 3.375 \]
+        \[ a = \sqrt[3]{3.375} = 1.5, \qquad k = \frac{12}{1.5} = 8 \]
+        <p>Probe: \(8 \cdot 1.5^4 = 8 \cdot 5.0625 = 40.5\) ✓</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 c) Ordinatenabschnitt und Nullstelle</div>
-    <p>Berechne Ordinatenabschnitt und Nullstelle von \(f:\ y = e^x - 5\).</p>
-    <div class="eingabe-row"><label>y₀ =&nbsp;</label><input type="text" id="a3c1" placeholder="y₀"><button class="btn-pruef" onclick="chkNum('a3c1', -4, 0.01, '')">Prüfen</button></div>
+    <p>Berechne Ordinatenabschnitt und Nullstelle von \(f(x) = 0.5 \cdot e^x - 4\).</p>
+    <div class="eingabe-row"><label>y₀ =&nbsp;</label><input type="text" id="a3c1" placeholder="y₀"><button class="btn-pruef" onclick="chkNum('a3c1', -3.5, 0.001, '')">Prüfen</button></div>
     <div class="cr" id="a3c1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>x₀ ≈&nbsp;</label><input type="text" id="a3c2" placeholder="x₀"><button class="btn-pruef" onclick="chkNum('a3c2', 1.609, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>x₀ ≈&nbsp;</label><input type="text" id="a3c2" placeholder="x₀"><button class="btn-pruef" onclick="chkNum('a3c2', 2.079, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3c2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Ordinatenabschnitt: \(y_0 = e^0 - 5 = 1 - 5 = -4\).</p>
-        <p>Nullstelle: \(e^x = 5 \Rightarrow x_0 = \ln 5 \approx 1.609\) (Taschenrechner: <code>ln(5)</code>).</p>
+        <p>Ordinatenabschnitt: \(y_0 = 0.5 \cdot e^0 - 4\) \({}= 0.5 - 4 = -3.5\).</p>
+        <p>Nullstelle: \(0.5 \cdot e^x = 4\), also \(e^x = 8\) und \(x_0 = \ln 8 \approx 2.079\) (Taschenrechner: <code>ln(8)</code>).</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 d) In die Form \(a^x\) bringen</div>
-    <p>Schreibe die Funktionsgleichung in der Form \(f(x) = a^x\) und gib \(a\) an:</p>
-    <div class="eingabe-row"><label>\(f_1(x) = 3^{2x}\): a =&nbsp;</label><input type="text" id="a3d1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3d1', 9, 0.01, '')">Prüfen</button></div>
+    <p>Schreibe den Funktionsterm in der Form \(a^x\), ohne Hilfsmittel.</p>
+    <div class="eingabe-row"><label>\(f_1(x) = 2^{5x}\): a =&nbsp;</label><input type="text" id="a3d1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3d1', 32, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3d1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>\(f_2(x) = 625^{0.25x}\): a =&nbsp;</label><input type="text" id="a3d2" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3d2', 5, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>\(f_2(x) = 81^{-0.5x}\): a =&nbsp;</label><input type="text" id="a3d2" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3d2', '1/9', 0.001, '')">Prüfen</button></div>
     <div class="cr" id="a3d2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3d">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
         <ol class="aufg-liste">
-          <li>\(3^{2x} = \left(3^2\right)^x = 9^x \Rightarrow a = 9\)</li>
-          <li>\(625^{0.25x} = \left(625^{0.25}\right)^x = \left(\sqrt[4]{625}\right)^x = 5^x \Rightarrow a = 5\)</li>
+          <li>\(2^{5x} = \left(2^5\right)^x = 32^x\), also \(a = 32\).</li>
+          <li>\(81^{-0.5x} = \left(81^{-0.5}\right)^x\) \({}= \left(\dfrac{1}{\sqrt{81}}\right)^x = \left(\dfrac{1}{9}\right)^x\), also \(a = \tfrac{1}{9}\).</li>
         </ol>
       </div>
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 e) Streckung durch Verschiebung ersetzen</div>
-    <p>Der Graph von \(g(x) = \tfrac{1}{16} \cdot 4^x\) entsteht aus dem Graphen von \(f(x) = 4^x\) durch Schieben in \(x\)-Richtung. Um wie viele Einheiten nach rechts?</p>
-    <div class="eingabe-row"><label>u =&nbsp;</label><input type="text" id="a3e1" placeholder="u"><button class="btn-pruef" onclick="chkNum('a3e1', 2, 0.01, '')">Prüfen</button></div>
+    <p>Schreibe \(g(x) = 8 \cdot 4^x\) in der Form \(4^{x-u}\), ohne Hilfsmittel. Gib \(u\) an und beschreibe die Verschiebung in Worten.</p>
+    <div class="eingabe-row"><label>u =&nbsp;</label><input type="text" id="a3e1" placeholder="u"><button class="btn-pruef" onclick="chkNum('a3e1', -1.5, 0.001, '')">Prüfen</button></div>
     <div class="cr" id="a3e1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3e">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ \tfrac{1}{16} = 4^{-2} \;\Longrightarrow\; g(x) = 4^{-2} \cdot 4^x = 4^{x-2} \]
-        <p>Die Stauchung mit Faktor \(\tfrac{1}{16}\) entspricht einer Verschiebung um \(u = 2\) nach rechts.</p>
+        \[ 8 = 2^3 = \left(4^{1/2}\right)^3 = 4^{1.5} \]
+        \[ g(x) = 4^{1.5} \cdot 4^x = 4^{x + 1.5} \]
+        <p>Also \(u = -1.5\): Der Graph von \(4^x\) wird um \(1.5\) nach links verschoben.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg" style="margin-bottom:10px">
+    <div class="block-titel">🟠 f) Gleichung aus dem Graphen</div>
+    <p>Bestimme die Gleichung der Form \(y = k \cdot a^x + v\), ohne Hilfsmittel. Eine Gitterbreite entspricht \(1\), die markierten Punkte liegen auf Gitterpunkten, die Asymptote ist gestrichelt.</p>
+    <div class="cv-wrap" style="max-width:340px;margin-bottom:10px"><canvas id="a3f-canvas" height="340"></canvas></div>
+    <div class="eingabe-row"><label>v =&nbsp;</label><input type="text" id="a3f1" placeholder="v"><button class="btn-pruef" onclick="chkNum('a3f1', 3, 0.001, '')">Prüfen</button></div>
+    <div class="cr" id="a3f1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>k =&nbsp;</label><input type="text" id="a3f2" placeholder="k"><button class="btn-pruef" onclick="chkNum('a3f2', -4, 0.001, '')">Prüfen</button></div>
+    <div class="cr" id="a3f2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>a =&nbsp;</label><input type="text" id="a3f3" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3f3', 0.5, 0.001, '')">Prüfen</button></div>
+    <div class="cr" id="a3f3-cr"></div>
+    <button class="loesung-toggle" onclick="toggleL('l-a3f')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3f">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <p>Die Asymptote \(y = 3\) gibt \(v = 3\).</p>
+        <p>Der Punkt \((0 \mid -1)\) gibt \(-1 = k + 3\), also \(k = -4\). Der Graph liegt unter der Asymptote, darum ist \(k\) negativ.</p>
+        <p>Der Punkt \((1 \mid 1)\) gibt \(1 = -4a + 3\), also \(a = \tfrac{1}{2}\).</p>
+        \[ y = -4 \cdot \left(\tfrac{1}{2}\right)^x + 3 \]
+        <p>Probe mit \((2 \mid 2)\): \(-4 \cdot \tfrac{1}{4} + 3 = 2\) ✓</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 g) Die Basis wechseln</div>
+    <p>Bestimme die fehlende Zahl. Runde, wenn nötig, auf drei Dezimalen.</p>
+    <div class="eingabe-row"><label>\(3.5^x = e^{b \cdot x}\): b ≈&nbsp;</label><input type="text" id="a3g1" placeholder="b"><button class="btn-pruef" onclick="chkNum('a3g1', 1.253, 0.002, '')">Prüfen</button></div>
+    <div class="cr" id="a3g1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>\(e^{-0.4x} = a^x\): a ≈&nbsp;</label><input type="text" id="a3g2" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3g2', 0.67, 0.001, '')">Prüfen</button></div>
+    <div class="cr" id="a3g2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>\(32^x = 4^{b \cdot x}\): b =&nbsp;</label><input type="text" id="a3g3" placeholder="b"><button class="btn-pruef" onclick="chkNum('a3g3', 2.5, 0.001, '')">Prüfen</button></div>
+    <div class="cr" id="a3g3-cr"></div>
+    <button class="loesung-toggle" onclick="toggleL('l-a3g')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3g">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <ol class="aufg-liste">
+          <li>\(b = \ln 3.5 \approx 1.253\)</li>
+          <li>\(a = e^{-0.4} \approx 0.670\), pro Schritt nimmt der Wert also um rund \(33\,\%\) ab.</li>
+          <li>\(32 = 2^5\) und \(2 = 4^{1/2}\), also \(32 = 4^{5/2}\) und \(b = 2.5\). Das geht ohne Hilfsmittel.</li>
+        </ol>
       </div>
     </div>
   </div>
@@ -822,51 +939,61 @@ MathJax = {
 
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Bakterienstamm</span></div>
-  <p>Ein Bakterienstamm aus \(G_0 = 3000\) Bakterien wird in eine Petrischale gegeben. Die Bakterienzahl <strong>verdoppelt sich alle drei Stunden</strong>.</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Solarstrom in einer Gemeinde</span></div>
+  <p>In einer Gemeinde sind Solaranlagen mit zusammen \(240\) kW installiert. Die Leistung <strong>verdreifacht sich alle \(5\) Jahre</strong> (Annahme).</p>
   <ol class="aufg-liste">
-    <li>Gib die Funktionsgleichung \(G(t)\) an (\(t\) in Stunden).</li>
-    <li>Berechne die Bakterienzahl nach \(24\) Stunden.</li>
-    <li>Nach wie vielen Stunden überschreitet die Bakterienzahl \(1\) Milliarde? (Grafisch oder durch systematisches Probieren — exakt geht es mit dem Logarithmus aus Teil 2.)</li>
+    <li>Gib die Funktionsgleichung \(P(t)\) an (\(t\) in Jahren, \(P\) in kW).</li>
+    <li>Wie gross ist die Leistung nach \(8\) Jahren?</li>
+    <li>Um wie viel Prozent wächst sie pro Jahr?</li>
+    <li>Nach wie vielen Jahren sind \(2000\) kW erreicht?</li>
   </ol>
-  <div class="eingabe-row"><label>G(24) =&nbsp;</label><input type="text" id="a4-1" placeholder="Bakterien"><button class="btn-pruef" onclick="chkNum('a4-1', 768000, 100, 'Bakterien')">Prüfen</button></div>
-  <div class="cr" id="a4-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>t ≈&nbsp;</label><input type="text" id="a4-2" placeholder="h"><button class="btn-pruef" onclick="chkNum('a4-2', 55, 0.5, 'h')">Prüfen</button></div>
-  <div class="cr" id="a4-2-cr"></div>
+    <div class="eingabe-row"><label>P(8) ≈&nbsp;</label><input type="text" id="a4-1" placeholder="kW"><button class="btn-pruef" onclick="chkNum('a4-1', 1392, 5, 'kW')">Prüfen</button></div>
+    <div class="cr" id="a4-1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>Zunahme pro Jahr ≈&nbsp;</label><input type="text" id="a4-2" placeholder="%"><button class="btn-pruef" onclick="chkNum('a4-2', 24.6, 0.15, '%')">Prüfen</button></div>
+    <div class="cr" id="a4-2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>t ≈&nbsp;</label><input type="text" id="a4-3" placeholder="Jahre"><button class="btn-pruef" onclick="chkNum('a4-3', 9.65, 0.06, 'Jahre')">Prüfen</button></div>
+    <div class="cr" id="a4-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Pro \(3\) Stunden Faktor \(2\), also \(G(t) = 3000 \cdot 2^{t/3}\).</li>
-        <li>\(G(24) = 3000 \cdot 2^{24/3} = 3000 \cdot 2^8 = 3000 \cdot 256 = 768\,000\) Bakterien.</li>
-        <li>Ansatz \(3000 \cdot 2^{t/3} = 10^9\), also \(2^{t/3} = \dfrac{10^9}{3000} \approx 333\,333\). Wegen \(2^{18} = 262\,144\) und \(2^{19} = 524\,288\) liegt \(t/3\) zwischen \(18\) und \(19\); exakt: \(t = 3 \cdot \log_2 333\,333 \approx 55.0\) h — nach gut zwei Tagen.</li>
+        <li>Faktor \(3\) in \(5\) Jahren: \(P(t) = 240 \cdot 3^{t/5}\).</li>
+        <li>\(P(8) = 240 \cdot 3^{1.6} \approx 1392\) kW.</li>
+        <li>Der Faktor pro Jahr ist \(3^{1/5} \approx 1.246\). Die Zunahme beträgt rund \(24.6\,\%\) pro Jahr.</li>
+        <li>\(3^{t/5} = \dfrac{2000}{240}\). Logarithmieren: \(t = 5 \cdot \dfrac{\ln \frac{2000}{240}}{\ln 3} \approx 9.65\) Jahre.</li>
       </ol>
+      <p>Das Modell gilt nur eine begrenzte Zeit, denn die Dachfläche der Gemeinde ist beschränkt.</p>
     </div>
   </div>
 </div>
 
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Bierschaum-Zerfall</span></div>
-  <p>Bierschaum zerfällt exponentiell — das wird für Qualitätstests genutzt. Bei einer Biersorte nimmt die Höhe des Schaumkranzes pro Minute um \(30\) % ab; zu Beginn beträgt sie \(50\) mm.</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Ein Pendel kommt zur Ruhe</span></div>
+  <p>Die Schwingungsweite (Amplitude) eines Pendels nimmt exponentiell ab. Am Anfang sind es \(18\) cm, nach \(4\) Minuten noch \(11\) cm.</p>
   <ol class="aufg-liste">
-    <li>Gib die Funktionsgleichung \(h(t)\) an (\(t\) in Minuten, \(h\) in mm).</li>
-    <li>Berechne die Schaumhöhe nach \(3\) Minuten.</li>
-    <li>Nach wie vielen Minuten beträgt die Höhe noch genau \(25\) mm (die Hälfte)? (Mit dem Logarithmus aus <a href="s1-3-logarithmen.html">1.3</a>, grafisch oder durch Probieren.)</li>
+    <li>Bestimme \(A(t) = 18 \cdot a^t\) (\(t\) in Minuten, \(A\) in cm). Um wie viel Prozent nimmt die Amplitude pro Minute ab?</li>
+    <li>Wie gross ist die Amplitude nach \(10\) Minuten?</li>
+    <li>Nach welcher Zeit hat sie sich halbiert?</li>
+    <li>Schreibe \(A(t)\) mit der Basis \(e\).</li>
   </ol>
-  <div class="eingabe-row"><label>h(3) =&nbsp;</label><input type="text" id="a5-1" placeholder="mm"><button class="btn-pruef" onclick="chkNum('a5-1', 17.15, 0.05, 'mm')">Prüfen</button></div>
-  <div class="cr" id="a5-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>t ≈&nbsp;</label><input type="text" id="a5-2" placeholder="min"><button class="btn-pruef" onclick="chkNum('a5-2', 1.94, 0.02, 'min')">Prüfen</button></div>
-  <div class="cr" id="a5-2-cr"></div>
+  <p style="font-size:0.85rem;color:var(--tinte-2)">Rechne mit dem genauen Wert von \(a\) weiter.</p>
+    <div class="eingabe-row"><label>a ≈&nbsp;</label><input type="text" id="a5-1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a5-1', 0.884, 0.001, '')">Prüfen</button></div>
+    <div class="cr" id="a5-1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>A(10) ≈&nbsp;</label><input type="text" id="a5-2" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a5-2', 5.26, 0.05, 'cm')">Prüfen</button></div>
+    <div class="cr" id="a5-2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>T ≈&nbsp;</label><input type="text" id="a5-3" placeholder="min"><button class="btn-pruef" onclick="chkNum('a5-3', 5.63, 0.05, 'min')">Prüfen</button></div>
+    <div class="cr" id="a5-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Pro Minute bleiben \(70\) % übrig: \(h(t) = 50 \cdot 0.7^t\).</li>
-        <li>\(h(3) = 50 \cdot 0.7^3 = 50 \cdot 0.343 = 17.15\) mm.</li>
-        <li>\(50 \cdot 0.7^t = 25 \Rightarrow 0.7^t = 0.5 \Rightarrow t = \log_{0.7} 0.5 \approx 1.94\) min — die „Halbwertszeit" des Schaums.</li>
+        <li>\(a^4 = \dfrac{11}{18}\), also \(a = \sqrt[4]{\dfrac{11}{18}} \approx 0.884\). Die Abnahme beträgt rund \(11.6\,\%\) pro Minute.</li>
+        <li>\(A(10) = 18 \cdot a^{10}\) \({}= 18 \cdot \left(\dfrac{11}{18}\right)^{2.5} \approx 5.26\) cm.</li>
+        <li>\(a^T = 0.5\), also \(T = \dfrac{\ln 0.5}{\ln a} \approx 5.63\) min.</li>
+        <li>\(\ln a \approx -0.1231\), also \(A(t) \approx 18 \cdot e^{-0.1231\,t}\).</li>
       </ol>
     </div>
   </div>
@@ -874,47 +1001,91 @@ MathJax = {
 
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Zinseszins</span></div>
-  <p>Ein Kapital von \(5000\) CHF wird zu \(2\) % Jahreszins angelegt. Der Zins wird jedes Jahr dem Kapital gutgeschrieben und mitverzinst.</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Zwei Kanäle im Vergleich</span></div>
+  <p>Kanal A hat \(12\,000\) Abonnements und wächst pro Monat um \(2\,\%\). Kanal B hat erst \(4500\), wächst aber pro Monat um \(9\,\%\).</p>
   <ol class="aufg-liste">
-    <li>Gib die Funktionsgleichung \(K(n)\) für das Kapital nach \(n\) Jahren an.</li>
-    <li>Berechne das Kapital nach \(10\) Jahren.</li>
-    <li>Nach wie vielen Jahren hat sich das Kapital verdoppelt? (Mit dem Logarithmus aus <a href="s1-3-logarithmen.html">1.3</a>, grafisch oder durch Probieren.)</li>
+    <li>Stelle für beide Kanäle eine Funktion auf (\(t\) in Monaten).</li>
+    <li>Wie viele Abonnements haben die beiden nach einem halben Jahr?</li>
+    <li>Nach wie vielen Monaten sind beide gleich gross? Was gilt danach?</li>
   </ol>
-  <div class="eingabe-row"><label>K(10) ≈&nbsp;</label><input type="text" id="a6-1" placeholder="CHF"><button class="btn-pruef" onclick="chkNum('a6-1', 6094.97, 0.5, 'CHF')">Prüfen</button></div>
-  <div class="cr" id="a6-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>n ≈&nbsp;</label><input type="text" id="a6-2" placeholder="Jahre"><button class="btn-pruef" onclick="chkNum('a6-2', 35, 0.5, 'Jahre')">Prüfen</button></div>
-  <div class="cr" id="a6-2-cr"></div>
+    <div class="eingabe-row"><label>A(6) ≈&nbsp;</label><input type="text" id="a6-1" placeholder="Abos"><button class="btn-pruef" onclick="chkNum('a6-1', 13514, 5, 'Abonnements')">Prüfen</button></div>
+    <div class="cr" id="a6-1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>B(6) ≈&nbsp;</label><input type="text" id="a6-2" placeholder="Abos"><button class="btn-pruef" onclick="chkNum('a6-2', 7547, 5, 'Abonnements')">Prüfen</button></div>
+    <div class="cr" id="a6-2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>t ≈&nbsp;</label><input type="text" id="a6-3" placeholder="Monate"><button class="btn-pruef" onclick="chkNum('a6-3', 14.8, 0.06, 'Monate')">Prüfen</button></div>
+    <div class="cr" id="a6-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Pro Jahr Faktor \(1.02\): \(K(n) = 5000 \cdot 1.02^n\) — ein Wachstumsprozess mit Basis \(1.02\).</li>
-        <li>\(K(10) = 5000 \cdot 1.02^{10} \approx 6094.97\) CHF.</li>
-        <li>\(1.02^n = 2 \Rightarrow n = \log_{1.02} 2 \approx 35.0\) Jahre. Der Startwert spielt keine Rolle — die Verdopplungszeit hängt nur vom Zinssatz ab.</li>
+        <li>\(A(t) = 12\,000 \cdot 1.02^t\) und \(B(t) = 4500 \cdot 1.09^t\).</li>
+        <li>\(A(6) \approx 13\,514\) und \(B(6) \approx 7547\).</li>
+        <li>\(12\,000 \cdot 1.02^t = 4500 \cdot 1.09^t\). Die Potenzen auf eine Seite bringen:<br>
+          \(\left(\dfrac{1.09}{1.02}\right)^t = \dfrac{12\,000}{4500}\)<br>
+          \(t = \dfrac{\ln \frac{12\,000}{4500}}{\ln \frac{1.09}{1.02}} \approx 14.8\) Monate.<br>
+          Danach ist Kanal B grösser, und der Vorsprung wächst: Der Faktor pro Monat entscheidet auf lange Sicht, nicht der Startwert.</li>
       </ol>
     </div>
   </div>
 </div>
 
-<!-- A7 (Vertiefung) -->
-<div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Die Eulersche Zahl entdecken <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Woher kommt die Zahl \(e \approx 2.71828\)? Betrachte die Funktion \(f(x) = \left(1 + \tfrac{1}{x}\right)^x\) für \(x &gt; 0\) — sie beschreibt ein Guthaben bei immer feinerer Zinsgutschrift (Zinssatz 100 %, aufgeteilt auf \(x\) Teilperioden).</p>
+<!-- A7 -->
+<div class="block block-aufg" style="margin-bottom:10px">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Lötkolben heizt auf</span></div>
+  <p>Ein Lötkolben hat beim Einschalten \(22\,°\text{C}\). Seine Endtemperatur ist \(350\,°\text{C}\), nach \(30\) Sekunden sind es \(180\,°\text{C}\). Der Abstand zur Endtemperatur nimmt exponentiell ab.</p>
   <ol class="aufg-liste">
-    <li>Berechne die Funktionswerte für \(x = 1,\ 10,\ 100,\ 1000,\ 10^6\) und vergleiche.</li>
-    <li>Untersuche das Verhalten für \(x \to \infty\). Formuliere eine Vermutung.</li>
-    <li>Schreibe \(f(x) = 5^x\) mithilfe von \(e\) als natürliche Exponentialfunktion.</li>
+    <li>Bestimme \(T(t) = S - (S - A)\,e^{-kt}\) (\(t\) in Sekunden, \(T\) in °C).</li>
+    <li>Wie heiss ist der Lötkolben nach einer Minute?</li>
+    <li>Nach welcher Zeit sind \(340\,°\text{C}\) erreicht?</li>
+    <li>Skizziere den Graphen für die ersten vier Minuten mit Asymptote. Was bedeutet die Asymptote?</li>
   </ol>
-  <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
+    <div class="eingabe-row"><label>k ≈&nbsp;</label><input type="text" id="a7-1" placeholder="k"><button class="btn-pruef" onclick="chkNum('a7-1', 0.0219, 0.0001, '')">Prüfen</button></div>
+    <div class="cr" id="a7-1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>T(60) ≈&nbsp;</label><input type="text" id="a7-2" placeholder="°C"><button class="btn-pruef" onclick="chkNum('a7-2', 262, 1, '°C')">Prüfen</button></div>
+    <div class="cr" id="a7-2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>t ≈&nbsp;</label><input type="text" id="a7-3" placeholder="s"><button class="btn-pruef" onclick="chkNum('a7-3', 159, 1.1, 's')">Prüfen</button></div>
+    <div class="cr" id="a7-3-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a7'); drawA7Sol();">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(f(1) = 2\), \(f(10) \approx 2.5937\), \(f(100) \approx 2.7048\), \(f(1000) \approx 2.7169\), \(f(10^6) \approx 2.71828\).</li>
-        <li>Die Werte wachsen, aber immer langsamer — sie nähern sich einem Grenzwert: \(\displaystyle\lim_{x \to \infty}\left(1 + \tfrac{1}{x}\right)^x = e \approx 2.71828\). Genau so ist die Eulersche Zahl definiert.</li>
-        <li>\(5 = e^{\ln 5}\), also \(5^x = e^{\ln 5 \cdot x} \approx e^{1.609 \cdot x}\).</li>
+        <li>\(S = 350\), \(A = 22\), also \(T(t) = 350 - 328\,e^{-kt}\). Der Messwert gibt<br>
+          \(328\,e^{-30k} = 170\)<br>
+          \(k = -\dfrac{1}{30} \ln \dfrac{170}{328} \approx 0.0219\)</li>
+        <li>In einer Minute nimmt der Abstand zweimal mit dem Faktor \(\dfrac{170}{328}\) ab: \(T(60) = 350 - 328 \cdot \left(\dfrac{170}{328}\right)^2\) \({}\approx 262\,°\text{C}\).</li>
+        <li>\(328\,e^{-kt} = 10\), also \(t = \dfrac{\ln 32.8}{k} \approx 159\) s, gut zweieinhalb Minuten.</li>
+        <li>Die Kurve steigt zuerst steil und dann immer flacher. Die Asymptote \(T = 350\) ist die Endtemperatur: Ihr kommt der Lötkolben beliebig nahe, im Modell erreicht er sie nie ganz.
+          <div class="cv-wrap" style="max-width:520px;margin-top:8px"><canvas id="a7-canvas" height="240"></canvas></div></li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- A8 -->
+<div class="block block-aufg" style="margin-bottom:10px">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A8</span><span class="aufg-titel-text">Zwei Dosen <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Ein Medikament wird exponentiell abgebaut: Pro Stunde bleiben \(82\,\%\) der vorhandenen Menge im Körper. Eine Patientin nimmt \(200\) mg und \(6\) Stunden später eine zweite Dosis.</p>
+  <ol class="aufg-liste">
+    <li>Wie viel ist unmittelbar vor der zweiten Dosis noch im Körper?</li>
+    <li>\(12\) Stunden nach der ersten Dosis sollen noch \(60\) mg im Körper sein. Wie gross muss die zweite Dosis sein?</li>
+    <li>Die Halbwertszeit ist rund \(3.5\) Stunden. Prüfe das nach.</li>
+  </ol>
+    <div class="eingabe-row"><label>Rest ≈&nbsp;</label><input type="text" id="a8-1" placeholder="mg"><button class="btn-pruef" onclick="chkNum('a8-1', 60.8, 0.3, 'mg')">Prüfen</button></div>
+    <div class="cr" id="a8-1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>zweite Dosis ≈&nbsp;</label><input type="text" id="a8-2" placeholder="mg"><button class="btn-pruef" onclick="chkNum('a8-2', 137, 1, 'mg')">Prüfen</button></div>
+    <div class="cr" id="a8-2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a8')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a8">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>\(200 \cdot 0.82^6 \approx 60.8\) mg.</li>
+        <li>Ist \(z\) die zweite Dosis, nimmt die Summe noch \(6\) Stunden lang ab:<br>
+          \(\left(200 \cdot 0.82^6 + z\right) \cdot 0.82^6 = 60\)<br>
+          \(z = \dfrac{60}{0.82^6} - 200 \cdot 0.82^6 \approx 137\) mg</li>
+        <li>\(T = \dfrac{\ln 0.5}{\ln 0.82} \approx 3.49\) h ✓</li>
       </ol>
     </div>
   </div>
@@ -926,7 +1097,7 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Bei der Exponentialfunktion \(y = a^x\) steht die Variable im <strong>Exponenten</strong>: Pro Schritt wird mit dem konstanten Faktor \(a\) multipliziert. Die Basis bestimmt den Verlauf (\(a &gt; 1\) Wachstum, \(0 &lt; a &lt; 1\) Zerfall), alle Kurven laufen durch \((0 \mid 1)\) und haben die \(x\)-Achse als Asymptote. Verschieben und Strecken funktioniert wie gewohnt — mit der Besonderheit, dass horizontale Verschiebung und vertikale Streckung dasselbe bewirken (\(a^{x-u} = a^{-u} \cdot a^x\)). Mit \(a = e^{\ln a}\) lässt sich jede Exponentialfunktion auf die Basis \(e\) umschreiben.</p>
+  <p>Bei der Exponentialfunktion \(y = a^x\) steht die Variable im <strong>Exponenten</strong>: Pro Schritt wird mit dem konstanten Faktor \(a\) multipliziert. Die Basis bestimmt den Verlauf (\(a &gt; 1\) Wachstum, \(0 &lt; a &lt; 1\) Zerfall), alle Kurven laufen durch \((0 \mid 1)\) und haben die \(x\)-Achse als Asymptote. Verschieben und Strecken gehen wie bei allen Funktionen. Eine Besonderheit: Strecken in \(y\)-Richtung mit \(k &gt; 0\) und Verschieben in \(x\)-Richtung führen zum selben Graphen (\(a^{x-u} = a^{-u} \cdot a^x\)). Mit \(a = e^{\ln a}\) lässt sich jede Exponentialfunktion auf die Basis \(e\) umschreiben. Bei der <strong>Sättigung</strong> nimmt der Abstand zum Sättigungswert exponentiell ab.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
@@ -936,7 +1107,7 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">\(D\)</td><td>\(\mathbb{R}\)</td><td>\(\mathbb{R}\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">\(W\)</td><td>\(\mathbb{R}^+\)</td><td>\(\mathbb{R}^+\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Gemeinsamer Punkt</td><td>\((0 \mid 1)\)</td><td>\((0 \mid 1)\)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Verlauf</td><td style="font-family:var(--sans)">steigend</td><td style="font-family:var(--sans)">fallend</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Verlauf</td><td style="font-family:var(--sans)">streng steigend</td><td style="font-family:var(--sans)">streng fallend</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Asymptote</td><td>\(y = 0\) (für \(x \to -\infty\))</td><td>\(y = 0\) (für \(x \to +\infty\))</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Nullstellen</td><td>—</td><td>—</td></tr>
   </tbody>
@@ -1081,7 +1252,7 @@ MathJax = {
 <h2 id="ressourcen">Externe Videos &amp; Aufgabensammlungen</h2>
 <div class="ressourcen-subtitel">🎬 Erklärvideos (Playlists)</div>
 <div class="links-grid">
-  <a href="https://www.youtube.com/playlist?list=PLF29x0idI4lVs82KN0GTG3hQMpTM_84lV" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Exponentialgleichungen lösen — Playlist</div><div class="lk-s">MathemaTrick · 22 Videos · passt zu Nullstellen und Aufgaben A3–A6</div></div></a>
+  <a href="https://www.youtube.com/playlist?list=PLF29x0idI4lVs82KN0GTG3hQMpTM_84lV" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Exponentialgleichungen lösen — Playlist</div><div class="lk-s">MathemaTrick · 22 Videos · passt zu Nullstellen und Aufgaben A3–A8</div></div></a>
   <a href="https://www.youtube.com/playlist?list=PL2jCdV8ykKMpkosfUPe8-mJDM5UI9AzOb" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Exponentialfunktionen — Playlist</div><div class="lk-s">Mathe SMI · 25 Videos · Verlauf, Parameter, Anwendungen</div></div></a>
   <a href="https://www.youtube.com/playlist?list=PLLkr4Hf_IwvPCVVWwpJ6QQJt3-kqxZEaP" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Exponentialfunktionen und Exponentialgleichungen — Playlist</div><div class="lk-s">Mathehoch13 · 31 Videos · von den Grundlagen bis zu Wachstumsprozessen</div></div></a>
   <a href="https://www.youtube.com/playlist?list=PLLTAHuUj-zHgfDNg5jmBmfnvDHcc4y_Ey" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Exponentialfunktionen, Logarithmus, Gleichungen — Playlist</div><div class="lk-s">Mathe by Daniel Jung · 39 Videos · deckt beide Teilseiten 3.4a/3.4b</div></div></a>
@@ -1128,6 +1299,11 @@ function zahlM(v, st) {
   return /^-0(\.0+)?$/.test(s) ? s.slice(1) : s.replace('-', '−');
 }
 const fmt2 = n => Math.abs(n) < 0.005 ? '0' : zahlM(n, n % 1 === 0 ? undefined : 2);
+// Drei Dezimalen ohne Nullen am Schluss; exakt3 sagt, ob dabei gerundet wurde
+const fmt3 = n => zahlM(parseFloat(n.toFixed(3)));
+const exakt3 = n => Math.abs(n * 1000 - Math.round(n * 1000)) < 1e-9;
+// Tausenderabstand wie im Text (schmales geschütztes Leerzeichen)
+const tsd = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f');
 
 // Kurven-Plot mit Segmenttrennung bei Ausreissern (wie s3-2a)
 function plotFx(ctx, cx, cy, f, xMin, xMax, color, lw, yCap){
@@ -1185,11 +1361,12 @@ function updateBK(){
   const N = Math.pow(2, t);                       // in Tausend
   const abs = Math.round(1000 * N);               // absolute Bakterienzahl
   const tB = `<span class="tx-blau">${t.toFixed(1)}</span>`;
-  document.getElementById('bk-eq').innerHTML = `N(${tB}) = 1000·2<sup class="tx-blau">${t.toFixed(1)}</sup> ≈ ${abs} Bakterien`;
+  const relB = Number.isInteger(1000 * N) ? '=' : '≈';   // 1000·2^4.5 ist gerundet, 1000·2^5 exakt
+  document.getElementById('bk-eq').innerHTML = `N(${tB}) = 1000·2<sup class="tx-blau">${t.toFixed(1)}</sup> ${relB} ${tsd(abs)} Bakterien`;
   const {ctx, W, H, cx, cy} = gridApp('bk-canvas', 240, 0, 10.5, 0, 1100, 1, 100, 't [h]', 'N [Tausend]');
   // Funktionsterm zur Kurve — im Bild, nicht nur in der Reglerzeile
   ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.fillStyle = '#1a4f8a';
-  beschriftung(ctx, 'N(t) = 1000·2^t', 53, H - 56, {align:'left', halo:true, W: W, H: H});
+  beschriftung(ctx, 'N(t) = 1000·2ᵗ', 53, H - 56, {align:'left', halo:true, W: W, H: H});
   // Millionengrenze
   ctx.strokeStyle = '#9b1c1c'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]);
   ctx.beginPath(); ctx.moveTo(cx(0), cy(1000)); ctx.lineTo(cx(10.5), cy(1000)); ctx.stroke();
@@ -1206,8 +1383,7 @@ function updateBK(){
     ctx.beginPath(); ctx.moveTo(cx(t), cy(N)); ctx.lineTo(cx(0), cy(N)); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#1a4f8a'; ctx.font = 'bold 13px monospace';
-    ctx.textAlign = t > 7.5 ? 'right' : 'left';
-    ctx.fillText(`(${t.toFixed(1)}|${fmt2(N)})`, cx(t) + (t > 7.5 ? -8 : 8), cy(N) - 8);
+    beschriftung(ctx, `(${t.toFixed(1)}|${fmt2(N)})`, cx(t) + (t > 3.5 ? -8 : 8), cy(N) - 9, {align: t > 3.5 ? 'right' : 'left', halo:true, W: W, H: H});
   }
 }
 document.getElementById('bk-t').addEventListener('input', updateBK);
@@ -1228,9 +1404,9 @@ function updateDR(){
   const aStr = DR_LAB[ai].includes('/') ? `(${DR_LAB[ai]})` : DR_LAB[ai];   // Canvas-Beschriftung
   flTex('dr-eq', `f(${cG('x')}) = ${cB(aTex)}^{${cG('x')}}`);
   const y = Math.pow(a, x);
-  // Gerundete Werte (z.B. 2^(−3) = 0.125 → 0.13) mit ≈, exakte mit =
-  const yS = fmt2(y).replace('−', '-');
-  const rel = Math.abs(parseFloat(yS) - y) < 1e-9 ? '=' : '\\approx';
+  // Gerundete Werte (z.B. 3^(−3) ≈ 0.037) mit ≈, exakte mit =
+  const yS = fmt3(y);
+  const rel = exakt3(y) ? '=' : '\\approx';
   flTex('dr-eval', [`f(${cG(x)}) = ${cB(aTex)}^{${cG(x)}}`, `${rel} ${yS}`]);
   // Tabelle
   const xs = [-3, -2, -1, 0, 1, 2, 3];
@@ -1238,7 +1414,7 @@ function updateDR(){
   tbody.innerHTML = xs.map(xi => {
     const yi = Math.pow(a, xi);
     const act = xi === x;
-    return `<tr class="${act ? 'aktiv-zeile' : ''}"><td class="td-x">${zahlM(xi)}</td><td class="td-y">${fmt2(yi)}</td><td class="td-pt">(${zahlM(xi)}|${fmt2(yi)})</td></tr>`;
+    return `<tr class="${act ? 'aktiv-zeile' : ''}"><td class="td-x">${zahlM(xi)}</td><td class="td-y">${exakt3(yi) ? '' : '≈ '}${fmt3(yi)}</td><td class="td-pt">(${zahlM(xi)}|${fmt3(yi)})</td></tr>`;
   }).join('');
   // Graph: x −4…4, y −2…10 (aufgabenbezogene Skalierung)
   const {ctx, W, H} = initCanvas('dr-canvas', 260, false);
@@ -1247,6 +1423,13 @@ function updateDR(){
   drawDot(ctx, cx, cy, 0, 1, '#9b1c1c', 5);
   if(y <= 10 && y >= -2){
     drawDot(ctx, cx, cy, x, y, '#1f6b3a', 6);
+  } else {
+    // Punkt ausserhalb des Bildes: Pfeil am oberen Rand zeigt, wohin er gehört
+    const px = cx(x);
+    ctx.fillStyle = '#1f6b3a';
+    ctx.beginPath(); ctx.moveTo(px, 3); ctx.lineTo(px - 6, 14); ctx.lineTo(px + 6, 14); ctx.closePath(); ctx.fill();
+    ctx.font = 'bold 13px JetBrains Mono, monospace';
+    beschriftung(ctx, `(${zahlM(x)}|${fmt3(y)})`, x > 0 ? W - 8 : 8, 32, {align: x > 0 ? 'right' : 'left', halo:true, W, H});
   }
   // Term und der allen gemeinsame Punkt (0|1) im Bild
   ctx.font = 'bold 13px JetBrains Mono, monospace';
@@ -1317,7 +1500,7 @@ function updateTR(){
   const vTerm = v === 0 ? '' : (v > 0 ? ` + ${T('orange', v)}` : ` − ${T('orange', Math.abs(v))}`);
   document.getElementById('tr-eq').innerHTML = `y = ${bStr}<sup>${expo}</sup>${vTerm}`;
   document.getElementById('tr-asym').innerHTML =
-    `Asymptote: y = ${T('orange', String(v).replace('-', '−'))};  Ordinatenabschnitt: y₀ = ${fmt2(b.f(-u) + v).replace('-', '−')}`;
+    `Asymptote: y = ${T('orange', String(v).replace('-', '−'))};  Ordinatenabschnitt: y₀ ${exakt3(b.f(-u) + v) ? '=' : '≈'}&nbsp;${fmt3(b.f(-u) + v)}`;
   const {ctx, W, H} = initCanvas('tr-canvas', 240, false);
   const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, -5, 5, -4, 8);
   // Asymptote gestrichelt (orange)
@@ -1333,10 +1516,11 @@ function updateTR(){
   // Term und Asymptotenwert im Bild
   const expoP = u === 0 ? 'x' : (u > 0 ? `x − ${u}` : `x + ${Math.abs(u)}`);
   const vP    = v === 0 ? '' : (v > 0 ? ` + ${v}` : ` − ${Math.abs(v)}`);
-  ctx.font = 'bold 13px JetBrains Mono, monospace';
+  ctx.font = `bold ${W < 330 ? 11 : 13}px JetBrains Mono, monospace`;
   ctx.fillStyle = '#5b2d8e';
   const potP = u === 0 ? `${bStr}ˣ` : `${bStr}^(${expoP})`;
-  beschriftung(ctx, `y = ${potP}${vP}`, 8, 19, {align:'left', halo:true, W, H});
+  const faellt = b.base < 1;   // Term auf die kurvenfreie Seite
+  beschriftung(ctx, `y = ${potP}${vP}`, faellt ? W - 8 : 8, 19, {align: faellt ? 'right' : 'left', halo:true, W, H});
   ctx.font = 'bold 11px JetBrains Mono, monospace';
   ctx.fillStyle = '#b85c00';
   beschriftung(ctx, `y = ${String(v).replace('-', '−')}`, W - 6, cy(v) - 6, {align:'right', halo:true, W, H});
@@ -1350,7 +1534,7 @@ const a1G = [
   {label:'Graph 3', f: x => Math.pow(3, x),    eq:'y = 3ˣ'},
   {label:'Graph 4', f: x => -Math.pow(2, x),   eq:'y = −2ˣ'},
 ];
-const a1Opts = ['y = 2ˣ', 'y = (1/2)ˣ', 'y = 3ˣ', 'y = −2ˣ'];
+const a1Opts = ['y = −2ˣ', 'y = 3ˣ', 'y = 2ˣ', 'y = (1/2)ˣ'];   // andere Reihenfolge als die Graphen
 let a1Act = 0;
 function buildA1(){
   document.getElementById('a1-btns').innerHTML = a1G.map((g, i) =>
@@ -1386,23 +1570,62 @@ function drawA2Sol(){
   const body = document.getElementById('l-a2');
   if(!body.classList.contains('sichtbar')) return;
   const {ctx, W, H} = initCanvas('a2-canvas', 240, false);
-  const {cx, cy} = drawGrid(ctx, W, H, -4, 5, -6, 6);
-  // Asymptote von a) y = −3
-  ctx.setLineDash([6, 4]); ctx.strokeStyle = '#1a4f8a88'; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(0, cy(-3)); ctx.lineTo(W, cy(-3)); ctx.stroke();
+  const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, -4, 5, -6, 6);
+  // Asymptoten y = 4, y = −3 und y = 1
+  [[4, '#1a4f8a88'], [-3, '#1f6b3a88'], [1, '#5b2d8e88']].forEach(([v, farbe]) => {
+    ctx.setLineDash([6, 4]); ctx.strokeStyle = farbe; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, cy(v)); ctx.lineTo(W, cy(v)); ctx.stroke();
+  });
   ctx.setLineDash([]);
-  plotFx(ctx, cx, cy, x => Math.pow(2, x) - 3, -4, 5, '#1a4f8a', 2.5, 30);         // a
-  plotFx(ctx, cx, cy, x => -Math.pow(3, x), -4, 5, '#1f6b3a', 2.5, 30);            // b
-  plotFx(ctx, cx, cy, x => Math.pow(0.5, x - 2), -4, 5, '#5b2d8e', 2.5, 30);       // c
+  zahlenOben();
+  plotFx(ctx, cx, cy, x => 4 - Math.pow(2, x), -4, 5, '#1a4f8a', 2.5, 30);         // a
+  plotFx(ctx, cx, cy, x => Math.pow(1/3, x) - 3, -4, 5, '#1f6b3a', 2.5, 30);       // b
+  plotFx(ctx, cx, cy, x => Math.pow(2, x - 2) + 1, -4, 5, '#5b2d8e', 2.5, 30);     // c
+  drawDot(ctx, cx, cy, 0, 3, '#1a4f8a', 4); drawDot(ctx, cx, cy, 2, 0, '#1a4f8a', 4);
+  drawDot(ctx, cx, cy, 0, -2, '#1f6b3a', 4); drawDot(ctx, cx, cy, -1, 0, '#1f6b3a', 4);
+  drawDot(ctx, cx, cy, 0, 1.25, '#5b2d8e', 4); drawDot(ctx, cx, cy, 2, 2, '#5b2d8e', 4);
 }
 
-/* ══ Zahlenwert-Prüfung (A3–A6) ══ */
+/* ══ Graphen zum Ablesen (Beispiel 5, A3f), 1:1 ══ */
+function drawAblesen(id, f, asym, punkte, xMin, xMax, yMin, yMax){
+  const {ctx, W, H} = initCanvas(id, 340, true);
+  const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, xMin, xMax, yMin, yMax);
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = '#b85c00'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0, cy(asym)); ctx.lineTo(W, cy(asym)); ctx.stroke();
+  ctx.setLineDash([]);
+  zahlenOben();
+  plotFx(ctx, cx, cy, f, xMin, xMax, '#1a4f8a', 2.5, 60);
+  punkte.forEach(([x, y]) => drawDot(ctx, cx, cy, x, y, '#9b1c1c', 5));
+}
+function drawB5(){ drawAblesen('b5-canvas', x => 6 * Math.pow(0.5, x) - 4, -4, [[0, 2], [1, -1]], -4, 6, -5, 5); }
+function drawA3f(){ drawAblesen('a3f-canvas', x => 3 - 4 * Math.pow(0.5, x), 3, [[0, -1], [1, 1], [2, 2]], -4, 6, -5, 5); }
+
+/* ══ A7: Lösungsbild Lötkolben ══ */
+function drawA7Sol(){
+  if(!document.getElementById('l-a7').classList.contains('sichtbar')) return;
+  const {ctx, W, H, cx, cy} = gridApp('a7-canvas', 240, 0, 240, 0, 400, innerWidth < 600 ? 60 : 30, innerWidth < 600 ? 100 : 50, 't [s]', 'T [°C]');
+  const k = -Math.log(170 / 328) / 30;
+  ctx.setLineDash([6, 4]); ctx.strokeStyle = '#b85c00'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(cx(0), cy(350)); ctx.lineTo(cx(240), cy(350)); ctx.stroke();
+  ctx.setLineDash([]);
+  plotFx(ctx, cx, cy, t => 350 - 328 * Math.exp(-k * t), 0, 240, '#1a4f8a', 2.5, 1e6);
+  drawDot(ctx, cx, cy, 0, 22, '#1f6b3a', 5); drawDot(ctx, cx, cy, 30, 180, '#1f6b3a', 5);
+  ctx.font = 'bold 12px JetBrains Mono, monospace';
+  ctx.fillStyle = '#1f6b3a'; beschriftung(ctx, '(30|180)', cx(30) + 9, cy(180) + 12, {align:'left', halo:true, W, H});
+  ctx.fillStyle = '#b85c00'; beschriftung(ctx, 'T = 350', cx(240), cy(350) - 7, {align:'right', halo:true, W, H});
+}
+
+/* ══ Zahlenwert-Prüfung (A3–A8) ══ */
 function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+  // «a = 0.4», «1/9», «13 514», «262 °C», «24.6 %» gelten; eine zweite Zahl macht die Eingabe ungültig
+  let s = document.getElementById(id).value.replace(/−/g, '-').replace(/[\s'’]/g, '').replace(',', '.');
+  s = s.slice(Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')) + 1);
+  const m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+(?:\.\d+)?))?(?:kw|%|prozent|jahre?|j|cm|minuten|min|abonnements|abos?|monate?n?|°?c|sekunden|s|mg)?$/i);
+  const v = m ? parseFloat(m[1]) / (m[2] ? parseFloat(m[2]) : 1) : NaN;
+  const ziel = typeof target === 'string' ? target.split('/').reduce((p, q) => p / q) : target;
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
-  if(!isNaN(v) && Math.abs(v - target) <= tol){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${zahlM(target)} ${einheit || ''}`.trim();
+  if(!isNaN(v) && Math.abs(v - ziel) <= tol){
+    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${typeof target === 'string' ? target : target >= 10000 ? tsd(target) : zahlM(target)} ${einheit || ''}`.trim();
   } else {
     r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. Überprüfe deine Rechnung.';
   }
@@ -1418,8 +1641,8 @@ function drawEGrenz() {
   const e = Math.E;
   document.getElementById('eg-kv').textContent = k.toFixed(2);
   document.getElementById('eg-eq').innerHTML =
-    `n = ${n.toLocaleString('de-CH')};&nbsp;&nbsp; (1 + 1/n)<sup>n</sup> = <strong>${wert.toFixed(6)}</strong>` +
-    `;&nbsp;&nbsp; e − Wert = ${(e - wert).toExponential(2).replace('-', '−')}`;
+    `n = ${tsd(n)};&nbsp;&nbsp; (1 + 1/n)<sup>n</sup> ${n === 1 ? '=' : '≈'}&nbsp;<strong>${n === 1 ? '2' : wert.toFixed(6)}</strong>` +
+    `;&nbsp;&nbsp; e − Wert ≈&nbsp;${(e - wert).toPrecision(2).includes('e') ? (e - wert).toFixed(7) : (e - wert).toPrecision(2)}`;
 
   const { ctx, W, H } = initCanvas('cv-egrenz', 260, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
@@ -1446,7 +1669,7 @@ function drawEGrenz() {
   ctx.beginPath(); ctx.moveTo(X0, py(e)); ctx.lineTo(X0 + L, py(e)); ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle = '#c8412c'; ctx.font = 'bold 11px JetBrains Mono, monospace'; ctx.textAlign = 'left';
-  ctx.fillText('e = 2.718282', X0 + 6, py(e) - 6);
+  ctx.fillText('e ≈ 2.718282', X0 + 6, py(e) - 6);
 
   // Folge
   ctx.strokeStyle = '#1a4f8a'; ctx.lineWidth = 2.4;
@@ -1464,8 +1687,8 @@ function drawEGrenz() {
   ctx.strokeStyle = '#1f6b3a'; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
   ctx.beginPath(); ctx.moveTo(px(k), py(wert)); ctx.lineTo(px(k), yB); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = '#1f6b3a'; ctx.font = 'bold 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-  ctx.fillText(wert.toFixed(4), px(k), py(wert) - 12);
+  ctx.fillStyle = '#1f6b3a'; ctx.font = 'bold 11px JetBrains Mono, monospace'; 
+  beschriftung(ctx, n === 1 ? '2' : wert.toFixed(4), px(k) + 9, py(wert) + 18, {align:'left', halo:true, W, H});
   ctx.fillStyle = '#374151'; ctx.font = '11px JetBrains Mono, monospace'; ctx.textAlign = 'left';
   ctx.fillText('(1 + 1/n)ⁿ', X0 + 6, yT - 12);
 }
@@ -1479,9 +1702,11 @@ document.addEventListener('DOMContentLoaded', () => {
   updateTR();
   drawEGrenz();
   buildA1(); drawA1();
+  drawB5(); drawA3f();
 });
 window.addEventListener('resize', () => {
   updateBK(); updateDR(); drawTy(); updateTR(); drawA1(); drawA2Sol();
+  drawB5(); drawA3f(); drawA7Sol();
   drawEGrenz();
 });
 </script>
