@@ -179,6 +179,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 .entscheid th { background: var(--gruen); color: var(--weiss); padding: 6px 8px; text-align: left; font-weight: 600; }
 .entscheid td { padding: 6px 8px; border-bottom: 1px solid var(--linie); }
 .entscheid td:first-child { font-weight: 600; color: var(--gruen); white-space: nowrap; }
+@media (max-width: 480px) { .entscheid { padding: 12px 10px; } .entscheid table { font-size: 0.82rem; } .entscheid th, .entscheid td { padding: 6px 4px; } }
 
 .formen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
 @media (max-width: 700px) { .formen-grid { grid-template-columns: 1fr 1fr; } }
@@ -249,10 +250,10 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann Daten klassieren: Klassenzahl und Klassenbreite sinnvoll wählen.</li>
-      <li>Ich kann die vier Standarddiagramme (Säulen-, Kreis-, Histogramm, Boxplot) erstellen und lesen.</li>
-      <li>Ich kann zum Merkmalstyp und zur Fragestellung den passenden Diagrammtyp begründen.</li>
-      <li>Ich kann Diagramme charakterisieren und manipulative Darstellungen erkennen.</li>
+      <li>Ich kann Daten als kategorial, diskret oder stetig charakterisieren, ordnen (Rangliste) und klassieren: Klassenzahl und Klassenbreite sinnvoll wählen.</li>
+      <li>Ich kann die vier Standarddiagramme (Balkendiagramm, Kuchendiagramm, Histogramm, Boxplot) erstellen und lesen.</li>
+      <li>Ich kann zum Datentyp und zur Fragestellung das passende Diagramm wählen und die Wahl begründen.</li>
+      <li>Ich kann Diagramme charakterisieren (symmetrisch, schief, unimodal, multimodal) und manipulative Darstellungen erkennen.</li>
       <li>Ich kann bivariate Daten im Streudiagramm darstellen und Zusammenhänge beschreiben.</li>
     </ul>
   </div>
@@ -316,13 +317,19 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
   </div>
 </div>
 
-<p>Jeder Datensatz hat seinen eigenen <em>Datentyp</em> — kategorial, stetig oder diskret. Genau dieser Typ entscheidet, welches Diagramm sinnvoll ist. In den folgenden Abschnitten klären wir das systematisch.</p>
+<p>Welches Diagramm sinnvoll ist, hängt vom <em>Datentyp</em> und von der Frage ab. Daten sind</p>
+<ul style="margin-left:1.4em">
+  <li><strong>kategorial</strong>, wenn die Werte Namen oder Stufen sind (Lieblingsfach, Zufriedenheit),</li>
+  <li><strong>diskret</strong>, wenn gezählt wird (Anzahl Geschwister),</li>
+  <li><strong>stetig</strong>, wenn gemessen wird und jeder Zwischenwert möglich ist (Körpergrösse, Lernzeit).</li>
+</ul>
+<p>Diskrete und stetige Daten heissen zusammen <strong>numerisch</strong>: Die Werte sind Zahlen, mit denen man rechnen kann. Mehr dazu in <a class="quer" href="g4-1-grundlagen.html#darstellungen">Kapitel 4.1</a>.</p>
 
 
 <!-- ══ 3. DEFINITION ══ -->
 <h2 id="definition">Klassieren — der Schritt vor dem Diagramm <a class="quer" href="g4-1-grundlagen.html#darstellungen">↩ 4.1</a></h2>
 
-<p>Bei stetigen Daten sind alle Werte verschieden (z.B. Körpergrössen 169.3 cm, 169.4 cm, 169.7 cm). Eine Strichliste „wie oft kommt jeder Wert vor?" produziert dann meist nur Einsen — nutzlos. Deshalb fasst man Werte in <strong>Klassen</strong> (Intervalle gleicher Breite) zusammen.</p>
+<p>Bei stetigen Daten sind fast alle Werte verschieden (z.B. Körpergrössen 169.3 cm, 169.4 cm, 169.7 cm). Eine Strichliste „wie oft kommt jeder Wert vor?" produziert dann meist nur Einsen — nutzlos. Deshalb fasst man Werte in <strong>Klassen</strong> (Intervalle gleicher Breite) zusammen.</p>
 
 <div class="block block-def">
   <div class="block-titel">📘 Klasseneinteilung</div>
@@ -430,30 +437,30 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 
 <!-- BALKEN -->
 <div class="dia-panel" id="dp-balken">
-  <h4>Balkendiagramm</h4>
+  <h4>Balkendiagramm (mit stehenden Balken auch Säulendiagramm)</h4>
   <p>Für <strong>kategoriale</strong> oder <strong>diskrete</strong> Daten. Jede Kategorie wird zu einem Rechteck, dessen Höhe die Häufigkeit darstellt. Die Balken berühren sich <em>nicht</em> — die Lücken signalisieren: zwischen den Kategorien gibt es nichts.</p>
   <!-- negative viewBox-Obergrenze: 20 px Kopfraum fuer den Titel, ohne alle Koordinaten zu verschieben -->
   <svg viewBox="0 -20 460 220" preserveAspectRatio="xMidYMid meet">
-    <text x="245" y="-6" font-size="12.5" text-anchor="middle" font-weight="600" fill="#1c1a17">Lieblingsfach von 83 Lernenden</text>
+    <text x="245" y="-6" font-size="15" text-anchor="middle" font-weight="600" fill="#1c1a17">Lieblingsfach von 83 Lernenden</text>
     <line x1="50" y1="170" x2="440" y2="170" stroke="#1f2937" stroke-width="1.5"/>
     <line x1="50" y1="170" x2="50" y2="20" stroke="#1f2937" stroke-width="1.5"/>
     <rect x="80"  y="71"   width="50" height="99"   fill="#3b82f6"/>
     <rect x="160" y="26"   width="50" height="144"  fill="#3b82f6"/>
     <rect x="240" y="93.5" width="50" height="76.5" fill="#3b82f6"/>
     <rect x="320" y="116"  width="50" height="54"   fill="#3b82f6"/>
-    <text x="105" y="187" font-size="11" text-anchor="middle">Mathe</text>
-    <text x="185" y="187" font-size="11" text-anchor="middle">Sport</text>
-    <text x="265" y="187" font-size="11" text-anchor="middle">Deutsch</text>
-    <text x="345" y="187" font-size="11" text-anchor="middle">Englisch</text>
-    <text x="105" y="66"  font-size="11" text-anchor="middle" fill="#1d4ed8">22</text>
-    <text x="185" y="21"  font-size="11" text-anchor="middle" fill="#1d4ed8">32</text>
-    <text x="265" y="88.5" font-size="11" text-anchor="middle" fill="#1d4ed8">17</text>
-    <text x="345" y="111" font-size="11" text-anchor="middle" fill="#1d4ed8">12</text>
-    <text x="35" y="174" font-size="10" text-anchor="end">0</text>
-    <text x="35" y="129" font-size="10" text-anchor="end">10</text>
-    <text x="35" y="84"  font-size="10" text-anchor="end">20</text>
-    <text x="35" y="39"  font-size="10" text-anchor="end">30</text>
-    <text x="20" y="100" font-size="11" text-anchor="middle" transform="rotate(-90, 20, 100)">Anzahl</text>
+    <text x="105" y="189" font-size="14" text-anchor="middle">Mathe</text>
+    <text x="185" y="189" font-size="14" text-anchor="middle">Sport</text>
+    <text x="265" y="189" font-size="14" text-anchor="middle">Deutsch</text>
+    <text x="345" y="189" font-size="14" text-anchor="middle">Englisch</text>
+    <text x="105" y="66"  font-size="14" text-anchor="middle" fill="#1d4ed8">22</text>
+    <text x="185" y="21"  font-size="14" text-anchor="middle" fill="#1d4ed8">32</text>
+    <text x="265" y="88.5" font-size="14" text-anchor="middle" fill="#1d4ed8">17</text>
+    <text x="345" y="111" font-size="14" text-anchor="middle" fill="#1d4ed8">12</text>
+    <text x="44" y="175" font-size="14" text-anchor="end">0</text>
+    <text x="44" y="130" font-size="14" text-anchor="end">10</text>
+    <text x="44" y="85" font-size="14" text-anchor="end">20</text>
+    <text x="44" y="40" font-size="14" text-anchor="end">30</text>
+    <text x="14" y="100" font-size="14" text-anchor="middle" transform="rotate(-90, 14, 100)">Anzahl</text>
   </svg>
   <div class="dp-bsp">Beispiel: Lieblingsfach von 83 Lernenden. Achsen-Beschriftung: Kategorien an x, Häufigkeit an y. Balken haben Lücken.</div>
 </div>
@@ -464,24 +471,24 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
   <p>Für <strong>kategoriale</strong> Daten, wenn die <em>Anteile am Ganzen</em> betont werden sollen. Jede Kategorie wird zu einem Kreissektor, dessen Winkel zur relativen Häufigkeit proportional ist:</p>
   \[ \alpha_i = \frac{h_i}{n} \cdot 360° \]
   <svg viewBox="0 -20 460 240" preserveAspectRatio="xMidYMid meet">
-    <text x="230" y="-6" font-size="12.5" text-anchor="middle" font-weight="600" fill="#1c1a17">Verkehrsmittel auf dem Schulweg — Anteile am Ganzen</text>
+    <text x="230" y="-6" font-size="15" text-anchor="middle" font-weight="600" fill="#1c1a17">Verkehrsmittel auf dem Schulweg — Anteile am Ganzen</text>
     <g transform="translate(160, 110)">
-      <!-- 40%, 30%, 20%, 10% -->
-      <path d="M 0,0 L 90,0 A 90,90 0 0,1 -27.81,85.59 Z" fill="#3b82f6"/>
-      <path d="M 0,0 L -27.81,85.59 A 90,90 0 0,1 -85.59,-27.81 Z" fill="#10b981"/>
-      <path d="M 0,0 L -85.59,-27.81 A 90,90 0 0,1 -27.81,-85.59 Z" fill="#f59e0b"/>
-      <path d="M 0,0 L -27.81,-85.59 A 90,90 0 0,1 90,0 Z" fill="#ef4444"/>
-      <text x="35" y="40"  font-size="13" fill="#fff" font-weight="600">40%</text>
-      <text x="-50" y="35" font-size="13" fill="#fff" font-weight="600">30%</text>
-      <text x="-65" y="-20" font-size="13" fill="#fff" font-weight="600">20%</text>
-      <text x="20" y="-40" font-size="13" fill="#fff" font-weight="600">10%</text>
+      <!-- 40%, 30%, 20%, 10% im Uhrzeigersinn ab 12 Uhr -->
+      <path d="M 0,0 L 0.00,-90.00 A 90,90 0 0,1 52.90,72.81 Z" fill="#3b82f6"/>
+      <path d="M 0,0 L 52.90,72.81 A 90,90 0 0,1 -85.60,27.81 Z" fill="#10b981"/>
+      <path d="M 0,0 L -85.60,27.81 A 90,90 0 0,1 -52.90,-72.81 Z" fill="#f59e0b"/>
+      <path d="M 0,0 L -52.90,-72.81 A 90,90 0 0,1 -0.00,-90.00 Z" fill="#ef4444"/>
+      <text x="55.2" y="-12.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="600">40%</text>
+      <text x="-17.9" y="60.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="600">30%</text>
+      <text x="-55.2" y="-12.9" font-size="14" text-anchor="middle" fill="#fff" font-weight="600">20%</text>
+      <text x="-17.9" y="-50.2" font-size="14" text-anchor="middle" fill="#fff" font-weight="600">10%</text>
     </g>
-    <rect x="290" y="60" width="14" height="14" fill="#3b82f6"/><text x="312" y="72" font-size="12">Velo (40%)</text>
-    <rect x="290" y="85" width="14" height="14" fill="#10b981"/><text x="312" y="97" font-size="12">ÖV (30%)</text>
-    <rect x="290" y="110" width="14" height="14" fill="#f59e0b"/><text x="312" y="122" font-size="12">Auto (20%)</text>
-    <rect x="290" y="135" width="14" height="14" fill="#ef4444"/><text x="312" y="147" font-size="12">zu Fuss (10%)</text>
+    <rect x="290" y="60" width="14" height="14" fill="#3b82f6"/><text x="312" y="72" font-size="14">Velo (40%)</text>
+    <rect x="290" y="85" width="14" height="14" fill="#10b981"/><text x="312" y="97" font-size="14">ÖV (30%)</text>
+    <rect x="290" y="110" width="14" height="14" fill="#f59e0b"/><text x="312" y="122" font-size="14">Auto (20%)</text>
+    <rect x="290" y="135" width="14" height="14" fill="#ef4444"/><text x="312" y="147" font-size="14">zu Fuss (10%)</text>
   </svg>
-  <div class="dp-bsp">Sinnvoll bei wenigen Kategorien (≤ 6) und wenn die Summe 100% ergibt. Bei vielen Kategorien werden die Sektoren zu schmal — dann besser Balkendiagramm.</div>
+  <div class="dp-bsp">Sinnvoll bei wenigen Kategorien (bis etwa 6) und nur, wenn die Anteile zusammen 100% ergeben. Sind Mehrfachnennungen erlaubt, passt das Kuchendiagramm nicht. Bei vielen Kategorien werden die Sektoren zu schmal — dann besser Balkendiagramm.</div>
 </div>
 
 <!-- HISTOGRAMM -->
@@ -490,22 +497,22 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
   <p>Für <strong>stetige</strong> Daten nach Klasseneinteilung. Sieht aus wie ein Balkendiagramm, aber die Balken berühren sich — denn auf der x-Achse ist eine durchgehende Skala (z.B. cm, kg, Sekunden), keine getrennten Kategorien.</p>
   <!-- negative viewBox-Obergrenze: 20 px Kopfraum fuer den Titel, ohne alle Koordinaten zu verschieben -->
   <svg viewBox="0 -20 460 260" preserveAspectRatio="xMidYMid meet">
-    <text x="245" y="-6" font-size="12.5" text-anchor="middle" font-weight="600" fill="#1c1a17">Körpergrösse von 94 Lernenden — Klassenbreite 5 cm</text>
+    <text x="245" y="-6" font-size="15" text-anchor="middle" font-weight="600" fill="#1c1a17">Körpergrösse von 94 Lernenden — Klassenbreite 5 cm</text>
     <line x1="50" y1="180" x2="435" y2="180" stroke="#1f2937" stroke-width="1.5"/>
     <line x1="50" y1="180" x2="50" y2="20" stroke="#1f2937" stroke-width="1.5"/>
     <!-- y-Achse: 5 px je Einheit, Teilung alle 5 Lernende -->
     <line x1="47" y1="180" x2="50" y2="180" stroke="#1f2937" stroke-width="1"/>
-    <text x="44" y="183.5" font-size="10" text-anchor="end" fill="#5a5040">0</text>
+    <text x="44" y="183.5" font-size="14" text-anchor="end" fill="#5a5040">0</text>
     <line x1="47" y1="155" x2="50" y2="155" stroke="#1f2937" stroke-width="1"/>
-    <text x="44" y="158.5" font-size="10" text-anchor="end" fill="#5a5040">5</text>
+    <text x="44" y="158.5" font-size="14" text-anchor="end" fill="#5a5040">5</text>
     <line x1="47" y1="130" x2="50" y2="130" stroke="#1f2937" stroke-width="1"/>
-    <text x="44" y="133.5" font-size="10" text-anchor="end" fill="#5a5040">10</text>
+    <text x="44" y="133.5" font-size="14" text-anchor="end" fill="#5a5040">10</text>
     <line x1="47" y1="105" x2="50" y2="105" stroke="#1f2937" stroke-width="1"/>
-    <text x="44" y="108.5" font-size="10" text-anchor="end" fill="#5a5040">15</text>
+    <text x="44" y="108.5" font-size="14" text-anchor="end" fill="#5a5040">15</text>
     <line x1="47" y1="80" x2="50" y2="80" stroke="#1f2937" stroke-width="1"/>
-    <text x="44" y="83.5" font-size="10" text-anchor="end" fill="#5a5040">20</text>
+    <text x="44" y="83.5" font-size="14" text-anchor="end" fill="#5a5040">20</text>
     <line x1="47" y1="55" x2="50" y2="55" stroke="#1f2937" stroke-width="1"/>
-    <text x="44" y="58.5" font-size="10" text-anchor="end" fill="#5a5040">25</text>
+    <text x="44" y="58.5" font-size="14" text-anchor="end" fill="#5a5040">25</text>
     <rect x="50"  y="155" width="55" height="25"  fill="#3b82f6" stroke="#fff" stroke-width="1"/>
     <rect x="105" y="120" width="55" height="60"  fill="#3b82f6" stroke="#fff" stroke-width="1"/>
     <rect x="160" y="60"  width="55" height="120" fill="#3b82f6" stroke="#fff" stroke-width="1"/>
@@ -519,30 +526,30 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
          darum steht an jeder Grenze genau eine Klammer "[": sie schliesst links und oeffnet rechts. -->
     <line x1="50" y1="180" x2="50" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="50" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="50" y="211" font-size="10" text-anchor="middle">155</text>
+    <text x="50" y="211" font-size="14" text-anchor="middle">155</text>
     <line x1="105" y1="180" x2="105" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="105" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="105" y="211" font-size="10" text-anchor="middle">160</text>
+    <text x="105" y="211" font-size="14" text-anchor="middle">160</text>
     <line x1="160" y1="180" x2="160" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="160" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="160" y="211" font-size="10" text-anchor="middle">165</text>
+    <text x="160" y="211" font-size="14" text-anchor="middle">165</text>
     <line x1="215" y1="180" x2="215" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="215" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="215" y="211" font-size="10" text-anchor="middle">170</text>
+    <text x="215" y="211" font-size="14" text-anchor="middle">170</text>
     <line x1="270" y1="180" x2="270" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="270" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="270" y="211" font-size="10" text-anchor="middle">175</text>
+    <text x="270" y="211" font-size="14" text-anchor="middle">175</text>
     <line x1="325" y1="180" x2="325" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="325" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="325" y="211" font-size="10" text-anchor="middle">180</text>
+    <text x="325" y="211" font-size="14" text-anchor="middle">180</text>
     <line x1="380" y1="180" x2="380" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="380" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="380" y="211" font-size="10" text-anchor="middle">185</text>
+    <text x="380" y="211" font-size="14" text-anchor="middle">185</text>
     <line x1="435" y1="180" x2="435" y2="186" stroke="#1f2937" stroke-width="1"/>
     <text x="435" y="198" font-size="14" text-anchor="middle" fill="#b85c00" font-weight="700">[</text>
-    <text x="435" y="211" font-size="10" text-anchor="middle">190</text>
-    <text x="245" y="231" font-size="11" text-anchor="middle">Körpergrösse [cm]</text>
-    <text x="20" y="100" font-size="11" text-anchor="middle" transform="rotate(-90, 20, 100)">Häufigkeit</text>
+    <text x="435" y="211" font-size="14" text-anchor="middle">190</text>
+    <text x="245" y="231" font-size="14" text-anchor="middle">Körpergrösse [cm]</text>
+    <text x="14" y="100" font-size="14" text-anchor="middle" transform="rotate(-90, 14, 100)">Häufigkeit</text>
   </svg>
   <div class="dp-bsp">Wichtig: Die Klassenbreite ist konstant; sonst wird das Bild verzerrt. Die Höhe ist die Häufigkeit, die Breite das Klassenintervall. Die orangen Klammern an den Klassengrenzen zeigen, wohin ein Wert genau auf der Grenze gehört: Klassen sind halboffen, <strong>\([a;\, b[\)</strong> — die linke Grenze zählt zur Klasse, die rechte nicht. Auf dem Zahlenstrahl ist die rechte Grenze einer Klasse zugleich die linke der nächsten, darum steht an jeder Grenze nur <em>eine</em> Klammer. Eine Person mit exakt 170 cm liegt also in \([170;\, 175[\), nicht in \([165;\, 170[\).</div>
 </div>
@@ -550,12 +557,11 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 <!-- BOX -->
 <div class="dia-panel" id="dp-box" style="display:none">
   <h4>Boxplot (Kastendiagramm)</h4>
-  <p>Eine kompakte 5-Zahlen-Zusammenfassung für <strong>numerische</strong> Daten: Minimum \(x_{\min} = Q_0\), unteres Quartil \(Q_1\), Median, oberes Quartil \(Q_3\), Maximum \(x_{\max} = Q_4\). Die Box umfasst die <em>mittleren</em> 50% der Daten.</p>
+  <p>Eine kompakte 5-Zahlen-Zusammenfassung für <strong>numerische</strong> Daten (diskret oder stetig): Minimum \(x_{\min} = Q_0\), unteres Quartil \(Q_1\), Median, oberes Quartil \(Q_3\), Maximum \(x_{\max} = Q_4\). Die Box umfasst die <em>mittleren</em> 50% der Daten.</p>
   <!-- negative viewBox-Obergrenze: 20 px Kopfraum fuer den Titel, ohne alle Koordinaten zu verschieben.
        Skala: 48 px je Stunde, x = 40 + 48 * Wert; die Achse endet buendig beim Maximum bei x = 424. -->
-  <svg viewBox="0 -20 460 220" preserveAspectRatio="xMidYMid meet">
-    <text x="232" y="-6" font-size="12.5" text-anchor="middle" font-weight="600" fill="#1c1a17">Lernzeit für Mathe — 22 Lernende</text>
-    <line x1="40" y1="100" x2="424" y2="100" stroke="#1f2937" stroke-width="1.5"/>
+  <svg viewBox="0 -20 460 246" preserveAspectRatio="xMidYMid meet">
+    <text x="232" y="-6" font-size="15" text-anchor="middle" font-weight="600" fill="#1c1a17">Lernzeit für Mathe — 22 Lernende</text>
     <!-- Werte: min=0, Q1=3, Med=4, Q3=5, max=8 in [0..8]·48px -->
     <line x1="40"  y1="80"  x2="40"  y2="120" stroke="#1f2937" stroke-width="2"/>
     <line x1="40"  y1="100" x2="184" y2="100" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
@@ -563,86 +569,113 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
     <line x1="232" y1="60" x2="232" y2="140" stroke="#1d4ed8" stroke-width="3"/>
     <line x1="280" y1="100" x2="424" y2="100" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
     <line x1="424" y1="80"  x2="424" y2="120" stroke="#1f2937" stroke-width="2"/>
-    <text x="42"  y="160" font-size="11" text-anchor="middle">x<tspan font-size="8" dy="2.5">min</tspan><tspan font-size="11" dy="-2.5"> = Q</tspan><tspan font-size="8" dy="2.5">0</tspan><tspan font-size="11" dy="-2.5"> = 0</tspan></text>
-    <text x="184" y="160" font-size="11" text-anchor="middle">Q₁ = 3</text>
-    <text x="232" y="160" font-size="11" text-anchor="middle" fill="#1d4ed8" font-weight="600">Med = 4</text>
-    <text x="280" y="160" font-size="11" text-anchor="middle">Q₃ = 5</text>
-    <text x="422" y="160" font-size="11" text-anchor="middle">x<tspan font-size="8" dy="2.5">max</tspan><tspan font-size="11" dy="-2.5"> = Q</tspan><tspan font-size="8" dy="2.5">4</tspan><tspan font-size="11" dy="-2.5"> = 8</tspan></text>
-    <text x="232" y="35" font-size="11" text-anchor="middle" fill="#1d4ed8">mittlere 50% in der Box</text>
-    <text x="232" y="178" font-size="11" text-anchor="middle">Lernzeit [h]</text>
+    <text x="4" y="160" font-size="14" text-anchor="start">x<tspan font-size="11" dy="2.5">min</tspan><tspan font-size="14" dy="-2.5"> = Q</tspan><tspan font-size="11" dy="2.5">0</tspan><tspan font-size="14" dy="-2.5"> = 0</tspan></text>
+    <text x="190" y="160" font-size="14" text-anchor="middle">Q₁ = 3</text>
+    <text x="232" y="52" font-size="14" text-anchor="middle" fill="#1d4ed8" font-weight="600">Median = 4</text>
+    <text x="276" y="160" font-size="14" text-anchor="middle">Q₃ = 5</text>
+    <text x="456" y="160" font-size="14" text-anchor="end">x<tspan font-size="11" dy="2.5">max</tspan><tspan font-size="14" dy="-2.5"> = Q</tspan><tspan font-size="11" dy="2.5">4</tspan><tspan font-size="14" dy="-2.5"> = 8</tspan></text>
+    <text x="232" y="28" font-size="14" text-anchor="middle" fill="#1d4ed8">mittlere 50% in der Box</text>
+    <line x1="40" y1="174" x2="424" y2="174" stroke="#1f2937" stroke-width="1.5"/>
+    <line x1="40" y1="174" x2="40" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="40" y="200" font-size="14" text-anchor="middle">0</text>
+    <line x1="88" y1="174" x2="88" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="88" y="200" font-size="14" text-anchor="middle">1</text>
+    <line x1="136" y1="174" x2="136" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="136" y="200" font-size="14" text-anchor="middle">2</text>
+    <line x1="184" y1="174" x2="184" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="184" y="200" font-size="14" text-anchor="middle">3</text>
+    <line x1="232" y1="174" x2="232" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="232" y="200" font-size="14" text-anchor="middle">4</text>
+    <line x1="280" y1="174" x2="280" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="280" y="200" font-size="14" text-anchor="middle">5</text>
+    <line x1="328" y1="174" x2="328" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="328" y="200" font-size="14" text-anchor="middle">6</text>
+    <line x1="376" y1="174" x2="376" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="376" y="200" font-size="14" text-anchor="middle">7</text>
+    <line x1="424" y1="174" x2="424" y2="184" stroke="#1f2937" stroke-width="1"/>
+    <text x="424" y="200" font-size="14" text-anchor="middle">8</text>
+    <text x="232" y="220" font-size="14" text-anchor="middle">Lernzeit [h]</text>
   </svg>
-  <div class="dp-bsp">Box = Q₃ − Q₁ ist die <em>Quartilsdifferenz</em> (siehe Kapitel 4.3). Boxplots eignen sich besonders zum <em>Vergleich mehrerer Gruppen</em> in einem Bild.</div>
+  <div class="dp-bsp">Die Länge der Box, Q₃ − Q₁, ist die <em>Quartilsdifferenz</em> QD (siehe Kapitel 4.3). Boxplots eignen sich besonders zum <em>Vergleich mehrerer Gruppen</em> in einem Bild.</div>
+  <h4 style="margin-top:14px">Einen Boxplot von Hand zeichnen</h4>
+  <p>Lernzeiten in Stunden von 11 Lernenden: 4, 2, 5, 3, 12, 4, 1, 6, 3, 5, 4.</p>
+  <ol style="margin:5px 0 5px 20px">
+    <li><strong>Ordnen</strong> (Rangliste): 1, 2, 3, 3, 4, 4, 4, 5, 5, 6, 12. Minimum 1, Maximum 12.</li>
+    <li><strong>Median:</strong> der mittlere Wert. Bei 11 Werten ist das der 6. Wert, also 4. Bei geradem \(n\) nimmt man das Mittel der beiden mittleren Werte.</li>
+    <li><strong>Quartile:</strong> \(Q_1\) ist der Median der unteren Hälfte 1, 2, 3, 3, 4, also 3. \(Q_3\) ist der Median der oberen Hälfte 4, 5, 5, 6, 12, also 5. Bei ungeradem \(n\) gehört der Median zu keiner der beiden Hälften.</li>
+    <li><strong>Zeichnen:</strong> zuerst die Skala mit Grösse und Einheit, dann die Box von \(Q_1\) bis \(Q_3\) mit dem Strich beim Median, zuletzt die <strong>Whisker</strong> (Antennen) bis Minimum und Maximum.</li>
+  </ol>
   <h4 style="margin-top:14px">Ausreisser im Boxplot</h4>
-  <p>Liegt ein Wert mehr als \(1.5 \cdot \text{QD}\) über \(Q_3\) oder unter \(Q_1\) (Faustregel aus <a class="quer" href="g4-3-masszahlen.html#darstellungen">Kapitel 4.3</a>), zeichnen viele Programme und Lehrbücher ihn als <strong>einzelnen Punkt</strong>. Der Whisker endet dann beim letzten Wert vor dieser Grenze. Beispiel: Lernzeiten in Stunden von 11 Lernenden, 1, 2, 3, 3, 4, 4, 4, 5, 5, 6, 12. Hier ist \(\text{QD} = 5 - 3 = 2\), die Grenze oben \(5 + 1.5 \cdot 2 = 8\), also ist 12 ein Ausreisser.</p>
+  <p>Liegt ein Wert mehr als \(1.5 \cdot \text{QD}\) über \(Q_3\) oder unter \(Q_1\) (Faustregel aus <a class="quer" href="g4-3-masszahlen.html#darstellungen">Kapitel 4.3</a>), zeichnen viele Programme und Lehrbücher ihn als <strong>einzelnen Punkt</strong>. Der Whisker endet dann beim letzten Wert vor dieser Grenze. Bei den 11 Lernzeiten ist \(\text{QD} = 5 - 3 = 2\), die Grenze oben \(5 + 1.5 \cdot 2 = 8\), also ist 12 ein Ausreisser.</p>
   <div class="gl-modus" role="group" aria-label="Darstellung der Whisker" style="margin:8px 0 0">
     <span class="gm-label">Whisker:</span>
     <button type="button" class="gm-btn aktiv" onclick="zeigeWhisker('mm', this)" aria-pressed="true">bis Min und Max</button>
     <button type="button" class="gm-btn" onclick="zeigeWhisker('aus', this)" aria-pressed="false">Ausreisser einzeln</button>
   </div>
   <svg id="bx-mm" viewBox="0 -20 460 190" preserveAspectRatio="xMidYMid meet">
-    <text x="235" y="-6" font-size="12.5" text-anchor="middle" font-weight="600" fill="#1c1a17">Lernzeit für Mathe — 11 Lernende</text>
+    <text x="235" y="-6" font-size="15" text-anchor="middle" font-weight="600" fill="#1c1a17">Lernzeit für Mathe — 11 Lernende</text>
     <line x1="40" y1="120" x2="430" y2="120" stroke="#1f2937" stroke-width="1.5"/>
     <line x1="40" y1="120" x2="40" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="40" y="141" font-size="10" text-anchor="middle">0</text>
+    <text x="40" y="143" font-size="14" text-anchor="middle">0</text>
     <line x1="70" y1="120" x2="70" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="100" y1="120" x2="100" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="100" y="141" font-size="10" text-anchor="middle">2</text>
+    <text x="100" y="143" font-size="14" text-anchor="middle">2</text>
     <line x1="130" y1="120" x2="130" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="160" y1="120" x2="160" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="160" y="141" font-size="10" text-anchor="middle">4</text>
+    <text x="160" y="143" font-size="14" text-anchor="middle">4</text>
     <line x1="190" y1="120" x2="190" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="220" y1="120" x2="220" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="220" y="141" font-size="10" text-anchor="middle">6</text>
+    <text x="220" y="143" font-size="14" text-anchor="middle">6</text>
     <line x1="250" y1="120" x2="250" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="280" y1="120" x2="280" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="280" y="141" font-size="10" text-anchor="middle">8</text>
+    <text x="280" y="143" font-size="14" text-anchor="middle">8</text>
     <line x1="310" y1="120" x2="310" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="340" y1="120" x2="340" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="340" y="141" font-size="10" text-anchor="middle">10</text>
+    <text x="340" y="143" font-size="14" text-anchor="middle">10</text>
     <line x1="370" y1="120" x2="370" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="400" y1="120" x2="400" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="400" y="141" font-size="10" text-anchor="middle">12</text>
+    <text x="400" y="143" font-size="14" text-anchor="middle">12</text>
     <line x1="430" y1="120" x2="430" y2="125" stroke="#1f2937" stroke-width="1"/>
-    <text x="235.0" y="160" font-size="11" text-anchor="middle">Lernzeit [h]</text>
+    <text x="235.0" y="164" font-size="14" text-anchor="middle">Lernzeit [h]</text>
     <line x1="70" y1="46" x2="70" y2="74" stroke="#1f2937" stroke-width="2"/>
     <line x1="70" y1="60" x2="130" y2="60" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
     <rect x="130" y="35" width="60" height="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
     <line x1="160" y1="35" x2="160" y2="85" stroke="#1d4ed8" stroke-width="3"/>
     <line x1="190" y1="60" x2="400" y2="60" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
     <line x1="400" y1="46" x2="400" y2="74" stroke="#1f2937" stroke-width="2"/>
-    <text x="400" y="90" font-size="11" text-anchor="middle">x<tspan font-size="8" dy="2.5">max</tspan><tspan font-size="11" dy="-2.5"> = 12</tspan></text>
-    <text x="70" y="90" font-size="11" text-anchor="middle">x<tspan font-size="8" dy="2.5">min</tspan><tspan font-size="11" dy="-2.5"> = 1</tspan></text>
-    <text x="126" y="100" font-size="11" text-anchor="end">Q₁ = 3</text>
-    <text x="160" y="100" font-size="11" text-anchor="middle" fill="#1d4ed8" font-weight="600">Med = 4</text>
-    <text x="194" y="100" font-size="11" text-anchor="start">Q₃ = 5</text>
+    <text x="400" y="38" font-size="14" text-anchor="middle">x<tspan font-size="11" dy="2.5">max</tspan><tspan font-size="14" dy="-2.5"> = 12</tspan></text>
+    <text x="70" y="38" font-size="14" text-anchor="middle">x<tspan font-size="11" dy="2.5">min</tspan><tspan font-size="14" dy="-2.5"> = 1</tspan></text>
+    <text x="126" y="102" font-size="14" text-anchor="end">Q₁ = 3</text>
+    <text x="160" y="102" font-size="14" text-anchor="middle" fill="#1d4ed8" font-weight="600">Med = 4</text>
+    <text x="194" y="102" font-size="14" text-anchor="start">Q₃ = 5</text>
   </svg>
   <svg id="bx-aus" viewBox="0 -20 460 190" preserveAspectRatio="xMidYMid meet" style="display:none">
-    <text x="235" y="-6" font-size="12.5" text-anchor="middle" font-weight="600" fill="#1c1a17">Lernzeit für Mathe — 11 Lernende</text>
+    <text x="235" y="-6" font-size="15" text-anchor="middle" font-weight="600" fill="#1c1a17">Lernzeit für Mathe — 11 Lernende</text>
     <line x1="40" y1="120" x2="430" y2="120" stroke="#1f2937" stroke-width="1.5"/>
     <line x1="40" y1="120" x2="40" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="40" y="141" font-size="10" text-anchor="middle">0</text>
+    <text x="40" y="143" font-size="14" text-anchor="middle">0</text>
     <line x1="70" y1="120" x2="70" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="100" y1="120" x2="100" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="100" y="141" font-size="10" text-anchor="middle">2</text>
+    <text x="100" y="143" font-size="14" text-anchor="middle">2</text>
     <line x1="130" y1="120" x2="130" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="160" y1="120" x2="160" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="160" y="141" font-size="10" text-anchor="middle">4</text>
+    <text x="160" y="143" font-size="14" text-anchor="middle">4</text>
     <line x1="190" y1="120" x2="190" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="220" y1="120" x2="220" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="220" y="141" font-size="10" text-anchor="middle">6</text>
+    <text x="220" y="143" font-size="14" text-anchor="middle">6</text>
     <line x1="250" y1="120" x2="250" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="280" y1="120" x2="280" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="280" y="141" font-size="10" text-anchor="middle">8</text>
+    <text x="280" y="143" font-size="14" text-anchor="middle">8</text>
     <line x1="310" y1="120" x2="310" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="340" y1="120" x2="340" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="340" y="141" font-size="10" text-anchor="middle">10</text>
+    <text x="340" y="143" font-size="14" text-anchor="middle">10</text>
     <line x1="370" y1="120" x2="370" y2="125" stroke="#1f2937" stroke-width="1"/>
     <line x1="400" y1="120" x2="400" y2="128" stroke="#1f2937" stroke-width="1"/>
-    <text x="400" y="141" font-size="10" text-anchor="middle">12</text>
+    <text x="400" y="143" font-size="14" text-anchor="middle">12</text>
     <line x1="430" y1="120" x2="430" y2="125" stroke="#1f2937" stroke-width="1"/>
-    <text x="235.0" y="160" font-size="11" text-anchor="middle">Lernzeit [h]</text>
+    <text x="235.0" y="164" font-size="14" text-anchor="middle">Lernzeit [h]</text>
     <line x1="280" y1="10" x2="280" y2="120" stroke="#8a8278" stroke-width="1.5" stroke-dasharray="2,4"/>
-    <text x="284" y="14" font-size="10" fill="#8a8278">Q₃ + 1.5 · QD = 8</text>
+    <text x="284" y="14" font-size="14" fill="#8a8278">Q₃ + 1.5 · QD = 8</text>
     <line x1="70" y1="46" x2="70" y2="74" stroke="#1f2937" stroke-width="2"/>
     <line x1="70" y1="60" x2="130" y2="60" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
     <rect x="130" y="35" width="60" height="50" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
@@ -650,12 +683,12 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
     <line x1="190" y1="60" x2="220" y2="60" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
     <line x1="220" y1="46" x2="220" y2="74" stroke="#1f2937" stroke-width="2"/>
     <circle cx="400" cy="60" r="5" fill="#fff" stroke="#b3261e" stroke-width="2.5"/>
-    <text x="400" y="48" font-size="11" text-anchor="middle" fill="#b3261e" font-weight="600">Ausreisser 12</text>
-    <text x="220" y="40" font-size="11" text-anchor="middle">6</text>
-    <text x="70" y="90" font-size="11" text-anchor="middle">x<tspan font-size="8" dy="2.5">min</tspan><tspan font-size="11" dy="-2.5"> = 1</tspan></text>
-    <text x="126" y="100" font-size="11" text-anchor="end">Q₁ = 3</text>
-    <text x="160" y="100" font-size="11" text-anchor="middle" fill="#1d4ed8" font-weight="600">Med = 4</text>
-    <text x="194" y="100" font-size="11" text-anchor="start">Q₃ = 5</text>
+    <text x="400" y="48" font-size="14" text-anchor="middle" fill="#b3261e" font-weight="600">Ausreisser 12</text>
+    <text x="220" y="40" font-size="14" text-anchor="middle">6</text>
+    <text x="70" y="38" font-size="14" text-anchor="middle">x<tspan font-size="11" dy="2.5">min</tspan><tspan font-size="14" dy="-2.5"> = 1</tspan></text>
+    <text x="126" y="102" font-size="14" text-anchor="end">Q₁ = 3</text>
+    <text x="160" y="102" font-size="14" text-anchor="middle" fill="#1d4ed8" font-weight="600">Med = 4</text>
+    <text x="194" y="102" font-size="14" text-anchor="start">Q₃ = 5</text>
   </svg>
   <div class="dp-bsp">Für die zweite Darstellung reichen die fünf Kennzahlen nicht: Man muss wissen, welcher Wert der letzte vor der Grenze ist (hier 6). Beim Lesen eines Boxplots darum zuerst schauen, ob einzelne Punkte eingezeichnet sind.</div>
 </div>
@@ -675,19 +708,20 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Die vier Standarddiagramme</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Häufigkeiten eines kategorialen Merkmals zeigt …</p><ul class="mc-optionen"><li data-opt="A">das Säulendiagramm</li><li data-opt="B">das Streudiagramm</li><li data-opt="C">der Boxplot</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Eine Säule pro Kategorie; das Histogramm wäre für klassierte stetige Daten.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Das Histogramm stellt <span class="mc-luecke"></span> Daten dar.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">klassierte (stetige) — die Säulen stehen lückenlos aneinander.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">6 von 24 Nennungen: relative Häufigkeit und Kreissektor?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\tfrac{6}{24} = 25\%\) → Sektor \(0.25 \cdot 360° = 90°\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Das Histogramm stellt <span class="mc-luecke"></span> Daten dar.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>klassierte</strong> (meist stetige). Die Säulen stehen lückenlos aneinander.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">6 von 24 Nennungen: relative Häufigkeit und Winkel des Kreissektors?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\tfrac{6}{24} = 0.25 = 25\,\%\), Winkel \(0.25 \cdot 360° = 90°\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Welche fünf Kennwerte zeigt ein Boxplot — und wofür eignet er sich besonders?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Minimum \(x_{\min} = Q_0\), \(Q_1\), Median \(Q_2\), \(Q_3\), Maximum \(x_{\max} = Q_4\). Er eignet sich besonders zum Vergleich mehrerer Verteilungen nebeneinander — Lage und Streuung auf einen Blick.</div></details></div>
 </details>
 
 <h2 id="typen">Diagramme charakterisieren</h2>
 
-<p>Histogramme und Boxplots zeigen die <strong>Form der Verteilung</strong>. Drei Begriffspaare reichen, um die meisten Verteilungen zu beschreiben:</p>
+<p>Histogramme und Boxplots zeigen die <strong>Form der Verteilung</strong>. Zwei Begriffspaare reichen, um die meisten Verteilungen zu beschreiben:</p>
 
 <div class="block block-def">
   <div class="block-titel">📘 Symmetrisch ↔ schief</div>
   <p>Eine Verteilung ist <strong>symmetrisch</strong>, wenn die linke und rechte Hälfte des Histogramms spiegelbildlich aussehen. Sie ist <strong>linksschief</strong>, wenn der Schwanz nach links ausläuft (die Masse rechts), <strong>rechtsschief</strong>, wenn der Schwanz nach rechts ausläuft (die Masse links).</p>
-  <p>Diese Schiefe lässt sich auch an den Lagemassen ablesen: Bei <strong>rechtsschiefer</strong> Verteilung ist der Mittelwert <em>grösser</em> als der Median (der lange Schwanz nach rechts zieht den Mittelwert hoch), bei <strong>linksschiefer</strong> Verteilung ist er <em>kleiner</em>. Mehr dazu in <a class="quer" href="g4-3-masszahlen.html#theorie">Kapitel 4.3</a>.</p>
+  <p>Die Schiefe zeigt sich meist auch an den Lagemassen: Bei <strong>rechtsschiefer</strong> Verteilung ist der Mittelwert in der Regel <em>grösser</em> als der Median (der lange Schwanz nach rechts zieht den Mittelwert hoch), bei <strong>linksschiefer</strong> Verteilung ist er in der Regel <em>kleiner</em>. Liegen die beiden nahe beieinander, ist die Verteilung etwa symmetrisch. Mehr dazu in <a class="quer" href="g4-3-masszahlen.html#theorie">Kapitel 4.3</a>.</p>
+  <p>Im <strong>Boxplot</strong> zeigt sich die Schiefe am Median und an den Whiskern: Liegt der Median näher bei \(Q_1\) und ist der obere Whisker länger, ist die Verteilung rechtsschief, umgekehrt linksschief. Gipfel sieht man im Boxplot nicht.</p>
 </div>
 
 <div class="formen-grid">
@@ -704,7 +738,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
       <rect x="80" y="48" width="10" height="12" fill="#3b82f6"/>
     </svg>
     <div class="fg-tit">symmetrisch</div>
-    <div class="fg-sub">Glockenform</div>
+    <div class="fg-sub">hier glockenförmig</div>
   </div>
   <div class="fg-box">
     <svg viewBox="0 0 100 70" preserveAspectRatio="xMidYMid meet">
@@ -740,7 +774,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Unimodal ↔ multimodal</div>
-  <p>Ein Histogramm ist <strong>unimodal</strong>, wenn es genau einen Gipfel hat. Es ist <strong>bimodal</strong> bei zwei Gipfeln, allgemein <strong>multimodal</strong> bei mehreren. Mehrere Gipfel sind oft ein Hinweis darauf, dass die Stichprobe aus zwei verschiedenen Gruppen stammt (z.B. Körpergrössen einer Klasse, in der Frauen und Männer beide stark vertreten sind).</p>
+  <p>Ein Histogramm ist <strong>unimodal</strong>, wenn es genau einen Gipfel hat. Es ist <strong>bimodal</strong> bei zwei Gipfeln, allgemein <strong>multimodal</strong> bei mehreren. Zwei gleich hohe Säulen direkt nebeneinander gelten als ein Gipfel. Mehrere Gipfel sind oft ein Hinweis darauf, dass die Stichprobe aus verschiedenen Gruppen stammt (z.B. Körpergrössen von Kindern und Erwachsenen in einem Verein).</p>
 </div>
 
 <div class="formen-grid">
@@ -831,7 +865,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
     <button class="mp-btn" type="button" data-mp="0">ehrlich (ab 0)</button>
     <button class="mp-btn" type="button" data-mp="4.7">Trick (ab 4.7)</button>
   </div>
-  <div class="mp-eq" id="mp-eq">Q4 wirkt 1.13-mal so hoch wie Q1 — real ist der Faktor 1.13.</div>
+  <div class="mp-eq" id="mp-eq">Q4 wirkt rund 1.13-mal so hoch wie Q1 — in Wirklichkeit ist der Faktor rund 1.13.</div>
   <canvas id="cv-manip" aria-label="Säulendiagramm mit verschiebbarem y-Achsen-Start"></canvas>
   <div class="mp-cap">Quartalsumsatz eines Betriebs in Mio. CHF. Dieselben vier Zahlen, dieselben Säulen — nur der Achsenstart wandert.</div>
 </div>
@@ -852,7 +886,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 
 <div class="block block-def">
   <div class="block-titel">📘 Streudiagramm (Punktwolke)</div>
-  <p>Jede Person wird zu einem Punkt \((x_i, y_i)\) im Koordinatensystem. Die x-Koordinate ist das eine Merkmal, die y-Koordinate das andere. Aus der Form der Punktwolke liest man Zusammenhänge ab.</p>
+  <p>Jede Person wird zu einem Punkt \((x_i \mid y_i)\) im Koordinatensystem. Die x-Koordinate ist das eine Merkmal, die y-Koordinate das andere. Aus der Form der Punktwolke liest man Zusammenhänge ab.</p>
 </div>
 
 <div class="diag-grid" style="margin-top:14px">
@@ -922,15 +956,15 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
     <svg viewBox="0 0 280 180" preserveAspectRatio="xMidYMid meet">
       <line x1="40" y1="150" x2="270" y2="150" stroke="#1f2937" stroke-width="1.2"/>
       <line x1="40" y1="150" x2="40"  y2="20"  stroke="#1f2937" stroke-width="1.2"/>
-      <circle cx="55"  cy="135" r="3" fill="#7c3aed"/>
-      <circle cx="75"  cy="105" r="3" fill="#7c3aed"/>
-      <circle cx="95"  cy="75"  r="3" fill="#7c3aed"/>
-      <circle cx="120" cy="50"  r="3" fill="#7c3aed"/>
-      <circle cx="145" cy="40"  r="3" fill="#7c3aed"/>
-      <circle cx="170" cy="50"  r="3" fill="#7c3aed"/>
-      <circle cx="195" cy="75"  r="3" fill="#7c3aed"/>
-      <circle cx="220" cy="105" r="3" fill="#7c3aed"/>
-      <circle cx="245" cy="135" r="3" fill="#7c3aed"/>
+      <circle cx="55"  cy="40" r="3" fill="#7c3aed"/>
+      <circle cx="75"  cy="70" r="3" fill="#7c3aed"/>
+      <circle cx="95"  cy="100"  r="3" fill="#7c3aed"/>
+      <circle cx="120" cy="125"  r="3" fill="#7c3aed"/>
+      <circle cx="145" cy="135"  r="3" fill="#7c3aed"/>
+      <circle cx="170" cy="125"  r="3" fill="#7c3aed"/>
+      <circle cx="195" cy="100"  r="3" fill="#7c3aed"/>
+      <circle cx="220" cy="70" r="3" fill="#7c3aed"/>
+      <circle cx="245" cy="40" r="3" fill="#7c3aed"/>
       <text x="155" y="170" font-size="10" text-anchor="middle">Trainingsstunden / Woche</text>
       <text x="20" y="85" font-size="10" text-anchor="middle" transform="rotate(-90, 20, 85)">Verletzungsrisiko</text>
     </svg>
@@ -951,12 +985,12 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
   <table>
     <thead><tr><th>Datentyp</th><th>Frage</th><th>Diagramm</th></tr></thead>
     <tbody>
-      <tr><td>kategorial</td><td>Häufigkeitsvergleich</td><td>Balkendiagramm</td></tr>
-      <tr><td>kategorial</td><td>Anteile am Ganzen</td><td>Kuchendiagramm</td></tr>
-      <tr><td>diskret</td><td>Häufigkeit pro Wert</td><td>Balkendiagramm</td></tr>
+      <tr><td>kategorial</td><td>Häufigkeiten vergleichen</td><td>Balken&shy;diagramm</td></tr>
+      <tr><td>kategorial</td><td>Anteile am Ganzen</td><td>Kuchen&shy;diagramm</td></tr>
+      <tr><td>diskret</td><td>Häufigkeit pro Wert</td><td>Balken&shy;diagramm</td></tr>
       <tr><td>stetig</td><td>Verteilungsform</td><td>Histogramm</td></tr>
-      <tr><td>numerisch</td><td>5-Zahlen-Übersicht, Vergleich Gruppen</td><td>Boxplot</td></tr>
-      <tr><td>bivariat</td><td>Zusammenhang zweier Grössen</td><td>Streudiagramm</td></tr>
+      <tr><td>numerisch</td><td>Lage und Streuung, Gruppen vergleichen</td><td>Boxplot</td></tr>
+      <tr><td>bivariat</td><td>Zusammenhang zweier Grössen</td><td>Streu&shy;diagramm</td></tr>
     </tbody>
   </table>
 </div>
@@ -975,13 +1009,13 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 <!-- ══ 7. AUFGABEN ══ -->
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — Histogramm und Balkendiagramm verwechseln</div>
-  <p>Beide haben rechteckige Balken, sind aber für verschiedene Datentypen gemacht. Beim <strong>Balkendiagramm</strong> stehen die Balken für <em>kategoriale</em> Daten (Lieblingsfach, Verkehrsmittel) und sind durch Lücken getrennt. Beim <strong>Histogramm</strong> stehen sie für <em>klassierte stetige</em> Daten (Körpergrösse in 5-cm-Klassen) und stehen lückenlos nebeneinander — die x-Achse ist hier eine echte Zahlenachse, keine Aufzählung. Lücken oder keine Lücken: das ist das Signal.</p>
+  <p>Beide haben rechteckige Balken, sind aber für verschiedene Datentypen gemacht. Beim <strong>Balkendiagramm</strong> stehen die Balken für <em>kategoriale</em> oder <em>diskrete</em> Daten (Lieblingsfach, Anzahl Geschwister) und sind durch Lücken getrennt. Beim <strong>Histogramm</strong> stehen sie für <em>klassierte stetige</em> Daten (Körpergrösse in 5-cm-Klassen) und stehen lückenlos nebeneinander — die x-Achse ist hier eine echte Zahlenachse, keine Aufzählung. Lücken oder keine Lücken: das ist das Signal.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Streudiagramm</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Ein Streudiagramm zeigt …</p><ul class="mc-optionen"><li data-opt="A">die Verteilung einer Variablen</li><li data-opt="B">den Zusammenhang zweier Merkmale</li><li data-opt="C">Anteile am Ganzen</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Jeder Punkt ist ein Merkmalsträger mit zwei Werten \((x \mid y)\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Eine Punktwolke von links unten nach rechts oben zeigt einen <span class="mc-luecke"></span>en Zusammenhang.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">positiv- — grössere \(x\)-Werte gehen mit grösseren \(y\)-Werten einher.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Eine Punktwolke von links unten nach rechts oben zeigt einen <span class="mc-luecke"></span> Zusammenhang.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>positiven</strong>: grössere \(x\)-Werte gehen mit grösseren \(y\)-Werten einher.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Trage die Person (Grösse 180 cm, Gewicht 75 kg) ins Streudiagramm ein.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Punkt bei \(x = 180\), \(y = 75\): \((180 \mid 75)\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eisverkauf und Sonnenbrände korrelieren stark. Verursacht Eis Sonnenbrand?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nein — Korrelation ist keine Kausalität. Beide hängen von einer Drittvariablen ab (sonniges, heisses Wetter). Ein Zusammenhang im Streudiagramm belegt keine Wirkrichtung.</div></details></div>
 </details>
@@ -990,7 +1024,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Diagramm wählen</span></div>
-  <p>Welches Diagramm ist jeweils am besten geeignet?</p>
+  <p>Welches Diagramm ist jeweils am besten geeignet? Begründe kurz.</p>
   <ol class="aufg-liste">
     <li>Lieblingssport von 200 Personen — 7 Sportarten zur Auswahl.</li>
     <li>Marktanteile von 4 Smartphone-Herstellern (in %).</li>
@@ -1045,17 +1079,18 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 
 <div class="block block-aufg" style="margin-top:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Histogramm zeichnen</span></div>
-  <p>Gegeben: Lernzeit pro Woche (in Stunden) von 30 Lernenden.</p>
+  <p>Gegeben: Lernzeit pro Woche von 30 Lernenden, auf ganze Stunden gerundet.</p>
   <p style="font-family:var(--mono);font-size:0.86rem;margin:6px 0">2, 3, 5, 1, 4, 6, 3, 5, 7, 2, 8, 4, 5, 3, 6, 4, 9, 5, 4, 3, 7, 5, 4, 6, 2, 5, 4, 3, 6, 5</p>
   <ol class="aufg-liste">
     <li>Erstelle eine Häufigkeitstabelle mit Klassen [1; 3[, [3; 5[, [5; 7[, [7; 9[, [9; 11[.</li>
+    <li>Zeichne das Histogramm. Beschrifte beide Achsen.</li>
     <li>Charakterisiere die Verteilung (symmetrisch / schief, unimodal / multimodal).</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l3')">▶ Lösung</button>
   <div class="loesung-body" id="l3">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>Häufigkeiten zählen:</p>
+      <p><strong>1.</strong> Häufigkeiten zählen:</p>
       <table class="ftb-tabelle" style="margin:6px 0">
         <thead><tr><th>Klasse [h]</th><th>\(h_i\)</th></tr></thead>
         <tbody>
@@ -1067,83 +1102,219 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
           <tr><td>Σ</td><td>30</td></tr>
         </tbody>
       </table>
-      <p>Charakteristik: <strong>leicht rechtsschief</strong> (langer Schwanz nach rechts) und <strong>unimodal</strong> bzw. flache Doppelspitze bei den beiden mittleren Klassen.</p>
-      <svg viewBox="0 0 480 200" preserveAspectRatio="xMidYMid meet" style="display:block;max-width:480px;width:100%;margin:8px 0">
-        <!-- Achsen -->
-        <line x1="50" y1="170" x2="440" y2="170" stroke="#1f2937" stroke-width="1.2"/>
-        <line x1="50" y1="170" x2="50" y2="30" stroke="#1f2937" stroke-width="1.2"/>
-        <!-- y-Achsen-Tickmarks 0, 5, 10 -->
-        <line x1="46" y1="170" x2="50" y2="170" stroke="#1f2937" stroke-width="1"/>
-        <line x1="46" y1="112" x2="50" y2="112" stroke="#1f2937" stroke-width="1"/>
-        <line x1="46" y1="53" x2="50" y2="53" stroke="#1f2937" stroke-width="1"/>
-        <text x="42" y="173" font-size="10" text-anchor="end">0</text>
-        <text x="42" y="115" font-size="10" text-anchor="end">5</text>
-        <text x="42" y="56" font-size="10" text-anchor="end">10</text>
-        <text x="32" y="35" font-size="10" text-anchor="end">\(h_i\)</text>
-        <!-- Säulen (Histogramm — Säulen berühren sich) -->
-        <rect x="50"  y="123" width="76" height="47"  fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-        <rect x="126" y="42"  width="76" height="128" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-        <rect x="202" y="42"  width="76" height="128" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-        <rect x="278" y="135" width="76" height="35"  fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-        <rect x="354" y="158" width="76" height="12"  fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
-        <!-- Werte über den Säulen -->
-        <text x="88"  y="118" font-size="10" text-anchor="middle" font-weight="bold">4</text>
-        <text x="164" y="37"  font-size="10" text-anchor="middle" font-weight="bold">11</text>
-        <text x="240" y="37"  font-size="10" text-anchor="middle" font-weight="bold">11</text>
-        <text x="316" y="130" font-size="10" text-anchor="middle" font-weight="bold">3</text>
-        <text x="392" y="153" font-size="10" text-anchor="middle" font-weight="bold">1</text>
-        <!-- Klassen-Beschriftung auf x-Achse -->
-        <text x="88"  y="186" font-size="9" text-anchor="middle">[1; 3[</text>
-        <text x="164" y="186" font-size="9" text-anchor="middle">[3; 5[</text>
-        <text x="240" y="186" font-size="9" text-anchor="middle">[5; 7[</text>
-        <text x="316" y="186" font-size="9" text-anchor="middle">[7; 9[</text>
-        <text x="392" y="186" font-size="9" text-anchor="middle">[9; 11[</text>
-        <text x="440" y="173" font-size="9" text-anchor="start" dx="4">Stunden</text>
+      <p><strong>2.</strong> Die Säulen berühren sich, an der x-Achse stehen die Klassengrenzen:</p>
+      <svg viewBox="0 0 460 240" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Histogramm der Lernzeiten mit den Häufigkeiten 4, 11, 11, 3 und 1" style="display:block;max-width:460px;width:100%;height:auto;margin:8px 0">
+        <rect x="50" y="139" width="76" height="46" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="88" y="134" font-size="14" text-anchor="middle" font-weight="600">4</text>
+        <rect x="126" y="58.5" width="76" height="126.5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="164" y="53.5" font-size="14" text-anchor="middle" font-weight="600">11</text>
+        <rect x="202" y="58.5" width="76" height="126.5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="240" y="53.5" font-size="14" text-anchor="middle" font-weight="600">11</text>
+        <rect x="278" y="150.5" width="76" height="34.5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="316" y="145.5" font-size="14" text-anchor="middle" font-weight="600">3</text>
+        <rect x="354" y="173.5" width="76" height="11.5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="392" y="168.5" font-size="14" text-anchor="middle" font-weight="600">1</text>
+        <line x1="50" y1="185" x2="430" y2="185" stroke="#1f2937" stroke-width="1.5"/>
+        <line x1="50" y1="185" x2="50" y2="48.5" stroke="#1f2937" stroke-width="1.5"/>
+        <line x1="46" y1="185" x2="50" y2="185" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="189.9" font-size="14" text-anchor="end">0</text>
+        <line x1="46" y1="127.5" x2="50" y2="127.5" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="132.4" font-size="14" text-anchor="end">5</text>
+        <line x1="46" y1="70" x2="50" y2="70" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="74.9" font-size="14" text-anchor="end">10</text>
+        <line x1="50" y1="185" x2="50" y2="190" stroke="#1f2937" stroke-width="1"/>
+        <text x="50" y="206" font-size="14" text-anchor="middle">1</text>
+        <line x1="126" y1="185" x2="126" y2="190" stroke="#1f2937" stroke-width="1"/>
+        <text x="126" y="206" font-size="14" text-anchor="middle">3</text>
+        <line x1="202" y1="185" x2="202" y2="190" stroke="#1f2937" stroke-width="1"/>
+        <text x="202" y="206" font-size="14" text-anchor="middle">5</text>
+        <line x1="278" y1="185" x2="278" y2="190" stroke="#1f2937" stroke-width="1"/>
+        <text x="278" y="206" font-size="14" text-anchor="middle">7</text>
+        <line x1="354" y1="185" x2="354" y2="190" stroke="#1f2937" stroke-width="1"/>
+        <text x="354" y="206" font-size="14" text-anchor="middle">9</text>
+        <line x1="430" y1="185" x2="430" y2="190" stroke="#1f2937" stroke-width="1"/>
+        <text x="430" y="206" font-size="14" text-anchor="middle">11</text>
+        <text x="240" y="225" font-size="14" text-anchor="middle">Lernzeit [h]</text>
+        <text x="24" y="40.5" font-size="14">Häufigkeit</text>
       </svg>
+      <p><strong>3.</strong> <strong>Unimodal</strong> (ein breiter Gipfel über zwei gleich hohen Klassen) und <strong>leicht rechtsschief</strong>: Nach rechts läuft die Verteilung etwas länger aus.</p>
     </div>
   </div>
 </div>
 
 <div class="block block-aufg" style="margin-top:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Boxplot lesen</span></div>
-  <p>Folgender Boxplot zeigt die Punktzahlen einer Mathe-Prüfung (max. 60 Punkte):</p>
-  <svg viewBox="0 0 460 110" preserveAspectRatio="xMidYMid meet" style="display:block;max-width:460px;width:100%;margin:8px 0">
-    <line x1="20" y1="70" x2="440" y2="70" stroke="#1f2937" stroke-width="1.2"/>
-    <line x1="40"  y1="70" x2="40"  y2="50" stroke="#1f2937" stroke-width="1.5"/>
-    <line x1="40"  y1="70" x2="180" y2="70" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="4,3"/>
-    <rect x="180" y="35" width="160" height="70" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
-    <line x1="240" y1="35" x2="240" y2="105" stroke="#1d4ed8" stroke-width="2.5"/>
-    <line x1="340" y1="70" x2="420" y2="70" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="4,3"/>
-    <line x1="420" y1="70" x2="420" y2="50" stroke="#1f2937" stroke-width="1.5"/>
-    <text x="40"  y="22" font-size="10" text-anchor="middle">15</text>
-    <text x="180" y="22" font-size="10" text-anchor="middle">28</text>
-    <text x="240" y="22" font-size="10" text-anchor="middle">35</text>
-    <text x="340" y="22" font-size="10" text-anchor="middle">45</text>
-    <text x="420" y="22" font-size="10" text-anchor="middle">54</text>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Boxplot lesen, zeichnen und vergleichen</span></div>
+  <p>Der Boxplot zeigt die Punktzahlen von Klasse 1 in einer Mathe-Prüfung (max. 60 Punkte):</p>
+  <svg viewBox="0 0 460 130" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Boxplot über einer Punkteskala von 10 bis 60" style="display:block;max-width:460px;width:100%;height:auto;margin:8px 0">
+    <line x1="70" y1="22" x2="70" y2="46" stroke="#1f2937" stroke-width="2"/>
+    <line x1="382" y1="22" x2="382" y2="46" stroke="#1f2937" stroke-width="2"/>
+    <line x1="70" y1="34" x2="174" y2="34" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <line x1="310" y1="34" x2="382" y2="34" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <rect x="174" y="12" width="136" height="44" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="230" y1="12" x2="230" y2="56" stroke="#1d4ed8" stroke-width="3"/>
+    <line x1="30" y1="78" x2="430" y2="78" stroke="#1f2937" stroke-width="1.5"/>
+    <line x1="30" y1="78" x2="30" y2="88" stroke="#1f2937" stroke-width="1"/>
+    <text x="30" y="104" font-size="14" text-anchor="middle">10</text>
+    <line x1="38" y1="78" x2="38" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="46" y1="78" x2="46" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="54" y1="78" x2="54" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="62" y1="78" x2="62" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="70" y1="78" x2="70" y2="85" stroke="#1f2937" stroke-width="1"/>
+    <line x1="78" y1="78" x2="78" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="86" y1="78" x2="86" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="94" y1="78" x2="94" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="102" y1="78" x2="102" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="110" y1="78" x2="110" y2="88" stroke="#1f2937" stroke-width="1"/>
+    <text x="110" y="104" font-size="14" text-anchor="middle">20</text>
+    <line x1="118" y1="78" x2="118" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="126" y1="78" x2="126" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="134" y1="78" x2="134" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="142" y1="78" x2="142" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="150" y1="78" x2="150" y2="85" stroke="#1f2937" stroke-width="1"/>
+    <line x1="158" y1="78" x2="158" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="166" y1="78" x2="166" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="174" y1="78" x2="174" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="182" y1="78" x2="182" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="190" y1="78" x2="190" y2="88" stroke="#1f2937" stroke-width="1"/>
+    <text x="190" y="104" font-size="14" text-anchor="middle">30</text>
+    <line x1="198" y1="78" x2="198" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="206" y1="78" x2="206" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="214" y1="78" x2="214" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="222" y1="78" x2="222" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="230" y1="78" x2="230" y2="85" stroke="#1f2937" stroke-width="1"/>
+    <line x1="238" y1="78" x2="238" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="246" y1="78" x2="246" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="254" y1="78" x2="254" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="262" y1="78" x2="262" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="270" y1="78" x2="270" y2="88" stroke="#1f2937" stroke-width="1"/>
+    <text x="270" y="104" font-size="14" text-anchor="middle">40</text>
+    <line x1="278" y1="78" x2="278" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="286" y1="78" x2="286" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="294" y1="78" x2="294" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="302" y1="78" x2="302" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="310" y1="78" x2="310" y2="85" stroke="#1f2937" stroke-width="1"/>
+    <line x1="318" y1="78" x2="318" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="326" y1="78" x2="326" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="334" y1="78" x2="334" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="342" y1="78" x2="342" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="350" y1="78" x2="350" y2="88" stroke="#1f2937" stroke-width="1"/>
+    <text x="350" y="104" font-size="14" text-anchor="middle">50</text>
+    <line x1="358" y1="78" x2="358" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="366" y1="78" x2="366" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="374" y1="78" x2="374" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="382" y1="78" x2="382" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="390" y1="78" x2="390" y2="85" stroke="#1f2937" stroke-width="1"/>
+    <line x1="398" y1="78" x2="398" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="406" y1="78" x2="406" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="414" y1="78" x2="414" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="422" y1="78" x2="422" y2="82" stroke="#1f2937" stroke-width="1"/>
+    <line x1="430" y1="78" x2="430" y2="88" stroke="#1f2937" stroke-width="1"/>
+    <text x="430" y="104" font-size="14" text-anchor="middle">60</text>
+    <text x="230" y="124" font-size="14" text-anchor="middle">Punkte</text>
   </svg>
+  <p>In Klasse 2 haben 20 Lernende dieselbe Prüfung geschrieben:</p>
+  <p style="font-family:var(--mono);font-size:0.86rem;margin:6px 0">41, 38, 44, 12, 36, 47, 40, 33, 42, 50, 39, 35, 45, 37, 41, 48, 31, 43, 40, 46</p>
   <ol class="aufg-liste">
-    <li>Wie viele Punkte hatte das schlechteste / beste Resultat?</li>
-    <li>Was ist der Median?</li>
-    <li>Welche Punkt-Spanne umfasst die mittleren 50%?</li>
-    <li>Ist die Verteilung eher symmetrisch, links- oder rechtsschief?</li>
+    <li>Lies für Klasse 1 die fünf Kennzahlen ab. In welchem Bereich liegen die mittleren 50%?</li>
+    <li>Ist die Verteilung in Klasse 1 eher symmetrisch, links- oder rechtsschief?</li>
+    <li>Ordne die Werte von Klasse 2 und bestimme die fünf Kennzahlen.</li>
+    <li>Prüfe, ob es in Klasse 2 Ausreisser gibt. Zeichne den Boxplot auf derselben Skala wie für Klasse 1.</li>
+    <li>Wahr, falsch oder nicht entscheidbar? (a) In Klasse 2 hat mindestens die Hälfte mehr als 40 Punkte. (b) Die mittleren 50% streuen in Klasse 1 weniger als in Klasse 2. (c) In Klasse 1 beträgt der Mittelwert 35 Punkte.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l4')">▶ Lösung</button>
   <div class="loesung-body" id="l4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Schlechtestes 15 Punkte, bestes 54 Punkte.</li>
-        <li>Median = 35 Punkte.</li>
-        <li>Q₁ = 28, Q₃ = 45 — die mittleren 50% liegen zwischen 28 und 45 Punkten (Quartilsdifferenz \(Q_3 - Q_1 = 17\)).</li>
-        <li>Hier zeigt der Boxplot <strong>widersprüchliche Signale</strong>: Innerhalb der Box liegt der Median (35) näher am unteren Quartil (Abstand zu Q₁ = 7) als am oberen (Abstand zu Q₃ = 10) — das deutet auf <em>rechtsschiefe Box</em> (mehr Streuung oben). Die Antennen geben das Gegenteil her: die linke Antenne (15 bis 28, Länge 13) ist länger als die rechte (45 bis 54, Länge 9) — das deutet auf <em>linksschiefen Schwanz</em>. Die Verteilung ist also nicht eindeutig schief; ein Boxplot allein kann hier keine klare Diagnose liefern, dafür bräuchte es ein Histogramm oder die Rohdaten.</li>
+        <li>Minimum 15, \(Q_1 = 28\), Median 35, \(Q_3 = 45\), Maximum 54. Die mittleren 50% liegen zwischen 28 und 45 Punkten. Das ist die Box mit der Quartilsdifferenz \(\text{QD} = 45 - 28 = 17\).</li>
+        <li>Nicht eindeutig schief, insgesamt etwa <strong>symmetrisch</strong>: Der Median liegt zwar näher bei \(Q_1\) (Abstand 7) als bei \(Q_3\) (Abstand 10), dafür ist der untere Whisker länger (13) als der obere (9). Vom Median bis zu den Enden sind es 20 und 19 Punkte.</li>
+        <li>12, 31, 33, 35, 36, 37, 38, 39, 40, 40, 41, 41, 42, 43, 44, 45, 46, 47, 48, 50. Minimum 12, Maximum 50. Der Median liegt zwischen dem 10. und dem 11. Wert: \(\tfrac{40 + 41}{2} = 40.5\). Jede Hälfte hat 10 Werte: \(Q_1 = \tfrac{36 + 37}{2} = 36.5\) und \(Q_3 = \tfrac{44 + 45}{2} = 44.5\).</li>
+        <li>\(\text{QD} = 44.5 - 36.5 = 8\). Grenze unten: \(36.5 - 1.5 \cdot 8 = 24.5\), Grenze oben: \(44.5 + 1.5 \cdot 8 = 56.5\). Der Wert 12 ist ein Ausreisser. Der untere Whisker endet beim nächsten Wert, also bei 31.</li>
       </ol>
+      <svg viewBox="0 0 460 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Zwei Boxplots auf derselben Skala. Klasse 1: 15, 28, 35, 45, 54. Klasse 2: Whisker von 31 bis 50, Box von 36.5 bis 44.5, Median 40.5, Ausreisser 12" style="display:block;max-width:460px;width:100%;height:auto;margin:8px 0">
+        <text x="4" y="14" font-size="14" font-weight="600">Klasse 1</text>
+        <line x1="70" y1="32" x2="70" y2="56" stroke="#1f2937" stroke-width="2"/>
+        <line x1="382" y1="32" x2="382" y2="56" stroke="#1f2937" stroke-width="2"/>
+        <line x1="70" y1="44" x2="174" y2="44" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="310" y1="44" x2="382" y2="44" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <rect x="174" y="22" width="136" height="44" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+        <line x1="230" y1="22" x2="230" y2="66" stroke="#1d4ed8" stroke-width="3"/>
+        <text x="4" y="88" font-size="14" font-weight="600">Klasse 2</text>
+        <line x1="198" y1="104" x2="198" y2="128" stroke="#1f2937" stroke-width="2"/>
+        <line x1="350" y1="104" x2="350" y2="128" stroke="#1f2937" stroke-width="2"/>
+        <line x1="198" y1="116" x2="242" y2="116" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <line x1="306" y1="116" x2="350" y2="116" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <rect x="242" y="94" width="64" height="44" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+        <line x1="274" y1="94" x2="274" y2="138" stroke="#1d4ed8" stroke-width="3"/>
+        <circle cx="46" cy="116" r="5" fill="#fff" stroke="#b3261e" stroke-width="2.5"/>
+        <line x1="30" y1="150" x2="430" y2="150" stroke="#1f2937" stroke-width="1.5"/>
+        <line x1="30" y1="150" x2="30" y2="160" stroke="#1f2937" stroke-width="1"/>
+        <text x="30" y="176" font-size="14" text-anchor="middle">10</text>
+        <line x1="38" y1="150" x2="38" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="46" y1="150" x2="46" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="54" y1="150" x2="54" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="62" y1="150" x2="62" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="70" y1="150" x2="70" y2="157" stroke="#1f2937" stroke-width="1"/>
+        <line x1="78" y1="150" x2="78" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="86" y1="150" x2="86" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="94" y1="150" x2="94" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="102" y1="150" x2="102" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="110" y1="150" x2="110" y2="160" stroke="#1f2937" stroke-width="1"/>
+        <text x="110" y="176" font-size="14" text-anchor="middle">20</text>
+        <line x1="118" y1="150" x2="118" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="126" y1="150" x2="126" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="134" y1="150" x2="134" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="142" y1="150" x2="142" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="150" y1="150" x2="150" y2="157" stroke="#1f2937" stroke-width="1"/>
+        <line x1="158" y1="150" x2="158" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="166" y1="150" x2="166" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="174" y1="150" x2="174" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="182" y1="150" x2="182" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="190" y1="150" x2="190" y2="160" stroke="#1f2937" stroke-width="1"/>
+        <text x="190" y="176" font-size="14" text-anchor="middle">30</text>
+        <line x1="198" y1="150" x2="198" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="206" y1="150" x2="206" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="214" y1="150" x2="214" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="222" y1="150" x2="222" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="230" y1="150" x2="230" y2="157" stroke="#1f2937" stroke-width="1"/>
+        <line x1="238" y1="150" x2="238" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="246" y1="150" x2="246" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="254" y1="150" x2="254" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="262" y1="150" x2="262" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="270" y1="150" x2="270" y2="160" stroke="#1f2937" stroke-width="1"/>
+        <text x="270" y="176" font-size="14" text-anchor="middle">40</text>
+        <line x1="278" y1="150" x2="278" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="286" y1="150" x2="286" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="294" y1="150" x2="294" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="302" y1="150" x2="302" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="310" y1="150" x2="310" y2="157" stroke="#1f2937" stroke-width="1"/>
+        <line x1="318" y1="150" x2="318" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="326" y1="150" x2="326" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="334" y1="150" x2="334" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="342" y1="150" x2="342" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="350" y1="150" x2="350" y2="160" stroke="#1f2937" stroke-width="1"/>
+        <text x="350" y="176" font-size="14" text-anchor="middle">50</text>
+        <line x1="358" y1="150" x2="358" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="366" y1="150" x2="366" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="374" y1="150" x2="374" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="382" y1="150" x2="382" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="390" y1="150" x2="390" y2="157" stroke="#1f2937" stroke-width="1"/>
+        <line x1="398" y1="150" x2="398" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="406" y1="150" x2="406" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="414" y1="150" x2="414" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="422" y1="150" x2="422" y2="154" stroke="#1f2937" stroke-width="1"/>
+        <line x1="430" y1="150" x2="430" y2="160" stroke="#1f2937" stroke-width="1"/>
+        <text x="430" y="176" font-size="14" text-anchor="middle">60</text>
+        <text x="230" y="196" font-size="14" text-anchor="middle">Punkte</text>
+      </svg>
+      <p><strong>5.</strong> (a) <strong>Wahr:</strong> 10 von 20 Werten sind 41 oder grösser. (b) <strong>Falsch:</strong> 17 Punkte in Klasse 1, 8 Punkte in Klasse 2. (c) <strong>Nicht entscheidbar:</strong> 35 ist der Median. Den Mittelwert zeigt der Boxplot nicht.</p>
     </div>
   </div>
 </div>
 
 <div class="block block-aufg" style="margin-top:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Streudiagramm interpretieren</span></div>
-  <p>Eine Studie misst bei 50 Studierenden zwei Merkmale: Anzahl Stunden Schlaf in der Nacht vor der Prüfung (\(x\)) und erreichte Punktzahl (\(y\)). Das Streudiagramm zeigt eine deutlich aufsteigende Punktwolke mit moderater Streuung. Bei 4 Studierenden mit jeweils 9 h Schlaf liegen die Punktzahlen aber zwischen 30 und 90.</p>
+  <p>Eine Studie misst bei 50 Studierenden zwei Merkmale: Anzahl Stunden Schlaf in der Nacht vor der Prüfung (\(x\)) und erreichte Punktzahl (\(y\)). Das Streudiagramm zeigt eine deutlich aufsteigende Punktwolke mit moderater Streuung. Bei 4 Studierenden mit jeweils 9 h Schlaf liegen die Punktzahlen aber zwischen 30 und 90 (von 100).</p>
   <ol class="aufg-liste">
     <li>Welcher Zusammenhang besteht zwischen \(x\) und \(y\)?</li>
     <li>Darfst du folgern: „Wer mehr schläft, schreibt automatisch besser"?</li>
@@ -1155,8 +1326,8 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
         <li>Positiver Zusammenhang — mehr Schlaf geht tendenziell mit höheren Punktzahlen einher.</li>
-        <li>Nein. Korrelation ist nicht Kausalität. Wer regelmässig genug schläft, lernt vielleicht auch sonst strukturierter — der Schlaf wäre dann nur ein Indikator, nicht die Ursache. Kontrollierte Experimente wären nötig.</li>
-        <li>Andere Faktoren spielen mit: Vorbereitung, Talent, Schwierigkeit der Aufgaben, Tagesform. Auch bei gleicher Schlafdauer können Punktzahlen weit auseinanderliegen. <span style="color:var(--tinte-2);font-style:italic;font-size:0.9em">— Wer es technischer mag: Wenn die Streuung von \(y\) für unterschiedliche \(x\)-Bereiche stark variiert, spricht man von <em>Heteroskedastizität</em>. Bei 9 h Schlaf scheint die Streuung deutlich grösser als bei 5 h — ein Hinweis darauf.</span></li>
+        <li>Nein. Ein Zusammenhang (eine Korrelation) ist noch keine Ursache. Wer regelmässig genug schläft, lernt vielleicht auch sonst strukturierter — der Schlaf wäre dann nur ein Indikator, nicht die Ursache. Kontrollierte Experimente wären nötig.</li>
+        <li>Andere Faktoren spielen mit: Vorbereitung, Talent, Schwierigkeit der Aufgaben, Tagesform. Auch bei gleicher Schlafdauer können Punktzahlen weit auseinanderliegen.</li>
       </ol>
     </div>
   </div>
@@ -1164,7 +1335,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 
 <div class="block block-aufg" style="margin-top:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Diagramm-Kritik</span></div>
-  <p>Ein Zeitungsartikel zeigt ein Balkendiagramm mit drei Werten: 8.0, 8.2, 8.5. Die y-Achse beginnt bei 7.5. Die Schlagzeile lautet: <em>„Riesige Steigerung beim Quartalsumsatz!"</em></p>
+  <p>Ein Zeitungsartikel zeigt ein Balkendiagramm mit drei Quartalsumsätzen (in Mio. CHF): 8.0, 8.2, 8.5. Die y-Achse beginnt bei 7.5. Die Schlagzeile lautet: <em>„Riesige Steigerung beim Quartalsumsatz!"</em></p>
   <p>Was ist an dieser Darstellung problematisch?</p>
   <button class="loesung-toggle" onclick="toggleL('l6')">▶ Lösung</button>
   <div class="loesung-body" id="l6">
@@ -1172,8 +1343,8 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
       <div class="block-titel">🟢 Lösung</div>
       <p>Die abgeschnittene y-Achse (Beginn bei 7.5 statt bei 0) lässt die Unterschiede grösser erscheinen, als sie sind:</p>
       <ul style="margin-left:1.4em;margin-top:4px">
-        <li>Tatsächlicher Anstieg von 8.0 auf 8.5: <strong>+6.25%</strong>.</li>
-        <li>Im Diagramm sieht der dritte Balken ungefähr <strong>doppelt so hoch</strong> aus wie der erste — visuell suggerierte Steigerung etwa +100%.</li>
+        <li>Tatsächlicher Anstieg von 8.0 auf 8.5: <strong>+6.25%</strong>, denn \(0.5 : 8.0 = 0.0625\).</li>
+        <li>Im Diagramm ist der dritte Balken <strong>doppelt so hoch</strong> wie der erste, denn sichtbar sind nur \(8.5 - 7.5 = 1.0\) und \(8.0 - 7.5 = 0.5\). Das wirkt wie +100%.</li>
       </ul>
       <p style="margin-top:6px">Saubere Darstellung: y-Achse bei 0 beginnen lassen, oder einen Achsenbruch deutlich kennzeichnen. Die Schlagzeile passt nicht zu einer 6%-Steigerung.</p>
     </div>
@@ -1181,34 +1352,36 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 </div>
 
 
-<!-- ══ 8. ZUSAMMENFASSUNG ══ -->
-<div class="block block-aufg">
+<div class="block block-aufg" style="margin-top:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Welches Diagramm passt zu welchen Daten?</span></div>
-  <p>Vier Datensätze sollen jeweils visualisiert werden. Entscheide pro Datensatz, welches Diagramm angemessen ist (Balken-, Kuchen-, Histogramm- oder Boxplot), und begründe.</p>
+  <p>Entscheide pro Datensatz, welches Diagramm angemessen ist (Balkendiagramm, Kuchendiagramm, Histogramm oder Boxplot), und begründe.</p>
   <ul>
-    <li>(I) Marktanteile der fünf grössten Smartphone-Hersteller in der Schweiz (in Prozent, zusammen 100 %).</li>
-    <li>(II) Körpergrösse von 80 Lernenden, in 5-cm-Klassen \([150\,\text{cm}; 155\,\text{cm}[\), \([155\,\text{cm}; 160\,\text{cm}[\), …</li>
-    <li>(III) Mathematik-Endnoten einer Klasse mit 22 Lernenden — Min/Max/Median sind interessant.</li>
-    <li>(IV) Lieblingssportart der gleichen Klasse (Fussball, Tennis, Basketball, Reiten, anderes).</li>
+    <li>(I) Wofür Lernende ihren Lohn ausgeben: fünf Bereiche in Prozent, zusammen 100%.</li>
+    <li>(II) Körpergrösse von 80 Lernenden, in 5-cm-Klassen \([150; 155[\), \([155; 160[\), …</li>
+    <li>(III) Punktzahlen in drei Parallelklassen. Gefragt ist, wo die Mitte liegt und wie stark die Ergebnisse streuen.</li>
+    <li>(IV) Zufriedenheit mit der Mensa: sehr zufrieden, zufrieden, teils-teils, unzufrieden.</li>
   </ul>
+  <p>Zwei Zusatzfragen: Wie gross ist in (I) der Winkel eines Sektors mit 15%? Könnte man die Daten aus (IV) auch als Boxplot darstellen?</p>
   <button class="loesung-toggle" onclick="toggleL('l-g4-2-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-g4-2-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>(I) <strong>Kuchendiagramm</strong> — Anteile am Ganzen (Summe genau 100 %). Alternativ Balkendiagramm bei vielen Kategorien.</p>
-      <p>(II) <strong>Histogramm</strong> — stetige Daten, klassiert; Balken stehen lückenlos nebeneinander.</p>
-      <p>(III) <strong>Boxplot</strong> — Min/Max/Median sind explizit ablesbar; zeigt zusätzlich Quartile und Ausreisser.</p>
-      <p>(IV) <strong>Balkendiagramm</strong> — kategoriale Daten ohne natürliche Ordnung, Balken mit Lücken.</p>
-      <p>Das passende Diagramm folgt aus dem Datentyp und der Fragestellung — diese Wahl ist ein wichtiger Teil jedes datenanalytischen Projekts.</p>
+      <p>(I) <strong>Kuchendiagramm</strong> — Anteile am Ganzen, fünf Kategorien, Summe genau 100%. Ein Balkendiagramm ist auch möglich, zeigt aber das Ganze weniger gut.</p>
+      <p>(II) <strong>Histogramm</strong> — stetige Daten, klassiert. Die Säulen stehen lückenlos nebeneinander.</p>
+      <p>(III) <strong>Drei Boxplots</strong> auf derselben Skala — sie zeigen Median und Streuung jeder Klasse auf einen Blick.</p>
+      <p>(IV) <strong>Balkendiagramm</strong> — kategoriale Daten, Balken mit Lücken. Die Stufen haben eine Reihenfolge, darum stehen die Balken auch in dieser Reihenfolge.</p>
+      <p>Zusatzfragen: Der Winkel beträgt \(0.15 \cdot 360° = 54°\). Ein Boxplot zu (IV) ist nicht sinnvoll: Die Antworten sind Stufen und keine Zahlen, auf einer Skala fehlen die Abstände.</p>
     </div>
   </div>
 </div>
 
+
+<!-- ══ 8. ZUSAMMENFASSUNG ══ -->
 <h2 id="zusammenfassung">Zusammenfassung</h2>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Das richtige Diagramm folgt dem Datentyp, nicht der Vorliebe. Drei Fragen entscheiden: <strong>(1)</strong> Kategorial, diskret oder stetig? <strong>(2)</strong> Geht es um Häufigkeit, Verteilungsform oder Zusammenhang? <strong>(3)</strong> Eine Gruppe oder mehrere? Aus den Antworten ergibt sich die Wahl.</p>
+  <p>Das richtige Diagramm folgt aus Datentyp und Frage, nicht aus der Vorliebe. Drei Fragen entscheiden: <strong>(1)</strong> Kategorial, diskret, stetig oder bivariat? <strong>(2)</strong> Geht es um Häufigkeit, Verteilungsform oder Zusammenhang? <strong>(3)</strong> Eine Gruppe oder mehrere? Aus den Antworten ergibt sich die Wahl.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-top:14px">
@@ -1217,7 +1390,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
     <tr><td>Balkendiagramm</td><td>kategorial / diskret</td><td>Häufigkeit pro Kategorie</td></tr>
     <tr><td>Kuchendiagramm</td><td>kategorial</td><td>Anteile am Ganzen</td></tr>
     <tr><td>Histogramm</td><td>stetig (klassiert)</td><td>Verteilungsform</td></tr>
-    <tr><td>Boxplot</td><td>numerisch</td><td>5-Zahlen-Übersicht</td></tr>
+    <tr><td>Boxplot</td><td>numerisch (diskret oder stetig)</td><td>Lage und Streuung, Gruppen im Vergleich</td></tr>
     <tr><td>Streudiagramm</td><td>bivariat</td><td>Zusammenhang \(x\) ↔ \(y\)</td></tr>
   </tbody>
 </table>
@@ -1349,7 +1522,7 @@ mjx-container svg { width: auto !important; height: auto !important; display: in
 <!-- ══ 9. ZUSATZMATERIAL ══ -->
 <h2 id="downloads">Zusatzmaterial</h2>
 
-<p>Zum Ausdrucken und Mitnehmen — Theorie, Formelsammlung, Karteikarten und Aufgaben mit Lösungen.</p>
+<p>Zum Ausdrucken und Mitnehmen — Theorie, Aufgaben mit Lösungen und Karteikarten.</p>
 
 <div class="dl-grid">
   <a href="../downloads/grundlagen/g4-2-diagramme/handout.html" target="_blank" rel="noopener" class="dl"><span class="dl-ic">📄</span><div><div class="dl-t">Handout</div><div class="dl-s">Theorie-Zusammenfassung</div><div class="dl-fmt">Druckseite</div></div></a>
@@ -1417,7 +1590,7 @@ function showDia(key, btn){
 /* Einstieg: animierter Diagramm-Aufbau */
 (function(){
   // ── Datensätze ────────────────────────────────────────────────
-  const balkenKats = ['Mathe','Sport','Deutsch','Eng.','andere'];
+  const balkenKats = ['Mathe','Sport','Deutsch','Englisch','andere'];
   const balkenZiel = [20, 30, 15, 10, 25]; // Summe = 100
   const balkenPunkte = (() => {
     const arr = [];
@@ -1430,7 +1603,7 @@ function showDia(key, btn){
     return arr;
   })();
 
-  const kuchenKats = ['Velo','ÖV','Auto','Fuss'];
+  const kuchenKats = ['Velo','ÖV','Auto','zu Fuss'];
   const kuchenAnt = [40, 30, 20, 10]; // %
   const kuchenFarben = ['#3b82f6','#10b981','#f59e0b','#ef4444'];
 
@@ -1481,7 +1654,7 @@ function showDia(key, btn){
   function renderBalken(step){
     const {ctx, W, H} = getCtx();
     ctx.fillStyle = '#fff'; ctx.fillRect(0,0,W,H);
-    const padL = 48, padR = 12, padT = 18;
+    const padL = 48, padR = 12, padT = 34;
     const plotW = W - padL - padR;
     const nKat = balkenKats.length;
     const binW = plotW / nKat;
@@ -1509,6 +1682,7 @@ function showDia(key, btn){
       const y = padT + plotH - (v/maxC)*plotH;
       ctx.fillText(v, padL-4, y+3);
     }
+    ctx.textAlign = 'left'; ctx.fillText('Anzahl', 4, 13);
     // Balken
     for (let i = 0; i < nKat; i++){
       const v = counts[i];
@@ -1594,7 +1768,7 @@ function showDia(key, btn){
   function renderHisto(step){
     const {ctx, W, H} = getCtx();
     ctx.fillStyle = '#fff'; ctx.fillRect(0,0,W,H);
-    const padL = 38, padR = 12, padT = 18, padB = 30;
+    const padL = 38, padR = 14, padT = 34, padB = 40;
     const plotW = W - padL - padR;
     const plotH = H - padT - padB;
     const nBins = histoBins.length;
@@ -1621,6 +1795,7 @@ function showDia(key, btn){
       const y = padT + plotH - (v/maxC)*plotH;
       ctx.fillText(v, padL-4, y+3);
     }
+    ctx.textAlign = 'left'; ctx.fillText('Häufigkeit', 4, 13);
     // Balken (Histogramm, ohne Lücke)
     for (let i = 0; i < nBins; i++){
       const v = counts[i];
@@ -1642,7 +1817,7 @@ function showDia(key, btn){
       ctx.fillText(155 + i*5, x, padT + plotH + 14);
     }
     ctx.textAlign = 'right'; ctx.fillStyle = '#6b7280';
-    ctx.fillText('cm', W-padR, padT + plotH + 24);
+    ctx.fillText('Körpergrösse [cm]', W-padR, padT + plotH + 32);
     // letzter Punkt: Tropfen-Animation auf der zugehörigen Säule
     if (step > 0 && step <= histoPunkte.length){
       const v = histoPunkte[step-1];
@@ -1673,7 +1848,7 @@ function showDia(key, btn){
     for (let v = 0; v <= 8; v++){
       ctx.fillText(v, xPx(v), yBase + 44);
     }
-    ctx.textAlign = 'right'; ctx.fillText('Lernzeit [h]', W-padR, yBase + 56);
+    ctx.textAlign = 'right'; ctx.fillText('Lernzeit [h]', W-padR, yBase + 62);
 
     // Phase 1: Punkte einzeichnen (step 1..22)
     // Phase 2: Quartile + Box zeichnen (step 23+)
@@ -1895,7 +2070,7 @@ function showDia(key, btn){
     document.getElementById('mp-startv').textContent = s.toFixed(1);
     const wirk = (Q[3].v - s) / (Q[0].v - s);
     document.getElementById('mp-eq').textContent =
-      `Q4 wirkt ${wirk.toFixed(2)}-mal so hoch wie Q1 — real ist der Faktor ${REAL.toFixed(2)}.`;
+      `Q4 wirkt rund ${wirk.toFixed(2)}-mal so hoch wie Q1 — in Wirklichkeit ist der Faktor rund ${REAL.toFixed(2)}.`;
 
     const { ctx, W, H } = initCanvas('cv-manip', 260, false);
     ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);

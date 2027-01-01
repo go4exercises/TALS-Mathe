@@ -34,11 +34,12 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p><strong>Klassieren</strong> bedeutet, einen Wertebereich in Intervalle (Klassen) gleicher Breite zu unterteilen und für jede Klasse die Anzahl der hineinfallenden Werte (<em>Klassenhäufigkeit</em>) zu zählen. Notwendig vor allem bei <strong>stetigen</strong> Daten.</p>
+    <p><strong>Klassieren</strong> bedeutet, einen Wertebereich in Intervalle (Klassen) gleicher Breite zu unterteilen und für jede Klasse die Anzahl der hineinfallenden Werte zu zählen, die <strong>absolute Häufigkeit</strong> \(h_i\). Der Anteil \(h_i / n\) ist die <strong>relative Häufigkeit</strong>. Notwendig vor allem bei <strong>stetigen</strong> Daten.</p>
+    <p>Klassen sind halboffen: \([160; 165[\) enthält 160, aber nicht 165.</p>
   </div>
 
   <h3>Faustregel zur Klassenanzahl</h3>
-  <p>Anzahl Klassen \(k \approx \sqrt{n}\), gerundet auf eine sinnvolle Zahl. Klassenbreite \(= (\text{max} - \text{min}) / k\), aufgerundet auf einen einfachen Wert (1, 2, 5, 10).</p>
+  <p>Anzahl Klassen \(k \approx \sqrt{n}\), gerundet auf eine sinnvolle Zahl. Klassenbreite: \((\text{max} - \text{min}) / k\) rechnen und auf einen einfachen Wert aufrunden.</p>
 
   <table class="ftb-tabelle">
     <thead><tr><th>n</th><th>k (Faustregel)</th><th>typisch verwendet</th></tr></thead>
@@ -56,46 +57,63 @@ MathJax = {
   <table class="ftb-tabelle">
     <thead><tr><th>Diagramm</th><th>für welchen Datentyp</th><th>was zeigt es</th></tr></thead>
     <tbody>
-      <tr><td class="li"><strong>Balkendiagramm</strong></td><td>kategorial oder diskret</td><td class="li">Höhen vergleichen</td></tr>
+      <tr><td class="li"><strong>Balkendiagramm</strong></td><td>kategorial oder diskret</td><td class="li">Häufigkeiten vergleichen</td></tr>
       <tr><td class="li"><strong>Kuchendiagramm</strong></td><td>kategorial (max. ~6 Kategorien)</td><td class="li">Anteile am Ganzen</td></tr>
       <tr><td class="li"><strong>Histogramm</strong></td><td>stetig (klassiert)</td><td class="li">Verteilungsform</td></tr>
       <tr><td class="li"><strong>Boxplot</strong></td><td>stetig oder diskret</td><td class="li">Lage, Streuung, Schiefe</td></tr>
     </tbody>
   </table>
 
+  <p><strong>Kuchendiagramm:</strong> Winkel des Sektors \(\alpha_i = \dfrac{h_i}{n} \cdot 360°\). Nur sinnvoll, wenn die Anteile zusammen 100 % ergeben.</p>
+
   <div class="block block-fehler">
     <div class="block-titel">⚠ Häufiger Fehler — Histogramm vs. Balkendiagramm</div>
-    <p>Im <strong>Histogramm</strong> berühren sich die Säulen (stetiger Wertebereich, in Klassen unterteilt). Im <strong>Balkendiagramm</strong> stehen die Balken mit Lücken (kategoriale oder diskrete Werte). Wer einem stetigen Merkmal Lücken gibt, behauptet implizit, dass „nichts dazwischen" möglich ist — das ist falsch.</p>
+    <p>Im <strong>Histogramm</strong> berühren sich die Säulen (stetiger Wertebereich, in Klassen unterteilt). Im <strong>Balkendiagramm</strong> stehen die Balken mit Lücken (kategoriale oder diskrete Werte). Mit stehenden Balken heisst es auch Säulendiagramm. Wer einem stetigen Merkmal Lücken gibt, behauptet implizit, dass „nichts dazwischen" möglich ist — das ist falsch.</p>
   </div>
 
 
-  <h2>3. Verteilungen charakterisieren</h2>
+  <h2 class="neue-seite" style="margin-top:0">3. Boxplot</h2>
+
+  <div class="block block-def">
+    <div class="block-titel">📘 Fünf Kennzahlen</div>
+    <p>Minimum, unteres Quartil \(Q_1\), Median, oberes Quartil \(Q_3\), Maximum. Die Box reicht von \(Q_1\) bis \(Q_3\) und umfasst die mittleren 50 % der Werte. Ihre Länge ist die <strong>Quartilsdifferenz</strong> \(\text{QD} = Q_3 - Q_1\).</p>
+  </div>
+  <ol style="margin:2mm 0 0 6mm">
+    <li><strong>Ordnen</strong> (Rangliste), Minimum und Maximum ablesen.</li>
+    <li><strong>Median:</strong> mittlerer Wert, bei geradem \(n\) das Mittel der beiden mittleren Werte.</li>
+    <li><strong>Quartile:</strong> \(Q_1\) ist der Median der unteren Hälfte, \(Q_3\) der Median der oberen Hälfte. Bei ungeradem \(n\) gehört der Median zu keiner Hälfte.</li>
+    <li><strong>Zeichnen:</strong> Skala, Box, Strich beim Median, Whisker bis Minimum und Maximum.</li>
+  </ol>
+  <p style="margin-top:2mm"><strong>Ausreisser:</strong> Liegt ein Wert mehr als \(1.5 \cdot \text{QD}\) ausserhalb der Box, wird er oft als einzelner Punkt gezeichnet. Der Whisker endet dann beim letzten Wert vor dieser Grenze.</p>
+
+
+  <h2>4. Verteilungen charakterisieren</h2>
 
   <table class="ftb-tabelle">
     <thead><tr><th>Eigenschaft</th><th>Bedeutung</th></tr></thead>
     <tbody>
-      <tr><td class="li"><strong>symmetrisch</strong></td><td>links und rechts vom Maximum gleich auslaufend</td></tr>
-      <tr><td class="li"><strong>linksschief</strong></td><td>langer Schwanz nach links — Mittelwert &lt; Median</td></tr>
-      <tr><td class="li"><strong>rechtsschief</strong></td><td>langer Schwanz nach rechts — Mittelwert &gt; Median</td></tr>
+      <tr><td class="li"><strong>symmetrisch</strong></td><td>linke und rechte Hälfte spiegelbildlich</td></tr>
+      <tr><td class="li"><strong>linksschief</strong></td><td>langer Schwanz nach links, meist Mittelwert &lt; Median</td></tr>
+      <tr><td class="li"><strong>rechtsschief</strong></td><td>langer Schwanz nach rechts, meist Mittelwert &gt; Median</td></tr>
       <tr><td class="li"><strong>unimodal</strong></td><td>ein einziger Gipfel</td></tr>
       <tr><td class="li"><strong>bimodal / multimodal</strong></td><td>zwei oder mehr Gipfel</td></tr>
     </tbody>
   </table>
 
 
-  <h2>4. Bivariate Daten — Streudiagramm</h2>
+  <h2>5. Bivariate Daten — Streudiagramm</h2>
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Bei <strong>bivariaten</strong> Daten wird zu jedem Objekt ein Wertepaar \((x, y)\) erhoben. Das <strong>Streudiagramm</strong> trägt jedes Paar als Punkt in einem Koordinatensystem ein. Es zeigt, ob ein <em>Zusammenhang</em> zwischen den beiden Merkmalen besteht.</p>
+    <p>Bei <strong>bivariaten</strong> Daten wird zu jedem Objekt ein Wertepaar \((x \mid y)\) erhoben. Das <strong>Streudiagramm</strong> trägt jedes Paar als Punkt in einem Koordinatensystem ein. Es zeigt, ob ein <em>Zusammenhang</em> zwischen den beiden Merkmalen besteht.</p>
   </div>
 
   <h3>Zusammenhangs-Typen</h3>
   <ul style="margin:2mm 0 0 6mm">
     <li><strong>positiver Zusammenhang</strong>: x↑ → y↑ (z. B. Körpergrösse / Schuhgrösse)</li>
     <li><strong>negativer Zusammenhang</strong>: x↑ → y↓ (z. B. Lernzeit / Fehlerzahl)</li>
-    <li><strong>kein Zusammenhang</strong>: Punkte chaotisch verteilt</li>
-    <li><strong>nicht-linearer Zusammenhang</strong>: Bogen oder Kurve sichtbar</li>
+    <li><strong>kein Zusammenhang</strong>: Wolke ohne erkennbares Muster</li>
+    <li><strong>nichtlinearer Zusammenhang</strong>: Bogen oder Kurve sichtbar</li>
   </ul>
 
   <div class="block block-tipp">

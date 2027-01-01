@@ -452,11 +452,12 @@ G4_2_HANDOUT = '''  <h2>1. Klassieren — der Schritt vor dem Diagramm</h2>
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p><strong>Klassieren</strong> bedeutet, einen Wertebereich in Intervalle (Klassen) gleicher Breite zu unterteilen und für jede Klasse die Anzahl der hineinfallenden Werte (<em>Klassenhäufigkeit</em>) zu zählen. Notwendig vor allem bei <strong>stetigen</strong> Daten.</p>
+    <p><strong>Klassieren</strong> bedeutet, einen Wertebereich in Intervalle (Klassen) gleicher Breite zu unterteilen und für jede Klasse die Anzahl der hineinfallenden Werte zu zählen, die <strong>absolute Häufigkeit</strong> \\(h_i\\). Der Anteil \\(h_i / n\\) ist die <strong>relative Häufigkeit</strong>. Notwendig vor allem bei <strong>stetigen</strong> Daten.</p>
+    <p>Klassen sind halboffen: \\([160; 165[\\) enthält 160, aber nicht 165.</p>
   </div>
 
   <h3>Faustregel zur Klassenanzahl</h3>
-  <p>Anzahl Klassen \\(k \\approx \\sqrt{n}\\), gerundet auf eine sinnvolle Zahl. Klassenbreite \\(= (\\text{max} - \\text{min}) / k\\), aufgerundet auf einen einfachen Wert (1, 2, 5, 10).</p>
+  <p>Anzahl Klassen \\(k \\approx \\sqrt{n}\\), gerundet auf eine sinnvolle Zahl. Klassenbreite: \\((\\text{max} - \\text{min}) / k\\) rechnen und auf einen einfachen Wert aufrunden.</p>
 
   <table class="ftb-tabelle">
     <thead><tr><th>n</th><th>k (Faustregel)</th><th>typisch verwendet</th></tr></thead>
@@ -474,46 +475,63 @@ G4_2_HANDOUT = '''  <h2>1. Klassieren — der Schritt vor dem Diagramm</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Diagramm</th><th>für welchen Datentyp</th><th>was zeigt es</th></tr></thead>
     <tbody>
-      <tr><td class="li"><strong>Balkendiagramm</strong></td><td>kategorial oder diskret</td><td class="li">Höhen vergleichen</td></tr>
+      <tr><td class="li"><strong>Balkendiagramm</strong></td><td>kategorial oder diskret</td><td class="li">Häufigkeiten vergleichen</td></tr>
       <tr><td class="li"><strong>Kuchendiagramm</strong></td><td>kategorial (max. ~6 Kategorien)</td><td class="li">Anteile am Ganzen</td></tr>
       <tr><td class="li"><strong>Histogramm</strong></td><td>stetig (klassiert)</td><td class="li">Verteilungsform</td></tr>
       <tr><td class="li"><strong>Boxplot</strong></td><td>stetig oder diskret</td><td class="li">Lage, Streuung, Schiefe</td></tr>
     </tbody>
   </table>
 
+  <p><strong>Kuchendiagramm:</strong> Winkel des Sektors \\(\\alpha_i = \\dfrac{h_i}{n} \\cdot 360°\\). Nur sinnvoll, wenn die Anteile zusammen 100 % ergeben.</p>
+
   <div class="block block-fehler">
     <div class="block-titel">⚠ Häufiger Fehler — Histogramm vs. Balkendiagramm</div>
-    <p>Im <strong>Histogramm</strong> berühren sich die Säulen (stetiger Wertebereich, in Klassen unterteilt). Im <strong>Balkendiagramm</strong> stehen die Balken mit Lücken (kategoriale oder diskrete Werte). Wer einem stetigen Merkmal Lücken gibt, behauptet implizit, dass „nichts dazwischen" möglich ist — das ist falsch.</p>
+    <p>Im <strong>Histogramm</strong> berühren sich die Säulen (stetiger Wertebereich, in Klassen unterteilt). Im <strong>Balkendiagramm</strong> stehen die Balken mit Lücken (kategoriale oder diskrete Werte). Mit stehenden Balken heisst es auch Säulendiagramm. Wer einem stetigen Merkmal Lücken gibt, behauptet implizit, dass „nichts dazwischen" möglich ist — das ist falsch.</p>
   </div>
 
 
-  <h2>3. Verteilungen charakterisieren</h2>
+  <h2 class="neue-seite" style="margin-top:0">3. Boxplot</h2>
+
+  <div class="block block-def">
+    <div class="block-titel">📘 Fünf Kennzahlen</div>
+    <p>Minimum, unteres Quartil \\(Q_1\\), Median, oberes Quartil \\(Q_3\\), Maximum. Die Box reicht von \\(Q_1\\) bis \\(Q_3\\) und umfasst die mittleren 50 % der Werte. Ihre Länge ist die <strong>Quartilsdifferenz</strong> \\(\\text{QD} = Q_3 - Q_1\\).</p>
+  </div>
+  <ol style="margin:2mm 0 0 6mm">
+    <li><strong>Ordnen</strong> (Rangliste), Minimum und Maximum ablesen.</li>
+    <li><strong>Median:</strong> mittlerer Wert, bei geradem \\(n\\) das Mittel der beiden mittleren Werte.</li>
+    <li><strong>Quartile:</strong> \\(Q_1\\) ist der Median der unteren Hälfte, \\(Q_3\\) der Median der oberen Hälfte. Bei ungeradem \\(n\\) gehört der Median zu keiner Hälfte.</li>
+    <li><strong>Zeichnen:</strong> Skala, Box, Strich beim Median, Whisker bis Minimum und Maximum.</li>
+  </ol>
+  <p style="margin-top:2mm"><strong>Ausreisser:</strong> Liegt ein Wert mehr als \\(1.5 \\cdot \\text{QD}\\) ausserhalb der Box, wird er oft als einzelner Punkt gezeichnet. Der Whisker endet dann beim letzten Wert vor dieser Grenze.</p>
+
+
+  <h2>4. Verteilungen charakterisieren</h2>
 
   <table class="ftb-tabelle">
     <thead><tr><th>Eigenschaft</th><th>Bedeutung</th></tr></thead>
     <tbody>
-      <tr><td class="li"><strong>symmetrisch</strong></td><td>links und rechts vom Maximum gleich auslaufend</td></tr>
-      <tr><td class="li"><strong>linksschief</strong></td><td>langer Schwanz nach links — Mittelwert &lt; Median</td></tr>
-      <tr><td class="li"><strong>rechtsschief</strong></td><td>langer Schwanz nach rechts — Mittelwert &gt; Median</td></tr>
+      <tr><td class="li"><strong>symmetrisch</strong></td><td>linke und rechte Hälfte spiegelbildlich</td></tr>
+      <tr><td class="li"><strong>linksschief</strong></td><td>langer Schwanz nach links, meist Mittelwert &lt; Median</td></tr>
+      <tr><td class="li"><strong>rechtsschief</strong></td><td>langer Schwanz nach rechts, meist Mittelwert &gt; Median</td></tr>
       <tr><td class="li"><strong>unimodal</strong></td><td>ein einziger Gipfel</td></tr>
       <tr><td class="li"><strong>bimodal / multimodal</strong></td><td>zwei oder mehr Gipfel</td></tr>
     </tbody>
   </table>
 
 
-  <h2>4. Bivariate Daten — Streudiagramm</h2>
+  <h2>5. Bivariate Daten — Streudiagramm</h2>
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Bei <strong>bivariaten</strong> Daten wird zu jedem Objekt ein Wertepaar \\((x, y)\\) erhoben. Das <strong>Streudiagramm</strong> trägt jedes Paar als Punkt in einem Koordinatensystem ein. Es zeigt, ob ein <em>Zusammenhang</em> zwischen den beiden Merkmalen besteht.</p>
+    <p>Bei <strong>bivariaten</strong> Daten wird zu jedem Objekt ein Wertepaar \\((x \\mid y)\\) erhoben. Das <strong>Streudiagramm</strong> trägt jedes Paar als Punkt in einem Koordinatensystem ein. Es zeigt, ob ein <em>Zusammenhang</em> zwischen den beiden Merkmalen besteht.</p>
   </div>
 
   <h3>Zusammenhangs-Typen</h3>
   <ul style="margin:2mm 0 0 6mm">
     <li><strong>positiver Zusammenhang</strong>: x↑ → y↑ (z. B. Körpergrösse / Schuhgrösse)</li>
     <li><strong>negativer Zusammenhang</strong>: x↑ → y↓ (z. B. Lernzeit / Fehlerzahl)</li>
-    <li><strong>kein Zusammenhang</strong>: Punkte chaotisch verteilt</li>
-    <li><strong>nicht-linearer Zusammenhang</strong>: Bogen oder Kurve sichtbar</li>
+    <li><strong>kein Zusammenhang</strong>: Wolke ohne erkennbares Muster</li>
+    <li><strong>nichtlinearer Zusammenhang</strong>: Bogen oder Kurve sichtbar</li>
   </ul>
 
   <div class="block block-tipp">
@@ -527,7 +545,7 @@ G4_2_FORMELAUSZUG = '''  <h2>Klassieren bei stetigen Daten</h2>
     <thead><tr><th>Grösse</th><th>Formel / Faustregel</th></tr></thead>
     <tbody>
       <tr><td class="li">Anzahl Klassen \\(k\\)</td><td>\\(\\approx \\sqrt{n}\\), gerundet</td></tr>
-      <tr><td class="li">Klassenbreite \\(b\\)</td><td>\\(b = (\\text{max} - \\text{min}) / k\\)</td></tr>
+      <tr><td class="li">Klassenbreite \\(b\\)</td><td>\\(b \\approx (\\text{max} - \\text{min}) / k\\), aufgerundet</td></tr>
       <tr><td class="li">Klassenmitte</td><td>\\(\\text{Untergrenze} + b/2\\)</td></tr>
     </tbody>
   </table>
@@ -549,8 +567,8 @@ G4_2_FORMELAUSZUG = '''  <h2>Klassieren bei stetigen Daten</h2>
     <tbody>
       <tr><td class="li">symmetrisch</td><td>spiegelbildlich um den Gipfel</td><td>Körpergrössen, Messfehler</td></tr>
       <tr><td class="li">rechtsschief</td><td>langer Schwanz rechts</td><td>Einkommen, Wartezeiten</td></tr>
-      <tr><td class="li">linksschief</td><td>langer Schwanz links</td><td>Lebensalter (theoretisch)</td></tr>
-      <tr><td class="li">bimodal</td><td>zwei Gipfel</td><td>Körpergrössen gemischt nach Geschlecht</td></tr>
+      <tr><td class="li">linksschief</td><td>langer Schwanz links</td><td>Punktzahlen einer leichten Prüfung</td></tr>
+      <tr><td class="li">bimodal</td><td>zwei Gipfel</td><td>Körpergrössen von Kindern und Erwachsenen</td></tr>
     </tbody>
   </table>
 
@@ -558,11 +576,11 @@ G4_2_FORMELAUSZUG = '''  <h2>Klassieren bei stetigen Daten</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Element</th><th>Bedeutung</th></tr></thead>
     <tbody>
-      <tr><td class="li">Whisker links</td><td>Minimum (oder Q1 − 1.5·IQR)</td></tr>
+      <tr><td class="li">Whisker links</td><td>Minimum (ohne einzeln gezeichnete Ausreisser)</td></tr>
       <tr><td class="li">Box-links</td><td>Q1 (unteres Quartil)</td></tr>
       <tr><td class="li">Mittellinie</td><td>Median</td></tr>
       <tr><td class="li">Box-rechts</td><td>Q3 (oberes Quartil)</td></tr>
-      <tr><td class="li">Whisker rechts</td><td>Maximum (oder Q3 + 1.5·IQR)</td></tr>
+      <tr><td class="li">Whisker rechts</td><td>Maximum (ohne einzeln gezeichnete Ausreisser)</td></tr>
     </tbody>
   </table>
 
@@ -572,8 +590,8 @@ G4_2_FORMELAUSZUG = '''  <h2>Klassieren bei stetigen Daten</h2>
     <tbody>
       <tr><td class="li">positiv</td><td>steigend von links unten nach rechts oben</td></tr>
       <tr><td class="li">negativ</td><td>fallend von links oben nach rechts unten</td></tr>
-      <tr><td class="li">kein Zusammenhang</td><td>chaotisch verteilt</td></tr>
-      <tr><td class="li">nicht-linear</td><td>klar erkennbarer Bogen oder Kurve</td></tr>
+      <tr><td class="li">kein Zusammenhang</td><td>ohne erkennbares Muster</td></tr>
+      <tr><td class="li">nichtlinear</td><td>klar erkennbarer Bogen oder Kurve</td></tr>
     </tbody>
   </table>
 
@@ -582,42 +600,42 @@ G4_2_FORMELAUSZUG = '''  <h2>Klassieren bei stetigen Daten</h2>
 
 G4_2_TESTE = '''  <h2>Aufgaben</h2>
 
-  <ol style="margin:2mm 0 0 6mm;line-height:1.7">
+  <ol style="margin:2mm 0 0 6mm;line-height:1.9">
     <li>Welches Diagramm passt am besten zu einem Datensatz von n = 12 Lieblingsfächern? Begründe.</li>
-    <li>Welches Diagramm passt zu n = 200 Körpergrössen?</li>
-    <li>Welches Diagramm passt, wenn du gleichzeitig Lernzeit (Stunden) und Prüfungsnote (Punkte) für n = 30 Lernende vergleichen willst?</li>
+    <li>Bestimme die fünf Kennzahlen für den Boxplot der acht Werte 3, 9, 4, 7, 12, 5, 8, 6.</li>
+    <li>Welches Diagramm passt, wenn du wissen willst, ob bei n = 30 Lernenden die Lernzeit (in Stunden) und die Punktzahl in der Prüfung zusammenhängen?</li>
     <li>Bei einem Histogramm berühren sich die Säulen. Warum?</li>
     <li>Eine Stichprobe hat n = 64 Werte. Wie viele Klassen empfiehlt die Faustregel?</li>
     <li>Werte zwischen 12.0 und 27.0; Anzahl Klassen 5. Wie gross ist die Klassenbreite?</li>
-    <li>Ein Histogramm hat einen langen Schwanz nach rechts. Welche Form? Was bedeutet das für Mittelwert vs. Median?</li>
-    <li>Ein Boxplot zeigt: Median näher am Q3 als am Q1. Welche Form?</li>
-    <li>Im Boxplot ist die Box deutlich kleiner als die Whisker. Was bedeutet das?</li>
+    <li>Ein Histogramm hat einen langen Schwanz nach rechts. Wie heisst diese Form? Welcher Wert ist in der Regel grösser, der Mittelwert oder der Median?</li>
+    <li>In einem Boxplot liegt der Median näher bei \\(Q_3\\) als bei \\(Q_1\\), und der untere Whisker ist länger als der obere. Welche Form hat die Verteilung?</li>
+    <li>In einem Boxplot ist die Box viel kürzer als die beiden Whisker. Was bedeutet das?</li>
     <li>Ein Streudiagramm zeigt Punkte, die wie eine fallende Gerade liegen. Welcher Zusammenhang?</li>
-    <li>„Eisverkauf und Sonnenbrandfälle korrelieren stark — also verursacht Eis essen Sonnenbrand." Was ist der Denkfehler?</li>
-    <li>Klassiere als Diagrammtyp: a) Anzahl Geschwister bei n = 25 Schülerinnen, b) Geburtsmonat bei n = 25 Schülerinnen, c) Wartezeit am Bankschalter bei n = 200 Kunden.</li>
-    <li>Bei einer kategorialen Erhebung mit 12 Kategorien — Kuchendiagramm gut oder schlecht? Begründe.</li>
+    <li>„Je mehr Feuerwehrleute bei einem Brand im Einsatz sind, desto grösser ist der Schaden. Also verursachen Feuerwehrleute Schaden." Was ist der Denkfehler?</li>
+    <li>Welches Diagramm passt? a) Anzahl Geschwister von 25 Lernenden, b) Geburtsmonat von 25 Lernenden, c) Wartezeit von 200 Personen am Bankschalter.</li>
+    <li>40 von 250 Personen kommen mit dem Velo zur Arbeit. Wie gross ist der Winkel dieses Sektors im Kuchendiagramm?</li>
     <li>Was ist der Unterschied zwischen <em>univariat</em> und <em>bivariat</em>?</li>
     <li>Ein Histogramm hat zwei deutliche Gipfel. Wie heisst das? Was kann das bedeuten?</li>
   </ol>
 
-  <h2 style="margin-top:6mm">Lösungen</h2>
+  <h2 class="neue-seite" style="margin-top:0">Lösungen</h2>
 
   <ol style="margin:2mm 0 0 6mm;line-height:1.7">
-    <li><strong>Kuchen- oder Balkendiagramm</strong> — kategoriales Merkmal, kleine Anzahl Werte.</li>
-    <li><strong>Histogramm</strong> — stetiges Merkmal, viele Werte → klassieren und als Säulen darstellen.</li>
-    <li><strong>Streudiagramm</strong> — bivariate Daten (zwei Werte pro Objekt). Lernzeit auf x-Achse, Note auf y-Achse.</li>
+    <li><strong>Kuchen- oder Balkendiagramm</strong> — kategoriales Merkmal. Bei vielen verschiedenen Fächern ist das Balkendiagramm besser lesbar.</li>
+    <li>Geordnet: 3, 4, 5, 6, 7, 8, 9, 12. Minimum <strong>3</strong>, \\(Q_1 = (4 + 5)/2 = 4.5\\), Median \\((6 + 7)/2 = 6.5\\), \\(Q_3 = (8 + 9)/2 = 8.5\\), Maximum <strong>12</strong>.</li>
+    <li><strong>Streudiagramm</strong> — bivariate Daten (zwei Werte pro Objekt). Lernzeit auf der x-Achse, Punktzahl auf der y-Achse.</li>
     <li>Weil die Daten <em>stetig</em> sind und der Wertebereich lückenlos ist. Lücken zwischen den Säulen würden suggerieren, dass es Werte „dazwischen" nicht gibt — falsch.</li>
     <li>\\(\\sqrt{64} = 8\\) Klassen.</li>
     <li>Klassenbreite = (27.0 − 12.0) / 5 = 15.0 / 5 = <strong>3.0</strong>.</li>
-    <li><strong>Rechtsschief</strong>. Der Mittelwert wird vom langen Schwanz nach rechts gezogen → Mittelwert &gt; Median.</li>
-    <li><strong>Linksschief</strong>. Wenn der Median näher am Q3 (oberes Quartil) liegt, ist der untere Bereich der Verteilung weiter gestreut — Schwanz nach links.</li>
-    <li>Die mittleren 50 % der Werte (= Boxbreite, Quartilsdifferenz) liegen eng beieinander, aber Minimum und Maximum sind weit entfernt — die Verteilung hat einige Ausreisser oder lange Ränder.</li>
+    <li><strong>Rechtsschief</strong>. Die wenigen hohen Werte ziehen den Mittelwert nach oben. Er ist in der Regel grösser als der Median.</li>
+    <li><strong>Linksschief</strong>. Die Werte unterhalb des Medians liegen weiter auseinander als die oberhalb, der Schwanz läuft nach links aus.</li>
+    <li>Die mittleren 50 % der Werte (= Boxbreite, Quartilsdifferenz) liegen eng beieinander. Das unterste und das oberste Viertel der Werte streuen viel stärker, vielleicht gibt es Ausreisser.</li>
     <li><strong>Negativer Zusammenhang</strong>: x↑ → y↓.</li>
-    <li>Korrelation beweist keine Kausalität. Beide Grössen werden durch eine <strong>dritte Variable</strong> gesteuert: hohe Sonneneinstrahlung führt sowohl zu mehr Eisverkauf als auch zu mehr Sonnenbränden. Die Sonne ist der gemeinsame Verursacher.</li>
-    <li>a) <strong>Balkendiagramm</strong> (diskret, mit Lücken)  b) <strong>Balken- oder Kuchendiagramm</strong> (kategorial, 12 Kategorien — Balken besser)  c) <strong>Histogramm</strong> (stetig, n gross genug zum Klassieren).</li>
-    <li><strong>Schlecht</strong>. 12 Kategorien sind zu viele für ein Kuchendiagramm — die Sektoren werden zu klein und die Beschriftung unleserlich. Ein <strong>Balkendiagramm</strong> ist besser.</li>
+    <li>Ein Zusammenhang ist noch keine Ursache. Dahinter steckt eine <strong>dritte Grösse</strong>, die Grösse des Brandes: Ein grosser Brand richtet mehr Schaden an und braucht mehr Feuerwehrleute.</li>
+    <li>a) <strong>Balkendiagramm</strong> (diskret, mit Lücken)  b) <strong>Balkendiagramm</strong> (kategorial, 12 Kategorien sind zu viele für ein Kuchendiagramm)  c) <strong>Histogramm</strong> (stetig, n gross genug zum Klassieren).</li>
+    <li>\\(\\tfrac{40}{250} = 0.16 = 16\\,\\%\\), Winkel \\(0.16 \\cdot 360° = 57.6°\\).</li>
     <li><strong>univariat</strong>: ein Wert pro Objekt (z.B. nur Körpergrösse). <strong>bivariat</strong>: zwei Werte pro Objekt (z.B. Körpergrösse <em>und</em> Schuhgrösse).</li>
-    <li><strong>Bimodal</strong>. Häufig ein Hinweis auf zwei <em>Untergruppen</em> in den Daten — z.B. Körpergrössen einer Mischung aus Männern und Frauen, oder Reaktionszeiten von Geübten und Anfängerinnen.</li>
+    <li><strong>Bimodal</strong>. Häufig ein Hinweis auf zwei <em>Untergruppen</em> in den Daten — z.B. Körpergrössen von Kindern und Erwachsenen oder Reaktionszeiten von Geübten und Ungeübten.</li>
   </ol>
 '''
 
@@ -625,132 +643,383 @@ G4_2_AUFGABEN = '''  <h2>Aufgaben</h2>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 1 — Histogramm konstruieren</div>
-    <p>Eine Klasse misst die Körpergrössen (in cm) von 25 Schülerinnen:</p>
+    <p>Körpergrössen (in cm) von 25 Lernenden, bereits geordnet:</p>
     <p style="font-family:var(--mono);font-size:0.92rem">158, 162, 165, 167, 168, 169, 170, 170, 171, 171, 172, 173, 173, 174, 175, 176, 177, 178, 179, 180, 182, 183, 185, 187, 189</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
       <li>Wie viele Klassen empfiehlt die Faustregel?</li>
       <li>Bestimme Klassenbreite und Klassengrenzen.</li>
-      <li>Berechne die Klassenhäufigkeiten.</li>
+      <li>Bestimme die Klassenhäufigkeiten und zeichne das Histogramm.</li>
       <li>Charakterisiere die Verteilung (symmetrisch, schief, unimodal, bimodal).</li>
     </ol>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 2 — Diagrammwahl rechtfertigen</div>
-    <p>Für jeden der folgenden Datensätze: nenne den passenden Diagrammtyp und begründe.</p>
+    <div class="block-titel">🟠 Aufgabe 2 — Aussagen zu einem Datensatz beurteilen</div>
+    <p>Ein Betrieb fragt 240 Angestellte, wie zufrieden sie mit der Kantine sind: sehr zufrieden 66, zufrieden 102, teils-teils 42, unzufrieden 30. Wahr oder falsch? Begründe.</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Lieblingsmusikrichtung von n = 30 Personen (5 Kategorien).</li>
-      <li>Wartezeiten in Minuten an einer Kasse, n = 80.</li>
-      <li>Anzahl Geschwister bei n = 22 Schülerinnen.</li>
-      <li>Lernzeit (Stunden) und Punkte in der Prüfung von n = 40 Lernenden.</li>
+      <li>Ein Balkendiagramm passt zu diesen Daten.</li>
+      <li>Ein Boxplot passt zu diesen Daten.</li>
+      <li>Im Kuchendiagramm ist der Sektor «zufrieden» grösser als 150°.</li>
+      <li>Aus der Tabelle lässt sich der Mittelwert der Zufriedenheit berechnen.</li>
+      <li>Mindestens 70 % sind zufrieden oder sehr zufrieden.</li>
     </ol>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 3 — Boxplot lesen</div>
-    <p>Ein Boxplot von Prüfungsergebnissen zeigt: min = 2.5, Q1 = 4.0, Median = 4.8, Q3 = 5.2, max = 5.7.</p>
-    <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Welche Form hat die Verteilung? Begründe.</li>
-      <li>Wie gross ist die Quartilsdifferenz?</li>
-      <li>Wo liegen die mittleren 50 % der Werte?</li>
-      <li>Schätze: Mittelwert grösser oder kleiner als Median? Warum?</li>
-    </ol>
-  </div>
-
-  <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 4 — Streudiagramm interpretieren</div>
-    <p>Ein Streudiagramm zeigt für 50 Lernende: x = Lernzeit (Stunden), y = Prüfungspunkte. Die Punkte liegen näherungsweise auf einer steigenden Geraden, mit einigen Ausnahmen.</p>
-    <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Welcher Zusammenhang liegt vor?</li>
-      <li>Bedeutet das, dass „mehr Lernen" automatisch zu „mehr Punkten" führt? Diskutiere.</li>
-      <li>Warum sind „Ausnahmen" (Punkte abseits der Geraden) zu erwarten?</li>
-    </ol>
-  </div>
-
-  <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 5 — Diagramm-Kritik</div>
-    <p>Eine Zeitung zeigt ein Kuchendiagramm der Wahlergebnisse mit 11 Parteien. Der grösste Sektor hat 28 %, der kleinste 0.3 %. Diskutiere zwei konkrete Probleme dieser Darstellung und schlage eine bessere Alternative vor.</p>
-  </div>
-
-  <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 6 — Verteilungsform aus Kontext erraten</div>
+    <div class="block-titel">🟠 Aufgabe 3 — Verteilungsform aus Kontext erraten</div>
     <p>Welche Verteilungsform erwartest du für die folgenden Erhebungen? Begründe in einem Satz.</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Vermögen aller Bewohner einer Stadt.</li>
-      <li>Körpergrösse einer Schulklasse mit gemischten Geschlechtern.</li>
-      <li>Zeit, die Studierende für die gleiche Klausur brauchen.</li>
+      <li>Vermögen aller Bewohnerinnen und Bewohner einer Stadt.</li>
+      <li>Körpergrösse aller Personen an einem Elternabend, an dem auch die Erstklässler dabei sind.</li>
+      <li>Masse von 500 Brötchen aus derselben Backmaschine.</li>
       <li>Augenfarbe in einer Klasse.</li>
     </ol>
   </div>
 
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 Aufgabe 4 — Histogramme und Boxplots zuordnen</div>
+    <p>Die drei Histogramme zeigen die Häufigkeiten der Wartezeiten von je 20 Personen an drei Schaltern. Drei der vier Boxplots gehören dazu.</p>
+    <svg viewBox="0 0 640 160" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Histogramme mit sechs Klassen der Breite 2 von 0 bis 12 Minuten. A: 1, 3, 6, 6, 3, 1. B: 7, 2, 1, 1, 2, 7. C: 7, 6, 3, 2, 1, 1" style="display:block;max-width:165mm;width:100%;height:auto;margin:2mm 0">
+      <rect x="34" y="109" width="28" height="11" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="62" y="87" width="28" height="33" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="90" y="54" width="28" height="66" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="118" y="54" width="28" height="66" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="146" y="87" width="28" height="33" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="174" y="109" width="28" height="11" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <line x1="34" y1="120" x2="202" y2="120" stroke="#1f2937" stroke-width="1.5"/>
+      <line x1="34" y1="120" x2="34" y2="44" stroke="#1f2937" stroke-width="1.5"/>
+      <line x1="30" y1="120" x2="34" y2="120" stroke="#1f2937" stroke-width="1"/>
+      <text x="26" y="123.85" font-size="11" text-anchor="end">0</text>
+      <line x1="30" y1="98" x2="34" y2="98" stroke="#1f2937" stroke-width="1"/>
+      <text x="26" y="101.85" font-size="11" text-anchor="end">2</text>
+      <line x1="30" y1="76" x2="34" y2="76" stroke="#1f2937" stroke-width="1"/>
+      <text x="26" y="79.85" font-size="11" text-anchor="end">4</text>
+      <line x1="30" y1="54" x2="34" y2="54" stroke="#1f2937" stroke-width="1"/>
+      <text x="26" y="57.85" font-size="11" text-anchor="end">6</text>
+      <line x1="34" y1="120" x2="34" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="34" y="138" font-size="11" text-anchor="middle">0</text>
+      <line x1="62" y1="120" x2="62" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="62" y="138" font-size="11" text-anchor="middle">2</text>
+      <line x1="90" y1="120" x2="90" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="90" y="138" font-size="11" text-anchor="middle">4</text>
+      <line x1="118" y1="120" x2="118" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="118" y="138" font-size="11" text-anchor="middle">6</text>
+      <line x1="146" y1="120" x2="146" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="146" y="138" font-size="11" text-anchor="middle">8</text>
+      <line x1="174" y1="120" x2="174" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="174" y="138" font-size="11" text-anchor="middle">10</text>
+      <line x1="202" y1="120" x2="202" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="202" y="138" font-size="11" text-anchor="middle">12</text>
+      <text x="118" y="154" font-size="11" text-anchor="middle">Zeit [min]</text>
+      <text x="118" y="22" font-size="14" font-weight="700" text-anchor="middle">A</text>
+      <rect x="244" y="43" width="28" height="77" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="272" y="98" width="28" height="22" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="300" y="109" width="28" height="11" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="328" y="109" width="28" height="11" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="356" y="98" width="28" height="22" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="384" y="43" width="28" height="77" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <line x1="244" y1="120" x2="412" y2="120" stroke="#1f2937" stroke-width="1.5"/>
+      <line x1="244" y1="120" x2="244" y2="33" stroke="#1f2937" stroke-width="1.5"/>
+      <line x1="240" y1="120" x2="244" y2="120" stroke="#1f2937" stroke-width="1"/>
+      <text x="236" y="123.85" font-size="11" text-anchor="end">0</text>
+      <line x1="240" y1="98" x2="244" y2="98" stroke="#1f2937" stroke-width="1"/>
+      <text x="236" y="101.85" font-size="11" text-anchor="end">2</text>
+      <line x1="240" y1="76" x2="244" y2="76" stroke="#1f2937" stroke-width="1"/>
+      <text x="236" y="79.85" font-size="11" text-anchor="end">4</text>
+      <line x1="240" y1="54" x2="244" y2="54" stroke="#1f2937" stroke-width="1"/>
+      <text x="236" y="57.85" font-size="11" text-anchor="end">6</text>
+      <line x1="244" y1="120" x2="244" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="244" y="138" font-size="11" text-anchor="middle">0</text>
+      <line x1="272" y1="120" x2="272" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="272" y="138" font-size="11" text-anchor="middle">2</text>
+      <line x1="300" y1="120" x2="300" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="300" y="138" font-size="11" text-anchor="middle">4</text>
+      <line x1="328" y1="120" x2="328" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="328" y="138" font-size="11" text-anchor="middle">6</text>
+      <line x1="356" y1="120" x2="356" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="356" y="138" font-size="11" text-anchor="middle">8</text>
+      <line x1="384" y1="120" x2="384" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="384" y="138" font-size="11" text-anchor="middle">10</text>
+      <line x1="412" y1="120" x2="412" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="412" y="138" font-size="11" text-anchor="middle">12</text>
+      <text x="328" y="154" font-size="11" text-anchor="middle">Zeit [min]</text>
+      <text x="328" y="22" font-size="14" font-weight="700" text-anchor="middle">B</text>
+      <rect x="454" y="43" width="28" height="77" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="482" y="54" width="28" height="66" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="510" y="87" width="28" height="33" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="538" y="98" width="28" height="22" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="566" y="109" width="28" height="11" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <rect x="594" y="109" width="28" height="11" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+      <line x1="454" y1="120" x2="622" y2="120" stroke="#1f2937" stroke-width="1.5"/>
+      <line x1="454" y1="120" x2="454" y2="33" stroke="#1f2937" stroke-width="1.5"/>
+      <line x1="450" y1="120" x2="454" y2="120" stroke="#1f2937" stroke-width="1"/>
+      <text x="446" y="123.85" font-size="11" text-anchor="end">0</text>
+      <line x1="450" y1="98" x2="454" y2="98" stroke="#1f2937" stroke-width="1"/>
+      <text x="446" y="101.85" font-size="11" text-anchor="end">2</text>
+      <line x1="450" y1="76" x2="454" y2="76" stroke="#1f2937" stroke-width="1"/>
+      <text x="446" y="79.85" font-size="11" text-anchor="end">4</text>
+      <line x1="450" y1="54" x2="454" y2="54" stroke="#1f2937" stroke-width="1"/>
+      <text x="446" y="57.85" font-size="11" text-anchor="end">6</text>
+      <line x1="454" y1="120" x2="454" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="454" y="138" font-size="11" text-anchor="middle">0</text>
+      <line x1="482" y1="120" x2="482" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="482" y="138" font-size="11" text-anchor="middle">2</text>
+      <line x1="510" y1="120" x2="510" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="510" y="138" font-size="11" text-anchor="middle">4</text>
+      <line x1="538" y1="120" x2="538" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="538" y="138" font-size="11" text-anchor="middle">6</text>
+      <line x1="566" y1="120" x2="566" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="566" y="138" font-size="11" text-anchor="middle">8</text>
+      <line x1="594" y1="120" x2="594" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="594" y="138" font-size="11" text-anchor="middle">10</text>
+      <line x1="622" y1="120" x2="622" y2="125" stroke="#1f2937" stroke-width="1"/>
+      <text x="622" y="138" font-size="11" text-anchor="middle">12</text>
+      <text x="538" y="154" font-size="11" text-anchor="middle">Zeit [min]</text>
+      <text x="538" y="22" font-size="14" font-weight="700" text-anchor="middle">C</text>
+    </svg>
+    <svg viewBox="0 0 600 198" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vier Boxplots. 1: 1, 6.5, 9, 10.5, 11.5. 2: 0.5, 1.5, 3, 5.5, 11. 3: 1, 4.5, 6, 7.5, 11. 4: 0.5, 1.5, 6, 10.5, 11.5" style="display:block;max-width:130mm;width:100%;height:auto;margin:2mm 0">
+      <line x1="568" y1="2" x2="568" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="524" y1="2" x2="524" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="480" y1="2" x2="480" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="436" y1="2" x2="436" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="392" y1="2" x2="392" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="348" y1="2" x2="348" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="304" y1="2" x2="304" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="260" y1="2" x2="260" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="216" y1="2" x2="216" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="172" y1="2" x2="172" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="128" y1="2" x2="128" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="84" y1="2" x2="84" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <line x1="40" y1="2" x2="40" y2="154" stroke="#d6d3cb" stroke-width="0.8"/>
+      <text x="8" y="26" font-size="14" font-weight="700">1</text>
+      <line x1="84" y1="9" x2="84" y2="33" stroke="#1f2937" stroke-width="2"/>
+      <line x1="546" y1="9" x2="546" y2="33" stroke="#1f2937" stroke-width="2"/>
+      <line x1="84" y1="21" x2="326" y2="21" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="502" y1="21" x2="546" y2="21" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <rect x="326" y="8" width="176" height="26" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+      <line x1="436" y1="8" x2="436" y2="34" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="8" y="62" font-size="14" font-weight="700">2</text>
+      <line x1="62" y1="45" x2="62" y2="69" stroke="#1f2937" stroke-width="2"/>
+      <line x1="524" y1="45" x2="524" y2="69" stroke="#1f2937" stroke-width="2"/>
+      <line x1="62" y1="57" x2="106" y2="57" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="282" y1="57" x2="524" y2="57" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <rect x="106" y="44" width="176" height="26" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+      <line x1="172" y1="44" x2="172" y2="70" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="8" y="98" font-size="14" font-weight="700">3</text>
+      <line x1="84" y1="81" x2="84" y2="105" stroke="#1f2937" stroke-width="2"/>
+      <line x1="524" y1="81" x2="524" y2="105" stroke="#1f2937" stroke-width="2"/>
+      <line x1="84" y1="93" x2="238" y2="93" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="370" y1="93" x2="524" y2="93" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <rect x="238" y="80" width="132" height="26" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+      <line x1="304" y1="80" x2="304" y2="106" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="8" y="134" font-size="14" font-weight="700">4</text>
+      <line x1="62" y1="117" x2="62" y2="141" stroke="#1f2937" stroke-width="2"/>
+      <line x1="546" y1="117" x2="546" y2="141" stroke="#1f2937" stroke-width="2"/>
+      <line x1="62" y1="129" x2="106" y2="129" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <line x1="502" y1="129" x2="546" y2="129" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <rect x="106" y="116" width="396" height="26" fill="#dbeafe" stroke="#3b82f6" stroke-width="2"/>
+      <line x1="304" y1="116" x2="304" y2="142" stroke="#1d4ed8" stroke-width="3"/>
+      <line x1="40" y1="154" x2="568" y2="154" stroke="#1f2937" stroke-width="1.5"/>
+      <line x1="40" y1="154" x2="40" y2="164" stroke="#1f2937" stroke-width="1"/>
+      <text x="40" y="178" font-size="12" text-anchor="middle">0</text>
+      <line x1="84" y1="154" x2="84" y2="161" stroke="#1f2937" stroke-width="1"/>
+      <line x1="128" y1="154" x2="128" y2="164" stroke="#1f2937" stroke-width="1"/>
+      <text x="128" y="178" font-size="12" text-anchor="middle">2</text>
+      <line x1="172" y1="154" x2="172" y2="161" stroke="#1f2937" stroke-width="1"/>
+      <line x1="216" y1="154" x2="216" y2="164" stroke="#1f2937" stroke-width="1"/>
+      <text x="216" y="178" font-size="12" text-anchor="middle">4</text>
+      <line x1="260" y1="154" x2="260" y2="161" stroke="#1f2937" stroke-width="1"/>
+      <line x1="304" y1="154" x2="304" y2="164" stroke="#1f2937" stroke-width="1"/>
+      <text x="304" y="178" font-size="12" text-anchor="middle">6</text>
+      <line x1="348" y1="154" x2="348" y2="161" stroke="#1f2937" stroke-width="1"/>
+      <line x1="392" y1="154" x2="392" y2="164" stroke="#1f2937" stroke-width="1"/>
+      <text x="392" y="178" font-size="12" text-anchor="middle">8</text>
+      <line x1="436" y1="154" x2="436" y2="161" stroke="#1f2937" stroke-width="1"/>
+      <line x1="480" y1="154" x2="480" y2="164" stroke="#1f2937" stroke-width="1"/>
+      <text x="480" y="178" font-size="12" text-anchor="middle">10</text>
+      <line x1="524" y1="154" x2="524" y2="161" stroke="#1f2937" stroke-width="1"/>
+      <line x1="568" y1="154" x2="568" y2="164" stroke="#1f2937" stroke-width="1"/>
+      <text x="568" y="178" font-size="12" text-anchor="middle">12</text>
+      <text x="304" y="196" font-size="12" text-anchor="middle">Zeit [min]</text>
+    </svg>
+    <ol type="a" style="margin:2mm 0 0 6mm">
+      <li>Ordne jedem Histogramm einen Boxplot zu und begründe.</li>
+      <li>Welche Form hat die Verteilung zum Boxplot, der übrig bleibt? Skizziere ein passendes Histogramm.</li>
+      <li>Was sieht man im Histogramm B, aber nicht im zugehörigen Boxplot?</li>
+    </ol>
+  </div>
 
-  <h2 style="margin-top:6mm">Lösungen</h2>
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 Aufgabe 5 — Streudiagramm zeichnen und deuten</div>
+    <p>In einem Haus wurden an neun Tagen die mittlere Aussentemperatur und die Heizenergie notiert:</p>
+    <table class="ftb-tabelle">
+      <tbody>
+        <tr><td class="li">Temperatur [°C]</td><td>−4</td><td>−1</td><td>2</td><td>4</td><td>5</td><td>6</td><td>9</td><td>11</td><td>14</td></tr>
+        <tr><td class="li">Heizenergie [kWh]</td><td>62</td><td>55</td><td>48</td><td>46</td><td>12</td><td>37</td><td>30</td><td>24</td><td>15</td></tr>
+      </tbody>
+    </table>
+    <ol type="a" style="margin:2mm 0 0 6mm">
+      <li>Zeichne das Streudiagramm mit der Temperatur auf der x-Achse.</li>
+      <li>Beschreibe den Zusammenhang in einem Satz und nenne das Fachwort.</li>
+      <li>Welcher Tag passt nicht zur Punktwolke? Nenne einen möglichen Grund.</li>
+      <li>An Tagen mit viel Heizenergie wird im Dorf auch mehr Fondue gekauft. Verursacht das Heizen den Fonduekauf?</li>
+    </ol>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 Aufgabe 6 — Diagramm-Kritik</div>
+    <p>Eine Zeitung zeigt ein Kuchendiagramm der Wahlergebnisse mit 11 Parteien. Der grösste Sektor hat 28 %, der kleinste 0.3 %.</p>
+    <ol type="a" style="margin:2mm 0 0 6mm">
+      <li>Berechne die Winkel dieser beiden Sektoren.</li>
+      <li>Nenne zwei konkrete Probleme dieser Darstellung und schlage eine bessere vor.</li>
+    </ol>
+  </div>
+
+
+  <h2 class="neue-seite" style="margin-top:0">Lösungen</h2>
 
   <div class="block block-bsp">
     <div class="block-titel">🟢 Lösung 1 — Histogramm konstruieren</div>
     <ol type="a">
       <li>\\(\\sqrt{25} = 5\\) Klassen.</li>
-      <li>min = 158, max = 189, Spanne = 31. Klassenbreite \\(b = 31/5 = 6.2\\) — aufgerundet auf <strong>7 cm</strong>. Klassen: [158, 165), [165, 172), [172, 179), [179, 186), [186, 193).</li>
-      <li>Klassenhäufigkeiten:
-        <ul style="margin:1mm 0 0 5mm">
-          <li>[158, 165): 2 Werte (158, 162)</li>
-          <li>[165, 172): 8 Werte (165, 167, 168, 169, 170, 170, 171, 171)</li>
-          <li>[172, 179): 9 Werte (172, 173, 173, 174, 175, 176, 177, 178)</li>
-          <li>[179, 186): 4 Werte (179, 180, 182, 183, 185)</li>
-          <li>[186, 193): 2 Werte (187, 189)</li>
-        </ul>
+      <li>min = 158, max = 189, Spannweite 31. \\(31/5 = 6.2\\), aufgerundet auf die Klassenbreite <strong>7 cm</strong>. Klassen: [158; 165[, [165; 172[, [172; 179[, [179; 186[, [186; 193[. Andere Einteilungen sind auch möglich, zum Beispiel ab 155 mit Breite 7 oder 8.</li>
+      <li>Klassenhäufigkeiten: 2, 8, 8, 5, 2 (Kontrolle: Summe 25).
+      <svg viewBox="0 0 460 215" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Histogramm der Körpergrössen mit den Häufigkeiten 2, 8, 8, 5 und 2" style="display:block;max-width:95mm;width:100%;height:auto;margin:2mm 0">
+        <rect x="50" y="132" width="70" height="28" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="85" y="127" font-size="14" text-anchor="middle" font-weight="600">2</text>
+        <rect x="120" y="48" width="70" height="112" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="155" y="43" font-size="14" text-anchor="middle" font-weight="600">8</text>
+        <rect x="190" y="48" width="70" height="112" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="225" y="43" font-size="14" text-anchor="middle" font-weight="600">8</text>
+        <rect x="260" y="90" width="70" height="70" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="295" y="85" font-size="14" text-anchor="middle" font-weight="600">5</text>
+        <rect x="330" y="132" width="70" height="28" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="365" y="127" font-size="14" text-anchor="middle" font-weight="600">2</text>
+        <line x1="50" y1="160" x2="400" y2="160" stroke="#1f2937" stroke-width="1.5"/>
+        <line x1="50" y1="160" x2="50" y2="38" stroke="#1f2937" stroke-width="1.5"/>
+        <line x1="46" y1="160" x2="50" y2="160" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="164.9" font-size="14" text-anchor="end">0</text>
+        <line x1="46" y1="132" x2="50" y2="132" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="136.9" font-size="14" text-anchor="end">2</text>
+        <line x1="46" y1="104" x2="50" y2="104" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="108.9" font-size="14" text-anchor="end">4</text>
+        <line x1="46" y1="76" x2="50" y2="76" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="80.9" font-size="14" text-anchor="end">6</text>
+        <line x1="46" y1="48" x2="50" y2="48" stroke="#1f2937" stroke-width="1"/>
+        <text x="42" y="52.9" font-size="14" text-anchor="end">8</text>
+        <line x1="50" y1="160" x2="50" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <text x="50" y="181" font-size="14" text-anchor="middle">158</text>
+        <line x1="120" y1="160" x2="120" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <text x="120" y="181" font-size="14" text-anchor="middle">165</text>
+        <line x1="190" y1="160" x2="190" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <text x="190" y="181" font-size="14" text-anchor="middle">172</text>
+        <line x1="260" y1="160" x2="260" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <text x="260" y="181" font-size="14" text-anchor="middle">179</text>
+        <line x1="330" y1="160" x2="330" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <text x="330" y="181" font-size="14" text-anchor="middle">186</text>
+        <line x1="400" y1="160" x2="400" y2="165" stroke="#1f2937" stroke-width="1"/>
+        <text x="400" y="181" font-size="14" text-anchor="middle">193</text>
+        <text x="225" y="200" font-size="14" text-anchor="middle">Körpergrösse [cm]</text>
+        <text x="24" y="30" font-size="14">Häufigkeit</text>
+      </svg>
       </li>
-      <li><strong>Annähernd symmetrisch und unimodal</strong> mit Gipfel im Bereich 165–179 cm. Plausibel für ein Mischmaterial aus Frauen und Männern in einer Klasse.</li>
+      <li><strong>Annähernd symmetrisch und unimodal</strong> mit einem breiten Gipfel von 165 bis 179 cm.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 2 — Diagrammwahl rechtfertigen</div>
+    <div class="block-titel">🟢 Lösung 2 — Aussagen beurteilen</div>
     <ol type="a">
-      <li><strong>Kuchen- oder Balkendiagramm</strong> — kategoriales Merkmal, 5 Kategorien (Kuchen funktioniert noch gut).</li>
-      <li><strong>Histogramm</strong> — stetiges Merkmal, Wartezeiten in Klassen einteilen.</li>
-      <li><strong>Balkendiagramm</strong> mit Lücken — diskretes Merkmal, kleine Anzahl Werte.</li>
-      <li><strong>Streudiagramm</strong> — bivariate Daten, sucht Zusammenhang zwischen den beiden Grössen.</li>
+      <li><strong>Wahr.</strong> Das Merkmal ist kategorial. Die Balken stehen mit Lücken, in der Reihenfolge der Stufen.</li>
+      <li><strong>Falsch.</strong> Ein Boxplot braucht Zahlen auf einer Skala. Zwischen den Stufen gibt es keine messbaren Abstände.</li>
+      <li><strong>Wahr.</strong> \\(\\tfrac{102}{240} = 0.425\\), Winkel \\(0.425 \\cdot 360° = 153°\\).</li>
+      <li><strong>Falsch.</strong> Mit Stufen kann man nicht rechnen. Erst wenn jemand den Stufen Zahlen zuordnet, entsteht ein Mittelwert, und er hängt von dieser Zuordnung ab.</li>
+      <li><strong>Wahr.</strong> \\(\\tfrac{66 + 102}{240} = \\tfrac{168}{240} = 0.70\\), also genau 70 %.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 3 — Boxplot lesen</div>
+    <div class="block-titel">🟢 Lösung 3 — Verteilungsform</div>
     <ol type="a">
-      <li><strong>Linksschief</strong>. Der Median (4.8) liegt näher am Q3 (5.2) als am Q1 (4.0), und der untere Whisker reicht weit hinunter (bis 2.5). Der „Schwanz" der Verteilung zieht nach links.</li>
-      <li>QD = Q3 − Q1 = 5.2 − 4.0 = <strong>1.2</strong>.</li>
-      <li>Die mittleren 50 % liegen zwischen <strong>4.0 und 5.2</strong> (= Box).</li>
-      <li><strong>Mittelwert kleiner als Median</strong>. Bei linksschiefen Verteilungen zieht der lange linke Schwanz den Mittelwert nach unten.</li>
+      <li><strong>Rechtsschief</strong> — viele haben wenig, einzelne sehr viel. Das ergibt einen langen Schwanz nach rechts.</li>
+      <li><strong>Bimodal</strong> — ein Gipfel bei den Kindern, einer bei den Erwachsenen.</li>
+      <li><strong>Symmetrisch und unimodal</strong> — die Maschine trifft den Sollwert meist gut, kleine Abweichungen nach oben und unten sind etwa gleich häufig.</li>
+      <li>Keine dieser Formen — die Augenfarbe ist kategorial und hat keine Zahlenachse. Es passt ein Balken- oder Kuchendiagramm, kein Histogramm.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 4 — Streudiagramm</div>
+    <div class="block-titel">🟢 Lösung 4 — Zuordnen</div>
     <ol type="a">
-      <li><strong>Positiver linearer Zusammenhang</strong> — mehr Lernzeit korreliert mit mehr Punkten.</li>
-      <li><strong>Nein, nicht automatisch.</strong> Korrelation beweist keine Kausalität, und auch wenn ein Kausalzusammenhang plausibel ist, gibt es individuelle Unterschiede in Lernmethoden, Vorwissen, Konzentration usw.</li>
-      <li>Reale Daten enthalten immer Streuung — Tagesform, Aufgabenglück, individuelle Effizienz. Eine perfekte Gerade wäre verdächtig (zu sauber, oft auf Manipulation oder kleinen n hinweisend).</li>
+      <li><strong>A gehört zu 3:</strong> symmetrisch, viele Werte in der Mitte, darum eine kurze Box. <strong>B gehört zu 4:</strong> symmetrisch, aber viele Werte aussen, darum eine lange Box. <strong>C gehört zu 2:</strong> rechtsschief, der Median liegt links und der obere Whisker ist lang.</li>
+      <li>Übrig bleibt Boxplot 1. Er ist <strong>linksschief</strong>: Die Säulen sind rechts hoch und werden nach links immer niedriger.</li>
+      <li>Die <strong>zwei Gipfel</strong>. Der Boxplot zeigt nur fünf Kennzahlen. Er verrät nicht, dass um den Median herum fast keine Werte liegen.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 5 — Diagramm-Kritik</div>
-    <p><strong>Probleme:</strong></p>
-    <ul style="margin:2mm 0 0 6mm">
-      <li>11 Sektoren sind zu viele — kleine Anteile (0.3 %) sind im Kuchen praktisch unsichtbar.</li>
-      <li>Beschriftung wird unlesbar oder muss ins Legende ausgelagert, was den schnellen Vergleich erschwert.</li>
-      <li>Vergleiche zwischen ähnlich grossen Sektoren sind im Kuchen schwerer als im Balkendiagramm (Augen sind besser im Höhenvergleich als im Winkelvergleich).</li>
-    </ul>
-    <p><strong>Alternative:</strong> Horizontales Balkendiagramm, Parteien nach Grösse sortiert. So sind alle Werte direkt vergleichbar und auch kleine Anteile bleiben sichtbar.</p>
+    <div class="block-titel">🟢 Lösung 5 — Streudiagramm</div>
+    <ol type="a">
+      <li>Jeder Tag ist ein Punkt, zum Beispiel \\((-4 \\mid 62)\\).
+      <svg viewBox="0 0 470 254" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Streudiagramm: fallende Punktwolke von minus 4 Grad und 62 Kilowattstunden bis 14 Grad und 15 Kilowattstunden, ein Punkt bei 5 Grad und 12 Kilowattstunden liegt weit darunter" style="display:block;max-width:95mm;width:100%;height:auto;margin:2mm 0">
+        <line x1="60" y1="210" x2="460" y2="210" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="214" font-size="12" text-anchor="end">0</text>
+        <line x1="60" y1="183" x2="460" y2="183" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="187" font-size="12" text-anchor="end">10</text>
+        <line x1="60" y1="156" x2="460" y2="156" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="160" font-size="12" text-anchor="end">20</text>
+        <line x1="60" y1="129" x2="460" y2="129" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="133" font-size="12" text-anchor="end">30</text>
+        <line x1="60" y1="102" x2="460" y2="102" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="106" font-size="12" text-anchor="end">40</text>
+        <line x1="60" y1="75" x2="460" y2="75" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="79" font-size="12" text-anchor="end">50</text>
+        <line x1="60" y1="48" x2="460" y2="48" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="52" font-size="12" text-anchor="end">60</text>
+        <line x1="60" y1="21" x2="460" y2="21" stroke="#d6d3cb" stroke-width="0.8"/>
+        <text x="52" y="25" font-size="12" text-anchor="end">70</text>
+        <line x1="60" y1="210" x2="60" y2="215" stroke="#1f2937" stroke-width="1"/>
+        <text x="60" y="229" font-size="12" text-anchor="middle">−5</text>
+        <line x1="160" y1="210" x2="160" y2="215" stroke="#1f2937" stroke-width="1"/>
+        <text x="160" y="229" font-size="12" text-anchor="middle">0</text>
+        <line x1="260" y1="210" x2="260" y2="215" stroke="#1f2937" stroke-width="1"/>
+        <text x="260" y="229" font-size="12" text-anchor="middle">5</text>
+        <line x1="360" y1="210" x2="360" y2="215" stroke="#1f2937" stroke-width="1"/>
+        <text x="360" y="229" font-size="12" text-anchor="middle">10</text>
+        <line x1="460" y1="210" x2="460" y2="215" stroke="#1f2937" stroke-width="1"/>
+        <text x="460" y="229" font-size="12" text-anchor="middle">15</text>
+        <line x1="60" y1="210" x2="460" y2="210" stroke="#1f2937" stroke-width="1.5"/>
+        <line x1="60" y1="210" x2="60" y2="16" stroke="#1f2937" stroke-width="1.5"/>
+        <circle cx="80" cy="42.6" r="4" fill="#3b82f6"/>
+        <circle cx="140" cy="61.5" r="4" fill="#3b82f6"/>
+        <circle cx="200" cy="80.4" r="4" fill="#3b82f6"/>
+        <circle cx="240" cy="85.8" r="4" fill="#3b82f6"/>
+        <circle cx="260" cy="177.6" r="4" fill="#b3261e"/>
+        <circle cx="280" cy="110.1" r="4" fill="#3b82f6"/>
+        <circle cx="340" cy="129" r="4" fill="#3b82f6"/>
+        <circle cx="380" cy="145.2" r="4" fill="#3b82f6"/>
+        <circle cx="440" cy="169.5" r="4" fill="#3b82f6"/>
+        <text x="260" y="248" font-size="12" text-anchor="middle">Aussentemperatur [°C]</text>
+        <text x="16" y="110" font-size="12" text-anchor="middle" transform="rotate(-90, 16, 110)">Heizenergie [kWh]</text>
+      </svg>
+      </li>
+      <li>Je wärmer es draussen ist, desto weniger Heizenergie braucht das Haus. Es ist ein <strong>negativer Zusammenhang</strong>, die Punkte liegen fast auf einer Geraden.</li>
+      <li>Der Punkt \\((5 \\mid 12)\\). Bei etwa 5 °C wären rund 40 kWh zu erwarten. Vielleicht war niemand zu Hause und die Heizung war heruntergestellt. Das Diagramm zeigt die Abweichung, nicht den Grund.</li>
+      <li>Nein. Hinter beidem steckt eine dritte Grösse: Bei Kälte wird mehr geheizt und auch mehr Fondue gegessen. Ein Zusammenhang allein beweist keine Ursache.</li>
+    </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 6 — Verteilungsform</div>
+    <div class="block-titel">🟢 Lösung 6 — Diagramm-Kritik</div>
     <ol type="a">
-      <li><strong>Stark rechtsschief</strong> — wenige sehr Vermögende erzeugen einen langen Schwanz nach rechts.</li>
-      <li><strong>Bimodal</strong> — zwei Gipfel, je einer für Frauen und Männer (durchschnittlich unterschiedliche Körpergrösse).</li>
-      <li><strong>Symmetrisch und unimodal</strong> (näherungsweise normalverteilt) — die meisten brauchen mittellange Zeit, wenige sehr kurz oder sehr lang.</li>
-      <li>Keine kontinuierliche Form — kategorial. Daher Balken- oder Kuchendiagramm, nicht Histogramm.</li>
+      <li>\\(0.28 \\cdot 360° = 100.8°\\) und \\(0.003 \\cdot 360° = 1.08°\\).</li>
+      <li>Mögliche Probleme:
+        <ul style="margin:1mm 0 0 5mm">
+          <li>11 Sektoren sind zu viele. Ein Sektor von rund 1° ist praktisch unsichtbar.</li>
+          <li>Die Beschriftung hat keinen Platz. Mit einer Legende muss man elf Farben hin und her vergleichen.</li>
+          <li>Ähnlich grosse Sektoren lassen sich schlecht vergleichen. Das Auge vergleicht Längen besser als Winkel.</li>
+        </ul>
+        Besser: ein <strong>Balkendiagramm</strong>, Parteien nach Grösse geordnet. So sind alle Werte direkt vergleichbar.</li>
     </ol>
   </div>
 '''
@@ -767,8 +1036,10 @@ G4_3_HANDOUT = '''  <h2>1. Lagemasse — wo liegt die Mitte?</h2>
     <div class="block-titel">📘 Definitionen</div>
     <ul style="margin:2mm 0 0 6mm">
       <li><strong>Mittelwert</strong> \\(\\bar{x}\\) = Summe aller Werte geteilt durch ihre Anzahl: \\[\\bar{x} = \\dfrac{1}{n}\\sum_{i=1}^{n} x_i\\]</li>
-      <li><strong>Median</strong> \\(\\tilde{x}\\) = mittlerer Wert der <em>sortierten</em> Liste. Bei geradem n: Mittelwert der beiden mittleren Werte.</li>
-      <li><strong>Modus</strong> \\(\\hat{x}\\) = häufigster Wert. Funktioniert auch für kategoriale Daten.</li>
+      <li><strong>Median</strong> \\(\\tilde{x}\\) = mittlerer Wert der <em>sortierten</em> Liste. Ungerades \\(n\\): Wert an Position \\(\\frac{n+1}{2}\\). Gerades \\(n\\): Mittelwert der Werte an den Positionen \\(\\frac{n}{2}\\) und \\(\\frac{n}{2}+1\\).</li>
+      <li><strong>Modus</strong> \\(\\hat{x}\\) = häufigster Wert. Geht auch für Daten ohne Reihenfolge (nominal). Es kann mehrere Modi geben (bei zwei: <em>bimodal</em>, allgemein <em>multimodal</em>). Kommt jeder Wert gleich oft vor, gibt es keinen Modus.</li>
+      <li><strong>Häufigkeitstabelle:</strong> Jeder Wert zählt so oft, wie er vorkommt. Summe = Wert mal Anzahl, geteilt durch die Anzahl aller Werte \\(n\\).</li>
+      <li><strong>Fehlender Wert:</strong> Mittelwert mal Anzahl = Summe. Davon die bekannten Werte abziehen.</li>
     </ul>
   </div>
 
@@ -778,8 +1049,9 @@ G4_3_HANDOUT = '''  <h2>1. Lagemasse — wo liegt die Mitte?</h2>
     <tbody>
       <tr><td class="li">Symmetrische Verteilung, keine Ausreisser</td><td>Mittelwert</td></tr>
       <tr><td class="li">Schiefe Verteilung oder Ausreisser</td><td>Median</td></tr>
-      <tr><td class="li">Kategoriale Daten</td><td>Modus</td></tr>
-      <tr><td class="li">Vergleich zweier Stichproben</td><td>Median (robust)</td></tr>
+      <tr><td class="li">Gefragt ist eine Summe (Jahresbedarf, Gesamtkosten)</td><td>Mittelwert</td></tr>
+      <tr><td class="li">Kategorien ohne Reihenfolge; Frage nach dem häufigsten Wert</td><td>Modus</td></tr>
+      <tr><td class="li">Kategorien mit Reihenfolge (schlecht, genügend, gut)</td><td>Median oder Modus</td></tr>
     </tbody>
   </table>
 
@@ -789,15 +1061,17 @@ G4_3_HANDOUT = '''  <h2>1. Lagemasse — wo liegt die Mitte?</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Definitionen</div>
     <ul style="margin:2mm 0 0 6mm">
-      <li><strong>Standardabweichung</strong> \\(s\\) = mittlere Abweichung vom Mittelwert: \\[s = \\sqrt{\\dfrac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\] (Quadratwurzel der <em>Varianz</em> \\(s^2\\)).</li>
-      <li><strong>Quartile</strong> \\(Q_1\\), \\(Q_2 = \\tilde{x}\\), \\(Q_3\\) teilen die sortierte Liste in vier gleich grosse Teile.</li>
+      <li><strong>Spannweite</strong> \\(R = x_{\\max} - x_{\\min}\\). Hängt nur von den zwei Randwerten ab.</li>
+      <li><strong>Standardabweichung</strong> \\(s\\) = typische Abweichung vom Mittelwert: \\[s = \\sqrt{\\dfrac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2}\\] (Quadratwurzel der <em>Varianz</em> \\(s^2\\)).</li>
+      <li><strong>Quartile</strong> \\(Q_1\\), \\(Q_2 = \\tilde{x}\\), \\(Q_3\\) teilen die sortierte Liste in vier Teile mit je rund einem Viertel der Werte. \\(Q_1\\) ist der Median der unteren Hälfte, \\(Q_3\\) der Median der oberen Hälfte. Bei ungeradem \\(n\\) gehört der Median zu keiner Hälfte.</li>
       <li><strong>Quartilsdifferenz</strong> \\(\\text{QD} = Q_3 - Q_1\\) — Breite der mittleren 50 % der Daten (= Boxbreite im Boxplot).</li>
+      <li><strong>Faustregel für Ausreisser:</strong> Ein Wert gilt als Ausreisser, wenn er unter \\(Q_1 - 1.5 \\cdot \\text{QD}\\) oder über \\(Q_3 + 1.5 \\cdot \\text{QD}\\) liegt.</li>
     </ul>
   </div>
 
   <div class="block block-tipp">
-    <div class="block-titel">💡 Warum n − 1 (statt n) bei der Standardabweichung?</div>
-    <p>Bei einer <em>Stichprobe</em> liefert die Division durch \\(n-1\\) eine bessere Schätzung der wahren Streuung in der Grundgesamtheit. Das ist die in Tabellenkalkulationen übliche Konvention (Funktion <code>STABW.S</code> bzw. <code>STDEV.S</code>).</p>
+    <div class="block-titel"><span>💡 Warum \\(n-1\\) statt \\(n\\) bei der Standardabweichung?</span></div>
+    <p>Bei einer <em>Stichprobe</em> liefert die Division durch \\(n-1\\) eine bessere Schätzung der wahren Streuung in der Grundgesamtheit. So rechnen wir hier immer (Funktion <code>STABW.S</code>). Bei einer Vollerhebung teilt man durch \\(n\\) (<code>STABW.N</code>).</p>
   </div>
 
 
@@ -824,12 +1098,13 @@ G4_3_HANDOUT = '''  <h2>1. Lagemasse — wo liegt die Mitte?</h2>
     <ul style="margin:2mm 0 0 6mm">
       <li><strong>Median</strong> — robust. Verschieben einzelner Werte ändert die Mitte der sortierten Liste kaum.</li>
       <li><strong>Mittelwert</strong> — nicht robust. Jeder Wert geht mit voller Stärke in die Summe ein.</li>
+      <li>Streumasse: Die <strong>Quartilsdifferenz</strong> ist robust, <strong>Standardabweichung</strong> und <strong>Spannweite</strong> sind es nicht.</li>
     </ul>
   </div>
 
   <div class="block block-tipp">
     <div class="block-titel">💡 Faustregel zur Lagemass-Wahl</div>
-    <p>Mittelwert und Median <em>nahe beieinander</em> → Verteilung ist annähernd symmetrisch, beide funktionieren. <em>Weit auseinander</em> → schief oder mit Ausreissern, Median bevorzugen.</p>
+    <p>Mittelwert und Median <em>weit auseinander</em>: schief, oft mit Ausreissern, Median bevorzugen. Mittelwert grösser: <strong>rechtsschief</strong>, kleiner: <strong>linksschief</strong>. <em>Nahe beieinander</em> (Unterschied bis etwa \\(0.3 \\cdot s\\)): spricht für eine annähernd symmetrische Verteilung.</p>
   </div>
 
 
@@ -848,8 +1123,29 @@ G4_3_HANDOUT = '''  <h2>1. Lagemasse — wo liegt die Mitte?</h2>
     </tbody>
   </table>
 
+  <div class="block block-tipp">
+    <div class="block-titel">💡 Whisker — zwei verbreitete Konventionen</div>
+    <p>In diesem Lehrmittel reichen die Whisker bis zum tatsächlichen Minimum bzw. Maximum.
+    In Excel, R, Matplotlib und vielen Statistik-Programmen werden die Whisker dagegen oft
+    nur bis zu den <em>Datenpunkten innerhalb 1.5·QD</em> ab Box-Rand gezogen
+    (Tukey-Konvention); Werte ausserhalb heissen <strong>Ausreisser</strong> und werden einzeln
+    als Punkte eingezeichnet. Beide Konventionen sind gebräuchlich — beim Vergleichen
+    von Boxplots immer prüfen, welche verwendet wurde.</p>
+  </div>
+
   <div class="merksatz">
     <strong>🎯 Merksatz:</strong> Eine Stichprobe ist erst dann beschrieben, wenn man <em>beide</em> Aspekte angibt: <strong>Lage</strong> (Mitte) und <strong>Streuung</strong> (Breite). Mittelwert und Standardabweichung gehen zusammen — Median und Quartilsdifferenz gehen zusammen. Die Paare nicht mischen.
+  </div>
+
+  <div class="block block-fehler">
+    <div class="block-titel">⚠ Häufige Fehlerquellen</div>
+    <ul style="margin:2mm 0 0 6mm">
+      <li><strong>\\(n\\) oder \\(n-1\\) in der Standardabweichung</strong> — <code>STABW.S</code> teilt durch \\(n-1\\) (Stichprobe), <code>STABW.N</code> durch \\(n\\) (Vollerhebung).</li>
+      <li><strong>Median ohne Sortierung</strong> — der Median ist der mittlere Wert der <em>sortierten</em> Liste. Ohne Sortieren ist der abgelesene Wert meistens falsch.</li>
+      <li><strong>Quartile von Hand und in Excel</strong> — die Rechnung von Hand (Median der Hälften) und Excels <code>QUARTILE.INKL</code> (lineare Interpolation) können unterschiedliche Werte liefern, besonders bei kleinen Stichproben.</li>
+      <li><strong>Mittelwert von Daten ohne Reihenfolge</strong> — bei Postleitzahlen oder Lieblingsfächern ist der Mittelwert sinnlos. Modus verwenden.</li>
+      <li><strong>Unmögliche Werte</strong> — Mittelwert und Median liegen zwischen dem kleinsten und dem grössten Wert. \\(s\\) ist nie negativ und nie grösser als die Spannweite. \\(s = 0\\) heisst: Alle Werte sind gleich.</li>
+    </ul>
   </div>
 '''
 
@@ -860,7 +1156,7 @@ G4_3_FORMELAUSZUG = '''  <h2>Lagemasse</h2>
       <tr><td class="li">Mittelwert</td><td>\\(\\bar{x}\\)</td><td>\\(\\bar{x} = \\dfrac{1}{n}\\sum x_i\\)</td></tr>
       <tr><td class="li">Median (n ungerade)</td><td>\\(\\tilde{x}\\)</td><td>Wert an Position \\(\\frac{n+1}{2}\\) der sortierten Liste</td></tr>
       <tr><td class="li">Median (n gerade)</td><td>\\(\\tilde{x}\\)</td><td>Mittelwert der Werte an Positionen \\(\\frac{n}{2}\\) und \\(\\frac{n}{2}+1\\)</td></tr>
-      <tr><td class="li">Modus</td><td>\\(\\hat{x}\\)</td><td>häufigster Wert</td></tr>
+      <tr><td class="li">Modus</td><td>\\(\\hat{x}\\)</td><td>häufigster Wert (mehrere Modi: <em>multimodal</em>)</td></tr>
     </tbody>
   </table>
 
@@ -868,9 +1164,12 @@ G4_3_FORMELAUSZUG = '''  <h2>Lagemasse</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Mass</th><th>Symbol</th><th>Formel</th></tr></thead>
     <tbody>
+      <tr><td class="li">Spannweite</td><td>\\(R\\)</td><td>\\(R = x_{\\max} - x_{\\min}\\)</td></tr>
       <tr><td class="li">Varianz</td><td>\\(s^2\\)</td><td>\\(s^2 = \\dfrac{1}{n-1}\\sum (x_i - \\bar{x})^2\\)</td></tr>
       <tr><td class="li">Standardabweichung</td><td>\\(s\\)</td><td>\\(s = \\sqrt{s^2}\\)</td></tr>
       <tr><td class="li">Quartilsdifferenz (IQR)</td><td>QD</td><td>\\(\\text{QD} = Q_3 - Q_1\\)</td></tr>
+      <tr><td class="li">Ausreisser (Faustregel)</td><td></td><td>unter \\(Q_1 - 1.5 \\cdot \\text{QD}\\) oder über \\(Q_3 + 1.5 \\cdot \\text{QD}\\)</td></tr>
+      <tr><td class="li">Boxplot, fünf Zahlen</td><td></td><td>\\(x_{\\min}\\), \\(Q_1\\), \\(\\tilde{x}\\), \\(Q_3\\), \\(x_{\\max}\\)</td></tr>
     </tbody>
   </table>
 
@@ -893,54 +1192,81 @@ G4_3_FORMELAUSZUG = '''  <h2>Lagemasse</h2>
     <tbody>
       <tr><td class="li">symmetrisch, ohne Ausreisser</td><td>Mittelwert \\(\\bar{x}\\)</td><td>Standardabweichung \\(s\\)</td></tr>
       <tr><td class="li">schief oder mit Ausreissern</td><td>Median \\(\\tilde{x}\\)</td><td>Quartilsdifferenz QD</td></tr>
-      <tr><td class="li">kategorial</td><td>Modus \\(\\hat{x}\\)</td><td>—</td></tr>
+      <tr><td class="li">Kategorien ohne Reihenfolge (nominal)</td><td>Modus \\(\\hat{x}\\)</td><td>—</td></tr>
     </tbody>
   </table>
 
-  <h2>Boxplot — die fünf Zahlen</h2>
-  <p>min · \\(Q_1\\) · \\(\\tilde{x}\\) · \\(Q_3\\) · max</p>
-
-  <p style="font-size:8.5pt;color:var(--tinte-2);font-style:italic;margin-top:5mm">Quelle: Anlehnung an „Formeln, Tabellen, Begriffe", Orell Füssli Lehrmittel.</p>
+  <p style="font-size:8.5pt;color:var(--tinte-2);font-style:italic;margin-top:2mm">Quelle: Anlehnung an „Formeln, Tabellen, Begriffe", Orell Füssli Lehrmittel.</p>
 '''
 
 G4_3_TESTE = '''  <h2>Aufgaben</h2>
 
-  <ol style="margin:2mm 0 0 6mm;line-height:1.7">
-    <li>Berechne den Mittelwert von 4, 7, 2, 9, 8.</li>
-    <li>Berechne den Median von 4, 7, 2, 9, 8.</li>
-    <li>Berechne den Median von 3, 5, 8, 10.</li>
-    <li>Bestimme den Modus von 2, 3, 3, 5, 7, 3, 9, 5, 5, 5.</li>
-    <li>Welches Lagemass passt zu Lieblingsfarben in einer Klasse?</li>
-    <li>Eine Stichprobe hat \\(\\bar{x} = 50\\), Median = 30. Welche Form hat die Verteilung wahrscheinlich?</li>
-    <li>Berechne die Standardabweichung von 4, 4, 4, 4, 4. Was bedeutet das Ergebnis?</li>
-    <li>Berechne die Standardabweichung von 2, 4, 6 (n = 3, also durch n − 1 = 2 teilen).</li>
-    <li>Welche Excel-Formel berechnet die Standardabweichung der Stichprobe in den Zellen B2:B100?</li>
-    <li>Sortierte Liste: 1, 2, 3, 4, 5, 6, 7, 8. Bestimme \\(Q_1\\), \\(Q_3\\) und QD.</li>
-    <li>Sortierte Liste: 10, 12, 14, 18, 22, 27, 30. Bestimme \\(Q_1\\) und \\(Q_3\\). (Hinweis: ungerades n.)</li>
-    <li>Eine Stichprobe hat \\(s = 0\\). Was bedeutet das?</li>
-    <li>In einem Betrieb verdienen alle 4500 Fr. ausser der Inhaberin (50 000 Fr.). Welches Lagemass beschreibt das „typische" Einkommen besser?</li>
-    <li>Klasse X: \\(\\bar{x} = 4.5\\), \\(s = 0.4\\). Klasse Y: \\(\\bar{x} = 4.5\\), \\(s = 1.3\\). Welche Klasse ist homogener?</li>
-    <li>Boxplot: min = 5, \\(Q_1\\) = 12, Median = 14, \\(Q_3\\) = 16, max = 22. Wie gross ist die Box, wie gross die QD?</li>
+  <ol style="margin:2mm 0 0 6mm;line-height:1.5">
+    <li class="kein-umbruch">Berechne den Mittelwert von 4, 7, 2, 9, 8.
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Berechne den Median von 4, 7, 2, 9, 8.
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Berechne den Median von 3, 5, 8, 10.
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Bestimme den Modus von 2, 3, 3, 5, 7, 3, 9, 5, 5, 5.
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Welches Lagemass passt zu Lieblingsfarben in einer Klasse? Begründe.
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Eine Stichprobe hat \\(\\bar{x} = 50\\), \\(\\tilde{x} = 30\\) und \\(s = 40\\). Welche Form hat die Verteilung wahrscheinlich?
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Wie gross ist die Standardabweichung von 4, 4, 4, 4, 4? Was bedeutet das Ergebnis?
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Berechne die Standardabweichung von 2, 4, 6 (teile durch \\(n-1\\)).
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Welche Excel-Formel berechnet die Standardabweichung der Stichprobe in den Zellen B2 bis B100?
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Sortierte Liste: 1, 2, 3, 4, 5, 6, 7, 8. Bestimme \\(Q_1\\), \\(Q_3\\) und QD.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Sortierte Liste: 10, 12, 14, 18, 22, 27, 30. Bestimme \\(Q_1\\) und \\(Q_3\\). (Hinweis: \\(n\\) ist ungerade.)
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Vier Werte sind bekannt: 5, 8, 9, 12. Der Mittelwert aller fünf Werte ist 9. Wie gross ist der fünfte Wert?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">In einem Betrieb verdienen alle 4500 CHF im Monat ausser der Inhaberin (50 000 CHF). Welches Lagemass beschreibt das typische Einkommen besser?
+      <div class="lin-mehr"><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Zwei Datenreihen: P: 3, 5, 6, 6, 10 und Q: 5, 5, 6, 7, 7. Richtig oder falsch?<br>a) Die Mittelwerte sind gleich.<br>b) Der Median von P ist grösser als der Median von Q.<br>c) Q streut weniger als P.<br>d) \\(s_Q = \\sqrt{\\frac{1+1+0+1+1}{5}}\\)
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
+    <li class="kein-umbruch">Boxplot: Minimum 5, \\(Q_1 = 12\\), Median 14, \\(Q_3 = 16\\), Maximum 21. Wie gross ist QD? Sind Minimum und Maximum nach der Faustregel Ausreisser?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+    </li>
   </ol>
 
-  <h2 style="margin-top:6mm">Lösungen</h2>
+  <h2 class="neue-seite" style="margin-top:0">Lösungen</h2>
 
   <ol style="margin:2mm 0 0 6mm;line-height:1.7">
     <li>\\(\\bar{x} = (4+7+2+9+8)/5 = 30/5 = \\mathbf{6}\\).</li>
     <li>Sortiert: 2, 4, 7, 8, 9. Mittlere Position (Position 3): \\(\\tilde{x} = \\mathbf{7}\\).</li>
-    <li>Sortiert: 3, 5, 8, 10. n gerade → Mittel der Werte an Position 2 und 3: \\(\\tilde{x} = (5+8)/2 = \\mathbf{6.5}\\).</li>
+    <li>Die Liste ist schon sortiert, \\(n\\) ist gerade → Mittel der Werte an Position 2 und 3: \\(\\tilde{x} = (5+8)/2 = \\mathbf{6.5}\\).</li>
     <li>Modus = <strong>5</strong> (kommt viermal vor, häufiger als alle anderen Werte).</li>
-    <li><strong>Modus</strong> — kategoriale Daten haben keinen Mittelwert oder Median.</li>
-    <li><strong>Rechtsschief</strong>. Mittelwert deutlich grösser als Median → langer Schwanz nach rechts (z.B. einige sehr grosse Werte ziehen den Mittelwert nach oben).</li>
-    <li>\\(s = 0\\) — alle Werte gleich, keine Streuung.</li>
-    <li>\\(\\bar{x} = (2+4+6)/3 = 4\\). Abweichungen: −2, 0, 2. Quadrate: 4, 0, 4. Summe = 8. \\(s = \\sqrt{8/(3-1)} = \\sqrt{4} = \\mathbf{2}\\).</li>
-    <li><code>=STABW.S(B2:B100)</code> bzw. englisch <code>=STDEV.S(B2:B100)</code>.</li>
-    <li>Untere Hälfte: 1, 2, 3, 4 → \\(Q_1 = (2+3)/2 = 2.5\\). Obere Hälfte: 5, 6, 7, 8 → \\(Q_3 = (6+7)/2 = 6.5\\). QD = 6.5 − 2.5 = <strong>4</strong>.</li>
-    <li>n = 7 ungerade. Median = Position 4 = 18. Untere Hälfte (ohne Median): 10, 12, 14 → \\(Q_1 = 12\\). Obere Hälfte: 22, 27, 30 → \\(Q_3 = 27\\).</li>
-    <li>Alle Werte in der Stichprobe sind gleich — die Verteilung hat keine Streuung.</li>
-    <li><strong>Median</strong> = 4 500 Fr. — der Mittelwert wäre durch die Inhaberin stark verzerrt.</li>
-    <li><strong>Klasse X</strong> ist homogener: kleinere Standardabweichung (0.4 vs. 1.3) bedeutet, die Werte liegen enger um den Mittelwert.</li>
-    <li>Box: von 12 bis 16. Boxbreite = QD = 16 − 12 = <strong>4</strong>.</li>
+    <li><strong>Modus</strong> — Farben haben keine Reihenfolge, darum gibt es weder Mittelwert noch Median.</li>
+    <li><strong>Rechtsschief</strong>. Der Mittelwert ist deutlich grösser als der Median: Einige sehr grosse Werte ziehen ihn nach oben.</li>
+    <li>\\(s = 0\\). Alle Werte sind gleich, es gibt keine Streuung.</li>
+    <li>\\(\\bar{x} = (2+4+6)/3 = 4\\). Abweichungen: −2, 0, 2. Quadrate: 4, 0, 4. Summe: 8. \\(s = \\sqrt{8/(3-1)} = \\sqrt{4} = \\mathbf{2}\\).</li>
+    <li><code>=STABW.S(B2:B100)</code>, englisch <code>=STDEV.S(B2:B100)</code>.</li>
+    <li>Untere Hälfte: 1, 2, 3, 4 → \\(Q_1 = (2+3)/2 = 2.5\\). Obere Hälfte: 5, 6, 7, 8 → \\(Q_3 = (6+7)/2 = 6.5\\). \\(\\text{QD} = 6.5 - 2.5 = \\mathbf{4}\\).</li>
+    <li>Der Median ist der Wert an Position 4, also 18. Er gehört zu keiner Hälfte. Untere Hälfte: 10, 12, 14 → \\(Q_1 = 12\\). Obere Hälfte: 22, 27, 30 → \\(Q_3 = 27\\).</li>
+    <li>Summe aller fünf Werte: \\(5 \\cdot 9 = 45\\). Bekannt: \\(5+8+9+12 = 34\\). Der fünfte Wert ist \\(45 - 34 = \\mathbf{11}\\).</li>
+    <li>Der <strong>Median</strong>: 4500 CHF. Der Mittelwert wird durch den Lohn der Inhaberin stark nach oben gezogen.</li>
+    <li>a) richtig, beide 6  b) falsch, beide Mediane sind 6  c) richtig, die Werte von Q liegen viel näher bei 6 (\\(s_P \\approx 2.55\\), \\(s_Q = 1\\))  d) falsch, geteilt wird durch \\(n - 1 = 4\\).</li>
+    <li>\\(\\text{QD} = 16 - 12 = \\mathbf{4}\\). Grenzen: \\(12 - 1.5 \\cdot 4 = 6\\) und \\(16 + 1.5 \\cdot 4 = 22\\). Das Minimum 5 liegt unter 6 und ist ein Ausreisser, das Maximum 21 nicht.</li>
   </ol>
 '''
 
@@ -950,131 +1276,188 @@ G4_3_AUFGABEN = '''  <h2>Aufgaben</h2>
     <div class="block-titel">🟠 Aufgabe 1 — Klassenarbeit auswerten</div>
     <p>20 Lernende erreichen folgende Punkte: 12, 18, 15, 14, 17, 16, 20, 14, 13, 15, 16, 18, 11, 17, 19, 14, 16, 15, 12, 18.</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Berechne Mittelwert, Median und Modus.</li>
-      <li>Bestimme \\(Q_1\\), \\(Q_3\\) und die Quartilsdifferenz.</li>
-      <li>Berechne die Standardabweichung. (Tipp: zur Erleichterung Hilfsspalten anlegen.)</li>
-      <li>Charakterisiere die Verteilung kurz.</li>
+      <li>Bestimme Mittelwert, Median und Modus.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Bestimme \\(Q_1\\), \\(Q_3\\) und die Quartilsdifferenz.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Bestimme die Standardabweichung mit dem Rechner oder der Tabellenkalkulation.
+      <div class="lin-mehr"><div class="lin"></div></div>
+      </li>
+      <li>Beschreibe die Verteilung kurz.
+      <div class="lin-mehr"><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
   <div class="block block-aufg">
     <div class="block-titel">🟠 Aufgabe 2 — Robustheit bei Ausreisser</div>
-    <p>Eine Stichprobe von n = 7 Werten ergibt: 4, 4, 5, 5, 6, 6, 7. Plötzlich wird ein 8. Wert hinzugefügt: <strong>50</strong> (Tippfehler oder Ausreisser).</p>
+    <p>Eine Stichprobe hat die 7 Werte 4, 4, 5, 5, 6, 6, 7. Ein achter Wert kommt dazu: <strong>50</strong> (Tippfehler oder Ausreisser).</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Berechne Mittelwert <em>vor</em> und <em>nach</em> dem Hinzufügen.</li>
-      <li>Berechne Median <em>vor</em> und <em>nach</em>.</li>
-      <li>Welches Lagemass ist robuster gegen den Ausreisser? Quantifiziere den Unterschied.</li>
+      <li>Berechne den Mittelwert <em>vor</em> und <em>nach</em> dem Hinzufügen.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Bestimme den Median <em>vor</em> und <em>nach</em> dem Hinzufügen.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Bestimme Spannweite und Quartilsdifferenz vor und nach dem Hinzufügen.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Welche dieser vier Masszahlen sind robust? Begründe mit deinen Zahlen.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 3 — Schwimmtraining</div>
-    <p>Eine Schwimmerin notiert ihre Zeiten über 50 m (in Sekunden) an fünf Tagen: 28.4, 28.6, 28.5, 28.9, 28.6.</p>
+    <div class="block-titel">🟠 Aufgabe 3 — Velos im Haushalt</div>
+    <p>In 25 Haushalten wurde gezählt, wie viele Velos es gibt.</p>
+    <table class="ftb-tabelle">
+      <tbody>
+        <tr><td class="li">Anzahl Velos</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+        <tr><td class="li">Anzahl Haushalte</td><td>2</td><td>3</td><td>9</td><td>10</td><td>1</td></tr>
+      </tbody>
+    </table>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Berechne Mittelwert und Standardabweichung.</li>
-      <li>Interpretiere das Ergebnis: ist die Schwimmerin konstant?</li>
-      <li>Schätze ohne Rechnung, wie sich die Standardabweichung ändert, wenn ein Tag mit 30.0 s hinzugefügt wird.</li>
+      <li>Bestimme Modus, Median und Mittelwert.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Bestimme \\(Q_1\\), \\(Q_3\\) und die Quartilsdifferenz.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Berechne die Standardabweichung.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Jemand rechnet \\(\\frac{0+1+2+3+4}{5} = 2\\) für den Mittelwert. Was ist daran falsch?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 4 — Tabellenkalkulation</div>
-    <p>In Spalte A (Zellen A2 bis A201) stehen 200 Verkaufszahlen einer Bäckerei. Schreibe Excel-/Calc-Formeln für:</p>
+    <div class="block-titel">🟠 Aufgabe 4 — Kurierfahrten</div>
+    <p>Ein Kurier fährt an fünf Tagen 42, 55, 48, 61 und 44 km.</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Mittelwert</li>
-      <li>Median</li>
-      <li>Standardabweichung der Stichprobe</li>
-      <li>Quartilsdifferenz (in einer einzigen Formel)</li>
-      <li>Anzahl Tage, an denen der Verkauf grösser war als der Median</li>
+      <li>Wie viele Kilometer muss er am sechsten Tag fahren, damit der Mittelwert aller sechs Tage 52 km ist?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Für welche Strecken am sechsten Tag ist der Median 51.5 km?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Eine Kollegin fährt an drei Tagen im Mittel 70 km. Wie gross ist der Mittelwert der acht Tage (seine fünf und ihre drei)? Warum ist er nicht 60 km?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 5 — Zwei Filialen</div>
-    <p>Bäckerei A und B notieren über 30 Tage ihre Verkaufszahlen.</p>
-    <p style="margin-top:2mm"><strong>Filiale A:</strong> \\(\\bar{x} = 320\\), Median = 318, \\(s = 22\\), QD = 30</p>
-    <p><strong>Filiale B:</strong> \\(\\bar{x} = 320\\), Median = 280, \\(s = 65\\), QD = 50</p>
+    <div class="block-titel">🟠 Aufgabe 5 — Kann das stimmen?</div>
+    <p>In Spalte A stehen die Nummern 1 bis 200, in Spalte B (B2 bis B201) die Längen von 200 Schrauben in mm. Die Auswertung der Längen zeigt:</p>
+    <table class="ftb-tabelle">
+      <tbody>
+        <tr><td class="li">kleinster Wert</td><td>49.1 mm</td><td class="li">Median</td><td>50.2 mm</td></tr>
+        <tr><td class="li">grösster Wert</td><td>51.1 mm</td><td class="li">Standardabweichung</td><td>48.0 mm</td></tr>
+        <tr><td class="li">Mittelwert</td><td>50.1 mm</td><td class="li">Quartilsdifferenz</td><td>0.4 mm</td></tr>
+      </tbody>
+    </table>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Welche Filiale hat ein konstanteres Geschäft? Begründe.</li>
-      <li>Welche Filiale hat möglicherweise einzelne Spitzentage? Begründe aus den Zahlen.</li>
-      <li>Welches Lagemass ist für Filiale B aussagekräftiger? Warum?</li>
+      <li>Welche Zahl kann nicht stimmen? Begründe ohne Rechner.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Die Formel lautet <code>=STABW.S(A2:B201)</code>. Erkläre den Fehler und schreibe die richtige Formel auf.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Schreibe die Formel für die Quartilsdifferenz auf.
+      <div class="lin-mehr"><div class="lin"></div></div>
+      </li>
+      <li>Richtig gerechnet ist die Standardabweichung 0.35 mm. In welchem Bereich um den Mittelwert liegen typische Schrauben?
+      <div class="lin-mehr"><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 Aufgabe 6 — Eigene Erhebung</div>
-    <p>Erhebe eine kleine Stichprobe (n ≥ 15) zu einem Merkmal deiner Wahl — z. B. tägliche Bildschirmzeit, Anzahl Schritte, Pulsfrequenz nach 1 Min Hampelmänner. Erstelle:</p>
+    <div class="block-titel">🟠 Aufgabe 6 — Zwei Filialen</div>
+    <p>Die Bäckereien A und B notieren an 30 Tagen, wie viele Brote sie verkaufen.</p>
+    <p style="margin-top:2mm"><strong>Filiale A:</strong> Mittelwert 320, Median 318, Standardabweichung 22, Quartilsdifferenz 30</p>
+    <p><strong>Filiale B:</strong> Mittelwert 320, Median 280, Standardabweichung 65, Quartilsdifferenz 50</p>
     <ol type="a" style="margin:2mm 0 0 6mm">
-      <li>Urliste und sortierte Liste.</li>
-      <li>Mittelwert, Median, Modus, Standardabweichung, \\(Q_1\\), \\(Q_3\\), Quartilsdifferenz.</li>
-      <li>Einen Boxplot von Hand oder mit Tabellenkalkulation.</li>
-      <li>3–5 Sätze Interpretation: Was sagen die Masszahlen? Gibt es Ausreisser? Welches Lagemass passt besser?</li>
+      <li>In welcher Filiale ist der Verkauf gleichmässiger? Begründe.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>In welcher Filiale gibt es Tage mit besonders hohem Verkauf? Begründe aus den Zahlen.
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Welches Lagemass beschreibt einen typischen Tag in Filiale B besser? Warum?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
+      <li>Wie viele Brote hat jede Filiale in den 30 Tagen verkauft? Welches Lagemass brauchst du dafür?
+      <div class="lin-mehr"><div class="lin"></div><div class="lin"></div></div>
+      </li>
     </ol>
   </div>
 
-
-  <h2 style="margin-top:6mm">Lösungen</h2>
+  <h2 class="neue-seite" style="margin-top:0">Lösungen</h2>
 
   <div class="block block-bsp">
     <div class="block-titel">🟢 Lösung 1 — Klassenarbeit</div>
     <p>Sortiert: 11, 12, 12, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 17, 17, 18, 18, 18, 19, 20.</p>
     <ol type="a">
-      <li>\\(\\bar{x} = 310/20 = \\mathbf{15.5}\\). Median = (15 + 16)/2 = <strong>15.5</strong>. Modus: 14, 15, 16, 18 kommen je 3-mal vor (mehrere Modi).</li>
-      <li>Untere Hälfte (Positionen 1–10): 11, 12, 12, 13, 14, 14, 14, 15, 15, 15. \\(Q_1 = (14+14)/2 = \\mathbf{14}\\). Obere Hälfte (Positionen 11–20): 16, 16, 16, 17, 17, 18, 18, 18, 19, 20. \\(Q_3 = (17+18)/2 = \\mathbf{17.5}\\). QD = 17.5 − 14 = <strong>3.5</strong>.</li>
-      <li>Abweichungen \\((x_i - 15.5)\\) quadriert summieren: ergibt 102. \\(s = \\sqrt{102/19} \\approx \\mathbf{2.32}\\).</li>
-      <li>Mittelwert = Median, mehrere Modi → annähernd <strong>symmetrische, leicht multimodale</strong> Verteilung. Mittlere 50 % zwischen 14 und 17.5.</li>
+      <li>\\(\\bar{x} = 310/20 = \\mathbf{15.5}\\). Median: \\((15+16)/2 = \\mathbf{15.5}\\). Modus: 14, 15, 16 und 18 kommen je dreimal vor, es gibt vier Modi.</li>
+      <li>Untere Hälfte (Positionen 1 bis 10): \\(Q_1 = (14+14)/2 = \\mathbf{14}\\). Obere Hälfte (Positionen 11 bis 20): \\(Q_3 = (17+18)/2 = \\mathbf{17.5}\\). \\(\\text{QD} = 17.5 - 14 = \\mathbf{3.5}\\).</li>
+      <li>\\(s \\approx \\mathbf{2.46}\\) Punkte. Kontrolle: Die Summe der quadrierten Abweichungen ist 115, \\(s = \\sqrt{115/19}\\).</li>
+      <li>Mittelwert und Median sind gleich, das spricht für eine <strong>annähernd symmetrische</strong> Verteilung. Einen einzelnen klaren Gipfel gibt es nicht. Rund die mittlere Hälfte liegt zwischen 14 und 17.5 Punkten.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
     <div class="block-titel">🟢 Lösung 2 — Robustheit</div>
     <ol type="a">
-      <li><strong>Vor:</strong> \\(\\bar{x} = 37/7 \\approx 5.29\\). <strong>Nach:</strong> \\(\\bar{x} = 87/8 \\approx 10.88\\). Sprung: +5.59.</li>
-      <li><strong>Vor:</strong> Median = 5. <strong>Nach:</strong> sortiert 4, 4, 5, 5, 6, 6, 7, 50; Median = (5+6)/2 = 5.5. Sprung: +0.5.</li>
-      <li>Der <strong>Median</strong> ist deutlich robuster: Verschiebung um 0.5 vs. 5.59 beim Mittelwert. Der Ausreisser hat den Mittelwert mehr als verdoppelt — den Median kaum bewegt.</li>
+      <li>Vorher: \\(\\bar{x} = 37/7 \\approx 5.29\\). Nachher: \\(\\bar{x} = 87/8 = 10.875\\). Er hat sich mehr als verdoppelt.</li>
+      <li>Vorher: 5. Nachher: 4, 4, 5, 5, 6, 6, 7, 50, also \\((5+6)/2 = 5.5\\).</li>
+      <li>Spannweite: \\(7 - 4 = 3\\), nachher \\(50 - 4 = 46\\). Quartilsdifferenz vorher: \\(6 - 4 = 2\\) (Hälften 4, 4, 5 und 6, 6, 7). Nachher: \\(6.5 - 4.5 = 2\\) (Hälften 4, 4, 5, 5 und 6, 6, 7, 50).</li>
+      <li>Robust sind <strong>Median</strong> (ändert um 0.5) und <strong>Quartilsdifferenz</strong> (bleibt 2). Mittelwert und Spannweite ändern stark.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 3 — Schwimmtraining</div>
+    <div class="block-titel">🟢 Lösung 3 — Velos im Haushalt</div>
     <ol type="a">
-      <li>\\(\\bar{x} = (28.4+28.6+28.5+28.9+28.6)/5 = 143.0/5 = \\mathbf{28.60}\\) s. Abweichungen: −0.20, 0.00, −0.10, 0.30, 0.00. Quadrate: 0.04, 0, 0.01, 0.09, 0. Summe = 0.14. \\(s = \\sqrt{0.14/4} = \\sqrt{0.035} \\approx \\mathbf{0.19}\\) s.</li>
-      <li>Streuung von ca. 2 Zehntelsekunden um den Mittelwert — die Schwimmerin ist <strong>sehr konstant</strong>.</li>
-      <li>Der neue Wert 30.0 s liegt 1.4 s über dem bisherigen Mittelwert — das ist 7 mal die bisherige Standardabweichung. Mittelwert und vor allem Standardabweichung würden <strong>deutlich grösser</strong>. (Tatsächlich: \\(\\bar{x} \\approx 28.83\\), \\(s \\approx 0.59\\) — Standardabweichung verdreifacht.)</li>
+      <li>Modus: 3 Velos (10 Haushalte). Median: Position 13. \\(2+3 = 5\\) und \\(5+9 = 14\\), also liegt Position 13 beim Wert <strong>2</strong>. Mittelwert: \\(\\bar{x} = \\frac{0 \\cdot 2 + 1 \\cdot 3 + 2 \\cdot 9 + 3 \\cdot 10 + 4 \\cdot 1}{25} = \\frac{55}{25} = \\mathbf{2.2}\\).</li>
+      <li>Ohne den Median bleiben zwei Hälften mit je 12 Werten. Untere Hälfte: Positionen 6 und 7, beide 2, also \\(Q_1 = 2\\). Obere Hälfte: Positionen 19 und 20, beide 3, also \\(Q_3 = 3\\). \\(\\text{QD} = \\mathbf{1}\\).</li>
+      <li>Quadrierte Abweichungen mal Anzahl: \\(2 \\cdot 2.2^2 + 3 \\cdot 1.2^2 + 9 \\cdot 0.2^2 + 10 \\cdot 0.8^2 + 1 \\cdot 1.8^2 = 24\\). \\(s = \\sqrt{24/(25-1)} = \\mathbf{1}\\) Velo.</li>
+      <li>So zählt jede Zahl nur einmal. Es sind aber 25 Haushalte, und 3 Velos kommen zehnmal vor, 4 Velos nur einmal. Jeder Wert muss so oft zählen, wie er vorkommt.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 4 — Tabellenkalkulation</div>
+    <div class="block-titel">🟢 Lösung 4 — Kurierfahrten</div>
     <ol type="a">
-      <li><code>=MITTELWERT(A2:A201)</code></li>
-      <li><code>=MEDIAN(A2:A201)</code></li>
-      <li><code>=STABW.S(A2:A201)</code></li>
-      <li><code>=QUARTILE.INKL(A2:A201;3) − QUARTILE.INKL(A2:A201;1)</code></li>
-      <li><code>=ZÄHLENWENN(A2:A201;">"&amp;MEDIAN(A2:A201))</code></li>
+      <li>Summe aller sechs Tage: \\(6 \\cdot 52 = 312\\). Bisher: \\(42+55+48+61+44 = 250\\). Am sechsten Tag: \\(312 - 250 = \\mathbf{62}\\) km.</li>
+      <li>Sortiert: 42, 44, 48, 55, 61. Bei sechs Werten ist der Median das Mittel der Werte an den Positionen 3 und 4. \\((48+55)/2 = 51.5\\) ergibt sich, wenn die neue Strecke mindestens 55 km ist: <strong>jede Strecke ab 55 km</strong>.</li>
+      <li>Kurier: 250 km an fünf Tagen. Kollegin: \\(3 \\cdot 70 = 210\\) km. \\(\\bar{x} = \\frac{250+210}{8} = \\mathbf{57.5}\\) km. 60 km ist das Mittel aus 50 und 70. Seine fünf Tage zählen aber mehr als ihre drei.</li>
     </ol>
-    <p>Hinweis zu e): Das <code>&amp;</code>-Zeichen verkettet den Operator <code>"&gt;"</code> mit dem Wert des Medians zu einer Zeichenkette, die ZÄHLENWENN als Kriterium akzeptiert.</p>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 5 — Zwei Filialen</div>
+    <div class="block-titel">🟢 Lösung 5 — Kann das stimmen?</div>
     <ol type="a">
-      <li><strong>Filiale A</strong> ist konstanter: kleinere Standardabweichung (22 vs. 65) und kleinere Quartilsdifferenz (30 vs. 50).</li>
-      <li><strong>Filiale B</strong> hat möglicherweise Spitzentage: Mittelwert (320) deutlich grösser als Median (280), grosse Standardabweichung (65). Beides spricht für rechtsschiefe Verteilung mit einigen sehr grossen Werten.</li>
-      <li>Für Filiale B ist der <strong>Median</strong> aussagekräftiger — er beschreibt den „typischen" Verkaufstag (280 Stück), während der Mittelwert (320) durch die Spitzentage nach oben gezogen wird und kein realistisches Alltagsbild liefert.</li>
+      <li>Die <strong>Standardabweichung</strong>. Alle Werte liegen zwischen 49.1 und 51.1 mm, die Spannweite ist 2.0 mm. Die Standardabweichung ist nie grösser als die Spannweite.</li>
+      <li>Der Bereich enthält auch Spalte A. Die Nummern 1 bis 200 werden mitgerechnet, darum ist die Streuung so gross. Richtig: <code>=STABW.S(B2:B201)</code>.</li>
+      <li><code>=QUARTILE.INKL(B2:B201;3)-QUARTILE.INKL(B2:B201;1)</code></li>
+      <li>\\(50.1 - 0.35 = 49.75\\) und \\(50.1 + 0.35 = 50.45\\): typisch zwischen rund 49.8 und 50.5 mm.</li>
     </ol>
   </div>
 
   <div class="block block-bsp">
-    <div class="block-titel">🟢 Lösung 6 — Eigene Erhebung</div>
-    <p>Individuelle Aufgabe — hier Kontroll-Schema:</p>
-    <ul style="margin:2mm 0 0 6mm">
-      <li>Anzahl Werte korrekt gezählt? n stimmt?</li>
-      <li>\\(Q_1 \\le \\) Median \\(\\le Q_3\\)? (Sonst Fehler.)</li>
-      <li>Standardabweichung positiv und in plausibler Grössenordnung relativ zum Mittelwert?</li>
-      <li>Mittelwert und Median weit auseinander → suche im Boxplot oder Histogramm nach Ausreissern. Ist Median dann besseres Lagemass?</li>
-      <li>Tipp: Nimm eine Tabellenkalkulation und prüfe deine Handrechnung gegen <code>MITTELWERT</code>, <code>MEDIAN</code>, <code>STABW.S</code>.</li>
-    </ul>
+    <div class="block-titel">🟢 Lösung 6 — Zwei Filialen</div>
+    <ol type="a">
+      <li><strong>Filiale A</strong>: kleinere Standardabweichung (22 gegen 65) und kleinere Quartilsdifferenz (30 gegen 50).</li>
+      <li><strong>Filiale B</strong>: Der Mittelwert (320) ist viel grösser als der Median (280). Tage mit sehr hohem Verkauf ziehen den Mittelwert nach oben, den Median kaum. Die Verteilung ist <strong>rechtsschief</strong>.</li>
+      <li>Der <strong>Median</strong>: An der Hälfte der Tage sind es höchstens 280 Brote. Der Mittelwert 320 ist durch die starken Tage nach oben gezogen.</li>
+      <li>Beide gleich viele: \\(30 \\cdot 320 = \\mathbf{9600}\\) Brote. Für eine Summe braucht es den <strong>Mittelwert</strong>, auch bei Filiale B.</li>
+    </ol>
   </div>
 '''
 
@@ -1092,8 +1475,8 @@ SPECS = [
     # G4-2
     (G4_2, 'handout',           'Handout',           'Handout — Theorie',           '',                                                                              G4_2_HANDOUT, ''),
     (G4_2, 'formelauszug',      'Formelauszug',      'Formelauszug',                '',                                                                              G4_2_FORMELAUSZUG, FORMELAUSZUG_EXTRA_STYLE),
-    (G4_2, 'teste-dich-selbst', 'Teste dich selbst', 'Teste dich selbst',           '15 Grundlagenaufgaben mit Lösungen. Erst rechnen, dann nachschauen.',           G4_2_TESTE, ''),
-    (G4_2, 'aufgabenserie',     'Aufgabenserie',     'Aufgabenserie — Anwendungen', 'Sechs Anwendungsaufgaben aus Datenanalyse und Diagrammwahl. Mit Lösungen.',    G4_2_AUFGABEN, ''),
+    (G4_2, 'teste-dich-selbst', 'Teste dich selbst', 'Teste dich selbst',           '15 Grundlagenaufgaben mit Lösungen. Löse sie auf einem separaten Blatt und schau erst dann nach.',           G4_2_TESTE, ''),
+    (G4_2, 'aufgabenserie',     'Aufgabenserie',     'Aufgabenserie — Anwendungen', 'Sechs Anwendungsaufgaben zu Diagrammen. Löse sie auf einem separaten Blatt (Häuschenpapier). Die Lösungen stehen nach den Aufgaben.', G4_2_AUFGABEN, ''),
 
     # G4-3
     (G4_3, 'handout',           'Handout',           'Handout — Theorie',           '',                                                                              G4_3_HANDOUT, ''),
