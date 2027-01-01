@@ -34,7 +34,7 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Eine <strong>geometrische Skizze</strong> ist eine vereinfachte zeichnerische Darstellung einer Aufgabe. Sie macht alle <em>relevanten</em> Eigenschaften (Längen, Winkel, Beziehungen) sichtbar und markiert die <em>gesuchten</em> Grössen klar. Massstabsgetreue Genauigkeit ist nicht erforderlich — <strong>topologische Korrektheit</strong> dagegen schon.</p>
+    <p>Eine <strong>geometrische Skizze</strong> ist eine vereinfachte zeichnerische Darstellung einer Aufgabe. Sie macht alle <em>relevanten</em> Eigenschaften (Längen, Winkel, Beziehungen) sichtbar und markiert die <em>gesuchten</em> Grössen klar. Massstabsgetreu muss sie nicht sein, aber die <strong>Beziehungen</strong> müssen stimmen: rechte Winkel, parallele Linien, gleich lange Seiten.</p>
   </div>
 
   <h3>Workflow — die vier Schritte</h3>
@@ -50,8 +50,8 @@ MathJax = {
 
   <h3>Drei Strategien zur Plausibilitätsprüfung</h3>
   <ol style="margin:2mm 0 0 6mm">
-    <li><strong>Grössenordnung</strong> — vergleiche mit bekannten Längen (Zimmerdiagonale ≈ 5 m, nicht 200 m).</li>
-    <li><strong>Schranken</strong> — eine Diagonale ist immer länger als jede Einzelseite, kürzer als deren Summe (Dreiecksungleichung).</li>
+    <li><strong>Grössenordnung</strong> — vergleiche mit bekannten Längen (Zimmerdiagonale ≈ 5 m, nicht 200 m) und mit der Skizze.</li>
+    <li><strong>Schranken</strong> — die Diagonale eines Rechtecks ist immer länger als jede Seite und kürzer als die Summe der beiden Seiten (Dreiecksungleichung).</li>
     <li><strong>Spezialfall</strong> — Sonderwerte einsetzen (\(\alpha = 90°\), \(b = a\), \(r \to 0\)) und prüfen, ob die Formel sinnvolle Resultate liefert.</li>
   </ol>
 
@@ -60,10 +60,10 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Ein <strong>Winkel</strong> entsteht, wenn zwei Halbgeraden (Schenkel) einen gemeinsamen Anfangspunkt (Scheitelpunkt) haben. Er kann auf zwei gleichwertige Arten gemessen werden:</p>
+    <p>Ein <strong>Winkel</strong> entsteht, wenn zwei Halbgeraden (Schenkel) einen gemeinsamen Anfangspunkt (Scheitelpunkt) haben. Er wird mit einem griechischen Buchstaben oder mit drei Punkten bezeichnet, der Scheitelpunkt steht in der Mitte: \(\angle ASB\). Er kann auf zwei gleichwertige Arten gemessen werden:</p>
     <ul style="margin:2mm 0 0 6mm">
       <li><strong>Grad</strong> (°): voller Kreis = 360°</li>
-      <li><strong>Radiant</strong> (rad): voller Kreis = \(2\pi\) rad. Der Winkel in Radiant ist die Länge des Bogens, den er aus dem Einheitskreis (Radius 1) schneidet.</li>
+      <li><strong>Radiant</strong> oder Bogenmass (rad): voller Kreis = \(2\pi\) rad. Der Winkel in Radiant ist die Länge des Bogens, den er aus dem Einheitskreis (Radius 1) schneidet.</li>
     </ul>
   </div>
 
@@ -72,18 +72,15 @@ MathJax = {
   \[ \varphi_{\text{rad}} = \varphi_{\text{Grad}} \cdot \dfrac{\pi}{180°} \qquad \varphi_{\text{Grad}} = \varphi_{\text{rad}} \cdot \dfrac{180°}{\pi} \]
   <p><em>Eselsbrücke:</em> Die Einheit, die du <em>haben möchtest</em>, steht im Zähler.</p>
 
+  <h3>Bogenlänge</h3>
+  <p>Auf einem Kreis mit dem Radius \(r\) gilt, mit dem Winkel \(\varphi\) in Radiant: \(b = r \cdot \varphi\) und \(\varphi = \dfrac{b}{r}\).</p>
+
   <h3>Standardwinkel</h3>
   <table class="ftb-tabelle">
-    <thead><tr><th>Grad</th><th>Bruch von π</th><th>Radiant (Dezimal)</th></tr></thead>
+    <thead><tr><th>Grad</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th><th>270°</th><th>360°</th></tr></thead>
     <tbody>
-      <tr><td>0°</td><td>0</td><td>0</td></tr>
-      <tr><td>30°</td><td>\(\pi/6\)</td><td>0.524</td></tr>
-      <tr><td>45°</td><td>\(\pi/4\)</td><td>0.785</td></tr>
-      <tr><td>60°</td><td>\(\pi/3\)</td><td>1.047</td></tr>
-      <tr><td>90°</td><td>\(\pi/2\)</td><td>1.571</td></tr>
-      <tr><td>180°</td><td>\(\pi\)</td><td>3.142</td></tr>
-      <tr><td>270°</td><td>\(3\pi/2\)</td><td>4.712</td></tr>
-      <tr><td>360°</td><td>\(2\pi\)</td><td>6.283</td></tr>
+      <tr><td class="li">Bruch von π</td><td>0</td><td>\(\pi/6\)</td><td>\(\pi/4\)</td><td>\(\pi/3\)</td><td>\(\pi/2\)</td><td>\(\pi\)</td><td>\(3\pi/2\)</td><td>\(2\pi\)</td></tr>
+      <tr><td class="li">Radiant (Dezimal)</td><td>0</td><td>0.524</td><td>0.785</td><td>1.047</td><td>1.571</td><td>3.142</td><td>4.712</td><td>6.283</td></tr>
     </tbody>
   </table>
 
@@ -110,8 +107,10 @@ MathJax = {
     <tbody>
       <tr><td class="li">komplementär</td><td>\(\alpha + \beta = 90°\)</td><td class="li">die zwei nicht-rechten Winkel im rechtwinkligen Dreieck</td></tr>
       <tr><td class="li">supplementär</td><td>\(\alpha + \beta = 180°\)</td><td class="li">benachbarte Winkel auf einer Geraden</td></tr>
-      <tr><td class="li">Scheitelwinkel</td><td>\(\alpha_{\text{ggü}} = \alpha\)</td><td class="li">gegenüberliegende Winkel an Geradenkreuzung</td></tr>
+      <tr><td class="li">Scheitelwinkel</td><td>gleich gross</td><td class="li">gegenüberliegende Winkel an Geradenkreuzung</td></tr>
       <tr><td class="li">Nebenwinkel</td><td>\(\alpha + \beta = 180°\)</td><td class="li">benachbarte Winkel an Geradenkreuzung</td></tr>
+      <tr><td class="li">Stufenwinkel</td><td>gleich gross</td><td class="li">nur an Parallelen: gleiche Lage an beiden Schnittpunkten (F)</td></tr>
+      <tr><td class="li">Wechselwinkel</td><td>gleich gross</td><td class="li">nur an Parallelen: zwischen ihnen, auf verschiedenen Seiten der Schneidenden (Z)</td></tr>
     </tbody>
   </table>
 
@@ -120,7 +119,7 @@ MathJax = {
 
   <div class="block block-fehler">
     <div class="block-titel">⚠ Häufiger Fehler</div>
-    <p>Jeder wissenschaftliche Taschenrechner hat einen Modus-Schalter <strong>DEG</strong> / <strong>RAD</strong>. Ein falsch eingestellter Modus liefert <em>plausibel aussehende</em>, aber komplett falsche Werte. Erste Kontrolle bei jedem trigonometrischen Resultat: Stimmt der Modus zur Aufgabe?</p>
+    <p>Jeder wissenschaftliche Taschenrechner hat einen Modus-Schalter <strong>DEG</strong> / <strong>RAD</strong>. Ein falsch eingestellter Modus liefert <em>falsche</em> Werte, denen man es oft nicht ansieht. Erste Kontrolle bei jedem trigonometrischen Resultat: Stimmt der Modus zur Aufgabe?</p>
   </div>
 
 </div>
