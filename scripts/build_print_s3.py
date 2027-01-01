@@ -2721,7 +2721,7 @@ G_TDS = (
     + loes(9, r'''    <p>\( x^2 = 2x + 3 \), also \( x^2 - 2x - 3 = 0 \) und \( (x+1)(x-3) = 0 \). Die Schnittstellen sind
     \( x_1 = -1 \) und \( x_2 = 3 \), die Schnittpunkte \( S_1 = (-1 \mid 1) \) und \( S_2 = (3 \mid 9) \).</p>''')
     + loes(10, r'''    <p>Die Parabel trifft die Gerade bei \( x = -2 \) und \( x = 2 \). Dazwischen liegt sie unterhalb:
-    \( L = \{x \mid -2 < x < 2\} = \, ]{-2};\, 2[ \). Die Randpunkte gehören nicht dazu, weil «kleiner» verlangt ist.</p>''')
+    \( \mathbb{L} = \{x \mid -2 < x < 2\} = \, ]{-2};\, 2[ \). Die Randpunkte gehören nicht dazu, weil «kleiner» verlangt ist.</p>''')
     + loes(11, r'''    <p>Katheten \(x\) und \( 14 - x \) mit \( 0 < x < 14 \). Zielfunktion:
     \( A(x) = \tfrac{1}{2}x(14 - x) = -\tfrac{1}{2}x^2 + 7x = -\tfrac{1}{2}(x-7)^2 + 24.5 \).</p>
     <p>Das Maximum liegt bei \( x = 7 \): Beide Katheten sind \(7\) cm lang, der Flächeninhalt ist \( 24.5\ \text{cm}^2 \).</p>''')
@@ -3066,9 +3066,9 @@ H_TDS = r'''  <div class="block block-def" style="margin-bottom:5mm">
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 2</div>
-    <p>(a) \( L = \{-5\} \), ungerader Exponent. (b) \( L = \{-2;\ 2\} \).
-    (c) \( L = \{\,\} \), eine gerade Potenz ist nie negativ.
-    (d) \( x + 5 = \pm 1 \), also \( L = \{-6;\ {-4}\} \).</p>
+    <p>(a) \( \mathbb{L} = \{-5\} \), ungerader Exponent. (b) \( \mathbb{L} = \{-2;\ 2\} \).
+    (c) \( \mathbb{L} = \{\,\} \), eine gerade Potenz ist nie negativ.
+    (d) \( x + 5 = \pm 1 \), also \( \mathbb{L} = \{-6;\ {-4}\} \).</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 3</div>
@@ -3083,50 +3083,50 @@ H_TDS = r'''  <div class="block block-def" style="margin-bottom:5mm">
   <div class="loes">
     <div class="loes-titel">✓ Lösung 5</div>
     <p>\( \sqrt{7x-3} = 5 \Rightarrow 7x - 3 = 25 \Rightarrow x = 4 \).
-    Probe: \( \sqrt{25} - 5 = 0 \) ✓. \( L = \{4\} \)</p>
+    Probe: \( \sqrt{25} - 5 = 0 \) ✓. \( \mathbb{L} = \{4\} \)</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 6</div>
     <p>\( \sqrt{2x+5} = -3 \), quadriert \( 2x + 5 = 9 \), also \( x = 2 \). Probe:
     \( \sqrt{9} + 3 = 6 \neq 0 \). Das ist eine Scheinlösung. Die linke Seite ist immer mindestens \(3\):
-    \( L = \{\,\} \).</p>
+    \( \mathbb{L} = \{\,\} \).</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 7</div>
     <p>\( 2x + 7 = x^2 - 8x + 16 \Rightarrow x^2 - 10x + 9 = 0 \Rightarrow (x-9)(x-1) = 0 \).</p>
     <p>Probe: \( x = 9 \) gibt \( \sqrt{25} = 5 \) und \( 9 - 4 = 5 \) ✓. \( x = 1 \) gibt \( \sqrt{9} = 3 \), aber
-    \( 1 - 4 = -3 \), eine Scheinlösung. \( L = \{9\} \)</p>
+    \( 1 - 4 = -3 \), eine Scheinlösung. \( \mathbb{L} = \{9\} \)</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 8</div>
     <p>\( \sqrt{x+8} = 5 - \sqrt{x-7} \), quadriert \( x + 8 = 25 - 10\sqrt{x-7} + x - 7 \),
     also \( 10\sqrt{x-7} = 10 \) und \( \sqrt{x-7} = 1 \). Das gibt \( x = 8 \).
-    Probe: \( \sqrt{16} + \sqrt{1} = 5 \) ✓. \( L = \{8\} \)</p>
+    Probe: \( \sqrt{16} + \sqrt{1} = 5 \) ✓. \( \mathbb{L} = \{8\} \)</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 9</div>
     <p>Quadrieren: \( 5 + \sqrt{2x} = 9 \), also \( \sqrt{2x} = 4 \). Nochmals quadrieren: \( 2x = 16 \), also \( x = 8 \).
-    Probe: \( \sqrt{5 + \sqrt{16}} = \sqrt{9} = 3 \) ✓. \( L = \{8\} \)</p>
+    Probe: \( \sqrt{5 + \sqrt{16}} = \sqrt{9} = 3 \) ✓. \( \mathbb{L} = \{8\} \)</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 10</div>
     <p>\( D = \mathbb{R} \setminus \{3\} \). \( 12 = (x+1)(x-3) \Rightarrow x^2 - 2x - 15 = 0
-    \Rightarrow (x-5)(x+3) = 0 \). Beide Werte liegen in \(D\): \( L = \{-3;\ 5\} \).</p>
+    \Rightarrow (x-5)(x+3) = 0 \). Beide Werte liegen in \(D\): \( \mathbb{L} = \{-3;\ 5\} \).</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 11</div>
     <p>\( x^2 + 2x = x(x+2) \), also \( D = \mathbb{R} \setminus \{-2;\ 0\} \) und Hauptnenner \( x(x+2) \):</p>
     <p>\( x^2 - (x+2) = 4 \Rightarrow x^2 - x - 6 = 0 \Rightarrow (x-3)(x+2) = 0 \).
-    \(-2\) gehört nicht zu \(D\). \( L = \{3\} \). Probe: \( \tfrac{3}{5} - \tfrac{1}{3} = \tfrac{4}{15} \) ✓</p>
+    \(-2\) gehört nicht zu \(D\). \( \mathbb{L} = \{3\} \). Probe: \( \tfrac{3}{5} - \tfrac{1}{3} = \tfrac{4}{15} \) ✓</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 12</div>
     <p>\( u^2 + 2u - 24 = 0 \Rightarrow (u-4)(u+6) = 0 \). \( u = -6 \) entfällt, denn ein Wurzelwert ist nie negativ.
-    \( \sqrt{x} = 4 \) gibt \( x = 16 \). Probe: \( 16 + 2 \cdot 4 = 24 \) ✓. \( L = \{16\} \)</p>
+    \( \sqrt{x} = 4 \) gibt \( x = 16 \). Probe: \( 16 + 2 \cdot 4 = 24 \) ✓. \( \mathbb{L} = \{16\} \)</p>
   </div>
   <div class="loes">
     <div class="loes-titel">✓ Lösung 13</div>
-    <p>Vorher: \( (x-6)(x+1-3) = 0 \), also \( L = \{2;\ 6\} \). Nachher: \( x + 1 = 3 \), also \( L = \{2\} \).
+    <p>Vorher: \( (x-6)(x+1-3) = 0 \), also \( \mathbb{L} = \{2;\ 6\} \). Nachher: \( x + 1 = 3 \), also \( \mathbb{L} = \{2\} \).
     Für \( x = 6 \) wurde durch null dividiert, diese Lösung ist <strong>verloren</strong> gegangen.</p>
   </div>
 '''
@@ -3416,20 +3416,20 @@ I_TDS = (
     + loes(5, r'''    <p>(a) \( x = \log_7(30) \). Sie liegt zwischen \(1\) und \(2\), denn \( 7^1 = 7 \) und \( 7^2 = 49 \).</p>
     <p>(b) \( 5^{x-3} = 6 \), also \( x = 3 + \log_5(6) \). Sie liegt zwischen \(4\) und \(5\), denn \( \log_5(6) \) liegt zwischen \(1\) und \(2\).</p>''')
     + loes(6, r'''    <p>\( 3^{x-1} \) ausklammern: \( 3^{x-1} \cdot (27 - 1) = 78 \), also \( 3^{x-1} = 3 \) und \( x = 2 \).
-    Probe: \( 81 - 3 = 78 \) ✓. \( L = \{2\} \).</p>''')
+    Probe: \( 81 - 3 = 78 \) ✓. \( \mathbb{L} = \{2\} \).</p>''')
     + loes(7, r'''    <p>Mit \( u = 2^x \) ist \( 4^x = u^2 \): \( u^2 - 2u - 48 = 0 \), also \( (u-8)(u+6) = 0 \).
-    \( u = -6 \) fällt weg, denn \( 2^x > 0 \). Aus \( 2^x = 8 \) folgt \( x = 3 \). \( L = \{3\} \).</p>''')
+    \( u = -6 \) fällt weg, denn \( 2^x > 0 \). Aus \( 2^x = 8 \) folgt \( x = 3 \). \( \mathbb{L} = \{3\} \).</p>''')
     + loes(8, r'''    <p>Mit \( u = 2^x \): \( 2u^2 - 9u + 4 = 0 \), also \( (2u - 1)(u - 4) = 0 \).
-    \( 2^x = \tfrac{1}{2} \) gibt \( x = -1 \), \( 2^x = 4 \) gibt \( x = 2 \). \( L = \{-1;\ 2\} \).</p>''')
+    \( 2^x = \tfrac{1}{2} \) gibt \( x = -1 \), \( 2^x = 4 \) gibt \( x = 2 \). \( \mathbb{L} = \{-1;\ 2\} \).</p>''')
     + loes(9, r'''    <p>(a) \( x = 3^{-2} = \tfrac{1}{9} \). (b) \( x = e^5 \). (c) \( x - 6 = 2^4 = 16 \), also \( x = 22 \).</p>''')
-    + loes(10, r'''    <p>\( D = \;]0;\, +\infty[ \). \( \log_6(4x) = 2 \), also \( 4x = 36 \) und \( x = 9 \). \( L = \{9\} \).</p>''')
+    + loes(10, r'''    <p>\( D = \;]0;\, +\infty[ \). \( \log_6(4x) = 2 \), also \( 4x = 36 \) und \( x = 9 \). \( \mathbb{L} = \{9\} \).</p>''')
     + loes(11, r'''    <p>\( x - 2 > 0 \) und \( x + 4 > 0 \), also \( D = \;]2;\, +\infty[ \). Zusammenfassen: \( (x-2)(x+4) = 3^3 \),
     also \( x^2 + 2x - 35 = 0 \) und \( (x-5)(x+7) = 0 \).</p>
-    <p>\( -7 \) liegt nicht in \(D\) (Scheinlösung). Probe mit \(5\): \( \log_3(3) + \log_3(9) = 1 + 2 = 3 \) ✓. \( L = \{5\} \).</p>''')
+    <p>\( -7 \) liegt nicht in \(D\) (Scheinlösung). Probe mit \(5\): \( \log_3(3) + \log_3(9) = 1 + 2 = 3 \) ✓. \( \mathbb{L} = \{5\} \).</p>''')
     + loes(12, r'''    <p>(a) \( D = \;]0;\, +\infty[ \). \( \lg(x^2) = \lg(x+12) \), also \( x^2 - x - 12 = 0 \) und \( (x-4)(x+3) = 0 \).
-    \( -3 \) liegt nicht in \(D\). \( L = \{4\} \).</p>
-    <p>(b) \( D = \;]2;\, +\infty[ \). Mit \( 1 = \log_3(3) \): \( x + 6 = 3(x-2) \), also \( x = 6 \). \( L = \{6\} \).</p>''')
-    + loes(13, r'''    <p>\( x^2 = 2^6 = 64 \), also \( L = \{-8;\ 8\} \). \( 2\log_2(x) \) ist nur für \( x > 0 \) definiert,
+    \( -3 \) liegt nicht in \(D\). \( \mathbb{L} = \{4\} \).</p>
+    <p>(b) \( D = \;]2;\, +\infty[ \). Mit \( 1 = \log_3(3) \): \( x + 6 = 3(x-2) \), also \( x = 6 \). \( \mathbb{L} = \{6\} \).</p>''')
+    + loes(13, r'''    <p>\( x^2 = 2^6 = 64 \), also \( \mathbb{L} = \{-8;\ 8\} \). \( 2\log_2(x) \) ist nur für \( x > 0 \) definiert,
     darum geht \( -8 \) verloren. Richtig ist \( \log_2(x^2) = 2\log_2(|x|) \).</p>''')
 )
 
@@ -3539,7 +3539,7 @@ J_HANDOUT = r'''
     </tbody>
   </table>
   <p>Den Betrag zuerst <strong>isolieren</strong>. Steht rechts ein Term mit \(x\), gelten dieselben zwei Fälle, und die
-  <strong>Probe</strong> scheidet Scheinlösungen aus: \( |x-7| = 3x+3 \) gibt \(-5\) (Scheinlösung, rechts steht \(-12\)) und \(1\), also \( L = \{1\} \).</p>
+  <strong>Probe</strong> scheidet Scheinlösungen aus: \( |x-7| = 3x+3 \) gibt \(-5\) (Scheinlösung, rechts steht \(-12\)) und \(1\), also \( \mathbb{L} = \{1\} \).</p>
 
   <h2>2. Polynomgleichungen in Produktform</h2>
   <div class="block block-def">
@@ -3591,7 +3591,7 @@ J_FORMELAUSZUG = r'''
       <tr><td class="li">geometrisch</td><td class="li">Abstand zum Nullpunkt; \( |x-m| \): Abstand zu \(m\)</td></tr>
       <tr><td class="li">\( |T(x)| = c > 0 \)</td><td>\( T(x) = c \ \vee\ T(x) = -c \)</td></tr>
       <tr><td class="li">\( |T(x)| = 0 \)</td><td>\( T(x) = 0 \)</td></tr>
-      <tr><td class="li">\( |T(x)| = c < 0 \)</td><td>\( L = \{\,\} \)</td></tr>
+      <tr><td class="li">\( |T(x)| = c < 0 \)</td><td>\( \mathbb{L} = \{\,\} \)</td></tr>
       <tr><td class="li">\( |A| = |B| \)</td><td>\( A = B \ \vee\ A = -B \)</td></tr>
     </tbody>
   </table>
@@ -3681,27 +3681,27 @@ J_TDS = (
     + loes(2, r'''    <p>(a) \( 11 \). (b) \( |-9| = 9 \). (c) \( \pi > 3 \), also ist \( 3 - \pi \) negativ und \( |3 - \pi| = \pi - 3 \).</p>''')
     + loes(3, r'''    <p>(a) Zwei: Es gibt zwei Zahlen mit Abstand \(2\) von \(8\). (b) Eine: Nur \(8\) hat Abstand \(0\).
     (c) Keine: Ein Abstand ist nie negativ.</p>''')
-    + loes(4, r'''    <p>\( x + 6 = 4 \) gibt \( x = -2 \), \( x + 6 = -4 \) gibt \( x = -10 \): \( L = \{-10;\ -2\} \).
+    + loes(4, r'''    <p>\( x + 6 = 4 \) gibt \( x = -2 \), \( x + 6 = -4 \) gibt \( x = -10 \): \( \mathbb{L} = \{-10;\ -2\} \).
     Das sind die beiden Zahlen mit Abstand \(4\) von \(-6\).</p>''')
     + loes(5, r'''    <p>\( 3x - 2 = 10 \) gibt \( x = 4 \), \( 3x - 2 = -10 \) gibt \( x = -\tfrac{8}{3} \):
-    \( L = \left\{-\tfrac{8}{3};\ 4\right\} \).</p>''')
+    \( \mathbb{L} = \left\{-\tfrac{8}{3};\ 4\right\} \).</p>''')
     + loes(6, r'''    <p>Fall 1: \( x - 4 = 3x + 8 \), also \( x = -6 \). Fall 2: \( x - 4 = -(3x + 8) \), also \( 4x = -4 \) und \( x = -1 \).</p>
-    <p>Probe: \( x = -6 \) gibt links \(10\), rechts \(-10\) (Scheinlösung). \( x = -1 \) gibt \( 5 = 5 \) ✓. \( L = \{-1\} \).</p>''')
-    + loes(7, r'''    <p>Der Abstand von \(-3\) ist kleiner als \(5\): \( L = \;]{-8};\ 2[ \).</p>''')
-    + loes(8, r'''    <p>\( x^2 - x - 20 = (x-5)(x+4) \). Jeden Faktor null setzen: \( L = \left\{-6;\ -4;\ \tfrac{1}{2};\ 5\right\} \).</p>''')
-    + loes(9, r'''    <p>\( x^3 - 6x^2 + 8x = 0 \), also \( x(x-2)(x-4) = 0 \) und \( L = \{0;\ 2;\ 4\} \).
+    <p>Probe: \( x = -6 \) gibt links \(10\), rechts \(-10\) (Scheinlösung). \( x = -1 \) gibt \( 5 = 5 \) ✓. \( \mathbb{L} = \{-1\} \).</p>''')
+    + loes(7, r'''    <p>Der Abstand von \(-3\) ist kleiner als \(5\): \( \mathbb{L} = \;]{-8};\ 2[ \).</p>''')
+    + loes(8, r'''    <p>\( x^2 - x - 20 = (x-5)(x+4) \). Jeden Faktor null setzen: \( \mathbb{L} = \left\{-6;\ -4;\ \tfrac{1}{2};\ 5\right\} \).</p>''')
+    + loes(9, r'''    <p>\( x^3 - 6x^2 + 8x = 0 \), also \( x(x-2)(x-4) = 0 \) und \( \mathbb{L} = \{0;\ 2;\ 4\} \).
     Beim Dividieren durch \(x\) geht \( x = 0 \) verloren, denn durch null darf man nicht dividieren.</p>''')
     + loes(10, r'''    <p>\( x^2 = 7 \) gibt \( x = \pm\sqrt{7} \). \( x^2 + 3 \) ist mindestens \(3\), also nie null.
-    Zwei reelle Lösungen: \( L = \{-\sqrt{7};\ \sqrt{7}\} \).</p>''')
-    + loes(11, r'''    <p>\( -5x \leq 15 \), also \( x \geq -3 \) (Zeichen gedreht) und \( L = [-3;\ +\infty[ \).
+    Zwei reelle Lösungen: \( \mathbb{L} = \{-\sqrt{7};\ \sqrt{7}\} \).</p>''')
+    + loes(11, r'''    <p>\( -5x \leq 15 \), also \( x \geq -3 \) (Zeichen gedreht) und \( \mathbb{L} = [-3;\ +\infty[ \).
     Testwert \( x = 0 \): \( 3 \leq 18 \) ✓</p>''')
     + loes(12, r'''    <p>\( x^2 + x - 12 < 0 \), also \( (x+4)(x-3) < 0 \). Vorzeichen des Produkts: \(+\) links von \(-4\), \(-\) zwischen \(-4\) und \(3\),
-    \(+\) rechts von \(3\). \( L = \;]{-4};\ 3[ \).</p>''')
+    \(+\) rechts von \(3\). \( \mathbb{L} = \;]{-4};\ 3[ \).</p>''')
     + loes(13, r'''    <p>\( (x-2)^2 \) ist nie negativ, das Vorzeichen bestimmt \( x(x+4) \): positiv für \( x < -4 \) und für \( x > 0 \).
     Bei \( x = 2 \) ist das Produkt null, die \(2\) gehört nicht dazu.</p>
-    <p>\( L = \;]{-\infty};\ {-4}[ \;\cup\; ]0;\ 2[ \;\cup\; ]2;\ +\infty[ \).</p>''')
+    <p>\( \mathbb{L} = \;]{-\infty};\ {-4}[ \;\cup\; ]0;\ 2[ \;\cup\; ]2;\ +\infty[ \).</p>''')
     + loes(14, r'''    <p>Schnittstellen \( x = -2 \) (\( 2 = 2 \) ✓) und \( x = 6 \) (\( 6 = 6 \) ✓). Dazwischen liegt die V-Kurve unter der Geraden,
-    wegen \( \leq \) gehören die Grenzen dazu: \( L = [-2;\ 6] \).</p>
+    wegen \( \leq \) gehören die Grenzen dazu: \( \mathbb{L} = [-2;\ 6] \).</p>
 <svg viewBox="0 0 328 224" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:330px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="V-Kurve y = |x| und Gerade y = 0.5x + 3 mit den Schnittpunkten (−2 | 2) und (6 | 6). Dazwischen liegt die V-Kurve unter der Geraden.">
   <path d="M8 8V216M34 8V216M60 8V216M86 8V216M112 8V216M138 8V216M164 8V216M190 8V216M216 8V216M242 8V216M268 8V216M294 8V216M320 8V216M8 216H320M8 190H320M8 164H320M8 138H320M8 112H320M8 86H320M8 60H320M8 34H320M8 8H320" stroke="#e5e7ec" stroke-width="1" fill="none"/>
   <path d="M8 190H320M112 216V8" stroke="#374151" stroke-width="1.5" fill="none"/>
@@ -3739,7 +3739,7 @@ J_TDS = (
   <text x="122.4" y="52.2" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#b85c00" stroke="#fff" stroke-width="4" paint-order="stroke">y = ½x + 3</text>
 </svg>''')
     + loes(15, r'''    <p>Nullstelle des Zählers \(-1\), Nullstelle des Nenners \(6\). Der Bruch ist negativ, wenn Zähler und Nenner verschiedene
-    Vorzeichen haben, also zwischen \(-1\) und \(6\): \( L = \;]{-1};\ 6[ \).</p>''')
+    Vorzeichen haben, also zwischen \(-1\) und \(6\): \( \mathbb{L} = \;]{-1};\ 6[ \).</p>''')
 )
 
 J_SERIE = (
@@ -3788,8 +3788,8 @@ J_SERIE = (
     + aufg(5, 'Bremsweg-Limite', 2, r'''    <p>Faustregel für den Bremsweg: \( s = \dfrac{v^2}{100} \) (\(s\) in m, \(v\) in km/h).</p>
     <p>(a) Vor einem Hindernis stehen höchstens \(40\) m zur Verfügung. Formuliere die
     Bedingung als Ungleichung.</p>
-    <p>(b) Löse die Ungleichung zuerst für alle \( v \in \mathbb{R} \). Gib \(L\) als Intervall an.</p>
-    <p>(c) Welcher Teil von \(L\) passt zur Situation? Wie schnell darf man höchstens fahren?</p>
+    <p>(b) Löse die Ungleichung zuerst für alle \( v \in \mathbb{R} \). Gib \(\mathbb{L}\) als Intervall an.</p>
+    <p>(c) Welcher Teil von \(\mathbb{L}\) passt zur Situation? Wie schnell darf man höchstens fahren?</p>
 ''' + LINS4, tag='Verkehr')
     + aufg(6, 'Eintrittspreis', 3, r'''    <p>Ein Kleintheater rechnet so: Kostet der Eintritt \(p\) CHF, kommen \( 120 - 4p \) Personen.</p>
     <p>(a) Schreibe die Einnahmen \(E(p)\) als Produkt. Für welche Preise ist das Modell sinnvoll?</p>
@@ -3817,7 +3817,7 @@ J_SERIE = (
     <p>(b) \( 25x > 2000 \), also \( x > 80 \): Gewinn ab dem \(81.\) Stück. Bei \(80\) Stück sind Erlös und Kosten gleich.</p>
     <p>(c) \( 25x > 2500 \), also \( x > 100 \): Gewinn erst ab dem \(101.\) Stück.</p>''')
     + loes(5, r'''    <p>(a) \( \dfrac{v^2}{100} \leq 40 \).</p>
-    <p>(b) \( v^2 \leq 4000 \), also \( |v| \leq \sqrt{4000} \) und \( L = [-\sqrt{4000};\ \sqrt{4000}] \approx [-63.2;\ 63.2] \).</p>
+    <p>(b) \( v^2 \leq 4000 \), also \( |v| \leq \sqrt{4000} \) und \( \mathbb{L} = [-\sqrt{4000};\ \sqrt{4000}] \approx [-63.2;\ 63.2] \).</p>
     <p>(c) Hier ist \( v \geq 0 \). Es bleibt \( 0 \leq v \leq 63.2 \), man darf also höchstens rund \(63\) km/h fahren.</p>''')
     + loes(6, r'''    <p>(a) \( E(p) = p \cdot (120 - 4p) \), sinnvoll für \( 0 \leq p \leq 30 \) (sonst negative Besucherzahl).</p>
     <p>(b) \( 120p - 4p^2 \geq 800 \), also \( -4p^2 + 120p - 800 \geq 0 \). Division durch \(-4\) dreht das Zeichen:
@@ -3840,7 +3840,7 @@ K_HANDOUT = r'''
       <tr><td class="li" style="width:35%">Gleichung</td><td class="li">\( T_1(x) = T_2(x) \): behauptet, dass zwei Terme denselben Wert haben. Wahr oder falsch wird das erst, wenn für \(x\) eine Zahl eingesetzt ist.</td></tr>
       <tr><td class="li">Grundmenge \(G\)</td><td class="li">erlaubte Zahlenmenge (meist \( \mathbb{R} \))</td></tr>
       <tr><td class="li">Definitionsmenge \(D\)</td><td class="li">alle \(x\), für die beide Terme definiert sind (Nenner \( \neq 0 \), Radikand \( \geq 0 \), Log-Argument \( > 0 \)). Mehrere Bedingungen müssen gleichzeitig gelten.</td></tr>
-      <tr><td class="li">Lösungsmenge \(L\)</td><td class="li">alle \( x \in D \), welche die Gleichung erfüllen. Kann leer sein (\( L = \{\,\} \)), endlich viele oder unendlich viele Elemente haben.</td></tr>
+      <tr><td class="li">Lösungsmenge \(\mathbb{L}\)</td><td class="li">alle \( x \in D \), welche die Gleichung erfüllen. Kann leer sein (\( \mathbb{L} = \{\,\} \)), endlich viele oder unendlich viele Elemente haben.</td></tr>
     </tbody>
   </table>
 
@@ -3899,7 +3899,7 @@ K_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Definitionsmenge \(D\)</td><td class="li">Nenner \( \neq 0 \); Radikand \( \geq 0 \); Log-Argument \( > 0 \)</td></tr>
-      <tr><td class="li">Lösungsmenge \(L\)</td><td class="li">leer \( \{\,\} \), endlich \( \{x_1;\ \dots\} \) oder ganz \(D\) (allgemeingültig)</td></tr>
+      <tr><td class="li">Lösungsmenge \(\mathbb{L}\)</td><td class="li">leer \( \{\,\} \), endlich \( \{x_1;\ \dots\} \) oder ganz \(D\) (allgemeingültig)</td></tr>
     </tbody>
   </table>
 
@@ -3987,7 +3987,7 @@ K_TDS = (
 ''' + k_linien(6))
     + aufg(12, 'Exponentiell', 2, r'''    <p>Löse \( 4 \cdot 3^x = 108 \) durch Exponentenvergleich.</p>
 ''' + LINS)
-    + aufg(13, 'Fehlersuche', 3, r'''    <p>\( x^2 = -7x \ \mid\, : x \ \Rightarrow\ x = -7 \ \Rightarrow\ L = \{-7\} \).
+    + aufg(13, 'Fehlersuche', 3, r'''    <p>\( x^2 = -7x \ \mid\, : x \ \Rightarrow\ x = -7 \ \Rightarrow\ \mathbb{L} = \{-7\} \).
     Finde den Fehler und korrigiere ihn. Hätte die Probe ihn gezeigt?</p>
 ''' + k_linien(5))
     + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Lösungen</h2>\n\n'
@@ -3995,27 +3995,27 @@ K_TDS = (
     <strong>Ausgangs</strong>gleichung.</p>''')
     + loes(2, r'''    <p>(a) Äquivalent: Eine Zahl addieren ändert die Lösungsmenge nie. (b) Scheinlösungs-Gefahr: Das Vorzeichen geht
     verloren. (c) Verlust-Gefahr: Ist \( x = 0 \) eine Lösung, geht sie verloren.</p>''')
-    + loes(3, r'''    <p>(a) Beide Seiten sind immer gleich: \( L = \mathbb{R} \). (b) \( 1 = -5 \) ist nie wahr: \( L = \{\,\} \).</p>''')
+    + loes(3, r'''    <p>(a) Beide Seiten sind immer gleich: \( \mathbb{L} = \mathbb{R} \). (b) \( 1 = -5 \) ist nie wahr: \( \mathbb{L} = \{\,\} \).</p>''')
     + loes(4, r'''    <p>(a) Wurzelgleichung; (b) Exponentialgleichung (\(x\) im Exponenten);
     (c) Potenzgleichung (\(x\) in der Basis); (d) rationale Gleichung; (e) linear (im Nenner steht kein \(x\));
     (f) logarithmische Gleichung.</p>''')
-    + loes(5, r'''    <p>\( x^4 = 16 \): \(x\) steht in der Basis, Potenzgleichung, \( L = \{-2;\ 2\} \) (gerader Exponent).<br>
-    \( 4^x = 16 \): \(x\) steht im Exponenten, Exponentialgleichung, \( L = \{2\} \).</p>''')
+    + loes(5, r'''    <p>\( x^4 = 16 \): \(x\) steht in der Basis, Potenzgleichung, \( \mathbb{L} = \{-2;\ 2\} \) (gerader Exponent).<br>
+    \( 4^x = 16 \): \(x\) steht im Exponenten, Exponentialgleichung, \( \mathbb{L} = \{2\} \).</p>''')
     + loes(6, r'''    <p>(a) \( 2x + 10 \neq 0 \): \( D = \mathbb{R} \setminus \{-5\} \).
     (b) \( 12 - 4x \geq 0 \), also \( x \leq 3 \): \( D = \;]{-\infty};\, 3] \).<br>
     (c) \( x > 1 \) und \( x \neq 6 \): \( D = \;]1;\, +\infty[ \;\setminus\; \{6\} \).</p>''')
     + loes(7, r'''    <p>(a) Eine: \( \sqrt{x} \) beginnt bei \(0\) und steigt, die Gerade beginnt dort bei \(3\) und fällt.<br>
     (b) Keine: Die Gerade \( y = x - 3 \) verläuft ganz unterhalb der Parabel (\( x^2 - x + 3 = 0 \) hat die Diskriminante \( -11 \)).<br>
     (c) Zwei: Die horizontale Gerade \( y = 4 \) schneidet beide Äste von \( |x| \).</p>''')
-    + loes(8, r'''    <p>\( 4x - 12 = x + 6 \), also \( 3x = 18 \) und \( L = \{6\} \). Probe: links \( 4 \cdot 3 = 12 \), rechts \( 6 + 6 = 12 \) ✓</p>''')
-    + loes(9, r'''    <p>\( (x-6)(x+4) = 0 \), also \( L = \{-4;\ 6\} \). Vieta: Produkt \(-24\) ✓, Summe \(2\) ✓</p>''')
+    + loes(8, r'''    <p>\( 4x - 12 = x + 6 \), also \( 3x = 18 \) und \( \mathbb{L} = \{6\} \). Probe: links \( 4 \cdot 3 = 12 \), rechts \( 6 + 6 = 12 \) ✓</p>''')
+    + loes(9, r'''    <p>\( (x-6)(x+4) = 0 \), also \( \mathbb{L} = \{-4;\ 6\} \). Vieta: Produkt \(-24\) ✓, Summe \(2\) ✓</p>''')
     + loes(10, r'''    <p>\( D = \mathbb{R} \setminus \{-1;\ 2\} \). Mit beiden Nennern multiplizieren: \( 10(x+1) = 4(x-2) \), also
-    \( 6x = -18 \) und \( x = -3 \). Die Zahl \(-3\) liegt in \(D\): \( L = \{-3\} \). Probe: \( \tfrac{10}{-5} = -2 = \tfrac{4}{-2} \) ✓</p>''')
+    \( 6x = -18 \) und \( x = -3 \). Die Zahl \(-3\) liegt in \(D\): \( \mathbb{L} = \{-3\} \). Probe: \( \tfrac{10}{-5} = -2 = \tfrac{4}{-2} \) ✓</p>''')
     + loes(11, r'''    <p>Quadrieren: \( 5x + 14 = x^2 \), also \( x^2 - 5x - 14 = 0 \) und \( (x-7)(x+2) = 0 \).<br>
-    \( x = 7 \): \( \sqrt{49} = 7 \) ✓. \( x = -2 \): \( \sqrt{4} = 2 \neq -2 \), Scheinlösung. \( L = \{7\} \).</p>''')
-    + loes(12, r'''    <p>\( 3^x = 27 = 3^3 \), also \( L = \{3\} \).</p>''')
+    \( x = 7 \): \( \sqrt{49} = 7 \) ✓. \( x = -2 \): \( \sqrt{4} = 2 \neq -2 \), Scheinlösung. \( \mathbb{L} = \{7\} \).</p>''')
+    + loes(12, r'''    <p>\( 3^x = 27 = 3^3 \), also \( \mathbb{L} = \{3\} \).</p>''')
     + loes(13, r'''    <p>Die Division durch \(x\) hat die Lösung \( x = 0 \) vernichtet. Korrekt: \( x^2 + 7x = 0 \), also
-    \( x(x+7) = 0 \) und \( L = \{-7;\ 0\} \). Die Probe hätte den Fehler nicht gezeigt: \( 49 = -7 \cdot (-7) \) geht auf. Sie findet
+    \( x(x+7) = 0 \) und \( \mathbb{L} = \{-7;\ 0\} \). Die Probe hätte den Fehler nicht gezeigt: \( 49 = -7 \cdot (-7) \) geht auf. Sie findet
     Scheinlösungen, aber keine verlorenen Lösungen.</p>''')
 )
 
@@ -4310,12 +4310,12 @@ L_TDS = (
     \[ y = \begin{cases} 9 - 3x + 1 = 10 - 3x & \text{für } x \leq 3 \\ -9 + 3x + 1 = 3x - 8 & \text{für } x > 3 \end{cases} \]
     <p>Kontrolle mit \( x = 4 \): \( |9 - 12| + 1 = 4 \) und \( 3 \cdot 4 - 8 = 4 \) ✓</p>''')
     + loes(11, r'''    <p>(a) \( x^2 - 10 = 6 \Rightarrow x = \pm 4 \) und \( x^2 - 10 = -6 \Rightarrow x = \pm 2 \):
-    \( L = \{-4;\ {-2};\ 2;\ 4\} \).</p>
+    \( \mathbb{L} = \{-4;\ {-2};\ 2;\ 4\} \).</p>
     <p>(b) \( c = 10 \). Der Scheitel \( (0 \mid -10) \) klappt nach \( (0 \mid 10) \). Auf dieser Höhe berührt die Horizontale den
     Buckel des W und schneidet die beiden äusseren Äste.</p>''')
     + loes(12, r'''    <p>Rechter Ast (\( x \geq -2 \)): \( x + 2 = \tfrac{1}{2}x + 4 \Rightarrow x = 4 \) ✓.
     Linker Ast (\( x < -2 \)): \( -x - 2 = \tfrac{1}{2}x + 4 \Rightarrow x = -4 \) ✓.</p>
-    <p>Dazwischen liegt das V unter der Geraden: \( L = \left]-4;\ 4\right[ \).</p>
+    <p>Dazwischen liegt das V unter der Geraden: \( \mathbb{L} = \left]-4;\ 4\right[ \).</p>
 ''' + b_raster(-7, 6, 1, -1, 8, 1, 'Lösung: V mit Knick (−2 | 0) und Gerade, Schnittpunkte (−4 | 2) und (4 | 6)', breite=62,
                kurven=l_ast('#5b2d8e', (-7, 5), (-2, 0), (6, 8)) + (('#b85c00', lambda x: 0.5 * x + 4, -7, 6, (-4, 4)),)))
 )
@@ -4421,54 +4421,201 @@ L_SERIE = (
 #  s4-3a  VEKTORBEGRIFF UND KOMPONENTEN
 # ═══════════════════════════════════════════════════════════════════
 
+M_BLAU, M_ORANGE, M_GRUEN, M_LILA, M_GRAU = '#1a4f8a', '#b85c00', '#1f6b3a', '#5b2d8e', '#6b7280'
+
+
+def m_svg(w, h, inhalt, label, breite):
+    """SVG-Rahmen; breite: '80mm' für Druckseiten, '320px' für die Themenseite (dort zugleich höchstens 100 %)."""
+    stil = f'display:block;width:{breite};margin:2mm auto' if breite.endswith('mm') else \
+        f'display:block;max-width:{breite};width:100%;margin:8px auto;background:#fff'
+    return (f'    <svg viewBox="0 0 {w:.5g} {h:.5g}" style="{stil}" role="img" aria-label="{label}">\n'
+            + '\n'.join('      ' + i for i in inhalt) + '\n    </svg>\n')
+
+
+def m_linie(x1, y1, x2, y2, farbe, dicke=1.5, art=''):
+    a = f' stroke-dasharray="{art}"' if art else ''
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{farbe}" stroke-width="{dicke}"{a}/>'
+
+
+def m_pfeil(x1, y1, x2, y2, farbe, dicke=2.4):
+    w, l = math.atan2(y2 - y1, x2 - x1), 10
+    e = [(x2, y2)] + [(x2 - l * math.cos(w + d), y2 - l * math.sin(w + d)) for d in (0.38, -0.38)]
+    return (m_linie(x1, y1, x2 - 0.7 * l * math.cos(w), y2 - 0.7 * l * math.sin(w), farbe, dicke)
+            + '<polygon points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y in e) + f'" fill="{farbe}"/>')
+
+
+def m_text(x, y, t, farbe='#374151', gr=13, anker='middle', stil=''):
+    return f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anker}" font-family="sans-serif" font-size="{gr}" fill="{farbe}"{stil}>{t}</text>'
+
+
+def m_name(x, y, t, farbe):
+    """Name eines Vektors, Mitte bei (x, y): Jeder Buchstabe trägt einen Pfeil ('a', '2a', 'a+b'); ^AB setzt ihn über zwei."""
+    teile, i = [], 0
+    while i < len(t):
+        n = 3 if t[i] == '^' else 1
+        teile.append(t[i:i + n].lstrip('^')); i += n
+    weite = [17 if len(s) == 2 else 9 if s.isalpha() else 7.5 for s in teile]
+    px, o = x - sum(weite) / 2, []
+    for s, w in zip(teile, weite):
+        kursiv = ' font-style="italic" font-weight="700"' if s.isalpha() else ' font-weight="700"'
+        o.append(f'<text x="{px + w / 2:.1f}" y="{y:.1f}" text-anchor="middle" font-family="sans-serif" font-size="14" fill="{farbe}"{kursiv}'
+                 f' stroke="#fff" stroke-width="3" paint-order="stroke">{s}</text>')
+        if s.isalpha():
+            dy = 14 if s.isupper() or s in 'bdhkl' else 11.5
+            o.append(f'<path d="M{px + 0.5:.1f} {y - dy:.1f}h{w - 1:.1f}m-3 -2.3l3 2.3l-3 2.3" stroke="{farbe}" stroke-width="1.3" fill="none"/>')
+        px += w
+    return ''.join(o)
+
+
+def m_gitter(x0, x1, y0, y1, label, pfeile=(), linien=(), punkte=(), breite='80mm', e=20, achsen=True):
+    """Häuschenraster 1:1. pfeile: (x1, y1, x2, y2, Name, Farbe, dx, dy), dx/dy in Pixeln ab Pfeilmitte;
+    linien: (x1, y1, x2, y2, Farbe) gestrichelt; punkte: (x, y, Text, dx, dy)."""
+    X, Y = (lambda x: 10 + (x - x0) * e), (lambda y: 12 + (y1 - y) * e)
+    o = [m_linie(X(i), Y(y0), X(i), Y(y1), '#cfd4dc', 0.8) for i in range(x0, x1 + 1)]
+    o += [m_linie(X(x0), Y(i), X(x1), Y(i), '#cfd4dc', 0.8) for i in range(y0, y1 + 1)]
+    if achsen:
+        o += [m_linie(X(x0), Y(0), X(x1) + 6, Y(0), '#374151', 1.3), m_linie(X(0), Y(y0), X(0), Y(y1) - 6, '#374151', 1.3),
+              m_text(X(x1) + 10, Y(0) + 4, 'x', gr=12), m_text(X(0) + 9, Y(y1) - 2, 'y', gr=12)]
+        o += [m_text(X(i), Y(0) + 13, str(i).replace('-', '−'), M_GRAU, 10) for i in range(x0 + 1, x1) if i and i % 2 == 0]
+        o += [m_text(X(0) - 4, Y(i) + 4, str(i).replace('-', '−'), M_GRAU, 10, 'end') for i in range(y0 + 1, y1) if i and i % 2 == 0]
+    o += [m_linie(X(a), Y(b), X(c), Y(d), f, 1.5, '5 4') for a, b, c, d, f in linien]
+    o += [m_pfeil(X(p[0]), Y(p[1]), X(p[2]), Y(p[3]), p[5]) for p in pfeile]
+    o += [m_name(X((p[0] + p[2]) / 2) + p[6], Y((p[1] + p[3]) / 2) + p[7] + 5, p[4], p[5]) for p in pfeile if p[4]]
+    for x, y, t, dx, dy in punkte:
+        o += [f'<circle cx="{X(x):.1f}" cy="{Y(y):.1f}" r="3.2" fill="#374151"/>', m_text(X(x) + dx, Y(y) + dy, t, gr=12, stil=' font-weight="700"')]
+    return m_svg(20 + (x1 - x0) * e + 8, 24 + (y1 - y0) * e, o, label, breite)
+
+
+def m_raum(label, w, h, ox, oy, e, kanten=(), verdeckt=(), pfeile=(), linien=(), punkte=(), achsen=None, texte=(), breite='70mm'):
+    """Schrägbild: x nach rechts, y nach hinten (verkürzt), z nach oben. Koordinaten sind Tripel."""
+    P = lambda p: (ox + e * (p[0] + 0.42 * p[1]), oy - e * (p[2] + 0.34 * p[1]))
+    o = []
+    if achsen:
+        for ende, n, dx, dy in zip([(achsen[0], 0, 0), (0, achsen[1], 0), (0, 0, achsen[2])], 'xyz', (3, 9, -9), (14, 2, 6)):
+            a, b = P((0, 0, 0)), P(ende)
+            o += [m_pfeil(*a, *b, M_GRAU, 1.2), m_text(b[0] + dx, b[1] + dy, n, M_GRAU, 13)]
+    o += [m_linie(*P(a), *P(b), '#8a93a0', 1.3, '5 4') for a, b in verdeckt]
+    o += [m_linie(*P(a), *P(b), '#374151', 1.7) for a, b in kanten]
+    o += [m_linie(*P(a), *P(b), f, 1.6, '5 4') for a, b, f in linien]
+    for a, b, n, f, dx, dy in pfeile:
+        p, q = P(a), P(b)
+        o += [m_pfeil(*p, *q, f)] + ([m_name((p[0] + q[0]) / 2 + dx, (p[1] + q[1]) / 2 + dy + 5, n, f)] if n else [])
+    for a, t, dx, dy in punkte:
+        x, y = P(a)
+        o += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.8" fill="#374151"/>', m_text(x + dx, y + dy, t, gr=13, stil=' font-weight="700"')]
+    o += [m_text(P(a)[0] + dx, P(a)[1] + dy, t, f, 12) for a, t, f, dx, dy in texte]
+    return m_svg(w, h, o, label, breite)
+
+
+def m_koerper(was, breite, pfeile=(), punkte=(), label=''):
+    """Quader (Ecken A bis H) oder quadratische Pyramide (A bis D, S) mit beschrifteten Ecken."""
+    if was == 'quader':
+        k = dict(A=(0, 0, 0), B=(6, 0, 0), C=(6, 4.5, 0), D=(0, 4.5, 0), E=(0, 0, 3.4), F=(6, 0, 3.4), G=(6, 4.5, 3.4), H=(0, 4.5, 3.4))
+        kanten, verdeckt = 'AB BC AE BF CG EF FG GH HE', 'AD DC DH'
+        lage = dict(A=(-9, 10), B=(8, 13), C=(11, 5), D=(-10, -3), E=(-10, 2), F=(-8, 14), G=(10, -3), H=(-7, -7))
+        mass = (262, 168, 24, 148, 25)
+    elif was == 'pyramide':
+        k = dict(A=(0, 0, 0), B=(6, 0, 0), C=(6, 6, 0), D=(0, 6, 0), S=(3, 3, 6))
+        kanten, verdeckt = 'AB BC AS BS CS', 'AD DC DS'
+        lage = dict(A=(-9, 10), B=(8, 13), C=(11, 5), D=(-2, -9), S=(0, -9))
+        mass = (254, 214, 24, 192, 24)
+    else:  # Zelt: Dreiecksprisma, S und T auf dem First
+        k = dict(A=(0, 0, 0), B=(4, 0, 0), S=(2, 0, 3), D=(0, 6, 0), C=(4, 6, 0), T=(2, 6, 3))
+        kanten, verdeckt = 'AB BS SA BC CT ST', 'AD DC DT'
+        lage = dict(A=(-9, 10), B=(8, 13), C=(11, 8), D=(-11, -2), S=(-10, -4), T=(4, -8))
+        mass = (262, 202, 24, 180, 32)
+    paar = lambda t: [(k[p[0]], k[p[1]]) for p in t.split()]
+    return m_raum(label, *mass, paar(kanten), paar(verdeckt), breite=breite,
+                  pfeile=[(k.get(a, a), k.get(b, b), n, f, dx, dy) for a, b, n, f, dx, dy in pfeile],
+                  punkte=[(k[n], n, *lage[n]) for n in k] + list(punkte))
+
+
 M_HANDOUT = r'''
   <h2>1. Vektorbegriff</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Vektor</div>
-    <p>Ein <strong>Vektor</strong> \( \vec{a} \) ist die Klasse aller Pfeile gleicher Länge und
-    Richtung — eine <strong>Verschiebung</strong> ohne festen Ort. Skalare Grössen (Masse, Zeit)
-    brauchen nur eine Zahl; vektorielle (Kraft, Geschwindigkeit) zusätzlich eine Richtung.</p>
+    <p>Ein <strong>Vektor</strong> \( \vec{a} \) ist die Menge aller Pfeile mit gleicher Länge und gleicher
+    Richtung: eine <strong>Verschiebung</strong> ohne festen Ort. Skalare Grössen (Masse, Zeit)
+    brauchen nur eine Zahl, vektorielle (Kraft, Geschwindigkeit) zusätzlich eine Richtung.</p>
   </div>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Betrag (Norm)</td><td>\( |\vec{a}| \geq 0 \) — die Pfeillänge</td></tr>
-      <tr><td class="li">Nullvektor / Gegenvektor</td><td>\( \vec{0} \) (Länge 0) · \( -\vec{a} \) (umgedreht); \( \vec{a} + (-\vec{a}) = \vec{0} \)</td></tr>
-      <tr><td class="li">kollinear</td><td>\( \vec{b} = s\,\vec{a} \) — parallele Pfeile (gleicher Faktor in allen Komponenten)</td></tr>
+      <tr><td class="li" style="width:30%">Betrag (Norm)</td><td class="li">\( |\vec{a}| \geq 0 \), die Länge des Pfeils</td></tr>
+      <tr><td class="li">Nullvektor</td><td class="li">\( \vec{0} \): Länge 0, keine bestimmte Richtung</td></tr>
+      <tr><td class="li">Gegenvektor</td><td class="li">\( -\vec{a} \): gleich lang, entgegengesetzt gerichtet; \( \vec{a} + (-\vec{a}) = \vec{0} \)</td></tr>
+      <tr><td class="li">kollinear (linear abhängig)</td><td class="li">\( \vec{b} = s\,\vec{a} \), beide nicht \( \vec{0} \): gleicher Faktor in allen Komponenten, die Pfeile sind parallel</td></tr>
     </tbody>
   </table>
 
   <h2>2. Operationen</h2>
-  <p><strong>Addition:</strong> Pfeile aneinanderhängen (oder Parallelogramm) ·
-  <strong>Subtraktion:</strong> Gegenvektor addieren · <strong>skalare Multiplikation:</strong>
-  strecken (\( s < 0 \): umdrehen). Komponentenweise:</p>
+  <div style="display:flex;gap:6mm;justify-content:center;break-inside:avoid">
+    <div style="text-align:center">''' + m_gitter(0, 5, 0, 4, 'Pfeil b hängt an der Spitze von Pfeil a, die Summe geht vom Anfang von a zur Spitze von b',
+        [(0, 0, 4, 1, 'a', M_BLAU, 4, 14), (4, 1, 5, 4, 'b', M_ORANGE, -15, 0), (0, 0, 5, 4, 'a+b', M_LILA, -18, -10)], breite='42mm', achsen=False).strip() + r'''<strong>addieren:</strong><br>Pfeile aneinanderhängen</div>
+    <div style="text-align:center">''' + m_gitter(0, 5, 0, 4, 'Pfeile a und b beginnen im gleichen Punkt, die Differenz a minus b geht von der Spitze von b zur Spitze von a',
+        [(0, 0, 4, 1, 'a', M_BLAU, 4, 14), (0, 0, 1, 4, 'b', M_ORANGE, 14, -8), (1, 4, 4, 1, 'a−b', M_LILA, 22, -6)], breite='42mm', achsen=False).strip() + r'''<strong>subtrahieren:</strong><br>von der Spitze von \(\vec{b}\) zur Spitze von \(\vec{a}\)</div>
+    <div style="text-align:center">''' + m_gitter(0, 5, 0, 4, 'Pfeil a, darüber der doppelt so lange Pfeil 2a und der gleich lange, umgekehrte Pfeil minus a',
+        [(0, 0, 2, 1, 'a', M_BLAU, 8, 12), (0, 2, 4, 4, '2a', M_LILA, -6, -12), (5, 2, 3, 1, '−a', M_ORANGE, 6, 14)], breite='42mm', achsen=False).strip() + r'''<strong>vervielfachen:</strong><br>strecken, bei \( s < 0 \) umdrehen</div>
+  </div>
+  <p>In Komponenten rechnet man jede Zeile für sich, im Raum sind es drei Zeilen:</p>
   \[ \binom{a_1}{a_2} \pm \binom{b_1}{b_2} = \binom{a_1 \pm b_1}{a_2 \pm b_2}, \qquad
      s\binom{a_1}{a_2} = \binom{s a_1}{s a_2} \]
 
   <h2>3. Komponenten, Ortsvektor, Betrag</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Ortsvektor</td><td>\( \vec{r}_A = \vec{OA} \) — Komponenten = Koordinaten von \(A\)</td></tr>
-      <tr><td class="li">Verbindungsvektor</td><td>\( \vec{AB} = \vec{r}_B - \vec{r}_A \) — «Spitze minus Fuss»</td></tr>
-      <tr><td class="li">Betrag (Ebene / Raum)</td><td>\( |\vec{a}| = \sqrt{a_1^2 + a_2^2} \) bzw. \( \sqrt{a_1^2 + a_2^2 + a_3^2} \)</td></tr>
-      <tr><td class="li">Mittelpunkt / Schwerpunkt</td><td>\( \vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \) · \( \vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \)</td></tr>
+      <tr><td class="li" style="width:30%">Ortsvektor</td><td class="li">\( \vec{r}_A = \vec{OA} \): seine Komponenten sind die Koordinaten von \(A\)</td></tr>
+      <tr><td class="li">Verbindungsvektor</td><td class="li">\( \vec{AB} = \vec{r}_B - \vec{r}_A \), «Spitze minus Fuss»; der Abstand von \(A\) und \(B\) ist \( |\vec{AB}| \)</td></tr>
+      <tr><td class="li">Betrag in der Ebene</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2} \)</td></tr>
+      <tr><td class="li">Betrag im Raum</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2} \) (Raumdiagonale eines Quaders)</td></tr>
+    </tbody>
+  </table>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:30%">Mittelpunkt von \(AB\)</td><td class="li">\( \vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \)</td></tr>
+      <tr><td class="li">Schwerpunkt von \(ABC\)</td><td class="li">\( \vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \)</td></tr>
+      <tr><td class="li">Parallelogramm \(ABCD\)</td><td class="li">\( \vec{AD} = \vec{BC} \), also \( \vec{r}_D = \vec{r}_A + \vec{BC} \)</td></tr>
     </tbody>
   </table>
 
   <h2>4. Polarform (nur Ebene)</h2>
-  <p>polar → kartesisch: \( a_1 = r\cos\varphi \), \( a_2 = r\sin\varphi \) ·
-  kartesisch → polar: \( r = \sqrt{a_1^2 + a_2^2} \), \( \tan\varphi = a_2/a_1 \) —
-  <strong>Quadrant an den Vorzeichen prüfen</strong> (2./3. Quadrant: \( 180° \) addieren).</p>
+  <p>\( (r;\ \varphi) \): \(r\) ist der Betrag, \( \varphi \) der Winkel von der positiven \(x\)-Achse zum Vektor, im
+  Gegenuhrzeigersinn gemessen, mit \( 0° \leq \varphi < 360° \).</p>
+  \[ a_1 = r\cos\varphi, \quad a_2 = r\sin\varphi, \qquad r = \sqrt{a_1^2 + a_2^2}, \quad \tan\varphi = \frac{a_2}{a_1} \ (a_1 \neq 0) \]
+  <table class="ftb-tabelle">
+    <thead><tr><th>Lage des Vektors</th><th>Winkel</th></tr></thead>
+    <tbody>
+      <tr><td class="li" style="width:45%">1. Quadrant</td><td class="li">\( \varphi = \arctan\tfrac{a_2}{a_1} \)</td></tr>
+      <tr><td class="li">2. oder 3. Quadrant (\( a_1 < 0 \))</td><td class="li">\( \varphi = \arctan\tfrac{a_2}{a_1} + 180° \)</td></tr>
+      <tr><td class="li">4. Quadrant</td><td class="li">\( \varphi = \arctan\tfrac{a_2}{a_1} + 360° \)</td></tr>
+      <tr><td class="li">auf der \(y\)-Achse (\( a_1 = 0 \))</td><td class="li">\( \varphi = 90° \) oder \( \varphi = 270° \)</td></tr>
+    </tbody>
+  </table>
 
-  <h2>5. Einheitsvektor und Linearkombination</h2>
-  <p><strong>Normieren:</strong> \( \vec{e}_a = \vec{a}/|\vec{a}| \) (Betrag 1, gleiche Richtung).
-  <strong>Linearkombination:</strong> \( \vec{c} = s\,\vec{a} + t\,\vec{b} \) — bei nicht
-  kollinearen \( \vec{a}, \vec{b} \) ist jeder ebene Vektor eindeutig zerlegbar
-  (Gleichungssystem in \(s\), \(t\)).</p>
+  <h2>5. Einheitsvektor und vorgegebene Länge</h2>
+  <p>Normieren heisst durch den Betrag teilen: \( \vec{e}_a = \dfrac{1}{|\vec{a}|}\,\vec{a} \) hat die Länge 1 und die Richtung von
+  \( \vec{a} \neq \vec{0} \). Der Vektor mit der Länge \( \ell \) in dieser Richtung ist \( \ell \cdot \vec{e}_a \), in der
+  Gegenrichtung \( -\ell \cdot \vec{e}_a \).</p>
+
+  <h2>6. Linearkombination und Vektorzug</h2>
+  <div style="display:flex;gap:6mm;align-items:center;break-inside:avoid">
+    <div style="flex:1">
+      <p>Sind \( \vec{a} \) und \( \vec{b} \) nicht kollinear, lässt sich jeder ebene Vektor eindeutig zerlegen:
+      \( \vec{c} = s\,\vec{a} + t\,\vec{b} \).</p>
+      <p><strong>Zeichnerisch:</strong> durch die Spitze von \( \vec{c} \) Parallelen zu den beiden Richtungen legen. Sie schneiden
+      \( s\,\vec{a} \) und \( t\,\vec{b} \) ab.</p>
+      <p><strong>Rechnerisch:</strong> Die Komponenten geben zwei Gleichungen für \(s\) und \(t\).</p>
+      <p><strong>Vektorzug in Figuren und Körpern:</strong> Gehe auf bekannten Wegen vom Anfangs- zum Endpunkt. Wer einen Pfeil
+      rückwärts durchläuft, setzt ein Minus. Parallele, gleich lange Kanten sind derselbe Vektor.</p>
+    </div>
+''' + m_gitter(-3, 4, -1, 5, 'Parallelogramm mit den Ecken (0 | 0), (4 | 2), (2 | 4) und (−2 | 2); die Diagonale c ist die Summe von 2a und 2b',
+    [(0, 0, 4, 2, '2a', M_LILA, 32, 6), (0, 0, -2, 2, '2b', M_LILA, -18, 8), (0, 0, 2, 4, 'c', M_GRUEN, 10, -14),
+     (0, 0, 2, 1, 'a', M_BLAU, 6, 16), (0, 0, -1, 1, 'b', M_ORANGE, -9, 12)],
+    [(4, 2, 2, 4, M_ORANGE), (-2, 2, 2, 4, M_BLAU)], breite='56mm', achsen=False) + r'''  </div>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Komponentenweise rechnen, Betrag mit Pythagoras, Verbindungsvektor «Spitze minus Fuss»,
-    Normieren durch die Länge teilen — und bei der Polarform immer den Quadranten kontrollieren.</p>
+    <p>Komponentenweise rechnen, den Betrag mit Pythagoras bestimmen, beim Verbindungsvektor «Spitze minus Fuss», zum Normieren durch
+    die Länge teilen und bei der Polarform immer den Quadranten kontrollieren.</p>
   </div>
 '''
 
@@ -4476,225 +4623,310 @@ M_FORMELAUSZUG = r'''
   <h2>1. Grundformeln</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Verbindungsvektor</td><td>\( \vec{AB} = \vec{r}_B - \vec{r}_A \)</td></tr>
-      <tr><td class="li">Betrag</td><td>\( |\vec{a}| = \sqrt{a_1^2 + a_2^2\ (+\,a_3^2)} \)</td></tr>
-      <tr><td class="li">Einheitsvektor</td><td>\( \vec{e}_a = \dfrac{\vec{a}}{|\vec{a}|} \)</td></tr>
-      <tr><td class="li">Kollinearität</td><td>\( \vec{b} = s\,\vec{a} \)</td></tr>
+      <tr><td class="li" style="width:35%">Verbindungsvektor</td><td class="li">\( \vec{AB} = \vec{r}_B - \vec{r}_A \)</td></tr>
+      <tr><td class="li">Betrag (Ebene)</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2} \)</td></tr>
+      <tr><td class="li">Betrag (Raum)</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2} \)</td></tr>
+      <tr><td class="li">Einheitsvektor</td><td class="li">\( \vec{e}_a = \dfrac{1}{|\vec{a}|}\,\vec{a} \quad (\vec{a} \neq \vec{0}) \)</td></tr>
+      <tr><td class="li">Länge \( \ell \) in Richtung \( \vec{a} \)</td><td class="li">\( \ell \cdot \vec{e}_a \), Gegenrichtung \( -\ell \cdot \vec{e}_a \)</td></tr>
+      <tr><td class="li">Kollinearität (beide nicht \( \vec{0} \))</td><td class="li">\( \vec{b} = s\,\vec{a} \)</td></tr>
     </tbody>
   </table>
 
   <h2>2. Operationen (komponentenweise)</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Addition / Subtraktion</td><td>\( (a_i \pm b_i) \) je Komponente</td></tr>
-      <tr><td class="li">skalare Multiplikation</td><td>\( (s\,a_i) \) je Komponente; \( s < 0 \) dreht die Richtung</td></tr>
-      <tr><td class="li">Linearkombination</td><td>\( \vec{c} = s\,\vec{a} + t\,\vec{b} \) — LGS für \(s\), \(t\)</td></tr>
+      <tr><td class="li" style="width:35%">Addition / Subtraktion</td><td class="li">\( \binom{a_1}{a_2} \pm \binom{b_1}{b_2} = \binom{a_1 \pm b_1}{a_2 \pm b_2} \)</td></tr>
+      <tr><td class="li">skalare Multiplikation</td><td class="li">\( s\binom{a_1}{a_2} = \binom{s a_1}{s a_2} \); \( s < 0 \) dreht die Richtung um</td></tr>
+      <tr><td class="li">Linearkombination</td><td class="li">\( \vec{c} = s\,\vec{a} + t\,\vec{b} \), Gleichungssystem für \(s\) und \(t\)</td></tr>
     </tbody>
   </table>
 
-  <h2>3. Polarform (Ebene)</h2>
+  <h2>3. Polarform (Ebene, \( 0° \leq \varphi < 360° \))</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">polar → kartesisch</td><td>\( a_1 = r\cos\varphi, \quad a_2 = r\sin\varphi \)</td></tr>
-      <tr><td class="li">kartesisch → polar</td><td>\( r = \sqrt{a_1^2+a_2^2}, \quad \tan\varphi = a_2/a_1 \) (Quadrant!)</td></tr>
+      <tr><td class="li" style="width:35%">polar → kartesisch</td><td class="li">\( a_1 = r\cos\varphi, \quad a_2 = r\sin\varphi \)</td></tr>
+      <tr><td class="li">kartesisch → polar</td><td class="li">\( r = \sqrt{a_1^2+a_2^2}, \quad \tan\varphi = \tfrac{a_2}{a_1} \quad (a_1 \neq 0) \)</td></tr>
+      <tr><td class="li">Korrektur zu \( \arctan\tfrac{a_2}{a_1} \)</td><td class="li">1. Quadrant: keine; 2. und 3. Quadrant: \( +180° \); 4. Quadrant: \( +360° \)</td></tr>
+      <tr><td class="li">auf der \(y\)-Achse (\( a_1 = 0 \))</td><td class="li">\( \varphi = 90° \) oder \( \varphi = 270° \)</td></tr>
     </tbody>
   </table>
 
   <h2>4. Punkte aus Vektoren</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Mittelpunkt \(AB\)</td><td>\( \vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \)</td></tr>
-      <tr><td class="li">Schwerpunkt \(ABC\)</td><td>\( \vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \)</td></tr>
+      <tr><td class="li" style="width:35%">Mittelpunkt \(AB\)</td><td class="li">\( \vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \)</td></tr>
+      <tr><td class="li">Schwerpunkt \(ABC\)</td><td class="li">\( \vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \)</td></tr>
+      <tr><td class="li">Parallelogramm \(ABCD\)</td><td class="li">\( \vec{r}_D = \vec{r}_A + \vec{BC} \)</td></tr>
     </tbody>
   </table>
 '''
 
 M_TDS = (
-    A_TDS_INTRO
-    + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
-    <div class="lueckentext">
-      Ein Vektor hat <span class="lueck"></span> und <span class="lueck"></span>,<br>
-      aber keinen festen Ort. Der Gegenvektor \( -\vec{a} \) ist gleich lang,<br>
-      aber <span class="lueck"></span> gerichtet.
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>14 Aufgaben. Bearbeite alle in einem Zug, ohne in die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am
+    Ende. <strong>Hilfsmittel:</strong> Formelsammlung Promath und Lineal, Taschenrechner nur für Aufgabe 14.
+    <strong>Zeitvorgabe:</strong> ca. 75 Minuten.</p>
+  </div>
+'''
+    + '  <div class="gruppe-titel">Begriffe und Pfeile</div>\n'
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <div class="lueckentext">
+      Ein Vektor und sein <span class="lueck"></span> ergeben zusammen den Nullvektor.<br>
+      Der Vektor vom Ursprung zum Punkt \(P\) heisst <span class="lueck"></span> von \(P\).<br>
+      Ein Vektor mit dem Betrag 1 heisst <span class="lueck"></span>.<br>
+      Vielfache voneinander (nicht \( \vec{0} \)) heissen <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Skalar oder Vektor?', 1, r'''    <p>Entscheide: (a) Temperatur &nbsp; (b) Windgeschwindigkeit &nbsp; (c) Masse &nbsp;
-    (d) Kraft</p>
-''' + LINS)
-    + aufg(3, 'Komponenten ablesen', 1, r'''    <p>Ein Pfeil führt von \( A(1 \mid 3) \) nach \( B(4 \mid 1) \). Gib den Vektor
-    \( \vec{AB} \) an.</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Operationen</div>\n'
-    + aufg(4, 'Komponentenweise rechnen', 1, r'''    <p>\( \vec{a} = \binom{3}{1} \), \( \vec{b} = \binom{1}{2} \). Berechne
-    \( \vec{a} + \vec{b} \), \( \vec{a} - \vec{b} \) und \( 2\vec{a} \).</p>
-''' + LINS)
-    + aufg(5, 'Beträge', 2, r'''    <p>Berechne \( \left|\binom{3}{4}\right| \) und
-    \( \left|\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\right| \).</p>
-''' + LINS)
-    + aufg(6, 'Kollinear?', 2, r'''    <p>Sind \( \binom{2}{3} \) und \( \binom{6}{9} \) kollinear? Und \( \binom{2}{3} \)
-    und \( \binom{6}{8} \)?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Polarform und Einheitsvektor</div>\n'
-    + aufg(7, 'Polar → kartesisch', 2, r'''    <p>\( r = 6 \), \( \varphi = 30° \). Berechne die Komponenten.</p>
-''' + LINS)
-    + aufg(8, 'Kartesisch → polar', 2, r'''    <p>Gib \( \binom{3}{4} \) in Polarform an.</p>
-''' + LINS)
-    + aufg(9, 'Quadranten-Falle', 3, r'''    <p>Bestimme die Polarform von \( \binom{-2}{2} \) — Vorsicht beim Winkel!</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Zerlegung und Punkte</div>\n'
-    + aufg(10, 'Normieren', 2, r'''    <p>Bestimme den Einheitsvektor zu \( \binom{3}{4} \).</p>
-''' + LINS)
-    + aufg(11, 'Linearkombination', 3, r'''    <p>Zerlege \( \vec{c} = \binom{5}{1} \) in die Richtungen \( \binom{2}{1} \) und
-    \( \binom{1}{-1} \).</p>
-''' + LINS)
-    + aufg(12, 'Mittelpunkt im Raum', 3, r'''    <p>Berechne den Mittelpunkt der Strecke von \( A(1 \mid 2 \mid 3) \) nach
-    \( B(5 \mid 0 \mid 1) \).</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Länge</strong> (Betrag) und <strong>Richtung</strong>;
-    <strong>entgegengesetzt</strong>.</p>''')
-    + loes(2, r'''    <p>(a) Skalar · (b) Vektor · (c) Skalar · (d) Vektor.</p>''')
-    + loes(3, r'''    <p>\( \vec{AB} = \binom{4-1}{1-3} = \binom{3}{-2} \).</p>''')
-    + loes(4, r'''    <p>\( \binom{4}{3} \), \( \binom{2}{-1} \), \( \binom{6}{2} \).</p>''')
-    + loes(5, r'''    <p>\( \sqrt{9+16} = 5 \) und \( \sqrt{4+1+4} = 3 \).</p>''')
-    + loes(6, r'''    <p>\( \binom{6}{9} = 3\binom{2}{3} \) — kollinear. \( \binom{6}{8} \): Faktor wäre 3
-    bzw. \( \tfrac{8}{3} \) — nicht kollinear.</p>''')
-    + loes(7, r'''    <p>\( a_1 = 6\cos 30° \approx 5.20 \), \( a_2 = 6\sin 30° = 3 \).</p>''')
-    + loes(8, r'''    <p>\( r = 5 \), \( \varphi = \arctan\tfrac{4}{3} \approx 53.1° \).</p>''')
-    + loes(9, r'''    <p>\( r = 2\sqrt{2} \approx 2.83 \); Rechner: \( \arctan(-1) = -45° \), aber
-    2. Quadrant: \( \varphi = 135° \).</p>''')
-    + loes(10, r'''    <p>\( |\vec{a}| = 5 \Rightarrow \vec{e}_a = \binom{0.6}{0.8} \).</p>''')
-    + loes(11, r'''    <p>\( 2s + t = 5 \), \( s - t = 1 \Rightarrow s = 2 \), \( t = 1 \).</p>''')
-    + loes(12, r'''    <p>\( M(3 \mid 1 \mid 2) \) — Mittelwert der Ortsvektoren.</p>''')
+    + aufg(2, 'Skalar oder Vektor?', 1, r'''    <p>Entscheide und begründe mit einem Satz: (a) Gewichtskraft &nbsp; (b) Volumen &nbsp; (c) Verschiebung &nbsp; (d) Preis</p>
+''' + k_linien(2))
+    + aufg(3, 'Komponenten ablesen', 1, r'''    <p>Ein Häuschen ist eine Einheit. Gib \( \vec{u} \), \( \vec{v} \) und \( \vec{w} \) als Spaltenvektoren an. Berechne dann
+    \( \vec{u} + \vec{v} \) und \( \vec{v} - \vec{w} \).</p>
+''' + m_gitter(0, 9, 0, 6, 'Drei Pfeile im Häuschenraster: u von (0 | 3) nach (4 | 5), v von (8 | 5) nach (6 | 2), w von (1 | 2) nach (4 | 1)',
+                [(0, 3, 4, 5, 'u', M_BLAU, -6, -12), (8, 5, 6, 2, 'v', M_ORANGE, 13, 4), (1, 2, 4, 1, 'w', M_GRUEN, 4, -12)], breite='72mm', achsen=False) + k_linien(3))
+    + aufg(4, 'Mit Pfeilen rechnen', 2, r'''    <p>Zeichne \( \vec{a} = \binom{3}{1} \) und \( \vec{b} = \binom{-2}{2} \) und bestimme zeichnerisch \( \vec{a} + \vec{b} \),
+    \( \vec{a} - \vec{b} \) und \( -\tfrac{1}{2}\vec{b} \). Kontrolliere mit einer Rechnung.</p>
+''' + m_gitter(-4, 8, -3, 5, 'Leeres Häuschenraster mit Achsen zum Zeichnen', breite='92mm') + k_linien(2))
+    + aufg(5, 'Wahr oder falsch?', 2, r'''    <p>Begründe jede Antwort. \( \vec{a} \) und \( \vec{b} \) sind nicht \( \vec{0} \).</p>
+    <p>(a) \( |-3\vec{a}| = 3\,|\vec{a}| \)<br>
+    (b) Es gilt immer \( |\vec{a} + \vec{b}| = |\vec{a}| + |\vec{b}| \).<br>
+    (c) Haben zwei Vektoren denselben Betrag, sind sie gleich.<br>
+    (d) Zu \( \vec{a} \) gibt es genau zwei kollineare Einheitsvektoren.</p>
+''' + k_linien(5))
+    + '  <div class="gruppe-titel">Rechnen mit Komponenten</div>\n'
+    + aufg(6, 'Verbindungsvektor im Raum', 1, r'''    <p>Gegeben sind \( A(2 \mid -1 \mid 4) \) und \( B(-4 \mid 2 \mid -2) \). Berechne \( \vec{AB} \), \( \vec{BA} \) und den
+    Abstand der beiden Punkte.</p>
+''' + k_linien(3))
+    + aufg(7, 'Komponente gesucht', 2, r'''    <p>(a) Für welche Werte \(k\) hat \( \begin{pmatrix} k \\ 2 \\ k \end{pmatrix} \) den Betrag 6?</p>
+    <p>(b) Für welches \(k\) sind \( \binom{-4}{10} \) und \( \binom{6}{k} \) kollinear?</p>
+''' + k_linien(5))
+    + aufg(8, 'Gleich weit entfernt', 3, r'''    <p>Welcher Punkt \(P\) auf der \(x\)-Achse ist von \( A(1 \mid 4) \) und \( B(7 \mid 2) \) gleich weit entfernt?
+    Wie gross ist dieser Abstand?</p>
+''' + k_linien(6))
+    + aufg(9, 'Parallelogramm', 2, r'''    <p>\(ABCD\) ist ein Parallelogramm mit \( A(-2 \mid 1) \), \( B(4 \mid -1) \) und \( C(7 \mid 4) \). Bestimme \(D\) und den
+    Schnittpunkt \(M\) der Diagonalen.</p>
+''' + k_linien(4))
+    + '  <div class="gruppe-titel">Richtungen, Zerlegung, Vektorzug</div>\n'
+    + aufg(10, 'Normieren und Länge vorgeben', 2, r'''    <p>Gegeben ist \( \vec{a} = \begin{pmatrix} -3 \\ 6 \\ 2 \end{pmatrix} \). Bestimme den Einheitsvektor \( \vec{e}_a \) und den
+    Vektor mit der Länge 21, der in die Gegenrichtung von \( \vec{a} \) zeigt.</p>
+''' + k_linien(4))
+    + aufg(11, 'Zerlegen', 3, r'''    <p>Zerlege \( \vec{c} = \binom{5}{4} \) in die Richtungen \( \vec{a} = \binom{3}{1} \) und \( \vec{b} = \binom{-1}{2} \), zuerst
+    zeichnerisch, dann mit einem Gleichungssystem.</p>
+''' + m_gitter(-3, 8, -1, 5, 'Leeres Häuschenraster mit Achsen zum Zeichnen', breite='84mm') + k_linien(4))
+    + aufg(12, 'Vektorzug im Zelt', 3, r'''    <p>Ein Zelt ist ein gerades Dreiecksprisma. Gegeben sind \( \vec{a} = \vec{AB} \), \( \vec{b} = \vec{AD} \) und \( \vec{c} = \vec{AS} \).
+    Schreibe \( \vec{BS} \), \( \vec{DB} \), \( \vec{AT} \) und den Vektor \( \vec{AM} \) zur Mitte \(M\) der Strecke \(BT\) mit \( \vec{a} \), \( \vec{b} \) und \( \vec{c} \).</p>
+''' + m_koerper('zelt', '68mm', [('A', 'B', 'a', M_BLAU, 0, 13), ('A', 'D', 'b', M_ORANGE, 8, 13), ('A', 'S', 'c', M_GRUEN, -12, -4)],
+                label='Dreiecksprisma mit den Dreiecken ABS vorne und DCT hinten und den Vektoren a von A nach B, b von A nach D, c von A nach S') + k_linien(4))
+    + aufg(13, 'Fehlersuche', 2, r'''    <p>Jemand gibt \( \binom{-3}{-3} \) in Polarform an: «\( r = 3\sqrt{2} \), \( \arctan 1 = 45° \), also \( (3\sqrt{2};\ 45°) \).»
+    Welcher Vektor hat diese Polarform, und wie lautet die richtige Antwort?</p>
+''' + k_linien(3))
+    + '  <div class="gruppe-titel">Mit Taschenrechner</div>\n'
+    + aufg(14, 'Polarform', 2, r'''    <p>Rechne um und runde auf zwei Dezimalen:</p>
+    <p>(a) \( (12;\ 250°) \) in Komponenten &nbsp;&nbsp; (b) \( \binom{-9}{4} \) in Polarform &nbsp;&nbsp; (c) \( \binom{0}{-7} \) in Polarform</p>
+''' + k_linien(5))
+    + L_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p><strong>Gegenvektor</strong>; <strong>Ortsvektor</strong>; <strong>Einheitsvektor</strong>; <strong>kollinear</strong>.</p>''')
+    + loes(2, r'''    <p>(a) und (c) sind Vektoren, sie haben eine Richtung. (b) und (d) sind Skalare, eine Zahl mit Einheit genügt.</p>''')
+    + loes(3, r'''    <p>\( \vec{u} = \binom{4}{2} \), \( \vec{v} = \binom{-2}{-3} \), \( \vec{w} = \binom{3}{-1} \);
+    \( \vec{u} + \vec{v} = \binom{2}{-1} \), \( \vec{v} - \vec{w} = \binom{-5}{-2} \).</p>''')
+    + loes(4, r'''    <p>\( \vec{a} + \vec{b} = \binom{1}{3} \), \( \vec{a} - \vec{b} = \binom{5}{-1} \), \( -\tfrac{1}{2}\vec{b} = \binom{1}{-1} \) (halb so lang wie
+    \( \vec{b} \), umgekehrt gerichtet).</p>
+''' + m_gitter(-3, 7, -2, 4, 'Die Pfeile a, b, a plus b nach (1 | 3), a minus b nach (5 | −1) und minus ein halb b nach (1 | −1)',
+                [(0, 0, 3, 1, 'a', M_BLAU, 12, -14), (0, 0, -2, 2, 'b', M_ORANGE, -12, 6), (0, 0, 1, 3, 'a+b', M_LILA, -30, -30),
+                 (0, 0, 5, -1, 'a−b', M_GRUEN, 42, 22), (0, 0, 1, -1, '−½b', M_ORANGE, -14, 18)],
+                [(3, 1, 1, 3, M_ORANGE), (3, 1, 5, -1, M_ORANGE)], breite='72mm'))
+    + loes(5, r'''    <p>(a) Wahr: Der Pfeil wird dreimal so lang, das Minuszeichen dreht nur die Richtung um. (b) Falsch: Es gilt nur bei gleicher
+    Richtung. Mit \( \vec{b} = -\vec{a} \) ist die linke Seite sogar 0. (c) Falsch: Auch die Richtung muss übereinstimmen.
+    (d) Wahr: \( \vec{e}_a \) und \( -\vec{e}_a \).</p>''')
+    + loes(6, r'''    <p>\( \vec{AB} = \begin{pmatrix} -6 \\ 3 \\ -6 \end{pmatrix} \), \( \vec{BA} = \begin{pmatrix} 6 \\ -3 \\ 6 \end{pmatrix} \),
+    Abstand \( \sqrt{36 + 9 + 36} = \sqrt{81} = 9 \).</p>''')
+    + loes(7, r'''    <p>(a) \( 2k^2 + 4 = 36 \), also \( k^2 = 16 \) und \( k = \pm 4 \).<br>
+    (b) Der Faktor ist \( \tfrac{6}{-4} = -1.5 \), also \( k = -1.5 \cdot 10 = -15 \).</p>''')
+    + loes(8, r'''    <p>\( P(x \mid 0) \) mit \( |\vec{AP}| = |\vec{BP}| \). Quadriert: \( (x-1)^2 + 16 = (x-7)^2 + 4 \), also
+    \( -2x + 17 = -14x + 53 \) und \( x = 3 \). Der Punkt ist \( P(3 \mid 0) \), der Abstand \( \sqrt{4 + 16} = 2\sqrt{5} \).
+    Kontrolle mit \(B\): \( \sqrt{16 + 4} = 2\sqrt{5} \) ✓</p>''')
+    + loes(9, r'''    <p>\( \vec{r}_D = \vec{r}_A + \vec{BC} = \binom{-2}{1} + \binom{3}{5} = \binom{1}{6} \), also \( D(1 \mid 6) \). \(M\) ist die Mitte von
+    \(AC\): \( M(2.5 \mid 2.5) \). Die Mitte von \(BD\) ist derselbe Punkt ✓</p>''')
+    + loes(10, r'''    <p>\( |\vec{a}| = \sqrt{9 + 36 + 4} = 7 \), also \( \vec{e}_a = \tfrac{1}{7}\begin{pmatrix} -3 \\ 6 \\ 2 \end{pmatrix} \).
+    Gesucht ist \( -21 \cdot \vec{e}_a = -3\vec{a} = \begin{pmatrix} 9 \\ -18 \\ -6 \end{pmatrix} \).</p>''')
+    + loes(11, r'''    <p>Die Parallelen durch die Spitze von \( \vec{c} \) schneiden \( 2\vec{a} = \binom{6}{2} \) und \( 1\vec{b} = \binom{-1}{2} \) ab.</p>
+''' + m_gitter(-2, 7, -1, 5, 'Parallelogramm mit den Ecken (0 | 0), (6 | 2), (5 | 4) und (−1 | 2); die Diagonale ist c',
+                [(0, 0, 6, 2, '2a', M_LILA, 38, 8), (0, 0, 3, 1, 'a', M_BLAU, -6, 15), (0, 0, -1, 2, 'b', M_ORANGE, -12, 6), (0, 0, 5, 4, 'c', M_GRUEN, -4, -13)],
+                [(6, 2, 5, 4, M_ORANGE), (-1, 2, 5, 4, M_BLAU)], breite='66mm') + r'''    <p>Gleichungen: \( 3s - t = 5 \) und \( s + 2t = 4 \). Die erste mal 2 plus die zweite gibt \( 7s = 14 \), also \( s = 2 \) und \( t = 1 \).</p>''')
+    + loes(12, r'''    <p>\( \vec{BS} = -\vec{a} + \vec{c} \), \( \vec{DB} = -\vec{b} + \vec{a} \), \( \vec{AT} = \vec{b} + \vec{c} \) (denn \( \vec{ST} = \vec{b} \)).<br>
+    \( \vec{AM} = \vec{AB} + \tfrac{1}{2}\vec{BT} = \vec{a} + \tfrac{1}{2}(-\vec{a} + \vec{b} + \vec{c}) = \tfrac{1}{2}(\vec{a} + \vec{b} + \vec{c}) \).</p>''')
+    + loes(13, r'''    <p>\( (3\sqrt{2};\ 45°) \) ist der Vektor \( \binom{3}{3} \), der Gegenvektor. \( \binom{-3}{-3} \) liegt im 3. Quadranten:
+    \( \varphi = 45° + 180° = 225° \), die Polarform ist \( (3\sqrt{2};\ 225°) \).</p>''')
+    + loes(14, r'''    <p>(a) \( \binom{12\cos 250°}{12\sin 250°} \approx \binom{-4.10}{-11.28} \).<br>
+    (b) \( r = \sqrt{97} \approx 9.85 \); \( \arctan\tfrac{4}{-9} \approx -23.96° \), 2. Quadrant: \( \varphi \approx 156.04° \).<br>
+    (c) Der Vektor zeigt vertikal nach unten: \( (7;\ 270°) \), ohne Rechnung.</p>''')
 )
 
 M_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Skizze mit Pfeilen gehört zu jeder Vektoraufgabe!</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Zeichne zu jeder Aufgabe zuerst eine Skizze mit
+    Pfeilen. Die Musterlösungen beginnen am Ende auf einer neuen Seite. <strong>Hilfsmittel:</strong> Formelsammlung, Taschenrechner und Lineal.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Nautik</td><td>Flussüberquerung</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Mechanik</td><td>Zwei Kräfte am Haken</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Vermessung</td><td>Mittelpunkt und Schwerpunkt</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Aviatik</td><td>Wind und Kurs</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Statik</td><td>Kraft in zwei Stäbe zerlegen</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Robotik</td><td>Greifarm in Schritten</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td class="li">Robotik</td><td class="li">Greifer in drei Schritten</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">2</td><td class="li">Vermessung</td><td class="li">Drohnenflug</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td class="li">Schifffahrt</td><td class="li">Fähre in der Strömung</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td class="li">Statik</td><td class="li">Kraft auf zwei Stäbe verteilen</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">5</td><td class="li">Luftfahrt</td><td>Wind und Kurs</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td class="li">Mechanik</td><td class="li">Zwei Seile am Ring</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Flussüberquerung', 2, r'''    <p>Ein Boot hält mit \( 4\ \text{m/s} \) quer auf das Ufer zu; die Strömung schiebt mit
-    \( 3\ \text{m/s} \) flussabwärts. Der Fluss ist \(60\) m breit.</p>
-    <p>(a) Berechne Betrag und Richtung der resultierenden Geschwindigkeit.</p>
-    <p>(b) Wie lange dauert die Überquerung, wie gross ist die Abdrift?</p>
-    <p>(c) Wie lang ist der tatsächlich gefahrene Weg?</p>
-''' + LINS4, tag='Nautik')
-    + aufg(2, 'Zwei Kräfte am Haken', 2, r'''    <p>An einem Haken ziehen \( F_1 = 60 \) N horizontal und \( F_2 = 25 \) N vertikal.</p>
-    <p>(a) Berechne den Betrag der resultierenden Kraft.</p>
-    <p>(b) Unter welchem Winkel zur Horizontalen wirkt sie?</p>
-    <p>(c) Welche dritte Kraft würde den Haken im Gleichgewicht halten?</p>
-''' + LINS4, tag='Mechanik')
-    + aufg(3, 'Mittelpunkt und Schwerpunkt', 2, r'''    <p>Drei Vermessungspunkte: \( A(1 \mid 2 \mid 3) \), \( B(5 \mid 0 \mid 1) \),
-    \( C(0 \mid 4 \mid 2) \) (Koordinaten in km).</p>
-    <p>(a) Berechne den Mittelpunkt der Strecke \(AB\).</p>
-    <p>(b) Berechne den Schwerpunkt des Dreiecks \(ABC\).</p>
-    <p>(c) Wie weit sind \(A\) und \(B\) voneinander entfernt?</p>
-''' + LINS4, tag='Vermessung')
-    + aufg(4, 'Wind und Kurs', 3, r'''    <p>Ein Flugzeug fliegt mit Eigengeschwindigkeit \( \binom{0}{200} \) km/h (nach Norden);
-    der Wind weht mit \( \binom{50}{0} \) km/h (nach Osten).</p>
-    <p>(a) Berechne den Geschwindigkeitsvektor über Grund und seinen Betrag.</p>
-    <p>(b) Um welchen Winkel weicht der Kurs von Norden ab?</p>
-    <p>(c) Wie weit kommt das Flugzeug in 1.5 Stunden?</p>
-''' + LINS4, tag='Aviatik')
-    + aufg(5, 'Kraft in zwei Stäbe zerlegen', 3, r'''    <p>Eine Kraft \( \vec{F} = \binom{5}{1} \) kN soll von zwei Stäben mit den Richtungen
-    \( \vec{a} = \binom{2}{1} \) und \( \vec{b} = \binom{1}{-1} \) aufgenommen werden:
-    \( \vec{F} = s\,\vec{a} + t\,\vec{b} \).</p>
-    <p>(a) Stelle das Gleichungssystem auf.</p>
-    <p>(b) Berechne \(s\) und \(t\).</p>
-    <p>(c) Welche Kraftbeträge tragen die Stäbe (\( |s\vec{a}| \), \( |t\vec{b}| \))?</p>
-''' + LINS4, tag='Statik')
-    + aufg(6, 'Greifarm in Schritten', 3, r'''    <p>Ein Greifarm fährt vom Ursprung nacheinander die Verschiebungen
-    \( \binom{3}{1} \), \( \binom{-1}{2} \) und \( \binom{2}{2} \) ab (in dm).</p>
-    <p>(a) Wo steht der Greifer am Schluss?</p>
-    <p>(b) Wie weit ist er (Luftlinie) vom Start entfernt?</p>
-    <p>(c) Welcher einzelne Verschiebungsvektor hätte denselben Effekt — und was sagt das
-    über die Vektoraddition?</p>
-''' + LINS4, tag='Robotik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( |\vec{v}| = \sqrt{3^2+4^2} = 5\ \text{m/s} \), \( \approx 36.9° \) zur Querrichtung.</p>
-    <p>(b) \( t = 60/4 = 15 \) s; Abdrift \( 3 \cdot 15 = 45 \) m.</p>
-    <p>(c) \( 5 \cdot 15 = 75 \) m (oder \( \sqrt{60^2 + 45^2} = 75 \) ✓).</p>''')
-    + loes(2, r'''    <p>(a) \( \sqrt{60^2 + 25^2} = 65 \) N.</p>
-    <p>(b) \( \arctan(25/60) \approx 22.6° \).</p>
-    <p>(c) Der Gegenvektor der Resultierenden: \(65\) N unter \( 22.6° \) in die
-    Gegenrichtung.</p>''')
-    + loes(3, r'''    <p>(a) \( M(3 \mid 1 \mid 2) \).</p>
-    <p>(b) \( S(2 \mid 2 \mid 2) \).</p>
-    <p>(c) \( |\vec{AB}| = |(4, -2, -2)| = \sqrt{24} \approx 4.9 \) km.</p>''')
-    + loes(4, r'''    <p>(a) \( \binom{50}{200} \), Betrag \( \sqrt{2500 + 40000} \approx 206.2 \) km/h.</p>
-    <p>(b) \( \arctan(50/200) \approx 14.0° \) nach Osten.</p>
-    <p>(c) \( 206.2 \cdot 1.5 \approx 309 \) km.</p>''')
-    + loes(5, r'''    <p>(a) \( 2s + t = 5 \), \( s - t = 1 \).</p>
-    <p>(b) \( s = 2 \), \( t = 1 \).</p>
-    <p>(c) \( |2\vec{a}| = 2\sqrt{5} \approx 4.47 \) kN, \( |1\,\vec{b}| = \sqrt{2} \approx 1.41 \) kN.</p>''')
-    + loes(6, r'''    <p>(a) Summe \( \binom{4}{5} \) — Punkt \( (4 \mid 5) \).</p>
-    <p>(b) \( \sqrt{16+25} = \sqrt{41} \approx 6.4 \) dm.</p>
-    <p>(c) Genau \( \binom{4}{5} \) — die Reihenfolge der Teilschritte ist egal:
-    Vektoraddition ist kommutativ und assoziativ.</p>''')
+    + aufg(1, 'Greifer in drei Schritten', 1, r'''    <p>Der Greifer eines Roboters steht bei \( P(2 \mid 1 \mid 4) \) (Koordinaten in dm). Er fährt zuerst um
+    \( \begin{pmatrix} 4 \\ -1 \\ 2 \end{pmatrix} \), dann um \( \begin{pmatrix} -1 \\ 5 \\ -3 \end{pmatrix} \).</p>
+    <p>(a) Wo steht er jetzt?</p>
+    <p>(b) Mit einer dritten Verschiebung soll er \( Q(6 \mid 8 \mid 0) \) erreichen. Bestimme sie.</p>
+    <p>(c) Wie lang wäre der direkte Weg von \(P\) nach \(Q\), und wie viel länger ist der gefahrene?</p>
+    <p>(d) Was ändert sich, wenn der Greifer die drei Verschiebungen in anderer Reihenfolge fährt?</p>
+''' + k_linien(7), tag='Robotik')
+    + aufg(2, 'Drohnenflug', 2, r'''    <p>Eine Drohne startet bei \( A(20 \mid 50 \mid 0) \), fliegt geradlinig zu \( B(80 \mid 20 \mid 20) \) und weiter zu
+    \( C(60 \mid 60 \mid 60) \) (Koordinaten in m, \(z\) ist die Höhe).</p>
+    <p>(a) Berechne \( \vec{AB} \), \( \vec{BC} \) und die Länge des ganzen Flugwegs.</p>
+    <p>(b) Wie weit ist \(C\) in der Luftlinie vom Start entfernt?</p>
+    <p>(c) Von \(A\) nach \(B\) fliegt die Drohne mit \( 14\ \text{m/s} \). Gib den Geschwindigkeitsvektor an und die Position nach
+    3 Sekunden.</p>
+''' + k_linien(7), tag='Vermessung')
+    + aufg(3, 'Fähre in der Strömung', 2, r'''    <p>Eine Fähre fährt gegenüber dem Wasser mit \( 3.5\ \text{m/s} \). Der Fluss ist \(140\) m breit und fliesst mit \( 1.2\ \text{m/s} \).</p>
+    <p>(a) Die Fähre zeigt genau quer zum Ufer. Mit welcher Geschwindigkeit und in welche Richtung bewegt sie sich gegenüber dem Ufer?</p>
+    <p>(b) Wie lange dauert die Überquerung, und wie weit wird die Fähre abgetrieben?</p>
+    <p>(c) Jetzt soll sie genau gegenüber anlegen. Um welchen Winkel muss sie gegen die Strömung drehen, und wie lange dauert die Fahrt?</p>
+''' + k_linien(8), tag='Schifffahrt')
+    + aufg(4, 'Kraft auf zwei Stäbe verteilen', 2, r'''    <p>Auf einen Knoten wirkt die Kraft \( \vec{F} = \binom{1}{-7} \) kN. Zwei Stäbe mit den Richtungen \( \vec{a} = \binom{1}{-1} \) und
+    \( \vec{b} = \binom{-1}{-2} \) nehmen sie auf. Im Raster ist ein Häuschen 1 kN.</p>
+    <p>(a) Zerlege \( \vec{F} \) zeichnerisch in die beiden Stabrichtungen.</p>
+    <p>(b) Kontrolliere mit einem Gleichungssystem für \( \vec{F} = s\,\vec{a} + t\,\vec{b} \).</p>
+    <p>(c) Wie gross sind die beiden Stabkräfte?</p>
+''' + m_gitter(-5, 6, -8, 1, 'Häuschenraster mit dem Kraftpfeil F von (0 | 0) nach (1 | −7)', [(0, 0, 1, -7, 'F', M_GRUEN, 14, 0)], breite='78mm') + k_linien(5), tag='Statik')
+    + aufg(5, 'Wind und Kurs', 3, r'''    <p>Ein Flugzeug fliegt gegenüber der Luft mit \(300\) km/h, seine Nase zeigt genau nach Nordosten. Der Wind weht mit \(60\) km/h von
+    Norden nach Süden. Die \(x\)-Achse zeigt nach Osten, die \(y\)-Achse nach Norden.</p>
+    <p>(a) Gib beide Geschwindigkeiten als Spaltenvektoren an.</p>
+    <p>(b) Berechne den Betrag der Geschwindigkeit über Grund und den Winkel zur Ostrichtung.</p>
+    <p>(c) Welche Strecke legt das Flugzeug in 40 Minuten über Grund zurück?</p>
+''' + k_linien(7), tag='Luftfahrt')
+    + aufg(6, 'Zwei Seile am Ring', 3, r'''    <p>An einem Ring ziehen zwei Seile in derselben Ebene, in Polarform \( \vec{F}_1 = (500\ \text{N};\ 25°) \) und
+    \( \vec{F}_2 = (300\ \text{N};\ 130°) \).</p>
+    <p>(a) Begründe, warum man die Beträge nicht einfach addieren darf.</p>
+    <p>(b) Berechne die Komponenten beider Kräfte und die Resultierende in Polarform.</p>
+    <p>(c) Ein drittes Seil soll den Ring im Gleichgewicht halten. In welche Richtung muss es ziehen und wie stark?</p>
+''' + k_linien(8), tag='Mechanik')
+    + L_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( \begin{pmatrix} 2 \\ 1 \\ 4 \end{pmatrix} + \begin{pmatrix} 4 \\ -1 \\ 2 \end{pmatrix} + \begin{pmatrix} -1 \\ 5 \\ -3 \end{pmatrix}
+    = \begin{pmatrix} 5 \\ 5 \\ 3 \end{pmatrix} \), er steht bei \( (5 \mid 5 \mid 3) \).</p>
+    <p>(b) «Spitze minus Fuss»: \( \begin{pmatrix} 6 - 5 \\ 8 - 5 \\ 0 - 3 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \\ -3 \end{pmatrix} \).</p>
+    <p>(c) \( \vec{PQ} = \begin{pmatrix} 4 \\ 7 \\ -4 \end{pmatrix} \), Länge \( \sqrt{81} = 9 \) dm. Gefahren:
+    \( \sqrt{21} + \sqrt{35} + \sqrt{19} \approx 14.86 \) dm, also rund \(5.86\) dm mehr.</p>
+    <p>(d) Der Greifer kommt am selben Ort an, denn die Reihenfolge der Summanden spielt keine Rolle. Nur die Zwischenpunkte sind andere.</p>''')
+    + loes(2, r'''    <p>(a) \( \vec{AB} = \begin{pmatrix} 60 \\ -30 \\ 20 \end{pmatrix} \), Länge \( \sqrt{4900} = 70 \) m;
+    \( \vec{BC} = \begin{pmatrix} -20 \\ 40 \\ 40 \end{pmatrix} \), Länge \( \sqrt{3600} = 60 \) m. Der Flugweg ist \(130\) m lang.</p>
+    <p>(b) \( \vec{AC} = \begin{pmatrix} 40 \\ 10 \\ 60 \end{pmatrix} \), \( |\vec{AC}| = \sqrt{5300} \approx 72.80 \) m.</p>
+    <p>(c) Richtung von \( \vec{AB} \), Länge 14: \( \vec{v} = \tfrac{14}{70}\vec{AB} = \begin{pmatrix} 12 \\ -6 \\ 4 \end{pmatrix} \) m/s.
+    Nach 3 s: \( \vec{r}_A + 3\vec{v} \), also bei \( (56 \mid 32 \mid 12) \).</p>''')
+    + loes(3, r'''    <p>(a) \( |\vec{v}| = \sqrt{3.5^2 + 1.2^2} = 3.7\ \text{m/s} \). Sie weicht um \( \arctan\tfrac{1.2}{3.5} \approx 18.92° \) von der
+    Querrichtung ab.</p>
+    <p>(b) Quer wirkt nur die eigene Geschwindigkeit: \( t = \tfrac{140}{3.5} = 40 \) s, Abdrift \( 1.2 \cdot 40 = 48 \) m.</p>
+    <p>(c) Die \( 3.5\ \text{m/s} \) sind jetzt die Hypotenuse: \( \sin\alpha = \tfrac{1.2}{3.5} \), also \( \alpha \approx 20.05° \). Quer bleiben
+    \( \sqrt{3.5^2 - 1.2^2} \approx 3.29\ \text{m/s} \), die Fahrt dauert \( \tfrac{140}{\sqrt{10.81}} \approx 42.6 \) s.</p>''')
+    + loes(4, r'''    <p>(a) Die Parallelen durch die Spitze von \( \vec{F} \) schneiden \( 3\vec{a} = \binom{3}{-3} \) und \( 2\vec{b} = \binom{-2}{-4} \) ab.</p>
+''' + m_gitter(-4, 5, -8, 1, 'Parallelogramm mit den Ecken (0 | 0), (3 | −3), (1 | −7) und (−2 | −4); die Diagonale ist F',
+                [(0, 0, 3, -3, '3a', M_LILA, 14, -6), (0, 0, -2, -4, '2b', M_LILA, -16, 0), (0, 0, 1, -7, 'F', M_GRUEN, 14, 0)],
+                [(3, -3, 1, -7, M_ORANGE), (-2, -4, 1, -7, M_BLAU)], breite='60mm') + r'''    <p>(b) \( s - t = 1 \) und \( -s - 2t = -7 \). Addieren: \( -3t = -6 \), also \( t = 2 \) und \( s = 3 \) ✓</p>
+    <p>(c) \( |3\vec{a}| = 3\sqrt{2} \approx 4.24 \) kN und \( |2\vec{b}| = 2\sqrt{5} \approx 4.47 \) kN.</p>''')
+    + loes(5, r'''    <p>(a) Flugzeug: \( \binom{300\cos 45°}{300\sin 45°} \approx \binom{212.13}{212.13} \) km/h; Wind: \( \binom{0}{-60} \) km/h.</p>
+    <p>(b) Summe: \( \binom{212.13}{152.13} \) km/h. Betrag \( \sqrt{212.13^2 + 152.13^2} \approx 261.0 \) km/h, Winkel
+    \( \arctan\tfrac{152.13}{212.13} \approx 35.6° \) zur Ostrichtung.</p>
+    <p>(c) 40 Minuten sind \( \tfrac{2}{3} \) Stunden: \( 261.0 \cdot \tfrac{2}{3} \approx 174 \) km.</p>''')
+    + loes(6, r'''    <p>(a) Die Kräfte ziehen in verschiedene Richtungen. Nur bei gleicher Richtung addieren sich die Beträge.</p>
+    <p>(b) \( \vec{F}_1 \approx \binom{453.15}{211.31} \) N, \( \vec{F}_2 \approx \binom{-192.84}{229.81} \) N, Summe \( \approx \binom{260.32}{441.12} \) N.
+    Betrag \( \approx 512.2 \) N; 1. Quadrant, \( \varphi = \arctan\tfrac{441.12}{260.32} \approx 59.5° \).</p>
+    <p>(c) Es hält mit dem Gegenvektor dagegen: \( 512.2 \) N in Richtung \( 59.5° + 180° = 239.5° \).</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
 #  s4-3b  SKALARPRODUKT
 # ═══════════════════════════════════════════════════════════════════
 
+N_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (2, 3, 4, 5, 6, 7, 8)}
+N_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
+N_BILD_PROJ = r'''    <svg viewBox="0 0 254 202" style="display:block;width:66mm;height:auto;margin:2mm auto;background:#fff" role="img" aria-label="Die Pfeile a und b beginnen im gleichen Punkt. Das Lot von der Spitze von a trifft die Gerade durch b. Bis zum Lotfusspunkt reicht die Projektion, der Rest q steht quer zu b.""><line x1="10" y1="192" x2="10" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="36" y1="192" x2="36" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="62" y1="192" x2="62" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="88" y1="192" x2="88" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="114" y1="192" x2="114" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="140" y1="192" x2="140" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="166" y1="192" x2="166" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="192" y1="192" x2="192" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="218" y1="192" x2="218" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="244" y1="192" x2="244" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="192" x2="244" y2="192" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="166" x2="244" y2="166" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="140" x2="244" y2="140" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="114" x2="244" y2="114" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="88" x2="244" y2="88" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="62" x2="244" y2="62" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="36" x2="244" y2="36" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="10" x2="244" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="166" x2="244" y2="166" stroke="#6b7280" stroke-width="1.3"/><line x1="62" y1="192" x2="62" y2="10" stroke="#6b7280" stroke-width="1.3"/><path d="M251 166l-8 -3.5v7z" fill="#6b7280"/><path d="M62 3l-3.5 8h7z" fill="#6b7280"/><text x="244" y="159" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">x</text><text x="72" y="14" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">y</text><text x="10" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−2</text><text x="36" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="88" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="114" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="140" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="166" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><text x="192" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">5</text><text x="218" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">6</text><text x="57" y="195.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="57" y="143.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="57" y="117.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="57" y="91.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="57" y="65.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><text x="57" y="39.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">5</text><line x1="10" y1="192" x2="244" y2="75.0" stroke="#b8c4d4" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="192" y1="36" x2="218" y2="88" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="192" y1="36" x2="36" y2="114" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M214.0 80.0L205.9 84.0L210.0 92.0" fill="none" stroke="#6b7280" stroke-width="1.3"/><line x1="62" y1="166" x2="185.6" y2="42.4" stroke="#1a4f8a" stroke-width="2.6"/><polygon points="192,36 188.5,45.2 182.8,39.5" fill="#1a4f8a"/><line x1="62" y1="166" x2="210.0" y2="92.0" stroke="#1f6b3a" stroke-width="2.6"/><polygon points="218,88 211.7,95.6 208.2,88.4" fill="#1f6b3a"/><line x1="62" y1="166" x2="106.0" y2="144.0" stroke="#b85c00" stroke-width="2.6"/><polygon points="114,140 107.7,147.6 104.2,140.4" fill="#b85c00"/><line x1="62" y1="166" x2="40.0" y2="122.0" stroke="#5b3b8c" stroke-width="2.2"/><polygon points="36,114 43.6,120.3 36.4,123.8" fill="#5b3b8c"/><text x="159.5" y="89.9" text-anchor="middle" font-size="13" fill="#1a4f8a" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="107.5" y="158.8" text-anchor="middle" font-size="13" fill="#b85c00" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">b</text><text x="189.4" y="121.1" text-anchor="middle" font-size="13" fill="#1f6b3a" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">a<tspan baseline-shift="sub" font-size="9">b</tspan></text><text x="36" y="140.6" text-anchor="middle" font-size="13" fill="#5b3b8c" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">q</text></svg>
+'''
+
+N_BILD_FRAGE = r'''    <svg viewBox="0 0 236 164" style="display:block;width:78mm;height:auto;margin:2mm auto;background:#fff" role="img" aria-label="Koordinatensystem mit zwei Pfeilen ab dem Ursprung: a nach (6 | 2), b nach (2 | 4)"><line x1="10" y1="154" x2="10" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="34" y1="154" x2="34" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="58" y1="154" x2="58" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="82" y1="154" x2="82" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="106" y1="154" x2="106" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="130" y1="154" x2="130" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="154" y1="154" x2="154" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="178" y1="154" x2="178" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="202" y1="154" x2="202" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="226" y1="154" x2="226" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="154" x2="226" y2="154" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="130" x2="226" y2="130" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="106" x2="226" y2="106" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="82" x2="226" y2="82" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="58" x2="226" y2="58" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="34" x2="226" y2="34" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="10" x2="226" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="130" x2="226" y2="130" stroke="#6b7280" stroke-width="1.3"/><line x1="58" y1="154" x2="58" y2="10" stroke="#6b7280" stroke-width="1.3"/><path d="M233 130l-8 -3.5v7z" fill="#6b7280"/><path d="M58 3l-3.5 8h7z" fill="#6b7280"/><text x="226" y="123" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">x</text><text x="68" y="14" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">y</text><text x="10" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−2</text><text x="34" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="82" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="106" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="130" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="154" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><text x="178" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">5</text><text x="202" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">6</text><text x="53" y="157.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="53" y="109.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="53" y="85.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="53" y="61.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="53" y="37.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><line x1="58" y1="130" x2="193.5" y2="84.8" stroke="#1a4f8a" stroke-width="2.6"/><polygon points="202,82 194.7,88.6 192.2,81.1" fill="#1a4f8a"/><line x1="58" y1="130" x2="102.0" y2="42.0" stroke="#b85c00" stroke-width="2.6"/><polygon points="106,34 105.6,43.8 98.4,40.3" fill="#b85c00"/><text x="156.4" y="114.1" text-anchor="middle" font-size="13" fill="#1a4f8a" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="78.4" y="74.5" text-anchor="middle" font-size="13" fill="#b85c00" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">b</text></svg>
+'''
+
+N_BILD_LOES = r'''    <svg viewBox="0 0 236 164" style="display:block;width:44mm;height:auto;margin:2mm auto;background:#fff" role="img" aria-label="Dasselbe Bild mit dem Lot von der Spitze von b auf a. Die Projektion von b auf a zeigt nach (3 | 1)."><line x1="10" y1="154" x2="10" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="34" y1="154" x2="34" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="58" y1="154" x2="58" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="82" y1="154" x2="82" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="106" y1="154" x2="106" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="130" y1="154" x2="130" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="154" y1="154" x2="154" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="178" y1="154" x2="178" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="202" y1="154" x2="202" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="226" y1="154" x2="226" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="154" x2="226" y2="154" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="130" x2="226" y2="130" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="106" x2="226" y2="106" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="82" x2="226" y2="82" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="58" x2="226" y2="58" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="34" x2="226" y2="34" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="10" x2="226" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="130" x2="226" y2="130" stroke="#6b7280" stroke-width="1.3"/><line x1="58" y1="154" x2="58" y2="10" stroke="#6b7280" stroke-width="1.3"/><path d="M233 130l-8 -3.5v7z" fill="#6b7280"/><path d="M58 3l-3.5 8h7z" fill="#6b7280"/><text x="226" y="123" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">x</text><text x="68" y="14" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">y</text><text x="10" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−2</text><text x="34" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="82" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="106" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="130" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="154" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><text x="178" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">5</text><text x="202" y="143" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">6</text><text x="53" y="157.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="53" y="109.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="53" y="85.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="53" y="61.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="53" y="37.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><line x1="106" y1="34" x2="130" y2="106" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M121.5 108.8L118.6 100.3L127.2 97.5" fill="none" stroke="#6b7280" stroke-width="1.3"/><line x1="58" y1="130" x2="193.5" y2="84.8" stroke="#1a4f8a" stroke-width="2.2"/><polygon points="202,82 194.7,88.6 192.2,81.1" fill="#1a4f8a"/><line x1="58" y1="130" x2="102.0" y2="42.0" stroke="#b85c00" stroke-width="2.6"/><polygon points="106,34 105.6,43.8 98.4,40.3" fill="#b85c00"/><line x1="58" y1="130" x2="121.5" y2="108.8" stroke="#1f6b3a" stroke-width="2.8"/><polygon points="130,106 122.7,112.6 120.2,105.1" fill="#1f6b3a"/><text x="175.6" y="108.1" text-anchor="middle" font-size="13" fill="#1a4f8a" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="78.4" y="74.5" text-anchor="middle" font-size="13" fill="#b85c00" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">b</text><text x="92.8" y="111.7" text-anchor="middle" font-size="13" fill="#1f6b3a" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">b<tspan baseline-shift="sub" font-size="9">a</tspan></text></svg>
+'''
+
 N_HANDOUT = r'''
-  <h2>1. Definition</h2>
+  <h2>1. Zwei Formeln, eine Zahl</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Skalarprodukt</div>
-    <p>Geometrisch: \( \vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\varphi \) (Zwischenwinkel
-    \(\varphi\)) — komponentenweise: \( a_1b_1 + a_2b_2\ (+\,a_3b_3) \). Das Ergebnis ist eine
-    <strong>Zahl</strong>: «Vektor · Vektor = Skalar». Spezialfall
-    \( \vec{a} \cdot \vec{a} = |\vec{a}|^2 \).</p>
+    <p>Mit Beträgen und Zwischenwinkel (\( 0° \leq \varphi \leq 180° \), beide Pfeile beginnen im gleichen Punkt):</p>
+    \[ \vec{a} \cdot \vec{b} = |\vec{a}| \cdot |\vec{b}| \cdot \cos\varphi \]
+    <p>In Komponenten, Produkte bilden und summieren (im Raum mit dritter Komponente):</p>
+    \[ \vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2\ (+\,a_3b_3) \]
+    <p>Das Ergebnis ist eine <strong>Zahl</strong>, kein Vektor. Mit dem Nullvektor ist es \(0\).
+    Spezialfall: \( \vec{a} \cdot \vec{a} = |\vec{a}|^2 \).</p>
   </div>
 
-  <h2>2. Winkel und Orthogonalität</h2>
+  <h2>2. Winkel und Orthogonalität (\( \vec{a}, \vec{b} \neq \vec{0} \))</h2>
+  \[ \cos\varphi = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|} \]
+  <table class="ftb-tabelle">
+    <thead><tr><th>Skalarprodukt</th><th>Zwischenwinkel</th><th>Grenzfall</th></tr></thead>
+    <tbody>
+      <tr><td>\( \vec{a} \cdot \vec{b} > 0 \)</td><td class="li">spitz</td><td class="li">gleiche Richtung: \( \varphi = 0° \), grösster Wert \( |\vec{a}||\vec{b}| \)</td></tr>
+      <tr><td>\( \vec{a} \cdot \vec{b} = 0 \)</td><td class="li">recht, \( \vec{a} \perp \vec{b} \) (<strong>orthogonal</strong>)</td><td class="li"></td></tr>
+      <tr><td>\( \vec{a} \cdot \vec{b} < 0 \)</td><td class="li">stumpf</td><td class="li">entgegengesetzt: \( \varphi = 180° \), kleinster Wert \( -|\vec{a}||\vec{b}| \)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Orthogonalen Vektor finden:</strong> In der Ebene Komponenten tauschen und ein Vorzeichen drehen:
+  \( \binom{a_1}{a_2} \perp \binom{-a_2}{a_1} \). Im Raum gibt es unendlich viele orthogonale Richtungen.</p>
+
+  <h2>3. Rechenregeln</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Winkelformel</td><td>\( \cos\varphi = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}|\,|\vec{b}|} \)</td></tr>
-      <tr><td class="li">Vorzeichen</td><td class="li">\( > 0 \): spitz · \( = 0 \): <strong>orthogonal</strong> · \( < 0 \): stumpf</td></tr>
-      <tr><td class="li">Grenzfälle</td><td>\( \varphi = 0°/180° \): kollinear, \( \pm|\vec{a}||\vec{b}| \)</td></tr>
+      <tr><td class="li" style="width:35%">vertauschen</td><td>\( \vec{a} \cdot \vec{b} = \vec{b} \cdot \vec{a} \)</td></tr>
+      <tr><td class="li">ausmultiplizieren</td><td>\( \vec{a} \cdot (\vec{b} + \vec{c}) = \vec{a} \cdot \vec{b} + \vec{a} \cdot \vec{c} \)</td></tr>
+      <tr><td class="li">Zahl herausziehen</td><td>\( (s\vec{a}) \cdot \vec{b} = s\,(\vec{a} \cdot \vec{b}) \)</td></tr>
+      <tr><td class="li">Quadrat einer Summe</td><td>\( |\vec{a} + \vec{b}|^2 = |\vec{a}|^2 + 2\,\vec{a} \cdot \vec{b} + |\vec{b}|^2 \)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Kein Assoziativgesetz:</strong> \( (\vec{a} \cdot \vec{b}) \cdot \vec{c} \) ist ein Vielfaches von \( \vec{c} \),
+  \( \vec{a} \cdot (\vec{b} \cdot \vec{c}) \) ein Vielfaches von \( \vec{a} \). Durch Vektoren kann man nicht dividieren.</p>
+
+  <h2>4. Normalprojektion und Arbeit</h2>
+  <div class="block block-def">
+    <div class="block-titel">📘 Der Schatten von a auf b</div>
+''' + N_BILD_PROJ + r'''    \[ \vec{a}_b = \frac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2} \cdot \vec{b}, \qquad |\vec{a}_b| = \frac{|\vec{a} \cdot \vec{b}|}{|\vec{b}|} \]
+    <p>\( \vec{a}_b \) ist der Anteil von \( \vec{a} \) längs \( \vec{b} \). Bei stumpfem Winkel zeigt er gegen \( \vec{b} \).
+    Der Anteil quer zu \( \vec{b} \) ist der Rest \( \vec{q} = \vec{a} - \vec{a}_b \), es gilt \( \vec{q} \cdot \vec{b} = 0 \).</p>
+  </div>
+  <p><strong>Physik:</strong> Für die Arbeit zählt nur der Kraftanteil längs des Wegs: \( W = \vec{F} \cdot \vec{s} = |\vec{F}||\vec{s}|\cos\varphi \).
+  Eine Kraft senkrecht zum Weg leistet keine Arbeit, eine Kraft gegen den Weg negative.</p>
+
+  <h2>5. Winkel in Figuren</h2>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:35%">Winkel bei der Ecke \(A\)</td><td class="li">Vektoren <strong>von \(A\) weg</strong>: \( \vec{AB} \) und \( \vec{AC} \). Ist einer umgedreht, entsteht der Nebenwinkel \( 180° - \varphi \).</td></tr>
+      <tr><td class="li">rechter Winkel bei \(A\)?</td><td class="li">\( \vec{AB} \cdot \vec{AC} = 0 \) prüfen</td></tr>
+      <tr><td class="li">Punkt \(P\) auf einer Achse mit rechtem Winkel über \(AB\)</td><td class="li">\(P\) mit einer Unbekannten ansetzen, \( \vec{PA} \cdot \vec{PB} = 0 \) gibt eine quadratische Gleichung</td></tr>
+      <tr><td class="li">Fläche des Dreiecks \(ABC\)</td><td class="li">\( F = \tfrac{1}{2} \cdot |\vec{AB}| \cdot |\vec{AC}| \cdot \sin\alpha \)</td></tr>
     </tbody>
   </table>
 
-  <h2>3. Rechenregeln</h2>
-  <p>Kommutativ (\( \vec{a} \cdot \vec{b} = \vec{b} \cdot \vec{a} \)), distributiv,
-  Skalare herausziehbar. <strong>Kein</strong> Assoziativgesetz — \( (\vec{a} \cdot \vec{b})\vec{c} \)
-  ist ein Vektor; Division durch Vektoren ist sinnlos.</p>
-
-  <h2>4. Normalprojektion</h2>
-  <div class="block block-def">
-    <div class="block-titel">📘 Projektion («Schattenwurf»)</div>
-    <p>\( \vec{a}_b = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2}\,\vec{b} \), Betrag
-    \( |\vec{a}_b| = \dfrac{|\vec{a} \cdot \vec{b}|}{|\vec{b}|} \) — der wirksame Anteil von
-    \( \vec{a} \) in Richtung \( \vec{b} \). Physik: Arbeit \( W = \vec{F} \cdot \vec{s} \).</p>
-  </div>
-
-  <h2>5. Winkel in Figuren</h2>
-  <p>Innenwinkel bei Ecke \(A\): Vektoren <strong>von \(A\) weg</strong> (\( \vec{AB} \),
-  \( \vec{AC} \)) in die Winkelformel. Falsche Pfeilrichtung liefert den Nebenwinkel
-  \( 180° - \varphi \). Rechtwinkligkeit: Skalarprodukt der anliegenden Seitenvektoren gleich null.</p>
-
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Produkte der Komponenten <strong>summieren</strong> — die Zahl verrät den Winkel:
-    positiv/null/negativ = spitz/senkrecht/stumpf. Projektion = wirksamer Anteil.
-    Bei Figuren: Pfeile von der Ecke weg.</p>
+    <p>Produkte der Komponenten <strong>summieren</strong>. Das Vorzeichen verrät den Winkel: positiv spitz, null recht,
+    negativ stumpf. Bei Figuren: beide Pfeile von der Ecke weg.</p>
   </div>
 '''
 
@@ -4702,27 +4934,29 @@ N_FORMELAUSZUG = r'''
   <h2>1. Skalarprodukt</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">geometrisch</td><td>\( \vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\varphi \)</td></tr>
+      <tr><td class="li" style="width:35%">geometrisch</td><td>\( \vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\varphi, \quad 0° \leq \varphi \leq 180° \)</td></tr>
       <tr><td class="li">komponentenweise</td><td>\( a_1b_1 + a_2b_2\ (+\,a_3b_3) \)</td></tr>
       <tr><td class="li">mit sich selbst</td><td>\( \vec{a} \cdot \vec{a} = |\vec{a}|^2 \)</td></tr>
     </tbody>
   </table>
 
-  <h2>2. Winkel</h2>
+  <h2>2. Winkel (\( \vec{a}, \vec{b} \neq \vec{0} \))</h2>
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Winkelformel</td><td>\( \cos\varphi = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}|\,|\vec{b}|} \)</td></tr>
       <tr><td class="li">Orthogonalität</td><td>\( \vec{a} \perp \vec{b} \Leftrightarrow \vec{a} \cdot \vec{b} = 0 \)</td></tr>
-      <tr><td class="li">Vorzeichen-Klassierung</td><td class="li">\( > 0 \) spitz · \( = 0 \) recht · \( < 0 \) stumpf</td></tr>
-      <tr><td class="li">2D-Normalen-Trick</td><td>\( \binom{a_1}{a_2} \perp \binom{-a_2}{a_1} \)</td></tr>
+      <tr><td class="li">Vorzeichen</td><td class="li">\( > 0 \) spitz (oder \(0°\)) · \( = 0 \) recht · \( < 0 \) stumpf (oder \(180°\))</td></tr>
+      <tr><td class="li">orthogonal in der Ebene</td><td>\( \binom{a_1}{a_2} \perp \binom{-a_2}{a_1} \)</td></tr>
+      <tr><td class="li">\(P\) mit rechtem Winkel über \(AB\)</td><td>\( \vec{PA} \cdot \vec{PB} = 0 \)</td></tr>
     </tbody>
   </table>
 
   <h2>3. Projektion und Arbeit</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Projektionsvektor</td><td>\( \vec{a}_b = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2}\,\vec{b} \)</td></tr>
-      <tr><td class="li">Projektionsbetrag</td><td>\( |\vec{a}_b| = \dfrac{|\vec{a} \cdot \vec{b}|}{|\vec{b}|} \)</td></tr>
+      <tr><td class="li" style="width:35%">Projektion von \( \vec{a} \) auf \( \vec{b} \)</td><td>\( \vec{a}_b = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2}\,\vec{b} \)</td></tr>
+      <tr><td class="li">Betrag der Projektion</td><td>\( |\vec{a}_b| = \dfrac{|\vec{a} \cdot \vec{b}|}{|\vec{b}|} \)</td></tr>
+      <tr><td class="li">Anteil quer zu \( \vec{b} \)</td><td>\( \vec{q} = \vec{a} - \vec{a}_b \)</td></tr>
       <tr><td class="li">Arbeit (Physik)</td><td>\( W = \vec{F} \cdot \vec{s} = |\vec{F}|\,|\vec{s}|\cos\varphi \)</td></tr>
     </tbody>
   </table>
@@ -4732,149 +4966,203 @@ N_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">kommutativ / distributiv</td><td>\( \vec{a} \cdot \vec{b} = \vec{b} \cdot \vec{a} \); \( \vec{a} \cdot (\vec{b}+\vec{c}) = \vec{a}\cdot\vec{b} + \vec{a}\cdot\vec{c} \)</td></tr>
       <tr><td class="li">Skalar herausziehen</td><td>\( (s\vec{a}) \cdot \vec{b} = s(\vec{a} \cdot \vec{b}) \)</td></tr>
+      <tr><td class="li">Quadrat einer Summe</td><td>\( |\vec{a} + \vec{b}|^2 = |\vec{a}|^2 + 2\,\vec{a} \cdot \vec{b} + |\vec{b}|^2 \)</td></tr>
       <tr><td class="li">kein Assoziativgesetz</td><td class="li">\( (\vec{a} \cdot \vec{b})\,\vec{c} \) ist ein Vektor!</td></tr>
     </tbody>
   </table>
 '''
 
 N_TDS = (
-    A_TDS_INTRO
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>14 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende.
+    <strong>Hilfsmittel:</strong> Formelsammlung Promath, Taschenrechner nur bei Aufgaben mit dem Vermerk (TR).
+    Runde Näherungen auf zwei Dezimalen. <strong>Zeitvorgabe:</strong> ca. 75 Minuten.</p>
+  </div>
+
+'''
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Aussagen vervollständigen', 1, r'''    <p>Schreibe in die Lücken:</p>
     <div class="lueckentext">
-      Das Skalarprodukt zweier Vektoren ist eine <span class="lueck"></span>, kein Vektor.<br>
-      Es ist null genau dann, wenn die Vektoren <span class="lueck"></span> stehen.<br>
-      Komponentenweise: Produkte bilden und <span class="lueck"></span>.
+      Das Skalarprodukt zweier Vektoren ist eine <span class="lueck"></span>.<br>
+      Sind beide nicht der Nullvektor und ist es null, so stehen sie <span class="lueck"></span>.<br>
+      Das Skalarprodukt von \(\vec{a}\) mit sich selbst ist das Quadrat von <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Skalarprodukte berechnen', 1, r'''    <p>(a) \( \binom{2}{5} \cdot \binom{4}{-1} \) &nbsp;&nbsp;
-    (b) \( \binom{3}{0} \cdot \binom{0}{7} \) &nbsp;&nbsp;
-    (c) \( \begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix} \)</p>
-''' + LINS)
-    + aufg(3, 'Vorzeichen deuten', 1, r'''    <p>Was sagt das Vorzeichen von \( \vec{a} \cdot \vec{b} \) über den Zwischenwinkel?
-    Gib alle drei Fälle an.</p>
-''' + LINS)
+    + aufg(2, 'Skalarprodukte berechnen', 1, r'''    <p>(a) \( \binom{7}{-2} \cdot \binom{3}{5} \) &nbsp;&nbsp;&nbsp;
+    (b) \( \begin{pmatrix} -4 \\ 1 \\ 3 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ 5 \\ 1 \end{pmatrix} \) &nbsp;&nbsp;&nbsp;
+    (c) \( |\vec{a}| = 6 \), \( |\vec{b}| = 3 \), \( \varphi = 120° \)</p>
+''' + N_LINS[3])
+    + aufg(3, 'Richtig oder falsch?', 2, r'''    <p>Entscheide und begründe kurz. Keiner der Vektoren ist der Nullvektor.</p>
+    <p>(a) Ist \( \vec{a} \cdot \vec{b} = 0 \), so muss einer der beiden Vektoren der Nullvektor sein.</p>
+    <p>(b) Verdoppelt man \( \vec{a} \), so verdoppelt sich auch der Zwischenwinkel mit \( \vec{b} \).</p>
+    <p>(c) \( (\vec{a} \cdot \vec{b}) \cdot \vec{c} \) ist ein Vektor.</p>
+    <p>(d) Ist \( \vec{a} \cdot \vec{b} = |\vec{a}| \cdot |\vec{b}| \), so zeigen \( \vec{a} \) und \( \vec{b} \) in die gleiche Richtung.</p>
+''' + N_LINS[5])
+    + aufg(4, 'Am Bild', 2, r'''    <p>(a) Lies beide Vektoren ab und berechne \( \vec{a} \cdot \vec{b} \).</p>
+    <p>(b) Berechne die Normalprojektion \( \vec{b}_a \) von \( \vec{b} \) auf \( \vec{a} \) und zeichne sie mit dem Lot ein.</p>
+''' + N_BILD_FRAGE + N_LINS[3])
     + '  <div class="gruppe-titel">Winkel</div>\n'
-    + aufg(4, 'Winkelformel', 2, r'''    <p>Berechne den Zwischenwinkel von \( \binom{4}{3} \) und \( \binom{5}{0} \).</p>
-''' + LINS)
-    + aufg(5, 'Exakter Winkel', 2, r'''    <p>Zeige, dass \( \binom{1}{2} \) und \( \binom{3}{1} \) den Winkel \( 45° \)
-    einschliessen.</p>
-''' + LINS)
-    + aufg(6, 'Orthogonalität erzwingen', 2, r'''    <p>Für welches \(k\) steht \( \binom{3}{k} \) senkrecht auf \( \binom{2}{4} \)?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Projektion</div>\n'
-    + aufg(7, 'Projektion berechnen', 2, r'''    <p>Projiziere \( \binom{4}{2} \) auf \( \binom{3}{0} \): Projektionsvektor und Betrag.</p>
-''' + LINS)
-    + aufg(8, 'Arbeit', 2, r'''    <p>\( F = 50 \) N, \( s = 8 \) m, Winkel \( 60° \). Berechne die Arbeit.</p>
-''' + LINS)
-    + aufg(9, 'Projektion senkrecht', 2, r'''    <p>Was ist die Projektion von \( \vec{a} \) auf \( \vec{b} \), wenn
-    \( \vec{a} \perp \vec{b} \)?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Figuren</div>\n'
-    + aufg(10, 'Innenwinkel', 3, r'''    <p>Berechne den Innenwinkel bei \( A(1 \mid 1) \) im Dreieck mit \( B(5 \mid 2) \),
-    \( C(2 \mid 4) \).</p>
-''' + LINS)
-    + aufg(11, 'Rechtwinklig?', 3, r'''    <p>Zeige: Das Dreieck \( A(0 \mid 0) \), \( B(4 \mid 2) \), \( C(3 \mid 4) \) ist
-    rechtwinklig. Wo liegt der rechte Winkel?</p>
-''' + LINS)
-    + aufg(12, 'Würfeldiagonale', 3, r'''    <p>Berechne den Winkel zwischen der Raumdiagonale \( (1 \mid 1 \mid 1) \) eines
-    Einheitswürfels und einer Kante.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Zahl</strong> (Skalar) · <strong>senkrecht</strong> (orthogonal) ·
-    <strong>summieren</strong>.</p>''')
-    + loes(2, r'''    <p>(a) \( 8 - 5 = 3 \) · (b) \( 0 \) (Achsen stehen senkrecht) · (c) \( 2 - 4 + 2 = 0 \).</p>''')
-    + loes(3, r'''    <p>\( > 0 \): spitzer Winkel · \( = 0 \): rechter Winkel · \( < 0 \): stumpfer Winkel.</p>''')
-    + loes(4, r'''    <p>\( \cos\varphi = \tfrac{20}{5 \cdot 5} = 0.8 \Rightarrow \varphi \approx 36.9° \).</p>''')
-    + loes(5, r'''    <p>\( \cos\varphi = \tfrac{5}{\sqrt{5}\sqrt{10}} = \tfrac{1}{\sqrt{2}} \Rightarrow 45° \).</p>''')
-    + loes(6, r'''    <p>\( 6 + 4k = 0 \Rightarrow k = -1.5 \).</p>''')
-    + loes(7, r'''    <p>\( \vec{a}_b = \tfrac{12}{9}\binom{3}{0} = \binom{4}{0} \), Betrag \( 4 \).</p>''')
-    + loes(8, r'''    <p>\( W = 50 \cdot 8 \cdot 0.5 = 200 \) J.</p>''')
-    + loes(9, r'''    <p>\( \vec{a} \cdot \vec{b} = 0 \Rightarrow \vec{a}_b = \vec{0} \) — kein «Schatten».</p>''')
-    + loes(10, r'''    <p>\( \vec{AB} = \binom{4}{1} \), \( \vec{AC} = \binom{1}{3} \):
-    \( \cos\alpha = \tfrac{7}{\sqrt{170}} \Rightarrow \alpha \approx 57.5° \).</p>''')
-    + loes(11, r'''    <p>\( \vec{BA} \cdot \vec{BC} = \binom{-4}{-2} \cdot \binom{-1}{2} = 4 - 4 = 0 \) —
-    rechter Winkel bei \( B \).</p>''')
-    + loes(12, r'''    <p>\( \cos\varphi = \tfrac{1}{\sqrt{3}} \Rightarrow \varphi \approx 54.7° \) — für alle
-    drei Kanten gleich (Symmetrie).</p>''')
+    + aufg(5, 'Zwischenwinkel', 2, r'''    <p>Berechne den Zwischenwinkel.</p>
+    <p>(a) ohne Taschenrechner: \( \binom{5}{1} \) und \( \binom{3}{-2} \) &nbsp;&nbsp;&nbsp;
+    (b) (TR): \( \begin{pmatrix} 4 \\ 4 \\ -7 \end{pmatrix} \) und \( \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix} \)</p>
+''' + N_LINS[5])
+    + aufg(6, 'Orthogonale Vektoren', 2, r'''    <p>(a) Für welches \(k\) stehen \( \begin{pmatrix} k \\ 3 \\ -1 \end{pmatrix} \) und \( \begin{pmatrix} 2 \\ -4 \\ k \end{pmatrix} \) senkrecht?</p>
+    <p>(b) Bestimme alle Vektoren der Länge \(10\), die senkrecht auf \( \binom{3}{4} \) stehen.</p>
+''' + N_LINS[4])
+    + '  <div class="gruppe-titel">Projektion, Arbeit, Regeln</div>\n'
+    + aufg(7, 'Längs und quer', 2, r'''    <p>Zerlege \( \vec{a} = \binom{7}{4} \) in einen Anteil längs \( \vec{b} = \binom{2}{-1} \) und einen Anteil quer dazu.
+    Prüfe, dass beide Anteile senkrecht aufeinander stehen.</p>
+''' + N_LINS[5])
+    + aufg(8, 'Kraft gesucht (TR)', 2, r'''    <p>Ein Seil zieht eine Kiste 30 m weit über den horizontalen Boden. Es bildet \( 25° \) mit dem Boden und verrichtet die
+    Arbeit 4.5 kJ. Wie gross ist die Kraft im Seil?</p>
+''' + N_LINS[3])
+    + aufg(9, 'Ohne Komponenten', 3, r'''    <p>Es ist \( |\vec{a}| = 7 \), \( |\vec{b}| = 15 \), und der Zwischenwinkel misst \( 60° \).
+    Berechne \( \vec{a} \cdot \vec{b} \) und \( |\vec{a} - \vec{b}| \).</p>
+''' + N_LINS[4])
+    + '  <div class="gruppe-titel">Figuren und Körper</div>\n'
+    + aufg(10, 'Dreieck im Raum (TR)', 2, r'''    <p>Gegeben ist das Dreieck \( A(2 \mid -1 \mid 0) \), \( B(4 \mid 2 \mid 6) \), \( C(5 \mid 5 \mid -2) \). Zeige, dass es gleichschenklig ist.
+    Berechne dann alle Innenwinkel und die Fläche.</p>
+''' + N_LINS[6])
+    + aufg(11, 'Rechtwinklig?', 2, r'''    <p>Zeige: Das Dreieck \( P(-4 \mid 2) \), \( Q(2 \mid -1) \), \( R(4 \mid 3) \) ist rechtwinklig. Berechne seine Fläche.</p>
+''' + N_LINS[4])
+    + aufg(12, 'Diagonalen im Quader (TR)', 3, r'''    <p>Ein Quader ist 4 cm lang, 4 cm breit und 2 cm hoch. Eine Ecke liegt im Ursprung, die Kanten liegen auf den Achsen.
+    Skizziere ihn und berechne den Winkel zwischen den Raumdiagonalen, die in \( (0 \mid 0 \mid 0) \) und in \( (4 \mid 0 \mid 0) \) beginnen.
+    Gib den spitzen Winkel an.</p>
+    <div style="height:30mm"></div>
+''' + N_LINS[4])
+    + aufg(13, 'Punkt auf einer Achse', 3, r'''    <p>Gegeben sind \( A(-2 \mid 1 \mid 3) \) und \( B(4 \mid -4 \mid -1) \). Bestimme alle Punkte \(P\) auf der \(x\)-Achse,
+    für die der Winkel \(APB\) ein rechter ist.</p>
+''' + N_LINS[6])
+    + aufg(14, 'Ein Quadrat im Raum', 3, r'''    <p>Die Vektoren \( \vec{a} = \begin{pmatrix} 6 \\ 3 \\ z \end{pmatrix} \) und \( \vec{b} = \begin{pmatrix} 3 \\ y \\ 6 \end{pmatrix} \) spannen ein Quadrat auf.
+    Bestimme \(y\) und \(z\) und den Flächeninhalt des Quadrats. Gib alle Möglichkeiten an.</p>
+''' + N_LINS[7])
+    + N_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p><strong>Zahl</strong> (Skalar); <strong>senkrecht</strong> (orthogonal); <strong>\(|\vec{a}|\)</strong> (Betrag, Länge)</p>''')
+    + loes(2, r'''    <p>(a) \( 21 - 10 = 11 \)</p>
+    <p>(b) \( -8 + 5 + 3 = 0 \)</p>
+    <p>(c) \( 6 \cdot 3 \cdot \cos 120° = 18 \cdot (-0.5) = -9 \)</p>''')
+    + loes(3, r'''    <p>(a) Falsch: Auch zwei senkrechte Vektoren geben null, zum Beispiel \( \binom{1}{0} \cdot \binom{0}{1} = 0 \).</p>
+    <p>(b) Falsch: Die Richtung bleibt, also auch der Winkel. Es verdoppelt sich das Skalarprodukt.</p>
+    <p>(c) Richtig: \( \vec{a} \cdot \vec{b} \) ist eine Zahl, und eine Zahl mal \( \vec{c} \) ist ein Vektor.</p>
+    <p>(d) Richtig: Dann ist \( \cos\varphi = 1 \), also \( \varphi = 0° \).</p>''')
+    + loes(4, r'''    <p>(a) \( \vec{a} = \binom{6}{2} \), \( \vec{b} = \binom{2}{4} \), \( \vec{a} \cdot \vec{b} = 12 + 8 = 20 \)</p>
+    <p>(b) \( \vec{b}_a = \tfrac{20}{40} \binom{6}{2} = \binom{3}{1} \)</p>
+''' + N_BILD_LOES)
+    + loes(5, r'''    <p>(a) \( \cos\varphi = \tfrac{15 - 2}{\sqrt{26} \cdot \sqrt{13}} = \tfrac{13}{13\sqrt{2}} = \tfrac{1}{\sqrt{2}} \), also \( \varphi = 45° \)</p>
+    <p>(b) \( \vec{a} \cdot \vec{b} = 8 - 4 - 14 = -10 \), Beträge \(9\) und \(3\): \( \cos\varphi = -\tfrac{10}{27} \), also \( \varphi \approx 111.74° \)</p>''')
+    + loes(6, r'''    <p>(a) \( 2k - 12 - k = 0 \), also \( k = 12 \)</p>
+    <p>(b) \( \binom{-4}{3} \) ist senkrecht und hat die Länge \(5\). Verdoppeln: \( \binom{-8}{6} \) und \( \binom{8}{-6} \)</p>''')
+    + loes(7, r'''    <p>\( \vec{a} \cdot \vec{b} = 14 - 4 = 10 \) und \( |\vec{b}|^2 = 5 \), also längs: \( \vec{a}_b = \tfrac{10}{5} \binom{2}{-1} = \binom{4}{-2} \)</p>
+    <p>Quer: \( \vec{q} = \binom{7}{4} - \binom{4}{-2} = \binom{3}{6} \)</p>
+    <p>Probe: \( \binom{4}{-2} \cdot \binom{3}{6} = 12 - 12 = 0 \) ✓</p>''')
+    + loes(8, r'''    <p>\( |\vec{F}| = \tfrac{W}{|\vec{s}| \cos\varphi} = \tfrac{4500}{30 \cdot \cos 25°} \approx 165.51 \) N</p>''')
+    + loes(9, r'''    <p>\( \vec{a} \cdot \vec{b} = 7 \cdot 15 \cdot 0.5 = 52.5 \)</p>
+    <p>\( |\vec{a} - \vec{b}|^2 = |\vec{a}|^2 - 2\,\vec{a} \cdot \vec{b} + |\vec{b}|^2 = 49 - 105 + 225 = 169 \), also \( |\vec{a} - \vec{b}| = 13 \)</p>''')
+    + loes(10, r'''    <p>\( \vec{AB} = \begin{pmatrix} 2 \\ 3 \\ 6 \end{pmatrix} \), \( \vec{AC} = \begin{pmatrix} 3 \\ 6 \\ -2 \end{pmatrix} \), beide haben die Länge \( \sqrt{49} = 7 \).</p>
+    <p>\( \cos\alpha = \tfrac{6 + 18 - 12}{49} = \tfrac{12}{49} \), also \( \alpha \approx 75.82° \)</p>
+    <p>Basiswinkel: \( \beta = \gamma = \tfrac{180° - \alpha}{2} \approx 52.09° \)</p>
+    <p>\( F = \tfrac{1}{2} \cdot 7 \cdot 7 \cdot \sin\alpha \approx 23.75 \) Flächeneinheiten</p>''')
+    + loes(11, r'''    <p>\( \vec{QP} \cdot \vec{QR} = \binom{-6}{3} \cdot \binom{2}{4} = -12 + 12 = 0 \), rechter Winkel bei \(Q\);
+    \( F = \tfrac{1}{2} \cdot \sqrt{45} \cdot \sqrt{20} = \tfrac{1}{2} \cdot 30 = 15 \) Flächeneinheiten</p>''')
+    + loes(12, r'''    <p>Die Diagonalen verlaufen von \( (0 \mid 0 \mid 0) \) nach \( (4 \mid 4 \mid 2) \) und von \( (4 \mid 0 \mid 0) \) nach \( (0 \mid 4 \mid 2) \).</p>
+    <p>\( \begin{pmatrix} 4 \\ 4 \\ 2 \end{pmatrix} \cdot \begin{pmatrix} -4 \\ 4 \\ 2 \end{pmatrix} = -16 + 16 + 4 = 4 \), beide haben die Länge \(6\).</p>
+    <p>\( \cos\varphi = \tfrac{4}{36} = \tfrac{1}{9} \), also \( \varphi \approx 83.62° \)</p>''')
+    + loes(13, r'''    <p>Ansatz \( P(x \mid 0 \mid 0) \): \( \vec{PA} = \begin{pmatrix} -2 - x \\ 1 \\ 3 \end{pmatrix} \), \( \vec{PB} = \begin{pmatrix} 4 - x \\ -4 \\ -1 \end{pmatrix} \)</p>
+    <p>\( (-2 - x)(4 - x) - 4 - 3 = 0 \), also \( x^2 - 2x - 15 = 0 \) und \( x_1 = 5 \), \( x_2 = -3 \): \( P_1(5 \mid 0 \mid 0) \) und \( P_2(-3 \mid 0 \mid 0) \)</p>''')
+    + loes(14, r'''    <p>Gleich lang: \( 36 + 9 + z^2 = 9 + y^2 + 36 \), also \( z^2 = y^2 \), das heisst \( z = y \) oder \( z = -y \).</p>
+    <p>Senkrecht: \( 18 + 3y + 6z = 0 \)</p>
+    <p>Fall \( z = y \): \( 18 + 9y = 0 \), also \( y = z = -2 \). Die Seite ist \( \sqrt{49} = 7 \) lang, der Flächeninhalt \(49\).</p>
+    <p>Fall \( z = -y \): \( 18 - 3y = 0 \), also \( y = 6 \), \( z = -6 \). Die Seite ist \( \sqrt{81} = 9 \) lang, der Flächeninhalt \(81\).</p>''')
 )
 
 N_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
     <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Taschenrechner für Winkel auf DEG stellen.</p>
+    beginnen auf einer neuen Seite. Taschenrechner erlaubt, für Winkel auf DEG stellen.
+    Runde Winkel auf zwei Dezimalen. <strong>Zeitbedarf:</strong> ca. 80 Minuten.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Physik</td><td>Arbeit am Schlitten</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Konstruktion</td><td>Rechtwinklig-Kontrolle</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Vermessung</td><td>Winkel im Gelände-Dreieck</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Mechanik</td><td>Hangabtriebskraft als Projektion</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Bauwesen</td><td>Winkel im Dachstuhl (3D)</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Solartechnik</td><td>Einstrahlung auf ein Panel</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Gartenbau</td><td>Rasenmäher schieben</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Konstruktion</td><td>Blechplatte kontrollieren</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Bauwesen</td><td>Mast mit Abspannseilen</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Mechanik</td><td>Wagen auf der Rampe</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Holzbau</td><td>Grate eines Walmdachs</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Solartechnik</td><td>Sonne auf dem Panel</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Arbeit am Schlitten', 2, r'''    <p>Ein Schlitten wird mit \( F = 80 \) N über \( s = 12 \) m gezogen; das Seil bildet
-    \( 35° \) mit dem Boden.</p>
-    <p>(a) Berechne die Arbeit \( W = |\vec{F}||\vec{s}|\cos\varphi \).</p>
-    <p>(b) Wie viel Arbeit ginge bei waagrechtem Seil?</p>
-    <p>(c) Warum leistet die Vertikalkomponente der Kraft keine Arbeit?</p>
-''' + LINS4, tag='Physik')
-    + aufg(2, 'Rechtwinklig-Kontrolle', 2, r'''    <p>Ein Metallwinkel hat die Schenkel \( \vec{a} = \binom{4}{2} \) und
-    \( \vec{b} = \binom{-1}{2} \) (in cm).</p>
-    <p>(a) Prüfe mit dem Skalarprodukt, ob der Winkel exakt \( 90° \) beträgt.</p>
-    <p>(b) Die Fertigung liefert stattdessen \( \vec{b}\,' = \binom{-1}{2.1} \).
-    Welcher Winkel entsteht?</p>
-''' + LINS4, tag='Konstruktion')
-    + aufg(3, 'Winkel im Gelände-Dreieck', 2, r'''    <p>Drei Messpunkte: \( A(1 \mid 1) \), \( B(5 \mid 2) \), \( C(2 \mid 4) \) (in hm).</p>
-    <p>(a) Berechne den Winkel bei \( A \).</p>
-    <p>(b) Berechne die Winkel bei \( B \) und \( C \) und prüfe die Winkelsumme.</p>
-''' + LINS4, tag='Vermessung')
-    + aufg(4, 'Hangabtriebskraft als Projektion', 3, r'''    <p>Auf einen Wagen wirkt die Gewichtskraft \( \vec{F}_G = \binom{0}{-800} \) N. Die
-    Rampe hat die Richtung \( \vec{u} = \binom{4}{-1} \).</p>
-    <p>(a) Berechne den Betrag der Projektion von \( \vec{F}_G \) auf \( \vec{u} \)
-    (Hangabtriebskraft).</p>
-    <p>(b) Wie ändert sich diese Kraft bei doppelt so steiler Rampe \( \binom{4}{-2} \)?</p>
-''' + LINS4, tag='Mechanik')
-    + aufg(5, 'Winkel im Dachstuhl (3D)', 3, r'''    <p>Zwei Sparren treffen sich im First: \( \vec{a} = \begin{pmatrix} 4 \\ 0 \\ -3 \end{pmatrix} \)
-    und \( \vec{b} = \begin{pmatrix} -4 \\ 0 \\ -3 \end{pmatrix} \) (in m, \(z\) nach oben).</p>
-    <p>(a) Berechne den Winkel zwischen den Sparren.</p>
-    <p>(b) Wie lang ist jeder Sparren?</p>
-''' + LINS4, tag='Bauwesen')
-    + aufg(6, 'Einstrahlung auf ein Panel', 3, r'''    <p>Sonnenstrahlen fallen in Richtung \( \vec{s} = \begin{pmatrix} 0 \\ 2 \\ -3 \end{pmatrix} \)
-    ein; die Panel-Normale (senkrecht zur Fläche) zeigt nach
-    \( \vec{n} = \begin{pmatrix} 0 \\ -1 \\ 2 \end{pmatrix} \).</p>
-    <p>(a) Berechne den Winkel zwischen \( -\vec{s} \) (Richtung <em>zur</em> Sonne) und
-    \( \vec{n} \).</p>
-    <p>(b) Ideal wäre \( 0° \). Wie gut ist die Ausrichtung (Anteil \( \cos\varphi \))?</p>
-''' + LINS4, tag='Solartechnik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( W = 80 \cdot 12 \cdot \cos 35° \approx 786 \) J.</p>
-    <p>(b) \( 960 \) J — rund 18 % mehr.</p>
-    <p>(c) Sie steht senkrecht zur Bewegung: \( \cos 90° = 0 \).</p>''')
-    + loes(2, r'''    <p>(a) \( -4 + 4 = 0 \) — exakt \( 90° \) ✓.</p>
-    <p>(b) \( \vec{a} \cdot \vec{b}\,' = -4 + 4.2 = 0.2 \);
-    \( \cos\varphi = \tfrac{0.2}{\sqrt{20}\sqrt{5.41}} \approx 0.0192 \Rightarrow
-    \varphi \approx 88.9° \) — knapp daneben.</p>''')
-    + loes(3, r'''    <p>(a) \( \alpha \approx 57.5° \) (siehe Theorie).</p>
-    <p>(b) \( \vec{BA} = \binom{-4}{-1} \), \( \vec{BC} = \binom{-3}{2} \):
-    \( \cos\beta = \tfrac{10}{\sqrt{17}\sqrt{13}} \Rightarrow \beta \approx 47.7° \);
-    \( \gamma \approx 180° - 57.5° - 47.7° = 74.8° \) — Summe \( 180° \) ✓.</p>''')
-    + loes(4, r'''    <p>(a) \( |\vec{F}_{G,u}| = \tfrac{|\vec{F}_G \cdot \vec{u}|}{|\vec{u}|}
-    = \tfrac{800}{\sqrt{17}} \approx 194 \) N.</p>
-    <p>(b) \( \tfrac{1600}{\sqrt{20}} \approx 358 \) N — fast doppelt.</p>''')
-    + loes(5, r'''    <p>(a) \( \vec{a} \cdot \vec{b} = -16 + 9 = -7 \); \( |\vec{a}| = |\vec{b}| = 5 \):
-    \( \cos\varphi = -\tfrac{7}{25} \Rightarrow \varphi \approx 106.3° \).</p>
-    <p>(b) je \( 5 \) m.</p>''')
-    + loes(6, r'''    <p>(a) \( -\vec{s} = \begin{pmatrix} 0 \\ -2 \\ 3 \end{pmatrix} \):
-    \( (-\vec{s}) \cdot \vec{n} = 2 + 6 = 8 \); Beträge \( \sqrt{13} \), \( \sqrt{5} \):
-    \( \cos\varphi = \tfrac{8}{\sqrt{65}} \approx 0.992 \Rightarrow \varphi \approx 7.1° \).</p>
-    <p>(b) Anteil \( \approx 99.2\ \% \) — sehr gut ausgerichtet.</p>''')
+    + aufg(1, 'Rasenmäher schieben', 2, r'''    <p>Ein Rasenmäher wird mit 90 N entlang des Griffs geschoben. Der Griff bildet \( 40° \) mit dem horizontalen Boden,
+    der Weg ist 250 m lang.</p>
+    <p>(a) Berechne die verrichtete Arbeit in kJ.</p>
+    <p>(b) Der Griff wird auf \( 25° \) eingestellt. Mit welcher Kraft verrichtet man jetzt auf dem gleichen Weg gleich viel Arbeit?</p>
+    <p>(c) Warum verrichtet der vertikale Anteil der Kraft keine Arbeit?</p>
+''' + N_LINS[6], tag='Gartenbau')
+    + aufg(2, 'Blechplatte kontrollieren', 2, r'''    <p>Eine CNC-Maschine schneidet eine Platte mit den Ecken \( A(20 \mid 10) \), \( B(100 \mid 50) \), \( C(85 \mid 80) \) und \( D(5 \mid 40) \)
+    (in mm).</p>
+    <p>(a) Zeige, dass die Platte ein Rechteck ist, und berechne ihren Flächeninhalt.</p>
+    <p>(b) Die Messung ergibt für die dritte Ecke \( C'(88 \mid 80) \) statt \(C\). Wie gross ist der Winkel bei \(B\) in Wirklichkeit?</p>
+''' + N_LINS[7], tag='Konstruktion')
+    + aufg(3, 'Mast mit Abspannseilen', 2, r'''    <p>Ein vertikaler Mast steht im Ursprung, seine Spitze ist \( S(0 \mid 0 \mid 12) \). Zwei Seile führen von \(S\) zu den Verankerungen
+    \( A(9 \mid 0 \mid 0) \) und \( B(-4 \mid 3 \mid 0) \) am Boden (in m).</p>
+    <p>(a) Berechne die Länge beider Seile.</p>
+    <p>(b) Welchen Winkel schliessen die Seile bei \(S\) ein?</p>
+    <p>(c) Welchen Winkel bildet jedes Seil mit dem Mast?</p>
+''' + N_LINS[7], tag='Bauwesen')
+    + aufg(4, 'Wagen auf der Rampe', 3, r'''    <p>Auf einen Wagen wirkt die Gewichtskraft \( \vec{F}_G = \binom{0}{-650} \) (in N). Die Rampe fällt in Richtung
+    \( \vec{u} = \binom{12}{-5} \) ab. Skizziere die Situation.</p>
+    <p>(a) Der Anteil von \( \vec{F}_G \) längs der Rampe zieht den Wagen abwärts. Berechne seinen Betrag.</p>
+    <p>(b) Mit welcher Kraft drückt der Wagen quer auf die Rampe?</p>
+    <p>(c) Wie gross ist der Anteil längs der Rampe, wenn sie in Richtung \( \binom{4}{-3} \) abfällt?</p>
+    <div style="height:32mm"></div>
+''' + N_LINS[6], tag='Mechanik')
+    + aufg(5, 'Grate eines Walmdachs', 3, r'''    <p>Ein Pavillon ist 12 m lang und 6 m breit. Vier gleich lange Gratsparren treffen sich in der Spitze \(S\), die 2 m über der Mitte liegt.
+    Lege den Ursprung unter die Spitze, die \(x\)-Achse längs und die \(y\)-Achse quer. Die Traufe liegt auf der Höhe \( z = 0 \).</p>
+    <p>(a) Gib die Vektoren von \(S\) zu allen vier Ecken an und berechne die Länge eines Sparrens.</p>
+    <p>(b) Berechne den Winkel zwischen zwei Sparren, die zur gleichen Längsseite führen, und zwischen zwei, die zur gleichen Schmalseite führen.</p>
+    <p>(c) Wie steil sind die Sparren gegen die Horizontale?</p>
+    <div style="height:30mm"></div>
+''' + N_LINS[7], tag='Holzbau')
+    + aufg(6, 'Sonne auf dem Panel', 3, r'''    <p>Der Vektor \( \vec{s} = \begin{pmatrix} 2 \\ -3 \\ 6 \end{pmatrix} \) zeigt von einem Solarpanel zur Sonne (\(z\)-Achse vertikal nach oben). Der Vektor
+    \( \vec{n} = \begin{pmatrix} 1 \\ -2 \\ 2 \end{pmatrix} \) steht senkrecht auf der Panelfläche.
+    Die Einstrahlung auf das Panel ist proportional zum Cosinus des Winkels zwischen \( \vec{s} \) und \( \vec{n} \).</p>
+    <p>(a) Berechne diesen Winkel.</p>
+    <p>(b) Wie viel Prozent der grösstmöglichen Einstrahlung erreicht das Panel?</p>
+    <p>(c) Wie viel Prozent wären es bei einem horizontal liegenden Panel?</p>
+    <p>(d) Warum erhält das Panel kein direktes Licht, wenn \( \vec{s} \cdot \vec{n} \) negativ ist?</p>
+''' + N_LINS[8], tag='Solartechnik')
+    + N_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( W = 90 \cdot 250 \cdot \cos 40° \approx 17\,236 \) J, also rund \( 17.24 \) kJ</p>
+    <p>(b) Der Anteil längs des Wegs muss gleich bleiben: \( |\vec{F}| \cdot \cos 25° = 90 \cdot \cos 40° \), also \( |\vec{F}| \approx 76.07 \) N</p>
+    <p>(c) Er steht senkrecht zum Weg, das Skalarprodukt mit dem Weg ist null.</p>''')
+    + loes(2, r'''    <p>(a) \( \vec{AB} = \vec{DC} = \binom{80}{40} \), also ist \(ABCD\) ein Parallelogramm.
+    \( \vec{BC} = \binom{-15}{30} \) und \( \vec{AB} \cdot \vec{BC} = -1200 + 1200 = 0 \), also ein Rechteck.</p>
+    <p>\( F = \sqrt{8000} \cdot \sqrt{1125} = 3000\ \text{mm}^2 \)</p>
+    <p>(b) Von \(B\) weg: \( \vec{BA} = \binom{-80}{-40} \), \( \vec{BC'} = \binom{-12}{30} \), Skalarprodukt \( 960 - 1200 = -240 \)</p>
+    <p>\( \cos\beta = \tfrac{-240}{\sqrt{8000} \cdot \sqrt{1044}} \), also \( \beta \approx 94.76° \)</p>''')
+    + loes(3, r'''    <p>(a) \( \vec{SA} = \begin{pmatrix} 9 \\ 0 \\ -12 \end{pmatrix} \), \( \vec{SB} = \begin{pmatrix} -4 \\ 3 \\ -12 \end{pmatrix} \), Längen 15 m und 13 m</p>
+    <p>(b) \( \cos\varphi = \tfrac{-36 + 0 + 144}{15 \cdot 13} = \tfrac{108}{195} \), also \( \varphi \approx 56.37° \)</p>
+    <p>(c) Der Mast zeigt von \(S\) aus in Richtung \( \begin{pmatrix} 0 \\ 0 \\ -1 \end{pmatrix} \). Das Skalarprodukt ist beide Male \(12\).</p>
+    <p>\( \cos\alpha = \tfrac{12}{15} \), also \( \alpha \approx 36.87° \); \( \cos\beta = \tfrac{12}{13} \), also \( \beta \approx 22.62° \)</p>''')
+    + loes(4, r'''    <p>(a) \( |\vec{F}_l| = \tfrac{|\vec{F}_G \cdot \vec{u}|}{|\vec{u}|} = \tfrac{3250}{13} = 250 \) N</p>
+    <p>(b) Längs und quer stehen senkrecht, zusammen geben sie \( \vec{F}_G \): \( |\vec{F}_q| = \sqrt{650^2 - 250^2} = 600 \) N</p>
+    <p>(c) \( \tfrac{650 \cdot 3}{5} = 390 \) N</p>''')
+    + loes(5, r'''    <p>(a) \( S(0 \mid 0 \mid 2) \), die Ecken sind \( (\pm 6 \mid \pm 3 \mid 0) \). Die Vektoren sind \( \begin{pmatrix} 6 \\ 3 \\ -2 \end{pmatrix} \), \( \begin{pmatrix} -6 \\ 3 \\ -2 \end{pmatrix} \), \( \begin{pmatrix} -6 \\ -3 \\ -2 \end{pmatrix} \)
+    und \( \begin{pmatrix} 6 \\ -3 \\ -2 \end{pmatrix} \), ihre Länge ist \( \sqrt{36 + 9 + 4} = 7 \) m.</p>
+    <p>(b) Längsseite: \( \begin{pmatrix} 6 \\ 3 \\ -2 \end{pmatrix} \cdot \begin{pmatrix} -6 \\ 3 \\ -2 \end{pmatrix} = -36 + 9 + 4 = -23 \), \( \cos\varphi = -\tfrac{23}{49} \), also \( \varphi \approx 117.99° \)</p>
+    <p>Schmalseite: \( \begin{pmatrix} 6 \\ 3 \\ -2 \end{pmatrix} \cdot \begin{pmatrix} 6 \\ -3 \\ -2 \end{pmatrix} = 36 - 9 + 4 = 31 \), \( \cos\varphi = \tfrac{31}{49} \), also \( \varphi \approx 50.75° \)</p>
+    <p>(c) Winkel mit der Horizontalen \( \begin{pmatrix} 6 \\ 3 \\ 0 \end{pmatrix} \): \( \cos\delta = \tfrac{45}{7 \cdot \sqrt{45}} \), also \( \delta \approx 16.60° \)
+    (oder \( \sin\delta = \tfrac{2}{7} \))</p>''')
+    + loes(6, r'''    <p>(a) \( \vec{s} \cdot \vec{n} = 2 + 6 + 12 = 20 \), Beträge \(7\) und \(3\): \( \cos\varphi = \tfrac{20}{21} \), also \( \varphi \approx 17.75° \)</p>
+    <p>(b) \( \tfrac{20}{21} \approx 95.2\,\% \)</p>
+    <p>(c) Dann ist \( \vec{n} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} \) und \( \cos\varphi = \tfrac{6}{7} \approx 85.7\,\% \).</p>
+    <p>(d) Dann ist der Winkel stumpf, die Sonne steht hinter dem Panel.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════

@@ -34,50 +34,165 @@ MathJax = {
   <h2>1. Vektorbegriff</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Vektor</div>
-    <p>Ein <strong>Vektor</strong> \( \vec{a} \) ist die Klasse aller Pfeile gleicher Länge und
-    Richtung — eine <strong>Verschiebung</strong> ohne festen Ort. Skalare Grössen (Masse, Zeit)
-    brauchen nur eine Zahl; vektorielle (Kraft, Geschwindigkeit) zusätzlich eine Richtung.</p>
+    <p>Ein <strong>Vektor</strong> \( \vec{a} \) ist die Menge aller Pfeile mit gleicher Länge und gleicher
+    Richtung: eine <strong>Verschiebung</strong> ohne festen Ort. Skalare Grössen (Masse, Zeit)
+    brauchen nur eine Zahl, vektorielle (Kraft, Geschwindigkeit) zusätzlich eine Richtung.</p>
   </div>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Betrag (Norm)</td><td>\( |\vec{a}| \geq 0 \) — die Pfeillänge</td></tr>
-      <tr><td class="li">Nullvektor / Gegenvektor</td><td>\( \vec{0} \) (Länge 0) · \( -\vec{a} \) (umgedreht); \( \vec{a} + (-\vec{a}) = \vec{0} \)</td></tr>
-      <tr><td class="li">kollinear</td><td>\( \vec{b} = s\,\vec{a} \) — parallele Pfeile (gleicher Faktor in allen Komponenten)</td></tr>
+      <tr><td class="li" style="width:30%">Betrag (Norm)</td><td class="li">\( |\vec{a}| \geq 0 \), die Länge des Pfeils</td></tr>
+      <tr><td class="li">Nullvektor</td><td class="li">\( \vec{0} \): Länge 0, keine bestimmte Richtung</td></tr>
+      <tr><td class="li">Gegenvektor</td><td class="li">\( -\vec{a} \): gleich lang, entgegengesetzt gerichtet; \( \vec{a} + (-\vec{a}) = \vec{0} \)</td></tr>
+      <tr><td class="li">kollinear (linear abhängig)</td><td class="li">\( \vec{b} = s\,\vec{a} \), beide nicht \( \vec{0} \): gleicher Faktor in allen Komponenten, die Pfeile sind parallel</td></tr>
     </tbody>
   </table>
 
   <h2>2. Operationen</h2>
-  <p><strong>Addition:</strong> Pfeile aneinanderhängen (oder Parallelogramm) ·
-  <strong>Subtraktion:</strong> Gegenvektor addieren · <strong>skalare Multiplikation:</strong>
-  strecken (\( s < 0 \): umdrehen). Komponentenweise:</p>
+  <div style="display:flex;gap:6mm;justify-content:center;break-inside:avoid">
+    <div style="text-align:center"><svg viewBox="0 0 128 104" style="display:block;width:42mm;margin:2mm auto" role="img" aria-label="Pfeil b hängt an der Spitze von Pfeil a, die Summe geht vom Anfang von a zur Spitze von b">
+      <line x1="10.0" y1="92.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="92.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="92.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="92.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="92.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="92.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="110.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="110.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="110.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="110.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="83.2" y2="73.7" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="90.0,72.0 80.1,70.7 81.9,77.9" fill="#1a4f8a"/>
+      <line x1="90.0" y1="72.0" x2="107.8" y2="18.6" stroke="#b85c00" stroke-width="2.4"/><polygon points="110.0,12.0 103.5,19.6 110.6,22.0" fill="#b85c00"/>
+      <line x1="10.0" y1="92.0" x2="104.5" y2="16.4" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="110.0,12.0 100.4,14.9 105.1,20.7" fill="#5b2d8e"/>
+      <text x="54.0" y="101.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M50.0 89.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="85.0" y="47.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M81.0 33.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="33.8" y="47.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M29.8 35.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/><text x="42.0" y="47.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">+</text><text x="50.2" y="47.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M46.2 33.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+    </svg><strong>addieren:</strong><br>Pfeile aneinanderhängen</div>
+    <div style="text-align:center"><svg viewBox="0 0 128 104" style="display:block;width:42mm;margin:2mm auto" role="img" aria-label="Pfeile a und b beginnen im gleichen Punkt, die Differenz a minus b geht von der Spitze von b zur Spitze von a">
+      <line x1="10.0" y1="92.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="92.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="92.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="92.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="92.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="92.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="110.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="110.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="110.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="110.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="83.2" y2="73.7" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="90.0,72.0 80.1,70.7 81.9,77.9" fill="#1a4f8a"/>
+      <line x1="10.0" y1="92.0" x2="28.3" y2="18.8" stroke="#b85c00" stroke-width="2.4"/><polygon points="30.0,12.0 24.1,20.1 31.3,21.9" fill="#b85c00"/>
+      <line x1="30.0" y1="12.0" x2="85.1" y2="67.1" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="90.0,72.0 86.1,62.8 80.8,68.1" fill="#5b2d8e"/>
+      <text x="54.0" y="101.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M50.0 89.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="34.0" y="49.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M30.0 35.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="73.8" y="41.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M69.8 29.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/><text x="82.0" y="41.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="90.2" y="41.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M86.2 27.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+    </svg><strong>subtrahieren:</strong><br>von der Spitze von \(\vec{b}\) zur Spitze von \(\vec{a}\)</div>
+    <div style="text-align:center"><svg viewBox="0 0 128 104" style="display:block;width:42mm;margin:2mm auto" role="img" aria-label="Pfeil a, darüber der doppelt so lange Pfeil 2a und der gleich lange, umgekehrte Pfeil minus a">
+      <line x1="10.0" y1="92.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="92.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="92.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="92.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="92.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="92.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="110.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="110.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="110.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="110.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="43.7" y2="75.1" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="50.0,72.0 40.0,72.8 43.4,79.5" fill="#1a4f8a"/>
+      <line x1="10.0" y1="52.0" x2="83.7" y2="15.1" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="90.0,12.0 80.0,12.8 83.4,19.5" fill="#5b2d8e"/>
+      <line x1="110.0" y1="52.0" x2="76.3" y2="68.9" stroke="#b85c00" stroke-width="2.4"/><polygon points="70.0,72.0 80.0,71.2 76.6,64.5" fill="#b85c00"/>
+      <text x="38.0" y="99.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M34.0 87.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="39.5" y="25.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">2</text><text x="47.8" y="25.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M43.8 13.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="91.5" y="81.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="99.8" y="81.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M95.8 69.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+    </svg><strong>vervielfachen:</strong><br>strecken, bei \( s < 0 \) umdrehen</div>
+  </div>
+  <p>In Komponenten rechnet man jede Zeile für sich, im Raum sind es drei Zeilen:</p>
   \[ \binom{a_1}{a_2} \pm \binom{b_1}{b_2} = \binom{a_1 \pm b_1}{a_2 \pm b_2}, \qquad
      s\binom{a_1}{a_2} = \binom{s a_1}{s a_2} \]
 
   <h2>3. Komponenten, Ortsvektor, Betrag</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Ortsvektor</td><td>\( \vec{r}_A = \vec{OA} \) — Komponenten = Koordinaten von \(A\)</td></tr>
-      <tr><td class="li">Verbindungsvektor</td><td>\( \vec{AB} = \vec{r}_B - \vec{r}_A \) — «Spitze minus Fuss»</td></tr>
-      <tr><td class="li">Betrag (Ebene / Raum)</td><td>\( |\vec{a}| = \sqrt{a_1^2 + a_2^2} \) bzw. \( \sqrt{a_1^2 + a_2^2 + a_3^2} \)</td></tr>
-      <tr><td class="li">Mittelpunkt / Schwerpunkt</td><td>\( \vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \); \( \vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \)</td></tr>
+      <tr><td class="li" style="width:30%">Ortsvektor</td><td class="li">\( \vec{r}_A = \vec{OA} \): seine Komponenten sind die Koordinaten von \(A\)</td></tr>
+      <tr><td class="li">Verbindungsvektor</td><td class="li">\( \vec{AB} = \vec{r}_B - \vec{r}_A \), «Spitze minus Fuss»; der Abstand von \(A\) und \(B\) ist \( |\vec{AB}| \)</td></tr>
+      <tr><td class="li">Betrag in der Ebene</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2} \)</td></tr>
+      <tr><td class="li">Betrag im Raum</td><td class="li">\( |\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2} \) (Raumdiagonale eines Quaders)</td></tr>
+    </tbody>
+  </table>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:30%">Mittelpunkt von \(AB\)</td><td class="li">\( \vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \)</td></tr>
+      <tr><td class="li">Schwerpunkt von \(ABC\)</td><td class="li">\( \vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \)</td></tr>
+      <tr><td class="li">Parallelogramm \(ABCD\)</td><td class="li">\( \vec{AD} = \vec{BC} \), also \( \vec{r}_D = \vec{r}_A + \vec{BC} \)</td></tr>
     </tbody>
   </table>
 
   <h2>4. Polarform (nur Ebene)</h2>
-  <p>polar → kartesisch: \( a_1 = r\cos\varphi \), \( a_2 = r\sin\varphi \) ·
-  kartesisch → polar: \( r = \sqrt{a_1^2 + a_2^2} \), \( \tan\varphi = a_2/a_1 \) —
-  <strong>Quadrant an den Vorzeichen prüfen</strong> (2./3. Quadrant: \( 180° \) addieren).</p>
+  <p>\( (r;\ \varphi) \): \(r\) ist der Betrag, \( \varphi \) der Winkel von der positiven \(x\)-Achse zum Vektor, im
+  Gegenuhrzeigersinn gemessen, mit \( 0° \leq \varphi < 360° \).</p>
+  \[ a_1 = r\cos\varphi, \quad a_2 = r\sin\varphi, \qquad r = \sqrt{a_1^2 + a_2^2}, \quad \tan\varphi = \frac{a_2}{a_1} \ (a_1 \neq 0) \]
+  <table class="ftb-tabelle">
+    <thead><tr><th>Lage des Vektors</th><th>Winkel</th></tr></thead>
+    <tbody>
+      <tr><td class="li" style="width:45%">1. Quadrant</td><td class="li">\( \varphi = \arctan\tfrac{a_2}{a_1} \)</td></tr>
+      <tr><td class="li">2. oder 3. Quadrant (\( a_1 < 0 \))</td><td class="li">\( \varphi = \arctan\tfrac{a_2}{a_1} + 180° \)</td></tr>
+      <tr><td class="li">4. Quadrant</td><td class="li">\( \varphi = \arctan\tfrac{a_2}{a_1} + 360° \)</td></tr>
+      <tr><td class="li">auf der \(y\)-Achse (\( a_1 = 0 \))</td><td class="li">\( \varphi = 90° \) oder \( \varphi = 270° \)</td></tr>
+    </tbody>
+  </table>
 
-  <h2>5. Einheitsvektor und Linearkombination</h2>
-  <p><strong>Normieren:</strong> \( \vec{e}_a = \vec{a}/|\vec{a}| \) (Betrag 1, gleiche Richtung).
-  <strong>Linearkombination:</strong> \( \vec{c} = s\,\vec{a} + t\,\vec{b} \) — bei nicht
-  kollinearen \( \vec{a}, \vec{b} \) ist jeder ebene Vektor eindeutig zerlegbar
-  (Gleichungssystem in \(s\), \(t\)).</p>
+  <h2>5. Einheitsvektor und vorgegebene Länge</h2>
+  <p>Normieren heisst durch den Betrag teilen: \( \vec{e}_a = \dfrac{1}{|\vec{a}|}\,\vec{a} \) hat die Länge 1 und die Richtung von
+  \( \vec{a} \neq \vec{0} \). Der Vektor mit der Länge \( \ell \) in dieser Richtung ist \( \ell \cdot \vec{e}_a \), in der
+  Gegenrichtung \( -\ell \cdot \vec{e}_a \).</p>
+
+  <h2>6. Linearkombination und Vektorzug</h2>
+  <div style="display:flex;gap:6mm;align-items:center;break-inside:avoid">
+    <div style="flex:1">
+      <p>Sind \( \vec{a} \) und \( \vec{b} \) nicht kollinear, lässt sich jeder ebene Vektor eindeutig zerlegen:
+      \( \vec{c} = s\,\vec{a} + t\,\vec{b} \).</p>
+      <p><strong>Zeichnerisch:</strong> durch die Spitze von \( \vec{c} \) Parallelen zu den beiden Richtungen legen. Sie schneiden
+      \( s\,\vec{a} \) und \( t\,\vec{b} \) ab.</p>
+      <p><strong>Rechnerisch:</strong> Die Komponenten geben zwei Gleichungen für \(s\) und \(t\).</p>
+      <p><strong>Vektorzug in Figuren und Körpern:</strong> Gehe auf bekannten Wegen vom Anfangs- zum Endpunkt. Wer einen Pfeil
+      rückwärts durchläuft, setzt ein Minus. Parallele, gleich lange Kanten sind derselbe Vektor.</p>
+    </div>
+    <svg viewBox="0 0 168 144" style="display:block;width:56mm;margin:2mm auto" role="img" aria-label="Parallelogramm mit den Ecken (0 | 0), (4 | 2), (2 | 4) und (−2 | 2); die Diagonale c ist die Summe von 2a und 2b">
+      <line x1="10.0" y1="132.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="132.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="132.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="132.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="132.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="132.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="132.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="132.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="150.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="150.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="150.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="150.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="150.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="150.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="72.0" x2="110.0" y2="32.0" stroke="#b85c00" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="30.0" y1="72.0" x2="110.0" y2="32.0" stroke="#1a4f8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="70.0" y1="112.0" x2="143.7" y2="75.1" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="150.0,72.0 140.0,72.8 143.4,79.5" fill="#5b2d8e"/>
+      <line x1="70.0" y1="112.0" x2="34.9" y2="76.9" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="30.0,72.0 33.9,81.2 39.2,75.9" fill="#5b2d8e"/>
+      <line x1="70.0" y1="112.0" x2="106.9" y2="38.3" stroke="#1f6b3a" stroke-width="2.4"/><polygon points="110.0,32.0 102.5,38.6 109.2,42.0" fill="#1f6b3a"/>
+      <line x1="70.0" y1="112.0" x2="103.7" y2="95.1" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="110.0,92.0 100.0,92.8 103.4,99.5" fill="#1a4f8a"/>
+      <line x1="70.0" y1="112.0" x2="54.9" y2="96.9" stroke="#b85c00" stroke-width="2.4"/><polygon points="50.0,92.0 53.9,101.2 59.2,95.9" fill="#b85c00"/>
+      <text x="137.5" y="103.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">2</text><text x="145.8" y="103.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M141.8 91.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="27.5" y="105.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">2</text><text x="35.8" y="105.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M31.8 91.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="100.0" y="63.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">c</text><path d="M96.0 51.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1f6b3a" stroke-width="1.3" fill="none"/>
+      <text x="96.0" y="123.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M92.0 111.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="51.0" y="119.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M47.0 105.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+    </svg>
+  </div>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Komponentenweise rechnen, Betrag mit Pythagoras, Verbindungsvektor «Spitze minus Fuss»,
-    Normieren durch die Länge teilen — und bei der Polarform immer den Quadranten kontrollieren.</p>
+    <p>Komponentenweise rechnen, den Betrag mit Pythagoras bestimmen, beim Verbindungsvektor «Spitze minus Fuss», zum Normieren durch
+    die Länge teilen und bei der Polarform immer den Quadranten kontrollieren.</p>
   </div>
 
   <footer class="doc-fuss">

@@ -220,7 +220,7 @@ MathJax = {
   <div class="pt-untertitel">RLP 4.3 · Teil 1 von 4</div>
 </div>
 
-<p class="lead">Ein <strong>Vektor</strong> hat Länge und Richtung — mehr nicht, aber auch nicht weniger. Kräfte, Geschwindigkeiten und Verschiebungen sind Vektoren; Temperatur oder Masse sind es nicht. Auf dieser Seite lernst du das Rechnen mit Pfeilen (addieren, subtrahieren, strecken), übersetzt sie in <strong>Komponenten</strong> für Ebene und Raum, wechselst zwischen kartesischen und <strong>Polarkoordinaten</strong> — und zerlegst Vektoren in vorgegebene Richtungen.</p>
+<p class="lead">Ein <strong>Vektor</strong> hat Länge und Richtung — mehr nicht, aber auch nicht weniger. Kräfte, Geschwindigkeiten und Verschiebungen sind Vektoren; Temperatur oder Masse sind es nicht. Auf dieser Seite rechnest du zuerst mit Pfeilen (addieren, subtrahieren, strecken) und dann mit <strong>Komponenten</strong> in Ebene und Raum. Du wechselst zwischen kartesischen und <strong>Polarkoordinaten</strong> und zerlegst Vektoren in vorgegebene Richtungen.</p>
 
 <div class="rlp-kompetenzen">
   <div class="rlp-titel">📋 Kompetenzen nach RLP 2030 — Teilgebiet 4.3</div>
@@ -242,12 +242,12 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann vektorielle von skalaren Grössen unterscheiden und einen Vektor als Klasse gleich langer, gleich gerichteter Pfeile deuten.</li>
-      <li>Ich kann Vektoren zeichnerisch und komponentenweise addieren, subtrahieren und mit Skalaren multiplizieren — inklusive Gegenvektor und Nullvektor.</li>
-      <li>Ich kann Orts- und Verbindungsvektoren aufstellen (\(\vec{AB} = \vec{r}_B - \vec{r}_A\)) und Beträge in Ebene und Raum berechnen.</li>
-      <li>Ich kann zweidimensionale Vektoren zwischen kartesischer Darstellung und Polarform \((r;\ \varphi)\) umrechnen.</li>
-      <li>Ich kann Einheitsvektoren bestimmen (normieren) und Vektoren als Linearkombinationen \(s\vec{a} + t\vec{b}\) zerlegen.</li>
-      <li>Ich kann Kollinearität prüfen und einfache Anwendungen (Kräfte, Geschwindigkeiten, Mittelpunkte) vektoriell lösen.</li>
+      <li>Ich kann skalare und vektorielle Grössen unterscheiden und die Begriffe Betrag, Nullvektor, Gegenvektor, Ortsvektor und Einheitsvektor an Pfeilen erklären.</li>
+      <li>Ich kann Vektoren zeichnerisch und in Komponenten addieren, subtrahieren und mit einem Skalar multiplizieren.</li>
+      <li>Ich kann Verbindungsvektoren (\(\vec{AB} = \vec{r}_B - \vec{r}_A\)), Beträge und Abstände in Ebene und Raum berechnen und damit Mittelpunkt, Schwerpunkt und fehlende Eckpunkte bestimmen.</li>
+      <li>Ich kann ebene Vektoren zwischen Komponenten und Polarform \((r;\ \varphi)\) umrechnen und den Quadranten richtig bestimmen.</li>
+      <li>Ich kann Vektoren normieren, einen Vektor mit vorgegebener Länge und Richtung angeben und prüfen, ob zwei Vektoren kollinear sind.</li>
+      <li>Ich kann einen Vektor zeichnerisch und rechnerisch in zwei Richtungen zerlegen und Vektoren in Figuren und Körpern als Linearkombination schreiben.</li>
     </ul>
   </div>
 </details>
@@ -264,9 +264,9 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — mit dem Boot über den Fluss</h2>
 
-<p>Ein Boot hält mit \(4\ \text{m/s}\) genau quer auf das andere Ufer zu. Die Strömung schiebt es gleichzeitig mit \(v_S\) flussabwärts. Wohin fährt das Boot <strong>wirklich</strong>?</p>
+<p>Ein Boot fährt mit \(4\ \text{m/s}\) gegenüber dem Wasser und zeigt dabei genau quer zum anderen Ufer. Die Strömung trägt es gleichzeitig mit \(v_S\) flussabwärts. Wohin fährt das Boot <strong>wirklich</strong>?</p>
 
-<p>Beide Geschwindigkeiten sind <strong>Vektoren</strong> — sie haben Betrag <em>und</em> Richtung. Die tatsächliche Bewegung ist ihre <strong>Summe</strong>: der Diagonalpfeil im Kräfteparallelogramm.</p>
+<p>Beide Geschwindigkeiten sind <strong>Vektoren</strong> — sie haben Betrag <em>und</em> Richtung. Die tatsächliche Bewegung ist ihre <strong>Summe</strong>: die Diagonale im Parallelogramm aus den beiden Geschwindigkeitspfeilen.</p>
 
 <div class="widget">
   <div class="widget-header">
@@ -299,7 +299,8 @@ MathJax = {
     </div>
     <div class="formel-live">
       <div class="fl-label">Resultierende Geschwindigkeit</div>
-      <div class="fl-eq" id="fl-eq">|v| = √(3.0² + 4.0²) = 5.00 m/s;  36.9° zur Querrichtung</div>
+      <div class="fl-eq" id="fl-eq">\(|\vec{v}| = \sqrt{4.0^2 + 3.0^2} = 5.00\;\text{m/s}\)</div>
+      <div id="fl-winkel" style="font-size:0.9rem;margin-top:4px">Die Fahrt weicht um rund 36.9° von der Querrichtung ab.</div>
     </div>
     <div class="cv-wrap" style="max-width:520px"><canvas id="fl-canvas" height="240"></canvas></div>
   </div>
@@ -310,16 +311,16 @@ MathJax = {
   <p>Geschwindigkeiten lassen sich nicht einfach als Zahlen addieren — die <strong>Richtung</strong> gehört dazu:</p>
   <ul style="margin-top:6px">
     <li>\(4\ \text{m/s}\) quer plus \(3\ \text{m/s}\) längs geben nicht \(7\), sondern \(5\ \text{m/s}\) schräg.</li>
-    <li>Das Aneinanderhängen der Pfeile <em>ist</em> die Vektoraddition — komponentenweise: \(\binom{0}{4} + \binom{3}{0} = \binom{3}{4}\).</li>
+    <li>Das Aneinanderhängen der Pfeile <em>ist</em> die Vektoraddition. Schreibt man oben den Anteil längs des Ufers und unten den Anteil quer dazu, wird daraus eine Rechnung: \(\binom{0}{4} + \binom{3}{0} = \binom{3}{4}\).</li>
   </ul>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche dieser Grössen ist ein Vektor?</p><ul class="mc-optionen"><li data-opt="A">die Wassertemperatur</li><li data-opt="B">die Strömungsgeschwindigkeit</li><li data-opt="C">die Flussbreite</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Sie hat Betrag <em>und</em> Richtung. Temperatur und Breite sind Skalare — eine Zahl genügt.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Zwei Vektoren addiert man zeichnerisch, indem man die Pfeile <span class="mc-luecke"></span> — der Summenpfeil verbindet Start und Spitze.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">aneinanderhängt (oder das Parallelogramm aufspannt).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Boot \(4\ \text{m/s}\) quer, Strömung \(3\ \text{m/s}\): Berechne den Betrag der resultierenden Geschwindigkeit.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(|\vec{v}| = \sqrt{3^2 + 4^2} = 5\ \text{m/s}\) — Pythagoras im Kräftedreieck.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Der Fluss ist \(60\) m breit. Wie lange dauert die Überquerung, und wie weit wird das Boot abgetrieben (Boot \(4\ \text{m/s}\), Strömung \(3\ \text{m/s}\))?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Quer zählt nur die Querkomponente: \(t = \tfrac{60}{4} = 15\) s. In dieser Zeit treibt die Strömung das Boot \(3 \cdot 15 = 45\) m ab — die Komponenten arbeiten unabhängig.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Zwei Vektoren addiert man zeichnerisch, indem man die Pfeile <span class="mc-luecke"></span>. Der Summenpfeil geht vom Anfang des ersten zur Spitze des letzten.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">aneinanderhängt (oder das Parallelogramm aufspannt).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Ruderboot fährt mit \(2.4\ \text{m/s}\) quer zur Strömung, der Fluss fliesst mit \(1\ \text{m/s}\). Berechne den Betrag der resultierenden Geschwindigkeit.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(|\vec{v}| = \sqrt{2.4^2 + 1^2} = \sqrt{6.76} = 2.6\ \text{m/s}\). Die beiden Pfeile stehen senkrecht aufeinander, darum gilt der Satz des Pythagoras.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Der Fluss ist \(60\) m breit. Wie lange dauert die Überquerung mit diesem Ruderboot, und wie weit wird es abgetrieben?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Quer zum Fluss wirkt nur die Bootsgeschwindigkeit: \(t = \tfrac{60}{2.4} = 25\) s. In dieser Zeit treibt die Strömung das Boot \(1 \cdot 25 = 25\) m ab. Die beiden Anteile lassen sich getrennt berechnen.</div></details></div>
 </details>
 
 
@@ -338,7 +339,7 @@ MathJax = {
     <tbody>
       <tr><td style="font-family:var(--sans);text-align:left;width:35%">Betrag (Norm, Länge)</td><td style="text-align:left;font-family:var(--sans)">\(|\vec{a}|\) — die Länge des Pfeils, stets \(\geq 0\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Gleichheit</td><td style="text-align:left;font-family:var(--sans)">\(\vec{a} = \vec{b}\), wenn Länge <em>und</em> Richtung übereinstimmen</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Nullvektor \(\vec{0}\)</td><td style="text-align:left;font-family:var(--sans)">Länge \(0\), keine Richtung</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">Nullvektor \(\vec{0}\)</td><td style="text-align:left;font-family:var(--sans)">Länge \(0\), keine bestimmte Richtung</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Gegenvektor \(-\vec{a}\)</td><td style="text-align:left;font-family:var(--sans)">gleiche Länge, <strong>entgegengesetzte</strong> Richtung; \(\vec{a} + (-\vec{a}) = \vec{0}\)</td></tr>
     </tbody>
   </table>
@@ -347,22 +348,94 @@ MathJax = {
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Operationen mit Pfeilen</div>
   <table class="ftb-tabelle" style="margin:6px 0 0">
-    <thead><tr><th>Operation</th><th>zeichnerisch</th><th>Ergebnis</th></tr></thead>
+    <thead><tr><th>Operation</th><th>zeichnerisch</th></tr></thead>
     <tbody>
-      <tr><td style="text-align:left;font-family:var(--sans)">Addition \(\vec{a} + \vec{b}\)</td><td style="text-align:left;font-family:var(--sans)">Pfeile aneinanderhängen (oder Parallelogramm)</td><td style="text-align:left;font-family:var(--sans)">Pfeil vom Start von \(\vec{a}\) zur Spitze von \(\vec{b}\)</td></tr>
-      <tr><td style="text-align:left;font-family:var(--sans)">Subtraktion \(\vec{a} - \vec{b}\)</td><td style="text-align:left;font-family:var(--sans)">Gegenvektor addieren: \(\vec{a} + (-\vec{b})\)</td><td style="text-align:left;font-family:var(--sans)">Pfeil von der Spitze von \(\vec{b}\) zur Spitze von \(\vec{a}\) (gleicher Start)</td></tr>
-      <tr><td style="text-align:left;font-family:var(--sans)">skalare Multiplikation \(s \cdot \vec{a}\)</td><td style="text-align:left;font-family:var(--sans)">Pfeil strecken/stauchen</td><td style="text-align:left;font-family:var(--sans)">Länge \(|s| \cdot |\vec{a}|\); \(s &lt; 0\) dreht die Richtung um</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Addition \(\vec{a} + \vec{b}\)</td><td style="text-align:left;font-family:var(--sans)">Pfeile aneinanderhängen (oder Parallelogramm zeichnen). Die Summe geht vom Anfang von \(\vec{a}\) zur Spitze von \(\vec{b}\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Subtraktion \(\vec{a} - \vec{b}\)</td><td style="text-align:left;font-family:var(--sans)">Gegenvektor addieren: \(\vec{a} + (-\vec{b})\). Beginnen beide Pfeile im gleichen Punkt, geht die Differenz von der Spitze von \(\vec{b}\) zur Spitze von \(\vec{a}\).</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">skalare Multiplikation \(s \cdot \vec{a}\)</td><td style="text-align:left;font-family:var(--sans)">Pfeil strecken oder stauchen: Die Länge wird \(|s| \cdot |\vec{a}|\). Ist \(s &lt; 0\), dreht sich die Richtung um.</td></tr>
     </tbody>
   </table>
-  <p style="margin-top:6px"><strong>Kollinear</strong> heissen Vektoren, die Vielfache voneinander sind: \(\vec{b} = s \cdot \vec{a}\) — ihre Pfeile sind parallel.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">
+    <div style="flex:1 1 190px;max-width:230px"><svg viewBox="0 0 168 144" style="display:block;max-width:230px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Pfeil b hängt an der Spitze von Pfeil a, die Summe geht vom Anfang von a zur Spitze von b">
+      <line x1="10.0" y1="132.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="132.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="132.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="132.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="132.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="132.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="132.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="132.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="150.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="150.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="150.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="150.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="150.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="150.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="112.0" x2="103.2" y2="93.7" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="110.0,92.0 100.1,90.7 101.9,97.9" fill="#1a4f8a"/>
+      <line x1="110.0" y1="92.0" x2="127.8" y2="38.6" stroke="#b85c00" stroke-width="2.4"/><polygon points="130.0,32.0 123.5,39.6 130.6,42.0" fill="#b85c00"/>
+      <line x1="30.0" y1="112.0" x2="124.5" y2="36.4" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="130.0,32.0 120.4,34.9 125.1,40.7" fill="#5b2d8e"/>
+      <text x="74.0" y="123.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M70.0 111.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="133.0" y="69.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M129.0 55.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="51.8" y="68.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M47.8 56.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/><text x="60.0" y="68.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">+</text><text x="68.2" y="68.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M64.2 54.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+    </svg></div>
+    <div style="flex:1 1 190px;max-width:230px"><svg viewBox="0 0 168 144" style="display:block;max-width:230px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Pfeile a und b beginnen im gleichen Punkt, die Differenz a minus b geht von der Spitze von b zur Spitze von a">
+      <line x1="10.0" y1="132.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="132.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="132.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="132.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="132.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="132.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="132.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="132.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="150.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="150.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="150.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="150.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="150.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="150.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="112.0" x2="103.2" y2="93.7" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="110.0,92.0 100.1,90.7 101.9,97.9" fill="#1a4f8a"/>
+      <line x1="30.0" y1="112.0" x2="48.3" y2="38.8" stroke="#b85c00" stroke-width="2.4"/><polygon points="50.0,32.0 44.1,40.1 51.3,41.9" fill="#b85c00"/>
+      <line x1="50.0" y1="32.0" x2="105.1" y2="87.1" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="110.0,92.0 106.1,82.8 100.8,88.1" fill="#5b2d8e"/>
+      <text x="74.0" y="123.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M70.0 111.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="28.0" y="77.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M24.0 63.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="95.8" y="61.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M91.8 49.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/><text x="104.0" y="61.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="112.2" y="61.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M108.2 47.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+    </svg></div>
+    <div style="flex:1 1 190px;max-width:230px"><svg viewBox="0 0 168 144" style="display:block;max-width:230px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Pfeil a, darüber der doppelt so lange Pfeil 2a und der gleich lange, umgekehrte Pfeil minus a">
+      <line x1="10.0" y1="132.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="132.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="132.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="132.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="132.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="132.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="132.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="132.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="150.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="150.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="150.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="150.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="150.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="150.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="112.0" x2="63.7" y2="95.1" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="70.0,92.0 60.0,92.8 63.4,99.5" fill="#1a4f8a"/>
+      <line x1="30.0" y1="72.0" x2="103.7" y2="35.1" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="110.0,32.0 100.0,32.8 103.4,39.5" fill="#5b2d8e"/>
+      <line x1="130.0" y1="72.0" x2="96.3" y2="88.9" stroke="#b85c00" stroke-width="2.4"/><polygon points="90.0,92.0 100.0,91.2 96.6,84.5" fill="#b85c00"/>
+      <text x="54.0" y="122.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M50.0 110.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="59.5" y="43.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">2</text><text x="67.8" y="43.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M63.8 31.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="109.5" y="103.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="117.8" y="103.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M113.8 91.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+    </svg></div>
+  </div>
+  <p style="margin-top:6px">Es gelten dieselben Rechenregeln wie bei Zahlen: Beim Addieren spielt die Reihenfolge keine Rolle, und Klammern darf man ausmultiplizieren: \(s(\vec{a} + \vec{b}) = s\vec{a} + s\vec{b}\). Auch \(0 \cdot \vec{a}\) ist ein Vektor, nämlich \(\vec{0}\).</p>
+  <p style="margin-top:6px"><strong>Kollinear</strong> heissen zwei Vektoren, beide nicht \(\vec{0}\), wenn einer ein Vielfaches des anderen ist: \(\vec{b} = s \cdot \vec{a}\). Ihre Pfeile sind dann parallel, mit gleicher oder mit entgegengesetzter Richtung. Man sagt auch: Die beiden Vektoren sind <strong>linear abhängig</strong>.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Begriffe</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Was gilt für den Gegenvektor \(-\vec{a}\)?</p><ul class="mc-optionen"><li data-opt="A">Er ist kürzer als \(\vec{a}\).</li><li data-opt="B">Er hat gleiche Länge und entgegengesetzte Richtung.</li><li data-opt="C">Er steht senkrecht auf \(\vec{a}\).</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Zusammen ergeben sie den Nullvektor: \(\vec{a} + (-\vec{a}) = \vec{0}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Vektoren, die Vielfache voneinander sind, heissen <span class="mc-luecke"></span> — ihre Pfeile sind parallel.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">kollinear.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Vektoren, die Vielfache voneinander sind, heissen <span class="mc-luecke"></span>. Ihre Pfeile sind parallel.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">kollinear.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">\(|\vec{a}| = 3\). Welche Länge hat \(-2\vec{a}\), und wie ist seine Richtung?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Länge \(|-2| \cdot 3 = 6\); Richtung entgegengesetzt zu \(\vec{a}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Zwei Pfeile starten an verschiedenen Punkten, sind aber gleich lang und gleich gerichtet. Sind sie derselbe Vektor?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Ja — ein Vektor ist die <em>Klasse</em> aller solchen Pfeile; der Startpunkt gehört nicht zum Vektor. Genau das unterscheidet den Vektor vom Punkt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Zwei Pfeile beginnen an verschiedenen Punkten, sind aber gleich lang und gleich gerichtet. Stellen sie denselben Vektor dar?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Ja. Ein Vektor ist die Menge <em>aller</em> solchen Pfeile, der Anfangspunkt gehört nicht dazu. Darin unterscheidet sich der Vektor vom Punkt: Ein Punkt hat einen festen Ort.</div></details></div>
 </details>
 
 
@@ -380,6 +453,42 @@ MathJax = {
   \[ \vec{a} = \begin{pmatrix} a_1 \\ a_2 \end{pmatrix} \ \text{(Ebene)}, \qquad \vec{a} = \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix} \ \text{(Raum)} \]
   <p>Der <strong>Ortsvektor</strong> \(\vec{r}_A = \vec{OA}\) zeigt vom Ursprung zum Punkt \(A\). Der <strong>Verbindungsvektor</strong> zweier Punkte ist die Differenz der Ortsvektoren:</p>
   \[ \vec{AB} = \vec{r}_B - \vec{r}_A = \begin{pmatrix} b_1 - a_1 \\ b_2 - a_2 \end{pmatrix} \qquad \text{«Spitze minus Fuss»} \]
+  <p>Im Raum kommt die dritte Komponente \(b_3 - a_3\) dazu. Der <strong>Abstand</strong> der Punkte \(A\) und \(B\) ist der Betrag \(|\vec{AB}|\).</p>
+</div>
+
+<div class="block block-def" style="margin-top:10px">
+  <div class="block-titel">📘 Das Koordinatensystem im Raum</div>
+  <p>Zur \(x\)- und zur \(y\)-Achse kommt die \(z\)-Achse. Sie steht senkrecht auf beiden und zeigt nach oben. Den Punkt \(P(6 \mid 3 \mid 2)\) erreichst du vom Ursprung aus in drei Schritten: \(6\) in \(x\)-Richtung, \(3\) in \(y\)-Richtung, \(2\) nach oben. \(P\) ist die Ecke eines Quaders, sein Ortsvektor \(\vec{a}\) ist dessen Raumdiagonale.</p>
+    <svg viewBox="0 0 300 176" style="display:block;max-width:340px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Schrägbild eines Quaders mit den Kanten 6, 3 und 2 im Koordinatensystem, der Pfeil a geht vom Ursprung zur Ecke P(6 | 3 | 2)">
+      <line x1="26.0" y1="142.0" x2="254.6" y2="142.0" stroke="#6b7280" stroke-width="1.2"/><polygon points="261.6,142.0 252.3,138.3 252.3,145.7" fill="#6b7280"/>
+      <text x="264.6" y="156.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">x</text>
+      <line x1="26.0" y1="142.0" x2="85.7" y2="93.7" stroke="#6b7280" stroke-width="1.2"/><polygon points="91.1,89.3 81.5,92.3 86.2,98.0" fill="#6b7280"/>
+      <text x="100.1" y="91.3" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">y</text>
+      <line x1="26.0" y1="142.0" x2="26.0" y2="37.4" stroke="#6b7280" stroke-width="1.2"/><polygon points="26.0,30.4 22.3,39.7 29.7,39.7" fill="#6b7280"/>
+      <text x="17.0" y="36.4" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">z</text>
+      <line x1="65.1" y1="110.4" x2="251.1" y2="110.4" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="65.1" y1="110.4" x2="65.1" y2="48.4" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="212.0" y1="142.0" x2="212.0" y2="80.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="212.0" y1="80.0" x2="26.0" y2="80.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="212.0" y1="80.0" x2="251.1" y2="48.4" stroke="#374151" stroke-width="1.7"/>
+      <line x1="251.1" y1="48.4" x2="65.1" y2="48.4" stroke="#374151" stroke-width="1.7"/>
+      <line x1="65.1" y1="48.4" x2="26.0" y2="80.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="212.0" y1="142.0" x2="251.1" y2="110.4" stroke="#374151" stroke-width="1.7"/>
+      <line x1="251.1" y1="110.4" x2="251.1" y2="48.4" stroke="#374151" stroke-width="1.7"/>
+      <line x1="26.0" y1="142.0" x2="251.1" y2="110.4" stroke="#b85c00" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <line x1="26.0" y1="142.0" x2="244.6" y2="51.1" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="251.1,48.4 241.1,48.5 243.9,55.4" fill="#1a4f8a"/>
+      <text x="132.5" y="87.2" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M128.5 75.7h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <circle cx="251.1" cy="48.4" r="2.8" fill="#374151"/>
+      <text x="255.1" y="39.4" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">P</text>
+      <text x="119.0" y="156.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6b7280">6</text>
+      <text x="241.5" y="134.2" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6b7280">3</text>
+      <text x="260.1" y="83.4" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6b7280">2</text>
+      <text x="195.3" y="132.3" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#b85c00">d</text>
+      <text x="17.0" y="154.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6b7280">O</text>
+    </svg>
+  <p>Darum wendet man im Raum den Satz des Pythagoras zweimal an, zuerst für die Diagonale \(d\) am Boden:</p>
+  \[ d^2 = 6^2 + 3^2 = 45 \]
+  \[ |\vec{a}| = \sqrt{d^2 + 2^2} = \sqrt{45 + 4} = 7 \]
 </div>
 
 <div class="block block-def" style="margin-top:10px">
@@ -388,10 +497,21 @@ MathJax = {
     <tbody>
       <tr><td style="font-family:var(--sans);text-align:left;width:35%">Betrag (Ebene)</td><td>\(|\vec{a}| = \sqrt{a_1^2 + a_2^2}\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Betrag (Raum)</td><td>\(|\vec{a}| = \sqrt{a_1^2 + a_2^2 + a_3^2}\)</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Addition / Subtraktion</td><td style="text-align:left;font-family:var(--sans)">komponentenweise: \(\binom{a_1}{a_2} \pm \binom{b_1}{b_2} = \binom{a_1 \pm b_1}{a_2 \pm b_2}\)</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">Addition / Subtraktion</td><td style="text-align:left;font-family:var(--sans)">komponentenweise, im Raum mit drei Zeilen: \(\binom{a_1}{a_2} \pm \binom{b_1}{b_2} = \binom{a_1 \pm b_1}{a_2 \pm b_2}\)</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">skalare Multiplikation</td><td style="text-align:left;font-family:var(--sans)">jede Komponente mal \(s\): \(s\binom{a_1}{a_2} = \binom{s a_1}{s a_2}\)</td></tr>
     </tbody>
   </table>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 1 — Verbindungsvektor, Abstand, fehlende Komponente</div>
+  <p>a) Berechne für \(A(5 \mid -2 \mid 1)\) und \(B(1 \mid 2 \mid 8)\) den Vektor \(\vec{AB}\) und den Abstand der beiden Punkte.</p>
+  \[ \vec{AB} = \begin{pmatrix} 1 - 5 \\ 2 - (-2) \\ 8 - 1 \end{pmatrix} = \begin{pmatrix} -4 \\ 4 \\ 7 \end{pmatrix} \]
+  \[ |\vec{AB}| = \sqrt{(-4)^2 + 4^2 + 7^2} = \sqrt{81} = 9 \]
+  <p>In der Gegenrichtung ist \(\vec{BA} = -\vec{AB}\), der Abstand bleibt \(9\).</p>
+  <p>b) Für welche Werte \(k\) hat \(\vec{v} = \begin{pmatrix} 2 \\ k \\ 9 \end{pmatrix}\) den Betrag \(11\)? Quadriere die Gleichung \(|\vec{v}| = 11\):</p>
+  \[ 2^2 + k^2 + 9^2 = 11^2 \;\Rightarrow\; k^2 = 121 - 85 = 36 \;\Rightarrow\; k = \pm 6 \]
+  <p>Es gibt zwei Lösungen, denn das Vorzeichen einer Komponente ändert den Betrag nicht.</p>
 </div>
 
 <div class="widget">
@@ -429,18 +549,18 @@ MathJax = {
     </div>
     <div class="formel-live">
       <div class="fl-label">Summe und Betrag</div>
-      <div class="fl-eq" id="ad-eq">a + b = (4 | 3);  |a + b| = 5.00</div>
+      <div class="fl-eq" id="ad-eq">\(\vec{a} + \vec{b} = \binom{3}{1} + \binom{1}{2} = \binom{4}{3}\)</div>
     </div>
-    <div class="cv-wrap" style="max-width:520px"><canvas id="ad-canvas" height="240"></canvas></div>
+    <div class="cv-wrap" style="max-width:520px"><canvas id="ad-canvas" height="320"></canvas></div>
   </div>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Komponenten</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie berechnet man den Verbindungsvektor \(\vec{AB}\)?</p><ul class="mc-optionen"><li data-opt="A">\(\vec{r}_A - \vec{r}_B\)</li><li data-opt="B">\(\vec{r}_B - \vec{r}_A\)</li><li data-opt="C">\(\vec{r}_A + \vec{r}_B\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> «Spitze minus Fuss» — Ziel minus Start.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Vektor \(\vec{OA}\) vom Ursprung zum Punkt \(A\) heisst <span class="mc-luecke"></span> von \(A\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Ortsvektor — seine Komponenten sind die Koordinaten von \(A\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(\vec{AB}\) und \(|\vec{AB}|\) für \(A(2 \mid 1)\) und \(B(5 \mid 3)\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\vec{AB} = \binom{5-2}{3-1} = \binom{3}{2}\); \(|\vec{AB}| = \sqrt{9+4} = \sqrt{13} \approx 3.61\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Berechne den Betrag des Raumvektors \(\vec{a} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\). Warum funktioniert Pythagoras auch in 3D?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(|\vec{a}| = \sqrt{4 + 1 + 4} = 3\). Pythagoras wird zweimal angewendet: erst in der Grundebene (\(\sqrt{a_1^2+a_2^2}\)), dann mit der Höhe \(a_3\) — die Wurzel fasst beides zusammen.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Vektor \(\vec{OA}\) vom Ursprung zum Punkt \(A\) heisst <span class="mc-luecke"></span> von \(A\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Ortsvektor. Seine Komponenten sind die Koordinaten von \(A\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(\vec{AB}\) und \(|\vec{AB}|\) für \(A(1 \mid 6)\) und \(B(-7 \mid -9)\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\vec{AB} = \binom{-7 - 1}{-9 - 6} = \binom{-8}{-15}\) und \(|\vec{AB}| = \sqrt{64 + 225} = \sqrt{289} = 17\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Berechne den Betrag von \(\vec{a} = \begin{pmatrix} -6 \\ 2 \\ 3 \end{pmatrix}\). Warum spielt das Minuszeichen keine Rolle?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(|\vec{a}| = \sqrt{36 + 4 + 9} = 7\). Jede Komponente wird quadriert, darum zählt nur ihre Grösse. Am Quader gedacht: Ob man \(6\) nach links oder nach rechts geht, die Raumdiagonale ist gleich lang.</div></details></div>
 </details>
 
 
@@ -449,26 +569,40 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Kartesisch ↔ polar (nur Ebene)</div>
-  <p>Ein ebener Vektor lässt sich statt durch Komponenten auch durch <strong>Betrag und Richtungswinkel</strong> beschreiben — die <strong>Polarform</strong> \((r;\ \varphi)\) mit \(\varphi\) gegen die positive \(x\)-Achse:</p>
+  <p>Ein ebener Vektor lässt sich statt durch Komponenten auch durch <strong>Betrag und Richtungswinkel</strong> beschreiben — die <strong>Polarform</strong> \((r;\ \varphi)\). Dabei ist \(r = |\vec{a}|\), und \(\varphi\) ist der Winkel von der positiven \(x\)-Achse zum Vektor, im Gegenuhrzeigersinn gemessen, mit \(0° \leq \varphi &lt; 360°\):</p>
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <thead><tr><th>Richtung</th><th>Formeln</th></tr></thead>
     <tbody>
-      <tr><td style="text-align:left;font-family:var(--sans)">polar → kartesisch</td><td>\(a_1 = r\cos\varphi, \qquad a_2 = r\sin\varphi\)</td></tr>
-      <tr><td style="text-align:left;font-family:var(--sans)">kartesisch → polar</td><td>\(r = \sqrt{a_1^2 + a_2^2}, \qquad \tan\varphi = \dfrac{a_2}{a_1}\) (Quadrant am Vorzeichen prüfen!)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">polar → kartesisch</td><td>\(a_1 = r\cos\varphi\)<br>\(a_2 = r\sin\varphi\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">kartesisch → polar</td><td>\(r = \sqrt{a_1^2 + a_2^2}\)<br>\(\tan\varphi = \dfrac{a_2}{a_1} \;\; (a_1 \neq 0)\)</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:8px">Den Winkel liefert der Taschenrechner nur bis auf eine Korrektur. Sie hängt vom <strong>Quadranten</strong> ab, in dem der Vektor liegt:</p>
+  <table class="ftb-tabelle" style="margin:6px 0 0">
+    <thead><tr><th>Lage</th><th>Winkel</th></tr></thead>
+    <tbody>
+      <tr><td style="text-align:left;font-family:var(--sans)">1. Quadrant</td><td>\(\varphi = \arctan\dfrac{a_2}{a_1}\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">2. oder 3. Quadrant (\(a_1 &lt; 0\))</td><td>\(\varphi = \arctan\dfrac{a_2}{a_1} + 180°\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">4. Quadrant</td><td>\(\varphi = \arctan\dfrac{a_2}{a_1} + 360°\)</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">auf der \(y\)-Achse (\(a_1 = 0\))</td><td>\(\varphi = 90° \;\text{oder}\; \varphi = 270°\)</td></tr>
     </tbody>
   </table>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 1 — beide Richtungen</div>
-  <p><strong>Polar → kartesisch:</strong> \(r = 6\), \(\varphi = 30°\):</p>
-  \[ a_1 = 6\cos 30° \approx 5.196, \qquad a_2 = 6\sin 30° = 3 \]
-  <p><strong>Kartesisch → polar:</strong> \(\vec{a} = \binom{3}{4}\): \(r = \sqrt{9+16} = 5\), \(\tan\varphi = \tfrac{4}{3} \Rightarrow \varphi \approx 53.13°\) (1. Quadrant ✓).</p>
+  <div class="block-titel">🟢 Beispiel 2 — beide Richtungen</div>
+  <p><strong>Polar → kartesisch:</strong> Der Vektor \(\vec{a}\) hat die Polarform \((8;\ 150°)\).</p>
+  \[ a_1 = 8 \cdot \cos 150° = -4\sqrt{3} \approx -6.93 \]
+  \[ a_2 = 8 \cdot \sin 150° = 4 \]
+  <p><strong>Kartesisch → polar:</strong> Gegeben ist \(\vec{b} = \binom{5}{-12}\).</p>
+  \[ r = \sqrt{5^2 + (-12)^2} = \sqrt{169} = 13 \]
+  \[ \arctan\tfrac{-12}{5} \approx -67.38° \]
+  <p>Der Vektor zeigt nach rechts unten, in den 4. Quadranten: \(\varphi \approx -67.38° + 360° = 292.62°\).</p>
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — der Quadrant beim Winkel</div>
-  <p>\(\tan\varphi = \tfrac{a_2}{a_1}\) liefert am Taschenrechner nur Winkel zwischen \(-90°\) und \(90°\). Für \(\binom{-2}{2}\) ergibt \(\arctan(-1) = -45°\) — richtig ist aber \(\varphi = 135°\) (2. Quadrant). <strong>Immer die Vorzeichen der Komponenten anschauen</strong> und nötigenfalls \(180°\) addieren.</p>
+  <p>\(\tan\varphi = \tfrac{a_2}{a_1}\) liefert am Taschenrechner nur Winkel zwischen \(-90°\) und \(90°\). Für \(\binom{-2}{2}\) ergibt \(\arctan(-1) = -45°\) — richtig ist aber \(\varphi = 135°\) (2. Quadrant). <strong>Immer die Vorzeichen der Komponenten anschauen</strong>, am besten mit einer Skizze, und dann korrigieren wie in der Tabelle.</p>
 </div>
 
 <div class="widget">
@@ -478,7 +612,7 @@ MathJax = {
     <div class="anim-hinweis links">
       <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
       <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-        <div class="ah-text">Vergleiche \(\binom{3}{4}\) mit \(\binom{-3}{-4}\): Der Taschenrechner zeigt beide Male denselben \(\arctan\)-Wert. Wie kann das sein — und wie unterscheidet man die beiden Vektoren dann?</div>
+        <div class="ah-text">Vergleiche \(\binom{3}{4}\) mit \(\binom{-3}{-4}\): Der Taschenrechner zeigt beide Male denselben \(\arctan\)-Wert. Wie kann das sein, und woran unterscheidet man die beiden Vektoren?</div>
       </div>
     </div>
     <div class="anim-hinweis rechts">
@@ -493,7 +627,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Verschiebe die Komponenten durch alle vier Quadranten und vergleiche Rechnerwert mit dem wahren Winkel:</p>
+    <p>Verschiebe die Komponenten durch alle vier Quadranten und vergleiche den Rechnerwert mit dem Richtungswinkel:</p>
   </div>
   <div class="widget-body">
   <div class="sl-row">
@@ -504,7 +638,7 @@ MathJax = {
     <label>Komponente \(a_2\): <span class="sl-val" id="pk-a2v">4</span></label>
     <input type="range" id="pk-a2" min="-6" max="6" step="1" value="4">
   </div>
-  <div class="formel-live"><div class="fl-label">Rechnerwert · Korrektur · Richtungswinkel</div><div class="fl-eq" id="pk-eq" style="font-size:0.95rem"></div></div>
+  <div class="formel-live"><div class="fl-label">Rechnerwert, Korrektur und Richtungswinkel</div><div class="fl-eq" id="pk-eq" style="font-size:0.95rem"></div></div>
   <div class="cv-wrap" style="max-width:520px"><canvas id="cv-polar" height="300"></canvas></div>
   <div id="pk-hinw" style="font-size:0.8rem;margin-top:8px"></div>
   </div>
@@ -513,9 +647,9 @@ MathJax = {
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Polarform</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Angaben legen einen ebenen Vektor in Polarform fest?</p><ul class="mc-optionen"><li data-opt="A">zwei Komponenten</li><li data-opt="B">Betrag und Richtungswinkel</li><li data-opt="C">Start- und Endpunkt</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \((r;\ \varphi)\) — gleichwertig zur Komponentendarstellung.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Umrechnung polar → kartesisch lautet \(a_1 = r \cdot \) <span class="mc-luecke"></span> und \(a_2 = r \cdot \sin\varphi\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\cos\varphi\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Gib \(\vec{a} = \binom{3}{4}\) in Polarform an.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(r = 5\), \(\varphi = \arctan\tfrac{4}{3} \approx 53.1°\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Bestimme die Polarform von \(\binom{-2}{2}\) — Vorsicht, Quadrant!</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(r = \sqrt{4+4} = 2\sqrt{2} \approx 2.83\). Der Rechner gibt \(\arctan(-1) = -45°\); wegen \(a_1 &lt; 0\), \(a_2 &gt; 0\) (2. Quadrant): \(\varphi = -45° + 180° = 135°\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Umrechnung polar → kartesisch lautet: \(a_1\) ist \(r\) mal <span class="mc-luecke"></span> und \(a_2 = r \cdot \sin\varphi\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\cos\varphi\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Gib \(\vec{a} = \binom{20}{21}\) in Polarform an.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(r = \sqrt{400 + 441} = 29\) und \(\varphi = \arctan\tfrac{21}{20} \approx 46.4°\) (1. Quadrant, keine Korrektur).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Bestimme die Polarform von \(\binom{-5}{-5\sqrt{3}}\) ohne Taschenrechner.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(r = \sqrt{25 + 75} = 10\). Der Quotient ist \(\tfrac{-5\sqrt{3}}{-5} = \sqrt{3}\), dazu gehört \(60°\). Beide Komponenten sind negativ, der Vektor liegt im 3. Quadranten: \(\varphi = 60° + 180° = 240°\).</div></details></div>
 </details>
 
 
@@ -526,28 +660,117 @@ MathJax = {
   <div class="block-titel">📘 Einheitsvektor — normieren</div>
   <p>Ein <strong>Einheitsvektor</strong> hat den Betrag \(1\). Zu jedem Vektor \(\vec{a} \neq \vec{0}\) gehört der Einheitsvektor in seine Richtung:</p>
   \[ \vec{e}_a = \frac{1}{|\vec{a}|} \cdot \vec{a} \]
-  <p>Diesen Vorgang nennt man <strong>Normieren</strong>. Die <strong>Standard-Einheitsvektoren</strong> \(\vec{e}_1 = \binom{1}{0}\), \(\vec{e}_2 = \binom{0}{1}\) zeigen entlang der Achsen — jede Komponentendarstellung ist eine Linearkombination davon: \(\binom{3}{4} = 3\vec{e}_1 + 4\vec{e}_2\).</p>
+  <p>Diesen Vorgang nennt man <strong>Normieren</strong>. Multipliziert man \(\vec{e}_a\) mit einer Zahl \(\ell > 0\), entsteht der Vektor mit der Länge \(\ell\) in derselben Richtung, mit \(-\ell\) der gleich lange in der Gegenrichtung.</p>
+  <p>Die <strong>Standard-Einheitsvektoren</strong> \(\vec{e}_1 = \binom{1}{0}\) und \(\vec{e}_2 = \binom{0}{1}\) zeigen entlang der Achsen. Jeder ebene Vektor lässt sich aus ihnen zusammensetzen: \(\binom{3}{4} = 3\vec{e}_1 + 4\vec{e}_2\). Im Raum kommt \(\vec{e}_3\) in \(z\)-Richtung dazu.</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Linearkombination — Vektoren zerlegen</div>
   <p>Ein Vektor \(\vec{c}\) ist eine <strong>Linearkombination</strong> von \(\vec{a}\) und \(\vec{b}\), wenn</p>
   \[ \vec{c} = s \cdot \vec{a} + t \cdot \vec{b} \]
-  <p>mit Skalaren \(s\), \(t\). Sind \(\vec{a}\) und \(\vec{b}\) nicht kollinear, lässt sich <strong>jeder</strong> ebene Vektor eindeutig so zerlegen — grafisch durch Parallelen zu den beiden Richtungen, rechnerisch über ein Gleichungssystem.</p>
+  <p>mit Skalaren \(s\), \(t\). Sind \(\vec{a}\) und \(\vec{b}\) nicht kollinear, lässt sich <strong>jeder</strong> ebene Vektor eindeutig so zerlegen:</p>
+  <ul style="margin-top:6px">
+    <li><strong>Zeichnerisch:</strong> Lege durch die Spitze von \(\vec{c}\) je eine Parallele zu den beiden Richtungen. Sie schneiden auf den Geraden durch \(\vec{a}\) und \(\vec{b}\) die beiden Teilvektoren ab, und \(\vec{c}\) ist die Diagonale des Parallelogramms.</li>
+    <li><strong>Rechnerisch:</strong> Die Komponenten liefern zwei Gleichungen für \(s\) und \(t\).</li>
+  </ul>
+  <p>Im Raum braucht es dafür drei Vektoren, die nicht in einer gemeinsamen Ebene liegen.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 2 — Zerlegung berechnen</div>
-  <p>Zerlege \(\vec{c} = \binom{5}{1}\) in die Richtungen \(\vec{a} = \binom{2}{1}\) und \(\vec{b} = \binom{1}{-1}\).</p>
-  <p><strong>Lösung:</strong> Ansatz \(s\binom{2}{1} + t\binom{1}{-1} = \binom{5}{1}\) — komponentenweise ein Gleichungssystem:</p>
-  \[ 2s + t = 5, \qquad s - t = 1 \]
-  <p>Addieren: \(3s = 6 \Rightarrow s = 2\), dann \(t = 1\). Kontrolle: \(2\binom{2}{1} + 1\binom{1}{-1} = \binom{5}{1}\) ✓</p>
+  <div class="block-titel">🟢 Beispiel 3 — Zerlegen, zeichnerisch und rechnerisch</div>
+  <p>Zerlege \(\vec{c} = \binom{1}{5}\) in die Richtungen \(\vec{a} = \binom{2}{1}\) und \(\vec{b} = \binom{-1}{1}\).</p>
+  <p><strong>Zeichnerisch:</strong> Die Parallele zu \(\vec{b}\) durch die Spitze von \(\vec{c}\) (orange) trifft die Gerade durch \(\vec{a}\) bei \((4 \mid 2)\), also bei \(2\vec{a}\). Die Parallele zu \(\vec{a}\) (blau) trifft die Gerade durch \(\vec{b}\) bei \((-3 \mid 3)\), also bei \(3\vec{b}\).</p>
+    <svg viewBox="0 0 208 164" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Parallelogramm mit den Ecken (0 | 0), (4 | 2), (1 | 5) und (−3 | 3); die Diagonale ist der Vektor c">
+      <line x1="10.0" y1="152.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="152.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="152.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="152.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="152.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="152.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="152.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="152.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="170.0" y1="152.0" x2="170.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="190.0" y1="152.0" x2="190.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="152.0" x2="190.0" y2="152.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="190.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="190.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="190.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="190.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="190.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="190.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="190.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="196.0" y2="132.0" stroke="#374151" stroke-width="1.3"/>
+      <line x1="90.0" y1="152.0" x2="90.0" y2="6.0" stroke="#374151" stroke-width="1.3"/>
+      <text x="200.0" y="136.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">x</text>
+      <text x="99.0" y="10.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">y</text>
+      <text x="50.0" y="145.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">−2</text>
+      <text x="130.0" y="145.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <text x="170.0" y="145.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">4</text>
+      <text x="86.0" y="96.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <text x="86.0" y="56.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">4</text>
+      <line x1="170.0" y1="92.0" x2="110.0" y2="32.0" stroke="#b85c00" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="30.0" y1="72.0" x2="110.0" y2="32.0" stroke="#1a4f8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="90.0" y1="132.0" x2="163.7" y2="95.1" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="170.0,92.0 160.0,92.8 163.4,99.5" fill="#5b2d8e"/>
+      <line x1="90.0" y1="132.0" x2="34.9" y2="76.9" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="30.0,72.0 33.9,81.2 39.2,75.9" fill="#5b2d8e"/>
+      <line x1="90.0" y1="132.0" x2="108.6" y2="38.9" stroke="#1f6b3a" stroke-width="2.4"/><polygon points="110.0,32.0 104.5,40.4 111.8,41.8" fill="#1f6b3a"/>
+      <line x1="90.0" y1="132.0" x2="123.7" y2="115.1" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="130.0,112.0 120.0,112.8 123.4,119.5" fill="#1a4f8a"/>
+      <line x1="90.0" y1="132.0" x2="74.9" y2="116.9" stroke="#b85c00" stroke-width="2.4"/><polygon points="70.0,112.0 73.9,121.2 79.2,115.9" fill="#b85c00"/>
+      <text x="159.5" y="121.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">2</text><text x="167.8" y="121.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M163.8 109.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="39.5" y="117.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">3</text><text x="47.8" y="117.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M43.8 103.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="110.0" y="71.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">c</text><path d="M106.0 59.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1f6b3a" stroke-width="1.3" fill="none"/>
+      <text x="118.0" y="143.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M114.0 131.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="71.0" y="139.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M67.0 125.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+    </svg>
+  <p><strong>Rechnerisch:</strong> Der Ansatz \(s\binom{2}{1} + t\binom{-1}{1} = \binom{1}{5}\) gibt zwei Gleichungen:</p>
+  \[ 2s - t = 1, \qquad s + t = 5 \]
+  <p>Addieren: \(3s = 6\), also \(s = 2\) und \(t = 3\). Probe: \(2\binom{2}{1} + 3\binom{-1}{1} = \binom{1}{5}\) ✓</p>
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel 3 — Normieren</div>
-  <p>Bestimme den Einheitsvektor zu \(\vec{a} = \binom{3}{4}\).</p>
-  \[ |\vec{a}| = 5 \;\Rightarrow\; \vec{e}_a = \tfrac{1}{5}\binom{3}{4} = \binom{0.6}{0.8} \qquad \text{Kontrolle: } \sqrt{0.36 + 0.64} = 1 \ \checkmark \]
+  <div class="block-titel">🟢 Beispiel 4 — Normieren und Länge vorgeben</div>
+  <p>Bestimme zu \(\vec{a} = \binom{-7}{24}\) den Einheitsvektor und den Vektor mit der Länge \(10\) in derselben Richtung.</p>
+  \[ |\vec{a}| = \sqrt{49 + 576} = 25 \]
+  \[ \vec{e}_a = \tfrac{1}{25}\binom{-7}{24} = \binom{-0.28}{0.96} \]
+  \[ 10 \cdot \vec{e}_a = \binom{-2.8}{9.6} \]
+  <p>Kontrolle: \(\sqrt{0.28^2 + 0.96^2} = 1\) ✓</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 5 — Vektorzug im Körper</div>
+  <p>Eine Pyramide hat die quadratische Grundfläche \(ABCD\) und die Spitze \(S\). Gegeben sind \(\vec{a} = \vec{AB}\), \(\vec{b} = \vec{AD}\) und \(\vec{c} = \vec{AS}\), und \(M\) ist die Mitte der Kante \(CS\). Schreibe \(\vec{BS}\), \(\vec{CS}\) und \(\vec{AM}\) mit \(\vec{a}\), \(\vec{b}\) und \(\vec{c}\).</p>
+    <svg viewBox="0 0 254 214" style="display:block;max-width:270px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Quadratische Pyramide ABCDS mit den Vektoren a von A nach B, b von A nach D und c von A nach S; M ist die Mitte der Kante CS">
+      <line x1="24.0" y1="192.0" x2="84.5" y2="143.0" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="84.5" y1="143.0" x2="228.5" y2="143.0" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="84.5" y1="143.0" x2="126.2" y2="23.5" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="24.0" y1="192.0" x2="168.0" y2="192.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="168.0" y1="192.0" x2="228.5" y2="143.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="24.0" y1="192.0" x2="126.2" y2="23.5" stroke="#374151" stroke-width="1.7"/>
+      <line x1="168.0" y1="192.0" x2="126.2" y2="23.5" stroke="#374151" stroke-width="1.7"/>
+      <line x1="228.5" y1="143.0" x2="126.2" y2="23.5" stroke="#374151" stroke-width="1.7"/>
+      <line x1="24.0" y1="192.0" x2="161.0" y2="192.0" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="168.0,192.0 158.7,188.3 158.7,195.7" fill="#1a4f8a"/>
+      <text x="96.0" y="210.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M92.0 198.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <line x1="24.0" y1="192.0" x2="79.0" y2="147.4" stroke="#b85c00" stroke-width="2.4"/><polygon points="84.5,143.0 74.9,146.0 79.6,151.8" fill="#b85c00"/>
+      <text x="66.2" y="182.5" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M62.2 168.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <line x1="24.0" y1="192.0" x2="122.6" y2="29.5" stroke="#1f6b3a" stroke-width="2.4"/><polygon points="126.2,23.5 118.3,29.5 124.6,33.4" fill="#1f6b3a"/>
+      <text x="65.1" y="104.8" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">c</text><path d="M61.1 93.3h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1f6b3a" stroke-width="1.3" fill="none"/>
+      <circle cx="24.0" cy="192.0" r="2.8" fill="#374151"/>
+      <text x="15.0" y="202.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">A</text>
+      <circle cx="168.0" cy="192.0" r="2.8" fill="#374151"/>
+      <text x="176.0" y="205.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">B</text>
+      <circle cx="228.5" cy="143.0" r="2.8" fill="#374151"/>
+      <text x="239.5" y="148.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">C</text>
+      <circle cx="84.5" cy="143.0" r="2.8" fill="#374151"/>
+      <text x="82.5" y="134.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">D</text>
+      <circle cx="126.2" cy="23.5" r="2.8" fill="#374151"/>
+      <text x="126.2" y="14.5" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">S</text>
+      <circle cx="177.4" cy="83.3" r="2.8" fill="#374151"/>
+      <text x="190.4" y="85.3" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">M</text>
+    </svg>
+  <p><strong>Idee:</strong> Gehe vom Anfangspunkt zum Endpunkt auf bekannten Wegen. Wer einen Pfeil rückwärts durchläuft, setzt ein Minus. Parallele, gleich lange Kanten sind derselbe Vektor: \(\vec{BC} = \vec{b}\).</p>
+  \[ \vec{BS} = \vec{BA} + \vec{AS} = -\vec{a} + \vec{c} \]
+  \[ \vec{CS} = \vec{CB} + \vec{BA} + \vec{AS} = -\vec{b} - \vec{a} + \vec{c} \]
+  \[ \vec{AM} = \vec{AS} - \tfrac{1}{2}\vec{CS} = \tfrac{1}{2}\vec{a} + \tfrac{1}{2}\vec{b} + \tfrac{1}{2}\vec{c} \]
+  <p>Jeder andere Weg von \(A\) nach \(M\) führt zum selben Ergebnis.</p>
 </div>
 
 <div class="block block-fehler">
@@ -556,16 +779,17 @@ MathJax = {
 </div>
 
 <div class="block block-tipp">
-  <div class="block-titel">💡 Strategie — Mittelpunkt und Schwerpunkt vektoriell</div>
-  <p>Der Mittelpunkt der Strecke \(AB\) hat den Ortsvektor \(\vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B)\), der Schwerpunkt des Dreiecks \(ABC\) den Ortsvektor \(\vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C)\) — Mittelwert der Ortsvektoren, komponentenweise gerechnet.</p>
+  <div class="block-titel">💡 Strategie — Mittelpunkt, Schwerpunkt und vierte Ecke</div>
+  <p>Der Mittelpunkt der Strecke \(AB\) hat den Ortsvektor \(\vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B)\), der Schwerpunkt des Dreiecks \(ABC\) den Ortsvektor \(\vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C)\). Beides sind Mittelwerte von Ortsvektoren, komponentenweise gerechnet. Zum Mittelpunkt kommst du auch mit einem Vektorzug: \(\vec{r}_A + \tfrac{1}{2}\vec{AB}\).</p>
+  <p>Im Parallelogramm \(ABCD\) sind gegenüberliegende Seiten derselbe Vektor: \(\vec{AD} = \vec{BC}\). Die vierte Ecke hat darum den Ortsvektor \(\vec{r}_D = \vec{r}_A + \vec{BC}\).</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einheitsvektor und Zerlegung</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Was bedeutet «einen Vektor normieren»?</p><ul class="mc-optionen"><li data-opt="A">ihn auf Länge 1 bringen (Richtung behalten)</li><li data-opt="B">ihn auf die x-Achse drehen</li><li data-opt="C">seine Komponenten runden</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> \(\vec{e}_a = \vec{a}/|\vec{a}|\) — gleiche Richtung, Betrag 1.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(\vec{c} = s\vec{a} + t\vec{b}\) heisst <span class="mc-luecke"></span> von \(\vec{a}\) und \(\vec{b}\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Linearkombination.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Normiere \(\vec{a} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(|\vec{a}| = 3\), also \(\vec{e}_a = \tfrac{1}{3}\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum lässt sich \(\binom{5}{1}\) <em>nicht</em> in die Richtungen \(\binom{2}{1}\) und \(\binom{4}{2}\) zerlegen?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(\binom{4}{2} = 2\binom{2}{1}\) — die beiden Richtungen sind <strong>kollinear</strong>. Alle Linearkombinationen bleiben auf derselben Geraden; \(\binom{5}{1}\) liegt nicht darauf (\(\tfrac{5}{2} \neq \tfrac{1}{1}\)).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Normiere \(\vec{a} = \begin{pmatrix} 2 \\ -6 \\ 3 \end{pmatrix}\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(|\vec{a}| = \sqrt{4 + 36 + 9} = 7\), also \(\vec{e}_a = \tfrac{1}{7}\begin{pmatrix} 2 \\ -6 \\ 3 \end{pmatrix}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum lässt sich \(\binom{3}{5}\) <em>nicht</em> in die Richtungen \(\binom{1}{-2}\) und \(\binom{-3}{6}\) zerlegen?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(\binom{-3}{6} = -3\binom{1}{-2}\): Die beiden Richtungen sind <strong>kollinear</strong>. Alle ihre Linearkombinationen sind Vielfache von \(\binom{1}{-2}\), und \(\binom{3}{5}\) ist keines: Für die erste Komponente wäre der Faktor \(3\), für die zweite \(-2.5\).</div></details></div>
 </details>
 
 
@@ -575,7 +799,7 @@ MathJax = {
 <!-- A1 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Komponenten am Pfeil ablesen</span></div>
-  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle einen Pfeil — welcher Spaltenvektor beschreibt ihn?</p>
+  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle einen Pfeil und dann den Spaltenvektor, der ihn beschreibt. Zwei der sechs Vektoren passen zu keinem Pfeil.</p>
   <div class="graf-btn-row" id="a1-btns"></div>
   <div class="widget-titelzeile">
     <div class="anim-titel" id="anim-a1-ablesen">A1 · Komponenten am Pfeil ablesen</div>
@@ -588,7 +812,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Die Komponenten beschreiben den <em>Weg</em> von Anfang zu Spitze, nicht die Koordinaten der Spitze. Beide fallen erst zusammen, wenn der Pfeil im Ursprung ansetzt — dann heisst er Ortsvektor. Die Vorzeichen kommen allein von der Richtung, nicht von der Lage im Koordinatensystem: derselbe Vektor darf überall angeheftet werden.</div>
+        <div class="ah-text">Die Komponenten beschreiben den <em>Weg</em> von Anfang zu Spitze, nicht die Koordinaten der Spitze. Beides stimmt nur überein, wenn der Pfeil im Ursprung beginnt. Dann heisst er Ortsvektor. Die Vorzeichen kommen allein von der Richtung, nicht von der Lage im Koordinatensystem: Derselbe Vektor darf überall beginnen.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -597,7 +821,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-  <div class="cv-wrap" style="margin-bottom:10px"><canvas id="a1-canvas" height="220"></canvas></div>
+  <div class="cv-wrap" style="max-width:420px;margin:0 auto 10px"><canvas id="a1-canvas" height="336"></canvas></div>
   <p style="font-size:0.85rem;margin:8px 0 4px">Welcher Vektor gehört zum angezeigten Pfeil?</p>
   <div class="graf-btn-row" id="a1-opts"></div>
   <div class="cr" id="a1-cr"></div>
@@ -606,21 +830,145 @@ MathJax = {
 <!-- A2 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Zeichnerisch operieren</span></div>
-  <p>Zeichne auf Häuschenpapier die Vektoren \(\vec{a} = \binom{3}{1}\) und \(\vec{b} = \binom{1}{2}\) und konstruiere zeichnerisch:</p>
+  <p>Zeichne auf Häuschenpapier die Vektoren \(\vec{a} = \binom{4}{-1}\) und \(\vec{b} = \binom{1}{2}\) und bestimme zeichnerisch:</p>
   <ol class="aufg-liste">
-    <li>\(\vec{a} + \vec{b}\) (Pfeilkette)</li>
-    <li>\(\vec{a} - \vec{b}\) (Gegenvektor anhängen)</li>
+    <li>\(\vec{a} + \vec{b}\) und \(\vec{a} - \vec{b}\) (Pfeile aneinanderhängen)</li>
     <li>\(2\vec{a}\) und \(-\vec{b}\)</li>
+    <li>die Zerlegung von \(\vec{c} = \binom{-2}{5}\) in die Richtungen von \(\vec{a}\) und \(\vec{b}\): Lies \(s\) und \(t\) in \(\vec{c} = s\vec{a} + t\vec{b}\) ab.</li>
   </ol>
-  <button class="loesung-toggle" onclick="toggleL('l-a2'); drawA2Sol();">▶ Lösung</button>
+  <p>Kontrolliere jedes Ergebnis mit einer Rechnung.</p>
+  <button class="loesung-toggle" onclick="toggleL('l-a2')">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <div class="cv-wrap" style="margin-bottom:8px"><canvas id="a2-canvas" height="240"></canvas></div>
       <ol class="aufg-liste">
-        <li><span style="color:#5b2d8e;font-weight:700">Violett:</span> \(\vec{a}+\vec{b} = \binom{4}{3}\) — vom Start von \(\vec{a}\) zur Spitze von \(\vec{b}\).</li>
-        <li><span style="color:#1f6b3a;font-weight:700">Grün:</span> \(\vec{a}-\vec{b} = \binom{2}{-1}\).</li>
-        <li>\(2\vec{a} = \binom{6}{2}\) (doppelt so lang, gleiche Richtung); \(-\vec{b} = \binom{-1}{-2}\) (umgedreht).</li>
+        <li>\(\vec{a} + \vec{b} = \binom{5}{1}\) (violett) und \(\vec{a} - \vec{b} = \binom{3}{-3}\) (grün). Für die Differenz hängt \(-\vec{b}\) an der Spitze von \(\vec{a}\).
+    <svg viewBox="0 0 188 164" style="display:block;max-width:260px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Pfeilkette a plus b nach (5 | 1) und a minus b nach (3 | −3)">
+      <line x1="10.0" y1="152.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="152.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="152.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="152.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="152.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="152.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="152.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="152.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="170.0" y1="152.0" x2="170.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="152.0" x2="170.0" y2="152.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="170.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="170.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="170.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="170.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="170.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="170.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="170.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="176.0" y2="72.0" stroke="#374151" stroke-width="1.3"/>
+      <line x1="50.0" y1="152.0" x2="50.0" y2="6.0" stroke="#374151" stroke-width="1.3"/>
+      <text x="180.0" y="76.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">x</text>
+      <text x="59.0" y="10.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">y</text>
+      <text x="90.0" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <text x="130.0" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">4</text>
+      <text x="46.0" y="116.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">−2</text>
+      <text x="46.0" y="36.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <line x1="50.0" y1="72.0" x2="123.2" y2="90.3" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="130.0,92.0 121.9,86.1 120.1,93.3" fill="#1a4f8a"/>
+      <line x1="130.0" y1="92.0" x2="146.9" y2="58.3" stroke="#b85c00" stroke-width="2.4"/><polygon points="150.0,52.0 142.5,58.6 149.2,62.0" fill="#b85c00"/>
+      <line x1="130.0" y1="92.0" x2="113.1" y2="125.7" stroke="#b85c00" stroke-width="2.4"/><polygon points="110.0,132.0 117.5,125.4 110.8,122.0" fill="#b85c00"/>
+      <line x1="50.0" y1="72.0" x2="143.1" y2="53.4" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="150.0,52.0 140.2,50.2 141.6,57.5" fill="#5b2d8e"/>
+      <line x1="50.0" y1="72.0" x2="105.1" y2="127.1" stroke="#1f6b3a" stroke-width="2.4"/><polygon points="110.0,132.0 106.1,122.8 100.8,128.1" fill="#1f6b3a"/>
+      <text x="98.0" y="102.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M94.0 90.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="153.0" y="81.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M149.0 67.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="130.5" y="121.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="138.8" y="121.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M134.8 107.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="87.8" y="53.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M83.8 41.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/><text x="96.0" y="53.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">+</text><text x="104.2" y="53.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M100.2 39.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="57.8" y="139.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M53.8 127.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1f6b3a" stroke-width="1.3" fill="none"/><text x="66.0" y="139.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="74.2" y="139.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M70.2 125.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1f6b3a" stroke-width="1.3" fill="none"/>
+    </svg>
+        </li>
+        <li>\(2\vec{a} = \binom{8}{-2}\) ist doppelt so lang wie \(\vec{a}\), \(-\vec{b} = \binom{-1}{-2}\) ist gleich lang wie \(\vec{b}\) und umgekehrt gerichtet.
+    <svg viewBox="0 0 248 164" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Der Pfeil 2a nach (8 | −2) und der Pfeil minus b nach (−1 | −2)">
+      <line x1="10.0" y1="152.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="152.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="152.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="152.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="152.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="152.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="152.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="152.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="170.0" y1="152.0" x2="170.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="190.0" y1="152.0" x2="190.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="210.0" y1="152.0" x2="210.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="230.0" y1="152.0" x2="230.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="152.0" x2="230.0" y2="152.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="230.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="230.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="230.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="230.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="230.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="230.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="230.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="236.0" y2="72.0" stroke="#374151" stroke-width="1.3"/>
+      <line x1="50.0" y1="152.0" x2="50.0" y2="6.0" stroke="#374151" stroke-width="1.3"/>
+      <text x="240.0" y="76.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">x</text>
+      <text x="59.0" y="10.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">y</text>
+      <text x="90.0" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <text x="130.0" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">4</text>
+      <text x="170.0" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">6</text>
+      <text x="210.0" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">8</text>
+      <text x="46.0" y="116.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">−2</text>
+      <text x="46.0" y="36.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <line x1="50.0" y1="72.0" x2="203.2" y2="110.3" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="210.0,112.0 201.9,106.1 200.1,113.3" fill="#5b2d8e"/>
+      <line x1="50.0" y1="72.0" x2="123.2" y2="90.3" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="130.0,92.0 121.9,86.1 120.1,93.3" fill="#1a4f8a"/>
+      <line x1="50.0" y1="72.0" x2="33.1" y2="105.7" stroke="#b85c00" stroke-width="2.4"/><polygon points="30.0,112.0 37.5,105.4 30.8,102.0" fill="#b85c00"/>
+      <line x1="50.0" y1="72.0" x2="66.9" y2="38.3" stroke="#b85c00" stroke-width="2.4"/><polygon points="70.0,32.0 62.5,38.6 69.2,42.0" fill="#b85c00"/>
+      <text x="149.5" y="114.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">2</text><text x="157.8" y="114.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M153.8 102.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="90.0" y="104.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M86.0 92.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="19.5" y="93.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="27.8" y="93.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M23.8 79.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="73.0" y="59.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M69.0 45.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+    </svg>
+        </li>
+        <li>Die Parallelen durch die Spitze von \(\vec{c}\) treffen die beiden Geraden bei \((-4 \mid 1)\) und \((2 \mid 4)\). Das sind \(-\vec{a}\) und \(2\vec{b}\), also \(s = -1\) und \(t = 2\).
+    <svg viewBox="0 0 228 184" style="display:block;max-width:280px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Parallelogramm mit den Ecken (0 | 0), (−4 | 1), (−2 | 5) und (2 | 4); die Diagonale ist c">
+      <line x1="10.0" y1="172.0" x2="10.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="30.0" y1="172.0" x2="30.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="50.0" y1="172.0" x2="50.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="70.0" y1="172.0" x2="70.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="90.0" y1="172.0" x2="90.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="110.0" y1="172.0" x2="110.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="130.0" y1="172.0" x2="130.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="150.0" y1="172.0" x2="150.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="170.0" y1="172.0" x2="170.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="190.0" y1="172.0" x2="190.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="210.0" y1="172.0" x2="210.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="172.0" x2="210.0" y2="172.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="152.0" x2="210.0" y2="152.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="210.0" y2="132.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="112.0" x2="210.0" y2="112.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="92.0" x2="210.0" y2="92.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="72.0" x2="210.0" y2="72.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="52.0" x2="210.0" y2="52.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="32.0" x2="210.0" y2="32.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="12.0" x2="210.0" y2="12.0" stroke="#cfd4dc" stroke-width="0.8"/>
+      <line x1="10.0" y1="132.0" x2="216.0" y2="132.0" stroke="#374151" stroke-width="1.3"/>
+      <line x1="110.0" y1="172.0" x2="110.0" y2="6.0" stroke="#374151" stroke-width="1.3"/>
+      <text x="220.0" y="136.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">x</text>
+      <text x="119.0" y="10.0" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#374151">y</text>
+      <text x="30.0" y="145.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">−4</text>
+      <text x="70.0" y="145.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">−2</text>
+      <text x="150.0" y="145.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <text x="190.0" y="145.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6b7280">4</text>
+      <text x="106.0" y="96.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">2</text>
+      <text x="106.0" y="56.0" text-anchor="end" font-family="sans-serif" font-size="10" fill="#6b7280">4</text>
+      <line x1="30.0" y1="112.0" x2="70.0" y2="32.0" stroke="#b85c00" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="150.0" y1="52.0" x2="70.0" y2="32.0" stroke="#1a4f8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="110.0" y1="132.0" x2="36.8" y2="113.7" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="30.0,112.0 38.1,117.9 39.9,110.7" fill="#5b2d8e"/>
+      <line x1="110.0" y1="132.0" x2="146.9" y2="58.3" stroke="#5b2d8e" stroke-width="2.4"/><polygon points="150.0,52.0 142.5,58.6 149.2,62.0" fill="#5b2d8e"/>
+      <line x1="110.0" y1="132.0" x2="72.6" y2="38.5" stroke="#1f6b3a" stroke-width="2.4"/><polygon points="70.0,32.0 70.0,42.0 76.9,39.2" fill="#1f6b3a"/>
+      <line x1="110.0" y1="132.0" x2="183.2" y2="150.3" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="190.0,152.0 181.9,146.1 180.1,153.3" fill="#1a4f8a"/>
+      <line x1="110.0" y1="132.0" x2="126.9" y2="98.3" stroke="#b85c00" stroke-width="2.4"/><polygon points="130.0,92.0 122.5,98.6 129.2,102.0" fill="#b85c00"/>
+      <text x="61.5" y="113.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">−</text><text x="69.8" y="113.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M65.8 101.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="141.5" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">2</text><text x="149.8" y="85.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#5b2d8e" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M145.8 71.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#5b2d8e" stroke-width="1.3" fill="none"/>
+      <text x="78.0" y="77.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">c</text><path d="M74.0 65.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1f6b3a" stroke-width="1.3" fill="none"/>
+      <text x="176.0" y="137.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M172.0 125.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="133.0" y="117.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M129.0 103.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+    </svg>
+        Probe: \(-\binom{4}{-1} + 2\binom{1}{2} = \binom{-2}{5}\) ✓</li>
       </ol>
     </div>
   </div>
@@ -631,103 +979,144 @@ MathJax = {
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Rechnen mit Komponenten</span></div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 a) Verbindungsvektor und Betrag</div>
-    <p>Gegeben sind \(A(2 \mid 1)\) und \(B(5 \mid 3)\). Berechne \(\vec{AB}\) und \(|\vec{AB}|\) (zwei Dezimalen).</p>
-    <div class="eingabe-row"><label>erste Komponente =&nbsp;</label><input type="text" id="a3a1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3a1', 3, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3a1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>|AB| ≈&nbsp;</label><input type="text" id="a3a2" placeholder="Betrag"><button class="btn-pruef" onclick="chkNum('a3a2', 3.61, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3a2-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3a">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        \[ \vec{AB} = \binom{5-2}{3-1} = \binom{3}{2}, \qquad |\vec{AB}| = \sqrt{13} \approx 3.61 \]
-      </div>
+  <div class="block-titel">🟠 a) Verbindungsvektor und Betrag</div>
+  <p>Gegeben sind \(A(-1 \mid 6)\) und \(B(3 \mid -2)\). Berechne \(\vec{AB}\) und \(|\vec{AB}|\), zuerst exakt, dann auf zwei Dezimalen.</p>
+  <div class="eingabe-row"><label>erste Komponente =&nbsp;</label><input type="text" id="a3a1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3a1', 4, 0.001, '', 'Endpunkt minus Anfangspunkt, Komponente für Komponente.')">Prüfen</button></div>
+  <div class="cr" id="a3a1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>zweite Komponente =&nbsp;</label><input type="text" id="a3a3" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3a3', -8, 0.001, '', 'Endpunkt minus Anfangspunkt, Komponente für Komponente.')">Prüfen</button></div>
+  <div class="cr" id="a3a3-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>|AB| ≈&nbsp;</label><input type="text" id="a3a2" placeholder="Betrag"><button class="btn-pruef" onclick="chkNum('a3a2', 4*Math.sqrt(5), 0.01, '', 'Quadriere jede Komponente, addiere, ziehe dann die Wurzel.')">Prüfen</button></div>
+  <div class="cr" id="a3a2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3a">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ \vec{AB} = \binom{3 - (-1)}{-2 - 6} = \binom{4}{-8} \]
+      \[ |\vec{AB}| = \sqrt{16 + 64} = \sqrt{80} = 4\sqrt{5} \approx 8.94 \]
     </div>
+  </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 b) Betrag im Raum</div>
-    <p>Berechne \(|\vec{a}|\) für \(\vec{a} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\).</p>
-    <div class="eingabe-row"><label>|a| =&nbsp;</label><input type="text" id="a3b1" placeholder="Betrag"><button class="btn-pruef" onclick="chkNum('a3b1', 3, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3b1-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3b">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        \[ |\vec{a}| = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3 \]
-      </div>
+  <div class="block-titel">🟠 b) Betrag im Raum</div>
+  <p>Berechne \(|\vec{a}|\) für \(\vec{a} = \begin{pmatrix} 6 \\ -6 \\ 7 \end{pmatrix}\).</p>
+  <div class="eingabe-row"><label>|a| =&nbsp;</label><input type="text" id="a3b1" placeholder="Betrag"><button class="btn-pruef" onclick="chkNum('a3b1', 11, 0.01, '', 'Quadriere jede Komponente, addiere, ziehe dann die Wurzel.')">Prüfen</button></div>
+  <div class="cr" id="a3b1-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3b">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ |\vec{a}| = \sqrt{6^2 + (-6)^2 + 7^2} = \sqrt{121} = 11 \]
     </div>
+  </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 c) Polar → kartesisch</div>
-    <p>Ein Vektor hat die Polarform \(r = 6\), \(\varphi = 30°\). Berechne die Komponenten (drei Dezimalen).</p>
-    <div class="eingabe-row"><label>a₁ ≈&nbsp;</label><input type="text" id="a3c1" placeholder="a₁"><button class="btn-pruef" onclick="chkNum('a3c1', 5.196, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3c1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>a₂ =&nbsp;</label><input type="text" id="a3c2" placeholder="a₂"><button class="btn-pruef" onclick="chkNum('a3c2', 3, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3c2-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3c">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        \[ a_1 = 6\cos 30° = 3\sqrt{3} \approx 5.196, \qquad a_2 = 6\sin 30° = 3 \]
-      </div>
+  <div class="block-titel">🟠 c) Polar → kartesisch</div>
+  <p>Ein Vektor hat die Polarform \((5;\ 210°)\). Berechne die Komponenten (zwei Dezimalen).</p>
+  <div class="eingabe-row"><label>a₁ ≈&nbsp;</label><input type="text" id="a3c1" placeholder="a₁"><button class="btn-pruef" onclick="chkNum('a3c1', -2.5*Math.sqrt(3), 0.01, '', 'Die erste Komponente ist r · cos φ. Welches Vorzeichen hat sie im 3. Quadranten?')">Prüfen</button></div>
+  <div class="cr" id="a3c1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>a₂ =&nbsp;</label><input type="text" id="a3c2" placeholder="a₂"><button class="btn-pruef" onclick="chkNum('a3c2', -2.5, 0.01, '', 'Die zweite Komponente ist r · sin φ. Welches Vorzeichen hat sie im 3. Quadranten?')">Prüfen</button></div>
+  <div class="cr" id="a3c2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3c">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ a_1 = 5 \cdot \cos 210° = -\tfrac{5}{2}\sqrt{3} \approx -4.33 \]
+      \[ a_2 = 5 \cdot \sin 210° = -2.5 \]
+      <p>Der Vektor liegt im 3. Quadranten, beide Komponenten sind negativ ✓</p>
     </div>
+  </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 d) Kartesisch → polar</div>
-    <p>Gib \(\vec{a} = \binom{3}{4}\) in Polarform an (Winkel auf zwei Dezimalen).</p>
-    <div class="eingabe-row"><label>r =&nbsp;</label><input type="text" id="a3d1" placeholder="r"><button class="btn-pruef" onclick="chkNum('a3d1', 5, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3d1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>φ ≈&nbsp;</label><input type="text" id="a3d2" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3d2', 53.13, 0.05, '°')">Prüfen</button></div>
-    <div class="cr" id="a3d2-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3d">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        \[ r = \sqrt{9 + 16} = 5, \qquad \varphi = \arctan\tfrac{4}{3} \approx 53.13° \quad (1.\ \text{Quadrant}) \]
-      </div>
+  <div class="block-titel">🟠 d) Kartesisch → polar</div>
+  <p>Gib \(\vec{a} = \binom{-6}{2.5}\) in Polarform an (Winkel auf zwei Dezimalen).</p>
+  <div class="eingabe-row"><label>r =&nbsp;</label><input type="text" id="a3d1" placeholder="r"><button class="btn-pruef" onclick="chkNum('a3d1', 6.5, 0.01, '', 'Quadriere jede Komponente, addiere, ziehe dann die Wurzel.')">Prüfen</button></div>
+  <div class="cr" id="a3d1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>φ ≈&nbsp;</label><input type="text" id="a3d2" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3d2', 180 - Math.atan(2.5/6)*180/Math.PI, 0.05, '°', 'Taschenrechner auf Grad? Passt der Winkel zum Quadranten?')">Prüfen</button></div>
+  <div class="cr" id="a3d2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3d">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ r = \sqrt{36 + 6.25} = \sqrt{42.25} = 6.5 \]
+      \[ \arctan\tfrac{2.5}{-6} \approx -22.62° \]
+      <p>Der Vektor liegt im 2. Quadranten: \(\varphi \approx -22.62° + 180° = 157.38°\).</p>
     </div>
+  </div>
+  </div>
+
+  <div class="block block-aufg" style="margin-bottom:10px">
+  <div class="block-titel">🟠 e) Zerlegung in Richtungen</div>
+  <p>Zerlege \(\vec{c} = \binom{-3}{8}\) in die Richtungen \(\vec{a} = \binom{1}{2}\) und \(\vec{b} = \binom{3}{-1}\): Bestimme \(s\) und \(t\) mit \(\vec{c} = s\vec{a} + t\vec{b}\).</p>
+  <div class="eingabe-row"><label>s =&nbsp;</label><input type="text" id="a3e1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a3e1', 3, 0.01, '', 'Setze dein s und t in beide Gleichungen ein.')">Prüfen</button></div>
+  <div class="cr" id="a3e1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>t =&nbsp;</label><input type="text" id="a3e2" placeholder="t"><button class="btn-pruef" onclick="chkNum('a3e2', -2, 0.01, '', 'Setze dein s und t in beide Gleichungen ein.')">Prüfen</button></div>
+  <div class="cr" id="a3e2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3e">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ s + 3t = -3, \qquad 2s - t = 8 \]
+      <p>Aus der zweiten Gleichung folgt \(t = 2s - 8\). Eingesetzt: \(s + 6s - 24 = -3\), also \(s = 3\) und \(t = -2\).</p>
+      <p>Probe: \(3\binom{1}{2} - 2\binom{3}{-1} = \binom{-3}{8}\) ✓</p>
+    </div>
+  </div>
+  </div>
+
+  <div class="block block-aufg" style="margin-bottom:10px">
+  <div class="block-titel">🟠 f) Länge und Richtung vorgeben</div>
+  <p>Der Vektor \(\vec{v}\) ist \(6\) lang und zeigt in die Gegenrichtung von \(\vec{a} = \begin{pmatrix} 1 \\ -4 \\ 8 \end{pmatrix}\). Berechne \(\vec{v}\) exakt.</p>
+  <div class="eingabe-row"><label>zweite Komponente von v =&nbsp;</label><input type="text" id="a3f1" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3f1', 8/3, 0.01, '', 'Normiere zuerst, multipliziere dann mit der Länge. Gegenrichtung heisst: Vorzeichen wechseln.')">Prüfen</button></div>
+  <div class="cr" id="a3f1-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3f')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3f">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ |\vec{a}| = \sqrt{1 + 16 + 64} = 9 \]
+      \[ \vec{v} = -6 \cdot \tfrac{1}{9}\vec{a} = -\tfrac{2}{3}\begin{pmatrix} 1 \\ -4 \\ 8 \end{pmatrix} = \begin{pmatrix} -2/3 \\ 8/3 \\ -16/3 \end{pmatrix} \]
+    </div>
+  </div>
   </div>
 
   <div class="block block-aufg">
-    <div class="block-titel">🟠 e) Zerlegung in Richtungen</div>
-    <p>Zerlege \(\vec{c} = \binom{5}{1}\) in die Richtungen \(\vec{a} = \binom{2}{1}\) und \(\vec{b} = \binom{1}{-1}\): Bestimme \(s\) und \(t\) mit \(\vec{c} = s\vec{a} + t\vec{b}\).</p>
-    <div class="eingabe-row"><label>s =&nbsp;</label><input type="text" id="a3e1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a3e1', 2, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3e1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>t =&nbsp;</label><input type="text" id="a3e2" placeholder="t"><button class="btn-pruef" onclick="chkNum('a3e2', 1, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3e2-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3e">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        <p>Gleichungssystem \(2s + t = 5\), \(s - t = 1\). Addieren: \(3s = 6 \Rightarrow s = 2\), \(t = 1\).</p>
-      </div>
+  <div class="block-titel">🟠 g) Komponente gesucht</div>
+  <p>Für welche Werte \(k\) hat \(\vec{w} = \begin{pmatrix} k \\ -4 \\ 2k \end{pmatrix}\) den Betrag \(6\)? Gib die positive Lösung ein.</p>
+  <div class="eingabe-row"><label>k =&nbsp;</label><input type="text" id="a3g1" placeholder="k"><button class="btn-pruef" onclick="chkNum('a3g1', 2, 0.01, '', 'Setze in die Betragsformel ein und quadriere beide Seiten.')">Prüfen</button></div>
+  <div class="cr" id="a3g1-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3g')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3g">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ k^2 + 16 + 4k^2 = 36 \;\Rightarrow\; 5k^2 = 20 \;\Rightarrow\; k = \pm 2 \]
+      <p>Auch \(k = -2\) ist eine Lösung: Die Vorzeichen fallen beim Quadrieren weg.</p>
     </div>
+  </div>
   </div>
 </div>
 
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Zwei Kräfte am Haken</span></div>
-  <p>An einem Haken ziehen zwei Kräfte: \(F_1 = 60\) N horizontal und \(F_2 = 25\) N vertikal.</p>
+  <p>An einem Haken ziehen zwei Kräfte: \(F_1 = 72\) N horizontal nach rechts und \(F_2 = 21\) N vertikal nach oben.</p>
   <ol class="aufg-liste">
     <li>Berechne den Betrag der resultierenden Kraft.</li>
     <li>Unter welchem Winkel zur Horizontalen wirkt sie?</li>
+    <li>Eine dritte Kraft \(\vec{F}_3\) soll die beiden anderen ausgleichen. Gib ihre Komponenten und ihre Polarform an.</li>
   </ol>
-  <div class="eingabe-row"><label>|F| =&nbsp;</label><input type="text" id="a4-1" placeholder="N"><button class="btn-pruef" onclick="chkNum('a4-1', 65, 0.1, 'N')">Prüfen</button></div>
+  <div class="eingabe-row"><label>|F| =&nbsp;</label><input type="text" id="a4-1" placeholder="N"><button class="btn-pruef" onclick="chkNum('a4-1', 75, 0.1, 'N', 'Die beiden Kräfte stehen senkrecht aufeinander: Pythagoras.')">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>Winkel ≈&nbsp;</label><input type="text" id="a4-2" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a4-2', 22.62, 0.05, '°')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Winkel ≈&nbsp;</label><input type="text" id="a4-2" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a4-2', Math.atan(21/72)*180/Math.PI, 0.05, '°', 'Tangens des Winkels: vertikaler Anteil durch horizontalen Anteil.')">Prüfen</button></div>
   <div class="cr" id="a4-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(|\vec{F}| = \sqrt{60^2 + 25^2} = \sqrt{4225} = 65\) N.</li>
-        <li>\(\tan\alpha = \tfrac{25}{60} \Rightarrow \alpha \approx 22.62°\) — das ist genau die Umrechnung in die Polarform.</li>
+        <li>\(|\vec{F}| = \sqrt{72^2 + 21^2} = \sqrt{5625} = 75\) N.</li>
+        <li>\(\tan\alpha = \tfrac{21}{72}\), also \(\alpha \approx 16.26°\). Das ist die Umrechnung in die Polarform: \((75\ \text{N};\ 16.26°)\).</li>
+        <li>\(\vec{F}_3\) ist der Gegenvektor der Resultierenden: \(\vec{F}_3 = \binom{-72}{-21}\) N. Er ist gleich lang, und sein Winkel ist um \(180°\) grösser: \((75\ \text{N};\ 196.26°)\).</li>
       </ol>
     </div>
   </div>
@@ -736,22 +1125,26 @@ MathJax = {
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Flussüberquerung, exakt gerechnet</span></div>
-  <p>Zum Einstieg: Boot \(4\ \text{m/s}\) quer, Strömung \(3\ \text{m/s}\), Flussbreite \(60\) m.</p>
+  <p>Ein Fluss ist \(90\) m breit und fliesst mit \(1.5\ \text{m/s}\). Ein Boot fährt gegenüber dem Wasser mit \(2\ \text{m/s}\).</p>
   <ol class="aufg-liste">
-    <li>Wie lange dauert die Überquerung?</li>
-    <li>Wie weit wird das Boot abgetrieben, und wie lang ist der tatsächlich zurückgelegte Weg?</li>
+    <li>Das Boot zeigt genau quer zum Ufer. Wie lange dauert die Überquerung?</li>
+    <li>Wie weit wird es dabei abgetrieben, und wie lang ist der zurückgelegte Weg?</li>
+    <li>Nun soll das Boot genau gegenüber ankommen. Zeichne das Vektordreieck. Um welchen Winkel muss das Boot gegen die Strömung drehen, und wie lange dauert die Fahrt jetzt?</li>
   </ol>
-  <div class="eingabe-row"><label>Abdrift =&nbsp;</label><input type="text" id="a5-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-1', 45, 0.1, 'm')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Abdrift =&nbsp;</label><input type="text" id="a5-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-1', 67.5, 0.1, 'm', 'Zuerst die Zeit aus Breite und Bootsgeschwindigkeit, dann die Abdrift aus Strömung und Zeit.')">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>Weg =&nbsp;</label><input type="text" id="a5-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-2', 75, 0.1, 'm')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Weg =&nbsp;</label><input type="text" id="a5-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-2', 112.5, 0.1, 'm', 'Breite und Abdrift sind die Katheten.')">Prüfen</button></div>
   <div class="cr" id="a5-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Winkel ≈&nbsp;</label><input type="text" id="a5-3" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a5-3', Math.asin(0.75)*180/Math.PI, 0.1, '°', 'Im Vektordreieck ist die Bootsgeschwindigkeit jetzt die Hypotenuse.')">Prüfen</button></div>
+  <div class="cr" id="a5-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Nur die Querkomponente bringt das Boot ans Ufer: \(t = \tfrac{60}{4} = 15\) s.</li>
-        <li>Abdrift \(3 \cdot 15 = 45\) m; Weg \(= |\vec{v}| \cdot t = 5 \cdot 15 = 75\) m (oder \(\sqrt{60^2 + 45^2} = 75\) ✓).</li>
+        <li>Quer zum Fluss wirkt nur die Bootsgeschwindigkeit: \(t = \tfrac{90}{2} = 45\) s.</li>
+        <li>Abdrift: \(1.5 \cdot 45 = 67.5\) m. Die resultierende Geschwindigkeit ist \(\sqrt{2^2 + 1.5^2} = 2.5\ \text{m/s}\), der Weg also \(2.5 \cdot 45 = 112.5\) m. Kontrolle: \(\sqrt{90^2 + 67.5^2} = 112.5\) ✓</li>
+        <li>Die Summe muss jetzt genau quer zeigen. Der Anteil des Bootes gegen die Strömung hebt die \(1.5\ \text{m/s}\) auf: \(\sin\alpha = \tfrac{1.5}{2}\), also \(\alpha \approx 48.59°\). Quer bleiben \(\sqrt{2^2 - 1.5^2} = \sqrt{1.75} \approx 1.32\ \text{m/s}\). Die Fahrt dauert \(\tfrac{90}{\sqrt{1.75}} \approx 68\) s, länger als vorher, obwohl der Weg kürzer ist.</li>
       </ol>
     </div>
   </div>
@@ -760,22 +1153,28 @@ MathJax = {
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Mittelpunkt und Schwerpunkt im Raum</span></div>
-  <p>Gegeben sind \(A(1 \mid 2 \mid 3)\), \(B(5 \mid 0 \mid 1)\) und \(C(0 \mid 4 \mid 2)\).</p>
+  <p>Gegeben sind \(A(2 \mid -3 \mid 5)\), \(B(6 \mid 1 \mid -1)\) und \(C(1 \mid 8 \mid 2)\).</p>
   <ol class="aufg-liste">
     <li>Berechne den Mittelpunkt \(M\) der Strecke \(AB\).</li>
     <li>Berechne den Schwerpunkt \(S\) des Dreiecks \(ABC\).</li>
+    <li>Bestimme den Punkt \(D\) so, dass \(ABCD\) ein Parallelogramm ist. Prüfe dein Ergebnis mit den Diagonalen.</li>
   </ol>
-  <div class="eingabe-row"><label>M: x-Koordinate =&nbsp;</label><input type="text" id="a6-1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a6-1', 3, 0.01, '')">Prüfen</button></div>
+  <div class="eingabe-row"><label>M: x-Koordinate =&nbsp;</label><input type="text" id="a6-1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a6-1', 4, 0.01, '', 'Mittelwert der beiden x-Koordinaten.')">Prüfen</button></div>
   <div class="cr" id="a6-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>S: y-Koordinate =&nbsp;</label><input type="text" id="a6-2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a6-2', 2, 0.01, '')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>S: y-Koordinate =&nbsp;</label><input type="text" id="a6-2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a6-2', 2, 0.01, '', 'Mittelwert der drei y-Koordinaten.')">Prüfen</button></div>
   <div class="cr" id="a6-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>D: z-Koordinate =&nbsp;</label><input type="text" id="a6-3" placeholder="z"><button class="btn-pruef" onclick="chkNum('a6-3', 8, 0.01, '', 'Ortsvektor von A plus Vektor BC.')">Prüfen</button></div>
+  <div class="cr" id="a6-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(\vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B) \Rightarrow M(3 \mid 1 \mid 2)\).</li>
-        <li>\(\vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C) \Rightarrow S(2 \mid 2 \mid 2)\).</li>
+        <li>\(\vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B)\), also \(M(4 \mid -1 \mid 2)\).</li>
+        <li>\(\vec{r}_S = \tfrac{1}{3}(\vec{r}_A + \vec{r}_B + \vec{r}_C)\), also \(S(3 \mid 2 \mid 2)\).</li>
+        <li>Im Parallelogramm ist \(\vec{AD} = \vec{BC}\):
+        \[ \vec{r}_D = \vec{r}_A + \vec{BC} = \begin{pmatrix} 2 \\ -3 \\ 5 \end{pmatrix} + \begin{pmatrix} -5 \\ 7 \\ 3 \end{pmatrix} = \begin{pmatrix} -3 \\ 4 \\ 8 \end{pmatrix} \]
+        Also \(D(-3 \mid 4 \mid 8)\). Kontrolle: Die Diagonalen \(AC\) und \(BD\) haben beide den Mittelpunkt \((1.5 \mid 2.5 \mid 3.5)\) ✓</li>
       </ol>
     </div>
   </div>
@@ -784,22 +1183,84 @@ MathJax = {
 <!-- A7 (Vertiefung) -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Kollinear oder nicht? <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Kollinearität heisst: Ein Vektor ist ein Vielfaches des anderen.</p>
+  <p>Zwei Vektoren sind kollinear, wenn einer ein Vielfaches des anderen ist.</p>
   <ol class="aufg-liste">
-    <li>Für welches \(k\) sind \(\binom{2}{3}\) und \(\binom{k}{6}\) kollinear?</li>
-    <li>Sind \(\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\) und \(\begin{pmatrix} 2 \\ 4 \\ 6 \end{pmatrix}\) kollinear? Und \(\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\) und \(\begin{pmatrix} 2 \\ 4 \\ 5 \end{pmatrix}\)?</li>
-    <li>Begründe: Zwei nicht kollineare Vektoren der Ebene können <em>jeden</em> ebenen Vektor als Linearkombination erzeugen.</li>
+    <li>Für welches \(k\) sind \(\binom{4}{-6}\) und \(\binom{k}{9}\) kollinear?</li>
+    <li>Welcher der beiden Vektoren \(\begin{pmatrix} -6 \\ 3 \\ -9 \end{pmatrix}\) und \(\begin{pmatrix} -6 \\ 3 \\ 9 \end{pmatrix}\) ist kollinear zu \(\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}\)?</li>
+    <li>Liegen die Punkte \(P(-1 \mid 2 \mid 4)\), \(Q(1 \mid 1 \mid 0)\) und \(R(5 \mid -1 \mid -8)\) auf einer Geraden?</li>
+    <li>Begründe: Mit zwei nicht kollinearen Vektoren der Ebene lässt sich <em>jeder</em> ebene Vektor als Linearkombination schreiben.</li>
   </ol>
-  <div class="eingabe-row"><label>k =&nbsp;</label><input type="text" id="a7-1" placeholder="k"><button class="btn-pruef" onclick="chkNum('a7-1', 4, 0.01, '')">Prüfen</button></div>
+  <div class="eingabe-row"><label>k =&nbsp;</label><input type="text" id="a7-1" placeholder="k"><button class="btn-pruef" onclick="chkNum('a7-1', -6, 0.01, '', 'Bestimme zuerst den Faktor aus der zweiten Zeile.')">Prüfen</button></div>
   <div class="cr" id="a7-1-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(\binom{k}{6} = s\binom{2}{3}\): aus \(6 = 3s\) folgt \(s = 2\), also \(k = 4\).</li>
-        <li>Erste Paarung: ja, Faktor \(2\) in <em>allen</em> Komponenten. Zweite: nein — \(\tfrac{2}{1} = \tfrac{4}{2} = 2\), aber \(\tfrac{5}{3} \neq 2\).</li>
-        <li>Grafisch spannen zwei nicht parallele Richtungen ein «schiefes Gitter» auf: Durch die Spitze jedes Zielvektors lassen sich Parallelen zu beiden Richtungen legen — das liefert eindeutige Streckfaktoren \(s\) und \(t\) (rechnerisch: das Gleichungssystem hat genau eine Lösung).</li>
+        <li>\(\binom{k}{9} = s\binom{4}{-6}\): Aus \(9 = -6s\) folgt \(s = -1.5\), also \(k = 4 \cdot (-1.5) = -6\).</li>
+        <li>Der erste: Er ist das \((-3)\)-Fache, in <em>allen</em> Komponenten. Beim zweiten passt der Faktor \(-3\) in den ersten zwei Zeilen, in der dritten wäre er \(+3\).</li>
+        <li>Ja. \(\vec{PQ} = \begin{pmatrix} 2 \\ -1 \\ -4 \end{pmatrix}\) und \(\vec{PR} = \begin{pmatrix} 6 \\ -3 \\ -12 \end{pmatrix} = 3\,\vec{PQ}\). Die Vektoren sind kollinear und beginnen beide in \(P\).</li>
+        <li>Zeichne alle Pfeile ab dem Ursprung. Durch die Spitze des Zielvektors geht je eine Parallele zu den zwei Richtungen. Weil die Richtungen verschieden sind, schneidet jede Parallele die Gerade der anderen Richtung in genau einem Punkt. Diese zwei Punkte liefern \(s\) und \(t\). Rechnerisch hat das Gleichungssystem genau eine Lösung.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- A8 (Vertiefung) -->
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A8</span><span class="aufg-titel-text">Vektorzug im Quader <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Im Quader \(ABCDEFGH\) sind \(\vec{a} = \vec{AB}\), \(\vec{b} = \vec{AD}\) und \(\vec{c} = \vec{AE}\) gegeben. \(M\) ist die Mitte der Kante \(FG\).</p>
+    <svg viewBox="0 0 262 168" style="display:block;max-width:290px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Quader ABCDEFGH mit den Vektoren a von A nach B, b von A nach D und c von A nach E; M ist die Mitte der Kante FG">
+      <line x1="24.0" y1="148.0" x2="71.2" y2="109.8" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="71.2" y1="109.8" x2="221.2" y2="109.8" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="71.2" y1="109.8" x2="71.2" y2="24.8" stroke="#8a93a0" stroke-width="1.3" stroke-dasharray="5 4"/>
+      <line x1="24.0" y1="148.0" x2="174.0" y2="148.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="174.0" y1="148.0" x2="221.2" y2="109.8" stroke="#374151" stroke-width="1.7"/>
+      <line x1="24.0" y1="148.0" x2="24.0" y2="63.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="174.0" y1="148.0" x2="174.0" y2="63.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="221.2" y1="109.8" x2="221.2" y2="24.8" stroke="#374151" stroke-width="1.7"/>
+      <line x1="24.0" y1="63.0" x2="174.0" y2="63.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="174.0" y1="63.0" x2="221.2" y2="24.8" stroke="#374151" stroke-width="1.7"/>
+      <line x1="221.2" y1="24.8" x2="71.2" y2="24.8" stroke="#374151" stroke-width="1.7"/>
+      <line x1="71.2" y1="24.8" x2="24.0" y2="63.0" stroke="#374151" stroke-width="1.7"/>
+      <line x1="24.0" y1="148.0" x2="167.0" y2="148.0" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="174.0,148.0 164.7,144.3 164.7,151.7" fill="#1a4f8a"/>
+      <text x="99.0" y="166.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">a</text><path d="M95.0 154.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <line x1="24.0" y1="148.0" x2="65.8" y2="114.2" stroke="#b85c00" stroke-width="2.4"/><polygon points="71.2,109.8 61.7,112.7 66.4,118.5" fill="#b85c00"/>
+      <text x="63.6" y="141.9" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">b</text><path d="M59.6 127.9h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <line x1="24.0" y1="148.0" x2="24.0" y2="70.0" stroke="#1f6b3a" stroke-width="2.4"/><polygon points="24.0,63.0 20.3,72.3 27.7,72.3" fill="#1f6b3a"/>
+      <text x="14.0" y="112.5" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f6b3a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">c</text><path d="M10.0 101.0h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1f6b3a" stroke-width="1.3" fill="none"/>
+      <circle cx="24.0" cy="148.0" r="2.8" fill="#374151"/>
+      <text x="15.0" y="158.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">A</text>
+      <circle cx="174.0" cy="148.0" r="2.8" fill="#374151"/>
+      <text x="182.0" y="161.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">B</text>
+      <circle cx="221.2" cy="109.8" r="2.8" fill="#374151"/>
+      <text x="232.2" y="114.8" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">C</text>
+      <circle cx="71.2" cy="109.8" r="2.8" fill="#374151"/>
+      <text x="61.2" y="106.8" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">D</text>
+      <circle cx="24.0" cy="63.0" r="2.8" fill="#374151"/>
+      <text x="14.0" y="65.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">E</text>
+      <circle cx="174.0" cy="63.0" r="2.8" fill="#374151"/>
+      <text x="166.0" y="77.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">F</text>
+      <circle cx="221.2" cy="24.8" r="2.8" fill="#374151"/>
+      <text x="231.2" y="21.8" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">G</text>
+      <circle cx="71.2" cy="24.8" r="2.8" fill="#374151"/>
+      <text x="64.2" y="17.8" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">H</text>
+      <circle cx="197.6" cy="43.9" r="2.8" fill="#374151"/>
+      <text x="186.6" y="41.9" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">M</text>
+    </svg>
+  <ol class="aufg-liste">
+    <li>Schreibe \(\vec{AG}\), \(\vec{BH}\), \(\vec{EM}\) und \(\vec{CM}\) mit \(\vec{a}\), \(\vec{b}\) und \(\vec{c}\).</li>
+    <li>Der Ausdruck \(\vec{AB} + \vec{CG} + \vec{HE}\) ist gleich einem einzigen Vektor, der bei \(D\) beginnt. Bei welcher Ecke endet er?</li>
+    <li>Zeige mit Vektoren, dass sich die Raumdiagonalen \(AG\) und \(BH\) gegenseitig halbieren.</li>
+  </ol>
+  <button class="loesung-toggle" onclick="toggleL('l-a8')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a8">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>\(\vec{AG} = \vec{a} + \vec{b} + \vec{c}\)<br>\(\vec{BH} = -\vec{a} + \vec{b} + \vec{c}\)<br>\(\vec{EM} = \vec{EF} + \vec{FM} = \vec{a} + \tfrac{1}{2}\vec{b}\)<br>\(\vec{CM} = \vec{CG} + \vec{GM} = \vec{c} - \tfrac{1}{2}\vec{b}\)</li>
+        <li>\(\vec{AB} + \vec{CG} + \vec{HE} = \vec{a} + \vec{c} - \vec{b}\). Von \(D\) aus führt \(-\vec{b}\) nach \(A\), \(\vec{a}\) nach \(B\) und \(\vec{c}\) nach \(F\). Gesucht ist also \(\vec{DF}\).</li>
+        <li>Die Mitte von \(AG\) liegt von \(A\) aus bei \(\tfrac{1}{2}(\vec{a} + \vec{b} + \vec{c})\). Zur Mitte von \(BH\) führt der Weg über \(B\): \(\vec{a} + \tfrac{1}{2}(-\vec{a} + \vec{b} + \vec{c}) = \tfrac{1}{2}(\vec{a} + \vec{b} + \vec{c})\). Beide Mitten sind derselbe Punkt.</li>
       </ol>
     </div>
   </div>
@@ -811,7 +1272,7 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Ein Vektor ist eine <strong>Verschiebung</strong> — Länge plus Richtung, ohne festen Ort. Gerechnet wird <strong>komponentenweise</strong>: addieren, subtrahieren, mit Skalaren strecken; der Betrag kommt von Pythagoras (\(\sqrt{a_1^2+a_2^2}\) bzw. mit \(a_3^2\) im Raum). Der <strong>Verbindungsvektor</strong> ist «Spitze minus Fuss» (\(\vec{AB} = \vec{r}_B - \vec{r}_A\)), <strong>Normieren</strong> teilt durch den Betrag, und die <strong>Polarform</strong> \((r;\ \varphi)\) beschreibt ebene Vektoren durch Betrag und Winkel (Quadrant prüfen!). Nicht kollineare Richtungen zerlegen jeden ebenen Vektor eindeutig als <strong>Linearkombination</strong>.</p>
+  <p>Ein Vektor ist eine <strong>Verschiebung</strong>: Er hat Länge und Richtung, aber keinen festen Ort. Gerechnet wird <strong>komponentenweise</strong>: addieren, subtrahieren, mit Skalaren strecken; der Betrag kommt von Pythagoras (\(\sqrt{a_1^2+a_2^2}\) bzw. mit \(a_3^2\) im Raum). Der <strong>Verbindungsvektor</strong> ist «Spitze minus Fuss» (\(\vec{AB} = \vec{r}_B - \vec{r}_A\)), <strong>Normieren</strong> heisst durch den Betrag teilen, und die <strong>Polarform</strong> \((r;\ \varphi)\) beschreibt ebene Vektoren durch Betrag und Winkel (Quadrant prüfen!). In zwei nicht kollineare Richtungen lässt sich jeder ebene Vektor eindeutig zerlegen, als <strong>Linearkombination</strong>.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
@@ -819,9 +1280,11 @@ MathJax = {
   <tbody>
     <tr><td style="font-family:var(--sans);text-align:left">Verbindungsvektor</td><td>\(\vec{AB} = \vec{r}_B - \vec{r}_A\)</td><td style="text-align:left;font-family:var(--sans)">Spitze minus Fuss</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Betrag</td><td>\(|\vec{a}| = \sqrt{a_1^2 + a_2^2\ (+\ a_3^2)}\)</td><td style="text-align:left;font-family:var(--sans)">Pythagoras</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Einheitsvektor</td><td>\(\vec{e}_a = \vec{a}/|\vec{a}|\)</td><td style="text-align:left;font-family:var(--sans)">durch die Länge teilen</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Polarform</td><td>\(a_1 = r\cos\varphi,\ a_2 = r\sin\varphi\)</td><td style="text-align:left;font-family:var(--sans)">Quadrant am Vorzeichen</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Einheitsvektor</td><td>\(\vec{e}_a = \dfrac{1}{|\vec{a}|} \cdot \vec{a}\)</td><td style="text-align:left;font-family:var(--sans)">durch die Länge teilen; mal \(\ell\) gibt den Vektor der Länge \(\ell\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Polarform</td><td>\(a_1 = r\cos\varphi,\ a_2 = r\sin\varphi\)</td><td style="text-align:left;font-family:var(--sans)">\(\tan\varphi = a_2/a_1\), Quadrant an den Vorzeichen</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Mittelpunkt</td><td>\(\vec{r}_M = \tfrac{1}{2}(\vec{r}_A + \vec{r}_B)\)</td><td style="text-align:left;font-family:var(--sans)">Mittelwert der Ortsvektoren</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Parallelogramm \(ABCD\)</td><td>\(\vec{r}_D = \vec{r}_A + \vec{BC}\)</td><td style="text-align:left;font-family:var(--sans)">gegenüberliegende Seiten sind gleiche Vektoren</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Linearkombination</td><td>\(\vec{c} = s\vec{a} + t\vec{b}\)</td><td style="text-align:left;font-family:var(--sans)">Parallelen zeichnen oder Gleichungssystem lösen</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Kollinearität</td><td>\(\vec{b} = s \cdot \vec{a}\)</td><td style="text-align:left;font-family:var(--sans)">gleicher Faktor in allen Komponenten</td></tr>
   </tbody>
 </table>
@@ -1000,6 +1463,22 @@ function drawArrow(ctx, x1, y1, x2, y2, color, lw){
   ctx.closePath(); ctx.fill();
 }
 
+/* Name eines Vektors auf dem Canvas: kursiv, Pfeil über jedem Buchstaben, tiefgestellter Index, Mitte bei (x, y) */
+function vektorName(ctx, name, index, x, y, farbe, W, H){
+  const wi = index ? 8 : 0;
+  ctx.font = 'italic bold 15px serif'; ctx.fillStyle = farbe;
+  beschriftung(ctx, name, x - wi / 2, y, {align:'center', halo:true, W, H});
+  if (index) { ctx.font = 'bold 10px sans-serif'; beschriftung(ctx, index, x + 5, y + 4, {align:'center', halo:true, W, H}); }
+  ctx.font = 'italic bold 15px serif';
+  const br = s => ctx.measureText(s).width, links = x - wi / 2 - br(name) / 2;
+  ctx.strokeStyle = farbe; ctx.lineWidth = 1.3; ctx.setLineDash([]);
+  [...name].forEach((z, i) => {
+    if (z === '+') return;
+    const px = links + br(name.slice(0, i)) + br(z) / 2 + 1, py = y - (z === 'b' ? 13 : 10);
+    ctx.beginPath(); ctx.moveTo(px - 4.5, py); ctx.lineTo(px + 4.5, py); ctx.lineTo(px + 1.5, py - 2.5); ctx.moveTo(px + 4.5, py); ctx.lineTo(px + 1.5, py + 2.5); ctx.stroke();
+  });
+}
+
 /* ══ EINSTIEG: Flussüberquerung ══ */
 function updateFL(){
   const vb = parseFloat(document.getElementById('fl-vb').value);
@@ -1008,8 +1487,10 @@ function updateFL(){
   document.getElementById('fl-vsv').textContent = vs.toFixed(1);
   const v = Math.hypot(vb, vs);
   const w = Math.atan2(vs, vb) * 180 / Math.PI;
-  document.getElementById('fl-eq').innerHTML =
-    `|v| = √(${vs.toFixed(1)}² + ${vb.toFixed(1)}²) ${gl(v, 2)} ${v.toFixed(2)} m/s;  ${gl(w, 1) === '≈' ? '≈ ' : ''}${w.toFixed(1)}° zur Querrichtung`;
+  flTex('fl-eq', ['|\\vec{v}| = \\sqrt{\\textcolor{#1a4f8a}{' + vb.toFixed(1) + '}^2 + \\textcolor{#b85c00}{' + vs.toFixed(1) + '}^2}',
+    (gl(v, 2) === '=' ? '= ' : '\\approx ') + texE(v.toFixed(2), 'm/s')]);
+  document.getElementById('fl-winkel').textContent = vs === 0 ? 'Ohne Strömung fährt das Boot genau quer.'
+    : 'Die Fahrt weicht um ' + (gl(w, 1) === '≈' ? 'rund ' : '') + w.toFixed(1) + '° von der Querrichtung ab.';
   const {ctx, W, H} = initCanvas('fl-canvas', 240, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   // Ufer
@@ -1018,23 +1499,22 @@ function updateFL(){
   ctx.strokeStyle = '#9ca3af'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(0, 22); ctx.lineTo(W, 22); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(0, H - 22); ctx.lineTo(W, H - 22); ctx.stroke();
-  ctx.fillStyle = '#6b7280'; ctx.font = '12px monospace'; ctx.textAlign = 'left';
-  ctx.fillText('anderes Ufer', 8, 15);
+  ctx.fillStyle = '#6b7280'; ctx.font = '12px monospace';
+  beschriftung(ctx, 'anderes Ufer', 8, 15, {W, H, frei:false});
   // Skala: 1 m/s = s Pixel
   const s = (H - 60) / 5.5;
   const x0 = W * 0.32, y0 = H - 26;
+  // Resultierende (violett) zuerst, sonst verdeckt sie bei v_S = 0 den blauen Pfeil
+  drawArrow(ctx, x0, y0, x0 + vs * s, y0 - vb * s, '#5b2d8e', vs > 0 ? 3 : 7);
   // Boot quer (blau, nach oben)
   drawArrow(ctx, x0, y0, x0, y0 - vb * s, '#1a4f8a', 3);
   // Strömung (orange, an der Spitze, nach rechts) — bei v_S = 0 kein Pfeil (sonst Spitze ohne Schaft)
   if (vs > 0) drawArrow(ctx, x0, y0 - vb * s, x0 + vs * s, y0 - vb * s, '#b85c00', 3);
-  // Resultierende (violett)
-  drawArrow(ctx, x0, y0, x0 + vs * s, y0 - vb * s, '#5b2d8e', 3);
-  ctx.font = 'bold 13px monospace';
-  ctx.fillStyle = '#1a4f8a'; ctx.textAlign = 'right'; ctx.fillText('v_B', x0 - 8, y0 - vb * s / 2);
-  if (vs > 0) { ctx.fillStyle = '#b85c00'; ctx.textAlign = 'center'; ctx.fillText('v_S', x0 + vs * s / 2, y0 - vb * s - 8); }
+  vektorName(ctx, 'v', 'B', x0 - 16, y0 - vb * s / 2 + 5, '#1a4f8a', W, H);
+  if (vs > 0) vektorName(ctx, 'v', 'S', x0 + vs * s / 2, y0 - vb * s - 9, '#b85c00', W, H);
   // «v» rechts unterhalb der Mitte, senkrecht zur Resultierenden abgesetzt — bei flacher Fahrt lag es sonst auf dem Pfeil
   const nx = vb / v, ny = vs / v;
-  ctx.fillStyle = '#5b2d8e'; ctx.textAlign = 'left'; ctx.fillText('v', x0 + vs * s / 2 + 12 * nx, y0 - vb * s / 2 + 12 * ny + 5);
+  vektorName(ctx, 'v', '', x0 + vs * s / 2 + 6 + 12 * nx, y0 - vb * s / 2 + 14 * ny + 5, '#5b2d8e', W, H);
 }
 ['fl-vb', 'fl-vs'].forEach(id => document.getElementById(id).addEventListener('input', updateFL));
 
@@ -1050,15 +1530,19 @@ function updateAD(){
   document.getElementById('ad-b2v').textContent = String(b2).replace('-', '−');
   const s1 = a1 + b1, s2 = a2 + b2;
   const betrag = Math.hypot(s1, s2);
-  document.getElementById('ad-eq').innerHTML =
-    `a + b = (${String(s1).replace('-', '−')} | ${String(s2).replace('-', '−')});  |a + b| ${gl(betrag, 2)} ${betrag.toFixed(2)}`;
-  const {ctx, W, H} = initCanvas('ad-canvas', 240, false);
-  const {cx, cy} = drawGrid(ctx, W, H, -8, 8, -6, 6);
+  const sp = (p, q, f) => '\\begin{pmatrix} ' + (f ? '\\textcolor{' + f + '}{' + p + '}' : p) + ' \\\\ ' + (f ? '\\textcolor{' + f + '}{' + q + '}' : q) + ' \\end{pmatrix}';
+  flTex('ad-eq', [
+    ['\\vec{a} + \\vec{b} = ' + sp(a1, a2, '#1a4f8a') + ' + ' + sp(b1, b2, '#b85c00'), '= ' + sp(s1, s2)],
+    ['|\\vec{a} + \\vec{b}| ' + (gl(betrag, 2) === '=' ? '= ' : '\\approx ') + betrag.toFixed(2)]]);
+  const {ctx, W, H} = initCanvas('ad-canvas', 320, false);
+  // x und y gleich skaliert; die Summe reicht bis ±8, darum auf beiden Achsen mindestens ±8.6
+  const xs = Math.max(8.6, 8.6 * W / H), ys = Math.max(8.6, 8.6 * H / W);
+  const {cx, cy} = drawGrid(ctx, W, H, -xs, xs, -ys, ys);
   // a (blau) ab Ursprung, b (orange) an der Spitze von a, Summe (violett); Nullpfeile nicht zeichnen
   if(a1 !== 0 || a2 !== 0) drawArrow(ctx, cx(0), cy(0), cx(a1), cy(a2), '#1a4f8a', 2.5);
   if(b1 !== 0 || b2 !== 0) drawArrow(ctx, cx(a1), cy(a2), cx(s1), cy(s2), '#b85c00', 2.5);
   if(s1 !== 0 || s2 !== 0) drawArrow(ctx, cx(0), cy(0), cx(s1), cy(s2), '#5b2d8e', 3);
-  ctx.font = 'bold 13px monospace';
+  ctx.font = 'italic bold 15px serif';
   /* Jede Beschriftung sitzt aussen am Dreieck O–A–S: senkrecht zu ihrer Seite, weg von der dritten Ecke.
      Vorher standen «a» und «a+b» bei flachem Dreieck je am falschen Pfeil. Liegen die drei Ecken auf
      einer Geraden, entscheidet die Laufrichtung: gegenläufige Pfeile (z.B. b = −a) bekommen verschiedene Seiten. */
@@ -1070,43 +1554,42 @@ function updateAD(){
     const z = (R[0] - mx) * nx + (R[1] - my) * ny;
     if (Math.abs(z) > 1e-6 ? z > 0 : seite < 0) { nx = -nx; ny = -ny; }
     const bw = ctx.measureText(txt).width;
-    const d = 9 + Math.abs(nx) * bw / 2 + Math.abs(ny) * 6;
+    const d = 8 + Math.abs(nx) * bw / 2 + Math.abs(ny) * (ny > 0 ? 11 : 6);   // oben am Buchstaben sitzt noch der Vektorpfeil
     /* Mitte der Seite bevorzugt; liegt die Beschriftung dort auf einer Achsenzahl, weiter vorn oder
-       hinten, zuletzt auf der anderen Seite. Zahlenschritt auf der x-Achse wie in drawGrid (26 px). */
-    const sx = W / 16 >= 26 ? 1 : (W / 8 >= 26 ? 2 : 5);
+       hinten, dann weiter aussen, zuletzt auf der anderen Seite. Achsenzahlen stehen bei jeder zweiten Einheit. */
     const aufZahl = (x, y) => {
-      for (let k = -8; k <= 8; k++) if (k && k % sx === 0 && Math.abs(cx(k) - x) < bw / 2 + 9 && y > cy(0) + 3 && y - 10 < cy(0) + 18) return true;
-      for (let k = -6; k <= 6; k += 2) if (k && x - bw / 2 < cx(0) - 2 && x + bw / 2 > cx(0) - 24 && Math.abs(cy(k) - (y - 4)) < 11) return true;
+      for (let k = -10; k <= 10; k += 2) if (k && Math.abs(cx(k) - x) < bw / 2 + 9 && y > cy(0) + 3 && y - 14 < cy(0) + 18) return true;
+      for (let k = -8; k <= 8; k += 2) if (k && x - bw / 2 < cx(0) - 2 && x + bw / 2 > cx(0) - 24 && Math.abs(cy(k) - (y - 4)) < 11) return true;
       return false;
     };
-    for (const sg of [1, -1]) for (const t of [0.5, 0.3, 0.7]) {
-      const x = P[0] + t * dx + sg * nx * d, y = P[1] + t * dy + sg * ny * d + 5;
+    for (const ab of [d, d + 18, -d]) for (const t of [0.5, 0.3, 0.7]) {
+      const x = P[0] + t * dx + nx * ab, y = P[1] + t * dy + ny * ab + 5;
       if (!aufZahl(x, y)) return [x, y];
     }
     return [mx + nx * d, my + ny * d + 5];
   };
-  if(a1 !== 0 || a2 !== 0){ const [x, y] = aussen(O, A, S, 'a', 1); ctx.fillStyle = '#1a4f8a'; beschriftung(ctx, 'a', x, y, {align:'center', halo:true, W, H}); }
-  if(b1 !== 0 || b2 !== 0){ const [x, y] = aussen(A, S, O, 'b', 1); ctx.fillStyle = '#b85c00'; beschriftung(ctx, 'b', x, y, {align:'center', halo:true, W, H}); }
-  if(s1 !== 0 || s2 !== 0){ const [x, y] = aussen(O, S, A, 'a+b', -1); ctx.fillStyle = '#5b2d8e'; beschriftung(ctx, 'a+b', x, y, {align:'center', halo:true, W, H}); }
+  if(a1 !== 0 || a2 !== 0){ const [x, y] = aussen(O, A, S, 'a', 1); vektorName(ctx, 'a', '', x, y, '#1a4f8a', W, H); }
+  if(b1 !== 0 || b2 !== 0){ const [x, y] = aussen(A, S, O, 'b', 1); vektorName(ctx, 'b', '', x, y, '#b85c00', W, H); }
+  if(s1 !== 0 || s2 !== 0){ const [x, y] = aussen(O, S, A, 'a+b', -1); vektorName(ctx, 'a+b', '', x, y, '#5b2d8e', W, H); }
 }
 ['ad-a1', 'ad-a2', 'ad-b1', 'ad-b2'].forEach(id => document.getElementById(id).addEventListener('input', updateAD));
 
 /* ══ A1: Komponenten ablesen ══ */
-const a1G = [
-  {label:'Pfeil 1', v: [3, 2],   eq:'(3 | 2)'},
-  {label:'Pfeil 2', v: [-2, 3],  eq:'(−2 | 3)'},
-  {label:'Pfeil 3', v: [4, -1],  eq:'(4 | −1)'},
-  {label:'Pfeil 4', v: [-3, -2], eq:'(−3 | −2)'},
-];
-const a1Opts = ['(3 | 2)', '(−2 | 3)', '(4 | −1)', '(−3 | −2)'];
+const a1G = [[3, 2], [-2, 3], [4, -1], [-3, -2]];
+// Reihenfolge gemischt; (2, 1) ist die Spitze von Pfeil 1, (2, −3) gehört zu keinem Pfeil
+const a1Opts = [[4, -1], [2, 1], [-3, -2], [2, -3], [3, 2], [-2, 3]];
+const A1_START = [-1, -1];   // bewusst nicht im Ursprung: Der Vektor ist ortsunabhängig
+const a1Tex = v => `\\(\\binom{${v[0]}}{${v[1]}}\\)`;
 let a1Act = 0;
 function buildA1(){
   document.getElementById('a1-btns').innerHTML = a1G.map((g, i) =>
-    `<button class="graf-btn${i === 0 ? ' aktiv' : ''}" onclick="setA1(${i})">${g.label}</button>`
+    `<button class="graf-btn${i === 0 ? ' aktiv' : ''}" onclick="setA1(${i})">Pfeil ${i + 1}</button>`
   ).join('');
-  document.getElementById('a1-opts').innerHTML = a1Opts.map(o =>
-    `<button class="graf-btn" onclick="checkA1('${o}')">${o}</button>`
+  const opts = document.getElementById('a1-opts');
+  opts.innerHTML = a1Opts.map((o, i) =>
+    `<button class="graf-btn" aria-label="Spaltenvektor ${o[0]}, ${o[1]}" onclick="checkA1(${i})">${a1Tex(o)}</button>`
   ).join('');
+  mjTypeset([opts]);
 }
 function setA1(i){
   a1Act = i;
@@ -1115,51 +1598,40 @@ function setA1(i){
   drawA1();
 }
 function drawA1(){
-  const g = a1G[a1Act];
-  const {ctx, W, H} = initCanvas('a1-canvas', 220, false);
+  const v = a1G[a1Act], [sx, sy] = A1_START;
+  const breite = document.getElementById('a1-canvas').parentElement.clientWidth || 420;
+  const {ctx, W, H} = initCanvas('a1-canvas', Math.round(0.8 * breite), false);   // 10 × 8 Einheiten, also 1:1
   const {cx, cy} = drawGrid(ctx, W, H, -5, 5, -4, 4);
-  // Startpunkt bewusst nicht im Ursprung — der Vektor ist ortsunabhängig
-  const sx = -1, sy = -1;
-  drawArrow(ctx, cx(sx), cy(sy), cx(sx + g.v[0]), cy(sy + g.v[1]), '#1a4f8a', 3);
+  drawArrow(ctx, cx(sx), cy(sy), cx(sx + v[0]), cy(sy + v[1]), '#1a4f8a', 3);
+  drawDot(ctx, cx, cy, sx, sy, '#1a4f8a', 4);
 }
-function checkA1(ans){
-  const g = a1G[a1Act];
+function checkA1(i){
+  const v = a1G[a1Act], o = a1Opts[i], gleich = (p, q) => p[0] === q[0] && p[1] === q[1];
   const r = document.getElementById('a1-cr'); r.style.display = 'block';
-  if(ans === g.eq){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig! ${g.eq}`;
-  } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Zähle die Kästchen: erst horizontal (Vorzeichen!), dann vertikal — der Startpunkt spielt keine Rolle.';
-  }
-}
-
-/* ══ A2: Lösungs-Skizzen ══ */
-function drawA2Sol(){
-  const body = document.getElementById('l-a2');
-  if(!body.classList.contains('sichtbar')) return;
-  const {ctx, W, H} = initCanvas('a2-canvas', 240, false);
-  const {cx, cy} = drawGrid(ctx, W, H, -3, 7, -3, 5);
-  // a und b
-  drawArrow(ctx, cx(0), cy(0), cx(3), cy(1), '#1a4f8a', 2.5);
-  drawArrow(ctx, cx(3), cy(1), cx(4), cy(3), '#b85c00', 2.5);
-  // a+b und a−b
-  drawArrow(ctx, cx(0), cy(0), cx(4), cy(3), '#5b2d8e', 3);
-  drawArrow(ctx, cx(0), cy(0), cx(2), cy(-1), '#1f6b3a', 3);
-  ctx.font = 'bold 12px monospace';
-  ctx.fillStyle = '#1a4f8a'; ctx.textAlign = 'center'; ctx.fillText('a', cx(1.5), cy(0.5) + 16);
-  ctx.fillStyle = '#b85c00'; ctx.fillText('b', cx(3.7) + 10, cy(2));
-  ctx.fillStyle = '#5b2d8e'; ctx.fillText('a+b', cx(2), cy(1.7) - 8);
-  ctx.fillStyle = '#1f6b3a'; ctx.fillText('a−b', cx(1.2), cy(-0.6) + 14);
+  const ok = gleich(o, v);
+  r.className = ok ? 'cr ok' : 'cr err';
+  r.innerHTML = ok ? `✓ Richtig: ${a1Tex(v)}`
+    : gleich(o, [A1_START[0] + v[0], A1_START[1] + v[1]]) ? '✗ Das sind die Koordinaten der Pfeilspitze. Gesucht ist der Weg vom Anfang zur Spitze.'
+    : '✗ Nicht ganz. Zähle die Kästchen vom Anfangspunkt aus: zuerst horizontal (nach links negativ), dann vertikal (nach unten negativ).';
+  mjTypeset([r]);
 }
 
 /* ══ Zahlenwert-Prüfung ══ */
-function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+function chkNum(id, target, tol, einheit, hinweis){
+  // Gilt auch: «k = −6», «−8/3», «75 N», «157,4°»
+  let s = document.getElementById(id).value.replace(/[−–]/g, '-').replace(/[\s'’]/g, '').replace(',', '.');
+  s = s.slice(Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')) + 1);
+  const t = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+(?:\.\d+)?))?(?:N|m|°|grad)?$/i);
+  const v = t ? parseFloat(t[1]) / (t[2] ? parseFloat(t[2]) : 1) : NaN;
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
-  if(!isNaN(v) && Math.abs(v - target) <= tol){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${String(target).replace('-', '−')} ${einheit || ''}`.trim();
+  if(isNaN(v)){
+    r.className = 'cr err'; r.textContent = '✗ Gib eine einzige Zahl ein, zum Beispiel −2.5 oder 5/3.';
+  } else if(Math.abs(v - target) <= tol){
+    const exakt = gl(target, 2) === '=';
+    r.className = 'cr ok';
+    r.textContent = `✓ Richtig: ${exakt ? '' : '≈ '}${(exakt ? String(Number(target.toFixed(2))) : target.toFixed(2)).replace('-', '−')}${einheit === '°' ? '' : ' '}${einheit || ''}`.trim();
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. Komponentenweise rechnen — und beim Betrag an Pythagoras denken.';
+    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. ' + (hinweis || 'Überprüfe deine Rechnung.');
   }
 }
 
@@ -1188,8 +1660,8 @@ function drawPolar() {
   }
 
   if (phi === null) {
-    eqEl.innerHTML = 'Nullvektor — kein Richtungswinkel definiert';
-    hEl.innerHTML = 'Der Nullvektor hat keine Richtung; nur sein Betrag ist definiert (r = 0).';
+    eqEl.innerHTML = 'Nullvektor: kein Richtungswinkel definiert';
+    hEl.innerHTML = 'Der Nullvektor hat keine bestimmte Richtung, nur sein Betrag ist definiert (r = 0).';
     hEl.style.color = 'var(--tinte-2)';
   } else if (tr === null) {
     eqEl.innerHTML = `r ${gl(r, 2)} ${nz(r)};&nbsp;&nbsp; a₁ = 0: der Quotient a₂/a₁ ist <strong>nicht definiert</strong> &nbsp;→&nbsp; φ = <strong>${nz(phi)}°</strong>`;
@@ -1236,11 +1708,11 @@ function drawPolar() {
     ctx.beginPath(); ctx.arc(cx(0), cy(0), 30, 0, -phi * Math.PI / 180, true); ctx.stroke();
     // Vektor
     drawArrow(ctx, cx(0), cy(0), cx(a1), cy(a2), '#1a4f8a', 3);
-    /* Etiketten «φ = …», «Rechner» und «a(…)» weichen aus (Muster wie g5-2b): je Etikett
+    /* Etiketten «φ = …», «Rechner» und «(a₁ | a₂)» weichen aus (Muster wie g5-2b): je Etikett
        Kandidaten, der erste ist die gewohnte Lage. Kosten: Überdeckung mit Quadranten-
        und Achsenzahlen und schon gesetzten Etiketten (schwer), Linien unter dem Text
        (leicht), Verschiebung durchs Klemmen an den Rand, Aufschlag je Schritt. Sonst lief
-       a(…) bei a₁ ≥ 5 rechts aus dem Canvas und lag bei a₁ = −6 auf dem Pfeil, und bei
+       (a₁ | a₂) bei a₁ ≥ 5 rechts aus dem Canvas und lag bei a₁ = −6 auf dem Pfeil, und bei
        a₂ ∈ {0, −1}, a₁ < 0 lagen «φ = …» und «Rechner» übereinander. */
     const belegt = [], linienPkt = [];
     const linie = (p, q, gew) => {
@@ -1313,7 +1785,7 @@ function drawPolar() {
       setze('Rechner', 'bold 10px JetBrains Mono, monospace', '#c8412c', kandR);
     }
 
-    // 3) «a(…)»: rund um die Pfeilspitze, danach seitlich neben dem Pfeil kurz vor der Spitze
+    // 3) Koordinaten der Spitze: rund um die Pfeilspitze, danach seitlich neben dem Pfeil kurz vor der Spitze
     const ring = [[8, -8, 'left'], [-8, -8, 'right'], [8, 16, 'left'], [-8, 16, 'right'], [0, -12, 'center'], [0, 24, 'center'], [12, 4, 'left'], [-12, 4, 'right']];
     const vx = cx(a1) - cx(0), vy = cy(a2) - cy(0), vl = Math.hypot(vx, vy) || 1;
     const neben = [0.8, 0.6].flatMap(f => [1, -1].map(sg => {
@@ -1321,7 +1793,7 @@ function drawPolar() {
       return [cx(0) + f * vx + nx * 12, cy(0) + f * vy + ny * 12 + (ny > 0.3 ? 10 : (ny < -0.3 ? -2 : 4)),
               nx > 0.3 ? 'left' : (nx < -0.3 ? 'right' : 'center')];
     }));
-    setze(`a(${a1} | ${a2})`.replace(/-/g, '−'), 'bold 12px JetBrains Mono, monospace', '#1a4f8a',
+    setze(`(${a1} | ${a2})`.replace(/-/g, '−'), 'bold 12px JetBrains Mono, monospace', '#1a4f8a',
           [...umPunkt(cx(a1), cy(a2), ring, [1]), ...neben, ...umPunkt(cx(a1), cy(a2), ring, [1.8, 2.6])]);
   } else {
     drawDot(ctx, cx, cy, 0, 0, '#1a4f8a', 5);
@@ -1338,7 +1810,7 @@ document.addEventListener('DOMContentLoaded', () => {
   buildA1(); drawA1();
 });
 window.addEventListener('resize', () => {
-  updateFL(); updateAD(); drawPolar(); drawA1(); drawA2Sol();
+  updateFL(); updateAD(); drawPolar(); drawA1();
 });
 </script>
 </body>
