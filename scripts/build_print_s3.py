@@ -4099,31 +4099,43 @@ K_SERIE = (
 #  s3-6  BETRAGSFUNKTIONEN (ERGÄNZUNG TALS)
 # ═══════════════════════════════════════════════════════════════════
 
+L_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
+
+def l_ast(farbe, *punkte):
+    """Streckenzug (Knickkurve) als kurven-Einträge für b_raster, ohne Punkte."""
+    return tuple((farbe, lambda x, p=p, q=q: p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]), p[0], q[0], ())
+                 for p, q in zip(punkte, punkte[1:]))
+
+
 L_HANDOUT = r'''
   <h2>1. Definition</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Betragsfunktion</div>
     <p>\( f : \mathbb{R} \to \mathbb{R}_0^+ \) mit
-    \( f(x) = |x| = \begin{cases} x & x \geq 0 \\ -x & x < 0 \end{cases} \) —
-    <strong>abschnittsweise linear</strong>, Graph ist ein V.</p>
+    \( f(x) = |x| = \begin{cases} x & \text{für } x \geq 0 \\ -x & \text{für } x < 0 \end{cases} \)</p>
+    <p>Sie ist <strong>abschnittsweise linear</strong>, ihr Graph ist ein V.</p>
   </div>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">\(D\) / \(W\)</td><td>\( \mathbb{R} \) / \( \mathbb{R}_0^+ \)</td></tr>
+      <tr><td class="li" style="width:35%">\(D\) und \(W\)</td><td>\( D = \mathbb{R} \), \( W = \mathbb{R}_0^+ \)</td></tr>
       <tr><td class="li">Nullstelle</td><td>\( x_0 = 0 \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td class="li">gerade Funktion (\( |-x| = |x| \)), achsensymmetrisch zur \(y\)-Achse</td></tr>
-      <tr><td class="li">Knickpunkt</td><td>\( (0 \mid 0) \) — Steigungswechsel von \(-1\) auf \(+1\)</td></tr>
+      <tr><td class="li">Symmetrie</td><td class="li">gerade Funktion, denn \( |-x| = |x| \): achsensymmetrisch zur \(y\)-Achse</td></tr>
+      <tr><td class="li">Knickpunkt</td><td>\( (0 \mid 0) \), Steigungswechsel von \(-1\) auf \(+1\)</td></tr>
     </tbody>
   </table>
   <p><em>Hinweis: Teilgebiet 3.6 ist eine Ergänzung des TALS-Lehrmittels und kein
   RLP-2030-Teilgebiet.</em></p>
 
-  <h2>2. Transformationen \( y = a \cdot |x-u| + v \)</h2>
+  <h2>2. Transformationen \( y = a \cdot |x-u| + v \) mit \( a \neq 0 \)</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Knickpunkt</td><td>\( (u \mid v) \) — Rolle des Parabel-Scheitels; Symmetrieachse \( x = u \)</td></tr>
-      <tr><td class="li">Ast-Steigungen</td><td>\( \pm a \) — grosses \(|a|\): spitzes V; \( a < 0 \): Dach (Öffnung unten)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>\( x = u \pm |v/a| \), falls Knick auf der «falschen» Seite der Achse liegt</td></tr>
+      <tr><td class="li" style="width:35%">Knickpunkt</td><td class="li">\( (u \mid v) \), entspricht dem Scheitel der Parabel; Symmetrieachse \( x = u \)</td></tr>
+      <tr><td class="li">Ast-Steigungen</td><td class="li">\( \pm a \); grosses \(|a|\): spitzes V; \( a < 0 \): Dach (Öffnung nach unten)</td></tr>
+      <tr><td class="li">\(y\)-Achsenabschnitt</td><td class="li">\( x = 0 \) einsetzen: \( y = a \cdot |u| + v \)</td></tr>
+      <tr><td class="li">Nullstellen</td><td class="li">\( x = u \pm \left|\tfrac{v}{a}\right| \), wenn der Knick unter (\( a > 0 \)) bzw. über (\( a < 0 \)) der
+      \(x\)-Achse liegt; eine bei \( v = 0 \), sonst keine</td></tr>
+      <tr><td class="li">Gleichung aus dem Graphen</td><td class="li">Knick ablesen, das gibt \(u\) und \(v\). Einen weiteren Punkt einsetzen, das gibt \(a\).</td></tr>
     </tbody>
   </table>
 
@@ -4131,29 +4143,35 @@ L_HANDOUT = r'''
   <div class="block block-def">
     <div class="block-titel">📘 Von \(f\) zu \(|f|\)</div>
     <p>Alle Kurventeile <strong>unterhalb</strong> der \(x\)-Achse an der \(x\)-Achse nach oben
-    spiegeln; Teile oberhalb bleiben. An den <strong>Nullstellen von \(f\)</strong> entstehen Knicke.
-    Beispiele: Gerade → V; Parabel \( x^2 - 4 \) → <strong>W</strong> (Scheitel \( (0 \mid -4) \)
-    wird Buckel \( (0 \mid 4) \)); \( x^2 + 1 \) bleibt unverändert (nie negativ).</p>
+    spiegeln, Teile oberhalb bleiben. Bei Geraden und Parabeln entsteht an jeder Nullstelle mit
+    <strong>Vorzeichenwechsel</strong> ein Knick. Berührt \(f\) die Achse nur, entsteht keiner.</p>
+    <p>Beispiele: Aus einer schrägen Geraden wird ein V. Aus der Parabel \( x^2 - 4 \) wird ein <strong>W</strong>, der Scheitel
+    \( (0 \mid -4) \) wird zum Buckel \( (0 \mid 4) \). \( x^2 + 1 \) bleibt unverändert (nie negativ).</p>
   </div>
 
   <h2>4. Abschnittsweise schreiben</h2>
-  <p>Fallunterscheidung an der Nullstelle des <strong>Arguments</strong>:</p>
-  \[ |2x - 6| = \begin{cases} 2x - 6 & x \geq 3 \\ -2x + 6 & x < 3 \end{cases} \]
-  <p>Der Knick liegt bei \( x = 3 \) (Argument-Nullstelle), nicht bei \(6\)! Es gilt
-  \( |2x-6| = 2\,|x-3| \).</p>
+  <p>Fallunterscheidung an der Nullstelle des <strong>Arguments</strong>. Gedreht wird dort, wo das Argument negativ ist:</p>
+  \[ |2x - 6| = \begin{cases} 2x - 6 & \text{für } x \geq 3 \\ -2x + 6 & \text{für } x < 3 \end{cases} \]
+  <p>Der Knick liegt bei \( x = 3 \), nicht bei \(6\). Es gilt \( |2x-6| = 2\,|x-3| \).</p>
 
-  <h2>5. Gleichungen und Ungleichungen grafisch</h2>
-  <p>\( |T(x)| = c \): Schnittstellen der Betragskurve mit der Horizontalen \( y = c \) — die
-  <strong>Skizze verrät die Lösungsanzahl</strong> (z.B. hat \( |x^2-4| = 3 \) <em>vier</em>
-  Lösungen: \( \pm 1, \pm\sqrt{7} \)). Ungleichungen: oberhalb/unterhalb ablesen
-  (\( |x+1| > 2 \Rightarrow x < -3 \vee x > 1 \)).</p>
+  <h2>5. Gleichungen und Ungleichungen</h2>
+  <p>\( |T(x)| = c \): Schnittstellen der Betragskurve mit der Horizontalen \( y = c \). Die
+  <strong>Skizze verrät die Anzahl der Lösungen</strong>. Zum Beispiel hat \( |x^2-4| = 3 \) <em>vier</em>
+  Lösungen: \( \pm 1 \) und \( \pm\sqrt{7} \).</p>
+  <p>Ungleichungen: oberhalb oder unterhalb ablesen. \( |x+1| > 2 \) gilt für \( x < -3 \) oder \( x > 1 \).</p>
+  <p><strong>V und Gerade:</strong> Für jeden Ast eine lineare Gleichung lösen und prüfen, ob das Ergebnis im Bereich
+  dieses Astes liegt. Sonst gibt es dort keinen Schnittpunkt.</p>
+
+  <h2>6. Summe zweier Beträge</h2>
+  <p>\( y = |x - a| + |x - b| \) ist die Summe der Abstände zu \(a\) und \(b\). Zwischen \(a\) und \(b\) ist sie konstant
+  \( |a - b| \), das ist ihr kleinster Wert («Wanne»). Aussen haben die Äste die Steigungen \( \pm 2 \).</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Das V von \( a|x-u|+v \) hat seinen <strong>Knick bei \( (u \mid v) \)</strong> und
-    Ast-Steigungen \( \pm a \). Für beliebige \(f\) gilt das <strong>Umklapp-Prinzip</strong>
-    mit Knicken an den Nullstellen. Betragsstriche verschwinden per Fallunterscheidung —
-    und die Skizze zählt die Lösungen, bevor gerechnet wird.</p>
+    <p>Das V von \( a|x-u|+v \) hat seinen <strong>Knick bei \( (u \mid v) \)</strong> und die
+    Ast-Steigungen \( \pm a \). Für \( |f(x)| \) gilt das <strong>Umklapp-Prinzip</strong>.
+    Betragsstriche verschwinden mit einer Fallunterscheidung, und die Skizze zeigt die Anzahl der Lösungen,
+    bevor gerechnet wird.</p>
   </div>
 '''
 
@@ -4161,9 +4179,9 @@ L_FORMELAUSZUG = r'''
   <h2>1. Betragsfunktion</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Definition</td><td>\( |x| = \begin{cases} x & x \geq 0 \\ -x & x < 0 \end{cases} \)</td></tr>
-      <tr><td class="li">\(D\) / \(W\)</td><td>\( \mathbb{R} \) / \( \mathbb{R}_0^+ \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td class="li">gerade Funktion — achsensymmetrisch zur \(y\)-Achse</td></tr>
+      <tr><td class="li" style="width:35%">Definition</td><td>\( |x| = \begin{cases} x & \text{für } x \geq 0 \\ -x & \text{für } x < 0 \end{cases} \)</td></tr>
+      <tr><td class="li">\(D\) und \(W\)</td><td>\( D = \mathbb{R} \), \( W = \mathbb{R}_0^+ \)</td></tr>
+      <tr><td class="li">Symmetrie</td><td class="li">gerade Funktion, achsensymmetrisch zur \(y\)-Achse</td></tr>
       <tr><td class="li">Knick</td><td>\( (0 \mid 0) \), Steigungen \( \pm 1 \)</td></tr>
     </tbody>
   </table>
@@ -4171,11 +4189,12 @@ L_FORMELAUSZUG = r'''
   <h2>2. Transformierte Form</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Gleichung</td><td>\( y = a \cdot |x - u| + v \)</td></tr>
+      <tr><td class="li" style="width:35%">Gleichung</td><td>\( y = a \cdot |x - u| + v \), \( a \neq 0 \)</td></tr>
       <tr><td class="li">Knickpunkt</td><td>\( (u \mid v) \), Symmetrieachse \( x = u \)</td></tr>
       <tr><td class="li">Ast-Steigungen</td><td>\( \pm a \); \( a < 0 \): Öffnung nach unten</td></tr>
-      <tr><td class="li">Nullstellen (falls vorhanden)</td><td>\( a|x-u| + v = 0 \Rightarrow x = u \pm \left|\tfrac{v}{a}\right| \)</td></tr>
-      <tr><td class="li">Betrag einer Geraden</td><td>\( |mx + b| \): Knick bei \( x = -\tfrac{b}{m} \), Steigungen \( \pm|m| \)</td></tr>
+      <tr><td class="li">Nullstellen (falls \( \tfrac{v}{a} \leq 0 \))</td><td>\( a|x-u| + v = 0 \Rightarrow x = u \pm \left|\tfrac{v}{a}\right| \)</td></tr>
+      <tr><td class="li">\(y\)-Achsenabschnitt</td><td>\( a \cdot |u| + v \)</td></tr>
+      <tr><td class="li">Betrag einer Geraden (\( m \neq 0 \))</td><td>\( |mx + b| \): Knick bei \( x = -\tfrac{b}{m} \), Steigungen \( \pm|m| \)</td></tr>
     </tbody>
   </table>
 
@@ -4183,9 +4202,9 @@ L_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">\( y = |f(x)| \)</td><td class="li">negative Teile von \(f\) an der \(x\)-Achse hochspiegeln</td></tr>
-      <tr><td class="li">Knicke</td><td class="li">an den Nullstellen von \(f\)</td></tr>
-      <tr><td class="li">Parabel mit 2 Nullstellen</td><td class="li">W-Form; geklappter Scheitel wird lokaler Hochpunkt</td></tr>
-      <tr><td class="li">\( f > 0 \) überall</td><td>\( |f| = f \) — nichts zu klappen</td></tr>
+      <tr><td class="li">Knicke (Gerade, Parabel)</td><td class="li">an den Nullstellen von \(f\) mit Vorzeichenwechsel</td></tr>
+      <tr><td class="li">Parabel mit 2 Nullstellen</td><td class="li">W-Form; der Scheitel wird lokaler Hochpunkt</td></tr>
+      <tr><td class="li">\( f(x) \geq 0 \) überall</td><td>\( |f| = f \), nichts zu klappen</td></tr>
     </tbody>
   </table>
 
@@ -4193,23 +4212,33 @@ L_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Grenze</td><td class="li">Nullstelle des Arguments</td></tr>
-      <tr><td class="li">Beispiel</td><td>\( |2x-6| = \begin{cases} 2x-6 & x \geq 3 \\ -2x+6 & x < 3 \end{cases} \)</td></tr>
+      <tr><td class="li">Beispiel</td><td>\( |2x-6| = \begin{cases} 2x-6 & \text{für } x \geq 3 \\ -2x+6 & \text{für } x < 3 \end{cases} \)</td></tr>
       <tr><td class="li">Faktor herausziehen</td><td>\( |2x - 6| = 2\,|x - 3| \)</td></tr>
+      <tr><td class="li">Summe zweier Beträge</td><td>\( |x - a| + |x - b| = |a - b| \) zwischen \(a\) und \(b\)</td></tr>
     </tbody>
   </table>
 
   <h2>5. Gleichungen / Ungleichungen (vgl. 2.2c)</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">\( |T(x)| = c > 0 \)</td><td>\( T(x) = \pm c \); grafisch: Schnitt mit \( y = c \)</td></tr>
-      <tr><td class="li">\( |x - m| \leq r \)</td><td>\( [m - r;\ m + r] \)</td></tr>
-      <tr><td class="li">\( |x - m| > r \)</td><td>\( x < m-r \ \vee\ x > m+r \)</td></tr>
+      <tr><td class="li" style="width:35%">\( |T(x)| = c \) mit \( c > 0 \)</td><td>\( T(x) = \pm c \); grafisch: Schnitt mit \( y = c \)</td></tr>
+      <tr><td class="li">\( |x - m| \leq r \) (\( r \geq 0 \))</td><td>\( [m - r;\ m + r] \)</td></tr>
+      <tr><td class="li">\( |x - m| > r \) (\( r \geq 0 \))</td><td>\( x < m-r \ \vee\ x > m+r \)</td></tr>
+      <tr><td class="li">V und Gerade</td><td class="li">je Ast eine Gleichung, Ergebnis am Bereich des Astes prüfen</td></tr>
     </tbody>
   </table>
 '''
 
+L_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>12 Aufgaben, in jeder Gruppe ansteigend. Bearbeite alle in einem Zug, ohne in die Lösungen zu schauen. Diese
+    beginnen auf einer neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung Promath, kein Taschenrechner.
+    <strong>Zeitvorgabe:</strong> ca. 60 Minuten.</p>
+  </div>
+'''
+
 L_TDS = (
-    A_TDS_INTRO
+    L_TDS_INTRO
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
     + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
     <div class="lueckentext">
@@ -4217,138 +4246,175 @@ L_TDS = (
       ihr Graph ist ein V mit <span class="lueck"></span>punkt bei \( (0 \mid 0) \)<br>
       und den Ast-Steigungen <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Werte berechnen', 1, r'''    <p>Berechne: (a) \( f(-4) \) für \( f(x) = |x| \) &nbsp;&nbsp;
-    (b) \( g(1) \) für \( g(x) = |2x - 6| \) &nbsp;&nbsp; (c) \( h(0) \) für \( h(x) = |x - 3| + 2 \)</p>
-''' + LINS)
-    + aufg(3, 'Eigenschaften', 1, r'''    <p>Gib für \( y = |x| \) an: Definitionsmenge, Wertemenge, Symmetrie.</p>
+    + aufg(2, 'Werte berechnen', 1, r'''    <p>Berechne: (a) \( f(-7) \) für \( f(x) = |x| \) &nbsp;&nbsp;
+    (b) \( g(3) \) für \( g(x) = |4 - 3x| \) &nbsp;&nbsp; (c) \( h(-2) \) für \( h(x) = -|x - 1| + 5 \)</p>
+''' + LINS4)
+    + aufg(3, 'Eigenschaften', 1, r'''    <p>Gib für \( y = -|x| + 2 \) die Definitionsmenge, die Wertemenge und die Symmetrie an.</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Transformationen</div>\n'
-    + aufg(4, 'Knickpunkt ablesen', 1, r'''    <p>Wo liegt der Knickpunkt? (a) \( y = |x - 5| \) &nbsp;&nbsp;
-    (b) \( y = |x + 2| - 3 \) &nbsp;&nbsp; (c) \( y = 2|x| + 1 \)</p>
+    + aufg(4, 'Knickpunkt ablesen', 1, r'''    <p>Gib den Knickpunkt an und entscheide, ob der Graph ein V oder ein Dach ist:</p>
+    <p>(a) \( y = |x + 7| \) &nbsp;&nbsp; (b) \( y = -|x - 4| + 6 \) &nbsp;&nbsp; (c) \( y = 3|x| - 5 \)</p>
 ''' + LINS)
-    + aufg(5, 'Gleichung aufstellen', 2, r'''    <p>Gib die Gleichung der V-Kurve mit Knick \( (3 \mid -2) \) und Ast-Steigungen \( \pm 1 \) an
-    und berechne ihre Nullstellen.</p>
-''' + LINS)
-    + aufg(6, 'Knick an der richtigen Stelle', 2, r'''    <p>Wo knickt der Graph von \( y = |3x + 9| \)? Schreibe die Funktion in der Form
+    + aufg(5, 'Vom Graphen zur Gleichung', 2, r'''    <p>Bestimme die Gleichung der abgebildeten Kurve und berechne ihre Nullstellen. Die markierten Punkte haben
+    ganzzahlige Koordinaten.</p>
+''' + b_raster(-3, 7, 1, -4, 2, 1, 'V-Kurve mit Knick bei (2 | −3) durch den Punkt (6 | −1)', breite=75,
+               kurven=l_ast('#1a4f8a', (-2.4, -0.8), (2, -3)) + (('#1a4f8a', lambda x: 0.5 * x - 4, 2, 6.4, (2, 6)),)) + k_linien(5))
+    + aufg(6, 'Knick an der richtigen Stelle', 2, r'''    <p>Wo knickt der Graph von \( y = |10 - 4x| \)? Schreibe die Funktion in der Form
     \( a|x - u| \).</p>
-''' + LINS)
+''' + LINS4)
     + '  <div class="gruppe-titel">Umklapp-Prinzip</div>\n'
-    + aufg(7, 'Gerade umklappen', 2, r'''    <p>Skizziere \( y = |x - 2| \), ausgehend von der Geraden \( y = x - 2 \). Wo entsteht
-    der Knick?</p>
-''' + LINS)
-    + aufg(8, 'Parabel umklappen', 2, r'''    <p>Skizziere \( y = |x^2 - 4| \). Welche Form entsteht, und wohin klappt der Scheitel?</p>
-''' + LINS)
-    + aufg(9, 'Nichts zu klappen?', 2, r'''    <p>Warum gilt \( |x^2 + 1| = x^2 + 1 \) für alle \(x\)?</p>
-''' + LINS)
+    + aufg(7, 'Gerade umklappen', 2, r'''    <p>Zeichne die Gerade \( y = \tfrac{1}{2}x - 1.5 \) gestrichelt und \( y = \left|\tfrac{1}{2}x - 1.5\right| \) ausgezogen.
+    Wo entsteht der Knick, und welche Steigungen haben die Äste?</p>
+''' + b_raster(-3, 8, 1, -3, 4, 1, 'Leeres Raster, x von −3 bis 8, y von −3 bis 4', breite=78) + LINS)
+    + aufg(8, 'Parabel umklappen', 2, r'''    <p>Zeichne \( y = |x^2 - 6x + 5| \). Bestimme dazu die Nullstellen und den Scheitel der Parabel
+    \( y = x^2 - 6x + 5 \). Gib die Knicke und den lokalen Hochpunkt an.</p>
+''' + b_raster(-2, 8, 1, -5, 6, 1, 'Leeres Raster, x von −2 bis 8, y von −5 bis 6', breite=72) + LINS4)
+    + aufg(9, 'Nichts zu klappen?', 2, r'''    <p>Bei welchen dieser Funktionen gilt \( |f(x)| = f(x) \) für alle \(x\)? Begründe.</p>
+    <p>(a) \( f(x) = x^2 - 4x + 5 \) &nbsp;&nbsp; (b) \( f(x) = x^2 - 4x + 3 \) &nbsp;&nbsp; (c) \( f(x) = (x - 2)^2 \)</p>
+''' + k_linien(5))
     + '  <div class="gruppe-titel">Abschnittsweise und Gleichungen</div>\n'
-    + aufg(10, 'Abschnittsweise schreiben', 3, r'''    <p>Schreibe \( y = |2x - 6| \) ohne Betragsstriche (zwei Abschnitte mit Bedingung).</p>
-''' + LINS)
-    + aufg(11, 'Gleichung grafisch', 3, r'''    <p>Wie viele Lösungen hat \( |x^2 - 4| = 3 \)? Skizziere und berechne alle.</p>
-''' + LINS)
-    + aufg(12, 'Ungleichung', 3, r'''    <p>Löse \( |x + 1| > 2 \) grafisch und algebraisch.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>linear</strong> · <strong>Knick</strong>punkt · <strong>\( \pm 1 \)</strong>.</p>''')
-    + loes(2, r'''    <p>(a) \( 4 \) · (b) \( |{-4}| = 4 \) · (c) \( |-3| + 2 = 5 \).</p>''')
-    + loes(3, r'''    <p>\( D = \mathbb{R} \), \( W = \mathbb{R}_0^+ \); gerade Funktion —
-    achsensymmetrisch zur \(y\)-Achse.</p>''')
-    + loes(4, r'''    <p>(a) \( (5 \mid 0) \) · (b) \( (-2 \mid -3) \) · (c) \( (0 \mid 1) \).</p>''')
-    + loes(5, r'''    <p>\( y = |x - 3| - 2 \); Nullstellen: \( |x-3| = 2 \Rightarrow x = 1 \) und \( x = 5 \).</p>''')
-    + loes(6, r'''    <p>Argument null: \( 3x + 9 = 0 \Rightarrow x = -3 \) — Knick bei \( (-3 \mid 0) \);
-    \( |3x + 9| = 3\,|x + 3| \).</p>''')
-    + loes(7, r'''    <p>Der Teil der Geraden links von \( x = 2 \) (dort negativ) wird hochgeklappt —
-    Knick an der Nullstelle \( (2 \mid 0) \), V mit Steigungen \( \pm 1 \).</p>''')
-    + loes(8, r'''    <p>Ein <strong>W</strong>: Der Parabelbogen zwischen den Nullstellen \( \pm 2 \) klappt
-    nach oben; der Scheitel \( (0 \mid -4) \) wird zum Buckel \( (0 \mid 4) \).</p>''')
-    + loes(9, r'''    <p>\( x^2 + 1 \geq 1 > 0 \) — die Funktion hat keine negativen Werte, der Betrag
-    ändert nichts.</p>''')
-    + loes(10, r'''    <p>\( |2x-6| = \begin{cases} 2x-6 & x \geq 3 \\ -2x+6 & x < 3 \end{cases} \) —
-    Grenze an der Argument-Nullstelle \( x = 3 \).</p>''')
-    + loes(11, r'''    <p>Vier (Skizze: Horizontale \( y = 3 \) schneidet das W viermal):
-    \( x^2 - 4 = 3 \Rightarrow x = \pm\sqrt{7} \) und \( x^2 - 4 = -3 \Rightarrow x = \pm 1 \).</p>''')
-    + loes(12, r'''    <p>Schnittstellen \( x + 1 = \pm 2 \Rightarrow x = -3, 1 \); das V liegt aussen
-    oberhalb: \( L = \{x \mid x < -3 \ \vee\ x > 1\} \).</p>''')
+    + aufg(10, 'Abschnittsweise schreiben', 2, r'''    <p>Schreibe \( y = |9 - 3x| + 1 \) ohne Betragsstriche (zwei Abschnitte mit Bedingung) und kontrolliere mit
+    \( x = 4 \).</p>
+''' + k_linien(5))
+    + aufg(11, 'Betragsgleichung', 3, r'''    <p>(a) Löse \( |x^2 - 10| = 6 \).</p>
+    <p>(b) Für welchen Wert \(c\) hat \( |x^2 - 10| = c \) genau drei Lösungen? Begründe mit einer Skizze.</p>
+''' + k_linien(7))
+    + aufg(12, 'V und Gerade', 3, r'''    <p>Löse \( |x + 2| < \tfrac{1}{2}x + 4 \) rechnerisch und kontrolliere mit einer Zeichnung.</p>
+''' + b_raster(-7, 6, 1, -1, 8, 1, 'Leeres Raster, x von −7 bis 6, y von −1 bis 8', breite=80) + k_linien(6))
+    + L_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p>linear; <strong>Knick</strong>punkt; \( \pm 1 \) (links \(-1\), rechts \(+1\)).</p>''')
+    + loes(2, r'''    <p>(a) \( 7 \); (b) \( |4 - 9| = |{-5}| = 5 \); (c) \( -|{-3}| + 5 = -3 + 5 = 2 \).</p>''')
+    + loes(3, r'''    <p>\( D = \mathbb{R} \), \( W = \left]-\infty;\ 2\right] \) (der Knick \( (0 \mid 2) \) ist der höchste Punkt). Gerade Funktion,
+    also achsensymmetrisch zur \(y\)-Achse.</p>''')
+    + loes(4, r'''    <p>(a) \( (-7 \mid 0) \), V; (b) \( (4 \mid 6) \), Dach; (c) \( (0 \mid -5) \), V.</p>''')
+    + loes(5, r'''    <p>Knick \( (2 \mid -3) \), also \( y = a|x - 2| - 3 \). Punkt \( (6 \mid -1) \) einsetzen:
+    \( -1 = 4a - 3 \Rightarrow a = \tfrac{1}{2} \). Gleichung: \( y = \tfrac{1}{2}|x - 2| - 3 \).</p>
+    <p>Nullstellen: \( \tfrac{1}{2}|x - 2| = 3 \Rightarrow |x - 2| = 6 \Rightarrow x = -4 \) und \( x = 8 \).</p>''')
+    + loes(6, r'''    <p>Argument null setzen: \( 10 - 4x = 0 \Rightarrow x = 2.5 \). Der Knick liegt bei \( (2.5 \mid 0) \).</p>
+    <p>\( |10 - 4x| = |{-4}| \cdot |x - 2.5| = 4\,|x - 2.5| \).</p>''')
+    + loes(7, r'''    <p>Nullstelle der Geraden: \( x = 3 \). Der Teil links davon ist negativ und klappt nach oben. Knick \( (3 \mid 0) \),
+    Steigungen \( -\tfrac{1}{2} \) und \( +\tfrac{1}{2} \).</p>
+''' + b_raster(-3, 8, 1, -3, 4, 1, 'Lösung: V mit Knick (3 | 0), grau die Gerade', breite=62,
+               kurven=l_ast('#9ca3af', (-3, -3), (3, 0)) + l_ast('#5b2d8e', (-3, 3), (3, 0), (8, 2.5))))
+    + loes(8, r'''    <p>\( x^2 - 6x + 5 = (x - 1)(x - 5) \), Nullstellen \(1\) und \(5\), Scheitel \( (3 \mid -4) \). Der Bogen dazwischen
+    klappt nach oben, es entsteht ein W: Knicke \( (1 \mid 0) \) und \( (5 \mid 0) \), lokaler Hochpunkt \( (3 \mid 4) \).</p>
+''' + b_raster(-2, 8, 1, -5, 6, 1, 'Lösung: W-Kurve mit Knicken bei 1 und 5 und Hochpunkt (3 | 4), grau der umgeklappte Bogen', breite=52,
+               kurven=(('#9ca3af', lambda x: x * x - 6 * x + 5, 1, 5, ()),
+                       ('#5b2d8e', lambda x: x * x - 6 * x + 5, -0.16, 1, ()),
+                       ('#5b2d8e', lambda x: -x * x + 6 * x - 5, 1, 5, (3,)),
+                       ('#5b2d8e', lambda x: x * x - 6 * x + 5, 5, 6.16, ()))))
+    + loes(9, r'''    <p>(a) Ja: \( x^2 - 4x + 5 = (x - 2)^2 + 1 \geq 1 \), nie negativ.</p>
+    <p>(b) Nein: \( x^2 - 4x + 3 = (x - 1)(x - 3) \) ist zwischen \(1\) und \(3\) negativ, zum Beispiel \( f(2) = -1 \).</p>
+    <p>(c) Ja: Ein Quadrat ist nie negativ. Die Parabel berührt die \(x\)-Achse nur.</p>''')
+    + loes(10, r'''    <p>Grenze: \( 9 - 3x = 0 \Rightarrow x = 3 \). Links davon ist das Argument positiv, rechts negativ:</p>
+    \[ y = \begin{cases} 9 - 3x + 1 = 10 - 3x & \text{für } x \leq 3 \\ -9 + 3x + 1 = 3x - 8 & \text{für } x > 3 \end{cases} \]
+    <p>Kontrolle mit \( x = 4 \): \( |9 - 12| + 1 = 4 \) und \( 3 \cdot 4 - 8 = 4 \) ✓</p>''')
+    + loes(11, r'''    <p>(a) \( x^2 - 10 = 6 \Rightarrow x = \pm 4 \) und \( x^2 - 10 = -6 \Rightarrow x = \pm 2 \):
+    \( L = \{-4;\ {-2};\ 2;\ 4\} \).</p>
+    <p>(b) \( c = 10 \). Der Scheitel \( (0 \mid -10) \) klappt nach \( (0 \mid 10) \). Auf dieser Höhe berührt die Horizontale den
+    Buckel des W und schneidet die beiden äusseren Äste.</p>''')
+    + loes(12, r'''    <p>Rechter Ast (\( x \geq -2 \)): \( x + 2 = \tfrac{1}{2}x + 4 \Rightarrow x = 4 \) ✓.
+    Linker Ast (\( x < -2 \)): \( -x - 2 = \tfrac{1}{2}x + 4 \Rightarrow x = -4 \) ✓.</p>
+    <p>Dazwischen liegt das V unter der Geraden: \( L = \left]-4;\ 4\right[ \).</p>
+''' + b_raster(-7, 6, 1, -1, 8, 1, 'Lösung: V mit Knick (−2 | 0) und Gerade, Schnittpunkte (−4 | 2) und (4 | 6)', breite=62,
+               kurven=l_ast('#5b2d8e', (-7, 5), (-2, 0), (6, 8)) + (('#b85c00', lambda x: 0.5 * x + 4, -7, 6, (-4, 4)),)))
 )
 
 L_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben aus Technik und Alltag, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Immer zuerst skizzieren —
-    das V bzw. W zeigt Lösungsanzahl und Lage.</p>
+    <p>Fünf Anwendungsaufgaben aus Technik und Alltag und eine Denkaufgabe, nach zunehmendem Schwierigkeitsgrad
+    geordnet. Die Musterlösungen beginnen auf einer neuen Seite am Ende. Immer zuerst skizzieren:
+    Das V bzw. W zeigt Anzahl und Lage der Lösungen.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Verkehr</td><td>Abstand zum Bahnhof</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Fertigung</td><td>Kosten der Abweichung</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Elektrotechnik</td><td>Spannungstoleranz</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Logistik</td><td>Der beste Standort</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Maschinenbau</td><td>Materialabtrag</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Mathematik</td><td>Lösungsanzahl am W</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Elektrotechnik</td><td>USB-Spannung</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">2</td><td>Verkehr</td><td>Werkhöfe an der Autobahn</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Bau</td><td>Festzelt</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Logistik</td><td>Standort für das Lager</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Tiefbau</td><td>Gelände ausebnen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Mathematik</td><td>Gerade trifft V</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Abstand zum Bahnhof', 2, r'''    <p>Auf einer geraden Strasse liegt der Bahnhof bei km \(6\); der Abstand einer Position
-    \(x\) ist \( a(x) = |x - 6| \).</p>
-    <p>(a) Skizziere \(a(x)\) für \( 0 \leq x \leq 12 \) und beschrifte den Knick.</p>
-    <p>(b) Berechne \( a(2) \) und \( a(9) \).</p>
-    <p>(c) Welche Positionen haben Abstand \(4\) km? (Gleichung und Skizze.)</p>
-''' + LINS4, tag='Verkehr')
-    + aufg(2, 'Kosten der Abweichung', 2, r'''    <p>Eine Abfüllanlage (Soll \(500\) ml) verursacht Abweichungskosten
-    \( K(x) = 0.5 \cdot |x - 500| \) (Rappen pro Flasche).</p>
-    <p>(a) Deute den Knickpunkt der Kostenfunktion.</p>
-    <p>(b) Berechne \( K(508) \).</p>
-    <p>(c) Für welche Füllmengen bleiben die Kosten unter \(3\) Rappen?</p>
-''' + LINS4, tag='Fertigung')
-    + aufg(3, 'Spannungstoleranz', 2, r'''    <p>Ein Netzteil soll \(12\) V liefern; zulässig ist \( |U - 12| \leq 0.5 \) V.</p>
-    <p>(a) Skizziere die Abweichungsfunktion \( f(U) = |U - 12| \) samt Toleranzgrenze.</p>
-    <p>(b) Gib den zulässigen Bereich als Intervall an.</p>
-    <p>(c) Ist \( U = 12.6 \) V zulässig?</p>
-''' + LINS4, tag='Elektrotechnik')
-    + aufg(4, 'Der beste Standort', 3, r'''    <p>Ari wohnt bei km \(2\), Bea bei km \(8\); der Gesamtweg zu einem Treffpunkt \(x\) ist
-    \( d(x) = |x - 2| + |x - 8| \).</p>
-    <p>(a) Berechne \( d(0) \), \( d(5) \), \( d(10) \).</p>
-    <p>(b) Schreibe \( d(x) \) abschnittsweise (drei Abschnitte).</p>
-    <p>(c) Wo ist der Gesamtweg minimal? Begründe mit der abschnittsweisen Form.</p>
-''' + LINS4, tag='Logistik')
-    + aufg(5, 'Materialabtrag', 3, r'''    <p>Ein Werkstückprofil weicht um \( f(x) = x^2 - 4 \) (mm) vom Soll ab; die Fräse trägt
-    \( A(x) = |x^2 - 4| \) ab (\( -3 \leq x \leq 3 \), \(x\) in cm).</p>
-    <p>(a) Skizziere \( A(x) \) — welche Form entsteht?</p>
-    <p>(b) Berechne den Abtrag bei \( x = 1 \) und \( x = 3 \).</p>
-    <p>(c) Wo ist nichts abzutragen, und wo ist der Abtrag im Innenbereich maximal?</p>
-''' + LINS4, tag='Maschinenbau')
-    + aufg(6, 'Lösungsanzahl am W', 3, r'''    <p>Betrachte die Gleichung \( |x^2 - 4| = c \) mit dem Parameter \( c \geq 0 \).</p>
-    <p>(a) Skizziere \( y = |x^2 - 4| \) und verschiedene Horizontalen \( y = c \).</p>
-    <p>(b) Für welche \(c\) gibt es vier, drei bzw. zwei Lösungen?</p>
-    <p>(c) Berechne alle Lösungen für \( c = 3 \).</p>
-''' + LINS4, tag='Mathematik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) V mit Knick \( (6 \mid 0) \), Steigungen \( \pm 1 \).</p>
-    <p>(b) \( a(2) = 4 \) km, \( a(9) = 3 \) km.</p>
-    <p>(c) \( |x - 6| = 4 \Rightarrow x = 2 \) oder \( x = 10 \) — symmetrisch um den Bahnhof.</p>''')
-    + loes(2, r'''    <p>(a) Knick \( (500 \mid 0) \): exakte Füllmenge kostet nichts, jede Abweichung
-    symmetrisch mehr.</p>
-    <p>(b) \( K(508) = 0.5 \cdot 8 = 4 \) Rappen.</p>
-    <p>(c) \( 0.5|x-500| < 3 \Rightarrow |x-500| < 6 \Rightarrow 494 < x < 506 \) ml.</p>''')
-    + loes(3, r'''    <p>(a) V mit Knick \( (12 \mid 0) \), Toleranzgrenze als Horizontale \( y = 0.5 \).</p>
-    <p>(b) \( [11.5;\ 12.5] \) V.</p>
-    <p>(c) \( |12.6 - 12| = 0.6 > 0.5 \) — nicht zulässig.</p>''')
-    + loes(4, r'''    <p>(a) \( d(0) = 10 \), \( d(5) = 6 \), \( d(10) = 10 \) km.</p>
-    <p>(b) \( x < 2 \): \( -2x + 10 \); \( 2 \leq x \leq 8 \): \( 6 \); \( x > 8 \): \( 2x - 10 \).</p>
-    <p>(c) Im mittleren Abschnitt ist \(d\) konstant \(6\) — <strong>jeder</strong> Punkt
-    zwischen den Wohnorten ist optimal («Wanne mit flachem Boden»).</p>''')
-    + loes(5, r'''    <p>(a) Ein <strong>W</strong> — die Parabel zwischen \( \pm 2 \) hochgeklappt.</p>
-    <p>(b) \( A(1) = 3 \) mm, \( A(3) = 5 \) mm.</p>
-    <p>(c) Nichts bei \( x = \pm 2 \) (Nullstellen); im Innenbereich maximal beim geklappten
-    Scheitel: \( A(0) = 4 \) mm.</p>''')
-    + loes(6, r'''    <p>(b) Vier Lösungen für \( 0 < c < 4 \), drei für \( c = 4 \) (Berührung am Buckel),
-    zwei für \( c > 4 \) oder \( c = 0 \).</p>
-    <p>(c) \( x^2 - 4 = \pm 3 \Rightarrow x = \pm\sqrt{7} \approx \pm 2.65 \) und
-    \( x = \pm 1 \).</p>''')
+    + aufg(1, 'USB-Spannung', 1, r'''    <p>Ein USB-Ladegerät soll \(5\) V liefern. Zulässig ist eine Abweichung von höchstens \(5\,\%\) des Sollwerts.</p>
+    <p>(a) Schreibe die Abweichung \( f(U) \) in Volt als Betragsfunktion der Spannung \(U\).</p>
+    <p>(b) Berechne die zulässigen Spannungen und gib sie als Intervall an.</p>
+    <p>(c) Gemessen werden \(4.83\) V. Ist das zulässig? Wie viele Prozent beträgt die Abweichung?</p>
+''' + k_linien(6), tag='Elektrotechnik')
+    + aufg(2, 'Werkhöfe an der Autobahn', 2, r'''    <p>An einer Autobahn liegt Werkhof A bei km \(14\) und Werkhof B bei km \(32\). Eine Panne passiert bei km \(x\).</p>
+    <p>(a) Gib die Fahrstrecken \( a(x) \) und \( b(x) \) von den beiden Werkhöfen zur Panne an und zeichne beide Graphen.</p>
+    <p>(b) Wie weit ist es von Werkhof A zu einer Panne bei km \(3.5\)?</p>
+    <p>(c) Welchen Abschnitt der Autobahn erreicht Werkhof A mit höchstens \(9\) km Fahrt?</p>
+    <p>(d) Für welche Pannenorte ist Werkhof A näher als Werkhof B?</p>
+''' + b_raster(0, 40, 2, 0, 20, 2, 'Leeres Raster, x von 0 bis 40 km, Strecke von 0 bis 20 km', xl='x [km]', yl='[km]', jx=2, jy=2, breite=110) + k_linien(6), tag='Verkehr')
+    + aufg(3, 'Festzelt', 2, r'''    <p>Ein Festzelt ist \(12\) m breit. Die Seitenwände sind \(2.5\) m hoch, der First in der Mitte liegt auf \(4.9\) m Höhe.
+    Der Ursprung liegt am Boden genau unter dem First.</p>
+    <p>(a) Skizziere den Querschnitt und beschreibe das Dach mit \( h(x) = a \cdot |x| + v \) für \( -6 \leq x \leq 6 \).</p>
+    <p>(b) Wie hoch ist das Zelt \(1.5\) m neben der Seitenwand?</p>
+    <p>(c) Eine rechteckige Bühnenwand ist \(3.7\) m hoch. Wie breit darf sie höchstens sein, wenn sie in der Mitte steht?</p>
+''' + k_linien(12), tag='Bau')
+    + aufg(4, 'Standort für das Lager', 3, r'''    <p>An einer geraden Strasse liegen zwei Baustellen: A bei km \(3\) und B bei km \(15\). Vom Lager bei km \(x\) fährt man pro Tag
+    zweimal zu A und einmal zu B. Die Summe dieser Anfahrten ist \( w(x) = 2 \cdot |x - 3| + |x - 15| \) (in km).</p>
+    <p>(a) Berechne \( w(0) \), \( w(9) \) und \( w(20) \).</p>
+    <p>(b) Schreibe \( w(x) \) abschnittsweise ohne Betragsstriche (drei Abschnitte).</p>
+    <p>(c) Wo ist die Summe am kleinsten, und wie gross ist sie dort? Begründe mit den Steigungen.</p>
+    <p>(d) Für welche Standorte ist die Summe höchstens \(18\) km?</p>
+''' + k_linien(12), tag='Logistik')
+    + aufg(5, 'Gelände ausebnen', 3, r'''    <p>Ein \(12\) m langer Geländestreifen soll auf ein Sollniveau gebracht werden. Das Gelände liegt an der Stelle \(x\) (in m) um
+    \( f(x) = 0.05x^2 - 0.6x + 1 \) Meter über dem Sollniveau. Wo \( f(x) \) positiv ist, wird Erde abgetragen, wo \( f(x) \) negativ ist,
+    wird aufgefüllt. Die Dicke der bewegten Erdschicht ist \( s(x) = |f(x)| \).</p>
+    <p>(a) Bestimme die Nullstellen und den Scheitel von \(f\) und zeichne \( s(x) \) für \( 0 \leq x \leq 12 \).</p>
+    <p>(b) In welchem Bereich wird aufgefüllt, und wie dick ist die Schicht dort höchstens?</p>
+    <p>(c) Wo wird die Schicht beim Auffüllen dicker als \(0.6\) m?</p>
+''' + b_raster(0, 13, 1, -1, 1.2, 0.2, 'Leeres Raster, x von 0 bis 13 m, Höhe von −1 bis 1.2 m', xl='x [m]', yl='[m]', jy=2, breite=95) + k_linien(8), tag='Tiefbau')
+    + aufg(6, 'Gerade trifft V', 3, r'''    <p>Gegeben ist \( f(x) = |x - 4| + 2 \).</p>
+    <p>(a) Zeichne den Graphen und die Gerade \( y = \tfrac{1}{2}x + 3 \). Berechne die Schnittpunkte.</p>
+    <p>(b) Die Gerade wird parallel verschoben: \( y = \tfrac{1}{2}x + b \). Für welche \(b\) gibt es zwei, einen bzw. keinen Schnittpunkt?</p>
+    <p>(c) Für welches \(b\) hat die Gerade \( y = -x + b \) unendlich viele gemeinsame Punkte mit dem Graphen?</p>
+''' + b_raster(-2, 12, 1, -1, 10, 1, 'Leeres Raster, x von −2 bis 12, y von −1 bis 10', breite=85) + k_linien(8), tag='Mathematik')
+    + L_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( f(U) = |U - 5| \).</p>
+    <p>(b) \( 5\,\% \) von \(5\) V sind \(0.25\) V: \( |U - 5| \leq 0.25 \Rightarrow 4.75 \leq U \leq 5.25 \), Intervall \( [4.75;\ 5.25] \) (in V).</p>
+    <p>(c) \( |4.83 - 5| = 0.17 \leq 0.25 \), zulässig. Abweichung: \( \tfrac{0.17}{5} = 0.034 = 3.4\,\% \).</p>''')
+    + loes(2, r'''    <p>(a) \( a(x) = |x - 14| \) und \( b(x) = |x - 32| \): zwei V mit den Knicken \( (14 \mid 0) \) und \( (32 \mid 0) \).</p>
+''' + b_raster(0, 40, 2, 0, 20, 2, 'Lösung: zwei V-Kurven mit Knicken bei 14 und 32, Schnittpunkt (23 | 9)', xl='x [km]', yl='[km]', jx=2, jy=2, breite=85,
+               kurven=l_ast('#1a4f8a', (0, 14), (14, 0), (34, 20)) + l_ast('#b85c00', (12, 20), (32, 0), (40, 8)) + (('#1f6b3a', lambda x: 9, 22.99, 23.01, (23,)),)) + r'''    <p>(b) \( a(3.5) = |3.5 - 14| = 10.5 \) km.</p>
+    <p>(c) \( |x - 14| \leq 9 \Rightarrow 5 \leq x \leq 23 \), also von km \(5\) bis km \(23\).</p>
+    <p>(d) Die Graphen schneiden sich in der Mitte bei \( x = \tfrac{14 + 32}{2} = 23 \). Links davon liegt \( a(x) \) unter \( b(x) \):
+    Werkhof A ist näher für \( x < 23 \).</p>''')
+    + loes(3, r'''    <p>(a) First \( (0 \mid 4.9) \), also \( v = 4.9 \). Wand \( (6 \mid 2.5) \): \( 2.5 = 6a + 4.9 \Rightarrow a = -0.4 \).
+    \( h(x) = -0.4 \cdot |x| + 4.9 \).</p>
+    <p>(b) \(1.5\) m neben der Wand ist \( x = 4.5 \) (oder \( -4.5 \)): \( h(4.5) = -0.4 \cdot 4.5 + 4.9 = 3.1 \) m.</p>
+    <p>(c) \( -0.4 \cdot |x| + 4.9 \geq 3.7 \Rightarrow -0.4 \cdot |x| \geq -1.2 \Rightarrow |x| \leq 3 \) (beim Teilen durch \(-0.4\) dreht das Zeichen).
+    Die Wand darf höchstens \(6\) m breit sein.</p>''')
+    + loes(4, r'''    <p>(a) \( w(0) = 2 \cdot 3 + 15 = 21 \) km, \( w(9) = 2 \cdot 6 + 6 = 18 \) km, \( w(20) = 2 \cdot 17 + 5 = 39 \) km.</p>
+    <p>(b) Die Argumente wechseln bei \(3\) und \(15\) das Vorzeichen:</p>
+    \[ w(x) = \begin{cases} -2(x - 3) - (x - 15) = -3x + 21 & \text{für } x < 3 \\ 2(x - 3) - (x - 15) = x + 9 & \text{für } 3 \leq x \leq 15 \\ 2(x - 3) + (x - 15) = 3x - 21 & \text{für } x > 15 \end{cases} \]
+    <p>(c) Bis \( x = 3 \) fällt der Graph (Steigung \(-3\)), danach steigt er (Steigungen \(1\) und \(3\)). Das Minimum liegt bei
+    km \(3\), also bei Baustelle A: \( w(3) = 12 \) km.</p>
+    <p>(d) Links: \( -3x + 21 \leq 18 \Rightarrow x \geq 1 \). Mitte: \( x + 9 \leq 18 \Rightarrow x \leq 9 \). Rechts von \(15\) ist die Summe grösser als \(24\) km.
+    Möglich sind die Standorte von km \(1\) bis km \(9\).</p>''')
+    + loes(5, r'''    <p>(a) \( 0.05(x^2 - 12x + 20) = 0.05(x - 2)(x - 10) \), Nullstellen \( x = 2 \) und \( x = 10 \). Scheitel bei \( x = 6 \) mit
+    \( f(6) = 0.05 \cdot 4 \cdot (-4) = -0.8 \). Am Rand ist \( f(0) = f(12) = 1 \). Der Bogen zwischen \(2\) und \(10\) klappt nach oben.</p>
+''' + b_raster(0, 13, 1, -1, 1.2, 0.2, 'Lösung: W-Kurve mit Knicken bei 2 und 10 und Buckel (6 | 0.8), grau der umgeklappte Bogen', xl='x [m]', yl='[m]', jy=2, breite=72,
+               kurven=(('#9ca3af', lambda x: 0.05 * (x - 2) * (x - 10), 2, 10, ()),
+                       ('#5b2d8e', lambda x: 0.05 * (x - 2) * (x - 10), 0, 2, ()),
+                       ('#5b2d8e', lambda x: -0.05 * (x - 2) * (x - 10), 2, 10, (4, 6, 8)),
+                       ('#5b2d8e', lambda x: 0.05 * (x - 2) * (x - 10), 10, 12, ()))) + r'''    <p>(b) Aufgefüllt wird zwischen \(2\) m und \(10\) m, höchstens \(0.8\) m dick (bei \( x = 6 \)).</p>
+    <p>(c) Auffüllen heisst \( f(x) < 0 \). Grenze: \( f(x) = -0.6 \Rightarrow x^2 - 12x + 32 = 0 \Rightarrow (x - 4)(x - 8) = 0 \Rightarrow x = 4 \) oder \( x = 8 \).
+    Dazwischen ist die Schicht dicker als \(0.6\) m: \( 4 < x < 8 \).</p>''')
+    + loes(6, r'''    <p>(a) Rechter Ast (\( x \geq 4 \)): \( x - 2 = \tfrac{1}{2}x + 3 \Rightarrow x = 10 \) ✓, Schnittpunkt \( (10 \mid 8) \).
+    Linker Ast (\( x < 4 \)): \( -x + 6 = \tfrac{1}{2}x + 3 \Rightarrow x = 2 \) ✓, Schnittpunkt \( (2 \mid 4) \).</p>
+''' + b_raster(-2, 12, 1, -1, 10, 1, 'Lösung: V mit Knick (4 | 2) und Gerade mit den Schnittpunkten (2 | 4) und (10 | 8)', breite=68,
+               kurven=l_ast('#5b2d8e', (-2, 8), (4, 2), (12, 10)) + (('#b85c00', lambda x: 0.5 * x + 3, -2, 12, (2, 10)),)) + r'''    <p>(b) Die Gerade ist flacher als die Äste. Entscheidend ist der Knick \( (4 \mid 2) \): Geht sie durch ihn, ist
+    \( 2 = \tfrac{1}{2} \cdot 4 + b \Rightarrow b = 0 \). Zwei Schnittpunkte für \( b > 0 \), einer für \( b = 0 \), keiner für \( b < 0 \).</p>
+    <p>(c) Der linke Ast liegt auf \( y = -x + 6 \). Für \( b = 6 \) enthält die Gerade den ganzen linken Ast.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
