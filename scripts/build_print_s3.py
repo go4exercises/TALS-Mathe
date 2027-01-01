@@ -577,20 +577,19 @@ B_HANDOUT = r'''
 
   <div class="block block-def">
     <div class="block-titel">📘 Wurzelfunktion</div>
-    <p>Eine Funktion \( f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+ \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = \sqrt[n]{x} = x^{\frac{1}{n}}, \qquad n \in \mathbb{N}^* \]
-    <p>heisst <strong>Wurzelfunktion</strong> mit Wurzelexponent \(n\).</p>
+    <p><strong>Wurzelfunktionen</strong> sind die Funktionen \( f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+ \) mit</p>
+    \[ f(x) = \sqrt[n]{x} = x^{\frac{1}{n}}, \qquad n \in \mathbb{N}^* \]
+    <p>Die Zahl \(n\) heisst Wurzelexponent. Für alle \( x \geq 0 \) gilt \( \sqrt[n]{x^n} = x \) und
+    \( (\sqrt[n]{x})^n = x \).</p>
   </div>
-
-  <p>Wegen \( a^{1/n} = \sqrt[n]{a} \) sind Wurzelfunktionen Potenzfunktionen mit rationalen
-  Exponenten der Form \( \tfrac{1}{n} \).</p>
 
   <h2>2. Wurzelfunktion als Umkehrfunktion</h2>
   <div class="block block-def">
-    <div class="block-titel">📘 Umkehrbeziehung</div>
-    \[ f:\; y = x^n \;\Longrightarrow\; x = \sqrt[n]{y} \;\Longrightarrow\; f^{-1}:\; y = \sqrt[n]{x} \]
+    <div class="block-titel">📘 Umkehrbeziehung auf \( \mathbb{R}_0^+ \)</div>
+    \[ f(x) = x^n \;\Longrightarrow\; f^{-1}(x) = \sqrt[n]{x} \]
     <p>Der Graph von \( f^{-1} \) entsteht durch <strong>Spiegelung an der Winkelhalbierenden</strong>
-    \( y = x \): Jeder Punkt \( (a \mid b) \) wird zu \( (b \mid a) \).</p>
+    \( y = x \): Jeder Punkt \( (a \mid b) \) wird zu \( (b \mid a) \). Achtung: \( f^{-1} \) ist nicht
+    der Kehrwert \( \tfrac{1}{f} \).</p>
   </div>
 
   <h3>Umkehrbarkeit der Potenzfunktionen</h3>
@@ -598,63 +597,72 @@ B_HANDOUT = r'''
     <thead><tr><th>Exponent</th><th>Umkehrbarkeit</th><th>Umkehrfunktion</th></tr></thead>
     <tbody>
       <tr><td class="li">gerade (z.B. \( x^2 \))</td>
-          <td class="li">nur nach Einschränkung auf \( \mathbb{R}_0^+ \) (rechter Ast)</td>
-          <td>\( y = \sqrt{x} \); linker Ast: \( y = -\sqrt{x} \)</td></tr>
+          <td class="li">nur auf einem Ast</td>
+          <td>rechter Ast: \( y = \sqrt{x} \), linker Ast: \( y = -\sqrt{x} \)</td></tr>
       <tr><td class="li">ungerade (z.B. \( x^3 \))</td>
-          <td class="li">auf ganz \( \mathbb{R} \) umkehrbar</td>
+          <td class="li">auf ganz \( \mathbb{R} \)</td>
           <td>\( y = \sqrt[3]{x} \)</td></tr>
+      <tr><td class="li">negativ (z.B. \( x^{-2} \))</td>
+          <td class="li">auf \( \mathbb{R}^+ \) immer</td>
+          <td>\( y = x^{-1/2} = \tfrac{1}{\sqrt{x}} \)</td></tr>
     </tbody>
   </table>
-  <p>Es ist sinnvoll, die Umkehrbarkeit aller Potenzfunktionen einheitlich auf
-  \( D = \mathbb{R}_0^+ \) zu beschränken.</p>
+  <p><strong>Vereinbarung:</strong> Wir verwenden auch die ungeraden Wurzeln nur für Radikanden
+  \( \geq 0 \). Mathematisch wäre zum Beispiel \( \sqrt[3]{-8} = -2 \) möglich.</p>
+
+  <h3>Umkehrfunktion berechnen</h3>
+  <p><strong>1.</strong> \(D\) und \(W\) von \(f\) bestimmen, wenn nötig \(D\) auf einen Ast einschränken.
+  <strong>2.</strong> Nach \(x\) auflösen, \(D\) entscheidet über das Vorzeichen der Wurzel.
+  <strong>3.</strong> \(x\) und \(y\) tauschen. Auch die Mengen tauschen:
+  \( D_{f^{-1}} = W_f \) und \( W_{f^{-1}} = D_f \).</p>
+  <div class="block block-bsp">
+    <div class="block-titel">🟢 Beispiel</div>
+    <p>\( f(x) = (x-3)^2 - 2 \) mit \( D_f = \,]{-\infty};\, 3] \), also linker Ast und \( W_f = [-2;\, +\infty[ \).
+    Auflösen: \( (x-3)^2 = y + 2 \), wegen \( x \leq 3 \) ist \( x - 3 = -\sqrt{y+2} \).</p>
+    \[ f^{-1}(x) = 3 - \sqrt{x+2}, \qquad D_{f^{-1}} = [-2;\, +\infty[\,, \qquad W_{f^{-1}} = \,]{-\infty};\, 3] \]
+  </div>
 
   <h2>3. Eigenschaften</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Eigenschaften</th><th>\( y = \sqrt[n]{x} = x^{1/n} \), \( n \in \mathbb{N}^* \)</th></tr></thead>
     <tbody>
-      <tr><td class="li">Definitionsmenge</td><td>\( D = \mathbb{R}_0^+ \)</td></tr>
-      <tr><td class="li">Wertemenge</td><td>\( W = \mathbb{R}_0^+ \)</td></tr>
+      <tr><td class="li">Definitions- und Wertemenge</td><td>\( D = W = \mathbb{R}_0^+ \)</td></tr>
       <tr><td class="li">Gemeinsame Punkte</td><td>\( (0 \mid 0) \) und \( (1 \mid 1) \)</td></tr>
-      <tr><td class="li">Ordinatenabschnitt</td><td>\( y_0 = 0 \)</td></tr>
-      <tr><td class="li">Nullstellen</td><td>\( x_0 = 0 \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td>—</td></tr>
+      <tr><td class="li">Ordinatenabschnitt, Nullstelle</td><td>\( y_0 = 0 \), \( x_0 = 0 \)</td></tr>
+      <tr><td class="li">Symmetrie</td><td class="li">keine, denn \(D\) enthält nur \( x \geq 0 \)</td></tr>
     </tbody>
   </table>
-  <p>Zwischen \(0\) und \(1\) liegt die höhere Wurzel über der niedrigeren; rechts von \(1\) ist es
-  umgekehrt. Alle Kurven steigen — je grösser \(x\), desto flacher.</p>
+  <p>Zwischen \(0\) und \(1\) liegt die Kurve mit dem grösseren \(n\) oben, rechts von \(1\) unten.
+  Alle Kurven steigen und werden für \( n \geq 2 \) immer flacher.</p>
 
   <h2>4. Transformationen</h2>
-  <p>Ausgangsfunktion \( y = \sqrt[n]{x} \), Bildfunktion \( y = a \cdot \sqrt[n]{x-u} + v \):</p>
+  <p>Aus \( y = \sqrt[n]{x} \) wird \( y = a \cdot \sqrt[n]{x-u} + v \). Zuerst wirkt \(a\), danach wird verschoben:</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Parameter</th><th>Wirkung</th></tr></thead>
     <tbody>
-      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung; neuer Definitionsbereich \( D = [u;\, +\infty[ \)</td></tr>
-      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung</td></tr>
-      <tr><td>\(|a|\)</td><td class="li">Streckung/Stauchung in \(y\)-Richtung</td></tr>
-      <tr><td>\(a < 0\)</td><td class="li">Spiegelung an der \(x\)-Achse (Kurve fällt)</td></tr>
+      <tr><td>\(|a|\)</td><td class="li">Streckung oder Stauchung in \(y\)-Richtung</td></tr>
+      <tr><td>\(a &lt; 0\)</td><td class="li">Spiegelung an der \(x\)-Achse: Kurve fällt, \( W = \,]{-\infty};\, v] \)</td></tr>
+      <tr><td>\(u\)</td><td class="li">Verschiebung in \(x\)-Richtung, neue Definitionsmenge \( D = [u;\, +\infty[ \)</td></tr>
+      <tr><td>\(v\)</td><td class="li">Verschiebung in \(y\)-Richtung, für \( a &gt; 0 \) ist \( W = [v;\, +\infty[ \)</td></tr>
     </tbody>
   </table>
-  <p>Der <strong>Startpunkt</strong> der Kurve liegt bei \( (u \mid v) \).</p>
+  <p>Der <strong>Startpunkt</strong> der Kurve liegt bei \( (u \mid v) \). Bei einem anderen Radikanden
+  die Ungleichung lösen: \( y = \sqrt{6-2x} \) verlangt \( 6 - 2x \geq 0 \), also \( x \leq 3 \). Die Kurve läuft
+  von \( (3 \mid 0) \) nach links.</p>
 
   <h2>5. Wurzelgleichungen</h2>
   <div class="block block-def">
-    <div class="block-titel">📘 Grafische Lösung</div>
-    <p>Beide Seiten der Gleichung als Funktionsterme auffassen und die Graphen zeichnen. Die
-    \(x\)-Koordinate des Schnittpunkts liefert die Lösung (näherungsweise ablesen, algebraisch
-    kontrollieren).</p>
+    <div class="block-titel">📘 Grafisch und algebraisch</div>
+    <p><strong>Grafisch:</strong> Zu jeder Seite der Gleichung den Graphen zeichnen. Die \(x\)-Koordinate
+    eines Schnittpunkts ist eine Lösung. <strong>Algebraisch:</strong> Wurzel allein stellen, beide Seiten
+    hoch \(n\), auflösen, Probe.</p>
   </div>
   <div class="block block-fehler">
     <div class="block-titel">⚠ Zwei Stolpersteine</div>
-    <p><strong>1.</strong> Wurzelwerte sind nie negativ: \( \sqrt{\dots} = c \) mit \( c < 0 \) hat
-    keine Lösung. <strong>2.</strong> Quadrieren ist keine Äquivalenzumformung — Scheinlösungen sind
-    möglich. Nach dem Lösen immer die <strong>Probe</strong> in der Ausgangsgleichung machen.</p>
-  </div>
-
-  <div class="block block-merksatz">
-    <div class="block-titel">⭐ Merksatz</div>
-    <p>Die Wurzelfunktion \( y = \sqrt[n]{x} \) ist die <strong>Umkehrfunktion</strong> der
-    Potenzfunktion \( y = x^n \) auf \( \mathbb{R}_0^+ \) — ihr Graph ist deren Spiegelbild an der
-    Winkelhalbierenden \( y = x \).</p>
+    <p><strong>1.</strong> Wurzelwerte sind nie negativ: Steht die Wurzel allein und auf der anderen Seite
+    eine negative Zahl, gibt es keine Lösung. <strong>2.</strong> Quadrieren ist im Allgemeinen keine
+    Äquivalenzumformung, es können Scheinlösungen entstehen. Darum immer die <strong>Probe</strong> in der
+    Ausgangsgleichung machen. Die Definitionsmenge allein genügt nicht.</p>
   </div>
 '''
 
@@ -664,8 +672,8 @@ B_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Wurzelfunktion</td>
           <td>\( y = f(x) = \sqrt[n]{x} = x^{1/n}, \quad n \in \mathbb{N}^* \)</td></tr>
-      <tr><td class="li">Funktion</td>
-          <td>\( f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+ \)</td></tr>
+      <tr><td class="li">Definitions- und Zielmenge</td>
+          <td>\( f : \mathbb{R}_0^+ \longrightarrow \mathbb{R}_0^+ \) (Vereinbarung auch für ungerade \(n\))</td></tr>
     </tbody>
   </table>
 
@@ -676,10 +684,14 @@ B_FORMELAUSZUG = r'''
           <td>\( f: y = x^n \;\Longleftrightarrow\; f^{-1}: y = \sqrt[n]{x} \) (auf \( \mathbb{R}_0^+ \))</td></tr>
       <tr><td class="li">grafisch</td>
           <td class="li">Spiegelung an der Winkelhalbierenden \( y = x \): \( (a \mid b) \to (b \mid a) \)</td></tr>
+      <tr><td class="li">Mengen</td>
+          <td>\( D_{f^{-1}} = W_f \), \( W_{f^{-1}} = D_f \)</td></tr>
+      <tr><td class="li">berechnen</td>
+          <td class="li">nach \(x\) auflösen (\(D_f\) entscheidet über das Vorzeichen), \(x\) und \(y\) tauschen</td></tr>
       <tr><td class="li">gerader Exponent</td>
-          <td class="li">nur umkehrbar nach Einschränkung auf \( \mathbb{R}_0^+ \)</td></tr>
+          <td class="li">nur auf einem Ast umkehrbar</td></tr>
       <tr><td class="li">ungerader Exponent</td>
-          <td class="li">auf ganz \( \mathbb{R} \) umkehrbar</td></tr>
+          <td class="li">auf der ganzen Definitionsmenge umkehrbar</td></tr>
     </tbody>
   </table>
 
@@ -689,7 +701,7 @@ B_FORMELAUSZUG = r'''
       <tr><td class="li" style="width:35%">Definitions-/Wertemenge</td><td>\( D = W = \mathbb{R}_0^+ \)</td></tr>
       <tr><td class="li">Gemeinsame Punkte</td><td>\( (0 \mid 0) \), \( (1 \mid 1) \)</td></tr>
       <tr><td class="li">Nullstelle / Ordinatenabschnitt</td><td>\( x_0 = 0 \), \( y_0 = 0 \)</td></tr>
-      <tr><td class="li">Symmetrie</td><td>— (D nicht symmetrisch zum Ursprung)</td></tr>
+      <tr><td class="li">Symmetrie</td><td class="li">keine (\(D\) ist nicht symmetrisch zu \(0\))</td></tr>
     </tbody>
   </table>
 
@@ -697,9 +709,10 @@ B_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Bildfunktion</td><td>\( y = a \cdot \sqrt[n]{x-u} + v \)</td></tr>
-      <tr><td class="li">Definitionsbereich</td><td>\( x - u \geq 0 \;\Longrightarrow\; D = [u;\, +\infty[ \)</td></tr>
+      <tr><td class="li">Definitionsmenge</td><td>\( x - u \geq 0 \;\Longrightarrow\; D = [u;\, +\infty[ \)</td></tr>
+      <tr><td class="li">Wertemenge</td><td>\( a &gt; 0 \): \( W = [v;\, +\infty[ \), \( a &lt; 0 \): \( W = \,]{-\infty};\, v] \)</td></tr>
       <tr><td class="li">Startpunkt</td><td>\( (u \mid v) \)</td></tr>
-      <tr><td class="li">\( a < 0 \)</td><td class="li">Spiegelung an der \(x\)-Achse — Kurve fällt</td></tr>
+      <tr><td class="li">\( a &lt; 0 \)</td><td class="li">Spiegelung an der \(x\)-Achse, Kurve fällt</td></tr>
     </tbody>
   </table>
 
@@ -707,28 +720,84 @@ B_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <thead><tr><th>Schritt</th><th>Vorgehen</th></tr></thead>
     <tbody>
-      <tr><td class="li">1. Definitionsbereich</td><td class="li">Radikand \( \geq 0 \) setzen und auflösen</td></tr>
+      <tr><td class="li">1. Definitionsmenge</td><td class="li">Radikand \( \geq 0 \) setzen und auflösen</td></tr>
       <tr><td class="li">2. Isolieren</td><td class="li">Wurzel allein auf eine Seite bringen</td></tr>
-      <tr><td class="li">3. Potenzieren</td><td>beide Seiten hoch \(n\) — Achtung: keine Äquivalenzumformung!</td></tr>
-      <tr><td class="li">4. Probe</td><td class="li">Lösung in Ausgangsgleichung einsetzen (Scheinlösungen entlarven)</td></tr>
+      <tr><td class="li">3. Potenzieren</td><td class="li">beide Seiten hoch \(n\), im Allgemeinen keine Äquivalenzumformung</td></tr>
+      <tr><td class="li">4. Probe</td><td class="li">jeden Kandidaten in die Ausgangsgleichung einsetzen</td></tr>
     </tbody>
   </table>
-  <p>Grafisch: linke und rechte Seite als Funktionen zeichnen; \(x\)-Koordinate des Schnittpunkts =
-  Lösung. Ist die rechte Seite negativ (\( \sqrt{\dots} = c \), \( c < 0 \)): keine Lösung.</p>
+  <p>Grafisch: linke und rechte Seite als Funktionen zeichnen, die \(x\)-Koordinate eines Schnittpunkts ist
+  eine Lösung. Steht die Wurzel allein und ist \( \sqrt{\dots} = c \) mit \( c &lt; 0 \), gibt es keine Lösung.</p>
 
   <h2>6. Wichtige Umkehr-Paare</h2>
   <table class="ftb-tabelle">
     <thead><tr><th>Funktion</th><th>Umkehrfunktion</th></tr></thead>
     <tbody>
       <tr><td>\( y = x^2 \) (\( x \geq 0 \))</td><td>\( y = \sqrt{x} \)</td></tr>
-      <tr><td>\( y = x^3 \)</td><td>\( y = \sqrt[3]{x} \)</td></tr>
+      <tr><td>\( y = x^2 \) (\( x \leq 0 \))</td><td>\( y = -\sqrt{x} \)</td></tr>
       <tr><td>\( y = x^n \) (\( x \geq 0 \))</td><td>\( y = \sqrt[n]{x} \)</td></tr>
+      <tr><td>\( y = x^{-p} \) (\( x &gt; 0 \), \( p \in \mathbb{N}^* \))</td><td>\( y = x^{-1/p} = \tfrac{1}{\sqrt[p]{x}} \)</td></tr>
     </tbody>
   </table>
 '''
 
+
+def b_raster(x0, x1, dx, y0, y1, dy, label, ex=5, ey=5, xl='x', yl='y', jx=1, jy=1, kurven=(), diag=False, breite=80):
+    """Raster als SVG (ex, ey: Kästchen in Einheiten des viewBox, jx, jy: jede wievielte Linie eine Zahl trägt)."""
+    nx, ny = round((x1 - x0) / dx), round((y1 - y0) / dy)
+    li, ob = 12, 8
+    w, h = li + nx * ex + 14, ob + ny * ey + 8
+    X = lambda x: li + (x - x0) / dx * ex
+    Y = lambda y: ob + (y1 - y) / dy * ey
+    z = lambda v: f'{v:.10g}'.replace('-', '−')
+    ax, ay = X(max(x0, 0)), Y(max(y0, 0))
+    o = [f'    <svg viewBox="0 0 {w} {h}" style="display:block;width:{breite}mm;margin:2mm auto" role="img" aria-label="{label}">']
+    linie = lambda a, b, c, d, f, s, e='': o.append(
+        f'      <line x1="{a:.5g}" y1="{b:.5g}" x2="{c:.5g}" y2="{d:.5g}" stroke="{f}" stroke-width="{s}"{e}/>')
+    for i in range(nx + 1):
+        linie(li + i * ex, ob, li + i * ex, ob + ny * ey, '#cfd4dc', 0.25)
+    for i in range(ny + 1):
+        linie(li, ob + i * ey, li + nx * ex, ob + i * ey, '#cfd4dc', 0.25)
+    if diag:
+        linie(X(x0), Y(y0), X(x1), Y(y1), '#9ca3af', 0.4, ' stroke-dasharray="2 1.5"')
+    linie(li, ay, li + nx * ex + 2, ay, '#374151', 0.5)
+    linie(ax, ob + ny * ey, ax, ob - 2, '#374151', 0.5)
+    text = lambda x, y, t, a='middle': o.append(
+        f'      <text x="{x:.5g}" y="{y:.5g}" text-anchor="{a}" font-family="sans-serif" font-size="3" fill="#374151">{t}</text>')
+    for i in range(nx + 1):
+        v = x0 + i * dx
+        if abs(v) > 1e-9 and i % jx == 0:
+            text(X(v), ay + 3.6, z(v))
+    for i in range(ny + 1):
+        v = y0 + i * dy
+        if abs(v) > 1e-9 and i % jy == 0:
+            text(ax - 1.2, Y(v) + 1, z(v), 'end')
+    text(li + nx * ex + 3, ay + 1, xl, 'start')
+    text(ax, ob - 3.5, yl)
+    for farbe, f, a, b, punkte in kurven:
+        p = [(a + (b - a) * (i / 60) ** 2) for i in range(61)]
+        d = ' '.join(f'{X(x):.2f},{Y(f(x)):.2f}' for x in p)
+        o.append(f'      <polyline points="{d}" fill="none" stroke="{farbe}" stroke-width="0.7"/>')
+        for x in punkte:
+            o.append(f'      <circle cx="{X(x):.2f}" cy="{Y(f(x)):.2f}" r="0.9" fill="{farbe}"/>')
+    o.append('    </svg>\n')
+    return '\n'.join(o)
+
+
+B_LINS5 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 5 + '</div>'
+B_LINS7 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 7 + '</div>'
+B_LINS10 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 10 + '</div>'
+
+B_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>13 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung
+    Promath, kein Taschenrechner. <strong>Zeitvorgabe:</strong> ca. 60 Minuten.</p>
+  </div>
+'''
+
 B_TDS = (
-    A_TDS_INTRO
+    B_TDS_INTRO
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
     + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
     <div class="lueckentext">
@@ -737,144 +806,179 @@ B_TDS = (
       Definitionsmenge: \( D = \) <span class="lueck"></span>,&nbsp;
       Wertemenge: \( W = \) <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Wurzelwerte berechnen', 1, r'''    <p>Berechne ohne Taschenrechner:</p>
-    <p>(a) \( \sqrt{49} \) &nbsp;&nbsp; (b) \( \sqrt[3]{64} \) &nbsp;&nbsp;
-       (c) \( \sqrt[4]{81} \) &nbsp;&nbsp; (d) \( \sqrt[5]{32} \)</p>
+    + aufg(2, 'Wurzelwerte berechnen', 1, r'''    <p>Berechne:</p>
+    <p>(a) \( \sqrt{121} \) &nbsp;&nbsp; (b) \( \sqrt[3]{64} \) &nbsp;&nbsp;
+       (c) \( \sqrt[4]{625} \) &nbsp;&nbsp; (d) \( \sqrt[5]{243} \)</p>
 ''' + LINS)
     + aufg(3, 'Als Potenz schreiben', 1, r'''    <p>Schreibe mit rationalem Exponenten:</p>
-    <p>(a) \( \sqrt{x} \) &nbsp;&nbsp; (b) \( \sqrt[3]{x^2} \) &nbsp;&nbsp; (c) \( \dfrac{1}{\sqrt{x}} \)</p>
+    <p>(a) \( \sqrt[3]{x} \) &nbsp;&nbsp; (b) \( \sqrt[4]{x^3} \) &nbsp;&nbsp; (c) \( \dfrac{1}{\sqrt{x}} \)</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Umkehrfunktion</div>\n'
-    + aufg(4, 'Umkehrfunktionen angeben', 2, r'''    <p>Gib die Umkehrfunktion an (jeweils auf \( \mathbb{R}_0^+ \)):</p>
-    <p>(a) \( y = x^4 \) &nbsp;&nbsp;&nbsp; (b) \( y = x^5 \)</p>
+    + aufg(4, 'Umkehrfunktionen angeben', 2, r'''    <p>Gib die Umkehrfunktion an:</p>
+    <p>(a) \( y = x^4 \) mit \( D = \mathbb{R}_0^+ \) &nbsp;&nbsp;&nbsp; (b) \( y = x^{-3} \) mit \( D = \mathbb{R}^+ \) &nbsp;&nbsp;&nbsp;
+       (c) \( y = x^2 \) mit \( D = \mathbb{R}_0^- \)</p>
 ''' + LINS)
-    + aufg(5, 'Umkehrbarkeit begründen', 2, r'''    <p>Begründe mit einem Zahlenbeispiel, warum \( y = x^2 \) auf ganz \( \mathbb{R} \)
+    + aufg(5, 'Umkehrbarkeit begründen', 2, r'''    <p>Begründe mit zwei Punkten des Graphen, warum \( y = x^4 \) auf ganz \( \mathbb{R} \)
     <em>nicht</em> umkehrbar ist.</p>
 ''' + LINS)
-    + aufg(6, 'Spiegelpunkt', 1, r'''    <p>Der Punkt \( P(2 \mid 8) \) liegt auf dem Graphen von \( y = x^3 \). Welcher Punkt des
+    + aufg(6, 'Spiegelpunkt', 1, r'''    <p>Der Punkt \( P(3 \mid 27) \) liegt auf dem Graphen von \( y = x^3 \). Welcher Punkt des
     Graphen von \( y = \sqrt[3]{x} \) entspricht ihm bei der Spiegelung an \( y = x \)?</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Eigenschaften &amp; Transformationen</div>\n'
-    + aufg(7, 'Definitionsbereich', 2, r'''    <p>Bestimme den maximalen Definitionsbereich von \( y = \sqrt{2x - 6} \).</p>
-''' + LINS)
-    + aufg(8, 'Startpunkt und Bereiche', 2, r'''    <p>Gib für \( y = \sqrt{x+1} - 3 \) den Startpunkt, den Definitionsbereich und die
-    Wertemenge an.</p>
-''' + LINS)
-    + aufg(9, 'Ordinatenabschnitt und Nullstelle', 3, r'''    <p>Bestimme Ordinatenabschnitt und Nullstelle von \( y = 3\sqrt{x+1} - 6 \).</p>
-''' + LINS)
+    + aufg(7, 'Definitionsmenge', 2, r'''    <p>Bestimme die maximale Definitionsmenge:</p>
+    <p>(a) \( y = \sqrt{5x + 20} \) &nbsp;&nbsp;&nbsp; (b) \( y = \sqrt{12 - 4x} \)</p>
+''' + LINS4)
+    + aufg(8, 'Graph skizzieren', 2, r'''    <p>Skizziere den Graphen von \( y = -\sqrt{x+3} + 2 \). Gib den Startpunkt, \(D\) und \(W\) an.</p>
+''' + b_raster(-5, 7, 1, -4, 4, 1, 'Leeres Koordinatensystem, x von −5 bis 7, y von −4 bis 4', breite=88) + LINS)
+    + aufg(9, 'Ordinatenabschnitt und Nullstelle', 2, r'''    <p>Bestimme Ordinatenabschnitt und Nullstelle von \( y = 2\sqrt{x+9} - 10 \).</p>
+''' + B_LINS5)
+    + '  <div class="gruppe-titel">Umkehrfunktion berechnen, Gleichung bestimmen</div>\n'
+    + aufg(10, 'Linker Ast einer Parabel', 3, r'''    <p>Gegeben ist \( f(x) = 2(x-1)^2 + 3 \) mit \( D_f = \,]{-\infty};\, 1] \). Bestimme \( f^{-1} \) mit
+    Definitions- und Wertemenge.</p>
+''' + B_LINS7)
+    + aufg(11, 'Funktion und Umkehrfunktion zeichnen', 3, r'''    <p>Gegeben ist \( f(x) = 4\sqrt{x-3} \).</p>
+    <p>(a) Bestimme \( f^{-1} \) mit Definitions- und Wertemenge.</p>
+    <p>(b) Zeichne die Graphen von \( f \) und \( f^{-1} \) und gib ihre Schnittpunkte an.</p>
+''' + LINS4 + b_raster(0, 14, 1, 0, 14, 1, 'Leeres Koordinatensystem, x und y von 0 bis 14', jx=2, jy=2, breite=90))
+    + aufg(12, 'Gleichung aus zwei Punkten', 2, r'''    <p>Der Graph von \( y = a \cdot \sqrt[n]{x} \) geht durch \( P(9 \mid 2) \) und \( Q(36 \mid 4) \).
+    Bestimme \(a\) und \(n\).</p>
+''' + B_LINS5)
     + '  <div class="gruppe-titel">Wurzelgleichungen</div>\n'
-    + aufg(10, 'Quadratwurzel-Gleichung', 2, r'''    <p>Löse \( \sqrt{3x + 1} = 4 \) und mache die Probe.</p>
-''' + LINS)
-    + aufg(11, 'Kubikwurzel-Gleichung', 2, r'''    <p>Löse \( \sqrt[3]{x - 5} = 3 \).</p>
-''' + LINS)
-    + aufg(12, 'Lösbarkeit beurteilen', 3, r'''    <p>Hat die Gleichung \( \sqrt{x + 7} = -2 \) eine Lösung? Begründe ohne zu quadrieren —
-    und zeige, welche Scheinlösung das Quadrieren liefern würde.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p>Exponent \( \tfrac{1}{n} \); \( D = \mathbb{R}_0^+ \); \( W = \mathbb{R}_0^+ \).</p>''')
-    + loes(2, r'''    <p>(a) \(7\) · (b) \(4\) · (c) \(3\) · (d) \(2\).</p>''')
-    + loes(3, r'''    <p>(a) \( x^{1/2} \) · (b) \( x^{2/3} \) · (c) \( x^{-1/2} \).</p>''')
-    + loes(4, r'''    <p>(a) \( y = \sqrt[4]{x} \) · (b) \( y = \sqrt[5]{x} \).</p>''')
-    + loes(5, r'''    <p>Zur Höhe \( y = 4 \) gehören zwei Urbilder: \( 2^2 = 4 \) und \( (-2)^2 = 4 \).
-    Eine Umkehrfunktion müsste der \(4\) einen eindeutigen Wert zuordnen — unmöglich.
-    Erst die Einschränkung auf \( x \geq 0 \) macht die Zuordnung eindeutig.</p>''')
-    + loes(6, r'''    <p>Koordinaten vertauschen: \( P'(8 \mid 2) \). Kontrolle: \( \sqrt[3]{8} = 2 \) ✓</p>''')
-    + loes(7, r'''    <p>\( 2x - 6 \geq 0 \Rightarrow x \geq 3 \Rightarrow D = [3;\, +\infty[ \).</p>''')
-    + loes(8, r'''    <p>Startpunkt \( (-1 \mid -3) \); \( D = [-1;\, +\infty[ \); \( W = [-3;\, +\infty[ \).</p>''')
-    + loes(9, r'''    <p>Ordinatenabschnitt: \( y_0 = 3\sqrt{1} - 6 = -3 \). Nullstelle: \( 3\sqrt{x+1} = 6
-    \Rightarrow \sqrt{x+1} = 2 \Rightarrow x + 1 = 4 \Rightarrow x_0 = 3 \).
-    Probe: \( 3\sqrt{4} - 6 = 0 \) ✓</p>''')
-    + loes(10, r'''    <p>Quadrieren: \( 3x + 1 = 16 \Rightarrow x = 5 \). Probe: \( \sqrt{16} = 4 \) ✓</p>''')
-    + loes(11, r'''    <p>Hoch 3: \( x - 5 = 27 \Rightarrow x = 32 \). Probe: \( \sqrt[3]{27} = 3 \) ✓</p>''')
-    + loes(12, r'''    <p>Keine Lösung: Die linke Seite ist ein Wurzelwert (\( \geq 0 \)), die rechte \(-2 < 0\) —
-    Gleichheit unmöglich, \( L = \{\,\} \). Quadrieren ergäbe \( x + 7 = 4 \Rightarrow x = -3 \);
-    die Probe \( \sqrt{4} = 2 \neq -2 \) entlarvt die Scheinlösung.</p>''')
+    + aufg(13, 'Lösen und prüfen', 3, r'''    <p>Löse die Gleichungen und mache die Probe:</p>
+    <p>(a) \( \sqrt{6x + 7} = 7 \) &nbsp;&nbsp; (b) \( \sqrt[3]{3x + 1} = 4 \) &nbsp;&nbsp;
+       (c) \( \sqrt{x + 9} + 4 = 1 \) &nbsp;&nbsp; (d) \( \sqrt{2x + 15} = x \)</p>
+''' + B_LINS10)
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p>Exponent \( \tfrac{1}{n} \), \( D = \mathbb{R}_0^+ \), \( W = \mathbb{R}_0^+ \)</p>''')
+    + loes(2, r'''    <p>(a) \(11\) &nbsp;&nbsp; (b) \(4\) &nbsp;&nbsp; (c) \(5\) &nbsp;&nbsp; (d) \(3\)</p>''')
+    + loes(3, r'''    <p>(a) \( x^{1/3} \) &nbsp;&nbsp; (b) \( x^{3/4} \) &nbsp;&nbsp; (c) \( x^{-1/2} \)</p>''')
+    + loes(4, r'''    <p>(a) \( y = \sqrt[4]{x} \) &nbsp;&nbsp; (b) \( y = x^{-1/3} = \tfrac{1}{\sqrt[3]{x}} \) &nbsp;&nbsp;
+    (c) \( y = -\sqrt{x} \), denn die Werte der Umkehrfunktion liegen in \( \mathbb{R}_0^- \).</p>''')
+    + loes(5, r'''    <p>\( (2 \mid 16) \) und \( (-2 \mid 16) \) liegen beide auf dem Graphen. Die Umkehrfunktion müsste
+    der Zahl \(16\) zwei Werte zuordnen, das kann keine Funktion.</p>''')
+    + loes(6, r'''    <p>Koordinaten vertauschen: \( P'(27 \mid 3) \). Probe: \( \sqrt[3]{27} = 3 \) ✓</p>''')
+    + loes(7, r'''    <p>(a) \( 5x + 20 \geq 0 \) gibt \( x \geq -4 \), also \( D = [-4;\, +\infty[ \).</p>
+    <p>(b) \( 12 - 4x \geq 0 \) gibt \( -4x \geq -12 \). Beim Teilen durch \(-4\) kehrt sich das Zeichen um:
+    \( x \leq 3 \), also \( D = \,]{-\infty};\, 3] \).</p>''')
+    + loes(8, r'''    <p>Startpunkt \( (-3 \mid 2) \), die Kurve fällt durch \( (-2 \mid 1) \), \( (1 \mid 0) \) und \( (6 \mid -1) \).
+    \( D = [-3;\, +\infty[ \), \( W = \,]{-\infty};\, 2] \)</p>
+''' + b_raster(-5, 7, 1, -4, 4, 1, 'Graph von y = −√(x+3) + 2 mit Startpunkt (−3|2)', breite=70,
+              kurven=[('#1a4f8a', lambda x: 2 - (x + 3) ** 0.5, -3, 7, (-3, -2, 1, 6))]))
+    + loes(9, r'''    <p>Ordinatenabschnitt: \( y_0 = 2\sqrt{9} - 10 = -4 \). Nullstelle: \( \sqrt{x_0+9} = 5 \), also
+    \( x_0 + 9 = 25 \) und \( x_0 = 16 \). Probe: \( 2\sqrt{25} - 10 = 0 \) ✓</p>''')
+    + loes(10, r'''    <p>\( W_f = [3;\, +\infty[ \). Auflösen: \( (x-1)^2 = \tfrac{y-3}{2} \). Wegen \( x \leq 1 \) gilt das Minuszeichen:
+    \( x = 1 - \sqrt{\tfrac{y-3}{2}} \).</p>
+    \[ f^{-1}(x) = 1 - \sqrt{\tfrac{x-3}{2}}, \qquad D_{f^{-1}} = [3;\, +\infty[\,, \qquad W_{f^{-1}} = \,]{-\infty};\, 1] \]
+    <p>Probe: \( f(-1) = 11 \) und \( f^{-1}(11) = 1 - \sqrt{4} = -1 \) ✓</p>''')
+    + loes(11, r'''    <p>(a) \( D_f = [3;\, +\infty[ \), \( W_f = \mathbb{R}_0^+ \). Auflösen: \( x - 3 = \tfrac{y^2}{16} \).</p>
+    \[ f^{-1}(x) = \tfrac{1}{16}x^2 + 3, \qquad D_{f^{-1}} = \mathbb{R}_0^+, \qquad W_{f^{-1}} = [3;\, +\infty[ \]
+    <p>(b) \( f \) blau durch \( (3 \mid 0) \), \( (4 \mid 4) \), \( (7 \mid 8) \), \( (12 \mid 12) \), \( f^{-1} \) grün durch die
+    vertauschten Punkte. Schnittpunkte: \( (4 \mid 4) \) und \( (12 \mid 12) \), sie liegen auf der Geraden \( y = x \).</p>
+''' + b_raster(0, 14, 1, 0, 14, 1, 'Graphen von f und der Umkehrfunktion, gespiegelt an y = x', jx=2, jy=2, breite=72, diag=True,
+              kurven=[('#1a4f8a', lambda x: 4 * max(x - 3, 0) ** 0.5, 3, 14, (3, 4, 7, 12)),
+                      ('#1f6b3a', lambda x: x * x / 16 + 3, 0, 13.26, (0, 4, 8, 12))]))
+    + loes(12, r'''    <p>Dividieren: \( \sqrt[n]{\tfrac{36}{9}} = \tfrac{4}{2} \), also \( \sqrt[n]{4} = 2 \) und \( n = 2 \).
+    Mit \(P\): \( a \cdot \sqrt{9} = 2 \), also \( a = \tfrac{2}{3} \). Probe mit \(Q\): \( \tfrac{2}{3} \cdot 6 = 4 \) ✓</p>''')
+    + loes(13, r'''    <p>(a) \( 6x + 7 = 49 \), also \( x = 7 \). Probe: \( \sqrt{49} = 7 \) ✓</p>
+    <p>(b) \( 3x + 1 = 64 \), also \( x = 21 \). Probe: \( \sqrt[3]{64} = 4 \) ✓</p>
+    <p>(c) Keine Lösung: \( \sqrt{x+9} = -3 \) ist unmöglich, \( \mathbb{L} = \{\,\} \). Quadrieren ergäbe \( x = 0 \), die Probe
+    \( \sqrt{9} + 4 = 7 \neq 1 \) entlarvt diese Scheinlösung.</p>
+    <p>(d) \( 2x + 15 = x^2 \), also \( x^2 - 2x - 15 = 0 \) mit den Kandidaten \(5\) und \(-3\). Probe: \( \sqrt{25} = 5 \) ✓,
+    aber \( \sqrt{9} = 3 \neq -3 \). Nur \( x = 5 \) ist eine Lösung.</p>''')
 )
 
 B_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
     <p>Sechs Anwendungsaufgaben aus Technik und Naturwissenschaft, nach zunehmendem Schwierigkeitsgrad
-    geordnet. Die Musterlösungen folgen am Ende des Dokuments. Alle Graphen mit beschrifteten Achsen
-    (Grösse und Einheit) skizzieren.</p>
+    geordnet. Die Musterlösungen beginnen auf einer neuen Seite am Ende. Taschenrechner erlaubt.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Verkehrsphysik</td><td>Geschwindigkeit aus der Bremsspur</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Uhrentechnik</td><td>Das Sekundenpendel</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Ozeanografie</td><td>Wellen im Flachmeer</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">4</td><td>Geometrie</td><td>Kreiskegel mit festem Volumen</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Mechanik</td><td>Fallzeit vom Turm</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Verfahrenstechnik</td><td>Kugelradius aus dem Volumen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Gartenbau</td><td>Reichweite eines Rasensprengers</td><td class="s">●○○</td></tr>
+      <tr><td class="nr">2</td><td>Verkehrsphysik</td><td>Geschwindigkeit aus der Bremsspur</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Geophysik</td><td>Wie schnell ist ein Tsunami?</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Bauwesen</td><td>Der Kieshaufen</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">5</td><td>Hydraulik</td><td>Ein Tank läuft leer</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Wasserbau</td><td>Messwehr im Bach</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Geschwindigkeit aus der Bremsspur', 2, r'''    <p>Aus einer Bremsspur der Länge \(s\) lässt sich die Ausgangsgeschwindigkeit rekonstruieren:
+    + aufg(1, 'Reichweite eines Rasensprengers', 1, r'''    <p>Ein Rasensprenger bewässert eine Kreisfläche \( A = \pi r^2 \).</p>
+    <p>(a) Gib die Umkehrfunktion \( r(A) \) an. Welche Definitionsmenge ist sinnvoll?</p>
+    <p>(b) Wie gross muss die Reichweite \(r\) für eine Fläche von \( 120\ \text{m}^2 \) sein?</p>
+    <p>(c) Die Fläche soll neunmal so gross werden. Wie ändert sich die Reichweite?</p>
+''' + B_LINS5, tag='Gartenbau')
+    + aufg(2, 'Geschwindigkeit aus der Bremsspur', 2, r'''    <p>Aus der Länge \(s\) einer Bremsspur lässt sich die Geschwindigkeit vor dem Bremsen berechnen:
     \( v(s) = \sqrt{2 \cdot a \cdot s} \) mit der Bremsverzögerung \( a = 7.5\ \text{m/s}^2 \).</p>
-    <p>(a) Welcher Funktionstyp liegt vor? Skizziere \( v(s) \) für \( 0 \leq s \leq 60 \) m.</p>
-    <p>(b) Eine Bremsspur ist \( 40 \) m lang. Wie schnell fuhr das Fahrzeug (in m/s und km/h)?</p>
-    <p>(c) Wie ändert sich die rekonstruierte Geschwindigkeit, wenn die Spur viermal so lang ist?</p>
-''' + LINS4, tag='Verkehrsphysik')
-    + aufg(2, 'Das Sekundenpendel', 2, r'''    <p>Ein Sekundenpendel braucht für eine volle Schwingung genau \( T = 2 \) s. Es gilt
-    \( T = 2\pi\sqrt{l/g} \) mit \( g = 9.81\ \text{m/s}^2 \).</p>
-    <p>(a) Löse die Formel nach \(l\) auf.</p>
-    <p>(b) Wie lang muss das Sekundenpendel sein?</p>
-    <p>(c) Warum nannte man das Resultat früher scherzhaft „das Urmeter der Uhrmacher"?</p>
-''' + LINS4, tag='Uhrentechnik')
-    + aufg(3, 'Wellen im Flachmeer', 3, r'''    <p>Für Oberflächenwellen gilt \( v = 1.25 \cdot \sqrt{x} \) (\(v\) in m/s, Wellenlänge \(x\) in m),
-    solange \( x \leq 6h \) (Wassertiefe \(h\)).</p>
-    <p>(a) In einem Flachmeer beträgt die Wassertiefe \( 60 \) m. Bis zu welcher Wellenlänge gilt
-    die Formel?</p>
-    <p>(b) Berechne die maximale Wellengeschwindigkeit in diesem Flachmeer.</p>
-    <p>(c) Skizziere den Graphen \( v(x) \) für \( 0 \leq x \leq 360 \) m mit beschrifteten Achsen.</p>
-''' + LINS4, tag='Ozeanografie')
-    + aufg(4, 'Kreiskegel mit festem Volumen', 3, r'''    <p>Ein Kreiskegel soll das Volumen \( V = 380\ \text{m}^3 \) haben: \( V = \tfrac{1}{3}\pi r^2 h \).</p>
-    <p>(a) Löse nach \(r\) auf: Gib die Funktionsgleichung \( r(h) \) an.</p>
-    <p>(b) Berechne den Radius für die Höhe \( h = 10 \) m und mache die Probe.</p>
-    <p>(c) Wie verhält sich \( r(h) \) für sehr grosse Höhen? Deute das Ergebnis geometrisch.</p>
-''' + LINS4, tag='Geometrie')
-    + aufg(5, 'Fallzeit vom Turm', 3, r'''    <p>Für den freien Fall gilt \( s = \tfrac{1}{2} g t^2 \) mit \( g = 9.81\ \text{m/s}^2 \).</p>
-    <p>(a) Löse nach \(t\) auf: Gib die Fallzeit-Funktion \( t(s) \) an. Welcher Funktionstyp?</p>
-    <p>(b) Ein Gegenstand fällt von einem \( 50 \) m hohen Turm. Berechne die Fallzeit.</p>
-    <p>(c) Aus welcher „Verdopplung" folgt: Doppelte Höhe heisst <em>nicht</em> doppelte Fallzeit —
-    um welchen Faktor verlängert sich die Fallzeit tatsächlich?</p>
-''' + LINS4, tag='Mechanik')
-    + aufg(6, 'Kugelradius aus dem Volumen', 3, r'''    <p>In der Verfahrenstechnik muss aus dem Volumen eines kugelförmigen Tropfens sein Radius
-    bestimmt werden: \( V = \tfrac{4}{3}\pi r^3 \).</p>
-    <p>(a) Löse nach \(r\) auf: Gib \( r(V) \) an. Welche Wurzel tritt auf?</p>
-    <p>(b) Berechne den Radius einer Kugel mit \( V = 1000\ \text{cm}^3 \) (1 Liter).</p>
-    <p>(c) Das Volumen wird verachtfacht. Um welchen Faktor wächst der Radius?</p>
-''' + LINS4, tag='Verfahrenstechnik')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) Wurzelfunktion \( v(s) = \sqrt{15} \cdot \sqrt{s} \approx 3.87\sqrt{s} \) — steil am
-    Anfang, zunehmend flacher.</p>
-    <p>(b) \( v = \sqrt{2 \cdot 7.5 \cdot 40} = \sqrt{600} \approx 24.5\ \text{m/s} \approx 88 \) km/h.</p>
-    <p>(c) \( \sqrt{4} = 2 \) — nur doppelt so schnell, nicht viermal.</p>''')
-    + loes(2, r'''    <p>(a) \( l = \dfrac{g \cdot T^2}{4\pi^2} \) — die Umkehrfunktion (quadratisch in \(T\)).</p>
-    <p>(b) \( l = \dfrac{9.81 \cdot 4}{4\pi^2} \approx 0.994 \) m — knapp ein Meter.</p>
-    <p>(c) Weil die Sekundenpendel-Länge fast exakt \(1\) m beträgt, diente das Pendel im 18.
-    Jahrhundert als Kandidat für die Definition des Meters.</p>''')
-    + loes(3, r'''    <p>(a) \( x_{\max} = 6 \cdot 60 = 360 \) m.</p>
-    <p>(b) \( v(360) = 1.25 \cdot \sqrt{360} \approx 23.7 \) m/s (rund \(85\) km/h).</p>
-    <p>(c) Wurzelkurve durch den Ursprung; Achsen \( x \) [m] und \( v \) [m/s], aufgabenbezogene
-    Skalierung.</p>''')
-    + loes(4, r'''    <p>(a) \( r^2 = \dfrac{3V}{\pi h} \Rightarrow r(h) = \sqrt{\dfrac{3 \cdot 380}{\pi h}}
-    = \sqrt{\dfrac{1140}{\pi h}} \).</p>
-    <p>(b) \( r(10) = \sqrt{1140 / (10\pi)} \approx 6.02 \) m. Probe:
-    \( \tfrac{1}{3}\pi \cdot 6.02^2 \cdot 10 \approx 380\ \text{m}^3 \) ✓</p>
-    <p>(c) \( r \to 0 \): Je höher der Kegel bei festem Volumen, desto schlanker wird er —
-    die Funktion fällt asymptotisch gegen null.</p>''')
-    + loes(5, r'''    <p>(a) \( t(s) = \sqrt{\dfrac{2s}{g}} \) — eine Wurzelfunktion (Umkehrung der quadratischen
-    Fallfunktion).</p>
-    <p>(b) \( t = \sqrt{100/9.81} \approx 3.19 \) s.</p>
-    <p>(c) Faktor \( \sqrt{2} \approx 1.41 \): doppelte Höhe, aber nur \(41\,\%\) mehr Fallzeit.</p>''')
-    + loes(6, r'''    <p>(a) \( r(V) = \sqrt[3]{\dfrac{3V}{4\pi}} \) — die dritte Wurzel (Kubikwurzel).</p>
-    <p>(b) \( r = \sqrt[3]{3000/(4\pi)} \approx 6.20 \) cm.</p>
-    <p>(c) \( \sqrt[3]{8} = 2 \) — achtfaches Volumen, doppelter Radius.</p>''')
+    <p>(a) Zeichne den Graphen für \( 0 \leq s \leq 60 \) m.</p>
+    <p>(b) Eine Bremsspur ist \( 40 \) m lang. Wie schnell war das Fahrzeug (in m/s und km/h)?</p>
+    <p>(c) Wie ändert sich die berechnete Geschwindigkeit, wenn die Spur viermal so lang ist?</p>
+''' + b_raster(0, 60, 5, 0, 35, 5, 'Leeres Raster, s von 0 bis 60 m, v von 0 bis 35 m/s', xl='s [m]', yl='v [m/s]', jx=2, jy=2, breite=92) + B_LINS5, tag='Verkehrsphysik')
+    + aufg(3, 'Wie schnell ist ein Tsunami?', 2, r'''    <p>Die Wellen eines Tsunamis sind viel länger, als das Meer tief ist. Ihre Geschwindigkeit hängt darum nur von der
+    Wassertiefe \(h\) ab: \( v(h) = \sqrt{g \cdot h} \) mit \( g = 9.81\ \text{m/s}^2 \) (\(v\) in m/s, \(h\) in m).</p>
+    <p>(a) Wie schnell ist die Welle im offenen Ozean (\( h = 5000 \) m), wie schnell vor der Küste (\( h = 10 \) m)?
+    Gib beide Werte auch in km/h an.</p>
+    <p>(b) Bestimme die Umkehrfunktion \( h(v) \). Bei welcher Tiefe ist die Welle \( 100 \) km/h schnell?</p>
+    <p>(c) Die Tiefe nimmt auf einen Viertel ab. Was geschieht mit der Geschwindigkeit?</p>
+''' + B_LINS7, tag='Geophysik')
+    + aufg(4, 'Der Kieshaufen', 2, r'''    <p>Ausgeschütteter Kies bildet einen Kegel. Seine Höhe ist immer rund \(0.7\)-mal so gross wie der Radius der
+    Grundfläche: \( h = 0.7r \).</p>
+    <p>(a) Zeige: Für das Volumen gilt \( V(r) \approx 0.733 \cdot r^3 \).</p>
+    <p>(b) Bestimme die Umkehrfunktion \( r(V) \). Welche Wurzel kommt vor?</p>
+    <p>(c) Ein Lastwagen lädt \( 12\ \text{m}^3 \) Kies ab. Wie breit und wie hoch wird der Haufen?</p>
+    <p>(d) Wie viel Kies braucht es für einen doppelt so breiten Haufen?</p>
+''' + B_LINS7, tag='Bauwesen')
+    + aufg(5, 'Ein Tank läuft leer', 3, r'''    <p>Aus einem Tank fliesst Wasser durch ein Loch im Boden. Für die Wasserhöhe \(h\) (in m) nach \(t\) Minuten gilt
+    \( h(t) = (1.2 - 0.02t)^2 \), bis der Tank leer ist.</p>
+    <p>(a) Wie hoch steht das Wasser am Anfang? Wann ist der Tank leer? Gib \( D_h \) und \( W_h \) an.</p>
+    <p>(b) Bestimme die Umkehrfunktion \( t(h) \). Begründe das Vorzeichen der Wurzel.</p>
+    <p>(c) Nach wie vielen Minuten steht das Wasser noch \( 0.64 \) m hoch?</p>
+    <p>(d) Nach der halben Zeit ist viel weniger als die halbe Höhe übrig. Prüfe das nach und erkläre es am Graphen.</p>
+''' + b_raster(0, 60, 5, 0, 1.6, 0.2, 'Leeres Raster, t von 0 bis 60 min, h von 0 bis 1.6 m', xl='t [min]', yl='h [m]', jx=2, jy=2, breite=92) + B_LINS10, tag='Hydraulik')
+    + aufg(6, 'Messwehr im Bach', 3, r'''    <p>Um zu messen, wie viel Wasser ein Bach führt, staut man ihn mit einem Brett, in das eine rechteckige Öffnung von
+    \( 50 \) cm Breite gesägt ist. Aus der Überfallhöhe \(h\) (in cm) ergibt sich die Wassermenge \(Q\) (in Litern pro Sekunde):
+    \( Q(h) = 0.9 \cdot h^{\frac{3}{2}} \).</p>
+    <p>(a) Schreibe \( Q(h) \) mit einer Wurzel und berechne \( Q(16) \) ohne Taschenrechner.</p>
+    <p>(b) Bestimme die Umkehrfunktion \( h(Q) \) in beiden Schreibweisen.</p>
+    <p>(c) Wie hoch fliesst das Wasser über das Brett, wenn der Bach \( 20 \) Liter pro Sekunde führt?</p>
+    <p>(d) Nach einem Gewitter führt der Bach doppelt so viel Wasser. Um welchen Faktor steigt die Überfallhöhe?</p>
+''' + B_LINS10, tag='Wasserbau')
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) \( r(A) = \sqrt{\dfrac{A}{\pi}} \) mit \( A \geq 0 \). Es gilt das Pluszeichen, weil \(r\) eine Länge ist.</p>
+    <p>(b) \( r = \sqrt{120/\pi} \approx 6.18 \) m</p>
+    <p>(c) \( \sqrt{9} = 3 \): Die Reichweite wird dreimal so gross.</p>''')
+    + loes(2, r'''    <p>(a) \( v(s) = \sqrt{15s} \), eine Wurzelfunktion. Die Kurve beginnt bei \( (0 \mid 0) \) und geht durch \( (15 \mid 15) \) und
+    \( (60 \mid 30) \).</p>
+''' + b_raster(0, 60, 5, 0, 35, 5, 'Graph von v gleich Wurzel aus 15 s', xl='s [m]', yl='v [m/s]', jx=2, jy=2, breite=72,
+              kurven=[('#1a4f8a', lambda s: (15 * s) ** 0.5, 0, 60, (0, 15, 60))]) + r'''    <p>(b) \( v = \sqrt{15 \cdot 40} = \sqrt{600} \approx 24.5 \) m/s, das sind rund \( 88 \) km/h.</p>
+    <p>(c) \( \sqrt{4} = 2 \): Sie ist doppelt so gross, nicht viermal.</p>''')
+    + loes(3, r'''    <p>(a) \( v(5000) = \sqrt{9.81 \cdot 5000} \approx 221 \) m/s, rund \( 797 \) km/h. \( v(10) = \sqrt{98.1} \approx 9.9 \) m/s,
+    rund \( 36 \) km/h.</p>
+    <p>(b) \( h(v) = \dfrac{v^2}{g} \) mit \( v \geq 0 \). \( 100 \) km/h sind rund \( 27.8 \) m/s: \( h \approx 79 \) m.</p>
+    <p>(c) \( \sqrt{\tfrac{1}{4}} = \tfrac{1}{2} \): Die Geschwindigkeit halbiert sich.</p>''')
+    + loes(4, r'''    <p>(a) \( V = \tfrac{1}{3}\pi r^2 h = \tfrac{1}{3}\pi r^2 \cdot 0.7r = \tfrac{0.7\pi}{3} \cdot r^3 \approx 0.733 \cdot r^3 \)</p>
+    <p>(b) \( r(V) = \sqrt[3]{\dfrac{V}{0.733}} \), eine dritte Wurzel.</p>
+    <p>(c) \( r = \sqrt[3]{12/0.733} \approx 2.54 \) m. Der Haufen ist rund \( 5.1 \) m breit und \( 0.7 \cdot 2.54 \approx 1.8 \) m hoch.</p>
+    <p>(d) Doppelte Breite heisst doppelter Radius: \( 2^3 = 8 \)-mal so viel, also \( 96\ \text{m}^3 \).</p>''')
+    + loes(5, r'''    <p>(a) \( h(0) = 1.2^2 = 1.44 \) m. Leer ist der Tank, wenn \( 1.2 - 0.02t = 0 \) ist, also nach \( 60 \) Minuten.
+    \( D_h = [0;\, 60] \), \( W_h = [0;\, 1.44] \)</p>
+    <p>(b) Für \( t \leq 60 \) ist die Klammer nicht negativ, darum \( 1.2 - 0.02t = +\sqrt{h} \). Auflösen nach \(t\):</p>
+    \[ t(h) = 60 - 50\sqrt{h}, \qquad D_t = [0;\, 1.44], \qquad W_t = [0;\, 60] \]
+    <p>(c) \( t(0.64) = 60 - 50 \cdot 0.8 = 20 \) Minuten</p>
+    <p>(d) \( h(30) = 0.6^2 = 0.36 \) m, das ist nur noch ein Viertel der Anfangshöhe. Der Graph ist der linke Ast einer Parabel mit
+    Scheitel \( (60 \mid 0) \): Er fällt zuerst steil und wird immer flacher.</p>
+''' + b_raster(0, 60, 5, 0, 1.6, 0.2, 'Graph der Wasserhöhe, linker Ast einer Parabel mit Scheitel (60|0)', xl='t [min]', yl='h [m]', jx=2, jy=2, breite=72,
+              kurven=[('#1a4f8a', lambda t: (1.2 - 0.02 * t) ** 2, 0, 60, (0, 20, 30, 60))]))
+    + loes(6, r'''    <p>(a) \( Q(h) = 0.9 \cdot \sqrt{h^3} \) und \( Q(16) = 0.9 \cdot (\sqrt{16})^3 = 0.9 \cdot 64 = 57.6 \) L/s</p>
+    <p>(b) \( h^{\frac{3}{2}} = \dfrac{Q}{0.9} \), beide Seiten hoch \( \tfrac{2}{3} \):
+    \( h(Q) = \left(\dfrac{Q}{0.9}\right)^{\frac{2}{3}} = \sqrt[3]{\left(\dfrac{Q}{0.9}\right)^2} \)</p>
+    <p>(c) \( h(20) = (20/0.9)^{\frac{2}{3}} \approx 7.9 \) cm</p>
+    <p>(d) \( 2^{\frac{2}{3}} \approx 1.59 \): Die Höhe steigt auf das \(1.59\)-Fache.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -886,35 +990,48 @@ C_HANDOUT = r'''
 
   <div class="block block-def">
     <div class="block-titel">📘 Polynomfunktion n-ten Grades</div>
-    <p>Eine Funktion \( f : \mathbb{R} \longrightarrow \mathbb{R} \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad n \in \mathbb{N} \]
-    <p>heisst <strong>Polynomfunktion</strong> (ganzrationale Funktion), mit \( a_k \in \mathbb{R} \)
-    und \( a_n \neq 0 \). \(n\) heisst <strong>Grad</strong>, \(a_n\) <strong>Leitkoeffizient</strong>.</p>
+    \[ f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad a_n \neq 0 \]
+    <p>Exponenten: natürliche Zahlen \(0,\, 1,\, 2,\, \dots\); <strong>Koeffizienten</strong> \(a_0, \dots, a_n\): reelle Zahlen;
+    \( D = \mathbb{R} \). Der höchste Exponent \(n\) heisst <strong>Grad</strong>, \(a_n\) <strong>Leitkoeffizient</strong>,
+    \( a_n x^n \) <strong>Leitterm</strong>. \( a_0 = f(0) \) ist der \(y\)-Achsenabschnitt.</p>
   </div>
 
-  <p><strong>Spezialfälle:</strong> Grad 1 = lineare Funktion, Grad 2 = quadratische Funktion,
-  Potenzfunktionen \( a_n x^n \) = Polynomfunktionen mit nur einem Term. Eine Polynomfunktion ist
-  eine Linearkombination von Potenzfunktionen.</p>
+  <p><strong>Spezialfälle:</strong> Grad 0: konstante Funktion (\( a_0 \neq 0 \)). Grad 1: lineare Funktion.
+  Grad 2: quadratische Funktion. Nur ein Term: Potenzfunktion \( a \cdot x^n \) mit \( n > 0 \).</p>
 
   <h2>2. Linearfaktoren und Nullstellen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Linearfaktordarstellung</div>
-    <p>Sind \( x_1, \dots, x_n \) die Nullstellen, so gilt</p>
+    <p>Hat \(f\) vom Grad \(n\) genau \(n\) reelle Nullstellen \( x_1, \dots, x_n \) (mehrfache mehrfach gezählt), so gilt</p>
     \[ f(x) = a_n \cdot (x - x_1)(x - x_2) \cdots (x - x_n) \]
-    <p>Jeder Linearfaktor liefert genau eine Nullstelle (Satz vom Nullprodukt) — und umgekehrt.</p>
+    <p>\( x_1 \) ist genau dann eine Nullstelle, wenn \( (x - x_1) \) ein Faktor ist. Hat \(f\) weniger reelle Nullstellen,
+    bleibt ein Faktor ohne Nullstelle stehen, zum Beispiel \( x^2 + 1 \).</p>
   </div>
+
+  <h3>Nullstellen berechnen</h3>
+  <ul>
+    <li><strong>Ausklammern</strong>, wenn \( a_0 = 0 \), dann Satz vom Nullprodukt. Nie durch \(x\) dividieren.</li>
+    <li><strong>Substitution</strong> \( z = x^2 \), wenn nur \( x^4 \), \( x^2 \) und eine Konstante vorkommen.</li>
+    <li><strong>Linearfaktor abspalten:</strong> eine Nullstelle \( x_1 \) raten (bei ganzzahligen Koeffizienten ist jede ganzzahlige
+    Nullstelle ein Teiler von \( a_0 \)), dann \( f(x) = (x - x_1) \cdot g(x) \) mit Polynomdivision oder
+    Koeffizientenvergleich. \( g \) hat einen Grad weniger.</li>
+  </ul>
+
+  <h3>Gleichung bestimmen</h3>
+  <p>Nullstellen mit Vielfachheit ablesen, Produktform mit Streckfaktor \(a\) ansetzen, einen weiteren Punkt des Graphen
+  einsetzen (oft den \(y\)-Achsenabschnitt) und nach \(a\) auflösen.</p>
 
   <h3>Vielfachheit einer Nullstelle</h3>
   <table class="ftb-tabelle">
     <thead><tr><th>Vielfachheit</th><th>Faktor</th><th>Graph an der Nullstelle</th></tr></thead>
     <tbody>
       <tr><td class="li">einfach</td><td>\( (x-x_1)^1 \)</td><td class="li"><strong>schneidet</strong> die x-Achse (Vorzeichenwechsel)</td></tr>
-      <tr><td class="li">doppelt</td><td>\( (x-x_1)^2 \)</td><td class="li"><strong>berührt</strong> die x-Achse (Hoch-/Tiefpunkt auf der Achse)</td></tr>
-      <tr><td class="li">dreifach</td><td>\( (x-x_1)^3 \)</td><td class="li"><strong>schneidet terrassenförmig</strong> abgeflacht</td></tr>
+      <tr><td class="li">doppelt</td><td>\( (x-x_1)^2 \)</td><td class="li"><strong>berührt</strong> die x-Achse (Hoch- oder Tiefpunkt auf der Achse, kein Vorzeichenwechsel)</td></tr>
+      <tr><td class="li">dreifach</td><td>\( (x-x_1)^3 \)</td><td class="li"><strong>schneidet</strong> in einem Terrassenpunkt (Sattelpunkt, Vorzeichenwechsel)</td></tr>
     </tbody>
   </table>
 
-  <h2>3. Globalverlauf</h2>
+  <h2 style="break-before:page">3. Globalverlauf</h2>
   <p>Für grosse \( |x| \) dominiert der Leitterm \( a_n x^n \):</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Grad \(n\)</th><th>\( a_n > 0 \)</th><th>\( a_n < 0 \)</th></tr></thead>
@@ -931,24 +1048,30 @@ C_HANDOUT = r'''
     <div class="block-titel">📘 Hochpunkt, Tiefpunkt, lokal und absolut</div>
     <p>Ein <strong>Hochpunkt</strong> \(H\) ist ein lokal höchster Punkt des Graphen (\(y\)-Koordinate:
     <strong>lokales/relatives Maximum</strong>), ein <strong>Tiefpunkt</strong> \(T\) ein lokal tiefster
-    Punkt (lokales Minimum). Ein <strong>absolutes</strong> Maximum/Minimum ist der grösste bzw.
-    kleinste Funktionswert überhaupt — Polynomfunktionen ungeraden Grades besitzen keines, da sie
-    unbeschränkt wachsen und fallen.</p>
+    Punkt (lokales Minimum). Ein <strong>absolutes (globales)</strong> Maximum oder Minimum ist der grösste oder
+    kleinste Funktionswert überhaupt.</p>
   </div>
+  <ul>
+    <li><strong>Ungerader Grad:</strong> auf \( \mathbb{R} \) weder absolutes Maximum noch Minimum.</li>
+    <li><strong>Gerader Grad</strong> (\( n \geq 2 \)): genau eines, ein Minimum bei \( a_n > 0 \), ein Maximum bei \( a_n < 0 \).</li>
+    <li><strong>Auf einem Intervall</strong> \( [a;\, b] \): beide. Extrempunkte mit den Randwerten \( f(a) \) und \( f(b) \) vergleichen.</li>
+  </ul>
+  <p><strong>Bestimmen:</strong> Grad 2 exakt mit \( x_S = -\dfrac{b}{2a} \), \( y_S = f(x_S) \). Ab Grad 3 mit der Tabellenfunktion
+  des TI-30X: Step \(1\), Umkehr der Werte suchen, dann ab der Zeile davor mit Step \(0.1\) und \(0.01\) verfeinern.</p>
 
   <h2>5. Symmetrie-Schnellcheck</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:45%">nur gerade Exponenten (inkl. \(a_0\))</td><td class="li"><strong>gerade</strong> Funktion — achsensymmetrisch zur \(y\)-Achse</td></tr>
-      <tr><td class="li">nur ungerade Exponenten (also \(a_0 = 0\))</td><td class="li"><strong>ungerade</strong> Funktion — punktsymmetrisch zum Ursprung</td></tr>
-      <tr><td class="li">gemischte Exponenten</td><td class="li">weder gerade noch ungerade</td></tr>
+      <tr><td class="li" style="width:45%">nur gerade Exponenten (inkl. \(a_0\))</td><td class="li"><strong>gerade</strong> Funktion, achsensymmetrisch zur \(y\)-Achse</td></tr>
+      <tr><td class="li">nur ungerade Exponenten (also \(a_0 = 0\))</td><td class="li"><strong>ungerade</strong> Funktion, punktsymmetrisch zum Ursprung</td></tr>
+      <tr><td class="li">gemischte Exponenten</td><td class="li">weder gerade noch ungerade (Symmetrie zu einer anderen Achse oder einem anderen Punkt ist möglich)</td></tr>
     </tbody>
   </table>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
     <p>Grad und Leitkoeffizient bestimmen den <strong>Globalverlauf</strong>, die Linearfaktoren die
-    <strong>Nullstellen</strong> samt Vielfachheit (schneiden — berühren — Terrassen-Schnitt).
+    <strong>Nullstellen</strong> samt Vielfachheit (schneiden, berühren, Terrassenpunkt).
     Hoch- und Tiefpunkte sind <strong>lokale</strong> Extremwerte.</p>
   </div>
 '''
@@ -968,11 +1091,11 @@ C_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Produktform</td>
-          <td>\( f(x) = a_n (x-x_1)(x-x_2)\cdots(x-x_n) \)</td></tr>
+          <td>\( f(x) = a_n (x-x_1)(x-x_2)\cdots(x-x_n) \)<br>bei \(n\) reellen Nullstellen, mehrfache mehrfach gezählt</td></tr>
       <tr><td class="li">Nullstellen</td>
           <td class="li">stehen direkt in den Faktoren (Satz vom Nullprodukt)</td></tr>
       <tr><td class="li">aus Nullstellen + Punkt</td>
-          <td class="li">Ansatz mit Faktoren, \(a\) aus dem \(y\)-Achsenabschnitt: \( f(0) = a \cdot (-x_1)(-x_2)\cdots \)</td></tr>
+          <td class="li">Ansatz mit Faktoren, Punkt einsetzen, nach \(a\) auflösen</td></tr>
     </tbody>
   </table>
 
@@ -982,7 +1105,7 @@ C_FORMELAUSZUG = r'''
     <tbody>
       <tr><td>\( (x-x_1)^1 \)</td><td class="li">schneidet (Vorzeichenwechsel)</td></tr>
       <tr><td>\( (x-x_1)^2 \)</td><td class="li">berührt (kein Vorzeichenwechsel)</td></tr>
-      <tr><td>\( (x-x_1)^3 \)</td><td class="li">schneidet terrassenförmig abgeflacht</td></tr>
+      <tr><td>\( (x-x_1)^3 \)</td><td class="li">schneidet in einem Terrassenpunkt (Vorzeichenwechsel)</td></tr>
     </tbody>
   </table>
 
@@ -1001,7 +1124,7 @@ C_FORMELAUSZUG = r'''
       <tr><td class="li" style="width:45%">Nullstellen</td><td class="li">höchstens \(n\); ungerader Grad: mindestens 1</td></tr>
       <tr><td class="li">lokale Extremstellen</td><td class="li">höchstens \(n-1\)</td></tr>
       <tr><td class="li">Hochpunkt / Tiefpunkt</td><td class="li">lokal höchster / tiefster Punkt (lokales Max./Min.)</td></tr>
-      <tr><td class="li">absolutes Max./Min.</td><td class="li">grösster/kleinster Funktionswert überhaupt — existiert nicht immer</td></tr>
+      <tr><td class="li">absolutes Max./Min.</td><td class="li">grösster/kleinster Funktionswert überhaupt; gerader Grad: genau eines; ungerader Grad: keines; auf einem Intervall: Ränder prüfen</td></tr>
     </tbody>
   </table>
 
@@ -1014,161 +1137,238 @@ C_FORMELAUSZUG = r'''
   </table>
 '''
 
+C_LINS5 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 5 + '</div>'
+C_LINS8 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 8 + '</div>'
+C_LINS12 = '<div class="lin-mehr">' + '<div class="lin"></div>' * 12 + '</div>'
+
+C_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>15 Aufgaben, in jeder Gruppe ansteigend. Löse alle in einem Zug, ohne in die Lösungen zu schauen. Diese beginnen
+    auf einer neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung, kein Taschenrechner.
+    <strong>Zeitvorgabe:</strong> ca. 65 Minuten.</p>
+  </div>
+'''
+
+C_BILD_7 = r'''    <svg viewBox="0 0 198 198" xmlns="http://www.w3.org/2000/svg" style="display:block;width:50mm;margin:2mm auto;background:#fff" role="img" aria-label="Graph dritten Grades: kommt von links oben, berührt die x-Achse bei −2 von oben, geht durch den markierten Punkt (0 | 2), schneidet die x-Achse bei 1 und fällt danach">
+      <path d="M8 190V8M34 190V8M60 190V8M86 190V8M112 190V8M138 190V8M164 190V8M190 190V8M8 190H190M8 164H190M8 138H190M8 112H190M8 86H190M8 60H190M8 34H190M8 8H190" stroke="#d5d9e0" stroke-width="1" fill="none"/>
+      <path d="M8 112H190M112 190V8" stroke="#374151" stroke-width="1.5" fill="none"/>
+      <path d="M182 108L190 112L182 116ZM108 16L112 8L116 16Z" fill="#374151"/>
+      <polyline points="24.8,8 25.4,12.6 26.2,17.5 27,22.3 27.7,27 28.5,31.5 29.2,35.8 30,40.1 30.8,44.1 31.5,48.1 32.3,51.8 33,55.5 33.8,59 34.5,62.4 35.3,65.7 36.1,68.8 36.8,71.8 37.6,74.6 38.3,77.4 39.1,80 39.9,82.5 40.6,84.9 41.4,87.2 42.1,89.3 42.9,91.4 43.6,93.3 44.4,95.2 45.2,96.9 45.9,98.5 46.7,100 47.4,101.4 48.2,102.7 49,104 49.7,105.1 50.5,106.1 51.2,107.1 52,107.9 52.7,108.7 53.5,109.4 54.3,110 55,110.5 55.8,110.9 56.5,111.3 57.3,111.6 58,111.8 58.8,111.9 59.6,112 60.3,112 61.1,111.9 61.8,111.8 62.6,111.6 63.4,111.4 64.1,111.1 64.9,110.7 65.6,110.3 66.4,109.8 67.2,109.3 67.9,108.8 68.7,108.1 69.4,107.5 70.2,106.8 70.9,106.1 71.7,105.3 72.5,104.5 73.2,103.6 74,102.8 74.7,101.8 75.5,100.9 76.2,99.9 77,98.9 77.8,97.9 78.5,96.9 79.3,95.9 80,94.8 80.8,93.7 81.6,92.6 82.3,91.5 83.1,90.4 83.8,89.2 84.6,88.1 85.4,87 86.1,85.8 86.9,84.7 87.6,83.6 88.4,82.4 89.1,81.3 89.9,80.2 90.7,79.1 91.4,78 92.2,76.9 92.9,75.8 93.7,74.8 94.5,73.8 95.2,72.8 96,71.8 96.7,70.8 97.5,69.9 98.2,69 99,68.1 99.8,67.3 100.5,66.5 101.3,65.7 102,65 102.8,64.3 103.5,63.7 104.3,63.1 105.1,62.5 105.8,62 106.6,61.6 107.3,61.2 108.1,60.8 108.9,60.5 109.6,60.3 110.4,60.1 111.1,60 111.9,60 112.7,60 113.4,60.1 114.2,60.3 114.9,60.5 115.7,60.8 116.4,61.2 117.2,61.7 118,62.2 118.7,62.8 119.5,63.5 120.2,64.3 121,65.2 121.8,66.2 122.5,67.2 123.3,68.4 124,69.6 124.8,71 125.5,72.4 126.3,74 127.1,75.6 127.8,77.4 128.6,79.2 129.3,81.2 130.1,83.3 130.8,85.5 131.6,87.8 132.4,90.2 133.1,92.7 133.9,95.4 134.6,98.2 135.4,101.1 136.2,104.1 136.9,107.3 137.7,110.5 138.4,114 139.2,117.5 140,121.2 140.7,125 141.5,129 142.2,133.1 143,137.4 143.7,141.8 144.5,146.3 145.3,151 146,155.9 146.8,160.9 147.5,166 148.3,171.3 149,176.8 149.8,182.4 150.6,188.2 150.8,190" fill="none" stroke="#1a4f8a" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="112" cy="60" r="4.5" fill="#1f6b3a"/>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="34" y="126">−3</text><text x="60" y="126">−2</text><text x="86" y="126">−1</text><text x="138" y="126">1</text><text x="164" y="126">2</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="106" y="168">−2</text><text x="106" y="142">−1</text><text x="106" y="90">1</text><text x="106" y="64">2</text><text x="106" y="38">3</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#374151"><text x="178" y="104">x</text><text x="121" y="21">y</text></g>
+    </svg>
+'''
+
+C_RASTER_13 = r'''    <svg viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg" style="display:block;width:60mm;margin:2mm auto;background:#fff" role="img" aria-label="Leeres Raster, x von −3 bis 6, y von −4 bis 5">
+      <path d="M8 188V8M28 188V8M48 188V8M68 188V8M88 188V8M108 188V8M128 188V8M148 188V8M168 188V8M188 188V8M8 188H188M8 168H188M8 148H188M8 128H188M8 108H188M8 88H188M8 68H188M8 48H188M8 28H188M8 8H188" stroke="#d5d9e0" stroke-width="1" fill="none"/>
+      <path d="M8 108H188M68 188V8" stroke="#374151" stroke-width="1.5" fill="none"/>
+      <path d="M180 104L188 108L180 112ZM64 16L68 8L72 16Z" fill="#374151"/>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="28" y="122">−2</text><text x="48" y="122">−1</text><text x="88" y="122">1</text><text x="108" y="122">2</text><text x="128" y="122">3</text><text x="148" y="122">4</text><text x="168" y="122">5</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="62" y="172">−3</text><text x="62" y="152">−2</text><text x="62" y="132">−1</text><text x="62" y="92">1</text><text x="62" y="72">2</text><text x="62" y="52">3</text><text x="62" y="32">4</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#374151"><text x="176" y="100">x</text><text x="77" y="21">y</text></g>
+    </svg>
+'''
+
+C_BILD_L13 = r'''    <svg viewBox="0 0 196 196" xmlns="http://www.w3.org/2000/svg" style="display:block;width:50mm;margin:2mm auto;background:#fff" role="img" aria-label="Lösung: Graph durch den Nullpunkt von unten nach oben, Hochpunkt bei (1 | 2), berührt die x-Achse bei 3 und steigt danach">
+      <path d="M8 188V8M28 188V8M48 188V8M68 188V8M88 188V8M108 188V8M128 188V8M148 188V8M168 188V8M188 188V8M8 188H188M8 168H188M8 148H188M8 128H188M8 108H188M8 88H188M8 68H188M8 48H188M8 28H188M8 8H188" stroke="#d5d9e0" stroke-width="1" fill="none"/>
+      <path d="M8 108H188M68 188V8" stroke="#374151" stroke-width="1.5" fill="none"/>
+      <path d="M180 104L188 108L180 112ZM64 16L68 8L72 16Z" fill="#374151"/>
+      <polyline points="55.7,188 56,185.8 56.8,179.4 57.5,173.2 58.2,167.3 59,161.6 59.8,156 60.5,150.7 61.2,145.6 62,140.7 62.8,135.9 63.5,131.4 64.2,127.1 65,122.9 65.8,118.9 66.5,115.1 67.2,111.5 68,108 68.8,104.7 69.5,101.6 70.2,98.6 71,95.8 71.8,93.2 72.5,90.7 73.2,88.3 74,86.1 74.8,84.1 75.5,82.2 76.2,80.4 77,78.7 77.8,77.2 78.5,75.8 79.2,74.6 80,73.4 80.8,72.4 81.5,71.5 82.2,70.7 83,70 83.8,69.5 84.5,69 85.2,68.6 86,68.3 86.8,68.1 87.5,68 88.2,68 89,68.1 89.8,68.2 90.5,68.4 91.2,68.7 92,69.1 92.8,69.6 93.5,70.1 94.2,70.6 95,71.2 95.8,71.9 96.5,72.7 97.2,73.4 98,74.2 98.8,75.1 99.5,76 100.2,77 101,77.9 101.8,78.9 102.5,80 103.2,81 104,82.1 104.8,83.2 105.5,84.3 106.2,85.4 107,86.5 107.8,87.6 108.5,88.7 109.2,89.9 110,91 110.8,92.1 111.5,93.2 112.2,94.3 113,95.3 113.8,96.4 114.5,97.4 115.2,98.4 116,99.4 116.8,100.3 117.5,101.2 118.2,102 119,102.8 119.8,103.6 120.5,104.3 121.2,105 122,105.6 122.8,106.1 123.5,106.6 124.2,107 125,107.4 125.8,107.6 126.5,107.8 127.2,108 128,108 128.8,108 129.5,107.8 130.2,107.6 131,107.3 131.8,106.9 132.5,106.4 133.2,105.8 134,105 134.8,104.2 135.5,103.3 136.2,102.2 137,101 137.8,99.7 138.5,98.3 139.2,96.7 140,95 140.8,93.2 141.5,91.3 142.2,89.2 143,86.9 143.8,84.5 144.5,82 145.2,79.3 146,76.4 146.8,73.4 147.5,70.2 148.2,66.9 149,63.3 149.8,59.7 150.5,55.8 151.2,51.7 152,47.5 152.8,43.1 153.5,38.5 154.2,33.7 155,28.7 155.8,23.5 156.5,18.1 157.2,12.6 157.8,8" fill="none" stroke="#1a4f8a" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="68" cy="108" r="4.5" fill="#1f6b3a"/>
+      <circle cx="88" cy="68" r="4.5" fill="#1f6b3a"/>
+      <circle cx="128" cy="108" r="4.5" fill="#1f6b3a"/>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="28" y="122">−2</text><text x="48" y="122">−1</text><text x="88" y="122">1</text><text x="108" y="122">2</text><text x="128" y="122">3</text><text x="148" y="122">4</text><text x="168" y="122">5</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="62" y="172">−3</text><text x="62" y="152">−2</text><text x="62" y="132">−1</text><text x="62" y="92">1</text><text x="62" y="72">2</text><text x="62" y="52">3</text><text x="62" y="32">4</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#374151"><text x="176" y="100">x</text><text x="77" y="21">y</text></g>
+    </svg>'''
+
 C_TDS = (
-    A_TDS_INTRO
+    C_TDS_INTRO
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Definition vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe', 1, r'''    <p>Gegeben ist \( f(x) = 4x - 3x^5 + x^2 - 7 \). Ergänze:</p>
     <div class="lueckentext">
-      Eine Polynomfunktion n-ten Grades hat die Form
-      \( f(x) = \) <span class="lueck"></span>.<br>
-      Der Koeffizient der höchsten Potenz heisst <span class="lueck"></span>
-      und darf nicht <span class="lueck"></span> sein.
+      Der Grad ist <span class="lueck"></span>, der Leitkoeffizient ist <span class="lueck"></span>
+      und der \(y\)-Achsenabschnitt ist <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Polynomfunktion erkennen', 1, r'''    <p>Polynomfunktion oder nicht? Begründe kurz:</p>
+    + aufg(2, 'Polynomfunktion erkennen', 1, r'''    <p>Polynomfunktion oder nicht? Begründe kurz.</p>
     <p>(a) \( f(x) = 3x^5 - x \) &nbsp;&nbsp; (b) \( g(x) = \sqrt{x} + 1 \) &nbsp;&nbsp;
        (c) \( h(x) = \dfrac{x^2}{4} \) &nbsp;&nbsp; (d) \( k(x) = 2^x \)</p>
-''' + LINS)
-    + aufg(3, 'Grad und Leitkoeffizient', 1, r'''    <p>Gib Grad und Leitkoeffizient von \( f(x) = \dfrac{-4x^3 + x^2 - x}{10} \) an.</p>
+''' + LINS4)
+    + aufg(3, 'Grad und Leitkoeffizient', 2, r'''    <p>Gib Grad und Leitkoeffizient an.</p>
+    <p>(a) \( f(x) = \dfrac{6x^2 - x^4 + 8}{2} \) &nbsp;&nbsp; (b) \( g(x) = (2x - 1)(x^2 + 3) \)</p>
 ''' + LINS)
     + '  <div class="gruppe-titel">Linearfaktoren und Nullstellen</div>\n'
-    + aufg(4, 'Nullstellen ablesen', 1, r'''    <p>Gib die Nullstellen von \( f(x) = 3\,(x-1)(x+5) \) an.</p>
-''' + LINS)
-    + aufg(5, 'Ausklammern', 2, r'''    <p>Bestimme alle Nullstellen von \( f(x) = x^3 - 16x \) durch Ausklammern.</p>
-''' + LINS)
-    + aufg(6, 'Funktionsgleichung aus Nullstellen', 2, r'''    <p>Eine Polynomfunktion zweiten Grades hat die Nullstellen \(-1\) und \(3\) und den
-    \(y\)-Achsenabschnitt \(6\). Bestimme die Funktionsgleichung.</p>
-''' + LINS)
-    + aufg(7, 'Vielfachheit deuten', 2, r'''    <p>Wie verhält sich der Graph von \( f(x) = (x-2)^2 (x+3) \) an den Stellen \( x = 2 \)
-    und \( x = -3 \)?</p>
-''' + LINS)
+    + aufg(4, 'Nullstellen und Vielfachheit', 2, r'''    <p>Gegeben ist \( f(x) = -2x\,(x-1)^2(x+5)^3 \).</p>
+    <p>(a) Welchen Grad hat \(f\)? &nbsp;&nbsp; (b) Nenne alle Nullstellen mit ihrer Vielfachheit. Wie verläuft der Graph dort?</p>
+''' + LINS4)
+    + aufg(5, 'Nullstellen berechnen', 2, r'''    <p>Bestimme alle reellen Nullstellen.</p>
+    <p>(a) \( f(x) = x^4 - 3x^3 - 10x^2 \) &nbsp;&nbsp; (b) \( g(x) = x^4 - 5x^2 - 36 \)</p>
+''' + C_LINS8)
+    + aufg(6, 'Gleichung aus Nullstellen', 2, r'''    <p>Eine Polynomfunktion zweiten Grades hat die Nullstellen \(-1\) und \(3\) und den
+    \(y\)-Achsenabschnitt \(6\). Bestimme die Gleichung.</p>
+''' + LINS4)
+    + aufg(7, 'Gleichung aus dem Graphen', 2, r'''    <p>Der Graph gehört zu einer Polynomfunktion dritten Grades. Der markierte Punkt hat ganzzahlige Koordinaten.
+    Bestimme die Gleichung in Produktform.</p>
+''' + C_BILD_7 + C_LINS5)
+    + aufg(8, 'Linearfaktor abspalten', 3, r'''    <p>Eine Nullstelle von \( f(x) = x^3 + 3x^2 - 13x - 15 \) ist \(3\). Bestimme die übrigen und schreibe \(f\) in Produktform.</p>
+''' + C_LINS8)
+    + aufg(9, 'Dritter Schnittpunkt', 3, r'''    <p>Die Graphen von \( f(x) = x^3 - 7x^2 + 5x + 13 \) und \( g(x) = x + 1 \) schneiden sich in
+    \( (-1 \mid 0) \), \( (2 \mid 3) \) und einem dritten Punkt. Berechne ihn.</p>
+''' + C_LINS8)
     + '  <div class="gruppe-titel">Verlauf und Symmetrie</div>\n'
-    + aufg(8, 'Globalverlauf', 2, r'''    <p>Beschreibe den Globalverlauf von \( f(x) = -3x^4 + x \) (beide Enden des Graphen).</p>
+    + aufg(10, 'Globalverlauf', 2, r'''    <p>Wohin zeigen die Enden des Graphen? Begründe mit dem Leitterm.</p>
+    <p>(a) \( f(x) = -3x^4 + x \) &nbsp;&nbsp; (b) \( g(x) = 2x^5 - 9x^2 \)</p>
 ''' + LINS)
-    + aufg(9, 'Maximale Anzahlen', 1, r'''    <p>Wie viele Nullstellen und wie viele lokale Extremstellen kann eine Polynomfunktion
-    fünften Grades höchstens haben?</p>
+    + aufg(11, 'Anzahlen', 2, r'''    <p>Wie viele Nullstellen und wie viele lokale Extremstellen hat eine Polynomfunktion fünften Grades höchstens?
+    Wie viele Nullstellen hat sie mindestens? Begründe die letzte Antwort.</p>
+''' + LINS4)
+    + aufg(12, 'Symmetrie', 2, r'''    <p>Gerade, ungerade oder keines von beidem?</p>
+    <p>(a) \( y = x^6 - 4x^2 + 1 \) &nbsp;&nbsp; (b) \( y = 5x - x^3 \) &nbsp;&nbsp; (c) \( y = x^3 + x^2 \)</p>
 ''' + LINS)
-    + aufg(10, 'Symmetrie-Schnellcheck', 2, r'''    <p>Gerade, ungerade oder keines von beidem?</p>
-    <p>(a) \( y = x^4 - 2x^2 \) &nbsp;&nbsp; (b) \( y = x^3 + x \) &nbsp;&nbsp; (c) \( y = x^3 + 1 \)</p>
-''' + LINS)
+    + aufg(13, 'Graph skizzieren', 3, r'''    <p>Skizziere den Graphen von \( f(x) = \tfrac{1}{2}\,x\,(x-3)^2 \). Berechne dazu auch \( f(1) \) und \( f(4) \).</p>
+''' + C_RASTER_13 + LINS)
     + '  <div class="gruppe-titel">Extremwerte</div>\n'
-    + aufg(11, 'Lokal oder absolut?', 3, r'''    <p>Der Graph von \( f(x) = x^3 - x^2 - 2x + 1 \) hat den Hochpunkt \( H(-0.55 \mid 1.63) \).
-    Warum ist \( 1.63 \) nur ein <em>lokales</em>, kein absolutes Maximum?</p>
-''' + LINS)
-    + aufg(12, 'Begründung', 3, r'''    <p>Begründe, warum \( f(x) = x^3 + 2x \) weder ein absolutes Maximum noch ein absolutes
-    Minimum besitzt.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p>\( f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \); der Koeffizient \(a_n\)
-    heisst <strong>Leitkoeffizient</strong> und darf nicht <strong>null</strong> sein.</p>''')
-    + loes(2, r'''    <p>(a) ja, Grad 5 · (b) nein — \( \sqrt{x} = x^{1/2} \) hat keinen natürlichen Exponenten ·
-    (c) ja, Grad 2 mit \( a_2 = \tfrac{1}{4} \) · (d) nein — \(x\) steht im Exponenten.</p>''')
-    + loes(3, r'''    <p>\( f(x) = -0.4x^3 + 0.1x^2 - 0.1x \): Grad \(3\), Leitkoeffizient \(-0.4\).</p>''')
-    + loes(4, r'''    <p>\( x_1 = 1 \) und \( x_2 = -5 \) — direkt aus den Linearfaktoren.</p>''')
-    + loes(5, r'''    <p>\( x^3 - 16x = x(x^2 - 16) = x(x-4)(x+4) \Rightarrow x_1 = -4,\; x_2 = 0,\; x_3 = 4 \).</p>''')
-    + loes(6, r'''    <p>Ansatz \( f(x) = a(x+1)(x-3) \); \( f(0) = a \cdot 1 \cdot (-3) = -3a = 6 \Rightarrow a = -2 \).</p>
-    \[ f(x) = -2\,(x+1)(x-3) = -2x^2 + 4x + 6 \]''')
-    + loes(7, r'''    <p>Bei \( x = 2 \) (doppelte Nullstelle): Der Graph <strong>berührt</strong> die x-Achse.
-    Bei \( x = -3 \) (einfache Nullstelle): Er <strong>schneidet</strong> sie.</p>''')
-    + loes(8, r'''    <p>Grad 4 (gerade), \( a_4 = -3 < 0 \): <strong>beide Enden nach unten</strong> (∩-Form).</p>''')
-    + loes(9, r'''    <p>Höchstens \(5\) Nullstellen und höchstens \(4\) lokale Extremstellen.</p>''')
-    + loes(10, r'''    <p>(a) gerade (nur Exponenten 4, 2) · (b) ungerade (nur 3, 1) ·
-    (c) weder noch — das konstante Glied \(+1\) ist ein gerader Anteil neben ungeraden.</p>''')
-    + loes(11, r'''    <p>Für grosse \(x\) wächst \( x^3 \) unbeschränkt — z.B. \( f(10) = 881 \gg 1.63 \).
-    Der Wert \(1.63\) ist nur in einer <em>Umgebung</em> des Hochpunkts der grösste Funktionswert.</p>''')
-    + loes(12, r'''    <p>Grad 3 (ungerade): Für \( x \to +\infty \) wächst \(f\) über alle Grenzen, für
-    \( x \to -\infty \) fällt sie unter alle Grenzen — es gibt weder einen grössten noch einen
-    kleinsten Funktionswert. (Diese Funktion hat nicht einmal lokale Extremstellen: Sie steigt überall.)</p>''')
+    + aufg(14, 'Lokal oder absolut?', 3, r'''    <p>Der Graph von \( f(x) = -x^3 + 3x^2 + 9x - 7 \) hat den Hochpunkt \( H(3 \mid 20) \) und den Tiefpunkt \( T(-1 \mid -12) \).</p>
+    <p>(a) Berechne \( f(-4) \). Was folgt daraus für den Wert \(20\)?</p>
+    <p>(b) Bestimme den grössten und den kleinsten Funktionswert im Intervall \( [0;\, 5] \).</p>
+''' + C_LINS8)
+    + aufg(15, 'Gerader Grad', 3, r'''    <p>Der Graph von \( f(x) = x^4 - 8x^2 + 3 \) hat die Tiefpunkte \( (-2 \mid -13) \) und \( (2 \mid -13) \) und den Hochpunkt
+    \( (0 \mid 3) \). Hat \(f\) ein absolutes Minimum? Ein absolutes Maximum? Begründe.</p>
+''' + LINS4)
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p>Grad \(5\), Leitkoeffizient \(-3\), \(y\)-Achsenabschnitt \(-7\). Die Reihenfolge der Summanden spielt keine Rolle.</p>''')
+    + loes(2, r'''    <p>(a) ja, Grad 5. (b) nein, \( \sqrt{x} = x^{1/2} \) hat keinen natürlichen Exponenten.
+    (c) ja, Grad 2 mit Leitkoeffizient \( \tfrac{1}{4} \). (d) nein, \(x\) steht im Exponenten.</p>''')
+    + loes(3, r'''    <p>(a) \( f(x) = -\tfrac{1}{2}x^4 + 3x^2 + 4 \): Grad 4, Leitkoeffizient \( -\tfrac{1}{2} \).
+    (b) Die höchste Potenz ist \( 2x \cdot x^2 = 2x^3 \): Grad 3, Leitkoeffizient \(2\).</p>''')
+    + loes(4, r'''    <p>(a) \( 1 + 2 + 3 = 6 \). (b) \(0\) ist einfach: Der Graph schneidet die \(x\)-Achse. \(1\) ist doppelt: Er berührt sie.
+    \(-5\) ist dreifach: Er schneidet sie in einem Terrassenpunkt.</p>''')
+    + loes(5, r'''    <p>(a) \( x^2(x^2 - 3x - 10) = x^2(x-5)(x+2) = 0 \): Nullstellen \(-2\), \(0\) (doppelt) und \(5\).</p>
+    <p>(b) Mit \( z = x^2 \): \( z^2 - 5z - 36 = (z-9)(z+4) = 0 \). \( z = 9 \) gibt \( x = \pm 3 \), \( z = -4 \) gibt keine reelle Lösung.
+    Nullstellen \(-3\) und \(3\).</p>''')
+    + loes(6, r'''    <p>Ansatz \( f(x) = a(x+1)(x-3) \). \( f(0) = -3a = 6 \) gibt \( a = -2 \), also \( f(x) = -2(x+1)(x-3) \).</p>''')
+    + loes(7, r'''    <p>Der Graph berührt die \(x\)-Achse bei \(-2\) (doppelt) und schneidet sie bei \(1\) (einfach):
+    \( f(x) = a(x+2)^2(x-1) \). Der Punkt \( (0 \mid 2) \) gibt \( f(0) = -4a = 2 \), also \( a = -\tfrac{1}{2} \) und
+    \( f(x) = -\tfrac{1}{2}(x+2)^2(x-1) \).</p>''')
+    + loes(8, r'''    <p>\( (x^3 + 3x^2 - 13x - 15) : (x - 3) = x^2 + 6x + 5 = (x+1)(x+5) \). Die übrigen Nullstellen sind \(-1\) und \(-5\),
+    \( f(x) = (x-3)(x+1)(x+5) \).</p>''')
+    + loes(9, r'''    <p>Gleichsetzen: \( x^3 - 7x^2 + 4x + 12 = 0 \). Bekannt sind die Lösungen \(-1\) und \(2\), also lässt sich
+    \( (x+1)(x-2) = x^2 - x - 2 \) abspalten: \( (x^2 - x - 2)(x - 6) = 0 \).</p>
+    <p>\( x = 6 \), \( g(6) = 7 \): Der dritte Schnittpunkt ist \( (6 \mid 7) \).</p>''')
+    + loes(10, r'''    <p>(a) Leitterm \( -3x^4 \): gerader Grad, negativ, beide Enden nach unten.
+    (b) Leitterm \( 2x^5 \): ungerader Grad, positiv, von links unten nach rechts oben.</p>''')
+    + loes(11, r'''    <p>Höchstens \(5\) Nullstellen und höchstens \(4\) lokale Extremstellen. Mindestens \(1\) Nullstelle: Der Grad ist ungerade,
+    die Enden zeigen in entgegengesetzte Richtungen, also kreuzt der Graph die \(x\)-Achse.</p>''')
+    + loes(12, r'''    <p>(a) gerade, nur die Exponenten 6, 2 und 0. (b) ungerade, nur die Exponenten 1 und 3.
+    (c) weder noch, die Exponenten 3 und 2 sind gemischt.</p>''')
+    + loes(13, r'''    <p>Grad 3 mit positivem Leitkoeffizienten: von links unten nach rechts oben. \(0\) ist einfach (schneiden), \(3\) ist doppelt
+    (berühren). \( f(1) = \tfrac{1}{2} \cdot 1 \cdot 4 = 2 \), \( f(4) = \tfrac{1}{2} \cdot 4 \cdot 1 = 2 \).</p>
+''' + C_BILD_L13)
+    + loes(14, r'''    <p>(a) \( f(-4) = 64 + 48 - 36 - 7 = 69 \). Das ist mehr als \(20\). Der Wert \(20\) ist nur ein lokales Maximum.</p>
+    <p>(b) Im Intervall liegt nur der Hochpunkt, \(-1\) gehört nicht dazu. Ränder: \( f(0) = -7 \) und
+    \( f(5) = -125 + 75 + 45 - 7 = -12 \). Der grösste Wert ist \(20\) (bei \( x = 3 \)), der kleinste \(-12\) (am Rand \( x = 5 \)).</p>''')
+    + loes(15, r'''    <p>Grad 4 mit positivem Leitkoeffizienten: Beide Enden zeigen nach oben. Der tiefste Tiefpunkt ist also der tiefste Punkt überhaupt,
+    \(-13\) ist das absolute Minimum (an zwei Stellen). Ein absolutes Maximum gibt es nicht, die Werte werden beliebig gross.
+    \(3\) ist nur ein lokales Maximum.</p>''')
 )
 
 C_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Extremwerte werden
-    <strong>grafisch</strong> bestimmt (Graph zeichnen bzw. Grafikrechner) — Differentialrechnung wird
-    nicht vorausgesetzt. Musterlösungen am Ende.</p>
+    <p>Sechs Anwendungsaufgaben, nach Schwierigkeit geordnet. <strong>Hilfsmittel:</strong> Taschenrechner und Formelsammlung.
+    Hoch- und Tiefpunkte und andere Stellen näherst du mit der <strong>Tabellenfunktion</strong> an: Step \(1\), dann \(0.1\),
+    dann \(0.01\). Notiere die Zeilen, mit denen du begründest. Musterlösungen ab einer neuen Seite am Ende.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Verpackung</td><td>Die offene Schachtel</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Biologie</td><td>Truthahn-Population</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Meteorologie</td><td>Temperaturverlauf</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">4</td><td>Fahrzeugbau</td><td>Flüssigkeitstank</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Geometrie</td><td>Kegel in der Kugel</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Fertigung</td><td>Tisch aus der Marmorplatte</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Medizin</td><td>Wirkstoff im Blut</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Wirtschaft</td><td>Gewinn einer Werkstatt</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Spielplatz</td><td>Profil einer Rutschbahn</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Holzbau</td><td>Durchbiegung eines Trägers</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Gestaltung</td><td>Gerüst einer Laterne</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Drechslerei</td><td>Zylinder aus der Holzkugel</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Die offene Schachtel', 2, r'''    <p>Aus einem Karton von \( 20 \times 15 \) cm wird eine offene Schachtel gefaltet: In den vier
-    Ecken wird je ein Quadrat der Seite \(x\) ausgeschnitten.</p>
-    <p>(a) Zeige: \( V(x) = x(20-2x)(15-2x) = 4x^3 - 70x^2 + 300x \). Grad? Sinnvoller Bereich?</p>
-    <p>(b) Bestimme grafisch das maximale Volumen und das zugehörige \(x\).</p>
-    <p>(c) Für welche \(x\) fasst die Schachtel genau \( 300\ \text{cm}^3 \)? (grafisch, zwei Lösungen)</p>
-''' + LINS4, tag='Verpackung')
-    + aufg(2, 'Truthahn-Population', 2, r'''    <p>Auf einer Insel ohne natürliche Feinde entwickelt sich eine ausgesetzte Truthahn-Population
-    näherungsweise gemäss \( h(t) = -0.00001\,t^3 + 0.002\,t^2 + 1.5\,t + 100 \) (\(t\) in Tagen).</p>
-    <p>(a) Bestimme die Anfangspopulation und skizziere den Graphen für \( 0 \leq t \leq 550 \).</p>
-    <p>(b) Wann ist die Population maximal, und wie gross ist sie dann?</p>
-    <p>(c) Wann sagt das Modell das Verschwinden der Population voraus? Deute biologisch.</p>
-''' + LINS4, tag='Biologie')
-    + aufg(3, 'Temperaturverlauf', 3, r'''    <p>Die Temperatur einer Stadt über 24 Stunden: \( T(t) = 0.01\,t(t-24)(t-18) + 10 \) in °C,
-    \( t = 0 \) um 8 Uhr morgens.</p>
-    <p>(a) Bestimme \( T(0) \), \( T(18) \), \( T(24) \) — was fällt auf?</p>
-    <p>(b) Bestimme grafisch Höchst- und Tiefsttemperatur samt Uhrzeit sowie die Wertemenge.</p>
-    <p>(c) Wann beträgt die Temperatur \(20\) °C?</p>
-''' + LINS4, tag='Meteorologie')
-    + aufg(4, 'Flüssigkeitstank', 3, r'''    <p>Ein Tank besteht aus einem Zylinder mit zwei angesetzten Halbkugeln (alle Radius \(x\));
-    Gesamtlänge \(4.2\) m. Es gilt \( V(x) = 4.2\,\pi x^2 - \tfrac{2}{3}\pi x^3 \).</p>
-    <p>(a) Leite die Formel her (Zylinderlänge \( 4.2 - 2x \)) und begründe \( 0 < x \leq 2.1 \).</p>
-    <p>(b) Für welchen Radius fasst der Tank \( 25\ \text{m}^3 \)? (grafisch, Probe)</p>
-    <p>(c) Bei welchem \(x\) ist \(V\) maximal? Welche Form hat der Tank dann?</p>
-''' + LINS4, tag='Fahrzeugbau')
-    + aufg(5, 'Kegel in der Kugel', 3, r'''    <p>In eine Kugel mit Radius \( r_1 = 2 \) dm wird ein gerader Kreiskegel (Radius \(r_2\),
-    Höhe \(h\)) einbeschrieben. Nach dem Höhensatz gilt \( r_2^2 = h\,(2r_1 - h) = h\,(4 - h) \).</p>
-    <p>(a) Zeige: \( V(h) = \tfrac{\pi}{3}\,h^2\,(4 - h) \). Welchen Grad hat dieses Polynom in \(h\)?</p>
-    <p>(b) Bestimme grafisch, für welche Höhe \(h\) das Kegelvolumen maximal wird.</p>
-    <p>(c) Gib \( r_2 \) und \( V_{\max} \) an.</p>
-''' + LINS4, tag='Geometrie')
-    + aufg(6, 'Tisch aus der Marmorplatte', 3, r'''    <p>Die Bruchkante einer Marmorplatte folgt näherungsweise \( y = x^2 - 4.6x + 4.93 \)
-    (für \( 0 \leq x \leq 1.7 \), Masse in m). Daraus soll ein rechteckiger Tisch mit Ecke
-    \( P(a \mid y(a)) \) geschnitten werden: Fläche \( A(a) = a \cdot y(a) \).</p>
-    <p>(a) Zeige: \( A(a) = a^3 - 4.6a^2 + 4.93a \) — eine Polynomfunktion dritten Grades.</p>
-    <p>(b) Bestimme grafisch das optimale \(a\) und die maximale Fläche.</p>
-    <p>(c) Gib die beiden Seitenlängen des optimalen Tischs an.</p>
-''' + LINS4, tag='Fertigung')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) Ausmultiplizieren liefert \( 4x^3 - 70x^2 + 300x \) — Grad 3; sinnvoll: \( 0 < x < 7.5 \).</p>
-    <p>(b) Hochpunkt bei \( x \approx 2.83 \) cm mit \( V_{\max} \approx 379\ \text{cm}^3 \).</p>
-    <p>(c) Ablesen am Graphen: \( x \approx 1.5 \) cm und \( x \approx 4.6 \) cm
-    (Kontrolle: \( V(1.5) \approx 306 \), genauer \( x_1 \approx 1.46 \); \( V(4.6) \approx 297 \),
-    genauer \( x_2 \approx 4.65 \) — Ablesegenauigkeit genügt).</p>''')
-    + loes(2, r'''    <p>(a) \( h(0) = 100 \) Tiere.</p>
-    <p>(b) Hochpunkt bei \( t = 300 \) Tagen: \( h(300) = 460 \) Tiere.</p>
-    <p>(c) Nullstelle bei \( t \approx 523 \) Tagen — das Modell sagt den Zusammenbruch voraus,
-    plausibel durch Überweidung der begrenzten Insel-Ressourcen. Danach verliert das Polynom-Modell
-    seine Gültigkeit (negative Bestände).</p>''')
-    + loes(3, r'''    <p>(a) \( T(0) = T(18) = T(24) = 10 \) °C — an den Nullstellen des Produktterms bleibt nur
-    die Verschiebung \(+10\).</p>
-    <p>(b) Hochpunkt \( t \approx 6.8 \) (≈ 14:50 Uhr): \( T_{\max} \approx 23.1 \) °C; Tiefpunkt
-    \( t \approx 21.2 \) (≈ 5:10 Uhr): \( T_{\min} \approx 8.1 \) °C. \( W \approx [8.1;\, 23.1] \).</p>
-    <p>(c) \( t \approx 3.3 \) (≈ 11:15 Uhr) und \( t \approx 11.0 \) (≈ 19:00 Uhr); die dritte
-    Lösung \( t \approx 27.7 \) liegt ausserhalb von \( D = [0;\, 24] \).</p>''')
-    + loes(4, r'''    <p>(a) \( V = \pi x^2 (4.2 - 2x) + \tfrac{4}{3}\pi x^3 = 4.2\pi x^2 - \tfrac{2}{3}\pi x^3 \);
-    die Halbkugeln brauchen zusammen die Länge \(2x \leq 4.2\).</p>
-    <p>(b) \( x \approx 1.59 \) m (Probe: \( V(1.592) \approx 25.0\ \text{m}^3 \) ✓).</p>
-    <p>(c) \(V\) wächst auf dem ganzen Bereich — Randmaximum bei \( x = 2.1 \) m mit
-    \( V \approx 38.8\ \text{m}^3 \): Der Tank ist dann eine reine Kugel.</p>''')
-    + loes(5, r'''    <p>(a) \( V = \tfrac{\pi}{3} r_2^2 h = \tfrac{\pi}{3} h(4-h) \cdot h = \tfrac{\pi}{3} h^2 (4-h) \)
-    — Grad 3 in \(h\).</p>
-    <p>(b) Hochpunkt bei \( h = \tfrac{8}{3} \approx 2.67 \) dm.</p>
-    <p>(c) \( r_2 = \sqrt{h(4-h)} = \tfrac{\sqrt{32}}{3} \approx 1.89 \) dm;
-    \( V_{\max} = \tfrac{256\pi}{81} \approx 9.93\ \text{dm}^3 \).</p>''')
-    + loes(6, r'''    <p>(a) \( A(a) = a(a^2 - 4.6a + 4.93) = a^3 - 4.6a^2 + 4.93a \). ✓</p>
-    <p>(b) Hochpunkt bei \( a \approx 0.69 \) m mit \( A_{\max} \approx 1.54\ \text{m}^2 \).</p>
-    <p>(c) Seiten \( a \approx 0.69 \) m und \( y(0.69) \approx 2.23 \) m.</p>''')
+    + aufg(1, 'Wirkstoff im Blut', 2, r'''    <p>Nach der Einnahme einer Tablette beschreibt \( c(t) = 0.05\,t\,(12 - t)^2 \) die Konzentration eines Wirkstoffs im Blut
+    (in mg/L), \(t\) in Stunden, \( 0 \leq t \leq 12 \).</p>
+    <p>(a) Gib die Nullstellen mit ihrer Vielfachheit an. Was sagt die zweite über das Ende des Verlaufs?</p>
+    <p>(b) Wann ist die Konzentration am höchsten, und wie hoch ist sie?</p>
+    <p>(c) Der Wirkstoff wirkt ab \(8\) mg/L. Wie lange wirkt er (auf \(0.1\) h genau)?</p>
+''' + C_LINS8, tag='Medizin')
+    + aufg(2, 'Gewinn einer Werkstatt', 2, r'''    <p>Eine Werkstatt stellt pro Woche \(x\) Lampen her (\( 0 \leq x \leq 40 \)). Der Gewinn in CHF ist ungefähr</p>
+    \[ G(x) = -0.05x^3 + 1.5x^2 + 15x - 300 \]
+    <p>(a) Berechne \( G(0) \) und deute den Wert.</p>
+    <p>(b) Bei welchen Stückzahlen macht die Werkstatt Gewinn?</p>
+    <p>(c) Bei welcher Stückzahl ist der Gewinn am grössten, und wie gross ist er?</p>
+    <p>(d) Woran erkennst du schon am Term, dass der Gewinn bei grossen Stückzahlen sinkt?</p>
+''' + C_LINS8, tag='Wirtschaft')
+    + aufg(3, 'Profil einer Rutschbahn', 2, r'''    <p>Eine Rutschbahn beginnt \(3\) m über dem Boden und endet \(4\) m weiter vorne ohne Knick am Boden. Im Modell hat sie das Profil
+    \( f(x) = a\,(x - 4)^2 (x + 2) \) für \( 0 \leq x \leq 4 \) (in Metern).</p>
+    <p>(a) Warum passt der Faktor \( (x - 4)^2 \) zum Ende ohne Knick?</p>
+    <p>(b) Bestimme \(a\) als Bruch.</p>
+    <p>(c) Wie hoch ist die Bahn in der Mitte, bei \( x = 2 \)?</p>
+    <p>(d) Bei welchem \(x\) ist sie \(2\) m hoch (auf \(0.01\) m genau)?</p>
+''' + C_LINS8, tag='Spielplatz')
+    + aufg(4, 'Durchbiegung eines Trägers', 3, r'''    <p>Ein \(6\) m langer Holzträger liegt an beiden Enden auf und biegt sich unter einer gleichmässigen Last durch. An der Stelle \(x\)
+    (in m) beträgt die Durchbiegung in mm</p>
+    \[ w(x) = 0.03\,(x^4 - 12x^3 + 216x), \qquad 0 \leq x \leq 6 \]
+    <p>(a) Zeige, dass \(0\) und \(6\) Nullstellen sind, und erkläre, warum das so sein muss.</p>
+    <p>(b) Bestimme alle weiteren Nullstellen des Polynoms. Warum haben sie für den Träger keine Bedeutung?</p>
+    <p>(c) Wo ist die Durchbiegung am grössten, und wie gross ist sie?</p>
+    <p>(d) In welchem Bereich beträgt sie mehr als \(10\) mm (auf \(0.1\) m genau)?</p>
+''' + C_LINS12, tag='Holzbau')
+    + aufg(5, 'Gerüst einer Laterne', 3, r'''    <p>Aus einer \(240\) cm langen Holzleiste entsteht das Kantengerüst einer quaderförmigen Laterne. Die Grundfläche ist doppelt so
+    lang wie breit. \(a\) ist die Breite, \(h\) die Höhe (in cm). Die ganze Leiste wird gebraucht.</p>
+    <p>(a) Zeige: \( h = 60 - 3a \) und \( V(a) = 120a^2 - 6a^3 \). Welche Werte von \(a\) sind möglich?</p>
+    <p>(b) Bei welchen Massen ist das Volumen am grössten (auf \(0.1\) cm genau)?</p>
+    <p>(c) Die Laterne soll genau \(5\) Liter fassen. Bestimme alle passenden Breiten und Höhen (auf \(0.1\) cm genau).</p>
+''' + C_LINS12, tag='Gestaltung')
+    + aufg(6, 'Zylinder aus der Holzkugel', 3, r'''    <p>Aus einer Holzkugel mit Radius \(10\) cm wird ein gerader Zylinder mit Radius \(r\) und Höhe \(h\) gedrechselt. Seine beiden Kreisränder
+    liegen auf der Kugel.</p>
+    <p>(a) Zeige mit einer Skizze: \( V(h) = \pi\,(100h - \tfrac{1}{4}h^3) \). Welchen Grad hat \(V\)?</p>
+    <p>(b) Bei welcher Höhe ist der Zylinder am grössten (auf \(0.01\) cm genau)? Gib auch \(r\) und das Volumen an.</p>
+    <p>(c) Wie viel Prozent des Holzes bleiben dann im Zylinder?</p>
+    <p>(d) Der Zylinder soll \(2000\ \text{cm}^3\) haben. Welche Höhen sind möglich (auf \(0.1\) cm genau)?</p>
+''' + C_LINS12, tag='Drechslerei')
+    + '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) \(0\) ist einfach, \(12\) ist doppelt. Bei \(12\) berührt der Graph die Achse: Die Konzentration klingt allmählich aus und
+    bricht nicht plötzlich ab.</p>
+    <p>(b) \( c(3) = 12.15 \), \( c(4) = 12.8 \), \( c(5) = 12.25 \). Auch mit Step \(0.1\) und \(0.01\) bleibt \( t = 4 \) die grösste Zeile.
+    Nach \(4\) Stunden sind es \(12.8\) mg/L.</p>
+    <p>(c) \( c(t) = 8 \) bei \( t \approx 1.43 \) und \( t \approx 7.33 \). Der Wirkstoff wirkt rund \(5.9\) Stunden.</p>''')
+    + loes(2, r'''    <p>(a) \( G(0) = -300 \): Auch ohne Lampen entstehen Kosten von \(300\) CHF (Fixkosten).</p>
+    <p>(b) Tabelle mit Step \(1\): \( G(11) = -20.05 \), \( G(12) = 9.60 \) und \( G(33) = 31.65 \), \( G(34) = -21.20 \).
+    Gewinn bei \(12\) bis \(33\) Lampen.</p>
+    <p>(c) \( G(23) = 230.15 \), \( G(24) = 232.80 \), \( G(25) = 231.25 \). Am grössten bei \(24\) Lampen: \(232.80\) CHF.</p>
+    <p>(d) Der Leitterm \( -0.05x^3 \) ist für grosse \(x\) entscheidend, und er ist negativ.</p>''')
+    + loes(3, r'''    <p>(a) \(4\) ist eine doppelte Nullstelle: Der Graph berührt die \(x\)-Achse, er läuft also flach in den Boden aus.</p>
+    <p>(b) \( f(0) = a \cdot 16 \cdot 2 = 32a = 3 \) gibt \( a = \tfrac{3}{32} \).</p>
+    <p>(c) \( f(2) = \tfrac{3}{32} \cdot 4 \cdot 4 = 1.5 \), also \(1.5\) m.</p>
+    <p>(d) \( f(1.5) \approx 2.05 \) und \( f(1.6) \approx 1.94 \), verfeinert \( x \approx 1.55 \) m.</p>''')
+    + loes(4, r'''    <p>(a) \( w(0) = 0 \) und \( w(6) = 0.03\,(1296 - 2592 + 1296) = 0 \). An den Auflagern kann sich der Träger nicht senken.</p>
+    <p>(b) \( x^4 - 12x^3 + 216x = x\,(x^3 - 12x^2 + 216) = x\,(x-6)(x^2 - 6x - 36) \). Aus \( x^2 - 6x - 36 = 0 \) folgt
+    \( x = 3 \pm \sqrt{45} \), also \( x \approx -3.71 \) und \( x \approx 9.71 \). Beide Stellen liegen ausserhalb des Trägers.</p>
+    <p>(c) \( w(2) = 10.56 \), \( w(3) = 12.15 \), \( w(4) = 10.56 \), auch verfeinert ist \( x = 3 \) die grösste Zeile.
+    In der Mitte sind es \(12.15\) mm.</p>
+    <p>(d) \( w(x) = 10 \) bei \( x \approx 1.83 \) und \( x \approx 4.17 \): zwischen rund \(1.8\) m und \(4.2\) m.</p>''')
+    + loes(5, r'''    <p>(a) Der Quader hat je vier Kanten \(a\), \(2a\) und \(h\): \( 4a + 8a + 4h = 240 \), also \( h = 60 - 3a \).
+    \( V(a) = a \cdot 2a \cdot (60 - 3a) = 120a^2 - 6a^3 \). Die Höhe muss positiv sein: \( 0 < a < 20 \).</p>
+    <p>(b) \( V(13) = 7098 \), \( V(14) = 7056 \), verfeinert \( a \approx 13.3 \) cm. Die Länge ist \(26.7\) cm, die Höhe \(20.0\) cm und das
+    Volumen rund \(7111\ \text{cm}^3\), also \(7.1\) Liter.</p>
+    <p>(c) \( V(a) = 5000 \) bei \( a \approx 8.5 \) cm (Höhe \(34.4\) cm) und \( a \approx 17.2 \) cm (Höhe \(8.5\) cm).</p>''')
+    + loes(6, r'''    <p>(a) Im Querschnitt bilden \(r\), \( \tfrac{h}{2} \) und der Kugelradius ein rechtwinkliges Dreieck: \( r^2 = 100 - \tfrac{1}{4}h^2 \).
+    Also \( V = \pi r^2 h = \pi\,(100h - \tfrac{1}{4}h^3) \), Grad 3.</p>
+    <p>(b) Die grösste Zeile liegt bei \( h \approx 11.55 \) cm. Dann ist \( r = \sqrt{100 - \tfrac{1}{4} \cdot 11.55^2} \approx 8.16 \) cm und
+    \( V \approx 2418\ \text{cm}^3 \).</p>
+    <p>(c) Die Kugel hat \( \tfrac{4}{3}\pi \cdot 10^3 \approx 4189\ \text{cm}^3 \). \( 2418 : 4189 \approx 0.577 \), also rund \(58\,\%\).</p>
+    <p>(d) \( h \approx 7.4 \) cm (breiter, flacher Zylinder) und \( h \approx 15.3 \) cm (schmaler, hoher Zylinder).</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════

@@ -30,40 +30,52 @@ MathJax = {
     <h1>Handout — Theorie</h1>
   </header>
 
-
   <h2>1. Definition</h2>
 
   <div class="block block-def">
     <div class="block-titel">📘 Polynomfunktion n-ten Grades</div>
-    <p>Eine Funktion \( f : \mathbb{R} \longrightarrow \mathbb{R} \) mit einer Gleichung der Form</p>
-    \[ y = f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad n \in \mathbb{N} \]
-    <p>heisst <strong>Polynomfunktion</strong> (ganzrationale Funktion), mit \( a_k \in \mathbb{R} \)
-    und \( a_n \neq 0 \). \(n\) heisst <strong>Grad</strong>, \(a_n\) <strong>Leitkoeffizient</strong>.</p>
+    \[ f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad a_n \neq 0 \]
+    <p>Exponenten: natürliche Zahlen \(0,\, 1,\, 2,\, \dots\); <strong>Koeffizienten</strong> \(a_0, \dots, a_n\): reelle Zahlen;
+    \( D = \mathbb{R} \). Der höchste Exponent \(n\) heisst <strong>Grad</strong>, \(a_n\) <strong>Leitkoeffizient</strong>,
+    \( a_n x^n \) <strong>Leitterm</strong>. \( a_0 = f(0) \) ist der \(y\)-Achsenabschnitt.</p>
   </div>
 
-  <p><strong>Spezialfälle:</strong> Grad 1 = lineare Funktion, Grad 2 = quadratische Funktion,
-  Potenzfunktionen \( a_n x^n \) = Polynomfunktionen mit nur einem Term. Eine Polynomfunktion ist
-  eine Linearkombination von Potenzfunktionen.</p>
+  <p><strong>Spezialfälle:</strong> Grad 0: konstante Funktion (\( a_0 \neq 0 \)). Grad 1: lineare Funktion.
+  Grad 2: quadratische Funktion. Nur ein Term: Potenzfunktion \( a \cdot x^n \) mit \( n > 0 \).</p>
 
   <h2>2. Linearfaktoren und Nullstellen</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Linearfaktordarstellung</div>
-    <p>Sind \( x_1, \dots, x_n \) die Nullstellen, so gilt</p>
+    <p>Hat \(f\) vom Grad \(n\) genau \(n\) reelle Nullstellen \( x_1, \dots, x_n \) (mehrfache mehrfach gezählt), so gilt</p>
     \[ f(x) = a_n \cdot (x - x_1)(x - x_2) \cdots (x - x_n) \]
-    <p>Jeder Linearfaktor liefert genau eine Nullstelle (Satz vom Nullprodukt) — und umgekehrt.</p>
+    <p>\( x_1 \) ist genau dann eine Nullstelle, wenn \( (x - x_1) \) ein Faktor ist. Hat \(f\) weniger reelle Nullstellen,
+    bleibt ein Faktor ohne Nullstelle stehen, zum Beispiel \( x^2 + 1 \).</p>
   </div>
+
+  <h3>Nullstellen berechnen</h3>
+  <ul>
+    <li><strong>Ausklammern</strong>, wenn \( a_0 = 0 \), dann Satz vom Nullprodukt. Nie durch \(x\) dividieren.</li>
+    <li><strong>Substitution</strong> \( z = x^2 \), wenn nur \( x^4 \), \( x^2 \) und eine Konstante vorkommen.</li>
+    <li><strong>Linearfaktor abspalten:</strong> eine Nullstelle \( x_1 \) raten (bei ganzzahligen Koeffizienten ist jede ganzzahlige
+    Nullstelle ein Teiler von \( a_0 \)), dann \( f(x) = (x - x_1) \cdot g(x) \) mit Polynomdivision oder
+    Koeffizientenvergleich. \( g \) hat einen Grad weniger.</li>
+  </ul>
+
+  <h3>Gleichung bestimmen</h3>
+  <p>Nullstellen mit Vielfachheit ablesen, Produktform mit Streckfaktor \(a\) ansetzen, einen weiteren Punkt des Graphen
+  einsetzen (oft den \(y\)-Achsenabschnitt) und nach \(a\) auflösen.</p>
 
   <h3>Vielfachheit einer Nullstelle</h3>
   <table class="ftb-tabelle">
     <thead><tr><th>Vielfachheit</th><th>Faktor</th><th>Graph an der Nullstelle</th></tr></thead>
     <tbody>
       <tr><td class="li">einfach</td><td>\( (x-x_1)^1 \)</td><td class="li"><strong>schneidet</strong> die x-Achse (Vorzeichenwechsel)</td></tr>
-      <tr><td class="li">doppelt</td><td>\( (x-x_1)^2 \)</td><td class="li"><strong>berührt</strong> die x-Achse (Hoch-/Tiefpunkt auf der Achse)</td></tr>
-      <tr><td class="li">dreifach</td><td>\( (x-x_1)^3 \)</td><td class="li"><strong>schneidet terrassenförmig</strong> abgeflacht</td></tr>
+      <tr><td class="li">doppelt</td><td>\( (x-x_1)^2 \)</td><td class="li"><strong>berührt</strong> die x-Achse (Hoch- oder Tiefpunkt auf der Achse, kein Vorzeichenwechsel)</td></tr>
+      <tr><td class="li">dreifach</td><td>\( (x-x_1)^3 \)</td><td class="li"><strong>schneidet</strong> in einem Terrassenpunkt (Sattelpunkt, Vorzeichenwechsel)</td></tr>
     </tbody>
   </table>
 
-  <h2>3. Globalverlauf</h2>
+  <h2 style="break-before:page">3. Globalverlauf</h2>
   <p>Für grosse \( |x| \) dominiert der Leitterm \( a_n x^n \):</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Grad \(n\)</th><th>\( a_n > 0 \)</th><th>\( a_n < 0 \)</th></tr></thead>
@@ -80,24 +92,30 @@ MathJax = {
     <div class="block-titel">📘 Hochpunkt, Tiefpunkt, lokal und absolut</div>
     <p>Ein <strong>Hochpunkt</strong> \(H\) ist ein lokal höchster Punkt des Graphen (\(y\)-Koordinate:
     <strong>lokales/relatives Maximum</strong>), ein <strong>Tiefpunkt</strong> \(T\) ein lokal tiefster
-    Punkt (lokales Minimum). Ein <strong>absolutes</strong> Maximum/Minimum ist der grösste bzw.
-    kleinste Funktionswert überhaupt — Polynomfunktionen ungeraden Grades besitzen keines, da sie
-    unbeschränkt wachsen und fallen.</p>
+    Punkt (lokales Minimum). Ein <strong>absolutes (globales)</strong> Maximum oder Minimum ist der grösste oder
+    kleinste Funktionswert überhaupt.</p>
   </div>
+  <ul>
+    <li><strong>Ungerader Grad:</strong> auf \( \mathbb{R} \) weder absolutes Maximum noch Minimum.</li>
+    <li><strong>Gerader Grad</strong> (\( n \geq 2 \)): genau eines, ein Minimum bei \( a_n > 0 \), ein Maximum bei \( a_n < 0 \).</li>
+    <li><strong>Auf einem Intervall</strong> \( [a;\, b] \): beide. Extrempunkte mit den Randwerten \( f(a) \) und \( f(b) \) vergleichen.</li>
+  </ul>
+  <p><strong>Bestimmen:</strong> Grad 2 exakt mit \( x_S = -\dfrac{b}{2a} \), \( y_S = f(x_S) \). Ab Grad 3 mit der Tabellenfunktion
+  des TI-30X: Step \(1\), Umkehr der Werte suchen, dann ab der Zeile davor mit Step \(0.1\) und \(0.01\) verfeinern.</p>
 
   <h2>5. Symmetrie-Schnellcheck</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:45%">nur gerade Exponenten (inkl. \(a_0\))</td><td class="li"><strong>gerade</strong> Funktion — achsensymmetrisch zur \(y\)-Achse</td></tr>
-      <tr><td class="li">nur ungerade Exponenten (also \(a_0 = 0\))</td><td class="li"><strong>ungerade</strong> Funktion — punktsymmetrisch zum Ursprung</td></tr>
-      <tr><td class="li">gemischte Exponenten</td><td class="li">weder gerade noch ungerade</td></tr>
+      <tr><td class="li" style="width:45%">nur gerade Exponenten (inkl. \(a_0\))</td><td class="li"><strong>gerade</strong> Funktion, achsensymmetrisch zur \(y\)-Achse</td></tr>
+      <tr><td class="li">nur ungerade Exponenten (also \(a_0 = 0\))</td><td class="li"><strong>ungerade</strong> Funktion, punktsymmetrisch zum Ursprung</td></tr>
+      <tr><td class="li">gemischte Exponenten</td><td class="li">weder gerade noch ungerade (Symmetrie zu einer anderen Achse oder einem anderen Punkt ist möglich)</td></tr>
     </tbody>
   </table>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
     <p>Grad und Leitkoeffizient bestimmen den <strong>Globalverlauf</strong>, die Linearfaktoren die
-    <strong>Nullstellen</strong> samt Vielfachheit (schneiden — berühren — Terrassen-Schnitt).
+    <strong>Nullstellen</strong> samt Vielfachheit (schneiden, berühren, Terrassenpunkt).
     Hoch- und Tiefpunkte sind <strong>lokale</strong> Extremwerte.</p>
   </div>
 

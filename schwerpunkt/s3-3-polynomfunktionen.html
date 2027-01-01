@@ -214,7 +214,7 @@ MathJax = {
   <h1 class="pt-h1">3.3 Polynomfunktionen</h1>
 </div>
 
-<p class="lead">Eine <strong>Polynomfunktion</strong> (ganzrationale Funktion) ist eine Summe von Potenzfunktionen mit natürlichen Exponenten. Hier lernst du, Grad und Leitkoeffizient zu lesen, den Zusammenhang zwischen <strong>Linearfaktoren und Nullstellen</strong> herzustellen (auch mehrfache Nullstellen), den Verlauf des Graphen qualitativ zu charakterisieren und <strong>Hoch- und Tiefpunkte</strong> grafisch zu bestimmen.</p>
+<p class="lead">Eine <strong>Polynomfunktion</strong> (ganzrationale Funktion) ist eine Summe aus Vielfachen der Potenzen \(1,\, x,\, x^2,\, x^3,\, \dots\) Hier lernst du, Grad und Leitkoeffizient zu lesen, den Zusammenhang zwischen <strong>Linearfaktoren und Nullstellen</strong> herzustellen (auch mehrfache Nullstellen), den Verlauf des Graphen qualitativ zu charakterisieren und <strong>Hoch- und Tiefpunkte</strong> mit Graph und Wertetabelle zu bestimmen.</p>
 
 <div class="rlp-kompetenzen">
   <div class="rlp-titel">📋 Kompetenzen nach RLP 2030 — Teilgebiet 3.3</div>
@@ -231,12 +231,12 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann eine Polynomfunktion \(f(x) = a_n x^n + \dots + a_1 x + a_0\) erkennen, ihren Grad und ihren Leitkoeffizienten angeben.</li>
-      <li>Ich kann aus Nullstellen die Linearfaktordarstellung aufstellen — und umgekehrt aus Linearfaktoren die Nullstellen ablesen.</li>
-      <li>Ich kann einfache, doppelte und dreifache Nullstellen am Graphen unterscheiden (schneiden, berühren, Terrassen-Schnitt).</li>
-      <li>Ich kann den Globalverlauf aus Grad und Leitkoeffizient vorhersagen und die maximale Anzahl Nullstellen und lokaler Extremstellen angeben.</li>
-      <li>Ich kann Hochpunkte und Tiefpunkte am Graphen ablesen und lokale von absoluten Extremwerten unterscheiden.</li>
-      <li>Ich kann Polynomfunktionen mit dem Schnellcheck der Exponenten auf Symmetrie untersuchen.</li>
+      <li>Ich kann entscheiden, ob ein Term eine Polynomfunktion beschreibt, und Grad und Leitkoeffizient angeben.</li>
+      <li>Ich kann Nullstellen aus den Linearfaktoren ablesen und umgekehrt die Gleichung aus Nullstellen und einem Punkt oder aus dem Graphen aufstellen.</li>
+      <li>Ich kann Nullstellen berechnen: durch Ausklammern, mit einer Substitution oder indem ich einen Linearfaktor abspalte.</li>
+      <li>Ich kann einfache, doppelte und dreifache Nullstellen am Term und am Graphen unterscheiden und begründen, wo das Vorzeichen wechselt.</li>
+      <li>Ich kann den Graphen ohne Hilfsmittel skizzieren: Verlauf der Enden, Nullstellen, höchstens mögliche Anzahl Extremstellen und Symmetrie.</li>
+      <li>Ich kann Hoch- und Tiefpunkte mit der Wertetabelle des Rechners annähern (beim Grad 2 exakt berechnen) und lokale von absoluten (globalen) Extremwerten unterscheiden.</li>
     </ul>
   </div>
 </details>
@@ -253,11 +253,11 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — die offene Schachtel</h2>
 
-<p>Aus einem Karton von <strong>20&nbsp;cm × 15&nbsp;cm</strong> soll eine offene Schachtel entstehen: In den vier Ecken wird je ein Quadrat der Seitenlänge \(x\) ausgeschnitten, dann werden die Ränder hochgefaltet. Das Volumen ist</p>
+<p>Aus einem Karton von <strong>20&nbsp;cm × 15&nbsp;cm</strong> faltest du eine Schachtel ohne Deckel. Dazu schneidest du an jeder Ecke ein Quadrat weg, \(x\) cm lang und breit, und klappst die vier Streifen nach oben. Die Schachtel ist dann \(x\) cm hoch und fasst</p>
 
 \[ V(x) = x \cdot (20 - 2x) \cdot (15 - 2x) \]
 
-<p>— ein Produkt dreier linearer Faktoren, also eine <strong>Polynomfunktion dritten Grades</strong>. Für welches \(x\) fasst die Schachtel am meisten?</p>
+<p>Das ist ein Produkt aus drei linearen Faktoren, also eine <strong>Polynomfunktion dritten Grades</strong>. Für welches \(x\) fasst die Schachtel am meisten?</p>
 
 <div class="widget">
   <div class="widget-header">
@@ -266,7 +266,7 @@ MathJax = {
       <div class="anim-hinweis links">
         <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
         <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-          <div class="ah-text">Fahre mit dem Regler von \(0.5\) bis \(7\): Wo wächst das Volumen, wo fällt es? Was passiert an den Rändern \(x \to 0\) und \(x \to 7.5\) — und warum ergibt das anschaulich Sinn?</div>
+          <div class="ah-text">Fahre mit dem Regler von \(0.5\) bis \(7\): Wo wächst das Volumen, wo fällt es? Was passiert nahe bei den Rändern \(x = 0\) und \(x = 7.5\)? Warum ergibt das anschaulich Sinn?</div>
         </div>
       </div>
       <div class="anim-hinweis rechts">
@@ -301,17 +301,17 @@ MathJax = {
   <div class="block-titel">📘 Was sehen wir?</div>
   <ul style="margin-top:6px">
     <li>\(V(x)\) ist ein Produkt dreier linearer Faktoren — ausmultipliziert eine Polynomfunktion dritten Grades: \(V(x) = 4x^3 - 70x^2 + 300x\)</li>
-    <li>Die Nullstellen \(x = 0\), \(x = 7.5\), \(x = 10\) stehen direkt in den Faktoren — physikalisch sinnvoll ist nur \(0 &lt; x &lt; 7.5\)</li>
-    <li>Das Maximum bei \(x \approx 2.83\) ist ein <strong>Hochpunkt</strong> — grafisch ablesbar, ohne Rechnung</li>
+    <li>Die Nullstellen \(x = 0\), \(x = 7.5\), \(x = 10\) stehen direkt in den Faktoren. Für die Schachtel sinnvoll ist nur \(0 &lt; x &lt; 7.5\)</li>
+    <li>Das Maximum bei \(x \approx 2.83\) ist ein <strong>Hochpunkt</strong>. Der Graph zeigt, in welcher Gegend er liegt, und die Wertetabelle des Rechners nähert ihn an (<a class="quer" href="#theorie">Vorgehen weiter unten</a>)</li>
   </ul>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Warum ist \(V(x) = x(20-2x)(15-2x)\) eine Polynomfunktion dritten Grades?</p><ul class="mc-optionen"><li data-opt="A">Weil drei Klammern vorkommen</li><li data-opt="B">Weil das Produkt dreier linearer Faktoren ausmultipliziert die Höchstpotenz \(x^3\) ergibt</li><li data-opt="C">Weil das Volumen dreidimensional ist</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(x \cdot (-2x) \cdot (-2x) = 4x^3\) — der Leitterm hat Grad 3. (Dass auch drei Faktoren bzw. drei Dimensionen im Spiel sind, ist hier nur ein hübscher Zufall.)</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Sinnvoll ist nur \(0 &lt; x &lt; \) <span class="mc-luecke"></span>, denn sonst bliebe von der kürzeren Kartonseite (15 cm) kein Boden übrig.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(7.5\) — bei \(x = 7.5\) ist \(15 - 2x = 0\), der Boden hätte die Breite null.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Warum ist \(V(x) = x(20-2x)(15-2x)\) eine Polynomfunktion dritten Grades?</p><ul class="mc-optionen"><li data-opt="A">Weil drei Klammern vorkommen</li><li data-opt="B">Weil das Produkt dreier linearer Faktoren ausmultipliziert die Höchstpotenz \(x^3\) ergibt</li><li data-opt="C">Weil das Volumen dreidimensional ist</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Die höchste Potenz entsteht aus \(x \cdot (-2x) \cdot (-2x) = 4x^3\), also Grad 3. Die Anzahl Klammern entscheidet nicht: \(x(20-2x)\) hat eine Klammer und den Grad 2. Auch ein Volumen kann einen anderen Grad haben.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Sinnvoll ist nur \(0 &lt; x &lt; \) <span class="mc-luecke"></span>, denn sonst bliebe von der kürzeren Kartonseite (15 cm) kein Boden übrig.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(7.5\), denn bei \(x = 7.5\) ist \(15 - 2x = 0\), der Boden hätte die Breite null.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(V(1)\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(V(1) = 1 \cdot 18 \cdot 13 = 234\ \text{cm}^3\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Das Maximum liegt bei \(x \approx 2.83\). Ist das ein <em>absolutes</em> Maximum der Polynomfunktion \(V(x) = 4x^3 - 70x^2 + 300x\) auf ganz \(\mathbb{R}\)?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nein — nur ein <strong>lokales</strong> Maximum. Für sehr grosse \(x\) wächst \(4x^3\) über alle Grenzen, die Funktion nimmt beliebig grosse Werte an. Absolut maximal ist \(V(2.83) \approx 379\ \text{cm}^3\) nur auf dem Sachkontext-Intervall \([0;\, 7.5]\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Das Maximum liegt bei \(x \approx 2.83\). Ist das ein <em>absolutes</em> Maximum der Polynomfunktion \(V(x) = 4x^3 - 70x^2 + 300x\) auf ganz \(\mathbb{R}\)?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Nein, es ist nur ein <strong>lokales</strong> Maximum. Für sehr grosse \(x\) wächst \(4x^3\) über alle Grenzen, zum Beispiel ist \(V(20) = 10\,000\). Der grösste Wert überhaupt ist \(V(2.83) \approx 379\) nur im sinnvollen Bereich \(0 &lt; x &lt; 7.5\).</div></details></div>
 </details>
 
 
@@ -320,19 +320,19 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Definition — Polynomfunktion n-ten Grades</div>
-  <p>Eine Funktion \(f : \mathbb{R} \longrightarrow \mathbb{R}\) mit einer Gleichung der Form</p>
-  \[ y = f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad n \in \mathbb{N} \]
-  <p>heisst <strong>Polynomfunktion</strong> (auch: ganzrationale Funktion). Für die Koeffizienten \(a_k\) mit \(k = 0,\, 1,\, \dots,\, n\) gilt \(a_k \in \mathbb{R}\) und \(a_n \neq 0\).</p>
-  <p style="margin-top:6px">\(n\) heisst <strong>Grad</strong>, \(a_n\) <strong>Leitkoeffizient</strong> der Polynomfunktion.</p>
+  <p>\(f\) heisst <strong>Polynomfunktion</strong> (auch: ganzrationale Funktion), wenn sich der Funktionsterm so schreiben lässt:</p>
+  \[ f(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0, \qquad a_n \neq 0 \]
+  <p>Die Exponenten sind natürliche Zahlen (\(0,\, 1,\, 2,\, \dots\)), die <strong>Koeffizienten</strong> \(a_0,\, a_1,\, \dots,\, a_n\) beliebige reelle Zahlen. Eine Polynomfunktion ist für alle \(x\) definiert: \(D = \mathbb{R}\).</p>
+  <p style="margin-top:6px">Der höchste Exponent \(n\) heisst <strong>Grad</strong>, der Koeffizient \(a_n\) davor <strong>Leitkoeffizient</strong> und \(a_n x^n\) <strong>Leitterm</strong>. Das <strong>konstante Glied</strong> \(a_0 = f(0)\) ist der \(y\)-Achsenabschnitt.</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:8px">
   <div class="block-titel">💡 Bekannte Spezialfälle</div>
   <ul style="margin-top:4px">
-    <li>Eine Polynomfunktion ist eine <strong>Linearkombination von Potenzfunktionen</strong> (<a class="quer" href="s3-2a-potenzfunktionen.html">↩ 3.2a</a>).</li>
+    <li>Grad 0: die <strong>konstante Funktion</strong> \(f(x) = a_0\) mit \(a_0 \neq 0\).</li>
     <li>Grad 1: die <strong>lineare Funktion</strong> \(f(x) = a_1 x + a_0\).</li>
     <li>Grad 2: die <strong>quadratische Funktion</strong> \(f(x) = a_2 x^2 + a_1 x + a_0\).</li>
-    <li>Potenzfunktionen \(f(x) = a_n x^n\) sind Polynomfunktionen, bei denen alle übrigen Koeffizienten null sind.</li>
+    <li>Nur ein Term: Die <strong>Potenzfunktion</strong> \(f(x) = a \cdot x^n\) (<a class="quer" href="s3-2a-potenzfunktionen.html">↩ 3.2a</a>) ist eine Polynomfunktion, wenn \(n\) positiv ist. \(x^{-2}\) ist keine.</li>
   </ul>
 </div>
 
@@ -350,7 +350,7 @@ MathJax = {
   <p>Hat eine Polynomfunktion n-ten Grades \(n\) reelle Nullstellen \(x_1,\, x_2,\, \dots,\, x_n\) (mehrfache mehrfach gezählt), so lässt sie sich als Produkt von <strong>Linearfaktoren</strong> schreiben:</p>
   \[ f(x) = a_n \cdot (x - x_1) \cdot (x - x_2) \cdots (x - x_n) \]
   <p>Jeder Linearfaktor \((x - x_k)\) wird genau an der Stelle \(x_k\) null — die Nullstellen stehen also direkt in den Faktoren. Umgekehrt liefert jede bekannte Nullstelle einen Linearfaktor.</p>
-  <p style="margin-top:4px">Der Faktor \(a_n\) vor den Klammern ist der Leitkoeffizient — sofern jede Klammer die Form \((x - x_k)\) hat. Nicht jede Polynomfunktion zerfällt ganz in Linearfaktoren: \(x^2 + 1\) hat keine reelle Nullstelle, \(x^3 + x = x\,(x^2 + 1)\) nur eine.</p>
+  <p style="margin-top:4px">Der Faktor \(a_n\) vor den Klammern ist der Leitkoeffizient — sofern jede Klammer die Form \((x - x_k)\) hat. Nicht jede Polynomfunktion zerfällt ganz in Linearfaktoren: \(x^2 + 1\) hat keine reelle Nullstelle, \(x^3 + x = x\,(x^2 + 1)\) nur eine. Der quadratische Faktor bleibt dann stehen.</p>
 </div>
 
 <p style="margin-top:12px">Verschiebe die drei Nullstellen und den Streckfaktor — Produktform, Summenform und Graph reagieren gleichzeitig. Lege zwei Nullstellen aufeinander!</p>
@@ -399,11 +399,11 @@ MathJax = {
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Linearfaktor abspalten — zwei Wege</div>
-  <p>Meist ist die Linearfaktordarstellung <em>nicht</em> gegeben. Kennt man aber <strong>eine</strong> Nullstelle \(x_1\) (oft durch Raten: Bei ganzzahligen Koeffizienten und \(a_n = 1\) ist jede ganzzahlige Nullstelle ein Teiler des konstanten Glieds), so lässt sich der Linearfaktor \((x - x_1)\) abspalten:</p>
-  \[ f(x) = (x - x_1) \cdot q(x) \]
-  <p>Der <strong>Quotient</strong> \(q(x)\) hat einen Grad weniger; seine Nullstellen bestimmt man weiter. Dafür gibt es zwei Wege, die dasselbe liefern.</p>
+  <p>Meist ist die Linearfaktordarstellung <em>nicht</em> gegeben. Kennt man aber <strong>eine</strong> Nullstelle \(x_1\) (oft durch Raten: Bei ganzzahligen Koeffizienten ist jede ganzzahlige Nullstelle ein Teiler des konstanten Glieds), so lässt sich der Linearfaktor \((x - x_1)\) abspalten:</p>
+  \[ f(x) = (x - x_1) \cdot g(x) \]
+  <p>Der <strong>Quotient</strong> \(g(x)\) hat einen Grad weniger; seine Nullstellen bestimmt man weiter. Dafür gibt es zwei Wege, die dasselbe liefern.</p>
   <p style="margin-top:6px"><strong>Weg 1 — Polynomdivision.</strong> Wie die schriftliche Division: höchste Potenzen dividieren, das Ergebnis mit dem Divisor zurückmultiplizieren, subtrahieren, den nächsten Term herunterholen — bis der Rest \(0\) ist. Bleibt ein Rest, war \(x_1\) keine Nullstelle.</p>
-  <p style="margin-top:6px"><strong>Weg 2 — Ansatz und Koeffizientenvergleich.</strong> Bei Grad 3 setzt man \(q(x) = x^2 + px + q\) an, multipliziert \((x - x_1)(x^2 + px + q)\) aus und vergleicht die Koeffizienten mit \(f\). Das braucht nur Ausmultiplizieren.</p>
+  <p style="margin-top:6px"><strong>Weg 2 — Ansatz und Koeffizientenvergleich.</strong> Bei Grad 3 und Leitkoeffizient \(1\) setzt man \(g(x) = x^2 + px + q\) an, multipliziert \((x - x_1)(x^2 + px + q)\) aus und vergleicht die Koeffizienten mit \(f\). Bei einem anderen Leitkoeffizienten \(a\) beginnt der Ansatz mit \(ax^2\). Das braucht nur Ausmultiplizieren.</p>
   <div class="block block-bsp" style="margin-top:8px">
     <div class="block-titel">🟢 Beispiel: \(f(x) = x^3 - 2x^2 - 5x + 6\)</div>
     <p>Raten: \(f(1) = 1 - 2 - 5 + 6 = 0\), also ist \(x_1 = 1\) eine Nullstelle.</p>
@@ -428,17 +428,17 @@ MathJax = {
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Definition und Linearfaktoren</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welchen Grad hat die Polynomfunktion \(f(x) = \dfrac{-4x^3 + x^2 - x}{10}\)?</p><ul class="mc-optionen"><li data-opt="A">Grad 10</li><li data-opt="B">Grad 3</li><li data-opt="C">keinen — das ist keine Polynomfunktion</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Der Bruch ist nur eine Schreibweise für \(-0.4x^3 + 0.1x^2 - 0.1x\) — eine Polynomfunktion dritten Grades mit Leitkoeffizient \(-0.4\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welchen Grad hat \(f(x) = \dfrac{x^4 - 6x^5 + 3}{2}\)?</p><ul class="mc-optionen"><li data-opt="A">Grad 4</li><li data-opt="B">Grad 5</li><li data-opt="C">keinen, denn wegen des Bruchs ist es keine Polynomfunktion</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Der Bruch ist nur eine Schreibweise für \(0.5x^4 - 3x^5 + 1.5\). Der höchste Exponent ist 5, auch wenn er nicht vorne steht. Der Leitkoeffizient ist \(-3\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Koeffizient der höchsten Potenz, \(a_n\), heisst <span class="mc-luecke"></span> der Polynomfunktion.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Leitkoeffizient — er bestimmt zusammen mit dem Grad den Globalverlauf.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Gib die Nullstellen von \(f(x) = 2(x-3)(x+4)\) an.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(x_1 = 3\) und \(x_2 = -4\) — direkt aus den Linearfaktoren (Satz vom Nullprodukt).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine Polynomfunktion zweiten Grades hat die <em>einzige</em> Nullstelle \(x = 2\). Was folgt daraus für die Linearfaktordarstellung — und für den Graphen?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Beide Linearfaktoren müssen gleich sein: \(f(x) = a(x-2)^2\) — eine <strong>doppelte</strong> Nullstelle. Der Graph <em>berührt</em> die x-Achse bei \(x = 2\) (Scheitel auf der Achse), statt sie zu schneiden.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Gib die Nullstellen von \(f(x) = -4(x-6)(x+1)\) an.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(x_1 = 6\) und \(x_2 = -1\), direkt aus den Linearfaktoren (Satz vom Nullprodukt). Der Faktor \(-4\) wird nie null.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine Polynomfunktion zweiten Grades hat die <em>einzige</em> Nullstelle \(-3\). Was folgt daraus für die Linearfaktordarstellung und für den Graphen?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Beide Linearfaktoren müssen gleich sein: \(f(x) = a(x+3)^2\). Das ist eine <strong>doppelte</strong> Nullstelle. Der Graph <em>berührt</em> die x-Achse bei \(x = -3\) (Scheitel auf der Achse), statt sie zu schneiden.</div></details></div>
 </details>
 
 
 <!-- ══ 5. TYPEN: GLOBALVERLAUF ══ -->
 <h2 id="typen">Verlauf qualitativ — Grad und Leitkoeffizient</h2>
 
-<p>Für grosse \(|x|\) dominiert der Leitterm \(a_n x^n\) — Grad und Vorzeichen des Leitkoeffizienten legen den <strong>Globalverlauf</strong> fest:</p>
+<p>Für grosse \(|x|\) dominiert der Leitterm \(a_n x^n\). Grad und Vorzeichen des Leitkoeffizienten legen den <strong>Globalverlauf</strong> fest, also wohin die beiden Enden des Graphen zeigen (\(n \geq 1\)):</p>
 
 <table class="ftb-tabelle">
   <thead><tr><th>Grad \(n\)</th><th>\(a_n &gt; 0\)</th><th>\(a_n &lt; 0\)</th></tr></thead>
@@ -450,7 +450,7 @@ MathJax = {
 
 <div class="block block-def" style="margin-top:12px">
   <div class="block-titel">📘 Wie viele Nullstellen, wie viele Extremstellen?</div>
-  <p>Eine Polynomfunktion n-ten Grades hat <strong>höchstens \(n\) Nullstellen</strong> und <strong>höchstens \(n-1\) lokale Extremstellen</strong>. Bei ungeradem Grad gibt es immer mindestens eine Nullstelle (der Graph kommt von einer Seite unten und geht auf der anderen nach oben — oder umgekehrt).</p>
+  <p>Eine Polynomfunktion n-ten Grades hat <strong>höchstens \(n\) Nullstellen</strong> und <strong>höchstens \(n-1\) lokale Extremstellen</strong>. Bei ungeradem Grad gibt es immer mindestens eine Nullstelle: Die Enden zeigen in entgegengesetzte Richtungen, dazwischen muss der Graph die x-Achse kreuzen. Bei geradem Grad kann es sein, dass es keine gibt.</p>
 </div>
 
 <div class="widget">
@@ -500,7 +500,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Für grosse \(|x|\) fallen \(f\) und der Leitterm zusammen: Der Zusatz \(-4x\) ist gegenüber \(x^3\) vernachlässigbar. Darum bestimmt allein der Leitterm den Globalverlauf.</div>
+        <div class="ah-text">Weit draussen sind \(f\) und der Leitterm im Bild kaum mehr zu unterscheiden. Der Abstand \(4x\) wächst zwar, im Verhältnis zu \(x^3\) wird er aber bedeutungslos. Darum bestimmt allein der Leitterm den Globalverlauf.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -509,7 +509,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Weite das Fenster mit dem Zoom-Regler — \(f\) und sein Leitterm nähern sich an:</p>
+    <p>Weite das Fenster mit dem Zoom-Regler und vergleiche \(f\) mit seinem Leitterm:</p>
   </div>
   <div class="widget-body">
   <div class="sl-row">
@@ -525,8 +525,8 @@ MathJax = {
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Globalverlauf</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie verläuft der Graph von \(f(x) = -2x^5 + 7x^2 - 1\) global?</p><ul class="mc-optionen"><li data-opt="A">von links unten nach rechts oben</li><li data-opt="B">von links oben nach rechts unten</li><li data-opt="C">beide Enden nach unten</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Grad 5 (ungerade) und \(a_5 = -2 &lt; 0\): links oben, rechts unten. Die übrigen Terme spielen für den Globalverlauf keine Rolle.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Eine Polynomfunktion n-ten Grades hat höchstens <span class="mc-luecke"></span> lokale Extremstellen.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(n - 1\) — eine weniger als der Grad. (Zwischen zwei benachbarten Nullstellen liegt mindestens ein Hoch- oder Tiefpunkt; es können aber auch mehrere sein, etwa bei \(x^4 - 2x^2 - 3\).)</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie viele Nullstellen kann eine Polynomfunktion sechsten Grades höchstens haben — und wie viele mindestens?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Höchstens \(6\); mindestens \(0\) — bei geradem Grad kann der Graph ganz oberhalb (oder unterhalb) der x-Achse verlaufen, z.B. \(x^6 + 1\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Eine Polynomfunktion n-ten Grades hat höchstens <span class="mc-luecke"></span> lokale Extremstellen.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(n - 1\), eine weniger als der Grad. (Zwischen zwei benachbarten Nullstellen liegt mindestens ein Hoch- oder Tiefpunkt; es können aber auch mehrere sein, etwa bei \(x^4 - 2x^2 - 3\).)</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie viele Nullstellen kann eine Polynomfunktion sechsten Grades höchstens haben, und wie viele mindestens?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Höchstens \(6\), mindestens \(0\): Bei geradem Grad kann der Graph ganz oberhalb (oder unterhalb) der x-Achse verlaufen, z.B. \(x^6 + 1\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Begründe, warum jede Polynomfunktion <em>ungeraden</em> Grades mindestens eine Nullstelle hat.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Bei ungeradem Grad zeigen die beiden Enden des Graphen in entgegengesetzte Richtungen (eines nach \(-\infty\), eines nach \(+\infty\)). Der Graph einer Polynomfunktion ist eine durchgehende Kurve ohne Sprünge — auf dem Weg von unten nach oben muss er die x-Achse mindestens einmal kreuzen.</div></details></div>
 </details>
 
@@ -541,23 +541,32 @@ MathJax = {
     <tbody>
       <tr><td style="font-family:var(--sans)">einfach</td><td>\((x - x_1)^1\)</td><td style="text-align:left;font-family:var(--sans)"><strong>schneidet</strong> die x-Achse (Vorzeichenwechsel)</td></tr>
       <tr><td style="font-family:var(--sans)">doppelt</td><td>\((x - x_1)^2\)</td><td style="text-align:left;font-family:var(--sans)"><strong>berührt</strong> die x-Achse — Hoch- oder Tiefpunkt auf der Achse, kein Vorzeichenwechsel</td></tr>
-      <tr><td style="font-family:var(--sans)">dreifach</td><td>\((x - x_1)^3\)</td><td style="text-align:left;font-family:var(--sans)"><strong>schneidet terrassenförmig abgeflacht</strong> (Vorzeichenwechsel, horizontale Tangente — ein Sattelpunkt)</td></tr>
+      <tr><td style="font-family:var(--sans)">dreifach</td><td>\((x - x_1)^3\)</td><td style="text-align:left;font-family:var(--sans)"><strong>schneidet terrassenförmig abgeflacht</strong> (Vorzeichenwechsel): <strong>Terrassenpunkt</strong>, auch Sattelpunkt genannt</td></tr>
     </tbody>
   </table>
+  <p style="margin-top:8px"><strong>Warum wechselt das Vorzeichen nicht immer?</strong> \((x - x_1)^2\) ist links und rechts von \(x_1\) positiv, \((x - x_1)\) und \((x - x_1)^3\) sind links negativ und rechts positiv. Allgemein: gerade Vielfachheit ohne, ungerade Vielfachheit mit Vorzeichenwechsel. Die Vielfachheiten geben zusammen höchstens den Grad.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
   <div class="block-titel">🟢 Beispiel 1 — Funktionsgleichung aus Nullstellen</div>
-  <p>Gesucht ist die Polynomfunktion zweiten Grades mit den Nullstellen \(3\) und \(-4\) und dem \(y\)-Achsenabschnitt \(-24\).</p>
-  <p><strong>Lösung:</strong> Ansatz mit Linearfaktoren und unbekanntem Streckfaktor:</p>
-  \[ f(x) = a\,(x-3)(x+4) \]
-  <p>Der \(y\)-Achsenabschnitt liefert \(a\): &nbsp; \(f(0) = a \cdot (-3) \cdot 4 = -12a = -24 \Rightarrow a = 2\)</p>
-  \[ f(x) = 2\,(x-3)(x+4) = 2x^2 + 2x - 24 \]
+  <p>Eine Polynomfunktion dritten Grades hat genau zwei Nullstellen: \(-2\) (doppelt) und \(4\) (einfach). Ihr Graph geht durch \(P(2 \mid -8)\). Gesucht ist die Gleichung.</p>
+  <p><strong>Lösung:</strong> Ansatz mit Linearfaktoren und unbekanntem Streckfaktor. Die doppelte Nullstelle gibt zwei gleiche Faktoren:</p>
+  \[ f(x) = a\,(x+2)^2(x-4) \]
+  <p>Der Punkt \(P\) liefert \(a\):</p>
+  \[ f(2) = a \cdot 4^2 \cdot (-2) = -32a = -8 \;\Rightarrow\; a = \tfrac{1}{4} \]
+  \[ f(x) = \tfrac{1}{4}\,(x+2)^2(x-4) \]
+  <p>Ist statt \(P\) der \(y\)-Achsenabschnitt bekannt, setzt man \(x = 0\) ein. Aus einem Graphen liest man die Nullstellen mit ihrer Vielfachheit und einen weiteren Punkt ab.</p>
 </div>
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Extremalstellen — Hochpunkt und Tiefpunkt</div>
-  <p>Ein <strong>Hochpunkt</strong> \(H\) ist ein lokal höchster Punkt des Graphen: Seine \(y\)-Koordinate ist ein <strong>lokales (relatives) Maximum</strong>. Entsprechend ist ein <strong>Tiefpunkt</strong> \(T\) ein lokal tiefster Punkt (lokales Minimum). Ein <strong>absolutes Maximum/Minimum</strong> ist der grösste bzw. kleinste Funktionswert überhaupt — viele Polynomfunktionen haben keines, weil sie für grosse \(|x|\) über alle Grenzen wachsen oder fallen.</p>
+  <p>Ein <strong>Hochpunkt</strong> \(H\) ist ein lokal höchster Punkt des Graphen: Seine \(y\)-Koordinate ist ein <strong>lokales (relatives) Maximum</strong>. Entsprechend ist ein <strong>Tiefpunkt</strong> \(T\) ein lokal tiefster Punkt (lokales Minimum). Die \(x\)-Koordinate heisst <strong>Extremstelle</strong> (Extremalstelle).</p>
+  <p style="margin-top:6px">Ein <strong>absolutes (globales) Maximum oder Minimum</strong> ist der grösste oder kleinste Funktionswert überhaupt. Ob es eines gibt, zeigen auf \(D = \mathbb{R}\) die Enden des Graphen:</p>
+  <ul style="margin-top:4px">
+    <li><strong>Ungerader Grad:</strong> weder noch. Auf einer Seite werden die Werte beliebig gross, auf der anderen beliebig klein.</li>
+    <li><strong>Gerader Grad</strong> (\(n \geq 2\)): genau eines. Bei \(a_n &gt; 0\) ist der tiefste Tiefpunkt das absolute Minimum, bei \(a_n &lt; 0\) der höchste Hochpunkt das absolute Maximum.</li>
+    <li><strong>Auf einem Intervall</strong> \([a;\, b]\), zum Beispiel in einer Anwendung, gibt es beide. Sie liegen in einem Extrempunkt oder <strong>am Rand</strong>: Vergleiche immer auch \(f(a)\) und \(f(b)\).</li>
+  </ul>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
@@ -574,7 +583,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Nullstellen und Extremstellen sind zwei verschiedene Dinge: Bei einer Nullstelle ist der <em>Funktionswert</em> null, bei einem Hoch- oder Tiefpunkt wechselt die <em>Richtung</em>. Beide liest man am Bild nur näherungsweise ab — exakt bekommt man die Nullstellen über die Gleichung \(f(x) = 0\), die Extremstellen bei einer Funktion dritten Grades erst mit der Ableitung (die Scheitelform gibt es nur beim Grad 2). Und weil der Graph für \(x \to \pm\infty\) unbeschränkt fällt und wächst, sind die beiden Extrema nur <em>lokal</em>.</div>
+        <div class="ah-text">Nullstellen und Extremstellen sind zwei verschiedene Dinge: Bei einer Nullstelle ist der <em>Funktionswert</em> null, bei einem Hoch- oder Tiefpunkt wechselt die <em>Richtung</em>. Beide liest man am Bild nur ungefähr ab. Genauer wird es mit der Gleichung \(f(x) = 0\) für die Nullstellen und mit der Wertetabelle des Rechners für die Extremstellen. Und weil der Graph für \(x \to \pm\infty\) unbeschränkt fällt und wächst, sind die beiden Extrema nur <em>lokal</em>.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -585,62 +594,120 @@ MathJax = {
 </div>
   <div class="cv-wrap" style="margin:10px auto"><canvas id="ex-canvas" height="220"></canvas></div>
   <ul style="margin-top:6px">
-    <li><strong>Nullstellen</strong> (grafisch bestimmt): \(x_1 \approx -1.25\), \(x_2 \approx 0.45\), \(x_3 \approx 1.80\)</li>
-    <li><strong>Hochpunkt</strong> \(H(-0.55 \mid 1.63)\) — lokales Maximum</li>
-    <li><strong>Tiefpunkt</strong> \(T(1.22 \mid -1.11)\) — lokales Minimum</li>
-    <li>Kein absolutes Maximum oder Minimum: Für \(x \to \pm\infty\) wächst bzw. fällt \(f\) unbeschränkt</li>
+    <li><strong>Nullstellen</strong> (näherungsweise): \(x_1 \approx -1.25\), \(x_2 \approx 0.45\), \(x_3 \approx 1.80\)</li>
+    <li><strong>Hochpunkt</strong> \(H(-0.55 \mid 1.63)\): \(1.63\) ist ein lokales Maximum</li>
+    <li><strong>Tiefpunkt</strong> \(T(1.22 \mid -1.11)\): \(-1.11\) ist ein lokales Minimum</li>
+    <li>Kein absolutes Maximum oder Minimum: Links werden die Werte beliebig klein, rechts beliebig gross</li>
   </ul>
 </div>
 
 <div class="block block-def" style="margin-top:14px">
-  <div class="block-titel">📘 Extremum berechnen — beim Grad 2 exakt über die Scheitelform</div>
+  <div class="block-titel">📘 Extrempunkte bestimmen — Grad 2 exakt, höherer Grad mit der Wertetabelle</div>
   <p>Bei einer Polynomfunktion <strong>zweiten Grades</strong> \(f(x) = ax^2 + bx + c\) lässt sich der einzige Extrempunkt (der Scheitel) <em>exakt</em> berechnen — über die <strong>quadratische Ergänzung</strong> bzw. die Scheitelform (siehe <a class="quer" href="../grundlagen/g3-3-quadratische-funktionen.html">↩ GF 3.3</a>). Die Extremstelle liegt bei</p>
   \[ x_S = -\frac{b}{2a}, \qquad y_S = f(x_S). \]
   <p>Bei \(a &gt; 0\) ist es ein Tiefpunkt, bei \(a &lt; 0\) ein Hochpunkt.</p>
   <div class="block block-bsp" style="margin-top:8px">
-    <div class="block-titel">🟢 Beispiel: \(f(x) = 2x^2 + 2x - 24\) (aus Beispiel 1)</div>
-    <p>\(x_S = -\dfrac{2}{2 \cdot 2} = -0.5\); \(\; y_S = f(-0.5) = 2 \cdot 0.25 - 1 - 24 = -24.5\). Wegen \(a = 2 &gt; 0\) ist \(T(-0.5 \mid -24.5)\) ein Tiefpunkt.</p>
+    <div class="block-titel">🟢 Beispiel: \(f(x) = 0.5x^2 - 3x + 1\)</div>
+    <p>\(x_S = -\dfrac{-3}{2 \cdot 0.5} = 3\) und \(y_S = f(3) = 4.5 - 9 + 1 = -3.5\). Wegen \(a = 0.5 &gt; 0\) ist \(T(3 \mid -3.5)\) ein Tiefpunkt.</p>
   </div>
-  <p style="margin-top:8px"><strong>Ausblick.</strong> Für Polynomfunktionen <em>höheren</em> Grades lassen sich Hoch- und Tiefpunkte nicht mehr so einfach exakt bestimmen — dafür braucht es die <strong>Differentialrechnung</strong> (Ableitung null setzen), die in der Analysis behandelt wird. Bis dahin liest man die Extrema höheren Grades <strong>grafisch</strong> ab (wie in Beispiel 2).</p>
+  <p style="margin-top:12px">Ab <strong>Grad 3</strong> gibt es keine solche Formel. Die exakte Berechnung bräuchte die Differentialrechnung. Wir nähern Hoch- und Tiefpunkte mit der <strong>Tabellenfunktion</strong> des TI-30X Pro MathPrint an (Taste table):</p>
+  <ol style="margin:6px 0 0 20px">
+    <li><strong>Grob suchen:</strong> Term bei <strong>f(x)=</strong> eintippen, Start am linken Rand, Step \(1\). Wo die Werte umkehren, liegt zwischen den beiden Nachbarzeilen ein Extrempunkt.</li>
+    <li><strong>Verfeinern:</strong> Start auf die Zeile vor der Umkehr, Step \(0.1\).</li>
+    <li><strong>Nochmals verfeinern:</strong> Step \(0.01\), bis die verlangte Genauigkeit erreicht ist.</li>
+  </ol>
+  <div class="block block-bsp" style="margin-top:8px">
+    <div class="block-titel">🟢 Beispiel: Hochpunkt von \(f(x) = -x^3 + 4x^2 + x - 5\)</div>
+    <table class="ftb-tabelle" style="margin:6px 0 0">
+      <thead><tr><th>Start</th><th>Step</th><th>Werte bei der Umkehr</th><th>Der Hochpunkt liegt</th></tr></thead>
+      <tbody>
+        <tr><td>\(0\)</td><td>\(1\)</td><td>\(f(2) = 5\)<br>\(f(3) = 7\)<br>\(f(4) = -1\)</td><td style="font-family:var(--sans)">zwischen \(2\) und \(4\)</td></tr>
+        <tr><td>\(2\)</td><td>\(0.1\)</td><td>\(f(2.7) = 7.177\)<br>\(f(2.8) = 7.208\)<br>\(f(2.9) = 7.151\)</td><td style="font-family:var(--sans)">zwischen \(2.7\) und \(2.9\)</td></tr>
+        <tr><td>\(2.7\)</td><td>\(0.01\)</td><td>\(f(2.78) \approx 7.2086\)<br>\(f(2.79) \approx 7.2088\)<br>\(f(2.80) = 7.2080\)</td><td style="font-family:var(--sans)">zwischen \(2.78\) und \(2.80\)</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px">Also \(H(2.79 \mid 7.21)\). Gleich findet man den Tiefpunkt \(T(-0.12 \mid -5.06)\), dort sucht man den kleinsten Wert.</p>
+  </div>
+  <p style="margin-top:8px"><strong>Vorsicht:</strong> Eine Tabelle zeigt nur die Zeilen, die sie berechnet. Zwischen zwei Zeilen kann ein Extrempunkt unbemerkt bleiben. Darum zuerst überlegen, wie viele es höchstens gibt und wo die Nullstellen liegen.</p>
 </div>
 
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Symmetrie-Schnellcheck über die Exponenten</div>
   <ul style="margin-top:4px">
-    <li>Kommen <strong>nur gerade Exponenten</strong> vor (das konstante Glied \(a_0 = a_0 x^0\) zählt als gerade) → <strong>gerade Funktion</strong>, achsensymmetrisch zur \(y\)-Achse.</li>
-    <li>Kommen <strong>nur ungerade Exponenten</strong> vor (also auch \(a_0 = 0\)!) → <strong>ungerade Funktion</strong>, punktsymmetrisch zum Ursprung.</li>
-    <li>Gemischte Exponenten → weder gerade noch ungerade.</li>
+    <li>Kommen <strong>nur gerade Exponenten</strong> vor (das konstante Glied \(a_0 = a_0 x^0\) zählt als gerade): <strong>gerade Funktion</strong>, achsensymmetrisch zur \(y\)-Achse.</li>
+    <li>Kommen <strong>nur ungerade Exponenten</strong> vor (also auch \(a_0 = 0\)): <strong>ungerade Funktion</strong>, punktsymmetrisch zum Ursprung.</li>
+    <li>Gerade und ungerade Exponenten gemischt: weder gerade noch ungerade. Der Graph kann trotzdem eine Symmetrie haben, aber zu einer anderen Achse oder einem anderen Punkt, zum Beispiel \(y = (x - 3)^2\).</li>
   </ul>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
   <div class="block-titel">🟢 Beispiel 3 — Symmetrienachweis</div>
-  <p>Untersuche \(f(x) = x^3 - 4x\) auf Symmetrie.</p>
-  <p><strong>Lösung:</strong> Nur ungerade Exponenten (3 und 1) — Vermutung: ungerade. Nachweis mit dem Kriterium \(f(-x) = -f(x)\):</p>
-  \[ f(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -\bigl(x^3 - 4x\bigr) = -f(x) \quad\checkmark \]
-  <p>Der Graph ist punktsymmetrisch zum Ursprung.</p>
+  <p>Untersuche \(f(x) = x^5 - 6x^3\) auf Symmetrie.</p>
+  <p><strong>Lösung:</strong> Es kommen nur ungerade Exponenten vor (5 und 3). Vermutung: ungerade. Nachweis mit dem Kriterium \(f(-x) = -f(x)\):</p>
+  \[ f(-x) = (-x)^5 - 6(-x)^3 = -x^5 + 6x^3 \]
+  \[ = -\bigl(x^5 - 6x^3\bigr) = -f(x) \quad\checkmark \]
+  <p>Der Graph ist punktsymmetrisch zum Ursprung. Mit einem konstanten Glied, etwa \(g(x) = x^5 - 6x^3 + 2\), wäre die Symmetrie zum Ursprung weg.</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 4 — Skizze aus der Produktform</div>
+  <p>Skizziere den Graphen von \(f(x) = \tfrac{1}{4}(x+2)^2(x-4)\) ohne Hilfsmittel.</p>
+  <ol style="margin:6px 0 0 20px">
+    <li><strong>Enden:</strong> Grad 3 und \(a_3 = \tfrac{1}{4} &gt; 0\), also von links unten nach rechts oben.</li>
+    <li><strong>Nullstellen:</strong> \(-2\) ist doppelt (berühren), \(4\) ist einfach (schneiden).</li>
+    <li><strong>\(y\)-Achsenabschnitt:</strong> \(f(0) = \tfrac{1}{4} \cdot 4 \cdot (-4) = -4\)</li>
+    <li><strong>Ein Wert zwischen den Nullstellen:</strong> \(f(2) = \tfrac{1}{4} \cdot 16 \cdot (-2) = -8\)</li>
+  </ol>
+  <svg viewBox="0 0 258 324" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:258px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="Graph dritten Grades: kommt von links unten, berührt die x-Achse bei −2 von unten, geht durch (0 | −4) und (2 | −8) und schneidet die x-Achse bei 4">
+    <path d="M8 316V8M30 316V8M52 316V8M74 316V8M96 316V8M118 316V8M140 316V8M162 316V8M184 316V8M206 316V8M228 316V8M250 316V8M8 316H250M8 294H250M8 272H250M8 250H250M8 228H250M8 206H250M8 184H250M8 162H250M8 140H250M8 118H250M8 96H250M8 74H250M8 52H250M8 30H250M8 8H250" stroke="#e5e7ec" stroke-width="1" fill="none"/>
+    <path d="M8 96H250M118 316V8" stroke="#374151" stroke-width="1.5" fill="none"/>
+    <path d="M242 92L250 96L242 100ZM114 16L118 8L122 16Z" fill="#374151"/>
+    <polyline points="25.4,316 26.2,308.7 27.2,298.7 28.2,289 29.2,279.5 30.2,270.4 31.2,261.5 32.2,252.9 33.2,244.5 34.2,236.4 35.2,228.6 36.2,221.1 37.2,213.8 38.2,206.7 39.3,200 40.3,193.4 41.3,187.1 42.3,181.1 43.3,175.3 44.3,169.7 45.3,164.3 46.3,159.2 47.3,154.3 48.3,149.7 49.3,145.2 50.3,141 51.4,136.9 52.4,133.1 53.4,129.5 54.4,126.1 55.4,122.9 56.4,119.9 57.4,117.1 58.4,114.5 59.4,112.1 60.4,109.8 61.4,107.8 62.5,105.9 63.5,104.2 64.5,102.6 65.5,101.3 66.5,100.1 67.5,99 68.5,98.1 69.5,97.4 70.5,96.8 71.5,96.4 72.5,96.1 73.5,96 74.5,96 75.6,96.2 76.6,96.4 77.6,96.8 78.6,97.4 79.6,98 80.6,98.8 81.6,99.7 82.6,100.7 83.6,101.9 84.6,103.1 85.6,104.4 86.7,105.9 87.7,107.4 88.7,109 89.7,110.8 90.7,112.6 91.7,114.5 92.7,116.5 93.7,118.5 94.7,120.7 95.7,122.9 96.7,125.2 97.7,127.5 98.8,129.9 99.8,132.4 100.8,134.9 101.8,137.5 102.8,140.2 103.8,142.9 104.8,145.6 105.8,148.4 106.8,151.2 107.8,154 108.8,156.9 109.8,159.8 110.8,162.7 111.9,165.7 112.9,168.7 113.9,171.7 114.9,174.7 115.9,177.7 116.9,180.7 117.9,183.7 118.9,186.7 119.9,189.8 120.9,192.8 121.9,195.8 122.9,198.8 124,201.8 125,204.7 126,207.7 127,210.6 128,213.5 129,216.3 130,219.1 131,221.9 132,224.7 133,227.3 134,230 135.1,232.6 136.1,235.1 137.1,237.6 138.1,240 139.1,242.4 140.1,244.7 141.1,246.9 142.1,249.1 143.1,251.2 144.1,253.2 145.1,255.1 146.1,256.9 147.2,258.7 148.2,260.3 149.2,261.9 150.2,263.3 151.2,264.7 152.2,265.9 153.2,267.1 154.2,268.1 155.2,269 156.2,269.8 157.2,270.5 158.2,271.1 159.2,271.5 160.3,271.8 161.3,272 162.3,272 163.3,271.9 164.3,271.6 165.3,271.2 166.3,270.7 167.3,270 168.3,269.1 169.3,268.1 170.3,267 171.3,265.6 172.4,264.1 173.4,262.4 174.4,260.6 175.4,258.5 176.4,256.3 177.4,253.9 178.4,251.4 179.4,248.6 180.4,245.6 181.4,242.5 182.4,239.1 183.4,235.5 184.5,231.8 185.5,227.8 186.5,223.6 187.5,219.2 188.5,214.5 189.5,209.7 190.5,204.6 191.5,199.3 192.5,193.8 193.5,188 194.5,182 195.6,175.7 196.6,169.3 197.6,162.5 198.6,155.5 199.6,148.3 200.6,140.8 201.6,133 202.6,125 203.6,116.7 204.6,108.1 205.6,99.3 206.6,90.2 207.6,80.8 208.7,71.1 209.7,61.1 210.7,50.9 211.7,40.4 212.7,29.5 213.7,18.4 214.6,8" fill="none" stroke="#1a4f8a" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="74" cy="96" r="4.5" fill="#1f6b3a"/>
+    <circle cx="118" cy="184" r="4.5" fill="#1f6b3a"/>
+    <circle cx="162" cy="272" r="4.5" fill="#1f6b3a"/>
+    <circle cx="206" cy="96" r="4.5" fill="#1f6b3a"/>
+    <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="30" y="110">−4</text><text x="52" y="110">−3</text><text x="74" y="110">−2</text><text x="96" y="110">−1</text><text x="140" y="110">1</text><text x="162" y="110">2</text><text x="184" y="110">3</text><text x="206" y="110">4</text><text x="228" y="110">5</text></g>
+    <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="112" y="276">−8</text><text x="112" y="232">−6</text><text x="112" y="188">−4</text><text x="112" y="144">−2</text><text x="112" y="56">2</text></g>
+    <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#374151"><text x="238" y="88">x</text><text x="127" y="21">y</text></g>
+  </svg>
+  <p>Der Graph kommt von links unten und berührt die \(x\)-Achse bei \(-2\) von unten: Dort liegt ein Hochpunkt genau auf der Achse. Zwischen \(-2\) und \(4\) liegt ein Tiefpunkt. Mehr als zwei Extremstellen sind beim Grad 3 nicht möglich.</p>
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — «Grad = Anzahl Nullstellen»</div>
-  <p>Der Grad gibt nur die <strong>Höchstzahl</strong> möglicher Nullstellen an. \(f(x) = x^2 + 1\) hat Grad 2 und <strong>keine</strong> Nullstelle; \(f(x) = (x-1)^2\) hat Grad 2 und nur <strong>eine</strong> (doppelte). Erst der Graph oder die Rechnung zeigt, wie viele es wirklich sind.</p>
+  <p>Der Grad gibt nur die <strong>Höchstzahl</strong> möglicher Nullstellen an. \(f(x) = x^2 + 1\) hat Grad 2 und <strong>keine</strong> Nullstelle; \(f(x) = (x-1)^2\) hat Grad 2 und nur <strong>eine</strong> (doppelte). Wie viele es wirklich sind, zeigt erst die Rechnung oder der Graph.</p>
 </div>
 
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — lokales Maximum als grössten Funktionswert ausgeben</div>
-  <p>Die \(y\)-Koordinate eines Hochpunkts ist nur <strong>lokal</strong> maximal. Eine Polynomfunktion ungeraden Grades nimmt für grosse \(x\) beliebig grosse Werte an — sie hat <strong>nie</strong> ein absolutes Maximum. Bei Anwendungen entsteht das «echte» Maximum oft erst durch die eingeschränkte Definitionsmenge des Sachkontexts.</p>
+  <p>Die \(y\)-Koordinate eines Hochpunkts ist nur <strong>lokal</strong> maximal. Eine Polynomfunktion ungeraden Grades nimmt auf \(\mathbb{R}\) auf einer der beiden Seiten beliebig grosse Werte an, sie hat dort <strong>nie</strong> ein absolutes Maximum. In einer Anwendung schränkt die Situation die Definitionsmenge ein. Dann gibt es oft einen grössten Wert, aber er kann auch am Rand liegen.</p>
 </div>
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Strategie — Nullstellen durch Ausklammern</div>
-  <p>Fehlt das konstante Glied, lässt sich \(x\) ausklammern: \(x^3 - 9x = x\,(x^2 - 9) = x\,(x-3)(x+3)\). Nach dem <strong>Satz vom Nullprodukt</strong> ist das Produkt genau dann null, wenn ein Faktor null ist — die Nullstellen \(0\), \(3\), \(-3\) stehen da, ganz ohne Lösungsformel.</p>
+  <p>Fehlt das konstante Glied, lässt sich \(x\) ausklammern:</p>
+  \[ 2x^3 - 10x^2 + 12x = 2x\,(x^2 - 5x + 6) \]
+  \[ = 2x\,(x-2)(x-3) \]
+  <p>Nach dem <strong>Satz vom Nullprodukt</strong> ist das Produkt genau dann null, wenn ein Faktor null ist. Die Nullstellen sind \(0\), \(2\) und \(3\). Nie durch \(x\) dividieren, sonst geht die Nullstelle \(0\) verloren.</p>
+  <p style="margin-top:6px"><strong>Kein Ausklammern möglich?</strong> Kommt \(x\) nur als \(x^4\) und \(x^2\) vor, hilft die <strong>Substitution</strong> \(z = x^2\) (<a class="quer" href="../grundlagen/g2-2b-quadratische-gleichungen.html#substitution">↩ GF 2.2b</a>). Aus \(x^4 - 7x^2 - 18 = 0\) wird \(z^2 - 7z - 18 = (z - 9)(z + 2) = 0\). \(z = 9\) gibt \(x = \pm 3\), \(z = -2\) gibt keine Lösung. Sonst eine Nullstelle raten und den <a class="quer" href="#darstellungen">Linearfaktor abspalten</a>.</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 5 — der dritte Schnittpunkt</div>
+  <p>Die Graphen von \(f(x) = x^3 + 3x^2 - 4x - 5\) und \(g(x) = 2x + 3\) schneiden sich im Punkt \((2 \mid 7)\). Bestimme die übrigen Schnittpunkte.</p>
+  <p><strong>Lösung:</strong> Gleichsetzen und alles auf eine Seite bringen. Die Schnittstellen sind die Nullstellen der Differenz:</p>
+  \[ x^3 + 3x^2 - 6x - 8 = 0 \]
+  <p>Die Lösung \(2\) ist bekannt, also lässt sich \((x - 2)\) abspalten:</p>
+  \[ (x-2)(x^2 + 5x + 4) = (x-2)(x+1)(x+4) = 0 \]
+  <p>Neue Schnittstellen sind \(-1\) und \(-4\). Die \(y\)-Werte liefert die einfachere Gleichung: \(g(-1) = 1\) und \(g(-4) = -5\). Die Punkte sind \((-1 \mid 1)\) und \((-4 \mid -5)\).</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Nullstellen, Extrema, Symmetrie</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Der Graph von \(f(x) = (x+1)^2 (x-2)\) verhält sich bei \(x = -1\) wie folgt:</p><ul class="mc-optionen"><li data-opt="A">Er schneidet die x-Achse</li><li data-opt="B">Er berührt die x-Achse</li><li data-opt="C">Er hat dort eine Definitionslücke</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \((x+1)^2\) ist eine doppelte Nullstelle — der Graph berührt die Achse bei \(x = -1\) (Hochpunkt auf der Achse) und schneidet sie nur bei \(x = 2\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der lokal höchste Punkt eines Graphen heisst <span class="mc-luecke"></span>; seine \(y\)-Koordinate ist ein lokales Maximum.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Hochpunkt \(H\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ist \(f(x) = x^6 - 3x^4 + x^2\) gerade, ungerade oder keines von beidem?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Nur gerade Exponenten (6, 4, 2) → <strong>gerade</strong> Funktion, achsensymmetrisch zur \(y\)-Achse.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ist \(f(x) = 2x^4 - 5x^2 + 7\) gerade, ungerade oder keines von beidem?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Nur gerade Exponenten (4, 2 und \(7 = 7x^0\)): <strong>gerade</strong> Funktion, achsensymmetrisch zur \(y\)-Achse.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine gerade Polynomfunktion hat eine Nullstelle bei \(x = 2\). Welche weitere Nullstelle besitzt sie mit Sicherheit — und warum?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Bei \(x = -2\): Aus der Achsensymmetrie folgt \(f(-2) = f(2) = 0\). Nullstellen gerader Funktionen treten (ausser bei \(x = 0\)) immer paarweise symmetrisch auf.</div></details></div>
 </details>
 
@@ -648,24 +715,25 @@ MathJax = {
 <!-- ══ 7. AUFGABEN ══ -->
 <h2 id="aufgaben">Aufgaben</h2>
 
-<p>A4–A7 sind Anwendungen: Extremstellen und Schnittpunkte bestimmst du hier <strong>grafisch</strong> — mit einer feinen Wertetabelle oder einem Funktionsplotter (z.&nbsp;B. GeoGebra oder Desmos). Die <em>exakte</em> Berechnung der Extremstellen folgt später mit der Differentialrechnung.</p>
+<p>A4–A7 sind Anwendungen mit Rechner: Hoch- und Tiefpunkte und andere Stellen näherst du mit der <strong>Tabellenfunktion</strong> an (<a class="quer" href="#theorie">Vorgehen oben</a>). Ein Funktionsplotter wie GeoGebra oder Desmos eignet sich zur Kontrolle.</p>
 
 <!-- A1 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Polynomfunktion oder nicht?</span></div>
-  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Entscheide für jeden Funktionsterm: Polynomfunktion oder nicht?</p>
+  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Entscheide für jeden Funktionsterm: Polynomfunktion oder nicht? Wenn ja, nenne Grad und Leitkoeffizient.</p>
   <div id="a1-items"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a1')">▶ Lösung mit Begründungen</button>
   <div class="loesung-body" id="l-a1">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(f(x) = -0.5x + 10\): <strong>ja</strong> — Grad 1, \(a_1 = -0.5\), \(a_0 = 10\)</li>
-        <li>\(f(x) = x^8\): <strong>ja</strong> — Grad 8 (Potenzfunktion als Spezialfall)</li>
-        <li>\(f(x) = 2x^4 - \tfrac{1}{x^2}\): <strong>nein</strong> — \(\tfrac{1}{x^2} = x^{-2}\) hat einen negativen Exponenten</li>
-        <li>\(f(x) = 10^x - x^3\): <strong>nein</strong> — bei \(10^x\) steht \(x\) im Exponenten (Exponentialterm)</li>
-        <li>\(f(x) = \dfrac{-4x^3 + x^2 - x}{10}\): <strong>ja</strong> — Grad 3 mit \(a_3 = -0.4\), \(a_2 = 0.1\), \(a_1 = -0.1\)</li>
-        <li>\(f(x) = 5\): <strong>ja</strong> — konstante Funktion, Grad 0</li>
+        <li>\(f(x) = 7 - 0.25x\): <strong>ja</strong>, Grad 1 mit Leitkoeffizient \(-0.25\)</li>
+        <li>\(f(x) = -3x^6\): <strong>ja</strong>, Grad 6 mit Leitkoeffizient \(-3\) (nur ein Term)</li>
+        <li>\(f(x) = x^3 + \tfrac{4}{x}\): <strong>nein</strong>, denn \(\tfrac{4}{x} = 4x^{-1}\) hat einen negativen Exponenten</li>
+        <li>\(f(x) = 3^x + x^2\): <strong>nein</strong>, denn bei \(3^x\) steht \(x\) im Exponenten</li>
+        <li>\(f(x) = \dfrac{2x^5 - 3x^2 + 6}{4}\): <strong>ja</strong>, Grad 5 mit Leitkoeffizient \(\tfrac{2}{4} = 0.5\)</li>
+        <li>\(f(x) = (x - 2)(x^2 + 1)\): <strong>ja</strong>, ausmultipliziert \(x^3 - 2x^2 + x - 2\), also Grad 3 mit Leitkoeffizient \(1\)</li>
+        <li>\(f(x) = -12\): <strong>ja</strong>, konstante Funktion, Grad 0</li>
       </ol>
     </div>
   </div>
@@ -687,7 +755,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Die Vielfachheit liest man am Verhalten an der Nullstelle ab: einfach heisst schneiden, doppelt heisst berühren (Faktor \((x-1)^2\)), dreifach gibt einen Terrassenpunkt (Faktor \((x+1)^3\)). Die Summe der Vielfachheiten ist höchstens der Grad. Zusammen mit dem Vorzeichen des Leitkoeffizienten — es bestimmt den Verlauf im Aussenbereich — lässt sich damit unter den vier Gleichungen die richtige zuordnen — einen Streckfaktor legt das Bild allein nicht fest.</div>
+        <div class="ah-text">Die Vielfachheit liest man am Verhalten an der Nullstelle ab: einfach heisst schneiden, doppelt heisst berühren (Faktor \((x-1)^2\)), dreifach gibt einen Terrassenpunkt (Faktor \((x+1)^3\)). Die Summe der Vielfachheiten ist höchstens der Grad. Das Vorzeichen des Leitkoeffizienten zeigt sich an den Enden. Für den genauen Streckfaktor braucht es zusätzlich einen Punkt auf dem Graphen.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -708,87 +776,106 @@ MathJax = {
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Nullstellen durch Ausklammern</div>
-    <p>Bestimme die drei Nullstellen von \(f(x) = x^3 - 9x\) (kleinste zuerst).</p>
-    <div class="eingabe-row"><label>x₁ =&nbsp;</label><input type="text" id="a3a1" placeholder="x₁"><button class="btn-pruef" onclick="chkNum('a3a1', -3, 0.01, '')">Prüfen</button></div>
+    <p>Bestimme die drei Nullstellen von \(f(x) = 2x^3 + 6x^2 - 20x\) (kleinste zuerst).</p>
+    <div class="eingabe-row"><label>x₁ =&nbsp;</label><input type="text" id="a3a1" placeholder="x₁"><button class="btn-pruef" onclick="chkNum('a3a1', -5, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3a1-cr"></div>
     <div class="eingabe-row" style="margin-top:6px"><label>x₂ =&nbsp;</label><input type="text" id="a3a2" placeholder="x₂"><button class="btn-pruef" onclick="chkNum('a3a2', 0, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3a2-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>x₃ =&nbsp;</label><input type="text" id="a3a3" placeholder="x₃"><button class="btn-pruef" onclick="chkNum('a3a3', 3, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>x₃ =&nbsp;</label><input type="text" id="a3a3" placeholder="x₃"><button class="btn-pruef" onclick="chkNum('a3a3', 2, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3a3-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ x^3 - 9x = x\,(x^2 - 9) = x\,(x-3)(x+3) = 0 \;\Longrightarrow\; x_1 = -3,\; x_2 = 0,\; x_3 = 3 \]
+        \[ 2x^3 + 6x^2 - 20x = 2x\,(x^2 + 3x - 10) \]
+        \[ = 2x\,(x+5)(x-2) = 0 \]
+        <p>\(x_1 = -5\), \(x_2 = 0\), \(x_3 = 2\). Alle drei sind einfach.</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Funktionsgleichung aus Nullstellen</div>
-    <p>Grad 2, Nullstellen \(3\) und \(-4\), \(y\)-Achsenabschnitt \(-24\). Bestimme den Streckfaktor \(a\) im Ansatz \(f(x) = a(x-3)(x+4)\).</p>
-    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3b1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3b1', 2, 0.01, '')">Prüfen</button></div>
+    <p>Grad 3, Nullstellen \(-4\), \(-1\) und \(2\), \(y\)-Achsenabschnitt \(4\). Bestimme den Streckfaktor \(a\) und gib die Gleichung an.</p>
+    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3b1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3b1', -0.5, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3b1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3b">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(f(0) = a(-3)(4) = -12a = -24 \Rightarrow a = 2\), also \(f(x) = 2(x-3)(x+4) = 2x^2 + 2x - 24\).</p>
+        <p>Ansatz: \(f(x) = a(x+4)(x+1)(x-2)\)</p>
+        \[ f(0) = a \cdot 4 \cdot 1 \cdot (-2) = -8a = 4 \;\Rightarrow\; a = -0.5 \]
+        \[ f(x) = -0.5\,(x+4)(x+1)(x-2) \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 c) Doppelte Nullstelle</div>
-    <p>Grad 2, <em>einzige</em> Nullstelle \(2\), \(y\)-Achsenabschnitt \(8\). Bestimme \(a\) im Ansatz \(f(x) = a(x-2)^2\).</p>
-    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3c1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3c1', 2, 0.01, '')">Prüfen</button></div>
+    <div class="block-titel">🟠 c) Nur eine Nullstelle beim Grad 2</div>
+    <p>Eine Polynomfunktion zweiten Grades hat die <em>einzige</em> Nullstelle \(-3\). Ihr Graph geht durch \(P(-1 \mid 2)\). Bestimme \(a\) und gib die Gleichung an.</p>
+    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3c1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3c1', 0.5, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3c1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Eine einzige Nullstelle bei Grad 2 heisst: doppelte Nullstelle, \(f(x) = a(x-2)^2\). Aus \(f(0) = 4a = 8\) folgt \(a = 2\), also \(f(x) = 2(x-2)^2\). Der Graph <strong>berührt</strong> die x-Achse bei \(x = 2\).</p>
+        <p>Eine einzige Nullstelle beim Grad 2 ist doppelt, also \(f(x) = a(x+3)^2\).</p>
+        \[ f(-1) = a \cdot 2^2 = 4a = 2 \;\Rightarrow\; a = 0.5 \]
+        <p>\(f(x) = 0.5(x+3)^2\). Der Graph <strong>berührt</strong> die \(x\)-Achse bei \(-3\).</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 d) Grad 3 aus Nullstellen</div>
-    <p>Grad 3, Nullstellen \(-2\), \(1\) und \(4\), \(y\)-Achsenabschnitt \(40\). Bestimme \(a\).</p>
-    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3d1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3d1', 5, 0.01, '')">Prüfen</button></div>
+    <div class="block-titel">🟠 d) Gleichung aus dem Graphen</div>
+    <p>Der Graph gehört zu einer Polynomfunktion dritten Grades. Der markierte Punkt auf der \(y\)-Achse hat ganzzahlige Koordinaten. Bestimme die Gleichung in Produktform. Wie gross ist der Streckfaktor \(a\)?</p>
+    <svg viewBox="0 0 276 276" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:276px;height:auto;display:block;margin:8px auto;background:#fff;border:1px solid #d8d3c8;border-radius:9px" role="img" aria-label="Graph dritten Grades: kommt von links oben, schneidet die x-Achse bei −3, geht durch den markierten Punkt (0 | −3), berührt die x-Achse bei 2 von unten und fällt danach">
+      <path d="M8 268V8M34 268V8M60 268V8M86 268V8M112 268V8M138 268V8M164 268V8M190 268V8M216 268V8M242 268V8M268 268V8M8 268H268M8 242H268M8 216H268M8 190H268M8 164H268M8 138H268M8 112H268M8 86H268M8 60H268M8 34H268M8 8H268" stroke="#e5e7ec" stroke-width="1" fill="none"/>
+      <path d="M8 112H268M138 268V8" stroke="#374151" stroke-width="1.5" fill="none"/>
+      <path d="M260 108L268 112L260 116ZM134 16L138 8L142 16Z" fill="#374151"/>
+      <polyline points="46.4,8 47,13.7 48.1,23.2 49.2,32.5 50.2,41.6 51.3,50.4 52.4,58.9 53.5,67.2 54.6,75.3 55.7,83.1 56.8,90.7 57.8,98 58.9,105.1 60,112 61.1,118.7 62.2,125.1 63.2,131.3 64.3,137.3 65.4,143.1 66.5,148.7 67.6,154 68.7,159.2 69.8,164.1 70.8,168.9 71.9,173.5 73,177.8 74.1,182 75.2,186 76.2,189.8 77.3,193.4 78.4,196.8 79.5,200.1 80.6,203.1 81.7,206 82.8,208.8 83.8,211.3 84.9,213.8 86,216 87.1,218.1 88.2,220 89.2,221.8 90.3,223.4 91.4,224.9 92.5,226.3 93.6,227.5 94.7,228.5 95.8,229.4 96.8,230.2 97.9,230.9 99,231.4 100.1,231.8 101.2,232.1 102.2,232.3 103.3,232.4 104.4,232.3 105.5,232.1 106.6,231.9 107.7,231.5 108.8,231 109.8,230.4 110.9,229.8 112,229 113.1,228.1 114.2,227.2 115.2,226.2 116.3,225.1 117.4,223.9 118.5,222.6 119.6,221.3 120.7,219.9 121.8,218.4 122.8,216.8 123.9,215.2 125,213.6 126.1,211.8 127.2,210.1 128.2,208.2 129.3,206.4 130.4,204.5 131.5,202.5 132.6,200.5 133.7,198.5 134.8,196.4 135.8,194.3 136.9,192.2 138,190 139.1,187.8 140.2,185.6 141.2,183.4 142.3,181.2 143.4,178.9 144.5,176.7 145.6,174.4 146.7,172.2 147.8,169.9 148.8,167.7 149.9,165.4 151,163.2 152.1,161 153.2,158.7 154.2,156.5 155.3,154.4 156.4,152.2 157.5,150.1 158.6,148 159.7,145.9 160.8,143.9 161.8,141.9 162.9,139.9 164,138 165.1,136.1 166.2,134.3 167.2,132.5 168.3,130.8 169.4,129.1 170.5,127.5 171.6,126 172.7,124.5 173.8,123.1 174.8,121.8 175.9,120.5 177,119.3 178.1,118.2 179.2,117.2 180.2,116.2 181.3,115.4 182.4,114.6 183.5,113.9 184.6,113.4 185.7,112.9 186.8,112.5 187.8,112.2 188.9,112.1 190,112 191.1,112.1 192.2,112.2 193.2,112.5 194.3,112.9 195.4,113.5 196.5,114.1 197.6,114.9 198.7,115.9 199.8,116.9 200.8,118.1 201.9,119.5 203,120.9 204.1,122.6 205.2,124.3 206.2,126.3 207.3,128.4 208.4,130.6 209.5,133 210.6,135.6 211.7,138.3 212.8,141.2 213.8,144.3 214.9,147.6 216,151 217.1,154.6 218.2,158.4 219.2,162.4 220.3,166.6 221.4,170.9 222.5,175.5 223.6,180.2 224.7,185.2 225.8,190.3 226.8,195.7 227.9,201.3 229,207.1 230.1,213.1 231.2,219.3 232.2,225.7 233.3,232.4 234.4,239.3 235.5,246.4 236.6,253.7 237.7,261.3 238.6,268" fill="none" stroke="#1a4f8a" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="138" cy="190" r="4.5" fill="#1f6b3a"/>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="34" y="126">−4</text><text x="60" y="126">−3</text><text x="86" y="126">−2</text><text x="112" y="126">−1</text><text x="164" y="126">1</text><text x="190" y="126">2</text><text x="216" y="126">3</text><text x="242" y="126">4</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="11" fill="#6b7280" text-anchor="end" stroke="#fff" stroke-width="3" paint-order="stroke"><text x="132" y="220">−4</text><text x="132" y="168">−2</text><text x="132" y="64">2</text></g>
+      <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#374151"><text x="256" y="104">x</text><text x="147" y="21">y</text></g>
+    </svg>
+    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3d1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3d1', -0.25, 0.005, '')">Prüfen</button></div>
     <div class="cr" id="a3d1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3d">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(f(x) = a(x+2)(x-1)(x-4)\); &nbsp; \(f(0) = a \cdot 2 \cdot (-1) \cdot (-4) = 8a = 40 \Rightarrow a = 5\).</p>
-        \[ f(x) = 5\,(x+2)(x-1)(x-4) \]
+        <p>Bei \(-3\) schneidet der Graph die \(x\)-Achse (einfach), bei \(2\) berührt er sie (doppelt):</p>
+        \[ f(x) = a\,(x+3)(x-2)^2 \]
+        <p>Der Punkt \((0 \mid -3)\) liefert \(a\):</p>
+        \[ f(0) = a \cdot 3 \cdot 4 = 12a = -3 \;\Rightarrow\; a = -\tfrac{1}{4} \]
+        <p>\(f(x) = -\tfrac{1}{4}(x+3)(x-2)^2\). Das Vorzeichen passt: Der Graph verläuft von links oben nach rechts unten.</p>
       </div>
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 e) Symmetrie-Schnellcheck</div>
     <p>Gerade, ungerade oder keines von beidem?</p>
     <ol class="aufg-liste">
-      <li>\(y = x^5 - 3x^3 + x\)</li>
-      <li>\(y = x^6 - 3x^4 + x^2\)</li>
-      <li>\(y = x^5 - 3x^3 + x + 1\)</li>
+      <li>\(y = 4x - 2x^7\)</li>
+      <li>\(y = 0.5x^4 - x^2 + 3\)</li>
+      <li>\(y = x^3 - 5\)</li>
     </ol>
     <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3e">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
         <ol class="aufg-liste">
-          <li>Nur ungerade Exponenten (5, 3, 1) → <strong>ungerade</strong>, punktsymmetrisch zum Ursprung.</li>
-          <li>Nur gerade Exponenten (6, 4, 2) → <strong>gerade</strong>, achsensymmetrisch zur \(y\)-Achse.</li>
-          <li>Gemischt — das konstante Glied \(+1\) ist ein gerader Anteil (\(x^0\)) neben ungeraden → <strong>weder noch</strong>.</li>
+          <li>Nur ungerade Exponenten (1 und 7): <strong>ungerade</strong>, punktsymmetrisch zum Ursprung.</li>
+          <li>Nur gerade Exponenten (4, 2 und \(3 = 3x^0\)): <strong>gerade</strong>, achsensymmetrisch zur \(y\)-Achse.</li>
+          <li>Ungerader Exponent 3 und konstantes Glied \(-5\) (Exponent 0): <strong>weder noch</strong>.</li>
         </ol>
       </div>
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 f) Linearfaktor abspalten (Polynomdivision)</div>
     <p>Von \(f(x) = x^3 - 7x + 6\) ist \(x_1 = 1\) eine Nullstelle. Spalte \((x - 1)\) ab und bestimme die beiden übrigen Nullstellen (kleinere zuerst).</p>
     <div class="eingabe-row"><label>x₂ =&nbsp;</label><input type="text" id="a3f1" placeholder="x₂"><button class="btn-pruef" onclick="chkNum('a3f1', -3, 0.01, '')">Prüfen</button></div>
@@ -805,19 +892,45 @@ MathJax = {
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 g) Linearfaktor abspalten (Ansatz und Koeffizientenvergleich)</div>
-    <p>Von \(f(x) = x^3 + 2x^2 - 5x - 6\) ist \(x_1 = 2\) eine Nullstelle. Bestimme \(p\) und \(q\) im Ansatz \(f(x) = (x - 2)(x^2 + px + q)\) durch Koeffizientenvergleich, dann die beiden übrigen Nullstellen.</p>
-    <div class="eingabe-row"><label>p =&nbsp;</label><input type="text" id="a3g1" placeholder="p"><button class="btn-pruef" onclick="chkNum('a3g1', 4, 0.01, '')">Prüfen</button></div>
+    <p>Von \(f(x) = 2x^3 - 3x^2 - 11x + 6\) ist \(x_1 = 3\) eine Nullstelle. Der Leitkoeffizient ist \(2\), der Ansatz darum \(f(x) = (x - 3)(2x^2 + px + q)\). Bestimme \(p\) und \(q\) durch Koeffizientenvergleich, dann die beiden übrigen Nullstellen (kleinere zuerst).</p>
+    <div class="eingabe-row"><label>p =&nbsp;</label><input type="text" id="a3g1" placeholder="p"><button class="btn-pruef" onclick="chkNum('a3g1', 3, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3g1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>q =&nbsp;</label><input type="text" id="a3g2" placeholder="q"><button class="btn-pruef" onclick="chkNum('a3g2', 3, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>q =&nbsp;</label><input type="text" id="a3g2" placeholder="q"><button class="btn-pruef" onclick="chkNum('a3g2', -2, 0.01, '')">Prüfen</button></div>
     <div class="cr" id="a3g2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>x₂ =&nbsp;</label><input type="text" id="a3g3" placeholder="x₂"><button class="btn-pruef" onclick="chkNum('a3g3', -2, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3g3-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>x₃ =&nbsp;</label><input type="text" id="a3g4" placeholder="x₃"><button class="btn-pruef" onclick="chkNum('a3g4', 0.5, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3g4-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3g')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3g">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\((x - 2)(x^2 + px + q) = x^3 + (p - 2)x^2 + (q - 2p)x - 2q\). Vergleich: \(p - 2 = 2 \Rightarrow p = 4\), \(-2q = -6 \Rightarrow q = 3\); Kontrolle \(q - 2p = 3 - 8 = -5\) ✓.</p>
-        <p>\(x^2 + 4x + 3 = (x + 1)(x + 3)\), also \(f(x) = (x - 2)(x + 1)(x + 3)\) mit den übrigen Nullstellen \(-1\) und \(-3\). (Die Polynomdivision \((x^3 + 2x^2 - 5x - 6) : (x - 2)\) liefert denselben Quotienten.)</p>
+        \[ (x-3)(2x^2 + px + q) \]
+        \[ = 2x^3 + (p-6)x^2 + (q-3p)x - 3q \]
+        <p>Vergleich: \(p - 6 = -3\) gibt \(p = 3\), und \(-3q = 6\) gibt \(q = -2\). Kontrolle: \(q - 3p = -2 - 9 = -11\) ✓</p>
+        <p>Die Gleichung \(2x^2 + 3x - 2 = 0\) hat die Diskriminante \(9 + 16 = 25\):</p>
+        \[ x = \frac{-3 \pm 5}{4} \;\Rightarrow\; x_2 = -2,\; x_3 = 0.5 \]
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 h) Koeffizienten aus zwei Punkten</div>
+    <p>Der Graph von \(f(x) = 2x^3 + bx^2 + cx + 1\) geht durch \(A(1 \mid -2)\) und \(B(-2 \mid 1)\). Bestimme \(b\) und \(c\).</p>
+    <div class="eingabe-row"><label>b =&nbsp;</label><input type="text" id="a3h1" placeholder="b"><button class="btn-pruef" onclick="chkNum('a3h1', 1, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3h1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>c =&nbsp;</label><input type="text" id="a3h2" placeholder="c"><button class="btn-pruef" onclick="chkNum('a3h2', -6, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3h2-cr"></div>
+    <button class="loesung-toggle" onclick="toggleL('l-a3h')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3h">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <p>Beide Punkte einsetzen gibt zwei Gleichungen:</p>
+        \[ 2 + b + c + 1 = -2 \;\Rightarrow\; b + c = -5 \]
+        \[ -16 + 4b - 2c + 1 = 1 \;\Rightarrow\; 2b - c = 8 \]
+        <p>Addieren: \(3b = 3\), also \(b = 1\) und \(c = -6\). Damit ist \(f(x) = 2x^3 + x^2 - 6x + 1\).</p>
       </div>
     </div>
   </div>
@@ -825,26 +938,33 @@ MathJax = {
 
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Truthahn-Population</span></div>
-  <p>Eine Gruppe wilder Truthähne wird auf einer Insel ohne natürliche Feinde ausgesetzt. Die Populationsgrösse lässt sich näherungsweise beschreiben durch</p>
-  \[ h(t) = -0.00001\,t^3 + 0.002\,t^2 + 1.5\,t + 100 \qquad (t \text{ in Tagen seit Aussetzung}) \]
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Rückhaltebecken nach einem Gewitter</span></div>
+  <p>Ein Rückhaltebecken fängt Regenwasser auf und gibt es langsam wieder ab. Ein Modell für das Wasservolumen (in \(\text{m}^3\)) ist</p>
+  \[ V(t) = -t^3 + 9t^2 + 48t + 200 \]
+  <p>mit \(t\) in Stunden ab Beginn des Gewitters, \(0 \leq t \leq 12\).</p>
   <ol class="aufg-liste">
-    <li>Wie gross ist die Anfangspopulation?</li>
-    <li>Bestimme grafisch, wann die Population ihr Maximum erreicht und wie gross sie dann ist.</li>
-    <li>Wie entwickelt sich die Population danach — und was könnte die Erklärung sein?</li>
+    <li>Wie viel Wasser ist zu Beginn im Becken?</li>
+    <li>Wann ist am meisten Wasser im Becken, und wie viel?</li>
+    <li>Ab \(500\ \text{m}^3\) läuft eine Pumpe. Von wann bis wann (auf \(0.1\) h genau)?</li>
+    <li>Warum passt das Modell nicht mehr für \(t = 14\)?</li>
   </ol>
-  <div class="eingabe-row"><label>Maximum bei t ≈&nbsp;</label><input type="text" id="a4-1" placeholder="Tage"><button class="btn-pruef" onclick="chkNum('a4-1', 300, 10, 'Tagen')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Maximum bei t =&nbsp;</label><input type="text" id="a4-1" placeholder="h"><button class="btn-pruef" onclick="chkNum('a4-1', 8, 0.05, 'h')">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>h(t_max) ≈&nbsp;</label><input type="text" id="a4-2" placeholder="Tiere"><button class="btn-pruef" onclick="chkNum('a4-2', 460, 10, 'Tiere')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>V_max =&nbsp;</label><input type="text" id="a4-2" placeholder="m³"><button class="btn-pruef" onclick="chkNum('a4-2', 648, 0.5, 'm³')">Prüfen</button></div>
   <div class="cr" id="a4-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Pumpe ab t ≈&nbsp;</label><input type="text" id="a4-3" placeholder="h"><button class="btn-pruef" onclick="chkNum('a4-3', 4.4, 0.05, 'h')">Prüfen</button></div>
+  <div class="cr" id="a4-3-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Pumpe bis t ≈&nbsp;</label><input type="text" id="a4-4" placeholder="h"><button class="btn-pruef" onclick="chkNum('a4-4', 10.9, 0.05, 'h')">Prüfen</button></div>
+  <div class="cr" id="a4-4-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(h(0) = 100\) Tiere.</li>
-        <li>Der Hochpunkt liegt bei \(t = 300\) Tagen mit \(h(300) = -270 + 180 + 450 + 100 = 460\) Tieren.</li>
-        <li>Danach fällt die Kurve und erreicht bei \(t \approx 523\) Tagen die Nullstelle — das Modell sagt einen Zusammenbruch der Population voraus. Plausible Erklärung: Ohne Feinde wächst die Population zunächst schnell, überweidet aber die begrenzten Futterressourcen der Insel. (Und: Ausserhalb des Bereichs \(0 \leq t \lesssim 523\) ist das Polynom-Modell nicht mehr sinnvoll — negative Tierzahlen gibt es nicht.)</li>
+        <li>\(V(0) = 200\ \text{m}^3\)</li>
+        <li>Tabelle mit Step \(1\): \(V(7) = 634\), \(V(8) = 648\), \(V(9) = 632\). Mit Step \(0.1\) und \(0.01\) bleibt \(t = 8\) die grösste Zeile. Nach \(8\) Stunden sind \(648\ \text{m}^3\) im Becken. An den Rändern ist es weniger: \(V(0) = 200\), \(V(12) = 344\).</li>
+        <li>Mit Step \(1\) liegt \(500\) zwischen \(t = 4\) (\(472\)) und \(t = 5\) (\(540\)) und zwischen \(t = 10\) (\(580\)) und \(t = 11\) (\(486\)). Verfeinern gibt \(t \approx 4.4\) und \(t \approx 10.9\). Die Pumpe läuft von \(4.4\) h bis \(10.9\) h.</li>
+        <li>\(V(14) = -108\): Ein negatives Volumen gibt es nicht. Das Modell gilt nur im angegebenen Bereich.</li>
       </ol>
     </div>
   </div>
@@ -852,26 +972,28 @@ MathJax = {
 
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Temperaturverlauf einer Stadt</span></div>
-  <p>Die Temperatur (in °C) über 24 Stunden lässt sich annähern durch</p>
-  \[ T(t) = 0.01\,t\,(t-24)(t-18) + 10 \qquad (t = 0 \text{ um 8 Uhr morgens}) \]
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Abschnitt einer Achterbahn</span></div>
+  <p>Ein Abschnitt einer Achterbahn hat im Modell über der horizontalen Strecke \(x\) die Höhe \(h(x)\) (beide in Metern):</p>
+  \[ h(x) = 0.002\,x\,(x-20)(x-32) + 6, \qquad 0 \leq x \leq 38 \]
   <ol class="aufg-liste">
-    <li>Gib die Definitionsmenge an und bestimme \(T(0)\), \(T(18)\) und \(T(24)\).</li>
-    <li>Bestimme grafisch die höchste und die tiefste Temperatur mit Uhrzeit.</li>
-    <li>Wann beträgt die Temperatur \(20\) °C?</li>
+    <li>An welchen drei Stellen ist die Bahn genau \(6\) m hoch? Begründe ohne Rechner.</li>
+    <li>Bestimme den Hochpunkt und den Tiefpunkt (auf \(0.1\) m genau).</li>
+    <li>Wo ist die Bahn in diesem Abschnitt am höchsten, und wie hoch ist sie dort?</li>
   </ol>
-  <div class="eingabe-row"><label>T_max ≈&nbsp;</label><input type="text" id="a5-1" placeholder="°C"><button class="btn-pruef" onclick="chkNum('a5-1', 23.1, 0.3, '°C')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Höhe im Hochpunkt ≈&nbsp;</label><input type="text" id="a5-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-1', 10.6, 0.05, 'm')">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>T_min ≈&nbsp;</label><input type="text" id="a5-2" placeholder="°C"><button class="btn-pruef" onclick="chkNum('a5-2', 8.1, 0.3, '°C')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Höhe im Tiefpunkt ≈&nbsp;</label><input type="text" id="a5-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-2', 4.1, 0.05, 'm')">Prüfen</button></div>
   <div class="cr" id="a5-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>grösste Höhe ≈&nbsp;</label><input type="text" id="a5-3" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-3', 14.2, 0.05, 'm')">Prüfen</button></div>
+  <div class="cr" id="a5-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(D = [0;\, 24]\) (eine Tagesperiode). An den Nullstellen des Produktterms gilt \(T = 10\) °C: \(T(0) = T(18) = T(24) = 10\).</li>
-        <li>Hochpunkt bei \(t \approx 6.8\) h (\(\approx\) 14:50 Uhr): \(T_{\max} \approx 23.1\) °C. Tiefpunkt bei \(t \approx 21.2\) h (\(\approx\) 5:10 Uhr morgens): \(T_{\min} \approx 8.1\) °C. Damit ist \(W \approx [8.1;\, 23.1]\).</li>
-        <li>\(T(t) = 20\) führt auf \(0.01\,t(t-24)(t-18) = 10\) mit den Lösungen \(t \approx 3.3\) und \(t \approx 11.0\) in der Definitionsmenge — also gegen <strong>11:15 Uhr</strong> und <strong>19:00 Uhr</strong>. (Die dritte Lösung \(t \approx 27.7\) liegt ausserhalb von \(D\).)</li>
+        <li>Das Produkt \(x(x-20)(x-32)\) ist null bei \(0\), \(20\) und \(32\). Dort bleibt \(h = 6\).</li>
+        <li>Hochpunkt: \(h(7) = 10.55\), \(h(8) \approx 10.61\), \(h(9) \approx 10.55\), verfeinert \(H(8.0 \mid 10.6)\). Tiefpunkt: \(h(26) \approx 4.13\), \(h(27) = 4.11\), \(h(28) \approx 4.21\), verfeinert \(T(26.7 \mid 4.1)\).</li>
+        <li><strong>Am Rand:</strong> \(h(38) = 0.002 \cdot 38 \cdot 18 \cdot 6 + 6 \approx 14.2\). Das ist mehr als im Hochpunkt. Dort ist die Höhe nur ein lokales Maximum, am Ende des Abschnitts liegt das absolute.</li>
       </ol>
     </div>
   </div>
@@ -879,26 +1001,29 @@ MathJax = {
 
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Flüssigkeitstank eines Lastwagens</span></div>
-  <p>Ein Tank besteht aus einem Zylinder und zwei angesetzten Halbkugeln, alle mit Radius \(x\). Die Gesamtlänge beträgt \(4.2\) m — der Zylinder ist also \(4.2 - 2x\) lang. Das Volumen:</p>
-  \[ V(x) = \pi x^2 (4.2 - 2x) + \tfrac{4}{3}\pi x^3 = 4.2\,\pi x^2 - \tfrac{2}{3}\pi x^3 \]
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Paket mit beschränkten Massen</span></div>
+  <p>Ein Versanddienst nimmt nur Pakete an, bei denen Länge und Umfang zusammen höchstens \(200\) cm messen. Ein Paket hat eine quadratische Stirnfläche mit der Seite \(a\) (in cm) und die Länge \(\ell\). Der Umfang ist \(4a\). Die Grenze wird ausgeschöpft.</p>
   <ol class="aufg-liste">
-    <li>Zwischen welchen Werten muss der Radius \(x\) liegen?</li>
-    <li>Wie muss \(x\) gewählt werden, damit der Tank genau \(25\ \text{m}^3\) fasst? (grafisch, dann Probe)</li>
-    <li>Mit welchem Radius wird das Volumen am grössten — und welche Form hat der Tank dann?</li>
+    <li>Zeige: \(V(a) = 200a^2 - 4a^3\) (in \(\text{cm}^3\)). Welche Werte von \(a\) sind sinnvoll?</li>
+    <li>Für welches \(a\) ist das Volumen am grössten? Gib auch das Volumen in Litern an.</li>
+    <li>Ein Paket soll genau \(60\) Liter fassen. Welche Seiten \(a\) sind möglich (auf \(0.1\) cm genau)?</li>
   </ol>
-  <div class="eingabe-row"><label>x für V = 25 ≈&nbsp;</label><input type="text" id="a6-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a6-1', 1.59, 0.02, 'm')">Prüfen</button></div>
+  <div class="eingabe-row"><label>a für das grösste Volumen ≈&nbsp;</label><input type="text" id="a6-1" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a6-1', 33.3, 0.1, 'cm')">Prüfen</button></div>
   <div class="cr" id="a6-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>V_max ≈&nbsp;</label><input type="text" id="a6-2" placeholder="m³"><button class="btn-pruef" onclick="chkNum('a6-2', 38.8, 0.3, 'm³')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>V_max ≈&nbsp;</label><input type="text" id="a6-2" placeholder="Liter"><button class="btn-pruef" onclick="chkNum('a6-2', 74.1, 0.15, 'L')">Prüfen</button></div>
   <div class="cr" id="a6-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>60 Liter, kleinere Seite a ≈&nbsp;</label><input type="text" id="a6-3" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a6-3', 24.0, 0.1, 'cm')">Prüfen</button></div>
+  <div class="cr" id="a6-3-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>60 Liter, grössere Seite a ≈&nbsp;</label><input type="text" id="a6-4" placeholder="cm"><button class="btn-pruef" onclick="chkNum('a6-4', 41.1, 0.1, 'cm')">Prüfen</button></div>
+  <div class="cr" id="a6-4-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(0 &lt; x \leq 2.1\) — die beiden Halbkugeln (zusammen Länge \(2x\)) dürfen die Gesamtlänge \(4.2\) m nicht überschreiten.</li>
-        <li>Grafisch liest man \(x \approx 1.6\) m ab; die genauere Rechnung liefert \(x \approx 1.59\) m (Probe: \(V(1.592) \approx 25.0\ \text{m}^3\) ✓).</li>
-        <li>\(V(x)\) wächst auf dem ganzen zulässigen Bereich — das Maximum liegt am Rand: \(x = 2.1\) m mit \(V(2.1) \approx 38.8\ \text{m}^3\). Der Zylinder hat dann die Länge null, der Tank ist eine <strong>reine Kugel</strong>. (Die Kugel fasst bei gegebener Länge am meisten — praktisch fährt trotzdem kein Lastwagen mit Kugeltank: Bauhöhe!)</li>
+        <li>\(4a + \ell = 200\) gibt \(\ell = 200 - 4a\). Also \(V(a) = a^2 \cdot (200 - 4a) = 200a^2 - 4a^3\). Die Länge muss positiv sein: \(0 &lt; a &lt; 50\).</li>
+        <li>\(V(33) = 74\,052\) und \(V(34) = 73\,984\), verfeinert \(a \approx 33.3\) cm mit \(V \approx 74\,074\ \text{cm}^3 \approx 74.1\) Liter. Die Länge ist dann rund \(66.7\) cm.</li>
+        <li>\(60\) Liter sind \(60\,000\ \text{cm}^3\). Die Tabelle überschreitet den Wert einmal vor und unterschreitet ihn einmal nach dem Maximum: \(a \approx 24.0\) cm (langes, schmales Paket) und \(a \approx 41.1\) cm (flaches Paket).</li>
       </ol>
     </div>
   </div>
@@ -906,25 +1031,27 @@ MathJax = {
 
 <!-- A7 (Vertiefung) -->
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Rechteck unter der Parabel <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Aus der Fläche zwischen der \(x\)-Achse und der Parabel \(y = 4 - x^2\) wird ein achsenparalleles Rechteck ausgeschnitten, symmetrisch zur \(y\)-Achse mit Eckpunkt \(P(x \mid 4 - x^2)\).</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Kegelförmiges Zelt <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Ein Zelt hat die Form eines Kegels. Die Zeltstangen liegen auf dem Mantel, reichen vom Boden bis zur Spitze und sind \(3.6\) m lang. Je nach Aufstellung ist das Zelt höher oder breiter.</p>
   <ol class="aufg-liste">
-    <li>Zeige: Die Rechtecksfläche ist \(A(x) = 2x\,(4 - x^2) = 8x - 2x^3\). Welchen Grad hat \(A\)?</li>
-    <li>Bestimme grafisch, für welches \(x\) die Fläche maximal wird.</li>
-    <li>Gib die zugehörige horizontale Seite und die maximale Fläche an.</li>
+    <li>Zeige: Bei der Höhe \(h\) (in m) ist das Volumen \(V(h) = \dfrac{\pi}{3}\,(12.96\,h - h^3)\). Welche Höhen sind möglich?</li>
+    <li>Bei welcher Höhe ist das Volumen am grössten (auf \(0.01\) m genau)? Wie gross ist es, und welchen Radius hat der Boden?</li>
+    <li>Das Zelt soll mindestens \(3\) m hoch sein. Wie gross kann das Volumen dann höchstens sein?</li>
   </ol>
-  <div class="eingabe-row"><label>optimales x ≈&nbsp;</label><input type="text" id="a7-1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a7-1', 1.15, 0.02, '')">Prüfen</button></div>
+  <div class="eingabe-row"><label>h für das grösste Volumen ≈&nbsp;</label><input type="text" id="a7-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a7-1', 2.08, 0.011, 'm')">Prüfen</button></div>
   <div class="cr" id="a7-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>A_max ≈&nbsp;</label><input type="text" id="a7-2" placeholder="FE"><button class="btn-pruef" onclick="chkNum('a7-2', 6.16, 0.05, 'FE')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>V_max ≈&nbsp;</label><input type="text" id="a7-2" placeholder="m³"><button class="btn-pruef" onclick="chkNum('a7-2', 18.8, 0.06, 'm³')">Prüfen</button></div>
   <div class="cr" id="a7-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>V bei mindestens 3 m Höhe ≈&nbsp;</label><input type="text" id="a7-3" placeholder="m³"><button class="btn-pruef" onclick="chkNum('a7-3', 12.4, 0.06, 'm³')">Prüfen</button></div>
+  <div class="cr" id="a7-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Horizontale Seite \(2x\) (Symmetrie), Höhe \(4 - x^2\): \(A(x) = 2x(4-x^2) = 8x - 2x^3\) — Polynomfunktion <strong>dritten</strong> Grades mit \(D = ]0;\, 2[\).</li>
-        <li>Der Hochpunkt liegt bei \(x = \dfrac{2}{\sqrt{3}} \approx 1.155\).</li>
-        <li>Horizontale Seite \(2x \approx 2.31\), Höhe \(4 - \tfrac{4}{3} = \tfrac{8}{3} \approx 2.67\), maximale Fläche \(A \approx 6.16\) Flächeneinheiten.</li>
+        <li>Stange, Höhe und Radius bilden ein rechtwinkliges Dreieck: \(r^2 = 3.6^2 - h^2 = 12.96 - h^2\). Eingesetzt in \(V = \tfrac{1}{3}\pi r^2 h\) ergibt sich die Formel. Möglich ist \(0 &lt; h &lt; 3.6\).</li>
+        <li>Die Tabelle zeigt die grösste Zeile bei \(h \approx 2.08\) m mit \(V \approx 18.8\ \text{m}^3\). Der Radius ist \(r = \sqrt{12.96 - 2.08^2} \approx 2.94\) m.</li>
+        <li>Zwischen \(3\) und \(3.6\) fällt \(V\). Der grösste Wert liegt am Rand: \(V(3) = \tfrac{\pi}{3}(38.88 - 27) \approx 12.4\ \text{m}^3\).</li>
       </ol>
     </div>
   </div>
@@ -936,7 +1063,7 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p><strong>Grad und Leitkoeffizient</strong> legen den Globalverlauf fest, die <strong>Linearfaktoren</strong> die Nullstellen: \(f(x) = a_n(x-x_1)\cdots(x-x_n)\). Einfache Nullstellen schneiden, doppelte berühren, dreifache kreuzen terrassenförmig. Hoch- und Tiefpunkte sind <strong>lokale</strong> Extremwerte — absolut maximal wird eine Polynomfunktion oft erst durch die eingeschränkte Definitionsmenge einer Anwendung.</p>
+  <p><strong>Grad und Leitkoeffizient</strong> legen den Globalverlauf fest, die <strong>Linearfaktoren</strong> die Nullstellen. Einfache Nullstellen schneiden, doppelte berühren, dreifache schneiden in einem Terrassenpunkt. Hoch- und Tiefpunkte sind <strong>lokale</strong> Extremwerte. Man nähert sie mit der Wertetabelle an. Für den absolut grössten oder kleinsten Wert auf einem Intervall vergleicht man sie mit den Werten am Rand.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
@@ -945,10 +1072,11 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">Polynomfunktion</td><td>\(f(x) = a_n x^n + \dots + a_1 x + a_0\), \(a_n \neq 0\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Nullstellen</td><td style="font-family:var(--sans)">höchstens \(n\); ungerader Grad: mindestens 1</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Lokale Extremstellen</td><td style="font-family:var(--sans)">höchstens \(n-1\) (Hochpunkte und Tiefpunkte)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Linearfaktoren</td><td>\(f(x) = a_n(x-x_1)(x-x_2)\cdots(x-x_n)\)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Vielfachheit</td><td style="font-family:var(--sans)">einfach: schneidet · doppelt: berührt · dreifach: Terrassen-Schnitt</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Globalverlauf</td><td style="font-family:var(--sans)">Grad gerade: Enden gleich · ungerade: entgegengesetzt · Vorzeichen von \(a_n\) entscheidet oben/unten</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Symmetrie</td><td style="font-family:var(--sans)">nur gerade Exponenten: gerade · nur ungerade: ungerade</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Linearfaktoren</td><td>\(f(x) = a_n(x-x_1)(x-x_2)\cdots(x-x_n)\)<br><span style="font-family:var(--sans)">wenn es \(n\) reelle Nullstellen gibt, mehrfache mehrfach gezählt</span></td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Vielfachheit</td><td style="font-family:var(--sans)">einfach: schneidet; doppelt: berührt; dreifach: Terrassenpunkt</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Globalverlauf</td><td style="font-family:var(--sans)">Grad gerade: beide Enden gleich; ungerade: entgegengesetzt; das rechte Ende hat das Vorzeichen von \(a_n\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Symmetrie</td><td style="font-family:var(--sans)">nur gerade Exponenten: gerade; nur ungerade: ungerade</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Extrempunkte bestimmen</td><td style="font-family:var(--sans)">Grad 2: Scheitel exakt; ab Grad 3: Tabelle mit Step 1, 0.1, 0.01</td></tr>
   </tbody>
 </table>
 
@@ -1190,11 +1318,11 @@ function updateSC(){
   const b = 20 - 2*x, t = 15 - 2*x, V = x * b * t;
   const xB = `<span class="tx-blau">${x.toFixed(2)}</span>`;
   document.getElementById('sc-eq').innerHTML =
-    `V(${xB}) = ${xB} · ${b.toFixed(1)} · ${t.toFixed(1)} = ${V.toFixed(1)} cm³`;
-  const {ctx, W, H, cx, cy} = gridApp('sc-canvas', 240, 0, 7.5, 0, 400, 1, 50, 'x [cm]', 'V [cm³]');
+    `V(${xB}) = ${xB} · ${b.toFixed(1)} · ${t.toFixed(1)} ${Math.abs(V - Math.round(V*10)/10) < 1e-9 ? '=' : '≈'} ${V.toFixed(1)} cm³`;
+  const {ctx, W, H, cx, cy} = gridApp('sc-canvas', 240, 0, 10, 0, 500, 1, 100, 'x [cm]', 'V [cm³]');
   // Funktionsterm zur Kurve — im Bild, nicht nur in der Reglerzeile
   ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.fillStyle = '#1a4f8a';
-  beschriftung(ctx, 'V(x) = x·(20−2x)·(15−2x)', W - 8, 19, {align:'right', halo:true, W: W, H: H});
+  beschriftung(ctx, 'V(x) = x·(20−2x)·(15−2x)', W - 18, W < 420 ? 34 : 19, {align:'right', halo:true, W: W, H: H});
   plotFx(ctx, cx, cy, u => u*(20-2*u)*(15-2*u), 0, 7.5, '#1a4f8a', 2.5, 1e6);
   // Hochpunkt-Markierung
   const xm = 2.8287, Vm = xm*(20-2*xm)*(15-2*xm);
@@ -1215,7 +1343,7 @@ function updateSC(){
   const uAus = px => (px - cx(0)) / (cx(7.5) - cx(0)) * 7.5;
   const frei = (l, r, o, u) => {
     if(l < cx(0) + 2 || r > W - 2 || u > cy(0) - 2) return false;
-    if(o < 26) return false;                                   // Kopfzeile: «V [cm³]», Term, H
+    if(o < (W < 420 ? 40 : 26)) return false;                                   // Kopfzeile: «V [cm³]», Term, H
     if(r > W - 70 && u > cy(0) - 18) return false;                          // «x [cm]»
     if(l < cx(xm) + 8 && r > cx(xm) - 8 && o < cy(Vm) - 14) return false;  // «H»
     for(let px = Math.floor(l) - 2; px <= r + 2; px++){
@@ -1226,7 +1354,8 @@ function updateSC(){
     return true;
   };
   const LAGEN = [[8, 20, 'left'], [-8, 20, 'right'], [0, 50, 'center'], [8, 36, 'left'], [-8, 36, 'right'],
-                 [-8, 52, 'right'], [-30, -6, 'right'], [0, 80, 'center'], [0, 104, 'center']];
+                 [-8, 52, 'right'], [-30, -6, 'right'], [0, 80, 'center'], [0, 104, 'center'],
+                 [-20, 62, 'left'], [20, 62, 'right']];
   const lage = LAGEN.find(([dx, dy, al]) => {
     const px = cx(x) + dx, py = cy(V) + dy;
     const l = al === 'left' ? px : (al === 'right' ? px - tw : px - tw / 2);
@@ -1282,8 +1411,9 @@ function updateLF(){
   // Graph (reine Mathematik → 1:1)
   const {ctx, W, H} = initCanvas('lf-canvas', 220, true);
   const rng = 5;
-  const {cx, cy} = drawGrid(ctx, W, H, -rng, rng, -rng, rng);
+  const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, -rng, rng, -rng, rng);
   plotFx(ctx, cx, cy, x => a*(x-n1)*(x-n2)*(x-n3), -rng, rng, '#1a4f8a', 2.5, rng * 5);
+  zahlenOben();
   [...new Set(roots)].forEach(r => drawDot(ctx, cx, cy, r, 0, '#9b1c1c', 5));
   // Produktform im Bild — sie macht die Nullstellen direkt ablesbar
   const facP = n => n === 0 ? 'x' : (n > 0 ? `(x−${n})` : `(x+${Math.abs(n)})`);
@@ -1292,7 +1422,8 @@ function updateLF(){
   // Passt die Zeile nicht links der y-Achse (schmaler Bildschirm), zweizeilig —
   // sonst liegt sie über der Achse, dem «y» und der Achsenzahl 4. Die zweizeilige
   // Form kommt in die erste Ecke, durch die keine Kurve läuft (sonst oben links).
-  const fak = `${facP(n1)}${facP(n2)}${facP(n3)}`;
+  // mehrfache Faktoren als Potenz: (x+3)³ statt (x+3)(x+3)(x+3)
+  const fak = [...new Set(roots)].map(r => facP(r) + (counts[r] === 3 ? '³' : counts[r] === 2 ? '²' : '')).join('');
   const zeilen = ctx.measureText(`f(x) = ${aStr}${fak}`).width <= cx(0) - 14 ? [`f(x) = ${aStr}${fak}`]
                : (aStr === '−' ? ['f(x) =', `−${fak}`] : [`f(x) = ${aStr}`, fak]);
   const bw = Math.max(...zeilen.map(z => ctx.measureText(z).width));
@@ -1306,7 +1437,7 @@ function updateLF(){
   };
   // Ecken: [x, Grundlinie der ersten Zeile, Ausrichtung]; rechts oben erst ab dem «y»
   const ECKEN = [[8, 18, 'left'], [W - 8, 18, 'right'], [W - 8, H - 8 - hoch, 'right'], [8, H - 8 - hoch, 'left']];
-  const ecke = zeilen.length === 1 ? ECKEN[0] : (ECKEN.find(([ex, ey, al]) => {
+  const ecke = (ECKEN.find(([ex, ey, al]) => {
     const l = al === 'left' ? ex : ex - bw, r = l + bw;
     if(al === 'left' ? r > cx(0) - 22 : l < cx(0) + (ey < H / 2 ? 22 : 6)) return false;
     return !kurveIn(l, r, ey - 11, ey + hoch + 4);
@@ -1318,10 +1449,10 @@ function updateLF(){
 
 /* ══ GLOBALVERLAUF-VISUALISIERUNG ══ */
 const gvFaelle = [
-  {label:'n ungerade, a>0', f: x => 0.5*x*x*x - 2*x,      color:'#1a4f8a', eq:'f(x) = 0.5x³ − 2x',    desc:'f(x) = 0.5x³ − 2x;  Grad 3, a₃ > 0: von links unten nach rechts oben ↗'},
-  {label:'n ungerade, a<0', f: x => -0.5*x*x*x + 2*x,     color:'#9b1c1c', eq:'f(x) = −0.5x³ + 2x',   unten:true,  desc:'f(x) = −0.5x³ + 2x;  Grad 3, a₃ < 0: von links oben nach rechts unten ↘'},
-  {label:'n gerade, a>0',   f: x => 0.25*x*x*x*x - 2*x*x, color:'#1f6b3a', eq:'f(x) = 0.25x⁴ − 2x²',  unten:true,  desc:'f(x) = 0.25x⁴ − 2x²;  Grad 4, a₄ > 0: beide Enden nach oben ∪ (W-Form)'},
-  {label:'n gerade, a<0',   f: x => -0.25*x*x*x*x + 2*x*x,color:'#b85c00', eq:'f(x) = −0.25x⁴ + 2x²', desc:'f(x) = −0.25x⁴ + 2x²;  Grad 4, a₄ < 0: beide Enden nach unten ∩ (M-Form)'},
+  {label:'n ungerade, aₙ > 0', f: x => 0.5*x*x*x - 2*x,      color:'#1a4f8a', eq:'f(x) = 0.5x³ − 2x',    desc:'f(x) = 0.5x³ − 2x;  Grad 3, a₃ > 0: von links unten nach rechts oben ↗'},
+  {label:'n ungerade, aₙ < 0', f: x => -0.5*x*x*x + 2*x,     color:'#9b1c1c', eq:'f(x) = −0.5x³ + 2x',   unten:true,  desc:'f(x) = −0.5x³ + 2x;  Grad 3, a₃ < 0: von links oben nach rechts unten ↘'},
+  {label:'n gerade, aₙ > 0',   f: x => 0.25*x*x*x*x - 2*x*x, color:'#1f6b3a', eq:'f(x) = 0.25x⁴ − 2x²',  unten:true,  desc:'f(x) = 0.25x⁴ − 2x²;  Grad 4, a₄ > 0: beide Enden nach oben ∪ (W-Form)'},
+  {label:'n gerade, aₙ < 0',   f: x => -0.25*x*x*x*x + 2*x*x,color:'#b85c00', eq:'f(x) = −0.25x⁴ + 2x²', desc:'f(x) = −0.25x⁴ + 2x²;  Grad 4, a₄ < 0: beide Enden nach unten ∩ (M-Form)'},
 ];
 let gvActive = 0;
 function buildGvBtns(){
@@ -1337,9 +1468,10 @@ function setGv(i){
 function drawGv(){
   const {ctx, W, H} = initCanvas('gv-canvas', 220, true);
   const rng = 5;
-  const {cx, cy} = drawGrid(ctx, W, H, -rng, rng, -rng, rng);
+  const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, -rng, rng, -rng, rng);
   const t = gvFaelle[gvActive];
   plotFx(ctx, cx, cy, t.f, -rng, rng, t.color, 3, rng * 5);
+  zahlenOben();
   ctx.font = 'bold 12px JetBrains Mono, monospace';
   ctx.fillStyle = t.color;
   // Oben links läuft bei zwei Fällen ein Kurvenast durch die Gleichung — dort unten links.
@@ -1387,12 +1519,13 @@ function drawEX(){
 
 /* ══ A1: Polynom oder nicht ══ */
 const a1Items = [
-  {term:'f(x) = −0.5·x + 10',        poly:true,  why:'Grad 1'},
-  {term:'f(x) = x⁸',                 poly:true,  why:'Grad 8'},
-  {term:'f(x) = 2x⁴ − 1/x²',         poly:false, why:'negativer Exponent'},
-  {term:'f(x) = 10ˣ − x³',           poly:false, why:'x im Exponenten'},
-  {term:'f(x) = (−4x³ + x² − x)/10', poly:true,  why:'Grad 3'},
-  {term:'f(x) = 5',                  poly:true,  why:'Grad 0'},
+  {term:'f(x) = 7 − 0.25x',          poly:true,  why:'Grad 1, Leitkoeffizient −0.25'},
+  {term:'f(x) = −3x⁶',               poly:true,  why:'Grad 6, Leitkoeffizient −3'},
+  {term:'f(x) = x³ + 4/x',           poly:false, why:'negativer Exponent'},
+  {term:'f(x) = 3ˣ + x²',            poly:false, why:'x im Exponenten'},
+  {term:'f(x) = (2x⁵ − 3x² + 6)/4',  poly:true,  why:'Grad 5, Leitkoeffizient 0.5'},
+  {term:'f(x) = (x − 2)(x² + 1)',    poly:true,  why:'Grad 3, Leitkoeffizient 1'},
+  {term:'f(x) = −12',                poly:true,  why:'Grad 0'},
 ];
 function buildA1(){
   document.getElementById('a1-items').innerHTML = a1Items.map((it, i) => `
@@ -1420,7 +1553,7 @@ const a2G = [
   {label:'Graph 3', f: x => -0.25*x*x*x*x + 2*x*x,   eq:'y = −0.25x⁴ + 2x²'},
   {label:'Graph 4', f: x => 0.25*(x+1)*(x+1)*(x+1),  eq:'y = 0.25(x+1)³'},
 ];
-const a2Opts = ['y = 0.5(x+2)(x−1)(x−3)', 'y = 0.5(x+2)(x−1)²', 'y = −0.25x⁴ + 2x²', 'y = 0.25(x+1)³'];
+const a2Opts = ['y = −0.25x⁴ + 2x²', 'y = 0.25(x+1)³', 'y = 0.5(x+2)(x−1)(x−3)', 'y = 0.5(x+2)(x−1)²'];   // andere Reihenfolge als die Graphen
 let a2Act = 0;
 function buildA2(){
   document.getElementById('a2-btns').innerHTML = a2G.map((g, i) =>
@@ -1439,8 +1572,9 @@ function setA2(i){
 function drawA2(){
   const {ctx, W, H} = initCanvas('a2-canvas', 220, true);
   const rng = 5;
-  const {cx, cy} = drawGrid(ctx, W, H, -rng, rng, -rng, rng);
+  const {cx, cy, zahlenOben} = drawGrid(ctx, W, H, -rng, rng, -rng, rng);
   plotFx(ctx, cx, cy, a2G[a2Act].f, -rng, rng, '#1a4f8a', 2.5, rng * 5);
+  zahlenOben();
 }
 function checkA2(i){
   const g = a2G[a2Act];
@@ -1448,16 +1582,19 @@ function checkA2(i){
   if(a2Opts[i] === g.eq){
     r.className = 'cr ok'; r.textContent = `✓ Richtig! ${g.eq}`;
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Zähle die Nullstellen und prüfe: schneiden, berühren oder Terrassen-Schnitt?';
+    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Zähle die Nullstellen und prüfe: schneiden, berühren oder Terrassenpunkt?';
   }
 }
 
 /* ══ Zahlenwert-Prüfung ══ */
 function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+  // «x = −4», «1/4», «74 074», «33.3 cm» und «648 m³» gelten; eine zweite Zahl macht die Eingabe ungültig
+  let s = document.getElementById(id).value.replace(/−/g, '-').replace(/[\s'’]/g, '').replace(',', '.');
+  s = s.slice(Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')) + 1);
+  const m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+(?:\.\d+)?))?(?:cm|m|h|stunden|l|liter)?\^?[23³²]?$/i);
+  const v = m ? parseFloat(m[1]) / (m[2] ? parseFloat(m[2]) : 1) : NaN;
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
-  if(!isNaN(v) && Math.abs(v - target) <= tol){
+  if(!isNaN(v) && Math.abs(v - target) <= tol + 1e-9){
     r.className = 'cr ok'; r.textContent = `✓ Richtig: ${zahlM(target)} ${einheit || ''}`.trim();
   } else {
     r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. Überprüfe deine Rechnung.';
@@ -1479,7 +1616,7 @@ function drawLt() {
   const f = x => x*x*x - 4*x;
   const fx = f(tx);
   document.getElementById('lt-eq').innerHTML =
-    'f(' + txS + ') = ' + txK + '³ − 4·' + txK + ' ≈ ' + zahlM(fx, 2);
+    'f(' + txS + ') = ' + txK + '³ − 4·' + txK + (Math.abs(fx - Math.round(fx * 100) / 100) < 1e-9 ? ' = ' : ' ≈ ') + zahlM(fx, 2);
   const { ctx, W, H } = initCanvas('cv-lt', 260, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   const padL = 46, padR = 16, padT = 14, padB = 26;
@@ -1490,11 +1627,6 @@ function drawLt() {
   ctx.strokeStyle = '#b8c4d4'; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(padL, cy(0)); ctx.lineTo(W - padR, cy(0)); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(cx(0), padT); ctx.lineTo(cx(0), H - padB); ctx.stroke();
-  ctx.fillStyle = '#9ca3af'; ctx.font = '12px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-  ctx.fillText(z, cx(z) - 8, cy(0) + 15);
-  ctx.fillText('−' + z, cx(-z) + 12, cy(0) + 15);
-  ctx.textAlign = 'left';
-  ctx.fillText('y: ±' + yR, cx(0) + 5, padT + 10);
   // Welche Kurve welche ist — sonst sind es zwei namenlose Linien
   ctx.font = 'bold 12px JetBrains Mono, monospace';
   ctx.fillStyle = '#1a4f8a';
@@ -1507,6 +1639,11 @@ function drawLt() {
   ctx.setLineDash([]);
   // f (blau)
   plotFx(ctx, cx, cy, f, -z, z, '#1a4f8a', 2.5, yR * 1.4);
+  // Fenstergrenzen nach den Kurven, damit keine sie überdeckt
+  ctx.fillStyle = '#6b7280'; ctx.font = '12px JetBrains Mono, monospace';
+  beschriftung(ctx, String(z), cx(z), cy(0) + 15, {align:'right', halo:true, W, H});
+  beschriftung(ctx, '−' + z, cx(-z), cy(0) + 15, {align:'left', halo:true, W, H});
+  beschriftung(ctx, 'y: ±' + yR, cx(0) + 5, H - padB + 4, {align:'left', halo:true, W, H});
   // Trace-Punkt mit Lot
   if (Math.abs(fx) <= yR * 1.02 && Math.abs(tx) <= z) {
     ctx.strokeStyle = '#1f6b3a'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
