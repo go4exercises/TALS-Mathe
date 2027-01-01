@@ -81,6 +81,9 @@
   .uebersicht td.s  { text-align: center; font-family: var(--mono); width: 18mm; color: var(--orange); letter-spacing: 1px; }
   /* Inline-Skizze (kleines SVG für Schaltplan, Bewegungsskizze, etc.) */
   .inline-skizze svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+  /* Diagramme: Achsenname mit Einheit rechts nicht abschneiden, Beschriftungen auf Geraden freistellen */
+  [data-diagram] svg { overflow: visible; }
+  [data-diagram] svg text[font-weight="700"] { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 </style>
 <script>
 MathJax = {
@@ -109,9 +112,9 @@ MathJax = {
 
   <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Die Aufgaben stammen aus verschiedenen technischen Bereichen und sind nach zunehmendem
-    Schwierigkeitsgrad geordnet. Pro Aufgabe ist eine Seite mit Skizze und Lösungsfläche
-    reserviert. Die Musterlösungen folgen am Ende des Dokuments.</p>
+    <p>Die Aufgaben stammen aus verschiedenen technischen Bereichen und müssen nicht der
+    Reihe nach gelöst werden. Die Punkte zeigen den Schwierigkeitsgrad. Bei jeder Aufgabe hat es Platz für den
+    Lösungsweg. Die Musterlösungen folgen am Ende des Dokuments.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
@@ -121,14 +124,14 @@ MathJax = {
     </thead>
     <tbody>
       <tr><td class="nr">1</td>  <td>Elektrotechnik</td>     <td>Ohmsches Gesetz</td>                       <td class="s">●●○</td></tr>
-      <tr><td class="nr">2a</td> <td>Mechanik</td>           <td>Gleichförmige Bewegung</td>                <td class="s">●●●</td></tr>
+      <tr><td class="nr">2a</td> <td>Mechanik</td>           <td>Gleichförmige Bewegung</td>                <td class="s">●●○</td></tr>
       <tr><td class="nr">2b</td> <td>Mechanik</td>           <td>Entgegenkommende Züge</td>                 <td class="s">●●●</td></tr>
-      <tr><td class="nr">2c</td> <td>Architektur</td>        <td>Treppensteigung</td>                       <td class="s">●●●</td></tr>
-      <tr><td class="nr">3</td>  <td>Wärmelehre</td>         <td>Temperaturumrechnung Celsius → Kelvin</td> <td class="s">●●●</td></tr>
-      <tr><td class="nr">4</td>  <td>Hydraulik</td>          <td>Behälter mit Zu- und Abfluss</td>          <td class="s">●●●</td></tr>
+      <tr><td class="nr">2c</td> <td>Architektur</td>        <td>Treppensteigung</td>                       <td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td>  <td>Wärmelehre</td>         <td>Temperaturumrechnung Celsius → Kelvin</td> <td class="s">●○○</td></tr>
+      <tr><td class="nr">4</td>  <td>Hydraulik</td>          <td>Behälter mit Zu- und Abfluss</td>          <td class="s">●●○</td></tr>
       <tr><td class="nr">5</td>  <td>Gebäudetechnik</td>     <td>Heizkostenkennlinien</td>                  <td class="s">●●○</td></tr>
       <tr><td class="nr">6</td>  <td>Thermodynamik</td>      <td>Wärmedehnung Stahlstab</td>                <td class="s">●●●</td></tr>
-      <tr><td class="nr">7</td>  <td>Elektronik</td>         <td>Spannungsteiler</td>                       <td class="s">●●○</td></tr>
+      <tr><td class="nr">7</td>  <td>Elektronik</td>         <td>Spannungsteiler</td>                       <td class="s">●○○</td></tr>
       <tr><td class="nr">8</td>  <td>Regelungstechnik</td>   <td>Zwei Sensorkennlinien</td>                 <td class="s">●●○</td></tr>
       <tr><td class="nr">9</td>  <td>Logistik</td>           <td>Lagerbestand und -kosten</td>              <td class="s">●●●</td></tr>
       <tr><td class="nr">10</td> <td>Maschinenbau</td>       <td>Werkzeugverschleiss</td>                   <td class="s">●●●</td></tr>
@@ -176,8 +179,8 @@ MathJax = {
             <line x1="120" y1="76" x2="120" y2="90" stroke="#1a1a1a" stroke-width="1"/>
             <!-- unten Linie -->
             <line x1="20" y1="90" x2="120" y2="90" stroke="#1a1a1a" stroke-width="1"/>
-            <text x="100" y="55" font-size="8" fill="#b85a00">I</text>
-            <polygon points="98,53 105,49 105,57" fill="#b85a00"/>
+            <text x="40" y="13" text-anchor="middle" font-size="8" fill="#b85a00">I</text>
+            <polygon points="45,20 37,16 37,24" fill="#b85a00"/>
           </svg>
         </div>
       </div>
@@ -194,7 +197,7 @@ MathJax = {
       <span class="aufg-nr">2a</span>
       <span class="aufg-titel">Gleichförmige Bewegung</span>
       <span class="bereich-tag">Mechanik</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
     <div class="skizze-wrap">
       <div>
@@ -211,9 +214,9 @@ MathJax = {
             <line x1="10" y1="65" x2="130" y2="65" stroke="#1a1a1a" stroke-width="1"/>
             <polygon points="130,65 124,62 124,68" fill="#1a1a1a"/>
             <line x1="20" y1="60" x2="20" y2="70" stroke="#1a1a1a" stroke-width="1.2"/>
-            <text x="20" y="80" text-anchor="middle" font-size="7.5">Bezugspunkt</text>
+            <text x="6" y="80" font-size="7.5">Bezugspunkt</text>
             <line x1="60" y1="55" x2="60" y2="65" stroke="#1a4f8a" stroke-width="1" stroke-dasharray="2 2"/>
-            <text x="40" y="50" font-size="8" fill="#1a4f8a">s₀ = 15 km</text>
+            <text x="64" y="80" font-size="8" fill="#1a4f8a">s₀ = 15 km</text>
             <!-- Auto -->
             <rect x="56" y="40" width="14" height="8" fill="#b85a00" stroke="#1a1a1a" stroke-width="0.8" rx="1"/>
             <circle cx="59" cy="49" r="1.6" fill="#1a1a1a"/>
@@ -284,7 +287,7 @@ MathJax = {
       <span class="aufg-nr">2c</span>
       <span class="aufg-titel">Treppensteigung</span>
       <span class="bereich-tag">Architektur</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
     <div class="skizze-wrap">
       <div>
@@ -295,8 +298,8 @@ MathJax = {
         (beides in cm).</p>
         <p>(b) Ein Treppenbauer fertigt eine Treppe mit Steigungshöhe \(h = 18\;\text{cm}\). Wie gross
         ist der Auftritt? Welche Steigungshöhe ergibt einen Auftritt von \(t = 25\;\text{cm}\)?</p>
-        <p>(c) Die Schweizer Norm SIA 358 schreibt für Wohnungstreppen \(16 \le h \le 20\;\text{cm}\) vor.
-        Welcher Wertebereich ergibt sich daraus für den Auftritt \(t\)?</p>
+        <p>(c) Für eine Wohnungstreppe sollen nur Steigungshöhen von 16 cm bis 20 cm in Frage kommen,
+        also \(16 \le h \le 20\) (in cm). Welcher Wertebereich ergibt sich daraus für den Auftritt \(t\)?</p>
       </div>
       <div class="skizze">
         <div class="skizze-titel">Treppenstufe</div>
@@ -327,7 +330,7 @@ MathJax = {
       <span class="aufg-nr">3</span>
       <span class="aufg-titel">Temperaturumrechnung Celsius → Kelvin</span>
       <span class="bereich-tag">Wärmelehre</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt-leer">●</span><span class="punkt-leer">●</span></span>
     </div>
     <p>Zwei Fixpunkte der Celsius-Skala: Gefrierpunkt \( 0\,°\text{C} = 273.15\;\text{K} \), Siedepunkt
     \( 100\,°\text{C} = 373.15\;\text{K} \).</p>
@@ -346,7 +349,7 @@ MathJax = {
       <span class="aufg-nr">4</span>
       <span class="aufg-titel">Behälter mit Zu- und Abfluss</span>
       <span class="bereich-tag">Hydraulik</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
     </div>
     <div class="skizze-wrap">
       <div>
@@ -429,7 +432,7 @@ MathJax = {
       <span class="aufg-nr">7</span>
       <span class="aufg-titel">Spannungsteiler</span>
       <span class="bereich-tag">Elektronik</span>
-      <span class="schwierig"><span class="punkt">●</span><span class="punkt">●</span><span class="punkt-leer">●</span></span>
+      <span class="schwierig"><span class="punkt">●</span><span class="punkt-leer">●</span><span class="punkt-leer">●</span></span>
     </div>
     <p>In einem Spannungsteiler liegt die Gesamtspannung \( U_{\mathrm{ges}} = 24\;\text{V} \) am
     Gesamtwiderstand \( R_{\mathrm{ges}} = 1200\;\Omega \). Die Spannung \( U_1 \) am Widerstand
@@ -529,8 +532,8 @@ MathJax = {
     <p>(a) \( s(t) = v \cdot t + s_0 = 72 \cdot t + 15 \) (in km, \(t\) in h)</p>
     <p>(b) \( s(2.5) = 72 \cdot 2.5 + 15 = 180 + 15 = 195\;\text{km} \)</p>
     <p>(c) Zurückgelegter Weg ab Start: \( v \cdot t = 72 \cdot t \). Mit \( v \cdot t = 100 \):</p>
-    \[ t = \frac{100}{72}\;\text{h} \approx 1.389\;\text{h} \approx 1\;\text{h}\;23\;\text{min}\;20\;\text{s} \]
-    <p style="font-size:9pt;color:var(--tinte-2);margin-top:1mm">Rundung: \(0.389\;\text{h} = 0.389 \cdot 60\;\text{min} \approx 23.33\;\text{min} = 23\;\text{min}\;20\;\text{s}\). Auf ganze Minuten gerundet ergibt sich \(1\;\text{h}\;23\;\text{min}\).</p>
+    \[ t = \frac{100}{72}\;\text{h} \approx 1.389\;\text{h} \]
+    <p style="font-size:9pt;color:var(--tinte-2);margin-top:1mm">Umrechnung: \(\tfrac{100}{72} \cdot 60\;\text{min} \approx 83.3\;\text{min}\), das Fahrzeug braucht also rund \(1\;\text{h}\;23\;\text{min}\).</p>
     <div data-diagram="l2a" style="margin:2mm auto;max-width:130mm"></div>
   </div>
 
@@ -729,9 +732,9 @@ window.TalsDiagrams = {
       { m: -2, b: 63, color: '#1a4f8a', label: 't(h) = 63 − 2·h' },
     ],
     markers: [
-      { x: 16, y: 31, label: '(16, 31)', color: '#2d6a3e' },
-      { x: 20, y: 23, label: '(20, 23)', color: '#2d6a3e' },
-      { x: 18, y: 27, label: '(18, 27)', color: '#a02828' }
+      { x: 16, y: 31, label: '(16 | 31)', color: '#2d6a3e' },
+      { x: 20, y: 23, label: '(20 | 23)', color: '#2d6a3e' },
+      { x: 18, y: 27, label: '(18 | 27)', color: '#a02828' }
     ]
   },
   // Lösung 3 — Celsius/Kelvin

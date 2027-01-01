@@ -255,7 +255,7 @@ MathJax = {
 <!-- ══ 1. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — eine Kostenfunktion</h2>
 
-<p>Du kaufst Kartoffeln: Das <strong>Gebinde kostet 5 CHF</strong> (Fixkosten), jedes weitere <strong>Kilogramm 2 CHF</strong>. Die Kostenfunktion lautet:</p>
+<p>Du kaufst Kartoffeln: Das <strong>Gebinde kostet 5 CHF</strong> (Fixkosten), jedes <strong>Kilogramm 2 CHF</strong>. Die Kostenfunktion lautet:</p>
 
 \[ K(x) = 2 \cdot x + 5 \]
 
@@ -274,7 +274,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Der Wert bei \(x = 0\) ist der Achsenabschnitt \(b = 5\) — die Fixkosten. Der gleichmässige Zuwachs von 2&nbsp;CHF pro kg ist die Steigung \(m\). Eine lineare Funktion wächst in gleichen Schritten immer um den gleichen Betrag.</div>
+          <div class="ah-text">Der Wert bei \(x = 0\) ist der Achsenabschnitt \(b = 5\) — die Fixkosten. Der gleichmässige Zuwachs von 2&nbsp;CHF pro kg ist die Steigung \(m\). Eine lineare Funktion ändert sich in gleichen Schritten immer um den gleichen Betrag.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -349,7 +349,7 @@ MathJax = {
     <thead><tr><th>Symbol</th><th>Name</th><th>Geometrische Bedeutung</th></tr></thead>
     <tbody>
       <tr><td class="td-x">\(m\)</td><td>Steigung</td><td style="text-align:left;font-family:var(--sans)">Zunahme von \(y\) pro \(\Delta x=1\); bestimmt die Neigung</td></tr>
-      <tr><td class="td-y">\(b\)</td><td>y-Achsenabschnitt</td><td style="text-align:left;font-family:var(--sans)">Schnittpunkt mit der \(y\)-Achse: \(f(0)=b\)</td></tr>
+      <tr><td class="td-y">\(b\)</td><td>y-Achsenabschnitt</td><td style="text-align:left;font-family:var(--sans)">\(f(0)=b\): Die Gerade schneidet die \(y\)-Achse in \((0 \mid b)\)</td></tr>
     </tbody>
   </table>
 </div>
@@ -387,7 +387,7 @@ MathJax = {
     <div class="sl-row">
       <div class="sl-grp akz-blau"><label>Steigung <span class="var">\(m\)</span></label><input type="range" id="dr-m" min="-5" max="5" step="1" value="2"><span class="sl-val" id="dr-mv">2</span></div>
       <div class="sl-grp akz-orange"><label>Achsenabschnitt <span class="var">\(b\)</span></label><input type="range" id="dr-b" min="-5" max="5" step="1" value="-3"><span class="sl-val" id="dr-bv">−3</span></div>
-      <div class="sl-grp akz-gruen"><label>Eingabewert <span class="var">\(x\)</span></label><input type="range" id="dr-x" min="-5" max="5" step="1" value="2"><span class="sl-val" id="dr-xv">2</span></div>
+      <div class="sl-grp akz-gruen"><label>Eingabewert <span class="var">\(x\)</span></label><input type="range" id="dr-x" min="-3" max="3" step="1" value="2"><span class="sl-val" id="dr-xv">2</span></div>
     </div>
 
     <div class="formel-live">
@@ -417,12 +417,13 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Steigung \(m\)</div>
-  \[ m = \frac{\Delta y}{\Delta x} = \frac{y_2-y_1}{x_2-x_1} \]
+  \[ m = \frac{\Delta y}{\Delta x} = \frac{y_2-y_1}{x_2-x_1} \qquad (x_1 \neq x_2) \]
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Nullstelle</div>
   \[ 0 = mx_0+b \quad\Longrightarrow\quad x_0 = -\frac{b}{m} \quad(m\neq 0) \]
+  <p>Ist \(m = 0\) und \(b \neq 0\), gibt es keine Nullstelle: Die Gerade verläuft parallel zur \(x\)-Achse. Ist auch \(b = 0\), liegt sie auf der \(x\)-Achse.</p>
 </div>
 
 <div class="widget">
@@ -454,6 +455,12 @@ MathJax = {
   <div class="cv-wrap" style="max-width:460px"><canvas id="cv-steig" style="touch-action:none;cursor:grab"></canvas></div>
   <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic;text-align:center">Punkte mit Maus oder Finger ziehen — sie rasten auf halbe Einheiten ein.</div>
   </div>
+</div>
+
+<div class="block block-tipp" style="margin-top:14px">
+  <div class="block-titel">💡 Strategie — Gerade zeichnen ohne Wertetabelle</div>
+  <p>Beginne auf der \(y\)-Achse bei \((0 \mid b)\). Schreibe die Steigung als Bruch: Der Nenner sagt, wie weit es nach rechts geht, der Zähler, wie weit hinauf (oder hinunter, wenn \(m\) negativ ist). Verbinde die beiden Punkte und verlängere die Gerade.</p>
+  <p>Beispiel \(f(x) = -\tfrac{1}{3} \cdot x + 2\): Start bei \((0 \mid 2)\), dann drei nach rechts und eins hinunter zu \((3 \mid 1)\). Nochmals gleich weit: \((6 \mid 0)\). Das ist zugleich die Nullstelle.</p>
 </div>
 
 <details class="minicheck">
@@ -488,6 +495,21 @@ MathJax = {
       <tr><td style="font-family:var(--sans);text-align:left">Zwei identische Geraden</td><td>\(m_1=m_2,\; b_1=b_2\)</td><td style="font-family:var(--mono)">dieselbe Gerade</td></tr>
     </tbody>
   </table>
+  <p>Die Bedingung \(m_1 \cdot m_2 = -1\) gilt für schiefe Geraden. Auch eine horizontale und eine vertikale Gerade stehen senkrecht aufeinander, aber die vertikale hat keine Steigung.</p>
+</div>
+
+<div class="block block-def" style="margin-top:10px">
+  <div class="block-titel">📘 Schnittpunkt zweier Geraden</div>
+  <p>Ist \(m_1 \neq m_2\), schneiden sich zwei Geraden in genau einem Punkt. Dort haben beide denselben \(y\)-Wert: Setze die Terme gleich, löse nach \(x\) auf und setze \(x\) in eine der beiden Gleichungen ein. Mehr dazu in <a href="g3-1-grundlagen.html#schnittpunkte">3.1 Schnittpunkte zweier Funktionsgraphen</a>.</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel</div>
+  <p>\(y = x + 1\) und \(y = -2 \cdot x + 7\)</p>
+  \[ x + 1 = -2 \cdot x + 7 \]
+  \[ 3 \cdot x = 6 \]
+  \[ x = 2 \]
+  <p>Einsetzen: \(y = 2 + 1 = 3\). Der Schnittpunkt ist \(S(2 \mid 3)\). Probe in der zweiten Gleichung: \(-2 \cdot 2 + 7 = 3\) ✓</p>
 </div>
 
 <div class="widget">
@@ -534,26 +556,42 @@ MathJax = {
 <h2 id="gleichung-aufstellen">Funktionsgleichung aufstellen</h2>
 
 <div class="block block-def">
+  <div class="block-titel">📘 Aus Steigung und einem Punkt</div>
+  <p>Gegeben: \(m\) und \(P(x_1\mid y_1)\). Setze den Punkt in \(y = m \cdot x + b\) ein und löse nach \(b\) auf:</p>
+  \[ b = y_1 - m\cdot x_1 \]
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel</div>
+  <p>\(m = -1.5\), \(P(4\mid -1)\)</p>
+  \[ b = -1 - (-1.5) \cdot 4 = 5 \]
+  \[ f(x) = -1.5 \cdot x + 5 \]
+</div>
+
+<div class="block block-def">
   <div class="block-titel">📘 Aus zwei Punkten</div>
-  <p>Gegeben: \(P_1(x_1\mid y_1)\) und \(P_2(x_2\mid y_2)\)</p>
+  <p>Gegeben: \(P_1(x_1\mid y_1)\) und \(P_2(x_2\mid y_2)\) mit \(x_1 \neq x_2\)</p>
   \[ m = \frac{y_2-y_1}{x_2-x_1} \qquad b = y_1 - m\cdot x_1 \]
 </div>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel</div>
   <p>\(P_1(1\mid 2)\), \(P_2(3\mid 8)\)</p>
-  \[ m = \frac{8-2}{3-1}=3 \qquad b=2-3\cdot 1=-1 \qquad \Rightarrow\; f(x)=3 \cdot x-1 \]
+  \[ m = \frac{8-2}{3-1}=3 \qquad b=2-3\cdot 1=-1 \]
+  \[ f(x)=3 \cdot x-1 \]
+  <p>Punktprobe mit \(P_2\): \(f(3) = 3 \cdot 3 - 1 = 8\) ✓ Der Punkt erfüllt die Gleichung, liegt also auf der Geraden.</p>
 </div>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Durch zwei Punkte geht genau eine Gerade — zwei Punkte genügen, um \(m\) und \(b\) eindeutig zu bestimmen.</p>
+  <p>Durch zwei verschiedene Punkte geht genau eine Gerade. Ist \(x_1 \neq x_2\), sind damit \(m\) und \(b\) eindeutig bestimmt.</p>
 </div>
 
 <!-- ══ 7. AUFGABEN ══ -->
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — Steigung in falscher Leserichtung</div>
-  <p>Die Steigung \(m\) wird immer von <strong>links nach rechts</strong> gelesen: \(m = \tfrac{\Delta y}{\Delta x}\) mit \(\Delta x > 0\). Steigt der Graph dabei an, ist \(m > 0\); fällt er, ist \(m < 0\). Wer den Differenzenquotienten von rechts nach links rechnet, vertauscht oft das Vorzeichen. Tipp: zwei Punkte mit \(x_1 < x_2\) wählen, dann \(m = (y_2 - y_1) / (x_2 - x_1)\).</p>
+  <p>Im Graphen liest man die Steigung von <strong>links nach rechts</strong>: Steigt die Gerade, ist \(m > 0\); fällt sie, ist \(m < 0\). Wer von rechts nach links liest, erhält leicht das falsche Vorzeichen.</p>
+  <p>Beim Rechnen spielt es keine Rolle, welcher Punkt der erste ist. Die Reihenfolge muss aber oben und unten dieselbe sein: \(\tfrac{y_2 - y_1}{x_2 - x_1} = \tfrac{y_1 - y_2}{x_1 - x_2}\). Falsch ist \(\tfrac{y_2 - y_1}{x_1 - x_2}\).</p>
 </div>
 
 <div class="block block-fehler">
@@ -591,6 +629,7 @@ MathJax = {
   <p>Manchmal gilt nicht überall dieselbe Gleichung. Dann schreibt man die Terme untereinander und dahinter, für welche \(x\) sie gelten:</p>
   \[ f(x) = \begin{cases} 2x & \text{für } 0 \leq x \leq 3 \\ 6 & \text{für } x \gt 3 \end{cases} \]
   <p>Schau zuerst, in welchem Abschnitt \(x\) liegt. Dann gilt nur diese Zeile: \(f(2) = 2 \cdot 2 = 4\) und \(f(5) = 6\). Bei \(x = 3\) gilt die obere Zeile, denn dort steht \(\leq\): \(f(3) = 6\). Jede Stelle gehört zu genau einer Zeile.</p>
+  <p>Der Graph besteht aus zwei Stücken: Von \((0 \mid 0)\) steigt er bis \((3 \mid 6)\), danach verläuft er horizontal auf der Höhe \(6\).</p>
 </div>
 
 <h2 id="aufgaben">Aufgaben</h2>
@@ -624,7 +663,7 @@ MathJax = {
   <div class="cv-wrap" style="margin-bottom:10px"><canvas id="a1-canvas" height="220"></canvas></div>
   <div class="eingabe-row">
     <label style="font-family:var(--mono);font-size:0.85rem">f(x) =</label>
-    <input type="text" id="a1-inp" placeholder="z.B. 2·x+1">
+    <input type="text" id="a1-inp" placeholder="z.B. 4·x+5">
     <button class="btn-pruef" onclick="checkA1()">Prüfen</button>
     <button class="btn-loes" onclick="showA1Sol()">Lösung</button>
   </div>
@@ -716,6 +755,13 @@ MathJax = {
     <div class="cr" id="a3f-cr"></div>
   </div>
 
+  <div class="block block-aufg" style="margin-top:10px">
+    <div class="block-titel">🟠 g) Mittelsenkrechte</div>
+    <p>Gesucht: die Gerade, die durch den Mittelpunkt der Strecke von \(A(1\mid -2)\) nach \(B(5\mid 0)\) geht und <strong>senkrecht</strong> auf dieser Strecke steht.</p>
+    <div class="eingabe-row"><input type="text" id="a3g" placeholder="f(x) = ..."><button class="btn-pruef" onclick="chk('a3g','-2x+5','-2·x + 5')">Prüfen</button></div>
+    <div class="cr" id="a3g-cr"></div>
+  </div>
+
   <button class="loesung-toggle" onclick="toggleL('l3')">▶ Lösung</button>
   <div class="loesung-body" id="l3">
     <div class="block block-bsp" style="margin:6px 0 0">
@@ -727,6 +773,7 @@ MathJax = {
         <li><strong>d)</strong> Steigung aus zwei Punkten: \(m = \dfrac{-3 - 5}{3 - (-1)} = \dfrac{-8}{4} = -2\). Dann \(b\): \(5 = -2 \cdot (-1) + b \Rightarrow b = 3\). Also \(f(x) = -2 \cdot x + 3\).</li>
         <li><strong>e)</strong> Parallel heisst gleiche Steigung: \(m = 3\). Punkt einsetzen: \(10 = 3 \cdot 2 + b \Rightarrow b = 4\). Also \(f(x) = 3 \cdot x + 4\).</li>
         <li><strong>f)</strong> Senkrecht heisst negativer Kehrwert der Steigung: \(m = -\tfrac{1}{2} = -0.5\). Punkt einsetzen: \(3 = -0.5 \cdot 4 + b \Rightarrow b = 5\). Also \(f(x) = -0.5 \cdot x + 5\).</li>
+        <li><strong>g)</strong> Mittelpunkt: Mittelwerte der Koordinaten, \(\tfrac{1 + 5}{2} = 3\) und \(\tfrac{-2 + 0}{2} = -1\), also \(M(3 \mid -1)\). Steigung der Strecke: \(\tfrac{0 - (-2)}{5 - 1} = \tfrac{1}{2}\), senkrecht dazu \(m = -2\). \(M\) einsetzen: \(-1 = -2 \cdot 3 + b \Rightarrow b = 5\). Also \(f(x) = -2 \cdot x + 5\).</li>
       </ol>
     </div>
   </div>
@@ -736,10 +783,13 @@ MathJax = {
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Handyvertrag</span></div>
   <p>Grundgebühr <strong>15 CHF/Monat</strong>, dazu <strong>0.08 CHF/Minute</strong>. Stelle \(K(t)\) auf. Bei welcher Minutenzahl kostet es 25 CHF?</p>
-  <div class="eingabe-row"><input type="text" id="a4-K" placeholder="K(t) = ..."><button class="btn-pruef" onclick="chk('a4-K','0.08x+15','0.08·t + 15')">Prüfen</button></div>
+  <p>Ein zweiter Vertrag kostet <strong>20 CHF/Monat</strong>, darin sind <strong>100 Minuten inbegriffen</strong>. Jede weitere Minute kostet <strong>0.10 CHF</strong>. Schreibe \(K_2(t)\) abschnittsweise. Welcher Vertrag ist bei 160 Minuten günstiger?</p>
+  <div class="eingabe-row"><input type="text" id="a4-K" placeholder="K(t) = ..."><button class="btn-pruef" onclick="chk('a4-K','0.08x+15','0.08·t + 15','K(t)')">Prüfen</button></div>
   <div class="cr" id="a4-K-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label for="a4-t">t bei K = 25:&nbsp;</label><input type="text" id="a4-t" placeholder="z.B. 125"><button class="btn-pruef" onclick="chkVal('a4-t', 125, 'min')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label for="a4-t">t bei K = 25:&nbsp;</label><input type="text" id="a4-t" placeholder="Zahl in min"><button class="btn-pruef" onclick="chkVal('a4-t', 125, 'min')">Prüfen</button></div>
   <div class="cr" id="a4-t-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label for="a4-k2">K₂(160) =&nbsp;</label><input type="text" id="a4-k2" placeholder="Zahl in CHF"><button class="btn-pruef" onclick="chkVal('a4-k2', 26, 'CHF')">Prüfen</button></div>
+  <div class="cr" id="a4-k2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l4')">▶ Lösung</button>
   <div class="loesung-body" id="l4">
     <div class="block block-bsp" style="margin:6px 0 0">
@@ -748,7 +798,12 @@ MathJax = {
       <em>y-Achsenabschnitt</em> \(b = 15\). Mit \(t\) in Minuten und \(K\) in CHF:</p>
       \[ K(t) = 0.08 \cdot t + 15 \]
       <p>Gesuchte Minutenzahl bei \(K(t) = 25\):</p>
-      \[ 25 = 0.08 \cdot t + 15 \;\Rightarrow\; 0.08 \cdot t = 10 \;\Rightarrow\; t = \frac{10}{0.08} = 125\;\text{min} \]
+      \[ 25 = 0.08 \cdot t + 15 \]
+      \[ 0.08 \cdot t = 10 \]
+      \[ t = \frac{10}{0.08} = 125\;\text{min} \]
+      <p>Zweiter Vertrag: Bis 100 Minuten bleibt es bei 20 CHF. Danach zählen nur die Minuten über 100, also \(20 + 0.1 \cdot (t - 100) = 0.1 \cdot t + 10\):</p>
+      \[ K_2(t) = \begin{cases} 20 & \text{für } 0 \leq t \leq 100 \\ 0.1 \cdot t + 10 & \text{für } t \gt 100 \end{cases} \]
+      <p>Bei 160 Minuten: \(K_2(160) = 0.1 \cdot 160 + 10 = 26\) CHF und \(K(160) = 0.08 \cdot 160 + 15 = 27.80\) CHF. Der zweite Vertrag ist günstiger.</p>
     </div>
   </div>
 </div>
@@ -756,7 +811,7 @@ MathJax = {
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Mietauto</span></div>
   <p>Firma A: <strong>40 CHF + 0.25 CHF/km</strong>. Firma B: <strong>70 CHF pauschal</strong>. Ab wie vielen km ist Firma B günstiger?</p>
-  <div class="eingabe-row"><label for="a5-x">Indifferenz bei x =&nbsp;</label><input type="text" id="a5-x" placeholder="z.B. 120"><button class="btn-pruef" onclick="chkVal('a5-x', 120, 'km')">Prüfen</button></div>
+  <div class="eingabe-row"><label for="a5-x">Indifferenz bei x =&nbsp;</label><input type="text" id="a5-x" placeholder="Zahl in km"><button class="btn-pruef" onclick="chkVal('a5-x', 120, 'km')">Prüfen</button></div>
   <div class="cr" id="a5-x-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l5')">▶ Lösung</button>
   <div class="loesung-body" id="l5">
@@ -764,7 +819,9 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       <p>Kostenfunktionen: \(K_A(x) = 0.25 \cdot x + 40\) (linear, Steigung \(0.25\)),
       \(K_B(x) = 70\) (konstant, Steigung \(0\)). Gleichsetzen liefert die Indifferenz-Strecke:</p>
-      \[ 0.25 \cdot x + 40 = 70 \;\Rightarrow\; 0.25 \cdot x = 30 \;\Rightarrow\; x = \frac{30}{0.25} = 120\;\text{km} \]
+      \[ 0.25 \cdot x + 40 = 70 \]
+      \[ 0.25 \cdot x = 30 \]
+      \[ x = \frac{30}{0.25} = 120\;\text{km} \]
       <p>Bei <strong>120 km sind A und B gleich teuer</strong>. Da \(K_A\) mit steigender km-Zahl wächst
       und \(K_B\) konstant bleibt, ist Firma B günstiger für <strong>mehr als 120 km</strong>
       (bei nur ganzen km also <strong>ab 121 km</strong>).</p>
@@ -774,10 +831,10 @@ MathJax = {
 
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Temperatur</span></div>
-  <p>\(0°C=32°F\), \(100°C=212°F\). Stelle \(F(C)\) auf. Was ist \(37°C\) in Fahrenheit?</p>
-  <div class="eingabe-row"><input type="text" id="a6-F" placeholder="F(C) = ..."><button class="btn-pruef" onclick="chk('a6-F','1.8x+32','1.8·C + 32')">Prüfen</button></div>
+  <p>\(0\,°\text{C}\) entsprechen \(32\,°\text{F}\), \(100\,°\text{C}\) entsprechen \(212\,°\text{F}\). Der Zusammenhang ist linear. Stelle \(F(C)\) auf. Was ist \(37\,°\text{C}\) in Fahrenheit?</p>
+  <div class="eingabe-row"><input type="text" id="a6-F" placeholder="F(C) = ..."><button class="btn-pruef" onclick="chk('a6-F','1.8x+32','1.8·C + 32','F(C)')">Prüfen</button></div>
   <div class="cr" id="a6-F-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label for="a6-37">F(37) =&nbsp;</label><input type="text" id="a6-37" placeholder="z.B. 98.6"><button class="btn-pruef" onclick="chkVal('a6-37', 98.6, '°F')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label for="a6-37">F(37) =&nbsp;</label><input type="text" id="a6-37" placeholder="Zahl in °F"><button class="btn-pruef" onclick="chkVal('a6-37', 98.6, '°F')">Prüfen</button></div>
   <div class="cr" id="a6-37-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l6')">▶ Lösung</button>
   <div class="loesung-body" id="l6">
@@ -786,7 +843,8 @@ MathJax = {
       <p>Zwei Punkte: \(P_1(0\mid 32)\) und \(P_2(100\mid 212)\). Steigung über das Steigungsdreieck:</p>
       \[ m = \frac{\Delta F}{\Delta C} = \frac{212 - 32}{100 - 0} = \frac{180}{100} = 1.8 \]
       <p>Achsenabschnitt aus \(P_1\): \(b = F(0) = 32\). Damit:</p>
-      \[ F(C) = 1.8 \cdot C + 32 \qquad F(37) = 1.8 \cdot 37 + 32 = 66.6 + 32 = 98.6°F \]
+      \[ F(C) = 1.8 \cdot C + 32 \]
+      \[ F(37) = 1.8 \cdot 37 + 32 = 98.6\,°\text{F} \]
     </div>
   </div>
 </div>
@@ -806,7 +864,7 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>\(m_{12} = \tfrac{9 - 5}{3 - 1} = 2\), \(m_{23} = \tfrac{13 - 9}{5 - 3} = 2\). Beide gleich → die drei Punkte liegen auf einer Geraden mit Steigung \(2\).</li>
+        <li>\(m_{12} = \tfrac{9 - 5}{3 - 1} = 2\), \(m_{23} = \tfrac{13 - 9}{5 - 3} = 2\). Beide Strecken haben die Steigung \(2\) und den Punkt \((3\mid 9)\) gemeinsam, also liegen alle drei Punkte auf einer Geraden.</li>
         <li>Punkt-Steigungs-Form mit \((1\mid 5)\): \(y - 5 = 2 \cdot (x - 1) \Rightarrow y = 2x + 3\). Probe mit \((3\mid 9)\): \(2 \cdot 3 + 3 = 9\) ✓.</li>
         <li>Bei \(x = 10\): \(y = 23\,°\text{C}\). Vorsicht: das Modell ist nur in einem schmalen Bereich plausibel — bei \(x = 50\) wären \(103\,°\text{C}\) prognostiziert, das ist physikalisch unsinnig. Lineare Modelle bewähren sich oft lokal, divergieren aber bei zu weiter Extrapolation.</li>
       </ol>
@@ -826,8 +884,8 @@ MathJax = {
   <thead><tr><th>Grösse</th><th>Formel</th><th>Bedeutung</th></tr></thead>
   <tbody>
     <tr><td class="td-x">\(m\)</td><td>\(\displaystyle m = \frac{\Delta y}{\Delta x}\)</td><td style="font-family:var(--sans);text-align:left">Steigung der Geraden</td></tr>
-    <tr><td class="td-y">\(b\)</td><td>\(b = f(0)\)</td><td style="font-family:var(--sans);text-align:left">y-Achsenabschnitt: Schnittpunkt mit y-Achse</td></tr>
-    <tr><td class="td-pt">\(x_0\)</td><td>\(\displaystyle x_0 = -\frac{b}{m}\)</td><td style="font-family:var(--sans);text-align:left">Nullstelle: Schnittpunkt mit x-Achse</td></tr>
+    <tr><td class="td-y">\(b\)</td><td>\(b = f(0)\)</td><td style="font-family:var(--sans);text-align:left">y-Achsenabschnitt: Die Gerade schneidet die y-Achse in \((0 \mid b)\)</td></tr>
+    <tr><td class="td-pt">\(x_0\)</td><td>\(\displaystyle x_0 = -\frac{b}{m}\) \((m \neq 0)\)</td><td style="font-family:var(--sans);text-align:left">Nullstelle: Die Gerade schneidet die x-Achse in \((x_0 \mid 0)\)</td></tr>
     <tr><td style="font-family:var(--mono)">\(\parallel\)</td><td>\(m_1 = m_2,\; b_1 \neq b_2\)</td><td style="font-family:var(--sans);text-align:left">Zwei Geraden sind parallel</td></tr>
     <tr><td style="font-family:var(--mono)">\(\perp\)</td><td>\(m_1 \cdot m_2 = -1\)</td><td style="font-family:var(--sans);text-align:left">Zwei Geraden sind senkrecht</td></tr>
   </tbody>
@@ -1031,7 +1089,7 @@ MathJax = {
 <div class="ressourcen-subtitel">🎬 Erklärvideos (Playlists)</div>
 <div class="links-grid">
   <a href="https://www.youtube.com/playlist?list=PLF29x0idI4lU6F9lF8CBWHnrhfak852OT" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Alles über lineare Funktionen — Playlist</div><div class="lk-s">MathemaTrick · 17 Videos · Grundlagen bis Anwendungen</div></div></a>
-  <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAznhoG1e0j7GxX7eT1aXuuNh" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Lineare Funktion &amp; Lineare Gleichungssysteme — Playlist</div><div class="lk-s">Lehrerschmidt · komplette Übersicht zum Thema</div></div></a>
+  <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAznhoG1e0j7GxX7eT1aXuuNh" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Lineare Funktion, eine komplette Erklärung — Playlist</div><div class="lk-s">Lehrerschmidt · komplette Übersicht zum Thema</div></div></a>
   <a href="https://www.youtube.com/playlist?list=PL2jCdV8ykKMrHbuEroHB3WgVTFoHlpdBk" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Lineare Funktionen — Playlist</div><div class="lk-s">Mathe SMI · 8 Videos · alle Aufgabentypen erklärt</div></div></a>
   <a href="https://www.youtube.com/playlist?list=PLLkr4Hf_IwvMz2bl7A7TCq_z2BtJMBdon" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Lineare Funktionen — Playlist</div><div class="lk-s">Mathehoch13 · komplettes Kapitel der Oberstufe</div></div></a>
 </div>
@@ -1071,7 +1129,7 @@ buildNav({
 });
 
 /* Anzeige-Zahl: Bindestrich → Unicode-Minus U+2212. Nur für Ausgaben —
-   Eingaben liest parseL, das «−» ohnehin auf «-» zurückführt. */
+   Eingaben liest leseGerade, das «−» auf «-» zurückführt. */
 const zahl = v => String(v).replace(/-/g, '−');
 
 /* ══ EINSTIEG (Kostenfunktion) ══ */
@@ -1158,18 +1216,18 @@ function updateDR(){
   // m blau, x grün, b orange (Werte sind Slider-Ganzzahlen, innerHTML unkritisch)
   const T=(c,s)=>`<span class="tx-${c}">${zahl(s)}</span>`;
   const bStr=b===0?'':(b>0?` + ${T('orange',b)}`:` − ${T('orange',Math.abs(b))}`);
-  const mStr=m===0?'':(m===1?T('gruen','x'):(m===-1?`−${T('gruen','x')}`:`${T('blau',m)}·${T('gruen','x')}`));
-  document.getElementById('dr-eq').innerHTML=`f(${T('gruen','x')}) = ${mStr||T('blau','0')}${bStr}`;
+  const mStr=m===0?`${T('blau','0')}·${T('gruen','x')}`:(m===1?T('gruen','x'):(m===-1?`−${T('gruen','x')}`:`${T('blau',m)}·${T('gruen','x')}`));
+  document.getElementById('dr-eq').innerHTML=`f(${T('gruen','x')}) = ${mStr}${bStr}`;
   // Auswertung (konkrete Zeile mit eingesetztem x)
   // Konvention: negative Zahlen in Klammern setzen, wenn sie als Faktor stehen
   const xDisp = x<0 ? `(${T('gruen',x)})` : T('gruen',x);
   let mxTerm;
-  if(m===0) mxTerm = T('blau','0');
-  else if(m===1) mxTerm = xDisp;
+  if(m===1) mxTerm = T('gruen',x);
   else if(m===-1) mxTerm = x<0 ? `−${xDisp}` : `−${T('gruen',x)}`;
   else mxTerm = `${T('blau',m)}·${xDisp}`;
-  const evalStr = m===0 ? T('orange',b) : `${mxTerm}${bStr}`;
-  document.getElementById('dr-eval').innerHTML = `f(${T('gruen',x)}) = ${evalStr} = ${zahl(y)}`;
+  // Bei m = 1 und b = 0 ist nichts zu rechnen: f(2) = 2 statt f(2) = 2 = 2
+  const kette = (m===1 && b===0) ? '' : ` = ${mxTerm}${bStr}`;
+  document.getElementById('dr-eval').innerHTML = `f(${T('gruen',x)})${kette} = ${zahl(y)}`;
   // Tabelle
   const xs=[-3,-2,-1,0,1,2,3];
   const tbody=document.querySelector('#dr-table tbody');
@@ -1293,7 +1351,7 @@ const typen=[
   {label:'Proportional',desc:'f(x) = 1.5·x;  proportionale Funktion: b = 0;  Gerade durch Ursprung', m:1.5,b:0, vert:false, color:'#1f6b3a', lines:null},
   {label:'Identität',     desc:'f(x) = x;  Identität: m = 1, b = 0;  45°-Gerade durch Ursprung', m:1, b:0, vert:false, color:'#5b2d8e', lines:null},
   {label:'Konstant',      desc:'f(x) = 2;  Konstante Funktion: m = 0;  horizontale Gerade', m:0, b:2, vert:false, color:'#b85c00', lines:null},
-  {label:'Vertikal x=k', desc:'x = 3;  Vertikale Gerade: kein Steigungswinkel definierbar;  ⚠ Keine Funktion!', m:0, b:3, vert:true, color:'#9b1c1c', lines:null},
+  {label:'Vertikal x=k', desc:'x = 3;  Vertikale Gerade: Steigung nicht definiert;  ⚠ Keine Funktion!', m:0, b:3, vert:true, color:'#9b1c1c', lines:null},
   {label:'Parallel',      desc:'Zwei parallele Geraden: m₁ = m₂ = 2, aber b₁ ≠ b₂;  kein Schnittpunkt', m:null, b:null, vert:false, color:'#1a4f8a',
     lines:[{m:2,b:2,col:'#1a4f8a'},{m:2,b:-2,col:'#3b82f6'}]},
   {label:'Senkrecht ⊥',   desc:'Zwei senkrechte Geraden: m₁ · m₂ = 2 · (−0.5) = −1', m:null, b:null, vert:false, color:'#1f6b3a',
@@ -1338,8 +1396,10 @@ function drawTyp(){
     drawLine(ctx,cx,cy,t.m,t.b,-rng,rng,t.color,3);
   }
   // Funktionsterm ins Bild: ohne ihn sieht man eine Gerade, weiss aber nicht welche.
-  ctx.fillStyle=t.color; ctx.font='bold 14px JetBrains Mono,monospace';
-  beschriftung(ctx, t.desc.split(';  ')[0], 10, 20, {align:'left', bg:'#fff', W, H});
+  // Bei zwei Geraden steht je eine Gleichung in der Farbe ihrer Geraden.
+  ctx.font='bold 14px JetBrains Mono,monospace';
+  const terme=t.lines ? t.lines.map(l=>[`y = ${zahl(fmtAffine(l.m,l.b))}`,l.col]) : [[t.desc.split(';  ')[0],t.color]];
+  terme.forEach(([txt,farbe],i)=>{ ctx.fillStyle=farbe; beschriftung(ctx, txt, 10, 20+i*19, {align:'left', bg:'#fff', W, H}); });
   document.getElementById('typ-desc').textContent=t.desc;
 }
 
@@ -1370,14 +1430,33 @@ function drawA1(){
   drawLine(ctx,cx,cy,g.m,g.b,-5,6,g.col,2.5);
   drawDot(ctx,cx,cy,0,g.b,g.col,5);
 }
-/* parseL wird von mathlib.js bereitgestellt */
+/* Liest eine Geradengleichung in jeder gleichwertigen Schreibweise: 0.08t+15, K(t) = 15 + 0.08·t,
+   −1/2·x + 5, x/2 − 3. Gibt {m, b} zurück oder null, wenn die Eingabe keine solche Gleichung ist. */
+function leseGerade(s){
+  s=String(s).replace(/\s/g,'').toLowerCase().replace(/,/g,'.').replace(/[−–]/g,'-')
+    .replace(/^(?:[a-z]\([a-z]\)|[a-z])=/,'').replace(/\(([-+]?[\d.]+(?:\/[\d.]+)?)\)/g,'$1')
+    .replace(/\+-/g,'-').replace(/--/g,'+').replace(/[·*×](?=[a-z])/g,'');
+  const teile=s.match(/[+-]?[^+-]+/g);
+  if(!teile||teile.join('')!==s) return null;
+  let m=0,b=0,v=null;
+  for(const t of teile){
+    const g=t.match(/^([+-]?)(\d+\.?\d*|\.\d+)?(?:\/(\d+\.?\d*))?([a-z])?(?:\/(\d+\.?\d*))?$/);
+    if(!g||(g[2]===undefined&&(g[3]!==undefined||!g[4]))) return null;
+    if(g[4]&&v&&g[4]!==v) return null;
+    v=g[4]||v;
+    const w=(g[1]==='-'?-1:1)*(g[2]===undefined?1:+g[2])/(g[3]?+g[3]:1)/(g[5]?+g[5]:1);
+    if(!isFinite(w)) return null;
+    if(g[4]) m+=w; else b+=w;
+  }
+  return {m,b};
+}
 function checkA1(){
   const g=a1G[a1Act];
-  const p=parseL(document.getElementById('a1-inp').value);
+  const p=leseGerade(document.getElementById('a1-inp').value);
   const r=document.getElementById('a1-cr'); r.style.display='block';
-  if(!p){r.className='cr err';r.textContent='Format nicht erkannt. Beispiel: 2·x-1';return;}
+  if(!p){r.className='cr err';r.textContent='Format nicht erkannt. Beispiel: 4·x + 5';return;}
   // Rückmeldung getrennt nach m und b: sagt, welcher Teil stimmt, ohne die Lösung zu verraten
-  const mOk=Math.abs(p.m-g.m)<0.01, bOk=Math.abs(p.b-g.b)<0.01;
+  const mOk=Math.abs(p.m-g.m)<1e-6, bOk=Math.abs(p.b-g.b)<1e-6;
   if(mOk&&bOk){r.className='cr ok';r.textContent=`✓ Richtig! f(x) = ${fmtAffine(g.m, g.b)}`;}
   else if(mOk){r.className='cr err';r.textContent='✗ m stimmt, b nicht. Wo schneidet die Gerade die y-Achse?';}
   else if(bOk){r.className='cr err';r.textContent='✗ b stimmt, m nicht. Gehe vom Punkt (0|b) eine Einheit nach rechts: Um wie viel steigt oder fällt die Gerade?';}
@@ -1412,7 +1491,8 @@ function setA2(i){
 function a2CX(x){return(x+6)/12*a2S.W;}
 function a2CY(y){return a2S.H-(y+6)/12*a2S.H;}
 function a2IX(px){return Math.round(px/a2S.W*12-6);}
-function a2IY(py){return Math.round((a2S.H-py)/a2S.H*12-6);}
+// y rastet auf halbe Einheiten: bei m = 0.5 liegt der Punkt zu x = 1 auf halber Höhe.
+function a2IY(py){return Math.round(((a2S.H-py)/a2S.H*12-6)*2)/2;}
 function drawA2(){
   const {ctx,W,H}=initCanvas('a2-canvas',240,true);
   a2S={W,H};
@@ -1425,6 +1505,8 @@ function drawA2(){
     ctx.beginPath(); ctx.moveTo(cx(-5),cy(um*-5+ub)); ctx.lineTo(cx(6),cy(um*6+ub)); ctx.stroke();
     ctx.setLineDash([]);
   }
+  // Achsenzahlen nach der Geraden, aber vor den Punkten: sonst decken sie P1 und P2 zu.
+  zahlenOben();
   // dots
   const cols=['#e07820','#1a4f8a'];
   a2Pts.forEach((p,i)=>{
@@ -1435,8 +1517,6 @@ function drawA2(){
   });
   document.getElementById('a2-p1c').textContent=`(${zahl(a2Pts[0].x)}|${zahl(a2Pts[0].y)})`;
   document.getElementById('a2-p2c').textContent=`(${zahl(a2Pts[1].x)}|${zahl(a2Pts[1].y)})`;
-  // Achsenzahlen zuletzt obenauf: Kurven und Flächen überdecken sie sonst.
-  zahlenOben();
 }
 function a2Pos(e,c){
   const r=c.getBoundingClientRect(),sc=c.width/(window.devicePixelRatio||1)/r.width;
@@ -1468,24 +1548,28 @@ function initA2(){
 }
 function checkA2(){
   const g=a2G[a2Act];
-  const on=p=>Math.abs(g.m*p.x+g.b-p.y)<0.6;
+  const on=p=>Math.abs(g.m*p.x+g.b-p.y)<1e-9;
   const r=document.getElementById('a2-cr'); r.style.display='block';
   if(on(a2Pts[0])&&on(a2Pts[1])&&a2Pts[0].x!==a2Pts[1].x){
     r.className='cr ok'; r.textContent='✓ Beide Punkte liegen auf der Geraden!';
+  } else if(on(a2Pts[0])&&on(a2Pts[1])){
+    r.className='cr err'; r.textContent='✗ P1 und P2 liegen am selben Ort. Ein Punkt allein legt keine Gerade fest: Ziehe einen der beiden weiter.';
   } else {
     const bad=a2Pts.filter(p=>!on(p));
     r.className='cr err';
-    r.textContent=`✗ ${bad.length===2?'Beide Punkte liegen':'Ein Punkt liegt'} nicht auf der Geraden. Für x = ${zahl(a2Pts[0].x)} gilt y = ${zahl(fmt(g.m*a2Pts[0].x+g.b))}.`;
+    r.textContent=`✗ ${bad.length===2?'Beide Punkte liegen':'Ein Punkt liegt'} nicht auf der Geraden. Für x = ${zahl(bad[0].x)} gilt y = ${zahl(g.m*bad[0].x+g.b)}.`;
   }
 }
 
 /* ══ A3: Analytische Aufgaben ══ */
-function chk(id,correct,display){
-  const p=parseL(document.getElementById(id).value);
-  const exp=parseL(correct.replace(/\s/g,''));
+function chk(id,correct,display,name){
+  const p=leseGerade(document.getElementById(id).value);
+  const exp=leseGerade(correct);
   const r=document.getElementById(id+'-cr'); r.style.display='block';
-  if(p&&exp&&Math.abs(p.m-exp.m)<0.01&&Math.abs(p.b-exp.b)<0.01){
-    r.className='cr ok'; r.textContent=`✓ Richtig! f(x) = ${zahl(display)}`;
+  if(!p){
+    r.className='cr err'; r.textContent='Format nicht erkannt. Beispiel: 4·x + 9';
+  } else if(Math.abs(p.m-exp.m)<1e-6&&Math.abs(p.b-exp.b)<1e-6){
+    r.className='cr ok'; r.textContent=`✓ Richtig! ${name||'f(x)'} = ${zahl(display)}`;
   } else {
     r.className='cr err'; r.textContent='✗ Nicht korrekt. Überprüfe deine Rechnung.';
   }
@@ -1527,10 +1611,14 @@ function drawSteig() {
   const [x1, y1] = SD.P, [x2, y2] = SD.Q;
   const dx = x2 - x1, dy = y2 - y1;
   const senkrecht = Math.abs(dx) < 1e-9;
+  const gleich = senkrecht && Math.abs(dy) < 1e-9;   // P = Q: keine Gerade bestimmt
   const m = senkrecht ? null : dy / dx;
   const eqEl = document.getElementById('sd-eq');
   const nz = v => (v < 0 ? '−' : '') + Math.abs(v).toFixed(v % 1 === 0 ? 0 : 1);
-  if (senkrecht) {
+  if (gleich) {
+    eqEl.innerHTML = `P und Q liegen beide bei (${nz(x1)} | ${nz(y1)}).&nbsp;&nbsp; ` +
+      `<strong style="color:var(--rot)">Ein Punkt allein legt keine Gerade fest.</strong>`;
+  } else if (senkrecht) {
     eqEl.innerHTML = `P(${nz(x1)} | ${nz(y1)}), Q(${nz(x2)} | ${nz(y2)});&nbsp;&nbsp; Δx = 0 → ` +
       `<strong style="color:var(--rot)">m nicht definiert</strong> (vertikale Gerade, keine Funktion)`;
   } else {
@@ -1539,7 +1627,7 @@ function drawSteig() {
     const rund = v => Math.abs(v * 100 - Math.round(v * 100)) > 1e-9;
     const ungefaehr = rund(m) || rund(b);
     eqEl.innerHTML = `P(${nz(x1)} | ${nz(y1)}), Q(${nz(x2)} | ${nz(y2)});&nbsp;&nbsp; ` +
-      `m = Δy/Δx = <span class="tx-orange">${nz(dy)}</span>/<span class="tx-blau">${nz(dx)}</span> = <strong>${ungefaehr ? '≈ ' : ''}${m.toFixed(2).replace('-', '−')}</strong>` +
+      `m = Δy/Δx = <span class="tx-orange">${nz(dy)}</span>/<span class="tx-blau">${nz(dx)}</span> ${rund(m) ? '≈' : '='} <strong>${m.toFixed(2).replace('-', '−')}</strong>` +
       `;&nbsp;&nbsp; y ${ungefaehr ? '≈' : '='} ${m.toFixed(2).replace('-', '−')}·x ${b >= 0 ? '+' : '−'} ${Math.abs(b).toFixed(2)}`;
   }
 
@@ -1550,13 +1638,16 @@ function drawSteig() {
   cv.height = Math.max(1, Math.round(cssW * dpr));
   const ctx = cv.getContext('2d');
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.scale(cv.width / SD_LW, cv.height / SD_LW);
-  const { cx, cy } = drawGrid(ctx, SD_LW, SD_LW, SD_MIN, SD_MAX, SD_MIN, SD_MAX);
+  // Zeichenfläche in der angezeigten Breite: so bleibt die Schrift auch auf dem Handy 13 px gross.
+  const LW = cssW;
+  ctx.scale(cv.width / LW, cv.height / LW);
+  const { cx, cy } = drawGrid(ctx, LW, LW, SD_MIN, SD_MAX, SD_MIN, SD_MAX);
 
   // Gerade durch P und Q
   ctx.strokeStyle = '#1a4f8a'; ctx.lineWidth = 2.4;
   ctx.beginPath();
-  if (senkrecht) { ctx.moveTo(cx(x1), cy(SD_MIN)); ctx.lineTo(cx(x1), cy(SD_MAX)); }
+  if (gleich) { /* keine Gerade */ }
+  else if (senkrecht) { ctx.moveTo(cx(x1), cy(SD_MIN)); ctx.lineTo(cx(x1), cy(SD_MAX)); }
   else { const m2 = m, b2 = y1 - m * x1; ctx.moveTo(cx(SD_MIN), cy(m2 * SD_MIN + b2)); ctx.lineTo(cx(SD_MAX), cy(m2 * SD_MAX + b2)); }
   ctx.stroke();
 
@@ -1568,21 +1659,28 @@ function drawSteig() {
   if (!senkrecht) {
     ctx.strokeStyle = '#1a4f8a'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(cx(x1), cy(y1)); ctx.lineTo(cx(x2), cy(y1)); ctx.stroke();
-    ctx.fillStyle = '#1a4f8a'; ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('Δx = ' + nz(dx), (cx(x1) + cx(x2)) / 2, cy(y1) + (dy > 0 ? 18 : -8));
+    ctx.fillStyle = '#1a4f8a'; ctx.font = 'bold 13px JetBrains Mono, monospace';
+    beschriftung(ctx, 'Δx = ' + nz(dx), (cx(x1) + cx(x2)) / 2, cy(y1) + (dy > 0 ? 18 : -8), {align:'center', halo:true, W: LW, H: LW});
   }
   if (Math.abs(dy) > 1e-9) {
     ctx.strokeStyle = '#b85c00'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(cx(x2), cy(y1)); ctx.lineTo(cx(x2), cy(y2)); ctx.stroke();
-    ctx.fillStyle = '#b85c00'; ctx.textAlign = 'left';
-    ctx.fillText('Δy = ' + nz(dy), cx(x2) + 8, (cy(y1) + cy(y2)) / 2 + 4);
+    ctx.fillStyle = '#b85c00'; ctx.font = 'bold 13px JetBrains Mono, monospace';
+    // Ausserhalb des Dreiecks; reicht der Platz bis zum Rand nicht, auf der anderen Seite.
+    const dyTxt = 'Δy = ' + nz(dy), br = ctx.measureText(dyTxt).width + 10;
+    let rechts = dx >= 0;
+    if (rechts && cx(x2) + br > LW) rechts = false;
+    else if (!rechts && cx(x2) - br < 0) rechts = true;
+    beschriftung(ctx, dyTxt, cx(x2) + (rechts ? 8 : -8), (cy(y1) + cy(y2)) / 2 + 4, {align: rechts ? 'left' : 'right', halo:true, W: LW, H: LW});
   }
   // Punkte
   drawDot(ctx, cx, cy, x1, y1, '#1f6b3a', 7);
   drawDot(ctx, cx, cy, x2, y2, '#1f6b3a', 7);
-  ctx.fillStyle = '#1f6b3a'; ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.textAlign = 'left';
-  beschriftung(ctx, 'P', cx(x1) + 10, cy(y1) - 8, {align:'left', halo:true, W: SD_LW, H: SD_LW});
-  beschriftung(ctx, 'Q', cx(x2) + 10, cy(y2) - 8, {align:'left', halo:true, W: SD_LW, H: SD_LW});
+  ctx.fillStyle = '#1f6b3a'; ctx.font = 'bold 13px JetBrains Mono, monospace';
+  // Neben der Geraden: steigt sie, liegt oben links frei, sonst oben rechts.
+  const seite = (!senkrecht && m > 0) ? -1 : 1, al = seite < 0 ? 'right' : 'left';
+  beschriftung(ctx, gleich ? 'P = Q' : 'P', cx(x1) + 9 * seite, cy(y1) - 9, {align: al, halo:true, W: LW, H: LW});
+  if (!gleich) beschriftung(ctx, 'Q', cx(x2) + 9 * seite, cy(y2) - 9, {align: al, halo:true, W: LW, H: LW});
 }
 function sdInit() {
   const cv = document.getElementById('cv-steig');

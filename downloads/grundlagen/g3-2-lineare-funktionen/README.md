@@ -7,16 +7,14 @@ Reihenfolge und Datei-Naming gemäss STYLEGUIDE.md (Kapitel 4 und 6).
 
 | Reihenfolge | Datei | Typ | Inhalt | Status |
 |---|---|---|---|---|
-| 1 | `handout.html`           | Druckseite (HTML, A4) | Theorie ohne Beispiele/Aufgaben, 9 Abschnitte | ✅ |
-| 3 | `ankideck.apkg`          | Anki-Karteikarten     | Karteikarten zum Auswendiglernen | ⏳ in Arbeit |
+| 1 | `handout.html`           | Druckseite (HTML, A4) | Theorie-Zusammenfassung, 9 Abschnitte | ✅ |
+| 3 | `ankideck.apkg`          | Anki-Karteikarten     | 27 Karteikarten zum Auswendiglernen | ✅ |
 | 4 | `teste-dich-selbst.html` | Druckseite (HTML, A4) | 12 Grundlagenaufgaben mit Lösungen | ✅ |
-| 5 | `aufgabenserie.html`     | Druckseite (HTML, A4) | 10 technische Anwendungen mit Lösungen | ✅ |
+| 5 | `aufgabenserie.html`     | Druckseite (HTML, A4) | 12 technische Anwendungen (1, 2a–2c, 3–10) mit Lösungen | ✅ |
 
 Die HTML-Druckseiten öffnen sich von der Themenseite aus in einem neuen Tab und enthalten oben einen
 „Seite drucken"-Knopf. Druck-CSS (`@page` + `@media print`) sorgt für saubere A4-Ausnutzung und gute
 Seitenwechsel.
-
-Bis das `ankideck.apkg` hier liegt, führt der Download-Link auf der Themenseite zu 404.
 
 ## Diagramme in den Druckseiten
 
@@ -32,7 +30,3 @@ aufgabenbezogen mit Achsenbeschriftung und Einheit (z.B. `xLabel: 't [h]'`, `yLa
 
 Alle vier HTML-Druckseiten teilen sich das Stylesheet `../../print.css` (im Verzeichnis
 `downloads/print.css`). Anpassungen am Layout (Schriftgrösse, Ränder, Farben) gehen dort.
-
-## Inhaltsquellen
-
-`teste-dich-selbst.pdf`, `aufgabenserie.pdf`).

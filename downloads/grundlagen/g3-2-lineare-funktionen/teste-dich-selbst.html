@@ -53,6 +53,9 @@
   }
   .lin-mehr { margin-bottom: 2mm; }
   .lin-mehr .lin { height: 7mm; }
+  /* Diagramme: Achsenname mit Einheit rechts nicht abschneiden, Beschriftungen auf Geraden freistellen */
+  [data-diagram] svg { overflow: visible; }
+  [data-diagram] svg text[font-weight="700"] { paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 </style>
 <script>
 MathJax = {
@@ -233,7 +236,7 @@ MathJax = {
     </div>
     <p>Gegeben sind drei Geraden:</p>
     \[ g_1(x) = 3 \cdot x - 2, \quad g_2(x) = -\tfrac{1}{3} \cdot x + 4, \quad g_3(x) = 3 \cdot x + 5. \]
-    <p>Welche zwei sind parallel? Welche zwei stehen senkrecht aufeinander? Begründe.</p>
+    <p>Welche Geraden sind parallel zueinander, welche stehen senkrecht aufeinander? Nenne alle Paare und begründe.</p>
     <div class="lin-mehr">
       <div class="lin"></div><div class="lin"></div><div class="lin"></div>
     </div>
@@ -269,10 +272,12 @@ MathJax = {
     \( P_2(1 \mid -2) \).</p>
     <p>(b) Bestimme die Funktionsgleichung der Geraden \(g_2\), die durch \( P(2 \mid 3) \) geht und
     senkrecht auf \(g_1\) steht.</p>
-    <p>(c) Berechne den Schnittpunkt \(S\) von \(g_1\) und \(g_2\). Trage alle drei Geraden ins
+    <p>(c) Berechne den Schnittpunkt \(S\) von \(g_1\) und \(g_2\). Trage beide Geraden ins
     Koordinatensystem ein.</p>
+    <p>(d) Die Geraden \(g_1\), \(g_2\) und die \(y\)-Achse begrenzen ein Dreieck. Berechne seinen Flächeninhalt.</p>
     <div data-diagram="a12-leer" style="margin:2mm auto;max-width:120mm"></div>
     <div class="lin-mehr">
+      <div class="lin"></div><div class="lin"></div><div class="lin"></div><div class="lin"></div>
       <div class="lin"></div><div class="lin"></div><div class="lin"></div>
     </div>
   </div>
@@ -341,6 +346,7 @@ MathJax = {
     <p>\( g_1 \) und \( g_3 \) haben die gleiche Steigung \( m = 3 \), aber verschiedene Achsenabschnitte
     \(\;\Longrightarrow\;\) <strong>parallel</strong>.</p>
     <p>\( g_1 \) und \( g_2 \): \( 3 \cdot \left(-\dfrac{1}{3}\right) = -1 \;\Longrightarrow\;\) <strong>senkrecht</strong>.</p>
+    <p>\( g_3 \) hat dieselbe Steigung wie \( g_1 \), also stehen auch \( g_3 \) und \( g_2 \) <strong>senkrecht</strong> aufeinander.</p>
   </div>
 
   <div class="loes">
@@ -362,6 +368,8 @@ MathJax = {
     <p>(c) Gleichsetzen: \( -x - 1 = x + 1 \;\Longrightarrow\; -2 \cdot x = 2 \;\Longrightarrow\; x_S = -1 \).</p>
     <p>Einsetzen: \( y_S = -1 + 1 = 0 \).</p>
     \[ S(-1 \mid 0) \]
+    <p>(d) Auf der \(y\)-Achse liegen die Ecken \( (0 \mid -1) \) und \( (0 \mid 1) \), die Grundseite hat die Länge \(2\).
+    Die dritte Ecke \(S\) ist \(1\) von der \(y\)-Achse entfernt: \( A = \tfrac{1}{2} \cdot 2 \cdot 1 = 1 \).</p>
     <div data-diagram="a12-loes" style="margin:2mm auto;max-width:120mm"></div>
   </div>
 
