@@ -292,7 +292,7 @@ AUFGABEN = [
   t(r'\(4x - 9 = x\) \(\;\to\;\) \(3x = 9\)', 'sie bleibt gleich', r'Beidseitig \(x\) subtrahiert und \(9\) addiert. Das sind Äquivalenzumformungen, beide Gleichungen haben die Lösung \(3\).', "los('4*x-9', 'x') == los('3*x', '9')", schein=[3]),
   t(r'\(x^2 = 14x\) \(\;\to\;\) \(x = 14\)', 'sie wird kleiner', r'Beidseitig durch \(x\) dividiert. \(x\) kann null sein: Die Lösung \(0\) ging verloren.', "len(los('x**2', '14*x')) > len(los('x', '14'))", schein=[14]),
   t(r'\(\sqrt{2x + 8} = x\) \(\;\to\;\) \(2x + 8 = x^2\)', 'sie wird grösser', r'Beidseitig quadriert. Die zweite Gleichung hat die Lösungen \(-2\) und \(4\). Bei \(-2\) steht links \(\sqrt{4} = 2\), rechts aber \(-2\): eine Scheinlösung.', "len(los('sqrt(2*x+8)', 'x')) < len(los('2*x+8', 'x**2'))", schein=[4]),
-  t(r'\(\frac{x^2}{x - 5} = \frac{25}{x - 5}\) \(\;\to\;\) \(x^2 = 25\)', 'sie wird grösser', r'Beidseitig mit \(x - 5\) multipliziert. Die Zahl \(5\) löst die zweite Gleichung, gehört aber nicht zur Definitionsmenge der ersten.', "len(los('x**2/(x-5)', '25/(x-5)')) < len(los('x**2', '25'))", schein=[-5]),
+  t(r'\(\frac{x^2}{x - 9} = \frac{81}{x - 9}\) \(\;\to\;\) \(x^2 = 81\)', 'sie wird grösser', r'Beidseitig mit \(x - 9\) multipliziert. Die Zahl \(9\) löst die zweite Gleichung, gehört aber nicht zur Definitionsmenge der ersten.', "len(los('x**2/(x-9)', '81/(x-9)')) < len(los('x**2', '81'))", schein=[-9]),
   t(r'\(\lg(x^2) = 6\) \(\;\to\;\) \(2\lg(x) = 6\)', 'sie wird kleiner', r'Links darf \(x\) negativ sein: \(-1000\) und \(1000\) sind Lösungen. \(\lg(x)\) gibt es nur für \(x \gt 0\), darum bleibt nur \(1000\).', "len(los('lg(x**2)', '6', -1010, 1010)) > len(los('2*lg(x)', '6', -1010, 1010))", schein=[1000]),
  ]),
 

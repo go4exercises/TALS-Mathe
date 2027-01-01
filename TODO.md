@@ -2273,6 +2273,8 @@ steht hier. Die abgehakten Punkte sind am 01.01.2027 umgesetzt (Auftraggeber: «
 - [ ] Alte Zahlen und Wörter in Clips, die nicht neu gesprochen wurden: `s3-3-lp-extrema` (Schachtel 20 × 15 cm, auch `scripts/lp/polynomfunktionen/clips.py`),
   `g4-3-quartilsdifferenz` und `g4-2-boxplot-lesen` («25 %» ohne «rund»), `g5-3-anim-definition` und `g3-3-normalparabel` («waagrecht», «senkrecht»).
 - [x] `scripts/lp/exp-log-gleichungen/pruefe_sperre.mjs` bricht ab: Liste MUSS (Z. 113) ist veraltet. Nicht im Pre-Flight. **→ Erledigt 01.01.2027: Liste nachgeführt, Sperrliste neu gefüllt. Dabei zeigte sich, dass auch andere Leitprogramme neue Zahlen der Themenseiten würfeln konnten; Sperrlisten nachgeführt.**
+- [x] Nach der Prüfung der Themenseiten konnten Übungen in sieben Leitprogrammen feste Aufgaben der Themenseiten würfeln; alle Sperrlisten nachgeführt und mit 20 000 Würfen je Typ geprüft.
+  Zwei Aufgaben der Themenseite SP 2.2c und eine im Lernpfad 2.1 standen wörtlich im Gesamttest eines Leitprogramms: durch andere ersetzt. **→ Erledigt 01.01.2027.**
 - [x] Veraltete Kommentare: `scripts/lp/kreis-kreisteile/seite.py` Z. 491, `scripts/lp/einheitskreis/seite.py` Z. 560, `scripts/lp/trigonometrische-gleichungen/clips.py`
   Z. 819, `leitprogramme/aehnlichkeit.html` ab Z. 659, `dreiecke.html` Z. 642, `exp-log-gleichungen.html` Z. 614, `funktionen-transformationen.html` um Z. 624. **→ Erledigt 01.01.2027.**
 - [x] `formelauszug.html` (46 Dateien unter `downloads/`) war nirgends verlinkt: gelöscht, auch aus den Bauskripten.
