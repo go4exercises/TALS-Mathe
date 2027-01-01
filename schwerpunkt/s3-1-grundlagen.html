@@ -1517,7 +1517,7 @@ function drawA8(){
 
 /* ══ Zahlenwert-Prüfung (A3–A6) ══ */
 function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
+  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/(m)\^?[23]\s*$/i, '$1').replace(/[^0-9.eE/+-]/g, '').trim();
   const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
   if(!isNaN(v) && Math.abs(v - target) <= tol){
