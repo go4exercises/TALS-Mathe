@@ -2954,22 +2954,24 @@ K_HANDOUT = r'''
   <h2>1. Vokabular</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Gleichung</td><td class="li">Aussage \( T_1(x) = T_2(x) \) — zwei Terme haben denselben Wert</td></tr>
+      <tr><td class="li" style="width:35%">Gleichung</td><td class="li">\( T_1(x) = T_2(x) \): behauptet, dass zwei Terme denselben Wert haben. Wahr oder falsch wird das erst, wenn für \(x\) eine Zahl eingesetzt ist.</td></tr>
       <tr><td class="li">Grundmenge \(G\)</td><td class="li">erlaubte Zahlenmenge (meist \( \mathbb{R} \))</td></tr>
-      <tr><td class="li">Definitionsmenge \(D\)</td><td class="li">alle \(x\), für die beide Terme definiert sind (Nenner \( \neq 0 \), Radikand \( \geq 0 \), Log-Argument \( > 0 \))</td></tr>
-      <tr><td class="li">Lösungsmenge \(L\)</td><td class="li">alle \( x \in D \), welche die Gleichung erfüllen — kann leer, endlich oder unendlich sein</td></tr>
+      <tr><td class="li">Definitionsmenge \(D\)</td><td class="li">alle \(x\), für die beide Terme definiert sind (Nenner \( \neq 0 \), Radikand \( \geq 0 \), Log-Argument \( > 0 \)). Mehrere Bedingungen müssen gleichzeitig gelten.</td></tr>
+      <tr><td class="li">Lösungsmenge \(L\)</td><td class="li">alle \( x \in D \), welche die Gleichung erfüllen. Kann leer sein (\( L = \{\,\} \)), endlich viele oder unendlich viele Elemente haben.</td></tr>
     </tbody>
   </table>
 
   <h2>2. Äquivalenzumformungen — und ihre gefährlichen Verwandten</h2>
-  <p><strong>Sicher</strong> (Lösungsmenge bleibt): beidseitig addieren/subtrahieren; beidseitig
-  mit fester Zahl \( \neq 0 \) multiplizieren/dividieren — das Waage-Prinzip.</p>
+  <p><strong>Sicher</strong> (Lösungsmenge bleibt): beidseitig denselben Term addieren oder
+  subtrahieren (auf ganz \(D\) definiert), beidseitig mit derselben Zahl \( \neq 0 \) multiplizieren oder dividieren,
+  einen Term auf einer Seite vereinfachen.</p>
   <table class="ftb-tabelle">
     <thead><tr><th>Gefährliche Umformung</th><th>Risiko</th><th>Gegenmittel</th></tr></thead>
     <tbody>
-      <tr><td class="li">quadrieren / potenzieren</td><td class="li">Scheinlösungen</td><td class="li">Probe in der Ausgangsgleichung</td></tr>
-      <tr><td class="li">mit Term multiplizieren</td><td class="li">Scheinlösung bei Term = 0</td><td class="li">\(D\) notieren, Lösungen prüfen</td></tr>
-      <tr><td class="li">durch Term dividieren</td><td class="li">Lösungen gehen verloren</td><td class="li">ausklammern + Nullprodukt</td></tr>
+      <tr><td class="li">quadrieren (mit geradem Exponenten potenzieren)</td><td class="li">Scheinlösungen</td><td class="li">Probe in der Ausgangsgleichung</td></tr>
+      <tr><td class="li">mit Term multiplizieren</td><td class="li">Scheinlösung, wo der Term null ist</td><td class="li">\(D\) notieren, Lösungen prüfen</td></tr>
+      <tr><td class="li">Logarithmen zusammenfassen oder auf beiden Seiten weglassen</td><td class="li">Scheinlösungen ausserhalb von \(D\)</td><td class="li">\(D\) der Ausgangsgleichung notieren, Lösungen prüfen</td></tr>
+      <tr><td class="li">durch Term dividieren</td><td class="li">Lösungen gehen verloren, für die der Term null ist</td><td class="li">ausklammern + Nullprodukt</td></tr>
     </tbody>
   </table>
 
@@ -2989,11 +2991,14 @@ K_HANDOUT = r'''
     </tbody>
   </table>
 
+  <p>Zuerst vereinfachen, dann den Typ bestimmen. Steht im Nenner oder unter der Wurzel nur eine Zahl, ist die Gleichung
+  nicht rational und keine Wurzelgleichung.</p>
+
   <h2>4. Der Vier-Schritte-Fahrplan</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Typ → D → Methode → Kontrolle</div>
     <p>(1) Typ bestimmen («Wo steht \(x\)?») · (2) Definitionsmenge notieren ·
-    (3) passende Methode anwenden · (4) überprüfen: <strong>Probe</strong> (Ausgangsgleichung),
+    (3) passende Methode anwenden · (4) überprüfen: <strong>Probe</strong> (Ausgangsgleichung; findet Scheinlösungen, aber keine verlorenen Lösungen),
     <strong>Skizze</strong> (Anzahl Schnittpunkte = erwartete Lösungsanzahl),
     <strong>Plausibilität</strong> (Vorzeichen, Grössenordnung, Einheit).</p>
   </div>
@@ -3001,8 +3006,8 @@ K_HANDOUT = r'''
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
     <p>Die wichtigste Entscheidung fällt <strong>vor</strong> dem Rechnen: den Typ am Ort der
-    Unbekannten erkennen. Sichere Umformungen erhalten die Waage; Quadrieren, Terme-Multiplikation
-    und -Division verlangen \(D\) und Probe. Ohne Kontrolle ist keine Lösungsmenge bestimmt.</p>
+    Unbekannten erkennen. Quadrieren, Logarithmen zusammenfassen und mit einem Term multiplizieren können
+    Scheinlösungen bringen: \(D\) notieren und Probe machen. Nie durch einen Term mit \(x\) dividieren, sondern ausklammern.</p>
   </div>
 '''
 
@@ -3010,17 +3015,17 @@ K_FORMELAUSZUG = r'''
   <h2>1. Mengen-Begriffe</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Definitionsmenge \(D\)</td><td class="li">Nenner \( \neq 0 \) · Radikand \( \geq 0 \) · Log-Argument \( > 0 \)</td></tr>
-      <tr><td class="li">Lösungsmenge \(L\)</td><td class="li">leer \( \{\,\} \) · endlich \( \{x_1; \dots\} \) · allgemeingültig \( G \)</td></tr>
+      <tr><td class="li" style="width:35%">Definitionsmenge \(D\)</td><td class="li">Nenner \( \neq 0 \); Radikand \( \geq 0 \); Log-Argument \( > 0 \)</td></tr>
+      <tr><td class="li">Lösungsmenge \(L\)</td><td class="li">leer \( \{\,\} \), endlich \( \{x_1;\ \dots\} \) oder ganz \(D\) (allgemeingültig)</td></tr>
     </tbody>
   </table>
 
   <h2>2. Umformungen</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">äquivalent</td><td class="li">\( \pm \) Term · \( \cdot/: \) Zahl \( \neq 0 \)</td></tr>
-      <tr><td class="li">Scheinlösungs-Gefahr</td><td class="li">quadrieren · mit Term multiplizieren · entlogarithmieren</td></tr>
-      <tr><td class="li">Verlust-Gefahr</td><td class="li">durch Term dividieren · \( \lg x^2 = 2\lg x \) statt \( 2\lg|x| \)</td></tr>
+      <tr><td class="li" style="width:35%">äquivalent</td><td class="li">beidseitig \( \pm \) Term, mal oder durch Zahl \( \neq 0 \)</td></tr>
+      <tr><td class="li">Scheinlösungs-Gefahr</td><td class="li">quadrieren, mit Term multiplizieren, Logarithmen zusammenfassen</td></tr>
+      <tr><td class="li">Verlust-Gefahr</td><td class="li">durch Term dividieren, \( \lg x^2 = 2\lg x \) statt \( 2\lg|x| \)</td></tr>
     </tbody>
   </table>
 
@@ -3050,8 +3055,13 @@ K_FORMELAUSZUG = r'''
   </table>
 '''
 
+def k_linien(n):
+    return '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>'
+
+
 K_TDS = (
-    A_TDS_INTRO
+    A_TDS_INTRO.replace('12 Aufgaben', '13 Aufgaben').replace('ca. 45 Minuten', 'ca. 60 Minuten')
+    .replace('Promath.', 'Promath. Kein Taschenrechner.')
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
     + aufg(1, 'Vokabular vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
     <div class="lueckentext">
@@ -3059,57 +3069,71 @@ K_TDS = (
       Die <span class="lueck"></span>menge enthält alle \(x\), für die beide Seiten definiert sind.<br>
       Die Probe macht man in der <span class="lueck"></span>gleichung.
     </div>''')
-    + aufg(2, 'Äquivalent oder nicht?', 2, r'''    <p>Beurteile die Umformung (äquivalent / Scheinlösungs-Gefahr / Verlust-Gefahr):</p>
+    + aufg(2, 'Äquivalent oder nicht?', 2, r'''    <p>Beurteile die Umformung (äquivalent / Scheinlösungs-Gefahr / Verlust-Gefahr) und begründe kurz:</p>
     <p>(a) beidseitig \( +9 \) &nbsp;&nbsp; (b) beidseitig quadrieren &nbsp;&nbsp;
        (c) beidseitig durch \(x\) dividieren</p>
 ''' + LINS)
     + aufg(3, 'Lösungsmengen-Spezialfälle', 2, r'''    <p>Bestimme die Lösungsmenge:</p>
-    <p>(a) \( 2(x+1) = 2x + 2 \) &nbsp;&nbsp;&nbsp; (b) \( x = x + 1 \)</p>
+    <p>(a) \( 3(x-2) = 3x - 6 \) &nbsp;&nbsp;&nbsp; (b) \( 4x + 1 = 4x - 5 \)</p>
 ''' + LINS)
-    + '  <div class="gruppe-titel">Typ bestimmen</div>\n'
+    + '  <div class="gruppe-titel">Typ und Definitionsmenge</div>\n'
     + aufg(4, 'Wo steht die Unbekannte?', 1, r'''    <p>Bestimme den Typ (ohne zu lösen):</p>
-    <p>(a) \( \sqrt{x-5} = 4 \) &nbsp;&nbsp; (b) \( 3^x = 125 \) &nbsp;&nbsp;
-       (c) \( x^3 = 125 \) &nbsp;&nbsp; (d) \( \tfrac{8}{x-3} = 5 \)</p>
+    <p>(a) \( \sqrt{2x+3} = 9 \) &nbsp;&nbsp; (b) \( 7^x = 50 \) &nbsp;&nbsp;
+       (c) \( x^5 = 32 \) &nbsp;&nbsp; (d) \( \tfrac{3}{x+4} = 6 \) &nbsp;&nbsp;
+       (e) \( \tfrac{x+4}{3} = 6 \) &nbsp;&nbsp; (f) \( \log_3(x) = 4 \)</p>
 ''' + LINS)
-    + aufg(5, 'Verwechslungsgefahr', 2, r'''    <p>Worin unterscheiden sich \( x^4 = 81 \) und \( 4^x = 81 \)? Gib zu beiden Typ und
+    + aufg(5, 'Verwechslungsgefahr', 2, r'''    <p>Worin unterscheiden sich \( x^4 = 16 \) und \( 4^x = 16 \)? Gib zu beiden Typ und
     Lösungsmenge an.</p>
 ''' + LINS)
-    + aufg(6, 'Definitionsmenge zuerst', 2, r'''    <p>Bestimme die Definitionsmenge:</p>
-    <p>(a) \( \tfrac{5}{x-3} = x \) &nbsp;&nbsp; (b) \( \sqrt{2x-8} = 3 \) &nbsp;&nbsp;
-       (c) \( \lg(x+2) = 1 \)</p>
-''' + LINS)
+    + aufg(6, 'Definitionsmenge zuerst', 2, r'''    <p>Bestimme die grösstmögliche Definitionsmenge in \( \mathbb{R} \):</p>
+    <p>(a) \( \tfrac{7}{2x+10} = x \) &nbsp;&nbsp; (b) \( \sqrt{12-4x} = 2 \) &nbsp;&nbsp;
+       (c) \( \lg(x-1) = \tfrac{3}{x-6} \)</p>
+''' + k_linien(5))
+    + aufg(7, 'Anzahl Lösungen', 3, r'''    <p>Wie viele Lösungen hat die Gleichung? Begründe mit einer Skizze, ohne zu lösen.</p>
+    <p>(a) \( \sqrt{x} = 3 - x \) &nbsp;&nbsp; (b) \( x^2 = x - 3 \) &nbsp;&nbsp; (c) \( |x| = 4 \)</p>
+    <div style="height:42mm"></div>
+''' + k_linien(2))
     + '  <div class="gruppe-titel">Quer durch die Typen</div>\n'
-    + aufg(7, 'Linear', 1, r'''    <p>Löse \( 5x - 4 = 3x + 5 \) mit Probe.</p>
+    + aufg(8, 'Linear', 1, r'''    <p>Löse \( 4(x-3) = x + 6 \) mit Probe.</p>
+''' + k_linien(4))
+    + aufg(9, 'Quadratisch', 2, r'''    <p>Löse \( x^2 - 2x - 24 = 0 \) durch Faktorisieren; prüfe mit Vieta.</p>
+''' + k_linien(4))
+    + aufg(10, 'Rational', 2, r'''    <p>Löse \( \tfrac{10}{x-2} = \tfrac{4}{x+1} \). Notiere zuerst \(D\).</p>
+''' + k_linien(5))
+    + aufg(11, 'Wurzel', 3, r'''    <p>Löse \( \sqrt{5x+14} = x \) und überprüfe jede gefundene Zahl.</p>
+''' + k_linien(6))
+    + aufg(12, 'Exponentiell', 2, r'''    <p>Löse \( 4 \cdot 3^x = 108 \) durch Exponentenvergleich.</p>
 ''' + LINS)
-    + aufg(8, 'Quadratisch', 2, r'''    <p>Löse \( x^2 - 5x + 6 = 0 \) durch Faktorisieren; Kontrolle mit Vieta.</p>
-''' + LINS)
-    + aufg(9, 'Rational', 2, r'''    <p>Löse \( \tfrac{12}{x} = 3 \) (mit \(D\)).</p>
-''' + LINS)
-    + aufg(10, 'Wurzel', 2, r'''    <p>Löse \( \sqrt{x} + 1 = 5 \) mit Probe.</p>
-''' + LINS)
-    + aufg(11, 'Exponentiell', 2, r'''    <p>Löse \( 2^x = 32 \) durch Exponentenvergleich.</p>
-''' + LINS)
-    + aufg(12, 'Fehlersuche', 3, r'''    <p>Finde den Fehler: \( x^2 = 4x \ \mid : x \ \Rightarrow\ x = 4 \Rightarrow L = \{4\} \).</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Äquivalenzumformungen</strong> · <strong>Definitions</strong>menge ·
+    + aufg(13, 'Fehlersuche', 3, r'''    <p>\( x^2 = -7x \ \mid\, : x \ \Rightarrow\ x = -7 \ \Rightarrow\ L = \{-7\} \).
+    Finde den Fehler und korrigiere ihn. Hätte die Probe ihn gezeigt?</p>
+''' + k_linien(5))
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Lösungen</h2>\n\n'
+    + loes(1, r'''    <p><strong>Äquivalenzumformungen</strong>; <strong>Definitions</strong>menge;
     <strong>Ausgangs</strong>gleichung.</p>''')
-    + loes(2, r'''    <p>(a) äquivalent · (b) Scheinlösungs-Gefahr (Vorzeichen geht verloren) ·
-    (c) Verlust-Gefahr (\( x = 0 \) wird getilgt).</p>''')
-    + loes(3, r'''    <p>(a) allgemeingültig: \( L = \mathbb{R} \) (Identität) · (b) unlösbar: \( L = \{\,\} \).</p>''')
-    + loes(4, r'''    <p>(a) Wurzelgleichung · (b) Exponentialgleichung (\(x\) im Exponenten) ·
-    (c) Potenzgleichung (\(x\) in der Basis) · (d) rationale Gleichung.</p>''')
-    + loes(5, r'''    <p>\( x^4 = 81 \): Potenzgleichung, \( L = \{-3;\ 3\} \) (gerader Exponent!) ·
-    \( 4^x = 81 \): Exponentialgleichung, \( L = \{\log_4 81\} \approx \{3.17\} \) — genau eine Lösung.</p>''')
-    + loes(6, r'''    <p>(a) \( D = \mathbb{R} \setminus \{3\} \) · (b) \( 2x - 8 \geq 0 \Rightarrow x \geq 4 \) ·
-    (c) \( x + 2 > 0 \Rightarrow x > -2 \).</p>''')
-    + loes(7, r'''    <p>\( 2x = 9 \Rightarrow x = 4.5 \). Probe: \( 18.5 = 18.5 \) ✓</p>''')
-    + loes(8, r'''    <p>\( (x-2)(x-3) = 0 \Rightarrow L = \{2;\ 3\} \). Vieta: Produkt \(6\) ✓, Summe \(5\) ✓</p>''')
-    + loes(9, r'''    <p>\( D: x \neq 0 \); \( 12 = 3x \Rightarrow x = 4 \in D \): \( L = \{4\} \).</p>''')
-    + loes(10, r'''    <p>\( \sqrt{x} = 4 \Rightarrow x = 16 \). Probe: \( 4 + 1 = 5 \) ✓</p>''')
-    + loes(11, r'''    <p>\( 2^x = 2^5 \Rightarrow x = 5 \).</p>''')
-    + loes(12, r'''    <p>Die Division durch \(x\) hat die Lösung \( x = 0 \) vernichtet. Korrekt:
-    \( x(x-4) = 0 \Rightarrow L = \{0;\ 4\} \).</p>''')
+    + loes(2, r'''    <p>(a) Äquivalent: Eine Zahl addieren ändert die Lösungsmenge nie. (b) Scheinlösungs-Gefahr: Das Vorzeichen geht
+    verloren. (c) Verlust-Gefahr: Ist \( x = 0 \) eine Lösung, geht sie verloren.</p>''')
+    + loes(3, r'''    <p>(a) Beide Seiten sind immer gleich: \( L = \mathbb{R} \). (b) \( 1 = -5 \) ist nie wahr: \( L = \{\,\} \).</p>''')
+    + loes(4, r'''    <p>(a) Wurzelgleichung; (b) Exponentialgleichung (\(x\) im Exponenten);
+    (c) Potenzgleichung (\(x\) in der Basis); (d) rationale Gleichung; (e) linear (im Nenner steht kein \(x\));
+    (f) logarithmische Gleichung.</p>''')
+    + loes(5, r'''    <p>\( x^4 = 16 \): \(x\) steht in der Basis, Potenzgleichung, \( L = \{-2;\ 2\} \) (gerader Exponent).<br>
+    \( 4^x = 16 \): \(x\) steht im Exponenten, Exponentialgleichung, \( L = \{2\} \).</p>''')
+    + loes(6, r'''    <p>(a) \( 2x + 10 \neq 0 \): \( D = \mathbb{R} \setminus \{-5\} \).
+    (b) \( 12 - 4x \geq 0 \), also \( x \leq 3 \): \( D = \;]{-\infty};\, 3] \).<br>
+    (c) \( x > 1 \) und \( x \neq 6 \): \( D = \;]1;\, +\infty[ \;\setminus\; \{6\} \).</p>''')
+    + loes(7, r'''    <p>(a) Eine: \( \sqrt{x} \) beginnt bei \(0\) und steigt, die Gerade beginnt dort bei \(3\) und fällt.<br>
+    (b) Keine: Die Gerade \( y = x - 3 \) verläuft ganz unterhalb der Parabel (\( x^2 - x + 3 = 0 \) hat die Diskriminante \( -11 \)).<br>
+    (c) Zwei: Die horizontale Gerade \( y = 4 \) schneidet beide Äste von \( |x| \).</p>''')
+    + loes(8, r'''    <p>\( 4x - 12 = x + 6 \), also \( 3x = 18 \) und \( L = \{6\} \). Probe: links \( 4 \cdot 3 = 12 \), rechts \( 6 + 6 = 12 \) ✓</p>''')
+    + loes(9, r'''    <p>\( (x-6)(x+4) = 0 \), also \( L = \{-4;\ 6\} \). Vieta: Produkt \(-24\) ✓, Summe \(2\) ✓</p>''')
+    + loes(10, r'''    <p>\( D = \mathbb{R} \setminus \{-1;\ 2\} \). Mit beiden Nennern multiplizieren: \( 10(x+1) = 4(x-2) \), also
+    \( 6x = -18 \) und \( x = -3 \). Die Zahl \(-3\) liegt in \(D\): \( L = \{-3\} \). Probe: \( \tfrac{10}{-5} = -2 = \tfrac{4}{-2} \) ✓</p>''')
+    + loes(11, r'''    <p>Quadrieren: \( 5x + 14 = x^2 \), also \( x^2 - 5x - 14 = 0 \) und \( (x-7)(x+2) = 0 \).<br>
+    \( x = 7 \): \( \sqrt{49} = 7 \) ✓. \( x = -2 \): \( \sqrt{4} = 2 \neq -2 \), Scheinlösung. \( L = \{7\} \).</p>''')
+    + loes(12, r'''    <p>\( 3^x = 27 = 3^3 \), also \( L = \{3\} \).</p>''')
+    + loes(13, r'''    <p>Die Division durch \(x\) hat die Lösung \( x = 0 \) vernichtet. Korrekt: \( x^2 + 7x = 0 \), also
+    \( x(x+7) = 0 \) und \( L = \{-7;\ 0\} \). Die Probe hätte den Fehler nicht gezeigt: \( 49 = -7 \cdot (-7) \) geht auf. Sie findet
+    Scheinlösungen, aber keine verlorenen Lösungen.</p>''')
 )
 
 K_SERIE = (
@@ -3117,16 +3141,17 @@ K_SERIE = (
     <div class="block-titel">📘 Hinweise</div>
     <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Bei jeder Aufgabe
     gehört dazu: Gleichung aufstellen, <strong>Typ benennen</strong>, lösen und die Lösung auf
-    <strong>Plausibilität</strong> prüfen. Die Musterlösungen folgen am Ende des Dokuments.</p>
+    <strong>Plausibilität</strong> prüfen. Die Musterlösungen folgen am Ende des Dokuments.
+    <strong>Hilfsmittel:</strong> Formelsammlung und Taschenrechner.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Alltag</td><td>Zwei Handy-Abos</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Geometrie</td><td>Rechteck gesucht</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Konstruktion</td><td>Kegel umgekehrt</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">1</td><td>Technik</td><td>Zwei Tanks</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Bau</td><td>Weg um den Platz</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Konstruktion</td><td>Kugeltank</td><td class="s">●●○</td></tr>
       <tr><td class="nr">4</td><td>Physik</td><td>Fallhöhe</td><td class="s">●●●</td></tr>
       <tr><td class="nr">5</td><td>Finanzen</td><td>Sparziel</td><td class="s">●●●</td></tr>
       <tr><td class="nr">6</td><td>Werkstatt</td><td>Toleranz-Check</td><td class="s">●●●</td></tr>
@@ -3134,54 +3159,55 @@ K_SERIE = (
   </table>
 
 '''
-    + aufg(1, 'Zwei Handy-Abos', 2, r'''    <p>Abo A: \(25\) CHF plus \(0.40\) CHF pro Einheit; Abo B: \(40\) CHF plus \(0.25\) CHF
-    pro Einheit.</p>
-    <p>(a) Stelle die Gleichung für «gleich teuer» auf und benenne den Typ.</p>
-    <p>(b) Löse sie und gib die gemeinsamen Kosten an.</p>
-    <p>(c) Ab wann lohnt sich B? (Blick voraus: Ungleichung.)</p>
-''' + LINS4, tag='Alltag')
-    + aufg(2, 'Rechteck gesucht', 2, r'''    <p>Ein Rechteck hat Umfang \(28\) cm und Flächeninhalt \(48\ \text{cm}^2\).</p>
-    <p>(a) Stelle mit der Breite \(x\) eine Gleichung auf. Welcher Typ?</p>
+    + aufg(1, 'Zwei Tanks', 2, r'''    <p>In Tank A sind \(900\) L Wasser, es fliessen \(15\) L pro Minute heraus. In Tank B sind \(240\) L, es kommen
+    \(18\) L pro Minute dazu. Beide Vorgänge beginnen gleichzeitig.</p>
+    <p>(a) Stelle die Gleichung für «gleich viel Wasser» auf und benenne den Typ.</p>
+    <p>(b) Löse sie. Wie viel Wasser ist dann in jedem Tank?</p>
+    <p>(c) Ab wann ist in Tank B mehr Wasser? Begründe ohne neue Rechnung.</p>
+''' + k_linien(7), tag='Technik')
+    + aufg(2, 'Weg um den Platz', 2, r'''    <p>Ein rechteckiger Platz ist \(12\) m lang und \(8\) m breit. Rundherum kommt ein überall gleich breiter Weg.
+    Platz und Weg bedecken zusammen \( 140\ \text{m}^2 \).</p>
+    <p>(a) Mache eine Skizze, stelle eine Gleichung für die Wegbreite \(x\) auf und benenne den Typ.</p>
     <p>(b) Löse sie und deute beide Lösungen.</p>
-''' + LINS4, tag='Geometrie')
-    + aufg(3, 'Kegel umgekehrt', 2, r'''    <p>Für einen Kegel gilt \( V = \tfrac{1}{3}\pi r^2 h \); gegeben \( V = 100\ \text{cm}^3 \),
-    \( h = 12 \) cm.</p>
-    <p>(a) Stelle die Gleichung für \(r\) auf und benenne den Typ.</p>
-    <p>(b) Löse sie — welche Lösung ist plausibel?</p>
-''' + LINS4, tag='Konstruktion')
-    + aufg(4, 'Fallhöhe', 3, r'''    <p>Ein Stein fällt \( t = \sqrt{2h/g} \) Sekunden aus der Höhe \(h\) (\( g = 9.81\ \text{m/s}^2 \)).
-    Gemessen werden \( 2.5 \) s.</p>
+    <div style="height:30mm"></div>
+''' + k_linien(6), tag='Bau')
+    + aufg(3, 'Kugeltank', 2, r'''    <p>Ein kugelförmiger Gastank soll \( 50\ \text{m}^3 \) fassen. Für eine Kugel gilt \( V = \tfrac{4}{3}\pi r^3 \).</p>
+    <p>(a) Stelle die Gleichung für den Innenradius \(r\) auf und benenne den Typ.</p>
+    <p>(b) Löse sie und gib den Innendurchmesser an. Warum gibt es hier nur eine Lösung?</p>
+''' + k_linien(7), tag='Konstruktion')
+    + aufg(4, 'Fallhöhe', 3, r'''    <p>Ein Stein fällt aus der Höhe \(h\). Ohne Luftwiderstand dauert das \( t = \sqrt{2h/g} \), mit \(h\) in m,
+    \(t\) in s und \( g = 9.81\ \text{m/s}^2 \). Gemessen werden \( 2.5 \) s.</p>
     <p>(a) Stelle die Gleichung für \(h\) auf und benenne den Typ.</p>
-    <p>(b) Löse sie (Wurzel separieren, quadrieren) und prüfe die Grössenordnung.</p>
-''' + LINS4, tag='Physik')
-    + aufg(5, 'Sparziel', 3, r'''    <p>Ein Konto mit \( 8000 \) CHF wird zu \(2\) % verzinst: \( K(n) = 8000 \cdot 1.02^n \).
+    <p>(b) Löse sie und prüfe die Grössenordnung.</p>
+''' + k_linien(5), tag='Physik')
+    + aufg(5, 'Sparziel', 3, r'''    <p>Ein Konto mit \( 8000 \) CHF wird zu \(2\) % pro Jahr verzinst. Nach \(n\) Jahren sind es \( K(n) = 8000 \cdot 1.02^n \) CHF.
     Ziel sind \( 10\,000 \) CHF.</p>
     <p>(a) Stelle die Gleichung auf und benenne den Typ.</p>
-    <p>(b) Löse sie exakt und runde sinnvoll.</p>
-''' + LINS4, tag='Finanzen')
+    <p>(b) Löse sie exakt. Nach wie vielen ganzen Jahren ist das Ziel erreicht?</p>
+''' + k_linien(5), tag='Finanzen')
     + aufg(6, 'Toleranz-Check', 3, r'''    <p>Ein Bolzen hat Sollmass \(12\) mm; zulässig ist eine Abweichung von höchstens
     \( 0.05 \) mm.</p>
-    <p>(a) Für welche Durchmesser \(d\) gilt exakt Grenzmass? Stelle die Gleichung auf
+    <p>(a) Für welche Durchmesser \(d\) ist die Abweichung genau \( 0.05 \) mm? Stelle die Gleichung auf
     (Typ?) und löse sie.</p>
     <p>(b) Formuliere den brauchbaren Bereich als Ungleichung und als Intervall.</p>
-''' + LINS4, tag='Werkstatt')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( 25 + 0.4x = 40 + 0.25x \) — <strong>linear</strong>.</p>
-    <p>(b) \( 0.15x = 15 \Rightarrow x = 100 \) Einheiten; Kosten \(65\) CHF (Probe mit B ✓).</p>
-    <p>(c) \( 40 + 0.25x < 25 + 0.4x \Rightarrow x > 100 \).</p>''')
-    + loes(2, r'''    <p>(a) Länge \( 14 - x \): \( x(14-x) = 48 \) — <strong>quadratisch</strong>.</p>
-    <p>(b) \( x^2 - 14x + 48 = 0 \Rightarrow (x-6)(x-8) = 0 \) — beide Lösungen beschreiben
-    dasselbe Rechteck mit Seiten \(6\) und \(8\) cm (Probe: \(48\ \text{cm}^2\), \(28\) cm ✓).</p>''')
-    + loes(3, r'''    <p>(a) \( r^2 = \tfrac{3V}{\pi h} = \tfrac{300}{12\pi} \) — <strong>Potenzgleichung</strong>
-    (gerader Exponent).</p>
-    <p>(b) \( r = \pm 2.82 \) cm; plausibel ist nur der positive Radius.</p>''')
-    + loes(4, r'''    <p>(a) \( \sqrt{2h/9.81} = 2.5 \) — <strong>Wurzelgleichung</strong>.</p>
+''' + k_linien(5), tag='Werkstatt')
+    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen);break-before:page">Musterlösungen</h2>\n\n'
+    + loes(1, r'''    <p>(a) \(t\) in Minuten: \( 900 - 15t = 240 + 18t \), eine <strong>lineare</strong> Gleichung.</p>
+    <p>(b) \( 660 = 33t \), also \( t = 20 \) min. In Tank A sind \( 900 - 15 \cdot 20 = 600 \) L, in Tank B \( 240 + 18 \cdot 20 = 600 \) L ✓</p>
+    <p>(c) Nach mehr als \(20\) Minuten, denn A wird immer leerer und B immer voller.</p>''')
+    + loes(2, r'''    <p>(a) Der Weg kommt auf beiden Seiten dazu: \( (12 + 2x)(8 + 2x) = 140 \), eine <strong>quadratische</strong> Gleichung.</p>
+    <p>(b) \( 4x^2 + 40x + 96 = 140 \), durch \(4\) geteilt \( x^2 + 10x - 11 = 0 \), also \( (x-1)(x+11) = 0 \).
+    Der Weg ist \(1\) m breit. Probe: \( 14 \cdot 10 = 140 \) ✓. \( x = -11 \) erfüllt die Gleichung, ist aber als Breite sinnlos.</p>''')
+    + loes(3, r'''    <p>(a) \( \tfrac{4}{3}\pi r^3 = 50 \), umgeformt \( r^3 = \tfrac{150}{4\pi} \approx 11.94 \), eine <strong>Potenzgleichung</strong>.</p>
+    <p>(b) \( r = \sqrt[3]{\tfrac{150}{4\pi}} \approx 2.29 \) m, der Innendurchmesser ist rund \(4.57\) m. Der Exponent \(3\) ist ungerade,
+    darum gibt es genau eine reelle Lösung.</p>''')
+    + loes(4, r'''    <p>(a) \( \sqrt{2h/9.81} = 2.5 \), eine <strong>Wurzelgleichung</strong>.</p>
     <p>(b) Quadrieren: \( \tfrac{2h}{9.81} = 6.25 \Rightarrow h = \tfrac{9.81 \cdot 6.25}{2}
-    \approx 30.7 \) m — etwa ein zehnstöckiges Haus, plausibel.</p>''')
-    + loes(5, r'''    <p>(a) \( 8000 \cdot 1.02^n = 10\,000 \) — <strong>Exponentialgleichung</strong>.</p>
-    <p>(b) \( 1.02^n = 1.25 \Rightarrow n = \tfrac{\ln 1.25}{\ln 1.02} \approx 11.3 \) —
-    nach \(12\) vollen Jahren ist das Ziel erreicht.</p>''')
-    + loes(6, r'''    <p>(a) \( |d - 12| = 0.05 \) — <strong>Betragsgleichung</strong>, zwei Fälle:
+    \approx 30.7 \) m. Das entspricht etwa einem zehnstöckigen Haus, plausibel für \(2.5\) s.</p>''')
+    + loes(5, r'''    <p>(a) \( 8000 \cdot 1.02^n = 10\,000 \), eine <strong>Exponentialgleichung</strong>.</p>
+    <p>(b) \( 1.02^n = 1.25 \Rightarrow n = \tfrac{\ln 1.25}{\ln 1.02} \approx 11.3 \).
+    Kontrolle: \( K(11) \approx 9947 \) und \( K(12) \approx 10\,146 \). Nach \(12\) Jahren ist das Ziel erreicht.</p>''')
+    + loes(6, r'''    <p>(a) \( |d - 12| = 0.05 \), eine <strong>Betragsgleichung</strong>, zwei Fälle:
     \( d = 11.95 \) oder \( d = 12.05 \) mm.</p>
     <p>(b) \( |d - 12| \leq 0.05 \), also \( d \in [11.95;\ 12.05] \) mm.</p>''')
 )

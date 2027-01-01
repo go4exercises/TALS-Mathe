@@ -231,11 +231,11 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann die Begriffe Gleichung, Grundmenge, Definitionsmenge und Lösungsmenge sauber verwenden.</li>
-      <li>Ich kann Äquivalenzumformungen von gefährlichen Umformungen (quadrieren, mit Termen multiplizieren, durch Terme dividieren) unterscheiden.</li>
+      <li>Ich kann die Begriffe Gleichung, Grundmenge, Definitionsmenge und Lösungsmenge erklären und die Definitionsmenge einer Gleichung bestimmen.</li>
+      <li>Ich kann Äquivalenzumformungen von gefährlichen Umformungen (quadrieren, Logarithmen zusammenfassen, mit Termen multiplizieren, durch Terme dividieren) unterscheiden.</li>
       <li>Ich kann am «Wo steht die Unbekannte?»-Blick den Typ einer Gleichung bestimmen — von linear bis Betrag.</li>
       <li>Ich kann jedem Gleichungstyp die passende Lösungsmethode zuordnen.</li>
-      <li>Ich kann Lösungen dreifach überprüfen: durch die Probe, grafisch und auf Plausibilität in der Anwendung.</li>
+      <li>Ich kann Lösungen dreifach überprüfen: durch die Probe, grafisch (Anzahl Lösungen an einer Skizze) und auf Plausibilität in der Anwendung.</li>
       <li>Ich kann einfache Vertreter jedes Typs lösen — als Vorbereitung auf die Detailseiten 2.2a–c.</li>
     </ul>
   </div>
@@ -317,30 +317,42 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Gleichung, Grundmenge, Lösungsmenge</div>
-  <p>Eine <strong>Gleichung</strong> ist eine Aussage, dass zwei Terme denselben Wert haben: \(T_1(x) = T_2(x)\).</p>
+  <p>Eine <strong>Gleichung</strong> behauptet, dass zwei Terme denselben Wert haben: \(T_1(x) = T_2(x)\). Ob das stimmt, entscheidet sich erst, wenn für \(x\) eine Zahl eingesetzt ist.</p>
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <tbody>
       <tr><td style="font-family:var(--sans);text-align:left;width:35%">Grundmenge \(G\)</td><td style="text-align:left;font-family:var(--sans)">die Zahlenmenge, aus der Lösungen stammen dürfen (meist \(\mathbb{R}\))</td></tr>
       <tr><td style="font-family:var(--sans);text-align:left">Definitionsmenge \(D\)</td><td style="text-align:left;font-family:var(--sans)">alle \(x \in G\), für die beide Terme definiert sind (Nenner \(\neq 0\), Radikand \(\geq 0\), Logarithmus-Argument \(&gt; 0\))</td></tr>
-      <tr><td style="font-family:var(--sans);text-align:left">Lösungsmenge \(L\)</td><td style="text-align:left;font-family:var(--sans)">alle \(x \in D\), welche die Gleichung erfüllen — \(L\) kann leer sein, endlich viele oder unendlich viele Elemente haben</td></tr>
+      <tr><td style="font-family:var(--sans);text-align:left">Lösungsmenge \(L\)</td><td style="text-align:left;font-family:var(--sans)">alle \(x \in D\), welche die Gleichung erfüllen. Die Lösungsmenge kann leer sein, endlich viele oder unendlich viele Elemente haben</td></tr>
     </tbody>
   </table>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel — Definitionsmenge bestimmen</div>
+  <p>Schreibe für jeden Nenner, jede Wurzel und jeden Logarithmus eine Bedingung auf. \(D\) enthält die Zahlen, die <strong>alle</strong> Bedingungen gleichzeitig erfüllen.</p>
+  <ol class="aufg-liste">
+    <li>\(\sqrt{x+1} = \dfrac{6}{x-3}\)<br>Radikand: \(x + 1 \geq 0\), also \(x \geq -1\). Nenner: \(x \neq 3\).<br>\(D = [-1;\, +\infty[ \;\setminus\; \{3\}\)</li>
+    <li>\(\lg(x) + \lg(8-x) = 1\)<br>Argumente: \(x &gt; 0\) und \(8 - x &gt; 0\), also \(x &lt; 8\).<br>\(D = \;]0;\, 8[\)</li>
+    <li>\(\sqrt{x-7} = \lg(4-x)\)<br>\(x \geq 7\) und \(x &lt; 4\) geht nicht gleichzeitig.<br>\(D = \{\,\}\), darum ist auch \(L = \{\,\}\), ganz ohne Rechnung.</li>
+  </ol>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Äquivalenzumformungen — und ihre gefährlichen Verwandten</div>
   <p><strong>Äquivalenzumformungen</strong> ändern die Lösungsmenge nicht:</p>
   <ul style="margin-top:4px">
-    <li>beidseitig denselben Term <strong>addieren oder subtrahieren</strong></li>
+    <li>beidseitig denselben Term <strong>addieren oder subtrahieren</strong> (er muss auf ganz \(D\) definiert sein)</li>
     <li>beidseitig mit derselben Zahl \(\neq 0\) <strong>multiplizieren oder dividieren</strong></li>
+    <li>einen Term auf einer Seite <strong>vereinfachen</strong>, zum Beispiel ausmultiplizieren oder zusammenfassen (\(D\) bleibt die der Ausgangsgleichung)</li>
   </ul>
-  <p style="margin-top:8px"><strong>Keine Äquivalenzumformungen</strong> (Lösungsmenge kann sich ändern!):</p>
+  <p style="margin-top:8px"><strong>Nicht immer Äquivalenzumformungen</strong> (Lösungsmenge kann sich ändern!):</p>
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <thead><tr><th>Umformung</th><th>Gefahr</th><th>Gegenmittel</th></tr></thead>
     <tbody>
-      <tr><td style="text-align:left;font-family:var(--sans)">Quadrieren / Potenzieren</td><td style="text-align:left;font-family:var(--sans)">Scheinlösungen kommen dazu</td><td style="text-align:left;font-family:var(--sans)">Probe in der Ausgangsgleichung</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">quadrieren (allgemein: mit geradem Exponenten potenzieren)</td><td style="text-align:left;font-family:var(--sans)">Scheinlösungen kommen dazu</td><td style="text-align:left;font-family:var(--sans)">Probe in der Ausgangsgleichung</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">mit variablenhaltigem Term multiplizieren</td><td style="text-align:left;font-family:var(--sans)">Scheinlösung, wenn der Term null wird</td><td style="text-align:left;font-family:var(--sans)">\(D\) notieren, Lösungen prüfen</td></tr>
-      <tr><td style="text-align:left;font-family:var(--sans)">durch variablenhaltigen Term dividieren</td><td style="text-align:left;font-family:var(--sans)">Lösungen gehen verloren</td><td style="text-align:left;font-family:var(--sans)">stattdessen ausklammern + Nullprodukt</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">Logarithmen zusammenfassen oder auf beiden Seiten weglassen</td><td style="text-align:left;font-family:var(--sans)">Scheinlösungen: Die neue Gleichung ist auch für Zahlen ausserhalb von \(D\) definiert</td><td style="text-align:left;font-family:var(--sans)">\(D\) der Ausgangsgleichung notieren, Lösungen prüfen</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">durch variablenhaltigen Term dividieren</td><td style="text-align:left;font-family:var(--sans)">Lösungen gehen verloren, für die der Term null ist</td><td style="text-align:left;font-family:var(--sans)">stattdessen ausklammern + Nullprodukt</td></tr>
     </tbody>
   </table>
 </div>
@@ -368,7 +380,7 @@ MathJax = {
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Nur bei \(x = 4\) schneiden sich \(\sqrt{x}\) und \(x-2\) — dort ist die echte Lösung. Bei \(x = 1\) ist \(\sqrt{1} = 1\), aber \(1 - 2 = -1\): keine echte Lösung. Das Quadrieren hat diese Scheinlösung eingeschleppt — darum die Probe.</div>
+        <div class="ah-text">Nur bei \(x = 4\) schneiden sich \(\sqrt{x}\) und \(x-2\). Dort ist die echte Lösung. Bei \(x = 1\) ist \(\sqrt{1} = 1\), aber \(1 - 2 = -1\): keine echte Lösung. Das Quadrieren hat diese Scheinlösung eingeschleppt — darum die Probe.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -377,15 +389,15 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>\(\sqrt{x} = x - 2\): Quadrieren liefert \(x = 1\) <em>und</em> \(x = 4\) — nur eine ist echt.</p>
+    <p>\(\sqrt{x} = x - 2\): Quadrieren liefert \(x = 1\) <em>und</em> \(x = 4\), nur eine ist echt.</p>
   </div>
   <div class="widget-body">
   <div class="sl-row">
     <label>Kandidat \(x\): <span class="sl-val" id="sl-candv">1.00</span></label>
     <input type="range" id="sl-cand" min="0" max="5.5" step="0.25" value="1">
   </div>
-  <div class="formel-live"><div class="fl-label">Probe in der Ausgangsgleichung</div><div class="fl-eq" id="sl-eq">√1.00 = 1.00, 1.00−2 = −1.00 → ✗ Scheinlösung</div></div>
-  <div class="cv-wrap" style="max-width:520px"><canvas id="cv-sl" height="240"></canvas></div>
+  <div class="formel-live"><div class="fl-label">Probe in der Ausgangsgleichung</div><div class="fl-eq" id="sl-eq">√1.00 = 1.00; 1.00 − 2 = −1.00 → ✗ Scheinlösung</div></div>
+  <div class="cv-wrap" style="max-width:400px"><canvas id="cv-sl" height="384"></canvas></div>
   <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">Blau: \(\sqrt{x}\) · orange: \(x-2\). Eine echte Lösung liegt nur am Schnittpunkt \((4 \mid 2)\).</div>
   </div>
 </div>
@@ -414,7 +426,7 @@ MathJax = {
       <div class="anim-hinweis rechts">
         <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
         <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-          <div class="ah-text">Basis, Exponent, Radikand, Nenner, Betrag — die <strong>Position</strong> der Unbekannten verrät den Typ, und jeder Typ hat seine Standard-Methode samt eigener Detailseite. Wer den Typ erkennt, hat die halbe Lösung.</div>
+          <div class="ah-text">Basis, Exponent, Radikand, Nenner, Logarithmus, Betrag: Die <strong>Position</strong> der Unbekannten verrät den Typ, und jeder Typ hat seine Standard-Methode samt eigener Detailseite. Wer den Typ erkennt, hat die halbe Lösung.</div>
         </div>
       </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -438,8 +450,8 @@ MathJax = {
 <summary class="mc-kopf">✏️ Mini-Check — Typen erkennen</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welcher Typ ist \(3^x = 81\)?</p><ul class="mc-optionen"><li data-opt="A">Potenzgleichung</li><li data-opt="B">Exponentialgleichung</li><li data-opt="C">Wurzelgleichung</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Die Unbekannte steht im <em>Exponenten</em>. Bei der Potenzgleichung \(x^3 = 81\) stünde sie in der Basis.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Steht die Unbekannte im Nenner eines Bruchterms, liegt eine <span class="mc-luecke"></span> Gleichung vor.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">rationale (Bruchgleichung) — Methode: \(D\) notieren, Hauptnenner.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Bestimme Typ und Lösung von \(x^2 = 49\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Potenzgleichung mit geradem Exponenten: \(x = \pm 7\), also \(L = \{-7;\ 7\}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">\(x^x = 27\) passt in keine der sechs Schubladen. Warum nicht?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Unbekannte steht <em>gleichzeitig</em> in Basis und Exponent — weder Wurzelziehen noch Logarithmieren isoliert sie vollständig. Solche Gleichungen sind nur numerisch (Probieren, Näherungsverfahren) lösbar — hier findet man \(x = 3\) durch Probieren: \(3^3 = 27\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Bestimme Typ und Lösung von \(x^2 = 49\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Potenzgleichung mit geradem Exponenten (zugleich eine quadratische Gleichung): \(x = \pm 7\), also \(L = \{-7;\ 7\}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">\(x^x = 27\) passt in keine der sechs Schubladen. Warum nicht?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Unbekannte steht <em>gleichzeitig</em> in Basis und Exponent — weder Wurzelziehen noch Logarithmieren isoliert sie vollständig. Solche Gleichungen löst man durch Probieren oder mit einem Näherungsverfahren. Hier findet man \(x = 3\) durch Probieren: \(3^3 = 27\).</div></details></div>
 </details>
 
 
@@ -464,13 +476,14 @@ MathJax = {
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">💡 Mischformen</div>
   <p>Viele Gleichungen kombinieren Typen: \(4^x - 7 \cdot 2^x = 8\) ist exponentiell <em>und</em> quadratisch (Substitution!), \(x^3 = 9x\) wird per Ausklammern zur Produktform. Der Typen-Blick zeigt dann die <strong>Reihenfolge</strong> der Werkzeuge.</p>
+  <p style="margin-top:8px"><strong>Zuerst vereinfachen, dann den Typ bestimmen:</strong> \(x(x+4) = x^2 - 12\) sieht quadratisch aus. Nach dem Ausmultiplizieren fällt \(x^2\) weg, übrig bleibt die lineare Gleichung \(4x = -12\) mit \(x = -3\). Auch \(\tfrac{x+5}{4} = x - 1\) ist linear und nicht rational, denn im Nenner steht kein \(x\).</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Landkarte</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Für welchen Typ ist die «Probe durch Einsetzen» zwingender Bestandteil des Verfahrens?</p><ul class="mc-optionen"><li data-opt="A">lineare Gleichungen</li><li data-opt="B">Wurzel- und Logarithmusgleichungen</li><li data-opt="C">Nullprodukt</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Quadrieren und Entlogarithmieren sind keine Äquivalenzumformungen — ohne Probe ist \(L\) nicht bestimmt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Bei welchen Typen musst du jede gefundene Zahl überprüfen, weil Scheinlösungen entstehen können?</p><ul class="mc-optionen"><li data-opt="A">lineare Gleichungen</li><li data-opt="B">Wurzel- und Logarithmusgleichungen</li><li data-opt="C">Nullprodukt</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Beim Quadrieren können Scheinlösungen dazukommen, ebenso beim Zusammenfassen von Logarithmen. Steht nur ein einziger Logarithmus da, ist \(\lg(T) = c \Leftrightarrow T = 10^c\) dagegen eine Äquivalenzumformung. Bei Bruchgleichungen zeigt der Vergleich mit \(D\), ob eine Zahl wegfällt.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(x^4 = 81\) und \(4^x = 81\) sehen ähnlich aus, sind aber verschiedene Typen: Bei der ersten steht \(x\) in der <span class="mc-luecke"></span>, bei der zweiten im Exponenten.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Basis — Potenzgleichung (\(x = \pm 3\)) vs. Exponentialgleichung (\(x = \log_4 81\)).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Welcher Typ ist \(\dfrac{6}{x+1} = 2\)? Löse die Gleichung.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Rationale Gleichung, \(D: x \neq -1\). Hauptnenner: \(6 = 2(x+1) \Rightarrow x = 2\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Welcher Typ ist \(\dfrac{12}{x-1} = 4\)? Löse die Gleichung.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Rationale Gleichung, \(D = \mathbb{R} \setminus \{1\}\). Mit dem Nenner multiplizieren: \(12 = 4(x-1) \Rightarrow x = 4\). Die Zahl \(4\) liegt in \(D\), also \(L = \{4\}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Welche zwei Typen stecken in \(\sqrt{x^2 + 9} = 5\), und in welcher Reihenfolge löst man sie?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Aussen eine <strong>Wurzelgleichung</strong> (quadrieren: \(x^2 + 9 = 25\)), innen eine <strong>Potenzgleichung</strong> (\(x^2 = 16 \Rightarrow x = \pm 4\)). Erst die äussere Schicht abtragen, dann die innere — wie beim Zwiebelschälen.</div></details></div>
 </details>
 
@@ -481,7 +494,7 @@ MathJax = {
 <div class="block block-def">
   <div class="block-titel">📘 Der Vier-Schritte-Fahrplan</div>
   <ol class="aufg-liste" style="margin-top:4px">
-    <li><strong>Typ bestimmen:</strong> Wo steht die Unbekannte? (Basis, Exponent, Radikand, Nenner, Betrag …)</li>
+    <li><strong>Typ bestimmen:</strong> Wo steht die Unbekannte? (Basis, Exponent, Radikand, Nenner, Logarithmus, Betrag)</li>
     <li><strong>Definitionsmenge notieren</strong> — bei Brüchen, Wurzeln und Logarithmen zwingend.</li>
     <li><strong>Passende Methode anwenden</strong> — Umkehroperation, Fallunterscheidung, Substitution, Nullprodukt.</li>
     <li><strong>Überprüfen:</strong> Probe, grafische Kontrolle, Plausibilität.</li>
@@ -493,7 +506,7 @@ MathJax = {
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <thead><tr><th>Kontrolle</th><th>Wie?</th><th>Fängt ab …</th></tr></thead>
     <tbody>
-      <tr><td style="text-align:left;font-family:var(--sans)"><strong>Probe</strong></td><td style="text-align:left;font-family:var(--sans)">Lösung in die <em>Ausgangsgleichung</em> einsetzen</td><td style="text-align:left;font-family:var(--sans)">Rechenfehler und Scheinlösungen</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)"><strong>Probe</strong></td><td style="text-align:left;font-family:var(--sans)">Lösung in die <em>Ausgangsgleichung</em> einsetzen</td><td style="text-align:left;font-family:var(--sans)">Rechenfehler und Scheinlösungen (verlorene Lösungen zeigt sie nicht)</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)"><strong>grafisch</strong></td><td style="text-align:left;font-family:var(--sans)">beide Seiten als Graphen — Schnittstellen zählen und schätzen</td><td style="text-align:left;font-family:var(--sans)">verlorene und übersehene Lösungen</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)"><strong>Plausibilität</strong></td><td style="text-align:left;font-family:var(--sans)">Passt die Lösung zur Anwendung? (Vorzeichen, Grössenordnung, Einheit)</td><td style="text-align:left;font-family:var(--sans)">mathematisch richtige, sachlich sinnlose Werte</td></tr>
     </tbody>
@@ -505,7 +518,7 @@ MathJax = {
   <p>Löse \(\dfrac{x-1}{2} = 4 - x\).</p>
   <p><strong>Lösung:</strong> Mit \(2\) multiplizieren (Zahl, keine Variable — Äquivalenzumformung):</p>
   \[ x - 1 = 8 - 2x \;\Rightarrow\; 3x = 9 \;\Rightarrow\; x = 3 \]
-  <p>Probe: links \(\tfrac{3-1}{2} = 1\), rechts \(4 - 3 = 1\) ✓ — \(L = \{3\}\).</p>
+  <p>Probe: links \(\tfrac{3-1}{2} = 1\), rechts \(4 - 3 = 1\) ✓. Also \(L = \{3\}\).</p>
 </div>
 
 <div class="block block-bsp">
@@ -513,7 +526,8 @@ MathJax = {
   <p>Löse \(x^2 - 5x + 6 = 0\).</p>
   <p><strong>Weg 1 (Faktorisieren):</strong> \((x-2)(x-3) = 0 \Rightarrow L = \{2;\ 3\}\).</p>
   <p><strong>Weg 2 (Lösungsformel):</strong></p>
-  \[ x_{1,2} = \frac{5 \pm \sqrt{25 - 24}}{2} = \frac{5 \pm 1}{2} \;\Rightarrow\; x_1 = 2,\quad x_2 = 3 \]
+  \[ x_{1,2} = \frac{5 \pm \sqrt{25 - 24}}{2} = \frac{5 \pm 1}{2} \]
+  \[ x_1 = \frac{5-1}{2} = 2, \quad x_2 = \frac{5+1}{2} = 3 \]
   <p>Probe mit Vieta: \(2 \cdot 3 = 6\) ✓ und \(2 + 3 = 5\) ✓.</p>
 </div>
 
@@ -522,7 +536,19 @@ MathJax = {
   <p>Löse \(5 \cdot 2^x = 80\).</p>
   <p><strong>Lösung:</strong> Die Unbekannte steht im <strong>Exponenten</strong> — also nicht «hoch \(\tfrac{1}{x}\)» rechnen, sondern erst isolieren, dann die Basis vergleichen:</p>
   \[ 2^x = 16 = 2^4 \;\Rightarrow\; x = 4 \]
-  <p>Probe: \(5 \cdot 2^4 = 5 \cdot 16 = 80\) ✓ — \(L = \{4\}\). (Mehr dazu in <a class="quer" href="s2-2b-exponential-logarithmische-gleichungen.html">↩ 2.2b</a>.)</p>
+  <p>Probe: \(5 \cdot 2^4 = 5 \cdot 16 = 80\) ✓. Also \(L = \{4\}\). (Mehr dazu in <a class="quer" href="s2-2b-exponential-logarithmische-gleichungen.html">↩ 2.2b</a>.)</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 4 — Die Definitionsmenge entscheidet</div>
+  <p>Löse \(\lg(x) + \lg(x+15) = 2\).</p>
+  <p><strong>Lösung:</strong> Beide Argumente müssen positiv sein: \(x &gt; 0\) und \(x &gt; -15\), also \(D = \;]0;\, +\infty[\). Zusammenfassen und als Potenz schreiben:</p>
+  \[ \lg\bigl(x(x+15)\bigr) = 2 \]
+  \[ x(x+15) = 10^2 \]
+  \[ x^2 + 15x - 100 = 0 \]
+  \[ (x-5)(x+20) = 0 \]
+  <p>\(x = 5\) liegt in \(D\). Probe: \(\lg(5) + \lg(20) = \lg(100) = 2\) ✓. Die Zahl \(-20\) liegt nicht in \(D\), sie ist eine <strong>Scheinlösung</strong>. Also \(L = \{5\}\).</p>
+  <p><strong>Woher kommt sie?</strong> \(\lg\bigl(x(x+15)\bigr)\) ist auch für \(x &lt; -15\) definiert, weil dort beide Faktoren negativ sind. Beim Zusammenfassen ist die Definitionsmenge grösser geworden.</p>
 </div>
 
 <div class="block block-fehler">
@@ -537,14 +563,14 @@ MathJax = {
 
 <div class="block block-tipp">
   <div class="block-titel">💡 Strategie — die Skizze als Frühwarnsystem</div>
-  <p>Vor dem Rechnen beide Seiten grob skizzieren (Grundgraphen aus <a class="quer" href="s3-1-grundlagen.html">↩ 3.1</a>): Die Anzahl Schnittpunkte sagt, <strong>wie viele Lösungen</strong> zu erwarten sind. Findet die Rechnung mehr — Scheinlösungen prüfen. Findet sie weniger — irgendwo ist eine Lösung verloren gegangen.</p>
+  <p>Vor dem Rechnen beide Seiten grob skizzieren (Grundgraphen aus <a class="quer" href="s3-1-grundlagen.html">↩ 3.1</a>): Die Anzahl Schnittpunkte sagt, <strong>wie viele Lösungen</strong> zu erwarten sind. Findet die Rechnung mehr, ist eine Scheinlösung dabei, wie oben bei \(\sqrt{x} = x - 2\): ein Schnittpunkt, zwei Kandidaten. Findet sie weniger, ist eine Lösung verloren gegangen. Passt beides nicht, war die Skizze zu ungenau oder zu klein.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Fahrplan und Überprüfung</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">In welche Gleichung setzt man bei der Probe ein?</p><ul class="mc-optionen"><li data-opt="A">in die letzte umgeformte Gleichung</li><li data-opt="B">in die Ausgangsgleichung</li><li data-opt="C">in beide</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Nur die Ausgangsgleichung entlarvt Scheinlösungen — die umgeformte erfüllen sie ja gerade.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei Anwendungsaufgaben gehört neben der Probe die <span class="mc-luecke"></span>skontrolle dazu: Vorzeichen, Grössenordnung und Einheit müssen zur Situation passen.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Plausibilität(skontrolle) — eine negative Länge ist keine Lösung.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(x^2 - 5x + 6 = 0\) durch Faktorisieren.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((x-2)(x-3) = 0 \Rightarrow L = \{2;\ 3\}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Löse \(x^2 + 2x - 15 = 0\) durch Faktorisieren und prüfe mit Vieta.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((x+5)(x-3) = 0\), also \(L = \{-5;\ 3\}\). Vieta: Produkt \(-15\) ✓, Summe \(-2\) ✓.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine Rechnung liefert für eine Wurzelgleichung die Kandidaten \(x = 2\) und \(x = -5\); die Skizze zeigt nur <em>einen</em> Schnittpunkt. Was ist zu tun?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Beide Kandidaten in der <em>Ausgangsgleichung</em> prüfen — einer ist mit grosser Wahrscheinlichkeit eine Scheinlösung aus dem Quadrieren. Die Skizze hat das Frühwarnsystem gespielt: erwartete Lösungsanzahl 1, gefundene Kandidaten 2.</div></details></div>
 </details>
 
@@ -555,7 +581,7 @@ MathJax = {
 <!-- A1 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Typ bestimmen</span></div>
-  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle eine Gleichung und bestimme ihren Typ — ohne zu rechnen.</p>
+  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle eine Gleichung und bestimme ihren Typ, ohne sie zu lösen.</p>
   <div class="graf-btn-row" id="a1-btns"></div>
   <div class="formel-live" style="margin-bottom:10px">
     <div class="fl-label">Gleichung</div>
@@ -582,10 +608,10 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li><strong>Äquivalent</strong> — Addition/Subtraktion ist immer sicher.</li>
-        <li><strong>Scheinlösungs-Gefahr</strong>: Für \(x = -3\) wird mit null multipliziert — dieser Wert kann als falsche Lösung hereinrutschen (\(D\) prüfen!).</li>
-        <li><strong>Scheinlösungs-Gefahr</strong>: Das Vorzeichen geht verloren (\(\sqrt{x} = -5\) → \(x = 25\)).</li>
-        <li><strong>Verlust-Gefahr</strong>: \(x = 0\) wird aus der Lösungsmenge getilgt — stattdessen ausklammern.</li>
+        <li><strong>Äquivalent</strong>: Eine Zahl addieren oder subtrahieren ändert die Lösungsmenge nie.</li>
+        <li><strong>Scheinlösungs-Gefahr</strong>: Für \(x = -3\) wird mit null multipliziert — dieser Wert kann als Scheinlösung hereinrutschen (Probe!).</li>
+        <li><strong>Scheinlösungs-Gefahr</strong>: Das Vorzeichen geht verloren. Beispiel: \(\sqrt{x} = -5\) hat keine Lösung, Quadrieren liefert aber \(x = 25\).</li>
+        <li><strong>Verlust-Gefahr</strong>: Ist \(x = 0\) eine Lösung, geht sie verloren. Stattdessen alles auf eine Seite bringen und ausklammern.</li>
         <li><strong>Äquivalent</strong> — Multiplikation mit einer festen Zahl \(\neq 0\).</li>
       </ol>
     </div>
@@ -605,7 +631,8 @@ MathJax = {
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ 2x = 9 \;\Rightarrow\; x = 4.5 \qquad \text{Probe: } 22.5 - 4 = 13.5 + 5 \ \checkmark \]
+        \[ 2x = 9 \;\Rightarrow\; x = 4.5 \]
+        <p>Probe: links \(22.5 - 4 = 18.5\), rechts \(13.5 + 5 = 18.5\) ✓</p>
       </div>
     </div>
   </div>
@@ -635,7 +662,7 @@ MathJax = {
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(D: x \neq 0\). Mit \(x\) multiplizieren: \(12 = 3x \Rightarrow x = 4\) (liegt in \(D\)) — \(L = \{4\}\).</p>
+        <p>\(D = \mathbb{R} \setminus \{0\}\). Mit \(x\) multiplizieren: \(12 = 3x \Rightarrow x = 4\). Die Zahl \(4\) liegt in \(D\), also \(L = \{4\}\).</p>
       </div>
     </div>
   </div>
@@ -654,7 +681,7 @@ MathJax = {
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 e) Exponentiell</div>
     <p>Löse \(2^x = 32\).</p>
     <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3e1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3e1', 5, 0.01, '')">Prüfen</button></div>
@@ -664,6 +691,36 @@ MathJax = {
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
         <p>Exponentenvergleich: \(2^x = 2^5 \Rightarrow x = 5\).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg" style="margin-bottom:10px">
+    <div class="block-titel">🟠 f) Logarithmisch</div>
+    <p>Löse \(\log_2(x-5) = 4\). Notiere zuerst \(D\).</p>
+    <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3f1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3f1', 21, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3f1-cr"></div>
+    <button class="loesung-toggle" onclick="toggleL('l-a3f')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3f">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <p>Argument positiv: \(D = \;]5;\, +\infty[\). Als Potenz schreiben: \(x - 5 = 2^4 = 16 \Rightarrow x = 21\). Die Zahl \(21\) liegt in \(D\). Probe: \(\log_2(16) = 4\) ✓</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 g) Betrag</div>
+    <p>Löse \(|x+2| = 7\).</p>
+    <div class="eingabe-row"><label>kleinere Lösung x₁ =&nbsp;</label><input type="text" id="a3g1" placeholder="x₁"><button class="btn-pruef" onclick="chkNum('a3g1', -9, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3g1-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>grössere Lösung x₂ =&nbsp;</label><input type="text" id="a3g2" placeholder="x₂"><button class="btn-pruef" onclick="chkNum('a3g2', 5, 0.01, '')">Prüfen</button></div>
+    <div class="cr" id="a3g2-cr"></div>
+    <button class="loesung-toggle" onclick="toggleL('l-a3g')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3g">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <p>Zwei Fälle: \(x + 2 = 7 \Rightarrow x = 5\) oder \(x + 2 = -7 \Rightarrow x = -9\). Also \(L = \{-9;\ 5\}\). Probe: \(|5+2| = 7\) ✓, \(|-9+2| = 7\) ✓</p>
       </div>
     </div>
   </div>
@@ -687,7 +744,7 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
         <li>Länge \(= 14 - x\), also \(x(14 - x) = 48\).</li>
-        <li>Quadratische Gleichung: \(x^2 - 14x + 48 = 0 \Rightarrow (x-6)(x-8) = 0\). Beide Lösungen sind positiv und ergeben zusammen \(14\) — sie beschreiben <em>dasselbe</em> Rechteck mit Seiten \(6\) und \(8\) cm. Probe: \(6 \cdot 8 = 48\) ✓, \(2(6+8) = 28\) ✓</li>
+        <li>Quadratische Gleichung: \(x^2 - 14x + 48 = 0\), faktorisiert \((x-6)(x-8) = 0\). Beide Lösungen sind positiv und ergeben zusammen \(14\). Sie beschreiben <em>dasselbe</em> Rechteck mit Seiten \(6\) und \(8\) cm. Probe: \(6 \cdot 8 = 48\) ✓, \(2(6+8) = 28\) ✓</li>
       </ol>
     </div>
   </div>
@@ -710,7 +767,7 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(25 + 0.4x = 40 + 0.25x\) — eine <strong>lineare</strong> Gleichung.</li>
+        <li>\(25 + 0.4x = 40 + 0.25x\), eine <strong>lineare</strong> Gleichung.</li>
         <li>\(0.15x = 15 \Rightarrow x = 100\) Einheiten; Kosten \(25 + 0.4 \cdot 100 = 65\) CHF. Probe mit B: \(40 + 25 = 65\) ✓</li>
       </ol>
     </div>
@@ -732,8 +789,8 @@ MathJax = {
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(r^2 = \dfrac{3V}{\pi h} = \dfrac{300}{12\pi}\) — eine <strong>Potenzgleichung</strong> mit geradem Exponenten.</li>
-        <li>\(r = \pm\sqrt{\tfrac{300}{12\pi}} \approx \pm 2.82\) cm. Plausibilität: Ein Radius ist positiv — \(r \approx 2.82\) cm.</li>
+        <li>\(r^2 = \dfrac{3V}{\pi h} = \dfrac{300}{12\pi}\), eine <strong>Potenzgleichung</strong> mit geradem Exponenten.</li>
+        <li>\(r = \pm\sqrt{\tfrac{300}{12\pi}} \approx \pm 2.82\) cm. Plausibilität: Ein Radius ist positiv, also \(r \approx 2.82\) cm.</li>
       </ol>
     </div>
   </div>
@@ -744,15 +801,68 @@ MathJax = {
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Fehlersuche <span class="aufg-vertiefung">Vertiefung</span></span></div>
   <p>Zwei «Musterlösungen» — beide enthalten einen typischen Fehler. Finde und korrigiere ihn:</p>
   <p><strong>Rechnung 1:</strong> \(x^2 = 4x \ \mid\, :x \ \Rightarrow\ x = 4 \ \Rightarrow\ L = \{4\}\)</p>
-  <p><strong>Rechnung 2:</strong> \(\sqrt{3-x} = x - 3 \ \mid\, (\ )^2 \ \Rightarrow\ 3 - x = (x-3)^2 \ \Rightarrow\ x^2 - 5x + 6 = 0 \ \Rightarrow\ L = \{2;\ 3\}\)</p>
+  <p><strong>Rechnung 2:</strong> \(\sqrt{3-x} = x - 3 \ \mid\, (\ )^2\) \({}\Rightarrow\ 3 - x = (x-3)^2\) \({}\Rightarrow\ x^2 - 5x + 6 = 0\) \({}\Rightarrow\ L = \{2;\ 3\}\)</p>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li><strong>Division durch \(x\)</strong> hat die Lösung \(x = 0\) vernichtet. Korrekt: \(x^2 - 4x = 0 \Rightarrow x(x-4) = 0 \Rightarrow L = \{0;\ 4\}\).</li>
-        <li>Die <strong>Probe fehlt</strong>: Bei \(x = 2\) steht links \(\sqrt{1} = 1\), rechts \(2 - 3 = -1\) — Scheinlösung! Nur \(x = 3\) besteht (\(0 = 0\)): \(L = \{3\}\). (Vorab-Check: Die rechte Seite muss \(\geq 0\) sein, also \(x \geq 3\) — das hätte \(x = 2\) sofort ausgeschlossen.)</li>
+        <li><strong>Division durch \(x\)</strong> hat die Lösung \(x = 0\) vernichtet. Korrekt: \(x^2 - 4x = 0\), also \(x(x-4) = 0\) und \(L = \{0;\ 4\}\). Die Probe mit \(x = 4\) geht auf, sie zeigt diesen Fehler nicht.</li>
+        <li>Die <strong>Probe fehlt</strong>: Bei \(x = 2\) steht links \(\sqrt{1} = 1\), rechts \(2 - 3 = -1\). Das ist eine Scheinlösung. Nur \(x = 3\) besteht (\(0 = 0\)): \(L = \{3\}\). (Vorab-Check: Die rechte Seite muss \(\geq 0\) sein, also \(x \geq 3\). Das hätte \(x = 2\) sofort ausgeschlossen.)</li>
       </ol>
+    </div>
+  </div>
+</div>
+
+<!-- A8 (Vertiefung) -->
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A8</span><span class="aufg-titel-text">Vor dem Rechnen <span class="aufg-vertiefung">Vertiefung</span></span></div>
+
+  <div class="block block-aufg" style="margin-bottom:10px">
+    <div class="block-titel">🟠 a) Definitionsmenge</div>
+    <p>Bestimme die grösstmögliche Definitionsmenge in \(\mathbb{R}\). Die Gleichungen musst du nicht lösen.</p>
+    <ol class="aufg-liste">
+      <li>\(\dfrac{4}{x-2} = \dfrac{1}{x+5}\)</li>
+      <li>\(\sqrt{9-3x} = x + 2\)</li>
+      <li>\(\lg(x+1) = \lg(2x-6)\)</li>
+      <li>\(\sqrt{x-6} + \sqrt{2-x} = 1\)</li>
+    </ol>
+    <button class="loesung-toggle" onclick="toggleL('l-a8a')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a8a">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <ol class="aufg-liste">
+          <li>Nenner nicht null: \(D = \mathbb{R} \setminus \{-5;\ 2\}\)</li>
+          <li>\(9 - 3x \geq 0\), also \(x \leq 3\): \(D = \;]{-\infty};\, 3]\)</li>
+          <li>\(x &gt; -1\) und \(x &gt; 3\). Die strengere Bedingung entscheidet: \(D = \;]3;\, +\infty[\)</li>
+          <li>\(x \geq 6\) und \(x \leq 2\) geht nicht gleichzeitig: \(D = \{\,\}\). Die Gleichung hat also keine Lösung.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 b) Anzahl Lösungen</div>
+    <p>Wie viele reelle Lösungen hat die Gleichung? Skizziere beide Seiten als Graphen (Grundgraphen aus <a class="quer" href="s3-1-grundlagen.html">↩ 3.1</a>) und begründe. Lösen musst du nicht.</p>
+    <ol class="aufg-liste">
+      <li>\(\sqrt{x} = 6 - x\)</li>
+      <li>\(2^x = -x\)</li>
+      <li>\(\dfrac{1}{x} = -x\)</li>
+      <li>\(x^3 = 4x\)</li>
+      <li>\(|x| = 5 - x^2\)</li>
+    </ol>
+    <button class="loesung-toggle" onclick="toggleL('l-a8b')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a8b">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        <ol class="aufg-liste">
+          <li><strong>Eine.</strong> \(\sqrt{x}\) beginnt bei \(0\) und steigt, die Gerade beginnt dort bei \(6\) und fällt. Sie treffen sich genau einmal (bei \(x = 4\)).</li>
+          <li><strong>Eine.</strong> \(2^x\) steigt, \(-x\) fällt, also höchstens ein Schnittpunkt. Bei \(x = -1\) ist \(2^x = 0.5\) kleiner als \(1\), bei \(x = 0\) ist \(2^x = 1\) grösser als \(0\). Der Schnittpunkt liegt dazwischen.</li>
+          <li><strong>Keine.</strong> Links und rechts stehen immer verschiedene Vorzeichen: Ist \(x\) positiv, ist \(\tfrac{1}{x}\) positiv und \(-x\) negativ. Bei negativem \(x\) ist es umgekehrt.</li>
+          <li><strong>Drei.</strong> Die Gerade \(y = 4x\) schneidet den Graphen von \(x^3\) im Ursprung und auf beiden Seiten je einmal. Rechnung: \(x(x-2)(x+2) = 0\).</li>
+          <li><strong>Zwei.</strong> Die Parabel hat den Scheitel \((0 \mid 5)\) und ist nach unten geöffnet, \(|x|\) beginnt im Ursprung und steigt nach beiden Seiten. Beide Graphen sind symmetrisch zur \(y\)-Achse, also gibt es links und rechts je einen Schnittpunkt.</li>
+        </ol>
+      </div>
     </div>
   </div>
 </div>
@@ -763,7 +873,7 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Eine Gleichung ist eine <strong>Waage</strong>: Äquivalenzumformungen (beidseitig addieren, subtrahieren, mit Zahlen \(\neq 0\) multiplizieren/dividieren) erhalten die Lösungsmenge. Quadrieren, Terme-Multiplikation und Terme-Division sind <strong>gefährlich</strong> — sie verlangen Definitionsmenge und Probe. Der <strong>Typ</strong> einer Gleichung steht dort, wo die Unbekannte steht (Basis, Exponent, Radikand, Nenner, Betrag) und bestimmt die Methode. Der Fahrplan: <strong>Typ → \(D\) → Methode → Überprüfen</strong> (Probe, Skizze, Plausibilität).</p>
+  <p>Eine Gleichung ist eine <strong>Waage</strong>: Äquivalenzumformungen (beidseitig addieren, subtrahieren, mit Zahlen \(\neq 0\) multiplizieren/dividieren) erhalten die Lösungsmenge. <strong>Gefährlich</strong> sind Quadrieren, Logarithmen zusammenfassen und mit einem Term multiplizieren: Dabei können Scheinlösungen entstehen, darum Definitionsmenge notieren und Probe machen. Dividieren durch einen Term mit \(x\) kann Lösungen vernichten, und die Probe zeigt das nicht, darum stattdessen ausklammern. Der <strong>Typ</strong> einer Gleichung zeigt sich daran, wo die Unbekannte steht (Basis, Exponent, Radikand, Nenner, Logarithmus, Betrag), und bestimmt die Methode. Der Fahrplan: <strong>Typ → \(D\) → Methode → Überprüfen</strong> (Probe, Skizze, Plausibilität).</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
@@ -772,7 +882,7 @@ MathJax = {
     <tr><td style="font-family:var(--sans);text-align:left">1. Typ</td><td style="text-align:left;font-family:var(--sans)">Wo steht die Unbekannte?</td><td style="text-align:left;font-family:var(--sans)">Typen-Tabelle (Landkarte oben)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">2. \(D\)</td><td style="text-align:left;font-family:var(--sans)">Wo sind beide Seiten definiert?</td><td style="text-align:left;font-family:var(--sans)">Nenner \(\neq 0\), Radikand \(\geq 0\), Log-Argument \(&gt; 0\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">3. Methode</td><td style="text-align:left;font-family:var(--sans)">Welche Umkehroperation isoliert \(x\)?</td><td style="text-align:left;font-family:var(--sans)">Detailseiten 2.2a / 2.2b / 2.2c</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">4. Kontrolle</td><td style="text-align:left;font-family:var(--sans)">Stimmt die Lösung wirklich?</td><td style="text-align:left;font-family:var(--sans)">Probe · Skizze · Plausibilität</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">4. Kontrolle</td><td style="text-align:left;font-family:var(--sans)">Stimmt die Lösung wirklich?</td><td style="text-align:left;font-family:var(--sans)">Probe, Skizze, Plausibilität</td></tr>
   </tbody>
 </table>
 
@@ -903,11 +1013,11 @@ function waStep(n){
     return;
   } else if(waStage === 2){
     document.getElementById('wa-info').textContent =
-      'Schon gelöst: x = 3. Über „Reset" startest du die Waage neu.';
+      'Schon gelöst: x = 3. Mit «zurücksetzen» beginnst du von vorn.';
     return;
   } else if(n === 1 && waStage === 1){
     document.getElementById('wa-info').textContent =
-      'Die +2 ist bereits weg (3x = 9) — jetzt fehlt noch beidseitig „: 3".';
+      'Die +2 ist bereits weg (3x = 9) — jetzt fehlt noch beidseitig : 3.';
     return;
   } else { return; }
   drawWA();
@@ -921,7 +1031,7 @@ function drawWA(){
   document.getElementById('wa-b2').classList.toggle('aktiv', waStage === 1);
   const {ctx, W, H} = initCanvas('wa-canvas', 200, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-  const midX = W / 2, beamY = 50, beamW = W * 0.72;
+  const midX = W / 2, beamY = 50, beamW = Math.min(W * 0.72, W - 92);   // Schalen (±40 px) bleiben auch am Handy im Bild
   // Ständer und Balken
   ctx.strokeStyle = '#374151'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(midX, beamY); ctx.lineTo(midX, H - 20); ctx.stroke();
@@ -971,17 +1081,17 @@ function drawWA(){
 /* ══ TYPEN-BESTIMMER ══ */
 const TB = [
   {eq: '3(x − 2) = x + 4',  typ: 'Lineare Gleichung',
-   text: 'Die Unbekannte kommt nur in erster Potenz vor. Methode: ausmultiplizieren und Äquivalenzumformungen — 3x − 6 = x + 4 ⇒ x = 5.'},
+   text: 'Die Unbekannte kommt nur in erster Potenz vor. Methode: ausmultiplizieren und Äquivalenzumformungen: 3x − 6 = x + 4 ⇒ x = 5.'},
   {eq: 'x² + 3x − 10 = 0',  typ: 'Quadratische Gleichung',
-   text: 'Höchste Potenz 2. Methode: Faktorisieren oder Lösungsformel — (x + 5)(x − 2) = 0 ⇒ L = {−5; 2}.'},
+   text: 'Höchste Potenz 2. Methode: Faktorisieren oder Lösungsformel: (x + 5)(x − 2) = 0 ⇒ L = {−5; 2}.'},
   {eq: '√(2x + 1) = 7',     typ: 'Wurzelgleichung → 2.2a',
-   text: 'Die Unbekannte steht im Radikanden. Methode: separieren, quadrieren, Probe — 2x + 1 = 49 ⇒ x = 24.'},
+   text: 'Die Unbekannte steht im Radikanden. Methode: separieren, quadrieren, Probe: 2x + 1 = 49 ⇒ x = 24.'},
   {eq: '5 · 2ˣ = 80',       typ: 'Exponentialgleichung → 2.2b',
-   text: 'Die Unbekannte steht im Exponenten. Methode: isolieren, Exponentenvergleich oder logarithmieren — 2ˣ = 16 ⇒ x = 4.'},
+   text: 'Die Unbekannte steht im Exponenten. Methode: isolieren, Exponentenvergleich oder logarithmieren: 2ˣ = 16 ⇒ x = 4.'},
   {eq: '6/(x + 1) = 2',     typ: 'Rationale Gleichung → 2.2a',
-   text: 'Die Unbekannte steht im Nenner. Methode: D notieren (x ≠ −1), Hauptnenner — 6 = 2(x + 1) ⇒ x = 2.'},
+   text: 'Die Unbekannte steht im Nenner. Methode: D notieren (x ≠ −1), Hauptnenner: 6 = 2(x + 1) ⇒ x = 2.'},
   {eq: '|x − 4| = 9',       typ: 'Betragsgleichung → 2.2c',
-   text: 'Die Unbekannte steht im Betrag. Methode: zwei Fälle x − 4 = ±9 — L = {−5; 13}.'},
+   text: 'Die Unbekannte steht im Betrag. Methode: zwei Fälle x − 4 = ±9, also L = {−5; 13}.'},
 ];
 let tbActive = 0;
 function buildTbBtns(){
@@ -1008,8 +1118,11 @@ const a1G = [
   {eq: '√(x − 5) = 4',        typ: 'Wurzelgleichung'},
   {eq: '8/(x − 3) = 5',       typ: 'rational'},
   {eq: '|2x − 6| = 10',       typ: 'Betragsgleichung'},
+  {eq: 'lg(x − 2) = 3',       typ: 'logarithmisch'},
+  {eq: 'x² − 6x = 16',        typ: 'quadratisch'},
+  {eq: '(2x + 3)/5 = x',      typ: 'linear'},
 ];
-const a1Opts = ['linear', 'Potenzgleichung', 'exponentiell', 'Wurzelgleichung', 'rational', 'Betragsgleichung'];
+const a1Opts = ['linear', 'quadratisch', 'Potenzgleichung', 'Wurzelgleichung', 'rational', 'exponentiell', 'logarithmisch', 'Betragsgleichung'];
 let a1Act = 0;
 function buildA1(){
   document.getElementById('a1-btns').innerHTML = a1G.map((g, i) =>
@@ -1033,9 +1146,9 @@ function checkA1(ans){
   const g = a1G[a1Act];
   const r = document.getElementById('a1-cr'); r.style.display = 'block';
   if(ans === g.typ){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig! ${g.eq} ist ${g.typ === 'linear' || g.typ === 'exponentiell' || g.typ === 'rational' ? 'eine ' + g.typ + 'e Gleichung' : 'eine ' + g.typ}`;
+    r.className = 'cr ok'; r.textContent = `✓ Richtig! ${g.eq} ist ${g.typ.endsWith('gleichung') ? 'eine ' + g.typ : 'eine ' + g.typ + 'e Gleichung'}.`;
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Frage dich: Wo genau steht die Unbekannte — Basis, Exponent, Radikand, Nenner oder Betrag?';
+    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Frage dich: Wo genau steht die Unbekannte — Basis, Exponent, Radikand, Nenner, Logarithmus oder Betrag?';
   }
 }
 
@@ -1061,11 +1174,15 @@ function drawSl() {
   const fmt = v => v.toFixed(2).replace('-', '−');
   document.getElementById('sl-candv').textContent = xc.toFixed(2);
   document.getElementById('sl-eq').innerHTML =
-    '√' + xc.toFixed(2) + ' = ' + fmt(lhs) + ', ' + xc.toFixed(2) + '−2 = ' + fmt(rhs) + ' → ' +
+    // drei Stücke, damit am Handy nur dazwischen umgebrochen wird
+    ['√' + xc.toFixed(2) + (Math.abs(lhs * 100 - Math.round(lhs * 100)) < 1e-9 ? ' = ' : ' ≈ ') + fmt(lhs) + ';',
+     xc.toFixed(2) + ' − 2 = ' + fmt(rhs),
     // Scheinlösung heisst nur x = 1: sie erfüllt die quadrierte Gleichung x = (x−2)²,
     // die Ausgangsgleichung aber nicht. Andere x sind gar keine Kandidaten.
-    (eq ? '✓ Lösung' : (Math.abs(xc - 1) < 1e-9 ? '✗ Scheinlösung' : '✗ keine Lösung'));
-  const { ctx, W, H } = initCanvas('cv-sl', 240, false);
+     '→ ' + (eq ? '✓ Lösung' : (Math.abs(xc - 1) < 1e-9 ? '✗ Scheinlösung' : '✗ keine Lösung'))]
+      .map(s => '<span style="white-space:nowrap">' + s + '</span>').join(' ');
+  // Höhe aus der Breite: 6 Einheiten in beide Richtungen, gleicher Massstab auf beiden Achsen
+  const { ctx, W, H } = initCanvas('cv-sl', (document.getElementById('cv-sl').offsetWidth || 400) - 16, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
   const padL = 40, padR = 16, padT = 14, padB = 26;
   const xMin = -0.5, xMax = 5.5, yMin = -2.5, yMax = 3.5;
