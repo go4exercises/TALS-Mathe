@@ -163,6 +163,8 @@ MathJax = {
   .wuko-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 18px 0; }
   .wuko-card { padding: 7px 10px; border: 1px solid var(--linie); border-radius: 6px; background: var(--papier-2); text-align: center; font-family: var(--serif); font-size: 11.5pt; white-space: nowrap; }
   @media(max-width:780px){ .wuko-grid { grid-template-columns: repeat(3, 1fr); } }
+  /* Schmal: Bedeutung unter den Wert, sonst läuft die dritte Spalte aus dem Bild */
+  @media(max-width:640px){ .pot-zeile { grid-template-columns: 52px 1fr; row-gap: 0; } .pot-zeile > :nth-child(3) { grid-column: 2; } }
   /* Wissenschaftliche-Notation-Konverter */
   .wn-konv { border: 1px solid var(--linie); border-radius: 10px; padding: 18px 22px; background: var(--papier-2); margin: 18px 0; }
   .wn-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; align-items: center; }
@@ -177,6 +179,9 @@ MathJax = {
   .reg-tab { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 11pt; }
   .reg-tab th, .reg-tab td { border: 1px solid var(--linie); padding: 9px 12px; text-align: left; vertical-align: middle; }
   .reg-tab th { background: var(--papier-2); font-family: var(--sans); font-weight: 700; }
+  /* Formeln in Tabellen behalten ihre Grösse, die Tabelle scrollt in sich selbst (wie .ftb-tabelle in style.css) */
+  .reg-tab mjx-container:not([display="true"]) { max-width: none; min-width: max-content; }
+  .reg-tab mjx-container svg { max-width: none; }
   .reg-tab td.formel { font-family: var(--serif); font-size: 12pt; text-align: center; }
   /* Potenzgesetze: Name schmal, Regel + Beispiele gleich breit */
   .pot-gesetze th:nth-child(1), .pot-gesetze td:nth-child(1) { width: 22%; }
@@ -234,9 +239,10 @@ Notation.</p>
   <div class="lz-body">
     <ul>
       <li>Ich kann Zehnerpotenzen mit positiven und negativen Exponenten deuten und umrechnen.</li>
-      <li>Ich kann Zahlen in wissenschaftlicher Notation schreiben, lesen und vergleichen.</li>
-      <li>Ich kann die Potenzgesetze anwenden — bei gleicher Basis bzw. gleichem Exponenten.</li>
-      <li>Ich kann die Quadratwurzel definieren und die Wurzelgesetze nutzen.</li>
+      <li>Ich kann Zahlen in wissenschaftlicher Notation schreiben, lesen und vergleichen und damit rechnen.</li>
+      <li>Ich kann die Potenzgesetze begründen und anwenden, auch mit Variablen im Exponenten.</li>
+      <li>Ich kann die Quadratwurzel definieren und die Wurzelgesetze begründen und anwenden.</li>
+      <li>Ich kann Wurzeln teilweise ziehen, Wurzelterme zusammenfassen und Nenner rational machen.</li>
       <li>Ich kann gemischte Terme mit Potenzen, Wurzeln und Klammern in der richtigen Reihenfolge auswerten.</li>
     </ul>
   </div>
@@ -267,12 +273,13 @@ beherrscht, dem stehen Naturwissenschaften und Technik offen.</p>
 
 <div class="block block-def">
   <div class="block-titel">📘 Zwei eng verwandte Operationen</div>
-  <p>Quadrieren und Wurzelziehen sind <strong>Umkehroperationen</strong>: aus der Seite \(s\) wird
-  die Diagonale \(d = s\sqrt{2}\), aus der Diagonale wird die Seite \(s = d / \sqrt{2}\). Wer das
-  eine kann, muss auch das andere können.</p>
+  <p>Quadrieren und Wurzelziehen sind <strong>Umkehroperationen</strong>: Aus der Seite \(s\)
+  eines Quadrats wird die Fläche \(A = s^2\), aus der Fläche wird wieder die Seite \(s = \sqrt{A}\).
+  Das gilt für \(s \geq 0\). Was bei negativen Zahlen passiert, steht im Abschnitt
+  <a href="#wurzeln">Quadratwurzeln</a>.</p>
 </div>
 
-<p>Schieb in der Animation den Zoom-Regler von ganz klein bis ganz gross. Jede Stufe entspricht einer Zehnerpotenz — und an jeder Stelle ist ein Alltagsobjekt einsortiert. So bekommt der trockene Exponent ein Bild.</p>
+<p>Schieb in der Animation den Zoom-Regler von ganz klein bis ganz gross. Zu jeder Stufe gehört eine Zehnerpotenz und ein Objekt in dieser Grössenordnung. So bekommt der trockene Exponent ein Bild.</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -310,7 +317,7 @@ beherrscht, dem stehen Naturwissenschaften und Technik offen.</p>
         <div class="legende-titel">Aktuelle Stufe</div>
         <div class="legende-zeile"><span class="lab">Objekt</span><span class="val" id="leg-zoomObj">Mensch</span></div>
         <div class="legende-zeile"><span class="lab">Grösse</span><span class="val" id="leg-zoomGr">1 m</span></div>
-        <div class="legende-zeile"><span class="lab">wiss. Notation</span><span class="val" id="leg-zoomSci">1·10⁰</span></div>
+        <div class="legende-zeile"><span class="lab">Stufe</span><span class="val" id="leg-zoomSci">10⁰ m</span></div>
       </div>
 
       <div class="erklaerung" id="erkl-zoom">
@@ -331,8 +338,8 @@ beherrscht, dem stehen Naturwissenschaften und Technik offen.</p>
 
 \[ 10^{-n} \;=\; \dfrac{1}{10^n} \]
 
-<p>Und \(10^0 = 1\) — <em>jede</em> Potenz mit Exponent 0 hat den Wert 1 (so dass die Potenzgesetze
-ohne Sonderfall durchlaufen).</p>
+<p>Und \(10^0 = 1\) — <em>jede</em> Potenz mit Exponent 0 hat den Wert 1, wenn die Basis nicht
+0 ist (so gelten die Potenzgesetze auch für den Exponenten 0).</p>
 
 <div class="pot-vis">
   <div class="pot-zeile head">
@@ -425,14 +432,14 @@ ohne Sonderfall durchlaufen).</p>
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Zehnerpotenzen</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(10^{-3} = \;?\)</p><ul class="mc-optionen"><li data-opt="A">\(-1000\)</li><li data-opt="B">\(0.001\)</li><li data-opt="C">\(-0.001\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(10^{-3} = \tfrac{1}{10^3} = 0.001\) — der negative Exponent macht die Zahl klein, nicht negativ.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(10^0 =\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(1\) — jede Potenz mit Exponent 0 hat den Wert 1.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">\(10^0 =\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(1\) — jede Potenz mit Exponent 0 und einer Basis ungleich 0 hat den Wert 1.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \(10^2 \cdot 10^3\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(10^{2+3} = 10^5 = 100\,000\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Schreibe \(4.7 \cdot 10^4\) als gewöhnliche Zahl — mit der Dezimalpunkt-Verschiebungs-Regel.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Exponent \(+4\) → Dezimalpunkt 4 Stellen nach rechts: \(4.7 \cdot 10^4 = 47\,000\).</div></details></div>
 </details>
 
 <h2 id="wissenschaftlich">Wissenschaftliche Notation</h2>
 
-<p>In der wissenschaftlichen Notation wird jede Zahl als Produkt einer <em>Mantisse</em> mit einer
+<p>In der wissenschaftlichen Notation wird jede Zahl ausser 0 als Produkt einer <em>Mantisse</em> mit einer
 Zehnerpotenz geschrieben:</p>
 
 \[ a \cdot 10^n \qquad \text{mit } 1 \leq |a| < 10 \text{ und } n \in \mathbb{Z}. \]
@@ -443,12 +450,12 @@ Zehnerpotenz geschrieben:</p>
 <table class="reg-tab wn-eng-tab">
   <thead><tr><th>Zahl</th><th>Wissenschaftlich</th><th>Engineering</th><th>Bedeutung</th></tr></thead>
   <tbody>
-    <tr><td class="formel">\(46\,000\)</td>      <td class="formel">\(4.6 \cdot 10^4\)</td>      <td class="formel">\(46 \cdot 10^3\)</td>      <td>46 Tausend · 46 k</td></tr>
-    <tr><td class="formel">\(123\,456\)</td>     <td class="formel">\(1.23456 \cdot 10^5\)</td>  <td class="formel">\(123.456 \cdot 10^3\)</td> <td>123 k</td></tr>
-    <tr><td class="formel">\(2\,500\,000\)</td>  <td class="formel">\(2.5 \cdot 10^6\)</td>      <td class="formel">\(2.5 \cdot 10^6\)</td>     <td>2.5 Millionen · 2.5 M</td></tr>
+    <tr><td class="formel">\(46\,000\)</td>      <td class="formel">\(4.6 \cdot 10^4\)</td>      <td class="formel">\(46 \cdot 10^3\)</td>      <td>46 Tausend, 46 k</td></tr>
+    <tr><td class="formel">\(123\,456\)</td>     <td class="formel">\(1.23456 \cdot 10^5\)</td>  <td class="formel">\(123.456 \cdot 10^3\)</td> <td>123.456 k</td></tr>
+    <tr><td class="formel">\(2\,500\,000\)</td>  <td class="formel">\(2.5 \cdot 10^6\)</td>      <td class="formel">\(2.5 \cdot 10^6\)</td>     <td>2.5 Millionen, 2.5 M</td></tr>
     <tr><td class="formel">\(47\,000\,000\)</td> <td class="formel">\(4.7 \cdot 10^7\)</td>      <td class="formel">\(47 \cdot 10^6\)</td>      <td>47 M</td></tr>
     <tr><td class="formel">\(7.5\)</td>          <td class="formel">\(7.5 \cdot 10^0\)</td>      <td class="formel">\(7.5 \cdot 10^0\)</td>     <td>unverändert</td></tr>
-    <tr><td class="formel">\(0.0023\)</td>       <td class="formel">\(2.3 \cdot 10^{-3}\)</td>   <td class="formel">\(2.3 \cdot 10^{-3}\)</td>  <td>2.3 Tausendstel · 2.3 m</td></tr>
+    <tr><td class="formel">\(0.0023\)</td>       <td class="formel">\(2.3 \cdot 10^{-3}\)</td>   <td class="formel">\(2.3 \cdot 10^{-3}\)</td>  <td>2.3 Tausendstel, 2.3 m (Milli)</td></tr>
     <tr><td class="formel">\(0.000\,047\)</td>   <td class="formel">\(4.7 \cdot 10^{-5}\)</td>   <td class="formel">\(47 \cdot 10^{-6}\)</td>   <td>47 µ (Mikro)</td></tr>
     <tr><td class="formel">\(0.000\,000\,82\)</td><td class="formel">\(8.2 \cdot 10^{-7}\)</td>  <td class="formel">\(820 \cdot 10^{-9}\)</td>  <td>820 n (Nano)</td></tr>
   </tbody>
@@ -458,14 +465,15 @@ Zehnerpotenz geschrieben:</p>
   <div class="block-titel">📘 Engineering-Notation</div>
   <p>Die <strong>Engineering-Darstellung</strong> ist eine Variante der wissenschaftlichen Notation,
   bei der der Exponent immer ein <em>Vielfaches von 3</em> ist:</p>
-  \[ a \cdot 10^n \qquad \text{mit } 1 \leq |a| < 1000 \text{ und } n \in \{\ldots, -6, -3, 0, 3, 6, 9, 12, \ldots\}. \]
-  <p>Die Mantisse darf also bis 999.999… gehen, dafür liegt der Exponent immer auf einer „Vorsatz-Stufe":
+  \[ a \cdot 10^n \qquad \text{mit } 1 \leq |a| < 1000 \]
+  \[ \text{und } n \in \{\ldots;\, -6;\, -3;\, 0;\, 3;\, 6;\, 9;\, \ldots\}. \]
+  <p>Die Mantisse darf also bis knapp 1000 gehen, dafür liegt der Exponent immer auf einer „Vorsatz-Stufe":
   \(10^3\) (Kilo), \(10^6\) (Mega), \(10^9\) (Giga) usw. — und genauso \(10^{-3}\) (Milli),
   \(10^{-6}\) (Mikro), \(10^{-9}\) (Nano).</p>
   <p><strong>Bedeutung in Physik, Technik und Ingenieurwesen:</strong> Engineering-Notation passt nahtlos
   zu den <em>SI-Einheitenvorsilben</em>. Wer \(47 \cdot 10^{-6}\,\text{F}\) liest, denkt direkt „47
   Mikrofarad" und schreibt \(47\,\mu\text{F}\). Bei \(4.7 \cdot 10^{-5}\,\text{F}\) ist diese Brücke
-  weniger direkt — man muss den Exponenten erst „auf 10⁻⁶ verschieben". Darum bevorzugen Datenblätter,
+  weniger direkt — man muss zuerst auf \(10^{-6}\) umrechnen. Darum bevorzugen Datenblätter,
   Schaltpläne und technische Tabellen die Engineering-Form: sie ist die Sprache, in der man
   Bauteilwerte ausdrückt (z.B. \(2.2\,\text{k}\Omega\), \(820\,\text{nH}\), \(15\,\text{MHz}\)).</p>
 </div>
@@ -508,7 +516,8 @@ Zehnerpotenz geschrieben:</p>
     // Unicode-Minus wie in mathlib parseL zum Bindestrich normalisieren, erst dann parsen
     const raw = inp.value.replace(/\s+/g, '').replace(/'/g, '').replace(/\u00A0/g, '').replace(/,/g, '.').replace(/−/g, '-');
     if (!raw) { out.textContent = '—'; eng.textContent = '—'; versch.textContent = '—'; return; }
-    const num = parseFloat(raw);
+    // Nur ganze Eingaben gelten lassen: parseFloat läse aus «4.7·10^4» stillschweigend 4.7
+    const num = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(raw) ? parseFloat(raw) : NaN;
     if (!isFinite(num) || num === 0) { const v = (num === 0 ? '0' : '—'); out.textContent = v; eng.textContent = v; versch.textContent = '—'; return; }
     // Wissenschaftliche Notation
     // Auf 6 wesentliche Ziffern runden UND normieren in einem Schritt: toExponential
@@ -516,7 +525,8 @@ Zehnerpotenz geschrieben:</p>
     const [mStr, eStr] = num.toExponential(5).split('e');
     const exp = parseInt(eStr, 10);
     const m = parseFloat(mStr).toString().replace('-', '−');
-    out.textContent = `${m} · 10${superscript(exp)}`;
+    const ca = parseFloat(num.toExponential(5)) === num ? '' : '≈ ';   // gerundet → «≈»
+    out.textContent = `${ca}${m} · 10${superscript(exp)}`;
     // Verschiebungs-Regel: |exp| Stellen; nach links bei exp > 0, nach rechts bei exp < 0
     const st = Math.abs(exp);
     versch.textContent = exp === 0
@@ -526,7 +536,7 @@ Zehnerpotenz geschrieben:</p>
     const eExp = Math.floor(exp / 3) * 3;
     // gerundete Mantisse dezimal um (exp − eExp) ∈ {0, 1, 2} Stellen verschieben — ohne Gleitkomma-Rest
     const em = parseFloat(`${mStr}e${exp - eExp}`).toString().replace('-', '−');
-    eng.textContent = `${em} · 10${superscript(eExp)}`;
+    eng.textContent = `${ca}${em} · 10${superscript(eExp)}`;
   }
   inp.addEventListener('input', update);
   update();
@@ -535,11 +545,20 @@ Zehnerpotenz geschrieben:</p>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel — Rechnen in wissenschaftlicher Notation</div>
-  <p>Eine Glasfaserlänge: \(2.4 \cdot 10^3\) m wird mit Datendichte \(8 \cdot 10^9\) Bit/m bespielt.
-  Wieviel Daten können gespeichert werden?</p>
-  \[ (2.4 \cdot 10^3) \cdot (8 \cdot 10^9) \;=\; (2.4 \cdot 8) \cdot 10^{3 + 9} \;=\; 19.2 \cdot 10^{12} \;=\; 1.92 \cdot 10^{13} \text{ Bit.} \]
+  <p>Drei Magnetbänder für die Datensicherung sind zusammen \(2.4 \cdot 10^3\) m lang und speichern
+  \(8 \cdot 10^9\) Bit pro Meter. Wie viele Bit haben darauf Platz?</p>
+  \[ (2.4 \cdot 10^3) \cdot (8 \cdot 10^9) \;=\; (2.4 \cdot 8) \cdot 10^{3 + 9} \]
+  \[ =\; 19.2 \cdot 10^{12} \;=\; 1.92 \cdot 10^{13} \text{ Bit.} \]
   <p>Die Mantissen werden multipliziert, die Exponenten addiert. Am Ende normiert man, falls die
   Mantisse \(\geq 10\) wird — hier verschiebt sich der Exponent um eins.</p>
+</div>
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Addieren mit Zehnerpotenzen</div>
+  <p>Beim Addieren und Subtrahieren dürfen die Exponenten nicht verrechnet werden. Zuerst alle
+  Summanden auf dieselbe Zehnerpotenz bringen, dann ausklammern:</p>
+  \[ 4.5 \cdot 10^4 + 7 \cdot 10^3 \;=\; 4.5 \cdot 10^4 + 0.7 \cdot 10^4 \]
+  \[ =\; (4.5 + 0.7) \cdot 10^4 \;=\; 5.2 \cdot 10^4. \]
+  <p>Kontrolle: \(45\,000 + 7\,000 = 52\,000\).</p>
 </div>
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">🛠 Werkzeug: Zehnerpotenztrainer</div>
@@ -551,12 +570,21 @@ Zehnerpotenz geschrieben:</p>
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Wissenschaftliche Notation</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(5972 \cdot 10^{21}\) kg in wissenschaftlicher Notation?</p><ul class="mc-optionen"><li data-opt="A">\(5.972 \cdot 10^{24}\)</li><li data-opt="B">\(59.72 \cdot 10^{23}\)</li><li data-opt="C">\(0.5972 \cdot 10^{25}\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Die Mantisse muss zwischen 1 und 10 liegen: \(5972 = 5.972 \cdot 10^3\), also \(5.972 \cdot 10^{3+21} = 5.972 \cdot 10^{24}\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">In wissenschaftlicher Notation \(m \cdot 10^n\) gilt für die Mantisse: \(1 \leq m <\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(10\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">In wissenschaftlicher Notation \(a \cdot 10^n\) gilt für die Mantisse: \(1 \leq |a| <\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(10\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Schreibe \(0.00042\) in wissenschaftlicher Notation.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Dezimalpunkt 4 Stellen nach rechts: \(0.00042 = 4.2 \cdot 10^{-4}\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Welche Zahl ist grösser: \(3.1 \cdot 10^5\) oder \(9.8 \cdot 10^4\)?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Zuerst die Exponenten vergleichen: \(10^5 > 10^4\), also ist \(3.1 \cdot 10^5 = 310\,000\) grösser als \(9.8 \cdot 10^4 = 98\,000\) — obwohl die Mantisse 9.8 grösser als 3.1 ist.</div></details></div>
 </details>
 
 <h2 id="potenzgesetze">Potenzgesetze <a class="quer" href="g1-3-algebraische-terme.html#binomi">↗ 1.3</a></h2>
+
+<div class="block block-def">
+  <div class="block-titel">📘 Potenz, Basis, Exponent</div>
+  <p>Was für die Basis 10 gilt, gilt für jede Basis. In der <strong>Potenz</strong> \(a^n\) ist \(a\) die
+  <strong>Basis</strong> und \(n\) der <strong>Exponent</strong>. Ein natürlicher Exponent zählt gleiche Faktoren:
+  \(a^3 = a \cdot a \cdot a\).</p>
+  <p>Ist die Basis negativ, entscheidet der Exponent über das Vorzeichen: Bei geradem Exponenten ist das
+  Ergebnis positiv, \((-3)^4 = 81\), bei ungeradem negativ, \((-3)^3 = -27\).</p>
+</div>
 
 <p>Die folgenden Regeln gelten für <em>jede</em> Basis \(a, b\) (mit \(a, b \neq 0\) wo Division
 oder negative Exponenten auftreten) und ganzzahlige Exponenten \(n, m\):</p>
@@ -590,7 +618,7 @@ oder negative Exponenten auftreten) und ganzzahlige Exponenten \(n, m\):</p>
         <td class="formel">\(x^0 = 1\)</td></tr>
     <tr><td><strong>P7 — negative Exponenten</strong></td>
         <td class="formel">\(a^{-n} = \dfrac{1}{a^n}\)</td>
-        <td class="formel">\(2^{-3} = \dfrac{1}{8}\)</td>
+        <td class="formel">\(2^{-3} = \dfrac{1}{8}\),<br>\(\left(\dfrac{2}{3}\right)^{-1} = \dfrac{3}{2}\)</td>
         <td class="formel">\(x^{-2} = \dfrac{1}{x^2}\)</td></tr>
   </tbody>
 </table>
@@ -941,8 +969,17 @@ oder negative Exponenten auftreten) und ganzzahlige Exponenten \(n, m\):</p>
   <div class="block-titel">⚠ Häufiger Fehler — verschiedene Basen</div>
   <p>Die Regel \(a^n \cdot a^m = a^{n+m}\) gilt <em>nur bei gleicher Basis</em>!</p>
   <p>\(2^3 \cdot 5^4 \neq 10^7\). Der Wert ist \(8 \cdot 625 = 5\,000\), nicht \(10^7 = 10\,000\,000\).
-  Bei verschiedenen Basen lässt sich nichts vereinfachen — höchstens mit P4 zusammenfassen, wenn die
+  Zu einer einzigen Potenz lässt sich ein solches Produkt direkt nur mit P4 zusammenfassen, wenn die
   Exponenten gleich sind: \(2^4 \cdot 5^4 = (2 \cdot 5)^4 = 10^4\).</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Variable im Exponenten</div>
+  <p>Die Gesetze gelten auch, wenn der Exponent eine Variable enthält (\(n \in \mathbb{Z}\)).</p>
+  <p>(a) P1 rückwärts lesen, dann \(10^n\) ausklammern:</p>
+  \[ 10^{n+1} + 3 \cdot 10^n \;=\; 10 \cdot 10^n + 3 \cdot 10^n \;=\; 13 \cdot 10^n. \]
+  <p>(b) P3 rückwärts lesen, damit beide Potenzen den Exponenten \(n\) haben, dann P5:</p>
+  \[ \dfrac{2^{3n}}{4^n} \;=\; \dfrac{(2^3)^n}{4^n} \;=\; \left(\dfrac{8}{4}\right)^n \;=\; 2^n. \]
 </div>
 
 <div class="block block-tipp" style="margin-top:10px">
@@ -953,7 +990,7 @@ oder negative Exponenten auftreten) und ganzzahlige Exponenten \(n, m\):</p>
 <!-- ──────────────────────── 5. QUADRATWURZELN ──────────────────────── -->
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Potenzgesetze</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(2^3 \cdot 5^4 = \;?\)</p><ul class="mc-optionen"><li data-opt="A">\(10^7\)</li><li data-opt="B">\(10^{12}\)</li><li data-opt="C">lässt sich nicht zu einer Potenz zusammenfassen</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> Verschiedene Basen <em>und</em> verschiedene Exponenten — kein Potenzgesetz greift. Der Wert ist \(8 \cdot 625 = 5\,000\), nicht \(10^7\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">\(2^3 \cdot 5^4 = \;?\)</p><ul class="mc-optionen"><li data-opt="A">\(10^7\)</li><li data-opt="B">\(10^{12}\)</li><li data-opt="C">lässt sich nicht zu einer Potenz zusammenfassen</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> Verschiedene Basen <em>und</em> verschiedene Exponenten — kein Potenzgesetz macht daraus eine einzige Potenz. Der Wert ist \(8 \cdot 625 = 5\,000\), nicht \(10^7\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei gleicher Basis gilt \(a^n \cdot a^m = a^{\,n\; \square\; m}\) mit \(\square =\) <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(+\) — die Exponenten werden addiert.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne \((10^2)^3\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Potenz einer Potenz → Exponenten multiplizieren: \(10^{2 \cdot 3} = 10^6\).</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Vereinfache \(\dfrac{4^5}{4^3}\) und gib den Wert an.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Gleiche Basis, Division → Exponenten subtrahieren: \(4^{5-3} = 4^2 = 16\).</div></details></div>
@@ -965,6 +1002,9 @@ oder negative Exponenten auftreten) und ganzzahlige Exponenten \(n, m\):</p>
 Zahl, deren Quadrat \(a\) ergibt:</p>
 
 \[ \sqrt{a} \;=\; b \quad \Longleftrightarrow \quad b \geq 0 \text{ und } b^2 = a \qquad (a \geq 0). \]
+
+<p>Für negative Radikanden gibt es in \(\mathbb{R}\) keine Quadratwurzel: \(\sqrt{-16}\) ist nicht definiert, weil
+kein Quadrat einer reellen Zahl negativ ist.</p>
 
 <p>Wichtig: \(\sqrt{a}\) ist <em>per Definition</em> nichtnegativ. Beim Lösen einer Gleichung wie
 \(x^2 = 9\) ergeben sich <em>zwei</em> Lösungen \(x = +3\) und \(x = -3\) — der Funktionswert
@@ -998,16 +1038,16 @@ Formeln rückwärts.</p>
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler: \(\sqrt{a^2}\) und \(|a|\)</div>
   <p>\(\sqrt{a^2} = |a|\), <em>nicht</em> einfach \(a\). Beispiel: \(\sqrt{(-3)^2} = \sqrt{9} = 3\),
-  nicht \(-3\). Die Wurzelfunktion wirft das Vorzeichen weg.</p>
+  nicht \(-3\). Beim Quadrieren geht das Vorzeichen verloren, und die Wurzel ist nie negativ.</p>
 </div>
 
 <h3>Wurzeln aus Nicht-Quadratzahlen <a class="quer" href="g1-2-zahlen-grundoperationen.html">↩ 1.2</a></h3>
 
-<p>Wurzeln aus Zahlen, die keine perfekten Quadrate sind, ergeben <em>irrationale</em> Zahlen — sie
+<p>Wurzeln aus natürlichen Zahlen, die keine Quadratzahlen sind, ergeben <em>irrationale</em> Zahlen — sie
 besitzen unendlich viele Nachkommastellen ohne Periode. Einige besonders häufige lohnt es sich,
 ungefähr im Kopf zu haben:</p>
 
-\[ \sqrt{2} \approx 1.4142 \qquad \sqrt{3} \approx 1.7321 \qquad \sqrt{5} \approx 2.2361 \qquad \sqrt{7} \approx 2.6458 \qquad \sqrt{10} \approx 3.1623 \]
+<p style="text-align:center">\(\sqrt{2} \approx 1.4142\) &emsp; \(\sqrt{3} \approx 1.7321\) &emsp; \(\sqrt{5} \approx 2.2361\) &emsp; \(\sqrt{7} \approx 2.6458\) &emsp; \(\sqrt{10} \approx 3.1623\)</p>
 
 <p>Solche Wurzeln werden in exakten Rechnungen <em>nicht ausgewertet</em> — man rechnet symbolisch
 weiter und wertet erst am Schluss numerisch aus, falls nötig.</p>
@@ -1027,7 +1067,7 @@ benachbarten Quadratzahlen und halbiert das Intervall so lange, bis die Genauigk
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Nur die Quadratzahlen haben ganzzahlige Wurzeln; alles dazwischen liegt <em>zwischen</em> zwei ganzen Zahlen. Statt zu raten, testet man die Intervallmitte \(m\): Ist \(m^2 > n\) — oben auf der Radikanden-Achse liegt \(m^2\) dann rechts von \(n\) —, liegt \(\sqrt{n}\) links von \(m\), sonst rechts. Jeder Schritt halbiert die Unsicherheit — nach zehn Schritten ist sie unter \(0.001\). Genau so rechnet auch der Taschenrechner, nur schneller.</div>
+        <div class="ah-text">Nur die Quadratzahlen haben ganzzahlige Wurzeln; alles dazwischen liegt <em>zwischen</em> zwei ganzen Zahlen. Statt zu raten, testet man die Intervallmitte \(m\): Ist \(m^2 > n\) — oben auf der Radikanden-Achse liegt \(m^2\) dann rechts von \(n\) —, liegt \(\sqrt{n}\) links von \(m\), sonst rechts. Jeder Schritt halbiert die Unsicherheit — nach zehn Schritten ist sie unter \(0.001\). Auch ein Taschenrechner nähert sich der Wurzel schrittweise, nur mit schnelleren Verfahren.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -1067,9 +1107,12 @@ benachbarten Quadratzahlen und halbiert das Intervall so lange, bis die Genauigk
 <h2 id="wurzelgesetze">Wurzelgesetze</h2>
 
 <p>Aus den Potenzgesetzen lassen sich die Wurzelgesetze ableiten — denn die Wurzel ist ein Spezialfall
-der Potenz:</p>
+der Potenz (\(a \geq 0\)):</p>
 
 \[ \sqrt{a} \;=\; a^{1/2} \qquad\text{allgemein:}\qquad \sqrt[n]{a} \;=\; a^{1/n} \]
+
+<p>Im Grundlagenfach brauchst du die Spalte «Regel (Wurzelform)». Mit Bruchexponenten und höheren Wurzeln
+rechnet erst das Schwerpunktfach.</p>
 
 <table class="reg-tab wurzel-gesetze">
   <thead><tr>
@@ -1098,7 +1141,7 @@ der Potenz:</p>
         <td class="formel">\(\dfrac{a^{1/2}}{b^{1/2}} = \left(\dfrac{a}{b}\right)^{1/2}\)</td>
         <td>\(a \geq 0,\, b > 0\)</td>
         <td class="formel">\(\dfrac{\sqrt{50}}{\sqrt{2}} = \sqrt{25} = 5\)</td>
-        <td class="formel">\(\dfrac{\sqrt{50x^3}}{\sqrt{2x}} = \sqrt{25x^2} = 5x\) (\(x > 0\))</td></tr>
+        <td class="formel">\(\dfrac{\sqrt{63x^3}}{\sqrt{7x}} = \sqrt{9x^2} = 3x\) (\(x > 0\))</td></tr>
     <tr><td><strong>W3 — Wurzel einer Wurzel</strong></td>
         <td class="formel">\(\sqrt{\sqrt{a}} = \sqrt[4]{a}\)</td>
         <td class="formel">\((a^{1/2})^{1/2} = a^{1/4}\)</td>
@@ -1144,9 +1187,13 @@ der Potenz:</p>
   </tbody>
 </table>
 
+<p><strong>Warum W1 gilt:</strong> Quadriert man \(\sqrt{a} \cdot \sqrt{b}\), erhält man
+\((\sqrt{a})^2 \cdot (\sqrt{b})^2 = a \cdot b\). Das Produkt ist nicht negativ, und sein Quadrat ist
+\(a \cdot b\). Genau diese Zahl heisst \(\sqrt{a \cdot b}\). Für W2 geht es gleich.</p>
+
 <div class="block block-fehler">
   <div class="block-titel">⚠ Achtung — keine Summen-Wurzel!</div>
-  <p>\(\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}\). Probe: \(\sqrt{9 + 16} = \sqrt{25} = 5\), aber
+  <p>\(\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}\) für \(a, b > 0\). Probe: \(\sqrt{9 + 16} = \sqrt{25} = 5\), aber
   \(\sqrt{9} + \sqrt{16} = 3 + 4 = 7\) — nicht dasselbe!</p>
 </div>
 
@@ -1170,16 +1217,28 @@ herausgezogen werden:</p>
   </tbody>
 </table>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Wurzelterme zusammenfassen</div>
+  <p>(a) Zuerst teilweise die Wurzel ziehen, dann gleiche Wurzeln zusammenzählen:</p>
+  \[ \sqrt{12} + \sqrt{75} \;=\; 2\sqrt{3} + 5\sqrt{3} \;=\; 7\sqrt{3}. \]
+  <p>(b) Ausmultiplizieren mit der ersten binomischen Formel:</p>
+  \[ (\sqrt{5} + \sqrt{2})^2 \;=\; 5 + 2 \cdot \sqrt{5} \cdot \sqrt{2} + 2 \;=\; 7 + 2\sqrt{10}. \]
+  <p>(c) Eine Summe unter der Wurzel zuerst als Quadrat schreiben, wenn das geht:</p>
+  \[ \sqrt{x^2 + 8x + 16} \;=\; \sqrt{(x + 4)^2} \;=\; |x + 4|. \]
+  <p>Ist \(x \geq -4\) vorausgesetzt, kann man die Betragsstriche weglassen: \(x + 4\).</p>
+</div>
+
 <h3>Nenner rational machen</h3>
 
 <p>Wurzeln im Nenner werden durch Erweitern entfernt:</p>
 
 \[ \dfrac{1}{\sqrt{2}} \;=\; \dfrac{1 \cdot \sqrt{2}}{\sqrt{2} \cdot \sqrt{2}} \;=\; \dfrac{\sqrt{2}}{2}. \]
 
-<p>Bei Summen mit Wurzel im Nenner hilft die dritte binomische Formel rückwärts:</p>
+<p>Bei Summen oder Differenzen mit Wurzeln im Nenner hilft die dritte binomische Formel. Erweitert wird mit
+demselben Ausdruck, aber mit dem anderen Vorzeichen in der Mitte:</p>
 
-\[ \dfrac{1}{\sqrt{5} - \sqrt{3}} \;=\; \dfrac{\sqrt{5} + \sqrt{3}}{(\sqrt{5} - \sqrt{3})(\sqrt{5} + \sqrt{3})}
-   \;=\; \dfrac{\sqrt{5} + \sqrt{3}}{5 - 3} \;=\; \dfrac{\sqrt{5} + \sqrt{3}}{2}. \]
+\[ \dfrac{1}{\sqrt{5} - \sqrt{3}} \;=\; \dfrac{\sqrt{5} + \sqrt{3}}{(\sqrt{5} - \sqrt{3})(\sqrt{5} + \sqrt{3})} \]
+\[ =\; \dfrac{\sqrt{5} + \sqrt{3}}{5 - 3} \;=\; \dfrac{\sqrt{5} + \sqrt{3}}{2}. \]
 
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">🛠 Werkzeug: Gesetzetrainer</div>
@@ -1197,14 +1256,14 @@ herausgezogen werden:</p>
 
 <h2 id="hierarchie">Hierarchie — wenn Potenzen, Wurzeln und Operationen aufeinandertreffen <a class="quer" href="g1-1-grundlagen.html#hierarchie">↩ 1.1</a></h2>
 
-<p>Aus Kapitel 1.1 kennst du die Hierarchie der Operationen. Mit Potenzen und Wurzeln wird sie um
-zwei Stufen erweitert:</p>
+<p>Aus Kapitel 1.1 kennst du die Hierarchie der Operationen. Potenzen und Wurzeln stehen darin auf
+einer gemeinsamen Stufe, nach den Klammern und vor der Punktrechnung:</p>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz — Reihenfolge</div>
   <ol style="margin:0">
     <li>Klammern</li>
-    <li>Potenzen und Wurzeln (gleichberechtigt — jeweils im Innersten zuerst)</li>
+    <li>Potenzen und Wurzeln (gleichberechtigt — der Wurzelstrich wirkt wie eine Klammer)</li>
     <li>Punktrechnungen (Multiplikation, Division)</li>
     <li>Strichrechnungen (Addition, Subtraktion)</li>
   </ol>
@@ -1212,7 +1271,8 @@ zwei Stufen erweitert:</p>
 
 <div class="block block-bsp">
   <div class="block-titel">🟢 Beispiel — gemischter Term</div>
-  \[ 3 + 2 \cdot \sqrt{16} - (5 - 1)^2 \;=\; 3 + 2 \cdot 4 - 4^2 \;=\; 3 + 8 - 16 \;=\; -5. \]
+  \[ 3 + 2 \cdot \sqrt{16} - (5 - 1)^2 \;=\; 3 + 2 \cdot 4 - 4^2 \]
+  \[ =\; 3 + 8 - 16 \;=\; -5. \]
   <p>Reihenfolge: erst die Klammer \((5 - 1) = 4\), dann Wurzel und Potenz, dann Multiplikation,
   zuletzt Addition und Subtraktion.</p>
 </div>
@@ -1221,7 +1281,7 @@ zwei Stufen erweitert:</p>
   <div class="block-titel">⚠ Häufiger Fehler: \(-3^2\) und \((-3)^2\)</div>
   <p>\(-3^2 = -(3^2) = -9\) (Potenz bindet stärker als das Vorzeichen). <br>
      \((-3)^2 = 9\) (Klammer schliesst die \(-3\) ein und das Quadrat wirkt auf das Ganze).</p>
-  <p>Diesen Unterschied prüfen Taschenrechner unterschiedlich aus — bewusst Klammern setzen!</p>
+  <p>Auch am Taschenrechner gilt: Soll eine negative Zahl quadriert werden, braucht sie Klammern.</p>
 </div>
 
 <!-- ──────────────────────── 8. AUFGABEN ──────────────────────── -->
@@ -1245,9 +1305,14 @@ zwei Stufen erweitert:</p>
     <li>\(7\,200\,000\,000\)</li>
   </ol>
   <p>Und umgekehrt — als Dezimalzahl ausschreiben:</p>
-  <ol class="aufg-liste" start="5">
+  <ol class="aufg-liste" start="5" style="counter-reset:aufgliste 4">
     <li>\(3.14 \cdot 10^5\)</li>
     <li>\(6.5 \cdot 10^{-4}\)</li>
+  </ol>
+  <p>Fasse zusammen und gib das Ergebnis in wissenschaftlicher Notation an:</p>
+  <ol class="aufg-liste" start="7" style="counter-reset:aufgliste 6">
+    <li>\(2.7 \cdot 10^6 + 9 \cdot 10^5 - 40 \cdot 10^4\)</li>
+    <li>\(6.1 \cdot 10^{-4} + 34 \cdot 10^{-5} + 500 \cdot 10^{-7}\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g1-4-a1')">▶ Lösung</button>
   <div class="loesung-body" id="l-g1-4-a1">
@@ -1259,9 +1324,11 @@ zwei Stufen erweitert:</p>
         <li>\(1.9 \cdot 10^{-8}\)</li>
         <li>\(7.2 \cdot 10^9\)</li>
       </ol>
-      <ol class="aufg-liste" start="5">
+      <ol class="aufg-liste" start="5" style="counter-reset:aufgliste 4">
         <li>\(3.14 \cdot 10^5 = 314\,000\)</li>
         <li>\(6.5 \cdot 10^{-4} = 0.000\,65\)</li>
+        <li>Alles als Vielfaches von \(10^6\): \((2.7 + 0.9 - 0.4) \cdot 10^6 = 3.2 \cdot 10^6\)</li>
+        <li>Alles als Vielfaches von \(10^{-4}\): \((6.1 + 3.4 + 0.5) \cdot 10^{-4} = 10 \cdot 10^{-4}\), normiert \(1 \cdot 10^{-3}\)</li>
       </ol>
     </div>
   </div>
@@ -1275,8 +1342,11 @@ zwei Stufen erweitert:</p>
     <li>\(\dfrac{5^7}{5^4}\)</li>
     <li>\((2^3)^2\)</li>
     <li>\(6^{-2}\)</li>
-    <li>\(\dfrac{a^5 \cdot a^{-2}}{a^4}\)</li>
+    <li>\(\dfrac{a^5 \cdot a^{-2}}{a^4}\) (mit \(a \neq 0\))</li>
     <li>\((2 x^3)^4\)</li>
+    <li>\(10^{n+2} - 4 \cdot 10^n\)</li>
+    <li>\(\dfrac{6^{2n}}{2^{2n} \cdot 3^n}\)</li>
+    <li>Jemand behauptet: «\(5^3 \cdot 5^2 = 25^5\)». Begründe mit dem Zählen von Faktoren, was richtig ist.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g1-4-a2')">▶ Lösung</button>
   <div class="loesung-body" id="l-g1-4-a2">
@@ -1289,6 +1359,9 @@ zwei Stufen erweitert:</p>
         <li>\(6^{-2} = 1/36\)</li>
         <li>\(\dfrac{a^{5 - 2}}{a^4} = \dfrac{a^3}{a^4} = a^{-1} = \dfrac{1}{a}\)</li>
         <li>\(2^4 \cdot x^{3 \cdot 4} = 16 x^{12}\)</li>
+        <li>\(10^2 \cdot 10^n - 4 \cdot 10^n\) \({} = (100 - 4) \cdot 10^n = 96 \cdot 10^n\)</li>
+        <li>\(\dfrac{36^n}{4^n \cdot 3^n} = \left(\dfrac{36}{4 \cdot 3}\right)^n = 3^n\)</li>
+        <li>\(5^3\) sind drei Faktoren 5, \(5^2\) sind zwei. Zusammen stehen fünf Faktoren 5 da, also \(5^3 \cdot 5^2 = 5^5 = 3125\). Die Basis bleibt 5: Fünf Faktoren 25 kommen nirgends vor.</li>
       </ol>
     </div>
   </div>
@@ -1296,12 +1369,20 @@ zwei Stufen erweitert:</p>
 
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Quadratwurzeln vereinfachen</span></div>
-  <p>Schreibe als \(k \cdot \sqrt{m}\) mit kleinstmöglichem \(m\):</p>
+  <p>Schreibe als \(k \cdot \sqrt{m}\) mit einer möglichst kleinen natürlichen Zahl \(m\):</p>
 <ol class="aufg-liste">
   <li>\(\;\sqrt{18}\)</li>
   <li>\(\;\sqrt{147}\)</li>
   <li>\(\;\sqrt{162}\)</li>
   <li>\(\;\sqrt{45 x^2}\) (mit \(x \geq 0\))</li>
+</ol>
+  <p>Vereinfache so weit wie möglich:</p>
+<ol class="aufg-liste" start="5" style="counter-reset:aufgliste 4">
+  <li>\(\;\sqrt{8} + \sqrt{50}\)</li>
+  <li>\(\;(\sqrt{6} + \sqrt{2})^2\)</li>
+  <li>\(\;(2\sqrt{5} - \sqrt{3})(\sqrt{5} + 3\sqrt{3})\)</li>
+  <li>\(\;\sqrt{(x + 3)^2 - 12x}\) (mit \(x \geq 3\))</li>
+  <li>Begründe mit der Definition der Quadratwurzel, warum \(\sqrt{5} \cdot \sqrt{7} = \sqrt{35}\) ist.</li>
 </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g1-4-a3')">▶ Lösung</button>
   <div class="loesung-body" id="l-g1-4-a3">
@@ -1312,6 +1393,11 @@ zwei Stufen erweitert:</p>
         <li>\(\sqrt{49 \cdot 3} = 7\sqrt{3}\)</li>
         <li>\(\sqrt{81 \cdot 2} = 9\sqrt{2}\)</li>
         <li>\(\sqrt{9 \cdot 5 \cdot x^2} = 3 x \sqrt{5}\) (mit \(x \geq 0\), sonst \(3|x|\sqrt{5}\))</li>
+        <li>\(2\sqrt{2} + 5\sqrt{2} = 7\sqrt{2}\)</li>
+        <li>\(6 + 2\sqrt{12} + 2\) \({} = 8 + 2 \cdot 2\sqrt{3} = 8 + 4\sqrt{3}\)</li>
+        <li>\(2 \cdot 5 + 6\sqrt{15} - \sqrt{15} - 3 \cdot 3\) \({} = 1 + 5\sqrt{15}\)</li>
+        <li>Unter der Wurzel: \(x^2 + 6x + 9 - 12x\) \({} = x^2 - 6x + 9 = (x - 3)^2\). Also \(\sqrt{(x-3)^2} = |x - 3|\), und für \(x \geq 3\) ist das \(x - 3\).</li>
+        <li>\(\sqrt{5} \cdot \sqrt{7}\) ist nicht negativ, und das Quadrat davon ist \(5 \cdot 7 = 35\). Genau diese Zahl heisst \(\sqrt{35}\).</li>
       </ol>
     </div>
   </div>
@@ -1323,6 +1409,7 @@ zwei Stufen erweitert:</p>
 <ol class="aufg-liste">
   <li>\(\;\dfrac{6}{\sqrt{3}}\)</li>
   <li>\(\;\dfrac{1}{\sqrt{2} + 1}\)</li>
+  <li>\(\;\dfrac{x - y}{\sqrt{x} - \sqrt{y}}\) (mit \(x > y \geq 0\))</li>
 </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g1-4-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-g1-4-a4">
@@ -1331,7 +1418,9 @@ zwei Stufen erweitert:</p>
             <ol class="aufg-liste">
         <li>\(\dfrac{6}{\sqrt{3}} \cdot \dfrac{\sqrt{3}}{\sqrt{3}} = \dfrac{6 \sqrt{3}}{3} = 2 \sqrt{3}\).</li>
         <li>Mit \((\sqrt{2} - 1)\) erweitern (3. binomische Formel):
-      \(\dfrac{1 \cdot (\sqrt{2} - 1)}{(\sqrt{2} + 1)(\sqrt{2} - 1)} = \dfrac{\sqrt{2} - 1}{2 - 1} = \sqrt{2} - 1\).</li>
+      \(\dfrac{1 \cdot (\sqrt{2} - 1)}{(\sqrt{2} + 1)(\sqrt{2} - 1)}\) \({} = \dfrac{\sqrt{2} - 1}{2 - 1} = \sqrt{2} - 1\).</li>
+        <li>Mit \((\sqrt{x} + \sqrt{y})\) erweitern:
+      \(\dfrac{(x - y)(\sqrt{x} + \sqrt{y})}{(\sqrt{x} - \sqrt{y})(\sqrt{x} + \sqrt{y})}\) \({} = \dfrac{(x - y)(\sqrt{x} + \sqrt{y})}{x - y}\) \({} = \sqrt{x} + \sqrt{y}\).</li>
       </ol>
     </div>
   </div>
@@ -1374,8 +1463,8 @@ zwei Stufen erweitert:</p>
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>\(\dfrac{1}{4 \cdot 10^{-9}} = \dfrac{1}{4} \cdot \dfrac{1}{10^{-9}} = \dfrac{1}{4} \cdot 10^{9} = 0.25 \cdot 10^9 = 2.5 \cdot 10^8\)
-      Schaltvorgänge pro Sekunde — das sind \(250 \cdot 10^6\) Hz oder <strong>250 MHz</strong>. <em>Zur Vorzeichen-Hierarchie:</em> Das Dividieren durch \(10^{-9}\) ist dasselbe wie Multiplizieren mit \(10^{+9}\) — der Exponent wechselt das Vorzeichen.</li>
+        <li>\(\dfrac{1}{4 \cdot 10^{-9}} = \dfrac{1}{4} \cdot \dfrac{1}{10^{-9}} = \dfrac{1}{4} \cdot 10^{9}\) \({} = 0.25 \cdot 10^9 = 2.5 \cdot 10^8\)
+      Schaltvorgänge pro Sekunde — das sind \(250 \cdot 10^6\) Hz oder <strong>250 MHz</strong>. <em>Zum Exponenten:</em> Das Dividieren durch \(10^{-9}\) ist dasselbe wie Multiplizieren mit \(10^{+9}\) — der Exponent wechselt das Vorzeichen.</li>
         <li>Pro Stunde: \(2.5 \cdot 10^8 \cdot 3600 = 9 \cdot 10^{11}\) Schaltvorgänge — also <strong>900 Milliarden</strong> (= 0.9 Billionen).</li>
       </ol>
     </div>
@@ -1387,18 +1476,18 @@ zwei Stufen erweitert:</p>
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Wie viele Tropfen passen in den Atlantik? <span class="aufg-vertiefung">Vertiefung</span></span></div>
     <p>Ein Wassertropfen hat ein Volumen von etwa \(0.05\,\text{mL}\). Der Atlantik enthält rund \(3.1 \cdot 10^{20}\,\text{L}\) Wasser.</p>
   <ol class="aufg-liste">
-    <li>Wandle den Tropfen-Wert in wissenschaftliche Notation (in Litern) um</li>
-    <li>Berechne, wie viele Tropfen in den Atlantik passen würden</li>
-    <li>Vergleiche mit der Avogadro-Zahl \(6.022 \cdot 10^{23}\): wo liegt das Atlantik-Tropfen-Verhältnis?</li>
+    <li>Gib das Volumen des Tropfens in Litern an, in wissenschaftlicher Notation.</li>
+    <li>Berechne, wie viele Tropfen in den Atlantik passen würden.</li>
+    <li>Die Avogadro-Zahl \(6.022 \cdot 10^{23}\) ist die Anzahl Teilchen in einem Mol. Wie viele Mal so gross ist die Anzahl Tropfen aus (2) ungefähr?</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g1-4-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-g1-4-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
-        <li>\(0.05\,\text{mL} = 0.05 \cdot 10^{-3}\,\text{L} = 5 \cdot 10^{-5}\,\text{L}\).</li>
-        <li>Anzahl Tropfen = \(\dfrac{3.1 \cdot 10^{20}}{5 \cdot 10^{-5}} = \dfrac{3.1}{5} \cdot 10^{20 - (-5)} = 0.62 \cdot 10^{25} = 6.2 \cdot 10^{24}\) Tropfen.</li>
-        <li>\(6.2 \cdot 10^{24}\) Tropfen entsprechen etwa \(10\)-mal der Avogadro-Zahl — anders ausgedrückt: in einem Mol Wassermolekülen (\(6.022 \cdot 10^{23}\)) stecken etwa so viele Moleküle, wie ein <em>Zehntel</em> der Atlantik-Tropfen-Zahl. Beide Grössenordnungen sind im Alltag unvorstellbar — und genau das macht die wissenschaftliche Notation nützlich.</li>
+        <li>\(0.05\,\text{mL} = 0.05 \cdot 10^{-3}\,\text{L}\) \({} = 5 \cdot 10^{-5}\,\text{L}\)</li>
+        <li>Anzahl Tropfen: \(\dfrac{3.1 \cdot 10^{20}}{5 \cdot 10^{-5}} = \dfrac{3.1}{5} \cdot 10^{20 - (-5)}\) \({} = 0.62 \cdot 10^{25} = 6.2 \cdot 10^{24}\).</li>
+        <li>\(\dfrac{6.2 \cdot 10^{24}}{6.022 \cdot 10^{23}} \approx 1.03 \cdot 10^1\), also rund 10-mal so gross. Anders gesagt: In einem Mol Wasser (18 g, etwa ein Schluck) stecken rund ein <em>Zehntel</em> so viele Moleküle, wie der Atlantik Tropfen hat.</li>
       </ol>
     </div>
   </div>
@@ -1411,12 +1500,13 @@ zwei Stufen erweitert:</p>
   <ul style="margin:0">
     <li><strong>Zehnerpotenzen</strong> kürzen lange Zahlen ab. Wissenschaftliche Notation:
         \(a \cdot 10^n\) mit \(1 \leq |a| < 10\).</li>
-    <li><strong>Potenzgesetze</strong> nur bei <em>gleicher Basis</em> anwendbar. Multiplikation
-        addiert, Division subtrahiert die Exponenten; Potenz einer Potenz multipliziert sie.</li>
+    <li><strong>Potenzgesetze:</strong> Bei <em>gleicher Basis</em> werden die Exponenten beim Multiplizieren
+        addiert und beim Dividieren subtrahiert. Bei <em>gleichem Exponenten</em> werden die Basen multipliziert
+        oder dividiert. Eine Potenz potenzieren heisst die Exponenten multiplizieren.</li>
     <li><strong>Quadratwurzel</strong> ist die <em>nichtnegative</em> Zahl mit Quadrat \(a\).
         \(\sqrt{a^2} = |a|\) — das Vorzeichen geht verloren.</li>
     <li><strong>Wurzelgesetze:</strong> Produkt- und Quotientenwurzel zerlegen, aber:
-        \(\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}\).</li>
+        \(\sqrt{a + b} \neq \sqrt{a} + \sqrt{b}\) für \(a, b > 0\).</li>
     <li><strong>Hierarchie:</strong> Klammern → Potenzen/Wurzeln → Punktrechnung → Strichrechnung.</li>
   </ul>
 </div>
@@ -1428,6 +1518,7 @@ zwei Stufen erweitert:</p>
     <tr><td>Produkt gleicher Basis</td><td>\(a^m \cdot a^n = a^{m+n}\)</td><td>\(3^4 \cdot 3^2 = 3^6\)</td></tr>
     <tr><td>Quotient gleicher Basis</td><td>\(a^m : a^n = a^{m-n}\)</td><td>\(5^7 : 5^4 = 5^3\)</td></tr>
     <tr><td>Potenz einer Potenz</td><td>\((a^m)^n = a^{m \cdot n}\)</td><td>\((2^3)^2 = 2^6\)</td></tr>
+    <tr><td>Gleicher Exponent</td><td>\(a^n \cdot b^n = (a \cdot b)^n\)</td><td>\(2^4 \cdot 5^4 = 10^4\)</td></tr>
     <tr><td>Negativer Exponent</td><td>\(a^{-n} = \dfrac{1}{a^n}\)</td><td>\(6^{-2} = \dfrac{1}{36}\)</td></tr>
     <tr><td>Exponent null</td><td>\(a^0 = 1\) (für \(a \neq 0\))</td><td>\(7^0 = 1\)</td></tr>
     <tr><td>Wurzel als Potenz</td><td>\(\sqrt{a} = a^{1/2}\)</td><td>\(\sqrt{9} = 9^{1/2} = 3\)</td></tr>
@@ -1716,8 +1807,8 @@ zwei Stufen erweitert:</p>
 <!-- ──────────────────────── 10. DOWNLOADS ──────────────────────── -->
 <h2 id="downloads">Zusatzmaterial</h2>
 
-<p>Zu diesem Thema gehören fünf Standardmaterialien — Theorie zum Mitnehmen, Karteikarten zum
-Auswendiglernen, Aufgabenserien zum Üben:</p>
+<p>Zu diesem Thema gehören vier Materialien — Theorie zum Mitnehmen, ein Selbsttest, Anwendungsaufgaben und
+Karteikarten zum Auswendiglernen:</p>
 
 <div class="dl-grid">
   <a href="../downloads/grundlagen/g1-4-zehnerpotenzen-quadratwurzeln/handout.html" target="_blank" rel="noopener" class="dl"><span class="dl-ic">📄</span><div><div class="dl-t">Handout</div><div class="dl-s">Theorie-Zusammenfassung</div><div class="dl-fmt">Druckseite</div></div></a>
@@ -1765,30 +1856,30 @@ Auswendiglernen, Aufgabenserien zum Üben:</p>
  *  Der Schieber rastet auf die Objekte: Er wählt den Index in
  *  ZOOM_OBJEKTE, der Exponent n kommt aus dem Eintrag. So zeigen
  *  Regler, Legende und Bild immer dieselbe Grössenordnung.
- *  Canvas: links die Skala, rechts Symbol und wiss. Notation.
+ *  Canvas: links die Skala, rechts Symbol und Stufe.
  * ════════════════════════════════════════════════════════════════ */
 const ZOOM_OBJEKTE = [
   { n: -15, gr: '1 fm',     obj: 'Atomkern',           sym: '⚛︎', desc: 'Der Atomkern eines Wasserstoffs misst etwa \\(1\\cdot 10^{-15}\\) m. So klein, dass selbst Elektronenmikroskope ihn nicht direkt abbilden können.' },
   { n: -10, gr: '1 Å',      obj: 'Atom',               sym: '○',  desc: 'Ein Atomdurchmesser liegt bei etwa \\(10^{-10}\\) m (1 Ångström). 10 Millionen Atome nebeneinander ergeben 1 mm.' },
-  { n:  -9, gr: '1 nm',     obj: 'DNA-Helix-Dicke',    sym: '⌇',  desc: 'Die DNA-Doppelhelix ist etwa 2 nm dick (\\(2\\cdot 10^{-9}\\) m).' },
+  { n:  -9, gr: '2 nm',     obj: 'DNA-Helix-Dicke',    sym: '⌇',  desc: 'Die DNA-Doppelhelix ist etwa 2 nm dick (\\(2\\cdot 10^{-9}\\) m).' },
   { n:  -7, gr: '100 nm',   obj: 'Coronavirus',        sym: '●',  desc: 'Ein Coronavirus misst etwa 100 nm (\\(10^{-7}\\) m).' },
   { n:  -6, gr: '1 μm',     obj: 'Bakterie',           sym: '◖',  desc: 'Bakterien sind typischerweise 1–10 μm (\\(10^{-6}\\) m) gross.' },
   { n:  -5, gr: '10 μm',    obj: 'menschliche Zelle',  sym: '◯',  desc: 'Eine durchschnittliche Körperzelle hat einen Durchmesser von etwa \\(10^{-5}\\) m.' },
   { n:  -4, gr: '0.1 mm',   obj: 'feines Haar',        sym: '|',  desc: 'Ein menschliches Haar ist etwa 0.1 mm dick (\\(10^{-4}\\) m).' },
   { n:  -3, gr: '1 mm',     obj: 'Sandkorn',           sym: '·',  desc: 'Ein Sandkorn misst rund 1 mm (\\(10^{-3}\\) m).' },
-  { n:  -2, gr: '1 cm',     obj: 'Käfer',              sym: '🐞', desc: 'Ein Marienkäfer ist etwa 1 cm (\\(10^{-2}\\) m) gross.' },
+  { n:  -2, gr: '1 cm',     obj: 'Käfer',              sym: '🐞', desc: 'Ein Marienkäfer ist knapp 1 cm (\\(10^{-2}\\) m) gross.' },
   { n:  -1, gr: '0.1 m',    obj: 'Apfel',              sym: '🍎', desc: 'Ein Apfel hat etwa 10 cm Durchmesser (\\(10^{-1}\\) m).' },
   { n:   0, gr: '1 m',      obj: 'Mensch',             sym: '🚶', desc: 'Ein Mensch ist im Grössenordnungsbereich \\(10^{0}\\) m = 1 m, genauer 1.5–1.9 m.' },
   { n:   1, gr: '10 m',     obj: 'Haus',               sym: '🏠', desc: 'Ein Einfamilienhaus misst etwa 10 m (\\(10^{1}\\) m).' },
-  { n:   2, gr: '100 m',    obj: 'Hochhaus',           sym: '🏢', desc: 'Hochhäuser sind 100 m hoch (\\(10^{2}\\) m).' },
+  { n:   2, gr: '100 m',    obj: 'Hochhaus',           sym: '🏢', desc: 'Ein hohes Hochhaus misst rund 100 m (\\(10^{2}\\) m).' },
   { n:   3, gr: '1 km',     obj: 'Dorf',               sym: '⌂⌂⌂', desc: 'Eine Ortschaft hat typische Ausdehnung 1 km (\\(10^{3}\\) m).' },
   { n:   4, gr: '10 km',    obj: 'Stadt',              sym: '🌆', desc: 'Eine Mittelstadt erstreckt sich über etwa 10 km (\\(10^{4}\\) m).' },
-  { n:   5, gr: '100 km',   obj: 'Kanton',             sym: '🗺',  desc: 'Ein Schweizer Kanton hat etwa 100 km Ausdehnung (\\(10^{5}\\) m).' },
+  { n:   5, gr: '100 km',   obj: 'Kanton',             sym: '🗺',  desc: 'Ein grosser Kanton wie Graubünden erstreckt sich über mehr als 100 km (\\(10^{5}\\) m).' },
   { n:   6, gr: '1000 km',  obj: 'Land',               sym: '🌍', desc: 'Die Schweiz misst Nord-Süd rund 220 km, ein grosses Land wie Frankreich ca. 1000 km (\\(10^{6}\\) m).' },
-  { n:   7, gr: '10 000 km', obj: 'Erde-Durchmesser',  sym: '🌎', desc: 'Der Erddurchmesser beträgt etwa \\(1.3\\cdot 10^{7}\\) m.' },
+  { n:   7, gr: '12 700 km', obj: 'Erde-Durchmesser',  sym: '🌎', desc: 'Der Erddurchmesser beträgt etwa \\(1.3\\cdot 10^{7}\\) m.' },
   { n:   8, gr: '384 000 km', obj: 'Erde-Mond-Abstand', sym: '☾',  desc: 'Der Mond ist rund \\(3.8\\cdot 10^{8}\\) m von der Erde entfernt.' },
   { n:  11, gr: '150 Mio. km', obj: 'Erdbahn',  sym: '☉',  desc: 'Eine astronomische Einheit (Erde-Sonne) misst \\(1.5\\cdot 10^{11}\\) m.' },
-  { n:  13, gr: '6 Mrd. km', obj: 'Pluto-Bahn', sym: '♇', desc: 'Die Plutobahn liegt bei etwa \\(6\\cdot 10^{12}\\) m vom Sonnenzentrum.' },
+  { n:  12, gr: '6 Mrd. km', obj: 'Pluto-Bahn', sym: '♇', desc: 'Die Plutobahn liegt bei etwa \\(6\\cdot 10^{12}\\) m vom Sonnenzentrum.' },
   { n:  16, gr: '4.2 Lichtjahre', obj: 'nächster Stern',     sym: '✦',  desc: 'Proxima Centauri, der nächste Stern, ist \\(4\\cdot 10^{16}\\) m entfernt (4.2 Lichtjahre).' },
   { n:  21, gr: '100 000 Lichtjahre', obj: 'Milchstrasse',       sym: '✶',  desc: 'Die Milchstrasse hat einen Durchmesser von \\(10^{21}\\) m (100 000 Lichtjahre).' },
   { n:  22, gr: '1 Mio. Lichtjahre', obj: 'Nachbargalaxien', sym: '✷', desc: 'Bei \\(10^{22}\\) m (rund eine Million Lichtjahre) blicken wir auf die nächsten Nachbargalaxien; der Radius des beobachtbaren Universums liegt mit rund \\(10^{26}\\) m weit darüber.' },
@@ -1899,26 +1990,26 @@ function drawZoom() {
   ctx.textAlign = 'center';
   ctx.fillText(eintrag.sym, objCx, objCy + 16);
 
-  // Objekt-Bezeichnung darunter
+  // Objekt-Bezeichnung unter dem Kreis (lange Namen liefen sonst über den Rand)
   ctx.fillStyle = '#1a4f8a';
   passendeSchrift(eintrag.obj, 'bold ', 14);
-  ctx.fillText(eintrag.obj, objCx, objCy + 50);
+  ctx.fillText(eintrag.obj, objCx, objCy + 92);
 
   // Grösse darüber
   ctx.fillStyle = '#5a5040';
   passendeSchrift(`Grösse: ${eintrag.gr}`, '', 13);
   ctx.fillText(`Grösse: ${eintrag.gr}`, objCx, objCy - 75);
 
-  // Wissenschaftliche Notation gross oben
+  // Stufe (Zehnerpotenz) gross oben; die genaue Grösse steht bei «Grösse» und im Text
   ctx.fillStyle = '#3a342a';
   ctx.font = 'bold 16px monospace';
   ctx.textAlign = 'center';
-  ctx.fillText(`1 · 10${supExp(n)} m`, objCx, 22);
+  ctx.fillText(`Stufe 10${supExp(n)} m`, objCx, 22);
 
   // Live-Anzeigen
   document.getElementById('leg-zoomObj').textContent = eintrag.obj;
   document.getElementById('leg-zoomGr').textContent = eintrag.gr;
-  document.getElementById('leg-zoomSci').textContent = `1·10${supExp(n)}`;
+  document.getElementById('leg-zoomSci').textContent = `10${supExp(n)} m`;
 
   const erklEl = document.getElementById('erkl-zoom');
   erklEl.innerHTML = eintrag.desc;
@@ -1953,7 +2044,7 @@ function esReset() {
   drawEinschachtel();
 }
 function esSchritt() {
-  if (esHi - esLo < 1e-6) return;
+  if (esS >= 10) return;   // dann ist die Breite unter 0.001
   const m = (esLo + esHi) / 2;
   esM = m;
   if (m * m > esN) esHi = m; else esLo = m;
@@ -1963,9 +2054,13 @@ function esSchritt() {
 function drawEinschachtel() {
   const n = esN, k = Math.floor(Math.sqrt(n)), exakt = Math.sqrt(n);
   const istQuadrat = k * k === n;
+  // m hat nach s Schritten s Nachkommastellen, m² doppelt so viele: ab da ist die Anzeige gerundet
+  const zM = esS <= 4 ? '=' : '≈', zQ = esS <= 2 ? '=' : '≈';
   document.getElementById('lbl-esN').textContent = n;
-  document.getElementById('leg-esLo').textContent = esLo.toFixed(4);
-  document.getElementById('leg-esHi').textContent = esHi.toFixed(4);
+  // Schranken auf 4 Stellen: untere ab-, obere aufrunden, damit die Ungleichung auch gerundet stimmt
+  const loT = (Math.floor(esLo * 1e4) / 1e4).toFixed(4), hiT = (Math.ceil(esHi * 1e4) / 1e4).toFixed(4);
+  document.getElementById('leg-esLo').textContent = loT;
+  document.getElementById('leg-esHi').textContent = hiT;
   document.getElementById('leg-esBr').textContent = (esHi - esLo).toFixed(4);
   document.getElementById('leg-esS').textContent = esS;
 
@@ -1975,14 +2070,14 @@ function drawEinschachtel() {
     ? `\\(\\sqrt{${n}} = ${k}\\)`
     : (esS === 0
         ? `\\(${k} \\leq \\sqrt{${n}} < ${k + 1}\\)`
-        : `\\(${esLo.toFixed(4)} \\leq \\sqrt{${n}} \\leq ${esHi.toFixed(4)}\\)`);
+        : `\\(${loT} \\leq \\sqrt{${n}} \\leq ${hiT}\\)`);
   if (istQuadrat && esS === 0) {
     eEl.innerHTML = `\\(${n}\\) ist selbst eine Quadratzahl: \\(\\sqrt{${n}} = ${k}\\) — die untere Schranke ist bereits exakt, Einschachteln erübrigt sich.`;
   } else if (esS === 0) {
     eEl.innerHTML = `Start: die beiden benachbarten Quadratzahlen. \\(${k}^2 = ${k * k} \\leq ${n} < ${(k + 1) * (k + 1)} = ${k + 1}^2\\).`;
   } else {
     const m2 = esM * esM;
-    eEl.innerHTML = `Test der Mitte: \\(${esM.toFixed(4)}^2 = ${m2.toFixed(4)}\\) ist ${m2 > n ? 'grösser' : 'kleiner'} als \\(${n}\\) — also wird die ${m2 > n ? 'obere' : 'untere'} Schranke nachgezogen. Breite jetzt \\(${(esHi - esLo).toFixed(4)}\\).`;
+    eEl.innerHTML = `Test der Mitte \\(m ${zM} ${esM.toFixed(4)}\\): \\(m^2 ${zQ} ${m2.toFixed(4)}\\) ist ${m2 > n ? 'grösser' : 'kleiner'} als \\(${n}\\) — also wird die ${m2 > n ? 'obere' : 'untere'} Schranke nachgezogen. Breite jetzt ${zM === '=' ? '' : 'rund '}\\(${(esHi - esLo).toFixed(4)}\\).${esS === 10 ? ' Zehn Schritte genügen: Das Intervall ist schmaler als \\(0.001\\).' : ''}`;
   }
   mjTypeset([fEl, eEl]);
 
@@ -2008,7 +2103,7 @@ function drawEinschachtel() {
     ctx.beginPath(); ctx.moveTo(px1(esM * esM), yR - 9); ctx.lineTo(px1(esM * esM), yR + 9); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = '#c8412c'; ctx.font = 'bold 10px JetBrains Mono, monospace';
-    beschriftung(ctx, 'm² = ' + (esM * esM).toFixed(4), px1(esM * esM), yR + 36, { align: 'center', halo: true, bg: '#fff', W, H });
+    beschriftung(ctx, 'm² ' + zQ + ' ' + (esM * esM).toFixed(4), px1(esM * esM), yR + 36, { align: 'center', halo: true, bg: '#fff', W, H });
   }
   ctx.fillStyle = '#b85c00';
   ctx.beginPath(); ctx.arc(px1(n), yR, 5, 0, Math.PI * 2); ctx.fill();
@@ -2039,7 +2134,7 @@ function drawEinschachtel() {
     ctx.setLineDash([]);
     ctx.fillStyle = '#c8412c'; ctx.font = 'bold 10px JetBrains Mono, monospace';
     // Auf der Wurzel-Achse steht m selbst; stösst es links an «Wurzeln», eine Zeile höher
-    const lblM = 'm = ' + esM.toFixed(4);
+    const lblM = 'm ' + zM + ' ' + esM.toFixed(4);
     ctx.textAlign = 'center';
     const halbM = ctx.measureText(lblM).width / 2;
     ctx.font = 'italic 11px JetBrains Mono, monospace';
