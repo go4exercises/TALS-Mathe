@@ -34,7 +34,7 @@ MathJax = {
 
   <div class="block block-def">
     <div class="block-titel">📘 Definition</div>
-    <p>Ein <strong>Dreieck</strong> ist die einfachste geradlinig begrenzte Fläche der Ebene: drei nicht kollineare Eckpunkte \(A, B, C\), verbunden durch drei Seiten \(a = BC,\; b = CA,\; c = AB\), eingefasst von drei Innenwinkeln \(\alpha, \beta, \gamma\). Eine Seite heisst stets nach dem ihr <em>gegenüberliegenden</em> Eckpunkt.</p>
+    <p>Ein <strong>Dreieck</strong> ist die einfachste geradlinig begrenzte Fläche der Ebene: drei Eckpunkte \(A, B, C\), die nicht auf einer Geraden liegen, verbunden durch drei Seiten \(a = BC,\; b = CA,\; c = AB\), eingefasst von drei Innenwinkeln \(\alpha, \beta, \gamma\). Eine Seite heisst stets nach dem ihr <em>gegenüberliegenden</em> Eckpunkt.</p>
   </div>
 
   <p>Standard-Notation (links gegen den Uhrzeigersinn):</p>
@@ -76,17 +76,24 @@ MathJax = {
     </tbody>
   </table>
 
-  <h2>4. Dreieckselemente — die vier merkwürdigen Punkte</h2>
+  <h2>4. Dreieckselemente — die vier besonderen Punkte</h2>
 
   <table class="ftb-tabelle">
     <thead><tr><th>Schnittpunkt</th><th>aus</th><th>besondere Eigenschaft</th></tr></thead>
     <tbody>
-      <tr><td>Höhenschnittpunkt \(H\)</td><td>drei Höhen</td><td>im Innern (spitz), auf \(C\) (rechtwinklig), aussen (stumpf)</td></tr>
+      <tr><td>Höhenschnittpunkt \(H\)</td><td>drei Höhen</td><td>im Innern (spitz), auf der Ecke mit dem rechten Winkel, aussen (stumpf)</td></tr>
       <tr><td>Schwerpunkt \(S\)</td><td>drei Seitenhalbierenden</td><td>teilt jede im Verhältnis \(2:1\) (vom Eckpunkt)</td></tr>
       <tr><td>Umkreismittelpunkt \(M_U\)</td><td>drei Mittelsenkrechten</td><td>gleich weit von allen Eckpunkten</td></tr>
       <tr><td>Inkreismittelpunkt \(M_I\)</td><td>drei Winkelhalbierenden</td><td>gleich weit von allen Seiten</td></tr>
     </tbody>
   </table>
+
+  <p><strong>Rechnen mit den Elementen:</strong></p>
+  <ul style="margin:1mm 0 0 6mm;line-height:1.6">
+    <li>Höhe aus der Fläche: \(h_a = \dfrac{2A}{a}\), ebenso für \(b\) und \(c\).</li>
+    <li>Inkreisradius: \(A = \tfrac{1}{2}\, \rho \cdot U\), also \(\rho = \dfrac{2A}{U}\) (drei Teildreiecke mit Spitze \(M_I\) und Höhe \(\rho\)).</li>
+    <li>Im rechtwinkligen Dreieck ist \(M_U\) die Mitte der Hypotenuse, \(r = \dfrac{c}{2}\) (Satz des Thales).</li>
+  </ul>
 
   <h2>5. Konstruktion und Kongruenz</h2>
 
@@ -103,18 +110,18 @@ MathJax = {
   </table>
 
   <div class="block block-fehler">
-    <div class="block-titel">⚠️ Fehlerquelle: sSW (Winkel gegenüber kleinerer Seite)</div>
-    <p>Hier ist das Dreieck im Allgemeinen <strong>nicht eindeutig</strong>. Je nach Verhältnis \(b \cdot \sin\alpha\) zu \(a\) gibt es null, eine oder zwei Lösungen.</p>
+    <div class="block-titel">⚠️ Fehlerquelle: <span style="text-transform:none">sSW</span> (Winkel gegenüber kleinerer Seite)</div>
+    <p>Hier ist das Dreieck im Allgemeinen <strong>nicht eindeutig</strong>. Ist zum Beispiel \(\alpha\) gegeben und \(a &lt; b\), so gibt es kein, ein oder zwei Dreiecke, je nachdem, ob der Kreis um \(C\) mit Radius \(a\) den Schenkel von \(\alpha\) verfehlt, berührt oder zweimal schneidet.</p>
   </div>
 
   <h2>6. Fläche eines Dreiecks</h2>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Flächenformel</div>
-    <p>\[A = \tfrac{1}{2}\, g \cdot h,\] wobei \(g\) eine beliebige Grundseite und \(h\) die zugehörige Höhe ist (Lot auf \(g\) vom gegenüberliegenden Eckpunkt).</p>
+    <p>\[A = \tfrac{1}{2}\, g \cdot h,\] wobei \(g\) eine beliebige Grundseite und \(h\) die zugehörige Höhe ist (Lot vom gegenüberliegenden Eckpunkt auf die Gerade durch \(g\)).</p>
   </div>
 
-  <p>Für ein gleichseitiges Dreieck mit Seite \(s\): \(A = \dfrac{s^2 \sqrt{3}}{4}\).</p>
+  <p>Für ein gleichseitiges Dreieck mit Seite \(s\): \(h = \dfrac{s}{2}\sqrt{3}\) und \(A = \dfrac{s^2}{4}\sqrt{3}\).</p>
 
   <h2>7. Satzgruppe des Pythagoras</h2>
 
@@ -129,12 +136,14 @@ MathJax = {
     </tbody>
   </table>
 
-  <p>Dabei sind \(p, q\) die Hypotenusenabschnitte (\(p + q = c\)) und \(h\) die Höhe auf der Hypotenuse.</p>
+  <p>Dabei sind \(p, q\) die Hypotenusenabschnitte (\(p + q = c\)) und \(h\) die Höhe auf der Hypotenuse. \(p\) liegt an der Seite \(a\), \(q\) an der Seite \(b\).</p>
+
+  <p><strong>Kehrsatz:</strong> Erfüllen drei Seiten \(a^2 + b^2 = c^2\), so ist das Dreieck rechtwinklig, mit dem rechten Winkel gegenüber \(c\).</p>
 
   <div class="block block-tipp">
     <div class="block-titel">💡 Spezialfälle aus dem Kopf</div>
     <p><strong>30°-60°-90°-Dreieck</strong> (halbes gleichseitiges): Seitenverhältnis \(1 : \sqrt{3} : 2\).<br>
-       <strong>45°-45°-90°-Dreieck</strong> (halbes Quadrat): Seitenverhältnis \(1 : 1 : \sqrt{2}\).<br>
+       <strong>45°-45°-90°-Dreieck</strong> (halbes Quadrat): Seitenverhältnis \(1 : 1 : \sqrt{2}\), Diagonale \(d = s\sqrt{2}\).<br>
        Berühmte ganzzahlige Pythagoras-Tripel: \((3, 4, 5),\; (5, 12, 13),\; (8, 15, 17),\; (7, 24, 25)\).</p>
   </div>
 

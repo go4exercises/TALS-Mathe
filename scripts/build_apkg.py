@@ -261,14 +261,14 @@ g52a_cards = [
     ("Was ist eine <i>Höhe</i> im Dreieck?",
      "Strecke von einer Ecke <b>senkrecht</b> zur gegenüberliegenden Seite (oder deren Verlängerung). Schnittpunkt der drei Höhen: <b>Höhenschnittpunkt H</b>."),
     ("Wo liegt der Höhenschnittpunkt?",
-     "Bei <b>spitzwinkligen</b> Dreiecken im Innern, bei <b>rechtwinkligen</b> auf der Ecke C, bei <b>stumpfwinkligen</b> ausserhalb."),
+     "Bei <b>spitzwinkligen</b> Dreiecken im Innern, bei <b>rechtwinkligen</b> auf der Ecke mit dem rechten Winkel, bei <b>stumpfwinkligen</b> ausserhalb."),
     ("Was ist eine <i>Seitenhalbierende</i>?",
      "Strecke von einer Ecke zum <b>Mittelpunkt</b> der gegenüberliegenden Seite. Schnittpunkt: <b>Schwerpunkt S</b>, teilt jede im Verhältnis <b>2 : 1</b> vom Eckpunkt."),
     ("Was ist eine <i>Mittelsenkrechte</i>?",
      "Gerade, die <b>senkrecht</b> durch den <b>Mittelpunkt einer Seite</b> verläuft. Schnittpunkt: <b>Umkreismittelpunkt M<sub>U</sub></b> — gleich weit von allen Eckpunkten."),
     ("Was ist eine <i>Winkelhalbierende</i>?",
      "Strahl, der einen Innenwinkel in <b>zwei gleiche Teile</b> teilt. Schnittpunkt: <b>Inkreismittelpunkt M<sub>I</sub></b> — gleich weit von allen Seiten."),
-    ("Vier merkwürdige Punkte — Übersicht",
+    ("Welche Linien im Dreieck schneiden sich in welchem besonderen Punkt?",
      "<b>Höhen</b> → H<br><b>Seitenhalbierende</b> → S (2:1)<br><b>Mittelsenkrechte</b> → M<sub>U</sub> (Umkreis)<br><b>Winkelhalbierende</b> → M<sub>I</sub> (Inkreis)"),
 
     # Konstruktion und Kongruenz
@@ -281,7 +281,7 @@ g52a_cards = [
     ("Kongruenzsatz <b>WSW</b>",
      "Eine Seite und die beiden <b>anliegenden</b> Winkel. Eindeutig, solange α + β &lt; 180°."),
     ("Kongruenzsatz <b>SsW</b>",
-     "Zwei Seiten und der Winkel <b>gegenüber der grösseren</b> Seite (Grossbuchstabe S — kleines s). Eindeutig."),
+     "Zwei Seiten und der Winkel <b>gegenüber der grösseren</b> Seite. Das grosse S steht für die grössere Seite, das kleine s für die kleinere. Eindeutig."),
     ("Achtung: <b>sSW</b> — Winkel gegenüber kleinerer Seite",
      "Im Allgemeinen <b>nicht eindeutig</b>. Es gibt 0, 1 oder 2 Lösungen je nach Verhältnis von b·sin(α) zu a."),
     ("Was ist die <i>Dreiecksungleichung</i>?",
@@ -312,6 +312,14 @@ g52a_cards = [
      "<b>1 : 1 : √2</b>. Entsteht beim Halbieren eines Quadrats entlang der Diagonale."),
     ("Drei bekannte pythagoreische Tripel",
      "<b>(3, 4, 5)</b>, <b>(5, 12, 13)</b>, <b>(8, 15, 17)</b>. Vielfache (z.B. 6, 8, 10) sind ebenfalls Tripel."),
+
+    # Rechnen mit den Dreieckselementen
+    ("Inkreisradius ρ eines Dreiecks",
+     "ρ = <b>2A / U</b>. Grund: Die Strecken von M<sub>I</sub> zu den Ecken zerlegen das Dreieck in drei Teildreiecke mit der Höhe ρ, also A = ½ · ρ · U."),
+    ("Wo liegt der Umkreismittelpunkt im rechtwinkligen Dreieck?",
+     "In der <b>Mitte der Hypotenuse</b> (Satz des Thales). Der Umkreisradius ist <b>r = c / 2</b>."),
+    ("Höhe h<sub>a</sub> aus Fläche A und Seite a",
+     "h<sub>a</sub> = <b>2A / a</b>. Jede Seite kann Grundseite sein."),
 ]
 
 
@@ -323,7 +331,7 @@ g52b_cards = [
     ("Innenwinkelsumme im n-Eck",
      "σ_n = <b>(n − 2) · 180°</b>. Folgt aus der Zerlegung in n−2 Dreiecke, ausgehend von einem Eckpunkt."),
     ("Anzahl Diagonalen im n-Eck",
-     "<b>n · (n − 3) / 2</b>. Im Achteck: 8·5/2 = 20 Diagonalen."),
+     "<b>n · (n − 3) / 2</b>. Von jeder Ecke gehen n − 3 Diagonalen aus, jede wird doppelt gezählt. Im Achteck: 8 · 5 / 2 = 20 Diagonalen."),
 
     # Hierarchie
     ("Vierecks-Hierarchie",
@@ -375,7 +383,7 @@ g52b_cards = [
     ("Was ist ein <i>Tangentenviereck</i>?",
      "Ein Viereck, in das ein <b>Inkreis</b> passt (berührt alle vier Seiten von innen)."),
     ("Charakterisierung Tangentenviereck",
-     "<b>a + c = b + d</b> — Summen gegenüberliegender Seiten sind gleich."),
+     "<b>a + c = b + d</b> — Summen gegenüberliegender Seiten sind gleich. Grund: Von jeder Ecke aus sind die beiden Abschnitte bis zu den Berührungspunkten gleich lang."),
     ("Welche Vierecke sind immer Sehnenvierecke?",
      "<b>Rechteck</b> und <b>Quadrat</b>. Auch <b>gleichschenkliges Trapez</b>."),
     ("Welche Vierecke sind immer Tangentenvierecke?",
@@ -396,10 +404,14 @@ g52b_cards = [
      "Mit Umkreisradius R: <b>s = R</b>, <b>r = R√3/2</b>. Zentriwinkel 60°, Innenwinkel 120°. Zerlegt in 6 gleichseitige Dreiecke."),
     ("Regelmässiges Dreieck (gleichseitig) — exakte Werte",
      "Mit Umkreisradius R: <b>s = R√3</b>, <b>r = R/2</b>. Zentriwinkel 120°, Innenwinkel 60°."),
-    ("Regelmässiges Quadrat — exakte Werte",
+    ("Quadrat — exakte Werte",
      "Mit Umkreisradius R: <b>s = R√2</b>, <b>r = R√2/2</b>. Zentriwinkel 90°, Innenwinkel 90°."),
     ("Fläche regelmässiges n-Eck",
      "A = <b>½ · n · s · r</b> = ½ · U · r. Halber Umfang mal Apothem."),
+
+    # Fehlende Höhe
+    ("Höhe im gleichschenkligen Trapez aus a, c und dem Schenkel b",
+     "Die lange Seite steht auf jeder Seite um <b>x = (a − c) / 2</b> vor. Dann Pythagoras: <b>h = √(b² − x²)</b>. Beispiel: a = 22, c = 12, b = 13 gibt x = 5 und h = 12."),
 ]
 
 
