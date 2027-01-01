@@ -278,6 +278,11 @@ MathJax = {
   background: var(--gruen-hell);
   border-color: var(--gruen-rand);
 }
+.anim .schritte {
+  display: flex; justify-content: space-between;
+  margin-top: 3px; font-size: 0.74rem; color: var(--tinte-2);
+}
+.anim .schritte span.akt { color: var(--blau); font-weight: 600; }
 .anim .erklaerung {
   background: var(--papier-2);
   border-left: 3px solid var(--blau);
@@ -356,7 +361,7 @@ MathJax = {
   <div class="pt-untertitel">RLP 5.2 · Teil 3 von 4</div>
 </div>
 
-<p class="lead">Der <strong>Kreis</strong> ist die Menge aller Punkte mit gleichem Abstand zu einem Mittelpunkt — die rundeste aller Figuren. Auf dieser Seite stehen Radius, Durchmesser, Umfang und Fläche im Mittelpunkt, dazu die Kreisteile: <strong>Sehne, Sekante, Tangente, Passante</strong>, sowie <strong>Kreisring</strong>, <strong>Kreissektor</strong> (Kreisausschnitt) und <strong>Kreissegment</strong> (Kreisabschnitt).</p>
+<p class="lead">Der <strong>Kreis</strong> ist die Menge aller Punkte der Ebene mit gleichem Abstand zu einem Mittelpunkt. Auf dieser Seite geht es um Radius, Durchmesser, Umfang und Fläche, um die Linien am Kreis (<strong>Sehne, Sekante, Tangente, Passante</strong>) und um die Kreisteile: <strong>Kreisring</strong>, <strong>Kreissektor</strong> (Kreisausschnitt) und <strong>Kreissegment</strong> (Kreisabschnitt).</p>
 
 <div class="rlp-kompetenzen">
   <div class="rlp-titel">📋 Kompetenzen nach RLP 2030 — Teilgebiet 5.2</div>
@@ -374,11 +379,12 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann den Kreis und seine Linien (Radius, Durchmesser, Sehne, Sekante, Tangente) definieren und unterscheiden.</li>
+      <li>Ich kann den Kreis und seine Linien (Radius, Durchmesser, Sehne, Sekante, Tangente, Passante) definieren und unterscheiden.</li>
+      <li>Ich kann eine Sehne, ihren Abstand vom Mittelpunkt und einen Tangentenabschnitt mit dem Satz des Pythagoras berechnen.</li>
       <li>Ich kann erklären, warum \(\pi\) als Verhältnis von Umfang zu Durchmesser konstant ist.</li>
-      <li>Ich kann Umfang und Fläche des Kreises berechnen.</li>
-      <li>Ich kann Kreisteile (Sektor, Segment, Ring, Bogen) berechnen.</li>
-      <li>Ich kann die Flächenformel über die Sektoren-Umordnung zum Rechteck begründen.</li>
+      <li>Ich kann Umfang und Fläche des Kreises berechnen und die Flächenformel über die Umordnung der Sektoren zum Rechteck begründen.</li>
+      <li>Ich kann Bogen, Sektor, Segment und Kreisring berechnen, auch rückwärts aus einer Fläche oder einem Bogen.</li>
+      <li>Ich kann Umfang und Fläche von Figuren aus Kreisteilen und Vielecken berechnen, auch mit einer Variablen statt Zahlen.</li>
     </ul>
   </div>
 </details>
@@ -395,7 +401,7 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — der Kreis und seine Konstante π</h2>
 
-<p>Der Kreis ist allgegenwärtig: Räder, Zifferblätter, Pizzaränder, Brunnenränder, Logos. Mathematisch ist er <em>die</em> Figur mit perfekter Symmetrie — jede Drehung um den Mittelpunkt führt ihn in sich selbst über. Diese Symmetrie erklärt, warum so viele Naturphänomene Kreisform haben: Wassertropfen, Planetenbahnen, Atomorbitale.</p>
+<p>Der Kreis ist allgegenwärtig: Räder, Zifferblätter, Pizzaränder, Brunnenränder, Logos. Mathematisch ist er <em>die</em> Figur mit perfekter Symmetrie — jede Drehung um den Mittelpunkt führt ihn in sich selbst über. Kreise oder beinahe Kreise kommen auch in der Natur vor: Wasserwellen um einen hineingeworfenen Stein, Jahrringe, der Umriss des Vollmonds.</p>
 
 <p>Aus mathematischer Sicht ist der Kreis aber überraschend <em>schwierig</em>: Seine Umfang- und Flächenformeln enthalten die Konstante \(\pi\), eine irrationale Zahl, die sich nicht exakt als Bruch oder mit endlich vielen Dezimalstellen darstellen lässt. Schon Archimedes (3. Jh. v. Chr.) bestimmte \(\pi\) durch einbeschriebene und umschriebene Vielecke — ein Verfahren, das die Animation 2 unten interaktiv nachvollzieht.</p>
 
@@ -444,7 +450,7 @@ MathJax = {
   <div class="pb-cap">Pizza-Radius \(r = 15\,\text{cm}\) (Durchmesser 30 cm). Der Sektorwinkel ist einfach 360° geteilt durch die Anzahl Stücke. Die Bogenlänge ist der Anteil des Umfangs, der zu einem Stück gehört.</div>
 </div>
 
-<p>Was du beobachtest: Je <em>mehr</em> Stücke, desto <em>kleiner</em> der Sektorwinkel und desto <em>kürzer</em> der Bogen. <strong>Wie gross ist die Fläche eines Stücks?</strong> Diese Frage bleibt vorerst offen — sie führt direkt auf die Kreisflächen-Formel \(A = \pi r^2\), die im Kapitel über Pi und Umfang behandelt wird. Und damit auf die berühmteste Konstante der Geometrie.</p>
+<p>Was du beobachtest: Je <em>mehr</em> Stücke, desto <em>kleiner</em> der Sektorwinkel und desto <em>kürzer</em> der Bogen. <strong>Wie gross ist die Fläche eines Stücks?</strong> Diese Frage bleibt vorerst offen — sie führt direkt auf die Kreisflächen-Formel \(A = \pi r^2\), die im Abschnitt über Umfang und Fläche hergeleitet wird. Und damit auf die berühmteste Konstante der Geometrie.</p>
 
 
 <!-- ══ 3. DEFINITION ══ -->
@@ -556,6 +562,59 @@ MathJax = {
 </div>
 
 
+<h3 id="sehne-tangente">Sehne und Tangente berechnen</h3>
+
+<p>An Sehne und Tangente entsteht je ein rechtwinkliges Dreieck. Darum hilft in beiden Fällen der Satz des Pythagoras <a class="quer" href="g5-2a-dreiecke.html">↩ 5.2a</a>:</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0">
+    <svg viewBox="0 0 220 178" role="img" aria-label="Kreis mit Sehne s, Abstand a vom Mittelpunkt M und Radius r zum Ende der Sehne" style="background:#fff;border:1px solid var(--linie);border-radius:8px;width:100%;max-width:320px">
+      <circle cx="110" cy="88" r="75" fill="none" stroke="#1c1a17" stroke-width="1.8"/>
+      <line x1="43.8" y1="123.3" x2="176.2" y2="123.3" stroke="#1a4f8a" stroke-width="2.4"/>
+      <line x1="110" y1="88" x2="110" y2="123.3" stroke="#b85c00" stroke-width="2"/>
+      <line x1="110" y1="88" x2="176.2" y2="123.3" stroke="#1c1a17" stroke-width="1.8"/>
+      <polyline points="119,123.3 119,114.3 110,114.3" fill="none" stroke="#1f6b3a" stroke-width="1.4"/>
+      <circle cx="110" cy="88" r="2.6" fill="#1c1a17"/>
+      <text x="106" y="81" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">M</text>
+      <text x="103" y="110" font-size="12" fill="#b85c00" text-anchor="end" font-family="JetBrains Mono">a</text>
+      <text x="150" y="100" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">r</text>
+      <text x="144" y="138.3" font-size="12" fill="#1a4f8a" text-anchor="middle" font-family="JetBrains Mono">s/2</text>
+      <text x="76" y="138.3" font-size="12" fill="#1a4f8a" text-anchor="middle" font-family="JetBrains Mono">s/2</text>
+    </svg>
+    <svg viewBox="0 0 220 178" role="img" aria-label="Kreis mit Mittelpunkt M, Punkt P ausserhalb, Tangente von P zum Berührungspunkt B und Radius MB" style="background:#fff;border:1px solid var(--linie);border-radius:8px;width:100%;max-width:320px">
+      <circle cx="74" cy="88" r="65" fill="none" stroke="#1c1a17" stroke-width="1.8"/>
+      <line x1="74" y1="88" x2="171" y2="88" stroke="#1c1a17" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <line x1="74" y1="88" x2="117.6" y2="39.8" stroke="#b85c00" stroke-width="2"/>
+      <line x1="101.2" y1="25" x2="190.3" y2="105.4" stroke="#1a4f8a" stroke-width="1.4"/>
+      <line x1="117.6" y1="39.8" x2="171" y2="88" stroke="#1a4f8a" stroke-width="2.6"/>
+      <polyline points="111.5,46.4 118.2,52.5 124.2,45.8" fill="none" stroke="#1f6b3a" stroke-width="1.4"/>
+      <circle cx="74" cy="88" r="2.6" fill="#1c1a17"/>
+      <circle cx="117.6" cy="39.8" r="2.6" fill="#1c1a17"/>
+      <circle cx="171" cy="88" r="2.6" fill="#1c1a17"/>
+      <text x="69" y="103" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">M</text>
+      <text x="173" y="104" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">P</text>
+      <text x="119.6" y="30.8" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">B</text>
+      <text x="88" y="63" font-size="12" fill="#b85c00" text-anchor="end" font-family="JetBrains Mono">r</text>
+      <text x="154.3" y="57.9" font-size="12" fill="#1a4f8a" text-anchor="middle" font-family="JetBrains Mono">t</text>
+    </svg>
+  </div>
+
+<div class="block block-merksatz">
+  <div class="block-titel">⭐ Zwei rechtwinklige Dreiecke am Kreis</div>
+  <p><strong>Sehne:</strong> Das Lot von \(M\) auf die Sehne halbiert sie, denn \(M\) und die zwei Endpunkte bilden ein gleichschenkliges Dreieck. Die Länge \(a\) des Lots ist der Abstand der Sehne von \(M\).</p>
+  <p>\[a^2 + \left(\tfrac{s}{2}\right)^2 = r^2\]</p>
+  <p><strong>Tangente:</strong> Von einem Punkt \(P\) ausserhalb berührt die Tangente den Kreis in \(B\). Der Radius \(MB\) steht senkrecht auf ihr. Für den Tangentenabschnitt \(t = \overline{PB}\) gilt:</p>
+  <p>\[t^2 + r^2 = \overline{MP}^{\,2}\]</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Sehne und Tangentenabschnitt</div>
+  <p><strong>a)</strong> In einem Kreis mit \(r = 8.5\,\text{cm}\) hat eine Sehne von \(M\) den Abstand \(a = 4\,\text{cm}\). Wie lang ist sie?</p>
+  <p>\[\tfrac{s}{2} = \sqrt{8.5^2 - 4^2} = \sqrt{56.25} = 7.5\]</p>
+  <p>Die Sehne ist \(s = 2 \cdot 7.5 = \mathbf{15\,\text{cm}}\) lang. Kontrolle: Sie ist kürzer als der Durchmesser \(17\,\text{cm}\). ✓</p>
+  <p><strong>b)</strong> Der Punkt \(P\) ist \(9.7\,\text{cm}\) vom Mittelpunkt eines Kreises mit \(r = 6.5\,\text{cm}\) entfernt. Wie lang ist der Tangentenabschnitt?</p>
+  <p>\[t = \sqrt{9.7^2 - 6.5^2} = \sqrt{51.84} = \mathbf{7.2\,\text{cm}}\]</p>
+</div>
+
 <!-- ══ 5. PI ══ -->
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Linien am Kreis</summary>
@@ -567,7 +626,7 @@ MathJax = {
 
 <h2 id="typen">Pi — die Kreiszahl</h2>
 
-<p>Bevor wir Pi formal definieren, schauen wir mit dem Archimedes-Verfahren in die Konstante hinein: Schreibe in einen Kreis ein regelmässiges n-Eck ein und ebenfalls eines um den Kreis herum. Der Kreisumfang \(U = \pi \cdot d\) liegt zwischen den beiden Vieleck-Umfängen \(u_n < \pi d < U_n\). Je grösser \(n\), desto enger der „Sandwich" — verschiebe den Schieber von 3 bis 100.</p>
+<p>Bevor wir Pi formal definieren, schauen wir mit dem Archimedes-Verfahren in die Konstante hinein: Schreibe in einen Kreis ein regelmässiges n-Eck ein und ebenfalls eines um den Kreis herum. Der Kreisumfang \(U\) liegt zwischen den beiden Vieleck-Umfängen: \(u_n < U < U_n\). Teilt man alle drei durch den Durchmesser \(d\), ist das Verhältnis \(U : d\) eingeklemmt. Diese Zahl heisst \(\pi\). Je grösser \(n\), desto enger der „Sandwich" — verschiebe den Schieber von 3 bis 100.</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -629,7 +688,7 @@ MathJax = {
   </div>
 </div>
 
-<p>Beobachte: das Verhältnis von Umfang zu Durchmesser läuft bei jedem Kreis gegen dieselbe Konstante. Wir nennen sie \(\pi\).</p>
+<p>Die Schranken \(u_n : d\) und \(U_n : d\) hängen nur von \(n\) ab, nicht von der Grösse des Kreises. Darum ist das Verhältnis von Umfang zu Durchmesser bei jedem Kreis dieselbe Zahl. Dazu passt: Alle Kreise sind zueinander ähnlich.</p>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Definition von Pi</div>
@@ -642,7 +701,7 @@ MathJax = {
   <p>Für \(n = 6\) (stelle die Animation oben darauf ein):</p>
   <p>Einbeschriebenes Sechseck: Die Seitenlänge gleicht dem Radius (\(s = r\), siehe g5-2b). Umfang: \(u_6 = 6r = 3d\).</p>
   <p>Umschriebenes Sechseck: Mit dem 30°-60°-90°-Dreieck (halbes gleichseitiges Dreieck) ergibt sich \(S = \tfrac{d}{\sqrt{3}}\), Umfang: \(U_6 = 6S = \tfrac{6d}{\sqrt{3}} \approx 3.4641\,d\).</p>
-  <p>Daraus folgt sofort: \(3 < \pi < 3.4641\). Schon mit \(n = 96\) konnte Archimedes \(\pi\) zwischen \(3.1408\) und \(3.1429\) einklemmen — eine Genauigkeit von rund 0.02 %.</p>
+  <p>Daraus folgt sofort: \(3 < \pi < 3.4641\). Schon mit \(n = 96\) konnte Archimedes \(\pi\) zwischen \(3.1408\) und \(3.1429\) einklemmen. Beide Schranken weichen um weniger als 0.05 % von \(\pi\) ab.</p>
 </div>
 
 <p>Heute wird \(\pi\) per Computer auf astronomische Genauigkeit berechnet. Die offizielle Bestmarke (Stand 2025) liegt bei <strong>300 Billionen Stellen</strong> (\(3 \cdot 10^{14}\) Stellen, Schweizer Zählweise: 1 Billion = \(10^{12}\)), berechnet 2025 durch Kioxia und Linus Media Group über 226 Tage Rechenzeit (<a href="https://www.guinnessworldrecords.com/world-records/66179-most-accurate-value-of-pi" target="_blank" rel="noopener">Guinness-Eintrag</a>).</p>
@@ -663,7 +722,7 @@ MathJax = {
 
 <h3 id="umfang-anim">Umfang — vom Kreis zur Geraden</h3>
 
-<p>Stell dir vor, du rollst den Kreis ab. Wie lang ist die Strecke nach einer vollen Umdrehung? Im Bild siehst du: etwa <strong>3.14 Durchmesser</strong> — also genau \(\pi \cdot d\).</p>
+<p>Stell dir vor, du rollst den Kreis ab. Wie lang ist die Strecke nach einer vollen Umdrehung? Im Bild siehst du: <strong>etwas mehr als 3 Durchmesser</strong>. Genau sind es \(\pi \cdot d\).</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -873,7 +932,7 @@ MathJax = {
 
 <h3 id="ring-aufrollen">Warum \(A = 2\pi r_m \cdot b\) gilt — den Ring aufrollen</h3>
 
-<p>Dass beide Formeln denselben Wert liefern, lässt sich nicht nur nachrechnen, sondern auch <em>sehen</em>. Schneide den Ring längs eines Radius auf und rolle ihn gerade: der innere Rand wird zur Strecke \(2\pi r\), der äussere zur Strecke \(2\pi R\), und der Abstand zwischen beiden bleibt die Ringbreite \(b\). Aus dem Ring wird ein <strong>Trapez</strong> <a class="quer" href="g5-2b-vierecke.html#scherung">↩ 5.2b</a>.</p>
+<p>Dass beide Formeln denselben Wert liefern, lässt sich nicht nur nachrechnen, sondern auch <em>sehen</em>. Schneide den Ring längs eines Radius auf und rolle ihn gerade: der innere Rand wird zur Strecke \(2\pi r\), der äussere zur Strecke \(2\pi R\), und der Abstand zwischen beiden bleibt die Ringbreite \(b\). Die Fläche ändert sich nicht: Denkt man sich den Ring aus vielen hauchdünnen Ringen zusammengesetzt, so behält jeder seine Länge und seine Breite. Aus dem Ring wird ein <strong>Trapez</strong> <a class="quer" href="g5-2b-vierecke.html#scherung">↩ 5.2b</a>.</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -964,7 +1023,7 @@ MathJax = {
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Kreisring — Fläche</div>
   <p>\[A = R^2 \pi - r^2 \pi = (R - r)(R + r)\,\pi = 2\pi r_m \cdot b\]</p>
-  <p>Die letzte Form ist besonders elegant: <strong>mittlerer Umfang mal Breite</strong>. Sie zeigt, dass die Ringfläche näherungsweise gleich der Fläche eines „aufgeschnittenen und gerade gelegten" Streifens der Länge \(2\pi r_m\) und Breite \(b\) ist.</p>
+  <p>Die letzte Form lautet in Worten: <strong>mittlerer Umfang mal Breite</strong>. Die Ringfläche ist genau so gross wie ein Rechteck mit der Länge \(2\pi r_m\) und der Breite \(b\). Das gilt für jeden Kreisring, nicht nur für schmale.</p>
 </div>
 
 
@@ -1057,7 +1116,15 @@ MathJax = {
   <div class="block-titel">⭐ Kreisbogen und Kreissektor</div>
   <p>\[b = \frac{2\pi r \cdot \varphi}{360°} = \frac{r \pi \varphi}{180°}\]</p>
   <p>\[A_{SK} = \frac{r^2 \pi \varphi}{360°} \quad\text{oder}\quad A_{SK} = \frac{1}{2}\, b \cdot r\]</p>
-  <p>Die Formel \(A_{SK} = \tfrac{1}{2}\,b \cdot r\) ist die Verallgemeinerung der Dreiecksflächenformel auf den Sektor: „halbe Grundseite mal Höhe", wobei \(b\) die (gekrümmte) „Grundseite" und \(r\) die „Höhe" ist.</p>
+  <p>Die Formel \(A_{SK} = \tfrac{1}{2}\,b \cdot r\) ist gleich gebaut wie die Flächenformel des Dreiecks: „halbe Grundseite mal Höhe", wobei \(b\) die (gekrümmte) „Grundseite" und \(r\) die „Höhe" ist.</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — vom Sektor zurück zum Winkel</div>
+  <p>Ein Sektor mit \(r = 9\,\text{cm}\) hat den Bogen \(b = 6\pi\,\text{cm}\). Wie gross sind Zentriwinkel und Fläche?</p>
+  <p>Der ganze Umfang ist \(2\pi \cdot 9 = 18\pi\,\text{cm}\). Der Bogen ist davon der Anteil</p>
+  <p>\[\frac{6\pi}{18\pi} = \frac{1}{3}\]</p>
+  <p>Also ist \(\varphi = \tfrac{1}{3} \cdot 360° = \mathbf{120°}\), und die Fläche ist ein Drittel der Kreisfläche: \(A_{SK} = \tfrac{1}{3} \cdot 81\pi = \mathbf{27\pi\,\text{cm}^2}\). Probe: \(\tfrac{1}{2}\,b \cdot r = \tfrac{1}{2} \cdot 6\pi \cdot 9 = 27\pi\) ✓</p>
 </div>
 
 <p>Damit ist die offene Frage aus dem <a class="quer" href="#einstieg">↩ Einstieg</a> beantwortet: Ein Pizzastück ist ein Kreissektor. Bei 8 Stücken ist \(\varphi = 45°\), also \(A_{SK} = \dfrac{15^2 \cdot \pi \cdot 45°}{360°} = \dfrac{225\pi}{8} \approx 88.36\,\text{cm}^2\) — gleich viel liefert \(\tfrac{1}{2}\,b \cdot r\) mit der Bogenlänge \(b = \tfrac{15\pi}{4} \approx 11.78\,\text{cm}\) aus dem Einstieg.</p>
@@ -1065,7 +1132,7 @@ MathJax = {
 
 <h3 id="kreissegment-h3">Kreissegment</h3>
 
-<p>Teilen wir einen Kreis mit einem geraden Schnitt (einer Sehne) in zwei Teile, entsteht ein <strong>Kreisabschnitt</strong> oder <strong>Kreissegment</strong>. Es ist der Bereich zwischen Sehne und Kreisbogen. Erkunde zuerst: verschiebe \(\varphi\) und blende das Dreieck ein/aus. Die Segmentfläche ist anschaulich der „Mondsichel-Rest", wenn man vom Sektor das Dreieck zwischen den beiden Schenkeln abzieht.</p>
+<p>Teilen wir einen Kreis mit einem geraden Schnitt (einer Sehne) in zwei Teile, entsteht ein <strong>Kreisabschnitt</strong> oder <strong>Kreissegment</strong>. Es ist der Bereich zwischen Sehne und Kreisbogen. Erkunde zuerst: verschiebe \(\varphi\) und blende das Dreieck ein/aus. Ist \(\varphi\) kleiner als 180°, bleibt das Segment übrig, wenn man vom Sektor das Dreieck aus den zwei Radien und der Sehne abzieht.</p>
 
 <div class="anim">
   <div class="widget-titelzeile">
@@ -1073,7 +1140,7 @@ MathJax = {
         <div class="anim-hinweis links">
           <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
           <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-            <div class="ah-text">Schalte das Dreieck dazu und ziehe \(\varphi\) langsam von klein nach gross. Beobachte, aus welchen zwei Teilen sich das Segment zusammensetzt — und was bei \(\varphi = 180°\) passiert.</div>
+            <div class="ah-text">Schalte das Dreieck dazu und ziehe \(\varphi\) langsam von klein nach gross. Beobachte, aus welchen zwei Teilen der Sektor besteht — und was bei \(\varphi = 180°\) passiert.</div>
           </div>
         </div>
         <div class="anim-hinweis rechts">
@@ -1124,7 +1191,7 @@ MathJax = {
         <div class="legende-zeile"><span class="lab">\(r\)</span><span class="val" id="leg-segR">3.0</span></div>
         <div class="legende-zeile"><span class="lab">\(\varphi\)</span><span class="val" id="leg-segPhi">70°</span></div>
         <div class="legende-zeile"><span class="lab">Sehne \(s\)</span><span class="val" id="leg-segS">3.441</span></div>
-        <div class="legende-zeile"><span class="lab">Höhe \(h\)</span><span class="val" id="leg-segH">0.542</span></div>
+        <div class="legende-zeile"><span class="lab">Höhe \(h\)</span><span class="val" id="leg-segH">0.543</span></div>
         <div class="legende-zeile"><span class="lab">Sektorfläche</span><span class="val" id="leg-segASek">5.50</span></div>
         <div class="legende-zeile"><span class="lab">Dreieckfläche</span><span class="val" id="leg-segADre">4.23</span></div>
         <div class="legende-zeile"><span class="lab">\(A_{SG}\)</span><span class="val" id="leg-segA">1.27</span></div>
@@ -1154,14 +1221,76 @@ MathJax = {
   <div class="block-titel">⭐ Kreissegment — Fläche</div>
   <p>Die Segmentfläche ergibt sich als Differenz Sektor minus Dreieck:</p>
   <p>\[A_{SG} = A_{Sektor} - A_{Dreieck} = \frac{r^2 \pi \varphi}{360°} - \frac{s \cdot (r - h)}{2}\]</p>
-  <p>Dabei gilt zwischen \(s\), \(h\), \(r\) und \(\varphi\) der Pythagoras-Zusammenhang \(\left(\tfrac{s}{2}\right)^2 + (r - h)^2 = r^2\) sowie \(s = 2r \sin(\varphi/2)\) und \(h = r - r\cos(\varphi/2) = r(1 - \cos(\varphi/2))\).</p>
+  <p>\(r - h\) ist der Abstand der Sehne von \(M\). Darum gilt wieder Pythagoras: \(\left(\tfrac{s}{2}\right)^2 + (r - h)^2 = r^2\).</p>
+  <p>Für 60°, 90° und 120° genügen die speziellen Dreiecke <a class="quer" href="g5-2a-dreiecke.html">↩ 5.2a</a>. Für andere Winkel braucht es Sinus und Cosinus <a class="quer" href="g5-3-trigonometrische-berechnungen.html">↗ 5.3</a>: \(s = 2r \sin(\varphi/2)\) und \(h = r(1 - \cos(\varphi/2))\).</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Segment ohne Winkelfunktionen</div>
+  <p>Gesucht ist die Fläche des Segments mit \(r = 12\,\text{cm}\) und \(\varphi = 120°\).</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0">
+    <svg viewBox="0 0 240 150" role="img" aria-label="Sektor mit Zentriwinkel 120 Grad und Radius 12 cm: das Dreieck oben, das Segment unten, Abstand der Sehne 6 cm" style="background:#fff;border:1px solid var(--linie);border-radius:8px;width:100%;max-width:320px">
+      <path d="M 23 82 A 112 112 0 0 0 217 82 Z" fill="#dce7f5" stroke="#1a4f8a" stroke-width="2.2"/>
+      <line x1="120" y1="26" x2="23" y2="82" stroke="#1c1a17" stroke-width="1.8"/>
+      <line x1="120" y1="26" x2="217" y2="82" stroke="#1c1a17" stroke-width="1.8"/>
+      <line x1="120" y1="26" x2="120" y2="82" stroke="#b85c00" stroke-width="1.8" stroke-dasharray="4,3"/>
+      <polyline points="129,82 129,73 120,73" fill="none" stroke="#1f6b3a" stroke-width="1.4"/>
+      <path d="M 102.7 36 A 20 20 0 0 0 120 46" fill="none" stroke="#1f6b3a" stroke-width="1.4"/>
+      <circle cx="120" cy="26" r="2.6" fill="#1c1a17"/>
+      <text x="120" y="18" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">M</text>
+      <text x="98" y="60" font-size="12" fill="#1f6b3a" text-anchor="middle" font-family="JetBrains Mono">60°</text>
+      <text x="182" y="48" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">12 cm</text>
+      <text x="126" y="64" font-size="12" fill="#b85c00" text-anchor="start" font-family="JetBrains Mono">6 cm</text>
+      <text x="120" y="110" font-size="12" fill="#1a4f8a" text-anchor="middle" font-family="JetBrains Mono">Segment</text>
+    </svg>
+  </div>
+  <p><strong>Sektor:</strong> Der Anteil ist \(\tfrac{120°}{360°} = \tfrac{1}{3}\), also \(A_{SK} = \tfrac{1}{3} \cdot 144\pi = 48\pi\).</p>
+  <p><strong>Dreieck:</strong> Das Lot von \(M\) halbiert den Winkel. Es entstehen zwei halbe gleichseitige Dreiecke mit der Hypotenuse 12 cm. Der Abstand der Sehne ist \(6\,\text{cm}\), die halbe Sehne \(6\sqrt{3}\,\text{cm}\).</p>
+  <p>\[A_{Dreieck} = 6 \cdot 6\sqrt{3} = 36\sqrt{3}\]</p>
+  <p><strong>Segment:</strong></p>
+  <p>\[A_{SG} = 48\pi - 36\sqrt{3} \approx \mathbf{88.44\,\text{cm}^2}\]</p>
+</div>
+
+
+<h3 id="zusammengesetzte-figuren">Zusammengesetzte Figuren</h3>
+
+<p>Viele Figuren bestehen aus Kreisteilen und Vielecken. So gehst du vor:</p>
+<ol style="margin:5px 0 14px 20px">
+  <li><strong>Mittelpunkte und Radien einzeichnen.</strong> Daraus siehst du, welche Strecken gleich lang sind.</li>
+  <li><strong>Zerlegen</strong> in Teile, deren Fläche du kennst: addieren, was dazugehört, abziehen, was fehlt.</li>
+  <li><strong>Alle Längen durch eine Grösse ausdrücken</strong>, zum Beispiel durch \(r\). Fehlt eine Länge, hilft oft Pythagoras.</li>
+  <li><strong>Zusammenfassen und ausklammern.</strong> Ohne Rechner bleibt \(\pi\) stehen.</li>
+</ol>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — Türblatt mit Rundbogen</div>
+  <p>Ein Türblatt besteht unten aus einem Quadrat mit der Seite \(2r\), oben aus einem Halbkreis mit dem Radius \(r\). Um den Mittelpunkt des Halbkreises ist ein rundes Loch mit dem Radius \(\tfrac{r}{2}\) für ein Fenster ausgeschnitten. Drücke die Holzfläche und den äusseren Umfang durch \(r\) aus.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0">
+    <svg viewBox="0 0 216 184" role="img" aria-label="Türblatt: Quadrat mit Seite 2r, darüber ein Halbkreis mit Radius r, darin ein rundes Fenster mit Radius r/2" style="background:#fff;border:1px solid var(--linie);border-radius:8px;width:100%;max-width:320px">
+      <path d="M 72 162 L 72 90 A 36 36 0 0 1 144 90 L 144 162 Z" fill="#dce7f5" stroke="#1a4f8a" stroke-width="2.2"/>
+      <line x1="72" y1="90" x2="144" y2="90" stroke="#5a5040" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <circle cx="108" cy="90" r="18" fill="#fff" stroke="#1a4f8a" stroke-width="1.8"/>
+      <circle cx="108" cy="90" r="2.6" fill="#1c1a17"/>
+      <line x1="108" y1="90" x2="120.7" y2="77.3" stroke="#b85c00" stroke-width="1.6"/>
+      <line x1="115" y1="83" x2="166" y2="46" stroke="#5a5040" stroke-width="1"/>
+      <text x="169" y="46" font-size="12" fill="#b85c00" text-anchor="start" font-family="JetBrains Mono">r/2</text>
+      <text x="64" y="130" font-size="12" fill="#1c1a17" text-anchor="end" font-family="JetBrains Mono">2r</text>
+      <text x="108" y="175" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">2r</text>
+    </svg>
+  </div>
+  <p><strong>Fläche:</strong> Quadrat plus Halbkreis minus Loch.</p>
+  <p>\[A = (2r)^2 + \tfrac{1}{2}\pi r^2 - \pi \left(\tfrac{r}{2}\right)^2\]</p>
+  <p>\[A = 4r^2 + \tfrac{1}{4}\pi r^2 = \mathbf{r^2\left(4 + \tfrac{\pi}{4}\right)}\]</p>
+  <p><strong>Umfang:</strong> drei Quadratseiten und ein halber Kreisumfang. Die gestrichelte Linie gehört nicht dazu.</p>
+  <p>\[U = 3 \cdot 2r + \pi r = \mathbf{r\,(6 + \pi)}\]</p>
+  <p>Mit \(r = 0.6\,\text{m}\) sind das \(A \approx 1.72\,\text{m}^2\) und \(U \approx 5.48\,\text{m}\).</p>
 </div>
 
 
 <!-- ══ 7. AUFGABEN ══ -->
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler: \(\pi = 3\) oder \(\pi = 3.14\)</div>
-  <p>Für Kopfrechnen-Plausibilität ist \(\pi \approx 3\) brauchbar, für eine grobe Antwort \(\pi \approx 3.14\). Für jede ernsthafte Aufgabe verwendet man die π-Taste des Taschenrechners (oder mindestens \(\pi \approx 3.14159\)). Wer mit \(\pi = 3\) rechnet und vier Nachkommastellen im Endresultat angibt, suggeriert eine Genauigkeit, die das Resultat nicht hat. Faustregel: Zwischenwert mit voller Taschenrechner-Genauigkeit, erst am Schluss sinnvoll runden.</p>
+  <p>Für Kopfrechnen-Plausibilität ist \(\pi \approx 3\) brauchbar, für eine grobe Antwort \(\pi \approx 3.14\). Für jede ernsthafte Aufgabe verwendet man die π-Taste des Taschenrechners (oder mindestens \(\pi \approx 3.14159\)). Wer mit \(\pi = 3\) rechnet und vier Nachkommastellen im Endresultat angibt, suggeriert eine Genauigkeit, die das Resultat nicht hat. Faustregel: Zwischenwert mit voller Taschenrechner-Genauigkeit, erst am Schluss sinnvoll runden. Ohne Rechner bleibt \(\pi\) stehen: \(U = 12\pi\,\text{cm}\) ist das genaue Resultat.</p>
 </div>
 
 <div class="block block-fehler">
@@ -1175,9 +1304,9 @@ MathJax = {
   <ul style="margin:5px 0 5px 20px">
     <li>Bogenlänge: \(b = \dfrac{\varphi}{360°} \cdot 2\pi r\)</li>
     <li>Sektorfläche: \(A_{\text{Sektor}} = \dfrac{\varphi}{360°} \cdot \pi r^2\)</li>
-    <li>Segmentfläche: \(A_{\text{Segment}} = A_{\text{Sektor}} - A_{\text{Dreieck}}\) (Dreieck mit Schenkeln \(r\) und eingeschlossenem Winkel \(\varphi\))</li>
+    <li>Segmentfläche: \(A_{\text{Segment}} = A_{\text{Sektor}} - A_{\text{Dreieck}}\) für \(\varphi < 180°\) (Dreieck mit Schenkeln \(r\) und eingeschlossenem Winkel \(\varphi\))</li>
   </ul>
-  <p>Wer den Anteil zuerst berechnet, behält den Überblick — und kann das Resultat einfach plausibilisieren: ein Halbkreis hat den halben Umfang/Flächeninhalt, ein Viertelkreis ein Viertel davon.</p>
+  <p>Wer den Anteil zuerst berechnet, behält den Überblick — und kann das Resultat einfach plausibilisieren: ein Halbkreis hat die halbe Kreisfläche und den halben Bogen, ein Viertelkreis je ein Viertel. Zum Umfang eines Sektors gehören zusätzlich die beiden Radien.</p>
 </div>
 
 <div class="block block-tipp" style="margin-top:10px">
@@ -1195,7 +1324,7 @@ MathJax = {
 
 <h2 id="aufgaben">Aufgaben</h2>
 
-<p>Sieben Aufgaben zur ganzen Bandbreite: Begriffe, Umfang/Fläche, Pi-Schranken, Sektor und Segment, Kreisring, Anwendung. Lösungen sind ausklappbar.</p>
+<p>Sieben Aufgaben: Begriffe, Umfang und Fläche, Sehne und Tangente, Sektor, Kreisring und Segment, eine Anwendung und Figuren mit Variablen. Lösungen sind ausklappbar.</p>
 
 <!-- A1 -->
 <div class="block block-aufg" style="margin-bottom:14px">
@@ -1226,7 +1355,7 @@ MathJax = {
 <!-- A2 -->
 <div class="block block-aufg" style="margin-bottom:14px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Umfang und Fläche</span></div>
-  <p>Berechne mit \(\pi \approx 3.14159\):</p>
+  <p>Berechne mit der π-Taste. Gib in 1 auch das genaue Resultat mit \(\pi\) an.</p>
   <ol class="aufg-liste">
     <li>Umfang und Fläche eines Kreises mit Radius \(r = 6\,\text{cm}\)</li>
     <li>Radius und Fläche eines Kreises mit Umfang \(U = 50\,\text{cm}\)</li>
@@ -1238,11 +1367,12 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       
       <ol class="aufg-liste">
-        <li>\(U = 2\pi r = 12\pi \approx \mathbf{37.70\,\text{cm}}\); &nbsp; \(A = \pi r^2 = 36\pi \approx \mathbf{113.10\,\text{cm}^2}\).</li>
-        <li>Aus \(U = 2\pi r\) folgt \(r = \dfrac{U}{2\pi} = \dfrac{50}{2\pi} \approx \mathbf{7.958\,\text{cm}}\).<br>
-         Fläche: \(A = \pi r^2 \approx \pi \cdot 63.33 \approx \mathbf{198.94\,\text{cm}^2}\).</li>
-        <li>Aus \(A = \pi r^2\) folgt \(r = \sqrt{A/\pi} = \sqrt{100/\pi} \approx \mathbf{5.642\,\text{cm}}\).<br>
-         Umfang: \(U = 2\pi r \approx \mathbf{35.45\,\text{cm}}\).</li>
+        <li>\(U = 2\pi r = 12\pi \approx \mathbf{37.70\,\text{cm}}\)<br>
+         \(A = \pi r^2 = 36\pi \approx \mathbf{113.10\,\text{cm}^2}\)</li>
+        <li>Aus \(U = 2\pi r\) folgt \(r = \dfrac{U}{2\pi} = \dfrac{50}{2\pi} \approx \mathbf{7.958\,\text{cm}}\)<br>
+         Fläche: \(A = \pi r^2 \approx \mathbf{198.94\,\text{cm}^2}\). Mit dem ungerundeten Radius rechnen.</li>
+        <li>Aus \(A = \pi r^2\) folgt \(r = \sqrt{A/\pi} = \sqrt{100/\pi} \approx \mathbf{5.642\,\text{cm}}\)<br>
+         Umfang: \(U = 2\pi r \approx \mathbf{35.45\,\text{cm}}\)</li>
       </ol>
 
     </div>
@@ -1251,24 +1381,30 @@ MathJax = {
 
 <!-- A3 -->
 <div class="block block-aufg" style="margin-bottom:14px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Pi-Schranken nach Archimedes</span></div>
-  <p>Berechne für das einbeschriebene und das umschriebene Sechseck im Kreis mit Durchmesser \(d = 1\), also \(r = 1/2\):</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Sehne, Abstand und Tangente</span></div>
+  <p>Zeichne zu jeder Teilaufgabe zuerst eine Skizze mit dem rechten Winkel.</p>
   <ol class="aufg-liste">
-    <li>Seitenlänge \(s_6\) des einbeschriebenen Sechsecks; daraus \(u_6\) und untere Schranke für \(\pi\).</li>
-    <li>Seitenlänge \(S_6\) des umschriebenen Sechsecks (Tipp: 30°-60°-90°-Dreieck mit Höhe \(r\)); daraus \(U_6\) und obere Schranke für \(\pi\).</li>
-    <li>Zwischen welchen Werten klemmt das Sechseck \(\pi\) ein? Welche Genauigkeit ergibt sich für \(\pi\)?</li>
+    <li>In einem Kreis mit \(r = 7.5\,\text{cm}\) hat eine Sehne vom Mittelpunkt den Abstand \(4.5\,\text{cm}\). Wie lang ist die Sehne?</li>
+    <li>Ein Punkt \(P\) liegt \(9.5\,\text{cm}\) vom Mittelpunkt eines Kreises mit \(r = 5.7\,\text{cm}\) entfernt. Wie lang ist der Tangentenabschnitt von \(P\) bis zum Berührungspunkt? Wie weit ist \(P\) von der Kreislinie entfernt?</li>
+    <li>Eine Sehne ist \(16\,\text{cm}\) lang, die Segmenthöhe ist \(h = 2\,\text{cm}\). Berechne den Radius.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA3')">▶ Lösung</button>
   <div class="loesung-body" id="lA3">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      
       <ol class="aufg-liste">
-        <li>Das einbeschriebene regelmässige Sechseck zerfällt in sechs gleichseitige Dreiecke mit Seite \(r\). Damit \(s_6 = r = 1/2\), also \(u_6 = 6 \cdot s_6 = 3\). Mit \(d = 1\): \(\pi > u_6 / d = \mathbf{3}\).</li>
-        <li>Beim umschriebenen Sechseck ist der Inkreisradius gleich \(r\) (Kreis berührt jede Seite in deren Mitte). Vom Mittelpunkt \(M\) zum Mittelpunkt \(F\) einer Seite ist der Abstand \(MF = r\) (senkrecht zur Seite). Von \(M\) zum benachbarten Eckpunkt \(E\) ist der Winkel \(\angle FME = 30°\) (halber Sektor, da \(360°/12 = 30°\)). Im rechtwinkligen Dreieck \(MFE\) mit rechtem Winkel bei \(F\) gilt:<br>\[\tan 30° = \frac{FE}{MF} = \frac{S/2}{r} \;\Longrightarrow\; S/2 = r \cdot \tan 30° = \frac{r}{\sqrt{3}}\]<br>Also \(S = \dfrac{2r}{\sqrt{3}} = \dfrac{d}{\sqrt{3}} = \dfrac{1}{\sqrt{3}}\). Umfang: \(U_6 = 6S = \dfrac{6}{\sqrt{3}} = 2\sqrt{3} \approx \mathbf{3.4641}\). Damit \(\pi < U_6 / d = \mathbf{2\sqrt{3}}\).</li>
-        <li>\(\mathbf{3 < \pi < 3.4641}\). Mitte \(3.232\), Abweichung von \(\pi \approx 3.1416\) etwa \(2.9\,\%\). Schon mit dem Sechseck weiss man sicher, dass \(\pi > 3\) — dieses Resultat war bereits den Babyloniern bekannt.</li>
+        <li>\(\tfrac{s}{2} = \sqrt{7.5^2 - 4.5^2} = \sqrt{36} = 6\)<br>
+         Die Sehne ist \(s = \mathbf{12\,\text{cm}}\) lang.</li>
+        <li>Im rechtwinkligen Dreieck ist \(MP\) die Hypotenuse:<br>
+         \(t = \sqrt{9.5^2 - 5.7^2} = \sqrt{57.76} = \mathbf{7.6\,\text{cm}}\)<br>
+         Der kürzeste Weg zur Kreislinie führt Richtung \(M\): \(9.5 - 5.7 = \mathbf{3.8\,\text{cm}}\).</li>
+        <li>Die Sehne hat von \(M\) den Abstand \(r - 2\), die halbe Sehne ist \(8\,\text{cm}\):<br>
+         \(r^2 = 8^2 + (r - 2)^2\)<br>
+         \(r^2 = 64 + r^2 - 4r + 4\)<br>
+         \(4r = 68\)<br>
+         \(r = \mathbf{17\,\text{cm}}\)<br>
+         Kontrolle: \(8^2 + 15^2 = 289 = 17^2\) ✓</li>
       </ol>
-
     </div>
   </div>
 </div>
@@ -1278,24 +1414,26 @@ MathJax = {
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Kreissektor und Bogenlänge</span></div>
   <p>Ein Kreissektor hat Radius \(r = 12\,\text{cm}\) und Zentriwinkel \(\varphi = 135°\). Bestimme:</p>
   <ol class="aufg-liste">
-    <li>die Bogenlänge \(b\)</li>
-    <li>die Sektorfläche \(A_{SK}\) (auf zwei Arten: \(\tfrac{r^2 \pi \varphi}{360°}\) und \(\tfrac{1}{2}\,b r\) — Probe!)</li>
     <li>welcher Bruchteil des Vollkreises das ist</li>
-    <li>den Umfang des Sektor-Randes (Bogen + zwei Radien)</li>
+    <li>die Bogenlänge \(b\)</li>
+    <li>die Sektorfläche \(A_{SK}\), auf zwei Arten: als Anteil der Kreisfläche und mit \(\tfrac{1}{2}\,b \cdot r\)</li>
+    <li>den Umfang des Sektors (Bogen und zwei Radien)</li>
+    <li>den Zentriwinkel eines anderen Sektors, der denselben Radius, aber die Fläche \(60\pi\,\text{cm}^2\) hat</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA4')">▶ Lösung</button>
   <div class="loesung-body" id="lA4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      
       <ol class="aufg-liste">
-        <li>\(b = \dfrac{r \pi \varphi}{180°} = \dfrac{12 \cdot \pi \cdot 135°}{180°} = \dfrac{12 \cdot 135 \cdot \pi}{180} = 9\pi \approx \mathbf{28.27\,\text{cm}}\).</li>
-        <li>Variante 1: \(A_{SK} = \dfrac{r^2 \pi \varphi}{360°} = \dfrac{144 \cdot \pi \cdot 135}{360} = \dfrac{144 \cdot 135}{360}\,\pi = 54\pi \approx \mathbf{169.65\,\text{cm}^2}\).<br>
-         Variante 2: \(A_{SK} = \tfrac{1}{2}\,b \cdot r = \tfrac{1}{2} \cdot 9\pi \cdot 12 = 54\pi\). ✓</li>
-        <li>Anteil: \(\dfrac{\varphi}{360°} = \dfrac{135}{360} = \dfrac{3}{8} = \mathbf{37.5\,\%}\).</li>
-        <li>Sektor-Umfang: \(U_S = b + 2r = 9\pi + 24 \approx \mathbf{52.27\,\text{cm}}\).</li>
+        <li>\(\dfrac{\varphi}{360°} = \dfrac{135}{360} = \dfrac{3}{8} = \mathbf{37.5\,\%}\)</li>
+        <li>\(b = \tfrac{3}{8} \cdot 2\pi \cdot 12 = 9\pi \approx \mathbf{28.27\,\text{cm}}\)</li>
+        <li>Anteil: \(A_{SK} = \tfrac{3}{8} \cdot \pi \cdot 12^2 = 54\pi\)<br>
+         Mit dem Bogen: \(A_{SK} = \tfrac{1}{2} \cdot 9\pi \cdot 12 = 54\pi\) ✓<br>
+         \(A_{SK} \approx \mathbf{169.65\,\text{cm}^2}\)</li>
+        <li>\(U = 9\pi + 2 \cdot 12 \approx \mathbf{52.27\,\text{cm}}\)</li>
+        <li>Die Kreisfläche ist \(144\pi\,\text{cm}^2\). Der Anteil ist<br>
+         \(\dfrac{60\pi}{144\pi} = \dfrac{5}{12}\), also \(\varphi = \tfrac{5}{12} \cdot 360° = \mathbf{150°}\).</li>
       </ol>
-
     </div>
   </div>
 </div>
@@ -1303,26 +1441,28 @@ MathJax = {
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:14px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Kreisring und Kreissegment</span></div>
-  <p>Lösungen jeweils auf zwei Stellen genau:</p>
+  <p>Gib die Flächen zuerst genau an, danach auf zwei Nachkommastellen.</p>
   <ol class="aufg-liste">
-    <li>Kreisring mit \(R = 8\,\text{cm}\) und \(r = 5\,\text{cm}\). Berechne Fläche (auf zwei Arten — über \(R^2\pi - r^2\pi\) und über \(2\pi r_m b\)).</li>
-    <li>Kreissegment mit \(r = 10\,\text{cm}\) und \(\varphi = 60°\). Berechne Sehne \(s\), Höhe \(h\) und Segmentfläche \(A_{SG}\). <em>(Teilaufgabe braucht Sinus und Cosinus — wird formal in <a class="quer" href="g5-3-trigonometrische-berechnungen.html">5.3</a> eingeführt; die Spezialwerte \(\sin 30° = \tfrac{1}{2}\) und \(\cos 30° = \tfrac{\sqrt{3}}{2}\) genügen hier und sind aus dem 30-60-90-Dreieck (g5-2a) bekannt.)</em></li>
+    <li>Kreisring mit \(R = 8\,\text{cm}\) und \(r = 5\,\text{cm}\): Berechne die Fläche auf zwei Arten, über \(R^2\pi - r^2\pi\) und über \(2\pi r_m \cdot b\).</li>
+    <li>Kreissegment mit \(r = 10\,\text{cm}\) und \(\varphi = 60°\): Berechne Sehne \(s\), Höhe \(h\) und Segmentfläche \(A_{SG}\). <em>Tipp: Was für ein Dreieck bilden die zwei Radien und die Sehne?</em></li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA5')">▶ Lösung</button>
   <div class="loesung-body" id="lA5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      
       <ol class="aufg-liste">
-        <li>Variante 1: \(A = R^2\pi - r^2\pi = (64 - 25)\pi = 39\pi \approx \mathbf{122.52\,\text{cm}^2}\).<br>
-         Variante 2: \(r_m = (R+r)/2 = 6.5\,\text{cm}\); \(b = R - r = 3\,\text{cm}\); \(A = 2\pi r_m b = 2\pi \cdot 6.5 \cdot 3 = 39\pi\). ✓</li>
-        <li>Sehne: \(s = 2r \sin(\varphi/2) = 2 \cdot 10 \cdot \sin 30° = 20 \cdot 0.5 = \mathbf{10.00\,\text{cm}}\).<br>
-         Höhe: \(h = r(1 - \cos(\varphi/2)) = 10(1 - \cos 30°) = 10(1 - \tfrac{\sqrt{3}}{2}) \approx 10 \cdot 0.1340 \approx \mathbf{1.34\,\text{cm}}\).<br>
-         Sektorfläche: \(A_{Sek} = \dfrac{r^2 \pi \varphi}{360°} = \dfrac{100 \cdot \pi \cdot 60}{360} = \dfrac{50\pi}{3} \approx 52.36\,\text{cm}^2\).<br>
-         Dreieckfläche: \(A_{\triangle} = \tfrac{1}{2}\,s(r - h) = \tfrac{1}{2} \cdot 10 \cdot (10 - 1.34) = 5 \cdot 8.66 \approx 43.30\,\text{cm}^2\).<br>
-         Segmentfläche: \(A_{SG} = A_{Sek} - A_{\triangle} \approx 52.36 - 43.30 \approx \mathbf{9.06\,\text{cm}^2}\).</li>
+        <li>Differenz: \(A = (64 - 25)\pi = 39\pi\)<br>
+         Mittlerer Radius: \(r_m = 6.5\,\text{cm}\), Breite: \(b = 3\,\text{cm}\)<br>
+         \(A = 2\pi \cdot 6.5 \cdot 3 = 39\pi\) ✓<br>
+         \(A \approx \mathbf{122.52\,\text{cm}^2}\)</li>
+        <li>Zwei Seiten sind gleich lang und schliessen 60° ein: Das Dreieck ist gleichseitig. Also ist \(s = \mathbf{10\,\text{cm}}\).<br>
+         Dreieckshöhe: \(r - h = 5\sqrt{3} \approx 8.66\,\text{cm}\)<br>
+         Segmenthöhe: \(h = 10 - 5\sqrt{3} \approx \mathbf{1.34\,\text{cm}}\)<br>
+         Sektor: \(A_{SK} = \tfrac{1}{6} \cdot 100\pi = \tfrac{50\pi}{3}\)<br>
+         Dreieck: \(A_{Dreieck} = \tfrac{1}{2} \cdot 10 \cdot 5\sqrt{3} = 25\sqrt{3}\)<br>
+         Segment: \(A_{SG} = \tfrac{50\pi}{3} - 25\sqrt{3}\)<br>
+         \(A_{SG} \approx 52.36 - 43.30 = \mathbf{9.06\,\text{cm}^2}\)</li>
       </ol>
-
     </div>
   </div>
 </div>
@@ -1334,8 +1474,8 @@ MathJax = {
   <ol class="aufg-liste">
     <li>die Aussen- und Innenradien \(R\) und \(r\)</li>
     <li>die Fläche der Fahrbahn (= Kreisring)</li>
-    <li>den Umfang des äusseren Randes (für die Beschilderung)</li>
-    <li>den Anteil eines 60°-Sektors an der gesamten Fahrbahnfläche, in m²</li>
+    <li>den Umfang des äusseren Randes (für die Randsteine)</li>
+    <li>die Fläche eines Fahrbahnstücks, das zum Zentriwinkel 60° gehört</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('lA6')">▶ Lösung</button>
   <div class="loesung-body" id="lA6">
@@ -1343,45 +1483,91 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
       
       <ol class="aufg-liste">
-        <li>Innenradius: \(r = d_i / 2 = \mathbf{6.0\,\text{m}}\). Aussenradius: \(R = r + b = 6.0 + 6.5 = \mathbf{12.5\,\text{m}}\).</li>
-        <li>Fahrbahnfläche (Kreisring): \(A = (R^2 - r^2)\pi = (156.25 - 36)\pi = 120.25\pi \approx \mathbf{377.78\,\text{m}^2}\).<br>
-         Kontrolle: \(r_m = (R+r)/2 = 9.25\,\text{m}\); \(A = 2\pi r_m b = 2\pi \cdot 9.25 \cdot 6.5 = 120.25\pi\). ✓</li>
-        <li>Äusserer Umfang: \(U = 2\pi R = 25\pi \approx \mathbf{78.54\,\text{m}}\).</li>
-        <li>60°-Anteil ist \(\dfrac{60}{360} = \dfrac{1}{6}\) der Fahrbahn: \(A_{60} = 120.25\pi / 6 \approx \mathbf{62.96\,\text{m}^2}\).</li>
+        <li>Innenradius: \(r = d_i/2 = \mathbf{6\,\text{m}}\)<br>
+         Aussenradius: \(R = 6 + 6.5 = \mathbf{12.5\,\text{m}}\)</li>
+        <li>Fahrbahnfläche (Kreisring):<br>
+         \(A = (R^2 - r^2)\pi = (156.25 - 36)\pi\)<br>
+         \(A = 120.25\pi \approx \mathbf{377.78\,\text{m}^2}\)<br>
+         Kontrolle: \(r_m = (R+r)/2 = 9.25\,\text{m}\)<br>
+         \(2\pi \cdot 9.25 \cdot 6.5 = 120.25\pi\) ✓</li>
+        <li>Äusserer Umfang: \(U = 2\pi R = 25\pi \approx \mathbf{78.54\,\text{m}}\)</li>
+        <li>Das Stück ist \(\dfrac{60}{360} = \dfrac{1}{6}\) der Fahrbahn: \(A_{60} = 120.25\pi / 6 \approx \mathbf{62.96\,\text{m}^2}\)</li>
       </ol>
 
+    </div>
+  </div>
+</div>
+
+
+<!-- A7 -->
+<div class="block block-aufg" style="margin-bottom:14px">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Figuren mit Variablen <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Rechne ohne Taschenrechner und lass \(\pi\) stehen.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:10px 0">
+    <svg viewBox="0 0 200 152" role="img" aria-label="Runde Scheibe mit dem grösstmöglichen Quadrat" style="background:#fff;border:1px solid var(--linie);border-radius:8px;width:100%;max-width:320px">
+      <circle cx="100" cy="76" r="62" fill="#fde9c7" stroke="#1c1a17" stroke-width="1.8"/>
+      <rect x="56.2" y="32.2" width="87.7" height="87.7" fill="#fff" stroke="#1a4f8a" stroke-width="2"/>
+      <circle cx="100" cy="76" r="2.6" fill="#1c1a17"/>
+      <line x1="100" y1="76" x2="158.3" y2="54.8" stroke="#1c1a17" stroke-width="1.6"/>
+      <text x="122" y="63" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">r</text>
+      <text x="14" y="18" font-size="12" fill="#5a5040" text-anchor="middle" font-family="JetBrains Mono">1)</text>
+    </svg>
+    <svg viewBox="0 0 200 152" role="img" aria-label="Kreisring mit Innenradius r und Aussenradius R" style="background:#fff;border:1px solid var(--linie);border-radius:8px;width:100%;max-width:320px">
+      <circle cx="100" cy="76" r="62" fill="#fde9c7" stroke="#1c1a17" stroke-width="1.8"/>
+      <circle cx="100" cy="76" r="31" fill="#fff" stroke="#1c1a17" stroke-width="1.8"/>
+      <circle cx="100" cy="76" r="2.6" fill="#1c1a17"/>
+      <line x1="100" y1="76" x2="131" y2="76" stroke="#1c1a17" stroke-width="1.6"/>
+      <text x="115" y="70" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">r</text>
+      <line x1="100" y1="76" x2="60.1" y2="123.5" stroke="#1c1a17" stroke-width="1.6"/>
+      <text x="64" y="104" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">R</text>
+      <text x="14" y="18" font-size="12" fill="#5a5040" text-anchor="middle" font-family="JetBrains Mono">2)</text>
+    </svg>
+    <svg viewBox="0 0 200 152" role="img" aria-label="Kreis mit dem Segment zum Zentriwinkel 90 Grad" style="background:#fff;border:1px solid var(--linie);border-radius:8px;width:100%;max-width:320px">
+      <circle cx="100" cy="76" r="62" fill="none" stroke="#1c1a17" stroke-width="1.8"/>
+      <path d="M 56.2 119.8 A 62 62 0 0 0 143.8 119.8 Z" fill="#fde9c7" stroke="#1c1a17" stroke-width="1.8"/>
+      <line x1="100" y1="76" x2="56.2" y2="119.8" stroke="#1c1a17" stroke-width="1.8"/>
+      <line x1="100" y1="76" x2="143.8" y2="119.8" stroke="#1c1a17" stroke-width="1.8"/>
+      <polyline points="106.4,82.4 100,88.7 93.6,82.4" fill="none" stroke="#1f6b3a" stroke-width="1.4"/>
+      <circle cx="100" cy="76" r="2.6" fill="#1c1a17"/>
+      <text x="130" y="93" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">r</text>
+      <text x="70" y="93" font-size="12" fill="#1c1a17" text-anchor="middle" font-family="JetBrains Mono">r</text>
+      <text x="14" y="18" font-size="12" fill="#5a5040" text-anchor="middle" font-family="JetBrains Mono">3)</text>
+    </svg>
+  </div>
+  <ol class="aufg-liste">
+    <li>Aus einer runden Scheibe mit Radius \(r\) wird das grösstmögliche Quadrat ausgeschnitten. Wie gross ist der Abfall (orange)? Welcher Anteil der Scheibe ist das?</li>
+    <li>Ein Kreisring (orange) hat eine dreimal so grosse Fläche wie der Kreis in seinem Inneren. Drücke den Aussenradius \(R\) und die Ringbreite durch \(r\) aus.</li>
+    <li>Ein Segment (orange) gehört zum Zentriwinkel 90°. Drücke seine Fläche durch \(r\) aus. Welcher Anteil der Kreisfläche ist es?</li>
+  </ol>
+  <button class="loesung-toggle" onclick="toggleL('l-g5-2c-a7')">▶ Lösung</button>
+  <div class="loesung-body" id="l-g5-2c-a7">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>Die Diagonale des Quadrats ist der Durchmesser \(2r\). Die vier Dreiecke zwischen den halben Diagonalen haben zusammen die Fläche \(4 \cdot \tfrac{1}{2} r^2 = 2r^2\).<br>
+         Abfall: \(A = \pi r^2 - 2r^2 = \mathbf{r^2(\pi - 2)}\)<br>
+         Anteil: \(\dfrac{r^2(\pi - 2)}{\pi r^2} = \mathbf{1 - \dfrac{2}{\pi}}\), das sind rund 36 %.</li>
+        <li>Ring: \(R^2\pi - r^2\pi = 3 \cdot r^2\pi\)<br>
+         Durch \(\pi\) teilen: \(R^2 - r^2 = 3r^2\)<br>
+         \(R^2 = 4r^2\), also \(R = \mathbf{2r}\).<br>
+         Die Ringbreite ist \(R - r = \mathbf{r}\).</li>
+        <li>Sektor: \(\tfrac{1}{4}\pi r^2\)<br>
+         Dreieck mit zwei Katheten \(r\): \(\tfrac{1}{2} r^2\)<br>
+         Segment: \(A_{SG} = \tfrac{1}{4}\pi r^2 - \tfrac{1}{2} r^2 = \mathbf{\tfrac{r^2}{4}(\pi - 2)}\)<br>
+         Anteil: \(\dfrac{\pi - 2}{4\pi}\), das sind rund 9 %.<br>
+         Kontrolle: Vier solche Segmente ergeben den Abfall aus 1. ✓</li>
+      </ol>
     </div>
   </div>
 </div>
 
 
 <!-- ══ 8. ZUSAMMENFASSUNG ══ -->
-<div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Sprinkler-Bewässerung</span></div>
-  <p>Ein Garten-Sprinkler steht auf einer Wiese und bewässert einen Kreissektor mit Radius \(r = 8\,\text{m}\) und Öffnungswinkel \(\varphi = 120°\).</p>
-<ol class="aufg-liste">
-  <li>Berechne die bewässerte Fläche exakt (als Ausdruck mit \(\pi\)) und gerundet auf zwei Nachkommastellen.</li>
-  <li>Berechne die Länge der äusseren Bogenlinie (also den Rand, an dem das Wasser gerade noch ankommt).</li>
-  <li>Der Gartenbesitzer möchte mit demselben Sprinkler die Wiese vollständig bewässern (Vollkreis). Wie viele Sektor-Positionen muss er einnehmen, damit jeder Punkt der Wiese mindestens einmal nass wird?</li>
-</ol>
-  <button class="loesung-toggle" onclick="toggleL('l-g5-2c-a7')">▶ Lösung</button>
-  <div class="loesung-body" id="l-g5-2c-a7">
-    <div class="block block-bsp" style="margin:6px 0 0">
-      <div class="block-titel">🟢 Lösung</div>
-            <ol class="aufg-liste">
-        <li>Sektorfläche \(A = \tfrac{\varphi}{360°} \cdot \pi \cdot r^2 = \tfrac{120}{360} \cdot \pi \cdot 64 = \tfrac{64\pi}{3} \approx 67.02\,\text{m}^2\).</li>
-        <li>Bogenlänge \(b = \tfrac{\varphi}{360°} \cdot 2\pi r = \tfrac{120}{360} \cdot 16\pi = \tfrac{16\pi}{3} \approx 16.76\,\text{m}\).</li>
-        <li>Vollkreis ist \(360°\), Sprinkler deckt pro Position \(120°\) ab. Also \(360° / 120° = 3\) Positionen sind nötig, wenn sie überlappungsfrei aneinander gesetzt werden (z. B. bei 0°, 120° und 240° Drehung).</li>
-      </ol>
-    </div>
-  </div>
-</div>
-
 <h2 id="zusammenfassung">Zusammenfassung</h2>
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Am Kreis taucht überall <strong>\(\pi\)</strong> auf: \(U = 2\pi r\), \(A = \pi r^2\), Bogenlänge \(b = \tfrac{2\pi r\,\varphi}{360°}\) (kompakt \(b = r\varphi\), sobald \(\varphi\) im <em>Bogenmass</em> steht — dieses Winkelmass kennst du aus 5.1). Die Kreiszahl \(\pi\) ist <em>irrational und transzendent</em> — kein endlicher Dezimalbruch, keine Wurzel aus rationalen Zahlen. <strong>Tangente \(\perp\) Radius</strong> im Berührungspunkt ist die Schlüsselbeziehung für viele Konstruktionen.</p>
+  <p>Am Kreis taucht überall <strong>\(\pi\)</strong> auf: \(U = 2\pi r\), \(A = \pi r^2\), Bogenlänge \(b = \tfrac{2\pi r\,\varphi}{360°}\) (kompakt \(b = r\varphi\), sobald \(\varphi\) im <em>Bogenmass</em> steht — dieses Winkelmass kennst du aus 5.1). Die Kreiszahl \(\pi\) ist <em>irrational und transzendent</em> — kein endlicher Dezimalbruch, keine Wurzel aus rationalen Zahlen. <strong>Tangente \(\perp\) Radius</strong> im Berührungspunkt liefert das rechtwinklige Dreieck für Pythagoras, ebenso das Lot vom Mittelpunkt auf eine Sehne.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-top:14px;margin-bottom:14px">
@@ -1391,13 +1577,15 @@ MathJax = {
     <tr><td>Kreis-Umfang</td><td>\(U = 2\pi r = \pi d\)</td></tr>
     <tr><td>Kreis-Fläche</td><td>\(A = \pi r^2 = \pi d^2 / 4\)</td></tr>
     <tr><td>Tangenteneigenschaft</td><td>Radius im Berührungspunkt \(\perp\) Tangente</td></tr>
+    <tr><td>Sehne mit Abstand \(a\) von \(M\)</td><td>\(a^2 + \left(\tfrac{s}{2}\right)^2 = r^2\)</td></tr>
+    <tr><td>Tangentenabschnitt von \(P\)</td><td>\(t^2 + r^2 = \overline{MP}^{\,2}\)</td></tr>
     <tr><td>Pi-Schranken (n-Eck)</td><td>\(u_n < \pi d < U_n\), bei \(n = 6\): \(3 < \pi < 2\sqrt{3} \approx 3.4641\)</td></tr>
     <tr><td>Kreisring</td><td>\(A = R^2\pi - r^2\pi = (R-r)(R+r)\pi = 2\pi r_m \cdot b\)</td></tr>
     <tr><td>Mittlerer Radius</td><td>\(r_m = (R + r)/2\); Ringbreite \(b = R - r\)</td></tr>
     <tr><td>Bogenlänge</td><td>\(b = \dfrac{r \pi \varphi}{180°}\)</td></tr>
     <tr><td>Sektorfläche</td><td>\(A_{SK} = \dfrac{r^2 \pi \varphi}{360°} = \tfrac{1}{2}\,b r\)</td></tr>
     <tr><td>Segmentfläche</td><td>\(A_{SG} = A_{Sektor} - A_{Dreieck} = \dfrac{r^2 \pi \varphi}{360°} - \dfrac{s\,(r-h)}{2}\)</td></tr>
-    <tr><td>Sehne und Höhe (Segment)</td><td>\(s = 2r \sin(\varphi/2),\;\; h = r(1 - \cos(\varphi/2))\)</td></tr>
+    <tr><td>Sehne und Höhe (Segment), mit 5.3</td><td>\(s = 2r \sin(\varphi/2),\;\; h = r(1 - \cos(\varphi/2))\)</td></tr>
   </tbody>
 </table>
 
@@ -1895,7 +2083,7 @@ const stAngles = {
   sehne:       [-Math.PI*0.85, -Math.PI*0.15],            // zwei Punkte auf Kreis
   sekante:     [-Math.PI*0.55, -Math.PI*0.95],            // zwei Punkte auf Kreis → Gerade
   tangente:    [Math.PI*0.20],                            // Berührungspunkt
-  passante:    [Math.PI*0.55]                             // „Pseudo-Berührpunkt" auf Kreis, Passante verläuft knapp ausserhalb
+  passante:    [Math.PI*0.55]                             // Richtung des Lots von M auf die Passante
 };
 
 let stActive = -1;
@@ -1927,8 +2115,9 @@ let stActiveKey = null;
       const arr = stAngles[key];
       if (!arr) continue;   // Modus «Abstand»: nichts zu ziehen, der Regler steuert
       for (let i = 0; i < arr.length; i++) {
-        const px = cx + R * Math.cos(arr[i]);
-        const py = cy + R * Math.sin(arr[i]);
+        const q = key === 'passante' ? 1.15 * R : R;   // Steuerpunkt der Passante liegt auf der Passante
+        const px = cx + q * Math.cos(arr[i]);
+        const py = cy + q * Math.sin(arr[i]);
         const d = Math.hypot(px - x, py - y);
         if (d < bestD) { bestD = d; bestKey = key; bestI = i; }
       }
@@ -1967,7 +2156,13 @@ function drawStrecken() {
   dot(ctx, [cx, cy], C.tinte2, 4);
   // Im Modus «Abstand» läuft die Gerade bei kleinem a rechts unter M durch → M links unten
   const mLinks = aktiverTyp === 'abstand' && !togAlle.checked;
-  txt(ctx, cx + (mLinks ? -12 : 12), cy + 14, 'M', C.tinte2, 14);
+  let mx = mLinks ? -12 : 12, my = 14;
+  // Radius, Durchmesser und Berührradius laufen durch oder ab M: «M» auf die freie Seite setzen
+  if (!togAlle.checked && ['radius', 'tangente', 'durchmesser'].includes(aktiverTyp)) {
+    const w = stAngles[aktiverTyp][0] + (aktiverTyp === 'durchmesser' ? -Math.PI / 2 : Math.PI);
+    mx = 16 * Math.cos(w); my = 16 * Math.sin(w);
+  }
+  txt(ctx, cx + mx, cy + my, 'M', C.tinte2, 14);
 
   const visible = togAlle.checked
     ? Object.keys(stAngles)
@@ -2019,7 +2214,8 @@ function drawStrecken() {
     const col = isAktiv('durchmesser') ? C.blau : C.tinte2;
     const lw = isAktiv('durchmesser') ? 2.5 : 1.5;
     seg(ctx, Pa, Pb, col, lw);
-    const mid = [(Pa[0] + Pb[0])/2, (Pa[1] + Pb[1])/2];
+    // «d» auf halbem Weg zu Pa, sonst liegt es auf «M»
+    const mid = [(Pa[0] + cx)/2, (Pa[1] + cy)/2];
     txt(ctx, mid[0] + (Math.cos(a + Math.PI/2)) * 14,
             mid[1] + (Math.sin(a + Math.PI/2)) * 14,
             'd', col, 14);
@@ -2099,7 +2295,7 @@ function drawStrecken() {
   /* PASSANTE */
   if (visible.includes('passante')) {
     const a = stAngles.passante[0];
-    // Pseudo-Punkt auf Kreis steuert die Richtung; eigentliche Passante liegt im Abstand 1.15·R von M (nahe am Kreis)
+    // Der Winkel steuert die Richtung; die Passante liegt im Abstand 1.15·R von M (nahe am Kreis)
     const ux = Math.cos(a), uy = Math.sin(a);
     const dirX = -uy, dirY = ux;
     const Q = [cx + ux * R * 1.15, cy + uy * R * 1.15];  // Mittelpunkt der Passante, knapp ausserhalb
@@ -2109,8 +2305,8 @@ function drawStrecken() {
     const lw = isAktiv('passante') ? 2.5 : 1.5;
     drawLine(Pa, Pb, col, lw);
     txt(ctx, Pa[0] - 14, Pa[1] - 6, 'p', col, 14);
-    // Der Steuer-Punkt ist auf dem Kreis (zum Ziehen), nicht auf der Passante
-    const Steuer = [cx + ux * R, cy + uy * R];
+    // Steuerpunkt auf der Passante (Lotfusspunkt), nicht auf dem Kreis: dort sähe er wie ein Berührungspunkt aus
+    const Steuer = Q;
     dot(ctx, Steuer, isAktiv('passante') ? C.orange : C.tinte2, isAktiv('passante') ? 7 : 4);
   }
 
@@ -2218,7 +2414,7 @@ function drawStrecken() {
 
   if (togAlle.checked) {
     formelSt.innerHTML = 'Alle Strecken und Geraden gleichzeitig';
-    erklSt.innerHTML = 'Sechs Begriffe am gleichen Kreis. Die hervorgehobene (blau) ist der zuletzt gewählte Typ — die anderen sind grau dargestellt.';
+    erklSt.innerHTML = 'Sechs Begriffe am gleichen Kreis. Blau hervorgehoben ist der zuletzt gewählte Begriff, die anderen sind grau.';
   } else {
     formelSt.innerHTML = beschr[aktiverTyp].formel;
     erklSt.innerHTML   = beschr[aktiverTyp].erkl;
@@ -2261,9 +2457,9 @@ function drawPi() {
   const n = +sldPiN.value;
   lblPiN.textContent = n;
 
-  const cx = W / 2, cy = H / 2 - 8;
-  const R = Math.min(W, H) * 0.32;
-  const d = 2 * R;  // Pixel-Durchmesser
+  // Umschriebenes n-Eck: Eckradius R/cos(π/n). Bei n = 3 und 4 würde es sonst aus dem Canvas laufen.
+  const R = Math.min(Math.min(W, H) * 0.32, n === 3 ? (H - 50) / 3 : Infinity);
+  const cx = W / 2, cy = n === 3 ? 12 + R : H / 2 - 8;
 
   // Kreis
   circleK(ctx, cx, cy, R, C.lila, 2);
@@ -2323,20 +2519,22 @@ function drawPi() {
       else break;
     }
   }
-  lblPiStabil.textContent = nachkomma + ' Nachkommastellen';
+  const stellen = nachkomma === 1 ? '1 Nachkommastelle' : nachkomma + ' Nachkommastellen';
+  lblPiStabil.textContent = stellen;
 
   // Erklärungstext angepasst nach n
   let erkl;
   if (n <= 6) {
-    erkl = `Beim ${n}-Eck liegt π zwischen ${piUnten.toFixed(3)} und ${piOben.toFixed(3)}. Schon das Sechseck zeigt: π > 3.`;
+    erkl = `Beim ${n}-Eck liegt π zwischen ${piUnten.toFixed(3)} und ${piOben.toFixed(3)}. `
+      + (n === 6 ? 'Schon das Sechseck zeigt: π > 3.' : 'Die Schranken liegen noch weit auseinander.');
   } else if (n <= 12) {
-    erkl = `Mit n = ${n} klemmt sich π zwischen ${piUnten.toFixed(4)} und ${piOben.toFixed(4)} — ${nachkomma} Nachkommastellen sind stabil.`;
+    erkl = `Mit n = ${n} klemmt sich π zwischen ${piUnten.toFixed(4)} und ${piOben.toFixed(4)} und damit noch keine Nachkommastelle fest.`;
   } else if (n <= 24) {
     erkl = `Bei n = ${n} liegt π zwischen ${piUnten.toFixed(5)} und ${piOben.toFixed(5)}. Archimedes ging bis n = 96 und erhielt 3.1408 < π < 3.1429.`;
   } else if (n <= 60) {
-    erkl = `n = ${n}: ${nachkomma} Nachkommastellen stabil. Das Vieleck ist optisch kaum mehr vom Kreis zu unterscheiden.`;
+    erkl = `n = ${n}: ${stellen} stabil. Das Vieleck ist optisch kaum mehr vom Kreis zu unterscheiden.`;
   } else {
-    erkl = `n = ${n}: ${nachkomma} Nachkommastellen stabil. Konvergenz ist quadratisch — eine Verdopplung von n liefert etwa 0.6 zusätzliche Nachkommastellen.`;
+    erkl = `n = ${n}: ${stellen} stabil. Verdoppelt man n, schrumpft der Abstand der beiden Schranken auf etwa einen Viertel.`;
   }
   erklPi.textContent = erkl;
 
@@ -2526,8 +2724,8 @@ function drawUmfang() {
   // Erklärungstext dynamisch
   let erkl;
   if (t < 0.05) erkl = 'Schiebe den Regler nach rechts: das Rad rollt nach rechts und der abgerollte Bogen wird unten als gerade Strecke sichtbar. Der orange Punkt \\(P\\) startet am Boden und kommt nach einer vollen Umdrehung wieder am Boden an.';
-  else if (t < 0.99) erkl = `Bisher abgerollt: ${(t * 100).toFixed(0)} % einer vollen Umdrehung — Punkt \\(P\\) hat ${(t * 360).toFixed(0)}° rotiert, abgerollte Strecke ${(t * Math.PI * dVal).toFixed(2)}\\,m.`;
-  else erkl = `Volle Umdrehung erreicht: Punkt \\(P\\) berührt wieder den Boden, abgerollte Strecke = Umfang \\(U = \\pi \\cdot d \\approx ${(Math.PI * dVal).toFixed(2)}\\,m\\).`;
+  else if (t < 0.99) erkl = `Bisher abgerollt: ${(t * 100).toFixed(0)} % einer vollen Umdrehung — Punkt \\(P\\) hat ${(t * 360).toFixed(0)}° rotiert, abgerollte Strecke ${(t * Math.PI * dVal).toFixed(2)} m.`;
+  else erkl = `Volle Umdrehung erreicht: Punkt \\(P\\) berührt wieder den Boden, abgerollte Strecke = Umfang \\(U = \\pi \\cdot d \\approx ${(Math.PI * dVal).toFixed(2)}\\,\\text{m}\\).`;
   erklU.innerHTML = erkl;
   mjTypeset([erklU]);
 }
@@ -2781,7 +2979,7 @@ function drawRing() {
   legRingA2.textContent = A2.toFixed(2);
 
   let erkl;
-  if (bv < 0.3) erkl = `Sehr schmaler Ring (b = ${bv.toFixed(2)}). Die Formel \\(A = 2\\pi r_m \\cdot b\\) ist besonders intuitiv: aufgeschnittener Ring ≈ Rechteck.`;
+  if (bv < 0.3) erkl = `Sehr schmaler Ring (b = ${bv.toFixed(2)}). Aufgeschnitten und gestreckt sieht er fast wie ein Rechteck aus. \\(A = 2\\pi r_m \\cdot b\\) gilt aber für jeden Ring genau.`;
   else if (rv < 0.5) erkl = `Innenradius klein (r = ${rv.toFixed(1)}) — der Ring nimmt fast die ganze Kreisfläche ein.`;
   else erkl = `Verschiebe \\(R\\) und \\(r\\) — die Ringfläche reagiert sofort. Beachte: \\(A = R^2\\pi - r^2\\pi\\) und \\(A = 2\\pi r_m b\\) liefern stets denselben Wert.`;
   erklRing.innerHTML = erkl;
@@ -2938,11 +3136,11 @@ function drawSektor() {
 
   let erkl;
   // Variablen kursiv wie im MathJax daneben
-  if (phi === 0) erkl = `Bei <em>φ</em> = 0° entartet der Sektor zu einem Strahl (keine Fläche).`;
+  if (phi === 0) erkl = `Bei <em>φ</em> = 0° wird der Sektor zu einer Strecke (keine Fläche).`;
   else if (phi <= 45) erkl = `Schmaler Sektor (${phi}°). Anteil am Vollkreis: ${anteil.toFixed(1)} %.`;
   else if (phi === 90) erkl = `Viertelkreis: <em>φ</em> = 90°, Anteil = 25 %.`;
   else if (phi === 180) erkl = `Halbkreis: Sehne = Durchmesser, Bogenlänge = π·<em>r</em>.`;
-  else if (phi === 360) erkl = `Vollkreis. Hier degeneriert die Sektorformel zur Kreisformel <em>A</em> = π·<em>r</em>².`;
+  else if (phi === 360) erkl = `Vollkreis. Hier wird die Sektorformel zur Kreisformel <em>A</em> = π·<em>r</em>².`;
   else erkl = `Sektor mit <em>φ</em> = ${phi}°. Anteil am Vollkreis: ${anteil.toFixed(1)} %.`;
   erklSek.innerHTML = erkl;
 }
@@ -3193,11 +3391,11 @@ function drawSegment() {
 
   let erkl;
   // Variablen kursiv wie im MathJax daneben
-  if (phi === 0) erkl = `Bei <em>φ</em> = 0° entartet das Segment zu einer Strecke (keine Fläche).`;
-  else if (phi === 360) erkl = `Bei <em>φ</em> = 360° umfasst das „Segment" den ganzen Kreis; Sehne und Dreieck entarten zu Punkten.`;
-  else if (phi === 180) erkl = `Halbkreis: Segmentfläche = halber Kreis (das Dreieck degeneriert zur Strecke).`;
-  else if (phi < 90) erkl = `Dünnes Segment: Sehne ≈ Bogen, Höhe <em>h</em> klein.`;
-  else if (phi < 180) erkl = `Segment (blau) = Sektor (grau-gestrichelt) minus Dreieck (orange).`;
+  if (phi === 0) erkl = `Bei <em>φ</em> = 0° wird das Segment zu einem Punkt (keine Fläche).`;
+  else if (phi === 360) erkl = `Bei <em>φ</em> = 360° umfasst das „Segment" den ganzen Kreis; die Sehne wird zu einem Punkt, das Dreieck hat keine Fläche mehr.`;
+  else if (phi === 180) erkl = `Halbkreis: Segmentfläche = halber Kreis (das Dreieck hat keine Fläche mehr).`;
+  else if (phi <= 30) erkl = `Dünnes Segment: Die Sehne ist fast so lang wie der Bogen, die Höhe <em>h</em> ist klein.`;
+  else if (phi < 180) erkl = `Segment (blau) = Sektor minus Dreieck (orange).`;
   else erkl = `Grosses Segment (<em>φ</em> &gt; 180°): Sektor und Dreieck liegen auf derselben Seite der Sehne — die Segmentfläche ist Sektor + Dreieck. In der Rechnung „Sektor − Dreieck" wird die Dreiecksfläche darum negativ gezählt.`;
   // Beschriftung ohne freien Platz weggelassen → sagen, wo die Werte stehen
   const fehltMass = fehlt.filter(l => l !== 'A');
@@ -3474,7 +3672,7 @@ window.addEventListener('resize', () => {
     } else if (t < 0.4) {
       erkl = 'Der Ring ist unten längs eines Radius aufgeschnitten und öffnet sich. Der innere Rand ist kürzer als der äussere — beide behalten ihre Länge.';
     } else if (t < 0.99) {
-      erkl = 'Fast gerade: unten der innere Rand \\(2\\pi r\\), oben der äussere \\(2\\pi R\\), dazwischen die Ringbreite \\(b\\).';
+      erkl = 'Der Ring streckt sich: unten der innere Rand \\(2\\pi r\\), oben der äussere \\(2\\pi R\\), dazwischen die Ringbreite \\(b\\).';
     } else {
       erkl = 'Ein Trapez mit Parallelseiten \\(2\\pi r\\) und \\(2\\pi R\\) und Höhe \\(b\\): \\(A = \\tfrac{1}{2}(2\\pi r + 2\\pi R)\\,b = 2\\pi r_m b\\). Die grüne Mittellinie ist genau \\(2\\pi r_m\\).';
     }
