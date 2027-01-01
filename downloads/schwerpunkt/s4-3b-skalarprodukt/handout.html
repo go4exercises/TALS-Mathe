@@ -31,47 +31,67 @@ MathJax = {
   </header>
 
 
-  <h2>1. Definition</h2>
+  <h2>1. Zwei Formeln, eine Zahl</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Skalarprodukt</div>
-    <p>Geometrisch: \( \vec{a} \cdot \vec{b} = |\vec{a}|\,|\vec{b}|\cos\varphi \) (Zwischenwinkel
-    \(\varphi\)) — komponentenweise: \( a_1b_1 + a_2b_2\ (+\,a_3b_3) \). Das Ergebnis ist eine
-    <strong>Zahl</strong>: «Vektor · Vektor = Skalar». Spezialfall
-    \( \vec{a} \cdot \vec{a} = |\vec{a}|^2 \).</p>
+    <p>Mit Beträgen und Zwischenwinkel (\( 0° \leq \varphi \leq 180° \), beide Pfeile beginnen im gleichen Punkt):</p>
+    \[ \vec{a} \cdot \vec{b} = |\vec{a}| \cdot |\vec{b}| \cdot \cos\varphi \]
+    <p>In Komponenten, Produkte bilden und summieren (im Raum mit dritter Komponente):</p>
+    \[ \vec{a} \cdot \vec{b} = a_1b_1 + a_2b_2\ (+\,a_3b_3) \]
+    <p>Das Ergebnis ist eine <strong>Zahl</strong>, kein Vektor. Mit dem Nullvektor ist es \(0\).
+    Spezialfall: \( \vec{a} \cdot \vec{a} = |\vec{a}|^2 \).</p>
   </div>
 
-  <h2>2. Winkel und Orthogonalität</h2>
+  <h2>2. Winkel und Orthogonalität (\( \vec{a}, \vec{b} \neq \vec{0} \))</h2>
+  \[ \cos\varphi = \frac{\vec{a} \cdot \vec{b}}{|\vec{a}| \cdot |\vec{b}|} \]
+  <table class="ftb-tabelle">
+    <thead><tr><th>Skalarprodukt</th><th>Zwischenwinkel</th><th>Grenzfall</th></tr></thead>
+    <tbody>
+      <tr><td>\( \vec{a} \cdot \vec{b} > 0 \)</td><td class="li">spitz</td><td class="li">gleiche Richtung: \( \varphi = 0° \), grösster Wert \( |\vec{a}||\vec{b}| \)</td></tr>
+      <tr><td>\( \vec{a} \cdot \vec{b} = 0 \)</td><td class="li">recht, \( \vec{a} \perp \vec{b} \) (<strong>orthogonal</strong>)</td><td class="li"></td></tr>
+      <tr><td>\( \vec{a} \cdot \vec{b} < 0 \)</td><td class="li">stumpf</td><td class="li">entgegengesetzt: \( \varphi = 180° \), kleinster Wert \( -|\vec{a}||\vec{b}| \)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Orthogonalen Vektor finden:</strong> In der Ebene Komponenten tauschen und ein Vorzeichen drehen:
+  \( \binom{a_1}{a_2} \perp \binom{-a_2}{a_1} \). Im Raum gibt es unendlich viele orthogonale Richtungen.</p>
+
+  <h2>3. Rechenregeln</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Winkelformel</td><td>\( \cos\varphi = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{a}|\,|\vec{b}|} \)</td></tr>
-      <tr><td class="li">Vorzeichen</td><td class="li">\( > 0 \): spitz · \( = 0 \): <strong>orthogonal</strong> · \( < 0 \): stumpf</td></tr>
-      <tr><td class="li">Grenzfälle</td><td>\( \varphi = 0°/180° \): kollinear, \( \pm|\vec{a}||\vec{b}| \)</td></tr>
+      <tr><td class="li" style="width:35%">vertauschen</td><td>\( \vec{a} \cdot \vec{b} = \vec{b} \cdot \vec{a} \)</td></tr>
+      <tr><td class="li">ausmultiplizieren</td><td>\( \vec{a} \cdot (\vec{b} + \vec{c}) = \vec{a} \cdot \vec{b} + \vec{a} \cdot \vec{c} \)</td></tr>
+      <tr><td class="li">Zahl herausziehen</td><td>\( (s\vec{a}) \cdot \vec{b} = s\,(\vec{a} \cdot \vec{b}) \)</td></tr>
+      <tr><td class="li">Quadrat einer Summe</td><td>\( |\vec{a} + \vec{b}|^2 = |\vec{a}|^2 + 2\,\vec{a} \cdot \vec{b} + |\vec{b}|^2 \)</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Kein Assoziativgesetz:</strong> \( (\vec{a} \cdot \vec{b}) \cdot \vec{c} \) ist ein Vielfaches von \( \vec{c} \),
+  \( \vec{a} \cdot (\vec{b} \cdot \vec{c}) \) ein Vielfaches von \( \vec{a} \). Durch Vektoren kann man nicht dividieren.</p>
+
+  <h2>4. Normalprojektion und Arbeit</h2>
+  <div class="block block-def">
+    <div class="block-titel">📘 Der Schatten von a auf b</div>
+    <svg viewBox="0 0 254 202" style="display:block;width:66mm;height:auto;margin:2mm auto;background:#fff" role="img" aria-label="Die Pfeile a und b beginnen im gleichen Punkt. Das Lot von der Spitze von a trifft die Gerade durch b. Bis zum Lotfusspunkt reicht die Projektion, der Rest q steht quer zu b.""><line x1="10" y1="192" x2="10" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="36" y1="192" x2="36" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="62" y1="192" x2="62" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="88" y1="192" x2="88" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="114" y1="192" x2="114" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="140" y1="192" x2="140" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="166" y1="192" x2="166" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="192" y1="192" x2="192" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="218" y1="192" x2="218" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="244" y1="192" x2="244" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="192" x2="244" y2="192" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="166" x2="244" y2="166" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="140" x2="244" y2="140" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="114" x2="244" y2="114" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="88" x2="244" y2="88" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="62" x2="244" y2="62" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="36" x2="244" y2="36" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="10" x2="244" y2="10" stroke="#e3e6ea" stroke-width="1"/><line x1="10" y1="166" x2="244" y2="166" stroke="#6b7280" stroke-width="1.3"/><line x1="62" y1="192" x2="62" y2="10" stroke="#6b7280" stroke-width="1.3"/><path d="M251 166l-8 -3.5v7z" fill="#6b7280"/><path d="M62 3l-3.5 8h7z" fill="#6b7280"/><text x="244" y="159" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">x</text><text x="72" y="14" text-anchor="middle" font-size="12" fill="#6b7280" font-family="JetBrains Mono" font-weight="700">y</text><text x="10" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−2</text><text x="36" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="88" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="114" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="140" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="166" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><text x="192" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">5</text><text x="218" y="179" text-anchor="middle" font-size="10" fill="#6b7280" font-family="JetBrains Mono">6</text><text x="57" y="195.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">−1</text><text x="57" y="143.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">1</text><text x="57" y="117.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">2</text><text x="57" y="91.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">3</text><text x="57" y="65.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">4</text><text x="57" y="39.5" text-anchor="end" font-size="10" fill="#6b7280" font-family="JetBrains Mono">5</text><line x1="10" y1="192" x2="244" y2="75.0" stroke="#b8c4d4" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="192" y1="36" x2="218" y2="88" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="192" y1="36" x2="36" y2="114" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/><path d="M214.0 80.0L205.9 84.0L210.0 92.0" fill="none" stroke="#6b7280" stroke-width="1.3"/><line x1="62" y1="166" x2="185.6" y2="42.4" stroke="#1a4f8a" stroke-width="2.6"/><polygon points="192,36 188.5,45.2 182.8,39.5" fill="#1a4f8a"/><line x1="62" y1="166" x2="210.0" y2="92.0" stroke="#1f6b3a" stroke-width="2.6"/><polygon points="218,88 211.7,95.6 208.2,88.4" fill="#1f6b3a"/><line x1="62" y1="166" x2="106.0" y2="144.0" stroke="#b85c00" stroke-width="2.6"/><polygon points="114,140 107.7,147.6 104.2,140.4" fill="#b85c00"/><line x1="62" y1="166" x2="40.0" y2="122.0" stroke="#5b3b8c" stroke-width="2.2"/><polygon points="36,114 43.6,120.3 36.4,123.8" fill="#5b3b8c"/><text x="159.5" y="89.9" text-anchor="middle" font-size="13" fill="#1a4f8a" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">a</text><text x="107.5" y="158.8" text-anchor="middle" font-size="13" fill="#b85c00" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">b</text><text x="189.4" y="121.1" text-anchor="middle" font-size="13" fill="#1f6b3a" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">a<tspan baseline-shift="sub" font-size="9">b</tspan></text><text x="36" y="140.6" text-anchor="middle" font-size="13" fill="#5b3b8c" font-family="JetBrains Mono" font-weight="700" stroke="#fff" stroke-width="4" paint-order="stroke">q</text></svg>
+    \[ \vec{a}_b = \frac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2} \cdot \vec{b}, \qquad |\vec{a}_b| = \frac{|\vec{a} \cdot \vec{b}|}{|\vec{b}|} \]
+    <p>\( \vec{a}_b \) ist der Anteil von \( \vec{a} \) längs \( \vec{b} \). Bei stumpfem Winkel zeigt er gegen \( \vec{b} \).
+    Der Anteil quer zu \( \vec{b} \) ist der Rest \( \vec{q} = \vec{a} - \vec{a}_b \), es gilt \( \vec{q} \cdot \vec{b} = 0 \).</p>
+  </div>
+  <p><strong>Physik:</strong> Für die Arbeit zählt nur der Kraftanteil längs des Wegs: \( W = \vec{F} \cdot \vec{s} = |\vec{F}||\vec{s}|\cos\varphi \).
+  Eine Kraft senkrecht zum Weg leistet keine Arbeit, eine Kraft gegen den Weg negative.</p>
+
+  <h2>5. Winkel in Figuren</h2>
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:35%">Winkel bei der Ecke \(A\)</td><td class="li">Vektoren <strong>von \(A\) weg</strong>: \( \vec{AB} \) und \( \vec{AC} \). Ist einer umgedreht, entsteht der Nebenwinkel \( 180° - \varphi \).</td></tr>
+      <tr><td class="li">rechter Winkel bei \(A\)?</td><td class="li">\( \vec{AB} \cdot \vec{AC} = 0 \) prüfen</td></tr>
+      <tr><td class="li">Punkt \(P\) auf einer Achse mit rechtem Winkel über \(AB\)</td><td class="li">\(P\) mit einer Unbekannten ansetzen, \( \vec{PA} \cdot \vec{PB} = 0 \) gibt eine quadratische Gleichung</td></tr>
+      <tr><td class="li">Fläche des Dreiecks \(ABC\)</td><td class="li">\( F = \tfrac{1}{2} \cdot |\vec{AB}| \cdot |\vec{AC}| \cdot \sin\alpha \)</td></tr>
     </tbody>
   </table>
 
-  <h2>3. Rechenregeln</h2>
-  <p>Kommutativ (\( \vec{a} \cdot \vec{b} = \vec{b} \cdot \vec{a} \)), distributiv,
-  Skalare herausziehbar. <strong>Kein</strong> Assoziativgesetz — \( (\vec{a} \cdot \vec{b})\vec{c} \)
-  ist ein Vektor; Division durch Vektoren ist sinnlos.</p>
-
-  <h2>4. Normalprojektion</h2>
-  <div class="block block-def">
-    <div class="block-titel">📘 Projektion («Schattenwurf»)</div>
-    <p>\( \vec{a}_b = \dfrac{\vec{a} \cdot \vec{b}}{|\vec{b}|^2}\,\vec{b} \), Betrag
-    \( |\vec{a}_b| = \dfrac{|\vec{a} \cdot \vec{b}|}{|\vec{b}|} \) — der wirksame Anteil von
-    \( \vec{a} \) in Richtung \( \vec{b} \). Physik: Arbeit \( W = \vec{F} \cdot \vec{s} \).</p>
-  </div>
-
-  <h2>5. Winkel in Figuren</h2>
-  <p>Innenwinkel bei Ecke \(A\): Vektoren <strong>von \(A\) weg</strong> (\( \vec{AB} \),
-  \( \vec{AC} \)) in die Winkelformel. Falsche Pfeilrichtung liefert den Nebenwinkel
-  \( 180° - \varphi \). Rechtwinkligkeit: Skalarprodukt der anliegenden Seitenvektoren gleich null.</p>
-
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Produkte der Komponenten <strong>summieren</strong> — die Zahl verrät den Winkel:
-    positiv/null/negativ = spitz/senkrecht/stumpf. Projektion = wirksamer Anteil.
-    Bei Figuren: Pfeile von der Ecke weg.</p>
+    <p>Produkte der Komponenten <strong>summieren</strong>. Das Vorzeichen verrät den Winkel: positiv spitz, null recht,
+    negativ stumpf. Bei Figuren: beide Pfeile von der Ecke weg.</p>
   </div>
 
   <footer class="doc-fuss">

@@ -5173,12 +5173,18 @@ O_HANDOUT = r'''
   <h2>1. Parametergleichung</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Gerade</div>
-    <p>\( g:\ \vec{r} = \vec{r}_A + t\,\vec{u} \), \( t \in \mathbb{R} \) — Stützpunkt \(A\),
-    Richtungsvektor \( \vec{u} \neq \vec{0} \); gilt in Ebene und Raum. Aus zwei Punkten:
-    \( \vec{u} = \vec{AB} \). Stützpunkt und Richtung sind nicht eindeutig.</p>
+    <p>\( g:\ \vec{r} = \vec{r}_A + t\,\vec{u} \), \( t \in \mathbb{R} \) — Stützpunkt \(A\) mit Stützvektor \( \vec{r}_A \),
+    Richtungsvektor \( \vec{u} \neq \vec{0} \); gilt in Ebene und Raum. Aus zwei Punkten: \( \vec{u} = \vec{AB} \).</p>
+    <p>Die Gleichung ist nicht eindeutig: Als Stützpunkt geht jeder Punkt der Geraden, als Richtungsvektor jedes
+    Vielfache von \( \vec{u} \) ausser \( \vec{0} \).</p>
   </div>
   <p><strong>Punktprobe:</strong> komponentenweise nach \(t\) auflösen — alle Komponenten müssen
-  <strong>dasselbe</strong> \(t\) liefern.</p>
+  <strong>dasselbe</strong> \(t\) liefern. Ist eine Komponente von \( \vec{u} \) null, muss die Koordinate des Punktes dort
+  mit jener von \(A\) übereinstimmen.</p>
+  <p><strong>Funktionsgleichung</strong> (nur in der Ebene): \(t\) eliminieren gibt \( y = mx + b \) mit
+  \( m = \tfrac{u_2}{u_1} \), falls \( u_1 \neq 0 \). Umgekehrt: Stützpunkt \( (0 \mid b) \), Richtung \( \binom{1}{m} \).</p>
+  <p><strong>Parallele</strong> durch einen Punkt: gleiche Richtung. <strong>Senkrechte</strong> in der Ebene: Komponenten
+  vertauschen und ein Vorzeichen wechseln, aus \( \binom{u_1}{u_2} \) wird \( \binom{-u_2}{u_1} \).</p>
 
   <h2>2. Gegenseitige Lage</h2>
   <table class="ftb-tabelle">
@@ -5187,27 +5193,32 @@ O_HANDOUT = r'''
       <tr><td class="li">ja</td><td class="li">Stützpunkt auf der anderen Geraden</td><td class="li"><strong>identisch</strong></td></tr>
       <tr><td class="li">ja</td><td class="li">Stützpunkt nicht darauf</td><td class="li"><strong>echt parallel</strong></td></tr>
       <tr><td class="li">nein</td><td class="li">Gleichsetzen lösbar</td><td class="li"><strong>schneidend</strong></td></tr>
-      <tr><td class="li">nein</td><td class="li">Gleichsetzen unlösbar (nur Raum)</td><td class="li"><strong>windschief</strong></td></tr>
+      <tr><td class="li">nein</td><td class="li">Gleichsetzen unlösbar (nur im Raum)</td><td class="li"><strong>windschief</strong></td></tr>
     </tbody>
   </table>
   <p>Beim Gleichsetzen <strong>verschiedene Parameternamen</strong> (\(t\), \(s\)) verwenden!
-  Im Raum: Zwei Komponenten bestimmen \(t\), \(s\) — die dritte testet.</p>
+  Im Raum: Zwei Gleichungen bestimmen \(t\) und \(s\), die dritte ist der Test. Den Schnittpunkt liefert \(t\) in \(g\), die Probe \(s\) in \(h\).</p>
 
   <h2>3. Schnittwinkel</h2>
   \[ \cos\varphi = \frac{|\vec{u} \cdot \vec{v}|}{|\vec{u}|\,|\vec{v}|}, \qquad 0° \leq \varphi \leq 90° \]
-  <p>Der Betrag erzwingt den spitzen Winkel. Senkrecht: \( \vec{u} \cdot \vec{v} = 0 \).</p>
+  <p>Der Schnittwinkel ist höchstens \( 90° \), dafür sorgt der Betrag im Zähler. Senkrecht: \( \vec{u} \cdot \vec{v} = 0 \).</p>
 
   <h2>4. Abstand Punkt–Gerade (Lot)</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Lot-Rezept</div>
-    <p>(1) Laufender Punkt \( F = A + t\,\vec{u} \) · (2) Lotbedingung
-    \( \vec{PF} \cdot \vec{u} = 0 \) → \(t\) · (3) Abstand \( d = |\vec{PF}| \).</p>
+    <p>(1) Laufender Punkt \(F\) mit \( \vec{r}_F = \vec{r}_A + t\,\vec{u} \)<br>
+    (2) Lotbedingung \( \vec{PF} \cdot \vec{u} = 0 \), daraus \(t\)<br>
+    (3) \(t\) einsetzen: Lotfusspunkt \(F\), Abstand \( d = |\vec{PF}| \)</p>
+    <p>Punkte von \(g\) mit Abstand \( e \gt d \) von \(P\): Sie liegen auf beiden Seiten \( \sqrt{e^2 - d^2} \) von \(F\) entfernt.
+    Durch \( |\vec{u}| \) geteilt gibt das die Änderung von \(t\).</p>
   </div>
 
   <h2>5. Bewegungen</h2>
   <p>\( \vec{r}(t) = \vec{r}_0 + t\,\vec{v} \) mit \(t\) = Zeit; Tempo \( = |\vec{v}| \).
   <strong>Kollision</strong> braucht gleichen Ort bei <strong>gleichem</strong> \(t\) —
   Bahnschnitt erlaubt \( t \neq s \).</p>
+  <p>Mit der \(z\)-Achse nach oben: Steigwinkel \( \alpha \) aus \( \tan\alpha = \dfrac{|v_3|}{\sqrt{v_1^2 + v_2^2}} \).
+  Umrechnen: \(1\) m/s \(= 3.6\) km/h.</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
@@ -5222,24 +5233,24 @@ O_FORMELAUSZUG = r'''
     <tbody>
       <tr><td class="li" style="width:35%">Gerade</td><td>\( \vec{r} = \vec{r}_A + t\,\vec{u} \)</td></tr>
       <tr><td class="li">aus zwei Punkten</td><td>\( \vec{u} = \vec{AB} = \vec{r}_B - \vec{r}_A \)</td></tr>
-      <tr><td class="li">Punktprobe</td><td class="li">alle Komponenten → dasselbe \(t\)</td></tr>
-      <tr><td class="li">Ebene: Umrechnung</td><td>\( m = u_2/u_1 \) → \( y = mx + b \) (im Raum unmöglich)</td></tr>
+      <tr><td class="li">Punktprobe</td><td class="li">alle Komponenten → dasselbe \(t\); wo \( u_i = 0 \) ist, Koordinate direkt vergleichen</td></tr>
+      <tr><td class="li">Ebene: Umrechnung</td><td>\( m = \tfrac{u_2}{u_1} \) für \( u_1 \neq 0 \), dann \( y = mx + b \)</td></tr>
     </tbody>
   </table>
 
   <h2>2. Lage zweier Geraden</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">identisch / parallel</td><td class="li">Richtungen kollinear; Punktprobe entscheidet</td></tr>
+      <tr><td class="li" style="width:35%">identisch / echt parallel</td><td class="li">Richtungen kollinear; Punktprobe entscheidet</td></tr>
       <tr><td class="li">schneidend</td><td class="li">gleichsetzen (\(t\), \(s\)!) — System lösbar</td></tr>
-      <tr><td class="li">windschief (nur Raum)</td><td class="li">nicht kollinear + System unlösbar</td></tr>
+      <tr><td class="li">windschief (nur im Raum)</td><td class="li">nicht kollinear + System unlösbar</td></tr>
     </tbody>
   </table>
 
   <h2>3. Winkel und Abstand</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Schnittwinkel</td><td>\( \cos\varphi = \dfrac{|\vec{u} \cdot \vec{v}|}{|\vec{u}|\,|\vec{v}|} \) (spitz)</td></tr>
+      <tr><td class="li" style="width:35%">Schnittwinkel</td><td>\( \cos\varphi = \dfrac{|\vec{u} \cdot \vec{v}|}{|\vec{u}|\,|\vec{v}|} \) (höchstens \( 90° \))</td></tr>
       <tr><td class="li">senkrecht</td><td>\( \vec{u} \cdot \vec{v} = 0 \)</td></tr>
       <tr><td class="li">Abstand Punkt–Gerade</td><td>\( \vec{PF} \cdot \vec{u} = 0 \) → \(t\) → \( d = |\vec{PF}| \)</td></tr>
     </tbody>
@@ -5255,138 +5266,199 @@ O_FORMELAUSZUG = r'''
   </table>
 '''
 
+O_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (4, 5, 6, 7, 8, 10, 12)}
+
+O_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
+O_TDS_INTRO = r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>14 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende.
+    <strong>Hilfsmittel:</strong> Formelsammlung Promath und Taschenrechner. Runde Näherungen auf zwei
+    Dezimalen. <strong>Zeitvorgabe:</strong> ca. 80 Minuten.</p>
+  </div>
+'''
+
 O_TDS = (
-    A_TDS_INTRO
+    O_TDS_INTRO
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Schreibe in die Lücken:</p>
     <div class="lueckentext">
-      Die Parametergleichung braucht einen <span class="lueck"></span>punkt und einen<br>
-      <span class="lueck"></span>vektor. Windschiefe Geraden gibt es nur im <span class="lueck"></span>.
+      Der Ortsvektor des Stützpunkts heisst <span class="lueck"></span>.<br>
+      Geraden im Raum ohne gemeinsamen Punkt, die nicht parallel sind, heissen <span class="lueck"></span>.<br>
+      Der Schnittwinkel zweier Geraden ist höchstens <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Punkte erzeugen', 1, r'''    <p>\( g:\ \vec{r} = \binom{1}{2} + t\binom{3}{1} \). Berechne die Geradenpunkte für
-    \( t = 0, 1, 2 \) und \( t = -1 \).</p>
-''' + LINS)
-    + aufg(3, 'Gerade durch zwei Punkte', 1, r'''    <p>Stelle die Parametergleichung durch \( A(1 \mid 2) \) und \( B(4 \mid 3) \) auf.</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Punktprobe und Lage</div>\n'
-    + aufg(4, 'Punktprobe', 2, r'''    <p>Liegt \( P(7 \mid 4) \) auf \(g\) aus Aufgabe 2? Und \( Q(4 \mid 4) \)?</p>
-''' + LINS)
-    + aufg(5, 'Parallel oder identisch?', 2, r'''    <p>\( g:\ \vec{r} = \binom{0}{1} + t\binom{2}{1} \) und
-    \( h:\ \vec{r} = \binom{4}{3} + s\binom{-2}{-1} \). Bestimme die Lage.</p>
-''' + LINS)
-    + aufg(6, 'Schnittpunkt', 2, r'''    <p>Berechne den Schnittpunkt von \( g:\ \vec{r} = \binom{1}{2} + t\binom{3}{1} \) und
-    \( h:\ \vec{r} = \binom{0}{5} + s\binom{1}{-1} \).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Winkel und Abstand</div>\n'
-    + aufg(7, 'Schnittwinkel', 2, r'''    <p>Berechne den Schnittwinkel der Geraden aus Aufgabe 6.</p>
-''' + LINS)
-    + aufg(8, 'Senkrecht?', 2, r'''    <p>Stehen die Geraden mit \( \vec{u} = \binom{2}{1} \) und \( \vec{v} = \binom{-1}{2} \)
-    senkrecht?</p>
-''' + LINS)
-    + aufg(9, 'Abstand Punkt–Gerade', 3, r'''    <p>Berechne den Abstand von \( P(4 \mid 0) \) zu
-    \( g:\ \vec{r} = \binom{0}{1} + t\binom{2}{1} \).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Raum und Bewegung</div>\n'
-    + aufg(10, 'Windschief', 3, r'''    <p>Zeige: Die \(x\)-Achse und
-    \( h:\ \vec{r} = \begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix} + s\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \)
-    sind windschief.</p>
-''' + LINS)
-    + aufg(11, 'Bewegung', 2, r'''    <p>\( \vec{r}(t) = \begin{pmatrix} 2 \\ 1 \\ 10 \end{pmatrix} + t\begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix} \)
-    (m, min). Bestimme Position nach 4 min und das Tempo.</p>
-''' + LINS)
-    + aufg(12, 'Einholen', 3, r'''    <p>Zwei Objekte auf einer Linie: \( x_1(t) = 10t \) und \( x_2(t) = 50 + 5t \).
-    Wann und wo trifft das erste das zweite?</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Stütz</strong>punkt · <strong>Richtungs</strong>vektor · <strong>Raum</strong>.</p>''')
-    + loes(2, r'''    <p>\( (1 \mid 2) \), \( (4 \mid 3) \), \( (7 \mid 4) \), \( (-2 \mid 1) \).</p>''')
-    + loes(3, r'''    <p>\( \vec{r} = \binom{1}{2} + t\binom{3}{1} \) (Richtung \( \vec{AB} \)).</p>''')
-    + loes(4, r'''    <p>\(P\): \( t = 2 \) in beiden Komponenten ✓. \(Q\): \( t = 1 \) vs. \( t = 2 \) —
-    nicht auf \(g\).</p>''')
-    + loes(5, r'''    <p>Richtungen kollinear (Faktor \(-1\)); Punktprobe \( (4 \mid 3) \): \( t = 2 \) in
-    beiden Komponenten — <strong>identisch</strong>.</p>''')
-    + loes(6, r'''    <p>\( 1 + 3t = s \), \( 2 + t = 5 - s \Rightarrow t = 0.5 \), \( s = 2.5 \):
-    Schnittpunkt \( (2.5 \mid 2.5) \).</p>''')
-    + loes(7, r'''    <p>\( \cos\varphi = \tfrac{2}{\sqrt{20}} \Rightarrow \varphi \approx 63.4° \).</p>''')
-    + loes(8, r'''    <p>\( -2 + 2 = 0 \) — ja.</p>''')
-    + loes(9, r'''    <p>\( 5t - 7 = 0 \Rightarrow t = 1.4 \); \( F(2.8 \mid 2.4) \);
-    \( d = \sqrt{7.2} \approx 2.68 \).</p>''')
-    + loes(10, r'''    <p>Richtungen nicht kollinear; Gleichsetzen: \( z \)-Komponente verlangt \( 0 = 3 \) —
-    Widerspruch: windschief.</p>''')
-    + loes(11, r'''    <p>\( (18 \mid 13 \mid 10) \); Tempo \( \sqrt{16+9} = 5 \) m/min.</p>''')
-    + loes(12, r'''    <p>\( 10t = 50 + 5t \Rightarrow t = 10 \); Ort \( x = 100 \).</p>''')
+    + aufg(2, 'Punkte erzeugen', 1, r'''    <p>\( g:\ \vec{r} = \binom{4}{-1} + t\binom{-2}{3} \). Berechne die Punkte von \(g\) für
+    \( t = 0 \), \( t = 1 \) und \( t = -2 \). Welcher Punkt von \(g\) hat die \(x\)-Koordinate \(0\)?</p>
+''' + O_LINS[5])
+    + aufg(3, 'Gerade durch zwei Punkte', 1, r'''    <p>Stell eine Parametergleichung der Geraden durch \( A(1 \mid 6 \mid -2) \) und \( B(4 \mid 4 \mid -2) \) auf.
+    Was sagt die dritte Komponente des Richtungsvektors über die Gerade?</p>
+''' + O_LINS[5])
+    + aufg(4, 'Punktprobe', 2, r'''    <p>Liegen \( P(-5 \mid 10 \mid -2) \) und \( Q(7 \mid 2 \mid 0) \) auf der Geraden aus Aufgabe 3?</p>
+''' + O_LINS[6])
+    + '  <div class="gruppe-titel">Geraden aufstellen und umformen</div>\n'
+    + aufg(5, 'Zwei Darstellungen', 2, r'''    <p>(a) Gib die Gerade \( y = -\tfrac{3}{4}x + 2 \) mit einer Parametergleichung an.</p>
+    <p>(b) Gib die Gerade \( \vec{r} = \binom{2}{-1} + t\binom{4}{6} \) in der Form \( y = mx + b \) an.</p>
+''' + O_LINS[7])
+    + aufg(6, 'Parallele und Senkrechte', 2, r'''    <p>Gegeben sind \( g:\ \vec{r} = \binom{1}{0} + t\binom{3}{4} \) und der Punkt \( P(-2 \mid 5) \). Stell die Gleichung
+    der Geraden durch \(P\) auf, die (a) parallel, (b) senkrecht zu \(g\) ist.</p>
+''' + O_LINS[5])
+    + '  <div class="gruppe-titel">Gegenseitige Lage</div>\n'
+    + aufg(7, 'Echt parallel oder identisch?', 2, r'''    <p>Bestimme die Lage von \(h\) und \(k\) zu \(g\).</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix} + t\begin{pmatrix} 1 \\ -3 \\ 2 \end{pmatrix} \]
+    \[ h:\ \vec{r} = \begin{pmatrix} -1 \\ 9 \\ -7 \end{pmatrix} + s\begin{pmatrix} -2 \\ 6 \\ -4 \end{pmatrix}, \qquad k:\ \vec{r} = \begin{pmatrix} 4 \\ -6 \\ 2 \end{pmatrix} + s\begin{pmatrix} 3 \\ -9 \\ 6 \end{pmatrix} \]
+''' + O_LINS[8])
+    + aufg(8, 'Schnittpunkt und Schnittwinkel in der Ebene', 2, r'''    <p>Berechne den Schnittpunkt und den Schnittwinkel von \( g:\ \vec{r} = \binom{-1}{0} + t\binom{1}{2} \) und
+    \( h:\ \vec{r} = \binom{-4}{4} + s\binom{3}{1} \).</p>
+''' + O_LINS[10])
+    + aufg(9, 'Schnittpunkt im Raum', 3, r'''    <p>Zeige, dass sich \(g\) und \(h\) schneiden, und berechne den Schnittpunkt.</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 0 \\ 5 \\ 1 \end{pmatrix} + t\begin{pmatrix} 1 \\ -2 \\ 2 \end{pmatrix}, \qquad h:\ \vec{r} = \begin{pmatrix} -1 \\ 0 \\ 11 \end{pmatrix} + s\begin{pmatrix} 4 \\ -1 \\ -4 \end{pmatrix} \]
+''' + O_LINS[10])
+    + aufg(10, 'Kein gemeinsamer Punkt', 3, r'''    <p>Zeige, dass \(g\) und \(h\) windschief sind.</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix} + t\begin{pmatrix} 2 \\ 1 \\ -1 \end{pmatrix}, \qquad h:\ \vec{r} = \begin{pmatrix} 1 \\ 5 \\ 1 \end{pmatrix} + s\begin{pmatrix} 1 \\ -1 \\ 3 \end{pmatrix} \]
+''' + O_LINS[10])
+    + '  <div class="gruppe-titel">Winkel, Abstand und Bewegung</div>\n'
+    + aufg(11, 'Schnittwinkel im Raum', 2, r'''    <p>Berechne den Schnittwinkel der Geraden aus Aufgabe 9.</p>
+''' + O_LINS[6])
+    + aufg(12, 'Abstand Punkt–Gerade', 3, r'''    <p>Berechne den Lotfusspunkt und den Abstand von \( P(5 \mid -2 \mid 4) \) zur Geraden \(g\).</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 0 \\ 1 \\ -4 \end{pmatrix} + t\begin{pmatrix} 2 \\ 3 \\ 6 \end{pmatrix} \]
+''' + O_LINS[10])
+    + aufg(13, 'Sinkflug', 3, r'''    <p>Ein Segelflugzeug-Modell fliegt auf der Bahn
+    \( \vec{r}(t) = \begin{pmatrix} 120 \\ -40 \\ 500 \end{pmatrix} + t\begin{pmatrix} 3 \\ -6 \\ -2 \end{pmatrix} \) (Koordinaten in m, \(t\) in s, \(z\) ist die Höhe über Boden).</p>
+    <p>(a) Wo ist es nach \(100\) s? (b) Wie schnell fliegt es in km/h? (c) Wann erreicht es den Boden?
+    (d) Unter welchem Winkel zur Horizontalen sinkt es?</p>
+''' + O_LINS[10])
+    + aufg(14, 'Punkte mit gegebenem Abstand', 3, r'''    <p>Welche Punkte der Geraden \(g\) sind vom Punkt \( P(7 \mid 9 \mid 8) \) genau \(15\) entfernt?</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ 1 \\ -2 \end{pmatrix} \]
+''' + O_LINS[12])
+    + O_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p><strong>Stützvektor</strong>; <strong>windschief</strong>; <strong>\( 90° \)</strong>.</p>''')
+    + loes(2, r'''    <p>\( (4 \mid -1) \), \( (2 \mid 2) \), \( (8 \mid -7) \). Aus \( 4 - 2t = 0 \) folgt \( t = 2 \), der Punkt ist \( (0 \mid 5) \).</p>''')
+    + loes(3, r'''    <p>\( \vec{AB} = \begin{pmatrix} 3 \\ -2 \\ 0 \end{pmatrix} \), also zum Beispiel \( \vec{r} = \begin{pmatrix} 1 \\ 6 \\ -2 \end{pmatrix} + t\begin{pmatrix} 3 \\ -2 \\ 0 \end{pmatrix} \).</p>
+    <p>Die dritte Komponente ist null: Alle Punkte haben \( z = -2 \), die Gerade verläuft horizontal.</p>''')
+    + loes(4, r'''    <p>\(P\): \( 1 + 3t = -5 \) gibt \( t = -2 \), \( 6 - 2t = 10 \) auch, und \( z = -2 \) stimmt. \(P\) liegt auf der Geraden.</p>
+    <p>\(Q\): Die ersten beiden Zeilen geben \( t = 2 \). Aber \( z = 0 \) statt \( -2 \). \(Q\) liegt nicht auf der Geraden.</p>''')
+    + loes(5, r'''    <p>(a) Punkt \( (0 \mid 2) \), \(4\) nach rechts und \(3\) nach unten: \( \vec{r} = \binom{0}{2} + t\binom{4}{-3} \)</p>
+    <p>(b) \( m = \tfrac{6}{4} = \tfrac{3}{2} \). Mit \( (2 \mid -1) \): \( -1 = 3 + b \), also \( b = -4 \) und \( y = \tfrac{3}{2}x - 4 \).</p>''')
+    + loes(6, r'''    <p>(a) \( \vec{r} = \binom{-2}{5} + s\binom{3}{4} \)</p>
+    <p>(b) \( \vec{r} = \binom{-2}{5} + s\binom{-4}{3} \), denn \( 3 \cdot (-4) + 4 \cdot 3 = 0 \).</p>''')
+    + loes(7, r'''    <p>\(h\): Die Richtung ist das \(-2\)-Fache jener von \(g\). Der Stützpunkt \( (-1 \mid 9 \mid -7) \) liegt auf \(g\), alle Zeilen
+    geben \( t = -3 \): <strong>identisch</strong>.</p>
+    <p>\(k\): Die Richtung ist das \(3\)-Fache. Für \( (4 \mid -6 \mid 2) \) geben zwei Zeilen \( t = 2 \), die dritte aber
+    \( t = \tfrac{3}{2} \): <strong>echt parallel</strong>.</p>''')
+    + loes(8, r'''    <p>\( -1 + t = -4 + 3s \) gibt \( t = 3s - 3 \). In \( 2t = 4 + s \) eingesetzt: \( 6s - 6 = 4 + s \), also \( s = 2 \), \( t = 3 \).
+    Schnittpunkt \( (2 \mid 6) \).</p>
+    <p>\( \cos\varphi = \dfrac{|3 + 2|}{\sqrt{5} \cdot \sqrt{10}} = \dfrac{5}{\sqrt{50}} = \dfrac{1}{\sqrt{2}} \), also \( \varphi = 45° \).</p>''')
+    + loes(9, r'''    \[ \begin{aligned} t &= -1 + 4s \\ 5 - 2t &= -s \\ 1 + 2t &= 11 - 4s \end{aligned} \]
+    <p>Erste in zweite: \( 7 - 8s = -s \), also \( s = 1 \), \( t = 3 \). Test in der dritten: \( 1 + 6 = 7 \) und \( 11 - 4 = 7 \) ✓
+    Schnittpunkt \( (3 \mid -1 \mid 7) \).</p>''')
+    + loes(10, r'''    <p>Die Richtungen sind nicht kollinear: Faktor \(2\) in der ersten, \(-1\) in der zweiten Komponente.</p>
+    <p>\( 1 + 2t = 1 + s \) gibt \( s = 2t \). In \( 2 + t = 5 - s \): \( 3t = 3 \), also \( t = 1 \), \( s = 2 \). Dritte Zeile: links
+    \( 3 - 1 = 2 \), rechts \( 1 + 6 = 7 \). Widerspruch, also kein Schnittpunkt: <strong>windschief</strong>.</p>''')
+    + loes(11, r'''    <p>Skalarprodukt \( 4 + 2 - 8 = -2 \), Beträge \( 3 \) und \( \sqrt{33} \):
+    \( \cos\varphi = \dfrac{|-2|}{3\sqrt{33}} \), also \( \varphi \approx 83.34° \).</p>''')
+    + loes(12, r'''    <p>\( \vec{PF} = \begin{pmatrix} 2t - 5 \\ 3t + 3 \\ 6t - 8 \end{pmatrix} \). Lotbedingung: \( 4t - 10 + 9t + 9 + 36t - 48 = 0 \), also \( 49t = 49 \), \( t = 1 \).</p>
+    <p>\( F(2 \mid 4 \mid 2) \), \( d = \sqrt{(-3)^2 + 6^2 + (-2)^2} = \sqrt{49} = 7 \).</p>''')
+    + loes(13, r'''    <p>(a) \( (420 \mid -640 \mid 300) \)</p>
+    <p>(b) \( |\vec{v}| = \sqrt{9 + 36 + 4} = 7 \) m/s, das sind \( 25.2 \) km/h.</p>
+    <p>(c) \( 500 - 2t = 0 \), also nach \( 250 \) s.</p>
+    <p>(d) \( \tan\alpha = \dfrac{2}{\sqrt{9 + 36}} \), also \( \alpha \approx 16.60° \).</p>''')
+    + loes(14, r'''    <p>\( \vec{PF} = \begin{pmatrix} 2t - 6 \\ t - 9 \\ -2t - 6 \end{pmatrix} \). Lotbedingung: \( 4t - 12 + t - 9 + 4t + 12 = 0 \), also \( 9t = 9 \), \( t = 1 \).</p>
+    <p>\( F(3 \mid 1 \mid 0) \), \( d = \sqrt{16 + 64 + 64} = 12 \). Auf \(g\) sind es von \(F\) aus \( \sqrt{15^2 - 12^2} = 9 \), bei
+    \( |\vec{u}| = 3 \) also \(3\) Schritte: \( t = 4 \) und \( t = -2 \).</p>
+    <p>Die Punkte sind \( (9 \mid 4 \mid -6) \) und \( (-3 \mid -2 \mid 6) \).</p>''')
 )
 
 O_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Bei Bewegungen: Kollision heisst gleicher Ort bei gleichem \(t\)!</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen beginnen auf einer
+    neuen Seite am Ende. <strong>Hilfsmittel:</strong> Formelsammlung Promath und Taschenrechner. Runde Näherungen auf
+    zwei Dezimalen. Bei Bewegungen heisst Kollision: gleicher Ort bei gleichem \(t\).</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Aviatik</td><td>Drohnenbahn</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Verkehr</td><td>Überholmanöver</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Vermessung</td><td>Leitungstrasse und Brunnen</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">4</td><td>Städtebau</td><td>Zwei Strassenachsen</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Nautik</td><td>Kollisionskurs?</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Bergbau</td><td>Zwei Stollen (windschief)</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Tiefbau</td><td>Schräge Bohrung</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Vermessung</td><td>Leitung und Brunnen</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Montage</td><td>Zwei Seile in der Halle</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">4</td><td>Aviatik</td><td>Zwei Drohnen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Schifffahrt</td><td>Vorbeifahrt an der Plattform</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Freizeitanlage</td><td>Seilrutsche und Baum</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Drohnenbahn', 2, r'''    <p>Eine Drohne fliegt auf
-    \( \vec{r}(t) = \begin{pmatrix} 2 \\ 1 \\ 10 \end{pmatrix} + t\begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix} \)
-    (m, min).</p>
-    <p>(a) Bestimme Position nach 4 Minuten und das Tempo.</p>
-    <p>(b) Passiert die Drohne den Punkt \( (10 \mid 7 \mid 10) \)? Wann?</p>
-    <p>(c) Warum bleibt die Flughöhe konstant?</p>
-''' + LINS4, tag='Aviatik')
-    + aufg(2, 'Überholmanöver', 2, r'''    <p>Auf einer geraden Strasse: Velo A bei Position \( x_A(t) = 10t \), Velo B bei
-    \( x_B(t) = 50 + 5t \) (Einheiten und Stunden).</p>
-    <p>(a) Wann holt A das Velo B ein, und wo?</p>
-    <p>(b) Wie gross ist der Vorsprung von B nach einer halben Stunde?</p>
-''' + LINS4, tag='Verkehr')
-    + aufg(3, 'Leitungstrasse und Brunnen', 3, r'''    <p>Eine geplante Leitung folgt \( g:\ \vec{r} = \binom{0}{1} + t\binom{2}{1} \)
-    (Koordinaten in hm). Ein Brunnen steht bei \( P(4 \mid 0) \).</p>
-    <p>(a) Berechne den Lotfusspunkt der kürzesten Verbindung.</p>
-    <p>(b) Wie weit liegt der Brunnen von der Trasse entfernt?</p>
-''' + LINS4, tag='Vermessung')
-    + aufg(4, 'Zwei Strassenachsen', 3, r'''    <p>\( g:\ \vec{r} = \binom{1}{2} + t\binom{3}{1} \) und
-    \( h:\ \vec{r} = \binom{0}{5} + s\binom{1}{-1} \) beschreiben zwei Strassenachsen.</p>
-    <p>(a) Berechne den Kreuzungspunkt.</p>
-    <p>(b) Unter welchem Winkel kreuzen sich die Strassen?</p>
-''' + LINS4, tag='Städtebau')
-    + aufg(5, 'Kollisionskurs?', 3, r'''    <p>Zwei Boote (Meter, Sekunden, gleiches \(t\)):
-    \( \vec{r}_1(t) = t\binom{2}{1} \) und \( \vec{r}_2(t) = \binom{6}{-2} + t\binom{-1}{2} \).</p>
-    <p>(a) Schneiden sich die Bahnen? Wo?</p>
-    <p>(b) Kollidieren die Boote?</p>
-''' + LINS4, tag='Nautik')
-    + aufg(6, 'Zwei Stollen (windschief)', 3, r'''    <p>Stollen 1 folgt der \(x\)-Achse; Stollen 2 folgt
-    \( \vec{r} = \begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix} + s\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} \)
-    (Koordinaten in hm).</p>
-    <p>(a) Zeige, dass sich die Stollen nicht kreuzen.</p>
-    <p>(b) In welcher Tiefe unter Stollen 2 verläuft Stollen 1 (z-Differenz)?</p>
-''' + LINS4, tag='Bergbau')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( (18 \mid 13 \mid 10) \); Tempo \( 5 \) m/min.</p>
-    <p>(b) \( 2 + 4t = 10 \Rightarrow t = 2 \); Kontrolle: \( 1 + 3 \cdot 2 = 7 \) ✓,
-    \( z = 10 \) ✓ — ja, nach 2 Minuten.</p>
-    <p>(c) Die \(z\)-Komponente des Geschwindigkeitsvektors ist null.</p>''')
-    + loes(2, r'''    <p>(a) \( 10t = 50 + 5t \Rightarrow t = 10 \) h, Position \(100\).</p>
-    <p>(b) \( x_B(0.5) - x_A(0.5) = 52.5 - 5 = 47.5 \) Einheiten.</p>''')
-    + loes(3, r'''    <p>(a) \( 5t - 7 = 0 \Rightarrow t = 1.4 \): \( F(2.8 \mid 2.4) \).</p>
-    <p>(b) \( d = \sqrt{1.2^2 + 2.4^2} = \sqrt{7.2} \approx 2.68 \) hm.</p>''')
-    + loes(4, r'''    <p>(a) \( t = 0.5 \), \( s = 2.5 \): Kreuzung \( (2.5 \mid 2.5) \).</p>
-    <p>(b) \( \cos\varphi = \tfrac{2}{\sqrt{20}} \Rightarrow \varphi \approx 63.4° \).</p>''')
-    + loes(5, r'''    <p>(a) Mit Parametern \(t\), \(s\): \( s = 2 \), \( t = 2 \) — Schnitt in \( (4 \mid 2) \).</p>
-    <p>(b) Da sogar \( t = s = 2 \): gleicher Ort zur gleichen Zeit — <strong>Kollision</strong>
-    nach 2 s.</p>''')
-    + loes(6, r'''    <p>(a) Richtungen nicht kollinear; \(z\): \( 0 = 3 \) — Widerspruch: windschief.</p>
-    <p>(b) Stollen 1 liegt bei \( z = 0 \), Stollen 2 bei \( z = 3 \) — Differenz \(3\) hm.</p>''')
+    + aufg(1, 'Schräge Bohrung', 2, r'''    <p>Eine Bohrung startet an der Oberfläche in \( A(10 \mid 4 \mid 0) \) und verläuft in Richtung
+    \( \vec{u} = \begin{pmatrix} 2 \\ 3 \\ -6 \end{pmatrix} \). Ein bestehender Stollen liegt auf der Geraden
+    \( h:\ \vec{r} = \begin{pmatrix} 8 \\ 10 \\ -30 \end{pmatrix} + s\begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix} \) (Koordinaten in m, \(z\) nach oben).</p>
+    <p>(a) Zeige, dass die Bohrung den Stollen trifft. In welchem Punkt?</p>
+    <p>(b) Wie lang ist die Bohrung bis dorthin?</p>
+    <p>(c) Welchen Winkel schliesst die Bohrung mit der Vertikalen ein?</p>
+''' + O_LINS[12], tag='Tiefbau')
+    + aufg(2, 'Leitung und Brunnen', 2, r'''    <p>Eine Leitung verläuft auf \( g:\ \vec{r} = \binom{-6}{-1} + t\binom{4}{3} \) (Koordinaten in hm). Ein Brunnen steht
+    in \( P(3 \mid 2) \).</p>
+    <p>(a) Wo muss man die Leitung anzapfen, damit der Anschluss zum Brunnen möglichst kurz wird? Wie lang ist er?</p>
+    <p>(b) Ein Weg führt durch \(P\) parallel zur Leitung. Gib seine Gleichung als Parametergleichung und in der Form
+    \( y = mx + b \) an.</p>
+    <p>(c) In welchen Punkten ist die Leitung genau \(5\) hm vom Brunnen entfernt?</p>
+''' + O_LINS[12], tag='Vermessung')
+    + aufg(3, 'Zwei Seile in der Halle', 3, r'''    <p>In einer Halle sind zwei Seile gerade gespannt (Koordinaten in m): Seil 1 von \( A(0 \mid 0 \mid 0) \) nach
+    \( B(6 \mid 4 \mid 5) \), Seil 2 von \( C(6 \mid 0 \mid 2) \) nach \( D(0 \mid 4 \mid 4) \).</p>
+    <p>(a) Zeige, dass sich die Seile nicht berühren.</p>
+    <p>(b) Der Befestigungspunkt \(D\) wird vertikal verschoben. Auf welcher Höhe berühren sich die Seile, und wo?</p>
+    <p>(c) Unter welchem Winkel kreuzen sie sich dann?</p>
+''' + O_LINS[12], tag='Montage')
+    + aufg(4, 'Zwei Drohnen', 3, r'''    <p>Zwei Drohnen starten gleichzeitig (Koordinaten in m, \(t\) in s):</p>
+    \[ \vec{r}_1(t) = \begin{pmatrix} 0 \\ 10 \\ 20 \end{pmatrix} + t\begin{pmatrix} 6 \\ 3 \\ 2 \end{pmatrix}, \qquad \vec{r}_2(t) = \begin{pmatrix} 120 \\ 25 \\ 70 \end{pmatrix} + t\begin{pmatrix} -4 \\ 1 \\ -2 \end{pmatrix} \]
+    <p>(a) Wie schnell fliegt Drohne 1 in km/h?</p>
+    <p>(b) Zeige, dass sich die Flugbahnen schneiden, und berechne den Kreuzungspunkt.</p>
+    <p>(c) Kollidieren die Drohnen? Wie weit sind sie voneinander entfernt, wenn die erste im Kreuzungspunkt ist?</p>
+''' + O_LINS[12], tag='Aviatik')
+    + aufg(5, 'Vorbeifahrt an der Plattform', 3, r'''    <p>Ein Boot fährt auf der Bahn \( \vec{r}(t) = \binom{-200}{-50} + t\binom{4}{3} \) (Koordinaten in m, \(t\) in s). Eine
+    Badeplattform liegt in \( P(85 \mid 70) \).</p>
+    <p>(a) Wann ist das Boot der Plattform am nächsten, und wie weit ist es dann entfernt?</p>
+    <p>(b) Wie lange ist das Boot höchstens \(125\) m von der Plattform entfernt?</p>
+''' + O_LINS[10], tag='Schifffahrt')
+    + aufg(6, 'Seilrutsche und Baum', 3, r'''    <p>Eine Seilrutsche führt von \( A(0 \mid 0 \mid 64) \) geradlinig nach \( B(240 \mid -180 \mid 24) \). Die Spitze eines
+    Baumes ist in \( P(128 \mid -94 \mid 38) \) (Koordinaten in m, der Durchhang wird vernachlässigt).</p>
+    <p>(a) Wie lang ist das Seil? Unter welchem Winkel zur Horizontalen fällt es?</p>
+    <p>(b) Bestimme eine Gleichung der Geraden \(AB\) mit möglichst kleinen ganzzahligen Richtungskomponenten.</p>
+    <p>(c) Vorgesehen ist ein Abstand von mindestens \(6\) m zum Baum. Ist das erfüllt?</p>
+''' + O_LINS[12], tag='Freizeitanlage')
+    + O_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) Gleichsetzen: \( 10 + 2t = 8 + 4s \), \( 4 + 3t = 10 + 3s \), \( -6t = -30 \). Die dritte gibt \( t = 5 \), die erste \( s = 3 \).
+    Test in der zweiten: \( 19 = 19 \) ✓ Treffpunkt \( (20 \mid 19 \mid -30) \).</p>
+    <p>(b) \( |\vec{u}| = \sqrt{4 + 9 + 36} = 7 \), die Länge ist \( 5 \cdot 7 = 35 \) m.</p>
+    <p>(c) Nach unten zeigt \( \begin{pmatrix} 0 \\ 0 \\ -1 \end{pmatrix} \): \( \cos\varphi = \dfrac{6}{7} \), also \( \varphi \approx 31.00° \).</p>''')
+    + loes(2, r'''    <p>(a) \( \vec{PF} = \binom{4t - 9}{3t - 3} \). Lotbedingung: \( 16t - 36 + 9t - 9 = 0 \), also \( t = 1.8 \) und \( F(1.2 \mid 4.4) \).
+    Der Anschluss ist \( \sqrt{(-1.8)^2 + 2.4^2} = 3 \) hm lang.</p>
+    <p>(b) \( \vec{r} = \binom{3}{2} + s\binom{4}{3} \). Mit \( m = \tfrac{3}{4} \) folgt \( 2 = \tfrac{9}{4} + b \), also \( y = \tfrac{3}{4}x - \tfrac{1}{4} \).</p>
+    <p>(c) Von \(F\) aus sind es \( \sqrt{5^2 - 3^2} = 4 \) hm, bei \( |\vec{u}| = 5 \) also \( 0.8 \) Schritte: \( t = 1 \) und \( t = 2.6 \).
+    Die Punkte sind \( (-2 \mid 2) \) und \( (4.4 \mid 6.8) \).</p>''')
+    + loes(3, r'''    <p>(a) Seil 1: \( \vec{r} = t\begin{pmatrix} 6 \\ 4 \\ 5 \end{pmatrix} \), Seil 2: \( \vec{r} = \begin{pmatrix} 6 \\ 0 \\ 2 \end{pmatrix} + s\begin{pmatrix} -6 \\ 4 \\ 2 \end{pmatrix} \). Zweite Zeile: \( t = s \). Erste Zeile:
+    \( 6t = 6 - 6s \), also \( t = s = 0.5 \). Dritte Zeile: links \( 2.5 \), rechts \( 3 \). Widerspruch, die Seile berühren sich nicht.</p>
+    <p>(b) \( t = s = 0.5 \) bleibt. Seil 2 muss dort auf der Höhe \( 2.5 \) m sein. Das ist die Mitte von \(CD\):
+    \( \tfrac{2 + z}{2} = 2.5 \), also \( z = 3 \). \(D\) muss auf \(3\) m Höhe sein. Die Seile berühren sich in \( (3 \mid 2 \mid 2.5) \).</p>
+    <p>(c) Die Richtung von Seil 2 ist nun \( \begin{pmatrix} -6 \\ 4 \\ 1 \end{pmatrix} \): \( \cos\varphi = \dfrac{|-36 + 16 + 5|}{\sqrt{77} \cdot \sqrt{53}} \), also
+    \( \varphi \approx 76.42° \).</p>''')
+    + loes(4, r'''    <p>(a) \( \sqrt{36 + 9 + 4} = 7 \) m/s, das sind \( 25.2 \) km/h.</p>
+    <p>(b) Mit \(t\) und \(s\): \( 6t = 120 - 4s \), \( 10 + 3t = 25 + s \), \( 20 + 2t = 70 - 2s \). Aus der zweiten folgt \( s = 3t - 15 \), in der
+    ersten \( 18t = 180 \), also \( t = 10 \), \( s = 15 \). Test in der dritten: \( 40 = 40 \) ✓ Kreuzungspunkt \( (60 \mid 40 \mid 40) \).</p>
+    <p>(c) Nein: Drohne 1 ist nach \(10\) s dort, Drohne 2 erst nach \(15\) s. Nach \(10\) s ist Drohne 2 in \( (80 \mid 35 \mid 50) \). Der
+    Abstand ist \( \sqrt{20^2 + (-5)^2 + 10^2} = \sqrt{525} \approx 22.91 \) m.</p>''')
+    + loes(5, r'''    <p>(a) \( \vec{PF} = \binom{4t - 285}{3t - 120} \). Lotbedingung: \( 16t - 1140 + 9t - 360 = 0 \), also \( t = 60 \) s. Dann ist
+    \( \vec{PF} = \binom{-45}{60} \), der Abstand \(75\) m.</p>
+    <p>(b) Auf der Bahn sind es vom Lotfusspunkt aus \( \sqrt{125^2 - 75^2} = 100 \) m in beide Richtungen. Das Tempo ist
+    \( \sqrt{16 + 9} = 5 \) m/s, die \(200\) m dauern \(40\) s (von \( t = 40 \) bis \( t = 80 \)).</p>''')
+    + loes(6, r'''    <p>(a) \( \vec{AB} = \begin{pmatrix} 240 \\ -180 \\ -40 \end{pmatrix} \), \( |\vec{AB}| = \sqrt{91\,600} \approx 302.65 \) m. Horizontal sind es
+    \( \sqrt{240^2 + 180^2} = 300 \) m: \( \tan\alpha = \tfrac{40}{300} \), also \( \alpha \approx 7.59° \).</p>
+    <p>(b) Durch \(20\) geteilt: \( \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 64 \end{pmatrix} + t\begin{pmatrix} 12 \\ -9 \\ -2 \end{pmatrix} \)</p>
+    <p>(c) \( \vec{PF} = \begin{pmatrix} 12t - 128 \\ -9t + 94 \\ -2t + 26 \end{pmatrix} \). Lotbedingung: \( 144t - 1536 + 81t - 846 + 4t - 52 = 0 \), also
+    \( 229t = 2434 \), \( t \approx 10.629 \). Das liegt zwischen \(0\) und \(20\), der Lotfusspunkt ist also auf dem Seil. Der Abstand ist
+    \( |\vec{PF}| \approx 5.04 \) m. Die \(6\) m sind nicht eingehalten.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
