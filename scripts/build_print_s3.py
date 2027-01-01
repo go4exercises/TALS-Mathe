@@ -5630,53 +5630,139 @@ Q_SERIE = (
 #  s4-2b  PYRAMIDEN, KEGEL UND STÜMPFE
 # ═══════════════════════════════════════════════════════════════════
 
+R_LINS = {n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>' for n in (2, 3, 4, 5, 6, 7, 8, 9)}
+R_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
+R_BILD_PYRAMIDE = r'''    <svg viewBox="0 0 320 228" xmlns="http://www.w3.org/2000/svg" style="display:block;width:52mm;height:auto;margin:1mm auto" role="img" aria-label="Gerade quadratische Pyramide im Schrägbild. Die Höhe h steht in der Mitte der Grundfläche. Mit der halben Kante bildet sie ein rechtwinkliges Dreieck, dessen Hypotenuse die Seitenhöhe ist, mit der halben Diagonale eines, dessen Hypotenuse die Seitenkante s ist.">
+    <polygon points="40,204 210,204 270.1,143.9 155.1,23.9" fill="#eef3f9" stroke="none" stroke-width="0"/>
+    <polygon points="155.1,173.9 240.1,173.9 155.1,23.9" fill="#1f6b3a" opacity="0.13"/>
+    <polygon points="155.1,173.9 40,204 155.1,23.9" fill="#5b2d8e" opacity="0.13"/>
+    <line x1="40" y1="204" x2="100.1" y2="143.9" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="100.1" y1="143.9" x2="270.1" y2="143.9" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="155.1" y1="23.9" x2="100.1" y2="143.9" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="40" y1="204" x2="210" y2="204" stroke="#374151" stroke-width="1.6"/>
+    <line x1="210" y1="204" x2="270.1" y2="143.9" stroke="#374151" stroke-width="1.6"/>
+    <line x1="155.1" y1="23.9" x2="210" y2="204" stroke="#374151" stroke-width="1.6"/>
+    <line x1="155.1" y1="23.9" x2="270.1" y2="143.9" stroke="#374151" stroke-width="1.6"/>
+    <line x1="155.1" y1="173.9" x2="240.1" y2="173.9" stroke="#1a4f8a" stroke-width="2"/>
+    <line x1="155.1" y1="173.9" x2="40" y2="204" stroke="#5b2d8e" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <line x1="155.1" y1="23.9" x2="155.1" y2="173.9" stroke="#b85c00" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <line x1="155.1" y1="23.9" x2="240.1" y2="173.9" stroke="#1f6b3a" stroke-width="2.4"/>
+    <line x1="155.1" y1="23.9" x2="40" y2="204" stroke="#5b2d8e" stroke-width="2.4"/>
+    <polyline points="163.1,173.9 163.1,165.9 155.1,165.9" fill="none" stroke="#374151" stroke-width="1"/>
+    <text x="125" y="221" font-size="14" font-family="Source Sans 3, sans-serif" fill="#374151" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">a</tspan></text>
+    <text x="146.1" y="111.9" font-size="14" font-family="Source Sans 3, sans-serif" fill="#b85c00" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">h</tspan></text>
+    <text x="206.6" y="104.9" font-size="14" font-family="Source Sans 3, sans-serif" fill="#1f6b3a" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">h</tspan><tspan font-size="10" dy="4">s</tspan></text>
+    <text x="88.5" y="114" font-size="14" font-family="Source Sans 3, sans-serif" fill="#5b2d8e" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">s</tspan></text>
+    <text x="177.1" y="190.9" font-size="14" font-family="Source Sans 3, sans-serif" fill="#1a4f8a" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">a</tspan>/2</text>
+    <text x="155.1" y="16.9" font-size="14" font-family="Source Sans 3, sans-serif" fill="#374151" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">S</tspan></text>
+    </svg>
+'''
+
+R_BILD_SEKTOR = r'''    <svg viewBox="0 0 344 188" xmlns="http://www.w3.org/2000/svg" style="display:block;width:64mm;height:auto;margin:1mm auto" role="img" aria-label="Links ein Kegel mit Radius r, Höhe h, Mantellinie m und Öffnungswinkel w an der Spitze. Rechts sein abgerollter Mantel, ein Kreissektor mit dem Radius m, dem Winkel Alpha und dem Bogen 2 Pi r.">
+    <path d="M 21 150 A 51 12 0 0 0 123 150 L 72 82 Z" fill="#eef3f9" stroke="#374151" stroke-width="1.6"/>
+    <path d="M 21 150 A 51 12 0 0 1 123 150" fill="none" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <line x1="72" y1="82" x2="72" y2="150" stroke="#b85c00" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <line x1="72" y1="150" x2="123" y2="150" stroke="#1a4f8a" stroke-width="2.2"/>
+    <line x1="72" y1="82" x2="123" y2="150" stroke="#5b2d8e" stroke-width="2.6"/>
+    <path d="M 58.8 99.6 A 22 22 0 0 0 85.2 99.6" fill="none" stroke="#374151" stroke-width="1.5"/>
+    <text x="72" y="74" font-size="14" font-family="Source Sans 3, sans-serif" fill="#374151" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">w</tspan></text>
+    <text x="65" y="128" font-size="14" font-family="Source Sans 3, sans-serif" fill="#b85c00" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">h</tspan></text>
+    <text x="97.5" y="145" font-size="14" font-family="Source Sans 3, sans-serif" fill="#1a4f8a" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">r</tspan></text>
+    <text x="107.5" y="116" font-size="14" font-family="Source Sans 3, sans-serif" fill="#5b2d8e" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">m</tspan></text>
+    <path d="M 244 98 L 324.8 124.3 A 85 85 0 1 0 163.2 124.3 Z" fill="#eef3f9" stroke="none"/>
+    <path d="M 324.8 124.3 A 85 85 0 1 0 163.2 124.3" fill="none" stroke="#1a4f8a" stroke-width="2.4"/>
+    <line x1="244" y1="98" x2="324.8" y2="124.3" stroke="#5b2d8e" stroke-width="2.6"/>
+    <line x1="244" y1="98" x2="163.2" y2="124.3" stroke="#5b2d8e" stroke-width="2.6"/>
+    <path d="M 263 104.2 A 20 20 0 1 0 225 104.2" fill="none" stroke="#374151" stroke-width="1.5"/>
+    <text x="244" y="71" font-size="14" font-family="Source Sans 3, sans-serif" fill="#374151" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-family="serif" font-style="italic" font-size="16">α</tspan></text>
+    <text x="288.4" y="128.1" font-size="14" font-family="Source Sans 3, sans-serif" fill="#5b2d8e" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">m</tspan></text>
+    <text x="199.6" y="128.1" font-size="14" font-family="Source Sans 3, sans-serif" fill="#5b2d8e" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">m</tspan></text>
+    <text x="244" y="160" font-size="14" font-family="Source Sans 3, sans-serif" fill="#1a4f8a" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">Bogen = 2π<tspan font-style="italic">r</tspan></text>
+    <text x="244" y="178" font-size="12" font-family="Source Sans 3, sans-serif" fill="#374151" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">abgerollter Mantel</text>
+    <text x="72" y="178" font-size="12" font-family="Source Sans 3, sans-serif" fill="#374151" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke">Kegel</text>
+    </svg>
+'''
+
+R_BILD_STUMPF = r'''    <svg viewBox="0 0 280 182" xmlns="http://www.w3.org/2000/svg" style="display:block;width:58mm;height:auto;margin:1mm auto" role="img" aria-label="Achsenschnitt eines Kegelstumpfs: gleichschenkliges Trapez mit oberem Radius r, unterem Radius R und Höhe h. Die Mantellinie m ist die Hypotenuse im rechtwinkligen Dreieck mit den Katheten h und R minus r.">
+    <polygon points="48,130 232,130 184,44 96,44" fill="#eef3f9" stroke="#374151" stroke-width="1.6"/>
+    <polygon points="184,130 232,130 184,44" fill="#5b2d8e" opacity="0.13"/>
+    <line x1="140" y1="130" x2="140" y2="44" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="8 3 2 3"/>
+    <line x1="140" y1="44" x2="184" y2="44" stroke="#1a4f8a" stroke-width="2.2"/>
+    <line x1="184" y1="44" x2="184" y2="130" stroke="#b85c00" stroke-width="2.2" stroke-dasharray="5 3"/>
+    <line x1="184" y1="130" x2="232" y2="130" stroke="#1a4f8a" stroke-width="2.2"/>
+    <line x1="184" y1="44" x2="232" y2="130" stroke="#5b2d8e" stroke-width="2.6"/>
+    <polyline points="192,130 192,122 184,122" fill="none" stroke="#374151" stroke-width="1"/>
+    <text x="162" y="37" font-size="14" font-family="Source Sans 3, sans-serif" fill="#1a4f8a" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">r</tspan></text>
+    <text x="177" y="92" font-size="14" font-family="Source Sans 3, sans-serif" fill="#b85c00" text-anchor="end" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">h</tspan></text>
+    <text x="208" y="146" font-size="14" font-family="Source Sans 3, sans-serif" fill="#1a4f8a" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">R</tspan> − <tspan font-style="italic">r</tspan></text>
+    <text x="218" y="87" font-size="14" font-family="Source Sans 3, sans-serif" fill="#5b2d8e" text-anchor="start" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">m</tspan></text>
+    <line x1="140" y1="155" x2="232" y2="155" stroke="#1a4f8a" stroke-width="1"/>
+    <line x1="140" y1="151" x2="140" y2="159" stroke="#1a4f8a" stroke-width="1"/>
+    <line x1="232" y1="151" x2="232" y2="159" stroke="#1a4f8a" stroke-width="1"/>
+    <text x="186" y="171" font-size="14" font-family="Source Sans 3, sans-serif" fill="#1a4f8a" text-anchor="middle" stroke="#fff" stroke-width="4" paint-order="stroke"><tspan font-style="italic">R</tspan></text>
+    </svg>
+'''
+
 R_HANDOUT = r'''
-  <h2>1. Spitze Körper — der Drittel-Faktor</h2>
+  <h2>1. Spitze Körper — ein Drittel</h2>
   <div class="block block-def">
-    <div class="block-titel">📘 Grundprinzip</div>
-    <p>Alle spitzen Körper (Pyramide, Kegel) fassen ein <strong>Drittel</strong> des Prismas bzw.
-    Zylinders mit gleicher Grundfläche und Höhe:</p>
-    <p style="text-align:center">\( V = \tfrac{1}{3} \, G \, h \)</p>
-    <p>(Füll-Experiment: drei Pyramidenfüllungen füllen das Prisma.)</p>
+    <div class="block-titel">📘 Volumen</div>
+    <p>Eine Pyramide oder ein Kegel fasst ein <strong>Drittel</strong> des Prismas oder Zylinders mit
+    gleicher Grundfläche \(G\) und gleicher Höhe \(h\): \( V = \tfrac{1}{3} \, G \, h \). Die Höhe steht senkrecht auf der
+    Grundfläche. Die Formel gilt auch für schiefe Körper.</p>
   </div>
 
-  <h2>2. Quadratische Pyramide</h2>
-  <p>Drei verschiedene Strecken — \( h < h_s < s \):</p>
+  <h2>2. Gerade quadratische Pyramide</h2>
+  <p>Drei verschiedene Strecken, es gilt \( h < h_s < s \). Jede liegt in einem rechtwinkligen
+  <strong>Stützdreieck</strong>.</p>
+''' + R_BILD_PYRAMIDE + r'''
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Seitenhöhe (zur Kantenmitte)</td><td>\( h_s = \sqrt{h^2 + (a/2)^2} \) — für den Mantel!</td></tr>
-      <tr><td class="li">Seitenkante (zur Ecke)</td><td>\( s = \sqrt{h^2 + (a\sqrt{2}/2)^2} \) — halbe Diagonale</td></tr>
-      <tr><td class="li">Mantel / Oberfläche</td><td>\( M = 2 a h_s; \quad O = a^2 + M \)</td></tr>
+      <tr><td class="li" style="width:38%">Seitenhöhe (zur Kantenmitte)</td><td>\( h_s = \sqrt{h^2 + \left(\tfrac{a}{2}\right)^2} \)</td></tr>
+      <tr><td class="li">Seitenkante (zur Ecke)</td><td>\( s = \sqrt{h^2 + \left(\tfrac{a\sqrt{2}}{2}\right)^2} \)</td></tr>
+      <tr><td class="li">Mantel, Oberfläche</td><td>\( M = 2 a h_s \), \( \; O = a^2 + M \)</td></tr>
+      <tr><td class="li">Neigung der Seitenfläche, der Seitenkante</td><td>\( \tan(\beta) = \tfrac{h}{a/2} \), \( \; \tan(\gamma) = \tfrac{h}{a\sqrt{2}/2} \)</td></tr>
     </tbody>
   </table>
 
   <h2>3. Gerader Kreiskegel</h2>
-  <div class="block block-def">
-    <div class="block-titel">📘 Kegel</div>
-    <p style="text-align:center">\( V = \tfrac{1}{3}\pi r^2 h, \qquad m = \sqrt{r^2 + h^2}, \qquad
-    M = \pi r m, \qquad O = \pi r (r + m) \)</p>
-    <p>Öffnungswinkel: \( \sin\tfrac{w}{2} = \tfrac{r}{m} \). Abgerollter Mantel = Kreis<strong>sektor</strong>
-    mit Radius \(m\) und Winkel \( \alpha = \tfrac{r}{m} \cdot 360° \) — der Sektorbogen ist der
-    Grundkreisumfang.</p>
-  </div>
-
-  <h2>4. Stümpfe</h2>
+''' + R_BILD_SEKTOR + r'''
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Pyramidenstumpf</td><td>\( V = \tfrac{h}{3}(G_1 + \sqrt{G_1 G_2} + G_2) \)</td></tr>
-      <tr><td class="li">Kegelstumpf</td><td>\( V = \tfrac{\pi h}{3}(R^2 + Rr + r^2); \quad M = \pi(R + r)m \), \( m = \sqrt{h^2 + (R-r)^2} \)</td></tr>
+      <tr><td class="li" style="width:38%">Volumen, Mantellinie</td><td>\( V = \tfrac{1}{3}\pi r^2 h \), \( \; m = \sqrt{r^2 + h^2} \)</td></tr>
+      <tr><td class="li">Mantel, Oberfläche</td><td>\( M = \pi r m \), \( \; O = \pi r (r + m) \)</td></tr>
+      <tr><td class="li">Öffnungswinkel \(w\)</td><td>\( \sin\left(\tfrac{w}{2}\right) = \tfrac{r}{m} \), \( \; \tan\left(\tfrac{w}{2}\right) = \tfrac{r}{h} \)</td></tr>
+      <tr><td class="li">Abgerollter Mantel: Sektor mit Radius \(m\)</td><td>\( \alpha = \tfrac{r}{m} \cdot 360° \), rückwärts \( r = m \cdot \tfrac{\alpha}{360°} \)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Stümpfe</h2>
+  <p>Schnitt parallel zur Grundfläche. \(h\) ist die Höhe des Stumpfs, \( O = G_1 + G_2 + M \).</p>
+''' + R_BILD_STUMPF + r'''
+  <table class="ftb-tabelle">
+    <tbody>
+      <tr><td class="li" style="width:30%">Pyramidenstumpf</td><td>\( V = \tfrac{h}{3}\left(G_1 + \sqrt{G_1 G_2} + G_2\right) \)</td></tr>
+      <tr><td class="li">quadratisch</td><td>\( M = 2(a_1 + a_2)\,h_s \) mit \( h_s = \sqrt{h^2 + \left(\tfrac{a_1 - a_2}{2}\right)^2} \)</td></tr>
+      <tr><td class="li">Kegelstumpf</td><td>\( V = \tfrac{\pi h}{3}(R^2 + Rr + r^2) \)</td></tr>
+      <tr><td class="li"></td><td>\( M = \pi(R + r)\,m \) mit \( m = \sqrt{h^2 + (R - r)^2} \)</td></tr>
     </tbody>
   </table>
 
   <h2>5. Ähnlichkeit im Raum</h2>
-  <p>Streckfaktor \(k\): Längen \( \sim k \), Flächen \( \sim k^2 \), <strong>Volumen \( \sim k^3 \)</strong>.
-  Kegel in halber Höhe geköpft: Restkegel \( \tfrac{1}{8} \), Stumpf \( \tfrac{7}{8} \) —
-  «grosser minus kleiner Körper» ersetzt jede Stumpfformel.</p>
+  <p>Mit dem Streckfaktor \(k\) skalieren Längen mit \(k\), Flächen mit \(k^2\) und <strong>Volumen mit \(k^3\)</strong>.
+  Rückwärts: \( k = \sqrt[3]{\tfrac{V_1}{V_2}} \).</p>
+  <p>Kegel in halber Höhe geschnitten: Der obere Kegel hat \( \tfrac{1}{8} \) des Volumens, der Stumpf \( \tfrac{7}{8} \).
+  Statt der Stumpfformel geht immer: ganzer Körper minus Spitze.</p>
+
+  <h2>6. Körper im Kegel</h2>
+  <p>Zeichne den <strong>Achsenschnitt</strong>. Über dem inneren Körper bleibt ein kleiner Kegel, der dem ganzen
+  ähnlich ist. Der Strahlensatz liefert die Gleichung. Beim Würfel geht der Schnitt durch die Diagonale.</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Spitz heisst ein Drittel. Mantel mit \( h_s \) bzw. \( m \) — nie mit \( h \).
-    Halbe Höhe heisst ein Achtel des Volumens, nicht die Hälfte!</p>
+    <p>Spitz heisst ein Drittel. Den Mantel rechnest du mit \( h_s \) oder \( m \), nie mit \( h \).
+    Der obere Kegel bei halber Höhe hat ein Achtel des Volumens, nicht die Hälfte.</p>
   </div>
 '''
 
@@ -5684,21 +5770,22 @@ R_FORMELAUSZUG = r'''
   <h2>1. Pyramide</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Volumen</td><td>\( V = \tfrac{1}{3} G h \) (quadratisch: \( \tfrac{1}{3} a^2 h \))</td></tr>
-      <tr><td class="li">Seitenhöhe</td><td>\( h_s = \sqrt{h^2 + (a/2)^2} \)</td></tr>
-      <tr><td class="li">Seitenkante</td><td>\( s = \sqrt{h^2 + (a\sqrt{2}/2)^2} \)</td></tr>
-      <tr><td class="li">Mantel / Oberfläche</td><td>\( M = 2 a h_s; \quad O = a^2 + M \)</td></tr>
+      <tr><td class="li" style="width:35%">Volumen</td><td>\( V = \tfrac{1}{3} G h \), quadratisch \( V = \tfrac{1}{3} a^2 h \)</td></tr>
+      <tr><td class="li">Seitenhöhe (gerade, quadratisch)</td><td>\( h_s = \sqrt{h^2 + \left(\tfrac{a}{2}\right)^2} \)</td></tr>
+      <tr><td class="li">Seitenkante (gerade, quadratisch)</td><td>\( s = \sqrt{h^2 + \left(\tfrac{a\sqrt{2}}{2}\right)^2} \)</td></tr>
+      <tr><td class="li">Mantel, Oberfläche</td><td>\( M = 2 a h_s \), \( \; O = a^2 + M \)</td></tr>
+      <tr><td class="li">Neigungswinkel</td><td>Fläche: \( \tan(\beta) = \tfrac{h}{a/2} \), Kante: \( \tan(\gamma) = \tfrac{h}{a\sqrt{2}/2} \)</td></tr>
     </tbody>
   </table>
 
-  <h2>2. Kreiskegel</h2>
+  <h2>2. Gerader Kreiskegel</h2>
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Volumen</td><td>\( V = \tfrac{1}{3} \pi r^2 h \)</td></tr>
       <tr><td class="li">Mantellinie</td><td>\( m = \sqrt{r^2 + h^2} \)</td></tr>
-      <tr><td class="li">Mantel / Oberfläche</td><td>\( M = \pi r m; \quad O = \pi r (r + m) \)</td></tr>
-      <tr><td class="li">Öffnungswinkel</td><td>\( \sin\tfrac{w}{2} = \tfrac{r}{m} \)</td></tr>
-      <tr><td class="li">abgerollter Mantel</td><td>Sektor: Radius \(m\), \( \alpha = \tfrac{r}{m} \cdot 360° \); rückwärts \( r = m \cdot \tfrac{\alpha}{360°} \)</td></tr>
+      <tr><td class="li">Mantel, Oberfläche</td><td>\( M = \pi r m \), \( \; O = \pi r (r + m) \)</td></tr>
+      <tr><td class="li">Öffnungswinkel</td><td>\( \sin\left(\tfrac{w}{2}\right) = \tfrac{r}{m} \), \( \; \tan\left(\tfrac{w}{2}\right) = \tfrac{r}{h} \)</td></tr>
+      <tr><td class="li">Abgerollter Mantel</td><td>Sektor mit Radius \(m\) und \( \alpha = \tfrac{r}{m} \cdot 360° \), rückwärts \( r = m \cdot \tfrac{\alpha}{360°} \)</td></tr>
     </tbody>
   </table>
 
@@ -5706,149 +5793,211 @@ R_FORMELAUSZUG = r'''
   <table class="ftb-tabelle">
     <tbody>
       <tr><td class="li" style="width:35%">Pyramidenstumpf</td><td>\( V = \tfrac{h}{3}\left(G_1 + \sqrt{G_1 G_2} + G_2\right) \)</td></tr>
+      <tr><td class="li">Mantel (gerade, quadratisch)</td><td>\( M = 2(a_1 + a_2)\,h_s \), \( \; h_s = \sqrt{h^2 + \left(\tfrac{a_1 - a_2}{2}\right)^2} \)</td></tr>
       <tr><td class="li">Kegelstumpf</td><td>\( V = \tfrac{\pi h}{3}(R^2 + Rr + r^2) \)</td></tr>
-      <tr><td class="li">Kegelstumpf-Mantel</td><td>\( M = \pi (R + r) m; \quad m = \sqrt{h^2 + (R - r)^2} \)</td></tr>
+      <tr><td class="li">Mantel Kegelstumpf</td><td>\( M = \pi (R + r)\,m \), \( \; m = \sqrt{h^2 + (R - r)^2} \)</td></tr>
+      <tr><td class="li">Oberfläche</td><td>\( O = G_1 + G_2 + M \)</td></tr>
     </tbody>
   </table>
 
   <h2>4. Ähnlichkeit im Raum</h2>
   <table class="ftb-tabelle">
     <tbody>
-      <tr><td class="li" style="width:35%">Skalierung mit \(k\)</td><td>Längen \( \sim k \); Flächen \( \sim k^2 \); Volumen \( \sim k^3 \)</td></tr>
-      <tr><td class="li">Kegel, halbe Höhe</td><td class="li">Restkegel \( \tfrac{1}{8} \), Stumpf \( \tfrac{7}{8} \) des Ganzen</td></tr>
+      <tr><td class="li" style="width:35%">Streckfaktor \(k\)</td><td>Längen \( \sim k \), Flächen \( \sim k^2 \), Volumen \( \sim k^3 \)</td></tr>
+      <tr><td class="li">rückwärts</td><td>\( k = \sqrt{\tfrac{A_1}{A_2}} = \sqrt[3]{\tfrac{V_1}{V_2}} \)</td></tr>
+      <tr><td class="li">Kegel, halbe Höhe</td><td class="li">Oberer Kegel \( \tfrac{1}{8} \), Stumpf \( \tfrac{7}{8} \) des ganzen Volumens</td></tr>
     </tbody>
   </table>
 '''
 
 R_TDS = (
-    A_TDS_INTRO
+    r'''  <div class="block block-def" style="margin-bottom:5mm">
+    <div class="block-titel">📘 Anleitung</div>
+    <p>14 Aufgaben mit ansteigendem Schwierigkeitsgrad. Bearbeite alle Aufgaben in einem Zug, ohne in
+    die Lösungen zu schauen. Diese beginnen auf einer neuen Seite am Ende.
+    <strong>Hilfsmittel:</strong> Formelsammlung Promath und Taschenrechner. Runde Näherungen auf zwei
+    Dezimalen. <strong>Zeitvorgabe:</strong> ca. 70 Minuten.</p>
+  </div>
+'''
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussagen und schreibe in die Lücken:</p>
     <div class="lueckentext">
-      Spitze Körper fassen ein <span class="lueck"></span> des Prismas gleicher Grundfläche.<br>
-      Für den Pyramidenmantel braucht man die <span class="lueck"></span>höhe,<br>
-      für den Kegelmantel die <span class="lueck"></span>linie.
+      Ein Kegel fasst ein <span class="lueck"></span> des Zylinders mit gleichem \(r\) und \(h\).<br>
+      Der abgerollte Kegelmantel ist ein <span class="lueck"></span>.<br>
+      Sein Radius ist die <span class="lueck"></span> des Kegels.
     </div>''')
-    + aufg(2, 'Drei Strecken', 1, r'''    <p>Ordne der Grösse nach: Körperhöhe \(h\), Seitenkante \(s\), Seitenhöhe \(h_s\)
-    (quadratische Pyramide).</p>
-''' + LINS)
-    + aufg(3, 'Pyramidenvolumen', 1, r'''    <p>Pyramide mit \( G = 25\ \text{m}^2 \), \( h = 12 \) m: Berechne \(V\).</p>
-''' + LINS)
+    + aufg(2, 'Drei Strecken', 1, r'''    <p>Eine gerade quadratische Pyramide hat die Körperhöhe \(h\), die Seitenhöhe \(h_s\) und die
+    Seitenkante \(s\). Ordne sie der Grösse nach und begründe mit den Stützdreiecken.</p>
+''' + R_LINS[3])
+    + aufg(3, 'Richtig oder falsch?', 2, r'''    <p>Entscheide und begründe kurz.</p>
+    <p>(a) Gleiche Grundfläche, doppelte Höhe: Das Volumen der Pyramide verdoppelt sich.</p>
+    <p>(b) Gleiche Höhe, doppelter Radius: Das Volumen des Kegels verdoppelt sich.</p>
+    <p>(c) Alle Längen einer Pyramide werden verdoppelt: Die Oberfläche wird viermal so gross.</p>
+''' + R_LINS[4])
     + '  <div class="gruppe-titel">Pyramide und Kegel</div>\n'
-    + aufg(4, 'Pyramide komplett', 2, r'''    <p>Quadratische Pyramide, \( a = 6 \) cm, \( h = 4 \) cm: Berechne \( h_s \), \(V\)
-    und \(O\).</p>
-''' + LINS)
-    + aufg(5, 'Kegel komplett', 2, r'''    <p>Kegel mit \( r = 3 \) cm, \( h = 4 \) cm: Berechne \(m\), \(V\) und \(M\).</p>
-''' + LINS)
-    + aufg(6, 'Öffnungswinkel', 2, r'''    <p>Berechne den Öffnungswinkel des Kegels aus Aufgabe 5.</p>
-''' + LINS)
+    + aufg(4, 'Pyramide komplett', 2, r'''    <p>Gerade quadratische Pyramide mit \( a = 40 \) cm und \( h = 21 \) cm: Berechne \( h_s \), \(V\), \(O\)
+    und den Neigungswinkel einer Seitenfläche gegen die Grundfläche.</p>
+''' + R_LINS[5])
+    + aufg(5, 'Rechteckige Grundfläche', 3, r'''    <p>Eine gerade Pyramide steht auf einem Rechteck, das 18 cm lang und 10 cm breit ist. Sie ist 12 cm hoch.
+    Skizziere die Pyramide und berechne ihre Oberfläche.</p>
+    <div style="height:32mm"></div>
+''' + R_LINS[4])
+    + aufg(6, 'Kegel komplett', 2, r'''    <p>Kegel mit \( r = 3.3 \) cm und \( h = 5.6 \) cm: Berechne \(m\), \(V\), \(M\) und den Öffnungswinkel \(w\).</p>
+''' + R_LINS[5])
+    + aufg(7, 'Radius gesucht', 2, r'''    <p>Ein Kegel ist 9 cm hoch und hat das Volumen \( 250\ \text{cm}^3 \). Berechne seinen Radius.</p>
+''' + R_LINS[3])
     + '  <div class="gruppe-titel">Stümpfe und Ähnlichkeit</div>\n'
-    + aufg(7, 'Kegelstumpf', 2, r'''    <p>Kegelstumpf mit \( R = 5 \), \( r = 3 \), \( h = 6 \) cm: Berechne \(V\).</p>
-''' + LINS)
-    + aufg(8, 'Pyramidenstumpf', 2, r'''    <p>Pyramidenstumpf mit \( G_1 = 64 \), \( G_2 = 16\ \text{cm}^2 \), \( h = 6 \) cm:
-    Berechne \(V\).</p>
-''' + LINS)
-    + aufg(9, 'Skalieren', 2, r'''    <p>Ein Körper wird mit \( k = 3 \) vergrössert. Um welche Faktoren wachsen Oberfläche
-    und Volumen?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Sektor und Anwendung</div>\n'
-    + aufg(10, 'Geköpfter Kegel', 3, r'''    <p>Kegel (\( r = 6 \), \( h = 12 \) cm), in halber Höhe geschnitten: Bestimme das
-    Stumpfvolumen über die Ähnlichkeit.</p>
-''' + LINS)
-    + aufg(11, 'Kegel aus Sektor', 3, r'''    <p>Aus einem Sektor (Radius 10 cm, Winkel 216°) wird ein Kegel gerollt: Berechne
-    \(r\), \(h\) und \(V\).</p>
-''' + LINS)
-    + aufg(12, 'Schüttkegel', 3, r'''    <p>Kies schüttet sich mit 30° Böschungswinkel zu einem Kegel mit Durchmesser 8 m.
-    Berechne Höhe und Volumen.</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>Drittel</strong> · <strong>Seiten</strong>höhe \( h_s \) ·
-    <strong>Mantel</strong>linie \(m\).</p>''')
-    + loes(2, r'''    <p>\( h < h_s < s \) — je weiter der Endpunkt vom Zentrum, desto länger.</p>''')
-    + loes(3, r'''    <p>\( V = \tfrac{1}{3} \cdot 25 \cdot 12 = 100\ \text{m}^3 \).</p>''')
-    + loes(4, r'''    <p>\( h_s = 5 \); \( V = 48\ \text{cm}^3 \); \( O = 36 + 60 = 96\ \text{cm}^2 \).</p>''')
-    + loes(5, r'''    <p>\( m = 5 \); \( V = 12\pi \approx 37.70\ \text{cm}^3 \);
-    \( M = 15\pi \approx 47.12\ \text{cm}^2 \).</p>''')
-    + loes(6, r'''    <p>\( w = 2\arcsin(3/5) \approx 73.74° \).</p>''')
-    + loes(7, r'''    <p>\( V = \tfrac{6\pi}{3}(25 + 15 + 9) = 98\pi \approx 307.88\ \text{cm}^3 \).</p>''')
-    + loes(8, r'''    <p>\( V = 2(64 + 32 + 16) = 224\ \text{cm}^3 \).</p>''')
-    + loes(9, r'''    <p>Oberfläche \( \times 9 \) (\( k^2 \)), Volumen \( \times 27 \) (\( k^3 \)).</p>''')
-    + loes(10, r'''    <p>\( V_{\text{ganz}} = 144\pi \); Restkegel \( \tfrac{1}{8} \):
-    Stumpf \( = \tfrac{7}{8} \cdot 144\pi = 126\pi \approx 395.84\ \text{cm}^3 \).</p>''')
-    + loes(11, r'''    <p>\( r = 10 \cdot \tfrac{216}{360} = 6 \); \( h = \sqrt{100 - 36} = 8 \);
-    \( V = 96\pi \approx 301.59\ \text{cm}^3 \).</p>''')
-    + loes(12, r'''    <p>\( h = 4\tan 30° \approx 2.31 \) m; \( V \approx 38.69\ \text{m}^3 \).</p>''')
+    + aufg(8, 'Kegelstumpf', 2, r'''    <p>Kegelstumpf mit \( R = 7.5 \) cm, \( r = 3.5 \) cm und \( h = 7.5 \) cm: Berechne \(V\) und \(M\).</p>
+''' + R_LINS[4])
+    + aufg(9, 'Pyramidenstumpf', 2, r'''    <p>Quadratischer Pyramidenstumpf mit \( a_1 = 20 \) cm, \( a_2 = 6 \) cm und \( h = 24 \) cm: Berechne
+    \(V\) und \(O\).</p>
+''' + R_LINS[5])
+    + aufg(10, 'Ähnliche Pyramiden', 2, r'''    <p>Zwei ähnliche Pyramiden haben die Volumen \( 24\ \text{cm}^3 \) und \( 81\ \text{cm}^3 \). Die Grundkante der
+    kleinen misst 4 cm.</p>
+    <p>(a) Wie lang ist die Grundkante der grossen?</p>
+    <p>(b) Wievielmal so gross ist ihre Oberfläche?</p>
+''' + R_LINS[4])
+    + aufg(11, 'Kegel geschnitten', 2, r'''    <p>Ein Kegel ist 20 cm hoch und hat das Volumen \( 600\ \text{cm}^3 \). Er wird 5 cm unter der Spitze parallel
+    zur Grundfläche geschnitten. Berechne das Volumen des Stumpfs.</p>
+''' + R_LINS[4])
+    + '  <div class="gruppe-titel">Vernetzt</div>\n'
+    + aufg(12, 'Kegel aus Sektor', 3, r'''    <p>Aus einem Kreissektor (Radius 18 cm, Winkel 200°) wird ein Kegelmantel gerollt. Berechne \(r\), \(h\)
+    und \(V\) des Kegels.</p>
+''' + R_LINS[4])
+    + aufg(13, 'Mit einer Variablen', 3, r'''    <p>Der Achsenschnitt eines Kegels ist ein gleichseitiges Dreieck. Bestimme \(h\), \(V\) und \(O\) in
+    Abhängigkeit vom Radius \(r\). Lass Wurzeln und \( \pi \) stehen.</p>
+''' + R_LINS[5])
+    + aufg(14, 'Zylinder im Kegel', 3, r'''    <p>In einem Kegel mit Radius 10 cm und Höhe 24 cm steht ein 9.6 cm hoher Zylinder auf der Grundfläche. Sein
+    oberer Rand berührt den Mantel. Skizziere den Achsenschnitt und berechne Radius und Volumen des Zylinders.</p>
+    <div style="height:42mm"></div>
+''' + R_LINS[4])
+    + R_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p><strong>Drittel</strong>; <strong>Kreissektor</strong>; <strong>Mantellinie</strong></p>''')
+    + loes(2, r'''    <p>\( h < h_s < s \). In beiden Stützdreiecken ist \(h\) eine Kathete, \(h_s\) und \(s\) sind Hypotenusen, also länger.
+    Die zweite Kathete ist bei \(h_s\) die halbe Kante, bei \(s\) die halbe Diagonale. Die halbe Diagonale ist länger, also auch \(s\).</p>''')
+    + loes(3, r'''    <p>(a) Richtig: \( V = \tfrac{1}{3} G h \) ist proportional zu \(h\).</p>
+    <p>(b) Falsch: \(r\) steht im Quadrat, das Volumen wird viermal so gross.</p>
+    <p>(c) Richtig: Flächen skalieren mit \( k^2 = 4 \).</p>''')
+    + loes(4, r'''    <p>\( h_s = \sqrt{21^2 + 20^2} = 29 \) cm; \( V = \tfrac{1}{3} \cdot 40^2 \cdot 21 = 11\,200\ \text{cm}^3 \)</p>
+    <p>\( O = 1600 + 2 \cdot 40 \cdot 29 = 3920\ \text{cm}^2 \)</p>
+    <p>\( \tan(\beta) = \tfrac{21}{20} \), also \( \beta \approx 46.40° \)</p>''')
+    + loes(5, r'''    <p>Es gibt zwei verschiedene Seitenhöhen. Die zweite Kathete ist je der Abstand von der Mitte zur Kante:</p>
+    <p>zur 18-cm-Kante: \( \sqrt{12^2 + 5^2} = 13 \) cm; zur 10-cm-Kante: \( \sqrt{12^2 + 9^2} = 15 \) cm</p>
+    <p>\( M = 2 \cdot \tfrac{18 \cdot 13}{2} + 2 \cdot \tfrac{10 \cdot 15}{2} = 234 + 150 = 384\ \text{cm}^2 \)</p>
+    <p>\( O = 180 + 384 = 564\ \text{cm}^2 \)</p>''')
+    + loes(6, r'''    <p>\( m = \sqrt{3.3^2 + 5.6^2} = 6.5 \) cm; \( V = \tfrac{1}{3}\pi \cdot 3.3^2 \cdot 5.6 \approx 63.86\ \text{cm}^3 \)</p>
+    <p>\( M = \pi \cdot 3.3 \cdot 6.5 \approx 67.39\ \text{cm}^2 \); \( w = 2\arcsin\left(\tfrac{3.3}{6.5}\right) \approx 61.02° \)</p>''')
+    + loes(7, r'''    <p>\( r^2 = \tfrac{3V}{\pi h} = \tfrac{750}{9\pi} \), also \( r \approx 5.15 \) cm</p>''')
+    + loes(8, r'''    <p>\( V = \tfrac{7.5\pi}{3}(7.5^2 + 7.5 \cdot 3.5 + 3.5^2) = 236.875\pi \approx 744.16\ \text{cm}^3 \)</p>
+    <p>\( m = \sqrt{7.5^2 + 4^2} = 8.5 \) cm; \( M = \pi \cdot 11 \cdot 8.5 \approx 293.74\ \text{cm}^2 \)</p>''')
+    + loes(9, r'''    <p>\( V = \tfrac{24}{3}(400 + 120 + 36) = 4448\ \text{cm}^3 \)</p>
+    <p>\( h_s = \sqrt{24^2 + 7^2} = 25 \) cm; \( M = 2 \cdot (20 + 6) \cdot 25 = 1300\ \text{cm}^2 \)</p>
+    <p>\( O = 400 + 36 + 1300 = 1736\ \text{cm}^2 \)</p>''')
+    + loes(10, r'''    <p>\( k = \sqrt[3]{\tfrac{81}{24}} = \sqrt[3]{\tfrac{27}{8}} = 1.5 \)</p>
+    <p>(a) \( 1.5 \cdot 4 = 6 \) cm</p>
+    <p>(b) \( k^2 = 2.25 \), die Oberfläche ist 2.25-mal so gross.</p>''')
+    + loes(11, r'''    <p>\( k = \tfrac{5}{20} = \tfrac{1}{4} \): Der obere Kegel hat \( \tfrac{1}{64} \) des Volumens, der Stumpf \( \tfrac{63}{64} \).</p>
+    <p>\( V = \tfrac{63}{64} \cdot 600 \approx 590.63\ \text{cm}^3 \)</p>''')
+    + loes(12, r'''    <p>\( r = 18 \cdot \tfrac{200}{360} = 10 \) cm; \( h = \sqrt{18^2 - 10^2} = \sqrt{224} \approx 14.97 \) cm</p>
+    <p>\( V = \tfrac{1}{3}\pi \cdot 10^2 \cdot \sqrt{224} \approx 1567.30\ \text{cm}^3 \)</p>''')
+    + loes(13, r'''    <p>Alle Seiten des Dreiecks messen \(2r\), also ist \( m = 2r \).</p>
+    <p>\( h = \sqrt{(2r)^2 - r^2} = r\sqrt{3} \); \( V = \tfrac{1}{3}\pi r^2 \cdot r\sqrt{3} = \tfrac{\pi r^3 \sqrt{3}}{3} \)</p>
+    <p>\( O = \pi r (r + 2r) = 3\pi r^2 \)</p>''')
+    + loes(14, r'''    <p>Über dem Zylinder bleibt ein ähnlicher Kegel mit der Höhe \( 24 - 9.6 = 14.4 \) cm.</p>
+    <p>\( \tfrac{r}{10} = \tfrac{14.4}{24} \), also \( r = 6 \) cm</p>
+    <p>\( V = \pi \cdot 6^2 \cdot 9.6 = 345.6\pi \approx 1085.73\ \text{cm}^3 \)</p>''')
 )
 
 R_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
-    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Für Mäntel immer \( h_s \) bzw. \( m \) verwenden — nie \(h\)!</p>
+    <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet, zusammen rund 80 Minuten.
+    Hilfsmittel: Formelsammlung und Taschenrechner. Mache zuerst eine Skizze und suche das Stützdreieck. Den Mantel
+    rechnest du mit \( h_s \) oder \( m \), nie mit \( h \). Die Musterlösungen beginnen auf einer neuen Seite.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Geschichte</td><td>Cheops-Pyramide</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Bauwesen</td><td>Kirchturmdach</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Tiefbau</td><td>Kieshaufen</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Design</td><td>Lampenschirm (Kegelstumpf)</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Ähnlichkeit</td><td>Geköpfter Kegel</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Fertigung</td><td>Trichter aus Blech</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Bauwesen</td><td>Glaspyramide über dem Innenhof</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Gartenbau</td><td>Pflanzkübel</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Tiefbau</td><td>Sockel aus Beton</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Meteorologie</td><td>Regenmesser</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Handwerk</td><td>Kerze umgiessen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Spielzeug</td><td>Kreisel aus Holz</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Cheops-Pyramide', 2, r'''    <p>Quadratische Grundfläche \( a = 230 \) m, Höhe \( h = 146.6 \) m.</p>
-    <p>(a) Berechne das Volumen in Mio. m³.</p>
-    <p>(b) Berechne Seitenhöhe und Mantelfläche.</p>
-    <p>(c) Wie viele Lastwagen à \( 10\ \text{m}^3 \) bräuchte der Abtransport?</p>
-''' + LINS4, tag='Geschichte')
-    + aufg(2, 'Kirchturmdach', 2, r'''    <p>Kegelförmiges Dach: \( r = 4 \) m, \( h = 6 \) m.</p>
-    <p>(a) Berechne Mantellinie und Mantelfläche.</p>
-    <p>(b) Mit 10 % Verschnitt: Wie viel Kupferblech wird bestellt?</p>
-''' + LINS4, tag='Bauwesen')
-    + aufg(3, 'Kieshaufen', 2, r'''    <p>Schüttkegel mit Böschungswinkel 30°, Durchmesser 8 m.</p>
-    <p>(a) Berechne die Höhe des Haufens.</p>
-    <p>(b) Berechne das Volumen.</p>
-    <p>(c) Ein Lastwagen fasst \( 8\ \text{m}^3 \). Wie viele Fuhren?</p>
-''' + LINS4, tag='Tiefbau')
-    + aufg(4, 'Lampenschirm (Kegelstumpf)', 3, r'''    <p>Ein Lampenschirm ist ein Kegelstumpf-Mantel: \( R = 5 \), \( r = 3 \), \( h = 6 \) dm
-    (ohne Deck- und Grundfläche).</p>
-    <p>(a) Berechne die Mantellinie des Stumpfs.</p>
-    <p>(b) Wie viel Stoff braucht der Schirm (Mantelfläche)?</p>
-''' + LINS4, tag='Design')
-    + aufg(5, 'Geköpfter Kegel', 3, r'''    <p>Ein Kegel (\( r = 6 \) cm, \( h = 12 \) cm) wird in halber Höhe parallel geschnitten.</p>
-    <p>(a) Volumen des ganzen Kegels?</p>
-    <p>(b) Stumpfvolumen über die Ähnlichkeit (ohne Stumpfformel)?</p>
-    <p>(c) In welcher Höhe müsste man schneiden, damit beide Teile gleich viel Volumen haben?</p>
-''' + LINS4, tag='Ähnlichkeit')
-    + aufg(6, 'Trichter aus Blech', 3, r'''    <p>Ein Trichter (Kegel ohne Grundfläche) soll \( r = 6 \) cm und \( h = 8 \) cm haben und
-    wird aus einem Kreissektor geschnitten.</p>
-    <p>(a) Berechne die Mantellinie und die Mantelfläche.</p>
-    <p>(b) Welchen Radius und welchen Winkel hat der Sektor?</p>
-''' + LINS4, tag='Fertigung')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( V \approx 2.59 \) Mio. m³.</p>
-    <p>(b) \( h_s = \sqrt{146.6^2 + 115^2} \approx 186.3 \) m;
-    \( M = 2 \cdot 230 \cdot 186.3 \approx 85\,700\ \text{m}^2 \).</p>
-    <p>(c) \( \approx 258\,500 \) Fahrten.</p>''')
-    + loes(2, r'''    <p>(a) \( m = \sqrt{52} \approx 7.21 \) m; \( M \approx 90.62\ \text{m}^2 \).</p>
-    <p>(b) \( \approx 99.7\ \text{m}^2 \) — rund 100 m².</p>''')
-    + loes(3, r'''    <p>(a) \( h = 4\tan 30° \approx 2.31 \) m.</p>
-    <p>(b) \( V \approx 38.69\ \text{m}^3 \).</p>
-    <p>(c) 5 Fuhren (4.84 aufgerundet).</p>''')
-    + loes(4, r'''    <p>(a) \( m = \sqrt{36 + 4} = \sqrt{40} \approx 6.32 \) dm.</p>
-    <p>(b) \( M = \pi \cdot 8 \cdot 6.32 \approx 158.95\ \text{dm}^2 \approx 1.6\ \text{m}^2 \).</p>''')
-    + loes(5, r'''    <p>(a) \( 144\pi \approx 452.39\ \text{cm}^3 \).</p>
-    <p>(b) \( \tfrac{7}{8} \cdot 144\pi = 126\pi \approx 395.84\ \text{cm}^3 \).</p>
-    <p>(c) Oberer Kegel = halbes Volumen heisst \( k^3 = 0.5 \):
-    \( k = \sqrt[3]{0.5} \approx 0.794 \) — Schnitt bei \( h' \approx 9.52 \) cm von der Spitze,
-    also \( \approx 2.48 \) cm über dem Boden.</p>''')
-    + loes(6, r'''    <p>(a) \( m = \sqrt{36 + 64} = 10 \) cm; \( M = \pi \cdot 6 \cdot 10 \approx 188.50\ \text{cm}^2 \).</p>
-    <p>(b) Sektorradius \( = m = 10 \) cm; \( \alpha = \tfrac{6}{10} \cdot 360° = 216° \).</p>''')
+    + aufg(1, 'Glaspyramide über dem Innenhof', 2, r'''    <p>Ein quadratischer Innenhof mit 11 m Seitenlänge bekommt ein Dach in der Form einer geraden Pyramide. Die Spitze
+    liegt 4.8 m über dem Dachrand. Die vier Dreiecke sind aus Glas, entlang der vier Seitenkanten liegen Stahlprofile.</p>
+    <p>(a) Wie viele Quadratmeter Glas braucht es?</p>
+    <p>(b) Wie viele Meter Stahlprofil braucht es?</p>
+    <p>(c) Damit der Schnee abrutscht, müssen die Glasflächen mindestens 40° geneigt sein. Ist das erfüllt?</p>
+''' + R_LINS[8], tag='Bauwesen')
+    + aufg(2, 'Pflanzkübel', 2, r'''    <p>Ein Kübel hat innen die Form eines Kegelstumpfs: oben 56 cm Durchmesser, am Boden 40 cm, Höhe 42 cm.</p>
+    <p>(a) Wie viele Liter fasst er bis zum Rand?</p>
+    <p>(b) Boden und Innenwand werden mit Folie ausgekleidet. Wie viele Quadratmeter sind das?</p>
+    <p>(c) Die Erde reicht bis 6 cm unter den Rand. Wie viele Liter Erde sind im Kübel?</p>
+''' + R_LINS[9], tag='Gartenbau')
+    + aufg(3, 'Sockel aus Beton', 2, r'''    <p>Ein Sockel ist ein quadratischer Pyramidenstumpf: unten 1.5 m Kantenlänge, oben 0.9 m, Höhe 0.4 m.</p>
+    <p>(a) Wie schwer ist er? Ein Kubikmeter Beton wiegt 2.4 t.</p>
+    <p>(b) Die vier Seitenflächen und die Deckfläche werden gestrichen. Wie gross ist diese Fläche?</p>
+    <p>(c) Man verlängert den Stumpf in Gedanken zur ganzen Pyramide. Wie hoch ist sie?</p>
+''' + R_LINS[8], tag='Tiefbau')
+    + aufg(4, 'Regenmesser', 3, r'''    <p>Ein Regenmesser ist innen ein Kegel mit der Spitze nach unten. Die Öffnung hat den Radius 5 cm, der Kegel ist
+    18 cm tief. «12 mm Regen» heisst: Auf einer ebenen Fläche stünde das Wasser 12 mm hoch.</p>
+    <p>(a) Wie viele Kubikzentimeter Wasser fallen bei 12 mm Regen in die Öffnung?</p>
+    <p>(b) Wie hoch steht das Wasser dann im Regenmesser?</p>
+    <p>(c) Am nächsten Tag steht das Wasser im geleerten Gerät 9 cm hoch. Wie viele Millimeter Regen sind gefallen?</p>
+''' + R_LINS[9], tag='Meteorologie')
+    + aufg(5, 'Kerze umgiessen', 3, r'''    <p>Eine zylindrische Kerze (Radius 3 cm, Höhe 8 cm) wird eingeschmolzen und zu einer kegelförmigen Kerze mit
+    Radius 4 cm gegossen. Es geht kein Wachs verloren.</p>
+    <p>(a) Wie hoch wird die neue Kerze?</p>
+    <p>(b) Ihr Mantel wird genau mit Goldpapier beklebt. Welchen Radius und welchen Winkel hat der Sektor?</p>
+    <p>(c) Die Kerze brennt von der Spitze her ab und bleibt dabei oben flach. Wie hoch ist der Rest, wenn die Hälfte des
+    Wachses verbrannt ist?</p>
+''' + R_LINS[9], tag='Handwerk')
+    + aufg(6, 'Kreisel aus Holz', 3, r'''    <p>Ein Kreisel entsteht, wenn sich ein rechtwinkliges Dreieck mit den Katheten 4.5 cm und 6 cm um seine Hypotenuse
+    dreht.</p>
+    <p>(a) Skizziere den Kreisel. Aus welchen Körpern besteht er? Wie gross ist sein grösster Radius?</p>
+    <p>(b) Berechne sein Volumen und seine Masse. Ein Kubikzentimeter Holz wiegt 0.7 g.</p>
+    <p>(c) Berechne seine Oberfläche.</p>
+    <div style="height:38mm"></div>
+''' + R_LINS[8], tag='Spielzeug')
+    + R_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( h_s = \sqrt{4.8^2 + 5.5^2} = 7.3 \) m; \( M = 2 \cdot 11 \cdot 7.3 = 160.6\ \text{m}^2 \)</p>
+    <p>(b) Halbe Diagonale: \( 5.5\sqrt{2} \) m. Seitenkante: \( s = \sqrt{4.8^2 + (5.5\sqrt{2})^2} = \sqrt{83.54} \approx 9.14 \) m.
+    Alle vier Profile: \( 4s \approx 36.56 \) m</p>
+    <p>(c) \( \tan(\beta) = \tfrac{4.8}{5.5} \), also \( \beta \approx 41.1° \). Die Bedingung ist erfüllt.</p>''')
+    + loes(2, r'''    <p>(a) \( V = \tfrac{42\pi}{3}(28^2 + 28 \cdot 20 + 20^2) = 24\,416\pi \approx 76\,705\ \text{cm}^3 \), rund 76.7 Liter</p>
+    <p>(b) \( m = \sqrt{42^2 + 8^2} = \sqrt{1828} \approx 42.76 \) cm.
+    Wand: \( \pi \cdot 48 \cdot m \approx 6447\ \text{cm}^2 \), Boden: \( 400\pi \approx 1257\ \text{cm}^2 \).
+    Zusammen rund \( 7704\ \text{cm}^2 \approx 0.77\ \text{m}^2 \)</p>
+    <p>(c) Die Erde steht 36 cm hoch. Auf 42 cm Höhe wächst der Radius um 8 cm, auf 36 cm um \( \tfrac{36}{42} \cdot 8 \approx 6.86 \) cm.
+    Oberer Radius der Erde: \( r_E \approx 26.86 \) cm.</p>
+    <p>\( V = \tfrac{36\pi}{3}(r_E^2 + 20\,r_E + 20^2) \approx 62\,500\ \text{cm}^3 \), rund 62.5 Liter</p>''')
+    + loes(3, r'''    <p>(a) \( V = \tfrac{0.4}{3}(2.25 + 1.35 + 0.81) = 0.588\ \text{m}^3 \); Masse: \( 0.588 \cdot 2.4 \approx 1.41 \) t</p>
+    <p>(b) \( h_s = \sqrt{0.4^2 + 0.3^2} = 0.5 \) m; \( M = 2 \cdot (1.5 + 0.9) \cdot 0.5 = 2.4\ \text{m}^2 \).
+    Mit der Deckfläche: \( 2.4 + 0.81 = 3.21\ \text{m}^2 \)</p>
+    <p>(c) \(x\) ist die Höhe der fehlenden Spitze: \( \tfrac{x}{x + 0.4} = \tfrac{0.9}{1.5} \), also \( x = 0.6 \) m.
+    Die ganze Pyramide ist 1 m hoch.</p>''')
+    + loes(4, r'''    <p>(a) \( V = \pi \cdot 5^2 \cdot 1.2 = 30\pi \approx 94.25\ \text{cm}^3 \)</p>
+    <p>(b) Der volle Kegel fasst \( \tfrac{1}{3}\pi \cdot 5^2 \cdot 18 = 150\pi\ \text{cm}^3 \).
+    \( k^3 = \tfrac{30\pi}{150\pi} = 0.2 \), also \( k = \sqrt[3]{0.2} \approx 0.585 \). Wasserstand: \( 18 \cdot k \approx 10.53 \) cm</p>
+    <p>(c) \( k = \tfrac{9}{18} = \tfrac{1}{2} \), also \( V = \tfrac{1}{8} \cdot 150\pi = 18.75\pi\ \text{cm}^3 \).
+    Höhe auf der Öffnungsfläche: \( \tfrac{18.75\pi}{25\pi} = 0.75 \) cm, also 7.5 mm Regen</p>''')
+    + loes(5, r'''    <p>(a) \( \pi \cdot 3^2 \cdot 8 = \tfrac{1}{3}\pi \cdot 4^2 \cdot h \), also \( h = \tfrac{3 \cdot 72}{16} = 13.5 \) cm</p>
+    <p>(b) Sektorradius: \( m = \sqrt{4^2 + 13.5^2} = \sqrt{198.25} \approx 14.08 \) cm; Winkel: \( \alpha = \tfrac{4}{m} \cdot 360° \approx 102.3° \)</p>
+    <p>(c) Verbrannt ist ein ähnlicher Kegel mit dem halben Volumen: \( k = \sqrt[3]{0.5} \approx 0.794 \). Seine Höhe ist
+    \( 13.5 \cdot k \approx 10.71 \) cm. Der Rest ist noch rund 2.79 cm hoch.</p>''')
+    + loes(6, r'''    <p>(a) Er besteht aus zwei Kegeln mit gemeinsamem Grundkreis. Der Radius ist die Höhe des Dreiecks auf die Hypotenuse.
+    Hypotenuse: \( \sqrt{4.5^2 + 6^2} = 7.5 \) cm. Aus der Dreiecksfläche folgt \( r = \tfrac{4.5 \cdot 6}{7.5} = 3.6 \) cm.</p>
+    <p>(b) Die Höhen \(h_1\) und \(h_2\) ergeben zusammen die Hypotenuse:
+    \( V = \tfrac{1}{3}\pi r^2 (h_1 + h_2) = \tfrac{1}{3}\pi \cdot 3.6^2 \cdot 7.5 = 32.4\pi \approx 101.79\ \text{cm}^3 \).
+    Masse: \( 0.7 \cdot V \approx 71.3 \) g</p>
+    <p>(c) Die Katheten sind die Mantellinien: \( O = \pi \cdot 3.6 \cdot 4.5 + \pi \cdot 3.6 \cdot 6 = 37.8\pi \approx 118.75\ \text{cm}^2 \)</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
