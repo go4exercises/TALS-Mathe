@@ -2677,7 +2677,7 @@ def ton_stand():
 
 def ton_geaendert(dreh, stand):
     """Was seit der letzten Vertonung neuen Text hat: (Szenen ab 1, Fragetoene wie «2:r1»). Steht die Szenenzahl
-    nicht mehr, sind es alle Szenen."""
+    nicht mehr, sind es alle Szenen. Ein Fragetoneintrag, der fehlt, zaehlt als neu (getauschte Antworten)."""
     alt = stand.get(dreh["dateiname"], {})
     neu = [kennung(sz.get("sprecher")) for sz in dreh["szenen"]]
     szenen = alt.get("szenen", neu)
@@ -2686,7 +2686,7 @@ def ton_geaendert(dreh, stand):
     return ([i + 1 for i, k in enumerate(neu) if not gleich or k != szenen[i]],
             ["%d:%s" % (i + 1, schl) for i, F in enumerate(dreh.get("fragen", []))
              for schl, _, text in fragen_texte(F)
-             if "f%d-%s" % (i, schl) in fragen and fragen["f%d-%s" % (i, schl)] != kennung(text)])
+             if fragen and fragen.get("f%d-%s" % (i, schl)) != kennung(text)])
 
 
 def element_html(el, theme):

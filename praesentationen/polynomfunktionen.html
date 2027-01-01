@@ -458,7 +458,7 @@ function einkreisen(fn,start,art,stufen=[1,.1,.01],n=21){const E=[];
 // Beispiele der Folien (der Selbsttest rechnet sie nach)
 const F2=[[1,-3,-1,3],[-1,3,1,-3],[1,-1,-7,1,6],[-1,1,7,-1,-6]];                    // 2 Verhalten aussen
 const E5=[{a:.5,RM:[[-2,1],[1,1],[3,1]]},{a:-.1,RM:[[-3,1],[1,2],[4,1]]},{a:.1,RM:[[-2,2],[2,3]]}];   // 5 Vorzeichenverlauf
-const R6=[-2,1,4];                                                                  // 6 Nullstellen der Kurvenschar
+const R6=[-1,2,5];                                                                  // 6 Nullstellen der Kurvenschar
 const F7=[[.25,0,-2,0,1],[.25,0,-2,0],[.15,.45,0,-1.5]];                              // 7 gerade, ungerade, gemischt
 const F8=[[.5,-1.5,0,1],[.25,0,.5,0],[.75,-1,-3,0,3]];                              // 8 Extremwerte
 const F9T=[.5,-2,1,2],START9T=-1;                                                     // 9 Tabelle: Funktion und erster Start
@@ -703,14 +703,14 @@ folie(TH,'Aus der Produktform zur Skizze',eng(figtxt('q5',
 
 /* 6 Streckfaktor und Punktprobe */
 folie(TH,'Funktionsgleichung aus Nullstellen und einem Punkt',eng(figtxt('q6',
- st(1,'Die Nullstellen \\(-2\\), \\(1\\) und \\(4\\) legen nur die Faktoren fest. <b>Jeder</b> Streckfaktor \\(a\\) passt: eine ganze Kurvenschar.')+
+ st(1,'Die Nullstellen \\(-1\\), \\(2\\) und \\(5\\) legen nur die Faktoren fest. <b>Jeder</b> Streckfaktor \\(a\\) passt: eine ganze Kurvenschar.')+
  st(2,'Ein weiterer Punkt \\(P\\) wählt <b>eine</b> Kurve aus: Ziehe ihn.')+
  st(3,'<b>Punktprobe:</b> Setze die Koordinaten von \\(P\\) in den Ansatz ein und löse nach \\(a\\) auf.')+
  live('l6')+
  formel(4,'<span>Ansatz mit \\(a\\) aufstellen, dann \\(P\\) einsetzen.</span>','k2 k3')+
  st(4,'<b class="cr">Häufiger Fehler:</b> \\(a\\) weglassen. Die Nullstellen stimmen dann, aber der Graph verfehlt \\(P\\).',false),
  ctl('<span>Punkt \\(P\\) ziehen</span>'))),4,r=>{
-  const svg=r.querySelector('#q6'),fig=new Fig(svg),S={P:[2,-4],q:.5,k:0};
+  const svg=r.querySelector('#q6'),fig=new Fig(svg),S={P:[3,-4],q:.5,k:0};
   const draw=()=>{const k=S.k,P=S.P,a=aAusPunkt(R6,P);fig.clear();fig.koord({x:[-4,6],y:[-8,8]}).achsen({dx:1,dy:2});
     if(k>=1)[-1,-.5,-.25,.25,.5,1].forEach(q=>fig.kurve(x=>prodLF(q,R6,x),-4,6,'kv g'));
     if(k<2)fig.kurve(x=>prodLF(S.q,R6,x),-4,6,'kv');
@@ -718,7 +718,7 @@ folie(TH,'Funktionsgleichung aus Nullstellen und einem Punkt',eng(figtxt('q6',
     R6.forEach(x=>fig.dot([x,0],'pt gn',8));
     if(k<2)fig.text([1,7.2],'a = '+zk(S.q),'lb kl',0,0);
     if(k>=2){fig.dot(P,'pt drag',11);const steigt=a?prodLF(a,R6,P[0]+.05)>prodLF(a,R6,P[0]-.05):false;fig.text(P,`P(${zk(P[0],1)} | ${zk(P[1],1)})`,'lb kl fr',P[0]>4.2?-70:P[0]<-2.7?70:steigt?-66:66,-22)}
-    let t='Ansatz: \\(f(x) = a\\,(x + 2)(x - 1)(x - 4)\\)';
+    let t='Ansatz: \\(f(x) = a\\,(x + 1)(x - 2)(x - 5)\\)';
     if(k>=3){const v=R6.map(q=>P[0]-q),pr=v.reduce((m,n)=>m*n,1);
       if(a===null)t+='<br>'+(P[1]===0?'\\(P\\) ist selbst eine Nullstelle: Jedes \\(a\\) passt.':'\\(P\\) liegt über oder unter einer Nullstelle: Keine Kurve der Schar geht durch \\(P\\).');
       else if(a===0)t+='<br>\\(P\\) liegt auf der \\(x\\)-Achse, ist aber keine Nullstelle: Das ginge nur mit \\(a = 0\\).';
@@ -894,22 +894,22 @@ const AUF=["Stelle \\(f(x) = 0.5x^3 - x^2 - 2x + 3\\) ein. Welchen Grad hat \\(f
   "Lege die Nullstellen auf \\(-2\\), \\(1\\) und \\(3\\) und wähle \\(a = 0.5\\). Wie lautet die Grundform, und wo schneidet der Graph die \\(y\\)-Achse?",
   "Welchen Grad hat \\(f(x) = x\\,(x + 3)^2 (x - 2)^3\\)? Wo schneidet, wo berührt der Graph die \\(x\\)-Achse?",
   "Skizziere ohne Rechner: \\(f(x) = -(x + 1)^2 (x - 2)\\). Für welche \\(x\\) ist \\(f(x) \\gt 0\\)?",
-  "Eine Polynomfunktion vom Grad 3 hat die Nullstellen \\(-2\\), \\(1\\) und \\(4\\). Ihr Graph geht durch \\(P(3 \\mid 5)\\). Bestimme die Funktionsgleichung.",
+  "Eine Polynomfunktion vom Grad 3 hat die Nullstellen \\(-1\\), \\(2\\) und \\(5\\). Ihr Graph geht durch \\(P(1 \\mid -6)\\). Bestimme die Funktionsgleichung.",
   "Gerade, ungerade oder keines von beiden? \\(f(x) = x^6 - 3x^2 + 5\\), \\(g(x) = 2x^5 - x^3 + 4x\\), \\(h(x) = x^3 + 1\\)",
   "Wähle «Grad 4» und lies die Hoch- und Tiefpunkte ab. Welcher Wert ist das globale Minimum? Gibt es ein globales Maximum?",
   "Kreise den Tiefpunkt von \\(g(x) = x^3 - 3x^2 - x + 4\\) mit der Tabelle auf \\(0.01\\) genau ein. Beginne mit Start \\(0\\), Step \\(1\\).",
-  "Löse \\(x^3 = 9x\\) und \\(x^4 - 13x^2 + 36 = 0\\).",
+  "Löse \\(x^3 = 49x\\) und \\(x^4 - 40x^2 + 144 = 0\\).",
   "Die Schachtel soll \\(500\\text{ cm}^3\\) fassen. Lies am Graphen ab, welche Werte von \\(x\\) passen."];
 const LOE=["Grad 3 und \\(f(2) = 4 - 4 - 4 + 3 = -1\\). Mit \\(a_3 = 0\\) bleibt \\(-x^2 - 2x + 3\\): Grad 2, eine Parabel.",
   "Leitterm \\(-2x^5\\): Grad ungerade, \\(a_n \\lt 0\\). Der Graph kommt von links oben und geht nach rechts unten. Der grosse Koeffizient \\(40\\) ändert daran nichts.",
   "\\(f(x) = 0.5\\,(x + 2)(x - 1)(x - 3) = 0.5x^3 - x^2 - 2.5x + 3\\). Der Graph schneidet die \\(y\\)-Achse bei \\(f(0) = 3\\).",
   "Grad \\(1 + 2 + 3 = 6\\). Bei \\(x = 0\\) schneidet der Graph, bei \\(x = -3\\) berührt er, bei \\(x = 2\\) schneidet er flach (Sattelpunkt).",
   "Grad 3 mit \\(a \\lt 0\\): von links oben nach rechts unten. Bei \\(-1\\) berührt der Graph, bei \\(2\\) schneidet er. Also \\(f(x) \\gt 0\\) für alle \\(x \\lt 2\\) ausser \\(x = -1\\).",
-  "Ansatz \\(f(x) = a\\,(x + 2)(x - 1)(x - 4)\\). \\(P\\) einsetzen: \\(5 = a \\cdot 5 \\cdot 2 \\cdot (-1)\\), also \\(a = -0.5\\) und \\(f(x) = -0.5\\,(x + 2)(x - 1)(x - 4)\\).",
+  "Ansatz \\(f(x) = a\\,(x + 1)(x - 2)(x - 5)\\). \\(P\\) einsetzen: \\(-6 = a \\cdot 2 \\cdot (-1) \\cdot (-4)\\), also \\(a = -0.75\\) und \\(f(x) = -0.75\\,(x + 1)(x - 2)(x - 5)\\).",
   "\\(f\\) ist gerade (Exponenten 6, 2, 0), \\(g\\) ist ungerade (5, 3, 1). \\(h\\) ist keines von beiden: \\(x^3\\) hat einen ungeraden Exponenten, die Konstante \\(1 = x^0\\) einen geraden.",
   "\\(T_1(-1 \\mid 1.75)\\), \\(H(0 \\mid 3)\\), \\(T_2(2 \\mid -5)\\). Das globale Minimum ist \\(-5\\). Ein globales Maximum gibt es nicht: Beide Enden laufen nach \\(+\\infty\\).",
   "Step \\(1\\): kleinster Wert bei \\(x = 2\\). Start \\(1\\), Step \\(0.1\\): bei \\(x = 2.2\\). Start \\(2.1\\), Step \\(0.01\\): bei \\(x = 2.15\\) mit \\(g(2.15) \\approx -2.08\\). Also \\(T(2.15 \\mid -2.08)\\).",
-  "\\(x^3 - 9x = x\\,(x - 3)(x + 3) = 0\\), also \\(L = \\{-3;\\, 0;\\, 3\\}\\). Mit \\(u = x^2\\): \\(u = 4\\) oder \\(u = 9\\), also \\(L = \\{-3;\\, -2;\\, 2;\\, 3\\}\\).",
+  "\\(x^3 - 49x = x\\,(x - 7)(x + 7) = 0\\), also \\(L = \\{-7;\\, 0;\\, 7\\}\\). Mit \\(u = x^2\\): \\(u = 4\\) oder \\(u = 36\\), also \\(L = \\{-6;\\, -2;\\, 2;\\, 6\\}\\).",
   "Es gibt zwei: \\(x \\approx 1.6\\text{ cm}\\) (flach und breit) und \\(x \\approx 5.5\\text{ cm}\\) (hoch und schmal)."];
 // Rücklink in der Fusszeile jeder Folie: Abschnitt der Themenseite zum Thema. TS: Kürzel → [Pfad ab Repo-Wurzel ohne .html, Linktext]
 const TS={p:['schwerpunkt/s3-3-polynomfunktionen','3.3 Polynomfunktionen'],g:['schwerpunkt/s2-2c-betrag-polynom-ungleichungen','2.2c Polynomgleichungen']};

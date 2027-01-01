@@ -246,6 +246,9 @@ Falls ein bevorzugter Anbieter und alle Fallbacks erschöpft sind und die Sektio
 
 Analog für Aufgabensammlungen. Solche Platzhalter werden bei einem späteren Recherche-Lauf ersetzt.
 
+Seit 01.01.2027: Der Platzhalter steht nur, solange der ganze Abschnitt «Externe Videos & Aufgabensammlungen» leer wäre. Gibt es andere Einträge, fällt die leere
+Sub-Sektion samt Titel weg. Notizen zur Suche (welcher Anbieter nichts hat) gehören in die Tabelle unten, nie auf die Seite.
+
 ---
 
 ## 7. Quoten-Hygiene beim Recherche-Lauf

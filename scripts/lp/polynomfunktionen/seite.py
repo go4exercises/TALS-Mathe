@@ -317,7 +317,7 @@ fest3 = r'''      <div class="festhalten">
             <li>gemischt: weder gerade noch ungerade — keine dieser beiden Symmetrien.</li>
           </ul>
           <p><b>Nachweis</b> mit \(f(-x) = f(x)\) (gerade) bzw. \(f(-x) = -f(x)\) (ungerade), zum Beispiel:</p>
-          <p>\[ f(x) = x^3 - 4x:\quad f(-x) = (-x)^3 - 4(-x) = -x^3 + 4x = -f(x) \]</p>
+          <p>\[ f(x) = x^3 - 6x:\quad f(-x) = (-x)^3 - 6(-x) = -x^3 + 6x = -f(x) \]</p>
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
@@ -357,7 +357,7 @@ fest4 = r'''      <div class="festhalten">
           <div class="titel">Nullstellen berechnen</div>
           <p>Gegeben ist meist die Summenform. Ziel ist die Linearfaktordarstellung — dann stehen die Nullstellen da.</p>
           <ol>
-            <li><b>Ausklammern</b>, wenn das konstante Glied fehlt: \(x^3 - 9x = x\,(x^2 - 9) = x\,(x-3)(x+3)\).</li>
+            <li><b>Ausklammern</b>, wenn das konstante Glied fehlt: \(x^3 - 49x = x\,(x^2 - 49) = x\,(x-7)(x+7)\).</li>
             <li><b>Satz vom Nullprodukt</b>: jeden Faktor null setzen.</li>
             <li>Sonst eine Nullstelle <b>raten</b>: Bei ganzzahligen Koeffizienten und \(a_n = 1\) ist jede ganzzahlige Nullstelle ein <b>Teiler von \(a_0\)</b>. Probe: \(f(x_1) = 0\)?</li>
             <li>Den Linearfaktor \((x - x_1)\) <b>abspalten</b>: Ansatz \(f(x) = (x - x_1)(x^2 + px + q)\), ausmultiplizieren und die Koeffizienten mit \(f\) vergleichen. Der <b>Quotient</b> \(x^2 + px + q\) hat einen Grad weniger.</li>
@@ -372,7 +372,7 @@ fest4 = r'''      <div class="festhalten">
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
-          <p>Durch \(x\) teilen statt ausklammern: Aus \(x^3 = 9x\) wird dann \(x^2 = 9\) — und die Lösung \(x = 0\) ist verloren.</p>
+          <p>Durch \(x\) teilen statt ausklammern: Aus \(x^3 = 49x\) wird dann \(x^2 = 49\) — und die Lösung \(x = 0\) ist verloren.</p>
           <p>Und beim Raten das Minus vergessen: Auch \(-1, -2, -3, \dots\) sind Teiler.</p>
         </div>
       </div>'''

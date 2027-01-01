@@ -52,7 +52,7 @@ sprechen, weil die Tondateien nach der Lage der Antwort heissen.
 - **Am Zahlenstrahl Klammern wie in der Schreibweise**, keine hohlen und gefüllten Punkte für Intervallgrenzen. Ein
   hohler Punkt steht nur für eine einzelne ausgeschlossene Stelle (doppelte Nullstelle, Definitionslücke).
 - **Vorzeigebeispiele zeigen den Fehler.** 3|x − 2| − 4 = 11: Fälle zu früh geben −1/3 (Probe 3 ≠ 11). |x − 3| = 2x:
-  der ungeprüfte Kandidat −3. x³ = 9x: Teilen durch x verliert 0. (x + 1)/(x − 2) ≥ 0: Multiplizieren mit dem Nenner
+  der ungeprüfte Kandidat −3. x³ = 49x: Teilen durch x verliert 0. (x + 1)/(x − 2) ≥ 0: Multiplizieren mit dem Nenner
   gäbe x ≥ −1, x = 0 widerlegt es. Alle Werte in `pruefe_zahlen.py`.
 - **Kontrollfragen sind anders gebaut als die Aufgaben der Simulation davor** (Gleichung zu gegebenen Lösungen,
   Abstand als Gleichung, «für welches c», Ungleichung zu gegebener Lösungsmenge).

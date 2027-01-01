@@ -947,10 +947,10 @@ clip('kontrolle-basiswechsel', 'Kontrollfragen: Basiswechsel',
             f(r'\approx 1.54', 440, 56, ein='@rund'),
             n('@5^1 = 5 \\lt 12 \\lt 25 = 5^2@', 560, 'gruen', 46, ein='@passt')),
          sz('Frage 2',
-            'Neun und siebenundzwanzig sind Potenzen von drei. Mit der neuen Basis drei: Logarithmus von siebenundzwanzig ist drei, '
-            'Logarithmus von neun ist zwei. Das Ergebnis ist drei Halbe.',
-            f(r'\log_{\fa{9}}(\fc{27}) = \dfrac{\log_3(\fc{27})}{\log_3(\fa{9})}', 290, 56, ein=1.0),
-            f(r'= \dfrac{3}{2}', 450, 56, ein='@Ergebnis')),
+            'Neun und zweihundertdreiundvierzig sind Potenzen von drei. Mit der neuen Basis drei: Logarithmus von zweihundertdreiundvierzig ist fünf, '
+            'Logarithmus von neun ist zwei. Das Ergebnis ist fünf Halbe.',
+            f(r'\log_{\fa{9}}(\fc{243}) = \dfrac{\log_3(\fc{243})}{\log_3(\fa{9})}', 290, 56, ein=1.0),
+            f(r'= \dfrac{5}{2}', 450, 56, ein='@Ergebnis')),
          sz('Frage 3',
             'Basis und Argument sind getauscht, also entsteht der Kehrwert: eins durch zwei Komma acht eins, rund null Komma drei sechs. '
             'Das passt: Sieben hoch null Komma drei sechs ist etwa zwei.',
@@ -970,12 +970,12 @@ clip('kontrolle-basiswechsel', 'Kontrollfragen: Basiswechsel',
               sprich='Wie berechnest du den Logarithmus von zwölf zur Basis fünf mit dem Zehner-Logarithmus?',
               rueck_sprich={1: 'Das Argument steht oben, die alte Basis unten.',
                             2: 'Das ist der Logarithmus eines Quotienten. Gebraucht wird der Quotient zweier Logarithmen.'}),
-         wahl('Frage 2', 'Bestimme log₉(27) ohne Rechner.', ['3/2', '3', '2/3'], 0, pos=0, rueck=
-              {0: 'Ja.', 1: 'Das ist 27 : 9. Schreib beide Zahlen als Potenzen von 3.',
-               2: 'Zähler und Nenner sind vertauscht: Das Argument 27 gehört nach oben.'},
-              sprich='Bestimme den Logarithmus von siebenundzwanzig zur Basis neun ohne Rechner.',
-              rueck_sprich={1: 'Das ist siebenundzwanzig durch neun. Schreib beide Zahlen als Potenzen von drei.',
-                            2: 'Zähler und Nenner sind vertauscht: Das Argument siebenundzwanzig gehört nach oben.'}),
+         wahl('Frage 2', 'Bestimme log₉(243) ohne Rechner.', ['5/2', '27', '2/5'], 0, pos=0, rueck=
+              {0: 'Ja.', 1: 'Das ist 243 : 9. Schreib beide Zahlen als Potenzen von 3.',
+               2: 'Zähler und Nenner sind vertauscht: Das Argument 243 gehört nach oben.'},
+              sprich='Bestimme den Logarithmus von zweihundertdreiundvierzig zur Basis neun ohne Rechner.',
+              rueck_sprich={1: 'Das ist zweihundertdreiundvierzig durch neun. Schreib beide Zahlen als Potenzen von drei.',
+                            2: 'Zähler und Nenner sind vertauscht: Das Argument zweihundertdreiundvierzig gehört nach oben.'}),
          wahl('Frage 3', 'log₂(7) ≈ 2.81. Wie gross ist log₇(2)?', ['≈ 0.36', '≈ −2.81', '≈ 2.81'], 0, pos=2, rueck=
               {0: 'Ja.', 1: 'Tauschen von Basis und Argument gibt den Kehrwert, nicht die Gegenzahl.',
                2: '7 hoch 2.81 ist viel grösser als 2. Was geschieht beim Tauschen?'},

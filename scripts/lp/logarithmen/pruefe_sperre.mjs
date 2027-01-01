@@ -225,7 +225,7 @@ const MUSS = [
   ['2*10|4+10|625', 'Umformer Aufgabe 3'], ['0.3333333333333333|9', 'Aufgabe 1b: Basis 1/3'], ['0.5|10', 'Aufgabe 5b: Basis 0.5'], ['10|7000', 'Einschachteln Aufgabe 3'], ['8|32', 'Basiswechsel Aufgabe 2'], ['2*3|6-3|4', 'Aufgabe 4c'], ['Z:10:100:3:/1', 'Clip potenz, Festhalten 4'],
   ['Z:3:9:1:/2', 'Umformer Aufgabe 2'], ['Z:2:16:1:/4', 'Aufgabe 4b'], ['P:3:9:5', 'Kontrollclip potenz'], ['W:10:100:3', 'Kontrollclip potenz: lg(∛100)'],
   ['3*10|2+10|125', 'Kontrollclip potenz'], ['-10|4', 'Kontrollclip produkt: −lg(4)'],
-  ['4|8', 'Clip basiswechsel, Festhalten 5'], ['9|27', 'Kontrollclip basiswechsel'], ['16|8', 'Aufgabe 5a'], ['3|50', 'Aufgabe 5b'], ['0.8|0.5', 'Aufgabe 5e'],
+  ['4|8', 'Clip basiswechsel, Festhalten 5'], ['9|243', 'Kontrollclip basiswechsel'], ['16|8', 'Aufgabe 5a'], ['3|50', 'Aufgabe 5b'], ['0.8|0.5', 'Aufgabe 5e'],
   ['7|343', 'Gesamttest G1: log_a(343) = 3'], ['U:7|343', 'Gesamttest G1 als Aufgabe mit Unbekannter'], ['U:11|121', 'Aufgabe 1c'], ['U:3|729', 'Aufgabe 1c'], ['U:3|243', 'Potenz-Leiter Aufgabe 4'], ['11|121', 'Aufgabe 1c: log_a(121) = 2'], ['3|729', 'Aufgabe 1c: log_3(b) = 6'], ['3|243', 'Potenz-Leiter: log_a(243) = 5'], ['125|25', 'Gesamttest G7'], ['6|40', 'Gesamttest G8'], ['1.2|5', 'Gesamttest G8: 1.2^t = 5'], ['7|3', 'Gesamttest G8'], ['9|7', 'Gesamttest G8'],
   ['12|3+12|48', 'Gesamttest G4'], ['P:3:27:4', 'Gesamttest G6'], ['0.25|16', 'Gesamttest G2: Basis 1/4'], ['10|0.3', 'Gesamttest G4'], ['36|6', 'Gesamttest G3'],
   ['0.5|4', 'Kontrollclip exponent Frage 5 (in Worten)'], ['0.5|8', 'Potenz-Leiter Aufgabe 7 (in Worten)']

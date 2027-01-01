@@ -147,7 +147,8 @@ FEST = [
     ('Gesamttest G3', '|x + 5| = 3x − 1', F(1, 5, 3, -1)),
     # ── Polynomgleichungen: verschiedene reelle Lösungen
     (TS + ', Clip nullprodukt, Festhalten 3', '(x + 1)(x − 2)(x² − 9) = 0', P(-3, -1, 2, 3)),
-    (TS + ', Clip nullprodukt, Festhalten 3', 'x³ = 9x', P(-3, 0, 3)),
+    (TS + ' (früher)', 'x³ = 9x', P(-3, 0, 3)),
+    ('Themenseite s2-1, Clip nullprodukt, Festhalten 3', 'x³ = 49x', P(-7, 0, 7)),
     (TS + ' Mini-Check', '2x(x − 5)(x + 7) = 0', P(-7, 0, 5)),
     (TS, '(x + 1)(x − 2)(x − 5) = 0', P(-1, 2, 5)),
     (TS + ' (als Ungleichung)', '(x + 2)(x − 1)(x − 4)', P(-2, 1, 4)),

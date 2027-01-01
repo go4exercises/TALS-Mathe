@@ -19,7 +19,7 @@ SEITE = dict(datei='lernpfade/gleichungen.html', nr='2.2', titel='Gleichungstype
                        'die Logarithmengesetze. Für die Polynomgleichungen auch die Polynomdivision.',
              vorlink=[('Themenseite Quadratische Gleichungen', 'grundlagen/g2-2b-quadratische-gleichungen.html'),
                       ('Lernpfad 1.2 Potenzen', 'lernpfade/potenzen.html'), ('Lernpfad 1.3 Logarithmen', 'lernpfade/logarithmen.html'),
-                      ('Themenseite Algebraische Terme mit der Polynomdivision', 'grundlagen/g1-3-algebraische-terme.html')],
+                      ('Themenseite Polynomfunktionen mit der Polynomdivision', 'schwerpunkt/s3-3-polynomfunktionen.html#darstellungen')],
              kurz=['Ungleichungen', 'Potenzgleichungen', 'Wurzel- und Bruchgleichungen', 'Exponential- und Logarithmusgleichungen', 'Betragsgleichungen',
                    'Polynomgleichungen'],
              anwendung='Hier sind die Kompetenzen gemischt. Stell die Gleichung oder Ungleichung auf, löse sie und prüfe, ob das Ergebnis zur Sache passt.')

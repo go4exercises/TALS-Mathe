@@ -328,7 +328,7 @@ fest3 = r'''      <div class="festhalten">
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
-          <p>Das \(\pm\) beim geraden Exponenten vergessen. Aus \((x-3)^4 = 16\) folgt \(x - 3 = \pm 2\), also \(x_1 = 1\) <em>und</em> \(x_2 = 5\) — nicht nur \(5\).</p>
+          <p>Das \(\pm\) beim geraden Exponenten vergessen. Aus \((x-5)^4 = 16\) folgt \(x - 5 = \pm 2\), also \(x_1 = 3\) <em>und</em> \(x_2 = 7\) — nicht nur \(7\).</p>
           <p>Und das Vorzeichen von \(u\): \((x + 1)^3\) ist \(1\) nach <em>links</em>, denn die Klammer wird bei \(x = -1\) null.</p>
         </div>
       </div>'''

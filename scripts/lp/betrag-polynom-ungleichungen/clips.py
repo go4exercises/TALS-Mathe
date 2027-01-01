@@ -705,9 +705,9 @@ clip('kontrolle-faelle', 'Betragsgleichungen: Kontrollfragen zur Fallunterscheid
      ], art='Kontrollclip', folge=4)
 
 # ════════════════════════════════════════════════ Kapitel 3 · Einführung
-W3 = fenster(-5, 5, -12, 12, (-4, -3, -2, -1, 1, 2, 3, 4), (-9, -6, -3, 3, 6, 9))
+W3 = fenster(-10, 10, -160, 160, (-8, -6, -4, -2, 2, 4, 6, 8), (-120, -80, -40, 40, 80, 120))
 clip('nullprodukt', 'Polynomgleichungen: Nullprodukt statt teilen',
-     'Der Satz vom Nullprodukt löst (x + 1)(x − 2)(x² − 9) = 0 Faktor für Faktor. Bei x³ = 9x verliert, wer durch x teilt, '
+     'Der Satz vom Nullprodukt löst (x + 1)(x − 2)(x² − 9) = 0 Faktor für Faktor. Bei x³ = 49x verliert, wer durch x teilt, '
      'eine Lösung — ausklammern findet alle.',
      ['Polynomgleichung', 'Nullprodukt', 'ausklammern', 'Faktorisieren'], [
          sz('Nullprodukt',
@@ -733,25 +733,25 @@ clip('nullprodukt', 'Polynomgleichungen: Nullprodukt statt teilen',
             n('@(x - 1)^2 = 0@: nur @x = 1@', 490, 'blau', 44, ein='~nur einmal-1.2'),
             f(r'\mathbb{L} = \{\fc{{-}3};\ \fc{1}\}', 620, 54, ein='~nur einmal+0.8')),
          sz('Nicht teilen',
-            'Jetzt x hoch drei gleich neun x. Verlockend wäre, beide Seiten durch x zu teilen. Dann bleibt x Quadrat gleich neun, '
-            'also drei und minus drei. Aber auch die Null erfüllt die Gleichung. Diese Lösung ist beim Teilen verloren gegangen, '
+            'Jetzt x hoch drei gleich neunundvierzig x. Verlockend wäre, beide Seiten durch x zu teilen. Dann bleibt x Quadrat gleich neunundvierzig, '
+            'also sieben und minus sieben. Aber auch die Null erfüllt die Gleichung. Diese Lösung ist beim Teilen verloren gegangen, '
             'denn durch null darf man nicht teilen.',
-            f(r'x^3 = 9x', 270, 60, ein=0.3),
+            f(r'x^3 = 49x', 270, 60, ein=0.3),
             f(r'\fd{\mid\ : x}', 270, 50, ein='~Verlockend', x=OX),
-            f(r'x^2 = 9 \;\Rightarrow\; x = \pm 3', 390, 54, ein='~Dann'),
-            f(r'x = 0:\quad 0^3 = 9 \cdot 0 \quad \fc{\checkmark}', 520, 50, ein='~Aber'),
+            f(r'x^2 = 49 \;\Rightarrow\; x = \pm 7', 390, 54, ein='~Dann'),
+            f(r'x = 0:\quad 0^3 = 49 \cdot 0 \quad \fc{\checkmark}', 520, 50, ein='~Aber'),
             n('Beim Teilen durch @x@|geht @x = 0@ verloren.', 650, 'rot', 46, ein='~verloren-0.8')),
          sz('Ausklammern',
-            'Richtig geht es so: alles auf eine Seite, dann ausklammern. x hoch drei minus neun x gleich null. '
-            'x mal Klammer x Quadrat minus neun gleich null. Jetzt gilt das Nullprodukt: x gleich null, oder x Quadrat gleich neun. '
+            'Richtig geht es so: alles auf eine Seite, dann ausklammern. x hoch drei minus neunundvierzig x gleich null. '
+            'x mal Klammer x Quadrat minus neunundvierzig gleich null. Jetzt gilt das Nullprodukt: x gleich null, oder x Quadrat gleich neunundvierzig. '
             'Das Bild bestätigt die drei Lösungen als Nullstellen.',
-            f(r'x^3 - 9x = 0', 270, 56, ein='~alles'),
-            f(r'\fb{x}\,(x^2 - 9) = 0', 380, 56, ein='~ausklammern'),
-            f(r'x = 0' + ODER + r'x^2 = 9', 490, 52, ein='~Nullprodukt'),
-            f(r'\mathbb{L} = \{\fc{{-}3};\ \fc{0};\ \fc{3}\}', 620, 54, ein='~Nullprodukt+3.2'),
-            graf(W3, kurven=[dict(formel='x**3-9*x', farbe=1)],
-                 punkte=[pt(-3, 0, 3, '−3', [-3.5, 1.6], 'middle', ein='~Bild'), pt(0, 0, 3, '0', [0.45, 1.6], 'middle', ein='~Bild'),
-                         pt(3, 0, 3, '3', [3.5, -1.6], 'middle', ein='~Bild')], ein='~Bild-0.6')),
+            f(r'x^3 - 49x = 0', 270, 56, ein='~alles'),
+            f(r'\fb{x}\,(x^2 - 49) = 0', 380, 56, ein='~ausklammern'),
+            f(r'x = 0' + ODER + r'x^2 = 49', 490, 52, ein='~Nullprodukt'),
+            f(r'\mathbb{L} = \{\fc{{-}7};\ \fc{0};\ \fc{7}\}', 620, 54, ein='~Nullprodukt+3.2'),
+            graf(W3, kurven=[dict(formel='x**3-49*x', farbe=1)],
+                 punkte=[pt(-7, 0, 3, '−7', [-8, 21], 'middle', ein='~Bild'), pt(0, 0, 3, '0', [0.9, 21], 'middle', ein='~Bild'),
+                         pt(7, 0, 3, '7', [6.1, 21], 'middle', ein='~Bild')], ein='~Bild-0.6')),
          sz('Weiter zerlegen',
             'Bleibt nach dem Ausklammern ein quadratischer Faktor, wird er weiter zerlegt. x hoch drei minus x Quadrat minus sechs x '
             'gleich null. Zuerst x ausklammern. Der Rest zerfällt mit dem Zweiklammersatz in x minus drei und x plus zwei. '

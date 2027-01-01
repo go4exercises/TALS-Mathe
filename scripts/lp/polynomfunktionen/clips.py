@@ -648,25 +648,24 @@ clip('kontrolle-globalverlauf', 'Polynom sehen: Kontrollfragen zum Globalverlauf
      ], art='Kontrollclip')
 
 # ════════════════════════════════════════════════ Kapitel 4 · Einführung
-# Beispiel: x³ − 9x (Ausklammern) und x³ − 2x² − 5x + 6 (Raten, Abspalten) — beide wie auf
-# der Themenseite; das zweite ist das Polynom aus Kapitel 1, ohne die Faktoren.
-W9 = dict(xbereich=[-4, 4], ybereich=[-12, 12], yteilung=yt(-12, -8, -4, 4, 8, 12))
+# Beispiel: x³ − 49x (Ausklammern) und x³ − 2x² − 5x + 6 (Raten, Abspalten); das zweite ist das Polynom aus Kapitel 1, ohne die Faktoren.
+W9 = dict(xbereich=[-9, 9], ybereich=[-150, 150], yteilung=yt(-150, -100, -50, 50, 100, 150), xteilung=yt(-8, -4, 4, 8))
 WD = dict(xbereich=[-3, 4], ybereich=[-8, 10], yteilung=yt(-8, -6, -4, -2, 2, 4, 6, 8, 10))
 clip('nullstellen-berechnen', 'Polynom sehen: Nullstellen berechnen',
      'Ausklammern, eine Nullstelle raten, einen Linearfaktor mit Ansatz und Koeffizientenvergleich abspalten — bis die Produktform dasteht.',
      ['Nullstelle', 'Ausklammern', 'Satz vom Nullprodukt', 'Koeffizientenvergleich', 'Linearfaktor'], [
          sz('Ausklammern',
-            'Meist ist die Summenform gegeben. Fehlt das konstante Glied, klammert man x aus: x hoch drei minus neun x '
-            'ist x mal Klammer x Quadrat minus neun, und das ist x mal x minus drei mal x plus drei.',
+            'Meist ist die Summenform gegeben. Fehlt das konstante Glied, klammert man x aus: x hoch drei minus neunundvierzig x '
+            'ist x mal Klammer x Quadrat minus neunundvierzig, und das ist x mal x minus sieben mal x plus sieben.',
             titel('Ausklammern', 280, 80),
-            f(r'x^3 - 9x = x\,(x^2 - 9) = x\,(x \fb{- 3})(x \fb{+ 3})', 430, 44, ein=4.0),
-            graf(W9, [poly([[0, 1, -3, 0, 3]])], ein=1.0)),
+            f(r'x^3 - 49x = x\,(x^2 - 49) = x\,(x \fb{- 7})(x \fb{+ 7})', 430, 40, ein=4.0),
+            graf(W9, [poly([[0, 1, -7, 0, 7]])], ein=1.0)),
          sz('Nullprodukt',
-            'Nach dem Satz vom Nullprodukt sind die Nullstellen null, drei und minus drei. Nicht durch x teilen — '
+            'Nach dem Satz vom Nullprodukt sind die Nullstellen null, sieben und minus sieben. Nicht durch x teilen — '
             'sonst geht die Nullstelle null verloren.',
-            f(r'x_1 = \fb{0},\ x_2 = \fb{3},\ x_3 = \fb{-3}', 300, 52),
+            f(r'x_1 = \fb{0},\ x_2 = \fb{7},\ x_3 = \fb{-7}', 300, 52),
             n('nie durch @x@ teilen:|@x = 0@ ginge verloren', 440, 'rot', ein=5.0),
-            graf(W9, [poly([[0, 1, -3, 0, 3]], nullstellen={'farbe': 2})], ein=1.0)),
+            graf(W9, [poly([[0, 1, -7, 0, 7]], nullstellen={'farbe': 2})], ein=1.0)),
          sz('Raten',
             'Bei x hoch drei minus zwei x Quadrat minus fünf x plus sechs geht das nicht. Hier hilft Raten: '
             'Ganzzahlige Nullstellen sind Teiler von sechs. Probe mit eins: eins minus zwei minus fünf plus sechs ist null.',
@@ -753,10 +752,10 @@ clip('kontrolle-nullstellen', 'Polynom sehen: Kontrollfragen zum Nullstellen ber
             graf(WK4b, [poly([[0, 1, -1, -2, 2]], nullstellen={'farbe': 2})], ein=3.0)),
          sz('Frage 5',
             'Wer durch x teilt, verliert die Lösung null. Richtig ist: alles auf eine Seite, x ausklammern, '
-            'Nullprodukt. Dann sind es drei Lösungen: null, drei und minus drei.',
-            f(r'x^3 = 9x \;\Rightarrow\; x\,(x^2 - 9) = 0', 300, 48, ein=1.0),
+            'Nullprodukt. Dann sind es drei Lösungen: null, sieben und minus sieben.',
+            f(r'x^3 = 49x \;\Rightarrow\; x\,(x^2 - 49) = 0', 300, 48, ein=1.0),
             n('nicht durch @x@ teilen —|@x = \\fd{0}@ ginge verloren', 440, 'rot', ein=2.4),
-            graf(W9, [poly([[0, 1, -3, 0, 3]], nullstellen={'farbe': 2})], ein=1.2)),
+            graf(W9, [poly([[0, 1, -7, 0, 7]], nullstellen={'farbe': 2})], ein=1.2)),
          sz('Merke',
             'Zum Mitnehmen: Ausklammern, raten, abspalten, den Quotienten lösen. Und nie durch x teilen.',
             titel('Zum Mitnehmen', 250, 76),
@@ -797,15 +796,15 @@ clip('kontrolle-nullstellen', 'Polynom sehen: Kontrollfragen zum Nullstellen ber
               sprich='Alle zusammen: Welche Nullstellen hat f von x gleich x hoch drei plus x Quadrat minus vier x minus vier?',
               rueck_sprich={1: 'x Quadrat minus vier gleich null hat zwei Lösungen. Welche fehlt?',
                             2: 'Die Nullstellen des Quotienten sind die Lösungen von x Quadrat minus vier gleich null, nicht die Zahl vier.'}),
-         wahl('Frage 5', 'Jemand löst x³ = 9x, indem er durch x teilt: x² = 9, also x = ±3. Was fehlt?',
-              ['die Lösung x = 0', 'nichts', 'die Lösung x = 9'], 0,
+         wahl('Frage 5', 'Jemand löst x³ = 49x, indem er durch x teilt: x² = 49, also x = ±7. Was fehlt?',
+              ['die Lösung x = 0', 'nichts', 'die Lösung x = 49'], 0,
               {0: 'Ja.',
                1: 'Setz x = 0 in die Gleichung ein: Stimmt sie?',
-               2: 'Setz x = 9 ein: 729 gegen 81.'},
-              sprich='Jemand löst x hoch drei gleich neun x, indem er durch x teilt: x Quadrat gleich neun, '
-                     'also x gleich plus minus drei. Was fehlt?',
+               2: 'Setz x = 49 ein: Links steht viel mehr als rechts.'},
+              sprich='Jemand löst x hoch drei gleich neunundvierzig x, indem er durch x teilt: x Quadrat gleich neunundvierzig, '
+                     'also x gleich plus minus sieben. Was fehlt?',
               rueck_sprich={1: 'Setz x gleich null in die Gleichung ein: Stimmt sie?',
-                            2: 'Setz x gleich neun ein: siebenhundertneunundzwanzig gegen einundachtzig.'}),
+                            2: 'Setz x gleich neunundvierzig ein: Links steht viel mehr als rechts.'}),
      ], art='Kontrollclip')
 
 # ════════════════════════════════════════════════ Kapitel 5 · Einführung

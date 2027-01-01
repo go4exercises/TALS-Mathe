@@ -379,11 +379,11 @@ fest3 = r'''      <div class="festhalten">
             <li>Ein Faktor, der mehrfach vorkommt, gibt seine Lösung nur einmal: \((x - 1)^2 = 0\) hat nur \(x = 1\).</li>
             <li>Ein Zahlfaktor wie \(2\) wird nie null.</li>
           </ul>
-          <p><b>Noch keine Produktform?</b> Erst alles auf eine Seite bringen, dann ausklammern und weiter faktorisieren: <span class="kette">\(x^3 = 9x\) \(\Rightarrow\) \(x^3 - 9x = 0\) \(\Rightarrow\) \(x\,(x^2 - 9) = 0\) \(\Rightarrow\) \(x\,(x - 3)(x + 3) = 0\)</span>, also \(''' + L + r''' = \{-3;\ 0;\ 3\}\).</p>
+          <p><b>Noch keine Produktform?</b> Erst alles auf eine Seite bringen, dann ausklammern und weiter faktorisieren: <span class="kette">\(x^3 = 49x\) \(\Rightarrow\) \(x^3 - 49x = 0\) \(\Rightarrow\) \(x\,(x^2 - 49) = 0\) \(\Rightarrow\) \(x\,(x - 7)(x + 7) = 0\)</span>, also \(''' + L + r''' = \{-7;\ 0;\ 7\}\).</p>
         </div>
         <div class="warn">
           <div class="titel">Häufiger Fehler</div>
-          <p>Durch \(x\) teilen: Aus \(x^3 = 9x\) wird \(x^2 = 9\) — und die Lösung \(x = 0\) ist weg. Teilen durch einen Term mit \(x\) setzt voraus, dass er nicht null ist. Darum: ausklammern statt teilen.</p>
+          <p>Durch \(x\) teilen: Aus \(x^3 = 49x\) wird \(x^2 = 49\) — und die Lösung \(x = 0\) ist weg. Teilen durch einen Term mit \(x\) setzt voraus, dass er nicht null ist. Darum: ausklammern statt teilen.</p>
           <p>Das Nullprodukt anwenden, obwohl rechts nicht \(0\) steht.</p>
           <p>Vorzeichen: Aus dem Faktor \((x + 5)\) folgt die Lösung \(x = -5\).</p>
         </div>
@@ -601,7 +601,7 @@ oben = '''<div id="nav-root"></div>
        0 | Vorwissen | — | g1-2-betrag, g2-2a-loesungsmenge-intervall | Vortest | — | — | 10
        1 | |T(x)| = c über zwei Fälle; c = 0, c < 0; Betrag zuerst allein | K2 | betrag, kontrolle-betrag | Umformer 1 | |2x + 1| = 7 (Themenseite, Beispiel 1), |x − 1| = 4, 3|x − 2| − 4 = 11 | nur ein Fall; Fälle vor dem Isolieren | 40
        2 | Fallunterscheidung mit Bedingung, Kandidaten prüfen | K2 | faelle, kontrolle-faelle | Umformer 2 | |x − 3| = 2x, |2x − 4| = x + 1 (eigene; die Themenseite hat keines mit x rechts) | Kandidat ungeprüft; Minus nur vor dem ersten Glied | 40
-       3 | Nullprodukt, quadratische Faktoren, ausklammern statt teilen | K3 | nullprodukt, kontrolle-nullprodukt | Umformer 3 | (x + 1)(x − 2)(x² − 9) = 0, x³ = 9x (Themenseite, Beispiele 2 und 3) | durch x teilen | 40
+       3 | Nullprodukt, quadratische Faktoren, ausklammern statt teilen | K3 | nullprodukt, kontrolle-nullprodukt | Umformer 3 | (x + 1)(x − 2)(x² − 9) = 0, x³ = 49x (Clip) | durch x teilen | 40
        4 | lineare Ungleichung, Zeichen dreht, Intervall, |x − m| ≤ r | K1 | ungleichung, kontrolle-ungleichung | Testwert am Zahlenstrahl | 5 − 2x < 11, |x − 2| ≤ 3 (Themenseite, Beispiel 5) | Zeichen nicht gedreht | 40
        5 | Vorzeichentabelle: quadratisch, Polynom (mehrfache Faktoren), Bruch; Grafik | K1 | vorzeichentabelle, kontrolle-vorzeichentabelle | Vorzeichentabelle zum Ausfüllen | (x + 2)(x − 1) > 0 (Themenseite, Labor), (x − 1)²(x + 2) < 0, (x + 1)/(x − 2) ≥ 0 | mit dem Nenner multiplizieren; Vorzeichen blind abwechseln | 45
        Gesamttest 45 min · Summe 280 min ≈ 6.2 Lektionen (fünf Kapitel zu je rund einer Lektion, dazu Vorwissen und Gesamttest).

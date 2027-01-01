@@ -98,7 +98,7 @@ f : \mathbb{R} \longrightarrow \mathbb{R}, \quad x \longmapsto m \cdot x + b
 | Grundform \(a \cdot x^2 + b \cdot x + c\) bzw. \(\ldots = 0\) (seit 07.12.2026; nur die Definition auf g2.2b und g3.3 nennt dazu «allgemeine Form») | allgemeine Form |
 
 Weitere verbindliche Festlegungen (Terminologie-Audit 2026-07):
-- Zentriwinkel/Sektorwinkel/Mittelpunktswinkel: durchgehend das Symbol \(\varphi\) (nicht \(\zeta\)/\(\alpha\)); Namen dürfen kontextpassend variieren.
+- Zentriwinkel/Sektorwinkel/Mittelpunktswinkel: durchgehend das Symbol \(\varphi\) (nicht \(\zeta\)/\(\alpha\)); Namen dürfen kontextpassend variieren. Ausnahme: In der Stereometrie (SP 4.2) heisst der Sektorwinkel des abgewickelten Kegelmantels überall \(\alpha\).
 - Lerngebiet 1 SP heisst «Arithmetik und Algebra» (nicht «Arithmetik/Algebra»).
 - Richtungsvektoren einer Ebene = Spannvektoren (Synonyme; bei Erstnennung gleichsetzen).
 

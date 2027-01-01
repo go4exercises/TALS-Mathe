@@ -540,8 +540,8 @@ clip('kontrolle-hyperbel', 'Kurve sehen: Kontrollfragen zu den Hyperbeln',
      ], art='Kontrollclip')
 
 W_TR = dict(xbereich=[-4, 5], ybereich=[-4, 5])
-W_NS = dict(xbereich=[0, 6], ybereich=[-24, 24],
-            xteilung=[[1, '1'], [3, '3'], [5, '5']],
+W_NS = dict(xbereich=[0, 8], ybereich=[-24, 24],
+            xteilung=[[1, '1'], [3, '3'], [5, '5'], [7, '7']],
             yteilung=[[-16, '−16'], [0, '0'], [16, '16']])
 
 # ════════════════════════════════════════════════ Kapitel 3 · Einführung
@@ -582,18 +582,18 @@ clip('verschieben', 'Kurve sehen: verschieben — und was die Asymptoten tun',
             # «Der Kreuzungspunkt … das neue Zentrum» (Ton 7.9)
             graf(W_TR, punkte=[pt(2, -1, 3, '(2 | −1)')], ein=7.9, raster=False)),
          sz('Nullstellen',
-            'Und die Nullstellen? Man setzt y gleich null und löst auf. Null gleich Klammer x minus drei, '
-            'hoch vier, minus sechzehn gibt Klammer hoch vier gleich sechzehn, also x minus drei gleich plus oder '
-            'minus zwei — zwei Nullstellen: eins und fünf.',
-            f(r'0 = (x-3)^{\fb{4}} - 16', 260, 48, ein=3.5),               # «Null gleich Klammer …» (Ton 3.5)
-            f(r'(x-3)^{\fb{4}} = 16 \;\Longrightarrow\; x - 3 = \pm 2', 360, 48, ein=5.4),
-            n('gerader Exponent:|beim Wurzelziehen @\\pm@ nicht vergessen|@x_1 = 1@, @x_2 = 5@', 470, 'blau',
+            'Und die Nullstellen? Man setzt y gleich null und löst auf. Null gleich Klammer x minus fünf, '
+            'hoch vier, minus sechzehn gibt Klammer hoch vier gleich sechzehn, also x minus fünf gleich plus oder '
+            'minus zwei — zwei Nullstellen: drei und sieben.',
+            f(r'0 = (x-5)^{\fb{4}} - 16', 260, 48, ein=3.5),               # «Null gleich Klammer …» (Ton 3.5)
+            f(r'(x-5)^{\fb{4}} = 16 \;\Longrightarrow\; x - 5 = \pm 2', 360, 48, ein=5.4),
+            n('gerader Exponent:|beim Wurzelziehen @\\pm@ nicht vergessen|@x_1 = 3@, @x_2 = 7@', 470, 'blau',
               ein=11.0),
-            # x⁴ ab «Man setzt y gleich null» (Ton 1.5), gleitet zur Gleichung «Klammer x minus drei, hoch vier,
-            # minus sechzehn» (Ton 4.3–8.8): erst u = 3, dann v = −16 — Brücke zu den u/v-Reglern von sim3
-            graf(W_NS, [kurve([[4.4, 1, 4, 0, 0], [5.9, 1, 4, 3, 0], [6.1, 1, 4, 3, 0], [8.2, 1, 4, 3, -16]])],
+            # x⁴ ab «Man setzt y gleich null» (Ton 1.5), gleitet zur Gleichung «Klammer x minus fünf, hoch vier,
+            # minus sechzehn» (Ton 4.3–8.8): erst u = 5, dann v = −16 — Brücke zu den u/v-Reglern von sim3
+            graf(W_NS, [kurve([[4.4, 1, 4, 0, 0], [5.9, 1, 4, 5, 0], [6.1, 1, 4, 5, 0], [8.2, 1, 4, 5, -16]])],
                  ein=1.5),
-            graf(W_NS, punkte=[pt(1, 0, 5, '(1 | 0)'), pt(5, 0, 5, '(5 | 0)')], ein=11.0, raster=False)),
+            graf(W_NS, punkte=[pt(3, 0, 5, '(3 | 0)'), pt(7, 0, 5, '(7 | 0)')], ein=11.0, raster=False)),
          sz('Merke',
             'Zum Mitnehmen: u schiebt waagrecht und steht in der Klammer mit umgekehrtem Vorzeichen, '
             'v schiebt senkrecht mit eigenem. a streckt in y-Richtung. Bei Hyperbeln wandern die Asymptoten '
@@ -630,11 +630,11 @@ clip('kontrolle-verschieben', 'Kurve sehen: Kontrollfragen zum Verschieben',
             graf(W_TR, [kurve([[1.0, 1, -1, 0, 0], [3.6, 1, -1, 2, 1]], asymptoten={'farbe': 5})])),
          sz('Frage 4',
             'Klammer hoch vier gleich sechzehn: Die vierte Wurzel aus sechzehn ist zwei — und weil der Exponent '
-            'gerade ist, kommt das Plusminus dazu. x minus drei ist plus oder minus zwei, also eins und fünf.',
-            f(r'x - 3 = \pm 2 \;\Longrightarrow\; x_1 = 1,\; x_2 = 5', 300, 50, ein=1.0),
+            'gerade ist, kommt das Plusminus dazu. x minus fünf ist plus oder minus zwei, also drei und sieben.',
+            f(r'x - 5 = \pm 2 \;\Longrightarrow\; x_1 = 3,\; x_2 = 7', 300, 50, ein=1.0),
             n('gerader Exponent:|@\\pm@ nicht vergessen', 440, 'blau', ein=2.6),
-            graf(W_NS, [kurve([[0, 1, 4, 3, -16]])],
-                 punkte=[pt(1, 0, 5, '(1 | 0)'), pt(5, 0, 5, '(5 | 0)')], ein=1.2)),
+            graf(W_NS, [kurve([[0, 1, 4, 5, -16]])],
+                 punkte=[pt(3, 0, 5, '(3 | 0)'), pt(7, 0, 5, '(7 | 0)')], ein=1.2)),
          sz('Frage 5',
             'Die Polgerade liegt bei minus eins, die waagrechte Asymptote bei zwei. Also x plus eins in der '
             'Klammer und plus zwei dahinter.',
@@ -680,15 +680,15 @@ clip('kontrolle-verschieben', 'Kurve sehen: Kontrollfragen zum Verschieben',
                       'beiden Asymptoten ins Bild.',
                falsch_sprich='Nicht ganz. Der grüne Kreis zeigt die Stelle. Die Asymptoten liegen bei '
                              'x gleich u und y gleich v.'),
-         wahl('Frage 4', 'Wie viele Nullstellen hat f(x) = (x − 3)⁴ − 16, und welche?',
-              ['zwei: 1 und 5', 'eine: 5', 'zwei: 3 und 5'], 0,
+         wahl('Frage 4', 'Wie viele Nullstellen hat f(x) = (x − 5)⁴ − 16, und welche?',
+              ['zwei: 3 und 7', 'eine: 7', 'zwei: 5 und 7'], 0,
               {0: 'Ja.',
                1: 'Die vierte Wurzel aus 16 — gibt es da nur eine Möglichkeit?',
-               2: 'Setz 3 ein und rechne f(3) aus. Ist das null?'},
-              sprich='Wie viele Nullstellen hat f von x gleich Klammer x minus drei, hoch vier, minus sechzehn, '
+               2: 'Setz 5 ein und rechne f(5) aus. Ist das null?'},
+              sprich='Wie viele Nullstellen hat f von x gleich Klammer x minus fünf, hoch vier, minus sechzehn, '
                      'und welche?',
               rueck_sprich={1: 'Die vierte Wurzel aus sechzehn: Gibt es da nur eine Möglichkeit?',
-                            2: 'Setz drei ein und rechne f von drei aus. Ist das null?'}),
+                            2: 'Setz fünf ein und rechne f von fünf aus. Ist das null?'}),
          wahl('Frage 5', 'Welche Gleichung gehört zur Hyperbel im Bild?',
               ['y = 1/(x + 1) + 2', 'y = 1/(x − 1) + 2', 'y = 1/(x + 2) + 1'], 0,
               {0: 'Ja.',
