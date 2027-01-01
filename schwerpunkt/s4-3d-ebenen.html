@@ -225,7 +225,7 @@ MathJax = {
     <li>die gegenseitige Lage von Gerade und Ebene sowie von zwei Ebenen beschreiben</li>
     <li>ebene Flächen aus Technik und Architektur (Dächer, Rampen) vektoriell modellieren</li>
   </ul>
-  <p class="rlp-hinweis">Dieses Teilgebiet ist eine <strong>Ergänzung des TALS-Lehrmittels</strong> und kein RLP-2030-Teilgebiet: Der RLP 4.3 endet bei den Geraden. Wer Gebäudegeometrie, technische Flächen oder später Hochschul-Mathematik vor sich hat, findet hier den natürlichen nächsten Schritt — mit denselben Werkzeugen wie in <a href="s4-3a-vektorbegriff-komponenten.html">4.3a</a>–<a href="s4-3c-geraden.html">4.3c</a>, nur eine Dimension reicher.</p>
+  <p class="rlp-hinweis">Dieses Teilgebiet ist eine <strong>Ergänzung des TALS-Lehrmittels</strong> und kein RLP-2030-Teilgebiet: Der RLP nennt in 4.3 Geraden sowie Längen-, Winkel- und Abstandsprobleme, aber keine Ebenengleichungen. Die Abschnitte zu den <a href="#koordinatenebene">Koordinatenebenen</a> und zum <a href="#normalenvektor">Vektor senkrecht zur Ebene</a> helfen dir bei solchen Problemen auch ohne Ebenengleichung. Gerechnet wird mit denselben Werkzeugen wie in <a href="s4-3a-vektorbegriff-komponenten.html">4.3a</a>–<a href="s4-3c-geraden.html">4.3c</a>, nur eine Dimension reicher.</p>
 </div>
 
 <p>🎯 <a href="../kompetenzen.html#tg-s4-3d">Meinen Stand einschätzen</a>: die fünf Kompetenzen mit Material und Prüfaufgaben in der Kompetenzmatrix.</p>
@@ -234,12 +234,12 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann die Parametergleichung \(\vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v}\) einer Ebene aufstellen — aus Punkt und zwei Richtungen oder aus drei Punkten.</li>
-      <li>Ich weiss, warum die beiden Richtungsvektoren nicht kollinear sein dürfen.</li>
+      <li>Ich kann die Parametergleichung einer Ebene aufstellen, aus einem Punkt und zwei Richtungen oder aus drei Punkten, und begründen, warum die Richtungen nicht kollinear sein dürfen.</li>
       <li>Ich kann mit der Punktprobe (drei Gleichungen, zwei Unbekannte) prüfen, ob ein Punkt in der Ebene liegt.</li>
-      <li>Ich kann den Durchstosspunkt einer Geraden durch eine Ebene über ein Gleichungssystem berechnen.</li>
-      <li>Ich kann die Lagen Gerade–Ebene (schneidend, parallel, enthalten) und Ebene–Ebene (schneidend, parallel, identisch) unterscheiden.</li>
-      <li>Ich kann geneigte Flächen (Dächer, Rampen) als Ebenen modellieren und Höhen an beliebigen Stellen berechnen.</li>
+      <li>Ich kann den Durchstosspunkt einer Geraden durch eine Ebene berechnen, auch durch eine Koordinatenebene, und dort den Winkel angeben.</li>
+      <li>Ich kann die Lage von Gerade und Ebene sowie von zwei Ebenen bestimmen und eine Schnittgerade angeben.</li>
+      <li>Ich kann geneigte Flächen (Dächer, Rampen, Hänge) als Ebenen modellieren und Höhen an beliebigen Stellen berechnen.</li>
+      <li>Ich kann einen Vektor senkrecht zu einer Ebene bestimmen und damit Höhen und Winkel berechnen.</li>
     </ul>
   </div>
 </details>
@@ -256,7 +256,7 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — das Pultdach</h2>
 
-<p>Ein Pultdach beginnt an der Vorderkante auf \(4\) m Höhe und steigt nach hinten an. Zwei Vektoren spannen die Dachfläche auf: \(\vec{u} = \begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix}\) der Vorderkante entlang und \(\vec{v} = \begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix}\) die Schräge hinauf. Jeder Punkt des Dachs ist erreichbar als</p>
+<p>Ein Pultdach beginnt an der Vorderkante auf \(4\) m Höhe und steigt nach hinten an. Alle Koordinaten sind in Metern: \(x\) zeigt nach rechts, \(y\) nach hinten, \(z\) nach oben. Zwei Vektoren spannen die Dachfläche auf: \(\vec{u} = \begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix}\) der Vorderkante entlang und \(\vec{v} = \begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix}\) die Schräge hinauf. Jeder Punkt des Dachs ist erreichbar als</p>
 
 \[ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 4 \end{pmatrix} + s \begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix} + t \begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix}, \qquad 0 \leq s, t \leq 1 \]
 
@@ -267,7 +267,7 @@ MathJax = {
       <div class="anim-hinweis links">
         <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
         <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-          <div class="ah-text">Bewege \(s\) bei festem \(t\): Der Punkt läuft der Dachbreite entlang, die Höhe bleibt. Bewege dann \(t\): Jetzt klettert der Punkt die Schräge hoch. Zwei Regler — zwei Freiheitsgrade.</div>
+          <div class="ah-text">Bewege \(s\) bei festem \(t\): Der Punkt läuft der Dachbreite entlang, die Höhe bleibt. Bewege dann \(t\): Jetzt klettert der Punkt die Schräge hoch. Zwei Regler, zwei Freiheitsgrade.</div>
         </div>
       </div>
       <div class="anim-hinweis rechts">
@@ -282,7 +282,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Grundriss-Ansicht von oben · Höhe farbcodiert im Wert · Dachpunkt violett</p>
+    <p>Das Dach von oben gesehen (Grundriss, Längen in Metern). Je dunkler das Blau, desto höher liegt das Dach. Der violette Punkt ist der Dachpunkt zu \(s\) und \(t\).</p>
   </div>
   <div class="widget-body">
     <div class="sl-row">
@@ -291,9 +291,9 @@ MathJax = {
     </div>
     <div class="formel-live">
       <div class="fl-label">Dachpunkt</div>
-      <div class="fl-eq" id="da-eq">r = (3.0 | 2.5 | 5.0) — Höhe 5.0 m</div>
+      <div class="fl-eq" id="da-eq"></div>
     </div>
-    <div class="cv-wrap" style="max-width:520px"><canvas id="da-canvas" height="240"></canvas></div>
+    <div class="cv-wrap" style="max-width:520px"><canvas id="da-canvas" height="270"></canvas></div>
   </div>
 </div>
 
@@ -301,17 +301,17 @@ MathJax = {
   <div class="block-titel">📘 Was sehen wir?</div>
   <p>Der Schritt von der Geraden zur Ebene ist genau <strong>ein zusätzlicher Richtungsvektor</strong>:</p>
   <ul style="margin-top:6px">
-    <li>Gerade: \(\vec{r}_A + t\,\vec{u}\) — ein Parameter, eine Linie.</li>
-    <li>Ebene: \(\vec{r}_A + s\,\vec{u} + t\,\vec{v}\) — zwei Parameter, eine Fläche.</li>
+    <li>Gerade: \(\vec{r} = \vec{r}_A + t\,\vec{u}\). Ein Parameter gibt eine Linie.</li>
+    <li>Ebene: \(\vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v}\). Zwei Parameter geben eine Fläche.</li>
   </ul>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie viele Parameter braucht die Parametergleichung einer Ebene?</p><ul class="mc-optionen"><li data-opt="A">einen</li><li data-opt="B">zwei</li><li data-opt="C">drei</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Eine Fläche hat zwei Freiheitsgrade — je einer pro Richtungsvektor.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie viele Parameter braucht die Parametergleichung einer Ebene?</p><ul class="mc-optionen"><li data-opt="A">einen</li><li data-opt="B">zwei</li><li data-opt="C">drei</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Eine Fläche hat zwei Freiheitsgrade, einen pro Richtungsvektor.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Ebene wird von zwei nicht kollinearen <span class="mc-luecke"></span> aufgespannt.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Richtungsvektoren (Spannvektoren).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne den Dachpunkt für \(s = 1\), \(t = 1\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((0+6 \mid 0+5 \mid 4+2) = (6 \mid 5 \mid 6)\) — die hintere Dachecke.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum dürfen die beiden Spannvektoren nicht kollinear sein?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Wären sie Vielfache voneinander, zeigten beide «Regler» in dieselbe Richtung — alle Linearkombinationen blieben auf einer <em>Geraden</em>, es entstünde keine Fläche.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Eine Ebene hat die Gleichung \(\vec{r} = \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix} + s\begin{pmatrix} 0 \\ 3 \\ 1 \end{pmatrix} + t\begin{pmatrix} 4 \\ 0 \\ -1 \end{pmatrix}\). Berechne den Punkt zu \(s = 2\), \(t = -1\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(x = 2 + 0 - 4 = -2\), \(y = 0 + 6 - 0 = 6\), \(z = 1 + 2 + 1 = 4\), also \((-2 \mid 6 \mid 4)\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum dürfen die beiden Spannvektoren nicht kollinear sein?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Wären sie Vielfache voneinander, zeigten beide in dieselbe oder die entgegengesetzte Richtung. Alle Linearkombinationen blieben auf einer <em>Geraden</em>, es entstünde keine Fläche.</div></details></div>
 </details>
 
 
@@ -322,26 +322,57 @@ MathJax = {
   <div class="block-titel">📘 Parametergleichung der Ebene</div>
   <p>Die Ebene \(E\) durch den Punkt \(A\) mit den nicht kollinearen Richtungsvektoren \(\vec{u}\), \(\vec{v}\):</p>
   \[ E:\ \vec{r} = \vec{r}_A + s \cdot \vec{u} + t \cdot \vec{v}, \qquad s, t \in \mathbb{R} \]
-  <p>Aus <strong>drei Punkten</strong> \(A\), \(B\), \(C\) (nicht auf einer Geraden): \(\vec{u} = \vec{AB}\), \(\vec{v} = \vec{AC}\). Wie bei Geraden sind Stützpunkt und Spannvektoren nicht eindeutig.</p>
+  <p>\(\vec{r}_A\) heisst <strong>Stützvektor</strong>, \(\vec{u}\) und \(\vec{v}\) heissen <strong>Spannvektoren</strong>, \(s\) und \(t\) sind die Parameter. Jeder Punkt der Ebene gehört zu genau einem Wertepaar \((s;\ t)\). Im Bild ist \(s = 2\) und \(t = 1.5\).</p>
+    <svg viewBox="0 0 286 190" style="display:block;max-width:320px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Ausschnitt der Ebene E mit dem Stützpunkt A und den Spannvektoren u und v. Zum Punkt P führen von A aus zwei Schritte u und anderthalb Schritte v. Zwei weitere Pfeile führen vom Ursprung O zu A und zu P">
+      <polygon points="43.0,123.7 178.7,162.0 278.7,79.5 143.0,41.2" fill="#1a4f8a" fill-opacity="0.09" stroke="#1a4f8a" stroke-width="1.2"/>
+      <line x1="134.0" y1="125.0" x2="180.0" y2="138.0" stroke="#1a4f8a" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <line x1="180.0" y1="138.0" x2="240.0" y2="88.5" stroke="#b85c00" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <line x1="128.0" y1="79.0" x2="148.0" y2="62.5" stroke="#b85c00" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <line x1="148.0" y1="62.5" x2="240.0" y2="88.5" stroke="#1a4f8a" stroke-width="1.4" stroke-dasharray="5 4"/>
+      <line x1="26.0" y1="176.0" x2="83.1" y2="117.0" stroke="#6b7280" stroke-width="1.8"/><polygon points="88.0,112.0 78.9,116.1 84.2,121.3" fill="#6b7280"/>
+      <line x1="26.0" y1="176.0" x2="233.5" y2="91.1" stroke="#5b2d8e" stroke-width="1.8"/><polygon points="240.0,88.5 230.0,88.6 232.8,95.4" fill="#5b2d8e"/>
+      <line x1="88.0" y1="112.0" x2="127.3" y2="123.1" stroke="#1a4f8a" stroke-width="2.4"/><polygon points="134.0,125.0 126.1,118.9 124.1,126.0" fill="#1a4f8a"/>
+      <line x1="88.0" y1="112.0" x2="122.6" y2="83.5" stroke="#b85c00" stroke-width="2.4"/><polygon points="128.0,79.0 118.5,82.0 123.2,87.8" fill="#b85c00"/>
+      <circle cx="26.0" cy="176.0" r="3.2" fill="#374151"/>
+      <text x="17.0" y="186.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">O</text>
+      <circle cx="88.0" cy="112.0" r="3.2" fill="#374151"/>
+      <text x="79.0" y="114.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">A</text>
+      <circle cx="240.0" cy="88.5" r="3.2" fill="#5b2d8e"/>
+      <text x="250.0" y="84.5" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5b2d8e" font-weight="700">P</text>
+      <text x="122.0" y="113.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1a4f8a" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">u</text><path d="M118.0 101.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#1a4f8a" stroke-width="1.3" fill="none"/>
+      <text x="98.0" y="91.0" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#b85c00" font-style="italic" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">v</text><path d="M94.0 79.5h8.0m-3 -2.3l3 2.3l-3 2.3" stroke="#b85c00" stroke-width="1.3" fill="none"/>
+      <text x="165.7" y="153.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1a4f8a" font-weight="700">E</text>
+    </svg>
+  <p>Stützpunkt und Spannvektoren sind wie bei Geraden nicht eindeutig. Genau eine Ebene legen fest:</p>
+  <ul style="margin-top:6px">
+    <li><strong>drei Punkte</strong> \(A\), \(B\), \(C\), die nicht auf einer Geraden liegen: \(\vec{u} = \vec{AB}\), \(\vec{v} = \vec{AC}\)</li>
+    <li>eine <strong>Gerade und ein Punkt</strong> \(P\) neben ihr: \(\vec{u}\) ist die Richtung der Geraden, \(\vec{v}\) führt von ihrem Stützpunkt zu \(P\)</li>
+    <li><strong>zwei Geraden</strong>, die sich schneiden oder echt parallel sind (bei parallelen führt \(\vec{v}\) von einem Stützpunkt zum anderen)</li>
+  </ul>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
   <div class="block-titel">📘 Punktprobe in der Ebene</div>
-  <p>Liegt \(P\) in \(E\)? Der Ansatz \(\vec{r}_P = \vec{r}_A + s\,\vec{u} + t\,\vec{v}\) gibt <strong>drei Gleichungen</strong> für die <strong>zwei</strong> Unbekannten \(s\), \(t\): Zwei Gleichungen bestimmen \(s\) und \(t\), die dritte ist der <strong>Test</strong> — geht sie auf, liegt \(P\) in der Ebene.</p>
+  <p>Liegt \(P\) in \(E\)? Der Ansatz \(\vec{r}_P = \vec{r}_A + s\,\vec{u} + t\,\vec{v}\) gibt <strong>drei Gleichungen</strong> für die <strong>zwei</strong> Unbekannten \(s\) und \(t\). Nimm zwei Gleichungen, aus denen \(s\) und \(t\) eindeutig folgen. Die dritte ist der <strong>Test</strong>: Geht sie auf, liegt \(P\) in der Ebene.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 1 — Punktprobe</div>
-  <p>\(E:\ \vec{r} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + s\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix}\). Liegt \(P(2 \mid 3 \mid 3)\) in \(E\)?</p>
-  <p><strong>Lösung:</strong> Komponentenweise: \(1 + s = 2 \Rightarrow s = 1\); \(3t = 3 \Rightarrow t = 1\) (dritte Zeile). Test in der zweiten: \(2s + t = 2 + 1 = 3\) ✓ — \(P\) liegt in \(E\).</p>
+  <div class="block-titel">🟢 Beispiel 1 — Drei Punkte und Punktprobe</div>
+  <p>Die Ebene \(E\) geht durch \(A(1 \mid 2 \mid 0)\), \(B(3 \mid 3 \mid 1)\) und \(C(0 \mid 4 \mid 3)\). Liegen \(P(4 \mid 6 \mid 5)\) und \(Q(4 \mid 6 \mid 7)\) in \(E\)?</p>
+  <p><strong>Gleichung:</strong> \(\vec{u} = \vec{AB} = \begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix}\), \(\vec{v} = \vec{AC} = \begin{pmatrix} -1 \\ 2 \\ 3 \end{pmatrix}\). Sie sind nicht kollinear, also</p>
+  \[ E:\ \vec{r} = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + s\begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix} + t\begin{pmatrix} -1 \\ 2 \\ 3 \end{pmatrix} \]
+  <p><strong>Punktprobe für \(P\):</strong></p>
+  \[ \begin{aligned} \text{(I)} & & 1 + 2s - t &= 4 \\ \text{(II)} & & 2 + s + 2t &= 6 \\ \text{(III)} & & s + 3t &= 5 \end{aligned} \]
+  <p>Aus (I) folgt \(t = 2s - 3\). In (II): \(s + 2(2s - 3) = 4\), also \(5s = 10\), \(s = 2\) und \(t = 1\). Test in (III): \(2 + 3 \cdot 1 = 5\) ✓. \(P\) liegt in \(E\).</p>
+  <p><strong>Punktprobe für \(Q\):</strong> (I) und (II) sind gleich wie bei \(P\), also wieder \(s = 2\), \(t = 1\). (III) gibt \(5\), verlangt ist \(7\). \(Q\) liegt nicht in \(E\).</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Definition</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie stellt man die Ebene durch drei Punkte \(A\), \(B\), \(C\) auf?</p><ul class="mc-optionen"><li data-opt="A">\(\vec{r}_A + s\,\vec{AB} + t\,\vec{AC}\)</li><li data-opt="B">\(\vec{r}_A + s\,\vec{AB}\)</li><li data-opt="C">\(\vec{r}_A + \vec{r}_B + \vec{r}_C\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Stützpunkt \(A\), Spannvektoren zu den beiden anderen Punkten.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei der Punktprobe bestimmen zwei Gleichungen \(s\) und \(t\) — die dritte ist der <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Test (die Kontrollgleichung).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne den Ebenenpunkt von \(E\) (Beispiel 1) für \(s = 2\), \(t = 1\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((1+2 \mid 4+1 \mid 3) = (3 \mid 5 \mid 3)\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Drei Punkte liegen auf einer Geraden. Warum taugen sie nicht für eine Ebenengleichung?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Dann sind \(\vec{AB}\) und \(\vec{AC}\) kollinear — die «Spannvektoren» spannen nur die Gerade auf. Durch eine Gerade gehen unendlich viele Ebenen; drei Punkte legen nur dann genau eine fest, wenn sie ein echtes Dreieck bilden.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Wie stellt man die Ebene durch drei Punkte \(A\), \(B\), \(C\) auf?</p><ul class="mc-optionen"><li data-opt="A">\(\vec{r}_A + s\,\vec{AB}\)</li><li data-opt="B">\(\vec{r}_A + s\,\vec{AB} + t\,\vec{AC}\)</li><li data-opt="C">\(\vec{r}_A + s\,\vec{r}_B + t\,\vec{r}_C\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Stützpunkt \(A\), Spannvektoren zu den beiden anderen Punkten. A beschreibt nur die Gerade durch \(A\) und \(B\). C verwendet Ortsvektoren als Richtungen, diese Ebene geht im Allgemeinen nicht durch \(B\) und \(C\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei der Punktprobe bestimmen zwei Gleichungen \(s\) und \(t\). Die dritte ist der <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Test (die Kontrollgleichung).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Berechne den Punkt von \(E\) (Beispiel 1) zu \(s = -1\), \(t = 2\).</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\((1 - 2 - 2 \mid 2 - 1 + 4 \mid 0 - 1 + 6) = (-3 \mid 5 \mid 5)\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Drei Punkte liegen auf einer Geraden. Warum taugen sie nicht für eine Ebenengleichung?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Dann sind \(\vec{AB}\) und \(\vec{AC}\) kollinear und spannen nur die Gerade auf. Durch eine Gerade gehen unendlich viele Ebenen. Drei Punkte legen nur dann genau eine fest, wenn sie ein Dreieck bilden.</div></details></div>
 </details>
 
 
@@ -355,11 +386,11 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Lage von Gerade und Ebene</div>
-  <p>Ansatz: Geradengleichung in die Ebenengleichung <strong>einsetzen bzw. gleichsetzen</strong> — drei Gleichungen für die drei Unbekannten \(r\) (Geraden-Parameter), \(s\), \(t\):</p>
+  <p>Geradengleichung und Ebenengleichung <strong>gleichsetzen</strong>. Das gibt drei Gleichungen für die drei Unbekannten \(r\) (Gerade), \(s\) und \(t\) (Ebene):</p>
   <table class="ftb-tabelle" style="margin:6px 0 0">
     <thead><tr><th>Lösung des Systems</th><th>Lage</th></tr></thead>
     <tbody>
-      <tr><td style="text-align:left;font-family:var(--sans)">genau eine Lösung</td><td style="text-align:left;font-family:var(--sans)"><strong>Durchstosspunkt</strong> — die Gerade schneidet die Ebene</td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">genau eine Lösung</td><td style="text-align:left;font-family:var(--sans)"><strong>Durchstosspunkt</strong>: Die Gerade schneidet die Ebene</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">keine Lösung</td><td style="text-align:left;font-family:var(--sans)">Gerade <strong>echt parallel</strong> zur Ebene</td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">unendlich viele Lösungen</td><td style="text-align:left;font-family:var(--sans)">Gerade <strong>liegt in</strong> der Ebene</td></tr>
     </tbody>
@@ -368,15 +399,51 @@ MathJax = {
 
 <div class="block block-bsp" style="margin-top:10px">
   <div class="block-titel">🟢 Beispiel 2 — Durchstosspunkt berechnen</div>
-  <p>\(E:\ \vec{r} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + s\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix}\) und \(g:\ \vec{r} = \begin{pmatrix} 0 \\ 5 \\ 3 \end{pmatrix} + r\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\).</p>
+  <p>Die Ebene \(E\) aus Beispiel 1 und die Gerade \(g:\ \vec{r} = \begin{pmatrix} 0 \\ 7 \\ 0 \end{pmatrix} + r\begin{pmatrix} 1 \\ -1 \\ 2 \end{pmatrix}\).</p>
   <p><strong>Lösung:</strong> Gleichsetzen, komponentenweise:</p>
-  \[ 1 + s = r, \qquad 2s + t = 5, \qquad 3t = 3 \]
-  <p>Von hinten aufrollen: \(t = 1\), dann \(2s = 4 \Rightarrow s = 2\), dann \(r = 3\). Durchstosspunkt: \(\vec{r}_g(3) = (3 \mid 5 \mid 3)\) — Kontrolle über die Ebene: \(s = 2\), \(t = 1\) liefert denselben Punkt ✓</p>
+  \[ \begin{aligned} \text{(I)} & & 1 + 2s - t &= r \\ \text{(II)} & & 2 + s + 2t &= 7 - r \\ \text{(III)} & & s + 3t &= 2r \end{aligned} \]
+  <p>(I) sagt schon, was \(r\) ist. Einsetzen in die beiden anderen:</p>
+  <ul style="margin-top:6px">
+    <li>in (II): \(2 + s + 2t = 6 - 2s + t\), also \(3s + t = 4\)</li>
+    <li>in (III): \(s + 3t = 2 + 4s - 2t\), also \(-3s + 5t = 2\)</li>
+  </ul>
+  <p>Addieren gibt \(6t = 6\), also \(t = 1\), \(s = 1\) und \(r = 1 + 2 - 1 = 2\). Mit \(r = 2\) in \(g\): \(D(2 \mid 5 \mid 4)\). Kontrolle in \(E\) mit \(s = t = 1\): \((1 + 2 - 1 \mid 2 + 1 + 2 \mid 1 + 3) = (2 \mid 5 \mid 4)\) ✓</p>
 </div>
 
-<div class="block block-tipp">
-  <div class="block-titel">💡 Lage zweier Ebenen</div>
-  <p>Zwei Ebenen im Raum sind <strong>identisch</strong>, <strong>echt parallel</strong> oder sie schneiden sich in einer <strong>Geraden</strong> (wie zwei Buchseiten im Rücken). Parallel-Test: Beide Spannvektoren der einen Ebene lassen sich aus denen der anderen kombinieren; die Punktprobe entscheidet dann zwischen parallel und identisch.</p>
+<div class="block block-def" style="margin-top:10px" id="koordinatenebene">
+  <div class="block-titel">📘 Gerade trifft eine Koordinatenebene</div>
+  <p>Hier brauchst du kein Gleichungssystem. In der \(x\)-\(y\)-Ebene ist \(z = 0\), in der \(x\)-\(z\)-Ebene \(y = 0\), in der \(y\)-\(z\)-Ebene \(x = 0\). Setze diese Komponente der Geradengleichung null, löse nach dem Parameter auf und setze ihn ein.</p>
+  <p>Der <strong>Winkel zwischen einer Geraden und einer Ebene</strong> ist der Winkel \(\varphi\) zwischen der Geraden und ihrer senkrechten Projektion in die Ebene. Im Bild liegt \(F\) vertikal unter \(P\), und \(FS\) ist die Projektion von \(PS\). Hat die Gerade den Richtungsvektor \(\vec{w}\), so gilt im rechtwinkligen Dreieck \(PFS\) für die \(x\)-\(y\)-Ebene:</p>
+  \[ \sin\varphi = \frac{|w_3|}{|\vec{w}|} \]
+    <svg viewBox="0 0 296 242" style="display:block;max-width:300px;width:100%;margin:8px auto;background:#fff" role="img" aria-label="Die Gerade g durch P trifft die getönte x-y-Ebene in S. F liegt vertikal unter P in der Ebene. Im Dreieck PFS ist der Winkel bei F ein rechter, der Winkel φ liegt bei S zwischen g und der Strecke FS">
+      <polygon points="40.0,224.0 208.0,224.0 278.6,166.9 110.6,166.9" fill="#1a4f8a" fill-opacity="0.09" stroke="none"/>
+      <line x1="40.0" y1="224.0" x2="213.6" y2="224.0" stroke="#6b7280" stroke-width="1.2"/><polygon points="220.6,224.0 211.3,220.3 211.3,227.7" fill="#6b7280"/>
+      <text x="224.6" y="238.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">x</text>
+      <line x1="40.0" y1="224.0" x2="110.4" y2="167.0" stroke="#6b7280" stroke-width="1.2"/><polygon points="115.9,162.6 106.3,165.6 111.0,171.3" fill="#6b7280"/>
+      <text x="113.9" y="156.6" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">y</text>
+      <line x1="40.0" y1="224.0" x2="40.0" y2="29.4" stroke="#6b7280" stroke-width="1.2"/><polygon points="40.0,22.4 36.3,31.7 43.7,31.7" fill="#6b7280"/>
+      <text x="30.0" y="27.4" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#6b7280">z</text>
+      <line x1="90.8" y1="27.9" x2="90.8" y2="216.9" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="90.8" y1="216.9" x2="193.5" y2="184.7" stroke="#1f6b3a" stroke-width="2"/>
+      <line x1="80.6" y1="12.2" x2="193.5" y2="184.7" stroke="#b85c00" stroke-width="2.4"/>
+      <path d="M167.7 192.8A27 27 0 0 1 178.7 162.1" fill="none" stroke="#5b2d8e" stroke-width="1.6"/>
+      <text x="157.7" y="176.9" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5b2d8e" font-weight="700">φ</text>
+      <path d="M102.2 213.3L102.2 200.7L90.8 204.3" fill="none" stroke="#6b7280" stroke-width="1.2"/>
+      <circle cx="90.8" cy="27.9" r="3.2" fill="#374151"/>
+      <text x="101.8" y="28.9" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">P</text>
+      <circle cx="193.5" cy="184.7" r="3.2" fill="#374151"/>
+      <text x="204.5" y="189.7" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">S</text>
+      <circle cx="90.8" cy="216.9" r="3.2" fill="#374151"/>
+      <text x="79.8" y="217.9" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#374151" font-weight="700">F</text>
+      <text x="89.6" y="14.2" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#b85c00" font-weight="700" font-style="italic">g</text>
+    </svg>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 3 — Auftreffpunkt und Winkel am Boden</div>
+  <p>Ein Lichtstrahl geht von \(P(2 \mid 1 \mid 9)\) in Richtung \(\vec{w} = \begin{pmatrix} 2 \\ 3 \\ -6 \end{pmatrix}\). Wo und unter welchem Winkel trifft er den Boden (\(x\)-\(y\)-Ebene)?</p>
+  <p><strong>Lösung:</strong> \(z = 0\) gibt \(9 - 6r = 0\), also \(r = 1.5\). Einsetzen: \(x = 2 + 2 \cdot 1.5 = 5\), \(y = 1 + 3 \cdot 1.5 = 5.5\). Der Strahl trifft den Boden in \(S(5 \mid 5.5 \mid 0)\).</p>
+  <p>\(|\vec{w}| = \sqrt{4 + 9 + 36} = 7\), also \(\sin\varphi = \dfrac{6}{7}\) und \(\varphi \approx 59.0°\).</p>
 </div>
 
 <div class="widget">
@@ -386,13 +453,13 @@ MathJax = {
     <div class="anim-hinweis links">
       <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
       <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-        <div class="ah-text">Schiebe die Drohne nach hinten (grösseres \(y\)): Der grüne Durchstosspunkt \(D\) wandert das geneigte Dach hinauf — vorne \(z = 4\), hinten \(z = 6\).</div>
+        <div class="ah-text">Schiebe die Drohne nach hinten (grösseres \(y\)): Der grüne Durchstosspunkt \(D\) wandert das geneigte Dach hinauf. Vorne ist \(z = 4\), hinten \(z = 6\).</div>
       </div>
     </div>
     <div class="anim-hinweis rechts">
       <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
       <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
-        <div class="ah-text">Die Drohne bei \((3 \mid y)\) hat die Dach-Höhe \(z = 4 + 0.4\,y\) (aus \(t = y/5\), \(z = 4 + 2t\)). Genau das liefert das Durchstoss-Gleichungssystem — hier direkt am Schrägbild ablesbar.</div>
+        <div class="ah-text">Über dem Grundriss-Punkt \((3 \mid y)\) liegt das Dach auf der Höhe \(z = 4 + 0.4\,y\), denn aus \(y = 5t\) folgt \(t = \tfrac{y}{5}\), und damit ist \(z = 4 + 2t\). Dasselbe liefert das Gleichungssystem für den Durchstosspunkt.</div>
       </div>
     </div>
   <!-- CLIP-ANIM — generiert von scripts/build-clips-einbau.py -->
@@ -401,25 +468,25 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Schrägbild des Pultdach-Hauses: Eine vertikale Drohnen-Gerade durchstösst die Dach-Ebene \(E:\ \vec r = \begin{pmatrix}0\\0\\4\end{pmatrix} + s\begin{pmatrix}6\\0\\0\end{pmatrix} + t\begin{pmatrix}0\\5\\2\end{pmatrix}\):</p>
+    <p>Eine Drohne startet im Grundriss-Punkt \((3 \mid y)\) und steigt vertikal. Ihre Gerade durchstösst die Dach-Ebene \(E:\ \vec r = \begin{pmatrix}0\\0\\4\end{pmatrix} + s\begin{pmatrix}6\\0\\0\end{pmatrix} + t\begin{pmatrix}0\\5\\2\end{pmatrix}\).</p>
   </div>
   <div class="widget-body">
   <div class="sl-row">
     <label>Drohnen-Position \(y\): <span class="sl-val" id="hs-yv">2.5</span></label>
     <input type="range" id="hs-y" min="0" max="5" step="0.25" value="2.5">
   </div>
-  <div class="formel-live"><div class="fl-label">Durchstosspunkt Drohne–Dach</div><div class="fl-eq" id="hs-eq">Durchstosspunkt D(3 | 2.5 | 5.0)</div></div>
+  <div class="formel-live"><div class="fl-label">Durchstosspunkt Drohne–Dach</div><div class="fl-eq" id="hs-eq"></div></div>
   <div class="cv-wrap" style="max-width:520px"><canvas id="cv-haus" width="460" height="300"></canvas></div>
-  <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">Drahtmodell (Schrägbild): blaue Dachfläche, orange Drohnen-Gerade vertikal bei \((3 \mid y)\), grün der Durchstosspunkt \(D\).</div>
+  <div style="font-size:0.78rem;color:var(--tinte-2);margin-top:6px;font-style:italic">Schrägbild: blau die Dachfläche, orange die vertikale Gerade der Drohne, grün der Durchstosspunkt \(D\). Verdeckte Kanten sind gestrichelt.</div>
   </div>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Durchstosspunkt</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Das Gleichungssystem Gerade–Ebene hat keine Lösung. Was heisst das?</p><ul class="mc-optionen"><li data-opt="A">Die Gerade liegt in der Ebene.</li><li data-opt="B">Die Gerade ist echt parallel zur Ebene.</li><li data-opt="C">Rechenfehler — das kann nicht sein.</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Kein gemeinsamer Punkt, aber gleiche «Flugrichtung» — echt parallel.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Zwei nicht parallele Ebenen schneiden sich in einer <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Geraden (Schnittgeraden).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie viele Unbekannte hat das Gleichungssystem beim Schnitt Gerade–Ebene?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Drei: der Geraden-Parameter \(r\) und die Ebenen-Parameter \(s\), \(t\) — bei drei Gleichungen (eine pro Komponente).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine Bohrung verläuft entlang einer Geraden, das Werkstück endet an einer ebenen Fläche. Welche Rechnung liefert den Austrittspunkt?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Genau die Durchstosspunkt-Rechnung: Bohrgerade mit der Flächen-Ebene gleichsetzen, das \(3 \times 3\)-System lösen — der Geradenparameter sagt zusätzlich, <em>wie tief</em> im Material der Austritt liegt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Das Gleichungssystem für Gerade und Ebene hat keine Lösung. Was heisst das?</p><ul class="mc-optionen"><li data-opt="A">Die Gerade liegt in der Ebene.</li><li data-opt="B">Die Gerade ist echt parallel zur Ebene.</li><li data-opt="C">Die Gerade ist windschief zur Ebene.</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Es gibt keinen gemeinsamen Punkt. Im Raum bleibt bei Gerade und Ebene nur «echt parallel». Windschief gibt es nur bei zwei Geraden.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Eine Gerade trifft die \(x\)-\(z\)-Ebene dort, wo die Komponente <span class="mc-luecke"></span> null ist.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(y\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wo trifft \(g:\ \vec{r} = \begin{pmatrix} 2 \\ 5 \\ 6 \end{pmatrix} + r\begin{pmatrix} 1 \\ 0 \\ -3 \end{pmatrix}\) die \(x\)-\(y\)-Ebene?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(6 - 3r = 0\), also \(r = 2\). Treffpunkt: \((4 \mid 5 \mid 0)\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Eine Bohrung verläuft entlang einer Geraden, das Werkstück endet an einer ebenen Fläche. Welche Rechnung liefert den Austrittspunkt, und wie erhält man die Länge der Bohrung?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Den Austrittspunkt gibt die Rechnung zum Durchstosspunkt: Gerade und Ebene gleichsetzen, \(r\) bestimmen und in die Geradengleichung einsetzen. Die Länge ist der Abstand vom Ansatzpunkt zum Austrittspunkt. Ist der Ansatzpunkt der Stützpunkt der Geraden, sind das \(|r| \cdot |\vec{w}|\) mit dem Richtungsvektor \(\vec{w}\).</div></details></div>
 </details>
 
 
@@ -429,48 +496,100 @@ MathJax = {
 <table class="ftb-tabelle" style="margin-top:10px">
   <thead><tr><th>Paarung</th><th>mögliche Lagen</th><th>Entscheidung</th></tr></thead>
   <tbody>
-    <tr><td style="font-family:var(--sans);text-align:left">Punkt – Ebene</td><td style="text-align:left;font-family:var(--sans)">in der Ebene / ausserhalb</td><td style="text-align:left;font-family:var(--sans)">Punktprobe (2 bestimmen, 1 testet)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Gerade – Ebene</td><td style="text-align:left;font-family:var(--sans)">schneidend · echt parallel · enthalten</td><td style="text-align:left;font-family:var(--sans)">Gleichsetzen: 1 / 0 / ∞ Lösungen</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Ebene – Ebene</td><td style="text-align:left;font-family:var(--sans)">Schnittgerade · echt parallel · identisch</td><td style="text-align:left;font-family:var(--sans)">Spannvektoren vergleichen + Punktprobe</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Punkt – Ebene</td><td style="text-align:left;font-family:var(--sans)">in der Ebene / ausserhalb</td><td style="text-align:left;font-family:var(--sans)">Punktprobe (zwei Gleichungen bestimmen, eine testet)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Gerade – Ebene</td><td style="text-align:left;font-family:var(--sans)">schneidend; echt parallel; Gerade liegt in der Ebene</td><td style="text-align:left;font-family:var(--sans)">gleichsetzen: genau eine; keine; unendlich viele Lösungen</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Ebene – Ebene</td><td style="text-align:left;font-family:var(--sans)">Schnittgerade; echt parallel; identisch</td><td style="text-align:left;font-family:var(--sans)">Spannvektoren vergleichen, dann Punktprobe</td></tr>
   </tbody>
 </table>
 
+<div class="block block-def" style="margin-top:10px">
+  <div class="block-titel">📘 Die Lage an den Richtungen erkennen</div>
+  <p>Eine Gerade mit Richtungsvektor \(\vec{w}\) ist genau dann parallel zur Ebene oder liegt in ihr, wenn sich \(\vec{w}\) aus den Spannvektoren kombinieren lässt: \(\vec{w} = a\,\vec{u} + b\,\vec{v}\). Die Punktprobe mit dem Stützpunkt der Geraden entscheidet, welcher Fall vorliegt.</p>
+  <p>Zwei Ebenen sind genau dann parallel oder identisch, wenn sich <strong>beide</strong> Spannvektoren der einen aus denen der anderen kombinieren lassen. Auch hier entscheidet die Punktprobe. Sonst schneiden sie sich in einer <strong>Geraden</strong>, wie zwei Buchseiten im Rücken.</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 4 — Echt parallel oder in der Ebene?</div>
+  <p>Wie liegen \(g_1:\ \vec{r} = \begin{pmatrix} 4 \\ 6 \\ 7 \end{pmatrix} + r\begin{pmatrix} 1 \\ 3 \\ 4 \end{pmatrix}\) und \(g_2:\ \vec{r} = \begin{pmatrix} 4 \\ 6 \\ 5 \end{pmatrix} + r\begin{pmatrix} 1 \\ 3 \\ 4 \end{pmatrix}\) zur Ebene \(E\) aus Beispiel 1?</p>
+  <p><strong>Richtung:</strong> \(\begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix} + \begin{pmatrix} -1 \\ 2 \\ 3 \end{pmatrix} = \begin{pmatrix} 1 \\ 3 \\ 4 \end{pmatrix}\), also \(\vec{w} = \vec{u} + \vec{v}\). Keine der beiden Geraden durchstösst \(E\).</p>
+  <p><strong>Punktprobe:</strong> Die Stützpunkte sind \(Q\) und \(P\) aus Beispiel 1. \(Q\) liegt nicht in \(E\), also ist \(g_1\) <strong>echt parallel</strong> zu \(E\). \(P\) liegt in \(E\), also <strong>liegt \(g_2\) in \(E\)</strong>.</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 5 — Schnittgerade zweier Ebenen</div>
+  <p>Die Ebene \(E\) aus Beispiel 1 wird von der horizontalen Ebene auf der Höhe \(z = 5\) geschnitten. Bestimme die Schnittgerade.</p>
+  <p><strong>Lösung:</strong> Alle gemeinsamen Punkte haben \(z = 5\). Die dritte Zeile von \(E\) gibt \(s + 3t = 5\), also \(s = 5 - 3t\). Ein Parameter bleibt frei, darum entsteht eine Gerade:</p>
+  \[ \begin{aligned} \vec{r} &= \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + (5 - 3t)\begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix} + t\begin{pmatrix} -1 \\ 2 \\ 3 \end{pmatrix} \\[4pt] &= \begin{pmatrix} 11 \\ 7 \\ 5 \end{pmatrix} + t\begin{pmatrix} -7 \\ -1 \\ 0 \end{pmatrix} \end{aligned} \]
+  <p>Kontrolle: Zu \(t = 1\) gehört \((4 \mid 6 \mid 5)\), der Punkt \(P\) aus Beispiel 1 ✓. Auf einem Hang heisst eine solche Gerade <strong>Höhenlinie</strong>.</p>
+  <p>Sind beide Ebenen in Parameterform gegeben, geht es gleich: Gleichsetzen gibt drei Gleichungen für vier Parameter. Daraus folgt eine Beziehung zwischen den beiden Parametern der einen Ebene.</p>
+</div>
+
 <div class="block block-fehler" style="margin-top:10px">
   <div class="block-titel">⚠ Häufiger Fehler — Parameter über Gleichungen hinweg mischen</div>
-  <p>Beim Gleichsetzen von Gerade und Ebene leben <strong>drei</strong> Parameter (\(r\), \(s\), \(t\)) — jeder gehört zu seinem Objekt. Wer der Geraden und der Ebene denselben Buchstaben gibt, koppelt sie fälschlich. Ausserdem gilt wie immer: Das gefundene \(r\) in die <strong>Geraden</strong>gleichung einsetzen und mit \(s\), \(t\) in der <strong>Ebenen</strong>gleichung gegenprüfen.</p>
+  <p>Beim Gleichsetzen von Gerade und Ebene gibt es <strong>drei</strong> verschiedene Parameter: \(r\) für die Gerade, \(s\) und \(t\) für die Ebene. Wer der Geraden und der Ebene denselben Buchstaben gibt, koppelt sie fälschlich. Kommt \(t\) in beiden Gleichungen vor, benenne es in einer um. Und am Schluss: Das gefundene \(r\) in die <strong>Geraden</strong>gleichung einsetzen und mit \(s\), \(t\) in der <strong>Ebenen</strong>gleichung gegenprüfen.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Lagen</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Lage können zwei Ebenen <em>nicht</em> haben?</p><ul class="mc-optionen"><li data-opt="A">genau einen gemeinsamen Punkt</li><li data-opt="B">eine gemeinsame Gerade</li><li data-opt="C">gar keinen gemeinsamen Punkt</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Schneiden sich zwei Ebenen überhaupt, dann gleich in einer ganzen Geraden.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Hat das System Gerade–Ebene unendlich viele Lösungen, so <span class="mc-luecke"></span> die Gerade in der Ebene.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">liegt.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Die \(x\)-\(y\)-Ebene hat die Gleichung \(\vec{r} = s\,\vec{e}_1 + t\,\vec{e}_2\). Liegt \(P(3 \mid 7 \mid 0)\) darin?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Ja: \(s = 3\), \(t = 7\), dritte Komponente \(0 = 0\) ✓ — alle Punkte mit \(z = 0\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum genügt es für «Gerade parallel zur Ebene» nicht, dass die Gerade keinen Ebenenpunkt trifft — welche zweite Sichtweise gibt es?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Gleichwertig ist der Richtungs-Blick: Die Gerade ist parallel, wenn ihr Richtungsvektor als Linearkombination der Spannvektoren darstellbar ist, der Stützpunkt aber ausserhalb liegt. Beide Sichtweisen führen zum selben Ergebnis — «keine Lösung» im System.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Lage können zwei Ebenen <em>nicht</em> haben?</p><ul class="mc-optionen"><li data-opt="A">genau einen gemeinsamen Punkt</li><li data-opt="B">eine gemeinsame Gerade</li><li data-opt="C">gar keinen gemeinsamen Punkt</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Haben zwei Ebenen einen gemeinsamen Punkt, dann gleich eine ganze Gerade oder alle Punkte.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Hat das System für Gerade und Ebene unendlich viele Lösungen, so <span class="mc-luecke"></span> die Gerade in der Ebene.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">liegt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Liegt \(P(3 \mid 7 \mid 0)\) in der \(x\)-\(y\)-Ebene \(\vec{r} = s\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Ja: \(s = 3\), \(t = 7\), Test in der dritten Zeile \(0 = 0\) ✓. In dieser Ebene liegen alle Punkte mit \(z = 0\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Wie erkennst du ohne das ganze Gleichungssystem, dass eine Gerade die Ebene sicher in genau einem Punkt schneidet?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">An der Richtung: Lässt sich der Richtungsvektor der Geraden nicht aus den Spannvektoren kombinieren, ist die Gerade weder parallel zur Ebene, noch liegt sie darin. Dann gibt es genau einen Durchstosspunkt.</div></details></div>
 </details>
 
 
 <!-- ══ 6. WEITERE THEORIE ══ -->
 <h2 id="theorie">Ebenen in der Praxis — Flächen modellieren</h2>
 
-<div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel 3 — Rampenhöhe an beliebiger Stelle</div>
-  <p>Das Pultdach vom Einstieg: \(E:\ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 4 \end{pmatrix} + s\begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix}\). Wie hoch ist das Dach über dem Grundriss-Punkt \((3 \mid 2.5)\)?</p>
-  <p><strong>Lösung:</strong> \(x = 6s = 3 \Rightarrow s = 0.5\); \(y = 5t = 2.5 \Rightarrow t = 0.5\). Höhe:</p>
-  \[ z = 4 + 2t = 4 + 1 = 5\ \text{m} \]
-  <p>Bemerkenswert: \(z\) hängt nur von \(t\) ab — alle Punkte gleicher «Tiefe» \(y\) liegen gleich hoch (Pultdach-Prinzip).</p>
+<div class="block block-def">
+  <div class="block-titel">📘 Höhe über einem Grundriss-Punkt</div>
+  <p>Ein Dach oder ein ebener Hang ist ein Ausschnitt einer Ebene. Gegeben ist der Grundriss-Punkt \((x \mid y)\), gesucht die Höhe \(z\): Die ersten beiden Zeilen der Ebenengleichung geben \(s\) und \(t\), die dritte gibt die Höhe. Ein Bereich wie \(0 \leq s, t \leq 1\) begrenzt die Fläche.</p>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 6 — Ein ebener Hang</div>
+  <p>Ein ebener Hang geht durch die Messpunkte \(A(0 \mid 0 \mid 2)\), \(B(20 \mid 0 \mid 6)\) und \(C(0 \mid 30 \mid 5)\) (in Metern, \(z\) ist die Höhe). Wie hoch liegt er im Grundriss-Punkt \((10 \mid 10)\)?</p>
+  <p><strong>Gleichung:</strong> \(\vec{r} = \begin{pmatrix} 0 \\ 0 \\ 2 \end{pmatrix} + s\begin{pmatrix} 20 \\ 0 \\ 4 \end{pmatrix} + t\begin{pmatrix} 0 \\ 30 \\ 3 \end{pmatrix}\)</p>
+  <p><strong>Höhe:</strong> \(20s = 10\) gibt \(s = 0.5\), und \(30t = 10\) gibt \(t = \tfrac{1}{3}\).</p>
+  \[ z = 2 + 4 \cdot 0.5 + 3 \cdot \tfrac{1}{3} = 5\ \text{m} \]
+  <p>In \(x\)-Richtung steigt der Hang um \(4\) m auf \(20\) m, also um \(20\,\%\), in \(y\)-Richtung um \(3\) m auf \(30\) m, also um \(10\,\%\).</p>
+</div>
+
+<div class="block block-def" style="margin-top:10px" id="normalenvektor">
+  <div class="block-titel">📘 Ein Vektor senkrecht zur Ebene</div>
+  <p>Ein <strong>Normalenvektor</strong> \(\vec{n}\) steht senkrecht auf der Ebene, also auf beiden Spannvektoren. Mit dem Skalarprodukt aus <a class="quer" href="s4-3b-skalarprodukt.html">↩ 4.3b</a>:</p>
+  \[ \vec{n} \cdot \vec{u} = 0 \quad \text{und} \quad \vec{n} \cdot \vec{v} = 0 \]
+  <p>Das sind zwei Gleichungen für drei Komponenten. Eine Komponente darfst du frei wählen, denn die Länge von \(\vec{n}\) ist nicht festgelegt. Führt eine Wahl zu einem Widerspruch, wähle eine andere Komponente. Mit \(\vec{n}\) findest du:</p>
+  <ul style="margin-top:6px">
+    <li>den Punkt im Abstand \(h\) senkrecht über oder unter \(A\): \(\vec{r}_S = \vec{r}_A \pm \dfrac{h}{|\vec{n}|} \cdot \vec{n}\)</li>
+    <li>den Winkel zwischen einer Geraden mit Richtung \(\vec{w}\) und der Ebene: \(\sin\varphi = \dfrac{|\vec{w} \cdot \vec{n}|}{|\vec{w}| \cdot |\vec{n}|}\)</li>
+    <li>den Winkel zwischen zwei Ebenen, höchstens \(90°\): \(\cos\varphi = \dfrac{|\vec{n}_1 \cdot \vec{n}_2|}{|\vec{n}_1| \cdot |\vec{n}_2|}\)</li>
+  </ul>
+</div>
+
+<div class="block block-bsp" style="margin-top:10px">
+  <div class="block-titel">🟢 Beispiel 7 — Spitze senkrecht über einer Ecke</div>
+  <p>Das Dreieck \(A(1 \mid 0 \mid 2)\), \(B(3 \mid 4 \mid 2)\), \(C(-1 \mid 2 \mid 5)\) ist die Grundfläche einer Pyramide. Die Kante \(AS\) steht senkrecht auf der Grundfläche und ist \(6\) lang. Wo liegt \(S\)?</p>
+  <p><strong>Normalenvektor:</strong> \(\vec{AB} = \begin{pmatrix} 2 \\ 4 \\ 0 \end{pmatrix}\) und \(\vec{AC} = \begin{pmatrix} -2 \\ 2 \\ 3 \end{pmatrix}\) geben</p>
+  \[ 2n_1 + 4n_2 = 0, \qquad -2n_1 + 2n_2 + 3n_3 = 0 \]
+  <p>Freie Wahl \(n_2 = -1\): Aus der ersten Gleichung folgt \(n_1 = 2\), aus der zweiten \(3n_3 = 4 + 2 = 6\), also \(n_3 = 2\). Damit ist \(\vec{n} = \begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}\) mit der Länge \(|\vec{n}| = \sqrt{4 + 1 + 4} = 3\).</p>
+  <p><strong>Spitze:</strong> Die Länge \(6\) ist das Doppelte von \(|\vec{n}|\). Auf beiden Seiten der Ebene gibt es eine Lösung:</p>
+  \[ \vec{r}_S = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} \pm 2\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix} \]
+  <p>Also ist \(S_1(5 \mid -2 \mid 6)\) oder \(S_2(-3 \mid 2 \mid -2)\).</p>
 </div>
 
 <div class="block block-tipp">
-  <div class="block-titel">💡 Ausblick — die Normalenform</div>
-  <p>In der Hochschulmathematik beschreibt man Ebenen oft kompakter über einen <strong>Normalenvektor</strong> \(\vec{n}\) senkrecht zur Ebene: \(\vec{n} \cdot (\vec{r} - \vec{r}_A) = 0\). Das Skalarprodukt aus <a class="quer" href="s4-3b-skalarprodukt.html">↩ 4.3b</a> liefert das Werkzeug dazu — Abstände und Winkel werden damit noch schneller. Hier bleiben wir bei der Parameterform: Sie kommt ohne neue Theorie aus.</p>
+  <div class="block-titel">💡 Ausblick — Normalenform und Koordinatenform</div>
+  <p>Ein Punkt liegt genau dann in der Ebene, wenn der Vektor vom Stützpunkt zu ihm senkrecht auf \(\vec{n}\) steht: \(\vec{n} \cdot (\vec{r} - \vec{r}_A) = 0\). Das ist die <strong>Normalenform</strong>. Ausmultipliziert entsteht die <strong>Koordinatenform</strong>, eine einzige Gleichung ohne Parameter.</p>
+  <p>Beim Pultdach vom Einstieg ist \(\vec{n} = \begin{pmatrix} 0 \\ -2 \\ 5 \end{pmatrix}\), und aus der Normalenform wird \(-2y + 5z = 20\). Die Punktprobe für \((3 \mid 2.5 \mid 5)\) ist jetzt eine Zeile: \(-2 \cdot 2.5 + 5 \cdot 5 = 20\) ✓</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Modellieren</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Ein Grundriss-Punkt \((x \mid y)\) ist gegeben. Wie findet man die Dachhöhe darüber?</p><ul class="mc-optionen"><li data-opt="A">\(s\), \(t\) aus \(x\)- und \(y\)-Gleichung bestimmen, in die \(z\)-Gleichung einsetzen</li><li data-opt="B">den Betrag des Stützvektors berechnen</li><li data-opt="C">die Spannvektoren addieren</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Zwei Gleichungen legen die Parameter fest, die dritte liefert die Höhe.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Beim Dach mit \(\vec{v} = \begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix}\) steigt die Fläche pro \(5\) m Tiefe um <span class="mc-luecke"></span> m.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(2\) — das Verhältnis \(2 : 5\) ist die Dachneigung.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie hoch ist das Dach über \((1 \mid 5)\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(t = 1\): \(z = 4 + 2 = 6\) m — die Hinterkante (unabhängig von \(x\)).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Ein Regensensor sitzt \(7\) m über dem Punkt \((3 \mid 2.5)\). Liegt er über oder unter dem Dach — und wie weit?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Dachhöhe dort ist \(5\) m (Beispiel 3): Der Sensor schwebt \(7 - 5 = 2\) m <strong>über</strong> der Dachfläche — die vertikale Differenz genügt hier, weil vertikal gemessen wird.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Ein Grundriss-Punkt \((x \mid y)\) ist gegeben. Wie findet man die Dachhöhe darüber?</p><ul class="mc-optionen"><li data-opt="A">den Betrag des Stützvektors berechnen</li><li data-opt="B">die Spannvektoren addieren</li><li data-opt="C">\(s\), \(t\) aus der \(x\)- und der \(y\)-Gleichung bestimmen, in die \(z\)-Gleichung einsetzen</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>C.</strong> Zwei Gleichungen legen die Parameter fest, die dritte liefert die Höhe.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Ein Dach hat den Spannvektor \(\vec{v} = \begin{pmatrix} 0 \\ 8 \\ 3 \end{pmatrix}\). Pro Meter in \(y\)-Richtung steigt es um <span class="mc-luecke"></span> m.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\tfrac{3}{8} = 0.375\). Die Steigung ist \(37.5\,\%\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wie hoch liegt der Hang aus Beispiel 6 im Grundriss-Punkt \((15 \mid 10)\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(s = 0.75\), \(t = \tfrac{1}{3}\): \(z = 2 + 3 + 1 = 6\) m.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Über dem Grundriss-Punkt \((5 \mid 15)\) des Hangs aus Beispiel 6 hängt ein Kabel auf der Höhe \(9\) m. Wie weit ist es vertikal über dem Boden? Ist das auch der kürzeste Abstand zum Hang?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">\(s = 0.25\), \(t = 0.5\): Der Hang liegt dort auf \(2 + 1 + 1.5 = 4.5\) m. Das Kabel ist vertikal \(9 - 4.5 = 4.5\) m über dem Boden. Der kürzeste Abstand ist kleiner, denn er wird senkrecht zum geneigten Hang gemessen.</div></details></div>
 </details>
 
 
@@ -480,11 +599,11 @@ MathJax = {
 <!-- A1 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Gleichung der Ebene zuordnen</span></div>
-  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle eine Beschreibung — welche Parametergleichung passt?</p>
+  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle eine Beschreibung. Welche Parametergleichung passt dazu? Zwei Gleichungen bleiben übrig.</p>
   <div class="graf-btn-row" id="a1-btns"></div>
   <div class="formel-live" style="margin-bottom:10px">
     <div class="fl-label">Beschreibung</div>
-    <div class="fl-eq" id="a1-eq" style="font-size:0.95rem"></div>
+    <div class="fl-eq" id="a1-eq" style="font-size:0.95rem;font-family:var(--sans);font-style:normal"></div>
   </div>
   <p style="font-size:0.85rem;margin:8px 0 4px">Welche Gleichung gehört dazu?</p>
   <div class="graf-btn-row" id="a1-opts"></div>
@@ -496,19 +615,24 @@ MathJax = {
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Ebenengleichungen aufstellen</span></div>
   <p>Stelle je eine Parametergleichung auf:</p>
   <ol class="aufg-liste">
-    <li>Ebene durch \(A(1 \mid 0 \mid 2)\) mit den Spannvektoren \(\begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix}\) und \(\begin{pmatrix} 0 \\ 3 \\ 1 \end{pmatrix}\)</li>
-    <li>Ebene durch die drei Punkte \(A(0 \mid 0 \mid 1)\), \(B(2 \mid 0 \mid 1)\), \(C(0 \mid 3 \mid 4)\)</li>
-    <li>die \(x\)-\(z\)-Ebene des Koordinatensystems</li>
+    <li>Ebene durch \(A(3 \mid -2 \mid 5)\), parallel zur \(y\)-Achse und zum Vektor \(\begin{pmatrix} 4 \\ 0 \\ -1 \end{pmatrix}\)</li>
+    <li>Ebene durch \(A(2 \mid 0 \mid 1)\), \(B(5 \mid 1 \mid 1)\) und \(C(2 \mid -3 \mid 4)\)</li>
+    <li>die \(y\)-\(z\)-Ebene</li>
+    <li>Ebene, die die Gerade \(g:\ \vec{r} = \begin{pmatrix} 1 \\ 4 \\ 0 \end{pmatrix} + r\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix}\) und den Punkt \(P(0 \mid 2 \mid 2)\) enthält</li>
+    <li>Ebene durch den Ursprung, parallel zur Ebene aus 2.</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l-a2')">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <ol class="aufg-liste">
-        <li>\(\vec{r} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + s\begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 3 \\ 1 \end{pmatrix}\).</li>
-        <li>\(\vec{u} = \vec{AB} = \begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix}\), \(\vec{v} = \vec{AC} = \begin{pmatrix} 0 \\ 3 \\ 3 \end{pmatrix}\): \(\vec{r} = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix} + s\begin{pmatrix} 2 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 3 \\ 3 \end{pmatrix}\).</li>
-        <li>\(\vec{r} = s\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\) — alle Punkte mit \(y = 0\).</li>
-      </ol>
+  <ol class="aufg-liste">
+    <li>\(\vec{r} = \begin{pmatrix} 3 \\ -2 \\ 5 \end{pmatrix} + s\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 4 \\ 0 \\ -1 \end{pmatrix}\)</li>
+    <li>\(\vec{AB} = \begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix}\), \(\vec{AC} = \begin{pmatrix} 0 \\ -3 \\ 3 \end{pmatrix}\): \(\vec{r} = \begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix} + s\begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ -3 \\ 3 \end{pmatrix}\)</li>
+    <li>\(\vec{r} = s\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\). Das sind alle Punkte mit \(x = 0\).</li>
+    <li>Zweite Richtung vom Stützpunkt der Geraden zu \(P\): \(\begin{pmatrix} 0 \\ 2 \\ 2 \end{pmatrix} - \begin{pmatrix} 1 \\ 4 \\ 0 \end{pmatrix} = \begin{pmatrix} -1 \\ -2 \\ 2 \end{pmatrix}\). Also \(\vec{r} = \begin{pmatrix} 1 \\ 4 \\ 0 \end{pmatrix} + s\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} + t\begin{pmatrix} -1 \\ -2 \\ 2 \end{pmatrix}\).</li>
+    <li>Dieselben Spannvektoren, Stützpunkt \(O\): \(\vec{r} = s\begin{pmatrix} 3 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ -3 \\ 3 \end{pmatrix}\). Die Ebene aus 2. geht nicht durch \(O\): Aus \(2 + 3s = 0\) folgt \(s = -\tfrac{2}{3}\), aus \(1 + 3t = 0\) folgt \(t = -\tfrac{1}{3}\), und die zweite Zeile \(s - 3t\) gibt \(\tfrac{1}{3}\) statt \(0\). Die beiden Ebenen sind echt parallel.</li>
+  </ol>
+      <p>Andere Stützpunkte und andere Spannvektoren derselben Ebene sind auch richtig.</p>
     </div>
   </div>
 </div>
@@ -516,92 +640,134 @@ MathJax = {
 <!-- A3 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Rechnen mit Ebenen</span></div>
-  <p>Alle Teilaufgaben beziehen sich auf \(E:\ \vec{r} = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix} + s\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix}\).</p>
+  <p>Alle Teilaufgaben beziehen sich auf \(E:\ \vec{r} = \begin{pmatrix} 1 \\ -2 \\ 3 \end{pmatrix} + s\begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t\begin{pmatrix} 3 \\ 0 \\ -1 \end{pmatrix}\).</p>
 
   <div class="block block-aufg" style="margin-bottom:10px">
-    <div class="block-titel">🟠 a) Ebenenpunkt berechnen</div>
-    <p>Berechne den Punkt für \(s = 2\), \(t = 1\).</p>
-    <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3a1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3a1', 3, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3a1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>y =&nbsp;</label><input type="text" id="a3a2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3a2', 5, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3a2-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3a">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        \[ (1 + 2 \mid 4 + 1 \mid 3) = (3 \mid 5 \mid 3) \]
-      </div>
+    <div class="block-titel">🟠 a) Punkt berechnen</div>
+  <p>Berechne den Punkt zu \(s = 2\), \(t = -1\).</p>
+  <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3a1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3a1', 0, 0.01, '', 'Komponente für Komponente rechnen: Stützvektor plus s-mal der erste plus t-mal der zweite Spannvektor.')">Prüfen</button></div>
+  <div class="cr" id="a3a1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>y =&nbsp;</label><input type="text" id="a3a2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3a2', 2, 0.01, '', 'Komponente für Komponente rechnen: Stützvektor plus s-mal der erste plus t-mal der zweite Spannvektor.')">Prüfen</button></div>
+  <div class="cr" id="a3a2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>z =&nbsp;</label><input type="text" id="a3a3" placeholder="z"><button class="btn-pruef" onclick="chkNum('a3a3', 4, 0.01, '', 'Komponente für Komponente rechnen: Stützvektor plus s-mal der erste plus t-mal der zweite Spannvektor.')">Prüfen</button></div>
+  <div class="cr" id="a3a3-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3a">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <p>\(\begin{pmatrix} 1 + 2 - 3 \\ -2 + 4 + 0 \\ 3 + 0 + 1 \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \\ 4 \end{pmatrix}\), also \((0 \mid 2 \mid 4)\).</p>
     </div>
+  </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Punktprobe</div>
-    <p>Liegt \(P(2 \mid 3 \mid 3)\) in \(E\)? Bestimme \(s\) und \(t\) (oder \(-99\), falls \(P \notin E\)).</p>
-    <div class="eingabe-row"><label>s =&nbsp;</label><input type="text" id="a3b1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a3b1', 1, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3b1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>t =&nbsp;</label><input type="text" id="a3b2" placeholder="t"><button class="btn-pruef" onclick="chkNum('a3b2', 1, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3b2-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3b">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        <p>\(1 + s = 2 \Rightarrow s = 1\); \(3t = 3 \Rightarrow t = 1\); Test: \(2 \cdot 1 + 1 = 3\) ✓ — \(P \in E\).</p>
-      </div>
+  <p>Einer der Punkte \(P(10 \mid 4 \mid 1)\) und \(Q(7 \mid 0 \mid 2)\) liegt in \(E\), der andere nicht. Welcher liegt in \(E\), und zu welchen Parametern gehört er?</p>
+  <div class="eingabe-row"><label>s =&nbsp;</label><input type="text" id="a3b1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a3b1', 3, 0.01, '', 'Nimm die Zeile, in der nur ein Parameter vorkommt, und setze ihn in eine andere ein.')">Prüfen</button></div>
+  <div class="cr" id="a3b1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>t =&nbsp;</label><input type="text" id="a3b2" placeholder="t"><button class="btn-pruef" onclick="chkNum('a3b2', 2, 0.01, '', 'Nimm die Zeile, in der nur ein Parameter vorkommt, und setze ihn in eine andere ein.')">Prüfen</button></div>
+  <div class="cr" id="a3b2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3b">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <p>\(P\): Zweite Zeile \(-2 + 2s = 4\), also \(s = 3\). Dritte Zeile \(3 - t = 1\), also \(t = 2\). Test in der ersten: \(1 + 3 + 3 \cdot 2 = 10\) ✓. \(P\) liegt in \(E\).</p>
+      <p>\(Q\): \(s = 1\), \(t = 1\). Test: \(1 + 1 + 3 = 5 \neq 7\). \(Q\) liegt nicht in \(E\).</p>
     </div>
+  </div>
   </div>
 
-  <div class="block block-aufg">
-    <div class="block-titel">🟠 c) Durchstosspunkt</div>
-    <p>\(g:\ \vec{r} = \begin{pmatrix} 0 \\ 5 \\ 3 \end{pmatrix} + r\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\). Berechne den Durchstosspunkt von \(g\) durch \(E\).</p>
-    <div class="eingabe-row"><label>r =&nbsp;</label><input type="text" id="a3c1" placeholder="r"><button class="btn-pruef" onclick="chkNum('a3c1', 3, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3c1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>x des Punktes =&nbsp;</label><input type="text" id="a3c2" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3c2', 3, 0.01, '')">Prüfen</button></div>
-    <div class="cr" id="a3c2-cr"></div>
-    <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
-    <div class="loesung-body" id="l-a3c">
-      <div class="block block-bsp" style="margin:6px 0 0">
-        <div class="block-titel">🟢 Lösung</div>
-        <p>Gleichsetzen: \(3t = 3 \Rightarrow t = 1\); \(2s + t = 5 \Rightarrow s = 2\); \(1 + s = r \Rightarrow r = 3\). Durchstosspunkt \((3 \mid 5 \mid 3)\).</p>
-      </div>
+  <div class="block block-aufg" style="margin-bottom:10px">
+    <div class="block-titel">🟠 c) Fehlende Koordinate</div>
+  <p>Der Punkt \(R(6 \mid y \mid 2)\) liegt in \(E\). Bestimme \(y\).</p>
+  <div class="eingabe-row"><label>y =&nbsp;</label><input type="text" id="a3c3" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3c3', 2, 0.01, '', 'Die erste und die dritte Zeile bestimmen s und t. Die zweite gibt y.')">Prüfen</button></div>
+  <div class="cr" id="a3c3-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3c3')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3c3">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <p>Dritte Zeile: \(3 - t = 2\), also \(t = 1\). Erste Zeile: \(1 + s + 3 = 6\), also \(s = 2\). Zweite Zeile: \(y = -2 + 2 \cdot 2 = 2\).</p>
     </div>
   </div>
+  </div>
+
+  <div class="block block-aufg" style="margin-bottom:10px">
+    <div class="block-titel">🟠 d) Durchstosspunkt</div>
+  <p>\(g:\ \vec{r} = \begin{pmatrix} 2 \\ 6 \\ -2 \end{pmatrix} + r\begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix}\). Berechne den Durchstosspunkt von \(g\) durch \(E\).</p>
+  <div class="eingabe-row"><label>r =&nbsp;</label><input type="text" id="a3c1" placeholder="r"><button class="btn-pruef" onclick="chkNum('a3c1', 3, 0.01, '', 'Setze Gerade und Ebene gleich. Die zweite und die dritte Zeile geben s und t, ausgedrückt durch r.')">Prüfen</button></div>
+  <div class="cr" id="a3c1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>x des Punktes =&nbsp;</label><input type="text" id="a3c2" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3c2', 8, 0.01, '', 'Setze r in die Geradengleichung ein.')">Prüfen</button></div>
+  <div class="cr" id="a3c2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3c">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      \[ \begin{aligned} \text{(I)} & & 1 + s + 3t &= 2 + 2r \\ \text{(II)} & & -2 + 2s &= 6 - 2r \\ \text{(III)} & & 3 - t &= -2 + r \end{aligned} \]
+      <p>(II) gibt \(s = 4 - r\), (III) gibt \(t = 5 - r\). In (I): \(1 + 4 - r + 15 - 3r = 2 + 2r\), also \(18 = 6r\) und \(r = 3\). Dazu gehören \(s = 1\) und \(t = 2\).</p>
+      <p>Durchstosspunkt: \(D(8 \mid 0 \mid 1)\). Kontrolle in \(E\): \((1 + 1 + 6 \mid -2 + 2 \mid 3 - 2) = (8 \mid 0 \mid 1)\) ✓</p>
+    </div>
+  </div>
+  </div>
+
+  <div class="block block-aufg" style="margin-bottom:10px">
+    <div class="block-titel">🟠 e) Auftreffpunkt und Winkel</div>
+  <p>Wo trifft \(g\) aus d) die \(x\)-\(y\)-Ebene, und wie gross ist der Winkel dort?</p>
+  <div class="eingabe-row"><label>x des Punktes =&nbsp;</label><input type="text" id="a3e1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3e1', 6, 0.01, '', 'In der x-y-Ebene ist z = 0. Das gibt zuerst r.')">Prüfen</button></div>
+  <div class="cr" id="a3e1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Winkel φ =&nbsp;</label><input type="text" id="a3e2" placeholder="°"><button class="btn-pruef" onclick="chkNum('a3e2', 19.5, 0.1, '°', 'Dritte Komponente des Richtungsvektors durch seine Länge ist der Sinus des Winkels.')">Prüfen</button></div>
+  <div class="cr" id="a3e2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a3e">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <p>\(-2 + r = 0\), also \(r = 2\) und \(S(6 \mid 2 \mid 0)\).</p>
+      <p>Der Richtungsvektor hat die Länge \(\sqrt{4 + 4 + 1} = 3\), also \(\sin\varphi = \tfrac{1}{3}\) und \(\varphi \approx 19.5°\).</p>
+    </div>
+  </div>
+  </div>
+
 </div>
 
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Dachhöhen</span></div>
-  <p>Das Pultdach: \(E:\ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 4 \end{pmatrix} + s\begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix}\) mit \(0 \leq s, t \leq 1\).</p>
+  <p>Ein Carport hat ein Pultdach: \(E:\ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 2.5 \end{pmatrix} + s\begin{pmatrix} 4 \\ 0 \\ 0 \end{pmatrix} + t\begin{pmatrix} 0 \\ 6 \\ 1.5 \end{pmatrix}\) mit \(0 \leq s, t \leq 1\) (in Metern, \(z\) ist die Höhe).</p>
   <ol class="aufg-liste">
-    <li>Wie hoch liegt das Dach über dem Grundriss-Punkt \((3 \mid 2.5)\)?</li>
-    <li>Und über \((1 \mid 5)\) (Hinterkante)?</li>
+    <li>Wie hoch liegt das Dach über den Grundriss-Punkten \((1 \mid 2)\) und \((3 \mid 6)\)?</li>
+    <li>Wie gross ist die Steigung in Prozent, wie gross der Neigungswinkel?</li>
   </ol>
-  <div class="eingabe-row"><label>Höhe über (3|2.5) =&nbsp;</label><input type="text" id="a4-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a4-1', 5, 0.01, 'm')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Höhe über (1|2) =&nbsp;</label><input type="text" id="a4-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a4-1', 3, 0.01, 'm', 'Bestimme zuerst t aus der y-Gleichung.')">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>Höhe über (1|5) =&nbsp;</label><input type="text" id="a4-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a4-2', 6, 0.01, 'm')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Höhe über (3|6) =&nbsp;</label><input type="text" id="a4-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a4-2', 4, 0.01, 'm', 'Bestimme zuerst t aus der y-Gleichung.')">Prüfen</button></div>
   <div class="cr" id="a4-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Neigungswinkel =&nbsp;</label><input type="text" id="a4-3" placeholder="°"><button class="btn-pruef" onclick="chkNum('a4-3', 14.0, 0.1, '°', 'Der Höhenunterschied geteilt durch die horizontale Länge ist der Tangens des Winkels.')">Prüfen</button></div>
+  <div class="cr" id="a4-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <ol class="aufg-liste">
-        <li>\(s = 0.5\), \(t = 0.5\): \(z = 4 + 2 \cdot 0.5 = 5\) m.</li>
-        <li>\(t = 1\): \(z = 6\) m — unabhängig von \(s\).</li>
-      </ol>
+  <ol class="aufg-liste">
+    <li>\(6t = 2\) gibt \(t = \tfrac{1}{3}\) und \(z = 2.5 + 1.5 \cdot \tfrac{1}{3} = 3\) m. \(6t = 6\) gibt \(t = 1\) und \(z = 4\) m. Die Höhe hängt nicht von \(x\) ab.</li>
+    <li>Auf \(6\) m in \(y\)-Richtung steigt das Dach um \(1.5\) m: \(\tfrac{1.5}{6} = 0.25 = 25\,\%\). Aus \(\tan\alpha = 0.25\) folgt \(\alpha \approx 14.0°\).</li>
+  </ol>
     </div>
   </div>
 </div>
 
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Kaminrohr durchs Dach</span></div>
-  <p>Ein vertikales Kaminrohr steht über dem Grundriss-Punkt \((2 \mid 3)\): \(k:\ \vec{r} = \begin{pmatrix} 2 \\ 3 \\ 0 \end{pmatrix} + r\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\). In welcher Höhe durchstösst es das Pultdach aus A4?</p>
-  <div class="eingabe-row"><label>Höhe =&nbsp;</label><input type="text" id="a5-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-1', 5.2, 0.01, 'm')">Prüfen</button></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Rohr durchs Dach</span></div>
+  <p>Ein vertikales Lüftungsrohr beginnt am Boden im Punkt \((1 \mid 4 \mid 0)\) und geht durch das Dach aus A4. Es soll vertikal gemessen \(0.8\) m über die Dachfläche hinausragen. Auf welcher Höhe durchstösst es das Dach, und wie lang ist es?</p>
+  <div class="eingabe-row"><label>Durchstosshöhe =&nbsp;</label><input type="text" id="a5-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-1', 3.5, 0.01, 'm', 'Die Gerade des Rohrs hat überall x = 1 und y = 4.')">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Rohrlänge =&nbsp;</label><input type="text" id="a5-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a5-2', 4.3, 0.01, 'm', 'Vom Boden bis zum Dach, dazu der Teil über dem Dach.')">Prüfen</button></div>
+  <div class="cr" id="a5-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <p>\(x\): \(6s = 2 \Rightarrow s = \tfrac{1}{3}\); \(y\): \(5t = 3 \Rightarrow t = 0.6\); \(z\): \(r = 4 + 2 \cdot 0.6 = 5.2\) m — das Rohr tritt auf \(5.2\) m Höhe durch die Dachfläche.</p>
+      <p>Gerade des Rohrs: \(\vec{r} = \begin{pmatrix} 1 \\ 4 \\ 0 \end{pmatrix} + r\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}\). Gleichsetzen: \(4s = 1\), \(6t = 4\), \(r = 2.5 + 1.5t\). Also \(s = \tfrac{1}{4}\), \(t = \tfrac{2}{3}\) und \(r = 3.5\).</p>
+      <p>Das Rohr durchstösst das Dach auf \(3.5\) m Höhe. Es ist \(3.5 + 0.8 = 4.3\) m lang.</p>
     </div>
   </div>
 </div>
@@ -609,45 +775,77 @@ MathJax = {
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Parallel oder enthalten?</span></div>
-  <p>Gegeben ist die Gerade \(h:\ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 9 \end{pmatrix} + r\begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix}\) und das Pultdach \(E\) aus A4 (als unbegrenzte Ebene).</p>
+  <p>Eine Stromleitung verläuft entlang \(h:\ \vec{r} = \begin{pmatrix} 0 \\ 2 \\ 5 \end{pmatrix} + r\begin{pmatrix} 4 \\ 6 \\ 1.5 \end{pmatrix}\). \(E\) ist das Dach aus A4, als unbegrenzte Ebene.</p>
   <ol class="aufg-liste">
-    <li>Zeige: Der Richtungsvektor von \(h\) ist ein Spannvektor von \(E\) — was heisst das für die Lage?</li>
-    <li>Prüfe mit dem Stützpunkt \((0 \mid 0 \mid 9)\), ob \(h\) in \(E\) liegt oder echt parallel ist. Welche Höhe hätte die Ebene bei \((0 \mid 0)\)?</li>
+    <li>Zeige, dass \(h\) die Ebene \(E\) nicht in nur einem Punkt schneidet.</li>
+    <li>Wie hoch liegt \(E\) über dem Grundriss-Punkt \((0 \mid 2)\)? Entscheide damit über die Lage von \(h\).</li>
+    <li>Wie weit ist die Leitung vertikal über dem Dach?</li>
   </ol>
-  <div class="eingabe-row"><label>Ebenen-Höhe bei (0|0) =&nbsp;</label><input type="text" id="a6-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a6-1', 4, 0.01, 'm')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Höhe von E über (0|2) =&nbsp;</label><input type="text" id="a6-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a6-1', 3, 0.01, 'm', 'Setze x = 0 und y = 2 in die Ebenengleichung ein.')">Prüfen</button></div>
   <div class="cr" id="a6-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>vertikal über dem Dach =&nbsp;</label><input type="text" id="a6-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a6-2', 2, 0.01, 'm', 'Höhe der Leitung minus Höhe der Ebene über demselben Grundriss-Punkt.')">Prüfen</button></div>
+  <div class="cr" id="a6-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <ol class="aufg-liste">
-        <li>\(\begin{pmatrix} 6 \\ 0 \\ 0 \end{pmatrix}\) ist genau der erste Spannvektor — \(h\) verläuft parallel zur Ebene (oder in ihr).</li>
-        <li>Über \((0 \mid 0)\) liegt die Ebene auf Höhe \(4\) m (\(s = t = 0\)), der Stützpunkt von \(h\) aber auf \(9\) m: \(h\) ist <strong>echt parallel</strong> — sie schwebt \(5\) m über der Vorderkante.</li>
-      </ol>
+  <ol class="aufg-liste">
+    <li>\(\begin{pmatrix} 4 \\ 6 \\ 1.5 \end{pmatrix} = \begin{pmatrix} 4 \\ 0 \\ 0 \end{pmatrix} + \begin{pmatrix} 0 \\ 6 \\ 1.5 \end{pmatrix}\). Die Richtung von \(h\) ist die Summe der Spannvektoren, also ist \(h\) parallel zu \(E\) oder liegt darin.</li>
+    <li>\(s = 0\), \(t = \tfrac{1}{3}\): \(z = 3\) m. Der Stützpunkt von \(h\) liegt auf \(5\) m, also nicht in \(E\). \(h\) ist <strong>echt parallel</strong> zu \(E\).</li>
+    <li>\(5 - 3 = 2\) m, und weil \(h\) parallel zu \(E\) ist, überall gleich.</li>
+  </ol>
     </div>
   </div>
 </div>
 
 <!-- A7 (Vertiefung) -->
-<div class="block block-aufg">
+<div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Drohne über dem Dach <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Eine Drohne fliegt auf \(g:\ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 7 \end{pmatrix} + r\begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix}\) (Meter; \(r\) in Sekunden) schräg absteigend über das Pultdach aus A4.</p>
+  <p>Eine Drohne fliegt auf \(g:\ \vec{r} = \begin{pmatrix} 0 \\ 0 \\ 5.5 \end{pmatrix} + r\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix}\) (Koordinaten in Metern, \(r\) in Sekunden) auf das Dach aus A4 zu.</p>
   <ol class="aufg-liste">
-    <li>Stelle das Gleichungssystem für den Durchstosspunkt durch die Dach-Ebene auf.</li>
-    <li>Löse es und gib an, nach wie vielen Sekunden die Drohne die Dachfläche erreichen würde.</li>
-    <li>Prüfe, ob der Treffpunkt noch auf dem realen Dach liegt (\(0 \leq s, t \leq 1\)).</li>
+    <li>Nach wie vielen Sekunden würde sie die Dachebene erreichen?</li>
+    <li>Liegt der Treffpunkt auf dem Dach (\(0 \leq s, t \leq 1\))?</li>
+    <li>Zeige, dass \(\vec{n} = \begin{pmatrix} 0 \\ -1 \\ 4 \end{pmatrix}\) senkrecht auf dem Dach steht. Wie gross ist der Winkel zwischen der Flugbahn und der Dachfläche?</li>
   </ol>
-  <div class="eingabe-row"><label>r ≈&nbsp;</label><input type="text" id="a7-1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a7-1', 1.67, 0.01, 's')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Zeit =&nbsp;</label><input type="text" id="a7-1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a7-1', 2, 0.01, 's', 'Die erste und die zweite Zeile geben s und t, ausgedrückt durch r. Setze beides in die dritte ein.')">Prüfen</button></div>
   <div class="cr" id="a7-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Winkel =&nbsp;</label><input type="text" id="a7-2" placeholder="°"><button class="btn-pruef" onclick="chkNum('a7-2', 36.4, 0.1, '°', 'Mit dem Normalenvektor gibt das Skalarprodukt den Sinus des gesuchten Winkels.')">Prüfen</button></div>
+  <div class="cr" id="a7-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
-      <ol class="aufg-liste">
-        <li>\(6s = 2r\); \(5t = 2r\); \(4 + 2t = 7 - r\).</li>
-        <li>Aus den ersten beiden: \(s = \tfrac{r}{3}\), \(t = \tfrac{2r}{5}\). In die dritte: \(4 + \tfrac{4r}{5} = 7 - r \Rightarrow \tfrac{9r}{5} = 3 \Rightarrow r = \tfrac{5}{3} \approx 1.67\) s. Kontrolle: Gerade \(z = 7 - \tfrac{5}{3} = \tfrac{16}{3}\), Ebene \(z = 4 + 2 \cdot \tfrac{2}{3} = \tfrac{16}{3}\) ✓</li>
-        <li>\(s = \tfrac{5}{9} \approx 0.56\), \(t = \tfrac{2}{3} \approx 0.67\) — beide in \([0;\ 1]\): Die Drohne träfe das reale Dach. Zeit auszuweichen!</li>
-      </ol>
+  <ol class="aufg-liste">
+    <li>\(4s = r\), \(6t = 2r\), \(2.5 + 1.5t = 5.5 - r\). Mit \(t = \tfrac{r}{3}\) wird die dritte Zeile zu \(2.5 + 0.5r = 5.5 - r\), also \(1.5r = 3\) und \(r = 2\) s.</li>
+    <li>\(s = \tfrac{1}{2}\), \(t = \tfrac{2}{3}\): beide zwischen \(0\) und \(1\). Die Drohne würde das Dach in \((2 \mid 4 \mid 3.5)\) treffen.</li>
+    <li>Mit den Spannvektoren: \(\begin{pmatrix} 0 \\ -1 \\ 4 \end{pmatrix} \cdot \begin{pmatrix} 4 \\ 0 \\ 0 \end{pmatrix} = 0\) und \(\begin{pmatrix} 0 \\ -1 \\ 4 \end{pmatrix} \cdot \begin{pmatrix} 0 \\ 6 \\ 1.5 \end{pmatrix} = -6 + 6 = 0\) ✓. \(\vec{w} \cdot \vec{n} = 0 - 2 - 4 = -6\), \(|\vec{w}| = \sqrt{6}\), \(|\vec{n}| = \sqrt{17}\). \(\sin\varphi = \dfrac{6}{\sqrt{6} \cdot \sqrt{17}} \approx 0.594\), also \(\varphi \approx 36.4°\).</li>
+  </ol>
+    </div>
+  </div>
+</div>
+
+<!-- A8 (Vertiefung) -->
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A8</span><span class="aufg-titel-text">Höhe einer Pyramide <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Das Dreieck \(A(2 \mid 0 \mid 1)\), \(B(5 \mid 3 \mid 1)\), \(C(1 \mid 1 \mid 5)\) ist die Grundfläche einer Pyramide mit der Spitze \(S(4 \mid -1 \mid 4)\).</p>
+  <ol class="aufg-liste">
+    <li>Bestimme einen Normalenvektor der Grundfläche.</li>
+    <li>Die Gerade durch \(S\) senkrecht zur Grundfläche durchstösst diese im Fusspunkt \(F\) der Höhe. Berechne \(F\) und die Höhe.</li>
+    <li>Zeige, dass das Dreieck \(ABC\) bei \(A\) rechtwinklig ist, und berechne das Volumen.</li>
+  </ol>
+  <div class="eingabe-row"><label>Höhe =&nbsp;</label><input type="text" id="a8-1" placeholder="h"><button class="btn-pruef" onclick="chkNum('a8-1', 3, 0.01, '', 'Die Höhe ist die Länge der Strecke von S zum Fusspunkt F.')">Prüfen</button></div>
+  <div class="cr" id="a8-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Volumen =&nbsp;</label><input type="text" id="a8-2" placeholder="V"><button class="btn-pruef" onclick="chkNum('a8-2', 9, 0.01, '', 'Ein Drittel mal Grundfläche mal Höhe.')">Prüfen</button></div>
+  <div class="cr" id="a8-2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a8')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a8">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+  <ol class="aufg-liste">
+    <li>\(\vec{AB} = \begin{pmatrix} 3 \\ 3 \\ 0 \end{pmatrix}\), \(\vec{AC} = \begin{pmatrix} -1 \\ 1 \\ 4 \end{pmatrix}\). Aus \(3n_1 + 3n_2 = 0\) folgt \(n_2 = -n_1\). Mit der Wahl \(n_1 = 2\) ist \(n_2 = -2\), und \(-2 - 2 + 4n_3 = 0\) gibt \(n_3 = 1\): \(\vec{n} = \begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix}\).</li>
+    <li>Gerade \(\vec{r} = \begin{pmatrix} 4 \\ -1 \\ 4 \end{pmatrix} + k\begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix}\) mit der Ebene gleichsetzen: \(3s - t = 2 + 2k\), \(3s + t = -1 - 2k\), \(4t = 3 + k\). Die ersten beiden addiert geben \(6s = 1\), subtrahiert \(2t = -3 - 4k\). Mit der dritten folgt \(-6 - 8k = 3 + k\), also \(k = -1\). \(F(2 \mid 1 \mid 3)\), und die Höhe ist \(|\vec{n}| = \sqrt{4 + 4 + 1} = 3\).</li>
+    <li>\(\vec{AB} \cdot \vec{AC} = -3 + 3 + 0 = 0\) ✓. Beide Katheten sind \(\sqrt{18}\) lang, der Flächeninhalt ist \(\tfrac{1}{2} \cdot 18 = 9\). \(V = \tfrac{1}{3} \cdot 9 \cdot 3 = 9\).</li>
+  </ol>
     </div>
   </div>
 </div>
@@ -658,17 +856,19 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Die Ebene ist die Gerade mit einem <strong>zweiten Parameter</strong>: \(\vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v}\) mit nicht kollinearen Spannvektoren. <strong>Punktprobe:</strong> zwei Gleichungen bestimmen \(s\), \(t\) — die dritte testet. <strong>Durchstosspunkt</strong> Gerade–Ebene: gleichsetzen, \(3 \times 3\)-System lösen (eine Lösung: Schnitt; keine: parallel; unendlich viele: enthalten). Zwei Ebenen schneiden sich — wenn überhaupt — in einer <strong>Geraden</strong>. Und in der Praxis: Dächer und Rampen sind Ebenen; Höhen findet man, indem die Grundriss-Koordinaten die Parameter festlegen.</p>
+  <p>Eine Ebene braucht einen <strong>zweiten Parameter</strong>: \(\vec{r} = \vec{r}_A + s\,\vec{u} + t\,\vec{v}\) mit nicht kollinearen Spannvektoren. <strong>Punktprobe:</strong> Zwei Gleichungen bestimmen \(s\) und \(t\), die dritte testet. <strong>Gerade und Ebene:</strong> gleichsetzen und das \(3 \times 3\)-System lösen. Genau eine Lösung heisst Durchstosspunkt, keine heisst echt parallel, unendlich viele heisst, die Gerade liegt in der Ebene. Zwei Ebenen schneiden sich, wenn überhaupt, in einer <strong>Geraden</strong>. Bei Dächern, Rampen und Hängen legen die Grundriss-Koordinaten \(s\) und \(t\) fest, die dritte Zeile gibt die Höhe.</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
   <thead><tr><th>Aufgabe</th><th>Werkzeug</th></tr></thead>
   <tbody>
-    <tr><td style="font-family:var(--sans);text-align:left">Ebene aufstellen</td><td style="text-align:left;font-family:var(--sans)">\(\vec{r}_A + s\,\vec{u} + t\,\vec{v}\); aus 3 Punkten: \(\vec{u} = \vec{AB}\), \(\vec{v} = \vec{AC}\)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Punktprobe</td><td style="text-align:left;font-family:var(--sans)">2 Gleichungen bestimmen, 1 testet</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Durchstosspunkt</td><td style="text-align:left;font-family:var(--sans)">Gerade = Ebene setzen, System in \(r\), \(s\), \(t\) lösen</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Lage Gerade–Ebene</td><td style="text-align:left;font-family:var(--sans)">1 / 0 / ∞ Lösungen → schneidend / parallel / enthalten</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Lage Ebene–Ebene</td><td style="text-align:left;font-family:var(--sans)">Schnittgerade · echt parallel · identisch</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Ebene aufstellen</td><td style="text-align:left;font-family:var(--sans)">\(\vec{r}_A + s\,\vec{u} + t\,\vec{v}\); aus drei Punkten: \(\vec{u} = \vec{AB}\), \(\vec{v} = \vec{AC}\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Punktprobe</td><td style="text-align:left;font-family:var(--sans)">zwei Gleichungen bestimmen, eine testet</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Durchstosspunkt</td><td style="text-align:left;font-family:var(--sans)">Gerade und Ebene gleichsetzen, System in \(r\), \(s\), \(t\) lösen</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Gerade und Koordinatenebene</td><td style="text-align:left;font-family:var(--sans)">eine Komponente null setzen; Winkel zur \(x\)-\(y\)-Ebene: \(\sin\varphi = \dfrac{|w_3|}{|\vec{w}|}\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Lage Gerade–Ebene</td><td style="text-align:left;font-family:var(--sans)">genau eine Lösung: schneidend; keine: echt parallel; unendlich viele: liegt in der Ebene</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Lage Ebene–Ebene</td><td style="text-align:left;font-family:var(--sans)">Schnittgerade; echt parallel; identisch</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">senkrecht zur Ebene</td><td style="text-align:left;font-family:var(--sans)">\(\vec{n} \cdot \vec{u} = 0\), \(\vec{n} \cdot \vec{v} = 0\), eine Komponente frei wählen</td></tr>
   </tbody>
 </table>
 
@@ -783,7 +983,6 @@ buildNav({
 });
 
 /* ── Lokale Helfer ─────────────────────────────────────── */
-const fmt2 = n => Math.abs(n) < 0.005 ? '0' : (n % 1 === 0 ? n.toString() : n.toFixed(2));
 // y läuft in Viertelschritten: 0.25 nicht als «0.3» runden
 const fmtY = v => Math.abs(v * 10 - Math.round(v * 10)) > 1e-6 ? v.toFixed(2) : v.toFixed(1);
 
@@ -794,64 +993,72 @@ function updateDA(){
   document.getElementById('da-sv').textContent = s.toFixed(2);
   document.getElementById('da-tv').textContent = t.toFixed(2);
   const x = 6 * s, y = 5 * t, z = 4 + 2 * t;
-  document.getElementById('da-eq').innerHTML =
-    `r = (${x.toFixed(1)} | ${fmtY(y)} | ${z.toFixed(1)}) — Höhe ${z.toFixed(1)} m`;
-  const {ctx, W, H} = initCanvas('da-canvas', 240, false);
+  flTex('da-eq', [[
+    '\\vec{r} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 4 \\end{pmatrix}',
+    '{} + \\textcolor{#1a4f8a}{' + s.toFixed(2) + '}\\begin{pmatrix} 6 \\\\ 0 \\\\ 0 \\end{pmatrix}',
+    '{} + \\textcolor{#b85c00}{' + t.toFixed(2) + '}\\begin{pmatrix} 0 \\\\ 5 \\\\ 2 \\end{pmatrix}',
+    '= \\begin{pmatrix} ' + x.toFixed(1) + ' \\\\ ' + fmtY(y) + ' \\\\ ' + z.toFixed(1) + ' \\end{pmatrix}'
+  ]]);
+  const {ctx, W, H} = initCanvas('da-canvas', 270, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-  // Grundriss: x nach rechts (0..6), y nach oben (0..5)
-  const padL = 50, padB = 34, padT = 16, padR = 20;
-  const cx = v => padL + v / 6 * (W - padL - padR);
-  const cy = v => H - padB - v / 5 * (H - padB - padT);
-  // Dachfläche als Farbverlauf (heller = höher)
+  // Grundriss: x nach rechts (0..6), y nach oben (0..5), beide Achsen im gleichen Massstab
+  const padB = 44, padT = 30, e = Math.min((W - 60) / 6, (H - padB - padT) / 5);
+  const x0 = (W - 6 * e) / 2 + 8, y0 = H - padB;
+  const cx = v => x0 + v * e, cy = v => y0 - v * e;
+  // Dachfläche als Farbverlauf (dunkler = höher)
   const grad = ctx.createLinearGradient(0, cy(0), 0, cy(5));
   grad.addColorStop(0, '#dbe7f3'); grad.addColorStop(1, '#8fb3d9');
   ctx.fillStyle = grad;
-  ctx.fillRect(cx(0), cy(5), cx(6) - cx(0), cy(0) - cy(5));
+  ctx.fillRect(cx(0), cy(5), 6 * e, 5 * e);
   ctx.strokeStyle = '#374151'; ctx.lineWidth = 1.5;
-  ctx.strokeRect(cx(0), cy(5), cx(6) - cx(0), cy(0) - cy(5));
-  // Beschriftung Kanten
-  ctx.fillStyle = '#374151'; ctx.font = '12px monospace'; ctx.textAlign = 'center';
-  ctx.fillText('Vorderkante 4 m', (cx(0) + cx(6)) / 2, cy(0) + 16);
+  ctx.strokeRect(cx(0), cy(5), 6 * e, 5 * e);
+  // Achsenzahlen und Kanten
+  ctx.fillStyle = '#374151'; ctx.font = '11px JetBrains Mono, monospace';
+  ctx.textAlign = 'center';
+  for(let i = 0; i <= 6; i++) ctx.fillText(i, cx(i), cy(0) + 17);
+  ctx.textAlign = 'right';
+  for(let i = 1; i <= 5; i++) ctx.fillText(i, cx(0) - 6, cy(i) + 4);
+  ctx.textAlign = 'center'; ctx.font = 'italic bold 13px serif';
+  ctx.fillText('x', cx(6) + 16, cy(0) + 17); ctx.fillText('y', cx(0) - 10, cy(5) - 10);
   ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.fillStyle = '#1a4f8a';
-  // Steht der Punkt hinten (y ≥ 3), rückt die Beschriftung nach vorn, sonst verdeckt er sie
-  beschriftung(ctx, 'Dachebene: z = 4 + 0.4·y', cx(6) - 8, y >= 3 ? cy(0) - 10 : 42, {align:'right', halo:true, W, H});
-  ctx.fillText('Hinterkante 6 m', (cx(0) + cx(6)) / 2, cy(5) - 6);
-  ctx.save();
-  ctx.translate(cx(0) - 28, (cy(0) + cy(5)) / 2); ctx.rotate(-Math.PI / 2);
-  ctx.fillText('Tiefe y (0..5 m)', 0, 0);
-  ctx.restore();
-  // Punkt
+  ctx.fillText('Hinterkante: Höhe 6 m', cx(3), cy(5) - 13);
+  ctx.fillText('Vorderkante: Höhe 4 m', cx(3), cy(0) + 35);
+  // Dachpunkt mit seiner Höhe; am rechten Rand steht sie links davon, am oberen Rand darunter
   ctx.fillStyle = '#5b2d8e';
-  ctx.beginPath(); ctx.arc(cx(x), cy(y), 8, 0, 2 * Math.PI); ctx.fill();
-  ctx.fillStyle = '#5b2d8e'; ctx.font = 'bold 13px monospace';
-  // Höhenwert rechts über dem Punkt; am rechten Rand links davon, am oberen Rand darunter
-  const hTxt = `${z.toFixed(1)} m`;
-  const rechts = cx(x) + 11 + ctx.measureText(hTxt).width <= W - 2;
-  ctx.textAlign = rechts ? 'left' : 'right';
-  ctx.fillText(hTxt, rechts ? cx(x) + 11 : cx(x) - 11, cy(y) < 31 ? cy(y) + 22 : cy(y) - 8);
+  ctx.beginPath(); ctx.arc(cx(x), cy(y), 7, 0, 2 * Math.PI); ctx.fill();
+  ctx.font = 'bold 13px JetBrains Mono, monospace';
+  const hTxt = `z = ${z.toFixed(1)} m`;
+  const rechts = cx(x) + 12 + ctx.measureText(hTxt).width <= cx(6) - 2;
+  beschriftung(ctx, hTxt, rechts ? cx(x) + 12 : cx(x) - 12, y > 4.2 ? cy(y) + 20 : cy(y) - 8, {align: rechts ? 'left' : 'right', halo: true, W, H});
 }
 ['da-s', 'da-t'].forEach(id => document.getElementById(id).addEventListener('input', updateDA));
 
 /* ══ A1: Beschreibung → Gleichung ══ */
-const a1G = [
-  {label:'Beschreibung 1', desc:'Ebene durch den Ursprung, aufgespannt von e₁ und e₂ (die x-y-Ebene)',
-   sol:'r = s·(1|0|0) + t·(0|1|0)'},
-  {label:'Beschreibung 2', desc:'Ebene durch A(0|0|3), parallel zur x-y-Ebene («Decke auf 3 m»)',
-   sol:'r = (0|0|3) + s·(1|0|0) + t·(0|1|0)'},
-  {label:'Beschreibung 3', desc:'Ebene durch den Ursprung, enthält die z-Achse und die x-Achse',
-   sol:'r = s·(1|0|0) + t·(0|0|1)'},
-  {label:'Beschreibung 4', desc:'schräge Rampe: startet am Ursprung, steigt pro Einheit in y-Richtung um 1 in z',
-   sol:'r = s·(1|0|0) + t·(0|1|1)'},
+const a1V = (a, b, c) => `\\begin{pmatrix} ${a} \\\\ ${b} \\\\ ${c} \\end{pmatrix}`;
+const a1Opts = [
+  {tex: `\\vec{r} = s${a1V(1, 0, 0)} + t${a1V(0, 1, 1)}`, sag: 'Spannvektoren 1, 0, 0 und 0, 1, 1'},
+  {tex: `\\vec{r} = s${a1V(0, 1, 0)} + t${a1V(0, 0, 1)}`, sag: 'Spannvektoren 0, 1, 0 und 0, 0, 1'},
+  {tex: `\\vec{r} = ${a1V(0, 0, 3)} + s${a1V(1, 0, 0)} + t${a1V(0, 1, 0)}`, sag: 'Stützvektor 0, 0, 3, Spannvektoren 1, 0, 0 und 0, 1, 0'},
+  {tex: `\\vec{r} = s${a1V(1, 0, 0)} + t${a1V(0, 1, 0)}`, sag: 'Spannvektoren 1, 0, 0 und 0, 1, 0'},
+  {tex: `\\vec{r} = ${a1V(0, 0, 3)} + s${a1V(1, 0, 0)} + t${a1V(0, 1, 1)}`, sag: 'Stützvektor 0, 0, 3, Spannvektoren 1, 0, 0 und 0, 1, 1'},
+  {tex: `\\vec{r} = s${a1V(1, 0, 0)} + t${a1V(0, 0, 1)}`, sag: 'Spannvektoren 1, 0, 0 und 0, 0, 1'},
 ];
-const a1Opts = ['r = s·(1|0|0) + t·(0|1|0)', 'r = (0|0|3) + s·(1|0|0) + t·(0|1|0)', 'r = s·(1|0|0) + t·(0|0|1)', 'r = s·(1|0|0) + t·(0|1|1)'];
+const a1G = [
+  {desc: 'die \\(x\\)-\\(y\\)-Ebene', sol: 3, tipp: 'In dieser Ebene liegen der Ursprung, die \\(x\\)-Achse und die \\(y\\)-Achse.'},
+  {desc: 'eine Decke auf \\(3\\) m Höhe, parallel zur \\(x\\)-\\(y\\)-Ebene', sol: 2, tipp: 'Die Decke ist horizontal: Beide Spannvektoren haben die dritte Komponente null.'},
+  {desc: 'die Ebene, die die \\(x\\)-Achse und die \\(z\\)-Achse enthält', sol: 5, tipp: 'Die Richtungen der beiden Achsen sind die Spannvektoren.'},
+  {desc: 'eine Rampe durch die \\(x\\)-Achse, die pro Meter in \\(y\\)-Richtung um \\(1\\) m steigt', sol: 0, tipp: 'Die Rampe geht durch den Ursprung. Ein Schritt um \\(1\\) nach hinten geht zugleich um \\(1\\) nach oben.'},
+];
 let a1Act = 0;
 function buildA1(){
   document.getElementById('a1-btns').innerHTML = a1G.map((g, i) =>
-    `<button class="graf-btn${i === 0 ? ' aktiv' : ''}" onclick="setA1(${i})">${g.label}</button>`
+    `<button class="graf-btn${i === 0 ? ' aktiv' : ''}" onclick="setA1(${i})">Beschreibung ${i + 1}</button>`
   ).join('');
-  document.getElementById('a1-opts').innerHTML = a1Opts.map(o =>
-    `<button class="graf-btn" onclick="checkA1('${o.replace(/'/g, '')}')">${o}</button>`
+  const opts = document.getElementById('a1-opts');
+  opts.innerHTML = a1Opts.map((o, i) =>
+    `<button class="graf-btn" aria-label="${o.sag}" onclick="checkA1(${i})">\\(${o.tex}\\)</button>`
   ).join('');
+  mjTypeset([opts]);
   drawA1();
 }
 function setA1(i){
@@ -861,28 +1068,30 @@ function setA1(i){
   drawA1();
 }
 function drawA1(){
-  document.getElementById('a1-eq').textContent = a1G[a1Act].desc;
+  const el = document.getElementById('a1-eq');
+  el.innerHTML = a1G[a1Act].desc;
+  mjTypeset([el]);
 }
-function checkA1(ans){
-  const g = a1G[a1Act];
+function checkA1(i){
+  const g = a1G[a1Act], ok = i === g.sol;
   const r = document.getElementById('a1-cr'); r.style.display = 'block';
-  if(ans === g.sol){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig! ${g.sol}`;
-  } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Prüfe Stützpunkt («wo verankert?») und Spannrichtungen («welche Bewegungen bleiben in der Fläche?»).';
-  }
+  r.className = ok ? 'cr ok' : 'cr err';
+  r.innerHTML = ok ? `✓ Richtig: \\(${a1Opts[i].tex}\\)` : `✗ Nicht ganz. ${g.tipp}`;
+  mjTypeset([r]);
 }
 
 /* ══ Zahlenwert-Prüfung ══ */
-function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+// liest «z = −2.5», «5/3», «3.5 m» und «19.5°»
+function chkNum(id, target, tol, einheit, hinweis){
+  let s = document.getElementById(id).value.replace(/[−–]/g, '-').replace(/[\s'’]/g, '').replace(',', '.');
+  s = s.slice(Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')) + 1);
+  const t = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+(?:\.\d+)?))?(?:m|s|sek|°|grad)?$/i);
+  const v = t ? parseFloat(t[1]) / (t[2] ? parseFloat(t[2]) : 1) : NaN;
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
-  if(!isNaN(v) && Math.abs(v - target) <= tol){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${target} ${einheit || ''}`.trim();
-  } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. System von hinten aufrollen — oft legt eine Komponente einen Parameter direkt fest.';
-  }
+  if(!isFinite(v)){ r.className = 'cr err'; r.textContent = '✗ Gib eine einzige Zahl ein, zum Beispiel −2.5 oder 5/3.'; }
+  else if(Math.abs(v - target) <= tol + 1e-9){
+    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${einheit === '°' ? '≈ ' : ''}${String(target).replace('-', '−')}${einheit === '°' ? '' : ' '}${einheit || ''}`.trim();
+  } else { r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. ' + (hinweis || 'Überprüfe deine Rechnung.'); }
 }
 
 /* ══ INIT ══ */
@@ -891,10 +1100,10 @@ function drawHaus() {
   const dy = parseFloat(document.getElementById('hs-y').value);
   const zD = 4 + 0.4 * dy;                       // Dach-Ebene z = 4 + 2·(y/5)
   document.getElementById('hs-yv').textContent = fmtY(dy);
-  document.getElementById('hs-eq').innerHTML = 'Durchstosspunkt D(3 | ' + fmtY(dy) + ' | ' + zD.toFixed(1) + ')';
+  flTex('hs-eq', `D(3 \\mid \\textcolor{#1a4f8a}{${fmtY(dy)}} \\mid ${zD.toFixed(1)})`);
   const { ctx, W, H } = initCanvas('cv-haus', 300, false);
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-  const sc = 24, dep = 0.62, ca = Math.cos(Math.PI / 6), sa = Math.sin(Math.PI / 6), ox = 62, oy = 272;
+  const sc = 24, dep = 0.62, ca = Math.cos(Math.PI / 6), sa = Math.sin(Math.PI / 6), ox = Math.round((W - 6 * sc - 5 * dep * sc * ca) / 2), oy = 272;
   const proj = P => [ox + P[0] * sc + P[1] * dep * sc * ca, oy - P[2] * sc - P[1] * dep * sc * sa];
   const F0 = [0, 0, 0], F1 = [6, 0, 0], F2 = [6, 5, 0], F3 = [0, 5, 0];
   const R0 = [0, 0, 4], R1 = [6, 0, 4], R2 = [6, 5, 6], R3 = [0, 5, 6];
@@ -915,7 +1124,8 @@ function drawHaus() {
   line(F0, F1, '#8a8a8a', 1.3); line(F1, F2, '#8a8a8a', 1.3);
   line(F2, F3, '#9a9a9a', 1.1, [4, 3]); line(F3, F0, '#9a9a9a', 1.1, [4, 3]);
   // vertikale Kanten
-  line(F0, R0, '#374151', 1.6); line(F1, R1, '#374151', 1.6); line(F2, R2, '#374151', 1.6); line(F3, R3, '#374151', 1.6);
+  line(F0, R0, '#374151', 1.6); line(F1, R1, '#374151', 1.6); line(F2, R2, '#374151', 1.6);
+  line(F3, R3, '#9a9a9a', 1.1, [4, 3]);                        // hinten links: vom Haus verdeckt
   // Dach-Kanten
   line(R0, R1, '#1a4f8a', 2); line(R1, R2, '#1a4f8a', 2); line(R2, R3, '#1a4f8a', 2); line(R3, R0, '#1a4f8a', 2);
   // Drohnen-Gerade (vertikal bei (3, dy))
