@@ -220,7 +220,7 @@ MathJax = {
   <div class="pt-untertitel">RLP 4.3 · Teil 3 von 4</div>
 </div>
 
-<p class="lead">Eine Gerade wird vektoriell zum <strong>Fahrplan</strong>: Startpunkt plus \(t\)-mal Richtungsvektor — die <strong>Parametergleichung</strong>. Damit funktionieren Geraden in Ebene <em>und</em> Raum gleich: Punktproben, <strong>Schnittpunkte</strong>, Schnittwinkel und Abstände werden zu Vektorrechnungen. Neu im Raum: Geraden können aneinander <strong>vorbeilaufen</strong>, ohne sich zu schneiden — windschief.</p>
+<p class="lead">Eine Gerade wird vektoriell zum <strong>Fahrplan</strong>: Ausgangspunkt plus \(t\)-mal Richtungsvektor — die <strong>Parametergleichung</strong>. Damit funktionieren Geraden in Ebene <em>und</em> Raum gleich: Punktproben, <strong>Schnittpunkte</strong>, Schnittwinkel und Abstände werden zu Vektorrechnungen. Neu im Raum: Geraden können aneinander <strong>vorbeilaufen</strong>, ohne sich zu schneiden — windschief.</p>
 
 <div class="rlp-kompetenzen">
   <div class="rlp-titel">📋 Kompetenzen nach RLP 2030 — Teilgebiet 4.3</div>
@@ -242,11 +242,11 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann die Parametergleichung \(\vec{r} = \vec{r}_A + t \cdot \vec{u}\) aus einem Punkt und einer Richtung oder aus zwei Punkten aufstellen.</li>
-      <li>Ich kann mit der Punktprobe prüfen, ob ein Punkt auf einer Geraden liegt.</li>
-      <li>Ich kann die gegenseitige Lage zweier Geraden bestimmen: identisch, parallel, schneidend — im Raum auch windschief.</li>
+      <li>Ich kann die Parametergleichung \(\vec{r} = \vec{r}_A + t \cdot \vec{u}\) aus einem Punkt und einer Richtung, aus zwei Punkten oder (in der Ebene) aus der Funktionsgleichung aufstellen.</li>
+      <li>Ich kann mit der Punktprobe prüfen, ob ein Punkt auf einer Geraden liegt, und fehlende Koordinaten berechnen.</li>
+      <li>Ich kann die gegenseitige Lage zweier Geraden bestimmen und begründen: identisch, echt parallel, schneidend — im Raum auch windschief.</li>
       <li>Ich kann Schnittpunkte über ein Gleichungssystem und Schnittwinkel über die Richtungsvektoren berechnen.</li>
-      <li>Ich kann den Abstand eines Punktes von einer Geraden über den Lotfusspunkt bestimmen.</li>
+      <li>Ich kann den Abstand eines Punktes von einer Geraden über den Lotfusspunkt berechnen und Punkte der Geraden mit vorgegebenem Abstand finden.</li>
       <li>Ich kann geradlinige Bewegungen (Drohnen, Fahrzeuge) mit Parametergleichungen modellieren — der Parameter als Zeit.</li>
     </ul>
   </div>
@@ -264,11 +264,11 @@ MathJax = {
 <!-- ══ 2. EINSTIEG ══ -->
 <h2 id="einstieg">Einstieg — die Gerade als Fahrplan</h2>
 
-<p>Eine Drohne startet am Punkt \(A(1 \mid 2)\) und fliegt mit konstanter Geschwindigkeit in Richtung \(\vec{u} = \binom{3}{1}\) (Einheiten pro Minute). Wo ist sie nach \(t\) Minuten?</p>
+<p>Eine Drohne fliegt geradeaus mit konstanter Geschwindigkeit. Zur Zeit \(t = 0\) ist sie im Punkt \(A(1 \mid 2)\), und in jeder Minute kommt die Verschiebung \(\vec{u} = \binom{3}{1}\) dazu. Wo ist sie nach \(t\) Minuten?</p>
 
 \[ \vec{r}(t) = \binom{1}{2} + t \cdot \binom{3}{1} \]
 
-<p>Der Parameter \(t\) ist der «Fahrplan»: Jede Zeit liefert einen Ort — und alle Orte zusammen bilden eine <strong>Gerade</strong>.</p>
+<p>Der Parameter \(t\) ist der «Fahrplan»: Jede Zeit liefert einen Ort. Lässt man für \(t\) alle reellen Zahlen zu, bilden die Orte zusammen eine <strong>Gerade</strong>.</p>
 
 <div class="widget">
   <div class="widget-header">
@@ -277,7 +277,7 @@ MathJax = {
       <div class="anim-hinweis links">
         <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
         <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
-          <div class="ah-text">Schiebe \(t\) auch ins Negative: Wo war die Drohne <em>vor</em> dem Start? Und beobachte: Gleiche \(t\)-Schritte geben gleiche Wegstücke — der Richtungsvektor ist der «Schritt».</div>
+          <div class="ah-text">Schiebe \(t\) auch ins Negative: Wo war die Drohne eine Minute <em>vor</em> dem Punkt \(A\)? Und beobachte: Gleiche \(t\)-Schritte geben gleiche Wegstücke — der Richtungsvektor ist der «Schritt».</div>
         </div>
       </div>
       <div class="anim-hinweis rechts">
@@ -312,17 +312,17 @@ MathJax = {
   <div class="block-titel">📘 Was sehen wir?</div>
   <p>Zwei Zutaten erzeugen die ganze Gerade:</p>
   <ul style="margin-top:6px">
-    <li>Ein <strong>Stützpunkt</strong> \(A\) («wo starte ich?») und ein <strong>Richtungsvektor</strong> \(\vec{u}\) («wohin pro Schritt?»).</li>
+    <li>Ein <strong>Stützpunkt</strong> \(A\) («wo starte ich?»), sein Ortsvektor \(\vec{r}_A\) heisst <strong>Stützvektor</strong>, und ein <strong>Richtungsvektor</strong> \(\vec{u}\) («wohin pro Schritt?»).</li>
     <li>Der Parameter \(t\) durchläuft \(\mathbb{R}\) — bei Bewegungen ist er oft die <strong>Zeit</strong>.</li>
   </ul>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Einstieg</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Rolle spielt \(t\) in \(\vec{r} = \vec{r}_A + t\,\vec{u}\)?</p><ul class="mc-optionen"><li data-opt="A">die Steigung der Geraden</li><li data-opt="B">der Laufparameter — jedes \(t\) liefert einen Geradenpunkt</li><li data-opt="C">der Abstand zum Ursprung</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(t\) durchläuft alle reellen Zahlen und erzeugt so die ganze Gerade.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Parametergleichung braucht einen Stützpunkt und einen <span class="mc-luecke"></span>vektor.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Richtungs(vektor) — jedes Vielfache davon geht auch.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wo ist die Drohne bei \(t = 2\)?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\binom{1}{2} + 2\binom{3}{1} = \binom{7}{4}\) — Punkt \((7 \mid 4)\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Liegt \(Q(4 \mid 4)\) auf der Flugbahn? Prüfe mit der Punktprobe.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Erste Komponente: \(1 + 3t = 4 \Rightarrow t = 1\). Zweite: \(2 + t = 4 \Rightarrow t = 2\). Verschiedene \(t\) — <strong>Widerspruch</strong>, \(Q\) liegt nicht auf der Geraden.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Rolle spielt \(t\) in \(\vec{r} = \vec{r}_A + t\,\vec{u}\)?</p><ul class="mc-optionen"><li data-opt="A">die Steigung der Geraden</li><li data-opt="B">der Parameter — jedes \(t\) liefert einen Geradenpunkt</li><li data-opt="C">der Abstand zum Ursprung</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> \(t\) durchläuft alle reellen Zahlen und erzeugt so die ganze Gerade.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Die Parametergleichung braucht einen Stützpunkt und einen <span class="mc-luecke"></span>vektor.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Richtungs(vektor). Jedes Vielfache davon ausser \(\vec{0}\) geht auch.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Wo ist die Drohne nach \(6\) Minuten?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\binom{1}{2} + 6\binom{3}{1} = \binom{19}{8}\), also im Punkt \((19 \mid 8)\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Kommt die Drohne am Punkt \(Q(16 \mid 6)\) vorbei? Überlege für jede Koordinate einzeln.</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die erste Koordinate ist \(16\), wenn \(1 + 3t = 16\) gilt, also bei \(t = 5\). Die zweite ist dann aber \(2 + 5 = 7\) und nicht \(6\). Nein: \(Q\) liegt nicht auf der Flugbahn.</div></details></div>
 </details>
 
 
@@ -333,7 +333,7 @@ MathJax = {
   <div class="block-titel">📘 Parametergleichung der Geraden</div>
   <p>Die Gerade \(g\) durch den Punkt \(A\) mit Richtungsvektor \(\vec{u} \neq \vec{0}\):</p>
   \[ g:\ \vec{r} = \vec{r}_A + t \cdot \vec{u}, \qquad t \in \mathbb{R} \]
-  <p>Sie gilt wortgleich in Ebene und Raum. Aus <strong>zwei Punkten</strong> \(A\), \(B\): Richtungsvektor \(\vec{u} = \vec{AB}\) wählen. Stützpunkt und Richtungsvektor sind <strong>nicht eindeutig</strong> — jeder Geradenpunkt und jedes Vielfache der Richtung beschreiben dieselbe Gerade.</p>
+  <p>\(\vec{r}_A\) heisst <strong>Stützvektor</strong>, \(t\) <strong>Parameter</strong>. Die Gleichung sieht in Ebene und Raum gleich aus. Aus <strong>zwei Punkten</strong> \(A\), \(B\): Richtungsvektor \(\vec{u} = \vec{AB}\) wählen. Die Gleichung ist <strong>nicht eindeutig</strong>: Als Stützpunkt geht jeder Punkt der Geraden, als Richtungsvektor jedes Vielfache von \(\vec{u}\) ausser \(\vec{0}\).</p>
 </div>
 
 <div class="block block-def" style="margin-top:10px">
@@ -342,6 +342,7 @@ MathJax = {
   <ul style="margin-top:4px">
     <li>Alle Komponenten liefern <strong>dasselbe</strong> \(t\) → \(P\) liegt auf \(g\).</li>
     <li>Verschiedene \(t\)-Werte → Widerspruch, \(P\) liegt nicht auf \(g\).</li>
+    <li>Ist eine Komponente von \(\vec{u}\) null, liefert sie kein \(t\). Dort muss die Koordinate von \(P\) mit jener von \(A\) übereinstimmen, sonst liegt \(P\) nicht auf \(g\).</li>
   </ul>
 </div>
 
@@ -352,17 +353,28 @@ MathJax = {
   <p>Ebenso richtig: Stützpunkt \(B\), oder Richtung \(\binom{6}{2}\) — die Gerade bleibt dieselbe.</p>
 </div>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 2 — Punktprobe im Raum</div>
+  <p>Liegen \(P(-2 \mid -1 \mid 6)\) und \(Q(8 \mid 1 \mid 1)\) auf der Geraden \(g\)?</p>
+  \[ g:\ \vec{r} = \begin{pmatrix} 4 \\ -1 \\ 3 \end{pmatrix} + t\begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix} \]
+  <p><strong>Punkt \(P\):</strong> Aus \(4 + 2t = -2\) folgt \(t = -3\). Die \(y\)-Koordinate ist für jedes \(t\) gleich \(-1\), das stimmt. Die dritte Zeile gibt \(3 - (-3) = 6\) ✓. \(P\) liegt auf \(g\).</p>
+  <p><strong>Punkt \(Q\):</strong> Die erste und die dritte Zeile liefern beide \(t = 2\). Aber \(Q\) hat die \(y\)-Koordinate \(1\) statt \(-1\). \(Q\) liegt nicht auf \(g\).</p>
+</div>
+
 <div class="block block-tipp">
   <div class="block-titel">💡 Verbindung zur Funktionsgleichung</div>
-  <p>In der Ebene lässt sich \(t\) eliminieren: Aus \(x = 1 + 3t\) folgt \(t = \tfrac{x-1}{3}\), einsetzen in \(y = 2 + t\) gibt \(y = \tfrac{1}{3}x + \tfrac{5}{3}\) — die vertraute Form \(y = mx + b\) mit \(m = \tfrac{u_2}{u_1}\). Im <strong>Raum</strong> gibt es keine solche Funktionsgleichung — dort ist die Parameterform das einzige Werkzeug.</p>
+  <p>In der Ebene lässt sich \(t\) eliminieren: Aus \(x = 1 + 3t\) folgt \(t = \tfrac{x-1}{3}\), einsetzen in \(y = 2 + t\) gibt \(y = \tfrac{1}{3}x + \tfrac{5}{3}\) — die vertraute Form \(y = mx + b\) mit \(m = \tfrac{u_2}{u_1}\). Das geht nur, wenn \(u_1 \neq 0\) ist: Eine vertikale Gerade hat keine Funktionsgleichung, aber eine Parametergleichung.</p>
+  <p><strong>Umgekehrt:</strong> \(y = -\tfrac{2}{5}x + 4\) geht durch \((0 \mid 4)\). Die Steigung \(-\tfrac{2}{5}\) heisst \(5\) nach rechts und \(2\) nach unten:</p>
+  \[ \vec{r} = \binom{0}{4} + t\binom{5}{-2} \]
+  <p>Im <strong>Raum</strong> gibt es keine solche Funktionsgleichung. Dort beschreibt man Geraden mit einer Parametergleichung.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Parametergleichung</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Beschreiben \(\vec{r} = \binom{1}{2} + t\binom{3}{1}\) und \(\vec{r} = \binom{4}{3} + s\binom{6}{2}\) dieselbe Gerade?</p><ul class="mc-optionen"><li data-opt="A">Ja</li><li data-opt="B">Nein — andere Stützpunkte</li><li data-opt="C">Nein — andere Richtungsvektoren</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> \((4 \mid 3)\) liegt auf der ersten Geraden (\(t = 1\)), und \(\binom{6}{2} = 2\binom{3}{1}\) ist kollinear.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei der Punktprobe muss <span class="mc-luecke"></span> Komponente denselben Parameterwert \(t\) liefern.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">jede.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Beschreiben \(\vec{r} = \binom{2}{5} + t\binom{-1}{3}\) und \(\vec{r} = \binom{0}{11} + s\binom{2}{-6}\) dieselbe Gerade?</p><ul class="mc-optionen"><li data-opt="A">Ja</li><li data-opt="B">Nein — andere Stützpunkte</li><li data-opt="C">Nein — andere Richtungsvektoren</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> \((0 \mid 11)\) liegt auf der ersten Geraden (\(t = 2\)), und die Richtungsvektoren sind kollinear: \(\binom{2}{-6} = -2\binom{-1}{3}\).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Der Ortsvektor \(\vec{r}_A\) des Stützpunkts heisst auch <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Stützvektor.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Stelle die Gerade durch \(A(0 \mid 1 \mid 2)\) mit Richtung \(\begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix}\) auf und gib den Punkt bei \(t = 3\) an.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\vec{r} = \begin{pmatrix} 0 \\ 1 \\ 2 \end{pmatrix} + t\begin{pmatrix} 2 \\ 0 \\ 1 \end{pmatrix}\); bei \(t = 3\): \((6 \mid 1 \mid 5)\).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum gibt es im Raum keine Funktionsgleichung \(y = mx + b\) für Geraden?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Eine Funktionsgleichung ordnet jedem \(x\) genau ein \(y\) zu — eine Raumgerade braucht aber <em>drei</em> Koordinaten, die alle vom selben Parameter abhängen. \(z = f(x, y)\) beschriebe eine Fläche, keine Linie: Die Parameterform ist im Raum unvermeidlich.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum beschreibt \(y = mx + b\) im Raum keine Gerade?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die Gleichung sagt nichts über \(z\): Zu jedem passenden Paar \((x \mid y)\) wäre jede Höhe erlaubt. Das ergibt eine vertikale <strong>Ebene</strong>, keine Gerade. In der Parametergleichung hängen alle <em>drei</em> Koordinaten vom selben Parameter ab, darum bleibt nur eine Linie übrig.</div></details></div>
 </details>
 
 
@@ -383,24 +395,37 @@ MathJax = {
       <tr><td style="text-align:left;font-family:var(--sans)">ja</td><td style="text-align:left;font-family:var(--sans)">Stützpunkt von \(h\) liegt auf \(g\)</td><td style="text-align:left;font-family:var(--sans)"><strong>identisch</strong></td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">ja</td><td style="text-align:left;font-family:var(--sans)">Stützpunkt von \(h\) liegt nicht auf \(g\)</td><td style="text-align:left;font-family:var(--sans)"><strong>echt parallel</strong></td></tr>
       <tr><td style="text-align:left;font-family:var(--sans)">nein</td><td style="text-align:left;font-family:var(--sans)">Gleichsetzen hat eine Lösung</td><td style="text-align:left;font-family:var(--sans)"><strong>schneidend</strong></td></tr>
-      <tr><td style="text-align:left;font-family:var(--sans)">nein</td><td style="text-align:left;font-family:var(--sans)">Gleichsetzen hat keine Lösung (nur Raum!)</td><td style="text-align:left;font-family:var(--sans)"><strong>windschief</strong></td></tr>
+      <tr><td style="text-align:left;font-family:var(--sans)">nein</td><td style="text-align:left;font-family:var(--sans)">Gleichsetzen hat keine Lösung (nur im Raum)</td><td style="text-align:left;font-family:var(--sans)"><strong>windschief</strong></td></tr>
     </tbody>
   </table>
   <p style="margin-top:6px">In der <strong>Ebene</strong> schneiden sich nicht parallele Geraden immer; <strong>windschief</strong> gibt es nur im Raum. Beim Gleichsetzen unbedingt <strong>verschiedene Parameternamen</strong> (\(t\) und \(s\)) verwenden!</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 2 — Schnittpunkt berechnen</div>
+  <div class="block-titel">🟢 Beispiel 3 — Schnittpunkt in der Ebene</div>
   <p>\(g:\ \vec{r} = \binom{1}{2} + t\binom{3}{1}\) und \(h:\ \vec{r} = \binom{0}{5} + s\binom{1}{-1}\).</p>
   <p><strong>Lösung:</strong> Richtungen nicht kollinear (\(\tfrac{3}{1} \neq \tfrac{1}{-1}\)) — gleichsetzen, komponentenweise:</p>
   \[ 1 + 3t = s, \qquad 2 + t = 5 - s \]
-  <p>Einsetzen: \(2 + t = 5 - (1 + 3t) \Rightarrow 4t = 2 \Rightarrow t = 0.5\), \(s = 2.5\). Schnittpunkt: \(\vec{r}(0.5) = \binom{2.5}{2.5}\) — Kontrolle in \(h\): \(\binom{0}{5} + 2.5\binom{1}{-1} = \binom{2.5}{2.5}\) ✓</p>
+  <p>Die erste Gleichung in die zweite einsetzen:</p>
+  \[ 2 + t = 5 - (1 + 3t) \;\Rightarrow\; 4t = 2 \;\Rightarrow\; t = 0.5 \]
+  <p>Dazu gehört \(s = 2.5\). In \(g\) eingesetzt: \(S(2.5 \mid 2.5)\). Probe in \(h\): \(\binom{0}{5} + 2.5\binom{1}{-1} = \binom{2.5}{2.5}\) ✓</p>
 </div>
 
 <div class="block block-bsp">
-  <div class="block-titel">🟢 Beispiel 3 — windschief im Raum</div>
+  <div class="block-titel">🟢 Beispiel 4 — Schnittpunkt im Raum</div>
+  <p>Bestimme die gegenseitige Lage von \(g\) und \(h\).</p>
+  \[ g:\ \vec{r} = \begin{pmatrix} -1 \\ -3 \\ 4 \end{pmatrix} + t\begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix} \]
+  \[ h:\ \vec{r} = \begin{pmatrix} 0 \\ 3 \\ 8 \end{pmatrix} + s\begin{pmatrix} -3 \\ 2 \\ 6 \end{pmatrix} \]
+  <p><strong>Lösung:</strong> Die Richtungsvektoren sind nicht kollinear: \(-3\) ist das \(-1.5\)-Fache von \(2\), die zweite Komponente \(2\) aber das \(1\)-Fache. Gleichsetzen gibt drei Gleichungen für zwei Unbekannte:</p>
+  \[ \begin{aligned} -1 + 2t &= -3s \\ -3 + 2t &= 3 + 2s \\ 4 - t &= 8 + 6s \end{aligned} \]
+  <p>Die erste minus die zweite Gleichung: \(2 = -3 - 5s\), also \(s = -1\). Aus der ersten folgt \(t = 2\). Die dritte Gleichung ist der <strong>Test</strong>: links \(4 - 2 = 2\), rechts \(8 - 6 = 2\) ✓</p>
+  <p>Die Geraden schneiden sich. \(t = 2\) in \(g\) gibt \(S(3 \mid 1 \mid 2)\), \(s = -1\) in \(h\) denselben Punkt.</p>
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 5 — windschief im Raum</div>
   <p>\(g:\ \vec{r} = t\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\) (die \(x\)-Achse) und \(h:\ \vec{r} = \begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix} + s\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\).</p>
-  <p><strong>Lösung:</strong> Richtungen \(\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\) und \(\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\) sind nicht kollinear. Gleichsetzen: \(x\): \(t = 0\); \(y\): \(0 = 1 + s \Rightarrow s = -1\); \(z\): \(0 = 3\) — <strong>Widerspruch</strong>. Kein Schnittpunkt, nicht parallel: <strong>windschief</strong> — die Geraden laufen in verschiedenen «Stockwerken» aneinander vorbei.</p>
+  <p><strong>Lösung:</strong> Richtungen \(\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\) und \(\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\) sind nicht kollinear. Gleichsetzen: Die erste Zeile gibt \(t = 0\), die zweite \(0 = 1 + s\), also \(s = -1\). Die dritte lautet \(0 = 3\), ein <strong>Widerspruch</strong>. Kein Schnittpunkt und nicht parallel heisst <strong>windschief</strong>: Die Geraden laufen in verschiedenen «Stockwerken» aneinander vorbei.</p>
 </div>
 
 <div class="widget">
@@ -447,8 +472,8 @@ MathJax = {
 <summary class="mc-kopf">✏️ Mini-Check — Lagebeziehungen</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Lage können zwei Geraden nur im Raum haben?</p><ul class="mc-optionen"><li data-opt="A">parallel</li><li data-opt="B">windschief</li><li data-opt="C">identisch</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> In der Ebene müssen sich nicht parallele Geraden schneiden — im Raum können sie aneinander vorbeilaufen.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Sind die Richtungsvektoren kollinear und liegt der Stützpunkt der einen auf der anderen, sind die Geraden <span class="mc-luecke"></span>.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">identisch.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Sind \(g\) mit \(\vec{u} = \binom{3}{1}\) und \(h\) mit \(\vec{v} = \binom{6}{2}\) parallel?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\binom{6}{2} = 2\binom{3}{1}\) — kollinear, also parallel (oder identisch; Punktprobe entscheidet).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Beim Gleichsetzen zweier Raumgeraden liefern die ersten beiden Komponenten \(t = 1\), \(s = 2\). Was ist noch zu tun?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die <strong>dritte Komponente prüfen</strong>: Stimmt sie mit \(t = 1\), \(s = 2\) überein, gibt es einen Schnittpunkt — sonst sind die Geraden windschief. Zwei Gleichungen bestimmen \(t\) und \(s\), die dritte ist der Test.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Die Geraden \(g\) und \(h\) haben die Richtungsvektoren \(\vec{u} = \begin{pmatrix} 4 \\ -6 \\ 2 \end{pmatrix}\) und \(\vec{v} = \begin{pmatrix} -6 \\ 9 \\ -3 \end{pmatrix}\). Welche Lagen sind möglich?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(\vec{v} = -1.5\,\vec{u}\), die Vektoren sind kollinear. Die Geraden sind also echt parallel oder identisch. Das entscheidet die Punktprobe mit einem Stützpunkt.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Beim Gleichsetzen zweier Raumgeraden liefern die ersten beiden Komponenten genau \(t = 1\), \(s = 2\). Was ist noch zu tun?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Die <strong>dritte Komponente prüfen</strong>: Stimmt sie mit \(t = 1\), \(s = 2\) überein, gibt es einen Schnittpunkt — sonst sind die Geraden windschief. Zwei Gleichungen bestimmen \(t\) und \(s\), die dritte ist der Test.</div></details></div>
 </details>
 
 
@@ -457,22 +482,25 @@ MathJax = {
 
 <div class="block block-def">
   <div class="block-titel">📘 Schnittwinkel zweier Geraden</div>
-  <p>Der Schnittwinkel ist der <strong>spitze</strong> Winkel zwischen den Richtungsvektoren — der Betrag im Zähler erzwingt ihn:</p>
+  <p>Zwei sich schneidende Geraden bilden zwei Paare gleich grosser Winkel. Der <strong>Schnittwinkel</strong> ist der kleinere davon, er ist <strong>höchstens \(90°\)</strong>. Dafür sorgt der Betrag im Zähler:</p>
   \[ \cos\varphi = \frac{|\vec{u} \cdot \vec{v}|}{|\vec{u}| \cdot |\vec{v}|}, \qquad 0° \leq \varphi \leq 90° \]
-  <p>Senkrechte Geraden: \(\vec{u} \cdot \vec{v} = 0\) — der Orthogonalitätstest aus <a class="quer" href="s4-3b-skalarprodukt.html">↩ 4.3b</a>.</p>
+  <p>Die Geraden stehen senkrecht zueinander, wenn \(\vec{u} \cdot \vec{v} = 0\) ist: der Orthogonalitätstest aus <a class="quer" href="s4-3b-skalarprodukt.html">↩ 4.3b</a>.</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 4 — Schnittwinkel</div>
-  <p>Unter welchem Winkel schneiden sich \(g\) und \(h\) aus Beispiel 2 (\(\vec{u} = \binom{3}{1}\), \(\vec{v} = \binom{1}{-1}\))?</p>
-  \[ \cos\varphi = \frac{|3 - 1|}{\sqrt{10} \cdot \sqrt{2}} = \frac{2}{\sqrt{20}} \;\Rightarrow\; \varphi \approx 63.4° \]
+  <div class="block-titel">🟢 Beispiel 6 — Schnittwinkel</div>
+  <p>Unter welchem Winkel schneiden sich \(g\) und \(h\) aus Beispiel 3 (\(\vec{u} = \binom{3}{1}\), \(\vec{v} = \binom{1}{-1}\))?</p>
+  \[ \cos\varphi = \frac{|3 - 1|}{\sqrt{10} \cdot \sqrt{2}} = \frac{2}{\sqrt{20}} \;\Rightarrow\; \varphi \approx 63.43° \]
+  <p>Und die Geraden im Raum aus Beispiel 4? Das Skalarprodukt ist \(2 \cdot (-3) + 2 \cdot 2 + (-1) \cdot 6 = -8\), die Beträge sind \(3\) und \(7\):</p>
+  \[ \cos\varphi = \frac{|-8|}{3 \cdot 7} = \frac{8}{21} \;\Rightarrow\; \varphi \approx 67.61° \]
+  <p>Ohne den Betrag käme \(112.39°\) heraus, der Nebenwinkel.</p>
 </div>
 
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Schnittwinkel</summary>
-<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Warum steht im Zähler der Schnittwinkelformel ein Betrag?</p><ul class="mc-optionen"><li data-opt="A">damit der Winkel spitz (höchstens 90°) wird</li><li data-opt="B">weil Beträge immer nötig sind</li><li data-opt="C">damit das Ergebnis ein Vektor bleibt</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Richtungsvektoren dürfen umgedreht sein — als Schnittwinkel gilt vereinbarungsgemäss der spitze.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Warum steht im Zähler der Schnittwinkelformel ein Betrag?</p><ul class="mc-optionen"><li data-opt="A">damit der Winkel höchstens 90° wird</li><li data-opt="B">weil Beträge immer nötig sind</li><li data-opt="C">damit das Ergebnis ein Vektor bleibt</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>A.</strong> Richtungsvektoren dürfen umgedreht sein. Als Schnittwinkel gilt vereinbarungsgemäss der kleinere der beiden Winkel.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Zwei Geraden stehen senkrecht, wenn das Skalarprodukt ihrer <span class="mc-luecke"></span> null ist.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Richtungsvektoren.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Stehen die Geraden mit \(\vec{u} = \binom{2}{1}\) und \(\vec{v} = \binom{-1}{2}\) senkrecht?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(-2 + 2 = 0\) — ja.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Stehen Geraden mit den Richtungen \(\vec{u} = \begin{pmatrix} 3 \\ -1 \\ 2 \end{pmatrix}\) und \(\vec{v} = \begin{pmatrix} 1 \\ 5 \\ 1 \end{pmatrix}\) senkrecht zueinander?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(3 - 5 + 2 = 0\), also ja. Ob sie sich schneiden, sagt das Skalarprodukt nicht.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Zwei windschiefe Geraden schneiden sich nicht — kann man trotzdem einen Winkel angeben?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Ja: Der Winkel hängt nur von den <strong>Richtungen</strong> ab, nicht vom Schnittpunkt. Man verschiebt gedanklich eine Gerade parallel, bis sie die andere trifft — die Formel bleibt dieselbe.</div></details></div>
 </details>
 
@@ -484,17 +512,19 @@ MathJax = {
   <div class="block-titel">📘 Abstand über den Lotfusspunkt</div>
   <p>Der Abstand von \(P\) zur Geraden \(g\) ist die Länge des <strong>Lots</strong> — der kürzesten Verbindung. Rezept:</p>
   <ol class="aufg-liste" style="margin-top:4px">
-    <li>Allgemeinen Geradenpunkt aufstellen: \(F = A + t\,\vec{u}\) (der «laufende Punkt»).</li>
+    <li>Allgemeinen Geradenpunkt \(F\) aufstellen: \(\vec{r}_F = \vec{r}_A + t\,\vec{u}\) (der «laufende Punkt»).</li>
     <li><strong>Lotbedingung:</strong> \(\vec{PF} \perp \vec{u}\), also \(\vec{PF} \cdot \vec{u} = 0\) — eine Gleichung für \(t\).</li>
     <li>\(t\) einsetzen: Lotfusspunkt \(F\); Abstand \(d = |\vec{PF}|\).</li>
   </ol>
+  <p>Die Gerade durch \(P\) und \(F\) steht senkrecht auf \(g\) und schneidet \(g\) in \(F\).</p>
 </div>
 
 <div class="block block-bsp" style="margin-top:10px">
-  <div class="block-titel">🟢 Beispiel 5 — Abstand berechnen</div>
+  <div class="block-titel">🟢 Beispiel 7 — Abstand in der Ebene</div>
   <p>Wie weit liegt \(P(4 \mid 0)\) von \(g:\ \vec{r} = \binom{0}{1} + t\binom{2}{1}\) entfernt?</p>
-  <p><strong>Lösung:</strong> \(F = (2t \mid 1 + t)\), also \(\vec{PF} = \binom{2t - 4}{1 + t}\). Lotbedingung:</p>
-  \[ \binom{2t-4}{1+t} \cdot \binom{2}{1} = 4t - 8 + 1 + t = 5t - 7 = 0 \;\Rightarrow\; t = 1.4 \]
+  <p><strong>Lösung:</strong> \(F(2t \mid 1 + t)\), also \(\vec{PF} = \binom{2t - 4}{1 + t}\). Lotbedingung:</p>
+  \[ \binom{2t-4}{1+t} \cdot \binom{2}{1} = 4t - 8 + 1 + t = 0 \]
+  \[ 5t - 7 = 0 \;\Rightarrow\; t = 1.4 \]
   <p>Lotfusspunkt \(F(2.8 \mid 2.4)\); Abstand \(d = \left|\binom{-1.2}{2.4}\right| = \sqrt{7.2} \approx 2.68\).</p>
 </div>
 
@@ -520,7 +550,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
-    <p>Schiebe den Punkt \(F = A + t\,\vec u\) auf \(g\) — bei welchem \(t\) wird \(|\vec{PF}|\) am kleinsten?</p>
+    <p>Schiebe den Punkt \(F\) mit \(\vec{r}_F = \vec{r}_A + t\,\vec{u}\) auf \(g\): Bei welchem \(t\) wird \(|\vec{PF}|\) am kleinsten?</p>
   </div>
   <div class="widget-body">
   <div class="sl-row">
@@ -533,11 +563,37 @@ MathJax = {
   </div>
 </div>
 
+<div class="block block-bsp" style="margin-top:14px">
+  <div class="block-titel">🟢 Beispiel 8 — Abstand im Raum, Punkte mit gegebenem Abstand</div>
+  <p>Gegeben sind \(P(8 \mid 5 \mid 6)\) und die Gerade \(g\).</p>
+  \[ g:\ \vec{r} = \begin{pmatrix} 1 \\ 3 \\ -2 \end{pmatrix} + t\begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix} \]
+  <p><strong>a) Wie weit ist \(P\) von \(g\) entfernt?</strong> Der laufende Punkt ist \(F(1 + 2t \mid 3 - 2t \mid -2 + t)\).</p>
+  \[ \vec{PF} \cdot \vec{u} = \begin{pmatrix} 2t - 7 \\ -2t - 2 \\ t - 8 \end{pmatrix} \cdot \begin{pmatrix} 2 \\ -2 \\ 1 \end{pmatrix} = 0 \]
+  \[ 4t - 14 + 4t + 4 + t - 8 = 0 \]
+  \[ 9t = 18 \;\Rightarrow\; t = 2 \]
+  <p>Lotfusspunkt \(F(5 \mid -1 \mid 0)\), Abstand \(d = \sqrt{(-3)^2 + (-6)^2 + (-6)^2} = 9\).</p>
+  <p><strong>b) Welche Punkte von \(g\) sind \(15\) von \(P\) entfernt?</strong> \(P\), \(F\) und der gesuchte Punkt bilden ein rechtwinkliges Dreieck mit der Hypotenuse \(15\). Auf \(g\) liegt er darum \(\sqrt{15^2 - 9^2} = 12\) von \(F\) entfernt. Wegen \(|\vec{u}| = 3\) sind das \(4\) Schritte in jede Richtung: \(t = 2 + 4 = 6\) oder \(t = 2 - 4 = -2\).</p>
+  <p>Die Punkte sind \((13 \mid -9 \mid 4)\) und \((-3 \mid 7 \mid -4)\).</p>
+</div>
+
 <div class="block block-def" style="margin-top:14px">
   <div class="block-titel">📘 Bewegungen modellieren — der Parameter als Zeit</div>
   <p>Bewegt sich ein Objekt geradlinig mit konstanter Geschwindigkeit, ist seine Bahn</p>
   \[ \vec{r}(t) = \vec{r}_0 + t \cdot \vec{v} \]
   <p>mit Startort \(\vec{r}_0\) und Geschwindigkeitsvektor \(\vec{v}\). Der Betrag \(|\vec{v}|\) ist das Tempo; \(t\) ist echte Zeit. Treffen sich zwei Objekte, müssen Ort <strong>und</strong> Zeitpunkt übereinstimmen — gleiches \(t\) in beiden Gleichungen (anders als beim blossen Schnitt der Bahnen!).</p>
+  <p>Zeigt die \(z\)-Achse nach oben, ist \(v_3\) die Steiggeschwindigkeit (negativ: Sinken) und \(\sqrt{v_1^2 + v_2^2}\) das Tempo über Grund. Der Steig- oder Sinkwinkel \(\alpha\) gegen die Horizontale folgt aus dem Verhältnis:</p>
+  \[ \tan\alpha = \frac{|v_3|}{\sqrt{v_1^2 + v_2^2}} \]
+</div>
+
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel 9 — Gleitschirm im Sinkflug</div>
+  <p>Ein Gleitschirm fliegt geradlinig mit konstanter Geschwindigkeit. Bei \(t = 0\) ist er in \(A(0 \mid 200 \mid 180)\), \(20\) s später in \(B(160 \mid 80 \mid 150)\) (Koordinaten in m, der Talboden ist \(z = 0\)).</p>
+  <p><strong>Bahn:</strong> \(\vec{AB}\) ist der Weg in \(20\) s. Für eine Sekunde teilt man durch \(20\):</p>
+  \[ \vec{v} = \frac{1}{20}\begin{pmatrix} 160 \\ -120 \\ -30 \end{pmatrix} = \begin{pmatrix} 8 \\ -6 \\ -1.5 \end{pmatrix} \]
+  \[ \vec{r}(t) = \begin{pmatrix} 0 \\ 200 \\ 180 \end{pmatrix} + t\begin{pmatrix} 8 \\ -6 \\ -1.5 \end{pmatrix} \]
+  <p><strong>Tempo:</strong> \(|\vec{v}| = \sqrt{64 + 36 + 2.25} \approx 10.11\) m/s. Mal \(3.6\) gibt das rund \(36.4\) km/h.</p>
+  <p><strong>Landung:</strong> \(180 - 1.5t = 0\) gibt \(t = 120\) s. Der Landepunkt ist \((960 \mid -520 \mid 0)\).</p>
+  <p><strong>Sinkwinkel:</strong> \(\tan\alpha = \tfrac{1.5}{\sqrt{64 + 36}} = 0.15\), also \(\alpha \approx 8.5°\).</p>
 </div>
 
 <div class="block block-fehler">
@@ -548,8 +604,8 @@ MathJax = {
 <details class="minicheck">
 <summary class="mc-kopf">✏️ Mini-Check — Abstand und Bewegung</summary>
 <div class="mc-item"><span class="mc-typ">Multiple Choice</span><p class="mc-frage">Welche Bedingung bestimmt den Lotfusspunkt \(F\)?</p><ul class="mc-optionen"><li data-opt="A">\(|\vec{PF}| = 1\)</li><li data-opt="B">\(\vec{PF} \cdot \vec{u} = 0\)</li><li data-opt="C">\(\vec{PF} = \vec{u}\)</li></ul><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort"><strong>B.</strong> Das Lot steht senkrecht auf der Richtung — Skalarprodukt null.</div></details></div>
-<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei Bewegungsaufgaben ist der Betrag des Richtungsvektors das <span class="mc-luecke"></span> des Objekts.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Tempo (die Geschwindigkeit als Zahl).</div></details></div>
-<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Eine Drohne fliegt \(\vec{r}(t) = \begin{pmatrix} 2 \\ 1 \\ 10 \end{pmatrix} + t\begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}\) (m, min). Wie schnell ist sie?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(|\vec{v}| = \sqrt{16 + 9} = 5\) m/min.</div></details></div>
+<div class="mc-item"><span class="mc-typ">Lückentext</span><p class="mc-frage">Bei Bewegungsaufgaben ist der Betrag des Geschwindigkeitsvektors \(\vec{v}\) das <span class="mc-luecke"></span> des Objekts.</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">Tempo (die Geschwindigkeit als Zahl).</div></details></div>
+<div class="mc-item"><span class="mc-typ">Kurze Rechnung</span><p class="mc-frage">Ein Ballon bewegt sich mit \(\vec{v} = \begin{pmatrix} 4 \\ -4 \\ 2 \end{pmatrix}\) (in m/s). Wie schnell ist er in km/h?</p><details class="mc-loesung"><summary>Lösung anzeigen</summary><div class="mc-antwort">\(|\vec{v}| = \sqrt{16 + 16 + 4} = 6\) m/s, das sind \(6 \cdot 3.6 = 21.6\) km/h.</div></details></div>
 <div class="mc-item"><span class="mc-typ">Transfer</span><p class="mc-frage">Warum ist der Lotfusspunkt der <em>nächste</em> Geradenpunkt zu \(P\)?</p><details class="mc-loesung"><summary>Lösungsweg anzeigen</summary><div class="mc-antwort">Jeder andere Geradenpunkt \(G\) bildet mit \(P\) und \(F\) ein rechtwinkliges Dreieck mit Hypotenuse \(PG\) — und die Hypotenuse ist immer länger als die Kathete \(PF\).</div></details></div>
 </details>
 
@@ -560,7 +616,7 @@ MathJax = {
 <!-- A1 -->
 <div class="block block-aufg">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A1</span><span class="aufg-titel-text">Lage erkennen</span></div>
-  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle ein Geradenpaar (in der Ebene) — welche gegenseitige Lage liegt vor?</p>
+  <p style="font-size:0.85rem;color:var(--tinte-2);margin-bottom:10px">Wähle ein Geradenpaar in der Ebene. Entscheide die Lage mit den Gleichungen von \(g\) (blau) und \(h\) (orange), das Bild dient zur Kontrolle.</p>
   <div class="graf-btn-row" id="a1-btns"></div>
   <div class="widget-titelzeile">
     <div class="anim-titel" id="anim-a1-lage">A1 · Lage erkennen</div>
@@ -582,6 +638,7 @@ MathJax = {
   </div>
   <!-- /CLIP-ANIM -->
 </div>
+  <div class="formel-live"><div class="fl-eq" id="a1-eq"></div></div>
   <div class="cv-wrap" style="margin-bottom:10px"><canvas id="a1-canvas" height="220"></canvas></div>
   <p style="font-size:0.85rem;margin:8px 0 4px">Welche Lage haben die beiden Geraden?</p>
   <div class="graf-btn-row" id="a1-opts"></div>
@@ -589,76 +646,94 @@ MathJax = {
 </div>
 
 <!-- A2 -->
-<div class="block block-aufg">
+<div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A2</span><span class="aufg-titel-text">Parametergleichungen aufstellen</span></div>
-  <p>Stelle je eine Parametergleichung auf — und begründe, warum deine Antwort nicht die einzig richtige ist:</p>
+  <p>Stelle je eine Parametergleichung auf. Warum ist deine Antwort nicht die einzig richtige?</p>
   <ol class="aufg-liste">
     <li>Gerade durch \(A(2 \mid -1)\) mit Richtung \(\binom{1}{4}\)</li>
     <li>Gerade durch \(P(3 \mid 0 \mid 1)\) und \(Q(5 \mid 2 \mid 1)\)</li>
     <li>die \(y\)-Achse der Ebene</li>
+    <li>Gerade durch \(C(0 \mid 5 \mid 2)\), parallel zu \(\vec{r} = \begin{pmatrix} 1 \\ 0 \\ -2 \end{pmatrix} + t\begin{pmatrix} 4 \\ -1 \\ 3 \end{pmatrix}\)</li>
+    <li>die Gerade \(y = \tfrac{5}{3}x - 1\)</li>
+    <li>Gerade durch \(D(1 \mid -4)\), senkrecht zu \(\vec{r} = \binom{2}{3} + t\binom{5}{-2}\)</li>
   </ol>
+  <p>Gib zum Schluss die Gerade \(\vec{r} = \binom{6}{1} + t\binom{-3}{2}\) in der Form \(y = mx + b\) an.</p>
   <button class="loesung-toggle" onclick="toggleL('l-a2')">▶ Lösung</button>
   <div class="loesung-body" id="l-a2">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(\vec{r} = \binom{2}{-1} + t\binom{1}{4}\).</li>
-        <li>\(\vec{u} = \vec{PQ} = \begin{pmatrix} 2 \\ 2 \\ 0 \end{pmatrix}\): \(\vec{r} = \begin{pmatrix} 3 \\ 0 \\ 1 \end{pmatrix} + t\begin{pmatrix} 2 \\ 2 \\ 0 \end{pmatrix}\) (oder mit \(\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\)).</li>
-        <li>\(\vec{r} = t\binom{0}{1}\).</li>
+        <li>\(\vec{r} = \binom{2}{-1} + t\binom{1}{4}\)</li>
+        <li>Der Richtungsvektor ist \(\vec{PQ} = \begin{pmatrix} 2 \\ 2 \\ 0 \end{pmatrix}\), halbiert \(\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\). Eine Gleichung ist \(\vec{r} = \begin{pmatrix} 3 \\ 0 \\ 1 \end{pmatrix} + t\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}\).</li>
+        <li>\(\vec{r} = t\binom{0}{1}\), der Stützpunkt ist der Ursprung.</li>
+        <li>Parallele Geraden haben kollineare Richtungsvektoren: \(\vec{r} = \begin{pmatrix} 0 \\ 5 \\ 2 \end{pmatrix} + t\begin{pmatrix} 4 \\ -1 \\ 3 \end{pmatrix}\)</li>
+        <li>Der Achsenabschnitt gibt \((0 \mid -1)\), die Steigung \(3\) nach rechts und \(5\) nach oben: \(\vec{r} = \binom{0}{-1} + t\binom{3}{5}\)</li>
+        <li>In der Ebene vertauscht man die Komponenten und wechselt ein Vorzeichen: \(\vec{r} = \binom{1}{-4} + t\binom{2}{5}\). Probe: \(5 \cdot 2 + (-2) \cdot 5 = 0\) ✓</li>
       </ol>
-      <p>Jeder Geradenpunkt taugt als Stützpunkt, jedes Vielfache \(\neq \vec{0}\) als Richtung — unendlich viele richtige Gleichungen für dieselbe Gerade.</p>
+      <p>Jeder Punkt der Geraden taugt als Stützpunkt, jedes Vielfache \(\neq \vec{0}\) als Richtung. Darum gibt es unendlich viele richtige Gleichungen.</p>
+      <p><strong>Funktionsgleichung:</strong> \(m = \tfrac{2}{-3} = -\tfrac{2}{3}\). Mit dem Punkt \((6 \mid 1)\): \(1 = -\tfrac{2}{3} \cdot 6 + b\), also \(b = 5\) und \(y = -\tfrac{2}{3}x + 5\).</p>
     </div>
   </div>
 </div>
 
 <!-- A3 -->
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Rechnen mit Geraden</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Rechnen mit Geraden im Raum</span></div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 a) Punkt berechnen</div>
-    <p>\(g:\ \vec{r} = \binom{1}{2} + t\binom{3}{1}\). Berechne den Geradenpunkt bei \(t = 2\).</p>
-    <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3a1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3a1', 7, 0.01, '')">Prüfen</button></div>
+    \[ g:\ \vec{r} = \begin{pmatrix} 3 \\ -2 \\ 5 \end{pmatrix} + t\begin{pmatrix} -1 \\ 4 \\ 2 \end{pmatrix} \]
+    <p>Berechne den Punkt von \(g\) bei \(t = -2\).</p>
+    <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3a1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3a1', 5, 0.005, '', 'Achte auf die Vorzeichen: −2 mal −1 ist +2.')">Prüfen</button></div>
     <div class="cr" id="a3a1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>y =&nbsp;</label><input type="text" id="a3a2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3a2', 4, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>y =&nbsp;</label><input type="text" id="a3a2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3a2', -10, 0.005, '', 'Zweite Zeile: −2 + 4t mit t = −2.')">Prüfen</button></div>
     <div class="cr" id="a3a2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>z =&nbsp;</label><input type="text" id="a3a3" placeholder="z"><button class="btn-pruef" onclick="chkNum('a3a3', 1, 0.005, '', 'Dritte Zeile: 5 + 2t mit t = −2.')">Prüfen</button></div>
+    <div class="cr" id="a3a3-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3a')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3a">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ \binom{1}{2} + 2\binom{3}{1} = \binom{7}{4} \]
+        \[ \begin{pmatrix} 3 \\ -2 \\ 5 \end{pmatrix} - 2\begin{pmatrix} -1 \\ 4 \\ 2 \end{pmatrix} = \begin{pmatrix} 5 \\ -10 \\ 1 \end{pmatrix} \]
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 b) Punktprobe</div>
-    <p>Liegt \(P(7 \mid 4)\) auf \(g\)? Und \(Q(4 \mid 4)\)? Gib für \(P\) den Parameterwert an (für \(Q\): \(-99\) falls nicht auf \(g\)).</p>
-    <div class="eingabe-row"><label>t für P =&nbsp;</label><input type="text" id="a3b1" placeholder="t"><button class="btn-pruef" onclick="chkNum('a3b1', 2, 0.01, '')">Prüfen</button></div>
+    <p>Liegt \(Q(1 \mid 6 \mid 8)\) auf der Geraden \(g\) aus Teilaufgabe a? Für welche Zahlen \(a\) und \(b\) liegt \(R(7 \mid a \mid b)\) auf \(g\)?</p>
+    <div class="eingabe-row"><label>a =&nbsp;</label><input type="text" id="a3b1" placeholder="a"><button class="btn-pruef" onclick="chkNum('a3b1', -18, 0.005, '', 'Bestimme zuerst t aus der ersten Zeile: 3 − t = 7.')">Prüfen</button></div>
     <div class="cr" id="a3b1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>t für Q =&nbsp;</label><input type="text" id="a3b2" placeholder="t oder −99"><button class="btn-pruef" onclick="chkNum('a3b2', -99, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>b =&nbsp;</label><input type="text" id="a3b2" placeholder="b"><button class="btn-pruef" onclick="chkNum('a3b2', -3, 0.005, '', 'Setze das t aus der ersten Zeile in die dritte ein.')">Prüfen</button></div>
     <div class="cr" id="a3b2-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3b')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3b">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>\(P\): beide Komponenten geben \(t = 2\) ✓. \(Q\): erste Komponente \(t = 1\), zweite \(t = 2\) — Widerspruch, \(Q \notin g\).</p>
+        <p>\(Q\): Die erste Zeile gibt \(3 - t = 1\), also \(t = 2\). Die zweite stimmt: \(-2 + 8 = 6\). Die dritte gibt \(5 + 4 = 9\) statt \(8\), Widerspruch. \(Q\) liegt nicht auf \(g\).</p>
+        <p>\(R\): Aus \(3 - t = 7\) folgt \(t = -4\). Also \(a = -2 - 16 = -18\) und \(b = 5 - 8 = -3\).</p>
       </div>
     </div>
   </div>
 
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 c) Schnittpunkt</div>
-    <p>Berechne den Schnittpunkt von \(g:\ \vec{r} = \binom{1}{2} + t\binom{3}{1}\) und \(h:\ \vec{r} = \binom{0}{5} + s\binom{1}{-1}\).</p>
-    <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3c1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3c1', 2.5, 0.01, '')">Prüfen</button></div>
+    <p>Zeige, dass sich \(g\) und \(h\) schneiden, und berechne den Schnittpunkt \(S\).</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 2 \\ -3 \\ 1 \end{pmatrix} + t\begin{pmatrix} 1 \\ 2 \\ -1 \end{pmatrix} \]
+    \[ h:\ \vec{r} = \begin{pmatrix} 9 \\ 1 \\ -10 \end{pmatrix} + s\begin{pmatrix} -2 \\ 1 \\ 4 \end{pmatrix} \]
+    <div class="eingabe-row"><label>x =&nbsp;</label><input type="text" id="a3c1" placeholder="x"><button class="btn-pruef" onclick="chkNum('a3c1', 5, 0.005, '', 'Setze komponentenweise gleich, mit t für g und s für h.')">Prüfen</button></div>
     <div class="cr" id="a3c1-cr"></div>
-    <div class="eingabe-row" style="margin-top:6px"><label>y =&nbsp;</label><input type="text" id="a3c2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3c2', 2.5, 0.01, '')">Prüfen</button></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>y =&nbsp;</label><input type="text" id="a3c2" placeholder="y"><button class="btn-pruef" onclick="chkNum('a3c2', 3, 0.005, '', 'Setze dein t in die zweite Zeile von g ein.')">Prüfen</button></div>
     <div class="cr" id="a3c2-cr"></div>
+    <div class="eingabe-row" style="margin-top:6px"><label>z =&nbsp;</label><input type="text" id="a3c3" placeholder="z"><button class="btn-pruef" onclick="chkNum('a3c3', -2, 0.005, '', 'Setze dein t in die dritte Zeile von g ein.')">Prüfen</button></div>
+    <div class="cr" id="a3c3-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3c')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3c">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Gleichsetzen: \(1 + 3t = s\) und \(2 + t = 5 - s\); einsetzen gibt \(4t = 2 \Rightarrow t = 0.5\): Schnittpunkt \((2.5 \mid 2.5)\).</p>
+        \[ \begin{aligned} 2 + t &= 9 - 2s \\ -3 + 2t &= 1 + s \\ 1 - t &= -10 + 4s \end{aligned} \]
+        <p>Aus der ersten Gleichung folgt \(t = 7 - 2s\). In die zweite: \(11 - 4s = 1 + s\), also \(s = 2\) und \(t = 3\).</p>
+        <p>Test in der dritten: links \(1 - 3 = -2\), rechts \(-10 + 8 = -2\) ✓ Die Geraden schneiden sich in \(S(5 \mid 3 \mid -2)\).</p>
       </div>
     </div>
   </div>
@@ -666,27 +741,53 @@ MathJax = {
   <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 d) Schnittwinkel</div>
     <p>Unter welchem Winkel schneiden sich \(g\) und \(h\) aus Teilaufgabe c (zwei Dezimalen)?</p>
-    <div class="eingabe-row"><label>φ ≈&nbsp;</label><input type="text" id="a3d1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3d1', 63.43, 0.05, '°')">Prüfen</button></div>
+    <div class="eingabe-row"><label>φ ≈&nbsp;</label><input type="text" id="a3d1" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a3d1', 69.12, 0.05, '°', 'Nimm die Richtungsvektoren und im Zähler den Betrag. Rechner auf DEG?')">Prüfen</button></div>
     <div class="cr" id="a3d1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3d')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3d">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        \[ \cos\varphi = \frac{|3 \cdot 1 + 1 \cdot (-1)|}{\sqrt{10}\sqrt{2}} = \frac{2}{\sqrt{20}} \;\Rightarrow\; \varphi \approx 63.43° \]
+        <p>Skalarprodukt: \(1 \cdot (-2) + 2 \cdot 1 + (-1) \cdot 4 = -4\)</p>
+        \[ \cos\varphi = \frac{|-4|}{\sqrt{6} \cdot \sqrt{21}} \;\Rightarrow\; \varphi \approx 69.12° \]
+        <p>Ohne den Betrag erhältst du \(110.88°\), den Nebenwinkel.</p>
       </div>
     </div>
   </div>
 
-  <div class="block block-aufg">
+  <div class="block block-aufg" style="margin-bottom:10px">
     <div class="block-titel">🟠 e) Abstand Punkt–Gerade</div>
-    <p>Berechne den Abstand von \(P(4 \mid 0)\) zu \(g:\ \vec{r} = \binom{0}{1} + t\binom{2}{1}\) (zwei Dezimalen).</p>
-    <div class="eingabe-row"><label>d ≈&nbsp;</label><input type="text" id="a3e1" placeholder="d"><button class="btn-pruef" onclick="chkNum('a3e1', 2.68, 0.01, '')">Prüfen</button></div>
+    <p>Berechne den Abstand des Punktes \(P(1 \mid 11 \mid 2)\) von der Geraden \(k\).</p>
+    \[ k:\ \vec{r} = \begin{pmatrix} 2 \\ -1 \\ -5 \end{pmatrix} + t\begin{pmatrix} 3 \\ 0 \\ 4 \end{pmatrix} \]
+    <div class="eingabe-row"><label>d =&nbsp;</label><input type="text" id="a3e1" placeholder="d"><button class="btn-pruef" onclick="chkNum('a3e1', 13, 0.005, '', 'Bestimme zuerst t aus der Lotbedingung, dann den Betrag von PF.')">Prüfen</button></div>
     <div class="cr" id="a3e1-cr"></div>
     <button class="loesung-toggle" onclick="toggleL('l-a3e')">▶ Lösung</button>
     <div class="loesung-body" id="l-a3e">
       <div class="block block-bsp" style="margin:6px 0 0">
         <div class="block-titel">🟢 Lösung</div>
-        <p>Lotbedingung \(5t - 7 = 0 \Rightarrow t = 1.4\); \(F(2.8 \mid 2.4)\); \(d = \sqrt{1.2^2 + 2.4^2} = \sqrt{7.2} \approx 2.68\).</p>
+        \[ \vec{PF} = \begin{pmatrix} 3t + 1 \\ -12 \\ 4t - 7 \end{pmatrix} \]
+        \[ \vec{PF} \cdot \vec{u} = 9t + 3 + 16t - 28 = 0 \]
+        \[ 25t = 25 \;\Rightarrow\; t = 1 \]
+        \[ d = \sqrt{4^2 + (-12)^2 + (-3)^2} = \sqrt{169} = 13 \]
+        <p>Der Lotfusspunkt ist \(F(5 \mid -1 \mid -1)\).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block block-aufg">
+    <div class="block-titel">🟠 f) Angabe gesucht</div>
+    <p>Für welche Zahl \(k\) schneiden sich die beiden Geraden? Wo, und wie liegen sie für alle anderen \(k\)?</p>
+    \[ g:\ \vec{r} = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} \]
+    \[ h:\ \vec{r} = \begin{pmatrix} 2 \\ -1 \\ k \end{pmatrix} + s\begin{pmatrix} 3 \\ 1 \\ 2 \end{pmatrix} \]
+    <div class="eingabe-row"><label>k =&nbsp;</label><input type="text" id="a3f1" placeholder="k"><button class="btn-pruef" onclick="chkNum('a3f1', 4, 0.005, '', 'Die ersten beiden Zeilen enthalten kein k. Sie liefern t und s.')">Prüfen</button></div>
+    <div class="cr" id="a3f1-cr"></div>
+    <button class="loesung-toggle" onclick="toggleL('l-a3f')">▶ Lösung</button>
+    <div class="loesung-body" id="l-a3f">
+      <div class="block block-bsp" style="margin:6px 0 0">
+        <div class="block-titel">🟢 Lösung</div>
+        \[ \begin{aligned} 1 + 2t &= 2 + 3s \\ 2 - t &= -1 + s \\ 3t &= k + 2s \end{aligned} \]
+        <p>Aus der zweiten Gleichung folgt \(t = 3 - s\). In die erste: \(7 - 2s = 2 + 3s\), also \(s = 1\) und \(t = 2\).</p>
+        <p>Die dritte verlangt \(6 = k + 2\), also \(k = 4\). Der Schnittpunkt ist \(S(5 \mid 0 \mid 6)\).</p>
+        <p>Für jedes andere \(k\) ist die dritte Gleichung ein Widerspruch. Die Richtungen sind nicht kollinear, also sind die Geraden dann windschief.</p>
       </div>
     </div>
   </div>
@@ -695,24 +796,30 @@ MathJax = {
 <!-- A4 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A4</span><span class="aufg-titel-text">Drohnenflug im Raum</span></div>
-  <p>Eine Drohne fliegt auf der Bahn \(\vec{r}(t) = \begin{pmatrix} 2 \\ 1 \\ 10 \end{pmatrix} + t \begin{pmatrix} 4 \\ 3 \\ 0 \end{pmatrix}\) (Koordinaten in m, \(t\) in Minuten).</p>
+  <p>Eine Drohne fliegt auf der Bahn \(\vec{r}(t) = \begin{pmatrix} 10 \\ 50 \\ 6 \end{pmatrix} + t\begin{pmatrix} 4 \\ -7 \\ 4 \end{pmatrix}\). Die Koordinaten sind in m, \(t\) in Sekunden, \(z\) ist die Höhe über Boden.</p>
   <ol class="aufg-liste">
-    <li>In welcher Höhe fliegt sie — und ändert sich diese?</li>
-    <li>Wo ist sie nach \(4\) Minuten?</li>
-    <li>Wie schnell fliegt sie (m/min)?</li>
+    <li>Steigt oder sinkt sie? Um wie viele Meter pro Sekunde?</li>
+    <li>Wo ist sie nach \(10\) s?</li>
+    <li>Wie schnell fliegt sie in km/h?</li>
+    <li>Sie soll höchstens \(120\) m über Boden fliegen. Nach wie vielen Sekunden muss sie spätestens aufhören zu steigen?</li>
+    <li>Unter welchem Winkel zur Horizontalen steigt sie?</li>
   </ol>
-  <div class="eingabe-row"><label>x nach 4 min =&nbsp;</label><input type="text" id="a4-1" placeholder="m"><button class="btn-pruef" onclick="chkNum('a4-1', 18, 0.01, 'm')">Prüfen</button></div>
+  <div class="eingabe-row"><label>Tempo =&nbsp;</label><input type="text" id="a4-1" placeholder="km/h"><button class="btn-pruef" onclick="chkNum('a4-1', 32.4, 0.05, 'km/h', 'Betrag des Geschwindigkeitsvektors in m/s, dann mal 3.6.')">Prüfen</button></div>
   <div class="cr" id="a4-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>Tempo =&nbsp;</label><input type="text" id="a4-2" placeholder="m/min"><button class="btn-pruef" onclick="chkNum('a4-2', 5, 0.01, 'm/min')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Zeit =&nbsp;</label><input type="text" id="a4-2" placeholder="s"><button class="btn-pruef" onclick="chkNum('a4-2', 28.5, 0.05, 's', 'Löse 6 + 4t = 120.')">Prüfen</button></div>
   <div class="cr" id="a4-2-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Steigwinkel ≈&nbsp;</label><input type="text" id="a4-3" placeholder="Grad"><button class="btn-pruef" onclick="chkNum('a4-3', 26.39, 0.05, '°', 'Gegenkathete ist 4, Ankathete das Tempo über Grund.')">Prüfen</button></div>
+  <div class="cr" id="a4-3-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a4')">▶ Lösung</button>
   <div class="loesung-body" id="l-a4">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Höhe konstant \(10\) m — die \(z\)-Komponente der Richtung ist null.</li>
-        <li>\(\vec{r}(4) = (18 \mid 13 \mid 10)\).</li>
-        <li>\(|\vec{v}| = \sqrt{16 + 9 + 0} = 5\) m/min.</li>
+        <li>Die \(z\)-Komponente von \(\vec{v}\) ist \(4\): Die Drohne steigt \(4\) m pro Sekunde.</li>
+        <li>\(x = 10 + 40 = 50\), \(y = 50 - 70 = -20\), \(z = 6 + 40 = 46\), also im Punkt \((50 \mid -20 \mid 46)\).</li>
+        <li>\(|\vec{v}| = \sqrt{16 + 49 + 16} = 9\) m/s, das sind \(9 \cdot 3.6 = 32.4\) km/h.</li>
+        <li>\(6 + 4t = 120\) gibt \(t = 28.5\) s.</li>
+        <li>\(\tan\alpha = \tfrac{4}{\sqrt{16 + 49}}\), also \(\alpha \approx 26.39°\).</li>
       </ol>
     </div>
   </div>
@@ -721,22 +828,22 @@ MathJax = {
 <!-- A5 -->
 <div class="block block-aufg" style="margin-bottom:10px">
   <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Überholmanöver</span></div>
-  <p>Zwei Velos fahren auf derselben geraden Strasse. Velo 1 startet bei km \(0\) mit \(10\) km/h; Velo 2 hat \(50\) km Vorsprung (Start bei km \(50\)), fährt aber nur \(5\) km/h. Ihre Positionen in km (mit \(t\) in Stunden): \(x_1(t) = 10t\) und \(x_2(t) = 50 + 5t\).</p>
+  <p>Zwei Velos fahren auf derselben geraden Strasse in die gleiche Richtung. Velo 1 fährt bei km \(0\) los, mit \(24\) km/h. Velo 2 fährt gleichzeitig bei km \(3\) los, mit \(18\) km/h. Ihre Positionen in km sind \(x_1(t) = 24t\) und \(x_2(t) = 3 + 18t\), \(t\) in Stunden.</p>
   <ol class="aufg-liste">
-    <li>Wann holt Velo 1 das Velo 2 ein? (Gleicher Ort bei gleichem \(t\)!)</li>
+    <li>Wann holt Velo 1 das Velo 2 ein?</li>
     <li>An welcher Position passiert das?</li>
   </ol>
-  <div class="eingabe-row"><label>t =&nbsp;</label><input type="text" id="a5-1" placeholder="h"><button class="btn-pruef" onclick="chkNum('a5-1', 10, 0.01, 'h')">Prüfen</button></div>
+  <div class="eingabe-row"><label>t =&nbsp;</label><input type="text" id="a5-1" placeholder="h"><button class="btn-pruef" onclick="chkNum('a5-1', 0.5, 0.005, 'h', 'Gleicher Ort zur gleichen Zeit: Setze die beiden Positionen gleich. t ist in Stunden.')">Prüfen</button></div>
   <div class="cr" id="a5-1-cr"></div>
-  <div class="eingabe-row" style="margin-top:6px"><label>Position =&nbsp;</label><input type="text" id="a5-2" placeholder="km"><button class="btn-pruef" onclick="chkNum('a5-2', 100, 0.1, 'km')">Prüfen</button></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Position =&nbsp;</label><input type="text" id="a5-2" placeholder="km"><button class="btn-pruef" onclick="chkNum('a5-2', 12, 0.05, 'km', 'Setze dein t in eine der beiden Gleichungen ein.')">Prüfen</button></div>
   <div class="cr" id="a5-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a5')">▶ Lösung</button>
   <div class="loesung-body" id="l-a5">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>Einholen heisst gleicher Ort zur gleichen Zeit: \(10t = 50 + 5t \Rightarrow 5t = 50 \Rightarrow t = 10\).</li>
-        <li>Position \(x = 10 \cdot 10 = 100\) km. Kontrolle: \(50 + 5 \cdot 10 = 100\) ✓</li>
+        <li>Einholen heisst gleicher Ort zur gleichen Zeit: \(24t = 3 + 18t\), also \(6t = 3\) und \(t = 0.5\) h. Das sind \(30\) Minuten.</li>
+        <li>\(x = 24 \cdot 0.5 = 12\), also bei km \(12\). Probe: \(3 + 18 \cdot 0.5 = 12\) ✓</li>
       </ol>
     </div>
   </div>
@@ -744,43 +851,77 @@ MathJax = {
 
 <!-- A6 -->
 <div class="block block-aufg" style="margin-bottom:10px">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Windschief oder Schnitt?</span></div>
-  <p>Gegeben sind \(g:\ \vec{r} = t\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\) und \(h:\ \vec{r} = \begin{pmatrix} 0 \\ 1 \\ 3 \end{pmatrix} + s\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\).</p>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A6</span><span class="aufg-titel-text">Lage im Raum bestimmen</span></div>
+  <p>Bestimme die Lage der drei Geraden \(h_1\), \(h_2\), \(h_3\) zur Geraden \(g\) und begründe.</p>
+  \[ g:\ \vec{r} = \begin{pmatrix} 1 \\ 4 \\ -2 \end{pmatrix} + t\begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} \]
   <ol class="aufg-liste">
-    <li>Zeige, dass die Richtungen nicht kollinear sind.</li>
-    <li>Prüfe durch Gleichsetzen, ob es einen Schnittpunkt gibt — welche Komponente liefert den Widerspruch? (1, 2 oder 3)</li>
+    <li>\(h_1:\ \vec{r} = \begin{pmatrix} 5 \\ 2 \\ 4 \end{pmatrix} + s\begin{pmatrix} -4 \\ 2 \\ -6 \end{pmatrix}\)</li>
+    <li>\(h_2:\ \vec{r} = \begin{pmatrix} 3 \\ 3 \\ 2 \end{pmatrix} + s\begin{pmatrix} 6 \\ -3 \\ 9 \end{pmatrix}\)</li>
+    <li>\(h_3:\ \vec{r} = \begin{pmatrix} -1 \\ 8 \\ 3 \end{pmatrix} + s\begin{pmatrix} 1 \\ 1 \\ -2 \end{pmatrix}\)</li>
   </ol>
-  <div class="eingabe-row"><label>Widerspruch in Komponente&nbsp;</label><input type="text" id="a6-1" placeholder="Nr."><button class="btn-pruef" onclick="chkNum('a6-1', 3, 0.01, '')">Prüfen</button></div>
-  <div class="cr" id="a6-1-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a6')">▶ Lösung</button>
   <div class="loesung-body" id="l-a6">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(\begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}\) und \(\begin{pmatrix} 0 \\ 1 \\ 0 \end{pmatrix}\) sind keine Vielfachen voneinander.</li>
-        <li>\(x\): \(t = 0\); \(y\): \(0 = 1 + s \Rightarrow s = -1\); \(z\): \(0 = 3\) — Widerspruch in der <strong>dritten</strong> Komponente: <strong>windschief</strong>.</li>
+        <li>Die Richtungen sind kollinear (Faktor \(-2\)). Der Stützpunkt \((5 \mid 2 \mid 4)\) liegt auf \(g\), alle drei Zeilen geben \(t = 2\): <strong>identisch</strong>.</li>
+        <li>Die Richtungen sind kollinear (Faktor \(3\)). Für \((3 \mid 3 \mid 2)\) geben die ersten beiden Zeilen \(t = 1\), die dritte verlangt \(-2 + 3t = 2\), also \(t = \tfrac{4}{3}\). Widerspruch: <strong>echt parallel</strong>.</li>
+        <li>Die Richtungen sind nicht kollinear. Gleichsetzen der ersten beiden Zeilen: \(1 + 2t = -1 + s\) und \(4 - t = 8 + s\). Das gibt \(t = -2\), \(s = -2\). In der dritten Zeile steht links \(-2 - 6 = -8\), rechts \(3 + 4 = 7\). Widerspruch: <strong>windschief</strong>.</li>
       </ol>
     </div>
   </div>
 </div>
 
-<!-- A7 (Vertiefung) -->
-<div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Kollisionskurs? <span class="aufg-vertiefung">Vertiefung</span></span></div>
-  <p>Zwei Modellboote fahren auf einem See: Boot 1 auf \(\vec{r}_1(t) = \binom{0}{0} + t\binom{2}{1}\), Boot 2 auf \(\vec{r}_2(t) = \binom{6}{-2} + t\binom{-1}{2}\) (Meter, Sekunden — <strong>gleiches</strong> \(t\)!).</p>
+<!-- A7 -->
+<div class="block block-aufg" style="margin-bottom:10px">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A7</span><span class="aufg-titel-text">Dreieck über einer Geraden</span></div>
+  <p>Das Dreieck \(ABC\) ist gleichschenklig mit der Spitze \(C(9 \mid 2 \mid 6)\). Die Basis \(AB\) ist \(18\) lang und liegt auf der Geraden \(g\).</p>
+  \[ g:\ \vec{r} = \begin{pmatrix} 3 \\ -4 \\ 6 \end{pmatrix} + t\begin{pmatrix} 1 \\ 2 \\ -2 \end{pmatrix} \]
   <ol class="aufg-liste">
-    <li>Schneiden sich die <em>Bahnen</em>? (Gleichsetzen mit verschiedenen Parametern \(t\), \(s\).)</li>
-    <li>Kollidieren die <em>Boote</em>? (Gleicher Ort bei gleichem \(t\).)</li>
-    <li>Formuliere den Unterschied der beiden Fragen in einem Satz.</li>
+    <li>Berechne den Fusspunkt und die Länge der Höhe durch \(C\).</li>
+    <li>Bestimme die Ecken \(A\) und \(B\).</li>
+    <li>Wie gross ist die Fläche des Dreiecks?</li>
   </ol>
+  <div class="eingabe-row"><label>Höhe =&nbsp;</label><input type="text" id="a7-1" placeholder="h"><button class="btn-pruef" onclick="chkNum('a7-1', 6, 0.005, '', 'Die Höhe ist der Abstand von C zu g.')">Prüfen</button></div>
+  <div class="cr" id="a7-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Fläche =&nbsp;</label><input type="text" id="a7-2" placeholder="Fläche"><button class="btn-pruef" onclick="chkNum('a7-2', 54, 0.05, '', 'Basis mal Höhe, geteilt durch 2.')">Prüfen</button></div>
+  <div class="cr" id="a7-2-cr"></div>
   <button class="loesung-toggle" onclick="toggleL('l-a7')">▶ Lösung</button>
   <div class="loesung-body" id="l-a7">
     <div class="block block-bsp" style="margin:6px 0 0">
       <div class="block-titel">🟢 Lösung</div>
       <ol class="aufg-liste">
-        <li>\(2t = 6 - s\) und \(t = -2 + 2s\): Einsetzen gibt \(2(-2 + 2s) = 6 - s \Rightarrow 5s = 10 \Rightarrow s = 2\), \(t = 2\) — die Bahnen schneiden sich in \((4 \mid 2)\).</li>
-        <li>Hier ist sogar \(t = s = 2\): Beide Boote sind zur <strong>selben Zeit</strong> am selben Ort — Kollision bei \((4 \mid 2)\) nach \(2\) s! Kontrolle: \(\vec{r}_1(2) = (4 \mid 2)\), \(\vec{r}_2(2) = (6-2 \mid -2+4) = (4 \mid 2)\) ✓</li>
-        <li>Bahnschnitt fragt nur nach dem <em>Ort</em> (Parameter dürfen verschieden sein) — Kollision verlangt Ort <em>und</em> Zeitpunkt gleich.</li>
+        <li>Laufender Punkt \(F(3 + t \mid -4 + 2t \mid 6 - 2t)\), also \(\vec{CF} = \begin{pmatrix} t - 6 \\ 2t - 6 \\ -2t \end{pmatrix}\). Lotbedingung: \(t - 6 + 4t - 12 + 4t = 0\), also \(t = 2\) und \(F(5 \mid 0 \mid 2)\). Die Höhe ist \(|\vec{CF}| = \sqrt{16 + 4 + 16} = 6\).</li>
+        <li>Im gleichschenkligen Dreieck halbiert die Höhe die Basis. \(A\) und \(B\) liegen je \(9\) von \(F\) entfernt. Wegen \(|\vec{u}| = 3\) sind das \(3\) Schritte: \(t = 5\) und \(t = -1\). Die Ecken sind \((8 \mid 6 \mid -4)\) und \((2 \mid -6 \mid 8)\), die Benennung ist frei.</li>
+        <li>\(\tfrac{18 \cdot 6}{2} = 54\)</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- A8 (Vertiefung) -->
+<div class="block block-aufg">
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A8</span><span class="aufg-titel-text">Kollisionskurs? <span class="aufg-vertiefung">Vertiefung</span></span></div>
+  <p>Zwei Modellboote fahren gleichzeitig los (Koordinaten in m, \(t\) in s):</p>
+  \[ \vec{r}_1(t) = t\binom{2}{1} \]
+  \[ \vec{r}_2(t) = \binom{8}{-6} + t\binom{-1}{2} \]
+  <ol class="aufg-liste">
+    <li>Schneiden sich die <em>Bahnen</em>, und wo?</li>
+    <li>Kollidieren die <em>Boote</em>?</li>
+    <li>Wann sind sich die Boote am nächsten, und wie weit sind sie dann voneinander entfernt?</li>
+  </ol>
+  <div class="eingabe-row"><label>Zeitpunkt =&nbsp;</label><input type="text" id="a8-1" placeholder="s"><button class="btn-pruef" onclick="chkNum('a8-1', 3, 0.005, 's', 'Stelle den Verbindungsvektor der Boote zur gleichen Zeit t auf. Wann ist sein Betrag minimal?')">Prüfen</button></div>
+  <div class="cr" id="a8-1-cr"></div>
+  <div class="eingabe-row" style="margin-top:6px"><label>Abstand ≈&nbsp;</label><input type="text" id="a8-2" placeholder="m"><button class="btn-pruef" onclick="chkNum('a8-2', 3.16, 0.01, 'm', 'Setze den Zeitpunkt in den Verbindungsvektor ein.')">Prüfen</button></div>
+  <div class="cr" id="a8-2-cr"></div>
+  <button class="loesung-toggle" onclick="toggleL('l-a8')">▶ Lösung</button>
+  <div class="loesung-body" id="l-a8">
+    <div class="block block-bsp" style="margin:6px 0 0">
+      <div class="block-titel">🟢 Lösung</div>
+      <ol class="aufg-liste">
+        <li>Die Bahnen vergleicht man mit <strong>verschiedenen</strong> Parametern: \(2t = 8 - s\) und \(t = -6 + 2s\). Einsetzen gibt \(-12 + 4s = 8 - s\), also \(s = 4\) und \(t = 2\). Die Bahnen schneiden sich in \((4 \mid 2)\).</li>
+        <li>Nein. Boot 1 ist nach \(2\) s im Kreuzungspunkt, Boot 2 erst nach \(4\) s. Eine Kollision verlangt den gleichen Ort zum <strong>gleichen</strong> Zeitpunkt.</li>
+        <li>Zur gleichen Zeit \(t\) führt der Vektor \(\binom{8 - 3t}{-6 + t}\) von Boot 1 zu Boot 2. Das Quadrat seines Betrags ist \((8 - 3t)^2 + (-6 + t)^2\), zusammengefasst \(10t^2 - 60t + 100\). Diese Parabel hat ihren Scheitel bei \(t = \tfrac{60}{20} = 3\). Nach \(3\) s ist der Abstand am kleinsten: \(\sqrt{90 - 180 + 100} = \sqrt{10} \approx 3.16\) m.</li>
       </ol>
     </div>
   </div>
@@ -792,18 +933,19 @@ MathJax = {
 
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Merksatz</div>
-  <p>Die Parametergleichung \(\vec{r} = \vec{r}_A + t\,\vec{u}\) beschreibt Geraden in Ebene und Raum gleichermassen — Stützpunkt und Richtung sind frei wählbar. <strong>Punktprobe:</strong> alle Komponenten müssen dasselbe \(t\) liefern. <strong>Lage zweier Geraden:</strong> erst Richtungen vergleichen (kollinear → identisch/parallel), dann gleichsetzen mit <em>verschiedenen</em> Parametern (Lösung → Schnittpunkt; Widerspruch im Raum → windschief). <strong>Schnittwinkel</strong> über die Richtungsvektoren (Betrag im Zähler → spitzer Winkel), <strong>Abstand</strong> über das Lot (\(\vec{PF} \cdot \vec{u} = 0\)). Bei Bewegungen ist \(t\) die Zeit — Kollision braucht gleichen Ort <em>und</em> gleiches \(t\).</p>
+  <p>Die Parametergleichung \(\vec{r} = \vec{r}_A + t\,\vec{u}\) beschreibt Geraden in Ebene und Raum gleichermassen — als Stützpunkt geht jeder Punkt der Geraden, als Richtungsvektor jedes Vielfache ausser \(\vec{0}\). <strong>Punktprobe:</strong> Mit demselben \(t\) müssen alle Zeilen stimmen. <strong>Lage zweier Geraden:</strong> erst Richtungen vergleichen (kollinear → identisch oder echt parallel), sonst gleichsetzen mit <em>verschiedenen</em> Parametern (Lösung → Schnittpunkt; Widerspruch im Raum → windschief). <strong>Schnittwinkel</strong> über die Richtungsvektoren (Betrag im Zähler → höchstens 90°), <strong>Abstand</strong> über das Lot (\(\vec{PF} \cdot \vec{u} = 0\)). Bei Bewegungen ist \(t\) die Zeit — Kollision braucht gleichen Ort <em>und</em> gleiches \(t\).</p>
 </div>
 
 <table class="ftb-tabelle" style="margin-bottom:14px">
   <thead><tr><th>Aufgabe</th><th>Werkzeug</th></tr></thead>
   <tbody>
     <tr><td style="font-family:var(--sans);text-align:left">Gerade aufstellen</td><td style="text-align:left;font-family:var(--sans)">\(\vec{r} = \vec{r}_A + t\,\vec{u}\); aus zwei Punkten: \(\vec{u} = \vec{AB}\)</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Punktprobe</td><td style="text-align:left;font-family:var(--sans)">komponentenweise nach \(t\) auflösen — überall gleich?</td></tr>
-    <tr><td style="font-family:var(--sans);text-align:left">Lage zweier Geraden</td><td style="text-align:left;font-family:var(--sans)">Richtungen kollinear? → Punktprobe · sonst gleichsetzen (\(t\), \(s\))</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Punktprobe</td><td style="text-align:left;font-family:var(--sans)">komponentenweise nach \(t\) auflösen: überall gleich? Bei Richtungskomponente \(0\) die Koordinate direkt vergleichen</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Lage zweier Geraden</td><td style="text-align:left;font-family:var(--sans)">Richtungen kollinear? → Punktprobe; sonst gleichsetzen (\(t\), \(s\))</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Schnittwinkel</td><td>\(\cos\varphi = \dfrac{|\vec{u} \cdot \vec{v}|}{|\vec{u}||\vec{v}|}\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Abstand Punkt–Gerade</td><td style="text-align:left;font-family:var(--sans)">Lot: \(\vec{PF} \cdot \vec{u} = 0\) → \(t\) → \(d = |\vec{PF}|\)</td></tr>
     <tr><td style="font-family:var(--sans);text-align:left">Bewegung</td><td style="text-align:left;font-family:var(--sans)">\(\vec{r}(t) = \vec{r}_0 + t\,\vec{v}\); Tempo \(= |\vec{v}|\)</td></tr>
+    <tr><td style="font-family:var(--sans);text-align:left">Funktionsgleichung (Ebene)</td><td style="text-align:left;font-family:var(--sans)">\(m = \tfrac{u_2}{u_1}\) für \(u_1 \neq 0\); umgekehrt Stützpunkt \((0 \mid b)\), Richtung \(\binom{1}{m}\)</td></tr>
   </tbody>
 </table>
 
@@ -986,7 +1128,10 @@ function updateDR(){
   document.getElementById('dr-eq').innerHTML =
     `${nw(`r(${tS})`)} ${nw('= (1 | 2)')} ${nw(`+ ${t < 0 ? '(' + tS + ')' : tS}·(3 | 1)`)} ${nw(`= (${fmt2(x)} | ${fmt2(y)})`)}`;
   const {ctx, W, H} = initCanvas('dr-canvas', 240, false);
-  const {cx, cy} = drawGrid(ctx, W, H, -6, 12, -2, 7);
+  /* Gleicher Massstab auf beiden Achsen; der Ausschnitt x −6…12, y −2…7 bleibt sichtbar. */
+  const me = Math.min(W / 18, H / 9);
+  const xMin = 3 - W / me / 2, xMax = 3 + W / me / 2, yMin = 2.5 - H / me / 2, yMax = 2.5 + H / me / 2;
+  const {cx, cy} = drawGrid(ctx, W, H, xMin, xMax, yMin, yMax);
   // Gerade
   drawLineFull(ctx, cx, cy, [1, 2], [3, 1], '#b8c4d4');
   // Stützpunkt und Richtungsvektor
@@ -1009,12 +1154,12 @@ function updateDR(){
   const belegt = [box('y', cx(0) + 13, 14, 'center'), box('x', W - 14, cy(0) - 7, 'left'),
     box('A', cx(1) - 8, cy(2) + 4, 'right'), box('u', cx(2.5), cy(2.5) - 10, 'center'),
     { x0: cx(x) - 8, x1: cx(x) + 8, y0: cy(y) - 8, y1: cy(y) + 8 }, { x0: cx(1) - 7, x1: cx(1) + 7, y0: cy(2) - 7, y1: cy(2) + 7 }];
-  for (let g = -6; g < 12; g++) if (g) belegt.push({ x0: cx(g) - 9, x1: cx(g) + 9, y0: cy(0) + 3, y1: cy(0) + 17 });
-  for (let g = 2; g < 7; g += 2) belegt.push({ x0: cx(0) - 16, x1: cx(0) - 3, y0: cy(g) - 6, y1: cy(g) + 6 });
+  for (let g = Math.ceil(xMin); g < xMax; g++) if (g) belegt.push({ x0: cx(g) - 9, x1: cx(g) + 9, y0: cy(0) + 3, y1: cy(0) + 17 });
+  for (let g = Math.ceil(yMin); g < yMax; g++) if (g) belegt.push({ x0: cx(0) - 16, x1: cx(0) - 3, y0: cy(g) - 6, y1: cy(g) + 6 });
   const linienPkt = [];
   for (let px = 0; px <= W; px += 3) {
     linienPkt.push([px, cy(0)]);
-    const xw = -6 + px / W * 18; linienPkt.push([px, cy(2 + (xw - 1) / 3)]);   // Gerade y = 2 + (x − 1)/3
+    const xw = xMin + px / me; linienPkt.push([px, cy(2 + (xw - 1) / 3)]);   // Gerade y = 2 + (x − 1)/3
   }
   for (let py = 0; py <= H; py += 3) linienPkt.push([cx(0), py]);
   for (let f = 0; f <= 1; f += 0.05) linienPkt.push([cx(1 + 3 * f), cy(2 + f)]);          // Pfeil u
@@ -1035,7 +1180,7 @@ function updateDR(){
   const pTxt = `(${fmt2(x)}|${fmt2(y)})`, px0 = cx(x), py0 = cy(y);
   const ringP = [[9, -8, 'left'], [-9, -8, 'right'], [9, 18, 'left'], [-9, 18, 'right'], [0, -14, 'center'], [0, 26, 'center']];
   const posP = setze(pTxt, [1, 1.8, 2.6].flatMap(f => ringP.map(([dx, dy, al]) => [px0 + dx * f, py0 + dy * f, al])));
-  const gl = 'X = (1|2) + t·(3|1)';
+  const gl = 'r = (1|2) + t·(3|1)';
   const posG = setze(gl, [[8, 19, 'left'], [cx(0) + 26, 19, 'left'], [W - 8, H - 8, 'right'], [W - 8, 19, 'right'], [8, H - 8, 'left']]);
   beschriftung(ctx, gl, posG.x0, posG.y0, {align: posG.al, halo:true, W, H});
   // Position
@@ -1048,10 +1193,10 @@ document.getElementById('dr-t').addEventListener('input', updateDR);
 
 /* ══ A1: Lage erkennen ══ */
 const a1G = [
-  {label:'Paar 1', g:{A:[0, 1], u:[2, 1]},  h:{A:[1, -2], u:[1, 1.5]}, sol:'schneidend'},
-  {label:'Paar 2', g:{A:[0, 1], u:[2, 1]},  h:{A:[0, 3],  u:[4, 2]},   sol:'echt parallel'},
-  {label:'Paar 3', g:{A:[0, 1], u:[2, 1]},  h:{A:[4, 3],  u:[-2, -1]}, sol:'identisch'},
-  {label:'Paar 4', g:{A:[-2, 3], u:[1, -1]}, h:{A:[2, 3], u:[1, 1]},   sol:'schneidend'},
+  {label:'Paar 1', g:{A:[0, 1], u:[2, 1]},  h:{A:[1, -2], u:[1, 1.5]}, sol:'schneidend', satz:'Die Geraden schneiden sich. Die Richtungen sind nicht kollinear.'},
+  {label:'Paar 2', g:{A:[0, 1], u:[2, 1]},  h:{A:[0, 3],  u:[4, 2]},   sol:'echt parallel', satz:'Die Geraden sind echt parallel. Die Richtungen sind kollinear (Faktor 2), aber (0 | 3) liegt nicht auf g.'},
+  {label:'Paar 3', g:{A:[0, 1], u:[2, 1]},  h:{A:[4, 3],  u:[-2, -1]}, sol:'identisch', satz:'Die Geraden sind identisch. Die Richtungen sind kollinear (Faktor −1), und (4 | 3) liegt auf g.'},
+  {label:'Paar 4', g:{A:[-2, 3], u:[1, -1]}, h:{A:[2, 3], u:[1, 1]},   sol:'schneidend', satz:'Die Geraden schneiden sich, sogar im rechten Winkel: Das Skalarprodukt der Richtungen ist 0.'},
 ];
 const a1Opts = ['identisch', 'echt parallel', 'schneidend'];
 let a1Act = 0;
@@ -1072,7 +1217,10 @@ function setA1(i){
 function drawA1(){
   const g = a1G[a1Act];
   const {ctx, W, H} = initCanvas('a1-canvas', 220, false);
-  const {cx, cy} = drawGrid(ctx, W, H, -6, 6, -4, 5);
+  const me = Math.min(W / 12, H / 9);   // gleicher Massstab auf beiden Achsen
+  const {cx, cy} = drawGrid(ctx, W, H, -W / me / 2, W / me / 2, 0.5 - H / me / 2, 0.5 + H / me / 2);
+  const geradeTex = (name, p, G) => `${name}:\\ \\vec{r} = \\binom{${G.A[0]}}{${G.A[1]}} + ${p}\\binom{${G.u[0]}}{${G.u[1]}}`;
+  flTex('a1-eq', [[geradeTex('g', 't', g.g)], [geradeTex('h', 's', g.h)]]);
   drawLineFull(ctx, cx, cy, g.g.A, g.g.u, '#1a4f8a');
   drawLineFull(ctx, cx, cy, g.h.A, g.h.u, '#b85c00', a1Act === 2);
 }
@@ -1080,21 +1228,28 @@ function checkA1(ans){
   const g = a1G[a1Act];
   const r = document.getElementById('a1-cr'); r.style.display = 'block';
   if(ans === g.sol){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig! Die Geraden sind ${g.sol}.`;
+    r.className = 'cr ok'; r.textContent = `✓ Richtig! ${g.satz}`;
   } else {
     r.className = 'cr err'; r.textContent = '✗ Nicht ganz. Prüfe zuerst die Richtungsvektoren auf Kollinearität, dann einen Stützpunkt.';
   }
 }
 
 /* ══ Zahlenwert-Prüfung ══ */
-function chkNum(id, target, tol, einheit){
-  const raw = document.getElementById(id).value.trim().replace(',', '.').replace('−', '-').replace(/[^0-9.eE/+-]/g, '').trim();
-  const v = raw.indexOf('/')>=0 ? parseFloat(raw.split('/')[0])/parseFloat(raw.split('/')[1]) : parseFloat(raw);
+function chkNum(id, target, tol, einheit, hinweis){
+  // Gilt auch: «k = −6», «−8/3», «32,4 km/h», «0.5 h», «69.12°»
+  let s = document.getElementById(id).value.replace(/[−–]/g, '-').replace(/[\s'’]/g, '').replace(',', '.');
+  s = s.slice(Math.max(s.lastIndexOf('='), s.lastIndexOf('≈')) + 1);
+  const t = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:\/(\d+(?:\.\d+)?))?(?:km\/h|km|m|h|s|°|grad)?$/i);
+  const v = t ? parseFloat(t[1]) / (t[2] ? parseFloat(t[2]) : 1) : NaN;
   const r = document.getElementById(id + '-cr'); r.style.display = 'block';
-  if(!isNaN(v) && Math.abs(v - target) <= tol){
-    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${String(target).replace('-', '−')} ${einheit || ''}`.trim();
+  if(isNaN(v)){
+    r.className = 'cr err'; r.textContent = '✗ Gib eine einzige Zahl ein, zum Beispiel −2.5 oder 5/3.';
+  } else if(Math.abs(v - target) <= tol + 1e-9){
+    // zweistellige Ziele (69.12, 3.16) sind gerundet, alle übrigen exakt
+    const exakt = Math.abs(target * 10 - Math.round(target * 10)) < 1e-9;
+    r.className = 'cr ok'; r.textContent = `✓ Richtig: ${exakt ? '' : '≈ '}${String(target).replace('-', '−')}${einheit === '°' ? '' : ' '}${einheit || ''}`.trim();
   } else {
-    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. Komponentenweise ansetzen — und t und s auseinanderhalten.';
+    r.className = 'cr err'; r.textContent = '✗ Nicht korrekt. ' + (hinweis || 'Überprüfe deine Rechnung.');
   }
 }
 
@@ -1119,7 +1274,7 @@ function drawLot() {
   drawLineFull(ctx, cx, cy, A, u, '#1a4f8a', false);
   ctx.fillStyle = '#1a4f8a'; ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.textAlign = 'left';
   // unten rechts: Mit gleichem Massstab läuft g unten links durch die Ecke
-  beschriftung(ctx, 'g: X = (0|1) + t·(2|1)', W - 8, H - 9, {align:'right', halo:true, W, H});
+  beschriftung(ctx, 'g: r = (0|1) + t·(2|1)', W - 8, H - 9, {align:'right', halo:true, W, H});
   // Strecke PF
   ctx.strokeStyle = atMin ? '#1f6b3a' : '#b85c00'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(cx(P[0]), cy(P[1])); ctx.lineTo(cx(F[0]), cy(F[1])); ctx.stroke();
@@ -1193,7 +1348,7 @@ function drawLot() {
   [[A, 4], [P, 6], [F, 6]].forEach(([pt, r]) => belegt.push({ x0: cx(pt[0]) - r, x1: cx(pt[0]) + r, y0: cy(pt[1]) - r, y1: cy(pt[1]) + r }));
   for (let gx = Math.ceil(xMin); gx < xMax; gx++) if (gx) belegt.push({ x0: cx(gx) - 8, x1: cx(gx) + 8, y0: cy(0) + 4, y1: cy(0) + 17 });
   for (let gy = Math.ceil(yMin); gy < yMax; gy++) if (gy) belegt.push({ x0: cx(0) - 22, x1: cx(0) - 3, y0: cy(gy) - 6, y1: cy(gy) + 6 });
-  belegt.push(kasten('g: X = (0|1) + t·(2|1)', W - 8, H - 9, 'right'));
+  belegt.push(kasten('g: r = (0|1) + t·(2|1)', W - 8, H - 9, 'right'));
   // Rechtwinkel-Zeichen am Lotfusspunkt freihalten (sonst lag «F» darauf)
   if (atMin) {
     const Fp = [cx(F[0]), cy(F[1])], un = Math.hypot(cx(F[0] + u[0]) - Fp[0], cy(F[1] + u[1]) - Fp[1]),

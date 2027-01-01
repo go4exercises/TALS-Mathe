@@ -30,16 +30,21 @@ MathJax = {
     <h1>Handout — Theorie</h1>
   </header>
 
-
   <h2>1. Parametergleichung</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Gerade</div>
-    <p>\( g:\ \vec{r} = \vec{r}_A + t\,\vec{u} \), \( t \in \mathbb{R} \) — Stützpunkt \(A\),
-    Richtungsvektor \( \vec{u} \neq \vec{0} \); gilt in Ebene und Raum. Aus zwei Punkten:
-    \( \vec{u} = \vec{AB} \). Stützpunkt und Richtung sind nicht eindeutig.</p>
+    <p>\( g:\ \vec{r} = \vec{r}_A + t\,\vec{u} \), \( t \in \mathbb{R} \) — Stützpunkt \(A\) mit Stützvektor \( \vec{r}_A \),
+    Richtungsvektor \( \vec{u} \neq \vec{0} \); gilt in Ebene und Raum. Aus zwei Punkten: \( \vec{u} = \vec{AB} \).</p>
+    <p>Die Gleichung ist nicht eindeutig: Als Stützpunkt geht jeder Punkt der Geraden, als Richtungsvektor jedes
+    Vielfache von \( \vec{u} \) ausser \( \vec{0} \).</p>
   </div>
   <p><strong>Punktprobe:</strong> komponentenweise nach \(t\) auflösen — alle Komponenten müssen
-  <strong>dasselbe</strong> \(t\) liefern.</p>
+  <strong>dasselbe</strong> \(t\) liefern. Ist eine Komponente von \( \vec{u} \) null, muss die Koordinate des Punktes dort
+  mit jener von \(A\) übereinstimmen.</p>
+  <p><strong>Funktionsgleichung</strong> (nur in der Ebene): \(t\) eliminieren gibt \( y = mx + b \) mit
+  \( m = \tfrac{u_2}{u_1} \), falls \( u_1 \neq 0 \). Umgekehrt: Stützpunkt \( (0 \mid b) \), Richtung \( \binom{1}{m} \).</p>
+  <p><strong>Parallele</strong> durch einen Punkt: gleiche Richtung. <strong>Senkrechte</strong> in der Ebene: Komponenten
+  vertauschen und ein Vorzeichen wechseln, aus \( \binom{u_1}{u_2} \) wird \( \binom{-u_2}{u_1} \).</p>
 
   <h2>2. Gegenseitige Lage</h2>
   <table class="ftb-tabelle">
@@ -48,33 +53,39 @@ MathJax = {
       <tr><td class="li">ja</td><td class="li">Stützpunkt auf der anderen Geraden</td><td class="li"><strong>identisch</strong></td></tr>
       <tr><td class="li">ja</td><td class="li">Stützpunkt nicht darauf</td><td class="li"><strong>echt parallel</strong></td></tr>
       <tr><td class="li">nein</td><td class="li">Gleichsetzen lösbar</td><td class="li"><strong>schneidend</strong></td></tr>
-      <tr><td class="li">nein</td><td class="li">Gleichsetzen unlösbar (nur Raum)</td><td class="li"><strong>windschief</strong></td></tr>
+      <tr><td class="li">nein</td><td class="li">Gleichsetzen unlösbar (nur im Raum)</td><td class="li"><strong>windschief</strong></td></tr>
     </tbody>
   </table>
   <p>Beim Gleichsetzen <strong>verschiedene Parameternamen</strong> (\(t\), \(s\)) verwenden!
-  Im Raum: Zwei Komponenten bestimmen \(t\), \(s\) — die dritte testet.</p>
+  Im Raum: Zwei Gleichungen bestimmen \(t\) und \(s\), die dritte ist der Test. Den Schnittpunkt liefert \(t\) in \(g\), die Probe \(s\) in \(h\).</p>
 
   <h2>3. Schnittwinkel</h2>
   \[ \cos\varphi = \frac{|\vec{u} \cdot \vec{v}|}{|\vec{u}|\,|\vec{v}|}, \qquad 0° \leq \varphi \leq 90° \]
-  <p>Der Betrag erzwingt den spitzen Winkel. Senkrecht: \( \vec{u} \cdot \vec{v} = 0 \).</p>
+  <p>Der Schnittwinkel ist höchstens \( 90° \), dafür sorgt der Betrag im Zähler. Senkrecht: \( \vec{u} \cdot \vec{v} = 0 \).</p>
 
   <h2>4. Abstand Punkt–Gerade (Lot)</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Lot-Rezept</div>
-    <p>(1) Laufender Punkt \( F = A + t\,\vec{u} \) · (2) Lotbedingung
-    \( \vec{PF} \cdot \vec{u} = 0 \) → \(t\); (3) Abstand \( d = |\vec{PF}| \).</p>
+    <p>(1) Laufender Punkt \(F\) mit \( \vec{r}_F = \vec{r}_A + t\,\vec{u} \)<br>
+    (2) Lotbedingung \( \vec{PF} \cdot \vec{u} = 0 \), daraus \(t\)<br>
+    (3) \(t\) einsetzen: Lotfusspunkt \(F\), Abstand \( d = |\vec{PF}| \)</p>
+    <p>Punkte von \(g\) mit Abstand \( e \gt d \) von \(P\): Sie liegen auf beiden Seiten \( \sqrt{e^2 - d^2} \) von \(F\) entfernt.
+    Durch \( |\vec{u}| \) geteilt gibt das die Änderung von \(t\).</p>
   </div>
 
   <h2>5. Bewegungen</h2>
   <p>\( \vec{r}(t) = \vec{r}_0 + t\,\vec{v} \) mit \(t\) = Zeit; Tempo \( = |\vec{v}| \).
   <strong>Kollision</strong> braucht gleichen Ort bei <strong>gleichem</strong> \(t\) —
   Bahnschnitt erlaubt \( t \neq s \).</p>
+  <p>Mit der \(z\)-Achse nach oben: Steigwinkel \( \alpha \) aus \( \tan\alpha = \dfrac{|v_3|}{\sqrt{v_1^2 + v_2^2}} \).
+  Umrechnen: \(1\) m/s \(= 3.6\) km/h.</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
     <p>Stützpunkt plus \(t\)-mal Richtung. Lage: erst Richtungen, dann Punkte. Winkel über
     die Richtungsvektoren, Abstand über das Lot — und windschief gibt es nur im Raum.</p>
   </div>
+
 
   <footer class="doc-fuss">
     <span>Mathe begreifbar · Schwerpunkt Geraden</span>
