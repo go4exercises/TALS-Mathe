@@ -185,7 +185,7 @@ MathJax = {
 
 /* Live-Lösungs-Anzeige */
 .lsg-live { background:var(--blau-hell); border:1.5px solid var(--blau-rand); border-radius:9px; padding:10px 14px; margin:8px 0; }
-.lsg-live .ll-label { font-family:var(--mono); font-size:0.6rem; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--blau); margin-bottom:5px; }
+.lsg-live .ll-label { font-family:var(--mono); font-size:0.72rem; font-weight:700; color:var(--blau); margin-bottom:5px; }
 .lsg-live .ll-val { font-family:var(--mono); font-size:0.95rem; color:var(--tinte); font-weight:700; line-height:1.5; }
 
 /* Hero-SVG */
@@ -235,11 +235,12 @@ MathJax = {
   <summary>🎯 Lernziele — das kann ich nach dieser Seite</summary>
   <div class="lz-body">
     <ul>
-      <li>Ich kann die drei Grundgleichungen \(\sin x = c\), \(\cos x = c\), \(\tan x = c\) erkennen und lösen.</li>
-      <li>Ich kann die Lösungen am Einheitskreis und an der Funktionskurve veranschaulichen.</li>
-      <li>Ich kann zur ersten Taschenrechner-Lösung die zweite Lösung im Intervall \([0°; 360°[\) bestimmen.</li>
-      <li>Ich kann Spezialfälle (\(c = 0, \pm 1, \pm 0.5\)) ohne Taschenrechner lösen.</li>
-      <li>Ich kann die vollständige Lösungsmenge mit Periodizität (\(+ k \cdot 360°\)) korrekt notieren.</li>
+      <li>Ich kann bei \(\sin(\varphi) = c\), \(\cos(\varphi) = c\) und \(\tan(\varphi) = c\) entscheiden, wie viele Lösungen es im Intervall \([0°;\, 360°[\) gibt.</li>
+      <li>Ich kann die Lösungen am Einheitskreis und an der Funktionskurve einzeichnen und ihre Lage begründen.</li>
+      <li>Ich kann mit der Arkusfunktion den Hauptwert berechnen und daraus alle Lösungen im verlangten Intervall bestimmen.</li>
+      <li>Ich kann Gleichungen mit Standardwerten (\(0, \pm\tfrac{1}{2}, \pm\tfrac{\sqrt{2}}{2}, \pm\tfrac{\sqrt{3}}{2}, \pm 1\)) ohne Taschenrechner lösen.</li>
+      <li>Ich kann die vollständige Lösungsmenge mit der Periode angeben, in Grad und im Bogenmass.</li>
+      <li>Ich kann eine Gleichung oder eine Anwendung auf Grundgleichungen zurückführen und diese lösen.</li>
     </ul>
   </div>
 </details>
@@ -310,7 +311,7 @@ MathJax = {
           </div>
 
           <div class="erklaerung" id="erkl-rad">
-            Die Höhe der Gondel folgt einer Sinus-Kurve. Bei jeder vollen Umdrehung (240 s) erreicht sie zweimal die Mittelpunkts-Höhe 22 m.
+            Die Höhe der Gondel folgt einer Kurve mit der Form der Sinus-Kurve. Bei jeder vollen Umdrehung (240 s) erreicht sie zweimal die Mittelpunkts-Höhe 22 m.
           </div>
         </div>
       </div>
@@ -318,7 +319,7 @@ MathJax = {
   </div>
 </div>
 
-<p>Die Höhe folgt einer Sinus-Kurve. Die Frage «wann ist die Gondel auf Höhe \(h\)?» ist also: «Wann ist <span style="white-space:nowrap">\(\sin(\)irgendetwas\() = \)irgendein Wert?»</span> — eine <strong>trigonometrische Gleichung</strong>. In diesem Kapitel lernst du, <em>alle</em> Lösungen solcher Gleichungen zu finden.</p>
+<p>Mit dem Drehwinkel \(\varphi\) ab dem tiefsten Punkt ist die Höhe \(h = 22 - 20 \cdot \cos(\varphi)\) in Metern. Die Frage «Bei welchem Drehwinkel ist die Gondel auf einer bestimmten Höhe?» heisst also: «Für welche \(\varphi\) hat \(\cos(\varphi)\) einen bestimmten Wert?» Das ist eine <strong>trigonometrische Gleichung</strong>. In diesem Kapitel lernst du, <em>alle</em> Lösungen solcher Gleichungen zu finden.</p>
 
 <!-- ══ 3. DEFINITION & GRUNDGLEICHUNG ══ -->
 <h2 id="grundgleichung">Die drei Grundgleichungen</h2>
@@ -351,7 +352,21 @@ MathJax = {
 
 <div class="widget">
   <div class="widget-header">
-    <h3>Gleichung am Einheitskreis <a class="quer" href="g5-4-einheitskreis.html">↩ 5.4</a></h3>
+    <div class="widget-titelzeile">
+      <h3>Gleichung am Einheitskreis <a class="quer" href="g5-4-einheitskreis.html">↩ 5.4</a></h3>
+      <div class="anim-hinweis links">
+        <span class="ah-trigger" tabindex="0">👁 Worauf achten?</span>
+        <div class="ah-pop"><span class="ah-titel">Worauf achten?</span>
+          <div class="ah-text">Welche Lage hat die gestrichelte Gerade bei \(\sin\), bei \(\cos\) und bei \(\tan\)? Schiebe \(c\) über \(1\) hinaus: Bei welcher Funktion gibt es weiterhin Lösungen?</div>
+        </div>
+      </div>
+      <div class="anim-hinweis rechts">
+        <span class="ah-trigger" tabindex="0">💡 Erkenntnis</span>
+        <div class="ah-pop"><span class="ah-titel">Erkenntnis</span>
+          <div class="ah-text">Bei \(\sin\) ist die Gerade horizontal, bei \(\cos\) vertikal. Beide treffen den Kreis nur für \(-1 \leq c \leq 1\). Bei \(\tan\) geht die Gerade durch den Mittelpunkt und trifft den Kreis immer in zwei Punkten, die \(180°\) auseinander liegen.</div>
+        </div>
+      </div>
+    </div>
     <p>Schiebe den Wert \(c\) und beobachte, welche Punkte am Einheitskreis die Gleichung erfüllen. Bei \(\tan\) schneidet die Gerade die Tangente \(x = 1\) im Punkt \(S(1 \mid c)\) — wie in 5.4 ist die \(y\)-Koordinate von \(S\) der Tangenswert.</p>
   </div>
   <div class="widget-body">
@@ -389,9 +404,9 @@ MathJax = {
       <line id="gl-rad2" x1="240" y1="210" x2="0" y2="0" stroke="#2d9d5e" stroke-width="2.5"/>
       <!-- Lösungspunkte -->
       <circle id="gl-P1" cx="0" cy="0" r="6" fill="#2d9d5e"/>
-      <text id="gl-P1-lbl" x="0" y="0" fill="#2d9d5e" font-family="monospace" font-size="11" font-weight="700">P₁</text>
+      <text id="gl-P1-lbl" x="0" y="0" fill="#1f6b3a" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P₁</text>
       <circle id="gl-P2" cx="0" cy="0" r="6" fill="#2d9d5e"/>
-      <text id="gl-P2-lbl" x="0" y="0" fill="#2d9d5e" font-family="monospace" font-size="11" font-weight="700">P₂</text>
+      <text id="gl-P2-lbl" x="0" y="0" fill="#1f6b3a" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">P₂</text>
       <!-- Achsenzahlen obenauf (Halo über Niveaulinie und Radien), in den Lücken zwischen Kreis und Achsen -->
       <text id="gl-tick1" x="366" y="228" font-family="monospace" font-size="11" text-anchor="end" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1</text>
       <text id="gl-tickm1" x="88" y="228" font-family="monospace" font-size="11" text-anchor="end" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">−1</text>
@@ -401,7 +416,7 @@ MathJax = {
       <text id="gl-S-lbl" x="0" y="0" fill="#1a1a1a" font-family="monospace" font-size="11" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke" opacity="0">S</text>
     </svg>
     <div class="lsg-live">
-      <div class="ll-label" id="gl-lbl">Hauptlösungen im Bereich 0° ≤ φ &lt; 360°</div>
+      <div class="ll-label" id="gl-lbl">Lösungen im Bereich 0° ≤ φ &lt; 360°</div>
       <div class="ll-val" id="gl-val">φ₁ = 30°;  φ₂ = 150°</div>
     </div>
     <div class="formel-live">
@@ -422,7 +437,7 @@ MathJax = {
 
 <h2 id="schemata">Lösungsschemata für die drei Typen</h2>
 
-<p>Für jeden der drei Grundtypen gibt es ein festes Vorgehen. Die <strong>Hauptlösung</strong> liefert der Taschenrechner über die Arkusfunktion; die <strong>zweite Lösung</strong> folgt aus den Symmetrien des Einheitskreises (5.4); alle <strong>weiteren Lösungen</strong> entstehen durch Periodizität.</p>
+<p>Für jeden der drei Grundtypen gibt es ein festes Vorgehen. Die <strong>Hauptlösung</strong> (auch Hauptwert) liefert der Taschenrechner über die Arkusfunktion; die <strong>zweite Lösung</strong> folgt aus den Symmetrien des Einheitskreises (5.4); alle <strong>weiteren Lösungen</strong> entstehen durch Periodizität.</p>
 
 <div class="schema-grid">
 
@@ -435,7 +450,7 @@ MathJax = {
       <div class="schema-formel">\(\varphi_2 = 180° - \varphi_1\)</div>
       <strong>Schritt 3:</strong> Periodizität (\(360°\))
       <div class="schema-formel">\(\varphi = \varphi_1 + k \cdot 360°\)<br>\(\varphi = \varphi_2 + k \cdot 360°\)</div>
-      <p style="font-size:0.8rem;color:var(--tinte-2);font-style:italic;margin-top:6px">Lösbar nur, wenn \(-1 \leq c \leq 1\). Sonst leer.</p>
+      <p style="font-size:0.8rem;color:var(--tinte-2);font-style:italic;margin-top:6px">Lösbar nur, wenn \(-1 \leq c \leq 1\). Sonst leer. <strong>Hinweis:</strong> Für \(c &lt; 0\) ist \(\varphi_1\) negativ und liegt nicht im Intervall \([0°;\,360°[\). Die Lösungen dort sind \(\varphi_1 + 360°\) und \(180° - \varphi_1\), etwa bei \(\sin(\varphi) = -\tfrac{1}{2}\): \(-30° + 360° = 330°\) und \(180° - (-30°) = 210°\).</p>
     </div>
   </div>
 
@@ -473,7 +488,7 @@ MathJax = {
     <li>\(\arccos\): liefert \(\varphi \in [0°;\, 180°]\) — also nur Quadrant I oder II</li>
     <li>\(\arctan\): liefert \(\varphi \in \,]{-90°};\, 90°[\) — also nur Quadrant I oder IV</li>
   </ul>
-  <p>Die <strong>zweite Lösung</strong> in einem anderen Quadranten musst du immer manuell bestimmen — verlass dich niemals allein auf den Taschenrechner!</p>
+  <p>Die <strong>zweite Lösung</strong> zeigt der Taschenrechner nie an. Du bestimmst sie selbst am Einheitskreis.</p>
 </div>
 <div class="block block-tipp" style="margin-top:10px">
   <div class="block-titel">🛠 Werkzeug: Einheitskreistrainer</div>
@@ -543,19 +558,6 @@ MathJax = {
         <line x1="36" y1="212" x2="44" y2="212" stroke="#1a1a1a"/><text x="32" y="216">−2</text>
         <line x1="36" y1="248" x2="44" y2="248" stroke="#1a1a1a"/><text x="32" y="252">−3</text>
       </g>
-      <!-- φ-Achs-Markierungen: 0°, 90°, 180°, ..., 720° (Schritte 90°) -->
-      <!-- Skala: 0° bei x=40, 720° bei x=580. Also 1° = 0.75/180 = 540/720 px -->
-      <g font-family="monospace" font-size="10" text-anchor="middle">
-        <line x1="40" y1="136" x2="40" y2="144" stroke="#1a1a1a"/><text x="40" y="158">0°</text>
-        <line x1="107.5" y1="136" x2="107.5" y2="144" stroke="#1a1a1a"/><text x="107.5" y="158">90°</text>
-        <line x1="175" y1="136" x2="175" y2="144" stroke="#1a1a1a"/><text x="175" y="158">180°</text>
-        <line x1="242.5" y1="136" x2="242.5" y2="144" stroke="#1a1a1a"/><text x="242.5" y="158">270°</text>
-        <line x1="310" y1="136" x2="310" y2="144" stroke="#1a1a1a"/><text x="310" y="158">360°</text>
-        <line x1="377.5" y1="136" x2="377.5" y2="144" stroke="#1a1a1a"/><text x="377.5" y="158">450°</text>
-        <line x1="445" y1="136" x2="445" y2="144" stroke="#1a1a1a"/><text x="445" y="158">540°</text>
-        <line x1="512.5" y1="136" x2="512.5" y2="144" stroke="#1a1a1a"/><text x="512.5" y="158">630°</text>
-        <line x1="580" y1="136" x2="580" y2="144" stroke="#1a1a1a"/><text x="580" y="158">720°</text>
-      </g>
       <!-- tan: Polstellen-Asymptoten bei 90° + k·180° -->
       <g id="kr-asym" display="none" stroke="#8a8a8a" stroke-width="1.2" stroke-dasharray="4 4">
         <line x1="107.5" y1="20" x2="107.5" y2="260"/>
@@ -568,6 +570,19 @@ MathJax = {
       <!-- Niveaulinie y=c -->
       <line id="kr-niv" x1="40" y1="100" x2="580" y2="100" stroke="#c8412c" stroke-width="1.5" stroke-dasharray="5 4"/>
       <text id="kr-niv-lbl" x="600" y="104" fill="#c8412c" font-family="monospace" font-size="11" font-weight="700">y = 0.5</text>
+      <!-- φ-Achs-Markierungen: 0°, 90°, 180°, ..., 720° (Schritte 90°) -->
+      <!-- Skala: 0° bei x=40, 720° bei x=580. Also 1° = 540/720 px. Nach der Kurve gezeichnet, damit sie die Zahlen nicht kreuzt -->
+      <g id="kr-x" font-family="monospace" font-size="10" text-anchor="middle">
+        <line x1="40" y1="136" x2="40" y2="144" stroke="#1a1a1a"/><text x="40" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">0°</text>
+        <line x1="107.5" y1="136" x2="107.5" y2="144" stroke="#1a1a1a"/><text x="107.5" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">90°</text>
+        <line x1="175" y1="136" x2="175" y2="144" stroke="#1a1a1a"/><text x="175" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">180°</text>
+        <line x1="242.5" y1="136" x2="242.5" y2="144" stroke="#1a1a1a"/><text x="242.5" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">270°</text>
+        <line x1="310" y1="136" x2="310" y2="144" stroke="#1a1a1a"/><text x="310" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">360°</text>
+        <line x1="377.5" y1="136" x2="377.5" y2="144" stroke="#1a1a1a"/><text x="377.5" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">450°</text>
+        <line x1="445" y1="136" x2="445" y2="144" stroke="#1a1a1a"/><text x="445" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">540°</text>
+        <line x1="512.5" y1="136" x2="512.5" y2="144" stroke="#1a1a1a"/><text x="512.5" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">630°</text>
+        <line x1="580" y1="136" x2="580" y2="144" stroke="#1a1a1a"/><text x="580" y="158" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">720°</text>
+      </g>
       <!-- Schnittpunkte (gefüllt mit JS) -->
       <g id="kr-points"></g>
     </svg>
@@ -619,7 +634,7 @@ MathJax = {
     <canvas id="cv-kk" width="640" height="300" style="width:100%;max-width:640px;height:auto;display:block;margin:0 auto"></canvas>
     <div class="lsg-live">
       <div class="ll-label" id="kk-lbl">Lösungen im Bereich 0° ≤ φ &lt; 360°</div>
-      <div class="ll-val" id="kk-val">φ₁ = 30°;  φ₂ = 150°  (= 180° − φ₁)</div>
+      <div class="ll-val" id="kk-val">φ₁ = 30.0°;  φ₂ = 150.0°</div>
     </div>
   </div>
 </div>
@@ -631,10 +646,10 @@ MathJax = {
   </div>
   <div class="widget-body">
     <div class="lt-kopf"><span id="lt-nr">Aufgabe 1 von 9</span><span class="lt-score" id="lt-score">0 richtig</span></div>
-    <div class="lt-frage" id="lt-frage">Gleichung: sin φ = 0.5;  Rechner: φ₁ = 30°</div>
+    <div class="lt-frage" id="lt-frage">Gleichung: sin φ = 0.5;  Rechner: arcsin(0.5) = 30°</div>
     <div class="lt-eingabe">
       <label for="lt-in">φ₂ =</label>
-      <input id="lt-in" type="text" inputmode="decimal" placeholder="z.B. 150" autocomplete="off">
+      <input id="lt-in" type="text" inputmode="decimal" placeholder="z.B. 123.4" autocomplete="off">
       <span class="lt-einheit">°</span>
       <button class="tab-btn" type="button" id="lt-pruef">Prüfen</button>
       <button class="tab-btn" type="button" id="lt-next" disabled>▶ Nächste</button>
@@ -697,13 +712,14 @@ MathJax = {
 <div class="block block-def">
   <div class="block-titel">📘 Drei typische Aufgabenstellungen</div>
   <ol style="margin-left:1.2em;line-height:1.7">
-    <li><strong>„Bestimme alle Lösungen":</strong> allgemeine Lösung mit \(k \in \mathbb{Z}\) angeben:
+    <li><strong>«Bestimme alle Lösungen»:</strong> allgemeine Lösung mit \(k \in \mathbb{Z}\) angeben, bei \(\sin\) und \(\cos\):
       \[ \varphi = \varphi_1 + k \cdot 360° \quad \text{oder} \quad \varphi = \varphi_2 + k \cdot 360°,\ k \in \mathbb{Z} \]
+      Beim Tangens genügt \(\varphi = \varphi_1 + k \cdot 180°\).
     </li>
-    <li><strong>„Bestimme alle Lösungen im Bereich \([0°; 360°[\)":</strong> nur die Hauptlösung und die zweite Lösung im Periodenintervall:
+    <li><strong>«Bestimme alle Lösungen im Bereich \([0°; 360°[\)»:</strong> nur Winkel aus diesem Intervall. Ist der Hauptwert negativ, zuerst die Periode addieren. Meistens sind es zwei Lösungen:
       \[ \mathbb{L} = \{\varphi_1;\ \varphi_2\} \]
     </li>
-    <li><strong>„Bestimme alle Lösungen im Bereich \([0°; 720°[\)":</strong> Periodizität anwenden — Hauptlösungen plus jeweils \(+360°\):
+    <li><strong>«Bestimme alle Lösungen im Bereich \([0°; 720°[\)»:</strong> die Lösungen aus \([0°; 360°[\) und jede davon plus \(360°\):
       \[ \mathbb{L} = \{\varphi_1;\ \varphi_2;\ \varphi_1 + 360°;\ \varphi_2 + 360°\} \]
     </li>
   </ol>
@@ -714,10 +730,22 @@ MathJax = {
   <p>Lösungen werden konventionell <strong>aufsteigend sortiert</strong> in der Lösungsmenge angegeben. Beispiel: \(\{30°;\ 150°\}\), nicht \(\{150°;\ 30°\}\).</p>
 </div>
 
+<div class="block block-def">
+  <div class="block-titel">📘 Lösungen im Bogenmass</div>
+  <p>Ist das Intervall im Bogenmass gegeben, etwa \([0;\, 2\pi[\), stehen auch die Lösungen im Bogenmass. Das Vorgehen bleibt gleich, mit \(\pi\) statt \(180°\) und \(2\pi\) statt \(360°\):</p>
+  <ul style="margin-left:1.2em;line-height:1.7">
+    <li>\(\sin(x) = c\): zweite Lösung \(x_2 = \pi - x_1\)</li>
+    <li>\(\cos(x) = c\): zweite Lösung \(x_2 = 2\pi - x_1\)</li>
+    <li>\(\tan(x) = c\): zweite Lösung \(x_2 = x_1 + \pi\)</li>
+  </ul>
+  <p><strong>Ohne Rechner:</strong> \(\cos(x) = -\tfrac{\sqrt{2}}{2}\) hat in \([0;\, 2\pi[\) die Lösungen \(x_1 = \tfrac{3\pi}{4}\) und \(x_2 = 2\pi - \tfrac{3\pi}{4} = \tfrac{5\pi}{4}\).</p>
+  <p><strong>Mit Rechner:</strong> Stelle ihn zuerst auf RAD. \(\sin(x) = 0.8\) gibt \(x_1 = \arcsin(0.8) \approx 0.927\) und \(x_2 = \pi - 0.927 \approx 2.214\).</p>
+</div>
+
 <!-- ══ 9. AUFGABEN ══ -->
 <div class="block block-fehler">
   <div class="block-titel">⚠ Häufiger Fehler — nur eine Lösung im Hauptintervall</div>
-  <p>Die Gleichung \(\sin(\varphi) = 0.5\) hat im Hauptintervall \([0°; 360°[\) <strong>zwei</strong> Lösungen: \(\varphi_1 = 30°\) (Taschenrechner-Wert \(\arcsin(0.5)\)) und \(\varphi_2 = 180° - 30° = 150°\) (Symmetrie der Sinuskurve). Wer nur den Taschenrechner-Wert nimmt, übersieht die zweite. Analog hat \(\cos(\varphi) = c\) im selben Intervall zwei Lösungen \(\varphi\) und \(360° - \varphi\) (jeweils für \(-1 < c < 1\); bei \(c = \pm 1\) gibt es nur eine), \(\tan(\varphi) = c\) hat zwei Lösungen: für \(c \geq 0\) den Taschenrechner-Wert \(\varphi_1\) und \(\varphi_1 + 180°\), für \(c &lt; 0\) (negativer Hauptwert) \(\varphi_1 + 180°\) und \(\varphi_1 + 360°\) — bei \(\tan(\varphi) = -1\) also \(135°\) und \(315°\).</p>
+  <p>Die Gleichung \(\sin(\varphi) = 0.5\) hat im Hauptintervall \([0°; 360°[\) <strong>zwei</strong> Lösungen: \(\varphi_1 = 30°\) (Taschenrechner-Wert \(\arcsin(0.5)\)) und \(\varphi_2 = 180° - 30° = 150°\) (Symmetrie der Sinuskurve). Wer nur den Taschenrechner-Wert nimmt, übersieht die zweite. Analog hat \(\cos(\varphi) = c\) im selben Intervall zwei Lösungen \(\varphi\) und \(360° - \varphi\) (jeweils für \(-1 < c < 1\); bei \(c = \pm 1\) gibt es nur eine). Auch \(\tan(\varphi) = c\) hat zwei Lösungen: für \(c \geq 0\) den Taschenrechner-Wert \(\varphi_1\) und \(\varphi_1 + 180°\), für \(c &lt; 0\) (negativer Hauptwert) \(\varphi_1 + 180°\) und \(\varphi_1 + 360°\) — bei \(\tan(\varphi) = -1\) also \(135°\) und \(315°\).</p>
 </div>
 
 <details class="minicheck">
@@ -771,6 +799,40 @@ MathJax = {
   <p>Wer in Beispiel 2 beide Seiten durch \(\cos(\varphi)\) teilt, verliert \(90°\) und \(270°\), denn dort ist \(\cos(\varphi) = 0\). Teile nie durch einen Ausdruck, der null sein kann, sondern klammere ihn aus. Wer in Beispiel 5 nur eine Umdrehung für \(z\) anschaut, verliert \(185°\) und \(245°\).</p>
 </div>
 
+<div class="block block-bsp">
+  <div class="block-titel">🟢 Beispiel — wenn Umformen nicht hilft: grafisch lösen</div>
+  <p>Steht \(x\) einmal in der Winkelfunktion und einmal ausserhalb, lässt sich die Gleichung nicht auflösen. Zeichne dann beide Seiten als Kurven, zum Beispiel mit GeoGebra, und lies die \(x\)-Koordinaten der Schnittpunkte ab. Der Rechner muss dabei im Bogenmass (RAD) arbeiten.</p>
+  <p>Löse \(\sin(x) = \dfrac{1}{x}\) für \(0 &lt; x &lt; 2\pi\).</p>
+  <svg viewBox="0 0 520 205" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;height:auto;display:block;margin:8px auto" role="img" aria-label="Sinuskurve und Kurve y = 1/x mit zwei Schnittpunkten bei x rund 1.11 und 2.77">
+    <line x1="30" y1="110" x2="502" y2="110" stroke="#1a1a1a" stroke-width="1.2"/>
+    <line x1="44" y1="195" x2="44" y2="12" stroke="#1a1a1a" stroke-width="1.2"/>
+    <line x1="114" y1="106" x2="114" y2="114" stroke="#1a1a1a"/>
+    <line x1="184" y1="106" x2="184" y2="114" stroke="#1a1a1a"/>
+    <line x1="254" y1="106" x2="254" y2="114" stroke="#1a1a1a"/>
+    <line x1="324" y1="106" x2="324" y2="114" stroke="#1a1a1a"/>
+    <line x1="394" y1="106" x2="394" y2="114" stroke="#1a1a1a"/>
+    <line x1="464" y1="106" x2="464" y2="114" stroke="#1a1a1a"/>
+    <line x1="40" y1="40" x2="48" y2="40" stroke="#1a1a1a"/><text x="36" y="44" font-family="monospace" font-size="13" text-anchor="end">1</text>
+    <line x1="40" y1="180" x2="48" y2="180" stroke="#1a1a1a"/><text x="36" y="184" font-family="monospace" font-size="13" text-anchor="end">−1</text>
+    <path d="M 44.0 110.0 L 48.9 105.1 L 53.8 100.3 L 58.7 95.4 L 63.5 90.7 L 68.4 86.1 L 73.3 81.5 L 78.2 77.1 L 83.1 72.9 L 88.0 68.9 L 92.9 65.0 L 97.8 61.4 L 102.6 58.0 L 107.5 54.8 L 112.4 52.0 L 117.3 49.4 L 122.2 47.1 L 127.1 45.1 L 132.0 43.4 L 136.9 42.1 L 141.7 41.1 L 146.6 40.4 L 151.5 40.0 L 156.4 40.0 L 161.3 40.4 L 166.2 41.1 L 171.1 42.1 L 175.9 43.4 L 180.8 45.1 L 185.7 47.1 L 190.6 49.4 L 195.5 52.0 L 200.4 54.8 L 205.3 58.0 L 210.2 61.4 L 215.0 65.0 L 219.9 68.9 L 224.8 72.9 L 229.7 77.1 L 234.6 81.5 L 239.5 86.1 L 244.4 90.7 L 249.3 95.4 L 254.1 100.3 L 259.0 105.1 L 263.9 110.0 L 268.8 114.9 L 273.7 119.7 L 278.6 124.6 L 283.5 129.3 L 288.3 133.9 L 293.2 138.5 L 298.1 142.9 L 303.0 147.1 L 307.9 151.1 L 312.8 155.0 L 317.7 158.6 L 322.6 162.0 L 327.4 165.2 L 332.3 168.0 L 337.2 170.6 L 342.1 172.9 L 347.0 174.9 L 351.9 176.6 L 356.8 177.9 L 361.6 178.9 L 366.5 179.6 L 371.4 180.0 L 376.3 180.0 L 381.2 179.6 L 386.1 178.9 L 391.0 177.9 L 395.9 176.6 L 400.7 174.9 L 405.6 172.9 L 410.5 170.6 L 415.4 168.0 L 420.3 165.2 L 425.2 162.0 L 430.1 158.6 L 435.0 155.0 L 439.8 151.1 L 444.7 147.1 L 449.6 142.9 L 454.5 138.5 L 459.4 133.9 L 464.3 129.3 L 469.2 124.6 L 474.0 119.7 L 478.9 114.9 L 483.8 110.0" fill="none" stroke="#1a4f8a" stroke-width="2"/>
+    <path d="M 94.4 12.8 L 98.8 20.6 L 103.2 27.3 L 107.7 33.0 L 112.1 38.0 L 116.5 42.4 L 120.9 46.3 L 125.3 49.7 L 129.7 52.9 L 134.2 55.7 L 138.6 58.2 L 143.0 60.5 L 147.4 62.6 L 151.8 64.6 L 156.2 66.3 L 160.7 68.0 L 165.1 69.5 L 169.5 71.0 L 173.9 72.3 L 178.3 73.5 L 182.8 74.7 L 187.2 75.8 L 191.6 76.8 L 196.0 77.8 L 200.4 78.7 L 204.8 79.5 L 209.3 80.4 L 213.7 81.1 L 218.1 81.9 L 222.5 82.6 L 226.9 83.2 L 231.4 83.8 L 235.8 84.4 L 240.2 85.0 L 244.6 85.6 L 249.0 86.1 L 253.4 86.6 L 257.9 87.1 L 262.3 87.6 L 266.7 88.0 L 271.1 88.4 L 275.5 88.8 L 279.9 89.2 L 284.4 89.6 L 288.8 90.0 L 293.2 90.3 L 297.6 90.7 L 302.0 91.0 L 306.5 91.3 L 310.9 91.6 L 315.3 91.9 L 319.7 92.2 L 324.1 92.5 L 328.5 92.8 L 333.0 93.0 L 337.4 93.3 L 341.8 93.5 L 346.2 93.8 L 350.6 94.0 L 355.0 94.2 L 359.5 94.5 L 363.9 94.7 L 368.3 94.9 L 372.7 95.1 L 377.1 95.3 L 381.6 95.5 L 386.0 95.7 L 390.4 95.9 L 394.8 96.0 L 399.2 96.2 L 403.6 96.4 L 408.1 96.5 L 412.5 96.7 L 416.9 96.9 L 421.3 97.0 L 425.7 97.2 L 430.2 97.3 L 434.6 97.5 L 439.0 97.6 L 443.4 97.7 L 447.8 97.9 L 452.2 98.0 L 456.7 98.1 L 461.1 98.3 L 465.5 98.4 L 469.9 98.5 L 474.3 98.6 L 478.7 98.7 L 483.2 98.8 L 487.6 99.0 L 492.0 99.1" fill="none" stroke="#b85c00" stroke-width="2"/>
+    <text x="114" y="128" font-family="monospace" font-size="13" text-anchor="middle" stroke="#d8f0e2" stroke-width="4" paint-order="stroke">1</text>
+    <text x="184" y="128" font-family="monospace" font-size="13" text-anchor="middle" stroke="#d8f0e2" stroke-width="4" paint-order="stroke">2</text>
+    <text x="254" y="128" font-family="monospace" font-size="13" text-anchor="middle" stroke="#d8f0e2" stroke-width="4" paint-order="stroke">3</text>
+    <text x="324" y="128" font-family="monospace" font-size="13" text-anchor="middle" stroke="#d8f0e2" stroke-width="4" paint-order="stroke">4</text>
+    <text x="394" y="128" font-family="monospace" font-size="13" text-anchor="middle" stroke="#d8f0e2" stroke-width="4" paint-order="stroke">5</text>
+    <text x="464" y="128" font-family="monospace" font-size="13" text-anchor="middle" stroke="#d8f0e2" stroke-width="4" paint-order="stroke">6</text>
+    <line x1="122.0" y1="47.2" x2="122.0" y2="110" stroke="#1f6b3a" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="122.0" cy="47.2" r="5" fill="#1f6b3a"/>
+    <line x1="238.1" y1="84.8" x2="238.1" y2="110" stroke="#1f6b3a" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="238.1" cy="84.8" r="5" fill="#1f6b3a"/>
+    <text x="306.5" y="167.4" font-family="monospace" font-size="13" fill="#1a4f8a" font-weight="700" text-anchor="end">y = sin(x)</text>
+    <text x="345.0" y="84.8" font-family="monospace" font-size="13" fill="#b85c00" font-weight="700">y = 1/x</text>
+    <text x="506" y="104" font-family="monospace" font-size="13" font-style="italic">x</text><text x="52" y="18" font-family="monospace" font-size="13" font-style="italic">y</text>
+  </svg>
+  <p>Die Kurven schneiden sich im Intervall zweimal, also gibt es zwei Lösungen:</p>
+  \[ x_1 \approx 1.11 \qquad x_2 \approx 2.77 \]
+  <p>Probe: \(\sin(1.11) \approx 0.90\) und \(\tfrac{1}{1.11} \approx 0.90\) ✓</p>
+</div>
+
 <h2 id="aufgaben">Aufgaben</h2>
 
 <div class="block block-aufg">
@@ -784,6 +846,9 @@ MathJax = {
     <li>\(\sin(\varphi) = -\tfrac{\sqrt{2}}{2}\)</li>
     <li>\(\cos(\varphi) = 0\)</li>
     <li>\(\tan(\varphi) = 0\)</li>
+    <li>\(\sin(\varphi) = \sin(52°)\)</li>
+    <li>\(\cos(\varphi) = \cos(200°)\)</li>
+    <li>\(\tan(\varphi) = \tan(110°)\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l1')">Lösung zeigen ↓</button>
   <div id="l1" class="loesung-body">
@@ -796,6 +861,9 @@ MathJax = {
     <li>\(\arcsin\left(-\tfrac{\sqrt{2}}{2}\right) = -45°\). Im Bereich: Q III: \(\varphi_1 = 180° + 45° = 225°\); Q IV: \(\varphi_2 = 360° - 45° = 315°\). \(\mathbb{L} = \{225°;\ 315°\}\).</li>
     <li>\(\mathbb{L} = \{90°;\ 270°\}\) (cos = 0 auf der \(y\)-Achse).</li>
     <li>\(\mathbb{L} = \{0°;\ 180°\}\) (sin = 0 auf der \(x\)-Achse, Tangens auch).</li>
+    <li>\(52°\) ist selbst eine Lösung. Gleiche Höhe am Einheitskreis: \(180° - 52° = 128°\). \(\mathbb{L} = \{52°;\ 128°\}\).</li>
+    <li>\(200°\) ist selbst eine Lösung. Gleiche \(x\)-Koordinate: \(360° - 200° = 160°\). \(\mathbb{L} = \{160°;\ 200°\}\).</li>
+    <li>\(110°\) ist selbst eine Lösung. Periode \(180°\): \(110° + 180° = 290°\). \(\mathbb{L} = \{110°;\ 290°\}\).</li>
     </ol>
   </div>
     </div>
@@ -828,14 +896,16 @@ MathJax = {
 </div>
 
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Allgemeine Lösungsmenge</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A3</span><span class="aufg-titel-text">Allgemeine Lösungsmenge und mehrere Perioden</span></div>
 
-  <p>Gib die <em>allgemeine</em> Lösungsmenge an (mit \(k \in \mathbb{Z}\)).</p>
+  <p>Gib bei (1) bis (4) die <em>allgemeine</em> Lösungsmenge an (mit \(k \in \mathbb{Z}\)), bei (5) und (6) alle Lösungen im Bereich \([0°; 720°[\).</p>
   <ol class="aufg-liste">
     <li>\(\sin(\varphi) = 1\)</li>
     <li>\(\cos(\varphi) = -1\)</li>
     <li>\(\tan(\varphi) = -1\)</li>
     <li>\(\sin(\varphi) = \tfrac{1}{2}\)</li>
+    <li>\(\cos(\varphi) = \tfrac{\sqrt{2}}{2}\)</li>
+    <li>\(\tan(\varphi) = 1\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l3')">Lösung zeigen ↓</button>
   <div id="l3" class="loesung-body">
@@ -846,6 +916,8 @@ MathJax = {
     <li>Nur eine Lösung pro Periode (Minimum von cos): \(\varphi = 180° + k \cdot 360°\).</li>
     <li>Q II: \(\varphi_1 = 135°\); Periode \(180°\): \(\varphi = 135° + k \cdot 180°\).</li>
     <li>Q I: \(\varphi_1 = 30°\); Q II: \(\varphi_2 = 150°\). \(\varphi = 30° + k \cdot 360°\) oder \(\varphi = 150° + k \cdot 360°\).</li>
+    <li>In \([0°; 360°[\): \(45°\) und \(315°\). Je plus \(360°\): \(405°\) und \(675°\). \(\mathbb{L} = \{45°;\ 315°;\ 405°;\ 675°\}\).</li>
+    <li>\(\varphi = 45° + k \cdot 180°\) mit \(k \in \{0;\,1;\,2;\,3\}\). \(\mathbb{L} = \{45°;\ 225°;\ 405°;\ 585°\}\).</li>
     </ol>
   </div>
     </div>
@@ -861,6 +933,7 @@ MathJax = {
     <li>\(\cos(\varphi) = -1.2\)</li>
     <li>\(\tan(\varphi) = 1000\)</li>
     <li>\(\sin(\varphi) = -1\)</li>
+    <li>\(4\cos(\varphi) + 5 = 0\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l4')">Lösung zeigen ↓</button>
   <div id="l4" class="loesung-body">
@@ -871,6 +944,7 @@ MathJax = {
     <li>Keine Lösung: \(\cos(\varphi) \in [-1; 1]\), aber \(-1.2 < -1\). \(\mathbb{L} = \{\,\}\).</li>
     <li>Lösung existiert (Tangens ist unbeschränkt): \(\varphi_1 = \arctan(1000) \approx 89.94°\); \(\varphi_2 \approx 269.94°\). \(\mathbb{L} = \{89.94°;\ 269.94°\}\) (gerundet).</li>
     <li>Genau eine Lösung im Bereich: \(\mathbb{L} = \{270°\}\).</li>
+    <li>Keine Lösung: \(\cos(\varphi) = -\tfrac{5}{4}\), aber \(-\tfrac{5}{4} &lt; -1\). \(\mathbb{L} = \{\,\}\).</li>
     </ol>
   </div>
     </div>
@@ -878,22 +952,28 @@ MathJax = {
 </div>
 
 <div class="block block-aufg">
-  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Mehrere Perioden: Bereich \([0°; 720°[\)</span></div>
+  <div class="block-titel">🟠 <span class="aufg-nr-tag">A5</span><span class="aufg-titel-text">Zuerst umformen</span></div>
 
-  <p>Bestimme alle Lösungen im erweiterten Bereich \([0°; 720°[\).</p>
+  <p>Bestimme bei (1) bis (5) alle Lösungen im Bereich \(0° \leq \varphi < 360°\), bei (6) im Bogenmass. Runde wo nötig auf eine Dezimale.</p>
   <ol class="aufg-liste">
-    <li>\(\sin(\varphi) = \tfrac{1}{2}\)</li>
-    <li>\(\cos(\varphi) = \tfrac{\sqrt{2}}{2}\)</li>
-    <li>\(\tan(\varphi) = 1\)</li>
+    <li>\(7 + 2\sin(\varphi) = 6\)</li>
+    <li>\(\sin(\varphi) \cdot \tan(\varphi) = \sin(\varphi)\)</li>
+    <li>\(4\sin(\varphi) + 3\cos(\varphi) = 0\)</li>
+    <li>\(2\sin^2(\varphi) + \cos(\varphi) = 1\)</li>
+    <li>\(\cos(2\varphi - 30°) = \tfrac{1}{2}\)</li>
+    <li>\(\sqrt{2} \cdot \sin(x) + 1 = 0\) für \(0 \leq x < 2\pi\)</li>
   </ol>
   <button class="loesung-toggle" onclick="toggleL('l5')">Lösung zeigen ↓</button>
   <div id="l5" class="loesung-body">
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
     <ol class="aufg-liste">
-    <li>Im ersten Periodenintervall: \(30°\) und \(150°\). Plus \(360°\): \(390°\) und \(510°\). \(\mathbb{L} = \{30°;\ 150°;\ 390°;\ 510°\}\).</li>
-    <li>Im ersten Periodenintervall: \(45°\) und \(315°\). Plus \(360°\): \(405°\) und \(675°\). \(\mathbb{L} = \{45°;\ 315°;\ 405°;\ 675°\}\).</li>
-    <li>Im ersten Periodenintervall: \(45°\) und \(225°\) (Periode \(180°\)). Plus \(360°\): \(405°\) und \(585°\). \(\mathbb{L} = \{45°;\ 225°;\ 405°;\ 585°\}\). Auch über die Formel \(\varphi = 45° + k \cdot 180°\) mit \(k \in \{0;\,1;\,2;\,3\}\).</li>
+    <li>\(\sin(\varphi) = -\tfrac{1}{2}\) mit dem Hauptwert \(-30°\). \(\mathbb{L} = \{210°;\ 330°\}\).</li>
+    <li>Nicht durch \(\sin(\varphi)\) teilen, sondern ausklammern: \(\sin(\varphi) \cdot (\tan(\varphi) - 1) = 0\).<br>\(\sin(\varphi) = 0\) gibt \(0°\) und \(180°\), \(\tan(\varphi) = 1\) gibt \(45°\) und \(225°\).<br>\(\mathbb{L} = \{0°;\ 45°;\ 180°;\ 225°\}\).</li>
+    <li>\(4\sin(\varphi) = -3\cos(\varphi)\), also \(\tan(\varphi) = -0.75\) mit dem Hauptwert \(-36.9°\).<br>\(-36.9° + 180° = 143.1°\) und \(-36.9° + 360° = 323.1°\).<br>\(\mathbb{L} = \{143.1°;\ 323.1°\}\) (gerundet).</li>
+    <li>Mit \(\sin^2(\varphi) = 1 - \cos^2(\varphi)\) und \(u = \cos(\varphi)\):<br>\(2 - 2u^2 + u = 1\)<br>\(2u^2 - u - 1 = 0\)<br>\((2u + 1)(u - 1) = 0\)<br>\(\cos(\varphi) = 1\) gibt \(0°\), \(\cos(\varphi) = -\tfrac{1}{2}\) gibt \(120°\) und \(240°\).<br>\(\mathbb{L} = \{0°;\ 120°;\ 240°\}\).</li>
+    <li>Setze \(z = 2\varphi - 30°\). Läuft \(\varphi\) von \(0°\) bis \(360°\), so läuft \(z\) von \(-30°\) bis \(690°\).<br>\(\cos(z) = \tfrac{1}{2}\) gilt dort bei \(60°\), \(300°\), \(420°\) und \(660°\).<br>Zurück mit \(\varphi = \tfrac{z + 30°}{2}\): \(\mathbb{L} = \{45°;\ 165°;\ 225°;\ 345°\}\).</li>
+    <li>\(\sin(x) = -\tfrac{1}{\sqrt{2}} = -\tfrac{\sqrt{2}}{2}\) mit dem Hauptwert \(-\tfrac{\pi}{4}\).<br>\(\pi + \tfrac{\pi}{4} = \tfrac{5\pi}{4}\) und \(2\pi - \tfrac{\pi}{4} = \tfrac{7\pi}{4}\).<br>\(\mathbb{L} = \left\{\tfrac{5\pi}{4};\ \tfrac{7\pi}{4}\right\}\).</li>
     </ol>
   </div>
     </div>
@@ -905,16 +985,25 @@ MathJax = {
 
   <p>Ein Riesenrad mit Radius 30 m und Mittelpunkt 35 m über Boden dreht gleichmässig in 4 Minuten eine volle Runde. Eine Gondel startet auf der Höhe \(h_0 = 5\) m (unterster Punkt). Die Höhe nach Zeit \(t\) (in Minuten) ist:</p>
   \[ h(t) = 35 - 30 \cdot \cos\!\left(\frac{360°}{4} \cdot t\right) = 35 - 30 \cdot \cos(90° \cdot t) \]
-  <p>Zu welchen Zeitpunkten \(t \in [0;\ 8]\) (Minuten) befindet sich die Gondel auf einer Höhe von \(35\) m (Mittelhöhe)?</p>
+  <ol class="aufg-liste">
+    <li>Zu welchen Zeitpunkten \(t \in [0;\ 8]\) (Minuten) befindet sich die Gondel auf einer Höhe von \(35\) m (Mittelhöhe)?</li>
+    <li>Ab \(50\) m sieht man über den Wald. Wie lange ist die Gondel bei jeder Umdrehung höher als \(50\) m?</li>
+  </ol>
   <button class="loesung-toggle" onclick="toggleL('l6')">Lösung zeigen ↓</button>
   <div id="l6" class="loesung-body">
   <div class="block block-bsp" style="margin:6px 0 0">
     <div class="block-titel">🟢 Lösung</div>
-    <p><strong>Ansatz:</strong> \(h(t) = 35 \Rightarrow 35 - 30 \cos(90° \cdot t) = 35 \Rightarrow \cos(90° \cdot t) = 0\).</p>
-    <p>Setze \(\varphi = 90° \cdot t\). Gleichung \(\cos(\varphi) = 0\) hat Lösungen \(\varphi = 90° + k \cdot 180°\).</p>
-    <p>Rückeinsetzen: \(90° \cdot t = 90° + k \cdot 180° \Rightarrow t = 1 + 2k\) (Minuten).</p>
-    <p>Im Bereich \(t \in [0; 8]\): \(k = 0\): \(t = 1\); \(k = 1\): \(t = 3\); \(k = 2\): \(t = 5\); \(k = 3\): \(t = 7\).</p>
-    <p>\(\mathbb{L} = \{1;\ 3;\ 5;\ 7\}\) Minuten — alle 2 Minuten passiert die Gondel die Mittelhöhe (zweimal pro Umdrehung: einmal beim Auf-, einmal beim Abwärts).</p>
+    <ol class="aufg-liste">
+    <li><strong>Ansatz:</strong> \(35 - 30 \cos(90° \cdot t) = 35\), also \(\cos(90° \cdot t) = 0\).<br>
+    Setze \(\varphi = 90° \cdot t\). Die Gleichung \(\cos(\varphi) = 0\) hat die Lösungen \(\varphi = 90° + k \cdot 180°\).<br>
+    Rückeinsetzen: \(90° \cdot t = 90° + k \cdot 180°\), also \(t = 1 + 2k\) (Minuten).<br>
+    Im Bereich \([0; 8]\) sind das \(k = 0, 1, 2, 3\): \(\mathbb{L} = \{1;\ 3;\ 5;\ 7\}\), in Minuten.<br>
+    Alle 2 Minuten ist die Gondel auf Mittelhöhe, abwechselnd auf dem Weg nach oben und nach unten.</li>
+    <li><strong>Ansatz:</strong> \(35 - 30 \cos(90° \cdot t) = 50\), also \(\cos(90° \cdot t) = -\tfrac{1}{2}\).<br>
+    In der ersten Umdrehung: \(90° \cdot t = 120°\) gibt \(t_1 = \tfrac{4}{3}\), \(90° \cdot t = 240°\) gibt \(t_2 = \tfrac{8}{3}\).<br>
+    Dazwischen ist die Gondel höher als \(50\) m, denn bei \(t = 2\) ist sie mit \(65\) m ganz oben.<br>
+    Dauer: \(\tfrac{8}{3} - \tfrac{4}{3} = \tfrac{4}{3}\) Minuten, das sind \(80\) Sekunden.</li>
+    </ol>
   </div>
     </div>
 
@@ -925,9 +1014,9 @@ MathJax = {
   <p>Die Wassertiefe \(d(t)\) in einer Hafenbucht schwankt durch die Gezeiten zwischen \(2\,\text{m}\) (Niedrigwasser) und \(8\,\text{m}\) (Hochwasser). Ein Gezeitenzyklus dauert ungefähr \(12\) Stunden. Um \(t = 0\) ist gerade Hochwasser. Die Wassertiefe lässt sich beschreiben als</p>
   <p>\[d(t) = 5 + 3 \cdot \cos\!\left(\frac{360°}{12} \cdot t\right) = 5 + 3 \cdot \cos(30° \cdot t)\;\;\text{(t in Stunden).}\]</p>
 <ol class="aufg-liste">
-  <li>Verifiziere die Formel: Was ergibt sich für \(t = 0\) (Hochwasser) und für \(t = 6\) (Niedrigwasser)?</li>
+  <li>Prüfe die Formel: Was ergibt sich für \(t = 0\) (Hochwasser) und für \(t = 6\) (Niedrigwasser)?</li>
   <li>Ein Segelboot benötigt mindestens \(6\,\text{m}\) Wassertiefe zum Einlaufen. Zu welchen Zeitpunkten \(t \in [0; 12[\,\text{h}\) ist die Tiefe genau \(6\,\text{m}\)?</li>
-  <li>Gib die Antwort als alle Lösungen in \([0; 12[\) und allgemein als periodische Lösung in \(\mathbb{R}\) an.</li>
+  <li>Gib alle Zeitpunkte \(t \in \mathbb{R}\) mit der Tiefe \(6\,\text{m}\) an, also die allgemeine Lösung.</li>
   <li>In welchem Zeitfenster pro Zyklus kann das Boot einlaufen?</li>
 </ol>
   <button class="loesung-toggle" onclick="toggleL('l-g5-5-a7')">▶ Lösung</button>
@@ -936,8 +1025,8 @@ MathJax = {
       <div class="block-titel">🟢 Lösung</div>
             <ol class="aufg-liste">
         <li>\(d(0) = 5 + 3 \cdot \cos(0°) = 5 + 3 = 8\,\text{m}\) — Hochwasser ✓. \(d(6) = 5 + 3 \cdot \cos(180°) = 5 - 3 = 2\,\text{m}\) — Niedrigwasser ✓.</li>
-        <li>Setze \(d(t) = 6\): \(5 + 3 \cdot \cos(30° \cdot t) = 6 \Rightarrow \cos(30° \cdot t) = \tfrac{1}{3}\). Im Hauptintervall \([0°; 360°[\) hat \(\cos(\varphi) = \tfrac{1}{3}\) zwei Lösungen: \(\varphi_1 = \arccos(\tfrac{1}{3}) \approx 70.53°\) und \(\varphi_2 = 360° - 70.53° \approx 289.47°\).</li>
-        <li>Mit \(\varphi = 30° \cdot t\): \(t_1 \approx 70.53°/30° \approx 2.35\,\text{h}\) und \(t_2 \approx 289.47°/30° \approx 9.65\,\text{h}\). Allgemein (Periode 12 h): \(t \approx 2.35 + k \cdot 12\) oder \(t \approx 9.65 + k \cdot 12\) (in h), \(k \in \mathbb{Z}\).</li>
+        <li>Setze \(d(t) = 6\): \(5 + 3 \cdot \cos(30° \cdot t) = 6 \Rightarrow \cos(30° \cdot t) = \tfrac{1}{3}\). Im Hauptintervall \([0°; 360°[\) hat \(\cos(\varphi) = \tfrac{1}{3}\) zwei Lösungen: \(\varphi_1 = \arccos(\tfrac{1}{3}) \approx 70.53°\) und \(\varphi_2 = 360° - 70.53° = 289.47°\).<br>Mit \(\varphi = 30° \cdot t\): \(t_1 \approx 70.53°/30° \approx 2.35\,\text{h}\) und \(t_2 \approx 289.47°/30° \approx 9.65\,\text{h}\).</li>
+        <li>Die Periode ist 12 h: \(t \approx 2.35 + k \cdot 12\) oder \(t \approx 9.65 + k \cdot 12\) (in h), \(k \in \mathbb{Z}\).</li>
         <li>Pro Zyklus ist \(d(t) \geq 6\,\text{m}\) für \(t \in [0; 2.35] \cup [9.65; 12]\,\text{h}\) — also <strong>insgesamt etwa 4 Stunden 42 Minuten</strong> rund um Hochwasser (zentriert bei \(t = 0\) bzw. \(t = 12\)).</li>
       </ol>
     </div>
@@ -950,11 +1039,12 @@ MathJax = {
 <div class="block block-merksatz">
   <div class="block-titel">⭐ Vorgehen kompakt</div>
   <ol style="margin-left:1.4em;line-height:1.7">
+    <li><strong>Umformen</strong>, bis eine Grundgleichung \(\sin(\varphi) = c\), \(\cos(\varphi) = c\) oder \(\tan(\varphi) = c\) dasteht. Nie durch einen Ausdruck teilen, der null sein kann.</li>
     <li><strong>Existenz prüfen</strong>: bei sin/cos die Wertemenge kontrollieren.</li>
     <li><strong>Hauptlösung</strong> via Arkusfunktion (Taschenrechner oder Spezialwerte-Tabelle).</li>
     <li><strong>Zweite Lösung</strong> aus Symmetrie am Einheitskreis (5.4) ableiten.</li>
     <li><strong>Periodizität</strong> anwenden: \(360°\) (sin/cos) bzw. \(180°\) (tan).</li>
-    <li><strong>Bereich beachten</strong>: nur Lösungen im verlangten Intervall angeben.</li>
+    <li><strong>Bereich beachten</strong>: nur Lösungen im verlangten Intervall angeben, im Winkelmass des Intervalls (\(\pi\) statt \(180°\) im Bogenmass).</li>
   </ol>
 </div>
 
@@ -1059,13 +1149,13 @@ MathJax = {
 <h2 id="ressourcen">Externe Videos &amp; Aufgabensammlungen</h2>
 <div class="ressourcen-subtitel">🎬 Erklärvideos (Playlists)</div>
 <div class="links-grid">
-  <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAzlIHjv0J_R8sIj-xn8cVs0J" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Trigonometrie (Sinus, Cosinus, Tangens) — Playlist</div><div class="lk-s">Lehrerschmidt · 20 Videos · Gleichungen sin x = a, cos x = a, tan x = a</div></div></a>
-  <a href="https://www.youtube.com/playlist?list=PLLTAHuUj-zHgXgsj5jy-qDE41UePZveqr" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Trigonometrie — Playlist</div><div class="lk-s">Mathe by Daniel Jung · alle drei Gleichungstypen, alle Lösungen finden</div></div></a>
+  <a href="https://www.youtube.com/playlist?list=PLa0u3J0uzAzlIHjv0J_R8sIj-xn8cVs0J" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Trigonometrie (Sinus, Cosinus, Tangens) — Playlist</div><div class="lk-s">Lehrerschmidt · 20 Videos · Arkusfunktionen und Winkel berechnen, als Auffrischung</div></div></a>
+  <a href="https://www.youtube.com/playlist?list=PLLTAHuUj-zHjt6ti6M4jIqwdppbsU88Xu" target="_blank" rel="noopener" class="lk"><span class="lk-ic">▶️</span><div><div class="lk-t">Trigonometrische Funktionen — Playlist</div><div class="lk-s">Mathe by Daniel Jung · mehrere Videos zu trigonometrischen Gleichungen, Arkusfunktionen und Bogenmass</div></div></a>
 </div>
 <div class="ressourcen-subtitel" style="margin-top:18px">📝 Aufgabensammlungen</div>
 <div class="links-grid">
   <a href="https://www.sos-mathe.ch/g/g4/g44/aufg_g44.html" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">sos-mathe.ch — Goniometrische Gleichungen</div><div class="lk-s">G44 · alle drei Typen mit Lösungen, auch Vielfache und Substitutionen</div></div></a>
-  <a href="https://de.serlo.org/mathe/1657/sinus-und-kosinusfunktion" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Sinus- und Cosinusfunktion</div><div class="lk-s">Theorie und Aufgaben mit Lösungen</div></div></a>
+  <a href="https://de.serlo.org/mathe/30679/aufgaben-zum-sinus-und-kosinus-am-einheitskreis" target="_blank" rel="noopener" class="lk aufg"><span class="lk-ic">📝</span><div><div class="lk-t">serlo.org — Sinus und Cosinus am Einheitskreis</div><div class="lk-s">Alle Winkel zu einem Sinus- oder Cosinuswert · mit Lösungen</div></div></a>
 </div>
 
 </main>
@@ -1100,6 +1190,8 @@ function zahlM(v, d) {
   const s = (+v).toFixed(d);
   return /^-0\.?0*$/.test(s) ? s.slice(1) : s.replace('-', '−');
 }
+/* «=», wenn der Wert mit d Nachkommastellen exakt angezeigt wird, sonst «≈». */
+function gl(v, d) { return Math.abs(v - +(+v).toFixed(d)) < 1e-7 ? '=' : '≈'; }
 
 /* ══════════════════════════════════════════════════════════
    WIDGET 1: Gleichung am Einheitskreis
@@ -1152,9 +1244,10 @@ function zahlM(v, d) {
     // Freie Lage für «S» suchen: Hindernisse sind Niveaulinie, P₁ samt Label,
     // Kreislinie, x-Achse mit Marke «1» und die Tangente selbst.
     const p1 = Math.atan(c), p1x = cx + r * Math.cos(p1), p1y = cy - r * Math.sin(p1);
+    const [l1x, l1y] = beschriftungsOrt(p1 * 180 / Math.PI, c);
     const boxe = [
-      [p1x - 7, p1y - 7, p1x + 7, p1y + 7],             // Punkt P₁
-      [p1x + 10, p1y - 17, p1x + 24, p1y - 5],          // Label P₁
+      [p1x - 7, p1y - 7, p1x + 7, p1y + 7],             // Lösungspunkt
+      [l1x - 9, l1y - 10, l1x + 9, l1y + 2],            // sein Name
       [358, 218, 367, 230]                              // Achsenzahl «1»
     ];
     const frei = ([x0, y0, x1, y1]) => {
@@ -1183,11 +1276,6 @@ function zahlM(v, d) {
     slV.textContent = zahlM(c, 2);
     zeigeTangente(c);
 
-    // Slider-Bereich pro Typ anpassen
-    if (typ === 'tan') {
-      // nichts spezielles, lösbar für alle c
-    }
-
     if (typ === 'sin') {
       if (c < -1 || c > 1) {
         // Keine Lösung: Niveaulinie und keine Schnittpunkte
@@ -1212,16 +1300,16 @@ function zahlM(v, d) {
       // In Bereich [0°, 360°) bringen
       if (p1 < 0) p1 += 360;
       if (p2 < 0) p2 += 360;
-      drawSolutions(p1, p2);
-      lbl.textContent = 'Lösungen sin(φ) = ' + zahlM(c, 2) + ' im Bereich 0° ≤ φ < 360°';
-      // Sortieren für saubere Anzeige; bei c = ±1 fallen beide Lösungen zusammen
+      // Sortieren: φ₁ und P₁ gehören immer zum kleineren Winkel; bei c = ±1 fallen beide zusammen
       const arr = [p1, p2].sort((a,b) => a-b);
+      drawSolutions(arr[0], arr[1], c);
+      lbl.textContent = 'Lösungen sin(φ) = ' + zahlM(c, 2) + ' im Bereich 0° ≤ φ < 360°';
       if (Math.abs(arr[1] - arr[0]) < 1e-9) {
-        valOut.textContent = `einzige Lösung: φ = ${fmt(arr[0])}`;
+        valOut.textContent = `φ = ${fmt(arr[0])}  (einzige Lösung)`;
         allgOut.textContent = `φ = ${fmt(arr[0])} + k·360°,  k ∈ ℤ`;
       } else {
-        valOut.textContent = `φ₁ = ${fmt(arr[0])};  φ₂ = ${fmt(arr[1])}`;
-        allgOut.textContent = `φ = ${fmt(arr[0])} + k·360°  oder  φ = ${fmt(arr[1])} + k·360°,  k ∈ ℤ`;
+        valOut.textContent = `φ₁ ${gl(arr[0], 1)} ${fmt(arr[0])};  φ₂ ${gl(arr[1], 1)} ${fmt(arr[1])}`;
+        allgOut.textContent = `φ ${gl(arr[0], 1)} ${fmt(arr[0])} + k·360°  oder  φ ${gl(arr[1], 1)} ${fmt(arr[1])} + k·360°,  k ∈ ℤ`;
       }
     }
     else if (typ === 'cos') {
@@ -1244,15 +1332,15 @@ function zahlM(v, d) {
       const phi1 = Math.acos(c) * 180 / Math.PI;
       let p1 = phi1, p2 = 360 - phi1;
       if (Math.abs(c) === 1) p2 = p1; // Spezial: nur eine Lösung
-      drawSolutions(p1, p2);
+      drawSolutions(p1, p2, c);
       lbl.textContent = 'Lösungen cos(φ) = ' + zahlM(c, 2) + ' im Bereich 0° ≤ φ < 360°';
       if (Math.abs(c) === 1) {
-        valOut.textContent = `φ₁ = ${fmt(p1)}  (einzige Lösung)`;
+        valOut.textContent = `φ = ${fmt(p1)}  (einzige Lösung)`;
         allgOut.textContent = `φ = ${fmt(p1)} + k·360°,  k ∈ ℤ`;
       } else {
         const arr = [p1, p2].sort((a,b) => a-b);
-        valOut.textContent = `φ₁ = ${fmt(arr[0])};  φ₂ = ${fmt(arr[1])}`;
-        allgOut.textContent = `φ = ±${fmt(p1)} + k·360°,  k ∈ ℤ`;
+        valOut.textContent = `φ₁ ${gl(arr[0], 1)} ${fmt(arr[0])};  φ₂ ${gl(arr[1], 1)} ${fmt(arr[1])}`;
+        allgOut.textContent = `φ ${gl(p1, 1)} ±${fmt(p1)} + k·360°,  k ∈ ℤ`;
       }
     }
     else { // tan
@@ -1267,15 +1355,25 @@ function zahlM(v, d) {
       if (p1 < 0) { p1 += 360; }
       if (p2 < 0) { p2 += 360; }
       if (p2 >= 360) { p2 -= 360; }
-      drawSolutions(p1, p2);
-      lbl.textContent = 'Lösungen tan(φ) = ' + zahlM(c, 2) + ' im Bereich 0° ≤ φ < 360°';
       const arr = [p1, p2].sort((a,b) => a-b);
-      valOut.textContent = `φ₁ = ${fmt(arr[0])};  φ₂ = ${fmt(arr[1])}`;
-      allgOut.textContent = `φ = ${fmt(phi1 < 0 ? phi1+180 : phi1)} + k·180°,  k ∈ ℤ`;
+      drawSolutions(arr[0], arr[1], c);
+      lbl.textContent = 'Lösungen tan(φ) = ' + zahlM(c, 2) + ' im Bereich 0° ≤ φ < 360°';
+      valOut.textContent = `φ₁ ${gl(arr[0], 1)} ${fmt(arr[0])};  φ₂ ${gl(arr[1], 1)} ${fmt(arr[1])}`;
+      allgOut.textContent = `φ ${gl(arr[0], 1)} ${fmt(arr[0])} + k·180°,  k ∈ ℤ`;
     }
   }
 
-  function drawSolutions(deg1, deg2){
+  // Mitte des Punktnamens (Grundlinie), neben Niveaulinie, Radius und Tangente:
+  // sin über bzw. unter der Geraden, cos neben ihr, tan innerhalb des Kreises neben dem Radius.
+  function beschriftungsOrt(deg, c){
+    const a = deg * Math.PI / 180, px = cx + r * Math.cos(a), py = cy - r * Math.sin(a);
+    if (typ === 'sin') return [px + (Math.cos(a) >= -1e-9 ? 15 : -15), c >= 0 ? py - 9 : py + 18];
+    if (typ === 'cos') return [px + (c >= 0 ? 15 : -15), Math.sin(a) >= -1e-9 ? py - 9 : py + 18];
+    const b = a + (c >= 0 || c < -2 ? 1 : -1) * 11 * Math.PI / 180;   // c < −2: sonst auf der Achsenzahl «1»
+    return [cx + 116 * Math.cos(b), cy - 116 * Math.sin(b) + 4];
+  }
+
+  function drawSolutions(deg1, deg2, c){
     const rad1v = deg1 * Math.PI / 180;
     const rad2v = deg2 * Math.PI / 180;
     const px1 = cx + r * Math.cos(rad1v);
@@ -1286,8 +1384,11 @@ function zahlM(v, d) {
     rad2.setAttribute('x2', px2); rad2.setAttribute('y2', py2); rad2.setAttribute('opacity', 1);
     P1.setAttribute('cx', px1); P1.setAttribute('cy', py1); P1.setAttribute('opacity', 1);
     P2.setAttribute('cx', px2); P2.setAttribute('cy', py2); P2.setAttribute('opacity', 1);
-    P1lbl.setAttribute('x', px1 + 10); P1lbl.setAttribute('y', py1 - 8); P1lbl.setAttribute('opacity', 1);
-    P2lbl.setAttribute('x', px2 + 10); P2lbl.setAttribute('y', py2 - 8); P2lbl.setAttribute('opacity', 1);
+    const eine = Math.abs(deg1 - deg2) < 1e-9;
+    const o1 = beschriftungsOrt(deg1, c), o2 = beschriftungsOrt(deg2, c);
+    P1lbl.textContent = eine ? 'P' : 'P₁';
+    P1lbl.setAttribute('x', o1[0]); P1lbl.setAttribute('y', o1[1]); P1lbl.setAttribute('opacity', 1);
+    P2lbl.setAttribute('x', o2[0]); P2lbl.setAttribute('y', o2[1]); P2lbl.setAttribute('opacity', eine ? 0 : 1);
   }
 
   tabs.forEach(b => {
@@ -1384,6 +1485,15 @@ function zahlM(v, d) {
     nivLbl.setAttribute('y', yLine + 4);
     nivLbl.textContent = 'y = ' + zahlM(c, 2);
 
+    // Am Handy schrumpft das Bild auf knapp die Hälfte: Schrift grösser, dafür ohne «y = c» rechts
+    // (der Wert steht am Regler).
+    const schmal = svg.clientWidth > 0 && svg.clientWidth < 450;
+    const fs = schmal ? 18 : 10;
+    svg.setAttribute('viewBox', schmal ? '0 0 612 280' : '0 0 664 280');
+    nivLbl.setAttribute('display', schmal ? 'none' : 'inline');
+    svg.querySelectorAll('#kr-x text, #kr-y-sc text, #kr-y-tan text').forEach(e => e.setAttribute('font-size', fs));
+    svg.querySelectorAll('#kr-x text').forEach(e => e.setAttribute('y', 148 + fs));
+
     points.innerHTML = '';
     if (typ !== 'tan' && (c < -1 || c > 1)) {
       lsg.textContent = `Keine Lösung — ${typ}(φ) liegt zwischen −1 und 1.`;
@@ -1411,18 +1521,26 @@ function zahlM(v, d) {
     const sorted = [...new Set(sols.map(s => Math.round(s * 1e6) / 1e6))]
       .filter(s => s >= 0 && s < 720).sort((x,y) => x-y);
 
-    // tan nahe der φ-Achse (|c| < 1.25): Beschriftung und Klammern auf die achsenferne Seite
-    const nahAchse = typ === 'tan' && Math.abs(c) < 1.25;
+    // Nahe der φ-Achse: Beschriftung (und bei tan die Klammern) auf die achsenferne Seite,
+    // sonst liegt sie auf den Achsenzahlen.
+    const nahAchse = Math.abs(c) * yUnit() < 35 + fs;
     const aussen = c >= 0 ? -1 : 1;
-    const yLbl = nahAchse ? yLine + (c >= 0 ? -10 : 22) : yLine + (c >= 0 ? 22 : -10);
+    const yLbl = nahAchse ? (c >= 0 ? yLine - 10 : Math.max(yLine + 12 + fs, yMid + 13 + 2 * fs))
+                          : yLine + (c >= 0 ? 12 + fs : -10);
+    const breite = 3.7 * fs;       // Platz für «150.0°»
 
     // Schnittpunkte zeichnen
-    sorted.forEach(deg => {
+    sorted.forEach((deg, i) => {
       const x = x0 + deg * xPerDeg;
+      // Liegen zwei Lösungen eng beieinander, weichen ihre Beschriftungen nach aussen aus
+      const naheLinks = i > 0 && (deg - sorted[i - 1]) * xPerDeg < breite;
+      const naheRechts = i + 1 < sorted.length && (sorted[i + 1] - deg) * xPerDeg < breite;
+      const ausw = naheLinks === naheRechts ? 0
+        : (naheLinks ? 1 : -1) * (breite - (naheLinks ? deg - sorted[i - 1] : sorted[i + 1] - deg) * xPerDeg) / 2;
       points.appendChild(svgEl('circle', { cx: x, cy: yLine, r: 5, fill: '#2d9d5e' }));
       // φ-Wert darunter
-      const t = svgEl('text', { x: x, y: yLbl, 'font-family': 'monospace',
-        'font-size': '10', fill: '#2d9d5e', 'font-weight': '700', 'text-anchor': 'middle',
+      const t = svgEl('text', { x: x + ausw, y: yLbl, 'font-family': 'monospace',
+        'font-size': fs, fill: '#2d9d5e', 'font-weight': '700', 'text-anchor': 'middle',
         stroke: '#fff', 'stroke-width': '3', 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
       t.textContent = fmt(deg);
       points.appendChild(t);
@@ -1430,8 +1548,8 @@ function zahlM(v, d) {
 
     if (typ === 'tan') {
       // Abstand benachbarter Lösungen: je +180° (Klammer achsenfern, ausserhalb der Beschriftung)
-      const yK = yLine + aussen * (nahAchse ? (c >= 0 ? 26 : 34) : 12);
-      const yT = yK + (c >= 0 ? -4 : 12);
+      const yK = nahAchse ? (c >= 0 ? yLbl - 6 - fs : yLbl + 12) : yLine + aussen * 12;
+      const yT = yK + (aussen < 0 ? -4 : 2 + fs);
       for (let k = 0; k + 1 < sorted.length; k++) {
         const xa = x0 + sorted[k] * xPerDeg + 7, xb = x0 + sorted[k + 1] * xPerDeg - 7;
         const g = svgEl('g', { 'data-span': '180', stroke: '#2d9d5e', 'stroke-width': '1.2' });
@@ -1439,7 +1557,7 @@ function zahlM(v, d) {
         g.appendChild(svgEl('line', { x1: xa, y1: yK - 4, x2: xa, y2: yK + 4 }));
         g.appendChild(svgEl('line', { x1: xb, y1: yK - 4, x2: xb, y2: yK + 4 }));
         points.appendChild(g);
-        const t = svgEl('text', { x: (xa + xb) / 2, y: yT, 'font-family': 'monospace', 'font-size': '10',
+        const t = svgEl('text', { x: (xa + xb) / 2, y: yT, 'font-family': 'monospace', 'font-size': fs,
           fill: '#2d9d5e', 'font-weight': '700', 'text-anchor': 'middle',
           stroke: '#fff', 'stroke-width': '3', 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
         t.textContent = '+180°';
@@ -1461,6 +1579,7 @@ function zahlM(v, d) {
     update();
   }));
   sl.addEventListener('input', update);
+  window.addEventListener('resize', update);
   zeichneKurve();
   update();
 })();
@@ -1527,7 +1646,7 @@ function drawRad() {
   ctx.strokeStyle = '#a89b85';
   ctx.lineWidth = 1.5;
   for (let i = 0; i < 8; i++) {
-    const a = omega * t + i * Math.PI / 4 - Math.PI / 2;
+    const a = -omega * t + i * Math.PI / 4 - Math.PI / 2;   // gleicher Drehsinn wie die Gondel
     ctx.beginPath();
     ctx.moveTo(radCx, radCy);
     ctx.lineTo(radCx + Math.cos(a) * radR, radCy + Math.sin(a) * radR);
@@ -1601,11 +1720,12 @@ function drawRad() {
   ctx.lineTo(padR, padB);
   ctx.stroke();
 
-  // Zeit-Marken (jede 60 s)
+  // Zeit-Marken: Abstand je nach Platz, damit sich die Zahlen nicht berühren
+  const dt = plotW < 150 ? 240 : plotW < 260 ? 120 : 60;
   ctx.fillStyle = '#5a5040';
   ctx.font = '13px monospace';
   ctx.textAlign = 'center';
-  for (let tv = 0; tv <= TMAX; tv += 60) {
+  for (let tv = 0; tv <= TMAX; tv += dt) {
     const px = xT(tv);
     ctx.beginPath();
     ctx.moveTo(px, padB);
@@ -1627,7 +1747,7 @@ function drawRad() {
   ctx.font = 'bold 13px monospace';
   ctx.fillStyle = '#1c1a17';
   ctx.textAlign = 'center';
-  ctx.fillText('t [s]', (padL + padR) / 2, padB + 25);
+  ctx.fillText('t [s]', (padL + padR) / 2, padB + 29);
   ctx.save();
   ctx.translate(padL - 30, (padT + padB) / 2);
   ctx.rotate(-Math.PI / 2);
@@ -1777,6 +1897,9 @@ function kkLoesungen(typ, c) {
   return Math.abs(p1 - p2) < 0.05 ? [p1] : [p1, p2];
 }
 function drawKK() {
+  // Am Handy wird die Zeichenfläche auf knapp die Hälfte verkleinert: Schrift dort grösser
+  const fk = document.getElementById('cv-kk').getBoundingClientRect().width < 450 ? 1.7 : 1;
+  const px = n => Math.round(n * fk) + 'px';
   const c = parseFloat(document.getElementById('kk-c').value);
   document.getElementById('kk-cv').textContent = zahlM(c, 2);
   const sol = kkLoesungen(kkTyp, c);
@@ -1805,11 +1928,8 @@ function drawKK() {
   ctx.strokeStyle = '#c8d0da'; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(x0, my); ctx.lineTo(x1 + 12, my); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(x0, my - amp - 16); ctx.lineTo(x0, my + amp + 16); ctx.stroke();
-  ctx.font = '10px JetBrains Mono, monospace'; ctx.fillStyle = '#9ca3af'; ctx.textAlign = 'center';
   for (let g = 0; g <= 360; g += 90) {
-    ctx.strokeStyle = '#c8d0da';
     ctx.beginPath(); ctx.moveTo(xOf(g), my - 4); ctx.lineTo(xOf(g), my + 4); ctx.stroke();
-    ctx.fillText(g + '°', xOf(g), my + 17);
   }
   // Kurve
   ctx.strokeStyle = '#1a4f8a'; ctx.lineWidth = 2;
@@ -1820,8 +1940,18 @@ function drawKK() {
     g ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
   }
   ctx.stroke();
-  ctx.fillStyle = '#1a4f8a'; ctx.font = 'italic 12px JetBrains Mono, monospace'; ctx.textAlign = 'left';
-  ctx.fillText('y = ' + kkTyp + ' φ', x0 + 6, my - amp - 6);
+  // Gradzahlen nach der Kurve und freigestellt, sonst läuft sie durch «180°» und «360°»
+  ctx.font = px(10) + ' JetBrains Mono, monospace'; ctx.fillStyle = '#6b7280';
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.lineJoin = 'round';
+  for (let g = 0; g <= 360; g += 90) {
+    ctx.textAlign = g === 360 && fk > 1 ? 'right' : 'center';
+    const X = g === 360 && fk > 1 ? W - 2 : xOf(g), Y = my + 8 + Math.round(9 * fk);
+    ctx.strokeText(g + '°', X, Y); ctx.fillText(g + '°', X, Y);
+  }
+  ctx.fillStyle = '#1a4f8a'; ctx.font = 'italic ' + px(12) + ' JetBrains Mono, monospace'; ctx.textAlign = 'left';
+  // Name der Kurve dort, wo Platz ist: sin unten links, cos oben in der Mitte
+  if (kkTyp === 'sin') ctx.fillText('y = sin φ', x0 + 6, my + amp - 14);
+  else { ctx.textAlign = 'center'; ctx.fillText('y = cos φ', xOf(180), my - amp + 24); }
 
   // ── Niveaulinie y = c (rot) in beiden Panels
   const rot = '#c8412c';
@@ -1829,7 +1959,7 @@ function drawKK() {
   else                 dash([cx + c * R, cy - R - 14], [cx + c * R, cy + R + 14], rot, 1.8);
   dash([x0, yOf(c)], [x1 + 8, yOf(c)], rot, 1.8);
   // c-Label in die Statuszeile: an der Niveaulinie kollidiert es je nach c mit φ₁ oder φ₂.
-  ctx.fillStyle = rot; ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.textAlign = 'right';
+  ctx.fillStyle = rot; ctx.font = 'bold ' + px(12) + ' JetBrains Mono, monospace'; ctx.textAlign = 'right';
   ctx.fillText('c = ' + zahlM(c, 2), W - 14, 20);
 
   // ── Lösungspunkte
@@ -1845,23 +1975,27 @@ function drawKK() {
   sol.forEach((phi, i) => {
     const P = kp(phi), Q = [xOf(phi), yOf(c)];
     dot(P, gruen); dot(Q, gruen);
-    ctx.fillStyle = gruen; ctx.font = 'bold 11px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = gruen; ctx.font = 'bold ' + px(11) + ' JetBrains Mono, monospace'; ctx.textAlign = 'center';
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
     const lbl = sol.length === 1 ? 'φ' : 'φ' + (i === 0 ? '₁' : '₂');
-    ctx.fillText(lbl, P[0] + (P[0] >= cx ? 14 : -14), P[1] - 9);
+    const lx = Math.max(8 * fk, P[0] + (P[0] >= cx - 1e-6 ? 1 : -1) * 14 * fk);
+    const ly = Math.sin(phi * Math.PI / 180) < -1e-9 ? P[1] + 8 + 9 * fk : P[1] - 9;
+    ctx.strokeText(lbl, lx, ly); ctx.fillText(lbl, lx, ly);
     // bei negativem c liegt der Kurvenpunkt unter der φ-Achse — Label dann darunter,
     // sonst überdeckt es die Grad-Beschriftung.
-    ctx.fillText(lbl, Q[0], c < 0 ? Q[1] + 17 : Q[1] - 10);
+    const qy = c < 0 ? Math.max(Q[1] + 8 + 9 * fk, my + 12 + 18 * fk) : Q[1] - 10;
+    ctx.strokeText(lbl, Q[0], qy); ctx.fillText(lbl, Q[0], qy);
   });
   // y-Teilung 1 / −1 erst jetzt, mit weissem Rand: Bei c = ±1 läuft die Brücke genau durch sie.
-  ctx.font = '10px JetBrains Mono, monospace'; ctx.textAlign = 'right';
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.fillStyle = '#9ca3af';
+  ctx.font = px(10) + ' JetBrains Mono, monospace'; ctx.textAlign = 'right';
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.fillStyle = '#6b7280';
   [['1', my - amp + 4], ['−1', my + amp + 4]].forEach(([t, y]) => {
     ctx.strokeText(t, x0 - 6, y); ctx.fillText(t, x0 - 6, y);
   });
 
   // ── Status + Live-Text
   const lbl = document.getElementById('kk-lbl'), val = document.getElementById('kk-val');
-  ctx.font = 'bold 12px JetBrains Mono, monospace'; ctx.textAlign = 'left';
+  ctx.font = 'bold ' + px(12) + ' JetBrains Mono, monospace'; ctx.textAlign = 'left';
   if (sol.length === 0) {
     ctx.fillStyle = rot; ctx.fillText('keine Lösung: |c| > 1', 14, 20);
     lbl.textContent = 'Keine Lösung';
@@ -1869,12 +2003,12 @@ function drawKK() {
   } else if (sol.length === 1) {
     ctx.fillStyle = gruen; ctx.fillText('genau eine Lösung (Scheitelpunkt)', 14, 20);
     lbl.textContent = 'Genau eine Lösung im Bereich 0° ≤ φ < 360°';
-    val.textContent = `φ = ${zahlM(sol[0], 1)}° — die beiden Lösungen sind zusammengefallen.`;
+    val.textContent = `φ = ${zahlM(sol[0], 1)}° — beide Lösungen fallen zusammen.`;
   } else {
     ctx.fillStyle = gruen; ctx.fillText('zwei Lösungen pro Umlauf', 14, 20);
     lbl.textContent = 'Lösungen im Bereich 0° ≤ φ < 360°';
     const achse = kkTyp === 'sin' ? 'vertikalen' : 'horizontalen';
-    val.textContent = `φ₁ = ${zahlM(sol[0], 1)}°;  φ₂ = ${zahlM(sol[1], 1)}°  — spiegelbildlich zur ${achse} Achse`;
+    val.textContent = `φ₁ ${gl(sol[0], 1)} ${zahlM(sol[0], 1)}°;  φ₂ ${gl(sol[1], 1)} ${zahlM(sol[1], 1)}°  — spiegelbildlich zur ${achse} Achse`;
   }
 }
 document.getElementById('kk-c').addEventListener('input', drawKK);
@@ -1903,6 +2037,8 @@ document.querySelectorAll('#kk-tabs .tab-btn').forEach(t => t.addEventListener('
   const el = id => document.getElementById(id);
   const nz = v => zahlM(v, 2);      // Unicode-Minus für die Anzeige
   const cTxt = a => a.ct || nz(a.c);                    // exakter Wert (z.B. −√3), falls angegeben
+  const gz = a => Number.isInteger(a.tr) ? '=' : '≈';   // gerundete Rechnerwerte mit «≈»
+  const gr = (a, v) => Number.isInteger(a.tr) ? zahlM(v, 0) : zahlM(v, 2);
   const ARC = { sin: 'arcsin', cos: 'arccos', tan: 'arctan' };
   let reihe = [], i = 0, punkte = 0;
 
@@ -1918,10 +2054,10 @@ document.querySelectorAll('#kk-tabs .tab-btn').forEach(t => t.addEventListener('
     el('lt-nr').textContent = `Aufgabe ${i + 1} von ${reihe.length}`;
     el('lt-score').textContent = `${punkte} richtig`;
     const hinweis = a.tr < 0
-      ? ` (negativ — zuerst +${a.typ === 'tan' ? 180 : 360}° rechnen: φ₁ = ${a.p1.toFixed(2)}°)`
+      ? ` (negativ — zuerst +${a.typ === 'tan' ? 180 : 360}° rechnen: φ₁ ${gz(a)} ${gr(a, a.p1)}°)`
       : '';
     el('lt-frage').textContent =
-      `Gleichung: ${a.typ} φ = ${cTxt(a)};  Rechner: ${ARC[a.typ]}(${cTxt(a)}) = ${nz(a.tr)}°${hinweis}`;
+      `Gleichung: ${a.typ} φ = ${cTxt(a)};  Rechner: ${ARC[a.typ]}(${cTxt(a)}) ${gz(a)} ${gr(a, a.tr)}°${hinweis}`;
     el('lt-in').value = ''; el('lt-in').disabled = false;
     el('lt-fb').className = 'lt-fb'; el('lt-fb').textContent = '';
     el('lt-pruef').disabled = false;
@@ -1933,28 +2069,29 @@ document.querySelectorAll('#kk-tabs .tab-btn').forEach(t => t.addEventListener('
     const roh = el('lt-in').value.trim().replace(',', '.').replace('−', '-').replace('°', '');
     const v = parseFloat(roh);
     const regel = a.typ === 'sin'
-      ? `180° − (${nz(a.tr)}°)`
+      ? (a.tr < 0 ? `180° − (${gr(a, a.tr)}°)` : `180° − ${gr(a, a.tr)}°`)
       : a.typ === 'cos'
-        ? `360° − ${nz(a.tr)}°`
-        : `${a.p1.toFixed(2)}° + 180°`;
+        ? `360° − ${gr(a, a.tr)}°`
+        : `${gr(a, a.p1)}° + 180°`;
     // tan mit negativem Hauptwert: Überführung nach [0°; 360°[ im Hinweis zeigen
     const weg = a.typ === 'tan' && a.tr < 0
-      ? ` (Hauptwert ${nz(a.tr)}° liegt nicht in [0°; 360°[ → φ₁ = ${nz(a.tr)}° + 180° = ${a.p1.toFixed(2)}°)`
+      ? ` (Hauptwert ${gr(a, a.tr)}° liegt nicht in [0°; 360°[ → φ₁ = ${gr(a, a.tr)}° + 180° = ${gr(a, a.p1)}°)`
       : '';
     if (isNaN(v)) { fb.className = 'lt-fb err'; fb.textContent = '✗ Bitte eine Zahl eingeben.'; return; }
     el('lt-in').disabled = true; el('lt-pruef').disabled = true; el('lt-next').disabled = false;
-    if (Math.abs(v - a.p2) <= 0.5) {
+    // verlangt ist 0.1° genau; 0.15 lässt Rundung in einem Zwischenschritt zu
+    if (Math.abs(v - a.p2) <= 0.15) {
       punkte++;
       fb.className = 'lt-fb ok';
-      fb.textContent = `✓ Richtig: φ₂ = ${a.p2.toFixed(2)}° = ${regel}.`;
-    } else if (Math.abs(v - a.p1) <= 0.5) {
+      fb.textContent = `✓ Richtig: φ₂ ${gz(a)} ${regel} = ${gr(a, a.p2)}°.`;
+    } else if (Math.abs(v - a.p1) <= 0.15) {
       fb.className = 'lt-fb err';
-      fb.textContent = `✗ Das ist φ₁ — die Lösung, die der Rechner schon geliefert hat. Gesucht war die zweite: φ₂ = ${regel} = ${a.p2.toFixed(2)}°${weg}.`;
+      fb.textContent = `✗ Das ist φ₁ — die Lösung, die der Rechner schon geliefert hat. Gesucht war die zweite: φ₂ ${gz(a)} ${regel} = ${gr(a, a.p2)}°${weg}.`;
     } else {
       fb.className = 'lt-fb err';
       fb.textContent = a.typ === 'tan'
-        ? `✗ Nicht korrekt. Bei tan wiederholt sich jeder Wert nach 180°: φ₂ = ${regel} = ${a.p2.toFixed(2)}°${weg}.`
-        : `✗ Nicht korrekt. Bei ${a.typ} spiegelt man an der ${a.typ === 'sin' ? 'vertikalen' : 'horizontalen'} Achse: φ₂ = ${regel} = ${a.p2.toFixed(2)}°.`;
+        ? `✗ Nicht korrekt. Bei tan wiederholt sich jeder Wert nach 180°: φ₂ ${gz(a)} ${regel} = ${gr(a, a.p2)}°${weg}.`
+        : `✗ Nicht korrekt. Bei ${a.typ} spiegelt man an der ${a.typ === 'sin' ? 'vertikalen' : 'horizontalen'} Achse: φ₂ ${gz(a)} ${regel} = ${gr(a, a.p2)}°.`;
     }
     el('lt-score').textContent = `${punkte} richtig`;
   }
