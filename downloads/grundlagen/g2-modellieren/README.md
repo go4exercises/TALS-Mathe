@@ -8,9 +8,9 @@ Reihenfolge und Datei-Naming gemäss STYLEGUIDE.md (Kapitel 4 und 6).
 
 | Reihenfolge | Datei | Typ | Inhalt | Status |
 |---|---|---|---|---|
-| 1 | `handout.html`            | Druckseite (HTML, A4, 3 Seiten) | Bilanzprinzip in vier Schritten mit Beispiel, die vier Aufgabentypen (Zahlenrätsel, Mischen, Verteilen, Zins) je mit Deklarationsmuster, Bilanzen, Falle und kurzem Beispiel | ✅ |
+| 1 | `handout.html`            | Druckseite (HTML, A4, 3 Seiten) | Bilanzprinzip in vier Schritten mit Beispiel, die vier Aufgabentypen (Zahlenrätsel, Mischen, Verteilen, Zins) je mit Deklarationsmuster, Bilanzen, Falle und kurzem Beispiel, dazu Bewegung und Grenzwert | ✅ |
 | 2 | `uebersichtstabelle.html` | Druckseite (HTML, A4 quer, 1 Seite) | Vier Typen × Deklaration, Bilanz 1, Bilanz 2, Falle — deckungsgleich mit der Tabelle im Abschnitt «Vier Aufgabentypen im Überblick» | ✅ |
-| 3 | `ankideck.apkg`           | Anki-Karteikarten | 18 Karten zu Bilanzprinzip, Deklaration, den vier Typen und ihren Fallen; erzeugt über `NEW_DECKS` in `scripts/build_apkg.py` | ✅ |
+| 3 | `ankideck.apkg`           | Anki-Karteikarten | 20 Karten zu Bilanzprinzip, Deklaration, den vier Typen und ihren Fallen, Bewegung und Ungleichung; erzeugt über `NEW_DECKS` in `scripts/build_apkg.py` | ✅ |
 
 ## Inhaltlicher Fokus
 
