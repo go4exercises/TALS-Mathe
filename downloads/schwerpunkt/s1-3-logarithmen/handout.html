@@ -6,6 +6,14 @@
 <title>Handout · Logarithmen — Mathe begreifbar</title>
 <link rel="stylesheet" href="../../../schriften.css">
 <link rel="stylesheet" href="../../print.css">
+<style>
+  .druck-wrapper h2 { font-size: 12.5pt; margin: 2.5mm 0 1.5mm; padding-bottom: 1mm; }
+  .druck-wrapper .doc-kopf { margin-bottom: 3mm; }
+  .druck-wrapper p { margin: 0 0 1.5mm; }
+  .druck-wrapper table.ftb-tabelle { margin: 1.5mm 0; }
+  .druck-wrapper .block { margin: 1.5mm 0; padding: 2mm 3.5mm; }
+  .druck-wrapper .doc-fuss { margin-top: 3mm; }
+</style>
 <script>
 MathJax = {
   tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
@@ -30,19 +38,19 @@ MathJax = {
     <h1>Handout — Theorie</h1>
   </header>
 
-
   <h2>1. Definition</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Logarithmus</div>
     <p style="text-align:center">\( a^x = b \;\Longleftrightarrow\; x = \log_a(b), \qquad
     a, b \in \mathbb{R}^+,\ a \neq 1 \)</p>
-    <p>Die Umkehrfrage nach dem <strong>Exponenten</strong>: «\(a\) hoch was gibt \(b\)?»
+    <p>Gesucht ist der <strong>Exponent</strong>: «\(a\) hoch was gibt \(b\)?» Die Zahl \(b\) heisst Argument.
     Sofortwerte: \( \log_a 1 = 0 \), \( \log_a a = 1 \), \( \log_a a^k = k \),
     \( a^{\log_a b} = b \).</p>
   </div>
   <p><strong>Spezialbasen:</strong> \( \lg = \log_{10} \) (dekadisch), \( \ln = \log_e \)
-  (natürlich), \( \log_2 \) (binär). Nur positive Argumente: \( \log_a(b) \) existiert
-  nicht für \( b \leq 0 \).</p>
+  (natürlich), \( \log_2 \) (binär). Das Argument muss positiv sein, der Wert des Logarithmus darf negativ sein.</p>
+  <p><strong>Ohne Rechner:</strong> Argument als Potenz der Basis schreiben, \( \log_2\!\left(8\sqrt{2}\right) = \log_2\!\left(2^{\frac{7}{2}}\right) = \tfrac{7}{2} \).
+  Ist die Basis gesucht, zuerst übersetzen: \( \log_x\!\left(\tfrac{1}{32}\right) = -5 \Rightarrow x^{-5} = \tfrac{1}{32} \Rightarrow x = 2 \).</p>
 
   <h2>2. Die drei Logarithmengesetze</h2>
   <table class="ftb-tabelle">
@@ -50,31 +58,33 @@ MathJax = {
       <tr><td class="li" style="width:35%">Produkt → Summe</td><td>\( \log_a(uv) = \log_a u + \log_a v \)</td></tr>
       <tr><td class="li">Quotient → Differenz</td><td>\( \log_a(u/v) = \log_a u - \log_a v \)</td></tr>
       <tr><td class="li">Potenz → Faktor</td><td>\( \log_a(u^k) = k \log_a u \)</td></tr>
+      <tr><td class="li">Kehrwert und Wurzel</td><td>\( \log_a\tfrac{1}{v} = -\log_a v, \qquad \log_a\sqrt[n]{u} = \tfrac{1}{n}\log_a u \)</td></tr>
     </tbody>
   </table>
+  <p><strong>Zusammenfassen:</strong> Zuerst werden Vorfaktoren zu Exponenten, dann Summen zu Produkten. Eine Zahl wird mit
+  \( k = \log_a(a^k) \) zum Logarithmus: \( 2\log_a(x) + 1 = \log_a(a x^2) \).</p>
   <p><strong>Kein Gesetz für Summen:</strong> \( \log_a(u + v) \) ist im Allgemeinen nicht
-  \( \log_a u + \log_a v \) (Probe: \( \lg(10 + 90) = 2 \), aber \( \lg 10 + \lg 90 \approx 2.95 \)).</p>
+  \( \log_a u + \log_a v \) (Probe: \( \lg(10 + 90) = 2 \), aber \( \lg 10 + \lg 90 \approx 2.95 \)).
+  Auch \( \tfrac{\lg u}{\lg v} \) ist nicht \( \lg\tfrac{u}{v} \).</p>
 
   <h2>3. Basiswechsel</h2>
-  <p style="text-align:center">\( \log_a(b) = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a} \)</p>
-  <p>Damit rechnet der Taschenrechner jede Basis. Schöne Fälle exakt:
-  \( \log_4 8 = \tfrac{3 \lg 2}{2 \lg 2} = \tfrac{3}{2} \).</p>
+  <p style="text-align:center">\( \log_a(b) = \dfrac{\log_c b}{\log_c a} = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a} \)</p>
+  <p>Mit Rechner: \( \log_4 50 = \lg 50 : \lg 4 \approx 2.82 \). Exakt: \( \log_4 8 = (3 \lg 2) : (2 \lg 2) = \tfrac{3}{2} \).
+  Die Gesetze brauchen gleiche Basen, darum zuerst umrechnen: \( \log_8(y^6) = (6\log_2 y) : 3 = 2\log_2 y \).</p>
 
   <h2>4. Exponentialgleichungen</h2>
   <p>Steht \(x\) im Exponenten: <strong>beide Seiten logarithmieren</strong>, Gesetz 3 holt
-  \(x\) herunter: \( a^x = b \Rightarrow x = \tfrac{\lg b}{\lg a} \). Beispiele:
+  \(x\) herunter: \( a^x = b \Rightarrow x = \lg b : \lg a \). Beispiele:
   \( 3^x = 20 \Rightarrow x \approx 2.73 \); Verdopplungszeit
   \( 1.03^n = 2 \Rightarrow n \approx 23.45 \) Jahre.</p>
 
   <h2>5. Logarithmische Skalen</h2>
-  <p>pH \( = -\lg[\text{H}^+] \) und Richter: eine Stufe = Faktor 10. Dezibel: 10 dB = Faktor 10 in der
-  Intensität. Stellenzahl von \( N \geq 1 \): \( \lfloor \lg N \rfloor + 1 \) — so hat \( 2^{100} \)
-  genau 31 Stellen.</p>
+  <p>pH-Wert \( = -\lg[\text{H}^+] \) und Richter-Magnitude: eine Stufe = Faktor 10. Schallpegel \( L = 10 \cdot \lg\tfrac{I}{I_0} \) in dB:
+  10 dB = Faktor 10 in der Intensität, doppelte Intensität gibt rund 3 dB mehr. Stellenzahl von \( N \geq 1 \): \( \lfloor \lg N \rfloor + 1 \).</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Der Logarithmus liefert den Exponenten. Produkt → Summe, Potenz → Faktor,
-    Basiswechsel: Basis in den Nenner. Für Summen gibt es kein Gesetz.</p>
+    <p>Der Logarithmus liefert den Exponenten. Produkt → Summe, Potenz → Faktor. Basiswechsel: Basis in den Nenner.</p>
   </div>
 
   <footer class="doc-fuss">

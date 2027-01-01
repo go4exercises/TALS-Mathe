@@ -7413,19 +7413,30 @@ U_SERIE = (
 #  s1-3  LOGARITHMEN
 # ═══════════════════════════════════════════════════════════════════
 
+V_STYLE_HANDOUT = r'''<style>
+  .druck-wrapper h2 { font-size: 12.5pt; margin: 2.5mm 0 1.5mm; padding-bottom: 1mm; }
+  .druck-wrapper .doc-kopf { margin-bottom: 3mm; }
+  .druck-wrapper p { margin: 0 0 1.5mm; }
+  .druck-wrapper table.ftb-tabelle { margin: 1.5mm 0; }
+  .druck-wrapper .block { margin: 1.5mm 0; padding: 2mm 3.5mm; }
+  .druck-wrapper .doc-fuss { margin-top: 3mm; }
+</style>
+'''
+
 V_HANDOUT = r'''
   <h2>1. Definition</h2>
   <div class="block block-def">
     <div class="block-titel">📘 Logarithmus</div>
     <p style="text-align:center">\( a^x = b \;\Longleftrightarrow\; x = \log_a(b), \qquad
     a, b \in \mathbb{R}^+,\ a \neq 1 \)</p>
-    <p>Die Umkehrfrage nach dem <strong>Exponenten</strong>: «\(a\) hoch was gibt \(b\)?»
+    <p>Gesucht ist der <strong>Exponent</strong>: «\(a\) hoch was gibt \(b\)?» Die Zahl \(b\) heisst Argument.
     Sofortwerte: \( \log_a 1 = 0 \), \( \log_a a = 1 \), \( \log_a a^k = k \),
     \( a^{\log_a b} = b \).</p>
   </div>
   <p><strong>Spezialbasen:</strong> \( \lg = \log_{10} \) (dekadisch), \( \ln = \log_e \)
-  (natürlich), \( \log_2 \) (binär). Nur positive Argumente: \( \log_a(b) \) existiert
-  nicht für \( b \leq 0 \).</p>
+  (natürlich), \( \log_2 \) (binär). Das Argument muss positiv sein, der Wert des Logarithmus darf negativ sein.</p>
+  <p><strong>Ohne Rechner:</strong> Argument als Potenz der Basis schreiben, \( \log_2\!\left(8\sqrt{2}\right) = \log_2\!\left(2^{\frac{7}{2}}\right) = \tfrac{7}{2} \).
+  Ist die Basis gesucht, zuerst übersetzen: \( \log_x\!\left(\tfrac{1}{32}\right) = -5 \Rightarrow x^{-5} = \tfrac{1}{32} \Rightarrow x = 2 \).</p>
 
   <h2>2. Die drei Logarithmengesetze</h2>
   <table class="ftb-tabelle">
@@ -7433,31 +7444,33 @@ V_HANDOUT = r'''
       <tr><td class="li" style="width:35%">Produkt → Summe</td><td>\( \log_a(uv) = \log_a u + \log_a v \)</td></tr>
       <tr><td class="li">Quotient → Differenz</td><td>\( \log_a(u/v) = \log_a u - \log_a v \)</td></tr>
       <tr><td class="li">Potenz → Faktor</td><td>\( \log_a(u^k) = k \log_a u \)</td></tr>
+      <tr><td class="li">Kehrwert und Wurzel</td><td>\( \log_a\tfrac{1}{v} = -\log_a v, \qquad \log_a\sqrt[n]{u} = \tfrac{1}{n}\log_a u \)</td></tr>
     </tbody>
   </table>
+  <p><strong>Zusammenfassen:</strong> Zuerst werden Vorfaktoren zu Exponenten, dann Summen zu Produkten. Eine Zahl wird mit
+  \( k = \log_a(a^k) \) zum Logarithmus: \( 2\log_a(x) + 1 = \log_a(a x^2) \).</p>
   <p><strong>Kein Gesetz für Summen:</strong> \( \log_a(u + v) \) ist im Allgemeinen nicht
-  \( \log_a u + \log_a v \) (Probe: \( \lg(10 + 90) = 2 \), aber \( \lg 10 + \lg 90 \approx 2.95 \)).</p>
+  \( \log_a u + \log_a v \) (Probe: \( \lg(10 + 90) = 2 \), aber \( \lg 10 + \lg 90 \approx 2.95 \)).
+  Auch \( \tfrac{\lg u}{\lg v} \) ist nicht \( \lg\tfrac{u}{v} \).</p>
 
   <h2>3. Basiswechsel</h2>
-  <p style="text-align:center">\( \log_a(b) = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a} \)</p>
-  <p>Damit rechnet der Taschenrechner jede Basis. Schöne Fälle exakt:
-  \( \log_4 8 = \tfrac{3 \lg 2}{2 \lg 2} = \tfrac{3}{2} \).</p>
+  <p style="text-align:center">\( \log_a(b) = \dfrac{\log_c b}{\log_c a} = \dfrac{\lg b}{\lg a} = \dfrac{\ln b}{\ln a} \)</p>
+  <p>Mit Rechner: \( \log_4 50 = \lg 50 : \lg 4 \approx 2.82 \). Exakt: \( \log_4 8 = (3 \lg 2) : (2 \lg 2) = \tfrac{3}{2} \).
+  Die Gesetze brauchen gleiche Basen, darum zuerst umrechnen: \( \log_8(y^6) = (6\log_2 y) : 3 = 2\log_2 y \).</p>
 
   <h2>4. Exponentialgleichungen</h2>
   <p>Steht \(x\) im Exponenten: <strong>beide Seiten logarithmieren</strong>, Gesetz 3 holt
-  \(x\) herunter: \( a^x = b \Rightarrow x = \tfrac{\lg b}{\lg a} \). Beispiele:
+  \(x\) herunter: \( a^x = b \Rightarrow x = \lg b : \lg a \). Beispiele:
   \( 3^x = 20 \Rightarrow x \approx 2.73 \); Verdopplungszeit
   \( 1.03^n = 2 \Rightarrow n \approx 23.45 \) Jahre.</p>
 
   <h2>5. Logarithmische Skalen</h2>
-  <p>pH \( = -\lg[\text{H}^+] \) und Richter: eine Stufe = Faktor 10. Dezibel: 10 dB = Faktor 10 in der
-  Intensität. Stellenzahl von \( N \geq 1 \): \( \lfloor \lg N \rfloor + 1 \) — so hat \( 2^{100} \)
-  genau 31 Stellen.</p>
+  <p>pH-Wert \( = -\lg[\text{H}^+] \) und Richter-Magnitude: eine Stufe = Faktor 10. Schallpegel \( L = 10 \cdot \lg\tfrac{I}{I_0} \) in dB:
+  10 dB = Faktor 10 in der Intensität, doppelte Intensität gibt rund 3 dB mehr. Stellenzahl von \( N \geq 1 \): \( \lfloor \lg N \rfloor + 1 \).</p>
 
   <div class="block block-merksatz">
     <div class="block-titel">⭐ Merksatz</div>
-    <p>Der Logarithmus liefert den Exponenten. Produkt → Summe, Potenz → Faktor,
-    Basiswechsel: Basis in den Nenner. Für Summen gibt es kein Gesetz.</p>
+    <p>Der Logarithmus liefert den Exponenten. Produkt → Summe, Potenz → Faktor. Basiswechsel: Basis in den Nenner.</p>
   </div>
 '''
 
@@ -7501,131 +7514,168 @@ V_FORMELAUSZUG = r'''
   </table>
 '''
 
+V_LIN = lambda n: '<div class="lin-mehr">' + '<div class="lin"></div>' * n + '</div>\n'
+V_LOES_TITEL = '\n  <h2 style="break-before:page;border-bottom:2px solid var(--gruen);color:var(--gruen)">{}</h2>\n\n'
+
 V_TDS = (
-    A_TDS_INTRO.replace('nur Formelsammlung\n    Promath.', 'Formelsammlung\n    Promath, Taschenrechner nur für die Aufgaben 10 bis 12.')
+    A_TDS_INTRO.replace('nur Formelsammlung\n    Promath.', 'Formelsammlung\n    Promath, Taschenrechner nur für die Aufgaben 10 bis 12.').replace('ca. 45 Minuten', 'ca. 60 Minuten')
     + '  <div class="gruppe-titel">Grundlagen &amp; Verständnis</div>\n'
-    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Vervollständige die Aussage und schreibe in die Lücken:</p>
+    + aufg(1, 'Begriffe vervollständigen', 1, r'''    <p>Schreibe in die Lücken:</p>
     <div class="lueckentext">
-      \( \log_a(b) \) beantwortet die Frage: «\(a\) hoch was gibt <span class="lueck"></span>?»<br>
-      Es gilt \( \log_a(1) = \) <span class="lueck"></span> und \( \log_a(a) = \) <span class="lueck"></span>.
+      \( \log_a(b) \) ist der <span class="lueck"></span>, mit dem \(a\) potenziert \(b\) ergibt.<br>
+      Das Argument \(b\) muss <span class="lueck"></span> sein.<br>
+      Immer gilt \( \log_a(1) = \) <span class="lueck"></span> und \( \log_a(a) = \) <span class="lueck"></span>.
     </div>''')
-    + aufg(2, 'Übersetzen', 1, r'''    <p>Übersetze in die jeweils andere Form: (a) \( 2^6 = 64 \) &nbsp;
-    (b) \( \log_3(x) = 4 \)</p>
-''' + LINS)
-    + aufg(3, 'Sofortwerte', 1, r'''    <p>Berechne ohne Rechner: \( \lg(100) \), \( \lg(1) \), \( \lg(0.001) \),
-    \( \ln(e^3) \).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Logarithmen berechnen</div>\n'
-    + aufg(4, 'Zweierpotenzen', 2, r'''    <p>Berechne \( \log_2(32) \), \( \log_2(1) \) und \( \log_2\!\left(\tfrac{1}{8}\right) \).</p>
-''' + LINS)
-    + aufg(5, 'Negative Logarithmen', 2, r'''    <p>Berechne \( \log_5\!\left(\tfrac{1}{25}\right) \) — und erkläre, wann Logarithmen
-    negativ sind.</p>
-''' + LINS)
-    + aufg(6, 'Fenster angeben', 2, r'''    <p>Zwischen welchen ganzen Zahlen liegt \( \lg(7000) \)? Und \( \log_2(40) \)?</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Gesetze</div>\n'
-    + aufg(7, 'Zerlegen', 2, r'''    <p>Zerlege \( \lg\!\left(\dfrac{1000\, a^2}{b}\right) \) (\( a, b > 0 \)) so weit wie möglich.</p>
-''' + LINS)
-    + aufg(8, 'Zusammenfassen', 2, r'''    <p>Fasse zusammen (\( x, y, z > 0 \)): \( 3\ln(x) + \ln(y) - 2\ln(z) \) und \( \lg(4) + \lg(25) \).</p>
-''' + LINS)
-    + aufg(9, 'Falsch oder richtig?', 2, r'''    <p>Gilt \( \lg(u + v) = \lg(u) + \lg(v) \)? Prüfe mit \( u = v = 10 \).</p>
-''' + LINS)
-    + '  <div class="gruppe-titel">Basiswechsel und Gleichungen</div>\n'
-    + aufg(10, 'Basiswechsel', 2, r'''    <p>Berechne \( \log_2(5) \) (zwei Dezimalen) und \( \log_4(8) \) exakt.</p>
-''' + LINS)
-    + aufg(11, 'Exponentialgleichung', 3, r'''    <p>Löse \( 3^x = 20 \) — mit Plausibilitäts-Fenster (zwei Dezimalen).</p>
-''' + LINS)
-    + aufg(12, 'Verdopplungszeit', 3, r'''    <p>Wie lange dauert die Verdopplung bei 3 % Wachstum pro Jahr (zwei Dezimalen)?</p>
-''' + LINS)
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Lösungen</h2>\n\n'
-    + loes(1, r'''    <p><strong>\(b\)</strong> · <strong>0</strong> · <strong>1</strong>.</p>''')
-    + loes(2, r'''    <p>(a) \( \log_2(64) = 6 \). (b) \( x = 3^4 = 81 \).</p>''')
-    + loes(3, r'''    <p>\( 2 \), \( 0 \), \( -3 \), \( 3 \).</p>''')
-    + loes(4, r'''    <p>\( 5 \), \( 0 \), \( -3 \) (denn \( \tfrac{1}{8} = 2^{-3} \)).</p>''')
-    + loes(5, r'''    <p>\( -2 \), denn \( \tfrac{1}{25} = 5^{-2} \). Bei einer Basis grösser als 1 ist der Logarithmus negativ
-    für Argumente zwischen 0 und 1.</p>''')
-    + loes(6, r'''    <p>\( 3 < \lg 7000 < 4 \); \( 5 < \log_2 40 < 6 \) (32 &lt; 40 &lt; 64).</p>''')
-    + loes(7, r'''    <p>\( 3 + 2\lg(a) - \lg(b) \).</p>''')
-    + loes(8, r'''    <p>\( \ln\!\left(\tfrac{x^3 y}{z^2}\right) \); \( \lg(100) = 2 \).</p>''')
-    + loes(9, r'''    <p>Nein: \( \lg 20 \approx 1.30 \neq 2 \) — kein Gesetz für Summen.</p>''')
-    + loes(10, r'''    <p>\( \tfrac{\lg 5}{\lg 2} \approx 2.32 \); \( \log_4 8 = \tfrac{3}{2} \).</p>''')
-    + loes(11, r'''    <p>\( 9 < 20 < 27 \Rightarrow 2 < x < 3 \); \( x = \tfrac{\lg 20}{\lg 3}
-    \approx 2.73 \) ✓.</p>''')
-    + loes(12, r'''    <p>\( n = \tfrac{\lg 2}{\lg 1.03} \approx 23.45 \) Jahre (70er-Regel:
-    \( 70/3 \approx 23 \)).</p>''')
+    + aufg(2, 'Übersetzen', 1, r'''    <p>Schreibe als Logarithmusgleichung: (a) \( 7^x = 30 \) &nbsp;&nbsp; (b) \( 6^{-2} = \tfrac{1}{36} \)</p>
+    <p>Schreibe als Potenzgleichung: (c) \( \log_9(3) = \tfrac{1}{2} \) &nbsp;&nbsp; (d) \( \ln(x) = 5 \)</p>
+''' + V_LIN(3))
+    + aufg(3, 'Werte bestimmen', 1, r'''    <p>(a) \( \lg(100\,000) \) &nbsp;&nbsp; (b) \( \log_{11}\!\left(\tfrac{1}{121}\right) \) &nbsp;&nbsp;
+    (c) \( \ln\!\left(\sqrt{e^3}\right) \) &nbsp;&nbsp; (d) \( \log_2\!\left(\sqrt[3]{16}\right) \)</p>
+''' + V_LIN(4))
+    + aufg(4, 'Unbekannte bestimmen', 2, r'''    <p>(a) \( \log_6(x) = -1 \) &nbsp;&nbsp; (b) \( \log_x(0.04) = -2 \) &nbsp;&nbsp; (c) \( \log_{16}(x) = \tfrac{3}{4} \)</p>
+''' + V_LIN(4))
+    + aufg(5, 'Positiv, negativ oder gar nicht?', 2, r'''    <p>Ist der Wert positiv, negativ, null oder nicht definiert? Begründe, ohne den Wert zu berechnen.</p>
+    <p>(a) \( \log_5(0.3) \) &nbsp;&nbsp; (b) \( \log_8(1) \) &nbsp;&nbsp; (c) \( \log_3(-9) \) &nbsp;&nbsp; (d) \( \log_{0.5}(0.2) \)</p>
+''' + V_LIN(4))
+    + aufg(6, 'Einschachteln', 2, r'''    <p>Zwischen welchen benachbarten ganzen Zahlen liegt der Wert?</p>
+    <p>(a) \( \lg(25\,000) \) &nbsp;&nbsp; (b) \( \log_3(60) \) &nbsp;&nbsp; (c) \( \log_2(0.3) \)</p>
+''' + V_LIN(3))
+    + '  <div class="gruppe-titel">Logarithmengesetze</div>\n'
+    + aufg(7, 'Zerlegen', 2, r'''    <p>Zerlege so weit wie möglich (\( x, y > 0 \)):</p>
+    <p>(a) \( \log_3\!\left(\dfrac{9x^5}{\sqrt{y}}\right) \) &nbsp;&nbsp; (b) \( \ln\!\left(x^2 \cdot (x + 7)\right) \)</p>
+''' + V_LIN(4))
+    + aufg(8, 'Zusammenfassen', 2, r'''    <p>Schreibe als einen Logarithmus oder als Zahl. Alle Variablen sind positiv, \( a \neq 1 \).</p>
+    <p>(a) \( \tfrac{1}{2}\lg(x) + 3\lg(y) - \lg(z) \) &nbsp;&nbsp; (b) \( \log_6(12) + \log_6(18) \)</p>
+    <p>(c) \( 2 - \log_a(ax) + \tfrac{1}{2}\log_a(x^4) \)</p>
+''' + V_LIN(5))
+    + aufg(9, 'Falsch oder richtig?', 2, r'''    <p>Gilt die Gleichung für alle \( u, v > 0 \) mit \( v \neq 1 \)? Nenne das Gesetz oder widerlege sie mit Zahlen.</p>
+    <p>(a) \( \lg(u + v) = \lg(u) + \lg(v) \) &nbsp;&nbsp; (b) \( \lg(u^3) = 3\lg(u) \) &nbsp;&nbsp;
+    (c) \( \dfrac{\lg(u)}{\lg(v)} = \lg\!\left(\dfrac{u}{v}\right) \)</p>
+''' + V_LIN(5))
+    + '  <div class="gruppe-titel">Basiswechsel und Gleichungen (mit Taschenrechner)</div>\n'
+    + aufg(10, 'Basiswechsel', 2, r'''    <p>(a) Berechne \( \log_7(100) \) auf zwei Dezimalen. &nbsp;&nbsp; (b) Bestimme \( \log_9(243) \) exakt.</p>
+    <p>(c) Schreibe \( \log_2(x) + \log_4(x^6) \) als einen Logarithmus zur Basis 2 (\( x > 0 \)).</p>
+''' + V_LIN(5))
+    + aufg(11, 'Exponentialgleichung', 3, r'''    <p>Löse \( 1.4^x = 10 \).</p>
+    <p>(a) Finde durch Probieren zwei benachbarte ganze Zahlen, zwischen denen \(x\) liegt. &nbsp;&nbsp;
+    (b) Berechne \(x\) auf zwei Dezimalen.</p>
+''' + V_LIN(4))
+    + aufg(12, 'Halbe Ladung', 3, r'''    <p>Ein Akku verliert im Lager jeden Monat 5 % der Ladung, die er noch hat. Nach wie vielen Monaten ist noch die Hälfte
+    übrig (eine Dezimale)?</p>
+''' + V_LIN(4))
+    + V_LOES_TITEL.format('Lösungen')
+    + loes(1, r'''    <p><strong>Exponent</strong>; <strong>positiv</strong>; <strong>0</strong>; <strong>1</strong>.</p>''')
+    + loes(2, r'''    <p>(a) \( x = \log_7(30) \) &nbsp;&nbsp; (b) \( \log_6\!\left(\tfrac{1}{36}\right) = -2 \) &nbsp;&nbsp;
+    (c) \( 9^{\frac{1}{2}} = 3 \) &nbsp;&nbsp; (d) \( x = e^5 \)</p>''')
+    + loes(3, r'''    <p>(a) \( 5 \) &nbsp;&nbsp; (b) \( -2 \), denn \( \tfrac{1}{121} = 11^{-2} \). &nbsp;&nbsp;
+    (c) \( \tfrac{3}{2} \), denn \( \sqrt{e^3} = e^{\frac{3}{2}} \). &nbsp;&nbsp;
+    (d) \( \tfrac{4}{3} \), denn \( \sqrt[3]{16} = \sqrt[3]{2^4} = 2^{\frac{4}{3}} \).</p>''')
+    + loes(4, r'''    <p>(a) \( x = 6^{-1} = \tfrac{1}{6} \)</p>
+    <p>(b) \( x^{-2} = 0.04 = \tfrac{1}{25} \), also \( x^2 = 25 \) und \( x = 5 \). Die Basis ist positiv, \( -5 \) fällt weg.</p>
+    <p>(c) \( x = 16^{\frac{3}{4}} = \left(\sqrt[4]{16}\right)^3 = 2^3 = 8 \)</p>''')
+    + loes(5, r'''    <p>(a) Negativ: \( 0.3 < 1 = 5^0 \), und \(5^x\) wächst mit \(x\).</p>
+    <p>(b) Null: \( 8^0 = 1 \).</p>
+    <p>(c) Nicht definiert: \( 3^x \) ist nie negativ.</p>
+    <p>(d) Positiv: Die Potenzen von \(0.5\) werden mit wachsendem Exponenten kleiner. Von \( 0.5^0 = 1 \) zu \(0.2\) braucht es
+    einen positiven Exponenten.</p>''')
+    + loes(6, r'''    <p>(a) \( 10^4 < 25\,000 < 10^5 \): zwischen 4 und 5. &nbsp;&nbsp; (b) \( 3^3 = 27 < 60 < 81 = 3^4 \): zwischen 3 und 4.</p>
+    <p>(c) \( 2^{-2} = 0.25 < 0.3 < 0.5 = 2^{-1} \): zwischen \(-2\) und \(-1\).</p>''')
+    + loes(7, r'''    <p>(a) \( 2 + 5\log_3(x) - \tfrac{1}{2}\log_3(y) \), denn \( \log_3(9) = 2 \).</p>
+    <p>(b) \( 2\ln(x) + \ln(x + 7) \). Die Summe \( x + 7 \) lässt sich nicht weiter zerlegen.</p>''')
+    + loes(8, r'''    <p>(a) \( \lg\!\left(\dfrac{\sqrt{x} \cdot y^3}{z}\right) \) &nbsp;&nbsp; (b) \( \log_6(216) = 3 \)</p>
+    <p>(c) \( \log_a(ax) = 1 + \log_a(x) \). Also \( 2 - 1 - \log_a(x) + 2\log_a(x) = 1 + \log_a(x) = \log_a(ax) \).</p>''')
+    + loes(9, r'''    <p>Andere Zahlen sind auch richtig, wenn die beiden Seiten verschieden sind.</p>
+    <p>(a) Falsch: \( u = v = 10 \) gibt links \( \lg(20) \approx 1.30 \), rechts \( 2 \). Ohne Rechner: \( 20 < 100 \), also ist \( \lg(20) < 2 \).</p>
+    <p>(b) Richtig: Gesetz 3 (Potenz → Faktor).</p>
+    <p>(c) Falsch: \( u = 1000 \), \( v = 10 \) gibt links \( \tfrac{3}{1} = 3 \), rechts \( \lg(100) = 2 \).</p>''')
+    + loes(10, r'''    <p>(a) \( \tfrac{\lg 100}{\lg 7} \approx 2.37 \) &nbsp;&nbsp; (b) \( \tfrac{\lg 243}{\lg 9} = \tfrac{5 \lg 3}{2 \lg 3} = \tfrac{5}{2} \)</p>
+    <p>(c) \( \log_4(x^6) = \tfrac{6\log_2(x)}{\log_2(4)} = 3\log_2(x) \). Zusammen \( 4\log_2(x) = \log_2(x^4) \).</p>''')
+    + loes(11, r'''    <p>(a) \( 1.4^6 \approx 7.5 \) und \( 1.4^7 \approx 10.5 \), also \( 6 < x < 7 \).</p>
+    <p>(b) \( x = \tfrac{\lg 10}{\lg 1.4} = \tfrac{1}{\lg 1.4} \approx 6.84 \)</p>''')
+    + loes(12, r'''    <p>Es bleiben jeden Monat 95 %: \( 0.95^n = 0.5 \), also \( n = \tfrac{\lg 0.5}{\lg 0.95} \approx 13.5 \) Monate.</p>''')
 )
 
 V_SERIE = (
     r'''  <div class="block block-def" style="margin-bottom:4mm">
     <div class="block-titel">📘 Hinweise</div>
     <p>Sechs Anwendungsaufgaben, nach zunehmendem Schwierigkeitsgrad geordnet. Die Musterlösungen
-    folgen am Ende des Dokuments. Vor jeder Rechnung: Plausibilitäts-Fenster mit ganzen
-    Potenzen notieren!</p>
+    folgen am Ende des Dokuments. <strong>Hilfsmittel:</strong> Formelsammlung Promath und Taschenrechner.
+    Runde erst das Schlussresultat.</p>
   </div>
 
   <h3 style="margin-top:4mm">Übersicht</h3>
   <table class="uebersicht">
     <thead><tr><th>Nr.</th><th>Bereich</th><th>Titel</th><th style="text-align:center">Schwierigkeit</th></tr></thead>
     <tbody>
-      <tr><td class="nr">1</td><td>Finanzen</td><td>Verdopplungszeit</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">2</td><td>Chemie</td><td>pH-Werte</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">3</td><td>Seismologie</td><td>Richter-Skala</td><td class="s">●●○</td></tr>
-      <tr><td class="nr">4</td><td>Biologie</td><td>Bakterien rückwärts</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">5</td><td>Akustik</td><td>Dezibel</td><td class="s">●●●</td></tr>
-      <tr><td class="nr">6</td><td>Zahlentheorie</td><td>Stellen von Riesenzahlen</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">1</td><td>Finanzen</td><td>Sparziel</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">2</td><td>Chemie</td><td>Säure und Lauge</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">3</td><td>Seismologie</td><td>Erdbeben vergleichen</td><td class="s">●●○</td></tr>
+      <tr><td class="nr">4</td><td>Biologie</td><td>Hefe im Teig</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">5</td><td>Akustik</td><td>Lärm in der Werkstatt</td><td class="s">●●●</td></tr>
+      <tr><td class="nr">6</td><td>Zahlen</td><td>Zu gross für den Rechner</td><td class="s">●●●</td></tr>
     </tbody>
   </table>
 
 '''
-    + aufg(1, 'Verdopplungszeit', 2, r'''    <p>Ein Kapital wächst mit 3 % pro Jahr.</p>
-    <p>(a) Stelle die Gleichung für die Verdopplung auf.</p>
-    <p>(b) Löse mit dem Logarithmus.</p>
-    <p>(c) Prüfe die 70er-Faustregel (70 : Prozentsatz).</p>
-''' + LINS4, tag='Finanzen')
-    + aufg(2, 'pH-Werte', 2, r'''    <p>Definition: \( \text{pH} = -\lg[\text{H}^+] \).</p>
-    <p>(a) Berechne den pH-Wert für \( [\text{H}^+] = 3.2 \cdot 10^{-5} \) mol/l (zwei Dezimalen).</p>
-    <p>(b) Welche Konzentration gehört zu pH 7 (neutral)?</p>
-    <p>(c) Um welchen Faktor unterscheiden sich pH 4 und pH 6?</p>
-''' + LINS4, tag='Chemie')
-    + aufg(3, 'Richter-Skala', 2, r'''    <p>Die Magnitude ist der Zehnerlogarithmus des (normierten) Ausschlags.</p>
-    <p>(a) Beben A: Magnitude 6, Beben B: Magnitude 4 — Faktor im Ausschlag?</p>
-    <p>(b) Ein Beben hat den 500-fachen Ausschlag eines Magnitude-3-Bebens.
-    Welche Magnitude?</p>
-''' + LINS4, tag='Seismologie')
-    + aufg(4, 'Bakterien rückwärts', 3, r'''    <p>Eine Kultur (100 Zellen) verdoppelt sich alle 20 Minuten:
-    \( N = 100 \cdot 2^{t/20} \) (\(t\) in Minuten).</p>
-    <p>(a) Nach welcher Zeit sind es 6400 Zellen?</p>
-    <p>(b) Nach welcher Zeit über eine Million? (Logarithmieren!)</p>
-''' + LINS4, tag='Biologie')
-    + aufg(5, 'Dezibel', 3, r'''    <p>Pegel: \( L = 10 \cdot \lg(I / I_0) \) dB (Intensität \(I\), Hörschwelle \(I_0\)).</p>
-    <p>(a) Ein Presslufthammer hat \( I = 10^{-2} \) W/m², \( I_0 = 10^{-12} \) W/m².
-    Berechne den Pegel.</p>
-    <p>(b) Um wie viele dB steigt der Pegel bei Verdopplung der Intensität
-    (\( \lg 2 \approx 0.301 \))?</p>
-''' + LINS4, tag='Akustik')
-    + aufg(6, 'Stellen von Riesenzahlen', 3, r'''    <p>Stellenzahl von \( N \geq 1 \): \( \lfloor \lg N \rfloor + 1 \); \( \lg 2 \approx 0.30103 \).</p>
-    <p>(a) Wie viele Stellen hat \( 2^{100} \)?</p>
-    <p>(b) Wie viele Stellen hat \( 2^{1000} \)?</p>
-    <p>(c) Begründe die Stellenformel.</p>
-''' + LINS4, tag='Zahlentheorie')
-    + '\n  <h2 style="border-bottom:2px solid var(--gruen);color:var(--gruen)">Musterlösungen</h2>\n\n'
-    + loes(1, r'''    <p>(a) \( 1.03^n = 2 \).</p>
-    <p>(b) \( n = \lg 2 / \lg 1.03 \approx 23.45 \) Jahre.</p>
-    <p>(c) \( 70/3 \approx 23.3 \) ✓ — die Regel steckt im Logarithmus.</p>''')
-    + loes(2, r'''    <p>(a) \( \approx 4.49 \).</p>
-    <p>(b) \( 10^{-7} \) mol/l.</p>
-    <p>(c) Faktor \( 10^2 = 100 \).</p>''')
-    + loes(3, r'''    <p>(a) Zwei Stufen: Faktor 100.</p>
-    <p>(b) \( 3 + \lg 500 \approx 3 + 2.7 = 5.7 \).</p>''')
-    + loes(4, r'''    <p>(a) \( 2^{t/20} = 64 \Rightarrow t/20 = 6 \Rightarrow t = 120 \) min.</p>
-    <p>(b) \( 2^{t/20} = 10^4 \Rightarrow t = 20 \cdot \tfrac{4}{\lg 2} \approx 266 \) min
-    (\( \approx 4.4 \) h).</p>''')
-    + loes(5, r'''    <p>(a) \( L = 10 \lg(10^{10}) = 100 \) dB.</p>
-    <p>(b) \( 10 \lg 2 \approx 3 \) dB — «+3 dB = doppelte Intensität».</p>''')
-    + loes(6, r'''    <p>(a) \( \lfloor 30.103 \rfloor + 1 = 31 \).</p>
-    <p>(b) \( \lfloor 301.03 \rfloor + 1 = 302 \).</p>
-    <p>(c) Die kleinste \(k\)-stellige Zahl ist \( 10^{k-1} \), die grösste \( 10^k - 1 \). Also \( 10^{k-1} \leq N < 10^k \)
-    und \( k - 1 \leq \lg N < k \): Abgerundet ergibt das \( k - 1 \), plus 1 ist genau \(k\).</p>''')
+    + aufg(1, 'Sparziel', 2, r'''    <p>Auf einem Konto liegen CHF 12 000. Jedes Jahr kommen am Jahresende 2.2 % Zins dazu.</p>
+    <p>(a) Stelle eine Gleichung auf für die Zeit, bis das Guthaben CHF 15 000 beträgt.</p>
+    <p>(b) Löse sie mit dem Logarithmus. Nach wie vielen ganzen Jahren ist das Ziel zum ersten Mal erreicht?</p>
+    <p>(c) Berechne die Verdopplungszeit des Guthabens (eine Dezimale).
+    Vergleiche mit der Faustregel «70 durch Prozentsatz».</p>
+''' + V_LIN(6), tag='Finanzen')
+    + aufg(2, 'Säure und Lauge', 2, r'''    <p>Es gilt \( \text{pH} = -\lg[\text{H}^+] \) mit der Konzentration in mol/l.</p>
+    <p>(a) Zitronensaft hat \( [\text{H}^+] = 1.6 \cdot 10^{-3} \) mol/l. Berechne den pH-Wert (eine Dezimale).</p>
+    <p>(b) Eine Seifenlauge hat den pH-Wert 11.2. Berechne \( [\text{H}^+] \) (zwei signifikante Ziffern).</p>
+    <p>(c) Eine Säure mit pH 3.0 wird mit Wasser verdünnt, bis \( [\text{H}^+] \) noch ein Fünfzigstel beträgt.
+    Berechne den neuen pH-Wert mit einem Logarithmengesetz (eine Dezimale).</p>
+''' + V_LIN(6), tag='Chemie')
+    + aufg(3, 'Erdbeben vergleichen', 2, r'''    <p>Für zwei Erdbeben, gemessen in gleicher Entfernung, gilt \( M_1 - M_2 = \lg\!\left(\dfrac{A_1}{A_2}\right) \) mit den
+    Magnituden \(M\) und den Ausschlägen \(A\).</p>
+    <p>(a) Wievielmal so gross ist der Ausschlag bei Magnitude 7.1 wie bei Magnitude 5.6?</p>
+    <p>(b) Ein Beben hat den 250-fachen Ausschlag eines Bebens der Magnitude 3.4. Welche Magnitude hat es (eine Dezimale)?</p>
+    <p>(c) Jemand sagt: «Magnitude 6 ist doppelt so stark wie Magnitude 3.» Nimm Stellung.</p>
+''' + V_LIN(6), tag='Seismologie')
+    + aufg(4, 'Hefe im Teig', 3, r'''    <p>In einem Teig verdoppelt sich die Hefemasse alle 90 Minuten. Am Anfang sind es 0.8 g.
+    Nach \(t\) Stunden gilt \( m = 0.8 \cdot 2^{t/1.5} \) (in g).</p>
+    <p>(a) Nach welcher Zeit sind es 12.8 g? Rechne ohne Taschenrechner.</p>
+    <p>(b) Nach welcher Zeit sind es 50 g (eine Dezimale)?</p>
+    <p>(c) Löse die Formel nach \(t\) auf.</p>
+''' + V_LIN(7), tag='Biologie')
+    + aufg(5, 'Lärm in der Werkstatt', 3, r'''    <p>Für den Schallpegel gilt \( L = 10 \cdot \lg\!\left(\dfrac{I}{I_0}\right) \) in dB, mit \( I_0 = 10^{-12}\ \text{W/m}^2 \).</p>
+    <p>(a) Eine Maschine erzeugt am Arbeitsplatz \( I = 3.0 \cdot 10^{-5}\ \text{W/m}^2 \). Berechne den Pegel (eine Dezimale).</p>
+    <p>(b) Eine zweite, gleiche Maschine läuft auch. Zeige mit den Logarithmengesetzen, dass der Pegel um rund 3 dB steigt,
+    egal wie laut die erste Maschine ist.</p>
+    <p>(c) Der Pegel soll unter 85 dB bleiben. Wie viele solche Maschinen dürfen höchstens gleichzeitig laufen?</p>
+''' + V_LIN(8), tag='Akustik')
+    + aufg(6, 'Zu gross für den Rechner', 3, r'''    <p>Eine natürliche Zahl \( N \geq 1 \) hat \( \lfloor \lg N \rfloor + 1 \) Stellen. Die Klammer \( \lfloor\ \rfloor \) heisst: auf eine ganze Zahl abrunden.</p>
+    <p>(a) Wie viele Stellen hat \( 3^{200} \)?</p>
+    <p>(b) Welches ist die kleinste natürliche Zahl \(n\), für die \( 2^n \) mehr als 50 Stellen hat?</p>
+    <p>(c) Anna sagt: «\( 3^{400} \) hat doppelt so viele Stellen wie \( 3^{200} \).» Prüfe das und erkläre die Abweichung.</p>
+''' + V_LIN(7), tag='Zahlen')
+    + V_LOES_TITEL.format('Musterlösungen')
+    + loes(1, r'''    <p>(a) \( 12\,000 \cdot 1.022^n = 15\,000 \), also \( 1.022^n = 1.25 \).</p>
+    <p>(b) \( n = \lg 1.25 : \lg 1.022 \approx 10.25 \). Der Zins kommt am Jahresende dazu, also nach 11 Jahren.
+    Kontrolle: nach 10 Jahren rund CHF 14 917, nach 11 Jahren rund CHF 15 245.</p>
+    <p>(c) \( n = \lg 2 : \lg 1.022 \approx 31.9 \) Jahre. Faustregel: \( 70 : 2.2 \approx 31.8 \).</p>''')
+    + loes(2, r'''    <p>(a) \( \text{pH} = -\lg(1.6 \cdot 10^{-3}) \approx 2.8 \)</p>
+    <p>(b) \( [\text{H}^+] = 10^{-11.2} \approx 6.3 \cdot 10^{-12} \) mol/l</p>
+    <p>(c) \( -\lg\!\left(\dfrac{10^{-3}}{50}\right) = -\lg(10^{-3}) + \lg(50) \approx 3 + 1.7 = 4.7 \)</p>''')
+    + loes(3, r'''    <p>(a) \( 10^{7.1 - 5.6} = 10^{1.5} \approx 32 \)-mal so gross.</p>
+    <p>(b) \( M = 3.4 + \lg(250) \approx 3.4 + 2.4 = 5.8 \)</p>
+    <p>(c) Falsch. Drei Stufen mehr bedeuten den Faktor \( 10^3 = 1000 \) im Ausschlag. Auf einer logarithmischen Skala zählt die
+    Differenz, nicht das Verhältnis der Magnituden.</p>''')
+    + loes(4, r'''    <p>(a) \( 2^{t/1.5} = 16 = 2^4 \), also \( t : 1.5 = 4 \) und \( t = 6 \) Stunden.</p>
+    <p>(b) \( 2^{t/1.5} = 62.5 \), also \( t = 1.5 \cdot \dfrac{\lg 62.5}{\lg 2} \approx 8.9 \) Stunden.</p>
+    <p>(c) \( t = 1.5 \cdot \log_2\!\left(\dfrac{m}{0.8}\right) \)</p>''')
+    + loes(5, r'''    <p>(a) \( L = 10 \cdot \lg(3.0 \cdot 10^7) \approx 74.8 \) dB</p>
+    <p>(b) \( 10 \cdot \lg\!\left(\dfrac{2I}{I_0}\right) = 10 \cdot \lg(2) + 10 \cdot \lg\!\left(\dfrac{I}{I_0}\right) \).
+    Der neue Summand ist \( 10 \cdot \lg(2) \approx 3.0 \). Er hängt nicht von \(I\) ab.</p>
+    <p>(c) \(k\) Maschinen geben \( 74.77 + 10 \cdot \lg(k) \) dB. Aus \( 10 \cdot \lg(k) < 10.23 \) folgt \( k < 10.5 \):
+    höchstens 10 Maschinen.</p>''')
+    + loes(6, r'''    <p>(a) \( \lg(3^{200}) = 200 \cdot \lg 3 \approx 95.42 \), also 96 Stellen.</p>
+    <p>(b) Mehr als 50 Stellen heisst \( 2^n \geq 10^{50} \), also \( n \geq \dfrac{50}{\lg 2} \approx 166.1 \). Die kleinste Zahl ist \( n = 167 \).</p>
+    <p>(c) \( \lg(3^{400}) = 400 \cdot \lg 3 \approx 190.85 \), also 191 Stellen und nicht 192. Verdoppelt wird der Logarithmus, nicht die
+    Stellenzahl: Abrunden und plus 1 kommen erst danach.</p>''')
 )
 
 # ═══════════════════════════════════════════════════════════════════
@@ -8097,7 +8147,7 @@ SEITEN = [
     ('s1-2-potenzen', 'Potenzen', 'Aufgabenserie', 'aufgabenserie.html',
      'Anwendungsaufgaben — Potenzen', STYLE_SERIE, '1.0', '', U_SERIE),
     ('s1-3-logarithmen', 'Logarithmen', 'Handout', 'handout.html',
-     'Handout — Theorie', '', '1.0', '', V_HANDOUT),
+     'Handout — Theorie', V_STYLE_HANDOUT, '1.0', '', V_HANDOUT),
     ('s1-3-logarithmen', 'Logarithmen', 'Formelauszug', 'formelauszug.html',
      'Logarithmen — Formelauszug', STYLE_FORMELAUSZUG, '0.95', QUELLE_FA, V_FORMELAUSZUG),
     ('s1-3-logarithmen', 'Logarithmen', 'Teste dich selbst', 'teste-dich-selbst.html',
